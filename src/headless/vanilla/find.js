@@ -8,10 +8,22 @@
 /** 부위 이름표. 찾기 목록의 마지막 차례다 */
 const PART_ATTR = "data-cherrie-part";
 
+/** @param {string} s */
 const esc = s => (typeof CSS !== "undefined" && CSS.escape ? CSS.escape(s) : String(s).replace(/"/g, '\\"'));
 
 /** 찾기 하나의 서명. 같은 서명을 가진 안쪽 부품의 요소는 바깥 부품이 가져가지 않는다(대화상자 안 대화상자의 닫기 단추) */
+/** @param {Finder} f */
 export const finderKey = f => JSON.stringify(f);
+
+/**
+ * 요소를 품은 가장 가까운 <dialog>(네이티브 요소 검사)
+ * @param {Element} el
+ * @returns {Element | null}
+ */
+function modalBox(el) {
+  for (let n = el.parentElement; n; n = n.parentElement) if (n.tagName === "DIALOG") return n;
+  return null;
+}
 
 /**
  * @param {Element} root 이 부품의 뿌리
@@ -21,12 +33,6 @@ export const finderKey = f => JSON.stringify(f);
  * @param {(el: Element, key: string) => boolean} claimedByInner 안쪽 부품이 같은 찾기로 가져가는 요소인가
  * @returns {Element | Element[] | null}
  */
-/** 요소를 품은 가장 가까운 <dialog>(네이티브 요소 검사) */
-function modalBox(el) {
-  for (let n = el.parentElement; n; n = n.parentElement) if (n.tagName === "DIALOG") return n;
-  return null;
-}
-
 export function findPart(root, name, spec, scope, claimedByInner) {
   const box = scope || root;
   /** @type {Finder[]} */
@@ -114,7 +120,12 @@ export function readValue(rs, el, partEl) {
   return v;
 }
 
-/** 읽기 명세가 보는 속성 이름(바뀌면 다시 읽는다). 프로퍼티는 같은 이름의 속성으로 본다 */
+/**
+ * 읽기 명세가 보는 속성 이름(바뀌면 다시 읽는다). 프로퍼티는 같은 이름의 속성으로 본다
+ * @param {ReadSpec} rs
+ * @param {Set<string>} [out]
+ * @returns {Set<string>}
+ */
 export function watchedAttrs(rs, out = new Set()) {
   if (rs.any) rs.any.forEach(r => watchedAttrs(r, out));
   if (rs.attr) out.add(rs.attr);
@@ -139,9 +150,12 @@ export function finderAttrs(ps, out = new Set()) {
   return out;
 }
 
-/** 뿌리의 이름: aria-labelledby 가 가리키는 글자, 없으면 aria-label */
+/**
+ * 뿌리의 이름: aria-labelledby 가 가리키는 글자, 없으면 aria-label
+ * @param {Element} root
+ */
 export function labelOf(root) {
   const ids = (root.getAttribute("aria-labelledby") || "").trim().split(/\s+/).filter(Boolean);
-  const text = ids.map(id => root.ownerDocument.getElementById(id)).filter(Boolean).map(el => el.textContent.trim()).join(" ");
+  const text = ids.map(id => root.ownerDocument.getElementById(id)).filter(Boolean).map(el => /** @type {string} */ (/** @type {Element} */ (el).textContent).trim()).join(" ");
   return text || root.getAttribute("aria-label") || "";
 }

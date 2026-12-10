@@ -13,6 +13,12 @@ import { particle } from "./text.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").PropBundle} PropBundle */
+/** @typedef {import("./contract").FocusStrategy} FocusStrategy */
+/** @typedef {import("./contract").AttrValue} AttrValue */
+/** @typedef {(e: MachineEvent) => void} Send */
 
 /**
  * @typedef {{
@@ -26,6 +32,7 @@ import { particle } from "./text.js";
  * }} DialogState
  */
 
+/** @type {Record<string, import("./contract").PartSpec>} */
 export const PARTS = {
   /** <dialog>. 화면을 덮는 막이기도 하다 */
   root: { find: [{ self: true }], tag: "dialog" },
@@ -55,20 +62,22 @@ export const PARTS = {
   }
 };
 
-/** @type {Record<string, import("./contract").ControlSpec>} 제어 값 open. 닫히는 중은 열림이 아니다(부모가 다시 열면 닫힘이 끝난 뒤 연다) */
+/** @type {Record<string, import("./contract").ControlSpec<DialogState>>} 제어 값 open. 닫히는 중은 열림이 아니다(부모가 다시 열면 닫힘이 끝난 뒤 연다) */
 const CONTROLS = {
   open: { type: "boolean", get: s => s.status === "open", set: v => ({ type: v ? "open" : "close" }), normalize: v => !!v }
 };
 
 /**
  * Dialog 기계 위에 덧대는 것. 열고 닫기·첫 초점·쌓임·Esc 는 Dialog 가 맡고, 덧댄 쪽은 자기 상태 칸만 다룬다.
+ * 덧댄 쪽의 상태는 Dialog 상태에 자기 칸을 더한 것이다(ExtState). 함수는 메서드 꼴로 적어, 덧댄 쪽이 더 좁은 자기 상태 타입으로 받을 수 있게 한다.
+ * @typedef {DialogState & Record<string, unknown>} ExtState
  * @typedef {{
  *   state?: Record<string, unknown>,
- *   transition?: (s: any, e: import("./contract").MachineEvent, fx: import("./contract").Effect[], base: (e?: import("./contract").MachineEvent, s?: any) => any) => any,
- *   props?: (s: any, part: string, key: string | undefined, send: (e: import("./contract").MachineEvent) => void, base: import("./contract").PropBundle | null) => import("./contract").PropBundle | null,
- *   focus?: (s: any) => import("./contract").Effect,
- *   api?: (send: (e: import("./contract").MachineEvent) => void, get: () => any) => Record<string, (...args: any[]) => unknown>,
- *   controls?: Record<string, import("./contract").ControlSpec>,
+ *   transition?(s: ExtState, e: MachineEvent, fx: Effect[], base: (e?: MachineEvent, s?: ExtState) => ExtState): ExtState,
+ *   props?(s: ExtState, part: string, key: string | undefined, send: Send, base: PropBundle | null): PropBundle | null,
+ *   focus?(s: ExtState): Effect,
+ *   api?(send: Send, get: () => ExtState): Record<string, (...args: never[]) => unknown>,
+ *   controls?: Record<string, import("./contract").ControlSpec<ExtState>>,
  * }} DialogExtension
  *   transition: base() 가 Dialog 의 전이다(인자 없이 부르면 받은 사건·상태로, base(사건, 상태)면 그것으로). 부를지, 부른 뒤 무엇을 더할지 덧댄 쪽이 정한다.
  *   Esc 와 막 누르기의 닫기 요청에는 via("esc"·"backdrop")가 붙는다(닫을 수 없는 시트가 가른다).
@@ -116,7 +125,7 @@ export function createDialog(init, tweak = {}) {
   const stack = isDrawer ? shared("cherrie:drawer-stack", () => createStack(3)) : null;
   const ext = tweak.extend || {};
 
-  /** @type {DialogState} */
+  /** @type {ExtState} */
   const initial = {
     status: init.options.open ? "open" : "closed",
     variant,
@@ -128,7 +137,7 @@ export function createDialog(init, tweak = {}) {
     ...(ext.state || {})
   };
 
-  /** 쌓임 기록의 항목 */
+  /** 쌓임 기록의 항목 @param {DialogState} s */
   const entry = s => ({ id: stackId, label: s.label, close: () => m.send({ type: "close" }) });
   /** 쌓임에서 이 단의 자리(상태에 담을 수 있게 값만 뽑는다) */
   const position = () => {
@@ -138,13 +147,14 @@ export function createDialog(init, tweak = {}) {
 
   const panel = ref("panel"), closer = ref("closer"), close = ref("close");
 
-  /** 첫 초점 규칙 */
+  /** 첫 초점 규칙 @param {ExtState} state @returns {Effect} */
   function initialFocus(state) {
     if (ext.focus) return ext.focus(state);
     if (isDrawer) {
       // 서랍: data-autofocus 가 없으면 패널 자체. 본문 아래쪽 조작부로 가며 본문이 스크롤된 채 열리지 않게 한다
       return { type: "focus-initial", strategies: [{ match: "autofocus", within: panel }], fallback: panel, preventScroll: true };
     }
+    /** @type {FocusStrategy[]} */
     const strategies = [{ match: "autofocus", within: panel }];
     if (tweak.first) strategies.push({ match: "ref", ref: tweak.first, within: panel });
     if (state.alert) {
@@ -158,7 +168,10 @@ export function createDialog(init, tweak = {}) {
     return { type: "focus-initial", strategies, fallback: panel };
   }
 
-  /** 열림으로 바꾼다. external 이면 브라우저가 이미 열었다. 쌓임에 넣기와 자리(pos) 계산은 after 가 한다(전이는 순수하다) */
+  /**
+   * 열림으로 바꾼다. external 이면 브라우저가 이미 열었다. 쌓임에 넣기와 자리(pos) 계산은 after 가 한다(전이는 순수하다)
+   * @param {ExtState} s @param {Effect[]} fx @param {boolean} external @returns {ExtState}
+   */
   function openIt(s, fx, external) {
     if (!external) fx.push({ type: "show-modal", target: ref("root") });
     if (isDrawer) fx.push({ type: "scroll-top", target: ref("body") });
@@ -167,17 +180,17 @@ export function createDialog(init, tweak = {}) {
     return { ...s, status: "open", backdropDown: false, pos: null };
   }
 
-  /** @param {DialogState} s */
+  /** @param {ExtState} s @param {MachineEvent} e @param {Effect[]} fx @returns {ExtState} */
   function transition(s, e, fx) {
     return ext.transition ? ext.transition(s, e, fx, (ev, st) => baseTransition(st || s, ev || e, fx)) : baseTransition(s, e, fx);
   }
 
-  /** @param {DialogState} s */
+  /** @param {ExtState} s @param {MachineEvent} e @param {Effect[]} fx @returns {ExtState} */
   function baseTransition(s, e, fx) {
     switch (e.type) {
       case "open": {
         if (s.status !== "closed") return s;
-        if (isDrawer && (stack.full() || stack.has(stackId))) return s;
+        if (isDrawer && stack && (stack.full() || stack.has(stackId))) return s;
         return openIt(s, fx, false);
       }
       case "close": {
@@ -232,17 +245,18 @@ export function createDialog(init, tweak = {}) {
     }
   }
 
-  /** @param {DialogState} s */
+  /** @param {ExtState} s @param {string} part @param {string | undefined} key @param {Send} send */
   function props(s, part, key, send) {
     const base = baseProps(s, part, key, send);
     return ext.props ? ext.props(s, part, key, send, base) : base;
   }
 
-  /** @param {DialogState} s */
+  /** @param {ExtState} s @param {string} part @param {string | undefined} key @param {Send} send @returns {PropBundle | null} */
   function baseProps(s, part, key, send) {
     switch (part) {
       case "root": {
         const pos = s.pos;
+        /** @type {Record<string, AttrValue>} */
         const attrs = {
           "data-open": flag(s.status !== "closed"),
           "data-closing": flag(s.status === "closing")
@@ -289,7 +303,7 @@ export function createDialog(init, tweak = {}) {
     }
   }
 
-  /** @param {DialogState} s */
+  /** @param {ExtState} s @param {string} part */
   function children(s, part) {
     if (part !== "back") return undefined;
     const pos = s.pos;
@@ -298,6 +312,7 @@ export function createDialog(init, tweak = {}) {
   }
 
   /** 상태가 바뀐 뒤 쌓임 기록을 맞춘다. 전이 함수 밖이라 버려진 전이(제어 값 요청)는 기록을 건드리지 않는다 */
+  /** @param {ExtState} prev @param {ExtState} next @param {Send} send */
   function after(prev, next, send) {
     if (!stack) return;
     const was = prev.status === "open", now = next.status === "open";

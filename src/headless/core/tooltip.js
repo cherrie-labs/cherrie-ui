@@ -9,6 +9,8 @@ import { createMachine, flag, ref, bundle, idFor } from "./machine.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
 
 /**
  * @typedef {{ hover: boolean, focus: boolean, dismissed: boolean, side: string, align: string, describedby: string }} TooltipState
@@ -42,6 +44,11 @@ export const tooltip = {
 export function createTooltip(init) {
   const tipId = init.ids.tip || idFor(init, "tip");
   const keyId = idFor(init, "tip-esc");
+  /**
+   * @param {unknown} v
+   * @param {string[]} list
+   * @returns {string}
+   */
   const pick = (v, list) => (list.includes(/** @type {string} */ (v)) ? /** @type {string} */ (v) : list[0]);
 
   /** @type {TooltipState} */
@@ -54,16 +61,28 @@ export function createTooltip(init) {
     describedby: /** @type {string} */ (init.options.describedby) || ""
   };
 
+  /** @param {TooltipState} s */
   const active = s => s.hover || s.focus;
 
   /** 가리킴·초점이 바뀐 뒤: 있는 동안만 문서의 Esc 를 듣는다 */
+  /**
+   * @param {TooltipState} prev
+   * @param {TooltipState} next
+   * @param {Effect[]} fx
+   * @returns {TooltipState}
+   */
   function track(prev, next, fx) {
     if (!active(prev) && active(next)) fx.push({ type: "listen-key", id: keyId, target: ref("root"), keys: ["Escape"], then: { type: "escape" } });
     else if (active(prev) && !active(next)) fx.push({ type: "unlisten", id: keyId });
     return next;
   }
 
-  /** @param {TooltipState} s */
+  /**
+   * @param {TooltipState} s
+   * @param {MachineEvent} e
+   * @param {Effect[]} fx
+   * @returns {TooltipState}
+   */
   function transition(s, e, fx) {
     switch (e.type) {
       case "enter":
@@ -78,7 +97,7 @@ export function createTooltip(init) {
       case "escape":
         return active(s) ? { ...s, dismissed: true } : s;
       case "$options": {
-        const o = /** @type {any} */ (e.options);
+        const o = /** @type {Record<string, string | null | undefined>} */ (e.options);
         return { ...s, side: pick(o.side, SIDES), align: pick(o.align, ALIGNS), describedby: o.describedby || "" };
       }
       default:
@@ -86,7 +105,12 @@ export function createTooltip(init) {
     }
   }
 
-  /** @param {TooltipState} s */
+  /**
+   * @param {TooltipState} s
+   * @param {string} part
+   * @param {string | undefined} key
+   * @param {(e: MachineEvent) => void} send
+   */
   function props(s, part, key, send) {
     switch (part) {
       case "root":

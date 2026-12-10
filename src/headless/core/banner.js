@@ -7,6 +7,8 @@ import { createMachine, flag, ref, bundle } from "./machine.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
 
 /** @typedef {{ status: "shown" | "closing" | "hidden" }} BannerState */
 
@@ -28,7 +30,12 @@ export function createBanner(init) {
   /** @type {BannerState} */
   const initial = { status: init.options.hidden ? "hidden" : "shown" };
 
-  /** @param {BannerState} s */
+  /**
+   * @param {BannerState} s
+   * @param {MachineEvent} e
+   * @param {Effect[]} fx
+   * @returns {BannerState}
+   */
   function transition(s, e, fx) {
     switch (e.type) {
       case "dismiss":
@@ -48,7 +55,7 @@ export function createBanner(init) {
       case "show":
         return s.status === "shown" ? s : { status: "shown" };
       case "$options": {
-        const hidden = !!(/** @type {any} */ (e.options).hidden);
+        const hidden = !!(/** @type {Record<string, string | null | undefined>} */ (e.options).hidden);
         if (hidden && s.status === "shown") return { status: "hidden" };
         if (!hidden && s.status === "hidden") return { status: "shown" };
         return s;
@@ -58,7 +65,12 @@ export function createBanner(init) {
     }
   }
 
-  /** @param {BannerState} s */
+  /**
+   * @param {BannerState} s
+   * @param {string} part
+   * @param {string | undefined} key
+   * @param {(e: MachineEvent) => void} send
+   */
   function props(s, part, key, send) {
     switch (part) {
       case "root":

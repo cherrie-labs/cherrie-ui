@@ -9,6 +9,8 @@ import { createMachine, flag, ariaBool, ref, bundle, iconSlot } from "./machine.
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
 
 /**
  * @typedef {{
@@ -45,7 +47,7 @@ export const inlineConfirm = {
 
 /** @param {MachineInit} init */
 export function createInlineConfirm(init) {
-  const o0 = /** @type {any} */ (init.options);
+  const o0 = /** @type {Record<string, string | null | undefined>} */ (init.options);
 
   /** @type {InlineConfirmState} */
   const initial = {
@@ -58,17 +60,33 @@ export function createInlineConfirm(init) {
     async: !!o0.async
   };
 
+  /**
+   * @param {InlineConfirmState} s
+   * @param {Effect[]} fx
+   * @returns {InlineConfirmState}
+   */
   const toIdle = (s, fx) => {
     fx.push({ type: "focus", target: ref("start") });
     return { ...s, status: "idle", message: "" };
   };
+  /**
+   * @param {InlineConfirmState} s
+   * @param {Effect[]} fx
+   * @param {string} message
+   * @returns {InlineConfirmState}
+   */
   const toConfirm = (s, fx, message) => {
     // 실패 뒤에는 다시 시도하기 쉽게 확인 단추에, 처음에는 취소에 초점
     fx.push({ type: "focus", target: ref(message ? "confirm" : "cancel") });
     return { ...s, status: "confirm", message };
   };
 
-  /** @param {InlineConfirmState} s */
+  /**
+   * @param {InlineConfirmState} s
+   * @param {MachineEvent} e
+   * @param {Effect[]} fx
+   * @returns {InlineConfirmState}
+   */
   function transition(s, e, fx) {
     switch (e.type) {
       case "start":
@@ -82,7 +100,7 @@ export function createInlineConfirm(init) {
           type: "emit", target: ref("root"), name: `cherrie-${init.name}:confirm`, cancelable: true,
           detail: {
             done: () => m.send({ type: "done", req }),
-            fail: msg => m.send({ type: "fail", req, message: msg || FAIL_TEXT })
+            /** @param {string} [msg] */ fail: msg => m.send({ type: "fail", req, message: msg || FAIL_TEXT })
           },
           // 아무도 막지 않았다: data-async 가 없으면 바로 끝낸다
           then: { type: "unhandled", req }
@@ -96,7 +114,7 @@ export function createInlineConfirm(init) {
       case "fail":
         return e.req === s.req && s.status === "busy" ? toConfirm(s, fx, String(e.message)) : s;
       case "$options": {
-        const o = /** @type {any} */ (e.options);
+        const o = /** @type {Record<string, string | null | undefined>} */ (e.options);
         // 확인 단추의 글자는 바쁜 동안 코어가 바꾼다. 한 번 바꾼 뒤에는 다시 읽지 않는다
         return { ...s, async: !!o.async, busyLabel: o.busyLabel || "", idleLabel: s.everBusy ? s.idleLabel : o.idleLabel || "" };
       }
@@ -105,7 +123,12 @@ export function createInlineConfirm(init) {
     }
   }
 
-  /** @param {InlineConfirmState} s */
+  /**
+   * @param {InlineConfirmState} s
+   * @param {string} part
+   * @param {string | undefined} key
+   * @param {(e: MachineEvent) => void} send
+   */
   function props(s, part, key, send) {
     const busy = s.status === "busy";
     switch (part) {
@@ -133,7 +156,10 @@ export function createInlineConfirm(init) {
     }
   }
 
-  /** @param {InlineConfirmState} s */
+  /**
+   * @param {InlineConfirmState} s
+   * @param {string} part
+   */
   function children(s, part) {
     if (part === "confirm") return s.everBusy ? [s.status === "busy" ? s.busyLabel || s.idleLabel : s.idleLabel] : undefined;
     if (part === "error" && s.message && s.status === "confirm") return [iconSlot("warning-circle"), { tag: "span", children: [s.message] }];

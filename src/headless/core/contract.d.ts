@@ -59,6 +59,8 @@ export interface EventInfo {
   self: boolean;
   /** focusout·focusin 의 relatedTarget 이 이 부품의 뿌리(root) 안인가. relatedTarget 이 없으면 false */
   relatedInside: boolean;
+  /** relatedTarget 이 없는가. focusout 이면 초점이 문서 밖(창 전환)이나 body(초점 없는 곳 누르기)로 갔다. 계약 변경(0.2 7단계 float) */
+  relatedNone?: boolean;
   /** 이벤트 대상에서 듣개를 단 요소까지 올라가며 만난 이 부품의 부위 이름(가까운 것부터, 대상 자신 포함) */
   targetParts: string[];
   /** 이벤트 대상의 value(입력 칸). 없으면 undefined */

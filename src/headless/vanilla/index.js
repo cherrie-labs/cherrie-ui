@@ -117,7 +117,7 @@ export function start(specs, opts = {}) {
     return out;
   }
 
-  /** 대상이 키보드로 온 초점인가(:focus-visible 을 모르는 브라우저는 거짓) */
+  /** 대상이 키보드로 온 초점인가(:focus-visible 을 모르는 브라우저는 거짓) @param {Element | null} t */
   const focusVisible = t => { try { return !!t && t.nodeType === 1 && t.matches(":focus-visible"); } catch { return false; } };
 
   /** @returns {(e: Event, el: Element) => EventInfo} */
@@ -134,6 +134,7 @@ export function start(specs, opts = {}) {
       return {
         self: target === el,
         relatedInside: !!related && inst.root.contains(related),
+        relatedNone: !related,
         targetParts,
         value: target && "value" in target ? String(target.value) : undefined,
         focusVisible: focusVisible(target),

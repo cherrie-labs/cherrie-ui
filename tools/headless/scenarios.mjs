@@ -407,6 +407,11 @@ Object.assign(SCENARIOS, {
     ['Esc 로 닫고 +N 에 초점', press('Escape'), { wait: 200 }],
     ['키보드로 열기', press('Enter'), { wait: 200, differs: { active: OVERFLOW_PANEL_ID, popovers: OVERFLOW_PANEL_ID } }],
     ['초점이 부품 밖으로 나가면 닫힌다', p => p.evaluate(() => document.getElementById('overflow-width').focus()), { wait: 200 }],
+    ['다시 열고 초점이 문서 밖으로 나가도(창 전환처럼 relatedTarget 없음) 열어 둔다', async p => {
+      await p.click('#topic-overflow .cherrie-overflow__more'); await p.waitForTimeout(200);
+      await p.evaluate(() => document.activeElement && document.activeElement.blur());
+    }, { wait: 200, differs: { popovers: OVERFLOW_PANEL_ID } }],
+    ['Esc 로 닫는다', press('Escape'), { wait: 200 }],
     ['data-max 를 5 로', p => p.evaluate(() => document.getElementById('people-overflow').setAttribute('data-max', '5')), { wait: 300 }],
     ['data-max 를 지우면 모두', p => p.evaluate(() => document.getElementById('people-overflow').removeAttribute('data-max')), { wait: 300 }],
     ['data-max 를 1 로', p => p.evaluate(() => document.getElementById('people-overflow').setAttribute('data-max', '1')), { wait: 300 }]

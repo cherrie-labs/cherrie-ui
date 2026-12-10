@@ -10,6 +10,8 @@ import { createAnchor, placeEffect } from "./float.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
 
 /**
  * @typedef {{
@@ -44,6 +46,11 @@ export const hoverCard = {
 export function createHoverCard(init) {
   const anchor = createAnchor(init);
   const card = ref("card");
+  /**
+   * @param {unknown} v
+   * @param {number} d
+   * @returns {number}
+   */
   const num = (v, d) => (typeof v === "number" && Number.isFinite(v) ? v : d);
 
   /** @type {HoverCardState} */
@@ -58,6 +65,11 @@ export function createHoverCard(init) {
     role: /** @type {string | null} */ (init.options.role) || null
   };
 
+  /**
+   * @param {HoverCardState} s
+   * @param {Effect[]} fx
+   * @returns {HoverCardState}
+   */
   function show(s, fx) {
     fx.push({ type: "cancel-timer", id: "close" });
     if (s.open || s.dismissed) return s;
@@ -68,6 +80,11 @@ export function createHoverCard(init) {
     return { ...s, open: true, touched: true };
   }
 
+  /**
+   * @param {HoverCardState} s
+   * @param {Effect[]} fx
+   * @returns {HoverCardState}
+   */
   function hide(s, fx) {
     fx.push({ type: "cancel-timer", id: "open" });
     if (!s.open) return s;
@@ -76,13 +93,23 @@ export function createHoverCard(init) {
     return { ...s, open: false };
   }
 
+  /**
+   * @param {HoverCardState} s
+   * @param {Effect[]} fx
+   * @returns {HoverCardState}
+   */
   function scheduleClose(s, fx) {
     fx.push({ type: "cancel-timer", id: "open" });
     fx.push({ type: "timer", id: "close", ms: s.closeDelay, then: { type: "hide" } });
     return s;
   }
 
-  /** @param {HoverCardState} s */
+  /**
+   * @param {HoverCardState} s
+   * @param {MachineEvent} e
+   * @param {Effect[]} fx
+   * @returns {HoverCardState}
+   */
   function transition(s, e, fx) {
     switch (e.type) {
       case "show":
@@ -115,7 +142,7 @@ export function createHoverCard(init) {
         return next;
       }
       case "$options": {
-        const o = /** @type {any} */ (e.options);
+        const o = /** @type {Record<string, string | null | undefined>} */ (e.options);
         return {
           ...s,
           openDelay: num(o.openDelay, 500),
@@ -129,7 +156,12 @@ export function createHoverCard(init) {
     }
   }
 
-  /** @param {HoverCardState} s */
+  /**
+   * @param {HoverCardState} s
+   * @param {string} part
+   * @param {string | undefined} key
+   * @param {(e: MachineEvent) => void} send
+   */
   function props(s, part, key, send) {
     switch (part) {
       case "root":

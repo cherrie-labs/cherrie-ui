@@ -9,6 +9,8 @@ import { createAnchor } from "./float.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
 
 /**
  * @typedef {{
@@ -49,7 +51,7 @@ export const copyButton = {
 /** @param {MachineInit} init */
 export function createCopyButton(init) {
   const anchor = createAnchor(init);
-  const o0 = /** @type {any} */ (init.options);
+  const o0 = /** @type {Record<string, string | null | undefined>} */ (init.options);
 
   /** @type {CopyState} */
   const initial = {
@@ -64,16 +66,25 @@ export function createCopyButton(init) {
   };
   /** 지어 다는 이름: 단추에 글자가 없으면 「<복사할 글자> 복사」(40자 넘으면 「복사」). 작성자 이름(aria-label)이 있으면 쓰지 않는다.
       지금 상태에서 짓는다. React 처럼 처음에 문서를 읽지 못하는 연결 층은 그린 뒤 $options 로 대상 글자를 받는다 */
+  /** @param {CopyState} s */
   function autoLabelOf(s) {
     if (s.ownText) return null;
     const t = textOf(s);
     return t && t.length <= 40 ? `${t} 복사` : "복사";
   }
 
+  /** @param {CopyState} s */
   function textOf(s) {
     return s.copy !== null ? s.copy : s.targetText;
   }
 
+  /**
+   * @param {CopyState} s
+   * @param {Effect[]} fx
+   * @param {boolean} ok
+   * @param {unknown} text
+   * @returns {CopyState}
+   */
   function flash(s, fx, ok, text) {
     fx.push({ type: "hide-popover", target: ref("bubble") });
     fx.push({ type: "show-popover", target: ref("bubble") });
@@ -83,7 +94,12 @@ export function createCopyButton(init) {
     return { ...s, copied: ok, flash: ok ? "ok" : "fail", bubbleText: ok ? "복사했습니다" : "선택했습니다" };
   }
 
-  /** @param {CopyState} s */
+  /**
+   * @param {CopyState} s
+   * @param {MachineEvent} e
+   * @param {Effect[]} fx
+   * @returns {CopyState}
+   */
   function transition(s, e, fx) {
     switch (e.type) {
       case "click": {
@@ -101,7 +117,7 @@ export function createCopyButton(init) {
         fx.push({ type: "hide-popover", target: ref("bubble") });
         return { ...s, copied: false, flash: "" };
       case "$options": {
-        const o = /** @type {any} */ (e.options);
+        const o = /** @type {Record<string, string | null | undefined>} */ (e.options);
         return {
           ...s,
           copy: o.copy ?? null,
@@ -119,7 +135,12 @@ export function createCopyButton(init) {
     }
   }
 
-  /** @param {CopyState} s */
+  /**
+   * @param {CopyState} s
+   * @param {string} part
+   * @param {string | undefined} key
+   * @param {(e: MachineEvent) => void} send
+   */
   function props(s, part, key, send) {
     switch (part) {
       case "root":
@@ -145,7 +166,10 @@ export function createCopyButton(init) {
     }
   }
 
-  /** @param {CopyState} s */
+  /**
+   * @param {CopyState} s
+   * @param {string} part
+   */
   function children(s, part) {
     if (part === "icon") return [iconSlot("copy"), iconSlot("check")];
     if (part === "bubble") return [s.bubbleText];

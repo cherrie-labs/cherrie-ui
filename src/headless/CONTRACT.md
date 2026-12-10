@@ -164,6 +164,7 @@ interface PropBundle {
 | --- | --- |
 | `self` | 이벤트 대상이 듣개를 단 요소 자신인가(막 누르기) |
 | `relatedInside` | `relatedTarget`이 뿌리 안인가(초점이 부품 밖으로 나갔나) |
+| `relatedNone` | `relatedTarget`이 없는가. focusout이면 초점이 문서 밖(창 전환)이나 body로 갔다. 넘침 목록은 이때 상자를 열어 둔다 |
 | `targetParts` | 대상에서 듣개를 단 요소까지 올라가며 만난 부위 이름(가까운 것부터) |
 | `value` | 대상의 `value` |
 | `focusVisible` | 대상이 `:focus-visible`인가(키보드 초점). 호버 카드가 포인터 초점에는 열지 않는다 |
@@ -265,7 +266,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 2단계 검토 반영 | Dialog 부위 `cancel` 추가. alertdialog의 첫 초점이 「발의 첫 닫는 단추」에서 「`data-autofocus` → `cancel` 부위 → 상자 자체」로 바뀜 | 위험 확인 대화상자의 취소 단추에 `data-cherrie-part="cancel"`을 단다. 없으면 초점이 상자로 간다 |
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
-| 7단계 float | 이벤트 `pointerenter`·`pointerleave`, `event.pointerType`, `info.focusVisible`. 이벤트 `pointermove`·`pointerup`·`pointercancel`, `event.pointerId`·`button`·`clientY`·`timeStamp`, `info.inField`. 효과 `listen-key`·`unlisten`·`clipboard`·`select-text`·`pointer-capture`, `show-popover`의 `raise`, `scroll-top`의 `top`, 바닐라 전용 `into-modal`·`place`(실행기 `io.ownsDom`). Dialog 기계의 `extend`(덧대는 부품의 상태·전이·속성·API·제어 값)와 Esc·막 누르기 닫기 요청의 `via`. 찾기 `{ attr, anywhere, owner }`·`{ sibling: "previous" }`. 떠 있는 층 공용 `core/float.js`(Menu·Combobox도 씀). 생성기가 명세를 `hover-card` → `hoverCard`처럼 낙타 꼴 이름으로 가져온다 | 직접 그리는 연결 층은 `onPointerEnter`·`onPointerLeave`·`onPointerMove`·`onPointerUp`·`onPointerCancel`을 잇고 `pointerType`·`pointerId`·`button`·`clientY`·`timeStamp`·`focusVisible`·`inField`를 채운다. 효과 실행기를 같은 판으로 올린다 |
+| 7단계 float | 이벤트 `pointerenter`·`pointerleave`, `event.pointerType`, `info.focusVisible`. 이벤트 `pointermove`·`pointerup`·`pointercancel`, `event.pointerId`·`button`·`clientY`·`timeStamp`, `info.inField`·`relatedNone`. 효과 `listen-key`·`unlisten`·`clipboard`·`select-text`·`pointer-capture`, `show-popover`의 `raise`, `scroll-top`의 `top`, 바닐라 전용 `into-modal`·`place`(실행기 `io.ownsDom`). Dialog 기계의 `extend`(덧대는 부품의 상태·전이·속성·API·제어 값)와 Esc·막 누르기 닫기 요청의 `via`. 찾기 `{ attr, anywhere, owner }`·`{ sibling: "previous" }`. 떠 있는 층 공용 `core/float.js`(Menu·Combobox도 씀). 생성기가 명세를 `hover-card` → `hoverCard`처럼 낙타 꼴 이름으로 가져온다 | 직접 그리는 연결 층은 `onPointerEnter`·`onPointerLeave`·`onPointerMove`·`onPointerUp`·`onPointerCancel`을 잇고 `pointerType`·`pointerId`·`button`·`clientY`·`timeStamp`·`focusVisible`·`inField`·`relatedNone`을 채운다. 효과 실행기를 같은 판으로 올린다 |
 | 7단계 묶음 D | 효과 `measure`·`observe`·`unobserve`와 타입 `Measure`·`ScrollState` 추가. `ControlSpec.type`에 `"number"` 추가(Pagination `page`, Stepper `step`, OverflowList `count`) | 실행기를 이 판으로 올린다. 모르는 효과는 오류를 던진다 |
 
 ## 요소를 그리는 연결 층(React·Vue)

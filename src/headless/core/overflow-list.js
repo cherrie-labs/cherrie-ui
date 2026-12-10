@@ -15,6 +15,12 @@ import { createAnchor, placeEffect } from "./float.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").ControlSpec<OverflowState>} OverflowControl */
+/** @typedef {import("./contract").Measure} Measure */
+/** @typedef {import("./contract").ItemData} ItemData */
+/** @typedef {(e: MachineEvent) => void} Send */
 
 /**
  * @typedef {{
@@ -23,10 +29,11 @@ import { createAnchor, placeEffect } from "./float.js";
  * }} OverflowState
  */
 
+/** @type {Record<string, OverflowControl>} */
 const CONTROLS = {
   /** 줄에 둔 항목 수. 사용자 조작으로 바뀌지 않고 폭을 잴 때마다 바뀐다. React 작성자는 onCountChange 로 받아 항목을 자리에 그린다 */
   count: {
-    type: /** @type {const} */ ("number"),
+    type: "number",
     get: s => s.count,
     set: v => ({ type: "set-count", count: v }),
     normalize: v => Math.max(0, Math.floor(Number(v) || 0)),
@@ -58,6 +65,7 @@ export const overflowList = {
   create: init => createOverflowList(init)
 };
 
+/** @param {unknown} v @returns {number | null} */
 const toMax = v => {
   if (v == null || v === "") return null;
   const n = Number(v);
@@ -88,6 +96,7 @@ export function fitCount(s) {
 export function createOverflowList(init) {
   const anchor = createAnchor(init);
   const panelId = init.ids.panel || idFor(init, "overflow-panel");
+  /** @param {ItemData[] | undefined} items @returns {string[]} */
   const keysOf = items => (items || []).map(it => it.key);
 
   /** @type {OverflowState} */
@@ -101,18 +110,23 @@ export function createOverflowList(init) {
     measured: false
   };
 
+  /** @param {Effect[]} fx */
   function remeasure(fx) {
     fx.push({ type: "measure", target: ref("track"), css: ["column-gap", "padding-left", "padding-right"], then: { type: "ol-track" } });
     fx.push({ type: "measure", target: ref("more"), then: { type: "ol-more" } });
     fx.push({ type: "measure", target: ref("item"), then: { type: "ol-items" } });
   }
+  /** @param {Effect[]} fx */
   function watch(fx) {
     // 크기 알림은 ResizeObserver 안에서 오므로 다음 차례로 미룬다(같은 차례에 옮기면 알림이 되돌아 돈다)
     fx.push({ type: "observe", id: "ol-size", on: "resize", target: ref("track"), then: { type: "ol-resize" } });
     fx.push({ type: "observe", id: "ol-items", on: "resize", target: ref("item"), then: { type: "ol-resize" } });
     fx.push({ type: "observe", id: "ol-more", on: "resize", target: ref("more"), then: { type: "ol-resize" } });
   }
-  /** 개수를 다시 정하고, 바뀌었으면 원본 항목을 옮긴다(바닐라). 남은 것이 없으면 상자를 닫는다 */
+  /**
+   * 개수를 다시 정하고, 바뀌었으면 원본 항목을 옮긴다(바닐라). 남은 것이 없으면 상자를 닫는다
+   * @param {OverflowState} s @param {Effect[]} fx @returns {OverflowState}
+   */
   function settle(s, fx) {
     if (!s.measured) return s;
     const count = fitCount(s);
@@ -129,7 +143,7 @@ export function createOverflowList(init) {
     return { ...s, count };
   }
 
-  /** @param {OverflowState} s */
+  /** @param {OverflowState} s @param {MachineEvent} e @param {Effect[]} fx @returns {OverflowState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "ol-start":
@@ -143,23 +157,24 @@ export function createOverflowList(init) {
         remeasure(fx);
         return s;
       case "ol-track": {
-        const b = /** @type {any} */ (e.boxes)[0];
+        const b = /** @type {Measure[]} */ (e.boxes)[0];
         if (!b) return s;
-        const px = v => parseFloat(v) || 0;
+        /** @param {string | undefined} v */
+        const px = v => parseFloat(v || "") || 0;
         return { ...s, gap: px(b.css["column-gap"]), avail: b.clientWidth - px(b.css["padding-left"]) - px(b.css["padding-right"]) };
       }
       case "ol-more": {
-        const b = /** @type {any} */ (e.boxes)[0];
+        const b = /** @type {Measure[]} */ (e.boxes)[0];
         // 숨은 단추는 0 이다. 한 번 보였을 때 잰 폭을 기억한다
         return b && b.rect.width > 0 ? { ...s, moreW: b.rect.width } : s;
       }
       case "ol-items": {
-        const boxes = /** @type {any[]} */ (e.boxes);
+        const boxes = /** @type {Measure[]} */ (e.boxes);
         const widths = s.keys.map((k, i) => { const b = boxes[i]; return b && b.rect.width > 0 ? b.rect.width : s.widths[i] || 0; });
         return settle({ ...s, widths, measured: true }, fx);
       }
       case "set-count":
-        return { ...s, count: e.count };
+        return { ...s, count: /** @type {number} */ (e.count) };
       case "toggle": {
         const isOpen = e.newState === "open";
         if (isOpen) {
@@ -171,8 +186,8 @@ export function createOverflowList(init) {
         return { ...s, open: isOpen };
       }
       case "focusout":
-        // 초점이 부품 밖으로 나가면 상자를 닫는다(상자 안은 뿌리 안이다). 옛 스크립트는 relatedTarget 이 없을 때(바깥 누르기·창 전환) 닫지 않았다.
-        // 계약의 info 는 「없음」을 따로 알리지 않으므로 그때도 닫는다: 바깥 누르기는 popover 가 어차피 닫고, 창 전환 뒤에는 닫혀 있다(옛 것은 열려 있다)
+        // 초점이 부품 안의 다른 곳이 아닌 요소로 옮겨 가면 상자를 닫는다(상자 안은 뿌리 안이다). relatedTarget 이 없으면(창 전환, 초점 없는 곳 누르기)
+        // 옛 스크립트처럼 둔다: 창 전환 뒤 돌아와도 열려 있고, 바깥 누르기는 popover 가 스스로 닫는다
         if (e.outside && s.open) fx.push({ type: "hide-popover", target: ref("panel") });
         return s;
       case "close":
@@ -186,7 +201,7 @@ export function createOverflowList(init) {
         return s;
       case "$items": {
         if (e.part !== "item") return s;
-        const keys = keysOf(/** @type {any} */ (e.items));
+        const keys = keysOf(/** @type {ItemData[]} */ (e.items));
         if (keys.join() === s.keys.join()) return s;
         // 항목이 바뀌었다: 새 항목도 지켜보고 다시 잰다
         watch(fx);
@@ -194,7 +209,7 @@ export function createOverflowList(init) {
         return { ...s, keys };
       }
       case "$options": {
-        const max = toMax(/** @type {any} */ (e.options).max);
+        const max = toMax(/** @type {Record<string, unknown>} */ (e.options).max);
         return max === s.max ? s : settle({ ...s, max }, fx);
       }
       default:
@@ -203,16 +218,16 @@ export function createOverflowList(init) {
   }
 
   // 상자로 간 항목 수. 항목이 아직 등록되지 않았는데(SSR·첫 그림) 제어 count 가 더 크면 0 으로 본다
-  /** @param {OverflowState} s */
+  /** @param {OverflowState} s @returns {number} */
   const rest = s => Math.max(0, s.keys.length - s.count);
 
-  /** @param {OverflowState} s */
+  /** @param {OverflowState} s @param {string} part @param {string | undefined} key @param {Send} send */
   function props(s, part, key, send) {
     const remaining = rest(s);
     switch (part) {
       case "root":
         return bundle({}, {
-          focusout: (ev, info) => send({ type: "focusout", outside: !info.relatedInside })
+          focusout: (ev, info) => send({ type: "focusout", outside: !info.relatedInside && !info.relatedNone })
         });
       case "more":
         return bundle({
@@ -233,7 +248,7 @@ export function createOverflowList(init) {
     }
   }
 
-  /** @param {OverflowState} s */
+  /** @param {OverflowState} s @param {string} part @returns {string[] | undefined} */
   function children(s, part) {
     if (part !== "more") return undefined;
     return [`+${rest(s)}`];

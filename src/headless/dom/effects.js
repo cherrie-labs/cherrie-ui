@@ -12,10 +12,13 @@ export const TABBABLE = 'a[href],button:not([disabled]),input:not([disabled]),se
 /** 끌기를 시작하지 않는 자리: 입력 칸과 작성자가 data-no-drag 를 단 요소. EventInfo.inField 가 이것으로 정해진다 */
 export const FIELD = "input,textarea,select,[contenteditable]:not([contenteditable=\"false\"]),[data-no-drag]";
 
-/** 이벤트 대상이 듣개를 단 요소(el) 안에서 입력 칸 안에 있나 */
+/**
+ * 이벤트 대상이 듣개를 단 요소(el) 안에서 입력 칸 안에 있나
+ * @param {EventTarget | null | undefined} target @param {Element | null | undefined} el
+ */
 export function inField(target, el) {
   try {
-    const f = target && target.nodeType === 1 ? target.closest(FIELD) : null;
+    const f = target && /** @type {Node} */ (target).nodeType === 1 ? /** @type {Element} */ (target).closest(FIELD) : null;
     return !!f && (!el || el.contains(f));
   } catch { return false; }
 }
@@ -41,22 +44,29 @@ export function createEffectRunner(io) {
   const keyListeners = new Map();
   let dead = false;
 
-  /** @returns {any} */
+  /** @param {Ref | null | undefined} r @returns {any} */
   const one = r => {
     const v = r ? io.resolve(r) : null;
     return Array.isArray(v) ? v[0] || null : v || null;
   };
-  /** @returns {any[]} */
+  /** @param {Ref | null | undefined} r @returns {any[]} */
   const all = r => {
     const v = r ? io.resolve(r) : null;
     return Array.isArray(v) ? v : v ? [v] : [];
   };
+  /** @param {MachineEvent | undefined} e */
   const send = e => { if (!dead && e) io.send(e); };
+  /** @param {Element | null | undefined} box @param {Node | null | undefined} el */
   const within = (box, el) => !!box && !!el && (box === el || box.contains(el));
 
-  /** 전역 document·window 대신 요소가 든 문서와 창을 쓴다(iframe·여러 문서) */
-  const viewOf = el => el.ownerDocument.defaultView;
+  /**
+   * 전역 document·window 대신 요소가 든 문서와 창을 쓴다(iframe·여러 문서)
+   * @param {Element} el
+   * @returns {Window & typeof globalThis}
+   */
+  const viewOf = el => /** @type {Window & typeof globalThis} */ (/** @type {Document} */ (el.ownerDocument).defaultView);
 
+  /** @param {Element} el */
   function reducedMotion(el) {
     const win = viewOf(el);
     return !!win && typeof win.matchMedia === "function" && win.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -68,6 +78,7 @@ export function createEffectRunner(io) {
       const scope = s.within ? one(s.within) : null;
       if (s.within && !scope) continue;
       const excluded = ("exclude" in s && s.exclude ? s.exclude : []).flatMap(all);
+      /** @param {any} el */
       const usable = el => !el.disabled && el.type !== "hidden" && !el.closest("[hidden]") && !excluded.some(x => within(x, el));
       let found = null;
       if (s.match === "autofocus") found = scope && scope.querySelector("[data-autofocus],[autofocus]");
@@ -82,7 +93,10 @@ export function createEffectRunner(io) {
     fb.focus({ preventScroll: !!fx.preventScroll });
   }
 
-  /** anchor positioning 이 없는 브라우저: 기준 요소 아래(자리가 없으면 위)에 둔다 */
+  /**
+   * anchor positioning 이 없는 브라우저: 기준 요소 아래(자리가 없으면 위)에 둔다
+   * @param {HTMLElement} pop @param {Element} anchor
+   */
   function place(pop, anchor) {
     const win = viewOf(pop);
     if (win && win.CSS && win.CSS.supports && win.CSS.supports("anchor-name: --a")) return;
@@ -93,14 +107,22 @@ export function createEffectRunner(io) {
     pop.style.left = `${Math.max(8, Math.min(r.left, vw - p.width - 8))}px`;
   }
 
-  /** 맨 위 모달(:modal). 열린 차례는 실행기가 모른다: 문서 순서의 마지막 모달을 쓴다 */
+  /**
+   * 맨 위 모달(:modal). 열린 차례는 실행기가 모른다: 문서 순서의 마지막 모달을 쓴다
+   * @param {Document} doc
+   * @returns {Element | null}
+   */
   function topModal(doc) {
+    /** @type {Element[]} */
     let list = [];
     try { list = [...doc.querySelectorAll(":modal")]; } catch { list = []; }
     return list[list.length - 1] || null;
   }
 
-  /** 클립보드에 쓰기. 권한 거절·1초 안에 답이 없으면 실패다 */
+  /**
+   * 클립보드에 쓰기. 권한 거절·1초 안에 답이 없으면 실패다
+   * @param {Window | null} win @param {string} text
+   */
   function writeClipboard(win, text) {
     const nav = win && win.navigator;
     if (!(nav && nav.clipboard && nav.clipboard.writeText)) return Promise.reject(new Error("no clipboard"));
@@ -129,7 +151,10 @@ export function createEffectRunner(io) {
     return out;
   }
 
-  /** 스크롤 상태. 창이면 문서 전체 */
+  /**
+   * 스크롤 상태. 창이면 문서 전체
+   * @param {any} box
+   */
   function scrollState(box) {
     if (box.nodeType === 1) {
       return { window: false, scrollTop: box.scrollTop, scrollLeft: box.scrollLeft, clientHeight: box.clientHeight, clientWidth: box.clientWidth, scrollHeight: box.scrollHeight, scrollWidth: box.scrollWidth };
@@ -138,7 +163,10 @@ export function createEffectRunner(io) {
     return { window: true, scrollTop: box.scrollY, scrollLeft: box.scrollX, clientHeight: box.innerHeight, clientWidth: de.clientWidth, scrollHeight: de.scrollHeight, scrollWidth: de.scrollWidth };
   }
 
-  /** 가장 가까운 스크롤 상자(overflow-y auto·scroll), 없으면 창 */
+  /**
+   * 가장 가까운 스크롤 상자(overflow-y auto·scroll), 없으면 창
+   * @param {Element} el
+   */
   function scrollParent(el) {
     const win = viewOf(el);
     for (let p = el.parentElement; p; p = p.parentElement) {
@@ -150,6 +178,7 @@ export function createEffectRunner(io) {
 
   /** 지켜보기: 이름 붙은 것 하나마다 끊는 함수 하나 */
   const watches = new Map();
+  /** @param {string} id */
   function stopWatch(id) {
     const off = watches.get(id);
     if (off) { watches.delete(id); off(); }
@@ -160,6 +189,7 @@ export function createEffectRunner(io) {
     stopWatch(fx.id);
     const targets = all(fx.target);
     const first = targets[0] || null;
+    /** @type {Array<() => void>} */
     const offs = [];
     if (fx.on === "scroll") {
       // 스크롤 상자: 대상 자신(scroller 가 "self"), 대상에서 가장 가까운 스크롤 상자("nearest"), 대상이 없으면 창
@@ -327,6 +357,7 @@ export function createEffectRunner(io) {
       case "emit": {
         const el = one(fx.target);
         if (!el) { send(fx.then); return; }
+        /** @type {Record<string, unknown>} */
         const detail = {};
         Object.entries(fx.detail || {}).forEach(([k, v]) => {
           detail[k] = v && typeof v === "object" && "$part" in v ? one(/** @type {Ref} */ (v)) : v;
@@ -352,6 +383,7 @@ export function createEffectRunner(io) {
         if (!el || keyListeners.has(fx.id)) return;
         const doc = el.ownerDocument;
         const capture = !!fx.capture;
+        /** @param {KeyboardEvent} e */
         const fn = e => {
           if (!fx.keys.includes(e.key)) return;
           if (fx.prevent) { e.preventDefault(); e.stopPropagation(); }

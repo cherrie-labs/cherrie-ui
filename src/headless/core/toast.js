@@ -14,9 +14,14 @@ import { createMachine, flag, ref, bundle, iconSlot, idFor } from "./machine.js"
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
 /** @typedef {import("./contract").VNode} VNode */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").ItemData} ItemData */
 
 /**
  * @typedef {{ label: string, onClick?: () => void }} ToastAction
+ * @typedef {{ tone?: string, duration?: number | string, title?: string, text?: string, action?: { label?: string, onClick?: () => void } }} ToastOptions
+ *   show(opts) 가 받는 것
  * @typedef {{
  *   id: string, tone: string, title: string, text: string, action: ToastAction | null,
  *   duration: number, left: number, started: number, closing: boolean,
@@ -24,6 +29,7 @@ import { createMachine, flag, ref, bundle, iconSlot, idFor } from "./machine.js"
  * @typedef {{ seq: number, items: ToastItem[], triggers: Record<string, string> }} ToastState
  */
 
+/** @type {Record<string, string>} */
 const ICONS = { success: "check-circle", danger: "warning-circle", warning: "warning", info: "info" };
 
 /** @type {ComponentSpec} */
@@ -46,29 +52,40 @@ export const toast = {
 export function createToast(init) {
   const base = idFor(init, "toast");
   /** 단추 열쇠 → 띄울 내용(JSON) */
+  /** @param {ItemData[] | undefined} items */
   const readTriggers = items => Object.fromEntries((items || []).map(it => [it.key, String(it.opts || "")]));
 
   /** @type {ToastState} */
   const initial = { seq: 0, items: [], triggers: readTriggers(init.items.trigger) };
 
+  /** @param {ToastItem} t */
   const listOf = t => (t.tone === "danger" ? "alert" : "status");
+  /** @param {string} id */
   const timerId = id => `toast-${id}`;
 
-  /** 남은 시간만큼 닫힘 타이머를 건다 */
+  /**
+   * 남은 시간만큼 닫힘 타이머를 건다
+   * @param {ToastItem} t @param {number} now @param {Effect[]} fx
+   * @returns {ToastItem}
+   */
   function start(t, now, fx) {
     if (!t.duration || t.closing) return t;
     fx.push({ type: "timer", id: timerId(t.id), ms: t.left, then: { type: "dismiss", id: t.id } });
     return { ...t, started: now };
   }
 
+  /** @param {ToastState} s @param {string} id @param {(t: ToastItem) => ToastItem} fn */
   const update = (s, id, fn) => ({ ...s, items: s.items.map(t => (t.id === id ? fn(t) : t)) });
 
-  /** @param {ToastState} s */
+  /**
+   * @param {ToastState} s @param {MachineEvent} e @param {Effect[]} fx
+   * @returns {ToastState}
+   */
   function transition(s, e, fx) {
     switch (e.type) {
       case "show": {
-        const o = /** @type {any} */ (e.opts) || {};
-        const tone = ICONS[o.tone] ? o.tone : "info";
+        const o = /** @type {ToastOptions | undefined} */ (e.opts) || {};
+        const tone = o.tone && ICONS[o.tone] ? o.tone : "info";
         const duration = o.duration != null ? Number(o.duration) || 0 : tone === "danger" ? 0 : 5000;
         const seq = s.seq + 1;
         /** @type {ToastItem} */
@@ -120,13 +137,13 @@ export function createToast(init) {
         return transition(s, { type: "show", opts, now: e.now }, fx);
       }
       case "$items":
-        return e.part === "trigger" ? { ...s, triggers: readTriggers(e.items) } : s;
+        return e.part === "trigger" ? { ...s, triggers: readTriggers(/** @type {ItemData[]} */ (e.items)) } : s;
       default:
         return s;
     }
   }
 
-  /** @param {ToastState} s */
+  /** @param {ToastState} s @param {string} part @param {string | undefined} key @param {(e: MachineEvent) => void} send */
   function props(s, part, key, send) {
     switch (part) {
       case "root":
@@ -145,7 +162,7 @@ export function createToast(init) {
   /**
    * 토스트 하나
    * @param {ToastItem} t
-   * @param {(e: any) => void} send
+   * @param {(e: MachineEvent) => void} send
    * @returns {VNode}
    */
   function view(t, send) {
@@ -190,6 +207,7 @@ export function createToast(init) {
     children: (s, part, send) => (part === "status" || part === "alert" ? s.items.filter(t => listOf(t) === part).map(t => view(t, send)) : undefined),
     api: send => ({
       /** 띄우고 { id, close } 를 돌려준다(옛 스크립트는 { el, close }) */
+      /** @param {ToastOptions} [opts] */
       show: opts => {
         send({ type: "show", opts, now: Date.now() });
         const st = /** @type {ToastState} */ (m.getState());

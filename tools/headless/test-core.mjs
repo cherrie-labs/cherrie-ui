@@ -1120,6 +1120,8 @@ test('OverflowList: 상자는 popover 로 열고 열리면 상자에 초점, 닫
   assert.equal(m.props('more').attrs['aria-expanded'], 'true');
   fire(m, 'root', 'focusout', ev(), info({ relatedInside: true }));
   assert.deepEqual(m.takeEffects(), [], '상자 안으로 옮긴 초점은 닫지 않는다');
+  fire(m, 'root', 'focusout', ev(), info({ relatedInside: false, relatedNone: true }));
+  assert.deepEqual(m.takeEffects(), [], '초점이 문서 밖(창 전환)이나 body 로 가면 옛 스크립트처럼 열어 둔다');
   fire(m, 'root', 'focusout', ev(), info({ relatedInside: false }));
   assert.deepEqual(types(m.takeEffects()), ['hide-popover']);
   fire(m, 'panel', 'toggle', ev({ newState: 'closed' }));

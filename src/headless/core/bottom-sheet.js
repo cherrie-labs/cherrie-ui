@@ -16,6 +16,15 @@ import { createDialog, PARTS as DIALOG_PARTS } from "./dialog.js";
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
 /** @typedef {import("./contract").PropBundle} PropBundle */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").Measure} Measure */
+/** @typedef {import("./contract").ScrollState} ScrollState */
+/** @typedef {import("./contract").AttrValue} AttrValue */
+/** @typedef {import("./contract").NeutralEvent} NeutralEvent */
+/** @typedef {import("./contract").EventInfo} EventInfo */
+/** @typedef {import("./dialog.js").ExtState} ExtState */
+/** @typedef {(e: MachineEvent) => void} Send */
 
 const DRAG_START = 6;
 const GRABBER_LABEL = "시트 높이 바꾸기";
@@ -26,8 +35,13 @@ const GRABBER_LABEL = "시트 높이 바꾸기";
  *   fromBody: boolean, scroll0: number, active: boolean, touch: boolean, y: number | null
  * }} Drag
  * @typedef {{ O: number, H: number, modal: boolean }} Box
+ * @typedef {ExtState & {
+ *   snap: "half" | "full", dismissible: boolean, grabberLabel: string,
+ *   box: Box | null, bodyTop: number, drag: Drag | null, swallow: boolean
+ * }} SheetState
  */
 
+/** @type {Record<string, import("./contract").PartSpec>} */
 const PARTS = {
   ...DIALOG_PARTS,
   /** 끌기 손잡이 단추. 누르면 높이 단계를 바꾼다 */
@@ -35,7 +49,7 @@ const PARTS = {
 };
 
 /**
- * @type {Record<string, import("./contract").ControlSpec>}
+ * @type {Record<string, import("./contract").ControlSpec<SheetState>>}
  * 제어 값: Dialog 와 같은 open, 그리고 높이 단계 snap(React 는 snap·defaultSnap·onSnapChange). 바닐라는 뿌리의 data-snap 으로 시작한다.
  * 제어 중인 snap 을 사용자가 바꾸면(손잡이·끌기) 단계만 되돌리고 나머지(끌기 끝, 포인터 놓기)는 그대로 둔다. 바뀌지 않았으니 snap 이벤트도 내지 않는다
  */
@@ -62,7 +76,11 @@ export const bottomSheet = {
   create: init => createBottomSheet(init)
 };
 
-/** 두 속성 묶음을 합친다(뒤의 것이 이긴다) */
+/**
+ * 두 속성 묶음을 합친다(뒤의 것이 이긴다)
+ * @param {PropBundle | null} base @param {Record<string, AttrValue>} [attrs]
+ * @param {PropBundle["on"]} [on] @param {Record<string, string | null>} [style] @returns {PropBundle}
+ */
 function merge(base, attrs = {}, on = {}, style) {
   const b = base || bundle();
   const st = b.style || style ? { ...(b.style || {}), ...(style || {}) } : undefined;
@@ -71,24 +89,25 @@ function merge(base, attrs = {}, on = {}, style) {
 
 /** @param {MachineInit} init */
 export function createBottomSheet(init) {
-  const o = /** @type {any} */ (init.options);
+  const o = init.options;
   const panel = ref("panel"), body = ref("body");
-  /** @type {any} */
+  /** @type {(ReturnType<typeof createDialog>) | null} */
   let machine = null;
 
-  /** 단계의 --_y. 아직 재지 않았거나 가운데 상자면 null */
+  /** 단계의 --_y. 아직 재지 않았거나 가운데 상자면 null @param {SheetState} s @param {string} name @returns {number | null} */
   const yFor = (s, name) => {
     const b = s.box;
     if (!b || b.modal || !b.O) return null;
     return name === "full" ? 0 : Math.max(0, b.H - Math.round(b.O * 0.5));
   };
 
+  /** @param {Effect[]} fx */
   function remeasure(fx) {
     fx.push({ type: "measure", target: ref("root"), then: { type: "sheet-box", which: "root" } });
     fx.push({ type: "measure", target: panel, css: ["translate"], then: { type: "sheet-box", which: "panel" } });
   }
 
-  /** 열림이 시작·끝날 때 재기와 지켜보기를 붙이고 뗀다 */
+  /** 열림이 시작·끝날 때 재기와 지켜보기를 붙이고 뗀다 @param {SheetState} prev @param {SheetState} next @param {Effect[]} fx @returns {SheetState} */
   function sync(prev, next, fx) {
     const was = prev.status === "open", now = next.status === "open";
     if (!was && now) {
@@ -105,21 +124,28 @@ export function createBottomSheet(init) {
     return next;
   }
 
+  /** @param {SheetState} s @param {unknown} name @param {Effect[]} fx @returns {SheetState} */
   function setSnap(s, name, fx) {
     const snap = name === "full" ? "full" : "half";
     fx.push({ type: "emit", target: ref("root"), name: "cherrie-bottom-sheet:snap", detail: { snap } });
     return { ...s, snap };
   }
 
+  /**
+   * @param {SheetState} s @param {MachineEvent} e @param {Effect[]} fx
+   * @param {(e?: MachineEvent, s?: ExtState) => ExtState} base Dialog 의 전이. 덧댄 칸은 그대로 지나간다
+   * @returns {SheetState}
+   */
   function transition(s, e, fx, base) {
+    const dialogNext = /** @param {MachineEvent} [ev] @param {SheetState} [st] */ (ev, st) => /** @type {SheetState} */ (base(ev, st));
     switch (e.type) {
       case "close":
         // 닫을 수 없는 시트: Esc·막 누르기로 온 닫기 요청은 받지 않는다
         if (e.via && !s.dismissible) return s;
-        return sync(s, base(), fx);
+        return sync(s, dialogNext(), fx);
       case "$options": {
-        const next = sync(s, base(), fx);
-        const opts = /** @type {any} */ (e.options);
+        const next = sync(s, dialogNext(), fx);
+        const opts = /** @type {Record<string, unknown>} */ (e.options);
         const dismissible = String(opts.dismissible) !== "false";
         const label = opts.grabberLabel;
         const grabberLabel = label != null && label !== GRABBER_LABEL ? String(label) : next.grabberLabel;
@@ -131,23 +157,23 @@ export function createBottomSheet(init) {
         if (s.status === "open") remeasure(fx);
         return s;
       case "sheet-box": {
-        const m = /** @type {any} */ (e.boxes)[0];
+        const m = /** @type {Measure[]} */ (e.boxes)[0];
         if (!m) return s;
         const b = s.box || { O: 0, H: 0, modal: false };
         const box = e.which === "root" ? { ...b, O: m.clientHeight } : { ...b, H: m.offsetHeight, modal: m.css.translate === "none" };
         return s.box && box.O === b.O && box.H === b.H && box.modal === b.modal ? s : { ...s, box };
       }
       case "sheet-scroll": {
-        const top = /** @type {any} */ (e.scroll).scrollTop;
+        const top = /** @type {ScrollState} */ (e.scroll).scrollTop;
         return top === s.bodyTop ? s : { ...s, bodyTop: top };
       }
       case "drag-down": {
-        if (s.status !== "open" || !s.box || s.box.modal || e.button > 0 || e.inField) return s;
+        if (s.status !== "open" || !s.box || s.box.modal || Number(e.button) > 0 || e.inField) return s;
         const y = yFor(s, s.snap);
         if (y == null) return s;
         /** @type {Drag} */
         const drag = {
-          id: e.pointerId, y0: e.clientY, last: e.clientY, lastT: e.t, v: 0, base: y,
+          id: Number(e.pointerId), y0: Number(e.clientY), last: Number(e.clientY), lastT: Number(e.t), v: 0, base: y,
           fromBody: !!e.fromBody, scroll0: s.bodyTop, active: false, touch: e.pointerType === "touch", y: null
         };
         return { ...s, drag };
@@ -155,9 +181,11 @@ export function createBottomSheet(init) {
       case "drag-move": {
         const d = s.drag;
         if (!d || e.pointerId !== d.id) return s;
-        const dy = e.clientY - d.y0;
-        const v = e.t - d.lastT > 0 ? (e.clientY - d.last) / (e.t - d.lastT) : d.v;
-        let next = { ...d, v, last: e.clientY, lastT: e.t };
+        const cy = Number(e.clientY), t = Number(e.t);
+        const dy = cy - d.y0;
+        const v = t - d.lastT > 0 ? (cy - d.last) / (t - d.lastT) : d.v;
+        /** @type {Drag} */
+        let next = { ...d, v, last: cy, lastT: t };
         if (!d.active) {
           if (Math.abs(dy) < DRAG_START) return { ...s, drag: next };
           if (d.fromBody) {
@@ -172,7 +200,7 @@ export function createBottomSheet(init) {
           next = { ...next, active: true };
           fx.push({ type: "pointer-capture", target: panel, pointerId: d.id });
         }
-        const closed = s.box.H, half = yFor(s, "half") || 0;
+        const closed = s.box ? s.box.H : 0, half = yFor(s, "half") || 0;
         let y = Math.min(Math.max(d.base + dy, 0), closed);
         if (!s.dismissible && y > half) y = half;
         return { ...s, drag: { ...next, y } };
@@ -185,7 +213,7 @@ export function createBottomSheet(init) {
         // 끌고 난 뒤 같은 차례에 오는 click 을 삼킨다
         fx.push({ type: "timer", id: "sheet-swallow", ms: 0, then: { type: "swallow-end" } });
         const st = { ...s, drag: null, swallow: true };
-        const full = 0, half = yFor(s, "half") || 0, closed = s.box.H;
+        const full = 0, half = yFor(s, "half") || 0, closed = s.box ? s.box.H : 0;
         const y = d.y != null ? d.y : d.base;
         const proj = y + d.v * 200; // 지금 속도가 200ms 더 이어졌을 때의 자리
         const targets = [{ n: "full", y: full }, { n: "half", y: half }];
@@ -193,23 +221,27 @@ export function createBottomSheet(init) {
         let best = targets[0];
         targets.forEach(t => { if (Math.abs(t.y - proj) < Math.abs(best.y - proj)) best = t; });
         if (best.n === "close" && d.base === full && y < half + (closed - half) / 2) best = targets[1];
-        if (best.n === "close") return sync(s, base({ type: "close" }, st), fx);
+        if (best.n === "close") return sync(s, dialogNext({ type: "close" }, st), fx);
         return setSnap(st, best.n, fx);
       }
       case "swallow-end":
         return s.swallow ? { ...s, swallow: false } : s;
       default:
-        return sync(s, base(), fx);
+        return sync(s, dialogNext(), fx);
     }
   }
 
-  /** @returns {PropBundle | null} */
+  /**
+   * @param {SheetState} s @param {string} part @param {string | undefined} key @param {Send} send @param {PropBundle | null} base
+   * @returns {PropBundle | null}
+   */
   function props(s, part, key, send, base) {
     switch (part) {
       case "root":
         return merge(base, { "data-snap": s.snap, "data-dragging": flag(!!(s.drag && s.drag.active)) });
       case "panel": {
         const y = s.drag && s.drag.active && s.drag.y != null ? s.drag.y : yFor(s, s.snap);
+        /** @param {string} type @returns {(ev: NeutralEvent, info: EventInfo) => void} */
         const pointer = type => (ev, info) => send({
           type, pointerId: ev.pointerId, clientY: ev.clientY, button: ev.button, pointerType: ev.pointerType,
           t: ev.timeStamp, inField: !!info.inField, fromBody: info.targetParts.includes("body")
@@ -219,7 +251,7 @@ export function createBottomSheet(init) {
           pointermove: (ev, info) => {
             pointer("drag-move")(ev, info);
             // 끄는 중이면 손가락 스크롤·글자 고르기를 막는다
-            const now = machine && machine.getState();
+            const now = machine && /** @type {SheetState} */ (machine.getState());
             if (now && now.drag && now.drag.active) ev.preventDefault();
           },
           pointerup: pointer("drag-up"),
@@ -268,6 +300,7 @@ export function createBottomSheet(init) {
         fallback: panel, preventScroll: true
       }),
       api: (send, get) => ({
+        /** @param {string} [n] */
         snap: n => { if (n) send({ type: "snap", snap: n }); return get().snap; },
         isOpen: () => get().status === "open"
       })

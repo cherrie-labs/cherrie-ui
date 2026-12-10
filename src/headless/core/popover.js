@@ -9,6 +9,8 @@ import { createAnchor, placeEffect } from "./float.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
 
 /**
  * @typedef {{ open: boolean, byKeyboard: boolean, popover: string, tabindex: string | null }} PopoverState
@@ -55,7 +57,12 @@ export function createPopover(init) {
     tabindex: /** @type {string | null} */ (init.options.tabindex) ?? null
   };
 
-  /** @param {PopoverState} s */
+  /**
+   * @param {PopoverState} s
+   * @param {MachineEvent} e
+   * @param {Effect[]} fx
+   * @returns {PopoverState}
+   */
   function transition(s, e, fx) {
     switch (e.type) {
       case "open":
@@ -83,7 +90,7 @@ export function createPopover(init) {
         return { ...s, open: isOpen, byKeyboard: false };
       }
       case "$options": {
-        const o = /** @type {any} */ (e.options);
+        const o = /** @type {Record<string, string | null | undefined>} */ (e.options);
         return { ...s, popover: o.popover || "auto", tabindex: o.tabindex ?? null };
       }
       default:
@@ -91,7 +98,12 @@ export function createPopover(init) {
     }
   }
 
-  /** @param {PopoverState} s */
+  /**
+   * @param {PopoverState} s
+   * @param {string} part
+   * @param {string | undefined} key
+   * @param {(e: MachineEvent) => void} send
+   */
   function props(s, part, key, send) {
     switch (part) {
       case "root":
