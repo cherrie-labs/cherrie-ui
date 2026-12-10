@@ -106,7 +106,7 @@ const DialogClose = defineComponent({
   }
 });
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(alert, variant, open)·v-model 값(open)·on<사건> 을 받는다 */
+/** 공급자. DOM 을 그리지 않는다. 옵션(alert, variant, sheet, open)·v-model 값(open)·on<사건> 을 받는다 */
 export const Dialog = defineComponent({
   name: "Dialog",
   inheritAttrs: false,

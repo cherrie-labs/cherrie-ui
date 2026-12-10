@@ -81,7 +81,7 @@ const DialogClose = React.forwardRef(function DialogClose({ className, children,
 });
 DialogClose.displayName = "Dialog.Close";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(alert, variant, open)·제어 값(open)·on<사건> 을 prop 으로 받는다 */
+/** 공급자. DOM 을 그리지 않는다. 옵션(alert, variant, sheet, open)·제어 값(open)·on<사건> 을 prop 으로 받는다 */
 export function Dialog(props) {
   return h(H, props);
 }

@@ -19,6 +19,7 @@ import { particle } from "./text.js";
  *   status: "closed" | "open" | "closing",
  *   variant: "dialog" | "drawer",
  *   alert: boolean,
+ *   sheet: boolean,
  *   label: string,
  *   openers: Record<string, { haspopup?: string }>,
  *   backdropDown: boolean,
@@ -74,6 +75,9 @@ function makeSpec(name, variant) {
       // 위험 확인: 뿌리(<dialog>) 또는 상자의 role=alertdialog. 위험 단추의 클래스는 읽지 않는다
       alert: { any: [{ attr: "role", equals: "alertdialog" }, { part: "panel", attr: "role", equals: "alertdialog" }] },
       variant: { attr: "data-variant", default: variant },
+      // 좁은 화면에서 바닥 시트 꼴로 뜨는 대화상자(디자인의 cherrie-overlay--sheet 와 함께 단다). 코어가 뿌리에 data-sheet-form 으로 다시 적어(FilterBar 의 data-sheet 와 다른 속성),
+      // 안의 부품(Select)이 클래스를 읽지 않고 「이미 시트 안」을 안다. React 는 <Dialog sheet>
+      sheet: { attr: "data-sheet-form", present: true },
       // 브라우저의 실제 열림(open 속성). 앱이 showModal()·close() 를 직접 불러도 따라간다
       open: { attr: "open", present: true }
     },
@@ -114,6 +118,7 @@ export function dialogDef(init, holder) {
     status: init.options.open ? "open" : "closed",
     variant,
     alert: !!init.options.alert,
+    sheet: !!init.options.sheet,
     label: init.label || "",
     openers: Object.fromEntries((init.items.opener || []).map(it => [it.key, { haspopup: /** @type {string} */ (it.haspopup) }])),
     backdropDown: false,
@@ -200,7 +205,7 @@ export function dialogDef(init, holder) {
       }
       case "$options": {
         const o = /** @type {any} */ (e.options);
-        const next = { ...s, alert: !!o.alert };
+        const next = { ...s, alert: !!o.alert, sheet: !!o.sheet };
         // 앱이 showModal() 로 직접 열었다: 이미 열렸으니 열기 효과 없이 열림으로 맞추고 첫 초점·쌓임·알림은 한다
         if (o.open === true && s.status === "closed") return openIt(next, fx, true);
         // 앱이 close() 로 직접 닫았다(움직임 없이). 닫힘 알림은 브라우저의 close 사건이 낸다
@@ -224,7 +229,8 @@ export function dialogDef(init, holder) {
         const pos = s.pos;
         const attrs = {
           "data-open": flag(s.status !== "closed"),
-          "data-closing": flag(s.status === "closing")
+          "data-closing": flag(s.status === "closing"),
+          "data-sheet-form": flag(!!s.sheet)
         };
         /** @type {Record<string, string | null> | undefined} */
         let style;

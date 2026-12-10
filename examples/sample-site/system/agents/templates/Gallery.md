@@ -274,7 +274,7 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 </main>
 
 <!-- 크게 보기: 대화상자(Dialog --lg). 480px 미만에서는 아래에서 올라오는 시트가 된다 -->
-<dialog class="cherrie-overlay cherrie-overlay--sheet" id="gl-viewer" data-cherrie="dialog" aria-labelledby="gl-v-title">
+<dialog class="cherrie-overlay cherrie-overlay--sheet" id="gl-viewer" data-cherrie="dialog" data-sheet-form aria-labelledby="gl-v-title">
   <div class="cherrie-dialog cherrie-dialog--lg">
     <div class="cherrie-dialog__head">
       <h2 class="cherrie-dialog__title" id="gl-v-title">사진</h2>

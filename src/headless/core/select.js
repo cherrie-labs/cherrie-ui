@@ -35,8 +35,8 @@ import { navigate, typeahead, listboxNodes } from "./listbox.js";
 const TYPE_MS = 600;
 /** 바닥 시트로 여는 화면: 휴대폰 폭(639.98px 이하)의 손가락 화면 */
 const PHONE = "(max-width: 639.98px) and (pointer: coarse)";
-/** 이미 바닥 시트 모양으로 뜬 층. 이 안의 Select 는 시트를 겹쳐 쌓지 않는다 */
-const SHEET_LIKE = '[data-cherrie~="bottom-sheet"], [data-cherrie~="drawer"], [data-cherrie~="mobile-menu"]';
+/** 이미 바닥 시트 모양으로 뜬 층. 이 안의 Select 는 시트를 겹쳐 쌓지 않는다. 시트 꼴 대화상자는 Dialog 코어가 뿌리에 적는 data-sheet-form 으로 안다(클래스를 읽지 않는다) */
+const SHEET_LIKE = '[data-cherrie~="bottom-sheet"], [data-cherrie~="drawer"], [data-cherrie~="mobile-menu"], [data-cherrie~="dialog"][data-sheet-form]';
 
 /** @type {ComponentSpec} */
 export const select = {
@@ -237,7 +237,7 @@ export function createSelect(init) {
       case "media":
         return s.phone === !!e.matches ? s : { ...s, phone: !!e.matches };
       case "mount":
-        fx.push({ type: "watch-media", id: "select-phone", target: ref("root"), query: PHONE, then: { type: "media" } });
+        fx.push({ type: "observe", id: "select-phone", on: "media", target: ref("root"), query: PHONE, then: { type: "media" } });
         return s;
       case "trigger-out":
         return close(s, fx, false);

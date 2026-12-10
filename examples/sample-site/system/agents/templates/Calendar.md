@@ -370,7 +370,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
   </dialog>
 </div>
 
-<dialog class="cherrie-overlay cherrie-overlay--sheet" id="cal-dlg" data-cherrie="dialog" aria-labelledby="cal-dlg-t">
+<dialog class="cherrie-overlay cherrie-overlay--sheet" id="cal-dlg" data-cherrie="dialog" data-sheet-form aria-labelledby="cal-dlg-t">
   <div class="cherrie-dialog"><form id="cal-form" data-cherrie="field-validate" novalidate>
     <div class="cherrie-dialog__head">
       <h2 class="cherrie-dialog__title" id="cal-dlg-t">새 일정</h2>

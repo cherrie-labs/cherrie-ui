@@ -115,6 +115,15 @@ test('Dialog: 닫기 → data-closing 과 나가는 움직임, 끝나면 모달 
   assert.equal(done[0].name, 'cherrie-dialog:close');
 });
 
+test('Dialog: 시트 꼴 표지(옵션 sheet)를 뿌리에 data-sheet-form 으로 다시 적는다. 안의 Select 가 클래스 대신 이것을 읽는다', () => {
+  const m = dialog.create(dlgInit({ options: { variant: 'dialog', alert: false, sheet: true } }));
+  assert.equal(m.props('root').attrs['data-sheet-form'], true);
+  const plain = dialog.create(dlgInit());
+  assert.equal(plain.props('root').attrs['data-sheet-form'], false, '표지가 없으면 지운다');
+  plain.send({ type: '$options', options: { alert: false, sheet: true } });
+  assert.equal(plain.props('root').attrs['data-sheet-form'], true, '앱이 표지를 달면 따른다');
+});
+
 test('Dialog: Esc(cancel)는 기본 동작을 막고 움직임으로 닫는다', () => {
   const m = dialog.create(dlgInit());
   m.api.open(); m.takeEffects();
@@ -872,7 +881,7 @@ test('Select: optgroup 사이에 낀 항목은 원본 차례 그대로, 같은 �
 test('Select: 좁은 손가락 화면이면 바닥 시트를 여는 표시를 누르고, 받는 부품이 없으면 팝업, 닫기는 닫기 단추를 누른다', () => {
   const m = mkSelect();
   m.send({ type: 'mount' });
-  const watch = m.takeEffects().find(f => f.type === 'watch-media');
+  const watch = m.takeEffects().find(f => f.type === 'observe' && f.on === 'media');
   assert.equal(watch.query, '(max-width: 639.98px) and (pointer: coarse)');
   m.send({ ...watch.then, matches: true });
   fire(m, 'trigger', 'pointerdown', ev({ pointerType: 'touch' }));

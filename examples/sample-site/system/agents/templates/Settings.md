@@ -323,7 +323,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 </div>
 </div>
 
-<dialog class="cherrie-overlay cherrie-overlay--sheet" id="st-dlg" data-cherrie="dialog" role="alertdialog" aria-labelledby="st-dlg-t" aria-describedby="st-dlg-d">
+<dialog class="cherrie-overlay cherrie-overlay--sheet" id="st-dlg" data-cherrie="dialog" data-sheet-form role="alertdialog" aria-labelledby="st-dlg-t" aria-describedby="st-dlg-d">
   <div class="cherrie-dialog">
     <div class="cherrie-dialog__head">
       <h2 class="cherrie-dialog__title" id="st-dlg-t">계정을 삭제할까요?</h2>

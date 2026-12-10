@@ -214,6 +214,18 @@ const MENU_ID = { popovers: '더보기 메뉴 id 의 번호만 다르다(옛 che
 export const PAGES = { Edge: { before: '/tools/headless/edge-old.html', after: '/tools/headless/edge.html' } };
 // Select 의 바닥 시트: 같은 미리보기를 좁은 손가락 화면(390px, pointer coarse)으로 연다
 PAGES.SelectSheet = { before: '/components/Select/preview.html', after: '/components/Select/headless.html', width: 390, height: 844, touch: true };
+// 시트 꼴 대화상자 안의 Select(390px 손가락 화면). 바닐라만(React 쪽은 마크업을 붙여 넣어 만들 수 없다)
+PAGES.SelectInSheet = PAGES.SelectSheet;
+
+/** 시트 꼴 대화상자(cherrie-overlay--sheet + data-sheet-form) 안에 Select 하나를 붙인다 */
+function addSheetDialog() {
+  document.body.insertAdjacentHTML('beforeend', '<button type="button" id="sh-open" data-cherrie-open="sh-dlg">시트 대화상자</button>'
+    + '<dialog class="cherrie-overlay cherrie-overlay--sheet" id="sh-dlg" data-cherrie="dialog" data-sheet-form aria-labelledby="sh-t">'
+    + '<div class="cherrie-dialog"><div class="cherrie-dialog__head"><h2 class="cherrie-dialog__title" id="sh-t">일정</h2></div>'
+    + '<div class="cherrie-dialog__body"><label class="cherrie-label" for="sh-sel">반복</label>'
+    + '<div class="cherrie-select-wrap"' + (window.CherrieHeadless ? ' data-cherrie="select"' : '') + '><select class="cherrie-select" id="sh-sel"><option>안 함</option><option>매일</option><option>매주</option></select></div>'
+    + '</div></div></dialog>');
+}
 
 // CommandPalette: 같은 쪽에 팔레트를 하나 더 붙인다(한 번에 하나만 열림을 보려고). React 시범 쪽은 window.pvAddPalette 로 같은 마크업을 그린다
 function addSecondPalette() {
@@ -363,6 +375,12 @@ export const SCENARIOS = {
     ['손잡이를 누르면 시트가 전체 높이가 된다', async p => { await p.tap('#sel-d-trigger'); await p.waitForTimeout(500); await p.tap('dialog[open] [aria-label="시트 높이 바꾸기"]'); }, { wait: 500, differs: SHEET_ID }],
     ['키를 눌러 다시 그려도 전체 높이가 남는다', async p => { await p.focus('dialog[open] [role="listbox"]'); await p.keyboard.press('ArrowDown'); }, { wait: 300, shot: true, differs: SHEET_ID }],
     ['Esc 로 닫는다(전체 높이에서)', press('Escape'), { wait: 500 }]
+  ],
+  // 시트 꼴 대화상자 안의 칸은 시트를 겹쳐 쌓지 않고 팝업으로 연다(옛 스크립트는 클래스로, 헤드리스는 Dialog 가 적는 data-sheet-form 으로 안다)
+  SelectInSheet: [
+    ['시트 꼴 대화상자를 붙이고 연다', async p => { await p.evaluate(addSheetDialog); await p.waitForTimeout(200); await p.tap('#sh-open'); }, { wait: 500 }],
+    ['안의 Select 를 누르면 시트가 아니라 팝업 목록', p => p.tap('#sh-sel-trigger'), { wait: 500, shot: true }],
+    ['Esc 로 목록만 닫는다', press('Escape'), { wait: 300 }]
   ],
   // 반대 검토에서 나온 경계 장면
   Edge: [
