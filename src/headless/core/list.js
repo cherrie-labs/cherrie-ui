@@ -8,13 +8,16 @@ import { navigate } from "./listbox.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {(e: MachineEvent) => void} Send */
 
 /**
  * @typedef {{ key: string, disabled: boolean, hidden: boolean, selected: boolean, value: string | null }} ListItem
  * @typedef {{ items: ListItem[], tabKey: string | null, focusedKey: string | null }} ListState
  */
 
-/** 고른 항목의 값(없으면 null) */
+/** 고른 항목의 값(없으면 null) @param {ListState} s */
 const valueOf = s => {
   const it = s.items.find(x => x.selected && !x.hidden && !x.disabled);
   return it ? it.value : null;
@@ -62,10 +65,10 @@ const toItem = raw => ({ key: raw.key, disabled: !!raw.disabled, hidden: !!raw.h
 
 /** @param {MachineInit} init */
 export function createList(init) {
-  /** 고를 수 있는 항목(숨지 않고 꺼지지 않은 것) */
+  /** 고를 수 있는 항목(숨지 않고 꺼지지 않은 것) @param {ListState} s */
   const usable = s => s.items.filter(it => !it.hidden && !it.disabled);
 
-  /** Tab 진입점: 정해 둔 항목이 아직 쓸 수 있으면 그것, 아니면 고른 항목, 없으면 첫 항목 */
+  /** Tab 진입점: 정해 둔 항목이 아직 쓸 수 있으면 그것, 아니면 고른 항목, 없으면 첫 항목 @param {ListState} s */
   function entry(s) {
     const list = usable(s);
     const kept = list.find(it => it.key === s.tabKey);
@@ -77,11 +80,13 @@ export function createList(init) {
   /** @type {ListState} */
   const initial = { items: (init.items.option || []).map(toItem), tabKey: null, focusedKey: null };
 
+  /** @param {ListState} s @param {string} key @param {Effect[]} fx @returns {ListState} */
   function focusTo(s, key, fx) {
     fx.push({ type: "focus", target: ref("option", key) });
     return s.tabKey === key ? s : { ...s, tabKey: key };
   }
 
+  /** @param {ListState} s @param {string} key @param {Effect[]} fx @returns {ListState} */
   function choose(s, key, fx) {
     const it = s.items.find(x => x.key === key);
     if (!it || it.hidden || it.disabled) return s;
@@ -91,12 +96,12 @@ export function createList(init) {
     return { ...s, items };
   }
 
-  /** @param {ListState} s */
+  /** @param {ListState} s @param {MachineEvent} e @param {Effect[]} fx @returns {ListState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "click": {
         const next = focusTo(s, /** @type {string} */ (e.key), fx);
-        return choose(next, e.key, fx);
+        return choose(next, /** @type {string} */ (e.key), fx);
       }
       case "key": {
         const list = usable(s);
@@ -106,7 +111,7 @@ export function createList(init) {
           const n = navigate(/** @type {string} */ (e.nav), i, list.length, { wrap: false });
           return n === null ? s : focusTo(s, list[n].key, fx);
         }
-        return choose(s, e.key, fx);
+        return choose(s, /** @type {string} */ (e.key), fx);
       }
       case "focus":
         return s.focusedKey === e.key ? s : { ...s, focusedKey: /** @type {string} */ (e.key) };
@@ -129,7 +134,7 @@ export function createList(init) {
     }
   }
 
-  /** @param {ListState} s */
+  /** @param {ListState} s @param {string} part @param {string | undefined} key @param {Send} send */
   function props(s, part, key, send) {
     if (part === "root") return bundle({ role: "listbox" });
     if (part !== "option") return bundle();

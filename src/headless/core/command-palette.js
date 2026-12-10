@@ -16,17 +16,26 @@ import { josa } from "./text.js";
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
 /** @typedef {import("./contract").VNode} VNode */
+/** @typedef {import("./contract").PartSpec} PartSpec */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {(e: MachineEvent) => void} Send */
 /**
  * @typedef {{ id?: string, name: string, group?: string, hint?: string, icon?: string, kbd?: string | string[],
  *   keywords?: string | string[], children?: CommandItem[], placeholder?: string }} CommandItem
+ * @typedef {import("./dialog.js").DialogState & {
+ *   items: CommandItem[], levels: CommandItem[], query: string, active: number,
+ *   basePlaceholder: string, emptyTitle: string | null, emptyText: string | null, shortcut: string | null
+ * }} PaletteState
  */
 
+/** @type {Record<string, PartSpec>} */
 const PARTS = {
-  root: DIALOG_PARTS.root,
-  opener: DIALOG_PARTS.opener,
-  closer: DIALOG_PARTS.closer,
+  root: /** @type {PartSpec} */ (DIALOG_PARTS.root),
+  opener: /** @type {PartSpec} */ (DIALOG_PARTS.opener),
+  closer: /** @type {PartSpec} */ (DIALOG_PARTS.closer),
   /** 상자. 찾지 못하면 뿌리를 상자로 본다 */
-  panel: DIALOG_PARTS.panel,
+  panel: /** @type {PartSpec} */ (DIALOG_PARTS.panel),
   /** 검색 칸 */
   input: { find: [{ role: ["combobox"] }, { native: "input" }], tag: "input" },
   /** 결과 목록. 안은 코어가 그린다 */
@@ -46,6 +55,7 @@ const PARTS = {
 const withAttrs = (n, attrs) => ({ ...n, attrs: { ...n.attrs, ...attrs } });
 /** 알리는 사건 이름의 앞부분(부품 이름에서 나온다) */
 const EVENT = "cherrie-command-palette";
+/** @param {unknown} v */
 const lc = v => String(v == null ? "" : v).toLowerCase();
 
 /** @param {CommandItem} it @param {string} q 소문자, 다듬은 검색어 */
@@ -83,6 +93,7 @@ function createCommandPalette(init) {
   const shared = init.shared || privateShared();
   /** 붙은 팔레트들(붙은 차례). 단축키를 받을 첫째를 고르고, 하나가 열리면 나머지를 닫는 데 쓴다 */
   const palettes = shared("cherrie:command-palettes", () => /** @type {Array<{ id: string, off: () => boolean, isOpen: () => boolean, close: () => void }>} */ ([]));
+  /** @param {unknown} v */
   const str = v => (typeof v === "string" ? v : null);
 
   const initial = {
@@ -97,7 +108,7 @@ function createCommandPalette(init) {
     shortcut: str(o.shortcut)
   };
 
-  /** 지금 단계에서 보이는 항목: 묶음 차례로 펼친 행과 묶음 */
+  /** 지금 단계에서 보이는 항목: 묶음 차례로 펼친 행과 묶음 @param {PaletteState} s */
   function view(s) {
     const q = lc(s.query.trim());
     const top = s.levels[s.levels.length - 1];
@@ -113,11 +124,13 @@ function createCommandPalette(init) {
     const rows = groups.flatMap(g => g.list);
     return { q, groups, rows };
   }
+  /** @param {number} i */
   const rowId = i => `${listId}-o${i}`;
   /** 다시 그릴 때(검색어·단계·항목이 바뀜) 첫 행을 강조한다 */
+  /** @param {PaletteState} s */
   const fresh = s => ({ ...s, active: view(s).rows.length ? 0 : -1 });
 
-  /** 빈 상태의 제목·설명. 루트의 data-empty-title·data-empty-text 가 틀이다({q} 는 검색어) */
+  /** 빈 상태의 제목·설명. 루트의 data-empty-title·data-empty-text 가 틀이다({q} 는 검색어) @param {PaletteState} s */
   function emptyCopy(s) {
     const q = s.query.trim();
     const title = s.emptyTitle != null ? s.emptyTitle.split("{q}").join(q)
@@ -126,13 +139,14 @@ function createCommandPalette(init) {
     return { title, text };
   }
 
-  /** 행 실행: 하위 단계가 있으면 들어가고, 아니면 알리고 닫는다 */
+  /** 행 실행: 하위 단계가 있으면 들어가고, 아니면 알리고 닫는다 @param {PaletteState} s @param {CommandItem} it @param {Effect[]} fx @returns {PaletteState} */
   function run(s, it, fx) {
     if (it.children && it.children.length) return fresh({ ...s, levels: [...s.levels, it], query: "" });
     fx.push({ type: "emit", target: ref("root"), name: `${EVENT}:run`, detail: { id: it.id, item: it } });
     return transition(s, { type: "close" }, fx);
   }
 
+  /** @param {PaletteState} s @param {MachineEvent} e @param {Effect[]} fx @returns {PaletteState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "set-items": {
@@ -145,17 +159,17 @@ function createCommandPalette(init) {
         const rows = view(s).rows;
         if (e.key === "Enter") return rows[s.active] ? run(s, rows[s.active], fx) : s;
         if (e.key === "Backspace") return fresh({ ...s, levels: s.levels.slice(0, -1), query: "" });
-        const n = navigate(e.key, s.active, rows.length, { wrap: true });
+        const n = navigate(/** @type {string} */ (e.key), s.active, rows.length, { wrap: true });
         if (n === null) return s;
         fx.push({ type: "scroll-into-view", target: ref("list", rowId(n)), container: ref("list") });
         return { ...s, active: n };
       }
       case "row-click": {
-        const it = view(s).rows[e.row];
+        const it = view(s).rows[/** @type {number} */ (e.row)];
         return it ? run(s, it, fx) : s;
       }
       case "row-hover":
-        return e.row === s.active ? s : { ...s, active: e.row };
+        return e.row === s.active ? s : { ...s, active: /** @type {number} */ (e.row) };
       case "toggle":
         if (s.status === "open") return transition(s, { type: "close" }, fx);
         return s.status === "closed" ? transition(s, { type: "open" }, fx) : s;
@@ -179,13 +193,14 @@ function createCommandPalette(init) {
     }
   }
 
-  /** 대화상자의 전이. 닫힘에서 열림이 되면 단계·검색어를 비우고 첫 행을 강조한다 */
+  /** 대화상자의 전이. 닫힘에서 열림이 되면 단계·검색어를 비우고 첫 행을 강조한다 @param {PaletteState} s @param {MachineEvent} e @param {Effect[]} fx */
   function withDialog(s, e, fx) {
-    const n = d.transition(s, e, fx);
+    const n = /** @type {PaletteState} */ (d.transition(s, e, fx));
     if (n === s) return s;
     return s.status !== "open" && n.status === "open" ? fresh({ ...n, levels: [], query: "" }) : n;
   }
 
+  /** @param {PaletteState} s @param {string} part @param {string | undefined} key @param {Send} send */
   function props(s, part, key, send) {
     switch (part) {
       case "input": {
@@ -234,6 +249,7 @@ function createCommandPalette(init) {
     }
   }
 
+  /** @param {PaletteState} s @param {string} part @param {Send} send */
   function children(s, part, send) {
     if (part === "crumb") return [s.levels.map(l => l.name).join(" › ")];
     if (part === "emptyTitle") return [emptyCopy(s).title];
@@ -244,7 +260,8 @@ function createCommandPalette(init) {
       const c = emptyCopy(s);
       return [c.text ? `${c.title}. ${c.text}` : c.title];
     }
-    if (part !== "list") return d.children(s, part, send);
+    // Dialog 의 children 은 send 를 받지 않는다(세 번째 인자는 쓰이지 않는다). 다른 부품과 같은 꼴로 부르려고 타입만 넓힌다
+    if (part !== "list") return /** @type {(s: PaletteState, part: string, send: Send) => Array<VNode | string> | undefined} */ (d.children)(s, part, send);
     const v = view(s);
     let i = 0;
     return v.groups.map((g, gi) => {
@@ -256,7 +273,7 @@ function createCommandPalette(init) {
     });
   }
 
-  /** @param {CommandItem} it @param {number} i @returns {VNode} */
+  /** @param {CommandItem} it @param {number} i @param {PaletteState} s @param {string} q @param {Send} send @returns {VNode} */
   function rowNode(it, i, s, q, send) {
     /** @type {Array<VNode | string>} */
     const kids = [];

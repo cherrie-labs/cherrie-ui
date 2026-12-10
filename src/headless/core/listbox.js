@@ -145,7 +145,11 @@ export function toOption(raw) {
  */
 
 /** 일치 구간을 나눈 VNode(일치한 곳은 data-cherrie-part="hit")
- * @param {string} label @param {string | undefined} q @param {string} [tag] @returns {Array<VNode | string>} */
+ * @param {string} label
+ * @param {string | undefined} q
+ * @param {string} [tag] 일치 구간의 태그(기본 b, CommandPalette 는 mark)
+ * @returns {Array<VNode | string>}
+ */
 export function hitNodes(label, q, tag = "b") {
   return splitHit(label, q || "").filter(p => p.text).map((p, i) => (p.hit ? { tag, key: `hit${i}`, attrs: { "data-cherrie-part": "hit" }, children: [p.text] } : p.text));
 }

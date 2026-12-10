@@ -121,6 +121,11 @@ try {
       execFileSync(path.join(here, 'node_modules/.bin/tsc'), ['-p', path.join(here, 'tsconfig.json')], { stdio: 'pipe' });
       pass('타입 — 스타일 입힌 부품과 헤드리스 React 연결 층의 .d.ts 로 짠 코드가 tsc(strict)를 지나고, 반례(types-neg.tsx)는 모두 막힌다');
     } catch (e) { fail(`tsc: ${String(e.stdout || e.message).trim()}`); }
+    // 헤드리스 층(src/headless) 전체의 JSDoc 타입이 strict 검사(checkJs)를 지난다. 연결 층(React·Vue)까지 오류 0 을 지킨다
+    try {
+      execFileSync(path.join(here, 'node_modules/.bin/tsc'), ['-p', path.join(here, 'tsconfig.headless.json')], { stdio: 'pipe' });
+      pass('타입 — 헤드리스 층(코어·dom·바닐라·React·Vue 연결 층)의 JSDoc 이 checkJs strict 검사에서 오류 0');
+    } catch (e) { fail(`tsc(헤드리스 checkJs): ${String(e.stdout || e.message).trim().split('\n').slice(0, 20).join('\n')}`); }
   }
 
   /* 1. SSR: renderToString 이 오류 없이 첫 화면을 낸다 */
