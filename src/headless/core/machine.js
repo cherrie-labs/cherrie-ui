@@ -60,7 +60,11 @@ export function createMachine(def) {
   /** @type {Map<string, { value: unknown, fx: Effect[] }>} 요청과 함께 기억한, 버린 전이의 효과. 승인되면 실행한다 */
   const deferred = new Map();
 
-  /** 제어 값을 바꾸려는 전이를 요청으로 바꾼다. 돌려준 것이 null 이면 전이를 버린다 */
+  /**
+   * 제어 값을 바꾸려는 전이를 요청으로 바꾼다. 돌려준 것이 null 이면 전이를 버린다
+   * @param {S} prev @param {S} next @param {Effect[]} fx
+   * @returns {[S, Effect[]] | null}
+   */
   function gate(prev, next, fx) {
     const hit = [...controlled].filter(k => controls[k] && !sameValue(controls[k].get(next), controls[k].get(prev)));
     if (!hit.length) return [next, fx];
@@ -72,7 +76,10 @@ export function createMachine(def) {
       hit.forEach(k => deferred.set(k, { value: controls[k].get(next), fx }));
       return null;
     }
-    return hit.reduce(([st, f], k) => /** @type {any} */ (controls[k].keep)(st, prev, f), [next, fx]);
+    /** @type {[S, Effect[]]} */
+    const start = [next, fx];
+    // 위에서 hit 가 모두 keep 을 가졌음을 확인했다
+    return hit.reduce(([st, f], k) => /** @type {(next: S, prev: S, effects: Effect[]) => [S, Effect[]]} */ (controls[k].keep)(st, prev, f), start);
   }
 
   /** @param {MachineEvent} event */
@@ -176,11 +183,12 @@ export function createMachine(def) {
   };
 }
 
-/** 겉 칸이 모두 같은가(===). 상태는 불변 객체라 겉만 보면 된다 */
+/** 겉 칸이 모두 같은가(===). 상태는 불변 객체라 겉만 보면 된다 @param {unknown} a @param {unknown} b */
 function shallowEqual(a, b) {
   if (!a || !b || typeof a !== "object" || typeof b !== "object") return false;
-  const ka = Object.keys(a), kb = Object.keys(b);
-  return ka.length === kb.length && ka.every(k => Object.is(a[k], b[k]));
+  const ra = /** @type {Record<string, unknown>} */ (a), rb = /** @type {Record<string, unknown>} */ (b);
+  const ka = Object.keys(ra), kb = Object.keys(rb);
+  return ka.length === kb.length && ka.every(k => Object.is(ra[k], rb[k]));
 }
 
 /**
@@ -190,13 +198,13 @@ function shallowEqual(a, b) {
  */
 export const composing = ev => !!ev.isComposing || ev.keyCode === 229;
 
-/** 값 없는 상태 속성(data-open 등): 참이면 true(값 없이 적음), 거짓이면 false(지움) */
+/** 값 없는 상태 속성(data-open 등): 참이면 true(값 없이 적음), 거짓이면 false(지움) @param {unknown} on @returns {boolean} */
 export const flag = on => !!on;
 
-/** ARIA 참·거짓 값. 거짓도 "false" 로 적는다(미결 「false 표기」의 기본안) */
+/** ARIA 참·거짓 값. 거짓도 "false" 로 적는다(미결 「false 표기」의 기본안) @param {unknown} on @returns {"true" | "false"} */
 export const ariaBool = on => (on ? "true" : "false");
 
-/** 부위 참조 */
+/** 부위 참조 @param {string} part @param {string} [key] @returns {import("./contract").Ref} */
 export const ref = (part, key) => (key === undefined ? { $part: part } : { $part: part, key });
 
 /**
@@ -216,6 +224,7 @@ export const VISUALLY_HIDDEN = Object.freeze({
 
 /**
  * 연결 층이 아이콘 자리로 만드는 빈 SVG. 안의 그림은 디자인 묶음이 채운다(children 이 없어 연결 층이 안을 건드리지 않는다)
+ * @param {string} name @param {string | null} [weight] @param {string} [part]
  * @returns {VNode}
  */
 export function iconSlot(name, weight, part) {
@@ -237,6 +246,7 @@ export function privateShared() {
 
 /** 고유 번호. 코어가 id·anchor 이름을 지을 때 쓴다 */
 let seq = 0;
+/** @param {string} prefix */
 export const uid = prefix => `${prefix}-${(++seq).toString(36)}`;
 
 /**
