@@ -225,6 +225,27 @@ try {
     await page.evaluate(() => window.T.setTreeExpanded([])); await tick();
     check(await exp('tr-acc-p') === 'false', '부모가 expanded 를 []로 바꾸면 접는다');
 
+    // Select: 원본 <select> value 를 부모가 쥔다. 거부하면 화면(트리거)과 폼 값(원본) 모두 a 로 남는다
+    const pickSel = async id => { await page.click(`#${id}-trigger`); await tick(); await page.click(`#${id}-list [role="option"]:nth-child(2)`); await page.waitForTimeout(150); };
+    await pickSel('se-acc'); await pickSel('se-rej');
+    const selOut = await page.evaluate(() => ['se-acc', 'se-rej'].map(id => [document.getElementById(id).value, document.getElementById(`${id}-trigger`).textContent.trim()]));
+    s = await state();
+    check(selOut[0][0] === 'b' && selOut[0][1] === '비', `Select 받아들임: 원본 b, 트리거 비(${selOut[0]})`);
+    check(selOut[1][0] === 'a' && selOut[1][1] === '에이' && s.log.includes('se-rej:b'), `Select 거부: onChange(b) 는 오지만 원본·트리거 모두 a(${selOut[1]})`);
+
+    // MultiSelect: 거부하면 태그·폼 값이 그대로다. 부모가 다른 차례·없는 값을 줘도 onValueChange 가 다시 오지 않는다(되울림 없음)
+    const tags = id => page.evaluate(id => ({ hidden: [...document.querySelectorAll(`input[type=hidden][name="${id}"]`)].map(i => i.value).join(',') }), id);
+    for (const id of ['mu-acc', 'mu-rej']) { await page.focus(`#${id}`); await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter'); await page.keyboard.press('Escape'); await tick(); }
+    const ma = await tags('mu-acc'), mr = await tags('mu-rej');
+    s = await state();
+    check(ma.hidden === 'a,b' && s.log.includes('mu-acc:a,b'), `MultiSelect 받아들임: 폼 값 a,b(${JSON.stringify(ma)})`);
+    check(mr.hidden === 'a' && s.log.includes('mu-rej:a,b'), `MultiSelect 거부: onValueChange(a,b) 는 오지만 폼 값은 a(${JSON.stringify(mr)})`);
+    const before = (await state()).log.length;
+    await page.evaluate(() => window.T.setMulti(['b', 'a', 'zz'])); await tick();
+    await page.evaluate(() => window.T.setMulti(['c'])); await tick();
+    const echoed = (await state()).log.slice(before).filter(l => l.startsWith('mu-acc:'));
+    check(echoed.length === 0 && (await tags('mu-acc')).hidden === 'c', `MultiSelect: 부모가 ["b","a","zz"]·["c"] 를 줘도 되울리지 않는다(${echoed.join(' ')})`);
+
     // 여러 루트: 첫 루트의 서랍 A·B 는 쌓이고, 둘째 루트의 서랍 A 는 따로 첫 단이다
     await page.click('#r1-a-open'); await page.waitForTimeout(400);
     await page.click('#r1-b-open'); await page.waitForTimeout(400);

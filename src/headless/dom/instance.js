@@ -212,6 +212,20 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       offs.push(() => el.removeEventListener(f.name, fn));
     });
     try { runner().run(fx); } finally { offs.forEach(off => off()); }
+    // 네이티브 폼 요소(select·input·textarea)에 브라우저 사건(input·change)을 낸 뒤: 프레임워크가 제어하는 요소면
+    // 부모가 받아들이지 않은 값을 사건 없이 되돌린다(React 의 제어 <select value>). 지난 읽기 기록을 비우고 다시 읽어 코어를 원본에 맞춘다
+    const touched = fx.some(f => {
+      if (f.type !== "emit" || !f.native) return false;
+      const t = resolve(f.target);
+      const el = Array.isArray(t) ? t[0] : t;
+      return !!el && /^(SELECT|INPUT|TEXTAREA)$/.test(el.tagName);
+    });
+    if (touched) queueMicrotask(() => {
+      if (inst.dead) return;
+      inst.lastItems = new Map();
+      inst.lastOptions = "";
+      inst.markDirty();
+    });
   }
 
   /** 그린 뒤: 항목·옵션·이름을 문서에서 다시 읽어 달라졌으면 코어에 알리고, 제어 값을 맞추고, 효과를 실행한다 */

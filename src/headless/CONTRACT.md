@@ -272,6 +272,8 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계 묶음 A(Select 회복) | 효과 `observe`(`on: "media"`. 미디어 질의가 맞는지 곧바로, 그 뒤 바뀔 때마다 `{ ...then, matches }`)·`unobserve`. 꼴은 묶음 D(PR #106)의 `observe`와 같고 이 갈래에는 media 만 있다. 연결 층 규칙: 뿌리를 품은 폼이 `reset` 되면 다음 틱에 지난 읽기 기록을 비우고 모음 부위·옵션을 다시 읽는다(폼 reset 은 속성이 아니라 값을 되돌려 문서 감시에 걸리지 않는다). Select 의 바닥 시트(639.98px 이하 손가락 화면)는 생성 부위 `sheet`(`<dialog data-cherrie="bottom-sheet">`)로 그리고 여닫기는 `data-cherrie-open`·`data-cherrie-close` 관례로 바닥 시트 부품에 맡긴다. 목록 상자 그리기 `runs`(이어진 같은 묶음끼리만 묶어 원본 차례를 지킨다) | 효과는 공용 실행기(`dom/effects.js`)가 한다. 바닐라 `begin()`은 문서 `reset` 을, `dom/instance.js`는 뿌리의 문서 `reset` 을 듣고 다시 읽는다 |
 | 7단계 묶음 A(시트 안 Select) | Dialog 옵션 `sheet`(마크업 `data-sheet-form`. React `<Dialog sheet>`)를 코어가 뿌리에 `data-sheet-form`으로 다시 적는다. Select 의 「이미 시트·서랍 안」 판정은 클래스 대신 `[data-cherrie~="dialog"][data-sheet-form]`을 조상에서 찾는다 | 없음 |
 | 7단계 묶음 A(검토: 원본 값 따라가기) | 이벤트 이름 `change`(원본 select 에 앱이 change 만 낸다). Select 원본 부위가 `input`·`change` 둘 다 듣는다 | 바닐라 연결 층 일반 규칙: 네이티브 폼 요소(select·input·textarea) 부위의 `value`·`selectedIndex` 대입을 요소에 얹은 속성으로 받아 그 요소를 맡은 부품을 다시 읽는다(지난 읽기 기록을 비운다). 떼면 걷어 낸다. 바닐라 컨트롤러 `sync(idOrEl)`(옛 `Cherrie.select.sync`). React 는 `change`를 잇지 않는다(onChange 가 받는다). Vue 는 DOM 이벤트 그대로 |
+| 7단계 묶음 A(검토: 제어 값 되울림) | 코어 도우미 `values.js`(intern·normalizeList·askedOr). MultiSelect `value`·TreeList `expanded` 의 get 은 부모가 준 값과 뜻이 같으면(차례가 다르거나 없는 값이 섞여도) 그 값을 그대로 돌려준다. MultiSelect `normalize` 는 같은 내용이면 같은 배열 | DOM 연결 층 일반 규칙: 네이티브 폼 요소에 브라우저 사건(input·change)을 낸 뒤 지난 읽기 기록을 비우고 다시 읽는다. 프레임워크가 제어하는 원본(React `<select value>`)이 거부한 값을 사건 없이 되돌려도 트리거가 원본을 따른다 |
+| 7단계 묶음 A(검토: 생성 옵션 타입) | 바뀌지 않음 | 생성기: 여럿 중 하나(`any`)로 읽는 옵션은 갈래들의 타입을 모은다. MultiSelect·Combobox `name` 이 `boolean` → `string` |
 
 ## 요소를 그리는 연결 층(React·Vue)
 

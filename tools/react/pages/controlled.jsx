@@ -10,6 +10,8 @@ const Drawer = createComponent(drawer);
 const Combobox = createComponent(combobox);
 const List = createComponent(list);
 const TreeList = createComponent(treeList);
+// Select·MultiSelect 는 만들어 넣는 부위(트리거·목록·태그·폼 값)가 많아 스타일 입힌 부품으로 본다(생성 부품이 그 부위를 그린다)
+import { Select, MultiSelect } from '../../../src/react/index.js';
 const log = [];
 window.T = { log };
 
@@ -104,6 +106,42 @@ function ValueTree({ id, accept }) {
   );
 }
 
+/** 원본 <select> 의 value 를 부모가 쥔다: 받아들이거나(accept) 거부한다(늘 a). 거부하면 트리거도 a 다 */
+function SelectBox({ id, accept }) {
+  const [value, setValue] = React.useState('a');
+  return (
+    <Select ids={{ source: id }}>
+      <Select.Root>
+        <Select.Source id={id} name={id} aria-label="고르기" value={value} onChange={e => { log.push(`${id}:${e.target.value}`); if (accept) setValue(e.target.value); }}>
+          <Select.Option value="a">에이</Select.Option>
+          <Select.Option value="b">비</Select.Option>
+          <Select.Option value="c">씨</Select.Option>
+        </Select.Source>
+      </Select.Root>
+      <output id={`${id}-state`}>{value}</output>
+    </Select>
+  );
+}
+
+/** 제어 MultiSelect value: 받아들이거나(accept) 거부한다(늘 [a]). 부모가 다른 차례·없는 값을 줘도 되울리지 않는다 */
+function MultiBox({ id, accept }) {
+  const [value, setValue] = React.useState(['a']);
+  if (accept) window.T.setMulti = setValue;
+  return (
+    <MultiSelect ids={{ input: id }} name={id} value={value} onValueChange={v => { log.push(`${id}:${v.join(',')}`); if (accept) setValue(v); }}>
+      <MultiSelect.Field>
+        <MultiSelect.InputGroup><MultiSelect.Tags><MultiSelect.Input id={id} aria-label="여럿 고르기" /></MultiSelect.Tags></MultiSelect.InputGroup>
+        <MultiSelect.Source>
+          <MultiSelect.Option value="a">에이</MultiSelect.Option>
+          <MultiSelect.Option value="b">비</MultiSelect.Option>
+          <MultiSelect.Option value="c">씨</MultiSelect.Option>
+        </MultiSelect.Source>
+      </MultiSelect.Field>
+      <output id={`${id}-state`}>{value.join(',')}</output>
+    </MultiSelect>
+  );
+}
+
 /** 서랍 둘. 같은 저장소 안이면 쌓이고(둘째 단), 다른 CherrieRoot 면 따로 첫 단이다 */
 function Drawers({ prefix }) {
   return (
@@ -133,6 +171,8 @@ createRoot(document.getElementById('a')).render(wrap(
     <ValueBox id="val-acc" accept /><ValueBox id="val-rej" />
     <ValueList id="ls-acc" accept /><ValueList id="ls-rej" />
     <ValueTree id="tr-acc" accept /><ValueTree id="tr-rej" />
+    <SelectBox id="se-acc" accept /><SelectBox id="se-rej" />
+    <MultiBox id="mu-acc" accept /><MultiBox id="mu-rej" />
     <Drawers prefix="r1" />
   </CherrieRoot>
 ));
