@@ -10,25 +10,25 @@ const H = createComponent(spec, { decorate: describe, displayName: "Stat" });
 
 /** 디자인만의 부위(div). 지표 묶음. 숫자 꼴은 data-format(exact·compact)으로 정한다 */
 const StatGroup = React.forwardRef(function StatGroup({ as, className, children, variant, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-stat-group", {"joined":"cherrie-stat-group--joined"}[variant], className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-stat-group", {"joined":"cherrie-stat-group--joined"}[variant], className) }, children);
 });
 StatGroup.displayName = "Stat.Group";
 
 /** 디자인만의 부위(div) */
 const StatItem = React.forwardRef(function StatItem({ as, className, children, interactive, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-stat", interactive && "cherrie-stat--interactive", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-stat", interactive && "cherrie-stat--interactive", className) }, children);
 });
 StatItem.displayName = "Stat.Item";
 
 /** 디자인만의 부위(div) */
 const StatLabel = React.forwardRef(function StatLabel({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-stat__label", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-stat__label", className) }, children);
 });
 StatLabel.displayName = "Stat.Label";
 
 /** 디자인만의 부위(div) */
 const StatValue = React.forwardRef(function StatValue({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-stat__value", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-stat__value", className) }, children);
 });
 StatValue.displayName = "Stat.Value";
 
@@ -40,25 +40,25 @@ StatNumber.displayName = "Stat.Number";
 
 /** 디자인만의 부위(span) */
 const StatUnit = React.forwardRef(function StatUnit({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-stat__unit", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-stat__unit", className) }, children);
 });
 StatUnit.displayName = "Stat.Unit";
 
 /** 디자인만의 부위(div) */
 const StatDelta = React.forwardRef(function StatDelta({ as, className, children, tone, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-stat__delta", {"success":"cherrie-stat__delta--success","danger":"cherrie-stat__delta--danger"}[tone], className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-stat__delta", {"success":"cherrie-stat__delta--success","danger":"cherrie-stat__delta--danger"}[tone], className) }, children);
 });
 StatDelta.displayName = "Stat.Delta";
 
 /** 디자인만의 부위(span) */
 const StatVs = React.forwardRef(function StatVs({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-stat__vs", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-stat__vs", className) }, children);
 });
 StatVs.displayName = "Stat.Vs";
 
 /** 디자인만의 부위(div). 스파크라인 자리. 안에 Chart(sparkline)를 둔다 */
 const StatSpark = React.forwardRef(function StatSpark({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-stat__spark", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-stat__spark", className) }, children);
 });
 StatSpark.displayName = "Stat.Spark";
 

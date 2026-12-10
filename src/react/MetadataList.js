@@ -22,31 +22,31 @@ MetadataListRoot.displayName = "MetadataList.Root";
 
 /** 디자인만의 부위(div) */
 const MetadataListItem = React.forwardRef(function MetadataListItem({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-metadata__item", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-metadata__item", className) }, children);
 });
 MetadataListItem.displayName = "MetadataList.Item";
 
 /** 디자인만의 부위(dt) */
 const MetadataListKey = React.forwardRef(function MetadataListKey({ as, className, children, ...props }, ref) {
-  return h(as || "dt", { ...props, ref, className: cx(className) }, children);
+  return h(as || "dt", { ...((as || "dt") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx(className) }, children);
 });
 MetadataListKey.displayName = "MetadataList.Key";
 
 /** 디자인만의 부위(dd) */
 const MetadataListDetail = React.forwardRef(function MetadataListDetail({ as, className, children, ...props }, ref) {
-  return h(as || "dd", { ...props, ref, className: cx(className) }, children);
+  return h(as || "dd", { ...((as || "dd") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx(className) }, children);
 });
 MetadataListDetail.displayName = "MetadataList.Detail";
 
 /** 디자인만의 부위(span) */
 const MetadataListValue = React.forwardRef(function MetadataListValue({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-metadata__value", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-metadata__value", className) }, children);
 });
 MetadataListValue.displayName = "MetadataList.Value";
 
 /** 디자인만의 부위(span). 값이 없을 때 쓰는 자리 글자(—). aria-label 에 「없음」을 단다 */
 const MetadataListEmpty = React.forwardRef(function MetadataListEmpty({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-metadata__empty", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-metadata__empty", className) }, children);
 });
 MetadataListEmpty.displayName = "MetadataList.Empty";
 

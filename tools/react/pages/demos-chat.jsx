@@ -2,17 +2,17 @@
 // 미리보기 스크립트(Cherrie.chat.append·typing, Cherrie.composer.setStreaming)가 하던 일은 React 상태로 한다.
 // 메시지·글 칸의 data-cherrie-part 는 바닐라 그리기(src/js/chat.js)가 다는 것과 같다. 메시지 단추가 품은 메시지를 이 이름표로 찾는다.
 import * as React from 'react';
-import { Chat, Composer, ChatPanel, icon } from '../../../src/react/index.js';
+import { Chat, Composer, ChatPanel, Avatar, Button, icon } from '../../../src/react/index.js';
 
 const { useState, useRef, useEffect } = React;
 
-const Sparkle = () => <span className="cherrie-avatar cherrie-avatar--sm" aria-hidden="true">{icon('sparkle', 'fill')}</span>;
+const Sparkle = () => <Avatar size="sm" aria-hidden="true">{icon('sparkle', 'fill')}</Avatar>;
 
 /** Cherrie.chat.message 가 짓는 메시지와 같은 꼴 */
 function Msg({ m }) {
   return (
     <Chat.Message variant={m.mine ? 'mine' : undefined} data-cherrie-part="message" data-typing={m.typing ? '' : undefined}>
-      {m.mine ? null : <Chat.Avatar><span className="cherrie-avatar cherrie-avatar--sm">{(m.author || '?').slice(0, 1)}</span></Chat.Avatar>}
+      {m.mine ? null : <Chat.Avatar><Avatar size="sm">{(m.author || '?').slice(0, 1)}</Avatar></Chat.Avatar>}
       {m.mine ? null : <Chat.Head><Chat.Author>{m.author || ''}</Chat.Author><Chat.Time>{m.time || ''}</Chat.Time></Chat.Head>}
       <Chat.Text data-cherrie-part="text">
         {m.typing ? <Chat.Typing aria-label="답을 쓰는 중"><i></i><i></i><i></i></Chat.Typing> : m.text}
@@ -25,15 +25,15 @@ function Msg({ m }) {
 
 function ComposerBar({ tools, keys }) {
   return (
-    <div className="cherrie-composer__bar">
-      <div className="cherrie-composer__tools">{tools}</div>
-      {keys ? <span className="cherrie-composer__hint cherrie-composer__hint--keys">Enter 보내기 · Shift+Enter 줄바꿈</span> : null}
+    <Composer.Bar>
+      <Composer.Tools>{tools}</Composer.Tools>
+      {keys ? <Composer.Hint variant="keys">Enter 보내기 · Shift+Enter 줄바꿈</Composer.Hint> : null}
       <Composer.Send aria-label="보내기">{icon('arrow-up')}</Composer.Send>
       <Composer.Stop data-cherrie-part="stop">멈추기</Composer.Stop>
-    </div>
+    </Composer.Bar>
   );
 }
-const Attach = () => <button type="button" className="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="파일 붙이기">{icon('paperclip')}</button>;
+const Attach = () => <Button variant="ghost" size="sm" iconOnly aria-label="파일 붙이기">{icon('paperclip')}</Button>;
 
 /* ── Chat ── */
 function ChatDemo() {
@@ -71,7 +71,7 @@ function ChatDemo() {
           </Chat.Message>
           <Chat.Note>김하늘 님이 대화에 들어왔습니다</Chat.Note>
           <Chat.Message data-cherrie-part="message">
-            <Chat.Avatar><span className="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="김하늘">김</span></Chat.Avatar>
+            <Chat.Avatar><Avatar size="sm" aria-label="김하늘">김</Avatar></Chat.Avatar>
             <Chat.Head><Chat.Author>김하늘</Chat.Author><Chat.Time>14:23</Chat.Time></Chat.Head>
             <Chat.Text data-cherrie-part="text">알림 방식은 내일 회의에서 정할게요.</Chat.Text>
             <Chat.Foot />
@@ -111,7 +111,7 @@ function ComposerDemo() {
         <Composer onSend={block}>
           <Composer.Root data-cherrie="composer">
             <Composer.Input placeholder="무엇이든 물어보세요" aria-label="질문" />
-            <ComposerBar keys tools={<><Attach /><button type="button" className="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="사진 붙이기">{icon('image')}</button></>} />
+            <ComposerBar keys tools={<><Attach /><Button variant="ghost" size="sm" iconOnly aria-label="사진 붙이기">{icon('image')}</Button></>} />
           </Composer.Root>
         </Composer>
       </section>
@@ -127,9 +127,9 @@ function ComposerDemo() {
         <Composer disabled onSend={block}>
           <Composer.Root data-cherrie="composer">
             <Composer.Input placeholder="보관된 대화에는 쓸 수 없습니다" aria-label="메시지" disabled />
-            <div className="cherrie-composer__bar"><div className="cherrie-composer__tools"></div>
+            <Composer.Bar><Composer.Tools />
               <Composer.Send aria-label="보내기">{icon('arrow-up')}</Composer.Send>
-            </div>
+            </Composer.Bar>
           </Composer.Root>
         </Composer>
       </section>

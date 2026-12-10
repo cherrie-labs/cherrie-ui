@@ -4,6 +4,7 @@
 // 다른 프레임워크는 이 파일과 같은 꼴의 틀 하나(files(models) → { 경로: 내용 })를 더한다.
 
 import { staticReactFile, staticReactDts, STATIC_DTS_HEAD, REACT_SHARED_EXTRA } from './static-react.mjs';
+import { TAG_BOUND } from './attrs.mjs';
 
 const HEAD = src => `/* 생성물 — 고치지 않는다. 원천: ${src} + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */\n`;
 const q = s => JSON.stringify(s);
@@ -20,7 +21,16 @@ function partCode(m, p) {
     'className'
   ].join(', ');
   const target = p.kind === 'design' ? `as || ${q(p.tag)}` : `H.${p.HName}`;
-  const defaults = Object.entries({ ...(p.retag ? { as: p.tag } : {}), ...p.props }).map(([k, v]) => `${q(k)}: ${q(v)}, `).join('');
+  // 기본 prop(코어 없는 부품과 같은 규칙, static-react.mjs): 디자인만의 부위는 결과 태그가 button 이면 type="button",
+  // 태그에 묶인 속성(type·scope)은 기본 태그일 때만, role·aria 는 as 를 바꿔도 늘 붙는다
+  const design = p.kind === 'design';
+  const bound = design ? Object.fromEntries(Object.entries(p.props).filter(([k]) => TAG_BOUND.includes(k))) : {};
+  const always = Object.fromEntries(Object.entries({ ...(p.retag ? { as: p.tag } : {}), ...p.props }).filter(([k]) => !(k in bound)));
+  const defaults = [
+    design ? `...((as || ${q(p.tag)}) === "button" ? { "type": "button" } : {}), ` : '',
+    Object.keys(bound).length ? `...(as ? {} : { ${Object.entries(bound).map(([k, v]) => `${q(k)}: ${q(v)}`).join(', ')} }), ` : '',
+    Object.entries(always).map(([k, v]) => `${q(k)}: ${q(v)}, `).join('')
+  ].join('');
   const own = p.icon ? `children === undefined ? icon(${q(p.icon)}) : children` : 'children';
   // 자리 후보가 여럿인 생성 부위를 감싸면 그 순위를 아래로 알린다
   // (자식이 없으면 감싸지 않는다. 입력 칸 같은 빈 요소는 자식을 가질 수 없다)

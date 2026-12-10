@@ -22,19 +22,19 @@ ComposerInput.displayName = "Composer.Input";
 
 /** 디자인만의 부위(div) */
 const ComposerBar = React.forwardRef(function ComposerBar({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-composer__bar", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-composer__bar", className) }, children);
 });
 ComposerBar.displayName = "Composer.Bar";
 
 /** 디자인만의 부위(div) */
 const ComposerTools = React.forwardRef(function ComposerTools({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-composer__tools", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-composer__tools", className) }, children);
 });
 ComposerTools.displayName = "Composer.Tools";
 
 /** 디자인만의 부위(span) */
 const ComposerHint = React.forwardRef(function ComposerHint({ as, className, children, variant, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-composer__hint", {"keys":"cherrie-composer__hint--keys"}[variant], className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-composer__hint", {"keys":"cherrie-composer__hint--keys"}[variant], className) }, children);
 });
 ComposerHint.displayName = "Composer.Hint";
 

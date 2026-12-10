@@ -16,13 +16,13 @@ MermaidRoot.displayName = "Mermaid.Root";
 
 /** 디자인만의 부위(div) */
 const MermaidHead = React.forwardRef(function MermaidHead({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-mermaid__head", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-mermaid__head", className) }, children);
 });
 MermaidHead.displayName = "Mermaid.Head";
 
 /** 디자인만의 부위(span) */
 const MermaidTitle = React.forwardRef(function MermaidTitle({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-mermaid__title", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-mermaid__title", className) }, children);
 });
 MermaidTitle.displayName = "Mermaid.Title";
 
@@ -40,7 +40,7 @@ MermaidTab.displayName = "Mermaid.Tab";
 
 /** 디자인만의 부위(div) */
 const MermaidTools = React.forwardRef(function MermaidTools({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-mermaid__tools", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-mermaid__tools", className) }, children);
 });
 MermaidTools.displayName = "Mermaid.Tools";
 
@@ -76,7 +76,7 @@ MermaidCopy.displayName = "Mermaid.Copy";
 
 /** 디자인만의 부위(div) */
 const MermaidBody = React.forwardRef(function MermaidBody({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-mermaid__body", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-mermaid__body", className) }, children);
 });
 MermaidBody.displayName = "Mermaid.Body";
 
@@ -88,7 +88,7 @@ MermaidViewport.displayName = "Mermaid.Viewport";
 
 /** 디자인만의 부위(div) */
 const MermaidStage = React.forwardRef(function MermaidStage({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-mermaid__stage", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-mermaid__stage", className) }, children);
 });
 MermaidStage.displayName = "Mermaid.Stage";
 
@@ -100,7 +100,7 @@ MermaidSource.displayName = "Mermaid.Source";
 
 /** 디자인만의 부위(figcaption) */
 const MermaidCaption = React.forwardRef(function MermaidCaption({ as, className, children, ...props }, ref) {
-  return h(as || "figcaption", { ...props, ref, className: cx("cherrie-mermaid__caption", className) }, children);
+  return h(as || "figcaption", { ...((as || "figcaption") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-mermaid__caption", className) }, children);
 });
 MermaidCaption.displayName = "Mermaid.Caption";
 

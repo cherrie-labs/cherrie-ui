@@ -28,7 +28,7 @@ TimerDisplay.displayName = "Timer.Display";
 
 /** 디자인만의 부위(div) */
 const TimerActions = React.forwardRef(function TimerActions({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-timer__actions", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-timer__actions", className) }, children);
 });
 TimerActions.displayName = "Timer.Actions";
 

@@ -16,19 +16,19 @@ CodeBlockRoot.displayName = "CodeBlock.Root";
 
 /** 디자인만의 부위(figcaption) */
 const CodeBlockHead = React.forwardRef(function CodeBlockHead({ as, className, children, ...props }, ref) {
-  return h(as || "figcaption", { ...props, ref, className: cx("cherrie-code-block__head", className) }, children);
+  return h(as || "figcaption", { ...((as || "figcaption") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-code-block__head", className) }, children);
 });
 CodeBlockHead.displayName = "CodeBlock.Head";
 
 /** 디자인만의 부위(span) */
 const CodeBlockFile = React.forwardRef(function CodeBlockFile({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-code-block__file", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-code-block__file", className) }, children);
 });
 CodeBlockFile.displayName = "CodeBlock.File";
 
 /** 디자인만의 부위(span) */
 const CodeBlockLang = React.forwardRef(function CodeBlockLang({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-code-block__lang", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-code-block__lang", className) }, children);
 });
 CodeBlockLang.displayName = "CodeBlock.Lang";
 
@@ -40,7 +40,7 @@ CodeBlockCopy.displayName = "CodeBlock.Copy";
 
 /** 디자인만의 부위(span) */
 const CodeBlockCopyIcon = React.forwardRef(function CodeBlockCopyIcon({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-code-block__copy-icon", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-code-block__copy-icon", className) }, children);
 });
 CodeBlockCopyIcon.displayName = "CodeBlock.CopyIcon";
 
@@ -52,7 +52,7 @@ CodeBlockCopyLabel.displayName = "CodeBlock.CopyLabel";
 
 /** 디자인만의 부위(div) */
 const CodeBlockBody = React.forwardRef(function CodeBlockBody({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-code-block__body", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-code-block__body", className) }, children);
 });
 CodeBlockBody.displayName = "CodeBlock.Body";
 
@@ -64,13 +64,13 @@ CodeBlockCode.displayName = "CodeBlock.Code";
 
 /** 디자인만의 부위(span). 줄 하나. data-diff(add·del·ctx·hunk)·data-hl(강조). 줄 나누기는 src/design/code-lines.js */
 const CodeBlockLine = React.forwardRef(function CodeBlockLine({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-code-block__line", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-code-block__line", className) }, children);
 });
 CodeBlockLine.displayName = "CodeBlock.Line";
 
 /** 디자인만의 부위(span). diff 줄 앞 기호(+·-). aria-hidden */
 const CodeBlockSign = React.forwardRef(function CodeBlockSign({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-code-block__sign", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-code-block__sign", className) }, children);
 });
 CodeBlockSign.displayName = "CodeBlock.Sign";
 
@@ -82,7 +82,7 @@ CodeBlockStatus.displayName = "CodeBlock.Status";
 
 /** 디자인만의 부위(div) */
 const CodeBlockMore = React.forwardRef(function CodeBlockMore({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-code-block__more", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-code-block__more", className) }, children);
 });
 CodeBlockMore.displayName = "CodeBlock.More";
 

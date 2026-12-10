@@ -201,3 +201,12 @@ function WrapOverflow() {
   document.body.append(host);
   createRoot(host, { onUncaughtError: e => L(`UNCAUGHT WrapOverflow: ${String(e && e.message).slice(0, 160)}`) }).render(<CherrieRoot><WrapOverflow /></CherrieRoot>);
 }
+
+// 7단계 묶음 E(as 규칙): 코어 있는 부품의 디자인만의 부위도 결과 태그가 button 이면 type="button", role 은 as 를 바꿔도 남는다
+import { Chat as SChat, MetadataList as SMeta } from '../../../src/react/index.js';
+{
+  const host = document.createElement('section');
+  host.id = 'scene-DesignAs';
+  document.body.append(host);
+  createRoot(host).render(<><SMeta.Item as="button" id="as-btn">항목</SMeta.Item><SChat.Typing as="div" id="as-role" /><SMeta.Item as="button" id="as-btn-sub" type="submit">제출</SMeta.Item></>);
+}

@@ -291,6 +291,11 @@ try {
     check(!!back, `머리 없는 둘째 단 서랍에 돌아가기 단추(${back})`);
     await page.keyboard.press('Escape'); await w(450); await page.keyboard.press('Escape'); await w(450);
 
+    // as 규칙(디자인만의 부위): 결과 태그가 button 이면 type="button"(작성자가 주면 그것), role 은 as 를 바꿔도 남는다
+    check(await el('as-btn', e => e.getAttribute('type')) === 'button', '디자인 부위 as="button" 에 type="button"');
+    check(await el('as-btn-sub', e => e.getAttribute('type')) === 'submit', '작성자가 준 type 이 이긴다');
+    check(await el('as-role', e => e.tagName + ':' + e.getAttribute('role')) === 'DIV:status', 'as 를 바꿔도 role 이 남는다');
+
     // 표 감싸개의 넘침 표시(헤드리스 overflow): 처음엔 뒤(end)·아래(bottom), 끝까지 넘기면 앞(start)만. 맨 div 에는 없다(양성 대조)
     const ov = id => el(id, e => ['start', 'end', 'bottom'].filter(k => e.hasAttribute(`data-overflow-${k}`)).join(','));
     check(await ov('wo-wrap') === 'end,bottom', `Table.Wrap: 넘치면 data-overflow-end·bottom(${await ov('wo-wrap')})`);

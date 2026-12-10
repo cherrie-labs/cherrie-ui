@@ -16,31 +16,31 @@ ChartRoot.displayName = "Chart.Root";
 
 /** 디자인만의 부위(div) */
 const ChartHead = React.forwardRef(function ChartHead({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-chart__head", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chart__head", className) }, children);
 });
 ChartHead.displayName = "Chart.Head";
 
 /** 디자인만의 부위(div) */
 const ChartTitles = React.forwardRef(function ChartTitles({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-chart__titles", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chart__titles", className) }, children);
 });
 ChartTitles.displayName = "Chart.Titles";
 
 /** 디자인만의 부위(div) */
 const ChartTitle = React.forwardRef(function ChartTitle({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-chart__title", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chart__title", className) }, children);
 });
 ChartTitle.displayName = "Chart.Title";
 
 /** 디자인만의 부위(div) */
 const ChartSubtitle = React.forwardRef(function ChartSubtitle({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-chart__subtitle", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chart__subtitle", className) }, children);
 });
 ChartSubtitle.displayName = "Chart.Subtitle";
 
 /** 디자인만의 부위(div) */
 const ChartLegend = React.forwardRef(function ChartLegend({ as, className, children, ...props }, ref) {
-  return h(as || "div", { "role": "group", ...props, ref, className: cx("cherrie-chart__legend", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), "role": "group", ...props, ref, className: cx("cherrie-chart__legend", className) }, children);
 });
 ChartLegend.displayName = "Chart.Legend";
 
@@ -52,13 +52,13 @@ ChartLegendItem.displayName = "Chart.LegendItem";
 
 /** 디자인만의 부위(span). 계열 색 견본. aria-hidden */
 const ChartKey = React.forwardRef(function ChartKey({ as, className, children, variant, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-chart__key", {"line":"cherrie-chart__key--line","rect":"cherrie-chart__key--rect"}[variant], className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chart__key", {"line":"cherrie-chart__key--line","rect":"cherrie-chart__key--rect"}[variant], className) }, children);
 });
 ChartKey.displayName = "Chart.Key";
 
 /** 디자인만의 부위(span) */
 const ChartLegendLabel = React.forwardRef(function ChartLegendLabel({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-chart__legend-label", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chart__legend-label", className) }, children);
 });
 ChartLegendLabel.displayName = "Chart.LegendLabel";
 
@@ -70,13 +70,13 @@ ChartPlot.displayName = "Chart.Plot";
 
 /** 디자인만의 부위(div). 툴팁. aria-hidden. 낭독은 알림 칸이 맡는다 */
 const ChartTip = React.forwardRef(function ChartTip({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-chart__tip", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chart__tip", className) }, children);
 });
 ChartTip.displayName = "Chart.Tip";
 
 /** 디자인만의 부위(div). 표 보기 */
 const ChartTable = React.forwardRef(function ChartTable({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-chart__table", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chart__table", className) }, children);
 });
 ChartTable.displayName = "Chart.Table";
 

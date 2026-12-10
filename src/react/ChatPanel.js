@@ -22,19 +22,19 @@ ChatPanelLauncher.displayName = "ChatPanel.Launcher";
 
 /** 디자인만의 부위(header) */
 const ChatPanelHead = React.forwardRef(function ChatPanelHead({ as, className, children, ...props }, ref) {
-  return h(as || "header", { ...props, ref, className: cx("cherrie-chat-panel__head", className) }, children);
+  return h(as || "header", { ...((as || "header") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chat-panel__head", className) }, children);
 });
 ChatPanelHead.displayName = "ChatPanel.Head";
 
 /** 디자인만의 부위(h2) */
 const ChatPanelTitle = React.forwardRef(function ChatPanelTitle({ as, className, children, ...props }, ref) {
-  return h(as || "h2", { ...props, ref, className: cx("cherrie-chat-panel__title", className) }, children);
+  return h(as || "h2", { ...((as || "h2") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chat-panel__title", className) }, children);
 });
 ChatPanelTitle.displayName = "ChatPanel.Title";
 
 /** 디자인만의 부위(span) */
 const ChatPanelSub = React.forwardRef(function ChatPanelSub({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-chat-panel__sub", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chat-panel__sub", className) }, children);
 });
 ChatPanelSub.displayName = "ChatPanel.Sub";
 
@@ -52,7 +52,7 @@ ChatPanelSuggest.displayName = "ChatPanel.Suggest";
 
 /** 디자인만의 부위(div) */
 const ChatPanelFoot = React.forwardRef(function ChatPanelFoot({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-chat-panel__foot", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chat-panel__foot", className) }, children);
 });
 ChatPanelFoot.displayName = "ChatPanel.Foot";
 

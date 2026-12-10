@@ -28,79 +28,79 @@ ChatRoot.displayName = "Chat.Root";
 
 /** 디자인만의 부위(div) */
 const ChatDay = React.forwardRef(function ChatDay({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-chat__day", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chat__day", className) }, children);
 });
 ChatDay.displayName = "Chat.Day";
 
 /** 디자인만의 부위(p) */
 const ChatNote = React.forwardRef(function ChatNote({ as, className, children, ...props }, ref) {
-  return h(as || "p", { ...props, ref, className: cx("cherrie-chat__note", className) }, children);
+  return h(as || "p", { ...((as || "p") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chat__note", className) }, children);
 });
 ChatNote.displayName = "Chat.Note";
 
 /** 디자인만의 부위(div) */
 const ChatIntro = React.forwardRef(function ChatIntro({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-chat__intro", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chat__intro", className) }, children);
 });
 ChatIntro.displayName = "Chat.Intro";
 
 /** 디자인만의 부위(div) */
 const ChatSuggestions = React.forwardRef(function ChatSuggestions({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-chat__suggest", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chat__suggest", className) }, children);
 });
 ChatSuggestions.displayName = "Chat.Suggestions";
 
 /** 디자인만의 부위(div). data-cherrie-part="message". 메시지 단추가 이 부위를 찾아 이벤트의 message 로 넘긴다. data-status(sending·failed)·data-typing */
 const ChatMessage = React.forwardRef(function ChatMessage({ as, className, children, variant, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-chat__msg", {"mine":"cherrie-chat__msg--mine"}[variant], className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chat__msg", {"mine":"cherrie-chat__msg--mine"}[variant], className) }, children);
 });
 ChatMessage.displayName = "Chat.Message";
 
 /** 디자인만의 부위(div) */
 const ChatAvatar = React.forwardRef(function ChatAvatar({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-chat__avatar", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chat__avatar", className) }, children);
 });
 ChatAvatar.displayName = "Chat.Avatar";
 
 /** 디자인만의 부위(div) */
 const ChatHead = React.forwardRef(function ChatHead({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-chat__head", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chat__head", className) }, children);
 });
 ChatHead.displayName = "Chat.Head";
 
 /** 디자인만의 부위(span) */
 const ChatAuthor = React.forwardRef(function ChatAuthor({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-chat__author", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chat__author", className) }, children);
 });
 ChatAuthor.displayName = "Chat.Author";
 
 /** 디자인만의 부위(time) */
 const ChatTime = React.forwardRef(function ChatTime({ as, className, children, ...props }, ref) {
-  return h(as || "time", { ...props, ref, className: cx("cherrie-chat__time", className) }, children);
+  return h(as || "time", { ...((as || "time") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chat__time", className) }, children);
 });
 ChatTime.displayName = "Chat.Time";
 
 /** 디자인만의 부위(div). data-cherrie-part="text". 복사는 이 칸의 보이는 글자를 쓴다 */
 const ChatText = React.forwardRef(function ChatText({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-chat__text", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chat__text", className) }, children);
 });
 ChatText.displayName = "Chat.Text";
 
 /** 디자인만의 부위(span) */
 const ChatTyping = React.forwardRef(function ChatTyping({ as, className, children, ...props }, ref) {
-  return h(as || "span", { "role": "status", ...props, ref, className: cx("cherrie-chat__typing", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), "role": "status", ...props, ref, className: cx("cherrie-chat__typing", className) }, children);
 });
 ChatTyping.displayName = "Chat.Typing";
 
 /** 디자인만의 부위(span) */
 const ChatCaret = React.forwardRef(function ChatCaret({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-chat__caret", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chat__caret", className) }, children);
 });
 ChatCaret.displayName = "Chat.Caret";
 
 /** 디자인만의 부위(div) */
 const ChatCites = React.forwardRef(function ChatCites({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-chat__cites", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chat__cites", className) }, children);
 });
 ChatCites.displayName = "Chat.Cites";
 
@@ -112,13 +112,13 @@ ChatCite.displayName = "Chat.Cite";
 
 /** 디자인만의 부위(div) */
 const ChatFoot = React.forwardRef(function ChatFoot({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-chat__foot", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chat__foot", className) }, children);
 });
 ChatFoot.displayName = "Chat.Foot";
 
 /** 디자인만의 부위(span) */
 const ChatActions = React.forwardRef(function ChatActions({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-chat__actions", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chat__actions", className) }, children);
 });
 ChatActions.displayName = "Chat.Actions";
 
@@ -130,7 +130,7 @@ ChatCopy.displayName = "Chat.Copy";
 
 /** 디자인만의 부위(span) */
 const ChatStatus = React.forwardRef(function ChatStatus({ as, className, children, tone, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-chat__status", {"failed":"cherrie-chat__status--failed"}[tone], className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chat__status", {"failed":"cherrie-chat__status--failed"}[tone], className) }, children);
 });
 ChatStatus.displayName = "Chat.Status";
 

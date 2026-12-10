@@ -2,7 +2,7 @@
 // 장면 시험(tools/headless/scenarios.mjs)이 미리보기와 같은 선택자로 누르도록 id·data-* 속성도 미리보기와 같게 둔다.
 // 뿌리의 data-cherrie 는 React 에서 동작에 쓰이지 않는다. 장면의 관찰(observe)이 미리보기와 같은 선택자로 찾게 하는 표시일 뿐이다.
 import * as React from 'react';
-import { Timestamp, Stat, MetadataList, Timer, icon } from '../../../src/react/index.js';
+import { Timestamp, Stat, MetadataList, Timer, Button, Cluster, Table, Badge, Link, Card, Text, icon } from '../../../src/react/index.js';
 import { createFormat } from '../../../src/headless/core/index.js';
 
 const { useState } = React;
@@ -67,30 +67,30 @@ function TimestampDemo() {
             <li key={r.id}><div className="cherrie-list__row"><span className="cherrie-list__body"><span className="cherrie-list__title">{r.title}</span></span><span className="cherrie-list__meta"><Stamp iso={new Date(r.at).toISOString()} /></span></div></li>
           ))}
         </ul>
-        <div className="cherrie-cluster cherrie-cluster--12 pv-control" style={{ marginTop: 'var(--cherrie-space-12)' }}>
-          <button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pv-new" onClick={() => setRows(rs => [{ id: rs.length, title: '새 알림이 도착했습니다', at: Date.now() }, ...rs])}>방금 일 추가</button>
-          <button type="button" className="cherrie-btn cherrie-btn--text cherrie-btn--sm" id="pv-skip" onClick={() => setRows(rs => rs.map(r => ({ ...r, at: r.at - 60000 })))}>시간을 1분 앞으로</button>
-        </div>
+        <Cluster gap={12} className="pv-control" style={{ marginTop: 'var(--cherrie-space-12)' }}>
+          <Button variant="secondary" size="sm" id="pv-new" onClick={() => setRows(rs => [{ id: rs.length, title: '새 알림이 도착했습니다', at: Date.now() }, ...rs])}>방금 일 추가</Button>
+          <Button variant="text" size="sm" id="pv-skip" onClick={() => setRows(rs => rs.map(r => ({ ...r, at: r.at - 60000 })))}>시간을 1분 앞으로</Button>
+        </Cluster>
       </section>
       <section data-example="꼴 고르기">
         <div className="pv-cap">꼴 고르기 (data-style)</div>
-        <div className="cherrie-cluster cherrie-cluster--12" id="styles">
+        <Cluster gap={12} id="styles">
           {['relative', 'short', 'datetime', 'full'].map(s => <Stamp key={s} iso={styled} format={s} body />)}
-        </div>
+        </Cluster>
       </section>
       <section data-example="형식 함수 결과표">
         <div className="pv-cap">형식 함수 결과표 (Cherrie.format)</div>
-        <div className="cherrie-table-wrap">
-          <table className="cherrie-table cherrie-table--compact">
+        <Table.Wrap>
+          <Table density="compact">
             <caption className="cherrie-sr-only">형식 함수 결과표</caption>
-            <thead><tr><th scope="col">호출</th><th scope="col">결과</th></tr></thead>
-            <tbody id="format-rows">
+            <Table.Head><Table.Row><Table.HeaderCell>호출</Table.HeaderCell><Table.HeaderCell>결과</Table.HeaderCell></Table.Row></Table.Head>
+            <Table.Body id="format-rows">
               {table.map(([call, out]) => (
-                <tr key={call}><td><code className="cherrie-code">{call}</code></td><td className="cherrie-text--tabular">{String(out).split(TIME_RE).map((s, i) => (i % 2 ? <time key={i}>{s}</time> : s))}</td></tr>
+                <Table.Row key={call}><Table.Cell><code className="cherrie-code">{call}</code></Table.Cell><Table.Cell className="cherrie-text--tabular">{String(out).split(TIME_RE).map((s, i) => (i % 2 ? <time key={i}>{s}</time> : s))}</Table.Cell></Table.Row>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </Table.Body>
+          </Table>
+        </Table.Wrap>
       </section>
     </div>
   );
@@ -120,7 +120,7 @@ export function dataDemos({ useApiFor }) {
   function StatDemo() {
     return (
       <div className="pv-stack">
-        <div className="pv-row pv-control"><button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pv-refresh">새로 고침</button></div>
+        <div className="pv-row pv-control"><Button variant="secondary" size="sm" id="pv-refresh">새로 고침</Button></div>
         <section data-example="지표 묶음">
           <div className="pv-cap">지표 묶음 — 「새로 고침」을 누르면 숫자가 묶음의 꼴로 다시 그려진다</div>
           <Stat.Group>
@@ -141,7 +141,7 @@ export function dataDemos({ useApiFor }) {
             <Stat.Item><Stat.Label>객단가</Stat.Label><Stat.Value><StatNum text="71,500" format="compact" /><Stat.Unit>원</Stat.Unit></Stat.Value></Stat.Item>
           </Stat.Group>
         </section>
-        <section data-example="600px 미만 끝까지 붙기"><div className="pv-cap">600px 미만 끝까지 붙기 — 한 면 묶음(--joined)은 좌우 테두리 없이 화면 끝까지 붙고 칸은 선으로만 나눈다</div>
+        <section data-example="640px 미만 끝까지 붙기"><div className="pv-cap">640px 미만 끝까지 붙기 — 한 면 묶음(--joined)은 좌우 테두리 없이 화면 끝까지 붙고 칸은 선으로만 나눈다</div>
           <Stat.Group variant="joined">{[['오늘 주문', 128], ['출고 대기', 18], ['반품 요청', 3]].map(([l, n]) => <Stat.Item key={l}><Stat.Label>{l}</Stat.Label><Stat.Value>{n}</Stat.Value></Stat.Item>)}</Stat.Group>
         </section>
       </div>
@@ -161,11 +161,11 @@ function MetadataListDemo() {
         <M>
           <M.Root orientation="horizontal" className="pv-box" id="order-meta" data-cherrie="metadata-list">
             <M.Item><M.Key>주문 번호</M.Key><M.Detail><M.Value><span>ORD-20261017-20481</span><M.Copy data-copy="ORD-20261017-20481" aria-label="주문 번호 복사" /></M.Value></M.Detail></M.Item>
-            <M.Item><M.Key>결제 상태</M.Key><M.Detail><ClientOnly><span className="cherrie-badge cherrie-badge--success"><span className="cherrie-badge__dot"></span>결제 완료</span></ClientOnly></M.Detail></M.Item>
+            <M.Item><M.Key>결제 상태</M.Key><M.Detail><ClientOnly><Badge tone="success"><Badge.Dot />결제 완료</Badge></ClientOnly></M.Detail></M.Item>
             <M.Item><M.Key>주문자</M.Key><M.Detail>김서연</M.Detail></M.Item>
             <M.Item><M.Key>배송지</M.Key><M.Detail>서울특별시 성동구 성수이로 100, 12층 공동 작업실 안내 데스크</M.Detail></M.Item>
-            <M.Item><M.Key>요청 사항</M.Key><M.Detail><span className="cherrie-metadata__empty" aria-label="없음">—</span></M.Detail></M.Item>
-            <M.Item><M.Key>결제 내역</M.Key><M.Detail><a className="cherrie-link" href="#receipt" id="receipt-link" onClick={() => setReceipt('주간 기록 노트 · 카드 결제 24,000원 · 승인 일시 10-17 14:20')}>영수증 보기</a></M.Detail></M.Item>
+            <M.Item><M.Key>요청 사항</M.Key><M.Detail><M.Empty aria-label="없음">—</M.Empty></M.Detail></M.Item>
+            <M.Item><M.Key>결제 내역</M.Key><M.Detail><Link href="#receipt" id="receipt-link" onClick={() => setReceipt('주간 기록 노트 · 카드 결제 24,000원 · 승인 일시 10-17 14:20')}>영수증 보기</Link></M.Detail></M.Item>
           </M.Root>
         </M>
         <p className="pv-result" id="receipt" role="status">{receipt}</p>
@@ -183,7 +183,7 @@ function MetadataListDemo() {
 /* ── Timer ── */
 function TimerToggle() {
   return (
-    <Timer.Action className="cherrie-btn cherrie-btn--primary cherrie-btn--sm" data-timer-action="toggle">
+    <Timer.Action as={Button} variant="primary" size="sm" data-timer-action="toggle">
       <Timer.When data-timer-when="idle paused ended">{icon('play', 'fill')}</Timer.When>
       <Timer.When data-timer-when="running">{icon('pause', 'fill')}</Timer.When>
       <Timer.When data-timer-when="idle ended">시작</Timer.When>
@@ -192,7 +192,7 @@ function TimerToggle() {
     </Timer.Action>
   );
 }
-const TimerReset = () => <Timer.Action className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-timer-action="reset">{icon('arrow-counter-clockwise')}재설정</Timer.Action>;
+const TimerReset = () => <Timer.Action as={Button} variant="secondary" size="sm" data-timer-action="reset">{icon('arrow-counter-clockwise')}재설정</Timer.Action>;
 
 function TimerDemo() {
   const [log, setLog] = useState('이벤트가 오면 여기에 적힙니다');
@@ -202,41 +202,41 @@ function TimerDemo() {
     <div className="pv-stack">
       <section data-example="카운트다운">
         <div className="pv-cap">카운트다운 — 1분 남으면 주의색, 끝나면 위험색 (70초짜리, 눌러 보기)</div>
-        <div className="cherrie-card cherrie-card--compact">
+        <Card as="div" density="compact">
           <Timer mode="countdown" duration={70} {...logOn}>
             <Timer.Root id="pv-cd" data-cherrie="timer">
               <Timer.Display data-timer-display="" />
               <Timer.Actions><TimerToggle /><TimerReset /></Timer.Actions>
             </Timer.Root>
           </Timer>
-          <span className="cherrie-text cherrie-text--sm cherrie-text--muted" id="pv-log">{log}</span>
-        </div>
+          <Text as="span" size="sm" tone="muted" id="pv-log">{log}</Text>
+        </Card>
       </section>
       <section data-example="스톱워치 · 긴 카운트다운 · 작은 크기">
         <div className="pv-cap">스톱워치 · 한 시간 넘는 카운트다운(hh:mm:ss) · 작은 크기</div>
         <div className="pv-row">
-          <div className="cherrie-card cherrie-card--compact">
+          <Card as="div" density="compact">
             <Timer mode="stopwatch"><Timer.Root data-cherrie="timer"><Timer.Display data-timer-display="" /><Timer.Actions><TimerToggle /><TimerReset /></Timer.Actions></Timer.Root></Timer>
-          </div>
-          <div className="cherrie-card cherrie-card--compact">
+          </Card>
+          <Card as="div" density="compact">
             <Timer mode="countdown" duration={5400} autostart>
-              <Timer.Root size="sm" data-cherrie="timer"><Timer.Display data-timer-display="" /><span className="cherrie-text cherrie-text--sm cherrie-text--muted">남은 시간</span></Timer.Root>
+              <Timer.Root size="sm" data-cherrie="timer"><Timer.Display data-timer-display="" /><Text as="span" size="sm" tone="muted">남은 시간</Text></Timer.Root>
             </Timer>
-          </div>
+          </Card>
         </div>
       </section>
       <section data-example="N초 뒤 다시">
         <div className="pv-cap">N초 뒤 다시 — 인증번호 다시 보내기 (10초짜리)</div>
-        <div className="cherrie-card cherrie-card--compact">
+        <Card as="div" density="compact">
           <Timer mode="countdown" duration={10} autostart>
             <Timer.Root variant="resend" data-cherrie="timer">
-              <Timer.Action className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pv-resend" data-timer-action="restart" onClick={() => setSent(n => n + 1)}>인증번호 다시 보내기</Timer.Action>
+              <Timer.Action as={Button} variant="secondary" size="sm" id="pv-resend" data-timer-action="restart" onClick={() => setSent(n => n + 1)}>인증번호 다시 보내기</Timer.Action>
               <Timer.When variant="count" data-timer-when="running"><Timer.Display as="span" data-timer-display="" data-format="seconds" />초 뒤 다시 보낼 수 있습니다</Timer.When>
               <Timer.When variant="count" data-timer-when="idle ended">다시 보낼 수 있습니다</Timer.When>
             </Timer.Root>
           </Timer>
-          <span className="cherrie-text cherrie-text--sm cherrie-text--muted" id="pv-sent">보낸 횟수 {sent}</span>
-        </div>
+          <Text as="span" size="sm" tone="muted" id="pv-sent">보낸 횟수 {sent}</Text>
+        </Card>
       </section>
     </div>
   );
