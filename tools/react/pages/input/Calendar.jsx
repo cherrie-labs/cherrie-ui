@@ -51,7 +51,7 @@ export default function CalendarDemo() {
       </div>
 
       <div className="pv-set" data-example="두 달 나란히">
-        <div className="pv-cap">두 달 나란히 (기간 고르기의 팝오버가 쓰는 모양). 화면 폭 600px 미만에서는 위아래로 쌓인다</div>
+        <div className="pv-cap">두 달 나란히 (기간 고르기의 팝오버가 쓰는 모양). 화면 폭 640px 미만에서는 위아래로 쌓인다</div>
         <div className="pv-card"><Calendar mode="range" months="2" start="2026-10-27" end="2026-11-05"><Calendar.Root data-cherrie="calendar" /></Calendar></div>
       </div>
     </div>

@@ -169,7 +169,7 @@ export default function FormLayoutDemo() {
         </section>
 
         <section data-example="라벨 왼쪽 두 열">
-          <p className="pv-cap">라벨 왼쪽 두 열 — 아래 상자의 오른쪽 아래 모서리를 끌어 폭을 줄이면 600px 미만에서 세로로 접힌다</p>
+          <p className="pv-cap">라벨 왼쪽 두 열 — 아래 상자의 오른쪽 아래 모서리를 끌어 폭을 줄이면 640px 미만에서 세로로 접힌다</p>
           <div className="pv-resize">
             <div className="cherrie-card">
               <FormLayout>
