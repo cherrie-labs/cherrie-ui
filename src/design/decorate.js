@@ -23,6 +23,13 @@ export function describe({ component, part, tag, attrs }, iconSource) {
   const out = {};
   const cls = classOf(component, part);
   if (cls) out.className = cls;
+  // 코어가 그린 VNode 의 변형: 대응표 variants 의 prop 마다 data-<prop> 값에 맞는 클래스(토스트 data-tone="success" → cherrie-toast--success)
+  const map = partmap[component];
+  const vars = (map && map.parts[part] && map.parts[part].variants) || {};
+  Object.entries(vars).forEach(([prop, vmap]) => {
+    const v = attrs[`data-${prop}`];
+    if (v !== undefined && vmap[v]) out.className = [out.className, vmap[v]].filter(Boolean).join(" ");
+  });
   if (tag === "svg" && attrs["data-icon"]) {
     const name = attrs["data-icon"];
     const weight = iconWeight(name, attrs["data-weight"]);

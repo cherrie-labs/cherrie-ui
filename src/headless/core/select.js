@@ -11,6 +11,7 @@
 
 import { createMachine, flag, ariaBool, ref, bundle, idFor, iconSlot } from "./machine.js";
 import { navigate, typeahead, listboxNodes } from "./listbox.js";
+import { bottomSheet } from "./bottom-sheet.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
@@ -79,6 +80,8 @@ export const select = {
     // 시트 높이(half·full)는 바닥 시트 부품이 끌기로 바꾼다. 읽어서 그대로 다시 적어, 다시 그려도 끌어 올린 높이를 덮지 않는다
     snap: { part: "sheet", attr: "data-snap", default: "half" }
   },
+  // 바닥 시트(data-cherrie="bottom-sheet")의 끌기·높이 단계·여닫기는 BottomSheet 부품이 맡는다. React·Vue 연결 층은 이 목록으로 그 시트에 붙인다
+  nested: [bottomSheet],
   create: init => createSelect(init)
 };
 
@@ -414,19 +417,19 @@ export function createSelect(init) {
     const row = s.sheet && s.active >= 0 ? rows(s)[s.active] : null;
     return [{
       // 판의 tabindex·손잡이 이름은 바닥 시트 부품이 비어 있으면 채우는 값과 같다(서버 그리기 뒤 붙어도 속성이 달라지지 않는다)
-      tag: "section", key: "panel", attrs: { tabindex: "-1", "data-cherrie-part": "sheet-panel" },
+      tag: "section", key: "panel", attrs: { tabindex: "-1", "data-cherrie-part": "panel" },
       children: [
-        { tag: "button", key: "grabber", attrs: { type: "button", "aria-label": "시트 높이 바꾸기", "data-cherrie-part": "sheet-grabber" } },
+        { tag: "button", key: "grabber", attrs: { type: "button", "aria-label": "시트 높이 바꾸기", "data-cherrie-part": "grabber" } },
         {
-          tag: "div", key: "head", attrs: { "data-cherrie-part": "sheet-head" },
+          tag: "div", key: "head", attrs: { "data-cherrie-part": "head" },
           children: [
             // 여는 표시: 코어가 이 제목에 click 을 보내 바닥 시트 부품에게 열어 달라고 한다(문서 어디의 data-cherrie-open 이든 그 시트를 연다)
             { tag: "h2", key: "title", attrs: { id: stid, "data-cherrie-open": sid, "data-cherrie-part": "sheet-title" }, children: [title] },
-            { tag: "button", key: "close", attrs: { id: scid, type: "button", "aria-label": "닫기", "data-cherrie-close": true, "data-cherrie-part": "sheet-close" }, children: [iconSlot("x")] }
+            { tag: "button", key: "close", attrs: { id: scid, type: "button", "aria-label": "닫기", "data-cherrie-close": true, "data-cherrie-part": "close" }, children: [iconSlot("x")] }
           ]
         },
         {
-          tag: "div", key: "body", attrs: { "data-cherrie-part": "sheet-body" },
+          tag: "div", key: "body", attrs: { "data-cherrie-part": "body" },
           children: [{
             tag: "div", key: "list",
             attrs: {

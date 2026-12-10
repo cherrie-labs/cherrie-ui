@@ -39,6 +39,7 @@
 | `data-loading`이 없어졌다. Combobox는 `aria-busy="true"` 하나로 칠한다 | 마크업·스크립트의 `data-loading`을 `aria-busy="true"`로, CSS 선택자를 `[aria-busy="true"]`로 바꾼다(알림) |
 | Dialog의 첫 초점이 클래스 `cherrie-btn--danger`가 아니라 `role="alertdialog"`를 읽는다. 위험 확인의 첫 초점은 `data-autofocus` → 취소 단추(`data-cherrie-part="cancel"`) → 대화상자 자체 순이다. 취소 표시가 없으면 어떤 단추에도 초점을 주지 않는다(위험 단추가 먼저 와도 Enter가 닿지 않는다) | 위험 단추가 든 `<dialog>`에 `role="alertdialog"`를, 그 취소 단추에 `data-cherrie-part="cancel"`을 단다(알림) |
 | Tooltip의 열림이 값 없는 `data-open`이다. `[data-open]`이면 값과 상관없이 열리므로 `data-open="false"`도 열린 것이 된다 | `data-open="false"`로 끄던 제품은 속성을 지운다(`toggleAttribute("data-open", on)`). `data-open="true"`는 `data-open`으로 쓴다(알림) |
+| Tooltip의 놓인 쪽을 클래스 변형 `cherrie-tooltip--bottom`·`--start`·`--end`가 아니라 말풍선의 `data-side="bottom"`·`data-align="start"`·`"end"`로 읽는다. 클래스 변형은 없어졌다 | 말풍선의 `cherrie-tooltip--bottom`을 `data-side="bottom"`으로, `--start`·`--end`를 `data-align="start"`·`"end"`로 바꾼다(알림) |
 | Combobox가 불러오는 동안 `aria-busy="true"`와 함께 값 없는 `data-busy`를 단다. Progress 단계 막대의 현재 칸은 `data-status="current"`가 아니라 `aria-current="step"`으로 칠한다 | 단계 막대 제품 CSS·마크업의 `data-status="current"`를 `aria-current="step"`으로 바꾼다 |
 | Dialog가 서랍을 클래스 `cherrie-overlay--drawer`가 아니라 `data-cherrie="drawer"`로 가른다 | 서랍 마크업에 `data-cherrie="drawer"`가 있는지 확인한다(문서의 서랍 마크업은 이미 그렇다) |
 | Calendar 날짜 칸을 `td[data-selected]`가 아니라 `td[aria-selected="true"]`로 칠한다. `data-selected`는 `aria-selected`와 같은 값으로 함께 붙는다(범위의 가운데 날짜에도 붙는다) | 제품 CSS가 `td[data-selected]`로 끝 날짜만 골랐다면 `td[aria-selected="true"]:where(:not([data-range="middle"]))`로 바꾼다 |

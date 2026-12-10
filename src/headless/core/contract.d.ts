@@ -24,6 +24,10 @@ export type LiveProp = "value";
 export type EventName =
   | "click" | "keydown" | "pointerdown" | "mousedown" | "mousemove"
   | "focusin" | "focusout" | "input" | "toggle" | "cancel" | "close"
+  /** 가리킴이 요소에 들어오고 나감(버블링하지 않는다). 호버 카드·말풍선·알림의 멈춤. 계약 변경(0.2 7단계 float) */
+  | "pointerenter"
+  /* 입력 부품 묶음(0.2 7단계 input)에서 더함. React 는 change 를 요소에 직접 단다(React 의 onChange 는 input 이다).
+     pointermove·pointerup·pointercancel 은 하단 시트 끌기(0.2 7단계 float), pointerleave 는 호버 카드·말풍선도 쓴다 */
   /** popover 가 열리고 닫히기 직전(newState). 계약 변경(0.2 7단계 묶음 D 후속, Frame 서랍의 inert 를 닫기 전에 푼다) */
   | "beforetoggle"
   /* 입력 부품 묶음(0.2 7단계 input)에서 더함. React 는 change 를 요소에 직접 단다(React 의 onChange 는 input 이다) */
@@ -50,6 +54,9 @@ export interface NeutralEvent {
   readonly detail?: number;
   /** toggle 이벤트(popover)의 새 상태 */
   readonly newState?: "open" | "closed";
+  /** 가리킴 이벤트의 포인터 번호와 이벤트 시각(ms). 하단 시트 끌기가 읽는다(누른 단추·세로 자리·장치는 아래 칸). 계약 변경(0.2 7단계 float) */
+  readonly pointerId?: number;
+  readonly timeStamp?: number;
   readonly defaultPrevented?: boolean;
   /** 한글 조합을 끝내는 Enter 를 Safari 는 keyCode 229 로만 알린다. 계약 변경(0.2 7단계 input) */
   readonly keyCode?: number;
@@ -57,7 +64,7 @@ export interface NeutralEvent {
   readonly shiftKey?: boolean;
   /** pointerdown 의 누른 단추(0 은 주 단추). 계약 변경(0.2 7단계 input) */
   readonly button?: number;
-  /** 계약 변경(7단계 묶음 A ContextMenu): 누른 자리(뷰포트 좌표), 누른 도구(mouse·touch·pen) */
+  /** 계약 변경(7단계 묶음 A ContextMenu): 누른 자리(뷰포트 좌표), 누른 도구(mouse·touch·pen). 하단 시트 끌기도 clientY, 호버 카드는 손가락(touch)을 가린다(0.2 7단계 float) */
   readonly clientX?: number;
   readonly clientY?: number;
   readonly pointerType?: string;
@@ -73,6 +80,8 @@ export interface EventInfo {
   self: boolean;
   /** focusout·focusin 의 relatedTarget 이 이 부품의 뿌리(root) 안인가. relatedTarget 이 없으면 false */
   relatedInside: boolean;
+  /** relatedTarget 이 없는가. focusout 이면 초점이 문서 밖(창 전환)이나 body(초점 없는 곳 누르기)로 갔다. 계약 변경(0.2 7단계 float) */
+  relatedNone?: boolean;
   /** 이벤트 대상에서 듣개를 단 요소까지 올라가며 만난 이 부품의 부위 이름(가까운 것부터, 대상 자신 포함) */
   targetParts: string[];
   /** 이벤트 대상의 value(입력 칸). 없으면 undefined */
@@ -95,6 +104,12 @@ export interface EventInfo {
    * 오른쪽 단추 메뉴가 어느 대상([data-context-target]) 위에서 열렸는지, 폼 검사가 어느 칸에서 사건이 났는지 알 때 쓴다. 계약 변경(7단계 묶음 A)
    */
   targetItems?: Record<string, string>;
+  /** 이벤트 대상이 :focus-visible 인가(키보드로 온 초점). 포인터로 누른 초점에는 호버 카드를 열지 않는다. 계약 변경(0.2 7단계 float) */
+  focusVisible?: boolean;
+  /** 대상이 듣개 단 요소 안의 입력 칸(input·textarea·select·contenteditable·data-no-drag) 안인가. 끌기를 시작하지 않는다. 계약 변경(0.2 7단계 float) */
+  inField?: boolean;
+  /** 듣개 단 요소 안에 열린 popover(:popover-open)가 있는가. 그 안의 Esc 는 popover 가 먼저 받는다. 계약 변경(0.2 7단계 float 검토) */
+  popoverInside?: boolean;
 }
 
 export type Handler = (event: NeutralEvent, info: EventInfo) => void;
@@ -163,11 +178,28 @@ export type Effect =
   | { type: "restore-focus"; id: string; prefer?: Ref; preventScroll?: boolean }
   | { type: "show-modal"; target: Ref }
   | { type: "close-modal"; target: Ref }
-  | { type: "show-popover"; target: Ref }
+  /** raise: 이미 떠 있어도 열린 모달이 있으면 닫았다 다시 띄워 모달 위로 올린다(토스트 영역). 계약 변경(0.2 7단계 float) */
+  | { type: "show-popover"; target: Ref; raise?: true }
+  /**
+   * 바닐라 전용(실행기의 io.ownsDom 이 참일 때만 한다). 열린 모달이 있고 그 안에 같은 부품(data-cherrie 값) 뿌리가 없으면 대상을 모달 안으로 옮기고,
+   * 모달이 없으면 옮겨 둔 대상을 원래 자리로 돌린다. 모달 밖 popover 는 눌리지 않기 때문이다(토스트 영역). 계약 변경(0.2 7단계 float)
+   * 옮긴 모달이 닫히면 대상을 다음 맨 위 모달(없으면 원래 자리)로 옮기고, 떠 있었으면 다시 띄운다. 맨 위 모달은 열린 차례로 정한다.
+   * 열린 모달 안에 같은 부품 뿌리가 따로 있으면 대상을 옮기지 않고 handoff 를 그 뿌리의 기계에 보내고(io.sendTo), 보냈으면 then 을 이 기계에 보낸다
+   * (토스트를 모달 안 영역에 넘기고 이쪽에서는 거둔다). handoff·then 은 계약 변경(0.2 7단계 float 검토)
+   */
+  | { type: "into-modal"; target: Ref; handoff?: MachineEvent; then?: MachineEvent }
+  /**
+   * 바닐라 전용(실행기의 io.ownsDom 이 참일 때만 한다). target 요소(들)를 container 안 before 앞(없으면 끝)으로 옮긴다.
+   * 이미 그 자리면 두어 초점이 빠지지 않게 한다. 넘침 목록이 원본 항목을 한 줄과 펼친 상자 사이로 옮긴다. 계약 변경(0.2 7단계 float)
+   */
+  | { type: "place"; target: Ref; container: Ref; before?: Ref }
   | { type: "hide-popover"; target: Ref }
   /** 나가는 움직임(CSS animation)이 끝나기를 기다렸다가 then 을 코어에 보낸다. 움직임 줄이기면 바로 보낸다 */
   | { type: "exit"; target: Ref; then: MachineEvent }
-  | { type: "scroll-top"; target: Ref }
+  /** 스크롤을 top(기본 0)으로. top 은 계약 변경(0.2 7단계 float, 하단 시트가 맨 위에서 위로 끈 손가락만큼 본문을 민다) */
+  | { type: "scroll-top"; target: Ref; top?: number }
+  /** 포인터 붙잡기(setPointerCapture). release 면 놓는다. 끌기 동안 포인터가 요소 밖으로 나가도 사건을 받는다. 계약 변경(0.2 7단계 float) */
+  | { type: "pointer-capture"; target: Ref; pointerId: number; release?: true }
   /**
    * target 이 보이게 스크롤한다. container 가 있으면 그 칸의 scrollTop 만 맞추고(block 기본 nearest, margin 만큼 띄운다),
    * 없으면 브라우저 scrollIntoView 에 맡긴다(움직임 줄이기가 아니면 부드럽게).
@@ -201,6 +233,20 @@ export type Effect =
   | { type: "pick"; target: Ref }
   /** 사용자가 친 것처럼 칸에 글자를 넣는다(value 를 바꾸고 input·change 를 낸다). 묶음 부품이 품은 다른 부품의 칸을 바꿀 때. 계약 변경(0.2 7단계 input) */
   | { type: "fill"; target: Ref; value: string }
+  /**
+   * target 이 든 문서 전체의 keydown 을 듣는다(초점이 부품 밖이어도 받는 Esc). keys 가운데 하나면 then 에 key 를 더해 보낸다.
+   * prevent 면 기본 동작과 전파를 막는다. 같은 id 는 하나만 단다. unlisten 이나 실행기 destroy 로 뗀다. 계약 변경(0.2 7단계 float)
+   */
+  | { type: "listen-key"; id: string; target: Ref; keys: string[]; capture?: boolean; prevent?: boolean; then: MachineEvent }
+  /** 클립보드에 text 를 쓴다. 되면 then, 권한 거절·1초 안에 답이 없으면 otherwise. 계약 변경(0.2 7단계 float) */
+  | { type: "clipboard"; target: Ref; text: string; then: MachineEvent; otherwise: MachineEvent }
+  /** target 의 글자를 고른다(입력 칸은 select()). 복사하지 못했을 때 사용자가 직접 복사하게. 계약 변경(0.2 7단계 float) */
+  | { type: "select-text"; target: Ref }
+  /**
+   * target 의 지금 글자를 읽어 then 에 text 로 더해 보낸다. 입력 칸(value 가 있고 단추가 아닌 요소)은 value, 그 밖은 textContent.
+   * 요소가 없으면 text 는 "". 누른 때의 값을 읽는다(복사 단추). 계약 변경(0.2 7단계 float 검토)
+   */
+  | { type: "read-text"; target: Ref; then: MachineEvent }
   /**
    * target 요소의 자리(into 의 안쪽 왼쪽 끝에서 잰 가로 자리, 스크롤 포함)와 폭을 into 의 CSS 변수(vars.left·vars.width)로 적는다.
    * 소수점 폭까지 잰다. reveal 이면 into 가 가로로 넘칠 때 target 이 into 의 scroll-padding(없으면 안쪽 여백, 최소 8px) 안에 보이게 스크롤한다.
@@ -376,14 +422,19 @@ export type Finder =
   | { role: string[] }
   /** 네이티브 요소. 태그와 속성 조건만 쓴 CSS 선택자(예: input:not([type=hidden]), select, option) */
   | { native: string }
-  /** 이 속성을 단 요소(data-cherrie-close 같은 Q9 속성) */
-  | { attr: string }
+  /** 이 속성을 단 요소(data-cherrie-close 같은 Q9 속성). anywhere 면 뿌리 안이 아니라 문서 어디서든 찾는다(data-cherrie-toast 단추). 계약 변경(0.2 7단계 float)
+   *  owner 는 anywhere 와 함께 쓴다: 요소의 owner 속성 값이 뿌리 id 면 그 뿌리 것. 값이 없으면 요소가 든 dialog(모달이 아닌 채 열린 <dialog open> 은 빼고)
+   *  안의 같은 data-cherrie 뿌리 것, 그런 뿌리가 없으면 dialog 밖의 첫 뿌리 것(없으면 문서의 첫 뿌리) */
+  | { attr: string; anywhere?: true; owner?: string }
   /** from 부위의 attr 값이 가리키는 id 의 요소(aria-controls, aria-labelledby) */
   | { idref: string; from?: string }
   /** within 부위(폼 조작부)의 이름표(브라우저의 labels: <label for>, 감싼 label). 계약 변경(0.2 7단계 Select) */
   | { labels: true }
   /** 문서 어디서든 attr 값이 뿌리의 id 와 같은 요소(data-cherrie-open="id") */
   | { opener: string }
+  /** 뿌리 바로 앞 형제 요소(이름 옆 복사 단추의 대상 글자). 계약 변경(0.2 7단계 float)
+   *  notParts: 앞 형제의 data-cherrie-part 가 이 가운데 하나면(앞 부품이 만들어 넣은 말풍선·알림 칸) 대상이 없다. 계약 변경(0.2 7단계 float 검토) */
+  | { sibling: "previous"; notParts?: string[] }
   /** 문서 어디서든 href="#id" 의 id 가 linkTo 부위(모음이면 모두)의 id 인 링크(건너뛰기 링크). 계약 변경(0.2 7단계 묶음 D 후속, Frame) */
   | { linkTo: string }
   /** 뿌리(자신 포함)에서 가장 가까운, 이 선택자(태그·속성 조건만)에 맞는 조상. 계약 변경(0.2 7단계 input) */

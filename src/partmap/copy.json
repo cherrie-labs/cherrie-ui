@@ -1,0 +1,61 @@
+{
+  "component": "CopyButton",
+  "headless": "copy",
+  "parts": {
+    "text": {
+      "name": "Text",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-copy-text",
+      "note": "이름과 단추를 한 덩어리로 묶는 상자"
+    },
+    "target": {
+      "name": "Target",
+      "in": "text",
+      "note": "복사할 글자. 모양은 Code 를 작성자가 고른다"
+    },
+    "root": {
+      "name": "Button",
+      "class": "cherrie-copy",
+      "in": "text",
+      "props": {
+        "type": "button"
+      },
+      "states": [
+        "data-copied"
+      ],
+      "note": "모양은 Button(ghost·icon·xs)을 작성자가 고른다"
+    },
+    "icon": {
+      "name": "Icon",
+      "class": "cherrie-copy__icon",
+      "in": "root",
+      "note": "헤드리스가 만드는 아이콘 자리(복사·체크)"
+    },
+    "bubble": {
+      "name": "Bubble",
+      "class": "cherrie-copy__bubble",
+      "in": "text",
+      "states": [
+        ":popover-open"
+      ],
+      "note": "헤드리스가 만드는 말풍선"
+    },
+    "live": {
+      "name": "Live",
+      "class": "cherrie-sr-only",
+      "in": "text",
+      "note": "헤드리스가 만드는 알림 칸"
+    }
+  },
+  "iconSlots": [
+    {
+      "part": "icon",
+      "icon": "copy"
+    },
+    {
+      "part": "icon",
+      "icon": "check"
+    }
+  ]
+}
