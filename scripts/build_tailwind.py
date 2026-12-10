@@ -10,7 +10,7 @@ Cherrie 토큰(--cherrie-*)을 Tailwind 테마 이름 공간에 잇고(@theme in
 import re
 import sys
 
-from tokens_lib import ROOT, load
+from tokens_lib import ROOT, load, prefix_vars
 
 OUT = ROOT / "dist" / "tailwind.css"
 
@@ -52,6 +52,7 @@ def variants():
 
 def literal(value):
     """@media 안에서 쓰는 값은 var() 일 수 없다. 숫자 값만 받는다."""
+    value = prefix_vars(value)
     if not re.fullmatch(r"[\d.]+(px|rem|em)", value):
         raise ValueError(f"브레이크포인트 값이 숫자 길이가 아니다: {value}")
     return value
