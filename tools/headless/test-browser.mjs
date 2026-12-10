@@ -36,7 +36,8 @@ try {
 
   // 양성 대조: 대응표에서 부위 하나의 클래스를 지우면 견주기가 실패해야 한다(클래스 자국이 동어반복이 아님을 보인다)
   const control = [];
-  for (const [component, drop, n] of [['Combobox', 'combobox.option', 2], ['MultiSelect', 'multi-select.tag', 3]]) {
+  // ContextMenu 는 없다: 그 클래스는 모두 작성자 마크업에서 오고 코어가 그려 대응표 클래스를 받는 요소가 없다
+  for (const [component, drop, n] of [['Combobox', 'combobox.option', 2], ['MultiSelect', 'multi-select.tag', 3], ['CommandPalette', 'command-palette.item-next', 1]]) {
     if (only && !only.includes(component)) continue;
     const r = await compare(component, SCENARIOS[component].slice(0, n).map(([l, a, o = {}]) => [l, a, { ...o, shot: false }]), { after: `/components/${component}/headless.html?drop=${drop}` });
     const caught = r.diffs.some(d => d.step === '끝');
