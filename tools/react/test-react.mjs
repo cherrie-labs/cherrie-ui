@@ -291,6 +291,13 @@ try {
     check(!!back, `머리 없는 둘째 단 서랍에 돌아가기 단추(${back})`);
     await page.keyboard.press('Escape'); await w(450); await page.keyboard.press('Escape'); await w(450);
 
+    // 표 감싸개의 넘침 표시(헤드리스 overflow): 처음엔 뒤(end)·아래(bottom), 끝까지 넘기면 앞(start)만. 맨 div 에는 없다(양성 대조)
+    const ov = id => el(id, e => ['start', 'end', 'bottom'].filter(k => e.hasAttribute(`data-overflow-${k}`)).join(','));
+    check(await ov('wo-wrap') === 'end,bottom', `Table.Wrap: 넘치면 data-overflow-end·bottom(${await ov('wo-wrap')})`);
+    check(await ov('wo-plain') === '', `동작 없는 맨 감싸개에는 넘침 표시가 없다(${await ov('wo-plain')})`);
+    await el('wo-wrap', e => { e.scrollLeft = e.scrollWidth; e.scrollTop = e.scrollHeight; return 0; }); await w(150);
+    check(await ov('wo-wrap') === 'start', `Table.Wrap: 끝까지 넘기면 data-overflow-start 만(${await ov('wo-wrap')})`);
+
     t = await T();
     errors.forEach(e => fail(`경계(React ${v}) 콘솔: ${e}`));
     t.log.filter(l => /^(ERR|CE|UNCAUGHT)/.test(l)).forEach(l => fail(`경계(React ${v}): ${l}`));
@@ -321,6 +328,11 @@ try {
     vcheck(await vopen('v-model') === false && await vp.textContent('#v-model-state') === 'false', 'v-model:open — 닫기 → false → 닫힘');
     const vlog = await vp.evaluate(() => window.T.log.slice());
     vcheck(JSON.stringify(vlog) === '["model:true","model:false"]', `v-model 알림은 요청마다 한 번(${vlog})`);
+    const vov = () => vp.evaluate(() => { const e = document.getElementById('v-wo-wrap'); return e ? ['start', 'end', 'bottom'].filter(k => e.hasAttribute(`data-overflow-${k}`)).join(',') : null; });
+    vcheck(await vov() === 'end,bottom', `Table.Wrap(Vue): 넘치면 data-overflow-end·bottom(${await vov()})`);
+    await vp.evaluate(() => { const e = document.getElementById('v-wo-wrap'); e.scrollLeft = e.scrollWidth; e.scrollTop = e.scrollHeight; });
+    await vp.waitForTimeout(150);
+    vcheck(await vov() === 'start', `Table.Wrap(Vue): 끝까지 넘기면 data-overflow-start 만(${await vov()})`);
     verr.forEach(e => fail(`Vue 템플릿 콘솔: ${e}`));
     await vp.close();
     console.log(`Vue 템플릿 꼴: 확인 ${vchecks.length}개 — ${vchecks.join(' / ')}`);

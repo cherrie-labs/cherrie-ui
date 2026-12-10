@@ -213,7 +213,7 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | `restore-focus` | `prefer`가 있으면 그리로, 없으면 같은 `id`로 기억한 요소로 초점을 돌리고 기억을 지운다 |
 | `autosize` | `target`(글 칸)의 높이를 글에 맞춘다 |
 | `scroll-end` | `target`을 끝(맨 아래)으로 넘긴다. `smooth`면 부드럽게, 움직임 줄이기면 바로 |
-| `observe-overflow` | `target`의 크기·스크롤 치수를 사건 `then`으로 보낸다(처음·넘길 때·크기가 바뀔 때, `content`면 안에 요소·글자가 더해질 때). 같은 `id`로 다시 걸면 앞 감시를 끊는다. 실행기가 없어질 때 모두 끊는다 |
+| `observe-overflow` | `target`의 크기·스크롤 치수를 사건 `then`으로 보낸다(처음·넘길 때·크기가 바뀔 때, `children`이면 지금 있는 자식의 크기가 바뀔 때도, `content`면 안에 요소·글자가 더해질 때). 같은 `id`로 다시 걸면 앞 감시를 끊는다. 실행기가 없어질 때 모두 끊는다 |
 | `unobserve` | `id` 감시를 끊는다 |
 
 모르는 효과를 받으면 실행기는 오류를 던진다. 코어와 실행기의 판이 어긋났다는 뜻이기 때문이다.
@@ -267,6 +267,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계 Chat | `Ref`에 `closest`·`inner`(그 요소를 품은 부위·그 안의 부위, `data-cherrie-part`로 찾는다), emit detail 의 `text`(요소 대신 보이는 글자), 효과 `fill`·`request-submit` 추가 | DOM 실행기가 효과의 참조를 풀 때 따른다. 디자인 그리기는 메시지·글 칸에 부위 이름표를 단다 |
 | 7단계 넘침 감시 | 효과 `observe-overflow`·`unobserve`·`scroll-end`·`autosize` 추가. 크기·스크롤 치수가 사건으로 코어에 온다. `content` 감시는 더해진 요소와 글이 든 글자 노드를 늘어남으로 센다 | DOM 실행기가 감시를 걸고 끊는다. 넘침 표시와 「바닥을 보고 있나」는 코어가 치수로 셈한다 |
 | 7단계 ChatPanel | 효과 `remember-focus`·`restore-focus` 추가 | DOM 실행기가 id 별로 초점 요소를 기억하고 돌려준다. 브라우저가 돌려주지 않는 모달 아닌 창(ChatPanel)이 쓴다 |
+| 7단계 넘침 표시 | 명세 `overflow` 추가. `observe-overflow`에 `children`(지금 있는 자식의 크기도 본다) 추가 | 표 감싸개(`Table.Wrap`)의 생성 부품이 `overflow` 명세를 붙인다. 코드 블록의 코드 칸은 CodeBlock 코어가 같은 셈(`overflowFlags`)으로 `data-overflow-start·end·bottom`을 단다. 바닐라는 지금처럼 00-core 의 넘침 감시가 단다 |
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
 

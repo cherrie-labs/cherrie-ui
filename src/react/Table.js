@@ -1,8 +1,12 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/table.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import * as React from "react";
+import { overflow as overflowSpec } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
 import { cx } from "./shared.js";
 
 const h = React.createElement;
+/** 헤드리스 동작 overflow(넘침 표시 등)을 붙이는 공급자 */
+const Overflow = createComponent(overflowSpec, { displayName: "Overflow" });
 
 /** Table 자신(table). 가로로 넘치면 Table.Wrap 으로 감싼다 */
 const TableRoot = React.forwardRef(function TableRoot({ as, className, children, density, fixed, single, stack, ...props }, ref) {
@@ -11,10 +15,10 @@ const TableRoot = React.forwardRef(function TableRoot({ as, className, children,
 });
 TableRoot.displayName = "Table";
 
-/** 부위(div) */
+/** 부위(div). 가로로 넘치면 헤드리스 넘침 명세(overflow)가 data-overflow-start·end(세로 스크롤 상자는 bottom)를 단다. 바닐라에서는 00-core 의 넘침 감시가 단다 */
 const TableWrap = React.forwardRef(function TableWrap({ as, className, children, scroll, stack, ...props }, ref) {
   const tag = as || "div";
-  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-table-wrap", scroll && "cherrie-table-wrap--scroll", stack && "cherrie-table-wrap--stack", className) }, children);
+  return h(Overflow, null, h(Overflow.Root, { ...(tag === "button" ? { "type": "button" } : {}), ...props, as: tag, ref, className: cx("cherrie-table-wrap", scroll && "cherrie-table-wrap--scroll", stack && "cherrie-table-wrap--stack", className) }, children));
 });
 TableWrap.displayName = "Table.Wrap";
 

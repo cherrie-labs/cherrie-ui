@@ -165,11 +165,11 @@ export type Effect =
   | { type: "scroll-end"; target: Ref; smooth?: boolean }
   /**
    * 계약 변경(0.2 7단계 넘침 감시): target 의 크기·스크롤 치수를 사건 then 으로 보낸다. 처음 한 번(reason start), 넘길 때(scroll),
-   * 크기가 바뀔 때(resize), content 면 안에 요소·글자가 더해질 때(content). 같은 id 로 다시 내면 앞의 감시를 끊고 새로 건다.
+   * 크기가 바뀔 때(resize, children 이면 지금 있는 자식의 크기가 바뀔 때도), content 면 안에 요소·글자가 더해질 때(content). 같은 id 로 다시 내면 앞의 감시를 끊고 새로 건다.
    * 사건: { type: then, reason, scrollTop, scrollLeft, scrollWidth, scrollHeight, clientWidth, clientHeight }.
    * 넘침 표시(data-overflow-start·end·bottom)는 코어가 이 치수로 셈한다(Table.Wrap·코드 블록·탭 목록이 같이 쓴다)
    */
-  | { type: "observe-overflow"; id: string; target: Ref; then: string; content?: boolean }
+  | { type: "observe-overflow"; id: string; target: Ref; then: string; content?: boolean; children?: boolean }
   /** 계약 변경(0.2 7단계 넘침 감시): observe-overflow 감시를 끊는다 */
   | { type: "unobserve"; id: string }
   | { type: "cancel-timer"; id: string };

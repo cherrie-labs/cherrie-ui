@@ -20,7 +20,9 @@ export async function readPartmaps() {
 
 /** 대응표에 쓸 수 있는 칸. 오타(「clas」)는 조용히 무시되지 않고 실패한다 */
 export const TOP_KEYS = ['component', 'headless', 'static', 'parts', 'iconSlots'];
-export const PART_KEYS = ['name', 'class', 'in', 'design', 'vnode', 'tag', 'props', 'icon', 'variants', 'states', 'note', 'main', 'markers', 'variantTags', 'propsWhen', 'asIcon', 'iconWeight', 'wrapText', 'allowNative'];
+/** 코어 없는 부품의 부위에 붙일 수 있는 헤드리스 동작(behavior). 값은 코어 명세 이름이고, 생성 부품이 그 명세의 뿌리 부위로 그 부위를 그린다 */
+export const BEHAVIORS = ['overflow'];
+export const PART_KEYS = ['name', 'class', 'in', 'design', 'vnode', 'tag', 'props', 'icon', 'variants', 'states', 'note', 'main', 'markers', 'variantTags', 'propsWhen', 'asIcon', 'iconWeight', 'wrapText', 'allowNative', 'behavior'];
 export const SLOT_KEYS = ['part', 'icon', 'note'];
 
 /** 옵션 읽기 규칙(ReadSpec)에서 prop 타입을 정한다 @param {any} rs @returns {'boolean' | 'number' | 'string'} */
@@ -63,6 +65,7 @@ export function schemaProblems(file, map) {
       }
       if (p.wrapText && (!map.parts[p.wrapText.part] || (p.wrapText.unless && !(p.variants || {})[p.wrapText.unless]))) out.push(`${file}: 부위 ${name} 의 wrapText 가 없는 부위·변형을 가리킨다`);
       if (p.vnode) out.push(`${file}: static 부품의 부위 ${name} 에 vnode 를 달 수 없다`);
+      if (p.behavior !== undefined && !BEHAVIORS.includes(p.behavior)) out.push(`${file}: 부위 ${name} 의 behavior ${p.behavior} 는 모르는 동작이다(${BEHAVIORS.join('·')})`);
       if (p.main && p.name !== undefined) out.push(`${file}: main 부위 root 는 name 을 달지 않는다(부품 이름이 곧 이름이다)`);
     }
     if (map.iconSlots) out.push(`${file}: static 부품에 iconSlots 가 있다`);
@@ -215,7 +218,8 @@ function buildStaticModel(file, map) {
     // 코어 없는 부품만의 칸: 변형이 태그·속성을 정함, 조건부 기본 prop, 부위 자신이 아이콘, 글자 감싸기, 허용한 네이티브 이름
     variantTags: Object.entries(p.variantTags || {}).flatMap(([prop, vals]) => Object.entries(vals).map(([value, spec]) => ({ prop, value, boolean: value === 'true', tag: spec.tag, props: spec.props || {} }))),
     propsWhen: Object.entries(p.propsWhen || {}).map(([k, props]) => ({ key: k.replace(/^!/, ''), absent: k.startsWith('!'), props })),
-    asIcon: p.asIcon || null, iconWeight: p.iconWeight || null, wrapText: p.wrapText || null, allowNative: p.allowNative || []
+    asIcon: p.asIcon || null, iconWeight: p.iconWeight || null, wrapText: p.wrapText || null, allowNative: p.allowNative || [],
+    behavior: p.behavior || null
   }));
   return { component: map.component, headless: '', static: true, file, parts, options: [], controls: [], optionTypes: {}, controlTypes: {}, iconSlots: [] };
 }

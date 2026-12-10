@@ -41,8 +41,8 @@ function Block({ file, lang = '', highlight, diff = false, numbered, wrapLines, 
           </CodeBlock.Copy>
         </CodeBlock.Head>
         <CodeBlock.Body>
-          {/* 가로 넘침 표시(data-overflow-*)는 아직 옛 00-core 의 넘침 감시가 수화 전에 pre 에 단다. 넘침 감시가 코어 효과로 오면 suppressHydrationWarning 을 걷는다 */}
-          <CodeBlock.Code suppressHydrationWarning ref={pre} id={collapsible ? preId : undefined} tabIndex={0} role="region" aria-label={`${file || d.label || '코드'} 코드`}>
+          {/* 가로 넘침 표시(data-overflow-*)는 코어 code-block 이 단다(수화 뒤) */}
+          <CodeBlock.Code ref={pre} id={collapsible ? preId : undefined} tabIndex={0} role="region" aria-label={`${file || d.label || '코드'} 코드`}>
             <code className={lang ? `language-${d.lang}` : undefined}>
               {d.lines.map((l, i) => (
                 <CodeBlock.Line key={i} data-diff={l.diff} data-hl={l.hl ? '' : undefined} dangerouslySetInnerHTML={html[i]} />

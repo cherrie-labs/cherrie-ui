@@ -277,7 +277,8 @@ const Cherrie = (() => {
      가로로 스크롤되는 칸에 앞·뒤로 더 있는지를 [data-overflow-start]·[data-overflow-end] 로 알린다.
      CSS 가 그 끝을 흐리게 하거나(탭·분할 단추·코드) 그림자를 그린다(표). 크기·내용이 바뀌거나 스크롤하면 다시 잰다.
      아래 OVERFLOW_SCROLLERS 에 맞는 칸에는 자동으로 붙는다. 다른 칸은 Cherrie.overflow.watch(el) 로 붙인다. */
-  const OVERFLOW_SCROLLERS = ".cherrie-tabs__list, .cherrie-segmented, .cherrie-table-wrap, .cherrie-code-block pre, .cherrie-diagram__scroll";
+  /* 코드 블록의 코드 칸(.cherrie-code-block pre)은 CodeBlock 동작(code-block-actions.js)이 붙인다. 헤드리스에서는 코어 code-block 이 같은 표시를 단다 */
+  const OVERFLOW_SCROLLERS = ".cherrie-tabs__list, .cherrie-segmented, .cherrie-table-wrap, .cherrie-diagram__scroll";
   const OVERFLOW_HINT = "그림이 넓어 옆으로 넘겨 보아야 합니다(가로 스크롤).";
   const overflowWatched = new WeakSet();
   let overflowRO = null;
@@ -3605,6 +3606,9 @@ window.Cherrie = Cherrie;
     ]);
   }
   const part = (root, name) => root.querySelector(`[data-cherrie-part="${name}"]`);
+
+  /* 코드 칸의 가로 넘침 표시(data-overflow-start·end). 00-core 의 넘침 감시를 쓴다 */
+  Cherrie.register("code-block-overflow", pre => { Cherrie.overflow.watch(pre); }, { selector: ".cherrie-code-block pre" });
 
   Cherrie.register("code-block-actions", root => {
     let timer = 0;

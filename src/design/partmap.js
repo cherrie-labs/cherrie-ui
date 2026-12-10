@@ -3055,6 +3055,7 @@ export const staticPartmap = {
         "name": "Wrap",
         "tag": "div",
         "class": "cherrie-table-wrap",
+        "behavior": "overflow",
         "variants": {
           "scroll": {
             "true": "cherrie-table-wrap--scroll"
@@ -3062,7 +3063,8 @@ export const staticPartmap = {
           "stack": {
             "true": "cherrie-table-wrap--stack"
           }
-        }
+        },
+        "note": "가로로 넘치면 헤드리스 넘침 명세(overflow)가 data-overflow-start·end(세로 스크롤 상자는 bottom)를 단다. 바닐라에서는 00-core 의 넘침 감시가 단다"
       },
       "head": {
         "name": "Head",

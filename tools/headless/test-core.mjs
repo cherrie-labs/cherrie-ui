@@ -1047,5 +1047,37 @@ test('Mermaid: 원문 칸 글자를 복사하면 1.5초 동안 check·알림, �
   assert.deepEqual([m.children('copy')[0].attrs['data-icon'], m.children('status')[0]], ['check', '원문을 복사했습니다.']);
 });
 
+import { overflow, codeBlock as codeBlockSpec } from '../../src/headless/core/index.js';
+import { overflowFlags } from '../../src/headless/core/overflow.js';
+test('Overflow: 8px 넘게 넘칠 때만 앞·뒤·아래 표시, 오른쪽에서 왼쪽 문서의 음수 scrollLeft 도 읽는다', () => {
+  const M = (o) => ({ scrollTop: 0, scrollLeft: 0, scrollWidth: 200, scrollHeight: 100, clientWidth: 200, clientHeight: 100, ...o });
+  assert.deepEqual(overflowFlags(M({ scrollWidth: 208 })), { start: false, end: false, bottom: false }, '8px 은 넘침이 아니다');
+  assert.deepEqual(overflowFlags(M({ scrollWidth: 400 })), { start: false, end: true, bottom: false });
+  assert.deepEqual(overflowFlags(M({ scrollWidth: 400, scrollLeft: 100 })), { start: true, end: true, bottom: false });
+  assert.deepEqual(overflowFlags(M({ scrollWidth: 400, scrollLeft: 200 })), { start: true, end: false, bottom: false });
+  assert.deepEqual(overflowFlags(M({ scrollWidth: 400, scrollLeft: -200 })), { start: true, end: false, bottom: false }, 'RTL');
+  assert.deepEqual(overflowFlags(M({ scrollHeight: 300 })), { start: false, end: false, bottom: true });
+  assert.deepEqual(overflowFlags(M({ scrollHeight: 300, scrollTop: 200 })).bottom, false);
+  const m = overflow.create({ name: 'overflow', options: {}, ids: {}, items: {} });
+  const off = m.connect();
+  const [watch] = m.takeEffects();
+  assert.deepEqual([watch.type, watch.then, watch.content, watch.children], ['observe-overflow', 'metrics', true, true]);
+  assert.deepEqual(Object.keys(m.props('root').attrs).filter(k => m.props('root').attrs[k] !== undefined && m.props('root').attrs[k] !== false), [], '처음엔 표시가 없다');
+  m.send({ type: 'metrics', ...M({ scrollWidth: 400, scrollLeft: 100 }) });
+  const a = m.props('root').attrs;
+  assert.deepEqual([a['data-overflow-start'], a['data-overflow-end'], a['data-overflow-bottom']].map(v => v !== undefined && v !== false), [true, true, false]);
+  off();
+});
+
+test('CodeBlock: 코드 칸이 넘치면 넘침 표시를 단다(옛 00-core 넘침 감시를 옮김)', () => {
+  const m = codeBlockSpec.create({ name: 'code-block', options: {}, ids: {}, items: {} });
+  m.connect();
+  const fx = m.takeEffects();
+  assert.deepEqual(fx.map(f => [f.type, f.target && f.target.$part]), [['observe-overflow', 'code']]);
+  m.send({ type: 'code-metrics', scrollTop: 0, scrollLeft: 0, scrollWidth: 900, scrollHeight: 100, clientWidth: 300, clientHeight: 100 });
+  const a = m.props('code').attrs;
+  assert.deepEqual([a['data-overflow-start'], a['data-overflow-end']].map(v => v !== undefined && v !== false), [false, true]);
+});
+
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);
 if (failed.length) process.exitCode = 1;

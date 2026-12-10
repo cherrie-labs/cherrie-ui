@@ -34,3 +34,7 @@ specs.push(chart);
 import { mermaid } from "./mermaid.js";
 export { mermaid };
 specs.push(mermaid);
+// 넘침 표시(7단계 넘침 감시): 표 감싸개 등 스크롤 칸이 앞·뒤·아래로 더 있는지 알린다
+import { overflow } from "./overflow.js";
+export { overflow };
+specs.push(overflow);

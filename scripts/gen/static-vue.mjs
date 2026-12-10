@@ -1,6 +1,7 @@
 // Vue 생성기 틀의 코어 없는 부품(대응표 "static": true) 쪽. vue.mjs 가 m.static 일 때 부른다. 규칙은 static-react.mjs 와 같다
 // (태그 결정: as > 변형이 정한 태그 > 기본 태그, 기본 prop: button 이면 type, 태그 묶음 속성은 기본 태그일 때만, role·aria 는 늘).
 import { TAG_BOUND, VOID_TAGS } from './attrs.mjs';
+import { specExport, pascal } from './model.mjs';
 
 const q = s => JSON.stringify(s);
 const objCode = o => `{ ${Object.entries(o).map(([k, v]) => `${q(k)}: ${q(v)}`).join(', ')} }`;
@@ -50,7 +51,15 @@ function partCode(m, p) {
   const wrapped = p.wrapText && p.wrapText.unless ? `props.${p.wrapText.unless} ? ${nodes} : ${text}` : text;
   const own = p.icon ? `slots.default ? slots.default() : [icon(${q(p.icon)})]` : wrapped;
   const kids = VOID_TAGS.includes(p.tag) && !p.variantTags.length ? '' : `, ${own}`;
-  return `${open}    return () => {\n${vt}      const tag = ${tagExpr};\n      return h(tag, { ${spread}, ...attrs, class: cx(${classArgs}) }${kids});\n    };\n${close}`;
+  const plain = `h(tag, { ${spread}, ...attrs, class: cx(${classArgs}) }${kids})`;
+  if (p.behavior) {
+    // 헤드리스 동작이 붙은 부위: 그 명세의 공급자 안에서 뿌리 부위로 그린다. 연결 층의 as 는 태그 이름만 받으므로 컴포넌트를 주면 동작 없이 그린다
+    const B = pascal(p.behavior);
+    const kidFn = kids ? `{ default: () => ${own} }` : 'null';
+    const withB = `h(${B}, null, { default: () => h(${B}.Root, { ${spread}, ...attrs, as: tag, class: cx(${classArgs}) }, ${kidFn}) })`;
+    return `${open}    return () => {\n${vt}      const tag = ${tagExpr};\n      return typeof tag === "string" ? ${withB} : ${plain};\n    };\n${close}`;
+  }
+  return `${open}    return () => {\n${vt}      const tag = ${tagExpr};\n      return ${plain};\n    };\n${close}`;
 }
 
 /**
@@ -62,9 +71,16 @@ export function staticVueFile(m, headLine) {
   const subs = m.parts.filter(p => !p.main);
   const uses = s => m.parts.some(p => (s === 'icon' ? p.icon || p.asIcon : p.wrapText));
   const imports = ['cx', ...(uses('icon') ? ['icon'] : []), ...(uses('wrap') ? ['wrapText'] : [])];
+  const behaviors = [...new Set(m.parts.map(p => p.behavior).filter(Boolean))];
+  const bImports = behaviors.length
+    ? `import { ${behaviors.map(b => `${specExport(b)} as ${specExport(b)}Spec`).join(', ')} } from "../headless/core/index.js";
+import { createComponent } from "../headless/vue/index.js";
+`
+    : '';
+  const bDefs = behaviors.map(b => `\n/** 헤드리스 동작 ${b}(넘침 표시 등)을 붙이는 공급자 */\nconst ${pascal(b)} = createComponent(${specExport(b)}Spec, { displayName: ${q(pascal(b))} });\n`).join('');
   return `${headLine}import { defineComponent, h } from "vue";
-import { ${imports.join(', ')} } from "./shared.js";
-
+${bImports}import { ${imports.join(', ')} } from "./shared.js";
+${bDefs}
 ${m.parts.map(p => partCode(m, p)).join('\n')}
 ${subs.length ? `export const ${m.component} = Object.assign(${m.component}${main.Name}, {
 ${subs.map(p => `  ${p.Name}: ${m.component}${p.Name}`).join(',\n')}

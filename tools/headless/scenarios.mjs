@@ -73,6 +73,8 @@ export function observe() {
         status ? status.textContent : '-'].join('|');
     }),
     selected: String(getSelection()).length,
+    // 코드 칸의 넘침 표시(앞·뒤·아래). 옛 00-core 넘침 감시를 코어 code-block 으로 옮겼다
+    codeOverflow: [...document.querySelectorAll('[data-cherrie~="code-block"] pre')].map(p => ['start', 'end', 'bottom'].filter(k => p.hasAttribute(`data-overflow-${k}`)).join(',')),
     // 대화 묶음: 목록(새 메시지 단추·바닥에 있나·메시지 수), 쓰는 칸(값·보내기 꺼짐·상태·높이), 대화창(숨김·닫는 중), 복사 단추 이름, 받은 이벤트
     chats: [...document.querySelectorAll('[data-cherrie~="chat"]')].map(l => {
       const j = l.querySelector('.cherrie-chat__jump');
@@ -391,7 +393,13 @@ Object.assign(SCENARIOS, {
       await p.evaluate(async () => { document.body.dataset.clip = await navigator.clipboard.readText(); });
     }, { wait: 50 }],
     ['펼치기', click('[data-cherrie="code-block"][data-max-height] [data-cherrie-part="expand"]'), { wait: 300, shot: true }],
-    ['키보드로 접기', async p => { await p.focus('[data-cherrie="code-block"][data-max-height] [data-cherrie-part="expand"]'); await p.keyboard.press('Enter'); }, { wait: 300 }]
+    ['키보드로 접기', async p => { await p.focus('[data-cherrie="code-block"][data-max-height] [data-cherrie-part="expand"]'); await p.keyboard.press('Enter'); }, { wait: 300 }],
+    ['가로로 넘치는 코드 칸을 끝까지 넘기면 앞에 더 있다는 표시만 남는다', async p => {
+      await p.evaluate(() => { [...document.querySelectorAll('[data-cherrie~="code-block"] pre')].forEach(pre => { pre.scrollLeft = pre.scrollWidth; }); });
+    }, { wait: 200 }],
+    ['처음으로 되돌리면 뒤에 더 있다는 표시', async p => {
+      await p.evaluate(() => { [...document.querySelectorAll('[data-cherrie~="code-block"] pre')].forEach(pre => { pre.scrollLeft = 0; }); });
+    }, { wait: 200 }]
   ],
   Chat: [
     // 첫 화면에는 쓰는 중 점 셋이 끝없이 움직여 캡처가 그 위상에 따라 다르다. 캡처는 점이 걷힌 뒤에 한다

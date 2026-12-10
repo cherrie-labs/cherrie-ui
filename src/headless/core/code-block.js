@@ -4,9 +4,11 @@
    복사: 코드 칸의 글자(effect clipboard 의 from)를 1초 안에 쓴다. 되면 단추에 data-copied, 글자 「복사했습니다」, 알림 「코드를 복사했습니다.」.
    안 되면 코드 칸 글자를 골라 두고(select-text) 「선택했습니다」와 직접 복사하라는 알림. 1.5초 뒤 되돌린다.
    펼치기: 그리기가 data-collapsible 을 달면(최대 높이를 넘을 때) 접힌 채(data-collapsed)로 시작하고, 단추가 aria-expanded 와 글자를 바꾼다.
+   넘침: 코드 칸이 가로로 넘치면 data-overflow-start·end 를 단다(넘침 명세 overflow 와 같은 셈). 옛 00-core 의 넘침 감시를 옮겼다.
    옛 스크립트와 다른 점: 복사할 글자를 원문 대신 코드 칸의 보이는 글자(innerText)에서 읽는다. diff 의 기호 칸이 앞에 붙은 줄도 원문과 같다. */
 
 import { createMachine, flag, bundle } from "./machine.js";
+import { overflowFlags, sameFlags, overflowAttrs, NO_OVERFLOW } from "./overflow.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 
@@ -38,7 +40,7 @@ export const codeBlock = {
 
 /** @param {import("./contract").MachineInit} init */
 function createCodeBlock(init) {
-  const initial = { collapsible: !!init.options.collapsible, open: false, copied: false, label: "복사", status: "" };
+  const initial = { collapsible: !!init.options.collapsible, open: false, copied: false, label: "복사", status: "", over: NO_OVERFLOW };
 
   function restore(s, fx) {
     fx.push({ type: "cancel-timer", id: "restore" });
@@ -48,6 +50,13 @@ function createCodeBlock(init) {
 
   function transition(s, e, fx) {
     switch (e.type) {
+      case "connect":
+        fx.push({ type: "observe-overflow", id: "code", target: { $part: "code" }, then: "code-metrics", content: true, children: true });
+        return s;
+      case "code-metrics": {
+        const over = overflowFlags(/** @type {any} */ (e));
+        return sameFlags(s.over, over) ? s : { ...s, over };
+      }
       case "copy":
         fx.push({ type: "clipboard", from: { $part: "code" }, timeout: CLIP_TIMEOUT, then: { type: "copied" }, otherwise: { type: "copy-failed" } });
         return s;
@@ -73,6 +82,8 @@ function createCodeBlock(init) {
     switch (part) {
       case "root":
         return bundle({ "data-collapsed": flag(s.collapsible && !s.open) });
+      case "code":
+        return bundle(overflowAttrs(s.over));
       case "copy":
         return bundle({ "data-copied": flag(s.copied) }, { click: () => send({ type: "copy" }) });
       case "expand":
@@ -94,6 +105,7 @@ function createCodeBlock(init) {
     transition,
     props,
     children,
+    onConnect: send => { send({ type: "connect" }); return () => {}; },
     api: send => ({
       copy: () => send({ type: "copy" }),
       toggle: () => send({ type: "toggle" })

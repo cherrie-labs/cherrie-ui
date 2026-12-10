@@ -11,6 +11,9 @@
   }
   const part = (root, name) => root.querySelector(`[data-cherrie-part="${name}"]`);
 
+  /* 코드 칸의 가로 넘침 표시(data-overflow-start·end). 00-core 의 넘침 감시를 쓴다 */
+  Cherrie.register("code-block-overflow", pre => { Cherrie.overflow.watch(pre); }, { selector: ".cherrie-code-block pre" });
+
   Cherrie.register("code-block-actions", root => {
     let timer = 0;
     function flash(msg, labelText, ok) {

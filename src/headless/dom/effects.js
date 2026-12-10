@@ -264,7 +264,7 @@ export function createEffectRunner(io) {
         return;
       }
       case "observe-overflow": {
-        // 크기·스크롤 치수를 사건(then)으로 보낸다: 처음 한 번, 넘길 때, 크기가 바뀔 때, content 면 안에 요소·글자가 더해질 때
+        // 크기·스크롤 치수를 사건(then)으로 보낸다: 처음 한 번, 넘길 때, 크기가 바뀔 때(children 이면 자식 크기도), content 면 안에 요소·글자가 더해질 때
         const el = one(fx.target);
         stopWatch(fx.id);
         if (!el) return;
@@ -278,6 +278,8 @@ export function createEffectRunner(io) {
         el.addEventListener("scroll", onScroll, { passive: true });
         const ro = win && win.ResizeObserver ? new win.ResizeObserver(() => report("resize")) : null;
         if (ro) ro.observe(el);
+        // children 이면 지금 있는 자식의 크기도 본다(칸 크기는 그대로인데 안의 표·코드만 넓어질 때)
+        if (ro && fx.children) Array.prototype.forEach.call(el.children, c => { ro.observe(c); });
         const mo = fx.content && win && win.MutationObserver ? new win.MutationObserver(records => {
           // 글이 든 글자 노드도 센다. React 는 같은 요소를 두고 안의 글자 노드만 바꿔 넣기도 한다(쓰는 중 → 답)
           const grew = records.some(r => r.type === "characterData" || [...r.addedNodes].some(n => n.nodeType === 1 || (n.nodeType === 3 && !!(n.textContent || "").trim())));

@@ -77,6 +77,7 @@ node tools/headless/test-partmap.mjs
 | `parts.<부위>.variantTags` | 변형이 태그와 속성을 정한다(`"orientation": { "vertical": { "tag": "span", "props": { "role": "separator" } } }`). 우선순위는 `as` > 변형이 정한 태그 > 기본 태그이고, `as`를 직접 주면 변형이 정한 속성은 붙지 않는다 |
 | `parts.<부위>.asIcon`·`iconWeight` | 부위 자신이 아이콘(`svg`)이다(`Blockquote.Mark`). 아이콘 이름과 굵기(`regular`·`bold`·`fill`)를 적는다. 굵기는 `icons.js`에 필요한 것만 들어간다 |
 | `parts.<부위>.wrapText` | 글자 덩어리가 정확히 하나일 때만 `{ "part": "<부위>", "unless": "<변형>" }`의 부위로 감싼다(바닐라 `badge-text` 스크립트와 같은 규칙. `Badge`는 `count`일 때 제외) |
+| `parts.<부위>.behavior` | 그 부위에 헤드리스 동작을 붙인다. 값은 코어 명세 이름이고 지금은 `overflow`(가로·세로 넘침 표시 `data-overflow-start·end·bottom`) 하나다. 생성 부품이 그 명세의 공급자 안에서 뿌리 부위로 그린다(`Table.Wrap`). Vue 는 `as`에 컴포넌트를 주면 동작 없이 그린다 |
 | `parts.<부위>.allowNative` | 변형 이름이 네이티브 속성 이름과 겹쳐도 허용한다(`TextField`의 `size`). 생성 타입이 그 네이티브 속성을 뺀다 |
 | `parts.<부위>.variants` | prop → 값 → 클래스. 값은 타입에서 허용 값으로 막힌다. 값이 숫자 꼴(`"16"`)이면 숫자도 받는다(`<Stack gap={16}>`). 키가 `true` 하나뿐이면 참·거짓 prop이다 |
 | `parts.<부위>.states` | 디자인 CSS가 읽는 상태(문서용). 상태는 prop이 아니라 ARIA·네이티브 속성(`disabled`, `aria-busy`, `aria-current`)을 그대로 넘긴다 |
@@ -88,7 +89,7 @@ node tools/headless/test-partmap.mjs
 - 참·거짓 변형은 키가 `true` 하나뿐이다. 참·거짓과 글자 값을 섞을 수 없다.
 - 상태(`disabled`, `aria-*`)는 변형이 아니라 네이티브 속성이다.
 
-`Table.Wrap`의 넘침 감지(`.cherrie-table-wrap`이 가로로 넘치면 스크립트가 표시를 다는 일)는 행동이라 이 틀의 몫이 아니다. 헤드리스로 옮기는 묶음(E)이 맡는다. 지금은 바닐라 스크립트가 있을 때만 켜진다.
+`Table.Wrap`의 넘침 감지(`.cherrie-table-wrap`이 넘치면 표시를 다는 일)는 `behavior: "overflow"`로 헤드리스 명세 `overflow`가 맡는다(7단계 묶음 E). 바닐라에서는 지금처럼 00-core 의 넘침 감시가 단다.
 
 코어가 없으므로 `vnode`·`iconSlots`는 쓸 수 없고, 코어 부위와의 일관성 검사는 건너뛴다. 클래스 존재 검사와 아이콘 검사는 같다.
 

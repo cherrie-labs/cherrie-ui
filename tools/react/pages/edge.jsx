@@ -181,3 +181,23 @@ for (const [name, Scene] of Object.entries(SCENES)) {
 }
 ['refuse-dlg', 'reject-dlg', 'echo-dlg', 'cond-dlg', 'lazy-dlg', 'blk-dlg'].forEach(watch);
 setTimeout(() => document.documentElement.setAttribute('data-react-ready', ''), 100);
+
+// 7단계 묶음 E: 표 감싸개(Table.Wrap)의 넘침 표시. 생성 부품이 헤드리스 명세 overflow 를 붙인다(이 쪽에는 옛 스크립트가 없다).
+// 양성 대조: 같은 클래스의 맨 div(동작 없음)에는 표시가 붙지 않는다
+import { Table as STable } from '../../../src/react/index.js';
+function WrapOverflow() {
+  const box = { width: 200, height: 120, overflow: 'auto' };
+  const wide = { width: 600, height: 300 };
+  return (
+    <>
+      <STable.Wrap id="wo-wrap" style={box}><STable style={wide}><tbody><tr><td>넓은 표</td></tr></tbody></STable></STable.Wrap>
+      <div id="wo-plain" className="cherrie-table-wrap" style={box}><table style={wide}><tbody><tr><td>맨 div</td></tr></tbody></table></div>
+    </>
+  );
+}
+{
+  const host = document.createElement('section');
+  host.id = 'scene-WrapOverflow';
+  document.body.append(host);
+  createRoot(host, { onUncaughtError: e => L(`UNCAUGHT WrapOverflow: ${String(e && e.message).slice(0, 160)}`) }).render(<CherrieRoot><WrapOverflow /></CherrieRoot>);
+}
