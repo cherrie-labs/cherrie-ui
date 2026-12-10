@@ -49,7 +49,8 @@ export const menu = {
   controls: {
     open: {
       get: s => s.open,
-      set: v => (v ? { type: "open", focusFirst: true } : { type: "close", returnFocus: true })
+      set: v => (v ? { type: "open", focusFirst: true } : { type: "close", returnFocus: true }),
+      normalize: v => !!v
     }
   },
   create: init => createMenu(init)
@@ -205,9 +206,11 @@ export function createMenu(init) {
         }, { "position-anchor": anchor });
       case "item": {
         const it = s.items.find(x => x.key === key);
-        if (!it) return bundle();
+        // 역할은 항목의 kind(마크업의 role 이 원천). 아직 읽지 않은 항목(처음 그리기)·역할을 주지 않은 항목은 menuitem
+        if (!it) return bundle({ role: "menuitem", tabindex: "-1" });
         const checkable = it.kind !== "menuitem";
         return bundle({
+          role: it.kind,
           tabindex: "-1",
           "aria-checked": checkable ? ariaBool(it.checked) : undefined,
           "data-checked": checkable ? flag(it.checked) : undefined,
@@ -228,6 +231,10 @@ export function createMenu(init) {
     initial,
     transition,
     props,
+    controls: menu.controls,
+    // 메뉴의 열림은 브라우저 popover 가 원천이다(popovertarget, 바깥 누르기, Esc). toggle 은 이미 일어난 일이라 관문을 지나지 않고,
+    // 바깥이 open 을 제어하면 연결 층이 부모에게 알린 뒤 부모 값으로 되돌린다
+    facts: ["toggle"],
     api: send => ({
       open: () => send({ type: "open", focusFirst: true }),
       close: () => send({ type: "close", returnFocus: true })

@@ -15,6 +15,9 @@ const danger = `${btn} bg-danger text-text-on-danger hover:bg-danger-hover`;
 function App() {
   const [out, setOut] = React.useState('');
   const [open, setOpen] = React.useState(false);
+  // 체크 항목은 앱 상태가 원천(작성자 ARIA 를 코어가 덮지 않는다)
+  const [sort, setSort] = React.useState('recent');
+  const [dir, setDir] = React.useState(false);
   return (
     <main className="grid gap-space-24 p-space-24 text-text">
       <section className="grid gap-space-8">
@@ -43,16 +46,16 @@ function App() {
 
       <section className="grid gap-space-8">
         <h1 className="text-title">메뉴</h1>
-        <Menu ids={{ content: 'tw-menu' }} onSelect={d => setOut(`${d.value}${d.checked ? ' (켜짐)' : ''}`)}>
+        <Menu ids={{ content: 'tw-menu' }} onSelect={d => { setOut(`${d.value}${d.checked ? ' (켜짐)' : ''}`); if (d.value === 'dir') setDir(d.checked); else setSort(d.value); }}>
           <div className="relative inline-flex">
             <Menu.Root id="tw-menu-btn" className={`${secondary} cherrie-expanded:bg-surface-pressed`}>정렬</Menu.Root>
             <Menu.Content
               className="inset-auto m-0 mt-space-4 min-w-[200px] gap-px rounded-md border border-border bg-surface-raised p-space-4 shadow-md [position-area:block-end_span-inline-end] cherrie-open:grid">
-              <Menu.Item role="menuitemradio" name="sort" aria-checked="true" data-value="recent"
+              <Menu.Item role="menuitemradio" name="sort" aria-checked={String(sort === 'recent')} data-value="recent"
                 className="group flex h-control-sm items-center gap-space-8 rounded-sm px-space-8 text-left text-label outline-none cherrie-highlighted:bg-surface-hover">
                 <span className="w-icon-sm text-accent-text opacity-0 group-cherrie-checked:opacity-100">✓</span>최근 수정순
               </Menu.Item>
-              <Menu.Item role="menuitemradio" name="sort" aria-checked="false" data-value="name"
+              <Menu.Item role="menuitemradio" name="sort" aria-checked={String(sort === 'name')} data-value="name"
                 className="group flex h-control-sm items-center gap-space-8 rounded-sm px-space-8 text-left text-label outline-none cherrie-highlighted:bg-surface-hover">
                 <span className="w-icon-sm text-accent-text opacity-0 group-cherrie-checked:opacity-100">✓</span>이름순
               </Menu.Item>
@@ -60,7 +63,7 @@ function App() {
                 className="flex h-control-sm items-center gap-space-8 rounded-sm px-space-8 text-left text-label text-text-disabled outline-none">
                 <span className="w-icon-sm"></span>다른 폴더로 이동
               </Menu.Item>
-              <Menu.Item role="menuitemcheckbox" aria-checked="false" data-value="dir"
+              <Menu.Item role="menuitemcheckbox" aria-checked={String(dir)} data-value="dir"
                 className="group flex h-control-sm items-center gap-space-8 rounded-sm px-space-8 text-left text-label outline-none cherrie-highlighted:bg-surface-hover">
                 <span className="w-icon-sm text-accent-text opacity-0 group-cherrie-checked:opacity-100">✓</span>폴더를 위에
               </Menu.Item>

@@ -134,16 +134,19 @@ const mergeRefs = (...refs) => el => refs.forEach(r => {
 
 /** 문서 하나에 공유 저장소 하나(MachineInit.shared). 서랍 쌓임처럼 부품끼리 나누는 기록이 여기 있다 */
 const defaultShared = privateShared();
-const SharedCtx = React.createContext(defaultShared);
+const SharedCtx = React.createContext({ shared: defaultShared, idPrefix: "" });
 
 /**
  * 공유 저장소의 경계. 감싼 안쪽의 부품끼리만 서랍 쌓임 등을 나눈다. 없으면 모든 부품이 기본 저장소 하나를 나눈다.
  * 한 페이지에 서로 모르는 앱(루트) 둘을 띄울 때, 시험에서 매번 깨끗한 저장소가 필요할 때 감싼다.
- * @param {{ children?: React.ReactNode }} props
+ * idPrefix 는 부위 id 앞에 붙는다. React 루트(섬)를 여럿 띄우면 useId 가 섬마다 같은 값을 내므로 id 가 겹친다.
+ * 섬마다 다른 idPrefix 를 준다(서버 그리기는 renderToString 의 identifierPrefix 와 같은 값을 주면 된다).
+ * @param {{ children?: React.ReactNode, idPrefix?: string }} props
  */
-export function CherrieRoot({ children }) {
+export function CherrieRoot({ children, idPrefix = "" }) {
   const [shared] = React.useState(privateShared);
-  return h(SharedCtx.Provider, { value: shared }, children);
+  const value = React.useMemo(() => ({ shared, idPrefix: String(idPrefix).replace(/[^A-Za-z0-9_-]/g, "") }), [shared, idPrefix]);
+  return h(SharedCtx.Provider, { value }, children);
 }
 
 /**
@@ -159,13 +162,14 @@ export function createComponent(spec, opts = {}) {
   /** 공급자: DOM 을 그리지 않는다. 옵션·제어 값·on<사건> 을 prop 으로 받는다 */
   function Provider(props) {
     const rawId = React.useId();
-    const idBase = `cherrie-${rawId.replace(/[^A-Za-z0-9_-]/g, "")}`;
+    const { shared, idPrefix } = React.useContext(SharedCtx);
+    const idBase = `cherrie-${idPrefix ? `${idPrefix}-` : ""}${rawId.replace(/[^A-Za-z0-9_-]/g, "")}`;
     const ref = React.useRef(/** @type {any} */ (null));
-    const shared = React.useContext(SharedCtx);
     if (!ref.current) ref.current = createInstance(spec, { idBase, props, decorate: opts.decorate, shared });
     const inst = ref.current;
     inst.props = props;
-    const [, force] = React.useReducer(x => x + 1, 0);
+    const [rev, force] = React.useReducer(x => x + 1, 0);
+    inst.relink = force;
     const state = React.useSyncExternalStore(inst.sub, inst.snap, inst.snap);
 
     // 붙기·떼기. StrictMode 는 붙였다 떼었다 다시 붙인다: 뗄 때 기계를 없애고, 다시 붙으면 새 기계를 만든다
@@ -187,7 +191,7 @@ export function createComponent(spec, opts = {}) {
       return () => { if (typeof r === "function") r(null); else r.current = null; };
     }, [props.apiRef, inst.machine]);
 
-    const value = React.useMemo(() => ({ inst, state, machine: inst.machine }), [inst, state, inst.machine]);
+    const value = React.useMemo(() => ({ inst, state, machine: inst.machine, rev }), [inst, state, inst.machine, rev]);
     return h(Ctx.Provider, { value }, props.children);
   }
   Provider.displayName = display;
@@ -226,17 +230,33 @@ export function createComponent(spec, opts = {}) {
     const { as, children, style: userStyle, ...rest } = props;
     nativeRef.current = {};
     NATIVE_EVENTS.forEach(n => {
+      const prop = `on${n[0].toUpperCase()}${n.slice(1)}`;
+      const mine = rest[prop];
       if (!chained[n]) return;
+      // 작성자 처리기(onCancel 등)는 연결 층이 직접 단 처리기 안에서 먼저 부른다. 기본 동작을 막았으면 코어 처리기는 부르지 않는다
+      delete rest[prop];
       // React 밖에서 온 사건(popover 의 toggle 등)으로 바뀐 상태는 React 가 다음 작업에서야 그린다. 그사이 다음 키가 오면
       // 초점 효과(열린 메뉴의 첫 항목)보다 키가 먼저 닿는다. 바로 그리고 효과까지 실행한다
-      nativeRef.current[n] = e => flushSync(() => chained[n](e, infoOf(inst, e, e.currentTarget)));
+      nativeRef.current[n] = e => {
+        if (typeof mine === "function") mine(e);
+        if (mine && e.defaultPrevented) return;
+        flushSync(() => chained[n](e, infoOf(inst, e, e.currentTarget)));
+      };
     });
+    /** @type {Record<string, any>} */
     const out = {
+      // 연결 속성(제목 id, 뿌리의 aria-labelledby)은 작성자 prop 보다 약하다
+      ...normalizeAttrs(inst.links(all)),
       ...rest,
       ...normalizeAttrs(attrs),
       ...eventProps(inst, chained, rest),
       ref: mergeRefs(userRef, own, listen)
     };
+    // 코어가 읽는 속성(항목의 role·aria-checked, 꺼짐 …)을 작성자가 주면 그것이 원천이다. 코어 묶음이 덮지 않는다
+    inst.inputs(all).forEach(a => {
+      const name = PROP_NAME[a] || a;
+      if (rest[name] !== undefined) out[name] = rest[name];
+    });
     const s = normalizeStyle(style);
     if (s || userStyle) out.style = { ...(userStyle || {}), ...(s || {}) };
     const kids = m.children(names[0]);
@@ -259,6 +279,45 @@ export function createComponent(spec, opts = {}) {
   });
   Part.displayName = `${display}.Part`;
   Comp.Part = Part;
+
+  /** 만들어 넣는 부위의 자리 후보가 위에 있음을 아래 후보에게 알린다(부위 → 위 후보의 가장 앞선 순위) */
+  const ScopeCtx = React.createContext(/** @type {Record<string, number>} */ ({}));
+  /**
+   * 생성 부품용: 이 부위가 맡는 자리 후보의 순위를 아래로 알린다. 아래에 더 뒤 순위의 후보(입력 칸 옆의 숨은 칸)가 있으면 그리지 않는다
+   * @param {{ ranks: Record<string, number>, children?: React.ReactNode }} props
+   */
+  function Scope({ ranks, children }) {
+    const up = React.useContext(ScopeCtx);
+    const key = JSON.stringify(ranks);
+    const value = React.useMemo(() => {
+      /** @type {Record<string, number>} */
+      const out = { ...up };
+      Object.entries(ranks).forEach(([p, r]) => { out[p] = out[p] === undefined ? r : Math.min(out[p], r); });
+      return out;
+    }, [up, key]);
+    return h(ScopeCtx.Provider, { value }, children);
+  }
+  Comp.Scope = Scope;
+  /**
+   * 생성 부품용: 만들어 넣는 부위(숨은 칸, 돌아가기 단추)의 자리 후보 하나. 코어 generate 의 자리(near·up)와 fallback 을 차례로 순위로 받는다.
+   * 순위가 가장 앞선 후보 하나만 그린다. 위에 앞선 후보가 있으면 처음 그리기(서버 포함)부터 그리지 않고,
+   * 아래에서 나중에 붙은 앞선 후보(머리 안의 자리)가 있으면 붙은 뒤 비킨다
+   * @param {{ part: string, rank: number, render: React.ElementType }} props
+   */
+  function Slot({ part, rank, render }) {
+    const ctx = React.useContext(Ctx);
+    const up = React.useContext(ScopeCtx);
+    const id = React.useId();
+    const [, force] = React.useReducer(x => x + 1, 0);
+    const inst = ctx && ctx.inst;
+    useIso(() => (inst ? inst.claim(part, id, rank, force) : undefined), [inst, part, id, rank]);
+    if (!inst) return null;
+    if (up[part] !== undefined && up[part] < rank) return null;
+    const best = inst.bestClaim(part);
+    if (best !== undefined && best < rank) return null;
+    return h(render);
+  }
+  Comp.Slot = Slot;
   /** 명령형 API(open, close, setOptions…) */
   Comp.useApi = () => {
     const ctx = React.useContext(Ctx);

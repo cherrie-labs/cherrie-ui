@@ -33,6 +33,29 @@ import { filterOptions, splitHit } from "./text.js";
 
 const INNER = ["input", "clear", "toggle"];
 
+/** 목록 상자를 여닫는 효과. 바깥이 open 을 제어하면 사용자 조작의 이 효과는 버린다 */
+const LIST_FX = ["show-popover", "hide-popover", "position"];
+
+/**
+ * 제어 값. value 는 고른 옵션의 값(문자열). null·undefined 는 「값 없음」(""), 숫자는 문자열로 받는다.
+ * 바깥이 제어하는 동안 사용자 조작은 요청만 하고, 함께 바뀐 다른 상태(치는 글자, 목록 여닫기)는 남긴다(keep).
+ */
+const CONTROLS = {
+  open: {
+    get: s => s.open,
+    set: v => ({ type: v ? "open" : "close" }),
+    normalize: v => !!v,
+    keep: (next, prev, fx) => [{ ...next, open: prev.open, active: prev.open ? next.active : -1 }, fx.filter(f => !LIST_FX.includes(f.type))]
+  },
+  value: {
+    get: s => (s.sel ? String(s.sel.value) : ""),
+    set: v => ({ type: "set-value", value: v }),
+    normalize: v => (v == null ? "" : String(v)),
+    // 고른 값은 그대로 둔다. 치는 중이 아니면 칸의 글자도 고른 값의 이름으로 둔다
+    keep: (next, prev, fx) => [{ ...next, sel: prev.sel, inputValue: next.dirty ? next.inputValue : (prev.sel ? prev.sel.label : "") }, fx]
+  }
+};
+
 /** @type {ComponentSpec} */
 export const combobox = {
   name: "combobox",
@@ -74,10 +97,7 @@ export const combobox = {
     inputValue: { part: "input", prop: "value" },
     hiddenValue: { part: "hidden", prop: "value" }
   },
-  controls: {
-    open: { get: s => s.open, set: v => ({ type: v ? "open" : "close" }) },
-    value: { get: s => (s.sel ? String(s.sel.value) : ""), set: v => ({ type: "set-value", value: v }) }
-  },
+  controls: CONTROLS,
   create: init => createCombobox(init)
 };
 
@@ -335,6 +355,8 @@ export function createCombobox(init) {
       }
       case "set-value": {
         const v = e.value;
+        // 같은 값이면 같은 상태(제어 값을 맞출 때마다 새 상태를 만들지 않는다)
+        if ((v === "" || v == null) ? !s.sel && !s.dirty : !!s.sel && String(s.sel.value) === String(v) && !s.dirty) return s;
         const found = s.options.find(x => String(x.value) === String(v));
         const opt = v === "" || v == null ? null : (found || { value: String(v), label: /** @type {string} */ (e.label) || String(v) });
         return { ...s, sel: opt, dirty: false, inputValue: opt ? opt.label : "" };
@@ -538,6 +560,7 @@ export function createCombobox(init) {
   }
 
   return createMachine({
+    controls: CONTROLS,
     initial,
     transition,
     props,

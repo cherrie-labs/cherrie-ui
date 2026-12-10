@@ -137,7 +137,11 @@ export type Effect =
 
 /* ── 상태 기계 ─────────────────────────────────────────────── */
 
-/** 코어에 보내는 사건. 연결 층이 보내는 것은 $ 로 시작한다($options, $items, $label — 뿌리의 이름이 바뀜) */
+/**
+ * 코어에 보내는 사건. 연결 층이 보내는 것은 $ 로 시작한다($options, $items, $label — 뿌리의 이름이 바뀜,
+ * $controlled { name, on } — 그 값을 바깥이 제어하는지, $control { name, value } — 바깥이 정한(승인한) 값).
+ * $ 사건은 사실이라 제어 값 관문을 지나지 않는다
+ */
 export interface MachineEvent {
   type: string;
   [field: string]: unknown;
@@ -184,6 +188,12 @@ export interface Machine<S = unknown> {
   children(part: string): Array<VNode | string> | undefined;
   /** 쌓인 효과를 꺼낸다. 연결 층은 속성을 다 옮겨 적은 뒤에 부른다 */
   takeEffects(): Effect[];
+  /**
+   * 쌓인 요청을 꺼낸다. 바깥이 제어하는 값($controlled)을 사용자 조작이 바꾸려 하면 코어는 그 전이를 하지 않고(효과도 없다)
+   * 요청 { name, value } 만 쌓는다. 연결 층은 on<이름>Change(value) 를 부르고, 부모가 값을 바꾸면 $control 로 보낸다(요청-승인).
+   * 같은 값의 요청이 여럿이면 마지막 것 하나다. 계약 변경(0.2 4단계 검토 반영)
+   */
+  takeRequests(): Array<{ name: string; value: unknown }>;
   /** 명령형 API(open, close, setOptions…). 부르면 send 로 바뀐다 */
   api: Record<string, (...args: never[]) => unknown>;
   /**
@@ -275,10 +285,21 @@ export interface PartSpec {
  * 상태 모양은 부품마다 다르므로, 연결 층이 부품 이름 없이 값을 읽고 바꾸도록 코어가 읽기·바꾸기를 함께 낸다.
  */
 export interface ControlSpec<S = any> {
-  /** 지금 상태에서 그 값 */
+  /** 지금 상태에서 그 값. normalize 를 거친 꼴로 돌려준다(같은 값이면 === 로 같다) */
   get(state: S): unknown;
-  /** 그 값으로 바꾸는 사건 */
+  /** 그 값으로 바꾸는 사건. value 는 normalize 를 거친 값이다 */
   set(value: any): MachineEvent;
+  /**
+   * 바깥에서 받은 값을 코어의 꼴로(Combobox value: null·undefined → "", 숫자 → 문자열. open: 참·거짓).
+   * 연결 층은 제어 값을 견줄 때 normalize(prop) 와 get(state) 를 === 로 견준다. 없으면 그대로다
+   */
+  normalize?(value: unknown): unknown;
+  /**
+   * 바깥이 제어하는 동안 사용자 조작이 이 값을 바꾸려 할 때, 전이를 통째로 버리지 않고 이 값만 되돌린다.
+   * [이 값을 prev 로 되돌린 상태, 남길 효과]를 돌려준다. 없으면 전이를 버린다(상태·효과 모두).
+   * 치는 글자처럼 함께 바뀐 다른 상태를 남겨야 할 때 쓴다(Combobox value·open)
+   */
+  keep?(next: S, prev: S, effects: Effect[]): [S, Effect[]];
 }
 
 export interface ComponentSpec {

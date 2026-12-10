@@ -169,7 +169,16 @@ function BottomDrawer() {
 /* ── Menu ── */
 function MenuDemo() {
   const [out, setOut] = useState('선택한 항목이 여기에 나옵니다.');
+  // 체크 항목의 aria-checked 는 앱 상태가 원천이다(작성자가 준 ARIA 를 코어가 덮지 않는다). 고르면 onSelect 로 받아 바꾼다
+  const [sort, setSort] = useState('recent');
+  const [foldersFirst, setFoldersFirst] = useState(true);
   const onSelect = d => setOut(`선택: ${d.value}${d.checked ? ' (켜짐)' : ''}`);
+  const onSortSelect = d => {
+    onSelect(d);
+    if (d.value === 'folders-first') setFoldersFirst(d.checked);
+    else if (['recent', 'name', 'size'].includes(d.value)) setSort(d.value);
+  };
+  const radio = v => ({ role: 'menuitemradio', name: 'sort', 'aria-checked': String(sort === v), 'data-value': v });
   return (
     <div className="pv-col">
       <div className="pv-row">
@@ -190,16 +199,16 @@ function MenuDemo() {
         </div>
         <div className="pv-set" data-example="묶음 머리와 체크 항목">
           <div className="pv-cap">눌러 보기 — 묶음 머리와 체크 항목</div>
-          <Menu ids={{ content: 'menu-2' }} onSelect={onSelect}>
+          <Menu ids={{ content: 'menu-2' }} onSelect={onSortSelect}>
             <Menu.Anchor>
               <Menu.Root className="cherrie-btn cherrie-btn--secondary" aria-controls="menu-2"><span className="cherrie-btn__label">정렬</span>{icon('caret-down')}</Menu.Root>
               <Menu.Content>
                 <Menu.Label>정렬 기준</Menu.Label>
-                <Menu.Item role="menuitemradio" name="sort" aria-checked="true" data-value="recent"><Menu.Check /><Menu.Text>최근 수정순</Menu.Text></Menu.Item>
-                <Menu.Item role="menuitemradio" name="sort" aria-checked="false" data-value="name"><Menu.Check /><Menu.Text>이름순</Menu.Text></Menu.Item>
-                <Menu.Item role="menuitemradio" name="sort" aria-checked="false" data-value="size"><Menu.Check /><Menu.Text>크기순</Menu.Text></Menu.Item>
+                <Menu.Item {...radio('recent')}><Menu.Check /><Menu.Text>최근 수정순</Menu.Text></Menu.Item>
+                <Menu.Item {...radio('name')}><Menu.Check /><Menu.Text>이름순</Menu.Text></Menu.Item>
+                <Menu.Item {...radio('size')}><Menu.Check /><Menu.Text>크기순</Menu.Text></Menu.Item>
                 <Menu.Sep />
-                <Menu.Item role="menuitemcheckbox" aria-checked="true" data-value="folders-first"><Menu.Check /><Menu.Text>폴더를 위에</Menu.Text></Menu.Item>
+                <Menu.Item role="menuitemcheckbox" aria-checked={String(foldersFirst)} data-value="folders-first"><Menu.Check /><Menu.Text>폴더를 위에</Menu.Text></Menu.Item>
               </Menu.Content>
             </Menu.Anchor>
           </Menu>
