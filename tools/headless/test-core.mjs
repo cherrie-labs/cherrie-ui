@@ -957,6 +957,17 @@ test('TableOfContents: 기준선(scroll-padding-top + 8 + 절의 scroll-margin-t
   assert.equal(m.props('link', 'a').attrs['aria-current'], 'location');
 });
 
+test('TableOfContents: 크기가 바뀌면 스크롤 지켜보기를 다시 걸어 그때의 스크롤 상태로 다시 고른다', () => {
+  const m = tocMachine();
+  m.send({ type: 'watch' });
+  m.takeEffects();
+  m.send({ type: 'resized' });
+  const fx = m.takeEffects();
+  // 옛 스크립트처럼 그 자리의 값(보이는 높이·끝 닿음)을 다시 읽는다. 걸어 둔 처음 값을 그대로 쓰지 않는다
+  assert.ok(fx.some(f => f.type === 'observe' && f.id === 'scroll' && f.on === 'scroll'));
+  assert.ok(fx.some(f => f.type === 'measure' && f.css[0] === '--_folded'));
+});
+
 test('TableOfContents: data-offset 을 주면 그 값이 기준선이고 절의 scroll-margin-top 은 더하지 않는다', () => {
   const m = tocMachine({ offset: 24 });
   m.send({ type: 'scroll', scroll: scrollAt(100, { scrollPaddingTop: 200 }) });
@@ -965,10 +976,10 @@ test('TableOfContents: data-offset 을 주면 그 값이 기준선이고 절의 
 });
 
 test('TableOfContents: 접힘은 --_folded 나 폭 질의로, 접히면 단추가 펴고 Esc 는 접고 단추로, 접힘이 풀리면 펼침도 푼다', () => {
-  const m = tocMachine({ fold: 1200 });
+  const m = tocMachine({ fold: 1024 });
   m.send({ type: 'watch' });
   const watch = m.takeEffects();
-  assert.equal(watch.find(f => f.on === 'media').query, '(max-width: 1199.98px)');
+  assert.equal(watch.find(f => f.on === 'media').query, '(max-width: 1023.98px)');
   m.send({ type: 'fold-css', boxes: [{ css: { '--_folded': '1' } }] });
   assert.equal(m.props('root').attrs['data-folded'], true);
   fire(m, 'toggle', 'click');

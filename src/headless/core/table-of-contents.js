@@ -66,10 +66,13 @@ function createToc(init) {
 
   const folded = s => s.cssFolded || s.mediaFolded;
 
+  /** 스크롤 상자를 지켜본다. 걸 때 지금 상태를 한 번 보내 준다 */
+  const watchScroll = s => (s.target
+    ? { type: "observe", id: "scroll", on: "scroll", target: ref("scroller"), then: { type: "scroll" } }
+    : { type: "observe", id: "scroll", on: "scroll", target: ref("root"), scroller: "nearest", then: { type: "scroll" } });
+
   function watch(s, fx) {
-    fx.push(s.target
-      ? { type: "observe", id: "scroll", on: "scroll", target: ref("scroller"), then: { type: "scroll" } }
-      : { type: "observe", id: "scroll", on: "scroll", target: ref("root"), scroller: "nearest", then: { type: "scroll" } });
+    fx.push(watchScroll(s));
     fx.push({ type: "observe", id: "size", on: "resize", target: ref("root"), viewport: true, then: { type: "resized" } });
     if (s.fold && s.fold > 0) fx.push({ type: "observe", id: "media", on: "media", target: ref("root"), query: `(max-width: ${s.fold - 0.02}px)`, then: { type: "media" } });
     else fx.push({ type: "unobserve", id: "media" });
@@ -126,7 +129,8 @@ function createToc(init) {
           return pick(s, /** @type {any[]} */ (e.boxes) || [], fx);
         case "resized":
           fx.push({ type: "measure", target: ref("root"), css: ["--_folded"], then: { type: "fold-css" } });
-          fx.push({ type: "measure", target: ref("target"), css: ["scroll-margin-top"], then: { type: "targets" } });
+          // 크기가 바뀌면 스크롤 상태(보이는 높이·끝 닿음)도 바뀐다. 지켜보기를 다시 걸어 지금 상태를 받고, 그 scroll 이 절을 다시 잰다(옛 스크립트도 resize 때 그 자리 값을 읽었다)
+          fx.push(watchScroll(s));
           return s;
         case "fold-css": {
           const b = /** @type {any[]} */ (e.boxes)[0];
