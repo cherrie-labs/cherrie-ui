@@ -1,0 +1,24 @@
+{
+  "component": "SegmentedControl",
+  "headless": "segmented",
+  "parts": {
+    "root": { "name": "Root",
+      "class": "cherrie-segmented",
+      "states": ["data-ready", "data-overflow-start", "data-overflow-end"],
+      "variants": {
+        "size": { "sm": "cherrie-segmented--sm" },
+        "block": { "true": "cherrie-segmented--block" },
+        "onSunken": { "true": "cherrie-segmented--on-sunken" }
+      },
+      "note": "알약 자리(--_x·--_w)는 헤드리스의 measure 효과가 적는다"
+    },
+    "thumb": { "name": "Indicator", "class": "cherrie-segmented__thumb", "in": "root", "note": "고른 칸을 따라가는 알약. 헤드리스가 만들어 넣는다" },
+    "item": { "name": "Item",
+      "class": "cherrie-segmented__item", "in": "root",
+      "states": [":has(input:checked)", ":has(input:disabled)"],
+      "variants": { "iconOnly": { "true": "cherrie-segmented__item--icon" } }
+    },
+    "input": { "name": "Input", "class": "cherrie-segmented__input", "in": "item", "props": { "type": "radio" }, "states": [":checked", ":disabled"] }
+  },
+  "iconSlots": []
+}

@@ -6,7 +6,7 @@
 // 꺼진 주·보조 단추는 회색 상자(surface-sunken)를 그대로 갖는지, 글자 단추 hover 가 밑줄인지 본다.
 // 390px 에서는 누를 영역이 높이 44px 이상이고 옆 단추를 덮지 않는지(간격 8 인 cherrie-cluster), 480px 미만 폼 바닥의 글자 단추가 늘지 않고 시작선에 서는지 본다.
 // 부품 스크립트를 함께 돌려 두 달 달력의 제목 가운데가 달 칸 가운데와 같은지, TopNav 머리 막대의 글자 단추 옆이 16 인지,
-// CodeBlock 머리줄·DataTable 일괄 동작 막대의 좌우 여백이 같은지, DateRangeInput 미리 정한 기간을 다시 눌러도 눌림 상태가 맞고 cherrie-toggle:change 가 나오지 않는지 잰다.
+// CodeBlock 머리줄·DataTable 일괄 동작 막대의 좌우 여백이 같은지, DateRangeInput 미리 정한 기간을 다시 눌러도 눌림 상태가 맞고 cherrie-toggle-button:change 가 나오지 않는지 잰다.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -202,7 +202,7 @@ try {
       // DateRangeInput 미리 정한 기간: 고른 기간을 다시 눌러도 다시 열었을 때 눌림 상태가 맞고, ToggleButton 이벤트가 나오지 않는다
       const pres = await page.evaluate(async () => {
         const host = document.getElementById('drp');
-        const toggles = []; document.addEventListener('cherrie-toggle:change', e => toggles.push(e.target.dataset.preset));
+        const toggles = []; document.addEventListener('cherrie-toggle-button:change', e => toggles.push(e.target.dataset.preset));
         const wait = () => new Promise(r => setTimeout(r, 250));
         const open = async () => { host.querySelector('.cherrie-date-range-input__open').click(); await wait(); };
         const pick = async k => { host.querySelector(`[data-preset="${k}"]`).click(); await wait(); };
@@ -216,7 +216,7 @@ try {
       });
       assert.equal(pres.afterAgain, 'true', `${at}: 고른 기간을 다시 눌러도 그 단추의 눌림 상태가 true 로 남는다`);
       assert.equal(pres.reopened, 'true', `${at}: 다시 연 팝오버에서 고른 기간 단추가 눌려 있다`);
-      assert.deepEqual(pres.toggles, [], `${at}: 미리 정한 기간 단추는 cherrie-toggle:change 를 보내지 않는다`);
+      assert.deepEqual(pres.toggles, [], `${at}: 미리 정한 기간 단추는 cherrie-toggle-button:change 를 보내지 않는다`);
       await page.close();
       console.log(`PASS: ${width}px 부품 견본(두 달 달력 제목 가운데, TopNav 글자 단추 간격, CodeBlock·DataTable 좌우 들임, DateRangeInput 미리 정한 기간)`);
     }

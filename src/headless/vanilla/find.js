@@ -82,6 +82,10 @@ export function findPart(root, name, spec, scope, claimedByInner) {
       const skip = prev && f.notParts && f.notParts.includes(prev.getAttribute("data-cherrie-part") || "");
       hits = prev && !skip ? [prev] : [];
       scoped = false;
+    } else if ("labels" in f) {
+      // 이름표: within 부위(폼 조작부)의 <label for>·감싼 label. 연결 층이 아니라 브라우저가 이어 준 것을 그대로 쓴다
+      hits = box && "labels" in box && box.labels ? [.../** @type {any} */ (box).labels] : [];
+      scoped = false;
     } else if ("opener" in f) {
       hits = root.id ? [...root.ownerDocument.querySelectorAll(`[${f.opener}="${esc(root.id)}"]`)] : [];
       scoped = false;
@@ -112,7 +116,14 @@ export function readValue(rs, el, partEl) {
     return rs.default !== undefined ? rs.default : last;
   }
   let node = rs.part ? partEl(rs.part) : el;
+  if (node && rs.depth) {
+    // 그 선택자에 맞는 조상의 수(자신은 세지 않는다). 나무 항목의 깊이
+    let n = 0;
+    for (let p = node.parentElement; p; p = p.parentElement) if (p.matches(rs.depth)) n++;
+    return n;
+  }
   if (node && rs.ancestor) node = node.closest(rs.ancestor);
+  if (node && rs.descendant) node = node.querySelector(rs.descendant);
   if (!node) return rs.default;
   /** @type {any} */
   let v;

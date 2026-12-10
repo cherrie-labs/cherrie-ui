@@ -448,8 +448,9 @@
     Cherrie.commandPalette.setItems(dlg, PAGES);
     /* 팔레트가 입력을 그리기 전에(캡처 단계) 항목을 검색어에 맞는 부분으로 바꿔 둔다 */
     dlg.addEventListener("input", e => { if (e.target === input) Cherrie.commandPalette.setItems(dlg, subset(input.value)); }, true);
-    dlg.addEventListener("cherrie-command:open", () => { Cherrie.commandPalette.setItems(dlg, subset(input.value)); });
-    dlg.addEventListener("cherrie-command:run", e => { const h = targets[e.detail.id]; if (h) location.href = h; });
+    dlg.addEventListener("cherrie-command-palette:open", () => { Cherrie.commandPalette.setItems(dlg, subset(input.value)); });
+    dlg.addEventListener("cherrie-command-palette:run", e => { const h = targets[e.detail.id]; if (h) location.href = h; });
+    /* 쪽 안 iframe(미리보기 문서)에서 넘어오는 ⌘K(armatura:shortcut 메시지)는 CommandPalette 가 받는다(배포 묶음) */
     /* 주소의 ?search=<검색어> 로 열린 채 시작한다(점검·캡처용 상태) */
     if (params.has("search")) {
       Cherrie.commandPalette.open(dlg);

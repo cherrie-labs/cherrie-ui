@@ -25,6 +25,7 @@ import { particle } from "./text.js";
  *   status: "closed" | "open" | "closing",
  *   variant: "dialog" | "drawer",
  *   alert: boolean,
+ *   sheet: boolean,
  *   label: string,
  *   openers: Record<string, { haspopup?: string }>,
  *   backdropDown: boolean,
@@ -33,7 +34,7 @@ import { particle } from "./text.js";
  */
 
 /** @type {Record<string, import("./contract").PartSpec>} */
-export const PARTS = {
+export const DIALOG_PARTS = {
   /** <dialog>. 화면을 덮는 막이기도 하다 */
   root: { find: [{ self: true }], tag: "dialog" },
   /** 여는 단추. 문서 어디에 있어도 된다 */
@@ -63,7 +64,7 @@ export const PARTS = {
 };
 
 /** @type {Record<string, import("./contract").ControlSpec<DialogState>>} 제어 값 open. 닫히는 중은 열림이 아니다(부모가 다시 열면 닫힘이 끝난 뒤 연다) */
-const CONTROLS = {
+export const DIALOG_CONTROLS = {
   open: { type: "boolean", get: s => s.status === "open", set: v => ({ type: v ? "open" : "close" }), normalize: v => !!v }
 };
 
@@ -93,15 +94,18 @@ function makeSpec(name, variant) {
   /** @type {ComponentSpec} */
   return {
     name,
-    parts: PARTS,
+    parts: DIALOG_PARTS,
     options: {
       // 위험 확인: 뿌리(<dialog>) 또는 상자의 role=alertdialog. 위험 단추의 클래스는 읽지 않는다
       alert: { any: [{ attr: "role", equals: "alertdialog" }, { part: "panel", attr: "role", equals: "alertdialog" }] },
       variant: { attr: "data-variant", default: variant },
+      // 좁은 화면에서 바닥 시트 꼴로 뜨는 대화상자(디자인의 cherrie-overlay--sheet 와 함께 단다). 코어가 뿌리에 data-sheet-form 으로 다시 적어(FilterBar 의 data-sheet 와 다른 속성),
+      // 안의 부품(Select)이 클래스를 읽지 않고 「이미 시트 안」을 안다. React 는 <Dialog sheet>
+      sheet: { attr: "data-sheet-form", present: true },
       // 브라우저의 실제 열림(open 속성). 앱이 showModal()·close() 를 직접 불러도 따라간다
       open: { attr: "open", present: true }
     },
-    controls: CONTROLS,
+    controls: DIALOG_CONTROLS,
     create: init => createDialog(init)
   };
 }
@@ -111,12 +115,33 @@ export const drawer = makeSpec("drawer", "drawer");
 
 /**
  * @param {MachineInit} init
- * @param {{ first?: import("./contract").Ref, closeOn?: string[], expanded?: boolean, extend?: DialogExtension }} [tweak]
- *   같은 기계를 쓰는 다른 부품(MobileNav 의 전체 화면 메뉴)의 차이. first: data-autofocus 다음의 첫 초점 후보,
- *   closeOn: 누르면 닫는 부위(메뉴 안 링크), expanded: 여는 단추에 aria-expanded + data-expanded 를 단다
- *   extend: 열고 닫기는 그대로 두고 상태·전이·속성·API 를 덧대는 부품(BottomSheet 의 높이 단계와 끌기)
+ * @param {DialogTweak} [tweak]
  */
 export function createDialog(init, tweak = {}) {
+  const holder = { machine: /** @type {any} */ (null) };
+  const def = dialogDef(init, holder, tweak);
+  holder.machine = createMachine(def);
+  return holder.machine;
+}
+
+/**
+ * 같은 기계를 쓰는 다른 부품의 차이.
+ *   first: data-autofocus 다음의 첫 초점 후보(MobileNav 의 전체 화면 메뉴), closeOn: 누르면 닫는 부위(메뉴 안 링크),
+ *   expanded: 여는 단추에 aria-expanded + data-expanded 를 단다,
+ *   extend: 열고 닫기는 그대로 두고 상태·전이·속성·API 를 덧대는 부품(BottomSheet 의 높이 단계와 끌기)
+ * @typedef {{ first?: import("./contract").Ref, closeOn?: string[], expanded?: boolean, extend?: DialogExtension }} DialogTweak
+ */
+
+/**
+ * 대화상자 기계의 정의(createMachine 에 넘길 것). 다른 부품(CommandPalette)이 전이·속성을 감싸 쓴다.
+ * holder.machine 은 만든 기계를 담는다(서랍 쌓임이 다른 단을 닫을 때 쓴다).
+ * 알리는 사건 이름은 cherrie-<init.name>:open·close 다(감싸 쓰는 부품의 이름이 그대로 들어간다)
+ * @param {MachineInit} init
+ * @param {{ machine: any }} holder
+ * @param {DialogTweak} [tweak]
+ */
+export function dialogDef(init, holder, tweak = {}) {
+  const eventBase = `cherrie-${init.name}`;
   const variant = init.options.variant === "drawer" ? "drawer" : "dialog";
   const stackId = idFor(init, "layer");
   const isDrawer = variant === "drawer";
@@ -130,6 +155,7 @@ export function createDialog(init, tweak = {}) {
     status: init.options.open ? "open" : "closed",
     variant,
     alert: !!init.options.alert,
+    sheet: !!init.options.sheet,
     label: init.label || "",
     openers: Object.fromEntries((init.items.opener || []).map(it => [it.key, { haspopup: /** @type {string} */ (it.haspopup) }])),
     backdropDown: false,
@@ -138,7 +164,7 @@ export function createDialog(init, tweak = {}) {
   };
 
   /** 쌓임 기록의 항목 @param {DialogState} s */
-  const entry = s => ({ id: stackId, label: s.label, close: () => m.send({ type: "close" }) });
+  const entry = s => ({ id: stackId, label: s.label, close: () => holder.machine.send({ type: "close" }) });
   /** 쌓임에서 이 단의 자리(상태에 담을 수 있게 값만 뽑는다) */
   const position = () => {
     const p = stack ? stack.position(stackId) : null;
@@ -176,7 +202,7 @@ export function createDialog(init, tweak = {}) {
     if (!external) fx.push({ type: "show-modal", target: ref("root") });
     if (isDrawer) fx.push({ type: "scroll-top", target: ref("body") });
     fx.push(initialFocus(s));
-    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:open` });
+    fx.push({ type: "emit", target: ref("root"), name: `${eventBase}:open` });
     return { ...s, status: "open", backdropDown: false, pos: null };
   }
 
@@ -205,7 +231,7 @@ export function createDialog(init, tweak = {}) {
       }
       case "native-close": {
         // 브라우저가 닫았다(close() 끝, form method=dialog). 닫힘을 알린다(쌓임에서 빼기는 after)
-        fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:close` });
+        fx.push({ type: "emit", target: ref("root"), name: `${eventBase}:close` });
         return s.status === "closed" ? s : { ...s, status: "closed", pos: null };
       }
       case "backdrop-down":
@@ -228,7 +254,7 @@ export function createDialog(init, tweak = {}) {
       }
       case "$options": {
         const o = /** @type {any} */ (e.options);
-        const next = { ...s, alert: !!o.alert };
+        const next = { ...s, alert: !!o.alert, sheet: !!o.sheet };
         // 앱이 showModal() 로 직접 열었다: 이미 열렸으니 열기 효과 없이 열림으로 맞추고 첫 초점·쌓임·알림은 한다
         if (o.open === true && s.status === "closed") return openIt(next, fx, true);
         // 앱이 close() 로 직접 닫았다(움직임 없이). 닫힘 알림은 브라우저의 close 사건이 낸다
@@ -259,7 +285,8 @@ export function createDialog(init, tweak = {}) {
         /** @type {Record<string, AttrValue>} */
         const attrs = {
           "data-open": flag(s.status !== "closed"),
-          "data-closing": flag(s.status === "closing")
+          "data-closing": flag(s.status === "closing"),
+          "data-sheet-form": flag(!!s.sheet)
         };
         /** @type {Record<string, string | null> | undefined} */
         let style;
@@ -333,15 +360,16 @@ export function createDialog(init, tweak = {}) {
     }
   }
 
-  const m = createMachine({
+  return {
     initial,
     transition,
     props,
     children,
     after,
-    controls: { ...CONTROLS, ...(ext.controls || {}) },
+    controls: { ...DIALOG_CONTROLS, ...(ext.controls || {}) },
     // 브라우저가 이미 닫았다는 알림. 제어 중이어도 버리지 않는다(연결 층이 부모에게 알리고 부모 값으로 되돌린다)
     facts: ["native-close"],
+    /** @param {Send} send @param {() => ExtState} get */
     api: (send, get) => ({
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),
@@ -349,6 +377,7 @@ export function createDialog(init, tweak = {}) {
     }),
     onDestroy: () => { if (stack) stack.remove(stackId); },
     // 쌓임 기록 구독은 붙일 때 한다. 처음부터 열려 있던 서랍은 이때 쌓임에 넣는다
+    /** @param {Send} send @param {() => ExtState} get */
     onConnect: (send, get) => {
       if (!stack) return () => {};
       const off = stack.subscribe(() => send({ type: "stack" }));
@@ -356,6 +385,5 @@ export function createDialog(init, tweak = {}) {
       send({ type: "stack" });
       return () => { off(); stack.remove(stackId); };
     }
-  });
-  return m;
+  };
 }

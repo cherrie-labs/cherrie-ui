@@ -1,7 +1,6 @@
 // Vue 생성기 틀(증명판) — 부품 모형(model.mjs)에서 스타일 입힌 Vue 부품을 쓴다. React 틀(react.mjs)과 같은 모형을 읽고, 부품 이름으로 갈라지지 않는다.
 // 지금은 Dialog 하나만 낸다(VUE_COMPONENTS). 틀 자체는 모든 부품에 같은 규칙을 쓴다.
 
-import { specExport } from './model.mjs';
 import { staticVueFile, VUE_SHARED_EXTRA } from './static-vue.mjs';
 
 const HEAD = src => `/* 생성물 — 고치지 않는다. 원천: ${src} + scripts/gen/vue.mjs(Vue 틀). 다시 만들기: node scripts/gen/build.mjs */\n`;
@@ -51,12 +50,13 @@ function componentFile(m) {
   const parts = m.parts.filter(p => p.kind !== 'vnode');
   const order = [...parts.filter(p => p.generated), ...parts.filter(p => !p.generated)];
   return `${HEAD(m.file)}import { defineComponent, h } from "vue";
-import { ${specExport(m.headless)} as spec } from "../headless/core/index.js";
+import { ${m.specExport} as spec } from "../headless/core/index.js";
 import { createComponent } from "../headless/vue/index.js";
-import { describe } from "../design/decorate.js";
+import { describe, createDecorator } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
 
-const H = createComponent(spec, { decorate: describe, displayName: ${q(m.component)} });
+// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
+const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: ${q(m.component)} });
 
 ${order.map(p => partCode(m, p)).join('\n')}
 /** 공급자. DOM 을 그리지 않는다. 옵션(${m.options.join(', ') || '없음'})·v-model 값(${m.controls.join(', ') || '없음'})·on<사건> 을 받는다 */

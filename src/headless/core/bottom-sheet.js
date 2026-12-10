@@ -11,7 +11,7 @@
    - 본문에 data-at-top 을 단다(맨 위면 "true", 디자인 CSS 가 그때 손가락 스크롤을 끈다). */
 
 import { bundle, flag, ref } from "./machine.js";
-import { createDialog, PARTS as DIALOG_PARTS } from "./dialog.js";
+import { createDialog, DIALOG_PARTS } from "./dialog.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */

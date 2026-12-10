@@ -1,0 +1,76 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/row-list.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { rowList as spec } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
+import { describe, createDecorator } from "../design/decorate.js";
+import { cx, icon } from "./shared.js";
+
+const h = React.createElement;
+// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
+const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "RowList" });
+
+/** 헤드리스 부위 root. 행 전체가 눌리는 목록. 열 폭은 --_cols 로 준다 */
+const RowListRoot = React.forwardRef(function RowListRoot({ className, children, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-row-list", className) }, children);
+});
+RowListRoot.displayName = "RowList.Root";
+
+/** 디자인만의 부위(p) */
+const RowListHead = React.forwardRef(function RowListHead({ as, className, children, ...props }, ref) {
+  return h(as || "p", { ...props, ref, className: cx("cherrie-row-list__head", className) }, children);
+});
+RowListHead.displayName = "RowList.Head";
+
+/** 디자인만의 부위(ul) */
+const RowListRows = React.forwardRef(function RowListRows({ as, className, children, ...props }, ref) {
+  return h(as || "ul", { ...props, ref, className: cx("cherrie-row-list__rows", className) }, children);
+});
+RowListRows.displayName = "RowList.Rows";
+
+/** 헤드리스 부위 row. 누르면 onOpen({ key, row }). data-key 가 열쇠다 */
+const RowListRow = React.forwardRef(function RowListRow({ className, children, ...props }, ref) {
+  return h(H.Row, { "role": "button", "tabIndex": 0, ...props, ref, className: cx("cherrie-row-list__row", className) }, children);
+});
+RowListRow.displayName = "RowList.Row";
+
+/** 디자인만의 부위(span) */
+const RowListMark = React.forwardRef(function RowListMark({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-row-list__mark", className) }, children);
+});
+RowListMark.displayName = "RowList.Mark";
+
+/** 디자인만의 부위(span) */
+const RowListTitle = React.forwardRef(function RowListTitle({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-row-list__title", className) }, children);
+});
+RowListTitle.displayName = "RowList.Title";
+
+/** 디자인만의 부위(span) */
+const RowListCell = React.forwardRef(function RowListCell({ as, className, children, align, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-row-list__cell", {"end":"cherrie-row-list__cell--end"}[align], className) }, children);
+});
+RowListCell.displayName = "RowList.Cell";
+
+/** 헤드리스 부위 action. 행 안의 링크·단추. 이것을 누르면 행이 열리지 않는다(바닐라는 a[href]·button·input 을 저절로 찾는다) */
+const RowListAction = React.forwardRef(function RowListAction({ className, children, ...props }, ref) {
+  return h(H.Action, { ...props, ref, className: cx(className) }, children);
+});
+RowListAction.displayName = "RowList.Action";
+
+/** 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+export function RowList(props) {
+  return h(H, props);
+}
+// 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
+Object.assign(RowList, {
+  Root: RowListRoot,
+  Head: RowListHead,
+  Rows: RowListRows,
+  Row: RowListRow,
+  Mark: RowListMark,
+  Title: RowListTitle,
+  Cell: RowListCell,
+  Action: RowListAction,
+  useApi: H.useApi,
+  Headless: H
+});

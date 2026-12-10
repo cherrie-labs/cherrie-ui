@@ -3,7 +3,12 @@
 // data-cherrie-open·data-cherrie-close 는 React 에서 동작에 쓰이지 않는다. 장면의 선택자를 맞추려는 표시일 뿐이다.
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
-import { Dialog, Drawer, Menu, Combobox, icon } from '../../../src/react/index.js';
+import { Dialog, Drawer, Menu, Combobox, ToggleButton, ToggleGroup, SegmentedControl, icon } from '../../../src/react/index.js';
+import { MultiSelect } from '../../../src/react/index.js';
+import { Select } from '../../../src/react/index.js';
+import { ContextMenu } from '../../../src/react/index.js';
+import { CommandPalette } from '../../../src/react/index.js';
+import { pressedWeight } from '../../../src/design/pressed-icons.js';
 
 const { useState, useRef, useEffect } = React;
 
@@ -67,7 +72,8 @@ function DialogDemo() {
                 <Dialog.Title id="dlg-full-title">대시보드 미리보기</Dialog.Title>
                 <Dialog.Tools>
                   {/* Segmented 는 옛 행동 스크립트(legacy.js)가 수화 전에 style 을 적는다. React 밖의 위젯이라 수화 경고를 끈다 */}
-                  <div suppressHydrationWarning className="cherrie-segmented cherrie-segmented--sm" data-cherrie="segmented" role="radiogroup" aria-label="미리보기 폭"><span className="cherrie-segmented__thumb" aria-hidden="true"></span><label className="cherrie-segmented__item"><input className="cherrie-segmented__input" type="radio" name="dlg-full-w" value="wide" defaultChecked /><span>넓게</span></label><label className="cherrie-segmented__item"><input className="cherrie-segmented__input" type="radio" name="dlg-full-w" value="390" /><span>390</span></label></div>
+                  {/* 폭 고르기: 옛 Segmented 스크립트를 뺐으므로 생성 부품으로 그린다(알약 자리는 헤드리스가 잰다) */}
+                  <Seg name="dlg-full-w" label="미리보기 폭" size="sm" items={[['wide', '넓게'], ['390', '390']]} />
                   <a className="cherrie-btn cherrie-btn--text cherrie-btn--sm" href="preview.html" target="_blank" rel="noopener">새 탭에서 열기</a>
                 </Dialog.Tools>
                 <Dialog.CloseIcon data-cherrie-close />
@@ -365,7 +371,598 @@ function ComboboxDemo() {
   );
 }
 
-export const demos = { Dialog: DialogDemo, Drawer: DrawerDemoFlat, Menu: MenuDemo, Combobox: ComboboxDemo };
+/* ── MultiSelect ── */
+const SKILLS = [['typescript', 'TypeScript', '웹'], ['javascript', 'JavaScript', '웹'], ['python', 'Python'], ['go', 'Go'], ['rust', 'Rust'], ['java', 'Java'],
+  ['kotlin', 'Kotlin'], ['swift', 'Swift'], ['sql', 'SQL'], ['graphql', 'GraphQL'], ['docker', 'Docker', '인프라'], ['kubernetes', 'Kubernetes', '인프라']];
+const TEAMS = ['디자인', '프론트엔드', '백엔드', '데이터', '제품', '운영', '보안', '고객 지원'];
+const teamOptions = () => TEAMS.map((l, i) => <MultiSelect.Option key={i} value={`t${i}`}>{l}</MultiSelect.Option>);
+
+// 자리 글자는 공급자 prop(placeholder)으로 준다. 코어가 고른 것이 있을 때 비우므로, 입력 칸에 직접 주면 작성자 값이 이겨 비워지지 않는다
+function MultiSelectDemo() {
+  const [skill, setSkill] = useState('');
+  const [team, setTeam] = useState('');
+  return (
+    <>
+      <div className="pv-grid">
+        <section data-example="많이 고른 칸">
+          <div className="pv-cap">눌러 보기 — 다섯 개를 골라 두었다. 칸을 벗어나면 「+2」로 줄어든다.</div>
+          <div className="cherrie-field">
+            <label className="cherrie-field__label" htmlFor="ms-skill">기술 스택</label>
+            <MultiSelect placeholder="기술을 검색합니다" ids={{ input: 'ms-skill' }} name="skills" maxVisible={3} defaultValue={['typescript', 'python', 'go', 'sql', 'docker']}
+              onChange={d => setSkill(`고른 값 ${d.values.length}개: ${d.options.map(o => o.label).join(', ')}`)}>
+              <MultiSelect.Field id="ms-skill-root" data-cherrie="multi-select">
+                <MultiSelect.InputGroup><MultiSelect.Tags><MultiSelect.Input id="ms-skill" aria-describedby="ms-skill-help" /></MultiSelect.Tags></MultiSelect.InputGroup>
+                <MultiSelect.Source>{SKILLS.map(([v, l, m]) => <MultiSelect.Option key={v} value={v} data-meta={m}>{l}</MultiSelect.Option>)}</MultiSelect.Source>
+              </MultiSelect.Field>
+            </MultiSelect>
+            <div className="cherrie-field__help" id="ms-skill-help">입력 칸이 비었을 때 Backspace로 마지막 태그를 지웁니다.</div>
+          </div>
+          <div className="pv-out" id="out-skill" role="status">{skill}</div>
+        </section>
+
+        <section data-example="최대 개수">
+          <div className="pv-cap">눌러 보기 — 최대 3개. 다 고르면 나머지는 꺼진다.</div>
+          <div className="cherrie-field">
+            <label className="cherrie-field__label" htmlFor="ms-team">참여 팀</label>
+            <MultiSelect placeholder="팀을 고릅니다" ids={{ input: 'ms-team' }} name="teams" max={3} onChange={d => setTeam(d.values.length ? `고른 팀 ${d.values.length}곳` : '')}>
+              <MultiSelect.Field id="ms-team-root" data-cherrie="multi-select">
+                <MultiSelect.InputGroup><MultiSelect.Tags><MultiSelect.Input id="ms-team" aria-describedby="ms-team-help" /></MultiSelect.Tags></MultiSelect.InputGroup>
+                <MultiSelect.Source>{teamOptions()}</MultiSelect.Source>
+              </MultiSelect.Field>
+            </MultiSelect>
+            <div className="cherrie-field__help" id="ms-team-help">최대 3개까지 고를 수 있습니다.</div>
+          </div>
+          <div className="pv-out" id="out-team" role="status">{team}</div>
+        </section>
+
+        <section data-example="오류">
+          <div className="pv-cap">오류</div>
+          <div className="cherrie-field">
+            <label className="cherrie-field__label" htmlFor="ms-err">알림 받을 팀</label>
+            <MultiSelect placeholder="팀을 고릅니다" ids={{ input: 'ms-err' }}>
+              <MultiSelect.Field id="ms-err-root" data-cherrie="multi-select">
+                <MultiSelect.InputGroup><MultiSelect.Tags><MultiSelect.Input id="ms-err" aria-invalid="true" aria-describedby="ms-err-msg" /></MultiSelect.Tags></MultiSelect.InputGroup>
+                <MultiSelect.Source>{teamOptions()}</MultiSelect.Source>
+              </MultiSelect.Field>
+            </MultiSelect>
+            <div className="cherrie-field__error" id="ms-err-msg">{icon('warning-circle')}<span>알림 받을 팀을 한 곳 이상 골라 주세요.</span></div>
+          </div>
+        </section>
+
+        <section data-example="꺼짐 · 읽기 전용">
+          <div className="pv-cap">꺼짐 · 읽기 전용</div>
+          <div className="pv-stack">
+            <div className="cherrie-field">
+              <label className="cherrie-field__label" htmlFor="ms-dis">참여 팀</label>
+              <MultiSelect placeholder="지금은 고를 수 없습니다" ids={{ input: 'ms-dis' }} defaultValue={['t0', 't2']}>
+                <MultiSelect.Field id="ms-dis-root" data-cherrie="multi-select">
+                  <MultiSelect.InputGroup><MultiSelect.Tags><MultiSelect.Input id="ms-dis" disabled /></MultiSelect.Tags></MultiSelect.InputGroup>
+                  <MultiSelect.Source>{teamOptions()}</MultiSelect.Source>
+                </MultiSelect.Field>
+              </MultiSelect>
+            </div>
+            <div className="cherrie-field">
+              <label className="cherrie-field__label" htmlFor="ms-ro">참여 팀</label>
+              <MultiSelect ids={{ input: 'ms-ro' }} defaultValue={['t1', 't3', 't5', 't6']}>
+                <MultiSelect.Field id="ms-ro-root" data-cherrie="multi-select">
+                  <MultiSelect.InputGroup><MultiSelect.Tags><MultiSelect.Input id="ms-ro" readOnly /></MultiSelect.Tags></MultiSelect.InputGroup>
+                  <MultiSelect.Source>{teamOptions()}</MultiSelect.Source>
+                </MultiSelect.Field>
+              </MultiSelect>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div className="pv-pad"></div>
+    </>
+  );
+}
+
+/* ── ToggleButton ── */
+// aria-pressed 는 앱 상태가 원천이다(Menu 체크 항목과 같다). 누르면 onChange 로 받아 바꾸고, 켜진 모양 아이콘은 채운 굵기로 그린다
+function Toggle({ initial = false, ic, onPressed, children, ...rest }) {
+  const [on, setOn] = useState(initial);
+  return (
+    <ToggleButton onChange={d => { setOn(d.pressed); if (onPressed) onPressed(d.pressed); }}>
+      <ToggleButton.Root aria-pressed={String(on)} {...rest}>{ic ? icon(ic, pressedWeight(ic, null, on)) : null}{children}</ToggleButton.Root>
+    </ToggleButton>
+  );
+}
+
+function ToggleButtonDemo() {
+  const [fmt, setFmt] = useState({ '기울임': true });
+  const [fav, setFav] = useState(false);
+  const mark = k => p => setFmt(f => ({ ...f, [k]: p }));
+  const out = Object.keys(fmt).filter(k => fmt[k]).join(' · ') || '서식 없음';
+  return (
+    <div className="pv-stack">
+      <section data-example="상태">
+        <div className="pv-cap">상태 — 꺼짐 · 켜짐 · 꺼진 단추 · 켜진 채 꺼진 단추 (켜지면 아이콘이 굵게 채워진다)</div>
+        <div className="pv-row">
+          <Toggle ic="star" className="cherrie-flush-start">즐겨찾기</Toggle>
+          <Toggle ic="star" initial>즐겨찾기</Toggle>
+          <Toggle ic="star" disabled>즐겨찾기</Toggle>
+          <Toggle ic="star" initial disabled>즐겨찾기</Toggle>
+        </div>
+      </section>
+      <section data-example="테두리 변형 · 크기">
+        <div className="pv-cap">테두리 변형 · 크기 (작게 · 보통)</div>
+        <div className="pv-row">
+          <Toggle ic="bell" variant="outline">알림 받기</Toggle>
+          <Toggle ic="bell" variant="outline" initial>알림 받기</Toggle>
+        </div>
+        <div className="pv-row">
+          <Toggle size="sm" className="cherrie-flush-start">초안만 보기</Toggle>
+          <Toggle>초안만 보기</Toggle>
+        </div>
+      </section>
+      <section data-example="글자 모양">
+        <div className="pv-cap">눌러 보기 — 글자 모양 (아이콘만, 이름은 aria-label)</div>
+        <div className="pv-row">
+          <Toggle ic="text-b" iconOnly className="cherrie-flush-start" aria-label="굵게" data-demo="굵게" onPressed={mark('굵게')} />
+          <Toggle ic="text-italic" iconOnly initial aria-label="기울임" data-demo="기울임" onPressed={mark('기울임')} />
+          <Toggle ic="text-underline" iconOnly aria-label="밑줄" data-demo="밑줄" onPressed={mark('밑줄')} />
+          <span className="pv-out" id="pv-out" aria-live="polite">{out}</span>
+        </div>
+      </section>
+      <section data-example="즐겨찾기">
+        <div className="pv-cap">눌러 보기 — 즐겨찾기</div>
+        <div className="pv-row">
+          <Toggle ic="heart" variant="outline" id="pv-fav" onPressed={setFav}><span id="pv-fav-t">{fav ? '관심 등록됨' : '관심 등록'}</span></Toggle>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ── ToggleGroup ── */
+// 칸의 켜짐(aria-pressed·aria-checked)도 앱 상태가 원천이다. onChange 의 value 로 바꾼다
+function ToggleGroupDemo() {
+  const [cols, setCols] = useState(['이름', '상태']);
+  const [align, setAlign] = useState('왼쪽');
+  const [view, setView] = useState('목록');
+  const col = v => <ToggleGroup.Item key={v} variant="outline" data-value={v} aria-pressed={String(cols.includes(v))}>{v}</ToggleGroup.Item>;
+  const al = (v, label, ic) => <ToggleGroup.Item key={v} iconOnly data-value={v} aria-label={label} aria-checked={String(align === v)}>{icon(ic)}</ToggleGroup.Item>;
+  const vw = (v, dis) => <ToggleGroup.Item key={v} size="sm" data-value={v} aria-checked={String(view === v)} disabled={dis}>{v}</ToggleGroup.Item>;
+  return (
+    <div className="pv-stack">
+      <section data-example="여러 개 켜기">
+        <div className="pv-cap">여러 개 켜기 (role=group) — 방향키로 옮기고 Space 로 켠다.</div>
+        <div className="pv-row">
+          <ToggleGroup mode="multiple" onChange={d => setCols(d.value)}>
+            <ToggleGroup.Root aria-label="보이는 열" id="pv-multi">{['이름', '상태', '담당자', '마감일'].map(col)}</ToggleGroup.Root>
+          </ToggleGroup>
+        </div>
+        <p className="pv-out" id="pv-multi-out" aria-live="polite">켜진 열: {cols.join(', ') || '없음'}</p>
+      </section>
+      <section data-example="하나만">
+        <div className="pv-cap">하나만 (role=radiogroup) — 글자 정렬</div>
+        <div className="pv-row">
+          <ToggleGroup mode="single" onChange={d => setAlign(d.value)}>
+            <ToggleGroup.Root variant="outline" aria-label="글자 정렬" id="pv-single">
+              {al('왼쪽', '왼쪽 정렬', 'text-align-left')}{al('가운데', '가운데 정렬', 'text-align-center')}{al('오른쪽', '오른쪽 정렬', 'text-align-right')}
+            </ToggleGroup.Root>
+          </ToggleGroup>
+        </div>
+        <p className="pv-out" id="pv-single-out" aria-live="polite">정렬: {align}</p>
+      </section>
+      <section data-example="글자 칸 · 꺼진 칸이 있는 묶음">
+        <div className="pv-cap">글자 칸 · 꺼진 칸이 있는 묶음</div>
+        <div className="pv-row">
+          <ToggleGroup mode="single" onChange={d => setView(d.value)}>
+            <ToggleGroup.Root variant="outline" aria-label="보기 방식">{vw('목록')}{vw('카드')}{vw('지도', true)}</ToggleGroup.Root>
+          </ToggleGroup>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ── SegmentedControl ── */
+// 고르기는 radio 가 원천이다(처음 고른 칸은 defaultChecked). 알약 자리는 헤드리스가 재서 적는다
+function Seg({ name, items, label, size, block, onChange, id }) {
+  const api = useApiFor(id || name);
+  return (
+    <SegmentedControl onChange={onChange} apiRef={api}>
+      {/* 시험 쪽의 옛 공용 스크립트(legacy.js 의 넘침 가장자리)가 수화 전에 data-overflow-* 를 단다. 그 속성 차이만 넘긴다 */}
+      <SegmentedControl.Root aria-label={label} size={size} block={block} id={id} suppressHydrationWarning>
+        {items.map(([v, text, ic, dis, aria], i) => (
+          <SegmentedControl.Item key={v} iconOnly={!!ic && !text}>
+            <SegmentedControl.Input name={name} value={v} defaultChecked={i === 0} disabled={dis} aria-label={aria} />
+            {ic ? icon(ic) : null}{text ? <span>{text}</span> : null}
+          </SegmentedControl.Item>
+        ))}
+      </SegmentedControl.Root>
+    </SegmentedControl>
+  );
+}
+
+function SegmentedDemo() {
+  const [cycle, setCycle] = useState('월간');
+  return (
+    <>
+      <div className="pv-stack">
+        <section data-example="글자만">
+          <div className="pv-cap">글자만 — 누르면 알약이 미끄러진다. 방향키도 된다.</div>
+          <div className="pv-row">
+            <Seg name="cycle" label="청구 주기" id="pv-seg1" onChange={d => setCycle(d.value)} items={[['월간', '월간'], ['연간', '연간'], ['평생', '평생']]} />
+            <span className="pv-out" id="pv-seg1-out" aria-live="polite">{cycle}</span>
+          </div>
+        </section>
+        <section data-example="아이콘만 · 작은 크기">
+          <div className="pv-cap">아이콘만 (이름은 aria-label) · 작은 크기</div>
+          <div className="pv-row">
+            <Seg name="view" label="보기 방식" items={[['list', '', 'list-bullets', false, '목록'], ['grid', '', 'squares-four', false, '바둑판']]} />
+            <Seg name="seg-align" label="글자 정렬" size="sm" items={[['left', '', 'text-align-left', false, '왼쪽 정렬'], ['center', '', 'text-align-center', false, '가운데 정렬'], ['right', '', 'text-align-right', false, '오른쪽 정렬']]} />
+          </div>
+        </section>
+        <section data-example="아이콘과 글자 · 꺼진 칸">
+          <div className="pv-cap">아이콘과 글자 · 꺼진 칸</div>
+          <div className="pv-row">
+            <Seg name="scope" label="공개 범위" items={[['me', '나만', 'lock-simple'], ['team', '팀', 'users'], ['all', '전체', 'eye', true]]} />
+          </div>
+        </section>
+        <section data-example="한 줄을 채우는 변형">
+          <div className="pv-cap">한 줄을 채우는 변형</div>
+          <Seg name="term" label="기간" block items={[['7', '7일'], ['30', '30일'], ['90', '90일']]} />
+        </section>
+      </div>
+      <div className="pv-v2-wrap" style={{ padding: '0 0 var(--cherrie-space-24)' }}>
+        <section className="pv-v2 pv-v2--narrow" style={{ display: 'grid', gap: 'var(--cherrie-space-8)', marginTop: 'var(--cherrie-gap-section)', minWidth: 0 }} data-example="넘침">
+          <p className="pv-cap" style={{ margin: 0 }}>넘침 · 항목이 칸보다 넓으면 옆으로 밀리고, 더 있는 쪽 끝 24px 을 흐린다. 고른 칸 표시는 글꼴이 바뀌어도 칸에 맞는다(ResizeObserver)</p>
+          <div style={{ width: '300px', maxWidth: '100%' }}>
+            <Seg name="seg-over" label="주문 단계" items={['전체 1,240', '결제 완료 32', '출고 준비 18', '배송 중 54', '배송 완료 1,130', '취소 6'].map((t, i) => [String(i), t])} />
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}
+
+export const demos = { Dialog: DialogDemo, Drawer: DrawerDemoFlat, Menu: MenuDemo, Combobox: ComboboxDemo, ToggleButton: ToggleButtonDemo, ToggleGroup: ToggleGroupDemo, SegmentedControl: SegmentedDemo };
+demos.MultiSelect = MultiSelectDemo;
+
+/* ── Select ── */
+function SelectField({ id, label, children, ...source }) {
+  return (
+    <Select ids={{ source: id }} apiRef={useApiFor(id)}>
+      <Select.Label className="cherrie-field__label" htmlFor={id}>{label}</Select.Label>
+      <Select.Root>
+        <Select.Source id={id} {...source}>{children}</Select.Source>
+        {icon('caret-down')}
+      </Select.Root>
+    </Select>
+  );
+}
+
+function SelectDemo() {
+  // 미리보기처럼 마지막 칸은 목록을 연 채로 보인다(초점은 옮기지 않는다)
+  useEffect(() => {
+    const t = setTimeout(() => { const api = window.CherrieHeadless.get('sel-d'); if (api) api.open({ focus: false, sheet: false }); }, 0);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <div className="pv-col">
+      <div className="cherrie-field" data-example="기본">
+        <SelectField id="sel-a" label="역할" defaultValue="편집자">
+          <Select.Option>관리자</Select.Option>
+          <Select.Option>편집자</Select.Option>
+          <Select.Option>보기 전용</Select.Option>
+        </SelectField>
+      </div>
+
+      <div className="cherrie-field" data-example="선택 전 안내 글">
+        <SelectField id="sel-b" label="공개 범위" defaultValue="" aria-invalid="true" aria-describedby="sel-b-d">
+          <Select.Option value="">선택해 주세요</Select.Option>
+          <Select.Option>팀원 전체</Select.Option>
+          <Select.Option>초대한 사람만</Select.Option>
+        </SelectField>
+        <div className="cherrie-field__error" id="sel-b-d">
+          {icon('warning-circle')}
+          <span>공개 범위를 골라 주세요.</span>
+        </div>
+      </div>
+
+      <div className="cherrie-field" data-example="설명 붙은 칸">
+        <SelectField id="sel-c" label="언어" disabled aria-describedby="sel-c-d">
+          <Select.Option>한국어</Select.Option>
+        </SelectField>
+        <div className="cherrie-field__help" id="sel-c-d">조직 설정을 따릅니다.</div>
+      </div>
+
+      <div className="cherrie-field pv-open" data-example="열린 목록">
+        <p className="pv-cap">열린 목록: 묶음(optgroup)·꺼진 항목·고른 표시</p>
+        <SelectField id="sel-d" label="배송 지역" defaultValue="경기">
+          <optgroup label="수도권">
+            <Select.Option>서울</Select.Option>
+            <Select.Option>경기</Select.Option>
+            <Select.Option>인천</Select.Option>
+          </optgroup>
+          <optgroup label="그 밖">
+            <Select.Option>부산</Select.Option>
+            <Select.Option disabled>제주(준비 중)</Select.Option>
+          </optgroup>
+        </SelectField>
+      </div>
+    </div>
+  );
+}
+demos.Select = SelectDemo;
+
+
+/* ── ContextMenu ── */
+function ContextMenuDemo() {
+  const [out, setOut] = useState(null);
+  const onSelect = d => setOut([d.target.getAttribute('data-context-target') || '', d.item.textContent.trim()]);
+  const row = (name, ic, meta) => (
+    <li><ContextMenu.Target className="cherrie-list__row" tabIndex={0} data-context-target={name}><span className="cherrie-list__leading">{icon(ic)}</span><span className="cherrie-list__body"><span className="cherrie-list__title">{name}</span></span><span className="cherrie-list__meta">{meta}</span></ContextMenu.Target></li>
+  );
+  return (
+    <div data-example="파일 목록의 오른쪽 클릭 메뉴">
+      <ContextMenu onSelect={onSelect}>
+        <div className="pv-col">
+          <div className="pv-cap">행에서 오른쪽 단추를 누른다. 키보드는 행에 포커스한 뒤 Shift+F10 이나 메뉴 키, 터치는 0.5초 길게 누르기다.</div>
+          <ContextMenu.Trigger as="ul" className="cherrie-list cherrie-list--card" data-cherrie="context-menu" data-context-menu="file-menu" aria-label="파일 목록">
+            {row('분기 보고서.pdf', 'file-text', '2.4 MB')}
+            {row('디자인 시안', 'folder-open', '12개 항목')}
+            {row('회의록 10월.txt', 'file-text', '8 KB')}
+          </ContextMenu.Trigger>
+          <div className="pv-out" id="pv-out" aria-live="polite">{out ? <><b>{out[0]}</b>{` · ${out[1]}`}</> : '고른 동작이 여기에 표시됩니다.'}</div>
+        </div>
+        <ContextMenu.Content id="file-menu" aria-label="파일 동작">
+          <ContextMenu.Item role="menuitem" data-value="open">{icon('folder-open')}<ContextMenu.ItemText>열기</ContextMenu.ItemText><kbd className="cherrie-kbd">↵</kbd></ContextMenu.Item>
+          <ContextMenu.Item role="menuitem" data-value="rename">{icon('pencil-simple')}<ContextMenu.ItemText>이름 바꾸기</ContextMenu.ItemText><kbd className="cherrie-kbd">F2</kbd></ContextMenu.Item>
+          <ContextMenu.Item role="menuitem" data-value="copy">{icon('copy')}<ContextMenu.ItemText>복사</ContextMenu.ItemText><kbd className="cherrie-kbd">⌘C</kbd></ContextMenu.Item>
+          <ContextMenu.Sub>
+            <ContextMenu.Item role="menuitem" aria-haspopup="menu" aria-controls="file-menu-sub">{icon('export')}<ContextMenu.ItemText>다른 이름으로 내보내기</ContextMenu.ItemText>{React.cloneElement(icon('caret-right'), { className: 'cherrie-icon cherrie-context-menu__next' })}</ContextMenu.Item>
+            <ContextMenu.SubContent id="file-menu-sub" role="menu" aria-label="내보내기 형식">
+              <ContextMenu.Item role="menuitem" data-value="export-pdf"><ContextMenu.ItemText>PDF 문서</ContextMenu.ItemText></ContextMenu.Item>
+              <ContextMenu.Item role="menuitem" data-value="export-png"><ContextMenu.ItemText>PNG 이미지</ContextMenu.ItemText></ContextMenu.Item>
+              <ContextMenu.Item role="menuitem" data-value="export-txt"><ContextMenu.ItemText>일반 텍스트</ContextMenu.ItemText></ContextMenu.Item>
+            </ContextMenu.SubContent>
+          </ContextMenu.Sub>
+          <ContextMenu.Separator />
+          <ContextMenu.Item role="menuitem" tone="danger" data-value="delete">{icon('trash')}<ContextMenu.ItemText>삭제</ContextMenu.ItemText></ContextMenu.Item>
+        </ContextMenu.Content>
+      </ContextMenu>
+    </div>
+  );
+}
+
+
+/* ── CommandPalette ── */
+const CP_ITEMS = [
+  { id: 'recent-settings', group: '최근', name: '프로젝트 설정', hint: '설정', icon: 'gear' },
+  { id: 'recent-report', group: '최근', name: '지난주 보고서', hint: '문서', icon: 'file-text' },
+  { id: 'page-home', group: '페이지', name: '홈', hint: '대시보드', icon: 'house', kbd: 'G H' },
+  { id: 'page-members', group: '페이지', name: '팀원', hint: '멤버 관리', icon: 'users', kbd: 'G M' },
+  { id: 'page-alerts', group: '페이지', name: '알림', hint: '받은 알림', icon: 'bell' },
+  { id: 'act-new', group: '동작', name: '새 문서 만들기', icon: 'plus', kbd: ['⌘', 'N'] },
+  { id: 'act-link', group: '동작', name: '링크 복사', icon: 'link-simple', kbd: ['⌘', 'L'] },
+  { id: 'act-theme', group: '동작', name: '테마 바꾸기', icon: 'palette', children: [
+    { id: 'theme-light', name: '밝은 테마', icon: 'sun' },
+    { id: 'theme-dark', name: '어두운 테마', icon: 'moon' },
+    { id: 'theme-system', name: '시스템 설정 따르기', icon: 'gear' }
+  ] },
+  { id: 'act-logout', group: '동작', name: '로그아웃', icon: 'sign-out' }
+];
+const cpIcon = (name, cls) => React.cloneElement(icon(name), { className: cls ? `cherrie-icon ${cls}` : 'cherrie-icon' });
+function CommandPaletteDemo() {
+  const api = useRef(null);
+  const [ran, setRan] = useState(null);
+  // 장면 시험이 팔레트를 하나 더 붙인다(한 번에 하나만 열림). 바닐라 쪽은 같은 마크업을 문서 끝에 넣는다
+  const [second, setSecond] = useState(false);
+  useEffect(() => { if (api.current) api.current.setItems(CP_ITEMS); }, []);
+  useEffect(() => { window.pvAddPalette = () => setSecond(true); return () => { delete window.pvAddPalette; }; }, []);
+  // 검색어 지우기: 입력 칸의 값을 비우고 input 사건을 낸다(미리보기 스크립트와 같은 일)
+  const clear = e => {
+    const inp = e.currentTarget.closest('dialog').querySelector('input');
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(inp, '');
+    inp.dispatchEvent(new Event('input', { bubbles: true }));
+    inp.focus();
+  };
+  const foot = (
+    <>
+      <span><kbd className="cherrie-kbd">↑</kbd><kbd className="cherrie-kbd">↓</kbd> 이동</span>
+      <span><kbd className="cherrie-kbd">↵</kbd> 실행</span>
+      <span><kbd className="cherrie-kbd">⌫</kbd> 뒤로</span>
+      <span><kbd className="cherrie-kbd">esc</kbd> 닫기</span>
+    </>
+  );
+  const row = (ic, name, hint, keys, sel) => (
+    <div className="cherrie-command-palette__item" role="option" aria-selected={sel ? 'true' : 'false'}>{cpIcon(ic, 'cherrie-command-palette__icon')}<span className="cherrie-command-palette__text"><span className="cherrie-command-palette__name">{name}</span><span className="cherrie-command-palette__hint">{hint}</span></span>{keys ? <span className="cherrie-command-palette__keys">{keys.map(k => <kbd key={k} className="cherrie-kbd">{k}</kbd>)}</span> : null}</div>
+  );
+  return (
+    <div className="pv-col">
+      <div className="pv-set" data-example="단추와 ⌘K로 열기">
+        <div className="pv-cap">눌러 보기 — 단추를 누르거나, 이 프레임을 한 번 누른 뒤 ⌘K (Ctrl+K)를 누르면 열린다.</div>
+        <CommandPalette apiRef={api} onRun={d => setRan(d)}>
+          <div className="pv-row">
+            <CommandPalette.Trigger className="cherrie-btn cherrie-btn--secondary" data-cherrie-open="command-palette">{cpIcon('magnifying-glass')}명령 검색 <kbd className="cherrie-kbd">⌘K</kbd></CommandPalette.Trigger>
+            <div className="pv-out" id="pv-out" aria-live="polite">{ran ? <>실행: <b>{ran.item.name}</b>{` (${ran.id})`}</> : '실행한 명령이 여기에 표시됩니다.'}</div>
+          </div>
+          <CommandPalette.Overlay id="command-palette" data-cherrie="command-palette" aria-label="명령 팔레트">
+            <CommandPalette.Content>
+              <CommandPalette.Search>
+                {cpIcon('magnifying-glass')}
+                <CommandPalette.Crumb />
+                <CommandPalette.Input placeholder="명령이나 페이지 검색" aria-label="명령이나 페이지 검색" />
+              </CommandPalette.Search>
+              <CommandPalette.List />
+              <CommandPalette.Empty>
+                <CommandPalette.EmptyActions className="cherrie-command-palette__empty-actions">
+                  <button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pv-cp-clear" onClick={clear}>검색어 지우기</button>
+                </CommandPalette.EmptyActions>
+              </CommandPalette.Empty>
+              <CommandPalette.Footer>{foot}</CommandPalette.Footer>
+            </CommandPalette.Content>
+          </CommandPalette.Overlay>
+        </CommandPalette>
+        {second ? (
+          <CommandPalette>
+            <CommandPalette.Trigger data-cherrie-open="command-palette-2">두 번째 팔레트</CommandPalette.Trigger>
+            <CommandPalette.Overlay id="command-palette-2" data-cherrie="command-palette" data-shortcut="off" aria-label="두 번째 팔레트">
+              <CommandPalette.Content>
+                <CommandPalette.Search>
+                  <CommandPalette.Crumb />
+                  <CommandPalette.Input placeholder="두 번째 팔레트 검색" aria-label="두 번째 팔레트 검색" />
+                </CommandPalette.Search>
+                <CommandPalette.List />
+                <CommandPalette.Empty />
+              </CommandPalette.Content>
+            </CommandPalette.Overlay>
+          </CommandPalette>
+        ) : null}
+      </div>
+      <div className="pv-set" data-example="열린 모양" data-example-figure {...{ inert: React.version.startsWith('18') ? '' : true }} aria-hidden="true" data-example-note="열린 팔레트를 멈춘 채 그린 그림이다. 따라 쓸 마크업은 「단추와 ⌘K로 열기」 예시다">
+        <div className="pv-cap">열린 모양 — 검색어를 넣기 전 첫 목록</div>
+        <div className="pv-stage">
+          <div className="cherrie-command-palette">
+            <div className="cherrie-command-palette__panel" role="dialog" aria-label="명령 팔레트">
+              <div className="cherrie-command-palette__search">
+                {cpIcon('magnifying-glass')}
+                <input className="cherrie-command-palette__input" type="text" placeholder="명령이나 페이지 검색" aria-label="명령이나 페이지 검색" />
+              </div>
+              <div className="cherrie-command-palette__list" role="listbox" aria-label="명령">
+                <div className="cherrie-command-palette__group" role="group" aria-labelledby="cp-s-g1">
+                  <div className="cherrie-command-palette__group-label" id="cp-s-g1" role="presentation">최근</div>
+                  {row('gear', '프로젝트 설정', '설정', null, true)}
+                  {row('file-text', '지난주 보고서', '문서')}
+                </div>
+                <div className="cherrie-command-palette__group" role="group" aria-labelledby="cp-s-g2">
+                  <div className="cherrie-command-palette__group-label" id="cp-s-g2" role="presentation">페이지</div>
+                  {row('house', '홈', '대시보드', ['G', 'H'])}
+                  {row('users', '팀원', '멤버 관리', ['G', 'M'])}
+                </div>
+              </div>
+              <div className="cherrie-command-palette__foot">{foot}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+demos.ContextMenu = ContextMenuDemo;
+demos.CommandPalette = CommandPaletteDemo;
+
+/* ── 목록·선택 묶음 A: List·RowList·TreeList. 본문은 미리보기를 옮긴 list-a.js, 결과 줄과 미리보기 스크립트의 행동만 여기서 잇는다 ── */
+import { ListBody, RowListBody, TreeListBody } from './list-a.js';
+
+function ListDemo() {
+  const [text, setText] = React.useState({});
+  const put = (id, t) => setText(s => ({ ...s, [id]: t }));
+  // 미리보기 스크립트와 같은 행동(헤드리스 부품이 아닌 단추·링크)
+  React.useEffect(() => {
+    const read = document.getElementById('read-notice');
+    read.onclick = () => { read.disabled = true; put('notice-detail', '서연님의 알림을 읽음으로 표시했습니다.'); };
+    document.getElementById('open-summary').onclick = () => put('notice-detail', '이번 주에는 작업 8개를 완료했습니다.');
+    document.querySelector('a[href="#notice-detail"]').onclick = () => put('notice-detail', '발송 일정 문서에 댓글 2개가 등록됐습니다.');
+  }, []);
+  const on = { 'notice-filter': { onSelect: d => put('filter-result', `${d.option.querySelector('.cherrie-list__title').textContent}을 선택했습니다.`) } };
+  return <ListBody on={on} text={text} />;
+}
+
+const ROW_PR = { 't-2': [234], 't-3': [236], 't-4': [234], 't-5': [227], 't-6': [227], 't-7': [224], 't-8': [199], 't-9': [199], 't-10': [191, 188, 186, 185] };
+function RowListDemo() {
+  const [text, setText] = React.useState({});
+  const on = {
+    'todo-rows': {
+      onOpen: d => {
+        // 고른 행 표시는 미리보기처럼 화면 쪽 몫이다(헤드리스는 행을 고르지 않는다)
+        document.querySelectorAll('.cherrie-row-list__row[aria-selected]').forEach(r => r.removeAttribute('aria-selected'));
+        d.row.setAttribute('aria-selected', 'true');
+        const pr = ROW_PR[d.key];
+        setText({ 'pv-out': '열린 행: ' + d.row.querySelector('.cherrie-row-list__title').textContent + (pr ? ' · PR ' + pr.map(n => '#' + n).join(' ') : '') });
+      }
+    }
+  };
+  return <RowListBody on={on} text={text} />;
+}
+
+function TreeListDemo() {
+  const [text, setText] = React.useState({});
+  const put = (id, t) => setText(s => ({ ...s, [id]: t }));
+  const on = {
+    'project-tree': { onSelect: d => put('tree-result', `${d.item.getAttribute('aria-label')}을 선택했습니다.`) },
+    'export-tree': { onCheck: () => put('export-result', `파일 ${document.querySelectorAll('#export-tree [role="treeitem"][aria-checked="true"]:not([aria-expanded])').length}개를 선택했습니다.`) }
+  };
+  return <TreeListBody on={on} text={text} />;
+}
+
+Object.assign(demos, { List: ListDemo, RowList: RowListDemo, TreeList: TreeListDemo });
+
+/* ── Toolbar ── */
+// 막대의 칸은 다른 부품의 단추이기도 하다(한 요소를 두 부품이 맡는다). 칸 부위(Toolbar.Item)를 그 부품 부위의 as 로 준다.
+// 더보기 단추·메뉴는 Toolbar 코어가 그리고, 그 안의 Menu 는 연결 층이 중첩 부품(명세의 nested)으로 붙인다
+import { Toolbar } from '../../../src/react/index.js';
+
+function BarToggle({ label, ic, demo, onPressed }) {
+  return <Toggle size="sm" iconOnly ic={ic} aria-label={label} data-demo={demo} onPressed={onPressed} as={Toolbar.Item} />;
+}
+function BarAlign({ id, onAlign }) {
+  const [align, setAlign] = useState('left');
+  const it = (v, label, ic) => <ToggleGroup.Item key={v} as={Toolbar.Item} size="sm" iconOnly data-value={v} aria-label={label} aria-checked={String(align === v)}>{icon(ic)}</ToggleGroup.Item>;
+  return (
+    <ToggleGroup mode="single" onChange={d => { setAlign(d.value); if (onAlign) onAlign(d.value); }}>
+      <ToggleGroup.Root aria-label="정렬" id={id}>{it('left', '왼쪽 정렬', 'text-align-left')}{it('center', '가운데 정렬', 'text-align-center')}{it('right', '오른쪽 정렬', 'text-align-right')}</ToggleGroup.Root>
+    </ToggleGroup>
+  );
+}
+function BarBody({ label, controls, onPressed, onAlign, alignId, act }) {
+  const btn = (name, ic, msg) => <Toolbar.Item key={name} className="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label={name} onClick={act ? () => act(msg) : undefined}>{icon(ic)}</Toolbar.Item>;
+  const press = k => (onPressed ? p => onPressed(k, p) : undefined);
+  return (
+    <Toolbar>
+      <Toolbar.Root aria-label={label} aria-controls={controls}>
+        <Toolbar.Items>
+          <Toolbar.Group>
+            <BarToggle label="굵게" ic="text-b" demo={onPressed ? 'b' : undefined} onPressed={press('b')} />
+            <BarToggle label="기울임" ic="text-italic" demo={onPressed ? 'i' : undefined} onPressed={press('i')} />
+            <BarToggle label="밑줄" ic="text-underline" demo={onPressed ? 'u' : undefined} onPressed={press('u')} />
+          </Toolbar.Group>
+          <Toolbar.Separator />
+          <Toolbar.Group><BarAlign id={alignId} onAlign={onAlign} /></Toolbar.Group>
+          <Toolbar.Separator />
+          <Toolbar.Group>{btn('링크', 'link-simple', '링크를 넣었습니다.')}{btn('이미지', 'image', '이미지를 넣었습니다.')}</Toolbar.Group>
+          <Toolbar.Separator />
+          <Toolbar.Group>{btn('실행 취소', 'arrow-u-up-left', '실행을 취소했습니다.')}{btn('다시 실행', 'arrow-u-up-right', '다시 실행했습니다.')}</Toolbar.Group>
+        </Toolbar.Items>
+      </Toolbar.Root>
+    </Toolbar>
+  );
+}
+
+function ToolbarDemo() {
+  const [st, setSt] = useState({ b: false, i: false, u: false });
+  const [align, setAlign] = useState(null);
+  const [log, setLog] = useState('');
+  const [width, setWidth] = useState('100%');
+  const sample = { fontWeight: st.b ? '700' : '400', fontStyle: st.i ? 'italic' : 'normal', textDecoration: st.u ? 'underline' : 'none' };
+  return (
+    <div className="pv-stack">
+      <section data-example="편집기 도구 막대">
+        <div className="pv-cap">편집기 도구 막대 — 방향키 · Home · End 로 옮기고 Tab 은 막대를 한 번에 지나간다.</div>
+        <div className="pv-editor">
+          <BarBody label="글 서식" controls="editor-text" alignId="pv-align" onPressed={(k, p) => setSt(s => ({ ...s, [k]: p }))} onAlign={setAlign} act={setLog} />
+          <div className="pv-editor__text" id="editor-text" style={align ? { textAlign: align } : undefined}><span id="pv-sample" style={sample}>안녕하세요. 이 문장에 서식을 바꿔 보세요.</span></div>
+        </div>
+        <p className="pv-out" id="pv-log" aria-live="polite">{log}</p>
+      </section>
+      <section data-example="넘침">
+        <div className="pv-cap">넘치면 뒤쪽 묶음이 「더보기」 로 접힌다 — 폭을 줄이면 보인다.</div>
+        <div className="pv-control">
+          <Seg name="toolbar-width" label="막대 폭" size="sm" items={[['100%', '넓게'], ['300px', '보통'], ['240px', '좁게']]} onChange={d => setWidth(d.value)} />
+        </div>
+        <div className="pv-resize" id="pv-resize" style={{ width }}>
+          <BarBody label="글 서식 (좁은 폭 시연)" />
+        </div>
+      </section>
+    </div>
+  );
+}
+demos.Toolbar = ToolbarDemo;
 
 /* ── 7단계 묶음 B(float): 떠 있는 층·알림 ──
    data-cherrie="tooltip|banner|inline-confirm"·data-confirm-* 도 장면 선택자와 관찰(observe)을 맞추려는 표시다. React 동작에는 쓰이지 않는다 */

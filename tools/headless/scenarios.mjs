@@ -77,7 +77,45 @@ export function observe() {
           return `${b.getAttribute('aria-label')}|${b.hasAttribute('data-copied') ? 'copied' : ''}|${bubble && bubble.matches(':popover-open') ? bubble.textContent.trim() : ''}`;
         })
       };
-    })()
+    })(),
+    // 켜고 끄는 단추·라디오 단추(ToggleButton·ToggleGroup), 라디오 입력(Segmented), roving tabindex(Toolbar·ToggleGroup)
+    pressed: [...document.querySelectorAll('[aria-pressed], button[role="radio"]')].map(b => `${name(b)}=${b.getAttribute('aria-pressed') || ''}${b.getAttribute('aria-checked') || ''}`),
+    radios: [...document.querySelectorAll('input[type="radio"]')].filter(r => r.checked).map(r => `${r.name}=${r.value}`),
+    tabstops: [...document.querySelectorAll('[role="toolbar"] [tabindex], [role="radiogroup"] button[tabindex], [role="group"] button[tabindex]')].map(b => `${name(b)}=${b.getAttribute('tabindex')}`),
+    // 알약 자리는 SegmentedControl·Toolbar 쪽만 본다(다른 쪽의 미리보기 폭 조절 칸은 그 쪽 부품이 아니다. Vue 시범 쪽은 그것을 붙이지 않는다)
+    segments: !/\/(SegmentedControl|Toolbar)\//.test(location.pathname) ? [] : [...document.querySelectorAll('[role="radiogroup"]:has(input[type="radio"])')].map(g => `${g.getAttribute('aria-label')}:${g.style.getPropertyValue('--_i')}|${g.hasAttribute('data-ready')}|${g.scrollLeft}`),
+    hiddenGroups: [...document.querySelectorAll('[role="toolbar"] [hidden]:not(.cherrie-toolbar__more)')].length,
+    moreItems: [...document.querySelectorAll('.cherrie-toolbar__more:not([hidden]) [role^="menuitem"]')].map(m => `${m.textContent.trim()}${m.getAttribute('aria-checked') ? `=${m.getAttribute('aria-checked')}` : ''}${m.disabled ? '+dis' : ''}`),
+    // 목록·나무(List·RowList·TreeList): 결과 줄, 고름(대화상자 안의 목록 상자는 그 부품의 칸이 본다)·체크, Tab 진입점(listTabstops), 숨은 묶음(treeGroups)
+    results: [...document.querySelectorAll('.pv-result')].map(o => o.textContent.trim()),
+    picked: [...document.querySelectorAll('[role="listbox"]:not([popover]) [role="option"][aria-selected="true"], [role="treeitem"][aria-selected="true"], [role="button"][aria-selected="true"]')].filter(e => !e.closest('dialog')).map(e => e.id || e.getAttribute('data-value') || e.getAttribute('data-key')),
+    treeChecked: [...document.querySelectorAll('[role="treeitem"][aria-checked]')].map(e => `${e.id}=${e.getAttribute('aria-checked')}`),
+    listTabstops: [...document.querySelectorAll('[role="listbox"]:not([popover]) [role="option"], [role="treeitem"]')].filter(e => e.getAttribute('tabindex') === '0').map(e => e.id || e.getAttribute('data-value')),
+    treeGroups: [...document.querySelectorAll('[role="tree"] [role="group"]')].map(g => g.hidden),
+    // 디자인 클래스의 자국: cherrie- 클래스를 단 요소마다 「태그.클래스들」(문서 순서). 헤드리스+디자인 묶음이 단 클래스가
+    // 옛 스크립트가 단 것과 같아야 한다. 대응표로 설명 못 하는 클래스가 남거나 빠지면 여기서 갈린다(동작 견주기가 동어반복이 되지 않게)
+    // 보이는 요소만 센다(옛 목록 상자는 닫혀도 옵션을 남기고 헤드리스는 비운다 — 보이지 않는 내용은 견주지 않는다).
+    // 코어가 style 로 숨긴 알림 칸(VISUALLY_HIDDEN)은 옛 .cherrie-sr-only 와 같은 것으로 적는다
+    classes: [...document.querySelectorAll('body *')].filter(el => el.checkVisibility()).map(el => {
+      const own = [...el.classList].filter(c => c.startsWith('cherrie-'));
+      if (!own.length && el.style && el.style.clip === 'rect(0px, 0px, 0px, 0px)' && el.style.position === 'absolute') own.push('cherrie-sr-only');
+      return own.length ? `${el.localName}.${own.sort().join('.')}` : null;
+    }).filter(Boolean),
+    // MultiSelect: 태그(넘친 태그 표시), +N, 숨은 칸, 자리 글자, 지우기 단추
+    multi: [...document.querySelectorAll('[data-cherrie="multi-select"]')].map(r => {
+      const input = r.querySelector('input:not([type=hidden])');
+      const tags = [...r.querySelectorAll('.cherrie-multi-select__tag')].map(t => `${t.textContent.trim()}${t.hasAttribute('data-extra') ? '+extra' : ''}`);
+      const more = r.querySelector('.cherrie-multi-select__more');
+      const clear = r.querySelector('button[aria-label="모두 지우기"]');
+      return `${r.id}:${tags.join(',')}|more=${more && !more.hidden ? `${more.textContent}/${more.getAttribute('aria-label')}` : '-'}|${[...r.querySelectorAll('input[type=hidden]')].map(h => `${h.name}=${h.value}`).join(',')}|ph=${input ? input.getAttribute('placeholder') || '' : ''}|clear=${clear ? !clear.hidden : null}`;
+    }),
+    // Select: 원본 select 의 값과 트리거 글자(자리 글자 표시), 꺼짐
+    selects: [...document.querySelectorAll('select.cherrie-select')].map(sel => {
+      const t = document.getElementById(`${sel.id}-trigger`);
+      return `${sel.id}=${sel.value}|${t ? `${t.textContent.trim()}${t.querySelector('[data-placeholder]') ? '+ph' : ''}${t.disabled ? '+dis' : ''}|${t.getAttribute('aria-labelledby') ? 'named' : '-'}` : '-'}`;
+    }),
+    // 열린 대화상자 안 입력 칸의 자리 글(CommandPalette 의 단계 안 「… 안에서 검색」과 맨 위로 돌아온 처음 값)
+    dialogHints: [...document.querySelectorAll('dialog[open] input[placeholder]')].map(i => `${i.closest('dialog').id}:${i.placeholder}`)
   };
 }
 
@@ -86,8 +124,14 @@ export function observe() {
  * @param {{ browser: any, base: string, shotsDir?: string | null }} env
  */
 export function harness({ browser, base, shotsDir = null }) {
-async function open(url, { width = 1200, height = 900, ready = null } = {}) {
-  const page = await browser.newPage({ viewport: { width, height } });
+/** 쪽 → 손가락 화면으로 열었나(isMobile) */
+const MOBILE = new WeakMap();
+
+async function open(url, { width = 1200, height = 900, ready = null, touch = false } = {}) {
+  // touch: 손가락 화면(pointer: coarse)으로 연다
+  const page = await browser.newPage({ viewport: { width, height }, ...(touch ? { hasTouch: true, isMobile: true } : {}) });
+  // 캡처 전 다시 래스터(기기 화소 비율 바꾸기)가 연 모양(isMobile)을 그대로 되돌리게 적어 둔다
+  MOBILE.set(page, touch);
   page.setDefaultTimeout(2500);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -114,13 +158,15 @@ const waitAnimations = page => page.waitForFunction(() => document.getAnimations
  */
 async function compare(component, scenario, o = {}) {
   const withTheme = url => (o.theme ? `${url}${url.includes('?') ? '&' : '?'}theme=${o.theme}` : url);
-  const view = { width: o.width || 1200, height: o.height || 900 };
   const urls = PAGES[component] || {};
+  // 쪽 표(PAGES)가 보기(폭·높이·손가락 화면)를 주기도 한다
+  const view = { width: o.width || urls.width || 1200, height: o.height || urls.height || 900, touch: !!(o.touch || urls.touch) };
   const before = await open(withTheme(o.before || urls.before || `/components/${component}/preview.html`), view);
   const after = await open(withTheme(o.after || urls.after || `/components/${component}/headless.html`), { ...view, ready: o.ready || null });
   const diffs = [];
   const intended = [];
   const shots = [];
+  const seen = { before: new Set(), after: new Set() };
   let step = 0;
   for (const [label, act, opts = {}] of scenario) {
     step++;
@@ -131,6 +177,9 @@ async function compare(component, scenario, o = {}) {
       if (opts.wait) await side.page.waitForTimeout(opts.wait);
     }
     const [a, b] = await Promise.all([before.page.evaluate(observe), after.page.evaluate(observe)]);
+    // 클래스 자국은 걸음마다 견주지 않고 장면 전체에서 본 종류를 모아 끝에 견준다(닫히는 움직임 동안 보이는 때가 쪽마다 조금 다르다)
+    a.classes.forEach(c => seen.before.add(c)); b.classes.forEach(c => seen.after.add(c));
+    delete a.classes; delete b.classes;
     // 의도한 차이(opts.differs: 칸 → 까닭)는 견주지 않고 따로 적는다
     const allowed = opts.differs || {};
     for (const k of Object.keys(allowed)) {
@@ -152,6 +201,18 @@ async function compare(component, scenario, o = {}) {
         requestAnimationFrame(() => { b.style.opacity = ''; requestAnimationFrame(() => requestAnimationFrame(r)); });
       }))));
       await Promise.all([settle(before.page), settle(after.page)]);
+      // 찍기 전에 쪽 전체를 다시 래스터한다(기기 화소 비율을 잠깐 2로 바꿨다 되돌림). 앞 캡처가 굳힌 래스터 조각은
+      // 행이 밀렸다 돌아올 때 일부만 다시 그려져 획 가장자리가 1~3 단계 흔들린다(TreeList 체크 표시에서 확인: 첫 캡처·펼침·접힘이
+      // 함께 있을 때만 나고 다시 래스터하면 0). 지금 DOM 을 처음부터 그리므로 실제 차이(폴더 아이콘 모양 등)는 그대로 잡힌다
+      for (const pg of [before.page, after.page]) {
+        const cdp = await pg.context().newCDPSession(pg);
+        const v = pg.viewportSize();
+        for (const deviceScaleFactor of [2, 1]) {
+          await cdp.send('Emulation.setDeviceMetricsOverride', { width: v.width, height: v.height, deviceScaleFactor, mobile: !!MOBILE.get(pg) });
+          await settle(pg);
+        }
+        await cdp.detach();
+      }
       const [pa, pb] = await Promise.all([before.page.screenshot(), after.page.screenshot()]);
       const ia = decodePNG(pa), ib = decodePNG(pb);
       const cmp = compareImages(ib, ia);
@@ -172,9 +233,20 @@ async function compare(component, scenario, o = {}) {
       }
     }
   }
+  // 장면 전체에서 본 디자인 클래스 자국이 같아야 한다. 대응표로 설명 못 하는 클래스가 새 쪽에 남거나, 대응표에서 빠져 새 쪽에 없으면 실패다
+  // o.classIgnore: { 자국: 까닭 } — 쪽 구성이 달라 생기는 차이(Vue 증명 쪽에는 정적 「열린 모양」 예가 없다)
+  Object.entries(o.classIgnore || {}).forEach(([c, why]) => {
+    if (seen.before.has(c) !== seen.after.has(c)) intended.push({ step: '끝', label: '디자인 클래스 자국', key: 'classes', why: `${c}: ${why}` });
+    seen.before.delete(c); seen.after.delete(c);
+  });
+  const onlyBefore = [...seen.before].filter(c => !seen.after.has(c)).sort();
+  const onlyAfter = [...seen.after].filter(c => !seen.before.has(c)).sort();
+  if (onlyBefore.length || onlyAfter.length) {
+    diffs.push({ step: '끝', label: '장면 전체의 디자인 클래스 자국', before: { classes: onlyBefore }, after: { classes: onlyAfter, failures: [] } });
+  }
   const errors = { before: before.errors, after: after.errors };
   await before.page.close(); await after.page.close();
-  return { component, steps: step, diffs, intended, shots, errors };
+  return { component, steps: step, diffs, intended, shots, errors, classKinds: seen.after.size };
 }
 return { open, compare, settle, waitAnimations };
 }
@@ -198,9 +270,42 @@ export const drag = (sel, dy) => async p => {
   await p.waitForTimeout(120);
   await p.mouse.up();
 };
+// 바닥 시트의 id: 옛 스크립트는 문서 전체 번호를 붙이고(sel-a-sheet-7), 헤드리스는 원본 id 에서 짓는다(sel-a-sheet). 떼면 시트도 지우므로 다시 그려도 겹치지 않는다
+const SHEET_WHY = '시트 id 번호: 옛 스크립트는 문서 전체 번호를 붙이고(sel-a-sheet-7) 헤드리스는 원본 id 에서 짓는다(sel-a-sheet). 떼면 시트도 지우므로 다시 그려도 id 가 겹치지 않는다';
+const SHEET_ID = { active: SHEET_WHY, dialogs: SHEET_WHY };
+/** Toolbar 더보기 메뉴의 id 번호: 옛 스크립트는 막대마다 번호를 세고(cherrie-toolbar-menu-1), 헤드리스는 코어 공용 번호로 짓는다 */
+const MENU_ID = { popovers: '더보기 메뉴 id 의 번호만 다르다(옛 cherrie-toolbar-menu-1, 새 코어 공용 번호). 열린 메뉴는 같다' };
 
 /** 미리보기가 아닌 쪽에서 견주는 장면: 경계 장면 쪽(tools/headless/edge.html)의 옛 행동 스크립트판과 헤드리스판 */
 export const PAGES = { Edge: { before: '/tools/headless/edge-old.html', after: '/tools/headless/edge.html' } };
+// Select 의 바닥 시트: 같은 미리보기를 좁은 손가락 화면(390px, pointer coarse)으로 연다
+PAGES.SelectSheet = { before: '/components/Select/preview.html', after: '/components/Select/headless.html', width: 390, height: 844, touch: true };
+// 코드로 바꾼 원본 select 값을 트리거가 따른다(옛 README 약속). 바닐라만(React 는 원본을 부모가 쥔다)
+PAGES.SelectProgrammatic = { before: '/components/Select/preview.html', after: '/components/Select/headless.html' };
+// 시트 꼴 대화상자 안의 Select(390px 손가락 화면). 바닐라만(React 쪽은 마크업을 붙여 넣어 만들 수 없다)
+PAGES.SelectInSheet = PAGES.SelectSheet;
+
+/** 시트 꼴 대화상자(cherrie-overlay--sheet + data-sheet-form) 안에 Select 하나를 붙인다 */
+function addSheetDialog() {
+  document.body.insertAdjacentHTML('beforeend', '<button type="button" id="sh-open" data-cherrie-open="sh-dlg">시트 대화상자</button>'
+    + '<dialog class="cherrie-overlay cherrie-overlay--sheet" id="sh-dlg" data-cherrie="dialog" data-sheet-form aria-labelledby="sh-t">'
+    + '<div class="cherrie-dialog"><div class="cherrie-dialog__head"><h2 class="cherrie-dialog__title" id="sh-t">일정</h2></div>'
+    + '<div class="cherrie-dialog__body"><label class="cherrie-label" for="sh-sel">반복</label>'
+    + '<div class="cherrie-select-wrap"' + (window.CherrieHeadless ? ' data-cherrie="select"' : '') + '><select class="cherrie-select" id="sh-sel"><option>안 함</option><option>매일</option><option>매주</option></select></div>'
+    + '</div></div></dialog>');
+}
+
+// CommandPalette: 같은 쪽에 팔레트를 하나 더 붙인다(한 번에 하나만 열림을 보려고). React 시범 쪽은 window.pvAddPalette 로 같은 마크업을 그린다
+function addSecondPalette() {
+  if (window.pvAddPalette) { window.pvAddPalette(); return; }
+  document.body.insertAdjacentHTML('beforeend', '<button type="button" data-cherrie-open="command-palette-2">두 번째 팔레트</button>'
+    + '<dialog class="cherrie-command-palette" id="command-palette-2" data-cherrie="command-palette" data-shortcut="off" aria-label="두 번째 팔레트">'
+    + '<div class="cherrie-command-palette__panel" data-cherrie-part="panel"><div class="cherrie-command-palette__search">'
+    + '<span class="cherrie-command-palette__crumb" data-cherrie-part="crumb" hidden></span>'
+    + '<input class="cherrie-command-palette__input" type="text" placeholder="두 번째 팔레트 검색" aria-label="두 번째 팔레트 검색"></div>'
+    + '<div class="cherrie-command-palette__list" data-cherrie-part="list"></div>'
+    + '<div class="cherrie-command-palette__empty cherrie-empty" data-cherrie-part="empty" hidden></div></div></dialog>');
+}
 
 // 복사 단추의 의도한 캡처 차이: 헤드리스 말풍선은 처음부터 popover 라 자리를 차지하지 않는다. 옛 스크립트는 처음 복사할 때 popover 를 달아,
 // 그 전에는 빈 말풍선이 단추 옆에 2px 를 남겼다(아직 누르지 않은 단추가 있는 표 칸이 2px 넓다)
@@ -300,6 +405,92 @@ export const SCENARIOS = {
     ['읽기 전용 칸은 열리지 않는다', async p => { await p.click('#cb-ro'); await p.keyboard.press('ArrowDown'); }],
     ['틀 빈 곳을 누르면 입력 칸에 초점', p => p.click('#cb-err-root .cherrie-combobox__control', { position: { x: 300, y: 10 } })]
   ],
+  MultiSelect: [
+    ['칸을 누르면 열린다(고른 옵션에 체크)', click('#ms-skill'), { shot: true }],
+    ['↓ 는 첫 행', press('ArrowDown')],
+    ['Enter 는 고른 옵션을 푼다(강조는 그 자리)', press('Enter')],
+    ['「ja」를 치면 걸러지고 첫 행 강조', p => p.keyboard.type('ja'), { shot: true }],
+    ['Enter 로 고르면 칸이 비고 태그가 는다', press('Enter')],
+    ['빈 칸에서 Backspace 는 마지막 태그를 지운다', press('Backspace')],
+    ['Esc 로 닫기', press('Escape')],
+    ['다시 누르고 옵션을 마우스로 고르기', async p => { await p.click('#ms-skill'); await p.click('#ms-skill-root [role="option"]:nth-child(5)'); }],
+    ['마우스로 행 위를 지나면 강조', p => p.hover('#ms-skill-root [role="option"]:nth-child(3)')],
+    ['태그의 지우기 단추', p => p.click('#ms-skill-root button[aria-label="Python 지우기"]')],
+    ['바깥을 누르면 닫히고 넘친 태그는 +N 으로', p => p.mouse.click(1100, 850), { shot: true }],
+    ['최대 개수: 셋을 고르면 나머지가 꺼진다', async p => { await p.focus('#ms-team'); for (let i = 0; i < 3; i++) { await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); } await p.keyboard.press('ArrowDown'); }, { shot: true }],
+    ['모두 지우기 단추', p => p.click('#ms-team-root button[aria-label="모두 지우기"]')],
+    ['▾ 단추로 닫기', p => p.click('#ms-team-root button[aria-label="목록 열기"]')],
+    ['▾ 다시 누르면 열림', p => p.click('#ms-team-root button[aria-label="목록 열기"]')],
+    ['결과가 없으면 상태 행(좁은 화면에서 가리지 않게 앞 목록을 Esc 로 닫고)', async p => { await p.keyboard.press('Escape'); await p.click('#ms-err'); await p.keyboard.type('zz'); }],
+    ['Tab 은 닫고 글자를 비운다', press('Tab')],
+    ['꺼진 칸은 열리지 않는다', p => p.click('#ms-dis', { force: true })],
+    ['읽기 전용 칸은 열리지 않는다', async p => { await p.click('#ms-ro'); await p.keyboard.press('ArrowDown'); await p.keyboard.press('Backspace'); }],
+    ['틀 빈 곳을 누르면 입력 칸에 초점', p => p.click('#ms-err-root .cherrie-multi-select__control', { position: { x: 300, y: 10 } })]
+  ],
+  Select: [
+    ['처음: 열린 목록 견본(묶음·꺼진 항목·고른 표시)', () => {}, { shot: true }],
+    ['트리거를 누르면 고른 항목을 강조해 열린다(앞 목록은 닫힌다)', click('#sel-a-trigger'), { shot: true }],
+    ['↓', press('ArrowDown')],
+    ['↓ 끝에서 멈춘다', press('ArrowDown')],
+    ['Home', press('Home')],
+    ['Enter 로 고르면 닫히고 트리거에 초점', press('Enter')],
+    // 자판 밖 글자(한글 자모)는 Playwright 가 누를 수 없어 keydown 을 직접 낸다
+    ['닫힌 채 첫소리 ㅂ 을 치면 열리고 「보기 전용」', p => p.evaluate(() => document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'ㅂ', bubbles: true, cancelable: true })))],
+    ['Esc 로 닫기', press('Escape')],
+    ['Space 로 열기', press(' ')],
+    ['End 다음 Space 로 고르기', async p => { await p.keyboard.press('End'); await p.waitForTimeout(700); await p.keyboard.press(' '); }],
+    ['이름표를 누르면 트리거에 초점', click('label[for="sel-b"]')],
+    ['↑ 로 열면 고른 「선택해 주세요」 강조', press('ArrowUp')],
+    ['PageDown 은 끝까지', press('PageDown')],
+    ['Alt+↑ 는 고르고 닫는다', press('Alt+ArrowUp')],
+    ['묶음 목록: 누르면 열린다', click('#sel-d-trigger'), { shot: true }],
+    ['↓ 두 번(꺼진 항목은 건너뛴다)', async p => { await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowDown'); }],
+    ['마우스로 항목 위를 지나면 강조', p => p.hover('#sel-d-list [role="option"]')],
+    ['마우스로 고르기', p => p.click('#sel-d-list [role="option"]')],
+    ['트리거를 다시 누르면 열고, 또 누르면 닫는다', async p => { await p.click('#sel-d-trigger'); await p.click('#sel-d-trigger'); }],
+    ['바깥을 누르면 닫힌다', async p => { await p.click('#sel-a-trigger'); await p.mouse.click(1100, 850); }],
+    ['Tab 은 닫고 다음으로', async p => { await p.focus('#sel-a-trigger'); await p.keyboard.press('Enter'); await p.keyboard.press('Tab'); }],
+    ['꺼진 칸은 열리지 않는다', p => p.click('#sel-c-trigger', { force: true })]
+  ],
+  // Select 의 바닥 시트(390px 손가락 화면, PAGES.SelectSheet)
+  SelectSheet: [
+    ['손가락으로 트리거를 누르면 바닥 시트가 열리고 목록에 초점(고른 항목 강조)', p => p.tap('#sel-a-trigger'), { wait: 500, shot: true, differs: SHEET_ID }],
+    ['↓ 는 다음 항목(활성 바탕을 다시 그린다)', press('ArrowDown'), { differs: SHEET_ID }],
+    ['Enter 로 고르면 시트가 닫히고 트리거에 초점', press('Enter'), { wait: 500 }],
+    ['키(↓)로 열어도 시트', press('ArrowDown'), { wait: 500, shot: true, differs: SHEET_ID }],
+    ['Esc 로 닫는다', press('Escape'), { wait: 500 }],
+    ['시트의 항목을 누르면 고르고 닫힌다', async p => { await p.tap('#sel-b-trigger'); await p.waitForTimeout(500); await p.tap('dialog[open] [role="option"]:nth-child(3)'); }, { wait: 500 }],
+    ['닫기 단추로 닫는다', async p => { await p.tap('#sel-a-trigger'); await p.waitForTimeout(500); await p.tap('dialog[open] [aria-label="닫기"]'); }, { wait: 500 }],
+    ['손잡이를 누르면 시트가 전체 높이가 된다', async p => { await p.tap('#sel-d-trigger'); await p.waitForTimeout(500); await p.tap('dialog[open] [aria-label="시트 높이 바꾸기"]'); }, { wait: 500, differs: SHEET_ID }],
+    ['키를 눌러 다시 그려도 전체 높이가 남는다', async p => { await p.focus('dialog[open] [role="listbox"]'); await p.keyboard.press('ArrowDown'); }, { wait: 300, shot: true, differs: SHEET_ID }],
+    ['Esc 로 닫는다(전체 높이에서)', press('Escape'), { wait: 500 }]
+  ],
+  // 원본 select 를 코드로 바꾼다: selectedIndex·value 대입(사건 없음), change 만 내기, 속성값만 바꾸고 sync
+  SelectProgrammatic: [
+    ['selectedIndex = 2 를 트리거가 따른다', p => p.evaluate(() => { document.getElementById('sel-a').selectedIndex = 2; }), { wait: 100 }],
+    ['value = "관리자" 를 트리거가 따른다', p => p.evaluate(() => { document.getElementById('sel-a').value = '관리자'; }), { wait: 100 }],
+    ['option.selected 를 바꾸고 change 만 낸다', p => p.evaluate(() => {
+      const s = document.getElementById('sel-a');
+      s.options[1].selected = true;
+      s.dispatchEvent(new Event('change', { bubbles: true }));
+    }), { wait: 100 }],
+    ['option.selected 만 바꾸고 sync 를 부른다', p => p.evaluate(() => {
+      const s = document.getElementById('sel-a');
+      s.options[2].selected = true;
+      if (window.CherrieHeadless) window.CherrieHeadless.sync(s); else window.Cherrie.select.sync(s);
+    }), { wait: 100, shot: true }],
+    ['고른 뒤 selectedIndex 를 처음 값으로 되돌려도 따른다', async p => {
+      await p.click('#sel-a-trigger'); await p.waitForTimeout(200);
+      await p.click('#sel-a-list [role="option"]:nth-child(1)'); await p.waitForTimeout(200);
+      await p.evaluate(() => { document.getElementById('sel-a').selectedIndex = 1; });
+    }, { wait: 100 }]
+  ],
+  // 시트 꼴 대화상자 안의 칸은 시트를 겹쳐 쌓지 않고 팝업으로 연다(옛 스크립트는 클래스로, 헤드리스는 Dialog 가 적는 data-sheet-form 으로 안다)
+  SelectInSheet: [
+    ['시트 꼴 대화상자를 붙이고 연다', async p => { await p.evaluate(addSheetDialog); await p.waitForTimeout(200); await p.tap('#sh-open'); }, { wait: 500 }],
+    ['안의 Select 를 누르면 시트가 아니라 팝업 목록', p => p.tap('#sh-sel-trigger'), { wait: 500, shot: true }],
+    ['Esc 로 목록만 닫는다', press('Escape'), { wait: 300 }]
+  ],
   // 반대 검토에서 나온 경계 장면
   Edge: [
     ['메뉴 항목이 대화상자를 여는 단추이기도 하다: 열리고 「취소」에 초점', async p => { await p.click('#e-menu-btn'); await p.click('#e-menu [data-value="delete"]'); }, { wait: 300 }],
@@ -328,7 +519,104 @@ export const SCENARIOS = {
     ['Esc 두 번', async p => { await p.keyboard.press('Escape'); await p.waitForTimeout(450); await p.keyboard.press('Escape'); }, exitWait],
     ['(정리) 열린 대화상자를 모두 닫는다', p => p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())), exitWait],
     ['비동기: 치고 기다리는 동안 칸을 떠난다', async p => { await p.focus('#e-cb'); await p.keyboard.type('호'); await p.mouse.click(1100, 850); }, { wait: 600 }],
-    ['다시 누르면 다시 요청해 결과가 온다', click('#e-cb'), { wait: 600 }]
+    ['다시 누르면 다시 요청해 결과가 온다', click('#e-cb'), { wait: 600 }],
+    ['(정리) 칸 밖을 눌러 목록을 닫는다', p => p.mouse.click(1100, 850), { wait: 300 }],
+    ['필수 Select 가 빈 채 제출하면 트리거로 초점', click('#e-form-submit'), { wait: 300 }],
+    ['optgroup 사이에 낀 항목은 원본 차례 그대로 선다', press('ArrowDown'), { wait: 300 }],
+    ['항목을 고른다', async p => { await p.keyboard.press('End'); await p.keyboard.press('Enter'); }, { wait: 300 }],
+    ['폼 reset 이면 트리거 글자도 처음 값으로', click('#e-form-reset'), { wait: 300 }]
+  ],
+  // 7단계 묶음 A: 켜기·묶음·막대
+  ToggleButton: [
+    ['처음 모양: 켜진 별은 채운 굵기', () => {}, { shot: true }],
+    ['굵게를 누르면 켜진다', click('[data-demo="굵게"]')],
+    ['기울임을 누르면 꺼진다', click('[data-demo="기울임"]')],
+    ['밑줄에서 Space', async p => { await p.focus('[data-demo="밑줄"]'); await p.keyboard.press('Space'); }],
+    ['Enter 로 다시 끈다', press('Enter')],
+    ['관심 등록: 하트가 채워진다', click('#pv-fav'), { shot: true, wait: 300 }],
+    ['꺼진 단추는 누르지 못한다', p => p.click('button[disabled][aria-pressed="false"]', { force: true })]
+  ],
+  ToggleGroup: [
+    ['처음 모양', () => {}, { shot: true }],
+    ['여러 개: 담당자를 누르면 켜진다', click('#pv-multi [data-value="담당자"]')],
+    ['여러 개: 이름에서 → 는 옮기기만 한다', async p => { await p.focus('#pv-multi [data-value="이름"]'); await p.keyboard.press('ArrowRight'); }],
+    ['Space 로 켜고 끈다', press('Space')],
+    ['← ← 는 처음을 지나 끝으로 감아 돈다', async p => { await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowLeft'); }],
+    ['Home', press('Home')],
+    ['End', press('End')],
+    ['하나만: 가운데를 누르면 그것만 켜진다', click('#pv-single [data-value="가운데"]')],
+    ['→ 는 옮기면서 고른다', press('ArrowRight')],
+    ['→ 끝에서 처음으로', press('ArrowRight')],
+    ['↓ 도 옮긴다', press('ArrowDown')],
+    ['꺼진 칸은 건너뛴다', async p => { await p.focus('[aria-label="보기 방식"] button'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); }, { shot: true }]
+  ],
+  SegmentedControl: [
+    ['처음 모양: 알약이 고른 칸에', () => {}, { shot: true, wait: 200 }],
+    ['연간을 누르면 알약이 옮겨 간다', click('#pv-seg1 label:nth-of-type(2)'), { shot: true, wait: 400 }],
+    ['→ 로 평생', press('ArrowRight'), { wait: 300 }],
+    ['→ 끝에서 처음으로', press('ArrowRight'), { wait: 300 }],
+    ['꺼진 칸은 고르지 못한다', p => p.click('[aria-label="공개 범위"] label:nth-of-type(3)', { force: true }), { wait: 300 }],
+    ['넘치는 띠: 뒤쪽 칸을 누르면 띠가 밀려 보인다', click('[aria-label="주문 단계"] label:nth-of-type(5)'), { shot: true, wait: 400 }],
+    ['명령형 set: 알리지 않고 옮긴다', p => p.evaluate(() => (window.CherrieHeadless ? window.CherrieHeadless.get('pv-seg1').set('평생') : window.Cherrie.segmented.set('pv-seg1', '평생'))), { wait: 400, shot: true }]
+  ],
+  Toolbar: [
+    ['처음 모양', () => {}, { shot: true, wait: 200 }],
+    ['첫 칸에서 → 로 옮긴다', async p => { await p.focus('[aria-label="글 서식"] [data-demo="b"]'); await p.keyboard.press('ArrowRight'); }],
+    ['End 는 마지막 칸', press('End')],
+    ['→ 끝에서 처음으로', press('ArrowRight')],
+    ['← 처음에서 끝으로', press('ArrowLeft')],
+    ['Home', press('Home')],
+    ['Space 로 굵게를 켠다(ToggleButton 이 맡는다)', press('Space')],
+    ['정렬 묶음 안에서 → 는 옮기기만 한다(Toolbar 가 맡는다)', async p => { for (const _ of [1, 2, 3, 4]) await p.keyboard.press('ArrowRight'); }],
+    ['Enter 로 가운데 정렬을 고른다(ToggleGroup 이 맡는다)', press('Enter')],
+    ['Tab 은 막대를 한 번에 지나간다', press('Tab')],
+    ['Shift+Tab 으로 돌아오면 마지막 칸', press('Shift+Tab')],
+    // wideOnly: 390px 에서는 첫 막대도 넘쳐 링크 칸이 더보기로 접힌다(옛 쪽도 누를 수 없다). 좁은 폭 실행에서는 건너뛴다
+    ['링크 단추를 누르면 그 칸이 다음 Tab 자리', click('[aria-label="글 서식"] [aria-label="링크"]'), { shot: true, wideOnly: true }],
+    ['보통 폭: 뒤쪽 묶음이 더보기로 접힌다', click('[aria-label="막대 폭"] label:nth-of-type(2)'), { wait: 300 }],
+    ['좁게: 더 접힌다', click('[aria-label="막대 폭"] label:nth-of-type(3)'), { wait: 300, shot: true }],
+    ['더보기를 누르면 접힌 칸이 메뉴로', click('[aria-label="글 서식 (좁은 폭 시연)"] [aria-label="더보기"]'), { wait: 200, shot: true, differs: MENU_ID }],
+    ['메뉴의 가운데 정렬(라디오)을 누르면 원래 묶음이 고른다', p => p.click('[aria-label="글 서식 (좁은 폭 시연)"] [role="menu"] [role="menuitemradio"]:nth-of-type(2)'), { wait: 200 }],
+    ['다시 열면 메뉴 표시가 따라와 있다', click('[aria-label="글 서식 (좁은 폭 시연)"] [aria-label="더보기"]'), { wait: 200, differs: MENU_ID }],
+    ['Esc 로 닫는다', press('Escape'), { wait: 200 }],
+    ['넓게: 모두 다시 보인다', click('[aria-label="막대 폭"] label:nth-of-type(1)'), { wait: 300 }]
+  ],
+  ContextMenu: [
+    ['둘째 행에서 오른쪽 단추: 누른 자리에 열리고 메뉴에 초점', p => p.click('[data-context-target="디자인 시안"]', { button: 'right', position: { x: 120, y: 20 } }), { shot: true }],
+    ['↓ 는 첫 항목', press('ArrowDown')],
+    ['↓ ↓ ↓ 하위 메뉴 항목', async p => { await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowDown'); }],
+    ['→ 로 하위 메뉴를 열고 첫 항목', press('ArrowRight'), { shot: true }],
+    ['← 로 하위 메뉴를 닫고 그 항목으로', press('ArrowLeft'), { wait: 300 }],
+    ['다시 → 와 ↓ Enter 로 고르기: 닫히고 행으로', async p => { await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); }, { wait: 300 }],
+    ['첫 행에서 Shift+F10: 행 아래에 열리고 첫 항목', async p => { await p.focus('[data-context-target="분기 보고서.pdf"]'); await p.keyboard.press('Shift+F10'); }, { shot: true }],
+    ['End·Home', async p => { await p.keyboard.press('End'); await p.keyboard.press('Home'); }],
+    ['Esc 로 닫고 행으로', press('Escape')],
+    ['셋째 행 오른쪽 단추, 하위 메뉴 항목을 가리키면 열린다', async p => { await p.click('[data-context-target="회의록 10월.txt"]', { button: 'right', position: { x: 60, y: 20 } }); await p.hover('[aria-controls="file-menu-sub"]'); }, { wait: 50 }],
+    ['다른 항목을 가리키면 하위 메뉴가 닫힌다', p => p.hover('#file-menu [data-value="copy"]'), { wait: 300 }],
+    ['삭제를 누르면 고른 동작과 대상', p => p.click('#file-menu [data-value="delete"]'), { wait: 100 }],
+    ['다시 열고 바깥 누르기로 닫기', async p => { await p.click('[data-context-target="디자인 시안"]', { button: 'right' }); await p.mouse.click(5, 500); }],
+    ['Tab 은 닫는다', async p => { await p.focus('[data-context-target="디자인 시안"]'); await p.keyboard.press('Shift+F10'); await p.keyboard.press('Tab'); }]
+  ],
+  CommandPalette: [
+    ['단추로 열면 검색 칸에 초점, 첫 행 강조', click('[data-cherrie-open="command-palette"]'), { shot: true, wait: 300 }],
+    ['맞는 것이 없으면 빈 상태', p => p.keyboard.type('없는말'), { shot: true }],
+    ['빈 상태의 단추로 검색어를 지운다', click('#pv-cp-clear')],
+    ['↓ ↓', async p => { await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowDown'); }],
+    ['↑ 세 번은 처음을 지나 끝으로 감아 돈다', async p => { for (let i = 0; i < 3; i++) await p.keyboard.press('ArrowUp'); }],
+    ['「보고」를 치면 걸러지고 일치 구간 표시', p => p.keyboard.type('보고'), { shot: true }],
+    ['「테마」로 걸러 Enter: 하위 단계로, 경로와 자리 글', async p => { await p.fill('#command-palette input', ''); await p.keyboard.type('테마'); await p.keyboard.press('Enter'); }, { shot: true }],
+    ['빈 칸의 Backspace 는 위 단계로', press('Backspace')],
+    ['다시 들어가 ↓ Enter: 실행하고 닫는다', async p => { await p.keyboard.type('테마'); await p.keyboard.press('Enter'); await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); }, { wait: 400 }],
+    ['⌘K(Ctrl+K)로 연다', press('ControlOrMeta+k'), { wait: 300 }],
+    ['행을 가리키면 강조가 옮겨 간다', p => p.hover('#command-palette [role=option] >> text=링크 복사')],
+    ['행을 누르면 실행하고 닫는다', p => p.click('#command-palette [role=option] >> text=알림'), { wait: 400 }],
+    ['⌘K 로 열고 다시 ⌘K 로 닫는다', async p => { await p.keyboard.press('ControlOrMeta+k'); await p.waitForTimeout(300); await p.keyboard.press('ControlOrMeta+k'); }, { wait: 400 }],
+    ['다시 열고 Esc 로 닫는다', async p => { await p.click('[data-cherrie-open="command-palette"]'); await p.waitForTimeout(300); await p.keyboard.press('Escape'); }, { wait: 400 }],
+    ['연 단추에 초점을 두고 ⌘K 로 열어 행을 실행하면 연 단추로 초점이 돌아온다', async p => { await p.focus('[data-cherrie-open="command-palette"]'); await p.keyboard.press('ControlOrMeta+k'); await p.waitForTimeout(300); await p.keyboard.type('링크'); await p.keyboard.press('Enter'); }, { wait: 400 }],
+    ['다른 팔레트를 더해 그것을 연다', async p => { await p.evaluate(addSecondPalette); await p.waitForSelector('[data-cherrie-open="command-palette-2"]'); await p.waitForTimeout(100); await p.click('[data-cherrie-open="command-palette-2"]'); }, { wait: 400 }],
+    ['⌘K 로 첫 팔레트를 열면 열려 있던 다른 팔레트는 닫힌다(한 번에 하나)', press('ControlOrMeta+k'), { wait: 500 }],
+    ['Esc 로 닫는다', press('Escape'), { wait: 400 }],
+    ['다른 팔레트를 단추로 다시 열고 Esc 로 닫으면 그 단추로 초점이 돌아온다', async p => { await p.click('[data-cherrie-open="command-palette-2"]'); await p.waitForTimeout(300); await p.keyboard.press('Escape'); }, { wait: 400 }]
   ]
 };
 
@@ -516,3 +804,47 @@ Object.assign(SCENARIOS, {
 
 
 SCENARIOS.OverflowList = SCENARIOS.OverflowList.map(([label, act, o = {}]) => [label, act, { ...o, differs: { ...(o.differs || {}), overflowOrder: OVERFLOW_ORDER } }]);
+// 목록·선택 묶음 A: List·RowList·TreeList
+Object.assign(SCENARIOS, {
+  List: [
+    ['둘째 항목을 누르면 초점과 고름이 옮겨 간다', click('#notice-filter [data-value="mentions"]'), { shot: true, wait: 400 }],
+    ['↓ 는 초점만 옮긴다', press('ArrowDown')],
+    ['↓ 끝에서 멈춘다', press('ArrowDown')],
+    ['Enter 로 고르기', press('Enter')],
+    ['Home', press('Home')],
+    ['Space 로 고르기', press(' ')],
+    ['End', press('End')],
+    ['Shift+Tab 으로 나갔다가 Tab 으로 돌아오면 지금 항목', async p => { await p.keyboard.press('Shift+Tab'); await p.keyboard.press('Tab'); }],
+    ['↑', press('ArrowUp'), { shot: true, wait: 400 }]
+  ],
+  RowList: [
+    ['행을 누르면 열린다', click('#todo-rows [data-key="t-0"] .cherrie-row-list__title'), { shot: true, wait: 400 }],
+    ['행 안의 링크는 행을 열지 않는다', p => p.evaluate(() => { const a = document.querySelector('#todo-rows [data-key="t-3"] a'); a.addEventListener('click', e => e.preventDefault(), { once: true }); a.click(); })],
+    ['Enter 로 열기', async p => { await p.focus('#todo-rows [data-key="t-1"]'); await p.keyboard.press('Enter'); }],
+    ['Tab 다음 행에서 Space', async p => { await p.keyboard.press('Tab'); await p.keyboard.press(' '); }, { shot: true, wait: 400 }],
+    ['행 안 링크에 초점을 두고 Enter 는 행을 열지 않는다', p => p.evaluate(() => { const a = document.querySelector('#todo-rows [data-key="t-4"] a'); a.focus(); a.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); })]
+  ],
+  TreeList: [
+    ['파일 이름을 누르면 고른다', click('#app-file .cherrie-tree__label'), { shot: true, wait: 400 }],
+    ['↓ 보이는 다음 항목', press('ArrowDown')],
+    ['→ 접힌 폴더를 펼친다', press('ArrowRight')],
+    ['→ 첫 자식으로', press('ArrowRight')],
+    ['← 부모로', press('ArrowLeft')],
+    ['← 접는다', press('ArrowLeft')],
+    ['글자 r 로 이름 찾기', press('r')],
+    ['Enter 로 고르기', press('Enter')],
+    ['Home', press('Home')],
+    ['← 맨 위 폴더를 접는다', press('ArrowLeft')],
+    ['End 는 보이는 끝', press('End')],
+    ['→ 다시 펼치고 End', async p => { await p.keyboard.press('ArrowRight'); await p.keyboard.press('End'); }],
+    // 펼친 폴더는 열린 꼴 아이콘으로 보인다(마크업의 두 아이콘 가운데 CSS 가 aria-expanded 로 고른다)
+    ['갈매기를 누르면 펼침만 바뀐다', click('#assets .cherrie-tree__caret'), { shot: true, wait: 400 }],
+    ['Space 로 고르기', async p => { await p.focus('#logo-file'); await p.keyboard.press(' '); }],
+    ['글자를 이어 치면(re) 그 이름', async p => { await p.keyboard.press('r'); await p.keyboard.press('e'); }, { wait: 800 }],
+    ['체크 트리: 폴더를 누르면 자손 모두 체크', click('#export-src .cherrie-tree__label'), { shot: true, wait: 400 }],
+    ['자식 하나를 풀면 부모는 mixed', click('#export-style .cherrie-tree__label'), { shot: true, wait: 400 }],
+    ['맨 위를 Space 로 체크', async p => { await p.focus('#export-root'); await p.keyboard.press(' '); }],
+    ['다시 Space 로 모두 풀기', press(' '), { shot: true, wait: 400 }]
+  ]
+});
+

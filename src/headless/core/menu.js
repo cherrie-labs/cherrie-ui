@@ -21,7 +21,18 @@ import { createAnchor, placeEffect } from "./float.js";
  * }} MenuState
  */
 
-const ITEM_ROLES = ["menuitem", "menuitemcheckbox", "menuitemradio"];
+/** 메뉴 항목의 역할. ContextMenu 도 같은 항목을 쓴다 */
+export const ITEM_ROLES = ["menuitem", "menuitemcheckbox", "menuitemradio"];
+
+/** 메뉴 항목에서 읽는 것(마크업이 원천). ContextMenu 가 같은 읽기에 하위 메뉴 칸을 더해 쓴다 */
+export const ITEM_READ = {
+  kind: { attr: "role" },
+  disabled: { any: [{ prop: "disabled" }, { attr: "aria-disabled", equals: "true" }] },
+  checked: { attr: "aria-checked", equals: "true" },
+  group: { attr: "name" },
+  value: { attr: "data-value" },
+  text: { text: true }
+};
 
 /** @type {ComponentSpec} */
 export const menu = {
@@ -34,14 +45,7 @@ export const menu = {
       tag: "button",
       within: "content",
       many: true,
-      read: {
-        kind: { attr: "role" },
-        disabled: { any: [{ prop: "disabled" }, { attr: "aria-disabled", equals: "true" }] },
-        checked: { attr: "aria-checked", equals: "true" },
-        group: { attr: "name" },
-        value: { attr: "data-value" },
-        text: { text: true }
-      }
+      read: ITEM_READ
     }
   },
   options: {
@@ -59,7 +63,7 @@ export const menu = {
 };
 
 /** @param {any} raw @returns {MenuItem} */
-function toItem(raw) {
+export function toItem(raw) {
   return {
     key: raw.key,
     kind: ITEM_ROLES.includes(raw.kind) ? raw.kind : "menuitem",
@@ -68,6 +72,34 @@ function toItem(raw) {
     group: raw.group || "",
     value: raw.value || raw.text || "",
     text: raw.text || ""
+  };
+}
+
+/**
+ * 항목 하나를 골랐을 때의 항목 목록: 체크 항목은 뒤집고, 라디오 항목은 같은 name 묶음에서 그것만 켠다
+ * @param {MenuItem[]} items @param {MenuItem} it @returns {MenuItem[]}
+ */
+export function pickItem(items, it) {
+  if (it.kind === "menuitemcheckbox") return items.map(x => (x.key === it.key ? { ...x, checked: !x.checked } : x));
+  if (it.kind === "menuitemradio") return items.map(x => (x.kind === "menuitemradio" && x.group === it.group ? { ...x, checked: x.key === it.key } : x));
+  return items;
+}
+
+/**
+ * 항목 하나의 속성(역할, 체크, 꺼짐, 강조). 처리기는 부품이 단다
+ * @param {MenuItem | undefined} it @param {boolean} highlighted
+ */
+export function itemAttrs(it, highlighted) {
+  // 역할은 항목의 kind(마크업의 role 이 원천). 아직 읽지 않은 항목(처음 그리기)·역할을 주지 않은 항목은 menuitem
+  if (!it) return { role: "menuitem", tabindex: "-1" };
+  const checkable = it.kind !== "menuitem";
+  return {
+    role: it.kind,
+    tabindex: "-1",
+    "aria-checked": checkable ? ariaBool(it.checked) : undefined,
+    "data-checked": checkable ? flag(it.checked) : undefined,
+    "data-disabled": flag(it.disabled),
+    "data-highlighted": flag(highlighted)
   };
 }
 
@@ -144,12 +176,7 @@ export function createMenu(init) {
       case "item-click": {
         const it = s.items.find(x => x.key === e.key);
         if (!it || it.disabled) return s;
-        let items = s.items;
-        if (it.kind === "menuitemcheckbox") {
-          items = items.map(x => (x.key === it.key ? { ...x, checked: !x.checked } : x));
-        } else if (it.kind === "menuitemradio") {
-          items = items.map(x => (x.kind === "menuitemradio" && x.group === it.group ? { ...x, checked: x.key === it.key } : x));
-        }
+        const items = pickItem(s.items, it);
         const now = items.find(x => x.key === it.key);
         fx.push({
           type: "emit", target: ref("root"), name: `cherrie-${init.name}:select`,
@@ -208,17 +235,8 @@ export function createMenu(init) {
         }, anchor.floatStyle);
       case "item": {
         const it = s.items.find(x => x.key === key);
-        // 역할은 항목의 kind(마크업의 role 이 원천). 아직 읽지 않은 항목(처음 그리기)·역할을 주지 않은 항목은 menuitem
-        if (!it) return bundle({ role: "menuitem", tabindex: "-1" });
-        const checkable = it.kind !== "menuitem";
-        return bundle({
-          role: it.kind,
-          tabindex: "-1",
-          "aria-checked": checkable ? ariaBool(it.checked) : undefined,
-          "data-checked": checkable ? flag(it.checked) : undefined,
-          "data-disabled": flag(it.disabled),
-          "data-highlighted": flag(s.focusedKey === it.key)
-        }, {
+        if (!it) return bundle(itemAttrs(undefined, false));
+        return bundle(itemAttrs(it, s.focusedKey === it.key), {
           click: () => send({ type: "item-click", key: it.key }),
           focusin: () => send({ type: "item-focus", key: it.key }),
           focusout: () => send({ type: "item-blur", key: it.key })

@@ -45,13 +45,13 @@
       const anchorOn = here && anchors.some(a => a.anchor === hash);
       return treeItem(pg, anchors.map(a => treeItem(a, [], false, here && a.anchor === hash)), here, here && !anchorOn);
     });
-    return `<li role="treeitem" aria-expanded="${onPage}" aria-selected="false"><div class="cherrie-tree__row">${icon("caret-right").replace('class="cherrie-icon"', 'class="cherrie-icon cherrie-tree__caret"')}${icon(onPage ? "folder-open" : "folder", true).replace('class="cherrie-icon"', 'class="cherrie-icon cherrie-tree__folder"')}<span class="cherrie-tree__label">${esc(g.label)}</span></div><ul role="group"${onPage ? "" : " hidden"}>${rows.join("")}</ul></li>`;
+    return `<li role="treeitem" aria-expanded="${onPage}" aria-selected="false"><div class="cherrie-tree__row">${icon("caret-right").replace('class="cherrie-icon"', 'class="cherrie-icon cherrie-tree__caret"')}${icon("folder", true).replace('class="cherrie-icon"', 'class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--closed"')}${icon("folder-open", true).replace('class="cherrie-icon"', 'class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--open"')}<span class="cherrie-tree__label">${esc(g.label)}</span></div><ul role="group"${onPage ? "" : " hidden"}>${rows.join("")}</ul></li>`;
   }).join("")}</ul></div><div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list"><li><a class="cherrie-sidebar__item" href="../system/samples.html">${icon("arrow-left")}<span class="cherrie-sidebar__label">샘플 모음</span></a></li></ul></div>`;
   }
 
   /* 항목을 고르면(클릭·Enter·Space) 그 쪽이나 절로 간다. 같은 쪽이면 주소의 #절 만 바꾼다. 서랍 안이면 닫는다. */
   let syncing = false;
-  document.addEventListener("cherrie-tree:select", e => {
+  document.addEventListener("cherrie-tree-list:select", e => {
     const tr = e.target.closest("[data-docs-tree]");
     if (!tr || syncing) return;
     const href = e.detail.value, file = href.split(/[?#]/)[0], h = href.includes("#") ? href.slice(href.indexOf("#")) : "";
