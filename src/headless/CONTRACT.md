@@ -86,6 +86,7 @@ React 연결 층은 찾기를 쓰지 않는다. 부위는 부품 컴포넌트(`<
 | Menu | 항목의 `aria-checked`, `disabled`·`aria-disabled`, `role` |
 | Combobox | 입력 칸의 `disabled`·`readOnly`·`aria-invalid`, 옵션 원천 `<option>` 목록과 `selected`(바뀌면 고른 값도 따른다) |
 | ContextMenu | 영역의 `data-context-menu`(메뉴 id), 대상의 `data-context-target`, 항목은 Menu 와 같고 하위 메뉴를 여는 항목의 `aria-haspopup="menu"`·`aria-controls` |
+| CommandPalette | Dialog 와 같고, 검색 칸의 `placeholder`(또는 `data-placeholder`), 루트의 `data-empty-title`·`data-empty-text`·`data-shortcut`(off 면 ⌘K 를 듣지 않는다), 목록의 `id` |
 
 연결 층이 지켜보는 속성 이름은 명세에서 모은다. 찾기의 `role`·`attr`·`idref`·`opener`, 늘 붙는 `data-cherrie-part`, `read`·`options`가 보는 속성이다. 연결 층 자신은 `data-cherrie`와 `id`만 안다.
 
@@ -244,6 +245,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
 | 7단계 묶음 A(ContextMenu) | 이벤트 이름 `contextmenu`·`pointermove`·`pointerup`·`pointercancel`·`pointerover`, `NeutralEvent`의 `clientX`·`clientY`·`pointerType`·수정 키 넷, `EventInfo.targetItems`, 효과 `place-point`·`measure-fit`·`listen`·`unlisten` 추가. 코어 명세의 내보낸 이름은 명세 이름의 낙타 꼴(`contextMenu`)이고 생성기 틀이 그 이름으로 가져온다 | 연결 층은 새 이벤트 이름을 프레임워크 꼴로 바꾸고(React `onContextMenu` 등), 중립 이벤트에 새 칸을 옮기고, `info`에 `targetItems`를 채운다. 효과는 공용 실행기가 한다 |
+| 7단계 묶음 A(CommandPalette) | `ComponentSpec.event`(알리는 사건 이름의 앞부분, 없으면 `cherrie-<name>`). Dialog 코어가 정의 `dialogDef(init, holder, { event })`와 `DIALOG_PARTS`·`DIALOG_CONTROLS`를 내보내 다른 부품이 감싸 쓴다 | 연결 층은 `on<사건>` prop 을 `spec.event` 앞부분으로 찾는다(React·Vue 공용 dom/instance.js 한 줄). 바닐라는 없음 |
 
 ## 요소를 그리는 연결 층(React·Vue)
 

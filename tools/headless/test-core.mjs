@@ -10,6 +10,7 @@ import { createStack } from '../../src/headless/core/stack.js';
 import { applyBundle, restore } from '../../src/headless/vanilla/apply.js';
 import { navigate, typeahead, startsWithText, listboxNodes } from '../../src/headless/core/listbox.js';
 import { contextMenu } from '../../src/headless/core/context-menu.js';
+import { commandPalette } from '../../src/headless/core/command-palette.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 assert.equal(typeof globalThis.document, 'undefined', 'node 에는 document 가 없어야 한다');
@@ -803,6 +804,82 @@ test('ContextMenu: 터치 길게 누르기(500ms)로 열고, 10px 넘게 움직�
   assert.equal(m.getState().open, true);
   const c = fire(m, 'root', 'click', ev());
   assert.equal(c.prevented, true, '길게 누르기 뒤의 click 은 막는다');
+});
+
+/* ── CommandPalette ── */
+const CP_ITEMS = [
+  { id: 'home', group: '페이지', name: '홈', hint: '대시보드', icon: 'house', kbd: 'G H' },
+  { id: 'report', group: '최근', name: '지난주 보고서', hint: '문서' },
+  { id: 'theme', group: '동작', name: '테마 바꾸기', children: [{ id: 'light', name: '밝은 테마' }, { id: 'dark', name: '어두운 테마' }] }
+];
+const cpInit = (o = {}, shared = sharedScope()) => commandPalette.create({
+  name: 'command-palette', options: { listId: 'cp-list', placeholder: '명령 검색', ...o }, ids: {}, label: '명령 팔레트', items: {}, shared
+});
+const texts = n => (typeof n === 'string' ? n : (n.children || []).map(texts).join(''));
+
+test('CommandPalette: 열면 대화상자 효과 다음 첫 행 강조, 묶음 차례로 행을 그리고 검색어 일치는 mark', () => {
+  const m = cpInit();
+  m.send({ type: 'set-items', items: CP_ITEMS });
+  m.send({ type: 'open' });
+  const fx = m.takeEffects();
+  assert.deepEqual(types(fx), ['show-modal', 'focus-initial', 'emit']);
+  assert.equal(fx[2].name, 'cherrie-command:open');
+  const input = m.props('input').attrs;
+  assert.deepEqual([input.role, input['aria-expanded'], input['aria-activedescendant'], input['aria-controls']], ['combobox', 'true', 'cp-list-o0', 'cp-list']);
+  const groups = m.children('list');
+  assert.deepEqual(groups.map(g => texts(g.children[0])), ['페이지', '최근', '동작']);
+  const first = groups[0].children[1];
+  assert.equal(first.attrs['aria-selected'], 'true');
+  assert.deepEqual(first.children.map(c => c.attrs['data-cherrie-part']), ['item-icon', 'item-text', 'item-keys']);
+  fire(m, 'input', 'input', ev(), info({ value: '보고' }));
+  const hit = m.children('list')[0].children[1].children[0].children[0].children;
+  assert.deepEqual(hit.map(h => (typeof h === 'string' ? h : `<${h.tag}>${h.children[0]}`)), ['지난주 ', '<mark>보고', '서']);
+  fire(m, 'input', 'input', ev(), info({ value: '없는말' }));
+  assert.equal(m.props('empty').attrs.hidden, false);
+  assert.deepEqual(m.children('emptyTitle'), ['「없는말」과 맞는 결과가 없습니다']);
+  assert.deepEqual(m.children('status'), ['「없는말」과 맞는 결과가 없습니다. 검색어를 바꿔 보세요.']);
+});
+
+test('CommandPalette: ↑↓ 는 감아 돌고, 하위 단계로 들어가 경로·자리 글을 바꾸며, 빈 칸 Backspace 로 돌아오고, 실행하면 알리고 닫는다', () => {
+  const m = cpInit();
+  m.send({ type: 'set-items', items: CP_ITEMS });
+  m.send({ type: 'open' });
+  m.takeEffects();
+  const up = fire(m, 'input', 'keydown', ev({ key: 'ArrowUp' }), info({ value: '' }));
+  assert.equal(up.prevented, true);
+  assert.equal(m.getState().active, 2, '처음에서 ↑ 는 끝');
+  assert.deepEqual(m.takeEffects()[0].target, { $part: 'list', key: 'cp-list-o2' });
+  fire(m, 'input', 'keydown', ev({ key: 'Enter' }), info({ value: '' }));
+  assert.equal(m.props('input').attrs.placeholder, '테마 바꾸기 안에서 검색');
+  assert.equal(m.props('crumb').attrs.hidden, false);
+  assert.deepEqual(m.children('crumb'), ['테마 바꾸기']);
+  const bs = fire(m, 'input', 'keydown', ev({ key: 'Backspace' }), info({ value: '' }));
+  assert.equal(bs.prevented, true);
+  assert.equal(m.props('input').attrs.placeholder, '명령 검색');
+  const typed = fire(m, 'input', 'keydown', ev({ key: 'Backspace' }), info({ value: '' }));
+  assert.equal(typed.prevented, false, '맨 위 단계의 Backspace 는 막지 않는다');
+  m.send({ type: 'row-click', row: 0 });
+  const fx = m.takeEffects();
+  assert.deepEqual(types(fx), ['emit', 'exit']);
+  assert.equal(fx[0].name, 'cherrie-command:run');
+  assert.deepEqual([fx[0].detail.id, fx[0].detail.item.name], ['home', '홈']);
+});
+
+test('CommandPalette: ⌘K 듣개는 붙일 때 달고, 팔레트가 여럿이면 첫째(단축키 끔 제외)만 연다·닫는다', () => {
+  const shared = sharedScope();
+  const off = cpInit({ shortcut: 'off' }, shared), a = cpInit({}, shared), b = cpInit({}, shared);
+  [off, a, b].forEach(x => x.connect());
+  assert.deepEqual(off.takeEffects(), [], '끈 팔레트는 듣지 않는다');
+  const l = a.takeEffects()[0];
+  assert.deepEqual([l.type, l.on, l.key, l.prevent], ['listen', 'document', { key: 'k', mod: true }, true]);
+  b.takeEffects();
+  b.send(l.then);
+  assert.equal(b.getState().status, 'closed');
+  a.send(l.then);
+  assert.equal(a.getState().status, 'open');
+  a.takeEffects();
+  a.send(l.then);
+  assert.equal(a.getState().status, 'closing');
 });
 
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);

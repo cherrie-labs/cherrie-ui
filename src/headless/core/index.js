@@ -13,3 +13,6 @@ export { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 /** 바닐라 연결 층이 data-cherrie 값으로 찾는 명세 목록 */
 export const specs = [dialog, drawer, menu, combobox];
 specs.push(contextMenu);
+import { commandPalette } from "./command-palette.js";
+export { commandPalette };
+specs.push(commandPalette);

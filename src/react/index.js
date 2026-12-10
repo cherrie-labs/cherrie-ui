@@ -1,5 +1,6 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/*.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 export { Combobox } from "./Combobox.js";
+export { CommandPalette } from "./CommandPalette.js";
 export { ContextMenu } from "./ContextMenu.js";
 export { Dialog } from "./Dialog.js";
 export { Drawer } from "./Drawer.js";

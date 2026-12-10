@@ -263,6 +263,22 @@ export const SCENARIOS = {
     ['삭제를 누르면 고른 동작과 대상', p => p.click('#file-menu [data-value="delete"]'), { wait: 100 }],
     ['다시 열고 바깥 누르기로 닫기', async p => { await p.click('[data-context-target="디자인 시안"]', { button: 'right' }); await p.mouse.click(5, 500); }],
     ['Tab 은 닫는다', async p => { await p.focus('[data-context-target="디자인 시안"]'); await p.keyboard.press('Shift+F10'); await p.keyboard.press('Tab'); }]
+  ],
+  CommandPalette: [
+    ['단추로 열면 검색 칸에 초점, 첫 행 강조', click('[data-cherrie-open="command-palette"]'), { shot: true, wait: 300 }],
+    ['맞는 것이 없으면 빈 상태', p => p.keyboard.type('없는말'), { shot: true }],
+    ['빈 상태의 단추로 검색어를 지운다', click('#pv-cp-clear')],
+    ['↓ ↓', async p => { await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowDown'); }],
+    ['↑ 세 번은 처음을 지나 끝으로 감아 돈다', async p => { for (let i = 0; i < 3; i++) await p.keyboard.press('ArrowUp'); }],
+    ['「보고」를 치면 걸러지고 일치 구간 표시', p => p.keyboard.type('보고'), { shot: true }],
+    ['「테마」로 걸러 Enter: 하위 단계로, 경로와 자리 글', async p => { await p.fill('#command-palette input', ''); await p.keyboard.type('테마'); await p.keyboard.press('Enter'); }, { shot: true }],
+    ['빈 칸의 Backspace 는 위 단계로', press('Backspace')],
+    ['다시 들어가 ↓ Enter: 실행하고 닫는다', async p => { await p.keyboard.type('테마'); await p.keyboard.press('Enter'); await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); }, { wait: 400 }],
+    ['⌘K(Ctrl+K)로 연다', press('ControlOrMeta+k'), { wait: 300 }],
+    ['행을 가리키면 강조가 옮겨 간다', p => p.hover('#command-palette [role=option] >> text=링크 복사')],
+    ['행을 누르면 실행하고 닫는다', p => p.click('#command-palette [role=option] >> text=알림'), { wait: 400 }],
+    ['⌘K 로 열고 다시 ⌘K 로 닫는다', async p => { await p.keyboard.press('ControlOrMeta+k'); await p.waitForTimeout(300); await p.keyboard.press('ControlOrMeta+k'); }, { wait: 400 }],
+    ['다시 열고 Esc 로 닫는다', async p => { await p.click('[data-cherrie-open="command-palette"]'); await p.waitForTimeout(300); await p.keyboard.press('Escape'); }, { wait: 400 }]
   ]
 };
 

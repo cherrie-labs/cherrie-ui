@@ -5,6 +5,7 @@ import * as React from 'react';
 import * as ReactDOM from 'react-dom';
 import { Dialog, Drawer, Menu, Combobox, icon } from '../../../src/react/index.js';
 import { ContextMenu } from '../../../src/react/index.js';
+import { CommandPalette } from '../../../src/react/index.js';
 
 const { useState, useRef, useEffect } = React;
 
@@ -406,5 +407,103 @@ function ContextMenuDemo() {
   );
 }
 
+
+/* ── CommandPalette ── */
+const CP_ITEMS = [
+  { id: 'recent-settings', group: '최근', name: '프로젝트 설정', hint: '설정', icon: 'gear' },
+  { id: 'recent-report', group: '최근', name: '지난주 보고서', hint: '문서', icon: 'file-text' },
+  { id: 'page-home', group: '페이지', name: '홈', hint: '대시보드', icon: 'house', kbd: 'G H' },
+  { id: 'page-members', group: '페이지', name: '팀원', hint: '멤버 관리', icon: 'users', kbd: 'G M' },
+  { id: 'page-alerts', group: '페이지', name: '알림', hint: '받은 알림', icon: 'bell' },
+  { id: 'act-new', group: '동작', name: '새 문서 만들기', icon: 'plus', kbd: ['⌘', 'N'] },
+  { id: 'act-link', group: '동작', name: '링크 복사', icon: 'link-simple', kbd: ['⌘', 'L'] },
+  { id: 'act-theme', group: '동작', name: '테마 바꾸기', icon: 'palette', children: [
+    { id: 'theme-light', name: '밝은 테마', icon: 'sun' },
+    { id: 'theme-dark', name: '어두운 테마', icon: 'moon' },
+    { id: 'theme-system', name: '시스템 설정 따르기', icon: 'gear' }
+  ] },
+  { id: 'act-logout', group: '동작', name: '로그아웃', icon: 'sign-out' }
+];
+const cpIcon = (name, cls) => React.cloneElement(icon(name), { className: cls ? `cherrie-icon ${cls}` : 'cherrie-icon' });
+function CommandPaletteDemo() {
+  const api = useRef(null);
+  const [ran, setRan] = useState(null);
+  useEffect(() => { if (api.current) api.current.setItems(CP_ITEMS); }, []);
+  // 검색어 지우기: 입력 칸의 값을 비우고 input 사건을 낸다(미리보기 스크립트와 같은 일)
+  const clear = e => {
+    const inp = e.currentTarget.closest('dialog').querySelector('input');
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(inp, '');
+    inp.dispatchEvent(new Event('input', { bubbles: true }));
+    inp.focus();
+  };
+  const foot = (
+    <>
+      <span><kbd className="cherrie-kbd">↑</kbd><kbd className="cherrie-kbd">↓</kbd> 이동</span>
+      <span><kbd className="cherrie-kbd">↵</kbd> 실행</span>
+      <span><kbd className="cherrie-kbd">⌫</kbd> 뒤로</span>
+      <span><kbd className="cherrie-kbd">esc</kbd> 닫기</span>
+    </>
+  );
+  const row = (ic, name, hint, keys, sel) => (
+    <div className="cherrie-command-palette__item" role="option" aria-selected={sel ? 'true' : 'false'}>{cpIcon(ic, 'cherrie-command-palette__icon')}<span className="cherrie-command-palette__text"><span className="cherrie-command-palette__name">{name}</span><span className="cherrie-command-palette__hint">{hint}</span></span>{keys ? <span className="cherrie-command-palette__keys">{keys.map(k => <kbd key={k} className="cherrie-kbd">{k}</kbd>)}</span> : null}</div>
+  );
+  return (
+    <div className="pv-col">
+      <div className="pv-set" data-example="단추와 ⌘K로 열기">
+        <div className="pv-cap">눌러 보기 — 단추를 누르거나, 이 프레임을 한 번 누른 뒤 ⌘K (Ctrl+K)를 누르면 열린다.</div>
+        <CommandPalette apiRef={api} onRun={d => setRan(d)}>
+          <div className="pv-row">
+            <CommandPalette.Trigger className="cherrie-btn cherrie-btn--secondary" data-cherrie-open="command-palette">{cpIcon('magnifying-glass')}명령 검색 <kbd className="cherrie-kbd">⌘K</kbd></CommandPalette.Trigger>
+            <div className="pv-out" id="pv-out" aria-live="polite">{ran ? <>실행: <b>{ran.item.name}</b>{` (${ran.id})`}</> : '실행한 명령이 여기에 표시됩니다.'}</div>
+          </div>
+          <CommandPalette.Overlay id="command-palette" data-cherrie="command-palette" aria-label="명령 팔레트">
+            <CommandPalette.Content>
+              <CommandPalette.Search>
+                {cpIcon('magnifying-glass')}
+                <CommandPalette.Crumb />
+                <CommandPalette.Input data-placeholder="명령이나 페이지 검색" aria-label="명령이나 페이지 검색" />
+              </CommandPalette.Search>
+              <CommandPalette.List />
+              <CommandPalette.Empty>
+                <CommandPalette.EmptyActions className="cherrie-command-palette__empty-actions">
+                  <button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pv-cp-clear" onClick={clear}>검색어 지우기</button>
+                </CommandPalette.EmptyActions>
+              </CommandPalette.Empty>
+              <CommandPalette.Footer>{foot}</CommandPalette.Footer>
+            </CommandPalette.Content>
+          </CommandPalette.Overlay>
+        </CommandPalette>
+      </div>
+      <div className="pv-set" data-example="열린 모양" data-example-figure {...{ inert: React.version.startsWith('18') ? '' : true }} aria-hidden="true" data-example-note="열린 팔레트를 멈춘 채 그린 그림이다. 따라 쓸 마크업은 「단추와 ⌘K로 열기」 예시다">
+        <div className="pv-cap">열린 모양 — 검색어를 넣기 전 첫 목록</div>
+        <div className="pv-stage">
+          <div className="cherrie-command-palette">
+            <div className="cherrie-command-palette__panel" role="dialog" aria-label="명령 팔레트">
+              <div className="cherrie-command-palette__search">
+                {cpIcon('magnifying-glass')}
+                <input className="cherrie-command-palette__input" type="text" placeholder="명령이나 페이지 검색" aria-label="명령이나 페이지 검색" />
+              </div>
+              <div className="cherrie-command-palette__list" role="listbox" aria-label="명령">
+                <div className="cherrie-command-palette__group" role="group" aria-labelledby="cp-s-g1">
+                  <div className="cherrie-command-palette__group-label" id="cp-s-g1" role="presentation">최근</div>
+                  {row('gear', '프로젝트 설정', '설정', null, true)}
+                  {row('file-text', '지난주 보고서', '문서')}
+                </div>
+                <div className="cherrie-command-palette__group" role="group" aria-labelledby="cp-s-g2">
+                  <div className="cherrie-command-palette__group-label" id="cp-s-g2" role="presentation">페이지</div>
+                  {row('house', '홈', '대시보드', ['G', 'H'])}
+                  {row('users', '팀원', '멤버 관리', ['G', 'M'])}
+                </div>
+              </div>
+              <div className="cherrie-command-palette__foot">{foot}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const demos = { Dialog: DialogDemo, Drawer: DrawerDemoFlat, Menu: MenuDemo, Combobox: ComboboxDemo };
 demos.ContextMenu = ContextMenuDemo;
+demos.CommandPalette = CommandPaletteDemo;
