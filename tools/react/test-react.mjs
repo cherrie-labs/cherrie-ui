@@ -302,6 +302,11 @@ try {
     check(await ov('wo-plain') === '', `동작 없는 맨 감싸개에는 넘침 표시가 없다(${await ov('wo-plain')})`);
     await el('wo-wrap', e => { e.scrollLeft = e.scrollWidth; e.scrollTop = e.scrollHeight; return 0; }); await w(150);
     check(await ov('wo-wrap') === 'start', `Table.Wrap: 끝까지 넘기면 data-overflow-start 만(${await ov('wo-wrap')})`);
+    // 자식이 바뀐 뒤: 새 표의 크기도 본다(처음 자식만 보면 새 표가 넓어져도 표시가 없다)
+    check(await ov('ws-wrap') === '', `좁은 표에는 넘침 표시가 없다(${await ov('ws-wrap')})`);
+    await page.evaluate(() => window.T.wrapSwap()); await w(150);
+    await page.evaluate(() => window.T.wrapWiden()); await w(200);
+    check(await ov('ws-wrap') === 'end', `갈아 끼운 표가 넓어지면 data-overflow-end(${await ov('ws-wrap')})`);
 
     // Timer: 뿌리의 data-duration(prop 없음)을 따르고, duration prop 을 바꾸면 따른다
     const txt = id => el(id, e => e.textContent);

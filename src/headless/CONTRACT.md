@@ -216,7 +216,7 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | `restore-focus` | `prefer`가 있으면 그리로, 없으면 같은 `id`로 기억한 요소로 초점을 돌리고 기억을 지운다 |
 | `autosize` | `target`(글 칸)의 높이를 글에 맞춘다 |
 | `scroll-end` | `target`을 끝(맨 아래)으로 넘긴다. `smooth`면 부드럽게, 움직임 줄이기면 바로 |
-| `observe-overflow` | `target`의 크기·스크롤 치수를 사건 `then`으로 보낸다(처음·넘길 때·크기가 바뀔 때, `children`이면 지금 있는 자식의 크기가 바뀔 때도, `content`면 안에 요소·글자가 더해질 때). 같은 `id`로 다시 걸면 앞 감시를 끊는다. 실행기가 없어질 때 모두 끊는다 |
+| `observe-overflow` | `target`의 크기·스크롤 치수를 사건 `then`으로 보낸다(처음·넘길 때·크기가 바뀔 때, `children`이면 자식의 크기가 바뀔 때도(자식이 바뀌면 새 자식을 다시 본다), `content`면 안에 요소·글자가 더해질 때). 같은 `id`로 다시 걸면 앞 감시를 끊는다. 실행기가 없어질 때 모두 끊는다 |
 | `unobserve` | `id` 감시를 끊는다 |
 
 모르는 효과를 받으면 실행기는 오류를 던진다. 코어와 실행기의 판이 어긋났다는 뜻이기 때문이다.
@@ -272,7 +272,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계 검토 반영(생성 타입) | `ReadSpec.propType`·`internal` 추가. Composer `disabled`는 `aria-disabled="true"`를 참·거짓으로 읽는다 | 생성 타입: Composer `disabled?: boolean`, Timestamp `now?: Date \| string`, Chart `count`·`drawn`은 prop에서 빠진다. 연결 층은 `internal` 옵션을 prop에서 받지 않는다 |
 | 7단계 검토 반영(ChatPanel) | `ReadSpec.fact` 추가. 요소를 그리는 연결 층이 뿌리의 옵션 속성(`attr`)을 지켜보다 바뀌면 다시 읽는다 | 앱이 `panel.hidden`을 직접 바꾸면 코어가 열림을 맞춘다(바닐라는 이미 문서 감시로 읽었다). React 공급자의 `hidden` prop은 처음 값만 정한다 |
 | 7단계 ChatPanel | 효과 `remember-focus`·`restore-focus` 추가 | DOM 실행기가 id 별로 초점 요소를 기억하고 돌려준다. 브라우저가 돌려주지 않는 모달 아닌 창(ChatPanel)이 쓴다 |
-| 7단계 넘침 표시 | 명세 `overflow` 추가. `observe-overflow`에 `children`(지금 있는 자식의 크기도 본다) 추가 | 표 감싸개(`Table.Wrap`)의 생성 부품이 `overflow` 명세를 붙인다. 코드 블록의 코드 칸은 CodeBlock 코어가 같은 셈(`overflowFlags`)으로 `data-overflow-start·end·bottom`을 단다. 바닐라는 지금처럼 00-core 의 넘침 감시가 단다 |
+| 7단계 넘침 표시 | 명세 `overflow` 추가. `observe-overflow`에 `children`(자식의 크기도 본다. 자식이 바뀌면 다시 건다) 추가 | 표 감싸개(`Table.Wrap`)의 생성 부품이 `overflow` 명세를 붙인다. 코드 블록의 코드 칸은 CodeBlock 코어가 같은 셈(`overflowFlags`)으로 `data-overflow-start·end·bottom`을 단다. 바닐라는 지금처럼 00-core 의 넘침 감시가 단다 |
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
 

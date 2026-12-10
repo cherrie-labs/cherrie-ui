@@ -188,10 +188,16 @@ import { Table as STable } from '../../../src/react/index.js';
 function WrapOverflow() {
   const box = { width: 200, height: 120, overflow: 'auto' };
   const wide = { width: 600, height: 300 };
+  // 자식 바꾸기: 표를 새 요소로 갈아 끼운 뒤(key) 그 표만 넓힌다. 글자·요소 더하기가 없어 자식 크기 감시만 잡는다
+  const [k, setK] = React.useState(0);
+  const [w2, setW2] = React.useState(150);
+  window.T.wrapSwap = () => setK(1);
+  window.T.wrapWiden = () => setW2(600);
   return (
     <>
       <STable.Wrap id="wo-wrap" style={box}><STable style={wide}><tbody><tr><td>넓은 표</td></tr></tbody></STable></STable.Wrap>
       <div id="wo-plain" className="cherrie-table-wrap" style={box}><table style={wide}><tbody><tr><td>맨 div</td></tr></tbody></table></div>
+      <STable.Wrap id="ws-wrap" style={box}><STable key={k} style={{ width: w2, height: 60 }}><tbody><tr><td>{`표 ${k}`}</td></tr></tbody></STable></STable.Wrap>
     </>
   );
 }

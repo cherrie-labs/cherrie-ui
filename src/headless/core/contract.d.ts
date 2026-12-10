@@ -171,6 +171,7 @@ export type Effect =
    * 사건: { type: then, reason, scrollTop, scrollLeft, scrollWidth, scrollHeight, clientWidth, clientHeight }.
    * 넘침 표시(data-overflow-start·end·bottom)는 코어가 이 치수로 셈한다(Table.Wrap·코드 블록·탭 목록이 같이 쓴다)
    */
+  // children: 자식의 크기도 본다. 자식이 더해지거나 바뀌면 새 자식으로 다시 건다(7단계 검토 반영)
   | { type: "observe-overflow"; id: string; target: Ref; then: string; content?: boolean; children?: boolean }
   /** 계약 변경(0.2 7단계 넘침 감시): observe-overflow 감시를 끊는다 */
   | { type: "unobserve"; id: string }

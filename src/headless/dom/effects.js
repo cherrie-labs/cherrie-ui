@@ -296,15 +296,25 @@ export function createEffectRunner(io) {
         el.addEventListener("scroll", onScroll, { passive: true });
         const ro = win && win.ResizeObserver ? new win.ResizeObserver(() => report("resize")) : null;
         if (ro) ro.observe(el);
-        // children 이면 지금 있는 자식의 크기도 본다(칸 크기는 그대로인데 안의 표·코드만 넓어질 때)
-        if (ro && fx.children) Array.prototype.forEach.call(el.children, c => { ro.observe(c); });
+        // children 이면 자식의 크기도 본다(칸 크기는 그대로인데 안의 표·코드만 넓어질 때). 자식이 바뀌면 새 자식으로 다시 건다
+        /** @type {Set<Element>} */
+        const watched = new Set();
+        const watchKids = () => {
+          if (!ro || !fx.children) return;
+          const now = new Set(Array.from(el.children));
+          watched.forEach(c => { if (!now.has(c)) { ro.unobserve(c); watched.delete(c); } });
+          now.forEach(c => { if (!watched.has(c)) { ro.observe(c); watched.add(c); } });
+        };
+        watchKids();
+        const kidsMo = ro && fx.children && win && win.MutationObserver ? new win.MutationObserver(watchKids) : null;
+        if (kidsMo) kidsMo.observe(el, { childList: true });
         const mo = fx.content && win && win.MutationObserver ? new win.MutationObserver(records => {
           // 글이 든 글자 노드도 센다. React 는 같은 요소를 두고 안의 글자 노드만 바꿔 넣기도 한다(쓰는 중 → 답)
-          const grew = records.some(r => r.type === "characterData" || [...r.addedNodes].some(n => n.nodeType === 1 || (n.nodeType === 3 && !!(n.textContent || "").trim())));
+          const grew = records.some(r => r.type === "characterData" || Array.from(r.addedNodes).some(n => n.nodeType === 1 || (n.nodeType === 3 && !!(n.textContent || "").trim())));
           if (grew) report("content");
         }) : null;
         if (mo) mo.observe(el, { childList: true, subtree: true, characterData: true });
-        watches.set(fx.id, () => { el.removeEventListener("scroll", onScroll); if (ro) ro.disconnect(); if (mo) mo.disconnect(); });
+        watches.set(fx.id, () => { el.removeEventListener("scroll", onScroll); if (ro) ro.disconnect(); if (kidsMo) kidsMo.disconnect(); if (mo) mo.disconnect(); });
         report("start");
         return;
       }
