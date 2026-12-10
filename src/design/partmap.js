@@ -2567,6 +2567,158 @@ export const partmap = {
       }
     ]
   },
+  "filter-bar": {
+    "component": "FilterBar",
+    "headless": "filter-bar",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-filter-bar",
+        "props": {
+          "role": "group"
+        },
+        "note": "목록·표 위의 도구 한 줄. 이름(aria-label)은 작성자가 준다. 바 폭이 640px 미만이면 data-narrow=\"sheet\" 묶음을 「필터 N」 단추 뒤 바닥 시트로 접는다"
+      },
+      "search": {
+        "name": "Search",
+        "class": "cherrie-input-wrap cherrie-filter-bar__search",
+        "in": "root",
+        "note": "검색 칸(input type=search)을 든 상자. 「필터 N」 단추가 그 뒤에 선다"
+      },
+      "group": {
+        "name": "Group",
+        "class": "cherrie-filter-bar__group",
+        "in": "root",
+        "props": {
+          "role": "group"
+        },
+        "note": "거르기·정렬 묶음. 이름(aria-label)을 준다. data-narrow=\"sheet\" 면 좁은 폭에서 시트로 접힌다. 칩 묶음이면 cherrie-tag-group 을 함께 단다"
+      },
+      "label": {
+        "name": "Label",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-filter-bar__label",
+        "in": "group",
+        "note": "묶음 이름(「정렬」). 시트 안에서는 칩 위 제목 줄이 된다"
+      },
+      "sep": {
+        "name": "Separator",
+        "design": true,
+        "tag": "hr",
+        "class": "cherrie-filter-bar__sep",
+        "in": "root",
+        "props": {
+          "aria-orientation": "vertical"
+        }
+      },
+      "actions": {
+        "name": "Actions",
+        "design": true,
+        "class": "cherrie-filter-bar__actions",
+        "in": "root",
+        "note": "동작 묶음(내보내기 등). 오른쪽 끝에 붙는다"
+      },
+      "actionLabel": {
+        "name": "ActionLabel",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-filter-bar__action-label",
+        "in": "actions",
+        "note": "동작 단추의 글자. 좁은 폭에서 단추가 아이콘만 남기고 이 글자는 낭독용 이름으로 남는다"
+      },
+      "toggle": {
+        "name": "Toggle",
+        "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-filter-bar__sheet-toggle",
+        "in": "root",
+        "states": [
+          "aria-pressed",
+          "data-pressed"
+        ],
+        "note": "「필터 N」 단추. 접는 묶음이 있으면 헤드리스가 검색 칸 뒤(없으면 바 맨 앞)에 만든다. 넓은 폭에서는 디자인 CSS 가 숨긴다"
+      },
+      "toggle-label": {
+        "vnode": true,
+        "class": "cherrie-filter-bar__sheet-label",
+        "in": "toggle"
+      },
+      "sheet": {
+        "name": "Sheet",
+        "class": "cherrie-bottom-sheet cherrie-bottom-sheet--adaptive cherrie-filter-bar__sheet",
+        "in": "root",
+        "states": [
+          "open"
+        ],
+        "note": "「필터」 바닥 시트(<dialog data-cherrie=\"bottom-sheet\">). data-sheet 가 가리키는 시트가 없으면 헤드리스가 문서 body 끝에 만든다(React·Vue 는 body 로 포털). 접은 묶음이 몸으로 옮겨 온다"
+      },
+      "panel": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__panel",
+        "in": "sheet"
+      },
+      "grabber": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__grabber",
+        "in": "panel"
+      },
+      "head": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__head",
+        "in": "panel"
+      },
+      "sheet-title": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__title",
+        "in": "head"
+      },
+      "close": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__close",
+        "in": "head"
+      },
+      "body": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__body",
+        "in": "panel"
+      },
+      "sheet-foot": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__foot",
+        "in": "panel"
+      },
+      "sheet-actions": {
+        "vnode": true,
+        "class": "cherrie-filter-bar__sheet-actions",
+        "in": "sheet-foot"
+      },
+      "sheet-reset": {
+        "vnode": true,
+        "class": "cherrie-btn cherrie-btn--secondary",
+        "in": "sheet-actions"
+      },
+      "sheet-done": {
+        "vnode": true,
+        "class": "cherrie-btn cherrie-btn--primary",
+        "in": "sheet-actions"
+      },
+      "reset": {
+        "name": "Reset",
+        "in": "sheet",
+        "class": null,
+        "note": "작성자가 둔 시트(data-sheet) 안의 「초기화」 단추(data-filter-reset). 헤드리스가 만든 시트에는 이미 있다"
+      }
+    },
+    "iconSlots": [
+      {
+        "part": "toggle",
+        "icon": "funnel"
+      },
+      {
+        "part": "close",
+        "icon": "x"
+      }
+    ]
+  },
   "form-layout": {
     "component": "FormLayout",
     "headless": "form-layout",

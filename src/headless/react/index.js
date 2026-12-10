@@ -7,10 +7,11 @@
    부품마다 다른 것(태그, 제어 값, 옵션, 항목 필드)은 모두 명세의 자료에서 온다. 계약은 ../CONTRACT.md */
 
 import * as React from "react";
-import { flushSync } from "react-dom";
+import { flushSync, createPortal } from "react-dom";
 import { createInstance, infoOf, pascal } from "../dom/instance.js";
 import { keepAuthorTrue } from "../dom/attr-merge.js";
 import { attachNested } from "../dom/nested.js";
+import { makeHolder, placeHolder, dropHolder } from "../dom/move.js";
 import { privateShared } from "../core/machine.js";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
@@ -23,6 +24,7 @@ const h = React.createElement;
 const REACT_MAJOR = parseInt(React.version, 10) || 18;
 /* 서버에서는 레이아웃 효과가 돌지 않는다. 경고 없이 넘기려고 서버에서는 useEffect 를 쓴다(어차피 돌지 않는다) */
 const useIso = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
+
 /* 그린 뒤 맞추기(레이아웃 효과 안)에서 효과를 실행하는 중인가. 그때 효과가 보낸 브라우저 사건(숨은 칸의 change 등)을
    받은 처리기는 flushSync 를 쓸 수 없다(React 가 그리는 중). 바로 부르고, 바뀐 상태는 React 가 이어서 그린다 */
 let syncing = 0;
@@ -162,6 +164,10 @@ function eventProps(inst, on, user, capture) {
 }
 
 const noop = () => {};
+/* 수화가 끝났는가(서버 그리기·수화 중에는 거짓, 그 뒤와 클라이언트만의 그리기는 참). 바뀌지 않는 값이라 구독할 것이 없다 */
+const noSubscribe = () => noop;
+const isClient = () => true;
+const isServer = () => false;
 /** 같은 그림이면 같은 { __html } 객체. React 는 이 prop 의 객체가 바뀌면 글자가 같아도 innerHTML 을 다시 써서 아이콘을 다시 그린다 */
 const HTML_PROPS = new Map();
 function htmlProp(s) {
@@ -205,7 +211,7 @@ const mergeRefs = (...refs) => el => refs.forEach(r => {
 
 /** 문서 하나에 공유 저장소 하나(MachineInit.shared). 서랍 쌓임처럼 부품끼리 나누는 기록이 여기 있다 */
 const defaultShared = privateShared();
-const SharedCtx = React.createContext({ shared: defaultShared, idPrefix: "" });
+const SharedCtx = React.createContext(/** @type {{ shared: ReturnType<typeof privateShared>, idPrefix: string }} */ ({ shared: defaultShared, idPrefix: "" }));
 
 /**
  * 공유 저장소의 경계. 감싼 안쪽의 부품끼리만 서랍 쌓임 등을 나눈다. 없으면 모든 부품이 기본 저장소 하나를 나눈다.
@@ -339,6 +345,26 @@ export function createComponent(spec, opts = {}) {
       if (el && indeterminate.current !== undefined && el.indeterminate !== indeterminate.current) el.indeterminate = indeterminate.current;
     });
     const keepEl = React.useCallback((/** @type {Element | null} */ el) => { liveEl.current = el; }, []);
+    // body 에 만드는 부위(generate.where = "body", 뿌리의 CSS 를 물려받지 않는 시트)는 문서 body 로 포털한다. 서버 그리기와 첫 그림에는 없다(붙은 뒤 그린다).
+    // React 포털 안의 사건은 React 나무를 따라 올라오므로 처리기가 산다. 그 안으로 옮겨 오는 묶음도 React 가 그린 포털 내용이다(아래 movable). 계약 변경(0.2 7단계 FilterBar)
+    const toBody = !!(main.generate && main.generate.where === "body");
+    const [bodyEl, setBodyEl] = React.useState(/** @type {Element | null} */ (null));
+    React.useEffect(() => {
+      if (toBody && typeof document !== "undefined") setBodyEl(document.body);
+    }, [toBody]);
+    // 옮길 수 있는 부위(PartSpec.movable): 연결 층이 가진 그릇(holder)에 포털로 그리고, 제자리에는 숨은 표시(anchor)만 둔다.
+    // 효과 move 는 요소 대신 그릇을 옮기므로 React 가 쥔 요소의 자리는 바뀌지 않는다(앱이 묶음을 넣고 빼도 React 의 DOM 조작과 부딪히지 않는다).
+    // 포털 대상이 늘 같은 그릇이라 옮겨도 다시 붙지 않는다(안쪽 비제어 칸·부품 상태가 남는다). 서버 그리기·수화 중에는 제자리에 그리고
+    // 수화가 끝나면 그릇으로 옮겨 그린다(이때 한 번 다시 붙는다). 계약 변경(0.2 7단계 FilterBar 반대 검토)
+    const movable = !!main.movable;
+    const client = React.useSyncExternalStore(noSubscribe, isClient, isServer);
+    const [holder] = React.useState(() => (movable && typeof document !== "undefined" ? makeHolder(document) : null));
+    const anchorRef = React.useRef(/** @type {Element | null} */ (null));
+    useIso(() => {
+      if (!holder || !client) return undefined;
+      placeHolder(holder, anchorRef.current);
+      return () => dropHolder(holder);
+    }, [holder, client]);
     // 중첩 부품: VNode 내용을 그리는 부위 요소 안의 data-cherrie="<이름>"(명세의 nested)을 바닐라와 같은 규칙으로 붙인다. 계약 「중첩 부품」
     const { shared } = React.useContext(SharedCtx);
     const [hostEl, setHostEl] = React.useState(/** @type {Element | null} */ (null));
@@ -411,6 +437,12 @@ export function createComponent(spec, opts = {}) {
     const Tag = as || main.tag || (main.generate && main.generate.tag) || "div";
     const el = kids !== undefined ? h(Tag, out, ...kids.map((/** @type {VNode | string} */ c, /** @type {number} */ i) => renderVNode(inst, c, i))) : h(Tag, out, children);
     const extra = main.many ? eachNodes(inst, names[0], key) : [];
+    if (toBody) return bodyEl ? createPortal(el, bodyEl) : null;
+    if (movable) {
+      const anchor = h("span", { key: "anchor", ref: anchorRef, hidden: true, "data-cherrie-anchor": "", style: { display: "none" } });
+      const placed = holder && client ? createPortal(extra.length ? h(React.Fragment, null, el, ...extra) : el, holder, "placed") : h(React.Fragment, { key: "placed" }, el, ...extra);
+      return h(React.Fragment, null, anchor, placed);
+    }
     return extra.length ? h(React.Fragment, null, el, ...extra) : el;
   }
 

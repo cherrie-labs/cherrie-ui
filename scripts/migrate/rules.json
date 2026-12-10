@@ -1730,6 +1730,30 @@
     "name": "data-variant",
     "value": "segmented",
     "note": "분할 Tabs. 헤드리스 Tabs 는 클래스를 읽지 않고 data-variant 로 분할을 안다(표시줄이 탭 끝에서 끝까지)."
+   },
+   {
+    "class": "cherrie-bottom-sheet__panel",
+    "name": "data-cherrie-part",
+    "value": "panel",
+    "note": "옛 바닥 시트 마크업(클래스만). 헤드리스 바닥 시트와 FilterBar 는 클래스로 부위를 찾지 않는다. 몸 표지가 없는 작성자 시트(data-sheet)는 FilterBar 가 열지 않고 알린다(0.2 7단계 FilterBar)."
+   },
+   {
+    "class": "cherrie-bottom-sheet__grabber",
+    "name": "data-cherrie-part",
+    "value": "grabber",
+    "note": "옛 바닥 시트 마크업(클래스만). 헤드리스 바닥 시트와 FilterBar 는 클래스로 부위를 찾지 않는다. 몸 표지가 없는 작성자 시트(data-sheet)는 FilterBar 가 열지 않고 알린다(0.2 7단계 FilterBar)."
+   },
+   {
+    "class": "cherrie-bottom-sheet__head",
+    "name": "data-cherrie-part",
+    "value": "head",
+    "note": "옛 바닥 시트 마크업(클래스만). 헤드리스 바닥 시트와 FilterBar 는 클래스로 부위를 찾지 않는다. 몸 표지가 없는 작성자 시트(data-sheet)는 FilterBar 가 열지 않고 알린다(0.2 7단계 FilterBar)."
+   },
+   {
+    "class": "cherrie-bottom-sheet__body",
+    "name": "data-cherrie-part",
+    "value": "body",
+    "note": "옛 바닥 시트 마크업(클래스만). 헤드리스 바닥 시트와 FilterBar 는 클래스로 부위를 찾지 않는다. 몸 표지가 없는 작성자 시트(data-sheet)는 FilterBar 가 열지 않고 알린다(0.2 7단계 FilterBar)."
    }
   ]
  },

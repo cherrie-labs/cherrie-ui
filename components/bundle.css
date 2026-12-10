@@ -2297,26 +2297,39 @@ textarea.cherrie-input { height: auto; min-height: 96px; padding: var(--cherrie-
   .cherrie-filter-bar:has(> .cherrie-filter-bar__sheet-toggle) > .cherrie-filter-bar__sheet-toggle { order: 1; }
   .cherrie-filter-bar:has(> .cherrie-filter-bar__sheet-toggle) > .cherrie-filter-bar__actions { order: 2; flex: none; }
   .cherrie-filter-bar:has(> .cherrie-filter-bar__sheet-toggle) > :not(.cherrie-filter-bar__search, .cherrie-filter-bar__sheet-toggle, .cherrie-filter-bar__actions) { order: 3; }
+  /* React·Vue 는 시트로 옮길 수 있는 묶음을 자리를 차지하지 않는 그릇(data-cherrie-holder, display: contents)에 그린다. 그 안의 묶음도 같은 차례 */
+  .cherrie-filter-bar:has(> .cherrie-filter-bar__sheet-toggle) > [data-cherrie-holder] > * { order: 3; }
   .cherrie-filter-bar__group[data-narrow="sheet"], .cherrie-filter-bar__sep { display: none; }
   /* 글자가 든 단추(글자를 __action-label 에 담은 단추)는 아이콘만 남긴 정사각 단추가 된다. 글자는 화면 낭독용으로 남아 단추 이름이 된다 */
   .cherrie-filter-bar__action-label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .cherrie-filter-bar__actions .cherrie-btn:has(> .cherrie-filter-bar__action-label) { --_px: 0; width: var(--_h); }
 }
 
-/* 「필터 N」 시트: 접힌 묶음이 시트 본문으로 옮겨 온다. 묶음 이름(__label)은 칩 위 제목 줄이 된다 */
-.cherrie-filter-bar__sheet .cherrie-bottom-sheet__body { display: grid; align-content: start; gap: var(--cherrie-space-24); }
-.cherrie-filter-bar__sheet .cherrie-filter-bar__group { gap: var(--cherrie-space-8); }
-.cherrie-filter-bar__sheet .cherrie-filter-bar__label { flex: 1 1 100%; margin: 0; font: var(--cherrie-type-label); color: var(--cherrie-text); }
-.cherrie-filter-bar__sheet .cherrie-filter-bar__group[aria-label]:not(:has(.cherrie-filter-bar__label))::before {
+/* 「필터 N」 시트: 접힌 묶음이 시트 본문으로 옮겨 온다. 묶음 이름(__label)은 칩 위 제목 줄이 된다.
+   헤드리스는 시트에 data-filter-bar-sheet 를 단다(작성자가 둔 시트에 이 클래스가 없어도 같은 모양. 옛 스크립트가 클래스를 달던 몫).
+   표지 쪽에도 .cherrie-bottom-sheet 를 붙여 둔다(:is() 로 묶거나 속성만 두면 묶음 계산이 이 파일을 바닥 시트 몸의 주인으로 보아 바닥 시트를 쓰는 모든 부품에 딸려 간다) */
+.cherrie-filter-bar__sheet .cherrie-bottom-sheet__body,
+.cherrie-bottom-sheet[data-filter-bar-sheet] .cherrie-bottom-sheet__body { display: grid; align-content: start; gap: var(--cherrie-space-24); }
+.cherrie-filter-bar__sheet .cherrie-filter-bar__group,
+.cherrie-bottom-sheet[data-filter-bar-sheet] .cherrie-filter-bar__group { gap: var(--cherrie-space-8); }
+.cherrie-filter-bar__sheet .cherrie-filter-bar__label,
+.cherrie-bottom-sheet[data-filter-bar-sheet] .cherrie-filter-bar__label { flex: 1 1 100%; margin: 0; font: var(--cherrie-type-label); color: var(--cherrie-text); }
+.cherrie-filter-bar__sheet .cherrie-filter-bar__group[aria-label]:not(:has(.cherrie-filter-bar__label))::before,
+.cherrie-bottom-sheet[data-filter-bar-sheet] .cherrie-filter-bar__group[aria-label]:not(:has(.cherrie-filter-bar__label))::before {
   content: attr(aria-label); flex: 1 1 100%; font: var(--cherrie-type-label); color: var(--cherrie-text);
 }
-.cherrie-filter-bar__sheet .cherrie-filter-bar__group :is(.cherrie-input, .cherrie-select) { font-size: var(--cherrie-type-body-size); }
+.cherrie-filter-bar__sheet .cherrie-filter-bar__group :is(.cherrie-input, .cherrie-select),
+.cherrie-bottom-sheet[data-filter-bar-sheet] .cherrie-filter-bar__group :is(.cherrie-input, .cherrie-select) { font-size: var(--cherrie-type-body-size); }
 /* 시트 안에서는 OverflowList 를 풀어 칩을 모두 펼친다. 줄·펼친 상자의 틀은 자리만 비키고(display: contents) +N 은 숨긴다.
    항목 순서는 줄(앞)·펼친 상자(뒤) 순이라 원래 순서와 같다 */
-.cherrie-filter-bar__sheet .cherrie-filter-bar__group:has(> .cherrie-overflow) { flex-wrap: wrap; }
+.cherrie-filter-bar__sheet .cherrie-filter-bar__group:has(> .cherrie-overflow),
+.cherrie-bottom-sheet[data-filter-bar-sheet] .cherrie-filter-bar__group:has(> .cherrie-overflow) { flex-wrap: wrap; }
 .cherrie-filter-bar__sheet .cherrie-filter-bar__group > .cherrie-overflow,
-.cherrie-filter-bar__sheet .cherrie-filter-bar__group > .cherrie-overflow :is(.cherrie-overflow__track, .cherrie-overflow__panel, .cherrie-overflow__panel-list) { display: contents; }
-.cherrie-filter-bar__sheet .cherrie-filter-bar__group > .cherrie-overflow .cherrie-overflow__more { display: none; }
+.cherrie-bottom-sheet[data-filter-bar-sheet] .cherrie-filter-bar__group > .cherrie-overflow,
+.cherrie-filter-bar__sheet .cherrie-filter-bar__group > .cherrie-overflow :is(.cherrie-overflow__track, .cherrie-overflow__panel, .cherrie-overflow__panel-list),
+.cherrie-bottom-sheet[data-filter-bar-sheet] .cherrie-filter-bar__group > .cherrie-overflow :is(.cherrie-overflow__track, .cherrie-overflow__panel, .cherrie-overflow__panel-list) { display: contents; }
+.cherrie-filter-bar__sheet .cherrie-filter-bar__group > .cherrie-overflow .cherrie-overflow__more,
+.cherrie-bottom-sheet[data-filter-bar-sheet] .cherrie-filter-bar__group > .cherrie-overflow .cherrie-overflow__more { display: none; }
 .cherrie-filter-bar__sheet-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--cherrie-space-8); }
 
 /* 주의 띠: 목록 위에 「봐야 할 것 n」과 그것만 보는 칩 하나. 0 이면 그리지 않는다 */

@@ -21,6 +21,7 @@ import { list, rowList, treeList } from '../../src/headless/core/index.js';
 import { sameValue } from '../../src/headless/core/values.js';
 import { multiSelect } from '../../src/headless/core/multi-select.js';
 import { select } from '../../src/headless/core/select.js';
+import { filterBar } from '../../src/headless/core/filter-bar.js';
 // 7단계 묶음 D(탐색·쪽 틀)
 import { tabs as navTabs, accordion as navAccordion, stepper as navStepper, pagination as navPagination, sidebar as navSidebar, mobileMenu as navMobileMenu, topNav as navTopNav, scrollArea as navScrollArea } from '../../src/headless/core/index.js';
 import { pageItems } from '../../src/headless/core/pagination.js';
@@ -3564,6 +3565,74 @@ test('OverflowList: 제어 중인 count 는 잰 폭은 남기고 개수·옮기�
   assert.deepEqual(m.takeRequests(), [{ name: 'count', value: 3 }]);
   m.send({ type: '$control', name: 'count', value: 3 });
   assert.equal(m.props('more').attrs['aria-label'], '항목 1개 더 보기');
+});
+
+/* ── FilterBar(0.2 7단계, PR #118 반대 검토 10) ── */
+const fbGroups = () => [{ key: 'a', narrow: 'sheet', pressed: 1, changed: 0, picked: 0 }, { key: 'b', narrow: 'sheet', pressed: 0, changed: 2, picked: 1 }, { key: 'c', narrow: '', pressed: 5, changed: 0, picked: 0 }];
+const mkFb = (options = {}) => filterBar.create({ name: 'filter-bar', options: { sheet: '', sheetFound: true, sheetMade: true, sheetBody: 0, ...options }, ids: {}, items: { group: fbGroups() } });
+
+test('FilterBar: 「필터 N」은 접는 묶음만 센다. 단추를 누르면 접는 묶음만 시트 몸으로 옮기고, 닫히면 되돌린다', () => {
+  const m = mkFb();
+  m.connect();
+  const t = m.props('toggle');
+  assert.equal(t.attrs['aria-pressed'], 'true');
+  assert.deepEqual(m.children('toggle')[1].children, ['필터 4'], 'c(접지 않는 묶음)의 5 는 세지 않는다');
+  fire(m, 'toggle', 'click', ev(), info({ items: { group: fbGroups() } }));
+  const fx = m.takeEffects();
+  assert.deepEqual(fx.map(f => [f.type, f.target.key]), [['move', 'a'], ['move', 'b']]);
+  assert.equal(m.api.isOpen(), true);
+  fire(m, 'sheet', 'close');
+  assert.deepEqual(m.takeEffects().map(f => [f.type, f.target.key]), [['move-back', 'a'], ['move-back', 'b']]);
+});
+
+test('FilterBar 초기화: 첫 박자에 기억(mark)·기본 칩·처음 값·MultiSelect 지우기 부탁을 내고, 둘째 박자는 기억한 칩 가운데서만 누른다. 시계 이름은 늘 같다', () => {
+  const m = mkFb();
+  m.connect();
+  m.api.reset();
+  const fx = m.takeEffects();
+  const perGroup = ['mark', 'pick', 'restore-default', 'restore-default', 'restore-default', 'request'];
+  assert.deepEqual(types(fx), ['unmark', ...perGroup, ...perGroup, 'timer']);
+  const req = fx.find(f => f.type === 'request');
+  assert.deepEqual(req.event, { type: 'clear' });
+  const mark = fx.find(f => f.type === 'mark'), timer = fx.at(-1);
+  assert.equal(timer.ms, 0);
+  assert.equal(timer.id, mark.id, '시계와 기억은 같은 이름');
+  assert.ok(!fx.some(f => f.type === 'remember-focus' || f.type === 'restore-focus'), '초점은 건드리지 않는다');
+  // 빨리 두 번: 같은 이름의 시계라 실행기가 앞 것을 갈아 끼운다
+  m.api.reset();
+  assert.equal(m.takeEffects().at(-1).id, timer.id);
+  m.send(timer.then);
+  const rest = m.takeEffects();
+  assert.deepEqual(types(rest), ['pick', 'pick', 'unmark']);
+  assert.ok(rest.filter(f => f.type === 'pick').every(f => f.among === mark.id), '둘째 박자는 첫 박자에 기억한 칩만 누른다(그 사이 사용자가 누른 칩은 존중)');
+});
+
+test('FilterBar: 연결 층이 적은 data-sheet(코어가 지은 id)를 다시 읽어도 작성자 값으로 보지 않는다($options 되울림)', () => {
+  const m = mkFb();
+  m.connect();
+  const made = m.props('root').attrs['data-sheet'];
+  assert.ok(made, '작성자가 주지 않으면 지은 id 를 적는다');
+  const s0 = m.getState();
+  m.send({ type: '$options', options: { sheet: made, sheetFound: true, sheetMade: true, sheetBody: 1 } });
+  assert.equal(m.props('root').attrs['data-sheet'], made, '되울림 뒤에도 계속 적는다');
+  assert.equal(m.getState().given, s0.given);
+});
+
+test('FilterBar: 작성자 시트에는 표지(data-filter-bar-sheet="author")를 달고, 몸(data-cherrie-part="body")이 없으면 열지 않고 알린다', () => {
+  const ok = mkFb({ sheet: 'my', sheetMade: false, sheetBody: 1 });
+  ok.connect();
+  assert.equal(ok.props('sheet').attrs['data-filter-bar-sheet'], 'author');
+  assert.equal(ok.props('toggle').attrs['data-cherrie-open'], 'my');
+  fire(ok, 'toggle', 'click');
+  assert.deepEqual(ok.takeEffects().map(f => [f.type, f.into && f.into.$part, f.into && f.into.key]), [['move', 'sheet', '[data-cherrie-part="body"]'], ['move', 'sheet', '[data-cherrie-part="body"]']]);
+  const bad = mkFb({ sheet: 'my', sheetMade: false, sheetBody: 0 });
+  bad.connect();
+  assert.equal(bad.props('toggle').attrs['data-cherrie-open'], null, '바닥 시트 부품이 열지 않게 여는 단추 표지를 떼어 둔다');
+  fire(bad, 'toggle', 'click');
+  const fx = bad.takeEffects();
+  assert.deepEqual(types(fx), ['warn']);
+  assert.match(fx[0].message, /data-cherrie-part="body"/);
+  assert.equal(bad.api.isOpen(), false);
 });
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);
 if (failed.length) process.exitCode = 1;

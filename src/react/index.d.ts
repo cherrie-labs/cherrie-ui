@@ -381,6 +381,19 @@ export declare const FieldValidate: ((props: ProviderProps<{ invalid(...args: un
   Headless: HeadlessComponent;
 };
 
+export declare const FilterBar: ((props: ProviderProps<{ open(...args: unknown[]): unknown; close(...args: unknown[]): unknown; reset(...args: unknown[]): unknown; count(...args: unknown[]): unknown; isOpen(...args: unknown[]): unknown }> & { sheet?: string; sheetFound?: boolean; sheetMade?: boolean; sheetBody?: string }) => React.ReactElement) & {
+  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Search: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Group: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Label: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Separator: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"hr"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["hr"]>>;
+  Actions: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  ActionLabel: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Reset: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  useApi(): { open(...args: unknown[]): unknown; close(...args: unknown[]): unknown; reset(...args: unknown[]): unknown; count(...args: unknown[]): unknown; isOpen(...args: unknown[]): unknown } | null;
+  Headless: HeadlessComponent;
+};
+
 export declare const FormLayout: ((props: ProviderProps<{ showSummary(...args: unknown[]): unknown; hideSummary(...args: unknown[]): unknown; focusField(...args: unknown[]): unknown }> & {  }) => React.ReactElement) & {
   Root: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"form">, "orientation"> & { as?: React.ElementType; orientation?: "horizontal" } & React.RefAttributes<HTMLElementTagNameMap["form"]>>;
   Summary: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;

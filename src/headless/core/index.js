@@ -130,3 +130,8 @@ specs.push(bottomSheet);
 import { overflowList } from "./overflow-list.js";
 export { overflowList };
 specs.push(overflowList);
+
+/* 7단계 FilterBar: 좁은 폭에서 거르기 묶음을 바닥 시트로 접는 도구 줄 */
+import { filterBar } from "./filter-bar.js";
+export { filterBar };
+specs.push(filterBar);

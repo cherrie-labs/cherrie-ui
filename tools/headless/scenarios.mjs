@@ -23,7 +23,8 @@ export function observe() {
     active: name(active),
     activedescendant: ad ? name(document.getElementById(ad)) : null,
     dialogs: [...document.querySelectorAll('dialog')].filter(d => d.open).map(d => ({
-      id: d.id,
+      // 연결 층이 지은 id(cherrie- 로 시작: 옛 FilterBar 시트는 문서 차례 번호, 헤드리스는 코어 공용 번호)는 두 쪽이 다르게 지으므로 이름표로 적는다
+      id: d.id && !d.id.startsWith('cherrie-') ? d.id : `(지은 id)${d.getAttribute('aria-label') || (d.getAttribute('aria-labelledby') && document.getElementById(d.getAttribute('aria-labelledby')) ? document.getElementById(d.getAttribute('aria-labelledby')).textContent.trim() : '')}`,
       closing: d.hasAttribute('data-closing'),
       under: d.getAttribute('data-under') === 'true' || d.hasAttribute('data-under'),
       level: d.getAttribute('data-level')
@@ -151,7 +152,7 @@ export function observe() {
     sheets: [...document.querySelectorAll('[data-cherrie="bottom-sheet"]')].filter(d => d.open).map(d => {
       const panel = d.querySelector('.cherrie-bottom-sheet__panel'), body = d.querySelector('.cherrie-bottom-sheet__body');
       const title = d.getAttribute('aria-labelledby') && document.getElementById(d.getAttribute('aria-labelledby'));
-      const label = d.matches('.cherrie-select__sheet') && title ? `title:${title.textContent.trim()}` : d.id;
+      const label = (d.matches('.cherrie-select__sheet') || d.id.startsWith('cherrie-')) && title ? `title:${title.textContent.trim()}` : d.id;
       return `${label}|${d.getAttribute('data-snap')}|y=${panel ? panel.style.getPropertyValue('--_y') : ''}|${d.hasAttribute('data-dragging') ? 'dragging' : ''}|top=${body ? body.getAttribute('data-at-top') : ''}`;
     }),
     // 7단계 묶음 B(float): 떠 있는 층·알림. 미리보기의 정지 그림(inert·aria-hidden)은 빼고 움직이는 예만 본다
@@ -258,6 +259,23 @@ export function observe() {
       if (!own.length && el.style && el.style.clip === 'rect(0px, 0px, 0px, 0px)' && el.style.position === 'absolute') own.push('cherrie-sr-only');
       return own.length ? `${el.localName}.${own.sort().join('.')}` : null;
     }).filter(Boolean),
+    // FilterBar: 바마다 자식 차례(묶음은 이름표, 「필터 N」 단추는 글자·눌림), 시트 몸으로 옮겨 간 묶음과 그 안의 칸 값.
+    // 「필터 N」 단추가 가리키는 시트(aria-controls)와 바의 data-sheet 가 같은지도 본다(id 값은 두 쪽이 다르게 짓는다)
+    filterBars: [...document.querySelectorAll('.cherrie-filter-bar')].filter(b => b.hasAttribute('data-sheet') || b.querySelector(':scope > [data-narrow], :scope > [data-cherrie-holder] > [data-narrow]')).map(b => {
+      const toggle = b.querySelector(':scope > .cherrie-filter-bar__sheet-toggle');
+      // React·Vue 는 옮길 수 있는 묶음을 그릇(data-cherrie-holder, display: contents)에 그리고 제자리 표시(data-cherrie-anchor, 숨김)를 둔다.
+      // 화면에 차지하는 자리가 없는 연결 층 구조라 건너 본다
+      const flat = el => [...el.children].flatMap(c => (c.hasAttribute('data-cherrie-anchor') ? [] : c.hasAttribute('data-cherrie-holder') ? [...c.children] : [c]));
+      const sheet = b.getAttribute('data-sheet') ? document.getElementById(b.getAttribute('data-sheet')) : null;
+      const kid = c => (c === toggle ? `[${c.textContent.trim()}|${c.getAttribute('aria-pressed')}|${c.getAttribute('aria-haspopup')}]` : c.getAttribute('aria-label') || c.className.split(' ').filter(x => x.startsWith('cherrie-filter-bar__'))[0] || c.localName);
+      const vals = g => [...g.querySelectorAll('select, input')].map(i => (i.type === 'checkbox' || i.type === 'radio' ? `${i.checked}` : i.value)).join(',');
+      return {
+        kids: flat(b).map(kid),
+        linked: toggle ? toggle.getAttribute('aria-controls') === b.getAttribute('data-sheet') : null,
+        sheet: sheet ? { open: sheet.open, body: [...sheet.querySelectorAll('.cherrie-bottom-sheet__body')].flatMap(flat).map(g => `${g.getAttribute('aria-label')}:${vals(g)}`) } : null,
+        values: [...b.querySelectorAll('.cherrie-filter-bar__group')].map(vals).join('|')
+      };
+    }),
     // MultiSelect: 태그(넘친 태그 표시), +N, 숨은 칸, 자리 글자, 지우기 단추
     multi: [...document.querySelectorAll('[data-cherrie="multi-select"]')].map(r => {
       const input = r.querySelector('input:not([type=hidden])');
@@ -272,7 +290,8 @@ export function observe() {
       return `${sel.id}=${sel.value}|${t ? `${t.textContent.trim()}${t.querySelector('[data-placeholder]') ? '+ph' : ''}${t.disabled ? '+dis' : ''}|${t.getAttribute('aria-labelledby') ? 'named' : '-'}` : '-'}`;
     }),
     // 열린 대화상자 안 입력 칸의 자리 글(CommandPalette 의 단계 안 「… 안에서 검색」과 맨 위로 돌아온 처음 값)
-    dialogHints: [...document.querySelectorAll('dialog[open] input[placeholder]')].map(i => `${i.closest('dialog').id}:${i.placeholder}`)
+    // 연결 층이 지은 시트 id(cherrie- 로 시작)는 두 쪽이 다르게 지으므로 적지 않는다(위 dialogs 와 같은 규칙)
+    dialogHints: [...document.querySelectorAll('dialog[open] input[placeholder]')].map(i => `${i.closest('dialog').id.startsWith('cherrie-') ? '(지은 id)' : i.closest('dialog').id}:${i.placeholder}`)
   };
 }
 
@@ -526,6 +545,43 @@ PAGES.SelectProgrammatic = { before: '/components/Select/preview.html', after: '
 PAGES.SelectInSheet = PAGES.SelectSheet;
 // 입력 부품 묶음(0.2 7단계 input): 클래스 자국에서 떼고 보는 클래스(input/registry.mjs)
 for (const [n, list] of Object.entries(INPUT_CLASS_STRIP)) PAGES[n] = { ...(PAGES[n] || {}), classStrip: list };
+
+// FilterBar: 390px 폭(바가 좁은 배치라 「필터 N」 단추가 보인다)
+PAGES.FilterBar = { before: '/components/FilterBar/preview.html', after: '/components/FilterBar/headless.html', width: 390, height: 844 };
+
+/** FilterBar 「주문 도구」 바에 접는 묶음 하나를 더 붙인다. 옛 스크립트는 붙을 때의 묶음만 알므로, 바를 문서에서 뺀 뒤(detachOrderBar, 한 틱 뒤)
+    묶음을 더해 다시 넣어 두 쪽 모두 처음부터 붙인다: 선택 상자·체크 칸·슬라이더·MultiSelect(기본값과 다르게 바꾼 수를 센다). React 쪽은 window.pvAddFilterControls */
+function detachOrderBar() {
+  // 바를 빼면 그 안의 초점이 body 로 떨어진다. React 쪽(빼지 않는다)도 같게 초점을 먼저 놓는다
+  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  if (window.pvAddFilterControls) return;
+  const bar = document.querySelector('[aria-label="주문 도구"]');
+  window.pvDetached = { bar, parent: bar.parentNode, next: bar.nextSibling };
+  bar.remove();
+}
+function addFilterControls() {
+  if (window.pvAddFilterControls) { window.pvAddFilterControls(); return; }
+  const { bar, parent, next } = window.pvDetached;
+  const actions = bar.querySelector(':scope > .cherrie-filter-bar__actions');
+  actions.insertAdjacentHTML('beforebegin', '<div class="cherrie-filter-bar__group" role="group" aria-label="조건" data-narrow="sheet">'
+    + '<span class="cherrie-filter-bar__label">조건</span>'
+    + '<select aria-label="창고"><option selected>전체 창고</option><option>서울</option><option>부산</option></select>'
+    + '<label class="cherrie-checkbox"><input type="checkbox" aria-label="재고 있음만"> 재고 있음만</label>'
+    + '<input type="range" min="0" max="100" value="50" aria-label="최소 금액">'
+    + '<div class="cherrie-multi-select" data-cherrie="multi-select" id="fb-ms-root"><div class="cherrie-multi-select__control"><div class="cherrie-multi-select__tags">'
+    + '<input class="cherrie-multi-select__input" id="fb-ms" type="text" placeholder="택배사" aria-label="택배사"></div></div>'
+    + '<select class="cherrie-multi-select__source" hidden multiple><option value="c0">한진</option><option value="c1">우체국</option><option value="c2">로젠</option></select></div>'
+    + '</div>');
+  parent.insertBefore(bar, next);
+}
+
+/** 슬라이더 값을 사용자가 옮긴 것처럼 바꾼다(input·change) */
+const slide = (sel, v) => p => p.evaluate(([s, val]) => {
+  const r = document.querySelector(s);
+  r.value = val;
+  r.dispatchEvent(new Event('input', { bubbles: true }));
+  r.dispatchEvent(new Event('change', { bubbles: true }));
+}, [sel, v]);
 
 /** 시트 꼴 대화상자(cherrie-overlay--sheet + data-sheet-form) 안에 Select 하나를 붙인다 */
 function addSheetDialog() {
@@ -903,6 +959,24 @@ export const SCENARIOS = {
     ['시트 꼴 대화상자를 붙이고 연다', async p => { await p.evaluate(addSheetDialog); await p.waitForTimeout(200); await p.tap('#sh-open'); }, { wait: 500 }],
     ['안의 Select 를 누르면 시트가 아니라 팝업 목록', p => p.tap('#sh-sel-trigger'), { wait: 500, shot: true }],
     ['Esc 로 목록만 닫는다', press('Escape'), { wait: 300 }]
+  ],
+  // FilterBar(390px): 「필터 N」 단추, 묶음을 시트로 옮기기·되돌리기, 수 세기, 초기화
+  FilterBar: [
+    ['처음: 접는 묶음이 있는 바에만 「필터」 단추가 선다', () => {}, { shot: true }],
+    ['「주문 도구」의 「필터」를 누르면 두 묶음이 시트 몸으로 옮겨 가고 시트가 열린다', click('[aria-label="주문 도구"] .cherrie-filter-bar__sheet-toggle'), { wait: 500, shot: true }],
+    ['시트 안의 칩 「결제 완료」를 누르면 「필터 1」', click('dialog[open] >> text=결제 완료')],
+    ['「카드」도 누르면 「필터 2」', click('dialog[open] >> text=카드')],
+    ['「초기화」를 누르면 기본 칩으로 돌아가 「필터」', click('dialog[open] [data-filter-reset]')],
+    ['「배송 중」을 누르고 「결과 보기」로 닫으면 묶음이 제자리로 돌아오고 「필터 1」', async p => { await p.click('dialog[open] >> text=배송 중'); await p.click('dialog[open] >> text=결과 보기'); }, { wait: 500, shot: true }],
+    ['다시 열고 Esc 로 닫는다', async p => { await p.click('[aria-label="주문 도구"] .cherrie-filter-bar__sheet-toggle'); await p.waitForTimeout(500); await p.keyboard.press('Escape'); }, { wait: 500 }],
+    ['선택 상자·체크 칸·슬라이더·MultiSelect 를 든 묶음을 더 붙인다', async p => { await p.evaluate(detachOrderBar); await p.waitForTimeout(50); await p.evaluate(addFilterControls); }, { wait: 200 }],
+    ['열고 선택 상자를 바꾸면 수가 는다', async p => { await p.click('[aria-label="주문 도구"] .cherrie-filter-bar__sheet-toggle'); await p.waitForTimeout(500); await p.selectOption('dialog[open] select[aria-label="창고"]', { label: '부산' }); }],
+    ['체크 칸을 켠다', p => p.check('dialog[open] input[aria-label="재고 있음만"]')],
+    ['슬라이더를 옮긴다', slide('dialog[open] input[type=range]', '80')],
+    ['MultiSelect 에서 하나 고른다', async p => { await p.click('#fb-ms'); await p.waitForTimeout(200); await p.click('[role="option"] >> text=우체국'); }, { wait: 200 }],
+    ['「초기화」는 칩·선택 상자·체크 칸·슬라이더·MultiSelect 를 모두 처음 값으로', click('dialog[open] [data-filter-reset]'), { wait: 200 }],
+    ['머리의 닫기 단추로 닫는다', click('dialog[open] [aria-label="닫기"]'), { wait: 500 }],
+    ['「할 일 도구」 바의 「필터」를 열고 칩을 누른 뒤 닫는다', async p => { await p.click('[aria-label="할 일 도구"] .cherrie-filter-bar__sheet-toggle'); await p.waitForTimeout(500); await p.click('dialog[open] >> text=막힘'); await p.click('dialog[open] >> text=결과 보기'); }, { wait: 500, shot: true }]
   ],
   // 반대 검토에서 나온 경계 장면
   Edge: [

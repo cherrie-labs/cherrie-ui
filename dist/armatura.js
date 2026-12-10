@@ -1355,7 +1355,7 @@ window.Cherrie = Cherrie;
 /* ── bottom-sheet.js ── */
 /* BottomSheet — 휴대폰 아래에서 올라오는 시트. 높이 단계(half·full), 끌어 내려 닫기, 본문 스크롤과 끌기 구분.
    마크업: <dialog class="cherrie-bottom-sheet" id="id" data-cherrie="bottom-sheet" data-snap="half" aria-labelledby="…">
-             <section class="cherrie-bottom-sheet__panel"> 손잡이(button.__grabber) · __head · __body </section></dialog>
+             <section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel"> 손잡이(button.__grabber) · __head · __body </section></dialog>
    <dialog> 의 showModal() 로 열린다. 바깥 비활성·포커스 가두기·연 요소로 복귀는 브라우저가 한다.
    여는 단추 data-cherrie-open="id", 닫는 단추 data-cherrie-close. cherrie-bottom-sheet--adaptive 는 768px 이상에서 가운데 상자로 보인다. */
 (() => {
@@ -8545,10 +8545,10 @@ window.Cherrie = Cherrie;
     sheet.setAttribute("data-snap", "half");
     sheet.setAttribute("aria-labelledby", `${id}-title`);
     sheet.setAttribute("data-filter-bar-sheet", "");
-    sheet.innerHTML = `<section class="cherrie-bottom-sheet__panel"><button type="button" class="cherrie-bottom-sheet__grabber"></button>`
-      + `<div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title" id="${id}-title">필터</h2>`
+    sheet.innerHTML = `<section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel"><button type="button" class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber"></button>`
+      + `<div class="cherrie-bottom-sheet__head" data-cherrie-part="head"><h2 class="cherrie-bottom-sheet__title" id="${id}-title">필터</h2>`
       + `<button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close>${CLOSE_ICON}</button></div>`
-      + `<div class="cherrie-bottom-sheet__body"></div>`
+      + `<div class="cherrie-bottom-sheet__body" data-cherrie-part="body"></div>`
       + `<div class="cherrie-bottom-sheet__foot"><div class="cherrie-filter-bar__sheet-actions">`
       + `<button type="button" class="cherrie-btn cherrie-btn--secondary" data-filter-reset>초기화</button>`
       + `<button type="button" class="cherrie-btn cherrie-btn--primary" data-cherrie-close>결과 보기</button>`
@@ -11415,10 +11415,10 @@ window.Cherrie = Cherrie;
       // 시트 높이는 항목 수에 맞춘다(select.css). 화면 절반을 넘으면 절반에서 멈추고 끌어 올리면 전체가 된다
       sheet.setAttribute("data-fit", "");
       const title = (select.labels && select.labels[0] ? select.labels[0].textContent : select.getAttribute("aria-label") || "").trim() || "고르기";
-      sheet.innerHTML = '<section class="cherrie-bottom-sheet__panel"><button type="button" class="cherrie-bottom-sheet__grabber"></button>'
-        + '<div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title"></h2>'
+      sheet.innerHTML = '<section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel"><button type="button" class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber"></button>'
+        + '<div class="cherrie-bottom-sheet__head" data-cherrie-part="head"><h2 class="cherrie-bottom-sheet__title"></h2>'
         + '<button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>'
-        + '<div class="cherrie-bottom-sheet__body"></div></section>';
+        + '<div class="cherrie-bottom-sheet__body" data-cherrie-part="body"></div></section>';
       const h = sheet.querySelector(".cherrie-bottom-sheet__title");
       h.id = `${sid}-title`;
       h.textContent = title;
