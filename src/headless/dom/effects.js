@@ -6,7 +6,9 @@
 /** @typedef {import("../core/contract").Ref} Ref */
 /** @typedef {import("../core/contract").MachineEvent} MachineEvent */
 import { asOwnWrite } from "./own-write.js";
-import { moveInto as moveMarked, moveBack } from "./move.js";
+import { moveInto as moveMarked, moveBack, holderOf } from "./move.js";
+import { baselineOf } from "./baseline.js";
+import { REQUEST_EVENT } from "./request.js";
 
 /** Tab 으로 갈 수 있는 요소. 지금 src/js 의 Cherrie.focus.selector 와 같다 */
 
@@ -77,36 +79,41 @@ function topModal(doc) {
 const EXIT_FALLBACK_MS = 600;
 
 /**
- * 폼 조작부를 처음 값(defaultSelected·defaultChecked·defaultValue)으로 되돌린다. 바뀐 것만 사용자 입력처럼 사건을 낸다:
- * select·체크 칸·라디오는 change, 그 밖의 칸은 input 다음 change. 계약 변경(0.2 7단계 FilterBar)
+ * 폼 조작부를 처음 값으로 되돌린다(처음 값은 연결 층이 정한다, dom/baseline.js). 바뀐 것만 사용자 입력처럼 바꾼다:
+ * 체크 칸·라디오는 실제로 누르고(click. React 의 onChange 는 click 을 듣는다), select 는 고름을 바꾸고 change,
+ * 그 밖의 칸은 원형 setter 로 값을 넣고 input 다음 change(React 가 기억한 값을 건너 onChange 가 한 번 불린다). 계약 변경(0.2 7단계 FilterBar)
  * @param {Element} target
+ * @param {import("./baseline.js").BaselineMode} mode
  */
-function restoreDefault(target) {
+function restoreDefault(target, mode) {
   const View = target.ownerDocument.defaultView;
   if (!View) return;
   const fire = (/** @type {string} */ name) => target.dispatchEvent(new View.Event(name, { bubbles: true }));
+  const base = baselineOf(target, mode);
   // 요소 종류는 살아 있는 값으로 가른다(다른 창의 요소도 같게). 선택 상자만 selectedOptions, 입력 칸·글 칸만 defaultValue 와 setRangeText 가 함께 있다
   if ("selectedOptions" in target) {
     const opts = [.../** @type {HTMLSelectElement} */ (target).options];
-    if (!opts.some(o => o.selected !== o.defaultSelected)) return;
-    opts.forEach(o => { o.selected = o.defaultSelected; });
+    if (!opts.some((o, i) => o.selected !== !!base.selected[i])) return;
+    opts.forEach((o, i) => { o.selected = !!base.selected[i]; });
     fire("change");
     return;
   }
   if (!("defaultValue" in target) || !("setRangeText" in target)) return;
   const el = /** @type {HTMLInputElement} */ (target);
-  // 원형의 setter 로 넣는다(React 가 기억한 값과 견주어 사건을 버리지 않게. fill 효과와 같은 까닭)
   const proto = Object.getPrototypeOf(el);
   if (el.type === "checkbox" || el.type === "radio") {
-    if (el.checked === el.defaultChecked) return;
+    if (el.checked === base.checked) return;
+    // 누르면 바뀌는 쪽이면 누른다. 켜진 라디오는 눌러도 꺼지지 않으므로(처음에 고른 라디오가 없던 묶음) 값만 끄고 change 를 낸다
+    if (el.type === "checkbox" || base.checked) { el.click(); return; }
     const d = Object.getOwnPropertyDescriptor(proto, "checked");
-    if (d && d.set) d.set.call(el, el.defaultChecked); else el.checked = el.defaultChecked;
+    if (d && d.set) d.set.call(el, false); else el.checked = false;
     fire("change");
     return;
   }
-  if (el.value === el.defaultValue) return;
+  if (el.value === base.value) return;
+  // 원형의 setter 로 넣는다(React 가 기억한 값과 견주어 사건을 버리지 않게. fill 효과와 같은 까닭)
   const d = Object.getOwnPropertyDescriptor(proto, "value");
-  if (d && d.set) d.set.call(el, el.defaultValue); else el.value = el.defaultValue;
+  if (d && d.set) d.set.call(el, base.value); else el.value = base.value;
   fire("input");
   fire("change");
 }
@@ -117,10 +124,12 @@ function restoreDefault(target) {
  *   send: (event: MachineEvent) => void,
  *   ownsDom?: boolean,
  *   sendTo?: (root: Element, event: MachineEvent) => boolean,
+ *   baseline?: import("./baseline.js").BaselineMode,
  * }} io
  *   ownsDom: 연결 층이 요소 자리를 직접 다룬다(바닐라). 참일 때만 요소를 옮기는 효과(into-modal·place)를 한다.
  *   React·Vue 는 요소 자리를 프레임워크가 쥐므로 거짓이고, into-modal 은 then 만 보낸다.
  *   sendTo: 같은 부품의 다른 뿌리 root 의 기계에 사건을 보낸다(바닐라). 보냈으면 참
+ *   baseline: restore-default 가 되돌릴 처음 값(바닐라 "default" 기본값, React·Vue "first". dom/baseline.js)
  */
 export function createEffectRunner(io) {
   if (typeof document !== "undefined") watchModals(document);
@@ -136,8 +145,21 @@ export function createEffectRunner(io) {
   const watchers = new Map();
   /** @type {Map<string, () => void>} listen 효과의 떼기 */
   const listeners = new Map();
-  /** @type {Set<Element>} move 효과로 옮겨 가 있는 요소 */
+  /** @type {Set<Element>} move 효과로 옮겨 가 있는 요소(그릇이면 그릇) */
   const moved = new Set();
+  /** @type {Map<Element, Element>} 옮긴 요소 → 옮겨 간 곳이 든 dialog. 떼면 열린 채 남지 않게 닫는다 */
+  const hosts = new Map();
+  /** @type {Map<string, Set<Element>>} mark 효과가 기억한 요소(id → 요소들) */
+  const marked = new Map();
+  /** restore-default 가 되돌릴 처음 값 */
+  const baseline = io.baseline || "default";
+  /**
+   * move 가 실제로 옮길 노드. 프레임워크가 그린 요소는 연결 층의 그릇(포털 대상)을 옮긴다. 그릇이 없으면 요소를 직접 다루는
+   * 연결 층(바닐라)일 때만 요소를 옮긴다(프레임워크가 쥔 요소를 옮기면 그 프레임워크의 다음 그리기가 깨진다)
+   * @param {Element} el
+   * @returns {Element | null}
+   */
+  const movable = el => holderOf(el) || (io.ownsDom ? el : null);
   let dead = false;
 
   /** @param {Ref | null | undefined} r @returns {any} */
@@ -649,24 +671,60 @@ export function createEffectRunner(io) {
         // 다음 pick 효과가 본다). 계약 변경(0.2 7단계 FilterBar)
         if (fx.select) {
           const sel = fx.select;
-          all(fx.target).flatMap(t => [...t.querySelectorAll(sel)]).forEach(el => { if (!dead) el.click(); });
+          const among = fx.among ? marked.get(fx.among) || new Set() : null;
+          all(fx.target).flatMap(t => [...t.querySelectorAll(sel)]).filter(el => !among || among.has(el)).forEach(el => { if (!dead) el.click(); });
           return;
         }
         const el = one(fx.target);
         if (el) el.click();
         return;
       }
+      case "mark": {
+        const set = marked.get(fx.id) || new Set();
+        all(fx.target).forEach(t => t.querySelectorAll(fx.select).forEach((/** @type {Element} */ el) => set.add(el)));
+        marked.set(fx.id, set);
+        return;
+      }
+      case "unmark":
+        marked.delete(fx.id);
+        return;
+      case "warn":
+        if (typeof console !== "undefined") console.warn(`Cherrie: ${fx.message}`);
+        return;
+      case "request": {
+        // 다른 부품의 뿌리에 사건을 부탁한다. 받는 연결 층이 그 부품 명세의 requests 에 든 사건만 그 기계에 보낸다
+        const roots = fx.select ? all(fx.target).flatMap(t => [...t.querySelectorAll(fx.select)]) : all(fx.target);
+        roots.forEach(el => {
+          const View = el.ownerDocument.defaultView;
+          if (View) el.dispatchEvent(new View.CustomEvent(REQUEST_EVENT, { detail: fx.event }));
+        });
+        return;
+      }
       case "restore-default":
-        all(fx.target).flatMap(t => (fx.select ? [...t.querySelectorAll(fx.select)] : [t])).forEach(restoreDefault);
+        all(fx.target).flatMap(t => (fx.select ? [...t.querySelectorAll(fx.select)] : [t])).forEach(el => { if (!dead) restoreDefault(el, baseline); });
         return;
       case "move": {
         const into = one(fx.into);
         if (!into) return;
-        all(fx.target).forEach(el => { if (moveMarked(el, into)) moved.add(el); });
+        all(fx.target).forEach(el => {
+          const node = movable(el);
+          if (!node || !moveMarked(node, into)) return;
+          moved.add(node);
+          // 옮겨 간 곳이 든 네이티브 dialog(showModal 이 있는 요소)
+          /** @type {Element | null} */
+          let host = into;
+          while (host && !("showModal" in host)) host = host.parentElement;
+          if (host) hosts.set(node, host); else hosts.delete(node);
+        });
         return;
       }
       case "move-back":
-        all(fx.target).forEach(el => { moveBack(el); moved.delete(el); });
+        all(fx.target).forEach(el => {
+          const node = movable(el) || el;
+          moveBack(node);
+          moved.delete(node);
+          hosts.delete(node);
+        });
         return;
       case "fill": {
         // 사용자가 친 것처럼 글자를 넣는다: value 를 바꾸고 input·change 를 낸다(다른 부품이 품은 칸의 글자를 바꿀 때)
@@ -868,9 +926,14 @@ export function createEffectRunner(io) {
       [...watchers.keys()].forEach(stopWatch);
       [...listeners.values()].forEach(off => off());
       remembered.clear();
-      // 옮긴 요소는 떼어질 때 원래 자리로 되돌린다(옮겨 간 곳 — 연결 층이 만든 시트 — 과 함께 지워지지 않게)
+      // 옮긴 요소는 떼어질 때 원래 자리로 되돌린다(옮겨 간 곳 — 연결 층이 만든 시트 — 과 함께 지워지지 않게).
+      // 옮겨 간 곳이 든 dialog 가 열려 있으면 닫는다(작성자가 둔 시트가 빈 채 열려 남지 않게. 옛 스크립트의 정리와 같다)
+      const open = new Set([...hosts.values()].filter(d => /** @type {HTMLDialogElement} */ (d).open));
       moved.forEach(el => moveBack(el));
       moved.clear();
+      hosts.clear();
+      marked.clear();
+      open.forEach(d => { if (d.isConnected) /** @type {HTMLDialogElement} */ (d).close(); });
     }
   };
 }

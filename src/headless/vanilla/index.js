@@ -14,6 +14,7 @@ import { eventFacts } from "../dom/facts.js";
 import { liveItems, readsAll } from "../dom/live.js";
 import { ownWrite } from "../dom/own-write.js";
 import { isMoved } from "../dom/move.js";
+import { listenRequests } from "../dom/request.js";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("../core/contract").Machine} Machine */
@@ -40,6 +41,7 @@ import { isMoved } from "../dom/move.js";
  *   again: boolean,
  *   off: () => void,
  *   disconnect: () => void,
+ *   offRequests: () => void,
  *   runner: ReturnType<typeof createEffectRunner>,
  * }} Instance
  */
@@ -443,6 +445,8 @@ export function start(specs, opts = {}) {
       }
     });
     inst.off = inst.machine.subscribe(() => flush(inst));
+    // 다른 부품이 효과 request 로 보낸 부탁(명세의 requests 에 든 사건만). 계약 변경(0.2 7단계 FilterBar 반대 검토)
+    inst.offRequests = listenRequests(spec, root, e => inst.machine.send(e));
     // 바깥(공유 저장소)을 구독하는 일은 붙일 때 한다
     inst.disconnect = inst.machine.connect();
     watchValues(inst);
@@ -452,6 +456,7 @@ export function start(specs, opts = {}) {
 
   function unmount(inst) {
     unwatchValues(inst);
+    inst.offRequests();
     inst.disconnect();
     inst.off();
     inst.runner.destroy();

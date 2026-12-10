@@ -88,7 +88,7 @@ const FilterBarReset = defineComponent({
   }
 });
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(sheet, sheetFound, sheetMade)·v-model 값(없음)·on<사건> 을 받는다 */
+/** 공급자. DOM 을 그리지 않는다. 옵션(sheet, sheetFound, sheetMade, sheetBody)·v-model 값(없음)·on<사건> 을 받는다 */
 export const FilterBar = defineComponent({
   name: "FilterBar",
   inheritAttrs: false,

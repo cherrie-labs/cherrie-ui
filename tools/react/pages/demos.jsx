@@ -2045,7 +2045,7 @@ function FilterBarDemo() {
       </section>
       <section data-example="390px 틀">
         <div className="pv-cap">390px 틀 — 첫 줄에 [검색 칸][필터 N][동작 아이콘]만 남는다. 「필터」를 누르면 칩이 아래 시트로 옮겨 간다</div>
-        {/* 「주문 도구」 시트는 CherrieRoot 의 층 그릇으로, 「할 일 도구」 시트는 바 부모 끝으로 포털한다(두 자리를 함께 시험) */}
+        {/* 「주문 도구」는 CherrieRoot 안, 「할 일 도구」는 밖이다. 두 시트 모두 document.body 로 포털한다 */}
         <CherrieRoot>
         <div className="pv-narrow">
           <FilterBar>

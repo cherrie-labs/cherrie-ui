@@ -41,6 +41,9 @@ const App = defineComponent({
     const extra = ref(false);
     // 바닐라 쪽은 바를 뺐다 넣는 사이에 더한다. Vue 는 상태를 바꾸고 그려질 때까지 기다리지 않는다(장면이 다음 걸음 전에 기다린다)
     window.pvAddFilterControls = () => { extra.value = true; return nextTick(); };
+    // 경계(PR #118 반대 검토 1): 시트가 열린 채 「결제 수단」을 끄고, 옮겨 간 묶음 앞에 새 묶음을 넣는다. 묶음에 key 를 준다(없으면 Vue 가 자리 차례로 짝지어 옮겨 간 묶음의 인스턴스를 새 묶음에 다시 쓴다)
+    const pay = ref(true), front = ref(false);
+    window.pvFilterEdge = { hidePay: () => { pay.value = false; return nextTick(); }, front: () => { front.value = true; return nextTick(); } };
     return () => h('div', { class: 'pv-stack' }, [
       h('section', { 'data-example': '찾기 · 거르기 · 동작' }, [
         h('div', { class: 'pv-cap' }, '찾기 · 거르기 ←16→ … 동작은 오른쪽 끝'),
@@ -66,8 +69,9 @@ const App = defineComponent({
         h('div', { class: 'pv-cap' }, '390px 틀 — 첫 줄에 [검색 칸][필터 N][동작 아이콘]만 남는다. 「필터」를 누르면 칩이 아래 시트로 옮겨 간다'),
         h('div', { class: 'pv-narrow' }, [h(FilterBar, null, () => [h(FilterBar.Root, { 'aria-label': '주문 도구' }, () => [
           search('주문 찾기', '주문 찾기'),
-          h(FilterBar.Group, { class: 'cherrie-tag-group', 'aria-label': '상태', 'data-narrow': 'sheet' }, () => [h(FilterChips, { items: [['전체', '412'], ['결제 완료', '38'], ['배송 준비', '21'], ['배송 중', '57'], ['배송 완료', '270'], ['취소', '14'], ['반품', '12']] })]),
-          h(FilterBar.Group, { class: 'cherrie-tag-group', 'aria-label': '결제 수단', 'data-narrow': 'sheet' }, () => [h(FilterBar.Label, null, () => '결제 수단'), h(FilterChips, { items: [['전체'], ['카드'], ['계좌 이체'], ['간편 결제']] })]),
+          ...(front.value ? [h(FilterBar.Group, { key: 'front', class: 'cherrie-tag-group', 'aria-label': '앞', 'data-narrow': 'sheet' }, () => [h(FilterChips, { items: [['모두'], ['새것']] })])] : []),
+          h(FilterBar.Group, { key: 'state', class: 'cherrie-tag-group', 'aria-label': '상태', 'data-narrow': 'sheet' }, () => [h(FilterChips, { items: [['전체', '412'], ['결제 완료', '38'], ['배송 준비', '21'], ['배송 중', '57'], ['배송 완료', '270'], ['취소', '14'], ['반품', '12']] })]),
+          ...(pay.value ? [h(FilterBar.Group, { key: 'pay', class: 'cherrie-tag-group', 'aria-label': '결제 수단', 'data-narrow': 'sheet' }, () => [h(FilterBar.Label, null, () => '결제 수단'), h(FilterChips, { items: [['전체'], ['카드'], ['계좌 이체'], ['간편 결제']] })])] : []),
           ...(extra.value ? [controls()] : []),
           h(FilterBar.Actions, null, () => [exportBtn()])
         ])])])
@@ -76,5 +80,7 @@ const App = defineComponent({
   }
 });
 
-createApp(App).mount('#root');
+const app = createApp(App);
+app.config.errorHandler = e => console.error(`Vue 오류: ${e && /** @type {Error} */ (e).message}`);
+app.mount('#root');
 setTimeout(() => document.documentElement.setAttribute('data-react-ready', ''), 50);

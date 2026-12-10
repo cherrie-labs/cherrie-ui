@@ -16,6 +16,7 @@ import { harness, SCENARIOS } from '../headless/scenarios.mjs';
 import { INPUT_REACT } from '../headless/input/registry.mjs';
 import { auditInput } from './audit-input.mjs';
 import { checkEdgeInput } from './edge-input.mjs';
+import { checkFilterBarEdge } from './filterbar-edge.mjs';
 import { build, OUT } from './build.mjs';
 import { createServer } from './serve.mjs';
 
@@ -203,8 +204,8 @@ try {
     }
   }
 
-  /* 1-2. FilterBar 시트의 포털 자리: <CherrieRoot> 안이면 층 그릇(data-cherrie-layer), 밖이면 바 부모 끝. 둘 다 React 뿌리 그릇 안이라
-     시트로 옮긴 칩의 onClick 이 산다(장면 견주기가 그 동작을 본다). React 내부 표시에 기대지 않는다(React 18·19) */
+  /* 1-2. FilterBar 시트의 포털 자리: <CherrieRoot> 안팎 모두 document.body(바 부모의 글꼴·정렬을 물려받지 않는다). 층 그릇은 없다.
+     React 포털 안 사건은 React 나무를 따라 올라오므로 시트로 옮긴 칩의 onClick 이 산다(장면 견주기가 그 동작을 본다) */
   if ((want('compare') || want('portal')) && REACT_SCENARIOS.some(([n]) => n === 'FilterBar')) {
     for (const [q, label] of [['', 'React 19'], ['?react=18', 'React 18']]) {
       const { page, errors } = await open(`/components/FilterBar/react.html${q}`, { ready: 'html[data-react-ready]' });
@@ -213,13 +214,13 @@ try {
         const sheet = bar && document.getElementById(bar.getAttribute('data-sheet') || '');
         if (!sheet) return 'none';
         const inRoot = document.getElementById('root').contains(sheet);
-        return `${sheet.parentElement.hasAttribute('data-cherrie-layer') ? 'layer' : sheet.parentElement === bar.parentElement ? 'bar-parent' : 'other'}${inRoot ? '' : ':outside-root'}`;
+        return `${sheet.parentElement === document.body ? 'body' : 'other'}${inRoot ? ':inside-root' : ''}${document.querySelector('[data-cherrie-layer]') ? ':layer' : ''}`;
       }));
       await page.close();
       try {
-        assert.deepEqual(where, ['layer', 'bar-parent']);
+        assert.deepEqual(where, ['body', 'body']);
         assert.deepEqual(errors, []);
-        pass(`FilterBar 포털 자리(${label}) — CherrieRoot 안은 층 그릇, 밖은 바 부모 끝. 둘 다 React 뿌리 그릇 안`);
+        pass(`FilterBar 포털 자리(${label}) — CherrieRoot 안팎 모두 document.body, 층 그릇 없음`);
       } catch (e) { fail(`FilterBar 포털 자리(${label}): ${JSON.stringify(where)} ${errors.join(' ')}`); }
     }
   }
@@ -655,6 +656,12 @@ try {
     r.problems.forEach(p => fail(p));
     console.log(`${r.problems.length ? 'FAIL' : 'PASS'}: 입력 부품 제어 값 경계(React ${v}) — 확인 ${r.results.length}개`);
   }
+  // FilterBar 경계(PR #118 반대 검토 1·2·6): 시트 연 채 묶음 넣고 빼기, 제어 조작부 초기화, 꺼진 MultiSelect 지우기
+  for (const [v, q] of want('edge') || want('filterbar-edge') ? [['React 19', ''], ['React 18', '?react=18'], ['React 19 StrictMode', '?strict'], ['React 18 StrictMode', '?react=18&strict']] : []) {
+    const r = await checkFilterBarEdge(open, v, q);
+    r.problems.forEach(p => fail(p));
+    console.log(`${r.problems.length ? 'FAIL' : 'PASS'}: FilterBar 경계(${v}) — 확인 ${r.results.length}개`);
+  }
 
   /* 6. Vue 증명: Vue 연결 층 + Vue 틀로 만든 Dialog. 미리보기의 눌러 보는 두 예만 옮겼으므로(정적 「열린 모양」 예는 없다) 캡처는 견주지 않고 동작만 견준다 */
   if (want('vue')) {
@@ -666,6 +673,35 @@ try {
     if (!pickArg || pickArg.includes('FilterBar')) {
       const rf = await compare('FilterBar', SCENARIOS.FilterBar, { after: '/components/FilterBar/vue.html', ready: 'html[data-react-ready]', tag: '-vue' });
       report('FilterBar — Vue 3', rf);
+      // 경계(PR #118 반대 검토 1): 시트가 열린 채 묶음을 끄고 앞에 넣어도 Vue 가 쥔 요소의 자리는 바뀌지 않는다(그릇을 옮긴다)
+      const { page, errors } = await open('/components/FilterBar/vue.html', { ready: 'html[data-react-ready]' });
+      const at = () => page.evaluate(() => {
+        const bar = document.querySelector('[aria-label="주문 도구"]');
+        const sheet = document.getElementById(bar.getAttribute('data-sheet') || '');
+        const flat = el => [...el.children].flatMap(c => (c.hasAttribute('data-cherrie-anchor') ? [] : c.hasAttribute('data-cherrie-holder') ? [...c.children] : [c]));
+        const names = el => flat(el).filter(c => c.hasAttribute('data-narrow')).map(c => c.getAttribute('aria-label')).join();
+        const body = sheet && sheet.querySelector('[data-cherrie-part="body"]');
+        return `${names(bar)}/${body ? names(body) : ''}/${!!(sheet && sheet.open)}`;
+      });
+      const seen = [];
+      await page.evaluate(() => /** @type {HTMLElement} */ (document.querySelector('[aria-label="주문 도구"] [data-cherrie-part="toggle"]')).click());
+      await page.waitForTimeout(400);
+      seen.push(await at());
+      await page.evaluate(() => window.pvFilterEdge.hidePay());
+      await page.waitForTimeout(200);
+      seen.push(await at());
+      await page.evaluate(() => window.pvFilterEdge.front());
+      await page.waitForTimeout(200);
+      seen.push(await at());
+      await page.evaluate(() => { const b = document.querySelector('[aria-label="주문 도구"]'); /** @type {HTMLElement} */ (document.getElementById(b.getAttribute('data-sheet')).querySelector('[data-cherrie-close]')).click(); });
+      await page.waitForTimeout(500);
+      seen.push(await at());
+      await page.close();
+      try {
+        assert.deepEqual(seen, ['/상태,결제 수단/true', '/상태/true', '앞/상태/true', '앞,상태//false']);
+        assert.deepEqual(errors, []);
+        pass('FilterBar 경계(Vue 3) — 시트 연 채 묶음을 끄고 앞에 넣어도 오류 없이, 닫으면 Vue 가 그린 차례로 돌아온다');
+      } catch (e) { fail(`FilterBar 경계(Vue 3): ${JSON.stringify(seen)} ${errors.join(' ')}`); }
     }
     // 템플릿 꼴: 선언하지 않은 속성의 케밥 이름(default-open)과 값 없는 참(defaultOpen), v-model:open
     const { page: vp, errors: verr } = await open('/tools/react/vue-edge.html', { ready: 'html[data-react-ready]' });

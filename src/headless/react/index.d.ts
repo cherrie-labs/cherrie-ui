@@ -57,8 +57,7 @@ export declare function createComponent(spec: ComponentSpec, opts?: { decorate?:
 /**
  * 공유 저장소(서랍 쌓임 등)의 경계. 없으면 문서 하나에 저장소 하나다.
  * idPrefix 는 부위 id 앞에 붙는다. React 루트(섬)를 여럿 띄우면 섬마다 다른 값을 준다(서버 그리기의 identifierPrefix 와 같은 값).
- * 끝에 층 그릇(<div data-cherrie-layer style="display: contents">)을 그린다. 문서 body 에 만드는 부위(FilterBar 시트)를 그리로 포털한다.
- * 없으면 그 부위의 기준 요소 부모 끝으로 포털한다
+ * DOM 을 그리지 않는다. 문서 body 에 만드는 부위(FilterBar 시트)는 CherrieRoot 와 상관없이 document.body 로 포털한다
  */
 export declare function CherrieRoot(props: { children?: React.ReactNode; idPrefix?: string }): React.ReactElement;
 

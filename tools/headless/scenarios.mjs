@@ -163,15 +163,18 @@ export function observe() {
     }).filter(Boolean),
     // FilterBar: 바마다 자식 차례(묶음은 이름표, 「필터 N」 단추는 글자·눌림), 시트 몸으로 옮겨 간 묶음과 그 안의 칸 값.
     // 「필터 N」 단추가 가리키는 시트(aria-controls)와 바의 data-sheet 가 같은지도 본다(id 값은 두 쪽이 다르게 짓는다)
-    filterBars: [...document.querySelectorAll('.cherrie-filter-bar')].filter(b => b.hasAttribute('data-sheet') || b.querySelector(':scope > [data-narrow]')).map(b => {
+    filterBars: [...document.querySelectorAll('.cherrie-filter-bar')].filter(b => b.hasAttribute('data-sheet') || b.querySelector(':scope > [data-narrow], :scope > [data-cherrie-holder] > [data-narrow]')).map(b => {
       const toggle = b.querySelector(':scope > .cherrie-filter-bar__sheet-toggle');
+      // React·Vue 는 옮길 수 있는 묶음을 그릇(data-cherrie-holder, display: contents)에 그리고 제자리 표시(data-cherrie-anchor, 숨김)를 둔다.
+      // 화면에 차지하는 자리가 없는 연결 층 구조라 건너 본다
+      const flat = el => [...el.children].flatMap(c => (c.hasAttribute('data-cherrie-anchor') ? [] : c.hasAttribute('data-cherrie-holder') ? [...c.children] : [c]));
       const sheet = b.getAttribute('data-sheet') ? document.getElementById(b.getAttribute('data-sheet')) : null;
       const kid = c => (c === toggle ? `[${c.textContent.trim()}|${c.getAttribute('aria-pressed')}|${c.getAttribute('aria-haspopup')}]` : c.getAttribute('aria-label') || c.className.split(' ').filter(x => x.startsWith('cherrie-filter-bar__'))[0] || c.localName);
       const vals = g => [...g.querySelectorAll('select, input')].map(i => (i.type === 'checkbox' || i.type === 'radio' ? `${i.checked}` : i.value)).join(',');
       return {
-        kids: [...b.children].map(kid),
+        kids: flat(b).map(kid),
         linked: toggle ? toggle.getAttribute('aria-controls') === b.getAttribute('data-sheet') : null,
-        sheet: sheet ? { open: sheet.open, body: [...sheet.querySelectorAll('.cherrie-bottom-sheet__body > *')].map(g => `${g.getAttribute('aria-label')}:${vals(g)}`) } : null,
+        sheet: sheet ? { open: sheet.open, body: [...sheet.querySelectorAll('.cherrie-bottom-sheet__body')].flatMap(flat).map(g => `${g.getAttribute('aria-label')}:${vals(g)}`) } : null,
         values: [...b.querySelectorAll('.cherrie-filter-bar__group')].map(vals).join('|')
       };
     }),

@@ -272,7 +272,7 @@ export declare const FieldValidate: ((props: ProviderProps<{ invalid(...args: un
   Headless: HeadlessComponent;
 };
 
-export declare const FilterBar: ((props: ProviderProps<{ open(...args: unknown[]): unknown; close(...args: unknown[]): unknown; reset(...args: unknown[]): unknown; count(...args: unknown[]): unknown; isOpen(...args: unknown[]): unknown }> & { sheet?: string; sheetFound?: boolean; sheetMade?: boolean }) => React.ReactElement) & {
+export declare const FilterBar: ((props: ProviderProps<{ open(...args: unknown[]): unknown; close(...args: unknown[]): unknown; reset(...args: unknown[]): unknown; count(...args: unknown[]): unknown; isOpen(...args: unknown[]): unknown }> & { sheet?: string; sheetFound?: boolean; sheetMade?: boolean; sheetBody?: string }) => React.ReactElement) & {
   Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Search: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Group: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;

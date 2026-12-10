@@ -1,6 +1,8 @@
 /* 부위 찾기와 값 읽기 — 부품 명세(parts·options)의 자료만 보고 요소를 찾는다. 부품 이름으로 갈라지지 않는다.
    찾는 차례: 명세의 find 목록(role → 네이티브 요소 → Q9 속성 …), 그리고 [data-cherrie-part]. 클래스는 한 번도 읽지 않는다. */
 
+import { isChanged } from "../dom/baseline.js";
+
 /** @typedef {import("../core/contract").PartSpec} PartSpec */
 /** @typedef {import("../core/contract").Finder} Finder */
 /** @typedef {import("../core/contract").ReadSpec} ReadSpec */
@@ -123,34 +125,18 @@ export function findPart(root, name, spec, scope, claimedByInner, partEls) {
 }
 
 /**
- * 폼 조작부가 처음 값과 다른가(ReadSpec.changed). select 는 꺼지지 않았고 옵션 고름이 defaultSelected 와 다를 때,
- * 체크 칸·라디오는 처음에 꺼져 있다가 켜졌을 때, 그 밖의 칸은 꺼지지 않았고 value 가 defaultValue 와 다를 때
- * @param {Element} el
- */
-export function isChanged(el) {
-  // 요소 종류는 살아 있는 값으로 가른다(선택 상자만 selectedOptions, 입력 칸·글 칸만 defaultValue 가 있다)
-  if ("selectedOptions" in el) {
-    const s = /** @type {HTMLSelectElement} */ (el);
-    return !s.disabled && [...s.options].some(o => o.selected !== o.defaultSelected);
-  }
-  if (!("defaultValue" in el)) return false;
-  const i = /** @type {HTMLInputElement} */ (el);
-  if (i.type === "checkbox" || i.type === "radio") return i.checked && !i.defaultChecked;
-  return !i.disabled && i.value !== i.defaultValue;
-}
-
-/**
  * 값 하나 읽기
  * @param {ReadSpec} rs
  * @param {Element | null} el 기본 대상(옵션이면 root, 모음 항목이면 항목)
  * @param {(part: string) => Element | null} partEl
+ * @param {import("../dom/baseline.js").BaselineMode} [mode] changed 가 견줄 처음 값(바닐라 "default", React·Vue "first". dom/baseline.js)
  * @returns {unknown}
  */
-export function readValue(rs, el, partEl) {
+export function readValue(rs, el, partEl, mode = "default") {
   if (rs.any) {
     let last;
     for (const r of rs.any) {
-      last = readValue(r, el, partEl);
+      last = readValue(r, el, partEl, mode);
       if (last !== undefined && last !== null && last !== "" && last !== false) return last;
     }
     return rs.default !== undefined ? rs.default : last;
@@ -165,7 +151,7 @@ export function readValue(rs, el, partEl) {
   if (node && rs.count) {
     // 안쪽에서 선택자에 맞는 요소 수. changed 면 처음 값과 다른 폼 조작부만. 계약 변경(0.2 7단계 FilterBar)
     const hits = [...node.querySelectorAll(rs.count)];
-    return rs.changed ? hits.filter(isChanged).length : hits.length;
+    return rs.changed ? hits.filter(h => isChanged(h, mode)).length : hits.length;
   }
   if (node && rs.ancestor) node = node.closest(rs.ancestor);
   if (node && rs.descendant) node = node.querySelector(rs.descendant);

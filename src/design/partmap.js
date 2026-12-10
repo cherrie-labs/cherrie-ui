@@ -1740,7 +1740,7 @@ export const partmap = {
         "states": [
           "open"
         ],
-        "note": "「필터」 바닥 시트(<dialog data-cherrie=\"bottom-sheet\">). data-sheet 가 가리키는 시트가 없으면 헤드리스가 문서 body 끝에 만든다(React 는 CherrieRoot 층 그릇이나 바 부모 끝, Vue 는 body 로 포털). 접은 묶음이 몸으로 옮겨 온다"
+        "note": "「필터」 바닥 시트(<dialog data-cherrie=\"bottom-sheet\">). data-sheet 가 가리키는 시트가 없으면 헤드리스가 문서 body 끝에 만든다(React·Vue 는 body 로 포털). 접은 묶음이 몸으로 옮겨 온다"
       },
       "panel": {
         "vnode": true,
