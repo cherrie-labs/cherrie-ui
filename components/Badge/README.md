@@ -3,7 +3,7 @@
 ## 언제 쓰나
 
 - 항목의 현재 상태를 한눈에 알릴 때 쓴다: 완료·실패·검토 필요.
-- 아이콘이나 메뉴 옆에 읽지 않은 개수를 붙일 때 `ui-badge--count`를 쓴다.
+- 아이콘이나 메뉴 옆에 읽지 않은 개수를 붙일 때 `cherrie-badge--count`를 쓴다.
 
 ### 쓰지 않을 때
 
@@ -12,20 +12,20 @@
 ## 마크업
 
 ```html
-<span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>완료</span>
-<span class="ui-badge ui-badge--count" aria-label="읽지 않은 알림 3개">3</span>
+<span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>완료</span>
+<span class="cherrie-badge cherrie-badge--count" aria-label="읽지 않은 알림 3개">3</span>
 ```
 
-- 변형: 없음(중립), `ui-badge--success`·`--warning`·`--danger`·`--info`·`--accent`, 개수용 `--count`.
+- 변형: 없음(중립), `cherrie-badge--success`·`--cherrie-warning`·`--cherrie-danger`·`--cherrie-info`·`--cherrie-accent`, 개수용 `--count`.
 - 배지는 **읽기만 하는 표식**이다: 높이 22px, 모서리 `radius-xs`(4), 테두리 없이 옅은 바탕, 글자 500. 단추(모서리 8·테두리·28px 이상)보다 진해 보이지 않게 둔다. 개수 배지만 알약이다.
-- 모양 변형: `ui-badge--ring`은 「한 단계 남은 진행」(만드는 중·확인 대기)이다. 바탕 없이 테두리, 점은 속 빈 링이며 상태 변형과 함께 쓴다(`ui-badge--info ui-badge--ring`). `ui-badge--later`는 「이번 범위 밖」이다. 중립 바탕에 빗금 점이다. 새 상태 색을 만들지 않고 모양으로 가른다.
-- 옅은 변형 `ui-badge--subtle`은 상태 배지가 한 화면에 많을 때 쓴다. 바탕은 `surface-sunken`, 글자는 `text-2`이고 점만 상태색이다(`ui-badge--warning ui-badge--subtle`은 회색 바탕에 주황 점). 펼친 행(`ui-table__detail`)처럼 바탕이 이미 `surface-sunken`이면 바탕이 `surface`로 바뀐다. 기본 상태 배지는 상태별 옅은 바탕 그대로이고, `--subtle`은 수식어로만 붙인다.
-- 부분: `ui-badge__dot`은 상태의 진한 색을 따라가는 점이다. 아이콘을 넣으려면 `svg` 하나를 같은 자리에 둔다.
+- 모양 변형: `cherrie-badge--ring`은 「한 단계 남은 진행」(만드는 중·확인 대기)이다. 바탕 없이 테두리, 점은 속 빈 링이며 상태 변형과 함께 쓴다(`cherrie-badge--info cherrie-badge--ring`). `cherrie-badge--later`는 「이번 범위 밖」이다. 중립 바탕에 빗금 점이다. 새 상태 색을 만들지 않고 모양으로 가른다.
+- 옅은 변형 `cherrie-badge--subtle`은 상태 배지가 한 화면에 많을 때 쓴다. 바탕은 `surface-sunken`, 글자는 `text-2`이고 점만 상태색이다(`cherrie-badge--warning cherrie-badge--subtle`은 회색 바탕에 주황 점). 펼친 행(`cherrie-table__detail`)처럼 바탕이 이미 `surface-sunken`이면 바탕이 `surface`로 바뀐다. 기본 상태 배지는 상태별 옅은 바탕 그대로이고, `--subtle`은 수식어로만 붙인다.
+- 부분: `cherrie-badge__dot`은 상태의 진한 색을 따라가는 점이다. 아이콘을 넣으려면 `svg` 하나를 같은 자리에 둔다.
 - 색 뜻은 시스템 README의 상태 표를 따른다. `accent`는 새 기능처럼 강조할 때만 쓴다.
 
 ## 행동
 
-- 스크립트는 없다. 숫자가 바뀔 때 튀어나오게 하려면 개수 배지에 `Armatura.motion.replay(el, "is-popping")`을 부른다. 처음 그릴 때부터 튀게 하려면 `data-pop` 속성을 단다.
+- 스크립트는 없다. 숫자가 바뀔 때 튀어나오게 하려면 개수 배지에 `Cherrie.motion.replay(el, "is-popping")`을 부른다. 처음 그릴 때부터 튀게 하려면 `data-pop` 속성을 단다.
 
 ## 움직임
 
@@ -44,10 +44,10 @@
 - 같은 뜻에는 늘 같은 색을 쓴다.
 
 ```html
-<div class="ui-cluster ui-cluster--8">
-  <span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>완료</span>
-  <span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>대기</span>
-  <span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>실패</span>
+<div class="cherrie-cluster cherrie-cluster--8">
+  <span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>완료</span>
+  <span class="cherrie-badge cherrie-badge--warning"><span class="cherrie-badge__dot"></span>대기</span>
+  <span class="cherrie-badge cherrie-badge--danger"><span class="cherrie-badge__dot"></span>실패</span>
 </div>
 ```
 
@@ -58,22 +58,22 @@
 - 색만 다르고 글자가 같은 배지를 나란히 두지 않는다.
 
 ```html
-<div class="ui-cluster ui-cluster--8">
-  <span class="ui-badge ui-badge--success">디자인</span>
-  <span class="ui-badge ui-badge--danger">개발</span>
-  <span class="ui-badge ui-badge--warning">기획</span>
+<div class="cherrie-cluster cherrie-cluster--8">
+  <span class="cherrie-badge cherrie-badge--success">디자인</span>
+  <span class="cherrie-badge cherrie-badge--danger">개발</span>
+  <span class="cherrie-badge cherrie-badge--warning">기획</span>
 </div>
 ```
 
 ## 아이콘 단추 위 건수
 
 ```html
-<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="알림, 읽지 않은 알림 5개">
-  <i class="ui-icon" data-icon="bell"></i><span class="ui-badge ui-badge--count" aria-hidden="true">5</span>
+<button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="알림, 읽지 않은 알림 5개">
+  <i class="cherrie-icon" data-icon="bell"></i><span class="cherrie-badge cherrie-badge--count" aria-hidden="true">5</span>
 </button>
 ```
 
-- 아이콘 단추(`ui-btn--icon`) 안 마지막에 `ui-badge--count`를 넣으면 아이콘 오른쪽 위 모서리에 겹쳐 붙는다. 16px 원에 11px 600 숫자, 바탕색 2px 고리다. 배지의 왼쪽 아래 4×4px(고리까지 6px)만 16px 아이콘의 오른쪽 위 모서리에 겹쳐, 종·장바구니 윤곽이 대부분 보인다. 배지는 누름을 가로채지 않고, 단추의 누를 자리는 손가락 화면·600px 미만에서 44×44px다.
+- 아이콘 단추(`cherrie-btn--icon`) 안 마지막에 `cherrie-badge--count`를 넣으면 아이콘 오른쪽 위 모서리에 겹쳐 붙는다. 16px 원에 11px 600 숫자, 바탕색 2px 고리다. 배지의 왼쪽 아래 4×4px(고리까지 6px)만 16px 아이콘의 오른쪽 위 모서리에 겹쳐, 종·장바구니 윤곽이 대부분 보인다. 배지는 누름을 가로채지 않고, 단추의 누를 자리는 손가락 화면·600px 미만에서 44×44px다.
 - 건수는 단추 이름(`aria-label`)에 넣고 배지는 `aria-hidden`이다.
 
 ## 어두운 테마
@@ -82,5 +82,5 @@
 
 ## 좁은 폭과 넘침
 
-- 배지는 flex 항목이어도 줄어들지 않는다(`flex: none`). 칸이 배지보다 좁을 때만 글자가 말줄임표로 끝난다. 말줄임표가 붙도록 스크립트가 맨 글자를 `ui-badge__text`로 감싼다(마크업에 직접 써도 된다). 글자가 요소 사이에 흩어져 있으면 감싸지 않는다.
+- 배지는 flex 항목이어도 줄어들지 않는다(`flex: none`). 칸이 배지보다 좁을 때만 글자가 말줄임표로 끝난다. 말줄임표가 붙도록 스크립트가 맨 글자를 `cherrie-badge__text`로 감싼다(마크업에 직접 써도 된다). 글자가 요소 사이에 흩어져 있으면 감싸지 않는다.
 - 390px에서도 높이(22px)와 글자(`caption`)는 그대로다. `--subtle`도 같다.

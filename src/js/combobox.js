@@ -1,16 +1,16 @@
 /* Combobox — 검색되는 선택 상자 (WAI-ARIA combobox + listbox, 목록 자동 완성).
-   마크업: <div class="ui-combobox" data-ui="combobox" data-name="폼이름"> 안에 .ui-combobox__control > input.ui-combobox__input,
-   그리고 옵션 원천 <select class="ui-combobox__source" hidden>. 목록 상자는 listbox.js 가 준다. */
+   마크업: <div class="cherrie-combobox" data-cherrie="combobox" data-name="폼이름"> 안에 .cherrie-combobox__control > input.cherrie-combobox__input,
+   그리고 옵션 원천 <select class="cherrie-combobox__source" hidden>. 목록 상자는 listbox.js 가 준다. */
 (() => {
   const inst = new WeakMap();
   const kept = new WeakMap(); // 문서에서 빠질 때의 옵션(setOptions 로 받은 목록 포함)과 고른 값. 다시 붙으면 이어받는다
 
   function setup(root) {
-    const LB = Armatura.listbox;
-    const control = root.querySelector(".ui-combobox__control");
-    const input = root.querySelector(".ui-combobox__input");
+    const LB = Cherrie.listbox;
+    const control = root.querySelector(".cherrie-combobox__control");
+    const input = root.querySelector(".cherrie-combobox__input");
     if (!control || !input) return null;
-    const src = root.querySelector(".ui-combobox__source");
+    const src = root.querySelector(".cherrie-combobox__source");
     const isAsync = root.hasAttribute("data-async");
     const creatable = root.hasAttribute("data-creatable");
     const debounceMs = parseInt(root.getAttribute("data-debounce") || "150", 10);
@@ -44,18 +44,18 @@
     }
 
     const clear = document.createElement("button");
-    clear.type = "button"; clear.className = "ui-combobox__clear"; clear.tabIndex = -1; clear.hidden = true;
+    clear.type = "button"; clear.className = "cherrie-combobox__clear"; clear.tabIndex = -1; clear.hidden = true;
     clear.setAttribute("aria-label", "선택 지우기");
-    clear.appendChild(Armatura.icon("x", { weight: "bold" }));
+    clear.appendChild(Cherrie.icon("x", { weight: "bold" }));
     const toggle = document.createElement("button");
-    toggle.type = "button"; toggle.className = "ui-combobox__toggle"; toggle.tabIndex = -1;
+    toggle.type = "button"; toggle.className = "cherrie-combobox__toggle"; toggle.tabIndex = -1;
     toggle.setAttribute("aria-label", "목록 열기");
-    toggle.appendChild(Armatura.icon("caret-down", { weight: "bold" }));
+    toggle.appendChild(Cherrie.icon("caret-down", { weight: "bold" }));
     control.appendChild(clear);
     control.appendChild(toggle);
 
     const lb = LB.create({
-      input, anchor: root, id: `${input.id || `ui-cb-${Math.random().toString(36).slice(2, 7)}`}-list`,
+      input, anchor: root, id: `${input.id || `cherrie-cb-${Math.random().toString(36).slice(2, 7)}`}-list`,
       onOpen() { if (isAsync && !options.length && !loading) request(); renderList(); },
       onSelect: choose
     });
@@ -93,13 +93,13 @@
       root.setAttribute("data-loading", "");
       root.setAttribute("aria-busy", "true");
       if (lb.isOpen()) renderList();
-      root.dispatchEvent(new CustomEvent("ui-combobox:query", { bubbles: true, detail: { q: query() } }));
+      root.dispatchEvent(new CustomEvent("cherrie-combobox:query", { bubbles: true, detail: { q: query() } }));
     }
 
     function choose(opt, meta) {
       let o = opt;
       if (meta && meta.create) {
-        const ev = new CustomEvent("ui-combobox:create", { bubbles: true, cancelable: true, detail: { value: opt.value, label: opt.label } });
+        const ev = new CustomEvent("cherrie-combobox:create", { bubbles: true, cancelable: true, detail: { value: opt.value, label: opt.label } });
         if (!root.dispatchEvent(ev)) { dirty = false; lb.close(); return; }
         o = { value: opt.value, label: opt.label, created: true };
         if (!isAsync) options.push(o);
@@ -110,7 +110,7 @@
       sync();
       lb.close();
       hidden.dispatchEvent(new Event("change", { bubbles: true }));
-      root.dispatchEvent(new CustomEvent("ui-combobox:select", { bubbles: true, detail: { value: o.value, label: o.label, option: o, created: !!o.created } }));
+      root.dispatchEvent(new CustomEvent("cherrie-combobox:select", { bubbles: true, detail: { value: o.value, label: o.label, option: o, created: !!o.created } }));
     }
 
     function revert() {
@@ -125,7 +125,7 @@
       sync();
       if (had) {
         hidden.dispatchEvent(new Event("change", { bubbles: true }));
-        root.dispatchEvent(new CustomEvent("ui-combobox:select", { bubbles: true, detail: { value: "", label: "", option: null, created: false } }));
+        root.dispatchEvent(new CustomEvent("cherrie-combobox:select", { bubbles: true, detail: { value: "", label: "", option: null, created: false } }));
       }
       if (lb.isOpen()) { if (isAsync) request(); else renderList(); }
     }
@@ -136,7 +136,7 @@
       if (input.value === "" && sel) {
         sel = null;
         hidden.dispatchEvent(new Event("change", { bubbles: true }));
-        root.dispatchEvent(new CustomEvent("ui-combobox:select", { bubbles: true, detail: { value: "", label: "", option: null, created: false } }));
+        root.dispatchEvent(new CustomEvent("cherrie-combobox:select", { bubbles: true, detail: { value: "", label: "", option: null, created: false } }));
       }
       clear.hidden = !(sel || input.value);
       if (isAsync) {
@@ -240,21 +240,21 @@
   }
 
   function get(idOrEl) {
-    let t = Armatura.byId(idOrEl);
-    if (t && t.closest && !inst.get(t)) t = t.closest(".ui-combobox") || t;
-    if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
+    let t = Cherrie.byId(idOrEl);
+    if (t && t.closest && !inst.get(t)) t = t.closest(".cherrie-combobox") || t;
+    if (t && !inst.get(t)) Cherrie.init(t.parentNode || document);
     return t && inst.get(t);
   }
 
   /* 번들에서 이 파일이 listbox.js 보다 앞이라, 목록 상자가 준비된 뒤에 붙인다. */
-  Armatura.register("combobox", root => {
-    if (Armatura.listbox) return setup(root);
+  Cherrie.register("combobox", root => {
+    if (Cherrie.listbox) return setup(root);
     let cleanup = null, dead = false;
     Promise.resolve().then(() => { if (!dead) cleanup = setup(root); });
     return () => { dead = true; if (cleanup) cleanup(); };
   });
 
-  Armatura.combobox = {
+  Cherrie.combobox = {
     setOptions(el, list) { const a = get(el); if (a) a.setOptions(list); },
     setLoading(el, on) { const a = get(el); if (a) a.setLoading(on); },
     setValue(el, v, label) { const a = get(el); if (a) a.setValue(v, label); },

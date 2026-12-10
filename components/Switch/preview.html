@@ -9,44 +9,44 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--gap-section); }
-  .pv-set { display: grid; gap: var(--space-16); justify-items: start; }
-  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-16); }
-  .pv-col { display: grid; gap: var(--space-16); max-width: var(--bp-sm); }
-  .pv-cap { margin: 0 0 var(--space-8); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-stack { display: grid; gap: var(--cherrie-gap-section); }
+  .pv-set { display: grid; gap: var(--cherrie-space-16); justify-items: start; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-16); }
+  .pv-col { display: grid; gap: var(--cherrie-space-16); max-width: var(--cherrie-bp-sm); }
+  .pv-cap { margin: 0 0 var(--cherrie-space-8); font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Switch.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-stack">
   <section data-example="꺼짐 · 켜짐">
     <div class="pv-cap">꺼짐 · 켜짐</div>
     <div class="pv-row">
-    <label class="ui-switch"><input type="checkbox" role="switch"><span class="ui-switch__track"></span><span>꺼짐</span></label>
-    <label class="ui-switch"><input type="checkbox" role="switch" checked><span class="ui-switch__track"></span><span>켜짐</span></label>
+    <label class="cherrie-switch"><input type="checkbox" role="switch"><span class="cherrie-switch__track"></span><span>꺼짐</span></label>
+    <label class="cherrie-switch"><input type="checkbox" role="switch" checked><span class="cherrie-switch__track"></span><span>켜짐</span></label>
     </div>
   </section>
   <section data-example="바꿀 수 없음(disabled)">
     <div class="pv-cap">바꿀 수 없음(disabled)</div>
     <div class="pv-row">
-    <label class="ui-switch"><input type="checkbox" role="switch" disabled><span class="ui-switch__track"></span><span>꺼진 상태 (바꿀 수 없음)</span></label>
-    <label class="ui-switch"><input type="checkbox" role="switch" checked disabled><span class="ui-switch__track"></span><span>켜진 상태 (바꿀 수 없음)</span></label>
+    <label class="cherrie-switch"><input type="checkbox" role="switch" disabled><span class="cherrie-switch__track"></span><span>꺼진 상태 (바꿀 수 없음)</span></label>
+    <label class="cherrie-switch"><input type="checkbox" role="switch" checked disabled><span class="cherrie-switch__track"></span><span>켜진 상태 (바꿀 수 없음)</span></label>
     </div>
   </section>
   <section data-example="설정 목록">
     <div class="pv-cap">눌러 보기 — 설정 목록</div>
     <div class="pv-set">
-    <label class="ui-switch"><input type="checkbox" role="switch" checked><span class="ui-switch__track"></span><span>새 댓글 알림 받기</span></label>
-    <label class="ui-switch"><input type="checkbox" role="switch"><span class="ui-switch__track"></span><span>다크 모드</span></label>
+    <label class="cherrie-switch"><input type="checkbox" role="switch" checked><span class="cherrie-switch__track"></span><span>새 댓글 알림 받기</span></label>
+    <label class="cherrie-switch"><input type="checkbox" role="switch"><span class="cherrie-switch__track"></span><span>다크 모드</span></label>
     </div>
   </section>
   <section data-example="consumer 프리셋 아래">
     <div class="pv-cap">consumer 프리셋 아래 — 켠 트랙은 잉크(check-fill)이고 체리가 되지 않는다</div>
-    <div data-preset="consumer"><label class="ui-switch"><input type="checkbox" role="switch" checked><span class="ui-switch__track"></span><span>입고 알림 받기</span></label></div>
+    <div data-preset="consumer"><label class="cherrie-switch"><input type="checkbox" role="switch" checked><span class="cherrie-switch__track"></span><span>입고 알림 받기</span></label></div>
   </section>
 </div></body>
 </html>

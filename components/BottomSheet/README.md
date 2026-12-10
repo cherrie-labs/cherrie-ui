@@ -12,27 +12,27 @@
 ## 마크업
 
 ```html
-<button class="ui-btn ui-btn--primary" data-ui-open="sheet">공유하기</button>
-<dialog class="ui-bottom-sheet" id="sheet" data-ui="bottom-sheet" data-snap="half" aria-labelledby="sheet-t">
-  <section class="ui-bottom-sheet__panel">
-    <button class="ui-bottom-sheet__grabber"></button>
-    <div class="ui-bottom-sheet__head"><h2 class="ui-bottom-sheet__title" id="sheet-t">공유하기</h2>
-      <button class="ui-bottom-sheet__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button></div>
-    <div class="ui-bottom-sheet__body">…</div>
+<button class="cherrie-btn cherrie-btn--primary" data-cherrie-open="sheet">공유하기</button>
+<dialog class="cherrie-bottom-sheet" id="sheet" data-cherrie="bottom-sheet" data-snap="half" aria-labelledby="sheet-t">
+  <section class="cherrie-bottom-sheet__panel">
+    <button class="cherrie-bottom-sheet__grabber"></button>
+    <div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title" id="sheet-t">공유하기</h2>
+      <button class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>
+    <div class="cherrie-bottom-sheet__body">…</div>
   </section>
 </dialog>
 ```
 
-- `ui-bottom-sheet--adaptive`를 달면 폭 768px(`bp-md`) 이상에서 가운데 Dialog처럼 보이고 끌기와 손잡이가 사라진다.
+- `cherrie-bottom-sheet--adaptive`를 달면 폭 768px(`bp-md`) 이상에서 가운데 Dialog처럼 보이고 끌기와 손잡이가 사라진다.
 - 동작 단추는 본문 안에 둔다. 절반 높이에서는 시트 아래쪽이 화면 밖에 걸쳐 있다.
 
 ## 행동
 
-- 단계는 `data-snap="half|full"`. 손잡이를 누르거나 ↑↓를 누르면 바뀌고 `ui-bottom-sheet:snap`이 올라온다.
+- 단계는 `data-snap="half|full"`. 손잡이를 누르거나 ↑↓를 누르면 바뀌고 `cherrie-bottom-sheet:snap`이 올라온다.
 - 손잡이·머리를 끌 수 있다(pointer 이벤트). 끌기 중에는 transition이 꺼진다. 놓을 때 자리와 속도(200ms 뒤 예상 자리)로 전체·절반·닫힘 중 가까운 곳을 고른다. 전체에서는 한 번 내려서 곧바로 닫히지 않는다.
 - 본문이 맨 위(`scrollTop` 0)일 때만 본문에서 시작한 끌기가 시트를 움직인다. 아래로 끌면 시트가 내려가고, 절반일 때 위로 끌면 전체가 된다. 스크롤이 내려가 있으면 본문이 스크롤된다.
 - 막을 누르거나 Esc로 닫는다(`data-dismissible="false"`면 닫히지 않는다). 시트는 `<dialog>`이고 `showModal()`로 열려 뒤 문서는 브라우저가 비활성으로 두며, 닫으면 연 요소로 포커스가 돌아온다. 이름(`aria-labelledby`)은 `<dialog>`에 단다. 본문에 조작 요소가 없어 패널(`__panel`) 자체가 포커스를 받을 때는 윤곽을 그리지 않는다. 아래 여백은 `env(safe-area-inset-bottom)`을 더한다.
-- 명령형: `Armatura.bottomSheet.open(el)`, `close(el)`, `snap(el, "full")`.
+- 명령형: `Cherrie.bottomSheet.open(el)`, `close(el)`, `snap(el, "full")`.
 
 ## 움직임
 
@@ -48,12 +48,12 @@
 - 긴 목록은 본문에서 스크롤되게 둔다.
 
 ```html
-<section class="ui-bottom-sheet__panel" aria-label="공유하기">
-  <div class="ui-bottom-sheet__head">
-    <h2 class="ui-bottom-sheet__title">공유하기</h2>
-    <button type="button" class="ui-bottom-sheet__close" aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
+<section class="cherrie-bottom-sheet__panel" aria-label="공유하기">
+  <div class="cherrie-bottom-sheet__head">
+    <h2 class="cherrie-bottom-sheet__title">공유하기</h2>
+    <button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button>
   </div>
-  <div class="ui-bottom-sheet__body">링크 복사 · 메일 · 메시지</div>
+  <div class="cherrie-bottom-sheet__body">링크 복사 · 메일 · 메시지</div>
 </section>
 ```
 
@@ -63,29 +63,29 @@
 - 본문 안 가로 스크롤 영역을 `data-no-drag` 없이 두지 않는다. 시트 끌기와 겹친다.
 
 ```html
-<div class="ui-stack ui-stack--8">
-  <section class="ui-bottom-sheet__panel" aria-label="공유하기">
-    <div class="ui-bottom-sheet__head"><h2 class="ui-bottom-sheet__title">공유하기</h2></div>
+<div class="cherrie-stack cherrie-stack--8">
+  <section class="cherrie-bottom-sheet__panel" aria-label="공유하기">
+    <div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title">공유하기</h2></div>
   </section>
-  <section class="ui-bottom-sheet__panel" aria-label="받는 사람 고르기">
-    <div class="ui-bottom-sheet__head"><h2 class="ui-bottom-sheet__title">받는 사람 고르기</h2></div>
+  <section class="cherrie-bottom-sheet__panel" aria-label="받는 사람 고르기">
+    <div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title">받는 사람 고르기</h2></div>
   </section>
 </div>
 ```
 
 ## 좁은 폭과 넘침
 
-- 합계·주 동작처럼 늘 보여야 하는 것은 패널의 마지막 자식 `ui-bottom-sheet__foot`에 둔다. 본문(`__body`)만 스크롤하고 바닥은 고정된다. 바닥은 위 구분선, 안쪽 여백 16px, 화면 아래 안전 영역 여백을 갖고, 안의 단추는 높이 `control-lg`(48px)다. 시트가 화면 밖에 걸친 만큼(`--_y`)은 바닥이 아래 여백으로 맡아 단추가 화면 안에 보인다.
+- 합계·주 동작처럼 늘 보여야 하는 것은 패널의 마지막 자식 `cherrie-bottom-sheet__foot`에 둔다. 본문(`__body`)만 스크롤하고 바닥은 고정된다. 바닥은 위 구분선, 안쪽 여백 16px, 화면 아래 안전 영역 여백을 갖고, 안의 단추는 높이 `control-lg`(48px)다. 시트가 화면 밖에 걸친 만큼(`--_y`)은 바닥이 아래 여백으로 맡아 단추가 화면 안에 보인다.
 
   ```html
-  <section class="ui-bottom-sheet__panel" aria-labelledby="t">
-    <button class="ui-bottom-sheet__grabber" aria-label="시트 높이 바꾸기"></button>
-    <div class="ui-bottom-sheet__head">…</div>
-    <div class="ui-bottom-sheet__body ui-stack ui-stack--24">옵션·수량…</div>
-    <div class="ui-bottom-sheet__foot">
-      <div class="ui-cluster">합계 <strong>32,000원</strong></div>
-      <button class="ui-btn ui-btn--primary ui-btn--block">장바구니에 담기</button>
+  <section class="cherrie-bottom-sheet__panel" aria-labelledby="t">
+    <button class="cherrie-bottom-sheet__grabber" aria-label="시트 높이 바꾸기"></button>
+    <div class="cherrie-bottom-sheet__head">…</div>
+    <div class="cherrie-bottom-sheet__body cherrie-stack cherrie-stack--24">옵션·수량…</div>
+    <div class="cherrie-bottom-sheet__foot">
+      <div class="cherrie-cluster">합계 <strong>32,000원</strong></div>
+      <button class="cherrie-btn cherrie-btn--primary cherrie-btn--block">장바구니에 담기</button>
     </div>
   </section>
   ```
-- 본문에 `ui-stack`을 같이 붙여도 자식이 눌리지 않는다(Stack 의 자식은 줄어들지 않는다). 넘치면 본문이 스크롤한다.
+- 본문에 `cherrie-stack`을 같이 붙여도 자식이 눌리지 않는다(Stack 의 자식은 줄어들지 않는다). 넘치면 본문이 스크롤한다.

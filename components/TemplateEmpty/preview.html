@@ -5,72 +5,72 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 480px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-device { height: calc(100vh - 2 * var(--cherrie-space-16)); min-height: 480px; border: 1px solid var(--cherrie-border-strong); border-radius: var(--cherrie-radius-lg); overflow: hidden; }
   /* 옆에 체크리스트가 있는 빈 상태는 왼쪽 정렬이다. 가운데 정렬로 두면 왼쪽 정렬인 체크리스트·도움말 링크와 시작선이 세 갈래가 된다.
      안쪽 여백도 0 이라 아이콘 원 윗선이 옆 절 제목 윗선과, 글자 시작이 쪽 시작선과 맞는다 */
   .pv-start { justify-items: start; text-align: start; padding: 0; }
-  .pv-start .ui-empty__actions { justify-content: flex-start; }
-  .pv-help { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-24); margin-top: var(--space-16); }
+  .pv-start .cherrie-empty__actions { justify-content: flex-start; }
+  .pv-help { display: flex; flex-wrap: wrap; gap: var(--cherrie-space-8) var(--cherrie-space-24); margin-top: var(--cherrie-space-16); }
 </style><!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/templates/Empty.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-device">
-<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell">
-  <a class="ui-app-shell__skip" href="#em-main">본문으로 건너뛰기</a>
-  <div class="ui-app-shell__grid">
-    <div class="ui-app-shell__side">
-      <nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">
-        <p class="ui-sidebar__brand">서비스 이름</p>
-        <div class="ui-sidebar__group"><ul class="ui-sidebar__list">
-  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="house"></i><span class="ui-sidebar__label">홈</span></a></li>
-  <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="folder" data-weight="fill"></i><span class="ui-sidebar__label">프로젝트</span></a></li>
-  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="users"></i><span class="ui-sidebar__label">팀원</span></a></li>
-  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="gear"></i><span class="ui-sidebar__label">설정</span></a></li>
+<div class="cherrie-app-shell cherrie-app-shell--rail" data-cherrie="app-shell">
+  <a class="cherrie-app-shell__skip" href="#em-main">본문으로 건너뛰기</a>
+  <div class="cherrie-app-shell__grid">
+    <div class="cherrie-app-shell__side">
+      <nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="주 메뉴">
+        <p class="cherrie-sidebar__brand">서비스 이름</p>
+        <div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list">
+  <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="house"></i><span class="cherrie-sidebar__label">홈</span></a></li>
+  <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><i class="cherrie-icon" data-icon="folder" data-weight="fill"></i><span class="cherrie-sidebar__label">프로젝트</span></a></li>
+  <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="users"></i><span class="cherrie-sidebar__label">팀원</span></a></li>
+  <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="gear"></i><span class="cherrie-sidebar__label">설정</span></a></li>
 </ul></div>
       </nav>
     </div>
-    <header class="ui-app-shell__top">
-      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="em-nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
-      <h1 class="ui-app-shell__title">프로젝트</h1>
-      <div class="ui-app-shell__spacer"></div>
-      <div class="ui-app-shell__actions"><span class="ui-avatar ui-avatar--sm" role="img" aria-label="김하늘">김</span></div>
+    <header class="cherrie-app-shell__top">
+      <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-app-shell__menu" data-cherrie-open="em-nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="cherrie-icon" data-icon="list"></i></button>
+      <h1 class="cherrie-app-shell__title">프로젝트</h1>
+      <div class="cherrie-app-shell__spacer"></div>
+      <div class="cherrie-app-shell__actions"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="김하늘">김</span></div>
     </header>
-    <main class="ui-app-shell__main" id="em-main" tabindex="-1">
-      <div class="ui-page">
-        <div class="ui-grid ui-grid--auto ui-grid--gap-section ui-grid--top" style="--_min: 320px">
-          <section class="ui-empty pv-start" aria-labelledby="em-t">
-            <div class="ui-empty__mark"><i class="ui-icon" data-icon="tray"></i></div>
-            <h2 class="ui-empty__title" id="em-t">아직 프로젝트가 없습니다</h2>
-            <p class="ui-empty__text">프로젝트를 만들면 작업과 파일을 한곳에 모아 볼 수 있습니다.</p>
-            <div class="ui-empty__actions">
-              <button type="button" class="ui-btn ui-btn--primary" id="em-new"><i class="ui-icon" data-icon="plus"></i>새 프로젝트</button>
-              <button type="button" class="ui-btn ui-btn--secondary">파일 가져오기</button>
+    <main class="cherrie-app-shell__main" id="em-main" tabindex="-1">
+      <div class="cherrie-page">
+        <div class="cherrie-grid cherrie-grid--auto cherrie-grid--gap-section cherrie-grid--top" style="--_min: 320px">
+          <section class="cherrie-empty pv-start" aria-labelledby="em-t">
+            <div class="cherrie-empty__mark"><i class="cherrie-icon" data-icon="tray"></i></div>
+            <h2 class="cherrie-empty__title" id="em-t">아직 프로젝트가 없습니다</h2>
+            <p class="cherrie-empty__text">프로젝트를 만들면 작업과 파일을 한곳에 모아 볼 수 있습니다.</p>
+            <div class="cherrie-empty__actions">
+              <button type="button" class="cherrie-btn cherrie-btn--primary" id="em-new"><i class="cherrie-icon" data-icon="plus"></i>새 프로젝트</button>
+              <button type="button" class="cherrie-btn cherrie-btn--secondary">파일 가져오기</button>
             </div>
             <nav class="pv-help" aria-label="도움말">
-              <a class="ui-link" href="#">시작 가이드</a>
-              <a class="ui-link ui-link--external" href="#" target="_blank" rel="noopener">도움말 문서<span class="ui-link__ext" aria-hidden="true">↗</span><span class="ui-sr-only"> (새 탭에서 열림)</span></a>
-              <a class="ui-link" href="#">지원팀에 문의</a>
+              <a class="cherrie-link" href="#">시작 가이드</a>
+              <a class="cherrie-link cherrie-link--external" href="#" target="_blank" rel="noopener">도움말 문서<span class="cherrie-link__ext" aria-hidden="true">↗</span><span class="cherrie-sr-only"> (새 탭에서 열림)</span></a>
+              <a class="cherrie-link" href="#">지원팀에 문의</a>
             </nav>
           </section>
 
-          <section class="ui-section" aria-labelledby="em-s">
-            <div class="ui-section__header"><div class="ui-section__heading">
-              <div class="ui-section__titleline"><h2 class="ui-section__title" id="em-s">시작하기</h2><span class="ui-section__count" id="em-count">1 / 3</span></div>
-              <p class="ui-section__desc">세 단계를 마치면 바로 일을 시작할 수 있습니다.</p>
+          <section class="cherrie-section" aria-labelledby="em-s">
+            <div class="cherrie-section__header"><div class="cherrie-section__heading">
+              <div class="cherrie-section__titleline"><h2 class="cherrie-section__title" id="em-s">시작하기</h2><span class="cherrie-section__count" id="em-count">1 / 3</span></div>
+              <p class="cherrie-section__desc">세 단계를 마치면 바로 일을 시작할 수 있습니다.</p>
             </div></div>
-            <div class="ui-stack ui-stack--group">
-              <div class="ui-progress-field">
-                <div class="ui-progress-field__head"><span class="ui-progress-field__label" id="em-pl">준비 상태</span><span class="ui-progress-field__value" id="em-pv">33%</span></div>
-                <div class="ui-progress" id="em-bar" role="progressbar" aria-labelledby="em-pl" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33" style="--_v:.33"><div class="ui-progress__bar"></div></div>
+            <div class="cherrie-stack cherrie-stack--group">
+              <div class="cherrie-progress-field">
+                <div class="cherrie-progress-field__head"><span class="cherrie-progress-field__label" id="em-pl">준비 상태</span><span class="cherrie-progress-field__value" id="em-pv">33%</span></div>
+                <div class="cherrie-progress" id="em-bar" role="progressbar" aria-labelledby="em-pl" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33" style="--_v:.33"><div class="cherrie-progress__bar"></div></div>
               </div>
-              <ul class="ui-list ui-list--divided ui-list--card" id="em-steps">
-                <li><div class="ui-list__row"><label class="ui-check"><input type="checkbox" data-step checked><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="ui-check__text">프로필 입력하기<span class="ui-check__desc">이름과 사진을 채웁니다.</span></span></label></div></li>
-                <li><div class="ui-list__row"><label class="ui-check"><input type="checkbox" data-step><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="ui-check__text">팀원 초대하기<span class="ui-check__desc">이메일로 초대장을 보냅니다.</span></span></label></div></li>
-                <li><div class="ui-list__row"><label class="ui-check"><input type="checkbox" data-step><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="ui-check__text">첫 프로젝트 만들기<span class="ui-check__desc">이름만 정하면 만들 수 있습니다.</span></span></label></div></li>
+              <ul class="cherrie-list cherrie-list--divided cherrie-list--card" id="em-steps">
+                <li><div class="cherrie-list__row"><label class="cherrie-check"><input type="checkbox" data-step checked><span class="cherrie-check__box"><svg class="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="cherrie-check__text">프로필 입력하기<span class="cherrie-check__desc">이름과 사진을 채웁니다.</span></span></label></div></li>
+                <li><div class="cherrie-list__row"><label class="cherrie-check"><input type="checkbox" data-step><span class="cherrie-check__box"><svg class="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="cherrie-check__text">팀원 초대하기<span class="cherrie-check__desc">이메일로 초대장을 보냅니다.</span></span></label></div></li>
+                <li><div class="cherrie-list__row"><label class="cherrie-check"><input type="checkbox" data-step><span class="cherrie-check__box"><svg class="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="cherrie-check__text">첫 프로젝트 만들기<span class="cherrie-check__desc">이름만 정하면 만들 수 있습니다.</span></span></label></div></li>
               </ul>
             </div>
           </section>
@@ -78,14 +78,14 @@
       </div>
     </main>
   </div>
-  <dialog class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="em-nav" data-ui="drawer" aria-label="주 메뉴">
-    <section class="ui-drawer ui-drawer--left">
-      <div class="ui-drawer__head"><h2 class="ui-drawer__title">서비스 이름</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
-      <div class="ui-drawer__body"><nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴"><div class="ui-sidebar__group"><ul class="ui-sidebar__list">
-  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="house"></i><span class="ui-sidebar__label">홈</span></a></li>
-  <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="folder" data-weight="fill"></i><span class="ui-sidebar__label">프로젝트</span></a></li>
-  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="users"></i><span class="ui-sidebar__label">팀원</span></a></li>
-  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="gear"></i><span class="ui-sidebar__label">설정</span></a></li>
+  <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="em-nav" data-cherrie="drawer" aria-label="주 메뉴">
+    <section class="cherrie-drawer cherrie-drawer--left">
+      <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">서비스 이름</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
+      <div class="cherrie-drawer__body"><nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="주 메뉴"><div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list">
+  <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="house"></i><span class="cherrie-sidebar__label">홈</span></a></li>
+  <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><i class="cherrie-icon" data-icon="folder" data-weight="fill"></i><span class="cherrie-sidebar__label">프로젝트</span></a></li>
+  <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="users"></i><span class="cherrie-sidebar__label">팀원</span></a></li>
+  <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="gear"></i><span class="cherrie-sidebar__label">설정</span></a></li>
 </ul></div></nav></div>
     </section>
   </dialog>
@@ -102,18 +102,18 @@
       const n = boxes.filter(b => b.checked).length;
       const pct = Math.round(n / boxes.length * 100);
       bar.setAttribute("aria-valuenow", pct); bar.style.setProperty("--_v", n / boxes.length);
-      val.textContent = Armatura.format.percent(n / boxes.length);
+      val.textContent = Cherrie.format.percent(n / boxes.length);
       count.textContent = `${n} / ${boxes.length}`;
-      if (n === boxes.length && !done) { done = true; Armatura.toast.show({ tone: "success", title: "준비를 마쳤습니다", text: "이제 첫 프로젝트를 시작해 보세요." }); }
+      if (n === boxes.length && !done) { done = true; Cherrie.toast.show({ tone: "success", title: "준비를 마쳤습니다", text: "이제 첫 프로젝트를 시작해 보세요." }); }
       if (n < boxes.length) done = false;
     }
     boxes.forEach(b => { b.addEventListener("change", update); });
     document.getElementById("em-new").addEventListener("click", () => {
-      Armatura.toast.show({ tone: "info", title: "새 프로젝트 화면은 이 견본에 없습니다" });
+      Cherrie.toast.show({ tone: "info", title: "새 프로젝트 화면은 이 견본에 없습니다" });
     });
     update();
   }
-  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+  if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
 })();
 </script>
 </body></html>

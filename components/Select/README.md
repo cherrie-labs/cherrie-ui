@@ -13,22 +13,22 @@
 ## 마크업
 
 ```html
-<div class="ui-field">
-  <label class="ui-field__label" for="role">역할</label>
-  <div class="ui-select-wrap">
-    <select class="ui-select" id="role">
+<div class="cherrie-field">
+  <label class="cherrie-field__label" for="role">역할</label>
+  <div class="cherrie-select-wrap">
+    <select class="cherrie-select" id="role">
       <option>관리자</option>
       <option selected>편집자</option>
     </select>
-    <i class="ui-icon" data-icon="caret-down"></i>
+    <i class="cherrie-icon" data-icon="caret-down"></i>
   </div>
 </div>
 ```
 
-- `data-ui`를 달지 않는다. 스크립트(`select.js`)가 `select.ui-select`마다 한 번 붙는다. 스크립트가 나중에 그린 마크업 안의 칸에도 붙는다.
-- 화살표 아이콘은 `ui-select-wrap` 안에서 `select` 뒤에 둔다. 감싸개가 없으면 스크립트가 블록 감싸개(`div.ui-select-wrap`)와 화살표를 만든다. 그래서 글 줄 안에 둔 `select`도 제 줄을 차지한다.
-- 이름·도움말·오류는 `TextField`와 같은 `ui-field` 틀이다.
-- 작은 칸은 `ui-select--sm`, 큰 칸은 `ui-select--lg`다. 트리거가 같은 클래스를 받는다.
+- `data-cherrie`를 달지 않는다. 스크립트(`select.js`)가 `select.cherrie-select`마다 한 번 붙는다. 스크립트가 나중에 그린 마크업 안의 칸에도 붙는다.
+- 화살표 아이콘은 `cherrie-select-wrap` 안에서 `select` 뒤에 둔다. 감싸개가 없으면 스크립트가 블록 감싸개(`div.cherrie-select-wrap`)와 화살표를 만든다. 그래서 글 줄 안에 둔 `select`도 제 줄을 차지한다.
+- 이름·도움말·오류는 `TextField`와 같은 `cherrie-field` 틀이다.
+- 작은 칸은 `cherrie-select--sm`, 큰 칸은 `cherrie-select--lg`다. 트리거가 같은 클래스를 받는다.
 - 묶음은 `optgroup`, 꺼진 항목은 `option disabled`, 목록에서 뺄 항목은 `option hidden`이다.
 - 여럿 고르기(`multiple`)와 펼친 목록(`size` 2 이상)에는 붙지 않는다. 그 칸은 기본 `select`로 남는다.
 
@@ -36,10 +36,10 @@
 
 | 요소 | 하는 일 |
 | --- | --- |
-| 트리거 `button.ui-select.ui-select__trigger` | `role="combobox"`, `aria-haspopup="listbox"`, `aria-expanded`, `aria-controls`. 이름은 원본의 `label`(없으면 원본의 `aria-label`)을 잇는다. `disabled`·`aria-invalid`·`aria-describedby`·`required`(→`aria-required`)를 원본에서 따라 쓴다 |
-| 목록 `div.ui-menu.ui-select__list[role="listbox"]` | 최상위 층(popover)에 뜨고 트리거 아래에 붙는다. 아래에 자리가 없으면 위로 뒤집힌다. 폭은 트리거보다 좁지 않다 |
-| 항목 `div.ui-menu__item.ui-select__option[role="option"]` | Menu 항목과 같은 높이·글자·모서리. 고른 항목은 `aria-selected="true"`와 왼쪽 체크 표시, 꺼진 항목은 `aria-disabled="true"` |
-| 휴대폰 시트 `dialog.ui-bottom-sheet.ui-select__sheet` | 600px 미만 손가락 화면(`pointer: coarse`)에서만 만든다. 제목은 칸 이름표, 본문은 같은 항목 목록(`ui-select__sheet-list`, 항목 48px). 시트 높이는 항목 수에 맞추고(`data-fit`), 화면 절반보다 길면 절반에서 멈춘다. 바닥 시트·시트 모양 대화상자(`ui-overlay--sheet`)·서랍·휴대폰 메뉴 안의 칸은 시트를 겹쳐 쌓지 않고 팝업으로 연다. 시트 `id`에는 번호가 붙어, 같은 `id`의 칸을 다시 그려도 겹치지 않는다. 원본 `select`가 문서에서 빠지면 시트와 감시도 함께 정리된다 |
+| 트리거 `button.cherrie-select.cherrie-select__trigger` | `role="combobox"`, `aria-haspopup="listbox"`, `aria-expanded`, `aria-controls`. 이름은 원본의 `label`(없으면 원본의 `aria-label`)을 잇는다. `disabled`·`aria-invalid`·`aria-describedby`·`required`(→`aria-required`)를 원본에서 따라 쓴다 |
+| 목록 `div.cherrie-menu.cherrie-select__list[role="listbox"]` | 최상위 층(popover)에 뜨고 트리거 아래에 붙는다. 아래에 자리가 없으면 위로 뒤집힌다. 폭은 트리거보다 좁지 않다 |
+| 항목 `div.cherrie-menu__item.cherrie-select__option[role="option"]` | Menu 항목과 같은 높이·글자·모서리. 고른 항목은 `aria-selected="true"`와 왼쪽 체크 표시, 꺼진 항목은 `aria-disabled="true"` |
+| 휴대폰 시트 `dialog.cherrie-bottom-sheet.cherrie-select__sheet` | 600px 미만 손가락 화면(`pointer: coarse`)에서만 만든다. 제목은 칸 이름표, 본문은 같은 항목 목록(`cherrie-select__sheet-list`, 항목 48px). 시트 높이는 항목 수에 맞추고(`data-fit`), 화면 절반보다 길면 절반에서 멈춘다. 바닥 시트·시트 모양 대화상자(`cherrie-overlay--sheet`)·서랍·휴대폰 메뉴 안의 칸은 시트를 겹쳐 쌓지 않고 팝업으로 연다. 시트 `id`에는 번호가 붙어, 같은 `id`의 칸을 다시 그려도 겹치지 않는다. 원본 `select`가 문서에서 빠지면 시트와 감시도 함께 정리된다 |
 
 원본 `select`는 값·폼 제출·`required` 검사·`disabled`·`change` 이벤트의 원천으로 남는다. 트리거 아래에 투명하게 겹쳐 있고, 탭 순서와 낭독에서는 빠진다(`tabindex="-1"`, `aria-hidden="true"`). 이름표를 누르거나 폼 검사가 원본에 포커스를 주면 스크립트가 트리거로 넘긴다. 스크립트가 없으면 원본이 그대로 OS 목록을 연다.
 
@@ -51,12 +51,12 @@
 - 글자를 치면 그 글자로 시작하는 항목으로 간다. 이어 치면 이어진 글자로 찾고, 같은 글자를 거듭 치면 그 글자로 시작하는 다음 항목으로 간다. 한글은 첫소리로도 맞춘다(「ㅂ」→「보통」). 닫힌 트리거에서 치면 열면서 찾는다.
 - 활성 항목은 포커스가 아니라 `aria-activedescendant`로 가리킨다. 시트에서는 목록 자신이 포커스를 받는다.
 - 고르면 스크립트가 원본의 값을 바꾸고, 원본에서 `input`, `change`가 차례로 올라온다. 같은 항목을 다시 고르면 이벤트가 나지 않는다.
-- 원본을 스크립트로 바꿔도 트리거가 따라온다: `select.value = …`, `selectedIndex`, `option` 더하기·지우기, `option`의 `selected`·`label`·`hidden`·`disabled` 속성, 원본의 `disabled`·`aria-invalid` 속성, 폼 `reset`. 속성이 아니라 속성값(`option.selected = true`)을 바꾸고 `change`를 올리지 않았다면 `Armatura.select.sync(select)`를 부른다.
-- 원본의 `aria-invalid`는 한 박자 늦게(다음 마이크로태스크) 트리거에 옮겨진다. 같은 묶음에 틀린 칸이 남았는지 셀 때는 원본 칸만 센다(`[aria-invalid="true"]:not(.ui-select__trigger)`). `field-validate`가 그렇게 센다.
+- 원본을 스크립트로 바꿔도 트리거가 따라온다: `select.value = …`, `selectedIndex`, `option` 더하기·지우기, `option`의 `selected`·`label`·`hidden`·`disabled` 속성, 원본의 `disabled`·`aria-invalid` 속성, 폼 `reset`. 속성이 아니라 속성값(`option.selected = true`)을 바꾸고 `change`를 올리지 않았다면 `Cherrie.select.sync(select)`를 부른다.
+- 원본의 `aria-invalid`는 한 박자 늦게(다음 마이크로태스크) 트리거에 옮겨진다. 같은 묶음에 틀린 칸이 남았는지 셀 때는 원본 칸만 센다(`[aria-invalid="true"]:not(.cherrie-select__trigger)`). `field-validate`가 그렇게 센다.
 - 열린 트리거는 테두리 색을 바꾸지 않는다. 열린 것은 목록과 `aria-expanded`가 알린다. 틀린 칸은 열어도 빨간 테두리가 남는다.
 - 꺼진 항목은 바탕 없이 옅은 글자(`text-disabled`)로만 보인다. 키보드·마우스가 가리키는 항목만 `surface-hover` 바탕이다. 손가락으로 연 시트는 가리키는 항목도 칠하지 않는다.
 - 값이 빈 첫 항목(「선택해 주세요」)이 골라져 있으면 트리거 글자가 자리 글자처럼 옅다(`text-3`).
-- 명령형: `Armatura.select.open(select, { focus, sheet })`, `close(select)`, `sync(select)`. `focus: false`면 포커스를 옮기지 않고, `sheet: false`면 휴대폰에서도 팝업으로 연다.
+- 명령형: `Cherrie.select.open(select, { focus, sheet })`, `close(select)`, `sync(select)`. `focus: false`면 포커스를 옮기지 않고, `sheet: false`면 휴대폰에서도 팝업으로 연다.
 
 ## 소비자가 주는 것
 
@@ -73,11 +73,11 @@
 - 꺼진 이유를 도움말로 적는다.
 
 ```html
-<div class="ui-field">
-  <label class="ui-field__label" for="dd-sl-a">역할</label>
-  <div class="ui-select-wrap">
-    <select class="ui-select" id="dd-sl-a"><option>관리자</option><option>편집자</option><option>보기만</option></select>
-    <i class="ui-icon" data-icon="caret-down"></i>
+<div class="cherrie-field">
+  <label class="cherrie-field__label" for="dd-sl-a">역할</label>
+  <div class="cherrie-select-wrap">
+    <select class="cherrie-select" id="dd-sl-a"><option>관리자</option><option>편집자</option><option>보기만</option></select>
+    <i class="cherrie-icon" data-icon="caret-down"></i>
   </div>
 </div>
 ```
@@ -86,14 +86,14 @@
 
 - label 없이 쓰지 않는다.
 - 동작을 일으키는 용도로 쓰지 않는다. 고르자마자 화면이 바뀌면 사용자가 놀란다. 그런 일은 `Button`·`Menu`·`Tabs`가 맡는다.
-- 트리거(`ui-select__trigger`)를 마크업에 직접 쓰지 않는다. 스크립트가 만든다.
+- 트리거(`cherrie-select__trigger`)를 마크업에 직접 쓰지 않는다. 스크립트가 만든다.
 - 꺼진 칸을 `opacity`로 흐리지 않는다.
 
 ```html
-<div class="ui-field">
-  <div class="ui-select-wrap">
-    <select class="ui-select" id="dd-sl-b"><option>역할을 고르세요</option><option>관리자</option><option>편집자</option></select>
-    <i class="ui-icon" data-icon="caret-down"></i>
+<div class="cherrie-field">
+  <div class="cherrie-select-wrap">
+    <select class="cherrie-select" id="dd-sl-b"><option>역할을 고르세요</option><option>관리자</option><option>편집자</option></select>
+    <i class="cherrie-icon" data-icon="caret-down"></i>
   </div>
 </div>
 ```

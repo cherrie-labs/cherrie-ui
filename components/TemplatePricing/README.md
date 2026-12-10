@@ -11,14 +11,14 @@
 
 1. **상단 막대(`TopNav`):** 서비스 이름 · 쪽 링크 · 「로그인」 글자 단추 · 「무료로 시작」 주 단추.
 2. **세 칸 띠:** 쪽 머리(제목 · 요금 원칙 한두 문장 · 결제 주기 `SegmentedControl`) + `Grid --3`의 요금제 카드. 카드는 이름과 「추천」 배지 · 한 문장 설명 · 큰 요금과 단위 · 내는 방식 한 줄 · 단추 · 포함 목록. 추천 요금제만 주 단추다.
-3. **기능 비교 띠:** `Section` 제목과 `Table --fixed`. 묶음 머리 행(`ui-table__group`) 아래 기능 행. 포함은 체크 아이콘, 없음은 「—」이고 둘 다 낭독기 글자(「포함」「없음」)가 있다. 첫 열(`ui-table__sticky`)은 표를 옆으로 밀어도 제자리다.
-4. **자주 묻는 질문 띠(`ui-band--subtle`):** 왼쪽 4칸 제목, 오른쪽 8칸 `Accordion`. 첫 질문만 열어 둔다. 띠 제목은 비교표 띠와 같은 절 제목(`ui-section__title`)이다.
+3. **기능 비교 띠:** `Section` 제목과 `Table --fixed`. 묶음 머리 행(`cherrie-table__group`) 아래 기능 행. 포함은 체크 아이콘, 없음은 「—」이고 둘 다 낭독기 글자(「포함」「없음」)가 있다. 첫 열(`cherrie-table__sticky`)은 표를 옆으로 밀어도 제자리다.
+4. **자주 묻는 질문 띠(`cherrie-band--subtle`):** 왼쪽 4칸 제목, 오른쪽 8칸 `Accordion`. 첫 질문만 열어 둔다. 띠 제목은 비교표 띠와 같은 절 제목(`cherrie-section__title`)이다.
 
 제목 단계는 h1(요금제) → h2(눈에 안 보이는 「요금제 세 가지」, 요금제별 기능 비교, 자주 묻는 질문) → h3(카드의 요금제 이름)이다.
 
 ## 쓰는 컴포넌트
 
-`TopNav` · `MobileNav`(전체 화면 메뉴) · `Page`(띠 쪽 틀 · 띠 · 쪽 머리) · `SegmentedControl` · `Grid` · `Card` · `Badge` · `Heading` · `Text` · `Button`(`--lg`, `--block`, `--text`) · `Stack` · `Cluster` · `Section` · `Table` · `Icon` · `Accordion`.
+`TopNav` · `MobileNav`(전체 화면 메뉴) · `Page`(띠 쪽 틀 · 띠 · 쪽 머리) · `SegmentedControl` · `Grid` · `Card` · `Badge` · `Heading` · `Text` · `Button`(`--lg`, `--block`, `--cherrie-text`) · `Stack` · `Cluster` · `Section` · `Table` · `Icon` · `Accordion`.
 
 ## 행동
 

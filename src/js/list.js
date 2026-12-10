@@ -1,12 +1,12 @@
 /* List — 단일 선택 목록. 포커스 이동과 선택을 구분한다. */
 (() => {
-  Armatura.register("list", root => {
+  Cherrie.register("list", root => {
     if (root.getAttribute("role") !== "listbox") return;
     function options() { return [].slice.call(root.querySelectorAll('[role="option"]')).filter(o => !o.hidden && o.getAttribute("aria-disabled") !== "true" && o.closest('[role="listbox"]') === root); }
     function focus(o) { options().forEach(a => { a.tabIndex = a === o ? 0 : -1; }); o.focus(); }
     function select(o) {
       options().forEach(a => { a.setAttribute("aria-selected", a === o ? "true" : "false"); });
-      root.dispatchEvent(new CustomEvent("ui-list:select", { bubbles: true, detail: { value: o.getAttribute("data-value"), option: o } }));
+      root.dispatchEvent(new CustomEvent("cherrie-list:select", { bubbles: true, detail: { value: o.getAttribute("data-value"), option: o } }));
     }
     const all = options();
     const first = all.filter(o => o.getAttribute("aria-selected") === "true")[0] || all[0];
@@ -27,5 +27,5 @@
     root.addEventListener("click", click); root.addEventListener("keydown", key);
     return () => { root.removeEventListener("click", click); root.removeEventListener("keydown", key); };
   });
-  Armatura.list = { select(root, value) { root = Armatura.byId(root); if (!root) return; const option = [].slice.call(root.querySelectorAll('[role="option"]')).filter(o => o.getAttribute("data-value") === String(value))[0]; if (option) option.click(); } };
+  Cherrie.list = { select(root, value) { root = Cherrie.byId(root); if (!root) return; const option = [].slice.call(root.querySelectorAll('[role="option"]')).filter(o => o.getAttribute("data-value") === String(value))[0]; if (option) option.click(); } };
 })();

@@ -4,10 +4,10 @@
 (() => {
   const updates = new WeakMap();
   const cssDriven = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()"));
-  Armatura.register("scroll-area", root => {
+  Cherrie.register("scroll-area", root => {
     if (cssDriven) { if (!root.hasAttribute("tabindex")) root.tabIndex = 0; return null; }
     function update() {
-      const horizontal = root.classList.contains("ui-scroll-area--horizontal");
+      const horizontal = root.classList.contains("cherrie-scroll-area--horizontal");
       const position = horizontal ? Math.abs(root.scrollLeft) : root.scrollTop;
       const size = horizontal ? root.clientWidth : root.clientHeight;
       const extent = horizontal ? root.scrollWidth : root.scrollHeight;
@@ -23,5 +23,5 @@
     observe(); update(); updates.set(root, update);
     return () => { root.removeEventListener("scroll", update); resize.disconnect(); mutation.disconnect(); updates.delete(root); };
   });
-  Armatura.scrollArea = { refresh(root) { root = Armatura.byId(root); if (updates.has(root)) updates.get(root)(); } };
+  Cherrie.scrollArea = { refresh(root) { root = Cherrie.byId(root); if (updates.has(root)) updates.get(root)(); } };
 })();

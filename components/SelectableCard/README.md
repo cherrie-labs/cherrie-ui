@@ -3,7 +3,7 @@
 ## 언제 쓰나
 
 - 선택지마다 제목·가격·설명이 있어 `Radio` 한 줄로는 모자랄 때.
-- 하나만 고르면 라디오 카드, 여럿이면 체크 카드(`ui-selectable-card--check`)다.
+- 하나만 고르면 라디오 카드, 여럿이면 체크 카드(`cherrie-selectable-card--check`)다.
 
 ### 쓰지 않을 때
 
@@ -13,16 +13,16 @@
 ## 마크업
 
 ```html
-<fieldset class="ui-selectable-card-group">
+<fieldset class="cherrie-selectable-card-group">
   <legend>요금제</legend>
-  <label class="ui-selectable-card">
-    <input class="ui-selectable-card__input" type="radio" name="plan" value="team" checked>
-    <span class="ui-selectable-card__body">
-      <span class="ui-selectable-card__head">팀 <span class="ui-badge ui-badge--accent">추천</span></span>
-      <span class="ui-selectable-card__price">9,000원<small> / 월</small></span>
-      <span class="ui-selectable-card__desc">여럿이 함께 일하는 팀을 위한 요금제입니다.</span>
+  <label class="cherrie-selectable-card">
+    <input class="cherrie-selectable-card__input" type="radio" name="plan" value="team" checked>
+    <span class="cherrie-selectable-card__body">
+      <span class="cherrie-selectable-card__head">팀 <span class="cherrie-badge cherrie-badge--accent">추천</span></span>
+      <span class="cherrie-selectable-card__price">9,000원<small> / 월</small></span>
+      <span class="cherrie-selectable-card__desc">여럿이 함께 일하는 팀을 위한 요금제입니다.</span>
     </span>
-    <span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+    <span class="cherrie-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
   </label>
 </fieldset>
 ```
@@ -32,7 +32,7 @@
 - 가격(`__price`)은 제목과 같은 `title` 크기에 `tabular-nums`다. 카드 안에서 가격이 이름보다 먼저 읽히지 않게 한다. 단위·주기는 `small`로 붙인다.
 - 마우스가 있는 기기에서만 올렸을 때 테두리가 진해진다(`(hover: hover)`). 손가락 화면에서는 누른 뒤 hover 모양이 남지 않는다.
 - 추천은 제목 옆 `Badge`다. 꺼진 카드는 `disabled`다.
-- 묶음(`ui-selectable-card-group`)은 폭 200px 이상으로 칸을 나눠 채운다.
+- 묶음(`cherrie-selectable-card-group`)은 폭 200px 이상으로 칸을 나눠 채운다.
 
 ## 행동
 
@@ -55,20 +55,20 @@
 - 카드 높이는 내용에 맞추되 한 줄의 카드는 같은 구조로 쓴다.
 
 ```html
-<fieldset class="ui-selectable-card-group" style="inline-size: min(100%, 280px)">
+<fieldset class="cherrie-selectable-card-group" style="inline-size: min(100%, 280px)">
   <legend>요금제</legend>
-  <label class="ui-selectable-card">
-    <input class="ui-selectable-card__input" type="radio" name="dd-sc-a" checked>
-    <span class="ui-selectable-card__body">
-      <span class="ui-selectable-card__head">팀</span>
-      <span class="ui-selectable-card__desc">여럿이 함께 일하는 팀용</span>
+  <label class="cherrie-selectable-card">
+    <input class="cherrie-selectable-card__input" type="radio" name="dd-sc-a" checked>
+    <span class="cherrie-selectable-card__body">
+      <span class="cherrie-selectable-card__head">팀</span>
+      <span class="cherrie-selectable-card__desc">여럿이 함께 일하는 팀용</span>
     </span>
   </label>
-  <label class="ui-selectable-card">
-    <input class="ui-selectable-card__input" type="radio" name="dd-sc-a" disabled>
-    <span class="ui-selectable-card__body">
-      <span class="ui-selectable-card__head">기업</span>
-      <span class="ui-selectable-card__desc">준비 중이라 아직 고를 수 없습니다</span>
+  <label class="cherrie-selectable-card">
+    <input class="cherrie-selectable-card__input" type="radio" name="dd-sc-a" disabled>
+    <span class="cherrie-selectable-card__body">
+      <span class="cherrie-selectable-card__head">기업</span>
+      <span class="cherrie-selectable-card__desc">준비 중이라 아직 고를 수 없습니다</span>
     </span>
   </label>
 </fieldset>
@@ -80,13 +80,13 @@
 - 선택 표시를 색으로만 알리지 않는다. 체크와 테두리가 함께 간다.
 
 ```html
-<fieldset class="ui-selectable-card-group" style="inline-size: min(100%, 280px)">
+<fieldset class="cherrie-selectable-card-group" style="inline-size: min(100%, 280px)">
   <legend>요금제</legend>
-  <label class="ui-selectable-card">
-    <input class="ui-selectable-card__input" type="radio" name="dd-sc-b" checked>
-    <span class="ui-selectable-card__body">
-      <span class="ui-selectable-card__head">팀</span>
-      <span class="ui-selectable-card__desc">여럿이 함께 일하는 팀용</span><a class="ui-link" href="#">자세히 보기</a>
+  <label class="cherrie-selectable-card">
+    <input class="cherrie-selectable-card__input" type="radio" name="dd-sc-b" checked>
+    <span class="cherrie-selectable-card__body">
+      <span class="cherrie-selectable-card__head">팀</span>
+      <span class="cherrie-selectable-card__desc">여럿이 함께 일하는 팀용</span><a class="cherrie-link" href="#">자세히 보기</a>
     </span>
   </label>
 </fieldset>

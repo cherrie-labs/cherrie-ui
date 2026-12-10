@@ -1,19 +1,19 @@
 /* MultiSelect — 여러 개를 골라 칸 안 태그로 보이는 선택 상자 (WAI-ARIA combobox + 다중 선택 listbox).
-   마크업: <div class="ui-multi-select" data-ui="multi-select" data-name="폼이름" data-max-visible="3"> 안에
-   .ui-multi-select__control > .ui-multi-select__tags > input.ui-multi-select__input, 옵션 원천 <select class="ui-multi-select__source" hidden multiple>. */
+   마크업: <div class="cherrie-multi-select" data-cherrie="multi-select" data-name="폼이름" data-max-visible="3"> 안에
+   .cherrie-multi-select__control > .cherrie-multi-select__tags > input.cherrie-multi-select__input, 옵션 원천 <select class="cherrie-multi-select__source" hidden multiple>. */
 (() => {
   const inst = new WeakMap();
   const kept = new WeakMap(); // 문서에서 빠질 때의 옵션·고른 값. 다시 붙으면 이어받는다
 
   function setup(root) {
-    const LB = Armatura.listbox;
-    const control = root.querySelector(".ui-multi-select__control");
-    const tagsBox = root.querySelector(".ui-multi-select__tags");
-    const input = root.querySelector(".ui-multi-select__input");
+    const LB = Cherrie.listbox;
+    const control = root.querySelector(".cherrie-multi-select__control");
+    const tagsBox = root.querySelector(".cherrie-multi-select__tags");
+    const input = root.querySelector(".cherrie-multi-select__input");
     if (!control || !tagsBox || !input) return null;
     const was = kept.get(root);
     kept.delete(root);
-    let options = was ? was.options : LB.parseSource(root.querySelector(".ui-multi-select__source"));
+    let options = was ? was.options : LB.parseSource(root.querySelector(".cherrie-multi-select__source"));
     let picked = was ? was.picked : options.filter(o => o.selected);
     const maxVisible = parseInt(root.getAttribute("data-max-visible") || "3", 10);
     const max = parseInt(root.getAttribute("data-max") || "0", 10);
@@ -26,7 +26,7 @@
     input.setAttribute("autocomplete", "off");
 
     const more = document.createElement("span");
-    more.className = "ui-tag ui-multi-select__more";
+    more.className = "cherrie-tag cherrie-multi-select__more";
     more.hidden = true;
     tagsBox.insertBefore(more, input);
 
@@ -35,18 +35,18 @@
     root.appendChild(values);
 
     const clear = document.createElement("button");
-    clear.type = "button"; clear.className = "ui-multi-select__clear"; clear.tabIndex = -1; clear.hidden = true;
+    clear.type = "button"; clear.className = "cherrie-multi-select__clear"; clear.tabIndex = -1; clear.hidden = true;
     clear.setAttribute("aria-label", "모두 지우기");
-    clear.appendChild(Armatura.icon("x", { weight: "bold" }));
+    clear.appendChild(Cherrie.icon("x", { weight: "bold" }));
     const toggle = document.createElement("button");
-    toggle.type = "button"; toggle.className = "ui-multi-select__toggle"; toggle.tabIndex = -1;
+    toggle.type = "button"; toggle.className = "cherrie-multi-select__toggle"; toggle.tabIndex = -1;
     toggle.setAttribute("aria-label", "목록 열기");
-    toggle.appendChild(Armatura.icon("caret-down", { weight: "bold" }));
+    toggle.appendChild(Cherrie.icon("caret-down", { weight: "bold" }));
     control.appendChild(clear);
     control.appendChild(toggle);
 
     const lb = LB.create({
-      input, anchor: root, multiple: true, id: `${input.id || `ui-ms-${Math.random().toString(36).slice(2, 7)}`}-list`,
+      input, anchor: root, multiple: true, id: `${input.id || `cherrie-ms-${Math.random().toString(36).slice(2, 7)}`}-list`,
       onOpen() { renderList(); },
       onSelect(opt) { toggleOpt(opt); }
     });
@@ -69,18 +69,18 @@
     }
 
     function drawTags() {
-      Array.prototype.slice.call(tagsBox.querySelectorAll(".ui-multi-select__tag")).forEach(n => { n.remove(); });
+      Array.prototype.slice.call(tagsBox.querySelectorAll(".cherrie-multi-select__tag")).forEach(n => { n.remove(); });
       picked.forEach((o, i) => {
         const t = document.createElement("span");
-        t.className = "ui-tag ui-multi-select__tag";
+        t.className = "cherrie-tag cherrie-multi-select__tag";
         if (i >= maxVisible) t.setAttribute("data-extra", "");
         const txt = document.createElement("span");
-        txt.className = "ui-tag__text";
+        txt.className = "cherrie-tag__text";
         txt.textContent = o.label;
         const rm = document.createElement("button");
-        rm.type = "button"; rm.className = "ui-tag__remove";
+        rm.type = "button"; rm.className = "cherrie-tag__remove";
         rm.setAttribute("aria-label", `${o.label} 지우기`);
-        rm.appendChild(Armatura.icon("x", { weight: "bold" }));
+        rm.appendChild(Cherrie.icon("x", { weight: "bold" }));
         rm.addEventListener("mousedown", e => { e.preventDefault(); });
         rm.addEventListener("click", () => { if (!inactive()) { removeOpt(o); input.focus(); } });
         t.appendChild(txt);
@@ -104,7 +104,7 @@
       });
       drawTags();
       lb.setSelected(picked.map(o => o.value));
-      const ev = new CustomEvent("ui-multi-select:change", { bubbles: true, detail: { values: picked.map(o => o.value), options: picked.slice() } });
+      const ev = new CustomEvent("cherrie-multi-select:change", { bubbles: true, detail: { values: picked.map(o => o.value), options: picked.slice() } });
       root.dispatchEvent(ev);
     }
 
@@ -210,7 +210,7 @@
       clear.removeEventListener("click", onClear);
       lb.destroy();
       clear.remove(); toggle.remove(); more.remove(); values.remove();
-      tagsBox.querySelectorAll(".ui-multi-select__tag").forEach(n => { n.remove(); });
+      tagsBox.querySelectorAll(".cherrie-multi-select__tag").forEach(n => { n.remove(); });
       inst.delete(root);
       kept.set(root, { options, picked });
       if (placeholder) input.setAttribute("placeholder", placeholder); else input.removeAttribute("placeholder");
@@ -219,21 +219,21 @@
   }
 
   function get(idOrEl) {
-    let t = Armatura.byId(idOrEl);
-    if (t && t.closest && !inst.get(t)) t = t.closest(".ui-multi-select") || t;
-    if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
+    let t = Cherrie.byId(idOrEl);
+    if (t && t.closest && !inst.get(t)) t = t.closest(".cherrie-multi-select") || t;
+    if (t && !inst.get(t)) Cherrie.init(t.parentNode || document);
     return t && inst.get(t);
   }
 
   /* 번들에서 이 파일이 listbox.js 보다 앞이라, 목록 상자가 준비된 뒤에 붙인다. */
-  Armatura.register("multi-select", root => {
-    if (Armatura.listbox) return setup(root);
+  Cherrie.register("multi-select", root => {
+    if (Cherrie.listbox) return setup(root);
     let cleanup = null, dead = false;
     Promise.resolve().then(() => { if (!dead) cleanup = setup(root); });
     return () => { dead = true; if (cleanup) cleanup(); };
   });
 
-  Armatura.multiSelect = {
+  Cherrie.multiSelect = {
     setOptions(el, list) { const a = get(el); if (a) a.setOptions(list); },
     setValue(el, vals) { const a = get(el); if (a) a.setValue(vals); },
     getValue(el) { const a = get(el); return a ? a.getValue() : []; },

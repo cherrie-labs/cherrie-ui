@@ -5,7 +5,7 @@
 // 놀이터 미리보기가 tokens.css · bundle.css · bundle.js 를 부르지 못해 꾸밈 없는 글만 보였다).
 // 본다(1440px, 바깥 주소는 막는다):
 // - 콘솔 「Not allowed to load local resource」 0(쪽과 모든 iframe).
-// - 문서가 있는 iframe 마다 tokens.css(--bg)가 실리고 .ui-btn--primary 바탕이 투명이 아니다.
+// - 문서가 있는 iframe 마다 tokens.css(--cherrie-bg)가 실리고 .cherrie-btn--primary 바탕이 투명이 아니다.
 // - 템플릿 쪽 「크게 열기」 대화상자의 미리보기 iframe 도 같다.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -29,7 +29,7 @@ async function visit(url, act) {
   const blocked = [];
   page.on('console', m => { if (LOCAL_BLOCKED.test(m.text())) blocked.push(m.text()); });
   await page.goto(pathToFileURL(path.join(site, url.split('?')[0])).href + (url.includes('?') ? `?${url.split('?')[1]}` : ''), { waitUntil: 'load' });
-  await page.waitForFunction(() => !document.querySelector('#view .ui-skeleton'), null, { timeout: 15000 }).catch(() => {});
+  await page.waitForFunction(() => !document.querySelector('#view .cherrie-skeleton'), null, { timeout: 15000 }).catch(() => {});
   if (act) await act(page);
   await page.waitForTimeout(1200);
   const frames = page.frames().filter(f => f !== page.mainFrame());
@@ -38,13 +38,13 @@ async function visit(url, act) {
     const r = await f.evaluate(() => {
       if (!document.body || location.href === 'about:blank') return null;
       const b = document.createElement('button');
-      b.className = 'ui-btn ui-btn--primary';
+      b.className = 'cherrie-btn cherrie-btn--primary';
       document.body.appendChild(b);
       const bg = getComputedStyle(b).backgroundColor;
       b.remove();
-      return { url: location.href.slice(-60), token: getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(), bg };
+      return { url: location.href.slice(-60), token: getComputedStyle(document.documentElement).getPropertyValue('--cherrie-bg').trim(), bg };
     }).catch(() => null);
-    if (r && (!r.token || r.bg === 'rgba(0, 0, 0, 0)')) bad.push(`${r.url}: --bg「${r.token}」 단추 바탕 ${r.bg}`);
+    if (r && (!r.token || r.bg === 'rgba(0, 0, 0, 0)')) bad.push(`${r.url}: --cherrie-bg「${r.token}」 단추 바탕 ${r.bg}`);
   }
   assert.deepEqual(blocked, [], `file:// ${url}: 막힌 파일 불러오기 0`);
   assert.deepEqual(bad, [], `file:// ${url}: iframe 에 Armatura CSS 가 실린다`);

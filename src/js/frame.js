@@ -5,11 +5,11 @@
       바깥 누르기로 닫혀 포커스가 갈 곳이 없으면(body) 연 단추로 돌려준다. 열린 동안 Tab 은 서랍 안에서 돈다(popover 는 가두지 않는다).
    2) 서랍이 열린 채 틀이 넓어지면(접는 폭 이상) 닫는다. 넓은 폭에서 열린 popover 는 최상위 층에 남아 칸 위에 뜬다.
    3) data-frame-view="main|sub" 단추가 틀의 data-view 를 바꾼다(목록과 본문을 한 칸씩 보는 swap). 바꾼 칸의 첫 제목·칸으로 포커스를 옮긴다.
-   4) 건너뛰기 링크(ui-skip)의 대상이 swap 으로 숨은 칸이면 지금 보이는 swap 칸(목록)으로 건너뛴다.
+   4) 건너뛰기 링크(cherrie-skip)의 대상이 swap 으로 숨은 칸이면 지금 보이는 swap 칸(목록)으로 건너뛴다.
    여닫기 · Esc · 바깥 누르기는 popover 와 popovertarget 이 한다. */
 (() => {
   const FOLD = { md: 768, lg: 1024 };
-  Armatura.register("frame", frame => {
+  Cherrie.register("frame", frame => {
     const regions = () => [].filter.call(frame.children, c => c.hasAttribute("data-region"));
     const drawers = regions().filter(r => r.hasAttribute("popover"));
     const offs = [];
@@ -68,7 +68,7 @@
     if (drawers.length) resize.observe(frame);
     const onClick = e => {
       const btn = e.target.closest("[data-frame-view]");
-      if (!btn || btn.closest(".ui-frame") !== frame) return;
+      if (!btn || btn.closest(".cherrie-frame") !== frame) return;
       const view = btn.getAttribute("data-frame-view");
       if (view === "main") frame.setAttribute("data-view", "main"); else frame.removeAttribute("data-view");
       const region = regions().find(r => r.getAttribute("data-region") === (view === "main" ? "main" : "sub"));
@@ -76,7 +76,7 @@
     };
     frame.addEventListener("click", onClick);
     const onSkip = e => {
-      const link = e.target.closest && e.target.closest("a.ui-skip");
+      const link = e.target.closest && e.target.closest("a.cherrie-skip");
       if (!link || !link.hash) return;
       const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
       if (!target || !frame.contains(target) || target.checkVisibility()) return;
@@ -93,5 +93,5 @@
       document.removeEventListener("click", onSkip);
       regions().forEach(r => { r.inert = false; });
     };
-  }, { selector: ".ui-frame" });
+  }, { selector: ".cherrie-frame" });
 })();

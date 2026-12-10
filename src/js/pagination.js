@@ -1,6 +1,6 @@
 (() => {
-  const CHEV_L = '<i class="ui-icon" data-icon="caret-left"></i>';
-  const CHEV_R = '<i class="ui-icon" data-icon="caret-right"></i>';
+  const CHEV_L = '<i class="cherrie-icon" data-icon="caret-left"></i>';
+  const CHEV_R = '<i class="cherrie-icon" data-icon="caret-right"></i>';
 
   function num(v, d) { const n = parseInt(v, 10); return isNaN(n) ? d : n; }
   function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
@@ -31,20 +31,20 @@
   function render(el, focusKey) {
     const st = el._pg;
     const compact = st.count != null;
-    const prev = `<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-pg="prev"${st.page <= 1 ? " disabled" : ""}>${CHEV_L}이전</button>`;
-    const next = `<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-pg="next"${st.page >= st.total ? " disabled" : ""}>다음${CHEV_R}</button>`;
+    const prev = `<button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-pg="prev"${st.page <= 1 ? " disabled" : ""}>${CHEV_L}이전</button>`;
+    const next = `<button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-pg="next"${st.page >= st.total ? " disabled" : ""}>다음${CHEV_R}</button>`;
     // 「3 / 60」 위치는 좁은 폭에서 쪽 번호 목록(또는 건수 요약) 대신 보인다
-    const position = `<span class="ui-pagination__summary ui-pagination__position"><span class="ui-sr-only">${st.total}쪽 중 </span>${st.page}<span aria-hidden="true"> / ${fmt(st.total)}</span><span class="ui-sr-only">쪽</span></span>`;
+    const position = `<span class="cherrie-pagination__summary cherrie-pagination__position"><span class="cherrie-sr-only">${st.total}쪽 중 </span>${st.page}<span aria-hidden="true"> / ${fmt(st.total)}</span><span class="cherrie-sr-only">쪽</span></span>`;
     if (compact) {
       const from = (st.page - 1) * st.size + 1;
       const to = Math.min(st.page * st.size, st.count);
-      el.innerHTML = `<span class="ui-pagination__summary ui-pagination__range">${fmt(from)}–${fmt(to)} / ${fmt(st.count)}건</span><span class="ui-pagination__nav">${prev}${position}${next}</span>`;
+      el.innerHTML = `<span class="cherrie-pagination__summary cherrie-pagination__range">${fmt(from)}–${fmt(to)} / ${fmt(st.count)}건</span><span class="cherrie-pagination__nav">${prev}${position}${next}</span>`;
     } else {
       const items = pageItems(st.total, st.page).map(p => {
-        if (p === null) return '<li><span class="ui-pagination__gap" aria-hidden="true">…</span></li>';
-        return `<li><button type="button" class="ui-pagination__page" data-pg="${p}" aria-label="${p}쪽"${p === st.page ? ' aria-current="page"' : ""}>${p}</button></li>`;
+        if (p === null) return '<li><span class="cherrie-pagination__gap" aria-hidden="true">…</span></li>';
+        return `<li><button type="button" class="cherrie-pagination__page" data-pg="${p}" aria-label="${p}쪽"${p === st.page ? ' aria-current="page"' : ""}>${p}</button></li>`;
       }).join("");
-      el.innerHTML = `${prev}<ul class="ui-pagination__list">${items}</ul>${position}${next}`;
+      el.innerHTML = `${prev}<ul class="cherrie-pagination__list">${items}</ul>${position}${next}`;
     }
     // 쪽이 하나뿐이면 넘길 곳이 없으니 숨긴다(건수 요약이 있는 compact 형은 요약을 위해 남긴다)
     el.hidden = !compact && st.total <= 1;
@@ -75,12 +75,12 @@
     el.setAttribute("data-page", String(page));
     if (count == null) el.setAttribute("data-total", String(total));
     render(el, hadFocus ? String(page) : null);
-    if (moved && !silent) el.dispatchEvent(new CustomEvent("ui-pagination:change", { bubbles: true, detail: { page } }));
+    if (moved && !silent) el.dispatchEvent(new CustomEvent("cherrie-pagination:change", { bubbles: true, detail: { page } }));
   }
 
   /* set(el, 3) · set(el, 3, true) 는 옛 형태 그대로다. set(el, { total, page, count, size, silent }) 으로 전체 쪽 수도 바꾼다. */
   function set(idOrEl, arg, silent) {
-    const el = Armatura.byId(idOrEl);
+    const el = Cherrie.byId(idOrEl);
     if (!el || !el._pg) return;
     const patch = typeof arg === "object" && arg ? arg : { page: arg };
     const quiet = typeof arg === "object" && arg ? !!arg.silent : !!silent;
@@ -99,7 +99,7 @@
     return patch;
   }
 
-  Armatura.register("pagination", el => {
+  Cherrie.register("pagination", el => {
     const count = el.hasAttribute("data-count") ? num(el.getAttribute("data-count"), 0) : null;
     const size = num(el.getAttribute("data-size"), 20);
     const total = count != null ? Math.max(1, Math.ceil(count / size)) : Math.max(1, num(el.getAttribute("data-total"), 1));
@@ -115,7 +115,7 @@
       el._pg.page = clamp(page, 1, el._pg.total);
       el.setAttribute("data-page", String(el._pg.page));
       render(el, key);
-      el.dispatchEvent(new CustomEvent("ui-pagination:change", { bubbles: true, detail: { page: el._pg.page } }));
+      el.dispatchEvent(new CustomEvent("cherrie-pagination:change", { bubbles: true, detail: { page: el._pg.page } }));
     }
     el.addEventListener("click", onClick);
     /* data-total·data-page·data-count·data-size 를 바꾸면 따라간다(이벤트 없이). 스크립트가 쓴 값은 상태와 같아 건너뛴다 */
@@ -127,5 +127,5 @@
     return function cleanup() { el.removeEventListener("click", onClick); if (mo) mo.disconnect(); };
   });
 
-  Armatura.pagination = { set, get(idOrEl) { const el = Armatura.byId(idOrEl); return el && el._pg ? el._pg.page : null; } };
+  Cherrie.pagination = { set, get(idOrEl) { const el = Cherrie.byId(idOrEl); return el && el._pg ? el._pg.page : null; } };
 })();

@@ -10,7 +10,7 @@
    - JS를 바꿨으면 `python3 scripts/check_js_syntax.py`로 `var`가 없는지 본다(ES2022 문법). 있으면 종료 코드가 1이다.
    - 합본이나 규칙 문서를 바꿨으면 `python3 scripts/build_dist.py`로 `dist/`(합본·압축판·부품별 압축 파일 `parts/`와 `parts.json`·컴포넌트 목록·규칙 요약 파일)를 다시 만든다. 압축은 `tools/capture`의 개발 의존 esbuild가 하므로 먼저 `npm ci --prefix tools/capture`를 한 번 돌린다. 규칙 요약 파일 `dist/AGENTS.armatura.md`는 `python3 scripts/build_rules.py`가 `USING.md`·`docs/`에서 만들고, 원천을 고친 뒤 다시 만들지 않으면 `python3 scripts/test_build_dist.py`가 실패한다.
    - 문서 사이트가 읽는 원천(`docs/`·`USING.md`·`patterns.md`·`copy.md`·`tokens.json`·`components/`)을 바꿨으면 `python3 examples/sample-site/system/build.py`로 문서 사이트의 데이터 파일(`assets/data.js` 등)을 다시 만든다.
-   - Armatura에 컴포넌트를 더할 때는 `ui-<이름>`으로 짓는다. `docs/extending.md`의 `app-<이름>`은 가져다 쓰는 사람의 제품 컴포넌트 이름이다.
+   - Armatura에 컴포넌트를 더할 때는 `cherrie-<이름>`으로 짓는다. `docs/extending.md`의 `app-<이름>`은 가져다 쓰는 사람의 제품 컴포넌트 이름이다.
    - 문서 사이트와 짝 문서에는 Armatura를 가져다 쓰는 사람용 글만 싣는다. 원천 문서의 빌드·시험·캡처 도구 이야기(`build_bundle.py`, `tools/capture/` 같은 이름이 든 문장, 「점검 순서」·「지금 보이는 결함」·「새 아이콘 들이기」 절)는 `examples/sample-site/system/public_scope.py`가 옮길 때 뺀다. 원천에는 그대로 써도 된다. 이름 없이 서술한 고친 기록·판정 설명은 `### 고친 기록`·`### 캡처 판정` 절로 묶어야 빠진다. 이 문서·`docs/repository.md`·`CHANGELOG.md`는 문서 사이트에 쪽이 없다. `node tools/capture/test-public-scope.mjs`가 그린 쪽과 짝 문서에서 그런 이름을 다시 찾는다.
 2. 검사하고, 화면이 바뀌었으면 찍어 본다.
    - `python3 scripts/check_contrast.py`로 두 테마의 대비를 잰다. 미달이 있으면 종료 코드가 1이다.

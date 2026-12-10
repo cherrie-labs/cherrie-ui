@@ -2,7 +2,7 @@
    주소로 여는 상태: ?step=1|2|3|4, ?otp=wrong(번호 인증에서 틀린 번호를 넣은 상태), ?plan=free|shop|multi, ?billing=year, ?invalid=1, ?agree=all, ?submit=1,
    ?scenario=error(가입 첫 시도 실패) | long(아주 긴 요금제 이름·금액), ?hold=1(가입하는 중에서 멈춤) */
 App.ready(() => {
-  const F = Armatura.format, esc = App.esc, P = window.SamplePlans, Q = App.params;
+  const F = Cherrie.format, esc = App.esc, P = window.SamplePlans, Q = App.params;
   const plans = P.plans(App.scenario);
   const NOW = SampleWaitlist.NOW;
   const $ = id => document.getElementById(id);
@@ -17,15 +17,15 @@ App.ready(() => {
 
   /* ── 요금제 카드 ── */
   const billingEl = $("s-billing");
-  if (Q.get("billing") === "year") Armatura.segmented.set(billingEl, "year");
-  function billing() { return Armatura.segmented.value(billingEl) || "month"; }
-  const MARK = '<span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>';
+  if (Q.get("billing") === "year") Cherrie.segmented.set(billingEl, "year");
+  function billing() { return Cherrie.segmented.value(billingEl) || "month"; }
+  const MARK = '<span class="cherrie-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>';
   function renderPlans() {
     const chosen = (document.querySelector('input[name="plan"]:checked') || {}).value || Q.get("plan");
     const b = billing();
     $("s-plan").innerHTML = `<legend>쓸 요금제</legend>${plans.map(p => {
   const pr = App.price(p, b);
-  return `<label class="ui-selectable-card"><input class="ui-selectable-card__input" type="radio" name="plan" value="${p.id}"${p.id === chosen ? " checked" : ""}><span class="ui-selectable-card__body"><span class="ui-selectable-card__head">${esc(p.name)}${p.recommended ? ' <span class="ui-badge ui-badge--accent">추천</span>' : ""}</span><span class="ui-selectable-card__price">${pr.main}${pr.per ? `<small>${pr.per}</small>` : ""}</span><span class="ui-selectable-card__desc app-plan-points">${p.points.slice(0, 2).map(x => `<span>${esc(x)}</span>`).join("")}</span></span>${MARK}</label>`;
+  return `<label class="cherrie-selectable-card"><input class="cherrie-selectable-card__input" type="radio" name="plan" value="${p.id}"${p.id === chosen ? " checked" : ""}><span class="cherrie-selectable-card__body"><span class="cherrie-selectable-card__head">${esc(p.name)}${p.recommended ? ' <span class="cherrie-badge cherrie-badge--accent">추천</span>' : ""}</span><span class="cherrie-selectable-card__price">${pr.main}${pr.per ? `<small>${pr.per}</small>` : ""}</span><span class="cherrie-selectable-card__desc app-plan-points">${p.points.slice(0, 2).map(x => `<span>${esc(x)}</span>`).join("")}</span></span>${MARK}</label>`;
 }).join("")}`;
     charge();
   }
@@ -41,7 +41,7 @@ App.ready(() => {
     $("s-charge").textContent = pr.free ? "결제할 금액이 없습니다. 문자 50건을 다 쓰면 다음 달 1일까지 문자가 멈춥니다."
       : `오늘 ${App.won(pr.charge)}을 결제하고, 다음 결제일은 ${F.date(nextPay(b), "long")}입니다.`;
   }
-  billingEl.addEventListener("ui-segmented:change", renderPlans);
+  billingEl.addEventListener("cherrie-segmented:change", renderPlans);
   form.addEventListener("change", e => { if (e.target.name === "plan") charge(); });
   renderPlans();
 
@@ -83,39 +83,39 @@ App.ready(() => {
   function sendCode(again) {
     if (verified && !again) return;
     tries = 0; expired = false;
-    Armatura.otpInput.reset(otp);
-    Armatura.otpInput.startTimer(otp, 180);
+    Cherrie.otpInput.reset(otp);
+    Cherrie.otpInput.startTimer(otp, 180);
     $("s-otp-sent").textContent = `${maskedMobile()}로 인증번호 6자리를 ${again ? "다시 " : ""}보냈습니다. 3분 안에 입력해 주세요.`;
-    if (!again) setTimeout(() => { Armatura.otpInput.focus(otp); }, 0);
+    if (!again) setTimeout(() => { Cherrie.otpInput.focus(otp); }, 0);
   }
-  otp.addEventListener("ui-otp:resend", () => { sendCode(true); });
-  otp.addEventListener("ui-otp:expire", () => {
+  otp.addEventListener("cherrie-otp:resend", () => { sendCode(true); });
+  otp.addEventListener("cherrie-otp:expire", () => {
     expired = true;
-    Armatura.otpInput.setError(otp, "인증 시간 3분이 지났습니다. 「다시 받기」를 눌러 새 번호를 받아 주세요.");
+    Cherrie.otpInput.setError(otp, "인증 시간 3분이 지났습니다. 「다시 받기」를 눌러 새 번호를 받아 주세요.");
   });
-  otp.addEventListener("ui-otp:complete", e => {
-    if (expired) return Armatura.otpInput.setError(otp, "인증 시간 3분이 지났습니다. 「다시 받기」를 눌러 새 번호를 받아 주세요.");
-    if (tries >= LIMIT) return Armatura.otpInput.setError(otp, `틀린 횟수가 ${LIMIT}번을 넘었습니다. 「다시 받기」로 새 번호를 받아 주세요.`);
+  otp.addEventListener("cherrie-otp:complete", e => {
+    if (expired) return Cherrie.otpInput.setError(otp, "인증 시간 3분이 지났습니다. 「다시 받기」를 눌러 새 번호를 받아 주세요.");
+    if (tries >= LIMIT) return Cherrie.otpInput.setError(otp, `틀린 횟수가 ${LIMIT}번을 넘었습니다. 「다시 받기」로 새 번호를 받아 주세요.`);
     if (e.detail.value === CODE) {
       verified = true;
       $("s-otp-sent").textContent = `${maskedMobile()} 인증을 마쳤습니다. 「다음」을 눌러 요금제를 고릅니다.`;
       return;
     }
     tries += 1;
-    Armatura.otpInput.setError(otp, `인증번호가 맞지 않습니다. 문자로 받은 6자리를 다시 확인해 주세요. ${tries < LIMIT ? `남은 시도 ${LIMIT - tries}번.` : "더 시도할 수 없으니 「다시 받기」로 새 번호를 받으세요."}`);
+    Cherrie.otpInput.setError(otp, `인증번호가 맞지 않습니다. 문자로 받은 6자리를 다시 확인해 주세요. ${tries < LIMIT ? `남은 시도 ${LIMIT - tries}번.` : "더 시도할 수 없으니 「다시 받기」로 새 번호를 받으세요."}`);
   });
-  otp.addEventListener("ui-otp:change", () => { verified = false; });
+  otp.addEventListener("cherrie-otp:change", () => { verified = false; });
 
   const check = App.validator(form, [].concat.apply([], FIELDS));
 
   function go(i, focus) {
     step = i;
     panels.forEach(p => { p.hidden = Number(p.getAttribute("data-panel")) !== i; });
-    Armatura.stepper.set(stepper, i);
+    Cherrie.stepper.set(stepper, i);
     /* 첫 단계에는 돌아갈 곳이 없어 「이전」을 꺼 두지 않고 감춘다 */
     prev.hidden = i === 0;
     next.textContent = i === 3 ? "가입하기" : "다음";
-    Armatura.formLayout.hideSummary(form);
+    Cherrie.formLayout.hideSummary(form);
     if (i === 1) sendCode();
     if (focus) panels[i].querySelector("h2").focus();
   }
@@ -140,8 +140,8 @@ App.ready(() => {
     if (next.getAttribute("aria-busy") === "true") return;
     if (!check.run(FIELDS[step])) return;
     if (step === 1 && !verified) {
-      if (Armatura.otpInput.getValue(otp).length < 6) Armatura.otpInput.setError(otp, "문자로 받은 인증번호 6자리를 입력해 주세요.");
-      else Armatura.otpInput.focus(otp);
+      if (Cherrie.otpInput.getValue(otp).length < 6) Cherrie.otpInput.setError(otp, "문자로 받은 인증번호 6자리를 입력해 주세요.");
+      else Cherrie.otpInput.focus(otp);
       return;
     }
     if (step < 3) go(step + 1, true); else submitAll();
@@ -151,11 +151,11 @@ App.ready(() => {
   function finish() {
     const p = current(), b = billing(), pr = App.price(p, b), store = $("s-store").value.trim();
     const smsName = sms.value.trim() || store.slice(0, 12);
-    Armatura.stepper.set(stepper, 4);
+    Cherrie.stepper.set(stepper, 4);
     $("su-form-wrap").hidden = true;
     const done = $("su-done");
     done.innerHTML =
-      `<div class="ui-stack ui-stack--block"><div class="ui-alert ui-alert--success" role="status" tabindex="-1" id="su-done-alert"><i class="ui-icon" data-icon="check-circle"></i><div class="ui-alert__body"><div class="ui-alert__title">가입을 마쳤습니다</div><div class="ui-alert__text">${esc($("s-tel").value.trim())}로 시작 안내 문자를 보냈습니다. 예시 화면이라 실제로 보내지는 않습니다.</div></div></div><dl class="ui-metadata ui-metadata--horizontal"><div class="ui-metadata__item"><dt>가게 이름</dt><dd>${esc(store)}</dd></div><div class="ui-metadata__item"><dt>문자에 보일 이름</dt><dd>[${esc(smsName)}]</dd></div><div class="ui-metadata__item"><dt>요금제</dt><dd>${esc(p.name)}${pr.free ? "" : ` · ${b === "year" ? "연간" : "월간"}`}</dd></div><div class="ui-metadata__item"><dt>오늘 결제</dt><dd>${pr.free ? "없음" : App.won(pr.charge)}</dd></div>${pr.free ? "" : `<div class="ui-metadata__item"><dt>다음 결제일</dt><dd>${F.date(nextPay(b), "long")}</dd></div>`}</dl><div class="ui-cluster ui-cluster--item"><a class="ui-btn ui-btn--primary ui-btn--lg" href="index.html#how">쓰는 순서 보기</a><a class="ui-btn ui-btn--secondary ui-btn--lg" href="../system/samples.html">샘플 모음</a></div></div>`;
+      `<div class="cherrie-stack cherrie-stack--block"><div class="cherrie-alert cherrie-alert--success" role="status" tabindex="-1" id="su-done-alert"><i class="cherrie-icon" data-icon="check-circle"></i><div class="cherrie-alert__body"><div class="cherrie-alert__title">가입을 마쳤습니다</div><div class="cherrie-alert__text">${esc($("s-tel").value.trim())}로 시작 안내 문자를 보냈습니다. 예시 화면이라 실제로 보내지는 않습니다.</div></div></div><dl class="cherrie-metadata cherrie-metadata--horizontal"><div class="cherrie-metadata__item"><dt>가게 이름</dt><dd>${esc(store)}</dd></div><div class="cherrie-metadata__item"><dt>문자에 보일 이름</dt><dd>[${esc(smsName)}]</dd></div><div class="cherrie-metadata__item"><dt>요금제</dt><dd>${esc(p.name)}${pr.free ? "" : ` · ${b === "year" ? "연간" : "월간"}`}</dd></div><div class="cherrie-metadata__item"><dt>오늘 결제</dt><dd>${pr.free ? "없음" : App.won(pr.charge)}</dd></div>${pr.free ? "" : `<div class="cherrie-metadata__item"><dt>다음 결제일</dt><dd>${F.date(nextPay(b), "long")}</dd></div>`}</dl><div class="cherrie-cluster cherrie-cluster--item"><a class="cherrie-btn cherrie-btn--primary cherrie-btn--lg" href="index.html#how">쓰는 순서 보기</a><a class="cherrie-btn cherrie-btn--secondary cherrie-btn--lg" href="../system/samples.html">샘플 모음</a></div></div>`;
     done.hidden = false;
     App.keepScenario(done);
     $("su-done-alert").focus();

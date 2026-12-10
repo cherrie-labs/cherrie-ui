@@ -12,7 +12,7 @@ Armatura 템플릿(화면 견본, 분류: 대시보드, 밀도: `compact`). 고�
 2. 제품이면 두 줄을 「불러올 파일」의 이 템플릿 묶음 주소 두 줄(판 고정)로 바꾼다. 부품을 더 쓰면 그 부품까지 합친 묶음으로 바꾼다.
 3. 바깥 틀은 그대로 둔다. 이 견본의 배치 부품은 [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md)이다.
 4. 「화면 순서」의 자리마다 글과 데이터를 제품 것으로 바꿔 끼운다. 본문 글, 표·목록 행, `<script>` 안 데이터 배열이 바꿀 자리다.
-5. 클래스 이름, `data-*`·`aria-*` 속성 이름과 키워드 값(`data-ui="…"`, `aria-expanded` 등), `<style>`의 배치 규칙은 바꾸지 않는다. 사람이 읽는 속성 값(`aria-label`, 오류 문구 `data-error-*`)은 제품 글로 바꾼다. 새 자리가 필요하면 아래 부품의 짝 문서에서 마크업을 옮긴다.
+5. 클래스 이름, `data-*`·`aria-*` 속성 이름과 키워드 값(`data-cherrie="…"`, `aria-expanded` 등), `<style>`의 배치 규칙은 바꾸지 않는다. 사람이 읽는 속성 값(`aria-label`, 오류 문구 `data-error-*`)은 제품 글로 바꾼다. 새 자리가 필요하면 아래 부품의 짝 문서에서 마크업을 옮긴다.
 6. 쓰인 부품: [SidebarNav](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/SidebarNav.md), [Icon](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Icon.md), [Button](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Button.md), [Avatar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Avatar.md), [SegmentedControl](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/SegmentedControl.md), [Stat](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stat.md), [Drawer](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Drawer.md), [Chart](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Chart.md). 부품마다 짝 문서의 「하지 말 것」을 지킨다.
 7. 「바꿔 쓸 때 지킬 것」과 「하지 말 것」을 지킨다.
 8. 「끝나면 확인할 것」을 돈다.
@@ -27,11 +27,11 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Templat
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 템플릿이 쓰는 CSS 파일 23개(토큰 포함)와 스크립트 10개 · 아이콘 12개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 28.6KB · JS 약 29.2KB다(전체 압축판은 CSS 41.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 템플릿이 쓰는 CSS 파일 23개(토큰 포함)와 스크립트 10개 · 아이콘 12개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 29.3KB · JS 약 29.3KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.1.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/app-shell.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/badge.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/calendar.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/card.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/chart.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/code-block.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/diagram.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/mermaid.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/page.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/sidebar.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/stat.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/tabs.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/zz-reduced-motion.min.css">
-<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/arrow-left.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/bell.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/caret-left.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/caret-right.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/chart-bar.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/funnel.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/gear.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/globe-simple.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/list.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/squares-four.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/trash.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/x.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/02-format.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/04-date-util.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/app-shell.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/calendar.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/chart.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/drawer.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/segmented.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/sidebar.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/app-shell.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/badge.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/calendar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/card.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chart.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/code-block.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/diagram.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mermaid.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/page.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/sidebar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/stat.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tabs.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
+<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/arrow-left.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/bell.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/caret-left.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/caret-right.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/chart-bar.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/funnel.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/gear.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/globe-simple.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/list.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/squares-four.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/trash.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/x.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/02-format.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/04-date-util.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/app-shell.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/calendar.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/chart.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/drawer.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/segmented.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/sidebar.min.js"></script>
 ```
 
 이 묶음에 든 아이콘: `arrow-left`, `bell`, `caret-left`, `caret-right`, `chart-bar`, `funnel`, `gear`, `globe-simple`, `list`, `squares-four`, `trash`, `x`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 설치 명령에는 `--icons <이름,…>`을 붙이고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
@@ -40,25 +40,25 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Templat
 
 전체 파일은 시험하거나 여러 부품을 넓게 쓸 때 부른다. 공개 주소는 저장소 `main`을 내보내므로 PR이 병합될 때마다 바뀐다. 제품에는 판을 고정한 주소를 부르거나 그 판의 파일을 내려받는다.
 
-판은 `v0.1.<N>` 꼴이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>에 있다. 판 고정 주소의 `<N>`에 고른 판 번호를 넣는다. 내려받으려면 `curl -fsSLO https://github.com/yjun1806/armatura/releases/download/v0.1.<N>/armatura.min.css`(스크립트는 `armatura.min.js`, 주석이 있는 원본은 `.min`을 뺀 이름)로 그 판의 릴리스 파일을 받는다. 릴리스 파일은 첫 줄에 판 머리(`/* Armatura @v0.1.<N> …`)가 찍혀 있다.
+판은 `v0.2.<N>` 꼴이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>에 있다. 판 고정 주소의 `<N>`에 고른 판 번호를 넣는다. 내려받으려면 `curl -fsSLO https://github.com/yjun1806/armatura/releases/download/v0.2.<N>/armatura.min.css`(스크립트는 `armatura.min.js`, 주석이 있는 원본은 `.min`을 뺀 이름)로 그 판의 릴리스 파일을 받는다. 릴리스 파일은 첫 줄에 판 머리(`/* Armatura @v0.2.<N> …`)가 찍혀 있다.
 
 | 무엇 | 공개 주소(시험용) | 판 고정 주소(제품용) | 복사 경로(Armatura 저장소 안) |
 | --- | --- | --- | --- |
-| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.css | `dist/armatura.css` |
-| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.js | `dist/armatura.js` |
-| CSS 압축판(토큰 포함, 주석·빈칸 없음) | https://yjun1806.github.io/armatura/dist/armatura.min.css | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.min.css | `dist/armatura.min.css` |
-| 스크립트 압축판 | https://yjun1806.github.io/armatura/dist/armatura.min.js | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.min.js | `dist/armatura.min.js` |
+| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/armatura.css | `dist/armatura.css` |
+| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/armatura.js | `dist/armatura.js` |
+| CSS 압축판(토큰 포함, 주석·빈칸 없음) | https://yjun1806.github.io/armatura/dist/armatura.min.css | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/armatura.min.css | `dist/armatura.min.css` |
+| 스크립트 압축판 | https://yjun1806.github.io/armatura/dist/armatura.min.js | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/armatura.min.js | `dist/armatura.min.js` |
 | 본문 글꼴 Pretendard | https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css | 왼쪽과 같다 | 없음(CDN) |
 | 코드 글꼴 IBM Plex Mono | https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap | 왼쪽과 같다 | 없음(CDN) |
 
-- `class="ui-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
+- `class="cherrie-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
 - `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
 - 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
 - 묶음 주소에 든 원천 파일. CSS 조각: `00-base.css`, `app-shell.css`, `avatar.css`, `badge.css`, `button.css`, `calendar.css`, `card.css`, `chart.css`, `code-block.css`, `diagram.css`, `dialog.css`, `drawer.css`, `field.css`, `icon.css`, `mermaid.css`, `page.css`, `segmented.css`, `sidebar.css`, `stat.css`, `table.css`, `tabs.css`, `zz-reduced-motion.css`. 전용 스크립트: `00-core.js`, `01-icons.js`, `02-format.js`, `04-date-util.js`, `app-shell.js`, `calendar.js`, `chart.js`, `drawer.js`, `segmented.js`, `sidebar.js`. 아이콘: `arrow-left`, `bell`, `caret-left`, `caret-right`, `chart-bar`, `funnel`, `gear`, `globe-simple`, `list`, `squares-four`, `trash`, `x`.
-- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
+- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--cherrie-`를 붙여 `var(--cherrie-space-16)`·`var(--cherrie-border)`·`var(--cherrie-text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
 - 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
-- 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
-- 아이콘(`<i class="ui-icon" data-icon="<이름>"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 묶음 주소로 받았으면 그 묶음에 든 아이콘만 그려지므로, 다른 이름은 「불러올 파일」 첫 절대로 묶음에 더한다. 쓸 수 있는 이름 118개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `github-logo` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
+- 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `cherrie-cluster`, 세로 쌓기는 `cherrie-stack`, 칸 나누기는 `cherrie-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
+- 아이콘(`<i class="cherrie-icon" data-icon="<이름>"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 묶음 주소로 받았으면 그 묶음에 든 아이콘만 그려지므로, 다른 이름은 「불러올 파일」 첫 절대로 묶음에 더한다. 쓸 수 있는 이름 118개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `github-logo` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
 
 ## 푸는 문제
 
@@ -75,15 +75,15 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Templat
 
 ## 쓰는 부품
 
-`AppShell`(`--rail`) · `SidebarNav` · `Page`(쪽 머리) · `SegmentedControl` · `Stat`(`ui-stat-group--joined`) · `Chart`(선·막대·가로 막대, 차트/표 전환) · `Card` · `Icon` · `Drawer`(좁은 폭 메뉴).
+`AppShell`(`--rail`) · `SidebarNav` · `Page`(쪽 머리) · `SegmentedControl` · `Stat`(`cherrie-stat-group--joined`) · `Chart`(선·막대·가로 막대, 차트/표 전환) · `Card` · `Icon` · `Drawer`(좁은 폭 메뉴).
 
 ## 행동
 
-- 기간이 바뀌면 `ui-segmented:change`의 `detail.value`(일 수)로 지표를 다시 세고 `Armatura.chart.update`로 차트 넷을 다시 그린다. 처음 그릴 때만 `Armatura.chart.render`를 부른다.
+- 기간이 바뀌면 `cherrie-segmented:change`의 `detail.value`(일 수)로 지표를 다시 세고 `Cherrie.chart.update`로 차트 넷을 다시 그린다. 처음 그릴 때만 `Cherrie.chart.render`를 부른다.
 - 숫자는 모두 하루 단위 데이터에서 센다. 전환율은 가입 ÷ 방문자다. 유입 경로·머문 시간·쪽은 기간 방문자·조회를 몫으로 나눈다.
 - 막대 값의 표기는 한 차트 안에서 하나다. 개수를 그대로 쓰면 1만이 넘는 값만 「1.4만」으로 줄고 나머지는 「6,731」로 남는다(`Chart`의 줄임). 그래서 유입 경로·머문 시간은 전체 중 몫(백분율)으로, 많이 본 쪽은 기간과 상관없이 1만 아래인 하루 평균 조회 수로 쓴다. 평균의 날수는 집계 중인 오늘을 지난 몫만큼만 센다.
 - 지난 기간은 같은 길이의 바로 앞 기간이다. 이번 기간의 오늘을 10시까지만 셌으면, 오늘과 맞서는 지난 기간의 날(지난 기간에서 가장 최근 날)도 하루의 같은 몫(10/24)만 센다. 그래서 집계 중인 오늘 때문에 변화량이 낮게 나오지 않는다. 선 차트의 「지난 기간」 계열도 지표 타일과 같은 값(`previous(n)`)을 쓴다. 끝 구간에서 지난 기간 선만 하루치로 솟지 않고, 차트 두 계열의 합이 타일의 숫자·변화량과 맞는다.
-- 변화량의 색은 좋고 나쁨이다(`--success`·`--danger`). 방향은 화살표 아이콘이 말한다.
+- 변화량의 색은 좋고 나쁨이다(`--cherrie-success`·`--cherrie-danger`). 방향은 화살표 아이콘이 말한다.
 
 ## 바꿔 쓸 때 지킬 것
 
@@ -101,7 +101,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 - 파이·도넛으로 몫을 그리지 않는다. 가로 막대가 길이로 견주게 한다.
 - 지표 타일 안에 막대를 넣지 않는다. 숫자가 곧 그림이다.
 - 기간 고르기를 차트마다 따로 두지 않는다. 숫자와 차트의 기간이 달라진다.
-- 숫자를 손으로 적지 않는다. 데이터에서 세고 `Armatura.format`으로 쓴다.
+- 숫자를 손으로 적지 않는다. 데이터에서 세고 `Cherrie.format`으로 쓴다.
 
 ## 좁은 폭
 
@@ -130,7 +130,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 ### Page
 
 - 쪽 머리 1번 자리에 경로와 분류 라벨을 함께 두지 않는다.
-- 제품 CSS로 쪽 틀의 여백이나 `--page-gutter`·`--page-pad-*`를 다시 선언하지 않는다.
+- 제품 CSS로 쪽 틀의 여백이나 `--cherrie-page-gutter`·`--cherrie-page-pad-*`를 다시 선언하지 않는다.
 - `read` 묶음을 가운데에 놓지 않는다.
 - 옆 칸으로 튀어나오는 넓은 덩어리를 두지 않는다.
 
@@ -158,7 +158,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 - 「확인」「예」처럼 무슨 일인지 알 수 없는 글자를 쓰지 않는다.
 - 꺼짐을 `opacity`로 흐리게 만들지 않는다.
 - 글자 단추에 바탕이나 좌우 여백을 따로 주지 않는다.
-- 아이콘 도구 단추(`ui-btn--ghost`)에 글자를 넣지 않는다.
+- 아이콘 도구 단추(`cherrie-btn--ghost`)에 글자를 넣지 않는다.
 - 위험 단추를 주 단추처럼 화면 곳곳에 쓰지 않는다.
 - 키 단추를 목록의 행마다 두거나 한 화면에 둘 이상 두지 않는다.
 - `div`나 `span`에 클릭을 달아 단추를 흉내 내지 않는다.
@@ -201,7 +201,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 
 ```html
 <!doctype html>
-<html lang="ko" data-density="compact" data-ui-now="2026-12-07T10:00:00+09:00">
+<html lang="ko" data-density="compact" data-cherrie-now="2026-12-07T10:00:00+09:00">
 <head>
 <meta charset="utf-8"><title>TemplateAnalytics — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -209,91 +209,91 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 <link rel="stylesheet" href="https://yjun1806.github.io/armatura/dist/armatura.css">
 <script src="https://yjun1806.github.io/armatura/dist/armatura.js"></script>
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 560px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
-  /* 화면 배치: 지표 타일 한 줄 → 추이(넓게) + 유입 경로 → 머문 시간 분포 + 많이 본 쪽. 덩어리 사이는 쪽 틀(ui-page)의 gap-section, 한 줄의 카드 사이는 gap-block 이다.
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-device { height: calc(100vh - 2 * var(--cherrie-space-16)); min-height: 560px; border: 1px solid var(--cherrie-border-strong); border-radius: var(--cherrie-radius-lg); overflow: hidden; }
+  /* 화면 배치: 지표 타일 한 줄 → 추이(넓게) + 유입 경로 → 머문 시간 분포 + 많이 본 쪽. 덩어리 사이는 쪽 틀(cherrie-page)의 gap-section, 한 줄의 카드 사이는 gap-block 이다.
      줄이 한 열로 쌓이면 카드 넷이 같은 위계라, 줄 안 세로 간격도 줄 사이와 같은 gap-section 이다(12 · 24 · 12 로 갈리지 않게) */
   .pv-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .pv-row { display: grid; column-gap: var(--gap-block); row-gap: var(--gap-section); }
+  .pv-row { display: grid; column-gap: var(--cherrie-gap-block); row-gap: var(--cherrie-gap-section); }
   .pv-row--wide { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .pv-row--half { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @container ui-app-shell (max-width: 1023px) { .pv-row--wide { grid-template-columns: minmax(0, 1fr); } }
-  @container ui-app-shell (max-width: 767px) {
+  @container cherrie-app-shell (max-width: 1023px) { .pv-row--wide { grid-template-columns: minmax(0, 1fr); } }
+  @container cherrie-app-shell (max-width: 767px) {
     .pv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .pv-row--half { grid-template-columns: minmax(0, 1fr); }
   }
 </style></head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-device">
-<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell">
-  <a class="ui-app-shell__skip" href="#an-main">본문으로 건너뛰기</a>
-  <div class="ui-app-shell__grid">
-    <div class="ui-app-shell__side">
-      <nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">
-        <p class="ui-sidebar__brand">서비스 분석</p>
-        <div class="ui-sidebar__group">
-          <ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="squares-four"></i><span class="ui-sidebar__label">요약</span></a></li>
-            <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="chart-bar" data-weight="fill"></i><span class="ui-sidebar__label">방문</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="globe-simple"></i><span class="ui-sidebar__label">유입 경로</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="funnel"></i><span class="ui-sidebar__label">가입 전환</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="gear"></i><span class="ui-sidebar__label">설정</span></a></li>
+<div class="cherrie-app-shell cherrie-app-shell--rail" data-cherrie="app-shell">
+  <a class="cherrie-app-shell__skip" href="#an-main">본문으로 건너뛰기</a>
+  <div class="cherrie-app-shell__grid">
+    <div class="cherrie-app-shell__side">
+      <nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="주 메뉴">
+        <p class="cherrie-sidebar__brand">서비스 분석</p>
+        <div class="cherrie-sidebar__group">
+          <ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="squares-four"></i><span class="cherrie-sidebar__label">요약</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><i class="cherrie-icon" data-icon="chart-bar" data-weight="fill"></i><span class="cherrie-sidebar__label">방문</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="globe-simple"></i><span class="cherrie-sidebar__label">유입 경로</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="funnel"></i><span class="cherrie-sidebar__label">가입 전환</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="gear"></i><span class="cherrie-sidebar__label">설정</span></a></li>
           </ul>
         </div>
       </nav>
     </div>
-    <header class="ui-app-shell__top">
-      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="an-nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
-      <h1 class="ui-app-shell__title">방문</h1>
-      <div class="ui-app-shell__spacer"></div>
-      <div class="ui-app-shell__actions">
-        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="알림"><i class="ui-icon" data-icon="bell"></i></button>
-        <span class="ui-avatar ui-avatar--sm" role="img" aria-label="한유진">한</span>
+    <header class="cherrie-app-shell__top">
+      <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-app-shell__menu" data-cherrie-open="an-nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="cherrie-icon" data-icon="list"></i></button>
+      <h1 class="cherrie-app-shell__title">방문</h1>
+      <div class="cherrie-app-shell__spacer"></div>
+      <div class="cherrie-app-shell__actions">
+        <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="알림"><i class="cherrie-icon" data-icon="bell"></i></button>
+        <span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="한유진">한</span>
       </div>
     </header>
-    <main class="ui-app-shell__main" id="an-main" tabindex="-1">
-      <div class="ui-page">
-        <header class="ui-page-header">
-          <div class="ui-page-header__row">
-            <h2 class="ui-page-header__title">방문 분석</h2>
-            <div class="ui-page-header__actions">
-              <div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="기간" id="an-period">
-                <span class="ui-segmented__thumb" aria-hidden="true"></span>
-                <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="an-period" value="7" checked><span>7일</span></label>
-                <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="an-period" value="30"><span>30일</span></label>
-                <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="an-period" value="90"><span>90일</span></label>
+    <main class="cherrie-app-shell__main" id="an-main" tabindex="-1">
+      <div class="cherrie-page">
+        <header class="cherrie-page-header">
+          <div class="cherrie-page-header__row">
+            <h2 class="cherrie-page-header__title">방문 분석</h2>
+            <div class="cherrie-page-header__actions">
+              <div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="기간" id="an-period">
+                <span class="cherrie-segmented__thumb" aria-hidden="true"></span>
+                <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="an-period" value="7" checked><span>7일</span></label>
+                <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="an-period" value="30"><span>30일</span></label>
+                <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="an-period" value="90"><span>90일</span></label>
               </div>
             </div>
           </div>
-          <p class="ui-page-header__desc" id="an-range"></p>
+          <p class="cherrie-page-header__desc" id="an-range"></p>
         </header>
 
-        <div class="ui-stat-group ui-stat-group--joined pv-stats" role="group" aria-label="기간 지표" id="an-stats"></div>
+        <div class="cherrie-stat-group cherrie-stat-group--joined pv-stats" role="group" aria-label="기간 지표" id="an-stats"></div>
 
         <div class="pv-row pv-row--wide">
-          <section class="ui-card" aria-label="일별 방문자"><div id="an-trend"></div></section>
-          <section class="ui-card" aria-label="유입 경로"><div id="an-source"></div></section>
+          <section class="cherrie-card" aria-label="일별 방문자"><div id="an-trend"></div></section>
+          <section class="cherrie-card" aria-label="유입 경로"><div id="an-source"></div></section>
         </div>
 
         <div class="pv-row pv-row--half">
-          <section class="ui-card" aria-label="머문 시간 분포"><div id="an-dwell"></div></section>
-          <section class="ui-card" aria-label="많이 본 쪽"><div id="an-pages"></div></section>
+          <section class="cherrie-card" aria-label="머문 시간 분포"><div id="an-dwell"></div></section>
+          <section class="cherrie-card" aria-label="많이 본 쪽"><div id="an-pages"></div></section>
         </div>
       </div>
     </main>
   </div>
 
-  <dialog class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="an-nav" data-ui="drawer" aria-label="주 메뉴">
-    <section class="ui-drawer ui-drawer--left">
-      <div class="ui-drawer__head"><h2 class="ui-drawer__title">서비스 분석</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
-      <div class="ui-drawer__body">
-        <nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">
-          <div class="ui-sidebar__group"><ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="squares-four"></i><span class="ui-sidebar__label">요약</span></a></li>
-            <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="chart-bar" data-weight="fill"></i><span class="ui-sidebar__label">방문</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="globe-simple"></i><span class="ui-sidebar__label">유입 경로</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="funnel"></i><span class="ui-sidebar__label">가입 전환</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="gear"></i><span class="ui-sidebar__label">설정</span></a></li>
+  <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="an-nav" data-cherrie="drawer" aria-label="주 메뉴">
+    <section class="cherrie-drawer cherrie-drawer--left">
+      <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">서비스 분석</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
+      <div class="cherrie-drawer__body">
+        <nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="주 메뉴">
+          <div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="squares-four"></i><span class="cherrie-sidebar__label">요약</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><i class="cherrie-icon" data-icon="chart-bar" data-weight="fill"></i><span class="cherrie-sidebar__label">방문</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="globe-simple"></i><span class="cherrie-sidebar__label">유입 경로</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="funnel"></i><span class="cherrie-sidebar__label">가입 전환</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="gear"></i><span class="cherrie-sidebar__label">설정</span></a></li>
           </ul></div>
         </nav>
       </div>
@@ -305,9 +305,9 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 <script>
 (() => {
   function start() {
-    const F = Armatura.format;
+    const F = Cherrie.format;
     const DAY = 86400000;
-    const now = Armatura.now();
+    const now = Cherrie.now();
     /* 오늘 0시(현지)와 오늘이 지난 비율. 오늘 칸은 집계 중이라 그만큼만 센다 */
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
     const doneShare = (now.getTime() - today) / DAY;
@@ -354,16 +354,16 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
       const up = r >= 0;
       const tone = (up === good) ? "success" : "danger";
       const text = points ? `${F.number(Math.abs(r) * 100, { decimals: 2 })}%p` : F.percent(Math.abs(r), { decimals: 1 });
-      return `<div class="ui-stat__delta ui-stat__delta--${tone}"><i class="ui-icon" data-icon="arrow-${up ? "up" : "down"}"></i><span>${text}</span><span class="ui-stat__vs">${label}</span></div>`;
+      return `<div class="cherrie-stat__delta cherrie-stat__delta--${tone}"><i class="cherrie-icon" data-icon="arrow-${up ? "up" : "down"}"></i><span>${text}</span><span class="cherrie-stat__vs">${label}</span></div>`;
     }
     function tile(label, number, unit, d) {
-      return `<div class="ui-stat"><div class="ui-stat__label">${label}</div><div class="ui-stat__value"><span class="ui-stat__number">${number}</span>${unit ? `<span class="ui-stat__unit">${unit}</span>` : ""}</div>${d}</div>`;
+      return `<div class="cherrie-stat"><div class="cherrie-stat__label">${label}</div><div class="cherrie-stat__value"><span class="cherrie-stat__number">${number}</span>${unit ? `<span class="cherrie-stat__unit">${unit}</span>` : ""}</div>${d}</div>`;
     }
 
     const charts = {};
     function draw(id, spec) {
-      if (charts[id]) Armatura.chart.update(id, spec);
-      else charts[id] = Armatura.chart.render(id, spec);
+      if (charts[id]) Cherrie.chart.update(id, spec);
+      else charts[id] = Cherrie.chart.render(id, spec);
     }
 
     function show(n) {
@@ -404,10 +404,10 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
     }
 
     const period = document.getElementById("an-period");
-    period.addEventListener("ui-segmented:change", e => { show(Number(e.detail.value)); });
-    show(Number(Armatura.segmented.value(period)) || 7);
+    period.addEventListener("cherrie-segmented:change", e => { show(Number(e.detail.value)); });
+    show(Number(Cherrie.segmented.value(period)) || 7);
   }
-  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+  if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
 })();
 </script>
 </body></html>
@@ -422,9 +422,9 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 ## 끝나면 확인할 것
 
 1. 콘솔 오류가 0개인지 본다.
-2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다. 0이 아니거나 콘솔에 경고 `Armatura: 없는 아이콘 <이름>`이 있으면, 묶음 주소에 그 아이콘(`icons/<이름>.min.js`)이 빠진 것이다. 「불러올 파일」의 아이콘 더하기대로 더한다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.cherrie-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다. 0이 아니거나 콘솔에 경고 `Armatura: 없는 아이콘 <이름>`이 있으면, 묶음 주소에 그 아이콘(`icons/<이름>.min.js`)이 빠진 것이다. 「불러올 파일」의 아이콘 더하기대로 더한다.
 3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
-4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
+4. 색을 Armatura 토큰(`var(--cherrie-text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
 5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.
 6. 키보드 Tab 으로 조작 요소를 모두 지나가 본다. 포커스 윤곽(2px `focus-ring`)이 보이고, 글자 없는 단추에는 `aria-label`이 있어야 한다.
 7. 간격 규칙을 검사한다. 검사기는 `tokens.json`을 한 폴더 위에서 읽는다:
@@ -440,4 +440,4 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 8. 「화면 순서」의 자리가 모두 있고, 바꿔 끼운 글이 `copy.md` 문구 규칙(동사 단추, 「확인」 단추 금지)을 따르는지 본다.
 9. 넓은 폭(1440px)과 390px에서 각각 「반응형」·「좁은 폭」 절에 적힌 대로 배치가 바뀌는지 본다.
 
-브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `ui-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.
+브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `cherrie-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.

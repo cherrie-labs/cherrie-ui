@@ -1,6 +1,6 @@
 /* ToggleGroup — 여러 개 켜기(체크 성격, role=group) 또는 하나만(라디오 성격, role=radiogroup).
-   마크업: <div class="ui-toggle-group" data-ui="toggle-group" data-mode="multiple|single" aria-label="…">
-             <button class="ui-toggle-button" data-value="left" aria-pressed="false">…</button> …
+   마크업: <div class="cherrie-toggle-group" data-cherrie="toggle-group" data-mode="multiple|single" aria-label="…">
+             <button class="cherrie-toggle-button" data-value="left" aria-pressed="false">…</button> …
    single 이면 단추는 role=radio·aria-checked 를 쓴다(스크립트가 바꿔 준다). 도구 막대 안이면 이동은 Toolbar 가 맡는다. */
 (() => {
   const inst = new WeakMap();
@@ -10,18 +10,18 @@
     const inToolbar = !!root.closest('[role="toolbar"]');
     root.setAttribute("role", single ? "radiogroup" : "group");
 
-    function items() { return Array.prototype.slice.call(root.querySelectorAll(".ui-toggle-button")); }
+    function items() { return Array.prototype.slice.call(root.querySelectorAll(".cherrie-toggle-button")); }
     function enabled() { return items().filter(b => !b.disabled && b.getAttribute("aria-disabled") !== "true"); }
     function on(b) { return b.getAttribute("aria-pressed") === "true" || b.getAttribute("aria-checked") === "true"; }
     function paint(b, v) {
-      if (Armatura.toggleButton) Armatura.toggleButton.set(b, v);
+      if (Cherrie.toggleButton) Cherrie.toggleButton.set(b, v);
       else b.setAttribute(single ? "aria-checked" : "aria-pressed", v ? "true" : "false");
     }
     function value() {
       const v = items().filter(on).map(b => b.getAttribute("data-value") || b.textContent.trim());
       return single ? (v[0] || null) : v;
     }
-    function emit() { root.dispatchEvent(new CustomEvent("ui-toggle-group:change", { bubbles: true, detail: { value: value() } })); }
+    function emit() { root.dispatchEvent(new CustomEvent("cherrie-toggle-group:change", { bubbles: true, detail: { value: value() } })); }
 
     const start = items().map(on);
     if (single) {
@@ -51,14 +51,14 @@
     }
 
     function onClick(e) {
-      const b = e.target.closest && e.target.closest(".ui-toggle-button");
+      const b = e.target.closest && e.target.closest(".cherrie-toggle-button");
       if (!b || !root.contains(b) || b.disabled || b.getAttribute("aria-disabled") === "true") return;
       select(b);
       rove(b);
     }
     function onKey(e) {
       if (inToolbar) return;
-      const b = e.target.closest && e.target.closest(".ui-toggle-button");
+      const b = e.target.closest && e.target.closest(".cherrie-toggle-button");
       if (!b) return;
       const list = enabled();
       const i = list.indexOf(b);
@@ -93,13 +93,13 @@
   }
 
   function get(idOrEl) {
-    const r = Armatura.byId(idOrEl);
-    if (r && !inst.get(r)) Armatura.init(r.parentNode || document);
+    const r = Cherrie.byId(idOrEl);
+    if (r && !inst.get(r)) Cherrie.init(r.parentNode || document);
     return r && inst.get(r);
   }
 
-  Armatura.register("toggle-group", setup);
-  Armatura.toggleGroup = {
+  Cherrie.register("toggle-group", setup);
+  Cherrie.toggleGroup = {
     value(idOrEl) { const a = get(idOrEl); return a ? a.value() : null; },
     set(idOrEl, v) { const a = get(idOrEl); if (a) a.set(v); }
   };

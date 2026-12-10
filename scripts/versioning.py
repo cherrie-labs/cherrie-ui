@@ -81,7 +81,7 @@ def css_head(tag: str, sha: str) -> str:
 
 def version_link(tag: str) -> str:
     """문서 사이트 위 막대의 판 표기. app.js 의 versionLink 와 같은 마크업이다"""
-    return (f'<a class="ui-btn ui-btn--text ui-btn--sm app-top-version" href="{RELEASES}/tag/{tag}" '
+    return (f'<a class="cherrie-btn cherrie-btn--text cherrie-btn--sm app-top-version" href="{RELEASES}/tag/{tag}" '
             f'aria-label="{tag} 릴리스 노트">{tag}</a>')
 
 

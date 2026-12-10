@@ -3,7 +3,7 @@
 ## 언제 쓰나
 
 - 한 화면 안에서 같은 층위의 보기 몇 개를 오갈 때 쓴다(개요·작업·멤버).
-- 분할 단추(`ui-tabs--segmented`)는 짧은 글자의 선택지를 한 줄로 고를 때 쓴다(일·주·월). 손가락 화면과 600px 미만 폭에서 틀 높이는 44px(칸 40 + 틀 안쪽 여백 2 × 2)이다(2026-12-07). SegmentedControl 과 같은 누를 자리다.
+- 분할 단추(`cherrie-tabs--segmented`)는 짧은 글자의 선택지를 한 줄로 고를 때 쓴다(일·주·월). 손가락 화면과 600px 미만 폭에서 틀 높이는 44px(칸 40 + 틀 안쪽 여백 2 × 2)이다(2026-12-07). SegmentedControl 과 같은 누를 자리다.
 - 탭이 일곱 개를 넘으면 구조를 다시 본다.
 
 ### 쓰지 않을 때
@@ -13,30 +13,30 @@
 ## 마크업
 
 ```html
-<div class="ui-tabs" data-ui="tabs">
-  <div class="ui-tabs__list" role="tablist" aria-label="프로젝트 보기">
-    <button type="button" class="ui-tabs__tab" role="tab"
+<div class="cherrie-tabs" data-cherrie="tabs">
+  <div class="cherrie-tabs__list" role="tablist" aria-label="프로젝트 보기">
+    <button type="button" class="cherrie-tabs__tab" role="tab"
             id="t1" aria-selected="true" aria-controls="p1">개요</button>
-    <button type="button" class="ui-tabs__tab" role="tab"
+    <button type="button" class="cherrie-tabs__tab" role="tab"
             id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">
-      작업 <span class="ui-badge ui-badge--count">12</span>
+      작업 <span class="cherrie-badge cherrie-badge--count">12</span>
     </button>
   </div>
-  <div class="ui-tabs__panel" role="tabpanel" id="p1" aria-labelledby="t1">…</div>
-  <div class="ui-tabs__panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>…</div>
+  <div class="cherrie-tabs__panel" role="tabpanel" id="p1" aria-labelledby="t1">…</div>
+  <div class="cherrie-tabs__panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>…</div>
 </div>
 ```
 
-- 분할 단추는 바깥 요소에 `ui-tabs--segmented`를 더한다.
-- 개수는 탭 안의 `ui-badge ui-badge--count`다. 탭 안에서는 체리 원이 아니라 중립 회색 원(`surface-hover` 바탕, `text-2` 글자)이고, 고른 탭의 개수 글자만 `text`다. 분할 탭(`--segmented`)은 틀이 `surface-sunken`이라 고르지 않은 탭의 개수 원을 한 단계 진한 `surface-pressed`로 띄운다(틀과 같은 값이면 원이 사라지고 숫자만 뜬다). 원 바탕을 `surface-sunken`으로 두면 어두운 테마 카드(`surface`) 위에서 1.07:1 이라 카드 안 탭의 개수 원이 사라진다. 체리는 한 화면 세 자리까지라 탭 개수가 그 자리를 다 쓰지 않게 한다.
-- 표시줄(`ui-tabs__indicator`)은 스크립트가 목록 맨 앞에 만든다. 표시줄이 생기면 탭의 `::after` 밑줄은 숨는다.
+- 분할 단추는 바깥 요소에 `cherrie-tabs--segmented`를 더한다.
+- 개수는 탭 안의 `cherrie-badge cherrie-badge--count`다. 탭 안에서는 체리 원이 아니라 중립 회색 원(`surface-hover` 바탕, `text-2` 글자)이고, 고른 탭의 개수 글자만 `text`다. 분할 탭(`--segmented`)은 틀이 `surface-sunken`이라 고르지 않은 탭의 개수 원을 한 단계 진한 `surface-pressed`로 띄운다(틀과 같은 값이면 원이 사라지고 숫자만 뜬다). 원 바탕을 `surface-sunken`으로 두면 어두운 테마 카드(`surface`) 위에서 1.07:1 이라 카드 안 탭의 개수 원이 사라진다. 체리는 한 화면 세 자리까지라 탭 개수가 그 자리를 다 쓰지 않게 한다.
+- 표시줄(`cherrie-tabs__indicator`)은 스크립트가 목록 맨 앞에 만든다. 표시줄이 생기면 탭의 `::after` 밑줄은 숨는다.
 - 밑줄 탭의 첫 탭은 앞 여백이 0이다. 첫 글자와 밑줄이 탭 줄 위의 제목·아래 본문과 같은 x에서 시작한다. 밑줄은 글자 양쪽으로 탭 여백 − 4px(다른 탭은 4px, 첫 탭 앞쪽은 0) 나온다. 분할 단추(`--segmented`)는 상자라 그대로다. 쪽 검사 「절 안 시작선」이 첫 탭 글자 x를 잰다.
 
 ## 행동
 
-- `data-ui="tabs"`를 단 요소에 붙는다. 탭을 누르면 `aria-selected`, `tabindex`(선택된 것만 0), 패널의 `hidden`을 스크립트가 갱신한다. 분할 단추처럼 패널 하나를 나눠 쓰면 패널의 `aria-labelledby`만 바뀐다.
+- `data-cherrie="tabs"`를 단 요소에 붙는다. 탭을 누르면 `aria-selected`, `tabindex`(선택된 것만 0), 패널의 `hidden`을 스크립트가 갱신한다. 분할 단추처럼 패널 하나를 나눠 쓰면 패널의 `aria-labelledby`만 바뀐다.
 - 좌우 화살표는 꺼지지 않은 다음·이전 탭으로 옮기며 바로 선택한다(끝에서 돌아온다). Home·End는 처음·끝이다.
-- 선택이 바뀌면 `ui-tabs:change` 이벤트가 오른다(옛 이름도 함께 오르고, 저장소 안 사용처를 다 옮기면 지운다)(`detail.tab`).
+- 선택이 바뀌면 `cherrie-tabs:change` 이벤트가 오른다(옛 이름도 함께 오르고, 저장소 안 사용처를 다 옮기면 지운다)(`detail.tab`).
 - 목록이나 탭의 크기가 바뀌면(`ResizeObserver`, 글꼴 로딩 포함) 표시줄 자리를 다시 잡는다.
 
 ## 움직임
@@ -59,11 +59,11 @@
 - 개수 배지는 숫자만 넣는다.
 
 ```html
-<div class="ui-tabs" style="inline-size: min(100%, 300px)">
-  <div class="ui-tabs__list" role="tablist" aria-label="프로젝트 보기">
-    <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true">개요</button>
-    <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">작업 <span class="ui-badge ui-badge--count">12</span></button>
-    <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">파일</button>
+<div class="cherrie-tabs" style="inline-size: min(100%, 300px)">
+  <div class="cherrie-tabs__list" role="tablist" aria-label="프로젝트 보기">
+    <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="true">개요</button>
+    <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1">작업 <span class="cherrie-badge cherrie-badge--count">12</span></button>
+    <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1">파일</button>
   </div>
 </div>
 ```
@@ -76,11 +76,11 @@
 - 꺼진 탭을 `opacity`로 흐리지 않는다.
 
 ```html
-<div class="ui-tabs" style="inline-size: min(100%, 300px)">
-  <div class="ui-tabs__list" role="tablist" aria-label="프로젝트 보기">
-    <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true">개요</button>
-    <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">계정 설정</button>
-    <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">결제 내역</button>
+<div class="cherrie-tabs" style="inline-size: min(100%, 300px)">
+  <div class="cherrie-tabs__list" role="tablist" aria-label="프로젝트 보기">
+    <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="true">개요</button>
+    <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1">계정 설정</button>
+    <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1">결제 내역</button>
   </div>
 </div>
 ```

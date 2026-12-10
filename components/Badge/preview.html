@@ -8,71 +8,71 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-body { margin: 0; padding: var(--space-16); background: var(--bg); }
-.pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-.pv-col { display: grid; gap: var(--space-16); }
-.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
-.pv-set { display: grid; gap: var(--space-8); }
+body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+.pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
+.pv-col { display: grid; gap: var(--cherrie-space-16); }
+.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-12); }
+.pv-set { display: grid; gap: var(--cherrie-space-8); }
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
-  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Badge.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-col">
   <div class="pv-set" data-example="상태"><div class="pv-cap">상태</div>
     <div class="pv-row">
-      <span class="ui-badge">대기</span>
-      <span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>완료</span>
-      <span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>검토 필요</span>
-      <span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>실패</span>
-      <span class="ui-badge ui-badge--info"><span class="ui-badge__dot"></span>안내</span>
-      <span class="ui-badge ui-badge--accent"><span class="ui-badge__dot"></span>새 기능</span>
+      <span class="cherrie-badge">대기</span>
+      <span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>완료</span>
+      <span class="cherrie-badge cherrie-badge--warning"><span class="cherrie-badge__dot"></span>검토 필요</span>
+      <span class="cherrie-badge cherrie-badge--danger"><span class="cherrie-badge__dot"></span>실패</span>
+      <span class="cherrie-badge cherrie-badge--info"><span class="cherrie-badge__dot"></span>안내</span>
+      <span class="cherrie-badge cherrie-badge--accent"><span class="cherrie-badge__dot"></span>새 기능</span>
     </div></div>
   <div class="pv-set" data-example="점 없이"><div class="pv-cap">점 없이</div>
     <div class="pv-row">
-      <span class="ui-badge ui-badge--success">게시됨</span>
-      <span class="ui-badge ui-badge--danger">만료됨</span>
-      <span class="ui-badge ui-badge--warning">3일 남음</span>
+      <span class="cherrie-badge cherrie-badge--success">게시됨</span>
+      <span class="cherrie-badge cherrie-badge--danger">만료됨</span>
+      <span class="cherrie-badge cherrie-badge--warning">3일 남음</span>
     </div></div>
   <div class="pv-set" data-example="숫자 바뀜"><div class="pv-cap">눌러 보기 — 숫자가 올라갈 때마다 배지가 튀어나온다</div>
-    <div class="ui-cluster ui-cluster--12">
-      <button type="button" class="ui-btn ui-btn--secondary" id="notify-more">알림 받기</button>
-      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="notify-bell" aria-label="알림, 읽지 않은 알림 3개"><i class="ui-icon" data-icon="bell"></i><span class="ui-badge ui-badge--count" id="notify-count" aria-hidden="true">3</span></button>
+    <div class="cherrie-cluster cherrie-cluster--12">
+      <button type="button" class="cherrie-btn cherrie-btn--secondary" id="notify-more">알림 받기</button>
+      <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" id="notify-bell" aria-label="알림, 읽지 않은 알림 3개"><i class="cherrie-icon" data-icon="bell"></i><span class="cherrie-badge cherrie-badge--count" id="notify-count" aria-hidden="true">3</span></button>
     </div>
     <script data-example-script>
     (() => {
-      /* 건수가 바뀌면 글자·단추 이름을 고치고 Armatura.motion.replay 로 튀어나오는 움직임(is-popping)을 다시 튼다 */
+      /* 건수가 바뀌면 글자·단추 이름을 고치고 Cherrie.motion.replay 로 튀어나오는 움직임(is-popping)을 다시 튼다 */
       let n = 3;
       const bell = document.getElementById("notify-bell"), count = document.getElementById("notify-count");
       document.getElementById("notify-more").addEventListener("click", () => {
         n += 1;
         count.textContent = n;
         bell.setAttribute("aria-label", `알림, 읽지 않은 알림 ${n}개`);
-        Armatura.motion.replay(count, "is-popping");
+        Cherrie.motion.replay(count, "is-popping");
       });
     })();
     </script></div>
   <div class="pv-set" data-example="개수"><div class="pv-cap">개수</div>
     <div class="pv-row">
-      <span class="ui-badge ui-badge--count" aria-label="읽지 않은 알림 3개">3</span>
-      <span class="ui-badge ui-badge--count" aria-label="읽지 않은 알림 128개">128</span>
-      <div class="pv-cap">받은 알림</div><span class="ui-badge ui-badge--count" aria-label="읽지 않은 알림 12개">12</span>
+      <span class="cherrie-badge cherrie-badge--count" aria-label="읽지 않은 알림 3개">3</span>
+      <span class="cherrie-badge cherrie-badge--count" aria-label="읽지 않은 알림 128개">128</span>
+      <div class="pv-cap">받은 알림</div><span class="cherrie-badge cherrie-badge--count" aria-label="읽지 않은 알림 12개">12</span>
     </div></div>
   <div class="pv-set" data-example="옅은 변형"><div class="pv-cap">옅은 변형(--subtle) — 회색 바탕, 점만 상태색</div>
     <div class="pv-row">
-      <span class="ui-badge ui-badge--success ui-badge--subtle"><span class="ui-badge__dot"></span>완료</span>
-      <span class="ui-badge ui-badge--warning ui-badge--subtle"><span class="ui-badge__dot"></span>검토 필요</span>
-      <span class="ui-badge ui-badge--danger ui-badge--subtle"><span class="ui-badge__dot"></span>실패</span>
-      <span class="ui-badge ui-badge--info ui-badge--subtle"><span class="ui-badge__dot"></span>진행 중</span>
-      <span class="ui-badge ui-badge--subtle"><span class="ui-badge__dot"></span>임시 저장</span>
+      <span class="cherrie-badge cherrie-badge--success cherrie-badge--subtle"><span class="cherrie-badge__dot"></span>완료</span>
+      <span class="cherrie-badge cherrie-badge--warning cherrie-badge--subtle"><span class="cherrie-badge__dot"></span>검토 필요</span>
+      <span class="cherrie-badge cherrie-badge--danger cherrie-badge--subtle"><span class="cherrie-badge__dot"></span>실패</span>
+      <span class="cherrie-badge cherrie-badge--info cherrie-badge--subtle"><span class="cherrie-badge__dot"></span>진행 중</span>
+      <span class="cherrie-badge cherrie-badge--subtle"><span class="cherrie-badge__dot"></span>임시 저장</span>
     </div></div>
 </div>
 
-<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--gap-section);min-width:0" data-example="아이콘 단추 위 건수"><p class="pv-cap" style="margin:0">아이콘 단추 위 건수 · 단추 안 마지막에 넣으면 16px 배지가 아이콘 오른쪽 위 모서리에만 겹친다. 누를 자리는 단추 그대로(40px, 손가락 화면 44px)</p><div class="ui-cluster ui-cluster--8"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-flush-start" aria-label="알림, 읽지 않은 알림 3개"><i class="ui-icon" data-icon="bell"></i><span class="ui-badge ui-badge--count" aria-hidden="true">3</span></button><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="장바구니, 상품 12개"><i class="ui-icon" data-icon="shopping-bag"></i><span class="ui-badge ui-badge--count" aria-hidden="true">12</span></button></div></section></div><!-- /pv-v2 -->
+<div class="pv-v2-wrap" style="padding:0 0 var(--cherrie-space-24)"><section class="pv-v2" style="display:grid;gap:var(--cherrie-space-8);margin-top:var(--cherrie-gap-section);min-width:0" data-example="아이콘 단추 위 건수"><p class="pv-cap" style="margin:0">아이콘 단추 위 건수 · 단추 안 마지막에 넣으면 16px 배지가 아이콘 오른쪽 위 모서리에만 겹친다. 누를 자리는 단추 그대로(40px, 손가락 화면 44px)</p><div class="cherrie-cluster cherrie-cluster--8"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-flush-start" aria-label="알림, 읽지 않은 알림 3개"><i class="cherrie-icon" data-icon="bell"></i><span class="cherrie-badge cherrie-badge--count" aria-hidden="true">3</span></button><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="장바구니, 상품 12개"><i class="cherrie-icon" data-icon="shopping-bag"></i><span class="cherrie-badge cherrie-badge--count" aria-hidden="true">12</span></button></div></section></div><!-- /pv-v2 -->
 
 </body>
 </html>

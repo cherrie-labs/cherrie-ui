@@ -1,26 +1,26 @@
 /* Cluster */
-.ui-cluster { --_gap: var(--gap-item); display: flex; flex-wrap: wrap; align-items: center; gap: var(--_gap); min-width: 0; }
+.cherrie-cluster { --_gap: var(--cherrie-gap-item); display: flex; flex-wrap: wrap; align-items: center; gap: var(--_gap); min-width: 0; }
 /* 긴 낱말 하나가 자식을 줄 폭 밖으로 밀지 않게 한다 */
-.ui-cluster > * { min-width: 0; }
-.ui-cluster--2 { --_gap: var(--space-2); }
-.ui-cluster--4 { --_gap: var(--space-4); }
-.ui-cluster--8 { --_gap: var(--space-8); }
-.ui-cluster--12 { --_gap: var(--space-12); }
-.ui-cluster--16 { --_gap: var(--space-16); }
-.ui-cluster--24 { --_gap: var(--space-24); }
-.ui-cluster--32 { --_gap: var(--space-32); }
+.cherrie-cluster > * { min-width: 0; }
+.cherrie-cluster--2 { --_gap: var(--cherrie-space-2); }
+.cherrie-cluster--4 { --_gap: var(--cherrie-space-4); }
+.cherrie-cluster--8 { --_gap: var(--cherrie-space-8); }
+.cherrie-cluster--12 { --_gap: var(--cherrie-space-12); }
+.cherrie-cluster--16 { --_gap: var(--cherrie-space-16); }
+.cherrie-cluster--24 { --_gap: var(--cherrie-space-24); }
+.cherrie-cluster--32 { --_gap: var(--cherrie-space-32); }
 /* 역할 변형: 숫자 대신 「어디 안의 간격인가」로 고른다. 값은 밀도(data-density)를 따른다 — docs/foundations/space.md 「간격」
    --tight 한 항목의 두 줄 · --item 한 줄에 나란한 요소 · --group 상자 안 · --block 절 안 덩어리 · --section 쪽 안 큰 덩어리 */
-.ui-cluster--tight { --_gap: var(--gap-tight); }
-.ui-cluster--item { --_gap: var(--gap-item); }
-.ui-cluster--group { --_gap: var(--gap-group); }
-.ui-cluster--block { --_gap: var(--gap-block); }
-.ui-cluster--section { --_gap: var(--gap-section); }
-.ui-cluster--start { justify-content: flex-start; }
-.ui-cluster--center { justify-content: center; }
-.ui-cluster--end { justify-content: flex-end; }
-.ui-cluster--between { justify-content: space-between; }
-.ui-cluster--top { align-items: flex-start; }
-.ui-cluster--bottom { align-items: flex-end; }
-.ui-cluster--baseline { align-items: baseline; }
-.ui-cluster--nowrap { flex-wrap: nowrap; }
+.cherrie-cluster--tight { --_gap: var(--cherrie-gap-tight); }
+.cherrie-cluster--item { --_gap: var(--cherrie-gap-item); }
+.cherrie-cluster--group { --_gap: var(--cherrie-gap-group); }
+.cherrie-cluster--block { --_gap: var(--cherrie-gap-block); }
+.cherrie-cluster--section { --_gap: var(--cherrie-gap-section); }
+.cherrie-cluster--start { justify-content: flex-start; }
+.cherrie-cluster--center { justify-content: center; }
+.cherrie-cluster--end { justify-content: flex-end; }
+.cherrie-cluster--between { justify-content: space-between; }
+.cherrie-cluster--top { align-items: flex-start; }
+.cherrie-cluster--bottom { align-items: flex-end; }
+.cherrie-cluster--baseline { align-items: baseline; }
+.cherrie-cluster--nowrap { flex-wrap: nowrap; }

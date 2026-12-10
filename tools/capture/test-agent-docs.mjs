@@ -155,7 +155,7 @@ for (const f of htmls) {
   }
   if (f !== 'component.html') assert.equal(alts.find(a => !a[2])[1], pairOf(f), `${f}: 기본 짝 문서`);
   assert.ok(/<link rel="alternate" type="text\/plain" href="\.\.\/\.\.\/\.\.\/llms\.txt"/.test(head) && existsSync(path.join(site, '../../../llms.txt')), `${f}: llms.txt 링크`);
-  assert.ok(/<noscript><p class="ui-page-header__meta">이 쪽은 스크립트로 그린다/.test(text), `${f}: 스크립트 없이 읽는 도구를 위한 안내`);
+  assert.ok(/<noscript><p class="cherrie-page-header__meta">이 쪽은 스크립트로 그린다/.test(text), `${f}: 스크립트 없이 읽는 도구를 위한 안내`);
   if (f === 'component.html') assert.equal(alts.filter(a => a[2]).length, data.components.length + data.templates.length, 'component.html: 이름마다 한 줄');
   if (f === 'templates.html') assert.equal(alts.filter(a => a[2]).length, data.templates.length, 'templates.html: 보기 창이 쓸 템플릿마다 한 줄');
   checks += 4;
@@ -208,9 +208,9 @@ try {
     const page = await c.newPage();
     const [file, q] = url.split('?');
     await page.goto(pathToFileURL(path.join(site, file)).href + (q ? `?${q}` : ''), { waitUntil: 'load' });
-    await page.waitForFunction(() => !document.querySelector('#view .ui-skeleton'), null, { timeout: 15000 }).catch(() => {});
+    await page.waitForFunction(() => !document.querySelector('#view .cherrie-skeleton'), null, { timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(300);
-    const got = await page.evaluate(() => [...document.querySelectorAll('.ui-page-header .app-agent-link')].map(a => ({ href: a.href, text: a.textContent })));
+    const got = await page.evaluate(() => [...document.querySelectorAll('.cherrie-page-header .app-agent-link')].map(a => ({ href: a.href, text: a.textContent })));
     if (!want) assert.deepEqual(got, [], `${url}: 없는 컴포넌트에는 링크가 없다`);
     else {
       assert.equal(got.length, 1, `${url}: 쪽 머리에 「에이전트용 문서」 하나`);

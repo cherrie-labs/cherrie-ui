@@ -10,59 +10,59 @@
 <link rel="stylesheet" href="assets/recipe.css">
 <script src="assets/recipe.js"></script>
 </head>
-<body class="ui-root">
-<a class="ui-skip" href="#main">본문으로 건너뛰기</a>
+<body class="cherrie-root">
+<a class="cherrie-skip" href="#main">본문으로 건너뛰기</a>
 <!-- 분할 편집기: 앱형의 본문 영역 안에 틀을 하나 더 둔다. 안쪽 틀은 기본 배치(머리 · 본문 · 옆 칸 · 아래 줄)이고 영역마다 스크롤한다.
      안쪽 틀은 자기 폭으로 접힌다: 속성 칸(aside)은 안쪽 틀이 1024px 보다 좁으면 캔버스 위에 겹쳐 선다(data-fold="over") -->
-<div class="ui-frame" data-arrange="app" data-scroll="regions">
+<div class="cherrie-frame" data-arrange="app" data-scroll="regions">
   <header data-region="head" data-surface="base" data-line="bottom">
-    <div class="ui-lines" data-pad="0" data-max="none">
-      <div class="ui-cluster ui-cluster--between ui-cluster--nowrap rc-bar">
-        <div class="ui-cluster ui-cluster--nowrap">
-          <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-flush-start" data-frame-open popovertarget="editor-nav" aria-label="메뉴 열기"><i class="ui-icon" data-icon="list"></i></button>
+    <div class="cherrie-lines" data-pad="0" data-max="none">
+      <div class="cherrie-cluster cherrie-cluster--between cherrie-cluster--nowrap rc-bar">
+        <div class="cherrie-cluster cherrie-cluster--nowrap">
+          <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-flush-start" data-frame-open popovertarget="editor-nav" aria-label="메뉴 열기"><i class="cherrie-icon" data-icon="list"></i></button>
           <p class="rc-title">분기 보고서 표지</p>
         </div>
-        <div class="ui-cluster ui-cluster--nowrap">
-          <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-when="wide">미리보기</button>
-          <button type="button" class="ui-btn ui-btn--primary ui-btn--sm">공유</button>
+        <div class="cherrie-cluster cherrie-cluster--nowrap">
+          <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-when="wide">미리보기</button>
+          <button type="button" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm">공유</button>
         </div>
       </div>
     </div>
   </header>
   <nav data-region="nav" id="editor-nav" popover data-surface="side" aria-label="레이어">
-    <div class="ui-sidebar">
-      <p class="ui-sidebar__brand">레이어</p>
-      <div class="ui-sidebar__group">
-        <ul class="ui-sidebar__list">
-          <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="text-aa" data-weight="fill"></i><span class="ui-sidebar__label">제목</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="text-aa"></i><span class="ui-sidebar__label">부제</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="image"></i><span class="ui-sidebar__label">표지 그림</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="bounding-box"></i><span class="ui-sidebar__label">바탕 띠</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="text-aa"></i><span class="ui-sidebar__label">날짜</span></a></li>
+    <div class="cherrie-sidebar">
+      <p class="cherrie-sidebar__brand">레이어</p>
+      <div class="cherrie-sidebar__group">
+        <ul class="cherrie-sidebar__list">
+          <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><i class="cherrie-icon" data-icon="text-aa" data-weight="fill"></i><span class="cherrie-sidebar__label">제목</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="text-aa"></i><span class="cherrie-sidebar__label">부제</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="image"></i><span class="cherrie-sidebar__label">표지 그림</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="bounding-box"></i><span class="cherrie-sidebar__label">바탕 띠</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="text-aa"></i><span class="cherrie-sidebar__label">날짜</span></a></li>
         </ul>
       </div>
     </div>
   </nav>
   <main data-region="main" id="main" tabindex="-1">
-    <div class="ui-frame" data-scroll="regions">
+    <div class="cherrie-frame" data-scroll="regions">
       <div data-region="head" data-surface="base" data-line="bottom">
-        <div class="ui-lines" data-pad="0" data-max="none"><div class="ui-cluster ui-cluster--center ui-cluster--tight rc-bar" role="toolbar" aria-label="도구"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" aria-label="고르기"><i class="ui-icon" data-icon="cursor-click"></i></button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" aria-label="글자"><i class="ui-icon" data-icon="text-aa"></i></button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" aria-label="사각형"><i class="ui-icon" data-icon="bounding-box"></i></button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" aria-label="그림"><i class="ui-icon" data-icon="image"></i></button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" aria-label="펜"><i class="ui-icon" data-icon="pencil-simple"></i></button></div></div>
+        <div class="cherrie-lines" data-pad="0" data-max="none"><div class="cherrie-cluster cherrie-cluster--center cherrie-cluster--tight rc-bar" role="toolbar" aria-label="도구"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="고르기"><i class="cherrie-icon" data-icon="cursor-click"></i></button><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="글자"><i class="cherrie-icon" data-icon="text-aa"></i></button><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="사각형"><i class="cherrie-icon" data-icon="bounding-box"></i></button><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="그림"><i class="cherrie-icon" data-icon="image"></i></button><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="펜"><i class="cherrie-icon" data-icon="pencil-simple"></i></button></div></div>
       </div>
       <div data-region="main" class="rc-canvas">
-        <div class="ui-lines"><div class="rc-sheet" role="img" aria-label="편집 중인 문서 판"></div></div>
+        <div class="cherrie-lines"><div class="rc-sheet" role="img" aria-label="편집 중인 문서 판"></div></div>
       </div>
       <aside data-region="aside" data-fold="over" data-surface="card" data-line="start" aria-labelledby="editor-props">
-        <div class="ui-lines" data-max="none" data-gap="block">
-          <h2 class="ui-section__title" id="editor-props">속성</h2>
-          <div class="ui-field"><label class="ui-field__label" for="ed-x">가로 위치</label><input class="ui-input" id="ed-x" value="48"></div>
-          <div class="ui-field"><label class="ui-field__label" for="ed-y">세로 위치</label><input class="ui-input" id="ed-y" value="120"></div>
-          <div class="ui-field"><label class="ui-field__label" for="ed-w">너비</label><input class="ui-input" id="ed-w" value="324"></div>
-          <div class="ui-field"><label class="ui-field__label" for="ed-f">글자 크기</label><input class="ui-input" id="ed-f" value="32"></div>
+        <div class="cherrie-lines" data-max="none" data-gap="block">
+          <h2 class="cherrie-section__title" id="editor-props">속성</h2>
+          <div class="cherrie-field"><label class="cherrie-field__label" for="ed-x">가로 위치</label><input class="cherrie-input" id="ed-x" value="48"></div>
+          <div class="cherrie-field"><label class="cherrie-field__label" for="ed-y">세로 위치</label><input class="cherrie-input" id="ed-y" value="120"></div>
+          <div class="cherrie-field"><label class="cherrie-field__label" for="ed-w">너비</label><input class="cherrie-input" id="ed-w" value="324"></div>
+          <div class="cherrie-field"><label class="cherrie-field__label" for="ed-f">글자 크기</label><input class="cherrie-input" id="ed-f" value="32"></div>
         </div>
       </aside>
       <div data-region="foot" data-surface="card" data-line="top" aria-label="고친 기록">
-        <div class="ui-lines" data-max="none" data-pad="0">
-          <p class="ui-text rc-bar ui-cluster">고친 기록 · 3분 전 제목 글자 크기를 28에서 32로 바꿈</p>
+        <div class="cherrie-lines" data-max="none" data-pad="0">
+          <p class="cherrie-text rc-bar cherrie-cluster">고친 기록 · 3분 전 제목 글자 크기를 28에서 32로 바꿈</p>
         </div>
       </div>
     </div>

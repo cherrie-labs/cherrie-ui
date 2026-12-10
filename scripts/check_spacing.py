@@ -4,15 +4,15 @@
 판정 일곱(명세 7절 「정적 검사」 여섯 + 옛 쪽 여백 이름). 아래 표는 제품 폴더에도 맞는 설명이라 규칙 요약 파일과 문서 사이트가 그대로 옮긴다.
   밀도 속성      사이트의 `<html>`에 `data-density`가 없거나 값이 `compact`·`regular`·`spacious` 밖이다
   원시 간격      `gap`·`padding`·`margin`에 px 숫자가 있다. 0, ±1px(선 겹침), 44·48·56px(누를 영역)는 뺀다
-  역할 건너뛰기  `gap`·`padding`·`margin`이 `--space-16` 이상을 직접 읽는다. 줄에 `/* spacing: 이유 */`가 있으면 뺀다
-  숫자 변형      마크업이 `ui-stack--16` 이상, `ui-grid--gap-16` 이상을 쓴다. `ui-cluster`의 숫자 변형은 뺀다 —
-                 글자 단추·글자 링크 줄은 밀도와 관계없이 16이라 `ui-cluster--16`을 쓴다
+  역할 건너뛰기  `gap`·`padding`·`margin`이 `--cherrie-space-16` 이상을 직접 읽는다. 줄에 `/* spacing: 이유 */`가 있으면 뺀다
+  숫자 변형      마크업이 `cherrie-stack--16` 이상, `cherrie-grid--gap-16` 이상을 쓴다. `cherrie-cluster`의 숫자 변형은 뺀다 —
+                 글자 단추·글자 링크 줄은 밀도와 관계없이 16이라 `cherrie-cluster--16`을 쓴다
   역할 토큰 덮기 CSS·`style` 속성·`setProperty`가 밀도 역할(`tokens.json`의 `density.roles`)과 `measure`·`content-max`를 다시 선언한다
-  작은 변형      `compact` 사이트의 마크업에 `ui-btn--sm`·`ui-table--compact`·`ui-card--compact`가 있다
-  옛 쪽 여백     쪽 틀(`ui-page`) 이전의 이름 `--page-bottom`을 선언한다. 쪽 틀로 옮긴 뒤 지울 선언이다
+  작은 변형      `compact` 사이트의 마크업에 `cherrie-btn--sm`·`cherrie-table--compact`·`cherrie-card--compact`가 있다
+  옛 쪽 여백     쪽 틀(`cherrie-page`) 이전의 이름 `--cherrie-page-bottom`을 선언한다. 쪽 틀로 옮긴 뒤 지울 선언이다
 
 샘플 메모(샘플 사이트에만 맞는 덧붙임. 문서 사이트 기초 쪽 표에만 붙고 규칙 요약 파일로는 옮기지 않는다)
-  숫자 변형      그 밖의 `ui-cluster` 숫자 변형은 이 검사가 세지 않으니 샘플 README에 남긴 이유를 적는다
+  숫자 변형      그 밖의 `cherrie-cluster` 숫자 변형은 이 검사가 세지 않으니 샘플 README에 남긴 이유를 적는다
                  (CHANGELOG 「글자 단추와 아이콘 도구 단추를 나눴다」)
   옛 쪽 여백     샘플을 쪽 틀로 옮긴 2026-12-07부터 샘플에서 실패다
 
@@ -26,7 +26,7 @@
   읽지 않는 꼴: 변수·계산으로 만든 값(padding: base * 2), 유틸리티 클래스(Tailwind p-4), 실행할 때 만드는 스타일.
   보지 않는 폴더: node_modules·vendor·dist·build·.git·.next·.nuxt·.svelte-kit. lib(src/lib)는 화면 코드라 본다.
   보지 않는 파일: 복사해 온 Armatura. 이름이 armatura.css·armatura.js 이거나, 첫 세 줄에 「/* Armatura @」·「/* Armatura —」·
-    「/* @ds-bundle」 머리가 있거나, CSS 가 @layer armatura { 블록을 연다(tokens.css·bundle.css 를 따로 복사했거나 이름을 바꾼 파일).
+    「/* @ds-bundle」 머리가 있거나, CSS 가 @layer cherrie { 블록을 연다(tokens.css·bundle.css 를 따로 복사했거나 이름을 바꾼 파일).
   밀도: --density 로 준다. 주지 않으면 --root 에서 위로 올라가며(package.json·.git 이 있는 폴더까지) index.html·public/index.html·
     src/app.html·app.html 의 <html data-density> 를 찾는다. 못 찾으면 그렇다고 한 줄 알리고 「작은 변형」을 세지 않는다.
 
@@ -61,7 +61,7 @@ ARMATURA_COPIES = {"armatura.css", "armatura.js"}
 # 원본이 만드는 머리(tokens.css·dist/armatura.css 「/* Armatura — generated」, bundle.css 「/* Armatura — 컴포넌트」,
 # bundle.js·dist/armatura.js 「/* @ds-bundle」)와 USING 이 적으라는 「/* Armatura @<sha> */」
 ARMATURA_MARK = re.compile(r"^\s*/\*\s*(?:Armatura\s*(?:@|—)|@ds-bundle)")
-ARMATURA_LAYER = re.compile(r"@layer\s+armatura\s*\{")
+ARMATURA_LAYER = re.compile(r"@layer\s+cherrie\s*\{")
 # jsDelivr 묶음 주소(combine)로 받은 파일. jsDelivr 가 맨 위에 「Combined by jsDelivr.」와 원래 파일 목록을 단다
 JSDELIVR_MARK = re.compile(r"Combined by jsDelivr\.[\s\S]{0,300}?/gh/yjun1806/armatura@")
 DENSITY_FILES = ("index.html", "public/index.html", "src/app.html", "app.html")
@@ -71,9 +71,9 @@ SCRIPT_LIKE = (".js", ".jsx", ".ts", ".tsx", ".vue", ".svelte")
 
 SPACE_PROP = re.compile(r"(?<![-\w])((?:row-|column-)?gap|padding(?:-[a-z]+)*|margin(?:-[a-z]+)*)\s*:\s*([^;{}\"'`]+)")
 PX = re.compile(r"(-?\d*\.?\d+)px")
-SPACE_VAR = re.compile(r"var\(\s*--space-(\d+)\s*[,)]")
-NUM_VARIANT = re.compile(r"\bui-(stack--|grid--gap-)(\d+)\b")
-SMALL_VARIANT = re.compile(r"\bui-(?:btn--sm|table--compact|card--compact)\b")
+SPACE_VAR = re.compile(r"var\(\s*--cherrie-space-(\d+)\s*[,)]")
+NUM_VARIANT = re.compile(r"\bcherrie-(stack--|grid--gap-)(\d+)\b")
+SMALL_VARIANT = re.compile(r"\bcherrie-(?:btn--sm|table--compact|card--compact)\b")
 HTML_TAG = re.compile(r"<html\b([^>]*)>", re.I)
 DENSITY_ATTR = re.compile(r"\bdata-density\s*=\s*[\"']?([\w-]*)")
 STYLE_BLOCK = re.compile(r"<style\b[^>]*>(.*?)</style>", re.S | re.I)
@@ -87,8 +87,8 @@ SVELTE_STYLE = re.compile(r"\bstyle:((?:row-|column-)?gap|padding[-a-z]*|margin[
 SCSS_LINE_COMMENT = re.compile(r"(?<![:\w\"'/(])//[^\n]*")
 SPACING_NOTE = re.compile(r"/\*\s*spacing:\s*\S")
 ALLOWED_PX = {0.0, 1.0, 44.0, 48.0, 56.0}
-# 쪽 틀 이전에 main 이 선언하던 이름. ActionBar 가 읽던 아래 여백(--page-bottom)이다. 지금 역할은 page-pad-bottom
-LEGACY_DECL = re.compile(r"(?:(?<![-\w])--(page-bottom)\s*:(?!:))|(?:setProperty\(\s*[\"'`]--(page-bottom)[\"'`])")
+# 쪽 틀 이전에 main 이 선언하던 이름. ActionBar 가 읽던 아래 여백(--cherrie-page-bottom)이다. 지금 역할은 page-pad-bottom
+LEGACY_DECL = re.compile(r"(?:(?<![-\w])--cherrie-(page-bottom)\s*:(?!:))|(?:setProperty\(\s*[\"'`]--cherrie-(page-bottom)[\"'`])")
 
 
 def role_names() -> list[str]:
@@ -102,7 +102,7 @@ def role_decl_pattern(names: list[str]) -> re.Pattern:
     alt = "|".join(sorted((re.escape(n) for n in names), key=len, reverse=True))
     suffix = r"(?:-narrow|-size|-line|-tracking)?"
     # CSS 선언(--x:), style 속성 안 선언, JS 의 setProperty("--x", …)
-    return re.compile(rf"(?:(?<![-\w])--({alt}){suffix}\s*:(?!:))|(?:setProperty\(\s*[\"'`]--({alt}){suffix}[\"'`])")
+    return re.compile(rf"(?:(?<![-\w])--cherrie-({alt}){suffix}\s*:(?!:))|(?:setProperty\(\s*[\"'`]--cherrie-({alt}){suffix}[\"'`])")
 
 
 def line_of(text: str, pos: int) -> int:
@@ -208,7 +208,7 @@ def site_files(folder: Path, recursive: bool = True, product: bool = False):
 
 
 def armatura_copy(path: Path) -> bool:
-    """복사해 온 Armatura 파일인가. 이름(armatura.css·armatura.js), 첫 세 줄의 원본 머리, jsDelivr 묶음 머리, CSS 의 @layer armatura { 블록 중 하나"""
+    """복사해 온 Armatura 파일인가. 이름(armatura.css·armatura.js), 첫 세 줄의 원본 머리, jsDelivr 묶음 머리, CSS 의 @layer cherrie { 블록 중 하나"""
     if path.name in ARMATURA_COPIES:
         return True
     text = path.read_text(encoding="utf-8", errors="replace")

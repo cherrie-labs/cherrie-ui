@@ -44,7 +44,7 @@
       "fonts": {
         "sans": "system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif",
         "display": "system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif",
-        "mono": "ui-monospace, Menlo, Consolas, \"Apple SD Gothic Neo\", \"Malgun Gothic\", monospace"
+        "mono": "cherrie-monospace, Menlo, Consolas, \"Apple SD Gothic Neo\", \"Malgun Gothic\", monospace"
       },
       "radius": { "radius-xs": "3px", "radius-sm": "5px", "radius-md": "6px", "radius-lg": "8px", "radius-xl": "10px" },
       "shadow": {

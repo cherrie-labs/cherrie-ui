@@ -1,7 +1,7 @@
 /* Timestamp */
-.ui-timestamp { display: inline-block; font: var(--type-caption); font-variant-numeric: tabular-nums; color: var(--text-3); white-space: nowrap; }
-.ui-timestamp--body { font: var(--type-body); color: var(--text-2); }
+.cherrie-timestamp { display: inline-block; font: var(--cherrie-type-caption); font-variant-numeric: tabular-nums; color: var(--cherrie-text-3); white-space: nowrap; }
+.cherrie-timestamp--body { font: var(--cherrie-type-body); color: var(--cherrie-text-2); }
 
 /* 글자 바뀜 — 새 글자가 아래에서 흐릿하게 들어온다 (transitions.dev 글자 바꿈) */
-.ui-timestamp[data-swap] { animation: ui-timestamp-swap var(--duration-quick) var(--ease-in-out) both; }
-@keyframes ui-timestamp-swap { from { opacity: 0; transform: translateY(var(--distance-micro)); filter: blur(var(--blur-small)); } }
+.cherrie-timestamp[data-swap] { animation: cherrie-timestamp-swap var(--cherrie-duration-quick) var(--cherrie-ease-in-out) both; }
+@keyframes cherrie-timestamp-swap { from { opacity: 0; transform: translateY(var(--cherrie-distance-micro)); filter: blur(var(--cherrie-blur-small)); } }

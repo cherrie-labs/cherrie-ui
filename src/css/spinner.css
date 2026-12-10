@@ -1,9 +1,9 @@
-/* Spinner — 기본 .ui-spinner(16px) 는 button.css 에 있다. 여기서는 크기·색·글자 짝만 더한다 */
-.ui-spinner { display: inline-block; vertical-align: middle; }
-.ui-spinner--md { width: var(--icon-md); height: var(--icon-md); }
-.ui-spinner--lg { width: var(--icon-lg); height: var(--icon-lg); border-width: 2.5px; }
-.ui-spinner--xl { width: 32px; height: 32px; border-width: 3px; }
-.ui-spinner--accent { color: var(--accent); }
+/* Spinner — 기본 .cherrie-spinner(16px) 는 button.css 에 있다. 여기서는 크기·색·글자 짝만 더한다 */
+.cherrie-spinner { display: inline-block; vertical-align: middle; }
+.cherrie-spinner--md { width: var(--cherrie-icon-md); height: var(--cherrie-icon-md); }
+.cherrie-spinner--lg { width: var(--cherrie-icon-lg); height: var(--cherrie-icon-lg); border-width: 2.5px; }
+.cherrie-spinner--xl { width: 32px; height: 32px; border-width: 3px; }
+.cherrie-spinner--accent { color: var(--cherrie-accent); }
 
 /* 「불러오는 중」 글자와 가로로 쓴다 */
-.ui-loading { display: inline-flex; align-items: center; gap: var(--space-8); font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text-2); }
+.cherrie-loading { display: inline-flex; align-items: center; gap: var(--cherrie-space-8); font: 400 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); color: var(--cherrie-text-2); }

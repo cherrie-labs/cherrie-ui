@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-density="regular" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="regular" data-cherrie-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,21 +15,21 @@
 <link rel="alternate" type="text/plain" href="../../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
-<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell" data-page="index" data-title="이번 달">
-  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
-  <div class="ui-app-shell__grid">
-    <div class="ui-app-shell__side" data-shell="side"></div>
-    <header class="ui-app-shell__top" data-shell="top"></header>
-    <main class="ui-app-shell__main" id="main" tabindex="-1">
-      <div id="view" class="ui-page">
-        <div class="ui-stack ui-stack--block" aria-hidden="true">
-          <span class="ui-skeleton ui-skeleton--title"></span>
-          <span class="ui-skeleton ui-skeleton--text"></span>
-          <div class="ui-grid ui-grid--3"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
-          <span class="ui-skeleton ui-skeleton--block"></span>
+<body class="cherrie-root">
+<div class="cherrie-app-shell cherrie-app-shell--rail" data-cherrie="app-shell" data-page="index" data-title="이번 달">
+  <a class="cherrie-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="cherrie-app-shell__grid">
+    <div class="cherrie-app-shell__side" data-shell="side"></div>
+    <header class="cherrie-app-shell__top" data-shell="top"></header>
+    <main class="cherrie-app-shell__main" id="main" tabindex="-1">
+      <div id="view" class="cherrie-page">
+        <div class="cherrie-stack cherrie-stack--block" aria-hidden="true">
+          <span class="cherrie-skeleton cherrie-skeleton--title"></span>
+          <span class="cherrie-skeleton cherrie-skeleton--text"></span>
+          <div class="cherrie-grid cherrie-grid--3"><span class="cherrie-skeleton cherrie-skeleton--block"></span><span class="cherrie-skeleton cherrie-skeleton--block"></span><span class="cherrie-skeleton cherrie-skeleton--block"></span></div>
+          <span class="cherrie-skeleton cherrie-skeleton--block"></span>
         </div>
-        <span class="ui-sr-only">불러오는 중</span>
+        <span class="cherrie-sr-only">불러오는 중</span>
       </div>
     </main>
   </div>
@@ -46,11 +46,11 @@
 <script src="assets/app.js"></script>
 <script>
 App.boot((data, view, m) => {
-  const F = Armatura.format, H = FinanceData.helpers, esc = App.esc, NOW = data.NOW;
+  const F = Cherrie.format, H = FinanceData.helpers, esc = App.esc, NOW = data.NOW;
 
   if (!data.transactions.length) {
-    view.innerHTML = `<div class="ui-stack ui-stack--block"><div class="ui-heading-group"><h2 class="ui-heading ui-heading--1">이번 달</h2><p class="ui-heading__desc">거래를 적고 분류별 예산을 정하면 이 화면에 남은 예산과 지출 흐름이 보입니다. 가구와 거래는 모두 예시 데이터입니다.</p></div>${App.emptyState({ icon: "receipt", title: "아직 적은 거래가 없습니다", text: "오늘 쓴 돈부터 적어 보세요. 카드 문자를 보고 금액과 가게 이름만 넣으면 됩니다.",
-  action: '<a class="ui-btn ui-btn--primary" href="transactions.html?add=1"><i class="ui-icon" data-icon="plus"></i>첫 거래 추가</a><a class="ui-btn ui-btn--secondary" href="budget.html">예산 정하기</a>' })}</div>`;
+    view.innerHTML = `<div class="cherrie-stack cherrie-stack--block"><div class="cherrie-heading-group"><h2 class="cherrie-heading cherrie-heading--1">이번 달</h2><p class="cherrie-heading__desc">거래를 적고 분류별 예산을 정하면 이 화면에 남은 예산과 지출 흐름이 보입니다. 가구와 거래는 모두 예시 데이터입니다.</p></div>${App.emptyState({ icon: "receipt", title: "아직 적은 거래가 없습니다", text: "오늘 쓴 돈부터 적어 보세요. 카드 문자를 보고 금액과 가게 이름만 넣으면 됩니다.",
+  action: '<a class="cherrie-btn cherrie-btn--primary" href="transactions.html?add=1"><i class="cherrie-icon" data-icon="plus"></i>첫 거래 추가</a><a class="cherrie-btn cherrie-btn--secondary" href="budget.html">예산 정하기</a>' })}</div>`;
     return;
   }
 
@@ -65,20 +65,20 @@ App.boot((data, view, m) => {
   const desc = `${m.m}월 예산 ${App.won(m.budgetTotal)} 가운데 ${App.won(spent)}을 썼습니다. ${left > 0 ? `남은 ${m.left}일 동안 하루 ${App.won(Math.floor(left / m.left / 10) * 10)}씩 쓸 수 있습니다.` : `남은 ${m.left}일은 꼭 필요한 지출만 적어 둡니다.`} 가구와 거래는 모두 예시 데이터입니다.`;
 
   function delta(now, before, goodWhenUp) {
-    if (before === 0 && now === 0) return '<div class="ui-stat__delta"><span>변화 없음</span><span class="ui-stat__vs">지난달 같은 기간과</span></div>';
-    if (before === 0) return '<div class="ui-stat__delta"><span class="ui-stat__vs">지난달 같은 기간에는 0원</span></div>';
+    if (before === 0 && now === 0) return '<div class="cherrie-stat__delta"><span>변화 없음</span><span class="cherrie-stat__vs">지난달 같은 기간과</span></div>';
+    if (before === 0) return '<div class="cherrie-stat__delta"><span class="cherrie-stat__vs">지난달 같은 기간에는 0원</span></div>';
     const d = (now - before) / before;
-    if (d === 0) return '<div class="ui-stat__delta"><span class="ui-stat__vs">지난달과 같음</span></div>';
+    if (d === 0) return '<div class="cherrie-stat__delta"><span class="cherrie-stat__vs">지난달과 같음</span></div>';
     const good = (d > 0) === goodWhenUp;
-    return `<div class="ui-stat__delta ui-stat__delta--${good ? "success" : "danger"}"><i class="ui-icon" data-icon="${d > 0 ? "arrow-up" : "arrow-down"}"></i><span>${F.percent(Math.abs(d), { decimals: 1 })}</span><span class="ui-stat__vs">지난달<span class="app-wide-text"> 같은 기간</span>보다</span></div>`;
+    return `<div class="cherrie-stat__delta cherrie-stat__delta--${good ? "success" : "danger"}"><i class="cherrie-icon" data-icon="${d > 0 ? "arrow-up" : "arrow-down"}"></i><span>${F.percent(Math.abs(d), { decimals: 1 })}</span><span class="cherrie-stat__vs">지난달<span class="app-wide-text"> 같은 기간</span>보다</span></div>`;
   }
   function stat(label, n, extra) {
-    return `<div class="ui-stat"><div class="ui-stat__label">${label}</div><div class="ui-stat__value"><span class="ui-stat__number">${F.number(n)}</span><span class="ui-stat__unit">원</span></div>${extra}</div>`;
+    return `<div class="cherrie-stat"><div class="cherrie-stat__label">${label}</div><div class="cherrie-stat__value"><span class="cherrie-stat__number">${F.number(n)}</span><span class="cherrie-stat__unit">원</span></div>${extra}</div>`;
   }
   const saveRate = T.income ? T.saving / T.income : null;
 
-  const overAlert = m.over.length ? `<div class="ui-alert ui-alert--warning" role="status"><i class="ui-icon" data-icon="warning"></i><div class="ui-alert__body"><div class="ui-alert__title">예산을 넘은 분류가 ${m.over.length}개 있습니다</div><div class="ui-alert__text app-over-text">${m.over.map(o => `${esc(o.cat)} ${App.won(o.spent)}(예산 ${App.won(o.budget)}${o.budget ? `, ${App.won(o.over)} 넘음` : ""})`).join(" · ")}</div><ul class="app-over-list">${m.over.map(o => `<li>${esc(o.cat)} ${App.won(o.spent)} <small>예산 ${App.won(o.budget)}</small></li>`).join("")}</ul><div class="ui-alert__actions"><a class="ui-btn ui-btn--text" href="transactions.html?cat=${encodeURIComponent(m.over.map(o => o.cat).join(","))}&from=${H.isoDay(m.start + 12 * H.HOUR)}">거래 보기</a></div></div></div>` : "";
-  const incomeAlert = T.income === 0 ? `<div class="ui-alert" role="status"><i class="ui-icon" data-icon="info"></i><div class="ui-alert__body"><div class="ui-alert__title">${m.m}월에 들어온 돈이 아직 없습니다</div><div class="ui-alert__text">지난달 이맘때는 ${App.won(P.income)}이 들어왔습니다. 수입이 없으면 저축률은 계산하지 않습니다.</div></div></div>` : "";
+  const overAlert = m.over.length ? `<div class="cherrie-alert cherrie-alert--warning" role="status"><i class="cherrie-icon" data-icon="warning"></i><div class="cherrie-alert__body"><div class="cherrie-alert__title">예산을 넘은 분류가 ${m.over.length}개 있습니다</div><div class="cherrie-alert__text app-over-text">${m.over.map(o => `${esc(o.cat)} ${App.won(o.spent)}(예산 ${App.won(o.budget)}${o.budget ? `, ${App.won(o.over)} 넘음` : ""})`).join(" · ")}</div><ul class="app-over-list">${m.over.map(o => `<li>${esc(o.cat)} ${App.won(o.spent)} <small>예산 ${App.won(o.budget)}</small></li>`).join("")}</ul><div class="cherrie-alert__actions"><a class="cherrie-btn cherrie-btn--text" href="transactions.html?cat=${encodeURIComponent(m.over.map(o => o.cat).join(","))}&from=${H.isoDay(m.start + 12 * H.HOUR)}">거래 보기</a></div></div></div>` : "";
+  const incomeAlert = T.income === 0 ? `<div class="cherrie-alert" role="status"><i class="cherrie-icon" data-icon="info"></i><div class="cherrie-alert__body"><div class="cherrie-alert__title">${m.m}월에 들어온 돈이 아직 없습니다</div><div class="cherrie-alert__text">지난달 이맘때는 ${App.won(P.income)}이 들어왔습니다. 수입이 없으면 저축률은 계산하지 않습니다.</div></div></div>` : "";
 
   const upcoming = H.upcoming(NOW, 14);
   /* 고정 지출은 시각이 아니라 날짜로 센다: 내일, 3일 뒤 */
@@ -87,7 +87,7 @@ App.boot((data, view, m) => {
   const recent = data.transactions.slice(0, 6);
 
   view.innerHTML =
-    `<div class="ui-stack ui-stack--section"><div class="ui-stack ui-stack--group"><div class="ui-heading-group"><div class="ui-heading-row"><h2 class="ui-heading ui-heading--display">${title}</h2><div class="ui-heading-row__actions app-wide-actions"><a class="ui-btn ui-btn--secondary" href="budget.html">예산 고치기</a><a class="ui-btn ui-btn--primary" href="transactions.html?add=1"><i class="ui-icon" data-icon="plus"></i>거래 추가</a></div></div><p class="ui-heading__desc">${desc}</p></div><div class="ui-progress-field"><div class="ui-progress-field__head"><span class="ui-progress-field__label" id="p-used">예산 사용 <span class="app-used-num">${F.percent(usedPct, { decimals: 1 })}</span><span class="app-used-sub"> · 달은 ${F.percent(monthPct)} 지남</span></span></div><div class="ui-progress-track"><div class="ui-progress${usedPct > 1 ? " ui-progress--danger" : usedPct > monthPct ? " ui-progress--warning" : ""}" role="progressbar" aria-labelledby="p-used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(Math.min(1, usedPct) * 100)}" style="--_v:${Math.min(1, usedPct).toFixed(3)}"><div class="ui-progress__bar"></div></div><span class="ui-progress__mark" style="--_at:${(monthPct * 100).toFixed(1)}" aria-hidden="true"><span class="ui-progress__mark-label">오늘</span></span></div></div></div><div class="ui-stat-group ui-stat-group--joined" data-format="exact">${stat("수입", T.income, delta(T.income, P.income, true))}${stat("지출", T.expense, delta(T.expense, P.expense, false))}${stat("저축", T.saving, delta(T.saving, P.saving, true))}<div class="ui-stat"><div class="ui-stat__label">저축률</div><div class="ui-stat__value"><span class="ui-stat__number">${saveRate == null ? "—" : F.percent(saveRate, { decimals: 1 })}</span></div><div class="ui-stat__delta"><span class="ui-stat__vs">${saveRate == null ? "수입이 없어 계산하지 않음" : "수입 가운데 저축한 몫"}</span></div></div></div>${overAlert || incomeAlert ? `<div class="ui-stack ui-stack--group">${overAlert}${incomeAlert}</div>` : ""}<div class="ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top"><div class="ui-grid__span-7" id="chart-trend" data-ui="chart"></div><div class="ui-grid__span-5" id="chart-cat" data-ui="chart"></div></div><div class="ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top ui-grid--align-heads"><section class="ui-grid__span-5 ui-section" aria-labelledby="t-up"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-up">다가오는 고정 지출</h3><span class="ui-section__count">${upcoming.length}</span></div><p class="ui-section__desc">앞으로 2주 동안 약 ${App.won(upSum)}이 나갑니다.</p></div></div>${upcoming.length ? `<ul class="ui-list ui-list--divided ui-list--card">${upcoming.map(u => `<li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">${esc(u.name)}</span><span class="ui-list__description">${App.dayLabel(u.ts)}(${daysAway(u.ts)}) · ${esc(u.pay)} · ${esc(u.cat)}</span></span><span class="ui-list__meta app-count">${u.approx ? "약 " : ""}${App.won(u.amount)}</span></div></li>`).join("")}</ul>` : App.emptyState({ compact: true, icon: "check-circle", title: "2주 안에 나갈 고정 지출이 없습니다" })}</section><section class="ui-grid__span-7 ui-section" aria-labelledby="t-recent"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-recent">최근 거래</h3></div></div><div class="ui-section__actions"><a class="ui-btn ui-btn--secondary" href="transactions.html">모두 보기</a></div></div><div class="ui-table-wrap ui-table-wrap--stack"><table class="ui-table ui-table--stack app-recent"><caption class="ui-sr-only">최근 거래 6건</caption><thead><tr><th scope="col" data-narrow="meta">날짜</th><th scope="col" data-narrow="title">내용</th><th scope="col" data-narrow="meta">분류</th><th scope="col" class="ui-table__num" data-narrow="end">금액</th></tr></thead><tbody>${recent.map(t => `<tr><td data-col="date" data-narrow="meta"><span class="ui-table__nowrap">${F.date(t.ts, "short")}</span><span class="ui-table__sub">${F.date(t.ts, "time")}</span></td><td data-col="name" data-narrow="title"><a class="ui-link" href="transactions.html?open=${t.id}">${esc(t.name)}</a>${t.memo ? `<span class="ui-table__sub ui-table__truncate">${esc(t.memo)}</span>` : ""}</td><td data-col="cat" data-narrow="meta">${t.splits ? t.splits.map(s => App.tag(s.cat)).join(" ") : App.tag(t.cat)}</td><td class="ui-table__num" data-col="amount" data-narrow="end"><span class="ui-table__nowrap">${App.signed(t.flow)}</span><span class="ui-table__sub app-flow">${App.flowWord(t)}</span></td></tr>`).join("")}</tbody></table></div></section></div></div>`;
+    `<div class="cherrie-stack cherrie-stack--section"><div class="cherrie-stack cherrie-stack--group"><div class="cherrie-heading-group"><div class="cherrie-heading-row"><h2 class="cherrie-heading cherrie-heading--display">${title}</h2><div class="cherrie-heading-row__actions app-wide-actions"><a class="cherrie-btn cherrie-btn--secondary" href="budget.html">예산 고치기</a><a class="cherrie-btn cherrie-btn--primary" href="transactions.html?add=1"><i class="cherrie-icon" data-icon="plus"></i>거래 추가</a></div></div><p class="cherrie-heading__desc">${desc}</p></div><div class="cherrie-progress-field"><div class="cherrie-progress-field__head"><span class="cherrie-progress-field__label" id="p-used">예산 사용 <span class="app-used-num">${F.percent(usedPct, { decimals: 1 })}</span><span class="app-used-sub"> · 달은 ${F.percent(monthPct)} 지남</span></span></div><div class="cherrie-progress-track"><div class="cherrie-progress${usedPct > 1 ? " cherrie-progress--danger" : usedPct > monthPct ? " cherrie-progress--warning" : ""}" role="progressbar" aria-labelledby="p-used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(Math.min(1, usedPct) * 100)}" style="--_v:${Math.min(1, usedPct).toFixed(3)}"><div class="cherrie-progress__bar"></div></div><span class="cherrie-progress__mark" style="--_at:${(monthPct * 100).toFixed(1)}" aria-hidden="true"><span class="cherrie-progress__mark-label">오늘</span></span></div></div></div><div class="cherrie-stat-group cherrie-stat-group--joined" data-format="exact">${stat("수입", T.income, delta(T.income, P.income, true))}${stat("지출", T.expense, delta(T.expense, P.expense, false))}${stat("저축", T.saving, delta(T.saving, P.saving, true))}<div class="cherrie-stat"><div class="cherrie-stat__label">저축률</div><div class="cherrie-stat__value"><span class="cherrie-stat__number">${saveRate == null ? "—" : F.percent(saveRate, { decimals: 1 })}</span></div><div class="cherrie-stat__delta"><span class="cherrie-stat__vs">${saveRate == null ? "수입이 없어 계산하지 않음" : "수입 가운데 저축한 몫"}</span></div></div></div>${overAlert || incomeAlert ? `<div class="cherrie-stack cherrie-stack--group">${overAlert}${incomeAlert}</div>` : ""}<div class="cherrie-grid cherrie-grid--12 cherrie-grid--gap-section cherrie-grid--top"><div class="cherrie-grid__span-7" id="chart-trend" data-cherrie="chart"></div><div class="cherrie-grid__span-5" id="chart-cat" data-cherrie="chart"></div></div><div class="cherrie-grid cherrie-grid--12 cherrie-grid--gap-section cherrie-grid--top cherrie-grid--align-heads"><section class="cherrie-grid__span-5 cherrie-section" aria-labelledby="t-up"><div class="cherrie-section__header"><div class="cherrie-section__heading"><div class="cherrie-section__titleline"><h3 class="cherrie-section__title" id="t-up">다가오는 고정 지출</h3><span class="cherrie-section__count">${upcoming.length}</span></div><p class="cherrie-section__desc">앞으로 2주 동안 약 ${App.won(upSum)}이 나갑니다.</p></div></div>${upcoming.length ? `<ul class="cherrie-list cherrie-list--divided cherrie-list--card">${upcoming.map(u => `<li><div class="cherrie-list__row"><span class="cherrie-list__body"><span class="cherrie-list__title">${esc(u.name)}</span><span class="cherrie-list__description">${App.dayLabel(u.ts)}(${daysAway(u.ts)}) · ${esc(u.pay)} · ${esc(u.cat)}</span></span><span class="cherrie-list__meta app-count">${u.approx ? "약 " : ""}${App.won(u.amount)}</span></div></li>`).join("")}</ul>` : App.emptyState({ compact: true, icon: "check-circle", title: "2주 안에 나갈 고정 지출이 없습니다" })}</section><section class="cherrie-grid__span-7 cherrie-section" aria-labelledby="t-recent"><div class="cherrie-section__header"><div class="cherrie-section__heading"><div class="cherrie-section__titleline"><h3 class="cherrie-section__title" id="t-recent">최근 거래</h3></div></div><div class="cherrie-section__actions"><a class="cherrie-btn cherrie-btn--secondary" href="transactions.html">모두 보기</a></div></div><div class="cherrie-table-wrap cherrie-table-wrap--stack"><table class="cherrie-table cherrie-table--stack app-recent"><caption class="cherrie-sr-only">최근 거래 6건</caption><thead><tr><th scope="col" data-narrow="meta">날짜</th><th scope="col" data-narrow="title">내용</th><th scope="col" data-narrow="meta">분류</th><th scope="col" class="cherrie-table__num" data-narrow="end">금액</th></tr></thead><tbody>${recent.map(t => `<tr><td data-col="date" data-narrow="meta"><span class="cherrie-table__nowrap">${F.date(t.ts, "short")}</span><span class="cherrie-table__sub">${F.date(t.ts, "time")}</span></td><td data-col="name" data-narrow="title"><a class="cherrie-link" href="transactions.html?open=${t.id}">${esc(t.name)}</a>${t.memo ? `<span class="cherrie-table__sub cherrie-table__truncate">${esc(t.memo)}</span>` : ""}</td><td data-col="cat" data-narrow="meta">${t.splits ? t.splits.map(s => App.tag(s.cat)).join(" ") : App.tag(t.cat)}</td><td class="cherrie-table__num" data-col="amount" data-narrow="end"><span class="cherrie-table__nowrap">${App.signed(t.flow)}</span><span class="cherrie-table__sub app-flow">${App.flowWord(t)}</span></td></tr>`).join("")}</tbody></table></div></section></div></div>`;
 
   /* 날짜별 누적 지출: 이번 달(오늘까지)과 지난달 전체 */
   const prevDays = H.daysIn(m.m === 1 ? m.y - 1 : m.y, m.m === 1 ? 12 : m.m - 1);
@@ -109,7 +109,7 @@ App.boot((data, view, m) => {
     trend.push({ day: `${d}일`, cur: d <= m.d ? curCum[d - 1] : null, prev: d <= prevDays ? prevCum[d - 1] : null });
   }
   const diff = curCum[m.d - 1] - prevCum[Math.min(m.d, prevDays) - 1];
-  Armatura.chart.render(document.getElementById("chart-trend"), {
+  Cherrie.chart.render(document.getElementById("chart-trend"), {
     type: "line", title: "날짜별 누적 지출", locale: "ko-KR",
     subtitle: `지난달 ${m.d}일까지보다 ${App.won(Math.abs(diff))}${diff >= 0 ? " 더" : " 덜"} 썼습니다 · 단위: 원`,
     x: { key: "day", type: "category" }, y: { format: "currency" },
@@ -129,7 +129,7 @@ App.boot((data, view, m) => {
     const rest = cats.slice(7).reduce((s, x) => s + x.amount, 0);
     cats = cats.slice(0, 7).concat([{ cat: `나머지 ${cats.length - 7}개`, amount: rest }]);
   }
-  Armatura.chart.render(document.getElementById("chart-cat"), {
+  Cherrie.chart.render(document.getElementById("chart-cat"), {
     type: "bar", horizontal: true, title: "분류별 지출", subtitle: `${m.m}월 1일부터 오늘까지 · 나눈 거래는 나눈 대로`, locale: "ko-KR",
     x: { key: "cat", type: "category" }, series: [{ key: "amount", label: "지출" }], y: { format: "currency" }, data: cats
   });

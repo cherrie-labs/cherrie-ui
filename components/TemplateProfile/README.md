@@ -18,7 +18,7 @@
 
 ## 쓰는 컴포넌트
 
-`TopNav` · `MobileNav`(전체 화면 메뉴) · `Page`(쪽 틀·쪽 머리) · `Avatar` · `Badge` · `Button` · `Grid`(12열, `--gap-section`) · `Tabs` · `Timeline` · `List` · `MetadataList` · `Card` · `Link`(`--more`) · `Stack` · `Cluster` · `Toast`.
+`TopNav` · `MobileNav`(전체 화면 메뉴) · `Page`(쪽 틀·쪽 머리) · `Avatar` · `Badge` · `Button` · `Grid`(12열, `--cherrie-gap-section`) · `Tabs` · `Timeline` · `List` · `MetadataList` · `Card` · `Link`(`--more`) · `Stack` · `Cluster` · `Toast`.
 
 ## 행동
 

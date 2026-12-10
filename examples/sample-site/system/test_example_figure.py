@@ -16,11 +16,11 @@ from component_doc import preview_examples  # noqa: E402
 ROOT = HERE.parents[2]
 LIVE = ('<div class="pv-set" data-example="삭제 확인">'
         '<span class="pv-cap">삭제 확인 — 단추로 연다</span>'
-        '<button type="button" class="ui-btn" data-ui-open="d">열기</button>'
-        '<dialog class="ui-overlay" id="d" data-ui="dialog"><div class="ui-dialog">본문</div></dialog></div>')
+        '<button type="button" class="cherrie-btn" data-cherrie-open="d">열기</button>'
+        '<dialog class="cherrie-overlay" id="d" data-cherrie="dialog"><div class="cherrie-dialog">본문</div></dialog></div>')
 FIGURE = ('<div class="pv-set" data-example="열린 모양" data-example-figure{attrs}>'
           '<span class="pv-cap">열린 모양</span>'
-          '<div class="ui-overlay"><div class="ui-dialog" role="dialog">본문</div></div></div>')
+          '<div class="cherrie-overlay"><div class="cherrie-dialog" role="dialog">본문</div></div></div>')
 
 
 def page(*groups):
@@ -34,7 +34,7 @@ class ExampleFigure(unittest.TestCase):
         examples, problems = preview_examples(page(LIVE, FIGURE.format(attrs=ok)))
         self.assertEqual(problems, [])
         live, figure = examples
-        self.assertIn('data-ui="dialog"', live["source"])
+        self.assertIn('data-cherrie="dialog"', live["source"])
         self.assertNotIn("figure", live)
         self.assertEqual(figure["source"], "")
         self.assertTrue(figure["figure"])

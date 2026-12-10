@@ -9,26 +9,26 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
 <style>
-body { margin: 0; padding: var(--space-16); background: var(--bg); }
-.pv-col { display: grid; gap: var(--space-24); max-width: 760px; margin-inline: auto; }
-.pv-set { display: grid; gap: var(--space-8); min-width: 0; }
-.pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-.pv-text { margin: 0; font: 400 15px/24px var(--font-sans); color: var(--text); }
-.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+.pv-col { display: grid; gap: var(--cherrie-space-24); max-width: 760px; margin-inline: auto; }
+.pv-set { display: grid; gap: var(--cherrie-space-8); min-width: 0; }
+.pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
+.pv-text { margin: 0; font: 400 15px/24px var(--cherrie-font-sans); color: var(--cherrie-text); }
+.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-12); }
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
-  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/CodeBlock.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-col">
 
   <div class="pv-set" data-example="줄 번호와 줄 강조">
     <div class="pv-cap">줄 번호 + 줄 강조(3, 5-7) · 복사 단추를 누르면 코드가 복사된다</div>
-    <figure class="ui-code-block ui-code-block--numbered" data-ui="code-block" data-file="cart.js" data-lang="javascript" data-highlight="3,5-7">
+    <figure class="cherrie-code-block cherrie-code-block--numbered" data-cherrie="code-block" data-file="cart.js" data-lang="javascript" data-highlight="3,5-7">
 <pre><code>// 장바구니 합계를 구한다
 function total(items, coupon) {
   const sum = items.reduce((acc, item) => {
@@ -44,16 +44,16 @@ console.log(total([{ price: 12900, qty: 2 }], { rate: 0.1 }));</code></pre>
 
   <div class="pv-set" data-example="언어별 칠하기">
     <div class="pv-cap">CSS · Python · Bash · JSON</div>
-    <figure class="ui-code-block" data-ui="code-block" data-file="button.css" data-lang="css">
-<pre><code>.ui-btn:focus-visible {
-  outline: 2px solid var(--focus-ring);
+    <figure class="cherrie-code-block" data-cherrie="code-block" data-file="button.css" data-lang="css">
+<pre><code>.cherrie-btn:focus-visible {
+  outline: 2px solid var(--cherrie-focus-ring);
   outline-offset: 2px;
 }
 @media (min-width: 768px) {
-  .ui-btn--block { width: auto; }
+  .cherrie-btn--block { width: auto; }
 }</code></pre>
     </figure>
-    <figure class="ui-code-block" data-ui="code-block" data-file="report.py" data-lang="python">
+    <figure class="cherrie-code-block" data-cherrie="code-block" data-file="report.py" data-lang="python">
 <pre><code>from dataclasses import dataclass
 
 @dataclass
@@ -65,13 +65,13 @@ def paid(orders: list[Order]) -> float:
     """결제 완료 금액의 합"""
     return sum(o.amount for o in orders if o.amount > 0)</code></pre>
     </figure>
-    <figure class="ui-code-block" data-ui="code-block" data-lang="bash">
+    <figure class="cherrie-code-block" data-cherrie="code-block" data-lang="bash">
 <pre><code># 의존성을 설치하고 개발 서버를 연다
 cd my-app && npm install
 export PORT=3000
 npm run dev -- --port "$PORT"</code></pre>
     </figure>
-    <figure class="ui-code-block" data-ui="code-block" data-file="response.json" data-lang="json">
+    <figure class="cherrie-code-block" data-cherrie="code-block" data-file="response.json" data-lang="json">
 <pre><code>{
   "id": 20481,
   "status": "paid",
@@ -83,7 +83,7 @@ npm run dev -- --port "$PORT"</code></pre>
 
   <div class="pv-set" data-example="diff">
     <div class="pv-cap">diff — 줄 앞 + / - 에 따라 바탕이 칠해진다</div>
-    <figure class="ui-code-block ui-code-block--numbered" data-ui="code-block" data-file="cart.js" data-lang="javascript" data-diff>
+    <figure class="cherrie-code-block cherrie-code-block--numbered" data-cherrie="code-block" data-file="cart.js" data-lang="javascript" data-diff>
 <pre><code>@@ -1,5 +1,6 @@
  function total(items) {
 -  let sum = 0;
@@ -96,12 +96,12 @@ npm run dev -- --port "$PORT"</code></pre>
   </div>
 
   <div class="pv-set" data-example="긴 줄">
-    <div class="pv-cap">긴 줄 — 기본은 가로 스크롤, <code class="ui-code">ui-code-block--wrap</code> 은 줄바꿈</div>
-    <figure class="ui-code-block ui-code-block--numbered" data-ui="code-block" data-file="deploy.sh" data-lang="bash">
+    <div class="pv-cap">긴 줄 — 기본은 가로 스크롤, <code class="cherrie-code">cherrie-code-block--wrap</code> 은 줄바꿈</div>
+    <figure class="cherrie-code-block cherrie-code-block--numbered" data-cherrie="code-block" data-file="deploy.sh" data-lang="bash">
 <pre><code>curl --fail --silent --show-error --location --header "Authorization: Bearer $TOKEN" --header "Content-Type: application/json" --data '{"ref":"main","environment":"staging"}' https://api.example.com/v1/deployments
 echo "배포 요청을 보냈습니다"</code></pre>
     </figure>
-    <figure class="ui-code-block ui-code-block--wrap" data-ui="code-block" data-file="deploy.sh" data-lang="bash">
+    <figure class="cherrie-code-block cherrie-code-block--wrap" data-cherrie="code-block" data-file="deploy.sh" data-lang="bash">
 <pre><code>curl --fail --silent --show-error --location --header "Authorization: Bearer $TOKEN" --header "Content-Type: application/json" --data '{"ref":"main","environment":"staging"}' https://api.example.com/v1/deployments
 echo "배포 요청을 보냈습니다"</code></pre>
     </figure>
@@ -109,7 +109,7 @@ echo "배포 요청을 보냈습니다"</code></pre>
 
   <div class="pv-set" data-example="최대 높이">
     <div class="pv-cap">최대 높이(160px)를 넘으면 「펼치기」</div>
-    <figure class="ui-code-block ui-code-block--numbered" data-ui="code-block" data-file="routes.js" data-lang="javascript" data-max-height="160">
+    <figure class="cherrie-code-block cherrie-code-block--numbered" data-cherrie="code-block" data-file="routes.js" data-lang="javascript" data-max-height="160">
 <pre><code>const routes = [
   { path: "/", name: "home" },
   { path: "/orders", name: "orders" },
@@ -130,12 +130,12 @@ export default routes;</code></pre>
 
   <div class="pv-set" data-example="인라인 코드">
     <div class="pv-cap">인라인 코드</div>
-    <p class="pv-text">주문 번호는 <code class="ui-code">order_id</code> 로 넘기고, 실패하면 <code class="ui-code">retry()</code> 를 한 번만 부릅니다.</p>
+    <p class="pv-text">주문 번호는 <code class="cherrie-code">order_id</code> 로 넘기고, 실패하면 <code class="cherrie-code">retry()</code> 를 한 번만 부릅니다.</p>
   </div>
 
   <div class="pv-set" data-example="라이브러리 없이">
     <div class="pv-cap">라이브러리 없이(칠하지 않음) — 번호·복사는 그대로</div>
-    <figure class="ui-code-block ui-code-block--numbered" data-ui="code-block" data-file="memo.txt" data-lang="nohighlight">
+    <figure class="cherrie-code-block cherrie-code-block--numbered" data-cherrie="code-block" data-file="memo.txt" data-lang="nohighlight">
 <pre><code>highlight.js 가 없거나 언어를 모르면
 글자는 칠하지 않고 그대로 둡니다.</code></pre>
     </figure>

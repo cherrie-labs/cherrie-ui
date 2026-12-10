@@ -17,14 +17,14 @@ AI가 한 일의 기록을 가운데에, 그 일로 만든 문서를 오른쪽 �
 
 ## 쓰는 컴포넌트
 
-`AppShell`(`--wide-detail` 상세 칸·서랍) · `SidebarNav` · `Chat` · `Markdown`(`ui-prose ui-prose--sm`, 접힌 `details`, 표) · `CodeBlock`(`data-diff`) · `Card`(`--interactive` 문서 카드) · `Composer` · `Avatar` · `Text` · `Toast`.
+`AppShell`(`--wide-detail` 상세 칸·서랍) · `SidebarNav` · `Chat` · `Markdown`(`cherrie-prose cherrie-prose--sm`, 접힌 `details`, 표) · `CodeBlock`(`data-diff`) · `Card`(`--interactive` 문서 카드) · `Composer` · `Avatar` · `Text` · `Toast`.
 
 ## 행동
 
 - 앱 틀이 1024px 이상이면 문서 칸이 처음부터 열려 있다. 그보다 좁으면 닫혀 있고, 기록의 문서 카드나 상단 막대 단추로 연다.
-- 문서 카드는 `Armatura.appShell.openDetail("aw-doc", 카드)`로 칸을 연다. 포커스가 칸 머리로 가고, Esc·닫기는 누른 카드로 포커스를 돌려준다.
+- 문서 카드는 `Cherrie.appShell.openDetail("aw-doc", 카드)`로 칸을 연다. 포커스가 칸 머리로 가고, Esc·닫기는 누른 카드로 포커스를 돌려준다.
 - 문서 칸의 「복사」는 문서 본문 글을 클립보드에 넣고 토스트로 알린다.
-- 보내면 입력 칸이 「멈추기」로 바뀌고(`Armatura.composer.setStreaming`) 답이 올 때까지 다시 보내지 않는다. 「멈추기」를 누르면 입력 중 점을 지우고 입력 칸을 되돌린다. `TemplateChat`과 같은 행동이다.
+- 보내면 입력 칸이 「멈추기」로 바뀌고(`Cherrie.composer.setStreaming`) 답이 올 때까지 다시 보내지 않는다. 「멈추기」를 누르면 입력 중 점을 지우고 입력 칸을 되돌린다. `TemplateChat`과 같은 행동이다.
 - 이 견본에는 일을 하는 모델이 없다. 보낸 글에는 그 사실을 알리는 답 하나가 붙는다.
 
 ## 반응형
@@ -40,7 +40,7 @@ AI가 한 일의 기록을 가운데에, 그 일로 만든 문서를 오른쪽 �
 - 단계 요약은 한 일을 문장으로 쓴다(「시험 두 개를 더하고 돌렸습니다」). 결과 숫자는 실제 실행 결과에서 가져온다.
 - 바꾼 코드는 `CodeBlock`의 `data-diff`로 보인다. `+`·`-` 글자를 그대로 둔다.
 - 만든 문서는 기록 안 카드 하나로 가리킨다. 같은 문서가 고쳐지면 새 카드를 더하고 메타에 「고침」과 시각을 쓴다.
-- 문서 칸 안의 글은 `ui-prose--sm`이다. 칸 제목이 문서 제목(`h2`)이고, 문서 안의 절(개요 · 원인 …)은 한 층 아래 `h3`다. 칸 제목보다 글 제목이 커 보이지 않는다(`Markdown` 규칙).
+- 문서 칸 안의 글은 `cherrie-prose--sm`이다. 칸 제목이 문서 제목(`h2`)이고, 문서 안의 절(개요 · 원인 …)은 한 층 아래 `h3`다. 칸 제목보다 글 제목이 커 보이지 않는다(`Markdown` 규칙).
 
 ## 하지 말 것
 

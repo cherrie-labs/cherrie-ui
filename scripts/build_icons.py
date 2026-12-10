@@ -61,7 +61,7 @@ def generate():
 
 
 TEMPLATE = """/* Phosphor 아이콘(MIT, @phosphor-icons/core 2.1.1) — scripts/build_icons.py 가 만든다. 고치지 않는다.
-   <i class="ui-icon" data-icon="trash"></i> 를 실제 svg 로 바꾼다. 굵기는 data-weight="regular|bold|fill".
+   <i class="cherrie-icon" data-icon="trash"></i> 를 실제 svg 로 바꾼다. 굵기는 data-weight="regular|bold|fill".
    이름(aria-label)이 있으면 role="img", 없으면 장식으로 aria-hidden 이다. */
 (function () {
   const ICONS = __DATA__;
@@ -76,7 +76,7 @@ TEMPLATE = """/* Phosphor 아이콘(MIT, @phosphor-icons/core 2.1.1) — scripts
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 256 256");
     svg.setAttribute("fill", "currentColor");
-    svg.setAttribute("class", `ui-icon${opts.className ? ` ${opts.className}` : ""}`);
+    svg.setAttribute("class", `cherrie-icon${opts.className ? ` ${opts.className}` : ""}`);
     svg.setAttribute("data-icon", name);
     svg.setAttribute("data-weight", weight);
     svg.innerHTML = set[weight];
@@ -85,9 +85,9 @@ TEMPLATE = """/* Phosphor 아이콘(MIT, @phosphor-icons/core 2.1.1) — scripts
     return svg;
   }
 
-  Armatura.register("icon", el => {
+  Cherrie.register("icon", el => {
     if (el.namespaceURI === NS) return;
-    const cls = (el.getAttribute("class") || "").split(/\\s+/).filter(c => c && c !== "ui-icon").join(" ");
+    const cls = (el.getAttribute("class") || "").split(/\\s+/).filter(c => c && c !== "cherrie-icon").join(" ");
     const svg = icon(el.getAttribute("data-icon"), {
       weight: el.getAttribute("data-weight"),
       label: el.getAttribute("aria-label"),
@@ -97,8 +97,8 @@ TEMPLATE = """/* Phosphor 아이콘(MIT, @phosphor-icons/core 2.1.1) — scripts
     if (svg) el.replaceWith(svg);
   }, { selector: "i[data-icon], span[data-icon]" });
 
-  Armatura.icon = icon;
-  Armatura.icons = Object.keys(ICONS);
+  Cherrie.icon = icon;
+  Cherrie.icons = Object.keys(ICONS);
 })();
 """
 

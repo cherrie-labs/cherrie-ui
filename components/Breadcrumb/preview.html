@@ -9,49 +9,49 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-24); }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-stack { display: grid; gap: var(--cherrie-space-24); }
+  .pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); margin-bottom: var(--cherrie-space-8); }
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
-  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Breadcrumb.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-stack">
   <div data-example="기본">
     <div class="pv-cap">기본</div>
-    <nav class="ui-breadcrumb" aria-label="경로">
-      <ol class="ui-breadcrumb__list">
-        <li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="#">프로젝트</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>
-        <li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="#">웹사이트 개편</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>
-        <li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">작업 목록</span></li>
+    <nav class="cherrie-breadcrumb" aria-label="경로">
+      <ol class="cherrie-breadcrumb__list">
+        <li class="cherrie-breadcrumb__item"><a class="cherrie-breadcrumb__link" href="#">프로젝트</a><span class="cherrie-breadcrumb__sep" aria-hidden="true"><i class="cherrie-icon" data-icon="caret-right"></i></span></li>
+        <li class="cherrie-breadcrumb__item"><a class="cherrie-breadcrumb__link" href="#">웹사이트 개편</a><span class="cherrie-breadcrumb__sep" aria-hidden="true"><i class="cherrie-icon" data-icon="caret-right"></i></span></li>
+        <li class="cherrie-breadcrumb__item"><span class="cherrie-breadcrumb__current" aria-current="page">작업 목록</span></li>
       </ol>
     </nav>
   </div>
   <div data-example="길 때 가운데를 줄임">
     <div class="pv-cap">길 때 가운데를 줄임 — 「…」를 누르면 펼쳐진다</div>
-    <nav class="ui-breadcrumb" aria-label="경로" id="bc-long">
-      <ol class="ui-breadcrumb__list">
-        <li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="#">홈</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>
-        <li class="ui-breadcrumb__item" data-more><button type="button" class="ui-breadcrumb__more" aria-label="숨겨진 경로 2개 보기"><i class="ui-icon" data-icon="dots-three"></i></button><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>
-        <li class="ui-breadcrumb__item" data-hidden hidden><a class="ui-breadcrumb__link" href="#">문서</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>
-        <li class="ui-breadcrumb__item" data-hidden hidden><a class="ui-breadcrumb__link" href="#">2026년 계획</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>
-        <li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="#">분기별 목표</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>
-        <li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">4분기</span></li>
+    <nav class="cherrie-breadcrumb" aria-label="경로" id="bc-long">
+      <ol class="cherrie-breadcrumb__list">
+        <li class="cherrie-breadcrumb__item"><a class="cherrie-breadcrumb__link" href="#">홈</a><span class="cherrie-breadcrumb__sep" aria-hidden="true"><i class="cherrie-icon" data-icon="caret-right"></i></span></li>
+        <li class="cherrie-breadcrumb__item" data-more><button type="button" class="cherrie-breadcrumb__more" aria-label="숨겨진 경로 2개 보기"><i class="cherrie-icon" data-icon="dots-three"></i></button><span class="cherrie-breadcrumb__sep" aria-hidden="true"><i class="cherrie-icon" data-icon="caret-right"></i></span></li>
+        <li class="cherrie-breadcrumb__item" data-hidden hidden><a class="cherrie-breadcrumb__link" href="#">문서</a><span class="cherrie-breadcrumb__sep" aria-hidden="true"><i class="cherrie-icon" data-icon="caret-right"></i></span></li>
+        <li class="cherrie-breadcrumb__item" data-hidden hidden><a class="cherrie-breadcrumb__link" href="#">2026년 계획</a><span class="cherrie-breadcrumb__sep" aria-hidden="true"><i class="cherrie-icon" data-icon="caret-right"></i></span></li>
+        <li class="cherrie-breadcrumb__item"><a class="cherrie-breadcrumb__link" href="#">분기별 목표</a><span class="cherrie-breadcrumb__sep" aria-hidden="true"><i class="cherrie-icon" data-icon="caret-right"></i></span></li>
+        <li class="cherrie-breadcrumb__item"><span class="cherrie-breadcrumb__current" aria-current="page">4분기</span></li>
       </ol>
     </nav>
   </div>
 </div>
 <script>
   const bc = document.getElementById('bc-long');
-  bc.querySelector('.ui-breadcrumb__more').addEventListener('click', () => {
+  bc.querySelector('.cherrie-breadcrumb__more').addEventListener('click', () => {
     bc.querySelectorAll('[data-hidden]').forEach(li => { li.hidden = false; });
     bc.querySelector('[data-more]').remove();
-    bc.querySelector('.ui-breadcrumb__link').focus();
+    bc.querySelector('.cherrie-breadcrumb__link').focus();
   });
 </script>
 </body>

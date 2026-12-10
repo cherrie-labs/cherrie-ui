@@ -2,13 +2,13 @@
 (() => {
   const ICONS = { success: "check-circle", danger: "warning-circle", warning: "warning", info: "info" };
   const CLOSE = "x";
-  function mark(name) { return `<i class="ui-icon" data-icon="${name}"></i>`; }
+  function mark(name) { return `<i class="cherrie-icon" data-icon="${name}"></i>`; }
 
   function region() {
-    let r = document.querySelector(".ui-toast-region");
+    let r = document.querySelector(".cherrie-toast-region");
     if (!r) {
       r = document.createElement("div");
-      r.className = "ui-toast-region";
+      r.className = "cherrie-toast-region";
       document.body.appendChild(r);
     }
     home(r);
@@ -18,7 +18,7 @@
       let l = r.querySelector(`[data-role="${role}"]`);
       if (!l) {
         l = document.createElement("div");
-        l.className = "ui-toast-region__list";
+        l.className = "cherrie-toast-region__list";
         l.setAttribute("data-role", role);
         l.setAttribute("role", role);
         r.appendChild(l);
@@ -30,7 +30,7 @@
 
   /* 모달이 열려 있으면 그 바깥은 비활성이라 토스트를 누를 수 없다. 영역을 맨 위 모달 안으로 옮기고, 그 모달이 닫히면 다시 옮긴다 */
   function home(r) {
-    const host = Armatura.modal.top() || document.body;
+    const host = Cherrie.modal.top() || document.body;
     if (r.parentNode === host) return;
     host.appendChild(r);
     if (host !== document.body) {
@@ -55,21 +55,21 @@
     const list = tone === "danger" ? lists.alert : lists.status;
     const duration = opts.duration != null ? opts.duration : (tone === "danger" ? 0 : 5000);
 
-    const t = el("div", `ui-toast ui-toast--${tone}`);
+    const t = el("div", `cherrie-toast cherrie-toast--${tone}`);
     t.insertAdjacentHTML("beforeend", mark(ICONS[tone]));
-    const body = el("div", "ui-toast__body");
-    if (opts.title) body.appendChild(el("div", "ui-toast__title", opts.title));
-    if (opts.text) body.appendChild(el("div", "ui-toast__text", opts.text));
+    const body = el("div", "cherrie-toast__body");
+    if (opts.title) body.appendChild(el("div", "cherrie-toast__title", opts.title));
+    if (opts.text) body.appendChild(el("div", "cherrie-toast__text", opts.text));
     let closed = false, timer = null, left = duration, started = 0;
 
     function dismiss() {
       if (closed) return;
       closed = true;
       clearTimeout(timer);
-      Armatura.motion.leave(t, () => { t.remove(); });
+      Cherrie.motion.leave(t, () => { t.remove(); });
     }
     if (opts.action && opts.action.label) {
-      const a = el("button", "ui-toast__action", opts.action.label);
+      const a = el("button", "cherrie-toast__action", opts.action.label);
       a.type = "button";
       a.addEventListener("click", () => {
         if (typeof opts.action.onClick === "function") opts.action.onClick();
@@ -78,7 +78,7 @@
       body.appendChild(a);
     }
     t.appendChild(body);
-    const x = el("button", "ui-toast__close");
+    const x = el("button", "cherrie-toast__close");
     x.type = "button";
     x.setAttribute("aria-label", "닫기");
     x.insertAdjacentHTML("beforeend", mark(CLOSE));
@@ -107,12 +107,12 @@
   }
 
   document.addEventListener("click", e => {
-    const b = e.target.closest && e.target.closest("[data-ui-toast]");
+    const b = e.target.closest && e.target.closest("[data-cherrie-toast]");
     if (!b) return;
     let opts;
-    try { opts = JSON.parse(b.getAttribute("data-ui-toast")); } catch (err) { return; }
+    try { opts = JSON.parse(b.getAttribute("data-cherrie-toast")); } catch (err) { return; }
     show(opts);
   });
 
-  Armatura.toast = { show };
+  Cherrie.toast = { show };
 })();

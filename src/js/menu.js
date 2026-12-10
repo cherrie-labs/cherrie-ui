@@ -1,5 +1,5 @@
 /* Menu — 단추를 누르면 열리는 동작 목록.
-   트리거: <button data-ui="menu" aria-controls="메뉴id">. 메뉴: <div class="ui-menu" id="메뉴id" popover>.
+   트리거: <button data-cherrie="menu" aria-controls="메뉴id">. 메뉴: <div class="cherrie-menu" id="메뉴id" popover>.
    메뉴 항목은 role=menuitem|menuitemcheckbox|menuitemradio.
    열고 닫기·바깥 누르기·Esc 는 popover 속성(popovertarget)이, 자리는 CSS anchor positioning 이 맡는다. 여기서는 키보드와 고르기만 한다. */
 (() => {
@@ -11,10 +11,10 @@
   }
 
   function setup(trigger) {
-    const menu = Armatura.byId(trigger.getAttribute("aria-controls"));
+    const menu = Cherrie.byId(trigger.getAttribute("aria-controls"));
     if (!menu) return null;
     let focusFirst = true;
-    Armatura.float.to(menu, trigger);
+    Cherrie.float.to(menu, trigger);
     trigger.setAttribute("popovertarget", menu.id);
     trigger.setAttribute("aria-haspopup", "menu");
     trigger.setAttribute("aria-expanded", "false");
@@ -47,7 +47,7 @@
           if (r.getAttribute("name") === item.getAttribute("name")) r.setAttribute("aria-checked", r === item ? "true" : "false");
         });
       }
-      trigger.dispatchEvent(new CustomEvent("ui-menu:select", {
+      trigger.dispatchEvent(new CustomEvent("cherrie-menu:select", {
         bubbles: true,
         detail: { item, value: item.getAttribute("data-value") || item.textContent.trim(), checked: item.getAttribute("aria-checked") === "true" }
       }));
@@ -59,12 +59,12 @@
 
     function open(first) {
       focusFirst = first !== false;
-      Armatura.float.show(menu);
+      Cherrie.float.show(menu);
     }
 
     function close(returnFocus) {
-      if (!Armatura.float.isOpen(menu)) return;
-      Armatura.float.hide(menu);
+      if (!Cherrie.float.isOpen(menu)) return;
+      Cherrie.float.hide(menu);
       if (returnFocus) trigger.focus();
     }
 
@@ -86,7 +86,7 @@
     function onTriggerKey(e) {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
-        if (!Armatura.float.isOpen(menu)) open(true);
+        if (!Cherrie.float.isOpen(menu)) open(true);
         else focusItem(e.key === "ArrowDown" ? 0 : -1);
       }
     }
@@ -109,13 +109,13 @@
   }
 
   function get(idOrEl) {
-    const t = Armatura.byId(idOrEl);
-    if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
+    const t = Cherrie.byId(idOrEl);
+    if (t && !inst.get(t)) Cherrie.init(t.parentNode || document);
     return t && inst.get(t);
   }
 
-  Armatura.register("menu", setup);
-  Armatura.menu = {
+  Cherrie.register("menu", setup);
+  Cherrie.menu = {
     open(idOrEl) { const a = get(idOrEl); if (a) a.open(); },
     close(idOrEl) { const a = get(idOrEl); if (a) a.close(); }
   };

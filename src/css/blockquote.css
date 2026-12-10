@@ -1,14 +1,14 @@
 /* Blockquote — 옆줄 대신 큰 따옴표 기호와 들여쓴 본문 */
-.ui-blockquote {
-  display: grid; grid-template-columns: var(--icon-lg) minmax(0, 1fr); column-gap: var(--space-12); row-gap: var(--space-8);
+.cherrie-blockquote {
+  display: grid; grid-template-columns: var(--cherrie-icon-lg) minmax(0, 1fr); column-gap: var(--cherrie-space-12); row-gap: var(--cherrie-space-8);
   margin: 0; padding: 0;
 }
-.ui-blockquote__mark { grid-column: 1; grid-row: 1; width: var(--icon-lg); height: var(--icon-lg); color: var(--text-3); }
-.ui-blockquote__body { grid-column: 2; grid-row: 1; margin: 0; color: var(--text); font: var(--type-body-lg); }
-.ui-blockquote__body > p { margin: 0; }
-.ui-blockquote__body > p + p { margin-top: var(--space-8); }
-.ui-blockquote__cite { grid-column: 2; grid-row: 2; margin: 0; font: var(--type-caption); color: var(--text-3); font-style: normal; }
+.cherrie-blockquote__mark { grid-column: 1; grid-row: 1; width: var(--cherrie-icon-lg); height: var(--cherrie-icon-lg); color: var(--cherrie-text-3); }
+.cherrie-blockquote__body { grid-column: 2; grid-row: 1; margin: 0; color: var(--cherrie-text); font: var(--cherrie-type-body-lg); }
+.cherrie-blockquote__body > p { margin: 0; }
+.cherrie-blockquote__body > p + p { margin-top: var(--cherrie-space-8); }
+.cherrie-blockquote__cite { grid-column: 2; grid-row: 2; margin: 0; font: var(--cherrie-type-caption); color: var(--cherrie-text-3); font-style: normal; }
 
 /* 강조 인용: 기본 인용과 같은 두 칸(기호 | 본문)에 본문만 제목 크기다. 기호를 따로 한 줄에 올리면 기호가 내용과 떨어져 홀로 뜨고,
    본문 시작선이 다른 인용(기호 오른쪽)과 갈린다. 줄바꿈은 balance 가 아니라 pretty 다: 좁은 폭에서 두 줄을 억지로 같은 길이로 맞춰 오른쪽이 비지 않게 한다 */
-.ui-blockquote--pull .ui-blockquote__body { font: var(--type-heading-3); letter-spacing: -0.01em; text-wrap: pretty; }
+.cherrie-blockquote--pull .cherrie-blockquote__body { font: var(--cherrie-type-heading-3); letter-spacing: -0.01em; text-wrap: pretty; }

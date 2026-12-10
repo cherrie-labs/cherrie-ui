@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-density="spacious" data-width="read" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="spacious" data-width="read" data-cherrie-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,15 +14,15 @@
 <link rel="alternate" type="text/plain" href="../../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root" data-page="about">
+<body class="cherrie-root" data-page="about">
 <div data-shell="top"></div>
-<main class="ui-page" data-frame="read" id="main">
-  <div class="ui-stack ui-stack--block" aria-hidden="true">
-    <span class="ui-skeleton ui-skeleton--title"></span>
-    <span class="ui-skeleton ui-skeleton--text"></span>
-    <span class="ui-skeleton ui-skeleton--block"></span>
+<main class="cherrie-page" data-frame="read" id="main">
+  <div class="cherrie-stack cherrie-stack--block" aria-hidden="true">
+    <span class="cherrie-skeleton cherrie-skeleton--title"></span>
+    <span class="cherrie-skeleton cherrie-skeleton--text"></span>
+    <span class="cherrie-skeleton cherrie-skeleton--block"></span>
   </div>
-  <span class="ui-sr-only">불러오는 중</span>
+  <span class="cherrie-sr-only">불러오는 중</span>
 </main>
 <footer class="app-footer" data-shell="foot"></footer>
 
@@ -37,14 +37,14 @@
 <script src="assets/app.js"></script>
 <script>
 App.boot((data, view) => {
-  const F = Armatura.format, esc = App.esc, A = data.author;
+  const F = Cherrie.format, esc = App.esc, A = data.author;
   const posts = data.posts;
-  const check = '<span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>';
+  const check = '<span class="cherrie-check__box"><svg class="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>';
   const dev = posts.filter(p => p.tags.includes("개발")).length;
   const bread = posts.filter(p => p.tags.includes("빵")).length;
 
   view.innerHTML =
-    `<header class="ui-page-header"><div class="ui-page-header__label">${App.avatar(A.name, { size: "xl", key: 0 })}</div><div class="ui-page-header__row"><h1 class="ui-page-header__title">${esc(A.name)}의 블로그 「${esc(data.blog.name)}」</h1></div><p class="ui-page-header__desc">${esc(A.role)} · ${App.day(Date.parse(`${A.since}T00:00:00+09:00`))}에 열었습니다</p></header><div class="ui-page__body"><div class="ui-prose"><p>${esc(A.intro)}</p><p>여기에는 두 가지를 씁니다. 일하면서 겪은 개발 이야기${dev ? `(지금 ${dev}편)` : ""}와, 주말에 빵을 구우며 남긴 기록${bread ? `(${bread}편)` : ""}입니다. 둘이 섞여 있어서 태그로 골라 읽으면 편합니다.</p><h2>글 쓰는 방식</h2><ul><li>한 달에 한 편을 목표로 합니다. 짧은 글도 한 편으로 셉니다.</li><li>다 쓴 글은 일주일 묵혔다가 올립니다.</li><li>올린 뒤에 고친 곳은 글 끝에 「덧붙임」으로 적습니다.</li></ul><h2>이 블로그에 대해</h2><p>이 블로그는 디자인 시스템 점검용 예시입니다. 글쓴이와 글, 댓글은 모두 지어낸 것이고, 실제 사람이나 회사와 관계가 없습니다.</p></div><section class="ui-section ui-section--divided" id="subscribe" aria-labelledby="t-sub"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="t-sub">새 글 메일로 받기</h2><p class="ui-section__desc">새 글이 올라오면 제목과 첫 문단을 보냅니다. 언제든 메일 맨 아래 링크로 그만 받을 수 있습니다.</p></div></div><div id="sub-done" hidden></div><div id="sub-box" class="ui-card" data-density="regular"><form class="ui-form-layout" id="sub-form" data-ui="field-validate" novalidate><div class="ui-field"><label class="ui-field__label" for="s-mail">메일 주소</label><input class="ui-input" id="s-mail" type="email" required autocomplete="email" placeholder="name@example.com" data-error-missing="받을 메일 주소를 적어 주세요." data-error-invalid="메일 주소 꼴이 아닙니다. @ 뒤의 주소까지 적어 주세요."></div><fieldset class="ui-choice-group"><legend>받는 주기</legend><label class="ui-radio"><input type="radio" name="cycle" value="each" checked><span class="ui-radio__dot"></span><span class="ui-check__text">새 글마다<span class="ui-check__desc">한 달에 한두 통입니다.</span></span></label><label class="ui-radio"><input type="radio" name="cycle" value="month"><span class="ui-radio__dot"></span><span class="ui-check__text">한 달에 한 번 모아서<span class="ui-check__desc">매달 첫째 월요일 오전에 보냅니다.</span></span></label></fieldset><div class="ui-field"><label class="ui-check"><input type="checkbox" id="s-agree" required data-error-missing="메일을 보내려면 주소 보관에 동의해 주세요.">${check}<span>메일 주소를 구독이 끝날 때까지 보관하는 데 동의합니다</span></label><div class="ui-field__error" id="s-agree-err" hidden><i class="ui-icon" data-icon="warning-circle"></i><span></span></div></div><div class="ui-form-layout__actions"><button type="submit" class="ui-btn ui-btn--primary" id="s-submit">구독하기</button></div></form></div></section></div><aside class="ui-page__aside ui-page__aside--end" aria-label="글과 태그"><div class="ui-stack ui-stack--section app-aside">${App.siteAside(data, { noAuthor: true })}</div></aside>`;
+    `<header class="cherrie-page-header"><div class="cherrie-page-header__label">${App.avatar(A.name, { size: "xl", key: 0 })}</div><div class="cherrie-page-header__row"><h1 class="cherrie-page-header__title">${esc(A.name)}의 블로그 「${esc(data.blog.name)}」</h1></div><p class="cherrie-page-header__desc">${esc(A.role)} · ${App.day(Date.parse(`${A.since}T00:00:00+09:00`))}에 열었습니다</p></header><div class="cherrie-page__body"><div class="cherrie-prose"><p>${esc(A.intro)}</p><p>여기에는 두 가지를 씁니다. 일하면서 겪은 개발 이야기${dev ? `(지금 ${dev}편)` : ""}와, 주말에 빵을 구우며 남긴 기록${bread ? `(${bread}편)` : ""}입니다. 둘이 섞여 있어서 태그로 골라 읽으면 편합니다.</p><h2>글 쓰는 방식</h2><ul><li>한 달에 한 편을 목표로 합니다. 짧은 글도 한 편으로 셉니다.</li><li>다 쓴 글은 일주일 묵혔다가 올립니다.</li><li>올린 뒤에 고친 곳은 글 끝에 「덧붙임」으로 적습니다.</li></ul><h2>이 블로그에 대해</h2><p>이 블로그는 디자인 시스템 점검용 예시입니다. 글쓴이와 글, 댓글은 모두 지어낸 것이고, 실제 사람이나 회사와 관계가 없습니다.</p></div><section class="cherrie-section cherrie-section--divided" id="subscribe" aria-labelledby="t-sub"><div class="cherrie-section__header"><div class="cherrie-section__heading"><h2 class="cherrie-section__title" id="t-sub">새 글 메일로 받기</h2><p class="cherrie-section__desc">새 글이 올라오면 제목과 첫 문단을 보냅니다. 언제든 메일 맨 아래 링크로 그만 받을 수 있습니다.</p></div></div><div id="sub-done" hidden></div><div id="sub-box" class="cherrie-card" data-density="regular"><form class="cherrie-form-layout" id="sub-form" data-cherrie="field-validate" novalidate><div class="cherrie-field"><label class="cherrie-field__label" for="s-mail">메일 주소</label><input class="cherrie-input" id="s-mail" type="email" required autocomplete="email" placeholder="name@example.com" data-error-missing="받을 메일 주소를 적어 주세요." data-error-invalid="메일 주소 꼴이 아닙니다. @ 뒤의 주소까지 적어 주세요."></div><fieldset class="cherrie-choice-group"><legend>받는 주기</legend><label class="cherrie-radio"><input type="radio" name="cycle" value="each" checked><span class="cherrie-radio__dot"></span><span class="cherrie-check__text">새 글마다<span class="cherrie-check__desc">한 달에 한두 통입니다.</span></span></label><label class="cherrie-radio"><input type="radio" name="cycle" value="month"><span class="cherrie-radio__dot"></span><span class="cherrie-check__text">한 달에 한 번 모아서<span class="cherrie-check__desc">매달 첫째 월요일 오전에 보냅니다.</span></span></label></fieldset><div class="cherrie-field"><label class="cherrie-check"><input type="checkbox" id="s-agree" required data-error-missing="메일을 보내려면 주소 보관에 동의해 주세요.">${check}<span>메일 주소를 구독이 끝날 때까지 보관하는 데 동의합니다</span></label><div class="cherrie-field__error" id="s-agree-err" hidden><i class="cherrie-icon" data-icon="warning-circle"></i><span></span></div></div><div class="cherrie-form-layout__actions"><button type="submit" class="cherrie-btn cherrie-btn--primary" id="s-submit">구독하기</button></div></form></div></section></div><aside class="cherrie-page__aside cherrie-page__aside--end" aria-label="글과 태그"><div class="cherrie-stack cherrie-stack--section app-aside">${App.siteAside(data, { noAuthor: true })}</div></aside>`;
 
   const form = document.getElementById("sub-form"), submit = document.getElementById("s-submit");
   document.addEventListener("submit", e => {
@@ -53,12 +53,12 @@ App.boot((data, view) => {
     e.preventDefault();
     if (blocked) return;
     submit.setAttribute("aria-busy", "true");
-    submit.innerHTML = '<span class="ui-spinner" aria-hidden="true"></span><span class="ui-btn__label">보내는 중</span>';
+    submit.innerHTML = '<span class="cherrie-spinner" aria-hidden="true"></span><span class="cherrie-btn__label">보내는 중</span>';
     setTimeout(() => {
       const mail = document.getElementById("s-mail").value.trim();
       const month = form.querySelector('input[name="cycle"]:checked').value === "month";
       const done = document.getElementById("sub-done");
-      done.innerHTML = `<div class="ui-alert ui-alert--success" role="status" tabindex="-1"><i class="ui-icon" data-icon="check-circle"></i><div class="ui-alert__body"><div class="ui-alert__title">확인 메일을 보냈습니다</div><div class="ui-alert__text">${esc(mail)} 로 온 메일의 링크를 누르면 구독이 시작됩니다. ${month ? "매달 첫째 월요일에 모아서 보냅니다." : "새 글이 올라올 때마다 보냅니다."} 예시 화면이라 실제로 메일이 가지는 않습니다.</div></div></div>`;
+      done.innerHTML = `<div class="cherrie-alert cherrie-alert--success" role="status" tabindex="-1"><i class="cherrie-icon" data-icon="check-circle"></i><div class="cherrie-alert__body"><div class="cherrie-alert__title">확인 메일을 보냈습니다</div><div class="cherrie-alert__text">${esc(mail)} 로 온 메일의 링크를 누르면 구독이 시작됩니다. ${month ? "매달 첫째 월요일에 모아서 보냅니다." : "새 글이 올라올 때마다 보냅니다."} 예시 화면이라 실제로 메일이 가지는 않습니다.</div></div></div>`;
       done.hidden = false; document.getElementById("sub-box").hidden = true;
       done.firstChild.focus();
     }, 600);
@@ -69,7 +69,7 @@ App.boot((data, view) => {
     setTimeout(() => { form.requestSubmit(); }, 50);
   }
   if (location.hash) { const h = document.getElementById(location.hash.slice(1)); if (h) h.scrollIntoView(); }
-}, { errorTitle: "소개를 불러오지 못했습니다", errorHeader: C => `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">${App.esc(C.AUTHOR.name)}의 블로그 「${App.esc(C.BLOG.name)}」</h1></div></header>` });
+}, { errorTitle: "소개를 불러오지 못했습니다", errorHeader: C => `<header class="cherrie-page-header"><div class="cherrie-page-header__row"><h1 class="cherrie-page-header__title">${App.esc(C.AUTHOR.name)}의 블로그 「${App.esc(C.BLOG.name)}」</h1></div></header>` });
 </script>
 </body>
 </html>

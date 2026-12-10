@@ -334,14 +334,14 @@ class Common:
             out += ["```html", "<!doctype html>", f'<html lang="ko" data-theme="light" data-density="{density or "regular"}">', "<head>",
                     '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
                     f'<link rel="stylesheet" href="{pre}">', f'<link rel="stylesheet" href="{mono}">',
-                    '<link rel="stylesheet" href="armatura.css">', "</head>", '<body class="ui-root">',
-                    '  <main class="ui-page">', '    <header class="ui-page-header">',
-                    '      <div class="ui-page-header__row">', '        <h1 class="ui-page-header__title">쪽 제목</h1>',
-                    '        <div class="ui-page-header__actions"><!-- 쪽 동작 단추(있으면) --></div>', "      </div>",
-                    '      <p class="ui-page-header__desc">쪽 설명 한 줄</p>', "    </header>",
+                    '<link rel="stylesheet" href="armatura.css">', "</head>", '<body class="cherrie-root">',
+                    '  <main class="cherrie-page">', '    <header class="cherrie-page-header">',
+                    '      <div class="cherrie-page-header__row">', '        <h1 class="cherrie-page-header__title">쪽 제목</h1>',
+                    '        <div class="cherrie-page-header__actions"><!-- 쪽 동작 단추(있으면) --></div>', "      </div>",
+                    '      <p class="cherrie-page-header__desc">쪽 설명 한 줄</p>', "    </header>",
                     "    <!-- 아래 「마크업」을 여기에 둔다. 절이 여럿이면 Section, 입력 칸 묶음은 FormLayout 으로 묶는다 -->",
                     "  </main>", '  <script src="armatura.js"></script>', "</body>", "</html>", "```", "",
-                    f"한 쪽 화면은 쪽 틀 `ui-page`(쪽 머리 `ui-page-header`)에 담는다. 쪽 틀과 절의 마크업은 {self.index.link('Page')}·{self.index.link('Section')} README 「마크업」 첫 코드 그대로다:", ""]
+                    f"한 쪽 화면은 쪽 틀 `cherrie-page`(쪽 머리 `cherrie-page-header`)에 담는다. 쪽 틀과 절의 마크업은 {self.index.link('Page')}·{self.index.link('Section')} README 「마크업」 첫 코드 그대로다:", ""]
             for part in ("Page", "Section"):
                 code = readme_first_code(part)
                 if code:
@@ -349,7 +349,7 @@ class Common:
         theme_names = " · ".join(f"`{t['id']}`({t['name']})" for t in self.themes)
         roles = (self.data.get("density") or {}).get("roles", [])
         layout = [c["name"] for c in self.data["components"] if c["group"] == "Layout"]
-        out += [f"- `class=\"ui-root\"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.",
+        out += [f"- `class=\"cherrie-root\"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.",
                 f"- `data-density`는 {' · '.join(f'`{l}`' for l in self.levels)}다. 사이트 하나에 밀도 하나다({self.foundation('foundations-space')}).",
                 f"- 견본 테마({theme_names})를 쓰려면 `armatura.css` 뒤에 `{pub('themes/<id>.css')}`를 더 불러온다({self.index.link_page('themes')})."]
         if name and name in self.dist:
@@ -357,10 +357,10 @@ class Common:
             out.append(f"- 묶음 주소에 든 원천 파일. CSS 조각: {', '.join(f'`{x}`' for x in d.get('css', [])) or '없음'}. "
                        f"전용 스크립트: {', '.join(f'`{x}`' for x in d.get('js', [])) or '없음'}. "
                        f"아이콘: {', '.join(f'`{x}`' for x in d.get('icons', [])) or '없음'}.")
-        out += [f"- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 {self.index.link_page('tokens')}에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.",
+        out += [f"- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--cherrie-`를 붙여 `var(--cherrie-space-16)`·`var(--cherrie-border)`·`var(--cherrie-text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 {self.index.link_page('tokens')}에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.",
                 f"- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 {len(roles)}개다: {' · '.join(f'`{r['name']}`' for r in roles)}. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다({self.foundation('foundations-space')}).",
-                f"- 배치 분류 부품: {', '.join(self.index.link(c) for c in layout)}. 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.",
-                f"- 아이콘(`<i class=\"ui-icon\" data-icon=\"<이름>\"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 묶음 주소로 받았으면 그 묶음에 든 아이콘만 그려지므로, 다른 이름은 「불러올 파일」 첫 절대로 묶음에 더한다. 쓸 수 있는 이름 {len(self.icons)}개: {' · '.join(f'`{n}`' for n in self.icons)}."]
+                f"- 배치 분류 부품: {', '.join(self.index.link(c) for c in layout)}. 가로 줄은 `cherrie-cluster`, 세로 쌓기는 `cherrie-stack`, 칸 나누기는 `cherrie-grid`이고, 클래스와 변형은 각 짝 문서에 있다.",
+                f"- 아이콘(`<i class=\"cherrie-icon\" data-icon=\"<이름>\"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 묶음 주소로 받았으면 그 묶음에 든 아이콘만 그려지므로, 다른 이름은 「불러올 파일」 첫 절대로 묶음에 더한다. 쓸 수 있는 이름 {len(self.icons)}개: {' · '.join(f'`{n}`' for n in self.icons)}."]
         return out
 
     def parts_lines(self, name, template):
@@ -390,10 +390,10 @@ class Common:
     def check(self, extra=()):
         out = ["## 끝나면 확인할 것", "",
                "1. 콘솔 오류가 0개인지 본다.",
-               "2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다. "
+               "2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.cherrie-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다. "
                "0이 아니거나 콘솔에 경고 `Armatura: 없는 아이콘 <이름>`이 있으면, 묶음 주소에 그 아이콘(`icons/<이름>.min.js`)이 빠진 것이다. 「불러올 파일」의 아이콘 더하기대로 더한다.",
                "3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.",
-               "4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. "
+               "4. 색을 Armatura 토큰(`var(--cherrie-text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. "
                "제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.",
                "5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. "
                "이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.",
@@ -410,7 +410,7 @@ class Common:
                "   나온 경고(원시 간격 `padding: 13px`, `data-density` 없음 등)를 고친다."]
         for i, line in enumerate(extra, start=8):
             out.append(f"{i}. {line}")
-        out += ["", "브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `ui-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, "
+        out += ["", "브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `cherrie-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, "
                 "`style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다."]
         return out
 
@@ -602,12 +602,12 @@ def template_code(name):
 
 
 def template_parts(name, common, search_classes, listed=()):
-    """README 「쓰는 부품」(상세 데이터의 related) 차례에 미리보기 마크업의 ui- 블록이 가리키는 부품을 더한다.
+    """README 「쓰는 부품」(상세 데이터의 related) 차례에 미리보기 마크업의 cherrie- 블록이 가리키는 부품을 더한다.
     배치 부품(분류 Layout)과 그 밖으로 가른다"""
     owner = {c["name"]: c["component"] for c in search_classes}
     groups = {c["name"]: c["group"] for c in common.data["components"]}
     seen = [c for c in listed if c in groups]
-    for cls in re.findall(r"\bui-[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?", (ROOT / "components" / name / "preview.html").read_text()):
+    for cls in re.findall(r"\bcherrie-[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?", (ROOT / "components" / name / "preview.html").read_text()):
         comp = owner.get(cls) or owner.get(cls.split("--")[0]) or owner.get(cls.split("__")[0])
         if comp and comp not in seen:
             seen.append(comp)
@@ -641,7 +641,7 @@ def template_doc(p, t, common, docs, search_classes):
             "2. 제품이면 두 줄을 「불러올 파일」의 이 템플릿 묶음 주소 두 줄(판 고정)로 바꾼다. 부품을 더 쓰면 그 부품까지 합친 묶음으로 바꾼다.",
             f"3. 바깥 틀은 그대로 둔다. 이 견본의 배치 부품은 {', '.join(common.index.link(c) for c in layout) or '없음'}이다.",
             "4. 「화면 순서」의 자리마다 글과 데이터를 제품 것으로 바꿔 끼운다. 본문 글, 표·목록 행, `<script>` 안 데이터 배열이 바꿀 자리다.",
-            "5. 클래스 이름, `data-*`·`aria-*` 속성 이름과 키워드 값(`data-ui=\"…\"`, `aria-expanded` 등), `<style>`의 배치 규칙은 바꾸지 않는다. 사람이 읽는 속성 값(`aria-label`, 오류 문구 `data-error-*`)은 제품 글로 바꾼다. 새 자리가 필요하면 아래 부품의 짝 문서에서 마크업을 옮긴다.",
+            "5. 클래스 이름, `data-*`·`aria-*` 속성 이름과 키워드 값(`data-cherrie=\"…\"`, `aria-expanded` 등), `<style>`의 배치 규칙은 바꾸지 않는다. 사람이 읽는 속성 값(`aria-label`, 오류 문구 `data-error-*`)은 제품 글로 바꾼다. 새 자리가 필요하면 아래 부품의 짝 문서에서 마크업을 옮긴다.",
             f"6. 쓰인 부품: {', '.join(common.index.link(c) for c in other) or '없음'}. 부품마다 짝 문서의 「하지 말 것」을 지킨다.",
             "7. 「바꿔 쓸 때 지킬 것」과 「하지 말 것」을 지킨다.",
             "8. 「끝나면 확인할 것」을 돈다.", ""]
@@ -725,7 +725,7 @@ def foundation_doc(p, common, comps_readme):
     vals = token_values(common.data)
     toks = [t for t in common.data["search"]["tokens"] if t["href"].split("#")[0] == p["html"]]
     if toks:
-        out += ["## 토큰", "", f"이 쪽 묶음의 토큰 {len(toks)}개다. CSS 에서는 `var(--<이름>)`으로 읽는다. 원천은 <{pub('tokens.json')}>.", "",
+        out += ["## 토큰", "", f"이 쪽 묶음의 토큰 {len(toks)}개다. CSS 에서는 `var(--cherrie-<이름>)`으로 읽는다. 원천은 <{pub('tokens.json')}>.", "",
                 "| 토큰 | 값 | 쓰임 |", "| --- | --- | --- |"]
         for t in toks:
             v, usage = vals.get(t["name"], ("", t.get("hint", "")))
@@ -733,7 +733,7 @@ def foundation_doc(p, common, comps_readme):
         out.append("")
     if stem == "icons":
         names = sorted(json.loads(re.search(r"const ICONS = (\{.*?\});\n", (ROOT / "src/js/01-icons.js").read_text(), re.S).group(1)))
-        out += ["## 아이콘 이름", "", f"`<i class=\"ui-icon\" data-icon=\"<이름>\"></i>`의 이름 {len(names)}개(`src/js/01-icons.js`):", "",
+        out += ["## 아이콘 이름", "", f"`<i class=\"cherrie-icon\" data-icon=\"<이름>\"></i>`의 이름 {len(names)}개(`src/js/01-icons.js`):", "",
                 " · ".join(f"`{n}`" for n in names), ""]
     users = [n for n, txt in comps_readme.items() if src in txt]
     others = [x for x in common.index.by_html.values() if x["kind"] == "page" and x["key"].startswith("foundations-") and x["key"] != p["key"]]
@@ -755,7 +755,7 @@ def tokens_doc(p, common):
         if x["kind"] == "page" and x["key"].startswith("foundations-"):
             n = sum(1 for t in common.data["search"]["tokens"] if t["href"].split("#")[0] == x["html"])
             out.append(f"| {x['title']} | {n} | {pair_url(x['md'])} |")
-    out += ["", "토큰 이름과 값의 원천은 `tokens.json`이고, `tokens.css`는 그 파일에서 만든 CSS 변수다. 제품 CSS 는 원시 값 대신 `var(--<이름>)`을 쓴다.", ""]
+    out += ["", "토큰 이름과 값의 원천은 `tokens.json`이고, `tokens.css`는 그 파일에서 만든 CSS 변수다. 제품 CSS 는 원시 값 대신 `var(--cherrie-<이름>)`을 쓴다.", ""]
     out += common.check()
     return out
 

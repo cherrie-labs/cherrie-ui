@@ -40,7 +40,7 @@ async function open(url, { width = 1440, theme = 'light', fonts = false, init } 
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(`${origin}/${url}`, { waitUntil: 'load' });
-  await page.waitForFunction(() => !document.querySelector('#view .ui-skeleton'), null, { timeout: 10000 });
+  await page.waitForFunction(() => !document.querySelector('#view .cherrie-skeleton'), null, { timeout: 10000 });
   page.frameEl = () => page.frames().find(f => f.url().includes('theme-preview.html'));
   await page.waitForFunction(() => document.querySelector('#theme-stage')?.style.blockSize, null, { timeout: 10000 });
   await page.frameEl().waitForFunction(() => document.querySelector('.tp-stock'), null, { timeout: 10000 });
@@ -53,7 +53,7 @@ const probe = () => {
   const cs = getComputedStyle(document.documentElement);
   const v = n => cs.getPropertyValue(n).trim();
   return {
-    brand: v('--brand-400'), display: v('--font-display'), radius: v('--radius-lg'), shadow: v('--shadow-lg'),
+    brand: v('--cherrie-brand-400'), display: v('--cherrie-font-display'), radius: v('--cherrie-radius-lg'), shadow: v('--cherrie-shadow-lg'),
     h1Font: getComputedStyle(document.querySelector('#tp-shop')).fontFamily,
     cardRadius: getComputedStyle(document.querySelector('.tp-checkout')).borderTopLeftRadius,
     panelShadow: getComputedStyle(document.querySelector('.tp-chat')).boxShadow,
@@ -80,12 +80,12 @@ try {
           stageH: box('#theme-stage').height, scale: Number(document.querySelector('#theme-stage').dataset.scale),
           mode: document.querySelector('input[name="preview-width"]:checked')?.value,
           list: visible('.app-theme-list'), pick: visible('.app-theme-pick'),
-          pickH: visible('.app-theme-pick') ? box('.app-theme-pick .ui-segmented').height : 0,
+          pickH: visible('.app-theme-pick') ? box('.app-theme-pick .cherrie-segmented').height : 0,
           cardH: Math.min(...[...document.querySelectorAll('.app-theme-card')].map(c => c.getBoundingClientRect().height)),
           copyH: box('#theme-copy').height,
           legend: document.querySelector('.app-theme-list legend').textContent,
-          bar: box('.ui-top-nav').bottom,
-          nav: document.querySelector('.ui-top-nav__links a[href^="themes.html"]')?.getAttribute('aria-current') === 'page' && !document.querySelector('.ui-page-shell__nav'),
+          bar: box('.cherrie-top-nav').bottom,
+          nav: document.querySelector('.cherrie-top-nav__links a[href^="themes.html"]')?.getAttribute('aria-current') === 'page' && !document.querySelector('.cherrie-page-shell__nav'),
         };
       });
       const f = await page.frameEl().evaluate(probe);
@@ -141,7 +141,7 @@ try {
     const f = await page.frameEl().evaluate(probe);
     const css = files[id];
     assert.ok(css, `themes/${id}.css`);
-    assert.ok(css.includes(`--brand-400: ${f.brand};`), `${id}: 견본 화면 brand-400 ${f.brand}`);
+    assert.ok(css.includes(`--cherrie-brand-400: ${f.brand};`), `${id}: 견본 화면 brand-400 ${f.brand}`);
     assert.notEqual(f.brand, base.brand, `${id}: 브랜드 색이 기본과 같다`);
     assert.notEqual(f.radius, base.radius, `${id}: 모서리가 기본과 같다`);
     assert.equal(f.cardRadius, f.radius, `${id}: 카드 모서리가 radius-lg 를 따른다`);
@@ -171,7 +171,7 @@ try {
   // 주소로 고른 테마로 연다
   const direct = await open(`${PAGE}?id=${ids[2]}`, { width: 700, theme: 'dark' });
   assert.ok(await direct.evaluate(id => document.querySelector(`input[name="sample-theme"][value="${id}"]`).checked, ids[2]), '?id= 로 고른 카드');
-  assert.ok(files[ids[2]].includes(`--brand-400: ${(await direct.frameEl().evaluate(probe)).brand};`), '?id= 로 연 견본 화면 값');
+  assert.ok(files[ids[2]].includes(`--cherrie-brand-400: ${(await direct.frameEl().evaluate(probe)).brand};`), '?id= 로 연 견본 화면 값');
   checks += 2;
   await direct.done();
   // 「휴대폰」으로 바꾸면 견본이 390px 배치 그대로(줄이지 않음) 가운데에 놓인다
@@ -190,7 +190,7 @@ try {
   const small = await open(`${PAGE}?id=base`, { width: 390 });
   await small.click(`.app-theme-pick label:has(input[value="${ids[1]}"])`);
   await small.frameEl().waitForFunction(() => document.getElementById('sample-theme')?.sheet, null, { timeout: 5000 });
-  assert.ok(files[ids[1]].includes(`--brand-400: ${(await small.frameEl().evaluate(probe)).brand};`), '390px Segmented 로 고른 견본 화면 값');
+  assert.ok(files[ids[1]].includes(`--cherrie-brand-400: ${(await small.frameEl().evaluate(probe)).brand};`), '390px Segmented 로 고른 견본 화면 값');
   assert.ok(await small.evaluate(id => document.querySelector(`input[name="sample-theme"][value="${id}"]`).checked, ids[1]), '390px 목록 카드와 맞춘다');
   checks += 2;
   await small.done();

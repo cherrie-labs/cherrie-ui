@@ -1,33 +1,33 @@
 /* OtpInput — 인증번호 칸 */
-.ui-otp-input { display: grid; gap: var(--space-8); justify-items: start; min-width: 0; }
-.ui-otp-input__cells { display: flex; gap: var(--space-8); }
-.ui-otp-input__cell {
-  width: var(--control-lg); height: calc(var(--control-lg) + var(--space-4)); min-width: 0; margin: 0; padding: 0;
-  background: var(--surface); color: var(--text);
-  border: 1px solid var(--control-border); border-radius: var(--radius-md);
-  font: 600 var(--type-heading-1-size)/var(--type-heading-1-line) var(--font-display); font-variant-numeric: tabular-nums; text-align: center; caret-color: var(--accent);
-  transition: border-color var(--duration-quick) var(--ease-smooth-out);
+.cherrie-otp-input { display: grid; gap: var(--cherrie-space-8); justify-items: start; min-width: 0; }
+.cherrie-otp-input__cells { display: flex; gap: var(--cherrie-space-8); }
+.cherrie-otp-input__cell {
+  width: var(--cherrie-control-lg); height: calc(var(--cherrie-control-lg) + var(--cherrie-space-4)); min-width: 0; margin: 0; padding: 0;
+  background: var(--cherrie-surface); color: var(--cherrie-text);
+  border: 1px solid var(--cherrie-control-border); border-radius: var(--cherrie-radius-md);
+  font: 600 var(--cherrie-type-heading-1-size)/var(--cherrie-type-heading-1-line) var(--cherrie-font-display); font-variant-numeric: tabular-nums; text-align: center; caret-color: var(--cherrie-accent);
+  transition: border-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out);
 }
 @media (hover: hover) {
-  .ui-otp-input__cell:hover { border-color: var(--border-hover); }
+  .cherrie-otp-input__cell:hover { border-color: var(--cherrie-border-hover); }
 }
-.ui-otp-input__cell:focus-visible { border-color: var(--accent); outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ui-otp-input__cell[aria-invalid="true"] { border-color: var(--danger); }
+.cherrie-otp-input__cell:focus-visible { border-color: var(--cherrie-accent); outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; }
+.cherrie-otp-input__cell[aria-invalid="true"] { border-color: var(--cherrie-danger); }
 /* 포커스 때 값 전체를 고르지만 선택 강조는 그리지 않는다: 오류 테두리·링과 세 겹으로 겹치지 않게 */
-.ui-otp-input__cell::selection { background: transparent; }
-.ui-otp-input__cell:disabled { background: var(--control-disabled); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
-.ui-otp-input__cell[readonly] { background: var(--control-disabled); border-color: var(--border); }
+.cherrie-otp-input__cell::selection { background: transparent; }
+.cherrie-otp-input__cell:disabled { background: var(--cherrie-control-disabled); color: var(--cherrie-text-disabled); border-color: var(--cherrie-border); cursor: not-allowed; }
+.cherrie-otp-input__cell[readonly] { background: var(--cherrie-control-disabled); border-color: var(--cherrie-border); }
 /* 가운데 한 칸 띄우기: 여섯 자리는 3·3으로 읽힌다 */
-.ui-otp-input[data-length="6"] .ui-otp-input__cell:nth-child(3) { margin-right: var(--space-8); }
+.cherrie-otp-input[data-length="6"] .cherrie-otp-input__cell:nth-child(3) { margin-right: var(--cherrie-space-8); }
 
 /* 다시 보내기 줄 */
-.ui-otp-input__resend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); font: var(--type-body-sm); color: var(--text-2); }
-.ui-otp-input__resend .ui-type-numeric { color: var(--text); font-variant-numeric: tabular-nums; }
-.ui-otp-input[data-expired] .ui-otp-input__resend .ui-type-numeric { color: var(--text-3); }
+.cherrie-otp-input__resend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-8); font: var(--cherrie-type-body-sm); color: var(--cherrie-text-2); }
+.cherrie-otp-input__resend .cherrie-type-numeric { color: var(--cherrie-text); font-variant-numeric: tabular-nums; }
+.cherrie-otp-input[data-expired] .cherrie-otp-input__resend .cherrie-type-numeric { color: var(--cherrie-text-3); }
 [data-otp-hint][hidden] { display: none; }
 
 @media (max-width: 480px) {
-  .ui-otp-input__cells { gap: var(--space-4); }
-  .ui-otp-input__cell { width: var(--control-md); height: var(--control-lg); font-size: var(--type-heading-2-size); }
-  .ui-otp-input[data-length="6"] .ui-otp-input__cell:nth-child(3) { margin-right: var(--space-4); }
+  .cherrie-otp-input__cells { gap: var(--cherrie-space-4); }
+  .cherrie-otp-input__cell { width: var(--cherrie-control-md); height: var(--cherrie-control-lg); font-size: var(--cherrie-type-heading-2-size); }
+  .cherrie-otp-input[data-length="6"] .cherrie-otp-input__cell:nth-child(3) { margin-right: var(--cherrie-space-4); }
 }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-density="compact" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="compact" data-cherrie-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,120 +15,120 @@
 <link rel="alternate" type="text/plain" href="../../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
-<div class="ui-app-shell ui-app-shell--rail ui-app-shell--wide-detail" data-ui="app-shell" data-page="issues" data-title="이슈">
-  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
-  <div class="ui-app-shell__grid">
-    <div class="ui-app-shell__side" data-shell="side"></div>
-    <header class="ui-app-shell__top" data-shell="top"></header>
-    <main class="ui-app-shell__main" id="main" tabindex="-1">
-      <div id="view" class="ui-page" data-width="full">
-        <div class="ui-stack ui-stack--group" aria-hidden="true">
-          <span class="ui-skeleton ui-skeleton--title"></span>
-          <span class="ui-skeleton ui-skeleton--text"></span>
-          <span class="ui-skeleton ui-skeleton--block"></span>
-          <span class="ui-skeleton ui-skeleton--block"></span>
+<body class="cherrie-root">
+<div class="cherrie-app-shell cherrie-app-shell--rail cherrie-app-shell--wide-detail" data-cherrie="app-shell" data-page="issues" data-title="이슈">
+  <a class="cherrie-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="cherrie-app-shell__grid">
+    <div class="cherrie-app-shell__side" data-shell="side"></div>
+    <header class="cherrie-app-shell__top" data-shell="top"></header>
+    <main class="cherrie-app-shell__main" id="main" tabindex="-1">
+      <div id="view" class="cherrie-page" data-width="full">
+        <div class="cherrie-stack cherrie-stack--group" aria-hidden="true">
+          <span class="cherrie-skeleton cherrie-skeleton--title"></span>
+          <span class="cherrie-skeleton cherrie-skeleton--text"></span>
+          <span class="cherrie-skeleton cherrie-skeleton--block"></span>
+          <span class="cherrie-skeleton cherrie-skeleton--block"></span>
         </div>
-        <span class="ui-sr-only">불러오는 중</span>
+        <span class="cherrie-sr-only">불러오는 중</span>
       </div>
     </main>
-    <aside class="ui-app-shell__detail app-pane" id="detail-pane" aria-labelledby="detail-pane-title" hidden>
-      <div class="ui-app-shell__detail-head">
-        <h2 class="ui-app-shell__detail-title" id="detail-pane-title">이슈</h2>
-        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="상세 닫기"><i class="ui-icon" data-icon="x"></i></button>
+    <aside class="cherrie-app-shell__detail app-pane" id="detail-pane" aria-labelledby="detail-pane-title" hidden>
+      <div class="cherrie-app-shell__detail-head">
+        <h2 class="cherrie-app-shell__detail-title" id="detail-pane-title">이슈</h2>
+        <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-cherrie-close aria-label="상세 닫기"><i class="cherrie-icon" data-icon="x"></i></button>
       </div>
       <div class="app-pane__slot" data-detail-slot></div>
     </aside>
   </div>
 </div>
 
-<dialog class="ui-overlay ui-overlay--drawer" id="detail" data-ui="drawer" aria-labelledby="detail-title">
-  <section class="ui-drawer" style="--_w: 560px">
-    <div class="ui-drawer__head">
-      <h2 class="ui-drawer__title" id="detail-title">이슈</h2>
-      <button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
+<dialog class="cherrie-overlay cherrie-overlay--drawer" id="detail" data-cherrie="drawer" aria-labelledby="detail-title">
+  <section class="cherrie-drawer" style="--_w: 560px">
+    <div class="cherrie-drawer__head">
+      <h2 class="cherrie-drawer__title" id="detail-title">이슈</h2>
+      <button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
-    <div class="ui-drawer__body" id="detail-body"></div>
-    <div class="ui-drawer__foot" id="detail-foot">
-      <button type="button" class="ui-btn ui-btn--text app-btn-danger-text app-foot-start" id="delete-issue"><i class="ui-icon" data-icon="trash"></i>삭제</button>
-      <button type="button" class="ui-btn ui-btn--secondary" id="copy-link"><i class="ui-icon" data-icon="link-simple"></i>주소 복사</button>
-      <button type="button" class="ui-btn ui-btn--secondary" data-ui-close>닫기</button>
+    <div class="cherrie-drawer__body" id="detail-body"></div>
+    <div class="cherrie-drawer__foot" id="detail-foot">
+      <button type="button" class="cherrie-btn cherrie-btn--text app-btn-danger-text app-foot-start" id="delete-issue"><i class="cherrie-icon" data-icon="trash"></i>삭제</button>
+      <button type="button" class="cherrie-btn cherrie-btn--secondary" id="copy-link"><i class="cherrie-icon" data-icon="link-simple"></i>주소 복사</button>
+      <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close>닫기</button>
     </div>
   </section>
 </dialog>
 
-<dialog class="ui-overlay ui-overlay--sheet" id="new-issue" data-ui="dialog" aria-labelledby="new-t">
-  <form class="ui-dialog ui-dialog--lg" id="new-form" data-ui="field-validate" novalidate>
-    <div class="ui-dialog__head">
-      <h2 class="ui-dialog__title" id="new-t">새 이슈</h2>
-      <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+<dialog class="cherrie-overlay cherrie-overlay--sheet" id="new-issue" data-cherrie="dialog" aria-labelledby="new-t">
+  <form class="cherrie-dialog cherrie-dialog--lg" id="new-form" data-cherrie="field-validate" novalidate>
+    <div class="cherrie-dialog__head">
+      <h2 class="cherrie-dialog__title" id="new-t">새 이슈</h2>
+      <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
-    <div class="ui-dialog__body">
-      <div class="ui-form-layout">
-        <div class="ui-field">
-          <label class="ui-field__label" for="new-title">제목</label>
-          <input class="ui-input" id="new-title" required maxlength="200" autocomplete="off" aria-describedby="new-title-help" data-error="제목을 입력해 주세요. 무엇이 문제인지 한 줄로 적습니다.">
-          <div class="ui-field__help" id="new-title-help">예: 결제 화면에서 쿠폰을 적용해도 금액이 그대로 보임</div>
+    <div class="cherrie-dialog__body">
+      <div class="cherrie-form-layout">
+        <div class="cherrie-field">
+          <label class="cherrie-field__label" for="new-title">제목</label>
+          <input class="cherrie-input" id="new-title" required maxlength="200" autocomplete="off" aria-describedby="new-title-help" data-error="제목을 입력해 주세요. 무엇이 문제인지 한 줄로 적습니다.">
+          <div class="cherrie-field__help" id="new-title-help">예: 결제 화면에서 쿠폰을 적용해도 금액이 그대로 보임</div>
         </div>
-        <div class="ui-form-layout__row">
-          <div class="ui-field">
-            <label class="ui-field__label" for="new-project">프로젝트</label>
-            <div class="ui-select-wrap"><select class="ui-select" id="new-project" required data-error="프로젝트를 골라 주세요."></select><i class="ui-icon" data-icon="caret-down"></i></div>
+        <div class="cherrie-form-layout__row">
+          <div class="cherrie-field">
+            <label class="cherrie-field__label" for="new-project">프로젝트</label>
+            <div class="cherrie-select-wrap"><select class="cherrie-select" id="new-project" required data-error="프로젝트를 골라 주세요."></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
           </div>
-          <div class="ui-field">
-            <label class="ui-field__label" for="new-priority">우선순위</label>
-            <div class="ui-select-wrap"><select class="ui-select" id="new-priority"><option>긴급</option><option>높음</option><option selected>보통</option><option>낮음</option></select><i class="ui-icon" data-icon="caret-down"></i></div>
+          <div class="cherrie-field">
+            <label class="cherrie-field__label" for="new-priority">우선순위</label>
+            <div class="cherrie-select-wrap"><select class="cherrie-select" id="new-priority"><option>긴급</option><option>높음</option><option selected>보통</option><option>낮음</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
           </div>
         </div>
-        <div class="ui-form-layout__row">
-          <div class="ui-field">
-            <label class="ui-field__label" for="new-assignee">담당자 <span class="ui-field__opt">(선택)</span></label>
-            <div class="ui-combobox" data-ui="combobox" data-name="assignee" id="new-assignee-root">
-              <div class="ui-combobox__control"><input class="ui-combobox__input" id="new-assignee" type="text" placeholder="이름을 검색합니다"></div>
-              <select class="ui-combobox__source" hidden id="new-assignee-source"></select>
+        <div class="cherrie-form-layout__row">
+          <div class="cherrie-field">
+            <label class="cherrie-field__label" for="new-assignee">담당자 <span class="cherrie-field__opt">(선택)</span></label>
+            <div class="cherrie-combobox" data-cherrie="combobox" data-name="assignee" id="new-assignee-root">
+              <div class="cherrie-combobox__control"><input class="cherrie-combobox__input" id="new-assignee" type="text" placeholder="이름을 검색합니다"></div>
+              <select class="cherrie-combobox__source" hidden id="new-assignee-source"></select>
             </div>
           </div>
-          <div class="ui-field ui-date-input" data-ui="date-input" id="new-due-root" data-name="due" data-quick="today,tomorrow">
-            <label class="ui-field__label" for="new-due">마감일 <span class="ui-field__opt">(선택)</span></label>
-            <input class="ui-input" id="new-due" placeholder="YYYY-MM-DD" aria-describedby="new-due-help">
-            <div class="ui-field__help" id="new-due-help">오늘부터 고를 수 있습니다.</div>
+          <div class="cherrie-field cherrie-date-input" data-cherrie="date-input" id="new-due-root" data-name="due" data-quick="today,tomorrow">
+            <label class="cherrie-field__label" for="new-due">마감일 <span class="cherrie-field__opt">(선택)</span></label>
+            <input class="cherrie-input" id="new-due" placeholder="YYYY-MM-DD" aria-describedby="new-due-help">
+            <div class="cherrie-field__help" id="new-due-help">오늘부터 고를 수 있습니다.</div>
           </div>
         </div>
-        <div class="ui-field">
-          <label class="ui-field__label" for="new-labels">라벨 <span class="ui-field__opt">(선택)</span></label>
-          <div class="ui-multi-select" data-ui="multi-select" data-name="labels" data-max-visible="4" id="new-labels-root">
-            <div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="new-labels" type="text" placeholder="라벨을 검색합니다"></div></div>
-            <select class="ui-multi-select__source" hidden multiple id="new-labels-source"></select>
+        <div class="cherrie-field">
+          <label class="cherrie-field__label" for="new-labels">라벨 <span class="cherrie-field__opt">(선택)</span></label>
+          <div class="cherrie-multi-select" data-cherrie="multi-select" data-name="labels" data-max-visible="4" id="new-labels-root">
+            <div class="cherrie-multi-select__control"><div class="cherrie-multi-select__tags"><input class="cherrie-multi-select__input" id="new-labels" type="text" placeholder="라벨을 검색합니다"></div></div>
+            <select class="cherrie-multi-select__source" hidden multiple id="new-labels-source"></select>
           </div>
         </div>
-        <div class="ui-field">
-          <label class="ui-field__label" for="new-desc">설명 <span class="ui-field__opt">(선택)</span></label>
-          <textarea class="ui-input" id="new-desc" rows="4" aria-describedby="new-desc-help"></textarea>
-          <div class="ui-field__help" id="new-desc-help">마크다운을 쓸 수 있습니다. 재현 순서와 기대하는 동작을 적어 주세요.</div>
+        <div class="cherrie-field">
+          <label class="cherrie-field__label" for="new-desc">설명 <span class="cherrie-field__opt">(선택)</span></label>
+          <textarea class="cherrie-input" id="new-desc" rows="4" aria-describedby="new-desc-help"></textarea>
+          <div class="cherrie-field__help" id="new-desc-help">마크다운을 쓸 수 있습니다. 재현 순서와 기대하는 동작을 적어 주세요.</div>
         </div>
       </div>
     </div>
-    <div class="ui-dialog__foot">
-      <button type="button" class="ui-btn ui-btn--secondary" data-ui-close>취소</button>
-      <button type="submit" class="ui-btn ui-btn--primary">이슈 만들기</button>
+    <div class="cherrie-dialog__foot">
+      <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close>취소</button>
+      <button type="submit" class="cherrie-btn cherrie-btn--primary">이슈 만들기</button>
     </div>
   </form>
 </dialog>
 
-<div class="ui-menu ui-context-menu" id="issue-cm" role="menu" aria-label="이슈 동작" popover="manual">
-  <div class="ui-context-menu__sub">
-    <button type="button" class="ui-menu__item" role="menuitem" aria-haspopup="menu" aria-controls="issue-cm-status"><i class="ui-icon" data-icon="check-circle"></i><span class="ui-menu__text">상태 바꾸기</span></button>
-    <div class="ui-menu ui-context-menu__submenu" id="issue-cm-status" role="menu" aria-label="상태" hidden></div>
+<div class="cherrie-menu cherrie-context-menu" id="issue-cm" role="menu" aria-label="이슈 동작" popover="manual">
+  <div class="cherrie-context-menu__sub">
+    <button type="button" class="cherrie-menu__item" role="menuitem" aria-haspopup="menu" aria-controls="issue-cm-status"><i class="cherrie-icon" data-icon="check-circle"></i><span class="cherrie-menu__text">상태 바꾸기</span></button>
+    <div class="cherrie-menu cherrie-context-menu__submenu" id="issue-cm-status" role="menu" aria-label="상태" hidden></div>
   </div>
-  <div class="ui-context-menu__sub">
-    <button type="button" class="ui-menu__item" role="menuitem" aria-haspopup="menu" aria-controls="issue-cm-who"><i class="ui-icon" data-icon="user"></i><span class="ui-menu__text">담당자 지정</span></button>
-    <div class="ui-menu ui-context-menu__submenu" id="issue-cm-who" role="menu" aria-label="담당자" hidden></div>
+  <div class="cherrie-context-menu__sub">
+    <button type="button" class="cherrie-menu__item" role="menuitem" aria-haspopup="menu" aria-controls="issue-cm-who"><i class="cherrie-icon" data-icon="user"></i><span class="cherrie-menu__text">담당자 지정</span></button>
+    <div class="cherrie-menu cherrie-context-menu__submenu" id="issue-cm-who" role="menu" aria-label="담당자" hidden></div>
   </div>
-  <hr class="ui-menu__sep" role="separator">
-  <button type="button" class="ui-menu__item" role="menuitem" data-value="copy-link"><i class="ui-icon" data-icon="link-simple"></i><span class="ui-menu__text">주소 복사</span></button>
-  <button type="button" class="ui-menu__item" role="menuitem" data-value="copy-key"><i class="ui-icon" data-icon="copy"></i><span class="ui-menu__text">번호 복사</span></button>
-  <hr class="ui-menu__sep" role="separator">
-  <button type="button" class="ui-menu__item ui-menu__item--danger" role="menuitem" data-value="delete"><i class="ui-icon" data-icon="trash"></i><span class="ui-menu__text">삭제</span></button>
+  <hr class="cherrie-menu__sep" role="separator">
+  <button type="button" class="cherrie-menu__item" role="menuitem" data-value="copy-link"><i class="cherrie-icon" data-icon="link-simple"></i><span class="cherrie-menu__text">주소 복사</span></button>
+  <button type="button" class="cherrie-menu__item" role="menuitem" data-value="copy-key"><i class="cherrie-icon" data-icon="copy"></i><span class="cherrie-menu__text">번호 복사</span></button>
+  <hr class="cherrie-menu__sep" role="separator">
+  <button type="button" class="cherrie-menu__item cherrie-menu__item--danger" role="menuitem" data-value="delete"><i class="cherrie-icon" data-icon="trash"></i><span class="cherrie-menu__text">삭제</span></button>
 </div>
 
 <script src="assets/data/catalog.js"></script>
@@ -145,7 +145,7 @@
 <script src="assets/issue-detail.js"></script>
 <script>
 App.boot((data, view) => {
-  const F = Armatura.format, C = SampleCatalog, esc = App.esc, today = data.today, me = data.me;
+  const F = Cherrie.format, C = SampleCatalog, esc = App.esc, today = data.today, me = data.me;
   let issues = data.issues.slice();
   const projectId = App.params.get("project");
   const project = projectId ? App.project(data, projectId) : null;
@@ -173,16 +173,16 @@ App.boot((data, view) => {
     const head = headingGroup();
     if (!project) return head;
     /* 프로젝트 쪽: 왼쪽에 표지(없으면 빈 자리), 오른쪽에 제목 */
-    return `<div class="ui-grid ui-grid--12"><div class="ui-grid__span-3">${cv ? `<div class="ui-aspect ui-aspect--16-9"><img src="${esc(cv.src)}" alt="${esc(cv.alt)}"></div>`
-    : '<div class="ui-aspect ui-aspect--16-9" role="img" aria-label="표지 없음"><span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>표지 없음</span></span></div>'}</div><div class="ui-grid__span-9">${head}</div></div>`;
+    return `<div class="cherrie-grid cherrie-grid--12"><div class="cherrie-grid__span-3">${cv ? `<div class="cherrie-aspect cherrie-aspect--16-9"><img src="${esc(cv.src)}" alt="${esc(cv.alt)}"></div>`
+    : '<div class="cherrie-aspect cherrie-aspect--16-9" role="img" aria-label="표지 없음"><span class="cherrie-aspect__placeholder"><i class="cherrie-icon" data-icon="image"></i><span>표지 없음</span></span></div>'}</div><div class="cherrie-grid__span-9">${head}</div></div>`;
   }
   function headingGroup() {
-    return `<div class="ui-heading-group"><div class="ui-heading-row"><h2 class="ui-heading ui-heading--1">${project ? esc(project.name) : "이슈"}</h2><div class="ui-heading-row__actions">${project ? '<a class="ui-btn ui-btn--text" href="issues.html">모든 프로젝트 보기</a>' : ""}<button type="button" class="ui-btn ui-btn--primary" data-new><i class="ui-icon" data-icon="plus"></i>새 이슈</button></div></div><p class="ui-heading__desc" id="summary"></p></div>`;
+    return `<div class="cherrie-heading-group"><div class="cherrie-heading-row"><h2 class="cherrie-heading cherrie-heading--1">${project ? esc(project.name) : "이슈"}</h2><div class="cherrie-heading-row__actions">${project ? '<a class="cherrie-btn cherrie-btn--text" href="issues.html">모든 프로젝트 보기</a>' : ""}<button type="button" class="cherrie-btn cherrie-btn--primary" data-new><i class="cherrie-icon" data-icon="plus"></i>새 이슈</button></div></div><p class="cherrie-heading__desc" id="summary"></p></div>`;
   }
 
   if (!issues.length) {
-    view.innerHTML = `<div class="ui-stack ui-stack--block">${heading()}${App.emptyState({ icon: "tray", title: "아직 이슈가 없습니다", text: "할 일이나 버그를 이슈로 적으면 담당자와 마감일을 정하고 보드에서 진행을 따라갈 수 있습니다.",
-  action: '<button type="button" class="ui-btn ui-btn--primary" data-new><i class="ui-icon" data-icon="plus"></i>첫 이슈 만들기</button>' })}</div>`;
+    view.innerHTML = `<div class="cherrie-stack cherrie-stack--block">${heading()}${App.emptyState({ icon: "tray", title: "아직 이슈가 없습니다", text: "할 일이나 버그를 이슈로 적으면 담당자와 마감일을 정하고 보드에서 진행을 따라갈 수 있습니다.",
+  action: '<button type="button" class="cherrie-btn cherrie-btn--primary" data-new><i class="cherrie-icon" data-icon="plus"></i>첫 이슈 만들기</button>' })}</div>`;
     document.getElementById("summary").textContent = `${data.team.name}에 이슈가 없습니다.`;
     wireNew();
     return;
@@ -201,28 +201,28 @@ App.boot((data, view) => {
   }
 
   function check(label) {
-    return `<label class="ui-check"><input type="checkbox" aria-label="${esc(label)}"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
+    return `<label class="cherrie-check"><input type="checkbox" aria-label="${esc(label)}"><span class="cherrie-check__box"><svg class="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
   }
   function row(i) {
     const m = App.member(data, i.assignee);
-    return `<tr data-key="${i.key}" data-context-target="${i.key}"><td class="ui-table__select">${check(`${i.key} 고르기`)}</td><td data-col="no" data-value="${i.num}" class="ui-table__nowrap">${i.key}</td><td class="ui-table__primary" data-col="title" data-value="${esc(`${i.title} ${i.key}`)}"><span class="ui-table__primary ui-table__truncate">${esc(i.title)}</span><span class="ui-table__sub">${esc(App.project(data, i.project).name)}</span></td><td data-col="status" data-value="${i.status}">${App.badge(i.status)}</td><td data-col="prio" data-value="${C.PRIORITY[i.priority].rank}">${App.priority(i.priority)}</td><td data-col="who" data-value="${esc(m ? m.name : "")}">${App.who(m)}</td><td data-col="due" data-value="${i.due ? Date.parse(i.due) : 9e15}" class="ui-table__nowrap">${App.due(i, today)}</td><td data-col="labels" data-value="${esc(i.labels.join(" "))}" data-collapse>${App.labelsFit(i.labels, i.key, 3)}</td></tr>`;
+    return `<tr data-key="${i.key}" data-context-target="${i.key}"><td class="cherrie-table__select">${check(`${i.key} 고르기`)}</td><td data-col="no" data-value="${i.num}" class="cherrie-table__nowrap">${i.key}</td><td class="cherrie-table__primary" data-col="title" data-value="${esc(`${i.title} ${i.key}`)}"><span class="cherrie-table__primary cherrie-table__truncate">${esc(i.title)}</span><span class="cherrie-table__sub">${esc(App.project(data, i.project).name)}</span></td><td data-col="status" data-value="${i.status}">${App.badge(i.status)}</td><td data-col="prio" data-value="${C.PRIORITY[i.priority].rank}">${App.priority(i.priority)}</td><td data-col="who" data-value="${esc(m ? m.name : "")}">${App.who(m)}</td><td data-col="due" data-value="${i.due ? Date.parse(i.due) : 9e15}" class="cherrie-table__nowrap">${App.due(i, today)}</td><td data-col="labels" data-value="${esc(i.labels.join(" "))}" data-collapse>${App.labelsFit(i.labels, i.key, 3)}</td></tr>`;
   }
 
   function card(i) {
     const m = App.member(data, i.assignee);
-    return `<li><a class="ui-card ui-card--interactive app-card" href="issues.html?open=${i.key}" data-open="${i.key}" data-context-target="${i.key}"><div class="ui-card__head"><div><h4 class="ui-card__title">${esc(i.title)}</h4><div class="ui-card__meta ui-text--meta"><span>${i.key}</span><span>${esc(App.project(data, i.project).name)}</span><span>${m ? `담당 ${esc(m.name)}` : "담당자 없음"}</span></div></div></div>${i.labels.length ? `<div class="ui-card__body">${App.labels(i.labels, 3)}</div>` : ""}<div class="app-card__foot ui-card__meta">${App.priority(i.priority)}${i.due ? App.due(i, today, "short") : ""}${App.avatar(m, "sm", true)}</div></a></li>`;
+    return `<li><a class="cherrie-card cherrie-card--interactive app-card" href="issues.html?open=${i.key}" data-open="${i.key}" data-context-target="${i.key}"><div class="cherrie-card__head"><div><h4 class="cherrie-card__title">${esc(i.title)}</h4><div class="cherrie-card__meta cherrie-text--meta"><span>${i.key}</span><span>${esc(App.project(data, i.project).name)}</span><span>${m ? `담당 ${esc(m.name)}` : "담당자 없음"}</span></div></div></div>${i.labels.length ? `<div class="cherrie-card__body">${App.labels(i.labels, 3)}</div>` : ""}<div class="app-card__foot cherrie-card__meta">${App.priority(i.priority)}${i.due ? App.due(i, today, "short") : ""}${App.avatar(m, "sm", true)}</div></a></li>`;
   }
   function board(list) {
     return `<div class="app-board" data-audit-skip="390px 수렴: 칸반 열은 바탕이 있는 상자라 카드가 열 안쪽 여백에서 시작한다; 시작선 수: 칸반 열 안 카드는 열 상자 안쪽 시작선을 쓴다; 끝선 수: 칸반 열은 가로로 놓인 상자라 열 안 카드 글의 끝선은 쪽 끝선이 아니다">${C.STATUS_ORDER.map(s => {
   const col = list.filter(i => i.status === s).sort((a, b) => C.PRIORITY[a.priority].rank - C.PRIORITY[b.priority].rank || b.updated - a.updated);
   const shown = expanded[s] ? col : col.slice(0, BOARD_CAP);
-  return `<section class="app-board__col" aria-labelledby="col-${s.replace(/ /g, "")}"><div class="app-board__head"><h3 class="ui-section__title" id="col-${s.replace(/ /g, "")}">${App.badge(s)}</h3><span class="ui-section__count">${F.number(col.length)}</span></div>${col.length ? `<ul class="app-board__cards">${shown.map(card).join("")}</ul>` : '<p class="ui-text ui-text--sm ui-text--muted">이 상태인 이슈가 없습니다.</p>'}${col.length > shown.length ? `<button type="button" class="ui-btn ui-btn--secondary" data-more="${s}">${F.number(col.length - shown.length)}개 더 보기</button>` : ""}</section>`;
+  return `<section class="app-board__col" aria-labelledby="col-${s.replace(/ /g, "")}"><div class="app-board__head"><h3 class="cherrie-section__title" id="col-${s.replace(/ /g, "")}">${App.badge(s)}</h3><span class="cherrie-section__count">${F.number(col.length)}</span></div>${col.length ? `<ul class="app-board__cards">${shown.map(card).join("")}</ul>` : '<p class="cherrie-text cherrie-text--sm cherrie-text--muted">이 상태인 이슈가 없습니다.</p>'}${col.length > shown.length ? `<button type="button" class="cherrie-btn cherrie-btn--secondary" data-more="${s}">${F.number(col.length - shown.length)}개 더 보기</button>` : ""}</section>`;
 }).join("")}</div>`;
   }
 
   /* 오른쪽 클릭 메뉴의 하위 메뉴는 영역이 처음 붙을 때 항목을 훑으므로, 화면을 그리기 전에 채운다 */
   function menuItem(value, label, extra) {
-    return `<button type="button" class="ui-menu__item" role="menuitemradio" aria-checked="false" data-value="${esc(value)}"${extra || ""}><span class="ui-menu__check"><i class="ui-icon" data-icon="check"></i></span><span class="ui-menu__text">${esc(label)}</span></button>`;
+    return `<button type="button" class="cherrie-menu__item" role="menuitemradio" aria-checked="false" data-value="${esc(value)}"${extra || ""}><span class="cherrie-menu__check"><i class="cherrie-icon" data-icon="check"></i></span><span class="cherrie-menu__text">${esc(label)}</span></button>`;
   }
   document.getElementById("issue-cm-status").innerHTML = C.STATUS_ORDER.map(s => menuItem(`status:${s}`, s)).join("");
   document.getElementById("issue-cm-who").innerHTML = menuItem("who:none", "담당자 없음") + data.members.map(m => menuItem(`who:${m.id}`, m.name + (m.me ? " (나)" : ""))).join("");
@@ -249,7 +249,7 @@ App.boot((data, view) => {
     meta: m.me ? "나" : ""
   })));
 
-  view.innerHTML = `<div class="ui-stack ui-stack--block">${heading()}<div class="ui-filter-bar app-issue-filters" data-ui="filter-bar" role="group" aria-label="이슈 찾기와 거르기"><div class="ui-input-wrap ui-filter-bar__search app-issue-search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" id="issue-q" placeholder="번호·제목으로 찾기" aria-label="이슈 검색"></div><div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet" id="status-tags">${C.STATUS_ORDER.map(st => `<button type="button" class="ui-tag ui-tag--filter" aria-pressed="${statusFilter.includes(st)}" data-status="${st}">${st}</button>`).join("")}</div><div class="ui-filter-bar__group app-issue-filters__pick" role="group" aria-label="라벨" data-narrow="sheet"><div class="ui-multi-select" data-ui="multi-select" data-max-visible="2" id="f-label-root"><div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="f-label" type="text" placeholder="모든 라벨" aria-label="라벨"></div></div><select class="ui-multi-select__source" hidden multiple>${msOptions(labelOpts, labelFilter)}</select></div></div><div class="ui-filter-bar__group app-issue-filters__pick" role="group" aria-label="담당자" data-narrow="sheet"><div class="ui-multi-select" data-ui="multi-select" data-max-visible="2" id="f-who-root"><div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="f-who" type="text" placeholder="모든 담당자" aria-label="담당자"></div></div><select class="ui-multi-select__source" hidden multiple>${msOptions(whoOpts, whoFilter)}</select></div></div><div class="ui-filter-bar__group app-issue-view"><div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="보기" id="view-mode"><span class="ui-segmented__thumb" aria-hidden="true"></span><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="view" value="list"${viewMode === "list" ? " checked" : ""}><i class="ui-icon" data-icon="list-bullets"></i><span>목록</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="view" value="board"${viewMode === "board" ? " checked" : ""}><i class="ui-icon" data-icon="columns"></i><span>보드</span></label></div></div></div><div id="list-view"${viewMode === "list" ? "" : " hidden"}><div class="ui-datatable" id="issues" data-ui="datatable" data-size="20" data-row-open><div class="ui-datatable__head"><div class="ui-datatable__bulk" role="group" aria-label="고른 이슈 일괄 동작"><span class="ui-datatable__count"><span data-dt="count">0</span>건 고름</span><div class="ui-datatable__bulk-actions"><button type="button" class="ui-btn ui-btn--text" data-action="done">완료로 바꾸기</button><button type="button" class="ui-btn ui-btn--text" data-action="me">나에게 배정</button></div><button type="button" class="ui-btn ui-btn--text ui-datatable__bulk-end" data-dt="clear">고르기 해제</button></div></div><div class="ui-table-wrap ui-table-wrap--scroll" style="--_max: 64vh"><table class="ui-table"><caption class="ui-sr-only">이슈 목록</caption><thead><tr><th scope="col" class="ui-table__select">${check("이 쪽의 이슈 모두 고르기")}</th><th scope="col" data-col="no" data-type="number" aria-sort="descending" data-narrow="meta">번호</th><th scope="col" class="ui-table__primary" data-col="title" data-type="text" aria-sort="none" data-narrow="title">제목</th><th scope="col" data-col="status" data-type="text" aria-sort="none" data-narrow="end">상태</th><th scope="col" data-col="prio" data-type="number" aria-sort="none" data-narrow="meta">우선순위</th><th scope="col" data-col="who" data-type="text" aria-sort="none" data-narrow="meta">담당자</th><th scope="col" data-col="due" data-type="number" aria-sort="none" data-narrow="meta">마감일</th><th scope="col" data-col="labels" data-type="text" data-narrow="hide" data-collapse>라벨</th></tr></thead><tbody data-ui="context-menu" data-context-menu="issue-cm"></tbody></table></div><div class="ui-datatable__foot"><span class="ui-datatable__range" data-dt="range"></span><div class="ui-datatable__foot-end"><label class="ui-datatable__size">쪽당 <span class="ui-select-wrap"><select class="ui-select ui-select--sm" data-dt="size" aria-label="쪽당 개수"><option value="20" selected>20개</option><option value="50">50개</option><option value="100">100개</option></select><i class="ui-icon" data-icon="caret-down"></i></span></label><nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div><div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div></div></div><div id="board-view"${viewMode === "board" ? "" : " hidden"}><div id="board-region" data-ui="context-menu" data-context-menu="issue-cm-b"><div class="ui-scroll-area ui-scroll-area--horizontal" data-ui="scroll-area" tabindex="0" aria-label="상태별 이슈 보드" style="--_max: none" id="board"></div></div></div></div>`;
+  view.innerHTML = `<div class="cherrie-stack cherrie-stack--block">${heading()}<div class="cherrie-filter-bar app-issue-filters" data-cherrie="filter-bar" role="group" aria-label="이슈 찾기와 거르기"><div class="cherrie-input-wrap cherrie-filter-bar__search app-issue-search"><i class="cherrie-icon" data-icon="magnifying-glass"></i><input class="cherrie-input cherrie-input--sm" type="search" id="issue-q" placeholder="번호·제목으로 찾기" aria-label="이슈 검색"></div><div class="cherrie-tag-group cherrie-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet" id="status-tags">${C.STATUS_ORDER.map(st => `<button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="${statusFilter.includes(st)}" data-status="${st}">${st}</button>`).join("")}</div><div class="cherrie-filter-bar__group app-issue-filters__pick" role="group" aria-label="라벨" data-narrow="sheet"><div class="cherrie-multi-select" data-cherrie="multi-select" data-max-visible="2" id="f-label-root"><div class="cherrie-multi-select__control"><div class="cherrie-multi-select__tags"><input class="cherrie-multi-select__input" id="f-label" type="text" placeholder="모든 라벨" aria-label="라벨"></div></div><select class="cherrie-multi-select__source" hidden multiple>${msOptions(labelOpts, labelFilter)}</select></div></div><div class="cherrie-filter-bar__group app-issue-filters__pick" role="group" aria-label="담당자" data-narrow="sheet"><div class="cherrie-multi-select" data-cherrie="multi-select" data-max-visible="2" id="f-who-root"><div class="cherrie-multi-select__control"><div class="cherrie-multi-select__tags"><input class="cherrie-multi-select__input" id="f-who" type="text" placeholder="모든 담당자" aria-label="담당자"></div></div><select class="cherrie-multi-select__source" hidden multiple>${msOptions(whoOpts, whoFilter)}</select></div></div><div class="cherrie-filter-bar__group app-issue-view"><div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="보기" id="view-mode"><span class="cherrie-segmented__thumb" aria-hidden="true"></span><label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="view" value="list"${viewMode === "list" ? " checked" : ""}><i class="cherrie-icon" data-icon="list-bullets"></i><span>목록</span></label><label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="view" value="board"${viewMode === "board" ? " checked" : ""}><i class="cherrie-icon" data-icon="columns"></i><span>보드</span></label></div></div></div><div id="list-view"${viewMode === "list" ? "" : " hidden"}><div class="cherrie-datatable" id="issues" data-cherrie="datatable" data-size="20" data-row-open><div class="cherrie-datatable__head"><div class="cherrie-datatable__bulk" role="group" aria-label="고른 이슈 일괄 동작"><span class="cherrie-datatable__count"><span data-dt="count">0</span>건 고름</span><div class="cherrie-datatable__bulk-actions"><button type="button" class="cherrie-btn cherrie-btn--text" data-action="done">완료로 바꾸기</button><button type="button" class="cherrie-btn cherrie-btn--text" data-action="me">나에게 배정</button></div><button type="button" class="cherrie-btn cherrie-btn--text cherrie-datatable__bulk-end" data-dt="clear">고르기 해제</button></div></div><div class="cherrie-table-wrap cherrie-table-wrap--scroll" style="--_max: 64vh"><table class="cherrie-table"><caption class="cherrie-sr-only">이슈 목록</caption><thead><tr><th scope="col" class="cherrie-table__select">${check("이 쪽의 이슈 모두 고르기")}</th><th scope="col" data-col="no" data-type="number" aria-sort="descending" data-narrow="meta">번호</th><th scope="col" class="cherrie-table__primary" data-col="title" data-type="text" aria-sort="none" data-narrow="title">제목</th><th scope="col" data-col="status" data-type="text" aria-sort="none" data-narrow="end">상태</th><th scope="col" data-col="prio" data-type="number" aria-sort="none" data-narrow="meta">우선순위</th><th scope="col" data-col="who" data-type="text" aria-sort="none" data-narrow="meta">담당자</th><th scope="col" data-col="due" data-type="number" aria-sort="none" data-narrow="meta">마감일</th><th scope="col" data-col="labels" data-type="text" data-narrow="hide" data-collapse>라벨</th></tr></thead><tbody data-cherrie="context-menu" data-context-menu="issue-cm"></tbody></table></div><div class="cherrie-datatable__foot"><span class="cherrie-datatable__range" data-dt="range"></span><div class="cherrie-datatable__foot-end"><label class="cherrie-datatable__size">쪽당 <span class="cherrie-select-wrap"><select class="cherrie-select cherrie-select--sm" data-dt="size" aria-label="쪽당 개수"><option value="20" selected>20개</option><option value="50">50개</option><option value="100">100개</option></select><i class="cherrie-icon" data-icon="caret-down"></i></span></label><nav class="cherrie-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div><div class="cherrie-sr-only" role="status" aria-live="polite" data-dt="live"></div></div></div><div id="board-view"${viewMode === "board" ? "" : " hidden"}><div id="board-region" data-cherrie="context-menu" data-context-menu="issue-cm-b"><div class="cherrie-scroll-area cherrie-scroll-area--horizontal" data-cherrie="scroll-area" tabindex="0" aria-label="상태별 이슈 보드" style="--_max: none" id="board"></div></div></div></div>`;
 
   const table = document.getElementById("issues");
   const boardEl = document.getElementById("board");
@@ -260,7 +260,7 @@ App.boot((data, view) => {
     const open = F.number(list.filter(App.isOpen).length);
     /* 휴대폰(600px 미만)은 건수 한 줄만 남긴다. 사용법 문장은 넓은 화면에만 둔다 */
     document.getElementById("summary").innerHTML = `<span class="app-wide-only">${list.length === all.length ? `이슈 ${F.number(all.length)}건` : `이슈 ${F.number(all.length)}건 중 ${F.number(list.length)}건`} · 열린 이슈 ${open}건. 이슈를 고르면 상세를 보고 상태·담당자·마감일을 바꿉니다.</span><span class="app-narrow-only">열린 이슈 ${open}건 · ${list.length === all.length ? `전체 ${F.number(all.length)}건` : `거른 ${F.number(list.length)}건`}</span>`;
-    Armatura.datatable.setRows(table, list.map(row).join(""));
+    Cherrie.datatable.setRows(table, list.map(row).join(""));
     boardEl.innerHTML = board(list);
     App.sidebarCounts(Object.assign({}, data, { issues }));
     App.keepParams(boardEl);
@@ -282,11 +282,11 @@ App.boot((data, view) => {
     if (App.params.get("act") === "menu") {
       const t = viewMode === "board" ? boardEl.querySelector("[data-context-target]") : table.querySelector("tr[data-context-target]");
       const r = t.getBoundingClientRect(), region = viewMode === "board" ? document.getElementById("board-region") : table.querySelector("tbody");
-      Armatura.contextMenu.open(region, r.left + 48, r.top + r.height / 2, t);
+      Cherrie.contextMenu.open(region, r.left + 48, r.top + r.height / 2, t);
     }
   });
 
-  table.addEventListener("ui-datatable:open", e => { detail.open(e.detail.key, table.querySelector(`tr[data-key="${e.detail.key}"]`)); });
+  table.addEventListener("cherrie-datatable:open", e => { detail.open(e.detail.key, table.querySelector(`tr[data-key="${e.detail.key}"]`)); });
   boardEl.addEventListener("click", e => {
     const a = e.target.closest("[data-open]");
     if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); detail.open(a.getAttribute("data-open")); return; }
@@ -299,12 +299,12 @@ App.boot((data, view) => {
     if (v) p.set(k, v); else p.delete(k);
     history.replaceState(null, "", `?${p.toString()}`);
   }
-  document.getElementById("view-mode").addEventListener("ui-segmented:change", e => {
+  document.getElementById("view-mode").addEventListener("cherrie-segmented:change", e => {
     viewMode = e.detail.value;
     document.getElementById("list-view").hidden = viewMode !== "list";
     document.getElementById("board-view").hidden = viewMode !== "board";
     setParam("view", viewMode === "board" ? "board" : "");
-    if (viewMode === "board") Armatura.scrollArea.refresh(boardEl);
+    if (viewMode === "board") Cherrie.scrollArea.refresh(boardEl);
   });
   /* 검색 칸은 거르기 줄에 있다(목록·보드 둘 다 거른다). 글자를 칠 때마다 다시 그리지 않고 잠깐 멈추면 거른다 */
   let qTimer = 0;
@@ -312,8 +312,8 @@ App.boot((data, view) => {
     clearTimeout(qTimer);
     qTimer = setTimeout(() => { query = e.target.value.trim().toLowerCase(); refresh(); }, 150);
   });
-  document.getElementById("f-label-root").addEventListener("ui-multi-select:change", e => { labelFilter = e.detail.values; setParam("label", labelFilter.join(",")); refresh(); });
-  document.getElementById("f-who-root").addEventListener("ui-multi-select:change", e => { whoFilter = e.detail.values; setParam("assignee", whoFilter.join(",")); refresh(); });
+  document.getElementById("f-label-root").addEventListener("cherrie-multi-select:change", e => { labelFilter = e.detail.values; setParam("label", labelFilter.join(",")); refresh(); });
+  document.getElementById("f-who-root").addEventListener("cherrie-multi-select:change", e => { whoFilter = e.detail.values; setParam("assignee", whoFilter.join(",")); refresh(); });
   /* 상태 칩은 화면 코드가 직접 거른다(목록·보드 둘 다). 좁은 폭에서 칩 묶음이 「필터 N」 시트(body 아래)로 옮겨 가므로
      데이터 표의 위임 거르기(data-dt-filter) 대신 묶음에 붙인 click 으로 받는다(commerce orders 와 같다) */
   document.getElementById("status-tags").addEventListener("click", e => {
@@ -327,14 +327,14 @@ App.boot((data, view) => {
   });
 
   /* 일괄 동작: 바꾸기 전 목록을 들고 있다가 「되돌리기」에서 그대로 돌린다 */
-  table.addEventListener("ui-datatable:bulk", e => {
+  table.addEventListener("cherrie-datatable:bulk", e => {
     const keys = e.detail.keys, before = issues;
     const change = e.detail.action === "done" ? { status: "완료" } : { assignee: me.id };
     const text = e.detail.action === "done" ? "「완료」 상태로 바꿨습니다" : `담당자를 ${me.name} 님으로 정했습니다`;
     issues = issues.map(x => keys.includes(x.key) ? IssueDetail.next(x, data.NOW, me.id, change, text, change.status) : x);
     const clear = table.querySelector('[data-dt="clear"]'); if (clear) clear.click();
     refresh();
-    Armatura.toast.show({ tone: "success", title: `${keys.length}건을 ${e.detail.action === "done" ? "완료로 바꿨습니다" : "나에게 배정했습니다"}`, action: { label: "되돌리기", onClick() { issues = before; refresh(); } } });
+    Cherrie.toast.show({ tone: "success", title: `${keys.length}건을 ${e.detail.action === "done" ? "완료로 바꿨습니다" : "나에게 배정했습니다"}`, action: { label: "되돌리기", onClick() { issues = before; refresh(); } } });
   });
 
   document.getElementById("copy-link").addEventListener("click", () => {
@@ -358,7 +358,7 @@ App.boot((data, view) => {
     region.addEventListener("contextmenu", e => { if (!targetKey(e.target)) e.stopPropagation(); else syncMenu(e); }, true);
     region.addEventListener("pointerdown", syncMenu, true);
     region.addEventListener("keydown", e => { if (e.key === "ContextMenu" || (e.shiftKey && e.key === "F10")) syncMenu(e); }, true);
-    region.addEventListener("ui-context-menu:select", e => {
+    region.addEventListener("cherrie-context-menu:select", e => {
       const key = targetKey(e.detail.target), v = (e.detail.value || "").split(":"), iss = key && byKey(key);
       if (!iss) return;
       if (v[0] === "status") changeIssue(iss, { status: v[1] }, `「${v[1]}」 상태로 바꿨습니다`, v[1], `${iss.key} 상태를 「${v[1]}」${App.ro(v[1])} 바꿨습니다`);
@@ -378,18 +378,18 @@ App.boot((data, view) => {
     /* 행·카드를 다시 그리면 연 요소가 사라져 포커스가 문서 처음으로 가므로 같은 이슈로 돌린다 */
     requestAnimationFrame(() => { const t = document.querySelector(`[data-context-target="${iss.key}"]:not([hidden])`); if (t && t.offsetParent) t.focus(); });
     if (detail.current() === iss.key && detail.isOpen()) detail.open(iss.key);
-    Armatura.toast.show({ tone: "success", title: toast, action: { label: "되돌리기", onClick() { store.set(iss); if (detail.current() === iss.key && detail.isOpen()) detail.open(iss.key); } } });
+    Cherrie.toast.show({ tone: "success", title: toast, action: { label: "되돌리기", onClick() { store.set(iss); if (detail.current() === iss.key && detail.isOpen()) detail.open(iss.key); } } });
   }
   function copyText(text, done) {
     const ok = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text) : Promise.reject();
-    ok.then(() => { Armatura.toast.show({ tone: "success", title: done }); },
-      () => { Armatura.toast.show({ tone: "warning", title: "복사하지 못했습니다", text: `브라우저가 클립보드 쓰기를 막았습니다. ${text}` }); });
+    ok.then(() => { Cherrie.toast.show({ tone: "success", title: done }); },
+      () => { Cherrie.toast.show({ tone: "warning", title: "복사하지 못했습니다", text: `브라우저가 클립보드 쓰기를 막았습니다. ${text}` }); });
   }
   function deleteIssue(key) {
     const iss = byKey(key); if (!iss) return;
     if (detail.current() === key && detail.isOpen()) detail.close();
     store.remove(key);
-    Armatura.toast.show({ tone: "success", title: `${key} 이슈를 지웠습니다`, action: { label: "되돌리기", onClick() { store.set(iss); } } });
+    Cherrie.toast.show({ tone: "success", title: `${key} 이슈를 지웠습니다`, action: { label: "되돌리기", onClick() { store.set(iss); } } });
   }
   document.getElementById("delete-issue").addEventListener("click", () => { deleteIssue(detail.current()); });
 
@@ -400,27 +400,27 @@ App.boot((data, view) => {
     const form = document.getElementById("new-form");
     form.reset();
     form.querySelectorAll("[aria-invalid]").forEach(x => { x.removeAttribute("aria-invalid"); });
-    form.querySelectorAll(".ui-field__error").forEach(x => { x.hidden = true; });
-    Armatura.dialog.open("new-issue");
+    form.querySelectorAll(".cherrie-field__error").forEach(x => { x.hidden = true; });
+    Cherrie.dialog.open("new-issue");
     if (App.params.get("invalid")) {
       document.getElementById("new-due").value = data.helpers.dayOffset(-3);
-      Armatura.dateInput.get("new-due-root").validate();
+      Cherrie.dateInput.get("new-due-root").validate();
       form.requestSubmit();
     }
   }
   function wireNew() {
     document.querySelectorAll("[data-new]").forEach(b => { b.addEventListener("click", openNew); });
     document.getElementById("new-project").innerHTML = `<option value="">프로젝트를 고릅니다</option>${data.team.projects.map(p => `<option value="${p.id}"${p.id === projectId ? " selected" : ""}>${esc(p.name)}</option>`).join("")}`;
-    Armatura.combobox.setOptions("new-assignee-root", data.members.map(m => ({
+    Cherrie.combobox.setOptions("new-assignee-root", data.members.map(m => ({
       value: m.id,
       label: m.name,
       meta: m.me ? "나" : m.role === "게스트" ? "게스트" : ""
     })));
-    Armatura.multiSelect.setOptions("new-labels-root", C.LABELS.map(l => ({
+    Cherrie.multiSelect.setOptions("new-labels-root", C.LABELS.map(l => ({
       value: l,
       label: l
     })));
-    Armatura.dateInput.get("new-due-root").setOptions({ min: today });
+    Cherrie.dateInput.get("new-due-root").setOptions({ min: today });
     if (document.getElementById("new-form").dataset.wired) return;
     document.getElementById("new-form").dataset.wired = "1";
     document.getElementById("new-form").addEventListener("submit", e => {
@@ -430,14 +430,14 @@ App.boot((data, view) => {
       const iss = {
         key: `${data.team.prefix}-${num}`, num, team: data.team.id, project: document.getElementById("new-project").value,
         title: document.getElementById("new-title").value.trim(), area: "새 이슈", kind: "feature", status: "할 일",
-        priority: document.getElementById("new-priority").value, assignee: Armatura.combobox.getValue("new-assignee-root") || null, reporter: me.id,
-        due: Armatura.dateInput.get("new-due-root").getValue() || null, labels: Armatura.multiSelect.getValue("new-labels-root"),
+        priority: document.getElementById("new-priority").value, assignee: Cherrie.combobox.getValue("new-assignee-root") || null, reporter: me.id,
+        due: Cherrie.dateInput.get("new-due-root").getValue() || null, labels: Cherrie.multiSelect.getValue("new-labels-root"),
         desc: document.getElementById("new-desc").value.trim(), created: data.NOW, updated: data.NOW, subtasks: [], comments: [], events: [{ at: data.NOW, who: me.id, type: "created", text: "이슈를 만들었습니다", status: null }]
       };
-      Armatura.dialog.close("new-issue");
-      if (!issues.length) { Armatura.toast.show({ tone: "success", title: `${iss.key} 이슈를 만들었습니다`, text: "예시 화면의 빈 팀이라 목록에 넣지 않습니다." }); return; }
+      Cherrie.dialog.close("new-issue");
+      if (!issues.length) { Cherrie.toast.show({ tone: "success", title: `${iss.key} 이슈를 만들었습니다`, text: "예시 화면의 빈 팀이라 목록에 넣지 않습니다." }); return; }
       store.set(iss);
-      Armatura.toast.show({ tone: "success", title: `${iss.key} 이슈를 만들었습니다`, action: { label: "되돌리기", onClick() { store.remove(iss.key); } } });
+      Cherrie.toast.show({ tone: "success", title: `${iss.key} 이슈를 만들었습니다`, action: { label: "되돌리기", onClick() { store.remove(iss.key); } } });
     });
   }
 }, { errorTitle: "이슈 목록을 불러오지 못했습니다" });

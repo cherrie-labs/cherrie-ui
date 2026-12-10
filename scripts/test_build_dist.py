@@ -34,38 +34,38 @@ class PickTest(unittest.TestCase):
 
     def test_switch_keeps_every_file_that_defines_it(self):
         used, css, _ = self.pick("Switch")
-        for f in ("switch.css", "check.css"):  # check.css 는 .ui-switch input 의 숨김 규칙을 가진다
+        for f in ("switch.css", "check.css"):  # check.css 는 .cherrie-switch input 의 숨김 규칙을 가진다
             self.assertIn(f"/* ── {f} ── */", css)
 
     def test_toast_keeps_js_api_and_attribute_trigger(self):
         _, css, js = self.pick("Toast")
         self.assertIn("/* ── toast.js ── */", js)
-        self.assertIn("Armatura.toast =", js)
+        self.assertIn("Cherrie.toast =", js)
         self.assertIn("/* ── toast.css ── */", css)
 
     def test_script_api_call_pulls_its_js(self):
-        # TemplateError 의 미리보기는 <script> 에서 Armatura.toast.show 만 부른다
+        # TemplateError 의 미리보기는 <script> 에서 Cherrie.toast.show 만 부른다
         _, _, js = self.pick("TemplateError")
         self.assertIn("/* ── toast.js ── */", js)
 
     def test_context_selector_is_not_ownership(self):
-        # chat.css 의 `.ui-chat__actions .ui-btn` 처럼 다른 부품 안에서 단추를 꾸미는 규칙은 Button 의 의존이 아니다.
-        # 고치기 전에는 Button 의 css 가 27개 파일이었다. spinner.css 는 미리보기의 불러오는 단추(.ui-spinner)가 쓴다.
+        # chat.css 의 `.cherrie-chat__actions .cherrie-btn` 처럼 다른 부품 안에서 단추를 꾸미는 규칙은 Button 의 의존이 아니다.
+        # 고치기 전에는 Button 의 css 가 27개 파일이었다. spinner.css 는 미리보기의 불러오는 단추(.cherrie-spinner)가 쓴다.
         css = set(bd.manifest()["Button"]["css"])
         self.assertEqual(css - set(bd.ALWAYS_CSS), {"button.css", "spinner.css"})
 
     def test_has_other_block_is_context_but_not_is_ownership(self):
         # :has(다른 부품) 은 그 부품을 담았을 때만 꾸미는 문맥이고, :not(다른 부품) 은 주어 자체를 꾸미는 소유다
-        own, ctx = bd.subject_classes("body.ui-root:has(> .ui-page, > .ui-page-shell) { display: flex; }")
-        self.assertNotIn("ui-root", own)
-        self.assertIn("ui-root", ctx)
-        own, _ = bd.subject_classes(".ui-x:not(.ui-y) { color: red; } .ui-z:not(:has(> .ui-y)) { color: red; }")
-        self.assertEqual(own, {"ui-x", "ui-z"})
-        own, _ = bd.subject_classes(".ui-page:has(> .ui-page__aside) { gap: 0; }")
-        self.assertEqual(own, {"ui-page"})
+        own, ctx = bd.subject_classes("body.cherrie-root:has(> .cherrie-page, > .cherrie-page-shell) { display: flex; }")
+        self.assertNotIn("cherrie-root", own)
+        self.assertIn("cherrie-root", ctx)
+        own, _ = bd.subject_classes(".cherrie-x:not(.cherrie-y) { color: red; } .cherrie-z:not(:has(> .cherrie-y)) { color: red; }")
+        self.assertEqual(own, {"cherrie-x", "cherrie-z"})
+        own, _ = bd.subject_classes(".cherrie-page:has(> .cherrie-page__aside) { gap: 0; }")
+        self.assertEqual(own, {"cherrie-page"})
 
     def test_preview_demo_controls_are_not_dependencies(self):
-        # OverflowList 미리보기의 「목록 너비」 막대는 ui-slider 지만 <!-- pv-demo --> 안의 시연용이다. 부품 의존이 아니다
+        # OverflowList 미리보기의 「목록 너비」 막대는 cherrie-slider 지만 <!-- pv-demo --> 안의 시연용이다. 부품 의존이 아니다
         need = bd.manifest()["OverflowList"]
         self.assertNotIn("slider.css", need["css"])
         self.assertNotIn("slider.js", need["js"])
@@ -105,7 +105,7 @@ class VarCheckTest(unittest.TestCase):
     def test_only_set_property_names_count_as_script_vars(self):
         names = cv.script_vars()
         self.assertIn("--_y", names)  # bottom-sheet.js 의 setProperty
-        self.assertNotIn("--border-subtle", names)  # copy-button.js 주석 속 예시 글은 세지 않는다
+        self.assertNotIn("--cherrie-border-subtle", names)  # copy-button.js 주석 속 예시 글은 세지 않는다
 
     def test_check_exits_on_missing(self):
         with self.assertRaises(SystemExit):

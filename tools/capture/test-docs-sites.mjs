@@ -31,7 +31,7 @@ async function open(url, { width = 1440, touch = false } = {}) {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(`${origin}/${url}`, { waitUntil: 'load' });
-  await page.waitForFunction(() => !document.querySelector('#view .ui-skeleton'), null, { timeout: 10000 }).catch(() => {});
+  await page.waitForFunction(() => !document.querySelector('#view .cherrie-skeleton'), null, { timeout: 10000 }).catch(() => {});
   await page.waitForTimeout(400);
   page.errors = errors;
   page.done = async () => { assert.deepEqual(errors, [], `${url} 스크립트 오류`); await context.close(); };
@@ -56,22 +56,22 @@ try {
   // 2. 목차는 스크롤하지 않은 처음 화면에서 쪽 머리와 같은 줄에서 시작한다(창 스크롤 system·docs, 본문 상자 스크롤 TemplateDocs)
   for (const url of ['examples/sample-site/system/getting-started.html', 'examples/sample-site/docs/api.html', 'components/TemplateDocs/preview.html']) {
     page = await open(url, { width: 1440 });
-    const head = await box(page, '.ui-page > .ui-page-header');
-    const toc = await box(page, '.ui-page__aside .ui-toc');
+    const head = await box(page, '.cherrie-page > .cherrie-page-header');
+    const toc = await box(page, '.cherrie-page__aside .cherrie-toc');
     near(toc.top, head.top, `${url} 목차 y = 쪽 머리 y`);
     // 스크롤하면 목차는 같은 자리에 붙어 있다
-    const scroller = await page.evaluate(() => { const m = document.querySelector('.ui-app-shell:not(.ui-app-shell--window) .ui-app-shell__main'); if (m) { m.scrollTop = 600; return 'main'; } scrollTo(0, 600); return 'window'; });
+    const scroller = await page.evaluate(() => { const m = document.querySelector('.cherrie-app-shell:not(.cherrie-app-shell--window) .cherrie-app-shell__main'); if (m) { m.scrollTop = 600; return 'main'; } scrollTo(0, 600); return 'window'; });
     await page.waitForTimeout(200);
-    near((await box(page, '.ui-page__aside .ui-toc')).top, toc.top, `${url} 스크롤한 뒤 목차 y(${scroller})`);
+    near((await box(page, '.cherrie-page__aside .cherrie-toc')).top, toc.top, `${url} 스크롤한 뒤 목차 y(${scroller})`);
     await page.done();
   }
 
   // 3. 손가락 화면 390px: 위 막대의 아이콘 단추(검색·테마)가 메뉴 단추와 같은 44×44 다. 「시작하기」 알약은 숨고, 양 끝 아이콘이 쪽 여백선(16)에 닿는다
   page = await open('examples/sample-site/system/getting-started.html', { width: 390, touch: true });
-  const search = await box(page, '.ui-top-nav .app-top-search');
-  const themeBtn = await box(page, '.ui-top-nav .app-top-theme');
-  const repoBtn = await box(page, '.ui-top-nav .app-top-repo');
-  const menu = await box(page, '.ui-top-nav .ui-top-nav__toggle');
+  const search = await box(page, '.cherrie-top-nav .app-top-search');
+  const themeBtn = await box(page, '.cherrie-top-nav .app-top-theme');
+  const repoBtn = await box(page, '.cherrie-top-nav .app-top-repo');
+  const menu = await box(page, '.cherrie-top-nav .cherrie-top-nav__toggle');
   near(search.height, 44, '390 손가락 화면 검색 아이콘 단추 높이'); near(search.width, 44, '390 손가락 화면 검색 아이콘 단추 폭');
   near(themeBtn.height, 44, '390 손가락 화면 테마 아이콘 단추 높이');
   near(menu.height, 44, '390 손가락 화면 메뉴 단추 높이');
@@ -86,36 +86,36 @@ try {
   for (const [width, left, bodyRight, innerRight] of [[1440, 272, 1120, 1408], [2560, 656, 1856, 2144]]) {
     for (const [name, idx] of [['Button', 0], ['TemplateEmpty', 0], ['Button', 3]]) {
       page = await open(`examples/sample-site/system/component.html?name=${name}`, { width });
-      await page.$$eval('.ui-page__body .ui-example', (xs, i) => { xs.forEach(x => x.removeAttribute('data-pick')); xs[i].setAttribute('data-pick', ''); xs[i].scrollIntoView({ block: 'center' }); }, idx);
+      await page.$$eval('.cherrie-page__body .cherrie-example', (xs, i) => { xs.forEach(x => x.removeAttribute('data-pick')); xs[i].setAttribute('data-pick', ''); xs[i].scrollIntoView({ block: 'center' }); }, idx);
       await page.waitForTimeout(200);
-      const ex = '.ui-page__body .ui-example[data-pick]';
-      const widthsOf = () => page.$$eval('.ui-page__body .ui-example:not([data-pick])', xs => xs.map(x => Math.round(x.getBoundingClientRect().width)));
+      const ex = '.cherrie-page__body .cherrie-example[data-pick]';
+      const widthsOf = () => page.$$eval('.cherrie-page__body .cherrie-example:not([data-pick])', xs => xs.map(x => Math.round(x.getBoundingClientRect().width)));
       const others = await widthsOf();
-      const labels = await page.$eval(ex, el => [...el.querySelectorAll('.ui-example__controls .ui-segmented')].map(s => s.textContent.trim()));
+      const labels = await page.$eval(ex, el => [...el.querySelectorAll('.cherrie-example__controls .cherrie-segmented')].map(s => s.textContent.trim()));
       assert(labels.some(t => t.includes('기본') && t.includes('넓게') && t.includes('390')), `읽는 쪽 Example 폭 선택: ${labels}`);
-      let r = await box(page, ex), aside = await box(page, '.ui-page__aside');
+      let r = await box(page, ex), aside = await box(page, '.cherrie-page__aside');
       assert(!await page.$eval(ex, el => el.hasAttribute('data-width')), `${name} ${width} 미리보기는 기본 폭으로 연다`);
       const top0 = r.top;
       if (idx === 0) { near(r.left, left, `${name} ${width} 기본 왼쪽`); near(r.right, bodyRight, `${name} ${width} 기본 오른쪽 = 본문 칸 끝`); }
       assert(aside.left >= r.right + 32, `${name} ${width} 목차가 미리보기 옆에 선다`);
       await page.$eval(ex, el => el.querySelector('input[value="full"]').click());
       await page.waitForTimeout(300);
-      r = await box(page, `${ex}[data-width="full"]`); aside = await box(page, '.ui-page__aside');
+      r = await box(page, `${ex}[data-width="full"]`); aside = await box(page, '.cherrie-page__aside');
       near(r.left, left, `${name}#${idx} ${width} 넓게 왼쪽`); near(r.right, innerRight, `${name}#${idx} ${width} 넓게 오른쪽 = 쪽 안쪽 끝`);
       near(r.top, top0, `${name}#${idx} ${width} 넓게: 누른 예시가 화면에서 같은 높이`);
       assert.deepEqual(await widthsOf(), others, `${name}#${idx} ${width} 넓게: 다른 예시 폭은 그대로`);
       assert(aside.bottom <= r.top, `${name} ${width} 넓게: 접힌 목차는 미리보기 위`);
-      assert(await page.$eval('.ui-page__aside .ui-toc', n => n.hasAttribute('data-folded')), `${name} ${width} 넓게: 목차가 접힌다`);
+      assert(await page.$eval('.cherrie-page__aside .cherrie-toc', n => n.hasAttribute('data-folded')), `${name} ${width} 넓게: 목차가 접힌다`);
       await page.$eval(ex, el => el.querySelector('input[value="wide"]').click());
       await page.waitForTimeout(200);
-      near((await box(page, '.ui-page__aside')).right, innerRight, `${name} ${width} 기본으로 돌리면 목차가 다시 옆에 선다`);
+      near((await box(page, '.cherrie-page__aside')).right, innerRight, `${name} ${width} 기본으로 돌리면 목차가 다시 옆에 선다`);
       await page.done();
     }
   }
   // 목차가 이미 접힌 폭(1200: 쪽 안쪽 896 < 968)에서는 「넓게」가 바꿀 것이 없어 칸을 숨긴다. 넓게를 고른 채 좁아지면 기본으로 돌렸다가 넓어지면 되돌린다
   page = await open('examples/sample-site/system/component.html?name=TemplateEmpty', { width: 1440 });
   {
-    const ex = '.ui-page__body .ui-example';
+    const ex = '.cherrie-page__body .cherrie-example';
     const st = () => page.$eval(ex, el => ({ shown: el.querySelector('input[value="full"]').closest('label').getClientRects().length > 0, width: el.getAttribute('data-width') }));
     await page.$eval(ex, el => el.querySelector('input[value="full"]').click());
     await page.waitForTimeout(200);
@@ -132,12 +132,12 @@ try {
   page = await open('examples/sample-site/system/components.html', { width: 1440 });
   await page.evaluate(() => {
     const f = document.createElement('figure');
-    f.className = 'ui-example'; f.setAttribute('data-ui', 'example'); f.id = 'probe-ex';
-    f.innerHTML = '<figcaption class="ui-example__bar"><p class="ui-example__title">견본</p></figcaption><div class="ui-example__stage"><div class="ui-example__canvas"><button type="button" class="ui-btn ui-btn--primary">저장</button></div></div>';
-    document.querySelector('.ui-page__body').appendChild(f);
+    f.className = 'cherrie-example'; f.setAttribute('data-cherrie', 'example'); f.id = 'probe-ex';
+    f.innerHTML = '<figcaption class="cherrie-example__bar"><p class="cherrie-example__title">견본</p></figcaption><div class="cherrie-example__stage"><div class="cherrie-example__canvas"><button type="button" class="cherrie-btn cherrie-btn--primary">저장</button></div></div>';
+    document.querySelector('.cherrie-page__body').appendChild(f);
   });
-  await page.waitForFunction(() => document.querySelector('#probe-ex .ui-example__controls'));
-  const outside = await page.$eval('#probe-ex', el => [...el.querySelectorAll('.ui-example__controls .ui-segmented')].map(s => s.textContent.trim()).join(' / '));
+  await page.waitForFunction(() => document.querySelector('#probe-ex .cherrie-example__controls'));
+  const outside = await page.$eval('#probe-ex', el => [...el.querySelectorAll('.cherrie-example__controls .cherrie-segmented')].map(s => s.textContent.trim()).join(' / '));
   assert(outside.includes('기본') && outside.includes('390') && !outside.includes('넓게'), `content 쪽 Example 폭 선택: ${outside}`);
   await page.done();
 
@@ -148,29 +148,29 @@ try {
     await page.done();
     return v;
   };
-  const sysPill = await pill('examples/sample-site/system/getting-started.html', '.ui-page-shell__nav .ui-sidebar__item[aria-current="page"]');
-  const docsPill = await pill('examples/sample-site/docs/api.html', '.ui-page-shell__nav .ui-tree [aria-selected="true"] > .ui-tree__row');
+  const sysPill = await pill('examples/sample-site/system/getting-started.html', '.cherrie-page-shell__nav .cherrie-sidebar__item[aria-current="page"]');
+  const docsPill = await pill('examples/sample-site/docs/api.html', '.cherrie-page-shell__nav .cherrie-tree [aria-selected="true"] > .cherrie-tree__row');
   assert.deepEqual(docsPill, sysPill, '사이드 현재 위치 알약 계산 스타일');
 
   // 6. 기초 쪽(글자): 1200px 에서 표가 목록 항목 밖 본문 시작선(272)에 서서 쌓이지 않는다. 본문 칸은 896(목차가 접힌다)이고,
   //    표는 남는 폭을 받을 열이 있든 없든 본문 칸 끝(896)에서 멈춘다 — 한 쪽의 끝선은 하나다
   page = await open('examples/sample-site/system/foundations-type.html', { width: 1200 });
-  const tables = await page.$$eval('.ui-page__body .ui-table-wrap', ws => ws.map(w => ({ inLi: !!w.closest('li'), left: Math.round(w.getBoundingClientRect().left), width: Math.round(w.getBoundingClientRect().width), stacked: getComputedStyle(w.querySelector('tbody')).display === 'block' })));
+  const tables = await page.$$eval('.cherrie-page__body .cherrie-table-wrap', ws => ws.map(w => ({ inLi: !!w.closest('li'), left: Math.round(w.getBoundingClientRect().left), width: Math.round(w.getBoundingClientRect().width), stacked: getComputedStyle(w.querySelector('tbody')).display === 'block' })));
   assert(tables.length > 0);
   for (const t of tables) { assert(!t.inLi, '표가 목록 항목 안에 있다'); assert.equal(t.left, 272, '표 왼쪽'); assert.equal(t.width, 896, `표 폭 ${t.width}`); assert(!t.stacked, '1200 에서 표가 쌓였다'); }
   await page.done();
 
   // 7. system 개요는 글 쪽이라 읽는 쪽 틀이다. 컴포넌트 전체 목록만 content 다
   page = await open('examples/sample-site/system/index.html', { width: 1440 });
-  assert.equal(await page.$eval('#main.ui-page', p => p.getAttribute('data-frame')), 'read');
-  const ends = await page.$$eval('.ui-page__body > *, .ui-page__body > .ui-section > *', els => [...new Set(els.filter(e => e.getClientRects().length).map(e => Math.round(e.getBoundingClientRect().right)))]);
+  assert.equal(await page.$eval('#main.cherrie-page', p => p.getAttribute('data-frame')), 'read');
+  const ends = await page.$$eval('.cherrie-page__body > *, .cherrie-page__body > .cherrie-section > *', els => [...new Set(els.filter(e => e.getClientRects().length).map(e => Math.round(e.getBoundingClientRect().right)))]);
   // 채우는 읽는 쪽(fill): 문단·목록·코드가 모두 본문 칸 끝(1120)에서 멈춘다. 끝선은 하나다(글 묶음이 measure 952 에서 끊기지 않는다)
   assert.deepEqual(ends, [1120], `1440 개요 본문 끝선 ${ends}`);
-  const desc = await page.$eval('.ui-page-header__desc', el => Math.round(el.getBoundingClientRect().right));
+  const desc = await page.$eval('.cherrie-page-header__desc', el => Math.round(el.getBoundingClientRect().right));
   assert.equal(desc, 1120, `1440 개요 쪽 머리 설명 오른쪽 끝 ${desc}`);
   await page.done();
   page = await open('examples/sample-site/system/components.html', { width: 1440 });
-  assert.equal(await page.$eval('#main.ui-page', p => p.getAttribute('data-frame')), 'content');
+  assert.equal(await page.$eval('#main.cherrie-page', p => p.getAttribute('data-frame')), 'content');
   await page.done();
 
   // 8. system 위 막대(TopNav --center): 구역 링크 여섯이 화면 가운데에 서고(왼쪽 상표·오른쪽 단추 폭이 달라도), 지금 구역만 진하다.
@@ -184,16 +184,16 @@ try {
     page = await open(url, { width });
     const h = await page.evaluate(() => {
       const r = el => el.getBoundingClientRect();
-      const links = document.querySelector('.ui-top-nav__links');
-      const nav = document.querySelector('.ui-page-shell__nav');
+      const links = document.querySelector('.cherrie-top-nav__links');
+      const nav = document.querySelector('.cherrie-page-shell__nav');
       const main = document.querySelector('#main');
       const cs = getComputedStyle(main);
       return {
         mid: (r(links).left + r(links).right) / 2,
-        labels: [...links.querySelectorAll('.ui-top-nav__link')].map(a => a.textContent),
+        labels: [...links.querySelectorAll('.cherrie-top-nav__link')].map(a => a.textContent),
         cur: [...links.querySelectorAll('[aria-current]')].map(a => [a.textContent, getComputedStyle(a).fontWeight]),
-        brand: r(document.querySelector('.ui-top-nav__brand')).left, end: r(document.querySelector('.ui-top-nav__actions')).right,
-        side: nav ? { first: (nav.querySelector('.ui-sidebar__group-title') || {}).textContent || null, keys: [...nav.querySelectorAll('a.ui-sidebar__item')].map(a => a.getAttribute('href')) } : undefined,
+        brand: r(document.querySelector('.cherrie-top-nav__brand')).left, end: r(document.querySelector('.cherrie-top-nav__actions')).right,
+        side: nav ? { first: (nav.querySelector('.cherrie-sidebar__group-title') || {}).textContent || null, keys: [...nav.querySelectorAll('a.cherrie-sidebar__item')].map(a => a.getAttribute('href')) } : undefined,
         pad: [parseFloat(cs.paddingLeft), parseFloat(cs.paddingRight)], mainLeft: r(main).left,
       };
     });
@@ -214,11 +214,11 @@ try {
   }
   // 1023px: 구역 링크가 접히고 메뉴 단추가 서랍(구역 링크 + 지금 구역 나무)을 연다. 왼쪽 탐색 칸도 숨는다
   page = await open('examples/sample-site/system/foundations-color.html', { width: 1023 });
-  assert.equal(await page.$eval('.ui-top-nav__links', el => getComputedStyle(el).display), 'none', '1023 구역 링크는 접힌다');
-  assert.equal(await page.$eval('.ui-page-shell__nav', el => getComputedStyle(el).display), 'none', '1023 왼쪽 탐색 칸은 숨는다');
-  await page.click('.ui-top-nav__toggle');
+  assert.equal(await page.$eval('.cherrie-top-nav__links', el => getComputedStyle(el).display), 'none', '1023 구역 링크는 접힌다');
+  assert.equal(await page.$eval('.cherrie-page-shell__nav', el => getComputedStyle(el).display), 'none', '1023 왼쪽 탐색 칸은 숨는다');
+  await page.click('.cherrie-top-nav__toggle');
   await page.waitForFunction(() => document.querySelector('#site-menu').open);
-  const drawer = await page.$eval('#site-menu', d => ({ secs: [...d.querySelectorAll('.ui-sidebar__group')][0].querySelectorAll('.ui-sidebar__item').length, cur: [...d.querySelectorAll('[aria-current="page"]')].map(a => a.textContent.trim()) }));
+  const drawer = await page.$eval('#site-menu', d => ({ secs: [...d.querySelectorAll('.cherrie-sidebar__group')][0].querySelectorAll('.cherrie-sidebar__item').length, cur: [...d.querySelectorAll('[aria-current="page"]')].map(a => a.textContent.trim()) }));
   assert.equal(drawer.secs, 6, '서랍 첫 묶음은 구역 여섯');
   assert.deepEqual(drawer.cur, ['문서', '색'], '서랍의 지금 구역 · 지금 쪽');
   await page.done();
@@ -237,11 +237,11 @@ try {
       .filter(e => e.isDirectory() && !['system', 'shared'].includes(e.name)).map(e => e.name);
     page = await open('examples/sample-site/system/samples.html', { width: 1440 });
     const s = await page.evaluate(() => ({
-      top: [...document.querySelectorAll('.ui-top-nav__link')].find(a => a.textContent === '샘플').getAttribute('href'),
-      cur: [...document.querySelectorAll('.ui-top-nav__link[aria-current]')].map(a => a.textContent),
-      side: [...document.querySelectorAll('.ui-page-shell__nav a.ui-sidebar__item')].map(a => [a.getAttribute('href'), a.getAttribute('aria-current')]),
-      cards: [...document.querySelectorAll('.app-sample')].map(c => ({ thumb: !!c.querySelector('img[data-sample-thumb]') && c.querySelector('img').complete && c.querySelector('img').naturalWidth > 0, open: c.querySelector('.ui-card__foot .ui-btn--secondary').getAttribute('href') })),
-      desc: document.querySelector('.ui-page-header__desc').textContent,
+      top: [...document.querySelectorAll('.cherrie-top-nav__link')].find(a => a.textContent === '샘플').getAttribute('href'),
+      cur: [...document.querySelectorAll('.cherrie-top-nav__link[aria-current]')].map(a => a.textContent),
+      side: [...document.querySelectorAll('.cherrie-page-shell__nav a.cherrie-sidebar__item')].map(a => [a.getAttribute('href'), a.getAttribute('aria-current')]),
+      cards: [...document.querySelectorAll('.app-sample')].map(c => ({ thumb: !!c.querySelector('img[data-sample-thumb]') && c.querySelector('img').complete && c.querySelector('img').naturalWidth > 0, open: c.querySelector('.cherrie-card__foot .cherrie-btn--secondary').getAttribute('href') })),
+      desc: document.querySelector('.cherrie-page-header__desc').textContent,
     }));
     assert.equal(s.top, 'samples.html'); assert.deepEqual(s.cur, ['샘플']);
     assert.deepEqual(s.side.map(x => x[0]).sort(), ['samples.html', ...sites.map(d => `samples.html?site=${d}`)].sort(), '왼쪽 탐색 = 전체 목록 + 사이트 폴더 전부');
@@ -254,10 +254,10 @@ try {
     page = await open('examples/sample-site/system/samples.html?site=commerce', { width: 1440 });
     const d = await page.evaluate(() => ({
       h1: document.querySelector('h1').textContent,
-      cur: [...document.querySelectorAll('.ui-page-shell__nav [aria-current="page"]')].map(a => a.getAttribute('href')),
-      top: [...document.querySelectorAll('.ui-top-nav__link[aria-current]')].map(a => a.textContent),
-      pages: document.querySelectorAll('#t-pages ~ * a.ui-list__row, section[aria-labelledby="t-pages"] a.ui-list__row').length,
-      states: document.querySelectorAll('section[aria-labelledby="t-states"] a.ui-list__row').length,
+      cur: [...document.querySelectorAll('.cherrie-page-shell__nav [aria-current="page"]')].map(a => a.getAttribute('href')),
+      top: [...document.querySelectorAll('.cherrie-top-nav__link[aria-current]')].map(a => a.textContent),
+      pages: document.querySelectorAll('#t-pages ~ * a.cherrie-list__row, section[aria-labelledby="t-pages"] a.cherrie-list__row').length,
+      states: document.querySelectorAll('section[aria-labelledby="t-states"] a.cherrie-list__row').length,
     }));
     assert.equal(d.h1, '소담 공방 주문 관리');
     assert.deepEqual(d.cur, ['samples.html?site=commerce']); assert.deepEqual(d.top, ['샘플']);

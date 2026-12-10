@@ -1,10 +1,10 @@
 /* 네 쪽이 함께 쓰는 조각: 시나리오, 데이터 불러오기(불러오는 중·오류), 글 본문 그리기, 글 한 줄 그리기.
-   날짜·숫자 꼴은 Armatura.format 에서만 만든다. */
+   날짜·숫자 꼴은 Cherrie.format 에서만 만든다. */
 (() => {
   const params = new URLSearchParams(location.search);
   const scenario = params.get("scenario") || "default";
 
-  function F() { return window.Armatura.format; }
+  function F() { return window.Cherrie.format; }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({
       "&": "&amp;",
@@ -14,7 +14,7 @@
     })[c]);
   }
 
-  /* 날짜는 쪽마다 한 꼴로: 같은 해면 「11월 28일」, 해가 다르면 「2025년 11월 28일」(Armatura.format.day).
+  /* 날짜는 쪽마다 한 꼴로: 같은 해면 「11월 28일」, 해가 다르면 「2025년 11월 28일」(Cherrie.format.day).
      댓글 시각(relative)이 하루가 넘으면 같은 꼴이 되어, 글 날짜와 댓글 날짜가 한 쪽에서 갈리지 않는다.
      「지금」은 데이터의 NOW 다(boot 가 채운다) */
   let NOW = null;
@@ -54,7 +54,7 @@
   function avatar(name, opts = {}) {
     /* 글자 아바타도 시험하려고 이름 해시가 3의 배수인 사람은 사진 없이 둔다(글쓴이는 늘 사진) */
     const img = opts.key != null || hash(name) % 3 ? image("people", opts.key != null ? opts.key : name) : null;
-    const cls = `ui-avatar${opts.size ? ` ui-avatar--${opts.size}` : ""}`;
+    const cls = `cherrie-avatar${opts.size ? ` cherrie-avatar--${opts.size}` : ""}`;
     const label = opts.decorative ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(name)}"`;
     return `<span class="${cls}"${label}>${img ? `<img src="${esc(img.src)}" alt="">` : esc(String(name).charAt(0))}</span>`;
   }
@@ -69,12 +69,12 @@
   function picture(kind, key, ratio, emptyLabel, spec) {
     /* 글 표지와 본문 그림(kind "covers")은 글이 고른 사진만 쓴다. 아무 사진이나 돌려 쓰면 글과 무관한 사진이 된다 */
     const img = spec ? photo(spec, ratio) : kind === "covers" ? null : image(kind, key);
-    if (img) return `<div class="ui-aspect ui-aspect--${ratio}"><img src="${esc(img.src)}" alt="${esc(img.alt)}"></div>`;
-    return `<div class="ui-aspect ui-aspect--${ratio}" role="img" aria-label="${esc(emptyLabel)}"><span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image" aria-hidden="true"></i><span>사진 자리</span></span></div>`;
+    if (img) return `<div class="cherrie-aspect cherrie-aspect--${ratio}"><img src="${esc(img.src)}" alt="${esc(img.alt)}"></div>`;
+    return `<div class="cherrie-aspect cherrie-aspect--${ratio}" role="img" aria-label="${esc(emptyLabel)}"><span class="cherrie-aspect__placeholder"><i class="cherrie-icon" data-icon="image" aria-hidden="true"></i><span>사진 자리</span></span></div>`;
   }
 
   function emptyState(o) {
-    return `<section class="ui-empty${o.tone ? ` ui-empty--${o.tone}` : ""}${o.compact ? " ui-empty--compact" : ""}"${o.tone === "danger" ? ' role="alert"' : ""}><div class="ui-empty__mark"><i class="ui-icon" data-icon="${o.icon}" aria-hidden="true"></i></div><h3 class="ui-empty__title">${esc(o.title)}</h3>${o.text ? `<p class="ui-empty__text">${esc(o.text)}</p>` : ""}${o.action ? `<div class="ui-empty__actions">${o.action}</div>` : ""}</section>`;
+    return `<section class="cherrie-empty${o.tone ? ` cherrie-empty--${o.tone}` : ""}${o.compact ? " cherrie-empty--compact" : ""}"${o.tone === "danger" ? ' role="alert"' : ""}><div class="cherrie-empty__mark"><i class="cherrie-icon" data-icon="${o.icon}" aria-hidden="true"></i></div><h3 class="cherrie-empty__title">${esc(o.title)}</h3>${o.text ? `<p class="cherrie-empty__text">${esc(o.text)}</p>` : ""}${o.action ? `<div class="cherrie-empty__actions">${o.action}</div>` : ""}</section>`;
   }
 
   /* 본문 글 안 꾸밈: `코드`, **굵게**, [글](주소), [^n] 각주. 먼저 이스케이프한 뒤 바꾼다. */
@@ -86,7 +86,7 @@
       .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, href) => `<a href="${withScenario(href.replace(/&amp;/g, "&"))}">${t}</a>`);
   }
 
-  /* 본문 블록 → ui-prose 안의 HTML. 제목에는 목차용 id 를 단다. */
+  /* 본문 블록 → cherrie-prose 안의 HTML. 제목에는 목차용 id 를 단다. */
   function renderBody(post) {
     let hn = 0;
     let figN = 0;
@@ -96,22 +96,22 @@
       if (t === "h2" || t === "h3") {
         const id = `s-${++hn}`;
         toc.push({ id, level: t === "h2" ? 2 : 3, text: b[1] });
-        return `<${t} id="${id}">${inline(b[1])}<a class="ui-prose__anchor" href="#${id}" aria-label="이 절의 주소">#</a></${t}>`;
+        return `<${t} id="${id}">${inline(b[1])}<a class="cherrie-prose__anchor" href="#${id}" aria-label="이 절의 주소">#</a></${t}>`;
       }
       if (t === "p") return `<p>${inline(b[1])}</p>`;
       if (t === "ul" || t === "ol") return `<${t}>${b[1].map(x => `<li>${inline(x)}</li>`).join("")}</${t}>`;
       if (t === "quote") return `<blockquote><p>${inline(b[1])}</p></blockquote>`;
       if (t === "cite") {
-        return `<figure class="ui-blockquote"><i class="ui-icon ui-blockquote__mark" data-icon="quotes" data-weight="fill"></i><blockquote class="ui-blockquote__body"><p>${inline(b[1])}</p></blockquote><figcaption class="ui-blockquote__cite">— ${inline(b[2])}</figcaption></figure>`;
+        return `<figure class="cherrie-blockquote"><i class="cherrie-icon cherrie-blockquote__mark" data-icon="quotes" data-weight="fill"></i><blockquote class="cherrie-blockquote__body"><p>${inline(b[1])}</p></blockquote><figcaption class="cherrie-blockquote__cite">— ${inline(b[2])}</figcaption></figure>`;
       }
       if (t === "hr") return "<hr>";
       if (t === "code") {
-        return `<figure class="ui-code-block" data-ui="code-block" data-lang="${esc(b[1])}"${b[2] ? ` data-file="${esc(b[2])}"` : ""}><pre><code>${esc(b[3])}</code></pre></figure>`;
+        return `<figure class="cherrie-code-block" data-cherrie="code-block" data-lang="${esc(b[1])}"${b[2] ? ` data-file="${esc(b[2])}"` : ""}><pre><code>${esc(b[3])}</code></pre></figure>`;
       }
       if (t === "table") {
         const right = b[3] || [];
         function cell(tag, v, i) { return `<${tag}${right.includes(i) ? ' align="right"' : ""}${tag === "th" ? ' scope="col"' : ""}>${inline(v)}</${tag}>`; }
-        return `<div class="ui-prose__scroll"><table><thead><tr>${b[1].map((h, i) => cell("th", h, i)).join("")}</tr></thead><tbody>${b[2].map(r => `<tr>${r.map((v, i) => cell("td", v, i)).join("")}</tr>`).join("")}</tbody></table></div>`;
+        return `<div class="cherrie-prose__scroll"><table><thead><tr>${b[1].map((h, i) => cell("th", h, i)).join("")}</tr></thead><tbody>${b[2].map(r => `<tr>${r.map((v, i) => cell("td", v, i)).join("")}</tr>`).join("")}</tbody></table></div>`;
       }
       if (t === "img") {
         figN++;
@@ -127,14 +127,14 @@
 
   function tags(list) {
     if (!list.length) return "";
-    return `<span class="ui-tag-group">${list.map(t => `<span class="ui-tag">${esc(t)}</span>`).join("")}</span>`;
+    return `<span class="cherrie-tag-group">${list.map(t => `<span class="cherrie-tag">${esc(t)}</span>`).join("")}</span>`;
   }
 
   /* 글 메타 줄: 날짜 · n분 · 댓글 n */
   function meta(p, opts = {}) {
     const parts = [`<time datetime="${iso(p.ts)}">${day(p.ts)}</time>`, `${p.minutes}분 읽기`];
     if (!opts.noComments) parts.push(`댓글 ${F().number(p.commentCount)}`);
-    return `<p class="ui-text ui-text--sm ui-text--subtle app-meta">${parts.join('<span aria-hidden="true">·</span>')}</p>`;
+    return `<p class="cherrie-text cherrie-text--sm cherrie-text--subtle app-meta">${parts.join('<span aria-hidden="true">·</span>')}</p>`;
   }
 
   /* 사이트 공통 옆 칸: 글쓴이 · 태그. 읽는 사이트(data-width="read")의 모든 쪽은 옆 칸을 채운다.
@@ -143,24 +143,24 @@
     const A = data.author;
     /* 태그는 사이트 어디서나 같은 모양(거르기 칩 + 글 수)이다. 목록 쪽은 그 자리에서 거르는 단추, 다른 쪽은 목록 쪽으로 가는 링크 */
     const tag = t => opts.filter
-      ? `<button type="button" class="ui-tag ui-tag--filter" data-tag="${esc(t.name)}" aria-pressed="false">${esc(t.name)} <span class="ui-tag__n">${t.count}</span></button>`
-      : `<a class="ui-tag ui-tag--filter app-tag-link" href="index.html?tag=${encodeURIComponent(t.name)}">${esc(t.name)} <span class="ui-tag__n">${t.count}</span></a>`;
+      ? `<button type="button" class="cherrie-tag cherrie-tag--filter" data-tag="${esc(t.name)}" aria-pressed="false">${esc(t.name)} <span class="cherrie-tag__n">${t.count}</span></button>`
+      : `<a class="cherrie-tag cherrie-tag--filter app-tag-link" href="index.html?tag=${encodeURIComponent(t.name)}">${esc(t.name)} <span class="cherrie-tag__n">${t.count}</span></a>`;
     const author = opts.noAuthor ? "" : authorSection(A);
     /* 태그가 하나도 없으면(글 0편) 태그 절을 빼고 설명만 남은 절을 두지 않는다 */
     const tags = data.tags && data.tags.length
-      ? `<section class="ui-section" aria-labelledby="t-tags"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-heading ui-heading--4" id="t-tags">태그</h2><span class="ui-section__count">${data.tags.length}</span></div><p class="ui-section__desc">${opts.filter ? "눌러서 그 태그의 글만 봅니다." : "눌러서 그 태그의 글 목록으로 갑니다."} 숫자는 글 수입니다.</p></div></div><div class="ui-tag-group" role="group" aria-labelledby="t-tags">${data.tags.map(tag).join("")}</div></section>`
+      ? `<section class="cherrie-section" aria-labelledby="t-tags"><div class="cherrie-section__header"><div class="cherrie-section__heading"><div class="cherrie-section__titleline"><h2 class="cherrie-heading cherrie-heading--4" id="t-tags">태그</h2><span class="cherrie-section__count">${data.tags.length}</span></div><p class="cherrie-section__desc">${opts.filter ? "눌러서 그 태그의 글만 봅니다." : "눌러서 그 태그의 글 목록으로 갑니다."} 숫자는 글 수입니다.</p></div></div><div class="cherrie-tag-group" role="group" aria-labelledby="t-tags">${data.tags.map(tag).join("")}</div></section>`
       : "";
     return author + tags;
   }
   function authorSection(A) {
-    return `<section class="ui-section" aria-labelledby="t-author"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-heading ui-heading--4" id="t-author">글쓴이</h2></div></div><div class="ui-stack ui-stack--group"><div class="ui-cluster ui-cluster--item">${avatar(A.name, { size: "lg", decorative: true, key: 0 })}<div><p class="ui-text ui-text--strong">${esc(A.name)}</p><p class="ui-text ui-text--sm ui-text--muted">${esc(A.role)}</p></div></div><p class="ui-text ui-text--muted">${esc(A.intro)}</p><p class="ui-text"><a class="ui-link" href="about.html">소개와 구독</a></p></div></section>`;
+    return `<section class="cherrie-section" aria-labelledby="t-author"><div class="cherrie-section__header"><div class="cherrie-section__heading"><h2 class="cherrie-heading cherrie-heading--4" id="t-author">글쓴이</h2></div></div><div class="cherrie-stack cherrie-stack--group"><div class="cherrie-cluster cherrie-cluster--item">${avatar(A.name, { size: "lg", decorative: true, key: 0 })}<div><p class="cherrie-text cherrie-text--strong">${esc(A.name)}</p><p class="cherrie-text cherrie-text--sm cherrie-text--muted">${esc(A.role)}</p></div></div><p class="cherrie-text cherrie-text--muted">${esc(A.intro)}</p><p class="cherrie-text"><a class="cherrie-link" href="about.html">소개와 구독</a></p></div></section>`;
   }
 
   /* 화면을 띄우는 순서: 뼈대(불러오는 중) → 데이터 → render. 실패하면 오류 상자와 다시 시도 단추.
-     자리는 쪽 틀(main.ui-page) 자신이다. 그린 쪽 머리·본문·옆 칸이 쪽 틀의 격자 칸에 바로 들어간다 */
+     자리는 쪽 틀(main.cherrie-page) 자신이다. 그린 쪽 머리·본문·옆 칸이 쪽 틀의 격자 칸에 바로 들어간다 */
   function boot(render, opts = {}) {
     function ready(fn) {
-      if (window.Armatura && document.readyState !== "loading") fn(); else window.addEventListener("DOMContentLoaded", fn);
+      if (window.Cherrie && document.readyState !== "loading") fn(); else window.addEventListener("DOMContentLoaded", fn);
     }
     ready(() => {
       const slot = document.getElementById("main");
@@ -180,9 +180,9 @@
              쪽 머리는 데이터 없이도 아는 값(블로그 이름·글쓴이)으로 그린다 */
           const C = window.BlogCatalog;
           const head = opts.errorHeader ? opts.errorHeader(C) : "";
-          slot.innerHTML = `${head}<div class="ui-page__body">${emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "글을 불러오지 못했습니다",
+          slot.innerHTML = `${head}<div class="cherrie-page__body">${emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "글을 불러오지 못했습니다",
   text: `${err.message} 잠시 뒤 다시 시도해 주세요.`,
-  action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' })}</div><aside class="ui-page__aside ui-page__aside--end" aria-label="글쓴이"><div class="ui-stack ui-stack--section app-aside">${authorSection(C.AUTHOR)}</div></aside>`;
+  action: '<button type="button" class="cherrie-btn cherrie-btn--secondary" data-retry>다시 시도</button>' })}</div><aside class="cherrie-page__aside cherrie-page__aside--end" aria-label="글쓴이"><div class="cherrie-stack cherrie-stack--section app-aside">${authorSection(C.AUTHOR)}</div></aside>`;
           slot.querySelector("[data-retry]").addEventListener("click", attempt);
         });
       }

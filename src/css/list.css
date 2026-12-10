@@ -1,113 +1,113 @@
 /* List */
 /* 행 폭을 재어 좁으면(동작 단추는 420px, 짧은 메타는 360px 미만) 오른쪽 칸을 본문 아래 줄로 내린다 */
-.ui-list { margin: 0; padding: 0; list-style: none; color: var(--text); container: ui-list / inline-size; }
+.cherrie-list { margin: 0; padding: 0; list-style: none; color: var(--cherrie-text); container: cherrie-list / inline-size; }
 /* 행: 위아래 pad-row-block, 좌우 pad-box-inline(표 첫 칸과 같은 시작선), 행 안 사이 gap-item. 한 줄 행의 높이는 row-h − 1(32 · 44 · 54)이다 */
-.ui-list__row { --_gap: var(--gap-item); display: flex; align-items: center; gap: var(--_gap); width: 100%; min-width: 0; min-height: calc(var(--row-h) - 1px); padding: var(--pad-row-block) var(--pad-box-inline); border: 0; border-radius: var(--radius-md); background: transparent; color: inherit; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); text-align: left; text-decoration: none; box-sizing: border-box; }
+.cherrie-list__row { --_gap: var(--cherrie-gap-item); display: flex; align-items: center; gap: var(--_gap); width: 100%; min-width: 0; min-height: calc(var(--cherrie-row-h) - 1px); padding: var(--cherrie-pad-row-block) var(--cherrie-pad-box-inline); border: 0; border-radius: var(--cherrie-radius-md); background: transparent; color: inherit; font: 400 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); text-align: left; text-decoration: none; box-sizing: border-box; }
 /* 행 안의 단추·입력 칸은 행 안 조작 높이(control-h-row)다. 작은 단추(--sm)도 같다 */
-.ui-list__row { --control-h: var(--control-h-row); --control-icon: var(--control-h-row); }
-.ui-list__row .ui-btn--sm { --_h: var(--control-h-row); }
+.cherrie-list__row { --cherrie-control-h: var(--cherrie-control-h-row); --cherrie-control-icon: var(--cherrie-control-h-row); }
+.cherrie-list__row .cherrie-btn--sm { --_h: var(--cherrie-control-h-row); }
 /* 조작 요소가 든 한 줄 행: 위아래 여백을 (row-h − 1 − control-h-row) ÷ 2(2 · 6 · 11)로 줄여 글자 행과 같은 높이(32 · 44 · 54)로 둔다.
    설명이 있는 두 줄 행은 pad-row-block 그대로다(표의 두 줄 행과 같다) */
-.ui-list__row:has(> .ui-list__actions, > .ui-btn, > .ui-switch, > .ui-check):not(:has(> .ui-list__body > .ui-list__description)) { padding-block: calc((var(--row-h) - 1px - var(--control-h-row)) / 2); }
-a.ui-list__row, button.ui-list__row, .ui-list__row[role="option"] { cursor: pointer; }
+.cherrie-list__row:has(> .cherrie-list__actions, > .cherrie-btn, > .cherrie-switch, > .cherrie-check):not(:has(> .cherrie-list__body > .cherrie-list__description)) { padding-block: calc((var(--cherrie-row-h) - 1px - var(--cherrie-control-h-row)) / 2); }
+a.cherrie-list__row, button.cherrie-list__row, .cherrie-list__row[role="option"] { cursor: pointer; }
 @media (hover: hover) {
-  a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:hover { background: var(--surface-hover); }
+  a.cherrie-list__row:hover, button.cherrie-list__row:hover, .cherrie-list__row[role="option"]:hover { background: var(--cherrie-surface-hover); }
 }
-a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:active { background: var(--surface-pressed); }
-.ui-list__row[aria-selected="true"] { background: var(--accent-soft); }
+a.cherrie-list__row:active, button.cherrie-list__row:active, .cherrie-list__row[role="option"]:active { background: var(--cherrie-surface-pressed); }
+.cherrie-list__row[aria-selected="true"] { background: var(--cherrie-accent-soft); }
 /* 초점 링은 행 안쪽에 그려 이웃 행·구분선에 가려지지 않게 한다 */
-.ui-list__row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.cherrie-list__row:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
 /* 앞 칸 폭은 목록 단위로 같다(--_lead). 목록에 아바타가 하나라도 있으면 가장 큰 아바타 지름이 앞 칸 폭이 되어,
    아이콘 행·앞 표시 없는 행의 제목도 아바타 행의 제목과 같은 x 에서 시작한다. 앞 표시는 칸 왼쪽에 붙어 행의 시작선이 하나다 */
-.ui-list { --_lead: var(--icon-md); }
-.ui-list:has(:where(.ui-list__row > .ui-avatar--sm, .ui-list__leading > .ui-avatar--sm)) { --_lead: var(--space-24); }
-.ui-list:has(:where(.ui-list__row > .ui-avatar, .ui-list__leading > .ui-avatar):not(:where(.ui-avatar--sm, .ui-avatar--lg, .ui-avatar--xl))) { --_lead: var(--space-32); }
-.ui-list:has(:where(.ui-list__row > .ui-avatar--lg, .ui-list__leading > .ui-avatar--lg)) { --_lead: var(--space-40); }
-.ui-list:has(:where(.ui-list__row > .ui-avatar--xl, .ui-list__leading > .ui-avatar--xl)) { --_lead: var(--space-64); }
-.ui-list__leading { display: grid; place-items: center start; flex: none; min-width: var(--_lead); color: var(--text-3); }
+.cherrie-list { --_lead: var(--cherrie-icon-md); }
+.cherrie-list:has(:where(.cherrie-list__row > .cherrie-avatar--sm, .cherrie-list__leading > .cherrie-avatar--sm)) { --_lead: var(--cherrie-space-24); }
+.cherrie-list:has(:where(.cherrie-list__row > .cherrie-avatar, .cherrie-list__leading > .cherrie-avatar):not(:where(.cherrie-avatar--sm, .cherrie-avatar--lg, .cherrie-avatar--xl))) { --_lead: var(--cherrie-space-32); }
+.cherrie-list:has(:where(.cherrie-list__row > .cherrie-avatar--lg, .cherrie-list__leading > .cherrie-avatar--lg)) { --_lead: var(--cherrie-space-40); }
+.cherrie-list:has(:where(.cherrie-list__row > .cherrie-avatar--xl, .cherrie-list__leading > .cherrie-avatar--xl)) { --_lead: var(--cherrie-space-64); }
+.cherrie-list__leading { display: grid; place-items: center start; flex: none; min-width: var(--_lead); color: var(--cherrie-text-3); }
 /* 행에 바로 넣은 아바타도 앞 칸 폭을 채운다(크기가 섞인 목록에서 작은 아바타 뒤에 빈 폭을 둔다).
    지름 --_s 는 avatar.css 가 정한다. avatar.css 없이 목록만 묶으면(--pick ContextMenu 등) 폴백이 앞 칸 폭이라 밀지 않는다 */
-.ui-list__row > .ui-avatar { margin-inline-end: max(0px, calc(var(--_lead) - var(--_s, var(--_lead)))); }
+.cherrie-list__row > .cherrie-avatar { margin-inline-end: max(0px, calc(var(--_lead) - var(--_s, var(--_lead)))); }
 /* 앞 표시가 있는 목록 안의 앞 표시 없는 행: 본문(좁은 폭에서 아래 줄로 내려간 메타·동작도)을 앞 칸 폭 + 칸 사이(--_push)만큼 밀어
    다른 행의 제목과 같은 x 에 둔다. 앞 칸 폭을 아는 목록에서만 민다 — 앞 표시가 모두 아이콘·아바타일 때다.
    앞 칸에 아이콘·아바타가 아닌 요소(사진·썸네일)가 하나라도 있거나 앞 칸이 글자(번호)뿐이면 앞 칸 폭을 알 수 없어 밀지 않고,
    앞 표시 없는 행은 행 시작선(앞 표시의 x)에 선다 */
-.ui-list__row { --_push: 0px; }
-.ui-list:has(:where(.ui-list__leading > :is(.ui-icon, svg, .ui-avatar), .ui-list__row > .ui-avatar)):not(:has(:where(.ui-list__leading > :not(.ui-icon, svg, .ui-avatar)))) .ui-list__row:not(:has(> :is(.ui-list__leading, .ui-avatar, .ui-skeleton, .ui-check, .ui-switch))) { --_push: calc(var(--_lead) + var(--_gap)); }
-.ui-list__row > .ui-list__body:first-child { margin-inline-start: var(--_push); }
+.cherrie-list__row { --_push: 0px; }
+.cherrie-list:has(:where(.cherrie-list__leading > :is(.cherrie-icon, svg, .cherrie-avatar), .cherrie-list__row > .cherrie-avatar)):not(:has(:where(.cherrie-list__leading > :not(.cherrie-icon, svg, .cherrie-avatar)))) .cherrie-list__row:not(:has(> :is(.cherrie-list__leading, .cherrie-avatar, .cherrie-skeleton, .cherrie-check, .cherrie-switch))) { --_push: calc(var(--_lead) + var(--_gap)); }
+.cherrie-list__row > .cherrie-list__body:first-child { margin-inline-start: var(--_push); }
 /* 긴 낱말(이메일·주소)만 넘칠 때 꺾는다. 한국어 낱말은 글자 단위로 꺾지 않는다 */
-.ui-list__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); flex: 1; min-width: 0; overflow-wrap: break-word; }
-.ui-list__title { font-weight: 500; }
-.ui-list__description { color: var(--text-2); font-size: var(--type-body-sm-size); }
+.cherrie-list__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cherrie-space-4); flex: 1; min-width: 0; overflow-wrap: break-word; }
+.cherrie-list__title { font-weight: 500; }
+.cherrie-list__description { color: var(--cherrie-text-2); font-size: var(--cherrie-type-body-sm-size); }
 /* 한 줄 말줄임 변형: 다 못 보여도 되는 제목·설명에만(전체가 누르면 열리는 화면에 있을 때). 전체를 title 말풍선에만 두지 않는다 */
-.ui-list__title--truncate, .ui-list__description--truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cherrie-list__title--truncate, .cherrie-list__description--truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* 오른쪽 메타(시간·수·배지)는 한 덩어리다. 줄어들거나 줄을 바꾸지 않는다 */
-.ui-list__meta { display: inline-flex; flex: none; align-items: center; gap: var(--space-4); white-space: nowrap; color: var(--text-3); font: 400 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); font-variant-numeric: tabular-nums; }
+.cherrie-list__meta { display: inline-flex; flex: none; align-items: center; gap: var(--cherrie-space-4); white-space: nowrap; color: var(--cherrie-text-3); font: 400 var(--cherrie-type-caption-size)/var(--cherrie-type-caption-line) var(--cherrie-font-sans); font-variant-numeric: tabular-nums; }
 /* 설명이 있는 여러 줄 행: 메타를 제목 첫 줄 높이(20px 줄의 가운데)에 맞춘다 */
-.ui-list__row:has(> .ui-list__body > .ui-list__description) > .ui-list__meta { align-self: flex-start; margin-top: var(--space-2); }
+.cherrie-list__row:has(> .cherrie-list__body > .cherrie-list__description) > .cherrie-list__meta { align-self: flex-start; margin-top: var(--cherrie-space-2); }
 /* 앞 표시(아이콘)도 여러 줄 행에서는 제목 첫 줄에 맞춘다. 높은 앞 표시(아바타)는 가운데 그대로 둔다 */
-.ui-list__row:has(> .ui-list__body > .ui-list__description) > .ui-list__leading:not(:has(.ui-avatar)) { align-self: flex-start; }
-.ui-list__actions { display: flex; flex: none; gap: var(--space-4); }
-.ui-list__heading { margin: 0; padding: var(--space-16) var(--space-16) var(--space-8); color: var(--text-3); font: var(--type-overline); }
+.cherrie-list__row:has(> .cherrie-list__body > .cherrie-list__description) > .cherrie-list__leading:not(:has(.cherrie-avatar)) { align-self: flex-start; }
+.cherrie-list__actions { display: flex; flex: none; gap: var(--cherrie-space-4); }
+.cherrie-list__heading { margin: 0; padding: var(--cherrie-space-16) var(--cherrie-space-16) var(--cherrie-space-8); color: var(--cherrie-text-3); font: var(--cherrie-type-overline); }
 /* 상자 밖 묶음 머리는 좌우 여백 없이 절 제목·행 글자와 같은 x 에서 시작한다. 테두리 상자(카드 목록·카드·팝오버·메뉴) 안에서만 행 여백과 같은 들여쓰기를 둔다 */
-.ui-list__heading:not(:is(.ui-list--card, .ui-card, .ui-popover, .ui-menu) *) { padding-inline: 0; }
+.cherrie-list__heading:not(:is(.cherrie-list--card, .cherrie-card, .cherrie-popover, .cherrie-menu) *) { padding-inline: 0; }
 /* 행 사이 구분선은 묶음 안의 선이라 옅은 border-subtle 이다. 카드 목록의 바깥 테두리(border)보다 한 단계 옅다 */
-.ui-list--divided > li + li, .ui-list--divided > .ui-list__row + .ui-list__row { border-top: 1px solid var(--border-subtle); }
-.ui-list--divided .ui-list__row { border-radius: 0; }
+.cherrie-list--divided > li + li, .cherrie-list--divided > .cherrie-list__row + .cherrie-list__row { border-top: 1px solid var(--cherrie-border-subtle); }
+.cherrie-list--divided .cherrie-list__row { border-radius: 0; }
 /* 테두리 상자(카드 목록·카드·팝오버·메뉴) 밖에 놓인 구분선 목록: 행 글자가 절 제목·구분선과 같은 x 에서 시작한다(좌우 안쪽 여백 0).
    쪽 본문뿐 아니라 서랍·대화상자·앱 틀 상세 칸의 본문도 같다(그 틀의 안쪽 여백이 행 여백을 대신한다).
    첫 행 위·끝 행 아래 여백도 빼, 목록 위아래 간격이 절의 다른 덩어리와 같은 간격(gap-block·gap-section) 하나가 되게 한다 */
-.ui-list--divided:not(.ui-list--card):not(:is(.ui-card, .ui-popover, .ui-menu) .ui-list) .ui-list__row { padding-inline: 0; }
-.ui-list--divided:not(.ui-list--card):not(:is(.ui-card, .ui-popover, .ui-menu) .ui-list) > :first-child > .ui-list__row,
-.ui-list--divided:not(.ui-list--card):not(:is(.ui-card, .ui-popover, .ui-menu) .ui-list) > .ui-list__row:first-child { padding-top: 0; }
-.ui-list--divided:not(.ui-list--card):not(:is(.ui-card, .ui-popover, .ui-menu) .ui-list) > :last-child > .ui-list__row,
-.ui-list--divided:not(.ui-list--card):not(:is(.ui-card, .ui-popover, .ui-menu) .ui-list) > .ui-list__row:last-child { padding-bottom: 0; }
-.ui-list--card { padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.cherrie-list--divided:not(.cherrie-list--card):not(:is(.cherrie-card, .cherrie-popover, .cherrie-menu) .cherrie-list) .cherrie-list__row { padding-inline: 0; }
+.cherrie-list--divided:not(.cherrie-list--card):not(:is(.cherrie-card, .cherrie-popover, .cherrie-menu) .cherrie-list) > :first-child > .cherrie-list__row,
+.cherrie-list--divided:not(.cherrie-list--card):not(:is(.cherrie-card, .cherrie-popover, .cherrie-menu) .cherrie-list) > .cherrie-list__row:first-child { padding-top: 0; }
+.cherrie-list--divided:not(.cherrie-list--card):not(:is(.cherrie-card, .cherrie-popover, .cherrie-menu) .cherrie-list) > :last-child > .cherrie-list__row,
+.cherrie-list--divided:not(.cherrie-list--card):not(:is(.cherrie-card, .cherrie-popover, .cherrie-menu) .cherrie-list) > .cherrie-list__row:last-child { padding-bottom: 0; }
+.cherrie-list--card { padding: var(--cherrie-space-4); border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); background: var(--cherrie-surface); }
 /* 구분선 카드 목록은 안쪽 여백 없이 행이 상자 끝까지 닿는다. 선이 상자 가장자리에서 끊기지 않고, 모서리는 상자가 자른다 */
-.ui-list--card.ui-list--divided { padding: 0; overflow: hidden; }
+.cherrie-list--card.cherrie-list--divided { padding: 0; overflow: hidden; }
 /* 나눔 없는 카드 목록은 상자 안쪽 4px 만큼 행 좌우 여백을 덜어, 행 글자가 카드 글자와 같은 x(pad-box-inline)에서 시작한다 */
-.ui-list--card:not(.ui-list--divided) .ui-list__row { padding-inline: calc(var(--pad-box-inline) - var(--space-4)); }
-.ui-list__body .ui-skeleton { width: 100%; }
-@media (max-width: 480px) { .ui-list__row { --_gap: var(--space-8); padding-inline: var(--space-12); } }
+.cherrie-list--card:not(.cherrie-list--divided) .cherrie-list__row { padding-inline: calc(var(--cherrie-pad-box-inline) - var(--cherrie-space-4)); }
+.cherrie-list__body .cherrie-skeleton { width: 100%; }
+@media (max-width: 480px) { .cherrie-list__row { --_gap: var(--cherrie-space-8); padding-inline: var(--cherrie-space-12); } }
 /* 좁은 행: 앞 표시(앞 칸·행에 바로 넣은 아바타) | 본문 두 칸 격자로 바꾸고, 메타·동작은 본문 아래 줄에 본문 시작선을 맞춰 놓는다.
    앞 표시 없는 행을 미는 목록(--_push)에서는 아래 줄 메타·동작도 본문과 같이 민다.
    동작 단추가 있는 행은 420px 미만에서, 짧은 메타(시간·수)만 있는 행은 360px 미만에서 내린다.
    그래서 팝오버(약 380px) 안 알림 목록은 시간이 제목 첫 줄 옆에 남고, 390px 휴대폰 화면(본문 약 358px)에서는 내려간다.
-   앞 표시는 __leading 칸이든 행에 바로 놓인 아바타(> .ui-avatar)든 왼쪽 열에 남는다(아바타가 혼자 한 줄을 차지하지 않는다).
+   앞 표시는 __leading 칸이든 행에 바로 놓인 아바타(> .cherrie-avatar)든 왼쪽 열에 남는다(아바타가 혼자 한 줄을 차지하지 않는다).
    메타와 동작이 함께 있으면 둘은 본문 아래 한 줄에 선다: 메타는 본문 시작선, 동작은 행 끝 */
-@container ui-list (max-width: 419.98px) {
-  .ui-list__row:has(> .ui-list__actions) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; row-gap: var(--space-4); }
-  .ui-list__row:has(> .ui-list__actions):not(:has(> :is(.ui-list__leading, .ui-avatar))) { grid-template-columns: minmax(0, 1fr); }
-  .ui-list__row:has(> .ui-list__actions) > :is(.ui-list__leading, .ui-avatar) { grid-column: 1; grid-row: 1; align-self: start; }
-  .ui-list__row:has(> .ui-list__actions) > :not(.ui-list__leading, .ui-avatar) { grid-column: -2 / -1; margin-inline-start: var(--_push); }
-  .ui-list__row:has(> .ui-list__actions) > .ui-list__body { grid-row: 1; }
-  .ui-list .ui-list__row:has(> .ui-list__actions) > .ui-list__meta { grid-row: 2; justify-self: start; align-self: center; margin-top: 0; }
-  .ui-list__row > .ui-list__actions { justify-self: start; flex-wrap: wrap; margin-top: var(--space-4); }
-  .ui-list__row:has(> .ui-list__meta) > .ui-list__actions { grid-row: 2; justify-self: end; align-self: center; margin-top: 0; }
+@container cherrie-list (max-width: 419.98px) {
+  .cherrie-list__row:has(> .cherrie-list__actions) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; row-gap: var(--cherrie-space-4); }
+  .cherrie-list__row:has(> .cherrie-list__actions):not(:has(> :is(.cherrie-list__leading, .cherrie-avatar))) { grid-template-columns: minmax(0, 1fr); }
+  .cherrie-list__row:has(> .cherrie-list__actions) > :is(.cherrie-list__leading, .cherrie-avatar) { grid-column: 1; grid-row: 1; align-self: start; }
+  .cherrie-list__row:has(> .cherrie-list__actions) > :not(.cherrie-list__leading, .cherrie-avatar) { grid-column: -2 / -1; margin-inline-start: var(--_push); }
+  .cherrie-list__row:has(> .cherrie-list__actions) > .cherrie-list__body { grid-row: 1; }
+  .cherrie-list .cherrie-list__row:has(> .cherrie-list__actions) > .cherrie-list__meta { grid-row: 2; justify-self: start; align-self: center; margin-top: 0; }
+  .cherrie-list__row > .cherrie-list__actions { justify-self: start; flex-wrap: wrap; margin-top: var(--cherrie-space-4); }
+  .cherrie-list__row:has(> .cherrie-list__meta) > .cherrie-list__actions { grid-row: 2; justify-self: end; align-self: center; margin-top: 0; }
   /* 메타 없이 본문 아래 줄 맨 앞으로 내려간 아이콘 단추는 아이콘의 왼쪽 끝을 행 글자의 시작선에 맞춘다(button.css 의 --_flush). 메타와 함께면 동작은 행 끝이라 당기지 않는다 */
-  .ui-list__row:not(:has(> .ui-list__meta)) > .ui-list__actions > :first-child { margin-inline-start: var(--_flush, 0px); }
+  .cherrie-list__row:not(:has(> .cherrie-list__meta)) > .cherrie-list__actions > :first-child { margin-inline-start: var(--_flush, 0px); }
   /* 단추가 본문 아래 줄로 내려간 행은 두 줄 행이라 위아래 여백을 pad-row-block 으로 되돌린다 */
-  .ui-list__row:has(> .ui-list__actions, > .ui-btn, > .ui-switch, > .ui-check):not(:has(> .ui-list__body > .ui-list__description)) { padding-block: var(--pad-row-block); }
+  .cherrie-list__row:has(> .cherrie-list__actions, > .cherrie-btn, > .cherrie-switch, > .cherrie-check):not(:has(> .cherrie-list__body > .cherrie-list__description)) { padding-block: var(--cherrie-pad-row-block); }
 }
-@container ui-list (max-width: 359.98px) {
-  .ui-list__row:has(> .ui-list__meta) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; row-gap: var(--space-4); }
-  .ui-list__row:has(> .ui-list__meta):not(:has(> :is(.ui-list__leading, .ui-avatar))) { grid-template-columns: minmax(0, 1fr); }
-  .ui-list__row:has(> .ui-list__meta) > :is(.ui-list__leading, .ui-avatar) { grid-column: 1; grid-row: 1; align-self: start; }
-  .ui-list__row:has(> .ui-list__meta) > :not(.ui-list__leading, .ui-avatar) { grid-column: -2 / -1; margin-inline-start: var(--_push); }
-  .ui-list__row > .ui-list__meta, .ui-list__row:has(> .ui-list__body > .ui-list__description) > .ui-list__meta { justify-self: start; align-self: auto; margin-top: 0; }
+@container cherrie-list (max-width: 359.98px) {
+  .cherrie-list__row:has(> .cherrie-list__meta) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; row-gap: var(--cherrie-space-4); }
+  .cherrie-list__row:has(> .cherrie-list__meta):not(:has(> :is(.cherrie-list__leading, .cherrie-avatar))) { grid-template-columns: minmax(0, 1fr); }
+  .cherrie-list__row:has(> .cherrie-list__meta) > :is(.cherrie-list__leading, .cherrie-avatar) { grid-column: 1; grid-row: 1; align-self: start; }
+  .cherrie-list__row:has(> .cherrie-list__meta) > :not(.cherrie-list__leading, .cherrie-avatar) { grid-column: -2 / -1; margin-inline-start: var(--_push); }
+  .cherrie-list__row > .cherrie-list__meta, .cherrie-list__row:has(> .cherrie-list__body > .cherrie-list__description) > .cherrie-list__meta { justify-self: start; align-self: auto; margin-top: 0; }
   /* 동작과 한 줄을 나눠 쓰는 시간은 동작 단추와 가운데를 맞춘다(위로 붙으면 시간과 단추가 다른 높이에 선다) */
-  .ui-list .ui-list__row:has(> .ui-list__actions) > .ui-list__meta { align-self: center; }
+  .cherrie-list .cherrie-list__row:has(> .cherrie-list__actions) > .cherrie-list__meta { align-self: center; }
 }
 
-/* 휴대폰 끝까지 쓰기: 화면 폭 600px 미만에서 카드 목록은 바깥 상자를 버리고 쪽 여백(--page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
+/* 휴대폰 끝까지 쓰기: 화면 폭 600px 미만에서 카드 목록은 바깥 상자를 버리고 쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
    좌우 테두리·모서리·안쪽 여백을 없애고 위·아래 선만 border-subtle 로 남긴다. 바탕은 페이지 바탕(bg)이다.
    행의 좌우 여백이 쪽 여백과 같아져 행 글자가 쪽 제목과 같은 선에서 시작한다.
    카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 data-bleed="off" 안에서는 상자 그대로다 */
 @media (max-width: 599.98px) {
-  .ui-list--card:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) {
-    margin-inline: calc(-1 * var(--page-gutter)); padding-inline: 0; border-inline: 0; border-radius: 0; border-block-color: var(--border-subtle); background: var(--bg);
+  .cherrie-list--card:not(:is(.cherrie-card, .cherrie-dialog, .cherrie-drawer, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) {
+    margin-inline: calc(-1 * var(--cherrie-page-gutter)); padding-inline: 0; border-inline: 0; border-radius: 0; border-block-color: var(--cherrie-border-subtle); background: var(--cherrie-bg);
   }
-  .ui-list--card:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) .ui-list__row {
-    padding-inline: var(--page-gutter); border-radius: 0;
+  .cherrie-list--card:not(:is(.cherrie-card, .cherrie-dialog, .cherrie-drawer, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) .cherrie-list__row {
+    padding-inline: var(--cherrie-page-gutter); border-radius: 0;
   }
 }

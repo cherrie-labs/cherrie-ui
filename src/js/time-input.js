@@ -1,24 +1,24 @@
 /* TimeInput — 시각 칸. 직접 입력(14:30 · 오후 2:30)하거나 간격 목록에서 고른다. 폼 값은 HH:MM 이다.
-   <div class="ui-field ui-time-input" data-ui="time-input" data-name="start" data-value="14:30"
+   <div class="cherrie-field cherrie-time-input" data-cherrie="time-input" data-name="start" data-value="14:30"
         data-step="30" data-min="09:00" data-max="18:00" data-hour12>
-     <label class="ui-field__label" for="start">시작 시각</label>
-     <input class="ui-input" id="start">
+     <label class="cherrie-field__label" for="start">시작 시각</label>
+     <input class="cherrie-input" id="start">
    </div>
-   명령형: Armatura.timeInput.get(el) → {getValue, setValue, setOptions, open, close, setDisabled, setReadOnly}. */
+   명령형: Cherrie.timeInput.get(el) → {getValue, setValue, setOptions, open, close, setDisabled, setReadOnly}. */
 (() => {
   const inst = new WeakMap();
   let U;
 
   function setup(host) {
-    U = Armatura.dateUtil;
+    U = Cherrie.dateUtil;
     const d = host.dataset;
 
     let input = host.querySelector("input:not([type=hidden])");
     if (!input) { input = document.createElement("input"); host.appendChild(input); }
-    input.classList.add("ui-input");
+    input.classList.add("cherrie-input");
     input.type = "text"; input.autocomplete = "off"; input.spellcheck = false;
-    if (!input.id) input.id = U.uid("ui-time");
-    const label = host.querySelector(".ui-field__label");
+    if (!input.id) input.id = U.uid("cherrie-time");
+    const label = host.querySelector(".cherrie-field__label");
     if (label && !label.getAttribute("for")) label.setAttribute("for", input.id);
 
     const ownName = input.getAttribute("name");
@@ -29,25 +29,25 @@
     host.appendChild(hidden);
 
     const box = document.createElement("div");
-    box.className = "ui-input-wrap ui-time-input__box";
+    box.className = "cherrie-input-wrap cherrie-time-input__box";
     input.parentNode.insertBefore(box, input);
     box.appendChild(input);
 
-    const openBtn = U.button("ui-time-input__open", "clock", "시각 목록 열기");
+    const openBtn = U.button("cherrie-time-input__open", "clock", "시각 목록 열기");
     openBtn.tabIndex = -1;
     box.appendChild(openBtn);
 
     const pop = document.createElement("div");
-    pop.className = "ui-popover ui-time-input__pop";
+    pop.className = "cherrie-popover cherrie-time-input__pop";
     pop.hidden = true;
     const list = document.createElement("ul");
-    list.className = "ui-time-input__list";
-    list.id = U.uid("ui-time-list");
+    list.className = "cherrie-time-input__list";
+    list.id = U.uid("cherrie-time-list");
     list.setAttribute("role", "listbox");
     list.setAttribute("aria-label", `${label ? `${label.textContent.replace(/\(선택\)/, "").trim()} ` : ""}시각 목록`);
     pop.appendChild(list);
     box.appendChild(pop);
-    Armatura.init(box);
+    Cherrie.init(box);
 
     input.setAttribute("role", "combobox");
     input.setAttribute("aria-autocomplete", "none");
@@ -80,7 +80,7 @@
     }
     function emit() {
       hidden.dispatchEvent(new Event("change", { bubbles: true }));
-      host.dispatchEvent(new CustomEvent("ui-time-input:change", { bubbles: true, detail: { value } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ host.dispatchEvent(new CustomEvent("time-input:change", { bubbles: true, detail: { value } }));
+      host.dispatchEvent(new CustomEvent("cherrie-time-input:change", { bubbles: true, detail: { value } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ host.dispatchEvent(new CustomEvent("time-input:change", { bubbles: true, detail: { value } }));
     }
     function set(hhmm, notify) {
       const changed = hhmm !== value;
@@ -119,7 +119,7 @@
       let h = "";
       for (let m = start; m <= to; m += st) {
         const hhmm = U.toHHMM(Math.floor(m / 60), m % 60);
-        h += `<li role="option" class="ui-time-input__option" id="${list.id}-${m}" data-value="${hhmm}" aria-selected="false">${U.formatTime({ h: Math.floor(m / 60), m: m % 60 }, hour12())}</li>`;
+        h += `<li role="option" class="cherrie-time-input__option" id="${list.id}-${m}" data-value="${hhmm}" aria-selected="false">${U.formatTime({ h: Math.floor(m / 60), m: m % 60 }, hour12())}</li>`;
       }
       list.innerHTML = h;
     }
@@ -154,7 +154,7 @@
         build();
         markSelected();
         let base = value;
-        if (!base) { const n = Armatura.now(); base = U.toHHMM(n.getHours(), n.getMinutes()); }
+        if (!base) { const n = Cherrie.now(); base = U.toHHMM(n.getHours(), n.getMinutes()); }
         const target = nearest(base);
         setActive(target, false);
         if (target) list.scrollTop = Math.max(0, target.offsetTop - list.clientHeight / 2 + target.offsetHeight / 2);
@@ -265,13 +265,13 @@
   }
 
   function get(idOrEl) {
-    const el = Armatura.byId(idOrEl);
-    if (el && !inst.get(el)) Armatura.init(el.parentNode || document);
+    const el = Cherrie.byId(idOrEl);
+    if (el && !inst.get(el)) Cherrie.init(el.parentNode || document);
     return el && inst.get(el);
   }
 
-  Promise.resolve().then(() => { Armatura.register("time-input", setup); });
-  Armatura.timeInput = {
+  Promise.resolve().then(() => { Cherrie.register("time-input", setup); });
+  Cherrie.timeInput = {
     get,
     open(id) { const a = get(id); a && a.open(); },
     close(id) { const a = get(id); a && a.close(); }

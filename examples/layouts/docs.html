@@ -10,117 +10,117 @@
 <link rel="stylesheet" href="assets/recipe.css">
 <script src="assets/recipe.js"></script>
 </head>
-<body class="ui-root">
-<a class="ui-skip" href="#main">본문으로 건너뛰기</a>
+<body class="cherrie-root">
+<a class="cherrie-skip" href="#main">본문으로 건너뛰기</a>
 <!-- 사이트형 + 문서 쪽: 창이 스크롤하고(data-scroll="page") 막대가 끝에서 끝까지 위에 붙는다. 탐색 나무는 1024px(틀 폭) 미만에서 서랍이 된다(data-fold-at="lg").
      쪽은 본문 영역 안의 틀(data-arrange="read")이다. 목차(aside)는 쪽 머리 높이에서 시작해 본문 옆에 붙어 따라오고, 쪽 틀이 896px 보다 좁으면 쪽 머리 아래로 내려온다(data-fold="stack") -->
-<div class="ui-frame" data-scroll="page">
+<div class="cherrie-frame" data-scroll="page">
   <header data-region="head" data-surface="base" data-line="bottom">
-    <div class="ui-lines" data-pad="0" data-max="none">
-      <div class="ui-cluster ui-cluster--between ui-cluster--nowrap rc-bar">
-        <div class="ui-cluster ui-cluster--nowrap">
-          <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-flush-start" data-frame-open popovertarget="docs-nav" aria-label="메뉴 열기"><i class="ui-icon" data-icon="list"></i></button>
+    <div class="cherrie-lines" data-pad="0" data-max="none">
+      <div class="cherrie-cluster cherrie-cluster--between cherrie-cluster--nowrap rc-bar">
+        <div class="cherrie-cluster cherrie-cluster--nowrap">
+          <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-flush-start" data-frame-open popovertarget="docs-nav" aria-label="메뉴 열기"><i class="cherrie-icon" data-icon="list"></i></button>
           <p class="rc-title">Armatura</p>
         </div>
-        <div class="ui-cluster ui-cluster--nowrap">
-          <nav class="ui-cluster ui-cluster--nowrap" data-when="wide" aria-label="구역"><a class="ui-btn ui-btn--text" href="#">기초</a><a class="ui-btn ui-btn--text" href="#">부품</a><a class="ui-btn ui-btn--text" href="#">조립</a><a class="ui-btn ui-btn--text" href="#">변경 기록</a></nav>
-          <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">검색</button>
+        <div class="cherrie-cluster cherrie-cluster--nowrap">
+          <nav class="cherrie-cluster cherrie-cluster--nowrap" data-when="wide" aria-label="구역"><a class="cherrie-btn cherrie-btn--text" href="#">기초</a><a class="cherrie-btn cherrie-btn--text" href="#">부품</a><a class="cherrie-btn cherrie-btn--text" href="#">조립</a><a class="cherrie-btn cherrie-btn--text" href="#">변경 기록</a></nav>
+          <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">검색</button>
         </div>
       </div>
     </div>
   </header>
   <nav data-region="nav" id="docs-nav" popover data-fold-at="lg" data-surface="side" aria-label="문서 탐색">
-    <div class="ui-sidebar">
-      <div class="ui-sidebar__group">
-        <p class="ui-sidebar__group-title">시작하기</p>
-        <ul class="ui-sidebar__list">
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">설치</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">첫 화면</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">테마 고르기</span></a></li>
+    <div class="cherrie-sidebar">
+      <div class="cherrie-sidebar__group">
+        <p class="cherrie-sidebar__group-title">시작하기</p>
+        <ul class="cherrie-sidebar__list">
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">설치</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">첫 화면</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">테마 고르기</span></a></li>
         </ul>
       </div>
-      <div class="ui-sidebar__group">
-        <p class="ui-sidebar__group-title">기초</p>
-        <ul class="ui-sidebar__list">
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">색</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">글자</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">간격과 밀도</span></a></li>
-          <li><a class="ui-sidebar__item" href="#" aria-current="page"><span class="ui-sidebar__label">레이아웃</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">움직임</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">모양</span></a></li>
+      <div class="cherrie-sidebar__group">
+        <p class="cherrie-sidebar__group-title">기초</p>
+        <ul class="cherrie-sidebar__list">
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">색</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">글자</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">간격과 밀도</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><span class="cherrie-sidebar__label">레이아웃</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">움직임</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">모양</span></a></li>
         </ul>
       </div>
-      <div class="ui-sidebar__group">
-        <p class="ui-sidebar__group-title">부품</p>
-        <ul class="ui-sidebar__list">
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">단추</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">입력 칸</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">표</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">목록</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">대화상자</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">서랍</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">알림</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">탭</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">메뉴</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">목차</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">쪽 넘김</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">달력</span></a></li>
+      <div class="cherrie-sidebar__group">
+        <p class="cherrie-sidebar__group-title">부품</p>
+        <ul class="cherrie-sidebar__list">
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">단추</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">입력 칸</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">표</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">목록</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">대화상자</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">서랍</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">알림</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">탭</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">메뉴</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">목차</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">쪽 넘김</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">달력</span></a></li>
         </ul>
       </div>
-      <div class="ui-sidebar__group">
-        <p class="ui-sidebar__group-title">조립</p>
-        <ul class="ui-sidebar__list">
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">앱형</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">사이트형</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">읽는 쪽</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">띠 쪽</span></a></li>
+      <div class="cherrie-sidebar__group">
+        <p class="cherrie-sidebar__group-title">조립</p>
+        <ul class="cherrie-sidebar__list">
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">앱형</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">사이트형</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">읽는 쪽</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">띠 쪽</span></a></li>
         </ul>
       </div>
     </div>
   </nav>
   <main data-region="main" id="main" tabindex="-1">
-    <div class="ui-lines">
-      <div class="ui-frame" data-arrange="read">
-        <header data-region="head" class="ui-page-header">
-          <div class="ui-page-header__row"><h1 class="ui-page-header__title">레이아웃</h1></div>
-          <p class="ui-page-header__desc">영역 틀과 폭 선으로 화면의 칸과 여백을 정합니다.</p>
+    <div class="cherrie-lines">
+      <div class="cherrie-frame" data-arrange="read">
+        <header data-region="head" class="cherrie-page-header">
+          <div class="cherrie-page-header__row"><h1 class="cherrie-page-header__title">레이아웃</h1></div>
+          <p class="cherrie-page-header__desc">영역 틀과 폭 선으로 화면의 칸과 여백을 정합니다.</p>
         </header>
         <div data-region="main">
-          <div class="ui-stack ui-stack--section">
-          <section class="ui-stack ui-stack--block" aria-labelledby="d-areas">
-            <h2 class="ui-section__title" id="d-areas">영역 여섯</h2>
-            <div class="ui-prose"><p>영역 틀은 머리 · 탐색 · 목록 · 본문 · 옆 칸 · 아래 줄 여섯 영역을 한 격자에 놓는다. 배치는 영역이 걸치는 칸만 다르다.</p><p>본문 문단은 글 폭에서 멈춘다. 표 · 코드 · 견본은 본문 칸 끝까지 쓰고, 옆의 목차 칸을 넘지 않는다.</p></div>
-            <div class="ui-card" role="img" aria-label="영역 여섯 견본 자리"><div class="rc-chart"></div></div>
-            <div class="ui-prose"><p>스크롤해도 목차는 제 칸에 머물고, 막대 아래 쪽 위 여백만큼 내려온 자리에 붙는다.</p><p>목차 칸이 접히는 폭은 이 쪽 틀의 폭 896px이다. 본문 608, 사이 48, 목차 240을 더한 값이다.</p></div>
+          <div class="cherrie-stack cherrie-stack--section">
+          <section class="cherrie-stack cherrie-stack--block" aria-labelledby="d-areas">
+            <h2 class="cherrie-section__title" id="d-areas">영역 여섯</h2>
+            <div class="cherrie-prose"><p>영역 틀은 머리 · 탐색 · 목록 · 본문 · 옆 칸 · 아래 줄 여섯 영역을 한 격자에 놓는다. 배치는 영역이 걸치는 칸만 다르다.</p><p>본문 문단은 글 폭에서 멈춘다. 표 · 코드 · 견본은 본문 칸 끝까지 쓰고, 옆의 목차 칸을 넘지 않는다.</p></div>
+            <div class="cherrie-card" role="img" aria-label="영역 여섯 견본 자리"><div class="rc-chart"></div></div>
+            <div class="cherrie-prose"><p>스크롤해도 목차는 제 칸에 머물고, 막대 아래 쪽 위 여백만큼 내려온 자리에 붙는다.</p><p>목차 칸이 접히는 폭은 이 쪽 틀의 폭 896px이다. 본문 608, 사이 48, 목차 240을 더한 값이다.</p></div>
           </section>
-          <section class="ui-stack ui-stack--block" aria-labelledby="d-fold">
-            <h2 class="ui-section__title" id="d-fold">접기</h2>
-            <div class="ui-prose"><p>접는 기준은 화면이 아니라 틀 상자의 폭이다. 막대의 메뉴 단추와 탐색 칸이 같은 폭에서 바뀐다.</p><p>본문 문단은 글 폭에서 멈춘다. 표 · 코드 · 견본은 본문 칸 끝까지 쓰고, 옆의 목차 칸을 넘지 않는다.</p></div>
-            <div class="ui-card" role="img" aria-label="접기 견본 자리"><div class="rc-chart"></div></div>
-            <div class="ui-prose"><p>스크롤해도 목차는 제 칸에 머물고, 막대 아래 쪽 위 여백만큼 내려온 자리에 붙는다.</p><p>목차 칸이 접히는 폭은 이 쪽 틀의 폭 896px이다. 본문 608, 사이 48, 목차 240을 더한 값이다.</p></div>
+          <section class="cherrie-stack cherrie-stack--block" aria-labelledby="d-fold">
+            <h2 class="cherrie-section__title" id="d-fold">접기</h2>
+            <div class="cherrie-prose"><p>접는 기준은 화면이 아니라 틀 상자의 폭이다. 막대의 메뉴 단추와 탐색 칸이 같은 폭에서 바뀐다.</p><p>본문 문단은 글 폭에서 멈춘다. 표 · 코드 · 견본은 본문 칸 끝까지 쓰고, 옆의 목차 칸을 넘지 않는다.</p></div>
+            <div class="cherrie-card" role="img" aria-label="접기 견본 자리"><div class="rc-chart"></div></div>
+            <div class="cherrie-prose"><p>스크롤해도 목차는 제 칸에 머물고, 막대 아래 쪽 위 여백만큼 내려온 자리에 붙는다.</p><p>목차 칸이 접히는 폭은 이 쪽 틀의 폭 896px이다. 본문 608, 사이 48, 목차 240을 더한 값이다.</p></div>
           </section>
-          <section class="ui-stack ui-stack--block" aria-labelledby="d-lines">
-            <h2 class="ui-section__title" id="d-lines">폭 선</h2>
-            <div class="ui-prose"><p>쪽 여백과 본문 최대 폭은 폭 선 한 곳이 정한다. 띠는 끝까지 붙는 폭 선 안의 폭 선이다.</p><p>본문 문단은 글 폭에서 멈춘다. 표 · 코드 · 견본은 본문 칸 끝까지 쓰고, 옆의 목차 칸을 넘지 않는다.</p></div>
-            <div class="ui-card" role="img" aria-label="폭 선 견본 자리"><div class="rc-chart"></div></div>
-            <div class="ui-prose"><p>스크롤해도 목차는 제 칸에 머물고, 막대 아래 쪽 위 여백만큼 내려온 자리에 붙는다.</p><p>목차 칸이 접히는 폭은 이 쪽 틀의 폭 896px이다. 본문 608, 사이 48, 목차 240을 더한 값이다.</p></div>
+          <section class="cherrie-stack cherrie-stack--block" aria-labelledby="d-lines">
+            <h2 class="cherrie-section__title" id="d-lines">폭 선</h2>
+            <div class="cherrie-prose"><p>쪽 여백과 본문 최대 폭은 폭 선 한 곳이 정한다. 띠는 끝까지 붙는 폭 선 안의 폭 선이다.</p><p>본문 문단은 글 폭에서 멈춘다. 표 · 코드 · 견본은 본문 칸 끝까지 쓰고, 옆의 목차 칸을 넘지 않는다.</p></div>
+            <div class="cherrie-card" role="img" aria-label="폭 선 견본 자리"><div class="rc-chart"></div></div>
+            <div class="cherrie-prose"><p>스크롤해도 목차는 제 칸에 머물고, 막대 아래 쪽 위 여백만큼 내려온 자리에 붙는다.</p><p>목차 칸이 접히는 폭은 이 쪽 틀의 폭 896px이다. 본문 608, 사이 48, 목차 240을 더한 값이다.</p></div>
           </section>
-          <section class="ui-stack ui-stack--block" aria-labelledby="d-stick">
-            <h2 class="ui-section__title" id="d-stick">붙기</h2>
-            <div class="ui-prose"><p>붙는 요소는 틀이 내보낸 가려지는 높이 아래에 붙는다. 창이 스크롤하면 막대 높이, 영역이 스크롤하면 0이다.</p><p>본문 문단은 글 폭에서 멈춘다. 표 · 코드 · 견본은 본문 칸 끝까지 쓰고, 옆의 목차 칸을 넘지 않는다.</p></div>
-            <div class="ui-card" role="img" aria-label="붙기 견본 자리"><div class="rc-chart"></div></div>
-            <div class="ui-prose"><p>스크롤해도 목차는 제 칸에 머물고, 막대 아래 쪽 위 여백만큼 내려온 자리에 붙는다.</p><p>목차 칸이 접히는 폭은 이 쪽 틀의 폭 896px이다. 본문 608, 사이 48, 목차 240을 더한 값이다.</p></div>
+          <section class="cherrie-stack cherrie-stack--block" aria-labelledby="d-stick">
+            <h2 class="cherrie-section__title" id="d-stick">붙기</h2>
+            <div class="cherrie-prose"><p>붙는 요소는 틀이 내보낸 가려지는 높이 아래에 붙는다. 창이 스크롤하면 막대 높이, 영역이 스크롤하면 0이다.</p><p>본문 문단은 글 폭에서 멈춘다. 표 · 코드 · 견본은 본문 칸 끝까지 쓰고, 옆의 목차 칸을 넘지 않는다.</p></div>
+            <div class="cherrie-card" role="img" aria-label="붙기 견본 자리"><div class="rc-chart"></div></div>
+            <div class="cherrie-prose"><p>스크롤해도 목차는 제 칸에 머물고, 막대 아래 쪽 위 여백만큼 내려온 자리에 붙는다.</p><p>목차 칸이 접히는 폭은 이 쪽 틀의 폭 896px이다. 본문 608, 사이 48, 목차 240을 더한 값이다.</p></div>
           </section>
           </div>
         </div>
         <aside data-region="aside" data-fold="stack" aria-label="이 쪽의 목차">
-          <nav class="ui-toc" data-ui="toc" data-stick aria-label="이 쪽 목차" style="--stick-gap: var(--page-pad-top)">
-            <p class="ui-toc__title">이 쪽 목차</p>
-            <ol class="ui-toc__list">
-              <li><a class="ui-toc__link" href="#d-areas">영역 여섯</a></li>
-              <li><a class="ui-toc__link" href="#d-fold">접기</a></li>
-              <li><a class="ui-toc__link" href="#d-lines">폭 선</a></li>
-              <li><a class="ui-toc__link" href="#d-stick">붙기</a></li>
+          <nav class="cherrie-toc" data-cherrie="toc" data-stick aria-label="이 쪽 목차" style="--cherrie-stick-gap: var(--cherrie-page-pad-top)">
+            <p class="cherrie-toc__title">이 쪽 목차</p>
+            <ol class="cherrie-toc__list">
+              <li><a class="cherrie-toc__link" href="#d-areas">영역 여섯</a></li>
+              <li><a class="cherrie-toc__link" href="#d-fold">접기</a></li>
+              <li><a class="cherrie-toc__link" href="#d-lines">폭 선</a></li>
+              <li><a class="cherrie-toc__link" href="#d-stick">붙기</a></li>
             </ol>
           </nav>
         </aside>

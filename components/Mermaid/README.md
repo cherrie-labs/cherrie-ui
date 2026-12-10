@@ -12,12 +12,12 @@ Mermaid 문법으로 쓴 흐름도·시퀀스·상태도를 그리는 틀이다.
 
 ## 렌더 순서
 
-1. **Armatura 렌더 먼저.** 원문이 흐름도·상태도·시퀀스의 지원 문법이면 `Armatura.diagram.fromMermaid` 가 [Diagram](../Diagram/README.md) 규칙대로 직접 그린다(라이브러리 없이, 지원 문법과 무시하는 문법은 Diagram README). 이 틀의 「다이어그램/원문」 탭·확대·축소·맞추기·원문 복사는 두 렌더에서 똑같이 동작한다. Armatura 렌더는 클래스로 칠해서 테마가 바뀌어도 다시 그리지 않는다. 처음에는 상자 폭에 맞추되 두 렌더 모두 70%까지만 저절로 줄인다(상자 글자 13px가 9px 남짓). 그보다 더 줄여야 들어가는 넓은 그림은 100%로 두고(글자를 읽을 수 있는 크기로) 스크롤하며, 「화면에 맞추기」를 누르면 그때는 끝까지 줄인다. 그래서 390px 화면에서 조금 넓은 상태도가 이름표가 잘린 채 열리지 않는다.
+1. **Armatura 렌더 먼저.** 원문이 흐름도·상태도·시퀀스의 지원 문법이면 `Cherrie.diagram.fromMermaid` 가 [Diagram](../Diagram/README.md) 규칙대로 직접 그린다(라이브러리 없이, 지원 문법과 무시하는 문법은 Diagram README). 이 틀의 「다이어그램/원문」 탭·확대·축소·맞추기·원문 복사는 두 렌더에서 똑같이 동작한다. Armatura 렌더는 클래스로 칠해서 테마가 바뀌어도 다시 그리지 않는다. 처음에는 상자 폭에 맞추되 두 렌더 모두 70%까지만 저절로 줄인다(상자 글자 13px가 9px 남짓). 그보다 더 줄여야 들어가는 넓은 그림은 100%로 두고(글자를 읽을 수 있는 크기로) 스크롤하며, 「화면에 맞추기」를 누르면 그때는 끝까지 줄인다. 그래서 390px 화면에서 조금 넓은 상태도가 이름표가 잘린 채 열리지 않는다.
 2. **지원 밖이거나 읽지 못하면 Mermaid 렌더.** 간트·파이 같은 종류, 지원하지 않는 문법, ELK 를 불러오지 못한 경우가 여기로 온다. 아래 「겉모양」 이하는 이 렌더 이야기다.
 3. **강제.** `data-renderer="mermaid"` 를 주면 1번을 건너뛰고 Mermaid 로 그린다. 어느 쪽이 그렸는지는 `data-renderer-used` 속성에 `armatura` 또는 `mermaid` 로 남는다.
 
 ```html
-<figure data-ui="mermaid" data-renderer="mermaid" data-title="강제 Mermaid">…</figure>
+<figure data-cherrie="mermaid" data-renderer="mermaid" data-title="강제 Mermaid">…</figure>
 ```
 
 Armatura 렌더가 쓰는 ELK 는 무거워서 흐름도·상태도를 처음 그릴 때만 불러온다.
@@ -25,7 +25,7 @@ Armatura 렌더가 쓰는 ELK 는 무거워서 흐름도·상태도를 처음 �
 ## 마크업
 
 ```html
-<figure data-ui="mermaid" data-title="주문 조회 경로">
+<figure data-cherrie="mermaid" data-title="주문 조회 경로">
   <script type="text/plain" data-mermaid-src>
     flowchart LR
       accTitle: 주문 조회 경로
@@ -62,14 +62,14 @@ flowchart LR
 
 ## 행동
 
-- `data-ui="mermaid"` 가 `window.mermaid` 를 `securityLevel: 'strict'`, `theme: 'base'` 로 초기화한다. `themeVariables` 는 지금 계산된 CSS 변수(`--surface`, `--text`, `--border-strong`, `--font-sans` 등)에서 읽는다.
+- `data-cherrie="mermaid"` 가 `window.mermaid` 를 `securityLevel: 'strict'`, `theme: 'base'` 로 초기화한다. `themeVariables` 는 지금 계산된 CSS 변수(`--cherrie-surface`, `--cherrie-text`, `--cherrie-border-strong`, `--cherrie-font-sans` 등)에서 읽는다.
 - 화면에 들어올 때 그린다(IntersectionObserver). 그리는 중에는 Skeleton 이 보인다. 틀의 `data-state` 가 `idle`(아직 안 그림)·`loading`(그리는 중)·`drawn`(그림)·`error`(문법 오류) 중 지금 상태를 알린다. 캡처 도구는 `idle` 인 틀을 `__armaturaMermaid.redraw()` 로 그리게 하고 `drawn`·`error` 가 될 때까지 기다린다.
 - `data-theme` 이 바뀌면 다시 그린다.
 - 그림 `svg`는 `role="img"`다. 원문에 `accTitle`·`accDescr` 가 있으면 라이브러리가 단 제목·설명 연결을 쓰고, 없으면 `data-title` 로 `aria-label` 을 단다.
 - 그림 밑 설명(`figcaption`)은 `data-caption` 이 먼저이고, 없으면 `accDescr` 문장이다. 둘 다 없으면 만들지 않는다.
 - 확대·축소는 25%씩(25~300%), 맞추기는 상자 폭에 맞춘다. 상자보다 넓으면 상자 안에서 스크롤한다. 그림에 포커스를 두고 `+`·`-`·`0` 으로도 바꾼다.
 - 문법 오류는 Alert danger 모양 상자에 오류 메시지와 원문 줄 번호를 보인다. 「원문」 탭은 항상 열린다.
-- 탭은 좌우 방향키로 옮긴다. 명령형으로는 `Armatura.mermaid.create(source, {title})` 가 요소를 만든다.
+- 탭은 좌우 방향키로 옮긴다. 명령형으로는 `Cherrie.mermaid.create(source, {title})` 가 요소를 만든다.
 
 ## 움직임
 
@@ -89,7 +89,7 @@ flowchart LR
 - 엄격 모드(strict)를 유지한다.
 
 ```html
-<figure class="ui-code-block"><pre><code>flowchart LR
+<figure class="cherrie-code-block"><pre><code>flowchart LR
   accTitle: 주문 승인 흐름
   A[주문] --> B{재고 있음?}
   B -- 예 --> C[출고]
@@ -104,7 +104,7 @@ flowchart LR
 - 발표·문서의 대표 그림을 머메이드로 두지 않는다. Diagram 으로 다시 그린다.
 
 ```html
-<figure class="ui-code-block"><pre><code>flowchart LR
+<figure class="cherrie-code-block"><pre><code>flowchart LR
   A[주문] --> B[출고]
   style A fill:#ffd400
   style B fill:#00b3a4</code></pre></figure>

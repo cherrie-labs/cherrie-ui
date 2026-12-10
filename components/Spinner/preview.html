@@ -9,40 +9,40 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-24); }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
-  .pv-fill { display: grid; place-items: center; height: 96px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-stack { display: grid; gap: var(--cherrie-space-24); }
+  .pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); margin-bottom: var(--cherrie-space-8); }
+  .pv-fill { display: grid; place-items: center; height: 96px; border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); background: var(--cherrie-surface); }
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
-  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Spinner.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-stack">
   <section data-example="크기">
     <div class="pv-cap">크기 — 16 · 20 · 24 · 32</div>
-    <div class="ui-cluster ui-cluster--24 ui-text--muted">
-      <span role="status"><span class="ui-spinner" aria-hidden="true"></span><span class="ui-sr-only">불러오는 중</span></span>
-      <span role="status"><span class="ui-spinner ui-spinner--md" aria-hidden="true"></span><span class="ui-sr-only">불러오는 중</span></span>
-      <span role="status"><span class="ui-spinner ui-spinner--lg" aria-hidden="true"></span><span class="ui-sr-only">불러오는 중</span></span>
-      <span role="status"><span class="ui-spinner ui-spinner--xl" aria-hidden="true"></span><span class="ui-sr-only">불러오는 중</span></span>
+    <div class="cherrie-cluster cherrie-cluster--24 cherrie-text--muted">
+      <span role="status"><span class="cherrie-spinner" aria-hidden="true"></span><span class="cherrie-sr-only">불러오는 중</span></span>
+      <span role="status"><span class="cherrie-spinner cherrie-spinner--md" aria-hidden="true"></span><span class="cherrie-sr-only">불러오는 중</span></span>
+      <span role="status"><span class="cherrie-spinner cherrie-spinner--lg" aria-hidden="true"></span><span class="cherrie-sr-only">불러오는 중</span></span>
+      <span role="status"><span class="cherrie-spinner cherrie-spinner--xl" aria-hidden="true"></span><span class="cherrie-sr-only">불러오는 중</span></span>
     </div>
   </section>
   <section data-example="강조색">
     <div class="pv-cap">강조색</div>
-    <div class="ui-cluster ui-cluster--24 ui-text--muted">
-      <span role="status"><span class="ui-spinner ui-spinner--lg ui-spinner--accent" aria-hidden="true"></span><span class="ui-sr-only">불러오는 중</span></span>
-      <span role="status"><span class="ui-spinner ui-spinner--xl ui-spinner--accent" aria-hidden="true"></span><span class="ui-sr-only">불러오는 중</span></span>
+    <div class="cherrie-cluster cherrie-cluster--24 cherrie-text--muted">
+      <span role="status"><span class="cherrie-spinner cherrie-spinner--lg cherrie-spinner--accent" aria-hidden="true"></span><span class="cherrie-sr-only">불러오는 중</span></span>
+      <span role="status"><span class="cherrie-spinner cherrie-spinner--xl cherrie-spinner--accent" aria-hidden="true"></span><span class="cherrie-sr-only">불러오는 중</span></span>
     </div>
   </section>
   <section data-example="글자와 함께">
     <div class="pv-cap">글자와 함께</div>
     <div class="pv-fill">
-      <span class="ui-loading" role="status"><span class="ui-spinner ui-spinner--md ui-spinner--accent" aria-hidden="true"></span>불러오는 중</span>
+      <span class="cherrie-loading" role="status"><span class="cherrie-spinner cherrie-spinner--md cherrie-spinner--accent" aria-hidden="true"></span>불러오는 중</span>
     </div>
   </section>
 </div>

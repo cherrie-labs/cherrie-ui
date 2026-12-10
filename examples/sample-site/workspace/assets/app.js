@@ -1,12 +1,12 @@
 /* 네 화면이 함께 쓰는 조각: 주소 값(시나리오·팀), 데이터 불러오기(불러오는 중·오류), 사이드바 개수,
-   상태·우선순위·담당자·마감일·라벨을 그리는 함수. 날짜·숫자 꼴은 Armatura.format 에서만 만든다. */
+   상태·우선순위·담당자·마감일·라벨을 그리는 함수. 날짜·숫자 꼴은 Cherrie.format 에서만 만든다. */
 (() => {
   const params = new URLSearchParams(location.search);
   const scenario = params.get("scenario") || "default";
   const teamId = params.get("team") || "app";
   const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
 
-  function F() { return window.Armatura.format; }
+  function F() { return window.Cherrie.format; }
   function C() { return window.SampleCatalog; }
 
   function esc(s) {
@@ -40,13 +40,13 @@
   /* ── 그리는 조각 ── */
   function badge(status) {
     const meta = C().STATUS[status] || { tone: "" };
-    return `<span class="ui-badge${meta.tone ? ` ui-badge--${meta.tone}` : ""}"><span class="ui-badge__dot"></span>${esc(status)}</span>`;
+    return `<span class="cherrie-badge${meta.tone ? ` cherrie-badge--${meta.tone}` : ""}"><span class="cherrie-badge__dot"></span>${esc(status)}</span>`;
   }
   function priority(p) {
     const meta = C().PRIORITY[p];
     /* 「높음」 이상은 글자를 진하게, 「긴급」만 위험 글자색이다. 아이콘은 16px(icon-sm) */
     const cls = meta.rank === 0 ? " app-prio--high app-prio--urgent" : meta.rank === 1 ? " app-prio--high" : "";
-    return `<span class="app-prio${cls}"><i class="ui-icon" data-icon="${meta.icon}"></i>${esc(p)}</span>`;
+    return `<span class="app-prio${cls}"><i class="cherrie-icon" data-icon="${meta.icon}"></i>${esc(p)}</span>`;
   }
   function initial(name) { return esc(String(name).charAt(0)); }
 
@@ -88,26 +88,26 @@
 
   function avatar(m, size, hideName) {
     const ph = photo(m);
-    if (m && ph) return `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ""}"${hideName ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(m.name)}"`}><img src="${esc(ph)}" alt=""></span>`;
-    if (!m) return `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ""}" role="img" aria-label="담당자 없음"><i class="ui-icon" data-icon="user"></i></span>`;
-    return `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ""}"${hideName ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(m.name)}"`}>${initial(m.name)}</span>`;
+    if (m && ph) return `<span class="cherrie-avatar${size ? ` cherrie-avatar--${size}` : ""}"${hideName ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(m.name)}"`}><img src="${esc(ph)}" alt=""></span>`;
+    if (!m) return `<span class="cherrie-avatar${size ? ` cherrie-avatar--${size}` : ""}" role="img" aria-label="담당자 없음"><i class="cherrie-icon" data-icon="user"></i></span>`;
+    return `<span class="cherrie-avatar${size ? ` cherrie-avatar--${size}` : ""}"${hideName ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(m.name)}"`}>${initial(m.name)}</span>`;
   }
   /* 담당자: 아바타 + 이름. 없으면 「담당자 없음」. 이름은 자르지 않는다(긴 이름은 낱말 단위로 꺾는다) */
   function who(m) {
-    return `<span class="app-who">${avatar(m, "sm", true)}<span class="app-who__name">${m ? esc(m.name) : '<span class="ui-text ui-text--muted">담당자 없음</span>'}</span></span>`;
+    return `<span class="app-who">${avatar(m, "sm", true)}<span class="app-who__name">${m ? esc(m.name) : '<span class="cherrie-text cherrie-text--muted">담당자 없음</span>'}</span></span>`;
   }
   function labels(list, max) {
     if (!list.length) return "";
     const shown = max ? list.slice(0, max) : list;
     const more = list.length - shown.length;
-    return `<span class="ui-cluster ui-cluster--tight">${shown.map(l => `<span class="ui-tag">${esc(l)}</span>`).join("")}${more ? `<span class="ui-tag" aria-label="라벨 ${more}개 더">+${more}</span>` : ""}</span>`;
+    return `<span class="cherrie-cluster cherrie-cluster--tight">${shown.map(l => `<span class="cherrie-tag">${esc(l)}</span>`).join("")}${more ? `<span class="cherrie-tag" aria-label="라벨 ${more}개 더">+${more}</span>` : ""}</span>`;
   }
 
   /* 라벨 한 줄: 들어가는 만큼만 보이고 나머지는 +N 으로 접는다(OverflowList). 숨긴 개수는 컴포넌트가 센다.
      같은 칸의 id 는 이슈 번호로 만든다. */
   function labelsFit(list, id, max) {
     if (!list.length) return "";
-    return `<div class="ui-overflow app-label-fit" data-ui="overflow-list" id="ov-${esc(id)}"${max ? ` data-max="${max}"` : ""}><div class="ui-overflow__track">${list.map(l => `<span class="ui-overflow__item"><span class="ui-tag">${esc(l)}</span></span>`).join("")}<button type="button" class="ui-btn ui-btn--secondary ui-overflow__more" hidden>더 보기</button></div><div class="ui-popover ui-overflow__panel" popover><div class="ui-overflow__panel-list"></div></div></div>`;
+    return `<div class="cherrie-overflow app-label-fit" data-cherrie="overflow-list" id="ov-${esc(id)}"${max ? ` data-max="${max}"` : ""}><div class="cherrie-overflow__track">${list.map(l => `<span class="cherrie-overflow__item"><span class="cherrie-tag">${esc(l)}</span></span>`).join("")}<button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-overflow__more" hidden>더 보기</button></div><div class="cherrie-popover cherrie-overflow__panel" popover><div class="cherrie-overflow__panel-list"></div></div></div>`;
   }
 
   /* 마감일: 「12-05(토)」 글자. 오늘이면 warning 배지, 지났으면 danger 배지 */
@@ -125,14 +125,14 @@
      form "short"(보드 카드처럼 좁은 자리)는 기본 꼴보다 짧게 「오늘」「2일 지남」만 둔다. 카드 바닥이 한 줄(우선순위 · 마감 · 아바타)에 들어간다.
      줄인 날짜는 title 말풍선에 두지 않는다. 카드를 누르면 열리는 상세의 마감일 칸에 글자로 보이고, 낭독기에는 배지 안 숨은 글자로 읽힌다 */
   function due(iss, today, form) {
-    if (!iss.due) return '<span class="ui-text ui-text--muted">없음</span>';
+    if (!iss.due) return '<span class="cherrie-text cherrie-text--muted">없음</span>';
     const st = dueState(iss, today);
     if (st === "overdue") {
       const days = Math.round((Date.parse(today) - Date.parse(iss.due)) / 86400000);
-      if (form === "short") return `<span class="ui-badge ui-badge--danger"><i class="ui-icon" data-icon="warning"></i>${days}일 지남<span class="ui-sr-only">, 마감 ${dayLabel(iss.due)}</span></span>`;
-      return `<span class="ui-badge ui-badge--danger"><i class="ui-icon" data-icon="warning"></i>${dayLabel(iss.due)} · ${days}일 지남</span>`;
+      if (form === "short") return `<span class="cherrie-badge cherrie-badge--danger"><i class="cherrie-icon" data-icon="warning"></i>${days}일 지남<span class="cherrie-sr-only">, 마감 ${dayLabel(iss.due)}</span></span>`;
+      return `<span class="cherrie-badge cherrie-badge--danger"><i class="cherrie-icon" data-icon="warning"></i>${dayLabel(iss.due)} · ${days}일 지남</span>`;
     }
-    if (st === "today") return `<span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>${form === "short" ? "오늘" : "오늘 마감"}</span>`;
+    if (st === "today") return `<span class="cherrie-badge cherrie-badge--warning"><span class="cherrie-badge__dot"></span>${form === "short" ? "오늘" : "오늘 마감"}</span>`;
     return `<span class="app-num app-due">${dayLabel(iss.due)}</span>`;
   }
 
@@ -148,16 +148,16 @@
   }
 
   function emptyState(o) {
-    return `<section class="ui-empty${o.tone ? ` ui-empty--${o.tone}` : ""}${o.compact ? " ui-empty--compact" : ""}"${o.tone === "danger" ? ' role="alert"' : ""}><div class="ui-empty__mark"><i class="ui-icon" data-icon="${o.icon}"></i></div><h3 class="ui-empty__title">${esc(o.title)}</h3>${o.text ? `<p class="ui-empty__text">${esc(o.text)}</p>` : ""}${o.action ? `<div class="ui-empty__actions">${o.action}</div>` : ""}</section>`;
+    return `<section class="cherrie-empty${o.tone ? ` cherrie-empty--${o.tone}` : ""}${o.compact ? " cherrie-empty--compact" : ""}"${o.tone === "danger" ? ' role="alert"' : ""}><div class="cherrie-empty__mark"><i class="cherrie-icon" data-icon="${o.icon}"></i></div><h3 class="cherrie-empty__title">${esc(o.title)}</h3>${o.text ? `<p class="cherrie-empty__text">${esc(o.text)}</p>` : ""}${o.action ? `<div class="cherrie-empty__actions">${o.action}</div>` : ""}</section>`;
   }
 
   /* 활동 기록 Timeline. 사람은 Avatar sm */
   function timeline(events, data, opts = {}) {
     if (!events.length) return "";
     const tones = { "완료": "success", "검토 중": "warning", "진행 중": "info" };
-    return `<ol class="ui-timeline">${events.map(e => {
+    return `<ol class="cherrie-timeline">${events.map(e => {
   const m = member(data, e.who);
-  return `<li class="ui-timeline__item${e.status && tones[e.status] ? ` ui-timeline__item--${tones[e.status]}` : ""}"><span class="ui-timeline__dot"></span><div class="ui-timeline__body"><time class="ui-timeline__time" datetime="${new Date(e.at).toISOString()}">${F().date(e.at)}</time><p class="ui-timeline__title">${opts.withKey ? `<a class="ui-link" href="${withParams(`issues.html?open=${e.key}`)}">${e.key}</a> ` : ""}${esc(e.text)}</p>${opts.withKey && e.title ? `<p class="ui-timeline__desc">${esc(e.title)}</p>` : ""}<span class="ui-timeline__who">${avatar(m, "sm", true)}${esc(m ? m.name : "알 수 없는 사람")}</span></div></li>`;
+  return `<li class="cherrie-timeline__item${e.status && tones[e.status] ? ` cherrie-timeline__item--${tones[e.status]}` : ""}"><span class="cherrie-timeline__dot"></span><div class="cherrie-timeline__body"><time class="cherrie-timeline__time" datetime="${new Date(e.at).toISOString()}">${F().date(e.at)}</time><p class="cherrie-timeline__title">${opts.withKey ? `<a class="cherrie-link" href="${withParams(`issues.html?open=${e.key}`)}">${e.key}</a> ` : ""}${esc(e.text)}</p>${opts.withKey && e.title ? `<p class="cherrie-timeline__desc">${esc(e.title)}</p>` : ""}<span class="cherrie-timeline__who">${avatar(m, "sm", true)}${esc(m ? m.name : "알 수 없는 사람")}</span></div></li>`;
 }).join("")}</ol>`;
   }
 
@@ -193,19 +193,19 @@
     /* 시간은 본문 밖 오른쪽 메타(__meta)다. 넓으면 제목 첫 줄 옆, 목록이 좁으면(360px 미만) List 가 본문 아래로 내린다 */
     function row(n) {
       const fresh = isNew(n) && !readSet().includes(idOf(n));
-      return `<li><a class="ui-list__row" href="${withParams(`issues.html?open=${n.key}`)}"><span class="ui-list__leading"><i class="ui-icon" data-icon="${n.icon}"></i></span><span class="ui-list__body"><span class="ui-list__title">${n.key} ${esc(n.text)}</span><span class="ui-list__description">${esc(n.title)}</span></span><span class="ui-list__meta">${fresh ? '<span class="ui-sr-only">읽지 않음. </span>' : ""}${n.meta || F().relative(n.at, data.NOW)}</span></a></li>`;
+      return `<li><a class="cherrie-list__row" href="${withParams(`issues.html?open=${n.key}`)}"><span class="cherrie-list__leading"><i class="cherrie-icon" data-icon="${n.icon}"></i></span><span class="cherrie-list__body"><span class="cherrie-list__title">${n.key} ${esc(n.text)}</span><span class="cherrie-list__description">${esc(n.title)}</span></span><span class="cherrie-list__meta">${fresh ? '<span class="cherrie-sr-only">읽지 않음. </span>' : ""}${n.meta || F().relative(n.at, data.NOW)}</span></a></li>`;
     }
     function paint() {
       const n = unread().length, btn = document.querySelector("[data-noti-btn]");
       if (btn) {
-        btn.querySelectorAll(".ui-badge--count").forEach(b => { b.remove(); });
-        if (n) btn.insertAdjacentHTML("beforeend", `<span class="ui-badge ui-badge--count" aria-hidden="true">${n}</span>`);
+        btn.querySelectorAll(".cherrie-badge--count").forEach(b => { b.remove(); });
+        if (n) btn.insertAdjacentHTML("beforeend", `<span class="cherrie-badge cherrie-badge--count" aria-hidden="true">${n}</span>`);
         btn.setAttribute("aria-label", `알림${n ? `, 읽지 않은 알림 ${n}개` : ""}`);
       }
       const pop = document.getElementById("noti-pop-body");
       if (pop) {
         pop.innerHTML = items.length
-          ? `<ul class="ui-list ui-list--divided">${items.slice(0, 3).map(row).join("")}</ul>`
+          ? `<ul class="cherrie-list cherrie-list--divided">${items.slice(0, 3).map(row).join("")}</ul>`
           : emptyState({ compact: true, icon: "bell", title: "새 알림이 없습니다", text: "누가 나를 담당자로 정하거나 내 이슈에 댓글을 남기면 여기에 옵니다." });
         const all = document.getElementById("noti-read-all"); if (all) all.disabled = !n;
         const cnt = document.getElementById("noti-pop-count"); if (cnt) cnt.textContent = n ? `${n}개 안 읽음` : "";
@@ -223,15 +223,15 @@
         return n;
       },
       onChange(fn) { listeners.push(fn); },
-      failed() { const pop = document.getElementById("noti-pop-body"); if (pop) pop.innerHTML = '<p class="ui-text ui-text--muted">알림을 불러오지 못했습니다.</p>'; }
+      failed() { const pop = document.getElementById("noti-pop-body"); if (pop) pop.innerHTML = '<p class="cherrie-text cherrie-text--muted">알림을 불러오지 못했습니다.</p>'; }
     };
   })();
 
   document.addEventListener("click", e => {
     if (!e.target.closest("#noti-read-all, [data-read-all]")) return;
     const n = Notifications.markAllRead();
-    if (n) window.Armatura.toast.show({ tone: "success", title: `알림 ${n}개를 읽음으로 표시했습니다` });
-    const pop = document.querySelector("[data-noti-btn]"); if (pop && e.target.closest("#noti-pop")) window.Armatura.popover.close(pop);
+    if (n) window.Cherrie.toast.show({ tone: "success", title: `알림 ${n}개를 읽음으로 표시했습니다` });
+    const pop = document.querySelector("[data-noti-btn]"); if (pop && e.target.closest("#noti-pop")) window.Cherrie.popover.close(pop);
   });
 
   /* ── 데이터 조회 ── */
@@ -265,7 +265,7 @@
   /* 화면을 띄우는 순서: 뼈대(불러오는 중) → 데이터 → render. 실패하면 오류 상자와 다시 시도 단추. */
   function boot(render, opts = {}) {
     function ready(fn) {
-      if (window.Armatura && document.readyState !== "loading") fn(); else window.addEventListener("DOMContentLoaded", fn);
+      if (window.Cherrie && document.readyState !== "loading") fn(); else window.addEventListener("DOMContentLoaded", fn);
     }
     ready(() => {
       const main = document.getElementById("main");
@@ -282,16 +282,16 @@
           render(data, slot);
           keepParams();
           /* ?act=noti — 알림 팝오버를 연 채로 본다 */
-          if (params.get("act") === "noti") requestAnimationFrame(() => { const b = document.querySelector("[data-noti-btn]"); if (b) window.Armatura.popover.open(b); });
+          if (params.get("act") === "noti") requestAnimationFrame(() => { const b = document.querySelector("[data-noti-btn]"); if (b) window.Cherrie.popover.open(b); });
         }, err => {
           slot.removeAttribute("aria-busy");
           Notifications.failed();
           const error = emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "이슈를 불러오지 못했습니다",
             text: `${err.message} 잠시 뒤 다시 시도해 주세요. 계속되면 팀 관리자에게 알려 주세요.`,
-            action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' });
+            action: '<button type="button" class="cherrie-btn cherrie-btn--secondary" data-retry>다시 시도</button>' });
           /* 상태 화면 규칙: 쪽 머리는 정상 화면과 같게 둔다. 쪽 머리가 #view 안에서 그려지는 쪽은 앱 틀의 화면 이름(data-title)을 쪽 제목으로 두고, 오류는 본문 자리에만 넣는다 */
-          const name = document.querySelector(".ui-app-shell").getAttribute("data-title");
-          slot.innerHTML = document.querySelector("#main .ui-page-header") ? error : `<div class="ui-stack ui-stack--section"><div class="ui-heading-group"><h2 class="ui-heading ui-heading--1">${esc(name)}</h2></div>${error}</div>`;
+          const name = document.querySelector(".cherrie-app-shell").getAttribute("data-title");
+          slot.innerHTML = document.querySelector("#main .cherrie-page-header") ? error : `<div class="cherrie-stack cherrie-stack--section"><div class="cherrie-heading-group"><h2 class="cherrie-heading cherrie-heading--1">${esc(name)}</h2></div>${error}</div>`;
           slot.querySelector("[data-retry]").addEventListener("click", attempt);
         });
       }

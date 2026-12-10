@@ -12,34 +12,34 @@
 ## 마크업
 
 ```html
-<div class="ui-toast-region">
-  <div class="ui-toast ui-toast--danger" role="alert">
-    <i class="ui-icon" data-icon="warning-circle"></i>
-    <div class="ui-toast__body">
-      <div class="ui-toast__title">메시지를 보내지 못했습니다</div>
-      <div class="ui-toast__text">연결을 확인한 뒤 다시 시도해 주세요.</div>
-      <button type="button" class="ui-toast__action">되돌리기</button>
+<div class="cherrie-toast-region">
+  <div class="cherrie-toast cherrie-toast--danger" role="alert">
+    <i class="cherrie-icon" data-icon="warning-circle"></i>
+    <div class="cherrie-toast__body">
+      <div class="cherrie-toast__title">메시지를 보내지 못했습니다</div>
+      <div class="cherrie-toast__text">연결을 확인한 뒤 다시 시도해 주세요.</div>
+      <button type="button" class="cherrie-toast__action">되돌리기</button>
     </div>
-    <button type="button" class="ui-toast__close" aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
+    <button type="button" class="cherrie-toast__close" aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button>
   </div>
 </div>
 ```
 
-- `ui-toast-region`은 화면 오른쪽 아래(휴대폰에서는 아래 가운데 폭)에 고정되어 토스트를 쌓는다. 앱에 하나만 둔다.
-- 변형: 기본, `ui-toast--success`·`--warning`·`--danger`·`--info`. 색은 아이콘에만 쓴다.
+- `cherrie-toast-region`은 화면 오른쪽 아래(휴대폰에서는 아래 가운데 폭)에 고정되어 토스트를 쌓는다. 앱에 하나만 둔다.
+- 변형: 기본, `cherrie-toast--success`·`--cherrie-warning`·`--cherrie-danger`·`--cherrie-info`. 색은 아이콘에만 쓴다.
 - 부분: `__body`, `__title`, `__text`, `__action`, `__close`.
-- 서랍(`ui-overlay--drawer`)이나 시트(`ui-bottom-sheet`, 휴대폰의 `ui-overlay--sheet`)가 열려 있으면 토스트 영역이 80px 올라가 아래 단추 줄을 가리지 않는다(CSS `:has` 규칙이라 스크립트가 필요 없다).
-- 페이지 아래에 고정된 동작 막대(구매 단추 줄, 저장 막대)에는 `data-sticky-bottom`을 단다. 그 요소가 문서에 있고 `hidden`이 아니면 토스트 영역이 `--sticky-bottom-h`(기본 72px = `control-lg` + 위아래 12px)만큼 올라간다. 막대 높이가 다르면 `:root { --sticky-bottom-h: 88px; }`처럼 제품이 준다. 넓은 화면에서 막대를 CSS로만 감추면 규칙이 그대로 걸리니, 막대가 없는 화면에서는 `hidden`을 달거나 같은 미디어 조건에서 `--sticky-bottom-h: 0px`을 준다.
-- 화면 끝에서 띄우는 기본 거리는 `--toast-offset-bottom`(넓은 화면 24px, 480px 이하 16px + 홈 막대 안전 영역)이다. 바꾸려면 `.ui-toast-region`에 이 변수를 준다.
+- 서랍(`cherrie-overlay--drawer`)이나 시트(`cherrie-bottom-sheet`, 휴대폰의 `cherrie-overlay--sheet`)가 열려 있으면 토스트 영역이 80px 올라가 아래 단추 줄을 가리지 않는다(CSS `:has` 규칙이라 스크립트가 필요 없다).
+- 페이지 아래에 고정된 동작 막대(구매 단추 줄, 저장 막대)에는 `data-sticky-bottom`을 단다. 그 요소가 문서에 있고 `hidden`이 아니면 토스트 영역이 `--cherrie-sticky-bottom-h`(기본 72px = `control-lg` + 위아래 12px)만큼 올라간다. 막대 높이가 다르면 `:root { --cherrie-sticky-bottom-h: 88px; }`처럼 제품이 준다. 넓은 화면에서 막대를 CSS로만 감추면 규칙이 그대로 걸리니, 막대가 없는 화면에서는 `hidden`을 달거나 같은 미디어 조건에서 `--cherrie-sticky-bottom-h: 0px`을 준다.
+- 화면 끝에서 띄우는 기본 거리는 `--cherrie-toast-offset-bottom`(넓은 화면 24px, 480px 이하 16px + 홈 막대 안전 영역)이다. 바꾸려면 `.cherrie-toast-region`에 이 변수를 준다.
 - 본문 칸은 닫기 단추 앞까지 다 쓴다(`minmax(0, 1fr)`). 표시 아이콘이 없는 토스트도 본문이 넓은 칸에 놓인다.
 
 ## 행동
 
-- `Armatura.toast.show({ tone, title, text, action: { label, onClick }, duration })`가 토스트를 쌓는다. `tone`은 `success`·`warning`·`danger`·`info`(기본 `info`)다.
-- `.ui-toast-region`이 없으면 `body` 끝에 만든다. 안에 낭독 영역이 둘 생긴다: 오류는 `role="alert"`, 나머지는 `role="status"`. 모달(`<dialog>`)이 열린 동안에는 바깥이 비활성이라 영역을 맨 위 모달 안으로 옮겨 토스트를 누를 수 있게 하고, 그 모달이 닫히면 되돌린다.
+- `Cherrie.toast.show({ tone, title, text, action: { label, onClick }, duration })`가 토스트를 쌓는다. `tone`은 `success`·`warning`·`danger`·`info`(기본 `info`)다.
+- `.cherrie-toast-region`이 없으면 `body` 끝에 만든다. 안에 낭독 영역이 둘 생긴다: 오류는 `role="alert"`, 나머지는 `role="status"`. 모달(`<dialog>`)이 열린 동안에는 바깥이 비활성이라 영역을 맨 위 모달 안으로 옮겨 토스트를 누를 수 있게 하고, 그 모달이 닫히면 되돌린다.
 - 오류가 아니면 5초(`duration`, 밀리초) 뒤에 닫힌다. 오류는 자동으로 닫히지 않는다. `duration: 0`이면 안 닫힌다. 마우스를 올리거나 포커스가 안에 있는 동안 시간이 멈춘다.
 - 닫기 단추와 동작 단추를 누르면 닫힌다. 반환값 `{ el, close }`로 직접 닫을 수 있다.
-- 선언형: `<button data-ui-toast='{"tone":"success","title":"저장했습니다"}'>` 같은 단추도 된다.
+- 선언형: `<button data-cherrie-toast='{"tone":"success","title":"저장했습니다"}'>` 같은 단추도 된다.
 
 ## 움직임
 
@@ -58,10 +58,10 @@
 - 되돌리기를 줄 때는 실제로 되돌려지는 경우에만 준다.
 
 ```html
-<div class="ui-toast" role="status" style="inline-size: min(100%, 300px)">
-  <i class="ui-icon" data-icon="check-circle"></i>
-  <div class="ui-toast__body"><div class="ui-toast__title">저장했습니다</div></div>
-  <button type="button" class="ui-toast__close" aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
+<div class="cherrie-toast" role="status" style="inline-size: min(100%, 300px)">
+  <i class="cherrie-icon" data-icon="check-circle"></i>
+  <div class="cherrie-toast__body"><div class="cherrie-toast__title">저장했습니다</div></div>
+  <button type="button" class="cherrie-toast__close" aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button>
 </div>
 ```
 
@@ -72,11 +72,11 @@
 - 토스트 안에 입력 칸이나 긴 글을 넣지 않는다.
 
 ```html
-<div class="ui-toast ui-toast--danger" role="alert" style="inline-size: min(100%, 300px)">
-  <i class="ui-icon" data-icon="warning-circle"></i>
-  <div class="ui-toast__body">
-    <div class="ui-toast__title">계정이 내일 정지됩니다</div>
-    <div class="ui-toast__text">밀린 요금을 오늘 안에 내야 계속 쓸 수 있습니다.</div>
+<div class="cherrie-toast cherrie-toast--danger" role="alert" style="inline-size: min(100%, 300px)">
+  <i class="cherrie-icon" data-icon="warning-circle"></i>
+  <div class="cherrie-toast__body">
+    <div class="cherrie-toast__title">계정이 내일 정지됩니다</div>
+    <div class="cherrie-toast__text">밀린 요금을 오늘 안에 내야 계속 쓸 수 있습니다.</div>
   </div>
 </div>
 ```

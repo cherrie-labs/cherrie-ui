@@ -10,7 +10,7 @@
   }
 
   function emit(el, name, inst) {
-    el.dispatchEvent(new CustomEvent(`ui-timer:${name}`, {
+    el.dispatchEvent(new CustomEvent(`cherrie-timer:${name}`, {
       bubbles: true,
       detail: { state: inst.state, elapsed: inst.elapsed(), remaining: inst.remaining() }
     }));
@@ -26,7 +26,7 @@
     const toggles = el.querySelectorAll('[data-timer-action="toggle"]');
     const restarts = el.querySelectorAll('[data-timer-action="restart"]');
     const live = document.createElement("span");
-    live.className = "ui-sr-only";
+    live.className = "cherrie-sr-only";
     live.setAttribute("role", "status");
     el.appendChild(live);
 
@@ -150,15 +150,15 @@
   }
 
   function get(idOrEl) {
-    const el = Armatura.byId(idOrEl);
+    const el = Cherrie.byId(idOrEl);
     return el ? instances.get(el) : null;
   }
   function call(name) {
     return idOrEl => { const i = get(idOrEl); if (i) i[name](); };
   }
 
-  Armatura.register("timer", create);
-  Armatura.timer = {
+  Cherrie.register("timer", create);
+  Cherrie.timer = {
     start: call("start"), pause: call("pause"), reset: call("reset"), toggle: call("toggle"),
     state(idOrEl) {
       const i = get(idOrEl);

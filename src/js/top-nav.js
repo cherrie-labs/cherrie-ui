@@ -1,5 +1,5 @@
 /* TopNav — 스크롤하면 그림자가 생긴다(data-scrolled).
-   마크업: <header class="ui-top-nav" data-ui="top-nav">. 스크롤하는 상자가 창이 아니면 data-scroll-target="상자 id" 를 단다.
+   마크업: <header class="cherrie-top-nav" data-cherrie="top-nav">. 스크롤하는 상자가 창이 아니면 data-scroll-target="상자 id" 를 단다.
    없으면 가장 가까운 스크롤 상자, 그것도 없으면 창을 본다. */
 (() => {
   function scrollParent(el) {
@@ -24,6 +24,6 @@
     return function cleanup() { src.removeEventListener("scroll", update); };
   }
 
-  Armatura.register("top-nav", setup);
-  Armatura.topNav = { refresh(el) { const n = Armatura.byId(el); if (n) { n.dispatchEvent(new Event("scroll")); } } };
+  Cherrie.register("top-nav", setup);
+  Cherrie.topNav = { refresh(el) { const n = Cherrie.byId(el); if (n) { n.dispatchEvent(new Event("scroll")); } } };
 })();

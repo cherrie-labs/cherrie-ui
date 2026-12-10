@@ -1,4 +1,4 @@
-왼쪽 탐색, 읽는 본문, 오른쪽 목차로 이루어진 문서 쪽 견본이다. 겉 틀은 앱 틀(`ui-app-shell`)이고, 본문은 읽는 쪽 틀(`ui-page data-frame="read"`)이다.
+왼쪽 탐색, 읽는 본문, 오른쪽 목차로 이루어진 문서 쪽 견본이다. 겉 틀은 앱 틀(`cherrie-app-shell`)이고, 본문은 읽는 쪽 틀(`cherrie-page data-frame="read"`)이다.
 <!-- template: category=shell -->
 
 ## 푸는 문제
@@ -9,11 +9,11 @@
 
 ## 쓰는 컴포넌트
 
-`AppShell`(사이드·상단 막대·서랍) · `SidebarNav` · `Page`(읽는 쪽 틀·쪽 머리) · `Breadcrumb` · `Section` · `Table`(`ui-table__nowrap`·`ui-table__primary`) · `Markdown`(`ui-prose` 글머리 목록) · `CodeBlock` · `TableOfContents`(`--sticky`) · `Button`.
+`AppShell`(사이드·상단 막대·서랍) · `SidebarNav` · `Page`(읽는 쪽 틀·쪽 머리) · `Breadcrumb` · `Section` · `Table`(`cherrie-table__nowrap`·`cherrie-table__primary`) · `Markdown`(`cherrie-prose` 글머리 목록) · `CodeBlock` · `TableOfContents`(`--sticky`) · `Button`.
 
 ## 행동
 
-- 목차(`data-ui="toc"`)는 본문을 스크롤하면 지금 읽는 절을 표시하고, 누르면 그 절로 간다.
+- 목차(`data-cherrie="toc"`)는 본문을 스크롤하면 지금 읽는 절을 표시하고, 누르면 그 절로 간다.
 - 768px 미만에서 왼쪽 탐색은 상단 막대의 메뉴 단추로 여는 서랍이 된다. 서랍 안에서도 현재 쪽은 같은 흰 알약이다.
 - 목차 항목의 긴 camelCase 이름은 단어 경계에서 줄이 바뀐다(`TableOfContents`가 `<wbr>`을 넣는다).
 
@@ -26,12 +26,12 @@
 ## 바꿔 쓸 때 지킬 것
 
 - 끝선은 하나다. 글·표·코드 상자·그림이 모두 본문 오른쪽 끝(`measure`)에서 멈춘다. 넓은 미리보기가 필요하면 `Example`의 「넓게」로 따로 연다.
-- 표는 식별자 열에 `ui-table__nowrap`, 설명 열에 `ui-table__primary`를 준다. 남는 폭은 설명 열 하나가 갖는다.
-- 창 전체가 스크롤하는 사이트(문서 사이트처럼 본문이 길고 주소로 절을 가리키는 곳)는 앱 틀에 `ui-app-shell--window`를 더한다. 사이드와 상단 막대가 창에 붙어 따라온다.
+- 표는 식별자 열에 `cherrie-table__nowrap`, 설명 열에 `cherrie-table__primary`를 준다. 남는 폭은 설명 열 하나가 갖는다.
+- 창 전체가 스크롤하는 사이트(문서 사이트처럼 본문이 길고 주소로 절을 가리키는 곳)는 앱 틀에 `cherrie-app-shell--window`를 더한다. 사이드와 상단 막대가 창에 붙어 따라온다.
 - 쪽에 `data-density`를 적는다. 문서 쪽은 `regular`다.
 
 ## 하지 말 것
 
-- 본문을 다시 격자(`ui-grid`)나 제품 클래스로 감싸 폭을 정하지 않는다. 폭과 목차 자리는 읽는 쪽 틀이 정한다.
+- 본문을 다시 격자(`cherrie-grid`)나 제품 클래스로 감싸 폭을 정하지 않는다. 폭과 목차 자리는 읽는 쪽 틀이 정한다.
 - 현재 위치를 연한 회색 칠이나 왼쪽 막대로 따로 그리지 않는다. 흰 알약 하나만 쓴다.
-- 목차를 본문 안에 직접 두지 않는다. `ui-page__aside` 안에 둬야 좁은 폭에서 본문 위로 접혀 온다.
+- 목차를 본문 안에 직접 두지 않는다. `cherrie-page__aside` 안에 둬야 좁은 폭에서 본문 위로 접혀 온다.

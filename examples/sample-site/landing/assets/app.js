@@ -1,5 +1,5 @@
 /* 두 쪽(index, signup)이 함께 쓰는 조각: 시나리오, 요금 계산, 폼 검사, 보내는 중 단추, 가짜 요청.
-   숫자 꼴은 Armatura.format 에서만 만든다. */
+   숫자 꼴은 Cherrie.format 에서만 만든다. */
 (() => {
   const params = new URLSearchParams(location.search);
   const scenario = params.get("scenario") || "default";
@@ -12,11 +12,11 @@
       '"': "&quot;"
     })[c]);
   }
-  function F() { return window.Armatura.format; }
+  function F() { return window.Cherrie.format; }
   function won(n) { return `${F().number(n)}원`; }
 
   function ready(fn) {
-    if (window.Armatura && document.readyState !== "loading") fn(); else window.addEventListener("DOMContentLoaded", fn);
+    if (window.Cherrie && document.readyState !== "loading") fn(); else window.addEventListener("DOMContentLoaded", fn);
   }
 
   /* 화면 안 링크가 시나리오를 잃지 않게 한다(샘플 모음으로 가는 링크는 빼고) */
@@ -44,23 +44,23 @@
     return { main: F().number(plan.monthly), per: "원 / 월", yearTotal: plan.monthly * 12, charge: plan.monthly, note: "매달 가입한 날짜에 결제합니다" };
   }
 
-  const CHECK_SVG = '<svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+  const CHECK_SVG = '<svg class="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>';
 
   /* 폼 검사(TemplateForm 견본과 같은 흐름): 제출 때 칸마다 검사하고, 틀린 칸에 오류 문장·요약을 단다.
      오류가 난 칸만 입력할 때마다 다시 본다. fields: [{ id, check(el) → 오류 문장 | "" , anchor? }] */
   function validator(form, fields) {
     const flagged = {};
     function byId(id) { return document.getElementById(id); }
-    function anchorOf(f) { const el = byId(f.id); return el.type === "checkbox" ? el.closest(".ui-check") : (el.closest(".ui-select-wrap") || el); }
+    function anchorOf(f) { const el = byId(f.id); return el.type === "checkbox" ? el.closest(".cherrie-check") : (el.closest(".cherrie-select-wrap") || el); }
     function box(f) {
       const el = byId(f.id);
       let b = byId(`${f.id}-err`);
       if (!b) {
         b = document.createElement("div");
-        b.className = "ui-field__error"; b.id = `${f.id}-err`;
-        b.innerHTML = '<i class="ui-icon" data-icon="warning-circle"></i><span></span>';
-        /* 도움말·글자 수 뒤, 칸 묶음(ui-field)의 맨 끝에 둔다. 묶음이 없으면(체크 상자) 칸 바로 뒤 */
-        const field = el.closest(".ui-field");
+        b.className = "cherrie-field__error"; b.id = `${f.id}-err`;
+        b.innerHTML = '<i class="cherrie-icon" data-icon="warning-circle"></i><span></span>';
+        /* 도움말·글자 수 뒤, 칸 묶음(cherrie-field)의 맨 끝에 둔다. 묶음이 없으면(체크 상자) 칸 바로 뒤 */
+        const field = el.closest(".cherrie-field");
         if (field) field.appendChild(b); else anchorOf(f).insertAdjacentElement("afterend", b);
         const ids = (el.getAttribute("aria-describedby") || "").split(" ").filter(Boolean); ids.push(b.id);
         el.setAttribute("aria-describedby", ids.join(" "));
@@ -75,7 +75,7 @@
         id: f.id,
         message: flagged[f.id]
       }));
-      if (list.length) Armatura.formLayout.showSummary(form, list); else Armatura.formLayout.hideSummary(form);
+      if (list.length) Cherrie.formLayout.showSummary(form, list); else Cherrie.formLayout.hideSummary(form);
     }
     function run(subset) {
       const bad = [];
@@ -85,7 +85,7 @@
         if (msg) { mark(f, msg); bad.push(f); } else clear(f);
       });
       summary();
-      bad.forEach(f => { Armatura.motion.replay(anchorOf(f), "ui-shake"); });
+      bad.forEach(f => { Cherrie.motion.replay(anchorOf(f), "cherrie-shake"); });
       return bad.length === 0;
     }
     function recheck(e) {
@@ -98,7 +98,7 @@
     form.addEventListener("change", recheck);
     return {
       run,
-      reset() { fields.forEach(f => { flagged[f.id] = false; clear(f); }); Armatura.formLayout.hideSummary(form); }
+      reset() { fields.forEach(f => { flagged[f.id] = false; clear(f); }); Cherrie.formLayout.hideSummary(form); }
     };
   }
 
@@ -119,7 +119,7 @@
   function busy(btn, label) {
     btn.dataset.label = btn.textContent;
     btn.setAttribute("aria-busy", "true"); btn.disabled = true;
-    btn.innerHTML = `<span class="ui-spinner" aria-hidden="true"></span><span class="ui-btn__label">${esc(label)}</span>`;
+    btn.innerHTML = `<span class="cherrie-spinner" aria-hidden="true"></span><span class="cherrie-btn__label">${esc(label)}</span>`;
   }
   function unbusy(btn) {
     btn.removeAttribute("aria-busy"); btn.disabled = false;

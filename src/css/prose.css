@@ -1,161 +1,161 @@
 /* Prose — 마크다운이 바뀐 HTML 을 시스템 글꼴·간격으로 읽는 글.
    폭은 놓인 칸이 정한다(글 묶음이 measure 에서 따로 자르지 않는다). 한 줄 길이는 칸 자체의 상한으로 다룬다:
-   읽는 쪽(data-frame="read") 본문 칸 measure, 가운데 한 열(data-width="narrow"), ui-container--prose, 채우는 읽는 쪽 본문 칸 content-max */
-.ui-prose {
-  color: var(--text); font: var(--copy-prose);
+   읽는 쪽(data-frame="read") 본문 칸 measure, 가운데 한 열(data-width="narrow"), cherrie-container--prose, 채우는 읽는 쪽 본문 칸 content-max */
+.cherrie-prose {
+  color: var(--cherrie-text); font: var(--cherrie-copy-prose);
   word-break: keep-all; overflow-wrap: break-word;
 }
-.ui-prose :where(p, ul, ol, pre, blockquote, figure, table, h1, h2, h3, h4) { margin: 0; }
-.ui-prose > :first-child { margin-top: 0; }
+.cherrie-prose :where(p, ul, ol, pre, blockquote, figure, table, h1, h2, h3, h4) { margin: 0; }
+.cherrie-prose > :first-child { margin-top: 0; }
 /* 문단 ↔ 문단은 gap-block, 제목 위는 gap-section, 제목 아래는 gap-group 이다(regular 16 · 32 · 12) */
-.ui-prose > * + * { margin-top: var(--gap-block); }
-.ui-prose > :is(h1, h2, h3, h4) { margin-top: var(--gap-section); }
-.ui-prose > :is(h1, h2, h3, h4) + * { margin-top: var(--gap-group); }
+.cherrie-prose > * + * { margin-top: var(--cherrie-gap-block); }
+.cherrie-prose > :is(h1, h2, h3, h4) { margin-top: var(--cherrie-gap-section); }
+.cherrie-prose > :is(h1, h2, h3, h4) + * { margin-top: var(--cherrie-gap-group); }
 
-.ui-prose :is(h1, h2, h3, h4) { position: relative; margin-bottom: 0; color: var(--text); font-family: var(--font-display); text-wrap: balance; scroll-margin-top: var(--space-24); }
-.ui-prose h1 { font: var(--type-heading-1); letter-spacing: -0.02em; }
-.ui-prose h2 { font: var(--heading-prose-2); letter-spacing: -0.02em; }
+.cherrie-prose :is(h1, h2, h3, h4) { position: relative; margin-bottom: 0; color: var(--cherrie-text); font-family: var(--cherrie-font-display); text-wrap: balance; scroll-margin-top: var(--cherrie-space-24); }
+.cherrie-prose h1 { font: var(--cherrie-type-heading-1); letter-spacing: -0.02em; }
+.cherrie-prose h2 { font: var(--cherrie-heading-prose-2); letter-spacing: -0.02em; }
 /* h3 는 밀도 역할 heading-prose-3(compact 16/24 · regular 17/24 · spacious 20/28), h4 는 본문(copy-prose)과 같은 크기·줄 높이에 600 이다.
    그래서 h4 가 본문보다 작지 않다 */
-.ui-prose h3 { font: var(--heading-prose-3); letter-spacing: -0.01em; }
-.ui-prose h4 { font: 600 var(--copy-prose-size)/var(--copy-prose-line) var(--font-sans); }
+.cherrie-prose h3 { font: var(--cherrie-heading-prose-3); letter-spacing: -0.01em; }
+.cherrie-prose h4 { font: 600 var(--cherrie-copy-prose-size)/var(--cherrie-copy-prose-line) var(--cherrie-font-sans); }
 /* 절 안 짧은 본문(--nested): 상세 칸·서랍의 「설명」 절처럼 절 제목(heading-section) 아래 놓인 글. 글 안 제목은 절 제목보다 커지지 않게
    모두 label 크기(굵기 600)로 낮추고 위 간격을 덩어리 간격(gap-block)으로 줄인다. 쪽 검사 「제목 순서」가 절 제목 ≥ 절 안 제목을 잰다 */
-.ui-prose--nested :is(h1, h2, h3, h4) { font: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans); letter-spacing: 0; }
-.ui-prose--nested > :is(h1, h2, h3, h4) { margin-top: var(--gap-block); }
-.ui-prose--nested > :is(h1, h2, h3, h4) + * { margin-top: var(--space-4); }
-.ui-prose--nested > :first-child { margin-top: 0; }
-.ui-prose strong { font-weight: 600; }
+.cherrie-prose--nested :is(h1, h2, h3, h4) { font: 600 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); letter-spacing: 0; }
+.cherrie-prose--nested > :is(h1, h2, h3, h4) { margin-top: var(--cherrie-gap-block); }
+.cherrie-prose--nested > :is(h1, h2, h3, h4) + * { margin-top: var(--cherrie-space-4); }
+.cherrie-prose--nested > :first-child { margin-top: 0; }
+.cherrie-prose strong { font-weight: 600; }
 
 /* 제목 앵커 — 가리키면 # 이 나온다 */
-.ui-prose__anchor {
-  margin-left: var(--space-8); border-radius: var(--radius-xs); color: var(--text-3); font-weight: 400; text-decoration: none;
-  opacity: 0; transition: opacity var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
+.cherrie-prose__anchor {
+  margin-left: var(--cherrie-space-8); border-radius: var(--cherrie-radius-xs); color: var(--cherrie-text-3); font-weight: 400; text-decoration: none;
+  opacity: 0; transition: opacity var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out), color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out);
 }
-@media (hover: hover) { .ui-prose :is(h1, h2, h3, h4):hover > .ui-prose__anchor { opacity: 1; } }
-.ui-prose__anchor:focus-visible { opacity: 1; }
-@media (hover: hover) { .ui-prose__anchor:hover { color: var(--accent-text); } }
-.ui-prose__anchor:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-@media (hover: none) { .ui-prose__anchor { opacity: 0.6; } }
+@media (hover: hover) { .cherrie-prose :is(h1, h2, h3, h4):hover > .cherrie-prose__anchor { opacity: 1; } }
+.cherrie-prose__anchor:focus-visible { opacity: 1; }
+@media (hover: hover) { .cherrie-prose__anchor:hover { color: var(--cherrie-accent-text); } }
+.cherrie-prose__anchor:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; }
+@media (hover: none) { .cherrie-prose__anchor { opacity: 0.6; } }
 
-.ui-prose a:not(.ui-prose__anchor) { color: var(--accent-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; border-radius: var(--radius-xs); }
-@media (hover: hover) { .ui-prose a:not(.ui-prose__anchor):hover { text-decoration-thickness: 2px; } }
-.ui-prose a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.cherrie-prose a:not(.cherrie-prose__anchor) { color: var(--cherrie-accent-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; border-radius: var(--cherrie-radius-xs); }
+@media (hover: hover) { .cherrie-prose a:not(.cherrie-prose__anchor):hover { text-decoration-thickness: 2px; } }
+.cherrie-prose a:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; }
 
 /* 목록 */
-.ui-prose :is(ul, ol) { padding-left: var(--space-24); }
-.ui-prose ul { list-style: disc; }
-.ui-prose ol { list-style: decimal; }
-.ui-prose li + li { margin-top: var(--space-4); }
-.ui-prose li > :is(ul, ol) { margin-top: var(--space-4); }
-.ui-prose li::marker { color: var(--text-3); }
-.ui-prose li > p { margin: 0; }
-.ui-prose ul:has(> li > input[type="checkbox"]) { padding-left: 0; list-style: none; }
-.ui-prose li:has(> input[type="checkbox"]) { list-style: none; }
-.ui-prose input[type="checkbox"] {
-  appearance: none; -webkit-appearance: none; position: relative; display: inline-block; width: 16px; height: 16px; margin: 0 var(--space-8) 0 0;
-  vertical-align: -3px; border: 1px solid var(--border-strong); border-radius: var(--radius-xs); background: var(--surface);
+.cherrie-prose :is(ul, ol) { padding-left: var(--cherrie-space-24); }
+.cherrie-prose ul { list-style: disc; }
+.cherrie-prose ol { list-style: decimal; }
+.cherrie-prose li + li { margin-top: var(--cherrie-space-4); }
+.cherrie-prose li > :is(ul, ol) { margin-top: var(--cherrie-space-4); }
+.cherrie-prose li::marker { color: var(--cherrie-text-3); }
+.cherrie-prose li > p { margin: 0; }
+.cherrie-prose ul:has(> li > input[type="checkbox"]) { padding-left: 0; list-style: none; }
+.cherrie-prose li:has(> input[type="checkbox"]) { list-style: none; }
+.cherrie-prose input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none; position: relative; display: inline-block; width: 16px; height: 16px; margin: 0 var(--cherrie-space-8) 0 0;
+  vertical-align: -3px; border: 1px solid var(--cherrie-border-strong); border-radius: var(--cherrie-radius-xs); background: var(--cherrie-surface);
 }
-.ui-prose input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
-.ui-prose input[type="checkbox"]:checked::after {
+.cherrie-prose input[type="checkbox"]:checked { background: var(--cherrie-accent); border-color: var(--cherrie-accent); }
+.cherrie-prose input[type="checkbox"]:checked::after {
   content: ""; position: absolute; left: 4.5px; top: 1px; width: 4px; height: 8px;
-  border: solid var(--text-on-accent); border-width: 0 2px 2px 0; rotate: 45deg;
+  border: solid var(--cherrie-text-on-accent); border-width: 0 2px 2px 0; rotate: 45deg;
 }
 
-/* 마크다운 인용은 Blockquote 부품과 한 모양이다: 배경 없이 본문 글자(--text), 왼쪽에 따옴표 기호(quotes fill, text-3), 본문은 기호 폭 + 12px 들여 쓴다.
-   Blockquote 부품(.ui-blockquote) 안의 blockquote 에는 걸지 않는다 — 부품이 제 모양을 가진다 */
-:where(.ui-prose) blockquote:not(.ui-blockquote *) {
-  position: relative; margin-inline: 0; padding: 0 0 0 calc(var(--icon-lg) + var(--space-12)); color: var(--text);
+/* 마크다운 인용은 Blockquote 부품과 한 모양이다: 배경 없이 본문 글자(--cherrie-text), 왼쪽에 따옴표 기호(quotes fill, text-3), 본문은 기호 폭 + 12px 들여 쓴다.
+   Blockquote 부품(.cherrie-blockquote) 안의 blockquote 에는 걸지 않는다 — 부품이 제 모양을 가진다 */
+:where(.cherrie-prose) blockquote:not(.cherrie-blockquote *) {
+  position: relative; margin-inline: 0; padding: 0 0 0 calc(var(--cherrie-icon-lg) + var(--cherrie-space-12)); color: var(--cherrie-text);
 }
-:where(.ui-prose) blockquote:not(.ui-blockquote *)::before {
-  content: ""; position: absolute; left: 0; top: 0; width: var(--icon-lg); height: var(--icon-lg); background: var(--text-3);
+:where(.cherrie-prose) blockquote:not(.cherrie-blockquote *)::before {
+  content: ""; position: absolute; left: 0; top: 0; width: var(--cherrie-icon-lg); height: var(--cherrie-icon-lg); background: var(--cherrie-text-3);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M116,72v88a48.05,48.05,0,0,1-48,48,8,8,0,0,1,0-16,32,32,0,0,0,32-32v-8H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56h60A16,16,0,0,1,116,72ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M116,72v88a48.05,48.05,0,0,1-48,48,8,8,0,0,1,0-16,32,32,0,0,0,32-32v-8H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56h60A16,16,0,0,1,116,72ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-:where(.ui-prose) blockquote:not(.ui-blockquote *) > * + * { margin-top: var(--space-8); }
-.ui-prose hr { height: 0; border: 0; border-top: 1px solid var(--border); margin-block: var(--space-24); }
+:where(.cherrie-prose) blockquote:not(.cherrie-blockquote *) > * + * { margin-top: var(--cherrie-space-8); }
+.cherrie-prose hr { height: 0; border: 0; border-top: 1px solid var(--cherrie-border); margin-block: var(--cherrie-space-24); }
 
-/* 코드 — 인라인은 ui-code 모양, 블록은 CodeBlock 모양(감싸지 않은 pre 도 같은 얼굴) */
+/* 코드 — 인라인은 cherrie-code 모양, 블록은 CodeBlock 모양(감싸지 않은 pre 도 같은 얼굴) */
 /* 인라인 코드는 한 덩어리다: 줄 안 상자(inline-block)라 붙임표(「radius-」 / 「md」)에서 꺾이지 않고 통째로 다음 줄로 넘어간다.
    줄 폭(max-width: 100%)보다 긴 코드만 상자 안에서 꺾는다. 표 칸 안에서는 아예 꺾지 않는다(아래 표 절).
    위아래 1px 여백은 음수 바깥 여백으로 상쇄해 줄 높이를 늘리지 않는다 */
-.ui-prose :not(pre) > code { display: inline-block; max-width: 100%; padding: 1px var(--space-4); margin-block: -1px; border-radius: var(--radius-xs); background: var(--code-bg); color: var(--code-text); font: var(--type-code); overflow-wrap: anywhere; }
+.cherrie-prose :not(pre) > code { display: inline-block; max-width: 100%; padding: 1px var(--cherrie-space-4); margin-block: -1px; border-radius: var(--cherrie-radius-xs); background: var(--cherrie-code-bg); color: var(--cherrie-code-text); font: var(--cherrie-type-code); overflow-wrap: anywhere; }
 /* 링크 안 코드: 줄 안 상자라 링크 밑줄이 내려오지 않으므로 링크의 밑줄 모양을 그대로 받는다 */
-.ui-prose a code { text-decoration: inherit; text-decoration-color: var(--accent-text); }
+.cherrie-prose a code { text-decoration: inherit; text-decoration-color: var(--cherrie-accent-text); }
 /* 바깥 여백은 두지 않는다 — 위 흐름 규칙(> * + *)이 앞 덩어리와의 간격을 준다. 여기서 margin 을 0 으로 두면 표·문단 바로 뒤 코드 상자가 붙는다 */
-.ui-prose pre:not(.ui-code-block *, .ui-mermaid *) {
-  padding: var(--space-12) var(--space-16); overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg);
-  background: var(--code-bg); color: var(--code-text); font: var(--type-code); tab-size: 2;
+.cherrie-prose pre:not(.cherrie-code-block *, .cherrie-mermaid *) {
+  padding: var(--cherrie-space-12) var(--cherrie-space-16); overflow-x: auto; border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg);
+  background: var(--cherrie-code-bg); color: var(--cherrie-code-text); font: var(--cherrie-type-code); tab-size: 2;
 }
-.ui-prose pre:not(.ui-code-block *, .ui-mermaid *) code { font: inherit; background: transparent; padding: 0; }
-.ui-prose kbd {
-  display: inline-block; min-width: 20px; padding: 0 var(--space-6); border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: var(--radius-xs);
-  background: var(--surface); color: var(--text); font: 500 var(--type-code-size)/var(--type-code-line) var(--font-mono); text-align: center;
+.cherrie-prose pre:not(.cherrie-code-block *, .cherrie-mermaid *) code { font: inherit; background: transparent; padding: 0; }
+.cherrie-prose kbd {
+  display: inline-block; min-width: 20px; padding: 0 var(--cherrie-space-6); border: 1px solid var(--cherrie-border-strong); border-bottom-width: 2px; border-radius: var(--cherrie-radius-xs);
+  background: var(--cherrie-surface); color: var(--cherrie-text); font: 500 var(--cherrie-type-code-size)/var(--cherrie-type-code-line) var(--cherrie-font-mono); text-align: center;
 }
-.ui-prose mark { padding: 0 var(--space-2); border-radius: var(--radius-xs); background: var(--warning-soft); color: var(--text); }
+.cherrie-prose mark { padding: 0 var(--cherrie-space-2); border-radius: var(--cherrie-radius-xs); background: var(--cherrie-warning-soft); color: var(--cherrie-text); }
 
 /* 표 — Table 클래스 없이도 같은 모양 */
-.ui-prose__scroll { max-width: 100%; overflow-x: auto; border-radius: var(--radius-lg); display: grid; grid-template-columns: minmax(min-content, 1fr); }
-.ui-prose__scroll > table { grid-area: 1 / 1; }
+.cherrie-prose__scroll { max-width: 100%; overflow-x: auto; border-radius: var(--cherrie-radius-lg); display: grid; grid-template-columns: minmax(min-content, 1fr); }
+.cherrie-prose__scroll > table { grid-area: 1 / 1; }
 /* 가로로 넘치면 오른쪽 끝에 안쪽 그림자를 그려 더 있음을 알린다(Table 감싸개와 같은 그림자). 스크롤 위치를 타임라인으로 써서
    끝까지 밀면 사라진다. 넘치지 않으면 타임라인이 없어 그림자도 없다(스크롤 타임라인을 모르는 브라우저는 그림자 없이 민다) */
-.ui-prose__scroll::after {
-  content: ""; grid-area: 1 / 1; justify-self: end; align-self: stretch; position: sticky; right: 0; width: var(--space-24); pointer-events: none;
-  background: linear-gradient(to left, var(--overlay), transparent); opacity: 0;
-  animation: ui-prose-scroll-end linear both; animation-timeline: scroll(nearest inline);
+.cherrie-prose__scroll::after {
+  content: ""; grid-area: 1 / 1; justify-self: end; align-self: stretch; position: sticky; right: 0; width: var(--cherrie-space-24); pointer-events: none;
+  background: linear-gradient(to left, var(--cherrie-overlay), transparent); opacity: 0;
+  animation: cherrie-prose-scroll-end linear both; animation-timeline: scroll(nearest inline);
 }
-@keyframes ui-prose-scroll-end { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
-.ui-prose table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); font: var(--type-body-sm); color: var(--text-2); }
-.ui-prose th { padding: var(--space-8) var(--space-16); text-align: left; white-space: nowrap; background: var(--bg-subtle); border-bottom: 1px solid var(--border); font: 600 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
-.ui-prose td { padding: var(--space-12) var(--space-16); border-bottom: 1px solid var(--border); vertical-align: top; }
-/* 표 칸 안의 인라인 코드는 꺾지 않는다. 열이 코드 폭보다 좁아지지 않고, 모자라면 표가 가로로 밀린다(ui-prose__scroll) */
-.ui-prose :is(td, th) code { white-space: nowrap; overflow-wrap: normal; }
-.ui-prose tr:last-child > td { border-bottom: 0; }
-.ui-prose :is(th, td)[align="right"] { text-align: right; }
-.ui-prose :is(th, td)[align="center"] { text-align: center; }
-.ui-prose thead tr:first-child > th:first-child { border-top-left-radius: calc(var(--radius-lg) - 1px); }
-.ui-prose thead tr:first-child > th:last-child { border-top-right-radius: calc(var(--radius-lg) - 1px); }
-/* 감싸개(ui-table-wrap) 안의 표는 틀을 감싸개에 맡긴다. 표가 테두리·모서리를 또 그리면 선이 두 겹이 되고,
+@keyframes cherrie-prose-scroll-end { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
+.cherrie-prose table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); background: var(--cherrie-surface); font: var(--cherrie-type-body-sm); color: var(--cherrie-text-2); }
+.cherrie-prose th { padding: var(--cherrie-space-8) var(--cherrie-space-16); text-align: left; white-space: nowrap; background: var(--cherrie-bg-subtle); border-bottom: 1px solid var(--cherrie-border); font: 600 var(--cherrie-type-caption-size)/var(--cherrie-type-caption-line) var(--cherrie-font-sans); color: var(--cherrie-text-3); }
+.cherrie-prose td { padding: var(--cherrie-space-12) var(--cherrie-space-16); border-bottom: 1px solid var(--cherrie-border); vertical-align: top; }
+/* 표 칸 안의 인라인 코드는 꺾지 않는다. 열이 코드 폭보다 좁아지지 않고, 모자라면 표가 가로로 밀린다(cherrie-prose__scroll) */
+.cherrie-prose :is(td, th) code { white-space: nowrap; overflow-wrap: normal; }
+.cherrie-prose tr:last-child > td { border-bottom: 0; }
+.cherrie-prose :is(th, td)[align="right"] { text-align: right; }
+.cherrie-prose :is(th, td)[align="center"] { text-align: center; }
+.cherrie-prose thead tr:first-child > th:first-child { border-top-left-radius: calc(var(--cherrie-radius-lg) - 1px); }
+.cherrie-prose thead tr:first-child > th:last-child { border-top-right-radius: calc(var(--cherrie-radius-lg) - 1px); }
+/* 감싸개(cherrie-table-wrap) 안의 표는 틀을 감싸개에 맡긴다. 표가 테두리·모서리를 또 그리면 선이 두 겹이 되고,
    600px 미만에서 감싸개가 화면 끝까지 붙을 때 표의 왼쪽 선과 둥근 모서리가 화면 끝에 남아 첫 칸 글자가 1px 밀린다 */
-.ui-prose .ui-table-wrap > table { border: 0; border-radius: 0; }
-.ui-prose .ui-table-wrap > table > thead tr:first-child > th { border-radius: 0; }
+.cherrie-prose .cherrie-table-wrap > table { border: 0; border-radius: 0; }
+.cherrie-prose .cherrie-table-wrap > table > thead tr:first-child > th { border-radius: 0; }
 /* 600px 미만: 긴 열 머리(「비율(스타터 : 밀가루 : 물)」)가 한 줄로 열을 넓혀 옆 열 값을 「주말 / 전날 / 밤」처럼 낱말 폭으로 꺾지 않게,
    이 폭에서는 머리도 낱말 단위로 꺾는다. 칸에 하한 폭은 주지 않는다 — 칸마다 하한을 두면 네 열 표가 358px 칸을 넘쳐 끝 열 값이 잘린다 */
 @media (max-width: 599.98px) {
-  .ui-prose .ui-prose__scroll > table th { white-space: normal; }
+  .cherrie-prose .cherrie-prose__scroll > table th { white-space: normal; }
 }
 
 /* 그림 */
 /* 그림 틀(AspectRatio) 안의 사진은 틀을 채운다(height 100% · object-fit: cover). 여기의 height: auto 가 그것을 덮으면 사진이 틀 위쪽만 채우고 아래가 빈다.
    쪽 검사 「그림 틀 빈칸」이 잰다 */
-.ui-prose img:not(.ui-aspect img) { display: block; max-width: 100%; height: auto; border-radius: var(--radius-lg); }
+.cherrie-prose img:not(.cherrie-aspect img) { display: block; max-width: 100%; height: auto; border-radius: var(--cherrie-radius-lg); }
 /* 간격은 위의 흐름 규칙(> * + *)이 준다. 여기서 margin 을 0 으로 두면 그 간격이 지워진다 */
-.ui-prose figure:not(.ui-code-block, .ui-mermaid, .ui-blockquote) > figcaption { margin-top: var(--space-8); font: var(--type-caption); color: var(--text-3); }
+.cherrie-prose figure:not(.cherrie-code-block, .cherrie-mermaid, .cherrie-blockquote) > figcaption { margin-top: var(--cherrie-space-8); font: var(--cherrie-type-caption); color: var(--cherrie-text-3); }
 
 /* 접는 상자 */
-.ui-prose details { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
-.ui-prose summary { padding: var(--space-12) var(--space-16); cursor: pointer; font: var(--type-label); color: var(--text); border-radius: var(--radius-lg); }
-.ui-prose summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ui-prose details[open] > summary { border-bottom: 1px solid var(--border); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
-.ui-prose details > :not(summary) { margin-inline: var(--space-16); }
-.ui-prose details > summary + * { margin-top: var(--space-12); }
-.ui-prose details > :last-child:not(summary) { margin-bottom: var(--space-12); }
+.cherrie-prose details { border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); background: var(--cherrie-surface); }
+.cherrie-prose summary { padding: var(--cherrie-space-12) var(--cherrie-space-16); cursor: pointer; font: var(--cherrie-type-label); color: var(--cherrie-text); border-radius: var(--cherrie-radius-lg); }
+.cherrie-prose summary:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; }
+.cherrie-prose details[open] > summary { border-bottom: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg) var(--cherrie-radius-lg) 0 0; }
+.cherrie-prose details > :not(summary) { margin-inline: var(--cherrie-space-16); }
+.cherrie-prose details > summary + * { margin-top: var(--cherrie-space-12); }
+.cherrie-prose details > :last-child:not(summary) { margin-bottom: var(--cherrie-space-12); }
 
 /* 각주 */
-.ui-prose sup { font-size: 0.75em; line-height: 0; }
-.ui-prose sup > a { text-decoration: none; padding: 0 1px; }
-.ui-prose .footnotes, .ui-prose section[data-footnotes] { padding-top: var(--space-12); border-top: 1px solid var(--border); font: var(--type-body-sm); color: var(--text-2); }
-.ui-prose .footnotes ol, .ui-prose section[data-footnotes] ol { padding-left: var(--space-20); }
-.ui-prose .footnotes li:target, .ui-prose section[data-footnotes] li:target { background: var(--warning-soft); border-radius: var(--radius-xs); }
+.cherrie-prose sup { font-size: 0.75em; line-height: 0; }
+.cherrie-prose sup > a { text-decoration: none; padding: 0 1px; }
+.cherrie-prose .footnotes, .cherrie-prose section[data-footnotes] { padding-top: var(--cherrie-space-12); border-top: 1px solid var(--cherrie-border); font: var(--cherrie-type-body-sm); color: var(--cherrie-text-2); }
+.cherrie-prose .footnotes ol, .cherrie-prose section[data-footnotes] ol { padding-left: var(--cherrie-space-20); }
+.cherrie-prose .footnotes li:target, .cherrie-prose section[data-footnotes] li:target { background: var(--cherrie-warning-soft); border-radius: var(--cherrie-radius-xs); }
 
 /* 정화 거부 — 원문을 글자로 보인다 */
-.ui-prose--raw { white-space: pre-wrap; font: var(--type-code); color: var(--text-2); }
+.cherrie-prose--raw { white-space: pre-wrap; font: var(--cherrie-type-code); color: var(--cherrie-text-2); }
 
 /* 작은 크기 — 서랍·패널·카드 안의 글. 제목이 그 서랍·절의 제목(16px 이하)보다 커지지 않는다 */
-.ui-prose--sm { font: var(--type-body); }
-.ui-prose--sm > * + * { margin-top: var(--space-12); }
-.ui-prose--sm > :is(h1, h2, h3, h4) { margin-top: var(--space-24); }
-.ui-prose--sm > :is(h1, h2, h3, h4) + * { margin-top: var(--space-8); }
-.ui-prose--sm :is(h1, h2) { font: 600 var(--type-title-size)/var(--type-title-line) var(--font-display); letter-spacing: -0.01em; }
-.ui-prose--sm :is(h3, h4) { font: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans); letter-spacing: 0; }
-.ui-prose--sm :not(pre) > code, .ui-prose--sm pre:not(.ui-code-block *, .ui-mermaid *) { font-size: var(--type-caption-size); }
-.ui-prose--sm table { font-size: var(--type-caption-size); }
+.cherrie-prose--sm { font: var(--cherrie-type-body); }
+.cherrie-prose--sm > * + * { margin-top: var(--cherrie-space-12); }
+.cherrie-prose--sm > :is(h1, h2, h3, h4) { margin-top: var(--cherrie-space-24); }
+.cherrie-prose--sm > :is(h1, h2, h3, h4) + * { margin-top: var(--cherrie-space-8); }
+.cherrie-prose--sm :is(h1, h2) { font: 600 var(--cherrie-type-title-size)/var(--cherrie-type-title-line) var(--cherrie-font-display); letter-spacing: -0.01em; }
+.cherrie-prose--sm :is(h3, h4) { font: 600 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); letter-spacing: 0; }
+.cherrie-prose--sm :not(pre) > code, .cherrie-prose--sm pre:not(.cherrie-code-block *, .cherrie-mermaid *) { font-size: var(--cherrie-type-caption-size); }
+.cherrie-prose--sm table { font-size: var(--cherrie-type-caption-size); }

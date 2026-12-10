@@ -1,13 +1,13 @@
 /* DateRangeInput — 시작일~종료일 칸. 직접 입력하거나 두 달 달력·빠른 범위에서 고른다.
    폼에는 숨은 입력 둘(ISO)이 간다. 끝이 시작보다 앞이면 자리를 바꾼다.
-   <div class="ui-field ui-date-range-input" data-ui="date-range-input" data-name-start="from" data-name-end="to"
+   <div class="cherrie-field cherrie-date-range-input" data-cherrie="date-range-input" data-name-start="from" data-name-end="to"
         data-start="2026-10-01" data-end="2026-10-17" data-min data-max data-format="iso|long"
         data-presets="today,last7,last30,thisMonth,lastMonth" data-week-start="1">
    data-presets 이름: 과거 today·last7·last30·thisMonth·lastMonth, 미래 tomorrow·next7·next30·thisWeek·nextWeek·weekend·nextMonth.
    기본 묶음은 과거 다섯 개다. data-today="YYYY-MM-DD" 로 기준일을 고정할 수 있다.
-     <span class="ui-field__label">조회 기간</span>
+     <span class="cherrie-field__label">조회 기간</span>
    </div>
-   명령형: Armatura.dateRangeInput.get(el) → {getValue, setValue(start,end), setOptions, open, close}. */
+   명령형: Cherrie.dateRangeInput.get(el) → {getValue, setValue(start,end), setOptions, open, close}. */
 (() => {
   const inst = new WeakMap();
   const kept = new WeakMap(); // 문서에서 빠질 때 두 칸에 친 글자와 오류 문장. 다시 붙으면 이어받는다(값은 data-start·data-end 로 넘긴다)
@@ -36,21 +36,21 @@
   const DEFAULT_PRESETS = "today,last7,last30,thisMonth,lastMonth";
 
   function setup(host) {
-    U = Armatura.dateUtil;
+    U = Cherrie.dateUtil;
     const d = host.dataset;
 
     /* ── 뼈대 ── */
-    const label = host.querySelector(".ui-field__label");
-    const idBase = U.uid("ui-range");
+    const label = host.querySelector(".cherrie-field__label");
+    const idBase = U.uid("cherrie-range");
     if (label) { if (!label.id) label.id = `${idBase}-l`; }
 
     const box = document.createElement("div");
-    box.className = "ui-date-range-input__box";
+    box.className = "cherrie-date-range-input__box";
     box.setAttribute("role", "group");
     if (label) box.setAttribute("aria-labelledby", label.id);
     function field(which, text) {
       const i = document.createElement("input");
-      i.type = "text"; i.className = "ui-date-range-input__field"; i.autocomplete = "off"; i.spellcheck = false;
+      i.type = "text"; i.className = "cherrie-date-range-input__field"; i.autocomplete = "off"; i.spellcheck = false;
       i.id = `${idBase}-${which}`; i.setAttribute("aria-label", text); i.placeholder = text;
       i.setAttribute("data-which", which);
       return i;
@@ -58,9 +58,9 @@
     const startIn = field("start", "시작일");
     const endIn = field("end", "종료일");
     const sep = document.createElement("span");
-    sep.className = "ui-date-range-input__sep"; sep.setAttribute("aria-hidden", "true"); sep.textContent = "~";
-    const clearBtn = U.button("ui-date-range-input__clear", "x", "기간 지우기");
-    const openBtn = U.button("ui-date-range-input__open", "calendar-blank", "달력 열기");
+    sep.className = "cherrie-date-range-input__sep"; sep.setAttribute("aria-hidden", "true"); sep.textContent = "~";
+    const clearBtn = U.button("cherrie-date-range-input__clear", "x", "기간 지우기");
+    const openBtn = U.button("cherrie-date-range-input__open", "calendar-blank", "달력 열기");
     openBtn.setAttribute("aria-haspopup", "dialog"); openBtn.setAttribute("aria-expanded", "false");
     clearBtn.hidden = true;
     box.appendChild(startIn); box.appendChild(sep); box.appendChild(endIn); box.appendChild(clearBtn); box.appendChild(openBtn);
@@ -72,7 +72,7 @@
     if (d.nameEnd) hiddenE.name = d.nameEnd;
 
     const pop = document.createElement("div");
-    pop.className = "ui-popover ui-date-range-input__pop";
+    pop.className = "cherrie-popover cherrie-date-range-input__pop";
     pop.id = `${idBase}-pop`;
     pop.setAttribute("role", "dialog");
     pop.setAttribute("aria-label", `${label ? `${label.textContent.replace(/\(선택\)/, "").trim()} ` : ""}기간 고르기`);
@@ -82,11 +82,11 @@
     let presetBox = null;
     if (presetKeys.length) {
       presetBox = document.createElement("div");
-      presetBox.className = "ui-date-range-input__presets";
+      presetBox.className = "cherrie-date-range-input__presets";
       presetBox.setAttribute("role", "group"); presetBox.setAttribute("aria-label", "빠른 범위");
       presetKeys.forEach(k => {
         const b = document.createElement("button");
-        b.type = "button"; b.className = "ui-toggle-button ui-toggle-button--sm"; b.setAttribute("data-preset", k);
+        b.type = "button"; b.className = "cherrie-toggle-button cherrie-toggle-button--sm"; b.setAttribute("data-preset", k);
         b.setAttribute("aria-pressed", "false");
         b.textContent = PRESETS[k].label;
         presetBox.appendChild(b);
@@ -94,23 +94,23 @@
       pop.appendChild(presetBox);
     }
     const main = document.createElement("div");
-    main.className = "ui-date-range-input__main";
+    main.className = "cherrie-date-range-input__main";
     const calEl = document.createElement("div");
     const status = document.createElement("p");
-    status.className = "ui-date-range-input__status";
+    status.className = "cherrie-date-range-input__status";
     status.innerHTML = '<span data-msg role="status"></span><span data-hover aria-hidden="true"></span>';
     main.appendChild(calEl); main.appendChild(status);
     pop.appendChild(main);
     box.appendChild(pop);
 
     const live = document.createElement("span");
-    live.className = "ui-sr-only"; live.setAttribute("role", "status");
-    const anchor = host.querySelector(".ui-field__help");
+    live.className = "cherrie-sr-only"; live.setAttribute("role", "status");
+    const anchor = host.querySelector(".cherrie-field__help");
     // 떼었다 다시 붙은 칸에는 오류 문장이 남아 있다. 칸은 도움말·오류 문장보다 앞에 둔다
-    host.insertBefore(box, host.querySelector(":scope > .ui-field__help, :scope > .ui-field__error") || anchor || null);
+    host.insertBefore(box, host.querySelector(":scope > .cherrie-field__help, :scope > .cherrie-field__error") || anchor || null);
     host.appendChild(hiddenS); host.appendChild(hiddenE); host.appendChild(live);
     if (anchor && anchor.id) { startIn.setAttribute("aria-describedby", anchor.id); endIn.setAttribute("aria-describedby", anchor.id); }
-    Armatura.init(box);
+    Cherrie.init(box);
 
     /* ── 값과 옵션 ── */
     let value = { start: "", end: "" };   /* 확정된 값 */
@@ -144,7 +144,7 @@
     }
     function emit() {
       hiddenS.dispatchEvent(new Event("change", { bubbles: true }));
-      host.dispatchEvent(new CustomEvent("ui-date-range-input:change", { bubbles: true, detail: { start: value.start, end: value.end } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ host.dispatchEvent(new CustomEvent("date-range-input:change", { bubbles: true, detail: { start: value.start, end: value.end } }));
+      host.dispatchEvent(new CustomEvent("cherrie-date-range-input:change", { bubbles: true, detail: { start: value.start, end: value.end } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ host.dispatchEvent(new CustomEvent("date-range-input:change", { bubbles: true, detail: { start: value.start, end: value.end } }));
     }
     function setValue(s, e, notify) {
       let swapped = false;
@@ -214,7 +214,7 @@
       return [s, e];
     }
 
-    const cal = Armatura.calendar.mount(calEl, {
+    const cal = Cherrie.calendar.mount(calEl, {
       mode: "range", months: 1, weekStart: d.weekStart === "1" ? 1 : 0,
       min: min(), max: max(), isDisabled: o.isDisabled,
       onChange(st) {
@@ -350,13 +350,13 @@
   }
 
   function get(idOrEl) {
-    const el = Armatura.byId(idOrEl);
-    if (el && !inst.get(el)) Armatura.init(el.parentNode || document);
+    const el = Cherrie.byId(idOrEl);
+    if (el && !inst.get(el)) Cherrie.init(el.parentNode || document);
     return el && inst.get(el);
   }
 
-  Promise.resolve().then(() => { Armatura.register("date-range-input", setup); });
-  Armatura.dateRangeInput = {
+  Promise.resolve().then(() => { Cherrie.register("date-range-input", setup); });
+  Cherrie.dateRangeInput = {
     get,
     open(id) { const a = get(id); a && a.open(); },
     close(id) { const a = get(id); a && a.close(); }

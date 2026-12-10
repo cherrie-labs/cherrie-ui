@@ -203,7 +203,7 @@ if [ "$MIN" = "true" ]; then
   part dist/parts/tokens.min.css "$TMP/armatura.css"
 else
   part tokens.css "$TMP/armatura.css"
-  printf '\n@layer armatura {\n\n' >> "$TMP/armatura.css"
+  printf '\n@layer cherrie {\n\n' >> "$TMP/armatura.css"
 fi
 while read -r kind f; do
   case "$kind" in
@@ -218,7 +218,7 @@ while read -r kind f; do
     runtime) part "dist/parts/js/$(stem "$f").min.js" "$TMP/armatura.js" ;;
   esac
 done < "$TMP/plan"
-[ "$MIN" = "true" ] || printf '} /* @layer armatura */\n' >> "$TMP/armatura.css"
+[ "$MIN" = "true" ] || printf '} /* @layer cherrie */\n' >> "$TMP/armatura.css"
 
 fetch dist/AGENTS.armatura.md "$TMP/AGENTS.armatura.md"
 

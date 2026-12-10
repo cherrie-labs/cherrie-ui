@@ -5,44 +5,44 @@
    대표색 #2f9e44 → brand-50~900. tokens.css 다음에 불러온다. 바꾸는 값: 브랜드 색 · 글꼴 · 모서리 · 그림자. */
 
 :root, [data-theme="light"] {
-  --brand-50: oklch(97.5% 0.013 146);
-  --brand-100: oklch(94.0% 0.029 146);
-  --brand-200: oklch(87.0% 0.065 146);
-  --brand-300: oklch(77.0% 0.110 146);
-  --brand-400: oklch(61.7% 0.162 146);
-  --brand-500: oklch(54.5% 0.172 146);
-  --brand-600: oklch(51.0% 0.154 146);
-  --brand-700: oklch(44.0% 0.134 146);
-  --brand-800: oklch(36.0% 0.106 146);
-  --brand-900: oklch(28.0% 0.077 146);
-  --shadow-xs: 0 1px 3px oklch(30% 0.04 146 / 0.08);
-  --shadow-sm: 0 2px 8px oklch(30% 0.04 146 / 0.1);
-  --shadow-md: 0 12px 32px oklch(30% 0.04 146 / 0.12);
-  --shadow-lg: 0 24px 56px oklch(30% 0.04 146 / 0.18), 0 4px 12px oklch(30% 0.04 146 / 0.08);
+  --cherrie-brand-50: oklch(97.5% 0.013 146);
+  --cherrie-brand-100: oklch(94.0% 0.029 146);
+  --cherrie-brand-200: oklch(87.0% 0.065 146);
+  --cherrie-brand-300: oklch(77.0% 0.110 146);
+  --cherrie-brand-400: oklch(61.7% 0.162 146);
+  --cherrie-brand-500: oklch(54.5% 0.172 146);
+  --cherrie-brand-600: oklch(51.0% 0.154 146);
+  --cherrie-brand-700: oklch(44.0% 0.134 146);
+  --cherrie-brand-800: oklch(36.0% 0.106 146);
+  --cherrie-brand-900: oklch(28.0% 0.077 146);
+  --cherrie-shadow-xs: 0 1px 3px oklch(30% 0.04 146 / 0.08);
+  --cherrie-shadow-sm: 0 2px 8px oklch(30% 0.04 146 / 0.1);
+  --cherrie-shadow-md: 0 12px 32px oklch(30% 0.04 146 / 0.12);
+  --cherrie-shadow-lg: 0 24px 56px oklch(30% 0.04 146 / 0.18), 0 4px 12px oklch(30% 0.04 146 / 0.08);
 }
 
 [data-theme="dark"] {
-  --shadow-xs: 0 1px 3px oklch(0% 0 0 / 0.45);
-  --shadow-sm: 0 2px 8px oklch(0% 0 0 / 0.45);
-  --shadow-md: 0 12px 32px oklch(0% 0 0 / 0.55), 0 0 0 1px oklch(100% 0 0 / 0.06);
-  --shadow-lg: 0 24px 56px oklch(0% 0 0 / 0.65), 0 0 0 1px oklch(100% 0 0 / 0.08);
+  --cherrie-shadow-xs: 0 1px 3px oklch(0% 0 0 / 0.45);
+  --cherrie-shadow-sm: 0 2px 8px oklch(0% 0 0 / 0.45);
+  --cherrie-shadow-md: 0 12px 32px oklch(0% 0 0 / 0.55), 0 0 0 1px oklch(100% 0 0 / 0.06);
+  --cherrie-shadow-lg: 0 24px 56px oklch(0% 0 0 / 0.65), 0 0 0 1px oklch(100% 0 0 / 0.08);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --shadow-xs: 0 1px 3px oklch(0% 0 0 / 0.45);
-    --shadow-sm: 0 2px 8px oklch(0% 0 0 / 0.45);
-    --shadow-md: 0 12px 32px oklch(0% 0 0 / 0.55), 0 0 0 1px oklch(100% 0 0 / 0.06);
-    --shadow-lg: 0 24px 56px oklch(0% 0 0 / 0.65), 0 0 0 1px oklch(100% 0 0 / 0.08);
+    --cherrie-shadow-xs: 0 1px 3px oklch(0% 0 0 / 0.45);
+    --cherrie-shadow-sm: 0 2px 8px oklch(0% 0 0 / 0.45);
+    --cherrie-shadow-md: 0 12px 32px oklch(0% 0 0 / 0.55), 0 0 0 1px oklch(100% 0 0 / 0.06);
+    --cherrie-shadow-lg: 0 24px 56px oklch(0% 0 0 / 0.65), 0 0 0 1px oklch(100% 0 0 / 0.08);
   }
 }
 
 :root {
-  --font-sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --font-display: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --radius-xs: 6px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --cherrie-font-sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --cherrie-font-display: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --cherrie-radius-xs: 6px;
+  --cherrie-radius-sm: 8px;
+  --cherrie-radius-md: 12px;
+  --cherrie-radius-lg: 16px;
+  --cherrie-radius-xl: 20px;
 }

@@ -11,10 +11,10 @@
 ## 마크업
 
 ```html
-<div class="ui-field ui-date-range-input" data-ui="date-range-input"
+<div class="cherrie-field cherrie-date-range-input" data-cherrie="date-range-input"
      data-name-start="from" data-name-end="to" data-max="2026-10-17">
-  <span class="ui-field__label">조회 기간</span>
-  <div class="ui-field__help">오늘까지의 기록만 볼 수 있습니다.</div>
+  <span class="cherrie-field__label">조회 기간</span>
+  <div class="cherrie-field__help">오늘까지의 기록만 볼 수 있습니다.</div>
 </div>
 ```
 
@@ -27,7 +27,7 @@
 - 두 칸 모두 `DateInput`과 같은 꼴로 읽는다. 끝이 시작보다 앞이면 자리를 바꾸고 화면 낭독기에 알린다.
 - 팝오버: 폭이 `bp-lg` 이상이면 두 달을 나란히, 좁으면 한 달과 빠른 범위 줄이다. 빠른 범위 기본은 과거 쪽 다섯 개(`today`·`last7`·`last30`·`thisMonth`·`lastMonth`)다. `data-presets`에 이름을 쉼표로 적어 고른다. 미래 쪽은 `tomorrow`(내일)·`next7`(다음 7일, 오늘 포함)·`next30`·`thisWeek`(이번 주)·`nextWeek`(다음 주)·`weekend`(이번 주말, 일요일이면 그날만)·`nextMonth`(다음 달)이고, 주는 `data-week-start`를 따른다(예: `data-presets="today,next7,weekend,nextMonth"`). 어느 쪽이든 `data-max`·`data-min` 밖은 잘라서 쓴다.
 - 시작을 누르면 마우스를 옮기는 동안 범위와 일수가 미리 보인다. 끝을 누르면 닫힌다. 중간에 닫으면 원래 값으로 돌아간다.
-- `ui-date-range-input:change`(`detail.start`·`end`, 옛 이름 `date-range-input:change`도 함께 오르고, 저장소 안 사용처를 다 옮기면 지운다). 명령형은 `Armatura.dateRangeInput.get(el)`의 `setValue(start, end)`·`getValue`·`open`.
+- `cherrie-date-range-input:change`(`detail.start`·`end`, 옛 이름 `date-range-input:change`도 함께 오르고, 저장소 안 사용처를 다 옮기면 지운다). 명령형은 `Cherrie.dateRangeInput.get(el)`의 `setValue(start, end)`·`getValue`·`open`.
 - 두 날짜는 다른 입력 칸처럼 왼쪽 안쪽 여백(`space-12`)에서 시작하고 내용 폭만 차지한다(`field-sizing: content`, 모르는 브라우저는 `10ch`). 「~」는 첫 날짜 바로 뒤에 오고, 남는 폭은 지우기·달력 단추 앞 빈칸으로 간다. 비었을 때 「시작일 ~ 종료일」도 같은 선에서 시작한다(2026-12-06).
 - 오류 문장이 보이는 동안 도움말은 숨는다(`DateInput`과 같다, `data-keep-on-error`로 남긴다).
 
@@ -45,9 +45,9 @@
 - 종료일은 그날을 포함한다. 서버에서 「종료일 다음 날 0시 미만」으로 바꿀 때는 그렇게 적는다.
 
 ```html
-<div class="ui-field">
-  <label class="ui-field__label" for="dd-dr-a">조회 기간</label>
-  <input class="ui-input" id="dd-dr-a" type="text" value="2026-10-01 ~ 2026-10-17">
+<div class="cherrie-field">
+  <label class="cherrie-field__label" for="dd-dr-a">조회 기간</label>
+  <input class="cherrie-input" id="dd-dr-a" type="text" value="2026-10-01 ~ 2026-10-17">
 </div>
 ```
 
@@ -57,9 +57,9 @@
 - 빠른 범위 이름을 날짜 계산 규칙 없이 바꾸지 않는다. 「지난 7일」은 오늘 포함 7일이다.
 
 ```html
-<div class="ui-stack ui-stack--8">
-  <code class="ui-code">from=2026-10-01&amp;to=</code>
-  <span class="ui-text ui-text--sm ui-text--muted">끝 날짜 없이 보낸 기간</span>
+<div class="cherrie-stack cherrie-stack--8">
+  <code class="cherrie-code">from=2026-10-01&amp;to=</code>
+  <span class="cherrie-text cherrie-text--sm cherrie-text--muted">끝 날짜 없이 보낸 기간</span>
 </div>
 ```
 

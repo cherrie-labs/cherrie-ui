@@ -1,15 +1,15 @@
 /* Timer */
-.ui-timer { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-12) var(--space-16); }
+.cherrie-timer { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-12) var(--cherrie-space-16); }
 /* 숫자 표시라 제목(700)보다 한 단계 가볍게 600 으로 둔다. 크기·줄 높이는 display·heading-2 를 따른다 */
-.ui-timer__display { font: 600 var(--type-display-size)/var(--type-display-line) var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--text); }
-.ui-timer--sm .ui-timer__display { font: 600 var(--type-heading-2-size)/var(--type-heading-2-line) var(--font-display); letter-spacing: -0.02em; }
-.ui-timer__actions { display: flex; align-items: center; gap: var(--space-8); }
+.cherrie-timer__display { font: 600 var(--cherrie-type-display-size)/var(--cherrie-type-display-line) var(--cherrie-font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--cherrie-text); }
+.cherrie-timer--sm .cherrie-timer__display { font: 600 var(--cherrie-type-heading-2-size)/var(--cherrie-type-heading-2-line) var(--cherrie-font-display); letter-spacing: -0.02em; }
+.cherrie-timer__actions { display: flex; align-items: center; gap: var(--cherrie-space-8); }
 [data-timer-when][hidden] { display: none; }
 
 /* 상태 색: 한 줄 남으면 주의, 끝나면 위험 */
-.ui-timer[data-tone="warning"] .ui-timer__display { color: var(--warning-text); }
-.ui-timer[data-tone="danger"] .ui-timer__display { color: var(--danger-text); }
+.cherrie-timer[data-tone="warning"] .cherrie-timer__display { color: var(--cherrie-warning-text); }
+.cherrie-timer[data-tone="danger"] .cherrie-timer__display { color: var(--cherrie-danger-text); }
 
 /* 「N초 뒤 다시」 작은 변형 */
-.ui-timer-resend { display: inline-flex; align-items: center; gap: var(--space-8); }
-.ui-timer-resend__count { font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-2); }
+.cherrie-timer-resend { display: inline-flex; align-items: center; gap: var(--cherrie-space-8); }
+.cherrie-timer-resend__count { font: 500 var(--cherrie-type-body-sm-size)/var(--cherrie-type-body-sm-line) var(--cherrie-font-sans); font-variant-numeric: tabular-nums; color: var(--cherrie-text-2); }

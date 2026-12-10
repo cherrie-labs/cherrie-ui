@@ -1,20 +1,20 @@
 /* 테마 견본 화면(theme-preview.html)의 제품 층. 배치만 둔다 — 색·글꼴·모서리·그림자는 모두 토큰과 부품이 그린다(견본 테마가 바꾸는 값). */
-@layer armatura, product;
+@layer cherrie, product;
 
 @layer product {
   /* 상품 카드: 넓으면 네 칸 한 줄, 900px 미만(iframe 폭)은 두 칸 두 줄. 어느 폭에서도 마지막 줄이 덜 차지 않는다 */
   .tp-products { --_cols: 4; }
   @media (max-width: 899.98px) { .tp-products { --_cols: 2; } }
   /* 가격 줄: 가격 왼쪽, 상태 배지 오른쪽. 배지가 없는 카드도 제목·설명·가격 줄 높이가 같다 */
-  .tp-product__price { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-8); }
+  .tp-product__price { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cherrie-space-4) var(--cherrie-space-8); }
   /* 담기 단추는 카드 바닥에 붙는다(같은 줄 카드의 설명 길이가 달라도 단추 줄이 맞는다) */
   .tp-product__add { margin-block-start: auto; align-self: stretch; }
 
   /* 주문 폼과 상담 대화: 넓으면 나란히 같은 높이, 좁으면 위아래 */
-  .tp-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-block); align-items: stretch; }
+  .tp-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cherrie-gap-block); align-items: stretch; }
   @media (max-width: 767.98px) { .tp-row { grid-template-columns: minmax(0, 1fr); } }
   /* 결제 수단 카드는 한 열로 쌓는다(셋이 두 칸 격자에 놓이면 마지막 줄 오른쪽이 빈다) */
   .tp-pay { grid-template-columns: minmax(0, 1fr); }
   /* 대화창(ChatPanel)은 원래 화면 오른쪽 아래에 떠 있다. 견본에서는 주문 폼 옆 칸에 놓는다(자리와 크기만 바꾼다) */
-  .tp-chat.ui-chat-panel { position: relative; inset: auto; z-index: auto; inline-size: auto; block-size: auto; min-block-size: calc(var(--control-lg) * 12); animation: none; }
+  .tp-chat.cherrie-chat-panel { position: relative; inset: auto; z-index: auto; inline-size: auto; block-size: auto; min-block-size: calc(var(--cherrie-control-lg) * 12); animation: none; }
 }

@@ -76,7 +76,7 @@ async function open(url, { width = 1440, touch = false, theme = '' } = {}) {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(`${origin}/${SYS}${url}`, { waitUntil: 'load' });
-  await page.waitForFunction(() => !document.querySelector('#view .ui-skeleton'), null, { timeout: 10000 });
+  await page.waitForFunction(() => !document.querySelector('#view .cherrie-skeleton'), null, { timeout: 10000 });
   await page.waitForTimeout(300);
   page.done = async () => { assert.deepEqual(errors, [], `${url} 스크립트 오류`); await context.close(); };
   return page;
@@ -85,15 +85,15 @@ const partRows = page => page.$$eval('.app-doc-parts-table tbody tr', trs => trs
 
 try {
   // 1. 구성 요소 표
-  // Chat: 마크업 차례의 부분 행. 줄인 이름(`__avatar`)도 주된 블록(ui-chat)의 부분이면 센다. 코드에 없는 부분(`__jump`)은 끝에 요소 칸 — 로
+  // Chat: 마크업 차례의 부분 행. 줄인 이름(`__avatar`)도 주된 블록(cherrie-chat)의 부분이면 센다. 코드에 없는 부분(`__jump`)은 끝에 요소 칸 — 로
   let page = await open('component.html?name=Chat');
   let parts = await partRows(page);
-  assert.deepEqual(parts.slice(0, 4).map(r => r.part), ['ui-chat__day', 'ui-chat__msg', 'ui-chat__text', 'ui-chat__foot'], 'Chat 부분 차례');
+  assert.deepEqual(parts.slice(0, 4).map(r => r.part), ['cherrie-chat__day', 'cherrie-chat__msg', 'cherrie-chat__text', 'cherrie-chat__foot'], 'Chat 부분 차례');
   const byPart = Object.fromEntries(parts.map(r => [r.part, r]));
-  assert.equal(byPart['ui-chat__avatar'].cells[2], '얼굴', '「얼굴(`__avatar`)」');
-  assert.equal(byPart['ui-chat__day'].cells[2], '날짜 구분', '「날짜 구분은 `ui-chat__day`」');
-  assert.equal(byPart['ui-chat__day'].kind, 'role');
-  assert.equal(byPart['ui-chat__jump'].cells[1], '—', '코드에 없는 부분의 요소 칸');
+  assert.equal(byPart['cherrie-chat__avatar'].cells[2], '얼굴', '「얼굴(`__avatar`)」');
+  assert.equal(byPart['cherrie-chat__day'].cells[2], '날짜 구분', '「날짜 구분은 `cherrie-chat__day`」');
+  assert.equal(byPart['cherrie-chat__day'].kind, 'role');
+  assert.equal(byPart['cherrie-chat__jump'].cells[1], '—', '코드에 없는 부분의 요소 칸');
   assert(parts.every(r => r.copy.length === 1 && r.copy[0] === r.part), '부분마다 복사 단추');
   assert.equal(await page.$eval('#s-anatomy', h => h.textContent), '구성 요소');
   assert.equal(await page.$eval('.app-doc-parts-table thead', t => t.textContent), '부분요소이름README 문장');
@@ -115,7 +115,7 @@ try {
   parts = await partRows(page);
   assert(parts.length >= 8 && parts.every(r => r.copy.length >= 1 && r.part === r.copy[0]), 'Table 부분 표 복사 단추');
   assert(parts.every(r => !/aria-busy|와 같은 행/.test(r.cells[0])), 'Table 상태 선택자·쓰는 법 행은 뺀다');
-  assert(parts.some(r => r.copy.includes('ui-table__detail')), '태그를 뗀 복사 값(tr.ui-table__detail → ui-table__detail)');
+  assert(parts.some(r => r.copy.includes('cherrie-table__detail')), '태그를 뗀 복사 값(tr.cherrie-table__detail → cherrie-table__detail)');
   await page.done();
   // 템플릿은 표가 없고 절 이름이 「구성」
   page = await open('component.html?name=TemplateDashboard');
@@ -139,10 +139,10 @@ try {
   await page.$$eval('#s-a11y-contrast ~ * details', ds => ds.forEach(d => { d.open = true; }));
   const cellText = await page.$eval('.app-doc-contrast tbody tr td[data-label]', td => td.textContent);
   assert(!/밝음|어두움/.test(cellText), `칸 안 테마 이름: ${cellText}`);
-  const badgeX = await page.$$eval('.app-doc-contrast tbody tr td[data-label="밝음"] .ui-badge', bs => [...new Set(bs.map(b => Math.round(b.getBoundingClientRect().left)))]);
+  const badgeX = await page.$$eval('.app-doc-contrast tbody tr td[data-label="밝음"] .cherrie-badge', bs => [...new Set(bs.map(b => Math.round(b.getBoundingClientRect().left)))]);
   assert.equal(badgeX.length, 1, `배지 시작선 ${badgeX}`);
   await page.done();
-  // 다른 부품 파일의 규칙은 그 부품 몫: tooltip.css 의 `.ui-kbd` 규칙(text-2 / surface-sunken)은 Kbd 표에 있고 Tooltip 표에는 없다
+  // 다른 부품 파일의 규칙은 그 부품 몫: tooltip.css 의 `.cherrie-kbd` 규칙(text-2 / surface-sunken)은 Kbd 표에 있고 Tooltip 표에는 없다
   page = await open('component.html?name=Kbd');
   assert(await page.$('.app-doc-contrast tr[data-pair="text-2/surface-sunken"]'), 'Kbd 에 text-2/surface-sunken');
   await page.done();
@@ -171,7 +171,7 @@ try {
   for (const n of ['Button', 'Badge']) for (const width of [1440, 1200, 700, 390]) for (const theme of ['light', 'dark']) {
     page = await open(`component.html?name=${n}`, { width, theme });
     await page.$$eval('#s-a11y-contrast ~ * details', ds => ds.forEach(d => { d.open = true; }));
-    const m = await page.$eval('.app-doc-contrast', t => { const w = t.closest('.ui-table-wrap'); return { sw: w.scrollWidth, cw: w.clientWidth, doc: document.scrollingElement.scrollWidth, vw: innerWidth }; });
+    const m = await page.$eval('.app-doc-contrast', t => { const w = t.closest('.cherrie-table-wrap'); return { sw: w.scrollWidth, cw: w.clientWidth, doc: document.scrollingElement.scrollWidth, vw: innerWidth }; });
     assert(m.sw <= m.cw, `${n} ${width} ${theme}: 대비 표 상자 가로 스크롤 ${m.sw} > ${m.cw}`);
     assert(m.doc <= m.vw, `${n} ${width} ${theme}: 문서 가로 넘침 ${m.doc}`);
     fits++;
@@ -180,10 +180,10 @@ try {
 
   // 4. 거르기 칸(1440): 글자를 치면 이름에 든 것만, 묶음 펼침·건수, ↓ 첫 결과, ↑ 칸으로, Esc 원래대로, Enter 첫 결과 열기
   page = await open('component.html?name=Button');
-  const side = '.ui-page-shell__nav';
-  const before = await page.$$eval(`${side} .ui-sidebar__sub`, subs => subs.map(s => s.hidden));
+  const side = '.cherrie-page-shell__nav';
+  const before = await page.$$eval(`${side} .cherrie-sidebar__sub`, subs => subs.map(s => s.hidden));
   await page.fill(`${side} [data-comp-filter]`, 'date');
-  const vis = await page.$$eval(`${side} .ui-sidebar__sub:not([hidden]) > li:not([hidden]) .ui-sidebar__sublink`, as => as.map(a => a.textContent.trim()));
+  const vis = await page.$$eval(`${side} .cherrie-sidebar__sub:not([hidden]) > li:not([hidden]) .cherrie-sidebar__sublink`, as => as.map(a => a.textContent.trim()));
   assert.deepEqual(vis, ['DateInput', 'DateRangeInput', 'DateTimeInput'], `date 결과 ${vis}`);
   assert.equal(await page.$eval(`${side} [data-comp-filter-status]`, p => p.textContent), '컴포넌트 3개');
   await page.press(`${side} [data-comp-filter]`, 'ArrowDown');
@@ -194,7 +194,7 @@ try {
   assert(await page.evaluate(() => document.activeElement.matches('[data-comp-filter]')), '첫 결과에서 ↑ 는 칸으로');
   await page.keyboard.press('Escape');
   assert.equal(await page.$eval(`${side} [data-comp-filter]`, i => i.value), '');
-  assert.deepEqual(await page.$$eval(`${side} .ui-sidebar__sub`, subs => subs.map(s => s.hidden)), before, 'Esc 뒤 처음 펼침 상태');
+  assert.deepEqual(await page.$$eval(`${side} .cherrie-sidebar__sub`, subs => subs.map(s => s.hidden)), before, 'Esc 뒤 처음 펼침 상태');
   await page.fill(`${side} [data-comp-filter]`, '없는부품');
   assert.equal(await page.$eval(`${side} [data-comp-filter-empty]`, p => !p.hidden && p.textContent), '「없는부품」에 맞는 컴포넌트가 없다.');
   // 한글 입력기 조합 중 Enter(isComposing·keyCode 229)는 결과로 옮기지 않는다
@@ -217,7 +217,7 @@ try {
   //    Esc 첫 번째는 글자를 지우고, 두 번째는 서랍을 닫는다
   page = await open('component.html?name=AppShell', { width: 390, touch: true });
   assert.equal(await page.evaluate(() => document.scrollingElement.scrollWidth), 390, '390 가로 넘침');
-  await page.click('.ui-top-nav__toggle');
+  await page.click('.cherrie-top-nav__toggle');
   await page.waitForTimeout(300);
   const h = await page.$eval('#m-comp-filter', i => i.getBoundingClientRect().height);
   assert.equal(Math.round(h), 44, `휴대폰 메뉴 거르기 칸 높이 ${h}`);
@@ -225,14 +225,14 @@ try {
   await page.keyboard.type('date');
   await page.waitForTimeout(100);
   const pos = await page.evaluate(() => {
-    const head = document.querySelector('#site-menu .ui-drawer__head').getBoundingClientRect();
+    const head = document.querySelector('#site-menu .cherrie-drawer__head').getBoundingClientRect();
     const box = document.querySelector('#site-menu [data-comp-filter-box]').getBoundingClientRect();
-    const first = document.querySelector('#site-menu .ui-sidebar__sub:not([hidden]) > li:not([hidden]) .ui-sidebar__sublink').getBoundingClientRect();
+    const first = document.querySelector('#site-menu .cherrie-sidebar__sub:not([hidden]) > li:not([hidden]) .cherrie-sidebar__sublink').getBoundingClientRect();
     return { head: head.bottom, box: box.top, first: first.bottom, vh: innerHeight };
   });
   assert(pos.box >= pos.head - 1 && pos.box - pos.head < 48, `칸이 서랍 머리 아래에 있다 ${JSON.stringify(pos)}`);
   assert(pos.first <= pos.vh / 2, `첫 결과가 화면 위쪽 반 안에 보인다 ${JSON.stringify(pos)}`);
-  const mob = await page.$$eval('#site-menu .ui-sidebar__sub:not([hidden]) > li:not([hidden])', lis => lis.map(li => li.textContent.trim()));
+  const mob = await page.$$eval('#site-menu .cherrie-sidebar__sub:not([hidden]) > li:not([hidden])', lis => lis.map(li => li.textContent.trim()));
   assert(mob.length > 0 && mob.every(t => t.toLowerCase().includes('date')), `휴대폰 메뉴 결과 ${mob}`);
   await page.keyboard.press('Escape');
   assert.equal(await page.$eval('#m-comp-filter', i => i.value), '', 'Esc 첫 번째는 글자를 지운다');

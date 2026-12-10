@@ -1,12 +1,12 @@
 /* 네 쪽이 함께 쓰는 조각: 시나리오, 데이터 불러오기(불러오는 중·오류와 다시 시도), 장바구니 저장,
-   금액 계산(할인·쿠폰·배송비), 사진 자리, 날짜 꼴. 숫자·금액 꼴은 Armatura.format 에서만 만든다. */
+   금액 계산(할인·쿠폰·배송비), 사진 자리, 날짜 꼴. 숫자·금액 꼴은 Cherrie.format 에서만 만든다. */
 (() => {
   const params = new URLSearchParams(location.search);
   const scenario = params.get("scenario") || "default";
   const KEY = "armatura-sample-store-cart";
   const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
 
-  function F() { return window.Armatura.format; }
+  function F() { return window.Cherrie.format; }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({
       "&": "&amp;",
@@ -43,13 +43,13 @@
     try { history.replaceState(null, "", location.pathname + (q ? `?${q}` : "") + location.hash); } catch (e) { /* file:// 에서 막히면 그대로 둔다 */ }
   })();
   function cartQty(lines) { return (lines || readCart()).reduce((s, l) => s + l.qty, 0); }
-  /* 개수 배지는 0개면 아예 그리지 않는다. hidden 을 달아도 .ui-badge 의 display 가 이겨 「0」이 보인다(README 결함 표). */
+  /* 개수 배지는 0개면 아예 그리지 않는다. hidden 을 달아도 .cherrie-badge 의 display 가 이겨 「0」이 보인다(README 결함 표). */
   function updateCount(pop) {
     const n = cartQty();
     document.querySelectorAll("[data-cart-slot]").forEach(slot => {
-      slot.innerHTML = n ? `<span class="ui-badge ui-badge--count" aria-hidden="true">${n}</span>` : "";
+      slot.innerHTML = n ? `<span class="cherrie-badge cherrie-badge--count" aria-hidden="true">${n}</span>` : "";
       const el = slot.firstChild;
-      if (pop && el) window.Armatura.motion.replay(el, "is-popping");
+      if (pop && el) window.Cherrie.motion.replay(el, "is-popping");
     });
     document.querySelectorAll("[data-cart-link]").forEach(a => {
       a.setAttribute("aria-label", n ? `장바구니, 상품 ${n}개` : "장바구니, 비어 있음");
@@ -131,26 +131,26 @@
     if (Array.isArray(v)) v = v[0];
     const src = typeof v === "string" ? v : v && (v.src || v.url);
     const alt = opt.decorative ? "" : (v && v.alt) || (`${product.name} 사진`);
-    const cls = `ui-aspect ui-aspect--${opt.ratio || "1-1"}${opt.cls ? ` ${opt.cls}` : ""}`;
+    const cls = `cherrie-aspect cherrie-aspect--${opt.ratio || "1-1"}${opt.cls ? ` ${opt.cls}` : ""}`;
     /* opt.overlay: 사진 위에 얹을 마크업(목록 카드의 상태 배지) */
     const over = opt.overlay || "";
     if (src) return `<div class="${cls}"${opt.view ? ` data-view="${opt.view}"` : ""}><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">${over}</div>`;
-    return `<div class="${cls}"${opt.decorative ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(product.name)} 사진 자리"`}><span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i>${opt.small ? "" : "<span>사진 준비 중</span>"}</span>${over}</div>`;
+    return `<div class="${cls}"${opt.decorative ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(product.name)} 사진 자리"`}><span class="cherrie-aspect__placeholder"><i class="cherrie-icon" data-icon="image"></i>${opt.small ? "" : "<span>사진 준비 중</span>"}</span>${over}</div>`;
   }
 
   /* 상품 상태 → 배지. 품절은 살 수 없음(danger), 일부 품절은 곧 문제(warning), 주문 제작은 알아 둘 것(info) */
   const TONE = { "품절": "danger", "일부 품절": "warning", "주문 제작": "info" };
   function stateBadge(state) {
     if (!TONE[state]) return "";
-    return `<span class="ui-badge ui-badge--${TONE[state]}"><span class="ui-badge__dot"></span>${esc(state)}</span>`;
+    return `<span class="cherrie-badge cherrie-badge--${TONE[state]}"><span class="cherrie-badge__dot"></span>${esc(state)}</span>`;
   }
   /* 사진 위 배지: 하나만, surface 바탕·text 글자 한 모양이다. 품절·일부 품절만 상태색 점을 남겨 글자를 읽기 전에 갈린다.
      품절 > 일부 품절 > 할인 > 주문 제작 순으로 하나를 고른다 */
   function photoBadge(p) {
     const DOT = { "품절": "danger", "일부 품절": "warning" };
-    if (DOT[p.state]) return `<span class="ui-badge ui-badge--${DOT[p.state]} app-photo-badge"><span class="ui-badge__dot"></span>${esc(p.state)}</span>`;
-    if (p.saleRate) return `<span class="ui-badge app-photo-badge">겨울 할인 ${F().percent(p.saleRate)}</span>`;
-    if (p.state === "주문 제작") return `<span class="ui-badge app-photo-badge">주문 제작</span>`;
+    if (DOT[p.state]) return `<span class="cherrie-badge cherrie-badge--${DOT[p.state]} app-photo-badge"><span class="cherrie-badge__dot"></span>${esc(p.state)}</span>`;
+    if (p.saleRate) return `<span class="cherrie-badge app-photo-badge">겨울 할인 ${F().percent(p.saleRate)}</span>`;
+    if (p.state === "주문 제작") return `<span class="cherrie-badge app-photo-badge">주문 제작</span>`;
     return "";
   }
   function priceHtml(o, cls) {
@@ -171,7 +171,7 @@
   function go(href) { location.href = withScenario(href); }
 
   function emptyState(o) {
-    return `<section class="ui-empty${o.tone ? ` ui-empty--${o.tone}` : ""}${o.compact ? " ui-empty--compact" : ""}"${o.tone === "danger" ? ' role="alert"' : ""}><div class="ui-empty__mark"><i class="ui-icon" data-icon="${o.icon}"></i></div><h2 class="ui-empty__title">${esc(o.title)}</h2>${o.text ? `<p class="ui-empty__text">${esc(o.text)}</p>` : ""}${o.action ? `<div class="ui-empty__actions">${o.action}</div>` : ""}</section>`;
+    return `<section class="cherrie-empty${o.tone ? ` cherrie-empty--${o.tone}` : ""}${o.compact ? " cherrie-empty--compact" : ""}"${o.tone === "danger" ? ' role="alert"' : ""}><div class="cherrie-empty__mark"><i class="cherrie-icon" data-icon="${o.icon}"></i></div><h2 class="cherrie-empty__title">${esc(o.title)}</h2>${o.text ? `<p class="cherrie-empty__text">${esc(o.text)}</p>` : ""}${o.action ? `<div class="cherrie-empty__actions">${o.action}</div>` : ""}</section>`;
   }
 
   /* 화면을 띄우는 순서: 뼈대(불러오는 중) → 데이터 → render. 실패하면 오류 상자와 다시 시도 단추. */
@@ -179,7 +179,7 @@
   function boot(render, opts) {
     opts = opts || {};
     function ready(fn) {
-      if (window.Armatura && document.readyState !== "loading") fn(); else window.addEventListener("DOMContentLoaded", fn);
+      if (window.Cherrie && document.readyState !== "loading") fn(); else window.addEventListener("DOMContentLoaded", fn);
     }
     ready(() => {
       const slot = document.getElementById("view");
@@ -198,8 +198,8 @@
           slot.removeAttribute("aria-busy");
           const box = emptyState({ tone: "danger", icon: "warning-circle", title: "상품을 불러오지 못했습니다",
             text: `${err.message} 장바구니에 담은 상품은 그대로 있습니다. 잠시 뒤 다시 시도해 주세요.`,
-            action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry><i class="ui-icon" data-icon="arrow-clockwise"></i>다시 시도</button>' });
-          slot.innerHTML = opts.errorHeader ? `<div class="ui-stack ui-stack--section">${opts.errorHeader}${box}</div>` : box;
+            action: '<button type="button" class="cherrie-btn cherrie-btn--secondary" data-retry><i class="cherrie-icon" data-icon="arrow-clockwise"></i>다시 시도</button>' });
+          slot.innerHTML = opts.errorHeader ? `<div class="cherrie-stack cherrie-stack--section">${opts.errorHeader}${box}</div>` : box;
           slot.querySelector("[data-retry]").addEventListener("click", attempt);
         });
       }

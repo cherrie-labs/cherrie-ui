@@ -1,13 +1,13 @@
 /* Container */
-/* 본문 폭을 정하는 식 하나: 좌우 여백은 「쪽 여백(--page-gutter)」과 「본문 최대 폭(--content-max)을 넘는 만큼의 절반」 중 큰 값이다.
+/* 본문 폭을 정하는 식 하나: 좌우 여백은 「쪽 여백(--cherrie-page-gutter)」과 「본문 최대 폭(--cherrie-content-max)을 넘는 만큼의 절반」 중 큰 값이다.
    TopNav 안쪽·AppShell 본문도 같은 식이라, 넓은 화면에서 상표와 쪽 제목이 같은 세로선에서 시작한다.
    쪽 여백은 밀도 역할(regular·spacious 32, compact 24, 768px 미만 16)이고 이 상자는 다시 선언하지 않는다.
-   안의 부품이 --page-gutter 만큼 음수 여백을 써서 화면 끝까지 붙는다 */
-.ui-container { width: 100%; padding-inline: max(var(--page-gutter), calc((100% - var(--content-max)) / 2)); min-width: 0; }
-.ui-container--prose { --content-max: var(--measure); }
-.ui-container--fluid { --content-max: 100%; }
-/* 앱 틀 본문(ui-app-shell__main) 안의 상자: 본문이 이미 쪽 여백을 갖는다.
+   안의 부품이 --cherrie-page-gutter 만큼 음수 여백을 써서 화면 끝까지 붙는다 */
+.cherrie-container { width: 100%; padding-inline: max(var(--cherrie-page-gutter), calc((100% - var(--cherrie-content-max)) / 2)); min-width: 0; }
+.cherrie-container--prose { --cherrie-content-max: var(--cherrie-measure); }
+.cherrie-container--fluid { --cherrie-content-max: 100%; }
+/* 앱 틀 본문(cherrie-app-shell__main) 안의 상자: 본문이 이미 쪽 여백을 갖는다.
    여백을 한 번 더 얹으면 글은 32 에서 시작하는데 끝까지 붙는 목록은 16 까지만 나가 어느 선에도 닿지 않는다.
    그래서 안쪽 상자는 여백을 0 으로 둔다. 읽는 글 상자의 글 폭은 measure 다 */
-.ui-app-shell__main .ui-container { padding-inline: 0; }
-.ui-app-shell__main .ui-container--prose { max-width: var(--measure); }
+.cherrie-app-shell__main .cherrie-container { padding-inline: 0; }
+.cherrie-app-shell__main .cherrie-container--prose { max-width: var(--cherrie-measure); }

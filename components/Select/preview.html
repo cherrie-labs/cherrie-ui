@@ -9,64 +9,64 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-col { display: grid; gap: var(--space-16); max-width: var(--bp-sm); margin-inline: auto; }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-col { display: grid; gap: var(--cherrie-space-16); max-width: var(--cherrie-bp-sm); margin-inline: auto; }
+  .pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); margin-bottom: var(--cherrie-space-8); }
   .pv-open { padding-bottom: 260px; }
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
-  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Select.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-col">
-  <div class="ui-field" data-example="기본">
-    <label class="ui-field__label" for="sel-a">역할</label>
-    <div class="ui-select-wrap">
-      <select class="ui-select" id="sel-a">
+  <div class="cherrie-field" data-example="기본">
+    <label class="cherrie-field__label" for="sel-a">역할</label>
+    <div class="cherrie-select-wrap">
+      <select class="cherrie-select" id="sel-a">
         <option>관리자</option>
         <option selected>편집자</option>
         <option>보기 전용</option>
       </select>
-      <i class="ui-icon" data-icon="caret-down"></i>
+      <i class="cherrie-icon" data-icon="caret-down"></i>
     </div>
   </div>
 
-  <div class="ui-field" data-example="선택 전 안내 글">
-    <label class="ui-field__label" for="sel-b">공개 범위</label>
-    <div class="ui-select-wrap">
-      <select class="ui-select" id="sel-b" aria-invalid="true" aria-describedby="sel-b-d">
+  <div class="cherrie-field" data-example="선택 전 안내 글">
+    <label class="cherrie-field__label" for="sel-b">공개 범위</label>
+    <div class="cherrie-select-wrap">
+      <select class="cherrie-select" id="sel-b" aria-invalid="true" aria-describedby="sel-b-d">
         <option value="" selected>선택해 주세요</option>
         <option>팀원 전체</option>
         <option>초대한 사람만</option>
       </select>
-      <i class="ui-icon" data-icon="caret-down"></i>
+      <i class="cherrie-icon" data-icon="caret-down"></i>
     </div>
-    <div class="ui-field__error" id="sel-b-d">
-      <i class="ui-icon" data-icon="warning-circle"></i>
+    <div class="cherrie-field__error" id="sel-b-d">
+      <i class="cherrie-icon" data-icon="warning-circle"></i>
       <span>공개 범위를 골라 주세요.</span>
     </div>
   </div>
 
-  <div class="ui-field" data-example="설명 붙은 칸">
-    <label class="ui-field__label" for="sel-c">언어</label>
-    <div class="ui-select-wrap">
-      <select class="ui-select" id="sel-c" disabled aria-describedby="sel-c-d">
+  <div class="cherrie-field" data-example="설명 붙은 칸">
+    <label class="cherrie-field__label" for="sel-c">언어</label>
+    <div class="cherrie-select-wrap">
+      <select class="cherrie-select" id="sel-c" disabled aria-describedby="sel-c-d">
         <option selected>한국어</option>
       </select>
-      <i class="ui-icon" data-icon="caret-down"></i>
+      <i class="cherrie-icon" data-icon="caret-down"></i>
     </div>
-    <div class="ui-field__help" id="sel-c-d">조직 설정을 따릅니다.</div>
+    <div class="cherrie-field__help" id="sel-c-d">조직 설정을 따릅니다.</div>
   </div>
 
-  <div class="ui-field pv-open" data-example="열린 목록">
+  <div class="cherrie-field pv-open" data-example="열린 목록">
     <p class="pv-cap">열린 목록: 묶음(optgroup)·꺼진 항목·고른 표시</p>
-    <label class="ui-field__label" for="sel-d">배송 지역</label>
-    <div class="ui-select-wrap">
-      <select class="ui-select" id="sel-d">
+    <label class="cherrie-field__label" for="sel-d">배송 지역</label>
+    <div class="cherrie-select-wrap">
+      <select class="cherrie-select" id="sel-d">
         <optgroup label="수도권">
           <option>서울</option>
           <option selected>경기</option>
@@ -77,11 +77,11 @@
           <option disabled>제주(준비 중)</option>
         </optgroup>
       </select>
-      <i class="ui-icon" data-icon="caret-down"></i>
+      <i class="cherrie-icon" data-icon="caret-down"></i>
     </div>
     <script data-example-script>
     /* 목록을 연 채로 보인다. 포커스는 옮기지 않고, 좁은 화면에서도 아래 시트 대신 목록으로 연다 */
-    window.addEventListener("load", () => Armatura.select.open("sel-d", { focus: false, sheet: false }));
+    window.addEventListener("load", () => Cherrie.select.open("sel-d", { focus: false, sheet: false }));
     </script>
   </div>
 </div>

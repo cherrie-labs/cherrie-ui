@@ -1,21 +1,21 @@
 /* 모든 쪽이 함께 쓰는 쪽 틀과 조각.
    쪽 틀: 위 막대(TopNav --full --center: 왼쪽 상표 · 가운데 구역 링크 · 오른쪽 검색·테마 아이콘과 「시작하기」 알약) 아래
-          왼쪽 탐색 틀(ui-page-shell --fold-lg: 지금 구역의 회색 탐색 + 쪽 틀). 쪽 틀(ui-page: 글 쪽은 read, 격자뿐인 목록 쪽은 content) 안에
+          왼쪽 탐색 틀(cherrie-page-shell --fold-lg: 지금 구역의 회색 탐색 + 쪽 틀). 쪽 틀(cherrie-page: 글 쪽은 read, 격자뿐인 목록 쪽은 content) 안에
           쪽 머리 · 본문 · 오른쪽 쪽 안 목차(TableOfContents), 쪽 끝 이전·다음, 1023px 이하 서랍(Drawer: 구역 링크 + 지금 구역 나무), 검색 대화상자(CommandPalette).
           구역에 쪽이 하나뿐이면(테마·놀이터) 왼쪽 탐색을 두지 않고 쪽 틀이 화면 폭을 다 받는다.
    조각: 시나리오, 데이터 불러오기(불러오는 중·오류·다시 시도), 글자 꼴(esc·inline·code), 빈 상태.
    값은 build.py 가 만든 window.SystemData 에서만 가져온다. 구역·탐색 나무·검색 색인도 data.js 의 nav·search 다.
 
    새 쪽의 뼈대(이 순서로 둔다 — 틀은 이 파일이 bundle.js 보다 먼저 그려, Armatura 가 처음 훑을 때 완성된 마크업을 본다):
-     <html lang="ko" data-density="regular"> … <body class="ui-root" data-page="<nav 의 key>">
-     <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
-     <div class="ui-page-shell ui-page-shell--fold-lg" data-shell="frame">
-       <main id="main" class="ui-page" data-frame="read" data-width="fill" data-aside="reserve" tabindex="-1"><div id="view" class="ui-page__body">…불러오는 중…</div></main>
+     <html lang="ko" data-density="regular"> … <body class="cherrie-root" data-page="<nav 의 key>">
+     <a class="cherrie-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+     <div class="cherrie-page-shell cherrie-page-shell--fold-lg" data-shell="frame">
+       <main id="main" class="cherrie-page" data-frame="read" data-width="fill" data-aside="reserve" tabindex="-1"><div id="view" class="cherrie-page__body">…불러오는 중…</div></main>
      </div>
      <script src="assets/data.js"></script><script src="assets/app.js"></script><script src="../../../components/bundle.js"></script>
      <script>SystemApp.boot((data, view) => { view.innerHTML = …; });</script>
    위 막대는 틀(data-shell="frame") 앞에, 왼쪽 탐색은 틀의 첫 자식으로 끼운다.
-   render 가 맨 앞에 그린 쪽 머리(ui-page-header)는 쪽 틀의 첫 자식으로 옮긴다(읽는 쪽 틀이 쪽 머리 · 본문 · 옆 칸 세 칸을 놓는다).
+   render 가 맨 앞에 그린 쪽 머리(cherrie-page-header)는 쪽 틀의 첫 자식으로 옮긴다(읽는 쪽 틀이 쪽 머리 · 본문 · 옆 칸 세 칸을 놓는다).
    boot 이 render 를 부른 뒤 본문의 h2[id] 로 목차를 만든다(body[data-toc-levels="3"] 이면 h3[id] 까지). 셋 미만이면 옆 칸을 숨긴다.
    본문을 나중에 바꾸면 SystemApp.frame.refresh() 를 부른다.
    목차 자리는 쪽 틀이 정한다: 쪽 안쪽 폭 896px 이상이면 본문 오른쪽 옆 칸, 그보다 좁으면 쪽 머리 바로 아래 접힌 목차(page.css). */
@@ -43,9 +43,9 @@
       '"': "&quot;"
     })[c]);
   }
-  /* 메타 줄(Text 의 ui-text--meta): 「 · 」로 잇던 짧은 항목들. 항목마다 span 하나이고 점은 CSS 가 항목 앞에 그린다.
+  /* 메타 줄(Text 의 cherrie-text--meta): 「 · 」로 잇던 짧은 항목들. 항목마다 span 하나이고 점은 CSS 가 항목 앞에 그린다.
      줄 첫머리 점은 숨겨지므로 줄 끝에 「·」가 매달리지 않는다(docs/foundations/type.md 「줄바꿈 단위」의 메타 줄). parts 는 이미 그린 HTML 조각이다 */
-  function meta(parts) { return `<span class="ui-text--meta">${parts.map(p => `<span>${p}</span>`).join("")}</span>`; }
+  function meta(parts) { return `<span class="cherrie-text--meta">${parts.map(p => `<span>${p}</span>`).join("")}</span>`; }
   /* 「 · 」로 이은 짧은 항목 글이면 항목 배열, 아니면 null. 문장(마침표로 끝나는 문장이 든 글)은 나누지 않는다 — 문장 속 「 · 」는 쉼표처럼 줄 끝에 와도 된다.
      코드(`…`) 안의 「 · 」에서는 나누지 않는다 */
   function dotList(s) {
@@ -59,11 +59,11 @@
     return esc(s)
       .replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return `\u0000${codes.length - 1}\u0000`; })
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a class="ui-link" href="$2">$1</a>')
+      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a class="cherrie-link" href="$2">$1</a>')
       .replace(/(^|[^\w/-])(\d{4}-\d{2}-\d{2})(?![\w-])/g, '$1<time datetime="$2">$2</time>') // 글 속 날짜는 한 덩어리
-      .replace(/\u0000(\d+)\u0000/g, (_, i) => `<code class="ui-code">${codes[i].includes(" ") ? codes[i].split(" ").map(p => `<span class="app-nw">${p}</span>`).join(" ") : codes[i]}</code>`);
+      .replace(/\u0000(\d+)\u0000/g, (_, i) => `<code class="cherrie-code">${codes[i].includes(" ") ? codes[i].split(" ").map(p => `<span class="app-nw">${p}</span>`).join(" ") : codes[i]}</code>`);
   }
-  function code(s) { return `<code class="ui-code">${esc(s)}</code>`; }
+  function code(s) { return `<code class="cherrie-code">${esc(s)}</code>`; }
   /* 「아홉 사이트」처럼 셀 때 쓰는 고유어 수(1~20). 그보다 크면 숫자 그대로 */
   const NATIVE = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열", "열한", "열두", "열세", "열네", "열다섯", "열여섯", "열일곱", "열여덟", "열아홉", "스무"];
   function countWord(n) { return NATIVE[n] || String(n); }
@@ -91,16 +91,16 @@
     /* 설치 명령(install.sh)이 첫 길이다. 제품 폴더에 고른 부품만 담은 두 파일을 넣는다. 주소는 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에 쓴다 */
     const install = `curl -fsSL ${D.pages}install.sh | sh -s -- add ${names.length ? names.join(" ") : "<부품 이름…>"}` +
       (icons.length ? ` --icons ${icons.join(",")}` : "");
-    return `<div class="ui-stack ui-stack--item" data-parts-code>` +
-      `<p class="ui-text ui-text--sm">제품 폴더에 파일로 넣는다. 고른 부품만 담은 ${code("armatura/armatura.css")}·${code("armatura.js")}가 생기고, 부품을 더하거나 판을 올릴 때 같은 명령(${code("add")}·${code("update")})을 다시 쓴다.</p>` +
-      `<figure class="ui-code-block ui-code-block--wrap" data-ui="code-block" data-lang="bash" data-parts-install><pre><code>${esc(install)}</code></pre></figure>` +
-      `<p class="ui-text ui-text--sm" data-parts-size>파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 주소로 부른다. ${esc(size)}</p>` +
-      `<figure class="ui-code-block ui-code-block--wrap" data-ui="code-block" data-lang="html" data-max-height="200"><pre><code>${esc(P.html(u).join("\n"))}</code></pre></figure>` +
-      `<p class="ui-text ui-text--sm ui-text--muted" data-parts-icons>${inline(iconLine)}${iconHelp ? ` ${iconHelp}` : ""}</p></div>`;
+    return `<div class="cherrie-stack cherrie-stack--item" data-parts-code>` +
+      `<p class="cherrie-text cherrie-text--sm">제품 폴더에 파일로 넣는다. 고른 부품만 담은 ${code("armatura/armatura.css")}·${code("armatura.js")}가 생기고, 부품을 더하거나 판을 올릴 때 같은 명령(${code("add")}·${code("update")})을 다시 쓴다.</p>` +
+      `<figure class="cherrie-code-block cherrie-code-block--wrap" data-cherrie="code-block" data-lang="bash" data-parts-install><pre><code>${esc(install)}</code></pre></figure>` +
+      `<p class="cherrie-text cherrie-text--sm" data-parts-size>파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 주소로 부른다. ${esc(size)}</p>` +
+      `<figure class="cherrie-code-block cherrie-code-block--wrap" data-cherrie="code-block" data-lang="html" data-max-height="200"><pre><code>${esc(P.html(u).join("\n"))}</code></pre></figure>` +
+      `<p class="cherrie-text cherrie-text--sm cherrie-text--muted" data-parts-icons>${inline(iconLine)}${iconHelp ? ` ${iconHelp}` : ""}</p></div>`;
   }
 
   function emptyState(o) {
-    return `<section class="ui-empty${o.tone ? ` ui-empty--${o.tone}` : ""}${o.compact ? " ui-empty--compact" : ""}"${o.tone === "danger" ? ' role="alert"' : ""}><div class="ui-empty__mark"><i class="ui-icon" data-icon="${o.icon}"></i></div><h2 class="ui-empty__title">${esc(o.title)}</h2>${o.text ? `<p class="ui-empty__text">${esc(o.text)}</p>` : ""}${o.action ? `<div class="ui-empty__actions">${o.action}</div>` : ""}</section>`;
+    return `<section class="cherrie-empty${o.tone ? ` cherrie-empty--${o.tone}` : ""}${o.compact ? " cherrie-empty--compact" : ""}"${o.tone === "danger" ? ' role="alert"' : ""}><div class="cherrie-empty__mark"><i class="cherrie-icon" data-icon="${o.icon}"></i></div><h2 class="cherrie-empty__title">${esc(o.title)}</h2>${o.text ? `<p class="cherrie-empty__text">${esc(o.text)}</p>` : ""}${o.action ? `<div class="cherrie-empty__actions">${o.action}</div>` : ""}</section>`;
   }
 
   /* ── 테마: 처음은 시스템 설정(자동)을 따르고, 위 막대의 테마 단추를 누르면 지금 보이는 테마의 반대(밝음↔어두움)로 바꿔 기억한다.
@@ -129,7 +129,7 @@
       btn.setAttribute("aria-label", label);
       btn.setAttribute("data-next", next);
       btn.querySelectorAll("[data-theme-icon]").forEach(i => { i.hidden = i.getAttribute("data-theme-icon") !== next; });
-      const tip = btn.parentNode && btn.parentNode.querySelector(".ui-tooltip");
+      const tip = btn.parentNode && btn.parentNode.querySelector(".cherrie-tooltip");
       if (tip) tip.textContent = next === "dark" ? "어두운 테마" : "밝은 테마";
     });
   }
@@ -173,7 +173,7 @@
   const ORDER = order();
 
   /* 왼쪽 탐색 항목 앞 아이콘(Phosphor). 쪽은 key, 컴포넌트 묶음은 묶음 id 로 고른다. 없는 항목은 아이콘 없이 둔다 */
-  function icon(name) { return `<i class="ui-icon" data-icon="${name}"></i>`; }
+  function icon(name) { return `<i class="cherrie-icon" data-icon="${name}"></i>`; }
   const NAV_ICON = {
     "samples": icon("stack"),
     "index": icon("house"), "getting-started": icon("rocket-launch"), "principles": icon("compass"),
@@ -224,10 +224,10 @@
     const curTpl = TEMPLATES.find(t => `component:${t.name}` === currentKey) || null;
     /* 접히는 묶음 한 줄: 지금 쪽이 든 묶음만 펼친다 */
     function fold(id, iconHtml, label, list, open) {
-      return `<li><button type="button" class="ui-sidebar__item" aria-expanded="${open}" aria-controls="${id}">${iconHtml || ""}<span class="ui-sidebar__label">${esc(label)}</span><span class="ui-sidebar__count">${list.length}</span><span class="ui-sidebar__chevron" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></button><ul class="ui-sidebar__sub" id="${id}"${open ? "" : " hidden"}>${list.map(c => `<li><a class="ui-sidebar__sublink" href="${esc(componentHref(c.name))}"${cur(`component:${c.name}`)}>${esc(c.label || c.name)}</a></li>`).join("")}</ul></li>`;
+      return `<li><button type="button" class="cherrie-sidebar__item" aria-expanded="${open}" aria-controls="${id}">${iconHtml || ""}<span class="cherrie-sidebar__label">${esc(label)}</span><span class="cherrie-sidebar__count">${list.length}</span><span class="cherrie-sidebar__chevron" aria-hidden="true"><i class="cherrie-icon" data-icon="caret-right"></i></span></button><ul class="cherrie-sidebar__sub" id="${id}"${open ? "" : " hidden"}>${list.map(c => `<li><a class="cherrie-sidebar__sublink" href="${esc(componentHref(c.name))}"${cur(`component:${c.name}`)}>${esc(c.label || c.name)}</a></li>`).join("")}</ul></li>`;
     }
     return groups.map(g => {
-      const items = g.items.filter(i => i.exists).map(i => `<li><a class="ui-sidebar__item" href="${esc(href(i.href))}"${cur(i.key)}>${NAV_ICON[i.key] || ""}<span class="ui-sidebar__label">${esc(i.label)}</span></a></li>`);
+      const items = g.items.filter(i => i.exists).map(i => `<li><a class="cherrie-sidebar__item" href="${esc(href(i.href))}"${cur(i.key)}>${NAV_ICON[i.key] || ""}<span class="cherrie-sidebar__label">${esc(i.label)}</span></a></li>`);
       if (g.components) {
         D.componentGroups.forEach(cg => {
           const list = D.components.filter(c => c.group === cg.id);
@@ -244,12 +244,12 @@
         });
       }
       /* 샘플: 「전체 목록」 뒤에 사이트마다 한 줄. 사이트 아이콘은 그 폴더 capture.json 의 site.icon 이다 */
-      if (g.samples && items.length) SAMPLES.forEach(x => items.push(`<li><a class="ui-sidebar__item" href="${esc(sampleHref(x.dir))}"${cur(`sample:${x.dir}`)}>${icon(x.icon)}<span class="ui-sidebar__label">${esc(x.name)}</span></a></li>`));
+      if (g.samples && items.length) SAMPLES.forEach(x => items.push(`<li><a class="cherrie-sidebar__item" href="${esc(sampleHref(x.dir))}"${cur(`sample:${x.dir}`)}>${icon(x.icon)}<span class="cherrie-sidebar__label">${esc(x.name)}</span></a></li>`));
       if (!items.length) return "";
       /* 컴포넌트 묶음 위에는 이름 거르기 칸을 둔다(컴포넌트가 하나도 없으면 두지 않는다). 동작은 setupSideFilter */
-      const filter = g.components && D.components.length ? `<div class="app-side-filter" data-comp-filter-box><div class="ui-input-wrap"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" id="${prefix}-comp-filter" data-comp-filter placeholder="컴포넌트 거르기" aria-label="컴포넌트 이름 거르기" aria-describedby="${prefix}-comp-filter-status" autocomplete="off" spellcheck="false"></div><p class="ui-text ui-text--sm ui-text--subtle app-side-filter__empty" data-comp-filter-empty hidden></p><p class="ui-sr-only" id="${prefix}-comp-filter-status" role="status" data-comp-filter-status></p></div>` : "";
+      const filter = g.components && D.components.length ? `<div class="app-side-filter" data-comp-filter-box><div class="cherrie-input-wrap"><i class="cherrie-icon" data-icon="magnifying-glass"></i><input class="cherrie-input cherrie-input--sm" type="search" id="${prefix}-comp-filter" data-comp-filter placeholder="컴포넌트 거르기" aria-label="컴포넌트 이름 거르기" aria-describedby="${prefix}-comp-filter-status" autocomplete="off" spellcheck="false"></div><p class="cherrie-text cherrie-text--sm cherrie-text--subtle app-side-filter__empty" data-comp-filter-empty hidden></p><p class="cherrie-sr-only" id="${prefix}-comp-filter-status" role="status" data-comp-filter-status></p></div>` : "";
       /* 원천에 묶음 이름이 없는 묶음(label 빈 값)은 제목 없이 목록만 둔다 */
-      return `<div class="ui-sidebar__group">${g.label && !untitled ? `<p class="ui-sidebar__group-title">${esc(g.label)}</p>` : ""}${filter}<ul class="ui-sidebar__list">${items.join("")}</ul></div>`;
+      return `<div class="cherrie-sidebar__group">${g.label && !untitled ? `<p class="cherrie-sidebar__group-title">${esc(g.label)}</p>` : ""}${filter}<ul class="cherrie-sidebar__list">${items.join("")}</ul></div>`;
     }).join("");
   }
 
@@ -258,101 +258,101 @@
     return SECTIONS.map(sec => {
       const on = SECTION && SECTION.id === sec.id;
       const cur = on ? ` aria-current="${sec.href === file ? "page" : "true"}"` : "";
-      return `<a class="ui-top-nav__link" href="${esc(sec.external ? sec.href : href(sec.href))}"${cur}>${esc(sec.label)}</a>`;
+      return `<a class="cherrie-top-nav__link" href="${esc(sec.external ? sec.href : href(sec.href))}"${cur}>${esc(sec.label)}</a>`;
     }).join("");
   }
   /* 서랍 안 구역 링크: 사이드바 항목 모양. 지금 구역은 흰 알약이다 */
   const SECTION_ICON = { docs: "file-text", components: "squares-four", templates: "sidebar-simple", themes: "swatches", playground: "play", samples: "stack" };
   function sectionItems() {
-    return `<div class="ui-sidebar__group"><p class="ui-sidebar__group-title">구역</p><ul class="ui-sidebar__list">${SECTIONS.map(sec => {
+    return `<div class="cherrie-sidebar__group"><p class="cherrie-sidebar__group-title">구역</p><ul class="cherrie-sidebar__list">${SECTIONS.map(sec => {
       const on = SECTION && SECTION.id === sec.id;
-      return `<li><a class="ui-sidebar__item" href="${esc(sec.external ? sec.href : href(sec.href))}"${on ? ' aria-current="page"' : ""}>${icon(SECTION_ICON[sec.id] || "file-text")}<span class="ui-sidebar__label">${esc(sec.label)}</span></a></li>`;
+      return `<li><a class="cherrie-sidebar__item" href="${esc(sec.external ? sec.href : href(sec.href))}"${on ? ' aria-current="page"' : ""}>${icon(SECTION_ICON[sec.id] || "file-text")}<span class="cherrie-sidebar__label">${esc(sec.label)}</span></a></li>`;
     }).join("")}</ul></div>`;
   }
-  /* 상표: Armatura 상징(docs/brand/mark.svg 와 같은 도형) + 이름. ㄱ 은 currentColor 라 상표 글자색(--text)을 따라 어두운 테마에서 밝아지고,
+  /* 상표: Armatura 상징(docs/brand/mark.svg 와 같은 도형) + 이름. ㄱ 은 currentColor 라 상표 글자색(--cherrie-text)을 따라 어두운 테마에서 밝아지고,
      본문 면은 체리 키 색(brand-400 #E64885)으로 고정한다 — 상징의 색은 테마로 바꾸지 않는다(docs/brand/README.md).
      링크 이름은 글자 「Armatura」 하나다. 상징은 aria-hidden 이라 읽지 않는다 */
   /* 판 표기: 공개 사이트에 올릴 사본에서만 배포 작업(scripts/versioning.py stamp)이 이 값을 「v0.1.12」 같은 태그로 바꾼다.
      저장소에 커밋된 값은 자리표시라 로컬 사본(file://)에서는 판 표기를 그리지 않는다. 마크업은 versioning.py 의 version_link 와 같다 */
   const SITE_VERSION = "__ARMATURA_VERSION__";
   const versionLink = () => /^v\d+\.\d+\.\d+$/.test(SITE_VERSION)
-    ? `<a class="ui-btn ui-btn--text ui-btn--sm app-top-version" href="https://github.com/yjun1806/armatura/releases/tag/${SITE_VERSION}" aria-label="${SITE_VERSION} 릴리스 노트">${SITE_VERSION}</a>` : "";
+    ? `<a class="cherrie-btn cherrie-btn--text cherrie-btn--sm app-top-version" href="https://github.com/yjun1806/armatura/releases/tag/${SITE_VERSION}" aria-label="${SITE_VERSION} 릴리스 노트">${SITE_VERSION}</a>` : "";
   const BRAND_MARK = '<svg class="app-brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 4H40A4 4 0 0 1 44 8V12A4 4 0 0 1 40 16H20A4 4 0 0 0 16 20V40A4 4 0 0 1 12 44H8A4 4 0 0 1 4 40V8A4 4 0 0 1 8 4Z" fill="currentColor"/><rect x="21" y="21" width="23" height="23" rx="5" fill="#E64885"/></svg>';
   function renderShell(shell) {
-    const main = shell.querySelector(":scope > .ui-page");
+    const main = shell.querySelector(":scope > .cherrie-page");
     if (!main) return;
-    /* 테마 단추는 600px 미만에서 막대의 맨 끝 단추라 말풍선을 오른쪽 끝에 맞춘다(ui-tooltip--end) */
-    const tip = (id, text, end) => `<span class="ui-tooltip ui-tooltip--bottom${end ? " ui-tooltip--end" : ""}" id="${id}" role="tooltip">${text}</span>`;
+    /* 테마 단추는 600px 미만에서 막대의 맨 끝 단추라 말풍선을 오른쪽 끝에 맞춘다(cherrie-tooltip--end) */
+    const tip = (id, text, end) => `<span class="cherrie-tooltip cherrie-tooltip--bottom${end ? " cherrie-tooltip--end" : ""}" id="${id}" role="tooltip">${text}</span>`;
     /* 단축키 글자는 운영체제를 따른다(맥 ⌘K, 그 밖 Ctrl+K). 팔레트는 둘 다 받는다 */
     const mod = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘" : "Ctrl";
-    const searchBtn = `<span class="ui-tooltip-anchor" data-ui="tooltip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon app-top-search" data-ui-open="docs-search" aria-haspopup="dialog" aria-label="검색 ${mod === "⌘" ? "⌘K" : "Ctrl+K"}" aria-keyshortcuts="Meta+K Control+K" aria-describedby="tip-search"><i class="ui-icon" data-icon="magnifying-glass"></i></button>${tip("tip-search", `검색 <span class="ui-kbd-combo"><kbd class="ui-kbd ui-kbd--sm">${mod}</kbd><kbd class="ui-kbd ui-kbd--sm">K</kbd></span>`)}</span>`;
-    const themeBtn = `<span class="ui-tooltip-anchor" data-ui="tooltip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon app-top-theme" data-theme-toggle aria-describedby="tip-theme"><span class="app-top-theme__icon" data-theme-icon="dark"><i class="ui-icon" data-icon="moon"></i></span><span class="app-top-theme__icon" data-theme-icon="light" hidden><i class="ui-icon" data-icon="sun"></i></span></button>${tip("tip-theme", "어두운 테마", true)}</span>`;
+    const searchBtn = `<span class="cherrie-tooltip-anchor" data-cherrie="tooltip"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon app-top-search" data-cherrie-open="docs-search" aria-haspopup="dialog" aria-label="검색 ${mod === "⌘" ? "⌘K" : "Ctrl+K"}" aria-keyshortcuts="Meta+K Control+K" aria-describedby="tip-search"><i class="cherrie-icon" data-icon="magnifying-glass"></i></button>${tip("tip-search", `검색 <span class="cherrie-kbd-combo"><kbd class="cherrie-kbd cherrie-kbd--sm">${mod}</kbd><kbd class="cherrie-kbd cherrie-kbd--sm">K</kbd></span>`)}</span>`;
+    const themeBtn = `<span class="cherrie-tooltip-anchor" data-cherrie="tooltip"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon app-top-theme" data-theme-toggle aria-describedby="tip-theme"><span class="app-top-theme__icon" data-theme-icon="dark"><i class="cherrie-icon" data-icon="moon"></i></span><span class="app-top-theme__icon" data-theme-icon="light" hidden><i class="cherrie-icon" data-icon="sun"></i></span></button>${tip("tip-theme", "어두운 테마", true)}</span>`;
     /* 원본 저장소. 새 탭으로 열지 않는다(문서 사이트 안 다른 링크와 같게) */
-    const repoBtn = `<span class="ui-tooltip-anchor" data-ui="tooltip"><a class="ui-btn ui-btn--ghost ui-btn--icon app-top-repo" href="https://github.com/yjun1806/armatura" aria-label="GitHub 저장소" aria-describedby="tip-repo"><i class="ui-icon" data-icon="github-logo"></i></a>${tip("tip-repo", "GitHub 저장소", true)}</span>`;
-    const start = `<a class="ui-btn ui-btn--primary ui-btn--pill app-top-start" href="${esc(href("getting-started.html"))}"${currentKey === "getting-started" ? ' aria-current="page"' : ""}>시작하기</a>`;
+    const repoBtn = `<span class="cherrie-tooltip-anchor" data-cherrie="tooltip"><a class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon app-top-repo" href="https://github.com/yjun1806/armatura" aria-label="GitHub 저장소" aria-describedby="tip-repo"><i class="cherrie-icon" data-icon="github-logo"></i></a>${tip("tip-repo", "GitHub 저장소", true)}</span>`;
+    const start = `<a class="cherrie-btn cherrie-btn--primary cherrie-btn--pill app-top-start" href="${esc(href("getting-started.html"))}"${currentKey === "getting-started" ? ' aria-current="page"' : ""}>시작하기</a>`;
     const top = document.createElement("header");
-    top.className = "ui-top-nav ui-top-nav--full ui-top-nav--center";
-    top.setAttribute("data-ui", "top-nav");
-    top.innerHTML = `<div class="ui-top-nav__inner"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="site-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button><a class="ui-top-nav__brand app-brand" href="${esc(href("index.html"))}">${BRAND_MARK}Armatura</a><nav class="ui-top-nav__links" aria-label="구역">${sectionLinks()}</nav><div class="ui-top-nav__actions">${versionLink()}${searchBtn}${themeBtn}${repoBtn}${start}</div></div>`;
+    top.className = "cherrie-top-nav cherrie-top-nav--full cherrie-top-nav--center";
+    top.setAttribute("data-cherrie", "top-nav");
+    top.innerHTML = `<div class="cherrie-top-nav__inner"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-top-nav__toggle" data-cherrie-open="site-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="cherrie-icon" data-icon="list"></i></button><a class="cherrie-top-nav__brand app-brand" href="${esc(href("index.html"))}">${BRAND_MARK}Armatura</a><nav class="cherrie-top-nav__links" aria-label="구역">${sectionLinks()}</nav><div class="cherrie-top-nav__actions">${versionLink()}${searchBtn}${themeBtn}${repoBtn}${start}</div></div>`;
     /* 쪽 HTML 의 정적 겉 틀 뼈대(build.py 의 shell.py, data-shell-static)는 같은 자리의 진짜 틀로 바꾼다 — 첫 그리기와 같은 자리다 */
-    const staticTop = shell.previousElementSibling && shell.previousElementSibling.matches(".ui-top-nav[data-shell-static]") ? shell.previousElementSibling : null;
+    const staticTop = shell.previousElementSibling && shell.previousElementSibling.matches(".cherrie-top-nav[data-shell-static]") ? shell.previousElementSibling : null;
     if (staticTop) staticTop.replaceWith(top); else shell.parentNode.insertBefore(top, shell);
     shell.querySelectorAll(":scope > [data-shell-static]").forEach(el => { el.remove(); });
     if (HAS_SIDE) {
       const side = document.createElement("nav");
-      side.className = "ui-page-shell__nav";
+      side.className = "cherrie-page-shell__nav";
       side.setAttribute("aria-label", `${SECTION.label} 탐색`);
-      side.innerHTML = `<div class="ui-sidebar" data-ui="sidebar">${tree("s", SIDE_GROUPS, SIDE_GROUPS.length === 1)}</div>`;
+      side.innerHTML = `<div class="cherrie-sidebar" data-cherrie="sidebar">${tree("s", SIDE_GROUPS, SIDE_GROUPS.length === 1)}</div>`;
       shell.insertBefore(side, main);
     }
     const drawer = document.createElement("dialog");
-    drawer.className = "ui-overlay ui-overlay--drawer ui-app-shell__drawer";
+    drawer.className = "cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer";
     drawer.id = "site-menu";
-    drawer.setAttribute("data-ui", "drawer");
+    drawer.setAttribute("data-cherrie", "drawer");
     drawer.setAttribute("aria-labelledby", "site-menu-title");
-    drawer.innerHTML = `<section class="ui-drawer ui-drawer--left"><div class="ui-drawer__head"><h2 class="ui-drawer__title" id="site-menu-title">Armatura</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div><div class="ui-drawer__body"><nav class="ui-sidebar" data-ui="sidebar" aria-label="전체 메뉴">${sectionItems()}${HAS_SIDE ? tree("m", SIDE_GROUPS) : ""}<div data-filter-room aria-hidden="true"></div></nav></div></section>`;
+    drawer.innerHTML = `<section class="cherrie-drawer cherrie-drawer--left"><div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title" id="site-menu-title">Armatura</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div><div class="cherrie-drawer__body"><nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="전체 메뉴">${sectionItems()}${HAS_SIDE ? tree("m", SIDE_GROUPS) : ""}<div data-filter-room aria-hidden="true"></div></nav></div></section>`;
     document.body.appendChild(drawer);
     /* 서랍은 막대가 접히는 폭(1023px 이하)에서만 쓴다. 연 채 창을 넓히면 구역 링크·왼쪽 탐색이 다시 보이므로 서랍을 닫는다.
        서랍이 body 에 있어 앱 틀의 넓은 화면 숨김 규칙이 걸리지 않고, CSS 로 숨기기만 하면 열린 <dialog> 가 쪽을 계속 막는다 */
     if (window.matchMedia) {
       const wide = matchMedia("(min-width: 1024px)");
-      const shut = () => { if (!wide.matches || !drawer.open) return; if (window.Armatura && Armatura.drawer) Armatura.drawer.close(drawer); else drawer.close(); };
+      const shut = () => { if (!wide.matches || !drawer.open) return; if (window.Cherrie && Cherrie.drawer) Cherrie.drawer.close(drawer); else drawer.close(); };
       if (wide.addEventListener) wide.addEventListener("change", shut); else if (wide.addListener) wide.addListener(shut);
     }
     const palette = document.createElement("dialog");
-    palette.className = "ui-command-palette";
+    palette.className = "cherrie-command-palette";
     palette.id = "docs-search";
-    palette.setAttribute("data-ui", "command-palette");
+    palette.setAttribute("data-cherrie", "command-palette");
     palette.setAttribute("aria-label", "문서 검색");
     palette.setAttribute("data-empty-title", "「{q}」에 맞는 결과가 없다");
     palette.setAttribute("data-empty-text", "검색어를 바꾼다.");
-    palette.innerHTML = `<div class="ui-command-palette__panel"><div class="ui-command-palette__search"><i class="ui-icon" data-icon="magnifying-glass"></i><span class="ui-command-palette__crumb" hidden></span><input class="ui-command-palette__input" type="text" placeholder="부품·토큰·클래스·쪽 검색" aria-label="부품·토큰·클래스·쪽 검색"></div><div class="ui-command-palette__list"></div><div class="ui-command-palette__empty" hidden><div class="ui-command-palette__empty-actions ui-empty__actions"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-search-clear>검색어 지우기</button><a class="ui-btn ui-btn--text ui-btn--sm" href="${esc(href("components.html"))}">컴포넌트 목록</a></div></div><div class="ui-command-palette__foot"><span><kbd class="ui-kbd">↑</kbd><kbd class="ui-kbd">↓</kbd> 이동</span><span><kbd class="ui-kbd">↵</kbd> 열기</span><span><kbd class="ui-kbd">esc</kbd> 닫기</span></div></div>`;
+    palette.innerHTML = `<div class="cherrie-command-palette__panel"><div class="cherrie-command-palette__search"><i class="cherrie-icon" data-icon="magnifying-glass"></i><span class="cherrie-command-palette__crumb" hidden></span><input class="cherrie-command-palette__input" type="text" placeholder="부품·토큰·클래스·쪽 검색" aria-label="부품·토큰·클래스·쪽 검색"></div><div class="cherrie-command-palette__list"></div><div class="cherrie-command-palette__empty" hidden><div class="cherrie-command-palette__empty-actions cherrie-empty__actions"><button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-search-clear>검색어 지우기</button><a class="cherrie-btn cherrie-btn--text cherrie-btn--sm" href="${esc(href("components.html"))}">컴포넌트 목록</a></div></div><div class="cherrie-command-palette__foot"><span><kbd class="cherrie-kbd">↑</kbd><kbd class="cherrie-kbd">↓</kbd> 이동</span><span><kbd class="cherrie-kbd">↵</kbd> 열기</span><span><kbd class="cherrie-kbd">esc</kbd> 닫기</span></div></div>`;
     document.body.appendChild(palette);
     syncThemeButton();
   }
 
   /* 쪽 틀의 옆 칸(목차). 읽는 쪽 틀(read)에만 둔다. 격자뿐인 목록 쪽(content)은 목차가 없다 */
   function renderFrame() {
-    const page = document.querySelector('[data-shell="frame"] > .ui-page');
+    const page = document.querySelector('[data-shell="frame"] > .cherrie-page');
     if (!page || page.getAttribute("data-frame") !== "read") return;
     const aside = document.createElement("aside");
-    aside.className = "ui-page__aside";
+    aside.className = "cherrie-page__aside";
     aside.setAttribute("aria-label", "이 쪽 목차");
     /* 정적 목차 뼈대가 있던 쪽은 본문을 그릴 때까지 옆 칸을 보인 채 둔다(본문 칸 폭이 그리기 전과 같다). 없으면 목차를 만들 때까지 숨긴다 */
-    const staticAside = page.querySelector(":scope > .ui-page__aside[data-shell-static]");
+    const staticAside = page.querySelector(":scope > .cherrie-page__aside[data-shell-static]");
     aside.hidden = !staticAside;
     if (staticAside) staticAside.remove();
-    aside.innerHTML = '<nav class="ui-toc ui-toc--sticky" id="page-toc" data-ui="toc" aria-label="이 쪽 목차"><p class="ui-toc__title">이 쪽 목차</p><ol class="ui-toc__list"></ol></nav>';
+    aside.innerHTML = '<nav class="cherrie-toc cherrie-toc--sticky" id="page-toc" data-cherrie="toc" aria-label="이 쪽 목차"><p class="cherrie-toc__title">이 쪽 목차</p><ol class="cherrie-toc__list"></ol></nav>';
     page.appendChild(aside);
   }
 
   /* render 가 본문 맨 앞에 그린 쪽 머리를 쪽 틀의 첫 자식으로 옮기고, 본문 끝에 이전·다음을 붙인다.
      다시 그릴 때(다시 시도) 옮겨 둔 옛 쪽 머리는 지운다 */
   function placeHead(view) {
-    const page = view.closest(".ui-page");
+    const page = view.closest(".cherrie-page");
     if (!page) return;
-    page.querySelectorAll(":scope > .ui-page-header").forEach(h => { h.remove(); });
-    const head = view.querySelector(":scope > .ui-page-header");
+    page.querySelectorAll(":scope > .cherrie-page-header").forEach(h => { h.remove(); });
+    const head = view.querySelector(":scope > .cherrie-page-header");
     if (head) page.insertBefore(head, page.firstChild);
     if (head) placeAgentLink(head);
     const pager = pagerHtml();
@@ -375,12 +375,12 @@
     head.querySelectorAll(".app-agent-line, .app-agent-link").forEach(a => { a.remove(); });
     const href = agentHref();
     if (!href) return;
-    const link = `<a class="ui-link app-agent-link" href="${esc(href)}" type="text/markdown">에이전트용 문서</a>`;
+    const link = `<a class="cherrie-link app-agent-link" href="${esc(href)}" type="text/markdown">에이전트용 문서</a>`;
     /* 링크만 늘어선 메타 줄(상세 쪽 「README.md 원문 · 미리보기만 따로 열기」)이면 그 끝에 붙인다. 글로 된 메타 줄(원천 설명 · 점으로 가른 사실)
        끝에 붙이면 그 글의 일부로 읽히므로 아래에 한 줄을 따로 둔다 */
-    const meta = head.querySelector(":scope > .ui-page-header__meta.app-doc-meta");
+    const meta = head.querySelector(":scope > .cherrie-page-header__meta.app-doc-meta");
     if (meta) meta.insertAdjacentHTML("beforeend", link);
-    else head.insertAdjacentHTML("beforeend", `<p class="ui-page-header__meta app-agent-line">${link}</p>`);
+    else head.insertAdjacentHTML("beforeend", `<p class="cherrie-page-header__meta app-agent-line">${link}</p>`);
   }
 
   /* 쪽 끝 이전·다음: 묶음 이름(왼쪽 탐색의 묶음, 컴포넌트는 그 분류까지)을 위에 적는다 */
@@ -392,14 +392,14 @@
       if (!o) return '<span aria-hidden="true"></span>';
       const word = dir === "prev" ? "이전" : "다음";
       const where = o.group ? `${o.group} · ${o.label}` : o.label;
-      return `<a class="ui-card ui-card--interactive app-pager__link app-pager__link--${dir}" href="${esc(o.href)}" aria-label="${word}: ${esc(where)}"><span class="ui-card__meta">${word}${o.group ? ` · ${esc(o.group)}` : ""}</span><span class="ui-card__title app-pager__title">${dir === "prev" ? '<i class="ui-icon" data-icon="caret-left"></i>' : ""}<span>${esc(o.label)}</span>${dir === "next" ? '<i class="ui-icon" data-icon="caret-right"></i>' : ""}</span></a>`;
+      return `<a class="cherrie-card cherrie-card--interactive app-pager__link app-pager__link--${dir}" href="${esc(o.href)}" aria-label="${word}: ${esc(where)}"><span class="cherrie-card__meta">${word}${o.group ? ` · ${esc(o.group)}` : ""}</span><span class="cherrie-card__title app-pager__title">${dir === "prev" ? '<i class="cherrie-icon" data-icon="caret-left"></i>' : ""}<span>${esc(o.label)}</span>${dir === "next" ? '<i class="cherrie-icon" data-icon="caret-right"></i>' : ""}</span></a>`;
     }
     return card(prev, "prev") + card(next, "next");
   }
 
   /* 왼쪽 탐색: 지금 항목이 보이게 탐색 상자만 스크롤한다(창은 움직이지 않는다) */
   function revealCurrent() {
-    const side = document.querySelector(".ui-page-shell__nav");
+    const side = document.querySelector(".cherrie-page-shell__nav");
     const item = side && side.querySelector('[aria-current="page"]');
     if (!item) return;
     const s = side.getBoundingClientRect(), r = item.getBoundingClientRect();
@@ -427,8 +427,8 @@
   }
   function setupSearch() {
     const dlg = document.getElementById("docs-search");
-    if (!dlg || !window.Armatura || !Armatura.commandPalette) return;
-    const input = dlg.querySelector(".ui-command-palette__input");
+    if (!dlg || !window.Cherrie || !Cherrie.commandPalette) return;
+    const input = dlg.querySelector(".cherrie-command-palette__input");
     const ALL = allItems();
     ALL.forEach(it => { targets[it.id] = it.href; });
     const PAGES = ALL.filter(it => it.group === "쪽");
@@ -445,14 +445,14 @@
       });
       return GROUPS.reduce((a, g) => a.concat((by[g] || []).sort((x, y) => x.rank - y.rank || x.it.name.length - y.it.name.length).slice(0, LIMIT[g]).map(x => x.it)), []);
     }
-    Armatura.commandPalette.setItems(dlg, PAGES);
+    Cherrie.commandPalette.setItems(dlg, PAGES);
     /* 팔레트가 입력을 그리기 전에(캡처 단계) 항목을 검색어에 맞는 부분으로 바꿔 둔다 */
-    dlg.addEventListener("input", e => { if (e.target === input) Armatura.commandPalette.setItems(dlg, subset(input.value)); }, true);
-    dlg.addEventListener("ui-command:open", () => { Armatura.commandPalette.setItems(dlg, subset(input.value)); });
-    dlg.addEventListener("ui-command:run", e => { const h = targets[e.detail.id]; if (h) location.href = h; });
+    dlg.addEventListener("input", e => { if (e.target === input) Cherrie.commandPalette.setItems(dlg, subset(input.value)); }, true);
+    dlg.addEventListener("cherrie-command:open", () => { Cherrie.commandPalette.setItems(dlg, subset(input.value)); });
+    dlg.addEventListener("cherrie-command:run", e => { const h = targets[e.detail.id]; if (h) location.href = h; });
     /* 주소의 ?search=<검색어> 로 열린 채 시작한다(점검·캡처용 상태) */
     if (params.has("search")) {
-      Armatura.commandPalette.open(dlg);
+      Cherrie.commandPalette.open(dlg);
       input.value = params.get("search");
       input.dispatchEvent(new Event("input", { bubbles: true }));
     }
@@ -469,12 +469,12 @@
   function refreshToc() {
     const toc = document.getElementById("page-toc");
     const view = document.getElementById("view");
-    if (toc && view && window.Armatura && Armatura.toc) {
+    if (toc && view && window.Cherrie && Cherrie.toc) {
       /* 기본은 h2 절만. 하위 절까지 넣으려면 쪽의 body 에 data-toc-levels="3" 을 단다 */
       const deep = document.body.getAttribute("data-toc-levels") === "3";
-      const n = Armatura.toc.fromHeadings(toc, view, deep ? "h2[id], h3[id]" : "h2[id]");
+      const n = Cherrie.toc.fromHeadings(toc, view, deep ? "h2[id], h3[id]" : "h2[id]");
       toc.parentNode.hidden = n < 3;
-      Armatura.toc.refresh(toc);
+      Cherrie.toc.refresh(toc);
     }
     /* 주소의 #절로 왔으면 본문이 그려진 뒤 한 번 그 절로 간다 */
     if (location.hash && !jumped) {
@@ -515,13 +515,13 @@
       const empty = box.querySelector("[data-comp-filter-empty]");
       const status = box.querySelector("[data-comp-filter-status]");
       const list = box.nextElementSibling;
-      const cats = [...list.querySelectorAll(":scope > li")].filter(li => li.querySelector(".ui-sidebar__sub"));
+      const cats = [...list.querySelectorAll(":scope > li")].filter(li => li.querySelector(".cherrie-sidebar__sub"));
       const saved = cats.map(li => {
-        const btn = li.querySelector(":scope > .ui-sidebar__item"), sub = li.querySelector(".ui-sidebar__sub"), count = li.querySelector(".ui-sidebar__count");
+        const btn = li.querySelector(":scope > .cherrie-sidebar__item"), sub = li.querySelector(".cherrie-sidebar__sub"), count = li.querySelector(".cherrie-sidebar__count");
         return { li, btn, sub, count, open: btn.getAttribute("aria-expanded"), countText: count ? count.textContent : "" };
       });
       let active = false;
-      const visibleLinks = () => [...list.querySelectorAll(".ui-sidebar__sub:not([hidden]) > li:not([hidden]) > .ui-sidebar__sublink")];
+      const visibleLinks = () => [...list.querySelectorAll(".cherrie-sidebar__sub:not([hidden]) > li:not([hidden]) > .cherrie-sidebar__sublink")];
       function restore() {
         saved.forEach(o => {
           o.li.hidden = false;
@@ -561,7 +561,7 @@
       /* 휴대폰 메뉴(서랍) 안에서는 칸이 구역 링크 아래, 목록 중간쯤에 있다. 칸에 들어가거나 글자를 치면 서랍 본문을 굴려 칸을 맨 위에 둔다.
          결과는 칸 바로 아래에 붙으므로 첫 결과도 함께 보이고, 가상 키보드가 아래를 가려도 칸이 남는다.
          칸 아래 내용이 서랍 높이보다 짧아 굴릴 거리가 모자라면, 서랍 목록 끝의 빈 자리(room)를 모자란 만큼 늘린다 */
-      const scroller = box.closest(".ui-drawer__body");
+      const scroller = box.closest(".cherrie-drawer__body");
       const room = scroller && scroller.querySelector("[data-filter-room]");
       function pinTop() {
         if (!scroller) return;
@@ -628,11 +628,11 @@
           refreshToc();
         }, err => {
           slot.removeAttribute("aria-busy");
-          const page = slot.closest(".ui-page");
-          if (page) page.querySelectorAll(":scope > .ui-page-header[data-shell-static]").forEach(h => { h.remove(); });
+          const page = slot.closest(".cherrie-page");
+          if (page) page.querySelectorAll(":scope > .cherrie-page-header[data-shell-static]").forEach(h => { h.remove(); });
           slot.innerHTML = emptyState({ tone: "danger", icon: "warning-circle", title: "디자인 시스템 값을 불러오지 못했다",
             text: `${err.message} 이 쪽과 같은 폴더에 assets/ 폴더가 함께 있는지 본다.`,
-            action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' });
+            action: '<button type="button" class="cherrie-btn cherrie-btn--secondary" data-retry>다시 시도</button>' });
           slot.querySelector("[data-retry]").addEventListener("click", attempt);
           refreshToc();
         });
@@ -659,20 +659,20 @@
   /* 컴포넌트 썸네일(components/Catalog/thumbs). 지금 보이는 테마의 판을 쓰고, 테마가 바뀌면 같은 자리의 그림을 바꾼다 */
   const THUMBS = "../../../components/Catalog/thumbs/";
   function thumb(c) {
-    if (!c.thumb) return '<span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>미리보기 그림이 없다</span></span>';
+    if (!c.thumb) return '<span class="cherrie-aspect__placeholder"><i class="cherrie-icon" data-icon="image"></i><span>미리보기 그림이 없다</span></span>';
     return `<img src="${THUMBS}${esc(c.name)}-${theme()}.jpg" data-thumb="${esc(c.name)}" alt="" loading="lazy" width="440" height="275">`;
   }
   /* 템플릿 썸네일: 미리 찍은 880×550 그림(tools/capture/thumbs.mjs 의 템플릿 판, 1200px 화면 위쪽). 격자의 그림이 처음 화면부터 보이도록
      늦게 불러오지 않는다(loading="eager") — 내려 보다가 회색 빈 칸이 남지 않게 한다 */
   function templateThumb(t) {
-    if (!t.thumb) return '<span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>미리보기 그림이 없다</span></span>';
+    if (!t.thumb) return '<span class="cherrie-aspect__placeholder"><i class="cherrie-icon" data-icon="image"></i><span>미리보기 그림이 없다</span></span>';
     return `<img src="${THUMBS}${esc(t.name)}-${theme()}.jpg" data-thumb="${esc(t.name)}" alt="" loading="eager" decoding="async" width="880" height="550">`;
   }
   /* 샘플 사이트 썸네일: tools/capture/sample-thumbs.mjs 가 찍은 880×550 그림(사이트 첫 화면 1200×750). 템플릿 썸네일처럼 늦게 불러오지 않는다 */
   const SAMPLE_THUMBS = "assets/sample-thumbs/";
   /* 카드는 880×550, 설명 화면(large)은 2400×1500 그림을 쓴다 — 설명 화면 그림 틀(본문 칸 끝까지, 최대 1200px)에 카드 그림을 늘려 쓰면 흐리다 */
   function sampleThumb(x, large) {
-    if (!x.thumb) return '<span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>미리보기 그림이 없다</span></span>';
+    if (!x.thumb) return '<span class="cherrie-aspect__placeholder"><i class="cherrie-icon" data-icon="image"></i><span>미리보기 그림이 없다</span></span>';
     const suffix = large ? "-large" : "", size = large ? 'width="2400" height="1500"' : 'width="880" height="550"';
     return `<img src="${SAMPLE_THUMBS}${esc(x.dir)}-${theme()}${suffix}.jpg" data-sample-thumb="${esc(x.dir)}" data-sample-suffix="${suffix}" alt="" loading="eager" decoding="async" ${size}>`;
   }

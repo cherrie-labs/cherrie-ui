@@ -102,7 +102,7 @@ def test_committed_placeholders():
     for rel in ("dist/armatura.css", "dist/armatura.js", "dist/armatura.min.css", "dist/armatura.min.js"):
         check("/* Armatura @v" not in (ROOT / rel).read_text()[:500], f"{rel} 에 판 머리가 커밋돼 있다")
     # app.js 의 판 링크 마크업이 versioning.version_link 와 같다(정적 뼈대와 그린 뒤가 같은 자리에 선다)
-    m = re.search(r"\? `(<a class=\"ui-btn ui-btn--text ui-btn--sm app-top-version\".*?</a>)`", app)
+    m = re.search(r"\? `(<a class=\"cherrie-btn cherrie-btn--text cherrie-btn--sm app-top-version\".*?</a>)`", app)
     check(m and m.group(1).replace("${SITE_VERSION}", "v0.1.7") == v.version_link("v0.1.7"), "app.js 판 링크와 version_link 가 다르다")
 
 

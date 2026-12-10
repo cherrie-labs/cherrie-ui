@@ -36,40 +36,40 @@ class CheckSpacing(unittest.TestCase):
         self.assertEqual(scan("a.html", '<div style="gap: 20px">')["원시 간격"], 1)
 
     def test_skipped_role(self):
-        self.assertEqual(scan("a.css", ".a { gap: var(--space-24); }")["역할 건너뛰기"], 1)
-        self.assertEqual(scan("a.css", ".a { gap: var(--space-12); }")["역할 건너뛰기"], 0)
-        self.assertEqual(scan("a.css", ".a { gap: var(--space-24); } /* spacing: 사진 격자 */")["역할 건너뛰기"], 0)
-        self.assertEqual(scan("a.css", ".a { gap: var(--gap-section); }")["역할 건너뛰기"], 0)
+        self.assertEqual(scan("a.css", ".a { gap: var(--cherrie-space-24); }")["역할 건너뛰기"], 1)
+        self.assertEqual(scan("a.css", ".a { gap: var(--cherrie-space-12); }")["역할 건너뛰기"], 0)
+        self.assertEqual(scan("a.css", ".a { gap: var(--cherrie-space-24); } /* spacing: 사진 격자 */")["역할 건너뛰기"], 0)
+        self.assertEqual(scan("a.css", ".a { gap: var(--cherrie-gap-section); }")["역할 건너뛰기"], 0)
 
     def test_numeric_variant(self):
-        self.assertEqual(scan("a.html", '<div class="ui-stack ui-stack--24"><div class="ui-grid ui-grid--gap-16">')["숫자 변형"], 2)
-        self.assertEqual(scan("a.html", '<div class="ui-stack--12 ui-grid--gap-8 ui-cluster--16">')["숫자 변형"], 0)
-        self.assertEqual(scan("a.js", 'el.innerHTML = `<div class="ui-stack ui-stack--32">`')["숫자 변형"], 1)
+        self.assertEqual(scan("a.html", '<div class="cherrie-stack cherrie-stack--24"><div class="cherrie-grid cherrie-grid--gap-16">')["숫자 변형"], 2)
+        self.assertEqual(scan("a.html", '<div class="cherrie-stack--12 cherrie-grid--gap-8 cherrie-cluster--16">')["숫자 변형"], 0)
+        self.assertEqual(scan("a.js", 'el.innerHTML = `<div class="cherrie-stack cherrie-stack--32">`')["숫자 변형"], 1)
 
     def test_role_override(self):
-        self.assertEqual(scan("a.css", "main { --page-gutter: 24px; --gap-section: 8px; --heading-page-size: 30px; }")["역할 토큰 덮기"], 3)
-        self.assertEqual(scan("a.css", ".a { --page-bottom: var(--space-64); padding: var(--page-gutter); }")["역할 토큰 덮기"], 0)
-        self.assertEqual(scan("a.js", 'el.style.setProperty("--content-max", "900px")')["역할 토큰 덮기"], 1)
-        self.assertEqual(scan("a.html", '<main style="--measure: 600px">')["역할 토큰 덮기"], 1)
+        self.assertEqual(scan("a.css", "main { --cherrie-page-gutter: 24px; --cherrie-gap-section: 8px; --cherrie-heading-page-size: 30px; }")["역할 토큰 덮기"], 3)
+        self.assertEqual(scan("a.css", ".a { --cherrie-page-bottom: var(--cherrie-space-64); padding: var(--cherrie-page-gutter); }")["역할 토큰 덮기"], 0)
+        self.assertEqual(scan("a.js", 'el.style.setProperty("--cherrie-content-max", "900px")')["역할 토큰 덮기"], 1)
+        self.assertEqual(scan("a.html", '<main style="--cherrie-measure: 600px">')["역할 토큰 덮기"], 1)
 
     def test_legacy_page_bottom(self):
-        # 옛 이름 --page-bottom 선언은 「옛 쪽 여백」 경고다. 읽기만 하는 자리(var(--page-bottom))는 세지 않는다
-        self.assertEqual(scan("a.css", ".app-main { --page-bottom: var(--space-64); padding-bottom: var(--page-bottom); }")["옛 쪽 여백"], 1)
-        self.assertEqual(scan("a.js", 'el.style.setProperty("--page-bottom", "64px")')["옛 쪽 여백"], 1)
-        self.assertEqual(scan("a.css", ".a { margin-bottom: calc(-1 * var(--page-bottom, 0px)); --page-pad-bottom-x: 1; }")["옛 쪽 여백"], 0)
+        # 옛 이름 --cherrie-page-bottom 선언은 「옛 쪽 여백」 경고다. 읽기만 하는 자리(var(--cherrie-page-bottom))는 세지 않는다
+        self.assertEqual(scan("a.css", ".app-main { --cherrie-page-bottom: var(--cherrie-space-64); padding-bottom: var(--cherrie-page-bottom); }")["옛 쪽 여백"], 1)
+        self.assertEqual(scan("a.js", 'el.style.setProperty("--cherrie-page-bottom", "64px")')["옛 쪽 여백"], 1)
+        self.assertEqual(scan("a.css", ".a { margin-bottom: calc(-1 * var(--cherrie-page-bottom, 0px)); --page-pad-bottom-x: 1; }")["옛 쪽 여백"], 0)
         # 샘플을 쪽 틀로 옮긴 뒤로는 샘플에서 실패다
         self.assertIn("옛 쪽 여백", cs.FAIL_IN_SAMPLES)
 
     def test_small_variant(self):
-        html = '<button class="ui-btn ui-btn--sm"><table class="ui-table ui-table--compact">'
+        html = '<button class="cherrie-btn cherrie-btn--sm"><table class="cherrie-table cherrie-table--compact">'
         self.assertEqual(scan("a.html", html, "compact")["작은 변형"], 2)
         self.assertEqual(scan("a.html", html, "regular")["작은 변형"], 0)
 
     def test_samples_fail_only_on_override(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            (root / "index.html").write_text('<html><body class="ui-stack--32"></body></html>', encoding="utf-8")
-            (root / "app.css").write_text("main { --page-gutter: 8px; }", encoding="utf-8")
+            (root / "index.html").write_text('<html><body class="cherrie-stack--32"></body></html>', encoding="utf-8")
+            (root / "app.css").write_text("main { --cherrie-page-gutter: 8px; }", encoding="utf-8")
             self.assertEqual(cs.main(["--root", str(root)]), 0)  # 제품 폴더는 모두 경고
         self.assertEqual(cs.main([]), 0)  # 지금 샘플은 덮기가 없다
 
@@ -90,21 +90,21 @@ class ProductRoot(unittest.TestCase):
         root = Path(self.tmp.name) / "my-app"
         (root / "styles").mkdir(parents=True)
         (root / "index.html").write_text(
-            '<html lang="ko" data-density="compact"><body class="ui-root">'
-            '<div class="ui-stack ui-stack--24"><button class="ui-btn ui-btn--sm">저장</button></div>'
+            '<html lang="ko" data-density="compact"><body class="cherrie-root">'
+            '<div class="cherrie-stack cherrie-stack--24"><button class="cherrie-btn cherrie-btn--sm">저장</button></div>'
             '<div style="gap: 20px"></div></body></html>', encoding="utf-8")
         (root / "about.html").write_text("<html lang=ko><body></body></html>", encoding="utf-8")
         (root / "styles" / "app.css").write_text(
-            "@layer product {\n  .app-card { padding: 35px; }\n  .app-hero { gap: var(--space-32); }\n"
-            "  main { --page-gutter: 8px; --page-bottom: 4px; }\n}\n", encoding="utf-8")
+            "@layer product {\n  .app-card { padding: 35px; }\n  .app-hero { gap: var(--cherrie-space-32); }\n"
+            "  main { --cherrie-page-gutter: 8px; --cherrie-page-bottom: 4px; }\n}\n", encoding="utf-8")
         (root / "styles" / "list.scss").write_text(".app-list { margin: 12px 0; }", encoding="utf-8")
-        (root / "Card.tsx").write_text('export const Card = () => <div className="ui-grid ui-grid--gap-16" />;', encoding="utf-8")
+        (root / "Card.tsx").write_text('export const Card = () => <div className="cherrie-grid cherrie-grid--gap-16" />;', encoding="utf-8")
         # 보지 않는 것: 바깥 라이브러리 · 빌드 결과 · 복사해 온 Armatura 묶음(역할 토큰을 선언한다)
         for skip in ("node_modules/pkg", "dist", "vendor/armatura"):
             (root / skip).mkdir(parents=True)
-            (root / skip / "x.css").write_text(".a { padding: 35px; --page-gutter: 1px; }", encoding="utf-8")
-        (root / "styles" / "armatura.css").write_text(":root { --page-gutter: 32px; }", encoding="utf-8")
-        (root / "styles" / "kit.css").write_text("/* Armatura @abc1234 */\n:root { --gap-section: 32px; }", encoding="utf-8")
+            (root / skip / "x.css").write_text(".a { padding: 35px; --cherrie-page-gutter: 1px; }", encoding="utf-8")
+        (root / "styles" / "armatura.css").write_text(":root { --cherrie-page-gutter: 32px; }", encoding="utf-8")
+        (root / "styles" / "kit.css").write_text("/* Armatura @abc1234 */\n:root { --cherrie-gap-section: 32px; }", encoding="utf-8")
         self.root = root
 
     def tearDown(self):
@@ -117,11 +117,11 @@ class ProductRoot(unittest.TestCase):
         self.assertEqual(counts, {
             "밀도 속성": 1,      # about.html
             "원시 간격": 3,      # app.css 35px · list.scss 12px · index.html style 20px
-            "역할 건너뛰기": 1,  # --space-32
-            "숫자 변형": 2,      # ui-stack--24 · Card.tsx ui-grid--gap-16
-            "역할 토큰 덮기": 1, # --page-gutter
-            "작은 변형": 1,      # compact 사이트의 ui-btn--sm
-            "옛 쪽 여백": 1,     # --page-bottom
+            "역할 건너뛰기": 1,  # --cherrie-space-32
+            "숫자 변형": 2,      # cherrie-stack--24 · Card.tsx cherrie-grid--gap-16
+            "역할 토큰 덮기": 1, # --cherrie-page-gutter
+            "작은 변형": 1,      # compact 사이트의 cherrie-btn--sm
+            "옛 쪽 여백": 1,     # --cherrie-page-bottom
         })
 
     def test_paths_are_relative_to_root(self):
@@ -137,8 +137,8 @@ class ProductRoot(unittest.TestCase):
         self.assertIn("실패 10 · 경고 0", out)
         clean = Path(self.tmp.name) / "clean"
         clean.mkdir()
-        (clean / "index.html").write_text('<html data-density="regular"><body class="ui-root"></body></html>', encoding="utf-8")
-        (clean / "app.css").write_text(".app-x { gap: var(--gap-block); padding: var(--space-12); }", encoding="utf-8")
+        (clean / "index.html").write_text('<html data-density="regular"><body class="cherrie-root"></body></html>', encoding="utf-8")
+        (clean / "app.css").write_text(".app-x { gap: var(--cherrie-gap-block); padding: var(--cherrie-space-12); }", encoding="utf-8")
         self.assertEqual(run(["--root", str(clean), "--strict"])[0], 0)
 
     def test_missing_root(self):
@@ -184,7 +184,7 @@ class ProductFrameworks(unittest.TestCase):
         write(app, {
             "package.json": "{}",
             "src/app.html": '<!doctype html><html lang="ko" data-density="compact"><body>%sveltekit.body%</body></html>',
-            "src/lib/Card.svelte": '<div class="ui-stack ui-stack--24" style="padding: 20px"><button class="ui-btn ui-btn--sm">저장</button></div>\n'
+            "src/lib/Card.svelte": '<div class="cherrie-stack cherrie-stack--24" style="padding: 20px"><button class="cherrie-btn cherrie-btn--sm">저장</button></div>\n'
                                    "<style>\n  .card { padding: 35px; }\n</style>\n",
             ".svelte-kit/output/x.css": ".a { padding: 35px; }",
             ".next/static/x.css": ".a { padding: 35px; }",
@@ -205,15 +205,15 @@ class ProductFrameworks(unittest.TestCase):
         for src, name in (("tokens.css", "tokens.css"), ("components/bundle.css", "bundle.css"), ("components/bundle.js", "bundle.js"),
                           ("dist/armatura.css", "armatura.min.css"), ("dist/armatura.js", "ds.js")):
             (assets / name).write_text((cs.ROOT / src).read_text(encoding="utf-8"), encoding="utf-8")
-        # 머리를 떼고 이름도 바꾼 tokens.css 는 @layer armatura { 블록으로 알아본다
+        # 머리를 떼고 이름도 바꾼 tokens.css 는 @layer cherrie { 블록으로 알아본다
         bare = (cs.ROOT / "tokens.css").read_text(encoding="utf-8").split("\n", 1)[1]
         (assets / "theme.css").write_text("/* 우리 테마 */\n" + bare, encoding="utf-8")
         # 묶음 주소(jsDelivr combine)로 받은 스크립트는 jsDelivr 머리의 원래 파일 목록으로 알아본다
         (assets / "kit.js").write_text("/**\n * Combined by jsDelivr.\n * Original files:\n * - /gh/yjun1806/armatura@0.1.3/dist/parts/js/00-core.min.js\n */\n"
                                        "const s={padding:'35px'};el.style.padding='13px';", encoding="utf-8")
-        # 제품 CSS 는 층 순서 선언(@layer armatura, product;)이 있어도 센다
-        write(app, {"src/app.css": "@layer armatura, product;\n@layer product {\n  .app-x { padding: 35px; }\n}\n",
-                    "src/kit.css": "/* MIT */\n/* Armatura @abc1234 */\n:root { --gap-section: 32px; }"})
+        # 제품 CSS 는 층 순서 선언(@layer cherrie, product;)이 있어도 센다
+        write(app, {"src/app.css": "@layer cherrie, product;\n@layer product {\n  .app-x { padding: 35px; }\n}\n",
+                    "src/kit.css": "/* MIT */\n/* Armatura @abc1234 */\n:root { --cherrie-gap-section: 32px; }"})
         c = self.counts(app / "src", "--density", "regular")
         self.assertEqual(sum(c.values()), 1, c)
         self.assertEqual(c["원시 간격"], 1)
@@ -223,11 +223,11 @@ class ProductFrameworks(unittest.TestCase):
         write(app, {
             "App.tsx": "type P = { padding: number; margin?: string };\n"
                        "const s = { padding: '24px', gap: 20, margin: 0 };\n"
-                       'export const A = () => <div style={{ padding: 16, marginTop: "12px" }} className="ui-grid ui-grid--gap-24" />;\n'
-                       "const Box = styled.div`\n  padding: 30px;\n  gap: var(--space-24);\n`;\n"
-                       "const ok = { padding: 'var(--pad-box-block)', rowGap: 'var(--gap-item)' };\n",
+                       'export const A = () => <div style={{ padding: 16, marginTop: "12px" }} className="cherrie-grid cherrie-grid--gap-24" />;\n'
+                       "const Box = styled.div`\n  padding: 30px;\n  gap: var(--cherrie-space-24);\n`;\n"
+                       "const ok = { padding: 'var(--cherrie-pad-box-block)', rowGap: 'var(--cherrie-gap-item)' };\n",
             "Comp.vue": '<template><div :style="{ padding: \'13px\' }"></div></template>\n',
-            "Row.svelte": '<div style:padding="20px" style:gap="var(--gap-item)"></div>\n',
+            "Row.svelte": '<div style:padding="20px" style:gap="var(--cherrie-gap-item)"></div>\n',
         })
         _, out = run(["--root", str(app), "--verbose", "--density", "regular"])
         for where in ("App.tsx:2  padding: 24px", "App.tsx:2  gap: 20px", "App.tsx:3  padding: 16px", "App.tsx:3  margin-top: 12px",
@@ -238,8 +238,8 @@ class ProductFrameworks(unittest.TestCase):
 
     def test_scss_line_comments_are_not_read(self):
         app = self.base / "d"
-        write(app, {"styles/x.scss": "// padding: 99px; 옛 값\n.a { margin: 12px; } // --page-gutter: 1px\n"
-                                     ".b { background: url(//cdn.example/a.png); padding: 7px; }\n/* 막은 값 */ .c { gap: var(--gap-item); }\n"})
+        write(app, {"styles/x.scss": "// padding: 99px; 옛 값\n.a { margin: 12px; } // --cherrie-page-gutter: 1px\n"
+                                     ".b { background: url(//cdn.example/a.png); padding: 7px; }\n/* 막은 값 */ .c { gap: var(--cherrie-gap-item); }\n"})
         _, out = run(["--root", str(app), "--verbose", "--density", "regular"])
         self.assertNotIn("99px", out)
         self.assertIn("styles/x.scss:2  margin: 12px", out)
@@ -250,12 +250,12 @@ class ProductFrameworks(unittest.TestCase):
     def test_density_from_parent_index_or_flag(self):
         app = self.base / "e"
         write(app, {"package.json": "{}", "index.html": '<html lang="ko" data-density="compact"><body></body></html>',
-                    "src/Toolbar.jsx": 'export default () => <button className="ui-btn ui-btn--sm">저장</button>;'})
+                    "src/Toolbar.jsx": 'export default () => <button className="cherrie-btn cherrie-btn--sm">저장</button>;'})
         self.assertEqual(self.counts(app / "src")["작은 변형"], 1)  # Vite·CRA: index.html 이 루트에 있다
         self.assertEqual(self.counts(app / "src", "--density", "regular")["작은 변형"], 0)
         # 위로 올라가다 package.json 이 있는 폴더에서 멈춘다. 못 찾으면 한 줄 알린다
         lone = self.base / "f"
-        write(lone, {"package.json": "{}", "src/Toolbar.jsx": 'export default () => <button className="ui-btn ui-btn--sm" />;'})
+        write(lone, {"package.json": "{}", "src/Toolbar.jsx": 'export default () => <button className="cherrie-btn cherrie-btn--sm" />;'})
         write(self.base, {"index.html": '<html data-density="compact">'})
         _, out = run(["--root", str(lone / "src")])
         self.assertIn("밀도: 모른다", out)

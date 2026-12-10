@@ -5,17 +5,17 @@
    각 사이트의 shell.js 가 bundle.js 보다 먼저 부른다. */
 (() => {
   function icon(name) {
-    return `<span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="${name}"></i></span>`;
+    return `<span class="cherrie-mobile-nav__icon"><i class="cherrie-icon" data-icon="${name}"></i></span>`;
   }
   function item(n, page) {
-    const label = `<span class="ui-mobile-nav__label">${n.label}</span>`;
-    if (n.open) return `<button type="button" class="ui-mobile-nav__item" data-ui-open="${n.open}" aria-haspopup="dialog">${icon(n.icon)}${label}</button>`;
-    return `<a class="ui-mobile-nav__item" href="${n.href}"${n.page === page ? ' aria-current="page"' : ""}>${icon(n.icon)}${label}</a>`;
+    const label = `<span class="cherrie-mobile-nav__label">${n.label}</span>`;
+    if (n.open) return `<button type="button" class="cherrie-mobile-nav__item" data-cherrie-open="${n.open}" aria-haspopup="dialog">${icon(n.icon)}${label}</button>`;
+    return `<a class="cherrie-mobile-nav__item" href="${n.href}"${n.page === page ? ' aria-current="page"' : ""}>${icon(n.icon)}${label}</a>`;
   }
   function mount(items, page) {
     const nav = document.createElement("nav");
-    nav.className = "ui-mobile-nav app-tab-bar";
-    nav.setAttribute("data-ui", "mobile-nav");
+    nav.className = "cherrie-mobile-nav app-tab-bar";
+    nav.setAttribute("data-cherrie", "mobile-nav");
     nav.setAttribute("aria-label", "하단 메뉴");
     nav.innerHTML = items.map(n => item(n, page)).join("");
     document.body.appendChild(nav);

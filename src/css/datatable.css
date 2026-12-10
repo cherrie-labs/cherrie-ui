@@ -1,128 +1,128 @@
-/* DataTable — 표의 쌓기(600px 미만 목록 모양)는 table.css 의 ui-table--stack 이 그린다. 스크립트가 표와 감싸개에 수식어를 단다 */
-.ui-datatable { container: ui-datatable / inline-size; display: grid; gap: var(--space-12); min-width: 0; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text-2); }
+/* DataTable — 표의 쌓기(600px 미만 목록 모양)는 table.css 의 cherrie-table--stack 이 그린다. 스크립트가 표와 감싸개에 수식어를 단다 */
+.cherrie-datatable { container: cherrie-datatable / inline-size; display: grid; gap: var(--cherrie-space-12); min-width: 0; font: 400 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); color: var(--cherrie-text-2); }
 
 /* 도구 막대와 일괄 동작 막대는 같은 자리에 겹쳐 있고, 글자 바꿈처럼 서로 바뀐다 */
-.ui-datatable__head { display: grid; min-height: var(--control-md); }
-.ui-datatable__toolbar, .ui-datatable__bulk {
-  grid-area: 1 / 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); min-width: 0;
+.cherrie-datatable__head { display: grid; min-height: var(--cherrie-control-md); }
+.cherrie-datatable__toolbar, .cherrie-datatable__bulk {
+  grid-area: 1 / 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-8); min-width: 0;
   transition:
-    opacity var(--duration-quick) var(--ease-in-out),
-    translate var(--duration-quick) var(--ease-in-out),
-    filter var(--duration-quick) var(--ease-in-out),
+    opacity var(--cherrie-duration-quick) var(--cherrie-ease-in-out),
+    translate var(--cherrie-duration-quick) var(--cherrie-ease-in-out),
+    filter var(--cherrie-duration-quick) var(--cherrie-ease-in-out),
     visibility 0s linear 0s;
 }
-.ui-datatable__bulk {
-  padding: 0 var(--space-12); border-radius: var(--radius-md); background: var(--accent-soft); color: var(--text);
-  opacity: 0; translate: 0 var(--distance-micro); filter: blur(var(--blur-small)); visibility: hidden; pointer-events: none;
-  transition-delay: 0s, 0s, 0s, var(--duration-quick);
+.cherrie-datatable__bulk {
+  padding: 0 var(--cherrie-space-12); border-radius: var(--cherrie-radius-md); background: var(--cherrie-accent-soft); color: var(--cherrie-text);
+  opacity: 0; translate: 0 var(--cherrie-distance-micro); filter: blur(var(--cherrie-blur-small)); visibility: hidden; pointer-events: none;
+  transition-delay: 0s, 0s, 0s, var(--cherrie-duration-quick);
 }
 /* 숨은 일괄 동작 막대는 자리 높이를 정하지 않는다. 좁은 폭에서 일괄 단추가 두 줄로 감기면
    도구 줄이 한 줄이어도 머리가 72px 이 되어 표 위에 빈 줄이 생기기 때문이다. 나타날 때만 제 높이를 낸다 */
-.ui-datatable:not([data-bulk="true"]) .ui-datatable__bulk { contain: size; }
-.ui-datatable[data-bulk="true"] .ui-datatable__toolbar {
-  opacity: 0; translate: 0 calc(var(--distance-micro) * -1); filter: blur(var(--blur-small)); visibility: hidden; pointer-events: none;
-  transition-delay: 0s, 0s, 0s, var(--duration-quick);
+.cherrie-datatable:not([data-bulk="true"]) .cherrie-datatable__bulk { contain: size; }
+.cherrie-datatable[data-bulk="true"] .cherrie-datatable__toolbar {
+  opacity: 0; translate: 0 calc(var(--cherrie-distance-micro) * -1); filter: blur(var(--cherrie-blur-small)); visibility: hidden; pointer-events: none;
+  transition-delay: 0s, 0s, 0s, var(--cherrie-duration-quick);
 }
-.ui-datatable[data-bulk="true"] .ui-datatable__bulk {
+.cherrie-datatable[data-bulk="true"] .cherrie-datatable__bulk {
   opacity: 1; translate: 0 0; filter: none; visibility: visible; pointer-events: auto;
   transition-delay: 0s;
 }
 
-.ui-datatable__search { flex: 1 1 200px; min-width: 160px; max-width: 280px; }
-.ui-datatable__filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); min-width: 0; }
-.ui-datatable__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-left: auto; }
-.ui-datatable__tools .ui-tabs--segmented .ui-tabs__list { vertical-align: middle; }
+.cherrie-datatable__search { flex: 1 1 200px; min-width: 160px; max-width: 280px; }
+.cherrie-datatable__filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-8); min-width: 0; }
+.cherrie-datatable__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-8); margin-left: auto; }
+.cherrie-datatable__tools .cherrie-tabs--segmented .cherrie-tabs__list { vertical-align: middle; }
 
 /* 도구 줄 한 높이·한 글자: 입력·선택 상자·단추·분할 선택을 control-sm 높이와 body-sm 글자로 맞춘다.
    손가락 화면(pointer: coarse)과 좁은 폭(600px 미만)에서는 도구 줄·일괄 동작 줄의 control-sm 을 44px 로 올린다 */
-.ui-datatable__toolbar :is(.ui-input, .ui-select) { height: var(--control-sm); font-size: var(--type-body-sm-size); }
-.ui-datatable__toolbar .ui-btn { --_h: var(--control-sm); }
-.ui-datatable__toolbar .ui-segmented { --_size: var(--control-sm); }
-.ui-datatable__toolbar .ui-tabs--segmented .ui-tabs__tab { height: calc(var(--control-sm) - var(--space-4)); }
+.cherrie-datatable__toolbar :is(.cherrie-input, .cherrie-select) { height: var(--cherrie-control-sm); font-size: var(--cherrie-type-body-sm-size); }
+.cherrie-datatable__toolbar .cherrie-btn { --_h: var(--cherrie-control-sm); }
+.cherrie-datatable__toolbar .cherrie-segmented { --_size: var(--cherrie-control-sm); }
+.cherrie-datatable__toolbar .cherrie-tabs--segmented .cherrie-tabs__tab { height: calc(var(--cherrie-control-sm) - var(--cherrie-space-4)); }
 @media (pointer: coarse), (max-width: 599.98px) {
-  .ui-datatable__toolbar, .ui-datatable__bulk, .ui-datatable__foot { --control-sm: 44px; }
+  .cherrie-datatable__toolbar, .cherrie-datatable__bulk, .cherrie-datatable__foot { --cherrie-control-sm: 44px; }
 }
 /* 좁은 폭(표 600px 미만): 검색 칸이 줄 전체를 쓰고, 도구(__tools)는 다음 줄 오른쪽에 붙는다 */
-@container ui-datatable (max-width: 599.98px) {
-  .ui-datatable__search { flex: 1 1 100%; max-width: none; min-width: 0; }
-  .ui-datatable__search .ui-input { font-size: var(--type-body-size); }
-  .ui-datatable__head { min-height: var(--control-sm); }
-  .ui-datatable__tools { max-width: 100%; justify-content: flex-end; }
+@container cherrie-datatable (max-width: 599.98px) {
+  .cherrie-datatable__search { flex: 1 1 100%; max-width: none; min-width: 0; }
+  .cherrie-datatable__search .cherrie-input { font-size: var(--cherrie-type-body-size); }
+  .cherrie-datatable__head { min-height: var(--cherrie-control-sm); }
+  .cherrie-datatable__tools { max-width: 100%; justify-content: flex-end; }
   /* 일괄 동작 중이거나 고르기를 켠 동안(data-narrow-select)은 선택 칸이 1행 맨 앞에 나온다.
      칸은 44×44px 누를 자리이고 체크 상자(18px)는 그 가운데다. 행 왼쪽 여백(쪽 여백 16)만큼 밖으로 내어 체크 상자 왼쪽이 글자 시작선 가까이에 온다 */
-  .ui-datatable:is([data-bulk="true"], [data-narrow-select]) .ui-table--stack > tbody > tr > .ui-table__select {
-    display: grid; place-items: center; order: 0; flex: none; width: 44px; height: 44px; margin: -12px var(--space-4) -12px -13px; padding: 0;
+  .cherrie-datatable:is([data-bulk="true"], [data-narrow-select]) .cherrie-table--stack > tbody > tr > .cherrie-table__select {
+    display: grid; place-items: center; order: 0; flex: none; width: 44px; height: 44px; margin: -12px var(--cherrie-space-4) -12px -13px; padding: 0;
   }
-  .ui-datatable:is([data-bulk="true"], [data-narrow-select]) .ui-table--stack > tbody > tr > .ui-table__select > .ui-check { display: grid; place-items: center; width: 44px; height: 44px; }
-  .ui-datatable:is([data-bulk="true"], [data-narrow-select]) .ui-table--stack > tbody > tr > .ui-table__select .ui-check__box { margin-top: 0; }
+  .cherrie-datatable:is([data-bulk="true"], [data-narrow-select]) .cherrie-table--stack > tbody > tr > .cherrie-table__select > .cherrie-check { display: grid; place-items: center; width: 44px; height: 44px; }
+  .cherrie-datatable:is([data-bulk="true"], [data-narrow-select]) .cherrie-table--stack > tbody > tr > .cherrie-table__select .cherrie-check__box { margin-top: 0; }
   /* 선택 칸이 나온 행은 1행 제목과 2행 이후(메타·block)가 같은 시작선에 선다. 선택 칸이 1행 앞에서 차지하는 폭(44 − 13 + 4 = 35)만큼
      행 왼쪽 여백을 늘리고, 선택 칸은 그만큼 더 왼쪽으로 내어 제자리에 둔다.
      늘리지 않으면 제목은 선택 칸 뒤에서, 메타는 행 여백선에서 시작해 한 행의 왼쪽 끝선이 둘로 갈린다 */
-  .ui-datatable:is([data-bulk="true"], [data-narrow-select]) .ui-table--stack > tbody > tr:has(> .ui-table__select) {
-    --_pick: calc(44px - 13px + var(--space-4));
-    padding-left: calc(var(--_row-px, var(--space-16)) + var(--_pick));
+  .cherrie-datatable:is([data-bulk="true"], [data-narrow-select]) .cherrie-table--stack > tbody > tr:has(> .cherrie-table__select) {
+    --_pick: calc(44px - 13px + var(--cherrie-space-4));
+    padding-left: calc(var(--_row-px, var(--cherrie-space-16)) + var(--_pick));
   }
-  .ui-datatable:is([data-bulk="true"], [data-narrow-select]) .ui-table--stack > tbody > tr:has(> .ui-table__select) > .ui-table__select { margin-left: calc(-13px - var(--_pick)); }
+  .cherrie-datatable:is([data-bulk="true"], [data-narrow-select]) .cherrie-table--stack > tbody > tr:has(> .cherrie-table__select) > .cherrie-table__select { margin-left: calc(-13px - var(--_pick)); }
 }
 
-.ui-datatable__count { font: var(--type-label); color: var(--text); }
-.ui-datatable__count [data-dt="count"] { font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); font-variant-numeric: tabular-nums; }
+.cherrie-datatable__count { font: var(--cherrie-type-label); color: var(--cherrie-text); }
+.cherrie-datatable__count [data-dt="count"] { font: 500 var(--cherrie-type-body-sm-size)/var(--cherrie-type-body-sm-line) var(--cherrie-font-sans); font-variant-numeric: tabular-nums; }
 /* 일괄 동작 막대의 좌우 여백은 12·12 다. 끝의 「선택 해제」가 여백 없는 글자 단추라, 「N건 고름」과 「선택 해제」 글자가 양 끝에서 같은 12 에 선다.
-   일괄 동작은 글자 단추(ui-btn--text)다. 좌우 여백이 없어 「N건 고름」과의 사이를 24 로 둔다(단추 사이 16 은 button.css) */
-.ui-datatable__bulk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-left: var(--space-24); }
-.ui-datatable__bulk-end { margin-left: auto; }
+   일괄 동작은 글자 단추(cherrie-btn--text)다. 좌우 여백이 없어 「N건 고름」과의 사이를 24 로 둔다(단추 사이 16 은 button.css) */
+.cherrie-datatable__bulk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-4); margin-left: var(--cherrie-space-24); }
+.cherrie-datatable__bulk-end { margin-left: auto; }
 /* 좁은 폭(표 600px 미만)의 일괄 동작 막대: 1행은 「N건 고름」과 오른쪽 끝 「고르기 해제」, 2행은 일괄 동작 단추다.
    단추가 그때그때 감겨 「고르기 해제」만 홀로 둘째 줄 끝에 떨어지지 않게 자리를 정해 둔다.
-   2행 첫 글자 단추(ui-btn--text)는 좌우 여백이 없어 「N건 고름」 글자와 같은 선에서 시작한다 */
-@container ui-datatable (max-width: 599.98px) {
-  .ui-datatable__bulk { row-gap: 0; }
-  .ui-datatable__bulk-actions { order: 1; flex: 1 1 100%; margin-left: 0; }
+   2행 첫 글자 단추(cherrie-btn--text)는 좌우 여백이 없어 「N건 고름」 글자와 같은 선에서 시작한다 */
+@container cherrie-datatable (max-width: 599.98px) {
+  .cherrie-datatable__bulk { row-gap: 0; }
+  .cherrie-datatable__bulk-actions { order: 1; flex: 1 1 100%; margin-left: 0; }
 }
 
-.ui-datatable__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-12); }
-.ui-datatable__range { font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-2); }
-.ui-datatable__foot-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-16); }
-.ui-datatable__size { display: inline-flex; align-items: center; gap: var(--space-8); font: var(--type-body-sm); color: var(--text-2); }
-.ui-datatable__size .ui-select-wrap { width: 88px; }
+.cherrie-datatable__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cherrie-space-12); }
+.cherrie-datatable__range { font: 500 var(--cherrie-type-body-sm-size)/var(--cherrie-type-body-sm-line) var(--cherrie-font-sans); font-variant-numeric: tabular-nums; color: var(--cherrie-text-2); }
+.cherrie-datatable__foot-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--cherrie-space-16); }
+.cherrie-datatable__size { display: inline-flex; align-items: center; gap: var(--cherrie-space-8); font: var(--cherrie-type-body-sm); color: var(--cherrie-text-2); }
+.cherrie-datatable__size .cherrie-select-wrap { width: 88px; }
 /* 바닥 줄은 「건수 요약」과 「쪽당 개수 + 쪽 넘김」 두 덩어리다. 폭은 바닥 줄이 잰다(쪽 넘김은 내용 폭이라 스스로 재지 않는다) */
-.ui-datatable__foot { container: ui-dt-foot / inline-size; }
-.ui-datatable .ui-pagination { justify-content: flex-end; container-type: normal; }
+.cherrie-datatable__foot { container: cherrie-dt-foot / inline-size; }
+.cherrie-datatable .cherrie-pagination { justify-content: flex-end; container-type: normal; }
 /* 좁은 폭(바닥 줄 560px 미만): 쪽당 개수를 숨기고, 쪽 번호 목록 대신 「3 / 60」 위치와 이전·다음만 한 줄로 둔다 */
-@container ui-dt-foot (max-width: 559.98px) {
-  .ui-datatable__size { display: none; }
-  .ui-datatable .ui-pagination__list { display: none; }
-  .ui-datatable .ui-pagination__position { display: inline-block; }
+@container cherrie-dt-foot (max-width: 559.98px) {
+  .cherrie-datatable__size { display: none; }
+  .cherrie-datatable .cherrie-pagination__list { display: none; }
+  .cherrie-datatable .cherrie-pagination__position { display: inline-block; }
 }
 /* 600px 미만: 건수 글자(「1–20 / 140건」)를 빼고 「이전 · 1 / 7 · 다음」만 가운데 둔다. 건수는 위치 글자가 이미 알린다 */
 @media (max-width: 599.98px) {
-  .ui-datatable__foot { justify-content: center; }
-  .ui-datatable__range { display: none; }
+  .cherrie-datatable__foot { justify-content: center; }
+  .cherrie-datatable__range { display: none; }
   /* 쪽이 하나뿐이라 쪽 넘김이 숨으면 위치 글자도 없으니 건수 글자를 남긴다 */
-  .ui-datatable__foot:has(.ui-pagination[hidden]) .ui-datatable__range { display: block; }
-  .ui-datatable__foot-end { flex: 1 1 auto; justify-content: center; }
-  .ui-datatable .ui-pagination { justify-content: center; }
+  .cherrie-datatable__foot:has(.cherrie-pagination[hidden]) .cherrie-datatable__range { display: block; }
+  .cherrie-datatable__foot-end { flex: 1 1 auto; justify-content: center; }
+  .cherrie-datatable .cherrie-pagination { justify-content: center; }
 }
 
 /* 줄 안 행 동작 메뉴는 스크롤 상자에 잘리지 않게 화면 기준으로 띄운다(자리는 스크립트가 준다) */
-.ui-datatable .ui-table__row--interactive:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
-.ui-datatable .ui-table tbody[aria-busy="true"] tr { pointer-events: none; }
+.cherrie-datatable .cherrie-table__row--interactive:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
+.cherrie-datatable .cherrie-table tbody[aria-busy="true"] tr { pointer-events: none; }
 
 /* 쌓인 행(표 600px 미만)의 2행 meta 줄. Table 의 기본 쌓기 규칙(칸 앞 「·」)을 DataTable 에서는 다음처럼 바꾼다.
    - 이름표: 숫자 열 칸은 스크립트가 머리 글자를 data-label 로 붙인다. 값 앞에 text-3 으로 보인다(「프로젝트 3」)
    - 빈 값: 비었거나 줄표 하나인 칸(data-empty)은 숨긴다. 「초대 대기 · —」처럼 줄표만 남지 않는다
    - 구분점: 뒤에 보이는 meta 칸이 있는 칸만 제 뒤에 「·」를 붙인다(숨긴 칸·빈 칸은 세지 않는다).
      칩(배지·태그)·단추·아바타가 든 칸과 그 앞 칸은 점 대신 gap-item 만큼 띄운다. 칩 테두리 옆의 점은 바닥에 떠 보인다 */
-@container ui-table-stack (max-width: 599.98px) {
-  .ui-datatable .ui-table--stack > tbody > tr > [data-narrow="meta"][data-empty] { display: none; }
-  .ui-datatable .ui-table--stack > tbody > tr > :is([data-narrow="meta"], td:not([data-narrow], .ui-table__select)):not([hidden], [data-collapse])
-    ~ :is([data-narrow="meta"], td:not([data-narrow], .ui-table__select)):not([hidden], [data-collapse])::before { content: none; }
+@container cherrie-table-stack (max-width: 599.98px) {
+  .cherrie-datatable .cherrie-table--stack > tbody > tr > [data-narrow="meta"][data-empty] { display: none; }
+  .cherrie-datatable .cherrie-table--stack > tbody > tr > :is([data-narrow="meta"], td:not([data-narrow], .cherrie-table__select)):not([hidden], [data-collapse])
+    ~ :is([data-narrow="meta"], td:not([data-narrow], .cherrie-table__select)):not([hidden], [data-collapse])::before { content: none; }
   /* 이름표는 위 「·」 끄기 규칙보다 구체적이어야 하므로 같은 선택자 끝에 [data-label] 을 붙인다(첫 meta 칸은 앞 선택자 없이) */
-  .ui-datatable .ui-table--stack > tbody > tr > [data-narrow="meta"][data-label]::before,
-  .ui-datatable .ui-table--stack > tbody > tr > :is([data-narrow="meta"], td:not([data-narrow], .ui-table__select)):not([hidden], [data-collapse])
-    ~ [data-narrow="meta"][data-label]:not([hidden], [data-collapse])::before { content: attr(data-label); margin-inline: 0 var(--space-4); color: var(--text-3); }
-  .ui-datatable .ui-table--stack > tbody > tr > [data-narrow="meta"]:has(~ [data-narrow="meta"]:not([hidden], [data-collapse], [data-empty]))::after { content: "·"; margin-inline: var(--space-6); color: var(--text-3); }
-  .ui-datatable .ui-table--stack > tbody > tr > [data-narrow="meta"]:is(:has(.ui-badge, .ui-tag, .ui-chip, .ui-btn, .ui-avatar), :has(+ [data-narrow="meta"] :is(.ui-badge, .ui-tag, .ui-chip, .ui-btn, .ui-avatar))):has(~ [data-narrow="meta"]:not([hidden], [data-collapse], [data-empty]))::after { content: ""; margin-inline: 0 var(--gap-item); }
+  .cherrie-datatable .cherrie-table--stack > tbody > tr > [data-narrow="meta"][data-label]::before,
+  .cherrie-datatable .cherrie-table--stack > tbody > tr > :is([data-narrow="meta"], td:not([data-narrow], .cherrie-table__select)):not([hidden], [data-collapse])
+    ~ [data-narrow="meta"][data-label]:not([hidden], [data-collapse])::before { content: attr(data-label); margin-inline: 0 var(--cherrie-space-4); color: var(--cherrie-text-3); }
+  .cherrie-datatable .cherrie-table--stack > tbody > tr > [data-narrow="meta"]:has(~ [data-narrow="meta"]:not([hidden], [data-collapse], [data-empty]))::after { content: "·"; margin-inline: var(--cherrie-space-6); color: var(--cherrie-text-3); }
+  .cherrie-datatable .cherrie-table--stack > tbody > tr > [data-narrow="meta"]:is(:has(.cherrie-badge, .cherrie-tag, .cherrie-chip, .cherrie-btn, .cherrie-avatar), :has(+ [data-narrow="meta"] :is(.cherrie-badge, .cherrie-tag, .cherrie-chip, .cherrie-btn, .cherrie-avatar))):has(~ [data-narrow="meta"]:not([hidden], [data-collapse], [data-empty]))::after { content: ""; margin-inline: 0 var(--cherrie-gap-item); }
   /* 1행 끝 칸 순서: 값·동작 칸이 먼저, 펼침 화살표는 행 맨 끝 한 곳. 펼침 칸은 표의 첫 열이라 그대로 두면 이름과 값 사이에서 행마다 다른 x 에 뜬다 */
-  .ui-datatable .ui-table--stack > tbody > tr > [data-narrow="end"]:not(:has(> .ui-table__expand)) { order: 1; }
-  .ui-datatable .ui-table--stack > tbody > tr > [data-narrow="end"]:has(> .ui-table__expand) { order: 2; }
+  .cherrie-datatable .cherrie-table--stack > tbody > tr > [data-narrow="end"]:not(:has(> .cherrie-table__expand)) { order: 1; }
+  .cherrie-datatable .cherrie-table--stack > tbody > tr > [data-narrow="end"]:has(> .cherrie-table__expand) { order: 2; }
 }

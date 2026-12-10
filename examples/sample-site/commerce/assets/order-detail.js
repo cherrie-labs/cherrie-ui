@@ -22,24 +22,24 @@
 
   function lineBadge(state) {
     const tone = LINE_TONE[state];
-    return `<span class="ui-badge${tone ? ` ui-badge--${tone}` : ""}"><span class="ui-badge__dot"></span>${A().esc(state)}</span>`;
+    return `<span class="cherrie-badge${tone ? ` cherrie-badge--${tone}` : ""}"><span class="cherrie-badge__dot"></span>${A().esc(state)}</span>`;
   }
 
   /* 주문 상품: 넓은 화면은 표, 좁은 화면(767px 아래)은 행마다 [이름 / 수량·금액·상태] 목록. CSS 가 둘 중 하나만 보인다. */
   function itemsList(o) {
     const esc = A().esc, won = A().won;
-    return `<ul class="ui-list ui-list--divided app-lines" aria-label="주문 상품">${o.lines.map(l => {
+    return `<ul class="cherrie-list cherrie-list--divided app-lines" aria-label="주문 상품">${o.lines.map(l => {
         const sub = [l.option !== "기본" ? l.option : "", l.engraving ? `각인 「${l.engraving}」` : ""].filter(Boolean).join(" · ");
-        return `<li><div class="ui-list__row"><span class="ui-list__leading">${A().thumb({ id: l.productId, name: l.name }, { eager: true })}</span><span class="ui-list__body"><span class="ui-list__title">${esc(l.name)}</span>${sub ? `<span class="ui-list__description">${esc(sub)}</span>` : ""}<span class="ui-list__description app-line__meta"><span>${l.qty}개</span><span>${won(l.total)}</span>${lineBadge(l.state)}</span></span></div></li>`;
+        return `<li><div class="cherrie-list__row"><span class="cherrie-list__leading">${A().thumb({ id: l.productId, name: l.name }, { eager: true })}</span><span class="cherrie-list__body"><span class="cherrie-list__title">${esc(l.name)}</span>${sub ? `<span class="cherrie-list__description">${esc(sub)}</span>` : ""}<span class="cherrie-list__description app-line__meta"><span>${l.qty}개</span><span>${won(l.total)}</span>${lineBadge(l.state)}</span></span></div></li>`;
       }).join("")}</ul>`;
   }
 
   function itemsTable(o) {
     const esc = A().esc, won = A().won;
-    return `${itemsList(o)}<div class="ui-table-wrap app-lines-table"><table class="ui-table"><caption class="ui-sr-only">주문 상품</caption><thead><tr><th scope="col">상품</th><th scope="col" class="ui-table__num">수량</th><th scope="col" class="ui-table__num">금액</th><th scope="col">상태</th></tr></thead><tbody>${o.lines.map(l => {
+    return `${itemsList(o)}<div class="cherrie-table-wrap app-lines-table"><table class="cherrie-table"><caption class="cherrie-sr-only">주문 상품</caption><thead><tr><th scope="col">상품</th><th scope="col" class="cherrie-table__num">수량</th><th scope="col" class="cherrie-table__num">금액</th><th scope="col">상태</th></tr></thead><tbody>${o.lines.map(l => {
         const sub = [l.option !== "기본" ? l.option : "", l.engraving ? `각인 「${l.engraving}」` : ""].filter(Boolean).join(" · ");
-        const name = `<span class="ui-table__primary">${esc(l.name)}</span>${sub ? `<span class="ui-table__sub">${esc(sub)}</span>` : ""}`;
-        return `<tr><td><div class="app-product">${A().thumb({ id: l.productId, name: l.name }, { eager: true })}<span class="app-product__text">${name}</span></div></td><td class="ui-table__num">${l.qty}</td><td class="ui-table__num">${won(l.total)}</td><td>${lineBadge(l.state)}</td></tr>`;
+        const name = `<span class="cherrie-table__primary">${esc(l.name)}</span>${sub ? `<span class="cherrie-table__sub">${esc(sub)}</span>` : ""}`;
+        return `<tr><td><div class="app-product">${A().thumb({ id: l.productId, name: l.name }, { eager: true })}<span class="app-product__text">${name}</span></div></td><td class="cherrie-table__num">${l.qty}</td><td class="cherrie-table__num">${won(l.total)}</td><td>${lineBadge(l.state)}</td></tr>`;
       }).join("")}</tbody></table></div>`;
   }
 
@@ -52,7 +52,7 @@
       mi("결제 금액", `<strong>${won(a.total)}</strong>`) +
       (o.refund ? mi("환불 금액", won(o.refund) + (o.refundNote ? ` (${A().esc(o.refundNote)})` : "")) : "") +
       mi("결제 수단", A().esc(o.payment)) +
-      (o.depositDeadline && (o.status === "입금 대기" || o.status === "입금 기한 지남") ? mi("입금 기한", Armatura.format.date(o.depositDeadline)) : "");
+      (o.depositDeadline && (o.status === "입금 대기" || o.status === "입금 기한 지남") ? mi("입금 기한", Cherrie.format.date(o.depositDeadline)) : "");
   }
 
   function recipient(o) {
@@ -62,7 +62,7 @@
       mi("주소", `(${c.zip}) ${A().address(c)}`) +
       mi("요청 사항", o.memo ? esc(o.memo) : A().emptyValue());
     if (o.gift) rows += mi("선물 메시지", esc(o.gift.note)) + mi("주문한 분", esc(c.name));
-    rows += mi("고객", `${c.vip ? '<span class="ui-tag">단골</span> ' : ""}이 상점에서 ${c.orders}번 주문`);
+    rows += mi("고객", `${c.vip ? '<span class="cherrie-tag">단골</span> ' : ""}이 상점에서 ${c.orders}번 주문`);
     return rows;
   }
 
@@ -70,32 +70,32 @@
     if (!o.tracking) return "";
     const mi = A().metaItem;
     return mi("택배사", A().esc(o.carrier)) +
-      mi("송장 번호", `<span class="ui-metadata__value"><span>${o.tracking}</span><span class="ui-tooltip-anchor" data-ui="tooltip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-metadata__copy" data-copy="${o.tracking}" aria-label="송장 번호 복사" aria-describedby="tip-copy-tracking"><i class="ui-icon" data-icon="copy"></i></button><span class="ui-tooltip" id="tip-copy-tracking" role="tooltip">송장 번호 복사</span></span></span>`) +
-      mi("출고", Armatura.format.date(o.shipAt)) +
-      (o.deliverAt && o.deliverAt <= now ? mi("배송 완료", Armatura.format.date(o.deliverAt)) : "");
+      mi("송장 번호", `<span class="cherrie-metadata__value"><span>${o.tracking}</span><span class="cherrie-tooltip-anchor" data-cherrie="tooltip"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-metadata__copy" data-copy="${o.tracking}" aria-label="송장 번호 복사" aria-describedby="tip-copy-tracking"><i class="cherrie-icon" data-icon="copy"></i></button><span class="cherrie-tooltip" id="tip-copy-tracking" role="tooltip">송장 번호 복사</span></span></span>`) +
+      mi("출고", Cherrie.format.date(o.shipAt)) +
+      (o.deliverAt && o.deliverAt <= now ? mi("배송 완료", Cherrie.format.date(o.deliverAt)) : "");
   }
 
   function section(id, title, body, actions) {
-    return `<section class="ui-section ui-section--divided" aria-labelledby="${id}"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="${id}">${title}</h3></div></div>${actions ? `<div class="ui-section__actions">${actions}</div>` : ""}</div>${body}</section>`;
+    return `<section class="cherrie-section cherrie-section--divided" aria-labelledby="${id}"><div class="cherrie-section__header"><div class="cherrie-section__heading"><div class="cherrie-section__titleline"><h3 class="cherrie-section__title" id="${id}">${title}</h3></div></div>${actions ? `<div class="cherrie-section__actions">${actions}</div>` : ""}</div>${body}</section>`;
   }
 
   /* 같은 종류의 출력 동작 둘을 붙인다(ButtonGroup). 예시 화면이라 실제로 인쇄하지 않는다. */
   function printGroup() {
-    return '<div class="ui-button-group" role="group" aria-label="출력">' +
-      '<button type="button" class="ui-btn ui-btn--secondary" data-print="명세서">명세서 출력</button>' +
-      '<button type="button" class="ui-btn ui-btn--secondary" data-print="라벨">라벨 출력</button></div>';
+    return '<div class="cherrie-button-group" role="group" aria-label="출력">' +
+      '<button type="button" class="cherrie-btn cherrie-btn--secondary" data-print="명세서">명세서 출력</button>' +
+      '<button type="button" class="cherrie-btn cherrie-btn--secondary" data-print="라벨">라벨 출력</button></div>';
   }
 
   function render(o, now) {
     const alert = o.tone === "warning" || o.tone === "danger"
-      ? `<div class="ui-alert ui-alert--${o.tone === "danger" ? "danger" : "warning"}" role="status"><i class="ui-icon" data-icon="${o.tone === "danger" ? "warning-circle" : "warning"}"></i><div class="ui-alert__body"><div class="ui-alert__title">${A().esc((nextStep(o.status) || [o.hint])[0])}</div>${nextStep(o.status) ? `<div class="ui-alert__text">${A().esc(nextStep(o.status)[1])}</div>` : ""}</div></div>`
-      : `<p class="ui-text ui-text--muted">${A().esc(o.hint)}</p>`;
-    return `<div class="app-detail"><div class="app-detail__status">${A().badge(o.status)}<span>${Armatura.format.date(o.ts, "full")} 주문</span></div>${alert}${section("d-items", `주문 상품 ${o.itemCount}개`, itemsTable(o))}${section("d-pay", "결제", `<dl class="ui-metadata ui-metadata--horizontal">${money(o)}</dl>`)}${section("d-to", "배송지", `<dl class="ui-metadata ui-metadata--horizontal">${recipient(o)}</dl>`, printGroup())}${o.tracking ? section("d-ship", "배송", `<dl class="ui-metadata ui-metadata--horizontal">${shipping(o, now)}</dl>`) : ""}${section("d-log", "처리 기록", A().timeline(o.events))}</div>`;
+      ? `<div class="cherrie-alert cherrie-alert--${o.tone === "danger" ? "danger" : "warning"}" role="status"><i class="cherrie-icon" data-icon="${o.tone === "danger" ? "warning-circle" : "warning"}"></i><div class="cherrie-alert__body"><div class="cherrie-alert__title">${A().esc((nextStep(o.status) || [o.hint])[0])}</div>${nextStep(o.status) ? `<div class="cherrie-alert__text">${A().esc(nextStep(o.status)[1])}</div>` : ""}</div></div>`
+      : `<p class="cherrie-text cherrie-text--muted">${A().esc(o.hint)}</p>`;
+    return `<div class="app-detail"><div class="app-detail__status">${A().badge(o.status)}<span>${Cherrie.format.date(o.ts, "full")} 주문</span></div>${alert}${section("d-items", `주문 상품 ${o.itemCount}개`, itemsTable(o))}${section("d-pay", "결제", `<dl class="cherrie-metadata cherrie-metadata--horizontal">${money(o)}</dl>`)}${section("d-to", "배송지", `<dl class="cherrie-metadata cherrie-metadata--horizontal">${recipient(o)}</dl>`, printGroup())}${o.tracking ? section("d-ship", "배송", `<dl class="cherrie-metadata cherrie-metadata--horizontal">${shipping(o, now)}</dl>`) : ""}${section("d-log", "처리 기록", A().timeline(o.events))}</div>`;
   }
 
   function footer(o) {
     const acts = ACTIONS[o.status] || [];
-    return `<button type="button" class="ui-btn ui-btn--secondary" data-ui-close>닫기</button>${acts.map(a => `<button type="button" class="ui-btn ui-btn--${a.kind}" data-act="${a.id}">${a.label}</button>`).join("")}`;
+    return `<button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close>닫기</button>${acts.map(a => `<button type="button" class="cherrie-btn cherrie-btn--${a.kind}" data-act="${a.id}">${a.label}</button>`).join("")}`;
   }
 
   /* 동작 결과: 새 상태와 기록 한 줄을 더한 새 주문 */

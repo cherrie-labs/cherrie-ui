@@ -6,6 +6,22 @@
 
 새 변경은 그날 날짜 절(`## 2026-12-08` 꼴)에 적는다. 맨 위 절이 오늘 날짜가 아니면 그 위에 오늘 날짜 절을 새로 연다. 판 태그는 손으로 달지 않는다. 워크플로가 단다.
 
+## 2026-12-10
+
+### 복사해 간 제품이 고칠 것
+
+판이 `0.2`로 올랐다(`VERSION`). 화면은 한 픽셀도 바뀌지 않고, 코드가 부르는 이름만 바뀌었다. 옛 이름은 남기지 않았으므로 고치지 않으면 스타일과 스크립트가 붙지 않는다. 바꿀 이름의 목록은 `scripts/migrate/rules.json`에 있고, `python3 scripts/migrate/migrate.py --dry-run <제품 폴더>`가 바뀔 파일과 개수를 보여 주고 `--dry-run` 없이 돌리면 그 폴더의 글 파일을 바꾼다. 두 번 돌려도 결과가 같다.
+
+| 무엇이 바뀌었나 | 제품이 할 일 |
+| --- | --- |
+| 클래스·키프레임·컨테이너·커스텀 이벤트 이름의 접두가 `ui-`에서 `cherrie-`로 바뀌었다(`ui-dialog` → `cherrie-dialog`, `ui-btn--lg` → `cherrie-btn--lg`, `ui-dialog:open` → `cherrie-dialog:open`) | 마크업·CSS·스크립트의 `ui-` 이름을 `cherrie-`로 바꾼다. 제품이 따로 지은 `ui-` 이름은 목록에 없으므로 그대로 둔다 |
+| CSS 변수 367개(토큰 357개와 배치 매개변수 10개)와 공개 변수 `--page-bottom`·`--sticky-bottom-h`·`--toast-offset-bottom` 앞에 `--cherrie-`가 붙었다(`--surface` → `--cherrie-surface`, `--radius-xl` → `--cherrie-radius-xl`). 부품 안쪽 변수 `--_*`는 그대로다. `tokens.json`의 토큰 이름은 `--` 없이 그대로고, `tokens.css`가 접두를 붙여 낸다 | `var(--…)`·`setProperty("--…")`·`getPropertyValue("--…")`의 토큰 이름에 `--cherrie-`를 붙인다. 제품이 만든 변수는 건드리지 않는다 |
+| 행동 속성이 `data-ui="…"`에서 `data-cherrie="…"`로, `data-ui-open`·`data-ui-close`·`data-ui-toggle`·`data-ui-toast`·`data-ui-now`가 `data-cherrie-*`로 바뀌었다 | 마크업과 선택자의 `data-ui` 접두를 `data-cherrie`로 바꾼다 |
+| CSS 층 이름이 `@layer armatura`에서 `@layer cherrie`로 바뀌었다. 제품 층 `product`는 그대로다 | 층 순서 선언 `@layer armatura, product;`를 `@layer cherrie, product;`로 바꾼다 |
+| JS 전역이 `Armatura`에서 `Cherrie`로 바뀌었다(`Armatura.dialog.open` → `Cherrie.dialog.open`, `Armatura.register`, `Armatura.onRemove`, `window.Armatura`) | 스크립트의 `Armatura.` 호출과 `window.Armatura` 확인을 `Cherrie`로 바꾼다 |
+
+바뀌지 않은 것: 상태 속성(`data-state` 같은 것, 뒤 단계에서 바뀐다), 배포 파일 이름(`armatura.css`·`armatura.js`, `dist/AGENTS.armatura.md`), 설치 명령 `install.sh`와 제품의 `armatura/` 폴더, 문서 사이트 주소, 제품 접두 `app-`.
+
 ## 2026-12-09
 
 ### 복사해 간 제품이 고칠 것

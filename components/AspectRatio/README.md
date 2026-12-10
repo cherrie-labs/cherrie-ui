@@ -11,23 +11,23 @@
 ## 마크업
 
 ```html
-<div class="ui-aspect ui-aspect--16-9">
+<div class="cherrie-aspect cherrie-aspect--16-9">
   <img src="/product.jpg" alt="푸른 표지의 주간 기록 노트">
 </div>
 
-<div class="ui-aspect ui-aspect--4-3" role="img" aria-label="이미지 자리">
-  <span class="ui-aspect__placeholder">
-    <i class="ui-icon" data-icon="image"></i>
+<div class="cherrie-aspect cherrie-aspect--4-3" role="img" aria-label="이미지 자리">
+  <span class="cherrie-aspect__placeholder">
+    <i class="cherrie-icon" data-icon="image"></i>
     <span>이미지를 추가해 주세요</span>
   </span>
 </div>
 
-<div class="ui-aspect ui-aspect--21-9">
+<div class="cherrie-aspect cherrie-aspect--21-9">
   <video src="/intro.mp4" controls aria-label="상품 소개 영상"></video>
 </div>
 ```
 
-기본은 16:9다. 변형은 `ui-aspect--1-1`·`--4-3`·`--16-9`·`--21-9`다. 제품에 다른 비율이 필요하면 내부 변수 `--_ratio`를 설정한다. 상자의 가로 폭은 부모를 채우고 높이는 CSS `aspect-ratio`가 정한다.
+기본은 16:9다. 변형은 `cherrie-aspect--1-1`·`--4-3`·`--16-9`·`--21-9`다. 제품에 다른 비율이 필요하면 내부 변수 `--_ratio`를 설정한다. 상자의 가로 폭은 부모를 채우고 높이는 CSS `aspect-ratio`가 정한다.
 
 이미지와 동영상은 상자를 채우고 `object-fit: cover`로 가장자리가 잘린다. 빈 자리에는 `surface-sunken` 바탕과 Image 아이콘을 쓴다. 실제 이미지 URL은 소비자가 제공한다. preview는 외부 이미지를 불러오지 않고 네 비율의 자리 표시를 비교한다.
 - 안에 `img`·`video`·`picture`를 바로 두면 칸을 꽉 채운다(`picture > img`는 `object-fit: cover`).

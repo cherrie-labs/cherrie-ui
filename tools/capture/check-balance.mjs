@@ -45,7 +45,7 @@ if (!names.length || names.some(n => !targets.has(n))) throw new Error('이름�
 const { spacing } = await loadLayoutTokens(root);
 const JUDGMENTS = ['한쪽 빈 상자', '감긴 마지막 줄'];
 const options = { spacing, only: JUDGMENTS };
-const harness = name => fs.readFile(path.join(root, 'components', name, 'preview.html'), 'utf8').then(html => html.replace(/<head\b[^>]*>/i, m => `${m}\n<base href="/components/${encodeURIComponent(name)}/"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/components/bundle.css"><style>html{background:var(--bg);color:var(--text)}</style><script src="/components/bundle.js"></script>`));
+const harness = name => fs.readFile(path.join(root, 'components', name, 'preview.html'), 'utf8').then(html => html.replace(/<head\b[^>]*>/i, m => `${m}\n<base href="/components/${encodeURIComponent(name)}/"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/components/bundle.css"><style>html{background:var(--cherrie-bg);color:var(--cherrie-text)}</style><script src="/components/bundle.js"></script>`));
 const server = http.createServer(async (req, res) => {
   try {
     const url = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);

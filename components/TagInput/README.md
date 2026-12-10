@@ -12,18 +12,18 @@
 ## 마크업
 
 ```html
-<div class="ui-field">
-  <label class="ui-field__label" for="invitees">초대할 사람</label>
-  <div class="ui-tag-input" data-ui="tag-input" data-name="invitees" data-max="5" data-validate="email">
-    <div class="ui-tag-input__control">
-      <input class="ui-tag-input__input" id="invitees" type="text" placeholder="이메일을 입력하고 Enter">
+<div class="cherrie-field">
+  <label class="cherrie-field__label" for="invitees">초대할 사람</label>
+  <div class="cherrie-tag-input" data-cherrie="tag-input" data-name="invitees" data-max="5" data-validate="email">
+    <div class="cherrie-tag-input__control">
+      <input class="cherrie-tag-input__input" id="invitees" type="text" placeholder="이메일을 입력하고 Enter">
     </div>
-    <select class="ui-tag-input__source" hidden><option>제안 하나</option></select>
+    <select class="cherrie-tag-input__source" hidden><option>제안 하나</option></select>
   </div>
 </div>
 ```
 
-- 제안 목록(`ui-tag-input__source`)은 없어도 된다. 있으면 `Combobox`와 같은 목록 상자가 뜬다.
+- 제안 목록(`cherrie-tag-input__source`)은 없어도 된다. 있으면 `Combobox`와 같은 목록 상자가 뜬다.
 - 시작 태그는 `data-initial="a,b"`. 유효한 태그마다 `data-name`의 숨은 `input`이 생기고, 틀린 태그는 폼에 담기지 않는다.
 
 ## 행동
@@ -31,14 +31,14 @@
 - Enter·쉼표로 만든다. 한글 조합 중에는 만들지 않는다. 칸을 떠날 때 남은 글자도 태그가 된다.
 - 쉼표·줄바꿈·세미콜론이 든 글을 붙이면 나뉘어 한꺼번에 태그가 된다.
 - 중복과 `data-max` 초과는 막고 칸을 흔든다. 이유는 오류 줄에 쓰고, 다음 입력에서 사라진다.
-- 검증: `data-validate="email"` 또는 `data-pattern="정규식"`, 문구는 `data-invalid-text`. 코드에서는 `Armatura.tagInput.setValidator(el, text => 오류문장 또는 "")`. 실패한 태그는 `danger` 테두리로 남고 오류 줄에 이유가 나온다.
-- `ui-tag-input:change`(`detail.values`·`invalid`). 명령형: `getValue·setValue·add·clear·setSuggestions`.
+- 검증: `data-validate="email"` 또는 `data-pattern="정규식"`, 문구는 `data-invalid-text`. 코드에서는 `Cherrie.tagInput.setValidator(el, text => 오류문장 또는 "")`. 실패한 태그는 `danger` 테두리로 남고 오류 줄에 이유가 나온다.
+- `cherrie-tag-input:change`(`detail.values`·`invalid`). 명령형: `getValue·setValue·add·clear·setSuggestions`.
 - 꺼짐(`disabled`)과 읽기 전용(`readonly`)에서 칸은 `control-disabled` 바탕이고, 칸 안 태그는 바탕을 지우지 않고 흰 면(`surface`)으로 띄운다. 칸과 태그가 같은 회색이면 태그 모양이 사라진다. 지우기(×) 단추는 숨는다.
 - Backspace는 입력 칸이 비었을 때 마지막 태그를 지운다. 제안 목록의 키보드는 `Combobox`와 같다.
 
 ## 움직임
 
-흔들림은 `ui-shake`(`distance-base`→`distance-small`, `duration-micro` 토막)다. 제안 목록은 `Menu`와 같다.
+흔들림은 `cherrie-shake`(`distance-base`→`distance-small`, `duration-micro` 토막)다. 제안 목록은 `Menu`와 같다.
 
 ## 소비자가 주는 것
 
@@ -51,10 +51,10 @@
 - 상한이 있으면 도움말에 적는다.
 
 ```html
-<div class="ui-field" style="inline-size: min(100%, 280px)">
-  <label class="ui-field__label" for="dd-ti-a">초대할 사람</label>
-  <input class="ui-input" id="dd-ti-a" type="text" value="kim@" aria-invalid="true">
-  <div class="ui-field__error"><i class="ui-icon" data-icon="warning-circle"></i><span>name@example.com 처럼 입력해 주세요.</span></div>
+<div class="cherrie-field" style="inline-size: min(100%, 280px)">
+  <label class="cherrie-field__label" for="dd-ti-a">초대할 사람</label>
+  <input class="cherrie-input" id="dd-ti-a" type="text" value="kim@" aria-invalid="true">
+  <div class="cherrie-field__error"><i class="cherrie-icon" data-icon="warning-circle"></i><span>name@example.com 처럼 입력해 주세요.</span></div>
 </div>
 ```
 
@@ -65,10 +65,10 @@
 - 정해진 후보만 받는 곳에 쓰지 않는다. `MultiSelect`를 쓴다.
 
 ```html
-<div class="ui-cluster ui-cluster--8" style="inline-size: min(100%, 280px)">
-  <span class="ui-tag">서울시 강남구</span>
-  <span class="ui-tag">테헤란로 1</span>
-  <span class="ui-text ui-text--sm ui-text--muted">「서울시 강남구, 테헤란로 1」이 둘로 나뉨</span>
+<div class="cherrie-cluster cherrie-cluster--8" style="inline-size: min(100%, 280px)">
+  <span class="cherrie-tag">서울시 강남구</span>
+  <span class="cherrie-tag">테헤란로 1</span>
+  <span class="cherrie-text cherrie-text--sm cherrie-text--muted">「서울시 강남구, 테헤란로 1」이 둘로 나뉨</span>
 </div>
 ```
 

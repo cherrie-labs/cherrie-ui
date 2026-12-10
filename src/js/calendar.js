@@ -1,20 +1,20 @@
 /* Calendar — 달력(WAI-ARIA grid).
-   <div class="ui-calendar" data-ui="calendar" data-value="2026-10-17"></div>
+   <div class="cherrie-calendar" data-cherrie="calendar" data-value="2026-10-17"></div>
    data-value · data-min · data-max (YYYY-MM-DD) · data-mode="single|range" · data-start/data-end(범위) · data-week-start="0|1"
    data-months="1|2" · data-disable-weekends · data-name(숨은 입력 이름) · data-name-start/data-name-end(범위)
    data-month="YYYY-MM"(값이 없을 때 처음 보이는 달. 없으면 이번 달)
-   data-today="YYYY-MM-DD"(「오늘」 표시의 기준일. 없으면 Armatura.config({now}) · <html data-ui-now>, 그것도 없으면 기기 시계)
+   data-today="YYYY-MM-DD"(「오늘」 표시의 기준일. 없으면 Cherrie.config({now}) · <html data-cherrie-now>, 그것도 없으면 기기 시계)
    data-marks='{"2026-12-05":3}' · data-mark-label="일정 {n}건"(날마다 점·개수 표시와 낭독 문구)
-   명령형: Armatura.calendar.mount(el, opts) → 제어기. DateInput·DateRangeInput 이 이것을 쓴다.
-          Armatura.calendar.mark(el, { "2026-12-05": 3 }, { label: "일정 {n}건" }) → 날마다 표시. */
+   명령형: Cherrie.calendar.mount(el, opts) → 제어기. DateInput·DateRangeInput 이 이것을 쓴다.
+          Cherrie.calendar.mark(el, { "2026-12-05": 3 }, { label: "일정 {n}건" }) → 날마다 표시. */
 (() => {
   const inst = new WeakMap();
-  const kept = new WeakMap(); // data-ui 달력이 문서에서 빠질 때의 상태(snapshot). 다시 붙으면 이어받는다
+  const kept = new WeakMap(); // data-cherrie 달력이 문서에서 빠질 때의 상태(snapshot). 다시 붙으면 이어받는다
   let seq = 0;
   let U;
 
   function mount(el, userOpts) {
-    U = Armatura.dateUtil;
+    U = Cherrie.dateUtil;
     const o = {
       mode: "single", weekStart: 0, months: 1, min: "", max: "", isDisabled: null,
       value: "", start: "", end: "", name: "", nameStart: "", nameEnd: "",
@@ -22,7 +22,7 @@
     };
     Object.keys(userOpts || {}).forEach(k => { if (userOpts[k] !== undefined) o[k] = userOpts[k]; });
 
-    const uid = `ui-cal-${++seq}`;
+    const uid = `cherrie-cal-${++seq}`;
     const todayISO = U.toISO(U.today(el));
     const st = {
       mode: "days",                 /* days | months | years */
@@ -36,22 +36,22 @@
     };
 
     /* ── 뼈대 ── */
-    el.classList.add("ui-calendar");
+    el.classList.add("cherrie-calendar");
     el.innerHTML =
-      '<div class="ui-calendar__head">' +
-        '<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-calendar__nav ui-calendar__nav--prev"><i class="ui-icon" data-icon="caret-left"></i></button>' +
-        '<button type="button" class="ui-btn ui-btn--text ui-btn--sm ui-calendar__title" data-i="0" aria-live="polite"></button>' +
-        '<button type="button" class="ui-btn ui-btn--text ui-btn--sm ui-calendar__title" data-i="1" aria-live="polite"></button>' +
-        '<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-calendar__nav ui-calendar__nav--next"><i class="ui-icon" data-icon="caret-right"></i></button>' +
+      '<div class="cherrie-calendar__head">' +
+        '<button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-calendar__nav cherrie-calendar__nav--prev"><i class="cherrie-icon" data-icon="caret-left"></i></button>' +
+        '<button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-calendar__title" data-i="0" aria-live="polite"></button>' +
+        '<button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-calendar__title" data-i="1" aria-live="polite"></button>' +
+        '<button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-calendar__nav cherrie-calendar__nav--next"><i class="cherrie-icon" data-icon="caret-right"></i></button>' +
       '</div>' +
-      '<div class="ui-calendar__body"><div class="ui-calendar__panes"></div></div>';
-    Armatura.init(el.querySelector(".ui-calendar__head"));
-    const head = el.querySelector(".ui-calendar__head");
-    const prevBtn = el.querySelector(".ui-calendar__nav--prev");
-    const nextBtn = el.querySelector(".ui-calendar__nav--next");
-    const titles = [].slice.call(el.querySelectorAll(".ui-calendar__title"));
-    const body = el.querySelector(".ui-calendar__body");
-    const panes = el.querySelector(".ui-calendar__panes");
+      '<div class="cherrie-calendar__body"><div class="cherrie-calendar__panes"></div></div>';
+    Cherrie.init(el.querySelector(".cherrie-calendar__head"));
+    const head = el.querySelector(".cherrie-calendar__head");
+    const prevBtn = el.querySelector(".cherrie-calendar__nav--prev");
+    const nextBtn = el.querySelector(".cherrie-calendar__nav--next");
+    const titles = [].slice.call(el.querySelectorAll(".cherrie-calendar__title"));
+    const body = el.querySelector(".cherrie-calendar__body");
+    const panes = el.querySelector(".cherrie-calendar__panes");
     let hiddenA = null, hiddenB = null;
     let marks = {};
 
@@ -93,7 +93,7 @@
     function daysHTML(y, m, paneIdx) {
       const first = new Date(y, m, 1);
       const from = U.startOfWeek(first, o.weekStart);
-      let h = `<div class="ui-calendar__pane"><table class="ui-calendar__grid" role="grid" aria-labelledby="${uid}-t${paneIdx}" data-pane-month="${y}-${U.pad(m + 1)}"><thead><tr>`;
+      let h = `<div class="cherrie-calendar__pane"><table class="cherrie-calendar__grid" role="grid" aria-labelledby="${uid}-t${paneIdx}" data-pane-month="${y}-${U.pad(m + 1)}"><thead><tr>`;
       for (let i = 0; i < 7; i++) {
         const wd = (o.weekStart + i) % 7;
         h += `<th scope="col" abbr="${U.weekdayLong(wd)}">${U.weekdayShort(wd)}</th>`;
@@ -104,26 +104,26 @@
         for (let c = 0; c < 7; c++) {
           const d = U.addDays(from, r * 7 + c);
           const iso = U.toISO(d);
-          h += `<td role="gridcell" data-date="${iso}"${d.getMonth() !== m ? ' data-outside' : ''}><button type="button" class="ui-calendar__day" tabindex="-1" data-date="${iso}" aria-label="${U.fullName(d)}">${d.getDate()}</button></td>`;
+          h += `<td role="gridcell" data-date="${iso}"${d.getMonth() !== m ? ' data-outside' : ''}><button type="button" class="cherrie-calendar__day" tabindex="-1" data-date="${iso}" aria-label="${U.fullName(d)}">${d.getDate()}</button></td>`;
         }
         h += '</tr>';
       }
       return `${h}</tbody></table></div>`;
     }
     function monthsHTML() {
-      let h = `<div class="ui-calendar__picker" role="group" aria-label="${st.py}년의 월">`;
+      let h = `<div class="cherrie-calendar__picker" role="group" aria-label="${st.py}년의 월">`;
       for (let m = 0; m < 12; m++) {
         const dis = o.max && `${st.py}-${U.pad(m + 1)}` > o.max.slice(0, 7) || o.min && `${st.py}-${U.pad(m + 1)}` < o.min.slice(0, 7);
-        h += `<button type="button" class="ui-calendar__pick" data-month="${m}"${st.py === st.vy && m === st.vm ? ' aria-pressed="true"' : ' aria-pressed="false"'}${`${st.py}-${U.pad(m + 1)}` === todayISO.slice(0, 7) ? ' aria-current="date"' : ''}${dis ? ' aria-disabled="true"' : ''}>${m + 1}월</button>`;
+        h += `<button type="button" class="cherrie-calendar__pick" data-month="${m}"${st.py === st.vy && m === st.vm ? ' aria-pressed="true"' : ' aria-pressed="false"'}${`${st.py}-${U.pad(m + 1)}` === todayISO.slice(0, 7) ? ' aria-current="date"' : ''}${dis ? ' aria-disabled="true"' : ''}>${m + 1}월</button>`;
       }
       return `${h}</div>`;
     }
     function yearsHTML() {
-      let h = '<div class="ui-calendar__picker" role="group" aria-label="연도">';
+      let h = '<div class="cherrie-calendar__picker" role="group" aria-label="연도">';
       for (let i = 0; i < 12; i++) {
         const y = st.ys + i;
         const dis = o.max && y > +o.max.slice(0, 4) || o.min && y < +o.min.slice(0, 4);
-        h += `<button type="button" class="ui-calendar__pick" data-year="${y}"${y === st.vy ? ' aria-pressed="true"' : ' aria-pressed="false"'}${y === +todayISO.slice(0, 4) ? ' aria-current="date"' : ''}${dis ? ' aria-disabled="true"' : ''}>${y}년</button>`;
+        h += `<button type="button" class="cherrie-calendar__pick" data-year="${y}"${y === st.vy ? ' aria-pressed="true"' : ' aria-pressed="false"'}${y === +todayISO.slice(0, 4) ? ' aria-current="date"' : ''}${dis ? ' aria-disabled="true"' : ''}>${y}년</button>`;
       }
       return `${h}</div>`;
     }
@@ -172,9 +172,9 @@
     /* dir: "next" | "prev" | "none" | null(움직임 없음). 바뀐 쪽에서 들어오고 이전 쪽은 반대로 나간다. */
     function renderBody(dir) {
       let ghost = null;
-      if (dir && dir !== "none" && panes.firstChild && !Armatura.motion.reduced()) {
+      if (dir && dir !== "none" && panes.firstChild && !Cherrie.motion.reduced()) {
         ghost = document.createElement("div");
-        ghost.className = "ui-calendar__ghost";
+        ghost.className = "cherrie-calendar__ghost";
         ghost.setAttribute("aria-hidden", "true");
         ghost.setAttribute("data-dir", dir);
         ghost.innerHTML = panes.innerHTML;
@@ -197,7 +197,7 @@
       refresh();
       if (dir) {
         panes.setAttribute("data-dir", dir);
-        if (!Armatura.motion.reduced()) Armatura.motion.replay(panes, "ui-calendar__enter");
+        if (!Cherrie.motion.reduced()) Cherrie.motion.replay(panes, "cherrie-calendar__enter");
       }
       if (ghost) {
         body.appendChild(ghost);
@@ -249,8 +249,8 @@
       }
 
       /* 포커스 날이 이 화면에 없으면(2달 보기의 바깥 날 등) 첫 날이 받는다 */
-      if (!panes.querySelector('.ui-calendar__day[tabindex="0"]')) {
-        const first = panes.querySelector("td:not([data-outside]) .ui-calendar__day:not([aria-disabled])") || panes.querySelector(".ui-calendar__day");
+      if (!panes.querySelector('.cherrie-calendar__day[tabindex="0"]')) {
+        const first = panes.querySelector("td:not([data-outside]) .cherrie-calendar__day:not([aria-disabled])") || panes.querySelector(".cherrie-calendar__day");
         if (first) first.setAttribute("tabindex", "0");
       }
     }
@@ -289,11 +289,11 @@
     }
 
     function focusDay() {
-      const b = panes.querySelector('.ui-calendar__day[tabindex="0"]');
+      const b = panes.querySelector('.cherrie-calendar__day[tabindex="0"]');
       if (b) b.focus();
     }
     function focusPick() {
-      const b = panes.querySelector('.ui-calendar__pick[aria-pressed="true"]') || panes.querySelector(".ui-calendar__pick");
+      const b = panes.querySelector('.cherrie-calendar__pick[aria-pressed="true"]') || panes.querySelector(".cherrie-calendar__pick");
       if (b) b.focus();
     }
 
@@ -315,7 +315,7 @@
       const detail = isRange() ? { start: st.start, end: st.end, complete: !!(st.start && st.end) } : { value: st.value };
       if (extra) for (const k in extra) detail[k] = extra[k];
       o.onChange && o.onChange(detail);
-      el.dispatchEvent(new CustomEvent("ui-calendar:change", { bubbles: true, detail })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ el.dispatchEvent(new CustomEvent("calendar:change", { bubbles: true, detail }));
+      el.dispatchEvent(new CustomEvent("cherrie-calendar:change", { bubbles: true, detail })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ el.dispatchEvent(new CustomEvent("calendar:change", { bubbles: true, detail }));
     }
 
     function goToMonth(d, dir) {
@@ -383,9 +383,9 @@
     /* ── 이벤트 ── */
     function onClick(e) {
       const t = e.target;
-      const day = t.closest && t.closest(".ui-calendar__day");
+      const day = t.closest && t.closest(".cherrie-calendar__day");
       if (day && panes.contains(day)) { choose(day.getAttribute("data-date")); return; }
-      const pick = t.closest && t.closest(".ui-calendar__pick");
+      const pick = t.closest && t.closest(".cherrie-calendar__pick");
       if (pick && panes.contains(pick)) {
         if (pick.getAttribute("aria-disabled") === "true") return;
         if (pick.hasAttribute("data-month")) {
@@ -406,18 +406,18 @@
         }
         return;
       }
-      if (t.closest(".ui-calendar__nav--prev")) { shift(-1); return; }
-      if (t.closest(".ui-calendar__nav--next")) { shift(1); return; }
-      const title = t.closest(".ui-calendar__title");
+      if (t.closest(".cherrie-calendar__nav--prev")) { shift(-1); return; }
+      if (t.closest(".cherrie-calendar__nav--next")) { shift(1); return; }
+      const title = t.closest(".cherrie-calendar__title");
       if (title) openPicker(+title.getAttribute("data-i"));
     }
 
     function onKeyDown(e) {
       const t = e.target;
       if (e.key === "Escape" && st.mode !== "days") { e.stopPropagation(); e.preventDefault(); backToDays(false); return; }
-      if (t.closest && t.closest(".ui-calendar__pick")) {
-        const picks = [].slice.call(panes.querySelectorAll(".ui-calendar__pick"));
-        const i = picks.indexOf(t.closest(".ui-calendar__pick"));
+      if (t.closest && t.closest(".cherrie-calendar__pick")) {
+        const picks = [].slice.call(panes.querySelectorAll(".cherrie-calendar__pick"));
+        const i = picks.indexOf(t.closest(".cherrie-calendar__pick"));
         const cols = o.months === 2 ? 4 : 3;
         let step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key];
         if (e.key === "Home") step = -i;
@@ -428,7 +428,7 @@
         picks[j].focus();
         return;
       }
-      const btn = t.closest && t.closest(".ui-calendar__day");
+      const btn = t.closest && t.closest(".cherrie-calendar__day");
       if (!btn) return;
       const d = U.parseISO(btn.getAttribute("data-date"));
       let n = null;
@@ -449,7 +449,7 @@
 
     function onOver(e) {
       if (!isRange() || !st.start || st.end) return;
-      const b = e.target.closest && e.target.closest(".ui-calendar__day");
+      const b = e.target.closest && e.target.closest(".cherrie-calendar__day");
       const iso = b ? b.getAttribute("data-date") : "";
       if (!iso || iso === st.hover) return;
       st.hover = iso; refresh();
@@ -461,11 +461,11 @@
       o.onHover && o.onHover("");
     }
     function onFocusIn(e) {
-      const b = e.target.closest && e.target.closest(".ui-calendar__day");
+      const b = e.target.closest && e.target.closest(".cherrie-calendar__day");
       if (!b) return;
       const iso = b.getAttribute("data-date");
       if (iso !== st.focus) {
-        const old = panes.querySelector('.ui-calendar__day[tabindex="0"]');
+        const old = panes.querySelector('.cherrie-calendar__day[tabindex="0"]');
         if (old) old.setAttribute("tabindex", "-1");
         b.setAttribute("tabindex", "0");
         st.focus = iso;
@@ -512,7 +512,7 @@
       },
       reset,
       focus: focusStart,
-      /* 지금 설정·값·표시·보는 달. data-ui 달력이 문서에서 빠졌다가 다시 붙을 때 이것으로 다시 만든다 */
+      /* 지금 설정·값·표시·보는 달. data-cherrie 달력이 문서에서 빠졌다가 다시 붙을 때 이것으로 다시 만든다 */
       snapshot() {
         const opts = {};
         Object.keys(o).forEach(k => { opts[k] = o[k]; });
@@ -555,13 +555,13 @@
   }
 
   function get(idOrEl) {
-    const el = Armatura.byId(idOrEl);
+    const el = Cherrie.byId(idOrEl);
     return el && inst.get(el);
   }
 
-  Armatura.dateUtil ? boot() : Promise.resolve().then(boot);
+  Cherrie.dateUtil ? boot() : Promise.resolve().then(boot);
   function boot() {
-    Armatura.register("calendar", el => {
+    Cherrie.register("calendar", el => {
       // 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 떼기 직전의 설정(setOptions 포함)·고른 값·표시·보는 달을 잇는다
       const was = kept.get(el);
       kept.delete(el);
@@ -579,5 +579,5 @@
     if (api) api.setMarks(map, opts);
     return api;
   }
-  Armatura.calendar = { mount, get, mark };
+  Cherrie.calendar = { mount, get, mark };
 })();

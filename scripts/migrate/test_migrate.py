@@ -1,0 +1,193 @@
+"""migrate.py 시험: 경계, 접두가 겹치는 이름, 두 번 돌려도 같은 결과, 파일 쓰기.
+
+  python3 scripts/migrate/test_migrate.py
+"""
+import json
+import re
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+sys.path.insert(0, str(HERE))
+
+import migrate  # noqa: E402
+
+# 규칙 목록과 무관하게 동작을 시험하도록 작은 규칙을 따로 만든다
+SMALL = {
+    "class": {"from": "ui-", "to": "cherrie-",
+              "names": ["btn", "btn--lg", "dialog", "dialog__head", "dialog-in", "type-body", "dialog:open"],
+              "stems": ["stack--", "grid--gap-", "cal-", "type-"]},
+    "attribute": {"from": "data-ui", "to": "data-cherrie", "names": ["", "-open", "-close"]},
+    "cssVar": {"from": "--", "to": "--cherrie-",
+               "tokens": ["text", "text-2", "surface", "radius-xl", "lines-max"],
+               "layoutParams": ["lines-max"], "publicVars": ["page-bottom"],
+               "stems": ["type-", "font-"], "internalPrefix": "--_",
+               "anchorNameFrom": "--ui-", "anchorNameTo": "--cherrie-"},
+    "layer": {"from": "armatura", "to": "cherrie"},
+    "global": {"from": "Armatura", "to": "Cherrie"},
+}
+
+
+def run(text, **kw):
+    return migrate.convert(text, migrate.Rules(SMALL), **kw)[0]
+
+
+class ClassNames(unittest.TestCase):
+    def test_known_class_in_markup_and_selector(self):
+        self.assertEqual(run('<button class="ui-btn ui-btn--lg">'), '<button class="cherrie-btn cherrie-btn--lg">')
+        self.assertEqual(run(".ui-dialog__head > .ui-btn:hover {}"), ".cherrie-dialog__head > .cherrie-btn:hover {}")
+
+    def test_keyframes_container_event(self):
+        self.assertEqual(run("animation: ui-dialog-in 1s; container: ui-dialog / inline-size;"),
+                         "animation: cherrie-dialog-in 1s; container: cherrie-dialog / inline-size;")
+        self.assertEqual(run('new CustomEvent("ui-dialog:open")'), 'new CustomEvent("cherrie-dialog:open")')
+
+    def test_word_boundary(self):
+        for s in ["gui-btn", "aui-btn", "build-ui-btn", "app-ui-btn", "x_ui-btn", "ui_btn", "UI-btn", "ui"]:
+            self.assertEqual(run(s), s, s)
+
+    def test_hyphen_before_blocks_modifier_like_match(self):
+        self.assertEqual(run("ui-btn--lg"), "cherrie-btn--lg")
+        self.assertEqual(run("app-btn--ui-btn"), "app-btn--ui-btn")  # 앞이 - 이면 단어 중간이다
+
+    def test_dynamic_stems(self):
+        self.assertEqual(run("`ui-stack--${n}` 'ui-grid--gap-' + g"), "`cherrie-stack--${n}` 'cherrie-grid--gap-' + g")
+        self.assertEqual(run('className = "ui-" + name'), 'className = "cherrie-" + name')
+        self.assertEqual(run('[class*="ui-"]'), '[class*="cherrie-"]')
+
+    def test_unknown_left_unless_prefix_all(self):
+        text, counts, unknown = migrate.convert("a ui-mine b", migrate.Rules(SMALL))
+        self.assertEqual(text, "a ui-mine b")
+        self.assertEqual(dict(unknown), {"ui-mine": 1})
+        self.assertEqual(run("a ui-mine b", prefix_all=True), "a cherrie-mine b")
+
+    def test_name_is_read_whole(self):
+        # btn 이 목록에 있어도 btn-extra 는 다른 이름이다
+        self.assertEqual(run("ui-btn-extra"), "ui-btn-extra")
+        self.assertEqual(run("ui-btn--lg-x"), "ui-btn--lg-x")
+
+
+class DataAttributes(unittest.TestCase):
+    def test_all_forms(self):
+        self.assertEqual(run('<div data-ui="dialog" data-ui-open data-ui-close>'),
+                         '<div data-cherrie="dialog" data-cherrie-open data-cherrie-close>')
+        self.assertEqual(run("[data-ui], [data-ui-open]"), "[data-cherrie], [data-cherrie-open]")
+        self.assertEqual(run("data-ui-future"), "data-cherrie-future")
+
+    def test_boundary(self):
+        for s in ["data-uis", "mydata-ui", "x-data-ui", "data-ui_x", "data-uix"]:
+            self.assertEqual(run(s), s, s)
+
+
+class CssVars(unittest.TestCase):
+    def test_token_that_prefixes_another(self):
+        self.assertEqual(run("color: var(--text); background: var(--text-2);"),
+                         "color: var(--cherrie-text); background: var(--cherrie-text-2);")
+        self.assertEqual(run("--text: red;--text-2:blue"), "--cherrie-text: red;--cherrie-text-2:blue")
+
+    def test_not_a_token(self):
+        for s in ["--text-3", "--textual", "--surface-2", "--_text", "--strict", "a--text", "var(--sm)"]:
+            self.assertEqual(run(s), s, s)
+
+    def test_internal_vars_stay(self):
+        self.assertEqual(run("--_h: var(--radius-xl); height: var(--_h)"), "--_h: var(--cherrie-radius-xl); height: var(--_h)")
+
+    def test_js_strings_and_public_vars(self):
+        self.assertEqual(run("getPropertyValue('--surface'); setProperty(\"--page-bottom\", x)"),
+                         "getPropertyValue('--cherrie-surface'); setProperty(\"--cherrie-page-bottom\", x)")
+        self.assertEqual(run("@property --lines-max { syntax: '*'; }"), "@property --cherrie-lines-max { syntax: '*'; }")
+
+    def test_stems_and_anchor(self):
+        self.assertEqual(run("`--type-${n}-size` '--font-' + k"), "`--cherrie-type-${n}-size` '--cherrie-font-' + k")
+        self.assertEqual(run("`--type-*` 와 --type-"), "`--cherrie-type-*` 와 --cherrie-type-")
+        self.assertEqual(run('name = "--ui-anchor-" + n'), 'name = "--cherrie-anchor-" + n')
+        self.assertEqual(run("--type-body-size"), "--type-body-size")  # 줄기는 뒤가 이어지면 바꾸지 않는다(이름 목록이 맡는다)
+
+
+class LayerAndGlobal(unittest.TestCase):
+    def test_layer(self):
+        self.assertEqual(run("@layer armatura, product;\n@layer armatura {"), "@layer cherrie, product;\n@layer cherrie {")
+        self.assertEqual(run("@layer product { } /* layer armatura */"), "@layer product { } /* layer cherrie */")
+        for s in ["@layer product", "dist/armatura.css", "layer armatura.css", "layer armaturas"]:
+            self.assertEqual(run(s), s, s)
+
+    def test_global(self):
+        self.assertEqual(run("Armatura.dialog.open(el); window.Armatura && Armatura.register('a', f)"),
+                         "Cherrie.dialog.open(el); window.Cherrie && Cherrie.register('a', f)")
+        self.assertEqual(run("const Armatura = (() => {});\nwindow.Armatura = Armatura;"),
+                         "const Cherrie = (() => {});\nwindow.Cherrie = Cherrie;")
+        self.assertEqual(run(r"re.compile(r'Armatura\.register\(')"), r"re.compile(r'Cherrie\.register\(')")
+        # 정규식 문자열 속 이스케이프된 점 뒤가 무엇이든, 따옴표로 끝나는 문자열, 자리표시 이름
+        self.assertEqual(run(r"re.compile(r'Armatura\.([a-z]+)\s*=')"), r"re.compile(r'Cherrie\.([a-z]+)\s*=')")
+        self.assertEqual(run('code.startswith("Armatura.")'), 'code.startswith("Cherrie.")')
+        self.assertEqual(run("Armatura.<api> 호출"), "Cherrie.<api> 호출")
+
+    def test_brand_text_stays(self):
+        for s in ["Armatura 디자인 시스템", "# Armatura", "Armatura는 토큰", "<title>Armatura</title>", "armatura.css", "MyArmatura.x", "Armatura. 다음"]:
+            self.assertEqual(run(s), s, s)
+
+
+class Idempotent(unittest.TestCase):
+    SAMPLE = ('<link rel="stylesheet" href="armatura.css"><div class="ui-dialog ui-btn--lg" data-ui="dialog" data-ui-open>'
+              "<style>@layer armatura, product; .ui-dialog { color: var(--text); gap: var(--text-2); --_h: 1px; }"
+              "@keyframes ui-dialog-in {}</style><script>Armatura.dialog.open(window.Armatura); "
+              "x.className = `ui-stack--${n}`; style.setProperty('--page-bottom', 0)</script>")
+
+    def test_twice_equals_once(self):
+        once = run(self.SAMPLE)
+        self.assertNotEqual(once, self.SAMPLE)
+        self.assertEqual(run(once), once)
+
+    def test_real_rules_twice_equals_once(self):
+        rules = migrate.load_rules()
+        text = (ROOT / "components" / "Button" / "preview.html").read_text(encoding="utf-8") if (ROOT / "components/Button/preview.html").exists() else self.SAMPLE
+        once = migrate.convert(text, rules, prefix_all=True)[0]
+        self.assertEqual(migrate.convert(once, rules, prefix_all=True)[0], once)
+
+
+class RulesFile(unittest.TestCase):
+    def test_shape(self):
+        data = json.loads((HERE / "rules.json").read_text(encoding="utf-8"))
+        toks = data["cssVar"]["tokens"]
+        self.assertEqual(len(toks), len(set(toks)))
+        self.assertEqual(len(toks), 367)  # 토큰 357 + 배치 매개변수 10
+        self.assertFalse([t for t in toks if t.startswith("_") or t.startswith("cherrie-")])
+        self.assertTrue(set(data["cssVar"]["layoutParams"]) <= set(toks))
+        self.assertFalse([n for n in data["class"]["names"] if n.startswith("ui-")])
+        # 이름이 다른 이름의 앞부분이어도 긴 이름이 먼저 맞아야 한다
+        rules = migrate.load_rules()
+        self.assertEqual(migrate.convert("var(--space-16)", rules)[0], "var(--cherrie-space-16)")
+
+    def test_tokens_match_built_tokens_css(self):
+        """바꾼 뒤의 tokens.css 가 규칙의 토큰 목록과 같은 변수를 낸다(0.1 목록이 0.2 파일과 어긋나지 않았는지)."""
+        css = (ROOT / "tokens.css").read_text(encoding="utf-8")
+        data = json.loads((HERE / "rules.json").read_text(encoding="utf-8"))
+        declared = set(re.findall(r"(?<![\w-])--(cherrie-[A-Za-z0-9_-]+)\s*:", css))
+        declared |= set(re.findall(r"@property\s+--(cherrie-[\w-]+)", css))
+        self.assertEqual(declared, {"cherrie-" + t for t in data["cssVar"]["tokens"]})
+
+
+class Files(unittest.TestCase):
+    def test_dry_run_writes_nothing_and_real_run_writes(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "a.html"
+            f.write_text('<p class="ui-btn">x</p>\n', encoding="utf-8")
+            skipped = Path(d) / "vendor"
+            skipped.mkdir()
+            (skipped / "b.css").write_text(".ui-btn{}", encoding="utf-8")
+            png = Path(d) / "c.png"
+            png.write_bytes(b"\x89PNG\x00\xff")
+            rules = HERE / "rules.json"
+            self.assertEqual(migrate.main(["--dry-run", "--rules", str(rules), d]), 0)
+            self.assertEqual(f.read_text(encoding="utf-8"), '<p class="ui-btn">x</p>\n')
+            self.assertEqual(migrate.main(["--rules", str(rules), d]), 0)
+            self.assertEqual(f.read_text(encoding="utf-8"), '<p class="cherrie-btn">x</p>\n')
+            self.assertEqual((skipped / "b.css").read_text(encoding="utf-8"), ".ui-btn{}")  # vendor 는 건드리지 않는다
+            self.assertEqual(png.read_bytes(), b"\x89PNG\x00\xff")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

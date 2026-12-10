@@ -1,17 +1,17 @@
 /* TagInput — 자유 입력 태그 (Tokenizer). Enter·쉼표로 태그를 만들고, 붙여넣은 글은 쉼표·줄바꿈으로 나눈다.
-   마크업: <div class="ui-tag-input" data-ui="tag-input" data-name="폼이름" data-max="5" data-validate="email"> 안에
-   .ui-tag-input__control > input.ui-tag-input__input. 제안 목록은 <select class="ui-tag-input__source" hidden>. */
+   마크업: <div class="cherrie-tag-input" data-cherrie="tag-input" data-name="폼이름" data-max="5" data-validate="email"> 안에
+   .cherrie-tag-input__control > input.cherrie-tag-input__input. 제안 목록은 <select class="cherrie-tag-input__source" hidden>. */
 (() => {
   const inst = new WeakMap();
   const kept = new WeakMap(); // 문서에서 빠질 때의 태그·제안·검사 함수. 다시 붙으면 이어받는다
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   function setup(root) {
-    const LB = Armatura.listbox;
-    const control = root.querySelector(".ui-tag-input__control");
-    const input = root.querySelector(".ui-tag-input__input");
+    const LB = Cherrie.listbox;
+    const control = root.querySelector(".cherrie-tag-input__control");
+    const input = root.querySelector(".cherrie-tag-input__input");
     if (!control || !input) return null;
-    const src = root.querySelector(".ui-tag-input__source");
+    const src = root.querySelector(".cherrie-tag-input__source");
     const was = kept.get(root);
     kept.delete(root);
     let suggestions = was ? was.suggestions : LB.parseSource(src);
@@ -26,25 +26,25 @@
     let customValidator = was ? was.customValidator : null;
     let tags = was ? was.tags : [];  // { text, error }
     let transient = "";      // 중복·상한 안내(다음 입력에서 사라진다)
-    const field = root.closest(".ui-field");
+    const field = root.closest(".cherrie-field");
 
     const values = document.createElement("span");
     values.hidden = true;
     root.appendChild(values);
 
-    // 오류 문장 자리: 같은 ui-field 안의 .ui-field__error 를 쓰고, 없으면 만든다.
-    let errBox = field && field.querySelector(".ui-field__error");
+    // 오류 문장 자리: 같은 cherrie-field 안의 .cherrie-field__error 를 쓰고, 없으면 만든다.
+    let errBox = field && field.querySelector(".cherrie-field__error");
     const ownErrBox = !errBox;
     if (!errBox) {
       errBox = document.createElement("div");
-      errBox.className = "ui-field__error";
+      errBox.className = "cherrie-field__error";
       errBox.hidden = true;
-      errBox.id = `${input.id || `ui-ti-${Math.random().toString(36).slice(2, 7)}`}-err`;
+      errBox.id = `${input.id || `cherrie-ti-${Math.random().toString(36).slice(2, 7)}`}-err`;
       errBox.setAttribute("role", "alert");
-      errBox.appendChild(Armatura.icon("warning-circle"));
+      errBox.appendChild(Cherrie.icon("warning-circle"));
       errBox.appendChild(document.createElement("span"));
     }
-    Armatura.fieldError.place(errBox, field, root);
+    Cherrie.fieldError.place(errBox, field, root);
     const ids = (input.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
     if (errBox.id && !ids.includes(errBox.id)) { ids.push(errBox.id); input.setAttribute("aria-describedby", ids.join(" ")); }
 
@@ -54,7 +54,7 @@
       input.setAttribute("role", "combobox");
       input.setAttribute("autocomplete", "off");
       lb = LB.create({
-        input, anchor: root, id: `${input.id || `ui-ti-${Math.random().toString(36).slice(2, 7)}`}-list`,
+        input, anchor: root, id: `${input.id || `cherrie-ti-${Math.random().toString(36).slice(2, 7)}`}-list`,
         onOpen() { renderList(); },
         onSelect(opt) { addMany([opt.label], true); input.value = ""; renderList(); }
       });
@@ -65,8 +65,8 @@
 
     function validate(text) {
       if (customValidator) { const c = customValidator(text); if (c) return String(c); }
-      if (kind === "email" && !EMAIL.test(text)) return invalidText || `“${text}”${Armatura.format.josa(text, "은/는")} 이메일 주소 형식이 아닙니다. name@example.com 처럼 입력해 주세요.`;
-      if (pattern && !pattern.test(text)) return invalidText || `“${text}”${Armatura.format.josa(text, "은/는")} 형식이 맞지 않습니다. 다시 확인해 주세요.`;
+      if (kind === "email" && !EMAIL.test(text)) return invalidText || `“${text}”${Cherrie.format.josa(text, "은/는")} 이메일 주소 형식이 아닙니다. name@example.com 처럼 입력해 주세요.`;
+      if (pattern && !pattern.test(text)) return invalidText || `“${text}”${Cherrie.format.josa(text, "은/는")} 형식이 맞지 않습니다. 다시 확인해 주세요.`;
       return "";
     }
 
@@ -80,18 +80,18 @@
     }
 
     function drawTags() {
-      Array.prototype.slice.call(control.querySelectorAll(".ui-tag-input__tag")).forEach(n => { n.remove(); });
+      Array.prototype.slice.call(control.querySelectorAll(".cherrie-tag-input__tag")).forEach(n => { n.remove(); });
       tags.forEach((t, i) => {
         const n = document.createElement("span");
-        n.className = "ui-tag ui-tag-input__tag";
+        n.className = "cherrie-tag cherrie-tag-input__tag";
         if (t.error) n.setAttribute("aria-invalid", "true");
         const txt = document.createElement("span");
-        txt.className = "ui-tag__text";
+        txt.className = "cherrie-tag__text";
         txt.textContent = t.text;
         const rm = document.createElement("button");
-        rm.type = "button"; rm.className = "ui-tag__remove";
+        rm.type = "button"; rm.className = "cherrie-tag__remove";
         rm.setAttribute("aria-label", `${t.text} 지우기`);
-        rm.appendChild(Armatura.icon("x", { weight: "bold" }));
+        rm.appendChild(Cherrie.icon("x", { weight: "bold" }));
         rm.addEventListener("mousedown", e => { e.preventDefault(); });
         rm.addEventListener("click", () => { if (!inactive()) { removeAt(i); input.focus(); } });
         n.appendChild(txt);
@@ -115,7 +115,7 @@
       errBox.hidden = !msg;
       if (bad.length) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
       input.setAttribute("placeholder", tags.length ? "" : basePlaceholder);
-      root.dispatchEvent(new CustomEvent("ui-tag-input:change", {
+      root.dispatchEvent(new CustomEvent("cherrie-tag-input:change", {
         bubbles: true,
         detail: { values: tags.filter(t => !t.error).map(t => t.text), invalid: bad.map(t => t.text) }
       }));
@@ -124,7 +124,7 @@
     function shake(msg) {
       transient = msg;
       refresh();
-      Armatura.motion.replay(control, "ui-shake");
+      Cherrie.motion.replay(control, "cherrie-shake");
     }
 
     /* 글 여러 조각을 태그로 만든다. 중복·상한에 걸린 조각은 건너뛰고 안내만 남긴다. */
@@ -134,14 +134,14 @@
       parts.forEach(raw => {
         const text = normalize(raw);
         if (!text) return;
-        if (tags.some(t => t.text.toLowerCase() === text.toLowerCase())) { skipped = `“${text}”${Armatura.format.josa(text, "은/는")} 이미 추가했습니다.`; return; }
+        if (tags.some(t => t.text.toLowerCase() === text.toLowerCase())) { skipped = `“${text}”${Cherrie.format.josa(text, "은/는")} 이미 추가했습니다.`; return; }
         if (max && tags.length >= max) { skipped = `최대 ${max}개까지 추가할 수 있습니다.`; return; }
         tags.push({ text, error: fromList ? "" : validate(text) });
         added++;
       });
       transient = skipped;
       refresh();
-      if (skipped) Armatura.motion.replay(control, "ui-shake");
+      if (skipped) Cherrie.motion.replay(control, "cherrie-shake");
       return added;
     }
 
@@ -250,7 +250,7 @@
       root.removeEventListener("focusout", onFocusOut);
       if (lb) lb.destroy();
       values.remove();
-      control.querySelectorAll(".ui-tag-input__tag").forEach(n => { n.remove(); });
+      control.querySelectorAll(".cherrie-tag-input__tag").forEach(n => { n.remove(); });
       if (ownErrBox) {
         errBox.remove();
         const rest = (input.getAttribute("aria-describedby") || "").split(/\s+/).filter(t => t && t !== errBox.id);
@@ -264,21 +264,21 @@
   }
 
   function get(idOrEl) {
-    let t = Armatura.byId(idOrEl);
-    if (t && t.closest && !inst.get(t)) t = t.closest(".ui-tag-input") || t;
-    if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
+    let t = Cherrie.byId(idOrEl);
+    if (t && t.closest && !inst.get(t)) t = t.closest(".cherrie-tag-input") || t;
+    if (t && !inst.get(t)) Cherrie.init(t.parentNode || document);
     return t && inst.get(t);
   }
 
   /* 번들에서 이 파일이 listbox.js 보다 앞이라, 목록 상자가 준비된 뒤에 붙인다. */
-  Armatura.register("tag-input", root => {
-    if (Armatura.listbox) return setup(root);
+  Cherrie.register("tag-input", root => {
+    if (Cherrie.listbox) return setup(root);
     let cleanup = null, dead = false;
     Promise.resolve().then(() => { if (!dead) cleanup = setup(root); });
     return () => { dead = true; if (cleanup) cleanup(); };
   });
 
-  Armatura.tagInput = {
+  Cherrie.tagInput = {
     getValue(el) { const a = get(el); return a ? a.getValue() : []; },
     setValue(el, arr) { const a = get(el); if (a) a.setValue(arr); },
     add(el, arr) { const a = get(el); return a ? a.add(arr) : 0; },

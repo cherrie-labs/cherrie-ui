@@ -12,15 +12,15 @@
 ## 마크업
 
 ```html
-<div class="ui-field">
-  <label class="ui-field__label" for="skills">기술 스택</label>
-  <div class="ui-multi-select" data-ui="multi-select" data-name="skills" data-max-visible="3">
-    <div class="ui-multi-select__control">
-      <div class="ui-multi-select__tags">
-        <input class="ui-multi-select__input" id="skills" type="text" placeholder="기술을 검색합니다">
+<div class="cherrie-field">
+  <label class="cherrie-field__label" for="skills">기술 스택</label>
+  <div class="cherrie-multi-select" data-cherrie="multi-select" data-name="skills" data-max-visible="3">
+    <div class="cherrie-multi-select__control">
+      <div class="cherrie-multi-select__tags">
+        <input class="cherrie-multi-select__input" id="skills" type="text" placeholder="기술을 검색합니다">
       </div>
     </div>
-    <select class="ui-multi-select__source" hidden multiple>
+    <select class="cherrie-multi-select__source" hidden multiple>
       <option value="ts" selected>TypeScript</option>
       <option value="py">Python</option>
     </select>
@@ -37,8 +37,8 @@
 - 칸을 벗어나면 앞 `data-max-visible`개(기본 3)만 보이고 나머지는 「+3」으로 줄어든다. 포커스가 들어오면 모두 펼쳐진다.
 - Backspace는 입력 칸이 비었을 때 마지막 태그를 지운다. 태그의 ✕와 「모두 지우기」 단추로도 지운다.
 - `data-max`: 상한에 닿으면 안 고른 항목이 꺼진다.
-- `ui-multi-select:change`(`detail.values·options`)가 선택이 바뀔 때마다 나간다.
-- 명령형: `Armatura.multiSelect.setOptions·setValue(el, 값 배열)·getValue·open·close·clear`.
+- `cherrie-multi-select:change`(`detail.values·options`)가 선택이 바뀔 때마다 나간다.
+- 명령형: `Cherrie.multiSelect.setOptions·setValue(el, 값 배열)·getValue·open·close·clear`.
 - 키보드와 포커스는 `Combobox`와 같다. 고르고 나서도 활성 항목은 그 자리에 남는다.
 
 ## 움직임
@@ -48,7 +48,7 @@
 ## 소비자가 주는 것
 
 - 이름표와 `id`, 옵션 목록, 폼 이름(`data-name`).
-- 오류는 입력 칸에 `aria-invalid="true"`와 `ui-field__error` 문장. 꺼짐은 `disabled`, 읽기 전용은 `readonly`. 두 상태 모두 칸은 `control-disabled` 바탕이고, 칸 안 태그는 바탕을 지우지 않고 흰 면(`surface`)으로 띄운다.
+- 오류는 입력 칸에 `aria-invalid="true"`와 `cherrie-field__error` 문장. 꺼짐은 `disabled`, 읽기 전용은 `readonly`. 두 상태 모두 칸은 `control-disabled` 바탕이고, 칸 안 태그는 바탕을 지우지 않고 흰 면(`surface`)으로 띄운다.
 
 ## 해야 할 것
 
@@ -56,21 +56,21 @@
 - 태그 글자는 짧게 둔다. 길면 줄임표로 잘린다.
 
 ```html
-<div class="ui-field">
-  <label class="ui-field__label" for="dd-ms-a">기술 스택</label>
-  <div class="ui-multi-select" data-ui="multi-select" data-name="skills" data-max="3">
-    <div class="ui-multi-select__control">
-      <div class="ui-multi-select__tags">
-        <input class="ui-multi-select__input" id="dd-ms-a" type="text" placeholder="기술을 검색합니다">
+<div class="cherrie-field">
+  <label class="cherrie-field__label" for="dd-ms-a">기술 스택</label>
+  <div class="cherrie-multi-select" data-cherrie="multi-select" data-name="skills" data-max="3">
+    <div class="cherrie-multi-select__control">
+      <div class="cherrie-multi-select__tags">
+        <input class="cherrie-multi-select__input" id="dd-ms-a" type="text" placeholder="기술을 검색합니다">
       </div>
     </div>
-    <select class="ui-multi-select__source" hidden multiple>
+    <select class="cherrie-multi-select__source" hidden multiple>
       <option value="ts" selected>TypeScript</option>
       <option value="py" selected>Python</option>
       <option value="go">Go</option>
     </select>
   </div>
-  <div class="ui-field__help">세 개까지 고를 수 있습니다.</div>
+  <div class="cherrie-field__help">세 개까지 고를 수 있습니다.</div>
 </div>
 ```
 
@@ -81,15 +81,15 @@
 - 「+3」을 눌러서 펼치는 동작으로 만들지 않는다. 포커스가 들어오면 이미 펼쳐진다.
 
 ```html
-<div class="ui-field">
-  <label class="ui-field__label" for="dd-ms-b">성별</label>
-  <div class="ui-multi-select" data-ui="multi-select" data-name="gender">
-    <div class="ui-multi-select__control">
-      <div class="ui-multi-select__tags">
-        <input class="ui-multi-select__input" id="dd-ms-b" type="text">
+<div class="cherrie-field">
+  <label class="cherrie-field__label" for="dd-ms-b">성별</label>
+  <div class="cherrie-multi-select" data-cherrie="multi-select" data-name="gender">
+    <div class="cherrie-multi-select__control">
+      <div class="cherrie-multi-select__tags">
+        <input class="cherrie-multi-select__input" id="dd-ms-b" type="text">
       </div>
     </div>
-    <select class="ui-multi-select__source" hidden multiple>
+    <select class="cherrie-multi-select__source" hidden multiple>
       <option value="f" selected>여성</option>
       <option value="m">남성</option>
     </select>

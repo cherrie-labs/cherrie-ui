@@ -1,8 +1,8 @@
 /* CommandPalette — ⌘K / Ctrl+K 로 여는 검색 대화상자.
-   마크업: <dialog class="ui-command-palette" id="id" data-ui="command-palette" aria-label="명령 팔레트">
-             <div class="ui-command-palette__panel"> 검색 칸(__search > input.__input) · 목록(div.__list) · 빈 상태(__empty) · 바닥 줄(__foot) </div></dialog>
+   마크업: <dialog class="cherrie-command-palette" id="id" data-cherrie="command-palette" aria-label="명령 팔레트">
+             <div class="cherrie-command-palette__panel"> 검색 칸(__search > input.__input) · 목록(div.__list) · 빈 상태(__empty) · 바닥 줄(__foot) </div></dialog>
    <dialog> 의 showModal() 로 열린다. 바깥 비활성·포커스 가두기·연 요소로 복귀는 브라우저가 한다.
-   여는 단추 data-ui-open="id". 항목은 Armatura.commandPalette.setItems(el, items) 로 준다. 실행하면 ui-command:run 이 오른다. */
+   여는 단추 data-cherrie-open="id". 항목은 Cherrie.commandPalette.setItems(el, items) 로 준다. 실행하면 cherrie-command:run 이 오른다. */
 (() => {
   const inst = new WeakMap();   // overlay -> api
   const all = [];               // 등록된 팔레트(단축키 대상)
@@ -17,7 +17,7 @@
     return n;
   }
   function icon(name, cls) {
-    return name && Armatura.icon ? Armatura.icon(name, { className: cls }) : null;
+    return name && Cherrie.icon ? Cherrie.icon(name, { className: cls }) : null;
   }
   function matches(item, q) {
     if (!q) return true;
@@ -29,7 +29,7 @@
     const i = q ? lc(text).indexOf(q) : -1;
     if (i < 0) { parent.textContent = text; return; }
     parent.appendChild(document.createTextNode(text.slice(0, i)));
-    parent.appendChild(el("mark", "ui-command-palette__mark", text.slice(i, i + q.length)));
+    parent.appendChild(el("mark", "cherrie-command-palette__mark", text.slice(i, i + q.length)));
     parent.appendChild(document.createTextNode(text.slice(i + q.length)));
   }
 
@@ -41,15 +41,15 @@
   }
 
   function setup(root) {
-    const panel = root.querySelector(".ui-command-palette__panel");
-    const input = root.querySelector(".ui-command-palette__input");
-    const list = root.querySelector(".ui-command-palette__list");
+    const panel = root.querySelector(".cherrie-command-palette__panel");
+    const input = root.querySelector(".cherrie-command-palette__input");
+    const list = root.querySelector(".cherrie-command-palette__list");
     if (root.tagName !== "DIALOG" || !panel || !input || !list) return null;
-    const uid = `ui-cp${++counter}`;
-    const emptyEl = root.querySelector(".ui-command-palette__empty");
-    const crumb = root.querySelector(".ui-command-palette__crumb");
-    let status = root.querySelector(".ui-command-palette__status");
-    if (!status) { status = el("div", "ui-command-palette__status"); status.setAttribute("role", "status"); panel.appendChild(status); }
+    const uid = `cherrie-cp${++counter}`;
+    const emptyEl = root.querySelector(".cherrie-command-palette__empty");
+    const crumb = root.querySelector(".cherrie-command-palette__crumb");
+    let status = root.querySelector(".cherrie-command-palette__status");
+    if (!status) { status = el("div", "cherrie-command-palette__status"); status.setAttribute("role", "status"); panel.appendChild(status); }
     const baseHolder = input.getAttribute("placeholder") || "";
     let emptySpoken = "", items = [], levels = [], rows = [], active = -1, isOpen = false;
 
@@ -77,35 +77,35 @@
         byName[g].list.push(it);
       });
       groups.forEach((g, gi) => {
-        const wrap = el("div", "ui-command-palette__group");
+        const wrap = el("div", "cherrie-command-palette__group");
         wrap.setAttribute("role", "group");
         if (g.label) {
-          const h = el("div", "ui-command-palette__group-label", g.label);
+          const h = el("div", "cherrie-command-palette__group-label", g.label);
           h.id = `${uid}-g${gi}`;
           h.setAttribute("role", "presentation");
           wrap.setAttribute("aria-labelledby", h.id);
           wrap.appendChild(h);
         }
         g.list.forEach(it => {
-          const row = el("div", "ui-command-palette__item");
+          const row = el("div", "cherrie-command-palette__item");
           row.id = `${uid}-o${rows.length}`;
           row.setAttribute("role", "option");
           row.setAttribute("aria-selected", "false");
-          const ic = icon(it.icon, "ui-command-palette__icon");
+          const ic = icon(it.icon, "cherrie-command-palette__icon");
           if (ic) row.appendChild(ic);
-          const text = el("span", "ui-command-palette__text");
-          const nm = el("span", "ui-command-palette__name");
+          const text = el("span", "cherrie-command-palette__text");
+          const nm = el("span", "cherrie-command-palette__name");
           marked(nm, String(it.name), q);
           text.appendChild(nm);
-          if (it.hint) text.appendChild(el("span", "ui-command-palette__hint", it.hint));
+          if (it.hint) text.appendChild(el("span", "cherrie-command-palette__hint", it.hint));
           row.appendChild(text);
           if (it.kbd) {
-            const keys = el("span", "ui-command-palette__keys");
-            (Array.isArray(it.kbd) ? it.kbd : String(it.kbd).split(" ")).forEach(k => { keys.appendChild(el("kbd", "ui-kbd", k)); });
+            const keys = el("span", "cherrie-command-palette__keys");
+            (Array.isArray(it.kbd) ? it.kbd : String(it.kbd).split(" ")).forEach(k => { keys.appendChild(el("kbd", "cherrie-kbd", k)); });
             row.appendChild(keys);
           }
           if (it.children && it.children.length) {
-            const nx = icon("caret-right", "ui-command-palette__next");
+            const nx = icon("caret-right", "cherrie-command-palette__next");
             if (nx) row.appendChild(nx);
           }
           rows.push({ item: it, el: row });
@@ -124,21 +124,21 @@
     }
 
     /* 제목·설명은 루트의 data-empty-title · data-empty-text 로 바꾼다({q} 는 검색어). 없으면 copy.md 의 빈 상태 틀.
-       마크업에 .ui-command-palette__empty-actions 를 두면 그 안의 단추가 제목·설명 아래에 보인다 */
+       마크업에 .cherrie-command-palette__empty-actions 를 두면 그 안의 단추가 제목·설명 아래에 보인다 */
     function fillEmpty(q) {
-      const slot = emptyEl.querySelector(".ui-command-palette__empty-actions");
+      const slot = emptyEl.querySelector(".cherrie-command-palette__empty-actions");
       const tTitle = root.getAttribute("data-empty-title");
       const tText = root.getAttribute("data-empty-text");
       const title = tTitle != null ? tTitle.split("{q}").join(q)
         : q ? `「${q}」${josa(q, "과", "와")} 맞는 결과가 없습니다` : "맞는 결과가 없습니다";
       const text = tText != null ? tText.split("{q}").join(q) : "검색어를 바꿔 보세요.";
       Array.prototype.slice.call(emptyEl.children).forEach(c => { if (c !== slot) emptyEl.removeChild(c); });
-      emptyEl.classList.add("ui-empty");
-      const t = el("p", "ui-empty__title", title);
+      emptyEl.classList.add("cherrie-empty");
+      const t = el("p", "cherrie-empty__title", title);
       t.setAttribute("data-cp-empty", "");
       emptyEl.insertBefore(t, slot || null);
-      if (text) { const d = el("p", "ui-empty__text", text); d.setAttribute("data-cp-empty", ""); emptyEl.insertBefore(d, slot || null); }
-      if (slot) slot.classList.add("ui-empty__actions");
+      if (text) { const d = el("p", "cherrie-empty__text", text); d.setAttribute("data-cp-empty", ""); emptyEl.insertBefore(d, slot || null); }
+      if (slot) slot.classList.add("cherrie-empty__actions");
       return text ? `${title}. ${text}` : title;
     }
 
@@ -167,7 +167,7 @@
 
     function run(item) {
       if (item.children && item.children.length) { enter(item); return; }
-      root.dispatchEvent(new CustomEvent("ui-command:run", { bubbles: true, detail: { id: item.id, item } }));
+      root.dispatchEvent(new CustomEvent("cherrie-command:run", { bubbles: true, detail: { id: item.id, item } }));
       close();
     }
 
@@ -180,11 +180,11 @@
       else if (e.key === "Backspace" && input.value === "" && levels.length) { e.preventDefault(); back(); }
     }
     function onListClick(e) {
-      const t = e.target.closest && e.target.closest(".ui-command-palette__item");
+      const t = e.target.closest && e.target.closest(".cherrie-command-palette__item");
       for (let i = 0; t && i < rows.length; i++) if (rows[i].el === t) { run(rows[i].item); return; }
     }
     function onListMove(e) {
-      const t = e.target.closest && e.target.closest(".ui-command-palette__item");
+      const t = e.target.closest && e.target.closest(".cherrie-command-palette__item");
       for (let i = 0; t && i < rows.length; i++) if (rows[i].el === t) { if (i !== active) setActive(i, false); return; }
     }
     function onInput() { render(); }
@@ -194,21 +194,21 @@
       if (openOne && openOne !== api) openOne.close();
       isOpen = true; openOne = api;
       levels = []; input.value = ""; syncLevel(); render();
-      Armatura.modal.open(root);
+      Cherrie.modal.open(root);
       input.setAttribute("aria-expanded", "true");
       input.focus();
-      root.dispatchEvent(new CustomEvent("ui-command:open", { bubbles: true }));
+      root.dispatchEvent(new CustomEvent("cherrie-command:open", { bubbles: true }));
     }
     function close() {
       if (!isOpen) return;
-      Armatura.modal.close(root);
+      Cherrie.modal.close(root);
     }
     /* 닫힘의 끝. Esc 를 거푸 눌러 움직임 없이 바로 닫혀도 여기로 온다 */
     function onClose() {
       isOpen = false;
       if (openOne === api) openOne = null;
       input.setAttribute("aria-expanded", "false");
-      root.dispatchEvent(new CustomEvent("ui-command:close", { bubbles: true }));
+      root.dispatchEvent(new CustomEvent("cherrie-command:close", { bubbles: true }));
     }
 
     input.addEventListener("input", onInput);
@@ -217,7 +217,7 @@
     list.addEventListener("click", onListClick);
     list.addEventListener("pointermove", onListMove);
     root.addEventListener("close", onClose);
-    const unbind = Armatura.modal.bind(root, close);
+    const unbind = Cherrie.modal.bind(root, close);
 
     const api = {
       open, close, toggle() { isOpen ? close() : open(); },
@@ -237,16 +237,16 @@
   }
 
   function get(idOrEl) {
-    const t = Armatura.byId(idOrEl);
-    if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
+    const t = Cherrie.byId(idOrEl);
+    if (t && !inst.get(t)) Cherrie.init(t.parentNode || document);
     return t && inst.get(t);
   }
 
   document.addEventListener("click", e => {
-    const btn = e.target.closest && e.target.closest("[data-ui-open]");
+    const btn = e.target.closest && e.target.closest("[data-cherrie-open]");
     if (!btn) return;
-    const t = Armatura.byId(btn.getAttribute("data-ui-open"));
-    if (t && /(^|\s)command-palette(\s|$)/.test(t.getAttribute("data-ui") || "")) { e.preventDefault(); const a = get(t); if (a) a.open(); }
+    const t = Cherrie.byId(btn.getAttribute("data-cherrie-open"));
+    if (t && /(^|\s)command-palette(\s|$)/.test(t.getAttribute("data-cherrie") || "")) { e.preventDefault(); const a = get(t); if (a) a.open(); }
   });
   function shortcutTarget() {
     for (let i = 0; i < all.length; i++) {
@@ -270,8 +270,8 @@
     if (target) target.toggle();
   });
 
-  Armatura.register("command-palette", setup);
-  Armatura.commandPalette = {
+  Cherrie.register("command-palette", setup);
+  Cherrie.commandPalette = {
     open(idOrEl) { const a = get(idOrEl); if (a) a.open(); },
     close(idOrEl) { const a = get(idOrEl); if (a) a.close(); },
     toggle(idOrEl) { const a = get(idOrEl); if (a) a.toggle(); },

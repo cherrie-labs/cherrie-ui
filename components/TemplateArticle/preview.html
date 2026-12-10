@@ -5,68 +5,68 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; background: var(--bg); }
+  body { margin: 0; background: var(--cherrie-bg); }
   /* 배치만: 표지 그림과 설명 줄 사이 */
-  .pv-figure { display: grid; gap: var(--gap-tight); margin: 0; }
+  .pv-figure { display: grid; gap: var(--cherrie-gap-tight); margin: 0; }
 </style><!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/templates/Article.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
-<a class="ui-app-shell__skip" href="#ar-main">본문으로 건너뛰기</a>
+<body class="cherrie-root">
+<a class="cherrie-app-shell__skip" href="#ar-main">본문으로 건너뛰기</a>
 
-<header class="ui-top-nav" data-ui="top-nav">
-  <div class="ui-top-nav__inner">
-    <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="ar-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
-    <a class="ui-top-nav__brand" href="#">서비스 이름</a>
-    <nav class="ui-top-nav__links" aria-label="주요 메뉴">
-      <a class="ui-top-nav__link" href="#" aria-current="page">글</a>
-      <a class="ui-top-nav__link" href="#">분류</a>
-      <a class="ui-top-nav__link" href="#">소개</a>
+<header class="cherrie-top-nav" data-cherrie="top-nav">
+  <div class="cherrie-top-nav__inner">
+    <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-top-nav__toggle" data-cherrie-open="ar-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="cherrie-icon" data-icon="list"></i></button>
+    <a class="cherrie-top-nav__brand" href="#">서비스 이름</a>
+    <nav class="cherrie-top-nav__links" aria-label="주요 메뉴">
+      <a class="cherrie-top-nav__link" href="#" aria-current="page">글</a>
+      <a class="cherrie-top-nav__link" href="#">분류</a>
+      <a class="cherrie-top-nav__link" href="#">소개</a>
     </nav>
-    <div class="ui-top-nav__actions">
-      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="글 검색"><i class="ui-icon" data-icon="magnifying-glass"></i></button>
+    <div class="cherrie-top-nav__actions">
+      <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="글 검색"><i class="cherrie-icon" data-icon="magnifying-glass"></i></button>
     </div>
   </div>
 </header>
 
-<dialog class="ui-mobile-menu" id="ar-menu" data-ui="mobile-menu" aria-label="메뉴">
-  <div class="ui-mobile-menu__panel">
-    <div class="ui-mobile-menu__head"><p class="ui-mobile-menu__title">서비스 이름</p><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
-    <nav class="ui-mobile-menu__body" aria-label="전체 메뉴">
-      <ul class="ui-mobile-menu__list">
-        <li><a class="ui-mobile-menu__link" href="#" aria-current="page">글<i class="ui-icon" data-icon="caret-right"></i></a></li>
-        <li><a class="ui-mobile-menu__link" href="#">분류<i class="ui-icon" data-icon="caret-right"></i></a></li>
-        <li><a class="ui-mobile-menu__link" href="#">소개<i class="ui-icon" data-icon="caret-right"></i></a></li>
+<dialog class="cherrie-mobile-menu" id="ar-menu" data-cherrie="mobile-menu" aria-label="메뉴">
+  <div class="cherrie-mobile-menu__panel">
+    <div class="cherrie-mobile-menu__head"><p class="cherrie-mobile-menu__title">서비스 이름</p><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
+    <nav class="cherrie-mobile-menu__body" aria-label="전체 메뉴">
+      <ul class="cherrie-mobile-menu__list">
+        <li><a class="cherrie-mobile-menu__link" href="#" aria-current="page">글<i class="cherrie-icon" data-icon="caret-right"></i></a></li>
+        <li><a class="cherrie-mobile-menu__link" href="#">분류<i class="cherrie-icon" data-icon="caret-right"></i></a></li>
+        <li><a class="cherrie-mobile-menu__link" href="#">소개<i class="cherrie-icon" data-icon="caret-right"></i></a></li>
       </ul>
     </nav>
   </div>
 </dialog>
 
-<main class="ui-page" data-frame="read" id="ar-main" tabindex="-1">
-  <header class="ui-page-header">
-    <nav class="ui-breadcrumb" aria-label="경로"><ol class="ui-breadcrumb__list"><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="#">글</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li><li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">화면 만들기</span></li></ol></nav>
-    <div class="ui-page-header__row"><h1 class="ui-page-header__title" id="ar-title">긴 글 쪽을 읽히게 짜는 다섯 가지</h1></div>
-    <p class="ui-page-header__desc">한 줄 길이, 제목 단계, 목차, 그림과 표의 폭, 글쓴이 자리를 차례로 정합니다. 이 쪽이 그 다섯 가지로 짠 견본입니다.</p>
-    <div class="ui-page-header__meta">
-      <span class="ui-avatar ui-avatar--sm" aria-hidden="true">김</span>
-      <span class="ui-text ui-text--sm ui-text--medium">김하늘</span>
-      <span class="ui-text ui-text--sm ui-text--subtle" aria-hidden="true">·</span>
-      <time class="ui-text ui-text--sm ui-text--subtle" datetime="2026-12-04">2026년 12월 4일</time>
-      <span class="ui-text ui-text--sm ui-text--subtle" aria-hidden="true">·</span>
-      <span class="ui-text ui-text--sm ui-text--subtle">6분 읽기</span>
-      <span class="ui-tag">화면 만들기</span>
+<main class="cherrie-page" data-frame="read" id="ar-main" tabindex="-1">
+  <header class="cherrie-page-header">
+    <nav class="cherrie-breadcrumb" aria-label="경로"><ol class="cherrie-breadcrumb__list"><li class="cherrie-breadcrumb__item"><a class="cherrie-breadcrumb__link" href="#">글</a><span class="cherrie-breadcrumb__sep" aria-hidden="true"><i class="cherrie-icon" data-icon="caret-right"></i></span></li><li class="cherrie-breadcrumb__item"><span class="cherrie-breadcrumb__current" aria-current="page">화면 만들기</span></li></ol></nav>
+    <div class="cherrie-page-header__row"><h1 class="cherrie-page-header__title" id="ar-title">긴 글 쪽을 읽히게 짜는 다섯 가지</h1></div>
+    <p class="cherrie-page-header__desc">한 줄 길이, 제목 단계, 목차, 그림과 표의 폭, 글쓴이 자리를 차례로 정합니다. 이 쪽이 그 다섯 가지로 짠 견본입니다.</p>
+    <div class="cherrie-page-header__meta">
+      <span class="cherrie-avatar cherrie-avatar--sm" aria-hidden="true">김</span>
+      <span class="cherrie-text cherrie-text--sm cherrie-text--medium">김하늘</span>
+      <span class="cherrie-text cherrie-text--sm cherrie-text--subtle" aria-hidden="true">·</span>
+      <time class="cherrie-text cherrie-text--sm cherrie-text--subtle" datetime="2026-12-04">2026년 12월 4일</time>
+      <span class="cherrie-text cherrie-text--sm cherrie-text--subtle" aria-hidden="true">·</span>
+      <span class="cherrie-text cherrie-text--sm cherrie-text--subtle">6분 읽기</span>
+      <span class="cherrie-tag">화면 만들기</span>
     </div>
   </header>
 
-  <div class="ui-page__body">
+  <div class="cherrie-page__body">
     <figure class="pv-figure">
-      <div class="ui-aspect ui-aspect--16-9" id="ar-cover" role="img" aria-label="표지 사진 자리"><span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>표지 사진 자리</span></span></div>
-      <figcaption class="ui-text ui-text--sm ui-text--subtle">펼쳐 놓은 두꺼운 책</figcaption>
+      <div class="cherrie-aspect cherrie-aspect--16-9" id="ar-cover" role="img" aria-label="표지 사진 자리"><span class="cherrie-aspect__placeholder"><i class="cherrie-icon" data-icon="image"></i><span>표지 사진 자리</span></span></div>
+      <figcaption class="cherrie-text cherrie-text--sm cherrie-text--subtle">펼쳐 놓은 두꺼운 책</figcaption>
     </figure>
 
-    <article class="ui-prose" aria-labelledby="ar-title">
+    <article class="cherrie-prose" aria-labelledby="ar-title">
       <p>긴 글 쪽은 읽는 사람이 끝까지 내려가는 화면입니다. 다른 화면보다 꾸밀 곳이 적고, 그만큼 폭과 간격이 글의 읽힘을 정합니다. 아래 다섯 가지는 이 견본이 정한 값과 그 이유입니다.</p>
 
       <h2 id="ar-measure">한 줄 길이는 680px에서 멈춘다</h2>
@@ -76,7 +76,7 @@
       <h2 id="ar-heading">제목은 두 단계까지 쓴다</h2>
       <p>글 안의 제목은 <code>h2</code>와 <code>h3</code> 두 단계입니다. 세 단계가 필요하면 글을 둘로 나눌 때가 많습니다.</p>
       <h3 id="ar-heading-gap">제목 위가 아래보다 넓다</h3>
-      <p>제목은 앞 문단보다 다음 문단에 붙어야 어느 절의 제목인지 읽힙니다. <code>ui-prose</code>가 제목 위 여백을 아래 여백보다 넓게 줍니다.</p>
+      <p>제목은 앞 문단보다 다음 문단에 붙어야 어느 절의 제목인지 읽힙니다. <code>cherrie-prose</code>가 제목 위 여백을 아래 여백보다 넓게 줍니다.</p>
 
       <blockquote>
         <p>목차는 길을 찾는 도구입니다. 장식으로 넣으면 본문과 눈길을 다툽니다.</p>
@@ -87,55 +87,55 @@
 
       <h2 id="ar-figure">그림과 표는 본문 끝선에서 멈춘다</h2>
       <p>그림·표·코드 상자도 본문 폭을 넘지 않습니다. 끝선이 하나라야 글을 읽다가 덩어리가 튀어나와 보이지 않습니다.</p>
-      <div class="ui-table-wrap">
-      <table class="ui-table">
-        <caption class="ui-sr-only">읽는 쪽의 폭</caption>
-        <thead><tr><th scope="col">자리</th><th scope="col" class="ui-table__num">폭</th><th scope="col">토큰</th></tr></thead>
+      <div class="cherrie-table-wrap">
+      <table class="cherrie-table">
+        <caption class="cherrie-sr-only">읽는 쪽의 폭</caption>
+        <thead><tr><th scope="col">자리</th><th scope="col" class="cherrie-table__num">폭</th><th scope="col">토큰</th></tr></thead>
         <tbody>
-          <tr><td class="ui-table__primary">본문</td><td class="ui-table__num">680px</td><td class="ui-table__nowrap"><code class="ui-code">measure</code></td></tr>
-          <tr><td class="ui-table__primary">본문과 목차 사이</td><td class="ui-table__num">48px</td><td class="ui-table__nowrap"><code class="ui-code">gap-aside</code></td></tr>
-          <tr><td class="ui-table__primary">목차 칸</td><td class="ui-table__num">240px</td><td class="ui-table__nowrap"><code class="ui-code">side-width</code></td></tr>
+          <tr><td class="cherrie-table__primary">본문</td><td class="cherrie-table__num">680px</td><td class="cherrie-table__nowrap"><code class="cherrie-code">measure</code></td></tr>
+          <tr><td class="cherrie-table__primary">본문과 목차 사이</td><td class="cherrie-table__num">48px</td><td class="cherrie-table__nowrap"><code class="cherrie-code">gap-aside</code></td></tr>
+          <tr><td class="cherrie-table__primary">목차 칸</td><td class="cherrie-table__num">240px</td><td class="cherrie-table__nowrap"><code class="cherrie-code">side-width</code></td></tr>
         </tbody>
       </table>
       </div>
-      <pre><code>&lt;main class="ui-page" data-frame="read"&gt;
-  &lt;header class="ui-page-header"&gt;…&lt;/header&gt;
-  &lt;div class="ui-page__body"&gt;…&lt;/div&gt;
-  &lt;aside class="ui-page__aside"&gt;…목차…&lt;/aside&gt;
+      <pre><code>&lt;main class="cherrie-page" data-frame="read"&gt;
+  &lt;header class="cherrie-page-header"&gt;…&lt;/header&gt;
+  &lt;div class="cherrie-page__body"&gt;…&lt;/div&gt;
+  &lt;aside class="cherrie-page__aside"&gt;…목차…&lt;/aside&gt;
 &lt;/main&gt;</code></pre>
 
       <h2 id="ar-author">글쓴이는 글 끝에 한 번</h2>
       <p>쪽 머리에는 이름과 날짜만 둡니다. 소개는 글을 다 읽은 뒤에 보이는 자리, 본문 끝 카드 하나에 둡니다.</p>
     </article>
 
-    <section class="ui-card" aria-labelledby="ar-author-name">
-      <div class="ui-cluster ui-cluster--item ui-cluster--nowrap">
-        <span class="ui-avatar ui-avatar--lg" aria-hidden="true">김</span>
+    <section class="cherrie-card" aria-labelledby="ar-author-name">
+      <div class="cherrie-cluster cherrie-cluster--item cherrie-cluster--nowrap">
+        <span class="cherrie-avatar cherrie-avatar--lg" aria-hidden="true">김</span>
         <div>
-          <h2 class="ui-card__title" id="ar-author-name">김하늘</h2>
-          <div class="ui-card__meta">글쓴이 · 화면 견본과 문서 쪽을 만듭니다</div>
+          <h2 class="cherrie-card__title" id="ar-author-name">김하늘</h2>
+          <div class="cherrie-card__meta">글쓴이 · 화면 견본과 문서 쪽을 만듭니다</div>
         </div>
       </div>
-      <div class="ui-card__body">이 글은 견본 화면을 위해 쓴 예시 글입니다. 이름과 소개를 제품의 글쓴이 정보로 바꿉니다.</div>
-      <div class="ui-card__foot"><a class="ui-btn ui-btn--secondary" href="#">김하늘의 다른 글</a></div>
+      <div class="cherrie-card__body">이 글은 견본 화면을 위해 쓴 예시 글입니다. 이름과 소개를 제품의 글쓴이 정보로 바꿉니다.</div>
+      <div class="cherrie-card__foot"><a class="cherrie-btn cherrie-btn--secondary" href="#">김하늘의 다른 글</a></div>
     </section>
 
-    <nav class="ui-grid ui-grid--2" aria-label="이전 글과 다음 글">
-      <a class="ui-card ui-card--interactive" href="#"><span class="ui-text ui-text--sm ui-text--subtle"><i class="ui-icon" data-icon="arrow-left" aria-hidden="true"></i> 이전 글</span><span class="ui-card__title">표의 열 폭을 정하는 순서</span></a>
-      <a class="ui-card ui-card--interactive" href="#"><span class="ui-text ui-text--sm ui-text--subtle">다음 글 <i class="ui-icon" data-icon="arrow-right" aria-hidden="true"></i></span><span class="ui-card__title">빈 화면에 쓸 한 문장</span></a>
+    <nav class="cherrie-grid cherrie-grid--2" aria-label="이전 글과 다음 글">
+      <a class="cherrie-card cherrie-card--interactive" href="#"><span class="cherrie-text cherrie-text--sm cherrie-text--subtle"><i class="cherrie-icon" data-icon="arrow-left" aria-hidden="true"></i> 이전 글</span><span class="cherrie-card__title">표의 열 폭을 정하는 순서</span></a>
+      <a class="cherrie-card cherrie-card--interactive" href="#"><span class="cherrie-text cherrie-text--sm cherrie-text--subtle">다음 글 <i class="cherrie-icon" data-icon="arrow-right" aria-hidden="true"></i></span><span class="cherrie-card__title">빈 화면에 쓸 한 문장</span></a>
     </nav>
   </div>
 
   <!-- 랜드마크 이름은 안의 nav 가 갖는다. aside 에도 같은 이름을 달면 랜드마크 목록에 「이 글 목차」가 두 번 나온다 -->
-  <aside class="ui-page__aside">
-    <nav class="ui-toc ui-toc--sticky" data-ui="toc" aria-label="이 글 목차">
-      <p class="ui-toc__title">목차</p>
-      <ol class="ui-toc__list">
-        <li><a class="ui-toc__link" href="#ar-measure">한 줄 길이는 680px에서 멈춘다</a></li>
-        <li><a class="ui-toc__link" href="#ar-heading">제목은 두 단계까지 쓴다</a></li>
-        <li><a class="ui-toc__link" href="#ar-toc">목차는 오른쪽 칸에 붙는다</a></li>
-        <li><a class="ui-toc__link" href="#ar-figure">그림과 표는 본문 끝선에서 멈춘다</a></li>
-        <li><a class="ui-toc__link" href="#ar-author">글쓴이는 글 끝에 한 번</a></li>
+  <aside class="cherrie-page__aside">
+    <nav class="cherrie-toc cherrie-toc--sticky" data-cherrie="toc" aria-label="이 글 목차">
+      <p class="cherrie-toc__title">목차</p>
+      <ol class="cherrie-toc__list">
+        <li><a class="cherrie-toc__link" href="#ar-measure">한 줄 길이는 680px에서 멈춘다</a></li>
+        <li><a class="cherrie-toc__link" href="#ar-heading">제목은 두 단계까지 쓴다</a></li>
+        <li><a class="cherrie-toc__link" href="#ar-toc">목차는 오른쪽 칸에 붙는다</a></li>
+        <li><a class="cherrie-toc__link" href="#ar-figure">그림과 표는 본문 끝선에서 멈춘다</a></li>
+        <li><a class="cherrie-toc__link" href="#ar-author">글쓴이는 글 끝에 한 번</a></li>
       </ol>
     </nav>
   </aside>

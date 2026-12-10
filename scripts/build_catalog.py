@@ -104,34 +104,34 @@ def build():
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body {{ margin: 0; padding: var(--space-16); background: var(--bg); }}
-  .pv-top {{ display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); margin-bottom: var(--space-16); }}
-  .pv-top .ui-input-wrap {{ flex: 1 1 240px; max-width: 360px; }}
-  .pv-total {{ font: 500 12px/16px var(--font-mono); color: var(--text-3); }}
-  .pv-group {{ margin-bottom: var(--space-16); }}
+  body {{ margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }}
+  .pv-top {{ display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-12); margin-bottom: var(--cherrie-space-16); }}
+  .pv-top .cherrie-input-wrap {{ flex: 1 1 240px; max-width: 360px; }}
+  .pv-total {{ font: 500 12px/16px var(--cherrie-font-mono); color: var(--cherrie-text-3); }}
+  .pv-group {{ margin-bottom: var(--cherrie-space-16); }}
   .pv-group[hidden] {{ display: none; }}
-  .pv-head {{ margin: 0 0 var(--space-8); font: 500 11px/16px var(--font-mono); letter-spacing: .06em; color: var(--text-3); }}
-  .pv-count {{ color: var(--text-3); font-variant-numeric: tabular-nums; }}
-  .pv-list {{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-12); }}
+  .pv-head {{ margin: 0 0 var(--cherrie-space-8); font: 500 11px/16px var(--cherrie-font-mono); letter-spacing: .06em; color: var(--cherrie-text-3); }}
+  .pv-count {{ color: var(--cherrie-text-3); font-variant-numeric: tabular-nums; }}
+  .pv-list {{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--cherrie-space-12); }}
   .pv-list li[hidden] {{ display: none; }}
-  .pv-item {{ display: grid; gap: var(--space-2); box-sizing: border-box; width: 100%; text-decoration: none; min-height: 56px; padding: 0 0 var(--space-8); text-align: left; cursor: pointer; overflow: hidden;
-    background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-md); font: inherit;
-    transition: border-color var(--duration-quick) var(--ease-smooth-out); }}
-  .pv-item:hover {{ border-color: var(--border-strong); }}
-  .pv-item:focus-visible {{ outline: 2px solid var(--focus-ring); outline-offset: 2px; }}
-  .pv-thumb {{ display: block; aspect-ratio: 16 / 10; margin-bottom: var(--space-6); background: var(--surface-sunken); border-bottom: 1px solid var(--border); overflow: hidden; }}
+  .pv-item {{ display: grid; gap: var(--cherrie-space-2); box-sizing: border-box; width: 100%; text-decoration: none; min-height: 56px; padding: 0 0 var(--cherrie-space-8); text-align: left; cursor: pointer; overflow: hidden;
+    background: var(--cherrie-surface); color: var(--cherrie-text); border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-md); font: inherit;
+    transition: border-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out); }}
+  .pv-item:hover {{ border-color: var(--cherrie-border-strong); }}
+  .pv-item:focus-visible {{ outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; }}
+  .pv-thumb {{ display: block; aspect-ratio: 16 / 10; margin-bottom: var(--cherrie-space-6); background: var(--cherrie-surface-sunken); border-bottom: 1px solid var(--cherrie-border); overflow: hidden; }}
   .pv-thumb img {{ display: block; width: 100%; height: 100%; object-fit: cover; }}
   .pv-thumb-dark {{ display: none !important; }}
   :root[data-theme="dark"] .pv-thumb-light {{ display: none !important; }}
   :root[data-theme="dark"] .pv-thumb-dark {{ display: block !important; }}
   @media (prefers-color-scheme: dark) {{ :root:not([data-theme]) .pv-thumb-light {{ display: none !important; }} :root:not([data-theme]) .pv-thumb-dark {{ display: block !important; }} }}
-  .pv-name {{ padding: 0 var(--space-12); font: 600 14px/20px var(--font-sans); }}
-  .pv-sum {{ padding: 0 var(--space-12); font: 400 12px/16px var(--font-sans); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
+  .pv-name {{ padding: 0 var(--cherrie-space-12); font: 600 14px/20px var(--cherrie-font-sans); }}
+  .pv-sum {{ padding: 0 var(--cherrie-space-12); font: 400 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
 </style>
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-top">
-  <div class="ui-input-wrap"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input" id="pv-q" type="search" placeholder="이름이나 설명으로 찾기" aria-label="컴포넌트 찾기"></div>
+  <div class="cherrie-input-wrap"><i class="cherrie-icon" data-icon="magnifying-glass"></i><input class="cherrie-input" id="pv-q" type="search" placeholder="이름이나 설명으로 찾기" aria-label="컴포넌트 찾기"></div>
   <span class="pv-total" id="pv-total" aria-live="polite">{len(es)}개</span>
 </div>
 {"".join(sections)}

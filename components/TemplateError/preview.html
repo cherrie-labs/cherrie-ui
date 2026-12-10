@@ -5,14 +5,14 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; background: var(--bg); }
-  /* 쪽 틀(ui-page)이 여백과 덩어리 사이를 준다. 이 화면만 가운데 축 하나에 놓는다 */
+  body { margin: 0; background: var(--cherrie-bg); }
+  /* 쪽 틀(cherrie-page)이 여백과 덩어리 사이를 준다. 이 화면만 가운데 축 하나에 놓는다 */
   .pv-center { min-height: 100vh; place-items: center; align-content: center; }
-  .pv-body { display: grid; gap: var(--space-24); justify-items: center; text-align: center; max-width: 480px; }
-  .pv-text { display: grid; gap: var(--space-8); justify-items: center; }
-  .pv-code { color: var(--text-3); }
-  .pv-code--danger { color: var(--danger-text); }
-  .pv-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); }
+  .pv-body { display: grid; gap: var(--cherrie-space-24); justify-items: center; text-align: center; max-width: 480px; }
+  .pv-text { display: grid; gap: var(--cherrie-space-8); justify-items: center; }
+  .pv-code { color: var(--cherrie-text-3); }
+  .pv-code--danger { color: var(--cherrie-danger-text); }
+  .pv-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--cherrie-space-8); }
   .pv-text p { margin: 0; }
   .pv-body[hidden] { display: none; }
 </style><!-- 에이전트용 짝 문서 -->
@@ -20,41 +20,41 @@
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
-<div class="ui-page pv-center">
-  <div class="ui-tabs ui-tabs--segmented" data-ui="tabs">
-    <div class="ui-tabs__list" role="tablist" aria-label="오류 종류 보기">
-      <button type="button" class="ui-tabs__tab" role="tab" id="er-t1" aria-selected="true" aria-controls="er-p1">404 찾을 수 없음</button>
-      <button type="button" class="ui-tabs__tab" role="tab" id="er-t2" aria-selected="false" aria-controls="er-p2" tabindex="-1">500 서버 오류</button>
+<body class="cherrie-root">
+<div class="cherrie-page pv-center">
+  <div class="cherrie-tabs cherrie-tabs--segmented" data-cherrie="tabs">
+    <div class="cherrie-tabs__list" role="tablist" aria-label="오류 종류 보기">
+      <button type="button" class="cherrie-tabs__tab" role="tab" id="er-t1" aria-selected="true" aria-controls="er-p1">404 찾을 수 없음</button>
+      <button type="button" class="cherrie-tabs__tab" role="tab" id="er-t2" aria-selected="false" aria-controls="er-p2" tabindex="-1">500 서버 오류</button>
     </div>
   </div>
 
   <main id="er-main">
-    <div class="ui-tabs">
+    <div class="cherrie-tabs">
       <div class="pv-body" role="tabpanel" id="er-p1" aria-labelledby="er-t1">
-        <p class="ui-heading ui-heading--display pv-code" aria-hidden="true">404</p>
+        <p class="cherrie-heading cherrie-heading--display pv-code" aria-hidden="true">404</p>
         <div class="pv-text">
-          <h1 class="ui-heading ui-heading--2">페이지를 찾을 수 없습니다</h1>
-          <p class="ui-text ui-text--muted">주소가 바뀌었거나 삭제된 페이지입니다. 주소를 다시 확인하거나 홈에서 다시 시작해 주세요.</p>
+          <h1 class="cherrie-heading cherrie-heading--2">페이지를 찾을 수 없습니다</h1>
+          <p class="cherrie-text cherrie-text--muted">주소가 바뀌었거나 삭제된 페이지입니다. 주소를 다시 확인하거나 홈에서 다시 시작해 주세요.</p>
         </div>
         <div class="pv-actions">
-          <a class="ui-btn ui-btn--primary" href="#">홈으로</a>
-          <button type="button" class="ui-btn ui-btn--secondary" data-back>이전 페이지로</button>
+          <a class="cherrie-btn cherrie-btn--primary" href="#">홈으로</a>
+          <button type="button" class="cherrie-btn cherrie-btn--secondary" data-back>이전 페이지로</button>
         </div>
-        <p class="ui-text ui-text--sm ui-text--subtle">계속 보이면 <a class="ui-link" href="#">지원팀에 문의</a>해 주세요.</p>
+        <p class="cherrie-text cherrie-text--sm cherrie-text--subtle">계속 보이면 <a class="cherrie-link" href="#">지원팀에 문의</a>해 주세요.</p>
       </div>
 
       <div class="pv-body" role="tabpanel" id="er-p2" aria-labelledby="er-t2" hidden>
-        <p class="ui-heading ui-heading--display pv-code pv-code--danger" aria-hidden="true">500</p>
+        <p class="cherrie-heading cherrie-heading--display pv-code pv-code--danger" aria-hidden="true">500</p>
         <div class="pv-text">
-          <h1 class="ui-heading ui-heading--2">문제가 생겼습니다</h1>
-          <p class="ui-text ui-text--muted">서버에서 요청을 처리하지 못했습니다. 잠시 뒤에 다시 시도해 주세요. 입력한 내용은 저장되어 있습니다.</p>
+          <h1 class="cherrie-heading cherrie-heading--2">문제가 생겼습니다</h1>
+          <p class="cherrie-text cherrie-text--muted">서버에서 요청을 처리하지 못했습니다. 잠시 뒤에 다시 시도해 주세요. 입력한 내용은 저장되어 있습니다.</p>
         </div>
         <div class="pv-actions">
-          <button type="button" class="ui-btn ui-btn--primary" id="er-retry">다시 시도</button>
-          <a class="ui-btn ui-btn--secondary" href="#">홈으로</a>
+          <button type="button" class="cherrie-btn cherrie-btn--primary" id="er-retry">다시 시도</button>
+          <a class="cherrie-btn cherrie-btn--secondary" href="#">홈으로</a>
         </div>
-        <p class="ui-text ui-text--sm ui-text--subtle">계속 보이면 <a class="ui-link" href="#">지원팀에 문의</a>할 때 오류 번호 <code>7F3A-21C9</code>를 알려 주세요.</p>
+        <p class="cherrie-text cherrie-text--sm cherrie-text--subtle">계속 보이면 <a class="cherrie-link" href="#">지원팀에 문의</a>할 때 오류 번호 <code>7F3A-21C9</code>를 알려 주세요.</p>
       </div>
     </div>
   </main>
@@ -66,17 +66,17 @@
     const retry = document.getElementById("er-retry");
     retry.addEventListener("click", () => {
       retry.setAttribute("aria-busy", "true"); retry.disabled = true;
-      retry.innerHTML = '<span class="ui-spinner" aria-hidden="true"></span><span class="ui-btn__label">다시 시도하는 중</span>';
+      retry.innerHTML = '<span class="cherrie-spinner" aria-hidden="true"></span><span class="cherrie-btn__label">다시 시도하는 중</span>';
       setTimeout(() => {
         retry.removeAttribute("aria-busy"); retry.disabled = false; retry.textContent = "다시 시도";
-        Armatura.toast.show({ tone: "danger", title: "아직 연결하지 못했습니다", text: "잠시 뒤에 다시 시도해 주세요." });
+        Cherrie.toast.show({ tone: "danger", title: "아직 연결하지 못했습니다", text: "잠시 뒤에 다시 시도해 주세요." });
       }, 1100);
     });
     document.querySelector("[data-back]").addEventListener("click", () => {
-      Armatura.toast.show({ tone: "info", title: "이전 페이지로 이동합니다" });
+      Cherrie.toast.show({ tone: "info", title: "이전 페이지로 이동합니다" });
     });
   }
-  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+  if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
 })();
 </script>
 </body></html>

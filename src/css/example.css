@@ -1,35 +1,35 @@
 /* Example — 예시 틀. 위 막대(제목 · 테마 · 폭 · 코드 단추), 예시 무대, 펼치는 코드(CodeBlock) 세 칸이 한 상자다.
    테마는 무대 안 캔버스에 data-theme 을 걸어 바꾸고, 폭 390은 캔버스 폭을 줄인다. data-src(iframe) 예시는 iframe 폭이 줄어 @media 규칙까지 바뀐다 */
-.ui-example { container: ui-example / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
-.ui-example__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); padding: var(--space-8) var(--space-8) var(--space-8) var(--space-16); border-bottom: 1px solid var(--border); }
-.ui-example__title { flex: 1 1 auto; min-width: 0; margin: 0; color: var(--text); font: var(--type-label); font-weight: 600; }
-.ui-example__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-inline-start: auto; }
+.cherrie-example { container: cherrie-example / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); background: var(--cherrie-surface); }
+.cherrie-example__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-8) var(--cherrie-space-12); padding: var(--cherrie-space-8) var(--cherrie-space-8) var(--cherrie-space-8) var(--cherrie-space-16); border-bottom: 1px solid var(--cherrie-border); }
+.cherrie-example__title { flex: 1 1 auto; min-width: 0; margin: 0; color: var(--cherrie-text); font: var(--cherrie-type-label); font-weight: 600; }
+.cherrie-example__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-8); margin-inline-start: auto; }
 /* 무대: 페이지 테마의 옅은 바탕. 그 안 캔버스가 예시의 테마로 칠해진다 */
-.ui-example__stage { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: var(--space-16); background: var(--bg-subtle); overflow-x: auto; }
-.ui-example__canvas { box-sizing: border-box; inline-size: 100%; min-width: 0; padding: var(--space-24); border-radius: var(--radius-md); background: var(--bg); color: var(--text); }
+.cherrie-example__stage { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: var(--cherrie-space-16); background: var(--cherrie-bg-subtle); overflow-x: auto; }
+.cherrie-example__canvas { box-sizing: border-box; inline-size: 100%; min-width: 0; padding: var(--cherrie-space-24); border-radius: var(--cherrie-radius-md); background: var(--cherrie-bg); color: var(--cherrie-text); }
 /* 폭 390: 휴대폰 기준 폭. 무대가 그보다 좁으면 무대 폭까지만 */
-.ui-example[data-width="390"] .ui-example__canvas { inline-size: 390px; max-inline-size: 100%; box-shadow: 0 0 0 1px var(--border); }
+.cherrie-example[data-width="390"] .cherrie-example__canvas { inline-size: 390px; max-inline-size: 100%; box-shadow: 0 0 0 1px var(--cherrie-border); }
 /* 넓게(full): 옆 칸(목차)이 있는 읽는 쪽 틀 안에서만 둔다. 넓게를 고르면 쪽 틀(page.css)이 옆 칸을 쪽 머리 아래 한 줄로 접고,
    예시 틀은 놓인 칸에서 비워진 옆 칸 자리(--_full-extra = gap-aside + 옆 칸)만큼 오른쪽으로 더 편다. 본문 칸 폭은 그대로라 다른 예시·표는 움직이지 않는다.
    격자(예시 묶음) 안에서는 한 줄을 다 차지해 옆 예시를 덮지 않는다. 옆 칸이 이미 접힌 폭에서는 --_full-extra 가 없어 기본과 같고, 스크립트가 칸을 숨긴다 */
-.ui-page[data-frame="read"] .ui-example[data-width="full"] { inline-size: calc(100% + var(--_full-extra, 0px)); max-inline-size: none; }
-.ui-page[data-frame="read"] > * .ui-example[data-width="full"] { grid-column: 1 / -1; }
+.cherrie-page[data-frame="read"] .cherrie-example[data-width="full"] { inline-size: calc(100% + var(--_full-extra, 0px)); max-inline-size: none; }
+.cherrie-page[data-frame="read"] > * .cherrie-example[data-width="full"] { grid-column: 1 / -1; }
 /* 폭 칸 중 지금 바뀌는 것이 없는 칸(넓게)은 스크립트가 hidden 으로 숨긴다 */
-.ui-example__controls .ui-segmented__item[hidden] { display: none; }
+.cherrie-example__controls .cherrie-segmented__item[hidden] { display: none; }
 /* iframe 예시: 캔버스 여백 없이 iframe 이 채운다. 높이는 iframe 안 문서가 알려 준 값(--_h) */
-.ui-example__canvas:has(> .ui-example__frame) { padding: 0; overflow: hidden; }
-.ui-example__frame { display: block; inline-size: 100%; block-size: var(--_h, 320px); border: 0; background: var(--bg); }
+.cherrie-example__canvas:has(> .cherrie-example__frame) { padding: 0; overflow: hidden; }
+.cherrie-example__frame { display: block; inline-size: 100%; block-size: var(--_h, 320px); border: 0; background: var(--cherrie-bg); }
 /* 한 줄 설명: 예시 무대 아래, 코드 위. 어떤 클래스·속성이 그 모양을 만드는지 적는다 */
-.ui-example__note { margin: 0; padding: var(--space-12) var(--space-16); border-top: 1px solid var(--border); color: var(--text-2); font: var(--type-body-sm); overflow-wrap: anywhere; }
+.cherrie-example__note { margin: 0; padding: var(--cherrie-space-12) var(--cherrie-space-16); border-top: 1px solid var(--cherrie-border); color: var(--cherrie-text-2); font: var(--cherrie-type-body-sm); overflow-wrap: anywhere; }
 /* 설명 속 클래스·속성 이름은 중간에서 끊지 않는다. 길면 이름 앞에서 줄을 바꾼다 */
-.ui-example__note code { overflow-wrap: normal; white-space: nowrap; }
-.ui-example__code { border-top: 1px solid var(--border); }
-.ui-example__code[hidden] { display: none; }
-.ui-example__code > .ui-code-block { margin: 0; border: 0; border-radius: 0; }
-.ui-example__toggle > svg { transition: rotate var(--duration-fast) var(--ease-smooth-out); }
-.ui-example__toggle[aria-expanded="true"] > svg { rotate: 180deg; }
+.cherrie-example__note code { overflow-wrap: normal; white-space: nowrap; }
+.cherrie-example__code { border-top: 1px solid var(--cherrie-border); }
+.cherrie-example__code[hidden] { display: none; }
+.cherrie-example__code > .cherrie-code-block { margin: 0; border: 0; border-radius: 0; }
+.cherrie-example__toggle > svg { transition: rotate var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out); }
+.cherrie-example__toggle[aria-expanded="true"] > svg { rotate: 180deg; }
 /* 좁은 폭: 제목이 한 줄을 차지하고 조작 묶음은 그 아래 줄에서 시작한다 */
-@container ui-example (max-width: 479px) {
-  .ui-example__title { flex-basis: 100%; }
-  .ui-example__controls { margin-inline-start: 0; }
+@container cherrie-example (max-width: 479px) {
+  .cherrie-example__title { flex-basis: 100%; }
+  .cherrie-example__controls { margin-inline-start: 0; }
 }

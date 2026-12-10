@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-density="regular" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="regular" data-cherrie-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,70 +14,70 @@
 <link rel="alternate" type="text/plain" href="../../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root" data-page="index">
-<a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+<body class="cherrie-root" data-page="index">
+<a class="cherrie-app-shell__skip" href="#main">본문으로 건너뛰기</a>
 <div data-shell="top"></div>
 
-<main id="main" tabindex="-1" class="ui-page">
-  <div class="ui-stack ui-stack--section">
-    <div class="ui-heading-group">
-      <h1 class="ui-heading ui-heading--1">공방 수업과 작업실 찾기</h1>
-      <p class="ui-heading__desc" id="intro">동네 공방의 원데이 수업과 작업실 시간을 한 자리부터 예약합니다. 공방·진행자·예약은 모두 예시 데이터입니다.</p>
+<main id="main" tabindex="-1" class="cherrie-page">
+  <div class="cherrie-stack cherrie-stack--section">
+    <div class="cherrie-heading-group">
+      <h1 class="cherrie-heading cherrie-heading--1">공방 수업과 작업실 찾기</h1>
+      <p class="cherrie-heading__desc" id="intro">동네 공방의 원데이 수업과 작업실 시간을 한 자리부터 예약합니다. 공방·진행자·예약은 모두 예시 데이터입니다.</p>
     </div>
 
     <!-- 휴대폰(768px 미만)에서는 조건 칸을 접어 두고 이 단추 한 줄(지금 조건 요약)만 보인다. 결과가 첫 화면에 바로 나오게 -->
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--block app-filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters"><i class="ui-icon" data-icon="funnel" aria-hidden="true"></i><span class="ui-btn__label" id="filters-summary">조건 바꾸기</span></button>
-    <form class="ui-card app-filters" id="filters" aria-label="찾는 조건" onsubmit="return false" data-folded>
-      <div class="ui-grid ui-grid--3 ui-grid--top">
-        <div class="ui-field">
-          <label class="ui-field__label" for="f-area">지역</label>
-          <div class="ui-combobox" data-ui="combobox" data-name="area" id="f-area-root" data-empty="그 이름의 지역이 없습니다">
-            <div class="ui-combobox__control"><input class="ui-combobox__input" id="f-area" type="text" placeholder="동네 이름으로 찾기" aria-describedby="f-area-help"></div>
+    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--block app-filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters"><i class="cherrie-icon" data-icon="funnel" aria-hidden="true"></i><span class="cherrie-btn__label" id="filters-summary">조건 바꾸기</span></button>
+    <form class="cherrie-card app-filters" id="filters" aria-label="찾는 조건" onsubmit="return false" data-folded>
+      <div class="cherrie-grid cherrie-grid--3 cherrie-grid--top">
+        <div class="cherrie-field">
+          <label class="cherrie-field__label" for="f-area">지역</label>
+          <div class="cherrie-combobox" data-cherrie="combobox" data-name="area" id="f-area-root" data-empty="그 이름의 지역이 없습니다">
+            <div class="cherrie-combobox__control"><input class="cherrie-combobox__input" id="f-area" type="text" placeholder="동네 이름으로 찾기" aria-describedby="f-area-help"></div>
           </div>
-          <div class="ui-field__help" id="f-area-help">비워 두면 모든 지역입니다.</div>
+          <div class="cherrie-field__help" id="f-area-help">비워 두면 모든 지역입니다.</div>
         </div>
-        <div class="ui-field ui-date-range-input" data-ui="date-range-input" id="f-dates" data-name-start="from" data-name-end="to" data-presets="">
-          <span class="ui-field__label">날짜</span>
-          <div class="ui-field__help">오늘부터 4주 안에서 고릅니다. 하루만 고르면 그날만 찾습니다.</div>
+        <div class="cherrie-field cherrie-date-range-input" data-cherrie="date-range-input" id="f-dates" data-name-start="from" data-name-end="to" data-presets="">
+          <span class="cherrie-field__label">날짜</span>
+          <div class="cherrie-field__help">오늘부터 4주 안에서 고릅니다. 하루만 고르면 그날만 찾습니다.</div>
         </div>
-        <div class="ui-field">
-          <label class="ui-field__label" for="f-people">인원</label>
-          <div class="ui-number-input" data-ui="number-input" data-min="1" data-max="10" data-step="1" data-unit="명" data-name="people" id="f-people-root">
-            <input class="ui-number-input__input" id="f-people" type="text" value="2" aria-describedby="f-people-help">
+        <div class="cherrie-field">
+          <label class="cherrie-field__label" for="f-people">인원</label>
+          <div class="cherrie-number-input" data-cherrie="number-input" data-min="1" data-max="10" data-step="1" data-unit="명" data-name="people" id="f-people-root">
+            <input class="cherrie-number-input__input" id="f-people" type="text" value="2" aria-describedby="f-people-help">
           </div>
-          <div class="ui-field__help" id="f-people-help">1명에서 10명까지, 남은 자리가 인원보다 많은 시간만 보입니다.</div>
+          <div class="cherrie-field__help" id="f-people-help">1명에서 10명까지, 남은 자리가 인원보다 많은 시간만 보입니다.</div>
         </div>
       </div>
-      <div class="ui-cluster ui-cluster--block ui-cluster--top">
-        <div class="ui-stack ui-stack--item ui-stack--start">
-          <span class="ui-field__label" id="f-kind-label">종류</span>
+      <div class="cherrie-cluster cherrie-cluster--block cherrie-cluster--top">
+        <div class="cherrie-stack cherrie-stack--item cherrie-stack--start">
+          <span class="cherrie-field__label" id="f-kind-label">종류</span>
           <!-- 종류(하나)와 분류(여럿)는 같은 거르기 줄이라 같은 부품·같은 크기(ToggleButton outline sm, 32px)로 둔다 -->
-          <div class="ui-toggle-group" data-ui="toggle-group" data-mode="single" aria-labelledby="f-kind-label" id="f-kind">
-            <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="all" aria-checked="true">전체</button>
-            <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="class" aria-checked="false">원데이 수업</button>
-            <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="studio" aria-checked="false">작업실 대여</button>
+          <div class="cherrie-toggle-group" data-cherrie="toggle-group" data-mode="single" aria-labelledby="f-kind-label" id="f-kind">
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-value="all" aria-checked="true">전체</button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-value="class" aria-checked="false">원데이 수업</button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-value="studio" aria-checked="false">작업실 대여</button>
           </div>
         </div>
-        <div class="ui-stack ui-stack--item ui-stack--start">
-          <span class="ui-field__label" id="f-cat-label">분류 <span class="ui-field__opt">(여럿 고를 수 있음)</span></span>
-          <div class="ui-toggle-group" data-ui="toggle-group" data-mode="multiple" aria-labelledby="f-cat-label" id="f-cat">
-            <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="도예" aria-pressed="false">도예</button>
-            <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="목공" aria-pressed="false">목공</button>
-            <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="향·초" aria-pressed="false">향·초</button>
-            <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="가죽" aria-pressed="false">가죽</button>
-            <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="꽃" aria-pressed="false">꽃</button>
-            <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="금속" aria-pressed="false">금속</button>
+        <div class="cherrie-stack cherrie-stack--item cherrie-stack--start">
+          <span class="cherrie-field__label" id="f-cat-label">분류 <span class="cherrie-field__opt">(여럿 고를 수 있음)</span></span>
+          <div class="cherrie-toggle-group" data-cherrie="toggle-group" data-mode="multiple" aria-labelledby="f-cat-label" id="f-cat">
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-value="도예" aria-pressed="false">도예</button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-value="목공" aria-pressed="false">목공</button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-value="향·초" aria-pressed="false">향·초</button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-value="가죽" aria-pressed="false">가죽</button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-value="꽃" aria-pressed="false">꽃</button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-value="금속" aria-pressed="false">금속</button>
           </div>
         </div>
       </div>
     </form>
 
     <div id="view">
-      <div class="ui-stack ui-stack--group" aria-hidden="true">
-        <span class="ui-skeleton ui-skeleton--title"></span>
-        <div class="ui-grid ui-grid--3"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
+      <div class="cherrie-stack cherrie-stack--group" aria-hidden="true">
+        <span class="cherrie-skeleton cherrie-skeleton--title"></span>
+        <div class="cherrie-grid cherrie-grid--3"><span class="cherrie-skeleton cherrie-skeleton--block"></span><span class="cherrie-skeleton cherrie-skeleton--block"></span><span class="cherrie-skeleton cherrie-skeleton--block"></span></div>
       </div>
-      <span class="ui-sr-only">불러오는 중</span>
+      <span class="cherrie-sr-only">불러오는 중</span>
     </div>
   </div>
 </main>

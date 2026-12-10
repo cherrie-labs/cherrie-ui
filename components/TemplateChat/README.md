@@ -16,16 +16,16 @@
 
 ## 쓰는 컴포넌트
 
-`AppShell`(사이드·상단 막대·서랍) · `SidebarNav`(묶음 제목) · `Chat`(날짜 구분·내 말·AI 답·근거·복사·입력 중 점) · `Markdown`(`ui-prose ui-prose--sm`, 접힌 `details`) · `CodeBlock` · `Composer`(붙이기·보내기·멈추기) · `Avatar` · `Text` · `Toast`.
+`AppShell`(사이드·상단 막대·서랍) · `SidebarNav`(묶음 제목) · `Chat`(날짜 구분·내 말·AI 답·근거·복사·입력 중 점) · `Markdown`(`cherrie-prose cherrie-prose--sm`, 접힌 `details`) · `CodeBlock` · `Composer`(붙이기·보내기·멈추기) · `Avatar` · `Text` · `Toast`.
 
 ## 행동
 
 - 처음 열면 대화의 바닥(가장 최근 답)으로 내려가 있다. 위를 읽는 동안 새 답이 오면 `Chat`이 「새 메시지」 단추만 띄운다.
 - 보내면 내 말이 바로 목록에 들어가고, 입력 칸은 「멈추기」로 바뀌며, AI 자리에 입력 중 점이 뜬다. 「멈추기」를 누르면 점을 지우고 입력 칸을 되돌린다.
-- 답을 기다리는 타이머는 하나만 둔다. `ui-composer:stop` 처리기는 한 번만 걸고 지금 타이머를 지운다. 보낼 때마다 처리기를 더하면 답이 끝나도 처리기가 남아 쌓인다.
+- 답을 기다리는 타이머는 하나만 둔다. `cherrie-composer:stop` 처리기는 한 번만 걸고 지금 타이머를 지운다. 보낼 때마다 처리기를 더하면 답이 끝나도 처리기가 남아 쌓인다.
 - 이 견본에는 답을 만드는 모델이 없다. 보낸 글에는 그 사실을 알리는 답 하나가 붙는다.
 - 도구 호출은 `<details>`다. 요약 줄(「README 두 개를 읽었습니다」)을 누르면 읽은 파일 목록이 펼쳐진다.
-- 근거 단추(`ui-chat__cite`)를 누르면 `ui-chat:cite`가 난다. 견본은 어느 문서를 열 자리인지 토스트로 알린다.
+- 근거 단추(`cherrie-chat__cite`)를 누르면 `cherrie-chat:cite`가 난다. 견본은 어느 문서를 열 자리인지 토스트로 알린다.
 
 ## 반응형
 
@@ -38,11 +38,11 @@
 
 ## 바꿔 쓸 때 지킬 것
 
-- 서식 있는 답은 `ui-chat__text`에 `ui-prose ui-prose--sm`을 함께 단다. 마크다운으로 받은 답이면 `Armatura.markdown.render`로 그린 노드를 넣는다.
+- 서식 있는 답은 `cherrie-chat__text`에 `cherrie-prose cherrie-prose--sm`을 함께 단다. 마크다운으로 받은 답이면 `Cherrie.markdown.render`로 그린 노드를 넣는다.
 - 도구 호출 요약은 한 일을 문장으로 쓴다(「파일 세 개를 읽었습니다」). 도구 이름만 적지 않는다.
 - AI 답에 근거가 없으면 근거 줄을 빼고, 근거가 없다고 글로 말한다(`Chat` 규칙).
 - 입력 칸 아래 안내는 실제로 지킬 수 있는 말만 쓴다. 정확도를 약속하지 않는다.
-- 시각은 한 꼴(`14:02`)로 쓰고, 날이 바뀌면 `ui-chat__day`로 가른다.
+- 시각은 한 꼴(`14:02`)로 쓰고, 날이 바뀌면 `cherrie-chat__day`로 가른다.
 
 ## 하지 말 것
 

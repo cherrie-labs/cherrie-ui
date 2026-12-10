@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-density="spacious" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="spacious" data-cherrie-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,117 +15,117 @@
 <!-- /에이전트용 짝 문서 -->
 <script src="assets/motion-init.js"></script>
 </head>
-<body class="ui-root" data-page="home">
+<body class="cherrie-root" data-page="home">
 <div id="shell-top"></div>
 
-<main id="main" tabindex="-1" class="ui-page" data-frame="bands">
+<main id="main" tabindex="-1" class="cherrie-page" data-frame="bands">
 
   <!-- 첫 화면: 가운데 정렬 제목, 핵심 상품 셋, 제품 화면 모형(아래쪽이 어두운 띠에 걸친다) -->
-  <section class="ui-band app-hero" aria-labelledby="hero-title">
-    <div class="ui-stack ui-stack--section">
-      <header class="app-hero__head ui-stack ui-stack--group">
-        <h1 class="ui-heading ui-heading--display-lg" id="hero-title">푸시 한 번에 배포하고<br>한 화면에서 지켜봅니다</h1>
-        <p class="ui-text ui-text--lg ui-text--muted">배포·모니터링·로그를 한 곳에서 씁니다.</p>
+  <section class="cherrie-band app-hero" aria-labelledby="hero-title">
+    <div class="cherrie-stack cherrie-stack--section">
+      <header class="app-hero__head cherrie-stack cherrie-stack--group">
+        <h1 class="cherrie-heading cherrie-heading--display-lg" id="hero-title">푸시 한 번에 배포하고<br>한 화면에서 지켜봅니다</h1>
+        <p class="cherrie-text cherrie-text--lg cherrie-text--muted">배포·모니터링·로그를 한 곳에서 씁니다.</p>
       </header>
-      <div class="ui-grid ui-grid--3" id="products"></div>
+      <div class="cherrie-grid cherrie-grid--3" id="products"></div>
       <figure class="app-showcase" aria-labelledby="mock-cap">
         <div class="app-showcase__strip" data-theme="dark" aria-hidden="true"></div>
         <div class="app-window" id="mock-window">
           <div class="app-window__bar" aria-hidden="true"><span class="app-window__dots"><i></i><i></i><i></i></span><span class="app-window__url">ttium.example/deploys</span></div>
           <div class="app-window__body" data-density="compact" inert>
-            <nav class="ui-sidebar app-mock__side" aria-label="모형 메뉴">
-              <p class="ui-sidebar__brand">띄움</p>
-              <div class="ui-sidebar__group">
-                <p class="ui-sidebar__group-title">프로젝트</p>
-                <ul class="ui-sidebar__list">
-                  <li><a class="ui-sidebar__item" href="#mock"><i class="ui-icon" data-icon="squares-four"></i><span class="ui-sidebar__label">개요</span></a></li>
-                  <li><a class="ui-sidebar__item" href="#mock" aria-current="page"><i class="ui-icon" data-icon="rocket-launch" data-weight="fill"></i><span class="ui-sidebar__label">배포</span></a></li>
-                  <li><a class="ui-sidebar__item" href="#mock"><i class="ui-icon" data-icon="chart-bar"></i><span class="ui-sidebar__label">모니터링</span></a></li>
-                  <li><a class="ui-sidebar__item" href="#mock"><i class="ui-icon" data-icon="list-bullets"></i><span class="ui-sidebar__label">로그</span></a></li>
+            <nav class="cherrie-sidebar app-mock__side" aria-label="모형 메뉴">
+              <p class="cherrie-sidebar__brand">띄움</p>
+              <div class="cherrie-sidebar__group">
+                <p class="cherrie-sidebar__group-title">프로젝트</p>
+                <ul class="cherrie-sidebar__list">
+                  <li><a class="cherrie-sidebar__item" href="#mock"><i class="cherrie-icon" data-icon="squares-four"></i><span class="cherrie-sidebar__label">개요</span></a></li>
+                  <li><a class="cherrie-sidebar__item" href="#mock" aria-current="page"><i class="cherrie-icon" data-icon="rocket-launch" data-weight="fill"></i><span class="cherrie-sidebar__label">배포</span></a></li>
+                  <li><a class="cherrie-sidebar__item" href="#mock"><i class="cherrie-icon" data-icon="chart-bar"></i><span class="cherrie-sidebar__label">모니터링</span></a></li>
+                  <li><a class="cherrie-sidebar__item" href="#mock"><i class="cherrie-icon" data-icon="list-bullets"></i><span class="cherrie-sidebar__label">로그</span></a></li>
                 </ul>
               </div>
-              <div class="ui-sidebar__group">
-                <p class="ui-sidebar__group-title">설정</p>
-                <ul class="ui-sidebar__list">
-                  <li><a class="ui-sidebar__item" href="#mock"><i class="ui-icon" data-icon="globe-simple"></i><span class="ui-sidebar__label">도메인</span></a></li>
-                  <li><a class="ui-sidebar__item" href="#mock"><i class="ui-icon" data-icon="lock-simple"></i><span class="ui-sidebar__label">비밀값</span></a></li>
-                  <li><a class="ui-sidebar__item" href="#mock"><i class="ui-icon" data-icon="users"></i><span class="ui-sidebar__label">팀</span></a></li>
+              <div class="cherrie-sidebar__group">
+                <p class="cherrie-sidebar__group-title">설정</p>
+                <ul class="cherrie-sidebar__list">
+                  <li><a class="cherrie-sidebar__item" href="#mock"><i class="cherrie-icon" data-icon="globe-simple"></i><span class="cherrie-sidebar__label">도메인</span></a></li>
+                  <li><a class="cherrie-sidebar__item" href="#mock"><i class="cherrie-icon" data-icon="lock-simple"></i><span class="cherrie-sidebar__label">비밀값</span></a></li>
+                  <li><a class="cherrie-sidebar__item" href="#mock"><i class="cherrie-icon" data-icon="users"></i><span class="cherrie-sidebar__label">팀</span></a></li>
                 </ul>
               </div>
             </nav>
-            <div class="app-mock__main ui-stack ui-stack--group" id="mock"></div>
+            <div class="app-mock__main cherrie-stack cherrie-stack--group" id="mock"></div>
           </div>
         </div>
-        <figcaption class="ui-sr-only" id="mock-cap">띄움 관리 화면의 배포 목록 예시. 최근 7일 배포를 서비스, 환경, 커밋, 상태, 소요 시간, 배포자, 시각과 함께 보여 줍니다.</figcaption>
+        <figcaption class="cherrie-sr-only" id="mock-cap">띄움 관리 화면의 배포 목록 예시. 최근 7일 배포를 서비스, 환경, 커밋, 상태, 소요 시간, 배포자, 시각과 함께 보여 줍니다.</figcaption>
       </figure>
     </div>
   </section>
 
   <!-- 부가 서비스 -->
-  <section class="ui-band" id="services" aria-labelledby="services-title">
-    <header class="ui-page-header" data-reveal>
-      <div class="ui-page-header__row"><h2 class="ui-page-header__title" id="services-title">부가 서비스</h2></div>
-      <p class="ui-page-header__desc">서비스를 띄우는 데 필요한 나머지를 같은 프로젝트 안에서 붙입니다.</p>
+  <section class="cherrie-band" id="services" aria-labelledby="services-title">
+    <header class="cherrie-page-header" data-reveal>
+      <div class="cherrie-page-header__row"><h2 class="cherrie-page-header__title" id="services-title">부가 서비스</h2></div>
+      <p class="cherrie-page-header__desc">서비스를 띄우는 데 필요한 나머지를 같은 프로젝트 안에서 붙입니다.</p>
     </header>
-    <div class="ui-grid ui-grid--4" id="service-grid" data-reveal-group></div>
+    <div class="cherrie-grid cherrie-grid--4" id="service-grid" data-reveal-group></div>
   </section>
 
   <!-- 강점(어두운 띠) + 누적 배포 수 -->
-  <section class="ui-band ui-band--subtle app-dark" data-theme="dark" id="why" aria-labelledby="why-title">
-    <header class="ui-page-header" data-reveal>
-      <div class="ui-page-header__row"><h2 class="ui-page-header__title" id="why-title">운영을 맡길 수 있는 기반</h2></div>
-      <p class="ui-page-header__desc">새벽 장애와 행사 날 트래픽을 기준으로 설계했습니다.</p>
+  <section class="cherrie-band cherrie-band--subtle app-dark" data-theme="dark" id="why" aria-labelledby="why-title">
+    <header class="cherrie-page-header" data-reveal>
+      <div class="cherrie-page-header__row"><h2 class="cherrie-page-header__title" id="why-title">운영을 맡길 수 있는 기반</h2></div>
+      <p class="cherrie-page-header__desc">새벽 장애와 행사 날 트래픽을 기준으로 설계했습니다.</p>
     </header>
-    <div class="ui-grid ui-grid--4 app-strengths" id="strengths" data-reveal-group></div>
+    <div class="cherrie-grid cherrie-grid--4 app-strengths" id="strengths" data-reveal-group></div>
     <div class="app-count" data-reveal>
-      <div class="ui-stack ui-stack--group">
-        <p class="ui-text ui-text--muted">띄움으로 한 누적 배포</p>
-        <h3 class="ui-heading ui-heading--1">배포, 아직 서버에 접속해서 하시나요?</h3>
-        <div><a class="ui-btn ui-btn--secondary ui-btn--lg" href="#start">회원가입</a></div>
+      <div class="cherrie-stack cherrie-stack--group">
+        <p class="cherrie-text cherrie-text--muted">띄움으로 한 누적 배포</p>
+        <h3 class="cherrie-heading cherrie-heading--1">배포, 아직 서버에 접속해서 하시나요?</h3>
+        <div><a class="cherrie-btn cherrie-btn--secondary cherrie-btn--lg" href="#start">회원가입</a></div>
       </div>
-      <p class="app-count__value"><span class="ui-sr-only">48,201,377번</span><span aria-hidden="true"><span class="app-count__num" id="count-num" data-value="48201377">48,201,377</span><span class="app-count__unit">번</span></span><span class="app-count__note">2026년 12월 4일 기준 · 예시 값</span></p>
+      <p class="app-count__value"><span class="cherrie-sr-only">48,201,377번</span><span aria-hidden="true"><span class="app-count__num" id="count-num" data-value="48201377">48,201,377</span><span class="app-count__unit">번</span></span><span class="app-count__note">2026년 12월 4일 기준 · 예시 값</span></p>
     </div>
   </section>
 
   <!-- 이용 사례 -->
-  <section class="ui-band" id="cases" aria-labelledby="cases-title">
-    <header class="ui-page-header" data-reveal>
-      <div class="ui-page-header__row"><h2 class="ui-page-header__title" id="cases-title">팀마다 이렇게 씁니다</h2></div>
-      <p class="ui-page-header__desc">같은 상품을 팀마다 다르게 묶습니다. 아래는 예시 흐름입니다.</p>
+  <section class="cherrie-band" id="cases" aria-labelledby="cases-title">
+    <header class="cherrie-page-header" data-reveal>
+      <div class="cherrie-page-header__row"><h2 class="cherrie-page-header__title" id="cases-title">팀마다 이렇게 씁니다</h2></div>
+      <p class="cherrie-page-header__desc">같은 상품을 팀마다 다르게 묶습니다. 아래는 예시 흐름입니다.</p>
     </header>
-    <div class="ui-grid ui-grid--4" id="case-grid" data-reveal-group></div>
+    <div class="cherrie-grid cherrie-grid--4" id="case-grid" data-reveal-group></div>
   </section>
 
   <!-- 소식: 공지 목록 + 릴리스 노트·블로그 카드 둘 -->
-  <section class="ui-band ui-band--subtle" id="news" aria-labelledby="news-title">
-    <header class="ui-page-header" data-reveal>
-      <div class="ui-page-header__row"><h2 class="ui-page-header__title" id="news-title">소식</h2></div>
+  <section class="cherrie-band cherrie-band--subtle" id="news" aria-labelledby="news-title">
+    <header class="cherrie-page-header" data-reveal>
+      <div class="cherrie-page-header__row"><h2 class="cherrie-page-header__title" id="news-title">소식</h2></div>
     </header>
-    <div class="ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top">
-      <section class="ui-grid__span-6 ui-section" aria-labelledby="notice-title" data-reveal>
-        <div class="ui-section__header">
-          <div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="notice-title">공지사항</h3></div></div>
-          <a class="ui-link ui-link--more" href="#news">전체 보기</a>
+    <div class="cherrie-grid cherrie-grid--12 cherrie-grid--gap-section cherrie-grid--top">
+      <section class="cherrie-grid__span-6 cherrie-section" aria-labelledby="notice-title" data-reveal>
+        <div class="cherrie-section__header">
+          <div class="cherrie-section__heading"><div class="cherrie-section__titleline"><h3 class="cherrie-section__title" id="notice-title">공지사항</h3></div></div>
+          <a class="cherrie-link cherrie-link--more" href="#news">전체 보기</a>
         </div>
         <div id="notices" aria-live="polite"></div>
       </section>
-      <section class="ui-grid__span-6 ui-section" aria-labelledby="posts-title">
-        <div class="ui-section__header">
-          <div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="posts-title">릴리스 노트와 블로그</h3></div></div>
+      <section class="cherrie-grid__span-6 cherrie-section" aria-labelledby="posts-title">
+        <div class="cherrie-section__header">
+          <div class="cherrie-section__heading"><div class="cherrie-section__titleline"><h3 class="cherrie-section__title" id="posts-title">릴리스 노트와 블로그</h3></div></div>
         </div>
-        <div class="ui-grid ui-grid--2" id="posts" data-reveal-group></div>
+        <div class="cherrie-grid cherrie-grid--2" id="posts" data-reveal-group></div>
       </section>
     </div>
   </section>
 
   <!-- 마무리 -->
-  <section class="ui-band app-cta" id="start" aria-labelledby="cta-title">
-    <div class="ui-stack ui-stack--block app-cta__inner" data-reveal>
-      <h2 class="ui-heading ui-heading--display" id="cta-title">오늘 푸시한 코드를 오늘 띄웁니다</h2>
-      <p class="ui-text ui-text--lg ui-text--muted">취미 요금제는 무료입니다. 카드 없이 저장소만 연결하면 됩니다.</p>
-      <div class="ui-cluster ui-cluster--item app-cta__actions">
-        <a class="ui-btn ui-btn--primary ui-btn--lg" href="service.html#api">무료로 시작하기</a>
-        <a class="ui-btn ui-btn--secondary ui-btn--lg" href="pricing.html">영업팀과 상담</a>
+  <section class="cherrie-band app-cta" id="start" aria-labelledby="cta-title">
+    <div class="cherrie-stack cherrie-stack--block app-cta__inner" data-reveal>
+      <h2 class="cherrie-heading cherrie-heading--display" id="cta-title">오늘 푸시한 코드를 오늘 띄웁니다</h2>
+      <p class="cherrie-text cherrie-text--lg cherrie-text--muted">취미 요금제는 무료입니다. 카드 없이 저장소만 연결하면 됩니다.</p>
+      <div class="cherrie-cluster cherrie-cluster--item app-cta__actions">
+        <a class="cherrie-btn cherrie-btn--primary cherrie-btn--lg" href="service.html#api">무료로 시작하기</a>
+        <a class="cherrie-btn cherrie-btn--secondary cherrie-btn--lg" href="pricing.html">영업팀과 상담</a>
       </div>
     </div>
   </section>

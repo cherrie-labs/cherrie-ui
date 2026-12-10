@@ -9,10 +9,10 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-32); max-width: var(--bp-md); margin-inline: auto; }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-12); }
-  .pv-row { display: flex; gap: var(--space-8); margin-top: var(--space-16); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-stack { display: grid; gap: var(--cherrie-space-32); max-width: var(--cherrie-bp-md); margin-inline: auto; }
+  .pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); margin-bottom: var(--cherrie-space-12); }
+  .pv-row { display: flex; gap: var(--cherrie-space-8); margin-top: var(--cherrie-space-16); }
   @media (min-width: 600px) { .pv-v { max-width: 280px; margin-inline: auto; } }
 </style>
 <!-- 에이전트용 짝 문서 -->
@@ -20,61 +20,61 @@
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-stack">
   <div data-example="가로">
     <div class="pv-cap">가로 — 「다음」「이전」으로 단계를 옮긴다</div>
-  <ol class="ui-stepper" data-ui="stepper" id="stp">
-    <li class="ui-stepper__step" data-state="done">
-      <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">1</span><svg class="ui-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
-      <span class="ui-stepper__body"><span class="ui-stepper__title">계정 만들기<span class="ui-sr-only ui-stepper__status"> (완료)</span></span><span class="ui-stepper__desc">이메일과 비밀번호</span></span>
+  <ol class="cherrie-stepper" data-cherrie="stepper" id="stp">
+    <li class="cherrie-stepper__step" data-state="done">
+      <span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">1</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+      <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">계정 만들기<span class="cherrie-sr-only cherrie-stepper__status"> (완료)</span></span><span class="cherrie-stepper__desc">이메일과 비밀번호</span></span>
     </li>
-    <li class="ui-stepper__step" aria-current="step">
-      <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">2</span><svg class="ui-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
-      <span class="ui-stepper__body"><span class="ui-stepper__title">정보 입력<span class="ui-sr-only ui-stepper__status"> (진행 중)</span></span><span class="ui-stepper__desc">이름과 연락처</span></span>
+    <li class="cherrie-stepper__step" aria-current="step">
+      <span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">2</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+      <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">정보 입력<span class="cherrie-sr-only cherrie-stepper__status"> (진행 중)</span></span><span class="cherrie-stepper__desc">이름과 연락처</span></span>
     </li>
-    <li class="ui-stepper__step">
-      <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">3</span><svg class="ui-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
-      <span class="ui-stepper__body"><span class="ui-stepper__title">결제 수단<span class="ui-sr-only ui-stepper__status"> (예정)</span></span><span class="ui-stepper__desc">카드 등록</span></span>
+    <li class="cherrie-stepper__step">
+      <span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">3</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+      <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">결제 수단<span class="cherrie-sr-only cherrie-stepper__status"> (예정)</span></span><span class="cherrie-stepper__desc">카드 등록</span></span>
     </li>
-    <li class="ui-stepper__step">
-      <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">4</span><svg class="ui-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
-      <span class="ui-stepper__body"><span class="ui-stepper__title">완료<span class="ui-sr-only ui-stepper__status"> (예정)</span></span><span class="ui-stepper__desc">시작할 준비</span></span>
+    <li class="cherrie-stepper__step">
+      <span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">4</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+      <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">완료<span class="cherrie-sr-only cherrie-stepper__status"> (예정)</span></span><span class="cherrie-stepper__desc">시작할 준비</span></span>
     </li>
   </ol>
     <div class="pv-row pv-control">
-      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="prev">이전</button>
-      <button type="button" class="ui-btn ui-btn--primary ui-btn--sm" id="next">다음</button>
+      <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="prev">이전</button>
+      <button type="button" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm" id="next">다음</button>
     </div>
   </div>
   <div class="pv-v" data-example="세로">
     <div class="pv-cap">세로</div>
-  <ol class="ui-stepper ui-stepper--vertical" data-ui="stepper">
-    <li class="ui-stepper__step" data-state="done">
-      <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">1</span><svg class="ui-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
-      <span class="ui-stepper__body"><span class="ui-stepper__title">계정 만들기<span class="ui-sr-only ui-stepper__status"> (완료)</span></span><span class="ui-stepper__desc">이메일과 비밀번호</span></span>
+  <ol class="cherrie-stepper cherrie-stepper--vertical" data-cherrie="stepper">
+    <li class="cherrie-stepper__step" data-state="done">
+      <span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">1</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+      <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">계정 만들기<span class="cherrie-sr-only cherrie-stepper__status"> (완료)</span></span><span class="cherrie-stepper__desc">이메일과 비밀번호</span></span>
     </li>
-    <li class="ui-stepper__step" data-state="done">
-      <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">2</span><svg class="ui-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
-      <span class="ui-stepper__body"><span class="ui-stepper__title">정보 입력<span class="ui-sr-only ui-stepper__status"> (완료)</span></span><span class="ui-stepper__desc">이름과 연락처</span></span>
+    <li class="cherrie-stepper__step" data-state="done">
+      <span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">2</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+      <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">정보 입력<span class="cherrie-sr-only cherrie-stepper__status"> (완료)</span></span><span class="cherrie-stepper__desc">이름과 연락처</span></span>
     </li>
-    <li class="ui-stepper__step" aria-current="step">
-      <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">3</span><svg class="ui-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
-      <span class="ui-stepper__body"><span class="ui-stepper__title">결제 수단<span class="ui-sr-only ui-stepper__status"> (진행 중)</span></span><span class="ui-stepper__desc">카드 등록</span></span>
+    <li class="cherrie-stepper__step" aria-current="step">
+      <span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">3</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+      <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">결제 수단<span class="cherrie-sr-only cherrie-stepper__status"> (진행 중)</span></span><span class="cherrie-stepper__desc">카드 등록</span></span>
     </li>
-    <li class="ui-stepper__step">
-      <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">4</span><svg class="ui-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
-      <span class="ui-stepper__body"><span class="ui-stepper__title">완료<span class="ui-sr-only ui-stepper__status"> (예정)</span></span><span class="ui-stepper__desc">시작할 준비</span></span>
+    <li class="cherrie-stepper__step">
+      <span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">4</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+      <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">완료<span class="cherrie-sr-only cherrie-stepper__status"> (예정)</span></span><span class="cherrie-stepper__desc">시작할 준비</span></span>
     </li>
   </ol>
   </div>
 </div>
 <script>
   const el = document.getElementById('stp');
-  document.getElementById('next').addEventListener('click', () => { Armatura.stepper.set(el, Armatura.stepper.get(el) + 1); sync(); });
-  document.getElementById('prev').addEventListener('click', () => { Armatura.stepper.set(el, Armatura.stepper.get(el) - 1); sync(); });
+  document.getElementById('next').addEventListener('click', () => { Cherrie.stepper.set(el, Cherrie.stepper.get(el) + 1); sync(); });
+  document.getElementById('prev').addEventListener('click', () => { Cherrie.stepper.set(el, Cherrie.stepper.get(el) - 1); sync(); });
   function sync() {
-    const i = Armatura.stepper.get(el);
+    const i = Cherrie.stepper.get(el);
     document.getElementById('prev').disabled = i <= 0;
     document.getElementById('next').disabled = i >= 4;
   }

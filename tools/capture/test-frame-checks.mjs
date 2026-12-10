@@ -21,7 +21,7 @@ const only = (r, category) => r.warnings.filter(w => w.category === category);
   const files = [
     await f('high.css', '.a { position: relative; z-index: 10; }'),
     await f('open.css', '.b { position: relative; z-index: 2; }'),
-    await f('token.css', '.c { position: sticky; z-index: var(--z-head); }'),
+    await f('token.css', '.c { position: sticky; z-index: var(--cherrie-z-head); }'),
     await f('closed.css', '.d { isolation: isolate; } .d__x { position: relative; z-index: 1; }'),
     await f('comment.css', '/* z-index: 50 은 예전 값 */ .e { z-index: auto; }'),
   ];
@@ -38,14 +38,14 @@ try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
   const run = async (body, width = 1200) => {
     await page.setViewportSize({ width, height: 800 });
-    await page.setContent(`<!doctype html><html lang="ko" data-theme="light" data-density="regular"><style>${css}</style><body class="ui-root">${body}</body></html>`);
+    await page.setContent(`<!doctype html><html lang="ko" data-theme="light" data-density="regular"><style>${css}</style><body class="cherrie-root">${body}</body></html>`);
     return page.evaluate(auditFrame);
   };
-  const lines = (inner, attrs = '') => `<div class="ui-lines" data-pad="0"${attrs}>${inner}</div>`;
-  const head = (extra = '', linesAttrs = '') => `<header data-region="head" data-line="bottom"${extra}>${lines('<div style="display:flex;justify-content:space-between;min-block-size:var(--bar);align-items:center"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-frame-open popovertarget="n" aria-label="메뉴">≡</button><p>제목</p><button class="ui-btn ui-btn--sm">동작</button></div>', linesAttrs)}</header>`;
+  const lines = (inner, attrs = '') => `<div class="cherrie-lines" data-pad="0"${attrs}>${inner}</div>`;
+  const head = (extra = '', linesAttrs = '') => `<header data-region="head" data-line="bottom"${extra}>${lines('<div style="display:flex;justify-content:space-between;min-block-size:var(--cherrie-bar);align-items:center"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-frame-open popovertarget="n" aria-label="메뉴">≡</button><p>제목</p><button class="cherrie-btn cherrie-btn--sm">동작</button></div>', linesAttrs)}</header>`;
   const nav = (extra = '') => `<nav data-region="nav" id="n" popover data-surface="side"${extra}><p>탐색</p></nav>`;
-  const main = (inner = '<p>본문</p>', linesAttrs = '') => `<main data-region="main">${`<div class="ui-lines"${linesAttrs}>${inner}</div>`}</main>`;
-  const app = ({ h = head(), n = nav(), m = main(), extra = '' } = {}) => `<div class="ui-frame" data-arrange="app" data-scroll="regions"${extra}>${h}${n}${m}</div>`;
+  const main = (inner = '<p>본문</p>', linesAttrs = '') => `<main data-region="main">${`<div class="cherrie-lines"${linesAttrs}>${inner}</div>`}</main>`;
+  const app = ({ h = head(), n = nav(), m = main(), extra = '' } = {}) => `<div class="cherrie-frame" data-arrange="app" data-scroll="regions"${extra}>${h}${n}${m}</div>`;
 
   // ── 영역 겹침 ──
   let r = await run(app());
@@ -53,18 +53,18 @@ try {
   assert.equal(r.checked.frames, 1);
   r = await run(app({ m: `<main data-region="main" style="margin-inline-start:-120px">${lines('<p>본문</p>')}</main>` }));
   assert(only(r, '영역 겹침').some(w => /nav.*main|main.*nav/.test(w.message)), '본문 영역이 탐색 칸 위로 120px 밀려 들어감: ' + JSON.stringify(r.warnings));
-  const read = (inner, asideExtra = '') => `<div class="ui-frame" data-arrange="read" data-scroll="page"><main data-region="main">${lines(inner)}</main><aside data-region="aside"${asideExtra}><p>목차</p></aside></div>`;
+  const read = (inner, asideExtra = '') => `<div class="cherrie-frame" data-arrange="read" data-scroll="page"><main data-region="main">${lines(inner)}</main><aside data-region="aside"${asideExtra}><p>목차</p></aside></div>`;
   r = await run(read('<div style="inline-size:1600px;block-size:40px;background:#ccc"></div>'));
   assert(only(r, '영역 겹침').some(w => /넘어 들어간다/.test(w.message)), '본문 영역의 넓은 견본이 옆 칸으로 넘어감: ' + JSON.stringify(r.warnings));
-  r = await run(`<div class="ui-frame" data-arrange="read"><main data-region="main">${lines('<p>본문 첫 줄</p><p>본문 둘째 줄</p>')}</main><aside data-region="aside" style="grid-row: 1; grid-column: 3; block-size: 0; margin: 0"><nav style="inline-size: 200px; block-size: 80px; background: #eee">목차</nav></aside></div>`);
+  r = await run(`<div class="cherrie-frame" data-arrange="read"><main data-region="main">${lines('<p>본문 첫 줄</p><p>본문 둘째 줄</p>')}</main><aside data-region="aside" style="grid-row: 1; grid-column: 3; block-size: 0; margin: 0"><nav style="inline-size: 200px; block-size: 80px; background: #eee">목차</nav></aside></div>`);
   assert(only(r, '영역 겹침').some(w => /aside.*main|넘어 들어간다/.test(w.message)), '높이 0 으로 접힌 옆 칸의 목차가 본문 위에 그려짐(WebKit 16.4 의 내려온 목차): ' + JSON.stringify(r.warnings));
   r = await run(read('<p>짧은 본문</p>'));
   assert.equal(only(r, '영역 겹침').length, 0, '읽는 틀 기본');
-  r = await run(`<div class="ui-frame" data-scroll="regions">${head()}<main data-region="main">${lines('<p>목록</p>')}</main><aside data-region="aside" data-fold="over" data-surface="base"><p>상세</p></aside></div>`, 900);
+  r = await run(`<div class="cherrie-frame" data-scroll="regions">${head()}<main data-region="main">${lines('<p>목록</p>')}</main><aside data-region="aside" data-fold="over" data-surface="base"><p>상세</p></aside></div>`, 900);
   assert.equal(only(r, '영역 겹침').length, 0, '1024 미만에서 본문 위에 뜬 옆 칸(over)은 겹침이 아니다: ' + JSON.stringify(r.warnings));
-  r = await run(`<div class="ui-page-shell"><div class="ui-page-shell__nav"><p>탐색</p></div><div class="ui-page" style="margin-inline-start:-80px"><p>쪽</p></div></div>`);
+  r = await run(`<div class="cherrie-page-shell"><div class="cherrie-page-shell__nav"><p>탐색</p></div><div class="cherrie-page" style="margin-inline-start:-80px"><p>쪽</p></div></div>`);
   assert(only(r, '영역 겹침').length >= 1, '옛 왼쪽 탐색 틀: 쪽이 탐색 칸 위로 밀림');
-  r = await run(`<div class="ui-page-shell"><div class="ui-page-shell__nav"><p>탐색</p></div><div class="ui-page"><p>쪽</p></div></div>`);
+  r = await run(`<div class="cherrie-page-shell"><div class="cherrie-page-shell__nav"><p>탐색</p></div><div class="cherrie-page"><p>쪽</p></div></div>`);
   assert.equal(only(r, '영역 겹침').length, 0, '옛 왼쪽 탐색 틀 기본');
 
   // ── 접기 일치 ──
@@ -72,21 +72,21 @@ try {
   assert.equal(only(r, '접기 일치').length, 0, '700: 탐색 칸 숨음 + 메뉴 단추 보임: ' + JSON.stringify(r.warnings));
   r = await run(app({ h: head().replace('data-frame-open', 'data-frame-open style="display:inline-flex"') }));
   assert(only(r, '접기 일치').some(w => /함께 보인다/.test(w.message)), '1200: 메뉴 단추가 탐색 칸과 함께 보임');
-  r = await run(app({ h: head().replace(/<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-frame-open[^>]*>≡<\/button>/, '') }), 700);
+  r = await run(app({ h: head().replace(/<button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-frame-open[^>]*>≡<\/button>/, '') }), 700);
   assert(only(r, '접기 일치').some(w => /여는 메뉴 단추가 없다/.test(w.message)), '700: 탐색 칸이 숨었는데 메뉴 단추 없음');
   r = await run(app({ n: nav(' data-fold-at="lg"') }), 900);
   assert.equal(only(r, '접기 일치').length, 0, 'data-fold-at="lg" 900: 접힘이 맞다: ' + JSON.stringify(r.warnings));
-  r = await run(`<style>@container ui-frame (max-width: 1023.98px) { .ui-frame > [data-region=nav][popover]:not(:popover-open) { display: block; } .ui-frame [data-frame-open] { display: none; } }</style>` + app({ n: nav(' data-fold-at="lg"') }), 900);
+  r = await run(`<style>@container cherrie-frame (max-width: 1023.98px) { .cherrie-frame > [data-region=nav][popover]:not(:popover-open) { display: block; } .cherrie-frame [data-frame-open] { display: none; } }</style>` + app({ n: nav(' data-fold-at="lg"') }), 900);
   assert(only(r, '접기 일치').some(w => /접는 폭은 1024px/.test(w.message)), '막대와 칸은 서로 맞지만 접는 폭이 틀렸다: ' + JSON.stringify(r.warnings));
-  r = await run(`<header class="ui-top-nav"><div class="ui-top-nav__inner"><a class="ui-top-nav__brand" href="#">상표</a><nav class="ui-top-nav__links"><a class="ui-top-nav__link" href="#">하나</a></nav><button class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" style="display:inline-flex" aria-label="메뉴">≡</button></div></header>`);
+  r = await run(`<header class="cherrie-top-nav"><div class="cherrie-top-nav__inner"><a class="cherrie-top-nav__brand" href="#">상표</a><nav class="cherrie-top-nav__links"><a class="cherrie-top-nav__link" href="#">하나</a></nav><button class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-top-nav__toggle" style="display:inline-flex" aria-label="메뉴">≡</button></div></header>`);
   assert(only(r, '접기 일치').some(w => /TopNav/.test(w.message)), '옛 TopNav: 링크 줄과 메뉴 단추가 함께 보임');
 
   // ── 뜬 면이 맨 위 ──
-  r = await run(`<div class="ui-toast-region" style="z-index:1"><div class="ui-toast" style="animation:none"><div class="ui-toast__body"><p class="ui-toast__text">저장했습니다</p></div></div></div><div style="position:fixed;inset:0;z-index:5;background:rgb(0 0 0 / .2)"></div>`);
+  r = await run(`<div class="cherrie-toast-region" style="z-index:1"><div class="cherrie-toast" style="animation:none"><div class="cherrie-toast__body"><p class="cherrie-toast__text">저장했습니다</p></div></div></div><div style="position:fixed;inset:0;z-index:5;background:rgb(0 0 0 / .2)"></div>`);
   assert(only(r, '뜬 면이 맨 위').length === 1, '막(z-index 5) 밑에 깔린 토스트 자리: ' + JSON.stringify(r.warnings));
-  r = await run(`<div class="ui-stack"><div class="ui-toast" style="animation:none"><div class="ui-toast__body"><p class="ui-toast__text">흐름 안 견본</p></div></div></div><div inert style="position:relative"><span class="ui-tooltip" style="opacity:1">inert 안</span></div>`);
+  r = await run(`<div class="cherrie-stack"><div class="cherrie-toast" style="animation:none"><div class="cherrie-toast__body"><p class="cherrie-toast__text">흐름 안 견본</p></div></div></div><div inert style="position:relative"><span class="cherrie-tooltip" style="opacity:1">inert 안</span></div>`);
   assert.equal(r.checked.floats, 0, '흐름 안 토스트 견본과 inert 안 말풍선은 뜬 면으로 세지 않는다: ' + JSON.stringify(r));
-  await page.setContent(`<!doctype html><html data-theme="light"><style>${css}</style><body class="ui-root"><div style="position:fixed;inset:0;z-index:9999;background:#eee"></div><div id="m" class="ui-menu" popover><button class="ui-menu__item">하나</button></div></body></html>`);
+  await page.setContent(`<!doctype html><html data-theme="light"><style>${css}</style><body class="cherrie-root"><div style="position:fixed;inset:0;z-index:9999;background:#eee"></div><div id="m" class="cherrie-menu" popover><button class="cherrie-menu__item">하나</button></div></body></html>`);
   await page.evaluate(() => document.getElementById('m').showPopover());
   r = await page.evaluate(auditFrame);
   assert.equal(only(r, '뜬 면이 맨 위').length, 0, '최상위 층의 popover 는 z-index 9999 막 위에 선다: ' + JSON.stringify(r.warnings));
@@ -98,8 +98,8 @@ try {
   assert.equal(r.checked.lines, 1);
   r = await run(app({ h: head('', ' style="padding-inline-start:24px"') }));
   assert(only(r, '선 맞춤').some(w => /왼쪽 24px/.test(w.message)), '머리 줄만 24px 들어감: ' + JSON.stringify(r.warnings));
-  r = await run(app({ m: main('<p>폼</p>', ' style="--lines-max: 400px"') }));
-  assert.equal(r.checked.lines, 0, '본문 줄을 일부러 좁힌 틀(--lines-max)은 견주지 않는다');
+  r = await run(app({ m: main('<p>폼</p>', ' style="--cherrie-lines-max: 400px"') }));
+  assert.equal(r.checked.lines, 0, '본문 줄을 일부러 좁힌 틀(--cherrie-lines-max)은 견주지 않는다');
   console.log('PASS: 틀 검사 — 날 z-index 양성 2·음성 3, 영역 겹침 양성 4·음성 4, 접기 일치 양성 4·음성 2, 뜬 면이 맨 위 양성 1·음성 2, 선 맞춤 양성 1·음성 2');
 
   // ── 조립법 접기 훑기: 700~1100, 1px ──
@@ -155,7 +155,7 @@ try {
     await page.setViewportSize({ width, height: 800 });
     await page.goto(pathToFileURL(path.join(root, 'examples/layouts/mail.html')).href);
     await page.waitForTimeout(300);
-    await page.locator('.ui-skip').focus();
+    await page.locator('.cherrie-skip').focus();
     await page.keyboard.press('Enter');
     await page.waitForTimeout(100);
     const got = await page.evaluate(() => {
