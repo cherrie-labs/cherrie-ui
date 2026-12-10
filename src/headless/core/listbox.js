@@ -29,6 +29,7 @@ export function navigate(key, current, count, o = {}) {
   const vertical = o.vertical !== false, horizontal = !!o.horizontal;
   if (count <= 0) return null;
   const last = count - 1;
+  /** @param {number} d */
   const step = d => {
     if (current < 0) return d > 0 ? 0 : last;
     const n = current + d;
@@ -51,7 +52,7 @@ export const TYPEAHEAD_MS = 600;
 const TYPEAHEAD_TIMER = "typeahead";
 const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
 
-/** 한글 음절의 첫소리. 음절이 아니면 그 글자 */
+/** 한글 음절의 첫소리. 음절이 아니면 그 글자 @param {string} ch */
 function initial(ch) {
   const c = ch.charCodeAt(0) - 0xac00;
   return c >= 0 && c < 11172 ? CHO[Math.floor(c / 588)] : ch;
@@ -71,7 +72,8 @@ export function startsWithText(label, q, korean = true) {
   return true;
 }
 
-/** 글자 하나로 치는 키인가(Space·조합 키·수정 키 조합은 아니다) */
+/** 글자 하나로 치는 키인가(Space·조합 키·수정 키 조합은 아니다)
+ * @param {unknown} key @param {{ altKey?: boolean, ctrlKey?: boolean, metaKey?: boolean }} [ev] */
 export const isTypeKey = (key, ev = {}) => typeof key === "string" && key.length === 1 && key !== " " && !ev.altKey && !ev.ctrlKey && !ev.metaKey;
 
 /**
@@ -127,12 +129,13 @@ export function typeahead(buffer, ch, labels, current, fx, o = {}) {
  *   runs: 묶음을 이름으로 모으지 않고 받은 차례 그대로 이어진 것끼리 묶는다(원본 select 의 optgroup 사이에 낀 option 은 그 자리에 선다)
  */
 
-/** 일치 구간을 나눈 VNode(일치한 곳은 data-cherrie-part="hit") */
+/** 일치 구간을 나눈 VNode(일치한 곳은 data-cherrie-part="hit")
+ * @param {string} label @param {string | undefined} q @param {string} [tag] @returns {Array<VNode | string>} */
 export function hitNodes(label, q, tag = "b") {
   return splitHit(label, q || "").filter(p => p.text).map((p, i) => (p.hit ? { tag, key: `hit${i}`, attrs: { "data-cherrie-part": "hit" }, children: [p.text] } : p.text));
 }
 
-/** 상태 행(불러오는 중·결과 없음). 고를 수 없다 */
+/** 상태 행(불러오는 중·결과 없음). 고를 수 없다 @param {string} text @param {boolean} spinner @returns {VNode} */
 export function statusRow(text, spinner) {
   /** @type {Array<VNode | string>} */
   const kids = spinner ? [{ tag: "span", key: "spin", attrs: { "data-cherrie-part": "spinner", "aria-hidden": "true" } }] : [];
@@ -182,19 +185,22 @@ export function listboxNodes(d) {
 
   /** @type {Array<VNode | string>} */
   const out = [];
+  /** @type {string[]} */
   const order = [];
+  /** @type {Map<string, ListOption[]>} */
   const byGroup = new Map();
+  /** @type {{ g: string, k: string } | null} */
   let last = null;
   d.items.forEach(opt => {
     const g = opt.group || "";
     // runs: 이어진 같은 묶음만 한 덩이(차례가 원본 그대로다). 아니면 이름마다 한 덩이(처음 나온 차례)
     const k = d.runs ? (last && last.g === g ? last.k : `${order.length}`) : g;
     if (!byGroup.has(k)) { byGroup.set(k, []); order.push(k); }
-    byGroup.get(k).push(opt);
+    /** @type {ListOption[]} */ (byGroup.get(k)).push(opt);
     last = { g, k };
   });
   order.forEach((k, gi) => {
-    const list = byGroup.get(k);
+    const list = /** @type {ListOption[]} */ (byGroup.get(k));
     const g = list[0].group || "";
     const nodes = list.map(optionNode);
     if (!g) { out.push(...nodes); return; }
