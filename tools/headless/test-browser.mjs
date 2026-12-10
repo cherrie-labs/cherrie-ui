@@ -15,6 +15,7 @@ import { createServer } from './serve.mjs';
 import { harness, SCENARIOS } from './scenarios.mjs';
 import { checkFormOwner } from './input/form-owner.mjs';
 import { checkIme } from './input/ime.mjs';
+import { reviewChecks } from './review-checks.mjs';
 
 const shotsArg = process.argv.indexOf('--shots');
 const shotsDir = shotsArg > 0 ? process.argv[shotsArg + 1] : null;
@@ -35,6 +36,29 @@ try {
   for (const [component, scenario] of Object.entries(SCENARIOS)) {
     if (!only || only.includes(component)) results.push(await compare(component, scenario));
   }
+
+  // 양성 대조: 대응표에서 부위 하나의 클래스를 지우면 견주기가 실패해야 한다(클래스 자국이 동어반복이 아님을 보인다)
+  const control = [];
+  // 부품마다 한 줄: [장면, 지울 부위(<부품>.<부위>), 돌릴 걸음 수]. 지울 부위는 첫 몇 걸음 안에 보이는 것
+  const CONTROLS = [
+    ['Combobox', 'combobox.option', 2],
+    ['MultiSelect', 'multi-select.tag', 3],
+    ['Select', 'select.option', 2],
+    // Toolbar: 디자인 묶음이 클래스를 다는 곳은 코어가 만드는 더보기 묶음뿐이다(칸·묶음의 클래스는 작성자 마크업에 있다). 좁게 한 걸음(14)에서 보인다
+    ['Toolbar', 'toolbar.more', 14],
+    // ContextMenu 는 없다: 그 클래스는 모두 작성자 마크업에서 오고 코어가 그려 대응표 클래스를 받는 요소가 없다
+    ['CommandPalette', 'command-palette.item-next', 1],
+    // List·RowList·TreeList 는 없다: 클래스가 모두 작성자 마크업에 있고 코어가 그려 대응표 클래스를 받는 요소가 없다
+  ];
+  for (const [component, drop, n] of CONTROLS) {
+    if (only && !only.includes(component)) continue;
+    if (!SCENARIOS[component]) continue;  // 이 갈래에 아직 없는 부품
+    const r = await compare(component, SCENARIOS[component].slice(0, n).map(([l, a, o = {}]) => [l, a, { ...o, shot: false }]), { after: `/components/${component}/headless.html?drop=${drop}` });
+    const caught = r.diffs.some(d => d.step === '끝');
+    control.push(`${drop}: ${caught ? '잡음' : '못 잡음'}`);
+    assert.ok(caught, `양성 대조: 대응표에서 ${drop} 의 클래스를 지웠는데 견주기가 못 잡는다`);
+  }
+  if (control.length) console.log(`PASS: 양성 대조 — 대응표 부위 클래스를 지우면 클래스 자국 견주기가 실패한다(${control.join(', ')})`);
 
   // 클래스 없는 맨 쪽
   const bare = await open('/tools/headless/bare.html');
@@ -99,6 +123,8 @@ try {
   await p.close();
 
   // ── 보고 ──
+  // 캡처 허용: 「부품/걸음 이름」 → { visible, why }. 원인을 확인하기 전에는 아무것도 적지 않는다(React 쪽 SHOT_ALLOW 와 같은 꼴)
+  const SHOT_ALLOW = {};
   let failed = false;
   for (const r of results) {
     const errs = [...r.errors.before.map(e => `옛: ${e}`), ...r.errors.after.map(e => `새: ${e}`)];
@@ -113,7 +139,9 @@ try {
     for (const d of r.intended) console.log(`  의도한 차이 ${d.step}. ${d.label} — ${d.key}: ${d.why}`);
     for (const s of r.shots) {
       console.log(`  캡처 「${s.label}」: 다른 화소 ${s.changedPixels} (${s.percent}%), 그 가운데 2 단계 넘게 다른 화소 ${s.visible}`);
-      if (s.visible > 0) failed = true;
+      const allow = SHOT_ALLOW[`${r.component}/${s.label}`];
+      if (allow && s.visible <= allow.visible) console.log(`    허용: ${allow.why}`);
+      else if (s.visible > 0) failed = true;
     }
     errs.forEach(e => { console.log(`  콘솔: ${e}`); failed = true; });
   }
@@ -133,6 +161,8 @@ try {
   assert.deepEqual(bareResult.cbOut, { out: 'busan', hidden: 'busan', name: 'city' });
   assert.deepEqual(bareResult.errors, []);
   console.log('PASS: 맨 쪽 — 클래스 0개로 대화상자·위험 확인·서랍 쌓기·메뉴·콤보박스가 동작한다');
+  // 반대 검토(PR #107)에서 나온 결함: 샘플 사이트·저장소 전체·연결 층
+  for (const [ok, msg] of await reviewChecks({ open })) { console.log(`${ok ? 'PASS' : '  ✗ FAIL'}: 검토 — ${msg}`); if (!ok) failed = true; }
   if (failed) { console.log('\nFAIL: 지금 미리보기와 다른 곳이 있다'); process.exitCode = 1; }
   else console.log('PASS: 세 부품(+서랍) 미리보기와 동작·캡처가 같다');
 } finally {

@@ -3,7 +3,7 @@
 // data-cherrie 는 장면 선택자와 관찰이 미리보기와 같게 읽도록 다는 표시다. React 에서 동작에 쓰이지 않는다.
 // 칸·선택 상자·체크 상자·단추는 이 부품의 것이 아니라 정적 마크업이다(각 부품의 클래스).
 import * as React from 'react';
-import { FormLayout, icon } from '../../../../src/react/index.js';
+import { FormLayout, Select as SSelect, icon } from '../../../../src/react/index.js';
 import { useDemoApi } from './api.js';
 
 const { useState, useEffect } = React;
@@ -27,25 +27,24 @@ function Check({ label, defaultChecked }) {
   );
 }
 
-/** 붙은 뒤에야 참. 서버 그리기·수화 첫 그리기에서는 거짓이다 */
-function useMounted() {
-  const [on, set] = useState(false);
-  useEffect(() => set(true), []);
-  return on;
-}
 
 /**
- * 선택 상자(정적 마크업). Control 이면 요약의 순서·링크 이동 대상이 된다.
- * 아직 옮기지 않은 Select 의 옛 스크립트(legacy.js)가 서버 HTML 의 select 를 수화 전에 바꿔 수화가 어긋나므로, 붙은 뒤에 그린다
+ * 이름표와 선택 상자: Select 부품(#107 이 헤드리스로 옮겼다)의 비제어 원본. Control 이면 한 요소(원본 select)가
+ * FormLayout 의 칸 부위도 함께 맡아 요약의 순서·링크 이동 대상이 된다(DateTimeInput 쪽과 같은 as 잇기)
  */
-function Select({ id, options, control }) {
-  const Tag = control ? FormLayout.Control : 'select';
-  if (!useMounted()) return null;
+function Select({ id, label, options, control }) {
+  const opts = options.map(o => <SSelect.Option key={o}>{o}</SSelect.Option>);
+  // 이름표는 Select 의 Label 부위로 둔다. 트리거가 aria-labelledby 로 이 이름표를 가리킨다(미리보기의 <label for> 와 같다)
   return (
-    <div className="cherrie-select-wrap">
-      <Tag {...(control ? { as: 'select' } : {})} className="cherrie-select" id={id}>{options.map(o => <option key={o}>{o}</option>)}</Tag>
-      {icon('caret-down')}
-    </div>
+    <SSelect ids={{ source: id }}>
+      <SSelect.Label className="cherrie-field__label" htmlFor={id}>{label}</SSelect.Label>
+      <SSelect.Root>
+        {control
+          ? <FormLayout.Control as={SSelect.Source} id={id} defaultValue={options[0]}>{opts}</FormLayout.Control>
+          : <SSelect.Source id={id} defaultValue={options[0]}>{opts}</SSelect.Source>}
+        {icon('caret-down')}
+      </SSelect.Root>
+    </SSelect>
   );
 }
 
@@ -104,10 +103,8 @@ function ProfileForm() {
             <div className="cherrie-field__error" id="fl-mail-e" hidden={!bad['fl-mail']}>{icon('warning-circle')}<span>올바른 이메일 주소를 입력해 주세요.</span></div>
           </div>
           <FormLayout.Row>
-            <div className="cherrie-field"><label className="cherrie-field__label" htmlFor="fl-role">역할</label>
-              <Select id="fl-role" options={['편집자', '관리자', '보기 전용']} control /></div>
-            <div className="cherrie-field"><label className="cherrie-field__label" htmlFor="fl-tz">시간대</label>
-              <Select id="fl-tz" options={['서울 (UTC+9)', '도쿄 (UTC+9)', '런던 (UTC+0)']} control /></div>
+            <div className="cherrie-field"><Select label="역할" id="fl-role" options={['편집자', '관리자', '보기 전용']} control /></div>
+            <div className="cherrie-field"><Select label="시간대" id="fl-tz" options={['서울 (UTC+9)', '도쿄 (UTC+9)', '런던 (UTC+0)']} control /></div>
           </FormLayout.Row>
         </FormLayout.Group>
         <FormLayout.Group>
@@ -144,8 +141,7 @@ function DensityForm({ density }) {
         <FormLayout.Group>
           <FormLayout.Legend>권한</FormLayout.Legend>
           <FormLayout.Description>이 멤버가 할 수 있는 일을 정합니다.</FormLayout.Description>
-          <div className="cherrie-field"><label className="cherrie-field__label" htmlFor={`dn-role-${density}`}>역할</label>
-            <Select id={`dn-role-${density}`} options={['편집자', '관리자', '보기 전용']} /></div>
+          <div className="cherrie-field"><Select label="역할" id={`dn-role-${density}`} options={['편집자', '관리자', '보기 전용']} /></div>
         </FormLayout.Group>
         <Actions submit />
       </FormLayout.Root>
@@ -176,7 +172,7 @@ export default function FormLayoutDemo() {
                 <FormLayout.Root orientation="horizontal" aria-label="조직 설정">
                   <div className="cherrie-field"><label className="cherrie-field__label" htmlFor="fh-org">조직 이름</label><input className="cherrie-input" id="fh-org" defaultValue="디자인팀" /><div className="cherrie-field__help">멤버 모두에게 보입니다.</div></div>
                   <div className="cherrie-field"><label className="cherrie-field__label" htmlFor="fh-url">주소</label><input className="cherrie-input" id="fh-url" placeholder="design-team" /><div className="cherrie-field__help">영문 소문자와 숫자, 하이픈만 쓸 수 있습니다.</div></div>
-                  <div className="cherrie-field"><label className="cherrie-field__label" htmlFor="fh-lang">언어</label><Select id="fh-lang" options={['한국어', 'English']} /></div>
+                  <div className="cherrie-field"><Select label="언어" id="fh-lang" options={['한국어', 'English']} /></div>
                   <FormLayout.Actions><button type="button" className="cherrie-btn cherrie-btn--text">취소</button><button type="button" className="cherrie-btn cherrie-btn--primary">저장</button></FormLayout.Actions>
                 </FormLayout.Root>
               </FormLayout>

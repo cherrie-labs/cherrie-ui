@@ -1,6 +1,8 @@
 /* 상태 기계 틀 — 부품마다 상태(불변 객체)·전이 함수·속성 묶음 함수를 주면 계약의 Machine 을 만든다.
    DOM 을 모른다. 전이 함수는 새 상태를 돌려주고, DOM 이 필요한 일은 효과 목록(fx)에 요청으로 넣는다. */
 
+import { sameValue } from "./values.js";
+
 /** @typedef {import("./contract").Machine} Machine */
 /** @typedef {import("./contract").MachineEvent} MachineEvent */
 /** @typedef {import("./contract").Effect} Effect */
@@ -55,7 +57,7 @@ export function createMachine(def) {
 
   /** 제어 값을 바꾸려는 전이를 요청으로 바꾼다. 돌려준 것이 null 이면 전이를 버린다 */
   function gate(prev, next, fx) {
-    const hit = [...controlled].filter(k => controls[k] && controls[k].get(next) !== controls[k].get(prev));
+    const hit = [...controlled].filter(k => controls[k] && !sameValue(controls[k].get(next), controls[k].get(prev)));
     if (!hit.length) return [next, fx];
     hit.forEach(k => {
       const value = controls[k].get(next);

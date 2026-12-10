@@ -3,11 +3,10 @@
 // data-cherrie 는 관찰(observe 의 inputs)이 뿌리를 미리보기와 같은 이름으로 적게 다는 표시다. React 에서 동작에 쓰이지 않는다.
 import * as React from 'react';
 import { DateRangeInput } from '../../../../src/react/index.js';
-import { today, toISO } from '../../../../src/headless/core/date.js';
+import { toISO } from '../../../../src/headless/core/date.js';
+import { useToday } from './api.js';
 
 const { useState, useRef, useEffect } = React;
-/** 오늘(문서의 기준 시각을 따른다). 서버 그리기에서는 기기 시계 */
-const todayISO = () => toISO(today({ now: typeof document !== 'undefined' ? document.documentElement.getAttribute('data-cherrie-now') : null }));
 
 /** 사용자가 친 것처럼 칸에 글자를 넣는다(React 가 값을 기억하는 setter 를 건너 브라우저의 setter 로 넣고 input 사건을 보낸다) */
 function typeInto(input, text) {
@@ -16,6 +15,8 @@ function typeInto(input, text) {
 }
 
 export default function DateRangeInputDemo() {
+  // 오늘(첫 그림은 UTC 날짜, 붙은 뒤 문서의 기준 시각이나 기기 시계. api.js useToday)
+  const todayISO = toISO(useToday());
   const [out, setOut] = useState('폼 값: (비어 있음)');
   const err = useRef(null);
   // 종료일에 잘못된 값(2026-10-32)을 넣고 validate() 를 부르면 오류 문구가 붙는다(미리보기의 예시 스크립트).
@@ -32,7 +33,7 @@ export default function DateRangeInputDemo() {
     <form className="pv-stack" onSubmit={e => e.preventDefault()}>
       <div className="pv-set" data-example="기간 필터">
         <div className="pv-cap">눌러 보기 — 기간 필터. 빠른 범위를 누르거나, 달력에서 시작과 종료를 고른다(넓은 화면은 두 달)</div>
-        <DateRangeInput nameStart="from" nameEnd="to" weekStart="1" max={todayISO()}
+        <DateRangeInput nameStart="from" nameEnd="to" weekStart="1" max={todayISO}
           onChange={d => setOut(`폼 값: from=${d.start || ''} to=${d.end || ''}`)}>
           <DateRangeInput.Root id="dr-filter" data-cherrie="date-range-input">
             <DateRangeInput.Label>조회 기간</DateRangeInput.Label>

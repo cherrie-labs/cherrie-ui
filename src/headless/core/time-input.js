@@ -5,7 +5,7 @@
    목록 상자는 popover(manual)로 최상위 층에 뜨고 칸 틀에 anchor 로 붙는다. 초점은 늘 입력 칸에 있고 강조는 aria-activedescendant 다.
    옛 스크립트는 칸 틀을 스스로 만들어 입력 칸을 감쌌다. 헤드리스는 작성자의 요소를 옮기지 않으므로 마크업에 칸 틀을 쓴다. */
 
-import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor } from "./machine.js";
+import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, composing } from "./machine.js";
 import { parseHHMM, parseTimeText, formatTime, toHHMM, toDateValue } from "./date.js";
 import { ERROR_PART, errorProps, errorChildren, describedBy, invalidAttrs, ERROR_OWNER } from "./field-error.js";
 
@@ -339,9 +339,8 @@ export function createTimeInput(init) {
           input: (ev, info) => send({ type: "input", value: info.value }),
           change: () => send({ type: "commit" }),
           keydown: ev => {
-            // 한글 조합 중: isComposing, Safari 는 조합을 끝내는 Enter 를 keyCode 229 로만 알린다
-            const composing = !!ev.isComposing || ev.keyCode === 229;
-            if (inactive(s) || composing) return;
+            // 한글 조합 중에는 넘긴다(machine.js composing)
+            if (inactive(s) || composing(ev)) return;
             const k = ev.key;
             if (k === "ArrowDown" || k === "ArrowUp") ev.preventDefault();
             else if (k === "Enter") {
@@ -353,7 +352,7 @@ export function createTimeInput(init) {
               }
             } else if ((k === "PageDown" || k === "PageUp") && s.open) ev.preventDefault();
             else if (k === "Escape" && s.open) { ev.preventDefault(); ev.stopPropagation(); }
-            send({ type: "key", key: k, composing });
+            send({ type: "key", key: k, composing: composing(ev) });
           },
           click: () => send({ type: "input-click" })
         });

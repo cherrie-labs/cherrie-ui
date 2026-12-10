@@ -84,6 +84,8 @@ export const kindOf = v => (v === "long" ? "long" : "iso");
 export const weekStartOf = v => (v === "1" || v === 1 ? 1 : 0);
 /** @param {{ today?: unknown, now?: unknown }} o */
 export const todayISO = o => U.toISO(U.today({ today: o.today, now: o.now }));
+/** 첫 그림(붙기 전)의 오늘. 서버·브라우저 시간대가 달라도 같은 날(date.js firstToday) @param {{ today?: unknown, now?: unknown }} o */
+export const firstTodayISO = o => U.toISO(U.firstToday({ today: o.today, now: o.now }));
 
 /* ── 빠른 고르기 ── */
 /** @type {Record<string, { label: string, at: (t: Date) => Date }>} */
@@ -188,7 +190,7 @@ export function createDateInput(init) {
     disabled: !!o.disabled, readOnly: !!o.readOnly, required: !!o.required,
     min: String(o.min || ""), max: String(o.max || ""), format: kindOf(o.format), weekStart: weekStartOf(o.weekStart), weekends: !!o.weekends,
     isDisabled: null,
-    name: String(o.name || ""), label: String(o.label || ""), described: String(o.described || ""), today: todayISO(o),
+    name: String(o.name || ""), label: String(o.label || ""), described: String(o.described || ""), today: firstTodayISO(o),
     quick: String(o.quick || "").split(/[\s,]+/).filter(k => QUICK[k]), quickOff: {},
     value: "", text: "", error: "", errorMade: false, touched: false,
     open: false, cal: /** @type {any} */ (null), attrs: o, refocus: false, forced: {}

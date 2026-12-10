@@ -52,10 +52,11 @@ function componentFile(m) {
   return `${HEAD(m.file)}import { defineComponent, h } from "vue";
 import { ${m.specExport} as spec } from "../headless/core/index.js";
 import { createComponent } from "../headless/vue/index.js";
-import { describe } from "../design/decorate.js";
+import { describe, createDecorator } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
 
-const H = createComponent(spec, { decorate: describe, displayName: ${q(m.component)} });
+// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
+const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: ${q(m.component)} });
 
 ${order.map(p => partCode(m, p)).join('\n')}
 /** 공급자. DOM 을 그리지 않는다. 옵션(${m.options.join(', ') || '없음'})·v-model 값(${m.controls.join(', ') || '없음'})·on<사건> 을 받는다 */

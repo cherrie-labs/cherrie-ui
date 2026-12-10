@@ -37,7 +37,7 @@ export const steps = ({ click, press }) => [
   ['열고 행을 마우스로 고르기', async p => { await p.keyboard.press('ArrowDown'); await p.click('#ti-meet [role="option"][data-value="10:00"]'); }],
   ['열린 채 Shift+Tab 으로 떠나면 닫힌다', async p => { await p.keyboard.press('ArrowDown'); await p.keyboard.press('Shift+Tab'); }, { differs: {
     popovers: '옛 스크립트는 바깥 누르기로만 목록을 닫아, 키보드로 칸을 떠나도 목록이 떠 있다. 헤드리스는 초점이 뿌리 밖으로 나가면 닫는다(콤보박스 규칙)',
-    expanded: '위와 같은 까닭', inputs: '위와 같은 까닭(닫힌 목록의 고른 행은 세지 않는다)'
+    expanded: '위와 같은 까닭', inputs: '위와 같은 까닭(닫힌 목록의 고른 행은 세지 않는다)', picked: '위와 같은 까닭(닫힌 목록의 고른 행은 세지 않는다)'
   } }],
   ['빈 곳을 누른다(옛은 여기서 닫힌다)', p => p.mouse.click(2, 2)],
   ['12시간 칸: 15분 간격 목록', click('#ti-12-in'), { shot: true }],

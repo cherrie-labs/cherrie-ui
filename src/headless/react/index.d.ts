@@ -50,7 +50,9 @@ export type HeadlessComponent = ((props: ProviderProps) => React.ReactElement) &
 };
 
 /** 부품 명세 하나로 React 컴포넌트를 만든다. 부품별 코드는 없다 */
-export declare function createComponent(spec: ComponentSpec, opts?: { decorate?: Decorate; displayName?: string }): HeadlessComponent;
+/** 중첩 부품(명세의 nested)이 만들어 넣는 요소에 디자인을 적는 바닐라 꼴 갈고리(디자인 묶음의 createDecorator()) */
+export type DecorateElement = (args: { component: string; part: string; element: Element }) => void;
+export declare function createComponent(spec: ComponentSpec, opts?: { decorate?: Decorate; decorateElement?: DecorateElement; displayName?: string }): HeadlessComponent;
 
 /**
  * 공유 저장소(서랍 쌓임 등)의 경계. 없으면 문서 하나에 저장소 하나다.

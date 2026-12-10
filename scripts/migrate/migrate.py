@@ -91,6 +91,10 @@ class Rules:
             (rc(r"(?<![\w:-])" + re.escape(r["from"]) + r"(?![\w-])"), r["to"])
             for r in data.get("event", {}).get("rename", [])
         ]
+        # 사건 이름(0.2 7단계): 목록의 cherrie-<옛>:<사건>·ui-<옛>:<사건> 만 cherrie-<새>:<사건> 으로. 선택자의 :hover 등은 목록에 없어 그대로다
+        ev = data.get("event", {}).get("names", {})
+        self.event_names = dict(ev)
+        self.event_re = rc(r"(?<![A-Za-z0-9_.-])(?:ui|cherrie)-(" + "|".join(re.escape(k) for k in sorted(ev, key=len, reverse=True)) + r")(?![A-Za-z0-9_-])") if ev else None
         glob = data["global"]
         self.global_to = glob["to"]
         g = re.escape(glob["from"])
@@ -195,7 +199,10 @@ def convert(text, rules, prefix_all=False):
     for kind, rx in rules.note_res.items():
         for m in rx.finditer(text):
             note(kind, m.group(0))
-    out = rules.class_re.sub(klass, text)
+    out = text
+    if rules.event_re:
+        out = sub(rules.event_re, lambda m: "cherrie-" + rules.event_names[m.group(1)], "event", out)
+    out = rules.class_re.sub(klass, out)
     out = sub(rules.attr_re, rules.attr_to, "attribute", out)
     out = rules.var_re.sub(var, out)
     out = sub(rules.stem_re, lambda m: rules.var_to + m.group(1), "cssVar", out)

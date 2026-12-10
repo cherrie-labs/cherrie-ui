@@ -76,7 +76,7 @@ jobs:
   browser:
     # Playwright 1.56.1 은 ubuntu-latest(26.04)에서 브라우저를 설치하지 못한다(2026-12-10 확인). 지원하는 24.04 로 고정한다
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
         with:
@@ -116,6 +116,34 @@ jobs:
             echo "::endgroup::"
           done
           exit $status
+
+  # React·Vue 부품 시험은 오래 걸려 browser 작업과 나눈다(한 작업에 두면 40분을 넘겼다). test-react 가 tools/capture 의 브라우저를 쓰므로 설치 단계는 browser 작업과 같다
+  react:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: tools/capture/package-lock.json
+      - name: tools/capture 의존 설치
+        run: npm ci --prefix tools/capture
+      # browser.mjs 가 쓰는 전용 창 없는 브라우저와 그 시스템 라이브러리
+      - name: 브라우저 설치
+        run: node tools/capture/node_modules/playwright-core/cli.js install --with-deps chromium-headless-shell
+      # 시험은 웹 글꼴을 막고 시스템 글꼴로 잰다. 러너에는 한글·고정폭 글꼴이 없어 줄바꿈 위치가 달라지므로 같은 글꼴을 깐다
+      - name: 글꼴 설치
+        run: |
+          sudo apt-get install -y --no-install-recommends fonts-ibm-plex unzip
+          mkdir -p "$HOME/.local/share/fonts"
+          curl -fsSL -o /tmp/pretendard.zip https://github.com/orioncactus/pretendard/releases/download/v1.3.9/Pretendard-1.3.9.zip
+          unzip -qj /tmp/pretendard.zip 'public/static/*.otf' -d "$HOME/.local/share/fonts"
+          fc-cache -f
+          fc-list | grep -ci -E 'pretendard|plex mono'
       # 스타일 입힌 React·Vue 부품: 타입(통과·반례), 서버 그리기, 코어 없는 부품이 미리보기와 같은 DOM인지(양성 대조 포함)
       - name: tools/react 의존 설치
         run: |

@@ -10,7 +10,7 @@ import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor } from "./m
 import * as U from "./date.js";
 import { ERROR_PART, errorProps, errorChildren, describedBy, invalidAttrs, ERROR_OWNER } from "./field-error.js";
 import { calUid, calInit, calStep, calNodes, calAttrs, calKeydown, calPatch, calSetRange, calReset, calLive, DAY_FOCUS } from "./calendar.js";
-import { example, showISO, dateProblem, calOptions, popMousedown, composing, DATE_OPTIONS, kindOf, weekStartOf, todayISO, dateUid } from "./date-input.js";
+import { example, showISO, dateProblem, calOptions, popMousedown, composing, DATE_OPTIONS, kindOf, weekStartOf, todayISO, firstTodayISO, dateUid } from "./date-input.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
@@ -157,7 +157,7 @@ export function createDateRangeInput(init) {
     min: String(o.min || ""), max: String(o.max || ""), format: kindOf(o.format), weekStart: weekStartOf(o.weekStart), weekends: !!o.weekends,
     isDisabled: null,
     nameStart: String(o.nameStart || ""), nameEnd: String(o.nameEnd || ""),
-    label: String(o.label || ""), labelId: String(o.labelId || `${idBase}-l`), helpId: String(o.helpId || ""), today: todayISO(o),
+    label: String(o.label || ""), labelId: String(o.labelId || `${idBase}-l`), helpId: String(o.helpId || ""), today: firstTodayISO(o),
     presets: (o.presets == null ? DEFAULT_PRESETS : String(o.presets)).split(/[\s,]+/).filter(k => PRESETS[k]),
     marks: {},
     start: si, end: ei, startText: "", endText: "", error: "", errorMade: false, touched: false,
@@ -242,7 +242,7 @@ export function createDateRangeInput(init) {
     fx.push({ type: "show-popover", target: ref(P) });
     fx.push({ type: "position", target: ref(P), anchor: ref("box") });
     // 넓은 화면이면 두 달. 붙일 때 곧바로 한 번 알려 온다
-    fx.push({ type: "media", id: "wide", query: WIDE, event: "media" });
+    fx.push({ type: "observe", id: "wide", on: "media", target: ref(P), query: WIDE, then: { type: "media" } });
     fx.push({ type: "focus", target: ref(P, DAY_FOCUS) });
     return markPresets({ ...s, open: true, cal, layout: s.wide ? "wide" : "narrow", msg: describe({ start: "", end: "", fmt: s.format }), refocus: true });
   }
@@ -251,7 +251,7 @@ export function createDateRangeInput(init) {
   function close(s, fx, focus) {
     if (!s.open) return s;
     fx.push({ type: "hide-popover", target: ref(P) });
-    fx.push({ type: "cancel-media", id: "wide" });
+    fx.push({ type: "unobserve", id: "wide" });
     if (focus) fx.push({ type: "focus", target: ref(s.last) });
     // 고르다 만 시작일 글자는 지우고 확정된 값을 다시 보인다
     return { ...s, open: false, startText: showISO(s.start, s.format), endText: showISO(s.end, s.format) };

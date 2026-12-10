@@ -64,6 +64,11 @@ export function compileRules(data) {
     ],
     // 접두 없는 옛 change 이벤트 이름(rules.json event). 앞이 글자·-·: 면 다른 이름의 일부라 건드리지 않는다
     eventRes: (data.event?.rename ?? []).map(r => [new RegExp(`(?<![${W}:-])${esc(r.from)}(?![${W}-])`, "g"), r.to]),
+    // 사건 이름(0.2 7단계): 목록의 cherrie-<옛>:<사건>·ui-<옛>:<사건> 만 cherrie-<새>:<사건> 으로. 선택자의 :hover 등은 목록에 없어 그대로다
+    eventNames: new Map(Object.entries((data.event && data.event.names) || {})),
+    eventRe: data.event && Object.keys(data.event.names || {}).length
+      ? new RegExp(`(?<![${W}.-])(?:ui|cherrie)-(${longestFirst(new Set(Object.keys(data.event.names))).map(esc).join("|")})(?![${W}-])`, "g")
+      : null,
     globalTo: data.global.to,
     globalRes: [
       new RegExp(`(?<![${W}$-])${g}(?=\\\\\\.|\\.[A-Za-z_<"'\\x60])`, "g"),
@@ -179,7 +184,9 @@ export function convert(text, rules, { prefixAll = false } = {}) {
   };
 
   for (const [kind, rx] of Object.entries(rules.noteRes)) for (const m of text.matchAll(rx)) note(kind, m[0]);
-  let out = text.replace(rules.classRe, klass);
+  let out = text;
+  if (rules.eventRe) out = sub(rules.eventRe, (_m, name) => "cherrie-" + rules.eventNames.get(name), "event", out);
+  out = out.replace(rules.classRe, klass);
   out = sub(rules.attrRe, rules.attrTo, "attribute", out);
   out = out.replace(rules.varRe, toVar);
   out = sub(rules.stemRe, (_m, name) => rules.varTo + name, "cssVar", out);

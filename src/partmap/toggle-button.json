@@ -1,0 +1,17 @@
+{
+  "component": "ToggleButton",
+  "headless": "toggle-button",
+  "parts": {
+    "root": { "name": "Root",
+      "class": "cherrie-toggle-button", "props": { "type": "button" },
+      "states": ["aria-pressed", "aria-checked", ":disabled", "aria-disabled"],
+      "variants": {
+        "variant": { "outline": "cherrie-toggle-button--outline" },
+        "size": { "sm": "cherrie-toggle-button--sm" },
+        "iconOnly": { "true": "cherrie-toggle-button--icon" }
+      },
+      "note": "켜진 모양 아이콘(별·하트·종·눈·자물쇠)을 채운 굵기로 그리는 일은 디자인 묶음(src/design/pressed-icons.js)이 aria-pressed 를 읽고 한다"
+    }
+  },
+  "iconSlots": []
+}

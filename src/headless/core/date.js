@@ -47,6 +47,16 @@ export function today(o = {}) {
   const n = toDateValue(o.now) || new Date();
   return make(n.getFullYear(), n.getMonth(), n.getDate());
 }
+/**
+ * 첫 그림의 오늘. today·now 를 받았으면 today() 와 같고, 없으면 기기 시계의 UTC 날짜다.
+ * 서버와 브라우저의 시간대가 달라도 같은 순간이면 같은 날이 나와 수화가 어긋나지 않는다. 붙은 뒤($mount)에 today() 로 바꾼다
+ * @param {{ today?: unknown, now?: unknown }} [o]
+ */
+export function firstToday(o = {}) {
+  if (parseISO(o.today) || toDateValue(o.now)) return today(o);
+  const n = new Date();
+  return make(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());
+}
 /** @param {Date} d @param {number} n */
 export function addDays(d, n) { return make(d.getFullYear(), d.getMonth(), d.getDate() + n); }
 /** @param {number} y @param {number} m */

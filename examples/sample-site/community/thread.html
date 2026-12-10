@@ -30,7 +30,7 @@
 <footer class="app-footer" data-shell="foot"></footer>
 
 <!-- 신고 대화상자 -->
-<dialog class="cherrie-overlay cherrie-overlay--sheet" id="dlg-report" data-cherrie="dialog" aria-labelledby="dlg-report-title" aria-describedby="dlg-report-desc">
+<dialog class="cherrie-overlay cherrie-overlay--sheet" id="dlg-report" data-cherrie="dialog" data-sheet-form aria-labelledby="dlg-report-title" aria-describedby="dlg-report-desc">
   <div class="cherrie-dialog">
     <div class="cherrie-dialog__head">
       <h2 class="cherrie-dialog__title" id="dlg-report-title">이 글을 신고할까요?</h2>
@@ -64,7 +64,7 @@
 </dialog>
 
 <!-- 내 댓글 지우기 대화상자 -->
-<dialog class="cherrie-overlay cherrie-overlay--sheet" id="dlg-del" data-cherrie="dialog" role="alertdialog" aria-labelledby="dlg-del-title" aria-describedby="dlg-del-desc">
+<dialog class="cherrie-overlay cherrie-overlay--sheet" id="dlg-del" data-cherrie="dialog" data-sheet-form role="alertdialog" aria-labelledby="dlg-del-title" aria-describedby="dlg-del-desc">
   <div class="cherrie-dialog">
     <div class="cherrie-dialog__head">
       <h2 class="cherrie-dialog__title" id="dlg-del-title">댓글을 지울까요?</h2>
@@ -176,7 +176,7 @@ App.boot((data, view) => {
   }
 
   /* 추천: 누르면 수가 하나 오르고 내려간다 */
-  view.addEventListener("cherrie-toggle:change", e => {
+  view.addEventListener("cherrie-toggle-button:change", e => {
     const n = e.target.querySelector("[data-n]");
     if (!n) return;
     const base = e.target.id === "like" ? post.likes - (post.liked ? 1 : 0) : Number(e.target.getAttribute("data-like"));

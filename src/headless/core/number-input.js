@@ -70,6 +70,8 @@ function parse(str) {
 const CONTROLS = {
   value: {
     type: "number",
+    // 빈칸은 null 이다
+    nullable: true,
     get: s => (s.typed ? s.base : s.value),
     set: v => ({ type: "set-value", value: v }),
     normalize: v => (v == null || v === "" ? null : num(v, null))

@@ -96,7 +96,7 @@ export function coreTests({ test }) {
     const m = make({ max: '2026-10-20' });
     m.props('toggle').on.click(ev(), info());
     const fx = m.takeEffects();
-    assert.deepEqual(fx.map(f => f.type), ['show-popover', 'position', 'media', 'focus']);
+    assert.deepEqual(fx.map(f => f.type), ['show-popover', 'position', 'observe', 'focus']);
     assert.equal(fx[2].query, '(min-width: 1024px)');
     assert.deepEqual(byPart(m, 'preset').map(b => [b.attrs['data-preset'], b.attrs.disabled]), [['today', false], ['last7', false], ['last30', false], ['thisMonth', false], ['lastMonth', false]]);
     m.send({ type: 'media', matches: true });
@@ -111,7 +111,7 @@ export function coreTests({ test }) {
     dayBtn(m, '2026-10-08').on.click(ev());
     const done = m.takeEffects();
     assert.deepEqual(done.find(f => f.name === 'cherrie-date-range-input:change').detail, { start: '2026-10-05', end: '2026-10-08' });
-    assert.ok(done.some(f => f.type === 'hide-popover') && done.some(f => f.type === 'cancel-media'));
+    assert.ok(done.some(f => f.type === 'hide-popover') && done.some(f => f.type === 'unobserve'));
     assert.equal(done.at(-1).target.$part, 'start');
   });
 

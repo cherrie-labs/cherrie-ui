@@ -244,8 +244,8 @@ export function createFieldValidate(init) {
               }
               send({ type: "submit", controls });
             },
-            input: (ev, info) => { if (info.targetKey) send({ type: "edit", key: info.targetKey, controls: live(info) }); },
-            change: (ev, info) => { if (info.targetKey) send({ type: "edit", key: info.targetKey, controls: live(info) }); }
+            input: (ev, info) => { const key = (info.targetItems || {}).control; if (key) send({ type: "edit", key, controls: live(info) }); },
+            change: (ev, info) => { const key = (info.targetItems || {}).control; if (key) send({ type: "edit", key, controls: live(info) }); }
           }),
           capture: /** @type {["submit"]} */ (["submit"])
         };

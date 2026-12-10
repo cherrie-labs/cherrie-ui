@@ -61,9 +61,8 @@ function stepOf(/** @type {unknown} */ v) {
 /** @type {Record<string, import("./contract").ControlSpec>} */
 const CONTROLS = {
   value: {
+    // range 는 늘 값이 있다(null 이 없다). nullable 을 달지 않아 알리는 값의 타입이 number 다
     type: "number",
-    // range 는 늘 값이 있다(null 이 없다). 생성 타입이 value: number 가 된다
-    nullable: false,
     get: s => s.value,
     set: v => ({ type: "set-value", value: v }),
     normalize: v => num(v, 0)

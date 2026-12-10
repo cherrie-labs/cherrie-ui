@@ -4,6 +4,8 @@
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
 import { calendar } from '../../../src/headless/core/index.js';
+import { calInit, calLive } from '../../../src/headless/core/calendar.js';
+import { firstToday, toISO } from '../../../src/headless/core/date.js';
 
 export const script = 'calendar.js';
 export const edits = [
@@ -76,6 +78,19 @@ const btn = (m, iso) => cell(m, iso).children[0];
 
 /** @param {{ test: Function, ev: Function, info: Function, fire: Function, types: Function, sharedScope: Function }} t */
 export function coreTests({ test }) {
+  test('Calendar: 첫 그림의 오늘은 UTC 날짜, 붙으면 기기의 오늘로 Tab 날·보는 달을 다시 잡는다(값·시작 달이 있으면 그대로)', () => {
+    const now = new Date();
+    assert.equal(toISO(firstToday()), `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}-${String(now.getUTCDate()).padStart(2, '0')}`);
+    assert.equal(toISO(firstToday({ today: '2026-03-04' })), '2026-03-04');
+    const c = calInit({ today: '2026-01-31' }, 'u');
+    assert.equal(c.focus, '2026-01-31');
+    const live = calLive(c, '2026-02-01');
+    assert.equal(live.focus, '2026-02-01');
+    assert.equal(live.live, true);
+    const withValue = calLive(calInit({ today: '2026-01-31', value: '2026-01-10' }, 'u'), '2026-02-01');
+    assert.equal(withValue.focus, '2026-01-10');
+    assert.equal(calLive(live, '2026-02-01'), live);
+  });
   test('Calendar: 처음 그림 — 보는 판·달 수, 6주 42칸, 고름은 aria-selected, 오늘은 붙은 뒤에 aria-current="date"', () => {
     const m = make({ value: '2026-10-17' });
     // 서버에서 그린 첫 화면과 브라우저의 첫 그림이 같게, 오늘 표시는 붙기($mount) 전에는 없다

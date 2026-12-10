@@ -78,9 +78,10 @@ export function calInit(o, uid) {
     marks: cleanMarks(parseMarks(o.marks)), markLabel: o.markLabel || "",
     month: /^\d{4}-\d{2}$/.test(o.month || "") ? o.month : "",
     name: o.name || "", nameStart: o.nameStart || "", nameEnd: o.nameEnd || "",
-    today: o.today || U.toISO(U.today()),
-    // 오늘 표시(aria-current="date")는 붙은 뒤($mount)에 단다. 서버에서 그린 첫 화면과 브라우저의 첫 그림이 서버 시간대의 「오늘」로
-    // 갈리지 않게 한다(수화 어긋남). 오늘을 고정하려면 today 옵션(data-today)을 준다. 계약 변경(0.2 7단계 input)
+    today: o.today || U.toISO(U.firstToday()),
+    // 첫 그림의 오늘은 UTC 날짜(date.js firstToday)이고 오늘 표시(aria-current="date")는 붙은 뒤($mount)에 단다. 서버에서 그린 첫 화면과
+    // 브라우저의 첫 그림이 두 쪽 시간대의 「오늘」로 갈리지 않게 한다(수화 어긋남). 붙은 뒤 calLive 가 기기 시간대의 오늘로 바꾸고,
+    // 값·시작 달이 없으면 Tab 이 닿는 날·보이는 달도 그 오늘로 다시 잡는다. 오늘을 고정하려면 today 옵션(data-today)을 준다. 계약 변경(0.2 7단계 input)
     live: false,
     uid,
     view: "days", value: o.value || "", start: o.start || "", end: o.end || "", hover: "", focus: "",
@@ -91,12 +92,17 @@ export function calInit(o, uid) {
 }
 
 /**
- * 붙은 뒤: 이 기기의 시계로 오늘을 다시 정하고 오늘 표시를 켠다(calInit 의 live)
+ * 붙은 뒤: 이 기기의 시계로 오늘을 다시 정하고 오늘 표시를 켠다(calInit 의 live).
+ * 처음 붙을 때 값·시작·보일 달이 없으면 첫 그림(UTC 날짜)에서 잡은 Tab 날·보이는 달을 기기의 오늘로 다시 잡는다
  * @param {Cal} c
  * @param {string} today
  * @returns {Cal}
  */
-export const calLive = (c, today) => (c.live && c.today === today ? c : { ...c, live: true, today });
+export function calLive(c, today) {
+  if (c.live && c.today === today) return c;
+  const next = { ...c, live: true, today };
+  return !c.live && today !== c.today && !c.value && !c.start && !c.month ? initFocus({ ...next, focus: "" }) : next;
+}
 
 /* ── 판정 ── */
 /** @param {Cal} c @param {string} iso */
@@ -628,12 +634,14 @@ export const calendar = {
 
 /** @param {Record<string, any>} o */
 const todayOf = o => U.toISO(U.today({ today: o.today, now: o.now }));
+/** 첫 그림의 오늘(붙기 전, date.js firstToday) @param {Record<string, any>} o */
+const firstTodayOf = o => U.toISO(U.firstToday({ today: o.today, now: o.now }));
 /** @param {Record<string, any>} o @returns {Record<string, any>} */
 const optsOf = o => ({
   mode: o.mode, weekStart: o.weekStart === "1" ? 1 : 0, months: o.months === "2" ? 2 : 1,
   min: o.min, max: o.max, value: o.value, start: o.start, end: o.end,
   name: o.name, nameStart: o.nameStart, nameEnd: o.nameEnd, weekends: !!o.weekends,
-  marks: o.marks, markLabel: o.markLabel, month: o.month, today: todayOf(o)
+  marks: o.marks, markLabel: o.markLabel, month: o.month, today: firstTodayOf(o)
 });
 
 /** @typedef {{ cal: Cal, attrs: Record<string, any> }} CalState */

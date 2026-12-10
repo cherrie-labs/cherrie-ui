@@ -2,13 +2,14 @@
 // data-cherrie 는 장면 선택자와 관찰(observe 의 inputs)이 미리보기와 같게 읽도록 다는 표시다. React 에서 동작에 쓰이지 않는다.
 import * as React from 'react';
 import { Calendar } from '../../../../src/react/index.js';
-import { today, toISO, parseISO, fullName } from '../../../../src/headless/core/date.js';
+import { toISO, parseISO, fullName } from '../../../../src/headless/core/date.js';
+import { useToday } from './api.js';
 
 const { useState } = React;
-/** 오늘(문서의 기준 시각을 따른다). 서버 그리기에서는 기기 시계 */
-const todayISO = () => toISO(today({ now: typeof document !== 'undefined' ? document.documentElement.getAttribute('data-cherrie-now') : null }));
 
 export default function CalendarDemo() {
+  // 오늘(첫 그림은 UTC 날짜, 붙은 뒤 문서의 기준 시각이나 기기 시계. api.js useToday)
+  const todayISO = toISO(useToday());
   const [book, setBook] = useState('아직 없음');
   const [range, setRange] = useState('2026-10-12 ~ 2026-10-20');
   return (
@@ -17,7 +18,7 @@ export default function CalendarDemo() {
         <div className="pv-set" data-example="예약일 고르기">
           <div className="pv-cap">눌러 보기 — 예약일 고르기 (주말은 쉬고, 오늘부터 고를 수 있음)</div>
           <div className="pv-card">
-            <Calendar weekends weekStart="1" min={todayISO()} onChange={d => setBook(fullName(parseISO(d.value)))}>
+            <Calendar weekends weekStart="1" min={todayISO} onChange={d => setBook(fullName(parseISO(d.value)))}>
               <Calendar.Root id="cal-book" data-cherrie="calendar" />
             </Calendar>
           </div>

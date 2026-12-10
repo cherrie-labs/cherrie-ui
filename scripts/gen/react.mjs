@@ -48,11 +48,12 @@ function componentFile(m) {
   return `${HEAD(m.file)}import * as React from "react";
 import { ${m.specExport} as spec } from "../headless/core/index.js";
 import { createComponent } from "../headless/react/index.js";
-import { describe } from "../design/decorate.js";
+import { describe, createDecorator } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
 
 const h = React.createElement;
-const H = createComponent(spec, { decorate: describe, displayName: ${q(m.component)} });
+// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
+const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: ${q(m.component)} });
 
 ${order.map(p => partCode(m, p)).join('\n')}
 /** 공급자. DOM 을 그리지 않는다. 옵션(${m.options.join(', ') || '없음'})·제어 값(${m.controls.join(', ') || '없음'})·on<사건> 을 prop 으로 받는다 */
@@ -105,13 +106,16 @@ function dtsFile(models) {
     const variants = p.variants.map(v => `${v.prop}?: ${v.boolean ? 'boolean' : Object.keys(v.map).map(q).join(' | ')}`);
     const extra = ['as?: React.ElementType', ...variants].join('; ');
     // ref 는 부위 태그의 요소(Dialog.Root → HTMLDialogElement). as 로 태그를 바꾸면 그 요소가 오지만 타입은 기본 태그를 따른다
+    // 변형 이름이 네이티브 속성과 겹치면(select 의 size) 네이티브 쪽을 뺀다(추가 규칙: 크기는 늘 size, 겹치면 타입에서 Omit)
+    const base = `React.ComponentPropsWithoutRef<${q(p.tag)}>`;
+    const own = p.variants.length ? `Omit<${base}, ${p.variants.map(v => q(v.prop)).join(' | ')}>` : base;
     // svg 부위(아이콘 자리)의 요소는 SVG 쪽 표에 있다
     const tagMap = p.tag === 'svg' ? 'SVGElementTagNameMap' : 'HTMLElementTagNameMap';
-    return `React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<${q(p.tag)}> & { ${extra} } & React.RefAttributes<${tagMap}[${q(p.tag)}]>>`;
+    return `React.ForwardRefExoticComponent<${own} & { ${extra} } & React.RefAttributes<${tagMap}[${q(p.tag)}]>>`;
   };
-  /** 제어 값의 타입(코어 ControlSpec.type). 받는 값은 null 도 된다(값 없음), 알리는 값은 코어의 꼴이다. number! 는 nullable: false(늘 값이 있다) */
-  const ctlType = t => (t === 'boolean' ? 'boolean' : t === 'string' ? 'string' : t === 'number' ? 'number | null' : t === 'number!' ? 'number' : 'unknown');
-  const ctlIn = t => (t === 'string' ? 'string | null' : ctlType(t));
+  /** 제어 값의 타입(코어 ControlSpec.type). 받는 값은 null 도 된다(값 없음), 알리는 값은 코어의 꼴이다 */
+  const ctlType = t => (t === 'boolean' ? 'boolean' : t === 'string' ? 'string' : t === 'number' ? 'number' : t === 'string[]' ? 'readonly string[]' : 'unknown');
+  const ctlIn = t => (t === 'string' ? 'string | null' : t === 'number' ? 'number | null' : t === 'string[]' ? 'readonly string[] | null' : ctlType(t));
   const comp = m => {
     if (m.static) return staticReactDts(m);
     const own = [
@@ -120,25 +124,37 @@ function dtsFile(models) {
       ...m.controls.flatMap(c => {
         const t = m.controlTypes[c];
         const C = `${c[0].toUpperCase()}${c.slice(1)}`;
-        return [`${c}?: ${ctlIn(t)}`, `default${C}?: ${ctlIn(t)}`, `on${C}Change?: (${c}: ${ctlType(t)}) => void`];
+        // 알리는 값이 null 일 수 있으면(ControlSpec.nullable) 인자 타입에 null 을 더한다
+        const out = m.controlNullable.includes(c) ? `${ctlType(t)} | null` : ctlType(t);
+        return [`${c}?: ${ctlIn(t)}`, `default${C}?: ${ctlIn(t)}`, `on${C}Change?: (${c}: ${out}) => void`];
       })
     ].join('; ');
     const parts = m.parts.filter(p => p.kind !== 'vnode' && !p.generated).map(p => `  ${p.Name}: ${partType(m, p)};`).join('\n');
-    return `export declare const ${m.component}: ((props: ProviderProps & { ${own} }) => React.ReactElement) & {\n${parts}\n  useApi(): Record<string, (...args: any[]) => any> | null;\n  Headless: any;\n};`;
+    // 명령형 API: 이름은 코어 명세에서 읽는다(인자·돌려주는 값의 타입은 코어가 적지 않아 unknown)
+    const api = `{ ${m.apiMethods.map(n => `${n}(...args: unknown[]): unknown`).join('; ')} }`;
+    return `export declare const ${m.component}: ((props: ProviderProps<${api}> & { ${own} }) => React.ReactElement) & {\n${parts}\n  useApi(): ${api} | null;\n  Headless: HeadlessComponent;\n};`;
   };
   return `${HEAD('src/partmap/*.json')}import type * as React from "react";
+import type { HeadlessComponent } from "../headless/react/index.js";
 
-/** 공급자 공통 prop. on<사건> 은 코어가 내는 cherrie-<부품>:<사건> 을 받는다(onSelect, onQuery, onCreate …) */
-export interface ProviderProps {
+/**
+ * 공급자 공통 prop. on<사건> 은 코어가 내는 cherrie-<부품>:<사건> 을 받는다(onSelect, onQuery, onCreate …).
+ * Api 는 부품마다의 명령형 API(이름은 코어 명세에서 읽는다)
+ */
+export interface ProviderProps<Api = Record<string, (...args: unknown[]) => unknown>> {
   children?: React.ReactNode;
   /** 부위 id 를 정해 줄 때(작성자 id 가 필요한 부위: Menu 의 content 등) */
   ids?: Record<string, string>;
   /** 명령형 API(open, close, setOptions …)를 받는 ref */
-  apiRef?: React.Ref<Record<string, (...args: any[]) => any> | null>;
+  apiRef?: React.Ref<Api | null>;
   /** 처음 항목({ 부위: 항목[] }). 코어가 목록을 그리는 부위(Upload 의 처음 행)에 마크업 대신 준다 */
   defaultItems?: Record<string, Array<Record<string, unknown>>>;
-  [event: \`on\${string}\`]: ((...args: any[]) => void) | undefined;
+  /** 받는 값은 사건마다 다르다(사건의 detail 과 DOM 사건). 어떤 꼴의 처리 함수도 받는다 */
+  [event: \`on\${string}\`]: ((...args: never[]) => void) | undefined;
 }
+
+/** 부품의 명령형 API 타입: React.useRef<ApiOf<typeof Dialog> | null>(null) 로 apiRef 에 준다 */
+export type ApiOf<C> = C extends { useApi(): infer A } ? NonNullable<A> : never;
 
 ${models.map(comp).join('\n\n')}
 

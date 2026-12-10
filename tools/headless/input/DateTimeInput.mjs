@@ -39,12 +39,14 @@ const TIME = `${M} input[aria-label="시각"]`;
 const fromToday = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 /** @param {{ click: Function, press: Function, focus: Function, type: Function, fill: Function, exitWait: object }} h */
-export const steps = ({ click, press }) => [
+export const steps = ({ click, press, exitWait }) => [
   ['날짜만 치고 칸을 떠나면 「시각을 입력해 주세요」', async p => { await p.fill(DATE, fromToday(3)); await p.keyboard.press('Enter'); await p.click('h1, .pv-cap'); }, { shot: true }],
   ['시각 목록을 열어 고르면 폼 값이 하나로 합쳐진다', async p => { await p.click(TIME); await p.click(`${M} [role="option"][data-value="10:00"]`); }],
   ['시각 지우기(×)는 시각만 비우고 폼 값을 비운다', click(`${M} button[aria-label="시각 지우기"]`), { shot: true }],
   ['시각을 쳐서 확정', async p => { await p.fill(TIME, '15:30'); await p.keyboard.press('Enter'); }],
-  ['날짜 달력에서 빠른 고르기 「내일」', async p => { await p.click(`${M} button[aria-label="달력 열기"]`); await p.click(`${M} [data-pick="tomorrow"]`); }],
+  // 달력을 연 채 한 걸음 둔다(두 쪽 모두 열린 달력의 모양·클래스를 견준다)
+  ['날짜 칸의 달력 단추로 달력을 연다', p => p.click(`${M} button[aria-label="달력 열기"]`), { wait: 300 }],
+  ['빠른 고르기 「내일」', p => p.click(`${M} [data-pick="tomorrow"]`), exitWait],
   ['날짜 지우기는 폼 값을 비운다', click(`${M} button[aria-label="날짜 지우기"]`)],
   ['다시 「내일」을 고르면 필수 오류가 풀린다', async p => { await p.click(`${M} button[aria-label="달력 열기"]`); await p.click(`${M} [data-pick="tomorrow"]`); }],
   ['12시간 칸: 시각 목록', click('[data-example="12시간 표시 · 긴 날짜 꼴"] input[aria-label="시각"]'), { shot: true }],

@@ -41,6 +41,9 @@ export function findPart(root, name, spec, scope, claimedByInner) {
       const el = id ? root.ownerDocument.getElementById(id) : null;
       hits = el ? [el] : [];
       scoped = false;
+    } else if ("labels" in f) {
+      // 이름표: within 부위(폼 조작부)의 <label for>·감싼 label. 연결 층이 아니라 브라우저가 이어 준 것을 그대로 쓴다
+      hits = box && "labels" in box && box.labels ? [.../** @type {any} */ (box).labels] : [];
     } else if ("closest" in f) {
       const el = root.closest(f.closest);
       hits = el ? [el] : [];
@@ -75,9 +78,14 @@ export function readValue(rs, el, partEl) {
     return rs.default !== undefined ? rs.default : last;
   }
   let node = rs.part ? partEl(rs.part) : el;
+  if (node && rs.depth) {
+    // 그 선택자에 맞는 조상의 수(자신은 세지 않는다). 나무 항목의 깊이
+    let n = 0;
+    for (let p = node.parentElement; p; p = p.parentElement) if (p.matches(rs.depth)) n++;
+    return n;
+  }
   if (node && rs.ancestor) node = node.closest(rs.ancestor);
-  // 안쪽 요소에서 읽기(파일 올리기 행의 이름 span). 계약 변경(0.2 7단계 input)
-  if (node && rs.child) node = node.querySelector(rs.child);
+  if (node && rs.descendant) node = node.querySelector(rs.descendant);
   if (!node) return rs.default;
   /** @type {any} */
   let v;

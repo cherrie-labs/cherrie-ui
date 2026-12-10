@@ -96,7 +96,7 @@ export function coreTests(t) {
     assert.equal(m.props('control', 'a').attrs['aria-describedby'], 'n-help n-err');
     m.takeEffects();
     const fixed = [{ ...controls[0], value: '김하늘', describedby: 'n-help n-err' }];
-    fire(m, 'root', 'input', ev(), info({ targetKey: 'a', items: { control: fixed } }));
+    fire(m, 'root', 'input', ev(), info({ targetItems: { control: 'a' }, items: { control: fixed } }));
     const a = m.props('control', 'a').attrs;
     assert.equal(a['aria-invalid'], 'false');
     assert.equal(a['data-invalid'], false);
@@ -125,7 +125,7 @@ export function coreTests(t) {
     assert.equal(m.props('error', 'r2'), null);
     assert.equal(m.props('control', 'r2').attrs['aria-describedby'], 'r1-err');
     const picked = [r('r1', { valueMissing: false }), r('r2', { valueMissing: false, checked: true })];
-    fire(m, 'root', 'change', ev(), info({ targetKey: 'r2', items: { control: picked } }));
+    fire(m, 'root', 'change', ev(), info({ targetItems: { control: 'r2' }, items: { control: picked } }));
     assert.equal(m.props('control', 'r1').attrs['aria-invalid'], 'false');
     assert.equal(m.props('error', 'r1').attrs.hidden, true);
   });
@@ -154,7 +154,7 @@ export function coreTests(t) {
     const m = fieldValidate.create(init(controls));
     submitWith(m, controls);
     m.takeEffects();
-    fire(m, 'root', 'input', ev(), info({ targetKey: 'a', items: { control: [text({ key: 'a', id: 'pa', value: 'x' })] } }));
+    fire(m, 'root', 'input', ev(), info({ targetItems: { control: 'a' }, items: { control: [text({ key: 'a', id: 'pa', value: 'x' })] } }));
     assert.equal(m.props('control', 'a').attrs['aria-invalid'], 'false');
     assert.equal(m.props('control', 'b').attrs['aria-invalid'], 'true', '다시 읽지 않은 b 는 그대로 틀림');
     assert.equal(m.props('error', 'b').attrs.hidden, false);

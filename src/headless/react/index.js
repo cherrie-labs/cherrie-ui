@@ -10,6 +10,7 @@ import * as React from "react";
 import { flushSync } from "react-dom";
 import { createInstance, infoOf, pascal } from "../dom/instance.js";
 import { keepAuthorTrue } from "../dom/attr-merge.js";
+import { attachNested } from "../dom/nested.js";
 import { privateShared } from "../core/machine.js";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
@@ -50,7 +51,9 @@ const EVENT_PROP = {
   // 입력 부품 묶음(0.2 7단계 input)에서 더함. change 는 React 의 onChange(input)와 겹치므로 아래 NATIVE_EVENTS 로 요소에 직접 단다
   paste: "onPaste", submit: "onSubmit", pointerup: "onPointerUp", pointermove: "onPointerMove", pointerover: "onPointerOver",
   pointerleave: "onPointerLeave", pointercancel: "onPointerCancel", dragenter: "onDragEnter", dragover: "onDragOver",
-  dragleave: "onDragLeave", drop: "onDrop", compositionstart: "onCompositionStart", compositionend: "onCompositionEnd"
+  dragleave: "onDragLeave", drop: "onDrop", compositionstart: "onCompositionStart", compositionend: "onCompositionEnd",
+  // 7단계 묶음 A(오른쪽 단추 메뉴)
+  contextmenu: "onContextMenu"
 };
 /** React 18 이 모든 요소에 위임하지 않는 이벤트(popover 의 toggle, dialog 의 cancel·close). 연결 층이 요소에 직접 단다 */
 const NATIVE_EVENTS = ["toggle", "cancel", "close", "change"];
@@ -97,14 +100,18 @@ function neutral(e) {
     type: n.type,
     key: e.key,
     isComposing: !!n.isComposing,
+    altKey: !!n.altKey,
+    ctrlKey: !!n.ctrlKey,
+    metaKey: !!n.metaKey,
     detail: n.detail,
     newState: n.newState,
     keyCode: n.keyCode,
-    shiftKey: n.shiftKey,
-    ctrlKey: n.ctrlKey,
-    metaKey: n.metaKey,
-    altKey: n.altKey,
+    shiftKey: !!n.shiftKey,
     button: n.button,
+    // 7단계 묶음 A(오른쪽 단추 메뉴): 누른 자리와 도구
+    clientX: n.clientX,
+    clientY: n.clientY,
+    pointerType: n.pointerType,
     get defaultPrevented() { return !!e.defaultPrevented; },
     preventDefault() { e.preventDefault(); },
     stopPropagation() { e.stopPropagation(); },
@@ -202,7 +209,8 @@ export function CherrieRoot({ children, idPrefix = "" }) {
  * 부품 명세 하나로 React 컴포넌트를 만든다.
  * 돌려준 것은 공급자 컴포넌트이고, 부위마다 부위 이름을 낙타 대문자로 바꾼 부위 컴포넌트를 속성으로 단다(root → Root, sourceOption → SourceOption).
  * @param {ComponentSpec} spec
- * @param {{ decorate?: (args: { component: string, part: string, tag: string, attrs: Record<string, any> }) => ({ className?: string, html?: string, attrs?: Record<string, any> } | null | undefined), displayName?: string }} [opts]
+ * @param {{ decorate?: (args: { component: string, part: string, tag: string, attrs: Record<string, any> }) => ({ className?: string, html?: string, attrs?: Record<string, any> } | null | undefined), decorateElement?: (args: { component: string, part: string, element: Element }) => void, displayName?: string }} [opts]
+ *   decorateElement: 중첩 부품(명세의 nested)이 만들어 넣는 요소에 디자인을 적는 바닐라 꼴 갈고리(디자인 묶음의 createDecorator())
  */
 export function createComponent(spec, opts = {}) {
   const Ctx = React.createContext(/** @type {any} */ (null));
@@ -287,6 +295,11 @@ export function createComponent(spec, opts = {}) {
       };
     }, []);
     useIso(() => { inst.markDirty(); });
+    // 중첩 부품: VNode 내용을 그리는 부위 요소 안의 data-cherrie="<이름>"(명세의 nested)을 바닐라와 같은 규칙으로 붙인다. 계약 「중첩 부품」
+    const { shared } = React.useContext(SharedCtx);
+    const [hostEl, setHostEl] = React.useState(/** @type {Element | null} */ (null));
+    const nestedRef = React.useCallback(el => { if (spec.nested && spec.nested.length) setHostEl(el); }, []);
+    useIso(() => (hostEl && m.children(names[0]) !== undefined ? attachNested(hostEl, spec.nested || [], { shared, decorate: opts.decorateElement }) : undefined), [hostEl, inst]);
 
     const merged = inst.partBundle(all, key);
     // 만들어 넣는 부위가 지금 없어야 하면 그리지 않는다
@@ -318,7 +331,7 @@ export function createComponent(spec, opts = {}) {
       ...rest,
       ...normalizeAttrs(attrs),
       ...eventProps(inst, chained, rest, merged.capture),
-      ref: mergeRefs(userRef, own, listen)
+      ref: mergeRefs(userRef, own, listen, nestedRef)
     };
     // 코어가 읽는 속성(항목의 role·aria-checked, 꺼짐 …)을 작성자가 주면 그것이 원천이다. 코어 묶음이 덮지 않는다
     inst.inputs(all).forEach(a => {

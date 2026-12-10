@@ -3,11 +3,10 @@
 // data-cherrie 는 관찰(observe 의 inputs)이 뿌리를 미리보기와 같은 이름으로 적게 다는 표시다. React 에서 동작에 쓰이지 않는다.
 import * as React from 'react';
 import { DateInput } from '../../../../src/react/index.js';
-import { today, toISO, addDays } from '../../../../src/headless/core/date.js';
+import { toISO, addDays } from '../../../../src/headless/core/date.js';
+import { useToday } from './api.js';
 
 const { useState, useRef, useEffect } = React;
-/** 오늘(문서의 기준 시각을 따른다). 서버 그리기에서는 기기 시계 */
-const todayDate = () => today({ now: typeof document !== 'undefined' ? document.documentElement.getAttribute('data-cherrie-now') : null });
 
 export default function DateInputDemo() {
   const [out, setOut] = useState('폼 값: (비어 있음)');
@@ -15,7 +14,8 @@ export default function DateInputDemo() {
   // 잘못된 값(2026-13-45)이 든 칸에 validate() 를 부르면 오류 문구가 붙는다(미리보기의 예시 스크립트).
   // 칸의 글자는 코어가 맡으므로(제어 칸) 처음 글자는 공급자 옵션 inputValue 로 준다
   useEffect(() => { if (err.current) err.current.validate(); }, []);
-  const t = todayDate();
+  // 오늘(첫 그림은 UTC 날짜, 붙은 뒤 문서의 기준 시각이나 기기 시계. api.js useToday)
+  const t = useToday();
   return (
     <form className="pv-stack" onSubmit={e => e.preventDefault()}>
       <div className="pv-set" data-example="예약일">

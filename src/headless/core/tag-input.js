@@ -5,7 +5,7 @@
    제안 원천은 <select hidden> 의 <option>. 목록 상자 그리기는 core/tag-input-listbox.js.
    바뀔 때마다 cherrie-tag-input:change { values: 맞는 태그 글자[], invalid: 틀린 태그 글자[] }. */
 
-import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN } from "./machine.js";
+import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN, composing } from "./machine.js";
 import { errorProps, errorChildren, describedBy, invalidAttrs, ERROR_OWNER } from "./field-error.js";
 import { josa } from "./text.js";
 import { toSuggestion, suggestView, suggestChildren, suggestionId, resultText } from "./tag-input-listbox.js";
@@ -97,7 +97,7 @@ function applyValues(tags, values, check) {
 /** @type {Record<string, import("./contract").ControlSpec>} */
 const CONTROLS = {
   value: {
-    type: "unknown",
+    type: "string[]",
     get: s => s.texts,
     set: v => ({ type: "set-value", value: v }),
     normalize: normalizeValue,
@@ -448,10 +448,9 @@ export function createTagInput(init) {
           compositionend: (ev, info) => send({ type: "composition", on: false, value: info.value }),
           keydown: ev => {
             if (inactive(s)) return;
-            // 한글 조합 중: isComposing, 그리고 Safari 는 조합을 끝내는 Enter 를 keyCode 229 로만 알린다
-            const composing = !!ev.isComposing || ev.keyCode === 229;
+            // 한글 조합 중에는 키를 넘긴다(machine.js composing)
             const k = ev.key || "";
-            if (!composing) {
+            if (!composing(ev)) {
               const rows = list ? view(s).rows : [];
               const listKey = list && (k === "ArrowDown" || k === "ArrowUp" ||
                 (k === "Enter" && s.open && s.active >= 0) ||
@@ -461,7 +460,7 @@ export function createTagInput(init) {
               if (listKey || own) ev.preventDefault();
               if (k === "Escape" && list && s.open) ev.stopPropagation();
             }
-            send({ type: "key", key: k, composing });
+            send({ type: "key", key: k, composing: composing(ev) });
           },
           paste: (ev, info) => {
             if (inactive(s)) return;

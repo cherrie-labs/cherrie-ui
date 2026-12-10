@@ -45,11 +45,11 @@ export const upload = {
       within: "list",
       many: true,
       read: {
-        name: { child: "span", text: true },
-        size: { child: "span + span", text: true },
+        name: { descendant: "span", text: true },
+        size: { descendant: "span + span", text: true },
         status: { attr: "data-status" },
-        progress: { child: "[role=progressbar]", attr: "aria-valuenow", number: true },
-        error: { child: "p", text: true }
+        progress: { descendant: "[role=progressbar]", attr: "aria-valuenow", number: true },
+        error: { descendant: "p", text: true }
       }
     }
   },
