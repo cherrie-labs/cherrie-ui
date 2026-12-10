@@ -144,6 +144,9 @@ export async function buildModels() {
     const bad = schemaProblems(file, map);
     if (bad.length) throw new Error(bad.join('\n'));
     for (const p of Object.keys(spec.parts)) if (!map.parts[p]) fail(`코어 부위 ${p} 가 대응표에 없다`);
+    // 생성 부품은 낙타 꼴 이름으로 명세를 가져온다. 코어가 그 이름으로 같은 명세를 내보내는지 본다
+    const core = await import(pathToFileURL(path.join(root, 'src/headless/core/index.js')).href);
+    if (core[specExport(map.headless)] !== spec) fail(`코어가 명세 ${map.headless} 를 낙타 꼴 이름으로 내보내지 않는다`);
     /** @type {Record<string, PartModel>} */
     const parts = {};
     for (const [name, p] of Object.entries(map.parts)) {
@@ -172,7 +175,8 @@ export async function buildModels() {
     // 만들어 넣는 부위의 자리: 코어의 generate(near·up·where)와 fallback 을 대응표 나무(in)에서 찾는다.
     // 같은 자리는 한 번만 둔다. 자리 후보가 여럿이면 순위를 매기고, 앞선 후보가 아래 후보를 감싸면 그 순위를 아래로 알린다(scope)
     for (const [name, ps] of Object.entries(spec.parts)) {
-      if (!ps.generate) continue;
+      // 항목마다 만드는 부위(generate.each)는 생성 부품에 자리를 두지 않는다. 바닐라는 항목마다 만들고, React·Vue 연결 층은 항목 요소 바로 뒤에 그린다(계약 변경 0.2 7단계 input)
+      if (!ps.generate || ps.generate.each) continue;
       const seen = new Set();
       const places = [];
       for (const at of [ps.generate, ...(ps.generate.fallback || [])]) {

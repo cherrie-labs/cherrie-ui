@@ -315,7 +315,7 @@
       const detail = isRange() ? { start: st.start, end: st.end, complete: !!(st.start && st.end) } : { value: st.value };
       if (extra) for (const k in extra) detail[k] = extra[k];
       o.onChange && o.onChange(detail);
-      el.dispatchEvent(new CustomEvent("cherrie-calendar:change", { bubbles: true, detail })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ el.dispatchEvent(new CustomEvent("calendar:change", { bubbles: true, detail }));
+      el.dispatchEvent(new CustomEvent("cherrie-calendar:change", { bubbles: true, detail }));
     }
 
     function goToMonth(d, dir) {

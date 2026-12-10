@@ -1,0 +1,198 @@
+// Calendar — 입력 부품 묶음(0.2 7단계 input)의 시험 자료. 옛 행동 스크립트: src/js/calendar.js
+// steps: 미리보기(옛)와 헤드리스 쪽에서 같은 걸음을 돌려 견주는 장면(tools/headless/scenarios.mjs 의 꼴)
+// edits: 헤드리스 쪽 미리보기 마크업에 더하는 것(tools/headless/serve.mjs MARKUP_EDITS 의 꼴)
+// coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
+import assert from 'node:assert/strict';
+import { calendar } from '../../../src/headless/core/index.js';
+import { calInit, calLive } from '../../../src/headless/core/calendar.js';
+import { firstToday, toISO } from '../../../src/headless/core/date.js';
+
+export const script = 'calendar.js';
+export const edits = [
+  // 옛 스크립트는 뿌리에 cherrie-calendar 를 스스로 달았다. 헤드리스는 작성자의 뿌리에 클래스를 달지 않으므로 마크업에 쓴다
+  { part: 'root', from: /<div ([^>]*)data-cherrie="calendar"/g, to: '<div class="cherrie-calendar" $1data-cherrie="calendar"' },
+  { part: null, from: /Cherrie\.calendar\.get\(/g, to: 'CherrieHeadless.get(' }
+];
+
+const day = (root, iso) => `${root} button[data-date="${iso}"]`;
+const R = '#cal-range';
+const B = '#cal-book';
+// 달을 넘기면 이전 판(나가는 판)이 움직임이 끝날 때까지 남는다. 두 쪽 모두 사라진 뒤에 견준다
+const FLIP = { wait: 700 };
+const TWO = '[data-months="2"][data-cherrie="calendar"]';
+
+/** @param {{ click: Function, press: Function, focus: Function, type: Function, fill: Function, exitWait: object }} h */
+export const steps = ({ click, press }) => [
+  ['기간: 시작일(10-14)을 누르면 종료일이 비고 시작만 고름', click(day(R, '2026-10-14')), { shot: true }],
+  ['마우스를 10-22 에 올리면 범위를 미리 보인다', p => p.hover(day(R, '2026-10-22')), { shot: true }],
+  ['몸 밖으로 나가면 미리보기가 사라진다', p => p.mouse.move(2, 2)],
+  ['10-22 를 누르면 기간이 완성된다', click(day(R, '2026-10-22'))],
+  ['→ 는 다음 날로 초점', press('ArrowRight')],
+  ['↓ 는 한 주 뒤', press('ArrowDown')],
+  ['Home·End 는 주의 처음·끝', async p => { await p.keyboard.press('Home'); await p.keyboard.press('End'); }],
+  ['PageDown 은 다음 달(판이 넘어간다)', press('PageDown'), { shot: true, ...FLIP }],
+  ['Shift+PageUp 은 열두 달 앞', press('Shift+PageUp'), FLIP],
+  ['PageDown 으로 돌아와 Enter 는 새 시작일', async p => { await p.keyboard.press('Shift+PageDown'); await p.keyboard.press('Enter'); }, FLIP],
+  ['제목을 누르면 달 고르기 판', click(`${R} button[data-i="0"]`), { shot: true }],
+  ['→·↓ 로 달 사이를 옮긴다', async p => { await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowDown'); }],
+  ['Enter 로 그 달의 날 판', press('Enter')],
+  ['제목 두 번이면 연도 판', async p => { await p.click(`${R} button[data-i="0"]`); await p.click(`${R} button[data-i="0"]`); }, { shot: true }],
+  ['Esc 는 날 판으로 돌아간다', press('Escape')],
+  ['이전 단추', click(`${R} button[aria-label="이전 달"]`), FLIP],
+  ['다음 단추 두 번', async p => { await p.click(`${R} button[aria-label="다음 달"]`); await p.click(`${R} button[aria-label="다음 달"]`); }, FLIP],
+  ['예약: 주말과 오늘 앞은 꺼져 있다. 다음 평일을 누르면 출력이 바뀐다', async p => {
+    const iso = await p.evaluate(sel => {
+      const b = [...document.querySelectorAll(`${sel} td:not([data-outside]) button[data-date]:not([aria-disabled])`)];
+      return b.length > 1 ? b[1].getAttribute('data-date') : b[0].getAttribute('data-date');
+    }, B);
+    await p.click(day(B, iso));
+  }, { shot: true }],
+  ['꺼진 날(주말)을 눌러도 바뀌지 않는다', async p => {
+    const iso = await p.evaluate(sel => document.querySelector(`${sel} td:not([data-outside]) button[aria-disabled="true"]`).getAttribute('data-date'), B);
+    await p.click(day(B, iso), { force: true });
+  }],
+  ['두 달 달력: 다음 단추', click(`${TWO} button[aria-label="다음 달"]`), FLIP],
+  ['두 달 달력: 11-10 을 누르면 새 시작', click(`${TWO} td:not([data-outside]) > button[data-date="2026-11-10"]`), { shot: true }]
+];
+
+const ev = (fields = {}) => {
+  const e = { prevented: false, stopped: false, ...fields };
+  e.preventDefault = () => { e.prevented = true; };
+  e.stopPropagation = () => { e.stopped = true; };
+  return e;
+};
+const make = (options = {}) => calendar.create({ name: 'calendar', options: { today: '2026-10-05', ...options }, ids: {}, items: {} });
+/** VNode 나무에서 조건에 맞는 마디를 모두 찾는다 */
+const findAll = (nodes, pred, out = []) => {
+  (nodes || []).forEach(n => {
+    if (!n || typeof n !== 'object') return;
+    if (pred(n)) out.push(n);
+    findAll(n.children, pred, out);
+  });
+  return out;
+};
+const part = name => n => n.attrs && n.attrs['data-cherrie-part'] === name;
+const cells = m => findAll(m.children('root'), part('cell'));
+const cell = (m, iso) => cells(m).find(n => n.attrs['data-date'] === iso && !n.attrs['data-outside']);
+const btn = (m, iso) => cell(m, iso).children[0];
+
+/** @param {{ test: Function, ev: Function, info: Function, fire: Function, types: Function, sharedScope: Function }} t */
+export function coreTests({ test }) {
+  test('Calendar: 첫 그림의 오늘은 UTC 날짜, 붙으면 기기의 오늘로 Tab 날·보는 달을 다시 잡는다(값·시작 달이 있으면 그대로)', () => {
+    const now = new Date();
+    assert.equal(toISO(firstToday()), `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}-${String(now.getUTCDate()).padStart(2, '0')}`);
+    assert.equal(toISO(firstToday({ today: '2026-03-04' })), '2026-03-04');
+    const c = calInit({ today: '2026-01-31' }, 'u');
+    assert.equal(c.focus, '2026-01-31');
+    const live = calLive(c, '2026-02-01');
+    assert.equal(live.focus, '2026-02-01');
+    assert.equal(live.live, true);
+    const withValue = calLive(calInit({ today: '2026-01-31', value: '2026-01-10' }, 'u'), '2026-02-01');
+    assert.equal(withValue.focus, '2026-01-10');
+    assert.equal(calLive(live, '2026-02-01'), live);
+  });
+  test('Calendar: 처음 그림 — 보는 판·달 수, 6주 42칸, 고름은 aria-selected, 오늘은 붙은 뒤에 aria-current="date"', () => {
+    const m = make({ value: '2026-10-17' });
+    // 서버에서 그린 첫 화면과 브라우저의 첫 그림이 같게, 오늘 표시는 붙기($mount) 전에는 없다
+    assert.equal(btn(m, '2026-10-05').attrs['aria-current'], null);
+    m.connect();
+    assert.deepEqual(m.props('root').attrs, { 'data-view': 'days', 'data-months': '1' });
+    assert.equal(cells(m).length, 42);
+    assert.equal(cell(m, '2026-10-17').attrs['aria-selected'], 'true');
+    assert.equal(cell(m, '2026-10-18').attrs['aria-selected'], 'false');
+    assert.equal(btn(m, '2026-10-05').attrs['aria-current'], 'date');
+    assert.equal(btn(m, '2026-10-17').attrs.tabindex, '0', 'Tab 이 닿는 날은 고른 날 하나');
+    assert.equal(findAll(m.children('root'), n => n.attrs && n.attrs.tabindex === '0').length, 1);
+    const grid = findAll(m.children('root'), part('grid'))[0];
+    assert.equal(grid.attrs.role, 'grid');
+    assert.equal(grid.attrs['data-pane-month'], '2026-10');
+  });
+
+  test('Calendar: 날을 누르면 값이 바뀌고 change(cherrie- 이름만)를 낸다. 꺼진 날은 무시', () => {
+    const m = make({ min: '2026-10-08' });
+    btn(m, '2026-10-12').on.click(ev());
+    const fx = m.takeEffects();
+    const emits = fx.filter(f => f.type === 'emit');
+    assert.deepEqual(emits.map(f => f.name), ['cherrie-calendar:change']);
+    assert.deepEqual(emits[0].detail, { value: '2026-10-12' });
+    assert.equal(m.api.getValue(), '2026-10-12');
+    btn(m, '2026-10-03').on.click(ev());
+    assert.equal(m.api.getValue(), '2026-10-12');
+    assert.equal(btn(m, '2026-10-03').attrs['aria-disabled'], 'true');
+  });
+
+  test('Calendar: 기간 — 시작만 고르면 미리보기(data-preview, aria-selected 거짓), 완성하면 가운데도 aria-selected', () => {
+    const m = make({ mode: 'range' });
+    btn(m, '2026-10-12').on.click(ev());
+    let e = m.takeEffects().find(f => f.type === 'emit');
+    assert.deepEqual(e.detail, { start: '2026-10-12', end: '', complete: false });
+    btn(m, '2026-10-15').on.pointerover(ev());
+    assert.equal(cell(m, '2026-10-14').attrs['data-preview'], true);
+    assert.equal(cell(m, '2026-10-14').attrs['aria-selected'], 'false');
+    assert.equal(cell(m, '2026-10-12').attrs['data-range'], 'start');
+    btn(m, '2026-10-10').on.click(ev());
+    e = m.takeEffects().find(f => f.type === 'emit');
+    assert.deepEqual(e.detail, { start: '2026-10-10', end: '2026-10-12', complete: true }, '끝이 시작보다 앞이면 자리를 바꾼다');
+    assert.equal(cell(m, '2026-10-11').attrs['data-range'], 'middle');
+    assert.equal(cell(m, '2026-10-11').attrs['aria-selected'], 'true');
+    assert.equal(cell(m, '2026-10-11').attrs['data-preview'], false);
+  });
+
+  test('Calendar: 화살표·PageDown 은 초점을 옮기고 달을 넘기면 나가는 판과 들어오는 움직임', () => {
+    const m = make({ value: '2026-10-30' });
+    btn(m, '2026-10-30').on.keydown(ev({ key: 'ArrowDown' }));
+    const fx = m.takeEffects();
+    assert.deepEqual(fx.map(f => f.type), ['exit', 'replay', 'focus']);
+    assert.equal(fx[2].target.key, '[data-cherrie-part="day"][tabindex="0"]');
+    assert.equal(btn(m, '2026-11-06').attrs.tabindex, '0');
+    assert.equal(findAll(m.children('root'), part('ghost')).length, 1);
+    m.send(fx[0].then);
+    assert.equal(findAll(m.children('root'), part('ghost')).length, 0);
+    btn(m, '2026-11-06').on.keydown(ev({ key: 'End' }));
+    assert.equal(btn(m, '2026-11-07').attrs.tabindex, '0', '일요일 시작 주의 끝은 토요일');
+  });
+
+  test('Calendar: 제목 → 달 고르기 → 연도 고르기, Esc 는 날 판으로(전파를 멈춘다)', () => {
+    const m = make({ value: '2026-10-17' });
+    const title = () => findAll(m.children('root'), part('title'))[0];
+    title().on.click(ev());
+    assert.equal(m.props('root').attrs['data-view'], 'months');
+    assert.equal(title().attrs['aria-expanded'], 'true');
+    const picks = findAll(m.children('root'), part('pick'));
+    assert.equal(picks.length, 12);
+    assert.equal(picks[9].attrs['aria-pressed'], 'true');
+    title().on.click(ev());
+    assert.equal(m.props('root').attrs['data-view'], 'years');
+    const esc = ev({ key: 'Escape' });
+    m.props('root').on.keydown(esc);
+    assert.equal(m.props('root').attrs['data-view'], 'days');
+    assert.equal(esc.stopped, true);
+    const esc2 = ev({ key: 'Escape' });
+    m.props('root').on.keydown(esc2);
+    assert.equal(esc2.stopped, false, '날 판의 Esc 는 바깥(팝오버)에 맡긴다');
+  });
+
+  test('Calendar: 제어 값 — 단일은 ISO, 기간은 「시작/끝」', () => {
+    const m = make();
+    assert.equal(calendar.controls.value.get(m.getState()), '');
+    m.send({ type: '$control', name: 'value', value: '2026-10-20' });
+    assert.equal(m.api.getValue(), '2026-10-20');
+    const r = make({ mode: 'range', start: '2026-10-01', end: '2026-10-03' });
+    assert.equal(calendar.controls.value.get(r.getState()), '2026-10-01/2026-10-03');
+    r.send({ type: '$control', name: 'value', value: '2026-10-05/2026-10-09' });
+    assert.deepEqual(r.api.getRange(), { start: '2026-10-05', end: '2026-10-09' });
+  });
+
+  test('Calendar: 날마다 표시 — data-mark 와 낭독 문구', () => {
+    const m = make({ marks: '{"2026-10-07":5}', markLabel: '일정 {n}건' });
+    assert.equal(cell(m, '2026-10-07').attrs['data-mark'], '3');
+    assert.match(btn(m, '2026-10-07').attrs['aria-label'], /, 일정 5건$/);
+    m.api.setMarks({ '2026-10-08': true });
+    assert.equal(cell(m, '2026-10-07').attrs['data-mark'], null);
+    assert.equal(cell(m, '2026-10-08').attrs['data-mark'], '1');
+  });
+}
+
+/** React 쪽(tools/react/pages/input/Calendar.jsx)이 있으면 true. 아이콘: React 쪽이 쓰는 대응표 밖 아이콘 */
+export const react = true;
+export const icons = [];
