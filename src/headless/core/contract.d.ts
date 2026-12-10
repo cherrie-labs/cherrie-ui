@@ -26,7 +26,9 @@ export type EventName =
   | "focusin" | "focusout" | "input" | "toggle" | "cancel" | "close"
   /* 입력 부품 묶음(0.2 7단계 input)에서 더함. React 는 change 를 요소에 직접 단다(React 의 onChange 는 input 이다) */
   | "change" | "paste" | "submit" | "pointerup" | "pointermove" | "pointerover" | "pointerleave" | "pointercancel"
-  | "dragenter" | "dragover" | "dragleave" | "drop" | "compositionstart" | "compositionend";
+  | "dragenter" | "dragover" | "dragleave" | "drop" | "compositionstart" | "compositionend"
+  /* 거품이 없는 focus·blur: 그 요소 자신이 초점을 얻고 잃을 때만. React 는 onFocus·onBlur 에서 자손의 것을 걸러 넘긴다 */
+  | "focus" | "blur";
 
 /**
  * 코어가 이벤트에서 읽는 것. 연결 층은 플랫폼 이벤트를 그대로 넘기고, 코어는 아래 이름만 읽는다.

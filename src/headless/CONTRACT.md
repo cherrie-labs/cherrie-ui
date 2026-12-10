@@ -148,12 +148,13 @@ interface PropBundle {
 
 ### 이벤트 이름
 
-코어는 표준 DOM 이벤트 이름으로만 낸다: `click`, `keydown`, `pointerdown`, `mousedown`, `mousemove`, `focusin`, `focusout`, `input`, `toggle`, `cancel`, `close`. 입력 부품이 `change`, `paste`, `submit`, `pointerup`·`pointermove`·`pointerover`·`pointerleave`·`pointercancel`, `dragenter`·`dragover`·`dragleave`·`drop`, `compositionstart`·`compositionend`를 더 쓴다.
+코어는 표준 DOM 이벤트 이름으로만 낸다: `click`, `keydown`, `pointerdown`, `mousedown`, `mousemove`, `focusin`, `focusout`, `input`, `toggle`, `cancel`, `close`. 입력 부품이 `change`, `paste`, `submit`, `pointerup`·`pointermove`·`pointerover`·`pointerleave`·`pointercancel`, `dragenter`·`dragover`·`dragleave`·`drop`, `compositionstart`·`compositionend`, 거품이 없는 `focus`·`blur`를 더 쓴다.
 
 | 표준 이름 | 바닐라 | React |
 | --- | --- | --- |
 | `click`, `keydown`, `pointerdown`, `mousedown`, `mousemove` | 그대로 | `onClick` 등 낙타 꼴 |
 | `focusin`, `focusout` | 그대로 | `onFocus`, `onBlur`(React는 이 둘을 focusin·focusout으로 위임한다) |
+| `focus`, `blur` | 그대로 | `onFocus`, `onBlur`. React는 자손에서 온 것을 걸러 그 요소 자신의 것만 넘긴다. 같은 부위가 `focusin`과 함께 내면 한 prop에서 차례로 부른다 |
 | `input` | 그대로 | `onChange` |
 | `toggle`(popover), `cancel`·`close`(dialog) | 그대로 | `onToggle`, `onCancel`, `onClose` |
 | `change` | 그대로 | 요소에 직접 단다. React의 `onChange`는 `input`이라 작성자의 `onChange`는 가로채지 않는다. VNode의 `change`는 React에서 달리지 않는다 |
@@ -284,7 +285,7 @@ React(`react/index.js`)와 Vue(`vue/index.js`, 증명판)는 `createComponent(sp
 - Vue 템플릿: 공급자는 속성을 선언하지 않으므로 연결 층이 명세 자료로 읽는다. 케밥 이름(`default-open`)은 낙타 이름으로도 찾고, 참·거짓인 이름(제어 값 `type: "boolean"`과 그 `default`, 참·거짓 옵션)의 값 없는 속성(`defaultOpen`)은 참으로 읽는다. `v-model:open`과 `@update:open`을 함께 쓰면 둘 다 부른다.
 - 붙기·떼기: 만들 때는 부작용이 없고, 붙을 때(`useLayoutEffect`, Vue `onMounted`) `connect()`, 뗄 때 끊고 기계를 없앤다. StrictMode가 붙였다 떼었다 다시 붙이면 새 기계를 만든다.
 - 서버 그리기: `renderToString`은 처음 상태(닫힘, 빈 목록 상자)를 그린다. 처음 `open`·`value`, 문서에서 읽는 항목·옵션은 수화한 뒤에 붙는다. id·anchor 이름은 `idBase`로 지어 서버와 같다.
-- 이름 바꾸기: React는 표준 이벤트 이름을 `onClick`·`onKeyDown`…으로, `focusin`·`focusout`을 `onFocus`·`onBlur`로, `input`을 `onChange`로 바꾼다. React 18이 위임하지 않는 `toggle`·`cancel`·`close`는 요소에 직접 단다. `popovertarget`은 React 19에서 `popoverTarget`, 18에서 소문자 그대로 넘긴다. Vue는 모든 이벤트를 요소에 직접 달므로 `on<이름>` 그대로다.
+- 이름 바꾸기: React는 표준 이벤트 이름을 `onClick`·`onKeyDown`…으로, `focusin`·`focusout`을 `onFocus`·`onBlur`로, `input`을 `onChange`로 바꾼다. 거품이 없는 `focus`·`blur`도 `onFocus`·`onBlur`로 받되 그 요소 자신의 것만 넘긴다. React 18이 위임하지 않는 `toggle`·`cancel`·`close`는 요소에 직접 단다. `popovertarget`은 React 19에서 `popoverTarget`, 18에서 소문자 그대로 넘긴다. Vue는 모든 이벤트를 요소에 직접 달므로 `on<이름>` 그대로다.
 - 디자인 묶음: `decorate({ component, part, tag, attrs })`가 `{ className, html, attrs }`를 돌려주면 VNode에 클래스와 아이콘 그림을 단다(`src/design/decorate.js`의 `describe`). 스타일 입힌 부품(`src/react`·`src/vue`)은 부위 대응표(`src/partmap`)에서 생성기가 만든다. 생성 부품의 부위 이름은 대응표의 `name`(Radix·Base UI 관례: `<Dialog.Trigger>`·`<Dialog.Content>`·`<Menu.Item>`)이고, 헤드리스 연결 층의 부위 이름은 코어 부위 이름(`<Dialog.Opener>`·`<Dialog.Panel>`) 그대로다.
 
 ## 디자인 묶음과의 경계

@@ -292,7 +292,7 @@ export function createNumberInput(init) {
           ...invalidAttrs(s.error),
           "aria-describedby": describedBy(s.described, errId, s.error),
           "data-disabled": flag(s.disabled)
-        }, /** @type {PropBundle["on"]} */ ({
+        }, {
           // 한글 조합 중에는 거르지 않는다(조합이 깨진다). 조합이 끝나면 compositionend 에서 거른다.
           // 거른 글자가 상태와 같아도 칸 글자는 연결 층이 사건 뒤에 상태로 맞춘다(dom/settle.js)
           input: (ev, info) => { if (!composing(ev)) send({ type: "input", value: info.value }); },
@@ -305,7 +305,7 @@ export function createNumberInput(init) {
           },
           focus: () => send({ type: "focus" }),
           blur: () => send({ type: "blur" })
-        }));
+        });
       case "minus":
       case "plus": {
         const dir = part === "minus" ? -1 : 1;
