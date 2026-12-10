@@ -34,7 +34,7 @@ export const MARKUP_EDITS = {
   ],
   Menu: [],
   Combobox: [
-    { part: null, from: /Cherrie\.combobox\.setOptions\(root, /g, to: 'CherrieHeadless.get(root).setOptions(' }
+    { part: null, page: true, from: /Cherrie\.combobox\.setOptions\(root, /g, to: 'CherrieHeadless.get(root).setOptions(' }
   ],
   // 옛 ToggleButton 은 클래스 선택자(.cherrie-toggle-button[aria-pressed])로 붙는다. 헤드리스는 data-cherrie 로만 붙는다(부위 이름표가 아니라 붙이기 표시)
   ToggleButton: [
@@ -69,7 +69,16 @@ const HEAD = `<link rel="stylesheet" href="../../dist/armatura.css">
 export async function demoPage(name) {
   let html = await fs.readFile(path.join(root, 'components', name, 'preview.html'), 'utf8');
   html = html.replace('<script src="../standalone.js"></script>', HEAD);
-  for (const e of MARKUP_EDITS[name] || []) html = html.replace(e.from, e.to);
+  // 부위 이름표·붙이기 표시는 그 부품의 마크업이 어느 쪽에 있든 단다(Dialog 머리 안의 Segmented, Toolbar 안의 ToggleButton).
+  // 옛 스크립트를 legacy.js 에서 뺐으므로 다른 쪽에 든 같은 부품도 헤드리스가 맡아야 한다. 같은 고침은 한 번만 한다.
+  // 예시 스크립트의 옛 전역 API 를 바꾸는 고침(page: true)은 그 부품 쪽에서만 한다
+  const done = new Set();
+  const edits = [...(MARKUP_EDITS[name] || []), ...Object.values(MARKUP_EDITS).flat().filter(e => !e.page)];
+  for (const e of edits) {
+    if (done.has(String(e.from))) continue;
+    done.add(String(e.from));
+    html = html.replace(e.from, e.to);
+  }
   return html;
 }
 
