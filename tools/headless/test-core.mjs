@@ -9,6 +9,7 @@ import { splitHit, particle, filterOptions } from '../../src/headless/core/text.
 import { createStack } from '../../src/headless/core/stack.js';
 import { applyBundle, restore } from '../../src/headless/vanilla/apply.js';
 import { navigate, typeahead, startsWithText, listboxNodes } from '../../src/headless/core/listbox.js';
+import { contextMenu } from '../../src/headless/core/context-menu.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 assert.equal(typeof globalThis.document, 'undefined', 'node 에는 document 가 없어야 한다');
@@ -712,6 +713,96 @@ test('목록 상자 그리기: 고름·꺼짐·강조를 ARIA 와 data-* 로 한
   assert.equal(empty[0].attrs['data-cherrie-part'], 'status');
   const start = listboxNodes({ listId: 'L', items: [items[2]], optionId: String, optionKey: o => o.value, row: () => 0, selected: () => true, active: -1, check: 'start' });
   assert.equal(start[0].children[0].attrs['data-cherrie-part'], 'option-check', '체크 표시를 앞에 둘 수 있다(메뉴 면)');
+});
+
+/* ── ContextMenu ── */
+const ctxInit = () => contextMenu.create({
+  name: 'context-menu', options: { contentId: 'cm' }, ids: {}, label: '',
+  items: {
+    target: [{ key: 't1' }, { key: 't2' }],
+    submenu: [{ key: 's', id: 'cm-sub' }],
+    item: [
+      { key: 'a', kind: 'menuitem', value: 'open', text: '열기', menu: 'cm' },
+      { key: 'b', kind: 'menuitem', text: '내보내기', sub: true, controls: 'cm-sub', menu: 'cm' },
+      { key: 'c', kind: 'menuitem', value: 'pdf', text: 'PDF', menu: 'cm-sub' },
+      { key: 'd', kind: 'menuitemcheckbox', value: 'grid', text: '격자', menu: 'cm', checked: false }
+    ]
+  }
+});
+
+test('ContextMenu: 오른쪽 단추는 누른 점에 열고 메뉴에 초점, 바깥·창 듣개를 단다. 키보드는 대상 아래에 열고 첫 항목', () => {
+  const m = ctxInit();
+  const e = fire(m, 'root', 'contextmenu', ev({ clientX: 50, clientY: 60, detail: 1 }), info({ targetItems: { target: 't2' } }));
+  assert.equal(e.prevented, true);
+  const fx = m.takeEffects();
+  assert.deepEqual(types(fx), ['show-popover', 'listen', 'listen', 'listen', 'place-point', 'focus', 'cancel-timer', 'timer']);
+  assert.deepEqual([fx[4].x, fx[4].y], [50, 60]);
+  assert.deepEqual(fx[5].target, { $part: 'content' });
+  assert.equal(fx[1].outside, true);
+  m.send({ type: 'placed', flipX: true, flipY: false, x: 50, y: 60 });
+  assert.equal(m.props('content').attrs['data-x'], 'end');
+  const open = m.takeEffects().find(f => f.type === 'emit');
+  assert.equal(open.name, 'cherrie-context-menu:open');
+  assert.deepEqual(open.detail.target, { $part: 'target', key: 't2' });
+  // 방금 연 뒤 따라온 contextmenu 는 버린다
+  fire(m, 'root', 'contextmenu', ev({ clientX: 1, clientY: 1, detail: 1 }));
+  assert.deepEqual(m.takeEffects(), []);
+  m.send({ type: 'dismiss' });
+  assert.deepEqual(types(m.takeEffects()), ['unlisten', 'unlisten', 'unlisten', 'hide-popover']);
+  const k = fire(m, 'root', 'keydown', ev({ key: 'F10', shiftKey: true }), info({ targetItems: { target: 't1' } }));
+  assert.equal(k.prevented, true);
+  const kf = m.takeEffects();
+  assert.deepEqual(kf.find(f => f.type === 'place-point').at, { $part: 'target', key: 't1' });
+  assert.deepEqual(kf.find(f => f.type === 'focus').target, { $part: 'item', key: 'a' }, '키보드로 열면 첫 항목');
+});
+
+test('ContextMenu: 하위 메뉴는 → 로 열고 재어 뒤집고, ← 로 닫아 여는 항목으로. 체크 항목을 고르면 뒤집고 대상과 함께 알린 뒤 닫는다', () => {
+  const m = ctxInit();
+  m.send({ type: 'open-key', target: 't1' });
+  m.takeEffects();
+  fire(m, 'item', 'focusin', ev(), info(), 'b');
+  fire(m, 'content', 'keydown', ev({ key: 'ArrowRight' }));
+  const fx = m.takeEffects();
+  assert.deepEqual(types(fx), ['measure-fit']);
+  assert.equal(m.props('item', 'b').attrs['aria-expanded'], 'true');
+  assert.equal(m.props('submenu', 's').attrs.hidden, false);
+  m.send({ ...fx[0].then, flip: true, shift: -12 });
+  const ff = m.takeEffects();
+  assert.deepEqual(ff.map(f => f.target), [{ $part: 'item', key: 'c' }], '잰 뒤에 첫 항목 초점');
+  assert.equal(m.props('submenu', 's').attrs['data-side'], 'left');
+  assert.equal(m.props('submenu', 's').style.translate, '0 -12px');
+  fire(m, 'item', 'focusin', ev(), info(), 'c');
+  const left = fire(m, 'content', 'keydown', ev({ key: 'ArrowLeft' }));
+  assert.equal(left.stopped, true);
+  const lf = m.takeEffects();
+  assert.deepEqual(types(lf), ['exit', 'focus']);
+  assert.equal(m.props('submenu', 's').attrs['data-closing'], true, '나가는 움직임 동안 data-closing');
+  m.send(lf[0].then);
+  assert.equal(m.props('submenu', 's').attrs.hidden, true);
+  fire(m, 'item', 'click', ev({ detail: 1 }), info(), 'd');
+  const sf = m.takeEffects();
+  const sel = sf.find(f => f.type === 'emit');
+  assert.equal(sel.name, 'cherrie-context-menu:select');
+  assert.deepEqual([sel.detail.value, sel.detail.checked], ['grid', true]);
+  assert.deepEqual(sel.detail.target, { $part: 'target', key: 't1' });
+  assert.ok(types(sf).includes('hide-popover'));
+  assert.equal(m.props('item', 'd').attrs['aria-checked'], 'true');
+});
+
+test('ContextMenu: 터치 길게 누르기(500ms)로 열고, 10px 넘게 움직이면 그만둔다. 마우스는 길게 누르기를 쓰지 않는다', () => {
+  const m = ctxInit();
+  fire(m, 'root', 'pointerdown', ev({ pointerType: 'mouse', clientX: 1, clientY: 1 }));
+  assert.deepEqual(m.takeEffects(), []);
+  fire(m, 'root', 'pointerdown', ev({ pointerType: 'touch', clientX: 10, clientY: 10 }), info({ targetItems: { target: 't1' } }));
+  const t = m.takeEffects().find(f => f.type === 'timer');
+  assert.equal(t.ms, 500);
+  fire(m, 'root', 'pointermove', ev({ clientX: 30, clientY: 10 }));
+  assert.equal(m.getState().press, null);
+  fire(m, 'root', 'pointerdown', ev({ pointerType: 'touch', clientX: 10, clientY: 10 }));
+  m.send(t.then);
+  assert.equal(m.getState().open, true);
+  const c = fire(m, 'root', 'click', ev());
+  assert.equal(c.prevented, true, '길게 누르기 뒤의 click 은 막는다');
 });
 
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);

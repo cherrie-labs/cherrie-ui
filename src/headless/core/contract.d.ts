@@ -23,7 +23,9 @@ export type LiveProp = "value";
 /** 표준 DOM 이벤트 이름. 코어는 이 이름으로만 듣개를 낸다. 연결 층이 프레임워크 꼴(onClick 등)로 바꾼다. */
 export type EventName =
   | "click" | "keydown" | "pointerdown" | "mousedown" | "mousemove"
-  | "focusin" | "focusout" | "input" | "toggle" | "cancel" | "close";
+  | "focusin" | "focusout" | "input" | "toggle" | "cancel" | "close"
+  /** 계약 변경(7단계 묶음 A): 오른쪽 단추 메뉴, 길게 누르기, 가리키면 여는 하위 메뉴 */
+  | "contextmenu" | "pointermove" | "pointerup" | "pointercancel" | "pointerover";
 
 /**
  * 코어가 이벤트에서 읽는 것. 연결 층은 플랫폼 이벤트를 그대로 넘기고, 코어는 아래 이름만 읽는다.
@@ -38,6 +40,14 @@ export interface NeutralEvent {
   /** toggle 이벤트(popover)의 새 상태 */
   readonly newState?: "open" | "closed";
   readonly defaultPrevented?: boolean;
+  /** 계약 변경(7단계 묶음 A): 누른 자리(뷰포트 좌표), 누른 도구(mouse·touch·pen), 수정 키 */
+  readonly clientX?: number;
+  readonly clientY?: number;
+  readonly pointerType?: string;
+  readonly shiftKey?: boolean;
+  readonly ctrlKey?: boolean;
+  readonly metaKey?: boolean;
+  readonly altKey?: boolean;
   preventDefault(): void;
   stopPropagation(): void;
 }
@@ -52,6 +62,11 @@ export interface EventInfo {
   targetParts: string[];
   /** 이벤트 대상의 value(입력 칸). 없으면 undefined */
   value?: string;
+  /**
+   * 대상에서 듣개를 단 요소까지 올라가며 만난 모음 부위(many) 항목의 열쇠. 부위 이름 → 가장 가까운 항목의 key.
+   * 오른쪽 단추 메뉴가 어느 대상([data-context-target]) 위에서 열렸는지 알 때 쓴다. 계약 변경(7단계 묶음 A)
+   */
+  targetItems?: Record<string, string>;
 }
 
 export type Handler = (event: NeutralEvent, info: EventInfo) => void;
@@ -133,7 +148,27 @@ export type Effect =
       native?: boolean; cancelable?: boolean; then?: MachineEvent; otherwise?: MachineEvent;
     }
   | { type: "timer"; id: string; ms: number; then: MachineEvent }
-  | { type: "cancel-timer"; id: string };
+  | { type: "cancel-timer"; id: string }
+  /**
+   * 계약 변경(7단계 묶음 A). target 을 뷰포트의 한 점(x, y. 또는 at 요소의 아래쪽: 왼쪽 + min(폭/2, 48), 아래)에 fixed 로 둔다.
+   * 오른쪽·아래로 넘치면 점의 왼쪽·위로 뒤집고(가장자리 margin, 기본 8), 뒤집은 결과를 then 에 { flipX, flipY } 로 붙여 보낸다
+   */
+  | { type: "place-point"; target: Ref; x?: number; y?: number; at?: Ref; margin?: number; then: MachineEvent }
+  /**
+   * 계약 변경(7단계 묶음 A). 열린 target(하위 메뉴)의 상자를 재어 then 에 { flip, shift } 를 붙여 보낸다.
+   * flip: 오른쪽으로 넘친다. shift: 위아래로 넘치지 않게 옮길 px(0 이면 그대로)
+   */
+  | { type: "measure-fit"; target: Ref; margin?: number; then: MachineEvent }
+  /**
+   * 계약 변경(7단계 묶음 A). target 부위가 든 문서·창에 듣개를 단다(부품 밖의 누르기, 창 크기·스크롤·초점 잃기, 전역 단축키).
+   * outside 면 target 부위 밖에서 난 이벤트만, key 를 주면 그 키(mod: Ctrl 또는 ⌘, Alt·Shift 없이)만 받는다.
+   * prevent 면 받은 이벤트의 기본 동작을 막는다. 받으면 then 을 보낸다. 같은 id 를 다시 달면 앞의 것을 뗀다
+   */
+  | {
+      type: "listen"; id: string; target: Ref; on: "document" | "window"; events: string[]; capture?: boolean;
+      outside?: boolean; key?: { key: string; mod?: boolean }; prevent?: boolean; then: MachineEvent;
+    }
+  | { type: "unlisten"; id: string };
 
 /* ── 상태 기계 ─────────────────────────────────────────────── */
 

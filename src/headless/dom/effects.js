@@ -21,6 +21,8 @@ const EXIT_FALLBACK_MS = 600;
 export function createEffectRunner(io) {
   const timers = new Map();
   const exits = new Set();
+  /** @type {Map<string, () => void>} listen 효과의 떼기 */
+  const listeners = new Map();
   let dead = false;
 
   /** @returns {any} */
@@ -177,6 +179,65 @@ export function createEffectRunner(io) {
         clearTimeout(timers.get(fx.id));
         timers.delete(fx.id);
         return;
+      case "place-point": {
+        const el = one(fx.target);
+        if (!el) return;
+        const m = fx.margin === undefined ? 8 : fx.margin;
+        let x = fx.x || 0, y = fx.y || 0;
+        const at = fx.at ? one(fx.at) : null;
+        if (at) { const r = at.getBoundingClientRect(); x = r.left + Math.min(r.width / 2, 48); y = r.bottom; }
+        const win = viewOf(el);
+        el.style.left = "0px"; el.style.top = "0px";
+        const w = el.offsetWidth, h = el.offsetHeight, vw = win ? win.innerWidth : Infinity, vh = win ? win.innerHeight : Infinity;
+        let left = x, top = y, flipX = false, flipY = false;
+        if (left + w > vw - m) { left = x - w; flipX = true; }
+        if (top + h > vh - m) { top = y - h; flipY = true; }
+        el.style.left = `${Math.max(m, left)}px`;
+        el.style.top = `${Math.max(m, top)}px`;
+        send({ ...fx.then, flipX, flipY, x, y });
+        return;
+      }
+      case "measure-fit": {
+        const el = one(fx.target);
+        if (!el) return;
+        const m = fx.margin === undefined ? 8 : fx.margin;
+        const win = viewOf(el);
+        const vw = win ? win.innerWidth : Infinity, vh = win ? win.innerHeight : Infinity;
+        const r = el.getBoundingClientRect();
+        const flip = r.right > vw - m;
+        let shift = 0;
+        if (r.bottom > vh - m) shift = vh - m - r.bottom;
+        if (r.top + shift < m) shift = m - r.top;
+        send({ ...fx.then, flip, shift });
+        return;
+      }
+      case "listen": {
+        const prev = listeners.get(fx.id);
+        if (prev) prev();
+        // 듣는 곳: target 부위가 든 문서·창
+        const base = one(fx.target);
+        if (!base) return;
+        const doc = base.ownerDocument;
+        const where = fx.on === "window" ? doc.defaultView : doc;
+        if (!where) return;
+        const fn = e => {
+          if (fx.outside && all(fx.target).some(box => within(box, e.target))) return;
+          if (fx.key) {
+            if (String(e.key).toLowerCase() !== fx.key.key || e.altKey || e.shiftKey || e.isComposing) return;
+            if (fx.key.mod && !(e.metaKey || e.ctrlKey)) return;
+          }
+          if (fx.prevent) e.preventDefault();
+          send(fx.then);
+        };
+        fx.events.forEach(n => where.addEventListener(n, fn, !!fx.capture));
+        listeners.set(fx.id, () => { fx.events.forEach(n => where.removeEventListener(n, fn, !!fx.capture)); listeners.delete(fx.id); });
+        return;
+      }
+      case "unlisten": {
+        const off = listeners.get(fx.id);
+        if (off) off();
+        return;
+      }
       default:
         // 모르는 효과는 조용히 넘기지 않는다: 코어와 실행기의 판이 어긋났다는 뜻이다
         throw new Error(`Cherrie headless: 모르는 효과 ${/** @type {any} */ (fx).type}`);
@@ -191,6 +252,7 @@ export function createEffectRunner(io) {
       timers.forEach(t => clearTimeout(t));
       timers.clear();
       exits.clear();
+      [...listeners.values()].forEach(off => off());
     }
   };
 }

@@ -27,6 +27,7 @@ export async function build() {
   await fs.mkdir(OUT, { recursive: true });
   // 시범 쪽이 쓰는 아이콘(대응표 밖의 것). vendor/phosphor 에서 읽는다
   const names = ['x', 'dots-three', 'pencil-simple', 'copy', 'arrow-right', 'trash', 'caret-down', 'check', 'map-pin', 'globe-simple', 'warning-circle'];
+  names.push('file-text', 'folder-open', 'export', 'caret-right');
   const icons = {};
   for (const n of names) {
     icons[n] = {};

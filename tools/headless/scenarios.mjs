@@ -247,6 +247,22 @@ export const SCENARIOS = {
     ['(정리) 열린 대화상자를 모두 닫는다', p => p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())), exitWait],
     ['비동기: 치고 기다리는 동안 칸을 떠난다', async p => { await p.focus('#e-cb'); await p.keyboard.type('호'); await p.mouse.click(1100, 850); }, { wait: 600 }],
     ['다시 누르면 다시 요청해 결과가 온다', click('#e-cb'), { wait: 600 }]
+  ],
+  ContextMenu: [
+    ['둘째 행에서 오른쪽 단추: 누른 자리에 열리고 메뉴에 초점', p => p.click('[data-context-target="디자인 시안"]', { button: 'right', position: { x: 120, y: 20 } }), { shot: true }],
+    ['↓ 는 첫 항목', press('ArrowDown')],
+    ['↓ ↓ ↓ 하위 메뉴 항목', async p => { await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowDown'); }],
+    ['→ 로 하위 메뉴를 열고 첫 항목', press('ArrowRight'), { shot: true }],
+    ['← 로 하위 메뉴를 닫고 그 항목으로', press('ArrowLeft'), { wait: 300 }],
+    ['다시 → 와 ↓ Enter 로 고르기: 닫히고 행으로', async p => { await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); }, { wait: 300 }],
+    ['첫 행에서 Shift+F10: 행 아래에 열리고 첫 항목', async p => { await p.focus('[data-context-target="분기 보고서.pdf"]'); await p.keyboard.press('Shift+F10'); }, { shot: true }],
+    ['End·Home', async p => { await p.keyboard.press('End'); await p.keyboard.press('Home'); }],
+    ['Esc 로 닫고 행으로', press('Escape')],
+    ['셋째 행 오른쪽 단추, 하위 메뉴 항목을 가리키면 열린다', async p => { await p.click('[data-context-target="회의록 10월.txt"]', { button: 'right', position: { x: 60, y: 20 } }); await p.hover('[aria-controls="file-menu-sub"]'); }, { wait: 50 }],
+    ['다른 항목을 가리키면 하위 메뉴가 닫힌다', p => p.hover('#file-menu [data-value="copy"]'), { wait: 300 }],
+    ['삭제를 누르면 고른 동작과 대상', p => p.click('#file-menu [data-value="delete"]'), { wait: 100 }],
+    ['다시 열고 바깥 누르기로 닫기', async p => { await p.click('[data-context-target="디자인 시안"]', { button: 'right' }); await p.mouse.click(5, 500); }],
+    ['Tab 은 닫는다', async p => { await p.focus('[data-context-target="디자인 시안"]'); await p.keyboard.press('Shift+F10'); await p.keyboard.press('Tab'); }]
   ]
 };
 

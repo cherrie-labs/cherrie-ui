@@ -4,6 +4,7 @@
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
 import { Dialog, Drawer, Menu, Combobox, icon } from '../../../src/react/index.js';
+import { ContextMenu } from '../../../src/react/index.js';
 
 const { useState, useRef, useEffect } = React;
 
@@ -365,4 +366,45 @@ function ComboboxDemo() {
   );
 }
 
+
+/* ── ContextMenu ── */
+function ContextMenuDemo() {
+  const [out, setOut] = useState(null);
+  const onSelect = d => setOut([d.target.getAttribute('data-context-target') || '', d.item.textContent.trim()]);
+  const row = (name, ic, meta) => (
+    <li><ContextMenu.Target className="cherrie-list__row" tabIndex={0} data-context-target={name}><span className="cherrie-list__leading">{icon(ic)}</span><span className="cherrie-list__body"><span className="cherrie-list__title">{name}</span></span><span className="cherrie-list__meta">{meta}</span></ContextMenu.Target></li>
+  );
+  return (
+    <div data-example="파일 목록의 오른쪽 클릭 메뉴">
+      <ContextMenu onSelect={onSelect}>
+        <div className="pv-col">
+          <div className="pv-cap">행에서 오른쪽 단추를 누른다. 키보드는 행에 포커스한 뒤 Shift+F10 이나 메뉴 키, 터치는 0.5초 길게 누르기다.</div>
+          <ContextMenu.Trigger as="ul" className="cherrie-list cherrie-list--card" data-cherrie="context-menu" data-context-menu="file-menu" aria-label="파일 목록">
+            {row('분기 보고서.pdf', 'file-text', '2.4 MB')}
+            {row('디자인 시안', 'folder-open', '12개 항목')}
+            {row('회의록 10월.txt', 'file-text', '8 KB')}
+          </ContextMenu.Trigger>
+          <div className="pv-out" id="pv-out" aria-live="polite">{out ? <><b>{out[0]}</b>{` · ${out[1]}`}</> : '고른 동작이 여기에 표시됩니다.'}</div>
+        </div>
+        <ContextMenu.Content id="file-menu" aria-label="파일 동작">
+          <ContextMenu.Item role="menuitem" data-value="open">{icon('folder-open')}<ContextMenu.ItemText>열기</ContextMenu.ItemText><kbd className="cherrie-kbd">↵</kbd></ContextMenu.Item>
+          <ContextMenu.Item role="menuitem" data-value="rename">{icon('pencil-simple')}<ContextMenu.ItemText>이름 바꾸기</ContextMenu.ItemText><kbd className="cherrie-kbd">F2</kbd></ContextMenu.Item>
+          <ContextMenu.Item role="menuitem" data-value="copy">{icon('copy')}<ContextMenu.ItemText>복사</ContextMenu.ItemText><kbd className="cherrie-kbd">⌘C</kbd></ContextMenu.Item>
+          <ContextMenu.Sub>
+            <ContextMenu.Item role="menuitem" aria-haspopup="menu" aria-controls="file-menu-sub">{icon('export')}<ContextMenu.ItemText>다른 이름으로 내보내기</ContextMenu.ItemText>{React.cloneElement(icon('caret-right'), { className: 'cherrie-icon cherrie-context-menu__next' })}</ContextMenu.Item>
+            <ContextMenu.SubContent id="file-menu-sub" role="menu" aria-label="내보내기 형식">
+              <ContextMenu.Item role="menuitem" data-value="export-pdf"><ContextMenu.ItemText>PDF 문서</ContextMenu.ItemText></ContextMenu.Item>
+              <ContextMenu.Item role="menuitem" data-value="export-png"><ContextMenu.ItemText>PNG 이미지</ContextMenu.ItemText></ContextMenu.Item>
+              <ContextMenu.Item role="menuitem" data-value="export-txt"><ContextMenu.ItemText>일반 텍스트</ContextMenu.ItemText></ContextMenu.Item>
+            </ContextMenu.SubContent>
+          </ContextMenu.Sub>
+          <ContextMenu.Separator />
+          <ContextMenu.Item role="menuitem" tone="danger" data-value="delete">{icon('trash')}<ContextMenu.ItemText>삭제</ContextMenu.ItemText></ContextMenu.Item>
+        </ContextMenu.Content>
+      </ContextMenu>
+    </div>
+  );
+}
+
 export const demos = { Dialog: DialogDemo, Drawer: DrawerDemoFlat, Menu: MenuDemo, Combobox: ComboboxDemo };
+demos.ContextMenu = ContextMenuDemo;

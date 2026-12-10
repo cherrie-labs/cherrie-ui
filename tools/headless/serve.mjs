@@ -13,6 +13,7 @@ export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 
 /** 시범 부품. 새 헤드리스가 맡으므로 옛 행동 스크립트를 싣지 않는다 */
 export const PILOT_SCRIPTS = ['dialog.js', 'drawer.js', 'menu.js', 'combobox.js'];
+PILOT_SCRIPTS.push('context-menu.js');
 
 /**
  * 미리보기 마크업에 더하는 것(부품별). 판정 자료 「클래스와 data-cherrie-part 를 둘 다 다는 부위」가 여기서 나온다.
@@ -32,6 +33,10 @@ export const MARKUP_EDITS = {
   Menu: [],
   Combobox: [
     { part: null, from: /Cherrie\.combobox\.setOptions\(root, /g, to: 'CherrieHeadless.get(root).setOptions(' }
+  ],
+  ContextMenu: [
+    // 하위 메뉴를 여는 항목의 「›」 표시. 옛 스크립트가 만들어 넣던 아이콘을 마크업에 둔다(헤드리스는 아이콘을 만들지 않는다)
+    { part: null, from: /(aria-controls="file-menu-sub">[\s\S]*?)(<\/button>)/, to: '$1<i class="cherrie-icon cherrie-context-menu__next" data-icon="caret-right"></i>$2' }
   ]
 };
 
