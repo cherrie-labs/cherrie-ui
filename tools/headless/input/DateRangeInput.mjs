@@ -4,6 +4,7 @@
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
 import { dateRangeInput } from '../../../src/headless/core/index.js';
+import { fromToday } from './today.mjs';
 
 export const script = 'date-range-input.js';
 export const edits = [
@@ -19,8 +20,6 @@ const F = '#dr-filter';
 const OPEN = `${F} button[aria-label="달력 열기"]`;
 const START = `${F} input[data-which="start"]`;
 const END = `${F} input[data-which="end"]`;
-/** 이 시험이 도는 날에서 n 일 앞뒤의 ISO. 미리보기의 고를 수 있는 끝(max)이 오늘이다 */
-const fromToday = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const FLIP = { wait: 700 };
 /** 열린 달력에서 고를 수 있는 날 가운데 끝에서 k 째(오늘이 끝이라 날짜에 매이지 않는다). 그 날의 선택자 */
 const enabledFromEnd = k => async p => {
@@ -40,12 +39,12 @@ export const steps = ({ click, press }) => [
   ['열고 「지난 7일」', async p => { await p.click(OPEN); await p.click(`${F} [data-preset="last7"]`); }],
   ['다시 열면 「지난 7일」이 눌려 있다', click(OPEN), { shot: true }],
   ['Esc 로 닫는다', press('Escape')],
-  ['끝이 시작보다 앞이면 자리를 바꾸고 알린다', async p => { await p.fill(START, fromToday(-3)); await p.fill(END, fromToday(-9)); await p.keyboard.press('Enter'); }],
+  ['끝이 시작보다 앞이면 자리를 바꾸고 알린다', async p => { await p.fill(START, await fromToday(p, -3)); await p.fill(END, await fromToday(p, -9)); await p.keyboard.press('Enter'); }],
   ['없는 종료일은 오류 문장과 흔들림', async p => { await p.fill(END, '2026-13-01'); await p.keyboard.press('Enter'); }, { shot: true }],
-  ['맞는 날짜를 치면 오류가 바로 사라진다', p => p.fill(END, fromToday(-1))],
+  ['맞는 날짜를 치면 오류가 바로 사라진다', async p => p.fill(END, await fromToday(p, -1))],
   ['Enter 로 확정', press('Enter')],
   ['× 로 지우면 두 칸이 빈다', click(`${F} button[aria-label="기간 지우기"]`)],
-  ['범위 밖(내일)은 오류', async p => { await p.fill(END, fromToday(1)); await p.keyboard.press('Enter'); }],
+  ['범위 밖(내일)은 오류', async p => { await p.fill(END, await fromToday(p, 1)); await p.keyboard.press('Enter'); }],
   ['종료일 칸에서 ↓ 로 열고 키보드로 고른다', async p => {
     // 옛 스크립트는 다음 차례(setTimeout)에 달력으로 초점을 옮긴다. 그 뒤에 친다
     await p.focus(END); await p.keyboard.press('ArrowDown'); await p.waitForTimeout(50);

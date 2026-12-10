@@ -4,6 +4,7 @@
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
 import { dateInput } from '../../../src/headless/core/index.js';
+import { fromToday } from './today.mjs';
 
 export const script = 'date-input.js';
 export const edits = [
@@ -14,10 +15,7 @@ export const edits = [
 
 const BOOK = '#di-book-in';
 const OPEN = '#di-book button[aria-label="달력 열기"]';
-const replace = (sel, text) => async p => { await p.fill(sel, text); };
 const enter = (sel, text) => async p => { await p.fill(sel, text); await p.keyboard.press('Enter'); };
-/** 이 시험이 도는 날의 ISO(오늘부터 n 일 뒤). 미리보기의 고를 수 있는 범위가 오늘을 따른다 */
-const fromToday = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 /** @param {{ click: Function, press: Function, focus: Function, type: Function, fill: Function, exitWait: object }} h */
 export const steps = ({ click, press }) => [
@@ -26,7 +24,7 @@ export const steps = ({ click, press }) => [
   ['칸에서 ↓ 는 연다', async p => { await p.focus(BOOK); await p.keyboard.press('ArrowDown'); }],
   ['Esc 는 닫고 칸에 초점', press('Escape')],
   ['없는 날짜(2026-02-30)는 오류 문장과 흔들림', enter(BOOK, '2026-02-30'), { shot: true }],
-  ['맞는 날짜를 치면 오류가 바로 사라진다', replace(BOOK, fromToday(20))],
+  ['맞는 날짜를 치면 오류가 바로 사라진다', async p => p.fill(BOOK, await fromToday(p, 20))],
   ['Enter 로 확정', press('Enter')],
   ['범위 밖(2030-01-01)', enter(BOOK, '2030-01-01')],
   ['꼴이 틀린 글자', enter(BOOK, 'abc')],
@@ -93,6 +91,16 @@ export function coreTests({ test }) {
     assert.equal(m.getState().cal.focus, '2026-12-11', 'Tab 날이 UTC 전날에 남지 않는다');
     assert.equal(dayBtn(m, '2026-12-11').attrs.tabindex, '0');
     assert.equal(dayBtn(m, '2026-12-11').attrs['aria-current'], 'date', '오늘 표시도 기기의 오늘');
+  });
+
+  test('DateInput: 붙은 뒤 max 만 오늘로 바뀌어도(오늘은 처음부터 기기의 날) 열 때 Tab 날이 오늘', () => {
+    const m = make({ today: '2026-12-11', max: '2026-12-10' });
+    m.connect();
+    m.send({ type: '$options', options: { today: '2026-12-11', max: '2026-12-11' } });
+    m.props('toggle').on.click(ev(), info());
+    m.takeEffects();
+    assert.equal(m.getState().cal.focus, '2026-12-11');
+    assert.equal(dayBtn(m, '2026-12-11').attrs.tabindex, '0');
   });
 
   test('DateInput: 열면 달력을 값에 맞추고 날에 초점, 날을 고르면 값·change 를 내고 닫으며 칸에 초점', () => {

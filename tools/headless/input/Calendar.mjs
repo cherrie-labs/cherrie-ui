@@ -110,6 +110,46 @@ export function coreTests({ test }) {
     assert.equal(calPatch(calInit({ today: '2026-12-10', value: '2026-11-02' }, 'u'), { today: '2026-12-11' }).focus, '2026-11-02');
     assert.equal(calPatch(calInit({ today: '2026-12-10', month: '2026-08' }, 'u'), { today: '2026-12-11' }).focus, '2026-08-01');
   });
+  test('Calendar: 오늘·범위가 바뀌어도 사람·API 가 옮긴 보는 달, 값이 있는 달력의 보는 달, 날 판이 아닐 때의 보는 달은 그대로', () => {
+    const cal = m => m.getState().cal;
+    // setView 로 옮긴 보는 달은 min 이 바뀌어도 그대로다. Tab 날만 새 범위로 다시 잡는다
+    const a = make({ today: '2026-12-11' });
+    a.connect();
+    a.api.setView(2027, 3);
+    a.api.setOptions({ min: '2026-12-15' });
+    assert.deepEqual([cal(a).vy, cal(a).vm], [2027, 2], 'setView 로 옮긴 2027년 3월에 머문다');
+    assert.equal(cal(a).focus, '2026-12-15');
+    // 값이 있으면 보는 달도 Tab 날도 옮기지 않는다(옛 스크립트와 같다)
+    const b = make({ today: '2026-12-11', value: '2026-10-15' });
+    b.connect();
+    b.api.setOptions({ min: '2026-11-01' });
+    assert.deepEqual([cal(b).vy, cal(b).vm, cal(b).focus], [2026, 9, '2026-10-15'], '값의 달(10월)에 머문다');
+    // 달·연 고르기 판을 보는 동안 오늘이 바뀌면 숨은 보는 달을 옮기지 않는다
+    const c = { ...calLive(calInit({ today: '2026-12-31' }, 'u'), '2026-12-31'), view: /** @type {'months'} */ ('months') };
+    const n = calPatch(c, { today: '2027-01-01' });
+    assert.deepEqual([n.vy, n.vm, n.view], [2026, 11, 'months']);
+  });
+  test('Calendar: 붙은 뒤 today 속성을 떼면 오늘은 기기 시간대의 날(한국 0시 30분이면 UTC 전날이 아니라 그날)', () => {
+    // 이 시험만 Node 의 시간대를 서울로, 시계를 한국 2026-12-11 0시 30분(UTC 12-10 15:30)으로 둔다
+    const tz0 = process.env.TZ, RealDate = globalThis.Date;
+    const at = RealDate.UTC(2026, 11, 10, 15, 30);
+    process.env.TZ = 'Asia/Seoul';
+    globalThis.Date = /** @type {DateConstructor} */ (/** @type {unknown} */ (class extends RealDate {
+      /** @param {...any} a */
+      constructor(...a) { if (a.length) super(...a); else super(at); }
+      static now() { return at; }
+    }));
+    try {
+      const m = make({ today: '2026-12-01' });
+      m.connect();
+      m.send({ type: '$options', options: { today: '' } });
+      assert.equal(m.getState().cal.today, '2026-12-11');
+      assert.equal(btn(m, '2026-12-11').attrs['aria-current'], 'date');
+    } finally {
+      globalThis.Date = RealDate;
+      if (tz0 === undefined) delete process.env.TZ; else process.env.TZ = tz0;
+    }
+  });
   test('Calendar: 처음 그림 — 보는 판·달 수, 6주 42칸, 고름은 aria-selected, 오늘은 붙은 뒤에 aria-current="date"', () => {
     const m = make({ value: '2026-10-17' });
     // 서버에서 그린 첫 화면과 브라우저의 첫 그림이 같게, 오늘 표시는 붙기($mount) 전에는 없다
