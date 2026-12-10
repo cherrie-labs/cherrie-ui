@@ -9,6 +9,7 @@
    - `src/`를 바꿨으면 `python3 scripts/build_bundle.py`로 `components/bundle.css`·`bundle.js`를 다시 만든다. 이 두 파일은 직접 고치지 않는다.
    - `tokens.json`을 바꿨으면 `python3 scripts/build_tailwind.py`로 `dist/tailwind.css`(Tailwind v4 `@theme inline`과 상태 별칭 변형)도 다시 만든다. `--check`는 파일이 원천과 맞는지만 본다. 시험은 `python3 scripts/test_build_tailwind.py`이고, 실제 Tailwind 빌드로 하는 확인(층 순서, 유틸리티가 부품을 이기는지, 별칭 변형과 group-·peer- 조합, preflight 견주기)은 `npm ci --prefix tools/tailwind-check` 뒤 `node tools/tailwind-check/check.mjs`다. 이름공간 대응과 겹침 처리는 `docs/tailwind.md`에 있다.
    - JS를 바꿨으면 `python3 scripts/check_js_syntax.py`로 `var`가 없는지 본다(ES2022 문법). 있으면 종료 코드가 1이다.
+   - `src/headless/`·`src/react/`·`src/design/`·`src/vue/`의 JS나 d.ts, `package.json`의 `exports`를 바꿨으면 아래 「타입 게이트」를 돈다. 새 JS 파일은 checkJs 오류 0으로 들인다.
    - `src/headless/`나 시범 부품(Dialog·Drawer·Menu·Combobox)의 미리보기·`src/js`를 바꿨으면 헤드리스 시험 둘을 돌린다. `node tools/headless/test-core.mjs`는 코어 단위 시험이고, `node tools/headless/test-browser.mjs`(처음 한 번 `npm ci --prefix tools/capture`)는 지금 미리보기·경계 장면 쪽과 동작·캡처를 견준다. 실패가 있으면 둘 다 종료 코드가 1이다. 계약(`src/headless/CONTRACT.md`·`core/contract.d.ts`)을 바꾸면 그 문서의 「계약 변경 기록」에 한 줄을 더한다.
    - CSS·JS·마크업의 상태 속성을 바꿨으면 `python3 scripts/check_state_attrs.py`로 상태 규칙을 본다. `data-state`·`data-loading`이 남았거나, `src/css`가 `aria-*`·브라우저 상태와 뜻이 같은 `data-*`(`data-selected`·`data-disabled`·`data-busy` 같은 것)를 선택자로 읽으면 종료 코드가 1이다. 시험은 `python3 scripts/test_check_state_attrs.py`.
    - 부위 대응표(`src/partmap/*.json`)나 생성기 틀(`scripts/gen/`)을 바꿨으면 `node scripts/gen/build.mjs`로 `src/design/partmap.js`·`icons.js`와 스타일 입힌 부품(`src/react/`·`src/vue/`)을 다시 만든다. 생성물은 직접 고치지 않는다(`test-built-fresh`가 한 글자 차이도 잡는다). `node tools/headless/test-partmap.mjs`는 대응표의 클래스가 `src/css`에 있는지, 코어 부위가 모두 대응표에 있는지 본다. React·Vue 쪽 시험은 `npm ci --prefix tools/react && npm ci --prefix tools/react/r18` 뒤 `node tools/react/test-react.mjs`다. 타입(`types-check.tsx`가 지나고 반례 `types-neg.tsx`가 막히는지), 서버 그리기(섬마다 다른 id, 틀 없는 생성 부위 자리), 미리보기와의 동작·캡처 견주기(React 19·18, StrictMode, 수화, 390px 어두운 테마), 제어 값과 여러 루트, 경계 장면(`edge.html`: 요청-승인, 번쩍임, 조건부·Suspense 뿌리, 작성자 ARIA, `onCancel`), Vue Dialog와 템플릿 꼴(`vue-edge.html`), Tailwind만으로 꾸민 쪽을 본다. 코어 없는 부품(`"static": true`)은 `node tools/react/test-static.mjs`(React 19·18·Vue 서버 그리기가 미리보기와 같은 DOM인지, 대응표를 깨뜨리면 잡는지)로도 보고, `test-partmap`이 CSS·미리보기·README의 부품 클래스가 대응표에 빠지지 않았는지 본다. 새 부품 클래스를 CSS에 더했다면 대응표에도 더한다. 꼴은 `src/partmap/README.md`에 있다.
@@ -45,7 +46,7 @@
 
 `.github/workflows/check.yml`이 모든 base의 PR과 모든 push에서 돈다. 작업은 둘이다.
 
-- `check`: 브라우저 없이 되는 검사를 돈다. `scripts/test_*.py`, `scripts/migrate/test_migrate.py`, `scripts/check_*.py`, `build_rules.py --check`, `tools/capture`의 `test-built-fresh.mjs`·`test-image-check.mjs`, CLI 시험 `node --test cli/test/*.test.mjs`, 패키지 꼴 `node cli/check-package.mjs`.
+- `check`: 브라우저 없이 되는 검사를 돈다. `scripts/test_*.py`, `scripts/migrate/test_migrate.py`, `scripts/check_*.py`, `build_rules.py --check`, `tools/capture`의 `test-built-fresh.mjs`·`test-image-check.mjs`, CLI 시험 `node --test cli/test/*.test.mjs`, 패키지 꼴 `node cli/check-package.mjs`, 아래 「타입 게이트」의 다섯 검사와 PR이면 `check-lists.mjs --base origin/<base>`.
 - `browser`: Playwright 전용 브라우저를 설치해 `tools/capture/test-*.mjs`(위 두 개와 아래 「로컬 필수, CI 제외」 넷 빼고)를 돈다. 러너에 Pretendard(공식 릴리스 otf)와 IBM Plex Mono를 먼저 깐다.
 
 로컬 필수, CI 제외(환경 의존): `test-page-copy.mjs`, `test-parts.mjs`, `test-token-pages.mjs`, `test-wrap.mjs`. 시험이 웹 글꼴을 막고 시스템 글꼴로 줄바꿈 위치·글 너비·그림 픽셀을 기준값과 견주는데, 글꼴을 깔아도 Linux 러너의 글자 모양과 배치가 기준을 만든 macOS와 달라 실패한다(2026-12-10 실행 48474263466: 열 시작 x 불일치, `radius-`와 `md` 줄 갈림, 그림 3장 차이, 단추 줄 꺾임). 코드 결함이 아니라 기준 환경 차이다. 화면이나 글꼴 규칙을 바꾸면 이 넷을 로컬에서 돌려야 하고, CI에서 같은 기준으로 돌리려면 기준값을 Linux에서 다시 잡아야 한다.
@@ -60,11 +61,12 @@
 | --- | --- | --- |
 | `cherrie/css` | `dist/armatura.css` | `build_dist.py` |
 | `cherrie/js`(임시) | `dist/armatura.js` | `build_dist.py`. 헤드리스가 아직 시범 3부품뿐이라 바닐라 합본을 낸다. 0.2.0 전에 headless로 대체할지 다시 정한다 |
-| `cherrie/headless` | `dist/headless/index.js` | 헤드리스 코어 빌드(아직 없다) |
-| `cherrie/react` | `dist/react/index.js` | React 연결 층 빌드(아직 없다) |
+| `cherrie/headless` | `src/headless/core/index.js`(타입 `index.d.ts`) | 빌드 없이 원천 그대로. 타입은 손으로 쓰고 `tools/types/check-dts.mjs`가 구현과 대조한다 |
+| `cherrie/react` | `src/react/index.js`(타입 `index.d.ts`) | `scripts/gen/build.mjs`가 만든 생성물 그대로 |
 | `cherrie/tailwind.css` | `dist/tailwind.css` | Tailwind 생성기 |
 
-- `package.json`은 `"type": "module"`이다. 아직 없는 산출물(`dist/headless/`, `dist/react/`)은 자리 파일을 두지 않는다. 같은 경로를 각 빌드가 만들 때 충돌하기 때문이다. `node cli/check-package.mjs`는 그 파일이 없어도 알림만 하고 통과하고, `--strict`는 실패한다. `npm publish` 직전(`prepublishOnly`)에는 `--strict`가 돈다.
+- `package.json`은 `"type": "module"`이고 ESM 전용이다. `cherrie/headless`·`cherrie/react`는 빌드하지 않고 `src/headless/`·`src/react/`·`src/design/`의 파일을 그대로 싣는다. 브라우저가 `<script type="module">`로 바로 읽는 파일과 npm 사용자가 받는 파일이 같다. `node cli/check-package.mjs`는 exports·bin·files가 가리키는 파일이 모두 있는지 보고, `--strict`는 `npm publish` 직전(`prepublishOnly`)에 돈다. 빌드가 채울 산출물이 다시 생기면 `cli/check-package.mjs`의 `PENDING`에 적는다.
+- 진입점마다 `exports`에 `types` 조건을 맨 앞에 둔다. node10 해석용 사본 `typesVersions`도 같은 파일을 가리켜야 한다. 진입점을 더하거나 옮기면 두 곳을 함께 고친다. `tools/types/check-package-types.mjs`가 두 곳이 어긋나면 실패한다. 값이 없는 진입점(`css`·`tailwind.css`·`js`)은 `types/side-effect.d.ts`를 가리킨다. 이 자리가 없으면 `noUncheckedSideEffectImports`가 켜진 TypeScript(6 이상의 기본값)에서 `import "cherrie/css"`가 오류다.
 - `dist/` 파일 이름을 `cherrie.*`로 바꿀 때는 `package.json`의 `exports`·`files`와 `cli/check-package.mjs`도 함께 고친다.
 - 배포 대상은 `files`로 좁힌다. 확인은 `npm pack --dry-run`이다. jsDelivr 묶음 주소는 `gh/<저장소>@<판>/dist/parts/…`로 저장소 파일을 직접 읽으므로 `package.json`의 영향을 받지 않는다(`cli/test/package.test.mjs`가 `parts.json`의 `cdn`·`dir`·파일을 본다).
 - **`npm publish`는 사람이 한다.** 이 저장소의 워크플로는 배포하지 않는다.
@@ -84,3 +86,29 @@ CLI는 `bin/cherrie.mjs`와 `cli/`다. 외부 의존이 없고 Node 18 이상이
 - 부품 CSS를 감싸는 층 이름은 받은 `tokens.css`의 `@layer <이름> {` 줄이 정한다(0.1은 `armatura`, 0.2는 `cherrie`). `install.sh`와 같은 방법이다.
 - 규칙 원천은 `rules.json` 하나다. Python 판(`scripts/migrate/migrate.py`)과 JS 판(`cli/migrate-core.mjs`)이 같은 파일을 읽는다. 규칙을 고치면 두 시험(`test_migrate.py`, `cli/test/migrate.test.mjs`)을 함께 돈다. `cli/test/parity.test.mjs`가 두 판에 같은 글을 넣어 답이 같은지 본다.
 - 시험은 `node --test cli/test/*.test.mjs`다. 끝에서 끝까지 시험(`cli.e2e.test.mjs`)이 임시 폴더에서 init → add → update → migrate → docs를 돈다.
+
+## 타입 게이트
+
+TypeScript로 Cherrie를 쓰는 사람이 모든 공개 진입점에서 맞는 타입을 받는지, 타입과 구현이 어긋나지 않는지 본다. 소스는 빌드 없는 JS(ESM)이고, 타입은 JSDoc(checkJs)과 d.ts가 맡는다. 도구는 `tools/types/`에 있고 처음 한 번 `npm ci --prefix tools/types`를 돌린다.
+
+| 명령 | 보는 것 | 실패 조건 |
+| --- | --- | --- |
+| `node tools/types/check-package-types.mjs` | `npm pack` 결과를 attw로 node10·node16(ESM)·bundler 해석, publint `--strict` | 문제 하나라도. 진입점에 `types`가 없거나 맨 앞이 아니거나, `typesVersions`가 다른 파일을 가리킬 때. ESM 전용이라 node16(CJS)의 `cjs-resolves-to-esm`만 뺀다 |
+| `node tools/types/check-js.mjs` | `tools/types/tsconfig.check.json`(`allowJs`·`checkJs`·`strict`)으로 `src/headless`·`src/react`·`src/design`·`src/vue` 전부 | 허용 목록(`checkjs-allow.json`) 밖 파일의 오류가 0이 아닐 때. 목록 안 파일의 수가 목록과 다를 때(늘면 실패, 줄면 `--update`로 낮추라고 실패). 새 파일과 옮긴 파일은 목록에 없으므로 오류 0이어야 한다 |
+| `node tools/types/check-dts.mjs` | 손 d.ts(`src/headless/core/index.d.ts`, `src/headless/react/index.d.ts`)와 생성 d.ts(`src/react/index.d.ts`)를 구현 JS에서 뽑은 선언과 대조. 내보낸 이름, 함수 여부, 인자 수, 구현 타입이 d.ts 타입에 대입되는지 | 어긋남이 `dts-allow.json`에 없을 때. 목록의 어긋남이 풀렸는데 목록에 남아 있을 때 |
+| `node tools/types/check-any.mjs` | 소비자에게 닿는 cherrie d.ts의 명시 `any`와 해석 실패 | `any-baseline.json`에 없는 새 자리, 사라졌는데 남은 자리(`--update`로 뺀다), 해석 실패 하나라도 |
+| `node tools/types/check-consumer.mjs` | `npm pack` 결과를 임시 소비자에 깔고 `tools/types/consumer/`의 대표 코드를 TypeScript 5.0·5.4·5.9·최신(7.0) × `bundler`·`node16`·`nodenext` × `@types/react` 18·19로 검사. `strict`·`exactOptionalPropertyTypes`·`noUncheckedIndexedAccess`·`skipLibCheck: false`, 5.6 이상은 `noUncheckedSideEffectImports`. `App.vue`는 vue-tsc | 한 경우라도 오류. 대표 코드의 `@ts-expect-error` 반례가 막히지 않으면(타입이 `any`로 샜으면) 그것도 오류다. 알려진 빈틈(`consumer-gaps.json`)은 실패해야 하고, 통과하면 목록에서 빼라고 실패한다 |
+| `node tools/types/check-lists.mjs --base origin/<base>` | 예외 목록 넷(`checkjs-allow.json`·`any-baseline.json`·`dts-allow.json`·`consumer-gaps.json`)을 base 브랜치의 것과 견줌 | 새 항목이 생기거나 수가 늘었을 때. 목록을 손으로 늘려 게이트를 넘을 수 없다 |
+
+예외 목록 넷은 줄어들기만 한다. 고친 뒤 목록을 낮추는 순서는 다음과 같다.
+
+1. 고친 파일이 든 검사를 돌린다. 확인: 「줄었다」「사라졌다」「더는 어긋나지 않는다」로 실패한다.
+2. checkJs 목록은 `node tools/types/check-js.mjs --update`로 낮춘다. 확인: `checkjs-allow.json`의 수가 줄거나 항목이 빠진다.
+3. any 기준은 `node tools/types/check-any.mjs --update`로 낮춘다. 확인: `any-baseline.json`의 자리가 빠진다.
+4. `dts-allow.json`·`consumer-gaps.json`은 손으로 항목을 지운다. 확인: 같은 검사를 다시 돌려 통과한다.
+
+`--update`는 목록을 늘리지 않는다. 늘어야 할 파일이 있으면 아무것도 고치지 않고 실패한다.
+
+- 진입점 d.ts를 고치면 `check-dts.mjs`와 `check-consumer.mjs`를 함께 돈다. `cherrie/headless`의 `index.js`에 내보내기를 더하면 `index.d.ts`에도 한 줄을 더한다. 더하지 않으면 `check-dts.mjs`가 「구현이 내보내는데 d.ts에 없다」로 실패한다.
+- 생성물(`src/react/*.js`·`src/vue/*.js`)의 checkJs 오류는 생성기(`scripts/gen/`)를 고쳐 줄인다. 생성물을 직접 고치면 `test-built-fresh`가 실패한다.
+- 결과 파일은 `tools/types/.build/`에 쌓이고 저장소에 넣지 않는다.

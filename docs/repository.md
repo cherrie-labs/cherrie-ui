@@ -19,6 +19,8 @@
 | `components/` | 컴포넌트별 문서·미리보기와 합본 `bundle.css`·`bundle.js` |
 | `dist/` | 한 파일 합본과 압축판(`armatura.min.*`), 부품별 압축 파일 `parts/`와 묶음 주소 자료 `parts.json`, 컴포넌트 목록 `components.json`, 가져다 쓰는 프로젝트에 두는 규칙 요약 파일 `AGENTS.armatura.md`, Tailwind v4 연결 파일 `tailwind.css`. 파일과 크기는 `dist/README.md` |
 | `tools/tailwind-check/` | Tailwind v4 와 함께 쓰는 약속을 실제 빌드로 확인하는 도구(층 순서, 별칭 변형, preflight 견주기). 개발 의존은 이 폴더 안에만 둔다 |
+| `tools/types/` | 타입 게이트(패키지 해석, checkJs 허용 목록, d.ts ↔ 구현 대조, 공개 타입 `any`, 소비자 시험)와 예외 목록 넷. TypeScript 여러 판·attw·publint·vue-tsc 같은 개발 의존은 이 폴더 안에만 둔다(`docs/maintaining.md` 「타입 게이트」) |
+| `types/` | 패키지에 싣는 타입 자리. 값이 없는 진입점(`cherrie/css` 등)의 `side-effect.d.ts` |
 | `patterns.md`·`copy.md` | 반복 문제의 해법, 표준 문구 |
 | `docs/brand/` | Armatura 상징 SVG·PNG와 쓰는 법(`docs/brand/README.md`) |
 | `docs/layout.md`·`examples/layouts/` | 배치 구조(원시 블록 다섯, 쌓임 설계, 옮기기 단계)와 영역 틀·폭 선 조립 예시 아홉 개 |

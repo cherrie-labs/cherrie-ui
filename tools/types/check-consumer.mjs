@@ -1,0 +1,121 @@
+// 소비자 시험: npm pack 결과를 임시 소비자 프로젝트의 node_modules/cherrie 에 풀고, consumer/ 의 대표 코드를
+// TypeScript 판 × 모듈 해석 × React 타입 판마다 tsc 로 검사한다. Vue 는 vue-tsc 로 생성 Vue 부품 하나를 검사한다.
+//
+//   node tools/types/check-consumer.mjs             전체(TS 4판 × 해석 3 × React 2 = 24경우 + Vue 1경우)
+//   node tools/types/check-consumer.mjs --only 5.0  이름에 이 글자가 든 경우만
+//
+// 엄격 옵션: strict, exactOptionalPropertyTypes, noUncheckedIndexedAccess, skipLibCheck: false(cherrie 의 d.ts 도 검사),
+// 5.6 이상은 noUncheckedSideEffectImports 도 켠다. 알려진 빈틈(consumer-gaps.json)은 실패해야 하고, 통과하면 목록에서 빼라고 실패한다.
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { BUILD, HERE, STRICT_FLAGS, pack, unpackInto } from "./lib.mjs";
+
+const TS = [
+  { name: "ts5.0", pkg: "typescript-5.0", sideEffectFlag: false },
+  { name: "ts5.4", pkg: "typescript-5.4", sideEffectFlag: false },
+  { name: "ts5.9", pkg: "typescript", sideEffectFlag: true },
+  { name: "ts-latest", pkg: "typescript-latest", sideEffectFlag: true }
+];
+const RESOLUTION = [
+  { name: "bundler", module: "ESNext", moduleResolution: "Bundler" },
+  { name: "node16", module: "Node16", moduleResolution: "Node16" },
+  { name: "nodenext", module: "NodeNext", moduleResolution: "NodeNext" }
+];
+const REACT = [
+  { name: "react18", types: "@types/react-18" },
+  { name: "react19", types: "@types/react" }
+];
+const SOURCES = ["headless.ts", "react.tsx", "side.ts"];
+
+const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : null;
+const gaps = JSON.parse(fs.readFileSync(path.join(HERE, "consumer-gaps.json"), "utf8")).gaps;
+
+function setup() {
+  const dir = path.join(BUILD, "consumer");
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  const tgz = pack();
+  unpackInto(tgz, path.join(dir, "node_modules"));
+  fs.rmSync(path.dirname(tgz), { recursive: true, force: true });
+  fs.writeFileSync(path.join(dir, "package.json"), JSON.stringify({ name: "cherrie-consumer", private: true, type: "module" }, null, 2));
+  for (const f of [...SOURCES, "App.vue"]) fs.copyFileSync(path.join(HERE, "consumer", f), path.join(dir, f));
+  return dir;
+}
+
+function tsconfig(dir, name, compilerOptions, files) {
+  const file = path.join(dir, `tsconfig.${name}.json`);
+  fs.writeFileSync(file, JSON.stringify({ compilerOptions, files }, null, 2));
+  return file;
+}
+
+function run(bin, args, cwd) {
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, [bin, ...args], { cwd });
+    let out = "";
+    child.stdout.on("data", (d) => (out += d));
+    child.stderr.on("data", (d) => (out += d));
+    child.on("close", (code) => resolve({ code, out }));
+  });
+}
+
+async function pool(tasks, size) {
+  const results = [];
+  let next = 0;
+  await Promise.all(Array.from({ length: size }, async () => {
+    while (next < tasks.length) {
+      const i = next++;
+      results[i] = await tasks[i]();
+    }
+  }));
+  return results;
+}
+
+const dir = setup();
+const cases = [];
+for (const t of TS) {
+  for (const r of RESOLUTION) {
+    for (const re of REACT) {
+      const name = `${t.name}-${r.name}-${re.name}`;
+      const reactDir = path.join(HERE, "node_modules", re.types);
+      const options = {
+        target: "ES2022", lib: ["ES2022", "DOM", "DOM.Iterable"], module: r.module, moduleResolution: r.moduleResolution,
+        jsx: "react-jsx", noEmit: true, types: [], ...STRICT_FLAGS,
+        ...(t.sideEffectFlag ? { noUncheckedSideEffectImports: true } : {}),
+        paths: { react: [reactDir], "react/*": [`${reactDir}/*`] }
+      };
+      const cfg = tsconfig(dir, name, options, SOURCES);
+      cases.push({ name, run: () => run(path.join(HERE, "node_modules", t.pkg, "bin", "tsc"), ["-p", cfg, "--pretty", "false"], dir) });
+    }
+  }
+}
+{
+  const options = {
+    target: "ES2022", lib: ["ES2022", "DOM"], module: "ESNext", moduleResolution: "Bundler", noEmit: true, types: [],
+    ...STRICT_FLAGS, paths: { vue: [path.join(HERE, "node_modules/vue")] }
+  };
+  const cfg = tsconfig(dir, "vue", options, ["App.vue"]);
+  cases.push({ name: "vue-tsc-bundler", run: () => run(path.join(HERE, "node_modules/vue-tsc/bin/vue-tsc.js"), ["-p", cfg, "--pretty", "false"], dir) });
+}
+
+const picked = cases.filter((c) => !only || c.name.includes(only));
+const results = await pool(picked.map((c) => async () => ({ name: c.name, ...(await c.run()) })), Math.max(2, Math.min(8, os.availableParallelism?.() ?? 4)));
+
+const failed = [];
+for (const r of results) {
+  const gapKey = Object.keys(gaps).find((k) => r.name.includes(k));
+  const ok = r.code === 0;
+  if (gapKey) {
+    if (ok) failed.push(`${r.name}: 알려진 빈틈(${gapKey})인데 통과한다. consumer-gaps.json 에서 뺀다`);
+    console.log(`${ok ? "통과" : "빈틈"}  ${r.name}  (${gaps[gapKey]})`);
+    continue;
+  }
+  console.log(`${ok ? "통과" : "실패"}  ${r.name}`);
+  if (!ok) failed.push(`${r.name}:\n${r.out.trim().split("\n").slice(0, 30).join("\n")}`);
+}
+console.log(`소비자 시험: ${results.length}경우, 실패 ${failed.length}`);
+if (failed.length) {
+  for (const f of failed) console.error(`실패: ${f}`);
+  process.exit(1);
+}

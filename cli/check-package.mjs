@@ -1,13 +1,14 @@
 // 패키지 꼴 검사: package.json 의 exports·bin 이 가리키는 파일이 있는지, files 에 든 폴더가 있는지 본다.
 //
-//   node cli/check-package.mjs            아직 없는 산출물(headless·react·tailwind.css)은 알림만 하고 통과한다
+//   node cli/check-package.mjs            아직 없는 산출물(PENDING)은 알림만 하고 통과한다
 //   node cli/check-package.mjs --strict   하나라도 없으면 실패한다(prepublishOnly 가 부른다. npm publish 전에 막는다)
 import fs from "node:fs";
 import path from "node:path";
 import { PACKAGE_ROOT } from "./paths.mjs";
 
-// 다른 작업이 빌드로 채우는 산출물. strict 가 아니면 없어도 된다
-export const PENDING = ["dist/headless/", "dist/react/"];
+// 다른 작업이 빌드로 채우는 산출물. strict 가 아니면 없어도 된다.
+// 지금은 없다: cherrie/headless·cherrie/react 는 빌드 없이 src/ 의 ESM 과 d.ts 를 그대로 싣는다(docs/maintaining.md 「npm 패키지와 CLI」)
+export const PENDING = [];
 
 const pkg = JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT, "package.json"), "utf8"));
 

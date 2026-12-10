@@ -30,7 +30,7 @@ describe("package.json", () => {
   });
 
   it("임시 ./js(바닐라 합본)와 압축판이 files 에 든다", () => {
-    assert.equal(pkg.exports["./js"], "./dist/armatura.js");
+    assert.equal(pkg.exports["./js"].default, "./dist/armatura.js");
     assert.ok(pkg.files.includes("dist/armatura.js") && pkg.files.includes("dist/armatura.min.js"));
   });
 

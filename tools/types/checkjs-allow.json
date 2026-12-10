@@ -1,0 +1,27 @@
+{
+  "//": "checkJs 오류가 아직 남은 파일과 그 수. 줄어들기만 한다. 고치는 법은 docs/maintaining.md 「타입 게이트」",
+  "files": {
+    "src/design/decorate.js": 6,
+    "src/design/icons.js": 9,
+    "src/headless/core/combobox.js": 52,
+    "src/headless/core/dialog.js": 22,
+    "src/headless/core/machine.js": 13,
+    "src/headless/core/menu.js": 14,
+    "src/headless/core/stack.js": 7,
+    "src/headless/core/text.js": 10,
+    "src/headless/dom/effects.js": 11,
+    "src/headless/dom/instance.js": 30,
+    "src/headless/react/index.js": 39,
+    "src/headless/vanilla/apply.js": 15,
+    "src/headless/vanilla/find.js": 7,
+    "src/headless/vanilla/index.js": 43,
+    "src/headless/vue/index.js": 34,
+    "src/react/Combobox.js": 22,
+    "src/react/Dialog.js": 29,
+    "src/react/Drawer.js": 25,
+    "src/react/Menu.js": 26,
+    "src/react/shared.js": 3,
+    "src/vue/Dialog.js": 5,
+    "src/vue/shared.js": 3
+  }
+}
