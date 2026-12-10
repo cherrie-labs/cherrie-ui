@@ -19,3 +19,5 @@ const iconSource = (name, weight) => {
 };
 window.CherrieHeadless = start(specs, { decorate: createDecorator({ iconSource }) });
 document.documentElement.setAttribute("data-headless-ready", "");
+// 켜진 ToggleButton 의 아이콘 굵기는 디자인 몫이다(헤드리스는 aria-pressed 만 바꾼다)
+import("../../src/design/pressed-icons.js").then(m => m.followPressedIcons(document, (name, weight) => iconSource(name, weight)));

@@ -1,0 +1,20 @@
+{
+  "component": "ToggleGroup",
+  "headless": "toggle-group",
+  "parts": {
+    "root": { "name": "Root",
+      "class": "cherrie-toggle-group",
+      "variants": { "variant": { "outline": "cherrie-toggle-group--outline" } }
+    },
+    "item": { "name": "Item",
+      "class": "cherrie-toggle-button", "in": "root", "props": { "type": "button" },
+      "states": ["aria-pressed", "aria-checked", ":disabled", "aria-disabled"],
+      "variants": {
+        "variant": { "outline": "cherrie-toggle-button--outline" },
+        "size": { "sm": "cherrie-toggle-button--sm" },
+        "iconOnly": { "true": "cherrie-toggle-button--icon" }
+      }
+    }
+  },
+  "iconSlots": []
+}

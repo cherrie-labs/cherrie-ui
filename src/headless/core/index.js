@@ -16,3 +16,11 @@ export { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 export const specs = [dialog, drawer, menu, combobox];
 specs.push(multiSelect);
 specs.push(select);
+
+// 7단계 묶음 A(목록·선택) 중 켜기·묶음·막대
+import { toggleButton } from "./toggle-button.js";
+import { toggleGroup } from "./toggle-group.js";
+import { segmented } from "./segmented.js";
+import { toolbar } from "./toolbar.js";
+export { toggleButton, toggleGroup, segmented, toolbar };
+specs.push(toggleButton, toggleGroup, segmented, toolbar);

@@ -136,10 +136,34 @@ export type Effect =
       type: "emit"; target: Ref; name: string; detail?: Record<string, unknown>;
       native?: boolean; cancelable?: boolean; then?: MachineEvent; otherwise?: MachineEvent;
     }
-  /** 요소의 살아 있는 값(property) 하나를 한 번 쓴다(원본 select 의 selectedIndex). 다시 그릴 때 되쓰지 않으므로 앱이 바꾼 값을 덮지 않는다. 계약 변경(0.2 7단계 Select) */
-  | { type: "set-prop"; target: Ref; prop: string; value: unknown }
   | { type: "timer"; id: string; ms: number; then: MachineEvent }
-  | { type: "cancel-timer"; id: string };
+  | { type: "cancel-timer"; id: string }
+  /**
+   * target 요소의 자리(into 의 안쪽 왼쪽 끝에서 잰 가로 자리, 스크롤 포함)와 폭을 into 의 CSS 변수(vars.left·vars.width)로 적는다.
+   * 소수점 폭까지 잰다. reveal 이면 into 가 가로로 넘칠 때 target 이 into 의 scroll-padding(없으면 안쪽 여백, 최소 8px) 안에 보이게 스크롤한다.
+   * 고른 칸을 따라가는 표시(Segmented 알약)가 쓴다. 계약 변경(0.2 7단계 list-b)
+   */
+  | { type: "measure"; target: Ref; into: Ref; vars: { left?: string; width?: string }; reveal?: boolean }
+  /**
+   * targets 의 크기가 바뀌거나 글꼴이 들어오면 then 을 보낸다. 같은 id 로 다시 내면 대상을 바꿔 다시 지켜본다(항목이 바뀌었을 때).
+   * 실행기를 없애면 지켜보기도 끝난다. 계약 변경(0.2 7단계 list-b)
+   */
+  | { type: "observe-resize"; id: string; targets: Ref[]; then: MachineEvent }
+  /**
+   * 요소의 살아 있는 값(property)을 적는다(radio 의 checked). 다를 때만 적고, 이벤트는 내지 않는다.
+   * 사용자 조작이 바꾸는 브라우저 상태를 명령형 API 가 바꿀 때 쓴다. 원본 select 의 selectedIndex 도 이것으로 한 번 쓴다
+   * (다시 그릴 때 되쓰지 않으므로 앱이 바꾼 값을 덮지 않는다). target 이 모음 부위면 모두에 쓴다. 계약 변경(0.2 7단계 list-b·Select)
+   */
+  | { type: "set-prop"; target: Ref; prop: string; value: unknown }
+  /**
+   * 넘침 맞추기: items 를 모두 보이게 하고(alongside 도, reserve 도) container 가 가로로 넘치면 items 를 뒤에서부터 숨긴다
+   * (앞의 keep 개는 남긴다. items[i] 를 숨길 때 alongside[i - 1] 도 숨긴다). 넘치지 않으면 reserve 를 숨긴다.
+   * 숨긴 수를 { ...then, count } 로 보낸다. 코어는 그 수로 hidden 을 다시 적는다(같은 값이다).
+   * Toolbar 가 뒤쪽 묶음을 「더보기」로 접을 때 쓴다. 계약 변경(0.2 7단계 list-b)
+   */
+  /** 가로 넘침 표시: target 이 앞·뒤로 더 있으면 data-overflow-start·data-overflow-end 를 단다(스크롤·크기 바뀜마다). 옛 00-core.js 기능. 계약 변경(0.2 7단계 list-b) */
+  | { type: "watch-overflow"; id: string; target: Ref }
+  | { type: "fit"; container: Ref; items: Ref; alongside?: Ref; reserve?: Ref; keep?: number; then: MachineEvent };
 
 /* ── 상태 기계 ─────────────────────────────────────────────── */
 
@@ -256,6 +280,8 @@ export interface ReadSpec {
   text?: true;
   /** 가장 가까운 조상 태그에서 읽기(option 의 optgroup label) */
   ancestor?: string;
+  /** 안쪽의 처음 맞는 요소에서 읽기(단추 안 아이콘의 data-icon). 계약 변경(0.2 7단계 list-b) */
+  descendant?: string;
   /** attr 값이 이것과 같으면 true */
   equals?: string;
   /** attr 이 있으면 true */

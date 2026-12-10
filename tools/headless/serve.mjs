@@ -15,6 +15,7 @@ export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const PILOT_SCRIPTS = ['dialog.js', 'drawer.js', 'menu.js', 'combobox.js'];
 PILOT_SCRIPTS.push('multi-select.js');
 PILOT_SCRIPTS.push('select.js');
+PILOT_SCRIPTS.push('toggle-button.js', 'toggle-group.js', 'segmented.js', 'toolbar.js');
 
 /**
  * 미리보기 마크업에 더하는 것(부품별). 판정 자료 「클래스와 data-cherrie-part 를 둘 다 다는 부위」가 여기서 나온다.
@@ -34,6 +35,22 @@ export const MARKUP_EDITS = {
   Menu: [],
   Combobox: [
     { part: null, from: /Cherrie\.combobox\.setOptions\(root, /g, to: 'CherrieHeadless.get(root).setOptions(' }
+  ],
+  // 옛 ToggleButton 은 클래스 선택자(.cherrie-toggle-button[aria-pressed])로 붙는다. 헤드리스는 data-cherrie 로만 붙는다(부위 이름표가 아니라 붙이기 표시)
+  ToggleButton: [
+    { part: null, from: /(<button[^>]*class="cherrie-toggle-button[^"]*"[^>]*?)(\saria-pressed=)/g, to: '$1 data-cherrie="toggle-button"$2' }
+  ],
+  // 알약: role 도 네이티브 요소도 아닌 span 이라 이름표가 필요하다(없으면 헤드리스가 만들어 넣는다)
+  SegmentedControl: [
+    { part: 'thumb', from: /(<span class="cherrie-segmented__thumb")/g, to: '$1 data-cherrie-part="thumb"' }
+  ],
+  ToggleGroup: [],
+  Toolbar: [
+    // 넘침을 재는 칸 띠와 접히는 단위인 묶음: role 이 없는 div 라 이름표가 필요하다
+    { part: 'strip', from: /(<div class="cherrie-toolbar__items")/g, to: '$1 data-cherrie-part="strip"' },
+    { part: 'group', from: /(<div class="cherrie-toolbar__group")/g, to: '$1 data-cherrie-part="group"' },
+    { part: null, from: /(<button[^>]*class="cherrie-toggle-button[^"]*"[^>]*?)(\saria-pressed=)/g, to: '$1 data-cherrie="toggle-button"$2' },
+    { part: 'thumb', from: /(<span class="cherrie-segmented__thumb")/g, to: '$1 data-cherrie-part="thumb"' }
   ]
 };
 // Select: 옛판은 select.cherrie-select 에 클래스로 붙는다. 헤드리스는 감싸는 상자의 data-cherrie 로만 붙는다(부위 이름표는 없다)

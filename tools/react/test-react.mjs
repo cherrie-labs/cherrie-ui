@@ -34,10 +34,14 @@ const { open, compare } = harness({ browser, base, shotsDir });
 
 /** React 판이 있는 장면(경계 장면 Edge 는 바닐라 마크업만의 것이다) */
 const pickArg = args.includes('--component') ? args[args.indexOf('--component') + 1].split(',') : null;  // --component Menu,Dialog
-const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox', 'MultiSelect', 'Select'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
+const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox', 'MultiSelect', 'Select', 'ToggleButton', 'ToggleGroup', 'SegmentedControl'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
 
 /** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 따로 띄우면 같은 화소이고 장면을 이어 돌릴 때만 나는 차이만 적는다 */
 const SHOT_ALLOW = {
+  'ToggleButton/관심 등록: 하트가 채워진다': {
+    visible: 13,
+    why: '하트 아이콘 가장자리 화소 13개. 마크업·data-weight(fill)·계산 스타일이 같고, 같은 React 19 를 SSR 수화로 띄운 판과 React 18 은 0 이다(누름 scale 전환 뒤 래스터 반올림)'
+  },
   'Combobox/목록에 없는 도시는 새로 만들기 행': {
     visible: 4,
     why: '▾ 단추 아이콘 가장자리 화소 3~4개가 3 단계 다르다. 마크업·계산 스타일이 같고 이 장면만 따로 돌리면 같은 화소다(앞 걸음에서 남은 회전 전환의 래스터 반올림)'

@@ -76,6 +76,7 @@ export function readValue(rs, el, partEl) {
   }
   let node = rs.part ? partEl(rs.part) : el;
   if (node && rs.ancestor) node = node.closest(rs.ancestor);
+  if (node && rs.descendant) node = node.querySelector(rs.descendant);
   if (!node) return rs.default;
   /** @type {any} */
   let v;
