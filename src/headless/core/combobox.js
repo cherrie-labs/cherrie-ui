@@ -40,14 +40,17 @@ const LIST_FX = ["show-popover", "hide-popover", "position"];
  * 제어 값. value 는 고른 옵션의 값(문자열). null·undefined 는 「값 없음」(""), 숫자는 문자열로 받는다.
  * 바깥이 제어하는 동안 사용자 조작은 요청만 하고, 함께 바뀐 다른 상태(치는 글자, 목록 여닫기)는 남긴다(keep).
  */
+/** @type {Record<string, import("./contract").ControlSpec>} */
 const CONTROLS = {
   open: {
+    type: "boolean",
     get: s => s.open,
     set: v => ({ type: v ? "open" : "close" }),
     normalize: v => !!v,
     keep: (next, prev, fx) => [{ ...next, open: prev.open, active: prev.open ? next.active : -1 }, fx.filter(f => !LIST_FX.includes(f.type))]
   },
   value: {
+    type: "string",
     get: s => (s.sel ? String(s.sel.value) : ""),
     set: v => ({ type: "set-value", value: v }),
     normalize: v => (v == null ? "" : String(v)),
@@ -55,6 +58,9 @@ const CONTROLS = {
     keep: (next, prev, fx) => [{ ...next, sel: prev.sel, inputValue: next.dirty ? next.inputValue : (prev.sel ? prev.sel.label : "") }, fx]
   }
 };
+
+/** 입력 칸의 틀(입력 칸의 부모)이 없을 때의 자리: 입력 칸 바로 뒤. 요소를 직접 그리는 연결 층에서 틀 없이 입력 칸만 둔 경우다 */
+const INPUT_SIDE = [{ near: "input", where: "after" }];
 
 /** @type {ComponentSpec} */
 export const combobox = {
@@ -78,9 +84,9 @@ export const combobox = {
         selected: { attr: "selected", present: true }
       }
     },
-    hidden: { find: [{ native: "input[type=hidden]" }], generate: { tag: "input", near: "input", up: 1, where: "after" } },
-    clear: { generate: { tag: "button", near: "input", up: 1, where: "append" } },
-    toggle: { generate: { tag: "button", near: "input", up: 1, where: "append" } },
+    hidden: { find: [{ native: "input[type=hidden]" }], generate: { tag: "input", near: "input", up: 1, where: "after", fallback: INPUT_SIDE } },
+    clear: { generate: { tag: "button", near: "input", up: 1, where: "append", fallback: INPUT_SIDE } },
+    toggle: { generate: { tag: "button", near: "input", up: 1, where: "append", fallback: INPUT_SIDE } },
     listbox: { generate: { tag: "div", near: "root", where: "append" } },
     live: { generate: { tag: "div", near: "root", where: "append" } }
   },

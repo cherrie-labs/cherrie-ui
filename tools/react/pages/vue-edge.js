@@ -1,0 +1,33 @@
+// Vue 템플릿 꼴(문자열 템플릿을 런타임 컴파일러로): 케밥 이름(default-open), 값 없는 참(defaultOpen), v-model:open.
+// 시험(test-react.mjs --only vue)이 window.T 를 읽는다. 묶을 때 vue 를 컴파일러가 든 판(vue.esm-bundler.js)으로 바꾼다
+import { createApp, ref } from 'vue';
+import { Dialog, CherrieRoot } from '../../../src/vue/index.js';
+
+const log = [];
+window.T = { log };
+const app = createApp({
+  setup() {
+    const open = ref(false);
+    window.T.setOpen = v => { open.value = v; };
+    return { open, log: v => log.push(`model:${v}`) };
+  },
+  template: `
+    <cherrie-root>
+      <c-dialog default-open><c-dialog-root id="v-kebab" aria-label="케밥"><button type="button">안</button></c-dialog-root></c-dialog>
+      <c-dialog defaultOpen><c-dialog-root id="v-short" aria-label="값 없는 참"><button type="button">안</button></c-dialog-root></c-dialog>
+      <c-dialog v-model:open="open" @update:open="log">
+        <c-dialog-trigger id="v-model-open">열기</c-dialog-trigger>
+        <c-dialog-root id="v-model" aria-label="v-model"><c-dialog-closer id="v-model-close">닫기</c-dialog-closer></c-dialog-root>
+      </c-dialog>
+      <output id="v-model-state">{{ open }}</output>
+    </cherrie-root>`
+});
+app.component('CherrieRoot', CherrieRoot);
+app.component('CDialog', Dialog);
+// 부위 이름을 등록 이름으로 잇는다(Dialog.Root → c-dialog-root)
+Object.entries(Dialog).forEach(([name, part]) => {
+  if (/^[A-Z]/.test(name) && name !== 'Headless') app.component(`CDialog${name}`, part);
+});
+app.component('CDialogTrigger', Dialog.Opener);
+app.mount('#a');
+setTimeout(() => document.documentElement.setAttribute('data-react-ready', ''), 100);

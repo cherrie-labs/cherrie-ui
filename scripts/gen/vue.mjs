@@ -20,8 +20,13 @@ function partCode(m, p) {
   const target = p.kind === 'design' ? q(p.tag) : `H.${p.Name}`;
   const defaults = Object.entries({ ...(p.retag ? { as: p.tag } : {}), ...p.props }).map(([k, v]) => `${q(k)}: ${q(v)}, `).join('');
   const own = p.icon ? `slots.default ? slots.default() : [icon(${q(p.icon)})]` : 'slots.default ? slots.default() : []';
-  const gen = n => `h(${m.component}${pascalOf(m, n)})`;
-  const kids = p.prepend.length || p.append.length ? `[${[...p.prepend.map(gen), `...(${own})`, ...p.append.map(gen)].join(', ')}]` : own;
+  const gen = sl => (sl.multi
+    ? `h(H.Slot, { part: ${q(sl.name)}, rank: ${sl.rank}, render: ${m.component}${pascalOf(m, sl.name)} })`
+    : `h(${m.component}${pascalOf(m, sl.name)})`);
+  // 자리 후보가 여럿인 생성 부위를 감싸면 그 순위를 아래로 알린다
+  // (자식이 없으면 감싸지 않는다. 입력 칸 같은 빈 요소는 자식을 가질 수 없다)
+  const scoped = Object.keys(p.scope).length ? `(slots.default ? [h(H.Scope, { ranks: ${q(p.scope)} }, { default: () => ${own} })] : ${own})` : own;
+  const kids = p.prepend.length || p.append.length ? `[${[...p.prepend.map(gen), `...(${scoped})`, ...p.append.map(gen)].join(', ')}]` : scoped;
   // 헤드리스 부위 컴포넌트는 기본 슬롯 함수로, 태그(디자인만의 부위)는 자식 배열로 넘긴다
   const children = p.kind === 'design' ? kids : `{ default: () => ${kids} }`;
   let body = `h(${target}, { ${defaults}...attrs, class: cx(${classArgs}) }, ${children})`;
@@ -58,8 +63,9 @@ export const ${m.component} = defineComponent({
     return () => h(H, attrs, slots);
   }
 });
+// 만들어 넣는 부위(${parts.filter(p => p.generated).map(p => p.Name).join(', ') || '없음'})는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다
 Object.assign(${m.component}, {
-${parts.map(p => `  ${p.Name}: ${m.component}${p.Name},`).join('\n')}
+${parts.filter(p => !p.generated).map(p => `  ${p.Name}: ${m.component}${p.Name},`).join('\n')}
   Headless: H
 });
 `;

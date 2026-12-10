@@ -28,13 +28,13 @@ DialogRoot.displayName = "Dialog.Root";
 
 /** 헤드리스 부위 panel */
 const DialogPanel = React.forwardRef(function DialogPanel({ className, children, size, ...props }, ref) {
-  return h(H.Panel, { ...props, ref, className: cx("cherrie-dialog", {"lg":"cherrie-dialog--lg","full":"cherrie-dialog--full"}[size], className) }, children);
+  return h(H.Panel, { ...props, ref, className: cx("cherrie-dialog", {"lg":"cherrie-dialog--lg","full":"cherrie-dialog--full"}[size], className) }, h(H.Slot, { part: "back", rank: 1, render: DialogBack }), children == null ? children : h(H.Scope, { ranks: {"back":1} }, children));
 });
 DialogPanel.displayName = "Dialog.Panel";
 
 /** 헤드리스 부위 head */
 const DialogHead = React.forwardRef(function DialogHead({ className, children, ...props }, ref) {
-  return h(H.Head, { ...props, ref, className: cx("cherrie-dialog__head", className) }, h(DialogBack), children);
+  return h(H.Head, { ...props, ref, className: cx("cherrie-dialog__head", className) }, h(H.Slot, { part: "back", rank: 0, render: DialogBack }), children == null ? children : h(H.Scope, { ranks: {"back":0} }, children));
 });
 DialogHead.displayName = "Dialog.Head";
 
@@ -45,8 +45,8 @@ const DialogTitle = React.forwardRef(function DialogTitle({ className, children,
 DialogTitle.displayName = "Dialog.Title";
 
 /** 디자인만의 부위(div) */
-const DialogTools = React.forwardRef(function DialogTools({ className, children, ...props }, ref) {
-  return h("div", { ...props, ref, className: cx("cherrie-dialog__tools", className) }, children);
+const DialogTools = React.forwardRef(function DialogTools({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...props, ref, className: cx("cherrie-dialog__tools", className) }, children);
 });
 DialogTools.displayName = "Dialog.Tools";
 
@@ -84,6 +84,7 @@ DialogCloser.displayName = "Dialog.Closer";
 export function Dialog(props) {
   return h(H, props);
 }
+// 만들어 넣는 부위(Back)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 Object.assign(Dialog, {
   Opener: DialogOpener,
   Root: DialogRoot,
@@ -96,7 +97,6 @@ Object.assign(Dialog, {
   Footer: DialogFooter,
   Cancel: DialogCancel,
   Closer: DialogCloser,
-  Back: DialogBack,
   useApi: H.useApi,
   Headless: H
 });

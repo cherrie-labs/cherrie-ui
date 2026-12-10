@@ -28,13 +28,13 @@ DrawerRoot.displayName = "Drawer.Root";
 
 /** 헤드리스 부위 panel. 폭은 style 의 --_w 로 준다 */
 const DrawerPanel = React.forwardRef(function DrawerPanel({ className, children, side, ...props }, ref) {
-  return h(H.Panel, { "as": "section", ...props, ref, className: cx("cherrie-drawer", {"left":"cherrie-drawer--left","bottom":"cherrie-drawer--bottom"}[side], className) }, children);
+  return h(H.Panel, { "as": "section", ...props, ref, className: cx("cherrie-drawer", {"left":"cherrie-drawer--left","bottom":"cherrie-drawer--bottom"}[side], className) }, h(H.Slot, { part: "back", rank: 1, render: DrawerBack }), children == null ? children : h(H.Scope, { ranks: {"back":1} }, children));
 });
 DrawerPanel.displayName = "Drawer.Panel";
 
 /** 헤드리스 부위 head */
 const DrawerHead = React.forwardRef(function DrawerHead({ className, children, ...props }, ref) {
-  return h(H.Head, { ...props, ref, className: cx("cherrie-drawer__head", className) }, h(DrawerBack), children);
+  return h(H.Head, { ...props, ref, className: cx("cherrie-drawer__head", className) }, h(H.Slot, { part: "back", rank: 0, render: DrawerBack }), children == null ? children : h(H.Scope, { ranks: {"back":0} }, children));
 });
 DrawerHead.displayName = "Drawer.Head";
 
@@ -78,6 +78,7 @@ DrawerCloser.displayName = "Drawer.Closer";
 export function Drawer(props) {
   return h(H, props);
 }
+// 만들어 넣는 부위(Back)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 Object.assign(Drawer, {
   Opener: DrawerOpener,
   Root: DrawerRoot,
@@ -89,7 +90,6 @@ Object.assign(Drawer, {
   Footer: DrawerFooter,
   Cancel: DrawerCancel,
   Closer: DrawerCloser,
-  Back: DrawerBack,
   useApi: H.useApi,
   Headless: H
 });

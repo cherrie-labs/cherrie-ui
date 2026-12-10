@@ -1,0 +1,30 @@
+// .d.ts 반례: 잘못 쓴 코드는 tsc 가 막아야 한다. 막지 않으면 「쓰이지 않은 @ts-expect-error」로 tsc 가 실패한다.
+//   test-react.mjs --only types 가 types-check.tsx 와 함께 돌린다
+import * as React from 'react';
+import { Dialog, Menu, Combobox } from '../../src/react/index.js';
+
+export const bad = () => {
+  const input = React.useRef<HTMLInputElement>(null);
+  return (
+    <>
+      {/* @ts-expect-error 없는 크기 */}
+      <Dialog.Panel size="xl" />
+      {/* @ts-expect-error value 는 글자(또는 null). 숫자는 안 된다 */}
+      <Combobox value={1} />
+      {/* @ts-expect-error open 은 참·거짓 */}
+      <Dialog open="yes" />
+      {/* @ts-expect-error onOpenChange 는 참·거짓을 받는다 */}
+      <Dialog onOpenChange={(v: number) => v} />
+      {/* @ts-expect-error 없는 tone */}
+      <Menu.Item tone="warning" />
+      {/* @ts-expect-error 오타(없는 옵션) */}
+      <Dialog opne />
+      {/* @ts-expect-error ref 요소는 부위 태그(<dialog>)의 것 */}
+      <Dialog.Root ref={input} />
+      {/* @ts-expect-error 참·거짓 변형에 글자 */}
+      <Dialog.Root sheet="no" />
+      {/* @ts-expect-error 만들어 넣는 부위는 공개 부위가 아니다 */}
+      <Combobox.Listbox />
+    </>
+  );
+};

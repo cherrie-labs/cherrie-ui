@@ -51,7 +51,11 @@ export async function build() {
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/edge.jsx')], outfile: path.join(OUT, 'edge.js'), format: 'esm', plugins: [r19] }),
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/edge.jsx')], outfile: path.join(OUT, 'edge-18.js'), format: 'esm', plugins: [r18] }),
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/vue-dialog.js')], outfile: path.join(OUT, 'vue-dialog.js'), format: 'esm', plugins: [r19],
-      define: { ...common.define, __VUE_OPTIONS_API__: 'false', __VUE_PROD_DEVTOOLS__: 'false', __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false' } })
+      define: { ...common.define, __VUE_OPTIONS_API__: 'false', __VUE_PROD_DEVTOOLS__: 'false', __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false' } }),
+    // Vue 템플릿 꼴: 문자열 템플릿을 런타임에 컴파일하므로 컴파일러가 든 판을 쓴다
+    esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/vue-edge.js')], outfile: path.join(OUT, 'vue-edge.js'), format: 'esm',
+      plugins: [{ name: 'vue-full', setup(b) { b.onResolve({ filter: /^vue$/ }, () => ({ path: require.resolve('vue/dist/vue.esm-bundler.js') })); } }, r19],
+      define: { ...common.define, __VUE_OPTIONS_API__: 'true', __VUE_PROD_DEVTOOLS__: 'false', __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false' } })
   ]);
   // Tailwind 쪽 CSS: 층 순서 견본(설계 「Tailwind와 함께 쓰기」)대로
   execFileSync(path.join(here, 'node_modules/.bin/tailwindcss'), ['-i', path.join(here, 'pages/tailwind.css'), '-o', path.join(OUT, 'tailwind.css')], { cwd: here, stdio: 'pipe' });

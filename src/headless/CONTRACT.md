@@ -98,6 +98,7 @@ interface Machine {
   props(part: string, key?: string): PropBundle | null;
   children(part: string): Array<VNode | string> | undefined;
   takeEffects(): Effect[];
+  takeRequests(): Array<{ name: string; value: unknown }>;   // 제어 값 요청
   api: Record<string, Function>;   // open, close, setOptions …
   connect(): () => void;           // 붙일 때 부르고, 돌려받은 함수로 뗀다
   destroy(): void;
@@ -106,11 +107,14 @@ interface Machine {
 
 - `subscribe`의 듣개는 상태가 바뀌거나 효과가 쌓이면 불린다. 인자는 없다. React는 `useSyncExternalStore(subscribe, getState)`로 쓴다. `getState()`는 바뀔 때마다 새 객체이고, 안 바뀌면 같은 객체다.
 - `send` 도중에 다시 들어온 사건은 지금 전이가 끝난 뒤 차례로 처리한다.
+- 같은 값 사건은 같은 상태를 돌려준다. 전이가 겉 칸이 모두 같은 새 객체를 내면 틀(`createMachine`)이 옛 상태를 그대로 둔다. 그래서 연결 층이 맞추기를 되풀이해도 다시 그리기가 돌지 않는다.
+- 전이 함수는 순수하다. 상태 밖의 기록(서랍 쌓임)은 상태가 바뀐 뒤 `after(prev, next, send)`에서 맞춘다. 제어 값 관문이 전이를 버릴 수 있어야 하기 때문이다.
 - `init`(`MachineInit`)은 `name`, `options`, `ids`(작성자가 적은 부위 id), `items`(모음 부위의 첫 항목), `label`(뿌리의 이름: `aria-labelledby`가 가리키는 글자, 없으면 `aria-label`), `shared`, `idBase`다.
 - `idBase`는 코어가 짓는 이름(대화상자 쌓임 id, 메뉴·목록 상자 id, anchor 이름)의 접두다. 있으면 모듈 전역 번호 대신 `<idBase>-<이름>`으로 짓는다. 서버에서 그린 HTML과 수화한 것이 같은 이름이어야 하는 React 연결 층이 `useId()`로 지어 준다. 바닐라는 주지 않는다. CSS 이름에 들어가므로 영문자·숫자·`-`·`_`만 쓴다.
 - 연결 층은 뿌리의 이름이 바뀌면 `{ type: "$label", label }`을 보낸다. React는 제목이 그려진 뒤에야 이름을 알기 때문이다(서랍 쌓임의 「← 아래 단 제목」이 쓴다).
 - `shared(key, make)`는 연결 층 하나(바닐라 `start()` 한 번, React Provider 하나)가 나눠 주는 공유 저장소다. 부품끼리 나누는 기록은 모듈 전역이 아니라 여기에 둔다. 지금 쓰는 키는 서랍 쌓임 `"cherrie:drawer-stack"` 하나다. 주지 않으면 기계 하나만의 저장소를 쓴다.
 - `create`는 바깥을 건드리지 않는다. 공유 저장소 구독은 `connect()`에서 한다. 연결 층은 붙일 때(바닐라 mount, React `useEffect`) 부르고, 뗄 때 돌려받은 함수를 부른다. 그 함수는 여러 번 불러도 한 번만 돈다. 만들고 버린 기계(React StrictMode)는 아무것도 구독하지 않는다.
+- 제어 값은 요청-승인이다. 연결 층이 `{ type: "$controlled", name, on: true }`로 「바깥이 이 값을 쥔다」고 알리면, 그 값을 바꾸는 사용자 조작(여는 단추, 닫기, Esc, 바깥 누르기, 고르기)은 상태도 효과도 바꾸지 않고 요청 `{ name, value }`만 쌓는다. 연결 층은 `takeRequests()`로 꺼내 `on<이름>Change(value)`를 부르고, 부모가 값을 바꾸면 `{ type: "$control", name, value }`로 보낸다. `$` 사건과 명세가 `facts`로 적은 사건(대화상자의 `native-close`, 메뉴 popover의 `toggle`)은 브라우저가 이미 한 일이라 관문을 지나지 않는다. 이때 연결 층이 부모에게 알리고, 부모가 받아들이지 않으면 부모 값으로 되돌린다. `ControlSpec.keep`이 있는 값(Combobox `value`·`open`)은 전이를 통째로 버리지 않고 그 값만 되돌린다(치는 글자는 남는다). `ControlSpec.normalize`는 바깥 값을 코어 꼴로 바꾼다(Combobox `value`의 `null`은 「값 없음」 `""`, 숫자는 글자).
 - `props()`·`children()`은 상태만 읽는다. 쌓임 자리처럼 바깥에서 온 값은 사건(`stack`)으로 상태에 담은 뒤 읽는다.
 - `destroy`는 여러 번 불러도 된다. 남은 연결도 끊는다.
 
@@ -232,6 +236,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 3단계 검토 반영 | Menu `$items`의 `checked`를 그대로 받음 | 없음 |
 | 3단계 검토 반영 | Combobox `query` detail에 `id`, `setOptions(list, meta)`, `$items`(옵션 원천) 처리 | 응답 짝짓기를 쓰려면 `meta`를 넘긴다 |
 | 2단계 검토 반영 | Dialog 부위 `cancel` 추가. alertdialog의 첫 초점이 「발의 첫 닫는 단추」에서 「`data-autofocus` → `cancel` 부위 → 상자 자체」로 바뀜 | 위험 확인 대화상자의 취소 단추에 `data-cherrie-part="cancel"`을 단다. 없으면 초점이 상자로 간다 |
+| 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
 
 ## 요소를 그리는 연결 층(React·Vue)
@@ -240,10 +245,16 @@ React(`react/index.js`)와 Vue(`vue/index.js`, 증명판)는 `createComponent(sp
 
 - 부위 등록: 부위 컴포넌트가 ref로 요소를 등록하고, 인스턴스가 `Ref`를 요소로 바꿔 효과 실행기에 넘긴다. 모음 부위는 문서 순서로 정렬한다. 그리지 않은 부위가 찾기에 「뿌리 자신」을 두면 뿌리로 본다(상자가 없는 대화상자).
 - 그린 뒤 맞추기: `$items`·`$label`을 보내고, 제어 값을 맞추고, 효과를 실행한 뒤 옵션을 문서에서 읽어 `$options`를 보낸다. 옵션을 효과 뒤에 읽는 까닭은 `<dialog>`의 `open`처럼 효과가 바꾸는 브라우저 상태가 옵션의 원천이기 때문이다.
-- 제어 값: 처음 붙을 때 `<이름>`(없으면 `default<이름>`)으로 맞춘다. 코어가 값을 바꾸면 `on<이름>Change`를 부르고, 부모가 prop을 바꾸지 않으면(거부) 다음 마이크로태스크에 제어 값으로 되돌린다.
+- 제어 값(요청-승인): 처음 붙을 때 `<이름>`(없으면 `default<이름>`)으로 맞추고 알리지 않는다. prop이 있으면 제어 모드다. 사용자 조작은 `on<이름>Change` 요청만 내고, 부모가 prop을 바꾸기 전에는 여닫기 효과(움직임, `showModal`·`close`)가 없다(Radix와 같다). 부모가 바꾼 값은 `on<이름>Change`로 되울리지 않는다. 닫히는 중에 부모가 다시 열면 닫힘이 끝난 뒤 연다. 값은 `normalize`를 거쳐 견준다. 브라우저가 먼저 바꾼 값(메뉴 popover, `<dialog>`를 앱이 직접 `close()`)은 알린 뒤 부모 값으로 되돌린다. 그래서 제어하는 메뉴를 부모가 거부하면 popover가 한 틀 보였다가 닫힐 수 있다. prop이 없으면(비제어) 코어가 바꾼 값을 `on<이름>Change`로 알린다.
+- 뿌리가 없을 때: 조건부로 그리거나 Suspense 뒤에 있어 뿌리가 아직 없어도 제어 값과 요청은 맞춘다. 효과는 기다렸다가 뿌리가 붙을 때 실행한다. 끝을 알리는 효과(`then`이 있는 `exit`·`timer`)는 바로 실행해 닫는 중에 뿌리가 사라져도 닫힘으로 끝나게 한다.
+- 작성자 속성: 부위 컴포넌트에 준 속성은 요소에 그대로 간다. 코어가 읽는 속성(모음 항목의 `read`, 그 부위를 가리키는 `options`의 속성: 메뉴 항목의 `role`·`aria-checked`·`aria-disabled`, 상자의 `role` 등)을 작성자가 주면 그것이 원천이고 코어 묶음이 덮지 않는다. 그래서 체크 항목은 앱 상태로 `aria-checked`를 쥐고 `onSelect`로 바꾼다. 그 밖의 속성은 코어 묶음이 이긴다. 같은 이름의 처리기는 작성자 것이 먼저 불리고, `preventDefault()`하면 코어 처리기를 부르지 않는다. 요소에 직접 다는 `toggle`·`cancel`·`close`(`onCancel` 등)도 같다.
+- 연결 속성: `find`가 `idref`인 부위(대화상자 `title`, 메뉴 `content`)는 id가 없으면 `<idBase>-<부위>`를 받고, 뿌리는 그 id를 가리키는 속성(`aria-labelledby`, `aria-controls`)을 받는다. 작성자가 같은 속성을 주면 작성자 것이 이긴다. 서버 그리기에는 붙지 않고 붙은 뒤에 단다.
 - 사건: `cherrie-<name>:<사건>`을 공급자의 `on<사건>` prop으로 부른다(`onSelect`, `onQuery`).
+- 만들어 넣는 부위(`generate`가 있는 부위: 목록 상자, 숨은 칸, 지우기·열기 단추, 알림 칸, 돌아가기 단추): 헤드리스 연결 층은 만들어 넣지 않고 작성자가 부위 컴포넌트로 그린다. 스타일 입힌 부품(생성물)은 이 부위를 공개 부위로 내보내지 않고 스스로 그린다. 그래서 작성자가 같은 부위를 또 그려 id가 겹칠 수 없다. 자리는 코어 `generate`(`near`·`up`·`where`)와 `fallback`을 대응표 나무에서 풀어 후보로 두고, 앞선 후보 하나만 그린다(`Slot`·`Scope`). 틀(`Combobox.Control`)이 없으면 입력 칸 뒤에, 머리가 없는 서랍은 상자 맨 앞에 둔다.
 - id: 부위 id는 `<idBase>-<부위>`다. 작성자 id가 필요한 부위는 공급자 `ids`로 준다(`<Menu ids={{ content: "m1" }}>`). 코어가 짓는 id(메뉴 `content` 등)는 부위 컴포넌트의 `id` prop보다 앞선다.
 - 공유 저장소: 기본은 문서 하나에 저장소 하나다. 서로 모르는 앱 둘을 한 쪽에 띄우거나 시험에서 매번 새 저장소가 필요하면 `<CherrieRoot>`로 감싼다. 서랍 쌓임은 같은 `CherrieRoot` 안에서만 나눈다.
+- 섬 여럿: React 루트(섬)를 한 쪽에 여럿 띄우면 `useId`가 섬마다 같은 값을 내 id가 겹친다. 섬마다 `<CherrieRoot idPrefix="섬이름">`을 주고, 서버 그리기는 `renderToString(…, { identifierPrefix })`에도 같은 값을 준다. id는 `cherrie-<idPrefix>-<useId>-<부위>`가 된다(Vue `CherrieRoot`도 `idPrefix`를 받는다).
+- Vue 템플릿: 공급자는 속성을 선언하지 않으므로 연결 층이 명세 자료로 읽는다. 케밥 이름(`default-open`)은 낙타 이름으로도 찾고, 참·거짓인 이름(제어 값 `type: "boolean"`과 그 `default`, 참·거짓 옵션)의 값 없는 속성(`defaultOpen`)은 참으로 읽는다. `v-model:open`과 `@update:open`을 함께 쓰면 둘 다 부른다.
 - 붙기·떼기: 만들 때는 부작용이 없고, 붙을 때(`useLayoutEffect`, Vue `onMounted`) `connect()`, 뗄 때 끊고 기계를 없앤다. StrictMode가 붙였다 떼었다 다시 붙이면 새 기계를 만든다.
 - 서버 그리기: `renderToString`은 처음 상태(닫힘, 빈 목록 상자)를 그린다. 처음 `open`·`value`, 문서에서 읽는 항목·옵션은 수화한 뒤에 붙는다. id·anchor 이름은 `idBase`로 지어 서버와 같다.
 - 이름 바꾸기: React는 표준 이벤트 이름을 `onClick`·`onKeyDown`…으로, `focusin`·`focusout`을 `onFocus`·`onBlur`로, `input`을 `onChange`로 바꾼다. React 18이 위임하지 않는 `toggle`·`cancel`·`close`는 요소에 직접 단다. `popovertarget`은 React 19에서 `popoverTarget`, 18에서 소문자 그대로 넘긴다. Vue는 모든 이벤트를 요소에 직접 달므로 `on<이름>` 그대로다.

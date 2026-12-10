@@ -37,6 +37,10 @@
 | `parts.<부위>.note` | 생성 부품 주석으로 옮겨지는 설명 |
 | `iconSlots` | 코어가 내는 아이콘 자리(`iconSlot`)와 그 아이콘. `*`는 앱이 고르는 아이콘(옵션의 `data-icon`)이라 앱이 등록한다 |
 
+쓸 수 있는 칸은 위 표의 것뿐이다. 모르는 칸(`clas` 같은 오타)이나 기준 부위(`in`)가 없는 `vnode` 부위가 있으면 생성기와 `test-partmap`이 멈춘다(`scripts/gen/model.mjs`의 `schemaProblems`).
+
+코어가 만들어 넣는 부위(`generate`)는 스타일 입힌 부품의 공개 부위가 아니다(`<Combobox.Listbox>`는 없다). 생성 부품이 코어의 자리(`near`·`up`·`where`)와 `fallback`을 이 표의 나무(`in`)에서 풀어 자리 후보로 두고, 앞선 후보 하나에 스스로 그린다. 예: 숨은 칸은 `Control` 뒤, `Control`이 없으면 입력 칸 뒤.
+
 ## 고친 뒤
 
 ```sh

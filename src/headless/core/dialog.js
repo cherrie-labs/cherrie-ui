@@ -55,12 +55,16 @@ const PARTS = {
   }
 };
 
-/** 제어 값 open. 닫히는 중은 열림이 아니다(부모가 다시 열면 닫힘이 끝난 뒤 연다) */
+/** @type {Record<string, import("./contract").ControlSpec>} 제어 값 open. 닫히는 중은 열림이 아니다(부모가 다시 열면 닫힘이 끝난 뒤 연다) */
 const CONTROLS = {
-  open: { get: s => s.status === "open", set: v => ({ type: v ? "open" : "close" }), normalize: v => !!v }
+  open: { type: "boolean", get: s => s.status === "open", set: v => ({ type: v ? "open" : "close" }), normalize: v => !!v }
 };
 
-/** @param {"dialog" | "drawer"} variant */
+/**
+ * @param {string} name
+ * @param {"dialog" | "drawer"} variant
+ * @returns {ComponentSpec}
+ */
 function makeSpec(name, variant) {
   /** @type {ComponentSpec} */
   return {

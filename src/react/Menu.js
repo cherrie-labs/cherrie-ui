@@ -9,8 +9,8 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, displayName: "Menu" });
 
 /** 디자인만의 부위(div). 단추와 메뉴를 감싸는 기준 상자. anchor positioning 이 없는 브라우저에서 자리를 잡는다 */
-const MenuAnchor = React.forwardRef(function MenuAnchor({ className, children, ...props }, ref) {
-  return h("div", { ...props, ref, className: cx("cherrie-menu-anchor", className) }, children);
+const MenuAnchor = React.forwardRef(function MenuAnchor({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...props, ref, className: cx("cherrie-menu-anchor", className) }, children);
 });
 MenuAnchor.displayName = "Menu.Anchor";
 
@@ -27,8 +27,8 @@ const MenuContent = React.forwardRef(function MenuContent({ className, children,
 MenuContent.displayName = "Menu.Content";
 
 /** 디자인만의 부위(div) */
-const MenuLabel = React.forwardRef(function MenuLabel({ className, children, ...props }, ref) {
-  return h("div", { "role": "presentation", ...props, ref, className: cx("cherrie-menu__label", className) }, children);
+const MenuLabel = React.forwardRef(function MenuLabel({ as, className, children, ...props }, ref) {
+  return h(as || "div", { "role": "presentation", ...props, ref, className: cx("cherrie-menu__label", className) }, children);
 });
 MenuLabel.displayName = "Menu.Label";
 
@@ -39,20 +39,20 @@ const MenuItem = React.forwardRef(function MenuItem({ className, children, tone,
 MenuItem.displayName = "Menu.Item";
 
 /** 디자인만의 부위(span) */
-const MenuCheck = React.forwardRef(function MenuCheck({ className, children, ...props }, ref) {
-  return h("span", { ...props, ref, className: cx("cherrie-menu__check", className) }, children === undefined ? icon("check") : children);
+const MenuCheck = React.forwardRef(function MenuCheck({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-menu__check", className) }, children === undefined ? icon("check") : children);
 });
 MenuCheck.displayName = "Menu.Check";
 
 /** 디자인만의 부위(span) */
-const MenuText = React.forwardRef(function MenuText({ className, children, ...props }, ref) {
-  return h("span", { ...props, ref, className: cx("cherrie-menu__text", className) }, children);
+const MenuText = React.forwardRef(function MenuText({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-menu__text", className) }, children);
 });
 MenuText.displayName = "Menu.Text";
 
 /** 디자인만의 부위(hr) */
-const MenuSep = React.forwardRef(function MenuSep({ className, children, ...props }, ref) {
-  return h("hr", { "role": "separator", ...props, ref, className: cx("cherrie-menu__sep", className) }, children);
+const MenuSep = React.forwardRef(function MenuSep({ as, className, children, ...props }, ref) {
+  return h(as || "hr", { "role": "separator", ...props, ref, className: cx("cherrie-menu__sep", className) }, children);
 });
 MenuSep.displayName = "Menu.Sep";
 
@@ -60,6 +60,7 @@ MenuSep.displayName = "Menu.Sep";
 export function Menu(props) {
   return h(H, props);
 }
+// 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 Object.assign(Menu, {
   Anchor: MenuAnchor,
   Root: MenuRoot,

@@ -50,8 +50,11 @@ export type HeadlessComponent = ((props: ProviderProps) => React.ReactElement) &
 /** 부품 명세 하나로 React 컴포넌트를 만든다. 부품별 코드는 없다 */
 export declare function createComponent(spec: ComponentSpec, opts?: { decorate?: Decorate; displayName?: string }): HeadlessComponent;
 
-/** 공유 저장소(서랍 쌓임 등)의 경계. 없으면 문서 하나에 저장소 하나다 */
-export declare function CherrieRoot(props: { children?: React.ReactNode }): React.ReactElement;
+/**
+ * 공유 저장소(서랍 쌓임 등)의 경계. 없으면 문서 하나에 저장소 하나다.
+ * idPrefix 는 부위 id 앞에 붙는다. React 루트(섬)를 여럿 띄우면 섬마다 다른 값을 준다(서버 그리기의 identifierPrefix 와 같은 값)
+ */
+export declare function CherrieRoot(props: { children?: React.ReactNode; idPrefix?: string }): React.ReactElement;
 
 /** 속성 묶음의 attrs → React prop(true → "" 또는 참·거짓 prop 의 true, false·null → undefined) */
 export declare function normalizeAttrs(attrs: Record<string, unknown> | undefined): Record<string, unknown>;

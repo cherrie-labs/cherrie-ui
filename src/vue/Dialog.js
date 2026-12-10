@@ -37,7 +37,7 @@ const DialogPanel = defineComponent({
   inheritAttrs: false,
   props: { size: { type: [String, Boolean], default: undefined } },
   setup(props, { attrs, slots }) {
-    return () => h(H.Panel, { ...attrs, class: cx("cherrie-dialog", {"lg":"cherrie-dialog--lg","full":"cherrie-dialog--full"}[props.size], attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Panel, { ...attrs, class: cx("cherrie-dialog", {"lg":"cherrie-dialog--lg","full":"cherrie-dialog--full"}[props.size], attrs.class) }, { default: () => [h(H.Slot, { part: "back", rank: 1, render: DialogBack }), ...((slots.default ? [h(H.Scope, { ranks: {"back":1} }, { default: () => slots.default ? slots.default() : [] })] : slots.default ? slots.default() : []))] });
   }
 });
 
@@ -45,7 +45,7 @@ const DialogHead = defineComponent({
   name: "DialogHead",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Head, { ...attrs, class: cx("cherrie-dialog__head", attrs.class) }, { default: () => [h(DialogBack), ...(slots.default ? slots.default() : [])] });
+    return () => h(H.Head, { ...attrs, class: cx("cherrie-dialog__head", attrs.class) }, { default: () => [h(H.Slot, { part: "back", rank: 0, render: DialogBack }), ...((slots.default ? [h(H.Scope, { ranks: {"back":0} }, { default: () => slots.default ? slots.default() : [] })] : slots.default ? slots.default() : []))] });
   }
 });
 
@@ -113,6 +113,7 @@ export const Dialog = defineComponent({
     return () => h(H, attrs, slots);
   }
 });
+// 만들어 넣는 부위(Back)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다
 Object.assign(Dialog, {
   Opener: DialogOpener,
   Root: DialogRoot,
@@ -125,6 +126,5 @@ Object.assign(Dialog, {
   Footer: DialogFooter,
   Cancel: DialogCancel,
   Closer: DialogCloser,
-  Back: DialogBack,
   Headless: H
 });

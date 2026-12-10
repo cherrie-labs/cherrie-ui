@@ -10,19 +10,26 @@ const q = s => JSON.stringify(s);
 function partCode(m, p) {
   const fn = `${m.component}${p.Name}`;
   const variantProps = p.variants.map(v => v.prop);
-  const destructure = ['className', 'children', ...variantProps].join(', ');
+  // 디자인만의 부위는 태그를 직접 그리므로 as 를 여기서 받는다(헤드리스 부위는 연결 층이 받는다)
+  const destructure = [...(p.kind === 'design' ? ['as'] : []), 'className', 'children', ...variantProps].join(', ');
   const classArgs = [
     ...p.classes.map(q),
     ...p.variants.map(v => (v.boolean ? `${v.prop} && ${q(v.map.true)}` : `${q(v.map)}[${v.prop}]`)),
     'className'
   ].join(', ');
-  const target = p.kind === 'design' ? q(p.tag) : `H.${p.Name}`;
+  const target = p.kind === 'design' ? `as || ${q(p.tag)}` : `H.${p.Name}`;
   const defaults = Object.entries({ ...(p.retag ? { as: p.tag } : {}), ...p.props }).map(([k, v]) => `${q(k)}: ${q(v)}, `).join('');
-  const kids = p.icon ? `children === undefined ? icon(${q(p.icon)}) : children` : 'children';
-  const inner = [...p.prepend.map(n => `h(${m.component}${pascalOf(m, n)})`), kids, ...p.append.map(n => `h(${m.component}${pascalOf(m, n)})`)].join(', ');
+  const own = p.icon ? `children === undefined ? icon(${q(p.icon)}) : children` : 'children';
+  // 자리 후보가 여럿인 생성 부위를 감싸면 그 순위를 아래로 알린다
+  // (자식이 없으면 감싸지 않는다. 입력 칸 같은 빈 요소는 자식을 가질 수 없다)
+  const kids = Object.keys(p.scope).length ? `children == null ? ${own} : h(H.Scope, { ranks: ${q(p.scope)} }, ${own})` : own;
+  const gen = sl => (sl.multi
+    ? `h(H.Slot, { part: ${q(sl.name)}, rank: ${sl.rank}, render: ${m.component}${pascalOf(m, sl.name)} })`
+    : `h(${m.component}${pascalOf(m, sl.name)})`);
+  const inner = [...p.prepend.map(gen), kids, ...p.append.map(gen)].join(', ');
   let body = `h(${target}, { ${defaults}...props, ref, className: cx(${classArgs}) }, ${inner})`;
   if (p.before.length || p.after.length) {
-    body = `h(React.Fragment, null, ${[...p.before.map(n => `h(${m.component}${pascalOf(m, n)})`), body, ...p.after.map(n => `h(${m.component}${pascalOf(m, n)})`)].join(', ')})`;
+    body = `h(React.Fragment, null, ${[...p.before.map(gen), body, ...p.after.map(gen)].join(', ')})`;
   }
   const doc = [p.kind === 'design' ? `디자인만의 부위(${p.tag})` : `헤드리스 부위 ${p.name}`, p.note].filter(Boolean).join('. ');
   return `/** ${doc} */\nconst ${fn} = React.forwardRef(function ${fn}({ ${destructure}, ...props }, ref) {\n  return ${body};\n});\n${fn}.displayName = ${q(`${m.component}.${p.Name}`)};\n`;
@@ -49,8 +56,9 @@ ${order.map(p => partCode(m, p)).join('\n')}
 export function ${m.component}(props) {
   return h(H, props);
 }
+// 만들어 넣는 부위(${parts.filter(p => p.generated).map(p => p.Name).join(', ') || '없음'})는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 Object.assign(${m.component}, {
-${parts.map(p => `  ${p.Name}: ${m.component}${p.Name},`).join('\n')}
+${parts.filter(p => !p.generated).map(p => `  ${p.Name}: ${m.component}${p.Name},`).join('\n')}
   useApi: H.useApi,
   Headless: H
 });
@@ -83,21 +91,27 @@ export { createComponent, CherrieRoot } from "../headless/react/index.js";
 `;
 }
 
-const ELEMENT = tag => (tag === 'hr' ? 'hr' : tag);
-
 function dtsFile(models) {
   const partType = (m, p) => {
     const variants = p.variants.map(v => `${v.prop}?: ${v.boolean ? 'boolean' : Object.keys(v.map).map(q).join(' | ')}`);
     const extra = ['as?: React.ElementType', ...variants].join('; ');
-    return `React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<${q(ELEMENT(p.tag))}> & { ${extra} } & React.RefAttributes<any>>`;
+    // ref 는 부위 태그의 요소(Dialog.Root → HTMLDialogElement). as 로 태그를 바꾸면 그 요소가 오지만 타입은 기본 태그를 따른다
+    return `React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<${q(p.tag)}> & { ${extra} } & React.RefAttributes<HTMLElementTagNameMap[${q(p.tag)}]>>`;
   };
+  /** 제어 값의 타입(코어 ControlSpec.type). 받는 값은 null 도 된다(값 없음), 알리는 값은 코어의 꼴이다 */
+  const ctlType = t => (t === 'boolean' ? 'boolean' : t === 'string' ? 'string' : 'unknown');
+  const ctlIn = t => (t === 'string' ? 'string | null' : ctlType(t));
   const comp = m => {
     const own = [
       // 제어 값과 이름이 같은 옵션(Dialog 의 open)은 제어 값으로만 적는다
-      ...m.options.filter(o => !m.controls.includes(o)).map(o => `${o}?: any`),
-      ...m.controls.flatMap(c => [`${c}?: any`, `default${c[0].toUpperCase()}${c.slice(1)}?: any`, `on${c[0].toUpperCase()}${c.slice(1)}Change?: (value: any) => void`])
+      ...m.options.filter(o => !m.controls.includes(o)).map(o => `${o}?: ${m.optionTypes[o]}`),
+      ...m.controls.flatMap(c => {
+        const t = m.controlTypes[c];
+        const C = `${c[0].toUpperCase()}${c.slice(1)}`;
+        return [`${c}?: ${ctlIn(t)}`, `default${C}?: ${ctlIn(t)}`, `on${C}Change?: (${c}: ${ctlType(t)}) => void`];
+      })
     ].join('; ');
-    const parts = m.parts.filter(p => p.kind !== 'vnode').map(p => `  ${p.Name}: ${partType(m, p)};`).join('\n');
+    const parts = m.parts.filter(p => p.kind !== 'vnode' && !p.generated).map(p => `  ${p.Name}: ${partType(m, p)};`).join('\n');
     return `export declare const ${m.component}: ((props: ProviderProps & { ${own} }) => React.ReactElement) & {\n${parts}\n  useApi(): Record<string, (...args: any[]) => any> | null;\n  Headless: any;\n};`;
   };
   return `${HEAD('src/partmap/*.json')}import type * as React from "react";

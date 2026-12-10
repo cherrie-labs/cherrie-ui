@@ -76,11 +76,11 @@ function report(title, r) {
 const shotOnly = scenario => scenario.map(([label, act, o = {}]) => [label, act, { ...o }]);
 
 try {
-  /* 0. 타입: 생성한 index.d.ts 와 헤드리스 연결 층 d.ts 로 짠 코드(types-check.tsx)가 tsc 를 지난다 */
+  /* 0. 타입: 생성한 index.d.ts 와 헤드리스 연결 층 d.ts 로 짠 코드(types-check.tsx)가 tsc 를 지나고, 반례(types-neg.tsx 의 @ts-expect-error)가 모두 오류다 */
   if (want('types')) {
     try {
       execFileSync(path.join(here, 'node_modules/.bin/tsc'), ['-p', path.join(here, 'tsconfig.json')], { stdio: 'pipe' });
-      pass('타입 — 스타일 입힌 부품과 헤드리스 React 연결 층의 .d.ts 로 짠 코드가 tsc(strict)를 지난다');
+      pass('타입 — 스타일 입힌 부품과 헤드리스 React 연결 층의 .d.ts 로 짠 코드가 tsc(strict)를 지나고, 반례(types-neg.tsx)는 모두 막힌다');
     } catch (e) { fail(`tsc: ${String(e.stdout || e.message).trim()}`); }
   }
 
@@ -111,9 +111,19 @@ try {
           assert.match(html, /aria-label="목록 열기"/);
         }
       }
+      // 경계: 섬마다 idPrefix 로 id 가 갈린다. 틀(Control) 없이 입력 칸만 두어도 숨은 칸이 하나 생긴다(generate.fallback). 생성 부위는 내보내지 않는다
+      const e = mod.edge();
+      const ids = html => [...html.matchAll(/(?:\sid|popovertarget|popoverTarget|aria-controls)="([^"]+)"/g)].map(m => m[1]);
+      const shared = ids(e.islandA).filter(x => ids(e.islandB).includes(x));
+      assert.ok(ids(e.islandA).length > 0 && shared.length === 0, `섬 둘의 id 가 겹친다(${shared})`);
+      assert.equal((e.noControl.match(/type="hidden"/g) || []).length, 1, 'Control 없이 name 만 준 콤보박스에 숨은 칸이 하나');
+      assert.equal((e.withControl.match(/type="hidden"/g) || []).length, 1, 'Control 이 있으면 숨은 칸이 하나(입력 칸 옆에 또 만들지 않는다)');
+      assert.equal((e.noControl.match(/aria-label="목록 열기"/g) || []).length, 1, 'Control 없이도 열기 단추가 하나');
+      assert.equal((e.withControl.match(/role="listbox"/g) || []).length, 1, '목록 상자가 하나');
+      assert.deepEqual(e.exported, [], '생성 부위(Listbox·Hidden·Clear·Toggle·Live)는 공개 부위가 아니다');
     } finally { console.error = orig; }
     assert.deepEqual(errors, [], `React ${v} 서버 그리기 경고`);
-    pass(`SSR(React ${mod.version}) — 네 쪽이 renderToString 에서 오류·경고 없이 첫 화면(닫힌 대화상자, popover 메뉴, combobox 역할)을 낸다`);
+    pass(`SSR(React ${mod.version}) — 네 쪽이 renderToString 에서 오류·경고 없이 첫 화면(닫힌 대화상자, popover 메뉴, combobox 역할)을 내고, 섬마다 id 가 갈리고, 생성 부위가 틀 없이도 한 번만 생긴다`);
   }
 
   /* 2. 미리보기와 견주기: React 19 1200px 밝은 테마(캡처 포함) */
@@ -296,6 +306,27 @@ try {
     const noShots = SCENARIOS.Dialog.map(([label, act, o = {}]) => [label, act, { ...o, shot: false }]);
     const r = await compare('Dialog', noShots, { after: '/components/Dialog/vue.html', ready: 'html[data-react-ready]', tag: '-vue' });
     report('Dialog — Vue 3', r);
+    // 템플릿 꼴: 선언하지 않은 속성의 케밥 이름(default-open)과 값 없는 참(defaultOpen), v-model:open
+    const { page: vp, errors: verr } = await open('/tools/react/vue-edge.html', { ready: 'html[data-react-ready]' });
+    await vp.waitForTimeout(200);
+    const vopen = id => vp.evaluate(i => document.getElementById(i).open, id);
+    const vchecks = [];
+    const vcheck = (ok, msg) => { vchecks.push(msg); if (!ok) fail(`Vue 템플릿: ${msg}`); };
+    vcheck(await vopen('v-kebab') === true, '케밥 이름 default-open 으로 처음부터 열린다');
+    vcheck(await vopen('v-short') === true, '값 없는 defaultOpen 은 참');
+    await vp.evaluate(() => { document.getElementById('v-kebab').close(); document.getElementById('v-short').close(); });
+    await vp.waitForTimeout(100);
+    await vp.click('#v-model-open', { timeout: 1000 }).catch(() => vcheck(false, '연 단추를 누를 수 없다'));
+    await vp.waitForTimeout(150);
+    vcheck(await vopen('v-model') === true && await vp.textContent('#v-model-state') === 'true', 'v-model:open — 연 단추 → update:open(true) → 열림');
+    await vp.click('#v-model-close', { timeout: 1000 }).catch(() => vcheck(false, '닫기 단추를 누를 수 없다'));
+    await vp.waitForTimeout(800);
+    vcheck(await vopen('v-model') === false && await vp.textContent('#v-model-state') === 'false', 'v-model:open — 닫기 → false → 닫힘');
+    const vlog = await vp.evaluate(() => window.T.log.slice());
+    vcheck(JSON.stringify(vlog) === '["model:true","model:false"]', `v-model 알림은 요청마다 한 번(${vlog})`);
+    verr.forEach(e => fail(`Vue 템플릿 콘솔: ${e}`));
+    await vp.close();
+    console.log(`Vue 템플릿 꼴: 확인 ${vchecks.length}개 — ${vchecks.join(' / ')}`);
     if (shotsDir) {
       const { page } = await open('/components/Dialog/vue.html', { ready: 'html[data-react-ready]' });
       await page.click('[data-cherrie-open="dlg"]');

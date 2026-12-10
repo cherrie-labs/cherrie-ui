@@ -45,14 +45,14 @@ const ComboboxRoot = React.forwardRef(function ComboboxRoot({ className, childre
 ComboboxRoot.displayName = "Combobox.Root";
 
 /** 디자인만의 부위(div) */
-const ComboboxControl = React.forwardRef(function ComboboxControl({ className, children, ...props }, ref) {
-  return h(React.Fragment, null, h("div", { ...props, ref, className: cx("cherrie-combobox__control", className) }, children, h(ComboboxClear), h(ComboboxToggle)), h(ComboboxHidden));
+const ComboboxControl = React.forwardRef(function ComboboxControl({ as, className, children, ...props }, ref) {
+  return h(React.Fragment, null, h(as || "div", { ...props, ref, className: cx("cherrie-combobox__control", className) }, children == null ? children : h(H.Scope, { ranks: {"hidden":0,"clear":0,"toggle":0} }, children), h(H.Slot, { part: "clear", rank: 0, render: ComboboxClear }), h(H.Slot, { part: "toggle", rank: 0, render: ComboboxToggle })), h(H.Slot, { part: "hidden", rank: 0, render: ComboboxHidden }));
 });
 ComboboxControl.displayName = "Combobox.Control";
 
 /** 헤드리스 부위 input */
 const ComboboxInput = React.forwardRef(function ComboboxInput({ className, children, ...props }, ref) {
-  return h(H.Input, { "type": "text", ...props, ref, className: cx("cherrie-combobox__input", className) }, children);
+  return h(React.Fragment, null, h(H.Input, { "type": "text", ...props, ref, className: cx("cherrie-combobox__input", className) }, children == null ? children : h(H.Scope, { ranks: {"hidden":1,"clear":1,"toggle":1} }, children)), h(H.Slot, { part: "hidden", rank: 1, render: ComboboxHidden }), h(H.Slot, { part: "clear", rank: 1, render: ComboboxClear }), h(H.Slot, { part: "toggle", rank: 1, render: ComboboxToggle }));
 });
 ComboboxInput.displayName = "Combobox.Input";
 
@@ -72,17 +72,13 @@ ComboboxSourceOption.displayName = "Combobox.SourceOption";
 export function Combobox(props) {
   return h(H, props);
 }
+// 만들어 넣는 부위(Hidden, Clear, Toggle, Listbox, Live)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 Object.assign(Combobox, {
   Root: ComboboxRoot,
   Control: ComboboxControl,
   Input: ComboboxInput,
   Source: ComboboxSource,
   SourceOption: ComboboxSourceOption,
-  Hidden: ComboboxHidden,
-  Clear: ComboboxClear,
-  Toggle: ComboboxToggle,
-  Listbox: ComboboxListbox,
-  Live: ComboboxLive,
   useApi: H.useApi,
   Headless: H
 });
