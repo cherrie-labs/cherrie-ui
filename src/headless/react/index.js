@@ -24,23 +24,9 @@ const REACT_MAJOR = parseInt(React.version, 10) || 18;
 /* 서버에서는 레이아웃 효과가 돌지 않는다. 경고 없이 넘기려고 서버에서는 useEffect 를 쓴다(어차피 돌지 않는다) */
 const useIso = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
 
-/**
- * 요소를 담은 React 뿌리 그릇(createRoot·hydrateRoot 에 준 요소)을 찾는다. React 는 그 요소에 사건 위임 처리기를 단다.
- * 그릇 표시(__reactContainer$…)는 React 17·18·19 가 같은 이름으로 단다. 못 찾으면 null
- * @param {Element | null | undefined} el
- * @returns {Element | null}
- */
-function reactContainerOf(el) {
-  for (let n = el ? el.parentElement : null; n; n = n.parentElement) {
-    if (Object.keys(n).some(k => k.startsWith("__reactContainer$"))) return n;
-  }
-  return null;
-}
 /* 그린 뒤 맞추기(레이아웃 효과 안)에서 효과를 실행하는 중인가. 그때 효과가 보낸 브라우저 사건(숨은 칸의 change 등)을
    받은 처리기는 flushSync 를 쓸 수 없다(React 가 그리는 중). 바로 부르고, 바뀐 상태는 React 가 이어서 그린다 */
 let syncing = 0;
-/** 효과(선택자로 누르는 pick)가 앞 효과로 바뀐 작성자 상태(칩의 aria-pressed)를 읽기 전에 그것을 그린다. 그리는 중(sync)에는 flushSync 를 쓸 수 없어 그냥 둔다 */
-const settle = () => { if (!syncing) flushSync(() => {}); };
 
 /* ── 이름 바꾸기 ─────────────────────────────────────────────── */
 
@@ -212,7 +198,7 @@ const mergeRefs = (...refs) => el => refs.forEach(r => {
 
 /** 문서 하나에 공유 저장소 하나(MachineInit.shared). 서랍 쌓임처럼 부품끼리 나누는 기록이 여기 있다 */
 const defaultShared = privateShared();
-const SharedCtx = React.createContext({ shared: defaultShared, idPrefix: "" });
+const SharedCtx = React.createContext(/** @type {{ shared: ReturnType<typeof privateShared>, idPrefix: string, layer: Element | null }} */ ({ shared: defaultShared, idPrefix: "", layer: null }));
 
 /**
  * 공유 저장소의 경계. 감싼 안쪽의 부품끼리만 서랍 쌓임 등을 나눈다. 없으면 모든 부품이 기본 저장소 하나를 나눈다.
@@ -223,8 +209,11 @@ const SharedCtx = React.createContext({ shared: defaultShared, idPrefix: "" });
  */
 export function CherrieRoot({ children, idPrefix = "" }) {
   const [shared] = React.useState(privateShared);
-  const value = React.useMemo(() => ({ shared, idPrefix: String(idPrefix).replace(/[^A-Za-z0-9_-]/g, "") }), [shared, idPrefix]);
-  return h(SharedCtx.Provider, { value }, children);
+  const [layer, setLayer] = React.useState(/** @type {Element | null} */ (null));
+  const value = React.useMemo(() => ({ shared, idPrefix: String(idPrefix).replace(/[^A-Za-z0-9_-]/g, ""), layer }), [shared, idPrefix, layer]);
+  // 층 그릇: 문서 body 로 내야 하는 부위(FilterBar 의 시트)를 포털하는 자리. React 뿌리 그릇 안이라 그리로 옮긴 요소의 React 사건이 산다.
+  // 자리를 차지하지 않는다(display: contents). 계약 변경(0.2 7단계 FilterBar)
+  return h(SharedCtx.Provider, { value }, children, h("div", { ref: setLayer, "data-cherrie-layer": "", style: { display: "contents" } }));
 }
 
 /**
@@ -278,7 +267,7 @@ export function createComponent(spec, opts = {}) {
     const { shared, idPrefix } = React.useContext(SharedCtx);
     const idBase = `cherrie-${idPrefix ? `${idPrefix}-` : ""}${rawId.replace(/[^A-Za-z0-9_-]/g, "")}`;
     const ref = React.useRef(/** @type {any} */ (null));
-    if (!ref.current) ref.current = createInstance(spec, { idBase, props, decorate: opts.decorate, shared, settle });
+    if (!ref.current) ref.current = createInstance(spec, { idBase, props, decorate: opts.decorate, shared });
     const inst = ref.current;
     inst.props = props;
     const [rev, force] = React.useReducer(x => x + 1, 0);
@@ -339,17 +328,18 @@ export function createComponent(spec, opts = {}) {
     }, []);
     useIso(() => { inst.markDirty(); });
     // body 에 만드는 부위(generate.where = "body", 뿌리의 CSS 를 물려받지 않는 시트)는 포털로 그린다. 서버 그리기와 첫 그림에는 없다(붙은 뒤 그린다).
-    // 포털 자리는 기준 부위(near)를 담은 React 뿌리 그릇(createRoot·hydrateRoot 에 준 요소)의 끝이다. 문서 body 로 내보내면
-    // 코어가 그 안으로 옮긴 작성자 요소(FilterBar 의 칩 묶음)의 React 사건이 뿌리 그릇의 위임 처리기에 닿지 않아 onClick 이 죽는다.
-    // 그릇을 못 찾으면 문서 body 로 낸다. 계약 변경(0.2 7단계 FilterBar)
+    // 포털 자리는 React 뿌리 그릇(createRoot·hydrateRoot 에 준 요소) 안이어야 한다. 문서 body 로 내보내면 코어가 그 안으로 옮긴
+    // 작성자 요소(FilterBar 의 칩 묶음)의 React 사건이 뿌리 그릇의 위임 처리기에 닿지 않아 onClick 이 죽는다.
+    // 그래서 <CherrieRoot> 가 끝에 그리는 층 그릇(data-cherrie-layer)을 쓰고, 없으면 기준 부위(near)의 부모 끝을 쓴다. 계약 변경(0.2 7단계 FilterBar)
+    const { layer } = React.useContext(SharedCtx);
     const toBody = !!(main.generate && main.generate.where === "body");
     const [bodyEl, setBodyEl] = React.useState(/** @type {Element | null} */ (null));
     // 붙은 뒤(부위 ref 가 모두 등록된 뒤) 자리를 찾는다. 기준 부위는 이 부위의 조상이라 레이아웃 효과 때는 아직 등록되지 않았다
     React.useEffect(() => {
       if (!toBody || typeof document === "undefined") return;
       const near = main.generate && main.generate.near ? inst.els.get(main.generate.near) : null;
-      setBodyEl(reactContainerOf(near) || document.body);
-    }, [toBody]);
+      setBodyEl(layer || (near && near.parentElement) || null);
+    }, [toBody, layer]);
     // 중첩 부품: VNode 내용을 그리는 부위 요소 안의 data-cherrie="<이름>"(명세의 nested)을 바닐라와 같은 규칙으로 붙인다. 계약 「중첩 부품」
     const { shared } = React.useContext(SharedCtx);
     const [hostEl, setHostEl] = React.useState(/** @type {Element | null} */ (null));

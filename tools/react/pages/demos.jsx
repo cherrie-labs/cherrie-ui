@@ -1465,7 +1465,7 @@ Object.assign(demos, inputDemos);
 
 /* ── FilterBar ── */
 // components/FilterBar/preview.html 과 같은 마크업. 칩은 묶음마다 하나만 눌린다(미리보기 예시 스크립트와 같다)
-import { FilterBar } from '../../../src/react/index.js';
+import { FilterBar, CherrieRoot } from '../../../src/react/index.js';
 
 /** @param {{ items: Array<[string, string?]>, dflt?: boolean }} props */
 function FilterChips({ items, dflt = true }) {
@@ -1530,6 +1530,8 @@ function FilterBarDemo() {
       </section>
       <section data-example="390px 틀">
         <div className="pv-cap">390px 틀 — 첫 줄에 [검색 칸][필터 N][동작 아이콘]만 남는다. 「필터」를 누르면 칩이 아래 시트로 옮겨 간다</div>
+        {/* 「주문 도구」 시트는 CherrieRoot 의 층 그릇으로, 「할 일 도구」 시트는 바 부모 끝으로 포털한다(두 자리를 함께 시험) */}
+        <CherrieRoot>
         <div className="pv-narrow">
           <FilterBar>
             <FilterBar.Root aria-label="주문 도구">
@@ -1546,6 +1548,7 @@ function FilterBarDemo() {
             </FilterBar.Root>
           </FilterBar>
         </div>
+        </CherrieRoot>
       </section>
     </div>
   );

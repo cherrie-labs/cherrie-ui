@@ -148,7 +148,9 @@ export function createFilterBar(init) {
   }
 
   /**
-   * 기본값으로 되돌린다. 묶음마다 칩 → select → 체크 칸·라디오 → 슬라이더 → MultiSelect 차례(옛 스크립트와 같은 사건 차례)
+   * 기본값으로 되돌린다. 묶음마다 칩 → select → 체크 칸·라디오 → 슬라이더 → MultiSelect 차례(옛 스크립트와 같은 사건 차례).
+   * 세 박자로 나눈다. 칩을 누른 결과(aria-pressed)는 작성자 화면 코드가 그린다. React·Vue 는 그리기를 미루므로, 기본 칩을 누른 뒤
+   * 한 박자(timer 0) 쉬고 「그래도 눌린 채 남은 칩」을 찾는다. MultiSelect 지우기가 옮긴 초점도 그 부품이 그린 뒤에 되돌린다
    * @param {FilterBarState} s
    * @param {Effect[]} fx
    */
@@ -156,15 +158,27 @@ export function createFilterBar(init) {
     // MultiSelect 의 지우기 단추는 눌리면 입력 칸으로 초점을 옮긴다. 옛 스크립트(API 로 지움)처럼 초점이 「초기화」에 남게 되돌린다
     fx.push({ type: "remember-focus", id: "filter-bar-reset", target: ref("root") });
     folded(s).forEach(g => {
+      fx.push({ type: "pick", target: ref("group", g.key), select: '[aria-pressed][data-default]:not([aria-pressed="true"])' });
+    });
+    fx.push({ type: "timer", id: "filter-bar-reset", ms: 0, then: { type: "reset-rest" } });
+    return s;
+  }
+
+  /**
+   * 초기화 둘째 박자: 남은 칩, 폼 조작부, MultiSelect. 셋째 박자에 초점을 되돌린다
+   * @param {FilterBarState} s
+   * @param {Effect[]} fx
+   */
+  function resetRest(s, fx) {
+    folded(s).forEach(g => {
       const target = ref("group", g.key);
-      fx.push({ type: "pick", target, select: '[aria-pressed][data-default]:not([aria-pressed="true"])' });
       fx.push({ type: "pick", target, select: PRESSED });
       fx.push({ type: "restore-default", target, select: SELECTS });
       fx.push({ type: "restore-default", target, select: CHECKS });
       fx.push({ type: "restore-default", target, select: RANGES });
       fx.push({ type: "pick", target, select: PICKED_CLEAR });
     });
-    fx.push({ type: "restore-focus", id: "filter-bar-reset", preventScroll: true });
+    fx.push({ type: "timer", id: "filter-bar-reset", ms: 0, then: { type: "reset-done" } });
     return s;
   }
 
@@ -204,6 +218,11 @@ export function createFilterBar(init) {
         return unpark(s, fx);
       case "reset":
         return reset(s, fx);
+      case "reset-rest":
+        return resetRest(s, fx);
+      case "reset-done":
+        fx.push({ type: "restore-focus", id: "filter-bar-reset", preventScroll: true });
+        return s;
       case "touched":
         return fresh(s, e);
       case "$items":

@@ -54,9 +54,7 @@ function restoreDefault(target) {
  * @param {{
  *   resolve: (ref: Ref) => Element | Element[] | null,
  *   send: (event: MachineEvent) => void,
- *   settle?: () => void,
- * }} io  settle 은 앞 효과가 일으킨 작성자 화면 갱신을 지금 DOM 에 반영한다(React 는 flushSync). 선택자로 찾아 누르는 pick 이
- *        앞 pick 의 결과(눌림 속성)를 읽기 전과, 그런 pick 뒤의 restore-focus 앞에 부른다. 갱신이 동기인 바닐라는 주지 않는다. 계약 변경(0.2 7단계 FilterBar)
+ * }} io
  */
 export function createEffectRunner(io) {
   const timers = new Map();
@@ -70,8 +68,6 @@ export function createEffectRunner(io) {
   /** @type {Set<Element>} move 효과로 옮겨 가 있는 요소 */
   const moved = new Set();
   let dead = false;
-  /** 선택자로 누른 pick 뒤 아직 restore-focus 를 만나지 않았다 */
-  let pickedSince = false;
 
   /** @returns {any} */
   const one = r => {
@@ -287,9 +283,6 @@ export function createEffectRunner(io) {
         return;
       }
       case "restore-focus": {
-        // 앞서 선택자로 누른(pick) 작성자 요소가 초점을 옮겼으면(MultiSelect 지우기 단추) 그 갱신을 먼저 반영해야 되돌린 초점이 남는다
-        if (pickedSince && io.settle) io.settle();
-        pickedSince = false;
         // prefer 가 있으면 그리로, 없으면 기억한 요소로. 기억한 요소가 문서에서 빠졌으면 옮기지 않는다
         const back = remembered.get(fx.id);
         remembered.delete(fx.id);
@@ -430,8 +423,6 @@ export function createEffectRunner(io) {
         // 다음 pick 효과가 본다). 계약 변경(0.2 7단계 FilterBar)
         if (fx.select) {
           const sel = fx.select;
-          if (io.settle) io.settle();
-          pickedSince = true;
           all(fx.target).flatMap(t => [...t.querySelectorAll(sel)]).forEach(el => { if (!dead) el.click(); });
           return;
         }

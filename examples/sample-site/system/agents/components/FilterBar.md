@@ -308,9 +308,9 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add FilterB
 - N은 기본값과 다른 거르기 수다: `aria-pressed="true"`이면서 `data-default`가 아닌 칩, 처음 값과 다른 `select`, 처음과 달리 체크된 체크 칸·라디오, `value` 속성과 지금 값이 다른 슬라이더(`input[type="range"]`), 하나라도 고른 `MultiSelect`. 0이면 「필터」로만 적는다. 주소 질의로 거르기를 되살리는 화면은 거르지 않는 값을 속성(`value`·`checked`·`selected`)으로 그리고, 지금 값은 속성 대신 속성값(property)으로 넣는다. 그래야 N이 되살린 거르기도 센다.
 - 노드를 옮기므로 묶음 안 요소에 직접 붙인 이벤트와 상태가 남는다. 바 바깥 조상에 위임한 클릭 처리는 시트 안에서 받지 못한다. 칩 처리는 묶음이나 칩에 붙인다.
 - 바가 다시 640px 이상이 되어도 열린 시트는 닫힐 때까지 묶음을 품는다. 닫히면 제자리로 돌아간다.
-- 헤드리스 판(바닐라 `data-cherrie="filter-bar"`, React `<FilterBar>`)도 같게 움직인다. 접을 묶음은 누를 때마다 다시 찾으므로 붙은 뒤 더한 묶음도 접힌다. 「필터 N」 단추와 만든 시트에는 `data-cherrie-part`가 붙는다.
+- 헤드리스 판(바닐라 `data-cherrie="filter-bar"`, React·Vue `<FilterBar>`)도 같게 움직인다. 「초기화」는 칩을 그린 뒤 남은 칩을 찾도록 한 박자씩 쉬어 간다. 접을 묶음은 누를 때마다 다시 찾으므로 붙은 뒤 더한 묶음도 접힌다. 「필터 N」 단추와 만든 시트에는 `data-cherrie-part`가 붙는다.
 - `data-sheet`로 시트를 직접 두면 본문에 `data-cherrie-part="body"`를 달고, 시트에 `cherrie-filter-bar__sheet` 클래스를 함께 단다. 「초기화」는 `data-filter-reset` 단추다. 「필터」 단추를 직접 두면 `data-cherrie-part="toggle"`을 단다. 헤드리스 판은 클래스로 찾지 않는다.
-- React에서 만든 시트는 앱 뿌리 그릇(`createRoot`에 준 요소) 끝으로 포털한다. 시트로 옮겨 간 칩의 `onClick`이 그대로 불린다.
+- React에서 만든 시트는 `<CherrieRoot>`가 끝에 그리는 층 그릇(`data-cherrie-layer`)으로, `CherrieRoot`가 없으면 바 부모 끝으로 포털한다. 시트로 옮겨 간 칩의 `onClick`이 그대로 불린다. 바 부모의 CSS(컨테이너 질의 등)가 시트에 닿지 않게 하려면 앱을 `CherrieRoot`로 감싼다.
 - 390px 캡처에서 볼 것: 첫 줄 높이가 44px 하나인가, 동작 단추가 정사각인가, 「필터 2」처럼 수가 맞는가, 시트를 닫은 뒤 칩이 원래 순서로 돌아왔는가.
 
 ## 접근성

@@ -412,7 +412,7 @@ export interface Placement {
   near: string;
   up?: number;
   /**
-   * body 는 near 요소가 든 문서의 body 끝이다(뿌리의 CSS 를 물려받지 않아야 하는 시트). 요소를 직접 그리는 연결 층은 포털로 그린다(Vue 는 body, React 는 사건 위임 때문에 near 를 담은 뿌리 그릇 끝).
+   * body 는 near 요소가 든 문서의 body 끝이다(뿌리의 CSS 를 물려받지 않아야 하는 시트). 요소를 직접 그리는 연결 층은 포털로 그린다(Vue 는 body, React 는 사건 위임 때문에 React 뿌리 그릇 안: CherrieRoot 층 그릇, 없으면 near 의 부모 끝).
    * body 에 만든 요소는 뿌리 밖에 있어도 그 부품의 것이다. 계약 변경(0.2 7단계 FilterBar)
    */
   where: "append" | "prepend" | "before" | "after" | "body";

@@ -71,13 +71,11 @@ export function readFromSource(rs, src) {
  *   decorate?: (args: any) => any,
  *   shared?: <T>(key: string, make: () => T) => T,
  *   changeProp?: (control: string) => string,
- *   settle?: () => void,
  * }} o  props 는 공급자가 받은 값(옵션·제어 값·on<사건>). 연결 층이 그릴 때마다 inst.props 를 바꿔 넣는다.
  *        shared 는 연결 층 하나가 나눠 주는 공유 저장소(MachineInit.shared, 서랍 쌓임).
- *        changeProp 은 제어 값이 바뀌었을 때 부를 prop 이름(React onOpenChange, Vue onUpdate:open).
- *        settle 은 효과 실행기에 넘긴다(dom/effects.js 의 io.settle)
+ *        changeProp 은 제어 값이 바뀌었을 때 부를 prop 이름(React onOpenChange, Vue onUpdate:open)
  */
-export function createInstance(spec, { idBase, props, decorate, shared, changeProp = k => `on${pascal(k)}Change`, settle }) {
+export function createInstance(spec, { idBase, props, decorate, shared, changeProp = k => `on${pascal(k)}Change` }) {
   const parts = spec.parts;
   /** @type {Map<string, Element>} */
   const els = new Map();
@@ -87,7 +85,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   const partOf = new WeakMap();
 
   const inst = {
-    spec, idBase, decorate, settle,
+    spec, idBase, decorate,
     props,
     els, many, partOf,
     /** @type {any} */ machine: null,
@@ -314,7 +312,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   }
 
   function runner() {
-    if (!inst.runner) inst.runner = createEffectRunner({ resolve, send: e => inst.machine.send(e), settle });
+    if (!inst.runner) inst.runner = createEffectRunner({ resolve, send: e => inst.machine.send(e) });
     return inst.runner;
   }
 
@@ -657,6 +655,23 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     return capture.length ? { attrs, style, on, capture } : { attrs, style, on };
   }
 
+  /** @type {MutationObserver | null} 세는 값(ReadSpec.count)을 읽는 모음 부위 요소의 안쪽 바뀜 지켜보기 */
+  let counted = null;
+  /**
+   * 안쪽 요소 수를 세어 읽는 모음 부위(FilterBar 묶음의 눌린 칩·고른 태그)는 작성자 화면 코드가 그 안을 바꾸면 다시 읽어야 한다.
+   * React·Vue 는 작성자 상태를 나중에 그리므로 사건 처리기 안에서 읽으면 앞 값이다. 바뀜(속성·자식)을 지켜보다가 맞추기(sync)를 걸면
+   * readDoc 이 다시 읽어 달라졌을 때만 $items 를 보낸다. 부품 이름이 아니라 읽기 명세(count)로 가른다. 계약 변경(0.2 7단계 FilterBar)
+   * @param {import("../core/contract").PartSpec} ps
+   * @param {Element} el
+   */
+  function watchCounted(ps, el) {
+    if (!Object.values(ps.read || {}).some(rs => rs && rs.count)) return;
+    const View = el.ownerDocument.defaultView;
+    if (!View || typeof View.MutationObserver !== "function") return;
+    if (!counted) counted = new View.MutationObserver(() => { if (!inst.dead) /** @type {{ markDirty(): void }} */ (/** @type {unknown} */ (inst)).markDirty(); });
+    counted.observe(el, { subtree: true, childList: true, attributes: true });
+  }
+
   Object.assign(inst, {
     resolve, sync, flush, makeMachine, partBundle, links, inputs, noteAuthored, isAuthored, claim, bestClaim, readItems, readLive, hint, view,
     /** 부위 컴포넌트가 그려졌다: 이번 그리기가 끝난 뒤 한 번 맞춘다 */
@@ -671,6 +686,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       if (ps && ps.many) {
         if (!many.has(part)) many.set(part, new Map());
         if (el) many.get(part).set(key, el); else many.get(part).delete(key);
+        if (el) watchCounted(ps, el);
       } else {
         const before = els.get(part) || null;
         if (el) els.set(part, el); else els.delete(part);
@@ -717,6 +733,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     kill() {
       if (inst.dead) return;
       inst.dead = true;
+      if (counted) counted.disconnect();
       if (inst.offReset) inst.offReset();
       if (inst.runner) inst.runner.destroy();
       inst.machine.destroy();
@@ -750,9 +767,6 @@ export function infoOf(inst, e, el) {
   // 이벤트 처리 직전에 다시 읽는 모음 부위(PartSpec.live)와 대상이 든 항목의 열쇠. 계약 변경(0.2 7단계 input)
   /** @type {Record<string, any[]> | undefined} */
   let items;
-  // 다시 읽기 전에 작성자 화면 갱신을 반영한다. React 에서 칩의 onClick(작성자)이 바꾼 aria-pressed 는 이 처리기(묶음의 onClick)가 돌 때 아직 DOM 에 없다.
-  // 계약 변경(0.2 7단계 FilterBar)
-  if (inst.settle && Object.values(inst.spec.parts).some(ps => ps.many && ps.live)) inst.settle();
   Object.entries(inst.spec.parts).forEach(([name, ps]) => { if (ps.many && ps.live) (items = items || /** @type {Record<string, any[]>} */ ({}))[name] = inst.readLive(name, e.type, target); });
   return {
     ...(items ? { items } : {}),

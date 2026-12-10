@@ -15,7 +15,7 @@ const FilterBarToggle = React.forwardRef(function FilterBarToggle({ className, c
 });
 FilterBarToggle.displayName = "FilterBar.Toggle";
 
-/** 헤드리스 부위 sheet. 「필터」 바닥 시트(<dialog data-cherrie="bottom-sheet">). data-sheet 가 가리키는 시트가 없으면 헤드리스가 문서 body 끝에 만든다(React 는 앱 뿌리 그릇 끝, Vue 는 body 로 포털). 접은 묶음이 몸으로 옮겨 온다 */
+/** 헤드리스 부위 sheet. 「필터」 바닥 시트(<dialog data-cherrie="bottom-sheet">). data-sheet 가 가리키는 시트가 없으면 헤드리스가 문서 body 끝에 만든다(React 는 CherrieRoot 층 그릇이나 바 부모 끝, Vue 는 body 로 포털). 접은 묶음이 몸으로 옮겨 온다 */
 const FilterBarSheet = React.forwardRef(function FilterBarSheet({ className, children, ...props }, ref) {
   return h(H.Sheet, { ...props, ref, className: cx("cherrie-bottom-sheet", "cherrie-bottom-sheet--adaptive", "cherrie-filter-bar__sheet", className) }, children);
 });

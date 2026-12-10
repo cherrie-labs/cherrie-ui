@@ -194,6 +194,27 @@ try {
     }
   }
 
+  /* 1-2. FilterBar 시트의 포털 자리: <CherrieRoot> 안이면 층 그릇(data-cherrie-layer), 밖이면 바 부모 끝. 둘 다 React 뿌리 그릇 안이라
+     시트로 옮긴 칩의 onClick 이 산다(장면 견주기가 그 동작을 본다). React 내부 표시에 기대지 않는다(React 18·19) */
+  if ((want('compare') || want('portal')) && REACT_SCENARIOS.some(([n]) => n === 'FilterBar')) {
+    for (const [q, label] of [['', 'React 19'], ['?react=18', 'React 18']]) {
+      const { page, errors } = await open(`/components/FilterBar/react.html${q}`, { ready: 'html[data-react-ready]' });
+      const where = await page.evaluate(() => ['주문 도구', '할 일 도구'].map(name => {
+        const bar = document.querySelector(`[aria-label="${name}"]`);
+        const sheet = bar && document.getElementById(bar.getAttribute('data-sheet') || '');
+        if (!sheet) return 'none';
+        const inRoot = document.getElementById('root').contains(sheet);
+        return `${sheet.parentElement.hasAttribute('data-cherrie-layer') ? 'layer' : sheet.parentElement === bar.parentElement ? 'bar-parent' : 'other'}${inRoot ? '' : ':outside-root'}`;
+      }));
+      await page.close();
+      try {
+        assert.deepEqual(where, ['layer', 'bar-parent']);
+        assert.deepEqual(errors, []);
+        pass(`FilterBar 포털 자리(${label}) — CherrieRoot 안은 층 그릇, 밖은 바 부모 끝. 둘 다 React 뿌리 그릇 안`);
+      } catch (e) { fail(`FilterBar 포털 자리(${label}): ${JSON.stringify(where)} ${errors.join(' ')}`); }
+    }
+  }
+
   /* 2-1. 시간대·로캘이 다른 SSR 수화: 서버(이 Node)는 UTC, 브라우저는 UTC+14·en-US 로 띄운다.
      같은 시간대의 개발 기기에서는 서버 그림과 브라우저 첫 그림이 같아 시각·시간대 의존 글자(오늘, 시간대 이름)가 숨는다.
      그런 글자는 붙은 뒤($mount)에 채워야 수화가 어긋나지 않는다 */
@@ -581,6 +602,12 @@ try {
     const noShots = SCENARIOS.Dialog.map(([label, act, o = {}]) => [label, act, { ...o, shot: false }]);
     const r = await compare('Dialog', noShots, { after: '/components/Dialog/vue.html', ready: 'html[data-react-ready]', tag: '-vue', classIgnore: { 'div.cherrie-overlay': 'Vue 증명 쪽은 눌러 보는 두 예만 옮겨 정적 「열린 모양」 예(막만 그린 div)가 없다' } });
     report('Dialog — Vue 3', r);
+    // FilterBar: 시트를 body 로 Teleport 하고 묶음을 옮긴다. Vue 는 처리기를 요소에 직접 달아 옮긴 칩의 onClick 이 산다.
+    // 칩 상태가 그려지기 전(다음 틱)에 수를 읽는지, 초기화의 두 번째 pick 이 앞 pick 결과를 보는지 본다(실행기 settle 은 Vue 에 주지 않는다)
+    if (!pickArg || pickArg.includes('FilterBar')) {
+      const rf = await compare('FilterBar', SCENARIOS.FilterBar, { after: '/components/FilterBar/vue.html', ready: 'html[data-react-ready]', tag: '-vue' });
+      report('FilterBar — Vue 3', rf);
+    }
     // 템플릿 꼴: 선언하지 않은 속성의 케밥 이름(default-open)과 값 없는 참(defaultOpen), v-model:open
     const { page: vp, errors: verr } = await open('/tools/react/vue-edge.html', { ready: 'html[data-react-ready]' });
     await vp.waitForTimeout(200);
