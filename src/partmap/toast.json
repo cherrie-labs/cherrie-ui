@@ -1,0 +1,93 @@
+{
+  "component": "Toast",
+  "headless": "toast",
+  "parts": {
+    "root": {
+      "name": "Region",
+      "class": "cherrie-toast-region",
+      "note": "알림 영역. 문서에 하나 둔다"
+    },
+    "trigger": {
+      "name": "Trigger",
+      "props": {
+        "type": "button"
+      },
+      "note": "data-cherrie-toast(JSON)로 띄우는 단추. 문서 어디에 있어도 된다. 모양은 Button 을 작성자가 고른다"
+    },
+    "status": {
+      "name": "StatusList",
+      "class": "cherrie-toast-region__list",
+      "in": "root",
+      "note": "헤드리스가 만드는 알림 낭독 칸(role=status)"
+    },
+    "alert": {
+      "name": "AlertList",
+      "class": "cherrie-toast-region__list",
+      "in": "root",
+      "note": "헤드리스가 만드는 오류 낭독 칸(role=alert)"
+    },
+    "toast": {
+      "vnode": true,
+      "class": "cherrie-toast",
+      "in": "status",
+      "states": [
+        "data-closing"
+      ],
+      "variants": {
+        "tone": {
+          "success": "cherrie-toast--success",
+          "danger": "cherrie-toast--danger",
+          "warning": "cherrie-toast--warning",
+          "info": "cherrie-toast--info"
+        }
+      }
+    },
+    "body": {
+      "vnode": true,
+      "class": "cherrie-toast__body",
+      "in": "toast"
+    },
+    "title": {
+      "vnode": true,
+      "class": "cherrie-toast__title",
+      "in": "body"
+    },
+    "text": {
+      "vnode": true,
+      "class": "cherrie-toast__text",
+      "in": "body"
+    },
+    "action": {
+      "vnode": true,
+      "class": "cherrie-toast__action",
+      "in": "body"
+    },
+    "close": {
+      "vnode": true,
+      "class": "cherrie-toast__close",
+      "in": "toast"
+    }
+  },
+  "iconSlots": [
+    {
+      "part": "toast",
+      "icon": "check-circle"
+    },
+    {
+      "part": "toast",
+      "icon": "warning-circle"
+    },
+    {
+      "part": "toast",
+      "icon": "warning"
+    },
+    {
+      "part": "toast",
+      "icon": "info"
+    },
+    {
+      "part": "close",
+      "icon": "x"
+    }
+  ]
+}

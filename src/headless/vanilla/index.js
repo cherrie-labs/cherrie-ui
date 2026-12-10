@@ -9,7 +9,7 @@
 
 import { findPart, readValue, watchedAttrs, finderAttrs, labelOf, finderKey } from "./find.js";
 import { applyBundle, mergeBundles, restore, reconcile, createElement } from "./apply.js";
-import { createEffectRunner } from "../dom/effects.js";
+import { createEffectRunner, inField, popoverInside } from "../dom/effects.js";
 import { eventFacts } from "../dom/facts.js";
 import { liveItems, readsAll } from "../dom/live.js";
 import { ownWrite } from "../dom/own-write.js";
@@ -136,6 +136,9 @@ export function start(specs, opts = {}) {
     return out;
   }
 
+  /** 대상이 키보드로 온 초점인가(:focus-visible 을 모르는 브라우저는 거짓) @param {Element | null} t */
+  const focusVisible = t => { try { return !!t && t.nodeType === 1 && t.matches(":focus-visible"); } catch { return false; } };
+
   /** @returns {(e: Event, el: Element) => EventInfo} */
   function infoFor(inst) {
     return (e, el) => {
@@ -170,10 +173,15 @@ export function start(specs, opts = {}) {
         ...(items ? { items } : {}),
         self: target === el,
         relatedInside: !!related && inst.root.contains(related),
+        relatedNone: !related,
         targetParts,
         targetItems,
         value: target && "value" in target ? String(target.value) : undefined,
-        ...eventFacts(e, target)
+        ...eventFacts(e, target),
+        focusVisible: focusVisible(target),
+        inField: inField(target, el),
+        // 묻는 처리기만 문서를 뒤진다(포인터 움직임마다 찾지 않게)
+        get popoverInside() { return popoverInside(el); }
       };
     };
   }
@@ -414,7 +422,17 @@ export function start(specs, opts = {}) {
     const options = readOptions(inst);
     inst.lastOptions = JSON.stringify(options);
     inst.machine = spec.create({ name: spec.name, options, ids, items, label: labelOf(root), shared });
-    inst.runner = createEffectRunner({ resolve: resolver(inst), send: e => inst.machine.send(e) });
+    inst.runner = createEffectRunner({
+      resolve: resolver(inst), send: e => inst.machine.send(e), ownsDom: true,
+      // 같은 부품의 다른 뿌리 기계에 보낸다(into-modal: 열린 모달 안의 토스트 영역)
+      sendTo: (el, e) => {
+        const there = mounted.get(el);
+        const other = there && there.get(inst.spec.name);
+        if (!other) return false;
+        other.machine.send(e);
+        return true;
+      }
+    });
     inst.off = inst.machine.subscribe(() => flush(inst));
     // 바깥(공유 저장소)을 구독하는 일은 붙일 때 한다
     inst.disconnect = inst.machine.connect();

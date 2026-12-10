@@ -119,6 +119,138 @@ try {
   await checkFormOwner(open);
   await checkIme(open);
 
+  // 7단계 float: 토스트 단추는 영역 하나에만 묶이고(값 없으면 첫 영역), 모달 위에서도 토스트를 누를 수 있다(헤드리스만)
+  if (!only || only.includes('Toast')) {
+    const tp = await open('/components/Toast/headless.html');
+    const toastCheck = await tp.page.evaluate(async () => {
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      const count = id => document.querySelectorAll(`#${id} [data-cherrie-part="toast"]`).length;
+      const r2 = document.createElement('div');
+      r2.id = 'toast-region-2'; r2.className = 'cherrie-toast-region'; r2.setAttribute('data-cherrie', 'toast');
+      document.body.appendChild(r2);
+      const mk = (id, region) => {
+        const b = document.createElement('button');
+        b.id = id; b.type = 'button'; b.textContent = id;
+        b.setAttribute('data-cherrie-toast', JSON.stringify({ tone: 'danger', title: id }));
+        if (region) b.setAttribute('data-cherrie-toast-region', region);
+        document.querySelector('.pv-row').appendChild(b);
+        return b;
+      };
+      const plain = mk('t-plain'), to2 = mk('t-to2', 'toast-region-2');
+      await wait(100);
+      plain.click(); await wait(50);
+      const afterPlain = [count('toast-region'), count('toast-region-2')];
+      to2.click(); await wait(50);
+      const afterTo2 = [count('toast-region'), count('toast-region-2')];
+      return { afterPlain, afterTo2 };
+    });
+    // 열린 모달 위의 토스트: 모달 안에 영역이 없으면 문서 영역을 모달 안으로 옮겨 띄운다(모달 밖 popover 는 눌리지 않는다).
+    // 실제 포인터로 닫기 단추를 누르고, Tab 으로 초점을 받는지 본다
+    await tp.page.evaluate(() => {
+      const dlg = document.createElement('dialog');
+      dlg.id = 't-dlg';
+      dlg.innerHTML = '<button type="button" id="t-dlg-first">모달 단추</button>';
+      document.body.appendChild(dlg);
+      dlg.showModal();
+      window.CherrieHeadless.get('toast-region').show({ tone: 'danger', title: '모달 위' });
+    });
+    await tp.page.waitForTimeout(400);
+    const inModal = await tp.page.evaluate(() => {
+      const region = document.getElementById('toast-region');
+      const close = [...region.querySelectorAll('[data-cherrie-part="toast"]')].pop().querySelector('[data-cherrie-part="close"]');
+      const r = close.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return { moved: document.getElementById('t-dlg').contains(region), open: region.matches(':popover-open'), hit: !!hit && close.contains(hit), before: region.querySelectorAll('[data-cherrie-part="toast"]').length };
+    });
+    await tp.page.click('#toast-region [data-cherrie-part="toast"]:last-child [data-cherrie-part="close"]');
+    await tp.page.waitForTimeout(500);
+    const afterClick = await tp.page.evaluate(() => document.querySelectorAll('#toast-region [data-cherrie-part="toast"]').length);
+    await tp.page.evaluate(() => { window.CherrieHeadless.get('toast-region').show({ tone: 'danger', title: '초점' }); document.getElementById('t-dlg-first').focus(); });
+    await tp.page.waitForTimeout(300);
+    // 모달 단추에서 Tab: 모달 안으로 옮긴 영역이므로 토스트 단추가 Tab 차례에 든다
+    let tabbedToToast = false;
+    for (let i = 0; i < 6 && !tabbedToToast; i++) {
+      await tp.page.keyboard.press('Tab');
+      tabbedToToast = await tp.page.evaluate(() => !!document.activeElement.closest('#toast-region [data-cherrie-part="toast"]'));
+    }
+    // 모달을 닫고 띄우면 영역이 원래 자리로 돌아간다
+    const back = await tp.page.evaluate(async () => {
+      document.getElementById('t-dlg').close();
+      window.CherrieHeadless.get('toast-region').show({ tone: 'info', title: '돌아옴' });
+      await new Promise(r => setTimeout(r, 100));
+      return document.getElementById('toast-region').parentElement === document.body;
+    });
+    // 모달 안에 영역이 있으면 모달 안의 단추는 그 영역에 띄운다(문서 영역은 옮기지 않는다)
+    const ownRegion = await tp.page.evaluate(async () => {
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      const dlg = document.createElement('dialog');
+      dlg.innerHTML = '<button type="button" id="t-in" data-cherrie-toast=\'{"tone":"danger","title":"모달 영역"}\'>안</button><div class="cherrie-toast-region" data-cherrie="toast" id="toast-region-m"></div>';
+      document.body.appendChild(dlg);
+      await wait(100);
+      dlg.showModal();
+      const docBefore = document.querySelectorAll('#toast-region [data-cherrie-part="toast"]').length;
+      document.getElementById('t-in').click();
+      await wait(100);
+      const out = { inModalRegion: document.querySelectorAll('#toast-region-m [data-cherrie-part="toast"]').length, docAdded: document.querySelectorAll('#toast-region [data-cherrie-part="toast"]').length - docBefore, docStayed: document.getElementById('toast-region').parentElement === document.body };
+      dlg.close();
+      return out;
+    });
+    // API(문서 영역)로 띄웠는데 맨 위 모달 안에 영역이 따로 있으면 그 영역에 넘긴다(handoff). 모달 위에서 누를 수 있다
+    const handoff = await tp.page.evaluate(async () => {
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      const dlg = document.createElement('dialog');
+      dlg.id = 't-dlg-h';
+      dlg.innerHTML = '<p>모달</p><div class="cherrie-toast-region" data-cherrie="toast" id="toast-region-h"></div>';
+      document.body.appendChild(dlg);
+      await wait(100);
+      dlg.showModal();
+      const docBefore = document.querySelectorAll('#toast-region [data-cherrie-part="toast"]:not([data-closing])').length;
+      const api = window.CherrieHeadless.get('toast-region').show({ tone: 'danger', title: '넘김' });
+      await wait(200);
+      return { inModalRegion: document.querySelectorAll('#toast-region-h [data-cherrie-part="toast"]').length, docAdded: document.querySelectorAll('#toast-region [data-cherrie-part="toast"]:not([data-closing])').length - docBefore, sameId: !!document.getElementById(api.id) && !!document.getElementById(api.id).closest('#toast-region-h') };
+    });
+    await tp.page.click('#toast-region-h [data-cherrie-part="toast"] [data-cherrie-part="close"]', { timeout: 2000 }).catch(() => {});
+    await tp.page.waitForTimeout(500);
+    handoff.afterClick = await tp.page.evaluate(() => { const n = document.querySelectorAll('#toast-region-h [data-cherrie-part="toast"]').length; document.getElementById('t-dlg-h').close(); return n; });
+    const modalCheck = { inModal, afterClick, tabbedToToast, back, ownRegion, handoff };
+    await tp.page.close();
+    console.log('\n토스트 영역 묶기:', JSON.stringify(toastCheck), '\n모달 위:', JSON.stringify(modalCheck));
+    assert.deepEqual(toastCheck, { afterPlain: [1, 0], afterTo2: [1, 1] }, '값 없는 단추는 첫 영역에만, 영역 id 를 단 단추는 그 영역에만 띄운다');
+    assert.deepEqual(modalCheck, {
+      inModal: { moved: true, open: true, hit: true, before: inModal.before }, afterClick: inModal.before - 1, tabbedToToast: true, back: true,
+      ownRegion: { inModalRegion: 1, docAdded: 0, docStayed: true },
+      handoff: { inModalRegion: 1, docAdded: 0, sameId: true, afterClick: 0 }
+    }, '열린 모달 안에 영역이 없으면 문서 영역을 모달 안으로 옮겨 누르고 초점을 받게 하고, 모달 안에 영역이 있으면 그 영역에 띄운다');
+    assert.deepEqual(tp.errors, []);
+    console.log('PASS: 토스트 단추는 영역 하나에만 묶인다. 열린 모달 위 토스트를 누르고 초점을 받는다(모달 안에 영역이 있으면 그 영역에 띄운다)');
+  }
+
+  // 넘침 목록: 몇 번에 걸쳐 접고 펴도 줄 + 상자의 차례가 원래 차례(100% 폭에서 줄의 차례)와 같다(헤드리스).
+  // 양성 대조: 같은 검사가 옛 스크립트(접힌 항목을 상자 끝에 붙인다)의 순서 깨짐을 잡는다
+  if (!only || only.includes('OverflowList')) {
+    const orderOf = async url => {
+      const o = await open(url, { width: 390, height: 844 });
+      const res = await o.page.evaluate(async () => {
+        const wait = ms => new Promise(r => setTimeout(r, ms));
+        const wrap = document.getElementById('overflow-wrap'), root = document.getElementById('topic-overflow');
+        const name = it => it.textContent.trim();
+        const read = () => [...root.querySelectorAll('.cherrie-overflow__track .cherrie-overflow__item')].map(name).concat([...root.querySelectorAll('.cherrie-overflow__panel-list .cherrie-overflow__item')].map(name));
+        wrap.style.width = '100%'; await wait(300);
+        const full = read();
+        const bad = [];
+        for (const w of ['35%', '100%', '50%', '20%', '70%', '35%']) { wrap.style.width = w; await wait(300); const now = read(); if (now.join() !== full.join()) bad.push(`${w}: ${now.join()}`); }
+        return { full: full.length, bad };
+      });
+      await o.page.close();
+      return res;
+    };
+    const fresh = await orderOf('/components/OverflowList/headless.html');
+    const old = await orderOf('/components/OverflowList/preview.html');
+    console.log('\n넘침 목록 차례:', JSON.stringify({ fresh, old }));
+    assert.ok(fresh.full > 3 && fresh.bad.length === 0, `헤드리스는 원래 차례를 지킨다: ${fresh.bad.join(' / ')}`);
+    assert.ok(old.bad.length > 0, '양성 대조: 같은 검사가 옛 스크립트의 차례 깨짐을 잡는다');
+    console.log('PASS: 넘침 목록은 여러 번 접고 펴도 원래 차례를 지킨다(같은 검사가 옛 스크립트의 깨짐을 잡는다)');
+  }
   // 반대 검토 4·8·9·11: 탐색 부품 경계(클래스 없는 쪽)
   const ne = await open('/tools/headless/nav-edge.html');
   const np = ne.page;
@@ -190,7 +322,8 @@ try {
     for (const s of r.shots) {
       console.log(`  캡처 「${s.label}」: 다른 화소 ${s.changedPixels} (${s.percent}%), 그 가운데 2 단계 넘게 다른 화소 ${s.visible}`);
       const allow = SHOT_ALLOW[`${r.component}/${s.label}`];
-      if (allow && s.visible <= allow.visible) console.log(`    허용: ${allow.why}`);
+      if (s.visible > 0 && s.why) console.log(`    의도한 캡처 차이: ${s.why}`);
+      else if (s.visible > 0 && allow && s.visible <= allow.visible) console.log(`    허용: ${allow.why}`);
       else if (s.visible > 0) failed = true;
     }
     errs.forEach(e => { console.log(`  콘솔: ${e}`); failed = true; });

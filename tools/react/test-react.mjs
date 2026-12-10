@@ -44,6 +44,11 @@ for (const n of ['List', 'RowList', 'TreeList']) if (!pickArg || pickArg.include
 if (!pickArg || pickArg.includes('Toolbar')) REACT_SCENARIOS.push(['Toolbar', SCENARIOS.Toolbar]);
 // Select 의 바닥 시트(390px 손가락 화면). 쪽은 Select 의 것을 쓴다(이름 끝 Sheet 를 뗀다)
 if (!pickArg || pickArg.includes('Select')) REACT_SCENARIOS.push(['SelectSheet', SCENARIOS.SelectSheet]);
+/** 같은 쪽을 다른 보기로 여는 장면 → 그 쪽 폴더(이름 끝 Sheet 를 떼지 않는다: BottomSheet 는 제 쪽이다) */
+const VIEW_OF = { SelectSheet: 'Select' };
+const pageOf = n => VIEW_OF[n] || n;
+// 7단계 묶음 B(float)
+for (const n of ['Popover', 'Tooltip', 'Banner', 'InlineConfirm', 'HoverCard', 'Toast', 'CopyButton', 'BottomSheet', 'OverflowList']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
 // 7단계 묶음 D(탐색·쪽 틀)
 for (const n of ['Tabs', 'Accordion', 'Stepper', 'Pagination', 'SidebarNav', 'MobileNav', 'TopNav', 'ScrollArea', 'TableOfContents']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
 // 입력 부품 묶음(0.2 7단계 input)
@@ -75,7 +80,8 @@ function report(title, r) {
   for (const s of r.shots) {
     console.log(`  캡처 「${s.label}」: 다른 화소 ${s.changedPixels} (${s.percent}%), 그 가운데 2 단계 넘게 다른 화소 ${s.visible}`);
     const allow = SHOT_ALLOW[`${title.split(' — ')[0]}/${s.label}`];
-    if (s.visible > 0 && allow && s.visible <= allow.visible) console.log(`    허용: ${allow.why}`);
+    if (s.visible > 0 && s.why) console.log(`    의도한 캡처 차이: ${s.why}`);
+    else if (s.visible > 0 && allow && s.visible <= allow.visible) console.log(`    허용: ${allow.why}`);
     else if (s.visible > 0) ok = false;
   }
   errs.forEach(e => { console.log(`  콘솔: ${e}`); ok = false; });
@@ -104,7 +110,7 @@ try {
     console.error = (...a) => errors.push(a.join(' '));
     try {
       // 시트 장면(SelectSheet)은 같은 쪽(Select)이라 서버 그리기를 다시 하지 않는다
-      for (const [name] of REACT_SCENARIOS.filter(([n]) => !n.endsWith('Sheet'))) {
+      for (const [name] of REACT_SCENARIOS.filter(([n]) => !(n in VIEW_OF))) {
         const html = mod.render(name);
         const strictHtml = mod.render(name, true);
         assert.ok(html.length > 1000, `${name} 서버 그리기가 비었다`);
@@ -190,7 +196,7 @@ try {
   const titles = { '': 'React 19', '-18': 'React 18', '-strict': 'React 19 StrictMode', '-ssr': 'React 19 SSR 수화' };
   for (const v of want('compare') ? variants : []) {
     for (const [component, scenario] of REACT_SCENARIOS) {
-      const r = await compare(component, scenario, { after: `/components/${component.replace(/Sheet$/, '')}/react.html${v.q}`, ready: 'html[data-react-ready]', tag: v.tag });
+      const r = await compare(component, scenario, { after: `/components/${pageOf(component)}/react.html${v.q}`, ready: 'html[data-react-ready]', tag: v.tag });
       report(`${component} — ${titles[v.tag]}`, r);
     }
   }
@@ -204,7 +210,7 @@ try {
     const ctx = await browser.newContext({ timezoneId: 'Pacific/Kiritimati', locale: 'en-US' });
     try {
       // 같은 쪽을 다른 보기로 여는 장면(SelectSheet 는 Select 쪽)은 그 쪽 하나로 센다
-      for (const component of new Set(REACT_SCENARIOS.map(([n]) => n.replace(/Sheet$/, '')))) {
+      for (const component of new Set(REACT_SCENARIOS.map(([n]) => pageOf(n)))) {
         const page = await ctx.newPage();
         const errs = [];
         page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
@@ -258,7 +264,7 @@ try {
 
   /* 3. 390px 어두운 테마 캡처 */
   for (const [component, scenario] of want('compare') ? REACT_SCENARIOS : []) {
-    const r = await compare(component, shotOnly(scenario), { after: `/components/${component.replace(/Sheet$/, '')}/react.html`, ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: '-390-dark' });
+    const r = await compare(component, shotOnly(scenario), { after: `/components/${pageOf(component)}/react.html`, ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: '-390-dark' });
     report(`${component} — 390px 어두운 테마`, r);
   }
 
@@ -495,6 +501,22 @@ try {
     // 제목이 aria-labelledby 로 저절로 이어진다
     const tl = await el('tl-dlg', e => [e.getAttribute('aria-labelledby'), e.querySelector('h2') && e.querySelector('h2').id]);
     check(!!tl[0] && tl[0] === tl[1], `Dialog.Title 이 aria-labelledby 로 이어진다(${tl})`);
+
+    // 모달 위 토스트: Dialog.Content 안의 <Toast.Region> 에 띄우면 모달 위에서 누르고 초점을 받는다
+    await tap('#tm-open'); await w(400); await tap('#tm-show'); await w(400);
+    const tm = await page.evaluate(() => {
+      const close = document.querySelector('#tm-region [data-cherrie-part="close"]');
+      if (!close) return null;
+      const r = close.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      close.focus();
+      return { hit: !!hit && close.contains(hit), focused: document.activeElement === close };
+    });
+    check(!!tm && tm.hit && tm.focused, `모달 안 토스트 영역: 닫기 단추를 누를 수 있고 초점을 받는다(${JSON.stringify(tm)})`);
+    // 경계 쪽에는 토스트 움직임 CSS 가 없어 나가는 움직임의 끝(600ms)까지 기다린다
+    await tap('#tm-region [data-cherrie-part="close"]'); await w(900);
+    check(await page.evaluate(() => document.querySelectorAll('#tm-region [data-cherrie-part="toast"]').length) === 0, '모달 안 토스트를 포인터로 닫는다');
+    await page.keyboard.press('Escape'); await w(500);
 
     // 머리 없이 제목만 둔 둘째 단 서랍: 돌아가기 단추가 상자 맨 앞에
     await tap('#bn-a-open'); await w(400); await tap('#bn-b-open'); await w(400);

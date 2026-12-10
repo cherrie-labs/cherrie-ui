@@ -1,0 +1,83 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/hover-card.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { hoverCard as spec } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
+import { describe, createDecorator } from "../design/decorate.js";
+import { cx, icon } from "./shared.js";
+
+const h = React.createElement;
+// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
+const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "HoverCard" });
+
+/** 헤드리스 부위 root. 트리거와 카드를 감싸는 기준 상자 */
+const HoverCardAnchor = React.forwardRef(function HoverCardAnchor({ className, children, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-hover-card-anchor", className) }, children);
+});
+HoverCardAnchor.displayName = "HoverCard.Anchor";
+
+/** 헤드리스 부위 trigger. 링크·아바타. 모양은 Link·Avatar 를 작성자가 고른다 */
+const HoverCardTrigger = React.forwardRef(function HoverCardTrigger({ className, children, ...props }, ref) {
+  return h(H.Trigger, { ...props, ref, className: cx(className) }, children);
+});
+HoverCardTrigger.displayName = "HoverCard.Trigger";
+
+/** 헤드리스 부위 card */
+const HoverCardContent = React.forwardRef(function HoverCardContent({ className, children, ...props }, ref) {
+  return h(H.Card, { ...props, ref, className: cx("cherrie-hover-card", className) }, children);
+});
+HoverCardContent.displayName = "HoverCard.Content";
+
+/** 디자인만의 부위(span) */
+const HoverCardHeader = React.forwardRef(function HoverCardHeader({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-hover-card__head", className) }, children);
+});
+HoverCardHeader.displayName = "HoverCard.Header";
+
+/** 디자인만의 부위(span) */
+const HoverCardWho = React.forwardRef(function HoverCardWho({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-hover-card__who", className) }, children);
+});
+HoverCardWho.displayName = "HoverCard.Who";
+
+/** 디자인만의 부위(span) */
+const HoverCardName = React.forwardRef(function HoverCardName({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-hover-card__name", className) }, children);
+});
+HoverCardName.displayName = "HoverCard.Name";
+
+/** 디자인만의 부위(span) */
+const HoverCardMeta = React.forwardRef(function HoverCardMeta({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-hover-card__meta", className) }, children);
+});
+HoverCardMeta.displayName = "HoverCard.Meta";
+
+/** 디자인만의 부위(span) */
+const HoverCardBody = React.forwardRef(function HoverCardBody({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-hover-card__body", className) }, children);
+});
+HoverCardBody.displayName = "HoverCard.Body";
+
+/** 디자인만의 부위(span) */
+const HoverCardFooter = React.forwardRef(function HoverCardFooter({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-hover-card__foot", className) }, children);
+});
+HoverCardFooter.displayName = "HoverCard.Footer";
+
+/** 공급자. DOM 을 그리지 않는다. 옵션(openDelay, closeDelay, popover, role)·제어 값(open)·on<사건> 을 prop 으로 받는다 */
+export function HoverCard(props) {
+  return h(H, props);
+}
+// 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
+Object.assign(HoverCard, {
+  Anchor: HoverCardAnchor,
+  Trigger: HoverCardTrigger,
+  Content: HoverCardContent,
+  Header: HoverCardHeader,
+  Who: HoverCardWho,
+  Name: HoverCardName,
+  Meta: HoverCardMeta,
+  Body: HoverCardBody,
+  Footer: HoverCardFooter,
+  useApi: H.useApi,
+  Headless: H
+});

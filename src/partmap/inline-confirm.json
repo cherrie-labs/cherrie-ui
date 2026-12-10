@@ -1,0 +1,83 @@
+{
+  "component": "InlineConfirm",
+  "headless": "inline-confirm",
+  "parts": {
+    "root": {
+      "name": "Root",
+      "class": "cherrie-inline-confirm",
+      "states": [
+        "data-status"
+      ]
+    },
+    "start": {
+      "name": "Trigger",
+      "in": "root",
+      "props": {
+        "type": "button"
+      },
+      "states": [
+        "[hidden]"
+      ],
+      "note": "처음 보이는 단추. 모양은 Button 을 작성자가 고른다"
+    },
+    "box": {
+      "name": "Content",
+      "class": "cherrie-inline-confirm__box",
+      "in": "root",
+      "props": {
+        "role": "group"
+      },
+      "states": [
+        "[hidden]"
+      ]
+    },
+    "text": {
+      "name": "Text",
+      "design": true,
+      "tag": "p",
+      "class": "cherrie-inline-confirm__text",
+      "in": "box"
+    },
+    "actions": {
+      "name": "Actions",
+      "design": true,
+      "class": "cherrie-inline-confirm__actions",
+      "in": "box"
+    },
+    "confirm": {
+      "name": "Confirm",
+      "in": "actions",
+      "props": {
+        "type": "button"
+      },
+      "states": [
+        "aria-busy",
+        ":disabled"
+      ],
+      "note": "되돌릴 수 없는 일을 하는 단추. 모양은 Button(위험)을 작성자가 고른다"
+    },
+    "cancel": {
+      "name": "Cancel",
+      "in": "actions",
+      "props": {
+        "type": "button"
+      },
+      "states": [
+        ":disabled"
+      ],
+      "note": "모양은 Button(글자)을 작성자가 고른다"
+    },
+    "error": {
+      "name": "Error",
+      "class": "cherrie-inline-confirm__error",
+      "in": "box",
+      "note": "헤드리스가 만드는 실패 문장(role=alert)"
+    }
+  },
+  "iconSlots": [
+    {
+      "part": "error",
+      "icon": "warning-circle"
+    }
+  ]
+}

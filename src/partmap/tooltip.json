@@ -1,0 +1,37 @@
+{
+  "component": "Tooltip",
+  "headless": "tooltip",
+  "parts": {
+    "root": {
+      "name": "Anchor",
+      "class": "cherrie-tooltip-anchor",
+      "states": [
+        "data-dismissed"
+      ],
+      "note": "단추와 말풍선을 감싸는 기준 상자"
+    },
+    "trigger": {
+      "name": "Trigger",
+      "in": "root",
+      "props": {
+        "type": "button"
+      },
+      "note": "말풍선이 설명하는 단추. 모양은 Button 을 작성자가 고른다"
+    },
+    "tip": {
+      "name": "Content",
+      "tag": "span",
+      "class": "cherrie-tooltip",
+      "in": "root",
+      "states": [
+        ":hover",
+        ":focus-within",
+        "data-open",
+        "data-side",
+        "data-align"
+      ],
+      "note": "놓인 쪽은 data-side(top·bottom)·data-align(start·center·end)이 정한다. 값은 공급자 prop side·align 으로 준다(헤드리스가 말풍선에 적고 디자인 CSS 가 읽는다)"
+    }
+  },
+  "iconSlots": []
+}
