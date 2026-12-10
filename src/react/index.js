@@ -2,7 +2,10 @@
 export { Combobox } from "./Combobox.js";
 export { Dialog } from "./Dialog.js";
 export { Drawer } from "./Drawer.js";
+export { List } from "./List.js";
 export { Menu } from "./Menu.js";
+export { RowList } from "./RowList.js";
+export { TreeList } from "./TreeList.js";
 export { icon } from "./shared.js";
 export { addIcons } from "../design/icons.js";
 export { createComponent, CherrieRoot } from "../headless/react/index.js";

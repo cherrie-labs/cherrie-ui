@@ -366,3 +366,49 @@ function ComboboxDemo() {
 }
 
 export const demos = { Dialog: DialogDemo, Drawer: DrawerDemoFlat, Menu: MenuDemo, Combobox: ComboboxDemo };
+
+/* ── 목록·선택 묶음 A: List·RowList·TreeList. 본문은 미리보기를 옮긴 list-a.js, 결과 줄과 미리보기 스크립트의 행동만 여기서 잇는다 ── */
+import { ListBody, RowListBody, TreeListBody } from './list-a.js';
+
+function ListDemo() {
+  const [text, setText] = React.useState({});
+  const put = (id, t) => setText(s => ({ ...s, [id]: t }));
+  // 미리보기 스크립트와 같은 행동(헤드리스 부품이 아닌 단추·링크)
+  React.useEffect(() => {
+    const read = document.getElementById('read-notice');
+    read.onclick = () => { read.disabled = true; put('notice-detail', '서연님의 알림을 읽음으로 표시했습니다.'); };
+    document.getElementById('open-summary').onclick = () => put('notice-detail', '이번 주에는 작업 8개를 완료했습니다.');
+    document.querySelector('a[href="#notice-detail"]').onclick = () => put('notice-detail', '발송 일정 문서에 댓글 2개가 등록됐습니다.');
+  }, []);
+  const on = { 'notice-filter': { onSelect: d => put('filter-result', `${d.option.querySelector('.cherrie-list__title').textContent}을 선택했습니다.`) } };
+  return <ListBody on={on} text={text} />;
+}
+
+const ROW_PR = { 't-2': [234], 't-3': [236], 't-4': [234], 't-5': [227], 't-6': [227], 't-7': [224], 't-8': [199], 't-9': [199], 't-10': [191, 188, 186, 185] };
+function RowListDemo() {
+  const [text, setText] = React.useState({});
+  const on = {
+    'todo-rows': {
+      onOpen: d => {
+        // 고른 행 표시는 미리보기처럼 화면 쪽 몫이다(헤드리스는 행을 고르지 않는다)
+        document.querySelectorAll('.cherrie-row-list__row[aria-selected]').forEach(r => r.removeAttribute('aria-selected'));
+        d.row.setAttribute('aria-selected', 'true');
+        const pr = ROW_PR[d.key];
+        setText({ 'pv-out': '열린 행: ' + d.row.querySelector('.cherrie-row-list__title').textContent + (pr ? ' · PR ' + pr.map(n => '#' + n).join(' ') : '') });
+      }
+    }
+  };
+  return <RowListBody on={on} text={text} />;
+}
+
+function TreeListDemo() {
+  const [text, setText] = React.useState({});
+  const put = (id, t) => setText(s => ({ ...s, [id]: t }));
+  const on = {
+    'project-tree': { onSelect: d => put('tree-result', `${d.item.getAttribute('aria-label')}을 선택했습니다.`) },
+    'export-tree': { onCheck: () => put('export-result', `파일 ${document.querySelectorAll('#export-tree [role="treeitem"][aria-checked="true"]:not([aria-expanded])').length}개를 선택했습니다.`) }
+  };
+  return <TreeListBody on={on} text={text} />;
+}
+
+Object.assign(demos, { List: ListDemo, RowList: RowListDemo, TreeList: TreeListDemo });

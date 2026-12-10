@@ -1,0 +1,139 @@
+/* List — 단일 선택 목록(role=listbox 의 바로 고르지 않는 꼴). DOM 을 모른다.
+   뿌리(data-cherrie="list" role="listbox") 안의 role=option 이 항목이다. 초점 이동과 고르기를 나눈다:
+   ↑↓·Home·End 는 초점만 옮기고(끝에서 멈춘다), Enter·Space·누르기가 고른다. Tab 진입점은 항목 하나(roving tabindex).
+   항목의 고름(aria-selected)·꺼짐(aria-disabled)·숨김(hidden)은 마크업이 원천이다. 앱이 바꾸면($items) 따른다. */
+
+import { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
+import { navigate } from "./listbox.js";
+
+/** @typedef {import("./contract").ComponentSpec} ComponentSpec */
+/** @typedef {import("./contract").MachineInit} MachineInit */
+
+/**
+ * @typedef {{ key: string, disabled: boolean, hidden: boolean, selected: boolean, value: string | null }} ListItem
+ * @typedef {{ items: ListItem[], tabKey: string | null, focusedKey: string | null }} ListState
+ */
+
+/** @type {ComponentSpec} */
+export const list = {
+  name: "list",
+  parts: {
+    root: { find: [{ self: true }], tag: "div" },
+    option: {
+      find: [{ role: ["option"] }],
+      tag: "div",
+      many: true,
+      read: {
+        disabled: { attr: "aria-disabled", equals: "true" },
+        hidden: { prop: "hidden" },
+        selected: { attr: "aria-selected", equals: "true", initial: true },
+        value: { attr: "data-value" }
+      }
+    }
+  },
+  create: init => createList(init)
+};
+
+/** @param {any} raw @returns {ListItem} */
+const toItem = raw => ({ key: raw.key, disabled: !!raw.disabled, hidden: !!raw.hidden, selected: !!raw.selected, value: raw.value ?? null });
+
+/** @param {MachineInit} init */
+export function createList(init) {
+  /** 고를 수 있는 항목(숨지 않고 꺼지지 않은 것) */
+  const usable = s => s.items.filter(it => !it.hidden && !it.disabled);
+
+  /** Tab 진입점: 정해 둔 항목이 아직 쓸 수 있으면 그것, 아니면 고른 항목, 없으면 첫 항목 */
+  function entry(s) {
+    const list = usable(s);
+    const kept = list.find(it => it.key === s.tabKey);
+    if (kept) return kept.key;
+    const sel = list.find(it => it.selected);
+    return (sel || list[0] || { key: null }).key;
+  }
+
+  /** @type {ListState} */
+  const initial = { items: (init.items.option || []).map(toItem), tabKey: null, focusedKey: null };
+
+  function focusTo(s, key, fx) {
+    fx.push({ type: "focus", target: ref("option", key) });
+    return s.tabKey === key ? s : { ...s, tabKey: key };
+  }
+
+  function choose(s, key, fx) {
+    const it = s.items.find(x => x.key === key);
+    if (!it || it.hidden || it.disabled) return s;
+    // 고를 수 있는 항목만 aria-selected 를 바꾼다(꺼진·숨은 항목의 값은 마크업 그대로 둔다)
+    const items = s.items.map(x => (x.hidden || x.disabled ? x : { ...x, selected: x.key === key }));
+    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:select`, detail: { value: it.value, option: ref("option", key) } });
+    return { ...s, items };
+  }
+
+  /** @param {ListState} s */
+  function transition(s, e, fx) {
+    switch (e.type) {
+      case "click": {
+        const next = focusTo(s, /** @type {string} */ (e.key), fx);
+        return choose(next, e.key, fx);
+      }
+      case "key": {
+        const list = usable(s);
+        const i = list.findIndex(it => it.key === e.key);
+        if (i < 0) return s;
+        if (e.nav) {
+          const n = navigate(/** @type {string} */ (e.nav), i, list.length, { wrap: false });
+          return n === null ? s : focusTo(s, list[n].key, fx);
+        }
+        return choose(s, e.key, fx);
+      }
+      case "focus":
+        return s.focusedKey === e.key ? s : { ...s, focusedKey: /** @type {string} */ (e.key) };
+      case "blur":
+        return s.focusedKey === e.key ? { ...s, focusedKey: null } : s;
+      case "select": {
+        const it = s.items.find(x => x.value === String(e.value));
+        return it ? transition(s, { type: "click", key: it.key }, fx) : s;
+      }
+      case "$items":
+        return e.part === "option" ? { ...s, items: /** @type {any[]} */ (e.items).map(toItem) } : s;
+      default:
+        return s;
+    }
+  }
+
+  /** @param {ListState} s */
+  function props(s, part, key, send) {
+    if (part === "root") return bundle({ role: "listbox" });
+    if (part !== "option") return bundle();
+    const it = s.items.find(x => x.key === key);
+    if (!it) return bundle({ role: "option" });
+    const on = !it.hidden && !it.disabled;
+    return bundle({
+      role: "option",
+      // 꺼진·숨은 항목은 Tab 순서를 건드리지 않는다
+      tabindex: on ? (entry(s) === it.key ? "0" : "-1") : undefined,
+      "aria-selected": ariaBool(it.selected),
+      "data-selected": flag(it.selected),
+      "data-disabled": flag(it.disabled),
+      "data-highlighted": flag(s.focusedKey === it.key)
+    }, on ? {
+      click: () => send({ type: "click", key: it.key }),
+      keydown: ev => {
+        const k = /** @type {string} */ (ev.key);
+        if (["ArrowDown", "ArrowUp", "Home", "End"].includes(k)) { ev.preventDefault(); send({ type: "key", key: it.key, nav: k }); }
+        else if (k === "Enter" || k === " ") { ev.preventDefault(); send({ type: "key", key: it.key }); }
+      },
+      focusin: () => send({ type: "focus", key: it.key }),
+      focusout: () => send({ type: "blur", key: it.key })
+    } : {});
+  }
+
+  return createMachine({
+    initial,
+    transition,
+    props,
+    api: send => ({
+      /** data-value 가 value 인 항목을 고른다(누른 것과 같다: 초점도 옮긴다) */
+      select: value => send({ type: "select", value })
+    })
+  });
+}

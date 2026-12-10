@@ -34,7 +34,7 @@ const { open, compare } = harness({ browser, base, shotsDir });
 
 /** React 판이 있는 장면(경계 장면 Edge 는 바닐라 마크업만의 것이다) */
 const pickArg = args.includes('--component') ? args[args.indexOf('--component') + 1].split(',') : null;  // --component Menu,Dialog
-const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
+const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox', 'List', 'RowList', 'TreeList'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
 
 /** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 따로 띄우면 같은 화소이고 장면을 이어 돌릴 때만 나는 차이만 적는다 */
 const SHOT_ALLOW = {
@@ -43,6 +43,15 @@ const SHOT_ALLOW = {
     why: '▾ 단추 아이콘 가장자리 화소 3~4개가 3 단계 다르다. 마크업·계산 스타일이 같고 이 장면만 따로 돌리면 같은 화소다(앞 걸음에서 남은 회전 전환의 래스터 반올림)'
   }
 };
+
+Object.assign(SHOT_ALLOW, {
+  'TreeList/체크 트리: 폴더를 누르면 자손 모두 체크': { visible: 8, why: '체크 표시(✓·—) 획 가장자리 화소 4~6개. 확대해 보면 모양·자리가 같다(stroke-dashoffset 전환이 끝난 뒤 획의 래스터 반올림)' },
+  'TreeList/자식 하나를 풀면 부모는 mixed': { visible: 8, why: '체크 표시(✓·—) 획 가장자리 화소 4~6개. 확대해 보면 모양·자리가 같다(stroke-dashoffset 전환이 끝난 뒤 획의 래스터 반올림)' },
+  'List/둘째 항목을 누르면 초점과 고름이 옮겨 간다': { visible: 4, why: '아이콘 가장자리 화소 4개. 전체를 돌릴 때만 나고 --component List 로 따로 돌리면 0 이다(앞 쪽에서 남은 래스터 반올림)' },
+  'List/↑': { visible: 4, why: '아이콘 가장자리 화소 4개. 전체를 돌릴 때만 나고 --component List 로 따로 돌리면 0 이다(앞 쪽에서 남은 래스터 반올림)' },
+  'RowList/행을 누르면 열린다': { visible: 12, why: '초점 고리 가장자리 화소 11개가 돌릴 때마다 생기거나 없어진다(따로 돌리면 0)' },
+  'RowList/Tab 다음 행에서 Space': { visible: 12, why: '초점 고리 가장자리 화소 11개가 돌릴 때마다 생기거나 없어진다. 바닐라 견주기에서도 같은 걸음에 같은 수가 났다가 다시 돌리면 0 이다' }
+});
 
 let failed = false;
 const fail = msg => { failed = true; console.log(`  ✗ ${msg}`); };

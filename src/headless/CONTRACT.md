@@ -72,6 +72,9 @@ React 연결 층은 찾기를 쓰지 않는다. 부위는 부품 컴포넌트(`<
 | `prop` | DOM 프로퍼티(`disabled`, `readOnly`, `value`) |
 | `text` | 글자 내용(앞뒤 공백 뺌) |
 | `ancestor` | 가장 가까운 그 태그 조상에서 읽기 |
+| `child` | 그 선택자에 맞는 첫 자손에서 읽기(나무 항목의 이름표). `ancestor` 다음에 본다 |
+| `depth` | 그 선택자에 맞는 조상의 수(자신 제외). 나무 항목의 깊이 |
+| `initial` | 처음 마크업에서만 읽는 값. React·Vue 는 이 속성을 작성자 입력으로 보지 않아 코어 묶음이 이긴다(List·TreeList 의 고름·펼침·체크) |
 | `part` | 다른 부위에서 읽기(옵션 전용) |
 | `any` | 차례로 읽어 처음 참인 값 |
 | `number`, `default` | 수로 바꾸기, 비었을 때의 값 |
@@ -224,6 +227,13 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 - 기다리는 동안 칸을 떠나면 그 요청을 버린다. 불러오는 중(`aria-busy`)을 끄고, 다음에 열 때 다시 요청한다.
 - 한글 조합 중인 키(`isComposing`, Safari는 `keyCode` 229)는 고르기·이동에 쓰지 않는다.
 
+### TreeList
+
+- 항목의 깊이는 조상 `role="treeitem"` 수다. 가지 항목은 `aria-expanded`를 달고 바로 안에 `role="group"` 하나를 둔다. 묶음은 문서 차례로 가지 항목과 짝짓는다.
+- 항목 이름은 `[data-cherrie-part="label"]`의 글자다. 코어가 `aria-label`로 함께 적는다(`aria-labelledby`가 있으면 건드리지 않는다). 갈매기(`[data-cherrie-part="caret"]`)를 거친 누르기는 펼침만 바꾼다.
+- 사건 이름은 `cherrie-tree-list:select`·`:check`·`:toggle`이다. 옛 스크립트는 `cherrie-tree:*`를 냈다.
+- 체크 트리의 장식 체크 상자(`aria-hidden`)는 건드리지 않는다. 디자인 CSS가 항목의 `aria-checked`로 상자를 그린다.
+
 ## 계약 변경 기록
 
 | 판 | 바뀐 것 | 소비자가 할 일 |
@@ -238,6 +248,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 2단계 검토 반영 | Dialog 부위 `cancel` 추가. alertdialog의 첫 초점이 「발의 첫 닫는 단추」에서 「`data-autofocus` → `cancel` 부위 → 상자 자체」로 바뀜 | 위험 확인 대화상자의 취소 단추에 `data-cherrie-part="cancel"`을 단다. 없으면 초점이 상자로 간다 |
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
+| 7단계(목록 묶음 A) | `ReadSpec.child`·`depth`(나무 항목의 이름표와 깊이), `NeutralEvent`의 `altKey`·`ctrlKey`·`metaKey`(글자 찾기가 단축키 조합을 거름). `ReadSpec.initial`(처음 상태만 마크업에서). List·RowList·TreeList 명세 추가 | 연결 층의 값 읽기(`vanilla/find.js`의 `readValue`, React·Vue 는 같은 함수)에 두 칸. `dom/instance.js`의 작성자 입력 목록이 `initial` 칸을 뺀다. 이벤트는 플랫폼 것을 그대로 넘기면 된다 |
 
 ## 요소를 그리는 연결 층(React·Vue)
 

@@ -13,6 +13,7 @@ export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 
 /** 시범 부품. 새 헤드리스가 맡으므로 옛 행동 스크립트를 싣지 않는다 */
 export const PILOT_SCRIPTS = ['dialog.js', 'drawer.js', 'menu.js', 'combobox.js'];
+PILOT_SCRIPTS.push('list.js', 'row-list.js', 'tree-list.js');
 
 /**
  * 미리보기 마크업에 더하는 것(부품별). 판정 자료 「클래스와 data-cherrie-part 를 둘 다 다는 부위」가 여기서 나온다.
@@ -34,6 +35,18 @@ export const MARKUP_EDITS = {
     { part: null, from: /Cherrie\.combobox\.setOptions\(root, /g, to: 'CherrieHeadless.get(root).setOptions(' }
   ]
 };
+Object.assign(MARKUP_EDITS, {
+  List: [],
+  RowList: [],
+  TreeList: [
+    // 이름표: 항목 글자(textContent)는 자손 항목의 이름까지 담는다. 자기 이름만 읽으려면 표시가 필요하다
+    { part: 'label', from: /(<span class="cherrie-tree__label")/g, to: '$1 data-cherrie-part="label"' },
+    // 갈매기: 누르면 펼침만 바꾼다. 장식 아이콘이라 role·네이티브 요소로 가를 수 없다
+    { part: 'caret', from: /(<i class="cherrie-icon cherrie-tree__caret")/g, to: '$1 data-cherrie-part="caret"' },
+    // 사건 이름을 부품 이름(cherrie-tree-list:*)으로 맞춘다. 옛 스크립트는 cherrie-tree:* 를 낸다
+    { part: null, from: /'cherrie-tree:(select|check)'/g, to: "'cherrie-tree-list:$1'" }
+  ]
+});
 
 const HEAD = `<link rel="stylesheet" href="../../dist/armatura.css">
 <link rel="stylesheet" href="../../tools/headless/compat-state.css">

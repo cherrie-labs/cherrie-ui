@@ -6439,6 +6439,18 @@ html:has(.cherrie-overlay--drawer[open]:not([data-closing]), .cherrie-bottom-she
 .cherrie-tree--wrap .cherrie-tree__label { overflow: visible; white-space: normal; overflow-wrap: break-word; }
 .cherrie-tree__row .cherrie-check { pointer-events: none; }
 .cherrie-tree__row .cherrie-check__box { margin: 0; }
+/* 고르는 트리의 체크 상자는 장식(aria-hidden)이다. 모양은 input 이 아니라 항목의 aria-checked 로 그린다(디자인 CSS 는 ARIA 를 읽는다).
+   헤드리스는 장식 input 의 checked·indeterminate 를 건드리지 않는다 */
+.cherrie-tree [role="treeitem"][aria-checked] > .cherrie-tree__row .cherrie-check__box { background: transparent; border-color: var(--cherrie-check-border); }
+.cherrie-tree [role="treeitem"][aria-checked] > .cherrie-tree__row .cherrie-check__tick > * { stroke-dashoffset: 25; transition-duration: var(--cherrie-duration-quick); }
+.cherrie-tree [role="treeitem"][aria-checked] > .cherrie-tree__row .cherrie-check__dash > * { stroke-dashoffset: 17; transition-duration: var(--cherrie-duration-quick); }
+.cherrie-tree [role="treeitem"]:is([aria-checked="true"], [aria-checked="mixed"]) > .cherrie-tree__row .cherrie-check__box { background: var(--cherrie-check-fill); border-color: var(--cherrie-check-fill); }
+.cherrie-tree [role="treeitem"][aria-checked="true"] > .cherrie-tree__row .cherrie-check__tick > *,
+.cherrie-tree [role="treeitem"][aria-checked="mixed"] > .cherrie-tree__row .cherrie-check__dash > * { stroke-dashoffset: 0; transition-duration: var(--cherrie-duration-medium); }
+@media (forced-colors: active) {
+  .cherrie-tree [role="treeitem"][aria-checked="false"] > .cherrie-tree__row .cherrie-check__box { forced-color-adjust: auto; background: transparent; border-color: CanvasText; }
+  .cherrie-tree [role="treeitem"]:is([aria-checked="true"], [aria-checked="mixed"]) > .cherrie-tree__row .cherrie-check__box { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+}
 
 /* ── upload.css ── */
 /* FileUpload */

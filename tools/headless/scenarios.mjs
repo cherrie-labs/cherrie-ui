@@ -38,7 +38,13 @@ export function observe() {
       const input = r.querySelector('input:not([type=hidden])'), hidden = r.querySelector('input[type=hidden]');
       return `${r.id}:${input ? input.value : ''}|${hidden ? `${hidden.name}=${hidden.value}` : '-'}|clear=${(() => { const c = r.querySelector('button[aria-label="선택 지우기"]'); return c ? !c.hidden : null; })()}`;
     }),
-    outputs: [...document.querySelectorAll('.pv-out')].map(o => o.textContent.trim())
+    outputs: [...document.querySelectorAll('.pv-out')].map(o => o.textContent.trim()),
+    // 목록·나무(List·RowList·TreeList): 결과 줄, 고름·체크, Tab 진입점, 숨은 묶음
+    results: [...document.querySelectorAll('.pv-result')].map(o => o.textContent.trim()),
+    picked: [...document.querySelectorAll('[role="listbox"]:not([popover]) [role="option"][aria-selected="true"], [role="treeitem"][aria-selected="true"], [role="button"][aria-selected="true"]')].map(e => e.id || e.getAttribute('data-value') || e.getAttribute('data-key')),
+    treeChecked: [...document.querySelectorAll('[role="treeitem"][aria-checked]')].map(e => `${e.id}=${e.getAttribute('aria-checked')}`),
+    tabstops: [...document.querySelectorAll('[role="listbox"]:not([popover]) [role="option"], [role="treeitem"]')].filter(e => e.getAttribute('tabindex') === '0').map(e => e.id || e.getAttribute('data-value')),
+    hiddenGroups: [...document.querySelectorAll('[role="tree"] [role="group"]')].map(g => g.hidden)
   };
 }
 
@@ -249,4 +255,50 @@ export const SCENARIOS = {
     ['다시 누르면 다시 요청해 결과가 온다', click('#e-cb'), { wait: 600 }]
   ]
 };
+
+// 목록·선택 묶음 A: List·RowList·TreeList
+Object.assign(SCENARIOS, {
+  List: [
+    ['둘째 항목을 누르면 초점과 고름이 옮겨 간다', click('#notice-filter [data-value="mentions"]'), { shot: true }],
+    ['↓ 는 초점만 옮긴다', press('ArrowDown')],
+    ['↓ 끝에서 멈춘다', press('ArrowDown')],
+    ['Enter 로 고르기', press('Enter')],
+    ['Home', press('Home')],
+    ['Space 로 고르기', press(' ')],
+    ['End', press('End')],
+    ['Shift+Tab 으로 나갔다가 Tab 으로 돌아오면 지금 항목', async p => { await p.keyboard.press('Shift+Tab'); await p.keyboard.press('Tab'); }],
+    ['↑', press('ArrowUp'), { shot: true }]
+  ],
+  RowList: [
+    ['행을 누르면 열린다', click('#todo-rows [data-key="t-0"] .cherrie-row-list__title'), { shot: true }],
+    ['행 안의 링크는 행을 열지 않는다', p => p.evaluate(() => { const a = document.querySelector('#todo-rows [data-key="t-3"] a'); a.addEventListener('click', e => e.preventDefault(), { once: true }); a.click(); })],
+    ['Enter 로 열기', async p => { await p.focus('#todo-rows [data-key="t-1"]'); await p.keyboard.press('Enter'); }],
+    ['Tab 다음 행에서 Space', async p => { await p.keyboard.press('Tab'); await p.keyboard.press(' '); }, { shot: true }],
+    ['행 안 링크에 초점을 두고 Enter 는 행을 열지 않는다', p => p.evaluate(() => { const a = document.querySelector('#todo-rows [data-key="t-4"] a'); a.focus(); a.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); })]
+  ],
+  TreeList: [
+    ['파일 이름을 누르면 고른다', click('#app-file .cherrie-tree__label'), { shot: true }],
+    ['↓ 보이는 다음 항목', press('ArrowDown')],
+    ['→ 접힌 폴더를 펼친다', press('ArrowRight')],
+    ['→ 첫 자식으로', press('ArrowRight')],
+    ['← 부모로', press('ArrowLeft')],
+    ['← 접는다', press('ArrowLeft')],
+    ['글자 r 로 이름 찾기', press('r')],
+    ['Enter 로 고르기', press('Enter')],
+    ['Home', press('Home')],
+    ['← 맨 위 폴더를 접는다', press('ArrowLeft')],
+    ['End 는 보이는 끝', press('End')],
+    ['→ 다시 펼치고 End', async p => { await p.keyboard.press('ArrowRight'); await p.keyboard.press('End'); }],
+    ['갈매기를 누르면 펼침만 바뀐다', click('#assets .cherrie-tree__caret')],
+    ['Space 로 고르기', async p => { await p.focus('#logo-file'); await p.keyboard.press(' '); }],
+    ['글자를 이어 치면(re) 그 이름', async p => { await p.keyboard.press('r'); await p.keyboard.press('e'); }, { wait: 800 }],
+    // 옛 스크립트는 펼치면 폴더 아이콘을 folder-open 으로 바꿔 그린다. 헤드리스는 아이콘 모양을 바꾸지 않는다(의도한 차이, 디자인 몫).
+    // 아래 캡처가 그 차이를 다시 재지 않게 펼친 폴더를 처음 모양으로 접어 둔다
+    ['갈매기를 다시 눌러 접는다(폴더 아이콘은 처음 모양)', click('#assets .cherrie-tree__caret')],
+    ['체크 트리: 폴더를 누르면 자손 모두 체크', click('#export-src .cherrie-tree__label'), { shot: true }],
+    ['자식 하나를 풀면 부모는 mixed', click('#export-style .cherrie-tree__label'), { shot: true }],
+    ['맨 위를 Space 로 체크', async p => { await p.focus('#export-root'); await p.keyboard.press(' '); }],
+    ['다시 Space 로 모두 풀기', press(' '), { shot: true }]
+  ]
+});
 

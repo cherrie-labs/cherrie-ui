@@ -363,6 +363,78 @@ export const partmap = {
       }
     ]
   },
+  "list": {
+    "component": "List",
+    "headless": "list",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-list",
+        "props": {
+          "role": "listbox"
+        },
+        "variants": {
+          "card": {
+            "true": "cherrie-list--card"
+          },
+          "divided": {
+            "true": "cherrie-list--divided"
+          }
+        },
+        "note": "단일 선택 목록. 이름(aria-label·aria-labelledby)은 작성자가 준다"
+      },
+      "option": {
+        "name": "Item",
+        "class": "cherrie-list__row",
+        "in": "root",
+        "props": {
+          "role": "option"
+        },
+        "states": [
+          "aria-selected",
+          "aria-disabled",
+          ":focus-visible"
+        ],
+        "note": "고르는 행. data-value 가 고른 값이다"
+      },
+      "leading": {
+        "name": "Leading",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-list__leading",
+        "in": "option"
+      },
+      "body": {
+        "name": "Body",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-list__body",
+        "in": "option"
+      },
+      "title": {
+        "name": "Title",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-list__title",
+        "in": "body"
+      },
+      "description": {
+        "name": "Description",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-list__description",
+        "in": "body"
+      },
+      "meta": {
+        "name": "Meta",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-list__meta",
+        "in": "option"
+      }
+    },
+    "iconSlots": []
+  },
   "menu": {
     "component": "Menu",
     "headless": "menu",
@@ -448,6 +520,151 @@ export const partmap = {
         "props": {
           "role": "separator"
         }
+      }
+    },
+    "iconSlots": []
+  },
+  "row-list": {
+    "component": "RowList",
+    "headless": "row-list",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-row-list",
+        "note": "행 전체가 눌리는 목록. 열 폭은 --_cols 로 준다"
+      },
+      "head": {
+        "name": "Head",
+        "design": true,
+        "tag": "p",
+        "class": "cherrie-row-list__head",
+        "in": "root"
+      },
+      "rows": {
+        "name": "Rows",
+        "design": true,
+        "tag": "ul",
+        "class": "cherrie-row-list__rows",
+        "in": "root"
+      },
+      "row": {
+        "name": "Row",
+        "class": "cherrie-row-list__row",
+        "in": "rows",
+        "props": {
+          "role": "button",
+          "tabIndex": 0
+        },
+        "states": [
+          "aria-selected",
+          "data-status"
+        ],
+        "note": "누르면 onOpen({ key, row }). data-key 가 열쇠다"
+      },
+      "mark": {
+        "name": "Mark",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-row-list__mark",
+        "in": "row"
+      },
+      "title": {
+        "name": "Title",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-row-list__title",
+        "in": "row"
+      },
+      "cell": {
+        "name": "Cell",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-row-list__cell",
+        "in": "row",
+        "variants": {
+          "end": {
+            "true": "cherrie-row-list__cell--end"
+          }
+        }
+      },
+      "action": {
+        "name": "Action",
+        "class": null,
+        "in": "cell",
+        "note": "행 안의 링크·단추. 이것을 누르면 행이 열리지 않는다(바닐라는 a[href]·button·input 을 저절로 찾는다)"
+      }
+    },
+    "iconSlots": []
+  },
+  "tree-list": {
+    "component": "TreeList",
+    "headless": "tree-list",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-tree",
+        "props": {
+          "role": "tree"
+        },
+        "variants": {
+          "wrap": {
+            "true": "cherrie-tree--wrap"
+          }
+        },
+        "note": "체크 트리는 checkable 옵션(바닐라 data-checkable)"
+      },
+      "item": {
+        "name": "Item",
+        "in": "root",
+        "props": {
+          "role": "treeitem"
+        },
+        "states": [
+          "aria-expanded",
+          "aria-selected",
+          "aria-checked",
+          ":focus-visible"
+        ],
+        "note": "가지 항목은 aria-expanded 를 달고 바로 안에 Group 하나를 둔다"
+      },
+      "row": {
+        "name": "Row",
+        "design": true,
+        "class": "cherrie-tree__row",
+        "in": "item"
+      },
+      "caret": {
+        "name": "Caret",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-tree__caret",
+        "in": "row",
+        "props": {
+          "data-cherrie-part": "caret",
+          "aria-hidden": "true"
+        },
+        "note": "누르면 펼침만 바꾸는 갈매기 자리. 안에 caret-right 아이콘을 둔다"
+      },
+      "label": {
+        "name": "Label",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-tree__label",
+        "in": "row",
+        "props": {
+          "data-cherrie-part": "label"
+        },
+        "note": "항목 이름. 헤드리스가 aria-label 과 글자 찾기에 쓴다"
+      },
+      "group": {
+        "name": "Group",
+        "in": "item",
+        "props": {
+          "role": "group"
+        },
+        "states": [
+          "[hidden]"
+        ]
       }
     },
     "iconSlots": []

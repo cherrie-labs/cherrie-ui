@@ -78,7 +78,8 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     const out = {};
     const add = (part, name) => { (out[part] = out[part] || new Set()).add(name); };
     const walk = (rs, part) => {
-      if (!rs) return;
+      // initial: 처음 마크업에서만 읽는 값(고름·펼침의 처음 상태). 그 뒤는 코어가 원천이라 작성자 prop 이 덮지 않는다
+      if (!rs || rs.initial) return;
       const at = rs.part || part;
       if (rs.attr) add(at, rs.attr);
       if (rs.prop) add(at, rs.prop);

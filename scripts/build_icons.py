@@ -94,6 +94,8 @@ TEMPLATE = """/* Phosphor 아이콘(MIT, @phosphor-icons/core 2.1.1) — scripts
       className: cls
     });
     if (svg && el.hasAttribute("data-fill-on")) svg.setAttribute("data-fill-on", el.getAttribute("data-fill-on")); // ToggleButton 이 켤 때 채울지
+    // 헤드리스가 부위를 찾는 표시(data-cherrie-part="caret" 등)는 그림으로 바꿔도 남긴다
+    if (svg && el.hasAttribute("data-cherrie-part")) svg.setAttribute("data-cherrie-part", el.getAttribute("data-cherrie-part"));
     if (svg) el.replaceWith(svg);
   }, { selector: "i[data-icon], span[data-icon]" });
 

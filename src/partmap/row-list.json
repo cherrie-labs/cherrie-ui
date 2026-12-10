@@ -1,0 +1,17 @@
+{
+  "component": "RowList",
+  "headless": "row-list",
+  "parts": {
+    "root": { "name": "Root", "class": "cherrie-row-list", "note": "행 전체가 눌리는 목록. 열 폭은 --_cols 로 준다" },
+    "head": { "name": "Head", "design": true, "tag": "p", "class": "cherrie-row-list__head", "in": "root" },
+    "rows": { "name": "Rows", "design": true, "tag": "ul", "class": "cherrie-row-list__rows", "in": "root" },
+    "row": { "name": "Row", "class": "cherrie-row-list__row", "in": "rows", "props": { "role": "button", "tabIndex": 0 },
+      "states": ["aria-selected", "data-status"], "note": "누르면 onOpen({ key, row }). data-key 가 열쇠다" },
+    "mark": { "name": "Mark", "design": true, "tag": "span", "class": "cherrie-row-list__mark", "in": "row" },
+    "title": { "name": "Title", "design": true, "tag": "span", "class": "cherrie-row-list__title", "in": "row" },
+    "cell": { "name": "Cell", "design": true, "tag": "span", "class": "cherrie-row-list__cell", "in": "row",
+      "variants": { "end": { "true": "cherrie-row-list__cell--end" } } },
+    "action": { "name": "Action", "class": null, "in": "cell", "note": "행 안의 링크·단추. 이것을 누르면 행이 열리지 않는다(바닐라는 a[href]·button·input 을 저절로 찾는다)" }
+  },
+  "iconSlots": []
+}

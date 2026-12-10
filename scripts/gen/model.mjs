@@ -67,7 +67,7 @@ export async function coreSpecs() {
  * 만들어 넣는 부위(generated)는 공개 부위로 내보내지 않는다. 생성 부품이 그 자리(Slot)에 스스로 그린다.
  * @typedef {{ name: string, rank: number, multi: boolean }} Slot
  *   rank 는 코어 generate 의 자리(0)와 fallback(1…) 순위. multi 면 자리 후보가 여럿이라 가장 앞선 후보 하나만 그린다(연결 층의 Slot)
- * @typedef {{ component: string, headless: string, file: string, parts: PartModel[], options: string[], controls: string[], controlTypes: Record<string, string>, optionTypes: Record<string, string>, iconSlots: any[] }} ComponentModel
+ * @typedef {{ component: string, headless: string, binding: string, file: string, parts: PartModel[], options: string[], controls: string[], controlTypes: Record<string, string>, optionTypes: Record<string, string>, iconSlots: any[] }} ComponentModel
  */
 
 /** @returns {Promise<ComponentModel[]>} */
@@ -134,6 +134,8 @@ export async function buildModels() {
     }
     out.push({
       component: map.component, headless: map.headless, file,
+      // core/index.js 가 내보내는 이름: 명세 이름(tree-list)을 낙타 꼴(treeList)로
+      binding: map.headless.replace(/-([a-z])/g, (_, c) => c.toUpperCase()),
       parts: Object.values(parts),
       options: Object.keys(spec.options || {}),
       controls: Object.keys(spec.controls || {}),
