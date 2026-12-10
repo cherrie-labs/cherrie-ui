@@ -1,0 +1,10 @@
+{
+  "component": "Timestamp",
+  "headless": "timestamp",
+  "parts": {
+    "root": { "name": "Root", "class": "cherrie-timestamp", "states": ["data-swap"],
+      "variants": { "body": { "true": "cherrie-timestamp--body" } },
+      "note": "datetime 에 ISO 시각, data-style 에 꼴(relative·short·datetime·full·time·long). 글자는 헤드리스가 쓴다" }
+  },
+  "iconSlots": []
+}

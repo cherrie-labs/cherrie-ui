@@ -200,7 +200,12 @@ export function start(specs, opts = {}) {
           placeGenerated(inst, name);
           const v = inst.els.get(name);
           if (ps.many) {
-            /** @type {Element[]} */ (v || []).forEach(el => add(el, inst.machine.props(name, keyOf(el))));
+            /** @type {Element[]} */ (v || []).forEach(el => {
+              add(el, inst.machine.props(name, keyOf(el)));
+              // 모음 항목마다 채우는 자식(복사 단추의 아이콘 등)
+              const kids = inst.machine.children(name, keyOf(el));
+              if (kids !== undefined) fills.push([el, kids]);
+            });
             return;
           }
           if (!v) return;

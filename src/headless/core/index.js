@@ -4,9 +4,17 @@
 import { dialog, drawer } from "./dialog.js";
 import { menu } from "./menu.js";
 import { combobox } from "./combobox.js";
+import { timestamp } from "./timestamp.js";
+import { stat } from "./stat.js";
+import { metadataList } from "./metadata-list.js";
+import { timer } from "./timer.js";
 
 export { dialog, drawer, menu, combobox };
+export { timestamp, stat, metadataList, timer };
+export { createFormat, format, clock, bytes, duration } from "./format.js";
 export { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 
 /** 바닐라 연결 층이 data-cherrie 값으로 찾는 명세 목록 */
 export const specs = [dialog, drawer, menu, combobox];
+// data 묶음(7단계)
+specs.push(timestamp, stat, metadataList, timer);

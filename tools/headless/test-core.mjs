@@ -652,5 +652,151 @@ test('Menu 항목: 역할을 모르는 항목은 menuitem', () => {
   assert.equal(m.props('item', 'x').attrs.role, 'menuitem');
 });
 
+/* ── data 묶음(7단계): 서식, Timestamp, Stat, MetadataList, Timer ── */
+import { timestamp, stat, metadataList, timer } from '../../src/headless/core/index.js';
+import { createFormat, clock, bytes, duration, DASH } from '../../src/headless/core/format.js';
+import { clockSource } from '../../src/headless/core/timer.js';
+
+test('서식: 옛 Cherrie.format 과 같은 글자(기준 시각은 넘긴다)', () => {
+  const f = createFormat({ timeZone: 'Asia/Seoul' });
+  const base = new Date('2026-12-10T10:00:00+09:00');
+  assert.equal(f.relative(new Date(base - 30000), base), '방금');
+  assert.equal(f.relative(new Date(base - 3 * 60000), base), '3분 전');
+  assert.equal(f.relative(new Date(+base + 2 * 3600000), base), '2시간 후');
+  assert.equal(f.relative(new Date(base - 27 * 3600000), base), '12월 9일');
+  assert.equal(f.relative(new Date('2025-01-02T10:00:00+09:00'), base), '2025년 1월 2일');
+  assert.equal(f.date('2026-12-10T08:30:00+09:00', 'full'), '2026-12-10 08:30');
+  assert.equal(f.date('2026-12-10T08:30:00+09:00', 'short'), '12-10');
+  assert.equal(f.date('2026-12-10T08:30:00+09:00', 'long'), '2026년 12월 10일');
+  assert.equal(f.date('잘못된 값'), DASH);
+  assert.equal(f.number(1234567.891, { decimals: 1 }), '1,234,567.9');
+  assert.equal(f.percent(0.256, { decimals: 1 }), '25.6%');
+  assert.equal(f.currency(12000), '12,000원');
+  assert.equal(f.compact(3012345, { trim: true }), '301.2만');
+  assert.equal(f.compact(3012345, { locale: 'en', trim: true }), '3M');
+  assert.equal(f.compact(999950, { locale: 'en' }), '1.0M');
+  assert.equal(bytes(1258291), '1.2MB');
+  assert.equal(duration(3900000), '1시간 5분');
+  assert.equal(clock(65), '01:05');
+  assert.equal(clock(65, true), '00:01:05');
+  assert.equal(f.particle('국그릇', '은/는'), '국그릇은');
+});
+
+test('Timestamp: 상대 시각 글자, 60초 타이머, datetime 이 바뀌면 다시 쓰고 data-swap', () => {
+  const now = '2026-12-10T10:00:00+09:00';
+  const m = timestamp.create({ name: 'timestamp', options: { datetime: '2026-12-10T09:57:00+09:00', format: 'relative', now }, ids: {}, items: {} });
+  assert.deepEqual(m.children('root'), ['3분 전']);
+  assert.equal(m.props('root').attrs['data-swap'], false);
+  m.connect();
+  assert.deepEqual(m.takeEffects().map(f => [f.type, f.ms]), [['timer', 60000]]);
+  m.send({ type: '$options', options: { datetime: '2026-12-10T09:50:00+09:00', format: 'relative', now } });
+  assert.deepEqual(m.children('root'), ['10분 전']);
+  assert.equal(m.props('root').attrs['data-swap'], true);
+  const fx = m.takeEffects();
+  assert.equal(fx[0].type, 'exit');
+  m.send(fx[0].then);
+  assert.equal(m.props('root').attrs['data-swap'], false);
+  // 꼴이 relative 가 아니면 다시 세지 않는다(타이머를 끈다)
+  m.send({ type: '$options', options: { datetime: '2026-12-10T09:50:00+09:00', format: 'short', now } });
+  assert.deepEqual(m.children('root'), ['12-10']);
+  assert.ok(m.takeEffects().some(f => f.type === 'cancel-timer'));
+});
+
+test('Stat: 글자를 칸으로 나누고 sr 하나만 읽힌다. set 은 묶음 꼴로 쓰고 튀어 오른다', () => {
+  const m = stat.create({ name: 'stat', options: { text: ' 3,012,345 ', format: 'compact', decimals: null, locale: 'ko' }, ids: {}, items: {} });
+  const kids = m.children('root');
+  assert.equal(kids[0].attrs['data-cherrie-part'], 'sr');
+  assert.deepEqual(kids[0].children, ['301.2만']);
+  assert.equal(kids.length, 1 + '301.2만'.length);
+  assert.ok(kids.slice(1).every(k => k.attrs['aria-hidden'] === 'true' && k.attrs['data-pop'] === false));
+  m.api.set(12345678);
+  const after = m.children('root');
+  assert.deepEqual(after[0].children, ['1,234.6만']);
+  assert.ok(after.slice(1).every(k => k.attrs['data-pop'] === true));
+  assert.notEqual(after[1].key, kids[1].key, '새 칸이라 움직임이 처음부터 돈다');
+  assert.equal(after[3].style['--_i'], '2');
+  // 다시 읽은 글자(text)는 받지 않는다(코어가 쓴 글자다)
+  m.send({ type: '$options', options: { text: '1,234.6만1,234.6만', format: 'compact', decimals: null, locale: 'ko' } });
+  assert.deepEqual(m.children('root')[0].children, ['1,234.6만']);
+  const ex = stat.create({ name: 'stat', options: { text: '1,284', format: 'exact', decimals: null, locale: 'ko' }, ids: {}, items: {} });
+  ex.api.set(5321.5);
+  assert.deepEqual(ex.children('root')[0].children, ['5,322']);
+});
+
+test('MetadataList: 복사 성공이면 체크·이름표·알림, 1.5초 뒤 되돌림. 실패면 알림만', () => {
+  const m = metadataList.create({ name: 'metadata-list', options: {}, ids: {}, items: { copy: [{ key: 'c1', value: 'ORD-1', label: '주문 번호 복사' }] } });
+  assert.equal(m.props('copy', 'c1').attrs['aria-label'], '주문 번호 복사');
+  assert.equal(m.children('copy', 'c1')[0].attrs['data-icon'], 'copy');
+  fire(m, 'copy', 'click', ev(), info(), 'c1');
+  const [clip] = m.takeEffects();
+  assert.deepEqual([clip.type, clip.text], ['clipboard', 'ORD-1']);
+  m.send(clip.then);
+  const b = m.props('copy', 'c1').attrs;
+  assert.deepEqual([b['aria-label'], b['data-copy-label'], b['data-copied']], ['복사했습니다', '주문 번호 복사', true]);
+  assert.equal(m.children('copy', 'c1')[0].attrs['data-icon'], 'check');
+  assert.deepEqual(m.children('live'), ['복사했습니다.']);
+  const t = m.takeEffects().find(f => f.type === 'timer');
+  assert.equal(t.ms, 1500);
+  // 바뀐 aria-label 을 다시 읽어도(data-copy-label 이 먼저) 원래 이름을 잃지 않는다
+  m.send({ type: '$items', part: 'copy', items: [{ key: 'c1', value: 'ORD-1', label: '주문 번호 복사' }] });
+  m.send(t.then);
+  assert.equal(m.props('copy', 'c1').attrs['aria-label'], '주문 번호 복사');
+  assert.equal(m.props('copy', 'c1').attrs['data-copied'], false);
+  fire(m, 'copy', 'click', ev(), info(), 'c1');
+  m.send(m.takeEffects().find(f => f.type === 'clipboard').otherwise);
+  assert.equal(m.props('copy', 'c1').attrs['data-copied'], false);
+  assert.match(m.children('live')[0], /직접 복사/);
+  assert.equal(m.props('live').attrs.role, 'status');
+});
+
+test('Timer: 시작·멈춤·계속·경고·끝. 글자는 시계에서 읽는다. 사건과 aria-pressed·data-pressed·data-status', () => {
+  let t = 1_000_000;
+  const real = clockSource.now;
+  clockSource.now = () => t;
+  try {
+    const items = { display: [{ key: 'd', format: '' }], action: [{ key: 'tg', action: 'toggle' }, { key: 'rs', action: 'restart' }], when: [{ key: 'w1', when: 'running' }, { key: 'w2', when: 'idle paused ended' }] };
+    const m = timer.create({ name: 'timer', options: { mode: 'countdown', duration: 70, warnAt: 60, autostart: false, endLabel: '시간이 끝났습니다' }, ids: {}, items });
+    assert.deepEqual(m.children('display', 'd'), ['01:10']);
+    assert.equal(m.props('root').attrs['data-status'], 'idle');
+    assert.equal(m.props('when', 'w1').attrs.hidden, true);
+    fire(m, 'action', 'click', ev(), info(), 'tg');
+    let fx = m.takeEffects();
+    assert.deepEqual(types(fx), ['timer', 'emit']);
+    assert.equal(fx[1].name, 'cherrie-timer:start');
+    assert.deepEqual([m.props('action', 'tg').attrs['aria-pressed'], m.props('action', 'tg').attrs['data-pressed']], ['true', true]);
+    assert.equal(m.props('action', 'rs').attrs.disabled, true, '다시 보내기는 도는 동안 꺼진다');
+    assert.equal(m.props('when', 'w1').attrs.hidden, false);
+    t += 2000; m.send({ type: 'tick' });
+    assert.deepEqual(m.children('display', 'd'), ['01:08']);
+    fire(m, 'action', 'click', ev(), info(), 'tg');
+    assert.equal(m.props('root').attrs['data-status'], 'paused');
+    t += 5000; m.send({ type: 'tick' });
+    assert.deepEqual(m.children('display', 'd'), ['01:08'], '멈춘 동안은 그대로');
+    fire(m, 'action', 'click', ev(), info(), 'tg');
+    t += 9000; m.send({ type: 'tick' });
+    assert.equal(m.props('root').attrs['data-tone'], 'warning');
+    t += 60000; m.takeEffects(); m.send({ type: 'tick' });
+    fx = m.takeEffects();
+    assert.equal(fx.find(f => f.type === 'emit').name, 'cherrie-timer:end');
+    assert.equal(m.props('root').attrs['data-tone'], 'danger');
+    assert.deepEqual(m.children('live'), ['시간이 끝났습니다']);
+    assert.deepEqual(m.children('display', 'd'), ['00:00']);
+    // 끝난 뒤 시작은 재설정부터
+    fire(m, 'action', 'click', ev(), info(), 'tg');
+    assert.deepEqual(m.takeEffects().filter(f => f.type === 'emit').map(f => f.name), ['cherrie-timer:reset', 'cherrie-timer:start']);
+    // 초 수만 보이는 칸, 시가 있으면 시:분:초
+    const sec = timer.create({ name: 'timer', options: { mode: 'countdown', duration: 10, autostart: true }, ids: {}, items: { display: [{ key: 'd', format: 'seconds' }] } });
+    sec.connect();
+    assert.equal(sec.props('root').attrs['data-status'], 'running', '자동 시작은 붙을 때');
+    assert.deepEqual(sec.children('display', 'd'), ['10']);
+    const long = timer.create({ name: 'timer', options: { mode: 'countdown', duration: 5400 }, ids: {}, items: { display: [{ key: 'd' }] } });
+    assert.deepEqual(long.children('display', 'd'), ['01:30:00']);
+    const sw = timer.create({ name: 'timer', options: { mode: 'stopwatch' }, ids: {}, items: { display: [{ key: 'd' }] } });
+    sw.api.start(); t += 3500; sw.send({ type: 'tick' });
+    assert.deepEqual(sw.children('display', 'd'), ['00:03']);
+    assert.equal(sw.props('root').attrs['data-tone'], null);
+  } finally { clockSource.now = real; }
+});
+
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);
 if (failed.length) process.exitCode = 1;

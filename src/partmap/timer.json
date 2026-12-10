@@ -1,0 +1,17 @@
+{
+  "component": "Timer",
+  "headless": "timer",
+  "parts": {
+    "root": { "name": "Root", "class": "cherrie-timer", "states": ["data-status", "data-tone"],
+      "variants": { "size": { "sm": "cherrie-timer--sm" } } },
+    "display": { "name": "Display", "class": "cherrie-timer__display", "in": "root", "props": { "role": "timer" },
+      "note": "시간 글자. data-format=\"seconds\" 면 남은 초 수만" },
+    "actions": { "name": "Actions", "design": true, "class": "cherrie-timer__actions", "in": "root" },
+    "action": { "name": "Action", "class": null, "in": "actions", "props": { "type": "button" }, "states": ["aria-pressed", ":disabled"],
+      "note": "data-timer-action 에 toggle·reset·restart. 모양은 Button 을 작성자가 고른다" },
+    "when": { "name": "When", "tag": "span", "class": null, "in": "action", "states": ["[hidden]"],
+      "note": "data-timer-when 의 상태(idle running paused ended)일 때만 보인다" },
+    "live": { "name": "Live", "class": "cherrie-sr-only", "in": "root", "note": "끝나면 알리는 칸. 헤드리스가 뿌리 끝에 만든다" }
+  },
+  "iconSlots": []
+}

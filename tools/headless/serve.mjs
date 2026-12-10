@@ -13,6 +13,8 @@ export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 
 /** 시범 부품. 새 헤드리스가 맡으므로 옛 행동 스크립트를 싣지 않는다 */
 export const PILOT_SCRIPTS = ['dialog.js', 'drawer.js', 'menu.js', 'combobox.js'];
+// data 묶음(7단계)
+PILOT_SCRIPTS.push('timestamp.js', 'stat.js', 'metadata-list.js', 'timer.js');
 
 /**
  * 미리보기 마크업에 더하는 것(부품별). 판정 자료 「클래스와 data-cherrie-part 를 둘 다 다는 부위」가 여기서 나온다.
@@ -34,6 +36,14 @@ export const MARKUP_EDITS = {
     { part: null, from: /Cherrie\.combobox\.setOptions\(root, /g, to: 'CherrieHeadless.get(root).setOptions(' }
   ]
 };
+// data 묶음(7단계). 옛 전역 API 를 부르던 예시 스크립트 줄만 바꾼다. 부위는 마크업의 Q9 자리 속성(data-copy, data-timer-*)으로 찾아 data-cherrie-part 를 더하지 않는다
+Object.assign(MARKUP_EDITS, {
+  Stat: [{ part: null, from: /Cherrie\.stat\.set\(("[^"]+"), /g, to: 'CherrieHeadless.get($1).set(' }],
+  // datetime 을 바꾸면 헤드리스가 다시 읽는다. 붙기 전(인라인 예시 스크립트)에는 부를 것이 없다
+  Timestamp: [{ part: null, from: /Cherrie\.timestamp\.refresh\(el\)/g, to: '(window.CherrieHeadless && CherrieHeadless.get(el) && CherrieHeadless.get(el).refresh())' }],
+  MetadataList: [],
+  Timer: []
+});
 
 const HEAD = `<link rel="stylesheet" href="../../dist/armatura.css">
 <link rel="stylesheet" href="../../tools/headless/compat-state.css">

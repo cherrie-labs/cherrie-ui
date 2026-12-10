@@ -1,0 +1,67 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/metadata-list.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { metadata-list as spec } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
+import { describe } from "../design/decorate.js";
+import { cx, icon } from "./shared.js";
+
+const h = React.createElement;
+const H = createComponent(spec, { decorate: describe, displayName: "MetadataList" });
+
+/** 헤드리스 부위 live. 목록 바로 뒤에 헤드리스가 만드는 알림 칸 */
+const MetadataListLive = React.forwardRef(function MetadataListLive({ className, children, ...props }, ref) {
+  return h(H.Live, { ...props, ref, className: cx("cherrie-sr-only", className) }, children);
+});
+MetadataListLive.displayName = "MetadataList.Live";
+
+/** 헤드리스 부위 root */
+const MetadataListRoot = React.forwardRef(function MetadataListRoot({ className, children, horizontal, columns, ...props }, ref) {
+  return h(React.Fragment, null, h(H.Root, { ...props, ref, className: cx("cherrie-metadata", horizontal && "cherrie-metadata--horizontal", columns && "cherrie-metadata--columns", className) }, children), h(MetadataListLive));
+});
+MetadataListRoot.displayName = "MetadataList.Root";
+
+/** 디자인만의 부위(div) */
+const MetadataListItem = React.forwardRef(function MetadataListItem({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...props, ref, className: cx("cherrie-metadata__item", className) }, children);
+});
+MetadataListItem.displayName = "MetadataList.Item";
+
+/** 디자인만의 부위(dt) */
+const MetadataListKey = React.forwardRef(function MetadataListKey({ as, className, children, ...props }, ref) {
+  return h(as || "dt", { ...props, ref, className: cx(className) }, children);
+});
+MetadataListKey.displayName = "MetadataList.Key";
+
+/** 디자인만의 부위(dd) */
+const MetadataListDetail = React.forwardRef(function MetadataListDetail({ as, className, children, ...props }, ref) {
+  return h(as || "dd", { ...props, ref, className: cx(className) }, children);
+});
+MetadataListDetail.displayName = "MetadataList.Detail";
+
+/** 디자인만의 부위(span) */
+const MetadataListValue = React.forwardRef(function MetadataListValue({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-metadata__value", className) }, children);
+});
+MetadataListValue.displayName = "MetadataList.Value";
+
+/** 헤드리스 부위 copy. data-copy 에 복사할 값, aria-label 에 이름(「주문 번호 복사」). 안의 아이콘은 헤드리스가 copy·check 로 갈아 끼운다 */
+const MetadataListCopy = React.forwardRef(function MetadataListCopy({ className, children, ...props }, ref) {
+  return h(H.Copy, { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--ghost", "cherrie-btn--icon", "cherrie-btn--sm", "cherrie-metadata__copy", className) }, children);
+});
+MetadataListCopy.displayName = "MetadataList.Copy";
+
+/** 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+export function MetadataList(props) {
+  return h(H, props);
+}
+// 만들어 넣는 부위(Live)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
+Object.assign(MetadataList, {
+  Root: MetadataListRoot,
+  Item: MetadataListItem,
+  Key: MetadataListKey,
+  Detail: MetadataListDetail,
+  Value: MetadataListValue,
+  Copy: MetadataListCopy,
+  useApi: H.useApi,
+  Headless: H
+});

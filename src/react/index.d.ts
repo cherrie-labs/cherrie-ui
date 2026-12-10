@@ -65,6 +65,46 @@ export declare const Menu: ((props: ProviderProps & { popover?: string; open?: b
   Headless: any;
 };
 
+export declare const MetadataList: ((props: ProviderProps & {  }) => React.ReactElement) & {
+  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"dl"> & { as?: React.ElementType; horizontal?: boolean; columns?: boolean } & React.RefAttributes<HTMLElementTagNameMap["dl"]>>;
+  Item: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Key: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"dt"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["dt"]>>;
+  Detail: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"dd"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["dd"]>>;
+  Value: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Copy: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  useApi(): Record<string, (...args: any[]) => any> | null;
+  Headless: any;
+};
+
+export declare const Stat: ((props: ProviderProps & { text?: string; format?: string; decimals?: string; locale?: string }) => React.ReactElement) & {
+  Group: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType; joined?: boolean } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Item: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType; interactive?: boolean } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Label: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Value: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Number: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Unit: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Delta: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType; tone?: "success" | "danger" } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Vs: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  useApi(): Record<string, (...args: any[]) => any> | null;
+  Headless: any;
+};
+
+export declare const Timer: ((props: ProviderProps & { mode?: string; duration?: number; warnAt?: number; autostart?: boolean; endLabel?: string }) => React.ReactElement) & {
+  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType; size?: "sm" } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Display: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"output"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["output"]>>;
+  Actions: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Action: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  When: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  useApi(): Record<string, (...args: any[]) => any> | null;
+  Headless: any;
+};
+
+export declare const Timestamp: ((props: ProviderProps & { datetime?: string; format?: string; now?: boolean }) => React.ReactElement) & {
+  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"time"> & { as?: React.ElementType; body?: boolean } & React.RefAttributes<HTMLElementTagNameMap["time"]>>;
+  useApi(): Record<string, (...args: any[]) => any> | null;
+  Headless: any;
+};
+
 export declare function icon(name: string, weight?: "regular" | "bold" | "fill"): React.ReactElement;
 export declare function addIcons(data: Record<string, Partial<Record<"regular" | "bold" | "fill", string>>>): void;
 export { createComponent, CherrieRoot } from "../headless/react/index.js";

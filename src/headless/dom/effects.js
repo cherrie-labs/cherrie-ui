@@ -173,6 +173,15 @@ export function createEffectRunner(io) {
         timers.set(fx.id, setTimeout(() => { timers.delete(fx.id); send(fx.then); }, fx.ms));
         return;
       }
+      case "clipboard": {
+        // 글자를 클립보드에 쓴다. 성공하면 then, 못 하면(클립보드 없음·거절·timeout ms 안에 답이 없음) otherwise
+        const nav = /** @type {any} */ (globalThis).navigator;
+        if (!nav || !nav.clipboard || typeof nav.clipboard.writeText !== "function") { send(fx.otherwise); return; }
+        const write = nav.clipboard.writeText(fx.text);
+        const wait = fx.timeout ? Promise.race([write, new Promise((_, no) => { setTimeout(() => no(new Error("timeout")), fx.timeout); })]) : write;
+        wait.then(() => send(fx.then), () => send(fx.otherwise));
+        return;
+      }
       case "cancel-timer":
         clearTimeout(timers.get(fx.id));
         timers.delete(fx.id);

@@ -451,5 +451,249 @@ export const partmap = {
       }
     },
     "iconSlots": []
+  },
+  "metadata-list": {
+    "component": "MetadataList",
+    "headless": "metadata-list",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-metadata",
+        "variants": {
+          "horizontal": {
+            "true": "cherrie-metadata--horizontal"
+          },
+          "columns": {
+            "true": "cherrie-metadata--columns"
+          }
+        }
+      },
+      "item": {
+        "name": "Item",
+        "design": true,
+        "class": "cherrie-metadata__item",
+        "in": "root"
+      },
+      "key": {
+        "name": "Key",
+        "design": true,
+        "tag": "dt",
+        "class": null,
+        "in": "item"
+      },
+      "detail": {
+        "name": "Detail",
+        "design": true,
+        "tag": "dd",
+        "class": null,
+        "in": "item"
+      },
+      "value": {
+        "name": "Value",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-metadata__value",
+        "in": "detail"
+      },
+      "copy": {
+        "name": "Copy",
+        "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-metadata__copy",
+        "in": "value",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "data-copied"
+        ],
+        "note": "data-copy 에 복사할 값, aria-label 에 이름(「주문 번호 복사」). 안의 아이콘은 헤드리스가 copy·check 로 갈아 끼운다"
+      },
+      "live": {
+        "name": "Live",
+        "class": "cherrie-sr-only",
+        "in": "root",
+        "note": "목록 바로 뒤에 헤드리스가 만드는 알림 칸"
+      }
+    },
+    "iconSlots": [
+      {
+        "part": "copy",
+        "icon": "copy"
+      },
+      {
+        "part": "copy",
+        "icon": "check"
+      }
+    ]
+  },
+  "stat": {
+    "component": "Stat",
+    "headless": "stat",
+    "parts": {
+      "group": {
+        "name": "Group",
+        "design": true,
+        "class": "cherrie-stat-group",
+        "variants": {
+          "joined": {
+            "true": "cherrie-stat-group--joined"
+          }
+        },
+        "note": "지표 묶음. 숫자 꼴은 data-format(exact·compact)으로 정한다"
+      },
+      "item": {
+        "name": "Item",
+        "design": true,
+        "class": "cherrie-stat",
+        "in": "group",
+        "variants": {
+          "interactive": {
+            "true": "cherrie-stat--interactive"
+          }
+        }
+      },
+      "label": {
+        "name": "Label",
+        "design": true,
+        "class": "cherrie-stat__label",
+        "in": "item"
+      },
+      "value": {
+        "name": "Value",
+        "design": true,
+        "class": "cherrie-stat__value",
+        "in": "item"
+      },
+      "root": {
+        "name": "Number",
+        "tag": "span",
+        "class": "cherrie-stat__number",
+        "in": "value",
+        "note": "큰 숫자. 헤드리스가 글자를 칸으로 나눠 다시 쓴다"
+      },
+      "unit": {
+        "name": "Unit",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-stat__unit",
+        "in": "value"
+      },
+      "delta": {
+        "name": "Delta",
+        "design": true,
+        "class": "cherrie-stat__delta",
+        "in": "item",
+        "variants": {
+          "tone": {
+            "success": "cherrie-stat__delta--success",
+            "danger": "cherrie-stat__delta--danger"
+          }
+        }
+      },
+      "vs": {
+        "name": "Vs",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-stat__vs",
+        "in": "delta"
+      },
+      "sr": {
+        "vnode": true,
+        "class": "cherrie-sr-only",
+        "in": "root"
+      },
+      "digit": {
+        "vnode": true,
+        "class": "cherrie-stat__digit",
+        "in": "root",
+        "states": [
+          "data-pop"
+        ]
+      }
+    },
+    "iconSlots": []
+  },
+  "timer": {
+    "component": "Timer",
+    "headless": "timer",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-timer",
+        "states": [
+          "data-status",
+          "data-tone"
+        ],
+        "variants": {
+          "size": {
+            "sm": "cherrie-timer--sm"
+          }
+        }
+      },
+      "display": {
+        "name": "Display",
+        "class": "cherrie-timer__display",
+        "in": "root",
+        "props": {
+          "role": "timer"
+        },
+        "note": "시간 글자. data-format=\"seconds\" 면 남은 초 수만"
+      },
+      "actions": {
+        "name": "Actions",
+        "design": true,
+        "class": "cherrie-timer__actions",
+        "in": "root"
+      },
+      "action": {
+        "name": "Action",
+        "class": null,
+        "in": "actions",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "aria-pressed",
+          ":disabled"
+        ],
+        "note": "data-timer-action 에 toggle·reset·restart. 모양은 Button 을 작성자가 고른다"
+      },
+      "when": {
+        "name": "When",
+        "tag": "span",
+        "class": null,
+        "in": "action",
+        "states": [
+          "[hidden]"
+        ],
+        "note": "data-timer-when 의 상태(idle running paused ended)일 때만 보인다"
+      },
+      "live": {
+        "name": "Live",
+        "class": "cherrie-sr-only",
+        "in": "root",
+        "note": "끝나면 알리는 칸. 헤드리스가 뿌리 끝에 만든다"
+      }
+    },
+    "iconSlots": []
+  },
+  "timestamp": {
+    "component": "Timestamp",
+    "headless": "timestamp",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-timestamp",
+        "states": [
+          "data-swap"
+        ],
+        "variants": {
+          "body": {
+            "true": "cherrie-timestamp--body"
+          }
+        },
+        "note": "datetime 에 ISO 시각, data-style 에 꼴(relative·short·datetime·full·time·long). 글자는 헤드리스가 쓴다"
+      }
+    },
+    "iconSlots": []
   }
 };

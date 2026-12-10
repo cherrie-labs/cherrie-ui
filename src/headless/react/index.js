@@ -259,7 +259,8 @@ export function createComponent(spec, opts = {}) {
     });
     const s = normalizeStyle(style);
     if (s || userStyle) out.style = { ...(userStyle || {}), ...(s || {}) };
-    const kids = m.children(names[0]);
+    // 모음 부위는 항목 열쇠(key)로 그 항목의 자식을 받는다
+    const kids = main.many ? m.children(names[0], key) : m.children(names[0]);
     const Tag = as || main.tag || (main.generate && main.generate.tag) || "div";
     if (kids !== undefined) return h(Tag, out, ...kids.map((c, i) => renderVNode(inst, c, i)));
     return h(Tag, out, children);

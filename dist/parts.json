@@ -193,7 +193,7 @@
   ]
  },
  "size": {
-  "dist/armatura.min.css": 43032,
+  "dist/armatura.min.css": 43051,
   "dist/armatura.min.js": 120392,
   "dist/parts/tokens.min.css": 4259,
   "dist/parts/css/00-base.min.css": 1415,
@@ -249,7 +249,7 @@
   "dist/parts/css/listbox.min.css": 1243,
   "dist/parts/css/menu.min.css": 773,
   "dist/parts/css/mermaid.min.css": 897,
-  "dist/parts/css/metadata-list.min.css": 523,
+  "dist/parts/css/metadata-list.min.css": 522,
   "dist/parts/css/mobile-nav.min.css": 1170,
   "dist/parts/css/multi-select.min.css": 316,
   "dist/parts/css/number-input.min.css": 756,

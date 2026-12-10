@@ -133,6 +133,11 @@ export type Effect =
       native?: boolean; cancelable?: boolean; then?: MachineEvent; otherwise?: MachineEvent;
     }
   | { type: "timer"; id: string; ms: number; then: MachineEvent }
+  /**
+   * 글자를 클립보드에 쓴다. 성공하면 then, 못 쓰면(클립보드 API 없음·거절·timeout ms 안에 답 없음) otherwise 를 코어에 보낸다.
+   * 계약 변경(0.2 7단계 data 묶음): 복사 단추(MetadataList)가 쓴다
+   */
+  | { type: "clipboard"; text: string; then?: MachineEvent; otherwise?: MachineEvent; timeout?: number }
   | { type: "cancel-timer"; id: string };
 
 /* ── 상태 기계 ─────────────────────────────────────────────── */
@@ -184,8 +189,11 @@ export interface Machine<S = unknown> {
   send(event: MachineEvent): void;
   /** 부위의 속성 묶음. 만들어 넣는 부위가 지금 없어야 하면 null */
   props(part: string, key?: string): PropBundle | null;
-  /** 연결 층이 채울 자식. undefined 면 자식을 건드리지 않는다 */
-  children(part: string): Array<VNode | string> | undefined;
+  /**
+   * 연결 층이 채울 자식. undefined 면 자식을 건드리지 않는다.
+   * 모음 부위(many)는 key(항목 열쇠)를 받아 항목마다 자식을 낸다(복사 단추 안의 아이콘, 타이머 글자 칸). 계약 변경(0.2 7단계 data 묶음)
+   */
+  children(part: string, key?: string): Array<VNode | string> | undefined;
   /** 쌓인 효과를 꺼낸다. 연결 층은 속성을 다 옮겨 적은 뒤에 부른다 */
   takeEffects(): Effect[];
   /**

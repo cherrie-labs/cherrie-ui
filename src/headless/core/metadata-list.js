@@ -1,0 +1,109 @@
+/* MetadataList — 값 옆 복사 단추. 복사가 성공한 뒤에만 체크를 보이고 1.5초 뒤 되돌린다. DOM 을 모른다.
+   복사 단추는 data-copy="<값>" 을 단 단추다. 복사는 효과(clipboard)로 요청하고, 성공·실패를 받아 상태를 바꾼다.
+   성공: 단추 aria-label 「복사했습니다」, data-copied, 아이콘 check, 알림 칸 「복사했습니다.」. 실패: 알림 칸에 직접 복사하라는 글.
+   원래 이름표는 data-copy-label 에 남긴다(바뀐 aria-label 을 다시 읽어도 원래 이름을 잃지 않는다).
+   알림 칸(live)은 목록 바로 뒤에 연결 층이 만든다(dl 안에는 dt·dd 묶음만 둔다). */
+
+import { createMachine, flag, bundle, iconSlot, VISUALLY_HIDDEN } from "./machine.js";
+
+/** @typedef {import("./contract").ComponentSpec} ComponentSpec */
+
+const RESTORE_MS = 1500;
+const MSG = {
+  ok: "복사했습니다.",
+  fail: "복사하지 못했습니다. 값을 선택해 직접 복사해 주세요.",
+  none: "이 환경에서는 복사할 수 없습니다. 값을 선택해 직접 복사해 주세요."
+};
+
+/** @type {ComponentSpec} */
+export const metadataList = {
+  name: "metadata-list",
+  parts: {
+    root: { find: [{ self: true }], tag: "dl" },
+    copy: {
+      find: [{ attr: "data-copy" }],
+      tag: "button",
+      many: true,
+      read: {
+        value: { attr: "data-copy" },
+        label: { any: [{ attr: "data-copy-label" }, { attr: "aria-label" }], default: "값 복사" }
+      }
+    },
+    live: { generate: { tag: "span", near: "root", where: "after" } }
+  },
+  create: init => createMetadataList(init)
+};
+
+/** @param {import("./contract").MachineInit} init */
+function createMetadataList(init) {
+  const initial = {
+    items: (init.items.copy || []).map(i => ({ key: i.key, value: i.value == null ? null : String(i.value), label: String(i.label || "값 복사") })),
+    copied: /** @type {Record<string, boolean>} */ ({}),
+    status: "",
+    seq: 0
+  };
+
+  function transition(s, e, fx) {
+    switch (e.type) {
+      case "copy": {
+        const it = s.items.find(x => x.key === e.key);
+        if (!it) return s;
+        if (it.value === null) return restore({ ...s, status: MSG.none, seq: s.seq + 1 }, it.key, fx);
+        fx.push({ type: "clipboard", text: it.value, then: { type: "copied", key: it.key }, otherwise: { type: "copy-failed", key: it.key } });
+        return s;
+      }
+      case "copied":
+        fx.push({ type: "timer", id: `restore-${e.key}`, ms: RESTORE_MS, then: { type: "restore", key: e.key } });
+        return { ...s, copied: { ...s.copied, [/** @type {string} */ (e.key)]: true }, status: MSG.ok, seq: s.seq + 1 };
+      case "copy-failed":
+        return restore({ ...s, status: MSG.fail, seq: s.seq + 1 }, /** @type {string} */ (e.key), fx);
+      case "restore":
+        return restore(s, /** @type {string} */ (e.key), fx);
+      case "$items":
+        if (e.part !== "copy") return s;
+        return { ...s, items: /** @type {any[]} */ (e.items).map(i => ({ key: i.key, value: i.value == null ? null : String(i.value), label: String(i.label || "값 복사") })) };
+      default:
+        return s;
+    }
+  }
+
+  function restore(s, key, fx) {
+    fx.push({ type: "cancel-timer", id: `restore-${key}` });
+    if (!s.copied[key]) return s;
+    const copied = { ...s.copied };
+    delete copied[key];
+    return { ...s, copied };
+  }
+
+  function props(s, part, key, send) {
+    if (part === "live") return bundle({ role: "status" }, {}, { ...VISUALLY_HIDDEN });
+    if (part !== "copy") return bundle();
+    const it = s.items.find(x => x.key === key);
+    if (!it) return bundle();
+    const on = !!s.copied[it.key];
+    return bundle({
+      "aria-label": on ? "복사했습니다" : it.label,
+      // 원래 이름표. 복사한 동안 aria-label 이 바뀌어도 다시 읽으면 원래 이름이 돌아온다
+      "data-copy-label": on ? it.label : undefined,
+      "data-copied": flag(on)
+    }, { click: () => send({ type: "copy", key: it.key }) });
+  }
+
+  function children(s, part, _send, key) {
+    if (part === "live") return s.status ? [s.status] : [];
+    // 단추 안 아이콘: 복사한 동안 check, 그 밖에는 copy. 안의 그림은 디자인 묶음이 채운다
+    if (part === "copy" && key !== undefined) return [iconSlot(s.copied[key] ? "check" : "copy")];
+    return undefined;
+  }
+
+  return createMachine({
+    initial,
+    transition,
+    props,
+    children,
+    api: send => ({
+      /** 그 단추의 값을 복사한다(옛 Cherrie.metadataList.copy). 단추는 항목 열쇠로 준다 */
+      copy: key => send({ type: "copy", key })
+    })
+  });
+}

@@ -38,18 +38,50 @@ export function observe() {
       const input = r.querySelector('input:not([type=hidden])'), hidden = r.querySelector('input[type=hidden]');
       return `${r.id}:${input ? input.value : ''}|${hidden ? `${hidden.name}=${hidden.value}` : '-'}|clear=${(() => { const c = r.querySelector('button[aria-label="선택 지우기"]'); return c ? !c.hidden : null; })()}`;
     }),
-    outputs: [...document.querySelectorAll('.pv-out')].map(o => o.textContent.trim())
+    outputs: [...document.querySelectorAll('.pv-out')].map(o => o.textContent.trim()),
+    // data 묶음(7단계): 숫자 칸, 시각 글자, 타이머, 복사 단추
+    stats: [...document.querySelectorAll('[data-cherrie~="stat"]')].map(e => {
+      const kids = [...e.children];
+      const sr = kids.find(k => k.getAttribute('aria-hidden') !== 'true');
+      const digits = kids.filter(k => k.getAttribute('aria-hidden') === 'true');
+      return `${sr ? sr.textContent : ''}|${digits.map(d => d.textContent).join('')}|pop=${digits.filter(d => d.hasAttribute('data-pop')).length}`;
+    }),
+    timestamps: [...document.querySelectorAll('[data-cherrie~="timestamp"]')].map(e => e.textContent),
+    timers: [...document.querySelectorAll('[data-cherrie~="timer"]')].map(t => [
+      t.getAttribute('data-status'), t.getAttribute('data-tone'),
+      [...t.querySelectorAll('[data-timer-display]')].map(d => d.textContent).join(','),
+      [...t.querySelectorAll('[data-timer-action]')].map(b => `${b.getAttribute('data-timer-action')}:${b.getAttribute('aria-pressed')}:${b.disabled}`).join(','),
+      [...t.querySelectorAll('[data-timer-when]')].filter(w => !w.hidden).map(w => w.textContent.trim()).join(','),
+      [...t.querySelectorAll('[role="status"]')].map(l => l.textContent).join(',')
+    ].join('|')),
+    timerLog: (document.getElementById('pv-log') || { textContent: null }).textContent,
+    copies: [...document.querySelectorAll('[data-cherrie~="metadata-list"] [data-copy]')].map(b => {
+      const icon = b.querySelector('svg[data-icon]');
+      return `${b.getAttribute('aria-label')}|copied=${b.hasAttribute('data-copied')}|${icon ? icon.getAttribute('data-icon') : '-'}`;
+    }),
+    copyLive: [...document.querySelectorAll('[data-cherrie~="metadata-list"] + [role="status"]')].map(l => l.textContent),
+    clip: document.body.dataset.clip || null
   };
 }
+
+/** 시계를 멈춰 둘 부품(두 쪽의 Date.now 를 같게 한다. 타이머는 setInterval 이 돌고, 시각만 걸음이 정한다) */
+export const CLOCKS = { Timer: '2026-12-10T10:00:00+09:00', Timestamp: '2026-12-10T10:00:00+09:00' };
+/** 걸음에서 멈춘 시계를 ms 만큼 옮긴다 */
+export const advance = ms => async p => {
+  const now = await p.evaluate(() => Date.now());
+  await p.clock.setFixedTime(now + ms);
+};
 
 /**
  * 장면을 돌릴 도구 한 벌. browser·base(서버 주소)를 받는다. 다른 시험(tools/react)도 같은 걸음을 쓴다.
  * @param {{ browser: any, base: string, shotsDir?: string | null }} env
  */
 export function harness({ browser, base, shotsDir = null }) {
-async function open(url, { width = 1200, height = 900, ready = null } = {}) {
+async function open(url, { width = 1200, height = 900, ready = null, clock = null } = {}) {
   const page = await browser.newPage({ viewport: { width, height } });
   page.setDefaultTimeout(2500);
+  // 시계 멈추기(CLOCKS): Date.now 만 고정하고 타이머는 그대로 돈다
+  if (clock) await page.clock.setFixedTime(new Date(clock));
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   // 막은 바깥 글꼴의 불러오기 실패는 세지 않는다
@@ -77,8 +109,9 @@ async function compare(component, scenario, o = {}) {
   const withTheme = url => (o.theme ? `${url}${url.includes('?') ? '&' : '?'}theme=${o.theme}` : url);
   const view = { width: o.width || 1200, height: o.height || 900 };
   const urls = PAGES[component] || {};
-  const before = await open(withTheme(o.before || urls.before || `/components/${component}/preview.html`), view);
-  const after = await open(withTheme(o.after || urls.after || `/components/${component}/headless.html`), { ...view, ready: o.ready || null });
+  const clock = o.clock || CLOCKS[component] || null;
+  const before = await open(withTheme(o.before || urls.before || `/components/${component}/preview.html`), { ...view, clock });
+  const after = await open(withTheme(o.after || urls.after || `/components/${component}/headless.html`), { ...view, ready: o.ready || null, clock });
   const diffs = [];
   const intended = [];
   const shots = [];
@@ -249,4 +282,50 @@ export const SCENARIOS = {
     ['다시 누르면 다시 요청해 결과가 온다', click('#e-cb'), { wait: 600 }]
   ]
 };
+
+/** 두 쪽에서 같은 값을 넣는다(옛 Cherrie.stat.set ↔ 헤드리스 api.set). 미리보기의 「새로 고침」은 난수라 쓰지 않는다 */
+const statSet = values => p => p.evaluate(v => {
+  Object.entries(v).forEach(([id, n]) => (window.CherrieHeadless ? window.CherrieHeadless.get(id).set(n) : window.Cherrie.stat.set(id, n)));
+}, values);
+
+// data 묶음(7단계)
+Object.assign(SCENARIOS, {
+  Timestamp: [
+    ['처음: 상대 시각과 꼴별 글자', () => {}, { shot: true }],
+    ['시간을 1분 앞으로(datetime 을 바꾼다)', click('#pv-skip'), { wait: 400 }],
+    ['방금 일 추가', click('#pv-new'), { wait: 400, shot: true }],
+    ['기준 시각이 2시간 흐른 뒤 다시 세기(refresh)', async p => {
+      await advance(2 * 3600000)(p);
+      await p.evaluate(() => document.querySelectorAll('#activity time').forEach(el => (window.CherrieHeadless ? window.CherrieHeadless.get(el).refresh() : window.Cherrie.timestamp.refresh(el))));
+    }, { wait: 400 }]
+  ],
+  Stat: [
+    ['처음: 칸으로 나뉜 숫자(exact·compact)', () => {}, { shot: true }],
+    ['값 바꾸기: 묶음 꼴로 다시 그리고 튀어 오른다', statSet({ 'pv-s1': 5321, 'pv-s2': 7654321, 'pv-s3': 7, 'pv-j1': 12345678 }), { wait: 100 }],
+    ['움직임이 끝난 화면', () => {}, { wait: 1200, shot: true }]
+  ],
+  MetadataList: [
+    ['처음', () => {}, { shot: true }],
+    ['클립보드를 못 쓰면 직접 복사하라고 알린다', click('#order-meta [data-copy]'), { wait: 200 }],
+    ['클립보드 권한을 주고 누르면 체크·「복사했습니다」', async p => {
+      await p.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+      await p.click('#order-meta [data-copy]');
+    }, { wait: 200, shot: true }],
+    ['복사한 글자', async p => p.evaluate(async () => { document.body.dataset.clip = await navigator.clipboard.readText(); }), { wait: 50 }],
+    ['1.5초 뒤 단추가 돌아온다', () => {}, { wait: 1600 }],
+    ['키보드로 다시 누르기', async p => { await p.focus('#order-meta [data-copy]'); await p.keyboard.press('Enter'); }, { wait: 200 }]
+  ],
+  Timer: [
+    ['처음: 거꾸로 세기 01:10, 자동 시작한 타이머', () => {}, { shot: true }],
+    ['시작', click('#pv-cd [data-timer-action="toggle"]'), { wait: 100 }],
+    ['2초 흐름', advance(2000), { wait: 400 }],
+    ['멈춤', click('#pv-cd [data-timer-action="toggle"]'), { wait: 100 }],
+    ['멈춘 동안 시간이 흘러도 그대로', advance(5000), { wait: 400 }],
+    ['계속', click('#pv-cd [data-timer-action="toggle"]'), { wait: 100 }],
+    ['남은 59초: 경고 색(data-tone=warning)', advance(9000), { wait: 400, shot: true }],
+    ['끝: data-tone=danger, 알림 칸, 다시 보내기 단추가 켜진다', advance(60000), { wait: 400, shot: true }],
+    ['재설정', click('#pv-cd [data-timer-action="reset"]'), { wait: 100 }],
+    ['다시 보내기: 다시 센다', click('#pv-resend'), { wait: 400 }]
+  ]
+});
 

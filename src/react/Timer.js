@@ -1,0 +1,60 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/timer.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { timer as spec } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
+import { describe } from "../design/decorate.js";
+import { cx, icon } from "./shared.js";
+
+const h = React.createElement;
+const H = createComponent(spec, { decorate: describe, displayName: "Timer" });
+
+/** 헤드리스 부위 live. 끝나면 알리는 칸. 헤드리스가 뿌리 끝에 만든다 */
+const TimerLive = React.forwardRef(function TimerLive({ className, children, ...props }, ref) {
+  return h(H.Live, { ...props, ref, className: cx("cherrie-sr-only", className) }, children);
+});
+TimerLive.displayName = "Timer.Live";
+
+/** 헤드리스 부위 root */
+const TimerRoot = React.forwardRef(function TimerRoot({ className, children, size, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-timer", {"sm":"cherrie-timer--sm"}[size], className) }, children, h(TimerLive));
+});
+TimerRoot.displayName = "Timer.Root";
+
+/** 헤드리스 부위 display. 시간 글자. data-format="seconds" 면 남은 초 수만 */
+const TimerDisplay = React.forwardRef(function TimerDisplay({ className, children, ...props }, ref) {
+  return h(H.Display, { "role": "timer", ...props, ref, className: cx("cherrie-timer__display", className) }, children);
+});
+TimerDisplay.displayName = "Timer.Display";
+
+/** 디자인만의 부위(div) */
+const TimerActions = React.forwardRef(function TimerActions({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...props, ref, className: cx("cherrie-timer__actions", className) }, children);
+});
+TimerActions.displayName = "Timer.Actions";
+
+/** 헤드리스 부위 action. data-timer-action 에 toggle·reset·restart. 모양은 Button 을 작성자가 고른다 */
+const TimerAction = React.forwardRef(function TimerAction({ className, children, ...props }, ref) {
+  return h(H.Action, { "type": "button", ...props, ref, className: cx(className) }, children);
+});
+TimerAction.displayName = "Timer.Action";
+
+/** 헤드리스 부위 when. data-timer-when 의 상태(idle running paused ended)일 때만 보인다 */
+const TimerWhen = React.forwardRef(function TimerWhen({ className, children, ...props }, ref) {
+  return h(H.When, { ...props, ref, className: cx(className) }, children);
+});
+TimerWhen.displayName = "Timer.When";
+
+/** 공급자. DOM 을 그리지 않는다. 옵션(mode, duration, warnAt, autostart, endLabel)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+export function Timer(props) {
+  return h(H, props);
+}
+// 만들어 넣는 부위(Live)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
+Object.assign(Timer, {
+  Root: TimerRoot,
+  Display: TimerDisplay,
+  Actions: TimerActions,
+  Action: TimerAction,
+  When: TimerWhen,
+  useApi: H.useApi,
+  Headless: H
+});
