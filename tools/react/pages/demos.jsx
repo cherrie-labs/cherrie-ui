@@ -1464,6 +1464,10 @@ import { codeDemos } from './demos-code.jsx';
 Object.assign(demos, codeDemos);
 import { chatDemos } from './demos-chat.jsx';
 Object.assign(demos, chatDemos);
+// 7단계 DataTable: 행은 앱이 코어의 뷰(onView)대로 그린다
+import { tableDemos } from './demos-datatable.jsx';
+Object.assign(demos, tableDemos);
+
 /* ── 7단계 묶음 B(float): 떠 있는 층·알림 ──
    data-cherrie="tooltip|banner|inline-confirm"·data-confirm-* 도 장면 선택자와 관찰(observe)을 맞추려는 표시다. React 동작에는 쓰이지 않는다 */
 import { Popover, Tooltip, Banner, InlineConfirm } from '../../../src/react/index.js';

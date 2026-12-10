@@ -62,6 +62,14 @@ export async function build() {
       icons[n][w] = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
     }
   }
+  // 7단계 DataTable: 쪽 넘김 화살표, 검색·빈 행·내보내기·열 메뉴·행 메뉴 아이콘
+  for (const n of ['caret-left', 'caret-right', 'magnifying-glass', 'tray', 'export', 'columns', 'dots-three-vertical']) {
+    icons[n] = {};
+    for (const w of ['regular', 'bold']) {
+      const svg = await fs.readFile(path.join(root, 'vendor/phosphor', w, `${n}.svg`), 'utf8');
+      icons[n][w] = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+    }
+  }
   // 목록 묶음 A(List·RowList·TreeList) 쪽이 쓰는 아이콘. 폴더는 fill 굵기다
   for (const [n, weights] of [['chat-circle', ['regular']], ['bell', ['regular']], ['caret-right', ['regular']], ['file', ['regular']], ['folder', ['fill']], ['folder-open', ['fill']]]) {
     icons[n] = icons[n] || {};

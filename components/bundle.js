@@ -297,7 +297,8 @@ const Cherrie = (() => {
     if (bottom !== el.hasAttribute("data-overflow-bottom")) el.toggleAttribute("data-overflow-bottom", bottom);
   }
   function watchOverflow(el) {
-    if (!el || overflowWatched.has(el)) return;
+    // 헤드리스 넘침 명세(React·Vue 의 Table.Wrap 등)가 맡은 칸은 그쪽이 표시를 단다
+    if (!el || overflowWatched.has(el) || el.hasAttribute("data-overflow-headless")) return;
     overflowWatched.add(el);
     if (el.matches(".cherrie-diagram__scroll") && !el.closest(".cherrie-mermaid")) {
       const fig = el.parentElement;
@@ -5126,6 +5127,8 @@ window.Cherrie = Cherrie;
         pageRows = list.slice((st.page - 1) * st.size, st.page * st.size);
       }
       st.page = clamp(st.page, 1, pageCount());
+      // 머리 칸의 숨김을 먼저 맞춘다: 상세 행·빈 행의 colSpan 이 보이는 열 수(머리 칸)로 셈한다
+      ths().forEach(th => { th.hidden = st.hiddenCols.has(th.getAttribute("data-col")); });
       const nodes = [];
       if (st.loading) {
         const n = Math.min(st.size, 10);
@@ -5145,7 +5148,6 @@ window.Cherrie = Cherrie;
       nodes.forEach(n2 => { frag.appendChild(n2); });
       tbody.appendChild(frag);
       if (st.loading) tbody.setAttribute("aria-busy", "true"); else tbody.removeAttribute("aria-busy");
-      ths().forEach(th => { th.hidden = st.hiddenCols.has(th.getAttribute("data-col")); });
       updateFoot();
       updateSelectState();
       syncAllDetails();

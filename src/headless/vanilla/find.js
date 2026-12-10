@@ -207,6 +207,26 @@ export function finderAttrs(ps, out = new Set()) {
 }
 
 /**
+ * 조작 요소(EventInfo.interactive). 계약 변경(0.2 7단계 DataTable).
+ * 요소와 역할로만 고른다(부품 이름으로 고르지 않는다). 시각 표시·상태 점처럼 누를 것이 아닌 부품 안을 누르면 조작이 아니다
+ */
+const INTERACTIVE = "a,button,input,select,textarea,label,summary,[contenteditable]:not([contenteditable=false]),[popover]," +
+  "[role=button],[role=link],[role=checkbox],[role=radio],[role=switch],[role=tab],[role=option],[role=combobox],[role=textbox]," +
+  "[role=searchbox],[role=slider],[role=spinbutton],[role=menuitem],[role=menuitemcheckbox],[role=menuitemradio]";
+
+/**
+ * 이벤트 대상에서 듣개를 단 요소 바로 아래까지 사이에 조작 요소가 있는가(듣개를 단 요소 자신은 세지 않는다)
+ * @param {any} target
+ * @param {Element} el
+ */
+export function interactiveBetween(target, el) {
+  for (let n = target; n && n.nodeType === 1 && n !== el; n = n.parentElement) {
+    if (n.matches(INTERACTIVE)) return true;
+  }
+  return false;
+}
+
+/**
  * 뿌리의 이름: aria-labelledby 가 가리키는 글자, 없으면 aria-label
  * @param {Element} root
  */

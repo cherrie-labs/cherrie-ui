@@ -17,8 +17,12 @@
  */
 export type AttrValue = string | number | boolean | null | undefined;
 
-/** 연결 층이 속성(attribute)이 아니라 요소의 살아 있는 값(property)으로 다루는 이름. React 에서는 제어되는 값이다. */
-export type LiveProp = "value";
+/**
+ * 연결 층이 속성(attribute)이 아니라 요소의 살아 있는 값(property)으로 다루는 이름. React 에서는 제어되는 값이다.
+ * 계약 변경(0.2 7단계 DataTable): 체크 상자의 checked·indeterminate(참·거짓). 사용자가 누른 뒤에는 checked 속성이 칸의 상태를 바꾸지 못하고,
+ * indeterminate 는 속성이 없다
+ */
+export type LiveProp = "value" | "checked" | "indeterminate";
 
 /** 표준 DOM 이벤트 이름. 코어는 이 이름으로만 듣개를 낸다. 연결 층이 프레임워크 꼴(onClick 등)로 바꾼다. */
 export type EventName =
@@ -110,6 +114,13 @@ export interface EventInfo {
   inField?: boolean;
   /** 듣개 단 요소 안에 열린 popover(:popover-open)가 있는가. 그 안의 Esc 는 popover 가 먼저 받는다. 계약 변경(0.2 7단계 float 검토) */
   popoverInside?: boolean;
+  /**
+   * 계약 변경(0.2 7단계 DataTable): 이벤트 대상에서 듣개를 단 요소 바로 아래까지 사이에 조작 요소가 있는가(듣개를 단 요소 자신은 세지 않는다).
+   * 조작 요소: a, button, input, select, textarea, label, summary, [popover], [contenteditable](false 빼고), 조작 역할(button·link·checkbox·radio·switch·tab·option·
+   * combobox·textbox·searchbox·slider·spinbutton·menuitem·menuitemcheckbox·menuitemradio). 요소와 역할로만 가른다(부품 이름이 아니다: 행 안의 시각 표시 같은 부품은 조작 요소가 아니다).
+   * 행을 누르면 여는 표가 행 안의 단추·체크 상자·메뉴를 누른 것은 열기로 보지 않을 때 쓴다
+   */
+  interactive?: boolean;
 }
 
 export type Handler = (event: NeutralEvent, info: EventInfo) => void;
@@ -383,7 +394,9 @@ export type Effect =
   /** 지켜보기 tab-loop: 걸린 동안 Tab·Shift+Tab 이 target 안 보이는 초점 자리의 끝과 처음에서 감아 돈다(popover 처럼 브라우저가 가두지 않는 칸) */
   | { type: "observe"; id: string; on: "tab-loop"; target: Ref }
   /** 같은 id 의 지켜보기를 끊는다(observe·observe-overflow·observe-resize·watch-overflow 가 한 표를 쓴다) */
-  | { type: "unobserve"; id: string };
+  | { type: "unobserve"; id: string }
+  /** 계약 변경(0.2 7단계 DataTable): 문서를 그 주소로 옮긴다(location.assign). 행 열기를 막지 않았을 때 data-href 로 간다 */
+  | { type: "navigate"; href: string };
 
 /** measure 효과가 재는 값. offset* 은 offsetParent 기준, rect 는 화면 기준(getBoundingClientRect) */
 export interface Measure {

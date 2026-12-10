@@ -24,6 +24,7 @@ export { Composer } from "./Composer.js";
 export { Container } from "./Container.js";
 export { ContextMenu } from "./ContextMenu.js";
 export { CopyButton } from "./CopyButton.js";
+export { DataTable } from "./DataTable.js";
 export { DateInput } from "./DateInput.js";
 export { DateRangeInput } from "./DateRangeInput.js";
 export { DateTimeInput } from "./DateTimeInput.js";

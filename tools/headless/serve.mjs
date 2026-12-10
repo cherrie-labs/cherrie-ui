@@ -175,7 +175,10 @@ Object.assign(MARKUP_EDITS, INPUT_MARKUP_EDITS);
 
 const HEAD = `<link rel="stylesheet" href="../../dist/armatura.css">
 <link rel="stylesheet" href="../../tools/headless/compat-state.css">
-<style>html{background:var(--cherrie-bg);color:var(--cherrie-text)}</style>
+<style>html{background:var(--cherrie-bg);color:var(--cherrie-text)}
+/* 연결 층(boot.js 는 module 이라 첫 그림 뒤에 돈다)이 붙기 전에는 그리지 않는다. 안 가리면 마크업 그대로의 첫 그림(열 폭을 잠그기 전, 행을 그리기 전)이 붙은 채로
+   뒤에 칸이 옮겨 가고, 붙은 머리 칸(sticky 합성 층)의 글자 래스터가 옛 소수 화소 자리 그대로 남아 글자 하나가 1 화소 밀린다(DataTable 「역할」의 「할」) */
+html:not([data-headless-ready]){visibility:hidden}</style>
 <script src="../../tools/headless/legacy.js"></script>
 <script type="module" src="../../tools/headless/boot.js"></script>`;
 
@@ -267,3 +270,13 @@ PILOT_SCRIPTS.push('chart-actions.js');
 MARKUP_EDITS.Chart = [];
 PILOT_SCRIPTS.push('mermaid-actions.js');
 MARKUP_EDITS.Mermaid = [];
+// 데이터 표(7단계): 옛 스크립트(datatable.js)를 빼고 그리기(datatable-draw.js)만 남긴다. 도구 막대·일괄 막대는 class 말고 가를 표시가 없어 이름표를 단다
+PILOT_SCRIPTS.push('datatable.js');
+MARKUP_EDITS.DataTable = [
+  { part: 'toolbar', from: /class="cherrie-datatable__toolbar"/g, to: 'data-cherrie-part="toolbar" class="cherrie-datatable__toolbar"' },
+  { part: 'bulk', from: /class="cherrie-datatable__bulk"/g, to: 'data-cherrie-part="bulk" class="cherrie-datatable__bulk"' },
+  // 쪽당 개수 고르기: 헤드리스 Select 는 감싸는 상자의 data-cherrie 로만 붙는다(MARKUP_EDITS.Select 와 같다)
+  { part: null, from: /<span class="cherrie-select-wrap">/g, to: '<span class="cherrie-select-wrap" data-cherrie="select">' }
+];
+// React 쪽은 행을 앱이 그린다. 바닐라 그리기(datatable-draw.js)가 React 의 DOM 을 고치지 않게 뺀다
+REACT_DRAWN.push('datatable-draw.js');

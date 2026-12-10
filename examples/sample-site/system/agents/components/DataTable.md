@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add DataTab
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 37개(토큰 포함)와 스크립트 22개 · 아이콘 17개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 38.5KB · JS 약 64.6KB다(전체 압축판은 CSS 42.4KB · JS 118.7KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 37개(토큰 포함)와 스크립트 22개 · 아이콘 17개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 38.5KB · JS 약 64.6KB다(전체 압축판은 CSS 42.4KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/alert.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/badge.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/bottom-sheet.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chart.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chat.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/check.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/code-block.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/context-menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/datatable.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/diagram.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/empty.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/filter-bar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/listbox.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mermaid.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mobile-nav.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/multi-select.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/pagination.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/prose.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/select.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/skeleton.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/spinner.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tabs.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tag.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/text.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tooltip.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -461,28 +461,30 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add DataTab
       function log(id, text) { const out = document.getElementById(id); if (out) out.textContent = text; }
       const server = document.getElementById("dt-server");
       const all = build();
-      /* 가짜 서버: 정렬·검색·쪽 상태를 들고 있다가 600ms 뒤 결과를 돌려준다 */
+      /* 가짜 서버: 정렬·검색·쪽 상태를 들고 있다가 요청 때의 상태로 600ms(window.dtServerDelay 로 바꿀 수 있다) 뒤 결과를 돌려준다.
+         요청 이벤트의 detail.id 를 setRows 에 돌려주면 늦게 온 옛 응답은 표가 버린다 */
       const q = { key: "", dir: "none", q: "", page: 1, size: 5 };
-      function fetchRows() {
+      function fetchRows(id) {
+        const req = { ...q };
         Cherrie.datatable.setLoading(server, true);
-        log("dt-out-s", `요청 ${JSON.stringify(q)}`);
+        log("dt-out-s", `요청 ${JSON.stringify(req)}`);
         setTimeout(() => {
-          let list = all.filter(p => !q.q || (p.name + p.email).includes(q.q));
-          if (q.key && q.dir !== "none") {
-            const s = q.dir === "asc" ? 1 : -1;
+          let list = all.filter(p => !req.q || (p.name + p.email).includes(req.q));
+          if (req.key && req.dir !== "none") {
+            const s = req.dir === "asc" ? 1 : -1;
             list = list.slice().sort((a, b) => {
-              const r = q.key === "name" ? a.name.localeCompare(b.name, "ko") : a.projects - b.projects;
+              const r = req.key === "name" ? a.name.localeCompare(b.name, "ko") : a.projects - b.projects;
               return r * s;
             });
           }
-          const rows = list.slice((q.page - 1) * q.size, q.page * q.size);
-          Cherrie.datatable.setRows(server, rows.map(serverRow).join(""), { total: list.length, page: q.page });
+          const rows = list.slice((req.page - 1) * req.size, req.page * req.size);
+          Cherrie.datatable.setRows(server, rows.map(serverRow).join(""), { total: list.length, page: req.page, id });
           log("dt-out-s", `응답 ${rows.length}행 / 전체 ${list.length}건`);
-        }, 600);
+        }, window.dtServerDelay ?? 600);
       }
-      server.addEventListener("cherrie-datatable:sort", e => { q.key = e.detail.key; q.dir = e.detail.dir; q.page = 1; fetchRows(); });
-      server.addEventListener("cherrie-datatable:search", e => { q.q = e.detail.q; q.page = 1; fetchRows(); });
-      server.addEventListener("cherrie-datatable:page", e => { q.page = e.detail.page; q.size = e.detail.size; fetchRows(); });
+      server.addEventListener("cherrie-datatable:sort", e => { q.key = e.detail.key; q.dir = e.detail.dir; q.page = 1; fetchRows(e.detail.id); });
+      server.addEventListener("cherrie-datatable:search", e => { q.q = e.detail.q; q.page = 1; fetchRows(e.detail.id); });
+      server.addEventListener("cherrie-datatable:page", e => { q.page = e.detail.page; q.size = e.detail.size; fetchRows(e.detail.id); });
       fetchRows();
     })();
   </script>

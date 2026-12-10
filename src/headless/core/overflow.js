@@ -74,7 +74,9 @@ function createOverflow() {
 
   /** @param {OverflowFlags} s @param {string} part */
   function props(s, part) {
-    return part === "root" ? bundle(overflowAttrs(s)) : bundle();
+    // data-overflow-headless: 이 칸의 넘침 표시는 헤드리스 명세가 맡는다. 바닐라 00-core 의 넘침 감시는 이 표시가 있으면 건너뛴다
+    // (SSR 쪽에서 바닐라 감시가 수화 전에 data-overflow-* 를 적어 서버 HTML 과 어긋나지 않게)
+    return part === "root" ? bundle({ "data-overflow-headless": "", ...overflowAttrs(s) }) : bundle();
   }
 
   return createMachine({

@@ -79,7 +79,13 @@ export function normalizeAttrs(attrs) {
   Object.entries(attrs || {}).forEach(([k, v]) => {
     if (v === undefined) return;
     const name = PROP_NAME[k] || k;
+    // 계약 변경(0.2 7단계 DataTable): 체크 상자의 checked 는 살아 있는 값이다. 거짓도 false 로 넘겨 제어되는 칸으로 둔다.
+    // indeterminate 는 React prop 이 아니라서 부위 컴포넌트가 요소에 직접 적는다(여기서는 뺀다)
+    if (k === "indeterminate") return;
+    if (k === "checked") { out.checked = v === true || v === "" || v === "true"; return; }
     if (v === false || v === null) { out[name] = undefined; return; }
+    // React 18 은 inert 를 모르는 속성으로 보고 true 를 버린다(경고). 빈 글자로 넘긴다(0.2 7단계 DataTable 의 도구 막대·일괄 막대)
+    if (v === true && name === "inert" && REACT_MAJOR < 19) { out[name] = ""; return; }
     if (v === true) { out[name] = BOOL_PROPS.has(name) ? true : ""; return; }
     out[name] = typeof v === "number" ? String(v) : v;
   });
@@ -331,6 +337,14 @@ export function createComponent(spec, opts = {}) {
       };
     }, []);
     useIso(() => { inst.markDirty(); });
+    // 계약 변경(0.2 7단계 DataTable): indeterminate 는 속성이 없는 살아 있는 값이라 그린 뒤 요소에 적는다
+    const liveEl = React.useRef(/** @type {any} */ (null));
+    const indeterminate = React.useRef(/** @type {boolean | undefined} */ (undefined));
+    useIso(() => {
+      const el = liveEl.current;
+      if (el && indeterminate.current !== undefined && el.indeterminate !== indeterminate.current) el.indeterminate = indeterminate.current;
+    });
+    const keepEl = React.useCallback((/** @type {Element | null} */ el) => { liveEl.current = el; }, []);
     // body 에 만드는 부위(generate.where = "body", 뿌리의 CSS 를 물려받지 않는 시트)는 문서 body 로 포털한다. 서버 그리기와 첫 그림에는 없다(붙은 뒤 그린다).
     // React 포털 안의 사건은 React 나무를 따라 올라오므로 처리기가 산다. 그 안으로 옮겨 오는 묶음도 React 가 그린 포털 내용이다(아래 movable). 계약 변경(0.2 7단계 FilterBar)
     const toBody = !!(main.generate && main.generate.where === "body");
@@ -366,6 +380,7 @@ export function createComponent(spec, opts = {}) {
     // 만들어 넣는 부위가 지금 없어야 하면 그리지 않는다
     if (!merged) return null;
     const { attrs, style, on: chained } = merged;
+    indeterminate.current = attrs.indeterminate === undefined ? undefined : attrs.indeterminate === true || attrs.indeterminate === "" || attrs.indeterminate === "true";
 
     const { as, children, style: userStyle, ...rest } = props;
     nativeRef.current = {};
@@ -392,7 +407,7 @@ export function createComponent(spec, opts = {}) {
       ...rest,
       ...normalizeAttrs(attrs),
       ...eventProps(inst, chained, rest, merged.capture),
-      ref: mergeRefs(userRef, own, listen, nestedRef)
+      ref: mergeRefs(userRef, own, listen, nestedRef, keepEl)
     };
     // 코어가 읽는 속성(항목의 role·aria-checked, 꺼짐 …)을 작성자가 주면 그것이 원천이다. 코어 묶음이 덮지 않는다.
     // 모음에서 한 항목만 갖는 값(exclusive: 지금 쪽의 aria-current)은 한 항목에라도 주면 모음 전체를 작성자가 맡는다.
