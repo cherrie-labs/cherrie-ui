@@ -366,3 +366,177 @@ function ComboboxDemo() {
 }
 
 export const demos = { Dialog: DialogDemo, Drawer: DrawerDemoFlat, Menu: MenuDemo, Combobox: ComboboxDemo };
+
+/* ── 7단계 묶음 B(float): 떠 있는 층·알림 ──
+   data-cherrie="tooltip|banner|inline-confirm"·data-confirm-* 도 장면 선택자와 관찰(observe)을 맞추려는 표시다. React 동작에는 쓰이지 않는다 */
+import { Popover, Tooltip, Banner, InlineConfirm } from '../../../src/react/index.js';
+
+const checkTick = <span className="cherrie-check__box"><svg className="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg></span>;
+
+function PopoverDemo() {
+  return (
+    <div className="pv-col">
+      <div className="pv-set" data-example="필터 설정">
+        <div className="pv-cap">눌러 보기 — 필터 설정</div>
+        <Popover ids={{ content: 'pop-1' }}>
+          <Popover.Anchor>
+            <Popover.Trigger className="cherrie-btn cherrie-btn--secondary" aria-controls="pop-1">{icon('funnel')}<span className="cherrie-btn__label">필터</span></Popover.Trigger>
+            <Popover.Content id="pop-1" aria-labelledby="pop-1-t">
+              <Popover.Title id="pop-1-t">필터 설정</Popover.Title>
+              <Popover.Body>
+                <div className="pv-checks">
+                  <label className="cherrie-check"><input type="checkbox" defaultChecked />{checkTick}<span>진행 중인 프로젝트</span></label>
+                  <label className="cherrie-check"><input type="checkbox" />{checkTick}<span>보관한 프로젝트</span></label>
+                  <label className="cherrie-check"><input type="checkbox" />{checkTick}<span>내가 만든 프로젝트만</span></label>
+                </div>
+              </Popover.Body>
+              <Popover.Footer>
+                <Popover.Close className="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-cherrie-close="">초기화</Popover.Close>
+                <Popover.Close className="cherrie-btn cherrie-btn--primary cherrie-btn--sm" data-cherrie-close="">적용</Popover.Close>
+              </Popover.Footer>
+            </Popover.Content>
+          </Popover.Anchor>
+        </Popover>
+      </div>
+      <div className="pv-set pv-static" data-example="열린 모양">
+        <div className="pv-cap">열린 모양 — 설명만 있는 팝오버</div>
+        <div className="cherrie-popover" role="dialog" aria-labelledby="pop-s-t" style={{ width: '280px' }}>
+          <h2 className="cherrie-popover__title" id="pop-s-t">보관이란?</h2>
+          <div className="cherrie-popover__body">보관한 프로젝트는 목록에서 숨겨지고 읽기만 할 수 있습니다. 언제든 다시 꺼낼 수 있습니다.</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TooltipDemo() {
+  return (
+    <div className="pv-col">
+      <div className="pv-set" data-example="아이콘 도움말">
+        <div className="pv-cap">아이콘에 마우스를 올리거나 Tab으로 포커스를 옮기면 말풍선이 뜬다. Esc로 닫힌다.</div>
+        <div className="pv-tips"><div className="cherrie-cluster cherrie-cluster--32">
+          <Tooltip ids={{ tip: 'pv-tip1' }} align="start">
+            <Tooltip.Anchor as="span" data-cherrie="tooltip">
+              <Tooltip.Trigger className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-flush-start" aria-label="새 프로젝트">{icon('plus')}</Tooltip.Trigger>
+              <Tooltip.Content id="pv-tip1" align="start">새 프로젝트</Tooltip.Content>
+            </Tooltip.Anchor>
+          </Tooltip>
+          <Tooltip ids={{ tip: 'pv-tip2' }} side="bottom">
+            <Tooltip.Anchor as="span" data-cherrie="tooltip">
+              <Tooltip.Trigger className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="검색">{icon('magnifying-glass')}</Tooltip.Trigger>
+              <Tooltip.Content id="pv-tip2" side="bottom">검색 <kbd className="cherrie-kbd">K</kbd></Tooltip.Content>
+            </Tooltip.Anchor>
+          </Tooltip>
+          <Tooltip ids={{ tip: 'pv-tip3' }}>
+            <Tooltip.Anchor as="span" data-cherrie="tooltip">
+              <Tooltip.Trigger className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="도움말">{icon('question')}</Tooltip.Trigger>
+              <Tooltip.Content id="pv-tip3">도움말 열기</Tooltip.Content>
+            </Tooltip.Anchor>
+          </Tooltip>
+        </div></div>
+      </div>
+      <div className="pv-set pv-static" data-example="열린 모양" data-example-figure="" {...{ inert: Number(React.version.split('.')[0]) >= 19 ? true : '' }} aria-hidden="true" data-example-note="켠 말풍선을 멈춘 채 그린 그림이다. 따라 쓸 마크업은 「아이콘 도움말」 예시다">
+        <div className="pv-cap">열린 모양 — 위(시작 맞춤) · 아래(단축키 포함)</div>
+        <div className="pv-tips"><div className="cherrie-cluster cherrie-cluster--32">
+          <span className="cherrie-tooltip-anchor">
+            <button type="button" className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-flush-start" aria-label="새 프로젝트" aria-describedby="tip-new-project">{icon('plus')}</button>
+            <span className="cherrie-tooltip cherrie-tooltip--start" id="tip-new-project" role="tooltip" data-open="">새 프로젝트</span>
+          </span>
+          <span className="cherrie-tooltip-anchor">
+            <button type="button" className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="검색" aria-describedby="tip-search">{icon('magnifying-glass')}</button>
+            <span className="cherrie-tooltip cherrie-tooltip--bottom" id="tip-search" role="tooltip" data-open="">검색 <kbd className="cherrie-kbd">K</kbd></span>
+          </span>
+        </div></div>
+      </div>
+    </div>
+  );
+}
+
+function OneBanner({ id, tone, role, iconName, apiRef, onDismiss, children }) {
+  return (
+    <Banner apiRef={apiRef} onDismiss={onDismiss}>
+      <Banner.Root id={id} tone={tone} role={role} data-cherrie="banner">
+        {React.cloneElement(icon(iconName), { className: 'cherrie-icon cherrie-banner__icon' })}
+        {children}
+        <Banner.Close data-cherrie-close="" />
+      </Banner.Root>
+    </Banner>
+  );
+}
+
+function BannerDemo() {
+  const [out, setOut] = useState(' ');
+  const refs = [useApiFor('pv-b1'), useApiFor('pv-b2'), useApiFor('pv-b3')];
+  const onDismiss = d => setOut(`닫음: ${d.banner.id} — 기억은 제품이 맡습니다.`);
+  const reset = () => refs.forEach((r, i) => setTimeout(() => { if (r.current) r.current.show(); }, i * 40));
+  return (
+    <div className="pv-stack">
+      <section data-example="여러 개 쌓임">
+        <div className="pv-cap">여러 개 쌓임 — 닫기를 누르면 그 띠가 닫히고, 다시 띄우면 위에서 내려온다.</div>
+        <div className="pv-page">
+          <Banner.Stack id="pv-stack">
+            <OneBanner id="pv-b1" tone="brand" role="status" iconName="sparkle" apiRef={refs[0]} onDismiss={onDismiss}>
+              <Banner.Text><Banner.Title>체험판이 3일 남았습니다.</Banner.Title> 그 뒤에는 읽기만 할 수 있습니다. <Banner.Link href="#">요금제 보기</Banner.Link></Banner.Text>
+              <Banner.Actions><button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">지금 업그레이드</button></Banner.Actions>
+            </OneBanner>
+            <OneBanner id="pv-b2" tone="warning" role="alert" iconName="warning" apiRef={refs[1]} onDismiss={onDismiss}>
+              <Banner.Text><Banner.Title>10월 20일 02:00~04:00 점검이 있습니다.</Banner.Title> 이 시간에는 저장이 되지 않습니다. <Banner.Link href="#">자세히 보기</Banner.Link></Banner.Text>
+            </OneBanner>
+            <OneBanner id="pv-b3" tone="danger" role="alert" iconName="wifi-slash" apiRef={refs[2]} onDismiss={onDismiss}>
+              <Banner.Text><Banner.Title>오프라인입니다.</Banner.Title> 연결되면 바뀐 내용이 자동으로 저장됩니다.</Banner.Text>
+              <Banner.Actions><button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">다시 시도</button></Banner.Actions>
+            </OneBanner>
+          </Banner.Stack>
+          <div className="pv-body">페이지 내용이 여기에서 시작합니다.</div>
+        </div>
+        <div className="pv-row" style={{ marginTop: 'var(--cherrie-space-12)' }}>
+          <button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pv-reset" onClick={reset}>모두 다시 띄우기</button>
+          <span className="pv-out" id="pv-out" style={{ margin: 0 }} aria-live="polite">{out}</span>
+        </div>
+      </section>
+      <section data-example="상태별">
+        <div className="pv-cap">상태별</div>
+        <div className="pv-page">
+          <Banner.Stack>
+            <OneBanner role="status" iconName="info"><Banner.Text>새 기능이 추가되었습니다. <Banner.Link href="#">알아보기</Banner.Link></Banner.Text></OneBanner>
+            <OneBanner tone="success" role="status" iconName="check-circle"><Banner.Text>결제가 확인되었습니다. 이제 모든 기능을 쓸 수 있습니다.</Banner.Text></OneBanner>
+          </Banner.Stack>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function InlineConfirmDemo() {
+  const tries = useRef(0);
+  const onConfirm = (d, e) => {
+    e.preventDefault();
+    setTimeout(() => { if (tries.current++ === 0) d.fail('연결을 해제하지 못했습니다. 서버에 닿지 못했습니다 — 잠시 뒤 다시 눌러 주세요.'); else d.done(); }, 900);
+  };
+  return (
+    <div className="pv-box" data-example="삭제 확인" data-example-note="처음 누르면 실패(서버에 닿지 못함), 다시 누르면 성공한다">
+      <section className="cherrie-card" aria-labelledby="confirm-title">
+        <div className="cherrie-section__header"><h3 className="cherrie-section__title" id="confirm-title">내 Slack 연결</h3></div>
+        <dl className="cherrie-metadata cherrie-metadata--horizontal">
+          <div className="cherrie-metadata__item"><dt>연결 상태</dt><dd><span className="cherrie-badge cherrie-badge--success"><span className="cherrie-badge__dot"></span>{/* 배지 스크립트가 수화 전에 글자를 감싸므로 감싼 꼴로 둔다 */}<span className="cherrie-badge__text">연결됨</span></span></dd></div>
+          <div className="cherrie-metadata__item"><dt>계정</dt><dd>hanul.kim</dd></div>
+        </dl>
+        <InlineConfirm idleLabel="연결 해제" busyLabel="해제하는 중…" onConfirm={onConfirm}>
+          <InlineConfirm.Root id="pv-ic" data-cherrie="inline-confirm">
+            <InlineConfirm.Trigger className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-confirm-start="">연결 해제</InlineConfirm.Trigger>
+            <InlineConfirm.Content aria-label="연결 해제 확인">
+              <InlineConfirm.Text>연결을 해제하면 <b>이 계정의 새 대화는 더 이상 정리되지 않습니다.</b> 이미 정리된 결과는 남습니다.</InlineConfirm.Text>
+              <InlineConfirm.Actions>
+                <InlineConfirm.Confirm className="cherrie-btn cherrie-btn--danger cherrie-btn--sm" data-confirm-ok="" data-busy-label="해제하는 중…">연결 해제</InlineConfirm.Confirm>
+                <InlineConfirm.Cancel className="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-confirm-cancel="">취소</InlineConfirm.Cancel>
+              </InlineConfirm.Actions>
+            </InlineConfirm.Content>
+          </InlineConfirm.Root>
+        </InlineConfirm>
+      </section>
+      <p className="pv-cap">미리보기: 처음 누르면 실패(서버에 닿지 못함), 다시 누르면 성공한다.</p>
+    </div>
+  );
+}
+
+Object.assign(demos, { Popover: PopoverDemo, Tooltip: TooltipDemo, Banner: BannerDemo, InlineConfirm: InlineConfirmDemo });

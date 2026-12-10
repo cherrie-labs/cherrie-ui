@@ -19,5 +19,5 @@ import { banner } from "./banner.js";
 import { toast } from "./toast.js";
 import { inlineConfirm } from "./inline-confirm.js";
 import { copyButton } from "./copy-button.js";
-export { popover, tooltip, hoverCard, banner, toast, inlineConfirm, copyButton };
+export { popover, tooltip, hoverCard, banner, toast, inlineConfirm, copyButton, copyButton as copy };
 specs.push(popover, tooltip, hoverCard, banner, toast, inlineConfirm, copyButton);

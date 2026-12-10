@@ -50,6 +50,8 @@ Cherrie 헤드리스는 세 겹이다. 코어(`core/`)는 부품마다 상태 �
 | `{ idref: "aria-controls" }` | 뿌리의 그 속성이 가리키는 id의 요소 |
 | `{ opener: "data-cherrie-open" }` | 문서 어디서든 그 속성 값이 뿌리 id와 같은 요소 |
 | `{ part: true }` | `[data-cherrie-part="<부위 이름>"]`. 목록에 없으면 맨 끝에 있다고 본다 |
+| `{ attr, anywhere: true }` | 문서 어디서든 그 속성을 단 요소(토스트를 띄우는 단추) |
+| `{ sibling: "previous" }` | 뿌리의 바로 앞 형제 요소(복사 단추의 복사할 글자) |
 
 `within`이 있으면 그 부위 안에서만 찾는다. 안쪽에 붙은 다른 부품이 같은 찾기로 가져가는 요소는 바깥 부품이 가져가지 않는다(대화상자 안 대화상자의 닫기 단추).
 
@@ -164,6 +166,9 @@ interface PropBundle {
 | `relatedInside` | `relatedTarget`이 뿌리 안인가(초점이 부품 밖으로 나갔나) |
 | `targetParts` | 대상에서 듣개를 단 요소까지 올라가며 만난 부위 이름(가까운 것부터) |
 | `value` | 대상의 `value` |
+| `focusVisible` | 대상이 `:focus-visible`인가(키보드 초점). 호버 카드가 포인터 초점에는 열지 않는다 |
+
+`pointerenter`·`pointerleave`도 표준 이름으로 낸다(React `onPointerEnter`·`onPointerLeave`). 코어는 여기서 `pointerType`을 더 읽는다(손가락이면 호버 카드가 무시한다).
 
 ## VNode(연결 층이 만들어 넣는 내용)
 
@@ -204,6 +209,10 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | `announce` | 알림 칸의 글자를 비웠다가 다시 적는다(같은 문장도 다시 읽힌다) |
 | `emit` | 이벤트를 낸다(`native`면 `Event`, 아니면 `CustomEvent`). `cancelable`이면 막혔을 때 `otherwise`, 아니면 `then`을 보낸다. `detail`의 최상위 `Ref`는 요소로 바꾼다 |
 | `timer`, `cancel-timer` | 이름 붙은 타이머 |
+| `listen-key`, `unlisten` | 문서의 `keydown`에서 `keys`의 키가 오면 `{ ...then, key }`를 보낸다(`capture`·`prevent` 선택). `id`로 뗀다. 말풍선·호버 카드의 Esc |
+| `clipboard` | `target`의 문서에서 글자를 클립보드에 쓴다. 되면 `then`, 안 되거나 1초 안에 답이 없으면 `otherwise` |
+| `select-text` | `target`의 글자를 고른다(복사가 안 될 때 직접 복사하게) |
+| `top-layer` | 열린 모달(`:modal`)이 있으면 `target`을 맨 위 모달 안으로 옮기고, 그 모달이 닫히면 처음 자리로 되돌린다(토스트 영역) |
 
 모르는 효과를 받으면 실행기는 오류를 던진다. 코어와 실행기의 판이 어긋났다는 뜻이기 때문이다.
 
@@ -224,6 +233,14 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 - 기다리는 동안 칸을 떠나면 그 요청을 버린다. 불러오는 중(`aria-busy`)을 끄고, 다음에 열 때 다시 요청한다.
 - 한글 조합 중인 키(`isComposing`, Safari는 `keyCode` 229)는 고르기·이동에 쓰지 않는다.
 
+### 떠 있는 층·알림(7단계 float)
+
+- 떠 있는 층의 자리는 `core/float.js`가 맡는다. `createAnchor(init)`가 anchor 이름과 양쪽 `style`을, `placeEffect(떠 있는 부위, 기준 부위)`가 `position` 효과를 낸다. Menu·Combobox·Popover·HoverCard가 같이 쓴다.
+- Tooltip: 말풍선은 `role="tooltip"`, 열림은 값 없는 `data-open`, 놓인 쪽은 `data-side`(top·bottom)·`data-align`(start·center·end)을 말풍선에서 읽어 그대로 다시 적는다. Esc로 닫으면 뿌리에 `data-dismissed`를 달고 다시 가리킬 때 뗀다.
+- Toast·Banner는 닫을 때 `data-closing`을 달고 `exit` 효과 뒤에 뺀다(배너는 `hidden`). 배너의 `cherrie-banner:dismiss`는 막을 수 있다.
+- Toast 영역(`data-cherrie="toast"`)은 작성자가 마크업에 둔다. 스크립트처럼 처음 띄울 때 만들지 않는다. `show(opts)`는 `{ id, close }`를 돌려준다.
+- InlineConfirm: 시작 단추는 `data-cherrie-part="start"`, 확인 단추는 `data-cherrie-part="confirm"`, 취소는 `data-cherrie-close`. `cherrie-inline-confirm:confirm`의 `detail`은 `{ done, fail }`이고, 막지 않으면(`preventDefault` 없음) `data-async`가 아닐 때 바로 끝낸다.
+
 ## 계약 변경 기록
 
 | 판 | 바뀐 것 | 소비자가 할 일 |
@@ -238,6 +255,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 2단계 검토 반영 | Dialog 부위 `cancel` 추가. alertdialog의 첫 초점이 「발의 첫 닫는 단추」에서 「`data-autofocus` → `cancel` 부위 → 상자 자체」로 바뀜 | 위험 확인 대화상자의 취소 단추에 `data-cherrie-part="cancel"`을 단다. 없으면 초점이 상자로 간다 |
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
+| 7단계 float | 이벤트 `pointerenter`·`pointerleave`, `event.pointerType`, `info.focusVisible`. 효과 `listen-key`·`unlisten`·`clipboard`·`select-text`·`top-layer`. 찾기 `{ attr, anywhere }`·`{ sibling: "previous" }`. 떠 있는 층 공용 `core/float.js`(Menu·Combobox도 씀). 생성기가 명세를 `hover-card` → `hoverCard`처럼 낙타 꼴 이름으로 가져온다 | 직접 그리는 연결 층은 `onPointerEnter`·`onPointerLeave`를 잇고 `pointerType`·`focusVisible`을 채운다. 효과 실행기를 같은 판으로 올린다 |
 
 ## 요소를 그리는 연결 층(React·Vue)
 

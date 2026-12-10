@@ -411,7 +411,8 @@ export function infoOf(inst, e, el) {
   const root = inst.root();
   return {
     self: target === el,
-    relatedInside: !!related && !!root && root.contains(related),
+    // React 의 pointerenter·pointerleave 는 문서 밖에서 오면 relatedTarget 이 window 다(노드가 아님)
+    relatedInside: !!related && !!root && typeof related.nodeType === "number" && root.contains(related),
     targetParts,
     value: target && "value" in target ? String(target.value) : undefined,
     focusVisible: (() => { try { return !!target && target.nodeType === 1 && target.matches(":focus-visible"); } catch { return false; } })()

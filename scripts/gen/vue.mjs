@@ -50,7 +50,7 @@ function componentFile(m) {
   const parts = m.parts.filter(p => p.kind !== 'vnode');
   const order = [...parts.filter(p => p.generated), ...parts.filter(p => !p.generated)];
   return `${HEAD(m.file)}import { defineComponent, h } from "vue";
-import { ${m.headless} as spec } from "../headless/core/index.js";
+import { ${m.specExport} as spec } from "../headless/core/index.js";
 import { createComponent } from "../headless/vue/index.js";
 import { describe } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
