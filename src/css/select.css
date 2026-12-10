@@ -3,14 +3,17 @@
    원본 select 는 트리거 아래에 투명하게 겹쳐 남는다(폼 검사 말풍선·자동 채우기의 자리). */
 .cherrie-select-wrap[data-enhanced] > select.cherrie-select { position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; }
 .cherrie-select__trigger { display: flex; align-items: center; text-align: start; }
+/* 크기: 원본의 크기 변형(--sm·--lg)을 트리거도 따른다. 옛 스크립트는 클래스를 옮겨 달고, 헤드리스는 클래스를 모르므로 디자인이 원본을 보고 맞춘다 */
+.cherrie-select-wrap:has(> select.cherrie-select--sm) > .cherrie-select__trigger { height: var(--cherrie-control-sm); font-size: var(--cherrie-type-body-sm-size); }
+.cherrie-select-wrap:has(> select.cherrie-select--lg) > .cherrie-select__trigger { height: var(--cherrie-control-lg); }
 .cherrie-select__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* 값이 빈 첫 항목(「선택해 주세요」)이 골라져 있으면 자리 글자처럼 옅게 */
 .cherrie-select__value[data-placeholder] { color: var(--cherrie-text-3); }
 .cherrie-select__trigger:disabled .cherrie-select__value { color: inherit; }
 .cherrie-select-wrap:has(> .cherrie-select__trigger:disabled) > svg { color: var(--cherrie-text-disabled); }
 
-/* 목록 — Menu 와 같은 면·그림자·모서리·항목 높이(cherrie-menu · cherrie-menu__item). 폭은 트리거보다 좁지 않다(스크립트가 min-width 를 준다) */
-.cherrie-menu.cherrie-select__list { min-width: 0; max-width: max(320px, 100vw - var(--cherrie-space-32)); max-height: min(320px, 50vh); overflow-y: auto; overscroll-behavior: contain; }
+/* 목록 — Menu 와 같은 면·그림자·모서리·항목 높이(cherrie-menu · cherrie-menu__item). 폭은 트리거보다 좁지 않다(기준 요소 트리거의 폭 anchor-size. 옛 스크립트는 min-width 를 직접 준다) */
+.cherrie-menu.cherrie-select__list { min-width: 0; min-width: anchor-size(width); max-width: max(320px, 100vw - var(--cherrie-space-32)); max-height: min(320px, 50vh); overflow-y: auto; overscroll-behavior: contain; }
 .cherrie-select__group { display: grid; gap: 1px; }
 .cherrie-select__group + .cherrie-select__group, .cherrie-select__option + .cherrie-select__group { margin-top: var(--cherrie-space-4); padding-top: var(--cherrie-space-4); border-top: 1px solid var(--cherrie-border); }
 .cherrie-select__option { cursor: pointer; user-select: none; }

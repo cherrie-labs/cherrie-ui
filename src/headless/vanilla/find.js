@@ -41,6 +41,10 @@ export function findPart(root, name, spec, scope, claimedByInner) {
       const el = id ? root.ownerDocument.getElementById(id) : null;
       hits = el ? [el] : [];
       scoped = false;
+    } else if ("labels" in f) {
+      // 이름표: within 부위(폼 조작부)의 <label for>·감싼 label. 연결 층이 아니라 브라우저가 이어 준 것을 그대로 쓴다
+      hits = box && "labels" in box && box.labels ? [.../** @type {any} */ (box).labels] : [];
+      scoped = false;
     } else if ("opener" in f) {
       hits = root.id ? [...root.ownerDocument.querySelectorAll(`[${f.opener}="${esc(root.id)}"]`)] : [];
       scoped = false;

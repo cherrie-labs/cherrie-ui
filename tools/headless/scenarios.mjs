@@ -46,6 +46,11 @@ export function observe() {
       const more = r.querySelector('.cherrie-multi-select__more');
       const clear = r.querySelector('button[aria-label="모두 지우기"]');
       return `${r.id}:${tags.join(',')}|more=${more && !more.hidden ? `${more.textContent}/${more.getAttribute('aria-label')}` : '-'}|${[...r.querySelectorAll('input[type=hidden]')].map(h => `${h.name}=${h.value}`).join(',')}|ph=${input ? input.getAttribute('placeholder') || '' : ''}|clear=${clear ? !clear.hidden : null}`;
+    }),
+    // Select: 원본 select 의 값과 트리거 글자(자리 글자 표시), 꺼짐
+    selects: [...document.querySelectorAll('select.cherrie-select')].map(sel => {
+      const t = document.getElementById(`${sel.id}-trigger`);
+      return `${sel.id}=${sel.value}|${t ? `${t.textContent.trim()}${t.querySelector('[data-placeholder]') ? '+ph' : ''}${t.disabled ? '+dis' : ''}|${t.getAttribute('aria-labelledby') ? 'named' : '-'}` : '-'}`;
     })
   };
 }
@@ -247,6 +252,31 @@ export const SCENARIOS = {
     ['꺼진 칸은 열리지 않는다', p => p.click('#ms-dis', { force: true })],
     ['읽기 전용 칸은 열리지 않는다', async p => { await p.click('#ms-ro'); await p.keyboard.press('ArrowDown'); await p.keyboard.press('Backspace'); }],
     ['틀 빈 곳을 누르면 입력 칸에 초점', p => p.click('#ms-err-root .cherrie-multi-select__control', { position: { x: 300, y: 10 } })]
+  ],
+  Select: [
+    ['처음: 열린 목록 견본(묶음·꺼진 항목·고른 표시)', () => {}, { shot: true }],
+    ['트리거를 누르면 고른 항목을 강조해 열린다(앞 목록은 닫힌다)', click('#sel-a-trigger'), { shot: true }],
+    ['↓', press('ArrowDown')],
+    ['↓ 끝에서 멈춘다', press('ArrowDown')],
+    ['Home', press('Home')],
+    ['Enter 로 고르면 닫히고 트리거에 초점', press('Enter')],
+    // 자판 밖 글자(한글 자모)는 Playwright 가 누를 수 없어 keydown 을 직접 낸다
+    ['닫힌 채 첫소리 ㅂ 을 치면 열리고 「보기 전용」', p => p.evaluate(() => document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'ㅂ', bubbles: true, cancelable: true })))],
+    ['Esc 로 닫기', press('Escape')],
+    ['Space 로 열기', press(' ')],
+    ['End 다음 Space 로 고르기', async p => { await p.keyboard.press('End'); await p.waitForTimeout(700); await p.keyboard.press(' '); }],
+    ['이름표를 누르면 트리거에 초점', click('label[for="sel-b"]')],
+    ['↑ 로 열면 고른 「선택해 주세요」 강조', press('ArrowUp')],
+    ['PageDown 은 끝까지', press('PageDown')],
+    ['Alt+↑ 는 고르고 닫는다', press('Alt+ArrowUp')],
+    ['묶음 목록: 누르면 열린다', click('#sel-d-trigger'), { shot: true }],
+    ['↓ 두 번(꺼진 항목은 건너뛴다)', async p => { await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowDown'); }],
+    ['마우스로 항목 위를 지나면 강조', p => p.hover('#sel-d-list [role="option"]')],
+    ['마우스로 고르기', p => p.click('#sel-d-list [role="option"]')],
+    ['트리거를 다시 누르면 열고, 또 누르면 닫는다', async p => { await p.click('#sel-d-trigger'); await p.click('#sel-d-trigger'); }],
+    ['바깥을 누르면 닫힌다', async p => { await p.click('#sel-a-trigger'); await p.mouse.click(1100, 850); }],
+    ['Tab 은 닫고 다음으로', async p => { await p.focus('#sel-a-trigger'); await p.keyboard.press('Enter'); await p.keyboard.press('Tab'); }],
+    ['꺼진 칸은 열리지 않는다', p => p.click('#sel-c-trigger', { force: true })]
   ],
   // 반대 검토에서 나온 경계 장면
   Edge: [

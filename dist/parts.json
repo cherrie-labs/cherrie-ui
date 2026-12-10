@@ -193,7 +193,7 @@
   ]
  },
  "size": {
-  "dist/armatura.min.css": 43032,
+  "dist/armatura.min.css": 43097,
   "dist/armatura.min.js": 120392,
   "dist/parts/tokens.min.css": 4259,
   "dist/parts/css/00-base.min.css": 1415,
@@ -265,7 +265,7 @@
   "dist/parts/css/section-summary.min.css": 860,
   "dist/parts/css/section.min.css": 361,
   "dist/parts/css/segmented.min.css": 1175,
-  "dist/parts/css/select.min.css": 618,
+  "dist/parts/css/select.min.css": 659,
   "dist/parts/css/selectable-card.min.css": 727,
   "dist/parts/css/sidebar.min.css": 920,
   "dist/parts/css/skeleton.min.css": 289,
