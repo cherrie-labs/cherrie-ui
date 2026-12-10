@@ -12,4 +12,4 @@
   .cherrie-time-input__option:hover { background: var(--cherrie-surface-hover); }
 }
 .cherrie-time-input__option[aria-selected="true"] { background: var(--cherrie-accent-soft); color: var(--cherrie-accent-text); font-weight: 600; }
-.cherrie-time-input__option[data-active] { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
+.cherrie-time-input__option[data-highlighted] { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }

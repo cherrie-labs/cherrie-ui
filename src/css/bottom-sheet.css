@@ -16,9 +16,9 @@
 /* 초점이 패널 자체로 갈 때(조작 요소가 없을 때) 윤곽을 그리지 않는다 */
 .cherrie-bottom-sheet__panel:focus { outline: none; }
 .cherrie-bottom-sheet[data-dragging] .cherrie-bottom-sheet__panel { transition: none; }
-.cherrie-bottom-sheet[data-state="closing"] { pointer-events: none; }
-.cherrie-bottom-sheet[data-state="closing"]::before { animation: cherrie-bs-fade-out var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
-.cherrie-bottom-sheet[data-state="closing"] .cherrie-bottom-sheet__panel { animation: cherrie-bs-out var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
+.cherrie-bottom-sheet[data-closing] { pointer-events: none; }
+.cherrie-bottom-sheet[data-closing]::before { animation: cherrie-bs-fade-out var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
+.cherrie-bottom-sheet[data-closing] .cherrie-bottom-sheet__panel { animation: cherrie-bs-out var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
 .cherrie-bottom-sheet__grabber {
   flex: none; display: grid; place-items: center; width: 100%; height: var(--cherrie-space-24); padding: 0; border: 0; border-radius: var(--cherrie-radius-xl) var(--cherrie-radius-xl) 0 0;
   background: transparent; cursor: grab; touch-action: none;
@@ -61,9 +61,9 @@
     border: 0; border-radius: var(--cherrie-radius-xl); translate: none; transition: none;
     animation: cherrie-bs-dialog-in var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out);
   }
-  .cherrie-bottom-sheet--adaptive[data-state="closing"] .cherrie-bottom-sheet__panel { animation: cherrie-bs-dialog-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
+  .cherrie-bottom-sheet--adaptive[data-closing] .cherrie-bottom-sheet__panel { animation: cherrie-bs-dialog-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
   .cherrie-bottom-sheet--adaptive::before { animation-duration: var(--cherrie-duration-fast); }
-  .cherrie-bottom-sheet--adaptive[data-state="closing"]::before { animation-duration: var(--cherrie-duration-quick); }
+  .cherrie-bottom-sheet--adaptive[data-closing]::before { animation-duration: var(--cherrie-duration-quick); }
   .cherrie-bottom-sheet--adaptive .cherrie-bottom-sheet__grabber { display: none; }
   .cherrie-bottom-sheet--adaptive .cherrie-bottom-sheet__head { padding-top: var(--cherrie-space-16); touch-action: auto; }
   .cherrie-bottom-sheet--adaptive .cherrie-bottom-sheet__body { padding-bottom: var(--cherrie-space-24); touch-action: auto; }

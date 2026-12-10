@@ -79,7 +79,7 @@
 
 /* 표시 */
 .cherrie-chart__bar { fill: var(--_c); transition: filter var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out); }
-.cherrie-chart__bar[data-active] { filter: brightness(1.14) saturate(1.05); }
+.cherrie-chart__bar[data-highlighted] { filter: brightness(1.14) saturate(1.05); }
 .cherrie-chart__line { fill: none; stroke: var(--_c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .cherrie-chart__area { fill: var(--_c); fill-opacity: 0.1; stroke: none; }
 .cherrie-chart__dot { fill: var(--_c); stroke: var(--_surface); stroke-width: 2; }

@@ -66,7 +66,7 @@ td > .cherrie-calendar__day[aria-disabled="true"] {
 }
 /* 날마다 표시(Cherrie.calendar.mark): 개수만큼 점 1~3개. 정확한 수는 낭독 문구가 말한다 */
 td[data-mark] { --_mark: var(--cherrie-accent); }
-td[data-mark][data-selected] { --_mark: var(--cherrie-text-on-accent); }
+td[data-mark][aria-selected="true"]:where(:not([data-range="middle"])) { --_mark: var(--cherrie-text-on-accent); }
 td[data-mark] > .cherrie-calendar__day::after {
   content: ""; position: absolute; left: 50%; bottom: 4px; width: 4px; height: 4px; border-radius: 50%;
   background: var(--_mark); translate: -50% 0;
@@ -76,9 +76,9 @@ td[data-mark="3"] > .cherrie-calendar__day::after { box-shadow: -6px 0 0 var(--_
 .cherrie-calendar__day:focus-visible, .cherrie-calendar__pick:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; z-index: 1; }
 
 /* 선택 */
-td[data-selected] > .cherrie-calendar__day { background: var(--cherrie-accent); color: var(--cherrie-text-on-accent); border-color: var(--cherrie-accent); }
-@media (hover: hover) { td[data-selected] > .cherrie-calendar__day:hover:not([aria-disabled="true"]) { background: var(--cherrie-accent-hover); } }
-td[data-selected] > .cherrie-calendar__day:active:not([aria-disabled="true"]) { background: var(--cherrie-accent-pressed); }
+td[aria-selected="true"]:where(:not([data-range="middle"])) > .cherrie-calendar__day { background: var(--cherrie-accent); color: var(--cherrie-text-on-accent); border-color: var(--cherrie-accent); }
+@media (hover: hover) { td[aria-selected="true"]:where(:not([data-range="middle"])) > .cherrie-calendar__day:hover:not([aria-disabled="true"]) { background: var(--cherrie-accent-hover); } }
+td[aria-selected="true"]:where(:not([data-range="middle"])) > .cherrie-calendar__day:active:not([aria-disabled="true"]) { background: var(--cherrie-accent-pressed); }
 
 /* 범위: 칸 바탕이 띠가 되고, 시작·끝은 속이 찬 날로 띠 끝을 막는다 */
 td[data-range="middle"] { background: var(--cherrie-accent-soft); }
@@ -114,7 +114,7 @@ td[data-preview][data-range="end"] > .cherrie-calendar__day { background: var(--
 /* 꺼짐 */
 .cherrie-calendar[aria-disabled="true"] { pointer-events: none; }
 .cherrie-calendar[aria-disabled="true"] .cherrie-calendar__day { color: var(--cherrie-text-disabled); }
-.cherrie-calendar[aria-disabled="true"] td[data-selected] > .cherrie-calendar__day { background: var(--cherrie-surface-sunken); border-color: var(--cherrie-border); }
+.cherrie-calendar[aria-disabled="true"] td[aria-selected="true"]:where(:not([data-range="middle"])) > .cherrie-calendar__day { background: var(--cherrie-surface-sunken); border-color: var(--cherrie-border); }
 
 /* 달 넘김: 페이지 슬라이드. 들어오는 쪽은 distance-base 옆에서 blur-medium 로 흐릿하게 시작하고, 나가는 쪽은 반대로 빠진다 */
 .cherrie-calendar__enter[data-dir="next"] { animation: cherrie-calendar-in-next var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out); }

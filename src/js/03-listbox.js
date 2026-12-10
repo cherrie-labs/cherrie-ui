@@ -176,11 +176,11 @@
     }
 
     function setActive(i, scroll) {
-      if (active >= 0 && rows[active]) rows[active].el.removeAttribute("data-active");
+      if (active >= 0 && rows[active]) rows[active].el.removeAttribute("data-highlighted");
       active = i;
       if (i < 0 || !rows[i]) { active = -1; input.removeAttribute("aria-activedescendant"); return; }
       const n = rows[i].el;
-      n.setAttribute("data-active", "");
+      n.setAttribute("data-highlighted", "");
       input.setAttribute("aria-activedescendant", n.id);
       if (scroll !== false) {
         const top = n.offsetTop, bottom = top + n.offsetHeight;

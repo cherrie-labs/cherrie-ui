@@ -21,7 +21,7 @@
   function show(idOrEl) {
     const el = Cherrie.byId(idOrEl);
     if (!el) return;
-    el.removeAttribute("data-state");
+    el.removeAttribute("data-closing");
     el.hidden = false;
   }
 

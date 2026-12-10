@@ -188,7 +188,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Compose
 보내기 대신 멈추기
 
 ```html
-<form class="cherrie-composer" data-cherrie="composer" data-state="streaming">
+<form class="cherrie-composer" data-cherrie="composer" data-status="streaming">
   <textarea class="cherrie-composer__input" rows="1" placeholder="답을 기다리는 중에도 다음 글을 쓸 수 있습니다" aria-label="질문"></textarea>
   <div class="cherrie-composer__bar">
     <div class="cherrie-composer__tools"></div>

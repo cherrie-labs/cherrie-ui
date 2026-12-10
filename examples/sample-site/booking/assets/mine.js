@@ -94,7 +94,7 @@ App.boot((data, view) => {
         '<div class="cherrie-dialog__head"><h2 class="cherrie-dialog__title" id="dlg-change-t">시간 바꾸기</h2><button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>' +
         '<div class="cherrie-dialog__body cherrie-stack cherrie-stack--group" id="change-body"></div>' +
         '<div class="cherrie-dialog__foot"><button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close>돌아가기</button><button type="submit" class="cherrie-btn cherrie-btn--primary">시간 바꾸기</button></div></form></dialog>' +
-      '<dialog class="cherrie-overlay cherrie-overlay--sheet" id="dlg-cancel" data-cherrie="dialog" aria-labelledby="dlg-cancel-t" aria-describedby="cancel-body"><div class="cherrie-dialog">' +
+      '<dialog class="cherrie-overlay cherrie-overlay--sheet" id="dlg-cancel" data-cherrie="dialog" role="alertdialog" aria-labelledby="dlg-cancel-t" aria-describedby="cancel-body"><div class="cherrie-dialog">' +
         '<div class="cherrie-dialog__head"><h2 class="cherrie-dialog__title" id="dlg-cancel-t">예약을 취소할까요?</h2><button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>' +
         '<div class="cherrie-dialog__body cherrie-stack cherrie-stack--group" id="cancel-body"></div>' +
         '<div class="cherrie-dialog__foot"><button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus>돌아가기</button><button type="button" class="cherrie-btn cherrie-btn--danger" id="cancel-go">예약 취소</button></div></div></dialog>' +

@@ -229,7 +229,7 @@ try {
         `el => [...el.querySelectorAll('.cherrie-date-range-input__field')].map(i => i.value + ':' + i.getAttribute('aria-invalid')).concat(el.querySelector('.cherrie-date-range-input__box').nextElementSibling.className)`],
       ['TimeInput', '[data-cherrie~="time-input"]', `el => { const i = el.querySelector('input.cherrie-input'); i.value = '25:70'; Cherrie.timeInput.get(el).validate(); }`,
         `el => [el.querySelector('input.cherrie-input').value, el.querySelector('input.cherrie-input').getAttribute('aria-invalid')]`],
-      ['Timer', '[data-cherrie~="timer"]', `el => { el.querySelector('[data-timer-action="toggle"]').click(); }`, `el => el.getAttribute('data-state')`],
+      ['Timer', '[data-cherrie~="timer"]', `el => { el.querySelector('[data-timer-action="toggle"]').click(); }`, `el => el.getAttribute("data-status")`],
       ['TableOfContents', '[data-cherrie~="toc"][aria-label="이 쪽 목차 (접힘)"]', `el => { Cherrie.toc.open(el); }`, `el => [el.hasAttribute('data-open'), el.querySelector('.cherrie-toc__toggle').getAttribute('aria-expanded')].join()`],
       ['Example', '#pv-open', `el => { Cherrie.example.code(el, true); Cherrie.example.set(el, { theme: 'light', width: 'wide' }); }`,
         `el => [JSON.stringify(Cherrie.example.state(el)), el.querySelector('.cherrie-example__toggle').getAttribute('aria-expanded'), el.querySelectorAll('.cherrie-example__code').length]`],

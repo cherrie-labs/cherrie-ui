@@ -26,12 +26,12 @@
 
 .cherrie-stepper__step[aria-current="step"] .cherrie-stepper__marker { border-color: var(--cherrie-accent); border-width: 2px; color: var(--cherrie-accent-text); }
 .cherrie-stepper__step[aria-current="step"] .cherrie-stepper__title { color: var(--cherrie-text); font-weight: 600; }
-.cherrie-stepper__step[data-state="done"] .cherrie-stepper__marker { background: var(--cherrie-accent); border-color: var(--cherrie-accent); color: var(--cherrie-text-on-accent); }
-.cherrie-stepper__step[data-state="done"] .cherrie-stepper__num { opacity: 0; }
-.cherrie-stepper__step[data-state="done"] .cherrie-stepper__check { opacity: 1; }
-.cherrie-stepper__step[data-state="done"] .cherrie-stepper__check path { stroke-dashoffset: 0; }
-.cherrie-stepper__step[data-state="done"]::after { background: var(--cherrie-accent); }
-.cherrie-stepper__step[data-state="done"] .cherrie-stepper__title { color: var(--cherrie-text); }
+.cherrie-stepper__step[data-status="done"] .cherrie-stepper__marker { background: var(--cherrie-accent); border-color: var(--cherrie-accent); color: var(--cherrie-text-on-accent); }
+.cherrie-stepper__step[data-status="done"] .cherrie-stepper__num { opacity: 0; }
+.cherrie-stepper__step[data-status="done"] .cherrie-stepper__check { opacity: 1; }
+.cherrie-stepper__step[data-status="done"] .cherrie-stepper__check path { stroke-dashoffset: 0; }
+.cherrie-stepper__step[data-status="done"]::after { background: var(--cherrie-accent); }
+.cherrie-stepper__step[data-status="done"] .cherrie-stepper__title { color: var(--cherrie-text); }
 
 .cherrie-stepper--vertical { flex-direction: column; }
 .cherrie-stepper--vertical .cherrie-stepper__step {

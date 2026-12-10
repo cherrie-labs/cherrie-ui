@@ -90,7 +90,6 @@
 
     function request() {
       loading = true;
-      root.setAttribute("data-loading", "");
       root.setAttribute("aria-busy", "true");
       if (lb.isOpen()) renderList();
       root.dispatchEvent(new CustomEvent("cherrie-combobox:query", { bubbles: true, detail: { q: query() } }));
@@ -142,7 +141,7 @@
       if (isAsync) {
         clearTimeout(timer);
         loading = true;
-        root.setAttribute("data-loading", "");
+        root.setAttribute("aria-busy", "true");
         if (!lb.isOpen()) lb.open(); else renderList();
         timer = setTimeout(request, debounceMs);
       } else if (lb.isOpen()) renderList();
@@ -195,14 +194,12 @@
       setOptions(list) {
         options = (list || []).slice();
         loading = false;
-        root.removeAttribute("data-loading");
         root.removeAttribute("aria-busy");
         if (lb.isOpen()) renderList();
       },
       setLoading(on) {
         loading = !!on;
-        if (on) { root.setAttribute("data-loading", ""); root.setAttribute("aria-busy", "true"); }
-        else { root.removeAttribute("data-loading"); root.removeAttribute("aria-busy"); }
+        if (on) root.setAttribute("aria-busy", "true"); else root.removeAttribute("aria-busy");
         if (lb.isOpen()) renderList();
       },
       setValue(value, label) {

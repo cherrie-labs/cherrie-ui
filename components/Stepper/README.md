@@ -13,7 +13,7 @@
 
 ```html
 <ol class="cherrie-stepper" data-cherrie="stepper">
-  <li class="cherrie-stepper__step" data-state="done">
+  <li class="cherrie-stepper__step" data-status="done">
     <span class="cherrie-stepper__marker">
       <span class="cherrie-stepper__num" aria-hidden="true">1</span>
       <svg class="cherrie-stepper__check" viewBox="0 0 24 24" aria-hidden="true">
@@ -31,7 +31,7 @@
 ```
 
 - 가로가 기본이고, `cherrie-stepper--vertical`을 더하면 세로다.
-- 끝난 단계는 `data-state="done"`: `accent` 채움 원에 체크, 뒤따르는 선도 `accent`다. 현재 단계는 `aria-current="step"`: `accent` 테두리와 `accent-text` 번호. 앞으로의 단계는 `border-strong` 테두리와 `text-3` 번호다.
+- 끝난 단계는 `data-status="done"`: `accent` 채움 원에 체크, 뒤따르는 선도 `accent`다. 현재 단계는 `aria-current="step"`: `accent` 테두리와 `accent-text` 번호. 앞으로의 단계는 `border-strong` 테두리와 `text-3` 번호다.
 - 각 단계 이름 곁의 `cherrie-stepper__status`는 화면 낭독기에만 읽히는 상태 글자다. 스크립트가 함께 갱신한다. 문구는 기본이 「완료」「진행 중」「예정」이고, 루트에 `data-label-done`·`data-label-current`·`data-label-upcoming`을 달면 그 문구로 바꾼다(예: `data-label-upcoming="대기"`). 마크업의 처음 글자와 `set`이 쓰는 글자를 같은 속성에서 읽는다.
 
 ## 행동
@@ -58,7 +58,7 @@
 
 ```html
 <ol class="cherrie-stepper" style="inline-size: min(100%, 320px)">
-  <li class="cherrie-stepper__step" data-state="done">
+  <li class="cherrie-stepper__step" data-status="done">
     <span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">1</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
     <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">계정 만들기</span></span>
   </li>
@@ -81,11 +81,11 @@
 
 ```html
 <ol class="cherrie-stepper" style="inline-size: min(100%, 320px)">
-  <li class="cherrie-stepper__step" data-state="done">
+  <li class="cherrie-stepper__step" data-status="done">
     <span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">1</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
     <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">약관</span></span>
   </li>
-  <li class="cherrie-stepper__step" data-state="done">
+  <li class="cherrie-stepper__step" data-status="done">
     <span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">2</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
     <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">계정</span></span>
   </li>

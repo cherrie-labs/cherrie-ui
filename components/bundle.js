@@ -120,16 +120,16 @@ const Cherrie = (() => {
   }
 
   /* 나가는 움직임을 끝까지 보여 준 뒤 done 을 부른다.
-     el 에 data-state="closing" 을 걸고, CSS 의 animation 이 끝나면 지운다. 움직임 줄이기면 바로 끝낸다. */
+     el 에 data-closing 을 걸고, CSS 의 animation 이 끝나면 지운다. 움직임 줄이기면 바로 끝낸다. */
   function leave(el, done) {
     if (reducedMotion()) { done && done(); return; }
-    el.setAttribute("data-state", "closing");
+    el.setAttribute("data-closing", "");
     let finished = false;
     function end() {
       if (finished) return;
       finished = true;
       el.removeEventListener("animationend", end);
-      el.removeAttribute("data-state");
+      el.removeAttribute("data-closing");
       done && done();
     }
     el.addEventListener("animationend", end);
@@ -154,7 +154,7 @@ const Cherrie = (() => {
   const modals = []; // 열린 모달, 아래부터(최상위 층의 쌓임 순서)
   function modalOpen(dlg) {
     if (!dlg || dlg.open) return false;
-    dlg.removeAttribute("data-state");
+    dlg.removeAttribute("data-closing");
     dlg.showModal();
     modals.push(dlg);
     dlg.addEventListener("close", function off() {
@@ -174,7 +174,7 @@ const Cherrie = (() => {
     return null;
   }
   function modalClose(dlg, done) {
-    if (!dlg || !dlg.open || dlg.getAttribute("data-state") === "closing") return false;
+    if (!dlg || !dlg.open || dlg.hasAttribute("data-closing")) return false;
     leave(dlg, () => { if (dlg.open) dlg.close(); done && done(); });
     return true;
   }
@@ -827,11 +827,11 @@ window.Cherrie = Cherrie;
     }
 
     function setActive(i, scroll) {
-      if (active >= 0 && rows[active]) rows[active].el.removeAttribute("data-active");
+      if (active >= 0 && rows[active]) rows[active].el.removeAttribute("data-highlighted");
       active = i;
       if (i < 0 || !rows[i]) { active = -1; input.removeAttribute("aria-activedescendant"); return; }
       const n = rows[i].el;
-      n.setAttribute("data-active", "");
+      n.setAttribute("data-highlighted", "");
       input.setAttribute("aria-activedescendant", n.id);
       if (scroll !== false) {
         const top = n.offsetTop, bottom = top + n.offsetHeight;
@@ -1341,7 +1341,7 @@ window.Cherrie = Cherrie;
   function show(idOrEl) {
     const el = Cherrie.byId(idOrEl);
     if (!el) return;
-    el.removeAttribute("data-state");
+    el.removeAttribute("data-closing");
     el.hidden = false;
   }
 
@@ -1800,7 +1800,7 @@ window.Cherrie = Cherrie;
         } else sel = iso === st.value;
         const ariaSel = isRange() ? !!(kind && !pv) : sel;
         td.setAttribute("aria-selected", ariaSel ? "true" : "false");
-        sel ? td.setAttribute("data-selected", "") : td.removeAttribute("data-selected");
+        td.toggleAttribute("data-selected", ariaSel);
         kind ? td.setAttribute("data-range", kind) : td.removeAttribute("data-range");
         pv ? td.setAttribute("data-preview", "") : td.removeAttribute("data-preview");
         const dis = disabledISO(iso);
@@ -3093,8 +3093,8 @@ window.Cherrie = Cherrie;
 
       return {
         count: ents.length,
-        apply(i) { ents.forEach((en, k) => { en.nodes.forEach(nd => { if (k === i) nd.setAttribute("data-active", ""); else nd.removeAttribute("data-active"); }); }); },
-        clear() { ents.forEach(en => { en.nodes.forEach(nd => { nd.removeAttribute("data-active"); }); }); },
+        apply(i) { ents.forEach((en, k) => { en.nodes.forEach(nd => { if (k === i) nd.setAttribute("data-highlighted", ""); else nd.removeAttribute("data-highlighted"); }); }); },
+        clear() { ents.forEach(en => { en.nodes.forEach(nd => { nd.removeAttribute("data-highlighted"); }); }); },
         describe(i) {
           const en = ents[i], row = rows[en.band];
           if (!stackMode) {
@@ -3394,7 +3394,7 @@ window.Cherrie = Cherrie;
     }
     function submit() {
       const text = ta.value.trim();
-      if (!text || root.getAttribute("aria-disabled") === "true" || root.getAttribute("data-state") === "streaming") return;
+      if (!text || root.getAttribute("aria-disabled") === "true" || root.getAttribute("data-status") === "streaming") return;
       const ev = new CustomEvent("cherrie-composer:send", { bubbles: true, cancelable: true, detail: { text: text } });
       if (!root.dispatchEvent(ev)) return; // 소비자가 막으면(예: 검증 실패) 쓴 글을 지우지 않는다
       ta.value = "";
@@ -3425,7 +3425,7 @@ window.Cherrie = Cherrie;
   function setStreaming(idOrEl, on) {
     const root = Cherrie.byId(idOrEl);
     if (!root) return;
-    if (on) root.setAttribute("data-state", "streaming"); else root.removeAttribute("data-state");
+    if (on) root.setAttribute("data-status", "streaming"); else root.removeAttribute("data-status");
     const send = root.querySelector(".cherrie-composer__send");
     if (send) send.disabled = on || !root.querySelector(".cherrie-composer__input").value.trim();
   }
@@ -3445,7 +3445,7 @@ window.Cherrie = Cherrie;
     const panel = Cherrie.byId(idOrEl);
     if (!panel || !panel.hidden) return;
     openers.set(panel, document.activeElement);
-    panel.removeAttribute("data-state");
+    panel.removeAttribute("data-closing");
     panel.hidden = false;
     launchersFor(panel).forEach((b) => { b.setAttribute("aria-expanded", "true"); });
     const first = panel.querySelector(".cherrie-composer__input") || panel.querySelector(Cherrie.focus.selector);
@@ -3826,7 +3826,6 @@ window.Cherrie = Cherrie;
 
     function request() {
       loading = true;
-      root.setAttribute("data-loading", "");
       root.setAttribute("aria-busy", "true");
       if (lb.isOpen()) renderList();
       root.dispatchEvent(new CustomEvent("cherrie-combobox:query", { bubbles: true, detail: { q: query() } }));
@@ -3878,7 +3877,7 @@ window.Cherrie = Cherrie;
       if (isAsync) {
         clearTimeout(timer);
         loading = true;
-        root.setAttribute("data-loading", "");
+        root.setAttribute("aria-busy", "true");
         if (!lb.isOpen()) lb.open(); else renderList();
         timer = setTimeout(request, debounceMs);
       } else if (lb.isOpen()) renderList();
@@ -3931,14 +3930,12 @@ window.Cherrie = Cherrie;
       setOptions(list) {
         options = (list || []).slice();
         loading = false;
-        root.removeAttribute("data-loading");
         root.removeAttribute("aria-busy");
         if (lb.isOpen()) renderList();
       },
       setLoading(on) {
         loading = !!on;
-        if (on) { root.setAttribute("data-loading", ""); root.setAttribute("aria-busy", "true"); }
-        else { root.removeAttribute("data-loading"); root.removeAttribute("aria-busy"); }
+        if (on) root.setAttribute("aria-busy", "true"); else root.removeAttribute("aria-busy");
         if (lb.isOpen()) renderList();
       },
       setValue(value, label) {
@@ -4346,7 +4343,7 @@ window.Cherrie = Cherrie;
       if (!sub) return;
       if (openSub && openSub.item === item) { if (focusFirst) focusAt(sub, 0); return; }
       hideSub(false);
-      sub.removeAttribute("data-state");
+      sub.removeAttribute("data-closing");
       sub.hidden = false;
       item.setAttribute("aria-expanded", "true");
       placeSub(item, sub);
@@ -7766,15 +7763,18 @@ window.Cherrie = Cherrie;
 /* Dialog — <dialog class="cherrie-overlay"> 를 모달로 연다. 바깥 비활성·포커스 가두기·연 요소로 복귀·Esc 는 브라우저가 한다.
    여는 단추 data-cherrie-open="id", 닫는 단추 data-cherrie-close, 막을 누르면 닫힌다. */
 (() => {
+  /* 서랍 여부는 클래스가 아니라 data-cherrie="drawer" 로 가른다(drawer.js 와 같은 기준) */
+  function isDrawerEl(el) { return /(^|\s)drawer(\s|$)/.test(el.getAttribute("data-cherrie") || ""); }
+
   function isDialog(el) {
-    return !!el && el.tagName === "DIALOG" && el.classList.contains("cherrie-overlay") && !el.classList.contains("cherrie-overlay--drawer");
+    return !!el && el.tagName === "DIALOG" && el.classList.contains("cherrie-overlay") && !isDrawerEl(el);
   }
 
   function panelOf(dlg) { return dlg.querySelector(".cherrie-dialog") || dlg; }
 
   /* 첫 초점: data-autofocus·autofocus → (위험 확인이면) 바닥의 안전한 단추 → 본문 첫 조작부 → 바닥 첫 조작부 → 대화상자 자체.
      머리의 닫기(X)는 건너뛴다. 브라우저는 첫 조작부(대개 닫기 X)로 보내므로 열고 나서 다시 옮긴다.
-     위험 확인 = role="alertdialog" 이거나 위험 단추(.cherrie-btn--danger)가 있는 대화상자 */
+     위험 확인 = role="alertdialog" 인 대화상자. 안전한 단추 = 바닥의 첫 닫기 단추(취소), 없으면 바닥의 첫 단추 */
   function firstFocus(dlg) {
     const panel = panelOf(dlg);
     const marked = panel.querySelector("[data-autofocus],[autofocus]");
@@ -7782,9 +7782,9 @@ window.Cherrie = Cherrie;
     const usable = el => !el.disabled && el.type !== "hidden" && !el.closest("[hidden]") && !el.matches(".cherrie-dialog__close");
     const pick = (root, sel) => root ? [...root.querySelectorAll(sel)].find(usable) : null;
     const foot = panel.querySelector(".cherrie-dialog__foot");
-    const risky = panel.getAttribute("role") === "alertdialog" || !!panel.querySelector(".cherrie-btn--danger");
+    const risky = dlg.getAttribute("role") === "alertdialog" || panel.getAttribute("role") === "alertdialog";
     if (risky) {
-      const safe = pick(foot, ".cherrie-btn:not(.cherrie-btn--danger):not(.cherrie-btn--primary)") || pick(foot, "[data-cherrie-close]:not(.cherrie-btn--danger)");
+      const safe = pick(foot, "[data-cherrie-close]") || pick(foot, "button");
       if (safe) return safe;
     }
     const found = pick(panel.querySelector(".cherrie-dialog__body"), Cherrie.focus.selector) ||
@@ -8808,7 +8808,7 @@ window.Cherrie = Cherrie;
   function setState(root, state, message) {
     const p = parts(root);
     if (!p.box) return;
-    root.setAttribute("data-state", state);
+    root.setAttribute("data-status", state);
     const err = errorBox(p.box);
     if (state === "idle") {
       p.box.hidden = true; err.hidden = true;
@@ -8849,9 +8849,9 @@ window.Cherrie = Cherrie;
       }
     }
     function onKey(e) {
-      if (e.key === "Escape" && root.getAttribute("data-state") === "confirm") { e.preventDefault(); setState(root, "idle"); }
+      if (e.key === "Escape" && root.getAttribute("data-status") === "confirm") { e.preventDefault(); setState(root, "idle"); }
     }
-    root.setAttribute("data-state", "idle");
+    root.setAttribute("data-status", "idle");
     root.addEventListener("click", onClick);
     root.addEventListener("keydown", onKey);
     return function cleanup() { root.removeEventListener("click", onClick); root.removeEventListener("keydown", onKey); };
@@ -9376,10 +9376,10 @@ window.Cherrie = Cherrie;
       refreshPanels();
       if (focusTab) (isD ? tabD : tabS).focus();
     }
-    /* state: idle(아직 안 그림) · loading · drawn · error. 바깥(캡처 도구·시험)이 그리기가 끝났는지 알 수 있게 data-state 로도 둔다 */
+    /* state: idle(아직 안 그림) · loading · drawn · error. 바깥(캡처 도구·시험)이 그리기가 끝났는지 알 수 있게 data-status 로도 둔다 */
     function refreshPanels() {
       const isD = view === "diagram";
-      root.setAttribute("data-state", state);
+      root.setAttribute("data-status", state);
       wait.hidden = !(isD && (state === "idle" || state === "loading"));
       viewport.hidden = !(isD && state === "drawn");
       err.hidden = !(isD && state === "error");
@@ -11123,12 +11123,12 @@ window.Cherrie = Cherrie;
     function owner() { return mode === "sheet" ? sheetList : trigger; }
     function box() { return mode === "sheet" ? sheetList : list; }
     function setActive(i) {
-      if (active >= 0 && rows[active]) rows[active].el.removeAttribute("data-active");
+      if (active >= 0 && rows[active]) rows[active].el.removeAttribute("data-highlighted");
       active = i;
       const host = owner();
       if (i < 0 || !rows[i]) { active = -1; host.removeAttribute("aria-activedescendant"); return; }
       const n = rows[i].el;
-      n.setAttribute("data-active", "");
+      n.setAttribute("data-highlighted", "");
       host.setAttribute("aria-activedescendant", n.id);
       const b = box(), top = n.offsetTop, bottom = top + n.offsetHeight;
       if (top < b.scrollTop) b.scrollTop = top - 4;
@@ -11547,7 +11547,7 @@ window.Cherrie = Cherrie;
     index = Math.max(0, Math.min(list.length, index));
     list.forEach((s, i) => {
       const kind = i < index ? "done" : i === index ? "current" : "upcoming";
-      if (kind === "done") s.setAttribute("data-state", "done"); else s.removeAttribute("data-state");
+      if (kind === "done") s.setAttribute("data-status", "done"); else s.removeAttribute("data-status");
       if (kind === "current") s.setAttribute("aria-current", "step"); else s.removeAttribute("aria-current");
       const st = s.querySelector(".cherrie-stepper__status");
       if (st) st.textContent = ` (${label(el, kind)})`;
@@ -12310,10 +12310,10 @@ window.Cherrie = Cherrie;
     }
     function options() { return [].slice.call(list.children); }
     function setActive(li, scroll) {
-      if (active) active.removeAttribute("data-active");
+      if (active) active.removeAttribute("data-highlighted");
       active = li || null;
       if (active) {
-        active.setAttribute("data-active", "");
+        active.setAttribute("data-highlighted", "");
         input.setAttribute("aria-activedescendant", active.id);
         if (scroll !== false) {
           const top = active.offsetTop, bottom = top + active.offsetHeight;
@@ -12523,7 +12523,7 @@ window.Cherrie = Cherrie;
     }
 
     function sync() {
-      el.setAttribute("data-state", inst.state);
+      el.setAttribute("data-status", inst.state);
       el.querySelectorAll("[data-timer-when]").forEach(n => {
         n.hidden = !(n.getAttribute("data-timer-when") || "").split(/\s+/).includes(inst.state);
       });
@@ -13335,7 +13335,7 @@ window.Cherrie = Cherrie;
     li.appendChild(rm);
 
     if (error) {
-      li.setAttribute("data-state", "error");
+      li.setAttribute("data-status", "error");
       const msg = document.createElement("p");
       msg.className = "cherrie-upload__error";
       msg.textContent = error;
@@ -13361,7 +13361,7 @@ window.Cherrie = Cherrie;
   function syncValidity(root) {
     const input = root.querySelector(".cherrie-upload__input");
     if (!input || !root.hasAttribute("data-required")) return;
-    const ok = root.querySelectorAll('.cherrie-upload__item:not([data-state="error"]):not([data-state="closing"])').length;
+    const ok = root.querySelectorAll('.cherrie-upload__item:not([data-status="error"]):not([data-closing])').length;
     input.setCustomValidity(ok ? "" : input.getAttribute("data-error-missing") || "파일을 하나 이상 올려 주세요.");
     if (ok && input.getAttribute("aria-invalid") === "true") {
       input.removeAttribute("aria-invalid");
@@ -13372,7 +13372,7 @@ window.Cherrie = Cherrie;
   }
 
   function remove(root, li, file) {
-    li.setAttribute("data-state", "closing");
+    li.setAttribute("data-closing", "");
     syncValidity(root);
     Cherrie.motion.leave(li, () => {
       if (li.parentNode) li.parentNode.removeChild(li);
@@ -13459,7 +13459,7 @@ window.Cherrie = Cherrie;
       if (!row) return;
       const bar = row.querySelector(".cherrie-progress");
       if (bar) bar.parentNode.removeChild(bar);
-      row.setAttribute("data-state", "error");
+      row.setAttribute("data-status", "error");
       syncValidity(row.closest(".cherrie-upload"));
       let msg = row.querySelector(".cherrie-upload__error");
       if (!msg) { msg = document.createElement("p"); msg.className = "cherrie-upload__error"; row.appendChild(msg); }

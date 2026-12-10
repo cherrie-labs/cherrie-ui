@@ -30,8 +30,8 @@
   padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
   animation: cherrie-mobile-menu-in var(--cherrie-duration-slow) var(--cherrie-ease-smooth-out);
 }
-.cherrie-mobile-menu[data-state="closing"] { pointer-events: none; }
-.cherrie-mobile-menu[data-state="closing"] .cherrie-mobile-menu__panel { animation: cherrie-mobile-menu-out var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
+.cherrie-mobile-menu[data-closing] { pointer-events: none; }
+.cherrie-mobile-menu[data-closing] .cherrie-mobile-menu__panel { animation: cherrie-mobile-menu-out var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
 .cherrie-mobile-menu__head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--cherrie-space-12); height: var(--cherrie-bar); padding-inline: var(--cherrie-space-16); border-bottom: 1px solid var(--cherrie-border); }
 .cherrie-mobile-menu__title { margin: 0; font: 600 var(--cherrie-type-heading-3-size)/var(--cherrie-type-heading-3-line) var(--cherrie-font-display); letter-spacing: -0.01em; }
 /* 시작선 하나: 본문 좌우 여백 16px 이 글자·입력 칸의 시작선이다. 눌리는 행(목록·트리)은 안쪽 여백(8px)만큼 음수 여백으로 밖으로 내어

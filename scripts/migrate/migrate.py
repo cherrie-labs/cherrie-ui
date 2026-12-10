@@ -23,6 +23,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import states as state_rules
+
 HERE = Path(__file__).resolve().parent
 DEFAULT_RULES = HERE / "rules.json"
 SKIP_DIRS = {".git", "node_modules", "vendor", "out", "__pycache__"}
@@ -70,6 +72,7 @@ class Rules:
             re.compile(r"(?<=layer )" + frm + r"(?![\w-]|\.[a-z])"),
             re.compile(r"(?<=layer\()" + frm + r"(?=\))"),
         ]
+        self.state = state_rules.StateRules(data["state"]) if "state" in data else None
         glob = data["global"]
         self.global_to = glob["to"]
         g = re.escape(glob["from"])
@@ -161,6 +164,12 @@ def convert(text, rules, prefix_all=False):
         out = sub(rx, rules.layer_to, "layer", out)
     for rx in rules.global_res:
         out = sub(rx, rules.global_to, "global", out)
+    if rules.state:
+        out, state_counts = state_rules.convert_states(out, rules.state)
+        counts.update(state_counts)
+        for name, n in state_rules.notices(out, rules.state).items():
+            for _ in range(n):
+                note("상태 속성(rules.json state.notify 참고): " + rules.state.notify[name], name)
     return out, counts, unknown, notes
 
 

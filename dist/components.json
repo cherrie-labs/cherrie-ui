@@ -724,10 +724,15 @@
       "zz-reduced-motion.css"
     ],
     "js": [
+      "01-icons.js",
+      "02-format.js",
       "dialog.js",
+      "drawer.js",
       "segmented.js"
     ],
     "icons": [
+      "arrow-left",
+      "trash",
       "x"
     ]
   },
@@ -2569,7 +2574,10 @@
       "zz-reduced-motion.css"
     ],
     "js": [
+      "01-icons.js",
+      "02-format.js",
       "dialog.js",
+      "drawer.js",
       "mobile-nav.js",
       "segmented.js",
       "top-nav.js"
@@ -2580,6 +2588,7 @@
       "caret-right",
       "image",
       "list",
+      "trash",
       "upload-simple",
       "x"
     ]

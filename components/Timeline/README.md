@@ -31,7 +31,7 @@
 
 ## 움직임
 
-- 새 항목이 위에 들어올 때 `data-state="new"`를 단다. `duration-very-slow`, `ease-smooth-out`으로 `distance-medium` 아래에서 `blur-medium`과 함께 드러난다.
+- 새 항목이 위에 들어올 때 `data-status="new"`를 단다. `duration-very-slow`, `ease-smooth-out`으로 `distance-medium` 아래에서 `blur-medium`과 함께 드러난다.
 - 한꺼번에 들어오면 `--_i`(0, 1, 2 …)를 주어 항목마다 `duration-stagger`씩 늦춘다.
 
 ## 소비자가 주는 것

@@ -1626,5 +1626,54 @@
  "global": {
   "from": "Armatura",
   "to": "Cherrie"
+ },
+ "state": {
+  "$comment": "상태 속성 규칙(0.2 2단계). scripts/migrate/states.py 가 읽는다. 자동으로 바꾸는 꼴만 여기 적고, 나머지는 notify 로 알린다.",
+  "closing": {
+   "from": "data-state=\"closing\"",
+   "to": "data-closing",
+   "note": "닫는 중은 값 없는 속성이다. setAttribute(\"data-state\", \"closing\") 도 setAttribute(\"data-closing\", \"\") 로 바꾼다."
+  },
+  "status": {
+   "from": "data-state",
+   "to": "data-status",
+   "values": [
+    "done",
+    "current",
+    "blocked",
+    "new",
+    "error",
+    "streaming",
+    "idle",
+    "confirm",
+    "loading",
+    "drawn",
+    "running",
+    "paused",
+    "ended"
+   ],
+   "note": "값이 있는 진행 단계는 data-status 로 옮긴다. 목록에 없는 값은 바꾸지 않고 알린다."
+  },
+  "rename": [
+   {
+    "from": "data-active",
+    "to": "data-highlighted",
+    "note": "키보드로 강조한 항목. 목록 상자·Select·Combobox·시간 입력·차트 막대."
+   }
+  ],
+  "notify": [
+   {
+    "pattern": "data-state",
+    "reason": "값이 closing·진행 단계 목록에 없거나, 코드가 속성 이름만 읽고 지우는 꼴이다. data-closing(닫는 중)과 data-status(진행 단계)로 직접 나눈다."
+   },
+   {
+    "pattern": "data-loading",
+    "reason": "data-loading 은 없어졌다. 마크업과 스크립트는 aria-busy=\"true\" 로, CSS 선택자는 [aria-busy=\"true\"] 로 바꾼다."
+   },
+   {
+    "pattern": "alertdialog-missing",
+    "reason": "위험 단추(cherrie-btn--danger)가 든 <dialog> 에 role=\"alertdialog\" 가 없다. 첫 초점이 안전한 단추로 가려면 role=\"alertdialog\" 를 단다."
+   }
+  ]
  }
 }

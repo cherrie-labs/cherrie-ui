@@ -14,7 +14,7 @@
 ```html
 <button type="button" class="cherrie-btn" data-cherrie-open="dlg">프로젝트 삭제</button>
 
-<dialog class="cherrie-overlay" id="dlg" data-cherrie="dialog" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
+<dialog class="cherrie-overlay" id="dlg" data-cherrie="dialog" role="alertdialog" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
   <div class="cherrie-dialog">
     <div class="cherrie-dialog__head">
       <h2 class="cherrie-dialog__title" id="dlg-title">프로젝트를 삭제할까요?</h2>
@@ -42,7 +42,7 @@
 - 닫는 단추에 `data-cherrie-close`를 단다. 막(대화상자 바깥)을 누르거나 Esc를 눌러도 닫힌다. 겹쳐 열려 있으면 맨 위 것만 닫힌다.
 - 열면 첫 포커스를 아래 순서로 정한다. 머리의 닫기 단추(`__close`)는 첫 포커스 후보에서 늘 빠진다. 브라우저는 첫 조작 요소(대개 닫기 단추)로 보내므로 스크립트가 열고 나서 다시 옮긴다.
   1. `data-autofocus`·`autofocus`가 달린 요소.
-  2. 위험 확인(`role="alertdialog"`이거나 안에 `cherrie-btn--danger`가 있음)이면 바닥(`__foot`)의 안전한 단추. 위험·주 단추가 아닌 단추(대개 `cherrie-btn--secondary`의 「취소」「돌아가기」)다. Enter를 잘못 눌러도 되돌릴 수 없는 동작이 일어나지 않는다. 위험 확인 대화상자에는 `role="alertdialog"`를 단다. 0.2부터는 위험 단추의 클래스(`cherrie-btn--danger`)로는 위험 확인을 알아보지 않는다.
+  2. 위험 확인(`role="alertdialog"`)이면 바닥의 취소 단추(`data-cherrie-part="cancel"`). 클래스는 읽지 않는다. 취소 단추가 없으면 어떤 단추에도 초점을 주지 않고 대화상자 자체(`tabindex="-1"`)에 준다. Enter를 잘못 눌러도 되돌릴 수 없는 동작이 일어나지 않는다. 0.2부터는 위험 단추의 클래스(`cherrie-btn--danger`)로는 위험 확인을 알아보지 않는다.
   3. 본문(`__body`)의 첫 조작 요소(입력 칸 등).
   4. 바닥의 첫 조작 요소, 그다음 대화상자 자체.
 - 뒤 문서는 브라우저가 비활성(inert)으로 만들어 Tab·클릭·낭독기가 닿지 않는다. 닫으면 연 요소로 포커스가 돌아온다.
@@ -53,12 +53,12 @@
 ## 움직임
 
 - 열림: `duration-fast`, `scale-large`에서 1로, 투명도, `ease-smooth-out`. 막(`cherrie-overlay`)도 같이 나타난다.
-- 닫힘: `duration-quick`, 1에서 `scale-large`로. `<dialog>`에 `data-state="closing"`이 걸려 막과 대화상자가 함께 사라진 뒤 `close()`된다.
+- 닫힘: `duration-quick`, 1에서 `scale-large`로. `<dialog>`에 `data-closing`이 걸려 막과 대화상자가 함께 사라진 뒤 `close()`된다.
 
 ## 소비자가 주는 것
 
-- 제목, 본문, 단추 글자. 위험한 동작의 확인 단추는 동작 이름을 반복하고 `cherrie-btn--danger`를 쓴다.
-- 위험 동작은 확인 단추에 `cherrie-btn--danger`를 쓰면 처음 포커스가 저절로 취소 단추로 간다. 취소 단추에 `data-autofocus`를 달아도 같다.
+- 제목, 본문, 단추 글자. 위험한 동작의 확인 단추는 동작 이름을 반복하고 `cherrie-btn--danger`를 쓴다. 대화상자에는 `role="alertdialog"`를 단다.
+- 위험 동작은 대화상자에 `role="alertdialog"`를 달면 처음 포커스가 저절로 취소 단추로 간다. 확인 단추의 `cherrie-btn--danger`는 색만 정하고 동작에는 영향이 없다. 취소 단추에 `data-autofocus`를 달아도 같다.
 - 입력 중인 내용이 있으면 막 클릭으로 닫히지 않게 제품이 막는다.
 
 ## 해야 할 것

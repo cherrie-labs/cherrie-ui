@@ -238,7 +238,7 @@
         } else sel = iso === st.value;
         const ariaSel = isRange() ? !!(kind && !pv) : sel;
         td.setAttribute("aria-selected", ariaSel ? "true" : "false");
-        sel ? td.setAttribute("data-selected", "") : td.removeAttribute("data-selected");
+        td.toggleAttribute("data-selected", ariaSel);
         kind ? td.setAttribute("data-range", kind) : td.removeAttribute("data-range");
         pv ? td.setAttribute("data-preview", "") : td.removeAttribute("data-preview");
         const dis = disabledISO(iso);

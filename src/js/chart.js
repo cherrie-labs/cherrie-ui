@@ -946,8 +946,8 @@
 
       return {
         count: ents.length,
-        apply(i) { ents.forEach((en, k) => { en.nodes.forEach(nd => { if (k === i) nd.setAttribute("data-active", ""); else nd.removeAttribute("data-active"); }); }); },
-        clear() { ents.forEach(en => { en.nodes.forEach(nd => { nd.removeAttribute("data-active"); }); }); },
+        apply(i) { ents.forEach((en, k) => { en.nodes.forEach(nd => { if (k === i) nd.setAttribute("data-highlighted", ""); else nd.removeAttribute("data-highlighted"); }); }); },
+        clear() { ents.forEach(en => { en.nodes.forEach(nd => { nd.removeAttribute("data-highlighted"); }); }); },
         describe(i) {
           const en = ents[i], row = rows[en.band];
           if (!stackMode) {

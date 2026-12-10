@@ -244,7 +244,7 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 ## 움직임
 
 - 열림: `duration-medium`, 16px(`space-16`) 아래·`scale-medium`·`blur-small`에서 제자리로, `ease-smooth-out`.
-- 닫힘: `duration-fast`, 같은 모양으로 되돌아가며 사라진다(`data-state="closing"`).
+- 닫힘: `duration-fast`, 같은 모양으로 되돌아가며 사라진다(`data-closing`).
 
 ## 관련
 

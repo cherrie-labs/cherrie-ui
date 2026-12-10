@@ -9,7 +9,7 @@
   transition: opacity 50ms var(--cherrie-ease-out), scale 50ms var(--cherrie-ease-out); /* 사라짐 */
 }
 /* 마우스 화면은 :hover 로, 손가락 화면은 :focus-within 과 data-open(스크립트)으로 연다 */
-.cherrie-tooltip[data-open="true"],
+.cherrie-tooltip[data-open],
 .cherrie-tooltip-anchor:focus-within > .cherrie-tooltip {
   opacity: 1; scale: 1;
   transition: opacity var(--cherrie-duration-quick) var(--cherrie-ease-out) var(--cherrie-duration-micro), scale var(--cherrie-duration-quick) var(--cherrie-ease-out) var(--cherrie-duration-micro); /* 나타남: 80ms 기다린 뒤 */

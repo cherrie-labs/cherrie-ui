@@ -17,7 +17,7 @@
     index = Math.max(0, Math.min(list.length, index));
     list.forEach((s, i) => {
       const kind = i < index ? "done" : i === index ? "current" : "upcoming";
-      if (kind === "done") s.setAttribute("data-state", "done"); else s.removeAttribute("data-state");
+      if (kind === "done") s.setAttribute("data-status", "done"); else s.removeAttribute("data-status");
       if (kind === "current") s.setAttribute("aria-current", "step"); else s.removeAttribute("aria-current");
       const st = s.querySelector(".cherrie-stepper__status");
       if (st) st.textContent = ` (${label(el, kind)})`;

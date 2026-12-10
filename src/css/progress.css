@@ -44,8 +44,8 @@
   transform-origin: left center; transform: scaleX(var(--_f));
   transition: transform var(--cherrie-duration-slow) var(--cherrie-ease-smooth-out);
 }
-.cherrie-progress-steps__step[data-state="done"] { --_f: 1; }
-.cherrie-progress-steps__step[data-state="current"] { --_f: 0.5; }
+.cherrie-progress-steps__step[data-status="done"] { --_f: 1; }
+.cherrie-progress-steps__step[data-status="current"] { --_f: 0.5; }
 
 /* 기준 눈금(.cherrie-progress__mark): 막대 위 한 지점(예: 오늘까지 써도 되는 예산)을 세로 선으로 표시한다. --_at 은 0~100.
    .cherrie-progress 는 둥근 끝을 만들려고 overflow: hidden 이라, 눈금은 막대를 감싸는 .cherrie-progress-track 에 막대와 나란히 둔다 */

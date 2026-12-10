@@ -1,6 +1,6 @@
 /* Combobox — 검색되는 선택 상자. 입력 상자 틀과 목록은 listbox.css 가 준다 */
 .cherrie-combobox__source { display: none; }
-.cherrie-combobox[data-loading] .cherrie-combobox__toggle { visibility: hidden; }
+.cherrie-combobox[aria-busy="true"] .cherrie-combobox__toggle { visibility: hidden; }
 
 /* 꺼짐(disabled): 값이 있으면 빈 칸(자리 표시)처럼 보이지 않게 값은 text-3 으로 읽히고, 자리 표시는 text-disabled 로 더 옅다.
    ▾ 는 숨기지 않고 흐리게 남겨 고르는 칸임을 보인다(누를 수는 없다). listbox.css 의 「단추 숨김」보다 세게 쓴다 */

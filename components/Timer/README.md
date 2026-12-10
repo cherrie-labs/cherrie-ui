@@ -29,7 +29,7 @@
 - 동작 단추는 `data-timer-action`: `toggle` · `reset` · `restart`(처음부터 다시 시작, 도는 동안은 꺼진다).
 - `data-timer-when="idle running paused ended"`를 단 요소는 그 상태에서만 보인다. 단추 글자·아이콘을 바꿀 때 쓴다.
 - `data-timer-autostart`, `data-warn-at`(주의로 바뀔 남은 초, 기본 60), `data-end-label`(낭독기 문구).
-- `cherrie-timer--sm`은 작은 크기다. 상태는 루트의 `data-state`, 색은 `data-tone`(`warning` 1분 남음, `danger` 끝)이다.
+- `cherrie-timer--sm`은 작은 크기다. 상태는 루트의 `data-status`, 색은 `data-tone`(`warning` 1분 남음, `danger` 끝)이다.
 
 ### N초 뒤 다시
 

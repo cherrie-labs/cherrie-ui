@@ -27,7 +27,7 @@
 .cherrie-timeline__who { display: inline-flex; align-items: center; gap: var(--cherrie-space-8); margin-top: var(--cherrie-space-4); font: var(--cherrie-type-caption); color: var(--cherrie-text-2); }
 
 /* 새 항목이 위에 들어온다 — 항목 사이 duration-stagger. --_i 는 들어오는 순서 */
-.cherrie-timeline__item[data-state="new"] {
+.cherrie-timeline__item[data-status="new"] {
   animation: cherrie-timeline-in var(--cherrie-duration-very-slow) var(--cherrie-ease-smooth-out) both;
   animation-delay: calc(var(--_i, 0) * var(--cherrie-duration-stagger));
 }

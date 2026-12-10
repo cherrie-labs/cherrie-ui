@@ -20,7 +20,23 @@
 | CSS 층 이름이 `@layer armatura`에서 `@layer cherrie`로 바뀌었다. 제품 층 `product`는 그대로다 | 층 순서 선언 `@layer armatura, product;`를 `@layer cherrie, product;`로 바꾼다 |
 | JS 전역이 `Armatura`에서 `Cherrie`로 바뀌었다(`Armatura.dialog.open` → `Cherrie.dialog.open`, `Armatura.register`, `Armatura.onRemove`, `window.Armatura`) | 스크립트의 `Armatura.` 호출과 `window.Armatura` 확인을 `Cherrie`로 바꾼다 |
 
-바뀌지 않은 것: 상태 속성(`data-state` 같은 것, 뒤 단계에서 바뀐다), 배포 파일 이름(`armatura.css`·`armatura.js`, `dist/AGENTS.armatura.md`), 설치 명령 `install.sh`와 제품의 `armatura/` 폴더, 문서 사이트 주소, 제품 접두 `app-`.
+바뀌지 않은 것: 상태 속성(`data-state` 같은 것은 아래 「상태 속성」에서 바뀐다), 배포 파일 이름(`armatura.css`·`armatura.js`, `dist/AGENTS.armatura.md`), 설치 명령 `install.sh`와 제품의 `armatura/` 폴더, 문서 사이트 주소, 제품 접두 `app-`.
+
+### 상태 속성
+
+`data-state` 하나에 섞여 있던 뜻을 나눴다. 옛 이름은 남기지 않았다. 화면은 바뀌지 않는다. `python3 scripts/migrate/migrate.py`가 아래 1~3행을 자동으로 바꾸고, 나머지는 「알림」으로 가리킨다.
+
+| 무엇이 바뀌었나 | 제품이 할 일 |
+| --- | --- |
+| 닫는 중이 `data-state="closing"`에서 값 없는 `data-closing`으로 바뀌었다(Dialog·Drawer·BottomSheet·Toast·Banner·Upload 항목·ContextMenu·Chat 패널·MobileNav·CommandPalette) | 마크업·CSS·스크립트의 `data-state="closing"`을 `data-closing`으로 바꾼다. `setAttribute("data-state", "closing")`은 `setAttribute("data-closing", "")`로 바꾼다 |
+| 진행 단계가 `data-state="done"`·`"current"`·`"blocked"`·`"new"`·`"error"`·`"streaming"`·`"idle"`에서 `data-status="…"`로 바뀌었다(Stepper·진행 단계 막대·RowList·Timeline·Upload 항목·Composer·Timer·Mermaid·InlineConfirm) | `data-state="…"`를 `data-status="…"`로 바꾼다. 업로드 항목은 오류(`data-status="error"`)와 닫는 중(`data-closing`)이 함께 남아, 지워지는 동안에도 빨간 테두리가 유지된다 |
+| 키보드로 강조한 항목이 `data-active`에서 `data-highlighted`로 바뀌었다(목록 상자·Select·시간 입력·차트 막대) | `data-active`를 `data-highlighted`로 바꾼다 |
+| `data-loading`이 없어졌다. Combobox는 `aria-busy="true"` 하나로 칠한다 | 마크업·스크립트의 `data-loading`을 `aria-busy="true"`로, CSS 선택자를 `[aria-busy="true"]`로 바꾼다(알림) |
+| Dialog의 첫 초점이 클래스 `cherrie-btn--danger`가 아니라 `role="alertdialog"`를 읽는다. 위험 확인의 안전한 단추는 바닥의 첫 닫기 단추(`data-cherrie-close`)다 | 위험 단추가 든 `<dialog>`에 `role="alertdialog"`를 단다(알림) |
+| Dialog가 서랍을 클래스 `cherrie-overlay--drawer`가 아니라 `data-cherrie="drawer"`로 가른다 | 서랍 마크업에 `data-cherrie="drawer"`가 있는지 확인한다(문서의 서랍 마크업은 이미 그렇다) |
+| Calendar 날짜 칸을 `td[data-selected]`가 아니라 `td[aria-selected="true"]`로 칠한다. `data-selected`는 `aria-selected`와 같은 값으로 함께 붙는다(범위의 가운데 날짜에도 붙는다) | 제품 CSS가 `td[data-selected]`로 끝 날짜만 골랐다면 `td[aria-selected="true"]:where(:not([data-range="middle"]))`로 바꾼다 |
+
+디자인 CSS(`src/css`)는 이제 `aria-*`·`:checked`·`[open]` 같은 ARIA·브라우저 상태를 먼저 읽고, 같은 뜻의 `data-*`(`data-selected`·`data-disabled`·`data-busy` 같은 것)를 선택자로 읽지 않는다. `python3 scripts/check_state_attrs.py`가 이를 지킨다.
 
 ## 2026-12-09
 

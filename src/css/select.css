@@ -15,25 +15,25 @@
 .cherrie-select__group + .cherrie-select__group, .cherrie-select__option + .cherrie-select__group { margin-top: var(--cherrie-space-4); padding-top: var(--cherrie-space-4); border-top: 1px solid var(--cherrie-border); }
 .cherrie-select__option { cursor: pointer; user-select: none; }
 /* 키보드·마우스가 가리키는 항목. 포커스는 트리거에 남고 aria-activedescendant 가 이 항목을 가리킨다 */
-.cherrie-select__option[data-active] { background: var(--cherrie-surface-hover); }
-.cherrie-select__option[data-active]:active { background: var(--cherrie-surface-pressed); }
+.cherrie-select__option[data-highlighted] { background: var(--cherrie-surface-hover); }
+.cherrie-select__option[data-highlighted]:active { background: var(--cherrie-surface-pressed); }
 .cherrie-select__option[aria-selected="true"] { font-weight: 500; }
 .cherrie-select__option[aria-selected="true"] .cherrie-menu__check svg { visibility: visible; }
-/* 꺼진 항목은 Menu 와 같이 바탕 없이 글자색(text-disabled)으로만 보인다. 키보드 활성(data-active)이 닿아도 칠하지 않는다 */
+/* 꺼진 항목은 Menu 와 같이 바탕 없이 글자색(text-disabled)으로만 보인다. 키보드 활성(data-highlighted)이 닿아도 칠하지 않는다 */
 .cherrie-select__option[aria-disabled="true"] { background: transparent; cursor: not-allowed; }
-/* 마우스로 가리킨 항목과 키보드 항목이 둘 다 칠해지지 않게, 목록 안의 hover 바탕은 data-active 하나로 그린다 */
-@media (hover: hover) { .cherrie-select__list .cherrie-select__option:not([data-active]):hover { background: transparent; } }
+/* 마우스로 가리킨 항목과 키보드 항목이 둘 다 칠해지지 않게, 목록 안의 hover 바탕은 data-highlighted 하나로 그린다 */
+@media (hover: hover) { .cherrie-select__list .cherrie-select__option:not([data-highlighted]):hover { background: transparent; } }
 
 /* 휴대폰(600px 미만 손가락 화면): 같은 목록을 바닥 시트로 연다. 항목은 손가락 높이(control-lg) */
 .cherrie-select__sheet-list { display: grid; gap: 1px; outline: none; }
 .cherrie-select__sheet-list .cherrie-select__option { min-height: var(--cherrie-control-lg); padding: 0 var(--cherrie-space-12); font: 400 var(--cherrie-type-title-size)/var(--cherrie-type-title-line) var(--cherrie-font-sans); }
-.cherrie-select__sheet-list:focus-visible .cherrie-select__option[data-active] { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
+.cherrie-select__sheet-list:focus-visible .cherrie-select__option[data-highlighted] { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
 /* 손가락으로 연 시트는 활성 항목을 칠하지 않는다(눌러 보지 않은 항목이 눌린 것처럼 보이지 않게). 고른 항목은 체크 표시로 보인다 */
-.cherrie-select__sheet-list[data-touch] .cherrie-select__option[data-active]:not(:active) { background: transparent; }
+.cherrie-select__sheet-list[data-touch] .cherrie-select__option[data-highlighted]:not(:active) { background: transparent; }
 /* 시트 높이는 항목 수에 맞춘다. 화면 절반보다 길면 절반에서 멈추고(시트 기본), 끌어 올리면 전체가 된다 */
 .cherrie-select__sheet[data-fit] .cherrie-bottom-sheet__panel { height: auto; max-height: calc(100% - var(--cherrie-space-32)); }
 
 /* 고대비 모드: 바탕색이 사라지므로 활성 항목은 Highlight 윤곽으로 그린다(고른 항목의 SelectedItem 윤곽은 00-base.css) */
 @media (forced-colors: active) {
-  .cherrie-select__option[data-active] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .cherrie-select__option[data-highlighted] { outline: 2px solid Highlight; outline-offset: -2px; }
 }

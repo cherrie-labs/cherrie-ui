@@ -10,8 +10,8 @@
 .cherrie-menu[hidden] { display: none; }
 .cherrie-menu--end { left: auto; right: 0; transform-origin: top right; }
 .cherrie-menu--end[popover] { position-area: block-end span-inline-start; }
-/* popover 가 아닌 메뉴(ContextMenu)는 data-state="closing" 으로 나간다 */
-.cherrie-menu:not([popover])[data-state="closing"] { animation: cherrie-menu-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; pointer-events: none; }
+/* popover 가 아닌 메뉴(ContextMenu)는 data-closing 으로 나간다 */
+.cherrie-menu:not([popover])[data-closing] { animation: cherrie-menu-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; pointer-events: none; }
 .cherrie-menu__item {
   display: flex; align-items: center; gap: var(--cherrie-space-8); width: 100%; min-height: var(--cherrie-control-sm); padding: 0 var(--cherrie-space-8);
   border: 0; border-radius: var(--cherrie-radius-sm); background: transparent; color: var(--cherrie-text);

@@ -155,14 +155,14 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Progres
 </div>
 
 <ol class="cherrie-progress-steps" aria-label="가입 단계">
-  <li class="cherrie-progress-steps__step" data-state="done">…</li>
-  <li class="cherrie-progress-steps__step" data-state="current" aria-current="step">…</li>
+  <li class="cherrie-progress-steps__step" data-status="done">…</li>
+  <li class="cherrie-progress-steps__step" data-status="current" aria-current="step">…</li>
 </ol>
 ```
 
 - 크기: 기본 8px, `cherrie-progress--sm` 4px. 상태가 둘 이상으로 갈리면(완료·진행·막힘) `StatusBar`를 쓴다. 상태: `--success` · `--warning` · `--danger`.
 - 채움 값은 `--_v`(0~1)다. 소비자가 `aria-valuenow`와 함께 바꾼다.
-- 단계 막대는 칸마다 `data-state="done"`(꽉 참)·`"current"`(반)·없음(빔)이다.
+- 단계 막대는 칸마다 `data-status="done"`(꽉 참)·`"current"`(반)·없음(빔)이다.
 - 진행 막대 옆 값(`cherrie-progress-field__value`)은 본문 글꼴에 `tabular-nums`다. 「329,400원」처럼 단위(한글)가 붙어도 자간이 벌어지지 않는다.
 - 기준 눈금: 막대 위 한 지점(예산에서 「오늘까지 써도 되는 만큼」)을 세로 선으로 표시한다. 막대와 눈금을 `cherrie-progress-track`으로 함께 감싸고, 눈금(`cherrie-progress__mark`)에 `--_at`(0~100)을 준다. 라벨(`cherrie-progress__mark-label`)은 눈금 위에 `caption`·`text-2`로 놓인다.
 
@@ -243,8 +243,8 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Progres
 
 ```html
 <ol class="cherrie-progress-steps" aria-label="가입 단계">
-  <li class="cherrie-progress-steps__step" data-state="done"><span class="cherrie-sr-only">계정 정보 완료</span></li>
-  <li class="cherrie-progress-steps__step" data-state="current" aria-current="step"><span class="cherrie-sr-only">프로필 진행 중</span></li>
+  <li class="cherrie-progress-steps__step" data-status="done"><span class="cherrie-sr-only">계정 정보 완료</span></li>
+  <li class="cherrie-progress-steps__step" data-status="current" aria-current="step"><span class="cherrie-sr-only">프로필 진행 중</span></li>
   <li class="cherrie-progress-steps__step"><span class="cherrie-sr-only">알림 설정 전</span></li>
 </ol>
 ```

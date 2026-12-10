@@ -23395,7 +23395,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "나가는 움직임은 `data-state=\"closing\"`으로 건다. 스크립트는 `Cherrie.motion.leave(el, done)`으로 그 움직임이 끝난 뒤 요소를 치운다."
+             "text": "나가는 움직임은 `data-closing`으로 건다. 스크립트는 `Cherrie.motion.leave(el, done)`으로 그 움직임이 끝난 뒤 요소를 치운다."
             }
            ]
           }
@@ -24245,6 +24245,7 @@ window.SystemData = {
       "components": [
        "ActionBar",
        "AppShell",
+       "Dialog",
        "Drawer",
        "Frame",
        "Icon",
@@ -25692,6 +25693,7 @@ window.SystemData = {
        "ContextMenu",
        "CopyButton",
        "DataTable",
+       "Dialog",
        "DoDont",
        "Drawer",
        "Example",
@@ -25725,6 +25727,7 @@ window.SystemData = {
        "TemplateEditor",
        "TemplateEmpty",
        "TemplateForm",
+       "TemplateGallery",
        "TemplateInbox",
        "TemplateListDetail",
        "TemplateSettings",

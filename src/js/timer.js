@@ -57,7 +57,7 @@
     }
 
     function sync() {
-      el.setAttribute("data-state", inst.state);
+      el.setAttribute("data-status", inst.state);
       el.querySelectorAll("[data-timer-when]").forEach(n => {
         n.hidden = !(n.getAttribute("data-timer-when") || "").split(/\s+/).includes(inst.state);
       });
