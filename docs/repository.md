@@ -14,7 +14,7 @@
 | `src/design` | 디자인 묶음. `decorate.js`(손으로 씀)가 대응표로 클래스·아이콘을 단다. `partmap.js`·`icons.js`는 생성물 |
 | `src/react`·`src/vue` | 스타일 입힌 React 부품(넷)·Vue 부품(시범: Dialog). 생성물이라 고치지 않는다. 원천은 대응표와 `scripts/gen/` 틀 |
 | `scripts/gen` | 생성기. `model.mjs`(대응표 + 코어 명세 → 부품 모형), 프레임워크마다 틀 하나(`react.mjs`·`vue.mjs`), `build.mjs`(전부 쓰기) |
-| `tools/headless` | 헤드리스 시험과 시범 화면. `node tools/headless/test-core.mjs`(코어 단위), `node tools/headless/test-browser.mjs`(지금 미리보기·경계 장면 쪽 `edge.html`과 동작·캡처 비교), `node tools/headless/serve.mjs`(시범 화면 서버), `node tools/headless/test-partmap.mjs`(대응표와 CSS·코어 맞춤). 장면은 `scenarios.mjs` |
+| `tools/headless` | 헤드리스 시험과 시범 화면. `node tools/headless/test-core.mjs`(코어 단위), `node tools/headless/test-browser.mjs`(옛 미리보기·경계 장면 쪽 `edge.html`과 동작·캡처 비교), `node tools/headless/serve.mjs`(시범 화면 서버), `node tools/headless/test-partmap.mjs`(대응표와 CSS·코어 맞춤). 장면은 `scenarios.mjs`. 견줄 옛 쪽은 작업 트리가 아니라 `legacy.json`이 적은 태그의 파일이다(`legacy.mjs`가 git 폴더 안에 풀어 `/legacy/` 주소로 낸다) |
 | `tools/react/` | React·Vue 시범 쪽과 시험(`node tools/react/test-react.mjs`, 서버 `serve.mjs`, 묶기 `build.mjs`). 개발 의존(React 19, Tailwind CLI, Vue, esbuild)은 이 폴더 안에만, React 18은 `r18/`에 둔다 |
 | `components/` | 컴포넌트별 문서·미리보기와 합본 `bundle.css`·`bundle.js` |
 | `dist/` | 한 파일 합본과 압축판(`armatura.min.*`), 부품별 압축 파일 `parts/`와 묶음 주소 자료 `parts.json`, 컴포넌트 목록 `components.json`, 가져다 쓰는 프로젝트에 두는 규칙 요약 파일 `AGENTS.armatura.md`, Tailwind v4 연결 파일 `tailwind.css`. 파일과 크기는 `dist/README.md` |

@@ -1,5 +1,5 @@
 // 헤드리스 + 디자인 CSS = 지금 미리보기와 같은 화면과 동작인가.
-// 같은 장면(누르기·키보드)을 지금 미리보기(components/<부품>/preview.html, 옛 행동 스크립트)와
+// 같은 장면(누르기·키보드)을 옛 미리보기(components/<부품>/preview.html, 옛 행동 스크립트. 작업 트리가 아니라 legacy.mjs 의 얼린 기준에서 연다)와
 // 시범 화면(components/<부품>/headless.html, 새 헤드리스)에서 돌리고, 걸음마다 본 것(초점, 열림, ARIA, 결과 글자)과
 // 몇 장면의 화면 캡처를 견준다. 클래스 없는 맨 쪽(tools/headless/bare.html)의 동작도 본다.
 //   node tools/headless/test-browser.mjs            (처음 한 번 npm ci --prefix tools/capture)
@@ -12,6 +12,7 @@ import { launchBrowser } from '../capture/browser.mjs';
 import { decodePNG } from '../capture/png.mjs';
 import { compareImages } from '../capture/image-check.mjs';
 import { createServer } from './serve.mjs';
+import { legacyUrl, legacyRoot } from './legacy.mjs';
 import { harness, SCENARIOS, lateServerResponse } from './scenarios.mjs';
 import { checkFormOwner } from './input/form-owner.mjs';
 import { checkIme } from './input/ime.mjs';
@@ -24,6 +25,8 @@ if (shotsDir) await fs.mkdir(shotsDir, { recursive: true });
 const onlyArg = process.argv.indexOf('--only');
 const only = onlyArg > 0 ? process.argv[onlyArg + 1].split(',') : null;
 
+// 견줄 옛 쪽(얼린 기준)을 먼저 마련한다. 태그가 없으면 여기서 멈춘다
+await legacyRoot();
 const srv = createServer();
 await new Promise(r => srv.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${srv.address().port}`;
@@ -335,7 +338,7 @@ try {
       return res;
     };
     const fresh = await orderOf('/components/OverflowList/headless.html');
-    const old = await orderOf('/components/OverflowList/preview.html');
+    const old = await orderOf(legacyUrl('/components/OverflowList/preview.html'));
     console.log('\n넘침 목록 차례:', JSON.stringify({ fresh, old }));
     assert.ok(fresh.full > 3 && fresh.bad.length === 0, `헤드리스는 원래 차례를 지킨다: ${fresh.bad.join(' / ')}`);
     assert.ok(old.bad.length > 0, '양성 대조: 같은 검사가 옛 스크립트의 차례 깨짐을 잡는다');
