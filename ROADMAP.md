@@ -86,3 +86,4 @@ Rich Text Editor, Power Search, Carousel, Lightbox, Resize Handle, 가상 스크
 | `caption`·`overline`을 좁은 폭에서 13/18로 올릴까 | 12/16 그대로다. 25개 CSS 파일이 쓰고, 13/18이면 `MobileNav` 탭 높이(56px, 여유 0)를 넘길 수 있다 | 390px에서 12px 메타 글자가 읽기 어렵다는 근거(사용자 지적, 캡처)가 나오면 `MobileNav` 줄 높이 고정과 함께 다시 연다 |
 | Windows Malgun Gothic에서 600과 700이 같아지는 문제 | 막지 않았다. Pretendard를 받지 못해 Malgun Gothic으로 그려지면 600이 없어 700으로 그려진다. 요약 숫자(`stat` 600)와 제목(700)의 굵기 차이가 사라진다 | Windows에서 글꼴 받기에 실패하는 경우가 실제로 잦다는 근거가 나오면 숫자 크기 차이(28 대 36)만으로 위계가 서는지 캡처로 본다 |
 
+
