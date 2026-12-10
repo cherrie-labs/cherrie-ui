@@ -15,6 +15,7 @@ import { launchBrowser } from '../capture/browser.mjs';
 import { harness, SCENARIOS } from '../headless/scenarios.mjs';
 import { INPUT_REACT } from '../headless/input/registry.mjs';
 import { auditInput } from './audit-input.mjs';
+import { checkEdgeInput } from './edge-input.mjs';
 import { build, OUT } from './build.mjs';
 import { createServer } from './serve.mjs';
 
@@ -333,6 +334,12 @@ try {
     t.log.filter(l => /^(ERR|CE|UNCAUGHT)/.test(l)).forEach(l => fail(`경계(React ${v}): ${l}`));
     await page.close();
     console.log(`${results.every(Boolean) && !errors.length ? 'PASS' : 'FAIL'}: 경계 장면(React ${v}) — 확인 ${results.length}개`);
+  }
+  // 입력 부품의 제어 값 경계(0.2 7단계 input): 같은 값의 $control 은 같은 상태, 알림은 사건마다 한 번, 바로잡은 값은 한 번 요청
+  for (const [v, q] of want('edge') ? (quick ? [['19', '']] : [['19', ''], ['18', '?react=18']]) : []) {
+    const r = await checkEdgeInput(open, v, q);
+    r.problems.forEach(p => fail(p));
+    console.log(`${r.problems.length ? 'FAIL' : 'PASS'}: 입력 부품 제어 값 경계(React ${v}) — 확인 ${r.results.length}개`);
   }
 
   /* 6. Vue 증명: Vue 연결 층 + Vue 틀로 만든 Dialog. 미리보기의 눌러 보는 두 예만 옮겼으므로(정적 「열린 모양」 예는 없다) 캡처는 견주지 않고 동작만 견준다 */

@@ -11,6 +11,7 @@
 import { createEffectRunner } from "./effects.js";
 import { eventFacts } from "./facts.js";
 import { stackAttr } from "./attr-merge.js";
+import { SETTLE_EVENTS, settleValue } from "./settle.js";
 import { liveItems } from "./live.js";
 import { readValue, labelOf } from "../vanilla/find.js";
 
@@ -33,6 +34,18 @@ export const pascal = s => s.replace(/(^|[-_:])([a-z])/g, (_, __, c) => c.toUppe
  *        shared 는 연결 층 하나가 나눠 주는 공유 저장소(MachineInit.shared, 서랍 쌓임).
  *        changeProp 은 제어 값이 바뀌었을 때 부를 prop 이름(React onOpenChange, Vue onUpdate:open)
  */
+/**
+ * 제어 값이 같은가. 배열(TagInput 의 태그 글자)은 칸마다 Object.is 로 견준다. 그 밖은 Object.is.
+ * 부모가 그릴 때마다 새 배열(value={['a']})을 줘도 같은 값으로 본다
+ * @param {unknown} a
+ * @param {unknown} b
+ * @returns {boolean}
+ */
+export function sameValue(a, b) {
+  if (Object.is(a, b)) return true;
+  return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => Object.is(x, b[i]));
+}
+
 export function createInstance(spec, { idBase, props, decorate, shared, changeProp = k => `on${pascal(k)}Change` }) {
   const parts = spec.parts;
   /** @type {Map<string, Element>} */
@@ -61,6 +74,8 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     lastLabel: "",
     /** @type {Record<string, unknown>} 마지막으로 알린 제어 값 */
     reported: {},
+    /** @type {Record<string, unknown>} 코어가 바로잡아 요청한 부모 값(같은 값을 다시 받으면 다시 요청하지 않는다) */
+    fixed: {},
     /** @type {Record<string, boolean>} 코어에 「바깥이 제어한다」고 알린 값 */
     ctl: {},
     /** @type {() => void} idref 부위가 붙거나 떨어지면 부른다(연결 층이 뿌리를 다시 그린다) */
@@ -175,6 +190,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     inst.machine = spec.create({ name: spec.name, options, ids: ids(), items: first, label: inst.lastLabel, idBase, shared });
     inst.runner = null;
     inst.reported = {};
+    inst.fixed = {};
     inst.ctl = {};
     inst.waiting = [];
     Object.entries(spec.controls || {}).forEach(([k, c]) => { inst.reported[k] = c.get(inst.machine.getState()); });
@@ -220,6 +236,9 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     const prefix = `cherrie-${spec.name}:`;
     /** @type {Array<() => void>} */
     const offs = [];
+    // 요소·사건 이름마다 듣개 하나. 같은 이름의 알림이 한 번에 둘 나가도(붙을 때 change + 제어 값 change) 처리기는 알림마다 한 번이다
+    /** @type {Map<Element, Set<string>>} */
+    const hooked = new Map();
     fx.forEach(f => {
       if (f.type !== "emit" || !f.name.startsWith(prefix)) return;
       const handler = inst.props[`on${pascal(f.name.slice(prefix.length))}`];
@@ -227,6 +246,10 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       const t = resolve(f.target);
       const el = Array.isArray(t) ? t[0] : t;
       if (!el) return;
+      const names = hooked.get(el) || new Set();
+      if (names.has(f.name)) return;
+      names.add(f.name);
+      hooked.set(el, names);
       const fn = e => handler(e.detail, e);
       el.addEventListener(f.name, fn);
       offs.push(() => el.removeEventListener(f.name, fn));
@@ -235,9 +258,8 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   }
 
   /** 그린 뒤: 항목·옵션·이름을 문서에서 다시 읽어 달라졌으면 코어에 알리고, 제어 값을 맞추고, 효과를 실행한다 */
-  function sync() {
-    inst.dirty = false;
-    if (inst.dead) return;
+  /** 문서에서 항목(many 부위)과 이름을 읽어 달라졌으면 코어에 알린다. 제어 값보다 먼저 한다(Combobox value 는 항목의 이름을 찾는다) */
+  function readDoc() {
     const m = inst.machine;
     const root = rootEl();
     Object.entries(parts).forEach(([name, ps]) => {
@@ -250,6 +272,14 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     });
     const label = root ? labelOf(root) || "" : inst.lastLabel;
     if (label !== inst.lastLabel) { inst.lastLabel = label; m.send({ type: "$label", label }); }
+  }
+
+  function sync() {
+    inst.dirty = false;
+    if (inst.dead) return;
+    const m = inst.machine;
+    const root = rootEl();
+    readDoc();
     // 제어 값은 뿌리가 없어도 맞춘다(열기 요청을 받은 부모가 그제야 뿌리를 그린다)
     syncControls();
     flush();
@@ -267,10 +297,13 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   }
 
   /**
-   * 제어 값 맞추기. 값은 코어의 normalize 를 거쳐 === 로 견준다(Combobox value 의 null 은 "", 숫자 1 은 "1").
+   * 제어 값 맞추기. 값은 코어의 normalize 를 거쳐 sameValue 로 견준다(Combobox value 의 null 은 "", 숫자 1 은 "1".
+   * 배열 값(TagInput)은 칸마다 견주므로 부모가 그릴 때마다 새 배열을 줘도 같은 값이다).
    * - 비제어(prop 없음): 코어가 바꾼 값을 on<이름>Change 로 알린다.
    * - 제어: 코어에 $controlled 로 알려 두면 사용자 조작은 요청(flush 가 전한다)만 되고 상태가 바뀌지 않는다.
    *   부모가 prop 을 바꾸면 $control 로 보낸다. 그렇게 바뀐 값은 알리지 않는다(되울림 없음).
+   *   다만 코어가 받은 값을 바로잡았으면(범위 밖, step 어긋남, 시작 > 끝) 바로잡은 값을 한 번 요청한다. 부모가 거부해 같은 prop 을
+   *   다시 주면 다시 요청하지 않고 바로잡은 상태로 머문다(무한 갱신 없음). 계약 변경(0.2 7단계 input)
    *   브라우저가 이미 바꾼 값(사실: 대화상자의 native-close, 메뉴 popover 의 toggle)은 알리고, 부모가 받아들이지 않으면 부모 값으로 되돌린다.
    */
   function syncControls() {
@@ -280,35 +313,48 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       const isCtl = inst.props[k] !== undefined;
       if (inst.ctl[k] !== isCtl) { inst.ctl[k] = isCtl; m.send({ type: "$controlled", name: k, on: isCtl }); }
       const cur = c.get(m.getState());
+      const onChange = inst.props[changeProp(k)];
+      /** 부모가 준 값 want 를 코어에 보낸다. 코어가 바로잡았으면 그 값을 한 번 요청한다(같은 want 에는 다시 하지 않는다) */
+      const give = (/** @type {unknown} */ want) => {
+        m.send({ type: "$control", name: k, value: want });
+        const now = c.get(m.getState());
+        inst.reported[k] = now;
+        if (sameValue(now, norm(want))) { delete inst.fixed[k]; return; }
+        if (!isCtl || (k in inst.fixed && sameValue(inst.fixed[k], want))) return;
+        inst.fixed[k] = want;
+        if (typeof onChange === "function") onChange(now);
+      };
       if (!inst.started) {
-        // 처음 붙을 때: 제어 값이나 기본값(default<이름>)이 지금과 다르면 맞춘다. 알리지 않는다
+        // 처음 붙을 때: 제어 값이나 기본값(default<이름>)이 지금과 다르면 맞춘다. 알리지 않는다(제어 값을 코어가 바로잡은 때만 요청)
         const first = isCtl ? inst.props[k] : inst.props[`default${pascal(k)}`];
-        if (first !== undefined && norm(first) !== cur) m.send({ type: "$control", name: k, value: first });
-        inst.reported[k] = c.get(m.getState());
+        if (first !== undefined && !sameValue(norm(first), cur)) give(first);
+        else inst.reported[k] = cur;
         return;
       }
-      const onChange = inst.props[changeProp(k)];
       if (!isCtl) {
-        if (cur !== inst.reported[k]) {
+        if (!sameValue(cur, inst.reported[k])) {
           inst.reported[k] = cur;
           if (typeof onChange === "function") onChange(cur);
         }
         return;
       }
-      if (cur === norm(inst.props[k])) { inst.reported[k] = cur; return; }
-      if (cur !== inst.reported[k]) {
+      const want = inst.props[k];
+      if (sameValue(cur, norm(want))) { inst.reported[k] = cur; return; }
+      // 부모가 거부해 같은 값을 다시 준다: 코어가 바로잡은 상태 그대로 둔다
+      if (k in inst.fixed && sameValue(inst.fixed[k], want) && sameValue(cur, inst.reported[k])) return;
+      if (!sameValue(cur, inst.reported[k])) {
         // 브라우저가 이미 바꿨다. 알리고, 부모가 받아들이지 않으면(prop 이 그대로면) 다음 마이크로태스크에 부모 값으로 되돌린다
         inst.reported[k] = cur;
         if (typeof onChange === "function") onChange(cur);
         queueMicrotask(() => {
           if (inst.dead || inst.machine !== m) return;
           const w = inst.props[k];
-          if (w !== undefined && norm(w) !== c.get(m.getState())) m.send({ type: "$control", name: k, value: w });
+          if (w !== undefined && !sameValue(norm(w), c.get(m.getState()))) m.send({ type: "$control", name: k, value: w });
         });
         return;
       }
       // 부모가 값을 바꿨다(요청을 승인했거나 스스로 정했다). 닫히는 중처럼 지금 받을 수 없으면 코어가 무시하고, 다음 맞추기에서 다시 보낸다
-      m.send({ type: "$control", name: k, value: inst.props[k] });
+      give(want);
     });
     inst.started = true;
   }
@@ -385,7 +431,16 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     });
     /** @type {Record<string, (e: any, info: any) => void>} */
     const on = {};
-    Object.entries(lists).forEach(([n, fns]) => { on[n] = (e, i) => fns.forEach(fn => fn(e, i)); });
+    Object.entries(lists).forEach(([n, fns]) => {
+      on[n] = (e, i) => {
+        fns.forEach(fn => fn(e, i));
+        // 칸 글자를 코어 상태로 맞춘다(dom/settle.js). React 는 제어 칸을 스스로 되돌리지만 Vue 는 상태가 그대로면 다시 그리지 않는다
+        if (SETTLE_EVENTS.has(n)) {
+          const now = partBundle(names, key);
+          settleValue(e && (e.currentTarget || e.target), now ? now.attrs.value : undefined, e);
+        }
+      };
+    });
     return capture.length ? { attrs, style, on, capture } : { attrs, style, on };
   }
 
@@ -423,8 +478,20 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     connect() {
       inst.connecting = true;
       let off;
-      try { off = inst.machine.connect(); } finally { inst.connecting = false; }
-      const fx = inst.machine.takeEffects();
+      /** @type {import("../core/contract").Effect[]} */
+      let seeded = [];
+      try {
+        // 제어 값·기본값을 붙기 전에 맞춘다. 붙을 때의 알림(TagInput 의 처음 change)이 그 값을 싣는다.
+        // 맞추며 낸 알림 가운데 붙을 때 같은 이름으로 다시 나가는 것은 버린다(알림은 한 번). 계약 변경(0.2 7단계 input)
+        readDoc();
+        syncControls();
+        seeded = inst.machine.takeEffects();
+        off = inst.machine.connect();
+      } finally { inst.connecting = false; }
+      /** @type {import("../core/contract").Effect[]} */
+      const fresh = inst.machine.takeEffects();
+      const again = new Set(fresh.filter(f => f.type === "emit").map(f => f.name));
+      const fx = seeded.filter(f => f.type !== "emit" || !again.has(f.name)).concat(fresh);
       const sig = f => JSON.stringify([f.name, f.detail === undefined ? null : f.detail]);
       const seen = inst.connectEmits;
       inst.connectEmits = fx.filter(f => f.type === "emit").map(sig);

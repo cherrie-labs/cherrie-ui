@@ -360,13 +360,14 @@ export interface ControlSpec<S = any> {
   type?: "boolean" | "string" | "number";
   /** number 값이 비어(null) 있을 수 있나. 없으면 있다고 본다(NumberInput 의 빈칸). false 면 생성기가 number 만 쓴다(Slider). 동작에는 쓰지 않는다 */
   nullable?: boolean;
-  /** 지금 상태에서 그 값. normalize 를 거친 꼴로 돌려준다(같은 값이면 === 로 같다) */
+  /** 지금 상태에서 그 값. normalize 를 거친 꼴로 돌려준다(같은 값이면 같다: 배열은 칸마다, 그 밖은 Object.is) */
   get(state: S): unknown;
   /** 그 값으로 바꾸는 사건. value 는 normalize 를 거친 값이다 */
   set(value: any): MachineEvent;
   /**
    * 바깥에서 받은 값을 코어의 꼴로(Combobox value: null·undefined → "", 숫자 → 문자열. open: 참·거짓).
-   * 연결 층은 제어 값을 견줄 때 normalize(prop) 와 get(state) 를 === 로 견준다. 없으면 그대로다
+   * 연결 층은 제어 값을 견줄 때 normalize(prop) 와 get(state) 를 sameValue(dom/instance.js: 배열은 칸마다, 그 밖은 Object.is)로 견준다.
+   * 같은 값의 $control 은 같은 상태를 돌려줘야 한다(아니면 그릴 때마다 다시 맞춘다). 없으면 그대로다
    */
   normalize?(value: unknown): unknown;
   /**

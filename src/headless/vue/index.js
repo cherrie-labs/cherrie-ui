@@ -137,7 +137,8 @@ export function createComponent(spec, opts = {}) {
       let stop = inst.sub(() => { state.value = inst.snap(); });
       let disconnect = () => {};
       onMounted(() => {
-        disconnect = inst.machine.connect();
+        // 붙기 전에 제어 값을 맞추고 붙을 때의 알림을 한 번으로 거르는 dom/instance.js 의 connect(React 와 같다)
+        disconnect = /** @type {{ connect(): () => void }} */ (/** @type {unknown} */ (inst)).connect();
         inst.committed = state.value;
         inst.sync();
       });

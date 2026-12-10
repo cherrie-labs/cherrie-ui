@@ -20,6 +20,7 @@ import { toSuggestion, suggestView, suggestChildren, suggestionId, resultText } 
  * @typedef {{
  *   tags: Tag[],
  *   values: string[],
+ *   texts: string[],
  *   transient: string,
  *   text: string,
  *   composing: boolean,
@@ -39,15 +40,23 @@ const EMPTY_TEXT = "추천할 항목이 없습니다";
 const clean = t => String(t == null ? "" : t).replace(/\s+/g, " ").trim();
 const sameList = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 
-/** 맞는 태그의 글자 목록. 내용이 같으면 앞의 배열을 그대로 쓴다(제어 값을 === 로 견준다) */
+/**
+ * 태그 목록을 바꾸고 두 글자 목록을 다시 센다. values: 맞는 태그(폼 값·change·getValue), texts: 모든 태그(제어 값).
+ * 내용이 같으면 앞의 배열을 그대로 쓴다(값이 같으면 상태도 같다)
+ * @param {TagState} s
+ * @param {Tag[]} tags
+ * @returns {TagState}
+ */
 function withTags(s, tags) {
   const vals = tags.filter(t => !t.error).map(t => t.text);
-  return { ...s, tags, values: sameList(vals, s.values) ? s.values : vals };
+  const all = tags.map(t => t.text);
+  return { ...s, tags, values: sameList(vals, s.values) ? s.values : vals, texts: sameList(all, s.texts) ? s.texts : all };
 }
 
 /**
- * 제어 값 value: 맞는 태그의 글자 배열(틀린 태그는 빠진다. 옛 getValue·change 의 values 와 같다).
- * 틀린 태그는 값이 아니라 화면의 표시다. 바깥이 값을 쥐어도 틀린 태그는 칸에 남는다.
+ * 제어 값 value: 칸에 보이는 모든 태그의 글자 배열, 보이는 차례대로. 틀린 태그(검사에 걸린 것)도 들고, 칸에서는 틀림(aria-invalid)으로 보인다.
+ * 틀린 태그를 값에서 빼면, 부모가 준 값([“nope”])과 코어의 값([])이 늘 달라 그릴 때마다 다시 맞추게 된다(무한 갱신).
+ * 폼 값(숨은 칸)·change 의 values·getValue 는 옛 스크립트처럼 맞는 태그만이다. 계약 변경(0.2 7단계 input)
  */
 function normalizeValue(v) {
   const arr = v == null ? [] : Array.isArray(v) ? v : [v];
@@ -56,24 +65,38 @@ function normalizeValue(v) {
   return arr.map(clean).filter(Boolean);
 }
 
-/** 태그 목록에 값 목록을 맞춘다: 값에 없는 맞는 태그는 빼고, 없는 값은 뒤에 더한다. 틀린 태그와 차례는 그대로 */
+/**
+ * 부모가 준 글자 목록대로 태그를 다시 세운다. 차례는 목록을 따르고, 이미 있는 태그(대소문자 무시)는 그 검사 결과를 다시 쓴다.
+ * 같은 글자가 두 번이면 앞의 것만(칸이 중복을 받지 않는다). 새 글자는 검사를 거친다
+ * @param {Tag[]} tags
+ * @param {string[]} values
+ * @param {(text: string) => string} check
+ * @returns {Tag[]}
+ */
 function applyValues(tags, values, check) {
-  const want = new Set(values.map(v => v.toLowerCase()));
-  const kept = tags.filter(t => t.error || want.has(t.text.toLowerCase()));
-  const have = new Set(kept.filter(t => !t.error).map(t => t.text.toLowerCase()));
-  const added = values.filter(v => !have.has(v.toLowerCase())).map(text => ({ text, error: check(text) }));
-  return kept.concat(added);
+  const old = new Map(tags.map(t => [t.text.toLowerCase(), t]));
+  const seen = new Set();
+  /** @type {Tag[]} */
+  const out = [];
+  values.forEach(text => {
+    const k = text.toLowerCase();
+    if (seen.has(k)) return;
+    seen.add(k);
+    const had = old.get(k);
+    out.push(had && had.text === text ? had : { text, error: check(text) });
+  });
+  return out;
 }
 
 /** @type {Record<string, import("./contract").ControlSpec>} */
 const CONTROLS = {
   value: {
     type: "unknown",
-    get: s => s.values,
+    get: s => s.texts,
     set: v => ({ type: "set-value", value: v }),
     normalize: normalizeValue,
     // 바깥이 값을 쥐면 태그 더하기·지우기는 요청만 한다. 입력 칸 글자·안내·목록은 남기고, 맞는 태그는 앞 값으로 둔다
-    keep: (next, prev, fx) => [withTags(next, applyValues(next.tags, prev.values, () => "")), fx.filter(f => !(f.type === "emit" && /:change$/.test(String(f.name))))]
+    keep: (next, prev, fx) => [{ ...next, tags: prev.tags, values: prev.values, texts: prev.texts }, fx.filter(f => !(f.type === "emit" && /:change$/.test(String(f.name))))]
   }
 };
 
@@ -142,6 +165,7 @@ export function createTagInput(init) {
   let initial = {
     tags: [],
     values: [],
+    texts: [],
     transient: "",
     text: "",
     composing: false,
@@ -326,7 +350,9 @@ export function createTagInput(init) {
         return addMany(s, /** @type {string[]} */ (e.list), false, fx);
       case "set-value": {
         const vals = normalizeValue(e.value);
-        if (sameList(vals, s.values)) return s;
+        // 같은 값(차례까지)이면 같은 상태다. 바깥이 같은 값을 다시 줘도 다시 그리거나 알리지 않는다
+        if (!e.reset && sameList(vals, s.texts)) return s;
+        if (e.reset && sameList(vals, s.values) && s.values.length === s.texts.length) return s;
         // 옛 setValue: 처음부터 다시 넣는다(검사를 거친다). 안내는 지운다
         if (e.reset) return changed({ ...addMany({ ...withTags(s, []), transient: "" }, vals, false, []), transient: "" }, fx);
         return changed(withTags(s, applyValues(s.tags, vals, t => check(s, t))), fx);
