@@ -6,7 +6,7 @@
 
 import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN, composing } from "./machine.js";
 import { filterOptions } from "./text.js";
-import { navigate, listboxNodes } from "./listbox.js";
+import { navigate, toOption, listboxNodes } from "./listbox.js";
 import { sameValue, normalizeList, askedOr } from "./values.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
@@ -102,13 +102,6 @@ export const multiSelect = {
   create: init => createMultiSelect(init)
 };
 
-/** @param {any} raw @returns {Option} */
-function toOption(raw) {
-  return {
-    value: String(raw.value ?? ""), label: String(raw.label ?? ""), icon: raw.icon || "", meta: raw.meta || "",
-    group: raw.group || "", disabled: !!raw.disabled, selected: !!raw.selected
-  };
-}
 
 const markOf = list => list.filter(o => o.selected).map(o => o.value).join("\u0000");
 
@@ -117,6 +110,7 @@ export function createMultiSelect(init) {
   const o = init.options;
   const anchor = `--${idFor(init, "anchor")}`;
   const listId = init.ids.input ? `${init.ids.input}-list` : `${idFor(init, "ms")}-list`;
+  /** @type {Option[]} */
   const options = (init.items.sourceOption || []).map(toOption);
 
   /** @type {MultiState} */
@@ -311,13 +305,13 @@ export function createMultiSelect(init) {
         return sameValue(next.asked || null, asked) ? next : { ...next, asked };
       }
       case "set-options": {
-        const next = { ...s, options: /** @type {any[]} */ (e.list || []).map(toOption) };
+        const next = { ...s, options: /** @type {unknown[]} */ (e.list || []).map(toOption) };
         return next.open ? rerender(next, fx) : next;
       }
       case "$items": {
         // 옵션 원천(<select> 의 <option>)을 앱이 바꿨다. 목록을 다시 읽고, <option selected> 가 바뀌었으면 고른 값도 따른다
         if (e.part !== "sourceOption") return s;
-        const list = /** @type {any[]} */ (e.items).map(toOption);
+        const list = /** @type {unknown[]} */ (e.items).map(toOption);
         const mark = markOf(list);
         let next = { ...s, options: list, marked: mark };
         if (mark !== s.marked) next = { ...next, picked: list.filter(x => x.selected) };
