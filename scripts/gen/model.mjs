@@ -8,6 +8,8 @@ import { RESERVED, NATIVE, SIZE_NATIVE_TAGS } from './attrs.mjs';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const pascal = s => s.replace(/(^|[-_])([a-z])/g, (_, __, c) => c.toUpperCase());
+/** 코어 명세의 내보낸 이름: 붙는 이름(multi-select)의 낙타 꼴(multiSelect). core/index.js 가 이 이름으로 내보낸다 */
+export const specExport = s => s.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 
 /** @returns {Promise<Array<{ file: string, map: any }>>} */
 export async function readPartmaps() {
@@ -167,8 +169,7 @@ export async function buildModels() {
     }
     out.push({
       component: map.component, headless: map.headless, file,
-      // 코어가 이 명세를 내보내는 이름(src/headless/core/index.js). data-cherrie 이름의 낙타 꼴: hover-card → hoverCard
-      specExport: map.headless.replace(/-([a-z])/g, (_, c) => c.toUpperCase()),
+      specExport: specExport(map.headless),
       parts: Object.values(parts),
       options: Object.keys(spec.options || {}),
       controls: Object.keys(spec.controls || {}),

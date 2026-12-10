@@ -3,6 +3,7 @@
 // 헤드리스 연결 층이 만들어 넣는 부위(지우기 단추, 돌아가기 단추 …)를 그 기준 부위 안팎에 놓는다.
 // 다른 프레임워크는 이 파일과 같은 꼴의 틀 하나(files(models) → { 경로: 내용 })를 더한다.
 
+import { specExport } from './model.mjs';
 import { staticReactFile, staticReactDts, STATIC_DTS_HEAD, REACT_SHARED_EXTRA } from './static-react.mjs';
 
 const HEAD = src => `/* 생성물 — 고치지 않는다. 원천: ${src} + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */\n`;
@@ -46,7 +47,7 @@ function componentFile(m) {
   // 만들어 넣는 부위를 쓰는 부위보다 먼저 선언한다
   const order = [...parts.filter(p => p.generated), ...parts.filter(p => !p.generated)];
   return `${HEAD(m.file)}import * as React from "react";
-import { ${m.specExport} as spec } from "../headless/core/index.js";
+import { ${specExport(m.headless)} as spec } from "../headless/core/index.js";
 import { createComponent } from "../headless/react/index.js";
 import { describe } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
