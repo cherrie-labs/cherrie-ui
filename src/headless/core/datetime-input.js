@@ -8,7 +8,7 @@
 
 import { createMachine, flag, ref, bundle, iconSlot, idFor } from "./machine.js";
 import * as U from "./date.js";
-import { ERROR_PART, errorProps, errorChildren } from "./field-error.js";
+import { ERROR_PART, errorProps, errorChildren, ERROR_OWNER } from "./field-error.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
@@ -196,7 +196,7 @@ export function createDatetimeInput(init) {
   function props(s, part, key, send) {
     switch (part) {
       case "root":
-        return bundle({}, {
+        return bundle({ ...ERROR_OWNER }, {
           change: (ev, info) => {
             const side = sideOf(info);
             // 안쪽 뿌리 바로 밑의 숨은 값 칸(부위 표시가 없어 처음 만난 부위가 안쪽 뿌리다)만 본다. 보이는 칸의 change 는 안쪽 부품이 확정한다

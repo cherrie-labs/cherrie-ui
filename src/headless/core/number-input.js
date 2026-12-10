@@ -7,7 +7,7 @@
    옛 API(getValue)와 change 사건의 detail.value 도 number|null 이었다. 「비었음」을 0 과 가르려고 null 을 쓴다. */
 
 import { createMachine, flag, ref, bundle, iconSlot, idFor } from "./machine.js";
-import { errorProps, errorChildren, describedBy, invalidAttrs } from "./field-error.js";
+import { errorProps, errorChildren, describedBy, invalidAttrs, ERROR_OWNER } from "./field-error.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
@@ -247,7 +247,7 @@ export function createNumberInput(init) {
   function props(s, part, key, send) {
     switch (part) {
       case "root":
-        return bundle({ "data-has-unit": flag(!!unit) });
+        return bundle({ ...ERROR_OWNER, "data-has-unit": flag(!!unit) });
       case "input":
         return bundle({
           role: "spinbutton",

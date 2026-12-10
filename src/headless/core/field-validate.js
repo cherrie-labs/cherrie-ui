@@ -1,12 +1,16 @@
 /* Field(폼 검사) — 제출할 때 틀린 칸에 오류 문장과 흔들림. DOM 을 모른다. 옛 행동: src/js/field.js
    <form data-cherrie="field-validate">. 폼의 submit 을 잡기 단계(capture)에서 먼저 듣는다. 틀린 칸이 있으면 submit 을 멈추고
    (preventDefault + stopImmediatePropagation) 폼에 cherrie-field-validate:invalid 를 올린다. 모두 맞으면 :valid 를 올리고 submit 은 이어진다.
-   - 칸(control)은 모음 부위이고 live 다: 연결 층이 이벤트마다 다시 찾고 validity 를 읽어 EventInfo.items 로 넘긴다.
+   - 칸(control)은 모음 부위이고 live 다: 연결 층이 이벤트 처리 직전에 validity 를 다시 읽어 EventInfo.items 로 넘긴다.
      브라우저 상태(validity, 다른 부품이 setCustomValidity 로 건 오류)는 속성 변화로 알 수 없기 때문이다.
+     submit 은 칸 전부를 읽고, 입력(input·change)은 바뀐 칸과 같은 name 의 칸(라디오 묶음)만 읽는다. 코어는 그 몫을 지금 목록에 열쇠로 얹는다.
    - 오류 칸(error)은 칸마다 하나씩 만들어 넣는다(generate.each). 자리는 칸을 감싼 [data-cherrie-part="field"] 끝, 없으면 칸 바로 뒤.
      라디오 묶음은 같은 name 의 첫 칸에만 오류 칸을 두고 묶음의 칸들이 함께 가리킨다.
    - 틀린 칸: aria-invalid="true" 와 data-invalid 를 함께(core/field-error.js). 이 검사가 건드리지 않은 칸은 손대지 않는다(다른 부품의 몫).
-   - 흔들림은 효과 replay(data-shake). 대상은 칸에서 가장 가까운 [data-cherrie-part="wrap"](없으면 칸 자신). */
+   - 흔들림은 효과 replay(data-shake). 대상은 칸에서 가장 가까운 [data-cherrie-part="wrap"](없으면 칸 자신).
+   - 오류 칸을 스스로 그리는 부품(뿌리 표지 data-cherrie-error-owner, field-error.js ERROR_OWNER) 안의 칸이 그 부품이 건
+     setCustomValidity 로 틀렸으면, 문장은 그 부품의 오류 칸이 보인다. 이 검사는 틀림 표시·초점·흔들림만 하고 오류 칸을 만들지 않는다.
+     비어서 틀린 칸(필수)은 부품이 문장을 내지 않으므로 이 검사가 오류 칸을 만든다. */
 
 import { createMachine, bundle, ref } from "./machine.js";
 import { errorProps, errorChildren, describedBy, invalidAttrs } from "./field-error.js";
@@ -18,9 +22,9 @@ import { errorProps, errorChildren, describedBy, invalidAttrs } from "./field-er
  * 칸 하나를 읽은 것
  * @typedef {{ key: string, id?: string, name?: string, type?: string, required?: boolean, disabled?: boolean, willValidate?: boolean,
  *   valid?: boolean, customError?: boolean, valueMissing?: boolean, message?: string, checked?: boolean, value?: string,
- *   errorMissing?: string, errorInvalid?: string, error?: string, describedby?: string }} Control
- * 칸마다의 표시. on: 지금 틀렸나, text: 오류 문장(숨겨도 남긴다)
- * @typedef {{ on: boolean, text: string }} Mark
+ *   errorMissing?: string, errorInvalid?: string, error?: string, describedby?: string, ownError?: boolean }} Control
+ * 칸마다의 표시. on: 지금 틀렸나, text: 오류 문장(숨겨도 남긴다), seen: 이 검사가 오류 칸에 한 번이라도 보였나(그때부터 오류 칸을 둔다)
+ * @typedef {{ on: boolean, text: string, seen?: boolean }} Mark
  * @typedef {{ controls: Control[], marks: Record<string, Mark> }} FieldState
  */
 
@@ -70,8 +74,13 @@ const READ = {
   errorMissing: { attr: "data-error-missing" },
   errorInvalid: { attr: "data-error-invalid" },
   error: { attr: "data-error" },
-  describedby: { attr: "aria-describedby" }
+  describedby: { attr: "aria-describedby" },
+  // 오류 칸을 스스로 그리는 부품 안의 칸인가(뿌리 표지). 표지 이름은 field-error.js ERROR_OWNER
+  ownError: { ancestor: "[data-cherrie-error-owner]", attr: "data-cherrie-error-owner", present: true, default: false }
 };
+
+/** 이 칸의 틀림 문장을 이 검사가 보여야 하나: 스스로 오류 칸을 그리는 부품이 건 오류(customError)는 그 부품이 보인다 */
+export const showsHere = c => !(c.ownError && c.customError);
 
 /** @type {ComponentSpec} */
 export const fieldValidate = {
@@ -81,7 +90,7 @@ export const fieldValidate = {
     control: {
       find: [{ native: "input:not([type=hidden]):not([type=submit]):not([type=button]):not([type=reset]):not([type=image]), select, textarea" }],
       many: true,
-      live: true,
+      live: { full: ["submit"], group: "name" },
       tag: "input",
       read: /** @type {any} */ (READ)
     },
@@ -94,6 +103,17 @@ export const fieldValidate = {
   },
   create: init => createFieldValidate(init)
 };
+
+/**
+ * 일부만 다시 읽은 칸을 지금 목록에 열쇠로 얹은 새 목록. 모르는 열쇠는 끝에 더한다
+ * @param {Control[]} list
+ * @param {Control[]} part
+ */
+export function overlay(list, part) {
+  const byKey = new Map(part.map(c => [c.key, c]));
+  const known = new Set(list.map(c => c.key));
+  return [...list.map(c => byKey.get(c.key) || c), ...part.filter(c => !known.has(c.key))];
+}
 
 /** @param {MachineInit} init */
 export function createFieldValidate(init) {
@@ -118,7 +138,8 @@ export function createFieldValidate(init) {
     Object.entries(flags).forEach(([key, on]) => {
       const c = controls.find(x => x.key === key);
       if (!c) return;
-      next[key] = { on, text: on ? messageOf(c) : (next[key] ? next[key].text : "") };
+      const prev = next[key];
+      next[key] = { on, text: on ? messageOf(c) : (prev ? prev.text : ""), seen: !!(prev && prev.seen) || (on && showsHere(c)) };
     });
     return next;
   }
@@ -150,8 +171,9 @@ export function createFieldValidate(init) {
         return next;
       }
       case "edit": {
-        // 고치는 중: 이 검사가 틀렸다고 한 칸이 맞아지면 지운다(라디오는 묶음 전부)
-        const controls = /** @type {Control[]} */ (e.controls || s.controls);
+        // 고치는 중: 이 검사가 틀렸다고 한 칸이 맞아지면 지운다(라디오는 묶음 전부).
+        // 연결 층은 바뀐 칸과 그 묶음만 다시 읽어 준다. 나머지 칸은 지금 것을 쓴다
+        const controls = e.controls ? overlay(s.controls, /** @type {Control[]} */ (e.controls)) : s.controls;
         const c = controls.find(x => x.key === e.key);
         if (!c) return { ...s, controls };
         const group = c.type === "radio" && c.name ? controls.filter(x => x.type === "radio" && x.name === c.name) : [c];
@@ -164,12 +186,13 @@ export function createFieldValidate(init) {
     }
   }
 
-  /** 칸의 오류 칸이 보이나: 그 칸을 가리키는 묶음(라디오) 가운데 하나라도 틀렸나 */
+  /** 칸의 오류 칸이 보이나: 그 칸을 가리키는 묶음(라디오) 가운데 하나라도 틀렸고, 그 문장을 이 검사가 보여야 하나 */
+  const shown = (s, c) => !!(s.marks[c.key] && s.marks[c.key].on && showsHere(c));
   function boxOn(s, key) {
-    return s.controls.some(c => boxKey(s.controls, c) === key && s.marks[c.key] && s.marks[c.key].on);
+    return s.controls.some(c => boxKey(s.controls, c) === key && shown(s, c));
   }
   function boxText(s, key) {
-    const c = s.controls.find(x => boxKey(s.controls, x) === key && s.marks[x.key] && s.marks[x.key].on);
+    const c = s.controls.find(x => boxKey(s.controls, x) === key && shown(s, x));
     const m = s.marks[c ? c.key : key];
     return m ? m.text : "";
   }
@@ -202,13 +225,14 @@ export function createFieldValidate(init) {
         if (!m) return bundle();
         const c = s.controls.find(x => x.key === key);
         const id = boxId(s.controls, boxKey(s.controls, c || { key }));
-        return bundle({ ...invalidAttrs(m.on), "aria-describedby": describedBy(c && c.describedby, id, m.on) });
+        // 오류 칸을 이 검사가 보이지 않는 칸(스스로 그리는 부품의 오류)은 aria-describedby 에 더하지 않는다
+        return bundle({ ...invalidAttrs(m.on), "aria-describedby": describedBy(c && c.describedby, id, m.on && (!c || showsHere(c))) });
       }
       case "error": {
         if (key === undefined) return null;
         const c = s.controls.find(x => x.key === key);
         if (!c || boxKey(s.controls, c) !== key) return null;
-        const made = s.controls.some(x => boxKey(s.controls, x) === key && s.marks[x.key]);
+        const made = s.controls.some(x => boxKey(s.controls, x) === key && s.marks[x.key] && (s.marks[x.key].seen || shown(s, x)));
         return errorProps(boxId(s.controls, key), boxOn(s, key) ? boxText(s, key) || " " : "", made);
       }
       default:

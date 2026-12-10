@@ -10,6 +10,7 @@ import { findPart, readValue, watchedAttrs, finderAttrs, labelOf, finderKey } fr
 import { applyBundle, mergeBundles, restore, reconcile, createElement } from "./apply.js";
 import { createEffectRunner } from "../dom/effects.js";
 import { eventFacts } from "../dom/facts.js";
+import { liveItems, readsAll } from "../dom/live.js";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("../core/contract").Machine} Machine */
@@ -100,14 +101,17 @@ export function start(specs, opts = {}) {
     });
   }
 
-  function readItems(inst, name) {
+  /** 모음 부위의 항목 하나를 읽는다 */
+  function readItem(inst, name, el) {
     const ps = inst.spec.parts[name];
+    const item = { key: keyOf(el) };
+    Object.entries(ps.read || {}).forEach(([field, rs]) => { item[field] = readValue(rs, el, () => el); });
+    return item;
+  }
+
+  function readItems(inst, name) {
     const list = /** @type {Element[]} */ (inst.els.get(name) || []);
-    return list.map(el => {
-      const item = { key: keyOf(el) };
-      Object.entries(ps.read || {}).forEach(([field, rs]) => { item[field] = readValue(rs, el, () => el); });
-      return item;
-    });
+    return list.map(el => readItem(inst, name, el));
   }
 
   function readOptions(inst) {
@@ -132,8 +136,18 @@ export function start(specs, opts = {}) {
       // 이벤트 처리 직전에 다시 읽는 모음 부위(PartSpec.live)와 대상이 든 항목의 열쇠. 계약 변경(0.2 7단계 input)
       /** @type {Record<string, any[]> | undefined} */
       let items;
+      // 전부 읽는 사건(live.full)이 아니면 대상이 든 항목과 그 묶음만 읽는다(dom/live.js)
       const live = Object.entries(inst.spec.parts).filter(([, ps]) => ps.many && ps.live);
-      if (live.length) { findAll(inst); items = {}; live.forEach(([name]) => { /** @type {any} */ (items)[name] = readItems(inst, name); }); }
+      if (live.length) {
+        const known = live.every(([name]) => /** @type {Element[]} */ (inst.els.get(name) || []).some(x => x === target || x.contains(target)));
+        if (!known || live.some(([, ps]) => readsAll(ps, e.type))) findAll(inst);
+        items = {};
+        live.forEach(([name, ps]) => {
+          const els = /** @type {Element[]} */ (inst.els.get(name) || []);
+          /** @type {any} */ (items)[name] = liveItems(ps, e.type, els, target, x => readItem(inst, name, x),
+            (x, field) => readValue(/** @type {any} */ (ps.read)[field], x, () => x));
+        });
+      }
       let targetKey;
       for (let n = target; n && n.nodeType === 1; n = n.parentElement) {
         const p = inst.partByEl.get(n);

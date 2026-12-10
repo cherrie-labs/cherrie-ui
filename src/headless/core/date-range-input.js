@@ -8,7 +8,7 @@
 
 import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor } from "./machine.js";
 import * as U from "./date.js";
-import { ERROR_PART, errorProps, errorChildren, describedBy, invalidAttrs } from "./field-error.js";
+import { ERROR_PART, errorProps, errorChildren, describedBy, invalidAttrs, ERROR_OWNER } from "./field-error.js";
 import { calUid, calInit, calStep, calNodes, calAttrs, calKeydown, calPatch, calSetRange, calReset, DAY_FOCUS } from "./calendar.js";
 import { example, showISO, dateProblem, calOptions, popMousedown, composing, DATE_OPTIONS, kindOf, weekStartOf, todayISO, dateUid } from "./date-input.js";
 
@@ -376,7 +376,7 @@ export function createDateRangeInput(init) {
   function props(s, part, key, send) {
     switch (part) {
       case "root":
-        return bundle({}, {
+        return bundle({ ...ERROR_OWNER }, {
           focusin: () => send({ type: "focusin" }),
           focusout: (ev, info) => send({ type: "focusout", inside: info.relatedInside }),
           keydown: ev => {

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Cherrie 헤드리스 — 폼 검사 안의 오류 칸 주인</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 폼 검사(field-validate) 안에 오류 칸을 스스로 그리는 부품(NumberInput)을 둔다. 제출할 때 같은 오류 문장이 두 번 보이지 않는지 본다.
+     시험: tools/headless/input/form-owner.mjs(test-browser.mjs 가 부른다) -->
+<script type="module">
+  import { specs } from "../../../src/headless/core/index.js";
+  import { start } from "../../../src/headless/vanilla/index.js";
+  window.CherrieHeadless = start(specs);
+  document.getElementById("fo-code").setCustomValidity("코드가 틀렸습니다.");
+  document.documentElement.setAttribute("data-headless-ready", "");
+</script>
+</head>
+<body>
+  <form id="fo-form" data-cherrie="field-validate">
+    <div data-cherrie-part="field" id="fo-qty-field">
+      <label for="fo-qty">수량</label>
+      <div data-cherrie="number-input" id="fo-qty-root" data-min="0" data-max="20" data-step="1" data-name="qty">
+        <input id="fo-qty" type="text" value="99">
+      </div>
+    </div>
+    <div data-cherrie-part="field" id="fo-name-field">
+      <label for="fo-name">이름</label>
+      <input id="fo-name" name="name" type="text" required>
+    </div>
+    <!-- 양성 대조: 표지 없는 칸에 앱이 setCustomValidity 로 건 오류. 폼 검사가 제 오류 칸을 만들어야 한다 -->
+    <div data-cherrie-part="field" id="fo-code-field">
+      <label for="fo-code">코드</label>
+      <input id="fo-code" name="code" type="text" value="x">
+    </div>
+    <button type="submit" id="fo-submit">보내기</button>
+  </form>
+</body>
+</html>

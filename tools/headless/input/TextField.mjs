@@ -5,6 +5,7 @@
 import assert from 'node:assert/strict';
 import { fieldValidate, bad, messageOf, checkable } from '../../../src/headless/core/field-validate.js';
 import { stackAttr, keepAuthorTrue } from '../../../src/headless/dom/attr-merge.js';
+import { liveItems, readsAll } from '../../../src/headless/dom/live.js';
 import { mergeBundles } from '../../../src/headless/vanilla/apply.js';
 
 export const script = 'field.js';
@@ -128,6 +129,60 @@ export function coreTests(t) {
     assert.equal(m.props('control', 'r1').attrs['aria-invalid'], 'false');
     assert.equal(m.props('error', 'r1').attrs.hidden, true);
   });
+  test('Field: 입력은 바뀐 칸과 그 묶음만 다시 읽고(live), 코어는 나머지 칸을 그대로 둔다', () => {
+    const ps = fieldValidate.parts.control;
+    assert.equal(readsAll(ps, 'submit'), true);
+    assert.equal(readsAll(ps, 'input'), false);
+    // 가짜 요소: contains 와 name 만 있다. 읽은 요소를 센다
+    const el = (key, name) => ({ key, name, contains: x => x === el.cache[key] });
+    el.cache = {};
+    const els = [['a', 'who'], ['r1', 'pick'], ['r2', 'pick'], ['b', 'mail']].map(([k, n]) => (el.cache[k] = el(k, n)));
+    const read = [];
+    const readOne = x => { read.push(x.key); return { key: x.key, name: x.name }; };
+    const field = (x, f) => x[f];
+    assert.deepEqual(liveItems(ps, 'input', els, el.cache.a, readOne, field).map(x => x.key), ['a']);
+    assert.deepEqual(read, ['a']);
+    read.length = 0;
+    assert.deepEqual(liveItems(ps, 'change', els, el.cache.r2, readOne, field).map(x => x.key), ['r1', 'r2']);
+    assert.deepEqual(read.sort(), ['r1', 'r2']);
+    assert.deepEqual(liveItems(ps, 'input', els, { nope: 1 }, readOne, field), []);
+    read.length = 0;
+    assert.equal(liveItems(ps, 'submit', els, null, readOne, field).length, 4);
+    assert.equal(read.length, 4);
+    // 코어: 일부만 받은 edit 은 받은 칸만 바꾸고 나머지 칸은 남긴다
+    const controls = [text({ key: 'a', id: 'pa' }), text({ key: 'b', id: 'pb' })];
+    const m = fieldValidate.create(init(controls));
+    submitWith(m, controls);
+    m.takeEffects();
+    fire(m, 'root', 'input', ev(), info({ targetKey: 'a', items: { control: [text({ key: 'a', id: 'pa', value: 'x' })] } }));
+    assert.equal(m.props('control', 'a').attrs['aria-invalid'], 'false');
+    assert.equal(m.props('control', 'b').attrs['aria-invalid'], 'true', '다시 읽지 않은 b 는 그대로 틀림');
+    assert.equal(m.props('error', 'b').attrs.hidden, false);
+  });
+
+  test('Field: 오류 칸을 스스로 그리는 부품(뿌리 표지) 안의 칸은 그 부품이 건 오류에 오류 칸을 만들지 않는다', () => {
+    const owned = o => text({ ownError: true, ...o });
+    // 부품이 건 오류(customError): 틀림·초점·흔들림은 하고, 오류 칸과 describedby 는 없다
+    const c1 = [owned({ key: 'd', id: 'od', value: '2026-02-30', customError: true, valid: false, message: '없는 날짜입니다.' })];
+    const m1 = fieldValidate.create(init(c1));
+    submitWith(m1, c1);
+    assert.deepEqual(types(m1.takeEffects()), ['focus', 'emit', 'replay']);
+    assert.equal(m1.props('control', 'd').attrs['aria-invalid'], 'true');
+    assert.equal(m1.props('error', 'd'), null);
+    assert.equal(m1.props('control', 'd').attrs['aria-describedby'], null);
+    // 비어서 틀림(부품은 문장을 내지 않는다): 이 검사가 오류 칸을 만든다
+    const c2 = [owned({ key: 'e', id: 'oe' })];
+    const m2 = fieldValidate.create(init(c2));
+    submitWith(m2, c2);
+    assert.equal(m2.props('error', 'e').attrs.hidden, false);
+    assert.equal(m2.props('control', 'e').attrs['aria-describedby'], 'oe-err');
+    // 양성 대조: 표지가 없으면 같은 customError 에도 오류 칸을 만든다
+    const c3 = [text({ key: 'f', id: 'of', value: 'x', customError: true, valid: false, message: '다른 부품 오류' })];
+    const m3 = fieldValidate.create(init(c3));
+    submitWith(m3, c3);
+    assert.equal(m3.props('error', 'f').attrs.hidden, false);
+  });
+
   test('aria-invalid 합치기(dom/attr-merge.js): 한 쪽이라도 "true" 면 "true", 다른 속성은 나중 쪽이 이긴다', () => {
     assert.equal(stackAttr('aria-invalid', 'true', 'false'), 'true');
     assert.equal(stackAttr('aria-invalid', 'false', 'true'), 'true');

@@ -11,6 +11,7 @@
 import { createEffectRunner } from "./effects.js";
 import { eventFacts } from "./facts.js";
 import { stackAttr } from "./attr-merge.js";
+import { liveItems } from "./live.js";
 import { readValue, labelOf } from "../vanilla/find.js";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
@@ -136,14 +137,24 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     return out;
   }
 
-  function readItems(part) {
+  /** 모음 부위의 항목 하나를 읽는다 */
+  function readItem(part, el) {
     const ps = parts[part];
-    return manyEls(part).map(el => {
-      /** @type {Record<string, unknown>} */
-      const item = { key: keyOfEl(part, el) };
-      Object.entries(ps.read || {}).forEach(([field, rs]) => { item[field] = readValue(rs, el, () => el); });
-      return item;
-    });
+    /** @type {Record<string, unknown>} */
+    const item = { key: keyOfEl(part, el) };
+    Object.entries(ps.read || {}).forEach(([field, rs]) => { item[field] = readValue(rs, el, () => el); });
+    return item;
+  }
+
+  function readItems(part) {
+    return manyEls(part).map(el => readItem(part, el));
+  }
+
+  /** live 모음 부위를 이 사건에서 다시 읽는다(전부 또는 대상과 그 묶음만, dom/live.js) */
+  function readLive(part, type, target) {
+    const ps = parts[part];
+    return liveItems(ps, type, manyEls(part), target, el => readItem(part, el),
+      (el, field) => readValue(/** @type {any} */ (ps.read)[field], el, () => el));
   }
 
   function ids() {
@@ -379,7 +390,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   }
 
   Object.assign(inst, {
-    resolve, sync, flush, makeMachine, partBundle, links, inputs, claim, bestClaim, readItems,
+    resolve, sync, flush, makeMachine, partBundle, links, inputs, claim, bestClaim, readItems, readLive,
     /** 부위 컴포넌트가 그려졌다: 이번 그리기가 끝난 뒤 한 번 맞춘다 */
     markDirty() {
       inst.dirty = true;
@@ -451,7 +462,7 @@ export function infoOf(inst, e, el) {
   // 이벤트 처리 직전에 다시 읽는 모음 부위(PartSpec.live)와 대상이 든 항목의 열쇠. 계약 변경(0.2 7단계 input)
   /** @type {Record<string, any[]> | undefined} */
   let items;
-  Object.entries(inst.spec.parts).forEach(([name, ps]) => { if (ps.many && ps.live) (items = items || {})[name] = inst.readItems(name); });
+  Object.entries(inst.spec.parts).forEach(([name, ps]) => { if (ps.many && ps.live) (items = items || {})[name] = inst.readLive(name, e.type, target); });
   let targetKey;
   for (let n = target; !targetKey && n && n.nodeType === 1; n = n.parentElement) {
     for (const [name, m] of inst.many) for (const [k, v] of m) if (v === n && inst.spec.parts[name].many) targetKey = k;

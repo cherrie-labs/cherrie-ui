@@ -5,7 +5,7 @@
    옛 이름 cherrie-otp:* 는 cherrie-<부품 이름>:* 규칙(React on<사건> prop 으로 잇는 규칙)에 맞춰 바꿨다. */
 
 import { createMachine, flag, ref, bundle, idFor } from "./machine.js";
-import { errorProps, errorChildren, invalidAttrs } from "./field-error.js";
+import { errorProps, errorChildren, invalidAttrs, ERROR_OWNER } from "./field-error.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
@@ -225,7 +225,7 @@ export function createOtp(init) {
     switch (part) {
       case "root":
         // 칸 수(data-length)는 디자인이 6자리를 3·3 으로 띄우는 데 읽는다. 바닐라는 작성자가 적고, React·Vue 는 length 옵션만 받으므로 코어가 단다
-        return bundle({ "data-length": String(s.length), "data-invalid": flag(!!s.error), "data-expired": timed ? flag(s.left === 0) : undefined });
+        return bundle({ ...ERROR_OWNER, "data-length": String(s.length), "data-invalid": flag(!!s.error), "data-expired": timed ? flag(s.left === 0) : undefined });
       case "cells":
         return bundle({ "data-cherrie-part": "cells" });
       case "hidden":

@@ -6,7 +6,7 @@
    바뀔 때마다 cherrie-tag-input:change { values: 맞는 태그 글자[], invalid: 틀린 태그 글자[] }. */
 
 import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN } from "./machine.js";
-import { errorProps, errorChildren, describedBy, invalidAttrs } from "./field-error.js";
+import { errorProps, errorChildren, describedBy, invalidAttrs, ERROR_OWNER } from "./field-error.js";
 import { josa } from "./text.js";
 import { toSuggestion, suggestView, suggestChildren, suggestionId, resultText } from "./tag-input-listbox.js";
 
@@ -362,7 +362,7 @@ export function createTagInput(init) {
     const message = s.transient || (bad.length ? (bad.length > 1 ? `${bad[0].error} 외 ${bad.length - 1}개도 지우거나 고쳐 주세요.` : bad[0].error) : "");
     switch (part) {
       case "root":
-        return bundle({}, {
+        return bundle({ ...ERROR_OWNER }, {
           focusout: (ev, info) => send({ type: "focusout", inside: info.relatedInside })
         }, s.hasList ? { "anchor-name": `--${listId}` } : undefined);
       case "control":

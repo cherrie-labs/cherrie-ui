@@ -74,7 +74,7 @@ export interface EventInfo {
   files?: Array<{ readonly name: string; readonly size: number; readonly type: string }>;
   /** submit 을 누른 단추가 formnovalidate 인가 */
   noValidate?: boolean;
-  /** live 모음 부위(PartSpec.live)를 이벤트 처리 직전에 다시 읽은 항목. 부위 이름 → 항목. 계약 변경(0.2 7단계 input) */
+  /** live 모음 부위(PartSpec.live)를 이벤트 처리 직전에 다시 읽은 항목. 부위 이름 → 항목. live.full 밖의 사건이면 대상과 그 묶음만 든다. 계약 변경(0.2 7단계 input) */
   items?: Record<string, Array<{ key: string; [field: string]: unknown }>>;
   /** 이벤트 대상(이나 그 조상)이 모음 부위의 항목이면 그 항목 열쇠. 계약 변경(0.2 7단계 input) */
   targetKey?: string;
@@ -341,10 +341,12 @@ export interface PartSpec {
   /** many 부위의 항목마다 읽을 필드 */
   read?: Record<string, ReadSpec>;
   /**
-   * many 부위를 이벤트마다 다시 찾고 읽어 EventInfo.items 로 넘긴다(폼 검사가 제출 순간의 validity 를 볼 때).
+   * many 부위를 이벤트 처리 직전에 다시 읽어 EventInfo.items 로 넘긴다(폼 검사가 제출 순간의 validity 를 볼 때).
    * 브라우저 상태(validity)는 속성 변화로 알 수 없어 지켜볼 수 없다. 계약 변경(0.2 7단계 input)
+   * true 면 모든 사건에서 항목 전부를 읽는다. 객체면 full 에 든 사건만 전부 읽고, 그 밖의 사건은 대상이 든 항목과
+   * group 필드(read 의 이름) 값이 같은 항목만 읽는다(입력마다 모든 칸을 읽지 않는다). 대상이 항목 밖이면 빈 목록이다
    */
-  live?: boolean;
+  live?: boolean | { full: EventName[]; group?: string };
 }
 
 /**
