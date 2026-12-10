@@ -324,6 +324,9 @@ try {
     const back = await el('bn-b', e => { const b = e.querySelector('[data-cherrie-part="back"]'); return b && [b.parentElement.tagName, b.getAttribute('aria-label')]; });
     check(!!back, `머리 없는 둘째 단 서랍에 돌아가기 단추(${back})`);
     await page.keyboard.press('Escape'); await w(450); await page.keyboard.press('Escape'); await w(450);
+    // aria-invalid 합치기: 작성자 "true" 는 코어 "false" 에 덮이지 않는다. 표시 없는 칸은 코어 값 "false"(양성 대조)
+    const invA = await el('inv-author', e => e.getAttribute('aria-invalid')), invC = await el('inv-core', e => e.getAttribute('aria-invalid'));
+    check(invA === 'true' && invC === 'false', `aria-invalid: 작성자 true 는 남고(${invA}), 표시 없으면 코어 값(${invC})`);
 
     t = await T();
     errors.forEach(e => fail(`경계(React ${v}) 콘솔: ${e}`));
@@ -355,6 +358,8 @@ try {
     vcheck(await vopen('v-model') === false && await vp.textContent('#v-model-state') === 'false', 'v-model:open — 닫기 → false → 닫힘');
     const vlog = await vp.evaluate(() => window.T.log.slice());
     vcheck(JSON.stringify(vlog) === '["model:true","model:false"]', `v-model 알림은 요청마다 한 번(${vlog})`);
+    const vinv = await vp.evaluate(() => ['v-inv-author', 'v-inv-core'].map(i => document.getElementById(i)?.getAttribute('aria-invalid')));
+    vcheck(vinv[0] === 'true' && vinv[1] === 'false', `aria-invalid: 작성자 true 는 코어 false 에 덮이지 않고, 표시 없으면 코어 값(${vinv})`);
     verr.forEach(e => fail(`Vue 템플릿 콘솔: ${e}`));
     await vp.close();
     console.log(`Vue 템플릿 꼴: 확인 ${vchecks.length}개 — ${vchecks.join(' / ')}`);

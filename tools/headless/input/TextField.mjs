@@ -4,6 +4,8 @@
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
 import { fieldValidate, bad, messageOf, checkable } from '../../../src/headless/core/field-validate.js';
+import { stackAttr, keepAuthorTrue } from '../../../src/headless/dom/attr-merge.js';
+import { mergeBundles } from '../../../src/headless/vanilla/apply.js';
 
 export const script = 'field.js';
 // 오류 칸의 자리: 옛 스크립트는 .cherrie-field 끝에 둔다. 헤드리스는 클래스를 읽지 않으므로 묶음에 부위 표시를 단다
@@ -125,6 +127,21 @@ export function coreTests(t) {
     fire(m, 'root', 'change', ev(), info({ targetKey: 'r2', items: { control: picked } }));
     assert.equal(m.props('control', 'r1').attrs['aria-invalid'], 'false');
     assert.equal(m.props('error', 'r1').attrs.hidden, true);
+  });
+  test('aria-invalid 합치기(dom/attr-merge.js): 한 쪽이라도 "true" 면 "true", 다른 속성은 나중 쪽이 이긴다', () => {
+    assert.equal(stackAttr('aria-invalid', 'true', 'false'), 'true');
+    assert.equal(stackAttr('aria-invalid', 'false', 'true'), 'true');
+    assert.equal(stackAttr('aria-invalid', 'false', 'false'), 'false');
+    assert.equal(stackAttr('aria-describedby', 'a', 'b'), 'b');
+    // 바닐라: 두 부품이 한 칸을 맡을 때(묶음 부품이 안쪽 칸을 탓함)
+    const merged = mergeBundles([{ attrs: { 'aria-invalid': 'true', title: 'a' } }, { attrs: { 'aria-invalid': 'false', title: 'b' } }]);
+    assert.deepEqual(merged.attrs, { 'aria-invalid': 'true', title: 'b' });
+    // React·Vue: 작성자 속성의 "true" 를 코어의 "false" 위에 다시 얹는다. 새 객체를 돌려준다
+    const out = { 'aria-invalid': 'false', id: 'x' };
+    const kept = keepAuthorTrue(out, { 'aria-invalid': 'true' });
+    assert.deepEqual(kept, { 'aria-invalid': 'true', id: 'x' });
+    assert.equal(out['aria-invalid'], 'false');
+    assert.equal(keepAuthorTrue(out, { 'aria-invalid': 'false' }), out);
   });
 }
 /** React 쪽(tools/react/pages/input/TextField.jsx)이 있으면 true. 아이콘: React 쪽이 쓰는 대응표 밖 아이콘 */

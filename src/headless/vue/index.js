@@ -7,6 +7,7 @@
 
 import { defineComponent, h, inject, provide, shallowRef, ref, computed, watch, onMounted, onBeforeUnmount, onUpdated, useId } from "vue";
 import { createInstance, infoOf, pascal } from "../dom/instance.js";
+import { keepAuthorTrue } from "../dom/attr-merge.js";
 import { privateShared } from "../core/machine.js";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
@@ -173,13 +174,15 @@ export function createComponent(spec, opts = {}) {
         if (!merged) return null;
         const { style: userStyle, ...rest } = attrs;
         /** @type {Record<string, any>} */
-        const out = {
+        let out = {
           // 연결 속성(제목 id, 뿌리의 aria-labelledby)은 작성자 속성보다 약하다
           ...normalizeAttrs(inst.links(all)),
           ...rest, ...normalizeAttrs(merged.attrs), ...eventProps(inst, merged.on, rest, merged.capture), ref: own
         };
         // 코어가 읽는 속성(항목의 role·aria-checked 등)을 작성자가 주면 그것이 원천이다
         inst.inputs(all).forEach(a => { if (rest[a] !== undefined) out[a] = rest[a]; });
+        // aria-invalid 는 작성자·코어 어느 쪽이라도 "true" 면 "true" 다(dom/attr-merge.js, 모든 연결 층이 같은 규칙)
+        out = keepAuthorTrue(out, rest);
         if (Object.keys(merged.style).length || userStyle) out.style = [userStyle, merged.style];
         const tag = props.as || main.tag || (main.generate && main.generate.tag) || "div";
         const kids = inst.machine.children(names[0]);

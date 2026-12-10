@@ -10,6 +10,7 @@
 
 import { createEffectRunner } from "./effects.js";
 import { eventFacts } from "./facts.js";
+import { stackAttr } from "./attr-merge.js";
 import { readValue, labelOf } from "../vanilla/find.js";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
@@ -366,7 +367,8 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     bundles.forEach(b => {
       if (!b) return;
       (b.capture || []).forEach(n => { if (!capture.includes(n)) capture.push(n); });
-      Object.entries(b.attrs || {}).forEach(([k, v]) => { if (v !== undefined) attrs[k] = v; });
+      // 한 요소를 맡은 여러 부위의 같은 속성: 나중 부위가 이기고, aria-invalid 는 한 쪽이라도 "true" 면 "true"(attr-merge.js)
+      Object.entries(b.attrs || {}).forEach(([k, v]) => { if (v !== undefined) attrs[k] = stackAttr(k, attrs[k], v); });
       Object.assign(style, b.style || {});
       Object.entries(b.on || {}).forEach(([n, fn]) => { if (fn) (lists[n] = lists[n] || []).push(fn); });
     });

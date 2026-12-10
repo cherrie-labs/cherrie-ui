@@ -9,6 +9,7 @@
 import * as React from "react";
 import { flushSync } from "react-dom";
 import { createInstance, infoOf, pascal } from "../dom/instance.js";
+import { keepAuthorTrue } from "../dom/attr-merge.js";
 import { privateShared } from "../core/machine.js";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
@@ -301,7 +302,7 @@ export function createComponent(spec, opts = {}) {
       };
     });
     /** @type {Record<string, any>} */
-    const out = {
+    let out = {
       // 연결 속성(제목 id, 뿌리의 aria-labelledby)은 작성자 prop 보다 약하다
       ...normalizeAttrs(inst.links(all)),
       ...rest,
@@ -317,8 +318,8 @@ export function createComponent(spec, opts = {}) {
     // 코어가 value 를 주는 칸(파일 칸은 늘 "")에 작성자 onChange 가 없으면 React 가 「읽기 전용 칸」으로 경고한다.
     // 코어의 change 는 요소에 직접 달고(NATIVE_EVENTS), 값은 코어가 다시 그리므로 빈 처리기를 둔다. 입력 부품 묶음(0.2 7단계 input)
     if (out.value !== undefined && !out.onChange && !out.readOnly) out.onChange = noop;
-    // aria-invalid 는 한 쪽이라도 "true" 면 "true" 다(바닐라 apply.js 의 ANY_TRUE 와 같다). 묶음 부품이 as 로 안쪽 부품의 칸을 탓할 때
-    if (rest["aria-invalid"] === "true" || rest["aria-invalid"] === true) out["aria-invalid"] = "true";
+    // aria-invalid 는 작성자·코어 어느 쪽이라도 "true" 면 "true" 다(dom/attr-merge.js, 모든 연결 층이 같은 규칙)
+    out = keepAuthorTrue(out, rest);
     const s = normalizeStyle(style);
     if (s || userStyle) out.style = { ...(userStyle || {}), ...(s || {}) };
     const kids = m.children(names[0]);

@@ -2,7 +2,7 @@
 // 장면마다 따로 createRoot 로 띄운다. 한 장면이 무너져도(무한 갱신) 다른 장면은 남는다.
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
-import { dialog, drawer, combobox, menu } from '../../../src/headless/core/index.js';
+import { dialog, drawer, combobox, menu, numberInput } from '../../../src/headless/core/index.js';
 import { createComponent, CherrieRoot } from '../../../src/headless/react/index.js';
 import { Menu as SMenu, Drawer as SDrawer } from '../../../src/react/index.js';
 
@@ -170,6 +170,18 @@ function BackNoHead() {
 }
 
 const SCENES = { NullValue, NumValue, RefuseClose, RejectOpen, Echo, CondRoot, SuspenseRoot, CheckMenu, PlainMenu, BlockEsc, TitleLink, BackNoHead };
+
+/** aria-invalid 합치기(dom/attr-merge.js): 작성자가 "true" 로 표시한 칸은 코어가 "false" 로 봐도 "true". 표시가 없으면 코어 값 */
+const HNum = createComponent(numberInput);
+function InvalidMerge() {
+  return (
+    <>
+      <HNum><HNum.Input id="inv-author" aria-invalid="true" aria-label="작성자가 틀렸다고 표시" /></HNum>
+      <HNum><HNum.Input id="inv-core" aria-label="표시 없음" /></HNum>
+    </>
+  );
+}
+Object.assign(SCENES, { InvalidMerge });
 window.onerror = m => L(`ERR ${m}`);
 const origErr = console.error;
 console.error = (...a) => { L(`CE ${String(a[0]).slice(0, 160)}`); origErr(...a); };
