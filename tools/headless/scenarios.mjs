@@ -225,6 +225,8 @@ const MENU_ID = { popovers: '더보기 메뉴 id 의 번호만 다르다(옛 che
 export const PAGES = { Edge: { before: '/tools/headless/edge-old.html', after: '/tools/headless/edge.html' } };
 // Select 의 바닥 시트: 같은 미리보기를 좁은 손가락 화면(390px, pointer coarse)으로 연다
 PAGES.SelectSheet = { before: '/components/Select/preview.html', after: '/components/Select/headless.html', width: 390, height: 844, touch: true };
+// 코드로 바꾼 원본 select 값을 트리거가 따른다(옛 README 약속). 바닐라만(React 는 원본을 부모가 쥔다)
+PAGES.SelectProgrammatic = { before: '/components/Select/preview.html', after: '/components/Select/headless.html' };
 // 시트 꼴 대화상자 안의 Select(390px 손가락 화면). 바닐라만(React 쪽은 마크업을 붙여 넣어 만들 수 없다)
 PAGES.SelectInSheet = PAGES.SelectSheet;
 
@@ -386,6 +388,26 @@ export const SCENARIOS = {
     ['손잡이를 누르면 시트가 전체 높이가 된다', async p => { await p.tap('#sel-d-trigger'); await p.waitForTimeout(500); await p.tap('dialog[open] [aria-label="시트 높이 바꾸기"]'); }, { wait: 500, differs: SHEET_ID }],
     ['키를 눌러 다시 그려도 전체 높이가 남는다', async p => { await p.focus('dialog[open] [role="listbox"]'); await p.keyboard.press('ArrowDown'); }, { wait: 300, shot: true, differs: SHEET_ID }],
     ['Esc 로 닫는다(전체 높이에서)', press('Escape'), { wait: 500 }]
+  ],
+  // 원본 select 를 코드로 바꾼다: selectedIndex·value 대입(사건 없음), change 만 내기, 속성값만 바꾸고 sync
+  SelectProgrammatic: [
+    ['selectedIndex = 2 를 트리거가 따른다', p => p.evaluate(() => { document.getElementById('sel-a').selectedIndex = 2; }), { wait: 100 }],
+    ['value = "관리자" 를 트리거가 따른다', p => p.evaluate(() => { document.getElementById('sel-a').value = '관리자'; }), { wait: 100 }],
+    ['option.selected 를 바꾸고 change 만 낸다', p => p.evaluate(() => {
+      const s = document.getElementById('sel-a');
+      s.options[1].selected = true;
+      s.dispatchEvent(new Event('change', { bubbles: true }));
+    }), { wait: 100 }],
+    ['option.selected 만 바꾸고 sync 를 부른다', p => p.evaluate(() => {
+      const s = document.getElementById('sel-a');
+      s.options[2].selected = true;
+      if (window.CherrieHeadless) window.CherrieHeadless.sync(s); else window.Cherrie.select.sync(s);
+    }), { wait: 100, shot: true }],
+    ['고른 뒤 selectedIndex 를 처음 값으로 되돌려도 따른다', async p => {
+      await p.click('#sel-a-trigger'); await p.waitForTimeout(200);
+      await p.click('#sel-a-list [role="option"]:nth-child(1)'); await p.waitForTimeout(200);
+      await p.evaluate(() => { document.getElementById('sel-a').selectedIndex = 1; });
+    }, { wait: 100 }]
   ],
   // 시트 꼴 대화상자 안의 칸은 시트를 겹쳐 쌓지 않고 팝업으로 연다(옛 스크립트는 클래스로, 헤드리스는 Dialog 가 적는 data-sheet-form 으로 안다)
   SelectInSheet: [

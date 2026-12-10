@@ -238,6 +238,54 @@ export function start(specs, opts = {}) {
     };
   }
 
+  /**
+   * 네이티브 폼 요소(select·input·textarea) 부위의 값 대입(value·selectedIndex)을 지켜본다. 대입은 속성도 사건도 바꾸지 않아
+   * 문서 감시에 걸리지 않는다. 요소에 자기 속성을 얹어 원래 대입을 한 뒤 그 요소를 맡은 부품을 다시 읽는다(Select 의 select.value = …).
+   * 요소 하나를 여러 부품이 맡아도 얹는 것은 한 번이고, 마지막 부품을 뗄 때 걷어 낸다
+   * @type {WeakMap<Element, Set<Instance>>}
+   */
+  const valueWatch = new WeakMap();
+  const VALUE_PROPS = ["value", "selectedIndex"];
+  const isFormControl = el => /^(SELECT|INPUT|TEXTAREA)$/.test(el.tagName);
+  function watchValues(inst) {
+    inst.els.forEach(v => (Array.isArray(v) ? v : v ? [v] : []).forEach(el => {
+      if (!isFormControl(el)) return;
+      let insts = valueWatch.get(el);
+      if (insts) { insts.add(inst); return; }
+      insts = new Set([inst]);
+      valueWatch.set(el, insts);
+      const set = insts;
+      VALUE_PROPS.forEach(prop => {
+        let d = null;
+        for (let p = Object.getPrototypeOf(el); p && !d; p = Object.getPrototypeOf(p)) d = Object.getOwnPropertyDescriptor(p, prop) || null;
+        if (!d || !d.set) return;
+        const desc = /** @type {PropertyDescriptor} */ (d);
+        Object.defineProperty(el, prop, {
+          configurable: true,
+          get() { return desc.get ? desc.get.call(this) : undefined; },
+          set(v) { /** @type {any} */ (desc.set).call(this, v); queueMicrotask(() => set.forEach(i => { if (mountedInst(i)) reread(i); })); }
+        });
+      });
+    }));
+  }
+  function unwatchValues(inst) {
+    inst.els.forEach(v => (Array.isArray(v) ? v : v ? [v] : []).forEach(el => {
+      const insts = valueWatch.get(el);
+      if (!insts) return;
+      insts.delete(inst);
+      if (insts.size) return;
+      valueWatch.delete(el);
+      VALUE_PROPS.forEach(prop => { if (Object.prototype.hasOwnProperty.call(el, prop)) delete /** @type {any} */ (el)[prop]; });
+    }));
+  }
+  const mountedInst = inst => { const there = mounted.get(inst.root); return !!there && there.get(inst.spec.name) === inst; };
+  /** 지난 읽기 기록을 비우고 다시 읽는다(코어가 고른 뒤로 기록이 낡아 되돌린 값이 「같음」으로 보일 수 있다) */
+  function reread(inst) {
+    inst.lastItems.clear();
+    inst.lastOptions = "";
+    refresh(inst);
+  }
+
   function mount(root, spec) {
     let there = mounted.get(root);
     if (there && there.has(spec.name)) return there.get(spec.name);
@@ -264,11 +312,13 @@ export function start(specs, opts = {}) {
     inst.off = inst.machine.subscribe(() => flush(inst));
     // 바깥(공유 저장소)을 구독하는 일은 붙일 때 한다
     inst.disconnect = inst.machine.connect();
+    watchValues(inst);
     flush(inst);
     return inst;
   }
 
   function unmount(inst) {
+    unwatchValues(inst);
     inst.disconnect();
     inst.off();
     inst.runner.destroy();
@@ -283,6 +333,7 @@ export function start(specs, opts = {}) {
   /** 문서가 바뀐 뒤: 모음 부위·옵션을 다시 읽고, 달라졌으면 코어에 알린다 */
   function refresh(inst) {
     findAll(inst);
+    watchValues(inst);
     Object.entries(inst.spec.parts).forEach(([name, ps]) => {
       if (!ps.many) return;
       const items = readItems(inst, name);
@@ -357,9 +408,7 @@ export function start(specs, opts = {}) {
       resetTimers.delete(t);
       mounted.forEach(there => there.forEach(inst => {
         if (!form || !form.contains || !form.contains(inst.root)) return;
-        inst.lastItems.clear();
-        inst.lastOptions = "";
-        refresh(inst);
+        reread(inst);
       }));
     }, 0);
     resetTimers.add(t);
@@ -378,6 +427,15 @@ export function start(specs, opts = {}) {
     get(idOrEl) {
       const inst = instanceOf(idOrEl);
       return inst ? inst.machine.api : null;
+    },
+    /**
+     * 그 뿌리(또는 그 안의 원본 요소)의 부품이 문서를 다시 읽는다. 속성이 아니라 속성값(option.selected = true)을 바꾸고
+     * 사건을 내지 않았을 때 부른다(옛 Cherrie.select.sync)
+     */
+    sync(idOrEl) {
+      const el = typeof idOrEl === "string" ? doc.getElementById(idOrEl) : idOrEl;
+      if (!el) return;
+      mounted.forEach(there => there.forEach(inst => { if (inst.root === el || inst.root.contains(el)) reread(inst); }));
     },
     /** 시험용: 붙은 기계 */
     machine(idOrEl) {

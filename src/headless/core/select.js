@@ -306,7 +306,9 @@ export function createSelect(init) {
       case "source":
         return bundle({ tabindex: "-1", "aria-hidden": "true" }, {
           focusin: () => send({ type: "source-focus" }),
-          input: (ev, info) => send({ type: "source-input", value: info.value })
+          // 앱이 값을 바꾸고 change 만 내도 따른다(input 은 없어도 된다)
+          input: (ev, info) => send({ type: "source-input", value: info.value }),
+          change: (ev, info) => send({ type: "source-input", value: info.value })
         });
       case "label": {
         const l = s.labels.find(x => x.key === key);

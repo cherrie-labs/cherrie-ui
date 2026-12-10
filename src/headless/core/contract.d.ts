@@ -25,7 +25,9 @@ export type EventName =
   | "click" | "keydown" | "pointerdown" | "mousedown" | "mousemove"
   | "focusin" | "focusout" | "input" | "toggle" | "cancel" | "close"
   /** 계약 변경(7단계 묶음 A): 오른쪽 단추 메뉴, 길게 누르기, 가리키면 여는 하위 메뉴 */
-  | "contextmenu" | "pointermove" | "pointerup" | "pointercancel" | "pointerover";
+  | "contextmenu" | "pointermove" | "pointerup" | "pointercancel" | "pointerover"
+  /** 계약 변경(7단계 묶음 A 검토): 원본 select 의 change(앱이 값을 바꾸고 change 만 낸다). React 는 onChange 가 input 과 함께 받으므로 따로 잇지 않는다 */
+  | "change";
 
 /**
  * 코어가 이벤트에서 읽는 것. 연결 층은 플랫폼 이벤트를 그대로 넘기고, 코어는 아래 이름만 읽는다.
