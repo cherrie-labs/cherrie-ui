@@ -86,6 +86,15 @@ jobs:
       # browser.mjs 가 쓰는 전용 창 없는 브라우저와 그 시스템 라이브러리
       - name: 브라우저 설치
         run: node tools/capture/node_modules/playwright-core/cli.js install --with-deps chromium-headless-shell
+      # 시험은 웹 글꼴을 막고 시스템 글꼴로 잰다. 러너에는 한글·고정폭 글꼴이 없어 줄바꿈 위치가 달라지므로 같은 글꼴을 깐다
+      - name: 글꼴 설치
+        run: |
+          sudo apt-get install -y --no-install-recommends fonts-ibm-plex unzip
+          mkdir -p "$HOME/.local/share/fonts"
+          curl -fsSL -o /tmp/pretendard.zip https://github.com/orioncactus/pretendard/releases/download/v1.3.9/Pretendard-1.3.9.zip
+          unzip -qj /tmp/pretendard.zip 'public/static/*.otf' -d "$HOME/.local/share/fonts"
+          fc-cache -f
+          fc-list | grep -ci -E 'pretendard|plex mono'
       - name: tools/capture 시험
         run: |
           status=0
