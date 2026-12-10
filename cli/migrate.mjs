@@ -11,7 +11,7 @@ export const DEFAULT_RULES = path.join(PACKAGE_ROOT, "scripts", "migrate", "rule
 export const SKIP_DIRS = new Set([".git", "node_modules", "vendor", "out", "dist", "build", ".next", "coverage", "__pycache__"]);
 export const MAX_BYTES = 2 * 1024 * 1024; // 넘는 파일은 건너뛰고 알린다
 
-const KIND_LABEL = { class: "클래스", attribute: "속성", cssVar: "변수", layer: "층", global: "전역" };
+const KIND_LABEL = { class: "클래스", attribute: "속성", cssVar: "변수", layer: "층", global: "전역", state: "상태 속성", part: "부위 이름표" };
 
 /** 경로 아래 파일을 차례로 낸다. 크기가 MAX_BYTES 를 넘는 파일은 건너뛰고 skipped 에 적는다. */
 export function* walk(target, skipped = []) {
