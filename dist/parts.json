@@ -197,8 +197,8 @@
   ]
  },
  "size": {
-  "dist/armatura.min.css": 43306,
-  "dist/armatura.min.js": 121643,
+  "dist/armatura.min.css": 43351,
+  "dist/armatura.min.js": 121709,
   "dist/parts/tokens.min.css": 4266,
   "dist/parts/css/00-base.min.css": 1415,
   "dist/parts/css/accordion.min.css": 550,
@@ -282,7 +282,7 @@
   "dist/parts/css/stepper.min.css": 850,
   "dist/parts/css/switch.min.css": 447,
   "dist/parts/css/table-of-contents.min.css": 910,
-  "dist/parts/css/table.min.css": 3368,
+  "dist/parts/css/table.min.css": 3374,
   "dist/parts/css/tabs.min.css": 889,
   "dist/parts/css/tag-input.min.css": 266,
   "dist/parts/css/tag.min.css": 600,
@@ -320,7 +320,7 @@
   "dist/parts/js/command-palette.min.js": 2558,
   "dist/parts/js/context-menu.min.js": 2046,
   "dist/parts/js/copy-button.min.js": 918,
-  "dist/parts/js/datatable.min.js": 7342,
+  "dist/parts/js/datatable.min.js": 7358,
   "dist/parts/js/date-input.min.js": 2308,
   "dist/parts/js/date-range-input.min.js": 3635,
   "dist/parts/js/datetime-input.min.js": 2050,

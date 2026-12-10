@@ -424,6 +424,8 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계 DataTable 검토 반영 | DataTable 서버 모드 요청 사건(`sort`·`search`·`page`·`filter`)의 detail 에 `id`, `setRows(rows, { id })`, API `isLatest(id)` | 마지막 요청이 아닌 id 의 응답(늦게 온 옛 응답)은 코어가 버리고 불러오는 중을 그대로 둔다. id 를 주지 않으면 예전처럼 늘 받는다. 바닐라 그리기는 옛 응답의 행을 들이지 않는다 |
 | 7단계 DataTable 검토 반영 | 행을 받기 전에 들어온 제어 값(`$set-*`: 처음 맞추는 default<값>·제어 값)은 상태만 바꾼다 | 사건(서버 모드 sort·search·page)·알림을 내지 않는다. 쪽(page)은 행을 받은 뒤 범위로 자른다(`defaultPage` 를 지킨다) |
 | 7단계 DataTable 검토 반영 | 대응표: 헤드리스 부품의 디자인만의 부위에도 `behavior` | `DataTable.Wrap`이 `Table.Wrap`과 같은 넘침 명세(`overflow`)와 변형(`scroll`·`stack`)을 쓴다 |
+| 7단계 DataTable 마무리 | DataTable 짧은 열 폭 잠그기를 코어로 옮김: 다시 그린 뒤 효과 `measure`로 뿌리 폭(`clientWidth`)과 정렬 머리 칸(`css: display, --_fill`)을 재고, 머리 칸 묶음의 `style["min-width"]`로 낸다. API `relock()`(잠근 것을 풀고 다시 잰다), 뿌리 크기 지켜보기(`observe resize`) | 바닐라 그리기·React 시범이 하던 DOM 재기(`lockShortCols`)를 뺐다. 앱이 그리는 쪽(React)은 그린 행을 다시 읽을 때(`$items row`) 한 번 더 잰다. 남는 폭을 갖는 열은 디자인 CSS 가 머리 칸에 `--_fill: 1` 을 둔다(table.css). 글꼴을 다 받으면 `relock()` |
+| 7단계 DataTable 마무리 | 행을 받기 전에 들어온 제어 값(`$set-*`)은 서버 모드 요청 번호(`reqId`)도 올리지 않는다 | 버린 요청 사건의 번호가 남아 첫 응답(id 0)을 늦게 온 옛 응답으로 버리던 것을 고쳤다(React `pageSize` 제어 값) |
 
 ## 요소를 그리는 연결 층(React·Vue)
 

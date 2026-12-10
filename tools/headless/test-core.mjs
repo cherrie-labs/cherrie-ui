@@ -1348,6 +1348,8 @@ test('DataTable: 펼치기는 aria-expanded 와 expand 뷰, 쪽 넘김은 page �
 test('DataTable: 행 키보드(roving tabindex, ↑↓ Home End, 보조 키는 무시), Enter·누르기는 연다(조작 요소 안은 아님), 열면 data-href 로 간다', () => {
   const m = dtMake({ rowOpen: true });
   m.send({ type: '$items', part: 'row', items: [...rowItems(['r1', 'r2', 'r3']), { key: 'k9', row: 'r9', href: '/u/9', open: false }] });
+  // 그린 행을 다시 읽으면 열 폭 잠그기를 잰다(앱이 그리는 쪽을 위해)
+  assert.deepEqual(m.takeEffects().map(f => f.type), ['measure']);
   assert.deepEqual(['k0', 'k1', 'k2'].map(k => m.props('row', k).attrs.tabindex), [0, -1, -1]);
   let e = fire(m, 'row', 'keydown', ev({ key: 'ArrowDown' }), info({ self: true }), 'k0');
   assert.equal(e.prevented, true);
@@ -1571,6 +1573,85 @@ test('DataTable 서버 모드: 요청 사건에 id 를 달고, setRows 의 opts.
   // id 를 주지 않은 응답은 늘 받는다(예전 꼴)
   m.send({ type: 'rows', rows: dtRows(2), opts: { total: 2 } });
   assert.equal(m.getState().total, 2, 'id 없는 응답은 받는다');
+});
+
+test('DataTable 서버 모드: 행을 받기 전에 맞춘 제어 값은 요청 번호를 올리지 않는다(첫 응답을 옛 응답으로 버리지 않는다)', () => {
+  const m = dtSpec.create({ name: 'datatable', options: { mode: 'server', total: 37 }, ids: {}, items: dtItems() });
+  m.connect();
+  m.takeEffects();
+  // React 제어 값 pageSize·sort·search 가 행을 받기 전에 들어온다(요청 사건은 버린다)
+  m.send({ type: '$control', name: 'pageSize', value: 5 });
+  m.send({ type: '$control', name: 'sort', value: 'name' });
+  m.send({ type: '$control', name: 'search', value: '가' });
+  assert.equal(m.getState().size, 5, '상태는 바뀐다');
+  assert.equal(m.getState().reqId, 0, '첫 요청(id 0)의 응답이 여전히 마지막 요청의 것(isLatest(0))');
+  m.send({ type: 'rows', rows: dtRows(5), opts: { total: 37, id: 0 } });
+  assert.equal(m.getState().ready, true, '첫 응답을 받는다');
+  assert.equal(m.getState().total, 37);
+});
+
+test('DataTable 열 폭 잠그기(measure): 다시 그린 뒤 뿌리·머리 칸을 재어 짧은 열에 본 가장 넓은 폭을 min-width 로, 남는 폭 열·숨긴 열·표 꼴이 아닌 배치는 잠그지 않고, 뿌리 폭이 바뀌면 푼다', () => {
+  const m = dtSpec.create({ name: 'datatable', options: { pageSize: 5 }, ids: {}, items: dtItems() });
+  m.connect();
+  m.takeEffects();
+  // 머리 칸: h1(이름, 남는 폭 --_fill: 1) · h2(수)
+  const heads = (w1, w2) => [{ rect: { width: w1 }, css: { '--_fill': '1' } }, { rect: { width: w2 }, css: { '--_fill': '' } }];
+  /** 뷰 뒤의 재기를 돌려준다: 뿌리 폭 at, 표 몸의 배치 display, 머리 칸 boxes */
+  const answer = (fx, at, boxes, display = 'table-row-group') => {
+    const root = fx.find(f => f.type === 'measure' && f.target.$part === 'root');
+    assert.ok(root, '다시 그리면 뿌리 폭을 잰다');
+    m.send({ ...root.then, boxes: [{ clientWidth: at }] });
+    const fx2 = m.takeEffects();
+    const body = fx2.find(f => f.type === 'measure' && f.target.$part === 'body');
+    const head = fx2.find(f => f.type === 'measure' && f.target.$part === 'head');
+    assert.deepEqual([body.css, head.css], [['display'], ['--_fill']]);
+    m.send({ ...body.then, boxes: [{ css: { display } }] });
+    m.send({ ...head.then, boxes });
+    // 뿌리 폭이 잠근 때와 다르면 풀고 머리 칸을 한 번 더 잰다
+    const again = m.takeEffects().find(f => f.type === 'measure' && f.target.$part === 'head');
+    if (again) { m.send({ ...again.then, boxes }); m.takeEffects(); }
+  };
+  const minW = () => ['h1', 'h2'].map(k => (m.props('head', k).style || {})['min-width'] ?? null);
+  m.send({ type: 'rows', rows: dtRows(12) });
+  answer(m.takeEffects(), 800, heads(500, 60));
+  assert.deepEqual(minW(), [null, '60.00px'], '남는 폭 열은 잠그지 않는다');
+  m.send({ type: '$control', name: 'page', value: 2 });
+  answer(m.takeEffects(), 800, heads(480, 72.5));
+  assert.deepEqual(minW(), [null, '72.50px'], '더 넓으면 늘린다');
+  m.send({ type: '$control', name: 'page', value: 3 });
+  answer(m.takeEffects(), 800, heads(520, 40));
+  assert.deepEqual(minW(), [null, '72.50px'], '좁아져도 그대로');
+  m.send({ type: '$control', name: 'page', value: 1 });
+  answer(m.takeEffects(), 600, heads(380, 50));
+  assert.deepEqual(minW(), [null, '50.00px'], '뿌리 폭이 바뀌면 풀고 다시 잰다');
+  m.send({ type: '$control', name: 'page', value: 2 });
+  answer(m.takeEffects(), 600, heads(300, 200), 'block');
+  assert.deepEqual(minW(), [null, '50.00px'], '표 꼴이 아닌 배치(카드로 쌓기)에서는 재지 않는다');
+  m.send({ type: 'hidden', cols: ['n'] });
+  m.send({ type: '$control', name: 'page', value: 1 });
+  answer(m.takeEffects(), 600, heads(500, 90));
+  assert.deepEqual(minW(), [null, '50.00px'], '숨긴 열은 재지 않는다');
+});
+
+test('DataTable: aria-sort 없이 data-col 만 단 머리는 정렬 머리가 아니다(aria-sort 를 적지 않고 폭만 잠근다)', () => {
+  const items = { ...dtItems(), head: [...dtItems().head, { key: 'h3', col: 'p', type: '', label: '프로젝트', dir: 'none', sortable: false }] };
+  const m = dtSpec.create({ name: 'datatable', options: { pageSize: 5 }, ids: {}, items });
+  m.connect();
+  m.send({ type: 'rows', rows: dtRows(12) });
+  assert.equal(m.props('head', 'h3').attrs['aria-sort'], null, '정렬 머리가 아니면 aria-sort 를 달지 않는다');
+  assert.equal(m.props('head', 'h2').attrs['aria-sort'], 'none');
+  const root = m.takeEffects().find(f => f.type === 'measure');
+  m.send({ ...root.then, boxes: [{ clientWidth: 800 }] });
+  const fx2 = m.takeEffects();
+  const body = fx2.find(f => f.type === 'measure' && f.target.$part === 'body');
+  const head = fx2.find(f => f.type === 'measure' && f.target.$part === 'head');
+  m.send({ ...body.then, boxes: [{ css: { display: 'table-row-group' } }] });
+  const cell = (w, fill = '') => ({ rect: { width: w }, css: { '--_fill': fill } });
+  m.send({ ...head.then, boxes: [cell(500, '1'), cell(60), cell(88)] });
+  const again = m.takeEffects().find(f => f.type === 'measure' && f.target.$part === 'head');
+  assert.ok(again, '처음(잠근 폭이 없다)에는 풀고 한 번 더 잰다');
+  m.send({ ...again.then, boxes: [cell(500, '1'), cell(60), cell(88)] });
+  assert.equal(m.props('head', 'h3').style['min-width'], '88.00px', '정렬 없는 열도 폭을 잠근다');
 });
 
 /* ── 7단계 묶음 D(탐색·쪽 틀) ── */

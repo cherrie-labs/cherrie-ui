@@ -6,7 +6,7 @@
 // 장면 시험이 같은 선택자로 누르고 Cherrie.datatable.* 를 부를 수 있게 id·data-* 와 전역 이름을 미리보기와 같게 둔다.
 // ?example=<절 이름> 이면 그 절만 남긴다(미리보기의 ?example 과 같다). 서버 그리기와 맞추려고 처음에는 모두 그리고, 붙은 뒤 나머지를 뺀다.
 import * as React from 'react';
-import { DataTable, Menu, icon } from '../../../src/react/index.js';
+import { DataTable, Menu, Tabs, Select, icon } from '../../../src/react/index.js';
 
 const { useState, useRef, useMemo, useCallback, useEffect, useLayoutEffect } = React;
 const useIso = typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -86,14 +86,41 @@ const drawn = (prev, v) => {
   return { ...v, pagerSeq };
 };
 
+/* 행 높이(그리기 스크립트의 ROW_HEIGHT 와 같다): 한 줄은 compact 세로 값에 보조 줄 숨김, 넉넉은 comfortable */
+const ROW_HEIGHT = { single: ' cherrie-table--compact cherrie-table--single', comfortable: ' cherrie-table--comfortable' };
+const ROW_TABS = [['single', '한 줄'], ['default', '기본'], ['comfortable', '넉넉']];
+
 /**
- * 붙은 뒤에만 그린다. 행 높이 탭과 쪽당 개수 고르기는 아직 React 부품이 없어 옛 tabs.js·select.js 가 생 마크업에 붙는데,
- * SSR 쪽에서는 그 스크립트가 수화 전에 서버 HTML 을 고쳐 수화가 어긋난다
+ * 행 높이 탭: 생성 Tabs(분할 단추). 미리보기처럼 탭에 id 를 두지 않는다. 고른 탭은 마크업(aria-selected)이 원천이라 앱 상태로 그린다.
+ * 고르면 cherrie-tabs:change 사건(detail.tab)의 data-rows 를 읽는다(바닐라 그리기 스크립트와 같은 사건)
  */
-function AfterMount({ children }) {
-  const [on, setOn] = useState(false);
-  useEffect(() => setOn(true), []);
-  return on ? children : null;
+function RowHeightTabs({ value, onChange }) {
+  return (
+    <Tabs onChange={d => d && d.tab && onChange(d.tab.getAttribute('data-rows'))}>
+      <Tabs.Root as="div" variant="segmented" className="cherrie-tabs">
+        <Tabs.List aria-label="행 높이">
+          {ROW_TABS.map(([v, t]) => <Tabs.Tab key={v} data-rows={v} aria-selected={v === value ? 'true' : 'false'}>{t}</Tabs.Tab>)}
+        </Tabs.List>
+      </Tabs.Root>
+    </Tabs>
+  );
+}
+
+/**
+ * 쪽당 개수: 생성 Select. 원본 select 는 비제어(defaultValue)로 두고 바뀌면 표의 제어 값 pageSize 를 바꾼다.
+ * 트리거 이름은 감싸는 이름표(DataTable.SizeLabel)다. React 연결 층은 감싸는 label 을 모르므로 aria-labelledby 로 가리킨다(바닐라는 원본의 labels 로 찾는다)
+ */
+function PageSizeSelect({ size, sizes, onChange, labelId }) {
+  return (
+    <Select>
+      <Select.Root as="span">
+        <Select.Source size="sm" data-dt="size" aria-label="쪽당 개수" aria-labelledby={labelId} defaultValue={String(size)} onChange={e => onChange(Number(e.target.value))}>
+          {sizes.map(n => <Select.Option key={n} value={String(n)}>{`${n}개`}</Select.Option>)}
+        </Select.Source>
+        {icon('caret-down')}
+      </Select.Root>
+    </Select>
+  );
 }
 
 const rangeText = view => {
@@ -103,30 +130,17 @@ const rangeText = view => {
 };
 
 /**
- * 그리기가 하던 일 가운데 DOM 을 재는 것: 쪽을 넘긴 뒤 쪽 단추 초점 되살리기, 감싸개 맨 위로, 짧은 열 폭 잠금.
+ * 그리기가 하던 일 가운데 DOM 을 재는 것: 쪽을 넘긴 뒤 쪽 단추 초점 되살리기, 감싸개 맨 위로.
+ * 짧은 열 폭 잠금은 코어가 한다(그린 행을 다시 읽으면 measure 로 재고 머리 칸에 min-width). 글꼴이 늦게 오면 api.relock() 으로 다시 재게 한다.
  * onView 앞에서 capture() 로 초점을 적어 두고, 그린 뒤(view 가 바뀐 뒤) 되살린다
  */
-function useDrawEffects(view, { pager, wrap, table, lock }) {
+function useDrawEffects(view, { pager, wrap, api }) {
   const focusPg = useRef(null);
-  const locked = useRef({ at: 0, cols: {} });
   const capture = useCallback(() => {
     const a = typeof document !== 'undefined' ? document.activeElement : null;
     const pg = a && a.closest ? a.closest('[data-pg]') : null;
     focusPg.current = pg && pager.current && pager.current.contains(pg) ? pg.getAttribute('data-pg') : null;
   }, [pager]);
-  const lockCols = useCallback(() => {
-    const t = table.current;
-    if (!t || !t.tHead || !t.tHead.querySelector('th.cherrie-table__primary') || getComputedStyle(t).display !== 'table') return;
-    const ths = [...t.tHead.querySelectorAll('th')];
-    const at = t.parentElement ? t.parentElement.clientWidth : 0;
-    if (at !== locked.current.at) { locked.current = { at, cols: {} }; ths.forEach(th => { th.style.minWidth = ''; }); }
-    ths.forEach(th => {
-      const k = th.getAttribute('data-col');
-      if (!k || th.hidden || th.classList.contains('cherrie-table__primary')) return;
-      const w = th.getBoundingClientRect().width;
-      if (w > (locked.current.cols[k] || 0) + 0.5) { locked.current.cols[k] = w; th.style.minWidth = `${w.toFixed(2)}px`; }
-    });
-  }, [table]);
   useIso(() => {
     if (!view.ready) return;
     const k = focusPg.current;
@@ -138,12 +152,11 @@ function useDrawEffects(view, { pager, wrap, table, lock }) {
       if (t && document.activeElement !== t) t.focus();
     }
     if (view.reason === 'page' && wrap.current) wrap.current.scrollTop = 0;
-    if (lock && view.part !== 'foot' && view.reason !== 'expand' && !view.loading && view.keys.length) lockCols();
   }, [view]);
-  // 글꼴이 늦게 오면 다시 잰다(그리기와 같다)
+  // 글꼴이 늦게 오면 열 폭을 다시 재게 한다(그리기와 같다)
   useEffect(() => {
-    if (!lock || !document.fonts || document.fonts.status !== 'loading') return;
-    document.fonts.ready.then(() => { locked.current.at = -1; lockCols(); });
+    if (!document.fonts || document.fonts.status !== 'loading') return;
+    document.fonts.ready.then(() => { if (api.current) api.current.relock(); });
   }, []);
   return capture;
 }
@@ -187,12 +200,12 @@ const clientCells = p => ({
   seen: { text: when(p.ts), value: String(p.ts) }, projects: { text: String(p.projects), value: String(p.projects) }
 });
 
-function ClientRow({ p, onRowMenu, off }) {
+function ClientRow({ p, onRowMenu, off, single }) {
   return (
     <DataTable.Row data-key={p.key} className="cherrie-table__row--interactive" tabIndex={-1}>
       <td className="cherrie-table__select"><label className="cherrie-check"><DataTable.RowSelect aria-label={`${p.name} 선택`} />{checkBox}</label></td>
       <td data-narrow="end"><DataTable.Expand aria-controls={`d-${p.key}`} aria-label={`${p.name} 자세히 보기`}>{icon('caret-right')}</DataTable.Expand></td>
-      <td data-col="name" data-value={p.name} data-narrow="title"><span className="cherrie-table__primary">{p.name}</span><span className="cherrie-table__sub">{p.email}</span></td>
+      <td data-col="name" data-value={p.name} data-narrow="title" title={single ? p.email : undefined}><span className="cherrie-table__primary">{p.name}</span><span className="cherrie-table__sub">{p.email}</span></td>
       <td className="cherrie-table__nowrap" data-col="role" data-value={p.role} data-narrow="meta" hidden={off.has('role')}><span className="cherrie-tag">{p.role}</span></td>
       <td data-col="status" data-value={p.status} data-narrow="meta" hidden={off.has('status')}><Badge status={p.status} /></td>
       <td data-col="seen" data-value={String(p.ts)} className="cherrie-table__nowrap" data-narrow="meta" data-empty={p.ts ? undefined : ''} hidden={off.has('seen')}>{p.ts ? <time dateTime={new Date(p.ts).toISOString()}>{when(p.ts)}</time> : when(p.ts)}</td>
@@ -225,10 +238,13 @@ function ClientDemo({ hidden }) {
   useGlobalApi('dt-client', api);
   const pager = useRef(null), wrap = useRef(null), table = useRef(null);
   const [view, setView] = useState({ ready: false, keys: all.slice(0, 10).map(p => p.key), expanded: [], total: all.length, page: 1, size: 10, q: '', loading: false });
-  const capture = useDrawEffects(view, { pager, wrap, table, lock: true });
+  const capture = useDrawEffects(view, { pager, wrap, api });
   const [out, setOut] = useState('이벤트가 여기에 찍힙니다.');
   // 숨긴 열(열 보이기 메뉴). 행·머리의 칸을 숨기고 코어에 알린다(숨긴 열은 찾지 않는다)
   const [off, setOff] = useState(() => new Set());
+  // 행 높이 탭(한 줄이면 보조 줄은 칸의 title 로)과 쪽당 개수(제어 값)
+  const [rowHeight, setRowHeight] = useState('default');
+  const [size, setSize] = useState(10);
   const onColumns = d => {
     const col = d.value, show = d.checked;
     const name = (COLS.find(c => c[0] === col) || [col, col])[1];
@@ -267,7 +283,7 @@ function ClientDemo({ hidden }) {
     <section className="pv-set" aria-labelledby="pv-t1" data-example="클라이언트 모드" style={hidden ? { display: 'none' } : undefined}>
       <h2 className="pv-title" id="pv-t1" style={{ display: 'none' }}>클라이언트 모드 — 팀원 37명</h2>
       <div className="pv-cap" style={{ display: 'none' }}>머리를 눌러 정렬하고, 검색·필터·체크·열 보이기·행 높이·쪽 넘기기를 모두 눌러 볼 수 있다. 행을 누르면 아래 칸에 이벤트가 찍힌다.</div>
-      <DataTable defaultPageSize={10} rowOpen apiRef={api} onView={onView} onSelect={d => log('select', d)} onBulk={onBulk} onOpen={d => log('open', d)}>
+      <DataTable pageSize={size} onPageSizeChange={setSize} rowOpen apiRef={api} onView={onView} onSelect={d => log('select', d)} onBulk={onBulk} onOpen={d => log('open', d)}>
         <DataTable.Root id="dt-client" data-cherrie="datatable" data-size="10" data-row-open="">
           <DataTable.Header>
             <DataTable.Toolbar>
@@ -285,15 +301,7 @@ function ClientDemo({ hidden }) {
                     </Menu.Content>
                   </Menu.Anchor>
                 </Menu>
-                <AfterMount>
-                  <div className="cherrie-tabs cherrie-tabs--segmented" data-cherrie="tabs">
-                    <div className="cherrie-tabs__list" role="tablist" aria-label="행 높이">
-                      <button type="button" className="cherrie-tabs__tab" role="tab" aria-selected="false" tabIndex={-1} data-rows="single">한 줄</button>
-                      <button type="button" className="cherrie-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
-                      <button type="button" className="cherrie-tabs__tab" role="tab" aria-selected="false" tabIndex={-1} data-rows="comfortable">넉넉</button>
-                    </div>
-                  </div>
-                </AfterMount>
+                <RowHeightTabs value={rowHeight} onChange={setRowHeight} />
                 <button type="button" className="cherrie-btn cherrie-btn--primary cherrie-btn--sm" id="dt-invite" onClick={() => setOut('팀원 초대 단추를 눌렀습니다.')}>팀원 초대</button>
               </DataTable.Tools>
             </DataTable.Toolbar>
@@ -308,7 +316,7 @@ function ClientDemo({ hidden }) {
             </DataTable.Bulk>
           </DataTable.Header>
           <DataTable.Wrap ref={wrap} scroll stack style={{ '--_max': '520px' }}>
-            <DataTable.Table ref={table} className="cherrie-table--stack">
+            <DataTable.Table ref={table} className={`cherrie-table--stack${ROW_HEIGHT[rowHeight] || ''}`}>
               <caption className="cherrie-sr-only">팀원 목록</caption>
               <thead>
                 <tr>
@@ -325,7 +333,7 @@ function ClientDemo({ hidden }) {
               <DataTable.Body>
                 {rows.length ? rows.map(p => (
                   <React.Fragment key={p.key}>
-                    <ClientRow p={p} off={off} onRowMenu={(v, k) => setOut(`행 동작 ${v} — ${k}`)} />
+                    <ClientRow p={p} off={off} single={rowHeight === 'single'} onRowMenu={(v, k) => setOut(`행 동작 ${v} — ${k}`)} />
                     {expanded.has(p.key) ? <tr className="cherrie-table__detail" data-detail-for={p.key} id={`d-${p.key}`}><td colSpan={span}>{`${p.name}님은 ${p.projects}개 프로젝트에 참여하고 있습니다. 초대 메일: ${p.email}`}</td></tr> : null}
                   </React.Fragment>
                 )) : <EmptyRow q={view.q} span={span} />}
@@ -335,13 +343,8 @@ function ClientDemo({ hidden }) {
           <DataTable.Foot>
             <DataTable.Range>{view.ready ? rangeText(view) : ''}</DataTable.Range>
             <DataTable.FootEnd>
-              <DataTable.SizeLabel>쪽당
-                <AfterMount>
-                  <span className="cherrie-select-wrap">
-                    <DataTable.PageSize aria-label="쪽당 개수"><option value="10">10개</option><option value="20">20개</option><option value="50">50개</option></DataTable.PageSize>
-                    {icon('caret-down')}
-                  </span>
-                </AfterMount>
+              <DataTable.SizeLabel id="dt-client-size-label">쪽당
+                <PageSizeSelect size={size} sizes={[10, 20, 50]} onChange={setSize} labelId="dt-client-size-label" />
               </DataTable.SizeLabel>
               {view.ready ? <Pager key={view.pagerSeq} ref={pager} view={view} /> : <nav ref={pager} className="cherrie-pagination" data-dt="pagination" aria-label="쪽 넘김" />}
             </DataTable.FootEnd>
@@ -369,8 +372,9 @@ function ServerDemo({ hidden }) {
   const last = useRef({ rows: [], total: 37, loading: true, page: 1 });
   const [byKey, setByKey] = useState({});
   const [view, setView] = useState({ ready: false, keys: [], expanded: [], total: 37, page: 1, size: 5, q: '', loading: true });
-  const capture = useDrawEffects(view, { pager, wrap, table, lock: true });
+  const capture = useDrawEffects(view, { pager, wrap, api });
   const [out, setOut] = useState('요청이 여기에 찍힙니다.');
+  const [size, setSize] = useState(5);
   const rowOf = p => ({ key: p.key, cells: { name: { text: `${p.name}${p.email}` }, role: { text: p.role }, projects: { text: String(p.projects) } } });
   const fetchRows = useCallback(id => {
     const s = { ...q.current };
@@ -411,7 +415,7 @@ function ServerDemo({ hidden }) {
     <section className="pv-set" aria-labelledby="pv-t2" data-example="서버 모드" style={hidden ? { display: 'none' } : undefined}>
       <h2 className="pv-title" id="pv-t2" style={{ display: 'none' }}>서버 모드 — 가짜 서버 응답 600ms</h2>
       <div className="pv-cap" style={{ display: 'none' }}>정렬·검색·쪽 이동을 표가 직접 하지 않고 이벤트만 낸다. 이 시연은 이벤트마다 600ms 스켈레톤을 보이고 결과를 넣는다.</div>
-      <DataTable mode="server" defaultPageSize={5} total={37} apiRef={api} onView={onView}
+      <DataTable mode="server" pageSize={size} onPageSizeChange={setSize} total={37} apiRef={api} onView={onView}
         onSort={d => { Object.assign(q.current, { key: d.key, dir: d.dir, page: 1 }); fetchRows(d.id); }}
         onSearch={d => { Object.assign(q.current, { q: d.q, page: 1 }); fetchRows(d.id); }}
         onPage={d => { Object.assign(q.current, { page: d.page, size: d.size }); fetchRows(d.id); }}>
@@ -433,7 +437,7 @@ function ServerDemo({ hidden }) {
                 <tr>
                   <th scope="col" className="cherrie-table__select"><label className="cherrie-check"><DataTable.SelectAll aria-label="이 쪽 전체 선택" />{checkBox}</label></th>
                   <SortHead col="name" className="cherrie-table__primary">이름</SortHead>
-                  <th scope="col" data-col="role">역할</th>
+                  <DataTable.ColumnHeader scope="col" data-col="role">역할</DataTable.ColumnHeader>
                   <SortHead col="projects" className="cherrie-table__num">프로젝트</SortHead>
                 </tr>
               </thead>
@@ -454,13 +458,8 @@ function ServerDemo({ hidden }) {
           <DataTable.Foot>
             <DataTable.Range>{view.ready ? rangeText(view) : ''}</DataTable.Range>
             <DataTable.FootEnd>
-              <DataTable.SizeLabel>쪽당
-                <AfterMount>
-                  <span className="cherrie-select-wrap">
-                    <DataTable.PageSize aria-label="쪽당 개수"><option value="5">5개</option><option value="10">10개</option></DataTable.PageSize>
-                    {icon('caret-down')}
-                  </span>
-                </AfterMount>
+              <DataTable.SizeLabel id="dt-server-size-label">쪽당
+                <PageSizeSelect size={size} sizes={[5, 10]} onChange={setSize} labelId="dt-server-size-label" />
               </DataTable.SizeLabel>
               {view.ready ? <Pager key={view.pagerSeq} ref={pager} view={view} /> : <nav ref={pager} className="cherrie-pagination" data-dt="pagination" aria-label="쪽 넘김" />}
             </DataTable.FootEnd>
@@ -499,7 +498,7 @@ function NarrowDemo({ hidden }) {
   const pager = useRef(null), wrap = useRef(null), table = useRef(null);
   // 코어가 붙기 전(서버 그리기·첫 그리기)에는 자료 차례 그대로 첫 쪽을 그린다. 코어가 낸 첫 뷰도 같다
   const [view, setView] = useState({ ready: false, keys: people.slice(0, 6).map(p => p.key), total: people.length, page: 1, size: 6, q: '', loading: false });
-  const capture = useDrawEffects(view, { pager, wrap, table, lock: true });
+  const capture = useDrawEffects(view, { pager, wrap, api });
   const [out, setOut] = useState('연 행이 여기에 찍힙니다.');
   const onView = useCallback(v => {
     // 코어가 막 붙었다: 행 자료를 넘긴다(StrictMode 로 다시 붙어도 매번 묻는다)

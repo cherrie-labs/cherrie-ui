@@ -562,6 +562,11 @@ PAGES.CopyEdge = { before: '/components/CopyButton/preview.html', after: '/compo
 PAGES.CopyButton = { tagSwap: { 'span.cherrie-sr-only': ['div.cherrie-sr-only', '낭독 칸이 단추 옆 글줄 안에 생겨 span 이다(옛 스크립트는 body 끝의 div). 보이지 않는 칸이고 글·role 은 같다'] } };
 PAGES.CopyEdge.tagSwap = PAGES.CopyButton.tagSwap;
 // 넘침 목록의 측정 상자: 헤드리스가 「+N」 자리를 「+전체 개수」 폭으로 재려고 뿌리 끝에 둔 화면 밖 상자(aria-hidden·inert). 옛 스크립트에는 없다
+// 쪽당 개수 고르기: 옛 select.js 는 원본의 크기 클래스(--sm)를 트리거에 옮겨 달았다. 헤드리스 Select 는 트리거에 달지 않고 디자인 CSS(:has)로 크기를 따른다(Select 이관의 결정)
+{
+  const why = '헤드리스 Select 트리거는 크기 클래스를 옮겨 달지 않고 .cherrie-select-wrap:has(> select.cherrie-select--sm) 로 같은 높이·글자 크기를 받는다';
+  PAGES.DataTable = { ...(PAGES.DataTable || {}), classIgnore: { 'button.cherrie-select.cherrie-select--sm.cherrie-select__trigger': why, 'button.cherrie-select.cherrie-select__trigger': why } };
+}
 PAGES.OverflowList = { classIgnore: { 'div.cherrie-overflow__measure': '「+N」 자리를 「+전체 개수」 폭으로 재는 화면 밖 측정 상자(aria-hidden·inert). 옛 스크립트는 보이는 단추를 쟀다' } };
 
 /** 토스트 띄우기(옛 Cherrie.toast.show ↔ 헤드리스 영역 API)와 모달 열기(옛 Cherrie.modal.open 은 쌓임 차례를 적는다) */
@@ -1484,7 +1489,8 @@ Object.assign(SCENARIOS, {
     ['서버: 검색', async p => { await p.fill('#dt-server input[data-dt="search"]', '김'); await p.keyboard.press('Enter'); }, { wait: 800 }],
     ['서버: 행 고르기', click(tick('#dt-server', 'u1')), T],
     // 390px 틀: 열 수 있는 행 사이를 ↑↓ 로, 연 뒤에는 ↑↓ 가 연 행을 따라 바꾼다
-    ['390px 틀: 처음', async p => { await p.setViewportSize({ width: 390, height: 900 }); await p.locator('#dt-narrow').scrollIntoViewIfNeeded(); }, { wait: 200, shot: true }],
+    // 앞 걸음이 남긴 스크롤(숨긴 원본 select 에 selectOption 할 때 두 판이 다르게 굴린다)에 기대지 않게 맨 위에서 틀로 굴린다
+    ['390px 틀: 처음', async p => { await p.setViewportSize({ width: 390, height: 900 }); await p.evaluate(() => window.scrollTo(0, 0)); await p.locator('#dt-narrow').scrollIntoViewIfNeeded(); }, { wait: 200, shot: true }],
     ['좁은 폭: 행에 초점을 두고 ↓', async p => { await p.focus(rowSel('#dt-narrow', 'u1')); await p.keyboard.press('ArrowDown'); }, T],
     ['Enter: 열고 setCurrent', press('Enter'), T],
     ['연 뒤 ↓ 는 다음 행을 연다', press('ArrowDown'), T],
@@ -1526,25 +1532,26 @@ export const DATATABLE_NARROW = [
 ];
 
 /* 7단계: DataTable 의 React 장면(넓힌 것). 미리보기의 「클라이언트 모드」·「서버 모드」 절을 앱이 그린 쪽과 견준다.
-   걸음은 바닐라 장면(SCENARIOS.DataTable)의 것을 그대로 쓴다. 행 높이 탭 두 걸음만 뺀다: 아직 생성 React 부품(Tabs·SegmentedControl)이 없어
-   React 시범이 옛 tabs.js 를 붙인 생 마크업으로 그리기만 한다(#107 이 base 에 들어오면 넣는다). 행 메뉴·열 메뉴는 생성 Menu 로 그리고 견준다 */
+   걸음은 바닐라 장면(SCENARIOS.DataTable)의 것을 그대로 쓴다. 행 높이 탭은 생성 Tabs(분할 단추), 쪽당 개수는 생성 Select,
+   행 메뉴·열 메뉴는 생성 Menu 로 그리고 견준다 */
 const stripOthers = async p => {
   await p.evaluate(() => document.querySelectorAll('.pv-stack > section, .pv-density').forEach(s => { if (getComputedStyle(s).display === 'none') s.remove(); }));
   await listenTable(p);
 };
-const REACT_SKIP = new Set(['행 높이 「한 줄」: 보조 줄은 title 로', '「넉넉」']);
 const dtSteps = SCENARIOS.DataTable;
 const dtAt = label => dtSteps.findIndex(s => s[0] === label);
 export const DATATABLE_CLIENT_BEFORE = `/components/DataTable/preview.html?example=${encodeURIComponent('클라이언트 모드')}`;
 export const DATATABLE_CLIENT = [
   ['처음: 37명 가운데 1쪽 10행', stripOthers, { shot: true }],
-  ...dtSteps.slice(1, dtAt('서버: 첫 응답')).filter(s => !REACT_SKIP.has(s[0]))
+  ...dtSteps.slice(1, dtAt('서버: 첫 응답'))
 ];
 export const DATATABLE_SERVER_BEFORE = `/components/DataTable/preview.html?example=${encodeURIComponent('서버 모드')}`;
 // 서버 절의 첫 걸음: 가짜 서버(600ms)의 첫 응답이 온 뒤에 본다. 쪽을 여는 데 걸린 시간(수화 등)에 따라 불러오는 중·첫 응답 가운데 하나를 보면 경주가 된다
 const firstResponse = async p => {
   await stripOthers(p);
   await p.waitForFunction(() => /^응답/.test((document.getElementById('dt-out-s') || { textContent: '' }).textContent), null, { timeout: 5000 });
+  // 응답 알림(「37건」)은 비운 뒤 30ms 타이머로 적는다. 응답 글자보다 늦게 올 수 있어 따로 기다린다
+  await p.waitForFunction(() => /건/.test((document.querySelector('#dt-server [data-dt="live"]') || { textContent: '' }).textContent), null, { timeout: 5000 });
 };
 export const DATATABLE_SERVER = [
   ['처음: 첫 응답을 받은 뒤', firstResponse, { shot: true }],

@@ -65,9 +65,9 @@ const DataTableBulk = React.forwardRef(function DataTableBulk({ className, child
 });
 DataTableBulk.displayName = "DataTable.Bulk";
 
-/** 디자인만의 부위(div) */
+/** 디자인만의 부위(span) */
 const DataTableCountBox = React.forwardRef(function DataTableCountBox({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-datatable__count", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-datatable__count", className) }, children);
 });
 DataTableCountBox.displayName = "DataTable.CountBox";
 
@@ -107,7 +107,7 @@ const DataTableTable = React.forwardRef(function DataTableTable({ as, className,
 });
 DataTableTable.displayName = "DataTable.Table";
 
-/** 헤드리스 부위 head. aria-sort 를 단 머리가 정렬할 수 있는 열이다. data-col·data-type(text·number·date)·data-label. 처음 정렬은 마크업의 aria-sort(ascending·descending)에서 읽는다 */
+/** 헤드리스 부위 head. aria-sort 를 단 머리가 정렬할 수 있는 열이다. data-col·data-type(text·number·date)·data-label. 처음 정렬은 마크업의 aria-sort(ascending·descending)에서 읽는다. 바닐라는 aria-sort 없이 data-col 만 단 머리도 이 부위로 읽어 짧은 열의 폭만 잠근다(min-width) */
 const DataTableColumnHeader = React.forwardRef(function DataTableColumnHeader({ className, children, ...props }, ref) {
   return h(H.Head, { ...props, ref, className: cx(className) }, children);
 });

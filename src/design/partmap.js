@@ -1554,6 +1554,7 @@ export const partmap = {
       "count-box": {
         "name": "CountBox",
         "design": true,
+        "tag": "span",
         "class": "cherrie-datatable__count",
         "in": "bulk"
       },
@@ -1623,7 +1624,7 @@ export const partmap = {
         "states": [
           "aria-sort"
         ],
-        "note": "aria-sort 를 단 머리가 정렬할 수 있는 열이다. data-col·data-type(text·number·date)·data-label. 처음 정렬은 마크업의 aria-sort(ascending·descending)에서 읽는다"
+        "note": "aria-sort 를 단 머리가 정렬할 수 있는 열이다. data-col·data-type(text·number·date)·data-label. 처음 정렬은 마크업의 aria-sort(ascending·descending)에서 읽는다. 바닐라는 aria-sort 없이 data-col 만 단 머리도 이 부위로 읽어 짧은 열의 폭만 잠근다(min-width)"
       },
       "sort": {
         "name": "SortButton",

@@ -23,7 +23,7 @@ import { createMachine, bundle, flag, ariaBool, ref } from "./machine.js";
 /** 행 하나 @typedef {{ key: string, cells: Record<string, Cell> }} RowData */
 /** @typedef {"none" | "ascending" | "descending"} SortDir */
 /** @typedef {{ key: string | null, dir: SortDir }} Sort */
-/** 정렬 머리(th[aria-sort]) @typedef {{ key: string, col: string, type: string, label: string, dir: string }} HeadItem */
+/** 머리 칸(thead th). sortable: 정렬 머리(aria-sort 가 있다) @typedef {{ key: string, col: string, type: string, label: string, dir: string, sortable: boolean }} HeadItem */
 /** @typedef {{ key: string, col: string }} SortItem */
 /** @typedef {{ key: string, col: string, value: string, pressed: boolean }} FilterItem */
 /** @typedef {{ key: string, row: string, href: string, open: boolean }} RowItem */
@@ -41,7 +41,8 @@ import { createMachine, bundle, flag, ariaBool, ref } from "./machine.js";
  *   page: number, size: number, loading: boolean,
  *   selected: readonly string[], expanded: readonly string[], focusKey: string | null, current: string | null,
  *   order: readonly string[], total: number, pageCount: number, keys: readonly string[],
- *   viewSeq: number, viewPart: "all" | "foot", viewReason: string, bulkEver: boolean
+ *   viewSeq: number, viewPart: "all" | "foot", viewReason: string, bulkEver: boolean,
+ *   locked: Readonly<Record<string, number>>, lockedAt: number, lockWanted: boolean, lockTable: boolean, lockAtNow: number
  * }} State
  */
 
@@ -105,8 +106,9 @@ export const datatable = {
     action: { find: [{ attr: "data-action" }], within: "bulk", tag: "button", many: true, read: { action: { attr: "data-action", default: "" } } },
     clear: { find: [{ native: '[data-dt="clear"]' }], tag: "button" },
     count: { find: [{ native: '[data-dt="count"]' }], tag: "span" },
-    head: { find: [{ native: "thead th[aria-sort]" }], tag: "th", many: true,
-      read: { col: { attr: "data-col", default: "" }, type: { attr: "data-type", default: "" }, label: { text: true, default: "" }, dir: { attr: "aria-sort", default: "none" } } },
+    // 머리 칸 모두. 정렬 머리는 aria-sort 를 단 것(sortable) 또는 정렬 단추가 든 것. 나머지는 열 폭 잠그기에만 쓴다(data-col 이 있으면 잠그고, 남는 폭 열을 찾는다)
+    head: { find: [{ native: "thead th" }], tag: "th", many: true,
+      read: { col: { attr: "data-col", default: "" }, type: { attr: "data-type", default: "" }, label: { text: true, default: "" }, dir: { attr: "aria-sort", default: "none" }, sortable: { attr: "aria-sort", present: true } } },
     sort: { find: [{ native: "thead th[aria-sort] button" }], tag: "button", many: true, read: { col: { ancestor: "th", attr: "data-col", default: "" } } },
     "select-all": { find: [{ native: 'thead input[type="checkbox"]' }], tag: "input" },
     body: { find: [{ native: "tbody" }], tag: "tbody" },
@@ -287,7 +289,8 @@ function createDataTable(init) {
     page: 1, size: Math.max(1, num(o.pageSize, 20)), loading: false,
     selected: EMPTY, expanded: EMPTY, focusKey: null, current: null,
     order: EMPTY, total: 0, pageCount: 1, keys: EMPTY,
-    viewSeq: 0, viewPart: "all", viewReason: "", bulkEver: false
+    viewSeq: 0, viewPart: "all", viewReason: "", bulkEver: false,
+    locked: Object.freeze({}), lockedAt: 0, lockWanted: false, lockTable: false, lockAtNow: 0
   });
 
   const root = { $part: "root" };
@@ -313,6 +316,15 @@ function createDataTable(init) {
     emit(fx, name, { ...detail, id });
     return { ...n, reqId: id };
   }
+  /**
+   * 열 폭 잠그기: 짧은 열의 폭이 쪽·정렬·검색마다 출렁이지 않게, 본 가장 넓은 폭을 머리 칸의 min-width 로 잡는다.
+   * 남는 폭을 갖는 열(디자인 CSS 가 머리 칸에 --_fill: 1 을 둔다)은 잠그지 않고, 그런 열이 없는 표는 잠그지 않는다.
+   * 뿌리 폭(lock-at), 표 몸(tbody)의 배치(lock-body: 좁은 폭에서 카드로 쌓으면 표 꼴이 아니다), 머리 칸(lock-cols)을 차례로 잰다.
+   * 표 꼴이고 남는 폭 열이 있을 때만 잠근다. 뿌리 폭이 잠근 때와 다르면 잠근 것을 풀고 머리 칸을 한 번 더 잰다(옛 그리기와 같다).
+   * 잠근 폭은 머리 칸의 style 로 낸다
+   * @param {Effect[]} fx
+   */
+  const measureLock = fx => { fx.push({ type: "measure", target: root, then: { type: "lock-at" } }); };
   /** 그리기에 다시 그리라고 한다(뷰는 상태가 정해진 뒤 after 에서 낸다) @param {State} s @param {"all" | "foot"} part @param {string} reason @returns {State} */
   const redraw = (s, part, reason) => ({ ...s, viewSeq: s.viewSeq + 1, viewPart: part, viewReason: reason });
 
@@ -402,13 +414,15 @@ function createDataTable(init) {
     // 상태만 바꾸고 사건(서버 모드의 sort·search·page)·알림을 내지 않는다. 쪽은 행을 받은 뒤 범위로 자른다(derive)
     if (!s.ready && typeof e.type === "string" && e.type.startsWith("$set-")) {
       if (e.type === "$set-page") return { ...s, page: Math.max(1, num(e.page, 1)) };
-      // 같은 처리를 효과를 버리는 칸에서 돌린다(ready 를 잠시 켜야 이 갈래로 다시 들어오지 않는다)
+      // 같은 처리를 효과를 버리는 칸에서 돌린다(ready 를 잠시 켜야 이 갈래로 다시 들어오지 않는다).
+      // 버린 요청 사건은 나가지 않았으므로 요청 번호(reqId)도 되돌린다. 올려 두면 첫 응답(id 1)을 늦게 온 옛 응답으로 버린다
       const t = { ...s, ready: true };
       const n = step(t, e, []);
-      return n === t ? s : { ...n, ready: false };
+      return n === t ? s : { ...n, ready: false, reqId: s.reqId };
     }
     switch (e.type) {
       case "connect":
+        fx.push({ type: "observe", id: "lock", on: "resize", target: root, then: { type: "lock-resize" } });
         return redraw(s, "all", "connect");
       case "$view": {
         emit(fx, "view", {
@@ -417,8 +431,55 @@ function createDataTable(init) {
           expanded: s.expanded.slice(), selected: s.selected.slice(), current: s.current,
           part: s.viewPart, reason: s.viewReason, ready: s.ready
         });
+        // 행을 다시 그린 뒤 열 폭을 잠근다. 바닐라 그리기는 view 사건 안에서 바로 그려 지금 잰다.
+        // 앱이 그리는 쪽(React)은 그린 행을 연결 층이 다시 읽을 때($items row) 한 번 더 잰다
+        if (s.viewPart !== "foot" && s.viewReason !== "expand" && !s.loading && s.keys.length) {
+          measureLock(fx);
+          return { ...s, lockWanted: true };
+        }
         return s;
       }
+      case "lock-at": {
+        const box = /** @type {{ clientWidth?: number }[]} */ (e.boxes || [])[0];
+        const at = box ? Number(box.clientWidth) || 0 : 0;
+        fx.push({ type: "measure", target: { $part: "body" }, css: ["display"], then: { type: "lock-body" } });
+        fx.push({ type: "measure", target: { $part: "head" }, css: ["--_fill"], then: { type: "lock-cols" } });
+        return at === s.lockAtNow ? s : { ...s, lockAtNow: at };
+      }
+      case "lock-body": {
+        const box = /** @type {{ css?: Record<string, string> }[]} */ (e.boxes || [])[0];
+        const table = !!(box && box.css && box.css.display === "table-row-group");
+        return table === s.lockTable ? s : { ...s, lockTable: table };
+      }
+      case "lock-cols": {
+        const boxes = /** @type {{ rect?: { width?: number }, css?: Record<string, string> }[]} */ (e.boxes || []);
+        const fill = (/** @type {number} */ i) => !!(boxes[i] && boxes[i].css && boxes[i].css["--_fill"] === "1");
+        // 남는 폭을 갖는 열이 없는 표, 표 꼴이 아닌 배치(좁은 폭에서 행을 카드로 쌓을 때)는 잠그지 않는다
+        if (!s.lockTable || !s.heads.some((_h, i) => fill(i))) return s;
+        if (s.lockAtNow !== s.lockedAt) {
+          // 폭이 바뀌었다: 잠근 것을 풀고(그린 뒤) 머리 칸을 다시 잰다
+          fx.push({ type: "measure", target: { $part: "head" }, css: ["--_fill"], then: { type: "lock-cols" } });
+          return { ...s, locked: Object.freeze({}), lockedAt: s.lockAtNow };
+        }
+        /** @type {Record<string, number>} */
+        const next = { ...s.locked };
+        let grew = false;
+        s.heads.forEach((h, i) => {
+          if (!h.col || fill(i) || s.hidden.includes(h.col)) return;
+          // 소수 폭 그대로(num 은 정수로 자른다)
+          const w = boxes[i] && boxes[i].rect ? Number(boxes[i].rect.width) || 0 : 0;
+          if (w > (next[h.col] || 0) + 0.5) { next[h.col] = w; grew = true; }
+        });
+        return grew ? { ...s, locked: Object.freeze(next) } : s;
+      }
+      case "lock-resize":
+        // 표 상자의 폭이 바뀌었다: 한 번 잠근 뒤면 다시 잰다(폭이 다르면 lock-at 이 잠근 것을 푼다)
+        return s.lockedAt && !s.loading && s.keys.length ? (measureLock(fx), s) : s;
+      case "relock":
+        // 글꼴을 다 받은 뒤처럼 칸 폭이 바뀌었을 때: 잠근 것을 풀고 다시 잰다(잠근 폭을 모르는 값으로 두면 lock-cols 가 푼다)
+        if (!s.ready || s.loading || !s.keys.length) return s;
+        measureLock(fx);
+        return { ...s, lockedAt: -1 };
       case "say":
         fx.push({ type: "announce", target: live, text: String(e.text ?? "") });
         return s;
@@ -629,7 +690,11 @@ function createDataTable(init) {
             }
             return { ...s, filterItems: list };
           }
-          case "row": return { ...s, rowItems: rowItemsOf(got) };
+          case "row": {
+            // 앱이 그린 행을 다시 읽었다: 열 폭 잠그기를 기다리던 중이면 이제 잰다
+            if (s.lockWanted && got && got.length) { measureLock(fx); return { ...s, rowItems: rowItemsOf(got), lockWanted: false }; }
+            return { ...s, rowItems: rowItemsOf(got) };
+          }
           case "select": return { ...s, selects: rowPartsOf(got) };
           case "expand": return { ...s, expands: rowPartsOf(got) };
           case "page": return { ...s, pages: pagesOf(got) };
@@ -686,7 +751,11 @@ function createDataTable(init) {
       case "head": {
         const it = s.heads.find(x => x.key === key);
         if (!it) return bundle();
-        return bundle({ "aria-sort": it.col && it.col === s.sort.key ? s.sort.dir : "none" });
+        const w = it.col ? s.locked[it.col] : 0;
+        // 정렬 머리: 마크업에 aria-sort 가 있거나(바닐라) 안에 정렬 단추가 있다(React 는 작성자 prop 만 읽으므로 단추로 안다)
+        const sortable = it.sortable || (!!it.col && s.sorts.some(x => x.col === it.col));
+        const sort = !sortable ? null : it.col && it.col === s.sort.key ? s.sort.dir : "none";
+        return bundle({ "aria-sort": sort }, {}, { "min-width": w ? `${w.toFixed(2)}px` : null });
       }
       case "sort": {
         const it = s.sorts.find(x => x.key === key);
@@ -760,7 +829,7 @@ function createDataTable(init) {
     children: /** @type {any} */ (children),
     controls: datatable.controls,
     // 그리기·앱이 주는 자료와 타이머가 되부르는 사건은 사용자 조작이 아니다(제어 값 관문을 지나지 않는다)
-    facts: ["connect", "say", "announce", "navigate", "rows", "sync", "hidden", "loading", "current", "refresh", "clear-selection"],
+    facts: ["connect", "say", "announce", "navigate", "rows", "sync", "hidden", "loading", "current", "refresh", "clear-selection", "lock-at", "lock-body", "lock-cols", "lock-resize", "relock"],
     after: (prev, next, send) => { if (next.viewSeq !== prev.viewSeq) send({ type: "$view" }); },
     api: (send, get) => ({
       /** 행 자료를 통째로 바꾼다(불러오는 중을 푼다). 서버 모드는 opts.total·page, 알림을 끄려면 announce: false. opts.id(요청 사건의 detail.id)를 주면 마지막 요청의 응답만 받는다 */
@@ -777,6 +846,8 @@ function createDataTable(init) {
       /** 상세가 열린 행을 표시한다(aria-current). 지우려면 null */
       setCurrent: (/** @type {unknown} */ key) => send({ type: "current", key }),
       refresh: () => send({ type: "refresh" }),
+      /** 칸 폭이 바뀐 뒤(글꼴을 다 받은 뒤 등) 잠근 열 폭을 풀고 다시 잰다 */
+      relock: () => send({ type: "relock" }),
       announce: (/** @type {unknown} */ text) => send({ type: "announce", text })
     }),
     onConnect: send => { send({ type: "connect" }); return () => {}; }
@@ -787,7 +858,7 @@ function createDataTable(init) {
 /* ── 연결 층이 읽은 항목을 코어의 꼴로 ── */
 /** @param {ItemData[] | undefined} list @returns {readonly HeadItem[]} */
 function headsOf(list) {
-  return Object.freeze((list || []).map(i => ({ key: i.key, col: String(i.col ?? ""), type: String(i.type ?? ""), label: clean(i.label), dir: String(i.dir ?? "none") })));
+  return Object.freeze((list || []).map(i => ({ key: i.key, col: String(i.col ?? ""), type: String(i.type ?? ""), label: clean(i.label), dir: String(i.dir ?? "none"), sortable: i.sortable !== false })));
 }
 /** @param {ItemData[] | undefined} list @returns {readonly SortItem[]} */
 function sortsOf(list) { return Object.freeze((list || []).map(i => ({ key: i.key, col: String(i.col ?? "") }))); }

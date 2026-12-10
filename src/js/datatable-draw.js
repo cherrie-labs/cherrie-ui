@@ -22,7 +22,7 @@
  * @typedef {{
  *   sync(data: SyncData): void, setRows(rows: SyncData["rows"], opts?: SetRowsOptions): void, isLatest(id: unknown): boolean, setHidden(cols: string[]): void,
  *   setLoading(on: unknown): void, getSelection(): string[], clearSelection(): void, setCurrent(key: unknown): void,
- *   refresh(): void, announce(text: string): void
+ *   refresh(): void, relock(): void, announce(text: string): void
  * }} DataTableCore
  */
 /** 표 하나의 그리기 @typedef {{ onView(v: DataTableView): void, setRows(html: string, opts?: SetRowsOptions | null): void, setLoading(on: unknown): void, getSelection(): string[], clearSelection(): void, setCurrent(key: unknown): void, refresh(): void }} DataTableDraw */
@@ -110,11 +110,10 @@
     const pagerEl = q1(root, "[data-dt=pagination]");
     const rangeEl = q1(root, "[data-dt=range]");
     const server = root.getAttribute("data-mode") === "server";
-    /** @type {{ rows: DrawRow[], map: Record<string, DrawRow>, hiddenCols: Set<string>, view: DataTableView | null, pending: Pending, locked: Record<string, number>, lockedAt: number, fontWait: boolean }} */
+    /** @type {{ rows: DrawRow[], map: Record<string, DrawRow>, hiddenCols: Set<string>, view: DataTableView | null, pending: Pending }} */
     const d = {
       rows: [], map: {}, hiddenCols: new Set(),
-      view: null, pending: { loading: undefined, current: undefined, total: undefined, page: undefined, say: "" },
-      locked: {}, lockedAt: 0, fontWait: false
+      view: null, pending: { loading: undefined, current: undefined, total: undefined, page: undefined, say: "" }
     };
 
     const ths = () => /** @type {HTMLTableCellElement[]} */ (Array.prototype.slice.call(thead.querySelectorAll("th")));
@@ -312,6 +311,8 @@
       const restore = captureFocus();
       // 서버 모드의 쪽 넘김만 다시 그릴 때: 쪽을 옮긴 때만 초점을 되살린다(정렬·쪽당 개수는 옛 스크립트도 되살리지 않았다)
       if (v.part === "foot") { updateFoot(v); if (v.reason === "page") restore(); scrollBack(v); return; }
+      // 머리 칸의 숨김을 먼저 맞춘다: 상세 행·빈 행의 colSpan 이 보이는 열 수(머리 칸)로 셈한다
+      ths().forEach(th => { th.hidden = d.hiddenCols.has(/** @type {string} */ (th.getAttribute("data-col"))); });
       /** @type {HTMLTableRowElement[]} */
       const nodes = [];
       const expanded = new Set(v.expanded);
@@ -334,10 +335,8 @@
       nodes.forEach(n2 => { frag.appendChild(n2); });
       tbody.appendChild(frag);
       if (v.loading) tbody.setAttribute("aria-busy", "true"); else tbody.removeAttribute("aria-busy");
-      ths().forEach(th => { th.hidden = d.hiddenCols.has(/** @type {string} */ (th.getAttribute("data-col"))); });
       updateFoot(v);
       syncAllDetails();
-      if (!v.loading && pageRows.length) lockShortCols();
       syncSubTitles();
       restore();
       scrollBack(v);
@@ -359,26 +358,6 @@
           tbody.insertBefore(row.detail, row.el.nextSibling);
           syncDetailCols(row.detail);
         } else if (!open && row.detail.parentNode) row.detail.parentNode.removeChild(row.detail);
-      });
-    }
-
-    function lockShortCols() {
-      if (!q1(thead, "th.cherrie-table__primary") || getComputedStyle(table).display !== "table") return;
-      if (document.fonts && document.fonts.status === "loading" && !d.fontWait) {
-        d.fontWait = true;
-        document.fonts.ready.then(() => { d.lockedAt = -1; if (d.view && !d.view.loading && !q1(tbody, ".cherrie-table__empty")) lockShortCols(); });
-      }
-      const at = table.parentElement ? table.parentElement.clientWidth : 0;
-      if (at !== d.lockedAt) {
-        Object.keys(d.locked).forEach(k => { delete d.locked[k]; });
-        ths().forEach(th => { th.style.minWidth = ""; });
-        d.lockedAt = at;
-      }
-      ths().forEach(th => {
-        const k = th.getAttribute("data-col");
-        if (!k || th.hidden || th.classList.contains("cherrie-table__primary")) return;
-        const w = th.getBoundingClientRect().width;
-        if (w > (d.locked[k] || 0) + 0.5) { d.locked[k] = w; th.style.minWidth = `${w.toFixed(2)}px`; }
       });
     }
 
@@ -533,10 +512,9 @@
     if (selTab) setRowHeight(selTab.getAttribute("data-rows"));
     root.addEventListener("cherrie-menu:select", onMenuSelect);
     root.addEventListener("cherrie-tabs:change", onRowHeight);
-    const colRO = typeof ResizeObserver === "function" ? new ResizeObserver(() => {
-      if (d.lockedAt && table.parentElement && table.parentElement.clientWidth !== d.lockedAt && !(d.view && d.view.loading)) lockShortCols();
-      syncAllDetails();
-    }) : null;
+    // 짧은 열의 폭 잠그기는 코어가 한다(measure 효과, 머리 칸의 min-width). 글꼴을 다 받으면 칸 폭이 바뀌므로 다시 재게 한다
+    if (document.fonts && document.fonts.status === "loading") document.fonts.ready.then(() => { const api = coreOf(root); if (api) api.relock(); });
+    const colRO = typeof ResizeObserver === "function" ? new ResizeObserver(() => { syncAllDetails(); }) : null;
     if (colRO) colRO.observe(table);
 
     return {
