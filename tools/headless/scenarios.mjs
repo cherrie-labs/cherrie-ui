@@ -44,7 +44,24 @@ export function observe() {
     picked: [...document.querySelectorAll('[role="listbox"]:not([popover]) [role="option"][aria-selected="true"], [role="treeitem"][aria-selected="true"], [role="button"][aria-selected="true"]')].map(e => e.id || e.getAttribute('data-value') || e.getAttribute('data-key')),
     treeChecked: [...document.querySelectorAll('[role="treeitem"][aria-checked]')].map(e => `${e.id}=${e.getAttribute('aria-checked')}`),
     tabstops: [...document.querySelectorAll('[role="listbox"]:not([popover]) [role="option"], [role="treeitem"]')].filter(e => e.getAttribute('tabindex') === '0').map(e => e.id || e.getAttribute('data-value')),
-    hiddenGroups: [...document.querySelectorAll('[role="tree"] [role="group"]')].map(g => g.hidden)
+    hiddenGroups: [...document.querySelectorAll('[role="tree"] [role="group"]')].map(g => g.hidden),
+    // 디자인 클래스의 자국: cherrie- 클래스를 단 요소마다 「태그.클래스들」(문서 순서). 헤드리스+디자인 묶음이 단 클래스가
+    // 옛 스크립트가 단 것과 같아야 한다. 대응표로 설명 못 하는 클래스가 남거나 빠지면 여기서 갈린다(동작 견주기가 동어반복이 되지 않게)
+    // 보이는 요소만 센다(옛 목록 상자는 닫혀도 옵션을 남기고 헤드리스는 비운다 — 보이지 않는 내용은 견주지 않는다).
+    // 코어가 style 로 숨긴 알림 칸(VISUALLY_HIDDEN)은 옛 .cherrie-sr-only 와 같은 것으로 적는다
+    classes: [...document.querySelectorAll('body *')].filter(el => el.checkVisibility()).map(el => {
+      const own = [...el.classList].filter(c => c.startsWith('cherrie-'));
+      if (!own.length && el.style && el.style.clip === 'rect(0px, 0px, 0px, 0px)' && el.style.position === 'absolute') own.push('cherrie-sr-only');
+      return own.length ? `${el.localName}.${own.sort().join('.')}` : null;
+    }).filter(Boolean),
+    // MultiSelect: 태그(넘친 태그 표시), +N, 숨은 칸, 자리 글자, 지우기 단추
+    multi: [...document.querySelectorAll('[data-cherrie="multi-select"]')].map(r => {
+      const input = r.querySelector('input:not([type=hidden])');
+      const tags = [...r.querySelectorAll('.cherrie-multi-select__tag')].map(t => `${t.textContent.trim()}${t.hasAttribute('data-extra') ? '+extra' : ''}`);
+      const more = r.querySelector('.cherrie-multi-select__more');
+      const clear = r.querySelector('button[aria-label="모두 지우기"]');
+      return `${r.id}:${tags.join(',')}|more=${more && !more.hidden ? `${more.textContent}/${more.getAttribute('aria-label')}` : '-'}|${[...r.querySelectorAll('input[type=hidden]')].map(h => `${h.name}=${h.value}`).join(',')}|ph=${input ? input.getAttribute('placeholder') || '' : ''}|clear=${clear ? !clear.hidden : null}`;
+    })
   };
 }
 
@@ -88,6 +105,7 @@ async function compare(component, scenario, o = {}) {
   const diffs = [];
   const intended = [];
   const shots = [];
+  const seen = { before: new Set(), after: new Set() };
   let step = 0;
   for (const [label, act, opts = {}] of scenario) {
     step++;
@@ -98,6 +116,9 @@ async function compare(component, scenario, o = {}) {
       if (opts.wait) await side.page.waitForTimeout(opts.wait);
     }
     const [a, b] = await Promise.all([before.page.evaluate(observe), after.page.evaluate(observe)]);
+    // 클래스 자국은 걸음마다 견주지 않고 장면 전체에서 본 종류를 모아 끝에 견준다(닫히는 움직임 동안 보이는 때가 쪽마다 조금 다르다)
+    a.classes.forEach(c => seen.before.add(c)); b.classes.forEach(c => seen.after.add(c));
+    delete a.classes; delete b.classes;
     // 의도한 차이(opts.differs: 칸 → 까닭)는 견주지 않고 따로 적는다
     const allowed = opts.differs || {};
     for (const k of Object.keys(allowed)) {
@@ -130,9 +151,15 @@ async function compare(component, scenario, o = {}) {
       }
     }
   }
+  // 장면 전체에서 본 디자인 클래스 자국이 같아야 한다. 대응표로 설명 못 하는 클래스가 새 쪽에 남거나, 대응표에서 빠져 새 쪽에 없으면 실패다
+  const onlyBefore = [...seen.before].filter(c => !seen.after.has(c)).sort();
+  const onlyAfter = [...seen.after].filter(c => !seen.before.has(c)).sort();
+  if (onlyBefore.length || onlyAfter.length) {
+    diffs.push({ step: '끝', label: '장면 전체의 디자인 클래스 자국', before: { classes: onlyBefore }, after: { classes: onlyAfter, failures: [] } });
+  }
   const errors = { before: before.errors, after: after.errors };
   await before.page.close(); await after.page.close();
-  return { component, steps: step, diffs, intended, shots, errors };
+  return { component, steps: step, diffs, intended, shots, errors, classKinds: seen.after.size };
 }
 return { open, compare, settle, waitAnimations };
 }
