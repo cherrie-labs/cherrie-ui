@@ -1,6 +1,7 @@
+# 모든 작업은 이 저장소 주인의 Mac 에 등록한 자체 러너(self-hosted·macOS·ARM64·armatura)에서 돈다. GitHub 제공 러너는 쓰지 않는다(사용량 초과로 비용이 든다).
+# 러너는 작업이 끝나도 남고(같은 Mac 에 여러 개를 등록해 작업을 동시에 돈다), 작업 폴더는 러너마다 따로다. 시험 서버는 모두 빈 포트(listen(0))를 쓴다.
 # PR(모든 base 브랜치)과 push 마다 docs/maintaining.md 의 검사를 돈다. release.yml(main 병합 뒤 판·배포)과 따로다.
-# 세 작업이다. check 는 브라우저 없이 되는 검사와 CLI 시험이고, browser 는 Playwright 전용 브라우저로 도는 tools/capture 의 시험, react 는 React·Vue 부품 시험이다.
-# browser 와 react 는 한 작업으로 돌리면 25분이 걸려 matrix 로 나눠 동시에 돈다. 시험 집합과 실패 조건은 그대로고 나누기만 한다(나눈 묶음의 합 = 전부).
+# 두 작업이다. check 는 브라우저 없이 되는 검사와 CLI 시험이고, browser 는 Playwright 전용 브라우저로 도는 tools/capture 의 시험이다.
 # 전체 캡처(tools/capture/capture.mjs, 1,700장)는 오래 걸려 여기서 돌리지 않는다. 화면을 바꾼 PR 은 손으로 돌린다.
 name: check
 
@@ -20,7 +21,7 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, ARM64, armatura]
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -75,15 +76,8 @@ jobs:
           npm pack --dry-run
 
   browser:
-    # Playwright 1.56.1 은 ubuntu-latest(26.04)에서 브라우저를 설치하지 못한다(2026-12-10 확인). 지원하는 24.04 로 고정한다
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    # 시험 파일을 이름순으로 세어 4묶음에 나눈다(i % 4). 가장 오래 걸리는 test-example-code 는 부품을 4묶음으로 나눠 묶음마다 하나씩 돈다. 새 시험 파일도 어느 묶음에든 든다
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4]
-    name: browser (${{ matrix.shard }}/4)
+    runs-on: [self-hosted, macOS, ARM64, armatura]
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
         with:
@@ -95,68 +89,35 @@ jobs:
           cache-dependency-path: tools/capture/package-lock.json
       - name: tools/capture 의존 설치
         run: npm ci --prefix tools/capture
-      # browser.mjs 가 쓰는 전용 창 없는 브라우저와 그 시스템 라이브러리
-      - name: 브라우저 내려받기 캐시
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('tools/capture/package-lock.json') }}
+      # browser.mjs 가 쓰는 전용 창 없는 브라우저. macOS 는 시스템 라이브러리를 더 깔 필요가 없다(--with-deps 는 apt 용). 이미 받았으면 바로 끝난다
       - name: 브라우저 설치
-        run: node tools/capture/node_modules/playwright-core/cli.js install --with-deps chromium-headless-shell
-      # 시험은 웹 글꼴을 막고 시스템 글꼴로 잰다. 러너에는 한글·고정폭 글꼴이 없어 줄바꿈 위치가 달라지므로 같은 글꼴을 깐다
-      - name: 글꼴 설치
+        run: node tools/capture/node_modules/playwright-core/cli.js install chromium-headless-shell
+      # 시험은 웹 글꼴을 막고 시스템 글꼴로 잰다. 기준값을 만든 환경이 macOS 라 글꼴을 따로 깔지 않는다(Linux 러너에서는 Pretendard·IBM Plex Mono 를 깔았다). 시험이 쓰는 한글 시스템 글꼴이 있는지만 본다
+      - name: 글꼴 확인
         run: |
-          sudo apt-get install -y --no-install-recommends fonts-ibm-plex unzip
-          mkdir -p "$HOME/.local/share/fonts"
-          curl -fsSL -o /tmp/pretendard.zip https://github.com/orioncactus/pretendard/releases/download/v1.3.9/Pretendard-1.3.9.zip
-          unzip -qj /tmp/pretendard.zip 'public/static/*.otf' -d "$HOME/.local/share/fonts"
-          fc-cache -f
-          fc-list | grep -ci -E 'pretendard|plex mono'
-      - name: tools/capture 시험(${{ matrix.shard }}/4 묶음)
-        env:
-          SHARD: ${{ matrix.shard }}
+          fc-list 2>/dev/null | grep -ci -E 'apple sd gothic neo' || true
+          system_profiler SPFontsDataType 2>/dev/null | grep -c -i 'AppleSDGothicNeo' || true
+      - name: tools/capture 시험
         run: |
           status=0
-          i=0
           for t in tools/capture/test-*.mjs; do
             case "$t" in
-              # 부품 4묶음으로 나눠 묶음마다 하나씩 돈다(아래 차례)
-              tools/capture/test-example-code.mjs) continue ;;
               # check 작업이 이미 돈다
               tools/capture/test-built-fresh.mjs|tools/capture/test-image-check.mjs) continue ;;
               # 환경 의존: 글꼴을 깔아도 러너(Linux)에서 줄바꿈·너비·그림 기준이 로컬(macOS)과 달라 실패한다. 로컬에서는 필수다(docs/maintaining.md)
               tools/capture/test-page-copy.mjs|tools/capture/test-parts.mjs|tools/capture/test-token-pages.mjs|tools/capture/test-wrap.mjs)
                 echo "::notice::$t 는 환경 의존이라 CI 에서 건너뛴다(로컬 필수)"; continue ;;
             esac
-            i=$((i + 1))
-            [ $((i % 4 + 1)) -eq "$SHARD" ] || continue
             echo "::group::$t"
             node "$t" || { echo "::error::$t 실패"; status=1; }
             echo "::endgroup::"
           done
-          t=tools/capture/test-example-code.mjs
-          echo "::group::$t --shard $SHARD/4"
-          node "$t" --shard "$SHARD/4" || { echo "::error::$t --shard $SHARD/4 실패"; status=1; }
-          echo "::endgroup::"
           exit $status
 
   # React·Vue 부품 시험은 오래 걸려 browser 작업과 나눈다(한 작업에 두면 40분을 넘겼다). test-react 가 tools/capture 의 브라우저를 쓰므로 설치 단계는 browser 작업과 같다
   react:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    # 미리보기와 견주는 판(React 19·18·StrictMode·SSR 수화·390px 어두운 테마)이 각각 4분쯤 걸려 하나씩 맡고, 나머지 절(타입 포함)이 한 묶음이다.
-    # 나머지 묶음은 --skip 으로 만들어 test-react.mjs 에 절이 늘어도 어느 묶음에든 든다
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { name: 19, args: '--only compare-19' }
-          - { name: 18, args: '--only compare-18' }
-          - { name: StrictMode, args: '--only compare-strict' }
-          - { name: SSR 수화, args: '--only compare-ssr' }
-          - { name: 390px, args: '--only compare-390' }
-          - { name: 나머지, args: '--skip compare-19,compare-18,compare-strict,compare-ssr,compare-390', types: true }
-    name: react (${{ matrix.name }})
+    runs-on: [self-hosted, macOS, ARM64, armatura]
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
         with:
@@ -168,37 +129,22 @@ jobs:
           cache-dependency-path: tools/capture/package-lock.json
       - name: tools/capture 의존 설치
         run: npm ci --prefix tools/capture
-      # browser.mjs 가 쓰는 전용 창 없는 브라우저와 그 시스템 라이브러리
-      - name: 브라우저 내려받기 캐시
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('tools/capture/package-lock.json') }}
+      # browser.mjs 가 쓰는 전용 창 없는 브라우저. macOS 는 시스템 라이브러리를 더 깔 필요가 없다(--with-deps 는 apt 용). 이미 받았으면 바로 끝난다
       - name: 브라우저 설치
-        run: node tools/capture/node_modules/playwright-core/cli.js install --with-deps chromium-headless-shell
-      # 시험은 웹 글꼴을 막고 시스템 글꼴로 잰다. 러너에는 한글·고정폭 글꼴이 없어 줄바꿈 위치가 달라지므로 같은 글꼴을 깐다
-      - name: 글꼴 설치
+        run: node tools/capture/node_modules/playwright-core/cli.js install chromium-headless-shell
+      # 시험은 웹 글꼴을 막고 시스템 글꼴로 잰다. 기준값을 만든 환경이 macOS 라 글꼴을 따로 깔지 않는다(Linux 러너에서는 Pretendard·IBM Plex Mono 를 깔았다). 시험이 쓰는 한글 시스템 글꼴이 있는지만 본다
+      - name: 글꼴 확인
         run: |
-          sudo apt-get install -y --no-install-recommends fonts-ibm-plex unzip
-          mkdir -p "$HOME/.local/share/fonts"
-          curl -fsSL -o /tmp/pretendard.zip https://github.com/orioncactus/pretendard/releases/download/v1.3.9/Pretendard-1.3.9.zip
-          unzip -qj /tmp/pretendard.zip 'public/static/*.otf' -d "$HOME/.local/share/fonts"
-          fc-cache -f
-          fc-list | grep -ci -E 'pretendard|plex mono'
+          fc-list 2>/dev/null | grep -ci -E 'apple sd gothic neo' || true
+          system_profiler SPFontsDataType 2>/dev/null | grep -c -i 'AppleSDGothicNeo' || true
       # 스타일 입힌 React·Vue 부품: 타입(통과·반례), 서버 그리기, 코어 없는 부품이 미리보기와 같은 DOM인지(양성 대조 포함)
       - name: tools/react 의존 설치
         run: |
           npm ci --prefix tools/react
           npm ci --prefix tools/react/r18
-      - name: React·Vue 부품 시험(${{ matrix.name }})
-        env:
-          ARGS: ${{ matrix.args }}
-          TYPES: ${{ matrix.types }}
+      - name: React·Vue 부품 시험(타입, 서버 그리기, 코어 없는 부품)
         run: |
           status=0
-          if [ "$TYPES" = true ]; then
-            tools/react/node_modules/.bin/tsc -p tools/react/tsconfig.json || { echo "::error::tsc 실패"; status=1; }
-          fi
-          # shellcheck disable=SC2086
-          node tools/react/test-react.mjs $ARGS || { echo "::error::test-react $ARGS 실패"; status=1; }
+          tools/react/node_modules/.bin/tsc -p tools/react/tsconfig.json || { echo "::error::tsc 실패"; status=1; }
+          node tools/react/test-react.mjs || { echo "::error::test-react 실패"; status=1; }
           exit $status
