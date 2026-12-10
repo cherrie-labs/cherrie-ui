@@ -1,0 +1,9 @@
+{
+  "name": "cherrie-tailwind-check",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.17",
+    "tailwindcss": "^4.1.17"
+  }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tailwind 유틸리티와 별칭 변형만으로 꾸민 메뉴</title>
+<!-- 스타일은 check.mjs 가 빌드한 out/tailwind-check/with-preflight.css 한 파일이다: Tailwind preflight + Cherrie 토큰 + tailwind.css(@theme, 별칭 변형) + 유틸리티.
+     이 쪽에는 cherrie-* 부품 클래스가 하나도 없다. 상태는 헤드리스 코어가 낼 값 없는 data-* 를 손으로 단 것이다 -->
+<link rel="stylesheet" href="../../../out/tailwind-check/with-preflight.css">
+</head>
+<body class="bg-bg font-sans text-body text-text">
+
+<main class="mx-auto grid max-w-content-max gap-gap-section p-space-24 md:grid-cols-2">
+
+  <!-- 밝은 테마 -->
+  <section data-theme="light" class="grid content-start gap-gap-item rounded-xl bg-bg-subtle p-space-24 text-text" aria-label="밝은 테마">
+    <h1 class="text-heading-3 text-text">열린 메뉴 (밝음)</h1>
+
+    <div class="grid justify-items-start gap-space-4">
+      <button id="light-trigger" type="button" aria-haspopup="menu" aria-expanded="true" data-expanded
+        class="inline-flex h-control-md items-center gap-space-8 rounded-md border border-control-border bg-surface px-space-16 text-label text-text cherrie-expanded:bg-surface-pressed">
+        작업
+      </button>
+
+      <ul id="light-menu" role="menu" aria-labelledby="light-trigger" data-open data-side="bottom"
+        class="w-side-width origin-center rounded-lg border border-border bg-surface-raised p-space-4 shadow-md cherrie-side-bottom:origin-top not-cherrie-open:hidden">
+        <li role="menuitem" tabindex="-1"
+          class="group flex h-control-sm items-center gap-space-8 rounded-md px-space-8 text-body-sm cherrie-highlighted:bg-surface-hover">이름 바꾸기</li>
+        <li role="menuitem" tabindex="-1" data-highlighted
+          class="group flex h-control-sm items-center gap-space-8 rounded-md px-space-8 text-body-sm cherrie-highlighted:bg-surface-hover">복제</li>
+        <li role="menuitemcheckbox" aria-checked="true" data-checked tabindex="-1"
+          class="group flex h-control-sm items-center gap-space-8 rounded-md px-space-8 text-body-sm cherrie-highlighted:bg-surface-hover">
+          <span class="size-icon-sm text-accent-text opacity-0 group-cherrie-checked:opacity-100" aria-hidden="true">✓</span>보관함에 표시
+        </li>
+        <li role="menuitem" aria-disabled="true" data-disabled tabindex="-1"
+          class="group flex h-control-sm items-center gap-space-8 rounded-md px-space-8 text-body-sm cherrie-disabled:text-text-disabled">내보내기 (준비 중)</li>
+        <li role="separator" class="my-space-4 h-px bg-border"></li>
+        <li role="menuitem" tabindex="-1"
+          class="group flex h-control-sm items-center gap-space-8 rounded-md px-space-8 text-body-sm text-danger-text cherrie-highlighted:bg-danger-soft">삭제</li>
+      </ul>
+    </div>
+
+    <p class="text-caption text-text-3">닫힌 메뉴는 data-open 이 없어 not-cherrie-open:hidden 으로 숨는다.</p>
+    <ul id="light-closed" role="menu" data-side="bottom"
+      class="w-side-width rounded-lg border border-border bg-surface-raised p-space-4 shadow-md not-cherrie-open:hidden">
+      <li role="menuitem" class="px-space-8">보이면 안 되는 항목</li>
+    </ul>
+  </section>
+
+  <!-- 어두운 테마: 같은 마크업, 색은 data-theme 만 바뀐다 -->
+  <section data-theme="dark" class="grid content-start gap-gap-item rounded-xl bg-bg-subtle p-space-24 text-text" aria-label="어두운 테마">
+    <h1 class="text-heading-3 text-text">열린 메뉴 (어두움)</h1>
+
+    <div class="grid justify-items-start gap-space-4">
+      <button id="dark-trigger" type="button" aria-haspopup="menu" aria-expanded="true" data-expanded
+        class="inline-flex h-control-md items-center gap-space-8 rounded-md border border-control-border bg-surface px-space-16 text-label text-text cherrie-expanded:bg-surface-pressed">
+        작업
+      </button>
+
+      <ul id="dark-menu" role="menu" aria-labelledby="dark-trigger" data-open data-side="top"
+        class="w-side-width origin-center rounded-lg border border-border bg-surface-raised p-space-4 shadow-md cherrie-side-top:origin-bottom not-cherrie-open:hidden">
+        <li role="menuitem" tabindex="-1"
+          class="group flex h-control-sm items-center gap-space-8 rounded-md px-space-8 text-body-sm cherrie-highlighted:bg-surface-hover">이름 바꾸기</li>
+        <li role="menuitem" tabindex="-1" data-highlighted
+          class="group flex h-control-sm items-center gap-space-8 rounded-md px-space-8 text-body-sm cherrie-highlighted:bg-surface-hover">복제</li>
+        <li role="menuitemcheckbox" aria-checked="true" data-checked tabindex="-1"
+          class="group flex h-control-sm items-center gap-space-8 rounded-md px-space-8 text-body-sm cherrie-highlighted:bg-surface-hover">
+          <span class="size-icon-sm text-accent-text opacity-0 group-cherrie-checked:opacity-100" aria-hidden="true">✓</span>보관함에 표시
+        </li>
+        <li role="menuitem" aria-disabled="true" data-disabled tabindex="-1"
+          class="group flex h-control-sm items-center gap-space-8 rounded-md px-space-8 text-body-sm cherrie-disabled:text-text-disabled">내보내기 (준비 중)</li>
+        <li role="separator" class="my-space-4 h-px bg-border"></li>
+        <li role="menuitem" tabindex="-1"
+          class="group flex h-control-sm items-center gap-space-8 rounded-md px-space-8 text-body-sm text-danger-text cherrie-highlighted:bg-danger-soft">삭제</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

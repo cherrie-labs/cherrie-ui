@@ -7,6 +7,7 @@
 1. 바꾼 원본에 따라 만든 파일을 다시 만든다.
    - `tokens.json`을 바꿨으면 `python3 scripts/build_tokens.py`로 `tokens.css`를 다시 만든다.
    - `src/`를 바꿨으면 `python3 scripts/build_bundle.py`로 `components/bundle.css`·`bundle.js`를 다시 만든다. 이 두 파일은 직접 고치지 않는다.
+   - `tokens.json`을 바꿨으면 `python3 scripts/build_tailwind.py`로 `dist/tailwind.css`(Tailwind v4 `@theme inline`과 상태 별칭 변형)도 다시 만든다. `--check`는 파일이 원천과 맞는지만 본다. 시험은 `python3 scripts/test_build_tailwind.py`이고, 실제 Tailwind 빌드로 하는 확인(층 순서, 유틸리티가 부품을 이기는지, 별칭 변형과 group-·peer- 조합, preflight 견주기)은 `npm ci --prefix tools/tailwind-check` 뒤 `node tools/tailwind-check/check.mjs`다. 이름공간 대응과 겹침 처리는 `docs/tailwind.md`에 있다.
    - JS를 바꿨으면 `python3 scripts/check_js_syntax.py`로 `var`가 없는지 본다(ES2022 문법). 있으면 종료 코드가 1이다.
    - 합본이나 규칙 문서를 바꿨으면 `python3 scripts/build_dist.py`로 `dist/`(합본·압축판·부품별 압축 파일 `parts/`와 `parts.json`·컴포넌트 목록·규칙 요약 파일)를 다시 만든다. 압축은 `tools/capture`의 개발 의존 esbuild가 하므로 먼저 `npm ci --prefix tools/capture`를 한 번 돌린다. 규칙 요약 파일 `dist/AGENTS.armatura.md`는 `python3 scripts/build_rules.py`가 `USING.md`·`docs/`에서 만들고, 원천을 고친 뒤 다시 만들지 않으면 `python3 scripts/test_build_dist.py`가 실패한다.
    - 문서 사이트가 읽는 원천(`docs/`·`USING.md`·`patterns.md`·`copy.md`·`tokens.json`·`components/`)을 바꿨으면 `python3 examples/sample-site/system/build.py`로 문서 사이트의 데이터 파일(`assets/data.js` 등)을 다시 만든다.
