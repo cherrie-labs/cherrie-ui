@@ -35,6 +35,19 @@ const EDGE = [
   "@theme inline { --color-surface: var(--surface); } .b { color: var(--surface); }",
   "--ui-anchor-x `--type-${n}-size` '--font-' + k 한ui-btn ui-mine",
   'on("time-input:change") on("datetime-input:change") 한date-range-input:change cherrie-time-input:change time-input:changed',
+  // 상태 속성(rules.json state, Python 판 states.py)
+  '<dialog data-ui="dialog" data-state="closing"></dialog>\nel.setAttribute("data-state","closing"); el.setAttribute(\'data-state\', \'closing\')',
+  "<div data-state='closing' data-state=closing data-state=closingx>",
+  '<li data-state="done"> <li data-state=current> <li data-state="streaming"> el.setAttribute("data-state", "error"); el.setAttribute("data-state", "weird")',
+  '<li data-state="unknown"> el.getAttribute("data-state") el.removeAttribute("data-state") 한data-state="done" x-data-state="done"',
+  '<ol class="ui-stepper" data-current="2"> <ol data-current=\'3\'> <li data-current> aria-current="step" data-current="x"',
+  '<li role="option" data-active>a</li>\n<div class="ui-tabs" data-active>\n<button class="ui-filter-bar__sheet-toggle" data-active>\r<ul role="listbox"><li data-active></li></ul>',
+  "el.dataset.state = 'closing'; el.dataset.active; el.dataset['loading']; el.dataset.stateful; <div data-loading> [data-loading]",
+  '<span data-open="false"> el.setAttribute("data-open", String(open)); el.setAttribute(\'data-open\', "true")',
+  '<span class="ui-tooltip ui-tooltip--bottom"> .ui-tooltip--start .ui-tooltip--end .ui-tooltip--top',
+  '<dialog><button class="ui-btn ui-btn--danger">지우기</button></dialog>\n<dialog role="alertdialog"><button data-ui-part="cancel">취소</button></dialog>\n<dialog role="alertdialog"><button>확인</button></dialog>',
+  '<div class="ui-chat__msg"><p class="ui-chat__text x">a</p><button class="ui-chat__retry" data-cherrie-part="retry"></button></div><button className="ui-composer__stop"/>',
+  '<li data-active role="option">\u2028<div data-active>\v<li role=option data-active>',
 ];
 
 function corpus() {

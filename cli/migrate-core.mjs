@@ -6,7 +6,10 @@
 //  - CSS 변수: var(--x), 선언 `--x:`, @property --x, setProperty/getPropertyValue/removeProperty 첫 인자. 글 속 맨 --x 는
 //    이름이 클래스 변형(ui-alert--success 의 success)과 겹치면 알림만, 겹치지 않으면 토큰으로 보고 바꾼다.
 //  - 글 속 맨 ui-, 경로 속 이름, \bui- 정규식, dataset.ui*, 조립하는 변수 이름은 바꾸지 않고 알린다.
+//  - 상태 속성(rules.json state): data-state → data-closing·data-status 등. cli/migrate-states.mjs(Python 판 states.py 와 같다)가 맡는다.
 // 두 구현이 같은 답을 내는지는 cli/test/migrate.test.mjs(Python 시험과 같은 사례)와 cli/test/parity.test.mjs 가 본다.
+
+import { compileStateRules, convertStates, stateNotices } from "./migrate-states.mjs";
 
 // 이름 문자는 ASCII 글자·숫자·밑줄이다. 한글은 이름 문자가 아니다(Python 판은 re.ASCII 로 같게 한다)
 const W = "A-Za-z0-9_";
@@ -71,6 +74,8 @@ export function compileRules(data) {
       : null,
     // 클래스로만 알리던 변형에 행동이 읽는 속성을 더한다(cherrie-tabs--segmented -> data-variant="segmented"). 클래스 이름을 바꾼 뒤에 적용한다
     addAttrs: (data.addAttribute?.rules ?? []).map((r) => ({ cls: r.class, name: r.name, value: r.value, has: new RegExp(`(?<![${W}-])${esc(r.name)}(?![${W}-])`) })),
+    // 상태 속성 규칙(rules.json state). 없으면 건너뛴다(Python 판과 같다)
+    state: data.state ? compileStateRules(data.state) : null,
     globalTo: data.global.to,
     globalRes: [
       new RegExp(`(?<![${W}$-])${g}(?=\\\\\\.|\\.[A-Za-z_<"'\\x60])`, "g"),
@@ -220,5 +225,11 @@ export function convert(text, rules, { prefixAll = false } = {}) {
   for (const rx of rules.layerRes) out = sub(rx, rules.layerTo, "layer", out);
   for (const rx of rules.globalRes) out = sub(rx, rules.globalTo, "global", out);
   for (const [rx, to] of rules.eventRes) out = sub(rx, to, "event", out);
+  if (rules.state) {
+    out = convertStates(out, rules.state, counts);
+    for (const [name, n] of stateNotices(out, rules.state)) {
+      for (let i = 0; i < n; i++) note("상태 속성(rules.json state.notify 참고): " + rules.state.notify.get(name), name);
+    }
+  }
   return { text: out, counts, unlisted, notes };
 }

@@ -1635,7 +1635,7 @@
   "to": "Cherrie"
  },
  "state": {
-  "$comment": "상태 속성 규칙(0.2 2단계). scripts/migrate/states.py 가 읽는다. 자동으로 바꾸는 꼴만 여기 적고, 나머지는 notify 로 알린다.",
+  "$comment": "상태 속성 규칙(0.2 2단계). scripts/migrate/states.py 와 CLI 의 cli/migrate-states.mjs 가 읽는다(두 판이 같은 답을 내는지는 cli/test/parity.test.mjs 가 본다). 자동으로 바꾸는 꼴만 여기 적고, 나머지는 notify 로 알린다.",
   "closing": {
    "from": "data-state=\"closing\"",
    "to": "data-closing",

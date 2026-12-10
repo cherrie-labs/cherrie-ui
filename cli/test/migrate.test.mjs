@@ -8,7 +8,8 @@ import os from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { compileRules, convert } from "../migrate-core.mjs";
-import { DEFAULT_RULES } from "../migrate.mjs";
+import { DEFAULT_RULES, plan } from "../migrate.mjs";
+import { PACKAGE_ROOT } from "../paths.mjs";
 import { main } from "../main.mjs";
 
 // 규칙 목록과 무관하게 동작을 시험하도록 작은 규칙을 따로 만든다(test_migrate.py 의 SMALL 과 같다)
@@ -404,5 +405,15 @@ describe("migrate 파일 처리", () => {
     assert.equal(fs.readFileSync(path.join(d, "b.css"), "utf8"), ".ui-btn{}");
     assert.ok(s.lines.some((l) => l.startsWith("cherrie: ") && l.includes("b.css") && l.includes("여기까지 썼다(1개)") && l.includes("a.css")), s.lines.join("\n"));
     assert.ok(!s.lines.some((l) => l.includes("    at ")));
+  });
+});
+
+// test_migrate.py 의 test_repo_dry_run_changes_nothing 과 같다. 상태 속성 규칙까지 켠 채로, 이미 새 이름인 이 저장소에는 바꿀 파일이 없다
+describe("저장소는 이전할 것이 없다", () => {
+  it("src·components·tokens.css 를 실제 규칙으로 훑으면 바뀔 파일 0개", () => {
+    const rules = compileRules(JSON.parse(fs.readFileSync(DEFAULT_RULES, "utf8")));
+    assert.ok(rules.state, "rules.json 의 상태 규칙을 읽지 못했다");
+    const { files } = plan(["src", "components", "tokens.css"].map((d) => path.join(PACKAGE_ROOT, d)), rules, {});
+    assert.deepEqual(files.map((f) => path.relative(PACKAGE_ROOT, f.file)), []);
   });
 });
