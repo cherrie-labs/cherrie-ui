@@ -147,6 +147,20 @@ export type Effect =
   | { type: "timer"; id: string; ms: number; then: MachineEvent }
   | { type: "cancel-timer"; id: string }
   /**
+   * 요소의 자리·크기와 고른 계산 스타일(css 의 이름들, 사용자 정의 속성도 된다)을 재서 then 에 boxes(target 요소마다 Measure)를 붙여 보낸다.
+   * 탭 표시줄의 자리, 목차의 지난 절처럼 화면을 봐야 아는 판단에 쓴다. 계약 변경(0.2 7단계 nav)
+   */
+  | { type: "measure"; target: Ref; css?: string[]; then: MachineEvent }
+  /**
+   * 바깥 신호를 지켜보다가 올 때마다 then 을 보낸다. id 하나에 지켜보기 하나(같은 id 로 다시 내면 바꾼다). 계약 변경(0.2 7단계 nav)
+   * - scroll: 스크롤 상자(scroller: "self" 기본 = target, "nearest" = target 에서 가장 가까운 스크롤 상자 없으면 창, "window")의 스크롤.
+   *   then 에 scroll(ScrollState)을 붙인다. initial 이 false 가 아니면 붙이자마자 한 번 보낸다
+   * - resize: target 요소들의 크기 바뀜(ResizeObserver). viewport 면 창 크기 바뀜도
+   * - media: 미디어 질의(query)의 참·거짓. then 에 matches 를 붙이고, 붙이자마자 한 번 보낸다
+   */
+  | { type: "observe"; id: string; on: "scroll" | "resize" | "media"; target: Ref; scroller?: "self" | "nearest" | "window"; initial?: boolean; viewport?: boolean; query?: string; then: MachineEvent }
+  | { type: "unobserve"; id: string }
+  /**
    * target 이 든 문서 전체의 keydown 을 듣는다(초점이 부품 밖이어도 받는 Esc). keys 가운데 하나면 then 에 key 를 더해 보낸다.
    * prevent 면 기본 동작과 전파를 막는다. 같은 id 는 하나만 단다. unlisten 이나 실행기 destroy 로 뗀다. 계약 변경(0.2 7단계 float)
    */
@@ -156,6 +170,21 @@ export type Effect =
   | { type: "clipboard"; target: Ref; text: string; then: MachineEvent; otherwise: MachineEvent }
   /** target 의 글자를 고른다(입력 칸은 select()). 복사하지 못했을 때 사용자가 직접 복사하게. 계약 변경(0.2 7단계 float) */
   | { type: "select-text"; target: Ref };
+
+/** measure 효과가 재는 값. offset* 은 offsetParent 기준, rect 는 화면 기준(getBoundingClientRect) */
+export interface Measure {
+  offsetLeft: number; offsetTop: number; offsetWidth: number; offsetHeight: number;
+  rect: { top: number; bottom: number; left: number; right: number; width: number; height: number };
+  scrollTop: number; scrollLeft: number; scrollHeight: number; scrollWidth: number; clientHeight: number; clientWidth: number;
+  /** 요청한 계산 스타일 값(앞뒤 공백 뺌) */
+  css: Record<string, string>;
+}
+
+/** observe scroll 이 붙이는 값. 창이면 window 가 참이고 문서 전체의 값이다 */
+export interface ScrollState {
+  window: boolean;
+  scrollTop: number; scrollLeft: number; clientHeight: number; clientWidth: number; scrollHeight: number; scrollWidth: number;
+}
 
 /* ── 상태 기계 ─────────────────────────────────────────────── */
 

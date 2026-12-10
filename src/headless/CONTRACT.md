@@ -210,6 +210,8 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | `announce` | 알림 칸의 글자를 비웠다가 다시 적는다(같은 문장도 다시 읽힌다) |
 | `emit` | 이벤트를 낸다(`native`면 `Event`, 아니면 `CustomEvent`). `cancelable`이면 막혔을 때 `otherwise`, 아니면 `then`을 보낸다. `detail`의 최상위 `Ref`는 요소로 바꾼다 |
 | `timer`, `cancel-timer` | 이름 붙은 타이머 |
+| `measure` | 대상 요소들을 재어(`offsetLeft`·`offsetWidth`·`rect`·스크롤 값과 `css`로 고른 계산 스타일) `then`에 `boxes`로 붙여 보낸다 |
+| `observe`, `unobserve` | 이름(`id`) 붙은 지켜보기. `on`은 `scroll`(대상 자체·가장 가까운 스크롤 조상·창, 붙일 때 한 번 보낸다), `resize`(ResizeObserver, `viewport`면 창 크기), `media`(미디어 질의, 붙일 때 한 번). 같은 `id`로 다시 부르면 앞의 것을 끈다. 뗄 때 모두 끈다 |
 | `listen-key`, `unlisten` | 문서의 `keydown`에서 `keys`의 키가 오면 `{ ...then, key }`를 보낸다(`capture`·`prevent` 선택). `id`로 뗀다. 말풍선·호버 카드의 Esc |
 | `clipboard` | `target`의 문서에서 글자를 클립보드에 쓴다. 되면 `then`, 안 되거나 1초 안에 답이 없으면 `otherwise` |
 | `select-text` | `target`의 글자를 고른다(복사가 안 될 때 직접 복사하게) |
@@ -257,6 +259,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
 | 7단계 float | 이벤트 `pointerenter`·`pointerleave`, `event.pointerType`, `info.focusVisible`. 효과 `listen-key`·`unlisten`·`clipboard`·`select-text`, `show-popover`의 `raise`, 바닐라 전용 `into-modal`(실행기 `io.ownsDom`). 찾기 `{ attr, anywhere, owner }`·`{ sibling: "previous" }`. 떠 있는 층 공용 `core/float.js`(Menu·Combobox도 씀). 생성기가 명세를 `hover-card` → `hoverCard`처럼 낙타 꼴 이름으로 가져온다 | 직접 그리는 연결 층은 `onPointerEnter`·`onPointerLeave`를 잇고 `pointerType`·`focusVisible`을 채운다. 효과 실행기를 같은 판으로 올린다 |
+| 7단계 묶음 D | 효과 `measure`·`observe`·`unobserve`와 타입 `Measure`·`ScrollState` 추가 | 실행기를 이 판으로 올린다. 모르는 효과는 오류를 던진다 |
 
 ## 요소를 그리는 연결 층(React·Vue)
 

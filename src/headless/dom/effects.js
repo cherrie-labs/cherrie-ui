@@ -99,6 +99,90 @@ export function createEffectRunner(io) {
     ]);
   }
 
+  /**
+   * 요소 하나의 자리와 크기, 고른 계산 스타일. 코어는 이 값만 보고 판단한다(요소를 쥐지 않는다)
+   * @param {any} el @param {string[] | undefined} css
+   */
+  function measure(el, css) {
+    const r = el.getBoundingClientRect();
+    const out = {
+      offsetLeft: el.offsetLeft || 0, offsetTop: el.offsetTop || 0, offsetWidth: el.offsetWidth || 0, offsetHeight: el.offsetHeight || 0,
+      rect: { top: r.top, bottom: r.bottom, left: r.left, right: r.right, width: r.width, height: r.height },
+      scrollTop: el.scrollTop || 0, scrollLeft: el.scrollLeft || 0, scrollHeight: el.scrollHeight || 0, scrollWidth: el.scrollWidth || 0, clientHeight: el.clientHeight || 0, clientWidth: el.clientWidth || 0,
+      css: /** @type {Record<string, string>} */ ({})
+    };
+    if (css && css.length) {
+      const cs = viewOf(el).getComputedStyle(el);
+      css.forEach(name => { out.css[name] = cs.getPropertyValue(name).trim(); });
+    }
+    return out;
+  }
+
+  /** 스크롤 상태. 창이면 문서 전체 */
+  function scrollState(box) {
+    if (box.nodeType === 1) {
+      return { window: false, scrollTop: box.scrollTop, scrollLeft: box.scrollLeft, clientHeight: box.clientHeight, clientWidth: box.clientWidth, scrollHeight: box.scrollHeight, scrollWidth: box.scrollWidth };
+    }
+    const de = box.document.documentElement;
+    return { window: true, scrollTop: box.scrollY, scrollLeft: box.scrollX, clientHeight: box.innerHeight, clientWidth: de.clientWidth, scrollHeight: de.scrollHeight, scrollWidth: de.scrollWidth };
+  }
+
+  /** 가장 가까운 스크롤 상자(overflow-y auto·scroll), 없으면 창 */
+  function scrollParent(el) {
+    const win = viewOf(el);
+    for (let p = el.parentElement; p; p = p.parentElement) {
+      const o = win.getComputedStyle(p).overflowY;
+      if (o === "auto" || o === "scroll") return p;
+    }
+    return win;
+  }
+
+  /** 지켜보기: 이름 붙은 것 하나마다 끊는 함수 하나 */
+  const watches = new Map();
+  function stopWatch(id) {
+    const off = watches.get(id);
+    if (off) { watches.delete(id); off(); }
+  }
+
+  /** @param {Extract<Effect, { type: "observe" }>} fx */
+  function observe(fx) {
+    stopWatch(fx.id);
+    const targets = all(fx.target);
+    const first = targets[0] || null;
+    const offs = [];
+    if (fx.on === "scroll") {
+      // 스크롤 상자: 대상 자신(scroller 가 "self"), 대상에서 가장 가까운 스크롤 상자("nearest"), 대상이 없으면 창
+      const win = first ? viewOf(first) : null;
+      const box = !first ? null : fx.scroller === "nearest" ? scrollParent(first) : fx.scroller === "window" ? win : first;
+      if (!box) return;
+      const fire = () => send({ ...fx.then, scroll: scrollState(box) });
+      box.addEventListener("scroll", fire, { passive: true });
+      offs.push(() => box.removeEventListener("scroll", fire));
+      if (fx.initial !== false) fire();
+    } else if (fx.on === "resize") {
+      const win = first ? viewOf(first) : null;
+      if (!win) return;
+      const fire = () => send({ ...fx.then });
+      if (typeof win.ResizeObserver === "function") {
+        const ro = new win.ResizeObserver(fire);
+        targets.forEach(el => ro.observe(el));
+        offs.push(() => ro.disconnect());
+      }
+      if (fx.viewport) { win.addEventListener("resize", fire); offs.push(() => win.removeEventListener("resize", fire)); }
+    } else if (fx.on === "media") {
+      const win = first ? viewOf(first) : null;
+      if (!win || typeof win.matchMedia !== "function" || !fx.query) return;
+      const mq = win.matchMedia(fx.query);
+      const fire = () => send({ ...fx.then, matches: mq.matches });
+      mq.addEventListener("change", fire);
+      offs.push(() => mq.removeEventListener("change", fire));
+      fire();
+    } else {
+      throw new Error(`Cherrie headless: 모르는 지켜보기 ${fx.on}`);
+    }
+    watches.set(fx.id, () => offs.forEach(f => f()));
+  }
+
   /** @param {Effect} fx */
   function run1(fx) {
     switch (fx.type) {
@@ -264,6 +348,15 @@ export function createEffectRunner(io) {
         if (sel) { sel.removeAllRanges(); sel.addRange(r); }
         return;
       }
+      case "measure":
+        send({ ...fx.then, boxes: all(fx.target).map(el => measure(el, fx.css)) });
+        return;
+      case "observe":
+        observe(fx);
+        return;
+      case "unobserve":
+        stopWatch(fx.id);
+        return;
       default:
         // 모르는 효과는 조용히 넘기지 않는다: 코어와 실행기의 판이 어긋났다는 뜻이다
         throw new Error(`Cherrie headless: 모르는 효과 ${/** @type {any} */ (fx).type}`);
@@ -280,6 +373,7 @@ export function createEffectRunner(io) {
       keyListeners.forEach(off => off());
       keyListeners.clear();
       exits.clear();
+      [...watches.keys()].forEach(stopWatch);
     }
   };
 }

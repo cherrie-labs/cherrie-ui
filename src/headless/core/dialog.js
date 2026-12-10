@@ -85,8 +85,13 @@ function makeSpec(name, variant) {
 export const dialog = makeSpec("dialog", "dialog");
 export const drawer = makeSpec("drawer", "drawer");
 
-/** @param {MachineInit} init */
-export function createDialog(init) {
+/**
+ * @param {MachineInit} init
+ * @param {{ first?: import("./contract").Ref, closeOn?: string[], expanded?: boolean }} [tweak]
+ *   같은 기계를 쓰는 다른 부품(MobileNav 의 전체 화면 메뉴)의 차이. first: data-autofocus 다음의 첫 초점 후보,
+ *   closeOn: 누르면 닫는 부위(메뉴 안 링크), expanded: 여는 단추에 aria-expanded + data-expanded 를 단다
+ */
+export function createDialog(init, tweak = {}) {
   const variant = init.options.variant === "drawer" ? "drawer" : "dialog";
   const stackId = idFor(init, "layer");
   const isDrawer = variant === "drawer";
@@ -122,6 +127,7 @@ export function createDialog(init) {
       return { type: "focus-initial", strategies: [{ match: "autofocus", within: panel }], fallback: panel, preventScroll: true };
     }
     const strategies = [{ match: "autofocus", within: panel }];
+    if (tweak.first) strategies.push({ match: "ref", ref: tweak.first, within: panel });
     if (state.alert) {
       // 위험 확인: data-autofocus → 취소 부위 → 상자 자체. 어떤 단추에도 초점을 주지 않는다
       strategies.push({ match: "ref", ref: ref("cancel"), within: panel });
@@ -232,7 +238,8 @@ export function createDialog(init) {
       }
       case "opener": {
         const o = (key && s.openers[key]) || {};
-        return bundle({ "aria-haspopup": o.haspopup || "dialog" }, {
+        const exp = tweak.expanded ? { "aria-expanded": s.status === "open" ? "true" : "false", "data-expanded": flag(s.status === "open") } : {};
+        return bundle({ "aria-haspopup": o.haspopup || "dialog", ...exp }, {
           click: ev => { ev.preventDefault(); send({ type: "open" }); }
         });
       }
@@ -247,6 +254,7 @@ export function createDialog(init) {
         });
       }
       default:
+        if (tweak.closeOn && tweak.closeOn.includes(part)) return bundle({}, { click: () => send({ type: "close" }) });
         return bundle();
     }
   }
