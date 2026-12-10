@@ -5,8 +5,9 @@
    성공·안내는 5초 뒤 닫히고(duration), 오류(danger)는 직접 닫는다. 닫힐 때 data-closing 을 단 채 나가는 움직임을 기다렸다가 뺀다.
    영역은 popover="manual" 로 맨 위 층에 뜬다. 열린 모달 안에 토스트 영역이 있으면 그 영역에, 없으면 문서 영역에 띄운다.
    - 모달 안 영역: 모달 안의 단추는 그 모달 안 영역에 묶인다(찾기 owner). React 는 Dialog.Content 안에 <Toast.Region> 을 둔다.
-   - 문서 영역을 열린 모달 위에 띄울 때: 바닐라는 영역을 모달 안으로 옮긴다(into-modal, 모달 밖 popover 는 눌리지 않는다).
-     모달이 닫힌 뒤 띄우면 원래 자리로 돌린다. 이미 떠 있으면 다시 띄워 모달 위로 올린다(show-popover raise).
+     문서 영역에 띄우라는 요청(API show, 모달 밖 단추)이 왔는데 맨 위 모달 안에 영역이 있으면 그 영역에 넘긴다(into-modal handoff, 바닐라).
+   - 문서 영역을 열린 모달 위에 띄울 때: 바닐라는 영역을 맨 위 모달 안으로 옮긴다(into-modal, 모달 밖 popover 는 눌리지 않는다).
+     그 모달이 닫히면 다음 맨 위 모달이나 원래 자리로 돌린다. 이미 떠 있으면 다시 띄워 모달 위로 올린다(show-popover raise).
    단추는 data-cherrie-toast-region="<영역 id>" 로 영역을 고를 수 있고, 없으면 위 규칙의 영역 하나에만 묶인다(두 번 뜨지 않게). */
 
 import { createMachine, flag, ref, bundle, iconSlot, idFor } from "./machine.js";
@@ -78,6 +79,15 @@ export function createToast(init) {
   const update = (s, id, fn) => ({ ...s, items: s.items.map(t => (t.id === id ? fn(t) : t)) });
 
   /**
+   * 토스트를 더하고 영역을 띄운다(이미 떠 있어도 열린 모달 위로 올린다)
+   * @param {ToastState} s @param {ToastItem} t @param {number} now @param {Effect[]} fx @returns {ToastState}
+   */
+  function add(s, t, now, fx) {
+    fx.push({ type: "show-popover", target: ref("root"), raise: true });
+    return { ...s, items: s.items.concat([start(t, now, fx)]) };
+  }
+
+  /**
    * @param {ToastState} s @param {MachineEvent} e @param {Effect[]} fx
    * @returns {ToastState}
    */
@@ -89,16 +99,32 @@ export function createToast(init) {
         const duration = o.duration != null ? Number(o.duration) || 0 : tone === "danger" ? 0 : 5000;
         const seq = s.seq + 1;
         /** @type {ToastItem} */
-        let t = {
+        const t = {
           id: `${base}-${seq}`, tone, title: o.title ? String(o.title) : "", text: o.text ? String(o.text) : "",
           action: o.action && o.action.label ? { label: String(o.action.label), onClick: o.action.onClick } : null,
           duration, left: duration, started: 0, closing: false
         };
-        fx.push({ type: "into-modal", target: ref("root") });
-        fx.push({ type: "show-popover", target: ref("root"), raise: true });
-        t = start(t, /** @type {number} */ (e.now), fx);
-        return { ...s, seq, items: s.items.concat([t]) };
+        // 열린 모달 안에 토스트 영역이 따로 있으면 그 영역에 넘기고(handoff) 여기서는 거둔다(handed). 없으면 이 영역을 모달 안으로 옮긴다(바닐라)
+        fx.push({ type: "into-modal", target: ref("root"), handoff: { type: "add", item: t, now: e.now }, then: { type: "handed", id: t.id } });
+        return add({ ...s, seq }, t, /** @type {number} */ (e.now), fx);
       }
+      case "add": {
+        // 다른 영역이 넘긴 토스트(열린 모달 안의 이 영역에 띄운다)
+        const t = /** @type {ToastItem} */ (e.item);
+        if (!t || s.items.some(x => x.id === t.id)) return s;
+        return add(s, { ...t, left: t.duration, started: 0, closing: false }, /** @type {number} */ (e.now), fx);
+      }
+      case "handed": {
+        // 넘긴 토스트를 움직임 없이 거둔다. 닫기 요청은 넘긴 영역으로 보낸다(close-toast)
+        if (!s.items.some(x => x.id === e.id)) return s;
+        fx.push({ type: "cancel-timer", id: timerId(/** @type {string} */ (e.id)) });
+        return { ...s, items: s.items.filter(x => x.id !== e.id) };
+      }
+      case "close-toast":
+        // API 의 close(). 이 영역에 없으면 열린 모달 안 영역에 넘긴 것이다
+        if (s.items.some(x => x.id === e.id)) return transition(s, { type: "dismiss", id: e.id }, fx);
+        fx.push({ type: "into-modal", target: ref("root"), handoff: { type: "dismiss", id: e.id } });
+        return s;
       case "dismiss": {
         const t = s.items.find(x => x.id === e.id);
         if (!t || t.closing) return s;
@@ -210,9 +236,9 @@ export function createToast(init) {
       /** @param {ToastOptions} [opts] */
       show: opts => {
         send({ type: "show", opts, now: Date.now() });
-        const st = /** @type {ToastState} */ (m.getState());
-        const id = st.items.length ? st.items[st.items.length - 1].id : "";
-        return { id, close: () => send({ type: "dismiss", id }) };
+        // 열린 모달 안 영역에 넘겼으면 이 영역에는 없다. 번호로 id 를 짓는다(넘긴 쪽도 같은 id 를 쓴다)
+        const id = `${base}-${/** @type {ToastState} */ (m.getState()).seq}`;
+        return { id, close: () => send({ type: "close-toast", id }) };
       },
       dismiss: id => send({ type: "dismiss", id })
     })

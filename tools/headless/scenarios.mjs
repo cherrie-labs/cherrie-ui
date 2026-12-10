@@ -27,7 +27,8 @@ export function observe() {
       level: d.getAttribute('data-level')
     })),
     back: [...document.querySelectorAll('.cherrie-drawer__back, [data-cherrie-part="back"]')].map(b => `${b.getAttribute('aria-label')}|${b.textContent.trim()}`),
-    popovers: [...document.querySelectorAll(':popover-open')].map(p => p.id || p.getAttribute('role')),
+    // 토스트 영역은 뺀다: 헤드리스는 영역을 popover="manual" 로 띄우고 옛 스크립트는 popover 가 아니다. 대신 float.toasts 가 토스트마다 보이는지 본다
+    popovers: [...document.querySelectorAll(':popover-open')].filter(p => !p.matches('.cherrie-toast-region')).map(p => p.id || p.getAttribute('role')),
     expanded: [...document.querySelectorAll('[aria-expanded]')].map(e => `${e.id || e.getAttribute('aria-label') || e.textContent.trim().slice(0, 8)}=${e.getAttribute('aria-expanded')}`),
     checked: [...document.querySelectorAll('[role^="menuitem"][aria-checked]')].map(e => `${e.getAttribute('data-value')}=${e.getAttribute('aria-checked')}`),
     options: listbox ? [...listbox.querySelectorAll('[role="option"]')].map(o =>
@@ -63,8 +64,9 @@ export function observe() {
           return `${t.id}|${trigger ? trigger.getAttribute('aria-describedby') : ''}|${a && a.hasAttribute('data-dismissed') ? 'dismissed' : ''}`;
         }),
         banners: [...document.querySelectorAll('[data-cherrie="banner"]')].map((b, i) => `${b.id || i}:${b.hidden ? 'hidden' : 'shown'}${b.hasAttribute('data-closing') ? '+closing' : ''}`),
+        // 보이는지(checkVisibility·높이)와 영역이 든 곳(모달 id, 없으면 body). 닫힌 dialog 안에 남은 토스트는 hidden 이다
         toasts: [...document.querySelectorAll('.cherrie-toast-region .cherrie-toast')].map(t =>
-          `${[...t.classList].filter(c => c.startsWith('cherrie-toast--')).join(',')}|${t.textContent.replace(/\s+/g, '')}|${t.closest('[role]') ? t.closest('[role]').getAttribute('role') : ''}${t.hasAttribute('data-closing') ? '+closing' : ''}`),
+          `${[...t.classList].filter(c => c.startsWith('cherrie-toast--')).join(',')}|${t.textContent.replace(/\s+/g, '')}|${t.closest('[role]') ? t.closest('[role]').getAttribute('role') : ''}${t.hasAttribute('data-closing') ? '+closing' : ''}|${t.checkVisibility() && t.getBoundingClientRect().height > 0 ? 'visible' : 'hidden'}|in=${(t.closest('dialog') || { id: 'body' }).id}`),
         confirms: [...document.querySelectorAll('[data-cherrie="inline-confirm"]')].map(r => {
           const box = r.querySelector('[role="group"]'), ok = r.querySelector('[data-confirm-ok]');
           const err = [...r.querySelectorAll('[role="alert"]')].filter(shown).map(e => e.textContent.trim()).join('');
@@ -209,6 +211,17 @@ const COPY_BUBBLE_POPOVER = { why: '복사 말풍선이 처음부터 popover 라
 // 헤드리스는 원본 순서를 지킨다(옛 결함을 고침). 개수·어느 항목이 상자에 있는지는 overflows 가 그대로 견준다
 const OVERFLOW_ORDER = '상자 안 순서: 옛 스크립트는 접힌 항목을 상자 끝에 붙여 여러 번 접히면 원본 순서가 깨진다. 헤드리스는 원본 순서를 지킨다(옛 결함을 고침)';
 const OVERFLOW_PANEL_ID = '상자 id 의 번호는 헤드리스가 idFor 로 짓는다(옛 스크립트의 순번과 다르다). 초점은 둘 다 상자 자체다';
+
+// 바닐라 전용 장면이 쓰는 쪽(같은 부품의 미리보기 ↔ 헤드리스 시범 쪽)
+PAGES.ToastModal = { before: '/components/Toast/preview.html', after: '/components/Toast/headless.html' };
+PAGES.SheetFixed = { before: '/components/BottomSheet/preview.html', after: '/components/BottomSheet/headless.html' };
+PAGES.CopyEdge = { before: '/components/CopyButton/preview.html', after: '/components/CopyButton/headless.html' };
+
+/** 토스트 띄우기(옛 Cherrie.toast.show ↔ 헤드리스 영역 API)와 모달 열기(옛 Cherrie.modal.open 은 쌓임 차례를 적는다) */
+const TOAST_PAGE_HELPERS = `
+  window.__show = o => window.CherrieHeadless && CherrieHeadless.get('toast-region') ? CherrieHeadless.get('toast-region').show(o) : Cherrie.toast.show(o);
+  window.__open = d => window.Cherrie && Cherrie.modal && Cherrie.modal.open ? Cherrie.modal.open(d) : d.showModal();
+`;
 
 export const SCENARIOS = {
   Dialog: [
@@ -394,7 +407,18 @@ Object.assign(SCENARIOS, {
     ['전체에서 아래 끝까지 끌면 닫힌다', drag('#share .cherrie-bottom-sheet__grabber', 760), { wait: 600 }],
     ['다시 열고 목록 줄을 누르면 결과를 적고 닫힌다', async p => { await p.click('[data-cherrie-open="share"]'); await p.waitForTimeout(500); await p.click('#share-list li:nth-child(2) .cherrie-list__row'); }, { wait: 600 }],
     ['adaptive 는 넓은 화면에서 가운데 상자(끌지 않는다)', click('[data-cherrie-open="view"]'), { shot: true, wait: 400 }],
-    ['적용 단추로 닫힌다', click('#view .cherrie-bottom-sheet__body [data-cherrie-close]'), { wait: 450 }]
+    ['적용 단추로 닫힌다', click('#view .cherrie-bottom-sheet__body [data-cherrie-close]'), { wait: 450 }],
+    ['다시 열고 Esc 로 닫는다(닫을 수 있는 시트)', async p => { await p.click('[data-cherrie-open="share"]'); await p.waitForTimeout(500); await p.keyboard.press('Escape'); }, { wait: 600 }],
+    // 손가락 끌기가 브라우저에 빼앗기면(pointercancel) 놓은 것과 같이 가까운 단계로 간다(옛 스크립트도 pointercancel 을 pointerup 처럼 받는다)
+    ['다시 열고 끄는 도중 pointercancel 이면 가까운 단계로', async p => {
+      await p.click('[data-cherrie-open="share"]'); await p.waitForTimeout(500);
+      const b = await p.locator('#share .cherrie-bottom-sheet__grabber').boundingBox();
+      const x = b.x + b.width / 2, y = b.y + b.height / 2;
+      await p.mouse.move(x, y); await p.mouse.down();
+      for (let i = 1; i <= 8; i++) { await p.mouse.move(x, y - i * 10); await p.waitForTimeout(16); }
+      await p.evaluate(y0 => document.querySelector('#share .cherrie-bottom-sheet__panel').dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, pointerId: 1, pointerType: 'mouse', clientY: y0 - 80 })), y);
+    }, { wait: 400 }],
+    ['포인터를 놓고 닫기 단추로 닫는다', async p => { await p.mouse.up(); await p.waitForTimeout(100); await p.click('#share [data-cherrie-close]'); }, { wait: 600 }]
   ],
   OverflowList: [
     ['폭 70%: 줄에 들어가는 만큼만 두고 나머지는 +N', () => {}, { shot: true, wait: 300 }],
@@ -426,6 +450,61 @@ Object.assign(SCENARIOS, {
     ['data-max 를 지우면 모두', p => p.evaluate(() => document.getElementById('people-overflow').removeAttribute('data-max')), { wait: 300 }],
     ['data-max 를 1 로', p => p.evaluate(() => document.getElementById('people-overflow').setAttribute('data-max', '1')), { wait: 300 }]
   ],
+  // 열린 모달 위 토스트: 모달을 닫아도 보이고, 쌓인 모달에서는 열린 차례로 맨 위 모달에 띄운다(문서 순서가 아니다)
+  ToastModal: [
+    ['모달 A 를 열고 띄우면 모달 위에 보인다', p => p.evaluate(h => {
+      new Function(h)();
+      for (const id of ['tm-b', 'tm-a']) { const d = document.createElement('dialog'); d.id = id; d.innerHTML = `<button type="button">${id}</button>`; document.body.appendChild(d); }
+      window.__open(document.getElementById('tm-a'));
+      window.__show({ tone: 'danger', title: '모달 위' });
+    }, TOAST_PAGE_HELPERS), { wait: 400 }],
+    ['모달 위 토스트의 닫기 단추를 누른다', p => p.click('#tm-a .cherrie-toast:not([data-closing]) button[aria-label="닫기"]'), { wait: 500 }],
+    ['다시 띄우고 모달을 닫으면 토스트가 문서에 보인다', p => p.evaluate(() => { window.__show({ tone: 'danger', title: '닫힌 뒤' }); document.getElementById('tm-a').close(); }), { wait: 400 }],
+    ['쌓인 모달: A 를 열고 문서 앞쪽의 B 를 나중에 열어 띄우면 B 위에 뜬다', p => p.evaluate(() => {
+      window.__open(document.getElementById('tm-a')); window.__open(document.getElementById('tm-b'));
+      window.__show({ tone: 'danger', title: '쌓임' });
+    }), { wait: 400 }],
+    ['B 위 토스트를 누른다', p => p.click('#tm-b .cherrie-toast:not([data-closing]) button[aria-label="닫기"]'), { wait: 500 }],
+    ['B 를 닫으면 남은 토스트가 A 위에 보인다', p => p.evaluate(() => document.getElementById('tm-b').close()), { wait: 400 }],
+    ['A 위 토스트를 누른다', p => p.click('#tm-a .cherrie-toast:not([data-closing]) button[aria-label="닫기"]'), { wait: 500 }],
+    ['A 를 닫는다', p => p.evaluate(() => document.getElementById('tm-a').close()), { wait: 400 }]
+  ],
+  // 닫을 수 없는 하단 시트: Esc 를 거듭 눌러도 닫히지 않는다(Chrome 은 사용자 활성화 없이 거듭 온 Esc 의 cancel 을 취소할 수 없게 낸다)
+  SheetFixed: [
+    ['닫을 수 없는 시트를 넣고 연다', async p => {
+      await p.evaluate(() => {
+        const src = document.getElementById('share');
+        const d = document.createElement('dialog');
+        d.className = 'cherrie-bottom-sheet'; d.id = 'fixed'; d.setAttribute('data-cherrie', 'bottom-sheet'); d.setAttribute('data-snap', 'half'); d.setAttribute('data-dismissible', 'false'); d.setAttribute('aria-label', '고정 시트');
+        // 헤드리스 쪽 마크업처럼 data-cherrie-part 를 함께 단다(옛 스크립트는 클래스로 찾는다. tools/headless/serve.mjs 의 MARKUP_EDITS 와 같은 부위)
+        d.innerHTML = '<section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel"><button type="button" class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber"></button><div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title">고정</h2><button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close data-cherrie-part="close"></button></div><div class="cherrie-bottom-sheet__body" data-cherrie-part="body"><button type="button" id="fixed-first">하나</button></div></section>';
+        src.after(d);
+        const b = document.createElement('button'); b.type = 'button'; b.id = 'fixed-open'; b.textContent = '고정 시트'; b.setAttribute('data-cherrie-open', 'fixed');
+        document.querySelector('[data-cherrie-open="share"]').after(b);
+      });
+      await p.waitForTimeout(200);
+      await p.click('#fixed-open');
+    }, { wait: 500 }],
+    ['Esc 한 번: 열려 있다', press('Escape'), { wait: 300 }],
+    ['Esc 두 번: 열려 있다', press('Escape'), { wait: 300 }],
+    ['Esc 세 번: 열려 있다', press('Escape'), { wait: 300 }],
+    ['Esc 네 번: 열려 있다', press('Escape'), { wait: 300 }],
+    ['닫기 단추로는 닫힌다', click('#fixed [data-cherrie-close]'), { wait: 600 }]
+  ],
+  // 복사 단추: 누른 때 입력 칸의 값을 복사하고, 붙은 단추는 앞 단추의 말풍선을 대상으로 삼지 않는다. 복사한 글자는 cherrie-copy:done 으로 적는다
+  CopyEdge: [
+    ['입력 칸과 붙은 단추를 넣는다', p => p.evaluate(() => {
+      const box = document.createElement('div');
+      box.innerHTML = '<input id="ce-in" value="old-token"><button type="button" id="ce-b1" class="cherrie-btn" data-cherrie="copy" data-copy-target="ce-in">복사</button><span id="ce-s">A</span><button type="button" id="ce-b2" class="cherrie-btn" data-cherrie="copy">둘</button><button type="button" id="ce-b3" class="cherrie-btn" data-cherrie="copy">셋</button><output class="pv-out" id="ce-log"></output>';
+      document.body.prepend(box);
+      document.addEventListener('cherrie-copy:done', e => { document.getElementById('ce-log').textContent += `[${e.detail.text}]`; });
+    }), { wait: 300 }],
+    ['입력 칸에 치고 누르면 친 값을 복사한다', async p => { await p.fill('#ce-in', 'typed-token'); await p.click('#ce-b1'); }, { wait: 1300 }],
+    ['스크립트가 값을 바꾸고 누르면 바뀐 값', async p => { await p.evaluate(() => { document.getElementById('ce-in').value = 'script-token'; }); await p.click('#ce-b1'); }, { wait: 1300 }],
+    ['앞 형제 글자를 복사하는 단추', click('#ce-b2'), { wait: 1300 }],
+    ['붙은 다음 단추는 앞 단추의 말풍선을 복사하지 않는다', click('#ce-b3'), { wait: 1300 }],
+    ['말풍선이 닫힌다', () => {}, { wait: 3300 }]
+  ],
   CopyButton: [
     // 캡처는 말풍선이 모두 닫힌 끝 걸음에서 찍는다. 두 쪽을 차례로 누르므로 누른 때가 1초 넘게 갈리고,
     // 클립보드 실패(1초 기다림) 뒤 3초 말풍선이 찍는 때에 따라 한쪽에만 남았다(React 서버 그리기 쪽에서 6159화소)
@@ -436,7 +515,4 @@ Object.assign(SCENARIOS, {
 });
 
 
-// 토스트의 의도한 차이: 헤드리스는 영역을 popover="manual" 로 맨 위 층에 띄운다. 옛 스크립트의 영역은 popover 가 아니다(둘 다 열린 모달 위에서는 영역을 모달 안으로 옮긴다)
-const TOAST_REGION_POPOVER = '헤드리스는 알림 영역을 popover="manual" 로 맨 위 층에 띄운다. 옛 스크립트의 영역은 popover 가 아니다';
 SCENARIOS.OverflowList = SCENARIOS.OverflowList.map(([label, act, o = {}]) => [label, act, { ...o, differs: { ...(o.differs || {}), overflowOrder: OVERFLOW_ORDER } }]);
-SCENARIOS.Toast = SCENARIOS.Toast.map(([label, act, o = {}]) => [label, act, { ...o, differs: { ...(o.differs || {}), popovers: TOAST_REGION_POPOVER } }]);

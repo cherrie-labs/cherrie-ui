@@ -23,6 +23,53 @@ export function inField(target, el) {
   } catch { return false; }
 }
 
+/**
+ * 듣개 단 요소 안에 열린 popover 가 있나. EventInfo.popoverInside 가 이것으로 정해진다(그 안의 Esc 는 popover 가 먼저 받는다)
+ * @param {Element | null | undefined} el
+ */
+export function popoverInside(el) {
+  try { return !!el && !!el.querySelector(":popover-open"); } catch { return false; }
+}
+
+/** 문서마다 모달이 열린 차례(아래부터). dialog 의 beforetoggle 사건(showModal() 안에서 바로 온다)으로 적으므로 누가 열었든 차례를 안다 */
+/** @type {WeakMap<Document, Element[]>} */
+const modalOrders = new WeakMap();
+
+/**
+ * 문서의 모달 열림 차례를 적기 시작한다(문서마다 한 번)
+ * @param {Document | null | undefined} doc
+ */
+export function watchModals(doc) {
+  if (!doc || modalOrders.has(doc)) return;
+  /** @type {Element[]} */
+  const order = [];
+  modalOrders.set(doc, order);
+  doc.addEventListener("beforetoggle", e => {
+    const t = /** @type {Element | null} */ (e.target);
+    if (!t || t.tagName !== "DIALOG") return;
+    const i = order.indexOf(t);
+    if (i >= 0) order.splice(i, 1);
+    if (/** @type {ToggleEvent} */ (e).newState === "open") order.push(t);
+  }, true);
+}
+
+/**
+ * 맨 위 모달(:modal). 열린 차례로 정한다(옛 Cherrie.modal.top() 의 쌓임 차례). 차례를 적기 전에 열린 모달은 가장 나중에 열린 것으로 본다
+ * @param {Document} doc
+ * @returns {Element | null}
+ */
+function topModal(doc) {
+  /** @type {Element[]} */
+  let list = [];
+  try { list = [...doc.querySelectorAll(":modal")]; } catch { list = []; }
+  if (!list.length) return null;
+  const order = modalOrders.get(doc) || [];
+  const unseen = list.filter(m => !order.includes(m));
+  if (unseen.length) return unseen[unseen.length - 1];
+  for (let i = order.length - 1; i >= 0; i--) if (list.includes(order[i])) return order[i];
+  return list[list.length - 1];
+}
+
 /** 나가는 움직임이 없을 때 기다리는 끝(지금 Cherrie.motion.leave 와 같다) */
 const EXIT_FALLBACK_MS = 600;
 
@@ -31,11 +78,14 @@ const EXIT_FALLBACK_MS = 600;
  *   resolve: (ref: Ref) => Element | Element[] | null,
  *   send: (event: MachineEvent) => void,
  *   ownsDom?: boolean,
+ *   sendTo?: (root: Element, event: MachineEvent) => boolean,
  * }} io
- *   ownsDom: 연결 층이 요소 자리를 직접 다룬다(바닐라). 참일 때만 요소를 옮기는 효과(into-modal)를 한다.
- *   React·Vue 는 요소 자리를 프레임워크가 쥐므로 거짓이고, into-modal 은 아무것도 하지 않는다
+ *   ownsDom: 연결 층이 요소 자리를 직접 다룬다(바닐라). 참일 때만 요소를 옮기는 효과(into-modal·place)를 한다.
+ *   React·Vue 는 요소 자리를 프레임워크가 쥐므로 거짓이고, into-modal 은 then 만 보낸다.
+ *   sendTo: 같은 부품의 다른 뿌리 root 의 기계에 사건을 보낸다(바닐라). 보냈으면 참
  */
 export function createEffectRunner(io) {
+  if (typeof document !== "undefined") watchModals(document);
   const timers = new Map();
   const exits = new Set();
   /** into-modal 이 옮긴 요소의 원래 자리 */
@@ -108,15 +158,45 @@ export function createEffectRunner(io) {
   }
 
   /**
-   * 맨 위 모달(:modal). 열린 차례는 실행기가 모른다: 문서 순서의 마지막 모달을 쓴다
-   * @param {Document} doc
-   * @returns {Element | null}
+   * 모달 안의 같은 부품(data-cherrie 값이 같은) 뿌리. el 자신은 빼고 본다
+   * @param {Element} modal @param {Element} el @returns {Element | null}
    */
-  function topModal(doc) {
-    /** @type {Element[]} */
-    let list = [];
-    try { list = [...doc.querySelectorAll(":modal")]; } catch { list = []; }
-    return list[list.length - 1] || null;
+  function sameKindIn(modal, el) {
+    const kind = el.getAttribute("data-cherrie");
+    if (!kind) return null;
+    return [...modal.querySelectorAll("[data-cherrie]")].find(x => x !== el && x.getAttribute("data-cherrie") === kind) || null;
+  }
+
+  /** 옮겨 둔 요소를 원래 자리로 돌린다 @param {Element} el */
+  function restore(el) {
+    const home = homes.get(el);
+    if (!home) return;
+    homes.delete(el);
+    if (home.parent && home.parent.isConnected) home.parent.insertBefore(el, home.next && home.next.parentNode === home.parent ? home.next : null);
+  }
+
+  /**
+   * 요소를 모달 안으로 옮기고, 그 모달이 닫히면 다음 맨 위 모달(없으면 원래 자리)로 옮긴다. 떠 있던 popover 는 옮긴 뒤 다시 띄운다
+   * (닫힌 dialog 안의 popover 는 열린 채로 안 보이고, 문서에서 뺐다 넣으면 닫힌다). 옛 src/js/toast.js 의 home() 과 같다
+   * @param {Element} el @param {Element} modal
+   */
+  function moveInto(el, modal) {
+    if (!homes.has(el)) homes.set(el, { parent: el.parentNode, next: el.nextSibling });
+    const pop = /** @type {HTMLElement} */ (el);
+    const open = el.matches(":popover-open");
+    if (open) pop.hidePopover();
+    modal.appendChild(el);
+    if (open) pop.showPopover();
+    modal.addEventListener("close", function off() {
+      modal.removeEventListener("close", off);
+      if (dead || !modal.contains(el)) return;
+      const wasOpen = el.matches(":popover-open");
+      if (wasOpen) pop.hidePopover();
+      const next = topModal(el.ownerDocument);
+      if (next && next !== modal && !sameKindIn(next, el)) moveInto(el, next);
+      else restore(el);
+      if (wasOpen && el.isConnected && !el.matches(":popover-open")) pop.showPopover();
+    });
   }
 
   /**
@@ -243,6 +323,7 @@ export function createEffectRunner(io) {
         return;
       case "show-modal": {
         const el = one(fx.target);
+        if (el) watchModals(el.ownerDocument);
         if (el && !el.open) el.showModal();
         return;
       }
@@ -252,25 +333,20 @@ export function createEffectRunner(io) {
         return;
       }
       case "into-modal": {
-        // 바닐라 전용. 열린 모달 밖의 popover 는 맨 위 층에 있어도 눌리지 않으므로 모달 안으로 옮긴다.
-        // 모달 안에 같은 부품(data-cherrie 값이 같은) 뿌리가 이미 있으면 옮기지 않는다(그쪽이 그 모달의 영역이다).
-        // 모달이 없으면 옮겨 두었던 요소를 원래 자리로 돌린다
+        // 바닐라 전용. 열린 모달 밖의 popover 는 맨 위 층에 있어도 눌리지 않으므로 맨 위 모달 안으로 옮긴다.
+        // 모달 안에 같은 부품(data-cherrie 값이 같은) 뿌리가 따로 있으면 옮기지 않는다(그쪽이 그 모달의 영역이다). handoff 를 그쪽 기계에 보내고
+        // 보냈으면 then 을 이 기계에 보낸다. 모달이 없으면 옮겨 두었던 요소를 원래 자리로 돌린다. React·Vue 는 아무것도 하지 않는다
         if (!io.ownsDom) return;
         const el = one(fx.target);
         if (!el) return;
         const modal = topModal(el.ownerDocument);
-        const home = homes.get(el);
         if (modal && !modal.contains(el)) {
-          const kind = el.getAttribute("data-cherrie");
-          const own = kind ? [...modal.querySelectorAll("[data-cherrie]")].some(x => x !== el && x.getAttribute("data-cherrie") === kind) : false;
-          if (own) return;
-          if (!home) homes.set(el, { parent: el.parentNode, next: el.nextSibling });
-          if (el.matches(":popover-open")) el.hidePopover();
-          modal.appendChild(el);
-        } else if (!modal && home) {
-          homes.delete(el);
-          if (el.matches(":popover-open")) el.hidePopover();
-          if (home.parent && home.parent.isConnected) home.parent.insertBefore(el, home.next && home.next.parentNode === home.parent ? home.next : null);
+          const other = sameKindIn(modal, el);
+          if (!other) moveInto(el, modal);
+          else if (fx.handoff && io.sendTo && io.sendTo(other, fx.handoff)) send(fx.then);
+        } else if (!modal && homes.has(el)) {
+          if (el.matches(":popover-open")) /** @type {HTMLElement} */ (el).hidePopover();
+          restore(el);
         }
         return;
       }
@@ -350,8 +426,11 @@ export function createEffectRunner(io) {
       case "announce": {
         const el = one(fx.target);
         if (!el) return;
+        // 비웠다가 30ms 뒤에 적는다. 같은 글자를 바로 다시 적으면 화면 낭독기가 바뀜으로 듣지 않는다(옛 복사 단추와 같다)
         el.textContent = "";
-        el.textContent = fx.text;
+        const key = "\u0000announce";
+        clearTimeout(timers.get(key));
+        timers.set(key, setTimeout(() => { timers.delete(key); if (!dead) el.textContent = fx.text; }, 30));
         return;
       }
       case "emit": {
@@ -413,6 +492,13 @@ export function createEffectRunner(io) {
         r.selectNodeContents(el);
         const sel = win && win.getSelection();
         if (sel) { sel.removeAllRanges(); sel.addRange(r); }
+        return;
+      }
+      case "read-text": {
+        // 누른 때의 값. 입력 칸은 value, 그 밖은 글자(단추의 value 는 글자가 아니다. 옛 복사 단추와 같다)
+        const el = one(fx.target);
+        const text = !el ? "" : typeof el.value === "string" && el.tagName !== "BUTTON" ? el.value : el.textContent || "";
+        send({ ...fx.then, text });
         return;
       }
       case "measure":

@@ -166,16 +166,61 @@ try {
       dlg.close();
       return out;
     });
-    const modalCheck = { inModal, afterClick, tabbedToToast, back, ownRegion };
+    // API(문서 영역)로 띄웠는데 맨 위 모달 안에 영역이 따로 있으면 그 영역에 넘긴다(handoff). 모달 위에서 누를 수 있다
+    const handoff = await tp.page.evaluate(async () => {
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      const dlg = document.createElement('dialog');
+      dlg.id = 't-dlg-h';
+      dlg.innerHTML = '<p>모달</p><div class="cherrie-toast-region" data-cherrie="toast" id="toast-region-h"></div>';
+      document.body.appendChild(dlg);
+      await wait(100);
+      dlg.showModal();
+      const docBefore = document.querySelectorAll('#toast-region [data-cherrie-part="toast"]:not([data-closing])').length;
+      const api = window.CherrieHeadless.get('toast-region').show({ tone: 'danger', title: '넘김' });
+      await wait(200);
+      return { inModalRegion: document.querySelectorAll('#toast-region-h [data-cherrie-part="toast"]').length, docAdded: document.querySelectorAll('#toast-region [data-cherrie-part="toast"]:not([data-closing])').length - docBefore, sameId: !!document.getElementById(api.id) && !!document.getElementById(api.id).closest('#toast-region-h') };
+    });
+    await tp.page.click('#toast-region-h [data-cherrie-part="toast"] [data-cherrie-part="close"]', { timeout: 2000 }).catch(() => {});
+    await tp.page.waitForTimeout(500);
+    handoff.afterClick = await tp.page.evaluate(() => { const n = document.querySelectorAll('#toast-region-h [data-cherrie-part="toast"]').length; document.getElementById('t-dlg-h').close(); return n; });
+    const modalCheck = { inModal, afterClick, tabbedToToast, back, ownRegion, handoff };
     await tp.page.close();
     console.log('\n토스트 영역 묶기:', JSON.stringify(toastCheck), '\n모달 위:', JSON.stringify(modalCheck));
     assert.deepEqual(toastCheck, { afterPlain: [1, 0], afterTo2: [1, 1] }, '값 없는 단추는 첫 영역에만, 영역 id 를 단 단추는 그 영역에만 띄운다');
     assert.deepEqual(modalCheck, {
       inModal: { moved: true, open: true, hit: true, before: inModal.before }, afterClick: inModal.before - 1, tabbedToToast: true, back: true,
-      ownRegion: { inModalRegion: 1, docAdded: 0, docStayed: true }
+      ownRegion: { inModalRegion: 1, docAdded: 0, docStayed: true },
+      handoff: { inModalRegion: 1, docAdded: 0, sameId: true, afterClick: 0 }
     }, '열린 모달 안에 영역이 없으면 문서 영역을 모달 안으로 옮겨 누르고 초점을 받게 하고, 모달 안에 영역이 있으면 그 영역에 띄운다');
     assert.deepEqual(tp.errors, []);
     console.log('PASS: 토스트 단추는 영역 하나에만 묶인다. 열린 모달 위 토스트를 누르고 초점을 받는다(모달 안에 영역이 있으면 그 영역에 띄운다)');
+  }
+
+  // 넘침 목록: 몇 번에 걸쳐 접고 펴도 줄 + 상자의 차례가 원래 차례(100% 폭에서 줄의 차례)와 같다(헤드리스).
+  // 양성 대조: 같은 검사가 옛 스크립트(접힌 항목을 상자 끝에 붙인다)의 순서 깨짐을 잡는다
+  if (!only || only.includes('OverflowList')) {
+    const orderOf = async url => {
+      const o = await open(url, { width: 390, height: 844 });
+      const res = await o.page.evaluate(async () => {
+        const wait = ms => new Promise(r => setTimeout(r, ms));
+        const wrap = document.getElementById('overflow-wrap'), root = document.getElementById('topic-overflow');
+        const name = it => it.textContent.trim();
+        const read = () => [...root.querySelectorAll('.cherrie-overflow__track .cherrie-overflow__item')].map(name).concat([...root.querySelectorAll('.cherrie-overflow__panel-list .cherrie-overflow__item')].map(name));
+        wrap.style.width = '100%'; await wait(300);
+        const full = read();
+        const bad = [];
+        for (const w of ['35%', '100%', '50%', '20%', '70%', '35%']) { wrap.style.width = w; await wait(300); const now = read(); if (now.join() !== full.join()) bad.push(`${w}: ${now.join()}`); }
+        return { full: full.length, bad };
+      });
+      await o.page.close();
+      return res;
+    };
+    const fresh = await orderOf('/components/OverflowList/headless.html');
+    const old = await orderOf('/components/OverflowList/preview.html');
+    console.log('\n넘침 목록 차례:', JSON.stringify({ fresh, old }));
+    assert.ok(fresh.full > 3 && fresh.bad.length === 0, `헤드리스는 원래 차례를 지킨다: ${fresh.bad.join(' / ')}`);
+    assert.ok(old.bad.length > 0, '양성 대조: 같은 검사가 옛 스크립트의 차례 깨짐을 잡는다');
+    console.log('PASS: 넘침 목록은 여러 번 접고 펴도 원래 차례를 지킨다(같은 검사가 옛 스크립트의 깨짐을 잡는다)');
   }
 
   const bareResult = { classes, classesAfter, dlgFocus, dlgBack, alertFocus, drawerFocus, back, under, menuFocus, menuSkip, menuOut, cbList, cbOut, errors: bare.errors };

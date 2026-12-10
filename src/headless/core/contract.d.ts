@@ -69,6 +69,8 @@ export interface EventInfo {
   focusVisible?: boolean;
   /** 대상이 듣개 단 요소 안의 입력 칸(input·textarea·select·contenteditable·data-no-drag) 안인가. 끌기를 시작하지 않는다. 계약 변경(0.2 7단계 float) */
   inField?: boolean;
+  /** 듣개 단 요소 안에 열린 popover(:popover-open)가 있는가. 그 안의 Esc 는 popover 가 먼저 받는다. 계약 변경(0.2 7단계 float 검토) */
+  popoverInside?: boolean;
 }
 
 export type Handler = (event: NeutralEvent, info: EventInfo) => void;
@@ -135,8 +137,11 @@ export type Effect =
   /**
    * 바닐라 전용(실행기의 io.ownsDom 이 참일 때만 한다). 열린 모달이 있고 그 안에 같은 부품(data-cherrie 값) 뿌리가 없으면 대상을 모달 안으로 옮기고,
    * 모달이 없으면 옮겨 둔 대상을 원래 자리로 돌린다. 모달 밖 popover 는 눌리지 않기 때문이다(토스트 영역). 계약 변경(0.2 7단계 float)
+   * 옮긴 모달이 닫히면 대상을 다음 맨 위 모달(없으면 원래 자리)로 옮기고, 떠 있었으면 다시 띄운다. 맨 위 모달은 열린 차례로 정한다.
+   * 열린 모달 안에 같은 부품 뿌리가 따로 있으면 대상을 옮기지 않고 handoff 를 그 뿌리의 기계에 보내고(io.sendTo), 보냈으면 then 을 이 기계에 보낸다
+   * (토스트를 모달 안 영역에 넘기고 이쪽에서는 거둔다). handoff·then 은 계약 변경(0.2 7단계 float 검토)
    */
-  | { type: "into-modal"; target: Ref }
+  | { type: "into-modal"; target: Ref; handoff?: MachineEvent; then?: MachineEvent }
   /**
    * 바닐라 전용(실행기의 io.ownsDom 이 참일 때만 한다). target 요소(들)를 container 안 before 앞(없으면 끝)으로 옮긴다.
    * 이미 그 자리면 두어 초점이 빠지지 않게 한다. 넘침 목록이 원본 항목을 한 줄과 펼친 상자 사이로 옮긴다. 계약 변경(0.2 7단계 float)
@@ -188,7 +193,12 @@ export type Effect =
   /** 클립보드에 text 를 쓴다. 되면 then, 권한 거절·1초 안에 답이 없으면 otherwise. 계약 변경(0.2 7단계 float) */
   | { type: "clipboard"; target: Ref; text: string; then: MachineEvent; otherwise: MachineEvent }
   /** target 의 글자를 고른다(입력 칸은 select()). 복사하지 못했을 때 사용자가 직접 복사하게. 계약 변경(0.2 7단계 float) */
-  | { type: "select-text"; target: Ref };
+  | { type: "select-text"; target: Ref }
+  /**
+   * target 의 지금 글자를 읽어 then 에 text 로 더해 보낸다. 입력 칸(value 가 있고 단추가 아닌 요소)은 value, 그 밖은 textContent.
+   * 요소가 없으면 text 는 "". 누른 때의 값을 읽는다(복사 단추). 계약 변경(0.2 7단계 float 검토)
+   */
+  | { type: "read-text"; target: Ref; then: MachineEvent };
 
 /** measure 효과가 재는 값. offset* 은 offsetParent 기준, rect 는 화면 기준(getBoundingClientRect) */
 export interface Measure {
@@ -288,14 +298,16 @@ export type Finder =
   /** 네이티브 요소. 태그와 속성 조건만 쓴 CSS 선택자(예: input:not([type=hidden]), select, option) */
   | { native: string }
   /** 이 속성을 단 요소(data-cherrie-close 같은 Q9 속성). anywhere 면 뿌리 안이 아니라 문서 어디서든 찾는다(data-cherrie-toast 단추). 계약 변경(0.2 7단계 float)
-   *  owner 는 anywhere 와 함께 쓴다: 요소의 owner 속성 값이 뿌리 id 면 그 뿌리 것, 값이 없으면 문서에서 같은 data-cherrie 를 단 첫 뿌리 것 */
+   *  owner 는 anywhere 와 함께 쓴다: 요소의 owner 속성 값이 뿌리 id 면 그 뿌리 것. 값이 없으면 요소가 든 dialog(모달이 아닌 채 열린 <dialog open> 은 빼고)
+   *  안의 같은 data-cherrie 뿌리 것, 그런 뿌리가 없으면 dialog 밖의 첫 뿌리 것(없으면 문서의 첫 뿌리) */
   | { attr: string; anywhere?: true; owner?: string }
   /** from 부위의 attr 값이 가리키는 id 의 요소(aria-controls, aria-labelledby) */
   | { idref: string; from?: string }
   /** 문서 어디서든 attr 값이 뿌리의 id 와 같은 요소(data-cherrie-open="id") */
   | { opener: string }
-  /** 뿌리 바로 앞 형제 요소(이름 옆 복사 단추의 대상 글자). 계약 변경(0.2 7단계 float) */
-  | { sibling: "previous" };
+  /** 뿌리 바로 앞 형제 요소(이름 옆 복사 단추의 대상 글자). 계약 변경(0.2 7단계 float)
+   *  notParts: 앞 형제의 data-cherrie-part 가 이 가운데 하나면(앞 부품이 만들어 넣은 말풍선·알림 칸) 대상이 없다. 계약 변경(0.2 7단계 float 검토) */
+  | { sibling: "previous"; notParts?: string[] };
 
 /** 만들어 넣는 요소의 자리: near 부위(에서 up 단계 위의 요소)를 기준으로 */
 export interface Placement {

@@ -50,8 +50,8 @@ Cherrie 헤드리스는 세 겹이다. 코어(`core/`)는 부품마다 상태 �
 | `{ idref: "aria-controls" }` | 뿌리의 그 속성이 가리키는 id의 요소 |
 | `{ opener: "data-cherrie-open" }` | 문서 어디서든 그 속성 값이 뿌리 id와 같은 요소 |
 | `{ part: true }` | `[data-cherrie-part="<부위 이름>"]`. 목록에 없으면 맨 끝에 있다고 본다 |
-| `{ attr, anywhere: true }` | 문서 어디서든 그 속성을 단 요소(토스트를 띄우는 단추). `owner`가 있으면 그 속성 값이 뿌리 id인 요소만 가져간다. 값이 없는 요소는 뿌리 하나만 가져간다: 요소가 든 `<dialog>` 안에 같은 `data-cherrie` 뿌리가 있으면 그것, 없으면 `<dialog>` 밖의 첫 뿌리 |
-| `{ sibling: "previous" }` | 뿌리의 바로 앞 형제 요소(복사 단추의 복사할 글자) |
+| `{ attr, anywhere: true }` | 문서 어디서든 그 속성을 단 요소(토스트를 띄우는 단추). `owner`가 있으면 그 속성 값이 뿌리 id인 요소만 가져간다. 값이 없는 요소는 뿌리 하나만 가져간다: 요소가 든 `<dialog>`(모달이 아닌 채 열린 `<dialog open>`은 빼고) 안에 같은 `data-cherrie` 뿌리가 있으면 그것, 없으면 `<dialog>` 밖의 첫 뿌리 |
+| `{ sibling: "previous", notParts }` | 뿌리의 바로 앞 형제 요소(복사 단추의 복사할 글자). 앞 형제의 `data-cherrie-part`가 `notParts` 가운데 하나면(앞 단추가 만든 말풍선·알림 칸) 대상이 없다 |
 
 `within`이 있으면 그 부위 안에서만 찾는다. 안쪽에 붙은 다른 부품이 같은 찾기로 가져가는 요소는 바깥 부품이 가져가지 않는다(대화상자 안 대화상자의 닫기 단추).
 
@@ -165,6 +165,7 @@ interface PropBundle {
 | `self` | 이벤트 대상이 듣개를 단 요소 자신인가(막 누르기) |
 | `relatedInside` | `relatedTarget`이 뿌리 안인가(초점이 부품 밖으로 나갔나) |
 | `relatedNone` | `relatedTarget`이 없는가. focusout이면 초점이 문서 밖(창 전환)이나 body로 갔다. 넘침 목록은 이때 상자를 열어 둔다 |
+| `popoverInside` | 듣개 단 요소 안에 열린 popover가 있는가. Dialog는 이때 Esc를 막지 않는다(popover가 먼저 닫힌다) |
 | `targetParts` | 대상에서 듣개를 단 요소까지 올라가며 만난 부위 이름(가까운 것부터) |
 | `value` | 대상의 `value` |
 | `focusVisible` | 대상이 `:focus-visible`인가(키보드 초점). 호버 카드가 포인터 초점에는 열지 않는다 |
@@ -199,7 +200,7 @@ interface VNode { tag: string; key?: string; attrs?; style?; on?; children?: Arr
 
 ## 효과
 
-DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `createEffectRunner({ resolve, send })`가 한다. 실행기는 효과의 종류로만 갈라지고 부품을 모른다. 바닐라·React·나중의 Vue·Svelte가 같은 실행기를 쓴다.
+DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `createEffectRunner({ resolve, send, ownsDom, sendTo })`가 한다. `ownsDom`은 연결 층이 요소 자리를 직접 다루는가(바닐라만 참), `sendTo(el, event)`는 같은 부품의 다른 뿌리 `el`의 기계에 사건을 보낸다(바닐라만, `into-modal`이 쓴다). 실행기는 효과의 종류로만 갈라지고 부품을 모른다. 바닐라·React·나중의 Vue·Svelte가 같은 실행기를 쓴다.
 
 | 효과 | 실행기가 하는 일 |
 | --- | --- |
@@ -207,13 +208,13 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | `focus-initial` | 규칙(`autofocus`, `tabbable`, `ref`)을 차례로 보고 첫 요소에 초점. 없으면 `fallback`에 `tabindex="-1"`을 달고 초점(`preventScroll`은 이때만) |
 | `show-modal`, `close-modal` | `<dialog>`의 `showModal()`·`close()` |
 | `show-popover`, `hide-popover` | `showPopover()`·`hidePopover()`. `show-popover`에 `raise`가 있으면 이미 떠 있어도 열린 모달이 있을 때 닫았다 다시 띄워 모달 위로 올린다(DOM 자리는 그대로) |
-| `into-modal` | 바닐라 전용(실행기 `io.ownsDom`이 참일 때만). 열린 모달 안에 같은 `data-cherrie` 뿌리가 없으면 대상을 모달 안으로 옮기고, 모달이 없으면 옮겨 둔 대상을 원래 자리로 돌린다. 모달 밖 popover는 맨 위 층에 있어도 눌리지 않기 때문이다. React·Vue 실행기는 아무것도 하지 않는다 |
+| `into-modal` | 바닐라 전용(실행기 `io.ownsDom`이 참일 때만). 열린 모달 안에 같은 `data-cherrie` 뿌리가 없으면 대상을 맨 위 모달 안으로 옮기고, 모달이 없으면 옮겨 둔 대상을 원래 자리로 돌린다. 모달 밖 popover는 맨 위 층에 있어도 눌리지 않기 때문이다. 맨 위 모달은 열린 차례(문서의 `beforetoggle` 사건으로 적은 차례)로 정한다. 옮긴 모달이 닫히면 대상을 다음 맨 위 모달이나 원래 자리로 옮기고, 떠 있었으면 다시 띄운다. 모달 안에 같은 뿌리가 따로 있으면 옮기지 않고 `handoff`를 그 뿌리의 기계에 보내고(`io.sendTo`), 보냈으면 `then`을 이 기계에 보낸다(토스트를 모달 안 영역에 넘기고 이쪽에서 거둔다). React·Vue 실행기는 아무것도 하지 않는다 |
 | `exit` | CSS 나가는 움직임의 `animationend`(없으면 600ms, 움직임 줄이기면 바로)를 기다렸다가 `then`을 코어에 보낸다 |
 | `place` | 바닐라 전용(실행기 `io.ownsDom`이 참일 때만). `target` 요소를 `container` 안 `before` 앞(없으면 끝)으로 옮긴다. 이미 그 자리면 두어 초점이 빠지지 않게 한다. 넘침 목록이 원본 항목을 줄과 상자 사이로 옮긴다. React·Vue 실행기는 아무것도 하지 않는다(작성자가 제어 값 `count`로 항목을 제자리에 그린다) |
 | `scroll-top`, `scroll-into-view` | 스크롤 맞추기. `scroll-top`에 `top`이 있으면 그 자리로(하단 시트가 맨 위에서 위로 끈 손가락만큼 본문을 민다) |
 | `pointer-capture` | `setPointerCapture(pointerId)`, `release`면 놓는다. 끄는 동안 포인터가 요소 밖으로 나가도 사건을 받는다 |
 | `position` | anchor positioning이 없는 브라우저에서만 기준 요소 아래(자리가 없으면 위)에 둔다 |
-| `announce` | 알림 칸의 글자를 비웠다가 다시 적는다(같은 문장도 다시 읽힌다) |
+| `announce` | 알림 칸의 글자를 비웠다가 30ms 뒤 다시 적는다(같은 문장도 다시 읽힌다. 옛 복사 단추와 같다) |
 | `emit` | 이벤트를 낸다(`native`면 `Event`, 아니면 `CustomEvent`). `cancelable`이면 막혔을 때 `otherwise`, 아니면 `then`을 보낸다. `detail`의 최상위 `Ref`는 요소로 바꾼다 |
 | `timer`, `cancel-timer` | 이름 붙은 타이머 |
 | `measure` | 대상 요소들을 재어(`offsetLeft`·`offsetWidth`·`rect`·스크롤 값과 `css`로 고른 계산 스타일) `then`에 `boxes`로 붙여 보낸다 |
@@ -221,6 +222,7 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | `listen-key`, `unlisten` | 문서의 `keydown`에서 `keys`의 키가 오면 `{ ...then, key }`를 보낸다(`capture`·`prevent` 선택). `id`로 뗀다. 말풍선·호버 카드의 Esc |
 | `clipboard` | `target`의 문서에서 글자를 클립보드에 쓴다. 되면 `then`, 안 되거나 1초 안에 답이 없으면 `otherwise` |
 | `select-text` | `target`의 글자를 고른다(복사가 안 될 때 직접 복사하게) |
+| `read-text` | `target`의 지금 글자(입력 칸은 `value`, 그 밖은 `textContent`)를 읽어 `then`에 `text`로 더해 보낸다. 복사 단추가 누른 때의 값을 읽는다 |
 
 모르는 효과를 받으면 실행기는 오류를 던진다. 코어와 실행기의 판이 어긋났다는 뜻이기 때문이다.
 
@@ -267,6 +269,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
 | 7단계 float | 이벤트 `pointerenter`·`pointerleave`, `event.pointerType`, `info.focusVisible`. 이벤트 `pointermove`·`pointerup`·`pointercancel`, `event.pointerId`·`button`·`clientY`·`timeStamp`, `info.inField`·`relatedNone`. 효과 `listen-key`·`unlisten`·`clipboard`·`select-text`·`pointer-capture`, `show-popover`의 `raise`, `scroll-top`의 `top`, 바닐라 전용 `into-modal`·`place`(실행기 `io.ownsDom`). Dialog 기계의 `extend`(덧대는 부품의 상태·전이·속성·API·제어 값)와 Esc·막 누르기 닫기 요청의 `via`. 찾기 `{ attr, anywhere, owner }`·`{ sibling: "previous" }`. 떠 있는 층 공용 `core/float.js`(Menu·Combobox도 씀). 생성기가 명세를 `hover-card` → `hoverCard`처럼 낙타 꼴 이름으로 가져온다 | 직접 그리는 연결 층은 `onPointerEnter`·`onPointerLeave`·`onPointerMove`·`onPointerUp`·`onPointerCancel`을 잇고 `pointerType`·`pointerId`·`button`·`clientY`·`timeStamp`·`focusVisible`·`inField`·`relatedNone`을 채운다. 효과 실행기를 같은 판으로 올린다 |
+| 7단계 float 검토 | `info.popoverInside`. 효과 `read-text`, `into-modal`의 `handoff`·`then`(실행기 `io.sendTo`). 찾기 `{ sibling: "previous", notParts }` | 직접 그리는 연결 층은 `popoverInside`를 채운다. 바닐라 실행기에 `sendTo`를 넘긴다. 효과 실행기를 같은 판으로 올린다 |
 | 7단계 묶음 D | 효과 `measure`·`observe`·`unobserve`와 타입 `Measure`·`ScrollState` 추가. `ControlSpec.type`에 `"number"` 추가(Pagination `page`, Stepper `step`, OverflowList `count`) | 실행기를 이 판으로 올린다. 모르는 효과는 오류를 던진다 |
 
 ## 요소를 그리는 연결 층(React·Vue)

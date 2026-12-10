@@ -21,8 +21,14 @@ export const finderKey = f => JSON.stringify(f);
  * @returns {Element | null}
  */
 function modalBox(el) {
-  for (let n = el.parentElement; n; n = n.parentElement) if (n.tagName === "DIALOG") return n;
+  // 모달이 아닌 채 열린 <dialog open>(show() 로 연 것) 안은 모달 안으로 치지 않는다. 그 안의 단추는 바깥 영역에 묶인다.
+  // 닫힌 dialog 는 모달로 열릴 자리로 본다(열 때마다 다시 찾지 않아도 묶임이 맞게)
+  for (let n = el.parentElement; n; n = n.parentElement) if (n.tagName === "DIALOG" && !openNonModal(n)) return n;
   return null;
+}
+/** @param {Element} el */
+function openNonModal(el) {
+  try { return el.hasAttribute("open") && !el.matches(":modal"); } catch { return false; }
 }
 
 /**
@@ -72,7 +78,9 @@ export function findPart(root, name, spec, scope, claimedByInner) {
       scoped = false;
     } else if ("sibling" in f) {
       const prev = root.previousElementSibling;
-      hits = prev ? [prev] : [];
+      // 앞 형제가 앞 부품이 만들어 넣은 부위(말풍선·알림 칸)면 대상이 없다. 클래스가 아니라 data-cherrie-part 로 가린다
+      const skip = prev && f.notParts && f.notParts.includes(prev.getAttribute("data-cherrie-part") || "");
+      hits = prev && !skip ? [prev] : [];
       scoped = false;
     } else if ("opener" in f) {
       hits = root.id ? [...root.ownerDocument.querySelectorAll(`[${f.opener}="${esc(root.id)}"]`)] : [];

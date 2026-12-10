@@ -1,5 +1,6 @@
 /* CopyButton — 단추를 누르면 글자를 클립보드에 넣는다. DOM 을 모른다.
    뿌리는 단추(data-cherrie="copy")다. 복사할 글자: 뿌리의 data-copy, 없으면 대상(data-copy-target 이 가리키는 요소, 없으면 단추 바로 앞 형제)의 값·글자.
+   대상의 값은 누를 때 읽는다(read-text). 앞 형제가 앞 복사 단추의 말풍선·알림 칸이면 대상이 없다.
    연결 층이 단추 안 맨 앞에 아이콘 자리(복사·체크), 단추 뒤에 말풍선과 화면 낭독기 알림 칸을 만들어 넣는다.
    성공하면 1.5초 동안 단추에 data-copied 와 「복사했습니다」 말풍선, 실패하면(권한 거절·1초 안에 답 없음) 대상 글자를 골라 두고 3초 동안 「선택했습니다」.
    어느 쪽이든 cherrie-copy:done(detail.text, detail.ok)을 낸다. */
@@ -29,7 +30,7 @@ export const copyButton = {
   parts: {
     root: { find: [{ self: true }], tag: "button" },
     /** 복사할 글자를 가진 요소 */
-    target: { find: [{ idref: "data-copy-target" }, { sibling: "previous" }], tag: "code" },
+    target: { find: [{ idref: "data-copy-target" }, { sibling: "previous", notParts: ["bubble", "live"] }], tag: "code" },
     /** 단추 안 맨 앞의 아이콘 자리(복사·체크 둘). 작성자가 data-cherrie-part="icon" 으로 두었으면 그것을 쓴다 */
     icon: { find: [{ part: true }], generate: { tag: "span", near: "root", where: "prepend" } },
     /** 단추 위에 뜨는 말풍선(최상위 층) */
@@ -95,6 +96,15 @@ export function createCopyButton(init) {
   }
 
   /**
+   * @param {CopyState} s @param {string} text @param {Effect[]} fx
+   * @returns {CopyState}
+   */
+  function copyText(s, text, fx) {
+    if (text) fx.push({ type: "clipboard", target: ref("root"), text, then: { type: "copied", text }, otherwise: { type: "failed", text } });
+    return s;
+  }
+
+  /**
    * @param {CopyState} s
    * @param {MachineEvent} e
    * @param {Effect[]} fx
@@ -103,10 +113,14 @@ export function createCopyButton(init) {
   function transition(s, e, fx) {
     switch (e.type) {
       case "click": {
-        const text = textOf(s);
-        if (!text) return s;
-        fx.push({ type: "clipboard", target: ref("root"), text, then: { type: "copied", text }, otherwise: { type: "failed", text } });
+        // data-copy 가 있으면 그 글자. 없으면 누른 때 대상의 값을 읽는다(입력 칸에 친 글자, 스크립트가 바꾼 값)
+        if (s.copy !== null) return copyText(s, s.copy, fx);
+        fx.push({ type: "read-text", target: ref("target"), then: { type: "read" } });
         return s;
+      }
+      case "read": {
+        const text = String(e.text || "").trim();
+        return copyText(text === s.targetText ? s : { ...s, targetText: text }, text, fx);
       }
       case "copied":
         return flash(s, fx, true, e.text);

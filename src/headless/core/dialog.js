@@ -275,6 +275,13 @@ export function createDialog(init, tweak = {}) {
             ev.preventDefault();
             send({ type: "close", via: "esc" });
           },
+          // 받지 않을 Esc(닫을 수 없는 하단 시트)는 keydown 에서 막는다. 막지 않으면 브라우저의 close watcher 가 돌고,
+          // Chrome 은 사용자 활성화 없이 거듭 온 Esc 의 cancel 을 취소할 수 없게 내어 대화상자가 닫힌다(옛 하단 시트와 같다).
+          // 안에 열린 popover 가 있으면 막지 않는다(그 popover 가 먼저 닫힌다). 받을지는 전이를 버리는 효과 목록으로 미리 돌려 본다
+          keydown: (ev, info) => {
+            if (ev.key !== "Escape" || s.status !== "open" || info.popoverInside) return;
+            if (transition(s, { type: "close", via: "esc" }, []) === s) ev.preventDefault();
+          },
           close: () => send({ type: "native-close" }),
           pointerdown: (ev, info) => send({ type: "backdrop-down", self: info.self }),
           click: (ev, info) => send({ type: "backdrop-click", self: info.self })

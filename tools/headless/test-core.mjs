@@ -802,6 +802,31 @@ test('Toast: 종류별 칸·자동 닫힘·멈춤과 남은 시간·닫힘 움�
   assert.equal(m.getState().items.find(x => x.id === api.id).closing, true);
 });
 
+test('Toast: 열린 모달 안 영역에 넘기면(handoff) 그 영역이 띄우고 이 영역은 거둔다. API close 도 넘긴 영역으로 간다', () => {
+  const doc = mk(toast, {}, {}, {});
+  const box = mk(toast, {}, {}, {});
+  const api = doc.api.show({ tone: 'success', title: '저장' });
+  const [into] = doc.takeEffects();
+  assert.deepEqual([into.type, into.handoff.type, into.then], ['into-modal', 'add', { type: 'handed', id: api.id }]);
+  // 실행기가 모달 안 영역에 넘기고 이쪽에 handed 를 보낸다
+  box.send(into.handoff);
+  assert.deepEqual(types(box.takeEffects()), ['show-popover', 'timer'], '받은 영역이 띄우고 자동 닫힘을 건다');
+  assert.equal(box.children('status')[0].key, api.id, '같은 id');
+  doc.send(into.then);
+  assert.equal(doc.children('status').length, 0, '넘긴 영역에서는 거둔다');
+  assert.ok(doc.takeEffects().some(f => f.type === 'cancel-timer'));
+  api.close();
+  const [fwd] = doc.takeEffects();
+  assert.deepEqual([fwd.type, fwd.handoff], ['into-modal', { type: 'dismiss', id: api.id }], '닫기 요청을 넘긴 영역으로 보낸다');
+  box.send(fwd.handoff);
+  assert.equal(box.getState().items[0].closing, true);
+  // 넘기지 않은 토스트의 close 는 이 영역에서 닫는다
+  const own = doc.api.show({ title: 'x' });
+  doc.takeEffects();
+  own.close();
+  assert.deepEqual(types(doc.takeEffects()), ['cancel-timer', 'exit']);
+});
+
 test('Toast: 영역은 popover=manual, 띄울 때 raise. 초점이 다른 토스트로 옮기면 앞 토스트는 다시 흐른다(옛 t.contains)', () => {
   const m = mk(toast);
   assert.equal(m.props('root').attrs.popover, 'manual');
@@ -873,8 +898,19 @@ test('CopyButton: 이름 짓기, 클립보드 성공·실패, 말풍선은 처�
   assert.equal(m.props('root').attrs['aria-label'], '--gap 복사');
   assert.equal(m.props('bubble').attrs.popover, 'manual', '처음 복사 전에도 popover 라 글자 줄에 자리를 차지하지 않는다');
   fire(m, 'root', 'click');
+  // 누른 때 대상의 값을 읽는다(처음 읽은 targetText 가 아니라 지금 입력 칸의 값)
+  const [r] = m.takeEffects();
+  assert.deepEqual([r.type, r.target], ['read-text', { $part: 'target' }]);
+  m.send({ ...r.then, text: '  --gap  ' });
   const [c] = m.takeEffects();
   assert.deepEqual([c.type, c.text], ['clipboard', '--gap']);
+  fire(m, 'root', 'click');
+  m.send({ ...m.takeEffects()[0].then, text: 'typed-token' });
+  assert.equal(m.takeEffects()[0].text, 'typed-token', '친 값이 바뀌면 바뀐 값을 복사한다');
+  assert.equal(m.props('root').attrs['aria-label'], 'typed-token 복사');
+  const fixed = mk(copyButton, { copy: 'npm i' });
+  fire(fixed, 'root', 'click');
+  assert.deepEqual(fixed.takeEffects().map(f => [f.type, f.text]), [['clipboard', 'npm i']], 'data-copy 는 읽지 않고 바로 쓴다');
   m.send(c.then);
   let fx = m.takeEffects();
   assert.deepEqual(fx.map(f => f.type), ['hide-popover', 'show-popover', 'announce', 'emit', 'timer']);
@@ -892,7 +928,9 @@ test('CopyButton: 이름 짓기, 클립보드 성공·실패, 말풍선은 처�
   assert.deepEqual(types(m.takeEffects()), ['hide-popover']);
   const none = mk(copyButton, {});
   fire(none, 'root', 'click');
+  none.send({ ...none.takeEffects()[0].then, text: '   ' });
   assert.deepEqual(none.takeEffects(), [], '복사할 글자가 없으면 아무것도 하지 않는다');
+  assert.deepEqual(copyButton.parts.target.find[1], { sibling: 'previous', notParts: ['bubble', 'live'] }, '앞 단추의 말풍선·알림 칸은 대상이 아니다');
 });
 
 test('CopyButton: 지은 이름을 다시 읽어도 작성자 이름으로 받지 않고, 나중에 받은 대상 글자로 이름을 짓는다', () => {
@@ -995,6 +1033,11 @@ test('BottomSheet: data-dismissible="false" 면 Esc·막 누르기·끌어 내�
   const esc = fire(m, 'root', 'cancel');
   assert.equal(esc.prevented, true, '브라우저가 닫지 못하게 막는다');
   assert.equal(m.getState().status, 'open');
+  // keydown Esc 도 막는다: close watcher 가 돌지 않게(Chrome 은 거듭 온 Esc 의 cancel 을 취소할 수 없게 낸다). 안에 열린 popover 가 있으면 막지 않는다
+  assert.equal(fire(m, 'root', 'keydown', ev({ key: 'Escape' })).prevented, true);
+  assert.equal(fire(m, 'root', 'keydown', ev({ key: 'Escape' }), info({ popoverInside: true })).prevented, false, '안의 popover 가 먼저 닫힌다');
+  assert.equal(fire(m, 'root', 'keydown', ev({ key: 'Enter' })).prevented, false);
+  assert.equal(m.getState().status, 'open', '미리 돌려 본 전이는 상태를 바꾸지 않는다');
   fire(m, 'root', 'pointerdown', ev(), info({ self: true }));
   fire(m, 'root', 'click', ev(), info({ self: true }));
   assert.equal(m.getState().status, 'open');
@@ -1007,6 +1050,10 @@ test('BottomSheet: data-dismissible="false" 면 Esc·막 누르기·끌어 내�
   assert.equal(m.getState().status, 'closing');
   // 비교: 닫을 수 있는 시트는 Esc 로 닫힌다
   const { m: open } = openSheet();
+  open.takeEffects();
+  assert.equal(fire(open, 'root', 'keydown', ev({ key: 'Escape' })).prevented, false, '닫을 수 있는 시트는 Esc 를 막지 않는다');
+  assert.deepEqual(open.takeEffects(), [], '미리 돌려 본 전이의 효과(exit)는 버린다');
+  assert.equal(open.getState().status, 'open');
   fire(open, 'root', 'cancel');
   assert.equal(open.getState().status, 'closing');
 });

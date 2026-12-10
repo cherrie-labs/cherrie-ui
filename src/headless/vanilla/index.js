@@ -8,7 +8,7 @@
 
 import { findPart, readValue, watchedAttrs, finderAttrs, labelOf, finderKey } from "./find.js";
 import { applyBundle, mergeBundles, restore, reconcile, createElement } from "./apply.js";
-import { createEffectRunner, inField } from "../dom/effects.js";
+import { createEffectRunner, inField, popoverInside } from "../dom/effects.js";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("../core/contract").Machine} Machine */
@@ -138,7 +138,9 @@ export function start(specs, opts = {}) {
         targetParts,
         value: target && "value" in target ? String(target.value) : undefined,
         focusVisible: focusVisible(target),
-        inField: inField(target, el)
+        inField: inField(target, el),
+        // 묻는 처리기만 문서를 뒤진다(포인터 움직임마다 찾지 않게)
+        get popoverInside() { return popoverInside(el); }
       };
     };
   }
@@ -259,7 +261,17 @@ export function start(specs, opts = {}) {
     const options = readOptions(inst);
     inst.lastOptions = JSON.stringify(options);
     inst.machine = spec.create({ name: spec.name, options, ids, items, label: labelOf(root), shared });
-    inst.runner = createEffectRunner({ resolve: resolver(inst), send: e => inst.machine.send(e), ownsDom: true });
+    inst.runner = createEffectRunner({
+      resolve: resolver(inst), send: e => inst.machine.send(e), ownsDom: true,
+      // 같은 부품의 다른 뿌리 기계에 보낸다(into-modal: 열린 모달 안의 토스트 영역)
+      sendTo: (el, e) => {
+        const there = mounted.get(el);
+        const other = there && there.get(inst.spec.name);
+        if (!other) return false;
+        other.machine.send(e);
+        return true;
+      }
+    });
     inst.off = inst.machine.subscribe(() => flush(inst));
     // 바깥(공유 저장소)을 구독하는 일은 붙일 때 한다
     inst.disconnect = inst.machine.connect();
