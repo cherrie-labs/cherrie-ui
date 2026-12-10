@@ -4,6 +4,7 @@
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
 import { Dialog, Drawer, Menu, Combobox, icon } from '../../../src/react/index.js';
+import { MultiSelect } from '../../../src/react/index.js';
 
 const { useState, useRef, useEffect } = React;
 
@@ -365,4 +366,92 @@ function ComboboxDemo() {
   );
 }
 
+/* ── MultiSelect ── */
+const SKILLS = [['typescript', 'TypeScript', '웹'], ['javascript', 'JavaScript', '웹'], ['python', 'Python'], ['go', 'Go'], ['rust', 'Rust'], ['java', 'Java'],
+  ['kotlin', 'Kotlin'], ['swift', 'Swift'], ['sql', 'SQL'], ['graphql', 'GraphQL'], ['docker', 'Docker', '인프라'], ['kubernetes', 'Kubernetes', '인프라']];
+const TEAMS = ['디자인', '프론트엔드', '백엔드', '데이터', '제품', '운영', '보안', '고객 지원'];
+const teamOptions = () => TEAMS.map((l, i) => <MultiSelect.Option key={i} value={`t${i}`}>{l}</MultiSelect.Option>);
+
+// 자리 글자는 공급자 prop(placeholder)으로 준다. 코어가 고른 것이 있을 때 비우므로, 입력 칸에 직접 주면 작성자 값이 이겨 비워지지 않는다
+function MultiSelectDemo() {
+  const [skill, setSkill] = useState('');
+  const [team, setTeam] = useState('');
+  return (
+    <>
+      <div className="pv-grid">
+        <section data-example="많이 고른 칸">
+          <div className="pv-cap">눌러 보기 — 다섯 개를 골라 두었다. 칸을 벗어나면 「+2」로 줄어든다.</div>
+          <div className="cherrie-field">
+            <label className="cherrie-field__label" htmlFor="ms-skill">기술 스택</label>
+            <MultiSelect placeholder="기술을 검색합니다" ids={{ input: 'ms-skill' }} name="skills" maxVisible={3} defaultValue={['typescript', 'python', 'go', 'sql', 'docker']}
+              onChange={d => setSkill(`고른 값 ${d.values.length}개: ${d.options.map(o => o.label).join(', ')}`)}>
+              <MultiSelect.Field id="ms-skill-root" data-cherrie="multi-select">
+                <MultiSelect.InputGroup><MultiSelect.Tags><MultiSelect.Input id="ms-skill" aria-describedby="ms-skill-help" /></MultiSelect.Tags></MultiSelect.InputGroup>
+                <MultiSelect.Source>{SKILLS.map(([v, l, m]) => <MultiSelect.Option key={v} value={v} data-meta={m}>{l}</MultiSelect.Option>)}</MultiSelect.Source>
+              </MultiSelect.Field>
+            </MultiSelect>
+            <div className="cherrie-field__help" id="ms-skill-help">입력 칸이 비었을 때 Backspace로 마지막 태그를 지웁니다.</div>
+          </div>
+          <div className="pv-out" id="out-skill" role="status">{skill}</div>
+        </section>
+
+        <section data-example="최대 개수">
+          <div className="pv-cap">눌러 보기 — 최대 3개. 다 고르면 나머지는 꺼진다.</div>
+          <div className="cherrie-field">
+            <label className="cherrie-field__label" htmlFor="ms-team">참여 팀</label>
+            <MultiSelect placeholder="팀을 고릅니다" ids={{ input: 'ms-team' }} name="teams" max={3} onChange={d => setTeam(d.values.length ? `고른 팀 ${d.values.length}곳` : '')}>
+              <MultiSelect.Field id="ms-team-root" data-cherrie="multi-select">
+                <MultiSelect.InputGroup><MultiSelect.Tags><MultiSelect.Input id="ms-team" aria-describedby="ms-team-help" /></MultiSelect.Tags></MultiSelect.InputGroup>
+                <MultiSelect.Source>{teamOptions()}</MultiSelect.Source>
+              </MultiSelect.Field>
+            </MultiSelect>
+            <div className="cherrie-field__help" id="ms-team-help">최대 3개까지 고를 수 있습니다.</div>
+          </div>
+          <div className="pv-out" id="out-team" role="status">{team}</div>
+        </section>
+
+        <section data-example="오류">
+          <div className="pv-cap">오류</div>
+          <div className="cherrie-field">
+            <label className="cherrie-field__label" htmlFor="ms-err">알림 받을 팀</label>
+            <MultiSelect placeholder="팀을 고릅니다" ids={{ input: 'ms-err' }}>
+              <MultiSelect.Field id="ms-err-root" data-cherrie="multi-select">
+                <MultiSelect.InputGroup><MultiSelect.Tags><MultiSelect.Input id="ms-err" aria-invalid="true" aria-describedby="ms-err-msg" /></MultiSelect.Tags></MultiSelect.InputGroup>
+                <MultiSelect.Source>{teamOptions()}</MultiSelect.Source>
+              </MultiSelect.Field>
+            </MultiSelect>
+            <div className="cherrie-field__error" id="ms-err-msg">{icon('warning-circle')}<span>알림 받을 팀을 한 곳 이상 골라 주세요.</span></div>
+          </div>
+        </section>
+
+        <section data-example="꺼짐 · 읽기 전용">
+          <div className="pv-cap">꺼짐 · 읽기 전용</div>
+          <div className="pv-stack">
+            <div className="cherrie-field">
+              <label className="cherrie-field__label" htmlFor="ms-dis">참여 팀</label>
+              <MultiSelect placeholder="지금은 고를 수 없습니다" ids={{ input: 'ms-dis' }} defaultValue={['t0', 't2']}>
+                <MultiSelect.Field id="ms-dis-root" data-cherrie="multi-select">
+                  <MultiSelect.InputGroup><MultiSelect.Tags><MultiSelect.Input id="ms-dis" disabled /></MultiSelect.Tags></MultiSelect.InputGroup>
+                  <MultiSelect.Source>{teamOptions()}</MultiSelect.Source>
+                </MultiSelect.Field>
+              </MultiSelect>
+            </div>
+            <div className="cherrie-field">
+              <label className="cherrie-field__label" htmlFor="ms-ro">참여 팀</label>
+              <MultiSelect ids={{ input: 'ms-ro' }} defaultValue={['t1', 't3', 't5', 't6']}>
+                <MultiSelect.Field id="ms-ro-root" data-cherrie="multi-select">
+                  <MultiSelect.InputGroup><MultiSelect.Tags><MultiSelect.Input id="ms-ro" readOnly /></MultiSelect.Tags></MultiSelect.InputGroup>
+                  <MultiSelect.Source>{teamOptions()}</MultiSelect.Source>
+                </MultiSelect.Field>
+              </MultiSelect>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div className="pv-pad"></div>
+    </>
+  );
+}
+
 export const demos = { Dialog: DialogDemo, Drawer: DrawerDemoFlat, Menu: MenuDemo, Combobox: ComboboxDemo };
+demos.MultiSelect = MultiSelectDemo;

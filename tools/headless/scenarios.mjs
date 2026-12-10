@@ -242,7 +242,7 @@ export const SCENARIOS = {
     ['모두 지우기 단추', p => p.click('#ms-team-root button[aria-label="모두 지우기"]')],
     ['▾ 단추로 닫기', p => p.click('#ms-team-root button[aria-label="목록 열기"]')],
     ['▾ 다시 누르면 열림', p => p.click('#ms-team-root button[aria-label="목록 열기"]')],
-    ['결과가 없으면 상태 행', async p => { await p.click('#ms-err'); await p.keyboard.type('zz'); }],
+    ['결과가 없으면 상태 행(좁은 화면에서 가리지 않게 앞 목록을 Esc 로 닫고)', async p => { await p.keyboard.press('Escape'); await p.click('#ms-err'); await p.keyboard.type('zz'); }],
     ['Tab 은 닫고 글자를 비운다', press('Tab')],
     ['꺼진 칸은 열리지 않는다', p => p.click('#ms-dis', { force: true })],
     ['읽기 전용 칸은 열리지 않는다', async p => { await p.click('#ms-ro'); await p.keyboard.press('ArrowDown'); await p.keyboard.press('Backspace'); }],

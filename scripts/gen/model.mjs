@@ -7,6 +7,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const pascal = s => s.replace(/(^|[-_])([a-z])/g, (_, __, c) => c.toUpperCase());
+/** 코어 명세의 내보낸 이름: 붙는 이름(multi-select)의 낙타 꼴(multiSelect). core/index.js 가 이 이름으로 내보낸다 */
+export const specExport = s => s.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 
 /** @returns {Promise<Array<{ file: string, map: any }>>} */
 export async function readPartmaps() {

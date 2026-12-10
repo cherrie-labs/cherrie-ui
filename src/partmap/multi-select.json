@@ -7,7 +7,8 @@
     "tags": { "name": "Tags", "design": true, "class": "cherrie-multi-select__tags", "in": "control", "note": "태그 줄과 입력 칸을 한 줄에 흘리는 상자" },
     "input": { "name": "Input",
       "class": "cherrie-multi-select__input", "in": "tags", "props": { "type": "text" },
-      "states": ["aria-expanded", "aria-invalid", ":disabled", "[readonly]"]
+      "states": ["aria-expanded", "aria-invalid", ":disabled", "[readonly]"],
+      "note": "자리 글자는 공급자 placeholder 로 준다. 고른 것이 있으면 헤드리스가 비운다(입력 칸에 직접 준 값은 작성자 값이라 비우지 않는다)"
     },
     "source": { "name": "Source", "class": "cherrie-multi-select__source", "in": "root", "props": { "hidden": true, "multiple": true } },
     "sourceOption": { "name": "Option", "in": "source" },

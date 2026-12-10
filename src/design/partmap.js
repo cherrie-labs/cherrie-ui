@@ -485,7 +485,8 @@ export const partmap = {
           "aria-invalid",
           ":disabled",
           "[readonly]"
-        ]
+        ],
+        "note": "자리 글자는 공급자 placeholder 로 준다. 고른 것이 있으면 헤드리스가 비운다(입력 칸에 직접 준 값은 작성자 값이라 비우지 않는다)"
       },
       "source": {
         "name": "Source",

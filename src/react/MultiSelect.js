@@ -1,6 +1,6 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/multi-select.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import * as React from "react";
-import { multi-select as spec } from "../headless/core/index.js";
+import { multiSelect as spec } from "../headless/core/index.js";
 import { createComponent } from "../headless/react/index.js";
 import { describe } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
@@ -62,7 +62,7 @@ const MultiSelectTags = React.forwardRef(function MultiSelectTags({ as, classNam
 });
 MultiSelectTags.displayName = "MultiSelect.Tags";
 
-/** 헤드리스 부위 input */
+/** 헤드리스 부위 input. 자리 글자는 공급자 placeholder 로 준다. 고른 것이 있으면 헤드리스가 비운다(입력 칸에 직접 준 값은 작성자 값이라 비우지 않는다) */
 const MultiSelectInput = React.forwardRef(function MultiSelectInput({ className, children, ...props }, ref) {
   return h(React.Fragment, null, h(MultiSelectTagList), h(H.Input, { "type": "text", ...props, ref, className: cx("cherrie-multi-select__input", className) }, children == null ? children : h(H.Scope, { ranks: {"clear":1,"toggle":1} }, children)), h(H.Slot, { part: "clear", rank: 1, render: MultiSelectClear }), h(H.Slot, { part: "toggle", rank: 1, render: MultiSelectTrigger }));
 });
