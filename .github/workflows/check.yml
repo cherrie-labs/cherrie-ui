@@ -123,9 +123,11 @@ jobs:
     runs-on: [self-hosted, macOS, ARM64, armatura]
     timeout-minutes: 60
     steps:
+      # 견주기 시험의 옛 쪽은 태그(tools/headless/legacy.json)의 파일이다. 전체 기록과 태그를 함께 받는다
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          fetch-tags: true
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -158,9 +160,11 @@ jobs:
     runs-on: [self-hosted, macOS, ARM64, armatura]
     timeout-minutes: 60
     steps:
+      # 견주기 시험의 옛 쪽은 태그(tools/headless/legacy.json)의 파일이다. 전체 기록과 태그를 함께 받는다
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          fetch-tags: true
       - uses: actions/setup-node@v4
         with:
           node-version: 24

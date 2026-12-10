@@ -6,11 +6,12 @@
 //   /tools/react/controlled.html · edge.html   제어 값·여러 루트, 연결 층의 경계 장면(?react=18)
 //   /components/Dialog/vue.html      Vue 연결 층 + Vue 틀로 만든 Dialog(미리보기의 눌러 보는 두 예)
 //   /components/FilterBar/vue.html   Vue 틀로 만든 FilterBar(미리보기 전체, 바닥 시트는 body 로 Teleport)
+//   /legacy/…                        견줄 옛 쪽(옛 행동 스크립트로 도는 미리보기). 얼린 기준(tools/headless/legacy.mjs)에서 낸다
 import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { root, legacyScript, demoPage, REACT_DRAWN } from '../headless/serve.mjs';
+import { root, legacyScript, legacyResponse, demoPage, REACT_DRAWN } from '../headless/serve.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
@@ -52,8 +53,10 @@ export function createServer() {
       const page = p.match(/^\/components\/([A-Za-z]+)\/react\.html$/);
       const demo = p.match(/^\/components\/([A-Za-z]+)\/headless\.html$/);
       const vue = p.match(/^\/components\/(Dialog|FilterBar)\/vue\.html$/);
+      const old = await legacyResponse(p);
       let body, type;
-      if (vue) { body = await reactPage(vue[1], url.searchParams, `vue-${vue[1].toLowerCase()}.js`); type = TYPES['.html']; }
+      if (old) ({ body, type } = old);
+      else if (vue) { body = await reactPage(vue[1], url.searchParams, `vue-${vue[1].toLowerCase()}.js`); type = TYPES['.html']; }
       else if (page) { body = await reactPage(page[1], url.searchParams); type = TYPES['.html']; }
       else if (demo) { body = await demoPage(demo[1]); type = TYPES['.html']; }
       else if (p === '/tools/headless/legacy.js') { body = await legacyScript(REACT_DRAWN); type = TYPES['.js']; }

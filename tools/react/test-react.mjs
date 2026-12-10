@@ -20,6 +20,7 @@ import { checkEdgeInput } from './edge-input.mjs';
 import { checkFilterBarEdge } from './filterbar-edge.mjs';
 import { build, OUT } from './build.mjs';
 import { createServer } from './serve.mjs';
+import { legacyRoot } from '../headless/legacy.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -31,6 +32,8 @@ const shotsDir = shotsArg >= 0 ? args[shotsArg + 1] : null;
 if (shotsDir) await fs.mkdir(shotsDir, { recursive: true });
 
 await build();
+// 견줄 옛 쪽(얼린 기준)을 먼저 마련한다. 태그가 없으면 여기서 멈춘다
+await legacyRoot();
 const srv = createServer();
 await new Promise(r => srv.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${srv.address().port}`;
