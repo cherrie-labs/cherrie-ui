@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Command
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 11개(토큰 포함)와 스크립트 6개 · 아이콘 8개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 11.7KB · JS 약 12.3KB다(전체 압축판은 CSS 42.1KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 11개(토큰 포함)와 스크립트 6개 · 아이콘 8개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 11.7KB · JS 약 12.2KB다(전체 압축판은 CSS 42.1KB · JS 117.7KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/command-palette.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/empty.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/kbd.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tooltip.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -162,7 +162,7 @@ Cherrie.commandPalette.setItems("cp", [
   { id: "page-home", group: "페이지", name: "홈", hint: "대시보드", icon: "house", kbd: "G H" },
   { id: "theme", group: "동작", name: "테마 바꾸기", icon: "palette", children: [{ id: "dark", name: "어두운 테마" }] }
 ]);
-document.getElementById("cp").addEventListener("cherrie-command:run", e => run(e.detail.id));
+document.getElementById("cp").addEventListener("cherrie-command-palette:run", e => run(e.detail.id));
 ```
 
 ### 빈 상태
@@ -228,7 +228,7 @@ document.getElementById("cp").addEventListener("cherrie-command:run", e => run(e
 
 ## 소비자가 주는 것
 
-`setItems`로 항목, `cherrie-command:run`을 듣는 처리기. 최근 항목의 순서는 소비자가 정한다.
+`setItems`로 항목, `cherrie-command-palette:run`을 듣는 처리기. 최근 항목의 순서는 소비자가 정한다.
 
 ## 해야 할 것
 
@@ -268,7 +268,6 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 | 키 | 동작 |
 | --- | --- |
 | ⌘K · Ctrl+K | 여는 법은 `data-cherrie-open="cp"` 단추, `Cherrie.commandPalette.open(el)`, 그리고 문서 전체에서 듣는 ⌘K·Ctrl+K다. |
-| ⌘K | 그 iframe 문서가 `components/standalone.js`를 부르면 ⌘K를 `armatura:shortcut` 메시지로 넘겨 주고, 이 문서 안 iframe이 보낸 메시지만 받아 같은 일을 한다. |
 | ↑ · ↓ · Enter | ↑↓로 옮기고(끝에서 돈다) Enter로 실행한다. |
 | Enter | `children`이 있는 항목은 Enter로 하위 목록에 들어가고 |
 | Backspace | 입력이 비었을 때 Backspace로 돌아온다. |
@@ -278,10 +277,10 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 
 ## 행동
 
-- 여는 법은 `data-cherrie-open="cp"` 단추, `Cherrie.commandPalette.open(el)`, 그리고 문서 전체에서 듣는 ⌘K·Ctrl+K다. 단축키를 끄려면 `data-shortcut="off"`를 단다. 초점이 쪽 안 iframe 안에 있으면 키가 이 문서까지 오지 않는다. 그 iframe 문서가 `components/standalone.js`를 부르면 ⌘K를 `armatura:shortcut` 메시지로 넘겨 주고, 이 문서 안 iframe이 보낸 메시지만 받아 같은 일을 한다.
+- 여는 법은 `data-cherrie-open="cp"` 단추, `Cherrie.commandPalette.open(el)`, 그리고 문서 전체에서 듣는 ⌘K·Ctrl+K다. 단축키를 끄려면 `data-shortcut="off"`를 단다. 한 문서에 팔레트가 여럿이면 한 번에 하나만 열린다. 다른 팔레트를 열면 열려 있던 것이 닫힌다. 단축키는 문서 순서로 첫째(`data-shortcut="off"`는 뺀다)만 연다. 초점이 쪽 안 iframe 안에 있을 때 키를 넘겨받는 일은 부품이 하지 않는다. 필요한 쪽이 직접 받는다(문서 사이트는 `armatura:shortcut` 메시지를 받는다).
 - 항목은 `id`, `name`, `group`(묶음 머리), `hint`(보조), `icon`, `kbd`(문자열 또는 배열), `keywords`, `children`을 가진다. 검색은 이름·보조·`keywords`에서 일치를 찾고 일치한 부분을 굵게 보인다.
 - 키보드: ↑↓로 옮기고(끝에서 돈다) Enter로 실행한다. `children`이 있는 항목은 Enter로 하위 목록에 들어가고, 입력이 비었을 때 Backspace로 돌아온다. Esc는 닫는다.
-- 실행하면 `cherrie-command:run`(`detail.id`, `detail.item`)이 올라오고 팔레트가 닫힌다. 닫히면 연 요소로 포커스가 돌아간다. 팔레트는 `<dialog>`이고 `showModal()`로 열려 뒤 문서는 브라우저가 비활성으로 둔다. 이름은 `<dialog>`의 `aria-label`이다.
+- 실행하면 `cherrie-command-palette:run`(`detail.id`, `detail.item`)이 올라오고 팔레트가 닫힌다. 닫히면 연 요소로 포커스가 돌아간다. 팔레트는 `<dialog>`이고 `showModal()`로 열려 뒤 문서는 브라우저가 비활성으로 둔다. 이름은 `<dialog>`의 `aria-label`이다.
 - ARIA는 combobox(입력)와 listbox(목록)이다. 포커스는 입력에 머물고 `aria-activedescendant`가 선택 항목을 가리킨다. 포커스가 입력을 떠나지 않으므로 입력 아래 선을 포커스 링 색으로 바꾸지 않는다. 입력과 목록 사이는 늘 `border` 1px다. 결과 개수는 보이지 않는 `role="status"`로 읽힌다.
 
 ## 움직임

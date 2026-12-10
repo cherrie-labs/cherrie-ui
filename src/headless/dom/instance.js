@@ -195,7 +195,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     }
     const fx = all;
     if (!fx.length) return;
-    const prefix = `${spec.event || `cherrie-${spec.name}`}:`;
+    const prefix = `cherrie-${spec.name}:`;
     /** @type {Array<() => void>} */
     const offs = [];
     fx.forEach(f => {

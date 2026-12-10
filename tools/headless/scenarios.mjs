@@ -74,7 +74,9 @@ export function observe() {
     selects: [...document.querySelectorAll('select.cherrie-select')].map(sel => {
       const t = document.getElementById(`${sel.id}-trigger`);
       return `${sel.id}=${sel.value}|${t ? `${t.textContent.trim()}${t.querySelector('[data-placeholder]') ? '+ph' : ''}${t.disabled ? '+dis' : ''}|${t.getAttribute('aria-labelledby') ? 'named' : '-'}` : '-'}`;
-    })
+    }),
+    // 열린 대화상자 안 입력 칸의 자리 글(CommandPalette 의 단계 안 「… 안에서 검색」과 맨 위로 돌아온 처음 값)
+    dialogHints: [...document.querySelectorAll('dialog[open] input[placeholder]')].map(i => `${i.closest('dialog').id}:${i.placeholder}`)
   };
 }
 
@@ -193,6 +195,18 @@ const MENU_ID = { popovers: '더보기 메뉴 id 의 번호만 다르다(옛 che
 
 /** 미리보기가 아닌 쪽에서 견주는 장면: 경계 장면 쪽(tools/headless/edge.html)의 옛 행동 스크립트판과 헤드리스판 */
 export const PAGES = { Edge: { before: '/tools/headless/edge-old.html', after: '/tools/headless/edge.html' } };
+
+// CommandPalette: 같은 쪽에 팔레트를 하나 더 붙인다(한 번에 하나만 열림을 보려고). React 시범 쪽은 window.pvAddPalette 로 같은 마크업을 그린다
+function addSecondPalette() {
+  if (window.pvAddPalette) { window.pvAddPalette(); return; }
+  document.body.insertAdjacentHTML('beforeend', '<button type="button" data-cherrie-open="command-palette-2">두 번째 팔레트</button>'
+    + '<dialog class="cherrie-command-palette" id="command-palette-2" data-cherrie="command-palette" data-shortcut="off" aria-label="두 번째 팔레트">'
+    + '<div class="cherrie-command-palette__panel" data-cherrie-part="panel"><div class="cherrie-command-palette__search">'
+    + '<span class="cherrie-command-palette__crumb" data-cherrie-part="crumb" hidden></span>'
+    + '<input class="cherrie-command-palette__input" type="text" placeholder="두 번째 팔레트 검색" aria-label="두 번째 팔레트 검색"></div>'
+    + '<div class="cherrie-command-palette__list" data-cherrie-part="list"></div>'
+    + '<div class="cherrie-command-palette__empty cherrie-empty" data-cherrie-part="empty" hidden></div></div></dialog>');
+}
 
 export const SCENARIOS = {
   Dialog: [
@@ -432,7 +446,12 @@ export const SCENARIOS = {
     ['행을 가리키면 강조가 옮겨 간다', p => p.hover('#command-palette [role=option] >> text=링크 복사')],
     ['행을 누르면 실행하고 닫는다', p => p.click('#command-palette [role=option] >> text=알림'), { wait: 400 }],
     ['⌘K 로 열고 다시 ⌘K 로 닫는다', async p => { await p.keyboard.press('ControlOrMeta+k'); await p.waitForTimeout(300); await p.keyboard.press('ControlOrMeta+k'); }, { wait: 400 }],
-    ['다시 열고 Esc 로 닫는다', async p => { await p.click('[data-cherrie-open="command-palette"]'); await p.waitForTimeout(300); await p.keyboard.press('Escape'); }, { wait: 400 }]
+    ['다시 열고 Esc 로 닫는다', async p => { await p.click('[data-cherrie-open="command-palette"]'); await p.waitForTimeout(300); await p.keyboard.press('Escape'); }, { wait: 400 }],
+    ['연 단추에 초점을 두고 ⌘K 로 열어 행을 실행하면 연 단추로 초점이 돌아온다', async p => { await p.focus('[data-cherrie-open="command-palette"]'); await p.keyboard.press('ControlOrMeta+k'); await p.waitForTimeout(300); await p.keyboard.type('링크'); await p.keyboard.press('Enter'); }, { wait: 400 }],
+    ['다른 팔레트를 더해 그것을 연다', async p => { await p.evaluate(addSecondPalette); await p.waitForSelector('[data-cherrie-open="command-palette-2"]'); await p.waitForTimeout(100); await p.click('[data-cherrie-open="command-palette-2"]'); }, { wait: 400 }],
+    ['⌘K 로 첫 팔레트를 열면 열려 있던 다른 팔레트는 닫힌다(한 번에 하나)', press('ControlOrMeta+k'), { wait: 500 }],
+    ['Esc 로 닫는다', press('Escape'), { wait: 400 }],
+    ['다른 팔레트를 단추로 다시 열고 Esc 로 닫으면 그 단추로 초점이 돌아온다', async p => { await p.click('[data-cherrie-open="command-palette-2"]'); await p.waitForTimeout(300); await p.keyboard.press('Escape'); }, { wait: 400 }]
   ]
 };
 

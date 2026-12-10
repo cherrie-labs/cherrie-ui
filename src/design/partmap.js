@@ -229,7 +229,7 @@ export const partmap = {
         "states": [
           "aria-expanded"
         ],
-        "note": "맨 위 단계의 자리 글은 data-placeholder 로 준다(단계 안에서는 코어가 「… 안에서 검색」으로 바꾼다)"
+        "note": "맨 위 단계의 자리 글은 네이티브 placeholder 로 준다(단계 안에서는 코어가 「… 안에서 검색」으로 바꾸고, 맨 위로 오면 되돌린다)"
       },
       "list": {
         "name": "List",

@@ -7,7 +7,7 @@
     "panel": { "name": "Content", "class": "cherrie-command-palette__panel", "in": "root" },
     "search": { "name": "Search", "design": true, "class": "cherrie-command-palette__search", "in": "panel", "note": "검색 칸 줄. 앞에 돋보기 아이콘을 작성자가 둔다" },
     "crumb": { "name": "Crumb", "class": "cherrie-command-palette__crumb", "in": "search", "props": { "hidden": true }, "states": ["[hidden]"] },
-    "input": { "name": "Input", "class": "cherrie-command-palette__input", "in": "search", "props": { "type": "text" }, "states": ["aria-expanded"], "note": "맨 위 단계의 자리 글은 data-placeholder 로 준다(단계 안에서는 코어가 「… 안에서 검색」으로 바꾼다)" },
+    "input": { "name": "Input", "class": "cherrie-command-palette__input", "in": "search", "props": { "type": "text" }, "states": ["aria-expanded"], "note": "맨 위 단계의 자리 글은 네이티브 placeholder 로 준다(단계 안에서는 코어가 「… 안에서 검색」으로 바꾸고, 맨 위로 오면 되돌린다)" },
     "list": { "name": "List", "class": "cherrie-command-palette__list", "in": "panel" },
     "group": { "vnode": true, "class": "cherrie-command-palette__group", "in": "list" },
     "group-label": { "vnode": true, "class": "cherrie-command-palette__group-label", "in": "group" },

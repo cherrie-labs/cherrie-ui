@@ -96,13 +96,12 @@ export function createDialog(init) {
 /**
  * 대화상자 기계의 정의(createMachine 에 넘길 것). 다른 부품(CommandPalette)이 전이·속성을 감싸 쓴다.
  * holder.machine 은 만든 기계를 담는다(서랍 쌓임이 다른 단을 닫을 때 쓴다).
- * o.event: 알리는 사건 이름의 앞부분(기본 cherrie-<이름>)
+ * 알리는 사건 이름은 cherrie-<init.name>:open·close 다(감싸 쓰는 부품의 이름이 그대로 들어간다)
  * @param {MachineInit} init
  * @param {{ machine: any }} holder
- * @param {{ event?: string }} [o]
  */
-export function dialogDef(init, holder, o = {}) {
-  const eventBase = o.event || `cherrie-${init.name}`;
+export function dialogDef(init, holder) {
+  const eventBase = `cherrie-${init.name}`;
   const variant = init.options.variant === "drawer" ? "drawer" : "dialog";
   const stackId = idFor(init, "layer");
   const isDrawer = variant === "drawer";
