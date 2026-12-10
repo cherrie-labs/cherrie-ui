@@ -104,6 +104,19 @@ export async function coreSpecs() {
  * @typedef {{ component: string, headless: string, file: string, parts: PartModel[], options: string[], controls: string[], controlTypes: Record<string, string>, controlNullable: string[], optionTypes: Record<string, string>, iconSlots: any[] }} ComponentModel
  */
 
+/**
+ * 옵션의 타입을 읽는 방법에서 정한다. 있음·같음 → 참·거짓, number → 수, DOM 참·거짓 prop → 참·거짓, 그 밖 → 글자.
+ * 여럿 중 하나(any)는 갈래들의 타입을 모은다(갈래가 모두 글자면 글자, 섞이면 합친 꼴)
+ * @param {any} rs
+ * @returns {string}
+ */
+export function optionType(rs) {
+  if (rs.any) return [...new Set(rs.any.map(optionType))].join(' | ');
+  if (rs.present || rs.equals !== undefined) return 'boolean';
+  if (rs.number) return 'number';
+  return ['disabled', 'readOnly', 'checked', 'open', 'required', 'hidden'].includes(rs.prop) ? 'boolean' : 'string';
+}
+
 /** @returns {Promise<ComponentModel[]>} */
 export async function buildModels() {
   const specs = await coreSpecs();
@@ -174,10 +187,7 @@ export async function buildModels() {
       options: Object.keys(spec.options || {}),
       controls: Object.keys(spec.controls || {}),
       // 옵션의 타입: 읽는 방법에서 정한다(있음·같음·여럿 중 하나 → 참·거짓, number → 수, DOM 참·거짓 prop → 참·거짓, 그 밖 → 글자)
-      optionTypes: Object.fromEntries(Object.entries(spec.options || {}).map(([k, rs]) => [k,
-        rs.present || rs.equals !== undefined || rs.any ? 'boolean'
-          : rs.number ? 'number'
-            : ['disabled', 'readOnly', 'checked', 'open', 'required'].includes(rs.prop) ? 'boolean' : 'string'])),
+      optionTypes: Object.fromEntries(Object.entries(spec.options || {}).map(([k, rs]) => [k, optionType(rs)])),
       controlNullable: Object.entries(spec.controls || {}).filter(([, c]) => c.nullable).map(([k]) => k),
       controlTypes: Object.fromEntries(Object.entries(spec.controls || {}).map(([k, c]) => [k, c.type || 'unknown'])),
       iconSlots: map.iconSlots || []
