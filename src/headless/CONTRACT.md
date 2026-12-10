@@ -242,7 +242,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
 | 7단계 묶음 A(MultiSelect) | `ControlSpec.type`에 `"string[]"`(고른 값 배열). 배열 제어 값의 `get`은 같은 상태면 같은 배열을 돌려준다(=== 견주기). 생성기는 코어 명세를 붙는 이름의 낙타 꼴(`multi-select` → `multiSelect`)로 가져온다 | 없음. React 생성 부품은 `value?: readonly string[] \| null`, `onValueChange(value: readonly string[])` |
-| 7단계 묶음 A(Select) | 찾기 `{ labels: true }`, 효과 `set-prop`, 코어가 읽는 이벤트 칸 `altKey`·`ctrlKey`·`metaKey` 추가 | 바닐라는 `find.js`, 효과 실행기는 `set-prop` 하나. React·Vue 는 없음(합성 이벤트에 수정 키가 있다) |
+| 7단계 묶음 A(Select) | 찾기 `{ labels: true }`, 효과 `set-prop`, 코어가 읽는 이벤트 칸 `altKey`·`ctrlKey`·`metaKey` 추가 | 바닐라는 `find.js`, 효과 실행기는 `set-prop` 하나. React 는 중립 이벤트에 수정 키 셋을 옮긴다. Vue 는 없음(DOM 이벤트를 그대로 넘긴다) |
 
 ## 요소를 그리는 연결 층(React·Vue)
 

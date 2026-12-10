@@ -5,6 +5,7 @@ import * as React from 'react';
 import * as ReactDOM from 'react-dom';
 import { Dialog, Drawer, Menu, Combobox, icon } from '../../../src/react/index.js';
 import { MultiSelect } from '../../../src/react/index.js';
+import { Select } from '../../../src/react/index.js';
 
 const { useState, useRef, useEffect } = React;
 
@@ -455,3 +456,70 @@ function MultiSelectDemo() {
 
 export const demos = { Dialog: DialogDemo, Drawer: DrawerDemoFlat, Menu: MenuDemo, Combobox: ComboboxDemo };
 demos.MultiSelect = MultiSelectDemo;
+
+/* ── Select ── */
+function SelectField({ id, label, children, ...source }) {
+  return (
+    <Select ids={{ source: id }} apiRef={useApiFor(id)}>
+      <Select.Label className="cherrie-field__label" htmlFor={id}>{label}</Select.Label>
+      <Select.Root>
+        <Select.Source id={id} {...source}>{children}</Select.Source>
+        {icon('caret-down')}
+      </Select.Root>
+    </Select>
+  );
+}
+
+function SelectDemo() {
+  // 미리보기처럼 마지막 칸은 목록을 연 채로 보인다(초점은 옮기지 않는다)
+  useEffect(() => {
+    const t = setTimeout(() => { const api = window.CherrieHeadless.get('sel-d'); if (api) api.open({ focus: false }); }, 0);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <div className="pv-col">
+      <div className="cherrie-field" data-example="기본">
+        <SelectField id="sel-a" label="역할" defaultValue="편집자">
+          <Select.Option>관리자</Select.Option>
+          <Select.Option>편집자</Select.Option>
+          <Select.Option>보기 전용</Select.Option>
+        </SelectField>
+      </div>
+
+      <div className="cherrie-field" data-example="선택 전 안내 글">
+        <SelectField id="sel-b" label="공개 범위" defaultValue="" aria-invalid="true" aria-describedby="sel-b-d">
+          <Select.Option value="">선택해 주세요</Select.Option>
+          <Select.Option>팀원 전체</Select.Option>
+          <Select.Option>초대한 사람만</Select.Option>
+        </SelectField>
+        <div className="cherrie-field__error" id="sel-b-d">
+          {icon('warning-circle')}
+          <span>공개 범위를 골라 주세요.</span>
+        </div>
+      </div>
+
+      <div className="cherrie-field" data-example="설명 붙은 칸">
+        <SelectField id="sel-c" label="언어" disabled aria-describedby="sel-c-d">
+          <Select.Option>한국어</Select.Option>
+        </SelectField>
+        <div className="cherrie-field__help" id="sel-c-d">조직 설정을 따릅니다.</div>
+      </div>
+
+      <div className="cherrie-field pv-open" data-example="열린 목록">
+        <p className="pv-cap">열린 목록: 묶음(optgroup)·꺼진 항목·고른 표시</p>
+        <SelectField id="sel-d" label="배송 지역" defaultValue="경기">
+          <optgroup label="수도권">
+            <Select.Option>서울</Select.Option>
+            <Select.Option>경기</Select.Option>
+            <Select.Option>인천</Select.Option>
+          </optgroup>
+          <optgroup label="그 밖">
+            <Select.Option>부산</Select.Option>
+            <Select.Option disabled>제주(준비 중)</Select.Option>
+          </optgroup>
+        </SelectField>
+      </div>
+    </div>
+  );
+}
+demos.Select = SelectDemo;

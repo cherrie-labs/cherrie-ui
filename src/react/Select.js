@@ -26,9 +26,9 @@ const SelectRoot = React.forwardRef(function SelectRoot({ className, children, .
 });
 SelectRoot.displayName = "Select.Root";
 
-/** 헤드리스 부위 source. 값·폼 제출·required·disabled 의 원천인 원본 select. 헤드리스가 탭 순서와 낭독에서 뺀다 */
-const SelectSource = React.forwardRef(function SelectSource({ className, children, ...props }, ref) {
-  return h(React.Fragment, null, h(H.Source, { ...props, ref, className: cx("cherrie-select", className) }, children), h(SelectTrigger));
+/** 헤드리스 부위 source. 값·폼 제출·required·disabled 의 원천인 원본 select. 헤드리스가 탭 순서와 낭독에서 뺀다. 크기 변형(size)은 트리거가 디자인 CSS(:has)로 따른다 */
+const SelectSource = React.forwardRef(function SelectSource({ className, children, size, ...props }, ref) {
+  return h(React.Fragment, null, h(H.Source, { ...props, ref, className: cx("cherrie-select", {"sm":"cherrie-select--sm","lg":"cherrie-select--lg"}[size], className) }, children), h(SelectTrigger));
 });
 SelectSource.displayName = "Select.Source";
 

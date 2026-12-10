@@ -143,7 +143,7 @@ export async function buildModels() {
       optionTypes: Object.fromEntries(Object.entries(spec.options || {}).map(([k, rs]) => [k,
         rs.present || rs.equals !== undefined || rs.any ? 'boolean'
           : rs.number ? 'number'
-            : ['disabled', 'readOnly', 'checked', 'open'].includes(rs.prop) ? 'boolean' : 'string'])),
+            : ['disabled', 'readOnly', 'checked', 'open', 'required'].includes(rs.prop) ? 'boolean' : 'string'])),
       controlTypes: Object.fromEntries(Object.entries(spec.controls || {}).map(([k, c]) => [k, c.type || 'unknown'])),
       iconSlots: map.iconSlots || []
     });

@@ -658,7 +658,13 @@ export const partmap = {
           ":disabled",
           "aria-invalid"
         ],
-        "note": "값·폼 제출·required·disabled 의 원천인 원본 select. 헤드리스가 탭 순서와 낭독에서 뺀다"
+        "variants": {
+          "size": {
+            "sm": "cherrie-select--sm",
+            "lg": "cherrie-select--lg"
+          }
+        },
+        "note": "값·폼 제출·required·disabled 의 원천인 원본 select. 헤드리스가 탭 순서와 낭독에서 뺀다. 크기 변형(size)은 트리거가 디자인 CSS(:has)로 따른다"
       },
       "sourceOption": {
         "name": "Option",
