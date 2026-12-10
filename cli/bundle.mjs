@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { CliError } from "./errors.mjs";
 import { parseParts, resolve } from "./parts.mjs";
-import { LOCAL_TAG, TAG_RE, latestTag, layerNameOf, openSource, textOf } from "./source.mjs";
+import { LOCAL_TAG, checkTag, latestTag, layerNameOf, openSource, textOf } from "./source.mjs";
 
 export const DEFAULT_DIR = "cherrie";
 const STATE = "cherrie.json";
@@ -12,7 +12,7 @@ const LEGACY_STATE = "armatura.json"; // 0.1 판 install.sh 가 남긴 기록
 const LEGACY_FILES = ["armatura.css", "armatura.js", "armatura.json", "AGENTS.armatura.md"];
 const AGENTS_CANDIDATES = ["dist/AGENTS.cherrie.md", "dist/AGENTS.armatura.md"];
 
-export const words = (...lists) => [...new Set(lists.flatMap((l) => (Array.isArray(l) ? l : String(l ?? "").split(/[\s,]+/))).filter(Boolean))];
+export const words = (...lists) => [...new Set(lists.flat(Infinity).flatMap((x) => String(x ?? "").split(/[\s,]+/)).filter(Boolean))];
 
 // ── 기록 ──
 export function findDir(args) {
@@ -103,20 +103,40 @@ function header(tag, min, components, icons) {
 
 const kb = (s) => `${(Buffer.byteLength(s) / 1024).toFixed(1)}KB`;
 
+const LEGACY_HINT = (dir) => `${path.join(dir, LEGACY_STATE)}(0.1 판 기록)이 있다. 0.1 판 파일(armatura.css 등)은 지우지 않는다. `
+  + "먼저 cherrie migrate <제품 폴더>로 제품 마크업을 새 이름으로 옮기고, 그다음 cherrie update --from-armatura 를 돈다. 옛 파일은 .bak 으로 남는다";
+
+/** 0.1 판 파일을 .bak 으로 옮긴다(지우지 않는다). 같은 .bak 이 있으면 .bak.1, .bak.2 … */
+function backupLegacy(dir) {
+  const moved = [];
+  for (const f of LEGACY_FILES) {
+    const from = path.join(dir, f);
+    if (!fs.existsSync(from)) continue;
+    let to = `${from}.bak`;
+    for (let i = 1; fs.existsSync(to); i++) to = `${from}.bak.${i}`;
+    fs.renameSync(from, to);
+    moved.push(path.basename(to));
+  }
+  return moved;
+}
+
 async function resolveSource(args, tagWanted) {
   const source = args.source ?? process.env.CHERRIE_SOURCE;
   if (source) return openSource({ source });
   return openSource({ tag: tagWanted ?? (await latestTag()) });
 }
 
-function checkTag(tag) {
-  if (tag && !TAG_RE.test(tag)) throw new CliError(`판은 v0.2.N 꼴이다: ${tag}`);
-}
-
 export async function runBundle(cmd, args, io) {
-  checkTag(args.tag);
-  const dir = findDir(args);
-  const old = readState(dir);
+  if (args.tag) checkTag(args.tag);
+  const legacyDir = findDir(args);
+  const old = readState(legacyDir);
+  const fromLegacy = Boolean(old?.legacy);
+  if (fromLegacy && !(cmd === "update" && args.fromArmatura)) throw new CliError(LEGACY_HINT(legacyDir));
+  if (args.fromArmatura && !fromLegacy) throw new CliError("--from-armatura 는 0.1 판 기록(armatura.json)이 있을 때만 쓴다");
+  if (old?.tag && !fromLegacy) checkTag(old.tag, "기록된 판");
+  // 0.1 기록에서 옮길 때는 새 폴더(기본 cherrie)에 만든다. 기록이 새 판이면 그 폴더에서 이어 간다
+  const dir = fromLegacy ? (args.dir ?? DEFAULT_DIR) : legacyDir;
+  if (fromLegacy && readState(dir) && !readState(dir).legacy) throw new CliError(`${dir} 에 이미 cherrie.json 이 있다. 그 폴더에서 cherrie update 를 돈다`);
   const names = words(args.positional);
   const iconsArg = words(args.icons);
 
@@ -144,7 +164,7 @@ export async function runBundle(cmd, args, io) {
     min = args.min ?? old.min;
   } else if (cmd === "update") {
     if (!old?.tag) throw new CliError(`${path.join(dir, STATE)} 가 없다. 먼저 add 로 받는다`);
-    tag = args.tag || null; // 없으면 가장 새 판
+    tag = args.tag || null; // 없으면 이 CLI 판의 가장 새 릴리스
     components = old.components;
     icons = old.icons;
     min = args.min ?? old.min;
@@ -173,15 +193,15 @@ export async function runBundle(cmd, args, io) {
   write("cherrie.js", head + built.js);
   write("AGENTS.cherrie.md", built.agents);
   write(STATE, stateText({ tag: recordedTag, min, components, icons, project: old?.project ?? null }));
-  if (old?.legacy) for (const f of LEGACY_FILES) fs.rmSync(path.join(dir, f), { force: true });
+  const moved = fromLegacy ? backupLegacy(legacyDir) : [];
 
   const mode = min ? "압축판" : "원본";
-  io.out(`Cherrie(${recordedTag})를 ${dir}/ 에 넣었다 (${mode} · CSS ${kb(head + built.css)} · JS ${kb(head + built.js)} · 층 ${built.layer})`);
+  io.out(`Cherrie(${recordedTag})를 ${dir}/ 에 넣었다 (${mode} · CSS ${kb(head + built.css)} · JS ${kb(head + built.js)}${built.layer ? ` · 층 ${built.layer}` : ""})`);
   io.out(`  부품: ${components.join(" ") || "없음"}`);
   if (icons.length) io.out(`  더한 아이콘: ${icons.join(" ")}`);
-  if (old?.legacy) {
-    io.out(`  0.1 판 기록(armatura.json)을 cherrie.json 으로 옮겼고 옛 파일 넷(armatura.css 등)을 지웠다`);
-    io.out(`  화면의 링크를 ${dir}/cherrie.css · ${dir}/cherrie.js 로 바꾸고, 이름은 cherrie migrate 로 바꾼다`);
+  if (fromLegacy) {
+    io.out(`  0.1 판 파일은 지우지 않고 ${legacyDir}/ 안에서 이름만 바꿨다: ${moved.join(" ")}`);
+    io.out(`  화면의 링크를 ${dir}/cherrie.css · ${dir}/cherrie.js 로 바꾼다. 필요 없어지면 .bak 파일은 직접 지운다`);
   }
   if (!old?.tag) {
     io.out("");

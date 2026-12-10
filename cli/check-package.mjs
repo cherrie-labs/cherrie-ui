@@ -7,7 +7,7 @@ import path from "node:path";
 import { PACKAGE_ROOT } from "./paths.mjs";
 
 // 다른 작업이 빌드로 채우는 산출물. strict 가 아니면 없어도 된다
-export const PENDING = ["dist/headless/", "dist/react/", "dist/tailwind.css"];
+export const PENDING = ["dist/headless/", "dist/react/"];
 
 const pkg = JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT, "package.json"), "utf8"));
 

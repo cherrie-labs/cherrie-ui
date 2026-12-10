@@ -1,8 +1,17 @@
 // dist/parts.txt 를 읽어 고른 부품 → 파일 차례를 구한다. scripts/parts.py 의 resolve 와 같은 규칙이다.
 // parts.txt 칸은 탭이다: always · order · iconRuntime · icons · c(부품 하나)
 
-const dash = (cell) => (cell ?? "").split(" ").filter((x) => x && x !== "-");
-const words = (cell) => (cell ?? "").split(" ").filter(Boolean);
+import { CliError } from "./errors.mjs";
+
+// 받은 목록의 이름은 경로 조각으로 쓰이므로 폴더를 벗어나는 꼴(.., /, \\)을 거절한다
+const SAFE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
+const safe = (list) => {
+  for (const x of list) if (x && x !== "-" && !SAFE.test(x)) throw new CliError(`받은 부품 목록의 이름이 이상하다: ${JSON.stringify(x)}`);
+  return list;
+};
+
+const dash = (cell) => safe((cell ?? "").split(" ").filter((x) => x && x !== "-"));
+const words = (cell) => safe((cell ?? "").split(" ").filter(Boolean));
 
 export function parseParts(text) {
   const data = { always: { css: [], js: [] }, cssOrder: [], jsOrder: [], runtime: "", icons: [], comps: new Map() };
@@ -12,9 +21,9 @@ export function parseParts(text) {
     switch (c[0]) {
       case "always": data.always = { css: words(c[1]), js: words(c[2]) }; break;
       case "order": data.cssOrder = words(c[1]); data.jsOrder = words(c[2]); break;
-      case "iconRuntime": data.runtime = c[1]; break;
+      case "iconRuntime": data.runtime = safe([c[1]])[0]; break;
       case "icons": data.icons = words(c[1]); break;
-      case "c": data.comps.set(c[1], { css: dash(c[2]), js: dash(c[3]), icons: dash(c[4]) }); break;
+      case "c": data.comps.set(safe([c[1]])[0], { css: dash(c[2]), js: dash(c[3]), icons: dash(c[4]) }); break;
       default: break;
     }
   }

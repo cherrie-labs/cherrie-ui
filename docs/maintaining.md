@@ -54,11 +54,12 @@
 | 경로 | 가리키는 파일 | 만드는 쪽 |
 | --- | --- | --- |
 | `cherrie/css` | `dist/armatura.css` | `build_dist.py` |
+| `cherrie/js`(임시) | `dist/armatura.js` | `build_dist.py`. 헤드리스가 아직 시범 3부품뿐이라 바닐라 합본을 낸다. 0.2.0 전에 headless로 대체할지 다시 정한다 |
 | `cherrie/headless` | `dist/headless/index.js` | 헤드리스 코어 빌드(아직 없다) |
 | `cherrie/react` | `dist/react/index.js` | React 연결 층 빌드(아직 없다) |
-| `cherrie/tailwind.css` | `dist/tailwind.css` | Tailwind 생성기(아직 없다) |
+| `cherrie/tailwind.css` | `dist/tailwind.css` | Tailwind 생성기 |
 
-- 아직 없는 산출물은 자리 파일을 두지 않는다. 같은 경로를 각 빌드가 만들 때 충돌하기 때문이다. `node cli/check-package.mjs`는 그 파일이 없어도 알림만 하고 통과하고, `--strict`는 실패한다. `npm publish` 직전(`prepublishOnly`)에는 `--strict`가 돈다.
+- `package.json`은 `"type": "module"`이다. 아직 없는 산출물(`dist/headless/`, `dist/react/`)은 자리 파일을 두지 않는다. 같은 경로를 각 빌드가 만들 때 충돌하기 때문이다. `node cli/check-package.mjs`는 그 파일이 없어도 알림만 하고 통과하고, `--strict`는 실패한다. `npm publish` 직전(`prepublishOnly`)에는 `--strict`가 돈다.
 - `dist/` 파일 이름을 `cherrie.*`로 바꿀 때는 `package.json`의 `exports`·`files`와 `cli/check-package.mjs`도 함께 고친다.
 - 배포 대상은 `files`로 좁힌다. 확인은 `npm pack --dry-run`이다. jsDelivr 묶음 주소는 `gh/<저장소>@<판>/dist/parts/…`로 저장소 파일을 직접 읽으므로 `package.json`의 영향을 받지 않는다(`cli/test/package.test.mjs`가 `parts.json`의 `cdn`·`dir`·파일을 본다).
 - **`npm publish`는 사람이 한다.** 이 저장소의 워크플로는 배포하지 않는다.
@@ -69,8 +70,8 @@ CLI는 `bin/cherrie.mjs`와 `cli/`다. 외부 의존이 없고 Node 18 이상이
 | --- | --- |
 | `init` | `<폴더>/start.css`(층 순서가 맞는 시작 CSS)와 `AGENTS.cherrie.md`를 넣는다. Tailwind·React 여부는 플래그나 질문, `package.json` 감지로 정한다 |
 | `add <부품…>` | 고른 부품만 담은 `<폴더>/cherrie.css`·`cherrie.js`를 만든다. `dist/parts.txt`를 읽는 규칙은 `scripts/parts.py`의 `resolve`·옛 `install.sh`와 같다 |
-| `update` | 기록(`<폴더>/cherrie.json`)대로 새 판으로 다시 만든다. 0.1 판 기록(`armatura.json`)이면 새 기록으로 옮기고 옛 파일을 지운다 |
-| `migrate [경로…]` | `scripts/migrate/rules.json`으로 옛 이름을 새 이름으로 바꾼다. 목록을 먼저 보이고 확인을 받는다(`--yes`, `--dry-run`) |
+| `update` | 기록(`<폴더>/cherrie.json`)대로 새 판으로 다시 만든다. 판을 안 주면 이 CLI 판(0.2)의 가장 새 릴리스다. 0.1 태그로는 만들지 않는다. 0.1 판 기록(`armatura.json`)이 있으면 거절하고, `cherrie migrate` 뒤 `update --from-armatura`를 돌리면 `cherrie/`에 새로 만들고 옛 파일을 `.bak`으로 옮긴다(지우지 않는다) |
+| `migrate <경로…>` | `scripts/migrate/rules.json`으로 옛 이름을 새 이름으로 바꾼다. 경로는 필수다(`.`로 돌지 않는다). 목록을 먼저 보이고 확인을 받는다(`--yes`, `--dry-run`). `dist`·`build`·`.next`·`out`·`coverage`·`node_modules`·`.git`·`vendor`와 2MB 넘는 파일은 건너뛴다. BOM·CRLF를 보존하고, 모든 대상의 쓰기 권한을 먼저 본 뒤 임시 파일에 써서 바꿔 넣는다. CSS 표준 `ui-monospace` 같은 키워드와 Tailwind `@theme` 블록이 선언한 변수는 바꾸지 않는다 |
 | `docs <부품>` | `examples/sample-site/system/agents/components/<이름>.md`를 그대로 출력한다 |
 | `remove`·`list` | 옛 `install.sh`가 하던 일이다 |
 

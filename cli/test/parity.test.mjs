@@ -8,6 +8,7 @@ import path from "node:path";
 import { describe, it } from "node:test";
 import { compileRules, convert } from "../migrate-core.mjs";
 import { DEFAULT_RULES } from "../migrate.mjs";
+import { main } from "../main.mjs";
 import { PACKAGE_ROOT } from "../paths.mjs";
 
 const have = spawnSync("python3", ["-V"]).status === 0;
@@ -28,6 +29,10 @@ const EDGE = [
   "/\\bui-btn/ el.dataset.uiOpen var(--${n}) '--' + k",
   "getPropertyValue('--surface'); setProperty(\"--page-bottom\", x); @property --lines-max { syntax: '*'; }",
   "@layer armatura, product; Armatura.dialog.open(window.Armatura); const Armatura = 1;",
+  "ui-alert.md에서 본다 ui-btn.scss ui-btn.tsx ui-btn.vue ui-btn.svelte ui-btn.cjs 한ui-btn var(--text)에서 --text: red",
+  "font-family: ui-monospace, ui-sans-serif, ui-serif, ui-rounded, monospace;",
+  "@theme {\n  --font-sans: Inter;\n  --radius-md: 4px;\n  --scale-large: 2;\n}\n.a { font-family: var(--font-sans); border-radius: var(--radius-md); color: var(--text); transform: scale(var(--scale-large)); }",
+  "@theme inline { --color-surface: var(--surface); } .b { color: var(--surface); }",
   "--ui-anchor-x `--type-${n}-size` '--font-' + k 한ui-btn ui-mine",
 ];
 
@@ -80,5 +85,34 @@ describe("Python 판과 같은 답", { skip: !have && "python3 가 없다" }, ()
       }
     }
     assert.ok(texts.length > 30);
+  });
+
+  it("파일 단위로도 같다: BOM·CRLF·LF 를 그대로 두고 같은 바이트를 쓴다", () => {
+    const files = {
+      "bom-crlf.css": Buffer.from("\xef\xbb\xbf.ui-btn {\r\n  color: var(--text);\r\n}\r\n", "latin1"),
+      "lf.html": Buffer.from('<p class="ui-btn ui-dialog">한ui-btn ui-alert.md에서</p>\n'),
+      "mixed.css": Buffer.from(".ui-btn {\r\n}\n@layer armatura {}\n"),
+      "theme.css": Buffer.from("@theme { --font-sans: x; }\n.a { font-family: var(--font-sans), ui-monospace; }\n"),
+      "noop.txt": Buffer.from("그대로\n"),
+    };
+    const mk = () => {
+      const d = fs.mkdtempSync(path.join(os.tmpdir(), "cherrie-parity-files-"));
+      for (const [n, b] of Object.entries(files)) fs.writeFileSync(path.join(d, n), b);
+      return d;
+    };
+    const a = mk();
+    const b = mk();
+    const r = spawnSync("python3", [path.join(PACKAGE_ROOT, "scripts", "migrate", "migrate.py"), "--rules", DEFAULT_RULES, a], { encoding: "utf8" });
+    assert.equal(r.status, 0, r.stderr);
+    const sink = { stdin: { isTTY: false }, stderr: process.stderr, out() {}, err() {} };
+    return main(["migrate", b, "--yes"], sink).then((code) => {
+      assert.equal(code, 0);
+      for (const n of Object.keys(files)) {
+        assert.deepEqual([...fs.readFileSync(path.join(b, n))], [...fs.readFileSync(path.join(a, n))], n);
+      }
+      assert.ok(fs.readFileSync(path.join(a, "bom-crlf.css")).includes(Buffer.from("\r\n")));
+      assert.equal(fs.readFileSync(path.join(a, "bom-crlf.css"))[0], 0xef);
+      assert.ok(fs.readFileSync(path.join(a, "theme.css"), "utf8").includes("ui-monospace"));
+    });
   });
 });

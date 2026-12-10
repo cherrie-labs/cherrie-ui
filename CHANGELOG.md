@@ -25,6 +25,7 @@
 ### 새로 생긴 것
 
 - npm 패키지 `cherrie`(0.2.0)의 꼴과 CLI가 생겼다. 명령은 `init`·`add`·`update`·`migrate`·`docs`다. `add`·`update`는 옛 `install.sh`와 같은 파일을 같은 차례로 이어 `cherrie/cherrie.css`·`cherrie.js`를 만들고, `migrate`는 `scripts/migrate/rules.json`을 읽어 옛 이름을 새 이름으로 바꾼다(바뀔 목록을 먼저 보이고 확인받는다). 패키지는 아직 npm에 올리지 않았다(`docs/maintaining.md` 「npm 패키지와 CLI」).
+- 패키지에 바닐라 합본 `dist/armatura.js`(와 압축판)를 임시 경로 `cherrie/js`로 낸다. 헤드리스가 아직 시범 3부품뿐이라서이고, 0.2.0 전에 headless로 대체할지 다시 정한다.
 - PR과 push마다 검사하는 `.github/workflows/check.yml`이 생겼다(`docs/maintaining.md` 「PR 검사」).
 
 ## 2026-12-09

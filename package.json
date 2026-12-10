@@ -2,6 +2,7 @@
   "name": "cherrie",
   "version": "0.2.0",
   "description": "Cherrie 디자인 시스템: 토큰과 부품 CSS, 헤드리스 코어, React 부품, 쓰는 부품만 받는 CLI",
+  "type": "module",
   "license": "MIT",
   "author": "YJun",
   "repository": {
@@ -23,6 +24,7 @@
       "default": "./dist/react/index.js"
     },
     "./css": "./dist/armatura.css",
+    "./js": "./dist/armatura.js",
     "./tailwind.css": "./dist/tailwind.css",
     "./package.json": "./package.json"
   },
@@ -32,6 +34,8 @@
     "scripts/migrate/rules.json",
     "dist/armatura.css",
     "dist/armatura.min.css",
+    "dist/armatura.js",
+    "dist/armatura.min.js",
     "dist/AGENTS.armatura.md",
     "dist/components.json",
     "dist/headless/",

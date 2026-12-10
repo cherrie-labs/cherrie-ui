@@ -12,8 +12,9 @@ describe("package.json", () => {
   it("이름·판·하위 경로 넷", () => {
     assert.equal(pkg.name, "cherrie");
     assert.equal(pkg.version, fs.readFileSync(path.join(PACKAGE_ROOT, "VERSION"), "utf8").trim() + ".0");
-    assert.deepEqual(Object.keys(pkg.exports).filter((k) => k !== "./package.json"), ["./headless", "./react", "./css", "./tailwind.css"]);
+    assert.deepEqual(Object.keys(pkg.exports).filter((k) => k !== "./package.json"), ["./headless", "./react", "./css", "./js", "./tailwind.css"]);
     assert.equal(pkg.bin.cherrie, "bin/cherrie.mjs");
+    assert.equal(pkg.type, "module");
   });
 
   it("React 는 선택 의존성이고 CLI 는 외부 의존이 없다", () => {
@@ -26,6 +27,11 @@ describe("package.json", () => {
     const { missing, pending } = check({ strict: false });
     assert.deepEqual(missing, []);
     for (const p of pending) assert.ok(PENDING.some((x) => p.includes(x)), p);
+  });
+
+  it("임시 ./js(바닐라 합본)와 압축판이 files 에 든다", () => {
+    assert.equal(pkg.exports["./js"], "./dist/armatura.js");
+    assert.ok(pkg.files.includes("dist/armatura.js") && pkg.files.includes("dist/armatura.min.js"));
   });
 
   it("files 가 시험·개발용 폴더를 담지 않는다", () => {

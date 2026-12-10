@@ -3,7 +3,8 @@ import { CliError } from "./errors.mjs";
 
 const VALUE = { "--dir": "dir", "--tag": "tag", "--icons": "icons", "--source": "source", "--rules": "rules" };
 const BOOL = {
-  "--min": ["min", true],
+  "--min": ["min", true], "--no-min": ["min", false],
+  "--from-armatura": ["fromArmatura", true],
   "--yes": ["yes", true], "-y": ["yes", true],
   "--dry-run": ["dryRun", true],
   "--prefix-all": ["prefixAll", true],

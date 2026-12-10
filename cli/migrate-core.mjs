@@ -8,8 +8,8 @@
 //  - 글 속 맨 ui-, 경로 속 이름, \bui- 정규식, dataset.ui*, 조립하는 변수 이름은 바꾸지 않고 알린다.
 // 두 구현이 같은 답을 내는지는 cli/test/migrate.test.mjs(Python 시험과 같은 사례)와 cli/test/parity.test.mjs 가 본다.
 
-// Python 의 \w 처럼 글자·숫자·밑줄(한글 포함)을 이름 문자로 본다
-const W = "\\p{L}\\p{N}\\p{M}_";
+// 이름 문자는 ASCII 글자·숫자·밑줄이다. 한글은 이름 문자가 아니다(Python 판은 re.ASCII 로 같게 한다)
+const W = "A-Za-z0-9_";
 const NOT_AFTER_WORD_OR_DASH = `(?<![${W}-])`;
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const longestFirst = (list) => [...list].sort((a, b) => b.length - a.length || (a < b ? -1 : a > b ? 1 : 0));
@@ -37,42 +37,63 @@ export function compileRules(data) {
     classTo: cls.to,
     classNames: new Set(cls.names),
     classStems: new Set(cls.stems),
-    classRe: new RegExp(`${NOT_AFTER_WORD_OR_DASH}${esc(cls.from)}([A-Za-z0-9_-]*)`, "gu"),
+    classPreserve: new Set(cls.preserve ?? []),
+    classRe: new RegExp(`${NOT_AFTER_WORD_OR_DASH}${esc(cls.from)}([A-Za-z0-9_-]*)`, "g"),
     attrTo: attr.to,
-    attrRe: new RegExp(`${NOT_AFTER_WORD_OR_DASH}${esc(attr.from)}(?![A-Za-z0-9_])`, "gu"),
+    attrRe: new RegExp(`${NOT_AFTER_WORD_OR_DASH}${esc(attr.from)}(?![A-Za-z0-9_])`, "g"),
     varTo: v.to,
     modifierNames,
     // 확실한 자리(var(, @property, JS 의 속성 함수 첫 인자) 또는 선언(--x:). 그 밖의 맨 --이름 은 알림만
     varRe: new RegExp(
       `(?<ctx>var\\(\\s*|@property\\s+|(?:setProperty|getPropertyValue|removeProperty)\\(\\s*['"\\x60])--(?<a>${tokenNames})(?![${W}-])`
-      + `|(?<![${W}-])--(?<b>${tokenNames})(?![${W}-])(?<decl>\\s*:)?`, "gu"),
+      + `|(?<![${W}-])--(?<b>${tokenNames})(?![${W}-])(?<decl>\\s*:)?`, "g"),
     noteRes: {
       "정규식 \\bui-": /\\b(?:ui-|data-ui)/g,
       "dataset.ui*": /dataset\.ui(?![a-z0-9_])/g,
       "조립하는 변수 이름": /var\(--\$\{|['"]--['"]\s*\+/g,
     },
-    stemRe: new RegExp(`${NOT_AFTER_WORD_OR_DASH}--(${stems})(?![A-Za-z0-9_-])`, "gu"),
-    anchorRe: new RegExp(`${NOT_AFTER_WORD_OR_DASH}${esc(v.anchorNameFrom)}`, "gu"),
+    stemRe: new RegExp(`${NOT_AFTER_WORD_OR_DASH}--(${stems})(?![A-Za-z0-9_-])`, "g"),
+    anchorRe: new RegExp(`${NOT_AFTER_WORD_OR_DASH}${esc(v.anchorNameFrom)}`, "g"),
     anchorTo: v.anchorNameTo,
     layerTo: data.layer.to,
     layerRes: [
-      new RegExp(`(?<=layer )${layerFrom}(?![${W}-]|\\.[a-z])`, "gu"),
-      new RegExp(`(?<=layer\\()${layerFrom}(?=\\))`, "gu"),
+      new RegExp(`(?<=layer )${layerFrom}(?![${W}-]|\\.[a-z])`, "g"),
+      new RegExp(`(?<=layer\\()${layerFrom}(?=\\))`, "g"),
     ],
     globalTo: data.global.to,
     globalRes: [
-      new RegExp(`(?<![${W}$-])${g}(?=\\\\\\.|\\.[A-Za-z_<"'\\x60])`, "gu"),
-      new RegExp(`(?<=window\\.)${g}(?![${W}-])`, "gu"),
-      new RegExp(`(?<=globalThis\\.)${g}(?![${W}-])`, "gu"),
-      new RegExp(`(?<=typeof )${g}(?![${W}-])`, "gu"),
-      new RegExp(`(?<=const )${g}(?= =)`, "gu"),
-      new RegExp(`(?<=let )${g}(?= =)`, "gu"),
-      new RegExp(`(?<== )${g}(?=;)`, "gu"),
+      new RegExp(`(?<![${W}$-])${g}(?=\\\\\\.|\\.[A-Za-z_<"'\\x60])`, "g"),
+      new RegExp(`(?<=window\\.)${g}(?![${W}-])`, "g"),
+      new RegExp(`(?<=globalThis\\.)${g}(?![${W}-])`, "g"),
+      new RegExp(`(?<=typeof )${g}(?![${W}-])`, "g"),
+      new RegExp(`(?<=const )${g}(?= =)`, "g"),
+      new RegExp(`(?<=let )${g}(?= =)`, "g"),
+      new RegExp(`(?<== )${g}(?=;)`, "g"),
     ],
   };
 }
 
-const PATH_EXT = /\.(?:png|jpe?g|gif|svg|webp|avif|ico|html?|css|m?js|json|md|txt|py|woff2?|map)\b/y;
+// 파일 이름처럼 보이는 꼴. 이름 바로 뒤에 이 확장자가 오면 경로로 보고 알림만 한다(경계는 ASCII, 한글 조사가 붙어도 같다)
+const PATH_EXT = /\.(?:png|jpe?g|gif|svg|webp|avif|ico|html?|css|scss|sass|less|m?js|cjs|tsx?|jsx|vue|svelte|json|md|txt|py|woff2?|map)\b/y;
+const THEME_OPEN = /@theme\b[^{};]*\{/g;
+const THEME_DECL = /(?<![A-Za-z0-9_-])--([A-Za-z0-9_-]+)\s*:/g;
+
+/** 같은 글의 Tailwind @theme { } 블록이 선언한 변수 이름(앞의 -- 뺀 것). 사용자 테마라서 Cherrie 토큰과 이름이 같아도 바꾸지 않는다 */
+export function themeNames(text) {
+  const names = new Set();
+  for (const open of text.matchAll(THEME_OPEN)) {
+    let depth = 1;
+    let i = open.index + open[0].length;
+    const start = i;
+    while (i < text.length && depth) {
+      if (text[i] === "{") depth++;
+      else if (text[i] === "}") depth--;
+      i++;
+    }
+    for (const d of text.slice(start, i).matchAll(THEME_DECL)) names.add(d[1]);
+  }
+  return names;
+}
 const bump = (map, key, n = 1) => map.set(key, (map.get(key) ?? 0) + n);
 
 /**
@@ -91,6 +112,7 @@ export function convert(text, rules, { prefixAll = false } = {}) {
 
   const klass = (match, rest, b, s) => {
     const e = b + match.length;
+    if (rules.classPreserve.has(match)) return match; // CSS 표준 키워드(ui-monospace 등)
     if (b > 0 && s[b - 1] === "/") {
       note("경로 속 이름", match);
       return match;
@@ -128,8 +150,14 @@ export function convert(text, rules, { prefixAll = false } = {}) {
     return typeof to === "function" ? to(...args) : to;
   });
 
+  const theme = themeNames(text);
   const toVar = (...args) => {
     const g = args[args.length - 1];
+    const name = g.ctx !== undefined ? g.a : g.b;
+    if (theme.has(name)) {
+      note("Tailwind @theme 변수(사용자 테마로 보고 건너뜀)", "--" + name);
+      return args[0];
+    }
     if (g.ctx !== undefined) {
       bump(counts, "cssVar");
       return g.ctx + rules.varTo + g.a;

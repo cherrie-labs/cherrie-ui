@@ -15,13 +15,13 @@ import { main } from "../main.mjs";
 const SMALL = {
   class: {
     from: "ui-", to: "cherrie-",
-    names: ["btn", "btn--lg", "dialog", "dialog__head", "dialog-in", "type-body", "dialog:open", "alert--text", "btn--surface-x"],
+    names: ["btn", "btn--lg", "dialog", "dialog__head", "dialog-in", "type-body", "dialog:open", "alert--text", "btn--surface-x", "alert"],
     stems: ["stack--", "grid--gap-", "cal-", "type-"],
   },
   attribute: { from: "data-ui", to: "data-cherrie", names: ["", "-open", "-close"] },
   cssVar: {
     from: "--", to: "--cherrie-",
-    tokens: ["text", "text-2", "surface", "radius-xl", "lines-max", "success"],
+    tokens: ["text", "text-2", "surface", "radius-xl", "lines-max", "success", "font-sans", "radius-md"],
     layoutParams: ["lines-max"], publicVars: ["page-bottom"],
     stems: ["type-", "font-"], internalPrefix: "--_",
     anchorNameFrom: "--ui-", anchorNameTo: "--cherrie-",
@@ -63,7 +63,7 @@ describe("클래스 이름", () => {
     same("ui-btn-extra");
     same("ui-btn--lg-x");
   });
-  it("한글 바로 뒤의 ui- 는 단어 중간이다(Python \\w 와 같다)", () => same("한ui-btn"));
+  it("경계는 ASCII 다. 한글 바로 뒤의 ui- 는 바꾼다", () => assert.equal(run("한ui-btn"), "한cherrie-btn"));
 });
 
 describe("data 속성", () => {
@@ -186,6 +186,35 @@ describe("알림만 남기는 것", () => {
   });
 });
 
+describe("표준 이름과 Tailwind 테마", () => {
+  const real = compileRules(JSON.parse(fs.readFileSync(DEFAULT_RULES, "utf8")));
+  it("CSS 표준 ui- 글꼴 키워드는 늘 그대로다(--prefix-all 에서도)", () => {
+    const t = "font-family: ui-monospace, ui-sans-serif, ui-serif, ui-rounded, monospace;";
+    assert.equal(convert(t, real).text, t);
+    assert.equal(convert(t, real, { prefixAll: true }).text, t);
+    assert.ok(!JSON.parse(fs.readFileSync(DEFAULT_RULES, "utf8")).class.names.includes("monospace"));
+  });
+  it("@theme 안의 --font-*·--radius-* 선언과 그 var() 참조는 건너뛰고 알린다", () => {
+    const t = "@theme {\n  --font-sans: Inter;\n  --radius-md: 4px;\n}\n.a { font-family: var(--font-sans); border-radius: var(--radius-md); color: var(--text); }";
+    const r = convert(t, small);
+    assert.ok(r.text.includes("--font-sans: Inter;") && r.text.includes("var(--font-sans)") && r.text.includes("var(--radius-md)"));
+    assert.ok(r.text.includes("var(--cherrie-text)"));
+    assert.ok([...r.notes.keys()].some((k) => k.includes("Tailwind")));
+  });
+});
+
+describe("경계와 바이트", () => {
+  it("한글 조사가 붙은 파일 이름은 경로로 보고 알린다", () => {
+    const r = convert("ui-alert.md에서 본다", small);
+    assert.equal(r.text, "ui-alert.md에서 본다");
+    assert.ok(r.notes.has("경로 속 이름"));
+  });
+  it("경로 확장자를 더 안다", () => {
+    for (const ext of ["scss", "sass", "less", "ts", "tsx", "jsx", "vue", "svelte", "mjs", "cjs", "json", "md"]) same(`import ui-btn.${ext} 를 본다`);
+  });
+  it("조사가 붙은 토큰도 바꾼다", () => assert.equal(run("var(--text)에서 --text: red"), "var(--cherrie-text)에서 --cherrie-text: red"));
+});
+
 describe("파일과 명령", () => {
   const sink = () => {
     const lines = [];
@@ -228,5 +257,76 @@ describe("파일과 명령", () => {
     fs.writeFileSync(path.join(d, "a.html"), '<p class="cherrie-btn">x</p>\n');
     const a = sink();
     assert.equal(await main(["migrate", d], a.io), 0);
+  });
+});
+
+describe("migrate 파일 처리", () => {
+  const sink = () => {
+    const lines = [];
+    return { lines, io: { stdin: { isTTY: false }, stderr: process.stderr, out: (s = "") => lines.push(s), err: (s = "") => lines.push(s) } };
+  };
+  const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "cherrie-migrate2-"));
+
+  it("BOM 과 CRLF 를 그대로 둔다", async () => {
+    const d = tmp();
+    fs.writeFileSync(path.join(d, "a.css"), Buffer.from("\xef\xbb\xbf.ui-btn {\r\n  color: red;\r\n}\r\n", "latin1"));
+    fs.writeFileSync(path.join(d, "b.css"), ".ui-btn {\n}\n");
+    assert.equal(await main(["migrate", d, "--yes"], sink().io), 0);
+    assert.deepEqual([...fs.readFileSync(path.join(d, "a.css"))], [...Buffer.from("\xef\xbb\xbf.cherrie-btn {\r\n  color: red;\r\n}\r\n", "latin1")]);
+    assert.equal(fs.readFileSync(path.join(d, "b.css"), "utf8"), ".cherrie-btn {\n}\n");
+  });
+
+  it("결과물·의존 폴더와 2MB 넘는 파일은 건너뛰고 알린다", async () => {
+    const d = tmp();
+    for (const n of ["dist", "build", ".next", "out", "coverage", "node_modules", ".git"]) {
+      fs.mkdirSync(path.join(d, n));
+      fs.writeFileSync(path.join(d, n, "x.css"), ".ui-btn{}");
+    }
+    fs.writeFileSync(path.join(d, "big.css"), ".ui-btn{}" + " ".repeat(2 * 1024 * 1024 + 1));
+    fs.writeFileSync(path.join(d, "ok.css"), ".ui-btn{}");
+    const a = sink();
+    assert.equal(await main(["migrate", d, "--yes"], a.io), 0);
+    assert.equal(fs.readFileSync(path.join(d, "ok.css"), "utf8"), ".cherrie-btn{}");
+    assert.ok(fs.readFileSync(path.join(d, "big.css"), "utf8").startsWith(".ui-btn{}"));
+    for (const n of ["dist", "build", ".next", "out", "coverage", "node_modules", ".git"]) assert.equal(fs.readFileSync(path.join(d, n, "x.css"), "utf8"), ".ui-btn{}", n);
+    assert.ok(a.lines.some((l) => l.includes("2MB") && l.includes("big.css")));
+  });
+
+  it("경로를 주지 않으면 실패한다(. 로 돌지 않는다)", async () => {
+    const a = sink();
+    assert.equal(await main(["migrate"], a.io), 1);
+    assert.ok(a.lines.some((l) => l.includes("경로")));
+  });
+
+  it("쓸 수 없는 파일이 하나라도 있으면 아무것도 쓰기 전에 한 줄 오류로 멈춘다", async (t) => {
+    const d = tmp();
+    const a = path.join(d, "a.css");
+    const b = path.join(d, "b.css");
+    fs.writeFileSync(a, ".ui-btn{}");
+    fs.writeFileSync(b, ".ui-btn{}");
+    fs.chmodSync(b, 0o444);
+    try {
+      try { fs.accessSync(b, fs.constants.W_OK); t.skip("읽기 전용을 지킬 수 없는 환경(root)"); return; } catch { /* 지켜진다 */ }
+      const s = sink();
+      assert.equal(await main(["migrate", d, "--yes"], s.io), 1);
+      assert.equal(fs.readFileSync(a, "utf8"), ".ui-btn{}");
+      assert.ok(s.lines.some((l) => l.startsWith("cherrie: ") && l.includes("b.css")));
+      assert.ok(!s.lines.some((l) => l.includes("    at ")));
+    } finally {
+      fs.chmodSync(b, 0o644);
+    }
+  });
+
+  it("쓰는 도중 실패하면 어디까지 썼는지 알린다", async () => {
+    const d = tmp();
+    fs.writeFileSync(path.join(d, "a.css"), ".ui-btn{}");
+    fs.writeFileSync(path.join(d, "b.css"), ".ui-btn{}");
+    fs.mkdirSync(path.join(d, ".b.css.cherrie-tmp")); // b.css 의 임시 파일 자리를 막아 두 번째 쓰기를 실패시킨다
+    const s = sink();
+    assert.equal(await main(["migrate", d, "--yes"], s.io), 1);
+    assert.equal(fs.readFileSync(path.join(d, "a.css"), "utf8"), ".cherrie-btn{}");
+    assert.equal(fs.readFileSync(path.join(d, "b.css"), "utf8"), ".ui-btn{}");
+    assert.ok(s.lines.some((l) => l.startsWith("cherrie: ") && l.includes("b.css") && l.includes("여기까지 썼다(1개)") && l.includes("a.css")), s.lines.join("\n"));
+    assert.ok(!s.lines.some((l) => l.includes("    at ")));
   });
 });

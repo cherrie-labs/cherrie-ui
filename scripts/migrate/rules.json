@@ -5,6 +5,8 @@
  "class": {
   "from": "ui-",
   "to": "cherrie-",
+  "preserve": ["ui-monospace", "ui-sans-serif", "ui-serif", "ui-rounded"],
+  "preserveNote": "preserve: CSS 표준 글꼴 키워드. Armatura 클래스가 아니므로 --prefix-all 에서도 바꾸지 않는다.",
   "names": [
    "accordion",
    "accordion__content",
@@ -693,7 +695,6 @@
    "mobile-nav__icon",
    "mobile-nav__item",
    "mobile-nav__label",
-   "monospace",
    "multi-select",
    "multi-select__clear",
    "multi-select__control",
@@ -1216,6 +1217,7 @@
   "note": "names: data-ui 뒤에 붙는 꼴. 목록에 없는 data-ui-* 도 같은 규칙으로 바꾼다."
  },
  "cssVar": {
+  "themeSkip": "같은 파일의 Tailwind @theme { } 블록이 선언한 변수(--font-sans, --radius-md, --scale-large 등)는 사용자 테마다. 그 이름의 선언과 var() 참조는 바꾸지 않고 알린다.",
   "from": "--",
   "to": "--cherrie-",
   "tokens": [

@@ -240,35 +240,68 @@ describe("끝에서 끝까지", () => {
   });
 });
 
+const fakeSource = (version, layer) => {
+  const src = mkTmp();
+  const put = (rel, text) => { fs.mkdirSync(path.dirname(path.join(src, rel)), { recursive: true }); fs.writeFileSync(path.join(src, rel), text); };
+  put("VERSION", version + "\n");
+  put("tokens.css", `@layer ${layer} {\n:root{--text:#000}\n}\n`);
+  put("src/css/00-base.css", ".base{}\n");
+  put("src/css/x.css", ".x{}\n");
+  put("src/js/00-core.js", "core()\n");
+  put("dist/parts/js/01-icons.min.js", "icons()\n");
+  put("dist/AGENTS.armatura.md", "# 규칙\n");
+  put("dist/parts.txt", [
+    "always\t00-base.css\t00-core.js",
+    "order\t00-base.css x.css\t00-core.js 01-icons.js",
+    "iconRuntime\t01-icons.js",
+    "icons\t",
+    "c\tX\t00-base.css x.css\t-\t-",
+  ].join("\n") + "\n");
+  return { src, put };
+};
+
 describe("옛 판(0.1) 기록과 섞일 때", () => {
-  it("update 가 armatura.json 기록을 cherrie.json 으로 옮기고 옛 파일을 지운다", () => {
+  const legacy = () => {
     const d = mkTmp();
     fs.mkdirSync(path.join(d, "armatura"));
-    for (const f of ["armatura.css", "armatura.js", "AGENTS.armatura.md"]) fs.writeFileSync(path.join(d, "armatura", f), "old");
-    fs.writeFileSync(path.join(d, "armatura", "armatura.json"), JSON.stringify({ tag: "v0.1.9", min: false, components: ["Button"], icons: [] }, null, 2));
-    const r = cherrie(d, ["update"]);
-    assert.equal(r.code, 0, r.err);
-    assert.deepEqual(fs.readdirSync(path.join(d, "armatura")).sort(), ["AGENTS.cherrie.md", "cherrie.css", "cherrie.js", "cherrie.json"]);
-    assert.match(r.out, /0\.1 판 기록/);
-    assert.equal(body(path.join(d, "armatura", "cherrie.css")), expectedSrc(["Button"], "cherrie").css);
+    const files = { "armatura.css": "/* 손으로 고침 */ .mine{}", "armatura.js": "mine()", "AGENTS.armatura.md": "옛 규칙", "armatura.json": JSON.stringify({ tag: "v0.1.9", min: false, components: ["Button"], icons: [] }, null, 2) };
+    for (const [n, t] of Object.entries(files)) fs.writeFileSync(path.join(d, "armatura", n), t);
+    return { d, files };
+  };
+
+  it("플래그 없이 update·add 하면 거절하고 옛 파일을 하나도 건드리지 않는다", () => {
+    const { d, files } = legacy();
+    for (const args of [["update"], ["add", "Alert"], ["remove", "Button"]]) {
+      const r = cherrie(d, args);
+      assert.equal(r.code, 1, args.join(" "));
+      assert.match(r.err, /cherrie migrate/);
+      assert.match(r.err, /--from-armatura/);
+    }
+    assert.deepEqual(fs.readdirSync(path.join(d, "armatura")).sort(), Object.keys(files).sort());
+    for (const [n, t] of Object.entries(files)) assert.equal(fs.readFileSync(path.join(d, "armatura", n), "utf8"), t, n);
+    assert.equal(fs.existsSync(path.join(d, "cherrie")), false);
   });
 
-  it("받는 판이 0.1 이면 부품 CSS 를 @layer armatura 로 감싼다(가짜 저장소 폴더로)", () => {
-    const src = mkTmp();
-    const put = (rel, text) => { fs.mkdirSync(path.dirname(path.join(src, rel)), { recursive: true }); fs.writeFileSync(path.join(src, rel), text); };
-    put("tokens.css", "@layer armatura {\n:root{--text:#000}\n}\n");
-    put("src/css/00-base.css", ".base{}\n");
-    put("src/css/x.css", ".x{}\n");
-    put("src/js/00-core.js", "core()\n");
-    put("dist/parts/js/01-icons.min.js", "icons()\n");
-    put("dist/AGENTS.armatura.md", "# 규칙\n");
-    put("dist/parts.txt", [
-      "always\t00-base.css\t00-core.js",
-      "order\t00-base.css x.css\t00-core.js 01-icons.js",
-      "iconRuntime\t01-icons.js",
-      "icons\t",
-      "c\tX\t00-base.css x.css\t-\t-",
-    ].join("\n") + "\n");
+  it("update --from-armatura 는 cherrie/ 에 새로 만들고 옛 파일은 .bak 으로 옮긴다(지우지 않는다)", () => {
+    const { d, files } = legacy();
+    const r = cherrie(d, ["update", "--from-armatura"]);
+    assert.equal(r.code, 0, r.err);
+    assert.equal(body(path.join(d, "cherrie", "cherrie.css")), expectedSrc(["Button"], "cherrie").css);
+    for (const [n, t] of Object.entries(files)) {
+      assert.equal(fs.existsSync(path.join(d, "armatura", n)), false, `${n} 은 .bak 으로 옮겨졌다`);
+      assert.equal(fs.readFileSync(path.join(d, "armatura", `${n}.bak`), "utf8"), t, `${n}.bak`);
+    }
+    assert.deepEqual(JSON.parse(fs.readFileSync(path.join(d, "cherrie", "cherrie.json"), "utf8")).components, ["Button"]);
+    // 같은 .bak 이 이미 있으면 덮어쓰지 않고 번호를 붙인다
+    fs.writeFileSync(path.join(d, "armatura", "armatura.css"), "또 고침");
+    fs.writeFileSync(path.join(d, "armatura", "armatura.json"), files["armatura.json"]);
+    assert.equal(cherrie(d, ["update", "--from-armatura", "--dir", "armatura"]).code, 0);
+    assert.equal(fs.readFileSync(path.join(d, "armatura", "armatura.css.bak"), "utf8"), files["armatura.css"]);
+    assert.equal(fs.readFileSync(path.join(d, "armatura", "armatura.css.bak.1"), "utf8"), "또 고침");
+  });
+
+  it("받은 tokens.css 의 층 이름이 armatura 면 그 이름으로 감싼다(가짜 저장소 폴더로)", () => {
+    const { src } = fakeSource("0.1", "armatura");
     const d = mkTmp();
     const r = cherrie(d, ["add", "X"], { source: src });
     assert.equal(r.code, 0, r.err);
@@ -276,7 +309,80 @@ describe("옛 판(0.1) 기록과 섞일 때", () => {
     assert.match(css, /\n@layer armatura \{\n/);
     assert.match(css, /\} \/\* @layer armatura \*\/\n$/);
     assert.doesNotMatch(css, /@layer cherrie/);
-    // 같은 폴더를 0.2 저장소로 update 하면 층 이름이 cherrie 로 따라간다
-    assert.equal(cherrie(d, ["update"], { source: PACKAGE_ROOT }).code, 1, "부품 X 는 0.2 저장소에 없다");
+  });
+});
+
+describe("판과 입력 검사", () => {
+  it("0.1 태그로는 cherrie 파일을 만들지 않고 옛 install.sh 를 안내한다", () => {
+    for (const args of [["add", "Button", "--tag", "v0.1.6"], ["update", "--tag", "v0.1.6"]]) {
+      const d = mkTmp();
+      if (args[0] === "update") { cherrie(d, ["add", "X"], { source: fakeSource("0.2", "cherrie").src }); }
+      const r = cherrie(d, args, { source: "" });
+      assert.equal(r.code, 1, args.join(" "));
+      assert.match(r.err, /install\.sh/);
+      assert.equal(fs.existsSync(path.join(d, "cherrie", "cherrie.css")), args[0] === "update");
+    }
+  });
+
+  it("cherrie.json 의 tag 가 0.1 판이거나 꼴이 아니면 거절한다", () => {
+    for (const tag of ["v0.1.9", "../../etc", "latest", "v0.2.1/../../x"]) {
+      const d = mkTmp();
+      fs.mkdirSync(path.join(d, "cherrie"));
+      fs.writeFileSync(path.join(d, "cherrie", "cherrie.json"), JSON.stringify({ tag, min: false, components: ["X"], icons: [] }));
+      const r = cherrie(d, ["update"], { source: "" });
+      assert.equal(r.code, 1, tag);
+      assert.match(r.err, /판/);
+    }
+  });
+
+  it("가장 새 판은 CLI 자신의 판(0.2)에서만 고른다", async () => {
+    const { pickLatest } = await import("../source.mjs");
+    assert.equal(pickLatest(["v0.1.9", "v0.2.3", "v0.2.10", "v0.3.0", "x", "v0.2.9"]), "v0.2.10");
+    assert.throws(() => pickLatest(["v0.1.9", "v0.3.0"]), /v0\.2\.N 릴리스가 아직 없다/);
+    process.env.CHERRIE_DEFAULT_TAG = "v0.1.5";
+    try { await assert.rejects(latestTag(), /받는 판\(0\.2\)/); } finally { delete process.env.CHERRIE_DEFAULT_TAG; }
+  });
+
+  it("부품 목록의 파일 이름이 경로를 벗어나면 거절한다", () => {
+    const { src, put } = fakeSource("0.2", "cherrie");
+    put("dist/parts.txt", fs.readFileSync(path.join(src, "dist/parts.txt"), "utf8").replace("00-base.css x.css", "00-base.css ../../evil.css"));
+    const d = mkTmp();
+    const r = cherrie(d, ["add", "X"], { source: src });
+    assert.equal(r.code, 1);
+    assert.match(r.err, /이름/);
+    assert.equal(fs.existsSync(path.join(d, "cherrie", "cherrie.css")), false);
+  });
+
+  it("저장소 폴더 밖 경로는 읽지 않는다", async () => {
+    const { openSource } = await import("../source.mjs");
+    const src = openSource({ source: PACKAGE_ROOT });
+    assert.equal(await src.tryText("../package.json"), null);
+    assert.ok(await src.tryText("package.json"));
+  });
+
+  it("규칙 요약 받기: 없음(404)과 네트워크 실패를 가른다", async () => {
+    const { openSource, textOf } = await import("../source.mjs");
+    const real = globalThis.fetch;
+    try {
+      globalThis.fetch = async () => ({ ok: false, status: 404 });
+      assert.equal(await openSource({ tag: "v0.2.1" }).tryText("dist/AGENTS.cherrie.md"), null);
+      await assert.rejects(textOf(openSource({ tag: "v0.2.1" }), "dist/AGENTS.cherrie.md", "dist/AGENTS.armatura.md"), /그 판에 없다/);
+      globalThis.fetch = async () => { throw new TypeError("fetch failed"); };
+      await assert.rejects(openSource({ tag: "v0.2.1" }).tryText("dist/AGENTS.cherrie.md"), /네트워크/);
+      globalThis.fetch = async () => ({ ok: false, status: 503 });
+      await assert.rejects(openSource({ tag: "v0.2.1" }).tryText("x"), /네트워크|503/);
+    } finally {
+      globalThis.fetch = real;
+    }
+  });
+
+  it("--min 은 층 null 을 찍지 않고, --no-min 이 압축을 되돌린다", () => {
+    const d = mkTmp();
+    const r = cherrie(d, ["add", "Button", "--min"]);
+    assert.equal(r.code, 0, r.err);
+    assert.doesNotMatch(r.out, /null/);
+    assert.equal(cherrie(d, ["add", "Alert", "--no-min"]).code, 0);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(d, "cherrie", "cherrie.json"), "utf8")).min, false);
+    assert.equal(body(path.join(d, "cherrie", "cherrie.css")), expectedSrc(["Button", "Alert"], "cherrie").css);
   });
 });
