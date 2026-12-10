@@ -324,6 +324,9 @@ async function compare(component, scenario, o = {}) {
       await settle(side.page);
       if (opts.wait) await side.page.waitForTimeout(opts.wait);
     }
+    // gone: 관찰 전에 두 쪽 모두에서 사라져야 하는 요소(나가는 움직임이 끝나면 지우는 것). 시간만 기다리면 쪽의 타이머가 밀릴 때
+    // (부하가 큰 CI) 옛 쪽의 정리가 관찰보다 늦어 흔들린다. 3초 안에 안 사라지면 그대로 관찰해 차이로 드러낸다
+    if (opts.gone) await Promise.all([before, after].map(side => side.page.waitForFunction(sel => !document.querySelector(sel), opts.gone, { timeout: 3000 }).catch(() => {})));
     const [a, b] = await Promise.all([before.page.evaluate(observe), after.page.evaluate(observe)]);
     // 클래스 자국은 걸음마다 견주지 않고 장면 전체에서 본 종류를 모아 끝에 견준다(닫히는 움직임 동안 보이는 때가 쪽마다 조금 다르다)
     a.classes.forEach(c => seen.before.add(strip(c))); b.classes.forEach(c => seen.after.add(strip(c)));
