@@ -19,6 +19,10 @@ concurrency:
 permissions:
   contents: read
 
+# 러너 Mac 의 시간대(한국)에서는 UTC 자정 근처에 서버 날짜와 브라우저 날짜가 갈린다. 로컬 시험 관례와 옛 GitHub 러너처럼 UTC 로 고정한다. node 와 Playwright 가 띄우는 브라우저가 이 TZ 를 물려받는다. 시간대별 경우는 시험이 timezoneId 로 직접 다룬다
+env:
+  TZ: UTC
+
 jobs:
   check:
     runs-on: [self-hosted, macOS, ARM64, armatura]
