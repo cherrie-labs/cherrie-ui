@@ -341,9 +341,11 @@ Object.assign(SCENARIOS, {
     ['다시 누르면 성공해 처음으로', press('Enter'), { wait: 1100 }]
   ],
   CopyButton: [
-    ['data-copy 단추 누르기', click('[data-cherrie="copy"][data-copy="--cherrie-border-subtle"]'), { wait: 1200, shot: true, shotDiffers: COPY_BUBBLE_POPOVER }],
+    // 캡처는 말풍선이 모두 닫힌 끝 걸음에서 찍는다. 두 쪽을 차례로 누르므로 누른 때가 1초 넘게 갈리고,
+    // 클립보드 실패(1초 기다림) 뒤 3초 말풍선이 찍는 때에 따라 한쪽에만 남았다(React 서버 그리기 쪽에서 6159화소)
+    ['data-copy 단추 누르기', click('[data-cherrie="copy"][data-copy="--cherrie-border-subtle"]'), { wait: 1200 }],
     ['앞 형제 글자를 복사하는 단추', p => p.click('.pv-row .cherrie-copy-text:nth-child(2) [data-cherrie="copy"]'), { wait: 1200 }],
-    ['말풍선이 사라진다', () => {}, { wait: 3200 }]
+    ['말풍선이 사라진다', () => {}, { wait: 3200, shot: true, shotDiffers: COPY_BUBBLE_POPOVER }]
   ]
 });
 
