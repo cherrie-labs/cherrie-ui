@@ -18,7 +18,9 @@ const day = (root, iso) => `${root} button[data-date="${iso}"]`;
 const R = '#cal-range';
 const B = '#cal-book';
 // 달을 넘기면 이전 판(나가는 판)이 움직임이 끝날 때까지 남는다. 두 쪽 모두 사라진 뒤에 견준다
-const FLIP = { wait: 700 };
+// 달 넘김: 나가는 판(옛 .cherrie-calendar__ghost, 헤드리스 data-cherrie-part="ghost")이 움직임 뒤에 지워질 때까지 기다린다.
+// 옛 스크립트는 animationend 나 600ms 타이머로 지우므로, 부하로 쪽의 타이머가 밀리면 700ms 기다림만으로는 남은 판을 관찰한다
+export const FLIP = { wait: 700, gone: '.cherrie-calendar__ghost, [data-cherrie-part="ghost"]' };
 const TWO = '[data-months="2"][data-cherrie="calendar"]';
 
 /** @param {{ click: Function, press: Function, focus: Function, type: Function, fill: Function, exitWait: object }} h */

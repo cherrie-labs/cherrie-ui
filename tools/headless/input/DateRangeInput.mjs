@@ -4,6 +4,7 @@
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
 import { dateRangeInput } from '../../../src/headless/core/index.js';
+import { FLIP } from './Calendar.mjs';
 
 export const script = 'date-range-input.js';
 export const edits = [
@@ -21,7 +22,7 @@ const START = `${F} input[data-which="start"]`;
 const END = `${F} input[data-which="end"]`;
 /** 이 시험이 도는 날에서 n 일 앞뒤의 ISO. 미리보기의 고를 수 있는 끝(max)이 오늘이다 */
 const fromToday = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-const FLIP = { wait: 700 };
+// 달 넘김은 나가는 판이 지워질 때까지 기다린다(Calendar.mjs 의 FLIP 과 같은 까닭)
 /** 열린 달력에서 고를 수 있는 날 가운데 끝에서 k 째(오늘이 끝이라 날짜에 매이지 않는다). 그 날의 선택자 */
 const enabledFromEnd = k => async p => {
   const iso = await p.evaluate(([root, k]) => {
