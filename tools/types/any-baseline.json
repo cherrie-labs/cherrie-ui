@@ -24,6 +24,8 @@
     "src/react/index.d.ts › Menu › useApi › 반환 › Record<> › 반환",
     "src/react/index.d.ts › ProviderProps › [`on${string}`] › (args)",
     "src/react/index.d.ts › ProviderProps › apiRef › React.Ref<> › Record<> › (args)",
-    "src/react/index.d.ts › ProviderProps › apiRef › React.Ref<> › Record<> › 반환"
+    "src/react/index.d.ts › ProviderProps › apiRef › React.Ref<> › Record<> › 반환",
+    "src/react/index.d.ts › StaticPart › (props) › ref › React.Ref<>",
+    "src/react/index.d.ts › icon › (extra) › Record<>"
   ]
 }
