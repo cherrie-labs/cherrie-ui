@@ -184,7 +184,7 @@ setTimeout(() => document.documentElement.setAttribute('data-react-ready', ''), 
 
 // 7단계 묶음 E: 표 감싸개(Table.Wrap)의 넘침 표시. 생성 부품이 헤드리스 명세 overflow 를 붙인다(이 쪽에는 옛 스크립트가 없다).
 // 양성 대조: 같은 클래스의 맨 div(동작 없음)에는 표시가 붙지 않는다
-import { Table as STable } from '../../../src/react/index.js';
+import { Table as STable, DataTable as SDataTable } from '../../../src/react/index.js';
 function WrapOverflow() {
   const box = { width: 200, height: 120, overflow: 'auto' };
   const wide = { width: 600, height: 300 };
@@ -197,6 +197,7 @@ function WrapOverflow() {
     <>
       <STable.Wrap id="wo-wrap" style={box}><STable style={wide}><tbody><tr><td>넓은 표</td></tr></tbody></STable></STable.Wrap>
       <div id="wo-plain" className="cherrie-table-wrap" style={box}><table style={wide}><tbody><tr><td>맨 div</td></tr></tbody></table></div>
+      <SDataTable><SDataTable.Root id="dw-root"><SDataTable.Wrap id="dw-wrap" scroll style={box}><SDataTable.Table style={wide}><tbody><tr><td>DataTable 넓은 표</td></tr></tbody></SDataTable.Table></SDataTable.Wrap></SDataTable.Root></SDataTable>
       <STable.Wrap id="ws-wrap" style={box}><STable key={k} style={{ width: w2, height: 60 }}><tbody><tr><td>{`표 ${k}`}</td></tr></tbody></STable></STable.Wrap>
     </>
   );

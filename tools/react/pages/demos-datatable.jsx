@@ -6,7 +6,7 @@
 // 장면 시험이 같은 선택자로 누르고 Cherrie.datatable.* 를 부를 수 있게 id·data-* 와 전역 이름을 미리보기와 같게 둔다.
 // ?example=<절 이름> 이면 그 절만 남긴다(미리보기의 ?example 과 같다). 서버 그리기와 맞추려고 처음에는 모두 그리고, 붙은 뒤 나머지를 뺀다.
 import * as React from 'react';
-import { DataTable, Menu, Table, icon } from '../../../src/react/index.js';
+import { DataTable, Menu, icon } from '../../../src/react/index.js';
 
 const { useState, useRef, useMemo, useCallback, useEffect, useLayoutEffect } = React;
 const useIso = typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -307,7 +307,7 @@ function ClientDemo({ hidden }) {
               <DataTable.Clear>선택 해제</DataTable.Clear>
             </DataTable.Bulk>
           </DataTable.Header>
-          <Table.Wrap ref={wrap} scroll stack style={{ '--_max': '520px' }}>
+          <DataTable.Wrap ref={wrap} scroll stack style={{ '--_max': '520px' }}>
             <DataTable.Table ref={table} className="cherrie-table--stack">
               <caption className="cherrie-sr-only">팀원 목록</caption>
               <thead>
@@ -331,7 +331,7 @@ function ClientDemo({ hidden }) {
                 )) : <EmptyRow q={view.q} span={span} />}
               </DataTable.Body>
             </DataTable.Table>
-          </Table.Wrap>
+          </DataTable.Wrap>
           <DataTable.Foot>
             <DataTable.Range>{view.ready ? rangeText(view) : ''}</DataTable.Range>
             <DataTable.FootEnd>
@@ -362,7 +362,8 @@ function ServerDemo({ hidden }) {
   const api = useRef(null);
   useGlobalApi('dt-server', api);
   const pager = useRef(null), wrap = useRef(null), table = useRef(null);
-  // 가짜 서버: 정렬·검색·쪽 상태를 들고 있다가 600ms 뒤 결과를 돌려준다(미리보기 예시 스크립트와 같다)
+  // 가짜 서버: 정렬·검색·쪽 상태를 들고 있다가 요청 때의 상태로 600ms(window.dtServerDelay) 뒤 결과를 돌려준다(미리보기 예시 스크립트와 같다).
+  // 요청 사건의 id 를 setRows 에 돌려주고, 늦게 온 옛 응답(isLatest 거짓)은 앱의 행 자료에도 들이지 않는다
   const q = useRef({ key: '', dir: 'none', q: '', page: 1, size: 5 });
   // 코어가 (다시) 붙을 때 넘길 마지막 상태
   const last = useRef({ rows: [], total: 37, loading: true, page: 1 });
@@ -371,12 +372,13 @@ function ServerDemo({ hidden }) {
   const capture = useDrawEffects(view, { pager, wrap, table, lock: true });
   const [out, setOut] = useState('요청이 여기에 찍힙니다.');
   const rowOf = p => ({ key: p.key, cells: { name: { text: `${p.name}${p.email}` }, role: { text: p.role }, projects: { text: String(p.projects) } } });
-  const fetchRows = useCallback(() => {
+  const fetchRows = useCallback(id => {
+    const s = { ...q.current };
     last.current = { ...last.current, loading: true };
     if (api.current) api.current.setLoading(true);
-    setOut(`요청 ${JSON.stringify(q.current)}`);
+    setOut(`요청 ${JSON.stringify(s)}`);
     setTimeout(() => {
-      const s = q.current;
+      if (api.current && !api.current.isLatest(id)) return;
       let list = all.filter(p => !s.q || (p.name + p.email).includes(s.q));
       if (s.key && s.dir !== 'none') {
         const sign = s.dir === 'asc' ? 1 : -1;
@@ -385,9 +387,9 @@ function ServerDemo({ hidden }) {
       const rows = list.slice((s.page - 1) * s.size, s.page * s.size);
       setByKey(byKeyOf(rows));
       last.current = { rows: rows.map(rowOf), total: list.length, loading: false, page: s.page };
-      if (api.current) api.current.setRows(last.current.rows, { total: list.length, page: s.page });
+      if (api.current) api.current.setRows(last.current.rows, { total: list.length, page: s.page, id });
       setOut(`응답 ${rows.length}행 / 전체 ${list.length}건`);
-    }, 600);
+    }, window.dtServerDelay ?? 600);
   }, [all]);
   const started = useRef(false);
   useEffect(() => { if (!started.current) { started.current = true; fetchRows(); } }, [fetchRows]);
@@ -410,9 +412,9 @@ function ServerDemo({ hidden }) {
       <h2 className="pv-title" id="pv-t2" style={{ display: 'none' }}>서버 모드 — 가짜 서버 응답 600ms</h2>
       <div className="pv-cap" style={{ display: 'none' }}>정렬·검색·쪽 이동을 표가 직접 하지 않고 이벤트만 낸다. 이 시연은 이벤트마다 600ms 스켈레톤을 보이고 결과를 넣는다.</div>
       <DataTable mode="server" defaultPageSize={5} total={37} apiRef={api} onView={onView}
-        onSort={d => { Object.assign(q.current, { key: d.key, dir: d.dir, page: 1 }); fetchRows(); }}
-        onSearch={d => { Object.assign(q.current, { q: d.q, page: 1 }); fetchRows(); }}
-        onPage={d => { Object.assign(q.current, { page: d.page, size: d.size }); fetchRows(); }}>
+        onSort={d => { Object.assign(q.current, { key: d.key, dir: d.dir, page: 1 }); fetchRows(d.id); }}
+        onSearch={d => { Object.assign(q.current, { q: d.q, page: 1 }); fetchRows(d.id); }}
+        onPage={d => { Object.assign(q.current, { page: d.page, size: d.size }); fetchRows(d.id); }}>
         <DataTable.Root id="dt-server" data-cherrie="datatable" data-mode="server" data-size="5" data-total="37">
           <DataTable.Header>
             <DataTable.Toolbar>
@@ -424,7 +426,7 @@ function ServerDemo({ hidden }) {
               <DataTable.Clear>선택 해제</DataTable.Clear>
             </DataTable.Bulk>
           </DataTable.Header>
-          <Table.Wrap ref={wrap} scroll stack>
+          <DataTable.Wrap ref={wrap} scroll stack>
             <DataTable.Table ref={table} className="cherrie-table--stack">
               <caption className="cherrie-sr-only">팀원 목록(서버)</caption>
               <thead>
@@ -448,7 +450,7 @@ function ServerDemo({ hidden }) {
                   )) : <EmptyRow q={view.q} span={4} />}
               </DataTable.Body>
             </DataTable.Table>
-          </Table.Wrap>
+          </DataTable.Wrap>
           <DataTable.Foot>
             <DataTable.Range>{view.ready ? rangeText(view) : ''}</DataTable.Range>
             <DataTable.FootEnd>
@@ -520,7 +522,7 @@ function NarrowDemo({ hidden }) {
                 <DataTable.Tools><button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">{icon('export')}내보내기</button></DataTable.Tools>
               </DataTable.Toolbar>
             </DataTable.Header>
-            <Table.Wrap ref={wrap} stack>
+            <DataTable.Wrap ref={wrap} stack>
               <DataTable.Table ref={table} className="cherrie-table--stack">
                 <caption className="cherrie-sr-only">팀원 목록(좁은 폭)</caption>
                 <thead>
@@ -536,7 +538,7 @@ function NarrowDemo({ hidden }) {
                   {rows.length ? rows.map(p => <NarrowRow key={p.key} p={p} />) : <EmptyRow q={view.q} span={5} />}
                 </DataTable.Body>
               </DataTable.Table>
-            </Table.Wrap>
+            </DataTable.Wrap>
             <DataTable.Foot>
               <DataTable.Range>{rangeText(view)}</DataTable.Range>
               <Pager key={view.pagerSeq || 0} ref={pager} view={view} />

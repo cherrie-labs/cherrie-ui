@@ -352,7 +352,34 @@ export const SCENARIOS = {
     ['↓ Enter 로 고르기', async p => { await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); }],
     ['꺼진 칸은 열리지 않는다', p => p.click('#cb-dis', { force: true })],
     ['읽기 전용 칸은 열리지 않는다', async p => { await p.click('#cb-ro'); await p.keyboard.press('ArrowDown'); }],
-    ['틀 빈 곳을 누르면 입력 칸에 초점', p => p.click('#cb-err-root .cherrie-combobox__control', { position: { x: 300, y: 10 } })]
+    ['틀 빈 곳을 누르면 입력 칸에 초점', p => p.click('#cb-err-root .cherrie-combobox__control', { position: { x: 300, y: 10 } })],
+    // 반대 검토: 질의 듣개 안에서 바로(동기) 답하면, 그 답의 알림(결과 수)이 질의의 「검색하는 중」보다 뒤에 남는다
+    ['비동기: 질의 듣개 안에서 바로 답하면 결과 수를 알린다', async p => {
+      await p.evaluate(() => {
+        const root = document.getElementById('cb-async-root');
+        const list = [{ value: 'kr', label: '한국' }, { value: 'jp', label: '일본' }];
+        root.addEventListener('cherrie-combobox:query', e => {
+          e.stopImmediatePropagation();
+          const H = /** @type {any} */ (window).CherrieHeadless;
+          const api = H && (H.get(root) || H.get(root.id));
+          if (api) api.setOptions(list, { id: e.detail.id });
+          else /** @type {any} */ (window).Cherrie.combobox.setOptions(root, list);
+        }, true);
+      });
+      // 고른 값을 지우기 단추로 비운다(글자를 지우면 숨은 폼 값을 비우는 때가 옛 스크립트와 다르다)
+      await p.click('#cb-async-root button[aria-label="선택 지우기"]');
+      await p.focus('#cb-async');
+      await p.keyboard.type('한');
+      await p.waitForTimeout(300);
+      // 알림 칸 글을 견주는 출력 칸(.pv-out)에 옮겨 적는다
+      await p.evaluate(() => {
+        const live = document.querySelector('#cb-async-root [aria-live], #cb-async-root [role="status"]');
+        const out = document.createElement('output');
+        out.className = 'pv-out';
+        out.textContent = `cb-async live: ${live ? live.textContent : '-'}`;
+        document.body.appendChild(out);
+      });
+    }]
   ],
   // 반대 검토에서 나온 경계 장면
   Edge: [
@@ -572,6 +599,8 @@ export const listenTable = p => p.evaluate(() => {
   ['select', 'bulk', 'open', 'sort', 'search', 'page', 'filter'].forEach(n => document.addEventListener(`cherrie-datatable:${n}`, e => {
     const d = { ...e.detail };
     if (d.row) d.row = d.row.getAttribute('data-key');
+    // 서버 모드 요청 사건의 id(응답 짝짓기 번호)는 헤드리스가 더한 칸이라 옛 스크립트에 없다. 짝짓기는 lateServerResponse 가 따로 본다
+    delete d.id;
     log(`${e.target.id}:${n}:${JSON.stringify(d)}`);
   }));
 });
@@ -635,6 +664,20 @@ Object.assign(SCENARIOS, {
     ['행 높이 「한 줄」: 보조 줄은 title 로', click(`${DT} [role="tab"][data-rows="single"]`), { wait: 150, shot: true }],
     ['「넉넉」', click(`${DT} [role="tab"][data-rows="comfortable"]`), T],
     ['API clearSelection·refresh', async p => { await api('clearSelection', 'dt-client')(p); await api('refresh', 'dt-client')(p); }, T],
+    // 반대 검토: 행 안의 표시 부품(조작 요소가 아닌 시각 표시)을 눌러도 행이 열린다
+    ['행 안의 시각 표시(Timestamp)를 눌러도 행을 연다', async p => {
+      await p.evaluate(sel => {
+        const td = document.querySelector(`${sel} tbody tr[data-key] td[data-col="status"]`);
+        const t = document.createElement('time');
+        t.id = 'dt-probe-time';
+        t.className = 'cherrie-timestamp';
+        t.setAttribute('data-cherrie', 'timestamp');
+        t.setAttribute('datetime', '2026-01-01T00:00:00Z');
+        t.textContent = '1월 1일';
+        td.appendChild(t);
+      }, DT);
+      await p.click('#dt-probe-time');
+    }, T],
     // 서버 모드: 표는 사건만 내고, 예시가 600ms 뒤 setLoading·setRows 로 결과를 넣는다
     ['서버: 첫 응답', () => {}, { wait: 800, shot: true }],
     ['서버: 이름 정렬은 사건만 내고 불러오는 중', click(head('#dt-server', 'name')), { wait: 60 }],
@@ -701,7 +744,39 @@ export const DATATABLE_CLIENT = [
   ...dtSteps.slice(1, dtAt('서버: 첫 응답')).filter(s => !REACT_SKIP.has(s[0]))
 ];
 export const DATATABLE_SERVER_BEFORE = `/components/DataTable/preview.html?example=${encodeURIComponent('서버 모드')}`;
+// 서버 절의 첫 걸음: 가짜 서버(600ms)의 첫 응답이 온 뒤에 본다. 쪽을 여는 데 걸린 시간(수화 등)에 따라 불러오는 중·첫 응답 가운데 하나를 보면 경주가 된다
+const firstResponse = async p => {
+  await stripOthers(p);
+  await p.waitForFunction(() => /^응답/.test((document.getElementById('dt-out-s') || { textContent: '' }).textContent), null, { timeout: 5000 });
+};
 export const DATATABLE_SERVER = [
-  ['처음: 불러오는 중', stripOthers, { shot: true }],
+  ['처음: 첫 응답을 받은 뒤', firstResponse, { shot: true }],
   ...dtSteps.slice(dtAt('서버: 첫 응답'), dtAt('390px 틀: 처음'))
 ];
+
+/**
+ * 서버 모드의 늦게 온 옛 응답(시험 쪽에서 직접 본다. 옛 스크립트는 응답 id 를 짝짓지 않아 견주기 장면에 넣을 수 없다).
+ * 가짜 서버 지연(window.dtServerDelay)을 요청마다 바꿔 첫 검색의 응답이 둘째 검색의 응답보다 늦게 오게 한다.
+ * 표는 마지막 요청(둘째 검색)의 행만 보이고 불러오는 중이 풀려 있어야 한다
+ * @param {import('playwright').Page} p
+ * @returns {Promise<{ rows: string[], busy: string | null, want: string, stale: string }>}
+ */
+export async function lateServerResponse(p) {
+  const S = '#dt-server';
+  await p.waitForFunction(() => /^응답/.test((document.getElementById('dt-out-s') || { textContent: '' }).textContent), null, { timeout: 5000 });
+  const search = async (q, delay) => {
+    await p.evaluate(d => { /** @type {any} */ (window).dtServerDelay = d; }, delay);
+    await p.fill(`${S} input[data-dt="search"]`, q);
+    await p.keyboard.press('Enter');
+  };
+  const stale = '김', want = '이';
+  await search(stale, 900);
+  await p.waitForTimeout(50);
+  await search(want, 100);
+  await p.waitForTimeout(1300);
+  return p.evaluate(({ sel, stale, want }) => ({
+    rows: [...document.querySelectorAll(`${sel} tbody tr[data-key] td[data-col="name"]`)].map(td => td.textContent.trim()),
+    busy: document.querySelector(`${sel} tbody`).getAttribute('aria-busy'),
+    want, stale
+  }), { sel: S, stale, want });
+}

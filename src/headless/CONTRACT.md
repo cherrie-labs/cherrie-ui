@@ -280,7 +280,11 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계 DataTable | `EventInfo.interactive`(대상과 듣개 사이에 조작 요소가 있나), 중립 키 이벤트에 `altKey`·`ctrlKey`·`metaKey` | 바닐라·React·Vue 연결 층이 채운다. 행을 누르면 여는 표가 행 안의 단추·체크 상자·메뉴를 가른다 |
 | 7단계 DataTable | 효과 `navigate { href }` | DOM 실행기가 `location.assign` 한다 |
 | 7단계 DataTable | `ControlSpec.type`에 `number`·`string[]` | 생성기가 `number`·`readonly string[]` 타입을 쓴다 |
-| 7단계 DataTable | 바닐라·React·Vue 연결 층: 효과를 실행하는 동안(emit 듣개 안에서 API 를 부른 경우) 보낸 사건의 효과를 그 자리에서 마저 실행한다(바닐라는 속성도 먼저 적는다. React·Vue 는 사건 알림(emit)만 그 자리에서 내고, 속성과 DOM 을 읽고 쓰는 효과는 다음 그리기 뒤에 실행한다). React 18 에서는 `inert` 를 빈 글자로 넘긴다. 전에는 이번 차례가 끝난 뒤(React·Vue 는 다시 그린 뒤)로 미뤘다 | 없음. 옛 스크립트처럼 듣개가 돌아오기 전에 결과 사건(`select` 등)이 나간다. 같은 사건 이름의 on<사건> prop 은 겹쳐 실행해도 한 번만 부른다 |
+| 7단계 DataTable | 바닐라·React·Vue 연결 층: 효과를 실행하는 동안(emit 듣개 안에서 API 를 부른 경우) 보낸 사건은 사건 알림(emit)만 그 자리에서 낸다. 나머지 효과(알림 칸·초점·타이머 등)는 바깥 차례의 효과가 다 돈 뒤에 실행한다(바닐라는 속성을 먼저 적고 바깥 차례가 한 번 더 돈다. React·Vue 는 다음 그리기 뒤). 바깥에 남은 옛 효과가 새 효과를 덮지 않는다(Combobox 질의 듣개 안에서 바로 답하면 「검색하는 중」 뒤에 결과 수). React 18 에서는 `inert` 를 빈 글자로 넘긴다. 전에는 이번 차례가 끝난 뒤(React·Vue 는 다시 그린 뒤)로 미뤘다 | 없음. 옛 스크립트처럼 듣개가 돌아오기 전에 결과 사건(`select` 등)이 나간다. 같은 사건 이름의 on<사건> prop 은 겹쳐 실행해도 한 번만 부른다 |
+| 7단계 DataTable 검토 반영 | `EventInfo.interactive`의 조작 요소를 요소와 역할로만 고른다(`[data-cherrie]` 뺌) | 행 안의 비조작 부품(시각 표시 등)을 눌러도 행이 열린다(옛 스크립트와 같다) |
+| 7단계 DataTable 검토 반영 | DataTable 서버 모드 요청 사건(`sort`·`search`·`page`·`filter`)의 detail 에 `id`, `setRows(rows, { id })`, API `isLatest(id)` | 마지막 요청이 아닌 id 의 응답(늦게 온 옛 응답)은 코어가 버리고 불러오는 중을 그대로 둔다. id 를 주지 않으면 예전처럼 늘 받는다. 바닐라 그리기는 옛 응답의 행을 들이지 않는다 |
+| 7단계 DataTable 검토 반영 | 행을 받기 전에 들어온 제어 값(`$set-*`: 처음 맞추는 default<값>·제어 값)은 상태만 바꾼다 | 사건(서버 모드 sort·search·page)·알림을 내지 않는다. 쪽(page)은 행을 받은 뒤 범위로 자른다(`defaultPage` 를 지킨다) |
+| 7단계 DataTable 검토 반영 | 대응표: 헤드리스 부품의 디자인만의 부위에도 `behavior` | `DataTable.Wrap`이 `Table.Wrap`과 같은 넘침 명세(`overflow`)와 변형(`scroll`·`stack`)을 쓴다 |
 
 ## 요소를 그리는 연결 층(React·Vue)
 

@@ -176,7 +176,7 @@ export declare const DataTable: ((props: ProviderProps & { mode?: string; total?
   BulkActions: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Action: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
   Clear: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Wrap: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Wrap: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType; scroll?: boolean; stack?: boolean } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Table: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"table"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["table"]>>;
   ColumnHeader: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"th"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["th"]>>;
   SortButton: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;

@@ -32,6 +32,7 @@ import { createEffectRunner } from "../dom/effects.js";
  *   lastOptions: string,
  *   flushing: boolean,
  *   effecting: boolean,
+ *   deferred: any[],
  *   again: boolean,
  *   off: () => void,
  *   disconnect: () => void,
@@ -176,10 +177,12 @@ export function start(specs, opts = {}) {
   }
 
   function flush(inst) {
-    // 효과를 실행하는 동안(emit 듣개 안에서 API 를 부른 경우) 보낸 사건은 그 자리에서 마저 적고 실행한다. 옛 스크립트처럼
-    // 듣개가 돌아오기 전에 그 결과 사건이 나간다. 속성을 적는 동안 들어온 사건은 이번 차례가 끝난 뒤 다시 돈다
-    // 계약 변경(0.2 7단계 DataTable)
+    // 효과를 실행하는 동안(emit 듣개 안에서 API 를 부른 경우) 보낸 사건은 그 자리에서 속성을 적고 사건 알림(emit)만 낸다.
+    // 옛 스크립트처럼 듣개가 돌아오기 전에 그 결과 사건이 나간다. 나머지 효과(알림 칸·초점·타이머 등)는 바깥 차례의 효과가
+    // 다 돈 뒤에 실행한다(바깥에 남은 옛 효과가 새 효과를 덮지 않게. 예: Combobox 질의 듣개 안에서 바로 답하면 「검색하는 중」 뒤에 결과 수).
+    // 속성을 적는 동안 들어온 사건은 이번 차례가 끝난 뒤 다시 돈다. 계약 변경(0.2 7단계 DataTable)
     if (inst.flushing && !inst.effecting) { inst.again = true; return; }
+    const nested = inst.flushing && inst.effecting;
     const outer = inst.flushing, outerEffecting = inst.effecting;
     inst.flushing = true;
     inst.effecting = false;
@@ -223,8 +226,18 @@ export function start(specs, opts = {}) {
         // 이 부품(inst)의 몫으로 적는다. 같은 요소를 맡은 다른 부품의 몫은 그대로 남는다
         perEl.forEach((list, el) => applyBundle(el, mergeBundles(list), info, inst));
         fills.forEach(([el, kids]) => reconcile(el, kids, ctx));
+        const fx = inst.deferred.concat(inst.machine.takeEffects());
+        inst.deferred = [];
+        if (nested) {
+          // 안쪽 차례: emit 만 지금, 나머지는 바깥 차례가 다음 돌 때(again)
+          inst.deferred = fx.filter(f => f.type !== "emit");
+          if (inst.deferred.length) inst.again = true;
+          inst.effecting = true;
+          try { inst.runner.run(fx.filter(f => f.type === "emit")); } finally { inst.effecting = false; }
+          break;
+        }
         inst.effecting = true;
-        try { inst.runner.run(inst.machine.takeEffects()); } finally { inst.effecting = false; }
+        try { inst.runner.run(fx); } finally { inst.effecting = false; }
         if (++rounds > 50) throw new Error(`Cherrie headless: ${inst.spec.name} 이 멈추지 않고 다시 그려진다`);
       } while (inst.again);
     } finally {
@@ -251,7 +264,7 @@ export function start(specs, opts = {}) {
     /** @type {Instance} */
     const inst = /** @type {any} */ ({
       spec, root, els: new Map(), generated: new Map(), partByEl: new WeakMap(),
-      lastItems: new Map(), lastOptions: "", flushing: false, effecting: false, again: false
+      lastItems: new Map(), lastOptions: "", flushing: false, effecting: false, again: false, deferred: []
     });
     if (!there) { there = new Map(); mounted.set(root, there); }
     there.set(spec.name, inst);

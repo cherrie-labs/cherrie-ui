@@ -1,12 +1,14 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/datatable.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import * as React from "react";
-import { datatable as spec } from "../headless/core/index.js";
+import { datatable as spec, overflow as overflowSpec } from "../headless/core/index.js";
 import { createComponent } from "../headless/react/index.js";
 import { describe } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
 
 const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, displayName: "DataTable" });
+/** 헤드리스 동작 overflow(넘침 표시 등)을 붙이는 공급자 */
+const Overflow = createComponent(overflowSpec, { displayName: "Overflow" });
 
 /** 헤드리스 부위 root. 헤드리스는 정렬·검색·거르기·선택·펼침·쪽 상태와 행 사이 키 이동만 한다. 행은 cherrie-datatable:view 의 keys 차례대로 그리기(바닐라 src/js/datatable-draw.js, React 는 앱)가 놓는다. 좁은 폭 쌓기(cherrie-table--stack)·열 폭 잠금·쪽 넘김 단추·빈 행·불러오는 중 행도 그리기 몫이다 */
 const DataTableRoot = React.forwardRef(function DataTableRoot({ className, children, variant, ...props }, ref) {
@@ -92,9 +94,9 @@ const DataTableClear = React.forwardRef(function DataTableClear({ className, chi
 });
 DataTableClear.displayName = "DataTable.Clear";
 
-/** 디자인만의 부위(div). 넘침 표시는 Table.Wrap 의 overflow 명세가 맡는다 */
-const DataTableWrap = React.forwardRef(function DataTableWrap({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-table-wrap", className) }, children);
+/** 디자인만의 부위(div). Table.Wrap 과 같다: 가로로 넘치면 헤드리스 넘침 명세(overflow)가 data-overflow-start·end(세로 스크롤 상자는 bottom)를 단다 */
+const DataTableWrap = React.forwardRef(function DataTableWrap({ as, className, children, scroll, stack, ...props }, ref) {
+  return h(Overflow, null, h(Overflow.Root, { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, as: as || "div", ref, className: cx("cherrie-table-wrap", scroll && "cherrie-table-wrap--scroll", stack && "cherrie-table-wrap--stack", className) }, children));
 });
 DataTableWrap.displayName = "DataTable.Wrap";
 

@@ -33,7 +33,7 @@ import { createMachine, bundle, flag, ariaBool, ref } from "./machine.js";
 
 /**
  * @typedef {{
- *   server: boolean, rowOpen: boolean, ready: boolean,
+ *   server: boolean, rowOpen: boolean, ready: boolean, reqId: number,
  *   rows: readonly RowData[], hidden: readonly string[], given: number,
  *   heads: readonly HeadItem[], sorts: readonly SortItem[], filterItems: readonly FilterItem[], rowItems: readonly RowItem[],
  *   selects: readonly RowPartItem[], expands: readonly RowPartItem[], pages: readonly PageItem[], actions: readonly ActionItem[],
@@ -185,7 +185,8 @@ function derive(s) {
   const order = s.server ? s.rows.map(r => r.key) : orderOf(s);
   const total = s.server ? s.given : order.length;
   const pageCount = Math.max(1, Math.ceil(total / s.size));
-  const page = clamp(s.page, 1, pageCount);
+  // 행을 받기 전에는 쪽을 자르지 않는다(처음 쪽 defaultPage 를 지킨다)
+  const page = s.ready ? clamp(s.page, 1, pageCount) : Math.max(1, s.page);
   const keys = s.server ? order : order.slice((page - 1) * s.size, page * s.size);
   const same = (/** @type {readonly string[]} */ a, /** @type {readonly string[]} */ b) => a.length === b.length && a.every((k, i) => k === b[i]);
   return {
@@ -277,7 +278,7 @@ function createDataTable(init) {
   const server = o.mode === "server";
   /** @type {State} */
   const initial = derive({
-    server, rowOpen: !!o.rowOpen, ready: false,
+    server, rowOpen: !!o.rowOpen, ready: false, reqId: 0,
     rows: EMPTY_ROWS, hidden: EMPTY, given: server ? num(o.total, 0) : 0,
     heads, sorts: sortsOf(items.sort), filterItems, rowItems: rowItemsOf(items.row),
     selects: rowPartsOf(items.select), expands: rowPartsOf(items.expand), pages: pagesOf(items.page), actions: actionsOf(items.action),
@@ -299,6 +300,18 @@ function createDataTable(init) {
   /** @param {Effect[]} fx @param {string} name @param {Record<string, unknown>} detail @param {Partial<Extract<Effect, { type: "emit" }>>} [more] */
   function emit(fx, name, detail, more) {
     fx.push({ type: "emit", target: root, name: `cherrie-datatable:${name}`, detail, ...more });
+  }
+  /** 응답 id 가 마지막 요청의 것인가(id 를 주지 않았거나 클라이언트 모드면 늘 참) @param {State} s @param {unknown} id */
+  const latest = (s, id) => !s.server || id === undefined || id === null || num(id, -1) === s.reqId;
+  /**
+   * 서버 모드 요청 사건(sort·search·page·filter): 요청 번호를 하나 올려 detail.id 로 단다. 앱이 setRows(rows, { id }) 로 돌려주면
+   * 마지막 요청의 응답만 받는다(늦게 온 옛 응답은 버린다. Combobox setOptions 의 meta.id 와 같은 꼴)
+   * @param {State} n @param {Effect[]} fx @param {string} name @param {Record<string, unknown>} detail @returns {State}
+   */
+  function request(n, fx, name, detail) {
+    const id = n.reqId + 1;
+    emit(fx, name, { ...detail, id });
+    return { ...n, reqId: id };
   }
   /** 그리기에 다시 그리라고 한다(뷰는 상태가 정해진 뒤 after 에서 낸다) @param {State} s @param {"all" | "foot"} part @param {string} reason @returns {State} */
   const redraw = (s, part, reason) => ({ ...s, viewSeq: s.viewSeq + 1, viewPart: part, viewReason: reason });
@@ -337,8 +350,7 @@ function createDataTable(init) {
     if (next === s.page) return s;
     let n = derive({ ...s, page: next });
     if (s.server) {
-      n = redraw(n, "foot", "page");
-      emit(fx, "page", { page: n.page, size: n.size });
+      n = request(redraw(n, "foot", "page"), fx, "page", { page: n.page, size: n.size });
     } else n = redraw(n, "all", "page");
     say(fx, `${n.page}쪽`);
     return n;
@@ -351,8 +363,7 @@ function createDataTable(init) {
     const label = head ? clean(head.label) : key;
     say(fx, dir === "none" ? `${label} 정렬 해제` : `${label + (dir === "ascending" ? " 오름차순" : " 내림차순")} 정렬`);
     if (s.server) {
-      n = redraw(n, "foot", "sort");
-      emit(fx, "sort", { key, dir: dir === "ascending" ? "asc" : dir === "descending" ? "desc" : "none" });
+      n = request(redraw(n, "foot", "sort"), fx, "sort", { key, dir: dir === "ascending" ? "asc" : dir === "descending" ? "desc" : "none" });
     } else n = redraw(n, "all", "sort");
     return n;
   }
@@ -362,7 +373,7 @@ function createDataTable(init) {
     const q = text.trim();
     if (q === s.q) return s;
     let n = derive({ ...s, q, page: 1 });
-    if (s.server) { emit(fx, "search", { q }); return n; }
+    if (s.server) return request(n, fx, "search", { q });
     n = redraw(n, "all", "search");
     say(fx, q ? `검색 결과 ${fmt(n.total)}건` : "검색을 지웠습니다");
     return n;
@@ -387,6 +398,15 @@ function createDataTable(init) {
    * @returns {State}
    */
   function step(s, e, fx) {
+    // 행을 받기 전에 바깥이 정한 값(처음 맞추는 default<값>·제어 값)은 마크업에 처음부터 적힌 값과 같다:
+    // 상태만 바꾸고 사건(서버 모드의 sort·search·page)·알림을 내지 않는다. 쪽은 행을 받은 뒤 범위로 자른다(derive)
+    if (!s.ready && typeof e.type === "string" && e.type.startsWith("$set-")) {
+      if (e.type === "$set-page") return { ...s, page: Math.max(1, num(e.page, 1)) };
+      // 같은 처리를 효과를 버리는 칸에서 돌린다(ready 를 잠시 켜야 이 갈래로 다시 들어오지 않는다)
+      const t = { ...s, ready: true };
+      const n = step(t, e, []);
+      return n === t ? s : { ...n, ready: false };
+    }
     switch (e.type) {
       case "connect":
         return redraw(s, "all", "connect");
@@ -411,7 +431,9 @@ function createDataTable(init) {
 
       /* ── 그리기·앱이 주는 자료(사실) ── */
       case "rows": {
-        const opts = /** @type {{ total?: unknown, page?: unknown, announce?: unknown }} */ (e.opts || {});
+        const opts = /** @type {{ total?: unknown, page?: unknown, announce?: unknown, id?: unknown }} */ (e.opts || {});
+        // 응답 짝짓기: opts.id 를 주면 마지막 요청(reqId)과 같을 때만 받는다. 늦게 온 옛 응답은 버리고 불러오는 중을 그대로 둔다
+        if (!latest(s, opts.id)) return s;
         let n = { ...s, rows: rowsOf(e.rows), loading: false, ready: true };
         if (s.server) {
           n.given = opts.total !== undefined && opts.total !== null ? num(opts.total, n.rows.length) : n.rows.length;
@@ -487,8 +509,7 @@ function createDataTable(init) {
           /** @type {Record<string, string[]>} */
           const copy = {};
           Object.entries(n.filters).forEach(([k, v]) => { copy[k] = v.slice(); });
-          emit(fx, "filter", { filters: copy });
-          return n;
+          return request(n, fx, "filter", { filters: copy });
         }
         n = redraw(n, "all", "filter");
         say(fx, `필터 적용, ${fmt(n.total)}건`);
@@ -526,11 +547,8 @@ function createDataTable(init) {
         const size = Math.max(1, num(e.value, s.size));
         if (size === s.size) return s;
         let n = derive({ ...s, size, page: 1 });
-        // 행을 받기 전(처음 맞추는 defaultPageSize·pageSize)은 마크업 data-size 로 준 처음 값과 같다: 새 쪽을 청하지도, 읽어 주지도 않는다
-        if (!s.ready) return redraw(n, "all", "size");
         if (s.server) {
-          n = redraw(n, "foot", "size");
-          emit(fx, "page", { page: 1, size: n.size });
+          n = request(redraw(n, "foot", "size"), fx, "page", { page: 1, size: n.size });
         } else n = redraw(n, "all", "size");
         say(fx, `쪽당 ${n.size}개`);
         return n;
@@ -745,8 +763,10 @@ function createDataTable(init) {
     facts: ["connect", "say", "announce", "navigate", "rows", "sync", "hidden", "loading", "current", "refresh", "clear-selection"],
     after: (prev, next, send) => { if (next.viewSeq !== prev.viewSeq) send({ type: "$view" }); },
     api: (send, get) => ({
-      /** 행 자료를 통째로 바꾼다(불러오는 중을 푼다). 서버 모드는 opts.total·page, 알림을 끄려면 announce: false */
+      /** 행 자료를 통째로 바꾼다(불러오는 중을 푼다). 서버 모드는 opts.total·page, 알림을 끄려면 announce: false. opts.id(요청 사건의 detail.id)를 주면 마지막 요청의 응답만 받는다 */
       setRows: (/** @type {unknown} */ rows, /** @type {unknown} */ opts) => send({ type: "rows", rows, opts }),
+      /** 이 응답 id(요청 사건의 detail.id)가 마지막 요청의 것인가. setRows 가 받을지 미리 본다(그리기·앱이 옛 응답의 행을 들이지 않게) */
+      isLatest: (/** @type {unknown} */ id) => latest(/** @type {State} */ (get()), id),
       /** 그리기가 처음 붙을 때 자료와 이어받을 상태를 넘긴다 */
       sync: (/** @type {unknown} */ data) => send({ type: "sync", data }),
       /** 숨긴 열(검색에서 뺀다) */

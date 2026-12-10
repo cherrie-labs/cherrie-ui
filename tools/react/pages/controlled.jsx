@@ -134,6 +134,30 @@ function ControlledTable({ id, accept }) {
   );
 }
 
+/* 처음 값(default<값>)만 준 서버 모드 표: 처음 값은 사용자 조작이 아니다. sort·search·page 사건과 알림을 내지 않고, 2쪽을 지킨다 */
+function DefaultTable() {
+  const api = React.useRef(null);
+  const [view, setView] = React.useState({ keys: [], page: 0 });
+  const onView = React.useCallback(v => {
+    if (!v.ready) { queueMicrotask(() => api.current && api.current.sync({ rows: DT_ROWS.slice(2, 4), total: 5 })); return; }
+    setView(v);
+  }, []);
+  const ev = name => d => log.push(`dt-def:${name}:${JSON.stringify(d)}`);
+  return (
+    <DT mode="server" apiRef={api} onView={onView} defaultSort="-name" defaultSearch="" defaultPage={2} defaultPageSize={2}
+      onSort={ev('sort')} onSearch={ev('search')} onPage={ev('page')}>
+      <DT.Root id="dt-def">
+        <table>
+          <thead><tr><DT.Head data-col="name"><DT.Sort>이름</DT.Sort></DT.Head></tr></thead>
+          <DT.Body>{view.keys.map(k => <DT.Row key={k} data-key={k}><td>{NAMES[k]}</td></DT.Row>)}</DT.Body>
+        </table>
+        <DT.Live id="dt-def-live" />
+        <output id="dt-def-state">{`${view.page}/${view.keys.join(',')}`}</output>
+      </DT.Root>
+    </DT>
+  );
+}
+
 const strict = new URLSearchParams(location.search).has('strict');
 const wrap = el => (strict ? <React.StrictMode>{el}</React.StrictMode> : el);
 createRoot(document.getElementById('a')).render(wrap(
@@ -141,7 +165,7 @@ createRoot(document.getElementById('a')).render(wrap(
     <AcceptDialog /><RejectDialog /><DefaultOpenDialog />
     <ValueBox id="val-acc" accept /><ValueBox id="val-rej" />
     <Drawers prefix="r1" />
-    <ControlledTable id="dt-acc" accept /><ControlledTable id="dt-rej" />
+    <ControlledTable id="dt-acc" accept /><ControlledTable id="dt-rej" /><DefaultTable />
   </CherrieRoot>
 ));
 // 둘째 루트: 저장소가 따로라 첫 루트의 서랍과 쌓이지 않는다

@@ -912,7 +912,16 @@ export const partmap = {
         "design": true,
         "class": "cherrie-table-wrap",
         "in": "root",
-        "note": "넘침 표시는 Table.Wrap 의 overflow 명세가 맡는다"
+        "behavior": "overflow",
+        "variants": {
+          "scroll": {
+            "true": "cherrie-table-wrap--scroll"
+          },
+          "stack": {
+            "true": "cherrie-table-wrap--stack"
+          }
+        },
+        "note": "Table.Wrap 과 같다: 가로로 넘치면 헤드리스 넘침 명세(overflow)가 data-overflow-start·end(세로 스크롤 상자는 bottom)를 단다"
       },
       "table": {
         "name": "Table",

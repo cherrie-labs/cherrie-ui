@@ -14,13 +14,13 @@
  */
 /** 칸 하나의 보이는 글자와 정렬·거르기 값 @typedef {{ text: string, value: string }} DrawCell */
 /** 그리기가 읽어 둔 행 @typedef {{ key: string, el: HTMLTableRowElement, cells: Record<string, DrawCell>, detail: HTMLTableRowElement | null, index: number }} DrawRow */
-/** setRows 의 선택 칸(서버 모드) @typedef {{ total?: number | null, page?: number | null, announce?: boolean }} SetRowsOptions */
+/** setRows 의 선택 칸(서버 모드). id 는 요청 사건의 detail.id: 주면 마지막 요청의 응답만 받는다 @typedef {{ total?: number | null, page?: number | null, announce?: boolean, id?: number | null }} SetRowsOptions */
 /** 코어에 넘기는 자료와 이어받을 상태 @typedef {{ rows: { key: string, cells: Record<string, DrawCell> }[], hidden: string[], page?: number, loading?: boolean, selected?: string[], expanded?: string[], current?: string | null, total?: number }} SyncData */
 /** 코어가 붙기 전에 받아 둔 값 @typedef {{ loading: boolean | undefined, current: string | null | undefined, total: number | undefined, page: number | undefined, say: string }} Pending */
 /**
  * 헤드리스 코어 datatable 의 API(연결 층이 CherrieHeadless.get 으로 내놓는다)
  * @typedef {{
- *   sync(data: SyncData): void, setRows(rows: SyncData["rows"], opts?: SetRowsOptions): void, setHidden(cols: string[]): void,
+ *   sync(data: SyncData): void, setRows(rows: SyncData["rows"], opts?: SetRowsOptions): void, isLatest(id: unknown): boolean, setHidden(cols: string[]): void,
  *   setLoading(on: unknown): void, getSelection(): string[], clearSelection(): void, setCurrent(key: unknown): void,
  *   refresh(): void, announce(text: string): void
  * }} DataTableCore
@@ -544,10 +544,12 @@
       /** @param {string} html @param {SetRowsOptions | null} [opts] */
       setRows(html, opts) {
         opts ??= {};
+        const api = coreOf(root);
+        // 늦게 온 옛 응답(opts.id 가 마지막 요청이 아니다)은 행을 들이지 않는다. 코어도 버린다
+        if (api && !api.isLatest(opts.id)) return;
         const t = document.createElement("template");
         t.innerHTML = html;
         ingest(t.content.querySelectorAll("tr"));
-        const api = coreOf(root);
         if (api) { api.setRows(rowData(), opts); return; }
         // 코어가 붙기 전(쪽을 읽는 중에 부른 예시 스크립트): 붙을 때 넘긴다
         d.pending.loading = false;

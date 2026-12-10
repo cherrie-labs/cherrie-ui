@@ -12,7 +12,7 @@ import { launchBrowser } from '../capture/browser.mjs';
 import { decodePNG } from '../capture/png.mjs';
 import { compareImages } from '../capture/image-check.mjs';
 import { createServer } from './serve.mjs';
-import { harness, SCENARIOS } from './scenarios.mjs';
+import { harness, SCENARIOS, lateServerResponse } from './scenarios.mjs';
 
 const shotsArg = process.argv.indexOf('--shots');
 const shotsDir = shotsArg > 0 ? process.argv[shotsArg + 1] : null;
@@ -32,6 +32,18 @@ const results = [];
 try {
   for (const [component, scenario] of Object.entries(SCENARIOS)) {
     if (!only || only.includes(component)) results.push(await compare(component, scenario));
+  }
+
+  // DataTable 서버 모드: 늦게 온 옛 응답은 버린다(옛 스크립트에는 없는 짝짓기라 견주지 않고 헤드리스 쪽만 본다)
+  if (!only || only.includes('DataTable')) {
+    const dt = await open(`/components/DataTable/headless.html?example=${encodeURIComponent('서버 모드')}`);
+    const late = await lateServerResponse(dt.page);
+    await dt.page.close();
+    console.log('\nDataTable 늦게 온 옛 응답:', JSON.stringify(late));
+    assert.ok(late.rows.length > 0 && late.rows.every(t => t.includes(late.want)), `마지막 검색(${late.want})의 행만 보인다(${late.rows})`);
+    assert.equal(late.busy, null, '불러오는 중이 풀린다');
+    assert.deepEqual(dt.errors, []);
+    console.log('PASS: DataTable 서버 모드는 늦게 온 옛 응답(요청 id 가 다르다)을 버린다');
   }
 
   // 클래스 없는 맨 쪽

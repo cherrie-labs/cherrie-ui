@@ -22,7 +22,7 @@
       "note": "data-action. 누르면 cherrie-datatable:bulk { action, keys }" },
     "clear": { "name": "Clear", "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-datatable__bulk-end", "in": "bulk", "props": { "type": "button", "data-dt": "clear" },
       "note": "선택을 풀고 검색 칸으로 초점을 옮긴다" },
-    "wrap": { "name": "Wrap", "design": true, "class": "cherrie-table-wrap", "in": "root", "note": "넘침 표시는 Table.Wrap 의 overflow 명세가 맡는다" },
+    "wrap": { "name": "Wrap", "design": true, "class": "cherrie-table-wrap", "in": "root", "behavior": "overflow", "variants": { "scroll": { "true": "cherrie-table-wrap--scroll" }, "stack": { "true": "cherrie-table-wrap--stack" } }, "note": "Table.Wrap 과 같다: 가로로 넘치면 헤드리스 넘침 명세(overflow)가 data-overflow-start·end(세로 스크롤 상자는 bottom)를 단다" },
     "table": { "name": "Table", "design": true, "tag": "table", "class": "cherrie-table", "in": "wrap" },
     "head": { "name": "ColumnHeader", "tag": "th", "class": null, "in": "table", "states": ["aria-sort"],
       "note": "aria-sort 를 단 머리가 정렬할 수 있는 열이다. data-col·data-type(text·number·date)·data-label. 처음 정렬은 마크업의 aria-sort(ascending·descending)에서 읽는다" },

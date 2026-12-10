@@ -20,7 +20,7 @@ export async function readPartmaps() {
 
 /** 대응표에 쓸 수 있는 칸. 오타(「clas」)는 조용히 무시되지 않고 실패한다 */
 export const TOP_KEYS = ['component', 'headless', 'static', 'parts', 'iconSlots', 'designExports', 'unpublished'];
-/** 코어 없는 부품의 부위에 붙일 수 있는 헤드리스 동작(behavior). 값은 코어 명세 이름이고, 생성 부품이 그 명세의 뿌리 부위로 그 부위를 그린다 */
+/** 코어 없는 부품의 부위(또는 헤드리스 부품의 디자인만의 부위)에 붙일 수 있는 헤드리스 동작(behavior). 값은 코어 명세 이름이고, 생성 부품이 그 명세의 뿌리 부위로 그 부위를 그린다 */
 export const BEHAVIORS = ['overflow'];
 export const PART_KEYS = ['name', 'class', 'in', 'design', 'vnode', 'tag', 'props', 'icon', 'variants', 'states', 'note', 'main', 'markers', 'variantTags', 'propsWhen', 'asIcon', 'iconWeight', 'wrapText', 'allowNative', 'behavior'];
 export const SLOT_KEYS = ['part', 'icon', 'note'];
@@ -66,6 +66,8 @@ export function schemaProblems(file, map) {
     unknown(`부위 ${name}`, p, PART_KEYS);
     if (p.vnode && !p.in) out.push(`${file}: vnode 부위 ${name} 에 기준 부위(in)가 없다`);
     if (p.vnode && p.design) out.push(`${file}: 부위 ${name} 가 vnode 와 design 을 함께 단다`);
+    // 헤드리스 부품에서는 디자인만의 부위에만 동작을 붙인다(코어 부위는 이미 그 코어의 동작을 가진다)
+    if (!map.static && p.behavior !== undefined && (!p.design || !BEHAVIORS.includes(p.behavior))) out.push(`${file}: 부위 ${name} 의 behavior 는 디자인만의 부위(design)에만, 아는 동작(${BEHAVIORS.join('·')})으로 단다`);
     // 표시(marker) 클래스: CSS 규칙 없이 마크업에만 다는 클래스. 부위의 class·변형 클래스 안에 있어야 하고, 클래스 존재 검사에서 빠진다
     if (p.markers) {
       const all = [...(p.class || '').split(/\s+/), ...Object.values(p.variants || {}).flatMap(v => Object.values(v))];
@@ -106,7 +108,7 @@ export async function coreSpecs() {
  *   many: boolean, generated: boolean, also: string[],
  *   prepend: Slot[], append: Slot[], before: Slot[], after: Slot[],
  *   scope: Record<string, number>,
- *   states: string[], note: string,
+ *   states: string[], note: string, behavior?: string | null,
  * }} PartModel
  * 만들어 넣는 부위(generated)는 공개 부위로 내보내지 않는다. 생성 부품이 그 자리(Slot)에 스스로 그린다.
  * @typedef {{ name: string, rank: number, multi: boolean }} Slot
@@ -166,6 +168,7 @@ export async function buildModels() {
         prepend: [], append: [], before: [], after: [],
         scope: {},
         states: p.states || [],
+        behavior: p.behavior || null,
         note: p.note || ''
       };
     }

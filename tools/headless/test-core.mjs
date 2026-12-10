@@ -1337,7 +1337,7 @@ test('DataTable: 서버 모드는 정렬·검색·쪽·거르기를 사건으로
   assert.deepEqual(said(fx), ['37건']);
   fire(m, 'sort', 'click', ev(), info(), 's1');
   fx = m.takeEffects();
-  assert.deepEqual(fx.filter(f => f.name === 'cherrie-datatable:sort').map(f => f.detail), [{ key: 'name', dir: 'asc' }]);
+  assert.deepEqual(fx.filter(f => f.name === 'cherrie-datatable:sort').map(f => f.detail), [{ key: 'name', dir: 'asc', id: 1 }]);
   assert.deepEqual(views(fx).map(v => v.part), ['foot']);
   fire(m, 'search', 'input', ev(), info({ value: '김' }));
   m.takeEffects();
@@ -1346,7 +1346,7 @@ test('DataTable: 서버 모드는 정렬·검색·쪽·거르기를 사건으로
   assert.deepEqual(fx.filter(f => f.type === 'emit').map(f => [f.name, f.detail.q]), [['cherrie-datatable:search', '김']]);
   fire(m, 'filter', 'click', ev(), info(), 'f1');
   fx = m.takeEffects();
-  assert.deepEqual(fx.filter(f => f.type === 'emit').map(f => [f.name, JSON.stringify(f.detail)]), [['cherrie-datatable:filter', '{"filters":{"role":["관리자"]}}']]);
+  assert.deepEqual(fx.filter(f => f.type === 'emit').map(f => [f.name, JSON.stringify(f.detail)]), [['cherrie-datatable:filter', '{"filters":{"role":["관리자"]},"id":3}']]);
   m.api.setLoading(true);
   fx = m.takeEffects();
   assert.deepEqual(views(fx).map(v => [v.loading, v.keys.length]), [[true, 0]]);
@@ -1465,6 +1465,66 @@ test('DataTable defaultPageSize: 행을 받기 전에 맞춘 쪽당 개수는 �
     assert.deepEqual(said(fx), ['쪽당 10개'], `${mode || 'client'}: 받은 뒤에는 읽어 준다`);
     assert.equal(fx.some(f => f.name === 'cherrie-datatable:page'), mode === 'server', '서버 모드만 새 쪽을 청한다');
   }
+});
+
+test('DataTable 처음 값(default<값>): 행을 받기 전의 sort·search·page·selected 는 사건·알림 없이 상태만, 쪽은 행을 받은 뒤 범위로 자른다', () => {
+  for (const mode of ['', 'server']) {
+    const tag = mode || 'client';
+    const m = dtSpec.create({ name: 'datatable', options: { mode, pageSize: 5, total: 37 }, ids: {}, items: dtItems() });
+    m.connect();
+    m.takeEffects();
+    m.send({ type: '$control', name: 'sort', value: '-name' });
+    m.send({ type: '$control', name: 'search', value: '' });
+    m.send({ type: '$control', name: 'selected', value: ['r1'] });
+    m.send({ type: '$control', name: 'page', value: 3 });
+    const fx = m.takeEffects();
+    assert.deepEqual(said(fx), [], `${tag}: 처음 값은 읽어 주지 않는다`);
+    assert.deepEqual(fx.filter(f => f.type === 'emit' && !/:view$/.test(f.name)).map(f => f.name), [], `${tag}: 처음 값은 sort·search·page·select 사건을 내지 않는다(앱이 다시 불러오지 않게)`);
+    assert.equal(dtSpec.controls.sort.get(m.getState()), '-name');
+    assert.equal(dtSpec.controls.page.get(m.getState()), 3, `${tag}: 행을 받기 전에는 쪽을 자르지 않는다(defaultPage=3)`);
+    m.send({ type: 'rows', rows: dtRows(37), opts: { total: 37 } });
+    m.takeEffects();
+    assert.equal(dtSpec.controls.page.get(m.getState()), 3, `${tag}: 행을 받은 뒤에도 범위 안이면 그 쪽`);
+    // 받은 뒤 바꾸면 알린다
+    m.send({ type: '$control', name: 'sort', value: 'name' });
+    assert.ok(said(m.takeEffects()).length > 0, `${tag}: 행을 받은 뒤 바꾼 정렬은 알린다`);
+  }
+  // 범위 밖 쪽은 행을 받은 뒤 마지막 쪽으로
+  const m = dtSpec.create({ name: 'datatable', options: { pageSize: 5 }, ids: {}, items: dtItems() });
+  m.connect();
+  m.send({ type: '$control', name: 'page', value: 99 });
+  m.send({ type: 'rows', rows: dtRows(12) });
+  assert.equal(dtSpec.controls.page.get(m.getState()), 3, '12행·쪽당 5 → 마지막 쪽 3');
+});
+
+test('DataTable 서버 모드: 요청 사건에 id 를 달고, setRows 의 opts.id 가 마지막 요청과 다르면(늦게 온 옛 응답) 버린다', () => {
+  const m = dtSpec.create({ name: 'datatable', options: { mode: 'server', pageSize: 5, total: 37 }, ids: {}, items: dtItems() });
+  m.connect();
+  m.send({ type: 'rows', rows: dtRows(5), opts: { total: 37 } });
+  m.takeEffects();
+  const ids = [];
+  const grab = () => m.takeEffects().filter(f => f.type === 'emit' && /:(search|sort|page|filter)$/.test(f.name)).map(f => f.detail.id);
+  m.send({ type: '$control', name: 'search', value: '가' }); ids.push(...grab());
+  m.send({ type: '$control', name: 'search', value: '나' }); ids.push(...grab());
+  m.send({ type: '$control', name: 'sort', value: 'name' }); ids.push(...grab());
+  m.send({ type: '$control', name: 'page', value: 2 }); ids.push(...grab());
+  assert.equal(ids.length, 4, '요청 사건 넷');
+  assert.ok(ids.every(Number.isInteger), `요청마다 정수 id(${ids})`);
+  assert.equal(new Set(ids).size, 4, `요청마다 다른 id(${ids})`);
+  const last = ids[3];
+  m.send({ type: 'loading', on: true });
+  m.takeEffects();
+  // 옛 응답(첫 검색)이 늦게 온다: 버리고 불러오는 중을 그대로 둔다
+  m.send({ type: 'rows', rows: dtRows(3), opts: { total: 3, id: ids[0] } });
+  assert.equal(m.getState().loading, true, '옛 응답은 불러오는 중을 풀지 않는다');
+  assert.equal(m.getState().total, 37, '옛 응답의 전체 수를 받지 않는다');
+  assert.deepEqual(said(m.takeEffects()), [], '옛 응답은 읽어 주지 않는다');
+  m.send({ type: 'rows', rows: dtRows(5), opts: { total: 12, page: 2, id: last } });
+  assert.equal(m.getState().loading, false, '마지막 요청의 응답은 받는다');
+  assert.equal(m.getState().total, 12);
+  // id 를 주지 않은 응답은 늘 받는다(예전 꼴)
+  m.send({ type: 'rows', rows: dtRows(2), opts: { total: 2 } });
+  assert.equal(m.getState().total, 2, 'id 없는 응답은 받는다');
 });
 
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);

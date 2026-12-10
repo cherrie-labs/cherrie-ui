@@ -13,7 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { launchBrowser } from '../capture/browser.mjs';
 import { harness, SCENARIOS } from '../headless/scenarios.mjs';
-import { DATATABLE_NARROW, DATATABLE_NARROW_BEFORE, DATATABLE_CLIENT, DATATABLE_CLIENT_BEFORE, DATATABLE_SERVER, DATATABLE_SERVER_BEFORE } from '../headless/scenarios.mjs';
+import { DATATABLE_NARROW, DATATABLE_NARROW_BEFORE, DATATABLE_CLIENT, DATATABLE_CLIENT_BEFORE, DATATABLE_SERVER, DATATABLE_SERVER_BEFORE, lateServerResponse } from '../headless/scenarios.mjs';
 import { build, OUT } from './build.mjs';
 import { createServer } from './serve.mjs';
 
@@ -170,6 +170,16 @@ try {
     report(`DataTable(${example}) — 390px 어두운 테마`, r);
   }
 
+  // 서버 모드의 늦게 온 옛 응답: 앱이 요청 id 를 돌려주면 표와 앱의 행 자료가 마지막 요청의 것만 받는다(옛 스크립트에 없는 짝짓기라 직접 본다)
+  for (const [v, q] of want('compare') && dtWanted ? (quick ? [['19', '']] : [['19', ''], ['18', '?react=18']]) : []) {
+    const { page, errors } = await open(dtAfter('서버 모드', q), { ready: 'html[data-react-ready]' });
+    const late = await lateServerResponse(page);
+    await page.close();
+    const ok = late.rows.length > 0 && late.rows.every(t => t.includes(late.want)) && late.busy === null && !errors.length;
+    if (ok) console.log(`PASS: DataTable 늦게 온 옛 응답을 버린다(React ${v})`);
+    else fail(`DataTable 늦게 온 옛 응답(React ${v}): ${JSON.stringify(late)} ${errors.join(' ')}`);
+  }
+
   /* 3. 390px 어두운 테마 캡처 */
   for (const [component, scenario] of want('compare') ? REACT_SCENARIOS : []) {
     const r = await compare(component, shotOnly(scenario), { after: `/components/${component}/react.html`, ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: '-390-dark' });
@@ -273,6 +283,15 @@ try {
     check(r2.size === '2' && r2.state.startsWith('1/'), `거부하는 부모: 쪽당 개수·쪽이 그대로(${JSON.stringify(r2)})`);
     const rl2 = await logOf('dt-rej:');
     check(rl2.includes('dt-rej:pageSize:5') && rl2.includes('dt-rej:page:2'), `거부하는 부모: 쪽당 개수·쪽 요청(${rl2})`);
+
+    // 처음 값(default<값>)은 사용자 조작이 아니다: 서버 모드 표가 sort·search·page 사건과 알림을 내지 않고 2쪽을 지킨다
+    const def = await page.evaluate(() => ({
+      state: document.getElementById('dt-def-state').textContent, live: document.getElementById('dt-def-live').textContent,
+      log: window.T.log.filter(l => l.startsWith('dt-def:'))
+    }));
+    check(def.log.length === 0, `처음 값은 서버 모드 sort·search·page 사건을 내지 않는다(${def.log})`);
+    check(def.live === '', `처음 값은 알리지 않는다(${def.live})`);
+    check(def.state === '2/c,d', `defaultPage=2 를 지킨다(${def.state})`);
 
     // 여러 루트: 첫 루트의 서랍 A·B 는 쌓이고, 둘째 루트의 서랍 A 는 따로 첫 단이다
     await page.click('#r1-a-open'); await page.waitForTimeout(400);
@@ -379,6 +398,9 @@ try {
     // 표 감싸개의 넘침 표시(헤드리스 overflow): 처음엔 뒤(end)·아래(bottom), 끝까지 넘기면 앞(start)만. 맨 div 에는 없다(양성 대조)
     const ov = id => el(id, e => ['start', 'end', 'bottom'].filter(k => e.hasAttribute(`data-overflow-${k}`)).join(','));
     check(await ov('wo-wrap') === 'end,bottom', `Table.Wrap: 넘치면 data-overflow-end·bottom(${await ov('wo-wrap')})`);
+    // DataTable.Wrap 도 Table.Wrap 과 같은 넘침 명세(대응표 behavior)와 변형(scroll)을 쓴다
+    check(await ov('dw-wrap') === 'end,bottom', `DataTable.Wrap: 넘치면 data-overflow-end·bottom(${await ov('dw-wrap')})`);
+    check(await el('dw-wrap', e => e.className) === 'cherrie-table-wrap cherrie-table-wrap--scroll', `DataTable.Wrap scroll 변형 클래스(${await el('dw-wrap', e => e.className)})`);
     check(await ov('wo-plain') === '', `동작 없는 맨 감싸개에는 넘침 표시가 없다(${await ov('wo-plain')})`);
     await el('wo-wrap', e => { e.scrollLeft = e.scrollWidth; e.scrollTop = e.scrollHeight; return 0; }); await w(150);
     check(await ov('wo-wrap') === 'start', `Table.Wrap: 끝까지 넘기면 data-overflow-start 만(${await ov('wo-wrap')})`);

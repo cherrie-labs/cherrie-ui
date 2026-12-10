@@ -67,7 +67,8 @@ export interface EventInfo {
   value?: string;
   /**
    * 계약 변경(0.2 7단계 DataTable): 이벤트 대상에서 듣개를 단 요소 바로 아래까지 사이에 조작 요소가 있는가(듣개를 단 요소 자신은 세지 않는다).
-   * 조작 요소: a, button, input, select, textarea, label, summary, [role^="menuitem"], [popover], [contenteditable], 다른 부품이 붙은 [data-cherrie].
+   * 조작 요소: a, button, input, select, textarea, label, summary, [popover], [contenteditable](false 빼고), 조작 역할(button·link·checkbox·radio·switch·tab·option·
+   * combobox·textbox·searchbox·slider·spinbutton·menuitem·menuitemcheckbox·menuitemradio). 요소와 역할로만 가른다(부품 이름이 아니다: 행 안의 시각 표시 같은 부품은 조작 요소가 아니다).
    * 행을 누르면 여는 표가 행 안의 단추·체크 상자·메뉴를 누른 것은 열기로 보지 않을 때 쓴다
    */
   interactive?: boolean;
