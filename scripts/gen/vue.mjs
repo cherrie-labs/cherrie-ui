@@ -1,12 +1,12 @@
 // Vue 생성기 틀(증명판) — 부품 모형(model.mjs)에서 스타일 입힌 Vue 부품을 쓴다. React 틀(react.mjs)과 같은 모형을 읽고, 부품 이름으로 갈라지지 않는다.
-// 지금은 Dialog 하나만 낸다(VUE_COMPONENTS). 틀 자체는 모든 부품에 같은 규칙을 쓴다.
+// 지금은 Dialog 와 FilterBar(바닥 시트를 body 로 Teleport), 그 장면이 쓰는 MultiSelect 만 낸다(VUE_COMPONENTS). 틀 자체는 모든 부품에 같은 규칙을 쓴다.
 
 import { staticVueFile, VUE_SHARED_EXTRA } from './static-vue.mjs';
 
 const HEAD = src => `/* 생성물 — 고치지 않는다. 원천: ${src} + scripts/gen/vue.mjs(Vue 틀). 다시 만들기: node scripts/gen/build.mjs */\n`;
 const q = s => JSON.stringify(s);
 /** 증명으로 내는 부품 */
-const VUE_COMPONENTS = ['Dialog'];
+const VUE_COMPONENTS = ['Dialog', 'FilterBar', 'MultiSelect'];
 
 const pascalOf = (m, name) => m.parts.find(p => p.name === name).Name;
 

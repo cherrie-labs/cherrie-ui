@@ -1,6 +1,8 @@
 /* 부위 찾기와 값 읽기 — 부품 명세(parts·options)의 자료만 보고 요소를 찾는다. 부품 이름으로 갈라지지 않는다.
    찾는 차례: 명세의 find 목록(role → 네이티브 요소 → Q9 속성 …), 그리고 [data-cherrie-part]. 클래스는 한 번도 읽지 않는다. */
 
+import { isChanged } from "../dom/baseline.js";
+
 /** @typedef {import("../core/contract").PartSpec} PartSpec */
 /** @typedef {import("../core/contract").Finder} Finder */
 /** @typedef {import("../core/contract").ReadSpec} ReadSpec */
@@ -127,13 +129,14 @@ export function findPart(root, name, spec, scope, claimedByInner, partEls) {
  * @param {ReadSpec} rs
  * @param {Element | null} el 기본 대상(옵션이면 root, 모음 항목이면 항목)
  * @param {(part: string) => Element | null} partEl
+ * @param {import("../dom/baseline.js").BaselineMode} [mode] changed 가 견줄 처음 값(바닐라 "default", React·Vue "first". dom/baseline.js)
  * @returns {unknown}
  */
-export function readValue(rs, el, partEl) {
+export function readValue(rs, el, partEl, mode = "default") {
   if (rs.any) {
     let last;
     for (const r of rs.any) {
-      last = readValue(r, el, partEl);
+      last = readValue(r, el, partEl, mode);
       if (last !== undefined && last !== null && last !== "" && last !== false) return last;
     }
     return rs.default !== undefined ? rs.default : last;
@@ -144,6 +147,11 @@ export function readValue(rs, el, partEl) {
     let n = 0;
     for (let p = node.parentElement; p; p = p.parentElement) if (p.matches(rs.depth)) n++;
     return n;
+  }
+  if (node && rs.count) {
+    // 안쪽에서 선택자에 맞는 요소 수. changed 면 처음 값과 다른 폼 조작부만. 계약 변경(0.2 7단계 FilterBar)
+    const hits = [...node.querySelectorAll(rs.count)];
+    return rs.changed ? hits.filter(h => isChanged(h, mode)).length : hits.length;
   }
   if (node && rs.ancestor) node = node.closest(rs.ancestor);
   if (node && rs.descendant) node = node.querySelector(rs.descendant);
@@ -175,6 +183,8 @@ export function watchedAttrs(rs, out = new Set()) {
   if (rs.any) rs.any.forEach(r => watchedAttrs(r, out));
   if (rs.attr) out.add(rs.attr);
   if (rs.prop) out.add(rs.prop.split(".")[0].toLowerCase());
+  // 세는 선택자 안의 속성 이름(aria-pressed, data-default …)
+  if (rs.count) for (const m of rs.count.matchAll(/\[([a-zA-Z][\w-]*)/g)) out.add(m[1].toLowerCase());
   return out;
 }
 

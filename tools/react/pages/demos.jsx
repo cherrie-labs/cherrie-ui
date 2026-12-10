@@ -1985,3 +1985,95 @@ Object.assign(demos, { SidebarNav: SidebarNavDemo, MobileNav: MobileNavDemo, Top
 Object.assign(demos, { TableOfContents: TocDemo });
 // 입력 부품 묶음(0.2 7단계 input)의 쪽. tools/react/pages/input/<부품>.jsx
 Object.assign(demos, inputDemos);
+
+/* ── FilterBar ── */
+// components/FilterBar/preview.html 과 같은 마크업. 칩은 묶음마다 하나만 눌린다(미리보기 예시 스크립트와 같다)
+import { FilterBar, CherrieRoot } from '../../../src/react/index.js';
+
+/** @param {{ items: Array<[string, string?]>, dflt?: boolean }} props */
+function FilterChips({ items, dflt = true }) {
+  const [on, setOn] = useState(0);
+  return items.map(([t, n], i) => (
+    <button key={t} type="button" className="cherrie-tag cherrie-tag--filter" aria-pressed={String(i === on)} data-default={dflt && i === 0 ? '' : undefined} onClick={() => setOn(i)}>
+      {t}{n !== undefined ? <>{' '}<span className="cherrie-tag__n">{n}</span></> : null}
+    </button>
+  ));
+}
+
+const FbExport = () => <button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">{icon('export')}<FilterBar.ActionLabel>내보내기</FilterBar.ActionLabel></button>;
+
+/** 시험 장면이 window.pvAddFilterControls 로 더하는 묶음(선택 상자·체크 칸·슬라이더·MultiSelect). 바닐라 쪽 마크업과 같다 */
+function FilterControls() {
+  return (
+    <FilterBar.Group aria-label="조건" data-narrow="sheet">
+      <FilterBar.Label>조건</FilterBar.Label>
+      <select aria-label="창고" defaultValue="전체 창고"><option>전체 창고</option><option>서울</option><option>부산</option></select>
+      <label className="cherrie-checkbox"><input type="checkbox" aria-label="재고 있음만" /> 재고 있음만</label>
+      <input type="range" min="0" max="100" defaultValue="50" aria-label="최소 금액" />
+      <MultiSelect placeholder="택배사" ids={{ input: 'fb-ms' }}>
+        <MultiSelect.Field id="fb-ms-root" data-cherrie="multi-select">
+          <MultiSelect.InputGroup><MultiSelect.Tags><MultiSelect.Input id="fb-ms" aria-label="택배사" /></MultiSelect.Tags></MultiSelect.InputGroup>
+          <MultiSelect.Source>{[['c0', '한진'], ['c1', '우체국'], ['c2', '로젠']].map(([v, l]) => <MultiSelect.Option key={v} value={v}>{l}</MultiSelect.Option>)}</MultiSelect.Source>
+        </MultiSelect.Field>
+      </MultiSelect>
+    </FilterBar.Group>
+  );
+}
+
+function FilterBarDemo() {
+  const [extra, setExtra] = useState(false);
+  useEffect(() => { window.pvAddFilterControls = () => ReactDOM.flushSync(() => setExtra(true)); return () => { delete window.pvAddFilterControls; }; }, []);
+  return (
+    <div className="pv-stack">
+      <section data-example="찾기 · 거르기 · 동작">
+        <div className="pv-cap">찾기 · 거르기 ←16→ … 동작은 오른쪽 끝</div>
+        <FilterBar>
+          <FilterBar.Root aria-label="할 일 도구">
+            <FilterBar.Search>{icon('magnifying-glass')}<input className="cherrie-input cherrie-input--sm" type="search" placeholder="제목으로 찾기" aria-label="할 일 찾기" /></FilterBar.Search>
+            <FilterBar.Group className="cherrie-tag-group" aria-label="상태로 거르기" data-narrow="sheet">
+              <FilterChips items={[['전체', '83'], ['진행 중', '12'], ['막힘', '29']]} />
+            </FilterBar.Group>
+            <FilterBar.Actions><FbExport /></FilterBar.Actions>
+          </FilterBar.Root>
+        </FilterBar>
+      </section>
+      <section data-example="정렬 구분선">
+        <div className="pv-cap">거르기와 정렬을 세로선으로 더 가른다</div>
+        <div className="cherrie-filter-bar" role="group" aria-label="기획서 도구">
+          <div className="cherrie-tag-group cherrie-filter-bar__group" role="group" aria-label="거르기">
+            <FilterChips items={[['전체'], ['막힘 있음'], ['P0 있음']]} />
+          </div>
+          <hr className="cherrie-filter-bar__sep" aria-orientation="vertical" />
+          <div className="cherrie-tag-group cherrie-filter-bar__group" role="group" aria-label="정렬">
+            <span className="cherrie-filter-bar__label">정렬</span>
+            <FilterChips items={[['기본'], ['막힘순']]} dflt={false} />
+          </div>
+          <div className="cherrie-filter-bar__actions"><button type="button" className="cherrie-btn cherrie-btn--text cherrie-btn--sm">조건 지우기</button><button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">내보내기</button></div>
+        </div>
+      </section>
+      <section data-example="390px 틀">
+        <div className="pv-cap">390px 틀 — 첫 줄에 [검색 칸][필터 N][동작 아이콘]만 남는다. 「필터」를 누르면 칩이 아래 시트로 옮겨 간다</div>
+        {/* 「주문 도구」는 CherrieRoot 안, 「할 일 도구」는 밖이다. 두 시트 모두 document.body 로 포털한다 */}
+        <CherrieRoot>
+        <div className="pv-narrow">
+          <FilterBar>
+            <FilterBar.Root aria-label="주문 도구">
+              <FilterBar.Search>{icon('magnifying-glass')}<input className="cherrie-input cherrie-input--sm" type="search" placeholder="주문 찾기" aria-label="주문 찾기" /></FilterBar.Search>
+              <FilterBar.Group className="cherrie-tag-group" aria-label="상태" data-narrow="sheet">
+                <FilterChips items={[['전체', '412'], ['결제 완료', '38'], ['배송 준비', '21'], ['배송 중', '57'], ['배송 완료', '270'], ['취소', '14'], ['반품', '12']]} />
+              </FilterBar.Group>
+              <FilterBar.Group className="cherrie-tag-group" aria-label="결제 수단" data-narrow="sheet">
+                <FilterBar.Label>결제 수단</FilterBar.Label>
+                <FilterChips items={[['전체'], ['카드'], ['계좌 이체'], ['간편 결제']]} />
+              </FilterBar.Group>
+              {extra ? <FilterControls /> : null}
+              <FilterBar.Actions><FbExport /></FilterBar.Actions>
+            </FilterBar.Root>
+          </FilterBar>
+        </div>
+        </CherrieRoot>
+      </section>
+    </div>
+  );
+}
+demos.FilterBar = FilterBarDemo;

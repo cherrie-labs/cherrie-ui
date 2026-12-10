@@ -13,6 +13,8 @@ import { createEffectRunner, inField, popoverInside } from "../dom/effects.js";
 import { eventFacts } from "../dom/facts.js";
 import { liveItems, readsAll } from "../dom/live.js";
 import { ownWrite } from "../dom/own-write.js";
+import { isMoved } from "../dom/move.js";
+import { listenRequests } from "../dom/request.js";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("../core/contract").Machine} Machine */
@@ -39,6 +41,7 @@ import { ownWrite } from "../dom/own-write.js";
  *   again: boolean,
  *   off: () => void,
  *   disconnect: () => void,
+ *   offRequests: () => void,
  *   runner: ReturnType<typeof createEffectRunner>,
  * }} Instance
  */
@@ -95,6 +98,12 @@ export function start(specs, opts = {}) {
       const scope = ps.within ? single(locate(ps.within)) : null;
       let v = ps.within && !scope ? (ps.many ? [] : null) : findPart(inst.root, name, ps, scope, claimed, locate);
       if (!ps.many && !v) v = inst.generated.get(name) || null;
+      // move 효과로 뿌리 밖(시트)에 옮겨 간 요소는 여전히 이 부위의 것이다. 계약 변경(0.2 7단계 FilterBar)
+      if (ps.many && Array.isArray(v)) {
+        const had = inst.els.get(name);
+        const away = Array.isArray(had) ? had.filter(el => isMoved(el) && !/** @type {Element[]} */ (v).includes(el)) : [];
+        if (away.length) v = /** @type {Element[]} */ (v).concat(away);
+      }
       done.set(name, v);
       return v;
     };
@@ -209,7 +218,9 @@ export function start(specs, opts = {}) {
     }
     if (!base) return;
     const el = own || createElement(/** @type {Document} */ (base.ownerDocument), g.tag);
-    if (where === "append") base.appendChild(el);
+    // body: 기준 요소가 든 문서의 body 끝(뿌리의 CSS 를 물려받지 않는 시트). 계약 변경(0.2 7단계 FilterBar)
+    if (where === "body") { const body = base.ownerDocument.body; if (!body) return; body.appendChild(el); }
+    else if (where === "append") base.appendChild(el);
     else if (where === "prepend") base.insertBefore(el, base.firstChild);
     else if (where === "before") base.before(el);
     else base.after(el);
@@ -434,6 +445,8 @@ export function start(specs, opts = {}) {
       }
     });
     inst.off = inst.machine.subscribe(() => flush(inst));
+    // 다른 부품이 효과 request 로 보낸 부탁(명세의 requests 에 든 사건만). 계약 변경(0.2 7단계 FilterBar 반대 검토)
+    inst.offRequests = listenRequests(spec, root, e => inst.machine.send(e));
     // 바깥(공유 저장소)을 구독하는 일은 붙일 때 한다
     inst.disconnect = inst.machine.connect();
     watchValues(inst);
@@ -443,11 +456,18 @@ export function start(specs, opts = {}) {
 
   function unmount(inst) {
     unwatchValues(inst);
+    inst.offRequests();
     inst.disconnect();
     inst.off();
     inst.runner.destroy();
     inst.machine.destroy();
-    inst.generated.forEach(el => el.remove());
+    // 연결 층이 만든 열린 대화상자(시트)는 닫고 뺀다. 열린 채 빼면 close 사건이 나지 않아 모달 층 기록에 남는다
+    inst.generated.forEach((/** @type {Element} */ el) => {
+      // 열린 <dialog>(showModal 을 받는 요소)는 닫고 뺀다. 종류는 살아 있는 메서드로 가른다
+      const d = /** @type {HTMLDialogElement} */ (el);
+      if (typeof d.showModal === "function" && d.open) d.close();
+      el.remove();
+    });
     if (inst.each) inst.each.forEach((/** @type {Map<string, Element>} */ made) => made.forEach(el => el.remove()));
     // 이 부품의 몫만 뗀다. 같은 요소를 맡은 다른 부품의 속성·처리기는 남는다
     inst.els.forEach(v => (Array.isArray(v) ? v : v ? [v] : []).forEach(el => restore(el, inst)));
@@ -500,6 +520,8 @@ export function start(specs, opts = {}) {
   /** 연결 층이 만든 요소 안의 바뀜(목록 상자 옵션 다시 그리기)은 다시 찾을 거리가 아니다 */
   const insideGenerated = n => {
     for (let p = n && n.nodeType === 1 ? n : n && n.parentElement; p; p = p.parentElement) {
+      // 만든 요소(시트) 안으로 옮겨 온 작성자 요소(거르기 묶음)의 바뀜은 다시 읽을 거리다. 계약 변경(0.2 7단계 FilterBar)
+      if (isMoved(p)) return false;
       if (generatedEls.has(p)) return true;
     }
     return false;
@@ -507,6 +529,11 @@ export function start(specs, opts = {}) {
 
   let started = false;
   const observer = new MutationObserver(records => {
+    // 나중에 data-cherrie 가 적힌 요소에도 부품을 붙인다. 연결 층이 만든 요소(FilterBar 가 만든 시트)도 그 속성은 연결 층이 적은 뒤에야
+    // 생기므로, 만든 요소 안의 바뀜을 거르기 전에 이것부터 본다. 계약 변경(0.2 7단계 FilterBar, #104 병합)
+    records.forEach(r => {
+      if (r.type === "attributes" && r.attributeName === "data-cherrie" && r.target.isConnected) scan(r.target);
+    });
     const relevant = records.filter(r => !insideGenerated(r.target));
     if (!relevant.length) return;
     // 문서에서 빠진 뿌리를 뗀다

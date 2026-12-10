@@ -226,10 +226,10 @@
       // 시트 높이는 항목 수에 맞춘다(select.css). 화면 절반을 넘으면 절반에서 멈추고 끌어 올리면 전체가 된다
       sheet.setAttribute("data-fit", "");
       const title = (select.labels && select.labels[0] ? select.labels[0].textContent : select.getAttribute("aria-label") || "").trim() || "고르기";
-      sheet.innerHTML = '<section class="cherrie-bottom-sheet__panel"><button type="button" class="cherrie-bottom-sheet__grabber"></button>'
-        + '<div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title"></h2>'
+      sheet.innerHTML = '<section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel"><button type="button" class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber"></button>'
+        + '<div class="cherrie-bottom-sheet__head" data-cherrie-part="head"><h2 class="cherrie-bottom-sheet__title"></h2>'
         + '<button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>'
-        + '<div class="cherrie-bottom-sheet__body"></div></section>';
+        + '<div class="cherrie-bottom-sheet__body" data-cherrie-part="body"></div></section>';
       const h = sheet.querySelector(".cherrie-bottom-sheet__title");
       h.id = `${sid}-title`;
       h.textContent = title;

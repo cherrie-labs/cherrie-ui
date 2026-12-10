@@ -27,6 +27,8 @@ PILOT_SCRIPTS.push('popover.js', 'tooltip.js', 'hover-card.js', 'banner.js', 'to
 // 7단계 묶음 D(탐색·쪽 틀)
 PILOT_SCRIPTS.push('tabs.js', 'accordion.js', 'stepper.js', 'pagination.js', 'sidebar.js', 'mobile-nav.js', 'top-nav.js', 'scroll-area.js');
 PILOT_SCRIPTS.push('app-shell.js', 'table-of-contents.js', 'frame.js');
+// 7단계 FilterBar: 좁은 폭에서 거르기 묶음을 바닥 시트로 접는다(바닥 시트 자체는 아직 옛 스크립트가 맡는다)
+PILOT_SCRIPTS.push('filter-bar.js');
 
 /**
  * 미리보기 마크업에 더하는 것(부품별). 판정 자료 「클래스와 data-cherrie-part 를 둘 다 다는 부위」가 여기서 나온다.
@@ -147,10 +149,7 @@ Object.assign(MARKUP_EDITS, {
     { part: null, from: /Cherrie\.toast\.show\(/g, to: "CherrieHeadless.get('toast-region').show(", page: true }
   ],
   BottomSheet: [
-    // 패널·몸·손잡이: role 이 없는 section·div·button 이라 이름표가 필요하다(서랍과 같다)
-    { part: 'panel', from: /(<section class="cherrie-bottom-sheet__panel")/g, to: '$1 data-cherrie-part="panel"' },
-    { part: 'body', from: /(<div class="cherrie-bottom-sheet__body")/g, to: '$1 data-cherrie-part="body"' },
-    { part: 'grabber', from: /(<button type="button" class="cherrie-bottom-sheet__grabber")/g, to: '$1 data-cherrie-part="grabber"' },
+    // 패널·머리·몸·손잡이의 이름표는 미리보기 마크업에 있다(이전 도구 rules.json addAttribute 가 옛 마크업에 다는 것과 같다)
     // 머리의 X 단추: 첫 초점 후보에서 빼는 부위(대화상자와 같다)
     { part: 'close', from: /(<button type="button" class="cherrie-bottom-sheet__close")/g, to: '$1 data-cherrie-part="close"' },
     { part: null, from: /Cherrie\.bottomSheet\.close\("share"\)/g, to: "CherrieHeadless.get('share').close()", page: true }

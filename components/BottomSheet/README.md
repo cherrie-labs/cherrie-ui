@@ -14,11 +14,11 @@
 ```html
 <button class="cherrie-btn cherrie-btn--primary" data-cherrie-open="sheet">공유하기</button>
 <dialog class="cherrie-bottom-sheet" id="sheet" data-cherrie="bottom-sheet" data-snap="half" aria-labelledby="sheet-t">
-  <section class="cherrie-bottom-sheet__panel">
-    <button class="cherrie-bottom-sheet__grabber"></button>
-    <div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title" id="sheet-t">공유하기</h2>
+  <section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel">
+    <button class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber"></button>
+    <div class="cherrie-bottom-sheet__head" data-cherrie-part="head"><h2 class="cherrie-bottom-sheet__title" id="sheet-t">공유하기</h2>
       <button class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>
-    <div class="cherrie-bottom-sheet__body">…</div>
+    <div class="cherrie-bottom-sheet__body" data-cherrie-part="body">…</div>
   </section>
 </dialog>
 ```
@@ -48,12 +48,12 @@
 - 긴 목록은 본문에서 스크롤되게 둔다.
 
 ```html
-<section class="cherrie-bottom-sheet__panel" aria-label="공유하기">
-  <div class="cherrie-bottom-sheet__head">
+<section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel" aria-label="공유하기">
+  <div class="cherrie-bottom-sheet__head" data-cherrie-part="head">
     <h2 class="cherrie-bottom-sheet__title">공유하기</h2>
     <button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button>
   </div>
-  <div class="cherrie-bottom-sheet__body">링크 복사 · 메일 · 메시지</div>
+  <div class="cherrie-bottom-sheet__body" data-cherrie-part="body">링크 복사 · 메일 · 메시지</div>
 </section>
 ```
 
@@ -64,11 +64,11 @@
 
 ```html
 <div class="cherrie-stack cherrie-stack--8">
-  <section class="cherrie-bottom-sheet__panel" aria-label="공유하기">
-    <div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title">공유하기</h2></div>
+  <section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel" aria-label="공유하기">
+    <div class="cherrie-bottom-sheet__head" data-cherrie-part="head"><h2 class="cherrie-bottom-sheet__title">공유하기</h2></div>
   </section>
-  <section class="cherrie-bottom-sheet__panel" aria-label="받는 사람 고르기">
-    <div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title">받는 사람 고르기</h2></div>
+  <section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel" aria-label="받는 사람 고르기">
+    <div class="cherrie-bottom-sheet__head" data-cherrie-part="head"><h2 class="cherrie-bottom-sheet__title">받는 사람 고르기</h2></div>
   </section>
 </div>
 ```
@@ -78,10 +78,10 @@
 - 합계·주 동작처럼 늘 보여야 하는 것은 패널의 마지막 자식 `cherrie-bottom-sheet__foot`에 둔다. 본문(`__body`)만 스크롤하고 바닥은 고정된다. 바닥은 위 구분선, 안쪽 여백 16px, 화면 아래 안전 영역 여백을 갖고, 안의 단추는 높이 `control-lg`(48px)다. 시트가 화면 밖에 걸친 만큼(`--_y`)은 바닥이 아래 여백으로 맡아 단추가 화면 안에 보인다.
 
   ```html
-  <section class="cherrie-bottom-sheet__panel" aria-labelledby="t">
-    <button class="cherrie-bottom-sheet__grabber" aria-label="시트 높이 바꾸기"></button>
-    <div class="cherrie-bottom-sheet__head">…</div>
-    <div class="cherrie-bottom-sheet__body cherrie-stack cherrie-stack--24">옵션·수량…</div>
+  <section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel" aria-labelledby="t">
+    <button class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber" aria-label="시트 높이 바꾸기"></button>
+    <div class="cherrie-bottom-sheet__head" data-cherrie-part="head">…</div>
+    <div class="cherrie-bottom-sheet__body cherrie-stack cherrie-stack--24" data-cherrie-part="body">옵션·수량…</div>
     <div class="cherrie-bottom-sheet__foot">
       <div class="cherrie-cluster">합계 <strong>32,000원</strong></div>
       <button class="cherrie-btn cherrie-btn--primary cherrie-btn--block">장바구니에 담기</button>

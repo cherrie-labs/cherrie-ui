@@ -15,6 +15,14 @@ import { SETTLE_EVENTS, settleValue } from "./settle.js";
 import { liveItems } from "./live.js";
 import { sameValue } from "../core/values.js";
 import { readValue, labelOf } from "../vanilla/find.js";
+import { listenRequests } from "./request.js";
+
+/**
+ * 폼 조작부의 처음 값은 이 연결 층이 처음 본 때의 값이다. 프레임워크는 제어 칸의 defaultValue 속성을 지금 값에 맞춰 적으므로
+ * 기본값 속성으로는 바뀐 것을 알 수 없다(dom/baseline.js). 계약 변경(0.2 7단계 FilterBar 반대 검토)
+ * @type {import("./baseline.js").BaselineMode}
+ */
+const BASELINE = "first";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("../core/contract").Ref} Ref */
@@ -264,7 +272,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       const internal = !!(/** @type {any} */ (rs).internal);
       if (!(spec.controls && k in spec.controls) && !fact && !internal && inst.props[k] !== undefined) { out[k] = inst.props[k]; return; }
       out[k] = fromDom && rootEl()
-        ? readValue(rs, rootEl(), p => { const r = parts[p] && parts[p].many ? manyEls(p)[0] || null : resolve({ $part: p }); return Array.isArray(r) ? r[0] || null : r; })
+        ? readValue(rs, rootEl(), p => { const r = parts[p] && parts[p].many ? manyEls(p)[0] || null : resolve({ $part: p }); return Array.isArray(r) ? r[0] || null : r; }, BASELINE)
         : rs.default;
     });
     return out;
@@ -279,7 +287,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     const ps = parts[part];
     /** @type {Record<string, unknown>} */
     const item = { key: keyOfEl(part, el) };
-    Object.entries(ps.read || {}).forEach(([field, rs]) => { item[field] = readValue(rs, el, () => el); });
+    Object.entries(ps.read || {}).forEach(([field, rs]) => { item[field] = readValue(rs, el, () => el, BASELINE); });
     return item;
   }
 
@@ -296,7 +304,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   function readLive(part, type, target) {
     const ps = parts[part];
     return liveItems(ps, type, manyEls(part), target, el => readItem(part, el),
-      (el, field) => readValue(/** @type {any} */ (ps.read)[field], el, () => el));
+      (el, field) => readValue(/** @type {any} */ (ps.read)[field], el, () => el, BASELINE));
   }
 
   function ids() {
@@ -339,7 +347,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   }
 
   function runner() {
-    if (!inst.runner) inst.runner = createEffectRunner({ resolve, send: e => inst.machine.send(e) });
+    if (!inst.runner) inst.runner = createEffectRunner({ resolve, send: e => inst.machine.send(e), baseline: BASELINE });
     return inst.runner;
   }
 
@@ -683,6 +691,26 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     return capture.length ? { attrs, style, on, capture } : { attrs, style, on };
   }
 
+  /** @type {MutationObserver | null} 세는 값(ReadSpec.count)을 읽는 모음 부위 요소의 안쪽 바뀜 지켜보기 */
+  let counted = null;
+  /**
+   * 안쪽 요소 수를 세어 읽는 모음 부위(FilterBar 묶음의 눌린 칩·고른 태그)는 작성자 화면 코드가 그 안을 바꾸면 다시 읽어야 한다.
+   * React·Vue 는 작성자 상태를 나중에 그리므로 사건 처리기 안에서 읽으면 앞 값이다. 바뀜(속성·자식)을 지켜보다가 맞추기(sync)를 걸면
+   * readDoc 이 다시 읽어 달라졌을 때만 $items 를 보낸다. 부품 이름이 아니라 읽기 명세(count)로 가른다. 계약 변경(0.2 7단계 FilterBar)
+   * @param {import("../core/contract").PartSpec} ps
+   * @param {Element} el
+   */
+  /** @type {(() => void) | null} 뿌리의 부탁 듣개 떼기. 뿌리 요소가 등록된 동안 단다(StrictMode 가 기계를 다시 만들어도 남는다. 처리기가 지금 기계에 보낸다) */
+  let offRequests = null;
+
+  function watchCounted(ps, el) {
+    if (!Object.values(ps.read || {}).some(rs => rs && rs.count)) return;
+    const View = el.ownerDocument.defaultView;
+    if (!View || typeof View.MutationObserver !== "function") return;
+    if (!counted) counted = new View.MutationObserver(() => { if (!inst.dead) /** @type {{ markDirty(): void }} */ (/** @type {unknown} */ (inst)).markDirty(); });
+    counted.observe(el, { subtree: true, childList: true, attributes: true });
+  }
+
   Object.assign(inst, {
     resolve, sync, flush, makeMachine, partBundle, links, inputs, noteAuthored, isAuthored, claim, bestClaim, readItems, readLive, hint, view,
     /** 부위 컴포넌트가 그려졌다: 이번 그리기가 끝난 뒤 한 번 맞춘다 */
@@ -697,9 +725,15 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       if (ps && ps.many) {
         if (!many.has(part)) many.set(part, new Map());
         if (el) many.get(part).set(key, el); else many.get(part).delete(key);
+        if (el) watchCounted(ps, el);
       } else {
         const before = els.get(part) || null;
         if (el) els.set(part, el); else els.delete(part);
+        // 다른 부품이 효과 request 로 뿌리에 보낸 부탁(명세의 requests 에 든 사건만). 계약 변경(0.2 7단계 FilterBar 반대 검토)
+        if (part === "root" && el !== before) {
+          if (offRequests) offRequests();
+          offRequests = el ? listenRequests(spec, el, e => { if (!inst.dead) inst.machine.send(e); }) : null;
+        }
         // 제목처럼 뿌리가 id 로 가리키는 부위가 붙거나 떨어지면 맞추기(sync)에서 뿌리를 다시 그린다(lastLinks).
         // ref 가 그릴 때마다 null → 요소로 다시 불려도 끝 상태가 같으면 다시 그리지 않는다
         void before;
@@ -743,6 +777,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     kill() {
       if (inst.dead) return;
       inst.dead = true;
+      if (counted) counted.disconnect();
       if (rootWatch.mo) rootWatch.mo.disconnect();
       rootWatch.el = null; rootWatch.mo = null;
       if (inst.offReset) inst.offReset();

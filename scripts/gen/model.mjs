@@ -219,10 +219,12 @@ export async function buildModels() {
           if (!up) fail(`만들어 넣는 부위 ${name}: ${base} 의 in 이 없어 ${at.up} 단계 위를 못 찾는다`);
           base = up;
         }
-        const k = `${base}/${at.where}`;
+        // body(문서 body 끝)에 만드는 부위는 기준 부위 안 끝에 그린다. 요소를 그리는 연결 층이 포털로 옮긴다(계약 변경 0.2 7단계 FilterBar)
+        const where = at.where === 'body' ? 'append' : at.where;
+        const k = `${base}/${where}`;
         if (seen.has(k)) continue;
         seen.add(k);
-        places.push({ base, where: at.where });
+        places.push({ base, where });
       }
       const multi = places.length > 1;
       places.forEach(({ base, where }, rank) => {
