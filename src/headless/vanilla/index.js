@@ -4,7 +4,8 @@
    2. 표준 이벤트를 DOM 듣개로 단다(이름 바꾸기가 필요 없다 — 바닐라는 표준 이름 그대로다).
    3. 코어가 부위 이름으로 부르는 요소를 실제 요소로 바꿔 효과 실행기에 넘긴다.
    부품 이름으로 갈라지는 분기는 없다. 부품마다 다른 것은 모두 명세(자료)에서 온다. 지켜볼 속성 이름도 명세의 find·read 에서 모은다.
-   start() 한 번이 공유 저장소(MachineInit.shared) 하나를 만든다. 서랍 쌓임처럼 부품끼리 나누는 기록은 그 안에 있다. */
+   start() 한 번이 공유 저장소(MachineInit.shared) 하나를 만든다. 서랍 쌓임처럼 부품끼리 나누는 기록은 그 안에 있다.
+   root 를 주면 그 요소 안만 찾고 지켜본다(요소를 직접 그리는 연결 층이 코어 VNode 안의 중첩 부품을 붙일 때. dom/nested.js). */
 
 import { findPart, readValue, watchedAttrs, finderAttrs, labelOf, finderKey } from "./find.js";
 import { applyBundle, mergeBundles, restore, reconcile, createElement } from "./apply.js";
@@ -40,7 +41,8 @@ import { createEffectRunner } from "../dom/effects.js";
 
 /**
  * @param {ComponentSpec[]} specs
- * @param {{ decorate?: Decorator, document?: Document }} [opts]
+ * @param {{ decorate?: Decorator, document?: Document, root?: Element, shared?: <T>(key: string, make: () => T) => T }} [opts]
+ *   root: 이 요소 안만 찾고 지켜본다(없으면 문서 전체). shared: 바깥이 나눠 주는 공유 저장소(없으면 새로 만든다)
  */
 export function start(specs, opts = {}) {
   const doc = opts.document || document;
@@ -54,7 +56,7 @@ export function start(specs, opts = {}) {
   const decorate = opts.decorate || (() => {});
   // 이 연결 층의 공유 저장소. 코어가 키로 꺼낸다(예: 서랍 쌓임 "cherrie:drawer-stack")
   const store = new Map();
-  const shared = (key, make) => { if (!store.has(key)) store.set(key, make()); return store.get(key); };
+  const shared = opts.shared || ((key, make) => { if (!store.has(key)) store.set(key, make()); return store.get(key); });
 
   const keyOf = el => {
     let k = itemKeys.get(el);
@@ -340,10 +342,10 @@ export function start(specs, opts = {}) {
   function begin() {
     if (started) return;
     started = true;
-    observer.observe(doc.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: [...watched] });
-    scan(doc);
+    observer.observe(opts.root || doc.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: [...watched] });
+    scan(opts.root || doc);
   }
-  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", begin);
+  if (doc.readyState === "loading" && !opts.root) doc.addEventListener("DOMContentLoaded", begin);
   else begin();
 
   const instanceOf = idOrEl => {

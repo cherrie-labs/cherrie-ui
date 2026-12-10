@@ -33,6 +33,8 @@ export async function build() {
   const fills = ['star', 'bell', 'heart', 'eye', 'lock-simple'];
   names.push('file-text', 'folder-open', 'export', 'caret-right');
   names.push('magnifying-glass', 'gear', 'house', 'plus', 'link-simple', 'palette', 'sun', 'moon', 'sign-out');
+  // Toolbar 시범 쪽의 칸 아이콘
+  names.push('image', 'arrow-u-up-left', 'arrow-u-up-right');
   const icons = {};
   for (const n of names) {
     icons[n] = {};

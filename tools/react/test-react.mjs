@@ -37,6 +37,8 @@ const pickArg = args.includes('--component') ? args[args.indexOf('--component') 
 const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox', 'MultiSelect', 'Select', 'ToggleButton', 'ToggleGroup', 'SegmentedControl'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
 for (const n of ['ContextMenu', 'CommandPalette']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
 for (const n of ['List', 'RowList', 'TreeList']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
+// Toolbar: 더보기 단추의 Menu 는 연결 층이 중첩 부품(명세의 nested)으로 붙인다
+if (!pickArg || pickArg.includes('Toolbar')) REACT_SCENARIOS.push(['Toolbar', SCENARIOS.Toolbar]);
 
 /** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 따로 띄우면 같은 화소이고 장면을 이어 돌릴 때만 나는 차이만 적는다 */
 // 캡처 허용: 「부품/걸음 이름」 → { visible, why }. 원인을 확인하기 전에는 아무것도 적지 않는다(눈으로 같아도 허용으로 덮지 않는다)
@@ -71,7 +73,8 @@ function report(title, r) {
 }
 
 /** 캡처만 하는 장면: 장면의 shot 걸음까지 그대로 따라가되 캡처를 찍는 걸음만 남긴다(390px 어두운 테마) */
-const shotOnly = scenario => scenario.map(([label, act, o = {}]) => [label, act, { ...o }]);
+// 넓은 폭에서만 뜻이 있는 걸음(wideOnly: 좁으면 그 칸이 접혀 옛 쪽도 누를 수 없다)은 뺀다
+const shotOnly = scenario => scenario.filter(([, , o = {}]) => !o.wideOnly).map(([label, act, o = {}]) => [label, act, { ...o }]);
 
 try {
   /* 0. 타입: 생성한 index.d.ts 와 헤드리스 연결 층 d.ts 로 짠 코드(types-check.tsx)가 tsc 를 지나고, 반례(types-neg.tsx 의 @ts-expect-error)가 모두 오류다 */

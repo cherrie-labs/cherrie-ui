@@ -267,6 +267,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계 묶음 A(ContextMenu) | 이벤트 이름 `contextmenu`·`pointermove`·`pointerup`·`pointercancel`·`pointerover`, `NeutralEvent`의 `clientX`·`clientY`·`pointerType`·`shiftKey`(Alt·Ctrl·⌘ 는 Select 줄의 것을 같이 쓴다), `EventInfo.targetItems`, 효과 `place-point`·`measure-fit`·`listen`·`unlisten` 추가. 코어 명세의 내보낸 이름은 명세 이름의 낙타 꼴(`contextMenu`)이고 생성기 틀이 그 이름으로 가져온다 | 연결 층은 새 이벤트 이름을 프레임워크 꼴로 바꾸고(React `onContextMenu` 등), 중립 이벤트에 새 칸을 옮기고, `info`에 `targetItems`를 채운다. 효과는 공용 실행기가 한다 |
 | 7단계 묶음 A(CommandPalette) | `ComponentSpec.event`(알리는 사건 이름의 앞부분, 없으면 `cherrie-<name>`). Dialog 코어가 정의 `dialogDef(init, holder, { event })`와 `DIALOG_PARTS`·`DIALOG_CONTROLS`를 내보내 다른 부품이 감싸 쓴다 | 연결 층은 `on<사건>` prop 을 `spec.event` 앞부분으로 찾는다(React·Vue 공용 dom/instance.js 한 줄). 바닐라는 없음 |
 | 7단계(목록 묶음 A) | `ReadSpec.depth`(나무 항목의 깊이. 이름표는 list-b 줄의 `descendant`를 같이 쓴다, 수정 키는 Select 줄의 것을 같이 쓴다). `ReadSpec.initial`(처음 상태만 마크업에서). List·RowList·TreeList 명세 추가 | 연결 층의 값 읽기(`vanilla/find.js`의 `readValue`, React·Vue 는 같은 함수)에 `depth` 한 칸. `dom/instance.js`의 작성자 입력 목록이 `initial` 칸을 뺀다. 이벤트는 플랫폼 것을 그대로 넘기면 된다 |
+| 7단계 묶음 A(Toolbar React) | `ComponentSpec.nested`(이 부품의 VNode 안에 `data-cherrie="<이름>"`으로 그리는 부품의 명세). Toolbar 는 `nested: [menu]`. 더보기 단추는 코어가 상태 안의 칸으로 다루고(문서에서 찾지 않음), 숨은·꺼진 칸의 tabindex 는 마지막 초점 칸이면 0, 아니면 -1 | 요소를 그리는 연결 층(React·Vue)은 VNode 내용을 그린 부위 요소 안에서 `nested` 부품만 바닐라 규칙으로 붙인다(`dom/nested.js`, 바닐라 `start`의 `root`·`shared`). `createComponent`의 `decorateElement`(생성 부품이 디자인 묶음의 `createDecorator()`를 넘긴다). 바닐라는 없음 |
 
 ## 요소를 그리는 연결 층(React·Vue)
 
@@ -288,6 +289,7 @@ React(`react/index.js`)와 Vue(`vue/index.js`, 증명판)는 `createComponent(sp
 - 서버 그리기: `renderToString`은 처음 상태(닫힘, 빈 목록 상자)를 그린다. 처음 `open`·`value`, 문서에서 읽는 항목·옵션은 수화한 뒤에 붙는다. id·anchor 이름은 `idBase`로 지어 서버와 같다.
 - 이름 바꾸기: React는 표준 이벤트 이름을 `onClick`·`onKeyDown`…으로, `focusin`·`focusout`을 `onFocus`·`onBlur`로, `input`을 `onChange`로 바꾼다. React 18이 위임하지 않는 `toggle`·`cancel`·`close`는 요소에 직접 단다. `popovertarget`은 React 19에서 `popoverTarget`, 18에서 소문자 그대로 넘긴다. Vue는 모든 이벤트를 요소에 직접 달므로 `on<이름>` 그대로다.
 - 디자인 묶음: `decorate({ component, part, tag, attrs })`가 `{ className, html, attrs }`를 돌려주면 VNode에 클래스와 아이콘 그림을 단다(`src/design/decorate.js`의 `describe`). 스타일 입힌 부품(`src/react`·`src/vue`)은 부위 대응표(`src/partmap`)에서 생성기가 만든다. 생성 부품의 부위 이름은 대응표의 `name`(Radix·Base UI 관례: `<Dialog.Trigger>`·`<Dialog.Content>`·`<Menu.Item>`)이고, 헤드리스 연결 층의 부위 이름은 코어 부위 이름(`<Dialog.Opener>`·`<Dialog.Panel>`) 그대로다.
+- 중첩 부품: 코어가 낸 VNode 안의 요소에 `data-cherrie="<이름>"`이 있고 그 이름이 명세의 `nested`에 있으면, 연결 층은 VNode 내용을 그린 부위 요소 안에서 그 부품을 바닐라 연결 층과 같은 규칙으로 붙인다(`dom/nested.js`가 바닐라 `start`를 그 요소 안으로 좁혀 돌린다). 요소가 생기면 붙고, 다시 그려도 유지되고(지켜보며 항목·옵션을 다시 읽는다), 사라지거나 부위가 떨어지면 뗀다. 공유 저장소는 공급자의 것을 같이 쓰고, 중첩 부품이 만들어 넣는 요소의 디자인은 `createComponent`의 `decorateElement`(바닐라 꼴 갈고리)가 적는다. 부품 이름으로 가르지 않는다. 바닐라는 문서 전체를 지켜보므로 `nested`를 읽지 않고도 같은 요소에 같은 부품이 붙는다(Toolbar 더보기 단추의 Menu).
 
 ## 디자인 묶음과의 경계
 

@@ -874,3 +874,74 @@ function TreeListDemo() {
 }
 
 Object.assign(demos, { List: ListDemo, RowList: RowListDemo, TreeList: TreeListDemo });
+
+/* ── Toolbar ── */
+// 막대의 칸은 다른 부품의 단추이기도 하다(한 요소를 두 부품이 맡는다). 칸 부위(Toolbar.Item)를 그 부품 부위의 as 로 준다.
+// 더보기 단추·메뉴는 Toolbar 코어가 그리고, 그 안의 Menu 는 연결 층이 중첩 부품(명세의 nested)으로 붙인다
+import { Toolbar } from '../../../src/react/index.js';
+
+function BarToggle({ label, ic, demo, onPressed }) {
+  return <Toggle size="sm" iconOnly ic={ic} aria-label={label} data-demo={demo} onPressed={onPressed} as={Toolbar.Item} />;
+}
+function BarAlign({ id, onAlign }) {
+  const [align, setAlign] = useState('left');
+  const it = (v, label, ic) => <ToggleGroup.Item key={v} as={Toolbar.Item} size="sm" iconOnly data-value={v} aria-label={label} aria-checked={String(align === v)}>{icon(ic)}</ToggleGroup.Item>;
+  return (
+    <ToggleGroup mode="single" onChange={d => { setAlign(d.value); if (onAlign) onAlign(d.value); }}>
+      <ToggleGroup.Root aria-label="정렬" id={id}>{it('left', '왼쪽 정렬', 'text-align-left')}{it('center', '가운데 정렬', 'text-align-center')}{it('right', '오른쪽 정렬', 'text-align-right')}</ToggleGroup.Root>
+    </ToggleGroup>
+  );
+}
+function BarBody({ label, controls, onPressed, onAlign, alignId, act }) {
+  const btn = (name, ic, msg) => <Toolbar.Item key={name} className="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label={name} onClick={act ? () => act(msg) : undefined}>{icon(ic)}</Toolbar.Item>;
+  const press = k => (onPressed ? p => onPressed(k, p) : undefined);
+  return (
+    <Toolbar>
+      <Toolbar.Root aria-label={label} aria-controls={controls}>
+        <Toolbar.Items>
+          <Toolbar.Group>
+            <BarToggle label="굵게" ic="text-b" demo={onPressed ? 'b' : undefined} onPressed={press('b')} />
+            <BarToggle label="기울임" ic="text-italic" demo={onPressed ? 'i' : undefined} onPressed={press('i')} />
+            <BarToggle label="밑줄" ic="text-underline" demo={onPressed ? 'u' : undefined} onPressed={press('u')} />
+          </Toolbar.Group>
+          <Toolbar.Separator />
+          <Toolbar.Group><BarAlign id={alignId} onAlign={onAlign} /></Toolbar.Group>
+          <Toolbar.Separator />
+          <Toolbar.Group>{btn('링크', 'link-simple', '링크를 넣었습니다.')}{btn('이미지', 'image', '이미지를 넣었습니다.')}</Toolbar.Group>
+          <Toolbar.Separator />
+          <Toolbar.Group>{btn('실행 취소', 'arrow-u-up-left', '실행을 취소했습니다.')}{btn('다시 실행', 'arrow-u-up-right', '다시 실행했습니다.')}</Toolbar.Group>
+        </Toolbar.Items>
+      </Toolbar.Root>
+    </Toolbar>
+  );
+}
+
+function ToolbarDemo() {
+  const [st, setSt] = useState({ b: false, i: false, u: false });
+  const [align, setAlign] = useState(null);
+  const [log, setLog] = useState('');
+  const [width, setWidth] = useState('100%');
+  const sample = { fontWeight: st.b ? '700' : '400', fontStyle: st.i ? 'italic' : 'normal', textDecoration: st.u ? 'underline' : 'none' };
+  return (
+    <div className="pv-stack">
+      <section data-example="편집기 도구 막대">
+        <div className="pv-cap">편집기 도구 막대 — 방향키 · Home · End 로 옮기고 Tab 은 막대를 한 번에 지나간다.</div>
+        <div className="pv-editor">
+          <BarBody label="글 서식" controls="editor-text" alignId="pv-align" onPressed={(k, p) => setSt(s => ({ ...s, [k]: p }))} onAlign={setAlign} act={setLog} />
+          <div className="pv-editor__text" id="editor-text" style={align ? { textAlign: align } : undefined}><span id="pv-sample" style={sample}>안녕하세요. 이 문장에 서식을 바꿔 보세요.</span></div>
+        </div>
+        <p className="pv-out" id="pv-log" aria-live="polite">{log}</p>
+      </section>
+      <section data-example="넘침">
+        <div className="pv-cap">넘치면 뒤쪽 묶음이 「더보기」 로 접힌다 — 폭을 줄이면 보인다.</div>
+        <div className="pv-control">
+          <Seg name="toolbar-width" label="막대 폭" size="sm" items={[['100%', '넓게'], ['300px', '보통'], ['240px', '좁게']]} onChange={d => setWidth(d.value)} />
+        </div>
+        <div className="pv-resize" id="pv-resize" style={{ width }}>
+          <BarBody label="글 서식 (좁은 폭 시연)" />
+        </div>
+      </section>
+    </div>
+  );
+}
+demos.Toolbar = ToolbarDemo;

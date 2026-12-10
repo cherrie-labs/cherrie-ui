@@ -7,6 +7,7 @@
 
 import { createMachine, ref, bundle, ariaBool, flag, iconSlot, idFor } from "./machine.js";
 import { navigate } from "./listbox.js";
+import { menu } from "./menu.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
@@ -20,6 +21,9 @@ import { navigate } from "./listbox.js";
 const ITEM = 'button, [role="radio"], [role="checkbox"], a[href], input';
 /** 코어가 묶음에 다는 표시. 칸이 어느 묶음에 드는지(메뉴의 구분선, 라디오 이름) 읽는 데 쓴다 */
 const GROUP_ATTR = "data-group";
+/** 더보기 단추의 칸 열쇠. 더보기 단추도 막대의 칸이다(옛 스크립트와 같다). 코어가 그리는 단추라 문서에서 찾지 않는다
+   (요소를 직접 그리는 연결 층은 VNode 안의 요소를 부위로 등록하지 않는다) */
+const MORE = "$more";
 
 /** @type {ComponentSpec} */
 export const toolbar = {
@@ -30,8 +34,8 @@ export const toolbar = {
     group: { find: [{ part: true }], tag: "div", within: "strip", many: true },
     sep: { find: [{ role: ["separator"] }], tag: "hr", within: "strip", many: true },
     item: {
-      // 메뉴(더보기 등) 안의 조작부는 칸이 아니다
-      find: [{ native: ITEM.split(", ").map(x => `${x}:not([role="menu"] *)`).join(", ") }],
+      // 메뉴(더보기 등) 안의 조작부는 칸이 아니다. 더보기 단추는 코어가 만들어 넣으므로 찾지 않고 상태 안의 칸(MORE)으로 다룬다
+      find: [{ native: ITEM.split(", ").map(x => `${x}:not([role="menu"] *):not([data-cherrie-part="more"] *)`).join(", ") }],
       tag: "button",
       many: true,
       read: {
@@ -42,9 +46,7 @@ export const toolbar = {
         checked: { attr: "aria-checked" },
         label: { any: [{ attr: "aria-label" }, { attr: "title" }, { attr: "data-label" }, { text: true }] },
         icon: { descendant: "[data-icon]", attr: "data-icon" },
-        group: { ancestor: `[${GROUP_ATTR}]`, attr: GROUP_ATTR },
-        // 더보기 단추도 막대의 칸이다(옛 스크립트와 같다). 코어가 만든 단추라 묶음 표시로 알아본다
-        more: { ancestor: '[data-cherrie-part="more"]', attr: "data-cherrie-part", present: true, default: false }
+        group: { ancestor: `[${GROUP_ATTR}]`, attr: GROUP_ATTR }
       }
     },
     more: { generate: { tag: "div", near: "root", where: "append" } }
@@ -53,6 +55,8 @@ export const toolbar = {
     // 방향 옵션 이름은 orientation(변형 이름 규칙). 바닐라는 aria-orientation 에서 읽는다
     orientation: { attr: "aria-orientation", default: "horizontal" }
   },
+  // 더보기 단추(data-cherrie="menu")는 Menu 부품이 맡는다. React·Vue 연결 층은 이 목록으로 그 단추에 Menu 를 붙인다
+  nested: [menu],
   create: init => createToolbar(init)
 };
 
@@ -80,7 +84,16 @@ export function createToolbar(init) {
     more: false
   };
 
-  const usable = s => s.items.filter(c => c.usable);
+  /** 더보기 단추 칸: 더보기가 있고 접힌 묶음이 있을 때만 쓸 수 있다(숨은 더보기 안의 단추는 칸이 아니다) */
+  const moreCell = s => (s.more && s.folded > 0 ? toCell({ key: MORE, label: "더보기", more: true }) : null);
+  /** 쓸 수 있는 칸: 막대의 칸 뒤에 더보기 단추(문서 순서와 같다) */
+  const usable = s => { const l = s.items.filter(c => c.usable); const m = moreCell(s); return m ? l.concat(m) : l; };
+  /** 숨은·꺼진 칸의 tabindex: 이동 처리기는 달지 않고, 마지막으로 초점이 간 칸이었으면 0 을 둔다(숨기 전 값 그대로. 옛 스크립트와 같다) */
+  const idleTab = (s, key) => (s.current === key ? "0" : "-1");
+  /** 칸 하나에 초점. 더보기 단추는 더보기 안의 첫 Tab 자리다(방금 tabindex 0 을 받았다) */
+  const focusCell = (fx, key) => fx.push(key === MORE
+    ? { type: "focus-initial", strategies: [{ match: "tabbable", within: ref("more") }], fallback: ref("root") }
+    : { type: "focus", target: ref("item", key) });
   /** tabindex 0 을 받을 칸: 마지막으로 초점이 간 칸, 없으면 첫 칸 */
   const rover = s => { const l = usable(s); return l.find(c => c.key === s.current) || l[0] || null; };
   const opts = s => ({ vertical: s.vertical, horizontal: !s.vertical });
@@ -110,7 +123,7 @@ export function createToolbar(init) {
         const list = usable(s);
         const n = navigate(/** @type {string} */ (e.key2), list.findIndex(c => c.key === e.key), list.length, opts(s));
         if (n === null) return s;
-        fx.push({ type: "focus", target: ref("item", list[n].key) });
+        focusCell(fx, list[n].key);
         return { ...s, current: list[n].key };
       }
       case "focus":
@@ -151,7 +164,8 @@ export function createToolbar(init) {
         return bundle({ hidden: flag(!s.folded), "data-cherrie-part": "more" });
       case "item": {
         const c = s.items.find(x => x.key === key);
-        if (!c || !c.usable) return bundle();
+        if (!c) return bundle();
+        if (!c.usable) return bundle({ tabindex: idleTab(s, c.key) });
         return bundle(...cellBundle(s, c, send));
       }
       default:
@@ -205,8 +219,8 @@ export function createToolbar(init) {
       });
     });
     // 단추는 막대의 칸이기도 하다. 만들어 넣는 쪽이 이 부품이라 칸 처리(tabindex·이동)도 여기서 같이 단다
-    const tc = s.items.find(c => c.more && c.usable);
-    const [cellAttrs, cellOn] = tc ? cellBundle(s, tc, send) : [{}, {}];
+    const tc = moreCell(s);
+    const [cellAttrs, cellOn] = tc ? cellBundle(s, tc, send) : [{ tabindex: idleTab(s, MORE) }, {}];
     return [
       {
         tag: "button", key: "trigger",
