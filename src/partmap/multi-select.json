@@ -1,0 +1,41 @@
+{
+  "component": "MultiSelect",
+  "headless": "multi-select",
+  "parts": {
+    "root": { "name": "Field", "class": "cherrie-multi-select" },
+    "control": { "name": "InputGroup", "design": true, "class": "cherrie-multi-select__control", "in": "root" },
+    "tags": { "name": "Tags", "design": true, "class": "cherrie-multi-select__tags", "in": "control", "note": "태그 줄과 입력 칸을 한 줄에 흘리는 상자" },
+    "input": { "name": "Input",
+      "class": "cherrie-multi-select__input", "in": "tags", "props": { "type": "text" },
+      "states": ["aria-expanded", "aria-invalid", ":disabled", "[readonly]"]
+    },
+    "source": { "name": "Source", "class": "cherrie-multi-select__source", "in": "root", "props": { "hidden": true, "multiple": true } },
+    "sourceOption": { "name": "Option", "in": "source" },
+    "tagList": { "name": "TagList", "in": "tags", "note": "헤드리스가 입력 칸 앞에 만드는 태그 줄(display: contents)" },
+    "tag": { "vnode": true, "class": "cherrie-tag cherrie-multi-select__tag", "in": "tagList", "states": ["data-extra"] },
+    "tag-text": { "vnode": true, "class": "cherrie-tag__text", "in": "tag" },
+    "tag-remove": { "vnode": true, "class": "cherrie-tag__remove", "in": "tag" },
+    "more": { "vnode": true, "class": "cherrie-tag cherrie-multi-select__more", "in": "tagList", "states": ["[hidden]"] },
+    "clear": { "name": "Clear", "class": "cherrie-multi-select__clear", "in": "control", "states": ["[hidden]"] },
+    "toggle": { "name": "Trigger", "class": "cherrie-multi-select__toggle", "in": "control" },
+    "values": { "name": "HiddenInputs", "in": "root", "note": "헤드리스가 만드는 폼 값 칸 묶음(고른 값마다 숨은 칸 하나)" },
+    "listbox": { "name": "Listbox", "class": "cherrie-listbox", "in": "root", "states": [":popover-open"] },
+    "live": { "name": "Live", "in": "root", "note": "고르기·지우기를 읽어 주는 알림 칸. 화면에서 숨긴 모양은 헤드리스가 준다" },
+    "option": { "vnode": true, "class": "cherrie-listbox__option", "in": "listbox", "states": ["aria-selected", "aria-disabled", "data-highlighted"] },
+    "group": { "vnode": true, "class": "cherrie-listbox__groupbox", "in": "listbox" },
+    "group-label": { "vnode": true, "class": "cherrie-listbox__group", "in": "group" },
+    "status": { "vnode": true, "class": "cherrie-listbox__status", "in": "listbox" },
+    "option-icon": { "vnode": true, "class": "cherrie-listbox__icon", "in": "option" },
+    "option-label": { "vnode": true, "class": "cherrie-listbox__label", "in": "option" },
+    "hit": { "vnode": true, "class": "cherrie-listbox__hit", "in": "option-label" },
+    "option-meta": { "vnode": true, "class": "cherrie-listbox__meta", "in": "option" },
+    "option-check": { "vnode": true, "class": "cherrie-listbox__check", "in": "option" }
+  },
+  "iconSlots": [
+    { "part": "clear", "icon": "x" },
+    { "part": "toggle", "icon": "caret-down" },
+    { "part": "tag-remove", "icon": "x" },
+    { "part": "option-check", "icon": "check" },
+    { "part": "option-icon", "icon": "*", "note": "옵션의 data-icon 값. 앱이 쓰는 아이콘을 아이콘 등록부에 더한다" }
+  ]
+}

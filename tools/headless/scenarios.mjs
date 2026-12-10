@@ -38,7 +38,15 @@ export function observe() {
       const input = r.querySelector('input:not([type=hidden])'), hidden = r.querySelector('input[type=hidden]');
       return `${r.id}:${input ? input.value : ''}|${hidden ? `${hidden.name}=${hidden.value}` : '-'}|clear=${(() => { const c = r.querySelector('button[aria-label="선택 지우기"]'); return c ? !c.hidden : null; })()}`;
     }),
-    outputs: [...document.querySelectorAll('.pv-out')].map(o => o.textContent.trim())
+    outputs: [...document.querySelectorAll('.pv-out')].map(o => o.textContent.trim()),
+    // MultiSelect: 태그(넘친 태그 표시), +N, 숨은 칸, 자리 글자, 지우기 단추
+    multi: [...document.querySelectorAll('[data-cherrie="multi-select"]')].map(r => {
+      const input = r.querySelector('input:not([type=hidden])');
+      const tags = [...r.querySelectorAll('.cherrie-multi-select__tag')].map(t => `${t.textContent.trim()}${t.hasAttribute('data-extra') ? '+extra' : ''}`);
+      const more = r.querySelector('.cherrie-multi-select__more');
+      const clear = r.querySelector('button[aria-label="모두 지우기"]');
+      return `${r.id}:${tags.join(',')}|more=${more && !more.hidden ? `${more.textContent}/${more.getAttribute('aria-label')}` : '-'}|${[...r.querySelectorAll('input[type=hidden]')].map(h => `${h.name}=${h.value}`).join(',')}|ph=${input ? input.getAttribute('placeholder') || '' : ''}|clear=${clear ? !clear.hidden : null}`;
+    })
   };
 }
 
@@ -217,6 +225,28 @@ export const SCENARIOS = {
     ['꺼진 칸은 열리지 않는다', p => p.click('#cb-dis', { force: true })],
     ['읽기 전용 칸은 열리지 않는다', async p => { await p.click('#cb-ro'); await p.keyboard.press('ArrowDown'); }],
     ['틀 빈 곳을 누르면 입력 칸에 초점', p => p.click('#cb-err-root .cherrie-combobox__control', { position: { x: 300, y: 10 } })]
+  ],
+  MultiSelect: [
+    ['칸을 누르면 열린다(고른 옵션에 체크)', click('#ms-skill'), { shot: true }],
+    ['↓ 는 첫 행', press('ArrowDown')],
+    ['Enter 는 고른 옵션을 푼다(강조는 그 자리)', press('Enter')],
+    ['「ja」를 치면 걸러지고 첫 행 강조', p => p.keyboard.type('ja'), { shot: true }],
+    ['Enter 로 고르면 칸이 비고 태그가 는다', press('Enter')],
+    ['빈 칸에서 Backspace 는 마지막 태그를 지운다', press('Backspace')],
+    ['Esc 로 닫기', press('Escape')],
+    ['다시 누르고 옵션을 마우스로 고르기', async p => { await p.click('#ms-skill'); await p.click('#ms-skill-root [role="option"]:nth-child(5)'); }],
+    ['마우스로 행 위를 지나면 강조', p => p.hover('#ms-skill-root [role="option"]:nth-child(3)')],
+    ['태그의 지우기 단추', p => p.click('#ms-skill-root button[aria-label="Python 지우기"]')],
+    ['바깥을 누르면 닫히고 넘친 태그는 +N 으로', p => p.mouse.click(1100, 850), { shot: true }],
+    ['최대 개수: 셋을 고르면 나머지가 꺼진다', async p => { await p.focus('#ms-team'); for (let i = 0; i < 3; i++) { await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); } await p.keyboard.press('ArrowDown'); }, { shot: true }],
+    ['모두 지우기 단추', p => p.click('#ms-team-root button[aria-label="모두 지우기"]')],
+    ['▾ 단추로 닫기', p => p.click('#ms-team-root button[aria-label="목록 열기"]')],
+    ['▾ 다시 누르면 열림', p => p.click('#ms-team-root button[aria-label="목록 열기"]')],
+    ['결과가 없으면 상태 행', async p => { await p.click('#ms-err'); await p.keyboard.type('zz'); }],
+    ['Tab 은 닫고 글자를 비운다', press('Tab')],
+    ['꺼진 칸은 열리지 않는다', p => p.click('#ms-dis', { force: true })],
+    ['읽기 전용 칸은 열리지 않는다', async p => { await p.click('#ms-ro'); await p.keyboard.press('ArrowDown'); await p.keyboard.press('Backspace'); }],
+    ['틀 빈 곳을 누르면 입력 칸에 초점', p => p.click('#ms-err-root .cherrie-multi-select__control', { position: { x: 300, y: 10 } })]
   ],
   // 반대 검토에서 나온 경계 장면
   Edge: [

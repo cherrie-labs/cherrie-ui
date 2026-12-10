@@ -9,6 +9,7 @@ import { splitHit, particle, filterOptions } from '../../src/headless/core/text.
 import { createStack } from '../../src/headless/core/stack.js';
 import { applyBundle, restore } from '../../src/headless/vanilla/apply.js';
 import { navigate, typeahead, startsWithText, listboxNodes } from '../../src/headless/core/listbox.js';
+import { multiSelect } from '../../src/headless/core/multi-select.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 assert.equal(typeof globalThis.document, 'undefined', 'node 에는 document 가 없어야 한다');
@@ -712,6 +713,92 @@ test('목록 상자 그리기: 고름·꺼짐·강조를 ARIA 와 data-* 로 한
   assert.equal(empty[0].attrs['data-cherrie-part'], 'status');
   const start = listboxNodes({ listId: 'L', items: [items[2]], optionId: String, optionKey: o => o.value, row: () => 0, selected: () => true, active: -1, check: 'start' });
   assert.equal(start[0].children[0].attrs['data-cherrie-part'], 'option-check', '체크 표시를 앞에 둘 수 있다(메뉴 면)');
+});
+
+/* ── MultiSelect ── */
+const msInit = (extra = {}) => multiSelect.create({
+  name: 'multi-select', ids: { input: 'ms' }, label: '',
+  options: { name: 'skills', maxVisible: 2, max: 0, emptyText: '없음', placeholder: '고르기', ...extra },
+  items: { sourceOption: [
+    { key: 'a', value: 'ts', label: 'TypeScript', selected: true },
+    { key: 'b', value: 'js', label: 'JavaScript' },
+    { key: 'c', value: 'go', label: 'Go', selected: true },
+    { key: 'd', value: 'rs', label: 'Rust' }
+  ] }
+});
+
+test('MultiSelect: 처음 고른 값, 태그·+N·숨은 칸, 자리 글자는 고른 것이 없을 때만', () => {
+  const m = msInit({ maxVisible: 1 });
+  const tags = m.children('tagList');
+  assert.deepEqual(tags.filter(t => t.attrs['data-cherrie-part'] === 'tag').map(t => [t.children[0].children[0], t.attrs['data-extra']]), [['TypeScript', false], ['Go', true]]);
+  const more = tags[tags.length - 1];
+  assert.deepEqual([more.attrs.hidden, more.children[0], more.attrs['aria-label']], [false, '+1', '외 1개 더 선택됨']);
+  assert.deepEqual(m.children('values').map(v => v.attrs.value), ['ts', 'go']);
+  assert.equal(m.props('input').attrs.placeholder, '');
+  assert.equal(m.props('input').attrs.name, null, '폼 이름은 숨은 칸이 가진다');
+  assert.equal(m.props('clear').attrs.hidden, false);
+  m.api.clear();
+  assert.equal(m.props('input').attrs.placeholder, '고르기');
+  assert.equal(m.props('clear').attrs.hidden, true);
+});
+
+test('MultiSelect: ↓ 로 열면 고른 첫 행, Enter 는 뒤집고 강조는 그 자리, change 사건', () => {
+  const m = msInit();
+  fire(m, 'input', 'keydown', ev({ key: 'ArrowDown' }));
+  assert.equal(m.getState().open, true);
+  assert.equal(m.props('input').attrs['aria-activedescendant'], 'ms-list-o0');
+  m.takeEffects();
+  fire(m, 'input', 'keydown', ev({ key: 'Enter' }));
+  assert.deepEqual(m.api.getValue(), ['go']);
+  assert.equal(m.getState().active, 0, '강조는 그 자리');
+  const fx = m.takeEffects();
+  const emit = fx.find(f => f.type === 'emit');
+  assert.equal(emit.name, 'cherrie-multi-select:change');
+  assert.deepEqual(emit.detail.values, ['go']);
+  const opts = m.children('listbox');
+  assert.equal(opts[0].attrs['aria-selected'], 'false');
+  assert.equal(opts[2].attrs['aria-selected'], 'true');
+});
+
+test('MultiSelect: 글자를 치면 걸러 첫 행 강조, 고르면 칸이 빈다. 빈 칸 Backspace 는 마지막 태그', () => {
+  const m = msInit();
+  fire(m, 'input', 'input', ev(), info({ value: 'ru' }));
+  assert.equal(m.getState().open, true);
+  assert.equal(m.getState().active, 0);
+  fire(m, 'input', 'keydown', ev({ key: 'Enter' }));
+  assert.deepEqual(m.api.getValue(), ['ts', 'go', 'rs']);
+  assert.equal(m.getState().inputValue, '');
+  const e = fire(m, 'input', 'keydown', ev({ key: 'Backspace' }));
+  assert.equal(e.prevented, true);
+  assert.deepEqual(m.api.getValue(), ['ts', 'go']);
+});
+
+test('MultiSelect: 최대 개수에 닿으면 안 고른 옵션이 꺼지고, 꺼진·읽기 전용 칸은 열리지 않는다', () => {
+  const m = msInit({ max: 2 });
+  m.api.open();
+  const opts = m.children('listbox');
+  assert.deepEqual(opts.map(o => o.attrs['aria-disabled']), [null, 'true', null, 'true']);
+  const d = msInit({ disabled: true });
+  fire(d, 'input', 'click');
+  fire(d, 'input', 'keydown', ev({ key: 'ArrowDown' }));
+  assert.equal(d.getState().open, false);
+});
+
+test('MultiSelect 제어 value: 고르기는 요청만, 같은 고른 목록은 같은 배열(=== 로 견줌)', () => {
+  const m = msInit();
+  const c = multiSelect.controls.value;
+  assert.equal(c.get(m.getState()), c.get(m.getState()));
+  assert.deepEqual(c.normalize(null), []);
+  m.send({ type: '$controlled', name: 'value', on: true });
+  m.api.open();
+  m.takeEffects();
+  fire(m, 'input', 'keydown', ev({ key: 'ArrowDown' }));
+  fire(m, 'input', 'keydown', ev({ key: 'Enter' }));
+  assert.deepEqual(m.api.getValue(), ['ts', 'go'], '고른 값은 그대로');
+  assert.deepEqual(m.takeRequests().map(r => [...r.value]), [['go']]);
+  assert.ok(!m.takeEffects().some(f => f.type === 'emit'), '요청만 하고 change 사건은 내지 않는다');
+  m.send({ type: '$control', name: 'value', value: ['js'] });
+  assert.deepEqual(m.api.getValue(), ['js']);
 });
 
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);

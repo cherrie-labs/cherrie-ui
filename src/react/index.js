@@ -3,6 +3,7 @@ export { Combobox } from "./Combobox.js";
 export { Dialog } from "./Dialog.js";
 export { Drawer } from "./Drawer.js";
 export { Menu } from "./Menu.js";
+export { MultiSelect } from "./MultiSelect.js";
 export { icon } from "./shared.js";
 export { addIcons } from "../design/icons.js";
 export { createComponent, CherrieRoot } from "../headless/react/index.js";

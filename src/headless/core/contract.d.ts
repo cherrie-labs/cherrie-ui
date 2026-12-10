@@ -286,7 +286,7 @@ export interface PartSpec {
  */
 export interface ControlSpec<S = any> {
   /** 값의 꼴. 생성기가 타입을 쓸 때 읽는다(boolean → open: boolean, string → value: string | null). 동작에는 쓰지 않는다 */
-  type?: "boolean" | "string";
+  type?: "boolean" | "string" | "string[]";
   /** 지금 상태에서 그 값. normalize 를 거친 꼴로 돌려준다(같은 값이면 === 로 같다) */
   get(state: S): unknown;
   /** 그 값으로 바꾸는 사건. value 는 normalize 를 거친 값이다 */

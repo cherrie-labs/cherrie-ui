@@ -4,9 +4,12 @@
 import { dialog, drawer } from "./dialog.js";
 import { menu } from "./menu.js";
 import { combobox } from "./combobox.js";
+import { multiSelect } from "./multi-select.js";
 
 export { dialog, drawer, menu, combobox };
+export { multiSelect };
 export { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 
 /** 바닐라 연결 층이 data-cherrie 값으로 찾는 명세 목록 */
 export const specs = [dialog, drawer, menu, combobox];
+specs.push(multiSelect);
