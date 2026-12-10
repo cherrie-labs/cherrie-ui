@@ -11,7 +11,7 @@ const Combobox = createComponent(combobox);
 const List = createComponent(list);
 const TreeList = createComponent(treeList);
 // Select·MultiSelect 는 만들어 넣는 부위(트리거·목록·태그·폼 값)가 많아 스타일 입힌 부품으로 본다(생성 부품이 그 부위를 그린다)
-import { Select, MultiSelect } from '../../../src/react/index.js';
+import { Select, MultiSelect, Dialog as StyledDialog } from '../../../src/react/index.js';
 const log = [];
 window.T = { log };
 
@@ -172,6 +172,8 @@ createRoot(document.getElementById('a')).render(wrap(
     <ValueList id="ls-acc" accept /><ValueList id="ls-rej" />
     <ValueTree id="tr-acc" accept /><ValueTree id="tr-rej" />
     <SelectBox id="se-acc" accept /><SelectBox id="se-rej" />
+    <StyledDialog sheet><StyledDialog.Overlay id="sheet-dlg" aria-label="시트"><StyledDialog.Content><StyledDialog.Body>시트</StyledDialog.Body></StyledDialog.Content></StyledDialog.Overlay></StyledDialog>
+    <StyledDialog><StyledDialog.Overlay id="plain-dlg" aria-label="보통"><StyledDialog.Content><StyledDialog.Body>보통</StyledDialog.Body></StyledDialog.Content></StyledDialog.Overlay></StyledDialog>
     <MultiBox id="mu-acc" accept /><MultiBox id="mu-rej" />
     <Drawers prefix="r1" />
   </CherrieRoot>

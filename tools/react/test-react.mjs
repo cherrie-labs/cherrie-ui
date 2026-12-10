@@ -246,6 +246,16 @@ try {
     const echoed = (await state()).log.slice(before).filter(l => l.startsWith('mu-acc:'));
     check(echoed.length === 0 && (await tags('mu-acc')).hidden === 'c', `MultiSelect: 부모가 ["b","a","zz"]·["c"] 를 줘도 되울리지 않는다(${echoed.join(' ')})`);
 
+    // 시트 꼴 대화상자: 공급자 <Dialog sheet> 하나가 정한다. 코어가 뿌리에 data-sheet-form 을 적고, CSS 가 390px 에서 그 표지로 시트 꼴을 그린다
+    await page.addStyleTag({ path: path.join(here, '../../dist/armatura.css') });
+    await page.setViewportSize({ width: 390, height: 800 });
+    const sheetOut = await page.evaluate(() => ['sheet-dlg', 'plain-dlg'].map(id => {
+      const el = document.getElementById(id);
+      return [el.hasAttribute('data-sheet-form'), getComputedStyle(el).placeItems];
+    }));
+    check(sheetOut[0][0] && sheetOut[0][1] === 'end stretch', `<Dialog sheet>: 뿌리 data-sheet-form, 390px 에서 시트 꼴(${sheetOut[0]})`);
+    check(!sheetOut[1][0] && sheetOut[1][1] !== 'end stretch', `<Dialog>: 표지·시트 꼴 없음(${sheetOut[1]})`);
+
     // 여러 루트: 첫 루트의 서랍 A·B 는 쌓이고, 둘째 루트의 서랍 A 는 따로 첫 단이다
     await page.click('#r1-a-open'); await page.waitForTimeout(400);
     await page.click('#r1-b-open'); await page.waitForTimeout(400);

@@ -2886,12 +2886,13 @@ a .cherrie-code { text-decoration: inherit; }
 @keyframes cherrie-overlay-in { from { opacity: 0; } }
 @keyframes cherrie-overlay-out { to { opacity: 0; } }
 @media (max-width: 479.98px) {
-  .cherrie-overlay--sheet { place-items: end stretch; padding: 0; }
-  .cherrie-overlay--sheet .cherrie-dialog { --_pb: calc(var(--cherrie-space-24) + env(safe-area-inset-bottom, 0px)); width: 100%; border-radius: var(--cherrie-radius-xl) var(--cherrie-radius-xl) 0 0; padding-bottom: var(--_pb); }
+  /* 시트 꼴: 클래스(바닐라 마크업) 또는 코어가 뿌리에 적는 data-sheet-form(React·Vue <Dialog sheet>) */
+  :is(.cherrie-overlay--sheet, .cherrie-overlay[data-sheet-form]) { place-items: end stretch; padding: 0; }
+  :is(.cherrie-overlay--sheet, .cherrie-overlay[data-sheet-form]) .cherrie-dialog { --_pb: calc(var(--cherrie-space-24) + env(safe-area-inset-bottom, 0px)); width: 100%; border-radius: var(--cherrie-radius-xl) var(--cherrie-radius-xl) 0 0; padding-bottom: var(--_pb); }
   /* 시트로 연 긴 폼: 발(취소·만들기)이 본문과 함께 화면 밖으로 밀리지 않게 시트 아래에 붙인다. BottomSheet 의 고정 바닥과 같은 모양이다.
      sticky 는 스크롤 상자의 안쪽 여백을 뺀 자리에 붙으므로 bottom 도 -(--_pb) 로 둔다. bottom: 0 이면 발이 --_pb 만큼 떠올라
      짧은 대화상자의 본문 마지막 줄을 덮고 발 아래에 빈 띠가 생긴다. 스크롤이 없는 대화상자에서 발은 제자리(시트 맨 아래)다 */
-  .cherrie-overlay--sheet .cherrie-dialog__foot {
+  :is(.cherrie-overlay--sheet, .cherrie-overlay[data-sheet-form]) .cherrie-dialog__foot {
     position: sticky; bottom: calc(-1 * var(--_pb)); z-index: 1;
     margin: 0 calc(-1 * var(--cherrie-space-24)) calc(-1 * var(--_pb)); padding: var(--cherrie-space-12) var(--cherrie-space-24) var(--_pb);
     border-top: 1px solid var(--cherrie-border); background: var(--cherrie-surface-raised);
@@ -6227,7 +6228,7 @@ html:has(.cherrie-overlay--drawer[open]:not([data-closing]), .cherrie-bottom-she
 @keyframes cherrie-toast-out { to { opacity: 0; translate: 0 var(--cherrie-space-16); scale: var(--cherrie-scale-medium); filter: blur(var(--cherrie-blur-small)); } }
 @media (max-width: 479.98px) {
   .cherrie-toast-region { --cherrie-toast-offset-bottom: calc(var(--cherrie-space-16) + env(safe-area-inset-bottom, 0px)); left: var(--cherrie-space-16); right: var(--cherrie-space-16); width: auto; }
-  html:has(.cherrie-overlay--drawer[open]:not([data-closing]), .cherrie-overlay--sheet[open]:not([data-closing]), .cherrie-bottom-sheet[open]) .cherrie-toast-region { --_toast-lift: 80px; }
+  html:has(.cherrie-overlay--drawer[open]:not([data-closing]), :is(.cherrie-overlay--sheet, .cherrie-overlay[data-sheet-form])[open]:not([data-closing]), .cherrie-bottom-sheet[open]) .cherrie-toast-region { --_toast-lift: 80px; }
 }
 
 /* ── toggle-button.css ── */

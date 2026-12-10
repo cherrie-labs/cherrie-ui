@@ -16,7 +16,7 @@ export function App() {
     <CherrieRoot idPrefix="app">
       <Dialog open={open} onOpenChange={(v: boolean) => setOpen(v)} apiRef={api}>
         <Dialog.Trigger className="cherrie-btn">열기</Dialog.Trigger>
-        <Dialog.Overlay ref={dlg} aria-labelledby="t" sheet onClick={e => e.currentTarget.close()}>
+        <Dialog.Overlay ref={dlg} aria-labelledby="t" onClick={e => e.currentTarget.close()}>
           <Dialog.Content size="lg">
             <Dialog.Header><Dialog.Title id="t">제목</Dialog.Title><Dialog.Tools as="section"><Dialog.CloseIcon /></Dialog.Tools></Dialog.Header>
             <Dialog.Body>본문</Dialog.Body>

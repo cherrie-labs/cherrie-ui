@@ -21,9 +21,9 @@ const DialogTrigger = React.forwardRef(function DialogTrigger({ className, child
 });
 DialogTrigger.displayName = "Dialog.Trigger";
 
-/** 헤드리스 부위 root */
-const DialogOverlay = React.forwardRef(function DialogOverlay({ className, children, sheet, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-overlay", sheet && "cherrie-overlay--sheet", className) }, children);
+/** 헤드리스 부위 root. 시트 꼴은 공급자 <Dialog sheet> 가 정한다. 코어가 뿌리에 data-sheet-form 을 적고 CSS 가 그 표지로 시트 꼴을 그린다(바닐라는 cherrie-overlay--sheet 와 data-sheet-form 을 함께 단다) */
+const DialogOverlay = React.forwardRef(function DialogOverlay({ className, children, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-overlay", className) }, children);
 });
 DialogOverlay.displayName = "Dialog.Overlay";
 

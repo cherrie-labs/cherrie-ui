@@ -274,6 +274,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계 묶음 A(검토: 원본 값 따라가기) | 이벤트 이름 `change`(원본 select 에 앱이 change 만 낸다). Select 원본 부위가 `input`·`change` 둘 다 듣는다 | 바닐라 연결 층 일반 규칙: 네이티브 폼 요소(select·input·textarea) 부위의 `value`·`selectedIndex` 대입을 요소에 얹은 속성으로 받아 그 요소를 맡은 부품을 다시 읽는다(지난 읽기 기록을 비운다). 떼면 걷어 낸다. 바닐라 컨트롤러 `sync(idOrEl)`(옛 `Cherrie.select.sync`). React 는 `change`를 잇지 않는다(onChange 가 받는다). Vue 는 DOM 이벤트 그대로 |
 | 7단계 묶음 A(검토: 제어 값 되울림) | 코어 도우미 `values.js`(intern·normalizeList·askedOr). MultiSelect `value`·TreeList `expanded` 의 get 은 부모가 준 값과 뜻이 같으면(차례가 다르거나 없는 값이 섞여도) 그 값을 그대로 돌려준다. MultiSelect `normalize` 는 같은 내용이면 같은 배열 | DOM 연결 층 일반 규칙: 네이티브 폼 요소에 브라우저 사건(input·change)을 낸 뒤 지난 읽기 기록을 비우고 다시 읽는다. 프레임워크가 제어하는 원본(React `<select value>`)이 거부한 값을 사건 없이 되돌려도 트리거가 원본을 따른다 |
 | 7단계 묶음 A(검토: 생성 옵션 타입) | 바뀌지 않음 | 생성기: 여럿 중 하나(`any`)로 읽는 옵션은 갈래들의 타입을 모은다. MultiSelect·Combobox `name` 이 `boolean` → `string` |
+| 7단계 묶음 A(검토: 시트 꼴 하나로) | 바뀌지 않음(옵션 `sheet` → 뿌리 `data-sheet-form`) | React·Vue: 시트 꼴은 공급자 `<Dialog sheet>` 하나가 정한다. 대응표 Overlay 의 `sheet` 변형을 뗐다. CSS 는 `.cherrie-overlay--sheet` 와 `.cherrie-overlay[data-sheet-form]` 를 함께 받는다 |
 
 ## 요소를 그리는 연결 층(React·Vue)
 

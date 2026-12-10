@@ -27,9 +27,8 @@ const DialogTrigger = defineComponent({
 const DialogOverlay = defineComponent({
   name: "DialogOverlay",
   inheritAttrs: false,
-  props: { sheet: { type: [String, Boolean], default: undefined } },
   setup(props, { attrs, slots }) {
-    return () => h(H.Root, { ...attrs, class: cx("cherrie-overlay", props.sheet && "cherrie-overlay--sheet", attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Root, { ...attrs, class: cx("cherrie-overlay", attrs.class) }, { default: () => slots.default ? slots.default() : [] });
   }
 });
 

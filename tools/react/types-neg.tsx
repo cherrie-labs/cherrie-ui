@@ -21,8 +21,10 @@ export const bad = () => {
       <Dialog opne />
       {/* @ts-expect-error ref 요소는 부위 태그(<dialog>)의 것 */}
       <Dialog.Overlay ref={input} />
-      {/* @ts-expect-error 참·거짓 변형에 글자 */}
-      <Dialog.Overlay sheet="no" />
+      {/* @ts-expect-error 시트 꼴은 공급자 하나가 정한다(<Dialog sheet>). Overlay 에는 sheet 가 없다 */}
+      <Dialog.Overlay sheet />
+      {/* @ts-expect-error sheet 는 참·거짓이다 */}
+      <Dialog sheet="no" />
       {/* @ts-expect-error name 은 글자(폼 이름)다 */}
       <MultiSelect name />
       {/* @ts-expect-error Combobox name 도 글자다 */}

@@ -468,11 +468,7 @@ export const partmap = {
           "[open]",
           "data-closing"
         ],
-        "variants": {
-          "sheet": {
-            "true": "cherrie-overlay--sheet"
-          }
-        }
+        "note": "시트 꼴은 공급자 <Dialog sheet> 가 정한다. 코어가 뿌리에 data-sheet-form 을 적고 CSS 가 그 표지로 시트 꼴을 그린다(바닐라는 cherrie-overlay--sheet 와 data-sheet-form 을 함께 단다)"
       },
       "panel": {
         "name": "Content",

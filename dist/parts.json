@@ -193,7 +193,7 @@
   ]
  },
  "size": {
-  "dist/armatura.min.css": 43181,
+  "dist/armatura.min.css": 43201,
   "dist/armatura.min.js": 120410,
   "dist/parts/tokens.min.css": 4266,
   "dist/parts/css/00-base.min.css": 1415,
@@ -227,7 +227,7 @@
   "dist/parts/css/date-range-input.min.css": 707,
   "dist/parts/css/datetime-input.min.css": 295,
   "dist/parts/css/diagram.min.css": 873,
-  "dist/parts/css/dialog.min.css": 1041,
+  "dist/parts/css/dialog.min.css": 1057,
   "dist/parts/css/divider.min.css": 241,
   "dist/parts/css/do-dont.min.css": 734,
   "dist/parts/css/drawer.min.css": 1246,
@@ -287,7 +287,7 @@
   "dist/parts/css/timeline.min.css": 595,
   "dist/parts/css/timer.min.css": 296,
   "dist/parts/css/timestamp.min.css": 224,
-  "dist/parts/css/toast.min.css": 856,
+  "dist/parts/css/toast.min.css": 868,
   "dist/parts/css/toggle-button.min.css": 611,
   "dist/parts/css/toggle-group.min.css": 158,
   "dist/parts/css/toolbar.min.css": 325,
