@@ -6,40 +6,40 @@ import { auditNarrow, NARROW_GATES } from './audit.mjs';
 
 const css = `*{box-sizing:border-box}body{margin:0;padding:16px;font:16px/24px Arial}
   .box{position:relative;width:200px;margin-bottom:16px}
-  .box .ui-input{width:100%;height:44px;padding:0 80px 0 12px;font:16px Arial;border:1px solid #888}
-  .box .ui-btn{position:absolute;top:6px;width:32px;height:32px;padding:0;border:0}
+  .box .cherrie-input{width:100%;height:44px;padding:0 80px 0 12px;font:16px Arial;border:1px solid #888}
+  .box .cherrie-btn{position:absolute;top:6px;width:32px;height:32px;padding:0;border:0}
   .cell{display:grid;width:150px;margin-bottom:16px}
-  .ui-number-input{display:flex;height:44px;border:1px solid #888}
-  .ui-number-input__btn{width:42px;border:0;padding:0}
-  .ui-number-input__input{width:60px;border:0;padding:0 8px;font:16px Arial}
+  .cherrie-number-input{display:flex;height:44px;border:1px solid #888}
+  .cherrie-number-input__btn{width:42px;border:0;padding:0}
+  .cherrie-number-input__input{width:60px;border:0;padding:0 8px;font:16px Arial}
   .row{min-height:32px}
-  .ui-btn{height:32px}`;
+  .cherrie-btn{height:32px}`;
 const html = `<!doctype html><style>${css}</style><body>
   <!-- 칸 넘침: 값이 칸보다 길다(양성) / 짧다(음성) -->
-  <div class="box"><input class="ui-input" id="long" value="2026년 10월 17일 (토) 오후 2:30"></div>
-  <div class="box"><input class="ui-input" id="short" value="10-17"></div>
+  <div class="box"><input class="cherrie-input" id="long" value="2026년 10월 17일 (토) 오후 2:30"></div>
+  <div class="box"><input class="cherrie-input" id="short" value="10-17"></div>
   <!-- 칸 넘침: 안쪽 여백이 단추 자리를 비우지 않아 값 글자와 단추가 겹친다(양성) / 비운다(음성) -->
-  <div class="box"><input class="ui-input" id="under" style="padding-right:12px" value="2026-10-17"><button class="ui-btn" style="left:60px" aria-label="지우기"></button></div>
-  <div class="box"><input class="ui-input" id="clear" value="2026-10-17"><button class="ui-btn" style="right:4px" aria-label="지우기"></button></div>
+  <div class="box"><input class="cherrie-input" id="under" style="padding-right:12px" value="2026-10-17"><button class="cherrie-btn" style="left:60px" aria-label="지우기"></button></div>
+  <div class="box"><input class="cherrie-input" id="clear" value="2026-10-17"><button class="cherrie-btn" style="right:4px" aria-label="지우기"></button></div>
   <!-- 칸 넘침: 숫자 입력이 놓인 칸(150px)보다 넓다(양성) / 칸 안에 든다(음성) / 가로로 미는 상자 안(음성) -->
-  <div class="cell"><div class="ui-number-input" id="wide" style="width:220px"><button class="ui-number-input__btn">-</button><input class="ui-number-input__input" value="3"><button class="ui-number-input__btn">+</button></div></div>
-  <div class="cell"><div class="ui-number-input" id="fits"><button class="ui-number-input__btn">-</button><input class="ui-number-input__input" value="3"><button class="ui-number-input__btn">+</button></div></div>
-  <div style="width:150px;overflow-x:auto"><div style="display:grid;width:150px"><div class="ui-number-input" id="scrolled" style="width:220px"><button class="ui-number-input__btn">-</button><input class="ui-number-input__input" value="3"><button class="ui-number-input__btn">+</button></div></div></div>
+  <div class="cell"><div class="cherrie-number-input" id="wide" style="width:220px"><button class="cherrie-number-input__btn">-</button><input class="cherrie-number-input__input" value="3"><button class="cherrie-number-input__btn">+</button></div></div>
+  <div class="cell"><div class="cherrie-number-input" id="fits"><button class="cherrie-number-input__btn">-</button><input class="cherrie-number-input__input" value="3"><button class="cherrie-number-input__btn">+</button></div></div>
+  <div style="width:150px;overflow-x:auto"><div style="display:grid;width:150px"><div class="cherrie-number-input" id="scrolled" style="width:220px"><button class="cherrie-number-input__btn">-</button><input class="cherrie-number-input__input" value="3"><button class="cherrie-number-input__btn">+</button></div></div></div>
   <!-- 칸 넘침: 세로로 미는 상자(서랍 본문)는 넘침을 가린다. 빼지 않는다(양성) -->
-  <div style="width:150px;overflow:auto;height:80px"><div style="display:grid;width:150px"><div class="ui-number-input" id="drawer" style="width:220px"><button class="ui-number-input__btn">-</button><input class="ui-number-input__input" value="3"><button class="ui-number-input__btn">+</button></div><div style="height:200px"></div></div></div>
+  <div style="width:150px;overflow:auto;height:80px"><div style="display:grid;width:150px"><div class="cherrie-number-input" id="drawer" style="width:220px"><button class="cherrie-number-input__btn">-</button><input class="cherrie-number-input__input" value="3"><button class="cherrie-number-input__btn">+</button></div><div style="height:200px"></div></div></div>
   <!-- 누름 높이: 32px 단추(양성) / ::after 로 44px 까지 넓힌 단추(음성) / 꺼진 단추(음성) / 이유 붙여 뺀 단추(음성) -->
-  <button class="ui-btn" id="small">작음</button>
-  <button class="ui-btn" id="extended" style="position:relative">넓힘</button>
-  <button class="ui-btn" id="off" disabled>꺼짐</button>
-  <button class="ui-btn" id="skipped" data-audit-skip="누름 높이: 시험용 견본">뺌</button>
-  <button class="ui-btn" id="noreason" data-audit-skip="누름 높이:">이유 없음</button>
+  <button class="cherrie-btn" id="small">작음</button>
+  <button class="cherrie-btn" id="extended" style="position:relative">넓힘</button>
+  <button class="cherrie-btn" id="off" disabled>꺼짐</button>
+  <button class="cherrie-btn" id="skipped" data-audit-skip="누름 높이: 시험용 견본">뺌</button>
+  <button class="cherrie-btn" id="noreason" data-audit-skip="누름 높이:">이유 없음</button>
   <style>#extended::after{content:"";position:absolute;inset:-6px 0}#extended{border:0}</style>
   <!-- 누름 높이: 틀 안 칸은 틀 높이로 잰다(음성) -->
-  <div class="ui-number-input" id="framed" style="width:150px"><button class="ui-number-input__btn" style="height:42px" id="framed-btn">-</button><input class="ui-number-input__input" value="3"></div>
+  <div class="cherrie-number-input" id="framed" style="width:150px"><button class="cherrie-number-input__btn" style="height:42px" id="framed-btn">-</button><input class="cherrie-number-input__input" value="3"></div>
   <!-- 누름 높이: 묶음 안 라디오 행 24px(양성) -->
-  <fieldset class="ui-choice-group" style="border:0;padding:0"><label class="ui-radio" id="radio" style="display:flex"><input type="radio">월간</label></fieldset>
+  <fieldset class="cherrie-choice-group" style="border:0;padding:0"><label class="cherrie-radio" id="radio" style="display:flex"><input type="radio">월간</label></fieldset>
   <!-- 390px 수렴(미리보기): 32px 목록 행(양성) / 44px 행(음성) -->
-  <div class="ui-list"><div class="ui-list__row row" id="row32">짧은 행</div><div class="ui-list__row" id="row44" style="min-height:44px">긴 행</div></div>
+  <div class="cherrie-list"><div class="cherrie-list__row row" id="row32">짧은 행</div><div class="cherrie-list__row" id="row44" style="min-height:44px">긴 행</div></div>
 </body>`;
 
 const browser = await launchBrowser();

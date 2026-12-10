@@ -9,73 +9,73 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-box { display: flex; flex-direction: column; max-width: 560px; margin-inline: auto; height: 600px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden; }
-  .pv-box > .ui-chat { flex: 1; }
-  .pv-foot { padding: var(--space-12); border-top: 1px solid var(--border); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-box { display: flex; flex-direction: column; max-width: 560px; margin-inline: auto; height: 600px; border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); background: var(--cherrie-surface); overflow: hidden; }
+  .pv-box > .cherrie-chat { flex: 1; }
+  .pv-foot { padding: var(--cherrie-space-12); border-top: 1px solid var(--cherrie-border); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Chat.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
-<div class="pv-box" data-example="대화와 입력 칸" data-example-unwrap data-example-note="대화(ui-chat)는 높이가 정해진 틀 안에서 남는 높이를 채우고, 넘치면 그 안에서 스크롤한다. 미리보기는 높이 600px 상자에 담았다">
-  <div class="ui-chat" data-ui="chat" role="log" aria-live="polite" aria-label="대화" id="pv-chat">
-    <div class="ui-chat__day">10-19 월요일</div>
-    <div class="ui-chat__msg ui-chat__msg--mine">
-      <div class="ui-chat__text">막힌 요구 중에 기획 결정이 필요한 건 몇 개야?</div>
-      <div class="ui-chat__foot"><time class="ui-chat__time">14:20</time></div>
+<body class="cherrie-root">
+<div class="pv-box" data-example="대화와 입력 칸" data-example-unwrap data-example-note="대화(cherrie-chat)는 높이가 정해진 틀 안에서 남는 높이를 채우고, 넘치면 그 안에서 스크롤한다. 미리보기는 높이 600px 상자에 담았다">
+  <div class="cherrie-chat" data-cherrie="chat" role="log" aria-live="polite" aria-label="대화" id="pv-chat">
+    <div class="cherrie-chat__day">10-19 월요일</div>
+    <div class="cherrie-chat__msg cherrie-chat__msg--mine">
+      <div class="cherrie-chat__text">막힌 요구 중에 기획 결정이 필요한 건 몇 개야?</div>
+      <div class="cherrie-chat__foot"><time class="cherrie-chat__time">14:20</time></div>
     </div>
-    <div class="ui-chat__msg">
-      <div class="ui-chat__avatar"><span class="ui-avatar ui-avatar--sm" aria-hidden="true"><i class="ui-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
-      <div class="ui-chat__head"><span class="ui-chat__author">도우미</span><time class="ui-chat__time">14:20</time></div>
-      <div class="ui-chat__text">4개입니다. 인증 알림을 알림톡과 푸시 중 무엇으로 보낼지, 서류 인증 취소 단추를 어디에 둘지, 카테고리 이름 수정을 허용할지가 남았습니다.</div>
-      <div class="ui-chat__cites">
-        <button type="button" class="ui-chat__cite" data-cite="req:212"><b>요구</b><span>인증 알림 보내기</span></button>
-        <button type="button" class="ui-chat__cite" data-cite="req:230"><b>요구</b><span>서류 인증 취소</span></button>
-        <button type="button" class="ui-chat__cite" data-cite="dec:18"><b>결정</b><span>카테고리 이름 정책</span></button>
+    <div class="cherrie-chat__msg">
+      <div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" aria-hidden="true"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
+      <div class="cherrie-chat__head"><span class="cherrie-chat__author">도우미</span><time class="cherrie-chat__time">14:20</time></div>
+      <div class="cherrie-chat__text">4개입니다. 인증 알림을 알림톡과 푸시 중 무엇으로 보낼지, 서류 인증 취소 단추를 어디에 둘지, 카테고리 이름 수정을 허용할지가 남았습니다.</div>
+      <div class="cherrie-chat__cites">
+        <button type="button" class="cherrie-chat__cite" data-cite="req:212"><b>요구</b><span>인증 알림 보내기</span></button>
+        <button type="button" class="cherrie-chat__cite" data-cite="req:230"><b>요구</b><span>서류 인증 취소</span></button>
+        <button type="button" class="cherrie-chat__cite" data-cite="dec:18"><b>결정</b><span>카테고리 이름 정책</span></button>
       </div>
-      <div class="ui-chat__foot"><span class="ui-chat__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-chat-copy aria-label="답 복사"><i class="ui-icon" data-icon="copy"></i></button></span></div>
+      <div class="cherrie-chat__foot"><span class="cherrie-chat__actions"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-chat-copy aria-label="답 복사"><i class="cherrie-icon" data-icon="copy"></i></button></span></div>
     </div>
-    <p class="ui-chat__note">김하늘 님이 대화에 들어왔습니다</p>
-    <div class="ui-chat__msg">
-      <div class="ui-chat__avatar"><span class="ui-avatar ui-avatar--sm" role="img" aria-label="김하늘">김</span></div>
-      <div class="ui-chat__head"><span class="ui-chat__author">김하늘</span><time class="ui-chat__time">14:23</time></div>
-      <div class="ui-chat__text">알림 방식은 내일 회의에서 정할게요.</div>
-      <div class="ui-chat__foot"></div>
+    <p class="cherrie-chat__note">김하늘 님이 대화에 들어왔습니다</p>
+    <div class="cherrie-chat__msg">
+      <div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="김하늘">김</span></div>
+      <div class="cherrie-chat__head"><span class="cherrie-chat__author">김하늘</span><time class="cherrie-chat__time">14:23</time></div>
+      <div class="cherrie-chat__text">알림 방식은 내일 회의에서 정할게요.</div>
+      <div class="cherrie-chat__foot"></div>
     </div>
-    <div class="ui-chat__msg ui-chat__msg--mine" data-status="failed">
-      <div class="ui-chat__text">좋아요, 회의 뒤에 결정 기록 남겨 주세요.</div>
-      <div class="ui-chat__foot"><span class="ui-chat__status ui-chat__status--failed" role="alert"><i class="ui-icon" data-icon="warning-circle"></i>보내지 못했습니다 · <button type="button" class="ui-chat__retry">다시 보내기</button></span></div>
+    <div class="cherrie-chat__msg cherrie-chat__msg--mine" data-status="failed">
+      <div class="cherrie-chat__text">좋아요, 회의 뒤에 결정 기록 남겨 주세요.</div>
+      <div class="cherrie-chat__foot"><span class="cherrie-chat__status cherrie-chat__status--failed" role="alert"><i class="cherrie-icon" data-icon="warning-circle"></i>보내지 못했습니다 · <button type="button" class="cherrie-chat__retry">다시 보내기</button></span></div>
     </div>
-    <div class="ui-chat__msg" data-typing>
-      <div class="ui-chat__avatar"><span class="ui-avatar ui-avatar--sm" aria-hidden="true"><i class="ui-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
-      <div class="ui-chat__head"><span class="ui-chat__author">도우미</span></div>
-      <div class="ui-chat__text"><span class="ui-chat__typing" role="status" aria-label="답을 쓰는 중"><i></i><i></i><i></i></span></div>
+    <div class="cherrie-chat__msg" data-typing>
+      <div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" aria-hidden="true"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
+      <div class="cherrie-chat__head"><span class="cherrie-chat__author">도우미</span></div>
+      <div class="cherrie-chat__text"><span class="cherrie-chat__typing" role="status" aria-label="답을 쓰는 중"><i></i><i></i><i></i></span></div>
     </div>
   </div>
   <div class="pv-foot">
-    <form class="ui-composer" data-ui="composer" id="pv-comp">
-      <textarea class="ui-composer__input" rows="1" placeholder="메시지 입력" aria-label="메시지"></textarea>
-      <div class="ui-composer__bar">
-        <div class="ui-composer__tools"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" aria-label="파일 붙이기"><i class="ui-icon" data-icon="paperclip"></i></button></div>
-        <span class="ui-composer__hint ui-composer__hint--keys">Enter 보내기 · Shift+Enter 줄바꿈</span>
-        <button type="submit" class="ui-btn ui-btn--primary ui-btn--sm ui-btn--icon ui-composer__send" aria-label="보내기"><i class="ui-icon" data-icon="arrow-up"></i></button>
-        <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-composer__stop">멈추기</button>
+    <form class="cherrie-composer" data-cherrie="composer" id="pv-comp">
+      <textarea class="cherrie-composer__input" rows="1" placeholder="메시지 입력" aria-label="메시지"></textarea>
+      <div class="cherrie-composer__bar">
+        <div class="cherrie-composer__tools"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="파일 붙이기"><i class="cherrie-icon" data-icon="paperclip"></i></button></div>
+        <span class="cherrie-composer__hint cherrie-composer__hint--keys">Enter 보내기 · Shift+Enter 줄바꿈</span>
+        <button type="submit" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send" aria-label="보내기"><i class="cherrie-icon" data-icon="arrow-up"></i></button>
+        <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
       </div>
     </form>
   </div>
 </div>
 <script>
-document.addEventListener("ui-composer:send", e => {
+document.addEventListener("cherrie-composer:send", e => {
   const list = document.getElementById("pv-chat");
-  Armatura.chat.typing(list, false);
-  Armatura.chat.append(list, { mine: true, text: e.detail.text, time: "14:25" });
-  Armatura.chat.typing(list, true, { author: "도우미" });
+  Cherrie.chat.typing(list, false);
+  Cherrie.chat.append(list, { mine: true, text: e.detail.text, time: "14:25" });
+  Cherrie.chat.typing(list, true, { author: "도우미" });
   setTimeout(() => {
-    Armatura.chat.typing(list, false);
-    Armatura.chat.append(list, { author: "도우미", time: "14:25", text: "받았습니다. 미리보기라 실제 답은 하지 않습니다." });
+    Cherrie.chat.typing(list, false);
+    Cherrie.chat.append(list, { author: "도우미", time: "14:25", text: "받았습니다. 미리보기라 실제 답은 하지 않습니다." });
   }, 1200);
 });
 </script>

@@ -1,9 +1,9 @@
-/* Select — 기본 <select class="ui-select"> 를 Armatura 목록 팝업으로 연다.
+/* Select — 기본 <select class="cherrie-select"> 를 Armatura 목록 팝업으로 연다.
    원본 select 는 값·폼 제출·required·disabled·change 이벤트의 원천으로 남는다. 스크립트는 같은 자리에
    같은 모양의 트리거 단추(role=combobox)와 목록(role=listbox)을 만들고, 원본은 보이지 않게 덮어 둔다.
-   목록은 Menu 와 같은 면(ui-menu)이고 최상위 층(popover)에 뜬다. 600px 미만 손가락 화면에서는 같은 목록을 바닥 시트로 연다.
+   목록은 Menu 와 같은 면(cherrie-menu)이고 최상위 층(popover)에 뜬다. 600px 미만 손가락 화면에서는 같은 목록을 바닥 시트로 연다.
    스크립트가 없으면 원본 select 가 그대로 OS 목록을 연다.
-   data-ui 를 달 필요가 없다: select.ui-select 마다 한 번 붙는다(여럿 고르기·size 목록은 붙지 않는다). */
+   data-cherrie 를 달 필요가 없다: select.cherrie-select 마다 한 번 붙는다(여럿 고르기·size 목록은 붙지 않는다). */
 (() => {
   let seq = 0;
   const inst = new WeakMap();
@@ -12,7 +12,7 @@
   /* 원본 안의 option·optgroup 속성 중 목록과 트리거 글자를 바꾸는 것. 속성 감시(attributeFilter)는 원본과 자식 모두에 걸린다 */
   const OPTION_ATTRS = ["selected", "label", "hidden", "value"];
   /* 이미 바닥 시트 모양으로 뜬 층. 이 안의 Select 는 시트를 겹쳐 쌓지 않고 팝업으로 연다 */
-  const SHEET_LIKE = ".ui-bottom-sheet, .ui-overlay--sheet, .ui-drawer, .ui-mobile-menu";
+  const SHEET_LIKE = ".cherrie-bottom-sheet, .cherrie-overlay--sheet, .cherrie-drawer, .cherrie-mobile-menu";
   const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
   const proto = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
   const protoIndex = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "selectedIndex");
@@ -38,17 +38,17 @@
     if (select.multiple || select.size > 1 || inst.has(select)) return null;
     let wrap = select.parentElement;
     let madeWrap = false;
-    if (!wrap || !wrap.classList.contains("ui-select-wrap")) {
+    if (!wrap || !wrap.classList.contains("cherrie-select-wrap")) {
       // 감싸개는 블록(div)이다. 트리거가 감싸개 폭을 채우고 화살표가 그 오른쪽 끝에 놓인다
-      wrap = el("div", "ui-select-wrap");
+      wrap = el("div", "cherrie-select-wrap");
       select.before(wrap);
       wrap.appendChild(select);
-      const caret = el("i", "ui-icon");
+      const caret = el("i", "cherrie-icon");
       caret.setAttribute("data-icon", "caret-down");
       wrap.appendChild(caret);
       madeWrap = true;
     }
-    const id = select.id || `ui-select-${++seq}`;
+    const id = select.id || `cherrie-select-${++seq}`;
     const tid = `${id}-trigger`, lid = `${id}-list`, vid = `${id}-value`;
 
     const trigger = el("button");
@@ -58,17 +58,17 @@
     trigger.setAttribute("aria-haspopup", "listbox");
     trigger.setAttribute("aria-expanded", "false");
     trigger.setAttribute("aria-controls", lid);
-    const value = el("span", "ui-select__value");
+    const value = el("span", "cherrie-select__value");
     value.id = vid;
     trigger.appendChild(value);
     select.after(trigger);
 
-    const list = el("div", "ui-menu ui-select__list");
+    const list = el("div", "cherrie-menu cherrie-select__list");
     list.id = lid;
     list.setAttribute("role", "listbox");
     list.tabIndex = -1;
     wrap.appendChild(list);
-    Armatura.float.to(list, trigger, "auto");
+    Cherrie.float.to(list, trigger, "auto");
 
     // 원본은 값의 원천으로만 남는다. 탭 순서와 낭독에서 빠지고, 포커스가 오면(이름표 누르기·폼 검사) 트리거로 넘긴다
     const prevTab = select.getAttribute("tabindex");
@@ -92,7 +92,7 @@
       });
     }
     function mirror() {
-      trigger.className = Array.prototype.filter.call(select.classList, c => /^ui-select(--|$)/.test(c)).join(" ") + " ui-select__trigger";
+      trigger.className = Array.prototype.filter.call(select.classList, c => /^cherrie-select(--|$)/.test(c)).join(" ") + " cherrie-select__trigger";
       trigger.disabled = select.matches(":disabled");
       ["aria-invalid", "aria-describedby"].forEach(a => {
         if (select.hasAttribute(a)) trigger.setAttribute(a, select.getAttribute(a)); else trigger.removeAttribute(a);
@@ -116,16 +116,16 @@
 
     /* ── 목록 그리기 ── */
     function option(o, host) {
-      const n = el("div", "ui-menu__item ui-select__option");
+      const n = el("div", "cherrie-menu__item cherrie-select__option");
       n.id = `${prefix}-o${o.index}`;
       n.setAttribute("role", "option");
       n.setAttribute("aria-selected", o.selected ? "true" : "false");
-      const ck = el("span", "ui-menu__check");
+      const ck = el("span", "cherrie-menu__check");
       ck.setAttribute("aria-hidden", "true");
-      const svg = Armatura.icon("check", { weight: "bold" });
+      const svg = Cherrie.icon("check", { weight: "bold" });
       if (svg) ck.appendChild(svg);
       n.appendChild(ck);
-      const t = el("span", "ui-menu__text");
+      const t = el("span", "cherrie-menu__text");
       t.textContent = o.label || o.textContent.trim();
       n.appendChild(t);
       // 꺼진 묶음(optgroup disabled) 안의 항목도 꺼진 것이다
@@ -142,9 +142,9 @@
       Array.prototype.forEach.call(select.children, c => {
         if (c.tagName === "OPTION") { if (!c.hidden) option(c, host); return; }
         if (c.tagName !== "OPTGROUP") return;
-        const g = el("div", "ui-select__group");
+        const g = el("div", "cherrie-select__group");
         g.setAttribute("role", "group");
-        const h = el("div", "ui-menu__label");
+        const h = el("div", "cherrie-menu__label");
         h.id = `${lid}-g${++seq}`;
         h.setAttribute("role", "presentation");
         h.textContent = c.label;
@@ -188,7 +188,7 @@
 
     /* ── 열고 닫기 ── */
     function usesSheet() {
-      return !!(window.matchMedia && window.matchMedia(PHONE).matches && Armatura.bottomSheet && !wrap.closest(SHEET_LIKE));
+      return !!(window.matchMedia && window.matchMedia(PHONE).matches && Cherrie.bottomSheet && !wrap.closest(SHEET_LIKE));
     }
     function open(where, noSheet) {
       if (mode || trigger.disabled) return;
@@ -198,7 +198,7 @@
       list.style.minWidth = `${trigger.offsetWidth}px`;
       mode = "pop";
       trigger.setAttribute("aria-expanded", "true");
-      Armatura.float.show(list);
+      Cherrie.float.show(list);
       const s = selectedRow();
       setActive(where === "last" ? rows.length - 1 : where === "first" ? 0 : (s >= 0 ? s : 0));
     }
@@ -208,8 +208,8 @@
       setActive(-1);
       mode = null;
       trigger.setAttribute("aria-expanded", "false");
-      if (was === "pop") { Armatura.float.hide(list); if (focusTrigger) trigger.focus(); }
-      else if (sheet) Armatura.bottomSheet.close(sheet); // 시트(<dialog>)는 닫히면 브라우저가 트리거로 포커스를 돌려준다
+      if (was === "pop") { Cherrie.float.hide(list); if (focusTrigger) trigger.focus(); }
+      else if (sheet) Cherrie.bottomSheet.close(sheet); // 시트(<dialog>)는 닫히면 브라우저가 트리거로 포커스를 돌려준다
     }
     // 바깥 누르기·Esc 로 브라우저가 팝업을 닫아도 상태를 맞춘다
     function onListToggle(e) {
@@ -217,33 +217,33 @@
     }
 
     function buildSheet() {
-      sheet = el("dialog", "ui-bottom-sheet ui-select__sheet");
+      sheet = el("dialog", "cherrie-bottom-sheet cherrie-select__sheet");
       // 같은 id 의 select 가 다시 그려져도 시트·항목 id 가 겹치지 않게 번호를 붙인다
       const sid = `${id}-sheet-${++seq}`;
       sheet.id = sid;
-      sheet.setAttribute("data-ui", "bottom-sheet");
+      sheet.setAttribute("data-cherrie", "bottom-sheet");
       sheet.setAttribute("data-snap", "half");
       // 시트 높이는 항목 수에 맞춘다(select.css). 화면 절반을 넘으면 절반에서 멈추고 끌어 올리면 전체가 된다
       sheet.setAttribute("data-fit", "");
       const title = (select.labels && select.labels[0] ? select.labels[0].textContent : select.getAttribute("aria-label") || "").trim() || "고르기";
-      sheet.innerHTML = '<section class="ui-bottom-sheet__panel"><button type="button" class="ui-bottom-sheet__grabber"></button>'
-        + '<div class="ui-bottom-sheet__head"><h2 class="ui-bottom-sheet__title"></h2>'
-        + '<button type="button" class="ui-bottom-sheet__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button></div>'
-        + '<div class="ui-bottom-sheet__body"></div></section>';
-      const h = sheet.querySelector(".ui-bottom-sheet__title");
+      sheet.innerHTML = '<section class="cherrie-bottom-sheet__panel"><button type="button" class="cherrie-bottom-sheet__grabber"></button>'
+        + '<div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title"></h2>'
+        + '<button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>'
+        + '<div class="cherrie-bottom-sheet__body"></div></section>';
+      const h = sheet.querySelector(".cherrie-bottom-sheet__title");
       h.id = `${sid}-title`;
       h.textContent = title;
       sheet.setAttribute("aria-labelledby", h.id);
-      sheetList = el("div", "ui-select__sheet-list");
+      sheetList = el("div", "cherrie-select__sheet-list");
       sheetList.id = `${sid}-list`;
       sheetList.setAttribute("role", "listbox");
       sheetList.setAttribute("aria-labelledby", h.id);
       sheetList.tabIndex = 0;
       sheetList.setAttribute("data-autofocus", "");
-      sheet.querySelector(".ui-bottom-sheet__body").appendChild(sheetList);
+      sheet.querySelector(".cherrie-bottom-sheet__body").appendChild(sheetList);
       document.body.appendChild(sheet);
-      Armatura.init(sheet);
-      sheet.addEventListener("ui-bottom-sheet:close", () => {
+      Cherrie.init(sheet);
+      sheet.addEventListener("cherrie-bottom-sheet:close", () => {
         if (mode === "sheet") { setActive(-1); mode = null; trigger.setAttribute("aria-expanded", "false"); }
       });
       // 손가락으로 연 동안은 활성 항목 바탕을 그리지 않는다(눌러 본 적 없는 항목이 칠해져 보이지 않게). 키를 누르면 다시 그린다
@@ -257,7 +257,7 @@
       sheetList.toggleAttribute("data-touch", pointerType === "touch" || pointerType === "pen");
       mode = "sheet";
       trigger.setAttribute("aria-expanded", "true");
-      Armatura.bottomSheet.open(sheet);
+      Cherrie.bottomSheet.open(sheet);
       const s = selectedRow();
       setActive(where === "last" ? rows.length - 1 : where === "first" ? 0 : (s >= 0 ? s : 0));
     }
@@ -407,12 +407,12 @@
   }
 
   function get(idOrEl) {
-    const s = Armatura.byId(idOrEl);
+    const s = Cherrie.byId(idOrEl);
     return s && inst.get(s);
   }
 
-  Armatura.register("select", setup, { selector: "select.ui-select" });
-  Armatura.select = {
+  Cherrie.register("select", setup, { selector: "select.cherrie-select" });
+  Cherrie.select = {
     /* opts.focus === false 면 포커스를 옮기지 않고, opts.sheet === false 면 휴대폰에서도 팝업으로 연다(미리보기의 열린 견본) */
     open(idOrEl, opts) { const a = get(idOrEl); if (a) a.open(opts); },
     close(idOrEl) { const a = get(idOrEl); if (a) a.close(); },

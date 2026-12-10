@@ -23,7 +23,7 @@ try {
   await fs.mkdir(path.join(fixture, 'components/Bad'), {recursive:true});
   for (const name of ['capture.mjs','audit.mjs','images.mjs','layout-tokens.mjs','image-check.mjs','png.mjs','browser.mjs','settle.mjs','zindex.mjs']) await fs.copyFile(path.join(here,name),path.join(fixture,'tools/capture',name));
   await fs.symlink(path.join(here,'node_modules'),path.join(fixture,'tools/capture/node_modules'));
-  await fs.writeFile(path.join(fixture,'tokens.css'),'html{--bg:white;--text:black}');
+  await fs.writeFile(path.join(fixture,'tokens.css'),'html{--cherrie-bg:white;--cherrie-text:black}');
   await fs.writeFile(path.join(fixture,'components/bundle.css'),'body{margin:0;min-height:100px}');
   // 간격·조작 높이 눈금은 tokens.json 에서만 읽는다(layout-tokens.mjs). 시험 저장소에도 최소한의 토큰을 둔다
   await fs.writeFile(path.join(fixture,'tokens.json'),JSON.stringify({ size:{ tokens:[{name:'control-sm',value:'32px'},{name:'control-md',value:'40px'},{name:'control-lg',value:'48px'}] }, spacing:{ tokens:[0,2,4,6,8,10,12,16,20,24,32,40,48,64].map(n=>({name:'space-'+n,value:n+'px'})) } }));
@@ -59,7 +59,7 @@ try {
   assert(diff.captures.every(c=>c.comparison.percent>99));
   assert((await fs.readFile(path.join(fixture,'changed/index.html'),'utf8')).includes('바뀜'));
   // Layout warnings do not change the default exit code; strict mode opts in.
-  await fs.writeFile(path.join(fixture,'components/Good/preview.html'), '<!doctype html><html><head></head><body><button class="ui-btn" data-audit-skip="누름 높이: 간격·정렬 경고만 보는 견본" style="height:35px;background:white;color:black">Layout fixture</button></body></html>');
+  await fs.writeFile(path.join(fixture,'components/Good/preview.html'), '<!doctype html><html><head></head><body><button class="cherrie-btn" data-audit-skip="누름 높이: 간격·정렬 경고만 보는 견본" style="height:35px;background:white;color:black">Layout fixture</button></body></html>');
   const advisory = await run(['--only','Good','--out',path.join(fixture,'advisory')]);
   assert.equal(advisory.code,0,advisory.output);
   const advisoryReport=JSON.parse(await fs.readFile(path.join(fixture,'advisory/report.json')));
@@ -69,7 +69,7 @@ try {
   const strict = await run(['--only','Good','--layout-strict','--out',path.join(fixture,'strict')]);
   assert.equal(strict.code,1,strict.output);
   // 좁은 폭 검사(auditNarrow)는 관문이다: 390 에서 35px 단추는 「누름 높이」로 실패하고, 1200 은 통과한다
-  await fs.writeFile(path.join(fixture,'components/Good/preview.html'), '<!doctype html><html><head></head><body><button class="ui-btn" style="height:35px;background:white;color:black">Narrow fixture</button></body></html>');
+  await fs.writeFile(path.join(fixture,'components/Good/preview.html'), '<!doctype html><html><head></head><body><button class="cherrie-btn" style="height:35px;background:white;color:black">Narrow fixture</button></body></html>');
   const narrow = await run(['--only','Good','--out',path.join(fixture,'narrow')]);
   assert.equal(narrow.code,1,narrow.output);
   const narrowReport=JSON.parse(await fs.readFile(path.join(fixture,'narrow/report.json')));

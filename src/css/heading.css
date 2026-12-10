@@ -1,45 +1,45 @@
 /* Heading */
-.ui-heading {
-  margin: 0; color: var(--text); text-wrap: balance;
-  font: var(--type-heading-2); letter-spacing: var(--type-heading-2-tracking);
+.cherrie-heading {
+  margin: 0; color: var(--cherrie-text); text-wrap: balance;
+  font: var(--cherrie-type-heading-2); letter-spacing: var(--cherrie-type-heading-2-tracking);
 }
 /* 랜딩 첫 화면의 큰 제목. 한 화면에 하나만 둔다 */
-.ui-heading--display-lg { font: var(--type-display-lg); letter-spacing: var(--type-display-lg-tracking); text-wrap: balance; }
-.ui-heading--display { font: var(--type-display); letter-spacing: var(--type-display-tracking); }
-.ui-heading--1 { font: var(--type-heading-1); letter-spacing: var(--type-heading-1-tracking); }
-.ui-heading--2 { font: var(--type-heading-2); letter-spacing: var(--type-heading-2-tracking); }
-.ui-heading--3 { font: var(--type-heading-3); letter-spacing: var(--type-heading-3-tracking); }
+.cherrie-heading--display-lg { font: var(--cherrie-type-display-lg); letter-spacing: var(--cherrie-type-display-lg-tracking); text-wrap: balance; }
+.cherrie-heading--display { font: var(--cherrie-type-display); letter-spacing: var(--cherrie-type-display-tracking); }
+.cherrie-heading--1 { font: var(--cherrie-type-heading-1); letter-spacing: var(--cherrie-type-heading-1-tracking); }
+.cherrie-heading--2 { font: var(--cherrie-type-heading-2); letter-spacing: var(--cherrie-type-heading-2-tracking); }
+.cherrie-heading--3 { font: var(--cherrie-type-heading-3); letter-spacing: var(--cherrie-type-heading-3-tracking); }
 /* 4단: 절·서랍 안의 소제목. 절 제목(regular 17px)과 서랍 제목(16px)보다 커지지 않도록 3단을 한 단계 내려 쓴다 */
-.ui-heading--4, .ui-section .ui-heading--3, .ui-drawer__body .ui-heading--3 { font: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans); letter-spacing: 0; }
+.cherrie-heading--4, .cherrie-section .cherrie-heading--3, .cherrie-drawer__body .cherrie-heading--3 { font: 600 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); letter-spacing: 0; }
 /* 휴대폰 폭(599.98px 이하):
    - display-lg·display·1단·2단·3단의 좁은 폭 값은 토큰(tokens.json 의 narrow)이 준다. display-lg·display 31/38, 1단 24/32, 2단 18/26 600 -0.01em, 3단 17/24.
      display-lg(56px)는 한 줄에 네댓 글자만 들어가므로 토큰이 display 와 같은 크기로 내린다. 자간만 display 값으로 맞춘다.
    - 절·서랍 안 4단 소제목은 16/24 600 이다. 본문(좁은 폭 16px)보다 작지 않게 한다 */
 @media (max-width: 599.98px) {
-  .ui-heading--display-lg { letter-spacing: var(--type-display-tracking); }
-  .ui-heading--4, .ui-section .ui-heading--3, .ui-drawer__body .ui-heading--3 { font: 600 16px/24px var(--font-sans); }
+  .cherrie-heading--display-lg { letter-spacing: var(--cherrie-type-display-tracking); }
+  .cherrie-heading--4, .cherrie-section .cherrie-heading--3, .cherrie-drawer__body .cherrie-heading--3 { font: 600 16px/24px var(--cherrie-font-sans); }
 }
 
 /* 제목 + 위 설명 + 아래 설명 */
-.ui-heading-group { display: grid; gap: var(--gap-tight); min-width: 0; }
-.ui-heading__eyebrow { margin: 0; font: var(--type-caption); color: var(--text-2); }
-.ui-heading__desc { margin: 0; font: var(--copy-lead); color: var(--text-2); }
+.cherrie-heading-group { display: grid; gap: var(--cherrie-gap-tight); min-width: 0; }
+.cherrie-heading__eyebrow { margin: 0; font: var(--cherrie-type-caption); color: var(--cherrie-text-2); }
+.cherrie-heading__desc { margin: 0; font: var(--cherrie-copy-lead); color: var(--cherrie-text-2); }
 
 /* 제목 옆 배지·동작 줄 */
-.ui-heading-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); min-width: 0; container-type: inline-size; }
-.ui-heading-row > .ui-heading { min-width: 0; }
+.cherrie-heading-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-8) var(--cherrie-space-12); min-width: 0; container-type: inline-size; }
+.cherrie-heading-row > .cherrie-heading { min-width: 0; }
 /* 단추 자리의 글자 크기를 정해 둔다: 혼자 놓인 링크가 감싸는 요소의 16px 를 받지 않게 */
-.ui-heading-row__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-inline-start: auto; font: var(--type-label); }
+.cherrie-heading-row__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-8); margin-inline-start: auto; font: var(--cherrie-type-label); }
 /* 좁은 폭에서는 단추가 제목 아래 줄로 내려가므로, 오른쪽에 떠 있지 않게 왼쪽에 붙인다 */
-@container (max-width: 520px) { .ui-heading-row__actions { margin-inline-start: 0; flex-basis: 100%; } }
+@container (max-width: 520px) { .cherrie-heading-row__actions { margin-inline-start: 0; flex-basis: 100%; } }
 
 /* 제목 줄이 든 묶음: 묶음 폭을 잰다. 넓을 때는 위 설명·제목 줄·아래 설명을 한 줄씩 쌓는다(격자와 같은 모양).
    좁을 때(520px 미만)는 제목 줄을 풀어(display: contents) 제목·배지는 그대로 한 줄에 두고, 단추만 설명 뒤로 보낸다 */
-.ui-heading-group:has(> .ui-heading-row) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-tight) var(--space-12); container: ui-heading-group / inline-size; }
-.ui-heading-group:has(> .ui-heading-row) > * { flex: 0 0 100%; min-width: 0; }
-/* 제목 줄도 컨테이너라, 이름(ui-heading-group)으로 바깥 묶음의 폭을 묻는다 */
-@container ui-heading-group (max-width: 519.98px) {
-  .ui-heading-group > .ui-heading-row { display: contents; }
-  .ui-heading-group > .ui-heading-row > * { flex: 0 1 auto; }
-  .ui-heading-group > .ui-heading-row > .ui-heading-row__actions { order: 1; flex: 0 0 100%; margin-inline-start: 0; margin-top: var(--space-8); }
+.cherrie-heading-group:has(> .cherrie-heading-row) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-gap-tight) var(--cherrie-space-12); container: cherrie-heading-group / inline-size; }
+.cherrie-heading-group:has(> .cherrie-heading-row) > * { flex: 0 0 100%; min-width: 0; }
+/* 제목 줄도 컨테이너라, 이름(cherrie-heading-group)으로 바깥 묶음의 폭을 묻는다 */
+@container cherrie-heading-group (max-width: 519.98px) {
+  .cherrie-heading-group > .cherrie-heading-row { display: contents; }
+  .cherrie-heading-group > .cherrie-heading-row > * { flex: 0 1 auto; }
+  .cherrie-heading-group > .cherrie-heading-row > .cherrie-heading-row__actions { order: 1; flex: 0 0 100%; margin-inline-start: 0; margin-top: var(--cherrie-space-8); }
 }

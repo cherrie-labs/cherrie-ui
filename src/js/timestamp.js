@@ -6,11 +6,11 @@
   function render(el, animate) {
     const iso = el.getAttribute("datetime");
     const style = el.getAttribute("data-style") || "relative";
-    const f = Armatura.format;
-    const text = style === "relative" ? f.relative(iso, Armatura.nowFor(el)) : f.date(iso, style);
+    const f = Cherrie.format;
+    const text = style === "relative" ? f.relative(iso, Cherrie.nowFor(el)) : f.date(iso, style);
     if (el.textContent === text) return;
     el.textContent = text;
-    if (animate && !Armatura.motion.reduced()) {
+    if (animate && !Cherrie.motion.reduced()) {
       el.removeAttribute("data-swap");
       void el.offsetWidth;
       el.setAttribute("data-swap", "");
@@ -22,12 +22,12 @@
   }
 
   function refresh(idOrEl) {
-    const el = Armatura.byId(idOrEl);
+    const el = Cherrie.byId(idOrEl);
     if (el) render(el, true);
   }
 
   /* 화면에 보일 때만 60초마다 다시 센다. 숨으면 멈추고, 다시 보이면 곧바로 한 번 센다. 상대 시각이 아니면 한 번만 쓴다 */
-  Armatura.register("timestamp", el => {
+  Cherrie.register("timestamp", el => {
     render(el, false);
     if ((el.getAttribute("data-style") || "relative") !== "relative") return;
     let timer = null;
@@ -42,5 +42,5 @@
     return function cleanup() { stop(); io.disconnect(); };
   });
 
-  Armatura.timestamp = { refresh };
+  Cherrie.timestamp = { refresh };
 })();

@@ -1,5 +1,5 @@
 /* NumberInput — 숫자 입력 칸과 빼기·더하기 단추 (WAI-ARIA spinbutton).
-   마크업: <div class="ui-number-input" data-ui="number-input" data-min="0" data-max="100000" data-step="1000" data-unit="원"> 안에 input.ui-number-input__input.
+   마크업: <div class="cherrie-number-input" data-cherrie="number-input" data-min="0" data-max="100000" data-step="1000" data-unit="원"> 안에 input.cherrie-number-input__input.
    보이는 칸은 천 단위 쉼표를 달고(입력 중에는 원값), 폼 값은 숨은 input 에 숫자만 담긴다. */
 (() => {
   const inst = new WeakMap();
@@ -25,7 +25,7 @@
   }
 
   function setup(root) {
-    const input = root.querySelector(".ui-number-input__input");
+    const input = root.querySelector(".cherrie-number-input__input");
     if (!input) return null;
     const min = num(root.getAttribute("data-min"), null);
     const max = num(root.getAttribute("data-max"), null);
@@ -54,18 +54,18 @@
     function mkBtn(cls, label, icon) {
       const b = document.createElement("button");
       b.type = "button"; b.tabIndex = -1;
-      b.className = `ui-number-input__btn ${cls}`;
+      b.className = `cherrie-number-input__btn ${cls}`;
       b.setAttribute("aria-label", label);
-      b.appendChild(Armatura.icon(icon, { weight: "bold" }));
+      b.appendChild(Cherrie.icon(icon, { weight: "bold" }));
       return b;
     }
-    const minus = mkBtn("ui-number-input__minus", root.getAttribute("data-minus-label") || "값 줄이기", "minus");
-    const plus = mkBtn("ui-number-input__plus", root.getAttribute("data-plus-label") || "값 늘리기", "plus");
+    const minus = mkBtn("cherrie-number-input__minus", root.getAttribute("data-minus-label") || "값 줄이기", "minus");
+    const plus = mkBtn("cherrie-number-input__plus", root.getAttribute("data-plus-label") || "값 늘리기", "plus");
     root.insertBefore(minus, input);
     let unitEl = null;
     if (unit) {
       unitEl = document.createElement("span");
-      unitEl.className = "ui-number-input__unit";
+      unitEl.className = "cherrie-number-input__unit";
       unitEl.textContent = unit;
       unitEl.setAttribute("aria-hidden", "true");
       root.setAttribute("data-has-unit", "");
@@ -73,17 +73,17 @@
     }
     root.appendChild(plus);
 
-    const field = root.closest(".ui-field");
-    let errBox = field && field.querySelector(".ui-field__error");
+    const field = root.closest(".cherrie-field");
+    let errBox = field && field.querySelector(".cherrie-field__error");
     if (!errBox) {
       errBox = document.createElement("div");
-      errBox.className = "ui-field__error";
+      errBox.className = "cherrie-field__error";
       errBox.hidden = true;
-      errBox.id = `${input.id || `ui-num-${Math.random().toString(36).slice(2, 7)}`}-err`;
-      errBox.appendChild(Armatura.icon("warning-circle"));
+      errBox.id = `${input.id || `cherrie-num-${Math.random().toString(36).slice(2, 7)}`}-err`;
+      errBox.appendChild(Cherrie.icon("warning-circle"));
       errBox.appendChild(document.createElement("span"));
     }
-    Armatura.fieldError.place(errBox, field, root);
+    Cherrie.fieldError.place(errBox, field, root);
     const ids = (input.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
     if (errBox.id && !ids.includes(errBox.id)) { ids.push(errBox.id); input.setAttribute("aria-describedby", ids.join(" ")); }
 
@@ -111,7 +111,7 @@
     function showError(on) {
       if (on) {
         errBox.querySelector("span").textContent = rangeText();
-        Armatura.fieldError.place(errBox, field, root);
+        Cherrie.fieldError.place(errBox, field, root);
         errBox.hidden = false;
         input.setAttribute("aria-invalid", "true");
         input.setCustomValidity(errBox.textContent); /* FieldValidate 가 제출 때 이 오류를 알아본다 */
@@ -138,7 +138,7 @@
     }
 
     function emit() {
-      root.dispatchEvent(new CustomEvent("ui-number-input:change", { bubbles: true, detail: { value, valid: !outOfRange(value) } }));
+      root.dispatchEvent(new CustomEvent("cherrie-number-input:change", { bubbles: true, detail: { value, valid: !outOfRange(value) } }));
     }
 
     function commit(announce) {
@@ -272,14 +272,14 @@
   }
 
   function get(idOrEl) {
-    let t = Armatura.byId(idOrEl);
-    if (t && t.closest && !inst.get(t)) t = t.closest(".ui-number-input") || t;
-    if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
+    let t = Cherrie.byId(idOrEl);
+    if (t && t.closest && !inst.get(t)) t = t.closest(".cherrie-number-input") || t;
+    if (t && !inst.get(t)) Cherrie.init(t.parentNode || document);
     return t && inst.get(t);
   }
 
-  Armatura.register("number-input", setup);
-  Armatura.numberInput = {
+  Cherrie.register("number-input", setup);
+  Cherrie.numberInput = {
     getValue(el) { const a = get(el); return a ? a.getValue() : null; },
     setValue(el, v) { const a = get(el); if (a) a.setValue(v); },
     refresh(el) { const a = get(el); if (a) a.refresh(); }

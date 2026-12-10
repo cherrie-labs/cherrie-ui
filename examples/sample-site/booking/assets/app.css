@@ -1,15 +1,15 @@
 /* 제품 층. 이 샘플에만 있는 배치만 둔다. 값은 토큰에서만 가져온다.
    Armatura 의 결함을 여기서 덮어 가리지 않는다 — 이 샘플은 결함을 찾는 기준 화면이다. */
-@layer armatura, product;
+@layer cherrie, product;
 
 @layer product {
-  body { margin: 0; background: var(--bg); }
+  body { margin: 0; background: var(--cherrie-bg); }
 
   /* 찾기: 조건 칸 묶음 */
-  .ui-card.app-filters { display: grid; gap: var(--gap-group); }
+  .cherrie-card.app-filters { display: grid; gap: var(--cherrie-gap-group); }
 
   /* 찾기: 결과 카드 안의 사진은 카드 안쪽 여백까지 채우지 않고 그대로 둔다 */
-  .app-result { display: grid; gap: var(--space-12); align-content: start; color: inherit; text-decoration: none; }
+  .app-result { display: grid; gap: var(--cherrie-space-12); align-content: start; color: inherit; text-decoration: none; }
   .app-result__price { font-variant-numeric: tabular-nums; }
   /* 결과 카드 제목은 두 줄까지. 긴 이름 하나가 같은 줄 카드들의 높이를 끌어올리지 않게 */
   .app-result__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
@@ -19,14 +19,14 @@
   .app-filters-toggle { display: none; }
   @media (max-width: 767px) {
     .app-filters-toggle { display: inline-flex; justify-content: flex-start; }
-    .ui-card.app-filters[data-folded] { display: none; }
+    .cherrie-card.app-filters[data-folded] { display: none; }
     /* 휴대폰 결과는 가로 행 카드: 왼쪽 정사각 사진 | 오른쪽 글. 한 장이 430px 에서 사진 높이만큼 줄어든다 */
-    .app-result { grid-template-columns: calc(var(--space-48) * 2) minmax(0, 1fr); column-gap: var(--space-12); }
-    .app-result > .ui-aspect { grid-row: 1 / span 2; --_ratio: 1 / 1; align-self: start; }
+    .app-result { grid-template-columns: calc(var(--cherrie-space-48) * 2) minmax(0, 1fr); column-gap: var(--cherrie-space-12); }
+    .app-result > .cherrie-aspect { grid-row: 1 / span 2; --_ratio: 1 / 1; align-self: start; }
   }
 
   /* 상세: 예약 칸은 넓은 화면에서 따라 내려온다 */
-  .app-book { position: sticky; top: var(--space-16); }
+  .app-book { position: sticky; top: var(--cherrie-space-16); }
   /* 알림 자리(마감·인원 경고)와 시간대 자리는 비어 있으면 자리를 차지하지 않는다. 남아 있으면 묶음 간격이 두 번 들어간다 */
   .app-book :is(#times, #warn):empty { display: none; }
   /* 상세 배치: 문서 순서는 사진·제목(top) → 예약 칸(book) → 나머지 소개(rest)다. 휴대폰 한 열에서는 이 순서대로 쌓여 예약 칸이 제목 바로 아래 온다.
@@ -36,35 +36,35 @@
     .app-detail > .app-detail__book { grid-column: 8 / span 5; grid-row: 1 / span 2; }
     .app-detail > .app-detail__rest { grid-column: 1 / span 7; grid-row: 2; }
   }
-  .app-host { display: flex; gap: var(--space-12); align-items: center; }
+  .app-host { display: flex; gap: var(--cherrie-space-12); align-items: center; }
 
   /* 예약: 단계 본문 */
   /* 결제 단계 자리 잡기: 알림 상자 안 제목(몇 분 잡아 두는지) 아래에 「남은 시간 00:58」 한 줄. 시계를 문장 안에 넣지 않는다 */
-  .app-hold__timer { display: flex; align-items: baseline; gap: var(--space-8); }
+  .app-hold__timer { display: flex; align-items: baseline; gap: var(--cherrie-space-8); }
   /* 예약 단계: 휴대폰(한 열)에서는 예약 내용 요약이 단계 표시 바로 아래, 단계 본문 위에 온다. 행동 줄이 화면 맨 아래에 남는다.
      요약 사진은 휴대폰에서 뺀다 — 요약은 글 세 줄이면 된다 */
   @media (max-width: 767px) {
     .app-summary { order: -1; }
-    .app-summary .ui-aspect { display: none; }
+    .app-summary .cherrie-aspect { display: none; }
   }
-  .app-step { display: grid; gap: var(--gap-block); }
+  .app-step { display: grid; gap: var(--cherrie-gap-block); }
 
   /* 내 예약: 사진 칸과 글 칸 */
   /* 내 예약 카드: 사진 | 이름·시간·장소 | 상태·금액·단추(오른쪽 끝). 넓은 화면에서 카드 폭을 다 쓴다.
      767px 아래에서는 오른쪽 묶음이 글 칸 아래로 내려간다. */
-  .app-booking { display: grid; grid-template-columns: calc(var(--space-48) * 2) minmax(0, 1fr) auto; gap: var(--gap-block); align-items: start; }
-  .app-booking__aside { display: grid; gap: var(--space-8); justify-items: end; text-align: end; }
-  .app-booking__aside > .ui-cluster { justify-content: flex-end; }
+  .app-booking { display: grid; grid-template-columns: calc(var(--cherrie-space-48) * 2) minmax(0, 1fr) auto; gap: var(--cherrie-gap-block); align-items: start; }
+  .app-booking__aside { display: grid; gap: var(--cherrie-space-8); justify-items: end; text-align: end; }
+  .app-booking__aside > .cherrie-cluster { justify-content: flex-end; }
   .app-booking__aside > p { margin: 0; }
   @media (max-width: 767px) {
-    .app-booking { grid-template-columns: calc(var(--space-48) * 2) minmax(0, 1fr); }
+    .app-booking { grid-template-columns: calc(var(--cherrie-space-48) * 2) minmax(0, 1fr); }
     .app-booking__aside { grid-column: 2; justify-items: start; text-align: start; }
-    .app-booking__aside > .ui-cluster { justify-content: flex-start; }
+    .app-booking__aside > .cherrie-cluster { justify-content: flex-start; }
   }
 
   /* 상세: 시간대 카드는 한 줄에 하나씩(셋을 2열에 두면 셋째가 혼자 남는다) */
   .app-slots { grid-template-columns: minmax(0, 1fr); }
 
   /* 바닥 글 */
-  .app-foot { border-top: 1px solid var(--border); padding-block: var(--gap-block); }
+  .app-foot { border-top: 1px solid var(--cherrie-border); padding-block: var(--cherrie-gap-block); }
 }

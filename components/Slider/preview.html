@@ -9,49 +9,49 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-24); max-width: var(--bp-sm); margin-inline: auto; }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-stack { display: grid; gap: var(--cherrie-space-24); max-width: var(--cherrie-bp-sm); margin-inline: auto; }
+  .pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); margin-bottom: var(--cherrie-space-8); }
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
-  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Slider.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-stack">
   <section data-example="끌어서 값이 바뀐다">
     <div class="pv-cap">끌어서 값이 바뀐다</div>
-    <div class="ui-stack ui-stack--24">
-      <div class="ui-slider" data-ui="slider" data-unit="%">
-        <div class="ui-slider__head">
-          <label class="ui-slider__label" for="vol">볼륨</label>
-          <output class="ui-slider__value" for="vol">40%</output>
+    <div class="cherrie-stack cherrie-stack--24">
+      <div class="cherrie-slider" data-cherrie="slider" data-unit="%">
+        <div class="cherrie-slider__head">
+          <label class="cherrie-slider__label" for="vol">볼륨</label>
+          <output class="cherrie-slider__value" for="vol">40%</output>
         </div>
-        <input class="ui-slider__input" id="vol" type="range" min="0" max="100" value="40">
-        <div class="ui-slider__scale"><span>0</span><span>100</span></div>
+        <input class="cherrie-slider__input" id="vol" type="range" min="0" max="100" value="40">
+        <div class="cherrie-slider__scale"><span>0</span><span>100</span></div>
       </div>
-      <div class="ui-slider" data-ui="slider" data-unit="원" data-format="comma">
-        <div class="ui-slider__head">
-          <label class="ui-slider__label" for="price">최대 가격</label>
-          <output class="ui-slider__value" for="price">20,000원</output>
+      <div class="cherrie-slider" data-cherrie="slider" data-unit="원" data-format="comma">
+        <div class="cherrie-slider__head">
+          <label class="cherrie-slider__label" for="price">최대 가격</label>
+          <output class="cherrie-slider__value" for="price">20,000원</output>
         </div>
-        <input class="ui-slider__input" id="price" type="range" min="1000" max="50000" step="1000" value="20000">
-        <div class="ui-slider__scale"><span>1,000원</span><span>50,000원</span></div>
+        <input class="cherrie-slider__input" id="price" type="range" min="1000" max="50000" step="1000" value="20000">
+        <div class="cherrie-slider__scale"><span>1,000원</span><span>50,000원</span></div>
       </div>
     </div>
   </section>
   <section data-example="꺼짐">
     <div class="pv-cap">꺼짐</div>
-    <div class="ui-slider" data-ui="slider" data-unit="%">
-      <div class="ui-slider__head">
-        <label class="ui-slider__label" for="off">밝기</label>
-        <output class="ui-slider__value" for="off">70%</output>
+    <div class="cherrie-slider" data-cherrie="slider" data-unit="%">
+      <div class="cherrie-slider__head">
+        <label class="cherrie-slider__label" for="off">밝기</label>
+        <output class="cherrie-slider__value" for="off">70%</output>
       </div>
-      <input class="ui-slider__input" id="off" type="range" min="0" max="100" value="70" disabled>
-      <div class="ui-slider__scale"><span>0</span><span>100</span></div>
+      <input class="cherrie-slider__input" id="off" type="range" min="0" max="100" value="70" disabled>
+      <div class="cherrie-slider__scale"><span>0</span><span>100</span></div>
     </div>
   </section>
 </div>

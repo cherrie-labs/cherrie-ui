@@ -1,23 +1,23 @@
 /* Field — 제출 시 틀린 칸에 오류 문장과 흔들림.
-   <form data-ui="field-validate">. 검사는 document 의 capture 단계에서 submit 을 먼저 듣는다.
-   틀린 칸이 있으면 submit 을 멈추고(preventDefault + stopImmediatePropagation) 폼에 ui-field-validate:invalid 를 올린다.
-   모두 맞으면 ui-field-validate:valid 를 올리고 submit 은 그대로 이어진다 — 제품의 submit 처리기는 검사를 통과한 경우에만 불린다.
+   <form data-cherrie="field-validate">. 검사는 document 의 capture 단계에서 submit 을 먼저 듣는다.
+   틀린 칸이 있으면 submit 을 멈추고(preventDefault + stopImmediatePropagation) 폼에 cherrie-field-validate:invalid 를 올린다.
+   모두 맞으면 cherrie-field-validate:valid 를 올리고 submit 은 그대로 이어진다 — 제품의 submit 처리기는 검사를 통과한 경우에만 불린다.
    다른 부품(DateInput·NumberInput 등)이 입력 칸에 setCustomValidity 로 건 오류도 틀림으로 본다. */
 (() => {
-  const ALERT = '<i class="ui-icon" data-icon="warning-circle"></i>';
+  const ALERT = '<i class="cherrie-icon" data-icon="warning-circle"></i>';
 
   function errorBox(input) {
-    const field = input.closest(".ui-field");
-    let box = field && field.querySelector(".ui-field__error");
+    const field = input.closest(".cherrie-field");
+    let box = field && field.querySelector(".cherrie-field__error");
     if (!box) {
       box = document.createElement("div");
-      box.className = "ui-field__error";
-      box.id = `${input.id || `ui-field-${Math.random().toString(36).slice(2, 7)}`}-err`;
+      box.className = "cherrie-field__error";
+      box.id = `${input.id || `cherrie-field-${Math.random().toString(36).slice(2, 7)}`}-err`;
       box.innerHTML = `${ALERT}<span></span>`;
     }
-    /* 오류 문장은 필드 묶음의 맨 끝(도움말 아래)이다. 묶음이 없으면 칸(체크박스는 label.ui-check) 바로 뒤 */
-    const anchor = input.closest(".ui-check, .ui-radio, .ui-input-wrap, .ui-select-wrap") || input;
-    Armatura.fieldError.place(box, field, anchor);
+    /* 오류 문장은 필드 묶음의 맨 끝(도움말 아래)이다. 묶음이 없으면 칸(체크박스는 label.cherrie-check) 바로 뒤 */
+    const anchor = input.closest(".cherrie-check, .cherrie-radio, .cherrie-input-wrap, .cherrie-select-wrap") || input;
+    Cherrie.fieldError.place(box, field, anchor);
     const ids = (input.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
     if (box.id && !ids.includes(box.id)) { ids.push(box.id); input.setAttribute("aria-describedby", ids.join(" ")); }
     return box;
@@ -43,11 +43,11 @@
   }
   function clear(input) {
     input.removeAttribute("aria-invalid");
-    const field = input.closest(".ui-field");
-    const box = field && field.querySelector(".ui-field__error");
+    const field = input.closest(".cherrie-field");
+    const box = field && field.querySelector(".cherrie-field__error");
     /* 같은 묶음의 다른 칸이 아직 틀렸으면 문장을 남긴다.
        Select 트리거는 원본 select 의 aria-invalid 를 한 박자 늦게(MutationObserver) 따라 하므로 세지 않는다 */
-    if (box && !(field.querySelector('[aria-invalid="true"]:not(.ui-select__trigger)'))) box.hidden = true;
+    if (box && !(field.querySelector('[aria-invalid="true"]:not(.cherrie-select__trigger)'))) box.hidden = true;
   }
   /* 필수 칸은 비면 틀림. 모든 칸은 값이 있을 때 꼴(type·pattern·min·max·길이)이 틀리면 틀림 */
   function bad(input) {
@@ -56,7 +56,7 @@
     return !!(input.validity && !input.validity.valid);
   }
 
-  Armatura.register("field-validate", form => {
+  Cherrie.register("field-validate", form => {
     form.noValidate = true;
     function fields() {
       return Array.prototype.slice.call(form.querySelectorAll("input, select, textarea")).filter(f => {
@@ -75,17 +75,17 @@
         return isBad;
       });
       if (!invalid.length) {
-        form.dispatchEvent(new CustomEvent("ui-field-validate:valid", { bubbles: true }));
+        form.dispatchEvent(new CustomEvent("cherrie-field-validate:valid", { bubbles: true }));
         return;
       }
       /* 폼 자신과 그 뒤 듣개(제품의 submit 처리기)에 닿기 전에 멈춘다 */
       e.preventDefault();
       e.stopImmediatePropagation();
       invalid[0].focus();
-      form.dispatchEvent(new CustomEvent("ui-field-validate:invalid", { bubbles: true, detail: { fields: invalid } }));
+      form.dispatchEvent(new CustomEvent("cherrie-field-validate:invalid", { bubbles: true, detail: { fields: invalid } }));
       invalid.forEach(f => {
-        const target = f.closest(".ui-input-wrap, .ui-select-wrap") || f;
-        Armatura.motion.replay(target, "ui-shake");
+        const target = f.closest(".cherrie-input-wrap, .cherrie-select-wrap") || f;
+        Cherrie.motion.replay(target, "cherrie-shake");
       });
     }
     function onInput(e) {

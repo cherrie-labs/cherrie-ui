@@ -1,10 +1,10 @@
 /* 네 화면이 함께 쓰는 조각: 시나리오, 데이터 불러오기(불러오는 중·오류), 이번 달 계산, 금액 글자, 가구원 아바타, 사이드바 개수.
-   금액·날짜 글자는 Armatura.format 에서만 만든다. */
+   금액·날짜 글자는 Cherrie.format 에서만 만든다. */
 (() => {
   const params = new URLSearchParams(location.search);
   const scenario = params.get("scenario") || "default";
 
-  function F() { return window.Armatura.format; }
+  function F() { return window.Cherrie.format; }
   function H() { return window.FinanceData.helpers; }
 
   function esc(s) {
@@ -26,7 +26,7 @@
     if (t.flow > 0) return "환불";
     return "지출";
   }
-  function tag(name) { return `<span class="ui-tag">${esc(name)}</span>`; }
+  function tag(name) { return `<span class="cherrie-tag">${esc(name)}</span>`; }
   function dayLabel(t) { const p = H().ymd(t); return `${p.m}월 ${p.d}일`; }
 
   /* 이번 달·지난달 같은 기간 계산 */
@@ -67,7 +67,7 @@
   }
 
   function emptyState(o) {
-    return `<section class="ui-empty${o.tone ? ` ui-empty--${o.tone}` : ""}${o.compact ? " ui-empty--compact" : ""}"${o.tone === "danger" ? ' role="alert"' : ""}><div class="ui-empty__mark"><i class="ui-icon" data-icon="${o.icon}"></i></div><h3 class="ui-empty__title">${esc(o.title)}</h3>${o.text ? `<p class="ui-empty__text">${esc(o.text)}</p>` : ""}${o.action ? `<div class="ui-empty__actions">${o.action}</div>` : ""}</section>`;
+    return `<section class="cherrie-empty${o.tone ? ` cherrie-empty--${o.tone}` : ""}${o.compact ? " cherrie-empty--compact" : ""}"${o.tone === "danger" ? ' role="alert"' : ""}><div class="cherrie-empty__mark"><i class="cherrie-icon" data-icon="${o.icon}"></i></div><h3 class="cherrie-empty__title">${esc(o.title)}</h3>${o.text ? `<p class="cherrie-empty__text">${esc(o.text)}</p>` : ""}${o.action ? `<div class="cherrie-empty__actions">${o.action}</div>` : ""}</section>`;
   }
 
   /* 공용 사진(../shared/images.js 의 전역 SampleImages). 있으면 첫 가구원만 사진을 쓰고, 둘째는 글자 아바타로 둔다(둘 다 시험) */
@@ -87,7 +87,7 @@
     const names = data.household.members;
     /* 상단 막대에는 지금 쓰는 사람(첫 가구원) 아바타 하나만 둔다. 사진 아바타와 글자 아바타를 겹쳐 두면 두 사람이 아니라 깨진 아바타처럼 읽힌다. */
     const src = photo(0);
-    slot.innerHTML = `<span class="ui-avatar ui-avatar--sm" role="img" aria-label="${esc(names[0])}, 가구원 ${names.length}명: ${esc(names.join(", "))}">${src ? `<img src="${esc(src)}" alt="">` : esc(names[0].charAt(0))}</span>`;
+    slot.innerHTML = `<span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="${esc(names[0])}, 가구원 ${names.length}명: ${esc(names.join(", "))}">${src ? `<img src="${esc(src)}" alt="">` : esc(names[0].charAt(0))}</span>`;
   }
 
   function sidebarCounts(m) {
@@ -100,7 +100,7 @@
   /* 화면을 띄우는 순서: 뼈대(불러오는 중) → 데이터 → render. 실패하면 오류 상자와 다시 시도 단추. */
   function boot(render, opts = {}) {
     function ready(fn) {
-      if (window.Armatura && document.readyState !== "loading") fn(); else window.addEventListener("DOMContentLoaded", fn);
+      if (window.Cherrie && document.readyState !== "loading") fn(); else window.addEventListener("DOMContentLoaded", fn);
     }
     ready(() => {
       const slot = document.getElementById("view");
@@ -120,10 +120,10 @@
           slot.removeAttribute("aria-busy");
           const error = emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "가계부를 불러오지 못했습니다",
             text: `${err.message} 잠시 뒤 다시 시도해 주세요. 입력해 둔 거래는 지워지지 않습니다.`,
-            action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' });
+            action: '<button type="button" class="cherrie-btn cherrie-btn--secondary" data-retry>다시 시도</button>' });
           /* 상태 화면 규칙: 쪽 머리는 정상 화면과 같게 둔다. 쪽 머리가 #view 안에서 그려지는 쪽은 앱 틀의 화면 이름(data-title)을 쪽 제목으로 두고, 오류는 본문 자리에만 넣는다 */
-          const name = document.querySelector(".ui-app-shell").getAttribute("data-title");
-          slot.innerHTML = document.querySelector("#main .ui-page-header") ? error : `<div class="ui-stack ui-stack--section"><div class="ui-heading-group"><h2 class="ui-heading ui-heading--1">${esc(name)}</h2></div>${error}</div>`;
+          const name = document.querySelector(".cherrie-app-shell").getAttribute("data-title");
+          slot.innerHTML = document.querySelector("#main .cherrie-page-header") ? error : `<div class="cherrie-stack cherrie-stack--section"><div class="cherrie-heading-group"><h2 class="cherrie-heading cherrie-heading--1">${esc(name)}</h2></div>${error}</div>`;
           slot.querySelector("[data-retry]").addEventListener("click", attempt);
         });
       }
@@ -134,7 +134,7 @@
 
   /* 같은 모양의 체크박스(데이터 표 선택 칸) */
   function check(label) {
-    return `<label class="ui-check"><input type="checkbox" aria-label="${esc(label)}"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
+    return `<label class="cherrie-check"><input type="checkbox" aria-label="${esc(label)}"><span class="cherrie-check__box"><svg class="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
   }
 
   window.App = {

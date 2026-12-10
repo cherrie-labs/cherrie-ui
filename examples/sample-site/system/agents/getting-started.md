@@ -57,7 +57,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Button 
 
 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 주소로 부른다. 문서 사이트 부품 상세의 「이 부품만 불러오기」(템플릿은 「이 템플릿만 불러오기」)에 그 부품의 `<link>`·`<script>` 두 줄이 있다. 부품을 여럿 쓰면 시작하기 쪽 「쓰는 부품만 불러오기」 칸에서 함께 골라 한 묶음으로 받는다. 두 줄은 판을 고정한 jsDelivr 묶음 주소(`cdn.jsdelivr.net/combine/…`)다. 부품이 쓰는 토큰·CSS 원천 파일·스크립트·아이콘의 압축 파일(`dist/parts/`)만 jsDelivr가 차례대로 이어 보낸다. Button 하나면 받는 크기가 약 11KB(brotli)로, 전체 압축판 158KB의 7%다.
 
-부품마다 드는 파일은 `dist/parts.json`의 `components`(`dist/components.json`과 같다)에 있다. 미리보기에서 `<!-- pv-demo -->`로 감싼 시연용 조작부(OverflowList의 너비 막대 등)는 의존에 넣지 않는다. 다른 부품 안에서만 꾸미는 규칙(`.ui-chat__actions .ui-btn`, `body.ui-root:has(> .ui-page, > .ui-page-shell)`)도 의존으로 세지 않는다. 쪽 틀(`ui-page`)을 쓰는 화면이면 `Page`를 함께 고른다.
+부품마다 드는 파일은 `dist/parts.json`의 `components`(`dist/components.json`과 같다)에 있다. 미리보기에서 `<!-- pv-demo -->`로 감싼 시연용 조작부(OverflowList의 너비 막대 등)는 의존에 넣지 않는다. 다른 부품 안에서만 꾸미는 규칙(`.cherrie-chat__actions .cherrie-btn`, `body.cherrie-root:has(> .cherrie-page, > .cherrie-page-shell)`)도 의존으로 세지 않는다. 쪽 틀(`cherrie-page`)을 쓰는 화면이면 `Page`를 함께 고른다.
 
 **아이콘은 따로 더한다.** 부품에 드는 아이콘은 그 부품 미리보기에 나온 것뿐이다(Button은 `magnifying-glass`·`plus`·`trash`). 제품 마크업이 다른 아이콘(`data-icon="arrow-right"`)을 쓰면 설치 명령에 `--icons arrow-right`를 붙이고, 주소로 부르면 시작하기 쪽 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸에서 고른다. 주소를 손으로 고치려면 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/arrow-right.min.js`를 쉼표로 더한다. 더하지 않으면 그 아이콘은 빈 `<i>`로 남고, 콘솔에는 오류가 아닌 경고(`Armatura: 없는 아이콘 arrow-right …`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py Button --icons arrow-right --tag v0.1.<N>`이 같은 주소를 만든다.
 
@@ -99,11 +99,11 @@ https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/themes/<id>.css
 | claude.ai 아티팩트 | 아래 「아티팩트에서」. |
 
 공통 규칙:
-- 바깥 요소(대개 `body`)에 `class="ui-root"`, 제품 CSS 맨 앞에 `@layer armatura, product;`. 제품 스타일은 `@layer product { … }` 안에 쓴다.
-- 부품 CSS와 `tokens.css`를 같은 때 원본에서 함께 복사한다. 부품 CSS는 같은 원본의 `tokens.css`가 선언하는 역할 토큰(`--gap-block`·`--row-h` 등)을 읽고 폴백 값을 적지 않는다. 한쪽만 새로 가져오면 없는 변수를 읽은 간격이 0이 된다. `armatura.css`는 둘을 이미 한 파일에 담았다. 가져간 시점은 판(`v0.1.<N>`)과 `CHANGELOG.md` 맨 위 절의 날짜로 적는다.
+- 바깥 요소(대개 `body`)에 `class="cherrie-root"`, 제품 CSS 맨 앞에 `@layer cherrie, product;`. 제품 스타일은 `@layer product { … }` 안에 쓴다.
+- 부품 CSS와 `tokens.css`를 같은 때 원본에서 함께 복사한다. 부품 CSS는 같은 원본의 `tokens.css`가 선언하는 역할 토큰(`--cherrie-gap-block`·`--cherrie-row-h` 등)을 읽고 폴백 값을 적지 않는다. 한쪽만 새로 가져오면 없는 변수를 읽은 간격이 0이 된다. `armatura.css`는 둘을 이미 한 파일에 담았다. 가져간 시점은 판(`v0.1.<N>`)과 `CHANGELOG.md` 맨 위 절의 날짜로 적는다.
 - 복사해 온 `armatura.css`·`armatura.js`는 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다. 파일 첫 줄에 원본 커밋을 적어 둔다(`/* Armatura @<git sha> */`).
 - 견본 테마(`themes/<id>.css`)는 `armatura.css` 뒤에 불러온다. 합본의 토큰이 층 밖 맨 위에 있어 앞에 둔 테마는 진다. `tokens.css`·`bundle.css`를 따로 쓰면 그 사이에 둔다(`themes/README.md` 「쓰는 법」).
-- 제품에만 있는 컴포넌트는 `ui-` 대신 제품 접두(`app-`)를 쓰고, 값은 Armatura 토큰(`var(--surface)` 등)에서만 가져온다. 새 색·px를 만들지 않는다.
+- 제품에만 있는 컴포넌트는 `cherrie-` 대신 제품 접두(`app-`)를 쓰고, 값은 Armatura 토큰(`var(--cherrie-surface)` 등)에서만 가져온다. 새 색·px를 만들지 않는다.
 - 아이콘은 Phosphor 한 벌. 손으로 그리지 않는다.
 - 글꼴은 링크 두 개로 불러온다. 본문·제목은 Pretendard(쓰는 글자만 받는 분할판), 코드는 IBM Plex Mono:
   `https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css` 와 `https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap`
@@ -119,20 +119,20 @@ https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/themes/<id>.css
 | 처음부터 끝까지 읽거나 한 가지를 결정하는 화면(읽는 글, 랜딩) | `spacious` | `blog`·`landing` |
 
 1. 고른 단계를 `<html data-density="…">`로 단다. `regular`도 적는다. 속성이 없으면 정적 검사(`scripts/check_spacing.py`)가 경고한다.
-2. 쪽 본문을 `<main class="ui-page">`로 감싼다. `AppShell` 안에서는 `ui-app-shell__main` 안의 `<div class="ui-page">`다.
+2. 쪽 본문을 `<main class="cherrie-page">`로 감싼다. `AppShell` 안에서는 `cherrie-app-shell__main` 안의 `<div class="cherrie-page">`다.
 3. 글 쪽은 쪽 틀에 `data-frame="read"`를 단다. 랜딩 띠 쪽은 `data-frame="bands"`다. 목록·설정 쪽은 달지 않는다.
 4. 사이트 전체가 읽는 글이면 `<html>`에 `data-width="read"`를 더 단다. 본문 폭이 `read-max`로 줄어든다.
 5. 열이 7개 이상인 업무 목록 쪽은 그 쪽 틀에 `data-width="full"`을 단다.
 6. `spacious` 쪽 안의 폼·표·가격 견줌표는 테두리나 바탕이 있는 상자에 `data-density="regular"`를 단다.
 
-`compact` 사이트에서는 `ui-btn--sm`·`ui-table--compact`를 적지 않는다. 행과 밀도가 조작 요소 크기를 정한다. 쪽 틀과 겉 틀(`AppShell`·`TopNav --full` + `ui-page-shell`·`TopNav`)의 조합은 문서 사이트의 「레이아웃」 쪽(`foundations-layout.html`)에 있다.
+`compact` 사이트에서는 `cherrie-btn--sm`·`cherrie-table--compact`를 적지 않는다. 행과 밀도가 조작 요소 크기를 정한다. 쪽 틀과 겉 틀(`AppShell`·`TopNav --full` + `cherrie-page-shell`·`TopNav`)의 조합은 문서 사이트의 「레이아웃」 쪽(`foundations-layout.html`)에 있다.
 
 #### 5. 화면을 짠다
-- 바깥은 영역 틀 `Frame`(`ui-frame`, 머리·탐색·목록·본문·옆 칸·아래 줄)과 폭 선 `Lines`(`ui-lines`)로, 화면 안은 `Stack`·`Grid`·`Section`으로 배치한다. 요소마다 margin을 주지 않는다. 기존 화면의 `AppShell`·`Container`는 옮기기 단계(`docs/layout.md`)가 끝날 때까지 그대로 쓴다.
+- 바깥은 영역 틀 `Frame`(`cherrie-frame`, 머리·탐색·목록·본문·옆 칸·아래 줄)과 폭 선 `Lines`(`cherrie-lines`)로, 화면 안은 `Stack`·`Grid`·`Section`으로 배치한다. 요소마다 margin을 주지 않는다. 기존 화면의 `AppShell`·`Container`는 옮기기 단계(`docs/layout.md`)가 끝날 때까지 그대로 쓴다.
 - 상태는 `Badge`(상태)와 `Tag`(분류)를 섞지 않는다. 빈 자리·불러오는 중·오류는 `EmptyState`·`Skeleton`으로.
-- 제품 CSS에서 글자 크기·줄 높이를 직접 쓰지 않는다(`font: 13px/20px …` 금지). `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`로 쓴다. 변수는 스타일마다 `--type-<이름>`(축약)·`-size`·`-line`·`-weight`와, 자간이 있는 `display-lg`·`display`·`heading-1`~`3`·`stat`의 `-tracking`이다. `font` 축약은 자간을 건드리지 않으니 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다. 목록은 `docs/foundations/type.md` 「글자」.
-- 문구는 `docs/principles.md` 「내용 원칙」과 `copy.md`를 따른다. 날짜·숫자는 `Armatura.format`으로 만든다.
-- 쪽 여백은 `--page-gutter` 하나로 맞춘다. 600px 미만에서 표 감싸개(`ui-table-wrap`)·카드 목록(`ui-list--card`)·한 면 요약 묶음(`ui-stat-group--joined`)·테두리 알림(`ui-alert--outline`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 이것이 기본값이다. 부품은 `--page-gutter`만큼 음수 여백을 써서 화면 끝에 닿고, 행 글자는 쪽 제목과 같은 선에서 시작한다. `--page-gutter`는 밀도 역할이라 `<html data-density>`가 값을 정한다(768px 이상 `compact` 24 · `regular`·`spacious` 32, 미만 16). 쪽 본문은 쪽 틀 `<main class="ui-page">`로 감싼다. 쪽 틀이 이 값으로 좌우 여백을 주고 위·아래 여백(`page-pad-top`·`page-pad-bottom`)과 덩어리 사이(`gap-section`)도 준다(`components/Page`). 제품 CSS에서 `--page-gutter`를 다시 선언하지 않는다. 여백을 바꾸려면 사이트 밀도를 고른다. 카드·대화상자·서랍·시트·팝오버 안은 붙지 않는다. 상자를 남겨야 하는 자리에는 그 요소나 조상에 `data-bleed="off"`를 단다. 넘쳐서 끝까지 밀리는 쪽 안 분할 선택(`ui-segmented`)도 이 표시를 따른다.
+- 제품 CSS에서 글자 크기·줄 높이를 직접 쓰지 않는다(`font: 13px/20px …` 금지). `font: var(--cherrie-type-body-sm)` 또는 `font-size: var(--cherrie-type-body-sm-size); line-height: var(--cherrie-type-body-sm-line)`로 쓴다. 변수는 스타일마다 `--cherrie-type-<이름>`(축약)·`-size`·`-line`·`-weight`와, 자간이 있는 `display-lg`·`display`·`heading-1`~`3`·`stat`의 `-tracking`이다. `font` 축약은 자간을 건드리지 않으니 `letter-spacing: var(--cherrie-type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다. 목록은 `docs/foundations/type.md` 「글자」.
+- 문구는 `docs/principles.md` 「내용 원칙」과 `copy.md`를 따른다. 날짜·숫자는 `Cherrie.format`으로 만든다.
+- 쪽 여백은 `--cherrie-page-gutter` 하나로 맞춘다. 600px 미만에서 표 감싸개(`cherrie-table-wrap`)·카드 목록(`cherrie-list--card`)·한 면 요약 묶음(`cherrie-stat-group--joined`)·테두리 알림(`cherrie-alert--outline`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 이것이 기본값이다. 부품은 `--cherrie-page-gutter`만큼 음수 여백을 써서 화면 끝에 닿고, 행 글자는 쪽 제목과 같은 선에서 시작한다. `--cherrie-page-gutter`는 밀도 역할이라 `<html data-density>`가 값을 정한다(768px 이상 `compact` 24 · `regular`·`spacious` 32, 미만 16). 쪽 본문은 쪽 틀 `<main class="cherrie-page">`로 감싼다. 쪽 틀이 이 값으로 좌우 여백을 주고 위·아래 여백(`page-pad-top`·`page-pad-bottom`)과 덩어리 사이(`gap-section`)도 준다(`components/Page`). 제품 CSS에서 `--cherrie-page-gutter`를 다시 선언하지 않는다. 여백을 바꾸려면 사이트 밀도를 고른다. 카드·대화상자·서랍·시트·팝오버 안은 붙지 않는다. 상자를 남겨야 하는 자리에는 그 요소나 조상에 `data-bleed="off"`를 단다. 넘쳐서 끝까지 밀리는 쪽 안 분할 선택(`cherrie-segmented`)도 이 표시를 따른다.
 - 끝나면 두 테마(`data-theme="light"`·`"dark"`)와 휴대폰 폭(390px)에서 한 번씩 본다.
 
 ### 내 코드가 규칙을 지키나
@@ -150,7 +150,7 @@ python3 <원본을 받은 폴더>/scripts/check_spacing.py --root ./src --strict
 - 스크립트와 `.vue`·`.svelte`에서는 `style="…"` 문자열, `.style.padding =` 대입, 객체 속성(`style={{ padding: 16 }}`, `:style="{ padding: '13px' }"`, `const s = { gap: '24px' }`)을 읽는다. 따옴표 없는 숫자는 px로 본다. styled-components·emotion의 `styled.div`·`css` 뒤 템플릿 글자 안 CSS와 Svelte의 `style:padding="…"`도 읽는다.
 - 읽지 않는 꼴도 있다. 변수나 계산으로 만든 값(`padding: base * 2`), Tailwind 같은 유틸리티 클래스(`p-4`), 실행할 때 만드는 스타일은 세지 않는다. 경고가 0이어도 이런 자리는 직접 본다.
 - 보지 않는 폴더는 `node_modules`·`vendor`·`dist`·`build`·`.git`·`.next`·`.nuxt`·`.svelte-kit`이다. `lib`(`src/lib`)는 화면 코드라 본다.
-- 복사해 온 Armatura 파일은 보지 않는다. 이름이 `armatura.css`·`armatura.js`이거나, 첫 세 줄에 원본 머리(`/* Armatura @v0.1.<N> …`, 예전 꼴 `/* Armatura @<sha> */`, `/* Armatura — …`, `/* @ds-bundle`)가 있거나, 묶음 주소로 받아 jsDelivr 머리(`Combined by jsDelivr.`)에 이 저장소 파일이 적혔거나, CSS가 `@layer armatura {` 블록을 여는 파일이다. 그래서 `tokens.css`·`bundle.css`를 따로 복사했거나 `armatura.min.css`처럼 이름을 바꿔도 빠진다.
+- 복사해 온 Armatura 파일은 보지 않는다. 이름이 `armatura.css`·`armatura.js`이거나, 첫 세 줄에 원본 머리(`/* Armatura @v0.1.<N> …`, 예전 꼴 `/* Armatura @<sha> */`, `/* Armatura — …`, `/* @ds-bundle`)가 있거나, 묶음 주소로 받아 jsDelivr 머리(`Combined by jsDelivr.`)에 이 저장소 파일이 적혔거나, CSS가 `@layer cherrie {` 블록을 여는 파일이다. 그래서 `tokens.css`·`bundle.css`를 따로 복사했거나 `armatura.min.css`처럼 이름을 바꿔도 빠진다.
 - 판정은 일곱이다(밀도 속성·원시 간격·역할 건너뛰기·숫자 변형·역할 토큰 덮기·작은 변형·옛 쪽 여백). 다른 폴더를 볼 때는 모두 경고이고, `--strict`를 붙이지 않으면 종료 코드는 0이다.
 - 밀도는 `--density compact`처럼 준다. 주지 않으면 검사가 `--root`에서 위로 올라가며 `index.html`·`public/index.html`·`src/app.html`·`app.html`의 `<html data-density>`를 찾는다. `package.json`이나 `.git`이 있는 폴더에서 멈춘다. 못 찾으면 출력 첫 줄에 「밀도: 모른다」를 알리고 「작은 변형」을 세지 않는다.
 - 이 검사는 글자만 읽는다. 브라우저로 띄운 화면은 재지 않으므로, 화면은 두 테마와 390px 폭에서 직접 열어 본다.
@@ -162,7 +162,7 @@ python3 <원본을 받은 폴더>/scripts/check_spacing.py --root ./src --strict
 1. 위 2단계의 묶음 주소 두 줄을 `curl -fsSL '<주소>'`로 받는다. 쓰는 부품만 담아 크기가 작다. 아티팩트에서는 jsDelivr의 GitHub 경로를 불러올 수 없어 주소를 그대로 걸지 않는다.
 2. 페이지 맨 위 `<style>`에 받은 CSS를 통째로, 맨 아래 `<script>`에 받은 스크립트를 통째로 넣는다. 제품 스타일은 그 뒤 `<style>`에 `@layer product`로.
    견본 테마(`themes/<id>.css`)를 쓰면 `armatura.css` 뒤에 별도 `<style>`로 넣고, 테마의 `@import` 줄을 그 `<style>` 맨 위에 둔다(`themes/README.md` 「쓰는 법」).
-3. `body`에 `class="ui-root"`. `data-theme`은 달지 않는다 — 속성이 없으면 시스템 설정(밝음·어두움)을 따르게 짜여 있어 아티팩트 규칙과 맞는다. `body` 바탕은 `var(--bg)`가 이미 칠한다.
+3. `body`에 `class="cherrie-root"`. `data-theme`은 달지 않는다 — 속성이 없으면 시스템 설정(밝음·어두움)을 따르게 짜여 있어 아티팩트 규칙과 맞는다. `body` 바탕은 `var(--cherrie-bg)`가 이미 칠한다.
 4. 글꼴은 위 두 링크(Pretendard npm 경로, IBM Plex Mono Google Fonts)다. 외부 라이브러리가 필요하면(마크다운·코드 색·머메이드) 각 컴포넌트 README에 적힌 고정 버전 CDN 주소를 쓴다.
 
 ### 하지 말 것
@@ -177,26 +177,26 @@ python3 <원본을 받은 폴더>/scripts/check_spacing.py --root ./src --strict
 ### 변형하고 확장하는 법
 
 - **브랜드 색 바꾸기:** `brand-50`~`brand-900` 열 단계만 갈아 끼운다(`python3 scripts/brand.py "#대표색"`). `key`·`key-solid`·`key-text` 같은 의미 토큰은 이 단계를 가리키는 별칭이라 그대로 따라온다. 대표색이 `brand-400`이 되고, 세 조건을 지킨다: `brand-400`이 `neutral-950` 위 4.5:1 이상, `brand-500`이 흰 글자와 4.5:1 이상, `brand-600`이 흰 바탕 위 4.5:1 이상. 대표색의 색상각은 `danger`와 30도 이상 떨어져야 한다. 더 가까우면 `brand.py`가 값을 쓰지 않고 종료 코드 1로 멈춘다(기초 「색」 쪽의 키·위험 색상각). 주 단추를 브랜드 색으로 칠하려면 `accent` 묶음을 `brand-*`로 다시 가리킨다.
-- **글꼴 바꾸기:** `type.families`의 `sans`(본문·표지)·`display`(제목·큰 숫자)·`mono`(코드) 세 줄만 바꾼다. 스타일 이름(`heading-1`, `body` …)은 그대로 둔다. 화면에서 쓰는 클래스는 `ui-type-heading-1`, `ui-type-body`처럼 `ui-type-` 접두가 붙는다.
+- **글꼴 바꾸기:** `type.families`의 `sans`(본문·표지)·`display`(제목·큰 숫자)·`mono`(코드) 세 줄만 바꾼다. 스타일 이름(`heading-1`, `body` …)은 그대로 둔다. 화면에서 쓰는 클래스는 `cherrie-type-heading-1`, `cherrie-type-body`처럼 `cherrie-type-` 접두가 붙는다.
 - **모양 바꾸기:** 모서리를 더 둥글게, 그림자를 더 깊게 하려면 `radius-*`·`shadow-*` 값을 바꾼다. 컴포넌트 CSS는 손대지 않아도 따라온다.
 - **견본 테마에서 시작하기:** `themes/<id>.css`(먹·숲·자두)를 `tokens.css` 바로 다음에 불러오면 브랜드 색·글꼴·모서리·그림자가 한꺼번에 바뀐다. 한 파일 합본 `dist/armatura.css`를 쓰면 테마를 그 뒤에 불러온다. 합본의 토큰이 층 밖 맨 위에 있어 앞에 둔 테마는 지기 때문이다. 합본을 `<style>`에 통째로 넣는 아티팩트는 테마를 별도 `<style>`로 두고 `@import`를 그 맨 위에 둔다(`themes/README.md` 「쓰는 법」). 내 테마는 `themes/themes.json`에 대표색 하나와 글꼴·모서리·그림자 값을 적고 `python3 scripts/build_tokens.py`로 만든다. 이 네 묶음 밖의 토큰(의미 토큰·간격·밀도)을 적으면 `build_tokens.py`가 테마를 만들다 멈추고, `check_contrast.py`가 견본 테마마다 두 테마 × 프리셋 대비와 키·위험 색상각을 다시 잰다.
 - **테마 더하기:** 새 테마는 의미 토큰만 다시 정의하는 블록 하나다. 원시 팔레트는 건드리지 않는다.
 
   ```css
   [data-theme="ocean"] {
-    --bg: var(--neutral-50);
-    --accent: oklch(55% 0.13 200);
-    --accent-text: oklch(48% 0.12 200);
-    --focus-ring: oklch(60% 0.13 200);
+    --cherrie-bg: var(--cherrie-neutral-50);
+    --cherrie-accent: oklch(55% 0.13 200);
+    --cherrie-accent-text: oklch(48% 0.12 200);
+    --cherrie-focus-ring: oklch(60% 0.13 200);
   }
   ```
-- **변형 더하기:** 기존 컴포넌트에 `ui-<이름>--<새 변형>` 클래스를 제품 층에 더한다. 컴포넌트가 내부 변수(`--_h`, `--_soft`, `--_ink` 같은 `--_` 접두)로 짜인 곳은 그 변수만 바꾸면 된다.
+- **변형 더하기:** 기존 컴포넌트에 `cherrie-<이름>--<새 변형>` 클래스를 제품 층에 더한다. 컴포넌트가 내부 변수(`--_h`, `--_soft`, `--_ink` 같은 `--_` 접두)로 짜인 곳은 그 변수만 바꾸면 된다.
 
   ```css
   @layer product {
-    .ui-btn--brand-outline { background: transparent; color: var(--accent-text); border-color: var(--accent); }
-    .ui-badge--neutral-strong { --_soft: var(--text); --_ink: var(--bg); --_dot: var(--bg); }
+    .cherrie-btn--brand-outline { background: transparent; color: var(--cherrie-accent-text); border-color: var(--cherrie-accent); }
+    .cherrie-badge--neutral-strong { --_soft: var(--cherrie-text); --_ink: var(--cherrie-bg); --_dot: var(--cherrie-bg); }
   }
   ```
-- **새 컴포넌트 만들기:** 제품에만 있는 컴포넌트는 `ui-` 대신 제품 접두를 써서 `app-<이름>`으로 짓는다. `ui-`는 Armatura 부품의 이름이라, 같은 접두를 쓰면 다음에 원본을 다시 복사할 때 이름이 겹친다. 부분은 `__<부분>`, 변형은 `--<변형>`이다. 값은 의미 토큰에서만 가져오고, 상태는 클래스가 아니라 `aria-*`·`data-*`·`:disabled`로 건다. 포커스는 Armatura의 포커스 링(`--focus-ring`, 기초 「접근성」 쪽 「조작 요소의 상태 표시」)을 그대로 쓴다.
+- **새 컴포넌트 만들기:** 제품에만 있는 컴포넌트는 `cherrie-` 대신 제품 접두를 써서 `app-<이름>`으로 짓는다. `cherrie-`는 Armatura 부품의 이름이라, 같은 접두를 쓰면 다음에 원본을 다시 복사할 때 이름이 겹친다. 부분은 `__<부분>`, 변형은 `--<변형>`이다. 값은 의미 토큰에서만 가져오고, 상태는 클래스가 아니라 `aria-*`·`data-*`·`:disabled`로 건다. 포커스는 Armatura의 포커스 링(`--cherrie-focus-ring`, 기초 「접근성」 쪽 「조작 요소의 상태 표시」)을 그대로 쓴다.
 - **토큰 더하기:** 새 의미 토큰이 필요하면 쓰임 이름으로 짓고(`sidebar-bg`, `chart-grid`), 값은 원시 팔레트의 별칭으로 둔다. 화면 코드가 원시 팔레트(`neutral-*`, `brand-*`)를 직접 쓰게 하지 않는다.

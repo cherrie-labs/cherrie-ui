@@ -1,5 +1,5 @@
 {
-  "about": "배치 조립법(영역 틀 ui-frame + 폭 선 ui-lines)의 캡처 상태 목록. path 는 이 폴더 기준이다. 캡처 이름은 Layout-<name> 이다. ?density= 는 밀도, ?open=<id> 는 접힌 폭에서 그 서랍을 연다(README 「주소로 여는 상태」).",
+  "about": "배치 조립법(영역 틀 cherrie-frame + 폭 선 cherrie-lines)의 캡처 상태 목록. path 는 이 폴더 기준이다. 캡처 이름은 Layout-<name> 이다. ?density= 는 밀도, ?open=<id> 는 접힌 폭에서 그 서랍을 연다(README 「주소로 여는 상태」).",
   "pages": [
     { "name": "app", "path": "app.html", "note": "앱형 + 대시보드: 탐색 칸이 위에서 아래까지, 영역마다 스크롤" },
     { "name": "app-drawer", "path": "app.html?open=app-nav", "note": "접힌 폭에서 탐색 서랍을 연 상태(넓은 폭에서는 칸 그대로)" },
@@ -11,7 +11,7 @@
     { "name": "docs-compact", "path": "docs.html?density=compact", "note": "문서, 조밀" },
     { "name": "landing", "path": "landing.html", "note": "랜딩: 탐색 칸 없음, 끝까지 가는 띠 안에 같은 본문 줄" },
     { "name": "landing-spacious", "path": "landing.html?density=spacious", "note": "랜딩, 넉넉" },
-    { "name": "signup", "path": "signup.html", "note": "가입: 폭 선 하나(--lines-max 400)로 가운데 폼" },
+    { "name": "signup", "path": "signup.html", "note": "가입: 폭 선 하나(--cherrie-lines-max 400)로 가운데 폼" },
     { "name": "modal", "path": "modal.html", "note": "대화상자 안 앱 틀: 최상위 층의 대화상자가 영역 틀을 품는다" },
     { "name": "modal-menu", "path": "modal.html?menu=1", "note": "대화상자 안에서 연 메뉴가 대화상자 위에 선다(뜬 면이 맨 위)" }
   ]

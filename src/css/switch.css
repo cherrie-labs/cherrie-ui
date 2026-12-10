@@ -1,24 +1,24 @@
 /* Switch */
-.ui-switch { display: inline-flex; align-items: center; gap: var(--space-12); cursor: pointer; font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); color: var(--text); }
-.ui-switch__track {
-  position: relative; flex: none; width: 40px; height: 24px; border-radius: var(--radius-full);
-  background: var(--control-track); border: 1.5px solid var(--check-border);
-  transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out);
+.cherrie-switch { display: inline-flex; align-items: center; gap: var(--cherrie-space-12); cursor: pointer; font: 400 var(--cherrie-type-title-size)/var(--cherrie-type-title-line) var(--cherrie-font-sans); color: var(--cherrie-text); }
+.cherrie-switch__track {
+  position: relative; flex: none; width: 40px; height: 24px; border-radius: var(--cherrie-radius-full);
+  background: var(--cherrie-control-track); border: 1.5px solid var(--cherrie-check-border);
+  transition: background-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out), border-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out);
 }
-.ui-switch__track::after {
-  content: ""; position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; border-radius: var(--radius-full);
-  background: var(--text-3);
-  transition: translate var(--duration-medium) var(--ease-bounce), background-color var(--duration-quick) var(--ease-smooth-out);
+.cherrie-switch__track::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; border-radius: var(--cherrie-radius-full);
+  background: var(--cherrie-text-3);
+  transition: translate var(--cherrie-duration-medium) var(--cherrie-ease-bounce), background-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out);
 }
 /* 켬: 트랙은 check-fill, 손잡이는 check-mark(잉크 짝). consumer 프리셋에서도 체리가 되지 않는다 */
-.ui-switch input:checked + .ui-switch__track { background: var(--check-fill); border-color: var(--check-fill); }
-.ui-switch input:checked + .ui-switch__track::after { translate: 16px 0; background: var(--check-mark); }
+.cherrie-switch input:checked + .cherrie-switch__track { background: var(--cherrie-check-fill); border-color: var(--cherrie-check-fill); }
+.cherrie-switch input:checked + .cherrie-switch__track::after { translate: 16px 0; background: var(--cherrie-check-mark); }
 @media (hover: hover) {
-  .ui-switch:hover input:checked:not(:disabled) + .ui-switch__track { background: color-mix(in oklch, var(--check-fill) 86%, var(--bg)); border-color: color-mix(in oklch, var(--check-fill) 86%, var(--bg)); }
+  .cherrie-switch:hover input:checked:not(:disabled) + .cherrie-switch__track { background: color-mix(in oklch, var(--cherrie-check-fill) 86%, var(--cherrie-bg)); border-color: color-mix(in oklch, var(--cherrie-check-fill) 86%, var(--cherrie-bg)); }
 }
-.ui-switch:has(input:disabled) { color: var(--text-disabled); cursor: not-allowed; }
-.ui-switch input:disabled + .ui-switch__track { border-color: var(--border); }
-.ui-switch input:disabled + .ui-switch__track::after { background: var(--border-strong); }
+.cherrie-switch:has(input:disabled) { color: var(--cherrie-text-disabled); cursor: not-allowed; }
+.cherrie-switch input:disabled + .cherrie-switch__track { border-color: var(--cherrie-border); }
+.cherrie-switch input:disabled + .cherrie-switch__track::after { background: var(--cherrie-border-strong); }
 /* 켜진 채 꺼짐: 체크박스(check.css)와 같이 트랙을 border-strong 회색으로 흐린다. 잉크(check-fill)로 남기면 바꿀 수 있는 스위치로 보인다 */
-.ui-switch input:disabled:checked + .ui-switch__track { background: var(--border-strong); border-color: var(--border-strong); }
-.ui-switch input:disabled:checked + .ui-switch__track::after { background: var(--surface); }
+.cherrie-switch input:disabled:checked + .cherrie-switch__track { background: var(--cherrie-border-strong); border-color: var(--cherrie-border-strong); }
+.cherrie-switch input:disabled:checked + .cherrie-switch__track::after { background: var(--cherrie-surface); }

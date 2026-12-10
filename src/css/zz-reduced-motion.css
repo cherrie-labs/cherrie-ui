@@ -1,22 +1,22 @@
 /* 움직임 줄이기 — 미끄러짐·확대·흐림은 없애고 투명도·색 전환만 짧게 남긴다.
-   움직임 토큰(거리·배율·흐림)을 .ui-root 에서 덮어, 토큰으로 움직이는 부품은 따로 손대지 않아도 제자리에서 나타나고 사라진다.
-   토큰은 :root 에 층 밖으로 선언되어 있어 :root 에서는 덮지 못한다. 그래서 ui-root 를 단 요소(보통 body)에서 덮는다 */
+   움직임 토큰(거리·배율·흐림)을 .cherrie-root 에서 덮어, 토큰으로 움직이는 부품은 따로 손대지 않아도 제자리에서 나타나고 사라진다.
+   토큰은 :root 에 층 밖으로 선언되어 있어 :root 에서는 덮지 못한다. 그래서 cherrie-root 를 단 요소(보통 body)에서 덮는다 */
 @media (prefers-reduced-motion: reduce) {
-  .ui-root {
-    --distance-micro: 0px; --distance-small: 0px; --distance-base: 0px; --distance-medium: 0px; --distance-large: 0px;
-    --scale-large: 1; --scale-medium: 1; --scale-small: 1; --scale-tiny: 1;
-    --blur-small: 0px; --blur-medium: 0px; --blur-large: 0px;
+  .cherrie-root {
+    --cherrie-distance-micro: 0px; --cherrie-distance-small: 0px; --cherrie-distance-base: 0px; --cherrie-distance-medium: 0px; --cherrie-distance-large: 0px;
+    --cherrie-scale-large: 1; --cherrie-scale-medium: 1; --cherrie-scale-small: 1; --cherrie-scale-tiny: 1;
+    --cherrie-blur-small: 0px; --cherrie-blur-medium: 0px; --cherrie-blur-large: 0px;
   }
   /* 전환은 duration-quick(150ms) 하나로 맞춘다. 움직임이 빠진 뒤라 남는 것은 투명도·색 변화다 */
-  .ui-root *, .ui-root *::before, .ui-root *::after { transition-duration: var(--duration-quick) !important; transition-delay: 0s !important; }
-  /* 키프레임 움직임은 바로 끝낸다. 불러오는 중 표시(ui-spinner)는 멈추면 「멈춘 화면」으로 읽혀 계속 돈다 */
-  .ui-root :not(.ui-spinner), .ui-root ::before, .ui-root ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
-  .ui-skeleton::after { display: none; }
+  .cherrie-root *, .cherrie-root *::before, .cherrie-root *::after { transition-duration: var(--cherrie-duration-quick) !important; transition-delay: 0s !important; }
+  /* 키프레임 움직임은 바로 끝낸다. 불러오는 중 표시(cherrie-spinner)는 멈추면 「멈춘 화면」으로 읽혀 계속 돈다 */
+  .cherrie-root :not(.cherrie-spinner), .cherrie-root ::before, .cherrie-root ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  .cherrie-skeleton::after { display: none; }
   /* 토큰을 쓰지 않고 자리를 옮기는 전환: 미끄러지지 않고 바로 옮긴다 */
-  .ui-switch__track::after { transition-property: background-color; }
-  .ui-segmented[data-ready] > .ui-segmented__thumb { transition: none; }
-  .ui-slider__input:active::-webkit-slider-thumb { transform: none; }
-  .ui-slider__input:active::-moz-range-thumb { transform: none; }
+  .cherrie-switch__track::after { transition-property: background-color; }
+  .cherrie-segmented[data-ready] > .cherrie-segmented__thumb { transition: none; }
+  .cherrie-slider__input:active::-webkit-slider-thumb { transform: none; }
+  .cherrie-slider__input:active::-moz-range-thumb { transform: none; }
   /* 눌림 줄어듦도 없앤다. 토큰이 1이 되어 이미 줄지 않지만, 제품 CSS 가 배율을 숫자로 덮어도 줄지 않게 !important 로 둔다 */
-  .ui-btn:active, .ui-toggle-button:active, .ui-segmented__item:active, .ui-tag--filter:active { scale: 1 !important; }
+  .cherrie-btn:active, .cherrie-toggle-button:active, .cherrie-segmented__item:active, .cherrie-tag--filter:active { scale: 1 !important; }
 }

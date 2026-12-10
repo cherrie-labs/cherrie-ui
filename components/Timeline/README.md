@@ -11,14 +11,14 @@
 ## 마크업
 
 ```html
-<ol class="ui-timeline">
-  <li class="ui-timeline__item ui-timeline__item--success">
-    <span class="ui-timeline__dot"></span>
-    <div class="ui-timeline__body">
-      <time class="ui-timeline__time">10-15 16:46</time>
-      <p class="ui-timeline__title">승인 완료</p>
-      <p class="ui-timeline__desc">결제가 정상 처리되었습니다.</p>
-      <span class="ui-timeline__who"><span class="ui-avatar ui-avatar--sm">김</span>김서연</span>
+<ol class="cherrie-timeline">
+  <li class="cherrie-timeline__item cherrie-timeline__item--success">
+    <span class="cherrie-timeline__dot"></span>
+    <div class="cherrie-timeline__body">
+      <time class="cherrie-timeline__time">10-15 16:46</time>
+      <p class="cherrie-timeline__title">승인 완료</p>
+      <p class="cherrie-timeline__desc">결제가 정상 처리되었습니다.</p>
+      <span class="cherrie-timeline__who"><span class="cherrie-avatar cherrie-avatar--sm">김</span>김서연</span>
     </div>
   </li>
 </ol>
@@ -27,7 +27,7 @@
 - 점 색: `--success` · `--info` · `--warning` · `--danger`, 없으면 중립. 뜻은 상태 색 표를 따른다.
 - 진행 중인 항목은 `aria-current="step"`이다. 점이 속 빈 링이 된다.
 - 시각은 한 제품 안에서 한 꼴(`10-15 16:46`)로 쓴다.
-- 사람은 `Avatar`의 `ui-avatar ui-avatar--sm`을 재사용한다.
+- 사람은 `Avatar`의 `cherrie-avatar cherrie-avatar--sm`을 재사용한다.
 
 ## 움직임
 
@@ -45,14 +45,14 @@
 - 최신이 위인지 아래인지 한 목록 안에서 통일한다.
 
 ```html
-<ol class="ui-timeline" style="inline-size: min(100%, 260px)">
-  <li class="ui-timeline__item ui-timeline__item--success">
-    <span class="ui-timeline__dot"></span>
-    <div class="ui-timeline__body"><time class="ui-timeline__time">10-15 16:46</time><p class="ui-timeline__title">승인 완료</p></div>
+<ol class="cherrie-timeline" style="inline-size: min(100%, 260px)">
+  <li class="cherrie-timeline__item cherrie-timeline__item--success">
+    <span class="cherrie-timeline__dot"></span>
+    <div class="cherrie-timeline__body"><time class="cherrie-timeline__time">10-15 16:46</time><p class="cherrie-timeline__title">승인 완료</p></div>
   </li>
-  <li class="ui-timeline__item ui-timeline__item--danger">
-    <span class="ui-timeline__dot"></span>
-    <div class="ui-timeline__body"><time class="ui-timeline__time">10-15 14:02</time><p class="ui-timeline__title">결제 실패</p></div>
+  <li class="cherrie-timeline__item cherrie-timeline__item--danger">
+    <span class="cherrie-timeline__dot"></span>
+    <div class="cherrie-timeline__body"><time class="cherrie-timeline__time">10-15 14:02</time><p class="cherrie-timeline__title">결제 실패</p></div>
   </li>
 </ol>
 ```
@@ -63,18 +63,18 @@
 - 데이터를 읽는 표를 타임라인으로 바꾸지 않는다.
 
 ```html
-<ol class="ui-timeline" style="inline-size: min(100%, 260px)">
-  <li class="ui-timeline__item">
-    <span class="ui-timeline__dot"></span>
-    <div class="ui-timeline__body"><time class="ui-timeline__time">10-14 09:10</time><p class="ui-timeline__title">주문 접수</p></div>
+<ol class="cherrie-timeline" style="inline-size: min(100%, 260px)">
+  <li class="cherrie-timeline__item">
+    <span class="cherrie-timeline__dot"></span>
+    <div class="cherrie-timeline__body"><time class="cherrie-timeline__time">10-14 09:10</time><p class="cherrie-timeline__title">주문 접수</p></div>
   </li>
-  <li class="ui-timeline__item ui-timeline__item--success">
-    <span class="ui-timeline__dot"></span>
-    <div class="ui-timeline__body"><time class="ui-timeline__time">10-15 16:46</time><p class="ui-timeline__title">승인 완료</p></div>
+  <li class="cherrie-timeline__item cherrie-timeline__item--success">
+    <span class="cherrie-timeline__dot"></span>
+    <div class="cherrie-timeline__body"><time class="cherrie-timeline__time">10-15 16:46</time><p class="cherrie-timeline__title">승인 완료</p></div>
   </li>
-  <li class="ui-timeline__item">
-    <span class="ui-timeline__dot"></span>
-    <div class="ui-timeline__body"><time class="ui-timeline__time">10-15 10:20</time><p class="ui-timeline__title">검토 시작</p></div>
+  <li class="cherrie-timeline__item">
+    <span class="cherrie-timeline__dot"></span>
+    <div class="cherrie-timeline__body"><time class="cherrie-timeline__time">10-15 10:20</time><p class="cherrie-timeline__title">검토 시작</p></div>
   </li>
 </ol>
 ```

@@ -9,60 +9,60 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; min-height: 100vh; padding: var(--space-16); background: var(--bg); }
-  .pv-page { max-width: 520px; margin-inline: auto; display: grid; gap: var(--space-8); font: 400 14px/22px var(--font-sans); color: var(--text-2); }
-  .pv-page h1 { margin: 0; font: 600 20px/28px var(--font-display); color: var(--text); }
+  body { margin: 0; min-height: 100vh; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-page { max-width: 520px; margin-inline: auto; display: grid; gap: var(--cherrie-space-8); font: 400 14px/22px var(--cherrie-font-sans); color: var(--cherrie-text-2); }
+  .pv-page h1 { margin: 0; font: 600 20px/28px var(--cherrie-font-display); color: var(--cherrie-text); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/ChatPanel.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-page"><h1>개발 현황</h1><p>오른쪽 아래 단추로 대화창을 열고 닫는다. 열려 있어도 이 화면은 그대로 쓸 수 있다.</p></div>
 
-<button type="button" class="ui-chat-launcher" data-ui="chat-launcher" aria-controls="ask" aria-expanded="true" data-example="여는 단추와 대화창" data-example-with="ask" data-example-note="여는 단추의 aria-controls 가 대화창 id 를 가리킨다. 창이 열려 있어도 뒤 화면은 그대로 쓸 수 있다(aria-modal=&quot;false&quot;)"><span class="ui-avatar ui-avatar--sm" aria-hidden="true"><i class="ui-icon" data-icon="sparkle" data-weight="fill"></i></span> 물어보기</button>
+<button type="button" class="cherrie-chat-launcher" data-cherrie="chat-launcher" aria-controls="ask" aria-expanded="true" data-example="여는 단추와 대화창" data-example-with="ask" data-example-note="여는 단추의 aria-controls 가 대화창 id 를 가리킨다. 창이 열려 있어도 뒤 화면은 그대로 쓸 수 있다(aria-modal=&quot;false&quot;)"><span class="cherrie-avatar cherrie-avatar--sm" aria-hidden="true"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span> 물어보기</button>
 
-<section class="ui-chat-panel" id="ask" data-ui="chat-panel" role="dialog" aria-modal="false" aria-labelledby="ask-t">
-  <header class="ui-chat-panel__head">
-    <span class="ui-avatar ui-avatar--sm" aria-hidden="true"><i class="ui-icon" data-icon="sparkle" data-weight="fill"></i></span>
-    <h2 class="ui-chat-panel__title" id="ask-t">도우미에게 묻기<span class="ui-chat-panel__sub">이 화면의 자료로만 답합니다</span></h2>
-    <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
+<section class="cherrie-chat-panel" id="ask" data-cherrie="chat-panel" role="dialog" aria-modal="false" aria-labelledby="ask-t">
+  <header class="cherrie-chat-panel__head">
+    <span class="cherrie-avatar cherrie-avatar--sm" aria-hidden="true"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span>
+    <h2 class="cherrie-chat-panel__title" id="ask-t">도우미에게 묻기<span class="cherrie-chat-panel__sub">이 화면의 자료로만 답합니다</span></h2>
+    <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" data-cherrie-close aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button>
   </header>
-  <div class="ui-chat" data-ui="chat" role="log" aria-live="polite" aria-label="대화" id="pv-ask-log">
-    <div class="ui-chat__intro">
+  <div class="cherrie-chat" data-cherrie="chat" role="log" aria-live="polite" aria-label="대화" id="pv-ask-log">
+    <div class="cherrie-chat__intro">
       <p>막힌 곳, 할 일, 기획서에 대해 물어보세요. 모르는 것은 모른다고 답합니다.</p>
-      <div class="ui-chat__suggest">
-        <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-chat-suggest>기획 결정을 기다리는 요구는?</button>
-        <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-chat-suggest>이번 주에 끝난 할 일은?</button>
+      <div class="cherrie-chat__suggest">
+        <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-chat-suggest>기획 결정을 기다리는 요구는?</button>
+        <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-chat-suggest>이번 주에 끝난 할 일은?</button>
       </div>
     </div>
   </div>
-  <div class="ui-chat-panel__foot">
-    <form class="ui-composer" data-ui="composer">
-      <textarea class="ui-composer__input" rows="1" placeholder="무엇이든 물어보세요" aria-label="질문"></textarea>
-      <div class="ui-composer__bar"><div class="ui-composer__tools"></div>
-        <button type="submit" class="ui-btn ui-btn--primary ui-btn--sm ui-btn--icon ui-composer__send" aria-label="보내기"><i class="ui-icon" data-icon="arrow-up"></i></button>
-        <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-composer__stop">멈추기</button>
+  <div class="cherrie-chat-panel__foot">
+    <form class="cherrie-composer" data-cherrie="composer">
+      <textarea class="cherrie-composer__input" rows="1" placeholder="무엇이든 물어보세요" aria-label="질문"></textarea>
+      <div class="cherrie-composer__bar"><div class="cherrie-composer__tools"></div>
+        <button type="submit" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send" aria-label="보내기"><i class="cherrie-icon" data-icon="arrow-up"></i></button>
+        <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
       </div>
     </form>
   </div>
 </section>
 <script>
-document.addEventListener("ui-composer:send", e => {
+document.addEventListener("cherrie-composer:send", e => {
   const list = document.getElementById("pv-ask-log"), comp = e.target;
-  const intro = list.querySelector(".ui-chat__intro"); if (intro) intro.remove();
-  Armatura.chat.append(list, { mine: true, text: e.detail.text, time: "14:25" });
-  Armatura.composer.setStreaming(comp, true);
-  const m = Armatura.chat.append(list, { author: "도우미", time: "14:25", text: "" });
-  const t = m.querySelector(".ui-chat__text"), words = "미리보기라 실제 자료를 읽지는 않습니다. 답은 이렇게 한 글자씩 흘러나옵니다.".split(" ");
+  const intro = list.querySelector(".cherrie-chat__intro"); if (intro) intro.remove();
+  Cherrie.chat.append(list, { mine: true, text: e.detail.text, time: "14:25" });
+  Cherrie.composer.setStreaming(comp, true);
+  const m = Cherrie.chat.append(list, { author: "도우미", time: "14:25", text: "" });
+  const t = m.querySelector(".cherrie-chat__text"), words = "미리보기라 실제 자료를 읽지는 않습니다. 답은 이렇게 한 글자씩 흘러나옵니다.".split(" ");
   let i = 0;
-  const caret = document.createElement("span"); caret.className = "ui-chat__caret"; t.appendChild(caret);
+  const caret = document.createElement("span"); caret.className = "cherrie-chat__caret"; t.appendChild(caret);
   const timer = setInterval(() => {
-    if (i >= words.length) { clearInterval(timer); caret.remove(); Armatura.composer.setStreaming(comp, false); return; }
+    if (i >= words.length) { clearInterval(timer); caret.remove(); Cherrie.composer.setStreaming(comp, false); return; }
     caret.before(document.createTextNode((i ? " " : "") + words[i++]));
   }, 140);
-  comp.addEventListener("ui-composer:stop", function stop() { clearInterval(timer); caret.remove(); Armatura.composer.setStreaming(comp, false); comp.removeEventListener("ui-composer:stop", stop); });
+  comp.addEventListener("cherrie-composer:stop", function stop() { clearInterval(timer); caret.remove(); Cherrie.composer.setStreaming(comp, false); comp.removeEventListener("cherrie-composer:stop", stop); });
 });
 </script>
 </body>

@@ -25,7 +25,7 @@ PREVIEW = """<!-- @dsCard group="Templates" height=800 page -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>body {{ margin: 0; }}</style>
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <a href="#top">위로</a><a href="https://example.com/x">바깥</a>
 <script src="../../examples/sample-site/shared/images.js"></script>
 <script>const tpl = p => `<img src="${{p.src}}">`;</script>
@@ -90,11 +90,11 @@ class TemplateCode(unittest.TestCase):
     def test_examples_come_from_docs(self):
         comps = [{"name": "Button", "group": "Actions"}]
         # 그림만 보이는 묶음(figure)은 따라 쓸 코드가 없어 빠진다
-        docs = {"Button": {"examples": [{"name": "변형", "title": "변형", "source": "<button class=\"ui-btn\">저장</button>"},
+        docs = {"Button": {"examples": [{"name": "변형", "title": "변형", "source": "<button class=\"cherrie-btn\">저장</button>"},
                                         {"name": "눌린 모양", "title": "눌린 모양", "source": "", "figure": True}]}}
         data = playground.build([], comps, docs, self.root, {"Actions": "동작"})
         self.assertEqual(data["examples"], [{"component": "Button", "group": "동작", "name": "변형", "title": "변형",
-                                             "source": "<button class=\"ui-btn\">저장</button>"}])
+                                             "source": "<button class=\"cherrie-btn\">저장</button>"}])
 
 
 class PreviewAssets(unittest.TestCase):

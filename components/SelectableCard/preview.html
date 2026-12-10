@@ -9,52 +9,52 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-24); }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-stack { display: grid; gap: var(--cherrie-space-24); }
+  .pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); margin-bottom: var(--cherrie-space-8); }
 
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
-  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/SelectableCard.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-stack">
   <section data-example="라디오 카드">
     <div class="pv-cap">라디오 카드 (하나) — 누르거나 방향키로 고른다.</div>
-    <fieldset class="ui-selectable-card-group">
+    <fieldset class="cherrie-selectable-card-group">
       <legend>요금제</legend>
-      <label class="ui-selectable-card"><input class="ui-selectable-card__input" type="radio" name="plan" value="기본">
-        <span class="ui-selectable-card__body"><span class="ui-selectable-card__head">기본</span><span class="ui-selectable-card__price">무료</span><span class="ui-selectable-card__desc">개인이 가볍게 써 보는 요금제입니다.</span></span><span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label>
-      <label class="ui-selectable-card"><input class="ui-selectable-card__input" type="radio" name="plan" value="팀" checked>
-        <span class="ui-selectable-card__body"><span class="ui-selectable-card__head">팀 <span class="ui-badge ui-badge--accent">추천</span></span><span class="ui-selectable-card__price">9,000원<small> / 월</small></span><span class="ui-selectable-card__desc">여럿이 함께 일하는 팀을 위한 요금제입니다.</span></span><span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label>
-      <label class="ui-selectable-card"><input class="ui-selectable-card__input" type="radio" name="plan" value="기업" disabled>
-        <span class="ui-selectable-card__body"><span class="ui-selectable-card__head">기업</span><span class="ui-selectable-card__price">문의</span><span class="ui-selectable-card__desc">지금은 선택할 수 없습니다.</span></span><span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label>
+      <label class="cherrie-selectable-card"><input class="cherrie-selectable-card__input" type="radio" name="plan" value="기본">
+        <span class="cherrie-selectable-card__body"><span class="cherrie-selectable-card__head">기본</span><span class="cherrie-selectable-card__price">무료</span><span class="cherrie-selectable-card__desc">개인이 가볍게 써 보는 요금제입니다.</span></span><span class="cherrie-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label>
+      <label class="cherrie-selectable-card"><input class="cherrie-selectable-card__input" type="radio" name="plan" value="팀" checked>
+        <span class="cherrie-selectable-card__body"><span class="cherrie-selectable-card__head">팀 <span class="cherrie-badge cherrie-badge--accent">추천</span></span><span class="cherrie-selectable-card__price">9,000원<small> / 월</small></span><span class="cherrie-selectable-card__desc">여럿이 함께 일하는 팀을 위한 요금제입니다.</span></span><span class="cherrie-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label>
+      <label class="cherrie-selectable-card"><input class="cherrie-selectable-card__input" type="radio" name="plan" value="기업" disabled>
+        <span class="cherrie-selectable-card__body"><span class="cherrie-selectable-card__head">기업</span><span class="cherrie-selectable-card__price">문의</span><span class="cherrie-selectable-card__desc">지금은 선택할 수 없습니다.</span></span><span class="cherrie-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label>
     </fieldset>
   </section>
   <section data-example="체크 카드">
     <div class="pv-cap">체크 카드 (여럿) — 배송 방법</div>
-    <fieldset class="ui-selectable-card-group">
+    <fieldset class="cherrie-selectable-card-group">
       <legend>받을 방법을 모두 고르세요</legend>
-      <label class="ui-selectable-card ui-selectable-card--check"><input class="ui-selectable-card__input" type="checkbox" name="ship" value="택배" checked>
-        <span class="ui-selectable-card__body"><span class="ui-selectable-card__head"><i class="ui-icon" data-icon="archive"></i>택배</span><span class="ui-selectable-card__desc">1~2일 안에 문 앞까지 갑니다. 3,000원</span></span><span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label>
-      <label class="ui-selectable-card ui-selectable-card--check"><input class="ui-selectable-card__input" type="checkbox" name="ship" value="매장 수령">
-        <span class="ui-selectable-card__body"><span class="ui-selectable-card__head"><i class="ui-icon" data-icon="house"></i>매장 수령</span><span class="ui-selectable-card__desc">가까운 매장에서 직접 받습니다. 무료</span></span><span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label>
+      <label class="cherrie-selectable-card cherrie-selectable-card--check"><input class="cherrie-selectable-card__input" type="checkbox" name="ship" value="택배" checked>
+        <span class="cherrie-selectable-card__body"><span class="cherrie-selectable-card__head"><i class="cherrie-icon" data-icon="archive"></i>택배</span><span class="cherrie-selectable-card__desc">1~2일 안에 문 앞까지 갑니다. 3,000원</span></span><span class="cherrie-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label>
+      <label class="cherrie-selectable-card cherrie-selectable-card--check"><input class="cherrie-selectable-card__input" type="checkbox" name="ship" value="매장 수령">
+        <span class="cherrie-selectable-card__body"><span class="cherrie-selectable-card__head"><i class="cherrie-icon" data-icon="house"></i>매장 수령</span><span class="cherrie-selectable-card__desc">가까운 매장에서 직접 받습니다. 무료</span></span><span class="cherrie-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label>
     </fieldset>
   </section>
   <section data-example="고른 값 읽기" data-example-note="카드 안 input 이 폼 값이다. change 이벤트에서 :checked 를 읽는다">
     <div class="pv-cap">고른 값 읽기 — 카드를 바꾸면 아래 줄이 바뀐다</div>
-    <fieldset class="ui-selectable-card-group" id="billing">
+    <fieldset class="cherrie-selectable-card-group" id="billing">
       <legend>결제 주기</legend>
-      <label class="ui-selectable-card"><input class="ui-selectable-card__input" type="radio" name="billing" value="매월" checked>
-        <span class="ui-selectable-card__body"><span class="ui-selectable-card__head">매월</span><span class="ui-selectable-card__desc">달마다 결제하고 언제든 멈춥니다.</span></span><span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label>
-      <label class="ui-selectable-card"><input class="ui-selectable-card__input" type="radio" name="billing" value="매년">
-        <span class="ui-selectable-card__body"><span class="ui-selectable-card__head">매년</span><span class="ui-selectable-card__desc">한 해치를 한 번에 결제합니다.</span></span><span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label>
+      <label class="cherrie-selectable-card"><input class="cherrie-selectable-card__input" type="radio" name="billing" value="매월" checked>
+        <span class="cherrie-selectable-card__body"><span class="cherrie-selectable-card__head">매월</span><span class="cherrie-selectable-card__desc">달마다 결제하고 언제든 멈춥니다.</span></span><span class="cherrie-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label>
+      <label class="cherrie-selectable-card"><input class="cherrie-selectable-card__input" type="radio" name="billing" value="매년">
+        <span class="cherrie-selectable-card__body"><span class="cherrie-selectable-card__head">매년</span><span class="cherrie-selectable-card__desc">한 해치를 한 번에 결제합니다.</span></span><span class="cherrie-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label>
     </fieldset>
-    <p class="ui-text ui-text--sm ui-text--muted" id="billing-picked" aria-live="polite"></p>
+    <p class="cherrie-text cherrie-text--sm cherrie-text--muted" id="billing-picked" aria-live="polite"></p>
     <script data-example-script>
     (() => {
       const group = document.getElementById("billing"), out = document.getElementById("billing-picked");
@@ -65,6 +65,6 @@
     </script>
   </section>
 </div>
-<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--gap-section);min-width:0" data-example="consumer 프리셋 아래"><p class="pv-cap" style="margin:0">consumer 프리셋 아래 · 고른 카드는 2px 잉크(check-fill) 테두리다. 체리는 상점의 주 단추 같은 작은 포인트에만 쓴다</p><fieldset class="ui-selectable-card-group" data-preset="consumer"><legend class="ui-sr-only">크기</legend><label class="ui-selectable-card"><input class="ui-selectable-card__input" type="radio" name="consumer-sc" value="18cm" checked><span class="ui-selectable-card__body"><span class="ui-selectable-card__head">18cm</span><span class="ui-selectable-card__price">32,000원</span></span><span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label><label class="ui-selectable-card"><input class="ui-selectable-card__input" type="radio" name="consumer-sc" value="24cm"><span class="ui-selectable-card__body"><span class="ui-selectable-card__head">24cm</span><span class="ui-selectable-card__price">42,000원</span></span><span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label></fieldset></section></div><!-- /pv-v2 -->
+<div class="pv-v2-wrap" style="padding:0 0 var(--cherrie-space-24)"><section class="pv-v2" style="display:grid;gap:var(--cherrie-space-8);margin-top:var(--cherrie-gap-section);min-width:0" data-example="consumer 프리셋 아래"><p class="pv-cap" style="margin:0">consumer 프리셋 아래 · 고른 카드는 2px 잉크(check-fill) 테두리다. 체리는 상점의 주 단추 같은 작은 포인트에만 쓴다</p><fieldset class="cherrie-selectable-card-group" data-preset="consumer"><legend class="cherrie-sr-only">크기</legend><label class="cherrie-selectable-card"><input class="cherrie-selectable-card__input" type="radio" name="consumer-sc" value="18cm" checked><span class="cherrie-selectable-card__body"><span class="cherrie-selectable-card__head">18cm</span><span class="cherrie-selectable-card__price">32,000원</span></span><span class="cherrie-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label><label class="cherrie-selectable-card"><input class="cherrie-selectable-card__input" type="radio" name="consumer-sc" value="24cm"><span class="cherrie-selectable-card__body"><span class="cherrie-selectable-card__head">24cm</span><span class="cherrie-selectable-card__price">42,000원</span></span><span class="cherrie-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label></fieldset></section></div><!-- /pv-v2 -->
 </body>
 </html>

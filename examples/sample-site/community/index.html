@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-density="regular" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="regular" data-cherrie-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,17 +14,17 @@
 <link rel="alternate" type="text/plain" href="../../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root" data-page="index">
+<body class="cherrie-root" data-page="index">
 <div data-shell="top"></div>
-<main class="ui-page" id="main">
+<main class="cherrie-page" id="main">
   <div id="view">
-    <div class="ui-stack ui-stack--block" aria-hidden="true">
-      <span class="ui-skeleton ui-skeleton--title"></span>
-      <span class="ui-skeleton ui-skeleton--text"></span>
-      <span class="ui-skeleton ui-skeleton--block"></span>
-      <span class="ui-skeleton ui-skeleton--block"></span>
+    <div class="cherrie-stack cherrie-stack--block" aria-hidden="true">
+      <span class="cherrie-skeleton cherrie-skeleton--title"></span>
+      <span class="cherrie-skeleton cherrie-skeleton--text"></span>
+      <span class="cherrie-skeleton cherrie-skeleton--block"></span>
+      <span class="cherrie-skeleton cherrie-skeleton--block"></span>
     </div>
-    <span class="ui-sr-only">불러오는 중</span>
+    <span class="cherrie-sr-only">불러오는 중</span>
   </div>
 </main>
 <footer class="app-footer" data-shell="foot"></footer>
@@ -39,7 +39,7 @@
 <script src="assets/app.js"></script>
 <script>
 App.boot((data, view) => {
-  const F = Armatura.format, esc = App.esc, P = App.params;
+  const F = Cherrie.format, esc = App.esc, P = App.params;
   const PAGE = 15;
   const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
   const boardIds = data.boards.map(b => b.id);
@@ -62,12 +62,12 @@ App.boot((data, view) => {
   })));
 
   view.innerHTML =
-    `<div class="ui-stack ui-stack--section"><div class="ui-heading-group"><div class="ui-heading-row"><h1 class="ui-heading ui-heading--1">마실 게시판</h1><div class="ui-heading-row__actions"><a class="ui-btn ui-btn--primary" id="write-link" href="write.html"><i class="ui-icon" data-icon="pencil-simple"></i>글쓰기</a></div></div><p class="ui-heading__desc">자전거·사진·텃밭·걷기 모임이 함께 쓰는 동네 게시판입니다. 사람과 글은 모두 예시 데이터입니다.</p></div><div class="ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top"><div class="ui-grid__span-8 ui-stack ui-stack--block"><div class="ui-tabs" data-ui="tabs" id="boards"><div class="ui-tabs__list" role="tablist" aria-label="게시판">${tabs.map(t => {
+    `<div class="cherrie-stack cherrie-stack--section"><div class="cherrie-heading-group"><div class="cherrie-heading-row"><h1 class="cherrie-heading cherrie-heading--1">마실 게시판</h1><div class="cherrie-heading-row__actions"><a class="cherrie-btn cherrie-btn--primary" id="write-link" href="write.html"><i class="cherrie-icon" data-icon="pencil-simple"></i>글쓰기</a></div></div><p class="cherrie-heading__desc">자전거·사진·텃밭·걷기 모임이 함께 쓰는 동네 게시판입니다. 사람과 글은 모두 예시 데이터입니다.</p></div><div class="cherrie-grid cherrie-grid--12 cherrie-grid--gap-section cherrie-grid--top"><div class="cherrie-grid__span-8 cherrie-stack cherrie-stack--block"><div class="cherrie-tabs" data-cherrie="tabs" id="boards"><div class="cherrie-tabs__list" role="tablist" aria-label="게시판">${tabs.map(t => {
   const on = t.id === state.board;
-  return `<button type="button" class="ui-tabs__tab" role="tab" id="tab-${t.id}" aria-selected="${on}" aria-controls="board-panel"${on ? "" : ' tabindex="-1"'}>${esc(t.name)}${t.n ? ` <span class="ui-badge ui-badge--count" aria-label="글 ${t.n}개">${F.number(t.n)}</span>` : ""}</button>`;
-}).join("")}</div><div class="ui-tabs__panel" role="tabpanel" id="board-panel" aria-labelledby="tab-${state.board}"><div class="ui-stack ui-stack--block"><p class="ui-text ui-text--sm ui-text--muted" id="board-desc"></p><div class="ui-cluster ui-cluster--block ui-cluster--bottom app-tools"${data.posts.length ? "" : " hidden"}><form class="ui-field app-search" role="search" id="search"><label class="ui-field__label" for="q">글 찾기</label><div class="ui-input-wrap"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input" id="q" type="search" placeholder="제목이나 본문의 낱말" value="${esc(state.q)}"></div></form><div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="정렬" id="sort"><span class="ui-segmented__thumb" aria-hidden="true"></span><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="sort" value="new"${state.sort === "new" ? " checked" : ""}><span>최신</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="sort" value="hot"${state.sort === "hot" ? " checked" : ""}><span>인기</span></label></div></div><div id="list"></div><p class="ui-sr-only" aria-live="polite" id="live"></p></div></div></div></div><aside class="ui-grid__span-4 ui-stack ui-stack--block app-aside" aria-label="모임 일정"><section class="ui-section" aria-labelledby="t-events"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="t-events">다가오는 모임</h2><span class="ui-section__count">${data.events.length}</span></div><p class="ui-section__desc">모임 말머리 글에서 날짜가 남은 것만 모았습니다.</p></div></div>${data.events.length ? `<ul class="ui-list ui-list--divided ui-list--card">${data.events.map(p => {
+  return `<button type="button" class="cherrie-tabs__tab" role="tab" id="tab-${t.id}" aria-selected="${on}" aria-controls="board-panel"${on ? "" : ' tabindex="-1"'}>${esc(t.name)}${t.n ? ` <span class="cherrie-badge cherrie-badge--count" aria-label="글 ${t.n}개">${F.number(t.n)}</span>` : ""}</button>`;
+}).join("")}</div><div class="cherrie-tabs__panel" role="tabpanel" id="board-panel" aria-labelledby="tab-${state.board}"><div class="cherrie-stack cherrie-stack--block"><p class="cherrie-text cherrie-text--sm cherrie-text--muted" id="board-desc"></p><div class="cherrie-cluster cherrie-cluster--block cherrie-cluster--bottom app-tools"${data.posts.length ? "" : " hidden"}><form class="cherrie-field app-search" role="search" id="search"><label class="cherrie-field__label" for="q">글 찾기</label><div class="cherrie-input-wrap"><i class="cherrie-icon" data-icon="magnifying-glass"></i><input class="cherrie-input" id="q" type="search" placeholder="제목이나 본문의 낱말" value="${esc(state.q)}"></div></form><div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="정렬" id="sort"><span class="cherrie-segmented__thumb" aria-hidden="true"></span><label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="sort" value="new"${state.sort === "new" ? " checked" : ""}><span>최신</span></label><label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="sort" value="hot"${state.sort === "hot" ? " checked" : ""}><span>인기</span></label></div></div><div id="list"></div><p class="cherrie-sr-only" aria-live="polite" id="live"></p></div></div></div></div><aside class="cherrie-grid__span-4 cherrie-stack cherrie-stack--block app-aside" aria-label="모임 일정"><section class="cherrie-section" aria-labelledby="t-events"><div class="cherrie-section__header"><div class="cherrie-section__heading"><div class="cherrie-section__titleline"><h2 class="cherrie-section__title" id="t-events">다가오는 모임</h2><span class="cherrie-section__count">${data.events.length}</span></div><p class="cherrie-section__desc">모임 말머리 글에서 날짜가 남은 것만 모았습니다.</p></div></div>${data.events.length ? `<ul class="cherrie-list cherrie-list--divided cherrie-list--card">${data.events.map(p => {
           const full = p.ev.joined >= p.ev.cap;
-          return `<li><a class="ui-list__row" href="thread.html?id=${p.id}"><span class="ui-list__body"><span class="ui-list__title app-clamp">${esc(p.title)}</span><span class="ui-list__description">${evDay(p.ev.start)} ${p.ev.at} · ${esc(p.ev.place)}</span></span><span class="ui-list__meta">${full ? App.statusBadge("마감") : `${p.ev.joined}/${p.ev.cap}명`}</span></a></li>`;
+          return `<li><a class="cherrie-list__row" href="thread.html?id=${p.id}"><span class="cherrie-list__body"><span class="cherrie-list__title app-clamp">${esc(p.title)}</span><span class="cherrie-list__description">${evDay(p.ev.start)} ${p.ev.at} · ${esc(p.ev.place)}</span></span><span class="cherrie-list__meta">${full ? App.statusBadge("마감") : `${p.ev.joined}/${p.ev.cap}명`}</span></a></li>`;
         }).join("")}</ul>` : App.emptyState({ compact: true, icon: "calendar-blank", title: "잡힌 모임이 없습니다", text: "모임 말머리로 글을 쓰면 여기에 날짜순으로 모입니다." })}</section></aside></div></div>`;
 
   const list = document.getElementById("list"), live = document.getElementById("live");
@@ -101,24 +101,24 @@ App.boot((data, view) => {
       /* 쪽 머리에 주 단추 「글쓰기」가 있어 빈 상태에는 단추를 두지 않는다(같은 화면에 주 단추는 하나) */
       html = App.emptyState({ icon: "chat-circle", title: "아직 올라온 글이 없습니다", text: "게시판을 막 열었습니다. 모임 일정이나 동네 소식으로 첫 글을 남겨 주세요." });
     } else {
-      if (q) html += `<p class="ui-text ui-text--sm ui-text--muted">「${esc(state.q)}」 찾은 글 ${F.number(rows.length)}개</p>`;
+      if (q) html += `<p class="cherrie-text cherrie-text--sm cherrie-text--muted">「${esc(state.q)}」 찾은 글 ${F.number(rows.length)}개</p>`;
       if (pins.length || shown.length) {
-        html += `<ul class="ui-list ui-list--divided ui-list--card app-posts" aria-label="글 목록">${pins.map(p => App.postRow(data, p)).join("")}${shown.map(p => App.postRow(data, p, { board: state.board === "all" })).join("")}</ul>`;
+        html += `<ul class="cherrie-list cherrie-list--divided cherrie-list--card app-posts" aria-label="글 목록">${pins.map(p => App.postRow(data, p)).join("")}${shown.map(p => App.postRow(data, p, { board: state.board === "all" })).join("")}</ul>`;
       }
       if (!rows.length) {
         html += q ? App.emptyState({ compact: true, icon: "magnifying-glass", title: "찾는 글이 없습니다", text: "낱말을 줄이거나 다른 게시판에서 찾아 보세요.",
-            action: '<button type="button" class="ui-btn ui-btn--secondary" id="clear-q">검색어 지우기</button>' })
-          : App.emptyState({ compact: true, icon: "chat-circle", title: "이 게시판에는 아직 글이 없습니다", text: "첫 글을 남겨 주세요.", action: `<a class="ui-btn ui-btn--secondary" href="write.html?board=${state.board}">이 게시판에 글쓰기</a>` });
+            action: '<button type="button" class="cherrie-btn cherrie-btn--secondary" id="clear-q">검색어 지우기</button>' })
+          : App.emptyState({ compact: true, icon: "chat-circle", title: "이 게시판에는 아직 글이 없습니다", text: "첫 글을 남겨 주세요.", action: `<a class="cherrie-btn cherrie-btn--secondary" href="write.html?board=${state.board}">이 게시판에 글쓰기</a>` });
       }
-      if (pages > 1) html += `<nav class="ui-pagination" data-ui="pagination" data-total="${pages}" data-page="${state.page}" aria-label="쪽 넘김" id="pager"></nav>`;
+      if (pages > 1) html += `<nav class="cherrie-pagination" data-cherrie="pagination" data-total="${pages}" data-page="${state.page}" aria-label="쪽 넘김" id="pager"></nav>`;
     }
     /* 목록·빈 상태·쪽 넘김은 한 덩어리 묶음(gap-block)으로 쌓는다. 형제로 바로 두면 쪽 넘김이 목록 상자 테두리에 0px 로 붙는다 */
-    list.innerHTML = `<div class="ui-stack ui-stack--block">${html}</div>`;
+    list.innerHTML = `<div class="cherrie-stack cherrie-stack--block">${html}</div>`;
     App.keepScenario(list);
     const clear = document.getElementById("clear-q");
     if (clear) clear.addEventListener("click", () => { state.q = ""; document.getElementById("q").value = ""; state.page = 1; draw(true); document.getElementById("q").focus(); });
     const pager = document.getElementById("pager");
-    if (pager) pager.addEventListener("ui-pagination:change", e => {
+    if (pager) pager.addEventListener("cherrie-pagination:change", e => {
       state.page = e.detail.page;
       draw(true);
       tabsEl.scrollIntoView({ block: "start" });
@@ -127,18 +127,18 @@ App.boot((data, view) => {
     syncUrl();
   }
 
-  tabsEl.addEventListener("ui-tabs:change", e => {
+  tabsEl.addEventListener("cherrie-tabs:change", e => {
     state.board = e.detail.tab.id.replace("tab-", "");
     state.page = 1;
     panel.setAttribute("aria-labelledby", e.detail.tab.id);
     draw(true);
   });
-  document.getElementById("sort").addEventListener("ui-segmented:change", e => { state.sort = e.detail.value; state.page = 1; draw(true); });
+  document.getElementById("sort").addEventListener("cherrie-segmented:change", e => { state.sort = e.detail.value; state.page = 1; draw(true); });
   document.getElementById("search").addEventListener("submit", e => { e.preventDefault(); state.q = document.getElementById("q").value.trim(); state.page = 1; draw(true); });
   document.getElementById("q").addEventListener("search", e => { if (!e.target.value) { state.q = ""; state.page = 1; draw(true); } });
 
   draw(false);
-}, { errorTitle: "글 목록을 불러오지 못했습니다", errorHeader: '<div class="ui-heading-group"><div class="ui-heading-row"><h1 class="ui-heading ui-heading--1">마실 게시판</h1><div class="ui-heading-row__actions"><a class="ui-btn ui-btn--primary" href="write.html"><i class="ui-icon" data-icon="pencil-simple"></i>글쓰기</a></div></div><p class="ui-heading__desc">자전거·사진·텃밭·걷기 모임이 함께 쓰는 동네 게시판입니다. 사람과 글은 모두 예시 데이터입니다.</p></div>' });
+}, { errorTitle: "글 목록을 불러오지 못했습니다", errorHeader: '<div class="cherrie-heading-group"><div class="cherrie-heading-row"><h1 class="cherrie-heading cherrie-heading--1">마실 게시판</h1><div class="cherrie-heading-row__actions"><a class="cherrie-btn cherrie-btn--primary" href="write.html"><i class="cherrie-icon" data-icon="pencil-simple"></i>글쓰기</a></div></div><p class="cherrie-heading__desc">자전거·사진·텃밭·걷기 모임이 함께 쓰는 동네 게시판입니다. 사람과 글은 모두 예시 데이터입니다.</p></div>' });
 </script>
 </body>
 </html>

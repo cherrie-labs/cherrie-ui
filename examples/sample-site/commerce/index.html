@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-density="compact" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="compact" data-cherrie-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,22 +15,22 @@
 <link rel="alternate" type="text/plain" href="../../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
-<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell" data-page="index" data-title="오늘 현황">
-  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
-  <div class="ui-app-shell__grid">
-    <div class="ui-app-shell__side" data-shell="side"></div>
-    <header class="ui-app-shell__top" data-shell="top"></header>
-    <main class="ui-app-shell__main" id="main" tabindex="-1">
-      <div class="ui-page">
+<body class="cherrie-root">
+<div class="cherrie-app-shell cherrie-app-shell--rail" data-cherrie="app-shell" data-page="index" data-title="오늘 현황">
+  <a class="cherrie-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="cherrie-app-shell__grid">
+    <div class="cherrie-app-shell__side" data-shell="side"></div>
+    <header class="cherrie-app-shell__top" data-shell="top"></header>
+    <main class="cherrie-app-shell__main" id="main" tabindex="-1">
+      <div class="cherrie-page">
         <div id="banner" hidden></div>
         <div id="view">
-          <div class="ui-stack ui-stack--block" aria-hidden="true">
-            <span class="ui-skeleton ui-skeleton--title"></span>
-            <div class="ui-grid ui-grid--4"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
-            <span class="ui-skeleton ui-skeleton--block"></span>
+          <div class="cherrie-stack cherrie-stack--block" aria-hidden="true">
+            <span class="cherrie-skeleton cherrie-skeleton--title"></span>
+            <div class="cherrie-grid cherrie-grid--4"><span class="cherrie-skeleton cherrie-skeleton--block"></span><span class="cherrie-skeleton cherrie-skeleton--block"></span><span class="cherrie-skeleton cherrie-skeleton--block"></span><span class="cherrie-skeleton cherrie-skeleton--block"></span></div>
+            <span class="cherrie-skeleton cherrie-skeleton--block"></span>
           </div>
-          <span class="ui-sr-only">불러오는 중</span>
+          <span class="cherrie-sr-only">불러오는 중</span>
         </div>
       </div>
     </main>
@@ -48,15 +48,15 @@
 <script src="assets/app.js"></script>
 <script>
 App.boot((data, view) => {
-  const F = Armatura.format, H = SampleData.helpers, esc = App.esc;
+  const F = Cherrie.format, H = SampleData.helpers, esc = App.esc;
   const NOW = data.NOW, DAY = H.DAY, HOUR = H.HOUR;
   const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
   function dayLabel(t) { const d = new Date(t); return `${d.getMonth() + 1}월 ${d.getDate()}일(${WEEK[H.weekday(t)]})`; }
 
   if (!data.orders.length) {
-    view.innerHTML = `<div class="ui-stack ui-stack--block"><div class="ui-heading-group"><h2 class="ui-heading ui-heading--1">오늘 현황</h2><p class="ui-heading__desc">상점을 연 지 ${Math.round((NOW - data.store.openedAt) / DAY)}일 됐습니다. 주문이 들어오면 이 화면에 출고할 주문과 매출이 보입니다.</p></div>${App.emptyState({ icon: "tray", title: "아직 주문이 없습니다", text: `상품 ${data.products.filter(p => p.state !== "판매 중지").length}개가 판매 중입니다. 상점 주소를 알리면 첫 주문을 받을 수 있습니다.`,
-  action: '<button type="button" class="ui-btn ui-btn--primary" id="copy-link"><i class="ui-icon" data-icon="link-simple"></i>상점 주소 복사</button><a class="ui-btn ui-btn--secondary" href="products.html">상품 확인</a>' })}</div>`;
-    document.getElementById("copy-link").addEventListener("click", () => { Armatura.toast.show({ tone: "success", title: "상점 주소를 복사했습니다" }); });
+    view.innerHTML = `<div class="cherrie-stack cherrie-stack--block"><div class="cherrie-heading-group"><h2 class="cherrie-heading cherrie-heading--1">오늘 현황</h2><p class="cherrie-heading__desc">상점을 연 지 ${Math.round((NOW - data.store.openedAt) / DAY)}일 됐습니다. 주문이 들어오면 이 화면에 출고할 주문과 매출이 보입니다.</p></div>${App.emptyState({ icon: "tray", title: "아직 주문이 없습니다", text: `상품 ${data.products.filter(p => p.state !== "판매 중지").length}개가 판매 중입니다. 상점 주소를 알리면 첫 주문을 받을 수 있습니다.`,
+  action: '<button type="button" class="cherrie-btn cherrie-btn--primary" id="copy-link"><i class="cherrie-icon" data-icon="link-simple"></i>상점 주소 복사</button><a class="cherrie-btn cherrie-btn--secondary" href="products.html">상품 확인</a>' })}</div>`;
+    document.getElementById("copy-link").addEventListener("click", () => { Cherrie.toast.show({ tone: "success", title: "상점 주소를 복사했습니다" }); });
     return;
   }
 
@@ -96,9 +96,9 @@ App.boot((data, view) => {
   const attentionTotal = attention.reduce((s, x) => s + x.list.length, 0);
 
   function delta(now, before, unit) {
-    if (before === 0 && now === 0) return '<div class="ui-stat__delta"><span>변화 없음</span></div>';
+    if (before === 0 && now === 0) return '<div class="cherrie-stat__delta"><span>변화 없음</span></div>';
     const d = now - before, tone = d > 0 ? "success" : d < 0 ? "danger" : "";
-    return `<div class="ui-stat__delta${tone ? ` ui-stat__delta--${tone}` : ""}">${d ? `<i class="ui-icon" data-icon="${d > 0 ? "arrow-up" : "arrow-down"}"></i>` : ""}<span>${d ? unit(Math.abs(d)) : "같음"}</span><span class="ui-stat__vs">어제 같은 시각보다</span></div>`;
+    return `<div class="cherrie-stat__delta${tone ? ` cherrie-stat__delta--${tone}` : ""}">${d ? `<i class="cherrie-icon" data-icon="${d > 0 ? "arrow-up" : "arrow-down"}"></i>` : ""}<span>${d ? unit(Math.abs(d)) : "같음"}</span><span class="cherrie-stat__vs">어제 같은 시각보다</span></div>`;
   }
   const monthPct = prevSame ? (month - prevSame) / prevSame : 0;
 
@@ -108,16 +108,16 @@ App.boot((data, view) => {
   const SHIP_DAYS = 2;
   function readyRow(o) {
     const late = NOW - o.ts > SHIP_DAYS * DAY;
-    return `<tr><td data-narrow="title"><a class="app-row-link" href="orders.html?open=${o.key}"><span class="ui-table__primary ui-table__nowrap">${o.key}</span></a><span class="ui-table__sub app-wide-line">${esc(o.recipient)}</span></td><td data-narrow="meta"><span class="app-ready__product">${esc(o.summary)}</span><span class="ui-table__sub app-ready__qty">${o.itemCount}개</span></td><td data-narrow="meta"><span class="app-ready__who">${esc(o.recipient)}</span>${esc(o.customer.region.sido)}</td><td class="ui-table__num ui-table__nowrap" data-narrow="end"><span class="app-wide-line app-ready__date">${F.date(o.ts)}</span><span class="ui-table__sub app-ago${late ? " app-ago--late" : ""}">${App.ago(o.ts, NOW)}${late ? '<span class="ui-sr-only">, 출고 기한 넘김</span>' : ""}</span></td></tr>`;
+    return `<tr><td data-narrow="title"><a class="app-row-link" href="orders.html?open=${o.key}"><span class="cherrie-table__primary cherrie-table__nowrap">${o.key}</span></a><span class="cherrie-table__sub app-wide-line">${esc(o.recipient)}</span></td><td data-narrow="meta"><span class="app-ready__product">${esc(o.summary)}</span><span class="cherrie-table__sub app-ready__qty">${o.itemCount}개</span></td><td data-narrow="meta"><span class="app-ready__who">${esc(o.recipient)}</span>${esc(o.customer.region.sido)}</td><td class="cherrie-table__num cherrie-table__nowrap" data-narrow="end"><span class="app-wide-line app-ready__date">${F.date(o.ts)}</span><span class="cherrie-table__sub app-ago${late ? " app-ago--late" : ""}">${App.ago(o.ts, NOW)}${late ? '<span class="cherrie-sr-only">, 출고 기한 넘김</span>' : ""}</span></td></tr>`;
   }
 
   view.innerHTML =
-    `<div class="ui-stack ui-stack--section"><div class="ui-heading-group"><div class="ui-heading-row"><h2 class="ui-heading ui-heading--display">${title}</h2>${toShip.length ? `<div class="ui-heading-row__actions app-wide-actions"><button type="button" class="ui-btn ui-btn--secondary" id="export"><i class="ui-icon" data-icon="download-simple"></i>송장 목록 받기</button><a class="ui-btn ui-btn--primary" href="orders.html?status=출고 준비">출고 처리 시작</a></div>` : ""}</div><p class="ui-heading__desc">${esc(desc)} 상점과 주문은 모두 예시 데이터입니다.</p></div><div class="ui-stat-group ui-stat-group--joined" data-format="compact">${stat("오늘 들어온 주문", today.length, "건", delta(today.length, ySame.length, n => `${n}건`))}${stat("오늘 매출", sum(today), "원", '<div class="ui-stat__delta"><span class="ui-stat__vs">취소·환불 뺀 금액</span></div>')}${stat("이번 달 매출", month, "원", prevSame ? `<div class="ui-stat__delta ui-stat__delta--${monthPct >= 0 ? "success" : "danger"}"><i class="ui-icon" data-icon="${monthPct >= 0 ? "arrow-up" : "arrow-down"}"></i><span>${F.percent(Math.abs(monthPct), { decimals: 1 })}</span><span class="ui-stat__vs">지난달<span class="app-wide-text"> 같은 기간</span>보다</span></div>` : "")}${stat("평균 주문 금액", Math.round(avg / 100) * 100, "원", `<div class="ui-stat__delta"><span class="ui-stat__vs">최근 30일 ${F.number(last30.length)}건</span></div>`)}</div><div class="ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top"><section class="ui-grid__span-5 ui-section app-att" aria-labelledby="t-att" id="att"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-att">확인이 필요한 주문</h3><span class="ui-section__count">${attentionTotal}</span></div></div></div>${attention.length ? `<ul class="ui-list ui-list--divided ui-list--card app-att__list">${attention.map(x => `<li><a class="ui-list__row" href="orders.html?status=${encodeURIComponent(x.status)}"><span class="ui-list__body"><span class="ui-list__title">${App.badge(x.status)}</span><span class="ui-list__description">${esc(SampleCatalog.STATUS[x.status].hint)}</span></span><span class="ui-list__meta app-count">${F.number(x.list.length)}건</span></a></li>`).join("")}</ul>` : App.emptyState({ compact: true, icon: "check-circle", title: "확인할 주문이 없습니다", text: "새로 손댈 주문이 생기면 여기에 모입니다." })}</section><div class="ui-grid__span-7" id="chart-daily" data-ui="chart"></div></div><div class="ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top ui-grid--align-heads"><section class="ui-grid__span-7 ui-section" aria-labelledby="t-ready"><div class="ui-section__header app-head-wide-desc"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-ready">오래 기다린 출고 준비 주문</h3><span class="ui-section__count">${toShip.length}</span></div><p class="ui-section__desc">오래된 순서입니다. 결제 뒤 ${SHIP_DAYS}일이 지난 주문은 경과 시간을 경고색으로 표시합니다.</p></div>${toShip.length ? '<div class="ui-section__actions"><a class="ui-btn ui-btn--secondary" href="orders.html?status=출고 준비">모두 보기</a></div>' : ""}</div>${toShip.length ? `<div class="ui-table-wrap ui-table-wrap--stack"><table class="ui-table ui-table--stack app-ready"><caption class="ui-sr-only">오래 기다린 출고 준비 주문</caption><thead><tr><th scope="col" data-narrow="title">주문</th><th scope="col" data-narrow="meta">상품</th><th scope="col" data-narrow="meta">받는 곳</th><th scope="col" class="ui-table__num ui-table__nowrap" data-narrow="end">주문 일시</th></tr></thead><tbody>${toShip.slice().sort((a, b) => a.ts - b.ts).slice(0, 8).map(readyRow).join("")}</tbody></table></div>`
-        : App.emptyState({ compact: true, icon: "check-circle", title: "출고 준비 주문을 모두 보냈습니다", text: "새 주문이 결제되면 여기에 쌓입니다." })}</section><section class="ui-grid__span-5 ui-section" aria-labelledby="t-top"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-top">많이 팔린 상품</h3></div><p class="ui-section__desc">최근 30일 판매 수량</p></div></div><ul class="ui-list ui-list--divided ui-list--card" id="top-list"></ul></section></div></div>`;
+    `<div class="cherrie-stack cherrie-stack--section"><div class="cherrie-heading-group"><div class="cherrie-heading-row"><h2 class="cherrie-heading cherrie-heading--display">${title}</h2>${toShip.length ? `<div class="cherrie-heading-row__actions app-wide-actions"><button type="button" class="cherrie-btn cherrie-btn--secondary" id="export"><i class="cherrie-icon" data-icon="download-simple"></i>송장 목록 받기</button><a class="cherrie-btn cherrie-btn--primary" href="orders.html?status=출고 준비">출고 처리 시작</a></div>` : ""}</div><p class="cherrie-heading__desc">${esc(desc)} 상점과 주문은 모두 예시 데이터입니다.</p></div><div class="cherrie-stat-group cherrie-stat-group--joined" data-format="compact">${stat("오늘 들어온 주문", today.length, "건", delta(today.length, ySame.length, n => `${n}건`))}${stat("오늘 매출", sum(today), "원", '<div class="cherrie-stat__delta"><span class="cherrie-stat__vs">취소·환불 뺀 금액</span></div>')}${stat("이번 달 매출", month, "원", prevSame ? `<div class="cherrie-stat__delta cherrie-stat__delta--${monthPct >= 0 ? "success" : "danger"}"><i class="cherrie-icon" data-icon="${monthPct >= 0 ? "arrow-up" : "arrow-down"}"></i><span>${F.percent(Math.abs(monthPct), { decimals: 1 })}</span><span class="cherrie-stat__vs">지난달<span class="app-wide-text"> 같은 기간</span>보다</span></div>` : "")}${stat("평균 주문 금액", Math.round(avg / 100) * 100, "원", `<div class="cherrie-stat__delta"><span class="cherrie-stat__vs">최근 30일 ${F.number(last30.length)}건</span></div>`)}</div><div class="cherrie-grid cherrie-grid--12 cherrie-grid--gap-section cherrie-grid--top"><section class="cherrie-grid__span-5 cherrie-section app-att" aria-labelledby="t-att" id="att"><div class="cherrie-section__header"><div class="cherrie-section__heading"><div class="cherrie-section__titleline"><h3 class="cherrie-section__title" id="t-att">확인이 필요한 주문</h3><span class="cherrie-section__count">${attentionTotal}</span></div></div></div>${attention.length ? `<ul class="cherrie-list cherrie-list--divided cherrie-list--card app-att__list">${attention.map(x => `<li><a class="cherrie-list__row" href="orders.html?status=${encodeURIComponent(x.status)}"><span class="cherrie-list__body"><span class="cherrie-list__title">${App.badge(x.status)}</span><span class="cherrie-list__description">${esc(SampleCatalog.STATUS[x.status].hint)}</span></span><span class="cherrie-list__meta app-count">${F.number(x.list.length)}건</span></a></li>`).join("")}</ul>` : App.emptyState({ compact: true, icon: "check-circle", title: "확인할 주문이 없습니다", text: "새로 손댈 주문이 생기면 여기에 모입니다." })}</section><div class="cherrie-grid__span-7" id="chart-daily" data-cherrie="chart"></div></div><div class="cherrie-grid cherrie-grid--12 cherrie-grid--gap-section cherrie-grid--top cherrie-grid--align-heads"><section class="cherrie-grid__span-7 cherrie-section" aria-labelledby="t-ready"><div class="cherrie-section__header app-head-wide-desc"><div class="cherrie-section__heading"><div class="cherrie-section__titleline"><h3 class="cherrie-section__title" id="t-ready">오래 기다린 출고 준비 주문</h3><span class="cherrie-section__count">${toShip.length}</span></div><p class="cherrie-section__desc">오래된 순서입니다. 결제 뒤 ${SHIP_DAYS}일이 지난 주문은 경과 시간을 경고색으로 표시합니다.</p></div>${toShip.length ? '<div class="cherrie-section__actions"><a class="cherrie-btn cherrie-btn--secondary" href="orders.html?status=출고 준비">모두 보기</a></div>' : ""}</div>${toShip.length ? `<div class="cherrie-table-wrap cherrie-table-wrap--stack"><table class="cherrie-table cherrie-table--stack app-ready"><caption class="cherrie-sr-only">오래 기다린 출고 준비 주문</caption><thead><tr><th scope="col" data-narrow="title">주문</th><th scope="col" data-narrow="meta">상품</th><th scope="col" data-narrow="meta">받는 곳</th><th scope="col" class="cherrie-table__num cherrie-table__nowrap" data-narrow="end">주문 일시</th></tr></thead><tbody>${toShip.slice().sort((a, b) => a.ts - b.ts).slice(0, 8).map(readyRow).join("")}</tbody></table></div>`
+        : App.emptyState({ compact: true, icon: "check-circle", title: "출고 준비 주문을 모두 보냈습니다", text: "새 주문이 결제되면 여기에 쌓입니다." })}</section><section class="cherrie-grid__span-5 cherrie-section" aria-labelledby="t-top"><div class="cherrie-section__header"><div class="cherrie-section__heading"><div class="cherrie-section__titleline"><h3 class="cherrie-section__title" id="t-top">많이 팔린 상품</h3></div><p class="cherrie-section__desc">최근 30일 판매 수량</p></div></div><ul class="cherrie-list cherrie-list--divided cherrie-list--card" id="top-list"></ul></section></div></div>`;
 
   function stat(label, value, unit, extra) {
     /* 숫자는 묶음의 data-format(compact) 꼴로 Stat 이 그린다. 첫 화면 요약이라 줄인 값으로 충분하다. 정확한 값은 주문 목록에서 센다 */
-    return `<div class="ui-stat"><div class="ui-stat__label">${label}</div><div class="ui-stat__value"><span class="ui-stat__number" data-ui="stat">${value}</span><span class="ui-stat__unit">${unit}</span></div>${extra || ""}</div>`;
+    return `<div class="cherrie-stat"><div class="cherrie-stat__label">${label}</div><div class="cherrie-stat__value"><span class="cherrie-stat__number" data-cherrie="stat">${value}</span><span class="cherrie-stat__unit">${unit}</span></div>${extra || ""}</div>`;
   }
 
   /* 같은 줄 요약 타일은 이름 · 숫자 · 견줌 한 줄로 구조가 같다. 첫 타일에만 있던 스파크라인은 뺐다(14일 흐름은 아래 「하루 주문 수」가 보인다) */
@@ -129,7 +129,7 @@ App.boot((data, view) => {
     /* 계열이 하나라 막대는 data-1 이다. 오늘 막대 하나만 key(highlight)이고, 아직 집계 중이라 옅게 그린다(partial) */
     partialFrom: data.daily[data.daily.length - 1].day, highlight: data.daily[data.daily.length - 1].day, data: data.daily, height: DAILY_H
   };
-  Armatura.chart.render(dailyEl, dailySpec);
+  Cherrie.chart.render(dailyEl, dailySpec);
 
   /* 넓은 화면에서 「확인이 필요한 주문」과 차트가 한 줄에 서면 두 열의 아랫선을 맞춘다: 차트 높이(height)를 목록 끝까지 늘린다.
      두 열이 위아래로 쌓이면(좁은 폭) 기본 높이로 둔다. 목록이나 차트 칸의 크기가 바뀌면(창 크기·글꼴) 다시 잰다.
@@ -137,14 +137,14 @@ App.boot((data, view) => {
   const att = document.getElementById("att");
   let dailyH = DAILY_H;
   function alignDaily() {
-    const plot = dailyEl.querySelector(".ui-chart__plot");
+    const plot = dailyEl.querySelector(".cherrie-chart__plot");
     if (!att || !plot || plot.hidden || !plot.offsetHeight) return;
     const a = att.getBoundingClientRect(), c = dailyEl.getBoundingClientRect();
     const sideBySide = Math.abs(a.top - c.top) < 2 && a.right <= c.left;
     const next = sideBySide ? Math.max(160, Math.round(plot.offsetHeight + a.bottom - c.bottom)) : DAILY_H;
     if (Math.abs(next - dailyH) < 2) return;
     dailyH = next;
-    Armatura.chart.update(dailyEl, { height: next });
+    Cherrie.chart.update(dailyEl, { height: next });
   }
   if (att) {
     let raf = 0;
@@ -156,10 +156,10 @@ App.boot((data, view) => {
     document.fonts.ready.then(schedule);
   }
   const top = data.products.filter(p => p.sold30).sort((a, b) => b.sold30 - a.sold30).slice(0, 8);
-  document.getElementById("top-list").innerHTML = top.map(p => `<li><a class="ui-list__row" href="products.html?expand=${encodeURIComponent(p.id)}"><span class="ui-list__leading">${App.thumb(p)}</span><span class="ui-list__body"><span class="ui-list__title">${esc(p.name)}</span><span class="ui-list__description">${p.id}</span></span><span class="ui-list__meta app-count">${F.number(p.sold30)}개</span></a></li>`).join("");
+  document.getElementById("top-list").innerHTML = top.map(p => `<li><a class="cherrie-list__row" href="products.html?expand=${encodeURIComponent(p.id)}"><span class="cherrie-list__leading">${App.thumb(p)}</span><span class="cherrie-list__body"><span class="cherrie-list__title">${esc(p.name)}</span><span class="cherrie-list__description">${p.id}</span></span><span class="cherrie-list__meta app-count">${F.number(p.sold30)}개</span></a></li>`).join("");
 
   document.querySelectorAll("#export").forEach(b => b.addEventListener("click", () => {
-    Armatura.toast.show({ tone: "info", title: "예시 화면이라 파일을 만들지 않습니다", text: `실제 제품에서는 출고 준비 ${toShip.length}건의 송장 목록을 받습니다.` });
+    Cherrie.toast.show({ tone: "info", title: "예시 화면이라 파일을 만들지 않습니다", text: `실제 제품에서는 출고 준비 ${toShip.length}건의 송장 목록을 받습니다.` });
   }));
 });
 </script>

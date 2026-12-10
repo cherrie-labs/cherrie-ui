@@ -1,14 +1,14 @@
 """컴포넌트마다 「샘플 사이트에서 쓴 곳」을 찾는다(build.py 가 부른다). 표준 라이브러리만 쓴다.
 
-1. 컴포넌트의 자기 표지를 정한다. scripts/build_dist.py 와 같은 색인(src/css 가 정의하는 ui- 클래스,
-   src/js 의 Armatura.register 이름과 Armatura.<api> 정의)을 쓰고, 그중 컴포넌트 자기 파일의 것만 고른다.
+1. 컴포넌트의 자기 표지를 정한다. scripts/build_dist.py 와 같은 색인(src/css 가 정의하는 cherrie- 클래스,
+   src/js 의 Cherrie.register 이름과 Cherrie.<api> 정의)을 쓰고, 그중 컴포넌트 자기 파일의 것만 고른다.
    - 자기 파일: 이름이 같은 src/css·src/js 파일(DataTable → datatable.css). 이름이 다르면 OWN_FILES 로 잇는다.
-   - 클래스는 블록(ui-btn, ui-tag-group 처럼 __·-- 앞)으로 센다. 미리보기에 나오는 블록 가운데
-     정의가 가장 많이 든 파일(home)이 자기 파일인 것만 자기 블록이다. ui-btn 은 table.css 에도 나오지만 home 은 button.css 다.
+   - 클래스는 블록(cherrie-btn, cherrie-tag-group 처럼 __·-- 앞)으로 센다. 미리보기에 나오는 블록 가운데
+     정의가 가장 많이 든 파일(home)이 자기 파일인 것만 자기 블록이다. cherrie-btn 은 table.css 에도 나오지만 home 은 button.css 다.
    - 두 컴포넌트가 한 파일을 나눠 쓰면(check.css 의 Checkbox·Radio) 겹치는 블록은 자기만의 블록이 따로 있는 쪽에서 뺀다.
 2. 사이트 쪽마다 HTML 과 그 쪽이 불러오는 사이트 안 JS(assets/**/*.js, 다른 사이트 폴더 포함)를 합쳐 글자로 훑는다.
-   JS 문자열 안 클래스(`'<span class="ui-badge ...'`, `"ui-badge--" + tone`)와 data-ui 이름, setAttribute("data-ui", …),
-   Armatura.<api> 호출을 센다. 주석 속 이름도 걸릴 수 있다(추정치)."""
+   JS 문자열 안 클래스(`'<span class="cherrie-badge ...'`, `"cherrie-badge--" + tone`)와 data-cherrie 이름, setAttribute("data-cherrie", …),
+   Cherrie.<api> 호출을 센다. 주석 속 이름도 걸릴 수 있다(추정치)."""
 import re
 import sys
 from pathlib import Path
@@ -27,10 +27,10 @@ OWN_FILES = {
     "Select": ["field"], "TextField": ["field"], "SegmentedControl": ["segmented"],
     "SidebarNav": ["sidebar"], "Diagram": ["diagram", "diagram-render"],
 }
-# ui-overlay 는 Dialog·Drawer·BottomSheet 가 함께 쓰는 막이라 어느 하나의 표지로 세지 않는다
-IGNORE_BLOCKS = {"ui-root", "ui-sr-only", "ui-overlay"}
+# cherrie-overlay 는 Dialog·Drawer·BottomSheet 가 함께 쓰는 막이라 어느 하나의 표지로 세지 않는다
+IGNORE_BLOCKS = {"cherrie-root", "cherrie-sr-only", "cherrie-overlay"}
 IGNORE_UI = {"overlay-opener"}
-SET_DATA_UI = re.compile(r'setAttribute\(\s*["\']data-ui["\']\s*,\s*["\']([a-z0-9 -]+)["\']')
+SET_DATA_UI = re.compile(r'setAttribute\(\s*["\']data-cherrie["\']\s*,\s*["\']([a-z0-9 -]+)["\']')
 SCRIPT_SRC = re.compile(r'<script[^>]+src="([^"]+)"')
 
 
@@ -134,19 +134,19 @@ def used_in(names):
 
 
 def components_in(html, mk):
-    """한 쪽(템플릿 미리보기) HTML 에 자기 표지(블록 클래스·data-ui·Armatura API)가 나오는 컴포넌트 → 처음 나온 차례의 이름 목록.
+    """한 쪽(템플릿 미리보기) HTML 에 자기 표지(블록 클래스·data-cherrie·Armatura API)가 나오는 컴포넌트 → 처음 나온 차례의 이름 목록.
     <style> 안 제품 CSS 는 세지 않는다. 주석 속 이름도 걸릴 수 있다(추정치)."""
     text = re.sub(r"<style>.*?</style>", "", html, flags=re.S)
     blocks, ui, api = scan(text)
     found = []
     for name, m in mk.items():
         marks = [re.compile(r"(?<![a-z0-9-])" + re.escape(b) + r"(?![a-z0-9])") for b in m["blocks"] & blocks]
-        marks += [re.compile(r"data-ui=[\"'][^\"']*(?<![a-z0-9-])" + re.escape(u) + r"(?![a-z0-9-])") for u in m["dataUi"] & ui]
-        marks += [re.compile(r"Armatura\." + re.escape(a) + r"\b") for a in m["api"] & api]
+        marks += [re.compile(r"data-cherrie=[\"'][^\"']*(?<![a-z0-9-])" + re.escape(u) + r"(?![a-z0-9-])") for u in m["dataUi"] & ui]
+        marks += [re.compile(r"Cherrie\." + re.escape(a) + r"\b") for a in m["api"] & api]
         at = [x.start() for x in (r.search(text) for r in marks) if x]
         if at:
             found.append((min(at), name, frozenset(r.pattern for r in marks)))
-    # 한 파일을 나눠 쓰는 컴포넌트(Checkbox·Radio 의 ui-check)는 같은 표지로 함께 걸린다.
+    # 한 파일을 나눠 쓰는 컴포넌트(Checkbox·Radio 의 cherrie-check)는 같은 표지로 함께 걸린다.
     # 그때는 이름이 쪽 글자에 나오는 쪽(type="checkbox" · type="radio")만 남기고, 아무도 안 나오면 둘 다 둔다
     lower = text.lower()
     keep = []

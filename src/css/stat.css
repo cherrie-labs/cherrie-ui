@@ -1,95 +1,95 @@
 /* Stat */
 /* 타일 사이는 절 안 덩어리 사이(gap-block)다. 타일 안쪽 여백은 카드와 같은 pad-box 다 */
-.ui-stat-group { --_gap: var(--gap-block); display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--_gap); }
+.cherrie-stat-group { --_gap: var(--cherrie-gap-block); display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--_gap); }
 /* 칸이 넷이면 4열 아니면 2열이다. 3 + 1 로 감겨 마지막 줄만 덜 차 한쪽이 비지 않게 한다(Page README 「한쪽 빈 상자」의 감긴 마지막 줄).
    4열이 들어가는 폭(칸 200px × 4 + 간격 셋) 이상이면 칸 최소 폭이 4분의 1이라 4열, 그보다 좁으면 최소 폭이 절반이 돼 2열이 된다.
    0.5px 은 나눗셈 반올림으로 한 칸이 다음 줄로 밀리지 않게 덜어 둔 몫이다 */
-.ui-stat-group:has(> .ui-stat:nth-child(4):last-child) {
+.cherrie-stat-group:has(> .cherrie-stat:nth-child(4):last-child) {
   grid-template-columns: repeat(auto-fit, minmax(max(calc((100% - var(--_gap) * 3) / 4 - 0.5px), min(calc((100% - var(--_gap)) / 2 - 0.5px), calc((800px + var(--_gap) * 3 - 100%) * 1000))), 1fr));
 }
 
-.ui-stat {
-  display: grid; align-content: start; gap: var(--space-4); min-width: 0;
-  padding: var(--pad-box-block) var(--pad-box-inline); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface);
+.cherrie-stat {
+  display: grid; align-content: start; gap: var(--cherrie-space-4); min-width: 0;
+  padding: var(--cherrie-pad-box-block) var(--cherrie-pad-box-inline); border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); background: var(--cherrie-surface);
   /* 큰 숫자 크기를 카드 폭에 맞추려고 카드 폭을 잰다(카드는 격자 칸이나 블록 폭을 받는다) */
   container-type: inline-size;
 }
-.ui-stat__label { font: var(--type-overline); color: var(--text-2); }
+.cherrie-stat__label { font: var(--cherrie-type-overline); color: var(--cherrie-text-2); }
 /* 숫자는 자릿수 중간에서 꺾지 않는다. 자리가 모자라면 단위만 다음 줄로 내려간다.
    단위는 숫자에 붙여 쓴다(「24,000원」). 공백 문자 없이 2px 만 띄운다 */
-.ui-stat__value { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-2); min-width: 0; }
-.ui-stat__number {
+.cherrie-stat__value { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--cherrie-space-2); min-width: 0; }
+.cherrie-stat__number {
   /* 글자 스타일 stat: 600, 카드 폭에 따라 20~28px(clamp(20px, 13cqi, 28px)), 줄 높이 1.2.
      제목(700)보다 한 단계 가볍고 display(36px)보다 작아 요약 숫자가 화면 제목과 겨루지 않는다 */
-  font: var(--type-stat); letter-spacing: var(--type-stat-tracking); font-variant-numeric: tabular-nums; color: var(--text);
+  font: var(--cherrie-type-stat); letter-spacing: var(--cherrie-type-stat-tracking); font-variant-numeric: tabular-nums; color: var(--cherrie-text);
   white-space: nowrap;
 }
-.ui-stat__unit { font: var(--type-label); color: var(--text-2); }
+.cherrie-stat__unit { font: var(--cherrie-type-label); color: var(--cherrie-text-2); }
 
 /* 좁은 폭(휴대폰)에서는 한 줄에 둘씩 놓아 첫 화면을 다 쓰지 않는다. 마지막 카드가 홀로 남으면 두 칸을 다 쓴다 */
 @media (max-width: 480px) {
-  .ui-stat-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ui-stat-group > .ui-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .cherrie-stat-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cherrie-stat-group > .cherrie-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
   /* 홀로 두 칸을 쓰는 카드도 숫자는 옆 카드와 같은 크기다. 옆 카드의 글 폭 = (이 카드 글 폭 ÷ 2) − 안쪽 여백 − 간격 ÷ 2 이므로
      그 폭의 13%를 이 카드의 cqi 로 다시 계산한다. 이 카드만 커져 강조돼 보이지 않게 한다 */
-  .ui-stat-group > .ui-stat:last-child:nth-child(odd) .ui-stat__number { font-size: clamp(20px, calc((50cqi - var(--pad-box-inline) - var(--gap-block) / 2) * 0.13), 28px); }
+  .cherrie-stat-group > .cherrie-stat:last-child:nth-child(odd) .cherrie-stat__number { font-size: clamp(20px, calc((50cqi - var(--cherrie-pad-box-inline) - var(--cherrie-gap-block) / 2) * 0.13), 28px); }
 }
 
-/* 한 면 묶음(.ui-stat-group--joined): 따로 선 카드 대신 테두리 하나 안에 칸을 나눈다.
+/* 한 면 묶음(.cherrie-stat-group--joined): 따로 선 카드 대신 테두리 하나 안에 칸을 나눈다.
    칸 사이 선은 칸마다 1px 그림자 고리를 1px 틈에 겹쳐 그린다. 바깥쪽 고리는 묶음의 overflow 가 잘라 내므로 선은 칸 사이에만 남는다.
    마지막 줄이 덜 찬 넓은 화면에서도 빈 칸이 회색 덩어리로 보이지 않는다(빈 칸은 묶음 바탕 surface 다).
    좁은 폭(480px 이하)에서는 위 규칙대로 2열이고, 홀수 마지막 칸은 두 칸을 쓴다 */
-.ui-stat-group--joined {
-  --_gap: 1px; gap: 1px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden;
+.cherrie-stat-group--joined {
+  --_gap: 1px; gap: 1px; border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); background: var(--cherrie-surface); overflow: hidden;
 }
 /* 칸 사이 선은 묶음 안의 선이라 옅은 border-subtle 이다. 바깥 테두리는 border */
-.ui-stat-group--joined > .ui-stat { border: 0; border-radius: 0; background: var(--_cell-bg, var(--surface)); box-shadow: 0 0 0 1px var(--border-subtle); }
+.cherrie-stat-group--joined > .cherrie-stat { border: 0; border-radius: 0; background: var(--_cell-bg, var(--cherrie-surface)); box-shadow: 0 0 0 1px var(--cherrie-border-subtle); }
 
 /* 변화량 */
-.ui-stat__delta { display: flex; align-items: center; gap: var(--space-4); font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-2); }
-.ui-stat__delta svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
-.ui-stat__delta--success { color: var(--success-text); }
-.ui-stat__delta--danger { color: var(--danger-text); }
+.cherrie-stat__delta { display: flex; align-items: center; gap: var(--cherrie-space-4); font: 500 var(--cherrie-type-body-sm-size)/var(--cherrie-type-body-sm-line) var(--cherrie-font-sans); font-variant-numeric: tabular-nums; color: var(--cherrie-text-2); }
+.cherrie-stat__delta svg { width: var(--cherrie-icon-sm); height: var(--cherrie-icon-sm); flex: none; }
+.cherrie-stat__delta--success { color: var(--cherrie-success-text); }
+.cherrie-stat__delta--danger { color: var(--cherrie-danger-text); }
 /* 보조 문구: 혼자 쓰이면 라벨·숫자와 같은 시작선, 변화량 뒤에 붙으면 한 칸 띄운다 */
-.ui-stat__vs { font: var(--type-caption); color: var(--text-3); }
-* + .ui-stat__vs { margin-left: var(--space-4); }
+.cherrie-stat__vs { font: var(--cherrie-type-caption); color: var(--cherrie-text-3); }
+* + .cherrie-stat__vs { margin-left: var(--cherrie-space-4); }
 
-/* 스파크라인 자리 — 요소(div)에 data-ui="chart" 를 달면 Chart 의 스파크라인이 그려진다. svg 직접 그리기는 옛 방식 */
-.ui-stat__spark { display: block; width: 100%; height: 32px; margin-top: var(--space-12); overflow: visible; }
-svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+/* 스파크라인 자리 — 요소(div)에 data-cherrie="chart" 를 달면 Chart 의 스파크라인이 그려진다. svg 직접 그리기는 옛 방식 */
+.cherrie-stat__spark { display: block; width: 100%; height: 32px; margin-top: var(--cherrie-space-12); overflow: visible; }
+svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 
 /* 숫자 바뀜 — 자릿수마다 아래에서 튀어 오른다 (transitions.dev Number pop-in) */
-.ui-stat__digit {
+.cherrie-stat__digit {
   --_ease: cubic-bezier(0.34, 1.45, 0.64, 1); /* transitions.dev Number pop-in 의 곡선. 토큰에 없어 여기서만 쓴다 */
   --_step: 70ms; /* 자릿수 사이 간격 */
   display: inline-block;
 }
-.ui-stat__digit[data-pop] {
-  animation: ui-stat-pop var(--duration-very-slow) var(--_ease) both;
+.cherrie-stat__digit[data-pop] {
+  animation: cherrie-stat-pop var(--cherrie-duration-very-slow) var(--_ease) both;
   animation-delay: calc(var(--_i, 0) * var(--_step));
 }
-@keyframes ui-stat-pop { from { opacity: 0; transform: translateY(var(--distance-base)); filter: blur(var(--blur-small)); } }
+@keyframes cherrie-stat-pop { from { opacity: 0; transform: translateY(var(--cherrie-distance-base)); filter: blur(var(--cherrie-blur-small)); } }
 
 /* 눌리는 타일: 요약 숫자를 누르면 그 조건으로 걸러진 목록으로 간다(a) 또는 같은 화면의 목록을 거른다(button[aria-pressed]) */
-.ui-stat--interactive { color: inherit; text-decoration: none; text-align: left; font: inherit; cursor: pointer; transition: border-color var(--duration-quick) var(--ease-smooth-out); }
+.cherrie-stat--interactive { color: inherit; text-decoration: none; text-align: left; font: inherit; cursor: pointer; transition: border-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out); }
 @media (hover: hover) {
-  .ui-stat--interactive:hover { border-color: var(--border-strong); }
-  .ui-stat-group--joined > .ui-stat--interactive:hover { background: var(--surface-hover); }
+  .cherrie-stat--interactive:hover { border-color: var(--cherrie-border-strong); }
+  .cherrie-stat-group--joined > .cherrie-stat--interactive:hover { background: var(--cherrie-surface-hover); }
 }
-.ui-stat--interactive:active { scale: 0.99; }
-.ui-stat--interactive:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ui-stat--interactive[aria-pressed="true"], .ui-stat--interactive[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.ui-stat-group--joined > .ui-stat--interactive[aria-pressed="true"], .ui-stat-group--joined > .ui-stat--interactive[aria-current="true"] { box-shadow: 0 0 0 1px var(--border-subtle), inset 0 0 0 2px var(--accent); }
+.cherrie-stat--interactive:active { scale: 0.99; }
+.cherrie-stat--interactive:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; }
+.cherrie-stat--interactive[aria-pressed="true"], .cherrie-stat--interactive[aria-current="true"] { border-color: var(--cherrie-accent); box-shadow: inset 0 0 0 1px var(--cherrie-accent); }
+.cherrie-stat-group--joined > .cherrie-stat--interactive[aria-pressed="true"], .cherrie-stat-group--joined > .cherrie-stat--interactive[aria-current="true"] { box-shadow: 0 0 0 1px var(--cherrie-border-subtle), inset 0 0 0 2px var(--cherrie-accent); }
 
-/* 휴대폰 끝까지 쓰기: 화면 폭 600px 미만에서 한 면 묶음은 바깥 상자를 버리고 쪽 여백(--page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
+/* 휴대폰 끝까지 쓰기: 화면 폭 600px 미만에서 한 면 묶음은 바깥 상자를 버리고 쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
    좌우 테두리·모서리를 없애고 위·아래 선만 border-subtle 로 남긴다. 칸 바탕은 페이지 바탕(bg)이다.
-   칸의 좌우 안쪽 여백을 쪽 여백(--page-gutter)으로 둬, 481~599px 에서도 1열 글자가 쪽 제목과 같은 선(16)에서 시작한다.
+   칸의 좌우 안쪽 여백을 쪽 여백(--cherrie-page-gutter)으로 둬, 481~599px 에서도 1열 글자가 쪽 제목과 같은 선(16)에서 시작한다.
    카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 data-bleed="off" 안에서는 상자 그대로다 */
 @media (max-width: 599.98px) {
-  .ui-stat-group--joined:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) {
-    --_cell-bg: var(--bg);
-    margin-inline: calc(-1 * var(--page-gutter)); border-inline: 0; border-radius: 0; border-block-color: var(--border-subtle); background: var(--bg);
+  .cherrie-stat-group--joined:not(:is(.cherrie-card, .cherrie-dialog, .cherrie-drawer, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) {
+    --_cell-bg: var(--cherrie-bg);
+    margin-inline: calc(-1 * var(--cherrie-page-gutter)); border-inline: 0; border-radius: 0; border-block-color: var(--cherrie-border-subtle); background: var(--cherrie-bg);
   }
-  .ui-stat-group--joined:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) > .ui-stat { padding-inline: var(--page-gutter); }
+  .cherrie-stat-group--joined:not(:is(.cherrie-card, .cherrie-dialog, .cherrie-drawer, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) > .cherrie-stat { padding-inline: var(--cherrie-page-gutter); }
 }
 

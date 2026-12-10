@@ -928,19 +928,19 @@
       mk.appendChild(el("polygon", { "class": cls, points: "0 0, 10 4, 0 8" }));
       defs.appendChild(mk);
     }
-    head("arrow", "ui-diagram__head");
-    head("arrow-focal", "ui-diagram__head ui-diagram__head--focal");
+    head("arrow", "cherrie-diagram__head");
+    head("arrow-focal", "cherrie-diagram__head cherrie-diagram__head--focal");
     const open = el("marker", { id: `${pfx}open`, markerUnits: "userSpaceOnUse", markerWidth: "10", markerHeight: "8", refX: "9", refY: "4", orient: "auto" });
-    open.appendChild(el("polyline", { "class": "ui-diagram__edge", points: "0 0, 9 4, 0 8" }));
+    open.appendChild(el("polyline", { "class": "cherrie-diagram__edge", points: "0 0, 9 4, 0 8" }));
     defs.appendChild(open);
     const cross = el("marker", { id: `${pfx}cross`, markerUnits: "userSpaceOnUse", markerWidth: "10", markerHeight: "10", refX: "5", refY: "5", orient: "auto" });
-    cross.appendChild(el("path", { "class": "ui-diagram__edge", d: "M1,1 L9,9 M9,1 L1,9" }));
+    cross.appendChild(el("path", { "class": "cherrie-diagram__edge", d: "M1,1 L9,9 M9,1 L1,9" }));
     defs.appendChild(cross);
     return defs;
   }
 
   function nameText(lines, cx, cy) {
-    const t = el("text", { "class": "ui-diagram__name", "text-anchor": "middle", x: f(cx), y: f(cy - (lines.length - 1) * LINE_H / 2 + 4.5) });
+    const t = el("text", { "class": "cherrie-diagram__name", "text-anchor": "middle", x: f(cx), y: f(cy - (lines.length - 1) * LINE_H / 2 + 4.5) });
     if (lines.length === 1) { t.textContent = lines[0]; return t; }
     lines.forEach((l, i) => {
       const ts = el("tspan", { x: f(cx) }, l);
@@ -954,43 +954,43 @@
     const cx = n.x + n.w / 2;
     const cy = n.y + n.h / 2;
     let mod = "";
-    if (n.shape === "store") mod += " ui-diagram__node--store";
-    if (n.focal) mod += " ui-diagram__node--focal";
-    const cls = `ui-diagram__node${mod}`;
+    if (n.shape === "store") mod += " cherrie-diagram__node--store";
+    if (n.focal) mod += " cherrie-diagram__node--focal";
+    const cls = `cherrie-diagram__node${mod}`;
     if (n.shape === "start") {
-      g.appendChild(el("circle", { "class": "ui-diagram__dot", cx: f(cx), cy: f(cy), r: "6" }));
+      g.appendChild(el("circle", { "class": "cherrie-diagram__dot", cx: f(cx), cy: f(cy), r: "6" }));
       return;
     }
     if (n.shape === "end") {
-      g.appendChild(el("circle", { "class": "ui-diagram__node-mask", cx: f(cx), cy: f(cy), r: "8" }));
-      g.appendChild(el("circle", { "class": `ui-diagram__dot-ring${n.focal ? " ui-diagram__dot-ring--focal" : ""}`, cx: f(cx), cy: f(cy), r: "8" }));
-      g.appendChild(el("circle", { "class": `ui-diagram__dot${n.focal ? " ui-diagram__dot--focal" : ""}`, cx: f(cx), cy: f(cy), r: "5" }));
+      g.appendChild(el("circle", { "class": "cherrie-diagram__node-mask", cx: f(cx), cy: f(cy), r: "8" }));
+      g.appendChild(el("circle", { "class": `cherrie-diagram__dot-ring${n.focal ? " cherrie-diagram__dot-ring--focal" : ""}`, cx: f(cx), cy: f(cy), r: "8" }));
+      g.appendChild(el("circle", { "class": `cherrie-diagram__dot${n.focal ? " cherrie-diagram__dot--focal" : ""}`, cx: f(cx), cy: f(cy), r: "5" }));
       return;
     }
     if (n.shape === "diamond") {
       const pts = [[cx, n.y], [n.x + n.w, cy], [cx, n.y + n.h], [n.x, cy]].map(p => `${f(p[0])},${f(p[1])}`).join(" ");
-      g.appendChild(el("polygon", { "class": "ui-diagram__node-mask", points: pts }));
+      g.appendChild(el("polygon", { "class": "cherrie-diagram__node-mask", points: pts }));
       g.appendChild(el("polygon", { "class": cls, points: pts }));
     } else if (n.shape === "circle") {
-      g.appendChild(el("circle", { "class": "ui-diagram__node-mask", cx: f(cx), cy: f(cy), r: f(n.w / 2) }));
+      g.appendChild(el("circle", { "class": "cherrie-diagram__node-mask", cx: f(cx), cy: f(cy), r: f(n.w / 2) }));
       g.appendChild(el("circle", { "class": cls, cx: f(cx), cy: f(cy), r: f(n.w / 2) }));
     } else {
       const rx = n.shape === "terminal" ? n.h / 2 : 6;
       const a = { x: f(n.x), y: f(n.y), width: f(n.w), height: f(n.h), rx: f(rx) };
-      g.appendChild(el("rect", Object.assign({ "class": "ui-diagram__node-mask" }, a)));
+      g.appendChild(el("rect", Object.assign({ "class": "cherrie-diagram__node-mask" }, a)));
       g.appendChild(el("rect", Object.assign({ "class": cls }, a)));
     }
     g.appendChild(nameText(n.lines, cx, cy));
   }
 
   function drawLabel(g, box, lb, focal) {
-    g.appendChild(el("rect", { "class": "ui-diagram__label-mask", x: f(box.x), y: f(box.y), width: f(box.w), height: f(box.h), rx: "2" }));
-    const cls = `ui-diagram__label${lb.ko ? " ui-diagram__label--ko" : ""}${focal ? " ui-diagram__label--focal" : ""}`;
+    g.appendChild(el("rect", { "class": "cherrie-diagram__label-mask", x: f(box.x), y: f(box.y), width: f(box.w), height: f(box.h), rx: "2" }));
+    const cls = `cherrie-diagram__label${lb.ko ? " cherrie-diagram__label--ko" : ""}${focal ? " cherrie-diagram__label--focal" : ""}`;
     g.appendChild(el("text", { "class": cls, x: f(box.x + box.w / 2), y: f(box.y + lb.dy), "text-anchor": "middle" }, lb.text));
   }
 
   function edgeClass(e) {
-    return `ui-diagram__edge${e.style === "thick" ? " ui-diagram__edge--focal" : ""}${e.style === "dotted" ? " ui-diagram__edge--async" : ""}`;
+    return `cherrie-diagram__edge${e.style === "thick" ? " cherrie-diagram__edge--focal" : ""}${e.style === "dotted" ? " cherrie-diagram__edge--async" : ""}`;
   }
 
   /* 모든 좌표를 4px 격자 여백 안으로 옮기고 viewBox 를 정한다 */
@@ -1035,11 +1035,11 @@
     })) }));
     const labels = lp.placed.map(p => p ? { box: mv(p.box), lb: p.lb, forced: p.forced } : null);
 
-    const svg = el("svg", { "class": "ui-diagram__svg", style: `--_w:${W}px`, viewBox: `0 0 ${W} ${H}` });
+    const svg = el("svg", { "class": "cherrie-diagram__svg", style: `--_w:${W}px`, viewBox: `0 0 ${W} ${H}` });
     svg.appendChild(markers(pfx));
     zones.forEach(z => {
-      svg.appendChild(el("rect", { "class": "ui-diagram__zone", x: f(z.x), y: f(z.y), width: f(z.w), height: f(z.h), rx: "8" }));
-      svg.appendChild(el("text", { "class": "ui-diagram__zone-label", x: f(z.x + 16), y: f(z.y + 24) }, oneLine(z.lines)));
+      svg.appendChild(el("rect", { "class": "cherrie-diagram__zone", x: f(z.x), y: f(z.y), width: f(z.w), height: f(z.h), rx: "8" }));
+      svg.appendChild(el("text", { "class": "cherrie-diagram__zone-label", x: f(z.x + 16), y: f(z.y + 24) }, oneLine(z.lines)));
     });
     edges.forEach(e => {
       const me = m.edges[e.i], focal = me.style === "thick";
@@ -1201,23 +1201,23 @@
     const W = up4(right + dx + MARGIN), H = up4(endY + 8 + MARGIN);
     function X(v) { return v + dx; }
 
-    const svg = el("svg", { "class": "ui-diagram__svg", style: `--_w:${W}px`, viewBox: `0 0 ${W} ${H}` });
+    const svg = el("svg", { "class": "cherrie-diagram__svg", style: `--_w:${W}px`, viewBox: `0 0 ${W} ${H}` });
     svg.appendChild(markers(pfx));
 
     /* 생명선 → 틀 → 활성 막대 → 메시지 → 상자 → 메모 → 틀 머리 */
     const lifeTop = MARGIN + boxH, lifeBot = endY - 12;
     P.forEach((p, i) => {
-      svg.appendChild(el("line", { "class": "ui-diagram__lifeline", x1: f(X(cx[i])), y1: f(lifeTop), x2: f(X(cx[i])), y2: f(lifeBot) }));
+      svg.appendChild(el("line", { "class": "cherrie-diagram__lifeline", x1: f(X(cx[i])), y1: f(lifeTop), x2: f(X(cx[i])), y2: f(lifeBot) }));
     });
     frames.forEach(fr => {
-      svg.appendChild(el("rect", { "class": "ui-diagram__frame", x: f(X(fr.x0)), y: f(fr.y0), width: f(fr.x1 - fr.x0), height: f(fr.y1 - fr.y0), rx: "4" }));
+      svg.appendChild(el("rect", { "class": "cherrie-diagram__frame", x: f(X(fr.x0)), y: f(fr.y0), width: f(fr.x1 - fr.x0), height: f(fr.y1 - fr.y0), rx: "4" }));
       fr.divs.forEach(dv => {
-        svg.appendChild(el("line", { "class": "ui-diagram__frame", x1: f(X(fr.x0)), y1: f(dv.y), x2: f(X(fr.x1)), y2: f(dv.y) }));
+        svg.appendChild(el("line", { "class": "cherrie-diagram__frame", x1: f(X(fr.x0)), y1: f(dv.y), x2: f(X(fr.x1)), y2: f(dv.y) }));
       });
     });
     acts.forEach(a => {
       const ax = X(cx[a.i]) - 4 + 4 * a.depth;
-      svg.appendChild(el("rect", { "class": "ui-diagram__node ui-diagram__node--store", x: f(ax), y: f(a.y0 - 8), width: "8", height: f(Math.max(16, a.y1 - a.y0 + 16)), rx: "0" }));
+      svg.appendChild(el("rect", { "class": "cherrie-diagram__node cherrie-diagram__node--store", x: f(ax), y: f(a.y0 - 8), width: "8", height: f(Math.max(16, a.y1 - a.y0 + 16)), rx: "0" }));
     });
     function barEdge(i, yv, towardRight) {
       let n = 0;
@@ -1228,7 +1228,7 @@
     rows.forEach(r => {
       if (r.it.t !== "msg") return;
       const it = r.it, a = pi[it.from], b = pi[it.to];
-      const cls = `ui-diagram__edge${it.dotted ? " ui-diagram__edge--async" : ""}`;
+      const cls = `cherrie-diagram__edge${it.dotted ? " cherrie-diagram__edge--async" : ""}`;
       const mk = it.head === "filled" ? "arrow" : (it.head === "open" ? "open" : (it.head === "cross" ? "cross" : ""));
       let attrs;
       if (a === b) {
@@ -1251,9 +1251,9 @@
     });
     P.forEach((p, i) => {
       const n = { shape: "rect", x: X(cx[i]) - p.w / 2, y: MARGIN, w: p.w, h: boxH, lines: p.lines, focal: false };
-      const cls = `ui-diagram__node${p.actor ? " ui-diagram__node--external" : ""}`;
+      const cls = `cherrie-diagram__node${p.actor ? " cherrie-diagram__node--external" : ""}`;
       const a = { x: f(n.x), y: f(n.y), width: f(n.w), height: f(n.h), rx: "6" };
-      svg.appendChild(el("rect", Object.assign({ "class": "ui-diagram__node-mask" }, a)));
+      svg.appendChild(el("rect", Object.assign({ "class": "cherrie-diagram__node-mask" }, a)));
       svg.appendChild(el("rect", Object.assign({ "class": cls }, a)));
       svg.appendChild(nameText(p.lines, X(cx[i]), n.y + n.h / 2));
     });
@@ -1261,20 +1261,20 @@
       const it = r.it;
       if (it.t === "note") {
         const a = { x: f(X(r.nx)), y: f(r.y), width: f(r.nw), height: f(it.h), rx: "4" };
-        svg.appendChild(el("rect", Object.assign({ "class": "ui-diagram__node-mask" }, a)));
-        svg.appendChild(el("rect", Object.assign({ "class": "ui-diagram__node ui-diagram__node--store ui-diagram__node--external" }, a)));
-        const t = el("text", { "class": "ui-diagram__note-text", "text-anchor": "middle", x: f(X(r.nx) + r.nw / 2), y: f(r.y + 8 + 12) });
+        svg.appendChild(el("rect", Object.assign({ "class": "cherrie-diagram__node-mask" }, a)));
+        svg.appendChild(el("rect", Object.assign({ "class": "cherrie-diagram__node cherrie-diagram__node--store cherrie-diagram__node--external" }, a)));
+        const t = el("text", { "class": "cherrie-diagram__note-text", "text-anchor": "middle", x: f(X(r.nx) + r.nw / 2), y: f(r.y + 8 + 12) });
         if (it.lines.length === 1) t.textContent = it.lines[0];
         else it.lines.forEach((l, i2) => { const ts = el("tspan", { x: f(X(r.nx) + r.nw / 2) }, l); if (i2) ts.setAttribute("dy", "16"); t.appendChild(ts); });
         svg.appendChild(t);
       } else if (it.t === "fs") {
         const fr = r.frame, tw = tagW(fr.op);
-        svg.appendChild(el("rect", { "class": "ui-diagram__node-mask", x: f(X(fr.x0) + 8), y: f(fr.y0 + 4), width: String(tw), height: "16", rx: "2" }));
-        svg.appendChild(el("rect", { "class": "ui-diagram__tag", x: f(X(fr.x0) + 8), y: f(fr.y0 + 4), width: String(tw), height: "16", rx: "2" }));
-        svg.appendChild(el("text", { "class": "ui-diagram__tag-text", x: f(X(fr.x0) + 8 + tw / 2), y: f(fr.y0 + 16), "text-anchor": "middle" }, fr.op));
-        if (fr.text) svg.appendChild(el("text", { "class": "ui-diagram__zone-label", x: f(X(fr.x0) + 8 + tw + 8), y: f(fr.y0 + 16) }, `[${fr.text}]`));
+        svg.appendChild(el("rect", { "class": "cherrie-diagram__node-mask", x: f(X(fr.x0) + 8), y: f(fr.y0 + 4), width: String(tw), height: "16", rx: "2" }));
+        svg.appendChild(el("rect", { "class": "cherrie-diagram__tag", x: f(X(fr.x0) + 8), y: f(fr.y0 + 4), width: String(tw), height: "16", rx: "2" }));
+        svg.appendChild(el("text", { "class": "cherrie-diagram__tag-text", x: f(X(fr.x0) + 8 + tw / 2), y: f(fr.y0 + 16), "text-anchor": "middle" }, fr.op));
+        if (fr.text) svg.appendChild(el("text", { "class": "cherrie-diagram__zone-label", x: f(X(fr.x0) + 8 + tw + 8), y: f(fr.y0 + 16) }, `[${fr.text}]`));
       } else if (it.t === "fe" && r.div) {
-        if (r.div.text) svg.appendChild(el("text", { "class": "ui-diagram__zone-label", x: f(X(r.frame.x0) + 16), y: f(r.div.y + 16) }, `[${r.div.text}]`));
+        if (r.div.text) svg.appendChild(el("text", { "class": "cherrie-diagram__zone-label", x: f(X(r.frame.x0) + 16), y: f(r.div.y + 16) }, `[${r.div.text}]`));
       }
     });
 
@@ -1301,7 +1301,7 @@
       return `참여자 ${m.parts.length}명이 주고받는 메시지 ${msgs.length}개를 위에서 아래로 시간 순서대로 그린 그림.`;
     }
     const name = id => { const n = m.byId[id]; return n.shape === "start" ? "시작" : (n.shape === "end" ? "끝" : oneLine(n.lines)); };
-    const pairs = m.edges.slice(0, 6).map(e => `${name(e.from)}에서 ${Armatura.format.particle(name(e.to), "으로/로")}`);
+    const pairs = m.edges.slice(0, 6).map(e => `${name(e.from)}에서 ${Cherrie.format.particle(name(e.to), "으로/로")}`);
     return `노드 ${m.nodes.length}개와 연결 ${m.edges.length}개. ${pairs.join(", ")}${m.edges.length > 6 ? " 등으로 이어진다." : " 이어진다."}`;
   }
 
@@ -1322,18 +1322,18 @@
     svg.insertBefore(el("title", { id: `${pfx}title` }, title), svg.firstChild);
 
     const fig = document.createElement("figure");
-    fig.className = "ui-diagram ui-diagram--rendered";
+    fig.className = "cherrie-diagram cherrie-diagram--rendered";
     fig.setAttribute("data-renderer", "armatura");
     fig.setAttribute("data-kind", m.kind);
     const scroll = document.createElement("div");
-    scroll.className = "ui-diagram__scroll";
+    scroll.className = "cherrie-diagram__scroll";
     scroll.setAttribute("role", "region");
     scroll.tabIndex = 0;
     scroll.appendChild(svg);
     fig.appendChild(scroll);
     if (caption) {
       const cap = document.createElement("figcaption");
-      cap.className = "ui-diagram__caption"; cap.id = `${pfx}cap`; cap.textContent = caption;
+      cap.className = "cherrie-diagram__caption"; cap.id = `${pfx}cap`; cap.textContent = caption;
       scroll.setAttribute("aria-labelledby", `${pfx}cap`);
       fig.appendChild(cap);
     } else scroll.setAttribute("aria-label", title);
@@ -1341,7 +1341,7 @@
     const over = sz.nodes > MAX_NODES || sz.edges > MAX_EDGES;
     if (over) {
       const note = document.createElement("p");
-      note.className = "ui-text ui-text--caption ui-text--subtle ui-diagram__budget";
+      note.className = "cherrie-text cherrie-text--caption cherrie-text--subtle cherrie-diagram__budget";
       note.textContent = "노드가 많습니다 — 개요와 세부로 나눠 그리기를 권합니다";
       fig.appendChild(note);
     }
@@ -1357,7 +1357,7 @@
     return `dgr-${s || ++uid}-`;
   }
 
-  /* 원문 → <figure class="ui-diagram">. 지원 밖이거나 그리지 못하면 null */
+  /* 원문 → <figure class="cherrie-diagram">. 지원 밖이거나 그리지 못하면 null */
   function fromMermaid(source, opts) {
     opts ??= {};
     const m = parse(source);
@@ -1374,7 +1374,7 @@
 
   function supports(source) { return !!parse(source); }
 
-  Armatura.diagram = {
+  Cherrie.diagram = {
     fromMermaid,
     supports,
     /* 시험용: 파서와 마지막 실패 이유 */

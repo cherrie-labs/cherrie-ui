@@ -1,30 +1,30 @@
 /* InlineConfirm — 그 자리 확인. 단추를 누르면 같은 자리가 확인 상자로 바뀐다.
-   마크업: <div class="ui-inline-confirm" data-ui="inline-confirm">
-     <button class="ui-btn …" data-confirm-start>연결 해제</button>
-     <div class="ui-inline-confirm__box" role="group" aria-label="연결 해제 확인" hidden>
-       <p class="ui-inline-confirm__text">…결과 한 문장…</p>
-       <div class="ui-inline-confirm__actions"><button class="ui-btn ui-btn--danger ui-btn--sm" data-confirm-ok data-busy-label="해제하는 중…">연결 해제</button>
-         <button class="ui-btn ui-btn--text ui-btn--sm" data-confirm-cancel>취소</button></div></div></div>
+   마크업: <div class="cherrie-inline-confirm" data-cherrie="inline-confirm">
+     <button class="cherrie-btn …" data-confirm-start>연결 해제</button>
+     <div class="cherrie-inline-confirm__box" role="group" aria-label="연결 해제 확인" hidden>
+       <p class="cherrie-inline-confirm__text">…결과 한 문장…</p>
+       <div class="cherrie-inline-confirm__actions"><button class="cherrie-btn cherrie-btn--danger cherrie-btn--sm" data-confirm-ok data-busy-label="해제하는 중…">연결 해제</button>
+         <button class="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-confirm-cancel>취소</button></div></div></div>
    상태: idle → confirm → busy → (성공) idle · (실패) confirm + 오류 문장.
-   확인을 누르면 ui-inline-confirm:confirm 이 난다. detail.done() 으로 끝내고, detail.fail("문장") 으로 실패를 알린다. */
+   확인을 누르면 cherrie-inline-confirm:confirm 이 난다. detail.done() 으로 끝내고, detail.fail("문장") 으로 실패를 알린다. */
 (() => {
   function parts(root) {
     return {
       start: root.querySelector("[data-confirm-start]"),
-      box: root.querySelector(".ui-inline-confirm__box"),
+      box: root.querySelector(".cherrie-inline-confirm__box"),
       ok: root.querySelector("[data-confirm-ok]"),
       cancel: root.querySelector("[data-confirm-cancel]")
     };
   }
 
   function errorBox(box) {
-    let e = box.querySelector(".ui-inline-confirm__error");
+    let e = box.querySelector(".cherrie-inline-confirm__error");
     if (e) return e;
     e = document.createElement("p");
-    e.className = "ui-inline-confirm__error"; e.setAttribute("role", "alert"); e.hidden = true;
-    e.appendChild(Armatura.icon("warning-circle"));
+    e.className = "cherrie-inline-confirm__error"; e.setAttribute("role", "alert"); e.hidden = true;
+    e.appendChild(Cherrie.icon("warning-circle"));
     e.appendChild(document.createElement("span"));
-    const acts = box.querySelector(".ui-inline-confirm__actions");
+    const acts = box.querySelector(".cherrie-inline-confirm__actions");
     box.insertBefore(e, acts);
     return e;
   }
@@ -55,7 +55,7 @@
     }
   }
 
-  Armatura.register("inline-confirm", root => {
+  Cherrie.register("inline-confirm", root => {
     function onClick(e) {
       const t = e.target.closest && e.target.closest("[data-confirm-start],[data-confirm-ok],[data-confirm-cancel]");
       if (!t || !root.contains(t) || t.disabled) return;
@@ -64,7 +64,7 @@
       else {
         setState(root, "busy");
         let settled = false;
-        const ev = new CustomEvent("ui-inline-confirm:confirm", { bubbles: true, cancelable: true, detail: {
+        const ev = new CustomEvent("cherrie-inline-confirm:confirm", { bubbles: true, cancelable: true, detail: {
           done: () => { if (!settled) { settled = true; setState(root, "idle"); } },
           fail(msg) { if (!settled) { settled = true; setState(root, "confirm", msg || "하지 못했습니다. 잠시 뒤 다시 시도해 주세요."); } }
         } });
@@ -81,8 +81,8 @@
     return function cleanup() { root.removeEventListener("click", onClick); root.removeEventListener("keydown", onKey); };
   });
 
-  Armatura.inlineConfirm = {
-    open(el) { el = Armatura.byId(el); if (el) setState(el, "confirm"); },
-    close(el) { el = Armatura.byId(el); if (el) setState(el, "idle"); }
+  Cherrie.inlineConfirm = {
+    open(el) { el = Cherrie.byId(el); if (el) setState(el, "confirm"); },
+    close(el) { el = Cherrie.byId(el); if (el) setState(el, "idle"); }
   };
 })();

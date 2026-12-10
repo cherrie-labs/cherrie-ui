@@ -13,29 +13,29 @@
 ## 마크업
 
 ```html
-<nav class="ui-section-summary" aria-label="이 화면 요약">
-  <ul class="ui-section-summary__list">
-    <li><a class="ui-section-summary__item ui-section-summary__item--danger" href="#conflict">
-      <span class="ui-section-summary__count">3</span>
-      <span class="ui-section-summary__label">문서끼리 충돌·확인 요청</span>
+<nav class="cherrie-section-summary" aria-label="이 화면 요약">
+  <ul class="cherrie-section-summary__list">
+    <li><a class="cherrie-section-summary__item cherrie-section-summary__item--danger" href="#conflict">
+      <span class="cherrie-section-summary__count">3</span>
+      <span class="cherrie-section-summary__label">문서끼리 충돌·확인 요청</span>
     </a></li>
-    <li><a class="ui-section-summary__item ui-section-summary__item--danger ui-section-summary__item--empty" href="#diverge">
-      <span class="ui-section-summary__count">0</span>
-      <span class="ui-section-summary__label">결정과 다른 기획서</span>
+    <li><a class="cherrie-section-summary__item cherrie-section-summary__item--danger cherrie-section-summary__item--empty" href="#diverge">
+      <span class="cherrie-section-summary__count">0</span>
+      <span class="cherrie-section-summary__label">결정과 다른 기획서</span>
     </a></li>
   </ul>
 </nav>
 
-<section class="ui-section" id="conflict" aria-labelledby="conflict-t">
-  <div class="ui-section__header">…<h2 class="ui-section__title" id="conflict-t">문서끼리 충돌·확인 요청</h2><span class="ui-section__count">3</span>…</div>
+<section class="cherrie-section" id="conflict" aria-labelledby="conflict-t">
+  <div class="cherrie-section__header">…<h2 class="cherrie-section__title" id="conflict-t">문서끼리 충돌·확인 요청</h2><span class="cherrie-section__count">3</span>…</div>
   …
 </section>
 ```
 
-- 타일은 링크다. `href`는 아래 `ui-section`의 `id`를 가리킨다. 타일의 글자와 절 제목, 타일의 숫자와 절의 `ui-section__count`는 같게 둔다.
+- 타일은 링크다. `href`는 아래 `cherrie-section`의 `id`를 가리킨다. 타일의 글자와 절 제목, 타일의 숫자와 절의 `cherrie-section__count`는 같게 둔다.
 - 상태: `--danger`·`--warning`·`--info`·`--success`. 라벨 앞 점 하나만 그 색이 된다. 상태가 없는 절은 변형 없이 두면 회색 점이다. 뜻은 README의 상태 색 표를 따른다(먼저 고칠 것 `danger`, 결정이 필요한 것 `warning`, 기다리는 것 `info`).
 - 0건: `--empty`를 더한다. 숫자가 흐려지고 점이 속 빈 점이 된다. 타일은 빼지 않는다. 절이 늘 같은 자리에 있어야 비교된다.
-- 열 수는 타일 수와 요약이 놓인 칸의 폭으로 정한다(2026-12-07). 마지막 줄에 타일 하나만 외따로 남지 않게 하려는 것이다(8개를 일곱 열로 깔면 둘째 줄에 하나가 남았다). 기준은 화면 폭이 아니라 `ui-section-summary` 폭(컨테이너 쿼리)이라, 요약은 놓인 칸 폭을 다 쓰는 자리에 둔다.
+- 열 수는 타일 수와 요약이 놓인 칸의 폭으로 정한다(2026-12-07). 마지막 줄에 타일 하나만 외따로 남지 않게 하려는 것이다(8개를 일곱 열로 깔면 둘째 줄에 하나가 남았다). 기준은 화면 폭이 아니라 `cherrie-section-summary` 폭(컨테이너 쿼리)이라, 요약은 놓인 칸 폭을 다 쓰는 자리에 둔다.
   - 한 칸은 148px 밑으로 줄지 않는다. 그래서 칸 폭이 열 수의 상한을 정한다: 308px 미만 한 열, 468px 미만 두 열(390px 휴대폰의 칸 358px), 628px 미만 세 열, 788px 미만 네 열, 그 위 다섯 열.
   - 상한이 다섯 열이면 다섯 개까지 한 줄, 6·9개는 세 열, 10개와 13·17개(4로 나눠 하나 남는 수)는 다섯 열, 나머지는 네 열이다.
   - 상한이 그보다 작으면 마지막 줄이 하나로 끝나지 않는 열 수로 내린다(네 열 칸에서 5개 → 3 + 2, 세 열 칸에서 4개 → 2 + 2).
@@ -45,7 +45,7 @@
 
 - 스크립트가 없다. 누르면 브라우저가 그 절로 스크롤하고 주소에 `#id`가 붙는다. 뒤로 가기로 돌아온다.
 - 움직임 줄이기가 아니면 문서(또는 `AppShell` 본문)가 미끄러지듯 스크롤한다(`scroll-behavior: smooth`).
-- `id`가 있는 `ui-section`은 도착할 때 위에 `space-24`를 남긴다(`scroll-margin-top`). 위에 붙어 있는 막대가 더 높으면 제품이 스크롤 상자에 `scroll-padding-top`을 준다.
+- `id`가 있는 `cherrie-section`은 도착할 때 위에 `space-24`를 남긴다(`scroll-margin-top`). 위에 붙어 있는 막대가 더 높으면 제품이 스크롤 상자에 `scroll-padding-top`을 준다.
 - 지금 보고 있는 절을 표시하려면 제품이 그 타일에 `aria-current="true"`를 단다(테두리가 `accent`).
 
 ## 움직임
@@ -63,15 +63,15 @@
 - 타일 순서를 아래 절 순서와 같게 둔다.
 
 ```html
-<nav class="ui-section-summary" aria-label="이 화면 요약" style="inline-size: min(100%, 360px)">
-  <ul class="ui-section-summary__list">
-    <li><a class="ui-section-summary__item ui-section-summary__item--danger" href="#">
-      <span class="ui-section-summary__count">3</span>
-      <span class="ui-section-summary__label">충돌·확인 요청</span>
+<nav class="cherrie-section-summary" aria-label="이 화면 요약" style="inline-size: min(100%, 360px)">
+  <ul class="cherrie-section-summary__list">
+    <li><a class="cherrie-section-summary__item cherrie-section-summary__item--danger" href="#">
+      <span class="cherrie-section-summary__count">3</span>
+      <span class="cherrie-section-summary__label">충돌·확인 요청</span>
     </a></li>
-    <li><a class="ui-section-summary__item ui-section-summary__item--danger ui-section-summary__item--empty" href="#">
-      <span class="ui-section-summary__count">0</span>
-      <span class="ui-section-summary__label">결정과 다른 기획서</span>
+    <li><a class="cherrie-section-summary__item cherrie-section-summary__item--danger cherrie-section-summary__item--empty" href="#">
+      <span class="cherrie-section-summary__count">0</span>
+      <span class="cherrie-section-summary__label">결정과 다른 기획서</span>
     </a></li>
   </ul>
 </nav>
@@ -84,11 +84,11 @@
 - 다른 화면으로 가는 링크로 쓰지 않는다. 그럴 때는 `Stat --interactive`나 `Card --interactive`다.
 
 ```html
-<nav class="ui-section-summary" aria-label="이 화면 요약" style="inline-size: min(100%, 360px)">
-  <ul class="ui-section-summary__list">
-    <li><a class="ui-section-summary__item ui-section-summary__item--danger" href="#" style="background: var(--danger-soft); border-left: 4px solid var(--danger)">
-      <span class="ui-section-summary__count">3</span>
-      <span class="ui-section-summary__label">충돌·확인 요청</span>
+<nav class="cherrie-section-summary" aria-label="이 화면 요약" style="inline-size: min(100%, 360px)">
+  <ul class="cherrie-section-summary__list">
+    <li><a class="cherrie-section-summary__item cherrie-section-summary__item--danger" href="#" style="background: var(--cherrie-danger-soft); border-left: 4px solid var(--cherrie-danger)">
+      <span class="cherrie-section-summary__count">3</span>
+      <span class="cherrie-section-summary__label">충돌·확인 요청</span>
     </a></li>
   </ul>
 </nav>

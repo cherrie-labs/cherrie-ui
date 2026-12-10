@@ -89,7 +89,7 @@ const layoutTokens = await loadLayoutTokens(root);
 // 쪽 단위 검사(auditPage): 샘플 사이트의 밝음 1200·700·390. 부품 미리보기는 밝음 1200·390 에서 시작선 판정 둘과 표·짧은 칸 판정 다섯만(아래 PREVIEW_PAGE_CHECKS). 관문 열다섯(PAGE_GATES)과 이유 없는 건너뛰기는 기본 실패(item.failures 의 'page'),
 // 나머지 판정은 끝까지 경고다. --page-advisory 를 주면 관문도 경고로만 남는다
 report.page = { strict: !options.pageAdvisory, conditions: ['light-1200', 'light-700', 'light-390'], previewConditions: ['light-1200', 'light-390'], previewChecks: ['절 안 시작선(관문)', '열 폭 불균형(관문)', '같은 관계의 다른 단계(관문, 견본 묶음 사이만)', 'select 화살표 없음(관문)', '시작선 수(경고)', '칸 빈칸(경고)', '긴 짧은 칸(경고)', '표 가로 스크롤(경고)', '열 머리 정렬선(경고)', '그림 틀 빈칸(경고)', 'Template*: 머리표 뒤 글 시작·쌓인 표 빈 이름표·제목 되풀이·도움말 되풀이·감긴 마지막 줄(경고)', '1600 이상(--widths): 한 열 몰림(경고)'], gates: PAGE_GATES, warnings: 0, gateWarnings: 0, byCategory: {}, bySite: {}, skipped: 0, checkedCaptures: 0 };
-report.layout = { strict: !!options.layoutStrict, conditions: ['light-1200: all five checks', 'light-390: control-height only'], tokens: layoutTokens, warnings: 0, byCategory: {}, checkedCaptures: 0, textMethod: 'Range.getClientRects() first visual line; multi-line list body group box; native input content-box approximation', scope: 'pv-* layout branches excluded; nested ui-* component starts a fresh scope', notes: ['닫힌 상태와 상호작용 뒤 상태는 검사하지 않습니다.', '텍스트 Range 상자는 글꼴 메트릭 상자이며 실제 잉크 윤곽과 다를 수 있습니다.', 'calc/auto 및 토큰에서 1px 차이는 눈금 밖(계산) 후보로 분류합니다. 원인 확정은 CSS 확인이 필요합니다.'] };
+report.layout = { strict: !!options.layoutStrict, conditions: ['light-1200: all five checks', 'light-390: control-height only'], tokens: layoutTokens, warnings: 0, byCategory: {}, checkedCaptures: 0, textMethod: 'Range.getClientRects() first visual line; multi-line list body group box; native input content-box approximation', scope: 'pv-* layout branches excluded; nested cherrie-* component starts a fresh scope', notes: ['닫힌 상태와 상호작용 뒤 상태는 검사하지 않습니다.', '텍스트 Range 상자는 글꼴 메트릭 상자이며 실제 잉크 윤곽과 다를 수 있습니다.', 'calc/auto 및 토큰에서 1px 차이는 눈금 밖(계산) 후보로 분류합니다. 원인 확정은 CSS 확인이 필요합니다.'] };
 // 줄바꿈 단위 검사(auditWrap): 모든 화면의 밝음 세 폭. 「낱말 안 줄바꿈」·「감긴 마지막 줄」(글 문단) 둘 다 경고다
 report.wrap = { conditions: ['light-*'], judgments: WRAP_WARNINGS, warnings: 0, byCategory: {}, checkedCaptures: 0 };
 // 틀 검사(audit.mjs auditFrame)와 날 z-index(zindex.mjs, CSS 파일을 한 번 읽는다). 모두 경고이며 실패로 세지 않는다
@@ -108,10 +108,10 @@ const TEMPLATE_PAGE_CHECKS = [...PREVIEW_PAGE_CHECKS, '머리표 뒤 글 시작'
 function exampleMarks() {
   let skipped = 0, short = 0, controls = 0;
   // 닫힌 접기(details)·넘침을 자르는 조상 밖으로 나간 부분은 그려지지 않으므로 잘린 상자만 본다
-  const marks = [...document.querySelectorAll('.ui-example__controls')].map(el => {
-    const root = el.closest('.ui-example');
+  const marks = [...document.querySelectorAll('.cherrie-example__controls')].map(el => {
+    const root = el.closest('.cherrie-example');
     if (root) {
-      const code = root.querySelector('.ui-example__code');
+      const code = root.querySelector('.cherrie-example__code');
       const expected = (root.getAttribute('data-themes') !== 'off') + (root.getAttribute('data-widths') !== 'off') + (code ? (code.hidden ? 2 : 1) : 0);
       const seen = [...el.children].filter(c => !c.hidden && getComputedStyle(c).display !== 'none').length;
       controls += seen;
@@ -144,12 +144,12 @@ function openOverlays() {
 // 전체 쪽 그림은 고정·sticky 요소를 지금 스크롤 자리에 그려, 내려간 채 찍으면 상단 막대·옆 칸이 쪽 중간에 박혔다
 function scrollHome() {
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  for (const m of document.querySelectorAll('.ui-app-shell__main, .ui-frame[data-scroll="regions"] > [data-region]')) m.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  for (const m of document.querySelectorAll('.cherrie-app-shell__main, .cherrie-frame[data-scroll="regions"] > [data-region]')) m.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 }
 function scrollState() {
-  // 영역 틀(ui-frame data-scroll="regions")은 영역마다 스크롤한다. 가장 많이 내려간 영역의 값을 main 으로 남긴다
-  const mains = document.querySelectorAll('.ui-app-shell__main, .ui-frame[data-scroll="regions"] > [data-region]');
+  // 영역 틀(cherrie-frame data-scroll="regions")은 영역마다 스크롤한다. 가장 많이 내려간 영역의 값을 main 으로 남긴다
+  const mains = document.querySelectorAll('.cherrie-app-shell__main, .cherrie-frame[data-scroll="regions"] > [data-region]');
   return { x: Math.round(scrollX), y: Math.round(scrollY), main: Math.max(0, ...[...mains].map(m => Math.round(m.scrollTop))) };
 }
 // 전체 쪽 그림은 화면 아래에 붙은 막대(구매 단추 줄 등)를 첫 화면 바닥(900·844px)에 그려 쪽 중간을 가렸다.
@@ -176,21 +176,21 @@ function dropBottomBars() {
   }
   return moved;
 }
-// Mermaid 틀(.ui-mermaid)은 화면에 들어올 때 그린다. 전체 쪽 캡처는 스크롤하지 않아 첫 화면 밖 틀이 뼈대(Skeleton)로 남았다.
+// Mermaid 틀(.cherrie-mermaid)은 화면에 들어올 때 그린다. 전체 쪽 캡처는 스크롤하지 않아 첫 화면 밖 틀이 뼈대(Skeleton)로 남았다.
 // 아직 안 그린 틀(data-state="idle")을 그리게 하고, 모든 틀이 drawn 이나 error 가 될 때까지 기다린다(쪽·iframe 모두)
 async function settleMermaid(page, timeout = 20000) {
   const result = { total: 0, drawn: 0, error: 0, pending: 0 };
   for (const frame of page.frames()) {
     let n = 0;
-    try { n = await frame.evaluate(() => { const els = [...document.querySelectorAll('.ui-mermaid')]; for (const el of els) if ((el.getAttribute('data-state') || 'idle') === 'idle') el.__armaturaMermaid?.redraw(); return els.length; }); } catch { continue; }
+    try { n = await frame.evaluate(() => { const els = [...document.querySelectorAll('.cherrie-mermaid')]; for (const el of els) if ((el.getAttribute('data-state') || 'idle') === 'idle') el.__armaturaMermaid?.redraw(); return els.length; }); } catch { continue; }
     if (!n) continue;
-    await frame.waitForFunction(() => [...document.querySelectorAll('.ui-mermaid')].every(el => ['drawn', 'error'].includes(el.getAttribute('data-state'))), null, { timeout }).catch(() => {});
-    // 막 그린 그림은 나타나는 움직임(ui-mermaid__rendered)으로 흐리게 시작한다. 끝날 때까지 기다려야 대비 검사와 그림이 맞다
+    await frame.waitForFunction(() => [...document.querySelectorAll('.cherrie-mermaid')].every(el => ['drawn', 'error'].includes(el.getAttribute('data-state'))), null, { timeout }).catch(() => {});
+    // 막 그린 그림은 나타나는 움직임(cherrie-mermaid__rendered)으로 흐리게 시작한다. 끝날 때까지 기다려야 대비 검사와 그림이 맞다
     await frame.evaluate(() => Promise.race([
-      Promise.all([...document.querySelectorAll('.ui-mermaid')].flatMap(el => el.getAnimations({ subtree: true })).filter(a => a.effect?.getComputedTiming().iterations !== Infinity).map(a => a.finished.catch(() => {}))),
+      Promise.all([...document.querySelectorAll('.cherrie-mermaid')].flatMap(el => el.getAnimations({ subtree: true })).filter(a => a.effect?.getComputedTiming().iterations !== Infinity).map(a => a.finished.catch(() => {}))),
       new Promise(resolve => setTimeout(resolve, 3000)),
     ])).catch(() => {});
-    const c = await frame.evaluate(() => [...document.querySelectorAll('.ui-mermaid')].map(el => el.getAttribute('data-state') || 'idle')).catch(() => []);
+    const c = await frame.evaluate(() => [...document.querySelectorAll('.cherrie-mermaid')].map(el => el.getAttribute('data-state') || 'idle')).catch(() => []);
     result.total += c.length; result.drawn += c.filter(x => x === 'drawn').length; result.error += c.filter(x => x === 'error').length;
     result.pending += c.filter(x => x !== 'drawn' && x !== 'error').length;
   }
@@ -226,7 +226,7 @@ try {
     for (const condition of conditions) {
       // Preserve the complete preview, including head scripts, CDN links and body attributes.
       let html = preview.replace(/<html\b([^>]*)>/i, (_, attrs) => `<html${attrs.replace(/\sdata-theme\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')} data-theme="${condition.theme}">`);
-      html = html.replace(/<head\b[^>]*>/i, match => `${match}\n<base href="/components/${encodeURIComponent(name)}/"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/components/bundle.css"><style>html{background:var(--bg);color:var(--text)}</style><script src="/components/bundle.js"></script>`);
+      html = html.replace(/<head\b[^>]*>/i, match => `${match}\n<base href="/components/${encodeURIComponent(name)}/"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/components/bundle.css"><style>html{background:var(--cherrie-bg);color:var(--cherrie-text)}</style><script src="/components/bundle.js"></script>`);
       const key = `${name}-${condition.id}.html`, filename = path.join(temporary, key);
       await fs.writeFile(filename, html); files.set('/harness/' + key, filename);
     }
@@ -321,8 +321,8 @@ try {
           // 앱 틀은 본문 칸 안에서 스크롤한다. 본문 칸이 더 스크롤하지 않을 만큼 창을 늘린다(최대 6000px).
           // 본문 칸 아래의 아래 탭 막대 높이까지 더한다(예전에는 본문 높이만 더해 막대가 본문 끝 57px 을 덮었다)
           for (let i = 0; i < 3; i++) {
-            // 영역 틀(ui-frame data-scroll="regions")은 영역마다 스크롤하므로 가장 길게 남은 영역만큼 늘린다
-            const need = await page.evaluate(() => { const ms = [...document.querySelectorAll('.ui-app-shell__main, .ui-frame[data-scroll="regions"] > [data-region]')]; return ms.length ? Math.max(...ms.map(m => Math.ceil(innerHeight + m.scrollHeight - m.clientHeight))) : 0; });
+            // 영역 틀(cherrie-frame data-scroll="regions")은 영역마다 스크롤하므로 가장 길게 남은 영역만큼 늘린다
+            const need = await page.evaluate(() => { const ms = [...document.querySelectorAll('.cherrie-app-shell__main, .cherrie-frame[data-scroll="regions"] > [data-region]')]; return ms.length ? Math.max(...ms.map(m => Math.ceil(innerHeight + m.scrollHeight - m.clientHeight))) : 0; });
             const now = page.viewportSize().height;
             if (need <= now || now >= 6000) break;
             item.viewportHeight = Math.min(need, 6000);
@@ -494,7 +494,7 @@ try {
     const clean = css.replace(/\/\*[\s\S]*?\*\//g, match=>match.replace(/[^\n]/g,' '));
     for (const match of clean.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
       const rule = normalizeRule(match[1]);
-      if (!rule.includes('.ui-')) continue;
+      if (!rule.includes('.cherrie-')) continue;
       const offset = match.index+match[1].search(/\S/);
       const entry = { file: 'src/css/'+file, line: clean.slice(0,offset).split('\n').length, rule };
       if (!sourceRules.has(rule)) sourceRules.set(rule,[]);

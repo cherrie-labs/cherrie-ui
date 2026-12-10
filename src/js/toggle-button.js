@@ -1,9 +1,9 @@
 /* ToggleButton — 켜고 끄는 단추. aria-pressed 를 바꾸고, 모양 아이콘(별·하트·종 …)은 켜지면 fill 굵기로 다시 그린다.
    글자·정렬 아이콘(text-italic, text-align-left …)은 fill 굵기가 속이 찬 네모라 알아볼 수 없으므로 regular 로 둔다.
    켜짐은 단추 바탕(accent-soft)이 보여 준다. 목록 밖 아이콘을 채우려면 아이콘에 data-fill-on 을 단다.
-   마크업: <button class="ui-toggle-button" aria-pressed="false"><i class="ui-icon" data-icon="text-b"></i></button>
+   마크업: <button class="cherrie-toggle-button" aria-pressed="false"><i class="cherrie-icon" data-icon="text-b"></i></button>
    ToggleGroup 안의 단추는 묶음이 켜짐을 맡는다. DateRangeInput 의 미리 정한 기간 단추(data-preset)는
-   DateRangeInput 이 고른 기간에 맞춰 aria-pressed 를 정하므로, 이 스크립트가 붙잡지 않는다(누름을 뒤집지 않고 ui-toggle:change 도 보내지 않는다). */
+   DateRangeInput 이 고른 기간에 맞춰 aria-pressed 를 정하므로, 이 스크립트가 붙잡지 않는다(누름을 뒤집지 않고 cherrie-toggle:change 도 보내지 않는다). */
 (() => {
   const SVGNS = "http://www.w3.org/2000/svg";
   /* 채워도 모양이 그대로 읽히는 아이콘만 켜질 때 fill 로 바꾼다 */
@@ -22,9 +22,9 @@
     Array.prototype.forEach.call(nodes, n => {
       const w = weight === "fill" && !fillsOn(n) ? "regular" : weight;
       if (n.getAttribute("data-weight") === w) return;
-      if (n.namespaceURI === SVGNS && Armatura.icon) {
-        const cls = (n.getAttribute("class") || "").split(/\s+/).filter(c => c && c !== "ui-icon").join(" ");
-        const svg = Armatura.icon(n.getAttribute("data-icon"), { weight: w, className: cls, label: n.getAttribute("aria-label") });
+      if (n.namespaceURI === SVGNS && Cherrie.icon) {
+        const cls = (n.getAttribute("class") || "").split(/\s+/).filter(c => c && c !== "cherrie-icon").join(" ");
+        const svg = Cherrie.icon(n.getAttribute("data-icon"), { weight: w, className: cls, label: n.getAttribute("aria-label") });
         if (svg && n.hasAttribute("data-fill-on")) svg.setAttribute("data-fill-on", n.getAttribute("data-fill-on"));
         if (svg) n.replaceWith(svg);
       } else {
@@ -44,23 +44,23 @@
     redraw(btn, on ? "fill" : "regular");
   }
 
-  Armatura.register("toggle-button", btn => {
+  Cherrie.register("toggle-button", btn => {
     redraw(btn, isOn(btn) ? "fill" : "regular");
-    if (btn.closest(".ui-toggle-group")) return;
+    if (btn.closest(".cherrie-toggle-group")) return;
     function onClick() {
       if (btn.disabled || btn.getAttribute("aria-disabled") === "true") return;
       const next = !isOn(btn);
       setPressed(btn, next);
-      btn.dispatchEvent(new CustomEvent("ui-toggle:change", { bubbles: true, detail: { pressed: next } }));
+      btn.dispatchEvent(new CustomEvent("cherrie-toggle:change", { bubbles: true, detail: { pressed: next } }));
     }
     btn.addEventListener("click", onClick);
     return function cleanup() { btn.removeEventListener("click", onClick); };
-  }, { selector: ".ui-toggle-button[aria-pressed]:not([data-preset])" });
+  }, { selector: ".cherrie-toggle-button[aria-pressed]:not([data-preset])" });
 
-  Armatura.toggleButton = {
-    set(idOrEl, on) { const b = Armatura.byId(idOrEl); if (b) setPressed(b, !!on); },
-    toggle(idOrEl) { const b = Armatura.byId(idOrEl); if (b) setPressed(b, !isOn(b)); },
-    isOn(idOrEl) { const b = Armatura.byId(idOrEl); return !!b && isOn(b); },
+  Cherrie.toggleButton = {
+    set(idOrEl, on) { const b = Cherrie.byId(idOrEl); if (b) setPressed(b, !!on); },
+    toggle(idOrEl) { const b = Cherrie.byId(idOrEl); if (b) setPressed(b, !isOn(b)); },
+    isOn(idOrEl) { const b = Cherrie.byId(idOrEl); return !!b && isOn(b); },
     fillOn: [...FILL_ON]   // 켜질 때 fill 로 바꾸는 아이콘 이름(읽기용 사본)
   };
 })();

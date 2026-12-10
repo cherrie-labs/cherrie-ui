@@ -19,7 +19,7 @@ try {
   await fs.mkdir(path.join(fixture, 'tools/capture'), { recursive: true });
   for (const name of ['capture.mjs', 'audit.mjs', 'images.mjs', 'layout-tokens.mjs', 'image-check.mjs', 'png.mjs', 'browser.mjs', 'settle.mjs', 'zindex.mjs']) await fs.copyFile(path.join(here, name), path.join(fixture, 'tools/capture', name));
   await fs.symlink(path.join(here, 'node_modules'), path.join(fixture, 'tools/capture/node_modules'));
-  await fs.writeFile(path.join(fixture, 'tokens.css'), 'html{--bg:white;--text:black}');
+  await fs.writeFile(path.join(fixture, 'tokens.css'), 'html{--cherrie-bg:white;--cherrie-text:black}');
   await fs.mkdir(path.join(fixture, 'components'), { recursive: true });
   await fs.writeFile(path.join(fixture, 'components/bundle.css'), 'body{margin:0}');
   await fs.writeFile(path.join(fixture, 'components/bundle.js'), '');
@@ -30,12 +30,12 @@ try {
     // 계속 다시 내려가는 쪽: 되돌려도 찍을 때 scrollY 가 0 이 아니다
     Drifting: page(tall(30), `setInterval(() => scrollTo(0, 400), 5);`),
     // 그리기를 끝내지 못한 Mermaid 틀(뼈대 남음)과 다 그린 틀
-    MermaidStuck: page(`<figure class="ui-mermaid" data-state="idle">그리는 중</figure>`),
-    MermaidDrawn: page(`<figure class="ui-mermaid" data-state="drawn">그림</figure>`),
+    MermaidStuck: page(`<figure class="cherrie-mermaid" data-state="idle">그리는 중</figure>`),
+    MermaidDrawn: page(`<figure class="cherrie-mermaid" data-state="drawn">그림</figure>`),
     // 16,384px 보다 긴 쪽: 조각으로 찍어 이어 반복이 없어야 한다
     Tall: page(tall(200)),
     // 브라우저가 한 장으로 디코딩하지 못하는 그림(1440 × 47,000 = 67,680,000화소 > 2^26). 맨 아래에 예시 틀 막대를 둬 그 자리의 잉크도 그림에서 읽게 한다
-    VeryTall: page(`${tall(469)}<div class="ui-example" style="height:100px"><div class="ui-example__controls" style="display:inline-flex;gap:8px;padding:8px"><button>밝음</button><button>390</button></div></div>`),
+    VeryTall: page(`${tall(469)}<div class="cherrie-example" style="height:100px"><div class="cherrie-example__controls" style="display:inline-flex;gap:8px;padding:8px"><button>밝음</button><button>390</button></div></div>`),
     // 열린 모달: 창 높이로만 찍는다
     Modal: page(`${tall(30)}<dialog id="d"><p>열린 대화상자</p></dialog>`, `document.getElementById('d').showModal();`),
     // 서버 응답처럼 300ms 뒤에 그리는 쪽: 그린 뒤에 검사한다(넓은 줄이 overflow 로 잡힌다)

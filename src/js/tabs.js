@@ -1,13 +1,13 @@
 /* Tabs — 선택, 화살표·Home/End, 미끄러지는 표시줄. */
 (() => {
-  Armatura.register("tabs", root => {
+  Cherrie.register("tabs", root => {
     const list = root.querySelector('[role="tablist"]');
     if (!list) return;
-    const segmented = root.classList.contains("ui-tabs--segmented");
-    let indicator = list.querySelector(".ui-tabs__indicator");
+    const segmented = root.classList.contains("cherrie-tabs--segmented");
+    let indicator = list.querySelector(".cherrie-tabs__indicator");
     if (!indicator) {
       indicator = document.createElement("span");
-      indicator.className = "ui-tabs__indicator";
+      indicator.className = "cherrie-tabs__indicator";
       indicator.setAttribute("aria-hidden", "true");
       list.insertBefore(indicator, list.firstChild);
     }
@@ -46,7 +46,7 @@
       });
       place(true);
       if (focus) tab.focus();
-      root.dispatchEvent(new CustomEvent("ui-tabs:change", { bubbles: true, detail: { tab } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ root.dispatchEvent(new CustomEvent("ui-tabs-change", { bubbles: true, detail: { tab } }));
+      root.dispatchEvent(new CustomEvent("cherrie-tabs:change", { bubbles: true, detail: { tab } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ root.dispatchEvent(new CustomEvent("cherrie-tabs-change", { bubbles: true, detail: { tab } }));
     }
 
     function onClick(e) {

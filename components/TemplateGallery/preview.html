@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; background: var(--bg); }
+  body { margin: 0; background: var(--cherrie-bg); }
   /* 배치만: 사진 격자는 칸 최소 폭으로 열 수를 정한다(1440 다섯 열, 1200 네 열, 700·390 두 열). 칸이 쪽 끝선까지 채운다 */
   .pv-photos { --_min: 220px; margin: 0; padding: 0; list-style: none; }
   @media (max-width: 599.98px) { .pv-photos { --_min: 150px; } }
@@ -13,73 +13,73 @@
   .pv-view img { object-fit: contain; }
   /* 크게 보기 높이: 화면이 낮으면 사진 칸이 줄어 머리(제목·닫기)와 바닥 단추가 함께 보인다.
      상자 최대 높이 안에서 몸 줄(1fr)만 줄고, 사진 칸은 4:3 높이에서 줄어든 줄 높이까지 내려간다 */
-  #gl-viewer .ui-dialog { grid-template-rows: auto minmax(0, 1fr) auto; }
-  #gl-viewer .ui-dialog__body { min-height: 0; }
-  .pv-view { flex: 0 1 auto; min-height: var(--space-96); }
+  #gl-viewer .cherrie-dialog { grid-template-rows: auto minmax(0, 1fr) auto; }
+  #gl-viewer .cherrie-dialog__body { min-height: 0; }
+  .pv-view { flex: 0 1 auto; min-height: var(--cherrie-space-96); }
 </style><!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/templates/Gallery.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
-<a class="ui-app-shell__skip" href="#gl-main">본문으로 건너뛰기</a>
+<body class="cherrie-root">
+<a class="cherrie-app-shell__skip" href="#gl-main">본문으로 건너뛰기</a>
 
-<header class="ui-top-nav" data-ui="top-nav">
-  <div class="ui-top-nav__inner">
-    <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="gl-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
-    <a class="ui-top-nav__brand" href="#">서비스 이름</a>
-    <nav class="ui-top-nav__links" aria-label="주요 메뉴">
-      <a class="ui-top-nav__link" href="#" aria-current="page">사진</a>
-      <a class="ui-top-nav__link" href="#">앨범</a>
-      <a class="ui-top-nav__link" href="#">올리는 법</a>
+<header class="cherrie-top-nav" data-cherrie="top-nav">
+  <div class="cherrie-top-nav__inner">
+    <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-top-nav__toggle" data-cherrie-open="gl-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="cherrie-icon" data-icon="list"></i></button>
+    <a class="cherrie-top-nav__brand" href="#">서비스 이름</a>
+    <nav class="cherrie-top-nav__links" aria-label="주요 메뉴">
+      <a class="cherrie-top-nav__link" href="#" aria-current="page">사진</a>
+      <a class="cherrie-top-nav__link" href="#">앨범</a>
+      <a class="cherrie-top-nav__link" href="#">올리는 법</a>
     </nav>
-    <div class="ui-top-nav__actions">
-      <button type="button" class="ui-btn ui-btn--primary"><i class="ui-icon" data-icon="upload-simple"></i>사진 올리기</button>
+    <div class="cherrie-top-nav__actions">
+      <button type="button" class="cherrie-btn cherrie-btn--primary"><i class="cherrie-icon" data-icon="upload-simple"></i>사진 올리기</button>
     </div>
   </div>
 </header>
 
-<dialog class="ui-mobile-menu" id="gl-menu" data-ui="mobile-menu" aria-label="메뉴">
-  <div class="ui-mobile-menu__panel">
-    <div class="ui-mobile-menu__head"><p class="ui-mobile-menu__title">서비스 이름</p><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
-    <nav class="ui-mobile-menu__body" aria-label="전체 메뉴">
-      <ul class="ui-mobile-menu__list">
-        <li><a class="ui-mobile-menu__link" href="#" aria-current="page">사진<i class="ui-icon" data-icon="caret-right"></i></a></li>
-        <li><a class="ui-mobile-menu__link" href="#">앨범<i class="ui-icon" data-icon="caret-right"></i></a></li>
-        <li><a class="ui-mobile-menu__link" href="#">올리는 법<i class="ui-icon" data-icon="caret-right"></i></a></li>
+<dialog class="cherrie-mobile-menu" id="gl-menu" data-cherrie="mobile-menu" aria-label="메뉴">
+  <div class="cherrie-mobile-menu__panel">
+    <div class="cherrie-mobile-menu__head"><p class="cherrie-mobile-menu__title">서비스 이름</p><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
+    <nav class="cherrie-mobile-menu__body" aria-label="전체 메뉴">
+      <ul class="cherrie-mobile-menu__list">
+        <li><a class="cherrie-mobile-menu__link" href="#" aria-current="page">사진<i class="cherrie-icon" data-icon="caret-right"></i></a></li>
+        <li><a class="cherrie-mobile-menu__link" href="#">앨범<i class="cherrie-icon" data-icon="caret-right"></i></a></li>
+        <li><a class="cherrie-mobile-menu__link" href="#">올리는 법<i class="cherrie-icon" data-icon="caret-right"></i></a></li>
       </ul>
     </nav>
   </div>
 </dialog>
 
-<main class="ui-page" id="gl-main" tabindex="-1">
-  <header class="ui-page-header">
-    <div class="ui-page-header__row"><h1 class="ui-page-header__title">사진</h1></div>
-    <p class="ui-page-header__desc" id="gl-desc">팀이 올린 사진을 분류별로 모았습니다. 사진을 누르면 크게 보고, 화살표 키로 앞뒤 사진을 넘깁니다.</p>
+<main class="cherrie-page" id="gl-main" tabindex="-1">
+  <header class="cherrie-page-header">
+    <div class="cherrie-page-header__row"><h1 class="cherrie-page-header__title">사진</h1></div>
+    <p class="cherrie-page-header__desc" id="gl-desc">팀이 올린 사진을 분류별로 모았습니다. 사진을 누르면 크게 보고, 화살표 키로 앞뒤 사진을 넘깁니다.</p>
   </header>
 
-  <div class="ui-stack ui-stack--block">
+  <div class="cherrie-stack cherrie-stack--block">
     <!-- 분류 거르기(SegmentedControl)는 사진 목록에서 건수를 센 뒤 스크립트가 이 자리에 놓는다 -->
     <div id="gl-filter" hidden></div>
-    <p class="ui-sr-only" id="gl-count" aria-live="polite"></p>
-    <ul class="ui-grid ui-grid--auto pv-photos" id="gl-grid" aria-label="사진 목록"></ul>
+    <p class="cherrie-sr-only" id="gl-count" aria-live="polite"></p>
+    <ul class="cherrie-grid cherrie-grid--auto pv-photos" id="gl-grid" aria-label="사진 목록"></ul>
   </div>
 </main>
 
 <!-- 크게 보기: 대화상자(Dialog --lg). 480px 이하에서는 아래에서 올라오는 시트가 된다 -->
-<dialog class="ui-overlay ui-overlay--sheet" id="gl-viewer" data-ui="dialog" aria-labelledby="gl-v-title">
-  <div class="ui-dialog ui-dialog--lg">
-    <div class="ui-dialog__head">
-      <h2 class="ui-dialog__title" id="gl-v-title">사진</h2>
-      <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+<dialog class="cherrie-overlay cherrie-overlay--sheet" id="gl-viewer" data-cherrie="dialog" aria-labelledby="gl-v-title">
+  <div class="cherrie-dialog cherrie-dialog--lg">
+    <div class="cherrie-dialog__head">
+      <h2 class="cherrie-dialog__title" id="gl-v-title">사진</h2>
+      <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
-    <div class="ui-dialog__body ui-stack ui-stack--group">
-      <div class="ui-aspect ui-aspect--4-3 pv-view" id="gl-v-photo"></div>
-      <p class="ui-text ui-text--sm ui-text--subtle" id="gl-v-meta" aria-live="polite"></p>
+    <div class="cherrie-dialog__body cherrie-stack cherrie-stack--group">
+      <div class="cherrie-aspect cherrie-aspect--4-3 pv-view" id="gl-v-photo"></div>
+      <p class="cherrie-text cherrie-text--sm cherrie-text--subtle" id="gl-v-meta" aria-live="polite"></p>
     </div>
-    <div class="ui-dialog__foot">
-      <button type="button" class="ui-btn ui-btn--secondary" id="gl-prev"><i class="ui-icon" data-icon="arrow-left"></i>이전 사진</button>
-      <button type="button" class="ui-btn ui-btn--secondary" id="gl-next" data-autofocus>다음 사진<i class="ui-icon" data-icon="arrow-right"></i></button>
+    <div class="cherrie-dialog__foot">
+      <button type="button" class="cherrie-btn cherrie-btn--secondary" id="gl-prev"><i class="cherrie-icon" data-icon="arrow-left"></i>이전 사진</button>
+      <button type="button" class="cherrie-btn cherrie-btn--secondary" id="gl-next" data-autofocus>다음 사진<i class="cherrie-icon" data-icon="arrow-right"></i></button>
     </div>
   </div>
 </dialog>
@@ -116,22 +116,22 @@
     /* 분류 거르기: 「전체」 + 사진이 있는 분류만. 칸 이름 옆 숫자는 목록에서 센 건수다 */
     const groups = [{ key: "all", label: "전체", n: all.length }].concat(GROUPS.map(g => ({ key: g.key, label: g.label, n: all.filter(p => p.group === g.key).length })).filter(g => g.n));
     const filter = document.createElement("div");
-    filter.className = "ui-segmented";
+    filter.className = "cherrie-segmented";
     filter.id = "gl-filter";
-    filter.setAttribute("data-ui", "segmented");
+    filter.setAttribute("data-cherrie", "segmented");
     filter.setAttribute("role", "radiogroup");
     filter.setAttribute("aria-label", "사진 분류");
-    filter.innerHTML = '<span class="ui-segmented__thumb" aria-hidden="true"></span>' + groups.map((g, i) =>
-      `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="gl-group" value="${g.key}"${i ? "" : " checked"}><span>${esc(g.label)} ${g.n}</span></label>`).join("");
+    filter.innerHTML = '<span class="cherrie-segmented__thumb" aria-hidden="true"></span>' + groups.map((g, i) =>
+      `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="gl-group" value="${g.key}"${i ? "" : " checked"}><span>${esc(g.label)} ${g.n}</span></label>`).join("");
     if (all.length) $("gl-filter").replaceWith(filter);
 
     function render() {
       if (!all.length) {
-        grid.outerHTML = '<section class="ui-empty"><div class="ui-empty__mark"><i class="ui-icon" data-icon="image" aria-hidden="true"></i></div><h2 class="ui-empty__title">아직 올린 사진이 없습니다</h2><p class="ui-empty__text">처음 올린 사진이 이 자리에 보입니다.</p><div class="ui-empty__actions"><button type="button" class="ui-btn ui-btn--primary"><i class="ui-icon" data-icon="upload-simple"></i>사진 올리기</button></div></section>';
+        grid.outerHTML = '<section class="cherrie-empty"><div class="cherrie-empty__mark"><i class="cherrie-icon" data-icon="image" aria-hidden="true"></i></div><h2 class="cherrie-empty__title">아직 올린 사진이 없습니다</h2><p class="cherrie-empty__text">처음 올린 사진이 이 자리에 보입니다.</p><div class="cherrie-empty__actions"><button type="button" class="cherrie-btn cherrie-btn--primary"><i class="cherrie-icon" data-icon="upload-simple"></i>사진 올리기</button></div></section>';
         return;
       }
       grid.innerHTML = shown.map((p, i) =>
-        `<li><a class="ui-card ui-card--product ui-card--interactive" id="${p.id}" href="#${p.id}" data-index="${i}"><span class="ui-aspect"><img src="${esc(p.src)}" alt="" loading="lazy"></span><span class="ui-card__title">${esc(p.alt)}</span><span class="ui-card__body">${esc(p.groupLabel)}</span></a></li>`).join("");
+        `<li><a class="cherrie-card cherrie-card--product cherrie-card--interactive" id="${p.id}" href="#${p.id}" data-index="${i}"><span class="cherrie-aspect"><img src="${esc(p.src)}" alt="" loading="lazy"></span><span class="cherrie-card__title">${esc(p.alt)}</span><span class="cherrie-card__body">${esc(p.groupLabel)}</span></a></li>`).join("");
       $("gl-count").textContent = `사진 ${shown.length}장`;
     }
 
@@ -152,14 +152,14 @@
       if (!id || $("gl-viewer").open) return;
       let i = shown.findIndex(p => p.id === id);
       if (i < 0 && all.some(p => p.id === id)) {
-        Armatura.segmented.set(filter, "all");
+        Cherrie.segmented.set(filter, "all");
         shown = all;
         render();
         i = shown.findIndex(p => p.id === id);
       }
       if (i < 0) return;
       show(i);
-      Armatura.dialog.open("gl-viewer");
+      Cherrie.dialog.open("gl-viewer");
     }
 
     grid.addEventListener("click", e => {
@@ -167,7 +167,7 @@
       if (!a) return;
       e.preventDefault();
       show(Number(a.dataset.index));
-      Armatura.dialog.open("gl-viewer");
+      Cherrie.dialog.open("gl-viewer");
     });
     $("gl-prev").addEventListener("click", () => show(current - 1));
     $("gl-next").addEventListener("click", () => show(current + 1));
@@ -176,13 +176,13 @@
       if (e.key === "ArrowRight") { e.preventDefault(); show(current + 1); }
     });
     /* 닫으면 보던 사진의 칸으로 포커스를 돌려준다(목록이 다시 그려졌을 수 있어 번호로 찾는다) */
-    $("gl-viewer").addEventListener("ui-dialog:close", () => {
+    $("gl-viewer").addEventListener("cherrie-dialog:close", () => {
       history.replaceState(null, "", location.pathname + location.search);
       const a = grid.querySelector(`a[data-index="${current}"]`);
       if (a) a.focus();
     });
     window.addEventListener("hashchange", openFromHash);
-    filter.addEventListener("ui-segmented:change", e => {
+    filter.addEventListener("cherrie-segmented:change", e => {
       const key = e.detail.value;
       shown = key === "all" ? all : all.filter(p => p.group === key);
       render();
@@ -190,7 +190,7 @@
     render();
     openFromHash();
   }
-  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+  if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
 })();
 </script>
 </body></html>

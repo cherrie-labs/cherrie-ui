@@ -17,7 +17,7 @@
 //               600px 미만 서랍 닫기 단추 누름 범위 44px
 //      달력 — 설명 글에 방향 없음, 두 칸일 때 카드·옆 칸 바닥이 맞고 날을 바꿔도 카드 높이가 그대로, 새 일정과 제출 검사,
 //               시작 시각 비우면 막힘 · 「하루 종일」, 다른 달(2027-01) 일정 뒤 설명·칩 수, 600px 미만 날 단추 44px · 대화상자 닫기 44px.
-//      달력에서 ui-calendar--fill 을 떼고 시작선에 붙이면 균형 검사가 그 달력을 잡는지도 본다(검사기가 실제로 걸리는지)
+//      달력에서 cherrie-calendar--fill 을 떼고 시작선에 붙이면 균형 검사가 그 달력을 잡는지도 본다(검사기가 실제로 걸리는지)
 // --shots 를 주면 폭·테마마다 앱 틀 본문 전체가 보이게 화면을 늘려 PNG 로 찍는다.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -57,8 +57,8 @@ const fail = (msg) => { failures.push(msg); console.log(`실패 ${msg}`); };
 // 균형 검사: 브라우저에서 돈다(page.evaluate 로 글자만 넘어가므로 바깥 이름을 쓰지 않는다)
 function balance() {
   const out = [];
-  const BOX = '.ui-card, .ui-app-shell__detail-body, .ui-dialog__body, .ui-drawer__body, .ui-page, .ui-section, .ui-app-shell__main, [class^="app-"], [class*=" app-"]';
-  const TEXT = 'p, h1, h2, h3, h4, h5, h6, label, .ui-field__label, .ui-field__help, .ui-section__header, .ui-heading-group, .ui-page-header, script, style, template, dialog';
+  const BOX = '.cherrie-card, .cherrie-app-shell__detail-body, .cherrie-dialog__body, .cherrie-drawer__body, .cherrie-page, .cherrie-section, .cherrie-app-shell__main, [class^="app-"], [class*=" app-"]';
+  const TEXT = 'p, h1, h2, h3, h4, h5, h6, label, .cherrie-field__label, .cherrie-field__help, .cherrie-section__header, .cherrie-heading-group, .cherrie-page-header, script, style, template, dialog';
   const vis = (el) => { const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return false; for (let p = el; p; p = p.parentElement) { const s = getComputedStyle(p); if (s.display === 'none' || s.visibility === 'hidden') return false; } return true; };
   const sel = (el) => { const parts = []; for (let e = el; e && e !== document.body && parts.length < 4; e = e.parentElement) parts.unshift(e.id ? `#${e.id}` : e.localName + [...e.classList].slice(0, 2).map(c => `.${c}`).join('')); return parts.join(' > '); };
   for (const box of document.querySelectorAll(BOX)) {
@@ -73,7 +73,7 @@ function balance() {
     const kids = [...box.children].filter(k => vis(k) && !k.matches(TEXT) && !['absolute', 'fixed'].includes(getComputedStyle(k).position));
     for (const k of kids) {
       const ks = getComputedStyle(k);
-      if (ks.display.startsWith('inline') || k.matches('.ui-btn, .ui-link, [data-balance-skip]')) continue;
+      if (ks.display.startsWith('inline') || k.matches('.cherrie-btn, .cherrie-link, [data-balance-skip]')) continue;
       const kr = k.getBoundingClientRect();
       const alone = !kids.some(o => o !== k && (() => { const or = o.getBoundingClientRect(); return or.top < kr.bottom - 1 && or.bottom > kr.top + 1; })());
       if (!alone) continue;
@@ -85,7 +85,7 @@ function balance() {
   }
   // 세로 균형: 바탕·테두리가 있는 상자(카드)가 옆에 나란히 선 칸보다 일찍 끝나 상자 아래만 비면 실패다.
   // 기준은 가로와 같다: 두 바닥의 차가 max(24px, 긴 쪽 높이의 15%) 를 넘으면 걸린다
-  for (const card of document.querySelectorAll('.ui-card')) {
+  for (const card of document.querySelectorAll('.cherrie-card')) {
     if (!vis(card) || card.closest('[data-balance-skip]') || !card.parentElement) continue;
     const ps = getComputedStyle(card.parentElement);
     if (!/grid|flex/.test(ps.display)) continue;
@@ -129,7 +129,7 @@ async function hits(page, { sel, dx, dy }) {
 const CASES = {
   async TemplateEditor(page, { width, theme }) {
     const wide = await page.locator('#ed-side').isVisible();
-    const pick = (id) => wide ? page.locator(`#ed-side [data-value="${id}"] > .ui-tree__row .ui-tree__label`).click() : page.locator(`#ed-board [data-layer="${id}"]`).click();
+    const pick = (id) => wide ? page.locator(`#ed-side [data-value="${id}"] > .cherrie-tree__row .cherrie-tree__label`).click() : page.locator(`#ed-board [data-layer="${id}"]`).click();
     const state = () => page.evaluate(() => ({
       title: document.getElementById('ed-props-t').textContent,
       current: document.querySelector('#ed-board [aria-current="true"]')?.dataset.layer,
@@ -151,11 +151,11 @@ const CASES = {
     if (wide) {
       assert.deepEqual(r.tree, ['photo'], '나무 선택');
       // 묶음 행(안내)을 누르면 접히기만 하고, 나무 · 판 · 속성 패널은 「사진」에 남는다
-      await page.locator('#ed-side [data-value="info"] > .ui-tree__row .ui-tree__label').click();
+      await page.locator('#ed-side [data-value="info"] > .cherrie-tree__row .cherrie-tree__label').click();
       const g = await state();
       assert.deepEqual({ title: g.title, current: g.current, tree: g.tree }, { title: '사진', current: 'photo', tree: ['photo'] }, '묶음 행을 누른 뒤 나무 · 판 · 속성 패널이 어긋났다');
       assert.equal(await page.getAttribute('#ed-side [data-value="info"]', 'aria-expanded'), 'false', '묶음 행을 눌러도 접히지 않았다');
-      await page.locator('#ed-side [data-value="info"] > .ui-tree__row .ui-tree__label').click();
+      await page.locator('#ed-side [data-value="info"] > .cherrie-tree__row .cherrie-tree__label').click();
       assert.equal(await page.getAttribute('#ed-side [data-value="info"]', 'aria-expanded'), 'true', '묶음 행을 다시 눌러도 펼쳐지지 않았다');
     }
     // 제목으로 돌아와 너비를 바꾸면 판의 제목 폭이 바뀐다
@@ -225,7 +225,7 @@ const CASES = {
     await first.locator('a').focus();
     await page.keyboard.press('Alt+ArrowRight');
     await page.waitForTimeout(100);
-    const r = await page.evaluate((k) => ({ col: document.querySelector(`.app-board__card[data-key="${k}"]`).closest('.app-board__col').dataset.col, focus: document.activeElement.closest('.app-board__card')?.dataset.key, live: document.getElementById('bd-live').textContent, counts: [...document.querySelectorAll('.app-board__col')].map(c => c.querySelectorAll('.app-board__card').length), shown: [...document.querySelectorAll('.app-board__col')].map(c => Number(c.querySelector('.ui-section__count').textContent)) }), key);
+    const r = await page.evaluate((k) => ({ col: document.querySelector(`.app-board__card[data-key="${k}"]`).closest('.app-board__col').dataset.col, focus: document.activeElement.closest('.app-board__card')?.dataset.key, live: document.getElementById('bd-live').textContent, counts: [...document.querySelectorAll('.app-board__col')].map(c => c.querySelectorAll('.app-board__card').length), shown: [...document.querySelectorAll('.app-board__col')].map(c => Number(c.querySelector('.cherrie-section__count').textContent)) }), key);
     assert.equal(r.col, 'doing', '카드가 「진행 중」 열로 옮겨지지 않았다');
     assert.equal(r.focus, key, '옮긴 뒤 포커스가 카드에 남지 않았다');
     assert.equal(r.live, `${key}를 「진행 중」 1번째로 옮겼습니다.`, '알림 글');
@@ -269,25 +269,25 @@ const CASES = {
     }
     // 600px 미만: 서랍 닫기 단추의 누름 범위가 44 × 44px 이다(가운데에서 ±21px 이 단추에 닿는다)
     if (width < 600) {
-      await page.locator('.ui-app-shell__menu').click();
+      await page.locator('.cherrie-app-shell__menu').click();
       await page.waitForTimeout(400);
-      for (const [dx, dy] of [[21, 0], [-21, 0], [0, 21], [0, -21]]) assert.ok(await hits(page, hit('#bd-nav .ui-drawer__close', dx, dy)), `서랍 닫기 단추 누름 범위(${dx}, ${dy})`);
+      for (const [dx, dy] of [[21, 0], [-21, 0], [0, 21], [0, -21]]) assert.ok(await hits(page, hit('#bd-nav .cherrie-drawer__close', dx, dy)), `서랍 닫기 단추 누름 범위(${dx}, ${dy})`);
       await page.keyboard.press('Escape');
     }
   },
   async TemplateCalendar(page, { width }) {
-    const two = await page.evaluate(() => document.querySelector('.ui-app-shell').getBoundingClientRect().width >= 1024);
+    const two = await page.evaluate(() => document.querySelector('.cherrie-app-shell').getBoundingClientRect().width >= 1024);
     const summary = () => page.textContent('#cal-summary');
     // 쪽 머리 설명에 방향을 쓰지 않는다(1024px 미만에서는 목록이 달력 아래다)
     assert.ok(!/오른쪽|왼쪽|아래/.test(await summary()), `설명 글에 방향이 있다: ${await summary()}`);
-    // 균형 검사가 실제로 잡는지: 달력에서 ui-calendar--fill 을 떼고 시작선에 붙이면(400px 에서 멈춤) 카드 오른쪽만 비어 걸려야 한다.
+    // 균형 검사가 실제로 잡는지: 달력에서 cherrie-calendar--fill 을 떼고 시작선에 붙이면(400px 에서 멈춤) 카드 오른쪽만 비어 걸려야 한다.
     // (fill 만 떼면 달력 기본이 가운데라 한쪽이 비지 않는다)
     // 앱 틀이 1024px 이상일 때만 본다(좁으면 달력 카드 자체가 400px 남짓이라 비는 폭이 기준 밑이다)
     if (two && width >= 1440) {
-      await page.evaluate(() => { const c = document.getElementById('cal'); c.classList.remove('ui-calendar--fill'); c.style.marginInline = '0'; });
+      await page.evaluate(() => { const c = document.getElementById('cal'); c.classList.remove('cherrie-calendar--fill'); c.style.marginInline = '0'; });
       const caught = await page.evaluate(balance);
       assert.ok(caught.some(m => m.includes('#cal')), `fill 을 뗀 달력을 균형 검사가 잡지 못했다: ${caught.join(' | ') || '경고 없음'}`);
-      await page.evaluate(() => { const c = document.getElementById('cal'); c.classList.add('ui-calendar--fill'); c.style.marginInline = ''; });
+      await page.evaluate(() => { const c = document.getElementById('cal'); c.classList.add('cherrie-calendar--fill'); c.style.marginInline = ''; });
       // 세로도: 카드를 내용 높이로 되돌리면(align-items: start) 옆 칸보다 일찍 끝나 걸려야 한다
       await page.addStyleTag({ content: '.app-cal { align-items: start !important } .app-cal__side { height: auto !important; overflow: visible !important }' });
       const tall = await page.evaluate(balance);
@@ -295,17 +295,17 @@ const CASES = {
       await page.evaluate(() => document.querySelector('style:last-of-type').remove());
     }
     // 두 칸일 때 달력 카드와 옆 칸 바닥이 맞고, 날을 바꿔도 달력 카드 높이가 그대로다
-    const bottoms = () => page.evaluate(() => ({ card: document.querySelector('.app-cal > .ui-card').getBoundingClientRect(), side: document.querySelector('.app-cal__side').getBoundingClientRect() })).then(b => ({ card: b.card.bottom, side: b.side.bottom, h: b.card.height }));
+    const bottoms = () => page.evaluate(() => ({ card: document.querySelector('.app-cal > .cherrie-card').getBoundingClientRect(), side: document.querySelector('.app-cal__side').getBoundingClientRect() })).then(b => ({ card: b.card.bottom, side: b.side.bottom, h: b.card.height }));
     const b0 = two ? await bottoms() : null;
     if (two) assert.ok(Math.abs(b0.card - b0.side) <= 2, `달력 카드 바닥 ${b0.card} · 옆 칸 바닥 ${b0.side}`);
     // 날짜를 누르면 목록 제목이 그날로 바뀐다
-    await page.locator('#cal td[data-date="2026-12-09"]:not([data-outside]) > .ui-calendar__day').click();
+    await page.locator('#cal td[data-date="2026-12-09"]:not([data-outside]) > .cherrie-calendar__day').click();
     const t = await page.textContent('#cal-day-t');
     assert.match(t, /12월 9일/, `날짜 고르기 뒤 목록 제목: ${t}`);
     if (two) { const b1 = await bottoms(); assert.ok(Math.abs(b1.h - b0.h) <= 1, `날을 바꾸자 달력 카드 높이가 바뀌었다(${b0.h} → ${b1.h})`); }
     // 600px 미만: 날 단추 높이 44px, 대화상자 닫기 단추 누름 범위 44 × 44px
     if (width < 600) {
-      const small = await page.evaluate(() => [...document.querySelectorAll('#cal .ui-calendar__day')].filter(b => b.getBoundingClientRect().height < 44 - 0.5).length);
+      const small = await page.evaluate(() => [...document.querySelectorAll('#cal .cherrie-calendar__day')].filter(b => b.getBoundingClientRect().height < 44 - 0.5).length);
       assert.equal(small, 0, '600px 미만에서 44px 보다 낮은 날 단추');
     }
     // 새 일정: 제목 없이 만들면 오류, 채우면 목록에 더해지고 달력 표시가 는다
@@ -313,14 +313,14 @@ const CASES = {
     const marks0 = await mark();
     const openDialog = async () => { await page.locator('#cal-new').click(); await page.waitForTimeout(400); };
     await openDialog();
-    if (width < 600) for (const [dx, dy] of [[21, 0], [-21, 0], [0, 21], [0, -21]]) assert.ok(await hits(page, hit('#cal-dlg .ui-dialog__close', dx, dy)), `대화상자 닫기 단추 누름 범위(${dx}, ${dy})`);
+    if (width < 600) for (const [dx, dy] of [[21, 0], [-21, 0], [0, 21], [0, -21]]) assert.ok(await hits(page, hit('#cal-dlg .cherrie-dialog__close', dx, dy)), `대화상자 닫기 단추 누름 범위(${dx}, ${dy})`);
     await page.locator('#cal-submit').click();
     const invalid = await page.evaluate(() => document.getElementById('cal-f-title').getAttribute('aria-invalid'));
     assert.equal(invalid, 'true', '제목 없이 만들기가 막히지 않았다');
     await page.fill('#cal-f-title', '견본 일정 확인');
     await page.locator('#cal-submit').click();
     await page.waitForTimeout(400);
-    const r = await page.evaluate(() => ({ open: document.getElementById('cal-dlg').open, has: [...document.querySelectorAll('#cal-day-list .ui-list__title')].some(e => e.textContent.includes('견본 일정 확인')) }));
+    const r = await page.evaluate(() => ({ open: document.getElementById('cal-dlg').open, has: [...document.querySelectorAll('#cal-day-list .cherrie-list__title')].some(e => e.textContent.includes('견본 일정 확인')) }));
     assert.deepEqual(r, { open: false, has: true }, '새 일정 만들기');
     assert.equal(await mark(), marks0 + 1, '12월 9일 달력 점이 하나 늘지 않았다');
     // 시작 시각을 비우고 만들면 막힌다. 「하루 종일」을 켜면 시각 칸이 꺼지고 하루 종일 일정이 된다
@@ -332,11 +332,11 @@ const CASES = {
     await page.waitForTimeout(200);
     const blocked = await page.evaluate(() => ({ open: document.getElementById('cal-dlg').open, invalid: document.getElementById('cal-f-start').getAttribute('aria-invalid') }));
     assert.deepEqual(blocked, { open: true, invalid: 'true' }, '시작 시각 없이 만들기가 막히지 않았다');
-    await page.locator('label.ui-switch:has(#cal-f-allday)').click();
+    await page.locator('label.cherrie-switch:has(#cal-f-allday)').click();
     assert.equal(await page.evaluate(() => document.getElementById('cal-f-start').disabled && document.getElementById('cal-f-end').disabled), true, '「하루 종일」을 켜도 시각 칸이 꺼지지 않았다');
     await page.locator('#cal-submit').click();
     await page.waitForTimeout(400);
-    const allDay = await page.evaluate(() => ({ open: document.getElementById('cal-dlg').open, desc: [...document.querySelectorAll('#cal-day-list .ui-list__row')].find(r => r.textContent.includes('하루 종일 확인'))?.querySelector('.ui-list__description').textContent }));
+    const allDay = await page.evaluate(() => ({ open: document.getElementById('cal-dlg').open, desc: [...document.querySelectorAll('#cal-day-list .cherrie-list__row')].find(r => r.textContent.includes('하루 종일 확인'))?.querySelector('.cherrie-list__description').textContent }));
     assert.equal(allDay.open, false, '「하루 종일」 일정이 만들어지지 않았다');
     assert.match(allDay.desc || '', /^하루 종일/, `「하루 종일」 일정 설명: ${allDay.desc}`);
     // 다른 달(2027-01-05)로 만들면 달력 · 쪽 머리 설명 · 칩 수가 모두 1월 기준이다
@@ -346,7 +346,7 @@ const CASES = {
     await page.locator('#cal-f-title').focus();
     await page.locator('#cal-submit').click();
     await page.waitForTimeout(400);
-    const jan = await page.evaluate(() => ({ head: document.querySelector('#cal .ui-calendar__title').textContent.trim(), day: document.getElementById('cal-day-t').textContent, summary: document.getElementById('cal-summary').textContent, chips: [...document.querySelectorAll('#cal-kinds [data-kind]')].map(b => b.textContent.replace(/\s+/g, ' ').trim()) }));
+    const jan = await page.evaluate(() => ({ head: document.querySelector('#cal .cherrie-calendar__title').textContent.trim(), day: document.getElementById('cal-day-t').textContent, summary: document.getElementById('cal-summary').textContent, chips: [...document.querySelectorAll('#cal-kinds [data-kind]')].map(b => b.textContent.replace(/\s+/g, ' ').trim()) }));
     assert.match(jan.head, /2027년 1월/, `달력 머리: ${jan.head}`);
     assert.match(jan.day, /^1월 5일/, `목록 제목: ${jan.day}`);
     assert.match(jan.summary, /^2027년 1월 일정 1개\./, `다른 달 일정 뒤 쪽 머리 설명: ${jan.summary}`);
@@ -376,14 +376,14 @@ try {
         if (a.overflow) fail(`${label} 쪽 가로 넘침 ${a.overflow.scrollWidth} > ${a.overflow.viewportWidth}`);
         if (a.contrast.length) fail(`${label} 대비 미달 ${a.contrast.map(c => `${c.text}(${c.ratio})`).join(', ')}`);
         if (a.icons.length) fail(`${label} 그리지 못한 아이콘 ${a.icons.map(i => i.icon).join(', ')}`);
-        const mainOver = await page.evaluate(() => [...document.querySelectorAll('.ui-app-shell__main, .ui-app-shell__detail')].filter(m => m.getClientRects().length && m.scrollWidth > m.clientWidth + 1).map(m => `${m.className.split(' ')[0]} ${m.clientWidth} < ${m.scrollWidth}`));
+        const mainOver = await page.evaluate(() => [...document.querySelectorAll('.cherrie-app-shell__main, .cherrie-app-shell__detail')].filter(m => m.getClientRects().length && m.scrollWidth > m.clientWidth + 1).map(m => `${m.className.split(' ')[0]} ${m.clientWidth} < ${m.scrollWidth}`));
         if (mainOver.length) fail(`${label} 본문 가로 넘침 ${mainOver.join(', ')}`);
         const ap = await page.evaluate(auditPage, options);
         if (ap.warnings.length) fail(`${label} auditPage ${ap.warnings.map(w => `[${w.category}${w.gate ? ' 관문' : ''}] ${w.message} @ ${w.selector || ''}`).join(' | ')}`);
         const b = await page.evaluate(balance);
         if (b.length) fail(`${label} 균형 ${b.join(' | ')}`);
         if (shots) {
-          const h = await page.evaluate(() => { const m = document.querySelector('.ui-app-shell__main'); return m ? Math.ceil(m.getBoundingClientRect().top + m.scrollHeight) : document.documentElement.scrollHeight; });
+          const h = await page.evaluate(() => { const m = document.querySelector('.cherrie-app-shell__main'); return m ? Math.ceil(m.getBoundingClientRect().top + m.scrollHeight) : document.documentElement.scrollHeight; });
           if (h > 900) { await page.setViewportSize({ width, height: Math.min(h, 4000) }); await page.waitForTimeout(400); }
           await page.screenshot({ path: path.join(shots, `${name}-${width}-${theme}.png`) });
         }

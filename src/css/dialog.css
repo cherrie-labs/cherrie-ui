@@ -1,60 +1,60 @@
-/* Dialog — <dialog class="ui-overlay"> 가 화면을 덮는 막이고, 안의 .ui-dialog 가 상자다 */
-.ui-overlay { position: fixed; inset: 0; z-index: var(--z-overlay); display: grid; place-items: center; padding: var(--space-16); background: var(--overlay); animation: ui-overlay-in var(--duration-fast) var(--ease-smooth-out); }
-.ui-dialog {
-  position: relative; z-index: var(--z-modal); width: min(480px, 100%); max-height: calc(100% - var(--space-32)); overflow: auto;
-  display: grid; gap: var(--space-16); padding: var(--space-24);
-  background: var(--surface-raised); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg);
-  animation: ui-dialog-in var(--duration-fast) var(--ease-smooth-out);
+/* Dialog — <dialog class="cherrie-overlay"> 가 화면을 덮는 막이고, 안의 .cherrie-dialog 가 상자다 */
+.cherrie-overlay { position: fixed; inset: 0; z-index: var(--cherrie-z-overlay); display: grid; place-items: center; padding: var(--cherrie-space-16); background: var(--cherrie-overlay); animation: cherrie-overlay-in var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out); }
+.cherrie-dialog {
+  position: relative; z-index: var(--cherrie-z-modal); width: min(480px, 100%); max-height: calc(100% - var(--cherrie-space-32)); overflow: auto;
+  display: grid; gap: var(--cherrie-space-16); padding: var(--cherrie-space-24);
+  background: var(--cherrie-surface-raised); border-radius: var(--cherrie-radius-xl); box-shadow: var(--cherrie-shadow-lg);
+  animation: cherrie-dialog-in var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out);
 }
-.ui-overlay[data-state="closing"] { animation: ui-overlay-out var(--duration-quick) var(--ease-smooth-out) forwards; }
-.ui-overlay[data-state="closing"] .ui-dialog { animation: ui-dialog-out var(--duration-quick) var(--ease-smooth-out) forwards; }
+.cherrie-overlay[data-state="closing"] { animation: cherrie-overlay-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
+.cherrie-overlay[data-state="closing"] .cherrie-dialog { animation: cherrie-dialog-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
 /* form 으로 감싸도 머리·몸·발이 같은 줄 간격으로 놓인다 */
-.ui-dialog > form { display: contents; }
-.ui-dialog--lg { width: min(720px, 100%); }
+.cherrie-dialog > form { display: contents; }
+.cherrie-dialog--lg { width: min(720px, 100%); }
 /* 거의 화면 전체(full): 막의 안쪽 여백(상하좌우 같은 space-24)만 남기고 화면을 채운다. 몸(__body)이 남는 높이를 다 받고, 넘치면 몸만 스크롤한다.
    미리보기 iframe·큰 그림처럼 화면을 넓게 써야 하는 내용에 쓴다. 600px 미만에서는 여백·모서리 없이 화면 전체다 */
-.ui-overlay:has(> .ui-dialog--full) { padding: var(--space-24); }
-.ui-dialog--full { container: ui-dialog / inline-size; width: 100%; height: 100%; max-height: none; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
-.ui-dialog--full:has(> .ui-dialog__foot, > form > .ui-dialog__foot) { grid-template-rows: auto minmax(0, 1fr) auto; }
-.ui-dialog--full .ui-dialog__body { min-height: 0; overflow: auto; }
+.cherrie-overlay:has(> .cherrie-dialog--full) { padding: var(--cherrie-space-24); }
+.cherrie-dialog--full { container: cherrie-dialog / inline-size; width: 100%; height: 100%; max-height: none; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+.cherrie-dialog--full:has(> .cherrie-dialog__foot, > form > .cherrie-dialog__foot) { grid-template-rows: auto minmax(0, 1fr) auto; }
+.cherrie-dialog--full .cherrie-dialog__body { min-height: 0; overflow: auto; }
 @media (max-width: 599.98px) {
-  .ui-overlay:has(> .ui-dialog--full) { padding: 0; }
-  .ui-dialog--full { padding: var(--space-16); border-radius: 0; }
+  .cherrie-overlay:has(> .cherrie-dialog--full) { padding: 0; }
+  .cherrie-dialog--full { padding: var(--cherrie-space-16); border-radius: 0; }
 }
-.ui-dialog__head { display: flex; align-items: flex-start; gap: var(--space-12); }
-.ui-dialog__title { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; font: var(--type-heading-2-weight) var(--type-heading-2-size)/var(--type-heading-2-line) var(--font-sans); letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
+.cherrie-dialog__head { display: flex; align-items: flex-start; gap: var(--cherrie-space-12); }
+.cherrie-dialog__title { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; font: var(--cherrie-type-heading-2-weight) var(--cherrie-type-heading-2-size)/var(--cherrie-type-heading-2-line) var(--cherrie-font-sans); letter-spacing: -0.01em; color: var(--cherrie-text); text-wrap: balance; }
 /* 머리 도구 자리(__tools): 제목과 닫기 사이에 두는 분할 선택·링크 단추. 대화상자 폭이 880px 미만이면 제목·닫기 줄 아래 한 줄로 내려가 줄바꿈한다 */
-.ui-dialog__head:has(> .ui-dialog__tools) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-8) var(--space-12); }
-.ui-dialog__head > .ui-dialog__tools { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); min-width: 0; }
-.ui-dialog__head:has(> .ui-dialog__tools) > .ui-dialog__close { grid-column: -2 / -1; grid-row: 1; margin: 0 -8px 0 0; }
-@container ui-dialog (min-width: 880px) {
-  .ui-dialog__head:has(> .ui-dialog__tools) { grid-template-columns: minmax(0, 1fr) auto auto; }
-  .ui-dialog__head > .ui-dialog__tools { grid-column: 2; grid-row: 1; justify-content: flex-end; }
+.cherrie-dialog__head:has(> .cherrie-dialog__tools) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--cherrie-space-8) var(--cherrie-space-12); }
+.cherrie-dialog__head > .cherrie-dialog__tools { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-8); min-width: 0; }
+.cherrie-dialog__head:has(> .cherrie-dialog__tools) > .cherrie-dialog__close { grid-column: -2 / -1; grid-row: 1; margin: 0 -8px 0 0; }
+@container cherrie-dialog (min-width: 880px) {
+  .cherrie-dialog__head:has(> .cherrie-dialog__tools) { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .cherrie-dialog__head > .cherrie-dialog__tools { grid-column: 2; grid-row: 1; justify-content: flex-end; }
 }
-.ui-dialog__close { display: grid; place-items: center; width: var(--control-sm); height: var(--control-sm); margin: -4px -8px 0 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-2); cursor: pointer; }
-@media (hover: hover) { .ui-dialog__close:hover { background: var(--surface-hover); color: var(--text); } }
-.ui-dialog__close svg { width: var(--icon-md); height: var(--icon-md); }
-.ui-dialog__body { font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); color: var(--text-2); }
-.ui-dialog__foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-8); }
-@keyframes ui-dialog-in { from { opacity: 0; scale: var(--scale-large); } }
-@keyframes ui-dialog-out { to { opacity: 0; scale: var(--scale-large); } }
-@keyframes ui-overlay-in { from { opacity: 0; } }
-@keyframes ui-overlay-out { to { opacity: 0; } }
+.cherrie-dialog__close { display: grid; place-items: center; width: var(--cherrie-control-sm); height: var(--cherrie-control-sm); margin: -4px -8px 0 0; border: 0; border-radius: var(--cherrie-radius-md); background: transparent; color: var(--cherrie-text-2); cursor: pointer; }
+@media (hover: hover) { .cherrie-dialog__close:hover { background: var(--cherrie-surface-hover); color: var(--cherrie-text); } }
+.cherrie-dialog__close svg { width: var(--cherrie-icon-md); height: var(--cherrie-icon-md); }
+.cherrie-dialog__body { font: 400 var(--cherrie-type-title-size)/var(--cherrie-type-title-line) var(--cherrie-font-sans); color: var(--cherrie-text-2); }
+.cherrie-dialog__foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--cherrie-space-8); }
+@keyframes cherrie-dialog-in { from { opacity: 0; scale: var(--cherrie-scale-large); } }
+@keyframes cherrie-dialog-out { to { opacity: 0; scale: var(--cherrie-scale-large); } }
+@keyframes cherrie-overlay-in { from { opacity: 0; } }
+@keyframes cherrie-overlay-out { to { opacity: 0; } }
 @media (max-width: 480px) {
-  .ui-overlay--sheet { place-items: end stretch; padding: 0; }
-  .ui-overlay--sheet .ui-dialog { --_pb: calc(var(--space-24) + env(safe-area-inset-bottom, 0px)); width: 100%; border-radius: var(--radius-xl) var(--radius-xl) 0 0; padding-bottom: var(--_pb); }
+  .cherrie-overlay--sheet { place-items: end stretch; padding: 0; }
+  .cherrie-overlay--sheet .cherrie-dialog { --_pb: calc(var(--cherrie-space-24) + env(safe-area-inset-bottom, 0px)); width: 100%; border-radius: var(--cherrie-radius-xl) var(--cherrie-radius-xl) 0 0; padding-bottom: var(--_pb); }
   /* 시트로 연 긴 폼: 발(취소·만들기)이 본문과 함께 화면 밖으로 밀리지 않게 시트 아래에 붙인다. BottomSheet 의 고정 바닥과 같은 모양이다.
      sticky 는 스크롤 상자의 안쪽 여백을 뺀 자리에 붙으므로 bottom 도 -(--_pb) 로 둔다. bottom: 0 이면 발이 --_pb 만큼 떠올라
      짧은 대화상자의 본문 마지막 줄을 덮고 발 아래에 빈 띠가 생긴다. 스크롤이 없는 대화상자에서 발은 제자리(시트 맨 아래)다 */
-  .ui-overlay--sheet .ui-dialog__foot {
+  .cherrie-overlay--sheet .cherrie-dialog__foot {
     position: sticky; bottom: calc(-1 * var(--_pb)); z-index: 1;
-    margin: 0 calc(-1 * var(--space-24)) calc(-1 * var(--_pb)); padding: var(--space-12) var(--space-24) var(--_pb);
-    border-top: 1px solid var(--border); background: var(--surface-raised);
+    margin: 0 calc(-1 * var(--cherrie-space-24)) calc(-1 * var(--_pb)); padding: var(--cherrie-space-12) var(--cherrie-space-24) var(--_pb);
+    border-top: 1px solid var(--cherrie-border); background: var(--cherrie-surface-raised);
   }
-  .ui-dialog__foot .ui-btn { flex: 1; }
+  .cherrie-dialog__foot .cherrie-btn { flex: 1; }
 }
 /* 손가락 화면과 좁은 폭(600px 미만): 닫기 단추는 보이는 크기(control-sm)를 두고 ::after 로 누름 범위만 44×44px 로 넓힌다(Button 의 아이콘 단추와 같은 방법) */
 @media (pointer: coarse), (max-width: 599.98px) {
-  .ui-dialog__close { position: relative; }
-  .ui-dialog__close::after { content: ""; position: absolute; inset: min(0px, (var(--control-sm) - 44px) / 2); }
+  .cherrie-dialog__close { position: relative; }
+  .cherrie-dialog__close::after { content: ""; position: absolute; inset: min(0px, (var(--cherrie-control-sm) - 44px) / 2); }
 }

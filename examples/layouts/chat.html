@@ -10,61 +10,61 @@
 <link rel="stylesheet" href="assets/recipe.css">
 <script src="assets/recipe.js"></script>
 </head>
-<body class="ui-root">
-<a class="ui-skip" href="#main">본문으로 건너뛰기</a>
+<body class="cherrie-root">
+<a class="cherrie-skip" href="#main">본문으로 건너뛰기</a>
 <!-- 채팅: 앱형의 본문 영역 안에 틀을 하나 더 둔다. 안쪽 틀의 본문(대화)이 스크롤하고 아래 줄(입력 칸)은 바닥에 남는다.
      막대 · 대화 · 입력 칸이 같은 글 폭 선(data-max="text")에 선다 -->
-<div class="ui-frame" data-arrange="app" data-scroll="regions">
+<div class="cherrie-frame" data-arrange="app" data-scroll="regions">
   <header data-region="head" data-surface="base" data-line="bottom">
-    <div class="ui-lines" data-pad="0" data-max="text">
-      <div class="ui-cluster ui-cluster--between ui-cluster--nowrap rc-bar">
-        <div class="ui-cluster ui-cluster--nowrap">
-          <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-flush-start" data-frame-open popovertarget="chat-nav" aria-label="메뉴 열기"><i class="ui-icon" data-icon="list"></i></button>
+    <div class="cherrie-lines" data-pad="0" data-max="text">
+      <div class="cherrie-cluster cherrie-cluster--between cherrie-cluster--nowrap rc-bar">
+        <div class="cherrie-cluster cherrie-cluster--nowrap">
+          <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-flush-start" data-frame-open popovertarget="chat-nav" aria-label="메뉴 열기"><i class="cherrie-icon" data-icon="list"></i></button>
           <p class="rc-title">배송 지연 알림 정리</p>
         </div>
-        <div class="ui-cluster ui-cluster--nowrap">
-          <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">새 대화</button>
+        <div class="cherrie-cluster cherrie-cluster--nowrap">
+          <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">새 대화</button>
         </div>
       </div>
     </div>
   </header>
   <nav data-region="nav" id="chat-nav" popover data-surface="side" aria-label="대화 목록">
-    <div class="ui-sidebar">
-      <p class="ui-sidebar__brand">대화</p>
-      <div class="ui-sidebar__group">
-        <ul class="ui-sidebar__list">
-          <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="chat-circle" data-weight="fill"></i><span class="ui-sidebar__label">배송 지연 알림 정리</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="chat-circle"></i><span class="ui-sidebar__label">12월 정산 요약</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="chat-circle"></i><span class="ui-sidebar__label">재입고 알림 문구</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="chat-circle"></i><span class="ui-sidebar__label">공방 수업 안내</span></a></li>
+    <div class="cherrie-sidebar">
+      <p class="cherrie-sidebar__brand">대화</p>
+      <div class="cherrie-sidebar__group">
+        <ul class="cherrie-sidebar__list">
+          <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><i class="cherrie-icon" data-icon="chat-circle" data-weight="fill"></i><span class="cherrie-sidebar__label">배송 지연 알림 정리</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="chat-circle"></i><span class="cherrie-sidebar__label">12월 정산 요약</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="chat-circle"></i><span class="cherrie-sidebar__label">재입고 알림 문구</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="chat-circle"></i><span class="cherrie-sidebar__label">공방 수업 안내</span></a></li>
         </ul>
       </div>
     </div>
   </nav>
   <main data-region="main" id="main" tabindex="-1">
-    <div class="ui-frame" data-scroll="regions">
+    <div class="cherrie-frame" data-scroll="regions">
       <div data-region="main">
-        <div class="ui-lines" data-max="text">
-          <div class="ui-chat" role="log" aria-label="대화">
-            <div class="ui-chat__msg ui-chat__msg--mine"><div class="ui-chat__text">이번 주 주문 중에 배송이 늦은 건 몇 개야?</div></div>
-            <div class="ui-chat__msg"><div class="ui-chat__avatar"><span class="ui-avatar ui-avatar--sm" aria-hidden="true"><i class="ui-icon" data-icon="sparkle" data-weight="fill"></i></span></div><div class="ui-chat__head"><span class="ui-chat__author">도우미</span></div><div class="ui-chat__text">3건입니다. 모두 분청 접시 묶음 주문이고, 포장재가 바뀌면서 출고가 하루씩 밀렸습니다. 손님 세 분께 늦어진다는 알림은 어제 보냈습니다.</div></div>
-            <div class="ui-chat__msg ui-chat__msg--mine"><div class="ui-chat__text">다음 주에도 밀릴 것 같아?</div></div>
-            <div class="ui-chat__msg"><div class="ui-chat__avatar"><span class="ui-avatar ui-avatar--sm" aria-hidden="true"><i class="ui-icon" data-icon="sparkle" data-weight="fill"></i></span></div><div class="ui-chat__head"><span class="ui-chat__author">도우미</span></div><div class="ui-chat__text">월요일 출고 목록이 확정되면 다시 알려 드리겠습니다. 지금 들어온 주문 기준으로는 하루 두 번 출고하면 밀리지 않습니다.</div></div>
-            <div class="ui-chat__msg ui-chat__msg--mine"><div class="ui-chat__text">좋아. 알림 문구를 바꿔 줘. 늦어진 이유를 포장재 때문이라고 적어 줘.</div></div>
-            <div class="ui-chat__msg"><div class="ui-chat__avatar"><span class="ui-avatar ui-avatar--sm" aria-hidden="true"><i class="ui-icon" data-icon="sparkle" data-weight="fill"></i></span></div><div class="ui-chat__head"><span class="ui-chat__author">도우미</span></div><div class="ui-chat__text">이렇게 바꿨습니다. 「포장재를 바꾸는 중이라 출고가 하루 늦어졌습니다. 내일 오후에 보내 드립니다.」</div></div>
+        <div class="cherrie-lines" data-max="text">
+          <div class="cherrie-chat" role="log" aria-label="대화">
+            <div class="cherrie-chat__msg cherrie-chat__msg--mine"><div class="cherrie-chat__text">이번 주 주문 중에 배송이 늦은 건 몇 개야?</div></div>
+            <div class="cherrie-chat__msg"><div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" aria-hidden="true"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div><div class="cherrie-chat__head"><span class="cherrie-chat__author">도우미</span></div><div class="cherrie-chat__text">3건입니다. 모두 분청 접시 묶음 주문이고, 포장재가 바뀌면서 출고가 하루씩 밀렸습니다. 손님 세 분께 늦어진다는 알림은 어제 보냈습니다.</div></div>
+            <div class="cherrie-chat__msg cherrie-chat__msg--mine"><div class="cherrie-chat__text">다음 주에도 밀릴 것 같아?</div></div>
+            <div class="cherrie-chat__msg"><div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" aria-hidden="true"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div><div class="cherrie-chat__head"><span class="cherrie-chat__author">도우미</span></div><div class="cherrie-chat__text">월요일 출고 목록이 확정되면 다시 알려 드리겠습니다. 지금 들어온 주문 기준으로는 하루 두 번 출고하면 밀리지 않습니다.</div></div>
+            <div class="cherrie-chat__msg cherrie-chat__msg--mine"><div class="cherrie-chat__text">좋아. 알림 문구를 바꿔 줘. 늦어진 이유를 포장재 때문이라고 적어 줘.</div></div>
+            <div class="cherrie-chat__msg"><div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" aria-hidden="true"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div><div class="cherrie-chat__head"><span class="cherrie-chat__author">도우미</span></div><div class="cherrie-chat__text">이렇게 바꿨습니다. 「포장재를 바꾸는 중이라 출고가 하루 늦어졌습니다. 내일 오후에 보내 드립니다.」</div></div>
           </div>
         </div>
       </div>
       <div data-region="foot" data-surface="base">
-        <div class="ui-lines" data-max="text" data-pad="0" data-gap="item">
-          <form class="ui-composer" data-ui="composer">
-            <textarea class="ui-composer__input" rows="1" placeholder="무엇이든 물어보세요" aria-label="질문"></textarea>
-            <div class="ui-composer__bar">
-              <div class="ui-composer__tools"></div>
-              <button type="submit" class="ui-btn ui-btn--primary ui-btn--sm ui-btn--icon ui-composer__send" aria-label="보내기"><i class="ui-icon" data-icon="arrow-up"></i></button>
+        <div class="cherrie-lines" data-max="text" data-pad="0" data-gap="item">
+          <form class="cherrie-composer" data-cherrie="composer">
+            <textarea class="cherrie-composer__input" rows="1" placeholder="무엇이든 물어보세요" aria-label="질문"></textarea>
+            <div class="cherrie-composer__bar">
+              <div class="cherrie-composer__tools"></div>
+              <button type="submit" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send" aria-label="보내기"><i class="cherrie-icon" data-icon="arrow-up"></i></button>
             </div>
           </form>
-          <p class="ui-text ui-text--sm ui-text--muted rc-note">도우미의 답은 틀릴 수 있습니다. 보내기 전에 문구를 확인해 주세요.</p>
+          <p class="cherrie-text cherrie-text--sm cherrie-text--muted rc-note">도우미의 답은 틀릴 수 있습니다. 보내기 전에 문구를 확인해 주세요.</p>
         </div>
       </div>
     </div>

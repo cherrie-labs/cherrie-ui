@@ -21,13 +21,13 @@
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s == null ? "" : s).trim());
     return m ? valid(+m[1], +m[2], +m[3]) : null;
   }
-  /* 오늘. 기준 시각(Armatura.config({now}) · <html data-ui-now>)을 따르고, el 을 주면 그 요소나 조상의
+  /* 오늘. 기준 시각(Cherrie.config({now}) · <html data-cherrie-now>)을 따르고, el 을 주면 그 요소나 조상의
      data-today="YYYY-MM-DD" 가 먼저다. 설정이 없으면 기기의 실제 시계다. */
   function today(el) {
     const host = el && el.closest ? el.closest("[data-today]") : null;
     const own = host && parseISO(host.getAttribute("data-today"));
     if (own) return own;
-    const n = Armatura.now();
+    const n = Cherrie.now();
     return make(n.getFullYear(), n.getMonth(), n.getDate());
   }
   function addDays(d, n) { return make(d.getFullYear(), d.getMonth(), d.getDate() + n); }
@@ -145,24 +145,24 @@
     return iso;
   }
   let seq = 0;
-  function uid(prefix) { return `${prefix || "ui-date"}-${++seq}`; }
+  function uid(prefix) { return `${prefix || "cherrie-date"}-${++seq}`; }
 
-  /* 오류 문장 칸. field.js 와 같은 모양(ui-field__error)을 쓰고, 입력 칸에 aria-describedby 로 잇는다. */
+  /* 오류 문장 칸. field.js 와 같은 모양(cherrie-field__error)을 쓰고, 입력 칸에 aria-describedby 로 잇는다. */
   function errorBox(field, input) {
-    let box = field.querySelector(":scope > .ui-field__error");
+    let box = field.querySelector(":scope > .cherrie-field__error");
     if (!box) {
       box = document.createElement("div");
-      box.className = "ui-field__error";
-      box.id = uid("ui-date-err");
+      box.className = "cherrie-field__error";
+      box.id = uid("cherrie-date-err");
       box.hidden = true;
       const icon = document.createElement("i");
-      icon.className = "ui-icon"; icon.setAttribute("data-icon", "warning-circle");
+      icon.className = "cherrie-icon"; icon.setAttribute("data-icon", "warning-circle");
       box.appendChild(icon);
       box.appendChild(document.createElement("span"));
       field.appendChild(box);
-      Armatura.init(box);
-    } else if (!box.id) box.id = uid("ui-date-err");
-    Armatura.fieldError.place(box, field);
+      Cherrie.init(box);
+    } else if (!box.id) box.id = uid("cherrie-date-err");
+    Cherrie.fieldError.place(box, field);
     return box;
   }
   function describe(input, id, on) {
@@ -182,7 +182,7 @@
       const was = !box.hidden;
       box.hidden = false;
       inputs.forEach(i => { i.setAttribute("aria-invalid", "true"); i.setCustomValidity(message); describe(i, box.id, true); });
-      if (shakeEl && !was) Armatura.motion.replay(shakeEl, "ui-shake");
+      if (shakeEl && !was) Cherrie.motion.replay(shakeEl, "cherrie-shake");
     } else {
       box.hidden = true;
       inputs.forEach(i => { i.removeAttribute("aria-invalid"); i.setCustomValidity(""); describe(i, box.id, false); });
@@ -197,7 +197,7 @@
     opts ??= {};
     let isOpen = false;
     const field = opts.field || host;
-    Armatura.float.to(pop, host, "manual");
+    Cherrie.float.to(pop, host, "manual");
 
     function place() { /* 자리는 CSS 가 따라간다. 내용이 바뀌어도 할 일이 없다 */ }
     function onDown(e) { if (!field.contains(e.target)) close(false); }
@@ -211,7 +211,7 @@
     function open() {
       if (isOpen) return;
       isOpen = true;
-      Armatura.float.show(pop);
+      Cherrie.float.show(pop);
       opts.onOpen && opts.onOpen();
       document.addEventListener("pointerdown", onDown, true);
       field.addEventListener("keydown", onKey);
@@ -223,7 +223,7 @@
       document.removeEventListener("pointerdown", onDown, true);
       field.removeEventListener("keydown", onKey);
       field.removeEventListener("focusout", onOut);
-      Armatura.float.hide(pop);
+      Cherrie.float.hide(pop);
       opts.onClose && opts.onClose();
       if (returnFocus && opts.focusEl) opts.focusEl.focus();
     }
@@ -235,25 +235,25 @@
     return { open, close, place, destroy, isOpen() { return isOpen; } };
   }
 
-  /* 칸 틀을 만든다: 입력 칸을 .ui-date-box 로 감싸고 단추를 붙인다. */
+  /* 칸 틀을 만든다: 입력 칸을 .cherrie-date-box 로 감싸고 단추를 붙인다. */
   function button(cls, icon, label) {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = `ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ${cls}`;
+    b.className = `cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm ${cls}`;
     b.setAttribute("aria-label", label);
     const i = document.createElement("i");
-    i.className = "ui-icon"; i.setAttribute("data-icon", icon);
+    i.className = "cherrie-icon"; i.setAttribute("data-icon", icon);
     b.appendChild(i);
     return b;
   }
 
   function breakpoint(name) {
-    const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(`--bp-${name}`));
+    const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(`--cherrie-bp-${name}`));
     return v > 0 ? v : 768;
   }
   function microtask(fn) { Promise.resolve().then(fn); }
 
-  Armatura.dateUtil = {
+  Cherrie.dateUtil = {
     pad, toISO, parseISO, today, addDays, addMonths,
     daysInMonth, startOfWeek, endOfWeek, startOfMonth, endOfMonth,
     weekdayShort, weekdayLong, fullName, format, parseDateText,

@@ -31,7 +31,7 @@
 ## 문서 표시 묶음
 - [x] 코드 색 토큰(`code-*`)
 - [x] CodeBlock
-- [x] Markdown 뷰어(`ui-prose`)
+- [x] Markdown 뷰어(`cherrie-prose`)
 - [x] Mermaid 뷰어
 
 ## 4차 — 패턴·문구·형식
@@ -40,7 +40,7 @@
 - [x] 데이터 화면 견본: 쪽 전체 표(`TemplateTable`) · 분석(`TemplateAnalytics`) · 세 칸 받은편지함(`TemplateInbox`)
 - [x] LiveList 패턴(열린 목록을 깜빡임 없이 갱신)
 - [x] 문구 사전
-- [x] `Armatura.format`(날짜·시각·상대 시각·숫자·금액·파일 크기)
+- [x] `Cherrie.format`(날짜·시각·상대 시각·숫자·금액·파일 크기)
 
 ## 참조 복사형 쓰임새
 - [x] `dist/` 한 파일 묶음(armatura.css · armatura.js)과 컴포넌트별 복사 목록
@@ -58,7 +58,7 @@
 - [x] 샘플 사이트에 밀도와 쪽 틀 적용(문서 사이트·디자인 시스템 사이트는 「문서 두 사이트」 항목에서)
 - [x] 쪽 단위 검사를 실패로 올리고 간격·레이아웃 문서 쪽을 고쳐 쓰기, `CHANGELOG.md` 2026-12-07 절에 적기
 - [x] 컴포넌트 미리보기 예시마다 마크업 코드와 한 줄 설명 붙이기(`data-example`), README 해야 할 것·하지 말 것 그림 칸 채우기
-- [x] 열이 3개 이하인 표의 폭: 명세 결정 21(「열이 3개 이하인 표는 `measure`에서 멈춘다」)은 하지 않기로 했다(2026-12-08). 글 폭은 본문 칸이 정한다는 원칙(`Page` 「글 폭」)과 어긋나고, 표만 680에서 멈추면 한 쪽의 오른쪽 끝선이 둘이 된다. 표는 쪽 끝선까지 가고 남는 폭은 `ui-table__primary` 열이 갖는다
+- [x] 열이 3개 이하인 표의 폭: 명세 결정 21(「열이 3개 이하인 표는 `measure`에서 멈춘다」)은 하지 않기로 했다(2026-12-08). 글 폭은 본문 칸이 정한다는 원칙(`Page` 「글 폭」)과 어긋나고, 표만 680에서 멈추면 한 쪽의 오른쪽 끝선이 둘이 된다. 표는 쪽 끝선까지 가고 남는 폭은 `cherrie-table__primary` 열이 갖는다
 
 ## 하지 않는 것
 Rich Text Editor, Power Search, Carousel, Lightbox, Resize Handle, 가상 스크롤, 열 너비 끌기, 5차의 테마 모음·Tailwind·Figma·npm.

@@ -6,11 +6,11 @@ build_bundle.py(tokens.css + bundle.css)와 build_dist.py(armatura.css, --pick �
 1. 폴백이 없는 var(--x) 는 같은 묶음 안에서 `--x:` 로 선언돼 있거나, 부품 스크립트(src/js)가
    style.setProperty("--x", …) 로 값을 넣는 변수여야 한다.
 2. 이름이 `--_` 로 시작하지 않는 변수(토큰·역할 이름)를 폴백 없이 읽으면, 그 이름은 전역 블록
-   (:root · html · [data-density] · [data-theme] · [data-preset] · .ui-root 가 든 선택자)에서 선언돼 있거나,
+   (:root · html · [data-density] · [data-theme] · [data-preset] · .cherrie-root 가 든 선택자)에서 선언돼 있거나,
    읽는 규칙과 같은 선택자에서 선언돼 있어야 한다. 부품 안 한 선택자에서만 선언한 역할 이름을 다른 부품이 읽으면 걸린다.
 
 폴백이 있는 var(--x, …) 는 선언이 없어도 폴백으로 그려지므로 세지 않는다(부품 안 조절 손잡이 --_py 등).
-밀도 역할 토큰(--gap-block 등)은 폴백 없이 읽으므로, tokens.css 없이 부품 CSS 만 묶으면 여기서 걸린다.
+밀도 역할 토큰(--cherrie-gap-block 등)은 폴백 없이 읽으므로, tokens.css 없이 부품 CSS 만 묶으면 여기서 걸린다.
 
 보지 않는 것(한계): 전역 선언이 있는 이름을 어떤 부품이 자기 안에서 다시 선언해 값이 바뀌는 경우,
 그리고 선언이 실제로 읽는 요소의 조상에 걸리는지(캐스케이드)는 보지 않는다. 이름이 있느냐와 선언 자리만 본다."""
@@ -23,7 +23,7 @@ COMMENT = re.compile(r"/\*.*?\*/", re.S)
 DECL = re.compile(r"(--[A-Za-z0-9_-]+)\s*:")
 USE = re.compile(r"var\(\s*(--[A-Za-z0-9_-]+)\s*([,)])")
 JS_SET = re.compile(r"setProperty\(\s*[\"'`](--[A-Za-z0-9_-]+)[\"'`]")
-GLOBAL = re.compile(r":root|(^|[\s,>+~(])html\b|\[data-density|\[data-theme|\[data-preset|\.ui-root\b")
+GLOBAL = re.compile(r":root|(^|[\s,>+~(])html\b|\[data-density|\[data-theme|\[data-preset|\.cherrie-root\b")
 
 
 def script_vars():

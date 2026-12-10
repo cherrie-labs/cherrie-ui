@@ -15,10 +15,10 @@
 
 | 파일 | 화면 | 쓰는 컴포넌트 |
 | --- | --- | --- |
-| `index.html` | 긴 한 쪽. 첫 화면(제목(`ui-heading--display-lg`, 600px 미만에서 display 크기)·설명·주요 단추·대기 명단 모형과 호출 문자), 쓰는 순서 3단계(단계를 넘기면 그 단계의 화면 모형이 바뀐다. 설명 문장은 모형의 위치를 말하지 않는다), 기능 셋(예약 문자 기록, 문구 편집, 오지 않은 손님 표), 요금(월간·연간, 추천 요금제), 기능 비교 표, 자주 묻는 질문, 도입 문의 폼, 바닥글 | Banner, TopNav, MobileNav(전체 화면 메뉴), Page(`ui-page data-frame="bands"` · `ui-band` · `ui-page-header`), Grid, Stack, Cluster, Heading, Text, Button, Card, List, Badge, Avatar, EmptyState, Stepper, FormLayout, TextField, Select, SegmentedControl, Tag, Timeline, Table, AspectRatio, Section, Accordion, MetadataList, Checkbox, Alert, Spinner, Link, Divider |
-| `signup.html` | 단계형 가입. 가게 정보(담당자 휴대폰 포함) → 번호 인증(문자 6자리, 남은 시간, 다시 받기) → 요금제(월간·연간, 카드 고르기) → 약관 동의(모두 동의) → 끝난 화면. 단계마다 그 단계의 칸만 검사한다 | Banner, TopNav, Page(읽는 쪽 · `ui-page-header`), Stepper, FormLayout(오류 요약), TextField, OtpInput(오류·만료·다시 받기), Select, SegmentedControl, SelectableCard, Badge, Checkbox(일부 선택), Divider, Alert, Spinner, MetadataList, Button |
+| `index.html` | 긴 한 쪽. 첫 화면(제목(`cherrie-heading--display-lg`, 600px 미만에서 display 크기)·설명·주요 단추·대기 명단 모형과 호출 문자), 쓰는 순서 3단계(단계를 넘기면 그 단계의 화면 모형이 바뀐다. 설명 문장은 모형의 위치를 말하지 않는다), 기능 셋(예약 문자 기록, 문구 편집, 오지 않은 손님 표), 요금(월간·연간, 추천 요금제), 기능 비교 표, 자주 묻는 질문, 도입 문의 폼, 바닥글 | Banner, TopNav, MobileNav(전체 화면 메뉴), Page(`cherrie-page data-frame="bands"` · `cherrie-band` · `cherrie-page-header`), Grid, Stack, Cluster, Heading, Text, Button, Card, List, Badge, Avatar, EmptyState, Stepper, FormLayout, TextField, Select, SegmentedControl, Tag, Timeline, Table, AspectRatio, Section, Accordion, MetadataList, Checkbox, Alert, Spinner, Link, Divider |
+| `signup.html` | 단계형 가입. 가게 정보(담당자 휴대폰 포함) → 번호 인증(문자 6자리, 남은 시간, 다시 받기) → 요금제(월간·연간, 카드 고르기) → 약관 동의(모두 동의) → 끝난 화면. 단계마다 그 단계의 칸만 검사한다 | Banner, TopNav, Page(읽는 쪽 · `cherrie-page-header`), Stepper, FormLayout(오류 요약), TextField, OtpInput(오류·만료·다시 받기), Select, SegmentedControl, SelectableCard, Badge, Checkbox(일부 선택), Divider, Alert, Spinner, MetadataList, Button |
 
-제품 화면 모형은 `inert`를 단 판 안에 있다. 키보드와 화면 낭독기는 모형 속 입력 칸을 지나치고, 화면에 보이지 않는 설명(`figcaption.ui-sr-only`)이 화면 낭독기에 모형이 무엇인지 말한다. 본문과 겹치는 「~화면입니다」 설명 줄은 화면에 보이지 않는다.
+제품 화면 모형은 `inert`를 단 판 안에 있다. 키보드와 화면 낭독기는 모형 속 입력 칸을 지나치고, 화면에 보이지 않는 설명(`figcaption.cherrie-sr-only`)이 화면 낭독기에 모형이 무엇인지 말한다. 본문과 겹치는 「~화면입니다」 설명 줄은 화면에 보이지 않는다.
 
 ## 데이터
 
@@ -62,22 +62,22 @@
 3. 390px 에서 비교 표를 옆으로 민다. 첫 열(기능 이름)이 제자리에 남는다.
 4. `?scenario=long&billing=year#pricing`에서 긴 요금제 이름이 카드와 비교 표 머리를 어떻게 밀어내는지 본다.
 
-`assets/app.css`에는 이 샘플에만 있는 배치(모형 판, 요금 카드의 추천 테두리, 견줌표 열 폭, 바닥글)만 둔다. 띠 위아래 여백 96(`band-pad`)·띠 제목 36(`heading-page`)·좌우 여백은 쪽 틀(`ui-page data-frame="bands"`)과 `ui-band`가, 간격은 `<html data-density="spacious">`가 정한다. 시연 판은 `compact` 섬, 요금제 견줌표와 문의·가입 폼은 `regular` 섬이다. Armatura 의 결함을 여기서 덮어 가리지 않는다.
+`assets/app.css`에는 이 샘플에만 있는 배치(모형 판, 요금 카드의 추천 테두리, 견줌표 열 폭, 바닥글)만 둔다. 띠 위아래 여백 96(`band-pad`)·띠 제목 36(`heading-page`)·좌우 여백은 쪽 틀(`cherrie-page data-frame="bands"`)과 `cherrie-band`가, 간격은 `<html data-density="spacious">`가 정한다. 시연 판은 `compact` 섬, 요금제 견줌표와 문의·가입 폼은 `regular` 섬이다. Armatura 의 결함을 여기서 덮어 가리지 않는다.
 
 ## 지금 보이는 결함(2026-12-05 검토)
 
 | 어디서 보이나 | 무엇 | 원인 |
 | --- | --- | --- |
-| 문의 실패 알림, 가입 실패 알림, 쓰는 순서의 단계별 화면(처음 만든 판) | `hidden`을 단 `ui-alert`·`ui-card`가 그대로 보였다. 지금은 `hidden`을 바깥 `div`에 달아 피했다. TemplateAuth 견본(`components/TemplateAuth/preview.html`의 `#au-alert`)도 같은 마크업이라 오류 알림이 처음부터 보일 것으로 추정한다 | `display`를 정한 컴포넌트(`ui-alert`, `ui-card`, `ui-stack`, `ui-btn`, `ui-form-layout` 등)에 `[hidden] { display: none }` 규칙이 없다. `ui-form-layout__summary`·`ui-field__error` 등 몇 곳에만 있다 |
-| 요금 비교 표의 기능 이름 열 | 행 머리(`th scope="row"`)가 열 머리와 같은 모양(옅은 바탕, 12px, `text-3`)이라 칸 값보다 흐리고 작다 | `table.css`의 `.ui-table th` 규칙이 `thead`와 `tbody`를 가리지 않는다. 행 머리 모양이 따로 없다 |
-| 두 쪽의 첫 Tab | TopNav 로 짠 쪽에는 본문 건너뛰기 부품이 없어 `ui-app-shell__skip`을 빌려 썼다 | 건너뛰기 링크가 AppShell 의 부분으로만 있다 |
-| 요금 비교 표(`?scenario=long`) | 긴 요금제 이름이 머리에서 한 줄로 늘어나 그 열만 넓어진다 | `.ui-table th`가 `white-space: nowrap`이다. 짧은 머리에 맞춘 규칙으로 추정한다 |
-| 쓰는 순서 | `Armatura.stepper.set`이 화면 낭독용 상태 글자를 「진행 중·완료·예정」으로 덮어쓴다. 진행이 아니라 「보는 단계」를 가리키는 쓰임에서는 샘플이 set 뒤에 다시 쓴다 | 상태 글자를 바꿀 수 없다 |
-| 요금 비교 표(390px) | 샘플 CSS가 표에 최소 폭 600px(`.app-compare { min-width: 600px }`)을 원시 값으로 준다. 600은 샘플 모음 전체가 쓰는 좁은 폭 경계(599.98px)다. 없으면 고정 배치(`ui-table--fixed`) 표가 342px로 줄어 요금제 열 셋의 값이 글자 단위로 꺾인다 | 고정 배치 표의 최소 폭을 고르는 값이 Table에 없다. 열 수에 맞는 최소 폭 토큰도 없다 |
-| 앵커 이동(`#pricing` 등) | 위에 붙는 TopNav 가 제목을 가린다. 샘플이 띠에 `scroll-margin-top: var(--bar)`를 준다(관찰, 결함인지는 판단 보류) | TopNav 가 앵커 여백을 주지 않는다 |
+| 문의 실패 알림, 가입 실패 알림, 쓰는 순서의 단계별 화면(처음 만든 판) | `hidden`을 단 `cherrie-alert`·`cherrie-card`가 그대로 보였다. 지금은 `hidden`을 바깥 `div`에 달아 피했다. TemplateAuth 견본(`components/TemplateAuth/preview.html`의 `#au-alert`)도 같은 마크업이라 오류 알림이 처음부터 보일 것으로 추정한다 | `display`를 정한 컴포넌트(`cherrie-alert`, `cherrie-card`, `cherrie-stack`, `cherrie-btn`, `cherrie-form-layout` 등)에 `[hidden] { display: none }` 규칙이 없다. `cherrie-form-layout__summary`·`cherrie-field__error` 등 몇 곳에만 있다 |
+| 요금 비교 표의 기능 이름 열 | 행 머리(`th scope="row"`)가 열 머리와 같은 모양(옅은 바탕, 12px, `text-3`)이라 칸 값보다 흐리고 작다 | `table.css`의 `.cherrie-table th` 규칙이 `thead`와 `tbody`를 가리지 않는다. 행 머리 모양이 따로 없다 |
+| 두 쪽의 첫 Tab | TopNav 로 짠 쪽에는 본문 건너뛰기 부품이 없어 `cherrie-app-shell__skip`을 빌려 썼다 | 건너뛰기 링크가 AppShell 의 부분으로만 있다 |
+| 요금 비교 표(`?scenario=long`) | 긴 요금제 이름이 머리에서 한 줄로 늘어나 그 열만 넓어진다 | `.cherrie-table th`가 `white-space: nowrap`이다. 짧은 머리에 맞춘 규칙으로 추정한다 |
+| 쓰는 순서 | `Cherrie.stepper.set`이 화면 낭독용 상태 글자를 「진행 중·완료·예정」으로 덮어쓴다. 진행이 아니라 「보는 단계」를 가리키는 쓰임에서는 샘플이 set 뒤에 다시 쓴다 | 상태 글자를 바꿀 수 없다 |
+| 요금 비교 표(390px) | 샘플 CSS가 표에 최소 폭 600px(`.app-compare { min-width: 600px }`)을 원시 값으로 준다. 600은 샘플 모음 전체가 쓰는 좁은 폭 경계(599.98px)다. 없으면 고정 배치(`cherrie-table--fixed`) 표가 342px로 줄어 요금제 열 셋의 값이 글자 단위로 꺾인다 | 고정 배치 표의 최소 폭을 고르는 값이 Table에 없다. 열 수에 맞는 최소 폭 토큰도 없다 |
+| 앵커 이동(`#pricing` 등) | 위에 붙는 TopNav 가 제목을 가린다. 샘플이 띠에 `scroll-margin-top: var(--cherrie-bar)`를 준다(관찰, 결함인지는 판단 보류) | TopNav 가 앵커 여백을 주지 않는다 |
 
 고친 기록(2026-12-08, 화면 구성 검토): 가입 1단계 오류 요약이 칸 순서(가게 이름 → 업종 → 가게 전화번호 → 담당자 휴대폰)를 따른다(`FormLayout.showSummary`가 문서 순서로 줄 세운다). 칸 아래 오류 문장은 도움말도, 칸 안 예시 글(placeholder)도 되풀이하지 않는다. 전화번호 검사는 공백·하이픈과 함께 줄 바꿈 없는 하이픈(U+2011)·대시·빼기 기호도 지우고 센다.
 
-고친 기록(2026-12-07, 밀도 적용): 두 쪽을 `spacious` 밀도로 옮겼다. 소개 쪽은 띠 쪽 틀로 바꿔 바탕이 같은 띠 사이가 96, 바탕이 바뀌는 곳은 위아래 96씩이다(1200px 쪽 길이 6125 → 6535px, 390px 9232 → 9589px). 「세 단계로 씁니다」 화면 모형도 다른 시연처럼 회색 판 위에 둔다. 요금제 견줌표는 요금제 열을 같은 폭으로 나누고, 표를 옆으로 미는 폭에서 쪽이 가로로 넘치던 것(칸 안 화면 낭독기용 글자)을 고쳤다. 가입 쪽은 읽는 쪽 틀에 두고 폼을 `regular` 섬 카드에 담았다. 상단 막대의 작은 단추(`ui-btn--sm`)를 기본 크기로 바꿨다. 기능·자주 묻는 질문 띠는 `ui-band--subtle ui-band--plain-narrow`다. 600px 미만에서는 띠 바탕을 흰색(`bg`)으로 두고 옅은 선으로만 나눠, 화면 끝까지 붙은 회색 시연 판이 회색 띠 위에 두 겹으로 겹치지 않는다(옮기기 전 `.app-band--subtle` 좁은 폭 규칙과 같다). 띠 위아래 선도 띠 부품이 긋는다.
+고친 기록(2026-12-07, 밀도 적용): 두 쪽을 `spacious` 밀도로 옮겼다. 소개 쪽은 띠 쪽 틀로 바꿔 바탕이 같은 띠 사이가 96, 바탕이 바뀌는 곳은 위아래 96씩이다(1200px 쪽 길이 6125 → 6535px, 390px 9232 → 9589px). 「세 단계로 씁니다」 화면 모형도 다른 시연처럼 회색 판 위에 둔다. 요금제 견줌표는 요금제 열을 같은 폭으로 나누고, 표를 옆으로 미는 폭에서 쪽이 가로로 넘치던 것(칸 안 화면 낭독기용 글자)을 고쳤다. 가입 쪽은 읽는 쪽 틀에 두고 폼을 `regular` 섬 카드에 담았다. 상단 막대의 작은 단추(`cherrie-btn--sm`)를 기본 크기로 바꿨다. 기능·자주 묻는 질문 띠는 `cherrie-band--subtle cherrie-band--plain-narrow`다. 600px 미만에서는 띠 바탕을 흰색(`bg`)으로 두고 옅은 선으로만 나눠, 화면 끝까지 붙은 회색 시연 판이 회색 띠 위에 두 겹으로 겹치지 않는다(옮기기 전 `.app-band--subtle` 좁은 폭 규칙과 같다). 띠 위아래 선도 띠 부품이 긋는다.
 
 고친 기록(2026-12-06, 샘플 화면 검토): 가입 첫 단계에서 쓸모없는 「이전」을 감추고, 단계 단추를 기본 크기로 맞췄다. 요금제 카드 설명을 줄마다 나눴다. 「세 단계로 씁니다」의 화면 모형에서 겹 테두리를 걷고 2단계 내용을 폼 배치로 감쌌다. 비교 표의 값 칸이 줄을 바꾸지 않는다. 머리에 「샘플 모음」 링크를 두었다.

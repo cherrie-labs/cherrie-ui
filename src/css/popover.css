@@ -1,34 +1,34 @@
 /* Popover */
-.ui-popover-anchor { position: relative; display: inline-flex; }
-.ui-popover {
-  position: absolute; z-index: var(--z-dropdown); top: calc(100% + var(--space-8)); left: 0;
-  display: grid; gap: var(--space-12); width: 320px; max-width: calc(100vw - var(--space-32)); padding: var(--space-16);
-  background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
-  --_float-gap: var(--space-8); transform-origin: top left;
-  animation: ui-popover-in var(--duration-fast) var(--ease-smooth-out);
+.cherrie-popover-anchor { position: relative; display: inline-flex; }
+.cherrie-popover {
+  position: absolute; z-index: var(--cherrie-z-dropdown); top: calc(100% + var(--cherrie-space-8)); left: 0;
+  display: grid; gap: var(--cherrie-space-12); width: 320px; max-width: calc(100vw - var(--cherrie-space-32)); padding: var(--cherrie-space-16);
+  background: var(--cherrie-surface-raised); border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); box-shadow: var(--cherrie-shadow-md);
+  --_float-gap: var(--cherrie-space-8); transform-origin: top left;
+  animation: cherrie-popover-in var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out);
 }
-.ui-popover[hidden] { display: none; }
+.cherrie-popover[hidden] { display: none; }
 /* 자리: 기본은 기준 요소 아래·시작 끝. 자리가 없으면 CSS 가 뒤집는다(00-base 의 떠 있는 층) */
-.ui-popover--top { transform-origin: bottom left; }
-.ui-popover--end { transform-origin: top right; }
-.ui-popover--top.ui-popover--end { transform-origin: bottom right; }
-.ui-popover--top[popover] { position-area: block-start span-inline-end; }
-.ui-popover--end[popover] { position-area: block-end span-inline-start; }
-.ui-popover--top.ui-popover--end[popover] { position-area: block-start span-inline-start; }
-.ui-popover:focus { outline: none; }
-.ui-popover__title { margin: 0; font: var(--type-title); color: var(--text); }
-.ui-popover__body { display: grid; gap: var(--space-12); font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text-2); }
-.ui-popover__foot { display: flex; justify-content: flex-end; gap: var(--space-8); }
-@keyframes ui-popover-in { from { opacity: 0; scale: var(--scale-medium); } }
+.cherrie-popover--top { transform-origin: bottom left; }
+.cherrie-popover--end { transform-origin: top right; }
+.cherrie-popover--top.cherrie-popover--end { transform-origin: bottom right; }
+.cherrie-popover--top[popover] { position-area: block-start span-inline-end; }
+.cherrie-popover--end[popover] { position-area: block-end span-inline-start; }
+.cherrie-popover--top.cherrie-popover--end[popover] { position-area: block-start span-inline-start; }
+.cherrie-popover:focus { outline: none; }
+.cherrie-popover__title { margin: 0; font: var(--cherrie-type-title); color: var(--cherrie-text); }
+.cherrie-popover__body { display: grid; gap: var(--cherrie-space-12); font: 400 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); color: var(--cherrie-text-2); }
+.cherrie-popover__foot { display: flex; justify-content: flex-end; gap: var(--cherrie-space-8); }
+@keyframes cherrie-popover-in { from { opacity: 0; scale: var(--cherrie-scale-medium); } }
 
 /* 좁은 화면(600px 미만): 떠 있는 팝오버는 기준 단추 아래 줄 전체(화면 폭)에서 좌우 space-16(쪽 여백선) 안에 놓인다.
    폭은 max-width(화면 − 32px)를 넘지 않고, 시작 맞춤은 왼쪽 여백선, 끝 맞춤(--end)은 오른쪽 여백선에 선다.
    끝 맞춤 상자가 단추 왼쪽 남은 자리보다 넓으면 화면 왼쪽 끝(x=0)에 붙고 오른쪽만 비던 것을 막는다.
-   Popover 부품의 상자에만 건다. 날짜·시각 펼침 상자(ui-*__pop)도 ui-popover 클래스를 달지만 입력 칸 바로 아래에 붙어야 한다.
+   Popover 부품의 상자에만 건다. 날짜·시각 펼침 상자(cherrie-*__pop)도 cherrie-popover 클래스를 달지만 입력 칸 바로 아래에 붙어야 한다.
    --top·--end 를 함께 단 상자는 위 기본 규칙(특이도 0,3,0)을 이기도록 따로 적는다 */
 @media (max-width: 599.98px) {
-  .ui-popover[popover]:not([class*="__pop"]) { position-area: block-end; position-try-fallbacks: flip-block; inset-inline: var(--space-16); justify-self: start; }
-  .ui-popover--end[popover]:not([class*="__pop"]) { justify-self: end; }
-  .ui-popover--top[popover]:not([class*="__pop"]),
-  .ui-popover--top.ui-popover--end[popover]:not([class*="__pop"]) { position-area: block-start; }
+  .cherrie-popover[popover]:not([class*="__pop"]) { position-area: block-end; position-try-fallbacks: flip-block; inset-inline: var(--cherrie-space-16); justify-self: start; }
+  .cherrie-popover--end[popover]:not([class*="__pop"]) { justify-self: end; }
+  .cherrie-popover--top[popover]:not([class*="__pop"]),
+  .cherrie-popover--top.cherrie-popover--end[popover]:not([class*="__pop"]) { position-area: block-start; }
 }

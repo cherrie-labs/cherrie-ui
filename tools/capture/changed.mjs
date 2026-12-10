@@ -2,7 +2,7 @@
 // 전체로 가는 경우: 토큰(tokens.*, build_tokens), 모든 화면이 읽는 핵심 스크립트(src/js/00-core.js), 화면 검사기(tools/capture 의 audit·capture·layout-tokens·images·image-check·png·settle·browser).
 // 그 밖에는 닿는 화면만:
 //   components/<이름>/…            → 그 부품 미리보기
-//   src/css/<이름>.css · src/js/NN-<이름>.js → 마크업에 ui-<이름> 이 나오는 부품 미리보기와 샘플 쪽
+//   src/css/<이름>.css · src/js/NN-<이름>.js → 마크업에 cherrie-<이름> 이 나오는 부품 미리보기와 샘플 쪽
 //   examples/sample-site/<사이트>/… → 그 사이트의 샘플 쪽 전부(shared/·샘플 폴더 바로 아래 파일은 샘플 전부)
 //   examples/layouts/…             → 배치 조립법 쪽 전부(Layout-*)
 // 만든 파일(components/bundle.*, dist/, system/assets/data.js·playground-data.js·playground-assets.js·parts-data.js 등)은 원천 변경을 따라오므로 보지 않는다.
@@ -51,8 +51,8 @@ export async function selectChanged({ root, base, components, samples, files: gi
     else if (/^examples\/layouts\//.test(f)) { for (const [name, s] of samples) if (siteOf(s.url) === '@layouts') picked.add(name); }
   }
   if (classes.size) {
-    // ui-<이름> 뒤에 글자·숫자가 이어지면 다른 부품이다(ui-card 와 ui-cards). __ · -- · 따옴표 · 공백은 같은 부품의 쓰임이다
-    const rxs = [...classes].map(c => new RegExp(`\\bui-${c}(?![a-z0-9]|-[a-z0-9])`));
+    // cherrie-<이름> 뒤에 글자·숫자가 이어지면 다른 부품이다(cherrie-card 와 cherrie-cards). __ · -- · 따옴표 · 공백은 같은 부품의 쓰임이다
+    const rxs = [...classes].map(c => new RegExp(`\\bcherrie-${c}(?![a-z0-9]|-[a-z0-9])`));
     const uses = t => rxs.some(rx => rx.test(t));
     for (const c of components) if (uses(await text(path.join(root, 'components', c, 'preview.html')))) picked.add(c);
     const siteText = new Map();

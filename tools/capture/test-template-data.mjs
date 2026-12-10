@@ -38,7 +38,7 @@ async function open(name, { width = 1440, theme = 'light' } = {}) {
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
   await page.goto(`${origin}/components/${name}/preview.html?theme=${theme}`, { waitUntil: 'load' });
-  await page.waitForFunction(() => window.Armatura && document.querySelector('.ui-app-shell'), null, { timeout: 10000 });
+  await page.waitForFunction(() => window.Cherrie && document.querySelector('.cherrie-app-shell'), null, { timeout: 10000 });
   await page.waitForTimeout(500);
   page.done = async () => { assert.deepEqual(errors, [], `${name} ${width} ${theme} 오류`); await context.close(); };
   return page;
@@ -67,14 +67,14 @@ try {
   const before = await page.$$eval('#ib-list [role="option"]', r => r.length);
   await page.click('#ib-tools [data-act="archive"]');
   assert.equal(await page.$$eval('#ib-list [role="option"]', r => r.length), before - 1, '보관하면 목록에서 한 통 빠진다');
-  await page.click('.ui-toast__action');
+  await page.click('.cherrie-toast__action');
   await page.waitForTimeout(100);
   assert.equal(await page.$$eval('#ib-list [role="option"]', r => r.length), before, '「되돌리기」로 제자리에 돌아온다');
   const order = () => page.$$eval('#ib-list [role="option"]', r => r.map(o => o.dataset.value).join(' '));
   const original = await order();
   await page.click('#ib-tools [data-act="archive"]');
   await page.click('#ib-tools [data-act="archive"]');
-  await page.$$eval('.ui-toast__action', bs => bs.forEach(b => b.click()));
+  await page.$$eval('.cherrie-toast__action', bs => bs.forEach(b => b.click()));
   await page.waitForTimeout(100);
   assert.equal(await order(), original, '둘을 보관하고 차례로 되돌려도 목록이 받은 시각 순서 그대로다');
   await page.fill('#ib-search', 'zzz');
@@ -84,7 +84,7 @@ try {
   await page.done(); checks++;
   for (const width of [700, 390]) {
     page = await open('TemplateInbox', { width });
-    const unread = () => page.$$eval('#ib-list [role="option"]', r => r.filter(o => o.querySelector('.ui-status-dot')).map(o => o.dataset.value).join(' '));
+    const unread = () => page.$$eval('#ib-list [role="option"]', r => r.filter(o => o.querySelector('.cherrie-status-dot')).map(o => o.dataset.value).join(' '));
     assert.equal(await unread(), 'm1 m2 m3', `${width} 처음에 목록만 보일 때는 아무 메일도 읽음으로 바꾸지 않는다`);
     assert(await visible(page, '.pv-list'), `${width} 처음에는 목록이 보인다`);
     assert(!(await visible(page, '.pv-read')), `${width} 처음에는 읽기 창이 숨는다`);
@@ -95,7 +95,7 @@ try {
     assert(Math.abs(fill[0] - fill[1]) <= 1, `${width} 읽기 창이 본문 폭을 다 쓴다(${fill[0]} · ${fill[1]})`);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'ib-subject', `${width} 포커스가 메일 제목으로 간다`);
     const head = await page.$eval('#ib-back', el => el.getBoundingClientRect().left);
-    const title = await page.$eval('.ui-app-shell__menu svg', el => el.getBoundingClientRect().left);
+    const title = await page.$eval('.cherrie-app-shell__menu svg', el => el.getBoundingClientRect().left);
     assert(Math.abs(head - title) <= 1, `${width} 「← 받은편지함」이 상단 막대 메뉴 아이콘과 같은 선에서 시작한다(${head} · ${title})`);
     await page.click('#ib-back');
     assert(await visible(page, '.pv-list') && !(await visible(page, '.pv-read')), `${width} 돌아오면 목록만 보인다`);
@@ -111,11 +111,11 @@ try {
     await page.keyboard.type('견적');
     assert.equal(await page.$$eval('#ib-list [role="option"]', r => r.map(o => o.dataset.value).join(' ')), 'm6', `${width} 찾기 줄로 메일을 찾는다`);
     await page.keyboard.type('zzz');
-    assert(await visible(page, '#ib-list-empty .ui-empty'), `${width} 찾는 메일이 없으면 빈 상태가 보인다`);
+    assert(await visible(page, '#ib-list-empty .cherrie-empty'), `${width} 찾는 메일이 없으면 빈 상태가 보인다`);
     await page.keyboard.press('Escape');
     assert(!(await visible(page, '#ib-search-narrow')) && await page.$$eval('#ib-list [role="option"]', r => r.length) === 7, `${width} Esc 로 찾기 줄을 닫으면 찾기가 풀린다`);
     // 상단 막대의 단추는 보이는 크기가 작아도 누를 자리(::after 포함)가 44px 이상이다
-    const hits = await page.$$eval('.ui-app-shell__top .ui-btn', bs => bs.filter(b => b.getBoundingClientRect().width).map(b => {
+    const hits = await page.$$eval('.cherrie-app-shell__top .cherrie-btn', bs => bs.filter(b => b.getBoundingClientRect().width).map(b => {
       const r = b.getBoundingClientRect(), a = getComputedStyle(b, '::after');
       const grow = a.content === 'none' ? 0 : -2 * parseFloat(a.top);
       return [b.getAttribute('aria-label') || b.textContent.trim(), Math.round(Math.min(r.width, r.height) + Math.max(0, grow))];
@@ -127,17 +127,17 @@ try {
   // 3. 분석: 지표 타일 줄에 빈 칸이 없고, 한 줄의 카드 높이가 같고, 기간을 바꾸면 숫자가 바뀐다
   for (const [width, cols] of [[1440, 4], [1200, 4], [700, 2], [390, 2]]) {
     page = await open('TemplateAnalytics', { width });
-    const tops = await page.$$eval('#an-stats > .ui-stat', els => els.map(e => Math.round(e.getBoundingClientRect().top)));
+    const tops = await page.$$eval('#an-stats > .cherrie-stat', els => els.map(e => Math.round(e.getBoundingClientRect().top)));
     const perRow = tops.filter(t => t === tops[0]).length;
     assert.equal(perRow, cols, `${width} 지표 타일 한 줄 ${perRow}칸(기대 ${cols})`);
     assert.equal(tops.length % cols, 0, `${width} 지표 타일 마지막 줄이 다 찬다`);
     for (const row of await page.$$('.pv-row')) {
-      const hs = await row.$$eval(':scope > .ui-card', cs => cs.map(c => { const r = c.getBoundingClientRect(); return { top: Math.round(r.top), h: Math.round(r.height) }; }));
+      const hs = await row.$$eval(':scope > .cherrie-card', cs => cs.map(c => { const r = c.getBoundingClientRect(); return { top: Math.round(r.top), h: Math.round(r.height) }; }));
       const same = hs.filter(x => x.top === hs[0].top);
       if (same.length > 1) assert(same.every(x => x.h === same[0].h), `${width} 한 줄의 카드 높이가 같다: ${same.map(x => x.h)}`);
     }
     // 한 열로 쌓인 카드 사이 간격이 고르다(줄 안과 줄 사이가 같다)
-    const cards = await page.$$eval('.pv-row > .ui-card', cs => cs.map(c => { const r = c.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.bottom)]; }));
+    const cards = await page.$$eval('.pv-row > .cherrie-card', cs => cs.map(c => { const r = c.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.bottom)]; }));
     const column = cards.filter(c => c[0] === cards[0][0]);
     if (column.length === cards.length) {
       const gaps = column.slice(1).map((c, i) => c[1] - column[i][2]);
@@ -148,21 +148,21 @@ try {
     for (const k of ['10초 미만', '10~30초', '30초~1분', '1~3분', '3~10분', '10분 넘게']) assert(dwell.includes(k), `${width} 머문 시간 구간 「${k}」가 보인다`);
     if (width === 1440) {
       // 선 차트의 두 기간 합이 지표 타일의 방문자 수·변화량과 같다(차트와 타일이 같은 지난 기간을 쓴다)
-      await page.click('#an-trend .ui-chart__switch label:nth-of-type(2)');
+      await page.click('#an-trend .cherrie-chart__switch label:nth-of-type(2)');
       await page.waitForTimeout(100);
       const sums = await page.$$eval('#an-trend table tbody tr', rs => rs.reduce((a, r) => { const c = [...r.cells].map(x => Number(x.textContent.replace(/[^0-9]/g, ''))); return [a[0] + c[1], a[1] + c[2]]; }, [0, 0]));
-      const tileNow = await page.$eval('#an-stats .ui-stat__number', el => Number(el.textContent.replace(/[^0-9]/g, '')));
-      const tileDelta = await page.$eval('#an-stats .ui-stat__delta span', el => el.textContent);
+      const tileNow = await page.$eval('#an-stats .cherrie-stat__number', el => Number(el.textContent.replace(/[^0-9]/g, '')));
+      const tileDelta = await page.$eval('#an-stats .cherrie-stat__delta span', el => el.textContent);
       assert.equal(sums[0], tileNow, '차트 이번 기간 합 = 지표 타일 방문자');
       const expect = `${(Math.abs(sums[0] - sums[1]) / sums[1] * 100).toFixed(1)}%`;
       assert.equal(tileDelta, expect, `차트 지난 기간 합으로 센 변화량(${expect})이 지표 타일 변화량과 같다(${tileDelta})`);
-      assert(/%p$/.test(await page.$eval('#an-stats .ui-stat:nth-child(4) .ui-stat__delta span', el => el.textContent)), '전환율 변화는 퍼센트포인트(%p)다');
+      assert(/%p$/.test(await page.$eval('#an-stats .cherrie-stat:nth-child(4) .cherrie-stat__delta span', el => el.textContent)), '전환율 변화는 퍼센트포인트(%p)다');
     }
     if (width === 1200) {
-      const seven = await page.$eval('#an-stats .ui-stat__number', el => el.textContent);
+      const seven = await page.$eval('#an-stats .cherrie-stat__number', el => el.textContent);
       await page.click('#an-period label:nth-of-type(2)');
       await page.waitForTimeout(200);
-      const thirty = await page.$eval('#an-stats .ui-stat__number', el => el.textContent);
+      const thirty = await page.$eval('#an-stats .cherrie-stat__number', el => el.textContent);
       assert.notEqual(seven, thirty, '기간을 30일로 바꾸면 방문자 수가 바뀐다');
       assert(await page.$eval('#an-range', el => el.textContent.includes('바로 앞 30일')), '설명이 고른 기간을 말한다');
     }
@@ -176,25 +176,25 @@ try {
   assert(!(await visible(page, 'th[data-col="price"]')), '열 메뉴로 단가 열을 끄면 머리가 숨는다');
   assert(!(await visible(page, 'tbody td[data-col="price"]')), '열 메뉴로 단가 열을 끄면 칸이 숨는다');
   await page.keyboard.press('Escape');
-  await page.click('tbody tr:first-child .ui-check');
+  await page.click('tbody tr:first-child .cherrie-check');
   await page.waitForTimeout(300);
-  assert(await visible(page, '.ui-datatable__bulk'), '행을 고르면 일괄 동작 줄이 뜬다');
+  assert(await visible(page, '.cherrie-datatable__bulk'), '행을 고르면 일괄 동작 줄이 뜬다');
   assert.equal(await page.$eval('[data-dt="count"]', el => el.textContent), '1', '고른 수 1');
   await page.click('[data-dt="clear"]');
-  const all = await page.$eval('#tb-status [data-value="품절"] .ui-tag__n', el => el.textContent);
+  const all = await page.$eval('#tb-status [data-value="품절"] .cherrie-tag__n', el => el.textContent);
   await page.selectOption('#tb-wh', '김해');
   await page.waitForTimeout(200);
   const gh = await page.$$eval('tbody tr[data-key]', rs => rs.map(r => r.querySelector('[data-col="wh"]').textContent));
   assert(gh.length && gh.every(w => w === '김해'), '창고를 고르면 그 창고 행만 남는다');
-  const ghOut = await page.$eval('#tb-status [data-value="품절"] .ui-tag__n', el => el.textContent);
+  const ghOut = await page.$eval('#tb-status [data-value="품절"] .cherrie-tag__n', el => el.textContent);
   assert(Number(ghOut) <= Number(all), `창고를 고르면 칩 건수가 그 창고 기준이다(${all} → ${ghOut})`);
   await page.click('#tb-export-all');
-  assert.equal(await page.$eval('.ui-toast__title', el => el.textContent), `거른 ${await page.$eval('[data-dt="range"]', el => el.textContent.match(/\/ (\d+)/)[1])}행을 엑셀 파일로 만들었다`, '「내보내기」는 거른 행 수를 말한다');
-  assert.equal(await page.$eval('.ui-table-wrap', el => el.getAttribute('style')), null, '표 감싸개에 인라인 --_max 를 두지 않는다');
+  assert.equal(await page.$eval('.cherrie-toast__title', el => el.textContent), `거른 ${await page.$eval('[data-dt="range"]', el => el.textContent.match(/\/ (\d+)/)[1])}행을 엑셀 파일로 만들었다`, '「내보내기」는 거른 행 수를 말한다');
+  assert.equal(await page.$eval('.cherrie-table-wrap', el => el.getAttribute('style')), null, '표 감싸개에 인라인 --_max 를 두지 않는다');
   await page.done(); checks++;
   for (const width of [700, 1200]) {
     page = await open('TemplateTable', { width });
-    const fitted = await page.$eval('.ui-table-wrap', el => el.scrollWidth - el.clientWidth);
+    const fitted = await page.$eval('.cherrie-table-wrap', el => el.scrollWidth - el.clientWidth);
     assert.equal(fitted, 0, `${width} 표가 가로로 넘치지 않는다(${fitted}px)`);
     const off = await page.$$eval('#tb-cols [aria-checked="false"]', is => is.map(i => i.dataset.value));
     if (width === 700) assert.deepEqual(off, ['safe', 'price'], `700 덜 중요한 열(안전 재고·단가)이 숨고 열 메뉴에도 꺼져 보인다: ${off}`);
@@ -202,10 +202,10 @@ try {
     await page.done(); checks++;
   }
   page = await open('TemplateTable', { width: 390 });
-  assert(await page.$eval('#tb-table .ui-table', t => t.classList.contains('ui-table--stack')), '390 표가 쌓인다');
-  assert(!(await visible(page, 'tbody tr:first-child .ui-table__select')), '390 선택 칸이 처음에는 숨는다');
+  assert(await page.$eval('#tb-table .cherrie-table', t => t.classList.contains('cherrie-table--stack')), '390 표가 쌓인다');
+  assert(!(await visible(page, 'tbody tr:first-child .cherrie-table__select')), '390 선택 칸이 처음에는 숨는다');
   await page.click('#tb-pick');
-  assert(await visible(page, 'tbody tr:first-child .ui-table__select'), '390 「고르기」를 누르면 선택 칸이 나온다');
+  assert(await visible(page, 'tbody tr:first-child .cherrie-table__select'), '390 「고르기」를 누르면 선택 칸이 나온다');
   const starts = await page.$eval('tbody tr:first-child', tr => ['name', 'cat'].map(k => Math.round(tr.querySelector(`[data-col="${k}"]`).getBoundingClientRect().left)));
   assert.equal(starts[0], starts[1], `390 고르기 중에도 제목과 둘째 줄이 같은 선에서 시작한다(${starts})`);
   await page.done(); checks++;

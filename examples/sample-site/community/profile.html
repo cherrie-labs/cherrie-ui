@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-density="regular" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="regular" data-cherrie-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,65 +14,65 @@
 <link rel="alternate" type="text/plain" href="../../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root" data-page="profile">
+<body class="cherrie-root" data-page="profile">
 <div data-shell="top"></div>
-<main class="ui-page" id="main">
+<main class="cherrie-page" id="main">
   <div id="view">
-    <div class="ui-stack ui-stack--block" aria-hidden="true">
-      <div class="ui-cluster ui-cluster--block"><span class="ui-skeleton ui-skeleton--circle"></span><span class="ui-skeleton ui-skeleton--title"></span></div>
-      <span class="ui-skeleton ui-skeleton--text"></span>
-      <span class="ui-skeleton ui-skeleton--block"></span>
+    <div class="cherrie-stack cherrie-stack--block" aria-hidden="true">
+      <div class="cherrie-cluster cherrie-cluster--block"><span class="cherrie-skeleton cherrie-skeleton--circle"></span><span class="cherrie-skeleton cherrie-skeleton--title"></span></div>
+      <span class="cherrie-skeleton cherrie-skeleton--text"></span>
+      <span class="cherrie-skeleton cherrie-skeleton--block"></span>
     </div>
-    <span class="ui-sr-only">불러오는 중</span>
+    <span class="cherrie-sr-only">불러오는 중</span>
   </div>
 </main>
 <footer class="app-footer" data-shell="foot"></footer>
 
 <!-- 차단 확인 -->
-<dialog class="ui-overlay ui-overlay--sheet" id="dlg-block" data-ui="dialog" aria-labelledby="dlg-block-title" aria-describedby="dlg-block-desc">
-  <div class="ui-dialog">
-    <div class="ui-dialog__head">
-      <h2 class="ui-dialog__title" id="dlg-block-title">차단할까요?</h2>
-      <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+<dialog class="cherrie-overlay cherrie-overlay--sheet" id="dlg-block" data-cherrie="dialog" aria-labelledby="dlg-block-title" aria-describedby="dlg-block-desc">
+  <div class="cherrie-dialog">
+    <div class="cherrie-dialog__head">
+      <h2 class="cherrie-dialog__title" id="dlg-block-title">차단할까요?</h2>
+      <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
-    <div class="ui-dialog__body" id="dlg-block-desc">차단하면 이 사람의 글과 댓글이 내 화면에서 가려지고, 이 사람은 내 글에 댓글을 달 수 없습니다. 상대에게는 알리지 않고, 이 쪽에서 언제든 풀 수 있습니다.</div>
-    <div class="ui-dialog__foot">
-      <button type="button" class="ui-btn ui-btn--secondary" data-ui-close data-autofocus>취소</button>
-      <button type="button" class="ui-btn ui-btn--danger" id="block-confirm">차단</button>
+    <div class="cherrie-dialog__body" id="dlg-block-desc">차단하면 이 사람의 글과 댓글이 내 화면에서 가려지고, 이 사람은 내 글에 댓글을 달 수 없습니다. 상대에게는 알리지 않고, 이 쪽에서 언제든 풀 수 있습니다.</div>
+    <div class="cherrie-dialog__foot">
+      <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus>취소</button>
+      <button type="button" class="cherrie-btn cherrie-btn--danger" id="block-confirm">차단</button>
     </div>
   </div>
 </dialog>
 
 <!-- 신고 -->
-<dialog class="ui-overlay ui-overlay--sheet" id="dlg-report" data-ui="dialog" aria-labelledby="dlg-report-title" aria-describedby="dlg-report-desc">
-  <div class="ui-dialog">
-    <div class="ui-dialog__head">
-      <h2 class="ui-dialog__title" id="dlg-report-title">이 사람을 신고할까요?</h2>
-      <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+<dialog class="cherrie-overlay cherrie-overlay--sheet" id="dlg-report" data-cherrie="dialog" aria-labelledby="dlg-report-title" aria-describedby="dlg-report-desc">
+  <div class="cherrie-dialog">
+    <div class="cherrie-dialog__head">
+      <h2 class="cherrie-dialog__title" id="dlg-report-title">이 사람을 신고할까요?</h2>
+      <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
-    <form class="ui-dialog__body ui-form-layout" id="report-form" data-ui="field-validate" novalidate>
-      <p class="ui-text ui-text--muted" id="dlg-report-desc">운영진이 이 사람의 최근 글과 댓글을 읽고 하루 안에 정합니다. 신고한 사람은 알리지 않습니다.</p>
-      <div class="ui-field">
-        <label class="ui-field__label" for="report-reason">신고 이유</label>
-        <div class="ui-select-wrap">
-          <select class="ui-select" id="report-reason" required data-error-missing="신고 이유를 골라 주세요.">
+    <form class="cherrie-dialog__body cherrie-form-layout" id="report-form" data-cherrie="field-validate" novalidate>
+      <p class="cherrie-text cherrie-text--muted" id="dlg-report-desc">운영진이 이 사람의 최근 글과 댓글을 읽고 하루 안에 정합니다. 신고한 사람은 알리지 않습니다.</p>
+      <div class="cherrie-field">
+        <label class="cherrie-field__label" for="report-reason">신고 이유</label>
+        <div class="cherrie-select-wrap">
+          <select class="cherrie-select" id="report-reason" required data-error-missing="신고 이유를 골라 주세요.">
             <option value="" selected>선택해 주세요</option>
             <option>광고나 판매 글을 계속 올림</option>
             <option>다른 사람을 깎아내리는 말</option>
             <option>다른 사람 행세</option>
             <option>개인 정보를 물어봄</option>
           </select>
-          <i class="ui-icon" data-icon="caret-down" aria-hidden="true"></i>
+          <i class="cherrie-icon" data-icon="caret-down" aria-hidden="true"></i>
         </div>
       </div>
-      <div class="ui-field">
-        <label class="ui-field__label" for="report-text">자세한 내용 <span class="ui-field__opt">(선택)</span></label>
-        <textarea class="ui-input" id="report-text" rows="3" maxlength="300"></textarea>
+      <div class="cherrie-field">
+        <label class="cherrie-field__label" for="report-text">자세한 내용 <span class="cherrie-field__opt">(선택)</span></label>
+        <textarea class="cherrie-input" id="report-text" rows="3" maxlength="300"></textarea>
       </div>
     </form>
-    <div class="ui-dialog__foot">
-      <button type="button" class="ui-btn ui-btn--secondary" data-ui-close data-autofocus>취소</button>
-      <button type="submit" class="ui-btn ui-btn--primary" form="report-form" id="report-submit">신고 보내기</button>
+    <div class="cherrie-dialog__foot">
+      <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus>취소</button>
+      <button type="submit" class="cherrie-btn cherrie-btn--primary" form="report-form" id="report-submit">신고 보내기</button>
     </div>
   </div>
 </dialog>
@@ -87,7 +87,7 @@
 <script src="assets/app.js"></script>
 <script>
 App.boot((data, view) => {
-  const F = Armatura.format, esc = App.esc, P = App.params;
+  const F = Cherrie.format, esc = App.esc, P = App.params;
   const BATCH = 15;
   const uid = P.get("u") || "me";
   const m = data.byMember[uid];
@@ -96,7 +96,7 @@ App.boot((data, view) => {
     document.title = `${m ? "탈퇴한 사용자" : "사람을 찾을 수 없습니다"} — 마실`;
     view.innerHTML = `<div class="app-state">${App.emptyState({ icon: "user", title: m ? "탈퇴한 사용자입니다" : "이 주소의 사람을 찾을 수 없습니다",
   text: m ? "이 사람이 쓴 글과 댓글은 게시판에 「탈퇴한 사용자」로 남아 있지만 프로필은 볼 수 없습니다." : "별명이 바뀌었거나 주소가 틀렸습니다. 글에서 이름을 눌러 다시 들어와 주세요.",
-  action: '<a class="ui-btn ui-btn--primary" href="index.html">게시판으로</a>' })}</div>`;
+  action: '<a class="cherrie-btn cherrie-btn--primary" href="index.html">게시판으로</a>' })}</div>`;
     return;
   }
   const mine = m.id === "me";
@@ -121,14 +121,14 @@ App.boot((data, view) => {
     .concat([{ at: m.joinedAt, title: "마실에 가입했습니다", desc: `${m.boards.map(b => App.boardName(data, b)).join(", ")} 모임`, tone: "success" }]);
 
   function commentRow(x) {
-    return `<li><a class="ui-list__row" href="thread.html?id=${x.post.id}#${x.c.id}"><span class="ui-list__body"><span class="ui-list__title app-clamp">${esc(x.c.text)}</span><span class="ui-list__description ui-text--meta app-post__meta"><span class="app-clamp">${esc(x.post.title)}</span><span aria-hidden="true">·</span>${App.ago(x.c.at)}</span></span>${x.c.likes ? `<span class="ui-list__meta app-post__stat" aria-label="추천 ${x.c.likes}개"><i class="ui-icon" data-icon="heart" aria-hidden="true"></i>${x.c.likes}</span>` : ""}</a></li>`;
+    return `<li><a class="cherrie-list__row" href="thread.html?id=${x.post.id}#${x.c.id}"><span class="cherrie-list__body"><span class="cherrie-list__title app-clamp">${esc(x.c.text)}</span><span class="cherrie-list__description cherrie-text--meta app-post__meta"><span class="app-clamp">${esc(x.post.title)}</span><span aria-hidden="true">·</span>${App.ago(x.c.at)}</span></span>${x.c.likes ? `<span class="cherrie-list__meta app-post__stat" aria-label="추천 ${x.c.likes}개"><i class="cherrie-icon" data-icon="heart" aria-hidden="true"></i>${x.c.likes}</span>` : ""}</a></li>`;
   }
 
   view.innerHTML =
-    `<div class="ui-stack ui-stack--section"><div id="blocked"></div><div class="ui-heading-row app-profile-row${mine ? "" : " app-profile-row--menu"}" data-audit-skip="상표와 쪽 제목: 프로필 머리는 큰 아바타가 이름 앞에 서고 아바타 왼쪽 끝이 시작선이다; 같은 관계의 다른 단계: 이름 줄은 아바타 옆에 서고 쪽 위 여백은 아바타 윗선까지다"><div class="app-profile">${App.avatar(m, { size: "xl" })}<div class="ui-stack ui-stack--item"><div class="ui-cluster ui-cluster--item"><h1 class="ui-heading ui-heading--1">${esc(m.nick)}</h1>${m.staff ? '<span class="ui-badge ui-badge--accent">운영진</span>' : ""}</div>${m.intro ? `<p class="ui-text ui-text--prose">${esc(m.intro)}</p>` : `<p class="ui-text ui-text--muted">${mine ? "아직 소개를 쓰지 않았습니다. 「프로필 고치기」에서 한두 줄 적어 보세요." : "아직 소개를 쓰지 않았습니다."}</p>`}<p class="ui-text ui-text--sm ui-text--subtle ui-text--meta app-post__meta"><span class="app-post__item">${F.date(m.joinedAt, "long")} 가입</span><span class="app-post__item">글 ${F.number(act.posts.length)}</span><span class="app-post__item">댓글 ${F.number(act.comments.length)}</span><span class="app-post__item">받은 추천 ${F.number(act.likes)}</span></p>${m.boards.length ? `<div class="ui-tag-group" role="group" aria-label="활동하는 모임">${m.boards.map(b => `<span class="ui-tag">${esc(App.boardName(data, b))}</span>`).join("")}</div>` : ""}</div></div><div class="ui-heading-row__actions">${mine ? '<button type="button" class="ui-btn ui-btn--secondary" id="edit-profile"><i class="ui-icon" data-icon="pencil-simple"></i>프로필 고치기</button>'
-        : `<div class="ui-menu-anchor"><button type="button" class="ui-btn ui-btn--secondary ui-btn--icon" data-ui="menu" aria-controls="person-menu" aria-label="${esc(m.nick)} 님에게 할 수 있는 일" id="person-menu-btn"><i class="ui-icon" data-icon="dots-three"></i></button><div class="ui-menu ui-menu--end" id="person-menu" popover><button type="button" class="ui-menu__item" role="menuitem" data-value="copy"><i class="ui-icon" data-icon="link-simple"></i><span class="ui-menu__text">프로필 주소 복사</span></button><hr class="ui-menu__sep" role="separator"><button type="button" class="ui-menu__item ui-menu__item--danger" role="menuitem" data-value="block"${m.staff ? " disabled" : ""}><i class="ui-icon" data-icon="x-circle"></i><span class="ui-menu__text">차단</span></button><button type="button" class="ui-menu__item ui-menu__item--danger" role="menuitem" data-value="report"${m.staff ? " disabled" : ""}><i class="ui-icon" data-icon="warning"></i><span class="ui-menu__text">신고</span></button></div></div>`}</div></div><div class="ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top"><div class="ui-grid__span-8"><div class="ui-tabs" data-ui="tabs" id="ptabs"><div class="ui-tabs__list" role="tablist" aria-label="${esc(m.nick)} 님의 활동"><button type="button" class="ui-tabs__tab" role="tab" id="tab-posts" aria-selected="${P.get("tab") !== "comments"}" aria-controls="panel-posts"${P.get("tab") === "comments" ? ' tabindex="-1"' : ""}>쓴 글 <span class="ui-badge ui-badge--count" aria-label="${act.posts.length}개">${F.number(act.posts.length)}</span></button><button type="button" class="ui-tabs__tab" role="tab" id="tab-comments" aria-selected="${P.get("tab") === "comments"}" aria-controls="panel-comments"${P.get("tab") === "comments" ? "" : ' tabindex="-1"'}>댓글 <span class="ui-badge ui-badge--count" aria-label="${act.comments.length}개">${F.number(act.comments.length)}</span></button></div><div class="ui-tabs__panel" role="tabpanel" id="panel-posts" aria-labelledby="tab-posts"${P.get("tab") === "comments" ? " hidden" : ""}>${act.posts.length ? `<ul class="ui-list ui-list--divided ui-list--card">${act.posts.map(p => App.postRow(data, p, { board: true })).join("")}</ul>`
-            : App.emptyState({ compact: true, icon: "chat-circle", title: mine ? "아직 쓴 글이 없습니다" : "아직 쓴 글이 없습니다", text: mine ? "모임 후기나 동네 소식으로 첫 글을 남겨 보세요." : "글을 쓰면 여기에 모입니다.", action: mine ? '<a class="ui-btn ui-btn--primary" href="write.html">글쓰기</a>' : "" })}</div><div class="ui-tabs__panel" role="tabpanel" id="panel-comments" aria-labelledby="tab-comments"${P.get("tab") === "comments" ? "" : " hidden"}>${act.comments.length ? '<div class="ui-stack ui-stack--group"><ul class="ui-list ui-list--divided ui-list--card" id="c-list"></ul><div id="c-more" class="app-more"></div></div>'
-            : App.emptyState({ compact: true, icon: "chat-circle", title: "아직 남긴 댓글이 없습니다", text: "글에 단 댓글과 답글이 여기에 모입니다." })}</div></div></div><section class="ui-grid__span-4 ui-section app-aside" aria-labelledby="t-log"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="t-log">활동 기록</h2><p class="ui-section__desc">최근 활동 일곱 개와 가입한 날입니다.</p></div></div><ol class="ui-timeline">${events.map(ev => `<li class="ui-timeline__item${ev.tone ? ` ui-timeline__item--${ev.tone}` : ""}"><span class="ui-timeline__dot"></span><div class="ui-timeline__body"><time class="ui-timeline__time" datetime="${App.iso(ev.at)}">${F.date(ev.at, ev.tone === "success" ? "full" : "datetime")}</time><p class="ui-timeline__title">${esc(ev.title)}</p><p class="ui-timeline__desc">${ev.href ? `<a class="ui-link" href="${ev.href}">${esc(ev.desc)}</a>` : esc(ev.desc)}</p></div></li>`).join("")}</ol></section></div></div>`;
+    `<div class="cherrie-stack cherrie-stack--section"><div id="blocked"></div><div class="cherrie-heading-row app-profile-row${mine ? "" : " app-profile-row--menu"}" data-audit-skip="상표와 쪽 제목: 프로필 머리는 큰 아바타가 이름 앞에 서고 아바타 왼쪽 끝이 시작선이다; 같은 관계의 다른 단계: 이름 줄은 아바타 옆에 서고 쪽 위 여백은 아바타 윗선까지다"><div class="app-profile">${App.avatar(m, { size: "xl" })}<div class="cherrie-stack cherrie-stack--item"><div class="cherrie-cluster cherrie-cluster--item"><h1 class="cherrie-heading cherrie-heading--1">${esc(m.nick)}</h1>${m.staff ? '<span class="cherrie-badge cherrie-badge--accent">운영진</span>' : ""}</div>${m.intro ? `<p class="cherrie-text cherrie-text--prose">${esc(m.intro)}</p>` : `<p class="cherrie-text cherrie-text--muted">${mine ? "아직 소개를 쓰지 않았습니다. 「프로필 고치기」에서 한두 줄 적어 보세요." : "아직 소개를 쓰지 않았습니다."}</p>`}<p class="cherrie-text cherrie-text--sm cherrie-text--subtle cherrie-text--meta app-post__meta"><span class="app-post__item">${F.date(m.joinedAt, "long")} 가입</span><span class="app-post__item">글 ${F.number(act.posts.length)}</span><span class="app-post__item">댓글 ${F.number(act.comments.length)}</span><span class="app-post__item">받은 추천 ${F.number(act.likes)}</span></p>${m.boards.length ? `<div class="cherrie-tag-group" role="group" aria-label="활동하는 모임">${m.boards.map(b => `<span class="cherrie-tag">${esc(App.boardName(data, b))}</span>`).join("")}</div>` : ""}</div></div><div class="cherrie-heading-row__actions">${mine ? '<button type="button" class="cherrie-btn cherrie-btn--secondary" id="edit-profile"><i class="cherrie-icon" data-icon="pencil-simple"></i>프로필 고치기</button>'
+        : `<div class="cherrie-menu-anchor"><button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--icon" data-cherrie="menu" aria-controls="person-menu" aria-label="${esc(m.nick)} 님에게 할 수 있는 일" id="person-menu-btn"><i class="cherrie-icon" data-icon="dots-three"></i></button><div class="cherrie-menu cherrie-menu--end" id="person-menu" popover><button type="button" class="cherrie-menu__item" role="menuitem" data-value="copy"><i class="cherrie-icon" data-icon="link-simple"></i><span class="cherrie-menu__text">프로필 주소 복사</span></button><hr class="cherrie-menu__sep" role="separator"><button type="button" class="cherrie-menu__item cherrie-menu__item--danger" role="menuitem" data-value="block"${m.staff ? " disabled" : ""}><i class="cherrie-icon" data-icon="x-circle"></i><span class="cherrie-menu__text">차단</span></button><button type="button" class="cherrie-menu__item cherrie-menu__item--danger" role="menuitem" data-value="report"${m.staff ? " disabled" : ""}><i class="cherrie-icon" data-icon="warning"></i><span class="cherrie-menu__text">신고</span></button></div></div>`}</div></div><div class="cherrie-grid cherrie-grid--12 cherrie-grid--gap-section cherrie-grid--top"><div class="cherrie-grid__span-8"><div class="cherrie-tabs" data-cherrie="tabs" id="ptabs"><div class="cherrie-tabs__list" role="tablist" aria-label="${esc(m.nick)} 님의 활동"><button type="button" class="cherrie-tabs__tab" role="tab" id="tab-posts" aria-selected="${P.get("tab") !== "comments"}" aria-controls="panel-posts"${P.get("tab") === "comments" ? ' tabindex="-1"' : ""}>쓴 글 <span class="cherrie-badge cherrie-badge--count" aria-label="${act.posts.length}개">${F.number(act.posts.length)}</span></button><button type="button" class="cherrie-tabs__tab" role="tab" id="tab-comments" aria-selected="${P.get("tab") === "comments"}" aria-controls="panel-comments"${P.get("tab") === "comments" ? "" : ' tabindex="-1"'}>댓글 <span class="cherrie-badge cherrie-badge--count" aria-label="${act.comments.length}개">${F.number(act.comments.length)}</span></button></div><div class="cherrie-tabs__panel" role="tabpanel" id="panel-posts" aria-labelledby="tab-posts"${P.get("tab") === "comments" ? " hidden" : ""}>${act.posts.length ? `<ul class="cherrie-list cherrie-list--divided cherrie-list--card">${act.posts.map(p => App.postRow(data, p, { board: true })).join("")}</ul>`
+            : App.emptyState({ compact: true, icon: "chat-circle", title: mine ? "아직 쓴 글이 없습니다" : "아직 쓴 글이 없습니다", text: mine ? "모임 후기나 동네 소식으로 첫 글을 남겨 보세요." : "글을 쓰면 여기에 모입니다.", action: mine ? '<a class="cherrie-btn cherrie-btn--primary" href="write.html">글쓰기</a>' : "" })}</div><div class="cherrie-tabs__panel" role="tabpanel" id="panel-comments" aria-labelledby="tab-comments"${P.get("tab") === "comments" ? "" : " hidden"}>${act.comments.length ? '<div class="cherrie-stack cherrie-stack--group"><ul class="cherrie-list cherrie-list--divided cherrie-list--card" id="c-list"></ul><div id="c-more" class="app-more"></div></div>'
+            : App.emptyState({ compact: true, icon: "chat-circle", title: "아직 남긴 댓글이 없습니다", text: "글에 단 댓글과 답글이 여기에 모입니다." })}</div></div></div><section class="cherrie-grid__span-4 cherrie-section app-aside" aria-labelledby="t-log"><div class="cherrie-section__header"><div class="cherrie-section__heading"><h2 class="cherrie-section__title" id="t-log">활동 기록</h2><p class="cherrie-section__desc">최근 활동 일곱 개와 가입한 날입니다.</p></div></div><ol class="cherrie-timeline">${events.map(ev => `<li class="cherrie-timeline__item${ev.tone ? ` cherrie-timeline__item--${ev.tone}` : ""}"><span class="cherrie-timeline__dot"></span><div class="cherrie-timeline__body"><time class="cherrie-timeline__time" datetime="${App.iso(ev.at)}">${F.date(ev.at, ev.tone === "success" ? "full" : "datetime")}</time><p class="cherrie-timeline__title">${esc(ev.title)}</p><p class="cherrie-timeline__desc">${ev.href ? `<a class="cherrie-link" href="${ev.href}">${esc(ev.desc)}</a>` : esc(ev.desc)}</p></div></li>`).join("")}</ol></section></div></div>`;
 
   /* 댓글 탭: 15개씩 펼친다 */
   let shown = 0;
@@ -140,7 +140,7 @@ App.boot((data, view) => {
     cl.insertAdjacentHTML("beforeend", next.map(commentRow).join(""));
     shown += next.length;
     const n = act.comments.length - shown;
-    more.innerHTML = n > 0 ? `<button type="button" class="ui-btn ui-btn--secondary ui-btn--block" id="c-more-btn">댓글 ${F.number(n)}개 더 보기</button>` : "";
+    more.innerHTML = n > 0 ? `<button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--block" id="c-more-btn">댓글 ${F.number(n)}개 더 보기</button>` : "";
     const b = document.getElementById("c-more-btn");
     if (b) b.addEventListener("click", () => { const first = shown; showMore(); const a = cl.children[first] && cl.children[first].querySelector("a"); if (a) a.focus(); });
     App.keepScenario(cl);
@@ -150,28 +150,28 @@ App.boot((data, view) => {
   /* 차단: 확인 → 맨 위에 알림 상자, 토스트의 되돌리기로 풀 수 있다 */
   const blockedBox = document.getElementById("blocked");
   function setBlocked(on) {
-    blockedBox.innerHTML = on ? `<div class="ui-alert ui-alert--warning" role="status"><i class="ui-icon" data-icon="warning"></i><div class="ui-alert__body"><div class="ui-alert__title">차단한 사람입니다</div><div class="ui-alert__text">${esc(m.nick)} 님의 글과 댓글은 게시판에서 가려 보입니다.</div><div class="ui-alert__actions"><button type="button" class="ui-btn ui-btn--secondary" id="unblock">차단 풀기</button></div></div></div>` : "";
+    blockedBox.innerHTML = on ? `<div class="cherrie-alert cherrie-alert--warning" role="status"><i class="cherrie-icon" data-icon="warning"></i><div class="cherrie-alert__body"><div class="cherrie-alert__title">차단한 사람입니다</div><div class="cherrie-alert__text">${esc(m.nick)} 님의 글과 댓글은 게시판에서 가려 보입니다.</div><div class="cherrie-alert__actions"><button type="button" class="cherrie-btn cherrie-btn--secondary" id="unblock">차단 풀기</button></div></div></div>` : "";
     const u = document.getElementById("unblock");
-    if (u) u.addEventListener("click", () => { setBlocked(false); Armatura.toast.show({ tone: "success", title: "차단을 풀었습니다" }); document.getElementById("person-menu-btn").focus(); });
+    if (u) u.addEventListener("click", () => { setBlocked(false); Cherrie.toast.show({ tone: "success", title: "차단을 풀었습니다" }); document.getElementById("person-menu-btn").focus(); });
   }
   if (!mine) {
     /* 별명은 띄어쓰기 없이 길 수 있다. 별명을 한 덩어리(칸보다 길면 말줄임)로 두어 음절 중간에서 꺾이지 않게 한다. 짧은 별명은 묻는 말과 한 줄에 선다 */
     const nameLine = `<span class="app-dialog-name">${esc(m.nick)}</span>`;
     document.getElementById("dlg-block-title").innerHTML = `${nameLine} 님을 차단할까요?`;
     document.getElementById("dlg-report-title").innerHTML = `${nameLine} 님을 신고할까요?`;
-    document.getElementById("person-menu-btn").addEventListener("ui-menu:select", e => {
-      if (e.detail.value === "block") Armatura.dialog.open("dlg-block");
-      else if (e.detail.value === "report") Armatura.dialog.open("dlg-report");
-      else if (e.detail.value === "copy") Armatura.toast.show({ tone: "success", title: "프로필 주소를 복사했습니다" });
+    document.getElementById("person-menu-btn").addEventListener("cherrie-menu:select", e => {
+      if (e.detail.value === "block") Cherrie.dialog.open("dlg-block");
+      else if (e.detail.value === "report") Cherrie.dialog.open("dlg-report");
+      else if (e.detail.value === "copy") Cherrie.toast.show({ tone: "success", title: "프로필 주소를 복사했습니다" });
     });
     document.getElementById("block-confirm").addEventListener("click", () => {
-      Armatura.dialog.close("dlg-block");
+      Cherrie.dialog.close("dlg-block");
       setBlocked(true);
-      Armatura.toast.show({ tone: "success", title: `${m.nick} 님을 차단했습니다`, action: { label: "되돌리기", onClick() { setBlocked(false); } } });
+      Cherrie.toast.show({ tone: "success", title: `${m.nick} 님을 차단했습니다`, action: { label: "되돌리기", onClick() { setBlocked(false); } } });
     });
   } else {
     document.getElementById("edit-profile").addEventListener("click", () => {
-      Armatura.toast.show({ tone: "info", title: "예시 화면이라 프로필을 고칠 수 없습니다", text: "실제 서비스에서는 별명·사진·소개를 바꾸는 화면이 열립니다." });
+      Cherrie.toast.show({ tone: "info", title: "예시 화면이라 프로필을 고칠 수 없습니다", text: "실제 서비스에서는 별명·사진·소개를 바꾸는 화면이 열립니다." });
     });
   }
 
@@ -181,18 +181,18 @@ App.boot((data, view) => {
     if (blocked || form.id !== "report-form") return;
     const btn = document.getElementById("report-submit"), before = btn.innerHTML;
     btn.setAttribute("aria-busy", "true"); btn.disabled = true;
-    btn.innerHTML = '<span class="ui-spinner" aria-hidden="true"></span><span>보내는 중</span>';
+    btn.innerHTML = '<span class="cherrie-spinner" aria-hidden="true"></span><span>보내는 중</span>';
     setTimeout(() => {
       btn.removeAttribute("aria-busy"); btn.disabled = false; btn.innerHTML = before;
-      Armatura.dialog.close("dlg-report"); form.reset();
-      Armatura.toast.show({ tone: "success", title: "신고를 보냈습니다", text: "운영진이 확인하면 알림으로 알려 드립니다." });
+      Cherrie.dialog.close("dlg-report"); form.reset();
+      Cherrie.toast.show({ tone: "success", title: "신고를 보냈습니다", text: "운영진이 확인하면 알림으로 알려 드립니다." });
     }, 700);
   });
 
   /* 주소로 여는 상태: ?act=block, ?act=report, ?blocked=1 */
   if (!mine && !m.staff) {
-    if (P.get("act") === "block") Armatura.dialog.open("dlg-block");
-    if (P.get("act") === "report") Armatura.dialog.open("dlg-report");
+    if (P.get("act") === "block") Cherrie.dialog.open("dlg-block");
+    if (P.get("act") === "report") Cherrie.dialog.open("dlg-report");
     if (P.get("blocked") === "1") setBlocked(true);
   }
 }, { errorTitle: "프로필을 불러오지 못했습니다" });

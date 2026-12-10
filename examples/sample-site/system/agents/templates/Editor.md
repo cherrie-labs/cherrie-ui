@@ -12,7 +12,7 @@ Armatura 템플릿(화면 견본, 분류: 도구, 밀도: `compact`). 왼쪽 레
 2. 제품이면 두 줄을 「불러올 파일」의 이 템플릿 묶음 주소 두 줄(판 고정)로 바꾼다. 부품을 더 쓰면 그 부품까지 합친 묶음으로 바꾼다.
 3. 바깥 틀은 그대로 둔다. 이 견본의 배치 부품은 [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md)이다.
 4. 「화면 순서」의 자리마다 글과 데이터를 제품 것으로 바꿔 끼운다. 본문 글, 표·목록 행, `<script>` 안 데이터 배열이 바꿀 자리다.
-5. 클래스 이름, `data-*`·`aria-*` 속성 이름과 키워드 값(`data-ui="…"`, `aria-expanded` 등), `<style>`의 배치 규칙은 바꾸지 않는다. 사람이 읽는 속성 값(`aria-label`, 오류 문구 `data-error-*`)은 제품 글로 바꾼다. 새 자리가 필요하면 아래 부품의 짝 문서에서 마크업을 옮긴다.
+5. 클래스 이름, `data-*`·`aria-*` 속성 이름과 키워드 값(`data-cherrie="…"`, `aria-expanded` 등), `<style>`의 배치 규칙은 바꾸지 않는다. 사람이 읽는 속성 값(`aria-label`, 오류 문구 `data-error-*`)은 제품 글로 바꾼다. 새 자리가 필요하면 아래 부품의 짝 문서에서 마크업을 옮긴다.
 6. 쓰인 부품: [SidebarNav](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/SidebarNav.md), [Icon](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Icon.md), [TreeList](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TreeList.md), [Button](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Button.md), [Avatar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Avatar.md), [Toolbar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Toolbar.md), [ToggleGroup](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ToggleGroup.md), [ToggleButton](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ToggleButton.md), [TextField](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TextField.md), [Text](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Text.md), [Select](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Select.md), [SegmentedControl](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/SegmentedControl.md), [Slider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Slider.md), [Switch](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Switch.md), [Drawer](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Drawer.md), [Toast](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Toast.md). 부품마다 짝 문서의 「하지 말 것」을 지킨다.
 7. 「바꿔 쓸 때 지킬 것」과 「하지 말 것」을 지킨다.
 8. 「끝나면 확인할 것」을 돈다.
@@ -27,11 +27,11 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Templat
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 템플릿이 쓰는 CSS 파일 28개(토큰 포함)와 스크립트 15개 · 아이콘 26개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 23.9KB · JS 약 27.8KB다(전체 압축판은 CSS 41.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 템플릿이 쓰는 CSS 파일 28개(토큰 포함)와 스크립트 15개 · 아이콘 26개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 24.5KB · JS 약 27.8KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.1.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/app-shell.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/bottom-sheet.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/check.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/context-menu.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/menu.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/mobile-nav.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/section-summary.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/section.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/select.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/sidebar.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/slider.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/switch.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/text.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/toast.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/toggle-button.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/toggle-group.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/toolbar.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/tree-list.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/zz-reduced-motion.min.css">
-<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/arrow-clockwise.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/arrow-counter-clockwise.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/arrow-left.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/bounding-box.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/caret-down.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/caret-right.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/check.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/cursor-click.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/dots-three.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/export.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/file.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/image.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/list.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/magnifying-glass-minus.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/magnifying-glass-plus.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/shapes.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/sidebar-simple.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/stack.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/text-aa.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/text-align-center.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/text-align-left.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/text-align-right.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/text-b.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/trash.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/warning-circle.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/x.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/02-format.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/app-shell.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/bottom-sheet.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/drawer.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/menu.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/segmented.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/select.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/slider.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/toast.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/toggle-button.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/toggle-group.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/toolbar.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/tree-list.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/app-shell.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/bottom-sheet.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/check.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/context-menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mobile-nav.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/section-summary.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/section.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/select.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/sidebar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/slider.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/switch.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/text.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/toast.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/toggle-button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/toggle-group.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/toolbar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tree-list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
+<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/arrow-clockwise.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/arrow-counter-clockwise.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/arrow-left.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/bounding-box.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/caret-down.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/caret-right.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/check.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/cursor-click.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/dots-three.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/export.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/file.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/image.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/list.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/magnifying-glass-minus.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/magnifying-glass-plus.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/shapes.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/sidebar-simple.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/stack.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/text-aa.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/text-align-center.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/text-align-left.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/text-align-right.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/text-b.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/trash.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/warning-circle.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/x.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/02-format.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/app-shell.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/bottom-sheet.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/drawer.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/menu.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/segmented.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/select.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/slider.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/toast.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/toggle-button.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/toggle-group.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/toolbar.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/tree-list.min.js"></script>
 ```
 
 이 묶음에 든 아이콘: `arrow-clockwise`, `arrow-counter-clockwise`, `arrow-left`, `bounding-box`, `caret-down`, `caret-right`, `check`, `cursor-click`, `dots-three`, `export`, `file`, `image`, `list`, `magnifying-glass-minus`, `magnifying-glass-plus`, `shapes`, `sidebar-simple`, `stack`, `text-aa`, `text-align-center`, `text-align-left`, `text-align-right`, `text-b`, `trash`, `warning-circle`, `x`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 설치 명령에는 `--icons <이름,…>`을 붙이고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
@@ -40,25 +40,25 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Templat
 
 전체 파일은 시험하거나 여러 부품을 넓게 쓸 때 부른다. 공개 주소는 저장소 `main`을 내보내므로 PR이 병합될 때마다 바뀐다. 제품에는 판을 고정한 주소를 부르거나 그 판의 파일을 내려받는다.
 
-판은 `v0.1.<N>` 꼴이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>에 있다. 판 고정 주소의 `<N>`에 고른 판 번호를 넣는다. 내려받으려면 `curl -fsSLO https://github.com/yjun1806/armatura/releases/download/v0.1.<N>/armatura.min.css`(스크립트는 `armatura.min.js`, 주석이 있는 원본은 `.min`을 뺀 이름)로 그 판의 릴리스 파일을 받는다. 릴리스 파일은 첫 줄에 판 머리(`/* Armatura @v0.1.<N> …`)가 찍혀 있다.
+판은 `v0.2.<N>` 꼴이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>에 있다. 판 고정 주소의 `<N>`에 고른 판 번호를 넣는다. 내려받으려면 `curl -fsSLO https://github.com/yjun1806/armatura/releases/download/v0.2.<N>/armatura.min.css`(스크립트는 `armatura.min.js`, 주석이 있는 원본은 `.min`을 뺀 이름)로 그 판의 릴리스 파일을 받는다. 릴리스 파일은 첫 줄에 판 머리(`/* Armatura @v0.2.<N> …`)가 찍혀 있다.
 
 | 무엇 | 공개 주소(시험용) | 판 고정 주소(제품용) | 복사 경로(Armatura 저장소 안) |
 | --- | --- | --- | --- |
-| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.css | `dist/armatura.css` |
-| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.js | `dist/armatura.js` |
-| CSS 압축판(토큰 포함, 주석·빈칸 없음) | https://yjun1806.github.io/armatura/dist/armatura.min.css | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.min.css | `dist/armatura.min.css` |
-| 스크립트 압축판 | https://yjun1806.github.io/armatura/dist/armatura.min.js | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.min.js | `dist/armatura.min.js` |
+| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/armatura.css | `dist/armatura.css` |
+| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/armatura.js | `dist/armatura.js` |
+| CSS 압축판(토큰 포함, 주석·빈칸 없음) | https://yjun1806.github.io/armatura/dist/armatura.min.css | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/armatura.min.css | `dist/armatura.min.css` |
+| 스크립트 압축판 | https://yjun1806.github.io/armatura/dist/armatura.min.js | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/armatura.min.js | `dist/armatura.min.js` |
 | 본문 글꼴 Pretendard | https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css | 왼쪽과 같다 | 없음(CDN) |
 | 코드 글꼴 IBM Plex Mono | https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap | 왼쪽과 같다 | 없음(CDN) |
 
-- `class="ui-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
+- `class="cherrie-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
 - `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
 - 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
 - 묶음 주소에 든 원천 파일. CSS 조각: `00-base.css`, `app-shell.css`, `avatar.css`, `bottom-sheet.css`, `button.css`, `check.css`, `context-menu.css`, `dialog.css`, `drawer.css`, `field.css`, `icon.css`, `menu.css`, `mobile-nav.css`, `section-summary.css`, `section.css`, `segmented.css`, `select.css`, `sidebar.css`, `slider.css`, `switch.css`, `text.css`, `toast.css`, `toggle-button.css`, `toggle-group.css`, `toolbar.css`, `tree-list.css`, `zz-reduced-motion.css`. 전용 스크립트: `01-icons.js`, `02-format.js`, `app-shell.js`, `bottom-sheet.js`, `drawer.js`, `menu.js`, `segmented.js`, `select.js`, `slider.js`, `toast.js`, `toggle-button.js`, `toggle-group.js`, `toolbar.js`, `tree-list.js`. 아이콘: `arrow-clockwise`, `arrow-counter-clockwise`, `arrow-left`, `bounding-box`, `caret-down`, `caret-right`, `check`, `cursor-click`, `dots-three`, `export`, `file`, `image`, `list`, `magnifying-glass-minus`, `magnifying-glass-plus`, `shapes`, `sidebar-simple`, `stack`, `text-aa`, `text-align-center`, `text-align-left`, `text-align-right`, `text-b`, `trash`, `warning-circle`, `x`.
-- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
+- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--cherrie-`를 붙여 `var(--cherrie-space-16)`·`var(--cherrie-border)`·`var(--cherrie-text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
 - 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
-- 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
-- 아이콘(`<i class="ui-icon" data-icon="<이름>"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 묶음 주소로 받았으면 그 묶음에 든 아이콘만 그려지므로, 다른 이름은 「불러올 파일」 첫 절대로 묶음에 더한다. 쓸 수 있는 이름 118개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `github-logo` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
+- 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `cherrie-cluster`, 세로 쌓기는 `cherrie-stack`, 칸 나누기는 `cherrie-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
+- 아이콘(`<i class="cherrie-icon" data-icon="<이름>"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 묶음 주소로 받았으면 그 묶음에 든 아이콘만 그려지므로, 다른 이름은 「불러올 파일」 첫 절대로 묶음에 더한다. 쓸 수 있는 이름 118개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `github-logo` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
 
 ## 푸는 문제
 
@@ -78,10 +78,10 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Templat
 
 ## 행동
 
-- 나무의 행이나 판 위 요소를 누르면 그 레이어를 고른다. 나무 두 벌(사이드와 서랍)의 선택, 판 윤곽, 속성 패널이 함께 바뀐다(`ui-tree:select`). 잠긴 레이어(바탕)는 판에서 눌러도 골라지지 않고 나무에서만 고른다.
+- 나무의 행이나 판 위 요소를 누르면 그 레이어를 고른다. 나무 두 벌(사이드와 서랍)의 선택, 판 윤곽, 속성 패널이 함께 바뀐다(`cherrie-tree:select`). 잠긴 레이어(바탕)는 판에서 눌러도 골라지지 않고 나무에서만 고른다.
 - 묶음 행(포스터 A3 · 머리 · 안내)은 레이어가 아니라 고를 수 없다. 누르면 펼치거나 접고, 나무 선택은 앞서 고른 레이어에 남는다. 나무에 골라진 것과 속성 패널이 고치는 레이어가 늘 같다.
 - 속성 칸에 입력하면 판에 바로 반영된다. 잠근 레이어는 자리·크기 칸이 읽기 전용이 된다.
-- 자리·크기·글자 크기 칸은 정수만 받고, 판 밖으로 나가는 값을 막는다(가로 위치 + 너비 ≤ 420, 세로 위치 + 높이 ≤ 594, 글자 크기 8~120). 틀린 값은 판에 반영하지 않고 칸 아래에 「0부터 348까지 넣을 수 있습니다.」처럼 오류(`ui-field__error`)를 띄운다. 맞는 값으로 칸을 떠나면 반영한 값으로 칸을 다시 쓴다.
+- 자리·크기·글자 크기 칸은 정수만 받고, 판 밖으로 나가는 값을 막는다(가로 위치 + 너비 ≤ 420, 세로 위치 + 높이 ≤ 594, 글자 크기 8~120). 틀린 값은 판에 반영하지 않고 칸 아래에 「0부터 348까지 넣을 수 있습니다.」처럼 오류(`cherrie-field__error`)를 띄운다. 맞는 값으로 칸을 떠나면 반영한 값으로 칸을 다시 쓴다.
 - 배율: 확대·축소는 50·75·100·125·150% 단계를 오가고, 가운데 배율 글자를 누르면 「화면에 맞추기」로 돌아간다. 배율 글자는 실제 판 폭 ÷ 420 으로 센다. 「맞추기」 중(예: 124%)에 확대하면 그보다 큰 첫 단계(125%)로, 축소하면 그보다 작은 첫 단계(100%)로 간다.
 - 판이 캔버스보다 커지면(확대) 캔버스가 스크롤된다. 판은 auto 여백으로 가운데에 두어, 넘칠 때는 판 위·왼쪽 끝부터 스크롤 범위에 든다. `place-items: center`로 가운데 두면 넘친 윗부분이 스크롤로도 닿지 않는다.
 - 도구 막대는 Tab 정지점이 하나이고 화살표로 옮긴다. 폭이 모자라면 뒤쪽 묶음(배율 → 되돌리기)부터 「더보기」로 접힌다(`Toolbar` 규칙).
@@ -112,7 +112,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 - 768~1023px: 사이드는 그대로 두고(`--rail`을 쓰지 않는다 — 나무는 아이콘만으로 읽히지 않는다), 속성 패널은 닫힌 채로 시작해 막대 단추로 연다. 열면 320px 패널이 캔버스 오른쪽 위에 뜬다. 패널이 열린 동안 도구 막대는 왼쪽으로 가고 패널 폭만큼 비켜 선다. 자리가 모자라면 배율 묶음이 「더보기」로 접힌다.
 - 768px 미만: 사이드가 서랍으로 들어간다. 서랍 안에는 판 목록과 레이어 나무가 같은 순서로 한 벌 더 있다. 속성 패널은 열면 화면 폭 전체를 덮고(앱 틀 기본값 320px 대신 `width: 100%`), 닫기 단추로 판에 돌아온다.
 - 밀도는 `compact`다(`<html data-density="compact">`). 편집 도구는 조작 요소가 많아 32px 조작 높이와 촘촘한 간격이 맞다.
-- 앱 틀 본문은 폭 제한을 푼다(`.ui-app-shell { --_content: 100% }`). 캔버스는 쪽이 아니라 작업 면이라 본문 최대 폭(1200)에서 멈추지 않는다.
+- 앱 틀 본문은 폭 제한을 푼다(`.cherrie-app-shell { --_content: 100% }`). 캔버스는 쪽이 아니라 작업 면이라 본문 최대 폭(1200)에서 멈추지 않는다.
 
 ## 접근성
 
@@ -154,7 +154,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 - 「확인」「예」처럼 무슨 일인지 알 수 없는 글자를 쓰지 않는다.
 - 꺼짐을 `opacity`로 흐리게 만들지 않는다.
 - 글자 단추에 바탕이나 좌우 여백을 따로 주지 않는다.
-- 아이콘 도구 단추(`ui-btn--ghost`)에 글자를 넣지 않는다.
+- 아이콘 도구 단추(`cherrie-btn--ghost`)에 글자를 넣지 않는다.
 - 위험 단추를 주 단추처럼 화면 곳곳에 쓰지 않는다.
 - 키 단추를 목록의 행마다 두거나 한 화면에 둘 이상 두지 않는다.
 - `div`나 `span`에 클릭을 달아 단추를 흉내 내지 않는다.
@@ -200,7 +200,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 
 - label 없이 쓰지 않는다.
 - 동작을 일으키는 용도로 쓰지 않는다.
-- 트리거(`ui-select__trigger`)를 마크업에 직접 쓰지 않는다.
+- 트리거(`cherrie-select__trigger`)를 마크업에 직접 쓰지 않는다.
 - 꺼진 칸을 `opacity`로 흐리지 않는다.
 
 ### SegmentedControl
@@ -248,117 +248,117 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 <script src="https://yjun1806.github.io/armatura/dist/armatura.js"></script>
 <style>
   /* 배치만 둔다. 앱 틀이 창 높이를 채우고, 본문은 폭 제한 없이 캔버스가 된다 */
-  body { margin: 0; height: 100dvh; background: var(--bg); }
+  body { margin: 0; height: 100dvh; background: var(--cherrie-bg); }
   .app-editor { --_content: 100%; }
   /* 캔버스: 위 도구 막대(가운데) + 판(가운데). 판 둘레는 본문 여백(page-gutter)이 준다 */
-  .app-canvas { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--gap-block); background: var(--bg-subtle); }
+  .app-canvas { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--cherrie-gap-block); background: var(--cherrie-bg-subtle); }
   .app-canvas__bar { display: flex; justify-content: center; min-width: 0; }
-  .app-canvas__bar .ui-toolbar { min-width: 0; max-width: 100%; }
+  .app-canvas__bar .cherrie-toolbar { min-width: 0; max-width: 100%; }
   /* 앱 틀이 1024px 미만이면 속성 패널(320px)이 캔버스 오른쪽 위에 뜬다. 열린 동안 도구 막대를 왼쪽에 두고 패널 폭만큼 비켜,
      배율 단추가 패널 밑에 깔리지 않게 한다. 자리가 모자라면 막대 뒤쪽 묶음이 「더보기」로 접힌다(Toolbar 규칙) */
-  @container ui-app-shell (min-width: 768px) and (max-width: 1023px) {
-    .app-editor .ui-app-shell__grid:has(> .ui-app-shell__detail:not([hidden])) .app-canvas__bar { justify-content: flex-start; padding-inline-end: calc(var(--_detail) - var(--page-gutter) + var(--space-16)); }
+  @container cherrie-app-shell (min-width: 768px) and (max-width: 1023px) {
+    .app-editor .cherrie-app-shell__grid:has(> .cherrie-app-shell__detail:not([hidden])) .app-canvas__bar { justify-content: flex-start; padding-inline-end: calc(var(--_detail) - var(--cherrie-page-gutter) + var(--cherrie-space-16)); }
   }
   /* 768px 미만: 속성 패널은 열면 화면 폭 전체를 덮는다(판이 패널 옆에 띠로 비치지 않게). 닫기 단추로 판에 돌아온다 */
-  @container ui-app-shell (max-width: 767px) {
-    .app-editor .ui-app-shell__detail { width: 100%; }
+  @container cherrie-app-shell (max-width: 767px) {
+    .app-editor .cherrie-app-shell__detail { width: 100%; }
   }
   /* 무대: 판을 가운데에 둔다. 가운데 맞춤은 판의 auto 여백이 한다 — 판이 무대보다 커지면(확대) 여백이 0 이 되어
      위·왼쪽부터 스크롤된다. place-items: center 는 넘친 위쪽을 스크롤 범위 밖으로 밀어 판 윗부분에 닿을 수 없다 */
   .app-canvas__stage { display: grid; min-height: 0; overflow: auto; }
   /* 판: A 판 비율(1 : 1.414). 판 안 요소의 자리·크기는 판 단위(폭 420)로 적고 판 폭에 맞춰 줄인다.
      판은 사용자가 만든 문서라 화면 테마를 따르지 않는다: data-theme="light" 를 고정해 어두운 테마에서도 같은 색으로 보인다 */
-  .app-board { --_unit: calc(100cqw / 420); position: relative; container-type: inline-size; width: var(--_w, min(100%, 420px)); aspect-ratio: 420 / 594; margin: auto; background: var(--surface); box-shadow: var(--shadow-md); overflow: hidden; }
+  .app-board { --_unit: calc(100cqw / 420); position: relative; container-type: inline-size; width: var(--_w, min(100%, 420px)); aspect-ratio: 420 / 594; margin: auto; background: var(--cherrie-surface); box-shadow: var(--cherrie-shadow-md); overflow: hidden; }
   .app-layer { position: absolute; left: calc(var(--x) * var(--_unit)); top: calc(var(--y) * var(--_unit)); width: calc(var(--w) * var(--_unit)); height: calc(var(--h) * var(--_unit)); margin: 0; box-sizing: border-box; opacity: var(--o, 1); }
-  .app-layer[data-kind="text"] { font-family: var(--font-sans); font-size: calc(var(--fs) * var(--_unit)); font-weight: var(--fw); line-height: 1.25; color: var(--text); text-align: var(--ta, left); overflow-wrap: break-word; }
+  .app-layer[data-kind="text"] { font-family: var(--cherrie-font-sans); font-size: calc(var(--fs) * var(--_unit)); font-weight: var(--fw); line-height: 1.25; color: var(--cherrie-text); text-align: var(--ta, left); overflow-wrap: break-word; }
   .app-layer[data-kind="image"] img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .app-layer[data-kind="image"] { background: var(--surface-sunken); }
+  .app-layer[data-kind="image"] { background: var(--cherrie-surface-sunken); }
   .app-layer[hidden] { display: none; }
   /* 고른 레이어 윤곽: 나무에서 고른 레이어 아이콘과 같은 키 색(key) 2px 선 */
-  .app-layer[aria-current="true"] { outline: 2px solid var(--key); outline-offset: 2px; }
+  .app-layer[aria-current="true"] { outline: 2px solid var(--cherrie-key); outline-offset: 2px; }
   /* 속성 칸: 두 열을 꽉 채운다(한쪽만 비지 않게) */
   /* 칸 하나에 오류 문장이 붙어 키가 커져도 옆 칸의 이름표·입력이 위에 붙어 있게 한다(align-items: start) */
-  .app-props { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--gap-group); }
+  .app-props { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--cherrie-gap-group); }
   .app-props > .app-props__full { grid-column: 1 / -1; }
 </style></head>
-<body class="ui-root">
-<div class="ui-app-shell app-editor" data-ui="app-shell">
-  <a class="ui-app-shell__skip" href="#ed-canvas">캔버스로 건너뛰기</a>
-  <div class="ui-app-shell__grid">
-    <div class="ui-app-shell__side">
-      <div class="ui-sidebar" id="ed-side">
-        <p class="ui-sidebar__brand">포스터 편집기</p>
-        <nav class="ui-sidebar__group" aria-labelledby="ed-pages-t">
-          <p class="ui-sidebar__group-title" id="ed-pages-t">판</p>
-          <ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="file" data-weight="fill"></i><span class="ui-sidebar__label">포스터 A3</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="file"></i><span class="ui-sidebar__label">정사각 게시물</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="file"></i><span class="ui-sidebar__label">가로 현수막</span></a></li>
+<body class="cherrie-root">
+<div class="cherrie-app-shell app-editor" data-cherrie="app-shell">
+  <a class="cherrie-app-shell__skip" href="#ed-canvas">캔버스로 건너뛰기</a>
+  <div class="cherrie-app-shell__grid">
+    <div class="cherrie-app-shell__side">
+      <div class="cherrie-sidebar" id="ed-side">
+        <p class="cherrie-sidebar__brand">포스터 편집기</p>
+        <nav class="cherrie-sidebar__group" aria-labelledby="ed-pages-t">
+          <p class="cherrie-sidebar__group-title" id="ed-pages-t">판</p>
+          <ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><i class="cherrie-icon" data-icon="file" data-weight="fill"></i><span class="cherrie-sidebar__label">포스터 A3</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="file"></i><span class="cherrie-sidebar__label">정사각 게시물</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="file"></i><span class="cherrie-sidebar__label">가로 현수막</span></a></li>
           </ul>
         </nav>
-        <section class="ui-sidebar__group" aria-labelledby="ed-layers-t">
-          <p class="ui-sidebar__group-title" id="ed-layers-t">레이어</p>
-          <ul class="ui-tree" data-ui="tree-list" role="tree" aria-labelledby="ed-layers-t" data-layer-tree>
+        <section class="cherrie-sidebar__group" aria-labelledby="ed-layers-t">
+          <p class="cherrie-sidebar__group-title" id="ed-layers-t">레이어</p>
+          <ul class="cherrie-tree" data-cherrie="tree-list" role="tree" aria-labelledby="ed-layers-t" data-layer-tree>
             <li role="treeitem" aria-expanded="true" aria-selected="false" data-value="board">
-              <div class="ui-tree__row"><i class="ui-icon ui-tree__caret" data-icon="caret-right"></i><i class="ui-icon ui-tree__folder" data-icon="bounding-box"></i><span class="ui-tree__label">포스터 A3</span></div>
+              <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__caret" data-icon="caret-right"></i><i class="cherrie-icon cherrie-tree__folder" data-icon="bounding-box"></i><span class="cherrie-tree__label">포스터 A3</span></div>
               <ul role="group">
                 <li role="treeitem" aria-expanded="true" aria-selected="false" data-value="head">
-                  <div class="ui-tree__row"><i class="ui-icon ui-tree__caret" data-icon="caret-right"></i><i class="ui-icon ui-tree__folder" data-icon="stack"></i><span class="ui-tree__label">머리</span></div>
+                  <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__caret" data-icon="caret-right"></i><i class="cherrie-icon cherrie-tree__folder" data-icon="stack"></i><span class="cherrie-tree__label">머리</span></div>
                   <ul role="group">
-                    <li role="treeitem" aria-selected="true" data-value="title"><div class="ui-tree__row"><i class="ui-icon ui-tree__file" data-icon="text-aa"></i><span class="ui-tree__label">제목</span></div></li>
-                    <li role="treeitem" aria-selected="false" data-value="date"><div class="ui-tree__row"><i class="ui-icon ui-tree__file" data-icon="text-aa"></i><span class="ui-tree__label">날짜</span></div></li>
+                    <li role="treeitem" aria-selected="true" data-value="title"><div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="text-aa"></i><span class="cherrie-tree__label">제목</span></div></li>
+                    <li role="treeitem" aria-selected="false" data-value="date"><div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="text-aa"></i><span class="cherrie-tree__label">날짜</span></div></li>
                   </ul>
                 </li>
-                <li role="treeitem" aria-selected="false" data-value="photo"><div class="ui-tree__row"><i class="ui-icon ui-tree__file" data-icon="image"></i><span class="ui-tree__label">사진</span></div></li>
+                <li role="treeitem" aria-selected="false" data-value="photo"><div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="image"></i><span class="cherrie-tree__label">사진</span></div></li>
                 <li role="treeitem" aria-expanded="true" aria-selected="false" data-value="info">
-                  <div class="ui-tree__row"><i class="ui-icon ui-tree__caret" data-icon="caret-right"></i><i class="ui-icon ui-tree__folder" data-icon="stack"></i><span class="ui-tree__label">안내</span></div>
+                  <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__caret" data-icon="caret-right"></i><i class="cherrie-icon cherrie-tree__folder" data-icon="stack"></i><span class="cherrie-tree__label">안내</span></div>
                   <ul role="group">
-                    <li role="treeitem" aria-selected="false" data-value="body"><div class="ui-tree__row"><i class="ui-icon ui-tree__file" data-icon="text-aa"></i><span class="ui-tree__label">소개 문장</span></div></li>
-                    <li role="treeitem" aria-selected="false" data-value="place"><div class="ui-tree__row"><i class="ui-icon ui-tree__file" data-icon="text-aa"></i><span class="ui-tree__label">장소</span></div></li>
+                    <li role="treeitem" aria-selected="false" data-value="body"><div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="text-aa"></i><span class="cherrie-tree__label">소개 문장</span></div></li>
+                    <li role="treeitem" aria-selected="false" data-value="place"><div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="text-aa"></i><span class="cherrie-tree__label">장소</span></div></li>
                   </ul>
                 </li>
-                <li role="treeitem" aria-selected="false" data-value="bg"><div class="ui-tree__row"><i class="ui-icon ui-tree__file" data-icon="shapes"></i><span class="ui-tree__label">바탕</span></div></li>
+                <li role="treeitem" aria-selected="false" data-value="bg"><div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="shapes"></i><span class="cherrie-tree__label">바탕</span></div></li>
               </ul>
             </li>
           </ul>
         </section>
       </div>
     </div>
-    <header class="ui-app-shell__top">
-      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="ed-nav" aria-label="판과 레이어 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
-      <h1 class="ui-app-shell__title">겨울 장터 포스터</h1>
-      <div class="ui-app-shell__spacer"></div>
-      <div class="ui-app-shell__actions">
-        <div class="ui-avatar-stack" role="group" aria-label="함께 편집 중 2명">
-          <span class="ui-avatar ui-avatar--sm" role="img" aria-label="김하늘">김</span>
-          <span class="ui-avatar ui-avatar--sm" role="img" aria-label="이서준">이</span>
+    <header class="cherrie-app-shell__top">
+      <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-app-shell__menu" data-cherrie-open="ed-nav" aria-label="판과 레이어 열기" aria-haspopup="dialog"><i class="cherrie-icon" data-icon="list"></i></button>
+      <h1 class="cherrie-app-shell__title">겨울 장터 포스터</h1>
+      <div class="cherrie-app-shell__spacer"></div>
+      <div class="cherrie-app-shell__actions">
+        <div class="cherrie-avatar-stack" role="group" aria-label="함께 편집 중 2명">
+          <span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="김하늘">김</span>
+          <span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="이서준">이</span>
         </div>
-        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="ed-props-toggle" data-ui-toggle="ed-props" aria-expanded="true" aria-controls="ed-props" aria-label="속성 패널"><i class="ui-icon" data-icon="sidebar-simple"></i></button>
-        <button type="button" class="ui-btn ui-btn--primary" id="ed-export"><i class="ui-icon" data-icon="export"></i><span id="ed-export-l">내보내기</span></button>
+        <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" id="ed-props-toggle" data-cherrie-toggle="ed-props" aria-expanded="true" aria-controls="ed-props" aria-label="속성 패널"><i class="cherrie-icon" data-icon="sidebar-simple"></i></button>
+        <button type="button" class="cherrie-btn cherrie-btn--primary" id="ed-export"><i class="cherrie-icon" data-icon="export"></i><span id="ed-export-l">내보내기</span></button>
       </div>
     </header>
-    <main class="ui-app-shell__main app-canvas" id="ed-canvas" tabindex="-1" aria-label="캔버스">
+    <main class="cherrie-app-shell__main app-canvas" id="ed-canvas" tabindex="-1" aria-label="캔버스">
       <div class="app-canvas__bar">
-        <div class="ui-toolbar" data-ui="toolbar" role="toolbar" aria-label="편집 도구">
-          <div class="ui-toolbar__items">
-            <div class="ui-toolbar__group">
-              <div class="ui-toggle-group" data-ui="toggle-group" data-mode="single" aria-label="그리기 도구">
-                <button type="button" class="ui-toggle-button ui-toggle-button--icon" data-value="select" aria-checked="true" aria-label="고르기"><i class="ui-icon" data-icon="cursor-click"></i></button>
-                <button type="button" class="ui-toggle-button ui-toggle-button--icon" data-value="text" aria-checked="false" aria-label="글자"><i class="ui-icon" data-icon="text-aa"></i></button>
-                <button type="button" class="ui-toggle-button ui-toggle-button--icon" data-value="shape" aria-checked="false" aria-label="도형"><i class="ui-icon" data-icon="shapes"></i></button>
-                <button type="button" class="ui-toggle-button ui-toggle-button--icon" data-value="image" aria-checked="false" aria-label="그림"><i class="ui-icon" data-icon="image"></i></button>
+        <div class="cherrie-toolbar" data-cherrie="toolbar" role="toolbar" aria-label="편집 도구">
+          <div class="cherrie-toolbar__items">
+            <div class="cherrie-toolbar__group">
+              <div class="cherrie-toggle-group" data-cherrie="toggle-group" data-mode="single" aria-label="그리기 도구">
+                <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-value="select" aria-checked="true" aria-label="고르기"><i class="cherrie-icon" data-icon="cursor-click"></i></button>
+                <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-value="text" aria-checked="false" aria-label="글자"><i class="cherrie-icon" data-icon="text-aa"></i></button>
+                <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-value="shape" aria-checked="false" aria-label="도형"><i class="cherrie-icon" data-icon="shapes"></i></button>
+                <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-value="image" aria-checked="false" aria-label="그림"><i class="cherrie-icon" data-icon="image"></i></button>
               </div>
             </div>
-            <hr class="ui-toolbar__sep" role="separator" aria-orientation="vertical">
-            <div class="ui-toolbar__group">
-              <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="ed-undo" aria-label="되돌리기" disabled><i class="ui-icon" data-icon="arrow-counter-clockwise"></i></button>
-              <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="ed-redo" aria-label="다시 하기" disabled><i class="ui-icon" data-icon="arrow-clockwise"></i></button>
+            <hr class="cherrie-toolbar__sep" role="separator" aria-orientation="vertical">
+            <div class="cherrie-toolbar__group">
+              <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" id="ed-undo" aria-label="되돌리기" disabled><i class="cherrie-icon" data-icon="arrow-counter-clockwise"></i></button>
+              <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" id="ed-redo" aria-label="다시 하기" disabled><i class="cherrie-icon" data-icon="arrow-clockwise"></i></button>
             </div>
-            <hr class="ui-toolbar__sep" role="separator" aria-orientation="vertical">
-            <div class="ui-toolbar__group">
-              <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-zoom="-1" aria-label="축소"><i class="ui-icon" data-icon="magnifying-glass-minus"></i></button>
-              <button type="button" class="ui-btn ui-btn--ghost" data-zoom="0" aria-label="화면에 맞추기" id="ed-zoom">100%</button>
-              <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-zoom="1" aria-label="확대"><i class="ui-icon" data-icon="magnifying-glass-plus"></i></button>
+            <hr class="cherrie-toolbar__sep" role="separator" aria-orientation="vertical">
+            <div class="cherrie-toolbar__group">
+              <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-zoom="-1" aria-label="축소"><i class="cherrie-icon" data-icon="magnifying-glass-minus"></i></button>
+              <button type="button" class="cherrie-btn cherrie-btn--ghost" data-zoom="0" aria-label="화면에 맞추기" id="ed-zoom">100%</button>
+              <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-zoom="1" aria-label="확대"><i class="cherrie-icon" data-icon="magnifying-glass-plus"></i></button>
             </div>
           </div>
         </div>
@@ -367,56 +367,56 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
         <figure class="app-board" id="ed-board" data-theme="light" aria-label="포스터 A3 판"></figure>
       </div>
     </main>
-    <aside class="ui-app-shell__detail" id="ed-props" aria-labelledby="ed-props-t">
-      <div class="ui-app-shell__detail-head">
-        <h2 class="ui-app-shell__detail-title" id="ed-props-t">제목</h2>
-        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="속성 패널 닫기"><i class="ui-icon" data-icon="x"></i></button>
+    <aside class="cherrie-app-shell__detail" id="ed-props" aria-labelledby="ed-props-t">
+      <div class="cherrie-app-shell__detail-head">
+        <h2 class="cherrie-app-shell__detail-title" id="ed-props-t">제목</h2>
+        <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-cherrie-close aria-label="속성 패널 닫기"><i class="cherrie-icon" data-icon="x"></i></button>
       </div>
-      <form class="ui-app-shell__detail-body" id="ed-form" aria-label="고른 레이어의 속성">
-        <section class="ui-section" aria-labelledby="ed-s-pos">
-          <div class="ui-section__header"><h3 class="ui-section__title" id="ed-s-pos">자리와 크기</h3></div>
+      <form class="cherrie-app-shell__detail-body" id="ed-form" aria-label="고른 레이어의 속성">
+        <section class="cherrie-section" aria-labelledby="ed-s-pos">
+          <div class="cherrie-section__header"><h3 class="cherrie-section__title" id="ed-s-pos">자리와 크기</h3></div>
           <div class="app-props">
-            <div class="ui-field"><label class="ui-field__label" for="ed-x">가로 위치</label><input class="ui-input" id="ed-x" name="x" inputmode="numeric" autocomplete="off" aria-describedby="ed-x-err"><div class="ui-field__error" id="ed-x-err" hidden><i class="ui-icon" data-icon="warning-circle"></i><span></span></div></div>
-            <div class="ui-field"><label class="ui-field__label" for="ed-y">세로 위치</label><input class="ui-input" id="ed-y" name="y" inputmode="numeric" autocomplete="off" aria-describedby="ed-y-err"><div class="ui-field__error" id="ed-y-err" hidden><i class="ui-icon" data-icon="warning-circle"></i><span></span></div></div>
-            <div class="ui-field"><label class="ui-field__label" for="ed-w">너비</label><input class="ui-input" id="ed-w" name="w" inputmode="numeric" autocomplete="off" aria-describedby="ed-w-err"><div class="ui-field__error" id="ed-w-err" hidden><i class="ui-icon" data-icon="warning-circle"></i><span></span></div></div>
-            <div class="ui-field"><label class="ui-field__label" for="ed-h">높이</label><input class="ui-input" id="ed-h" name="h" inputmode="numeric" autocomplete="off" aria-describedby="ed-h-err"><div class="ui-field__error" id="ed-h-err" hidden><i class="ui-icon" data-icon="warning-circle"></i><span></span></div></div>
-            <p class="ui-text ui-text--sm ui-text--muted app-props__full" id="ed-unit">판 폭 420 기준 단위입니다.</p>
+            <div class="cherrie-field"><label class="cherrie-field__label" for="ed-x">가로 위치</label><input class="cherrie-input" id="ed-x" name="x" inputmode="numeric" autocomplete="off" aria-describedby="ed-x-err"><div class="cherrie-field__error" id="ed-x-err" hidden><i class="cherrie-icon" data-icon="warning-circle"></i><span></span></div></div>
+            <div class="cherrie-field"><label class="cherrie-field__label" for="ed-y">세로 위치</label><input class="cherrie-input" id="ed-y" name="y" inputmode="numeric" autocomplete="off" aria-describedby="ed-y-err"><div class="cherrie-field__error" id="ed-y-err" hidden><i class="cherrie-icon" data-icon="warning-circle"></i><span></span></div></div>
+            <div class="cherrie-field"><label class="cherrie-field__label" for="ed-w">너비</label><input class="cherrie-input" id="ed-w" name="w" inputmode="numeric" autocomplete="off" aria-describedby="ed-w-err"><div class="cherrie-field__error" id="ed-w-err" hidden><i class="cherrie-icon" data-icon="warning-circle"></i><span></span></div></div>
+            <div class="cherrie-field"><label class="cherrie-field__label" for="ed-h">높이</label><input class="cherrie-input" id="ed-h" name="h" inputmode="numeric" autocomplete="off" aria-describedby="ed-h-err"><div class="cherrie-field__error" id="ed-h-err" hidden><i class="cherrie-icon" data-icon="warning-circle"></i><span></span></div></div>
+            <p class="cherrie-text cherrie-text--sm cherrie-text--muted app-props__full" id="ed-unit">판 폭 420 기준 단위입니다.</p>
           </div>
         </section>
-        <section class="ui-section" aria-labelledby="ed-s-text" id="ed-text">
-          <div class="ui-section__header"><h3 class="ui-section__title" id="ed-s-text">글자</h3></div>
+        <section class="cherrie-section" aria-labelledby="ed-s-text" id="ed-text">
+          <div class="cherrie-section__header"><h3 class="cherrie-section__title" id="ed-s-text">글자</h3></div>
           <div class="app-props">
-            <div class="ui-field app-props__full"><label class="ui-field__label" for="ed-content">내용</label><textarea class="ui-input" id="ed-content" name="text" rows="2"></textarea></div>
-            <div class="ui-field"><label class="ui-field__label" for="ed-fw">굵기</label><div class="ui-select-wrap"><select class="ui-select" id="ed-fw" name="fw"><option value="400">보통</option><option value="500">중간</option><option value="600">약간 굵게</option><option value="700">굵게</option></select><i class="ui-icon" data-icon="caret-down"></i></div></div>
-            <div class="ui-field"><label class="ui-field__label" for="ed-fs">크기</label><input class="ui-input" id="ed-fs" name="fs" inputmode="numeric" autocomplete="off" aria-describedby="ed-fs-err"><div class="ui-field__error" id="ed-fs-err" hidden><i class="ui-icon" data-icon="warning-circle"></i><span></span></div></div>
-            <div class="ui-field app-props__full">
-              <span class="ui-field__label" id="ed-ta-l">정렬</span>
-              <div class="ui-segmented ui-segmented--block" data-ui="segmented" role="radiogroup" aria-labelledby="ed-ta-l">
-                <span class="ui-segmented__thumb" aria-hidden="true"></span>
-                <label class="ui-segmented__item ui-segmented__item--icon"><input class="ui-segmented__input" type="radio" name="ta" value="left" aria-label="왼쪽" checked><i class="ui-icon" data-icon="text-align-left"></i></label>
-                <label class="ui-segmented__item ui-segmented__item--icon"><input class="ui-segmented__input" type="radio" name="ta" value="center" aria-label="가운데"><i class="ui-icon" data-icon="text-align-center"></i></label>
-                <label class="ui-segmented__item ui-segmented__item--icon"><input class="ui-segmented__input" type="radio" name="ta" value="right" aria-label="오른쪽"><i class="ui-icon" data-icon="text-align-right"></i></label>
+            <div class="cherrie-field app-props__full"><label class="cherrie-field__label" for="ed-content">내용</label><textarea class="cherrie-input" id="ed-content" name="text" rows="2"></textarea></div>
+            <div class="cherrie-field"><label class="cherrie-field__label" for="ed-fw">굵기</label><div class="cherrie-select-wrap"><select class="cherrie-select" id="ed-fw" name="fw"><option value="400">보통</option><option value="500">중간</option><option value="600">약간 굵게</option><option value="700">굵게</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
+            <div class="cherrie-field"><label class="cherrie-field__label" for="ed-fs">크기</label><input class="cherrie-input" id="ed-fs" name="fs" inputmode="numeric" autocomplete="off" aria-describedby="ed-fs-err"><div class="cherrie-field__error" id="ed-fs-err" hidden><i class="cherrie-icon" data-icon="warning-circle"></i><span></span></div></div>
+            <div class="cherrie-field app-props__full">
+              <span class="cherrie-field__label" id="ed-ta-l">정렬</span>
+              <div class="cherrie-segmented cherrie-segmented--block" data-cherrie="segmented" role="radiogroup" aria-labelledby="ed-ta-l">
+                <span class="cherrie-segmented__thumb" aria-hidden="true"></span>
+                <label class="cherrie-segmented__item cherrie-segmented__item--icon"><input class="cherrie-segmented__input" type="radio" name="ta" value="left" aria-label="왼쪽" checked><i class="cherrie-icon" data-icon="text-align-left"></i></label>
+                <label class="cherrie-segmented__item cherrie-segmented__item--icon"><input class="cherrie-segmented__input" type="radio" name="ta" value="center" aria-label="가운데"><i class="cherrie-icon" data-icon="text-align-center"></i></label>
+                <label class="cherrie-segmented__item cherrie-segmented__item--icon"><input class="cherrie-segmented__input" type="radio" name="ta" value="right" aria-label="오른쪽"><i class="cherrie-icon" data-icon="text-align-right"></i></label>
               </div>
             </div>
           </div>
         </section>
-        <section class="ui-section" aria-labelledby="ed-s-look">
-          <div class="ui-section__header"><h3 class="ui-section__title" id="ed-s-look">보이기</h3></div>
-          <div class="ui-slider" data-ui="slider" data-unit="%">
-            <div class="ui-slider__head"><label class="ui-slider__label" for="ed-o">불투명도</label><output class="ui-slider__value" for="ed-o">100%</output></div>
-            <input class="ui-slider__input" id="ed-o" name="o" type="range" min="0" max="100" step="5" value="100">
+        <section class="cherrie-section" aria-labelledby="ed-s-look">
+          <div class="cherrie-section__header"><h3 class="cherrie-section__title" id="ed-s-look">보이기</h3></div>
+          <div class="cherrie-slider" data-cherrie="slider" data-unit="%">
+            <div class="cherrie-slider__head"><label class="cherrie-slider__label" for="ed-o">불투명도</label><output class="cherrie-slider__value" for="ed-o">100%</output></div>
+            <input class="cherrie-slider__input" id="ed-o" name="o" type="range" min="0" max="100" step="5" value="100">
           </div>
-          <label class="ui-switch"><input type="checkbox" role="switch" name="hidden"><span class="ui-switch__track"></span><span>판에서 숨기기</span></label>
-          <label class="ui-switch"><input type="checkbox" role="switch" name="locked"><span class="ui-switch__track"></span><span>잠그기</span></label>
+          <label class="cherrie-switch"><input type="checkbox" role="switch" name="hidden"><span class="cherrie-switch__track"></span><span>판에서 숨기기</span></label>
+          <label class="cherrie-switch"><input type="checkbox" role="switch" name="locked"><span class="cherrie-switch__track"></span><span>잠그기</span></label>
         </section>
       </form>
     </aside>
   </div>
 
-  <dialog class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="ed-nav" data-ui="drawer" aria-label="판과 레이어">
-    <section class="ui-drawer ui-drawer--left">
-      <div class="ui-drawer__head"><h2 class="ui-drawer__title">포스터 편집기</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button></div>
-      <div class="ui-drawer__body" id="ed-drawer-body"></div>
+  <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="ed-nav" data-cherrie="drawer" aria-label="판과 레이어">
+    <section class="cherrie-drawer cherrie-drawer--left">
+      <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">포스터 편집기</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
+      <div class="cherrie-drawer__body" id="ed-drawer-body"></div>
     </section>
   </dialog>
 </div>
@@ -475,7 +475,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
     const l = byId[current], f = document.getElementById("ed-form");
     ["x", "y", "w", "h", "fs"].forEach(k => { setError(f.elements[k], ""); });
     document.getElementById("ed-props-t").textContent = l.name;
-    ["x", "y", "w", "h"].forEach(k => { f.elements[k].value = Armatura.format.number(l[k]); f.elements[k].readOnly = Boolean(l.locked); });
+    ["x", "y", "w", "h"].forEach(k => { f.elements[k].value = Cherrie.format.number(l[k]); f.elements[k].readOnly = Boolean(l.locked); });
     const text = l.kind === "text";
     document.getElementById("ed-text").hidden = !text;
     if (text) {
@@ -492,7 +492,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
     LAYERS.forEach(paint); fill();
     document.querySelectorAll("[data-layer-tree]").forEach(t => {
       const item = t.querySelector(`[data-value="${id}"]`);
-      if (item && item.getAttribute("aria-selected") !== "true") Armatura.treeList.select(item);
+      if (item && item.getAttribute("aria-selected") !== "true") Cherrie.treeList.select(item);
     });
   }
   // 판 크기: 「맞추기」는 무대(stage)에 판 전체가 들어오는 폭, 배율은 판 단위 420 × 배율이다. 막대 글자는 실제 폭 ÷ 420 으로 센다
@@ -510,19 +510,19 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
     // 서랍 안 사이드는 넓은 화면 사이드를 그대로 한 벌 더 둔다(AppShell 규칙). id 만 바꾼다
     const copy = document.getElementById("ed-side").cloneNode(true);
     copy.removeAttribute("id");
-    copy.querySelector(".ui-sidebar__brand").remove();
+    copy.querySelector(".cherrie-sidebar__brand").remove();
     copy.querySelectorAll("[id]").forEach(el => { el.id = `d-${el.id}`; });
     copy.querySelectorAll("[aria-labelledby]").forEach(el => { el.setAttribute("aria-labelledby", `d-${el.getAttribute("aria-labelledby")}`); });
     document.getElementById("ed-drawer-body").appendChild(copy);
 
     // 묶음 행(포스터 A3 · 머리 · 안내)은 레이어가 아니다. 누르면 펼치고 접기만 하고, 나무 선택은 지금 고른 레이어로 되돌린다.
     // 그래야 나무에 골라진 것과 판 윤곽 · 속성 패널이 늘 같은 레이어다
-    document.addEventListener("ui-tree:select", e => {
+    document.addEventListener("cherrie-tree:select", e => {
       const item = e.detail.item, v = e.detail.value || (item && item.dataset.value);
       if (byId[v]) { if (v !== current) select(v); return; }
-      if (item) Armatura.treeList.expand(item, item.getAttribute("aria-expanded") !== "true");
+      if (item) Cherrie.treeList.expand(item, item.getAttribute("aria-expanded") !== "true");
       const back = item && item.closest("[data-layer-tree]").querySelector(`[data-value="${current}"]`);
-      if (back) Armatura.treeList.select(back);
+      if (back) Cherrie.treeList.select(back);
     });
     board.addEventListener("click", e => { const el = e.target.closest("[data-layer]"); if (el && !byId[el.dataset.layer].locked) select(el.dataset.layer); });
 
@@ -545,7 +545,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
     f.addEventListener("change", e => {
       const l = byId[current], t = e.target;
       // 맞는 값으로 칸을 떠나면 반영한 값으로 다시 써 둔다(「030」 → 「30」). 틀린 값은 오류와 함께 그대로 남긴다
-      if (["x", "y", "w", "h", "fs"].includes(t.name)) { if (t.getAttribute("aria-invalid") !== "true") t.value = Armatura.format.number(l[t.name]); return; }
+      if (["x", "y", "w", "h", "fs"].includes(t.name)) { if (t.getAttribute("aria-invalid") !== "true") t.value = Cherrie.format.number(l[t.name]); return; }
       if (t.name === "fw") l.fw = Number(t.value);
       else if (t.name === "ta") l.ta = t.value;
       else if (t.name === "hidden") l.hidden = t.checked;
@@ -574,13 +574,13 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
     const exp = document.getElementById("ed-export"), expL = document.getElementById("ed-export-l");
     new ResizeObserver(() => {
       const narrow = shell.getBoundingClientRect().width < 600;
-      exp.classList.toggle("ui-btn--icon", narrow); expL.classList.toggle("ui-sr-only", narrow);
+      exp.classList.toggle("cherrie-btn--icon", narrow); expL.classList.toggle("cherrie-sr-only", narrow);
     }).observe(shell);
     if (shell.getBoundingClientRect().width < 1024) { document.getElementById("ed-props").hidden = true; document.getElementById("ed-props-toggle").setAttribute("aria-expanded", "false"); }
-    document.getElementById("ed-export").addEventListener("click", () => { Armatura.toast.show({ tone: "info", title: "내보내기 화면은 이 견본에 없습니다" }); });
+    document.getElementById("ed-export").addEventListener("click", () => { Cherrie.toast.show({ tone: "info", title: "내보내기 화면은 이 견본에 없습니다" }); });
     select(current); size();
   }
-  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+  if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
 })();
 </script>
 </body></html>
@@ -595,9 +595,9 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 ## 끝나면 확인할 것
 
 1. 콘솔 오류가 0개인지 본다.
-2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다. 0이 아니거나 콘솔에 경고 `Armatura: 없는 아이콘 <이름>`이 있으면, 묶음 주소에 그 아이콘(`icons/<이름>.min.js`)이 빠진 것이다. 「불러올 파일」의 아이콘 더하기대로 더한다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.cherrie-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다. 0이 아니거나 콘솔에 경고 `Armatura: 없는 아이콘 <이름>`이 있으면, 묶음 주소에 그 아이콘(`icons/<이름>.min.js`)이 빠진 것이다. 「불러올 파일」의 아이콘 더하기대로 더한다.
 3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
-4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
+4. 색을 Armatura 토큰(`var(--cherrie-text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
 5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.
 6. 키보드 Tab 으로 조작 요소를 모두 지나가 본다. 포커스 윤곽(2px `focus-ring`)이 보이고, 글자 없는 단추에는 `aria-label`이 있어야 한다.
 7. 간격 규칙을 검사한다. 검사기는 `tokens.json`을 한 폴더 위에서 읽는다:
@@ -613,4 +613,4 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 8. 「화면 순서」의 자리가 모두 있고, 바꿔 끼운 글이 `copy.md` 문구 규칙(동사 단추, 「확인」 단추 금지)을 따르는지 본다.
 9. 넓은 폭(1440px)과 390px에서 각각 「반응형」·「좁은 폭」 절에 적힌 대로 배치가 바뀌는지 본다.
 
-브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `ui-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.
+브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `cherrie-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.

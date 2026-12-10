@@ -11,13 +11,13 @@
 
 ## 화면과 쓰는 컴포넌트
 
-세 쪽 모두 `spacious` 밀도(`<html data-density="spacious">`)에 띠 틀(`ui-page data-frame="bands"`)이다. 제품 화면 모형만 `compact` 섬이다. 색은 Armatura 기본 테마 그대로다.
+세 쪽 모두 `spacious` 밀도(`<html data-density="spacious">`)에 띠 틀(`cherrie-page data-frame="bands"`)이다. 제품 화면 모형만 `compact` 섬이다. 색은 Armatura 기본 테마 그대로다.
 
 | 파일 | 화면 | 쓰는 컴포넌트 |
 | --- | --- | --- |
 | `index.html` | 첫 화면. 예시 안내 줄, 닫을 수 있는 공지 띠(빌드 서버 점검), 가운데 메뉴 상단 막대, 가운데 정렬 첫 띠와 핵심 상품 카드 3개(배포·모니터링·로그, 오른쪽 위 둥근 화살표, 「인기」 배지), 아래쪽이 어두운 띠에 걸친 제품 화면 모형(사이드바·탭·기간 고르기·배포 목록 표: 서비스·환경·커밋·상태·소요 시간·배포자·시각), 부가 서비스 4열 카드 8개(분류 태그 실행·데이터·네트워크·운영), 어두운 띠의 강점 4개(가용성·보안·속도·지원)와 누적 배포 수 큰 숫자, 팀 사례 사진 카드, 공지 목록(「새 글」 표시)과 릴리스 노트·블로그 사진 카드 2개, 마무리 단추 둘, 어두운 바닥글 | TopNav(`--center`), Banner(`--brand`), Drawer(휴대폰 메뉴), Band, Grid, Card(`--interactive`), Badge, Tag, SidebarNav, Tabs, Select, Button, Checkbox, Table, List(`--card`), Skeleton, Alert, EmptyState, AspectRatio |
 | `service.html` | 배포 소개. 사진과 첫 띠, 기능 6개 목록, 배포 흐름 5단계(푸시·빌드·미리보기·승인·운영 반영, Stepper와 단계마다 기록 예시 JSON, 이전·다음), CLI·설정 파일(TOML)·CI(YAML)·Node.js·curl 예제 코드 탭, 연동 순서 4단계, 함께 쓰는 상품 사진 카드 3개 | Stepper, Tabs, CodeBlock, Card, AspectRatio, Button |
-| `pricing.html` | 요금제. 취미·프로·팀 세 요금제를 묶음(가격·포함 사용량·넘으면·지원)별로 견주는 표, 요금제와 빌드 시간·대역폭을 넣으면 바로 바뀌는 월 요금 계산기(넘은 사용량 요금, 부가세 포함 결제 금액, 더 싼 요금제 안내, 취미 요금제 한도 경고), 자주 묻는 질문 | Table(`ui-table__group`·`ui-table__sticky`), NumberInput, Select, Alert, MetadataList, Accordion |
+| `pricing.html` | 요금제. 취미·프로·팀 세 요금제를 묶음(가격·포함 사용량·넘으면·지원)별로 견주는 표, 요금제와 빌드 시간·대역폭을 넣으면 바로 바뀌는 월 요금 계산기(넘은 사용량 요금, 부가세 포함 결제 금액, 더 싼 요금제 안내, 취미 요금제 한도 경고), 자주 묻는 질문 | Table(`cherrie-table__group`·`cherrie-table__sticky`), NumberInput, Select, Alert, MetadataList, Accordion |
 
 ## 데이터
 
@@ -33,7 +33,7 @@
 
 ### 사진 자리
 
-사진은 모두 `ui-aspect`(16:9, 제품 소개 첫 띠만 4:3) 상자 안에 넣는다. 사진을 못 받으면 상자와 그림 아이콘이 그대로 남아 줄이 흐트러지지 않는다.
+사진은 모두 `cherrie-aspect`(16:9, 제품 소개 첫 띠만 4:3) 상자 안에 넣는다. 사진을 못 받으면 상자와 그림 아이콘이 그대로 남아 줄이 흐트러지지 않는다.
 
 | 자리 | 사진(`business` 번호) |
 | --- | --- |
@@ -60,7 +60,7 @@
 
 ## 움직임
 
-움직임은 「아래에서 떠오르기」 하나다. 흐림·크기·회전·시차·스크롤 위치 연동은 없다. `assets/motion-init.js`가 머리에서 `<html class="app-motion">`을 달고, `assets/motion.js`가 스크롤을 본다. 곡선은 토큰 `--ease-in-out`이다. 토큰 범위 밖 값(떠오르는 거리 4rem, 길이 1초, 숫자 세기 1.8초)은 `assets/app.css` 「움직임」 절 맨 위에 사이트 속성(`--app-lift-distance`·`--app-lift-duration`·`--app-lift-step`·`--app-hero-delay-*`·`--app-count-duration`)으로 모았다.
+움직임은 「아래에서 떠오르기」 하나다. 흐림·크기·회전·시차·스크롤 위치 연동은 없다. `assets/motion-init.js`가 머리에서 `<html class="app-motion">`을 달고, `assets/motion.js`가 스크롤을 본다. 곡선은 토큰 `--cherrie-ease-in-out`이다. 토큰 범위 밖 값(떠오르는 거리 4rem, 길이 1초, 숫자 세기 1.8초)은 `assets/app.css` 「움직임」 절 맨 위에 사이트 속성(`--app-lift-distance`·`--app-lift-duration`·`--app-lift-step`·`--app-hero-delay-*`·`--app-count-duration`)으로 모았다.
 
 | 어디 | 움직임 |
 | --- | --- |
@@ -68,10 +68,10 @@
 | 절 머리와 본문(`data-reveal`) | 화면에 들어오면 한 번 떠오른다(Web Animations, 4rem 아래에서, 1초). 그 뒤 관찰을 끊어 스크롤을 올렸다 내려도 다시 숨지 않는다 |
 | 카드 격자(`data-reveal-group`) | 카드가 100ms씩 차례로 떠오른다. 넷째 장부터는 넷째 장과 같이 나와 한 격자에서 늦어지는 것은 최대 300ms다 |
 | 누적 배포 수 | 화면에 들어오면 0부터 48,201,377까지 1.8초 동안 한 번 센다(천 단위 쉼표). 화면 읽기 프로그램은 처음부터 끝 값만 읽는다 |
-| 공지 띠 닫기 | 높이가 접히며(`--duration-quick`) 상단 막대와 본문이 함께 올라온다. Banner의 닫힘 이벤트(`ui-banner:dismiss`)를 막고 이 샘플이 접는다 |
-| 상단 막대 | 늘 붙어 있고(sticky) 옅은 그림자(`--shadow-xs`)를 늘 단다 |
+| 공지 띠 닫기 | 높이가 접히며(`--cherrie-duration-quick`) 상단 막대와 본문이 함께 올라온다. Banner의 닫힘 이벤트(`cherrie-banner:dismiss`)를 막고 이 샘플이 접는다 |
+| 상단 막대 | 늘 붙어 있고(sticky) 옅은 그림자(`--cherrie-shadow-xs`)를 늘 단다 |
 | 대표 상품 카드 | 마우스를 올리면 오른쪽 위 둥근 화살표가 오른쪽으로 4px 미끄러진다 |
-| 부가 서비스 카드 | 마우스를 올리면 그림자(`--duration-micro`)와 테두리 색(`--duration-quick`)이 바뀐다 |
+| 부가 서비스 카드 | 마우스를 올리면 그림자(`--cherrie-duration-micro`)와 테두리 색(`--cherrie-duration-quick`)이 바뀐다 |
 | 소식 카드 | 마우스를 올리면 사진이 1.05배로 살짝 커진다 |
 
 꺼지는 조건. 아래 가운데 하나면 처음부터 끝난 상태로 보인다.
@@ -105,9 +105,9 @@
 
 | 어디서 보이나 | 무엇 | 원인(추정 포함) |
 | --- | --- | --- |
-| `pricing.html?scenario=long` 계산기 | 고른 항목 글이 길면 Select 단추가 칸 밖으로 늘어나 390px에서 화면 밖까지 나간다. 이 샘플은 요금제 고르기에 짧은 이름(`short`)을 써서 피했다 | `.ui-select__value`는 말줄임이 있지만 감싸는 `.ui-select-wrap`에 `min-width: 0`·폭 제한이 없어 트리거가 내용 폭만큼 커진다(추정) |
-| 카드 본문 | `<p class="ui-card__body">`로 쓰면 카드 안 간격이 16·32로 갈린다. 이 샘플은 `div`로 썼다 | `.ui-card__body`가 `p`의 기본 위아래 여백을 지우지 않는다 |
-| 어두운 띠 | 띠에 어두운 변형이 없다. 이 샘플은 `ui-band--subtle`에 테마 섬(`data-theme="dark"`)을 달아 만들었다. 어두운 테마에서는 띠가 주변과 거의 같은 색이다 | Band 변형이 `subtle` 하나뿐이다 |
+| `pricing.html?scenario=long` 계산기 | 고른 항목 글이 길면 Select 단추가 칸 밖으로 늘어나 390px에서 화면 밖까지 나간다. 이 샘플은 요금제 고르기에 짧은 이름(`short`)을 써서 피했다 | `.cherrie-select__value`는 말줄임이 있지만 감싸는 `.cherrie-select-wrap`에 `min-width: 0`·폭 제한이 없어 트리거가 내용 폭만큼 커진다(추정) |
+| 카드 본문 | `<p class="cherrie-card__body">`로 쓰면 카드 안 간격이 16·32로 갈린다. 이 샘플은 `div`로 썼다 | `.cherrie-card__body`가 `p`의 기본 위아래 여백을 지우지 않는다 |
+| 어두운 띠 | 띠에 어두운 변형이 없다. 이 샘플은 `cherrie-band--subtle`에 테마 섬(`data-theme="dark"`)을 달아 만들었다. 어두운 테마에서는 띠가 주변과 거의 같은 색이다 | Band 변형이 `subtle` 하나뿐이다 |
 | 팀 사례 | 참고한 화면은 이용 사례를 가로로 자동 넘기는 슬라이드(넓은 화면 3장·중간 2장·좁은 화면 1장)로 보이지만 이 샘플은 4열 격자다(움직임은 격자 등장만 있다) | Armatura에 Carousel(가로 넘김) 부품이 없다. 외부 라이브러리를 쓰지 않아 격자로 남긴다 |
 | 띠 제목 | 참고한 화면은 띠 제목이 가운데지만 이 샘플은 첫 띠와 마무리 띠만 가운데다 | 규칙상 절 제목은 왼쪽 정렬이다. 결함이 아니라 차이로 적는다 |
 | 「자세히 보기」 | 부가 서비스 카드의 「자세히 보기」에는 화살표를 달지 않았다. 핵심 상품 카드 세 장만 카드 오른쪽 위에 둥근 화살표를 둔다(글 옆이 아니라 카드 장식) | 규칙상 링크·단추 글에 화살표를 붙이지 않는다. 결함이 아니라 차이로 적는다 |

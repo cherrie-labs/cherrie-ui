@@ -3,7 +3,7 @@
 내려받는 대신 ARMATURA_SOURCE 로 이 저장소 폴더에서 복사하게 해, 임시 폴더에서만 돈다.
 - 압축판(--min)으로 받은 두 파일이 scripts/parts.py 의 resolve 가 고른 dist/parts/ 파일을 같은 차례로 이은 것과 같다
   (그 묶음이 전체 파일과 같은 화면을 그리는지는 tools/capture/test-parts.mjs 가 본다)
-- 원본으로 받은 CSS 는 같은 차례의 src/css 파일을 @layer armatura 하나로 감싼다. JS 는 같은 차례의 src/js 파일이다
+- 원본으로 받은 CSS 는 같은 차례의 src/css 파일을 @layer cherrie 하나로 감싼다. JS 는 같은 차례의 src/js 파일이다
 - add 를 거듭하면 부품이 쌓이고, remove·update 가 기록(armatura.json)대로 다시 만든다
 - 모르는 부품·아이콘이면 아무것도 쓰지 않고 실패한다
 - dist/parts.txt 가 parts.json 과 같다(빌드가 낡지 않았다)"""
@@ -47,11 +47,11 @@ def expected_min(names, icons=()):
 
 def expected_src(names, icons=()):
     r = parts.resolve(names, DATA, icons)
-    css = (ROOT / "tokens.css").read_text() + "\n\n@layer armatura {\n\n"
+    css = (ROOT / "tokens.css").read_text() + "\n\n@layer cherrie {\n\n"
     for p in r["css"][1:]:
         f = p.split("/")[1].replace(".min.css", ".css")
         css += f"/* ── {f} ── */\n" + (ROOT / "src/css" / f).read_text() + "\n"
-    css += "} /* @layer armatura */\n"
+    css += "} /* @layer cherrie */\n"
     js = ""
     for p in r["js"]:
         kind, name = p.split("/")
@@ -116,8 +116,25 @@ def test_add_remove_update():
         s = state(d)
         check(s["min"] is True and s["components"] == ["Button", "Table"], f"update 뒤 기록 {s}")
         check(sh(d, "add", "Badge").returncode == 0 and state(d)["min"] is True, "압축판 기록이 다음 add 에도 남는다")
-        check(sh(d, "add", "Badge", "--tag", "v0.1.99").returncode != 0, "기록된 판과 다른 --tag 를 add 가 받아들였다")
+        check(sh(d, "add", "Badge", "--tag", "v0.2.99").returncode != 0, "기록된 판과 다른 --tag 를 add 가 받아들였다")
         check(sh(d, "remove", "Button", "Table", "Badge", "--icons", "arrow-right").returncode != 0, "다 빼기를 받아들였다")
+
+
+def test_layer_name_follows_the_fetched_version():
+    """받은 판의 tokens.css 가 정한 층 이름을 쓴다(0.1 판은 armatura, 0.2 판은 cherrie)"""
+    for layer in ("armatura", "cherrie"):
+        with tempfile.TemporaryDirectory() as src, tempfile.TemporaryDirectory() as d:
+            for name in ("src", "dist"):
+                os.symlink(ROOT / name, Path(src) / name)
+            css = (ROOT / "tokens.css").read_text()
+            (Path(src) / "tokens.css").write_text(css.replace("@layer cherrie {", f"@layer {layer} {{"))
+            env = {**os.environ, "ARMATURA_SOURCE": src}
+            r = subprocess.run([os.environ.get("SH", "sh"), str(ROOT / "install.sh"), "add", "Button"], cwd=d, env=env, capture_output=True, text=True)
+            check(r.returncode == 0, f"층 {layer}: 실패 {r.stderr}")
+            out = (Path(d) / "armatura/armatura.css").read_text()
+            other = "cherrie" if layer == "armatura" else "armatura"
+            check(f"\n@layer {layer} {{\n\n" in out and out.rstrip().endswith(f"}} /* @layer {layer} */"), f"층 {layer}: 감싸는 층 이름이 받은 판과 다르다")
+            check(f"@layer {other}" not in out, f"층 {layer}: 다른 판의 층 이름 {other} 이 섞였다")
 
 
 def test_errors_write_nothing():
@@ -136,7 +153,7 @@ def test_errors_write_nothing():
 
 
 if __name__ == "__main__":
-    for t in (test_parts_txt_fresh, test_same_as_parts, test_check_spacing_skips, test_add_remove_update, test_errors_write_nothing):
+    for t in (test_parts_txt_fresh, test_same_as_parts, test_check_spacing_skips, test_add_remove_update, test_layer_name_follows_the_fetched_version, test_errors_write_nothing):
         t()
     if failures:
         print("test_install: 실패\n- " + "\n- ".join(failures))

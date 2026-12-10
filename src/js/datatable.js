@@ -1,18 +1,18 @@
 /* DataTable — 정렬·검색·선택·쪽 나눔·열 보이기를 얹은 데이터 표.
-   <div class="ui-datatable" data-ui="datatable" [data-mode="server"] [data-size="20"] [data-total="1284"]
+   <div class="cherrie-datatable" data-cherrie="datatable" [data-mode="server"] [data-size="20"] [data-total="1284"]
         [data-narrow-layout="stack|scroll"] [data-narrow-select]>
    좁은 폭(600px 미만): 기본(stack)은 행을 2~3줄 목록 모양으로 쌓는다. 열 머리 th[data-narrow] 로 칸 자리를 고른다
    (title · end · meta · hide). scroll 은 이전처럼 표를 가로로 민다. */
 (() => {
-  const CHEV_L = '<i class="ui-icon" data-icon="caret-left"></i>';
-  const CHEV_R = '<i class="ui-icon" data-icon="caret-right"></i>';
-  const SEARCH = '<i class="ui-icon" data-icon="magnifying-glass"></i>';
-  const INBOX = '<i class="ui-icon" data-icon="tray"></i>';
-  const INTERACTIVE = "a,button,input,select,textarea,label,summary,[role=menuitem],[role=menuitemcheckbox],[role=menuitemradio],.ui-menu-anchor";
+  const CHEV_L = '<i class="cherrie-icon" data-icon="caret-left"></i>';
+  const CHEV_R = '<i class="cherrie-icon" data-icon="caret-right"></i>';
+  const SEARCH = '<i class="cherrie-icon" data-icon="magnifying-glass"></i>';
+  const INBOX = '<i class="cherrie-icon" data-icon="tray"></i>';
+  const INTERACTIVE = "a,button,input,select,textarea,label,summary,[role=menuitem],[role=menuitemcheckbox],[role=menuitemradio],.cherrie-menu-anchor";
   /* 행 높이 탭(data-rows): single(한 줄) · default(기본) · comfortable(넉넉). 기본은 변형 없이 사이트 밀도를 따른다.
-     single 은 compact 세로 값(ui-table--compact)에 보조 줄 숨김(ui-table--single, 화면에서만 숨기고 600px 미만 쌓기에서는 보인다)을 더한다.
+     single 은 compact 세로 값(cherrie-table--compact)에 보조 줄 숨김(cherrie-table--single, 화면에서만 숨기고 600px 미만 쌓기에서는 보인다)을 더한다.
      숨긴 보조 줄 글은 그 칸의 title 로도 옮긴다 */
-  const ROW_HEIGHT = { single: ["ui-table--compact", "ui-table--single"], comfortable: ["ui-table--comfortable"] };
+  const ROW_HEIGHT = { single: ["cherrie-table--compact", "cherrie-table--single"], comfortable: ["cherrie-table--comfortable"] };
   /* 2026-12-07 전의 탭 속성 data-density 와 값 compact 도 읽는다. 지우는 날은 CHANGELOG.md 「복사해 간 제품이 고칠 것」에 적는다.
      옛 속성은 시작할 때 data-rows 로 바꿔 쓰고 지운다. 탭 단추에 data-density 가 남으면 밀도 선택자([data-density])가
      그 단추 하나에 밀도 역할 토큰을 다시 선언한다. 새 속성에 옛 값(data-rows="compact")을 적은 경우도 같은 값으로 읽는다 */
@@ -25,7 +25,7 @@
     }
     const v = tab.getAttribute("data-rows");
     if (LEGACY_ROW_HEIGHT[v]) tab.setAttribute("data-rows", LEGACY_ROW_HEIGHT[v]);
-    else if (ROW_VALUES.indexOf(v) < 0 && window.console) console.warn(`Armatura.DataTable: 행 높이 탭의 data-rows="${v}" 는 모르는 값이다. single·default·comfortable 중 하나를 쓴다`);
+    else if (ROW_VALUES.indexOf(v) < 0 && window.console) console.warn(`Cherrie.DataTable: 행 높이 탭의 data-rows="${v}" 는 모르는 값이다. single·default·comfortable 중 하나를 쓴다`);
     return tab.getAttribute("data-rows");
   }
   const NARROW = ["title", "end", "meta", "hide"];
@@ -60,19 +60,19 @@
   }
 
   function setup(root) {
-    const table = q1(root, "table.ui-table");
+    const table = q1(root, "table.cherrie-table");
     if (!table) return null;
     const thead = table.tHead || q1(table, "thead");
     const tbody = table.tBodies[0] || q1(table, "tbody");
-    const wrap = table.closest(".ui-table-wrap");
+    const wrap = table.closest(".cherrie-table-wrap");
     const live = q1(root, "[data-dt=live]");
     const searchInput = q1(root, "[data-dt=search]");
     const pagerEl = q1(root, "[data-dt=pagination]");
     const rangeEl = q1(root, "[data-dt=range]");
     const sizeSel = q1(root, "[data-dt=size]");
     const countEl = q1(root, "[data-dt=count]");
-    const headBar = q1(root, ".ui-datatable__toolbar");
-    const bulkBar = q1(root, ".ui-datatable__bulk");
+    const headBar = q1(root, ".cherrie-datatable__toolbar");
+    const bulkBar = q1(root, ".cherrie-datatable__bulk");
 
     const st = {
       server: root.getAttribute("data-mode") === "server",
@@ -88,12 +88,12 @@
     if (sizeSel) sizeSel.value = String(st.size);
 
     /* ── 좁은 폭 배치 ── */
-    const stackLayout = root.getAttribute("data-narrow-layout") !== "scroll" && !root.classList.contains("ui-datatable--scroll");
+    const stackLayout = root.getAttribute("data-narrow-layout") !== "scroll" && !root.classList.contains("cherrie-datatable--scroll");
     if (stackLayout) {
-      table.classList.add("ui-table--stack");
-      if (wrap) wrap.classList.add("ui-table-wrap--stack");
+      table.classList.add("cherrie-table--stack");
+      if (wrap) wrap.classList.add("cherrie-table-wrap--stack");
     } else {
-      root.classList.add("ui-datatable--scroll");
+      root.classList.add("cherrie-datatable--scroll");
     }
     /* 열마다 좁은 폭에서의 자리. 머리의 data-narrow 가 먼저이고, 없으면 첫 글자 열이 title,
        동작 열·이름 없는 열(펼침)이 end, 나머지(숫자 열 포함)가 meta 다. 선택 열은 CSS 가 따로 다룬다(null).
@@ -101,19 +101,19 @@
     const narrowRoles = (() => {
       const list = ths();
       const hasTitle = list.some(th => th.getAttribute("data-narrow") === "title");
-      const titleAt = hasTitle ? -1 : list.findIndex(th => th.hasAttribute("data-col") && !th.classList.contains("ui-table__num") && !th.hasAttribute("data-narrow"));
+      const titleAt = hasTitle ? -1 : list.findIndex(th => th.hasAttribute("data-col") && !th.classList.contains("cherrie-table__num") && !th.hasAttribute("data-narrow"));
       return list.map((th, i) => {
         const given = th.getAttribute("data-narrow");
         if (NARROW.includes(given)) return given;
-        if (th.classList.contains("ui-table__select")) return null;
+        if (th.classList.contains("cherrie-table__select")) return null;
         if (i === titleAt) return "title";
-        if (th.classList.contains("ui-table__actions") || !th.hasAttribute("data-col")) return "end";
+        if (th.classList.contains("cherrie-table__actions") || !th.hasAttribute("data-col")) return "end";
         return "meta";
       });
     })();
     /* 숫자 열의 이름표: 머리 글자(정렬 단추·숨은 글자 빼고). 머리에 data-label 을 달면 그 값이 먼저다 */
     const narrowLabels = ths().map(th => {
-      if (!th.classList.contains("ui-table__num") || !th.hasAttribute("data-col")) return "";
+      if (!th.classList.contains("cherrie-table__num") || !th.hasAttribute("data-col")) return "";
       if (th.hasAttribute("data-label")) return th.getAttribute("data-label");
       return (th.textContent || "").replace(/\s+/g, " ").trim();
     });
@@ -123,7 +123,7 @@
       Array.prototype.forEach.call(tr.cells, (cell, i) => {
         if (narrowRoles[i] && !cell.hasAttribute("data-narrow")) cell.setAttribute("data-narrow", narrowRoles[i]);
         if (narrowLabels[i] && cell.getAttribute("data-narrow") === "meta" && !cell.hasAttribute("data-label")) cell.setAttribute("data-label", narrowLabels[i]);
-        if (cell.getAttribute("data-narrow") === "meta" && !cell.querySelector("img, svg, .ui-icon, input, button")) {
+        if (cell.getAttribute("data-narrow") === "meta" && !cell.querySelector("img, svg, .cherrie-icon, input, button")) {
           if (EMPTY.test(cell.textContent || "")) cell.setAttribute("data-empty", ""); else cell.removeAttribute("data-empty");
         }
       });
@@ -132,16 +132,16 @@
     /* ── 읽어 들이기 ── */
     function ingest(trs) {
       const rows = [], map = {}, details = [];
-      /* 숫자·날짜 열(data-type)은 짧은 열이다. 칸이 낱말 폭까지 줄어 「12-07 / 20:56」처럼 감기지 않게 칸에 ui-table__nowrap 을 단다(table.css 짧은 열 규칙) */
+      /* 숫자·날짜 열(data-type)은 짧은 열이다. 칸이 낱말 폭까지 줄어 「12-07 / 20:56」처럼 감기지 않게 칸에 cherrie-table__nowrap 을 단다(table.css 짧은 열 규칙) */
       const shortCols = new Set(Array.prototype.map.call(thead ? thead.querySelectorAll('th[data-col][data-type="number"], th[data-col][data-type="date"]') : [], th => th.getAttribute("data-col")));
       Array.prototype.forEach.call(trs, tr => {
-        if (tr.classList.contains("ui-table__detail")) { details.push(tr); return; }
+        if (tr.classList.contains("cherrie-table__detail")) { details.push(tr); return; }
         const key = tr.getAttribute("data-key");
         if (key == null) return;
         const cells = {};
         Array.prototype.forEach.call(tr.querySelectorAll("td[data-col]"), td => {
           const text = clean(td.textContent);
-          if (shortCols.has(td.getAttribute("data-col"))) td.classList.add("ui-table__nowrap");
+          if (shortCols.has(td.getAttribute("data-col"))) td.classList.add("cherrie-table__nowrap");
           cells[td.getAttribute("data-col")] = { text, value: td.hasAttribute("data-value") ? td.getAttribute("data-value") : text };
         });
         const row = { key, el: tr, cells, detail: null, index: rows.length };
@@ -222,11 +222,11 @@
       const tr = a.closest("tbody tr");
       if (tr && tbody.contains(tr)) {
         const key = tr.getAttribute("data-key") || tr.getAttribute("data-detail-for");
-        const idx = a === tr ? -1 : Array.prototype.indexOf.call(tr.querySelectorAll(Armatura.focus.selector), a);
+        const idx = a === tr ? -1 : Array.prototype.indexOf.call(tr.querySelectorAll(Cherrie.focus.selector), a);
         return () => {
           const row = st.map[key];
           if (!row || !tbody.contains(row.el)) return;
-          const t = idx < 0 ? row.el : row.el.querySelectorAll(Armatura.focus.selector)[idx];
+          const t = idx < 0 ? row.el : row.el.querySelectorAll(Cherrie.focus.selector)[idx];
           if (t) t.focus();
         };
       }
@@ -236,15 +236,15 @@
     /* ── 그리기 ── */
     function skeletonRow() {
       const tr = document.createElement("tr");
-      tr.className = "ui-table__loading";
+      tr.className = "cherrie-table__loading";
       tr.setAttribute("aria-hidden", "true");
       ths().forEach((th, i) => {
         const td = document.createElement("td");
         td.setAttribute("data-narrow", narrowRoles[i] || "hide");
         if (th.hidden) td.hidden = true;
-        if (th.classList.contains("ui-table__num")) td.className = "ui-table__num";
+        if (th.classList.contains("cherrie-table__num")) td.className = "cherrie-table__num";
         if (th.hasAttribute("data-col")) {
-          td.innerHTML = '<span class="ui-skeleton ui-skeleton--text"></span>';
+          td.innerHTML = '<span class="cherrie-skeleton cherrie-skeleton--text"></span>';
         }
         tr.appendChild(td);
       });
@@ -253,19 +253,19 @@
 
     function emptyRow() {
       const tr = document.createElement("tr");
-      tr.className = "ui-table__empty";
+      tr.className = "cherrie-table__empty";
       const td = document.createElement("td");
       td.colSpan = Math.max(1, visibleCols());
       const searching = !!st.q;
-      td.innerHTML = `<div class="ui-empty ui-empty--compact"><span class="ui-empty__mark">${searching ? SEARCH : INBOX}</span><p class="ui-empty__title"></p><p class="ui-empty__text"></p></div>`;
-      const title = q1(td, ".ui-empty__title"), text = q1(td, ".ui-empty__text");
+      td.innerHTML = `<div class="cherrie-empty cherrie-empty--compact"><span class="cherrie-empty__mark">${searching ? SEARCH : INBOX}</span><p class="cherrie-empty__title"></p><p class="cherrie-empty__text"></p></div>`;
+      const title = q1(td, ".cherrie-empty__title"), text = q1(td, ".cherrie-empty__text");
       if (searching) {
         title.textContent = `‘${st.q}’와 맞는 항목이 없습니다`;
         text.textContent = "철자를 확인하거나 다른 낱말로 찾아 보세요.";
         const actions = document.createElement("div");
-        actions.className = "ui-empty__actions";
-        actions.innerHTML = '<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-dt="clear-search">검색 지우기</button>';
-        q1(td, ".ui-empty").appendChild(actions);
+        actions.className = "cherrie-empty__actions";
+        actions.innerHTML = '<button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-dt="clear-search">검색 지우기</button>';
+        q1(td, ".cherrie-empty").appendChild(actions);
       } else {
         title.textContent = "표시할 항목이 없습니다";
         text.textContent = "조건을 바꾸거나 새 항목을 추가해 보세요.";
@@ -282,16 +282,16 @@
 
     function syncRow(row) {
       const tr = row.el, sel = st.selected.has(row.key);
-      const cb = q1(tr, "td.ui-table__select input[type=checkbox]");
+      const cb = q1(tr, "td.cherrie-table__select input[type=checkbox]");
       if (cb) cb.checked = sel;
       if (sel) tr.setAttribute("aria-selected", "true"); else tr.removeAttribute("aria-selected");
       if (st.current != null) {
         if (row.key === st.current) tr.setAttribute("aria-current", "true"); else tr.removeAttribute("aria-current");
       }
-      const ex = q1(tr, ".ui-table__expand");
+      const ex = q1(tr, ".cherrie-table__expand");
       if (ex) ex.setAttribute("aria-expanded", st.expanded.has(row.key) ? "true" : "false");
       if (openable(tr)) {
-        tr.classList.add("ui-table__row--interactive");
+        tr.classList.add("cherrie-table__row--interactive");
         // 행 초점은 하나만 탭 순서에 든다(roving). 어느 행이 0 인지는 그린 뒤 syncRoving 이 정한다
         if (!tr.hasAttribute("tabindex")) tr.tabIndex = -1;
       }
@@ -370,17 +370,17 @@
       restore();
     }
 
-    /* 짧은 열 폭 잠그기: 남는 폭을 가질 열(th.ui-table__primary)이 있는 표에서, 다른 열은 거르기·쪽·탭을 바꿔도 한 번 넓어진 폭 아래로 줄지 않는다.
+    /* 짧은 열 폭 잠그기: 남는 폭을 가질 열(th.cherrie-table__primary)이 있는 표에서, 다른 열은 거르기·쪽·탭을 바꿔도 한 번 넓어진 폭 아래로 줄지 않는다.
        행이 바뀔 때마다 내용 폭이 달라 상태·결제 수단 열이 몇 px씩 출렁이던 것을 막는다. 남는 폭은 이름 열이 받는다.
        표 감싸개 폭이 바뀌면(창 크기) 잠근 폭을 풀고 다시 잰다. 쌓기 모양에서는 열이 없어 재지 않는다 */
     const locked = {};
     let lockedAt = 0, fontWait = false;
     function lockShortCols() {
-      if (!q1(thead, "th.ui-table__primary") || getComputedStyle(table).display !== "table") return;
+      if (!q1(thead, "th.cherrie-table__primary") || getComputedStyle(table).display !== "table") return;
       // 글꼴을 받는 중이면 대체 글꼴 폭(마감일 열이 8px 넓다)을 잠그지 않게, 글꼴이 다 오면 잠금을 풀고 다시 잰다
       if (document.fonts && document.fonts.status === "loading" && !fontWait) {
         fontWait = true;
-        document.fonts.ready.then(() => { lockedAt = -1; if (!st.loading && !q1(tbody, ".ui-table__empty")) lockShortCols(); });
+        document.fonts.ready.then(() => { lockedAt = -1; if (!st.loading && !q1(tbody, ".cherrie-table__empty")) lockShortCols(); });
       }
       const at = table.parentElement ? table.parentElement.clientWidth : 0;
       if (at !== lockedAt) {
@@ -390,7 +390,7 @@
       }
       ths().forEach(th => {
         const k = th.getAttribute("data-col");
-        if (!k || th.hidden || th.classList.contains("ui-table__primary")) return;
+        if (!k || th.hidden || th.classList.contains("cherrie-table__primary")) return;
         const w = th.getBoundingClientRect().width;
         if (w > (locked[k] || 0) + 0.5) { locked[k] = w; th.style.minWidth = `${w.toFixed(2)}px`; }
       });
@@ -401,11 +401,11 @@
       if (td) td.colSpan = Math.max(1, visibleCols());
     }
 
-    /* 펼친 상세 행 안의 하위 표(td > .ui-table)는 부모 표의 열 폭을 쓴다.
+    /* 펼친 상세 행 안의 하위 표(td > .cherrie-table)는 부모 표의 열 폭을 쓴다.
        하위 표의 열을 부모의 보이는 열에 끝에서부터 하나씩 맞추고(숫자 열이 끝에 있다), 남은 앞쪽 부모 열은 하위 표 첫 열로 합친다.
        그래서 가격·재고·판매 같은 숫자 열의 오른쪽 끝이 위아래로 맞는다 */
     function syncDetailCols(d) {
-      const inner = q1(d, ":scope > td > .ui-table");
+      const inner = q1(d, ":scope > td > .cherrie-table");
       if (!inner || !d.isConnected) return;
       // 쌓기 모양(좁은 폭)에서는 부모 열이 없으므로 맞추지 않는다
       if (getComputedStyle(table).display !== "table") return;
@@ -442,22 +442,22 @@
         }
       }
       inner.style.setProperty("--_indent", `${(outer.slice(0, n - m).reduce((a, b) => a + b, 0) + lead).toFixed(2)}px`);
-      inner.classList.add("ui-table--fixed");
+      inner.classList.add("cherrie-table--fixed");
       d.setAttribute("data-dt-synced", "");
     }
     function syncAllDetails() {
-      Array.prototype.forEach.call(tbody.querySelectorAll(":scope > tr.ui-table__detail"), syncDetailCols);
+      Array.prototype.forEach.call(tbody.querySelectorAll(":scope > tr.cherrie-table__detail"), syncDetailCols);
     }
 
     /* 정렬할 수 있는 머리(aria-sort)에 정렬 단추가 없으면 만든다. 위·아래 화살표는 aria-sort 를 따라 보인다 */
     function upgradeSortHeads() {
       Array.prototype.forEach.call(thead.querySelectorAll("th[aria-sort]"), th => {
-        if (q1(th, ".ui-table__sort")) return;
+        if (q1(th, ".cherrie-table__sort")) return;
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "ui-table__sort";
+        btn.className = "cherrie-table__sort";
         while (th.firstChild) btn.appendChild(th.firstChild);
-        btn.insertAdjacentHTML("beforeend", ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg>');
+        btn.insertAdjacentHTML("beforeend", ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="cherrie-table__sort-up" points="7 9 12 4 17 9"/><polyline class="cherrie-table__sort-down" points="7 15 12 20 17 15"/></svg>');
         th.appendChild(btn);
       });
     }
@@ -472,14 +472,14 @@
         }
       }
       if (pagerEl) {
-        const prev = `<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-pg="prev"${st.page <= 1 ? " disabled" : ""}>${CHEV_L}이전</button>`;
-        const next = `<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-pg="next"${st.page >= pages ? " disabled" : ""}>다음${CHEV_R}</button>`;
+        const prev = `<button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-pg="prev"${st.page <= 1 ? " disabled" : ""}>${CHEV_L}이전</button>`;
+        const next = `<button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-pg="next"${st.page >= pages ? " disabled" : ""}>다음${CHEV_R}</button>`;
         const items = pageItems(pages, st.page).map(p => {
-          if (p === null) return '<li><span class="ui-pagination__gap" aria-hidden="true">…</span></li>';
-          return `<li><button type="button" class="ui-pagination__page" data-pg="${p}" aria-label="${p}쪽"${p === st.page ? ' aria-current="page"' : ""}>${p}</button></li>`;
+          if (p === null) return '<li><span class="cherrie-pagination__gap" aria-hidden="true">…</span></li>';
+          return `<li><button type="button" class="cherrie-pagination__page" data-pg="${p}" aria-label="${p}쪽"${p === st.page ? ' aria-current="page"' : ""}>${p}</button></li>`;
         }).join("");
-        const position = `<span class="ui-pagination__summary ui-pagination__position"><span class="ui-sr-only">${pages}쪽 중 </span>${st.page}<span aria-hidden="true"> / ${fmt(pages)}</span><span class="ui-sr-only">쪽</span></span>`;
-        pagerEl.innerHTML = `${prev}<ul class="ui-pagination__list">${items}</ul>${position}${next}`;
+        const position = `<span class="cherrie-pagination__summary cherrie-pagination__position"><span class="cherrie-sr-only">${pages}쪽 중 </span>${st.page}<span aria-hidden="true"> / ${fmt(pages)}</span><span class="cherrie-sr-only">쪽</span></span>`;
+        pagerEl.innerHTML = `${prev}<ul class="cherrie-pagination__list">${items}</ul>${position}${next}`;
         // 쪽이 하나뿐이면 넘길 곳이 없으니 쪽 넘김을 숨긴다(건수 요약은 남는다)
         pagerEl.hidden = pages <= 1;
       }
@@ -491,7 +491,7 @@
     }
 
     function updateSelectState() {
-      const all = q1(thead, "th.ui-table__select input[type=checkbox]");
+      const all = q1(thead, "th.cherrie-table__select input[type=checkbox]");
       if (all) {
         const rows = pageRowObjs(), n = rows.filter(r => st.selected.has(r.key)).length;
         all.checked = rows.length > 0 && n === rows.length;
@@ -525,7 +525,7 @@
 
     /* ── 알림 · 이벤트 ── */
     function emit(name, detail) {
-      return root.dispatchEvent(new CustomEvent(`ui-datatable:${name}`, { bubbles: true, cancelable: name === "open", detail }));
+      return root.dispatchEvent(new CustomEvent(`cherrie-datatable:${name}`, { bubbles: true, cancelable: name === "open", detail }));
     }
     function announce(msg) {
       if (!live) return;
@@ -583,7 +583,7 @@
     }
 
     function onThClick(e) {
-      const btn = e.target.closest(".ui-table__sort");
+      const btn = e.target.closest(".cherrie-table__sort");
       if (!btn) return;
       const th = btn.closest("th");
       const key = th.getAttribute("data-col");
@@ -614,9 +614,9 @@
       const t = e.target;
       const clear = t.closest && t.closest("[data-dt=clear-search]");
       if (clear) { clearSearch(); return; }
-      const ex = t.closest(".ui-table__expand");
+      const ex = t.closest(".cherrie-table__expand");
       if (ex) { toggleExpand(ex); return; }
-      const trg = t.closest("[data-ui~=menu]");
+      const trg = t.closest("[data-cherrie~=menu]");
       if (trg) return;
       const tr = t.closest("tr[data-key]");
       if (!tr || !openable(tr)) return;
@@ -651,14 +651,14 @@
 
     function onTbodyChange(e) {
       const cb = e.target;
-      if (!cb.matches || !cb.matches("td.ui-table__select input[type=checkbox]")) return;
+      if (!cb.matches || !cb.matches("td.cherrie-table__select input[type=checkbox]")) return;
       const key = cb.closest("tr").getAttribute("data-key");
       setSelected([key], cb.checked);
       emitSelect();
     }
     function onTheadChange(e) {
       const cb = e.target;
-      if (!cb.matches || !cb.matches("th.ui-table__select input[type=checkbox]")) return;
+      if (!cb.matches || !cb.matches("th.cherrie-table__select input[type=checkbox]")) return;
       const keys = pageRowObjs().map(r => r.key);
       setSelected(keys, cb.checked);
       emitSelect();
@@ -741,16 +741,16 @@
       setRowHeight(migrateRowTab(tab));
     }
     function setRowHeight(r) {
-      table.classList.remove("ui-table--compact", "ui-table--comfortable", "ui-table--single");
+      table.classList.remove("cherrie-table--compact", "cherrie-table--comfortable", "cherrie-table--single");
       if (ROW_HEIGHT[r]) ROW_HEIGHT[r].forEach(c => table.classList.add(c));
       syncSubTitles();
     }
     /* 「한 줄」에서 숨긴 보조 줄 글을 그 칸의 title 로 옮기고, 다른 탭으로 돌아오면 원래 title 을 되돌린다.
        전체 내용은 행을 열면 나오는 상세에도 있어야 한다(README). 새로 그린 행도 render 끝에서 다시 맞춘다 */
     function syncSubTitles() {
-      const single = table.classList.contains("ui-table--single");
+      const single = table.classList.contains("cherrie-table--single");
       Array.prototype.forEach.call(tbody.querySelectorAll("td, th"), cell => {
-        const subs = cell.querySelectorAll(".ui-table__sub");
+        const subs = cell.querySelectorAll(".cherrie-table__sub");
         if (single && subs.length) {
           if (!cell.hasAttribute("data-dt-title")) cell.setAttribute("data-dt-title", cell.getAttribute("title") || "");
           cell.title = Array.prototype.map.call(subs, s => clean(s.textContent)).filter(Boolean).join(" · ");
@@ -769,7 +769,7 @@
     const initSort = q1(thead, 'th[aria-sort="ascending"],th[aria-sort="descending"]');
     if (initSort && initSort.getAttribute("data-col")) st.sort = { key: initSort.getAttribute("data-col"), dir: initSort.getAttribute("aria-sort") };
     Array.prototype.forEach.call(root.querySelectorAll("[data-dt-columns]"), trg => {
-      const menu = Armatura.byId(trg.getAttribute("aria-controls"));
+      const menu = Cherrie.byId(trg.getAttribute("aria-controls"));
       if (!menu) return;
       Array.prototype.forEach.call(menu.querySelectorAll('[role="menuitemcheckbox"][aria-checked="false"]'), it => {
         if (it.getAttribute("data-value")) st.hiddenCols.add(it.getAttribute("data-value"));
@@ -801,8 +801,8 @@
     tbody.addEventListener("focusin", onTbodyFocus);
     tbody.addEventListener("change", onTbodyChange);
     root.addEventListener("click", onRootClick);
-    root.addEventListener("ui-menu:select", onMenuSelect);
-    root.addEventListener("ui-tabs:change", onRowHeight);
+    root.addEventListener("cherrie-menu:select", onMenuSelect);
+    root.addEventListener("cherrie-tabs:change", onRowHeight);
     if (searchInput) { searchInput.addEventListener("input", onSearchInput); searchInput.addEventListener("keydown", onSearchKey); }
     if (sizeSel) sizeSel.addEventListener("change", onSizeChange);
     // 부모 열 폭이 바뀌면(창 크기, 열 숨김, 행 바뀜) 짧은 열 잠금을 다시 재고, 펼친 하위 표의 열 폭을 다시 맞춘다
@@ -847,8 +847,8 @@
       tbody.removeEventListener("focusin", onTbodyFocus);
       tbody.removeEventListener("change", onTbodyChange);
       root.removeEventListener("click", onRootClick);
-      root.removeEventListener("ui-menu:select", onMenuSelect);
-      root.removeEventListener("ui-tabs:change", onRowHeight);
+      root.removeEventListener("cherrie-menu:select", onMenuSelect);
+      root.removeEventListener("cherrie-tabs:change", onRowHeight);
       if (searchInput) { searchInput.removeEventListener("input", onSearchInput); searchInput.removeEventListener("keydown", onSearchKey); }
       if (sizeSel) sizeSel.removeEventListener("change", onSizeChange);
       if (colRO) colRO.disconnect();
@@ -864,14 +864,14 @@
   }
 
   function get(idOrEl) {
-    const el = Armatura.byId(idOrEl);
+    const el = Cherrie.byId(idOrEl);
     if (!el) return null;
-    if (!el._dt) Armatura.init(el);
+    if (!el._dt) Cherrie.init(el);
     return el._dt || null;
   }
 
-  Armatura.register("datatable", setup);
-  Armatura.datatable = {
+  Cherrie.register("datatable", setup);
+  Cherrie.datatable = {
     setRows(el, html, opts) { const a = get(el); if (a) a.setRows(html, opts); },
     setLoading(el, on) { const a = get(el); if (a) a.setLoading(on); },
     getSelection(el) { const a = get(el); return a ? a.getSelection() : []; },

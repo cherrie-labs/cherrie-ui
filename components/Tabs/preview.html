@@ -9,49 +9,49 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-body { margin: 0; padding: var(--space-16); background: var(--bg); }
-.pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-.pv-col { display: grid; gap: var(--space-16); }
-.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
-.pv-set { display: grid; gap: var(--space-8); }
-.pv-stack { display: grid; gap: var(--space-24); }
-.pv-narrow { max-width: var(--bp-sm); margin-inline: auto; }
+body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+.pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
+.pv-col { display: grid; gap: var(--cherrie-space-16); }
+.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-12); }
+.pv-set { display: grid; gap: var(--cherrie-space-8); }
+.pv-stack { display: grid; gap: var(--cherrie-space-24); }
+.pv-narrow { max-width: var(--cherrie-bp-sm); margin-inline: auto; }
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
-  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Tabs.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-stack pv-narrow">
-  <section class="ui-tabs" data-ui="tabs" data-example="밑줄 탭">
+  <section class="cherrie-tabs" data-cherrie="tabs" data-example="밑줄 탭">
     <div class="pv-cap">밑줄 탭 — 누르거나 방향키 · Home · End로 옮긴다.</div>
-    <div class="ui-tabs__list" role="tablist" aria-label="프로젝트 보기">
-      <button type="button" class="ui-tabs__tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">개요</button>
-      <button type="button" class="ui-tabs__tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">작업 <span class="ui-badge ui-badge--count">12</span></button>
-      <button type="button" class="ui-tabs__tab" role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">멤버</button>
-      <button type="button" class="ui-tabs__tab" role="tab" id="t4" aria-selected="false" aria-controls="p4" tabindex="-1" disabled>결제</button>
+    <div class="cherrie-tabs__list" role="tablist" aria-label="프로젝트 보기">
+      <button type="button" class="cherrie-tabs__tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">개요</button>
+      <button type="button" class="cherrie-tabs__tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">작업 <span class="cherrie-badge cherrie-badge--count">12</span></button>
+      <button type="button" class="cherrie-tabs__tab" role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">멤버</button>
+      <button type="button" class="cherrie-tabs__tab" role="tab" id="t4" aria-selected="false" aria-controls="p4" tabindex="-1" disabled>결제</button>
     </div>
-    <div class="ui-tabs__panel" role="tabpanel" id="p1" aria-labelledby="t1">프로젝트의 진행 상황과 최근 활동을 한눈에 봅니다.</div>
-    <div class="ui-tabs__panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>열린 작업 12개가 있습니다.</div>
-    <div class="ui-tabs__panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>프로젝트에 참여한 사람을 관리합니다.</div>
-    <div class="ui-tabs__panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>결제 정보를 확인합니다.</div>
+    <div class="cherrie-tabs__panel" role="tabpanel" id="p1" aria-labelledby="t1">프로젝트의 진행 상황과 최근 활동을 한눈에 봅니다.</div>
+    <div class="cherrie-tabs__panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>열린 작업 12개가 있습니다.</div>
+    <div class="cherrie-tabs__panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>프로젝트에 참여한 사람을 관리합니다.</div>
+    <div class="cherrie-tabs__panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>결제 정보를 확인합니다.</div>
   </section>
 
-  <section class="ui-tabs ui-tabs--segmented" data-ui="tabs" id="pv-seg" data-example="분할 단추">
+  <section class="cherrie-tabs cherrie-tabs--segmented" data-cherrie="tabs" id="pv-seg" data-example="분할 단추">
     <div class="pv-cap">분할 단추 — 흰 알약이 미끄러진다.</div>
-    <div class="ui-tabs__list" role="tablist" aria-label="기간">
-      <button type="button" class="ui-tabs__tab" role="tab" id="s1" aria-selected="false" aria-controls="sp1" tabindex="-1">일</button>
-      <button type="button" class="ui-tabs__tab" role="tab" id="s2" aria-selected="true" aria-controls="sp1">주</button>
-      <button type="button" class="ui-tabs__tab" role="tab" id="s3" aria-selected="false" aria-controls="sp1" tabindex="-1">월</button>
+    <div class="cherrie-tabs__list" role="tablist" aria-label="기간">
+      <button type="button" class="cherrie-tabs__tab" role="tab" id="s1" aria-selected="false" aria-controls="sp1" tabindex="-1">일</button>
+      <button type="button" class="cherrie-tabs__tab" role="tab" id="s2" aria-selected="true" aria-controls="sp1">주</button>
+      <button type="button" class="cherrie-tabs__tab" role="tab" id="s3" aria-selected="false" aria-controls="sp1" tabindex="-1">월</button>
     </div>
-    <div class="ui-tabs__panel" role="tabpanel" id="sp1" aria-labelledby="s2">이번 주 방문자는 1,284명입니다.</div>
+    <div class="cherrie-tabs__panel" role="tabpanel" id="sp1" aria-labelledby="s2">이번 주 방문자는 1,284명입니다.</div>
   </section>
 </div>
 <script>const TEXT = { s1: '오늘 방문자는 187명입니다.', s2: '이번 주 방문자는 1,284명입니다.', s3: '이번 달 방문자는 5,902명입니다.' };
-document.getElementById('pv-seg').addEventListener('ui-tabs:change', e => {
+document.getElementById('pv-seg').addEventListener('cherrie-tabs:change', e => {
   document.getElementById('sp1').textContent = TEXT[e.detail.tab.id];
 });</script>
 </body>

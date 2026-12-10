@@ -303,11 +303,11 @@ def sample_link(word):
     return None
 
 
-UI_CLASS = re.compile(r"ui-[a-z0-9]+(?:-[a-z0-9]+)*(?:__[a-z0-9-]+)?(?:--[a-z0-9*-]+)?")
+UI_CLASS = re.compile(r"cherrie-[a-z0-9]+(?:-[a-z0-9]+)*(?:__[a-z0-9-]+)?(?:--[a-z0-9*-]+)?")
 
 
 def class_component(code, classes):
-    """글 속 코드의 ui- 클래스 → 부품 이름(build.py 검색 색인의 클래스 표). 정의된 클래스가 아니면 블록으로 찾는다."""
+    """글 속 코드의 cherrie- 클래스 → 부품 이름(build.py 검색 색인의 클래스 표). 정의된 클래스가 아니면 블록으로 찾는다."""
     exact = {c["name"]: c["component"] for c in classes}
     by_block = {}
     for c in classes:
@@ -336,7 +336,7 @@ def patterns(comp_names, classes):
             if n in comp_names:
                 if n not in comps:
                     comps.append(n)
-            elif n.startswith("ui-") or " ui-" in n or '"ui-' in n:
+            elif n.startswith("cherrie-") or " cherrie-" in n or '"cherrie-' in n:
                 comps += [c for c in class_component(n, classes) if c not in comps]
             elif n.startswith("Template") and (ROOT / "components" / n / "preview.html").exists() and n not in templates:
                 templates.append(n)
@@ -467,7 +467,7 @@ FOUNDATION_FLOW = {
             ("행을 훑고 고치는 업무 화면은 `compact`", None),
             ("본문 폭(`content-max` 1200)과 읽는 폭", "s-roles"),
             ("사이트 하나에 밀도 하나다.", "s-mix^"),
-            ("`compact` 사이트에서는 `ui-btn--sm`", "s-rows"),
+            ("`compact` 사이트에서는 `cherrie-btn--sm`", "s-rows"),
             ("768px 미만에서는 쪽 좌우 16", "s-narrow^"),
             ("제품 CSS가 역할 토큰 값을 다시 선언하지 않는다.", "s-roles"),
             ("띄운 화면은 `tools/capture/capture.mjs`의", "s-check"),
@@ -534,13 +534,13 @@ FOUNDATION_FLOW = {
         "titles": {"s-use": "마크업과 쓰는 법"},
         "place": [
             ("아이콘은 [Phosphor]", "lead"),
-            ("마크업은 `<i class=\"ui-icon\"", "s-use"),
+            ("마크업은 `<i class=\"cherrie-icon\"", "s-use"),
             ("굵기는 `regular`가 기본이다.", "s-grid^"),
             ("색은 글자색을 따르고", "s-grid^"),
             ("크기는 `icon-sm`(16px)", "s-size^"),
             ("다른 스택에서는 같은 아이콘을", "s-use"),
             ("체크박스의 체크 선, 단계 표시의 체크", "s-use"),
-            ("글자 없는 아이콘 단추(`ui-btn--icon`)", "s-use"),
+            ("글자 없는 아이콘 단추(`cherrie-btn--icon`)", "s-use"),
             ("로고와 마스코트는 뼈대에 없다.", "s-use"),
         ],
     },
@@ -757,13 +757,13 @@ def component_parts(name, titles):
 
 # 샘플 사이트의 겉 틀: 쪽 HTML 에 그 부품의 바깥 요소가 있는가. 둘 다 없으면 상단 막대(TopNav)다.
 # 상단 막대를 스크립트로 그리는 사이트가 많아 TopNav 는 남은 경우로 정한다. tools/capture/test-foundation-pages.mjs 가 띄운 쪽과 견준다
-SHELL_MARKS = (("AppShell", re.compile(r'class="ui-app-shell[\s"]')), ("page-shell", re.compile(r'class="ui-page-shell[\s"]')))
-PAGE_TAG = re.compile(r'<(?:main|div)\b[^>]*\bclass="(?:[^"]*\s)?ui-page(?:\s[^"]*)?"[^>]*>')
+SHELL_MARKS = (("AppShell", re.compile(r'class="cherrie-app-shell[\s"]')), ("page-shell", re.compile(r'class="cherrie-page-shell[\s"]')))
+PAGE_TAG = re.compile(r'<(?:main|div)\b[^>]*\bclass="(?:[^"]*\s)?cherrie-page(?:\s[^"]*)?"[^>]*>')
 
 
 def sample_sites():
     """샘플 모음의 사이트: examples/sample-site/README.md 「사이트」 표(폴더·사이트·분야)와, 쪽 HTML 마다
-    <html> 의 data-density·data-width, 쪽 틀(ui-page 의 data-frame, data-width="full"·"fill"), 겉 틀.
+    <html> 의 data-density·data-width, 쪽 틀(cherrie-page 의 data-frame, data-width="full"·"fill"), 겉 틀.
     샘플 묶음 첫 쪽(examples/sample-site/index.html)은 문서 사이트로 넘기는 쪽이라 표에 넣지 않는다."""
     rows = []
     text = (SAMPLES / "README.md").read_text()
@@ -792,7 +792,7 @@ def site_pages(d, files):
         narrow = bool(tag and re.search(r'data-width="narrow"', tag.group(0)))
         shell = next((n for n, rx in SHELL_MARKS if rx.search(t)), "TopNav")
         pages.append({"file": f, "title": page_title_of(t), "density": attr.get("data-density", ""), "width": attr.get("data-width", ""),
-                      "frame": frame, "full": full, "fill": fill, "narrow": narrow, "shell": shell, "aside": "ui-page__aside" in t})
+                      "frame": frame, "full": full, "fill": fill, "narrow": narrow, "shell": shell, "aside": "cherrie-page__aside" in t})
     first = pages[0] if pages else {}
     return {"density": first.get("density", ""), "pages": pages}
 

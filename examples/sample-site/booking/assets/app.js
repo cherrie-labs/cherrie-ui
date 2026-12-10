@@ -4,7 +4,7 @@
   const params = new URLSearchParams(location.search);
   const scenario = params.get("scenario") || "default";
 
-  function F() { return window.Armatura.format; }
+  function F() { return window.Cherrie.format; }
   function H() { return window.BookingData.helpers; }
 
   function esc(s) {
@@ -45,20 +45,20 @@
   }
   function photo(spec, alt, ratio) {
     const img = imageOf(spec);
-    const cls = `ui-aspect ui-aspect--${ratio || "4-3"}`;
+    const cls = `cherrie-aspect cherrie-aspect--${ratio || "4-3"}`;
     if (img) return `<div class="${cls}"><img src="${esc(img.src)}" alt="${esc(alt || img.alt || "")}" loading="lazy"></div>`;
-    return `<div class="${cls}" role="img" aria-label="${esc(alt ? `${alt} 사진 자리` : "사진 자리")}"><span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i></span></div>`;
+    return `<div class="${cls}" role="img" aria-label="${esc(alt ? `${alt} 사진 자리` : "사진 자리")}"><span class="cherrie-aspect__placeholder"><i class="cherrie-icon" data-icon="image"></i></span></div>`;
   }
   /* 진행자 아바타. 사진이 있으면 장식(alt="")이고 이름은 옆 글자가 말한다. */
   function avatar(host, size) {
     const img = host.photo == null ? null : imageOf({ set: "people", idx: host.photo });
-    const cls = `ui-avatar${size ? ` ui-avatar--${size}` : ""}`;
+    const cls = `cherrie-avatar${size ? ` cherrie-avatar--${size}` : ""}`;
     if (img) return `<span class="${cls}" aria-hidden="true"><img src="${esc(img.src)}" alt=""></span>`;
     return `<span class="${cls}" aria-hidden="true">${esc(host.name.charAt(0))}</span>`;
   }
 
   function badge(tone, text, dot) {
-    return `<span class="ui-badge${tone ? ` ui-badge--${tone}` : ""}">${dot !== false && tone ? '<span class="ui-badge__dot"></span>' : ""}${esc(text)}</span>`;
+    return `<span class="cherrie-badge${tone ? ` cherrie-badge--${tone}` : ""}">${dot !== false && tone ? '<span class="cherrie-badge__dot"></span>' : ""}${esc(text)}</span>`;
   }
   /* 남은 자리 낱말과 상태 색. 0 마감(중립), 1~2 마감 임박(warning), 그 밖 남음 */
   function seats(left) {
@@ -68,9 +68,9 @@
   }
 
   function emptyState(o) {
-    return `<section class="ui-empty${o.tone ? ` ui-empty--${o.tone}` : ""}${o.compact ? " ui-empty--compact" : ""}"${o.tone === "danger" ? ' role="alert"' : ""}><div class="ui-empty__mark"><i class="ui-icon" data-icon="${o.icon}" aria-hidden="true"></i></div><h3 class="ui-empty__title">${esc(o.title)}</h3>${o.text ? `<p class="ui-empty__text">${esc(o.text)}</p>` : ""}${o.action ? `<div class="ui-empty__actions">${o.action}</div>` : ""}</section>`;
+    return `<section class="cherrie-empty${o.tone ? ` cherrie-empty--${o.tone}` : ""}${o.compact ? " cherrie-empty--compact" : ""}"${o.tone === "danger" ? ' role="alert"' : ""}><div class="cherrie-empty__mark"><i class="cherrie-icon" data-icon="${o.icon}" aria-hidden="true"></i></div><h3 class="cherrie-empty__title">${esc(o.title)}</h3>${o.text ? `<p class="cherrie-empty__text">${esc(o.text)}</p>` : ""}${o.action ? `<div class="cherrie-empty__actions">${o.action}</div>` : ""}</section>`;
   }
-  function metaItem(k, v) { return `<div class="ui-metadata__item"><dt>${esc(k)}</dt><dd>${v}</dd></div>`; }
+  function metaItem(k, v) { return `<div class="cherrie-metadata__item"><dt>${esc(k)}</dt><dd>${v}</dd></div>`; }
 
   /* 화면 안 링크가 시나리오를 잃지 않게 한다 */
   function withScenario(href) {
@@ -87,7 +87,7 @@
   /* 화면을 띄우는 순서: 뼈대(불러오는 중) → 데이터 → render. 실패하면 오류 상자와 다시 시도 단추. */
   function boot(render, opts = {}) {
     function ready(fn) {
-      if (window.Armatura && document.readyState !== "loading") fn(); else window.addEventListener("DOMContentLoaded", fn);
+      if (window.Cherrie && document.readyState !== "loading") fn(); else window.addEventListener("DOMContentLoaded", fn);
     }
     ready(() => {
       const slot = document.getElementById("view");
@@ -103,9 +103,9 @@
         }, err => {
           slot.removeAttribute("aria-busy");
           /* 상태 화면 규칙: 쪽 제목은 정상 화면과 같게 두고, 불러오지 못한 내용 자리에만 오류를 둔다 */
-          slot.innerHTML = `<div class="ui-stack ui-stack--section">${opts.errorHeader || ""}${emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "예약 정보를 불러오지 못했습니다",
+          slot.innerHTML = `<div class="cherrie-stack cherrie-stack--section">${opts.errorHeader || ""}${emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "예약 정보를 불러오지 못했습니다",
   text: `${err.message} 잠시 뒤 다시 시도해 주세요.`,
-  action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' })}</div>`;
+  action: '<button type="button" class="cherrie-btn cherrie-btn--secondary" data-retry>다시 시도</button>' })}</div>`;
           slot.querySelector("[data-retry]").addEventListener("click", attempt);
         });
       }

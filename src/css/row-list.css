@@ -1,69 +1,69 @@
 /* RowList — 표처럼 열이 맞는 목록. 행이 subgrid 로 같은 열 폭을 나눠 쓰므로 제목이 두 줄이 돼도 옆 열이 위아래로 맞는다.
    열 정의는 --_cols(기본: 표식 28px · 제목 · 끝 칸). 값이 있는 열만 만든다 */
-.ui-row-list { --_cols: 28px minmax(0, 1fr) max-content; display: grid; gap: var(--space-8); min-width: 0; container: ui-row-list / inline-size; }
-.ui-row-list__head { margin: 0; font: var(--type-overline); letter-spacing: 0.06em; color: var(--text-3); }
-.ui-row-list__rows {
+.cherrie-row-list { --_cols: 28px minmax(0, 1fr) max-content; display: grid; gap: var(--cherrie-space-8); min-width: 0; container: cherrie-row-list / inline-size; }
+.cherrie-row-list__head { margin: 0; font: var(--cherrie-type-overline); letter-spacing: 0.06em; color: var(--cherrie-text-3); }
+.cherrie-row-list__rows {
   display: grid; grid-template-columns: var(--_cols); margin: 0; padding: 0; list-style: none;
-  border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden;
+  border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); background: var(--cherrie-surface); overflow: hidden;
 }
-.ui-row-list__row {
-  display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; column-gap: var(--space-16);
+.cherrie-row-list__row {
+  display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; column-gap: var(--cherrie-space-16);
   /* 높이 하한은 표 행과 같은 row-h(선 포함). 좌우는 pad-box-inline 이고, 왼쪽은 앞 표식 칸(28px 가운데 18px 원)의 빈 4px 만큼 덜어 원이 글자 시작선 가까이에 온다 */
-  min-height: var(--row-h); padding: var(--space-10) var(--pad-box-inline) var(--space-10) calc(var(--pad-box-inline) - var(--space-4)); border-bottom: 1px solid var(--border);
-  font: var(--type-body); color: var(--text); text-decoration: none;
+  min-height: var(--cherrie-row-h); padding: var(--cherrie-space-10) var(--cherrie-pad-box-inline) var(--cherrie-space-10) calc(var(--cherrie-pad-box-inline) - var(--cherrie-space-4)); border-bottom: 1px solid var(--cherrie-border);
+  font: var(--cherrie-type-body); color: var(--cherrie-text); text-decoration: none;
 }
-.ui-row-list__row { --control-h: var(--control-h-row); --control-icon: var(--control-h-row); }
-.ui-row-list__row:last-child { border-bottom: 0; }
-.ui-row-list__row[role="button"], a.ui-row-list__row { cursor: pointer; transition: background-color var(--duration-quick) var(--ease-smooth-out); }
+.cherrie-row-list__row { --cherrie-control-h: var(--cherrie-control-h-row); --cherrie-control-icon: var(--cherrie-control-h-row); }
+.cherrie-row-list__row:last-child { border-bottom: 0; }
+.cherrie-row-list__row[role="button"], a.cherrie-row-list__row { cursor: pointer; transition: background-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out); }
 @media (hover: hover) {
-  .ui-row-list__row[role="button"]:hover, a.ui-row-list__row:hover { background: var(--surface-hover); }
+  .cherrie-row-list__row[role="button"]:hover, a.cherrie-row-list__row:hover { background: var(--cherrie-surface-hover); }
 }
-.ui-row-list__row[role="button"]:active, a.ui-row-list__row:active { background: var(--surface-pressed); }
-.ui-row-list__row[aria-selected="true"] { background: var(--accent-soft); }
-.ui-row-list__row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.cherrie-row-list__row[role="button"]:active, a.cherrie-row-list__row:active { background: var(--cherrie-surface-pressed); }
+.cherrie-row-list__row[aria-selected="true"] { background: var(--cherrie-accent-soft); }
+.cherrie-row-list__row:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
 
 /* 앞 표식: 열린 일은 빈 원, 끝난 일은 채움 원 + 체크. 빈 원은 테두리가 곧 모양이라 Checkbox·Radio 와 같은 check-border(바탕과 3:1)다 */
-.ui-row-list__mark { position: relative; justify-self: center; width: 18px; height: 18px; border: 1.5px solid var(--check-border); border-radius: var(--radius-full); }
-.ui-row-list__row[data-state="done"] .ui-row-list__mark { border-color: var(--success-fill); background: var(--success-fill); }
-.ui-row-list__row[data-state="done"] .ui-row-list__mark::after {
-  content: ""; position: absolute; inset: 3px; background: var(--text-on-accent, #fff);
+.cherrie-row-list__mark { position: relative; justify-self: center; width: 18px; height: 18px; border: 1.5px solid var(--cherrie-check-border); border-radius: var(--cherrie-radius-full); }
+.cherrie-row-list__row[data-state="done"] .cherrie-row-list__mark { border-color: var(--cherrie-success-fill); background: var(--cherrie-success-fill); }
+.cherrie-row-list__row[data-state="done"] .cherrie-row-list__mark::after {
+  content: ""; position: absolute; inset: 3px; background: var(--cherrie-text-on-accent, #fff);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.ui-row-list__row[data-state="blocked"] .ui-row-list__mark { border-color: var(--danger-fill); }
+.cherrie-row-list__row[data-state="blocked"] .cherrie-row-list__mark { border-color: var(--cherrie-danger-fill); }
 
 /* 제목: 두 줄까지, 넘치면 자른다. 전체 제목은 행을 열면 나오는 상세에 둔다(title 말풍선에 두지 않는다). 끝난 일은 한 단계 옅게 */
-.ui-row-list__title { min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
-.ui-row-list__title small { display: block; font: var(--type-body-sm); color: var(--text-3); }
-.ui-row-list__row[data-state="done"] .ui-row-list__title { color: var(--text-2); }
+.cherrie-row-list__title { min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.cherrie-row-list__title small { display: block; font: var(--cherrie-type-body-sm); color: var(--cherrie-text-3); }
+.cherrie-row-list__row[data-state="done"] .cherrie-row-list__title { color: var(--cherrie-text-2); }
 
 /* 칸 */
-.ui-row-list__cell { min-width: 0; font: var(--type-body-sm); color: var(--text-2); white-space: nowrap; }
-.ui-row-list__cell--end { justify-self: end; display: inline-flex; align-items: baseline; gap: var(--space-6); font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-2); }
-.ui-row-list__cell--strong { font-weight: 600; color: var(--text); }
-.ui-row-list__cell--accent { font-weight: 600; color: var(--accent-text); }
-/* 분류: 색 점 + 낱말. 상태가 아니므로 차트 색(--_c: var(--data-1) …)을 쓴다 */
-.ui-row-list__kind { display: inline-flex; align-items: center; gap: var(--space-6); }
-.ui-row-list__kind::before { content: ""; width: 7px; height: 7px; border-radius: var(--radius-full); background: var(--_c, var(--text-3)); flex: none; }
+.cherrie-row-list__cell { min-width: 0; font: var(--cherrie-type-body-sm); color: var(--cherrie-text-2); white-space: nowrap; }
+.cherrie-row-list__cell--end { justify-self: end; display: inline-flex; align-items: baseline; gap: var(--cherrie-space-6); font: 500 var(--cherrie-type-body-sm-size)/var(--cherrie-type-body-sm-line) var(--cherrie-font-sans); font-variant-numeric: tabular-nums; color: var(--cherrie-text-2); }
+.cherrie-row-list__cell--strong { font-weight: 600; color: var(--cherrie-text); }
+.cherrie-row-list__cell--accent { font-weight: 600; color: var(--cherrie-accent-text); }
+/* 분류: 색 점 + 낱말. 상태가 아니므로 차트 색(--_c: var(--cherrie-data-1) …)을 쓴다 */
+.cherrie-row-list__kind { display: inline-flex; align-items: center; gap: var(--cherrie-space-6); }
+.cherrie-row-list__kind::before { content: ""; width: 7px; height: 7px; border-radius: var(--cherrie-radius-full); background: var(--_c, var(--cherrie-text-3)); flex: none; }
 /* 끝 칸 안의 작은 링크(PR 번호)는 행 클릭보다 먼저 받는다 */
-.ui-row-list__row a:not(.ui-row-list__row) { position: relative; z-index: 1; }
+.cherrie-row-list__row a:not(.cherrie-row-list__row) { position: relative; z-index: 1; }
 /* +n: 끝 칸 뒤의 따로 된 좁은 열. 끝 칸 안에 붙이면 그 줄만 날짜·번호가 밀려 열이 어긋난다(좁은 목록에서는 끝 칸 앞으로 간다) */
-.ui-row-list__more { margin-left: calc(-1 * var(--space-8)); font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-3); }
+.cherrie-row-list__more { margin-left: calc(-1 * var(--cherrie-space-8)); font: 500 var(--cherrie-type-body-sm-size)/var(--cherrie-type-body-sm-line) var(--cherrie-font-sans); font-variant-numeric: tabular-nums; color: var(--cherrie-text-3); }
 /* 좁은 목록(목록 폭 480px 미만 — 390px 휴대폰의 목록 폭 358px, 넓은 화면의 좁은 칸도 같다): 줄을 쌓는다.
    첫 줄은 표식 + 제목이 목록 폭을 다 쓰고, 둘째 줄에 나머지 칸(분류·날짜·번호)이 제목 시작선에서 한 줄로 선다. 끝 칸은 행 끝에 붙어 위아래 행끼리 맞는다.
    [data-collapse] 칸은 숨긴다. 목록이 컨테이너라 넓은 화면 안의 좁은 칸에서도 같은 모양이다 */
-@container ui-row-list (max-width: 479.98px) {
-  .ui-row-list__row { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-8); row-gap: var(--space-4); }
+@container cherrie-row-list (max-width: 479.98px) {
+  .cherrie-row-list__row { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--cherrie-space-8); row-gap: var(--cherrie-space-4); }
   /* 표식은 제목 첫 줄 가운데에 선다(제목이 두 줄이 돼도 두 줄 사이로 내려가지 않는다) */
-  .ui-row-list__mark { flex: none; width: 18px; align-self: flex-start; margin: calc((var(--type-body-line) - 18px) / 2) var(--space-6) 0 var(--space-4); }
-  .ui-row-list__title { flex: 1 1 calc(100% - 18px - var(--space-24)); }
-  .ui-row-list [data-collapse] { display: none; }
+  .cherrie-row-list__mark { flex: none; width: 18px; align-self: flex-start; margin: calc((var(--cherrie-type-body-line) - 18px) / 2) var(--cherrie-space-6) 0 var(--cherrie-space-4); }
+  .cherrie-row-list__title { flex: 1 1 calc(100% - 18px - var(--cherrie-space-24)); }
+  .cherrie-row-list [data-collapse] { display: none; }
   /* 둘째 줄 시작선: 제목 뒤에서 처음 보이는 칸(숨긴 [data-collapse] 칸은 세지 않는다)이 제목 시작선에 선다. 끝 칸과 +n 은 행 끝으로 간다 */
-  .ui-row-list__title ~ .ui-row-list__cell:not([data-collapse], .ui-row-list__cell--end, .ui-row-list__more) { margin-inline-start: calc(18px + var(--space-4) + var(--space-6) + var(--space-8)); }
-  .ui-row-list__title ~ .ui-row-list__cell:not([data-collapse]) ~ .ui-row-list__cell:not([data-collapse], .ui-row-list__cell--end, .ui-row-list__more) { margin-inline-start: 0; }
-  .ui-row-list__cell--end { order: 2; margin-inline-start: auto; }
+  .cherrie-row-list__title ~ .cherrie-row-list__cell:not([data-collapse], .cherrie-row-list__cell--end, .cherrie-row-list__more) { margin-inline-start: calc(18px + var(--cherrie-space-4) + var(--cherrie-space-6) + var(--cherrie-space-8)); }
+  .cherrie-row-list__title ~ .cherrie-row-list__cell:not([data-collapse]) ~ .cherrie-row-list__cell:not([data-collapse], .cherrie-row-list__cell--end, .cherrie-row-list__more) { margin-inline-start: 0; }
+  .cherrie-row-list__cell--end { order: 2; margin-inline-start: auto; }
   /* +n 은 끝 칸 앞에 선다. 끝 칸 뒤에 두면 +n 이 있는 줄만 끝 칸이 왼쪽으로 밀려 위아래 행의 끝선이 어긋난다 */
-  .ui-row-list__more:empty { display: none; }
-  .ui-row-list__more { order: 1; margin-left: auto; }
-  .ui-row-list__row:has(> .ui-row-list__more:not(:empty)) > .ui-row-list__cell--end { margin-inline-start: 0; }
+  .cherrie-row-list__more:empty { display: none; }
+  .cherrie-row-list__more { order: 1; margin-left: auto; }
+  .cherrie-row-list__row:has(> .cherrie-row-list__more:not(:empty)) > .cherrie-row-list__cell--end { margin-inline-start: 0; }
 }

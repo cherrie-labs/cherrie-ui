@@ -3,45 +3,45 @@
    대표색 #ae3ec9 → brand-50~900. tokens.css 다음에 불러온다. 바꾸는 값: 브랜드 색 · 글꼴 · 모서리 · 그림자. */
 
 :root, [data-theme="light"] {
-  --brand-50: oklch(97.5% 0.017 319);
-  --brand-100: oklch(94.0% 0.039 319);
-  --brand-200: oklch(87.0% 0.087 319);
-  --brand-300: oklch(77.0% 0.148 319);
-  --brand-400: oklch(60.8% 0.219 319);
-  --brand-500: oklch(59.0% 0.232 319);
-  --brand-600: oklch(51.0% 0.208 319);
-  --brand-700: oklch(44.0% 0.180 319);
-  --brand-800: oklch(36.0% 0.142 319);
-  --brand-900: oklch(28.0% 0.104 319);
-  --shadow-xs: 0 0 0 1px oklch(22% 0.01 319 / 0.08);
-  --shadow-sm: 0 0 0 1px oklch(22% 0.01 319 / 0.1);
-  --shadow-md: 0 0 0 1px oklch(22% 0.01 319 / 0.14), 0 2px 4px oklch(22% 0.01 319 / 0.06);
-  --shadow-lg: 0 0 0 1px oklch(22% 0.01 319 / 0.16), 0 4px 8px oklch(22% 0.01 319 / 0.08);
+  --cherrie-brand-50: oklch(97.5% 0.017 319);
+  --cherrie-brand-100: oklch(94.0% 0.039 319);
+  --cherrie-brand-200: oklch(87.0% 0.087 319);
+  --cherrie-brand-300: oklch(77.0% 0.148 319);
+  --cherrie-brand-400: oklch(60.8% 0.219 319);
+  --cherrie-brand-500: oklch(59.0% 0.232 319);
+  --cherrie-brand-600: oklch(51.0% 0.208 319);
+  --cherrie-brand-700: oklch(44.0% 0.180 319);
+  --cherrie-brand-800: oklch(36.0% 0.142 319);
+  --cherrie-brand-900: oklch(28.0% 0.104 319);
+  --cherrie-shadow-xs: 0 0 0 1px oklch(22% 0.01 319 / 0.08);
+  --cherrie-shadow-sm: 0 0 0 1px oklch(22% 0.01 319 / 0.1);
+  --cherrie-shadow-md: 0 0 0 1px oklch(22% 0.01 319 / 0.14), 0 2px 4px oklch(22% 0.01 319 / 0.06);
+  --cherrie-shadow-lg: 0 0 0 1px oklch(22% 0.01 319 / 0.16), 0 4px 8px oklch(22% 0.01 319 / 0.08);
 }
 
 [data-theme="dark"] {
-  --shadow-xs: 0 0 0 1px oklch(100% 0 0 / 0.08);
-  --shadow-sm: 0 0 0 1px oklch(100% 0 0 / 0.1);
-  --shadow-md: 0 0 0 1px oklch(100% 0 0 / 0.14), 0 2px 4px oklch(0% 0 0 / 0.4);
-  --shadow-lg: 0 0 0 1px oklch(100% 0 0 / 0.16), 0 4px 8px oklch(0% 0 0 / 0.5);
+  --cherrie-shadow-xs: 0 0 0 1px oklch(100% 0 0 / 0.08);
+  --cherrie-shadow-sm: 0 0 0 1px oklch(100% 0 0 / 0.1);
+  --cherrie-shadow-md: 0 0 0 1px oklch(100% 0 0 / 0.14), 0 2px 4px oklch(0% 0 0 / 0.4);
+  --cherrie-shadow-lg: 0 0 0 1px oklch(100% 0 0 / 0.16), 0 4px 8px oklch(0% 0 0 / 0.5);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --shadow-xs: 0 0 0 1px oklch(100% 0 0 / 0.08);
-    --shadow-sm: 0 0 0 1px oklch(100% 0 0 / 0.1);
-    --shadow-md: 0 0 0 1px oklch(100% 0 0 / 0.14), 0 2px 4px oklch(0% 0 0 / 0.4);
-    --shadow-lg: 0 0 0 1px oklch(100% 0 0 / 0.16), 0 4px 8px oklch(0% 0 0 / 0.5);
+    --cherrie-shadow-xs: 0 0 0 1px oklch(100% 0 0 / 0.08);
+    --cherrie-shadow-sm: 0 0 0 1px oklch(100% 0 0 / 0.1);
+    --cherrie-shadow-md: 0 0 0 1px oklch(100% 0 0 / 0.14), 0 2px 4px oklch(0% 0 0 / 0.4);
+    --cherrie-shadow-lg: 0 0 0 1px oklch(100% 0 0 / 0.16), 0 4px 8px oklch(0% 0 0 / 0.5);
   }
 }
 
 :root {
-  --font-sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-  --font-display: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-  --font-mono: ui-monospace, Menlo, Consolas, "Apple SD Gothic Neo", "Malgun Gothic", monospace;
-  --radius-xs: 3px;
-  --radius-sm: 5px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 10px;
+  --cherrie-font-sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --cherrie-font-display: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --cherrie-font-mono: ui-monospace, Menlo, Consolas, "Apple SD Gothic Neo", "Malgun Gothic", monospace;
+  --cherrie-radius-xs: 3px;
+  --cherrie-radius-sm: 5px;
+  --cherrie-radius-md: 6px;
+  --cherrie-radius-lg: 8px;
+  --cherrie-radius-xl: 10px;
 }

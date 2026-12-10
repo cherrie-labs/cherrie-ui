@@ -1,5 +1,5 @@
 /* Chart — 라이브러리 없이 그리는 인라인 SVG 차트. 막대(세로·가로, 묶음·누적·비율 누적), 선(면 채움 선택), 스파크라인.
-   Armatura.chart.render(el, spec) 와 선언형(요소에 data-ui="chart", 안의 JSON 스크립트 data-chart-spec 에 spec) 둘 다 된다.
+   Cherrie.chart.render(el, spec) 와 선언형(요소에 data-cherrie="chart", 안의 JSON 스크립트 data-chart-spec 에 spec) 둘 다 된다.
    색은 전부 CSS 변수(data-1~8, data-other)라 테마가 바뀌어도 다시 그리지 않는다. 데이터를 읽는 그림이라 움직이지 않는다.
    spec: { type: "bar"|"line"|"sparkline"|"share", title, subtitle, data: [...],
            x: { key, type: "time"|"category"|"linear", format, label },
@@ -120,7 +120,7 @@
     const f = spec.x && spec.x.format;
     const xt = (spec.x && spec.x.type) || "category";
     if (typeof f === "function") return String(f(v));
-    if (xt === "linear") return Armatura.format.compact(v, { locale: loc, trim: true });
+    if (xt === "linear") return Cherrie.format.compact(v, { locale: loc, trim: true });
     if (xt !== "time") return String(v);
     const d = parseDate(v);
     if (!d) return String(v);
@@ -147,7 +147,7 @@
     const cur = y.currency || (ko ? "KRW" : "USD");
     const pct = new Intl.NumberFormat(loc, { style: "percent", maximumFractionDigits: 1 });
     const plain = new Intl.NumberFormat(loc, { maximumFractionDigits: 2 });
-    function compact(v) { return Armatura.format.compact(v, { locale: loc, trim: true }); }
+    function compact(v) { return Cherrie.format.compact(v, { locale: loc, trim: true }); }
     function money(text, v) {
       if (cur === "KRW") return `${text}원`;
       try { return new Intl.NumberFormat(loc, { style: "currency", currency: cur, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 }).format(v).replace(/[\d.,\s]+/, "") + text; }
@@ -158,7 +158,7 @@
       exact(v) {
         if (v === null || v === undefined) return "—";
         if (kind === "percent") return pct.format(v);
-        if (kind === "currency") return cur === "KRW" ? Armatura.format.currency(v, "KRW") : money(plain.format(v), v);
+        if (kind === "currency") return cur === "KRW" ? Cherrie.format.currency(v, "KRW") : money(plain.format(v), v);
         return plain.format(v) + unit;
       },
       /* 줄인 값(툴팁·끝 라벨) */
@@ -229,7 +229,7 @@
 
   /* ── 인스턴스 ── */
   function create(root, spec) {
-    const id = `ui-chart-${++uid}`;
+    const id = `cherrie-chart-${++uid}`;
     let loc = spec.locale || (document.documentElement.lang || "ko");
     if (!/^[a-z]{2}/i.test(loc)) loc = "ko";
     const T = lang(loc);
@@ -248,47 +248,47 @@
 
     root.textContent = "";
     if (scriptNode) root.appendChild(scriptNode);
-    root.classList.add("ui-chart");
-    if (spark) root.classList.add("ui-chart--spark");
-    if (texture) root.classList.add("ui-chart--texture");
+    root.classList.add("cherrie-chart");
+    if (spark) root.classList.add("cherrie-chart--spark");
+    if (texture) root.classList.add("cherrie-chart--texture");
     root.setAttribute("data-chart-type", type);
     if (root.tagName !== "FIGURE") root.setAttribute("role", "figure");
 
     /* 머리: 제목과 차트/표 전환 */
     if (!spark) {
-      els.head = html("div", "ui-chart__head", root);
-      const titles = html("div", "ui-chart__titles", els.head);
-      if (spec.title) { els.title = html("div", "ui-chart__title", titles, spec.title); els.title.id = `${id}-t`; root.setAttribute("aria-labelledby", `${id}-t`); }
-      if (spec.subtitle) html("div", "ui-chart__subtitle", titles, spec.subtitle);
+      els.head = html("div", "cherrie-chart__head", root);
+      const titles = html("div", "cherrie-chart__titles", els.head);
+      if (spec.title) { els.title = html("div", "cherrie-chart__title", titles, spec.title); els.title.id = `${id}-t`; root.setAttribute("aria-labelledby", `${id}-t`); }
+      if (spec.subtitle) html("div", "cherrie-chart__subtitle", titles, spec.subtitle);
       if (spec.table !== false) buildSwitch();
       buildLegend();
     } else if (spec.title) {
       root.setAttribute("aria-label", spec.title);
     }
-    els.plot = html("div", "ui-chart__plot", root);
+    els.plot = html("div", "cherrie-chart__plot", root);
     els.plot.setAttribute("tabindex", "0");
     els.plot.setAttribute("role", "group");
     els.svg = svg("svg", { "aria-hidden": "true", focusable: "false" }, els.plot);
-    els.tip = html("div", "ui-chart__tip", els.plot);
+    els.tip = html("div", "cherrie-chart__tip", els.plot);
     els.tip.hidden = true;
     els.tip.setAttribute("aria-hidden", "true");
-    if (!spark) { els.tableWrap = html("div", "ui-chart__table", root); els.tableWrap.hidden = true; }
-    els.caption = html("div", "ui-sr-only", root);
+    if (!spark) { els.tableWrap = html("div", "cherrie-chart__table", root); els.tableWrap.hidden = true; }
+    els.caption = html("div", "cherrie-sr-only", root);
     els.caption.id = `${id}-c`;
-    els.live = html("div", "ui-sr-only", root);
+    els.live = html("div", "cherrie-sr-only", root);
     els.live.setAttribute("aria-live", "polite");
     els.plot.setAttribute("aria-describedby", `${id}-c`);
     els.plot.setAttribute("aria-label", (spec.title || (spark ? T.spark : T.chart)) + (spec.hover === false ? "" : `. ${T.key}`));
     els.caption.textContent = summary();
 
     function buildSwitch() {
-      const seg = html("div", "ui-segmented ui-segmented--sm ui-chart__switch", els.head);
-      seg.setAttribute("data-ui", "segmented");
+      const seg = html("div", "cherrie-segmented cherrie-segmented--sm cherrie-chart__switch", els.head);
+      seg.setAttribute("data-cherrie", "segmented");
       seg.setAttribute("role", "radiogroup");
       seg.setAttribute("aria-label", T.view);
       [["chart", T.chart], ["table", T.table]].forEach((p, i) => {
-        const lab = html("label", "ui-segmented__item", seg);
-        const inp = html("input", "ui-segmented__input", lab);
+        const lab = html("label", "cherrie-segmented__item", seg);
+        const inp = html("input", "cherrie-segmented__input", lab);
         inp.type = "radio"; inp.name = `${id}-view`; inp.value = p[0]; inp.checked = i === 0;
         html("span", "", lab, p[1]);
       });
@@ -300,20 +300,20 @@
 
     function buildLegend() {
       if (data.series.length < 2) return;
-      const lg = html("div", "ui-chart__legend", root);
+      const lg = html("div", "cherrie-chart__legend", root);
       lg.setAttribute("role", "group");
       lg.setAttribute("aria-label", T.legend);
       els.legend = lg;
       const kind = type === "line" ? "line" : "rect";
       data.series.forEach(s => {
-        const b = html("button", "ui-chart__legend-item", lg);
+        const b = html("button", "cherrie-chart__legend-item", lg);
         b.type = "button";
         b.setAttribute("aria-pressed", "true");
         b.setAttribute("data-c", s.color);
         b.setAttribute("data-key", s.key);
-        const k = html("span", `ui-chart__key ui-chart__key--${kind}`, b);
+        const k = html("span", `cherrie-chart__key cherrie-chart__key--${kind}`, b);
         k.setAttribute("aria-hidden", "true");
-        html("span", "ui-chart__legend-label", b, s.label);
+        html("span", "cherrie-chart__legend-label", b, s.label);
         b.addEventListener("click", e => { toggleSeries(s.key, e.shiftKey); });
       });
       syncLegend();
@@ -377,22 +377,22 @@
 
     /* ── 표 보기 ── */
     function buildTable() {
-      const wrap = html("div", `ui-table-wrap${data.rows.length > 12 ? " ui-table-wrap--scroll" : ""}`, els.tableWrap);
+      const wrap = html("div", `cherrie-table-wrap${data.rows.length > 12 ? " cherrie-table-wrap--scroll" : ""}`, els.tableWrap);
       if (data.rows.length > 12) wrap.style.setProperty("--_max", "320px");
-      const tb = html("table", "ui-table ui-table--compact", wrap);
-      const cap = html("caption", "ui-sr-only", tb, spec.title || T.chart);
+      const tb = html("table", "cherrie-table cherrie-table--compact", wrap);
+      const cap = html("caption", "cherrie-sr-only", tb, spec.title || T.chart);
       const thead = html("thead", "", tb), tr = html("tr", "", thead);
       const xl = (spec.x && spec.x.label) || (data.xtype === "time" ? T.dateHead : T.itemHead);
       const th = html("th", "", tr, xl); th.scope = "col";
-      data.series.forEach(s => { const h = html("th", "ui-table__num", tr, s.label); h.scope = "col"; });
-      if (stacked) { const ht = html("th", "ui-table__num", tr, T.total); ht.scope = "col"; }
+      data.series.forEach(s => { const h = html("th", "cherrie-table__num", tr, s.label); h.scope = "col"; });
+      if (stacked) { const ht = html("th", "cherrie-table__num", tr, T.total); ht.scope = "col"; }
       const tbody = html("tbody", "", tb);
       data.rows.forEach(r => {
         const row = html("tr", "", tbody);
-        html("td", "ui-table__primary", row, tipTitle(r));
+        html("td", "cherrie-table__primary", row, tipTitle(r));
         let sum = 0;
-        data.series.forEach(s => { const v = val(r, s); if (v !== null) sum += v; html("td", "ui-table__num", row, fmt.exact(v)); });
-        if (stacked) html("td", "ui-table__num", row, fmt.exact(sum));
+        data.series.forEach(s => { const v = val(r, s); if (v !== null) sum += v; html("td", "cherrie-table__num", row, fmt.exact(v)); });
+        if (stacked) html("td", "cherrie-table__num", row, fmt.exact(sum));
       });
     }
 
@@ -400,14 +400,14 @@
     function showTip(desc, anchor) {
       const tip = els.tip;
       tip.textContent = "";
-      if (desc.title) html("div", "ui-chart__tip-title", tip, desc.title);
+      if (desc.title) html("div", "cherrie-chart__tip-title", tip, desc.title);
       desc.rows.forEach(r => {
-        const row = html("div", `ui-chart__tip-row${r.strong ? " ui-chart__tip-row--on" : ""}`, tip);
-        const k = html("span", "ui-chart__tip-key", row);
+        const row = html("div", `cherrie-chart__tip-row${r.strong ? " cherrie-chart__tip-row--on" : ""}`, tip);
+        const k = html("span", "cherrie-chart__tip-key", row);
         k.setAttribute("data-c", r.color);
-        html("span", "ui-chart__tip-label", row, r.label);
-        const v = html("span", "ui-chart__tip-value", row, r.short);
-        if (r.exact && r.exact !== r.short) html("span", "ui-chart__tip-exact", v, r.exact);
+        html("span", "cherrie-chart__tip-label", row, r.label);
+        const v = html("span", "cherrie-chart__tip-value", row, r.short);
+        if (r.exact && r.exact !== r.short) html("span", "cherrie-chart__tip-exact", v, r.exact);
       });
       tip.hidden = false;
       const W = state.width;
@@ -480,7 +480,7 @@
       let H = spark ? (spec.height || 32) : (spec.height || 240);
       if (!data.rows.length || !vis.length) {
         ctx.H = H; state.height = H; sizeSvg(H);
-        const t = svg("text", { x: ctx.W / 2, y: H / 2, "text-anchor": "middle", class: "ui-chart__empty" }, svgEl); t.textContent = T.none;
+        const t = svg("text", { x: ctx.W / 2, y: H / 2, "text-anchor": "middle", class: "cherrie-chart__empty" }, svgEl); t.textContent = T.none;
         model = null;
         return;
       }
@@ -515,9 +515,9 @@
       if (!texture) return;
       const d = svg("defs", null, ctx.svg);
       data.series.forEach((s, i) => {
-        const p = svg("pattern", { id: `${id}-p${i}`, width: 7, height: 7, patternUnits: "userSpaceOnUse", patternTransform: `rotate(${i % 2 ? 135 : 45})`, "data-c": s.color, class: "ui-chart__pattern" }, d);
-        svg("rect", { width: 7, height: 7, class: "ui-chart__pattern-bg" }, p);
-        svg("line", { x1: 0, y1: 0, x2: 0, y2: 7, class: "ui-chart__pattern-ink" }, p);
+        const p = svg("pattern", { id: `${id}-p${i}`, width: 7, height: 7, patternUnits: "userSpaceOnUse", patternTransform: `rotate(${i % 2 ? 135 : 45})`, "data-c": s.color, class: "cherrie-chart__pattern" }, d);
+        svg("rect", { width: 7, height: 7, class: "cherrie-chart__pattern-bg" }, p);
+        svg("line", { x1: 0, y1: 0, x2: 0, y2: 7, class: "cherrie-chart__pattern-ink" }, p);
       });
     }
     function fillFor(s) { return texture ? `url(#${id}-p${s.idx})` : null; }
@@ -565,20 +565,20 @@
         if (data.xtype === "category") return left + i / (n - 1) * pw;
         return left + (xmax > xmin ? (rows[i].xv - xmin) / (xmax - xmin) : 0.5) * pw;
       }
-      const gGrid = svg("g", { class: "ui-chart__grid" }, s0);
-      const gAxis = svg("g", { class: "ui-chart__axis" }, s0);
+      const gGrid = svg("g", { class: "cherrie-chart__grid" }, s0);
+      const gAxis = svg("g", { class: "cherrie-chart__axis" }, s0);
       if (!spark) {
         ticks.forEach(t => {
           const yy = Math.round(py(t)) + 0.5;
-          svg("line", { x1: left, x2: left + pw, y1: yy, y2: yy, class: `ui-chart__gridline${(t === 0 || t === yscale.min) ? " ui-chart__gridline--base" : ""}` }, gGrid);
-          const tx = svg("text", { x: left - 8, y: yy, "text-anchor": "end", "dominant-baseline": "central", class: "ui-chart__tick" }, gAxis);
+          svg("line", { x1: left, x2: left + pw, y1: yy, y2: yy, class: `cherrie-chart__gridline${(t === 0 || t === yscale.min) ? " cherrie-chart__gridline--base" : ""}` }, gGrid);
+          const tx = svg("text", { x: left - 8, y: yy, "text-anchor": "end", "dominant-baseline": "central", class: "cherrie-chart__tick" }, gAxis);
           tx.textContent = fmt.tick(t);
         });
         /* x 눈금 */
         const xt = [];
         if (data.xtype === "linear") {
           const xn = niceTicks(xmin, xmax, Math.max(2, Math.floor(pw / 80)));
-          xn.ticks.forEach(t => { if (t >= xmin && t <= xmax) xt.push({ x: left + (xmax > xmin ? (t - xmin) / (xmax - xmin) : 0.5) * pw, text: Armatura.format.compact(t, { locale: loc, trim: true }) }); });
+          xn.ticks.forEach(t => { if (t >= xmin && t <= xmax) xt.push({ x: left + (xmax > xmin ? (t - xmin) / (xmax - xmin) : 0.5) * pw, text: Cherrie.format.compact(t, { locale: loc, trim: true }) }); });
         } else {
           const labels = rows.map(r => fmtX(spec, r.x, loc));
           let maxLW = 0; labels.forEach(l => { maxLW = Math.max(maxLW, textW(l, 11)); });
@@ -592,7 +592,7 @@
           const w = textW(t.text, 11);
           let anchor = "middle";
           if (t.x - w / 2 < 0) anchor = "start"; else if (t.x + w / 2 > W) anchor = "end";
-          const tx = svg("text", { x: t.x, y: H - bottom + 18, "text-anchor": anchor, class: "ui-chart__tick ui-chart__tick--x" }, gAxis);
+          const tx = svg("text", { x: t.x, y: H - bottom + 18, "text-anchor": anchor, class: "cherrie-chart__tick cherrie-chart__tick--x" }, gAxis);
           tx.textContent = t.text;
         });
       }
@@ -614,7 +614,7 @@
         segs.forEach(seg => {
           if (spec.area && seg.length > 1) {
             const ad = `M${r1(seg[0][0])} ${r1(baseY)}${seg.map(p => `L${r1(p[0])} ${r1(p[1])}`).join("")}L${r1(seg[seg.length - 1][0])} ${r1(baseY)}Z`;
-            svg("path", { d: ad, class: "ui-chart__area" }, g);
+            svg("path", { d: ad, class: "cherrie-chart__area" }, g);
           }
         });
         /* 끝나지 않은 구간은 바로 앞 확정 점부터 점선으로 잇는다 */
@@ -623,10 +623,10 @@
           const cut = s.role === "comparison" ? -1 : seg.findIndex(p => rows[p[2]].partial);
           const solid = cut < 0 ? seg : seg.slice(0, cut);
           const dashed = cut < 0 ? [] : seg.slice(Math.max(0, cut - 1));
-          if (solid.length > 1) svg("path", { d: pathOf(solid), class: "ui-chart__line" }, g);
-          if (dashed.length > 1) svg("path", { d: pathOf(dashed), class: "ui-chart__line ui-chart__mark--partial" }, g);
+          if (solid.length > 1) svg("path", { d: pathOf(solid), class: "cherrie-chart__line" }, g);
+          if (dashed.length > 1) svg("path", { d: pathOf(dashed), class: "cherrie-chart__line cherrie-chart__mark--partial" }, g);
         });
-        const dotCls = p => `ui-chart__dot${rows[p[2]].partial && s.role !== "comparison" ? " ui-chart__mark--partial" : ""}`;
+        const dotCls = p => `cherrie-chart__dot${rows[p[2]].partial && s.role !== "comparison" ? " cherrie-chart__mark--partial" : ""}`;
         if (showAllDots) segs.forEach(seg => { seg.forEach(p => { svg("circle", { cx: r1(p[0]), cy: r1(p[1]), r: 4, class: dotCls(p) }, g); }); });
         const lastSeg = segs[segs.length - 1];
         if (lastSeg) {
@@ -646,16 +646,16 @@
         if (ys[0] >= lo2) {
           state.endLabels = true;
           order.forEach((e, q) => {
-            const tx = svg("text", { x: e.x + 12, y: r1(ys[q]), "dominant-baseline": "central", class: "ui-chart__label" }, gMarks);
+            const tx = svg("text", { x: e.x + 12, y: r1(ys[q]), "dominant-baseline": "central", class: "cherrie-chart__label" }, gMarks);
             tx.textContent = truncate(e.s.label, 112, 12);
           });
         }
       }
       /* 십자선과 점 */
-      const cross = svg("line", { y1: top, y2: top + ph, class: "ui-chart__cross" }, s0);
+      const cross = svg("line", { y1: top, y2: top + ph, class: "cherrie-chart__cross" }, s0);
       cross.style.display = "none";
       const dots = svg("g", null, s0);
-      const hit = svg("rect", { x: left - 6, y: 0, width: pw + 12, height: H, fill: "transparent", class: "ui-chart__hit" }, s0);
+      const hit = svg("rect", { x: left - 6, y: 0, width: pw + 12, height: H, fill: "transparent", class: "cherrie-chart__hit" }, s0);
       function nearest(clientX) {
         const box = els.svg.getBoundingClientRect();
         const mx = clientX - box.left;
@@ -676,7 +676,7 @@
           vis.forEach(s => {
             const v = val(rows[i], s);
             if (v === null) return;
-            const c = svg("circle", { cx: r1(px(i)), cy: r1(py(v)), r: 4, class: "ui-chart__dot", "data-c": s.color }, dots);
+            const c = svg("circle", { cx: r1(px(i)), cy: r1(py(v)), r: 4, class: "cherrie-chart__dot", "data-c": s.color }, dots);
           });
         },
         clear() { cross.style.display = "none"; dots.textContent = ""; },
@@ -722,10 +722,10 @@
       const noteOf = i => { const raw = rows[i].raw; return raw && raw.note ? { text: ` · ${raw.note}`, tone: raw.tone } : null; };
       const labelW = i => { const nt = noteOf(i); return textW(labelOf(i), 12) + (nt ? Math.ceil(textW(nt.text, 12) * 1.05) : 0); };
       function putLabel(parent, attrs, i) {
-        const t = svg("text", { ...attrs, class: "ui-chart__label" }, parent);
+        const t = svg("text", { ...attrs, class: "cherrie-chart__label" }, parent);
         t.textContent = labelOf(i);
         const nt = noteOf(i);
-        if (nt) svg("tspan", { class: `ui-chart__note${nt.tone ? ` ui-chart__note--${nt.tone}` : ""}` }, t).textContent = nt.text;
+        if (nt) svg("tspan", { class: `cherrie-chart__note${nt.tone ? ` cherrie-chart__note--${nt.tone}` : ""}` }, t).textContent = nt.text;
         return t;
       }
       /* 좁은 가로 막대: 축 없이 행마다 이름·값 한 줄 + 폭 전체 막대 */
@@ -770,20 +770,20 @@
         cuts.forEach(b => { if (b.y0 > y) svg("line", { x1: p, x2: p, y1: y, y2: b.y0, class: cls }, gGrid); y = Math.max(y, b.y1); });
         if (y < top + ph) svg("line", { x1: p, x2: p, y1: y, y2: top + ph, class: cls }, gGrid);
       }
-      const gGrid = svg("g", { class: "ui-chart__grid" }, s0);
-      const gAxis = svg("g", { class: "ui-chart__axis" }, s0);
+      const gGrid = svg("g", { class: "cherrie-chart__grid" }, s0);
+      const gAxis = svg("g", { class: "cherrie-chart__axis" }, s0);
       if (!rowMode) nt.ticks.forEach(t => {
         const p = Math.round(vpx(t)) + 0.5;
         const base = t === 0;
-        if (hor) vline(p, `ui-chart__gridline${base ? " ui-chart__gridline--base" : ""}`);
-        else svg("line", { x1: left, x2: left + pw, y1: p, y2: p, class: `ui-chart__gridline${base ? " ui-chart__gridline--base" : ""}` }, gGrid);
+        if (hor) vline(p, `cherrie-chart__gridline${base ? " cherrie-chart__gridline--base" : ""}`);
+        else svg("line", { x1: left, x2: left + pw, y1: p, y2: p, class: `cherrie-chart__gridline${base ? " cherrie-chart__gridline--base" : ""}` }, gGrid);
         const txt = pctMode ? fmt.share(t) : fmt.tick(t);
         if (hor) {
           const w = textW(txt, 11);
           let anchor = "middle";
           if (p - w / 2 < 0) anchor = "start"; else if (p + w / 2 > W) anchor = "end";
-          svg("text", { x: p, y: H - bottom + 18, "text-anchor": anchor, class: "ui-chart__tick" }, gAxis).textContent = txt;
-        } else svg("text", { x: left - 8, y: p, "text-anchor": "end", "dominant-baseline": "central", class: "ui-chart__tick" }, gAxis).textContent = txt;
+          svg("text", { x: p, y: H - bottom + 18, "text-anchor": anchor, class: "cherrie-chart__tick" }, gAxis).textContent = txt;
+        } else svg("text", { x: left - 8, y: p, "text-anchor": "end", "dominant-baseline": "central", class: "cherrie-chart__tick" }, gAxis).textContent = txt;
       });
       /* 범주 라벨: 회전 없이 줄임·건너뜀 */
       /* 좁은 판(그림 폭 400px 미만)은 x 축 눈금을 5개 이하로 솎는다. 마지막(오늘) 눈금이 남게 끝에서부터 센다. 막대는 모두 그린다 */
@@ -794,7 +794,7 @@
         if ((thinX ? n - 1 - i : i) % every) return;
         const center = bandStart + bandLen * (i + 0.5);
         if (hor) {
-          const t = svg("text", { x: left - 10, y: center, "text-anchor": "end", "dominant-baseline": "central", class: "ui-chart__tick ui-chart__tick--cat" }, gAxis);
+          const t = svg("text", { x: left - 10, y: center, "text-anchor": "end", "dominant-baseline": "central", class: "cherrie-chart__tick cherrie-chart__tick--cat" }, gAxis);
           const tt = truncate(c, left - 10, 12); t.textContent = tt;
         } else {
           const avail = bandLen * every - 6;
@@ -802,7 +802,7 @@
           /* 양 끝 눈금 글자가 그림 밖(쪽 여백)으로 넘치면 끝에 붙여 정렬한다 */
           const half = textW(vt, 12) / 2;
           const edge = center + half > W ? { x: W, a: "end" } : center - half < 0 ? { x: 0, a: "start" } : { x: center, a: "middle" };
-          const node = svg("text", { x: edge.x, y: H - bottom + 18, "text-anchor": edge.a, class: "ui-chart__tick ui-chart__tick--x" }, gAxis);
+          const node = svg("text", { x: edge.x, y: H - bottom + 18, "text-anchor": edge.a, class: "cherrie-chart__tick cherrie-chart__tick--x" }, gAxis);
           node.textContent = vt;
         }
       });
@@ -820,7 +820,7 @@
       }
       function endSide(pos) { return hor ? (pos ? "right" : "left") : (pos ? "top" : "bottom"); }
       function mkBar(parent, rc, s, end, partial, color) {
-        const p = svg("path", { d: barPath(r1(rc.x), r1(rc.y), r1(rc.w), r1(rc.h), R, end), class: `ui-chart__bar${partial ? " ui-chart__mark--partial" : ""}${thin ? " is-thin" : ""}`, "data-c": color || s.color }, parent);
+        const p = svg("path", { d: barPath(r1(rc.x), r1(rc.y), r1(rc.w), r1(rc.h), R, end), class: `cherrie-chart__bar${partial ? " cherrie-chart__mark--partial" : ""}${thin ? " is-thin" : ""}`, "data-c": color || s.color }, parent);
         const f = fillFor(s); if (f) p.style.fill = f;
         return p;
       }
@@ -841,7 +841,7 @@
           const color = r.highlight && data.series.length === 1 ? "key" : s.color;
           const entry = { band: bi, si: 0, s, v, color, nodes: [] };
           const vw = v !== null ? labelW(bi) : 0;
-          const name = svg("text", { x: 0, y: cy, "dominant-baseline": "central", class: "ui-chart__tick ui-chart__tick--cat" }, gAxis);
+          const name = svg("text", { x: 0, y: cy, "dominant-baseline": "central", class: "cherrie-chart__tick cherrie-chart__tick--cat" }, gAxis);
           const nm = truncate(cats[bi], Math.max(24, W - vw - 12), 12);
           name.textContent = nm;
           if (v !== null) putLabel(gMarks, { x: W, y: cy, "text-anchor": "end", "dominant-baseline": "central" }, bi);
@@ -852,7 +852,7 @@
             entry.tip = { x: rc.x + rc.w, y: rc.y + rc.h / 2 };
           } else entry.tip = { x: 0, y: y + ROW_NAME + 4 + ROW_BAR / 2 };
           ents.push(entry);
-          svg("rect", { x: 0, y: r1(y), width: W, height: ROW_STEP - ROW_GAP, fill: "transparent", class: "ui-chart__hit", "data-i": ents.length - 1 }, gHit);
+          svg("rect", { x: 0, y: r1(y), width: W, height: ROW_STEP - ROW_GAP, fill: "transparent", class: "cherrie-chart__hit", "data-i": ents.length - 1 }, gHit);
         });
       } else if (!stackMode) {
         const m = vis.length;
@@ -878,7 +878,7 @@
             /* 눌리는 곳: 막대 한 칸을 표시보다 넓게, 값 방향은 판 전체 */
             const slot = bandLen / m, hp = bandStart + bandLen * bi + si * slot;
             const hr = hor ? { x: left, y: hp, w: pw, h: slot } : { x: hp, y: top, w: slot, h: ph };
-            const h = svg("rect", { x: r1(hr.x), y: r1(hr.y), width: r1(hr.w), height: r1(hr.h), fill: "transparent", class: "ui-chart__hit", "data-i": ents.length - 1 }, gHit);
+            const h = svg("rect", { x: r1(hr.x), y: r1(hr.y), width: r1(hr.w), height: r1(hr.h), fill: "transparent", class: "cherrie-chart__hit", "data-i": ents.length - 1 }, gHit);
           });
         });
         /* 끝 라벨(막대 하나일 때만) */
@@ -927,7 +927,7 @@
           const endPx = vpx(pctMode ? 1 : tot.pos);
           entry.tip = hor ? { x: Math.min(endPx, left + pw), y: by + hh / 2 } : { x: bx + hw / 2, y: pctMode ? top : vpx(tot.pos) };
           ents.push(entry);
-          svg("rect", { x: r1(bx), y: r1(by), width: r1(hw), height: r1(hh), fill: "transparent", class: "ui-chart__hit", "data-i": ents.length - 1 }, gHit);
+          svg("rect", { x: r1(bx), y: r1(by), width: r1(hw), height: r1(hh), fill: "transparent", class: "cherrie-chart__hit", "data-i": ents.length - 1 }, gHit);
           if (wantLabels && !pctMode && tot.pos > 0) {
             const txt = labelOf(bi), w = textW(txt, 12);
             if (hor) { const tx = vpx(tot.pos) + 8; if (tx + labelW(bi) <= W) putLabel(gMarks, { x: tx, y: by + hh / 2, "dominant-baseline": "central" }, bi); }
@@ -1010,19 +1010,19 @@
   }
 
   function render(el, spec) {
-    el = Armatura.byId(el);
+    el = Cherrie.byId(el);
     if (!el) return null;
     const old = inst.get(el);
     if (old) old.destroy();
-    el.classList.remove("ui-chart--spark", "ui-chart--texture");
+    el.classList.remove("cherrie-chart--spark", "cherrie-chart--texture");
     const h = create(el, spec || {});
     inst.set(el, h);
-    /* 명령형으로 그린 차트(data-ui 없음)도 요소가 문서에서 빠지면 크기 감시를 멈추고, 다시 붙으면 다시 건다.
-       data-ui 차트는 등록된 정리 함수와 setup 이 맡는다 */
-    if (!el.matches('[data-ui~="chart"]') && Armatura.onRemove) {
+    /* 명령형으로 그린 차트(data-cherrie 없음)도 요소가 문서에서 빠지면 크기 감시를 멈추고, 다시 붙으면 다시 건다.
+       data-cherrie 차트는 등록된 정리 함수와 setup 이 맡는다 */
+    if (!el.matches('[data-cherrie~="chart"]') && Cherrie.onRemove) {
       let off = null;
       const watch = () => {
-        off = Armatura.onRemove(el, () => {
+        off = Cherrie.onRemove(el, () => {
           if (inst.get(el) !== h) return undefined;
           h.pause();
           return () => { if (inst.get(el) === h) { h.resume(); watch(); } };
@@ -1035,25 +1035,25 @@
     return h;
   }
   function update(el, patch) {
-    el = Armatura.byId(el);
+    el = Cherrie.byId(el);
     const h = el && inst.get(el);
     return h ? h.update(patch || {}) : null;
   }
 
-  Armatura.register("chart", el => {
+  Cherrie.register("chart", el => {
     const node = el.querySelector("script[data-chart-spec]");
     let spec = null;
     if (node) {
       try { spec = JSON.parse(node.textContent); }
-      catch (e) { if (window.console) console.error("Armatura.chart: spec JSON 을 읽지 못했다", e); }
+      catch (e) { if (window.console) console.error("Cherrie.chart: spec JSON 을 읽지 못했다", e); }
     }
     // 떼었다 다시 붙은 차트는 그려 둔 차트(update 로 바꾼 spec 포함)의 크기 감시만 다시 건다. 원문 spec 으로 되돌리지 않는다
     const drawn = inst.get(el);
     if (drawn) drawn.resume();
     else if (spec) render(el, spec);
-    // 원문 없이 data-ui 만 단 차트는 스크립트가 Armatura.chart.render 로 그린다. 그 차트도 요소가 빠지면 여기서 감시를 멈춘다
+    // 원문 없이 data-cherrie 만 단 차트는 스크립트가 Cherrie.chart.render 로 그린다. 그 차트도 요소가 빠지면 여기서 감시를 멈춘다
     return () => { const h = inst.get(el); if (h) h.pause(); };
   });
 
-  Armatura.chart = { render, update, niceTicks };
+  Cherrie.chart = { render, update, niceTicks };
 })();

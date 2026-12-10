@@ -37,7 +37,7 @@ async function open(url, { width = 1440, theme = 'light' } = {}) {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(`${origin}/${url}`, { waitUntil: 'load' });
-  await page.waitForFunction(() => !document.querySelector('#view .ui-skeleton'), null, { timeout: 10000 });
+  await page.waitForFunction(() => !document.querySelector('#view .cherrie-skeleton'), null, { timeout: 10000 });
   await page.waitForTimeout(300);
   page.done = async () => { assert.deepEqual(errors, [], `${url} 스크립트 오류`); await context.close(); };
   return page;
@@ -67,15 +67,15 @@ try {
         const D = window.SystemData;
         const imgs = [...document.querySelectorAll('.app-tpl img')];
         const cards = [...document.querySelectorAll('.app-tpl')];
-        const tabs = [...document.querySelectorAll('.ui-tabs__tab')];
-        const foot = [...document.querySelectorAll('.app-tpl .ui-card__foot .ui-btn')].map(b => b.getBoundingClientRect().height);
+        const tabs = [...document.querySelectorAll('.cherrie-tabs__tab')];
+        const foot = [...document.querySelectorAll('.app-tpl .cherrie-card__foot .cherrie-btn')].map(b => b.getBoundingClientRect().height);
         return {
           over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           expected: D.templates.length, cards: cards.length, thumbs: D.templates.filter(t => t.thumb).length,
           imgs: imgs.length, lazy: imgs.filter(i => i.loading !== 'eager').length,
           broken: imgs.filter(i => !i.naturalWidth).map(i => i.getAttribute('src')),
           theme: imgs.every(i => i.getAttribute('src').endsWith(`-${document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')}.jpg`)),
-          placeholders: document.querySelectorAll('.app-tpl .ui-aspect__placeholder').length,
+          placeholders: document.querySelectorAll('.app-tpl .cherrie-aspect__placeholder').length,
           tabs: tabs.map(t => t.getAttribute('data-category')), cats: ['all', ...D.templateCategories.map(c => c.id)],
           tabH: Math.min(...tabs.map(t => t.getBoundingClientRect().height)),
           // 한 줄의 카드 수는 첫 줄 카드 수다(덜 찬 마지막 줄은 가운데로 밀려 왼쪽 자리가 다르다)
@@ -84,8 +84,8 @@ try {
           link: Math.min(...[...document.querySelectorAll('.app-tpl__link')].map(a => a.getBoundingClientRect().height)),
           thumbW: Math.min(...[...document.querySelectorAll('.app-tpl__thumb')].map(a => a.getBoundingClientRect().width)),
           heads: [...document.querySelectorAll('#main :is(h1, h2, h3, h4)')].map(h => +h.tagName[1]),
-          titleTag: [...new Set(cards.map(c => c.querySelector('.ui-card__title').tagName))],
-          titles: cards.map(c => c.querySelector('.ui-card__title').textContent), labels: D.templates.map(t => t.label),
+          titleTag: [...new Set(cards.map(c => c.querySelector('.cherrie-card__title').tagName))],
+          titles: cards.map(c => c.querySelector('.cherrie-card__title').textContent), labels: D.templates.map(t => t.label),
         };
       });
       assert.equal(r.over, 0, `${where} 가로 넘침`);
@@ -118,25 +118,25 @@ try {
   // 분류 탭: 누르면 그 분류만 남고 주소에 ?category= 가 붙는다. 「전체」로 돌아오면 다 보인다
   let page = await open('examples/sample-site/system/templates.html');
   const cat = await page.evaluate(() => window.SystemData.templateCategories.slice(-1)[0]);
-  await page.click(`.ui-tabs__tab[data-category="${cat.id}"]`);
+  await page.click(`.cherrie-tabs__tab[data-category="${cat.id}"]`);
   await page.waitForTimeout(150);
   let shown = await page.evaluate(() => [...document.querySelectorAll('.app-tpl')].filter(c => !c.hidden).map(c => c.getAttribute('data-category')));
   assert.equal(shown.length, cat.count, `「${cat.label}」 탭 카드 수`);
   assert(shown.every(c => c === cat.id), '다른 분류 카드가 남았다');
   assert.equal(new URL(page.url()).searchParams.get('category'), cat.id, '주소의 category');
-  await page.click('.ui-tabs__tab[data-category="all"]');
+  await page.click('.cherrie-tabs__tab[data-category="all"]');
   await page.waitForTimeout(150);
   shown = await page.evaluate(() => [...document.querySelectorAll('.app-tpl')].filter(c => !c.hidden).length);
   assert.equal(shown, await page.evaluate(() => window.SystemData.templates.length), '전체 탭');
   // 왼쪽 탐색: 템플릿 구역의 묶음만 있다. 아이콘 달린 「전체 목록」이 지금 쪽이고, 분류 묶음이 견본이 있는 분류 수만큼 있다.
   // 구역 이름은 위 막대가 말하므로 탐색 묶음 제목을 두지 않는다
   const nav = await page.evaluate(() => {
-    const side = document.querySelector('.ui-page-shell__nav');
+    const side = document.querySelector('.cherrie-page-shell__nav');
     const cur = side.querySelector('a[aria-current="page"]');
-    return { href: cur && cur.getAttribute('href'), icon: !!(cur && cur.querySelector('.ui-icon[data-icon]')),
+    return { href: cur && cur.getAttribute('href'), icon: !!(cur && cur.querySelector('.cherrie-icon[data-icon]')),
       groups: side.querySelectorAll('[aria-controls^="s-tc-"]').length, cats: window.SystemData.templateCategories.length,
-      title: [...side.querySelectorAll('.ui-sidebar__group-title')].map(t => t.textContent),
-      section: (document.querySelector('.ui-top-nav__links [aria-current]') || {}).textContent,
+      title: [...side.querySelectorAll('.cherrie-sidebar__group-title')].map(t => t.textContent),
+      section: (document.querySelector('.cherrie-top-nav__links [aria-current]') || {}).textContent,
       others: side.querySelectorAll('a[href^="components.html"], a[href^="index.html"], a[href^="themes.html"]').length };
   });
   assert.equal(nav.href, 'templates.html', '왼쪽 탐색의 지금 쪽');
@@ -153,8 +153,8 @@ try {
   for (const width of [1440, 700, 390]) {
     page = await open(`examples/sample-site/system/templates.html?category=${cat.id}`, { width });
     const t = await page.evaluate(() => {
-      const list = document.querySelector('.ui-tabs__list').getBoundingClientRect();
-      const tab = document.querySelector('.ui-tabs__tab[aria-selected="true"]');
+      const list = document.querySelector('.cherrie-tabs__list').getBoundingClientRect();
+      const tab = document.querySelector('.cherrie-tabs__tab[aria-selected="true"]');
       const r = tab.getBoundingClientRect();
       return { id: tab.getAttribute('data-category'), inside: r.left >= list.left - 0.5 && r.right <= list.right + 0.5, scrollY: window.scrollY };
     });
@@ -170,13 +170,13 @@ try {
   const first = await (async () => { const p = await open('examples/sample-site/system/templates.html'); const n = await p.evaluate(() => window.SystemData.templates[0]); await p.done(); return n; })();
   page = await open(`examples/sample-site/system/component.html?name=${first.name}`);
   const d = await page.evaluate(() => ({
-    crumb: document.querySelector('.ui-breadcrumb__link').textContent, crumbHref: document.querySelector('.ui-breadcrumb__link').getAttribute('href'),
-    tag: document.querySelector('.ui-page-header__row .ui-tag').getAttribute('href'),
+    crumb: document.querySelector('.cherrie-breadcrumb__link').textContent, crumbHref: document.querySelector('.cherrie-breadcrumb__link').getAttribute('href'),
+    tag: document.querySelector('.cherrie-page-header__row .cherrie-tag').getAttribute('href'),
     api: !!document.getElementById('s-api'), usage: !!document.getElementById('s-usage'), overview: !!document.getElementById('s-overview'),
-    open: !!document.querySelector('.ui-page-shell__nav [aria-controls^="s-tc-"][aria-expanded="true"]'),
-    cur: (document.querySelector('.ui-page-shell__nav a[aria-current="page"]') || {}).textContent,
-    section: (document.querySelector('.ui-top-nav__links [aria-current]') || {}).textContent,
-    h1: document.querySelector('#main h1').textContent, current: document.querySelector('.ui-breadcrumb__current').textContent, title: document.title,
+    open: !!document.querySelector('.cherrie-page-shell__nav [aria-controls^="s-tc-"][aria-expanded="true"]'),
+    cur: (document.querySelector('.cherrie-page-shell__nav a[aria-current="page"]') || {}).textContent,
+    section: (document.querySelector('.cherrie-top-nav__links [aria-current]') || {}).textContent,
+    h1: document.querySelector('#main h1').textContent, current: document.querySelector('.cherrie-breadcrumb__current').textContent, title: document.title,
   }));
   assert.equal(d.h1, first.label, '상세 제목은 「Template」을 뗀 이름');
   assert.equal(d.current, first.label, '상세 경로의 지금 쪽 이름');
@@ -213,7 +213,7 @@ try {
       heads: [...document.querySelectorAll('#main :is(h1, h2, h3, h4)')].map(h => +h.tagName[1]),
       docUses: (window.SystemComponentDocs[new URLSearchParams(location.search).get('name')] || {}).related.length,
       // 쪽 머리·예시 틀 제목·사이드 지금 쪽에 보이는 이름(README 본문 글은 원문 그대로라 보지 않는다)
-      shownNames: [...document.querySelectorAll('.ui-page-header, .ui-example__title, .ui-page-shell__nav [aria-current="page"]')].map(e => e.textContent).join(' | '),
+      shownNames: [...document.querySelectorAll('.cherrie-page-header, .cherrie-example__title, .cherrie-page-shell__nav [aria-current="page"]')].map(e => e.textContent).join(' | '),
     }));
     assert(!/Template[A-Z]/.test(s.shownNames), `${t} 화면에 보이는 이름에 Template 접두어: ${s.shownNames}`);
     assert(s.ids.includes('s-do'), `${t} 「바꿔 쓸 때 지킬 것」 절`);
@@ -231,7 +231,7 @@ try {
   const viewer = () => document.getElementById('tpl-viewer');
   const viewerState = () => {
     const dlg = document.getElementById('tpl-viewer');
-    const box = dlg.querySelector('.ui-dialog').getBoundingClientRect();
+    const box = dlg.querySelector('.cherrie-dialog').getBoundingClientRect();
     const vw = document.documentElement.clientWidth, vh = innerHeight;
     const frame = dlg.querySelector('iframe');
     let theme = null;
@@ -241,12 +241,12 @@ try {
       frameTitle: frame.title, src: frame.getAttribute('src'), hash: location.hash, path: location.pathname,
       newTab: [dlg.querySelector('[data-tv-newtab]').getAttribute('target'), dlg.querySelector('[data-tv-newtab]').getAttribute('href')],
       play: dlg.querySelector('[data-tv-play]').getAttribute('href'),
-      head: dlg.querySelector('.ui-dialog__head').textContent,
+      head: dlg.querySelector('.cherrie-dialog__head').textContent,
       width: dlg.querySelector('[data-tv="width"] input:checked').value,
       screenW: dlg.querySelector('.app-tpl-view__screen').getBoundingClientRect().width,
       stageW: dlg.querySelector('.app-tpl-view__stage').getBoundingClientRect().width,
       theme, focusIn: dlg.contains(document.activeElement), over: document.documentElement.scrollWidth - vw,
-      minHit: Math.min(...[...dlg.querySelectorAll('.ui-dialog__tools .ui-btn, .ui-dialog__tools .ui-segmented')].map(e => e.getBoundingClientRect().height)) };
+      minHit: Math.min(...[...dlg.querySelectorAll('.cherrie-dialog__tools .cherrie-btn, .cherrie-dialog__tools .cherrie-segmented')].map(e => e.getBoundingClientRect().height)) };
   };
   for (const width of [1440, 700, 390]) {
     page = await open('examples/sample-site/system/templates.html', { width, theme: width === 700 ? 'dark' : 'light' });
@@ -328,7 +328,7 @@ try {
   let v = await page.evaluate(viewerState);
   assert.equal(v.width, 'tablet', '주소로 연 폭');
   assert(v.src.endsWith('theme=dark'), '주소로 연 테마');
-  await page.click('#tpl-viewer .ui-dialog__close');
+  await page.click('#tpl-viewer .cherrie-dialog__close');
   await page.waitForFunction(() => !document.getElementById('tpl-viewer').open);
   await page.waitForTimeout(200);
   assert.deepEqual(await page.evaluate(() => [location.hash, document.activeElement.getAttribute('data-tpl-view')]), ['', tv.name], '주소로 연 대화상자를 닫은 뒤');
@@ -336,7 +336,7 @@ try {
   await page.done();
   // 템플릿 상세의 「크게 열기」도 같은 대화상자다. 미리보기 안에 포커스가 있어도 Esc 로 닫힌다
   page = await open(`examples/sample-site/system/component.html?name=${tv.name}`);
-  await page.click(`.ui-page-header [data-tpl-view="${tv.name}"]`);
+  await page.click(`.cherrie-page-header [data-tpl-view="${tv.name}"]`);
   await page.waitForFunction(() => document.getElementById('tpl-viewer')?.open);
   await page.waitForFunction(() => { try { return document.querySelector('#tpl-viewer iframe').contentDocument.readyState === 'complete'; } catch (e) { return false; } });
   await page.waitForTimeout(300);
@@ -357,7 +357,7 @@ try {
     await page.waitForTimeout(300);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(200);
-    await page.focus(`.ui-page-header [data-tpl-view="${tv.name}"]`);
+    await page.focus(`.cherrie-page-header [data-tpl-view="${tv.name}"]`);
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => document.getElementById('tpl-viewer')?.open);
     await page.waitForTimeout(300);
@@ -394,7 +394,7 @@ try {
 
   // 없는 템플릿: 템플릿 목록으로 안내한다
   page = await open('examples/sample-site/system/component.html?name=TemplateNone');
-  assert.equal(await page.$eval('.ui-empty__actions a', a => a.getAttribute('href')), 'templates.html', '없는 템플릿의 안내');
+  assert.equal(await page.$eval('.cherrie-empty__actions a', a => a.getAttribute('href')), 'templates.html', '없는 템플릿의 안내');
   checks++;
   await page.done();
   console.log(`템플릿 쪽 시험 ${checks}건 통과`);

@@ -1,4 +1,4 @@
-/* Armatura.format — 날짜·숫자·크기·시간 길이와 한국어 조사를 한 곳에서 같은 꼴로 만든다.
+/* Cherrie.format — 날짜·숫자·크기·시간 길이와 한국어 조사를 한 곳에서 같은 꼴로 만든다.
    Intl 만 쓴다. 기본 로캘 ko-KR, 시간대는 실행 환경. 잘못된 값은 「—」. */
 (() => {
   const DASH = "—";
@@ -56,7 +56,7 @@
   function relative(v, now) {
     const d = toDate(v);
     if (!d) return DASH;
-    const base = toDate(now) || Armatura.now();
+    const base = toDate(now) || Cherrie.now();
     const diff = d.getTime() - base.getTime();
     const abs = Math.abs(diff);
     const future = diff > 0;
@@ -74,7 +74,7 @@
   function day(v, now) {
     const d = toDate(v);
     if (!d) return DASH;
-    const base = toDate(now) || Armatura.now();
+    const base = toDate(now) || Cherrie.now();
     const p = parts(d);
     const same = p.year === parts(base).year;
     if (/^ko/i.test(locale)) return `${same ? "" : `${p.year}년 `}${Number(p.month)}월 ${Number(p.day)}일`;
@@ -200,7 +200,7 @@
     return String(word == null ? "" : word) + josa(word, pair);
   }
 
-  Armatura.format = {
+  Cherrie.format = {
     date, relative, day, number, percent,
     currency, bytes, duration, compact, particle, josa, setLocale
   };

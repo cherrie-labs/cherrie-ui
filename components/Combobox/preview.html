@@ -9,14 +9,14 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
   /* 견본 칸은 이름표·부품·결과 세 줄을 부모 격자의 행에 맞춘다(subgrid): 이름표 줄 수가 달라도 옆 칸 부품의 윗선이 한 줄에 선다 */
-  .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--gap-section) var(--space-24); align-items: start; }
-  .pv-grid > section { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--space-8); align-content: start; align-items: start; min-width: 0; }
+  .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--cherrie-gap-section) var(--cherrie-space-24); align-items: start; }
+  .pv-grid > section { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--cherrie-space-8); align-content: start; align-items: start; min-width: 0; }
   /* 이름표 줄은 옆 칸의 긴 이름표에 맞춰 높아진다. 짧은 이름표는 줄 아래에 붙여 제 부품과 가깝게 둔다 */
   .pv-grid > section > .pv-cap { align-self: end; }
-  .pv-cap { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-  .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-2); }
+  .pv-cap { margin: 0; font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
+  .pv-out { font: 400 13px/20px var(--cherrie-font-sans); color: var(--cherrie-text-2); }
   .pv-pad { height: 200px; }
 </style>
 <!-- 에이전트용 짝 문서 -->
@@ -24,16 +24,16 @@
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-grid">
 
   <section data-example="글자 맞춤">
     <div class="pv-cap">눌러 보기 — 나라 30곳. 「일」「아」를 치면 일치한 글자가 굵게 보인다.</div>
-    <div class="ui-field">
-      <label class="ui-field__label" for="cb-country">나라</label>
-      <div class="ui-combobox" data-ui="combobox" data-name="country" id="cb-country-root">
-        <div class="ui-combobox__control"><input class="ui-combobox__input" id="cb-country" type="text" placeholder="나라 이름을 검색합니다" aria-describedby="cb-country-help"></div>
-        <select class="ui-combobox__source" hidden>
+    <div class="cherrie-field">
+      <label class="cherrie-field__label" for="cb-country">나라</label>
+      <div class="cherrie-combobox" data-cherrie="combobox" data-name="country" id="cb-country-root">
+        <div class="cherrie-combobox__control"><input class="cherrie-combobox__input" id="cb-country" type="text" placeholder="나라 이름을 검색합니다" aria-describedby="cb-country-help"></div>
+        <select class="cherrie-combobox__source" hidden>
           <option value="kr" data-meta="아시아">대한민국</option>
           <option value="jp" data-meta="아시아">일본</option>
           <option value="cn" data-meta="아시아">중국</option>
@@ -66,18 +66,18 @@
           <option value="ke" data-meta="아프리카">케냐</option>
         </select>
       </div>
-      <div class="ui-field__help" id="cb-country-help">위아래 화살표로 고르고 Enter로 정합니다. Esc로 닫습니다.</div>
+      <div class="cherrie-field__help" id="cb-country-help">위아래 화살표로 고르고 Enter로 정합니다. Esc로 닫습니다.</div>
     </div>
     <div class="pv-out" id="out-country" role="status"></div>
   </section>
 
   <section data-example="묶음과 아이콘">
     <div class="pv-cap">눌러 보기 — 묶음 머리·아이콘·꺼진 항목·「새로 만들기」</div>
-    <div class="ui-field">
-      <label class="ui-field__label" for="cb-city">출장 도시</label>
-      <div class="ui-combobox" data-ui="combobox" data-name="city" data-creatable id="cb-city-root">
-        <div class="ui-combobox__control"><input class="ui-combobox__input" id="cb-city" type="text" placeholder="도시를 고르거나 직접 추가합니다"></div>
-        <select class="ui-combobox__source" hidden>
+    <div class="cherrie-field">
+      <label class="cherrie-field__label" for="cb-city">출장 도시</label>
+      <div class="cherrie-combobox" data-cherrie="combobox" data-name="city" data-creatable id="cb-city-root">
+        <div class="cherrie-combobox__control"><input class="cherrie-combobox__input" id="cb-city" type="text" placeholder="도시를 고르거나 직접 추가합니다"></div>
+        <select class="cherrie-combobox__source" hidden>
           <optgroup label="한국">
             <option value="seoul" data-icon="map-pin" data-meta="본사">서울</option>
             <option value="busan" data-icon="map-pin">부산</option>
@@ -95,24 +95,24 @@
           </optgroup>
         </select>
       </div>
-      <div class="ui-field__help">목록에 없는 도시는 「새로 만들기」 행으로 추가합니다.</div>
+      <div class="cherrie-field__help">목록에 없는 도시는 「새로 만들기」 행으로 추가합니다.</div>
     </div>
     <div class="pv-out" id="out-city" role="status"></div>
   </section>
 
   <section data-example="비동기 검색">
     <div class="pv-cap">눌러 보기 — 비동기 검색. 가짜 서버가 0.4초 뒤에 답한다.</div>
-    <div class="ui-field">
-      <label class="ui-field__label" for="cb-async">나라 검색(서버)</label>
-      <div class="ui-combobox" data-ui="combobox" data-async data-name="country-remote" id="cb-async-root">
-        <div class="ui-combobox__control"><input class="ui-combobox__input" id="cb-async" type="text" placeholder="두 글자 이상 입력하면 좋습니다"></div>
+    <div class="cherrie-field">
+      <label class="cherrie-field__label" for="cb-async">나라 검색(서버)</label>
+      <div class="cherrie-combobox" data-cherrie="combobox" data-async data-name="country-remote" id="cb-async-root">
+        <div class="cherrie-combobox__control"><input class="cherrie-combobox__input" id="cb-async" type="text" placeholder="두 글자 이상 입력하면 좋습니다"></div>
       </div>
-      <div class="ui-field__help">치는 동안 목록에 스피너 행이 보입니다. 최대 8개를 보여 줍니다.</div>
+      <div class="cherrie-field__help">치는 동안 목록에 스피너 행이 보입니다. 최대 8개를 보여 줍니다.</div>
     </div>
     <div class="pv-out" id="out-async" role="status"></div>
     <script data-example-script>
     (() => {
-      /* 서버 대신 400ms 뒤에 포함 검색 결과를 돌려준다. 입력이 바뀔 때마다 ui-combobox:query 가 오고, 늦게 온 옛 답은 버린다 */
+      /* 서버 대신 400ms 뒤에 포함 검색 결과를 돌려준다. 입력이 바뀔 때마다 cherrie-combobox:query 가 오고, 늦게 온 옛 답은 버린다 */
       const COUNTRIES = [
         ["kr", "대한민국"], ["jp", "일본"], ["cn", "중국"], ["tw", "대만"], ["vn", "베트남"],
         ["th", "태국"], ["sg", "싱가포르"], ["in", "인도"], ["id", "인도네시아"], ["ph", "필리핀"],
@@ -123,11 +123,11 @@
       ].map(([value, label]) => ({ value, label }));
       const root = document.getElementById("cb-async-root");
       let latest = 0;
-      root.addEventListener("ui-combobox:query", e => {
+      root.addEventListener("cherrie-combobox:query", e => {
         const q = e.detail.q.trim(), mine = ++latest;
         setTimeout(() => {
           if (mine !== latest) return;
-          Armatura.combobox.setOptions(root, COUNTRIES.filter(c => !q || c.label.includes(q)).slice(0, 8));
+          Cherrie.combobox.setOptions(root, COUNTRIES.filter(c => !q || c.label.includes(q)).slice(0, 8));
         }, 400);
       });
     })();
@@ -136,11 +136,11 @@
 
   <section data-example="처음부터 값이 있는 칸">
     <div class="pv-cap">처음부터 값이 있는 칸 — 지우기 단추가 보인다</div>
-    <div class="ui-field">
-      <label class="ui-field__label" for="cb-sel">거주 국가</label>
-      <div class="ui-combobox" data-ui="combobox" data-name="home" id="cb-sel-root">
-        <div class="ui-combobox__control"><input class="ui-combobox__input" id="cb-sel" type="text"></div>
-        <select class="ui-combobox__source" hidden>
+    <div class="cherrie-field">
+      <label class="cherrie-field__label" for="cb-sel">거주 국가</label>
+      <div class="cherrie-combobox" data-cherrie="combobox" data-name="home" id="cb-sel-root">
+        <div class="cherrie-combobox__control"><input class="cherrie-combobox__input" id="cb-sel" type="text"></div>
+        <select class="cherrie-combobox__source" hidden>
           <option value="kr" data-meta="아시아" selected>대한민국</option>
           <option value="jp" data-meta="아시아">일본</option>
           <option value="cn" data-meta="아시아">중국</option>
@@ -178,11 +178,11 @@
 
   <section data-example="오류">
     <div class="pv-cap">오류</div>
-    <div class="ui-field">
-      <label class="ui-field__label" for="cb-err">배송 국가</label>
-      <div class="ui-combobox" data-ui="combobox" id="cb-err-root">
-        <div class="ui-combobox__control"><input class="ui-combobox__input" id="cb-err" type="text" aria-invalid="true" aria-describedby="cb-err-msg" placeholder="나라 이름을 검색합니다"></div>
-        <select class="ui-combobox__source" hidden>
+    <div class="cherrie-field">
+      <label class="cherrie-field__label" for="cb-err">배송 국가</label>
+      <div class="cherrie-combobox" data-cherrie="combobox" id="cb-err-root">
+        <div class="cherrie-combobox__control"><input class="cherrie-combobox__input" id="cb-err" type="text" aria-invalid="true" aria-describedby="cb-err-msg" placeholder="나라 이름을 검색합니다"></div>
+        <select class="cherrie-combobox__source" hidden>
           <option value="kr" data-meta="아시아">대한민국</option>
           <option value="jp" data-meta="아시아">일본</option>
           <option value="cn" data-meta="아시아">중국</option>
@@ -215,24 +215,24 @@
           <option value="ke" data-meta="아프리카">케냐</option>
         </select>
       </div>
-      <div class="ui-field__error" id="cb-err-msg"><i class="ui-icon" data-icon="warning-circle"></i><span>배송 국가를 목록에서 골라 주세요.</span></div>
+      <div class="cherrie-field__error" id="cb-err-msg"><i class="cherrie-icon" data-icon="warning-circle"></i><span>배송 국가를 목록에서 골라 주세요.</span></div>
     </div>
   </section>
 
   <section data-example="꺼짐 · 읽기 전용">
     <div class="pv-cap">꺼짐 · 읽기 전용</div>
-    <div class="ui-stack ui-stack--16">
-      <div class="ui-field">
-        <label class="ui-field__label" for="cb-dis">나라</label>
-        <div class="ui-combobox" data-ui="combobox" id="cb-dis-root">
-          <div class="ui-combobox__control"><input class="ui-combobox__input" id="cb-dis" type="text" disabled placeholder="지금은 고를 수 없습니다"></div>
+    <div class="cherrie-stack cherrie-stack--16">
+      <div class="cherrie-field">
+        <label class="cherrie-field__label" for="cb-dis">나라</label>
+        <div class="cherrie-combobox" data-cherrie="combobox" id="cb-dis-root">
+          <div class="cherrie-combobox__control"><input class="cherrie-combobox__input" id="cb-dis" type="text" disabled placeholder="지금은 고를 수 없습니다"></div>
         </div>
       </div>
-      <div class="ui-field">
-        <label class="ui-field__label" for="cb-ro">나라</label>
-        <div class="ui-combobox" data-ui="combobox" id="cb-ro-root">
-          <div class="ui-combobox__control"><input class="ui-combobox__input" id="cb-ro" type="text" readonly></div>
-          <select class="ui-combobox__source" hidden>
+      <div class="cherrie-field">
+        <label class="cherrie-field__label" for="cb-ro">나라</label>
+        <div class="cherrie-combobox" data-cherrie="combobox" id="cb-ro-root">
+          <div class="cherrie-combobox__control"><input class="cherrie-combobox__input" id="cb-ro" type="text" readonly></div>
+          <select class="cherrie-combobox__source" hidden>
             <option value="kr" data-meta="아시아">대한민국</option>
             <option value="jp" data-meta="아시아" selected>일본</option>
             <option value="cn" data-meta="아시아">중국</option>
@@ -274,13 +274,13 @@
 (() => {
   /* 미리보기 결과 칸: 고른 값을 적는다 */
   const out = (id, t) => { document.getElementById(id).textContent = t; };
-  document.getElementById("cb-country-root").addEventListener("ui-combobox:select", e => {
+  document.getElementById("cb-country-root").addEventListener("cherrie-combobox:select", e => {
     out("out-country", e.detail.value ? `고른 값: ${e.detail.label} (${e.detail.value})` : "고른 값이 없습니다.");
   });
-  document.getElementById("cb-city-root").addEventListener("ui-combobox:select", e => {
+  document.getElementById("cb-city-root").addEventListener("cherrie-combobox:select", e => {
     out("out-city", e.detail.value ? (e.detail.created ? "새로 만든 도시: " : "고른 도시: ") + e.detail.label : "");
   });
-  document.getElementById("cb-async-root").addEventListener("ui-combobox:select", e => {
+  document.getElementById("cb-async-root").addEventListener("cherrie-combobox:select", e => {
     out("out-async", e.detail.value ? `고른 값: ${e.detail.label}` : "");
   });
 })();

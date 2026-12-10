@@ -1,6 +1,6 @@
 /* 놀이터 쪽(playground.html): 왼쪽 HTML 편집 칸, 오른쪽 미리보기(iframe srcdoc, sandbox).
    편집 칸은 HTML 문서 한 벌을 통째로 담는다. 미리보기·내려받기·공유 주소가 모두 이 글에서 나온다.
-   - 편집 칸: textarea 를 코드 블록(CodeBlock 의 ui-code-block 면·문법 색) 위에 겹친다. 글자는 textarea 가 받고, 색은 밑의 pre 가 그린다.
+   - 편집 칸: textarea 를 코드 블록(CodeBlock 의 cherrie-code-block 면·문법 색) 위에 겹친다. 글자는 textarea 가 받고, 색은 밑의 pre 가 그린다.
      highlight.js 가 없으면(바깥 주소가 막힌 곳) 색 없이 글자만 그린다.
    - 미리보기: 편집 칸 글을 srcdoc 로 넣는다. srcdoc 문서의 기준 주소는 이 쪽이라 ../../../tokens.css 같은 상대 주소가 그대로 맞는다.
      iframe 은 sandbox(allow-same-origin 없음)라 미리보기 문서의 출처는 불투명하다. 공유 주소로 받은 코드의 스크립트가 이 쪽 문서·저장소에 닿지 못한다.
@@ -18,7 +18,7 @@
      다시 열면 #c= 를 먼저 읽는다. CompressionStream 이 없거나 deflate-raw 를 못 하면 #t= 에 줄이지 않은 글을 담는다.
      주소를 읽지 못하면(잘린 주소) 경고 토스트를 띄운다. 복사한 주소가 8,000자를 넘으면 내려받기를 권하는 토스트를 띄운다.
    - 내려받기: 편집 칸 글에서 상대 주소(src·href)를 이 쪽 기준 절대 주소로 바꾼 HTML 파일. 같은 곳에서 열면 그대로 보인다.
-   쓰는 부품: PageHeader, Button, SegmentedControl, Select, CodeBlock(면·문법 색), Toast, CopyButton(Armatura.copy). */
+   쓰는 부품: PageHeader, Button, SegmentedControl, Select, CodeBlock(면·문법 색), Toast, CopyButton(Cherrie.copy). */
 SystemApp.boot((data, view) => {
   const S = SystemApp, esc = S.esc, code = S.code;
   const P = window.PlaygroundData || { assets: {}, themes: [], templates: [], examples: [] };
@@ -27,7 +27,7 @@ SystemApp.boot((data, view) => {
   /* ── 코드 꼴 ── */
   const FONTS = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">\n'
     + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">';
-  /* 부품 예시를 감싸는 문서. 본문은 쪽 틀(ui-page)이 여백을 준다. 제품 CSS 는 없다 */
+  /* 부품 예시를 감싸는 문서. 본문은 쪽 틀(cherrie-page)이 여백을 준다. 제품 CSS 는 없다 */
   function exampleDoc(e) {
     const body = e.source.split("\n").map(l => (l ? `  ${l}` : l)).join("\n");
     return `<!doctype html>
@@ -41,8 +41,8 @@ ${FONTS}
 <link rel="stylesheet" href="${P.assets.bundleCss}">
 <script src="${P.assets.bundleJs}"></script>
 </head>
-<body class="ui-root">
-<main class="ui-page">
+<body class="cherrie-root">
+<main class="cherrie-page">
 ${body}
 </main>
 </body>
@@ -69,10 +69,10 @@ ${body}
   const MODES = [{ v: "light", label: "밝음" }, { v: "dark", label: "어두움" }];
 
   function segmented(name, label, options, value) {
-    return `<div class="ui-segmented ui-segmented--sm" data-ui="segmented" role="radiogroup" aria-label="${esc(label)}" data-pg="${name}"><span class="ui-segmented__thumb" aria-hidden="true"></span>${options.map(o => `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pg-${name}" value="${o.v}"${o.v === value ? " checked" : ""}><span>${o.label}</span></label>`).join("")}</div>`;
+    return `<div class="cherrie-segmented cherrie-segmented--sm" data-cherrie="segmented" role="radiogroup" aria-label="${esc(label)}" data-pg="${name}"><span class="cherrie-segmented__thumb" aria-hidden="true"></span>${options.map(o => `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="pg-${name}" value="${o.v}"${o.v === value ? " checked" : ""}><span>${o.label}</span></label>`).join("")}</div>`;
   }
   function select(id, label, optionsHtml) {
-    return `<div class="ui-select-wrap app-pg__select"><select class="ui-select ui-select--sm" id="${id}" aria-label="${esc(label)}">${optionsHtml}</select><i class="ui-icon" data-icon="caret-down"></i></div>`;
+    return `<div class="cherrie-select-wrap app-pg__select"><select class="cherrie-select cherrie-select--sm" id="${id}" aria-label="${esc(label)}">${optionsHtml}</select><i class="cherrie-icon" data-icon="caret-down"></i></div>`;
   }
   const sourceOptions = (P.templates.length ? `<optgroup label="템플릿 ${P.templates.length}개">${sources.filter(s => s.kind === "template").map(s => `<option value="${esc(s.id)}">${esc(s.label)}</option>`).join("")}</optgroup>` : "")
     + (() => {
@@ -88,16 +88,16 @@ ${body}
   const NO_THEME = "default";
   const themeOptions = `<option value="${NO_THEME}">기본 스타일</option>${themes.map(t => `<option value="${esc(t.id)}">견본 테마 ${esc(t.name)}</option>`).join("")}`;
 
-  view.innerHTML = `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">놀이터</h1><div class="ui-page-header__actions"><button type="button" class="ui-btn ui-btn--secondary" id="pg-share"><i class="ui-icon" data-icon="link-simple"></i>주소 복사</button><button type="button" class="ui-btn ui-btn--primary" id="pg-download"><i class="ui-icon" data-icon="download-simple"></i>HTML 내려받기</button></div></div>`
-    + `<p class="ui-page-header__desc">HTML을 고치면 미리보기가 바로 바뀐다. 템플릿이나 부품 예시를 불러와 시작하고, 고친 코드는 주소로 나누거나 HTML 파일로 내려받는다.</p>`
-    + `<p class="ui-page-header__meta">미리보기는 이 저장소의 ${code("tokens.css")} · ${code("bundle.css")} · ${code("bundle.js")}를 불러온다. ${themes.length ? `밀도와 견본 테마는 코드의 ${code("data-density")}와 ${code("<link>")}를 고치고` : `밀도는 코드의 ${code("data-density")}를 고치고`}, 테마와 폭은 미리보기에만 건다.</p></header>`
+  view.innerHTML = `<header class="cherrie-page-header"><div class="cherrie-page-header__row"><h1 class="cherrie-page-header__title">놀이터</h1><div class="cherrie-page-header__actions"><button type="button" class="cherrie-btn cherrie-btn--secondary" id="pg-share"><i class="cherrie-icon" data-icon="link-simple"></i>주소 복사</button><button type="button" class="cherrie-btn cherrie-btn--primary" id="pg-download"><i class="cherrie-icon" data-icon="download-simple"></i>HTML 내려받기</button></div></div>`
+    + `<p class="cherrie-page-header__desc">HTML을 고치면 미리보기가 바로 바뀐다. 템플릿이나 부품 예시를 불러와 시작하고, 고친 코드는 주소로 나누거나 HTML 파일로 내려받는다.</p>`
+    + `<p class="cherrie-page-header__meta">미리보기는 이 저장소의 ${code("tokens.css")} · ${code("bundle.css")} · ${code("bundle.js")}를 불러온다. ${themes.length ? `밀도와 견본 테마는 코드의 ${code("data-density")}와 ${code("<link>")}를 고치고` : `밀도는 코드의 ${code("data-density")}를 고치고`}, 테마와 폭은 미리보기에만 건다.</p></header>`
     + `<div class="app-pg"><div class="app-pg__split">`
-    + `<figure class="app-pg__pane" aria-labelledby="pg-code-title"><figcaption class="app-pg__bar"><h2 class="app-pg__title" id="pg-code-title">HTML</h2><div class="app-pg__controls">${select("pg-source", "불러올 템플릿이나 예시", sourceOptions)}<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pg-load">불러오기</button></div></figcaption>`
-    + `<div class="ui-code-block app-pg__editor"><pre aria-hidden="true"><code class="app-pg__paint"></code></pre><textarea class="app-pg__input" id="pg-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="HTML 코드" aria-describedby="pg-code-help"></textarea></div>`
-    + `<p class="ui-sr-only" id="pg-code-help">고치면 미리보기가 바로 바뀐다. Tab 키는 다음 조작으로 옮긴다.</p></figure>`
+    + `<figure class="app-pg__pane" aria-labelledby="pg-code-title"><figcaption class="app-pg__bar"><h2 class="app-pg__title" id="pg-code-title">HTML</h2><div class="app-pg__controls">${select("pg-source", "불러올 템플릿이나 예시", sourceOptions)}<button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pg-load">불러오기</button></div></figcaption>`
+    + `<div class="cherrie-code-block app-pg__editor"><pre aria-hidden="true"><code class="app-pg__paint"></code></pre><textarea class="app-pg__input" id="pg-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="HTML 코드" aria-describedby="pg-code-help"></textarea></div>`
+    + `<p class="cherrie-sr-only" id="pg-code-help">고치면 미리보기가 바로 바뀐다. Tab 키는 다음 조작으로 옮긴다.</p></figure>`
     + `<figure class="app-pg__pane" aria-labelledby="pg-preview-title"><figcaption class="app-pg__bar"><h2 class="app-pg__title" id="pg-preview-title">미리보기</h2><div class="app-pg__controls">${segmented("mode", "미리보기 테마", MODES, S.theme())}${themes.length ? select("pg-theme", "견본 테마", themeOptions) : ""}${segmented("density", "밀도", DENSITY, "regular")}${segmented("width", "미리보기 폭", WIDTHS, "wide")}<span class="app-pg__scale" id="pg-scale" hidden></span></div></figcaption>`
     + `<div class="app-pg__stage"><div class="app-pg__screen"><iframe class="app-pg__frame" id="pg-frame" title="미리보기" sandbox="allow-scripts allow-modals allow-popups allow-forms allow-downloads" allow="clipboard-write"></iframe></div></div></figure>`
-    + `</div></div><p class="ui-sr-only" role="status" id="pg-status"></p>`;
+    + `</div></div><p class="cherrie-sr-only" role="status" id="pg-status"></p>`;
 
   const input = view.querySelector("#pg-code");
   const paint = view.querySelector(".app-pg__paint");
@@ -277,7 +277,7 @@ ${body}
   view.addEventListener("change", e => {
     const t = e.target;
     if (themePick && t === themePick) { setCode(withTheme(input.value, themePick.value === NO_THEME ? "" : themePick.value)); return; }
-    if (!t.matches || !t.matches(".ui-segmented__input")) return;
+    if (!t.matches || !t.matches(".cherrie-segmented__input")) return;
     const group = t.closest("[data-pg]").getAttribute("data-pg");
     if (group === "density") { if (densityOf(input.value) !== t.value) setCode(withDensity(input.value, t.value)); }
     else if (group === "mode") { if (e.isTrusted) modePinned = true; mode = t.value; if (input.value) { render(); save(); } }
@@ -288,11 +288,11 @@ ${body}
   view.querySelector("#pg-share").addEventListener("click", async () => {
     clearTimeout(timer);
     render();
-    const toast = window.Armatura && Armatura.toast;
+    const toast = window.Cherrie && Cherrie.toast;
     try {
       await save();
       const url = location.href;
-      await Armatura.copy.write(url);
+      await Cherrie.copy.write(url);
       if (!toast) return;
       if (url.length > SHARE_WARN) toast.show({ tone: "warning", title: `주소를 복사했지만 ${url.length.toLocaleString("ko-KR")}자로 깁니다`, text: "메신저나 이슈 트래커가 긴 주소를 자르면 받는 쪽에서 코드가 열리지 않습니다. 「HTML 내려받기」로 파일을 보내 주세요." });
       else toast.show({ tone: "success", title: "주소를 복사했습니다", text: "이 주소를 열면 지금 코드와 테마·폭이 그대로 열립니다." });
@@ -329,7 +329,7 @@ ${body}
     let state = null, broken = false;
     try { state = location.hash ? await decode(location.hash) : null; } catch (e) { state = null; broken = true; }
     if (/^#[ct]=/.test(location.hash) && !(state && typeof state.code === "string")) broken = true;
-    if (broken && window.Armatura && Armatura.toast) Armatura.toast.show({ tone: "warning", title: "주소에 담긴 코드를 열지 못했습니다", text: "주소가 잘렸거나 이 브라우저가 압축을 풀지 못합니다. 보낸 사람에게 HTML 파일을 받아 주세요." });
+    if (broken && window.Cherrie && Cherrie.toast) Cherrie.toast.show({ tone: "warning", title: "주소에 담긴 코드를 열지 못했습니다", text: "주소가 잘렸거나 이 브라우저가 압축을 풀지 못합니다. 보낸 사람에게 HTML 파일을 받아 주세요." });
     if (state && typeof state.code === "string") {
       if (state.theme === "light" || state.theme === "dark") mode = state.theme;
       if (WIDTHS.some(w => w.v === state.width)) width = state.width;
@@ -351,7 +351,7 @@ ${body}
     const asked = fromParams();
     if ((params.get("template") || params.get("component")) && !asked) {
       status.textContent = "주소가 가리키는 템플릿이나 예시가 없어 기본 예시를 열었다.";
-      if (window.Armatura && Armatura.toast) Armatura.toast.show({ tone: "warning", title: "불러올 코드를 찾지 못했습니다", text: "주소의 이름을 확인해 주세요. 기본 예시를 열었습니다." });
+      if (window.Cherrie && Cherrie.toast) Cherrie.toast.show({ tone: "warning", title: "불러올 코드를 찾지 못했습니다", text: "주소의 이름을 확인해 주세요. 기본 예시를 열었습니다." });
     }
     load(asked || fallback);
   }

@@ -1,33 +1,33 @@
-/* ButtonGroup — 붙은 단추. 떨어진 묶음은 ui-btn-group(button.css). */
-.ui-button-group { display: inline-flex; align-items: stretch; vertical-align: middle; }
-.ui-button-group > .ui-menu-anchor { display: inline-flex; }
+/* ButtonGroup — 붙은 단추. 떨어진 묶음은 cherrie-btn-group(button.css). */
+.cherrie-button-group { display: inline-flex; align-items: stretch; vertical-align: middle; }
+.cherrie-button-group > .cherrie-menu-anchor { display: inline-flex; }
 /* 붙은 묶음 안의 아이콘 단추(분할 단추의 ▾)는 글자 단추와 같은 높이(control-h)다. 넓은 화면에서는 control-icon 과 같은 값이고,
    손가락 화면·600px 미만에서 글자 단추만 44px 로 커져 붙은 단추 아래 끝이 계단(44/40)이 되던 것을 막는다. 크기 변형(--sm 등)은 그대로 이긴다 */
-.ui-button-group .ui-btn--icon:not(.ui-btn--xs, .ui-btn--sm, .ui-btn--lg) { --_h: var(--control-h); }
-.ui-button-group > .ui-btn, .ui-button-group > .ui-menu-anchor > .ui-btn { border-radius: 0; }
-.ui-button-group > * + * { margin-inline-start: -1px; }
-.ui-button-group > :first-child, .ui-button-group > :first-child > .ui-btn {
-  border-start-start-radius: var(--radius-md); border-end-start-radius: var(--radius-md);
+.cherrie-button-group .cherrie-btn--icon:not(.cherrie-btn--xs, .cherrie-btn--sm, .cherrie-btn--lg) { --_h: var(--cherrie-control-h); }
+.cherrie-button-group > .cherrie-btn, .cherrie-button-group > .cherrie-menu-anchor > .cherrie-btn { border-radius: 0; }
+.cherrie-button-group > * + * { margin-inline-start: -1px; }
+.cherrie-button-group > :first-child, .cherrie-button-group > :first-child > .cherrie-btn {
+  border-start-start-radius: var(--cherrie-radius-md); border-end-start-radius: var(--cherrie-radius-md);
 }
-.ui-button-group > :last-child, .ui-button-group > :last-child > .ui-btn {
-  border-start-end-radius: var(--radius-md); border-end-end-radius: var(--radius-md);
+.cherrie-button-group > :last-child, .cherrie-button-group > :last-child > .cherrie-btn {
+  border-start-end-radius: var(--cherrie-radius-md); border-end-end-radius: var(--cherrie-radius-md);
 }
-.ui-button-group .ui-btn:focus-visible { position: relative; z-index: 1; }
+.cherrie-button-group .cherrie-btn:focus-visible { position: relative; z-index: 1; }
 @media (hover: hover) {
-  .ui-button-group .ui-btn:hover { position: relative; z-index: 1; }
+  .cherrie-button-group .cherrie-btn:hover { position: relative; z-index: 1; }
 }
-.ui-button-group .ui-btn--secondary:disabled { border-color: var(--border); }
+.cherrie-button-group .cherrie-btn--secondary:disabled { border-color: var(--cherrie-border); }
 /* 주 단추끼리는 테두리가 없어, 이음매에 눌림 색(한 단계 진한 선)을 둔다 */
-.ui-button-group > .ui-btn--primary + .ui-btn--primary,
-.ui-button-group > .ui-btn--primary + .ui-menu-anchor > .ui-btn--primary { border-inline-start-color: var(--accent-pressed); }
-.ui-button-group > .ui-btn--danger + .ui-btn--danger,
-.ui-button-group > .ui-btn--danger + .ui-menu-anchor > .ui-btn--danger { border-inline-start-color: var(--danger-pressed); }
-.ui-button-group--vertical { flex-direction: column; }
-.ui-button-group--vertical > * + * { margin-inline-start: 0; margin-top: -1px; }
-.ui-button-group--vertical > .ui-btn, .ui-button-group--vertical > .ui-menu-anchor > .ui-btn { width: 100%; }
-.ui-button-group--vertical > :first-child, .ui-button-group--vertical > :first-child > .ui-btn {
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
+.cherrie-button-group > .cherrie-btn--primary + .cherrie-btn--primary,
+.cherrie-button-group > .cherrie-btn--primary + .cherrie-menu-anchor > .cherrie-btn--primary { border-inline-start-color: var(--cherrie-accent-pressed); }
+.cherrie-button-group > .cherrie-btn--danger + .cherrie-btn--danger,
+.cherrie-button-group > .cherrie-btn--danger + .cherrie-menu-anchor > .cherrie-btn--danger { border-inline-start-color: var(--cherrie-danger-pressed); }
+.cherrie-button-group--vertical { flex-direction: column; }
+.cherrie-button-group--vertical > * + * { margin-inline-start: 0; margin-top: -1px; }
+.cherrie-button-group--vertical > .cherrie-btn, .cherrie-button-group--vertical > .cherrie-menu-anchor > .cherrie-btn { width: 100%; }
+.cherrie-button-group--vertical > :first-child, .cherrie-button-group--vertical > :first-child > .cherrie-btn {
+  border-radius: var(--cherrie-radius-md) var(--cherrie-radius-md) 0 0;
 }
-.ui-button-group--vertical > :last-child, .ui-button-group--vertical > :last-child > .ui-btn {
-  border-radius: 0 0 var(--radius-md) var(--radius-md);
+.cherrie-button-group--vertical > :last-child, .cherrie-button-group--vertical > :last-child > .cherrie-btn {
+  border-radius: 0 0 var(--cherrie-radius-md) var(--cherrie-radius-md);
 }

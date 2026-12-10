@@ -36,7 +36,7 @@ Armatura 화면 견본(템플릿) 21개의 목록. 새 화면은 가장 가까�
 
 | 템플릿 | 밀도 | 무엇 |
 | --- | --- | --- |
-| [Auth](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Auth.md) | `regular` | 가운데 카드 하나로 이루어진 로그인 화면 견본이다. 화면 전체가 쪽 틀(`ui-page`)이고, 카드 안 제목과 설명은 쪽 머리(`ui-page-header`)다. |
+| [Auth](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Auth.md) | `regular` | 가운데 카드 하나로 이루어진 로그인 화면 견본이다. 화면 전체가 쪽 틀(`cherrie-page`)이고, 카드 안 제목과 설명은 쪽 머리(`cherrie-page-header`)다. |
 
 ## 도구
 
@@ -72,7 +72,7 @@ Armatura 화면 견본(템플릿) 21개의 목록. 새 화면은 가장 가까�
 
 | 템플릿 | 밀도 | 무엇 |
 | --- | --- | --- |
-| [Docs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Docs.md) | `regular` | 왼쪽 탐색, 읽는 본문, 오른쪽 목차로 이루어진 문서 쪽 견본이다. 겉 틀은 앱 틀(`ui-app-shell`)이고, 본문은 읽는 쪽 틀(`ui-page data-frame="read"`)이다. |
+| [Docs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Docs.md) | `regular` | 왼쪽 탐색, 읽는 본문, 오른쪽 목차로 이루어진 문서 쪽 견본이다. 겉 틀은 앱 틀(`cherrie-app-shell`)이고, 본문은 읽는 쪽 틀(`cherrie-page data-frame="read"`)이다. |
 | [Inbox](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Inbox.md) | `compact` | 폴더 · 메일 목록 · 읽기 창이 나란히 놓이는 세 칸 셸 견본이다. 좁은 화면에서는 목록과 읽기 창이 한 칸씩 보인다. |
 
 ## 상태 화면

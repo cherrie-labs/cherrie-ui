@@ -21,7 +21,7 @@
   /* 기능 비교 표. 값이 true/false 면 포함 여부, 함수면 요금제에서 계산한 글자 */
   const COMPARE = [
     { group: "문자", rows: [
-      { label: "한 달 문자", value(p) { return `${Armatura.format.number(p.sms)}건`; } },
+      { label: "한 달 문자", value(p) { return `${Cherrie.format.number(p.sms)}건`; } },
       { label: "남은 문자 이월", value() { return false; } },
       { label: "추가 문자(건당)", value(p) { return p.monthly ? "13원" : false; } },
       { label: "문자 문구 바꾸기", value(p) { return p.monthly > 0; } }

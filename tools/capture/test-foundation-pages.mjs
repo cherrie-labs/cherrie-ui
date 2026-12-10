@@ -3,10 +3,10 @@
 // 빌드된 tokens.css · components/bundle.css · bundle.js 와 system/assets/data.js 를 쓴다(build_tokens · build_bundle · system/build.py 먼저).
 //   1. 탐색: 두 쪽이 system 탐색에 「간격과 밀도」·「레이아웃」으로 있다
 //   2. 두 쪽을 밝음 1440·1200·700·390px로 띄워 auditPage 관문이 0건이고(클래스 목록은 capture.mjs 와 같이 부품 README 마크업까지 센다) 스크립트 오류가 없다.
-//      쪽도, 쪽 안의 표 감싸개(ui-table-wrap)도 가로로 넘치지 않는다(1200px 본문 606에서 표 끝 열이 잘리던 회귀)
+//      쪽도, 쪽 안의 표 감싸개(cherrie-table-wrap)도 가로로 넘치지 않는다(1200px 본문 606에서 표 끝 열이 잘리던 회귀)
 //   2b. 390px 쪽 길이가 회귀 상한(H390_CEIL) 이하다. 웹 글꼴을 막은 조건에서 잰다(test-token-pages.mjs 와 같다)
 //   3. 역할 표: tokens.json density.roles 의 역할마다 id="token-<이름>" 행이 있고, 세 단계 값 칸(간격·크기·글자·합)이
-//      1440px 쪽에 밀도 탐침(.ui-page[data-density])을 넣고 잰 값과 같다
+//      1440px 쪽에 밀도 탐침(.cherrie-page[data-density])을 넣고 잰 값과 같다
 //   3b. 좁은 폭 표: 「좁은 폭 값」 표의 행마다 그 조건이 걸리는 폭(700px: 768px 미만, 390px: 셋 다)으로 쪽을 띄워 잰 값과 같다
 //   4. 밀도 바꿔 보기: 분할 선택으로 세 단계를 고르면 견본 표의 행 높이가 그 단계의 row-h 다
 //   5. 쪽 틀 표: build.py 가 HTML 에서 읽은 샘플 쪽마다 띄운 쪽의 겉 틀·data-frame·data-width 가 같다
@@ -75,7 +75,7 @@ try {
       assert.deepEqual(errors, [], `${file} ${width}px 스크립트 오류`);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       assert.ok(over <= 0, `${file} ${width}px 가로 넘침 ${over}px`);
-      const wraps = await page.evaluate(() => [...document.querySelectorAll('.ui-table-wrap')].filter(w => w.getClientRects().length && w.scrollWidth > w.clientWidth + 1)
+      const wraps = await page.evaluate(() => [...document.querySelectorAll('.cherrie-table-wrap')].filter(w => w.getClientRects().length && w.scrollWidth > w.clientWidth + 1)
         .map(w => `${(w.querySelector('caption') || {}).textContent || '(이름 없음)'} ${w.clientWidth} < ${w.scrollWidth}`));
       assert.deepEqual(wraps, [], `${file} ${width}px 표 감싸개 가로 넘침`);
       await page.close();
@@ -94,18 +94,18 @@ try {
     checks++;
   }
 
-  // 밀도 탐침: 쪽에 .ui-page[data-density] 를 잠깐 넣고 역할 값을 잰다. 간격·크기·합은 width: var(--역할) 인 자식의 폭, 글자는 font: var(--역할) 인 자식의 계산값
+  // 밀도 탐침: 쪽에 .cherrie-page[data-density] 를 잠깐 넣고 역할 값을 잰다. 간격·크기·합은 width: var(--역할) 인 자식의 폭, 글자는 font: var(--역할) 인 자식의 계산값
   const measureRoles = (page, list) => page.evaluate(({ list, levels }) => {
     const out = {};
     for (const lv of levels) {
       const box = document.createElement('div');
-      box.className = 'ui-page'; box.setAttribute('data-density', lv);
+      box.className = 'cherrie-page'; box.setAttribute('data-density', lv);
       box.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;padding:0;';
       document.body.appendChild(box);
       for (const r of list) {
         const el = document.createElement(r.kind === 'type' ? 'span' : 'div');
-        if (r.kind === 'type') el.style.font = `var(--${r.name})`;
-        else el.style.cssText = `position:absolute;height:1px;width:var(--${r.name});`;
+        if (r.kind === 'type') el.style.font = `var(--cherrie-${r.name})`;
+        else el.style.cssText = `position:absolute;height:1px;width:var(--cherrie-${r.name});`;
         el.textContent = r.kind === 'type' ? '가' : '';
         box.appendChild(el);
         const cs = getComputedStyle(el);
@@ -145,7 +145,7 @@ try {
     checks++;
     for (const level of ['compact', 'regular', 'spacious']) {
       await page.check(`input[name="density-demo"][value="${level}"]`, { force: true });
-      const h = await page.evaluate(() => [...document.querySelectorAll('[data-density-demo] .ui-table tbody tr')].map(r => Math.round(r.getBoundingClientRect().height * 10) / 10));
+      const h = await page.evaluate(() => [...document.querySelectorAll('[data-density-demo] .cherrie-table tbody tr')].map(r => Math.round(r.getBoundingClientRect().height * 10) / 10));
       const want = parseFloat(tokens.density.roles.find(r => r.name === 'row-h').values[level]);
       assert.equal(h.length, 5, '밀도 견본 표는 5행이다');
       // 마지막 행은 아래 선이 없어 1px 낮다
@@ -195,9 +195,9 @@ try {
       const url = `${site.folder ? `${site.folder}/` : ''}${p.file}`;
       const { page } = await open(url, 1440);
       const got = await page.evaluate(() => {
-        const ui = document.querySelector('.ui-page');
+        const ui = document.querySelector('.cherrie-page');
         return {
-          shell: document.querySelector('.ui-app-shell') ? 'AppShell' : document.querySelector('.ui-page-shell') ? 'page-shell' : document.querySelector('.ui-top-nav') ? 'TopNav' : '',
+          shell: document.querySelector('.cherrie-app-shell') ? 'AppShell' : document.querySelector('.cherrie-page-shell') ? 'page-shell' : document.querySelector('.cherrie-top-nav') ? 'TopNav' : '',
           frame: ui ? ui.getAttribute('data-frame') || 'content' : '',
           full: !!(ui && ui.getAttribute('data-width') === 'full'),
           width: document.documentElement.getAttribute('data-width') || '',
@@ -228,13 +228,13 @@ try {
         const { page: sp } = await open(url, 1440);
         const m = await sp.evaluate(() => {
           const r = el => el && el.getBoundingClientRect();
-          const h = document.querySelector('.ui-page .ui-page-header__title') || document.querySelector('.ui-page h1');
+          const h = document.querySelector('.cherrie-page .cherrie-page-header__title') || document.querySelector('.cherrie-page h1');
           if (!h) return { x: null, body: null, aside: null };
           const range = document.createRange(); range.selectNodeContents(h);
-          // 본문 줄: 쪽 머리와 옆 칸이 아닌 첫 자식(ui-page__body, 또는 쪽 틀에 바로 둔 폼). 그리지 않는 noscript 는 넘긴다(문서 사이트 개요가 이 경우의 첫 쪽이 된 뒤 2026-12-08)
-          const read = document.querySelector('.ui-page[data-frame="read"]');
-          const body = r(read && [...read.children].find(c => !c.matches('.ui-page-header, .ui-page__aside, noscript, script, template')));
-          const aside = r(document.querySelector('.ui-page[data-frame="read"] > .ui-page__aside'));
+          // 본문 줄: 쪽 머리와 옆 칸이 아닌 첫 자식(cherrie-page__body, 또는 쪽 틀에 바로 둔 폼). 그리지 않는 noscript 는 넘긴다(문서 사이트 개요가 이 경우의 첫 쪽이 된 뒤 2026-12-08)
+          const read = document.querySelector('.cherrie-page[data-frame="read"]');
+          const body = r(read && [...read.children].find(c => !c.matches('.cherrie-page-header, .cherrie-page__aside, noscript, script, template')));
+          const aside = r(document.querySelector('.cherrie-page[data-frame="read"] > .cherrie-page__aside'));
           return { x: Math.round(range.getClientRects()[0].left), body: body && [Math.round(body.left), Math.round(body.right)], aside: aside && [Math.round(aside.left), Math.round(aside.right)] };
         });
         await sp.close();

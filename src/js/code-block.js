@@ -72,27 +72,27 @@
     return esc(text);
   }
 
-  /* 인라인 코드 칩 뒤 글자 묶기: 칩(ui-code, 글 속 code)은 줄 안 상자라 브라우저가 그 앞뒤를 줄바꿈 자리로 본다.
+  /* 인라인 코드 칩 뒤 글자 묶기: 칩(cherrie-code, 글 속 code)은 줄 안 상자라 브라우저가 그 앞뒤를 줄바꿈 자리로 본다.
      그래서 「surface / ,」, 「TopNav / 의」처럼 칩 바로 뒤에 붙은 쉼표·조사가 다음 줄 첫머리로 떨어질 수 있다.
-     칩(칩 하나만 담은 링크면 그 링크)과 바로 뒤에 붙은 글자 조각(다음 빈칸까지)을 .ui-code-glue 로 감싼다. 이미 감쌌으면 두지 않는다 */
+     칩(칩 하나만 담은 링크면 그 링크)과 바로 뒤에 붙은 글자 조각(다음 빈칸까지)을 .cherrie-code-glue 로 감싼다. 이미 감쌌으면 두지 않는다 */
   function glueCode(code) {
-    if (code.closest("pre, .ui-code-glue")) return;
+    if (code.closest("pre, .cherrie-code-glue")) return;
     const p = code.parentElement;
     const host = p && p.localName === "a" && p.children.length === 1 && p.textContent.trim() === code.textContent.trim() ? p : code;
-    if (host.parentElement && host.parentElement.classList.contains("ui-code-glue")) return;
+    if (host.parentElement && host.parentElement.classList.contains("cherrie-code-glue")) return;
     const next = host.nextSibling;
     if (!next || next.nodeType !== 3) return;
     const m = /^\S+/.exec(next.nodeValue);
     if (!m) return;
     if (m[0].length < next.nodeValue.length) next.splitText(m[0].length);
     const span = document.createElement("span");
-    span.className = "ui-code-glue";
+    span.className = "cherrie-code-glue";
     host.before(span);
     span.append(host, next);
   }
-  Armatura.register("code-glue", glueCode, { selector: ".ui-code, .ui-prose :not(pre) > code" });
+  Cherrie.register("code-glue", glueCode, { selector: ".cherrie-code, .cherrie-prose :not(pre) > code" });
 
-  Armatura.register("code-block", root => {
+  Cherrie.register("code-block", root => {
     const pre = root.querySelector("pre");
     if (!pre) return;
     const code = pre.querySelector("code") || pre;
@@ -121,12 +121,12 @@
     const frag = document.createDocumentFragment();
     lines.forEach((html, i) => {
       const s = document.createElement("span");
-      s.className = "ui-code-block__line";
+      s.className = "cherrie-code-block__line";
       let prefix = "";
       if (diff) {
         const d = signs[i] || { kind: "ctx", sign: " " };
         s.setAttribute("data-diff", d.kind);
-        if (d.kind !== "hunk") prefix = `<span class="ui-code-block__sign" aria-hidden="true">${d.sign === " " ? " " : d.sign}</span>`;
+        if (d.kind !== "hunk") prefix = `<span class="cherrie-code-block__sign" aria-hidden="true">${d.sign === " " ? " " : d.sign}</span>`;
       }
       if (hl[i + 1]) s.setAttribute("data-hl", "");
       s.innerHTML = prefix + html;
@@ -137,12 +137,12 @@
     code.appendChild(frag);
     if (lang && !/\blanguage-/.test(code.className)) code.classList.add(`language-${lang}`);
     root.style.setProperty("--_digits", String(Math.max(2, String(lines.length).length)));
-    if (root.hasAttribute("data-numbered")) root.classList.add("ui-code-block--numbered");
-    if (root.hasAttribute("data-wrap")) root.classList.add("ui-code-block--wrap");
+    if (root.hasAttribute("data-numbered")) root.classList.add("cherrie-code-block--numbered");
+    if (root.hasAttribute("data-wrap")) root.classList.add("cherrie-code-block--wrap");
 
     /* 뼈대: 머리줄 + 본문 */
-    let body = root.querySelector(".ui-code-block__body");
-    if (!body) { body = document.createElement("div"); body.className = "ui-code-block__body"; pre.parentNode.insertBefore(body, pre); body.appendChild(pre); }
+    let body = root.querySelector(".cherrie-code-block__body");
+    if (!body) { body = document.createElement("div"); body.className = "cherrie-code-block__body"; pre.parentNode.insertBefore(body, pre); body.appendChild(pre); }
     pre.tabIndex = 0;
     pre.setAttribute("role", "region");
     const file = root.getAttribute("data-file");
@@ -150,33 +150,33 @@
     pre.setAttribute("aria-label", `${file || label || "코드"} 코드`);
 
     let copyBtn = null, status = null, head = null;
-    if (!root.querySelector(".ui-code-block__head") && root.getAttribute("data-head") !== "false") {
+    if (!root.querySelector(".cherrie-code-block__head") && root.getAttribute("data-head") !== "false") {
       head = document.createElement("figcaption");
-      head.className = "ui-code-block__head";
-      if (file) { const f = document.createElement("span"); f.className = "ui-code-block__file"; f.textContent = file; head.appendChild(f); }
-      if (label) { const l = document.createElement("span"); l.className = "ui-code-block__lang"; l.textContent = label; head.appendChild(l); }
+      head.className = "cherrie-code-block__head";
+      if (file) { const f = document.createElement("span"); f.className = "cherrie-code-block__file"; f.textContent = file; head.appendChild(f); }
+      if (label) { const l = document.createElement("span"); l.className = "cherrie-code-block__lang"; l.textContent = label; head.appendChild(l); }
       if (root.getAttribute("data-copy") !== "false") {
         copyBtn = document.createElement("button");
         copyBtn.type = "button";
-        copyBtn.className = "ui-btn ui-btn--text ui-btn--sm ui-code-block__copy";
-        const ic = document.createElement("span"); ic.className = "ui-code-block__copy-icon";
-        ic.appendChild(Armatura.icon("copy")); ic.appendChild(Armatura.icon("check"));
-        const tx = document.createElement("span"); tx.className = "ui-code-block__copy-label"; tx.textContent = "복사";
+        copyBtn.className = "cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-code-block__copy";
+        const ic = document.createElement("span"); ic.className = "cherrie-code-block__copy-icon";
+        ic.appendChild(Cherrie.icon("copy")); ic.appendChild(Cherrie.icon("check"));
+        const tx = document.createElement("span"); tx.className = "cherrie-code-block__copy-label"; tx.textContent = "복사";
         copyBtn.appendChild(ic); copyBtn.appendChild(tx);
         head.appendChild(copyBtn);
       }
       root.insertBefore(head, body);
     } else {
-      copyBtn = root.querySelector(".ui-code-block__copy");
+      copyBtn = root.querySelector(".cherrie-code-block__copy");
     }
     status = document.createElement("span");
-    status.className = "ui-code-block__status"; status.setAttribute("role", "status");
+    status.className = "cherrie-code-block__status"; status.setAttribute("role", "status");
     root.appendChild(status);
 
     let timer = 0;
     function flash(msg, labelText, ok) {
       if (!copyBtn) { status.textContent = msg; return; }
-      const tx = copyBtn.querySelector(".ui-code-block__copy-label");
+      const tx = copyBtn.querySelector(".cherrie-code-block__copy-label");
       if (ok) copyBtn.setAttribute("data-copied", "");
       if (tx) tx.textContent = labelText;
       status.textContent = msg;
@@ -206,13 +206,13 @@
       root.style.setProperty("--_max", `${maxAttr}px`);
       if (pre.scrollHeight <= maxAttr + 2) return;
       root.setAttribute("data-collapsible", ""); root.setAttribute("data-collapsed", "");
-      if (!pre.id) pre.id = `ui-code-${++uid}`;
-      more = document.createElement("div"); more.className = "ui-code-block__more";
+      if (!pre.id) pre.id = `cherrie-code-${++uid}`;
+      more = document.createElement("div"); more.className = "cherrie-code-block__more";
       const b = document.createElement("button");
-      b.type = "button"; b.className = "ui-btn ui-btn--text ui-btn--sm";
+      b.type = "button"; b.className = "cherrie-btn cherrie-btn--text cherrie-btn--sm";
       b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", pre.id);
       const t = document.createElement("span"); t.textContent = "펼치기";
-      b.appendChild(t); b.appendChild(Armatura.icon("caret-down"));
+      b.appendChild(t); b.appendChild(Cherrie.icon("caret-down"));
       b.addEventListener("click", () => {
         const open = b.getAttribute("aria-expanded") !== "true";
         b.setAttribute("aria-expanded", String(open));

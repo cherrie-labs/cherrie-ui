@@ -4,7 +4,7 @@
 
 - 영역 틀(`Frame`)의 영역 안, 또는 쪽 전체에 본문 폭과 쪽 여백을 줄 때 쓴다. 막대와 본문이 같은 폭 선을 쓰면 막대 제목과 쪽 제목이 같은 세로선에 선다.
 - 바탕은 화면 끝까지 가고 글은 본문 폭에 서는 띠(랜딩의 절)를 만들 때 쓴다. 띠 자식을 `data-span="bleed"`로 두고 그 안에 다시 폭 선을 둔다.
-- 가입·로그인처럼 칸이 하나인 쪽은 폭 선 하나로 된다(`--lines-max: 400px`).
+- 가입·로그인처럼 칸이 하나인 쪽은 폭 선 하나로 된다(`--cherrie-lines-max: 400px`).
 
 ### 쓰지 않을 때
 
@@ -15,17 +15,17 @@
 
 ```html
 <main data-region="main">
-  <div class="ui-lines">
-    <header class="ui-page-header">…</header>
-    <div class="ui-grid ui-grid--3">…</div>
+  <div class="cherrie-lines">
+    <header class="cherrie-page-header">…</header>
+    <div class="cherrie-grid cherrie-grid--3">…</div>
     <p>설명 문단도 본문 줄 끝까지 간다. 격자와 같은 오른쪽 끝에 선다.</p>
   </div>
 </main>
 
 <!-- 띠: 바탕은 끝까지, 안쪽 글은 바깥과 같은 본문 줄 -->
-<div class="ui-lines" data-pad="0" data-gap="0">
+<div class="cherrie-lines" data-pad="0" data-gap="0">
   <section data-span="bleed" data-surface="subtle">
-    <div class="ui-lines" data-pad="band">…</div>
+    <div class="cherrie-lines" data-pad="band">…</div>
   </section>
 </div>
 ```
@@ -33,7 +33,7 @@
 - 글 묶음은 따로 폭을 자르지 않는다(`Page` 「글 폭」). 한 줄을 짧게 둘 화면은 폭 선 자체를 `data-max="text"`로 둔다(가입, 대화, 받은편지함 읽기 창). 자식의 `data-span="text"`는 랜딩 첫 화면 제목 묶음처럼 그 덩어리 하나만 좁게 세우는 예외다. 나란한 표·격자 옆 문단에 달면 오른쪽 끝선이 둘이 된다.
 - 폭 선은 열 셋인 격자다. `[bleed-start] 쪽 여백 이상 [content-start] 최대 폭까지 [content-end] 쪽 여백 이상 [bleed-end]`. 자식은 기본으로 `content` 열에 선다.
 - 자식 사이 세로 간격은 `gap-section`, 위아래 여백은 쪽 위·아래 여백(`page-pad-top`·`page-pad-bottom`)이 기본이다.
-- 폭 선은 맥락 변수 `--bleed-inline`(쪽 여백 값)을 내보낸다. 좁은 폭에서 화면 끝까지 붙는 부품(표, 카드 목록)이 음수 여백으로 쓴다.
+- 폭 선은 맥락 변수 `--cherrie-bleed-inline`(쪽 여백 값)을 내보낸다. 좁은 폭에서 화면 끝까지 붙는 부품(표, 카드 목록)이 음수 여백으로 쓴다.
 
 ## 속성
 
@@ -44,10 +44,10 @@
 | `data-gap` | 폭 선 | 없음 · `0` · `tight` · `item` · `group` · `block` | 자식 사이 세로 간격. 역할 이름만 받고 값은 밀도가 정한다. 없으면 `gap-section` |
 | `data-span` | 폭 선의 자식 | `bleed` · `text` | `bleed`는 끝에서 끝까지(띠 바탕, 끝까지 붙는 그림), `text`는 글 폭에서 멈춘다 |
 | `data-surface` · `data-line` | 폭 선 | `Frame`과 같다 | 폭 선 자체의 바탕과 가장자리 선 |
-| `--lines-max` | 폭 선 | 길이 | `data-max` 밖의 최대 폭(가입 폼 400 등) |
-| `--lines-gap` · `--lines-pad-top` · `--lines-pad-bottom` | 폭 선 | 길이 | 간격·여백을 역할 밖 값으로 줄 때. 새 화면은 `data-gap`·`data-pad`를 쓴다 |
+| `--cherrie-lines-max` | 폭 선 | 길이 | `data-max` 밖의 최대 폭(가입 폼 400 등) |
+| `--cherrie-lines-gap` · `--cherrie-lines-pad-top` · `--cherrie-lines-pad-bottom` | 폭 선 | 길이 | 간격·여백을 역할 밖 값으로 줄 때. 새 화면은 `data-gap`·`data-pad`를 쓴다 |
 
-- 매개변수(`--lines-max`·`--lines-gap`·`--lines-pad-*`)는 물려주지 않는다(`@property … inherits: false`). 띠의 간격 0이 안쪽 폭 선으로 새지 않는다.
+- 매개변수(`--cherrie-lines-max`·`--cherrie-lines-gap`·`--cherrie-lines-pad-*`)는 물려주지 않는다(`@property … inherits: false`). 띠의 간격 0이 안쪽 폭 선으로 새지 않는다.
 
 ## 접기
 
@@ -72,10 +72,10 @@
 - 띠 바탕은 `data-span="bleed"` 자식이 갖고, 그 안의 폭 선이 글을 본문 줄에 세운다.
 
 ```html
-<div class="ui-lines" data-pad="0" data-gap="0" style="--content-max: 200px; inline-size: min(100%, 320px)">
-  <section data-span="bleed" style="background: var(--bg-subtle)">
-    <div class="ui-lines" data-pad="0" style="--content-max: 200px; padding-block: var(--space-12)">
-      <p style="margin: 0; background: var(--surface)">바탕은 끝까지, 글은 본문 줄에</p>
+<div class="cherrie-lines" data-pad="0" data-gap="0" style="--cherrie-content-max: 200px; inline-size: min(100%, 320px)">
+  <section data-span="bleed" style="background: var(--cherrie-bg-subtle)">
+    <div class="cherrie-lines" data-pad="0" style="--cherrie-content-max: 200px; padding-block: var(--cherrie-space-12)">
+      <p style="margin: 0; background: var(--cherrie-surface)">바탕은 끝까지, 글은 본문 줄에</p>
     </div>
   </section>
 </div>
@@ -87,7 +87,7 @@
 - 폭 선 안에 `Container`를 또 겹치지 않는다. 쪽 여백이 두 번 들어간다.
 
 ```html
-<div class="ui-lines" data-pad="0" style="inline-size: min(100%, 320px)">
-  <div class="ui-container"><p style="margin: 0">여백이 두 번 들어간 글</p></div>
+<div class="cherrie-lines" data-pad="0" style="inline-size: min(100%, 320px)">
+  <div class="cherrie-container"><p style="margin: 0">여백이 두 번 들어간 글</p></div>
 </div>
 ```

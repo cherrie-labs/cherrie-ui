@@ -9,51 +9,51 @@ try {
   const page = await browser.newPage({ viewport: { width: 800, height: 600 } });
   // 어두운 테마 값 그대로: 틀 rgb(23,27,32)(surface-sunken), 보통 칸 rgb(29,33,39)(surface), 한 단계 밝은 알약 rgb(73,77,84)(control-selected)
   await page.setContent(`<!doctype html><style>
-    body{margin:0;background:rgb(11,13,18);color:#eee;font:14px/20px Arial;--surface:rgb(29,33,39)}
+    body{margin:0;background:rgb(11,13,18);color:#eee;font:14px/20px Arial;--cherrie-surface:rgb(29,33,39)}
     .track{display:inline-flex;gap:2px;padding:2px;background:rgb(23,27,32)} .track button{border:0;color:#eee;background:transparent;padding:4px 8px}
     .flat [aria-selected="true"]{background:rgb(29,33,39)}
     .lifted [aria-selected="true"]{background:rgb(73,77,84)}
     .ringed [aria-selected="true"]{background:rgb(23,27,32);box-shadow:inset 0 0 0 1px rgb(90,94,100)}
     .under [aria-selected="true"]{background:transparent;border-bottom:2px solid hotpink}
-    .ui-input{display:block;margin:8px;height:32px;border:1px solid rgb(57,61,68);color:#eee;padding:0 8px}
+    .cherrie-input{display:block;margin:8px;height:32px;border:1px solid rgb(57,61,68);color:#eee;padding:0 8px}
     #dis-same{background:rgb(23,27,32)} #dis-deep{background:rgb(11,13,18)}
     .box{display:flex;gap:4px;margin:8px;padding:4px;border:1px solid rgb(57,61,68)} .box input{border:0;background:transparent;color:#eee;width:60px}
-    .ui-tag{display:inline-block;padding:0 6px;border:1px solid transparent}
-    #tags-gone{background:rgb(11,13,18)} #tags-gone .ui-tag{background:rgb(11,13,18)}
-    #tags-kept{background:rgb(11,13,18)} #tags-kept .ui-tag{background:rgb(29,33,39)}
+    .cherrie-tag{display:inline-block;padding:0 6px;border:1px solid transparent}
+    #tags-gone{background:rgb(11,13,18)} #tags-gone .cherrie-tag{background:rgb(11,13,18)}
+    #tags-kept{background:rgb(11,13,18)} #tags-kept .cherrie-tag{background:rgb(29,33,39)}
     .group{display:inline-flex;gap:2px;padding:2px;background:rgb(11,13,18)} .group button{border:0;color:#eee;padding:4px 8px;background:transparent}
     #same-gray [aria-pressed="true"],#same-gray :disabled{background:rgb(39,44,50)}
     #clear-off [aria-pressed="true"]{background:rgb(39,44,50)}
     #on-off [aria-pressed="true"]{background:rgb(39,44,50)}
-    tr[aria-selected="true"] td{background:rgb(39,44,50)} .ui-badge{display:inline-block;padding:0 6px}
-    .ui-sidebar{--bg-side:rgb(23,27,32);background:rgb(23,27,32);padding:4px;margin:8px;width:200px} .ui-sidebar a{display:block;color:#eee;padding:4px 8px}
-    .ui-sidebar [aria-current="page"]{box-shadow:0 0 0 1px rgb(57,61,68)}
-    #side-dim{--bg-side-hover:rgb(36,41,48)} #side-dim [aria-current="page"]{background:rgb(29,33,39)}
-    #side-lift{--bg-side-hover:rgb(29,33,39)} #side-lift [aria-current="page"]{background:rgb(40,44,51)}
-    #side-menu{--bg-side-hover:rgb(36,41,48);background:rgb(40,44,51)} #side-menu [aria-current="page"]{background:rgb(29,33,39)}
-    .ui-badge--count{display:inline-block;min-width:20px;border-radius:10px}
-    #seg-gone .ui-badge--count{background:rgb(23,27,32)} #seg-kept .ui-badge--count{background:rgb(48,53,60)}
-    #row-flat .ui-badge{background:rgb(39,44,50)} #row-ringed .ui-badge{background:rgb(39,44,50);box-shadow:inset 0 0 0 1px rgb(90,94,100)}
+    tr[aria-selected="true"] td{background:rgb(39,44,50)} .cherrie-badge{display:inline-block;padding:0 6px}
+    .cherrie-sidebar{--cherrie-bg-side:rgb(23,27,32);background:rgb(23,27,32);padding:4px;margin:8px;width:200px} .cherrie-sidebar a{display:block;color:#eee;padding:4px 8px}
+    .cherrie-sidebar [aria-current="page"]{box-shadow:0 0 0 1px rgb(57,61,68)}
+    #side-dim{--cherrie-bg-side-hover:rgb(36,41,48)} #side-dim [aria-current="page"]{background:rgb(29,33,39)}
+    #side-lift{--cherrie-bg-side-hover:rgb(29,33,39)} #side-lift [aria-current="page"]{background:rgb(40,44,51)}
+    #side-menu{--cherrie-bg-side-hover:rgb(36,41,48);background:rgb(40,44,51)} #side-menu [aria-current="page"]{background:rgb(29,33,39)}
+    .cherrie-badge--count{display:inline-block;min-width:20px;border-radius:10px}
+    #seg-gone .cherrie-badge--count{background:rgb(23,27,32)} #seg-kept .cherrie-badge--count{background:rgb(48,53,60)}
+    #row-flat .cherrie-badge{background:rgb(39,44,50)} #row-ringed .cherrie-badge{background:rgb(39,44,50);box-shadow:inset 0 0 0 1px rgb(90,94,100)}
   </style><body>
     <div class="track flat" id="t-flat"><button id="flat" aria-selected="true">주</button><button>월</button></div>
     <div class="track lifted"><button id="lifted" aria-selected="true">주</button><button>월</button></div>
     <div class="track ringed"><button id="ringed" aria-selected="true">주</button><button>월</button></div>
     <div class="track under"><button id="under" aria-selected="true">주</button><button>월</button></div>
-    <input class="ui-input" id="dis-same" disabled value="조직">
-    <input class="ui-input" id="dis-deep" readonly value="메일">
-    <div class="box" id="tags-gone"><span class="ui-tag">접근성</span><input disabled></div>
-    <div class="box" id="tags-kept"><span class="ui-tag">접근성</span><input readonly></div>
+    <input class="cherrie-input" id="dis-same" disabled value="조직">
+    <input class="cherrie-input" id="dis-deep" readonly value="메일">
+    <div class="box" id="tags-gone"><span class="cherrie-tag">접근성</span><input disabled></div>
+    <div class="box" id="tags-kept"><span class="cherrie-tag">접근성</span><input readonly></div>
     <div class="group" id="same-gray"><button aria-pressed="true">목록</button><button disabled>지도</button></div>
     <div class="group" id="clear-off"><button aria-pressed="true">목록</button><button disabled>지도</button></div>
     <div class="group" id="on-off"><button aria-pressed="true">굵게</button><button aria-pressed="true" disabled>기울임</button></div>
-    <nav class="ui-sidebar" id="side-dim"><ul><li><a href="#" aria-current="page" id="cur-dim">홈</a></li><li><a href="#">대시보드</a></li></ul></nav>
-    <nav class="ui-sidebar" id="side-menu"><ul><li><a href="#" aria-current="page" id="cur-menu">홈</a></li></ul></nav>
-    <nav class="ui-sidebar" id="side-lift"><ul><li><a href="#" aria-current="page" id="cur-lift">홈</a></li><li><a href="#">대시보드</a></li></ul></nav>
-    <div class="track" id="seg-gone"><button>전체 <span class="ui-badge ui-badge--count">12</span></button></div>
-    <div class="track" id="seg-kept"><button>전체 <span class="ui-badge ui-badge--count">12</span></button></div>
-    <table><tbody><tr aria-selected="true" id="row-flat"><td><span class="ui-badge">재고 대기</span></td></tr>
-    <tr aria-selected="true" id="row-ringed"><td><span class="ui-badge">입금 대기</span></td></tr>
-    <tr aria-selected="true" id="row-color"><td><span class="ui-badge" style="background:rgb(70,52,20)">초대 대기</span></td></tr></tbody></table>
+    <nav class="cherrie-sidebar" id="side-dim"><ul><li><a href="#" aria-current="page" id="cur-dim">홈</a></li><li><a href="#">대시보드</a></li></ul></nav>
+    <nav class="cherrie-sidebar" id="side-menu"><ul><li><a href="#" aria-current="page" id="cur-menu">홈</a></li></ul></nav>
+    <nav class="cherrie-sidebar" id="side-lift"><ul><li><a href="#" aria-current="page" id="cur-lift">홈</a></li><li><a href="#">대시보드</a></li></ul></nav>
+    <div class="track" id="seg-gone"><button>전체 <span class="cherrie-badge cherrie-badge--count">12</span></button></div>
+    <div class="track" id="seg-kept"><button>전체 <span class="cherrie-badge cherrie-badge--count">12</span></button></div>
+    <table><tbody><tr aria-selected="true" id="row-flat"><td><span class="cherrie-badge">재고 대기</span></td></tr>
+    <tr aria-selected="true" id="row-ringed"><td><span class="cherrie-badge">입금 대기</span></td></tr>
+    <tr aria-selected="true" id="row-color"><td><span class="cherrie-badge" style="background:rgb(70,52,20)">초대 대기</span></td></tr></tbody></table>
   </body>`);
   const { stateSurface, stateChecked } = await page.evaluate(audit);
   const hit = (kind, text) => stateSurface.some(f => f.kind === kind && f.selector.includes(text));

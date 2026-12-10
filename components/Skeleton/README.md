@@ -6,25 +6,25 @@
 
 ### 쓰지 않을 때
 
-- 단추 안에서 기다릴 때는 `ui-spinner`다. 모양을 모르는 긴 대기도 마찬가지다.
+- 단추 안에서 기다릴 때는 `cherrie-spinner`다. 모양을 모르는 긴 대기도 마찬가지다.
 - 비어서 채울 것이 없을 때는 쓰지 않는다. 그것은 `EmptyState`다.
 
 ## 마크업
 
 ```html
-<div class="ui-card" aria-busy="true">
-  <span class="ui-sr-only">불러오는 중</span>
+<div class="cherrie-card" aria-busy="true">
+  <span class="cherrie-sr-only">불러오는 중</span>
   <div aria-hidden="true">
-    <span class="ui-skeleton ui-skeleton--circle" style="width:40px;height:40px"></span>
-    <span class="ui-skeleton ui-skeleton--title"></span>
-    <span class="ui-skeleton ui-skeleton--text"></span>
+    <span class="cherrie-skeleton cherrie-skeleton--circle" style="width:40px;height:40px"></span>
+    <span class="cherrie-skeleton cherrie-skeleton--title"></span>
+    <span class="cherrie-skeleton cherrie-skeleton--text"></span>
   </div>
 </div>
 ```
 
-- 변형: `ui-skeleton--text`(글 줄), `--title`(제목 줄), `--circle`(원형, 크기는 소비자가 준다), `--block`(이미지·차트 덩어리).
+- 변형: `cherrie-skeleton--text`(글 줄), `--title`(제목 줄), `--circle`(원형, 크기는 소비자가 준다), `--block`(이미지·차트 덩어리).
 - 틀은 반짝이는 띠 대신 투명도가 맥박처럼 오르내린다. 움직임 줄이기에서는 멈춘다.
-- 내용이 오면 틀을 치우고 내용 덮개에 `ui-reveal`을 단다.
+- 내용이 오면 틀을 치우고 내용 덮개에 `cherrie-reveal`을 단다.
 
 ## 행동
 
@@ -34,13 +34,13 @@
 ## 움직임
 
 - 맥박: 투명도 1에서 0.5, 1000ms, `ease-linear`, 무한 왕복.
-- 내용 드러남(`ui-reveal`): 투명도 0·`blur-small`에서 선명하게, `duration-slow`, `ease-in-out`.
+- 내용 드러남(`cherrie-reveal`): 투명도 0·`blur-small`에서 선명하게, `duration-slow`, `ease-in-out`.
 
 ## 소비자가 주는 것
 
 - 실제 내용과 같은 크기·줄 수의 틀. 내용이 채워질 때 화면이 밀리지 않게 한다.
 - 컨테이너에 `aria-busy="true"`, 그리고 낭독용 숨김 글자 「불러오는 중」. 틀 자체는 `aria-hidden="true"`로 가린다.
-- 숨김 글자는 `ui-sr-only` 클래스로 단다. 원 모양 틀(`ui-skeleton--circle`)은 기본 `control-md` 크기이고, 다른 크기는 소비자가 width·height로 준다.
+- 숨김 글자는 `cherrie-sr-only` 클래스로 단다. 원 모양 틀(`cherrie-skeleton--circle`)은 기본 `control-md` 크기이고, 다른 크기는 소비자가 width·height로 준다.
 - 내용이 오면 `aria-busy`를 지운다.
 
 ## 해야 할 것
@@ -49,13 +49,13 @@
 - 로딩이 매우 짧을 수 있으면 약 200ms 뒤에 보인다.
 
 ```html
-<div class="ui-card" aria-busy="true" style="inline-size: min(100%, 240px)">
-  <span class="ui-sr-only">불러오는 중</span>
-  <div class="ui-stack ui-stack--8" aria-hidden="true">
-    <span class="ui-skeleton ui-skeleton--title"></span>
-    <span class="ui-skeleton ui-skeleton--text"></span>
-    <span class="ui-skeleton ui-skeleton--text" style="inline-size: 80%"></span>
-    <span class="ui-skeleton ui-skeleton--text" style="inline-size: 55%"></span>
+<div class="cherrie-card" aria-busy="true" style="inline-size: min(100%, 240px)">
+  <span class="cherrie-sr-only">불러오는 중</span>
+  <div class="cherrie-stack cherrie-stack--8" aria-hidden="true">
+    <span class="cherrie-skeleton cherrie-skeleton--title"></span>
+    <span class="cherrie-skeleton cherrie-skeleton--text"></span>
+    <span class="cherrie-skeleton cherrie-skeleton--text" style="inline-size: 80%"></span>
+    <span class="cherrie-skeleton cherrie-skeleton--text" style="inline-size: 55%"></span>
   </div>
 </div>
 ```
@@ -67,12 +67,12 @@
 - 실패했을 때 틀을 계속 두지 않는다. 오류를 알린다.
 
 ```html
-<div class="ui-card" aria-busy="true" style="inline-size: min(100%, 240px)">
-  <span class="ui-sr-only">불러오는 중</span>
-  <div class="ui-stack ui-stack--8" aria-hidden="true">
-    <span class="ui-skeleton ui-skeleton--title"></span>
-    <span class="ui-spinner ui-spinner--md"></span>
-    <span class="ui-skeleton ui-skeleton--text"></span>
+<div class="cherrie-card" aria-busy="true" style="inline-size: min(100%, 240px)">
+  <span class="cherrie-sr-only">불러오는 중</span>
+  <div class="cherrie-stack cherrie-stack--8" aria-hidden="true">
+    <span class="cherrie-skeleton cherrie-skeleton--title"></span>
+    <span class="cherrie-spinner cherrie-spinner--md"></span>
+    <span class="cherrie-skeleton cherrie-skeleton--text"></span>
   </div>
 </div>
 ```

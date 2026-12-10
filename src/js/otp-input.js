@@ -1,6 +1,6 @@
 /* OtpInput — 인증번호 칸. 한 칸에 한 자리, 자동 이동, 붙여넣기로 한 번에 채움.
-   마크업: <div class="ui-otp-input" data-ui="otp-input" data-length="6" data-name="code" role="group" aria-labelledby="라벨id"> (칸은 스크립트가 만든다)
-   다 채우면 ui-otp:complete {value}. 틀리면 Armatura.otpInput.setError(el, "문장").
+   마크업: <div class="cherrie-otp-input" data-cherrie="otp-input" data-length="6" data-name="code" role="group" aria-labelledby="라벨id"> (칸은 스크립트가 만든다)
+   다 채우면 cherrie-otp:complete {value}. 틀리면 Cherrie.otpInput.setError(el, "문장").
    다시 보내기 줄: 안에 [data-otp-timer](남은 시간) 와 [data-otp-resend](단추) 를 두면 data-timer="180"(초)로 시작한다. */
 (() => {
   const inst = new WeakMap();
@@ -14,10 +14,10 @@
     const was = kept.get(root);
     kept.delete(root);
     const name = root.getAttribute("data-name");
-    let cellsBox = root.querySelector(".ui-otp-input__cells");
+    let cellsBox = root.querySelector(".cherrie-otp-input__cells");
     if (!cellsBox) {
       cellsBox = document.createElement("div");
-      cellsBox.className = "ui-otp-input__cells";
+      cellsBox.className = "cherrie-otp-input__cells";
       root.insertBefore(cellsBox, root.firstChild);
     }
     const labelBase = root.getAttribute("data-cell-label") || "인증번호";
@@ -25,7 +25,7 @@
     for (let i = 0; i < length; i++) {
       const c = document.createElement("input");
       c.type = "text";
-      c.className = "ui-otp-input__cell";
+      c.className = "cherrie-otp-input__cell";
       c.setAttribute("inputmode", "numeric");
       c.setAttribute("pattern", "[0-9]*");
       c.setAttribute("autocomplete", i === 0 ? "one-time-code" : "off");
@@ -39,19 +39,19 @@
     if (name) hidden.name = name;
     root.appendChild(hidden);
 
-    const field = root.closest(".ui-field");
-    let errBox = field && field.querySelector(".ui-field__error");
+    const field = root.closest(".cherrie-field");
+    let errBox = field && field.querySelector(".cherrie-field__error");
     const ownErrBox = !errBox;
     if (!errBox) {
       errBox = document.createElement("div");
-      errBox.className = "ui-field__error";
+      errBox.className = "cherrie-field__error";
       errBox.hidden = true;
       errBox.setAttribute("role", "alert");
-      errBox.id = `${root.id || `ui-otp-${Math.random().toString(36).slice(2, 7)}`}-err`;
-      errBox.appendChild(Armatura.icon("warning-circle"));
+      errBox.id = `${root.id || `cherrie-otp-${Math.random().toString(36).slice(2, 7)}`}-err`;
+      errBox.appendChild(Cherrie.icon("warning-circle"));
       errBox.appendChild(document.createElement("span"));
     }
-    Armatura.fieldError.place(errBox, field, cellsBox);
+    Cherrie.fieldError.place(errBox, field, cellsBox);
     cells.forEach(c => { c.setAttribute("aria-describedby", errBox.id); });
 
     const timerEl = root.querySelector("[data-otp-timer]");
@@ -78,9 +78,9 @@
       const v = value();
       hidden.value = v;
       cells.forEach(c => { c.toggleAttribute("data-filled", c.value !== ""); });
-      root.dispatchEvent(new CustomEvent("ui-otp:change", { bubbles: true, detail: { value: v } }));
+      root.dispatchEvent(new CustomEvent("cherrie-otp:change", { bubbles: true, detail: { value: v } }));
       if (fromUser && v.length === length) {
-        root.dispatchEvent(new CustomEvent("ui-otp:complete", { bubbles: true, detail: { value: v } }));
+        root.dispatchEvent(new CustomEvent("cherrie-otp:complete", { bubbles: true, detail: { value: v } }));
       }
     }
 
@@ -139,7 +139,7 @@
 
     function onResend() {
       if (!resendBtn || resendBtn.disabled) return;
-      root.dispatchEvent(new CustomEvent("ui-otp:resend", { bubbles: true }));
+      root.dispatchEvent(new CustomEvent("cherrie-otp:resend", { bubbles: true }));
     }
 
     function drawTimer() {
@@ -156,7 +156,7 @@
       tick = setInterval(() => {
         left -= 1;
         drawTimer();
-        if (left <= 0) { clearInterval(tick); root.dispatchEvent(new CustomEvent("ui-otp:expire", { bubbles: true })); }
+        if (left <= 0) { clearInterval(tick); root.dispatchEvent(new CustomEvent("cherrie-otp:expire", { bubbles: true })); }
       }, 1000);
     }
 
@@ -193,7 +193,7 @@
         cells.forEach(c => { c.setAttribute("aria-invalid", "true"); });
         errBox.querySelector("span").textContent = msg || "인증번호가 맞지 않습니다. 다시 확인해 주세요.";
         errBox.hidden = false;
-        Armatura.motion.replay(cellsBox, "ui-shake");
+        Cherrie.motion.replay(cellsBox, "cherrie-shake");
         cells[0].focus();
       },
       clearError,
@@ -223,14 +223,14 @@
   }
 
   function get(idOrEl) {
-    let t = Armatura.byId(idOrEl);
-    if (t && t.closest && !inst.get(t)) t = t.closest(".ui-otp-input") || t;
-    if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
+    let t = Cherrie.byId(idOrEl);
+    if (t && t.closest && !inst.get(t)) t = t.closest(".cherrie-otp-input") || t;
+    if (t && !inst.get(t)) Cherrie.init(t.parentNode || document);
     return t && inst.get(t);
   }
 
-  Armatura.register("otp-input", setup);
-  Armatura.otpInput = {
+  Cherrie.register("otp-input", setup);
+  Cherrie.otpInput = {
     getValue(el) { const a = get(el); return a ? a.getValue() : ""; },
     setError(el, msg) { const a = get(el); if (a) a.setError(msg); },
     clearError(el) { const a = get(el); if (a) a.clearError(); },

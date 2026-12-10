@@ -1,6 +1,6 @@
 <h1><picture><source media="(prefers-color-scheme: dark)" srcset="docs/brand/mark-dark.svg"><img src="docs/brand/mark-light.svg" width="40" height="40" alt="" align="absmiddle"></picture> Armatura</h1>
 
-프레임워크 없는 HTML 마크업과 `ui-` 클래스, CSS 변수 토큰으로 된 웹 디자인 시스템이다. 화면 견본(템플릿) <!-- count:templates -->21<!-- /count -->종을 포함해 컴포넌트 <!-- count:components -->122<!-- /count -->개가 있고, 설치하지 않고 복사해 가서 내 것으로 만든다.
+프레임워크 없는 HTML 마크업과 `cherrie-` 클래스, CSS 변수 토큰으로 된 웹 디자인 시스템이다. 화면 견본(템플릿) <!-- count:templates -->21<!-- /count -->종을 포함해 컴포넌트 <!-- count:components -->122<!-- /count -->개가 있고, 설치하지 않고 복사해 가서 내 것으로 만든다.
 
 개인 용도로 만든 디자인 시스템이다. MIT 라이선스로 자유롭게 가져다 써도 되지만, 이슈·PR 같은 기여는 받지 않는다.
 
@@ -26,19 +26,19 @@
 <head>
   <link rel="stylesheet" href="armatura/armatura.css">
   <style>
-    @layer armatura, product;
+    @layer cherrie, product;
     @layer product { /* 제품 스타일 */ }
   </style>
 </head>
-<body class="ui-root">
-  <button class="ui-btn ui-btn--primary">저장</button>
-  <span class="ui-badge ui-badge--success">완료</span>
+<body class="cherrie-root">
+  <button class="cherrie-btn cherrie-btn--primary">저장</button>
+  <span class="cherrie-badge cherrie-badge--success">완료</span>
   <script src="armatura/armatura.js"></script>
 </body>
 </html>
 ```
 
-- `class="ui-root"`를 앱 바깥 요소에 단다. 움직임 줄이기와 한글 줄바꿈 규칙이 이 아래에서 돈다.
+- `class="cherrie-root"`를 앱 바깥 요소에 단다. 움직임 줄이기와 한글 줄바꿈 규칙이 이 아래에서 돈다.
 - `data-theme`은 `light`·`dark`다. 속성이 없으면 시스템 설정을 따른다.
 - `data-density`는 `compact`(업무 화면)·`regular`(기본값)·`spacious`(읽는 글·랜딩)다. 사이트 하나에 밀도 하나다.
 - 마크업은 각 컴포넌트의 `components/<이름>/preview.html`에서 옮긴다. 새 화면은 가장 가까운 템플릿 `components/Template*/`에서 시작한다.

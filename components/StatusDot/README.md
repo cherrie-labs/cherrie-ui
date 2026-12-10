@@ -12,18 +12,18 @@
 ## 마크업
 
 ```html
-<span class="ui-status">
-  <span class="ui-status-dot ui-status-dot--success" aria-hidden="true"></span>정상 운영 중
+<span class="cherrie-status">
+  <span class="cherrie-status-dot cherrie-status-dot--success" aria-hidden="true"></span>정상 운영 중
 </span>
 
-<span class="ui-status-dot ui-status-dot--success ui-status-dot--live" role="img" aria-label="온라인"></span>
+<span class="cherrie-status-dot cherrie-status-dot--success cherrie-status-dot--live" role="img" aria-label="온라인"></span>
 ```
 
-- 상태: `ui-status-dot--success|warning|danger|info|neutral`. 뜻은 README의 상태 색 표를 따른다.
-- 브랜드 점: `ui-status-dot--key`(체리). 상태가 아니라 「새 소식·안 읽음」 표시다. 키 컬러가 나오는 몇 안 되는 자리이므로 한 화면에 몇 개만 둔다.
+- 상태: `cherrie-status-dot--success|warning|danger|info|neutral`. 뜻은 README의 상태 색 표를 따른다.
+- 브랜드 점: `cherrie-status-dot--key`(체리). 상태가 아니라 「새 소식·안 읽음」 표시다. 키 컬러가 나오는 몇 안 되는 자리이므로 한 화면에 몇 개만 둔다.
 - 크기: `--sm` 6px · 기본 8px · `--lg` 10px.
 - 속 빈 점 `--hollow`는 색 말고 모양으로 구분해야 할 상태(예: 이번 범위 밖)에 쓴다.
-- `ui-status`는 점과 글자를 한 줄로 묶는다. `ui-status--sm`은 작은 글자용이다.
+- `cherrie-status`는 점과 글자를 한 줄로 묶는다. `cherrie-status--sm`은 작은 글자용이다.
 
 ## 움직임
 
@@ -41,8 +41,8 @@
 - 맥박은 화면에 몇 개만 둔다.
 
 ```html
-<span class="ui-status">
-  <span class="ui-status-dot ui-status-dot--success" aria-hidden="true"></span>정상 운영 중
+<span class="cherrie-status">
+  <span class="cherrie-status-dot cherrie-status-dot--success" aria-hidden="true"></span>정상 운영 중
 </span>
 ```
 
@@ -53,9 +53,9 @@
 - 새 색을 만들지 않는다. 더 나눠야 하면 `--hollow` 같은 모양을 더한다.
 
 ```html
-<div class="ui-stack ui-stack--8">
-  <span class="ui-status"><span class="ui-status-dot ui-status-dot--success" aria-hidden="true"></span>디자인팀</span>
-  <span class="ui-status"><span class="ui-status-dot ui-status-dot--danger" aria-hidden="true"></span>개발팀</span>
+<div class="cherrie-stack cherrie-stack--8">
+  <span class="cherrie-status"><span class="cherrie-status-dot cherrie-status-dot--success" aria-hidden="true"></span>디자인팀</span>
+  <span class="cherrie-status"><span class="cherrie-status-dot cherrie-status-dot--danger" aria-hidden="true"></span>개발팀</span>
 </div>
 ```
 

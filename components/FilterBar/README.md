@@ -11,36 +11,36 @@
 ## 마크업
 
 ```html
-<div class="ui-section__header">
-  <h3 class="ui-section__title">열린 할 일 <span class="ui-section__count">83</span></h3>
+<div class="cherrie-section__header">
+  <h3 class="cherrie-section__title">열린 할 일 <span class="cherrie-section__count">83</span></h3>
 </div>
-<div class="ui-filter-bar" role="group" aria-label="할 일 도구" data-ui="filter-bar">
-  <div class="ui-input-wrap ui-filter-bar__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" aria-label="할 일 찾기"></div>
-  <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet">
-    <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true" data-default>전체 <span class="ui-tag__n">83</span></button>
-    <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">막힘 <span class="ui-tag__n">29</span></button>
+<div class="cherrie-filter-bar" role="group" aria-label="할 일 도구" data-cherrie="filter-bar">
+  <div class="cherrie-input-wrap cherrie-filter-bar__search"><i class="cherrie-icon" data-icon="magnifying-glass"></i><input class="cherrie-input cherrie-input--sm" type="search" aria-label="할 일 찾기"></div>
+  <div class="cherrie-tag-group cherrie-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet">
+    <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="true" data-default>전체 <span class="cherrie-tag__n">83</span></button>
+    <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">막힘 <span class="cherrie-tag__n">29</span></button>
   </div>
-  <div class="ui-filter-bar__actions">
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm"><i class="ui-icon" data-icon="export"></i><span class="ui-filter-bar__action-label">내보내기</span></button>
+  <div class="cherrie-filter-bar__actions">
+    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm"><i class="cherrie-icon" data-icon="export"></i><span class="cherrie-filter-bar__action-label">내보내기</span></button>
   </div>
 </div>
 ```
 
 - 묶음은 셋이다: 찾기(`__search`), 거르기·정렬(`__group`, 칩끼리 4px), 동작(`__actions`). 묶음 사이는 16px다.
 - 동작 묶음은 `margin-left: auto`로 오른쪽 끝에 붙는다. 거르기 칩과 같은 줄에 있어도 맥락이 다르다는 것을 자리로 말한다.
-- 정렬처럼 이름이 필요한 묶음은 앞에 `ui-filter-bar__label`(「정렬」)을 둔다. 거르기와 정렬 사이를 더 갈라야 하면 `<hr class="ui-filter-bar__sep">`(세로 1px)을 둔다.
+- 정렬처럼 이름이 필요한 묶음은 앞에 `cherrie-filter-bar__label`(「정렬」)을 둔다. 거르기와 정렬 사이를 더 갈라야 하면 `<hr class="cherrie-filter-bar__sep">`(세로 1px)을 둔다.
 - 절 제목과 한 줄에 둘 때는 제목 바로 뒤에 둔다. 제목과 24px 떨어진다.
-- 한 줄 안의 컨트롤은 높이와 글자가 같다. 바가 줄 안의 `ui-input`·`ui-select`·`ui-btn`·`ui-segmented`·칩·복합 입력 칸(MultiSelect 등)을 `control-sm`(32px) 높이와 `body-sm`(13px) 글자로 맞추므로 `--sm` 수식어를 빠뜨려도 섞이지 않는다.
-- 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서는 바가 `control-sm`을 44px로 올려 줄 안의 모든 컨트롤이 44px다. 「필터 N」 단추·검색 칸·정렬 칸·분할 선택·아이콘 단추가 한 높이로 선다. 「필터」 시트(`ui-filter-bar__sheet`)로 옮겨 간 칩과 입력 칸도 바 밖이지만 같은 44px다.
+- 한 줄 안의 컨트롤은 높이와 글자가 같다. 바가 줄 안의 `cherrie-input`·`cherrie-select`·`cherrie-btn`·`cherrie-segmented`·칩·복합 입력 칸(MultiSelect 등)을 `control-sm`(32px) 높이와 `body-sm`(13px) 글자로 맞추므로 `--sm` 수식어를 빠뜨려도 섞이지 않는다.
+- 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서는 바가 `control-sm`을 44px로 올려 줄 안의 모든 컨트롤이 44px다. 「필터 N」 단추·검색 칸·정렬 칸·분할 선택·아이콘 단추가 한 높이로 선다. 「필터」 시트(`cherrie-filter-bar__sheet`)로 옮겨 간 칩과 입력 칸도 바 밖이지만 같은 44px다.
 - 테두리는 모두 `control-border` 하나다(입력 칸·선택 상자·보조 단추·칩·+N).
 
 ## 주의 띠
 
 ```html
-<div class="ui-attention" role="status">
-  <span class="ui-attention__count">분류 대기 <b>7</b></span>
-  <p class="ui-attention__text">과제가 정해지지 않은 할 일이 있다. 영역 담당이 과제를 고른다.</p>
-  <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">분류 대기만 보기</button>
+<div class="cherrie-attention" role="status">
+  <span class="cherrie-attention__count">분류 대기 <b>7</b></span>
+  <p class="cherrie-attention__text">과제가 정해지지 않은 할 일이 있다. 영역 담당이 과제를 고른다.</p>
+  <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">분류 대기만 보기</button>
 </div>
 ```
 
@@ -49,7 +49,7 @@
 
 ## 소비자가 주는 것
 
-- 묶음 이름(`aria-label`). 칩 안의 건수는 화면 코드가 센 값이다(`ui-tag__n`).
+- 묶음 이름(`aria-label`). 칩 안의 건수는 화면 코드가 센 값이다(`cherrie-tag__n`).
 - 동작은 많아야 둘이다. 더 많으면 `Menu`로 접는다.
 
 ## 해야 할 것
@@ -58,30 +58,30 @@
 - 줄이 좁아지면 줄바꿈한다. 동작 묶음은 줄이 바뀌어도 오른쪽 끝에 남는다.
 
 ```html
-<div class="ui-filter-bar" role="group" aria-label="할 일 도구">
-  <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태">
-    <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true">전체 <span class="ui-tag__n">83</span></button>
-    <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">막힘 <span class="ui-tag__n">29</span></button>
+<div class="cherrie-filter-bar" role="group" aria-label="할 일 도구">
+  <div class="cherrie-tag-group cherrie-filter-bar__group" role="group" aria-label="상태">
+    <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="true">전체 <span class="cherrie-tag__n">83</span></button>
+    <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">막힘 <span class="cherrie-tag__n">29</span></button>
   </div>
-  <div class="ui-filter-bar__actions">
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">내보내기</button>
+  <div class="cherrie-filter-bar__actions">
+    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">내보내기</button>
   </div>
 </div>
 ```
 
 ## 하지 말 것
 
-- 주 단추(검정)를 이 줄에 두지 않는다. 화면의 주 동작은 화면 머리(`ui-heading-row__actions`)에 둔다.
+- 주 단추(검정)를 이 줄에 두지 않는다. 화면의 주 동작은 화면 머리(`cherrie-heading-row__actions`)에 둔다.
 - 동작 단추를 거르기 칩 바로 옆에 같은 간격으로 붙이지 않는다. 칩 하나처럼 읽힌다.
 
 ```html
-<div class="ui-filter-bar" role="group" aria-label="할 일 도구">
-  <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태">
-    <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true">전체 <span class="ui-tag__n">83</span></button>
-    <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">막힘 <span class="ui-tag__n">29</span></button>
+<div class="cherrie-filter-bar" role="group" aria-label="할 일 도구">
+  <div class="cherrie-tag-group cherrie-filter-bar__group" role="group" aria-label="상태">
+    <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="true">전체 <span class="cherrie-tag__n">83</span></button>
+    <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">막힘 <span class="cherrie-tag__n">29</span></button>
   </div>
-  <div class="ui-filter-bar__actions">
-    <button type="button" class="ui-btn ui-btn--primary ui-btn--sm">새 할 일</button>
+  <div class="cherrie-filter-bar__actions">
+    <button type="button" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm">새 할 일</button>
   </div>
 </div>
 ```
@@ -91,14 +91,14 @@
 칩이 한 줄에 들지 않을 만큼 많으면(주문 상태 14개) 묶음 안에 `OverflowList`를 넣는다. 넓은 폭에서는 검색 칸 옆 남은 폭에 드는 칩만 보이고, 나머지는 +N 단추 뒤 펼친 상자에 접힌다. 칩이 두 줄로 늘어 목록이 아래로 밀리지 않는다.
 
 ```html
-<div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet">
-  <div class="ui-overflow" data-ui="overflow-list">
-    <div class="ui-overflow__track">
-      <span class="ui-overflow__item"><button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">입금 대기</button></span>
+<div class="cherrie-tag-group cherrie-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet">
+  <div class="cherrie-overflow" data-cherrie="overflow-list">
+    <div class="cherrie-overflow__track">
+      <span class="cherrie-overflow__item"><button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">입금 대기</button></span>
       …
-      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-overflow__more" hidden>더 보기</button>
+      <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" hidden>더 보기</button>
     </div>
-    <div class="ui-popover ui-overflow__panel" popover><div class="ui-overflow__panel-list"></div></div>
+    <div class="cherrie-popover cherrie-overflow__panel" popover><div class="cherrie-overflow__panel-list"></div></div>
   </div>
 </div>
 ```
@@ -107,12 +107,12 @@
 - 바가 `OverflowList`를 담은 묶음의 기본 폭을 160px로 잡는다. 칩 전체 폭을 기본 폭으로 두면 묶음이 통째로 다음 줄로 내려간다.
 - 고른 칩이 +N 뒤에 있으면 +N이 고른 칩과 같은 모양(`accent-soft` 바탕, `accent` 테두리)이 된다. 줄만 봐도 거르기가 걸려 있다는 것을 안다.
 - 칩 처리는 묶음에 위임한다. 펼친 상자도 묶음 안에 있어 상자 안 칩의 클릭이 묶음까지 올라온다.
-- 칩을 갈아 끼우면 `Armatura.overflowList.refresh(루트)`를 부른다.
+- 칩을 갈아 끼우면 `Cherrie.overflowList.refresh(루트)`를 부른다.
 - 600px 미만의 「필터 N」 시트 안에서는 바가 `OverflowList`를 풀어 칩을 모두 줄바꿈해 펼치고 +N을 숨긴다(CSS `display: contents`).
 
 ## 좁은 폭
 
-바 자신의 폭이 600px보다 좁으면(컨테이너 쿼리 `ui-filter-bar`) 거르기 묶음을 「필터 N」 단추 뒤 BottomSheet로 접는다. 390px 휴대폰(본문 358px)에서는 첫 줄에 [검색 칸][필터 N][동작 아이콘]만 남는다. 칩 14개가 네 줄을 차지하던 목록 위 공간이 한 줄(32px)로 줄어든다.
+바 자신의 폭이 600px보다 좁으면(컨테이너 쿼리 `cherrie-filter-bar`) 거르기 묶음을 「필터 N」 단추 뒤 BottomSheet로 접는다. 390px 휴대폰(본문 358px)에서는 첫 줄에 [검색 칸][필터 N][동작 아이콘]만 남는다. 칩 14개가 네 줄을 차지하던 목록 위 공간이 한 줄(32px)로 줄어든다.
 
 | 요소 | 600px 미만에서 |
 | --- | --- |
@@ -123,11 +123,11 @@
 | `__actions` | 첫 줄 끝에 남는다. 글자를 `__action-label`에 담은 단추는 아이콘만 보이는 정사각 단추가 되고, 글자는 화면 낭독용 이름으로 남는다 |
 | `__sheet-toggle` | 평소 `display: none`. 접을 묶음이 있으면 스크립트가 검색 칸 뒤에 만든다 |
 
-「필터 N」 시트는 이렇게 움직인다(`data-ui="filter-bar"`, `src/js/filter-bar.js`).
+「필터 N」 시트는 이렇게 움직인다(`data-cherrie="filter-bar"`, `src/js/filter-bar.js`).
 
-1. 단추를 누르면 `data-narrow="sheet"` 묶음 노드를 시트 본문으로 옮기고 `Armatura.bottomSheet.open`을 부른다. 시트는 `data-sheet`에 적은 id의 `ui-bottom-sheet`다. 없으면 스크립트가 `ui-bottom-sheet--adaptive`로 만들어 `body`에 붙인다.
+1. 단추를 누르면 `data-narrow="sheet"` 묶음 노드를 시트 본문으로 옮기고 `Cherrie.bottomSheet.open`을 부른다. 시트는 `data-sheet`에 적은 id의 `cherrie-bottom-sheet`다. 없으면 스크립트가 `cherrie-bottom-sheet--adaptive`로 만들어 `body`에 붙인다.
 2. 시트 본문에서 묶음은 세로로 쌓이고, `__label`(없으면 묶음의 `aria-label`)이 칩 위 제목 줄이 된다.
-3. 바닥의 「초기화」(`data-filter-reset`)는 칩을 눌러서 기본값으로 되돌린다. 기본 칩은 `data-default`를 단 칩이고, 선택 상자는 처음 고른 값, 체크 칸은 처음 상태, 슬라이더는 `value` 속성 값이 기본값이다. 슬라이더를 되돌리면 `input`과 `change`가 차례로 난다. `MultiSelect`는 모두 지우고 `ui-multi-select:change`가 난다.
+3. 바닥의 「초기화」(`data-filter-reset`)는 칩을 눌러서 기본값으로 되돌린다. 기본 칩은 `data-default`를 단 칩이고, 선택 상자는 처음 고른 값, 체크 칸은 처음 상태, 슬라이더는 `value` 속성 값이 기본값이다. 슬라이더를 되돌리면 `input`과 `change`가 차례로 난다. `MultiSelect`는 모두 지우고 `cherrie-multi-select:change`가 난다.
 4. 「결과 보기」나 닫기로 시트가 닫히면 묶음을 원래 자리로 되돌린다.
 
 - N은 기본값과 다른 거르기 수다: `aria-pressed="true"`이면서 `data-default`가 아닌 칩, 처음 값과 다른 `select`, 처음과 달리 체크된 체크 칸·라디오, `value` 속성과 지금 값이 다른 슬라이더(`input[type="range"]`), 하나라도 고른 `MultiSelect`. 0이면 「필터」로만 적는다. 주소 질의로 거르기를 되살리는 화면은 거르지 않는 값을 속성(`value`·`checked`·`selected`)으로 그리고, 지금 값은 속성 대신 속성값(property)으로 넣는다. 그래야 N이 되살린 거르기도 센다.

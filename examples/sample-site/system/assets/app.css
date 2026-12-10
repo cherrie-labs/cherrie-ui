@@ -1,94 +1,94 @@
 /* 제품 층. 이 사이트에만 있는 견본(색 칸·막대·모서리 상자·움직임 점)과 배치만 둔다. 값은 토큰에서만 가져온다.
    Armatura 의 결함을 여기서 덮어 가리지 않는다 — 이 샘플은 결함을 찾는 기준 화면이다. */
-@layer armatura, product;
+@layer cherrie, product;
 
 @layer product {
-  .app-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .app-mono { font-family: var(--cherrie-font-mono); font-variant-numeric: tabular-nums; }
   /* 표 칸의 토큰 값(「cubic-bezier(…)」, 「neutral-900」)은 한 덩어리다. 붙임표에서 꺾이지 않는다 */
-  .ui-table td .app-mono:not(.ui-table__sub, :has(> .app-nw)) { white-space: nowrap; }
+  .cherrie-table td .app-mono:not(.cherrie-table__sub, :has(> .app-nw)) { white-space: nowrap; }
   /* 빈칸이 든 코드·값(「cubic-bezier(0.22, 1, …)」)은 빈칸에서만 꺾는다(doc.js spaced): 조각은 한 줄, 조각 사이 빈칸은 줄바꿈 자리 */
-  .ui-table td code:has(> .app-nw) { white-space: normal; }
+  .cherrie-table td code:has(> .app-nw) { white-space: normal; }
   .app-nw { white-space: nowrap; }
-  /* 글 속 빈칸 든 코드가 뒤 글자와 묶인 경우(ui-code-glue): 줄 안 상자(inline-block)로 두면 코드가 줄 폭을 다 채우고 묶인 「)으로」가 줄 밖으로 나간다(390px 레이아웃 쪽 6px).
+  /* 글 속 빈칸 든 코드가 뒤 글자와 묶인 경우(cherrie-code-glue): 줄 안 상자(inline-block)로 두면 코드가 줄 폭을 다 채우고 묶인 「)으로」가 줄 밖으로 나간다(390px 레이아웃 쪽 6px).
      줄 안 글자(inline)로 두어 빈칸에서 꺾이고, 마지막 조각과 뒤 글자만 한 덩어리로 다음 줄로 간다 */
-  .ui-code-glue > code:has(> .app-nw) { display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-  /* 그 조각 하나가 줄보다 길면(Dialog 마크업의 「class="ui-dialog__foot">…</div></form>」 398px) 조각이 통째로 다음 줄로 간 뒤 안에서 꺾인다.
+  .cherrie-code-glue > code:has(> .app-nw) { display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  /* 그 조각 하나가 줄보다 길면(Dialog 마크업의 「class="cherrie-dialog__foot">…</div></form>」 398px) 조각이 통째로 다음 줄로 간 뒤 안에서 꺾인다.
      표 칸 밖에서만이다. 표 칸 조각은 꺾지 않고 표 상자가 가로로 민다 */
-  .ui-code-glue:not(td *, th *) > code:has(> .app-nw) > .app-nw { display: inline-block; max-inline-size: 100%; white-space: normal; }
-  .app-usage { color: var(--text-2); }
+  .cherrie-code-glue:not(td *, th *) > code:has(> .app-nw) > .app-nw { display: inline-block; max-inline-size: 100%; white-space: normal; }
+  .app-usage { color: var(--cherrie-text-2); }
   .app-palette, .app-steps { list-style: none; margin: 0; padding: 0; }
-  /* 원칙 목록: 본문 칸 끝까지 가는 점 목록. 글머리 들임은 ui-prose 목록과 같은 20 이다 */
-  .app-rules { display: grid; gap: var(--gap-item); margin: 0; padding-inline-start: var(--space-20); /* spacing: 목록 글머리 들임(ui-prose 와 같다) */ }
+  /* 원칙 목록: 본문 칸 끝까지 가는 점 목록. 글머리 들임은 cherrie-prose 목록과 같은 20 이다 */
+  .app-rules { display: grid; gap: var(--cherrie-gap-item); margin: 0; padding-inline-start: var(--cherrie-space-20); /* spacing: 목록 글머리 들임(cherrie-prose 와 같다) */ }
 
   /* 색 칸: data-theme 을 칸 자신에 걸어, 그 테마의 CSS 변수로 칠한다 */
-  .app-color { display: flex; align-items: center; gap: var(--space-8); min-width: 0; }
+  .app-color { display: flex; align-items: center; gap: var(--cherrie-space-8); min-width: 0; }
   .app-color__val { display: grid; min-width: 0; overflow-wrap: anywhere; }
-  .app-swatch { flex: none; inline-size: var(--control-sm); block-size: var(--control-sm); border-radius: var(--radius-sm);
-    background: var(--_c); border: 1px solid var(--border); }
+  .app-swatch { flex: none; inline-size: var(--cherrie-control-sm); block-size: var(--cherrie-control-sm); border-radius: var(--cherrie-radius-sm);
+    background: var(--_c); border: 1px solid var(--cherrie-border); }
   /* 표 칸 안 견본(대비 표의 색 견본 묶음·아이콘 크기 견본)은 행 높이(row-h)를 늘리지 않는다. 묶음 속 색 견본은 icon-md 크기로 줄이고,
      아이콘 견본은 줄 높이(1lh) 상자 가운데에 둔다. 24px 아이콘은 위아래로 1px 씩 칸 여백 안으로 나온다 */
-  .app-doc-table .ui-cluster > .app-swatch { inline-size: var(--icon-md); block-size: var(--icon-md); }
+  .app-doc-table .cherrie-cluster > .app-swatch { inline-size: var(--cherrie-icon-md); block-size: var(--cherrie-icon-md); }
   .app-icon-sample { display: inline-flex; align-items: center; block-size: 1lh; vertical-align: top; }
-  .app-swatch--sm { inline-size: var(--icon-md); block-size: var(--icon-md); }
+  .app-swatch--sm { inline-size: var(--cherrie-icon-md); block-size: var(--cherrie-icon-md); }
   /* 역할 토큰 견본 칩: 왼쪽 반 밝음 · 오른쪽 반 어두움. 행 안 조작 요소 높이(control-h-row)보다 낮아 한 줄 행 높이를 지킨다 */
-  .app-chip { display: inline-flex; flex: none; block-size: var(--icon-md); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
-  .app-chip__half { inline-size: var(--space-12); background: var(--_c); }
-  .app-color-name { display: inline-flex; align-items: center; gap: var(--space-8); }
-  .ui-table__primary.app-color-name:has(> .ui-copy-text) { flex-wrap: nowrap; gap: var(--space-8); }
+  .app-chip { display: inline-flex; flex: none; block-size: var(--cherrie-icon-md); border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-sm); overflow: hidden; }
+  .app-chip__half { inline-size: var(--cherrie-space-12); background: var(--_c); }
+  .app-color-name { display: inline-flex; align-items: center; gap: var(--cherrie-space-8); }
+  .cherrie-table__primary.app-color-name:has(> .cherrie-copy-text) { flex-wrap: nowrap; gap: var(--cherrie-space-8); }
   /* 색 쪽 역할 표들은 열 폭을 하나로 맞춘다: 절마다 표가 따로 내용 폭을 잡으면 쓰임 열 시작 x 가 표마다 어긋난다.
      펼침 열은 단추 폭과 바깥 여백만 쓰고(칸 사이 여백은 이름 칸 왼쪽 16 하나), 이름 열은 가장 긴 역할 토큰 이름이 들어가는 고정 폭이다 */
   .app-color-table > thead > tr > th:first-child { inline-size: 1%; }
   .app-color-table > tbody > tr > td:first-child { padding-inline-end: 0; }
   .app-color-table > thead > tr > th:first-child { padding-inline-end: 0; }
   /* 남는 폭 열(쓰임, width 100%)이 있는 자동 배치 표에서는 width 가 무시되므로 최소 폭으로 준다. 224 = 가장 긴 이름(코드 색 code-line-highlight, 견본 칩·복사 단추 포함 174) + 칸 여백 32 + 여유 */
-  .app-color-table > thead > tr > th:nth-child(2) { min-inline-size: calc(var(--space-64) * 3.5); }
+  .app-color-table > thead > tr > th:nth-child(2) { min-inline-size: calc(var(--cherrie-space-64) * 3.5); }
   /* 두 테마 값 줄은 600px 미만 감싸개 폭(두 줄 목록 행)의 둘째 줄 앞에만 보인다. 넓은 폭에서는 펼친 상세에 있다 */
   .app-color-values { display: none; }
-  @container ui-table-stack (max-width: 599.98px) {
+  @container cherrie-table-stack (max-width: 599.98px) {
     .app-color-values { display: block; overflow-wrap: anywhere; }
   }
   /* 색 쪽 접힌 절(foundations.js foldSection): 접힘(Accordion)이 절 끝에 오고 다음이 구분선으로 시작하는 절이나 이전·다음 쪽 줄(app-pager)이면,
      Accordion 을 절 사이 간격(gap-section) + 1px 만큼 아래로 내려 그 아래 테두리를 다음 구분선과 한 줄로 겹친다. 접힌 채로는 빈 띠를 사이에 둔 가로선 두 줄이 된다.
      절과 절 사이(상자 기준 gap-section)는 그대로이고, Accordion 만 절 상자 밖으로 내려온다 */
-  .ui-page__body > .ui-section:has(+ :is(.ui-section--divided, .app-pager)) > [data-fold]:last-child { margin-block-end: calc(-1 * var(--gap-section) - 1px); }
+  .cherrie-page__body > .cherrie-section:has(+ :is(.cherrie-section--divided, .app-pager)) > [data-fold]:last-child { margin-block-end: calc(-1 * var(--cherrie-gap-section) - 1px); }
 
   /* 원시 팔레트 띠: 단계가 한 줄에 같은 폭으로 붙는다. 칸 아래 단계 번호 */
   .app-ramp { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); list-style: none; margin: 0; padding: 0; }
-  .app-ramp__step { display: grid; gap: var(--space-4); min-width: 0; }
-  .app-ramp__chip { display: block; block-size: var(--control-lg); background: var(--_c); border-block: 1px solid var(--border); }
-  .app-ramp__step:first-child .app-ramp__chip { border-inline-start: 1px solid var(--border); border-start-start-radius: var(--radius-md); border-end-start-radius: var(--radius-md); }
-  .app-ramp__step:last-child .app-ramp__chip { border-inline-end: 1px solid var(--border); border-start-end-radius: var(--radius-md); border-end-end-radius: var(--radius-md); }
-  /* 단계 번호 글자는 ui-text--caption·--subtle 이 칠하고, 여기서는 칸 가운데 정렬만 둔다 */
+  .app-ramp__step { display: grid; gap: var(--cherrie-space-4); min-width: 0; }
+  .app-ramp__chip { display: block; block-size: var(--cherrie-control-lg); background: var(--_c); border-block: 1px solid var(--cherrie-border); }
+  .app-ramp__step:first-child .app-ramp__chip { border-inline-start: 1px solid var(--cherrie-border); border-start-start-radius: var(--cherrie-radius-md); border-end-start-radius: var(--cherrie-radius-md); }
+  .app-ramp__step:last-child .app-ramp__chip { border-inline-end: 1px solid var(--cherrie-border); border-start-end-radius: var(--cherrie-radius-md); border-end-end-radius: var(--cherrie-radius-md); }
+  /* 단계 번호 글자는 cherrie-text--caption·--subtle 이 칠하고, 여기서는 칸 가운데 정렬만 둔다 */
   .app-ramp__label { text-align: center; overflow-wrap: anywhere; }
-  .app-contrast { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+  .app-contrast { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-4); }
 
   /* 글자 견본 */
-  .app-specimen { display: block; color: var(--text); overflow-wrap: anywhere; }
-  .app-type-usage { margin-block-start: var(--space-4); }
+  .app-specimen { display: block; color: var(--cherrie-text); overflow-wrap: anywhere; }
+  .app-type-usage { margin-block-start: var(--cherrie-space-4); }
 
   /* 간격 막대·높이 자·모서리 상자 */
-  .app-bar { display: block; inline-size: var(--_w); block-size: var(--space-12); background: var(--data-seq-4); }
-  .app-height { flex: none; inline-size: var(--space-4); block-size: var(--_h); background: var(--data-seq-4); }
-  .app-bar-demo { display: flex; align-items: center; block-size: var(--bar); padding-inline: var(--space-16); /* spacing: 머리 막대 견본의 안쪽(막대 모양 그림) */
-    border-block-end: 1px solid var(--border); background: var(--surface); color: var(--text-2); }
-  .app-radius { display: block; block-size: var(--control-lg); border: 1px solid var(--border-strong); border-radius: var(--_r);
-    background: var(--surface-sunken); }
+  .app-bar { display: block; inline-size: var(--_w); block-size: var(--cherrie-space-12); background: var(--cherrie-data-seq-4); }
+  .app-height { flex: none; inline-size: var(--cherrie-space-4); block-size: var(--_h); background: var(--cherrie-data-seq-4); }
+  .app-bar-demo { display: flex; align-items: center; block-size: var(--cherrie-bar); padding-inline: var(--cherrie-space-16); /* spacing: 머리 막대 견본의 안쪽(막대 모양 그림) */
+    border-block-end: 1px solid var(--cherrie-border); background: var(--cherrie-surface); color: var(--cherrie-text-2); }
+  .app-radius { display: block; block-size: var(--cherrie-control-lg); border: 1px solid var(--cherrie-border-strong); border-radius: var(--_r);
+    background: var(--cherrie-surface-sunken); }
 
   /* 그림자: 테마마다 바탕을 깔고 그 위에 띄운다 */
-  .app-theme-panel { display: grid; gap: var(--gap-group); padding: var(--pad-box-block) var(--pad-box-inline); border-radius: var(--radius-lg);
-    background: var(--bg-subtle); color: var(--text); border: 1px solid var(--border); }
-  .app-shadow { display: grid; gap: var(--gap-tight); padding: var(--pad-box-block) var(--pad-box-inline); border-radius: var(--radius-lg);
-    background: var(--surface-raised); box-shadow: var(--_s); overflow-wrap: anywhere; }
+  .app-theme-panel { display: grid; gap: var(--cherrie-gap-group); padding: var(--cherrie-pad-box-block) var(--cherrie-pad-box-inline); border-radius: var(--cherrie-radius-lg);
+    background: var(--cherrie-bg-subtle); color: var(--cherrie-text); border: 1px solid var(--cherrie-border); }
+  .app-shadow { display: grid; gap: var(--cherrie-gap-tight); padding: var(--cherrie-pad-box-block) var(--cherrie-pad-box-inline); border-radius: var(--cherrie-radius-lg);
+    background: var(--cherrie-surface-raised); box-shadow: var(--_s); overflow-wrap: anywhere; }
 
   /* 컴포넌트 카드: 제목 링크가 카드 전체를 덮는다 */
   .app-comp { position: relative; overflow: hidden; }
-  .app-comp__thumb { border-block-end: 1px solid var(--border); }
+  .app-comp__thumb { border-block-end: 1px solid var(--cherrie-border); }
   .app-comp__link { color: inherit; text-decoration: none; }
   .app-comp__link::after { content: ""; position: absolute; inset: 0; }
-  .app-search { max-inline-size: calc(var(--prose-max) * 0.75); }
+  .app-search { max-inline-size: calc(var(--cherrie-prose-max) * 0.75); }
   /* 템플릿 카드: 큰 썸네일(16:10, 위쪽 화면) 격자. 칸 최소 폭은 1440px 세 줄 · 1200px 두 줄 · 390px 한 줄이 되는 값이다.
      썸네일 링크는 제목 링크와 같은 곳(상세)으로 가는 큰 누를 자리이고, 키보드·낭독기는 제목 링크 하나만 만난다 */
-  .app-tpl-grid { --_min: calc(var(--space-64) * 5); }
+  .app-tpl-grid { --_min: calc(var(--cherrie-space-64) * 5); }
   .app-tpl__thumb { display: block; }
   /* 덜 찬 마지막 줄을 가운데로 미는 값(templates.html 의 centerLastRow 가 준다) */
   .app-tpl { translate: var(--_shift, 0px) 0; }
@@ -97,45 +97,45 @@
   .app-tpl__link:hover { text-decoration: underline; }
   /* 썸네일 링크는 보조기기에서 숨어 제목 링크가 상세로 가는 유일한 링크다. 손가락 화면·600px 미만에서 누를 자리를 control-h(44px)로 둔다 */
   @media (max-width: 599.98px), (pointer: coarse) {
-    .app-tpl__link { display: inline-flex; align-items: center; min-block-size: var(--control-h); }
+    .app-tpl__link { display: inline-flex; align-items: center; min-block-size: var(--cherrie-control-h); }
   }
-  /* 템플릿 크게 보기(template-viewer.js): Dialog 의 ui-dialog--full 안에 preview.html iframe.
+  /* 템플릿 크게 보기(template-viewer.js): Dialog 의 cherrie-dialog--full 안에 preview.html iframe.
      무대(__stage)가 몸의 남는 높이를 다 받고, iframe 은 고른 폭 그대로 두고 무대가 좁으면 --tv-scale 로 줄인다(놀이터 app-pg__screen 과 같은 방식) */
-  .app-tpl-view__heading { display: grid; gap: var(--space-2); min-inline-size: 0; }
-  .app-tpl-view__meta { display: flex; flex-wrap: wrap; gap: 0 var(--gap-block); margin: 0; font: var(--type-caption); color: var(--text-2); }
+  .app-tpl-view__heading { display: grid; gap: var(--cherrie-space-2); min-inline-size: 0; }
+  .app-tpl-view__meta { display: flex; flex-wrap: wrap; gap: 0 var(--cherrie-gap-block); margin: 0; font: var(--cherrie-type-caption); color: var(--cherrie-text-2); }
   .app-tpl-view__desc { min-inline-size: 0; }
-  .app-tpl-view__stage { display: grid; justify-items: center; overflow: hidden; padding: 0; border-radius: var(--radius-lg); background: var(--bg-subtle); }
-  .app-tpl-view__stage:not([data-width="wide"]) { padding-block: var(--space-16); /* spacing: 예시 틀(Example) 무대와 같은 여백 */ }
+  .app-tpl-view__stage { display: grid; justify-items: center; overflow: hidden; padding: 0; border-radius: var(--cherrie-radius-lg); background: var(--cherrie-bg-subtle); }
+  .app-tpl-view__stage:not([data-width="wide"]) { padding-block: var(--cherrie-space-16); /* spacing: 예시 틀(Example) 무대와 같은 여백 */ }
   .app-tpl-view__screen { --tv-w: 100%; --tv-scale: 1; position: relative; overflow: hidden; inline-size: calc(var(--tv-w) * var(--tv-scale)); block-size: 100%; }
-  .app-tpl-view__stage:not([data-width="wide"]) .app-tpl-view__screen { box-shadow: 0 0 0 1px var(--border); }
+  .app-tpl-view__stage:not([data-width="wide"]) .app-tpl-view__screen { box-shadow: 0 0 0 1px var(--cherrie-border); }
   .app-tpl-view__frame { position: absolute; inset-block-start: 0; inset-inline-start: 0; display: block; inline-size: var(--tv-w); block-size: calc(100% / var(--tv-scale));
-    transform: scale(var(--tv-scale)); transform-origin: 0 0; border: 0; background: var(--bg); }
-  /* 600px 미만: 대화상자가 화면 전체이고(ui-dialog--full), 무대는 대화상자 안쪽 여백(space-16)을 넘어 좌우·아래 화면 끝까지 닿는다 — 390 화면을 줄이지 않고 그대로 보인다 */
+    transform: scale(var(--tv-scale)); transform-origin: 0 0; border: 0; background: var(--cherrie-bg); }
+  /* 600px 미만: 대화상자가 화면 전체이고(cherrie-dialog--full), 무대는 대화상자 안쪽 여백(space-16)을 넘어 좌우·아래 화면 끝까지 닿는다 — 390 화면을 줄이지 않고 그대로 보인다 */
   @media (max-width: 599.98px) {
-    .app-tpl-view__stage, .app-tpl-view__stage:not([data-width="wide"]) { margin: 0 calc(-1 * var(--space-16)) calc(-1 * var(--space-16)); /* spacing: Dialog ui-dialog--full 의 600px 미만 안쪽 여백(space-16)을 되돌린다 */ padding-block: 0; border-radius: 0; }
+    .app-tpl-view__stage, .app-tpl-view__stage:not([data-width="wide"]) { margin: 0 calc(-1 * var(--cherrie-space-16)) calc(-1 * var(--cherrie-space-16)); /* spacing: Dialog cherrie-dialog--full 의 600px 미만 안쪽 여백(space-16)을 되돌린다 */ padding-block: 0; border-radius: 0; }
     /* 머리 도구가 한 줄에 들도록 「새 탭에서 열기」·「놀이터에서 열기」는 아이콘을 빼고 「새 탭」·「놀이터」만 보인다.
-       뒷말(에서 열기)은 낭독기에 남겨 이름이 바뀌지 않는다(ui-sr-only 와 같은 방법). 누를 자리는 44px 이상 */
+       뒷말(에서 열기)은 낭독기에 남겨 이름이 바뀌지 않는다(cherrie-sr-only 와 같은 방법). 누를 자리는 44px 이상 */
     .app-tpl-view__more { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .ui-dialog__tools .ui-btn:has(.app-tpl-view__more) { min-inline-size: var(--control-h); justify-content: center; }
-    .ui-dialog__tools .ui-btn:has(.app-tpl-view__more) > .ui-icon { display: none; }
+    .cherrie-dialog__tools .cherrie-btn:has(.app-tpl-view__more) { min-inline-size: var(--cherrie-control-h); justify-content: center; }
+    .cherrie-dialog__tools .cherrie-btn:has(.app-tpl-view__more) > .cherrie-icon { display: none; }
   }
 
   /* 샘플 쪽(samples.html): 카드는 템플릿 카드와 같은 모양이다. 사이트 설명의 첫 화면 그림은 쪽 머리 단추·절과 같은 본문 칸 끝까지 간다(쪽 안 오른쪽 끝선 하나) */
-  .app-sample__shot { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  .app-sample__shot { border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); overflow: hidden; }
   .app-sample__shot img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
-  .app-sample__shot > .ui-skeleton { display: block; block-size: 100%; border-radius: 0; } /* 겉 틀 뼈대(shell.py)의 그림 자리 */
+  .app-sample__shot > .cherrie-skeleton { display: block; block-size: 100%; border-radius: 0; } /* 겉 틀 뼈대(shell.py)의 그림 자리 */
 
   /* 테마 쪽(themes.html): 화면이 1100px 이상이면 왼쪽 목록(side-width) · 오른쪽 견본 화면, 그보다 좁으면 목록 위 · 견본 아래.
      목록 칸 폭은 옆 칸 폭(side-width)의 1.25배다 — 카드 안 설명이 세 줄 안에 든다.
-     넓을 때 목록 칸은 위 막대(--bar) 아래에 붙어, 견본을 끝까지 내려 봐도 옆에 남는다(칸이 화면보다 길면 칸 안에서 스크롤) */
-  .app-themes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-block); align-items: start; }
+     넓을 때 목록 칸은 위 막대(--cherrie-bar) 아래에 붙어, 견본을 끝까지 내려 봐도 옆에 남는다(칸이 화면보다 길면 칸 안에서 스크롤) */
+  .app-themes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cherrie-gap-block); align-items: start; }
   @media (min-width: 1100px) {
-    .app-themes { grid-template-columns: calc(var(--side-width) * 1.25) minmax(0, 1fr); }
+    .app-themes { grid-template-columns: calc(var(--cherrie-side-width) * 1.25) minmax(0, 1fr); }
     .app-themes__side {
-      position: sticky; top: calc(var(--bar) + var(--space-8));
-      max-block-size: calc(100dvh - var(--bar) - var(--space-16)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+      position: sticky; top: calc(var(--cherrie-bar) + var(--cherrie-space-8));
+      max-block-size: calc(100dvh - var(--cherrie-bar) - var(--cherrie-space-16)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
       /* 칸 안 스크롤이 카드의 초점 고리를 자르지 않게 고리 폭만큼 안쪽 여백을 두고 같은 만큼 밖으로 민다 */
-      padding: var(--space-4); margin: calc(-1 * var(--space-4));
+      padding: var(--cherrie-space-4); margin: calc(-1 * var(--cherrie-space-4));
     }
   }
   /* 좁을 때 목록 카드: 두 칸이면 네 벌이 두 줄로 꽉 찬다(덜 찬 줄이 없다). 넓은 화면의 옆 칸에서는 한 열 */
@@ -147,32 +147,32 @@
   @media (max-width: 599.98px) {
     .app-themes__side { display: contents; }
     .app-theme-list { display: none; }
-    .app-theme-pick { order: -1; display: block; position: sticky; top: var(--bar); z-index: var(--z-sticky); padding-block: var(--space-8); background: var(--bg); }
+    .app-theme-pick { order: -1; display: block; position: sticky; top: var(--cherrie-bar); z-index: var(--cherrie-z-sticky); padding-block: var(--cherrie-space-8); background: var(--cherrie-bg); }
   }
   /* 견본 화면 위 줄: 폭 고르기 · 지금 보이는 배치 설명 */
   .app-theme-bar { align-items: flex-start; }
   /* 브랜드 열 단계 띠: 카드 안 설명 아래 한 줄(원시 팔레트 띠와 같은 모양, 높이만 낮춘다) */
-  .app-theme-ramp { margin-block-start: var(--space-4); }
-  .app-theme-ramp .app-ramp__chip { block-size: var(--space-12); }
+  .app-theme-ramp { margin-block-start: var(--cherrie-space-4); }
+  .app-theme-ramp .app-ramp__chip { block-size: var(--cherrie-space-12); }
   /* 견본 화면 틀(stage): 선과 모서리를 그리고, 줄여 보인 iframe 의 바깥을 자른다. 폭·높이는 themes.html 이 iframe 배율에 맞춰 준다.
      가운데에 둬서 휴대폰 폭일 때도 양옆 여백이 같다. iframe 은 견본 쪽 높이만큼 늘어나 안에서 스크롤하지 않는다 */
-  .app-theme-stage { box-sizing: border-box; max-inline-size: 100%; margin-inline: auto; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); }
-  .app-theme-frame { display: block; inline-size: 100%; block-size: calc(var(--control-lg) * 20); border: 0; transform-origin: 0 0; }
+  .app-theme-stage { box-sizing: border-box; max-inline-size: 100%; margin-inline: auto; overflow: hidden; border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); background: var(--cherrie-bg); }
+  .app-theme-frame { display: block; inline-size: 100%; block-size: calc(var(--cherrie-control-lg) * 20); border: 0; transform-origin: 0 0; }
 }
 
 @layer product {
-  .app-page-links { display: flex; flex-wrap: wrap; gap: var(--gap-tight) var(--gap-group); }
+  .app-page-links { display: flex; flex-wrap: wrap; gap: var(--cherrie-gap-tight) var(--cherrie-gap-group); }
 
   /* 컴포넌트 상세의 표준 절(assets/component-page.js). 절 사이·절 안 간격은 쪽 틀과 Section 이 준다 */
-  .app-doc-meta { display: flex; flex-wrap: wrap; gap: var(--gap-tight) var(--gap-block); }
-  .app-doc-parts { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .app-doc-meta { display: flex; flex-wrap: wrap; gap: var(--cherrie-gap-tight) var(--cherrie-gap-block); }
+  .app-doc-parts { display: flex; flex-wrap: wrap; gap: var(--cherrie-space-4); }
   .app-doc-text { overflow-wrap: anywhere; }
-  .app-doc-kbds { display: inline-flex; flex-wrap: wrap; gap: var(--space-4); }
-  /* 토큰 이름 묶음(ui-cluster--12): 줄이 바뀌면 줄 사이는 4 로 좁힌다 */
-  .app-doc-tokens { row-gap: var(--space-4); }
+  .app-doc-kbds { display: inline-flex; flex-wrap: wrap; gap: var(--cherrie-space-4); }
+  /* 토큰 이름 묶음(cherrie-cluster--12): 줄이 바뀌면 줄 사이는 4 로 좁힌다 */
+  .app-doc-tokens { row-gap: var(--cherrie-space-4); }
   /* 이름 칸의 클래스·속성 이름은 꺾지 않는다. 좁은 폭에서는 표 상자 안에서 가로로 민다 */
-  .app-doc-api td:first-child .ui-code { white-space: nowrap; overflow-wrap: normal; }
-  @media (max-width: 599.98px) { .app-doc-api { min-inline-size: calc(var(--bp-sm) * 0.9); } }
+  .app-doc-api td:first-child .cherrie-code { white-space: nowrap; overflow-wrap: normal; }
+  @media (max-width: 599.98px) { .app-doc-api { min-inline-size: calc(var(--cherrie-bp-sm) * 0.9); } }
 }
 
 @layer product {
@@ -182,33 +182,33 @@
   /* 상표: 상징 24px(icon-lg) + 이름. 상징과 이름 사이는 8. 막대가 좁아도 상표는 줄지 않고(TopNav 의 flex: none) 이름이 꺾이지 않는다 */
   /* 겉 틀 뼈대(shell.py 가 쪽 HTML 에 쓴다): 쪽 머리 제목 줄은 heading-page 줄 높이, 설명은 copy-lead 줄 두 개, 목차는 항목 줄 다섯.
      그린 뒤의 쪽 머리 · 목차와 같은 자리·높이에 선다 */
-  .app-shell-line { display: flex; align-items: center; block-size: var(--heading-page-line); }
-  .app-shell-line > .ui-skeleton { inline-size: calc(var(--space-64) * 3); }
-  .app-shell-desc > .ui-skeleton { margin-block: calc((var(--copy-lead-line) - 12px) / 2); } /* spacing: 줄 높이 안 가운데(뼈대 줄 12px) */
-  .app-shell-desc > .ui-skeleton:last-child { inline-size: 60%; }
-  .app-shell-crumb { display: flex; align-items: center; block-size: var(--type-body-sm-line); }
-  .app-shell-crumb > .ui-skeleton { inline-size: calc(var(--space-64) * 2); }
-  @container ui-page (min-width: 600px) { .app-shell-desc--site > .ui-skeleton + .ui-skeleton { display: none; } } /* 샘플 설명 쪽 한 줄 설명은 좁은 화면(390)에서 두 줄로 꺾인다 */
-  .app-shell-actions > .ui-skeleton { inline-size: calc(var(--space-64) * 2.5); block-size: var(--control-h); border-radius: var(--radius-md); } /* 샘플 설명 쪽 README · 사이트 열기 단추 둘 */
-  .ui-page-header__meta > .ui-skeleton:only-child { inline-size: calc(var(--space-64) * 4); }
-  .app-shell-toc__lines > .ui-skeleton { inline-size: 70%; margin-block: var(--space-12); }
+  .app-shell-line { display: flex; align-items: center; block-size: var(--cherrie-heading-page-line); }
+  .app-shell-line > .cherrie-skeleton { inline-size: calc(var(--cherrie-space-64) * 3); }
+  .app-shell-desc > .cherrie-skeleton { margin-block: calc((var(--cherrie-copy-lead-line) - 12px) / 2); } /* spacing: 줄 높이 안 가운데(뼈대 줄 12px) */
+  .app-shell-desc > .cherrie-skeleton:last-child { inline-size: 60%; }
+  .app-shell-crumb { display: flex; align-items: center; block-size: var(--cherrie-type-body-sm-line); }
+  .app-shell-crumb > .cherrie-skeleton { inline-size: calc(var(--cherrie-space-64) * 2); }
+  @container cherrie-page (min-width: 600px) { .app-shell-desc--site > .cherrie-skeleton + .cherrie-skeleton { display: none; } } /* 샘플 설명 쪽 한 줄 설명은 좁은 화면(390)에서 두 줄로 꺾인다 */
+  .app-shell-actions > .cherrie-skeleton { inline-size: calc(var(--cherrie-space-64) * 2.5); block-size: var(--cherrie-control-h); border-radius: var(--cherrie-radius-md); } /* 샘플 설명 쪽 README · 사이트 열기 단추 둘 */
+  .cherrie-page-header__meta > .cherrie-skeleton:only-child { inline-size: calc(var(--cherrie-space-64) * 4); }
+  .app-shell-toc__lines > .cherrie-skeleton { inline-size: 70%; margin-block: var(--cherrie-space-12); }
   /* 목차 뼈대의 두 모양: 옆에 설 때(목록) · 접힐 때(단추 한 줄). 경계는 page.css 의 채우는 읽는 쪽 접힘(쪽 안쪽 968)과 같다 */
-  @container ui-page (min-width: 968px) { .ui-page[data-width="fill"] > .ui-page__aside[data-shell-static] > .app-shell-toc-folded { display: none; } }
-  @container ui-page (max-width: 967.98px) { .ui-page[data-width="fill"] > .ui-page__aside[data-shell-static] > .app-shell-toc { display: none; } }
-  .app-brand { display: inline-flex; align-items: center; gap: var(--space-8); white-space: nowrap; }
-  .app-brand__mark { flex: none; inline-size: var(--icon-lg); block-size: var(--icon-lg); }
+  @container cherrie-page (min-width: 968px) { .cherrie-page[data-width="fill"] > .cherrie-page__aside[data-shell-static] > .app-shell-toc-folded { display: none; } }
+  @container cherrie-page (max-width: 967.98px) { .cherrie-page[data-width="fill"] > .cherrie-page__aside[data-shell-static] > .app-shell-toc { display: none; } }
+  .app-brand { display: inline-flex; align-items: center; gap: var(--cherrie-space-8); white-space: nowrap; }
+  .app-brand__mark { flex: none; inline-size: var(--cherrie-icon-lg); block-size: var(--cherrie-icon-lg); }
   .app-top-theme__icon { display: inline-flex; }
   /* 판 표기(공개 사이트에만, scripts/versioning.py): 검색 단추 앞 작은 글자 링크. 쪽 이름이 아니라 덧붙은 정보라 보조 글자색이다. 앞뒤 간격은 TopNav 글자 단추 규칙(12)이다 */
-  .app-top-version { color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .app-top-version { color: var(--cherrie-text-2); font-variant-numeric: tabular-nums; }
   .app-top-theme__icon[hidden] { display: none; }
-  @container ui-top-nav (max-width: 599.98px) {
+  @container cherrie-top-nav (max-width: 599.98px) {
     .app-top-start { display: none; }
     .app-top-repo { margin-inline-end: var(--_flush); }
   }
 
   /* 쪽 끝 이전·다음: 구분선 절처럼 선 위아래가 같은 간격(gap-section)이다 */
-  .app-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-block); padding-block-start: var(--gap-section); border-block-start: 1px solid var(--border-subtle); }
-  .app-pager__title { display: flex; align-items: center; gap: var(--gap-item); min-width: 0; }
+  .app-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cherrie-gap-block); padding-block-start: var(--cherrie-gap-section); border-block-start: 1px solid var(--cherrie-border-subtle); }
+  .app-pager__title { display: flex; align-items: center; gap: var(--cherrie-gap-item); min-width: 0; }
   .app-pager__title > span { min-width: 0; overflow-wrap: anywhere; }
   .app-pager__link--next { text-align: end; }
   .app-pager__link--next .app-pager__title { justify-content: flex-end; }
@@ -221,182 +221,182 @@
 @layer product {
   /* 안내 쪽(assets/doc.js · guides.js · foundations.js)의 견본과 배치. 값은 토큰에서만 가져온다 */
   /* 쌓인 표(600px 미만 감싸개 폭)는 표 최소 폭을 풀어 감싸개 안에서 목록 모양이 된다 */
-  @container ui-table-stack (max-width: 599.98px) {
+  @container cherrie-table-stack (max-width: 599.98px) {
     .app-type-table { min-inline-size: 0; }
   }
-  .ui-table__primary > .ui-copy-text > .ui-code { white-space: nowrap; }
+  .cherrie-table__primary > .cherrie-copy-text > .cherrie-code { white-space: nowrap; }
   .app-url { overflow-wrap: anywhere; }
   /* 원천 문서의 표: 칸 속 긴 코드(주소·선택자)가 열 폭을 밀지 않게 어디서든 꺾는다 */
-  .app-doc-table td .ui-code { overflow-wrap: anywhere; }
+  .app-doc-table td .cherrie-code { overflow-wrap: anywhere; }
   /* 토큰 값 칸은 꺾지 않는다(값 하나가 세 줄로 갈라지지 않게) */
   .app-value { display: grid; white-space: nowrap; }
-  .app-comp-links { color: var(--text-3); }
-  .ui-table__primary:has(> .ui-copy-text) { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
-  /* 꺾지 않는 칸(ui-table__nowrap)의 이름은 복사 단추까지 한 줄이다 */
-  .ui-table__nowrap > .ui-table__primary:has(> .ui-copy-text) { flex-wrap: nowrap; }
+  .app-comp-links { color: var(--cherrie-text-3); }
+  .cherrie-table__primary:has(> .cherrie-copy-text) { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-4); }
+  /* 꺾지 않는 칸(cherrie-table__nowrap)의 이름은 복사 단추까지 한 줄이다 */
+  .cherrie-table__nowrap > .cherrie-table__primary:has(> .cherrie-copy-text) { flex-wrap: nowrap; }
 
   /* 쪽 여백 그림: 화면(가장자리 띠 = page-gutter) · 제목·글 줄 · 표 */
-  .app-gutter-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--space-64) * 4)), 1fr)); gap: var(--gap-block); }
-  .app-gutter { display: grid; gap: var(--gap-item); margin: 0; }
+  .app-gutter-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--cherrie-space-64) * 4)), 1fr)); gap: var(--cherrie-gap-block); }
+  .app-gutter { display: grid; gap: var(--cherrie-gap-item); margin: 0; }
   /* 화면 그림은 칸을 채운다(최대 폭에서 멈추면 칸 오른쪽만 빈다 — Page README 「한쪽 빈 상자」) */
-  .app-gutter__screen { display: grid; grid-template-columns: var(--space-16) minmax(0, 1fr) var(--space-16);
-    padding-block: var(--space-16); /* spacing: 그림 속 화면의 위아래 여백(그림 눈금) */ border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;
+  .app-gutter__screen { display: grid; grid-template-columns: var(--cherrie-space-16) minmax(0, 1fr) var(--cherrie-space-16);
+    padding-block: var(--cherrie-space-16); /* spacing: 그림 속 화면의 위아래 여백(그림 눈금) */ border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); overflow: hidden;
     /* 띠(page-gutter)는 화면 바탕에 칠한다. 끝까지 붙는 표가 띠 위에 그려져야 하므로 띠를 요소로 겹치지 않는다 */
-    background: linear-gradient(to right, var(--info-soft) var(--space-16), var(--bg) 0 calc(100% - var(--space-16)), var(--info-soft) 0); }
-  .app-gutter__body { display: grid; gap: var(--space-8); padding-block: var(--space-4); }
-  .app-gutter__title, .app-gutter__line { display: block; block-size: var(--space-8); border-radius: var(--radius-full); background: var(--text-3); }
-  .app-gutter__title { inline-size: 60%; block-size: var(--space-12); background: var(--text); }
+    background: linear-gradient(to right, var(--cherrie-info-soft) var(--cherrie-space-16), var(--cherrie-bg) 0 calc(100% - var(--cherrie-space-16)), var(--cherrie-info-soft) 0); }
+  .app-gutter__body { display: grid; gap: var(--cherrie-space-8); padding-block: var(--cherrie-space-4); }
+  .app-gutter__title, .app-gutter__line { display: block; block-size: var(--cherrie-space-8); border-radius: var(--cherrie-radius-full); background: var(--cherrie-text-3); }
+  .app-gutter__title { inline-size: 60%; block-size: var(--cherrie-space-12); background: var(--cherrie-text); }
   .app-gutter__line--short { inline-size: 70%; }
-  .app-gutter__table { display: grid; margin-block-start: var(--space-8); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
-  .app-gutter__row { display: block; block-size: var(--space-24); margin-inline: var(--space-8); border-block-end: 1px solid var(--border-subtle);
-    background: linear-gradient(var(--text-3), var(--text-3)) left center / 40% var(--space-6) no-repeat; }
+  .app-gutter__table { display: grid; margin-block-start: var(--cherrie-space-8); border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-md); background: var(--cherrie-surface); }
+  .app-gutter__row { display: block; block-size: var(--cherrie-space-24); margin-inline: var(--cherrie-space-8); border-block-end: 1px solid var(--cherrie-border-subtle);
+    background: linear-gradient(var(--cherrie-text-3), var(--cherrie-text-3)) left center / 40% var(--cherrie-space-6) no-repeat; }
   .app-gutter__row:last-child { border-block-end: 0; }
   /* 600px 미만: 표가 띠 위까지 나가 화면 끝에 닿고, 행 글자는 제목과 같은 선(띠 안쪽 끝) */
   /* docs/foundations/layout.md 「배치」: 위·아래 선만 border-subtle, 바탕은 페이지 바탕 bg */
-  .app-gutter--bleed .app-gutter__table { margin-inline: calc(var(--space-16) * -1); /* spacing: 그림 속 띠 폭(16)만큼 밖으로 */ border-inline: 0; border-radius: 0;
-    border-block-color: var(--border-subtle); background: var(--bg); }
-  .app-gutter--bleed .app-gutter__row { margin-inline: var(--space-16) 0; /* spacing: 그림 속 띠 폭(16)만큼 안으로 */ }
+  .app-gutter--bleed .app-gutter__table { margin-inline: calc(var(--cherrie-space-16) * -1); /* spacing: 그림 속 띠 폭(16)만큼 밖으로 */ border-inline: 0; border-radius: 0;
+    border-block-color: var(--cherrie-border-subtle); background: var(--cherrie-bg); }
+  .app-gutter--bleed .app-gutter__row { margin-inline: var(--cherrie-space-16) 0; /* spacing: 그림 속 띠 폭(16)만큼 안으로 */ }
 
   /* 그릇 다섯 겹 그림(간격과 밀도 쪽): 상자마다 --_gap 에 그 그릇의 역할을 넣어, 형제 사이가 실제로 그 역할 값이다 */
-  .app-nest { display: grid; gap: var(--gap-group); margin: 0; }
-  .app-nest__box { display: grid; gap: var(--_gap); align-content: start; min-inline-size: 0; padding: var(--gap-group);
-    border: 1px dashed var(--border-strong); border-radius: var(--radius-md); }
-  .app-nest__box--page { background: var(--bg-subtle); }
+  .app-nest { display: grid; gap: var(--cherrie-gap-group); margin: 0; }
+  .app-nest__box { display: grid; gap: var(--_gap); align-content: start; min-inline-size: 0; padding: var(--cherrie-gap-group);
+    border: 1px dashed var(--cherrie-border-strong); border-radius: var(--cherrie-radius-md); }
+  .app-nest__box--page { background: var(--cherrie-bg-subtle); }
   .app-nest__box--plain { border-style: dotted; }
-  .app-nest__tag { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); font: var(--type-caption); color: var(--text-2); }
-  .app-nest__step { display: inline-grid; place-items: center; inline-size: var(--icon-md); block-size: var(--icon-md); border-radius: var(--radius-full);
-    background: var(--info-soft); color: var(--info-text); font-weight: 600; }
-  .app-nest__items { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--gap-item); }
-  .app-nest__bar { display: block; inline-size: 80%; block-size: var(--space-8); border-radius: var(--radius-full); background: var(--text-3); }
-  .app-nest__bar--title { inline-size: 40%; block-size: var(--space-12); background: var(--text); }
-  .app-nest__bar--chip { inline-size: var(--space-64); block-size: var(--control-xs); border-radius: var(--radius-md); background: var(--surface-sunken); border: 1px solid var(--border); }
+  .app-nest__tag { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-4); font: var(--cherrie-type-caption); color: var(--cherrie-text-2); }
+  .app-nest__step { display: inline-grid; place-items: center; inline-size: var(--cherrie-icon-md); block-size: var(--cherrie-icon-md); border-radius: var(--cherrie-radius-full);
+    background: var(--cherrie-info-soft); color: var(--cherrie-info-text); font-weight: 600; }
+  .app-nest__items { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--cherrie-gap-item); }
+  .app-nest__bar { display: block; inline-size: 80%; block-size: var(--cherrie-space-8); border-radius: var(--cherrie-radius-full); background: var(--cherrie-text-3); }
+  .app-nest__bar--title { inline-size: 40%; block-size: var(--cherrie-space-12); background: var(--cherrie-text); }
+  .app-nest__bar--chip { inline-size: var(--cherrie-space-64); block-size: var(--cherrie-control-xs); border-radius: var(--cherrie-radius-md); background: var(--cherrie-surface-sunken); border: 1px solid var(--cherrie-border); }
 
-  /* 밀도 바꿔 보기: 견본 상자는 카드(ui-card)이고 섬(data-density)이다. 여기서는 찾기 줄과 견본 표 열의 배치만 준다.
+  /* 밀도 바꿔 보기: 견본 상자는 카드(cherrie-card)이고 섬(data-density)이다. 여기서는 찾기 줄과 견본 표 열의 배치만 준다.
      600px 미만 화면에서는 견본 표의 묶음·한 줄 열(2·3열)을 접어 이름과 행 끝 단추가 카드 안에 든다 */
-  .app-density-demo__tools { display: grid; grid-template-columns: minmax(0, var(--field-medium)) auto; justify-content: start; gap: var(--gap-item); }
+  .app-density-demo__tools { display: grid; grid-template-columns: minmax(0, var(--cherrie-field-medium)) auto; justify-content: start; gap: var(--cherrie-gap-item); }
   @media (max-width: 599.98px) {
     .app-density-demo__table :is(th, td):is(:nth-child(2), :nth-child(3)) { display: none; }
   }
 
   /* 밀도 값 표(세 단계 열): 600px 미만에서 쌓인 표는 세 값을 한 줄(「24 · 32 · 48」)로 잇는다. 원시 토큰 아랫줄은 넓은 표에만 둔다 */
   .app-level__name { display: none; }
-  @container ui-table-stack (max-width: 599.98px) {
+  @container cherrie-table-stack (max-width: 599.98px) {
     .app-doc-table td[data-narrow="meta"] .app-value { display: inline; }
-    .app-doc-table td[data-narrow="meta"] .app-value > .ui-table__sub { display: none; }
-    .app-doc-table td[data-narrow="meta"] .app-level__name { display: inline; margin-inline-end: var(--space-4); }
+    .app-doc-table td[data-narrow="meta"] .app-value > .cherrie-table__sub { display: none; }
+    .app-doc-table td[data-narrow="meta"] .app-level__name { display: inline; margin-inline-end: var(--cherrie-space-4); }
   }
 
   /* 시작선 하나 · 끝선 하나 그림(레이아웃 쪽). 글 덩어리·표·카드 줄이 모두 본문 칸 끝선까지 간다 */
-  .app-lines { display: grid; gap: var(--gap-group); margin: 0; }
-  .app-lines__page { position: relative; display: grid; gap: var(--space-8); padding: var(--gap-block) var(--gap-block) var(--gap-block) var(--gap-block);
-    border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); overflow: hidden; }
-  .app-lines__bar { display: block; inline-size: 100%; block-size: var(--space-8); border-radius: var(--radius-full); background: var(--text-3); }
-  .app-lines__bar--title { block-size: var(--space-12); inline-size: 40%; background: var(--text); }
-  .app-lines__table { display: block; block-size: calc(var(--space-8) * 7); margin-block: var(--space-8); border: 1px solid var(--border); border-radius: var(--radius-md);
-    background: repeating-linear-gradient(to bottom, var(--surface) 0 calc(var(--space-8) * 2 - 1px), var(--border-subtle) 0 calc(var(--space-8) * 2)); }
-  .app-lines__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
-  .app-lines__cards > span { display: block; block-size: calc(var(--space-8) * 5); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+  .app-lines { display: grid; gap: var(--cherrie-gap-group); margin: 0; }
+  .app-lines__page { position: relative; display: grid; gap: var(--cherrie-space-8); padding: var(--cherrie-gap-block) var(--cherrie-gap-block) var(--cherrie-gap-block) var(--cherrie-gap-block);
+    border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); background: var(--cherrie-bg); overflow: hidden; }
+  .app-lines__bar { display: block; inline-size: 100%; block-size: var(--cherrie-space-8); border-radius: var(--cherrie-radius-full); background: var(--cherrie-text-3); }
+  .app-lines__bar--title { block-size: var(--cherrie-space-12); inline-size: 40%; background: var(--cherrie-text); }
+  .app-lines__table { display: block; block-size: calc(var(--cherrie-space-8) * 7); margin-block: var(--cherrie-space-8); border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-md);
+    background: repeating-linear-gradient(to bottom, var(--cherrie-surface) 0 calc(var(--cherrie-space-8) * 2 - 1px), var(--cherrie-border-subtle) 0 calc(var(--cherrie-space-8) * 2)); }
+  .app-lines__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cherrie-space-8); }
+  .app-lines__cards > span { display: block; block-size: calc(var(--cherrie-space-8) * 5); border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-md); background: var(--cherrie-surface); }
   .app-lines__rule { position: absolute; inset-block: 0; inline-size: 0; border-inline-start: 2px dashed; }
-  .app-lines__rule--start { inset-inline-start: calc(var(--gap-block) - 1px); color: var(--info); }
-  .app-lines__rule--end { inset-inline-end: calc(var(--gap-block) - 1px); color: var(--success); }
+  .app-lines__rule--start { inset-inline-start: calc(var(--cherrie-gap-block) - 1px); color: var(--cherrie-info); }
+  .app-lines__rule--end { inset-inline-end: calc(var(--cherrie-gap-block) - 1px); color: var(--cherrie-success); }
   .app-lines__rule, .app-lines__swatch { border-color: currentColor; }
-  .app-lines__key { display: grid; gap: var(--gap-tight); margin: 0; padding: 0; list-style: none; font: var(--type-body-sm); color: var(--text-2); }
-  .app-lines__key > li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--gap-item); }
-  .app-lines__key strong { color: var(--text); font-weight: 600; }
-  .app-lines__swatch { display: inline-block; inline-size: var(--space-16); block-size: 0; border-block-start: 2px dashed; margin-block-start: calc((var(--type-body-sm-line) - 2px) / 2); /* 선 두께(2)를 뺀 첫 줄 가운데 */ }
-  .app-lines__swatch--start { color: var(--info); }
-  .app-lines__swatch--end { color: var(--success); }
+  .app-lines__key { display: grid; gap: var(--cherrie-gap-tight); margin: 0; padding: 0; list-style: none; font: var(--cherrie-type-body-sm); color: var(--cherrie-text-2); }
+  .app-lines__key > li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--cherrie-gap-item); }
+  .app-lines__key strong { color: var(--cherrie-text); font-weight: 600; }
+  .app-lines__swatch { display: inline-block; inline-size: var(--cherrie-space-16); block-size: 0; border-block-start: 2px dashed; margin-block-start: calc((var(--cherrie-type-body-sm-line) - 2px) / 2); /* 선 두께(2)를 뺀 첫 줄 가운데 */ }
+  .app-lines__swatch--start { color: var(--cherrie-info); }
+  .app-lines__swatch--end { color: var(--cherrie-success); }
 
   /* 움직임 재생 견본: data-on 이 없으면 처음 자리(전환 없음), 붙으면 토큰의 길이·곡선으로 끝 자리로 간다 */
   .app-demo { position: relative; display: block; flex: none; }
-  .app-demo--track { inline-size: calc(var(--space-64) * 2); block-size: var(--icon-sm); border-radius: var(--radius-full); background: var(--surface-sunken); }
-  .app-demo--track .app-demo__dot { position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--icon-sm); block-size: var(--icon-sm);
-    border-radius: var(--radius-full); background: var(--text-2); }
-  .app-demo--track[data-on] .app-demo__dot { transform: translateX(calc(var(--space-64) * 2 - var(--icon-sm))); transition: transform var(--_d) var(--_e); }
-  .app-demo:is(.app-demo--rise, .app-demo--grow, .app-demo--focus) { inline-size: var(--control-md); block-size: var(--control-md); }
-  .app-demo:is(.app-demo--rise, .app-demo--grow, .app-demo--focus) .app-demo__dot { position: absolute; inset: var(--space-6); border-radius: var(--radius-md);
-    background: var(--surface-raised); box-shadow: var(--shadow-md); }
+  .app-demo--track { inline-size: calc(var(--cherrie-space-64) * 2); block-size: var(--cherrie-icon-sm); border-radius: var(--cherrie-radius-full); background: var(--cherrie-surface-sunken); }
+  .app-demo--track .app-demo__dot { position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--cherrie-icon-sm); block-size: var(--cherrie-icon-sm);
+    border-radius: var(--cherrie-radius-full); background: var(--cherrie-text-2); }
+  .app-demo--track[data-on] .app-demo__dot { transform: translateX(calc(var(--cherrie-space-64) * 2 - var(--cherrie-icon-sm))); transition: transform var(--_d) var(--_e); }
+  .app-demo:is(.app-demo--rise, .app-demo--grow, .app-demo--focus) { inline-size: var(--cherrie-control-md); block-size: var(--cherrie-control-md); }
+  .app-demo:is(.app-demo--rise, .app-demo--grow, .app-demo--focus) .app-demo__dot { position: absolute; inset: var(--cherrie-space-6); border-radius: var(--cherrie-radius-md);
+    background: var(--cherrie-surface-raised); box-shadow: var(--cherrie-shadow-md); }
   .app-demo--rise .app-demo__dot { opacity: 0; transform: translateY(var(--_v)); }
   .app-demo--grow .app-demo__dot { opacity: 0; transform: scale(var(--_v)); }
   .app-demo--focus .app-demo__dot { opacity: 0; filter: blur(var(--_v)); }
   .app-demo[data-on]:is(.app-demo--rise, .app-demo--grow, .app-demo--focus) .app-demo__dot { opacity: 1; transform: none; filter: none;
-    transition: opacity var(--duration-very-slow) var(--ease-smooth-out), transform var(--duration-very-slow) var(--ease-smooth-out), filter var(--duration-very-slow) var(--ease-smooth-out); }
+    transition: opacity var(--cherrie-duration-very-slow) var(--cherrie-ease-smooth-out), transform var(--cherrie-duration-very-slow) var(--cherrie-ease-smooth-out), filter var(--cherrie-duration-very-slow) var(--cherrie-ease-smooth-out); }
 
   /* 아이콘 격자 */
-  .app-icon-search { inline-size: min(100%, calc(var(--space-64) * 4)); }
+  .app-icon-search { inline-size: min(100%, calc(var(--cherrie-space-64) * 4)); }
   .app-icon-grid { list-style: none; margin: 0; padding: 0; }
-  /* 칸은 Card(ui-card--compact)다. 여기서는 가운데 정렬만 */
+  /* 칸은 Card(cherrie-card--compact)다. 여기서는 가운데 정렬만 */
   .app-icon-cell { position: relative; align-items: center; text-align: center; }
   /* 이름은 칸 폭 전체를 쓰고 붙임표에서 꺾는다. 이름과 「부품 N개」를 한 덩어리로 묶고 이름 칸에 두 줄 자리를 잡아, 「부품 N개」 줄이 칸마다 같은 높이에 온다.
      복사 단추는 이름 옆에 두면 이름 폭을 줄여 한 줄로 들어갈 이름도 꺾이므로 칸 오른쪽 위 모서리에 둔다 */
-  .app-icon-cell__text { display: grid; grid-template-rows: auto auto; justify-items: center; align-content: start; inline-size: 100%; gap: var(--space-4); }
-  .app-icon-cell__name { display: grid; align-items: start; inline-size: 100%; min-block-size: 2lh; font-family: var(--font-mono); color: var(--text); text-wrap: balance; }
-  .app-icon-cell__copy { position: absolute; inset-block-start: var(--space-4); inset-inline-end: var(--space-4); }
-  .app-icon-cell__glyph { display: grid; place-items: center; block-size: var(--control-md); color: var(--text); }
+  .app-icon-cell__text { display: grid; grid-template-rows: auto auto; justify-items: center; align-content: start; inline-size: 100%; gap: var(--cherrie-space-4); }
+  .app-icon-cell__name { display: grid; align-items: start; inline-size: 100%; min-block-size: 2lh; font-family: var(--cherrie-font-mono); color: var(--cherrie-text); text-wrap: balance; }
+  .app-icon-cell__copy { position: absolute; inset-block-start: var(--cherrie-space-4); inset-inline-end: var(--cherrie-space-4); }
+  .app-icon-cell__glyph { display: grid; place-items: center; block-size: var(--cherrie-control-md); color: var(--cherrie-text); }
 
   /* 대비 견본: 그 테마의 바탕 위에 그 글자·선 색 */
-  .app-pair { display: inline-grid; place-items: center; inline-size: var(--control-sm); block-size: var(--control-sm); flex: none;
-    border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--_bg); color: var(--_fg); font-weight: 600; }
-  .app-pair--mark::before { content: ""; inline-size: 60%; block-size: var(--space-4); border-radius: var(--radius-full); background: var(--_fg); }
+  .app-pair { display: inline-grid; place-items: center; inline-size: var(--cherrie-control-sm); block-size: var(--cherrie-control-sm); flex: none;
+    border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-sm); background: var(--_bg); color: var(--_fg); font-weight: 600; }
+  .app-pair--mark::before { content: ""; inline-size: 60%; block-size: var(--cherrie-space-4); border-radius: var(--cherrie-radius-full); background: var(--_fg); }
   /* 대비 수치: 가장 긴 꼴(17.31:1)의 폭으로 고정해 뒤의 통과·미달 배지 시작선을 행마다 맞춘다 */
   .app-ratio { min-inline-size: 7ch; text-align: end; }
   /* 왼쪽 탐색의 컴포넌트 거르기 칸: 항목 글자와 같은 안쪽 선(space-8)에 결과 없음 글을 세운다 */
-  .app-side-filter { display: grid; gap: var(--space-4); }
-  .app-side-filter__empty { margin: 0; padding-inline: var(--space-8); }
+  .app-side-filter { display: grid; gap: var(--cherrie-space-4); }
+  .app-side-filter__empty { margin: 0; padding-inline: var(--cherrie-space-8); }
   /* 컴포넌트 상세 「구성 요소」 표: 다른 부분 안에 든 부분을 한 단계마다 들여 쓴다 */
-  .app-part--d1 { margin-inline-start: var(--space-16); }
-  .app-part--d2 { margin-inline-start: var(--space-32); }
-  .app-part--d3 { margin-inline-start: var(--space-48); }
+  .app-part--d1 { margin-inline-start: var(--cherrie-space-16); }
+  .app-part--d2 { margin-inline-start: var(--cherrie-space-32); }
+  .app-part--d3 { margin-inline-start: var(--cherrie-space-48); }
   /* 쌓인 표(600px 미만)에서는 빈 이름·역할 칸(—)을 줄로 남기지 않는다 */
   @media (max-width: 599.98px) { .app-doc-parts-table [data-part-empty] { display: none; } }
-  .app-focus-input { inline-size: calc(var(--space-64) * 3); }
+  .app-focus-input { inline-size: calc(var(--cherrie-space-64) * 3); }
 
   /* 기초 쪽 카드·패턴 절 끝 */
-  .app-foundation-card { display: grid; align-content: start; gap: var(--gap-group); block-size: 100%; text-decoration: none; color: inherit; }
-  .app-pattern-meta { padding-block-start: var(--gap-block); border-block-start: 1px solid var(--border-subtle); }
+  .app-foundation-card { display: grid; align-content: start; gap: var(--cherrie-gap-group); block-size: 100%; text-decoration: none; color: inherit; }
+  .app-pattern-meta { padding-block-start: var(--cherrie-gap-block); border-block-start: 1px solid var(--cherrie-border-subtle); }
 
   /* 놀이터(playground.html): 왼쪽 HTML 편집 칸 · 오른쪽 미리보기. 놀이터 폭이 960px 이상이면 두 칸(2 : 3), 그보다 좁으면 편집 칸 위 · 미리보기 아래.
      두 칸일 때 칸 높이는 같다(편집 칸 글이 길어도 칸 안에서 스크롤한다) */
-  .app-pg { container: app-pg / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-block); }
-  .app-pg__split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-block); }
+  .app-pg { container: app-pg / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cherrie-gap-block); }
+  .app-pg__split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cherrie-gap-block); }
   @container app-pg (min-width: 960px) { .app-pg__split { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
   /* 칸은 예시 틀(Example)처럼 figure · figcaption(머리 줄)이다. 머리 줄의 이름(h2)은 칸 안 글이라 쪽의 시작선이 아니다 */
   .app-pg__pane { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; margin: 0; overflow: hidden;
-    border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+    border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); background: var(--cherrie-surface); }
   /* 칸 머리 줄: 이름 · 조작. 조작이 넘치면 다음 줄로 접고, 그 줄도 왼쪽 끝이 이름과 같은 선이다 */
-  .app-pg__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12);
-    padding: var(--space-8) var(--space-8) var(--space-8) var(--space-16); /* spacing: 예시 틀(Example) 막대와 같은 안쪽 여백 */ border-block-end: 1px solid var(--border); }
-  .app-pg__title { flex: 1 1 auto; margin: 0; font: var(--type-label); font-weight: 600; color: var(--text); }
-  .app-pg__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
-  .app-pg__select { min-inline-size: 0; max-inline-size: calc(var(--space-64) * 4); }
-  /* 편집 칸: 코드 블록(ui-code-block) 면 위에 칠한 pre 와 글자를 받는 textarea 를 한 칸에 겹친다. 둘의 글꼴·여백·줄 높이가 같아야 글자가 겹친다 */
-  .app-pg__editor { display: grid; block-size: calc(var(--space-64) * 6); border: 0; border-radius: 0; }
+  .app-pg__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-8) var(--cherrie-space-12);
+    padding: var(--cherrie-space-8) var(--cherrie-space-8) var(--cherrie-space-8) var(--cherrie-space-16); /* spacing: 예시 틀(Example) 막대와 같은 안쪽 여백 */ border-block-end: 1px solid var(--cherrie-border); }
+  .app-pg__title { flex: 1 1 auto; margin: 0; font: var(--cherrie-type-label); font-weight: 600; color: var(--cherrie-text); }
+  .app-pg__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-8); }
+  .app-pg__select { min-inline-size: 0; max-inline-size: calc(var(--cherrie-space-64) * 4); }
+  /* 편집 칸: 코드 블록(cherrie-code-block) 면 위에 칠한 pre 와 글자를 받는 textarea 를 한 칸에 겹친다. 둘의 글꼴·여백·줄 높이가 같아야 글자가 겹친다 */
+  .app-pg__editor { display: grid; block-size: calc(var(--cherrie-space-64) * 6); border: 0; border-radius: 0; }
   .app-pg__editor > pre, .app-pg__input { grid-area: 1 / 1; min-inline-size: 0; min-block-size: 0; margin: 0;
-    padding: var(--space-12) var(--space-16); /* spacing: CodeBlock 코드 줄과 같은 안쪽 여백 */ font: inherit; letter-spacing: inherit; tab-size: 2; white-space: pre; overflow-wrap: normal; }
+    padding: var(--cherrie-space-12) var(--cherrie-space-16); /* spacing: CodeBlock 코드 줄과 같은 안쪽 여백 */ font: inherit; letter-spacing: inherit; tab-size: 2; white-space: pre; overflow-wrap: normal; }
   .app-pg__editor > pre { overflow: hidden; pointer-events: none; }
   /* 코드 블록의 가로 넘침 흐림(code-block.css mask-image)은 편집 칸에서 끈다. 긴 줄 끝에서 치는 글자와 캐럿이 흐려진다 */
   .app-pg__editor > pre { -webkit-mask-image: none; mask-image: none; }
   /* 글자 색은 코드 글자(code-text)지만 칠하지 않는다(text-fill 투명). 보이는 글자는 밑의 pre 가 문법 색으로 그린 같은 글이다 */
-  .app-pg__input { resize: none; border: 0; border-radius: 0; background: transparent; color: var(--code-text); -webkit-text-fill-color: transparent; caret-color: var(--code-text); overflow: auto; }
-  .app-pg__input::selection { background: var(--code-line-highlight); -webkit-text-fill-color: transparent; }
-  .app-pg__input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+  .app-pg__input { resize: none; border: 0; border-radius: 0; background: transparent; color: var(--cherrie-code-text); -webkit-text-fill-color: transparent; caret-color: var(--cherrie-code-text); overflow: auto; }
+  .app-pg__input::selection { background: var(--cherrie-code-line-highlight); -webkit-text-fill-color: transparent; }
+  .app-pg__input:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
   /* 손가락 화면: 입력 칸 글자가 16px 보다 작으면 iOS 가 확대한다(00-base). 칠한 pre 도 같은 크기로 맞춘다 */
   @media (hover: none) and (pointer: coarse) {
-    .app-pg__editor { font-size: var(--type-body-lg-size); line-height: var(--type-body-lg-line); }
+    .app-pg__editor { font-size: var(--cherrie-type-body-lg-size); line-height: var(--cherrie-type-body-lg-line); }
   }
-  .app-pg__scale { font: var(--type-caption); color: var(--text-2); }
+  .app-pg__scale { font: var(--cherrie-type-caption); color: var(--cherrie-text-2); }
   /* 미리보기 무대: 고른 폭(1280·390)의 화면(__screen)을 옅은 바탕 가운데에 둔다(양옆 여백이 같다).
      iframe 은 고른 폭 그대로이고, 무대가 좁으면 playground.js 가 --pg-scale 로 줄인다. __screen 은 줄인 크기만 차지한다 */
-  .app-pg__stage { display: grid; justify-items: center; block-size: calc(var(--space-64) * 10); background: var(--bg-subtle); }
-  .app-pg__stage[data-width="390"] { padding-block: var(--space-16); /* spacing: 예시 틀(Example) 무대와 같은 여백 */ }
+  .app-pg__stage { display: grid; justify-items: center; block-size: calc(var(--cherrie-space-64) * 10); background: var(--cherrie-bg-subtle); }
+  .app-pg__stage[data-width="390"] { padding-block: var(--cherrie-space-16); /* spacing: 예시 틀(Example) 무대와 같은 여백 */ }
   .app-pg__screen { --pg-w: 100%; --pg-scale: 1; position: relative; overflow: hidden; inline-size: calc(var(--pg-w) * var(--pg-scale)); block-size: 100%; }
   .app-pg__frame { position: absolute; inset-block-start: 0; inset-inline-start: 0; display: block; inline-size: var(--pg-w); block-size: calc(100% / var(--pg-scale));
-    transform: scale(var(--pg-scale)); transform-origin: 0 0; border: 0; background: var(--bg); }
-  .app-pg__stage[data-width="390"] .app-pg__screen { box-shadow: 0 0 0 1px var(--border); }
-  @container app-pg (min-width: 960px) { .app-pg__editor, .app-pg__stage { block-size: calc(var(--space-64) * 10); } }
+    transform: scale(var(--pg-scale)); transform-origin: 0 0; border: 0; background: var(--cherrie-bg); }
+  .app-pg__stage[data-width="390"] .app-pg__screen { box-shadow: 0 0 0 1px var(--cherrie-border); }
+  @container app-pg (min-width: 960px) { .app-pg__editor, .app-pg__stage { block-size: calc(var(--cherrie-space-64) * 10); } }
 }
 
 /* 묶음 주소 코드(「이 부품만 불러오기」·「쓰는 부품만 불러오기」): 긴 주소가 하이픈 자리에서 먼저 끊겨 「-」만 한 줄에 남지 않게,
    글자 어디서나 끊어 줄을 끝까지 채운다. 글 토큰(hljs)을 덩어리(inline-block)로 두면 주소 하나가 통째로 다음 줄로 밀리므로 줄 안에 흘린다 */
-[data-parts-code] .ui-code-block__line { word-break: break-all; }
-[data-parts-code] .ui-code-block__line [class^="hljs-"] { display: inline; }
+[data-parts-code] .cherrie-code-block__line { word-break: break-all; }
+[data-parts-code] .cherrie-code-block__line [class^="hljs-"] { display: inline; }

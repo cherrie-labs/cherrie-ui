@@ -1,4 +1,4 @@
-가운데 카드 하나로 이루어진 로그인 화면 견본이다. 화면 전체가 쪽 틀(`ui-page`)이고, 카드 안 제목과 설명은 쪽 머리(`ui-page-header`)다.
+가운데 카드 하나로 이루어진 로그인 화면 견본이다. 화면 전체가 쪽 틀(`cherrie-page`)이고, 카드 안 제목과 설명은 쪽 머리(`cherrie-page-header`)다.
 <!-- template: category=auth -->
 
 ## 푸는 문제
@@ -12,7 +12,7 @@
 
 ## 행동
 
-- 비어 있는 칸은 `data-ui="field-validate"`가 제출 때 잡는다(문장은 `data-error`로 준다).
+- 비어 있는 칸은 `data-cherrie="field-validate"`가 제출 때 잡는다(문장은 `data-error`로 준다).
 - 눈 단추(`aria-pressed`)가 비밀번호 칸의 `type`을 `password`와 `text`로 바꾸고 아이콘과 `aria-label`도 바꾼다.
 - 로그인 요청 중에는 단추가 `aria-busy="true"`이고 `disabled`다. 실패하면 오류 알림을 보이고 비밀번호 칸으로 포커스를 돌려준다. 시연은 비밀번호가 `armatura`일 때만 성공한다.
 - 소셜 로그인 단추는 글자만 둔다. 제공자의 로고는 제품이 그 제공자의 규정대로 넣는다.

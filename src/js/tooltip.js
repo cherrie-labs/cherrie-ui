@@ -1,12 +1,12 @@
 /* Tooltip — aria-describedby 연결, Esc 로 닫기. 보이고 숨기는 것은 CSS 가 한다. */
 (() => {
   let uid = 0;
-  Armatura.register("tooltip", anchor => {
-    const tip = anchor.querySelector(".ui-tooltip");
+  Cherrie.register("tooltip", anchor => {
+    const tip = anchor.querySelector(".cherrie-tooltip");
     if (!tip) return;
-    if (!tip.id) tip.id = `ui-tip-${++uid}`;
+    if (!tip.id) tip.id = `cherrie-tip-${++uid}`;
     tip.setAttribute("role", "tooltip");
-    const trigger = anchor.querySelector(Armatura.focus.selector) || anchor.firstElementChild;
+    const trigger = anchor.querySelector(Cherrie.focus.selector) || anchor.firstElementChild;
     if (trigger && trigger !== tip) {
       const ids = (trigger.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
       if (!ids.includes(tip.id)) { ids.push(tip.id); trigger.setAttribute("aria-describedby", ids.join(" ")); }

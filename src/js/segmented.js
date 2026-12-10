@@ -1,20 +1,20 @@
 /* SegmentedControl — 알약이 고른 칸으로 미끄러진다. 선택·키보드는 실제 radio input 이 맡는다.
-   마크업: <div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="…">
-             <span class="ui-segmented__thumb" aria-hidden="true"></span>
-             <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="…" value="…"><span>…</span></label> … */
+   마크업: <div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="…">
+             <span class="cherrie-segmented__thumb" aria-hidden="true"></span>
+             <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="…" value="…"><span>…</span></label> … */
 (() => {
   const inst = new WeakMap();
 
   function setup(root) {
-    if (!root.querySelector(".ui-segmented__thumb")) {
+    if (!root.querySelector(".cherrie-segmented__thumb")) {
       const t = document.createElement("span");
-      t.className = "ui-segmented__thumb";
+      t.className = "cherrie-segmented__thumb";
       t.setAttribute("aria-hidden", "true");
       root.insertBefore(t, root.firstChild);
     }
     if (!root.getAttribute("role")) root.setAttribute("role", "radiogroup");
 
-    function inputs() { return Array.prototype.slice.call(root.querySelectorAll(".ui-segmented__input")); }
+    function inputs() { return Array.prototype.slice.call(root.querySelectorAll(".cherrie-segmented__input")); }
 
     /* 알약은 고른 칸의 실제 자리와 폭에 놓는다. 칸이 넘쳐 가로로 밀릴 때도 맞는다 */
     function place(reveal) {
@@ -23,7 +23,7 @@
       list.forEach((inp, i) => { if (inp.checked) idx = i; });
       root.style.setProperty("--_n", String(list.length || 1));
       root.style.setProperty("--_i", String(idx));
-      const item = list[idx] && list[idx].closest(".ui-segmented__item");
+      const item = list[idx] && list[idx].closest(".cherrie-segmented__item");
       if (!item || !item.offsetWidth) return;
       /* 소수점 폭까지 잰다(offsetWidth 는 정수로 반올림해 알약이 칸보다 0.5px 넓거나 좁아진다).
          누르는 동안 칸이 97% 로 줄어 있으면(scale) 화면 상자가 작으니 offset 값을 쓴다 */
@@ -55,7 +55,7 @@
     const observed = new Set();
     function observeItems() {
       if (!ro) return;
-      Array.prototype.forEach.call(root.querySelectorAll(".ui-segmented__item"), it => {
+      Array.prototype.forEach.call(root.querySelectorAll(".cherrie-segmented__item"), it => {
         if (!observed.has(it)) { observed.add(it); ro.observe(it); }
       });
       observed.forEach(it => { if (!root.contains(it)) { observed.delete(it); ro.unobserve(it); } });
@@ -68,9 +68,9 @@
     function onFonts() { place(false); }
 
     function onChange(e) {
-      if (!e.target.matches || !e.target.matches(".ui-segmented__input")) return;
+      if (!e.target.matches || !e.target.matches(".cherrie-segmented__input")) return;
       place(true);
-      root.dispatchEvent(new CustomEvent("ui-segmented:change", { bubbles: true, detail: { value: e.target.value } }));
+      root.dispatchEvent(new CustomEvent("cherrie-segmented:change", { bubbles: true, detail: { value: e.target.value } }));
     }
     root.addEventListener("change", onChange);
 
@@ -88,13 +88,13 @@
   }
 
   function get(idOrEl) {
-    const r = Armatura.byId(idOrEl);
-    if (r && !inst.get(r)) Armatura.init(r.parentNode || document);
+    const r = Cherrie.byId(idOrEl);
+    if (r && !inst.get(r)) Cherrie.init(r.parentNode || document);
     return r && inst.get(r);
   }
 
-  Armatura.register("segmented", setup);
-  Armatura.segmented = {
+  Cherrie.register("segmented", setup);
+  Cherrie.segmented = {
     value(idOrEl) { const a = get(idOrEl); return a ? a.value() : null; },
     set(idOrEl, v) { const a = get(idOrEl); if (a) a.set(v); }
   };

@@ -1,42 +1,42 @@
 /* Pagination */
 /* 한 줄로 둔다: 「다음」만 둘째 줄로 떨어지지 않게 줄을 바꾸지 않고, 폭이 모자라면(420px 미만) 쪽 번호 목록 대신 「3 / 60」 위치만 보인다.
    폭은 쪽 넘김 자신을 잰다(블록 폭을 받는 자리). DataTable 처럼 줄 안에 놓인 쪽 넘김은 바깥 줄이 폭을 잰다 */
-.ui-pagination { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: var(--space-8); min-width: 0; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; container-type: inline-size; }
-.ui-pagination[hidden] { display: none; }
-.ui-pagination__list { display: flex; align-items: center; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
-.ui-pagination__page {
-  display: inline-flex; align-items: center; justify-content: center; min-width: var(--control-sm); height: var(--control-sm); padding: 0 var(--space-8);
-  border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-2); cursor: pointer;
-  font: var(--type-label); font-variant-numeric: tabular-nums;
-  transition: background-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
+.cherrie-pagination { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: var(--cherrie-space-8); min-width: 0; font: 400 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); color: var(--cherrie-text-2); font-variant-numeric: tabular-nums; white-space: nowrap; container-type: inline-size; }
+.cherrie-pagination[hidden] { display: none; }
+.cherrie-pagination__list { display: flex; align-items: center; gap: var(--cherrie-space-4); margin: 0; padding: 0; list-style: none; }
+.cherrie-pagination__page {
+  display: inline-flex; align-items: center; justify-content: center; min-width: var(--cherrie-control-sm); height: var(--cherrie-control-sm); padding: 0 var(--cherrie-space-8);
+  border: 0; border-radius: var(--cherrie-radius-md); background: transparent; color: var(--cherrie-text-2); cursor: pointer;
+  font: var(--cherrie-type-label); font-variant-numeric: tabular-nums;
+  transition: background-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out), color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out);
 }
-@media (hover: hover) { .ui-pagination__page:hover { background: var(--surface-hover); color: var(--text); } }
-.ui-pagination__page:active { background: var(--surface-pressed); }
-.ui-pagination__page[aria-current="page"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; cursor: default; }
-.ui-pagination__gap { display: inline-flex; align-items: center; justify-content: center; min-width: var(--control-sm); height: var(--control-sm); color: var(--text-3); }
-.ui-pagination__summary { color: var(--text-2); font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .cherrie-pagination__page:hover { background: var(--cherrie-surface-hover); color: var(--cherrie-text); } }
+.cherrie-pagination__page:active { background: var(--cherrie-surface-pressed); }
+.cherrie-pagination__page[aria-current="page"] { background: var(--cherrie-accent-soft); color: var(--cherrie-accent-text); font-weight: 600; cursor: default; }
+.cherrie-pagination__gap { display: inline-flex; align-items: center; justify-content: center; min-width: var(--cherrie-control-sm); height: var(--cherrie-control-sm); color: var(--cherrie-text-3); }
+.cherrie-pagination__summary { color: var(--cherrie-text-2); font-variant-numeric: tabular-nums; }
 /* 「3 / 60」 위치: 좁을 때만 쪽 번호 목록 대신 보인다 */
-.ui-pagination__position { display: none; min-width: var(--control-sm); padding: 0 var(--space-4); text-align: center; color: var(--text); }
-.ui-pagination--compact { justify-content: space-between; }
-.ui-pagination__nav { display: inline-flex; align-items: center; gap: var(--space-8); }
-.ui-pagination__page:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.cherrie-pagination__position { display: none; min-width: var(--cherrie-control-sm); padding: 0 var(--cherrie-space-4); text-align: center; color: var(--cherrie-text); }
+.cherrie-pagination--compact { justify-content: space-between; }
+.cherrie-pagination__nav { display: inline-flex; align-items: center; gap: var(--cherrie-space-8); }
+.cherrie-pagination__page:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; }
 /* 꺼진 이전·다음은 켜진 단추와 같은 테두리 모양에 흐린 글자로 둔다(회색 채움으로 다른 부품처럼 보이지 않게) */
-.ui-pagination .ui-btn:disabled, .ui-pagination .ui-btn[aria-disabled="true"] { background: transparent; border-color: var(--border); color: var(--text-disabled); }
+.cherrie-pagination .cherrie-btn:disabled, .cherrie-pagination .cherrie-btn[aria-disabled="true"] { background: transparent; border-color: var(--cherrie-border); color: var(--cherrie-text-disabled); }
 @container (max-width: 419.98px) {
-  .ui-pagination__list { display: none; }
-  .ui-pagination > .ui-pagination__position { display: inline-block; }
+  .cherrie-pagination__list { display: none; }
+  .cherrie-pagination > .cherrie-pagination__position { display: inline-block; }
 }
 /* 600px 미만: 건수 글자를 빼고 「이전 · 1 / 7 · 다음」만 가운데 둔다. 위치 글자가 쪽 수를 알린다 */
 @media (max-width: 599.98px) {
-  .ui-pagination, .ui-pagination--compact { justify-content: center; }
-  .ui-pagination__range { display: none; }
-  .ui-pagination__list { display: none; }
-  .ui-pagination__position { display: inline-block; }
+  .cherrie-pagination, .cherrie-pagination--compact { justify-content: center; }
+  .cherrie-pagination__range { display: none; }
+  .cherrie-pagination__list { display: none; }
+  .cherrie-pagination__position { display: inline-block; }
   /* 쪽이 하나뿐인 compact 형(data-single)은 넘길 곳이 없으니 이전·다음을 빼고 건수 글자만 남긴다 */
-  .ui-pagination[data-single] .ui-pagination__range { display: inline; }
-  .ui-pagination[data-single] .ui-pagination__nav { display: none; }
+  .cherrie-pagination[data-single] .cherrie-pagination__range { display: inline; }
+  .cherrie-pagination[data-single] .cherrie-pagination__nav { display: none; }
 }
 /* 손가락 화면·좁은 폭: 이전·다음과 쪽 번호 단추의 높이(누를 자리)는 44px 다 */
 @media (pointer: coarse), (max-width: 599.98px) {
-  .ui-pagination { --control-sm: 44px; }
+  .cherrie-pagination { --cherrie-control-sm: 44px; }
 }

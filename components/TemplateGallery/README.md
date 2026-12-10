@@ -10,14 +10,14 @@
 ## 화면 순서 (위에서 아래로)
 
 1. **상단 막대(`TopNav`):** 서비스 이름 · 쪽 링크 · 「사진 올리기」 주 단추. 768px 미만에서는 메뉴 단추가 전체 화면 메뉴(`MobileNav`)를 연다.
-2. **쪽 머리(`ui-page-header`):** 제목과 한 줄 설명(「팀이 올린 사진을 분류별로 모았습니다. …」).
+2. **쪽 머리(`cherrie-page-header`):** 제목과 한 줄 설명(「팀이 올린 사진을 분류별로 모았습니다. …」).
 3. **분류 거르기(`SegmentedControl`):** 「전체」와 사진이 있는 분류만. 600px 미만에서는 화면 끝까지 밀린 띠가 되어 옆으로 민다.
-4. **사진 격자:** `ui-grid--auto` 안의 눌리는 상품 카드(`ui-card--product ui-card--interactive`). 사진은 1:1 정사각, 아래에 사진 설명 한 줄과 분류 한 줄.
+4. **사진 격자:** `cherrie-grid--auto` 안의 눌리는 상품 카드(`cherrie-card--product cherrie-card--interactive`). 사진은 1:1 정사각, 아래에 사진 설명 한 줄과 분류 한 줄.
 5. **크게 보기(`Dialog --lg`):** 제목은 사진 설명, 본문은 4:3 칸에 잘라 내지 않은 사진(`object-fit: contain`)과 「분류 · 3 / 6」, 바닥은 「이전 사진」「다음 사진」. 480px 이하에서는 아래에서 올라오는 시트다. 화면 높이가 낮으면 사진 칸만 줄어, 머리(제목·닫기)와 바닥 단추가 늘 함께 보인다(배치 CSS가 상자 줄을 `auto minmax(0, 1fr) auto`로 둔다).
 
 ## 쓰는 컴포넌트
 
-`TopNav` · `MobileNav`(전체 화면 메뉴) · `Page`(쪽 틀·쪽 머리) · `Stack` · `SegmentedControl` · `Grid`(`--auto`) · `Card`(`--product`, `--interactive`) · `AspectRatio` · `Dialog`(`--lg`, `ui-overlay--sheet`) · `Button` · `EmptyState`.
+`TopNav` · `MobileNav`(전체 화면 메뉴) · `Page`(쪽 틀·쪽 머리) · `Stack` · `SegmentedControl` · `Grid`(`--auto`) · `Card`(`--product`, `--interactive`) · `AspectRatio` · `Dialog`(`--lg`, `cherrie-overlay--sheet`) · `Button` · `EmptyState`.
 
 ## 행동
 

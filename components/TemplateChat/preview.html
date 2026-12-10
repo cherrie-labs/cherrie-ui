@@ -5,81 +5,81 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); } /* spacing: 견본 틀 바깥 여백 */
-  .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 560px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); } /* spacing: 견본 틀 바깥 여백 */
+  .pv-device { height: calc(100vh - 2 * var(--cherrie-space-16)); min-height: 560px; border: 1px solid var(--cherrie-border-strong); border-radius: var(--cherrie-radius-lg); overflow: hidden; }
   /* 화면 배치: 본문은 대화(스크롤) 위, 입력 칸 아래 두 줄이다. 대화 줄과 입력 칸은 같은 폭으로 가운데에 선다.
      폭은 얼굴 칸(28)과 그 옆 간격(10)에 글 폭(measure)을 더한 값이라, 답 글이 입력 칸 끝선에서 멈춘다.
      이 폭을 앱 틀의 본문 폭(--_content)으로 걸어, 상단 막대 제목도 같은 공식으로 대화 열과 한 세로선에서 시작한다.
      폭이 남으면 좌우 여백이 같이 늘고, 모자라면 쪽 여백(page-gutter)까지 줄어든다 */
-  .chat-shell.ui-app-shell { --_content: calc(var(--measure) + 28px + var(--space-10)); }
-  .chat-main.ui-app-shell__main { --chat-side: max(var(--page-gutter), calc((100% - var(--_content)) / 2)); display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: 0; overflow: hidden; }
-  .chat-main > .ui-chat { padding: var(--page-pad-top) var(--chat-side) var(--gap-block); }
-  .chat-foot { display: grid; gap: var(--gap-tight); padding: 0 var(--chat-side) var(--gap-block); }
+  .chat-shell.cherrie-app-shell { --_content: calc(var(--cherrie-measure) + 28px + var(--cherrie-space-10)); }
+  .chat-main.cherrie-app-shell__main { --chat-side: max(var(--cherrie-page-gutter), calc((100% - var(--_content)) / 2)); display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: 0; overflow: hidden; }
+  .chat-main > .cherrie-chat { padding: var(--cherrie-page-pad-top) var(--chat-side) var(--cherrie-gap-block); }
+  .chat-foot { display: grid; gap: var(--cherrie-gap-tight); padding: 0 var(--chat-side) var(--cherrie-gap-block); }
   .chat-foot > p { text-align: center; }
   /* 600px 미만: AI 답의 글·근거·발이 얼굴 칸 아래로 내려와 쪽 시작선에서 시작한다. 얼굴은 이름 줄 앞에 남는다.
      좁은 화면에서 글 폭 38px 을 얼굴 칸에 내주지 않으려는 이 화면의 배치다(Chat 부품의 기본 배치는 그대로) */
   @media (max-width: 599.98px) {
-    .chat-main .ui-chat__msg:not(.ui-chat__msg--mine):has(> .ui-chat__head) > :is(.ui-chat__text, .ui-chat__cites, .ui-chat__foot) { grid-column: 1 / -1; }
-    .chat-main .ui-chat__msg:has(> .ui-chat__head) > .ui-chat__avatar { grid-row: auto; align-self: center; }
+    .chat-main .cherrie-chat__msg:not(.cherrie-chat__msg--mine):has(> .cherrie-chat__head) > :is(.cherrie-chat__text, .cherrie-chat__cites, .cherrie-chat__foot) { grid-column: 1 / -1; }
+    .chat-main .cherrie-chat__msg:has(> .cherrie-chat__head) > .cherrie-chat__avatar { grid-row: auto; align-self: center; }
   }
 </style><!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/templates/Chat.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-device">
-<div class="ui-app-shell chat-shell" data-ui="app-shell">
-  <a class="ui-app-shell__skip" href="#chat-main">본문으로 건너뛰기</a>
-  <div class="ui-app-shell__grid">
-    <div class="ui-app-shell__side">
-      <nav class="ui-sidebar" data-ui="sidebar" data-select aria-label="대화 목록">
-        <p class="ui-sidebar__brand">AI 도우미</p>
-        <div class="ui-sidebar__group">
-          <ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="../TemplateAiStart/preview.html"><i class="ui-icon" data-icon="pencil-simple"></i><span class="ui-sidebar__label">새 대화</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="magnifying-glass"></i><span class="ui-sidebar__label">대화 찾기</span></a></li>
+<div class="cherrie-app-shell chat-shell" data-cherrie="app-shell">
+  <a class="cherrie-app-shell__skip" href="#chat-main">본문으로 건너뛰기</a>
+  <div class="cherrie-app-shell__grid">
+    <div class="cherrie-app-shell__side">
+      <nav class="cherrie-sidebar" data-cherrie="sidebar" data-select aria-label="대화 목록">
+        <p class="cherrie-sidebar__brand">AI 도우미</p>
+        <div class="cherrie-sidebar__group">
+          <ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="../TemplateAiStart/preview.html"><i class="cherrie-icon" data-icon="pencil-simple"></i><span class="cherrie-sidebar__label">새 대화</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="magnifying-glass"></i><span class="cherrie-sidebar__label">대화 찾기</span></a></li>
           </ul>
         </div>
-        <div class="ui-sidebar__group">
-          <p class="ui-sidebar__group-title">오늘</p>
-          <ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="#" aria-current="page"><span class="ui-sidebar__label">주문 목록에 상태 거르기 붙이기</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">환불 안내 문구 다듬기</span></a></li>
+        <div class="cherrie-sidebar__group">
+          <p class="cherrie-sidebar__group-title">오늘</p>
+          <ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><span class="cherrie-sidebar__label">주문 목록에 상태 거르기 붙이기</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">환불 안내 문구 다듬기</span></a></li>
           </ul>
         </div>
-        <div class="ui-sidebar__group">
-          <p class="ui-sidebar__group-title">지난 7일</p>
-          <ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">예약 달력 좁은 폭 정리</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">월간 매출 요약 쿼리</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">가입 환영 메일 초안</span></a></li>
+        <div class="cherrie-sidebar__group">
+          <p class="cherrie-sidebar__group-title">지난 7일</p>
+          <ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">예약 달력 좁은 폭 정리</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">월간 매출 요약 쿼리</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">가입 환영 메일 초안</span></a></li>
           </ul>
         </div>
       </nav>
     </div>
-    <header class="ui-app-shell__top">
-      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="chat-nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
-      <h1 class="ui-app-shell__title">주문 목록에 상태 거르기 붙이기</h1>
-      <div class="ui-app-shell__spacer"></div>
-      <div class="ui-app-shell__actions">
-        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="chat-share" aria-label="대화 공유"><i class="ui-icon" data-icon="export"></i></button>
-        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="대화 메뉴"><i class="ui-icon" data-icon="dots-three"></i></button>
+    <header class="cherrie-app-shell__top">
+      <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-app-shell__menu" data-cherrie-open="chat-nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="cherrie-icon" data-icon="list"></i></button>
+      <h1 class="cherrie-app-shell__title">주문 목록에 상태 거르기 붙이기</h1>
+      <div class="cherrie-app-shell__spacer"></div>
+      <div class="cherrie-app-shell__actions">
+        <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" id="chat-share" aria-label="대화 공유"><i class="cherrie-icon" data-icon="export"></i></button>
+        <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="대화 메뉴"><i class="cherrie-icon" data-icon="dots-three"></i></button>
       </div>
     </header>
-    <main class="ui-app-shell__main chat-main" id="chat-main" tabindex="-1">
-      <div class="ui-chat" id="chat-log" data-ui="chat" role="log" aria-live="polite" aria-label="대화">
-        <div class="ui-chat__day">오늘</div>
+    <main class="cherrie-app-shell__main chat-main" id="chat-main" tabindex="-1">
+      <div class="cherrie-chat" id="chat-log" data-cherrie="chat" role="log" aria-live="polite" aria-label="대화">
+        <div class="cherrie-chat__day">오늘</div>
 
-        <div class="ui-chat__msg ui-chat__msg--mine">
-          <div class="ui-chat__text">주문 목록 표에 결제 대기·배송 중·완료로 거르는 칩을 붙이고 싶어. 어떻게 해?</div>
-          <div class="ui-chat__foot"><time class="ui-chat__time">14:02</time></div>
+        <div class="cherrie-chat__msg cherrie-chat__msg--mine">
+          <div class="cherrie-chat__text">주문 목록 표에 결제 대기·배송 중·완료로 거르는 칩을 붙이고 싶어. 어떻게 해?</div>
+          <div class="cherrie-chat__foot"><time class="cherrie-chat__time">14:02</time></div>
         </div>
 
-        <div class="ui-chat__msg">
-          <div class="ui-chat__avatar"><span class="ui-avatar ui-avatar--sm" role="img" aria-label="AI 도우미"><i class="ui-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
-          <div class="ui-chat__head"><span class="ui-chat__author">AI 도우미</span><time class="ui-chat__time">14:02</time></div>
-          <div class="ui-chat__text ui-prose ui-prose--sm">
+        <div class="cherrie-chat__msg">
+          <div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="AI 도우미"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
+          <div class="cherrie-chat__head"><span class="cherrie-chat__author">AI 도우미</span><time class="cherrie-chat__time">14:02</time></div>
+          <div class="cherrie-chat__text cherrie-prose cherrie-prose--sm">
             <details>
               <summary>README 두 개를 읽었습니다</summary>
               <ul>
@@ -87,13 +87,13 @@
                 <li><code>components/Tag/README.md</code></li>
               </ul>
             </details>
-            <p>표 머리의 도구 줄(<code>ui-datatable__filters</code>)에 필터 칩을 두고, 칩마다 거를 열과 값을 적습니다. 표가 칩을 읽어 행을 거릅니다.</p>
-            <figure class="ui-code-block" data-ui="code-block" data-file="orders.html" data-lang="html"><pre><code>&lt;div class="ui-datatable__filters" role="group" aria-label="상태로 거르기"&gt;
-  &lt;button type="button" class="ui-tag ui-tag--filter" aria-pressed="false"
+            <p>표 머리의 도구 줄(<code>cherrie-datatable__filters</code>)에 필터 칩을 두고, 칩마다 거를 열과 값을 적습니다. 표가 칩을 읽어 행을 거릅니다.</p>
+            <figure class="cherrie-code-block" data-cherrie="code-block" data-file="orders.html" data-lang="html"><pre><code>&lt;div class="cherrie-datatable__filters" role="group" aria-label="상태로 거르기"&gt;
+  &lt;button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false"
     data-dt-filter data-col="status" data-value="결제 대기"&gt;결제 대기&lt;/button&gt;
-  &lt;button type="button" class="ui-tag ui-tag--filter" aria-pressed="false"
+  &lt;button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false"
     data-dt-filter data-col="status" data-value="배송 중"&gt;배송 중&lt;/button&gt;
-  &lt;button type="button" class="ui-tag ui-tag--filter" aria-pressed="false"
+  &lt;button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false"
     data-dt-filter data-col="status" data-value="완료"&gt;완료&lt;/button&gt;
 &lt;/div&gt;</code></pre></figure>
             <ul>
@@ -101,74 +101,74 @@
               <li>눌린 상태는 <code>aria-pressed</code>로 겁니다. 클래스로 걸지 않습니다.</li>
             </ul>
           </div>
-          <div class="ui-chat__cites">
-            <button type="button" class="ui-chat__cite" data-cite="DataTable"><b>README</b><span>DataTable</span></button>
-            <button type="button" class="ui-chat__cite" data-cite="Tag"><b>README</b><span>Tag</span></button>
+          <div class="cherrie-chat__cites">
+            <button type="button" class="cherrie-chat__cite" data-cite="DataTable"><b>README</b><span>DataTable</span></button>
+            <button type="button" class="cherrie-chat__cite" data-cite="Tag"><b>README</b><span>Tag</span></button>
           </div>
-          <div class="ui-chat__foot">
-            <span class="ui-chat__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-chat-copy aria-label="답 복사"><i class="ui-icon" data-icon="copy"></i></button></span>
+          <div class="cherrie-chat__foot">
+            <span class="cherrie-chat__actions"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-chat-copy aria-label="답 복사"><i class="cherrie-icon" data-icon="copy"></i></button></span>
           </div>
         </div>
 
-        <div class="ui-chat__msg ui-chat__msg--mine">
-          <div class="ui-chat__text">칩마다 건수도 보이게 할 수 있어?</div>
-          <div class="ui-chat__foot"><time class="ui-chat__time">14:05</time></div>
+        <div class="cherrie-chat__msg cherrie-chat__msg--mine">
+          <div class="cherrie-chat__text">칩마다 건수도 보이게 할 수 있어?</div>
+          <div class="cherrie-chat__foot"><time class="cherrie-chat__time">14:05</time></div>
         </div>
 
-        <div class="ui-chat__msg">
-          <div class="ui-chat__avatar"><span class="ui-avatar ui-avatar--sm" role="img" aria-label="AI 도우미"><i class="ui-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
-          <div class="ui-chat__head"><span class="ui-chat__author">AI 도우미</span><time class="ui-chat__time">14:05</time></div>
-          <div class="ui-chat__text ui-prose ui-prose--sm">
-            <p>칩 글자 뒤에 <code>ui-tag__n</code>을 두면 건수가 고정 폭 숫자로 붙습니다. 숫자는 표가 세지 않습니다. 화면 코드가 데이터에서 세어 넣습니다.</p>
-            <figure class="ui-code-block" data-ui="code-block" data-file="orders.js" data-lang="javascript"><pre><code>for (const chip of table.querySelectorAll("[data-dt-filter]")) {
+        <div class="cherrie-chat__msg">
+          <div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="AI 도우미"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
+          <div class="cherrie-chat__head"><span class="cherrie-chat__author">AI 도우미</span><time class="cherrie-chat__time">14:05</time></div>
+          <div class="cherrie-chat__text cherrie-prose cherrie-prose--sm">
+            <p>칩 글자 뒤에 <code>cherrie-tag__n</code>을 두면 건수가 고정 폭 숫자로 붙습니다. 숫자는 표가 세지 않습니다. 화면 코드가 데이터에서 세어 넣습니다.</p>
+            <figure class="cherrie-code-block" data-cherrie="code-block" data-file="orders.js" data-lang="javascript"><pre><code>for (const chip of table.querySelectorAll("[data-dt-filter]")) {
   const n = orders.filter(o =&gt; o.status === chip.dataset.value).length;
-  chip.querySelector(".ui-tag__n").textContent = n;
+  chip.querySelector(".cherrie-tag__n").textContent = n;
 }</code></pre></figure>
             <p>목록이 바뀔 때마다 이 셈을 다시 돌립니다. 데이터를 다시 받은 뒤 한 번 부르면 됩니다.</p>
           </div>
-          <div class="ui-chat__cites">
-            <button type="button" class="ui-chat__cite" data-cite="Tag"><b>README</b><span>Tag</span></button>
+          <div class="cherrie-chat__cites">
+            <button type="button" class="cherrie-chat__cite" data-cite="Tag"><b>README</b><span>Tag</span></button>
           </div>
-          <div class="ui-chat__foot">
-            <span class="ui-chat__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-chat-copy aria-label="답 복사"><i class="ui-icon" data-icon="copy"></i></button></span>
+          <div class="cherrie-chat__foot">
+            <span class="cherrie-chat__actions"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-chat-copy aria-label="답 복사"><i class="cherrie-icon" data-icon="copy"></i></button></span>
           </div>
         </div>
       </div>
 
       <div class="chat-foot">
-        <form class="ui-composer" id="chat-composer" data-ui="composer">
-          <textarea class="ui-composer__input" rows="1" placeholder="이어서 물어보세요" aria-label="메시지"></textarea>
-          <div class="ui-composer__bar">
-            <div class="ui-composer__tools">
-              <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" aria-label="파일 붙이기"><i class="ui-icon" data-icon="paperclip"></i></button>
+        <form class="cherrie-composer" id="chat-composer" data-cherrie="composer">
+          <textarea class="cherrie-composer__input" rows="1" placeholder="이어서 물어보세요" aria-label="메시지"></textarea>
+          <div class="cherrie-composer__bar">
+            <div class="cherrie-composer__tools">
+              <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="파일 붙이기"><i class="cherrie-icon" data-icon="paperclip"></i></button>
             </div>
-            <span class="ui-composer__hint">Enter 보내기 · Shift+Enter 줄바꿈</span>
-            <button type="submit" class="ui-btn ui-btn--primary ui-btn--sm ui-btn--icon ui-composer__send" aria-label="보내기"><i class="ui-icon" data-icon="arrow-up"></i></button>
-            <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-composer__stop">멈추기</button>
+            <span class="cherrie-composer__hint">Enter 보내기 · Shift+Enter 줄바꿈</span>
+            <button type="submit" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send" aria-label="보내기"><i class="cherrie-icon" data-icon="arrow-up"></i></button>
+            <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
           </div>
         </form>
-        <p class="ui-text ui-text--sm ui-text--muted">AI 답은 틀릴 수 있습니다. 코드는 저장소의 README와 견주어 확인하세요.</p>
+        <p class="cherrie-text cherrie-text--sm cherrie-text--muted">AI 답은 틀릴 수 있습니다. 코드는 저장소의 README와 견주어 확인하세요.</p>
       </div>
     </main>
   </div>
 
-  <dialog class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="chat-nav" data-ui="drawer" aria-label="대화 목록">
-    <section class="ui-drawer ui-drawer--left">
-      <div class="ui-drawer__head"><h2 class="ui-drawer__title">AI 도우미</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
-      <div class="ui-drawer__body">
-        <nav class="ui-sidebar" data-ui="sidebar" data-select aria-label="대화 목록">
-          <div class="ui-sidebar__group"><ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="../TemplateAiStart/preview.html"><i class="ui-icon" data-icon="pencil-simple"></i><span class="ui-sidebar__label">새 대화</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="magnifying-glass"></i><span class="ui-sidebar__label">대화 찾기</span></a></li>
+  <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="chat-nav" data-cherrie="drawer" aria-label="대화 목록">
+    <section class="cherrie-drawer cherrie-drawer--left">
+      <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">AI 도우미</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
+      <div class="cherrie-drawer__body">
+        <nav class="cherrie-sidebar" data-cherrie="sidebar" data-select aria-label="대화 목록">
+          <div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="../TemplateAiStart/preview.html"><i class="cherrie-icon" data-icon="pencil-simple"></i><span class="cherrie-sidebar__label">새 대화</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="magnifying-glass"></i><span class="cherrie-sidebar__label">대화 찾기</span></a></li>
           </ul></div>
-          <div class="ui-sidebar__group"><p class="ui-sidebar__group-title">오늘</p><ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="#" aria-current="page"><span class="ui-sidebar__label">주문 목록에 상태 거르기 붙이기</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">환불 안내 문구 다듬기</span></a></li>
+          <div class="cherrie-sidebar__group"><p class="cherrie-sidebar__group-title">오늘</p><ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><span class="cherrie-sidebar__label">주문 목록에 상태 거르기 붙이기</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">환불 안내 문구 다듬기</span></a></li>
           </ul></div>
-          <div class="ui-sidebar__group"><p class="ui-sidebar__group-title">지난 7일</p><ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">예약 달력 좁은 폭 정리</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">월간 매출 요약 쿼리</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">가입 환영 메일 초안</span></a></li>
+          <div class="cherrie-sidebar__group"><p class="cherrie-sidebar__group-title">지난 7일</p><ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">예약 달력 좁은 폭 정리</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">월간 매출 요약 쿼리</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">가입 환영 메일 초안</span></a></li>
           </ul></div>
         </nav>
       </div>
@@ -183,44 +183,44 @@
   function hhmm(d) { return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; }
   // Chat 이 만든 메시지의 얼굴(이름 첫 글자)을 마크업의 AI 얼굴(sparkle)로 바꾼다
   function face(msg) {
-    const av = msg && msg.querySelector(".ui-chat__avatar");
+    const av = msg && msg.querySelector(".cherrie-chat__avatar");
     if (!av) return msg;
     const span = document.createElement("span");
-    span.className = "ui-avatar ui-avatar--sm"; span.setAttribute("role", "img"); span.setAttribute("aria-label", "AI 도우미");
-    span.appendChild(Armatura.icon("sparkle", { weight: "fill" }));
+    span.className = "cherrie-avatar cherrie-avatar--sm"; span.setAttribute("role", "img"); span.setAttribute("aria-label", "AI 도우미");
+    span.appendChild(Cherrie.icon("sparkle", { weight: "fill" }));
     av.replaceChildren(span);
     return msg;
   }
   function start() {
     const log = document.getElementById("chat-log");
     const composer = document.getElementById("chat-composer");
-    Armatura.chat.scrollToEnd(log, false);
+    Cherrie.chat.scrollToEnd(log, false);
     // 답을 기다리는 타이머는 하나만 둔다. 멈추기 처리기도 한 번만 걸고 지금 타이머를 지운다
     let timer = null;
     function stopReply() {
       clearTimeout(timer); timer = null;
-      Armatura.chat.typing(log, false);
-      Armatura.composer.setStreaming(composer, false);
+      Cherrie.chat.typing(log, false);
+      Cherrie.composer.setStreaming(composer, false);
     }
-    composer.addEventListener("ui-composer:stop", stopReply);
-    composer.addEventListener("ui-composer:send", e => {
+    composer.addEventListener("cherrie-composer:stop", stopReply);
+    composer.addEventListener("cherrie-composer:send", e => {
       if (timer) { e.preventDefault(); return; }
-      Armatura.chat.append(log, { mine: true, text: e.detail.text, time: hhmm(new Date()) });
-      Armatura.composer.setStreaming(composer, true);
-      face(Armatura.chat.typing(log, true, { author: "AI 도우미" }));
+      Cherrie.chat.append(log, { mine: true, text: e.detail.text, time: hhmm(new Date()) });
+      Cherrie.composer.setStreaming(composer, true);
+      face(Cherrie.chat.typing(log, true, { author: "AI 도우미" }));
       timer = setTimeout(() => {
         stopReply();
-        Armatura.chat.append(log, face(Armatura.chat.message({ author: "AI 도우미", time: hhmm(new Date()), text: "이 견본에는 답을 만드는 모델이 연결되어 있지 않습니다. 보낸 글은 목록에 남습니다." })));
+        Cherrie.chat.append(log, face(Cherrie.chat.message({ author: "AI 도우미", time: hhmm(new Date()), text: "이 견본에는 답을 만드는 모델이 연결되어 있지 않습니다. 보낸 글은 목록에 남습니다." })));
       }, 900);
     });
-    log.addEventListener("ui-chat:cite", e => {
-      Armatura.toast.show({ tone: "info", title: `components/${e.detail.cite}/README.md 를 여는 자리입니다` });
+    log.addEventListener("cherrie-chat:cite", e => {
+      Cherrie.toast.show({ tone: "info", title: `components/${e.detail.cite}/README.md 를 여는 자리입니다` });
     });
     document.getElementById("chat-share").addEventListener("click", () => {
-      Armatura.toast.show({ tone: "info", title: "공유 화면은 이 견본에 없습니다" });
+      Cherrie.toast.show({ tone: "info", title: "공유 화면은 이 견본에 없습니다" });
     });
   }
-  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+  if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
 })();
 </script>
 </body></html>

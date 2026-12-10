@@ -12,9 +12,9 @@
 ## 마크업
 
 ```html
-<label class="ui-switch">
+<label class="cherrie-switch">
   <input type="checkbox" role="switch" checked>
-  <span class="ui-switch__track"></span>
+  <span class="cherrie-switch__track"></span>
   <span>새 댓글 알림 받기</span>
 </label>
 ```
@@ -46,7 +46,7 @@
 - 즉시 적용됨을 사용자가 알 수 있게 필요하면 `Toast`로 결과를 알린다.
 
 ```html
-<label class="ui-switch"><input type="checkbox" role="switch" checked><span class="ui-switch__track"></span><span>새 댓글 알림 받기</span></label>
+<label class="cherrie-switch"><input type="checkbox" role="switch" checked><span class="cherrie-switch__track"></span><span>새 댓글 알림 받기</span></label>
 ```
 
 ## 하지 말 것
@@ -57,7 +57,7 @@
 - 트랙 색만으로 상태를 말하지 않는다. 손잡이 위치가 함께 다르다.
 
 ```html
-<label class="ui-switch"><input type="checkbox" role="switch"><span class="ui-switch__track"></span><span>알림 끄기</span></label>
+<label class="cherrie-switch"><input type="checkbox" role="switch"><span class="cherrie-switch__track"></span><span>알림 끄기</span></label>
 ```
 
 ## 좁은 폭·손가락 화면

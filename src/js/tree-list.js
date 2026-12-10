@@ -1,25 +1,25 @@
 /* TreeList — 단일 선택 또는 체크 선택, 가시 노드 사이를 이동한다. */
 (() => {
   const states = new WeakMap();
-  Armatura.register("tree-list", root => {
+  Cherrie.register("tree-list", root => {
     const checking = root.hasAttribute("data-checkable");
     let typed = "";
     let timer;
     function items() { return [].slice.call(root.querySelectorAll('[role="treeitem"]')).filter(i => i.closest('[role="tree"]') === root); }
     function visible() { return items().filter(i => !i.closest('[hidden]')); }
     function group(i) { return [].filter.call(i.children, n => n.getAttribute("role") === "group")[0]; }
-    function row(i) { return [].filter.call(i.children, n => n.classList.contains("ui-tree__row"))[0]; }
+    function row(i) { return [].filter.call(i.children, n => n.classList.contains("cherrie-tree__row"))[0]; }
     function box(i) { return row(i).querySelector('input[type="checkbox"]'); }
     function parent(i) { return i.parentElement.closest('[role="treeitem"]'); }
-    function name(i) { const label = row(i).querySelector(".ui-tree__label"); return (label ? label.textContent : row(i).textContent).trim(); }
-    function emit(action, i) { root.dispatchEvent(new CustomEvent(`ui-tree:${action}`, { bubbles: true, detail: { item: i, value: i.getAttribute("data-value"), checked: i.getAttribute("aria-checked") } })); }
+    function name(i) { const label = row(i).querySelector(".cherrie-tree__label"); return (label ? label.textContent : row(i).textContent).trim(); }
+    function emit(action, i) { root.dispatchEvent(new CustomEvent(`cherrie-tree:${action}`, { bubbles: true, detail: { item: i, value: i.getAttribute("data-value"), checked: i.getAttribute("aria-checked") } })); }
     function focus(i) { if (!i) return; items().forEach(n => { n.tabIndex = n === i ? 0 : -1; }); i.focus(); }
     function expand(i, open) {
       const g = group(i); if (!g) return;
       if (!open && g.contains(document.activeElement)) focus(i);
       i.setAttribute("aria-expanded", open ? "true" : "false"); g.hidden = !open;
-      const icon = row(i).querySelector(".ui-tree__folder");
-      if (icon) icon.replaceWith(Armatura.icon(open ? "folder-open" : "folder", { weight: "fill", className: "ui-tree__folder" }));
+      const icon = row(i).querySelector(".cherrie-tree__folder");
+      if (icon) icon.replaceWith(Cherrie.icon(open ? "folder-open" : "folder", { weight: "fill", className: "cherrie-tree__folder" }));
       emit("toggle", i);
     }
     function writeCheck(i, state) { i.setAttribute("aria-checked", state); const b = box(i); if (b) { b.checked = state === "true"; b.indeterminate = state === "mixed"; } }
@@ -48,10 +48,10 @@
     const first = visible().filter(i => i.getAttribute("aria-selected") === "true" || i.getAttribute("aria-checked") === "true")[0] || visible()[0];
     if (first) first.tabIndex = 0;
     function click(e) {
-      const r = e.target.closest(".ui-tree__row"), i = r && r.parentElement;
+      const r = e.target.closest(".cherrie-tree__row"), i = r && r.parentElement;
       if (!i || !items().includes(i)) return;
       focus(i);
-      if (e.target.closest(".ui-tree__caret")) expand(i, i.getAttribute("aria-expanded") !== "true"); else select(i);
+      if (e.target.closest(".cherrie-tree__caret")) expand(i, i.getAttribute("aria-expanded") !== "true"); else select(i);
     }
     function key(e) {
       const i = e.target.closest('[role="treeitem"]');
@@ -77,8 +77,8 @@
     states.set(root, { expand, select });
     return () => { clearTimeout(timer); root.removeEventListener("click", click); root.removeEventListener("keydown", key); states.delete(root); };
   });
-  Armatura.treeList = {
-    expand(item, open) { item = Armatura.byId(item); const root = item && item.closest('[data-ui~="tree-list"]'); if (states.has(root)) states.get(root).expand(item, open !== false); },
-    select(item) { item = Armatura.byId(item); const root = item && item.closest('[data-ui~="tree-list"]'); if (states.has(root)) states.get(root).select(item); }
+  Cherrie.treeList = {
+    expand(item, open) { item = Cherrie.byId(item); const root = item && item.closest('[data-cherrie~="tree-list"]'); if (states.has(root)) states.get(root).expand(item, open !== false); },
+    select(item) { item = Cherrie.byId(item); const root = item && item.closest('[data-cherrie~="tree-list"]'); if (states.has(root)) states.get(root).select(item); }
   };
 })();

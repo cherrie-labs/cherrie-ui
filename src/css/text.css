@@ -1,45 +1,45 @@
 /* Text */
 /* 기본 글자는 밀도 역할 copy-body(compact·regular 14/22, spacious 16/26)다. 크기 변형은 밀도와 무관하다 */
-.ui-text { margin: 0; color: var(--text); font: var(--copy-body); }
-.ui-text--lg { font: var(--type-body-lg); }
-.ui-text--sm { font: var(--type-body-sm); }
-.ui-text--caption { font: var(--type-caption); }
+.cherrie-text { margin: 0; color: var(--cherrie-text); font: var(--cherrie-copy-body); }
+.cherrie-text--lg { font: var(--cherrie-type-body-lg); }
+.cherrie-text--sm { font: var(--cherrie-type-body-sm); }
+.cherrie-text--caption { font: var(--cherrie-type-caption); }
 
 /* 색 */
-.ui-text--muted { color: var(--text-2); }
-.ui-text--subtle { color: var(--text-3); }
-.ui-text--danger { color: var(--danger-text); }
-.ui-text--success { color: var(--success-text); }
+.cherrie-text--muted { color: var(--cherrie-text-2); }
+.cherrie-text--subtle { color: var(--cherrie-text-3); }
+.cherrie-text--danger { color: var(--cherrie-danger-text); }
+.cherrie-text--success { color: var(--cherrie-success-text); }
 
 /* 굵기 */
-.ui-text--medium { font-weight: 500; }
-.ui-text--strong { font-weight: 600; }
+.cherrie-text--medium { font-weight: 500; }
+.cherrie-text--strong { font-weight: 600; }
 
 /* 줄 수 자르기 */
-.ui-text--truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-.ui-text--clamp-2, .ui-text--clamp-3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
-.ui-text--clamp-2 { -webkit-line-clamp: 2; line-clamp: 2; }
-.ui-text--clamp-3 { -webkit-line-clamp: 3; line-clamp: 3; }
+.cherrie-text--truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.cherrie-text--clamp-2, .cherrie-text--clamp-3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.cherrie-text--clamp-2 { -webkit-line-clamp: 2; line-clamp: 2; }
+.cherrie-text--clamp-3 { -webkit-line-clamp: 3; line-clamp: 3; }
 
 /* 메타 줄: 글쓴이·시각·조회 수처럼 가운뎃점으로 잇는 짧은 항목들. 항목마다 요소 하나(span)로 감싼다.
    항목은 줄에 남은 폭이 모자라면 통째로 다음 줄로 넘어간다(「담당 / 선이안」으로 갈리지 않는다). 한 줄 폭보다 긴 항목만 그 안에서 낱말 단위로 꺾인다.
    가운뎃점은 모든 항목 앞(::before)의 --_dot 폭 칸에 그린다. 줄은 그 폭만큼 시작선 왼쪽으로 내밀고(margin) 내민 띠를 잘라(clip-path) 숨기므로,
    줄 첫머리 항목의 점은 보이지 않고 줄 끝에 「·」가 매달리지도 않는다. 글자는 시작선에서 시작한다. 점은 화면 낭독기가 읽지 않는다 */
-.ui-text--meta {
-  --_dot: var(--space-16);
+.cherrie-text--meta {
+  --_dot: var(--cherrie-space-16);
   display: flex; flex-wrap: wrap; align-items: baseline; min-width: 0;
   margin-inline-start: calc(-1 * var(--_dot));
-  clip-path: inset(calc(-1 * var(--space-8)) calc(-1 * var(--space-8)) calc(-1 * var(--space-8)) calc(var(--_dot) - var(--space-4)));
+  clip-path: inset(calc(-1 * var(--cherrie-space-8)) calc(-1 * var(--cherrie-space-8)) calc(-1 * var(--cherrie-space-8)) calc(var(--_dot) - var(--cherrie-space-4)));
 }
-.ui-text--meta > * { position: relative; min-width: 0; max-width: 100%; padding-inline-start: var(--_dot); }
-.ui-text--meta > *::before { content: "·" / ""; display: inline-block; width: var(--_dot); margin-inline-start: calc(-1 * var(--_dot)); text-align: center; color: var(--text-3); }
+.cherrie-text--meta > * { position: relative; min-width: 0; max-width: 100%; padding-inline-start: var(--_dot); }
+.cherrie-text--meta > *::before { content: "·" / ""; display: inline-block; width: var(--_dot); margin-inline-start: calc(-1 * var(--_dot)); text-align: center; color: var(--cherrie-text-3); }
 
 /* 숫자 */
-.ui-text--tabular { font-variant-numeric: tabular-nums; }
+.cherrie-text--tabular { font-variant-numeric: tabular-nums; }
 
 /* 읽는 글: 폭은 놓인 칸(본문 칸)이 정한다. 글 묶음이 따로 measure 에서 자르지 않는다 — 한 쪽 안에서 글·표·미리보기의 오른쪽 끝이 하나다.
-   좁게 읽힐 쪽은 칸 자체를 좁힌다(읽는 쪽 data-frame="read" · 가운데 한 열 data-width="narrow" · ui-container--prose) */
-.ui-text--prose { max-width: none; }
+   좁게 읽힐 쪽은 칸 자체를 좁힌다(읽는 쪽 data-frame="read" · 가운데 한 열 data-width="narrow" · cherrie-container--prose) */
+.cherrie-text--prose { max-width: none; }
 
 /* 형광 강조 */
-.ui-mark { padding: 0 var(--space-2); border-radius: var(--radius-xs); background: var(--accent-soft-hover); color: inherit; }
+.cherrie-mark { padding: 0 var(--cherrie-space-2); border-radius: var(--cherrie-radius-xs); background: var(--cherrie-accent-soft-hover); color: inherit; }

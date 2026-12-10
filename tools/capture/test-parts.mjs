@@ -182,7 +182,7 @@ const harness = (name, variant, theme) => {
   const css = own ? `/v/${variant}-${name}.css` : `/v/${variant}.css`;
   const js = own ? `/v/${variant}-${name}.js` : `/v/${variant}.js`;
   let html = preview.replace(/<html\b([^>]*)>/i, (_, a) => `<html${a.replace(/\sdata-theme\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')} data-theme="${theme}">`);
-  return html.replace(/<head\b[^>]*>/i, m => `${m}\n<base href="/components/${name}/"><link rel="icon" href="data:,"><link rel="stylesheet" href="${css}"><style>html{background:var(--bg);color:var(--text)}</style><script src="${js}"></script>`);
+  return html.replace(/<head\b[^>]*>/i, m => `${m}\n<base href="/components/${name}/"><link rel="icon" href="data:,"><link rel="stylesheet" href="${css}"><style>html{background:var(--cherrie-bg);color:var(--cherrie-text)}</style><script src="${js}"></script>`);
 };
 // 시연용 조작부(<!-- pv-demo --> … <!-- /pv-demo -->)는 다른 부품을 빌려 쓰는 시연이라 의존에 넣지 않는다(build_dist.py preview_text).
 // 그래서 세 그림 모두에서 걷어 내고, 부품 자기 마크업이 같게 그려지는지만 본다
@@ -223,7 +223,7 @@ try {
     await page.goto(`${origin}/h/${n}/${variant}/${c.theme}`, { waitUntil: 'load', timeout: 30000 });
     await page.evaluate(() => document.fonts.ready).catch(() => {});
     await settle(page, requests);
-    const icons = await page.evaluate(() => document.querySelectorAll('i.ui-icon[data-icon], span.ui-icon[data-icon]').length);
+    const icons = await page.evaluate(() => document.querySelectorAll('i.cherrie-icon[data-icon], span.cherrie-icon[data-icon]').length);
     const png = await page.screenshot({ fullPage: true, animations: 'disabled', timeout: 30000 });
     await ctx.close();
     return { png, errors, icons };
@@ -261,8 +261,8 @@ try {
     const warns = [];
     page.on('console', m => { if (m.type() === 'warning') warns.push(m.text()); });
     await page.setContent(`<!doctype html><html lang="ko"><head><style>${css}</style><script>${js}</script></head><body>` +
-      `<button class="ui-btn" type="button"><i class="ui-icon" data-icon="plus"></i>더하기</button>` +
-      `<button class="ui-btn" type="button">다음<i class="ui-icon" data-icon="arrow-right"></i></button></body></html>`);
+      `<button class="cherrie-btn" type="button"><i class="cherrie-icon" data-icon="plus"></i>더하기</button>` +
+      `<button class="cherrie-btn" type="button">다음<i class="cherrie-icon" data-icon="arrow-right"></i></button></body></html>`);
     await page.waitForFunction(() => !document.querySelector('i[data-icon="plus"]'), null, { timeout: 10000 });
     const drawn = await page.evaluate(() => ({ plus: !!document.querySelector('svg[data-icon="plus"]'), arrow: !!document.querySelector('svg[data-icon="arrow-right"]') }));
     await ctx.close();

@@ -1,11 +1,11 @@
 /* TagInput — 자유 입력 태그. 틀과 제안 목록은 listbox.css */
-.ui-tag-input__source { display: none; }
-.ui-tag-input__control { flex-wrap: wrap; align-items: center; gap: var(--space-4); padding-right: var(--space-12); }
-.ui-tag-input__control .ui-tag { max-width: 100%; min-width: 0; }
-.ui-tag-input__input { flex: 1 1 96px; min-width: 96px; }
-.ui-tag-input .ui-tag[aria-invalid="true"] { border-color: var(--danger); background: var(--danger-soft); color: var(--danger-text); }
-.ui-tag-input .ui-tag[aria-invalid="true"] .ui-tag__remove { color: currentColor; }
+.cherrie-tag-input__source { display: none; }
+.cherrie-tag-input__control { flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-4); padding-right: var(--cherrie-space-12); }
+.cherrie-tag-input__control .cherrie-tag { max-width: 100%; min-width: 0; }
+.cherrie-tag-input__input { flex: 1 1 96px; min-width: 96px; }
+.cherrie-tag-input .cherrie-tag[aria-invalid="true"] { border-color: var(--cherrie-danger); background: var(--cherrie-danger-soft); color: var(--cherrie-danger-text); }
+.cherrie-tag-input .cherrie-tag[aria-invalid="true"] .cherrie-tag__remove { color: currentColor; }
 /* 꺼진·읽기 전용 칸 안 태그는 바탕을 지우지 않고 흰 면(surface)으로 띄운다. 칸 바탕(control-disabled)과 태그 바탕(surface-sunken)이 같은 회색이면 태그 모양이 사라진다 */
-.ui-tag-input__control:has(input:is(:disabled, [readonly])) .ui-tag { background: var(--surface); }
-.ui-tag-input__control:has(input:disabled) .ui-tag { color: var(--text-disabled); }
-.ui-tag-input__control:has(input:disabled) .ui-tag__remove, .ui-tag-input__control:has(input[readonly]) .ui-tag__remove { display: none; }
+.cherrie-tag-input__control:has(input:is(:disabled, [readonly])) .cherrie-tag { background: var(--cherrie-surface); }
+.cherrie-tag-input__control:has(input:disabled) .cherrie-tag { color: var(--cherrie-text-disabled); }
+.cherrie-tag-input__control:has(input:disabled) .cherrie-tag__remove, .cherrie-tag-input__control:has(input[readonly]) .cherrie-tag__remove { display: none; }

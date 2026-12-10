@@ -12,7 +12,7 @@ from tokens_lib import ROOT
 
 SRC = ROOT / "src"
 OUT = ROOT / "components"
-NAMESPACE = "Armatura"
+NAMESPACE = "Cherrie"
 
 
 def css_text():
@@ -23,10 +23,10 @@ def css_text():
     body = "\n\n".join(parts)
     head = (
         "/* Armatura — 컴포넌트 스타일시트(뼈대 + 기본 스타일). src/css 에서 만든다 — 이 파일을 고치지 않는다.\n"
-        "   값은 전부 tokens.css 의 변수에서 온다. 전부 @layer armatura 안에 있어 층 밖의 제품 CSS 가 늘 이긴다.\n"
-        "   제품 쪽 순서 선언 예: @layer armatura, product; */\n"
+        "   값은 전부 tokens.css 의 변수에서 온다. 전부 @layer cherrie 안에 있어 층 밖의 제품 CSS 가 늘 이긴다.\n"
+        "   제품 쪽 순서 선언 예: @layer cherrie, product; */\n"
     )
-    text = head + "@layer armatura {\n\n" + body + "\n\n} /* @layer armatura */\n"
+    text = head + "@layer cherrie {\n\n" + body + "\n\n} /* @layer cherrie */\n"
     if re.search(r"</style", text, re.I):
         sys.exit("bundle.css 에 </style 이 있다")
     return text

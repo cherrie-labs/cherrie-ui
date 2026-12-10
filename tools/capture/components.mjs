@@ -37,7 +37,7 @@ const { used, markers } = JSON.parse(execFileSync('python3', ['-c', py], { encod
 
 function selectors(name) {
   const m = markers[name] || {};
-  return [...(m.blocks || []).map(b => '.' + b), ...(m.dataUi || []).map(u => `[data-ui~="${u}"]`)];
+  return [...(m.blocks || []).map(b => '.' + b), ...(m.dataUi || []).map(u => `[data-cherrie~="${u}"]`)];
 }
 
 // 쪽 → 열 주소들(그 쪽의 capture.json 상태 + 쪽 자체)
@@ -85,7 +85,7 @@ async function run(cond) {
       await page.goto(url, { waitUntil: 'load', timeout: 20000 });
       await page.waitForTimeout(1200);
       // 쪽 전체를 그리도록 높이를 늘린다(앱 틀은 본문 안에서 스크롤한다)
-      const h = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, ...[...document.querySelectorAll('main, .ui-app-shell__main')].map(m => m.scrollHeight)));
+      const h = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, ...[...document.querySelectorAll('main, .cherrie-app-shell__main')].map(m => m.scrollHeight)));
       if (h > 900) { await page.setViewportSize({ width: cond.width, height: Math.min(h + 40, 8000) }); await page.waitForTimeout(300); }
       await loadImages(page);
     } catch (e) { errors.push({ cond: cond.id, url, error: String(e.message || e) }); continue; }

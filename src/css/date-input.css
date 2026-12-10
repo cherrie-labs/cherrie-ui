@@ -1,10 +1,10 @@
 /* DateInput */
 /* 값은 오른쪽 단추 둘(지우기·달력) 앞에서 멈춘다. 칸이 값보다 좁으면 줄임표로 끝내 단추 밑으로 들어가지 않는다 */
-.ui-date-input__box > .ui-input { padding-right: calc(var(--space-4) + var(--control-sm) * 2 + var(--space-4)); font-variant-numeric: tabular-nums; text-overflow: ellipsis; }
-.ui-date-input__open, .ui-date-input__clear { position: absolute; top: 50%; translate: 0 -50%; }
-.ui-date-input__open { right: var(--space-4); }
-.ui-date-input__clear { right: calc(var(--space-4) + var(--control-sm)); }
-.ui-date-input__clear[hidden] { display: none; }
-.ui-popover.ui-date-input__pop { width: max-content; gap: var(--space-8); padding: var(--space-16); }
-/* 빠른 고르기(오늘·내일…)는 글자 단추(ui-btn--text)라 좌우 여백이 없다. 단추 사이 16 은 button.css 의 글자 단추 묶음 규칙이다 */
-.ui-date-input__quick { display: flex; flex-wrap: wrap; gap: var(--space-4); padding-top: var(--space-8); border-top: 1px solid var(--border); }
+.cherrie-date-input__box > .cherrie-input { padding-right: calc(var(--cherrie-space-4) + var(--cherrie-control-sm) * 2 + var(--cherrie-space-4)); font-variant-numeric: tabular-nums; text-overflow: ellipsis; }
+.cherrie-date-input__open, .cherrie-date-input__clear { position: absolute; top: 50%; translate: 0 -50%; }
+.cherrie-date-input__open { right: var(--cherrie-space-4); }
+.cherrie-date-input__clear { right: calc(var(--cherrie-space-4) + var(--cherrie-control-sm)); }
+.cherrie-date-input__clear[hidden] { display: none; }
+.cherrie-popover.cherrie-date-input__pop { width: max-content; gap: var(--cherrie-space-8); padding: var(--cherrie-space-16); }
+/* 빠른 고르기(오늘·내일…)는 글자 단추(cherrie-btn--text)라 좌우 여백이 없다. 단추 사이 16 은 button.css 의 글자 단추 묶음 규칙이다 */
+.cherrie-date-input__quick { display: flex; flex-wrap: wrap; gap: var(--cherrie-space-4); padding-top: var(--cherrie-space-8); border-top: 1px solid var(--cherrie-border); }

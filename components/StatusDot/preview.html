@@ -9,51 +9,51 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--gap-section); }
-  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
-  .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-2); margin: var(--space-8) 0 0; }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-stack { display: grid; gap: var(--cherrie-gap-section); }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-12); }
+  .pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); margin-bottom: var(--cherrie-space-8); }
+  .pv-out { font: 400 13px/20px var(--cherrie-font-sans); color: var(--cherrie-text-2); margin: var(--cherrie-space-8) 0 0; }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/StatusDot.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-stack">
   <section data-example="상태">
     <div class="pv-cap">상태 — 점은 장식이고 뜻은 옆 글자가 말한다</div>
-    <div class="ui-cluster ui-cluster--24">
-      <span class="ui-status"><span class="ui-status-dot ui-status-dot--success" aria-hidden="true"></span>정상 운영 중</span>
-      <span class="ui-status"><span class="ui-status-dot ui-status-dot--warning" aria-hidden="true"></span>확인 대기</span>
-      <span class="ui-status"><span class="ui-status-dot ui-status-dot--danger" aria-hidden="true"></span>연결 끊김</span>
-      <span class="ui-status"><span class="ui-status-dot ui-status-dot--info" aria-hidden="true"></span>동기화 중</span>
-      <span class="ui-status"><span class="ui-status-dot ui-status-dot--neutral" aria-hidden="true"></span>시작 전</span>
-      <span class="ui-status"><span class="ui-status-dot ui-status-dot--info ui-status-dot--hollow" aria-hidden="true"></span>이번 범위 밖</span>
-      <span class="ui-status"><span class="ui-status-dot ui-status-dot--key" aria-hidden="true"></span>새 소식</span>
+    <div class="cherrie-cluster cherrie-cluster--24">
+      <span class="cherrie-status"><span class="cherrie-status-dot cherrie-status-dot--success" aria-hidden="true"></span>정상 운영 중</span>
+      <span class="cherrie-status"><span class="cherrie-status-dot cherrie-status-dot--warning" aria-hidden="true"></span>확인 대기</span>
+      <span class="cherrie-status"><span class="cherrie-status-dot cherrie-status-dot--danger" aria-hidden="true"></span>연결 끊김</span>
+      <span class="cherrie-status"><span class="cherrie-status-dot cherrie-status-dot--info" aria-hidden="true"></span>동기화 중</span>
+      <span class="cherrie-status"><span class="cherrie-status-dot cherrie-status-dot--neutral" aria-hidden="true"></span>시작 전</span>
+      <span class="cherrie-status"><span class="cherrie-status-dot cherrie-status-dot--info cherrie-status-dot--hollow" aria-hidden="true"></span>이번 범위 밖</span>
+      <span class="cherrie-status"><span class="cherrie-status-dot cherrie-status-dot--key" aria-hidden="true"></span>새 소식</span>
     </div>
   </section>
   <section data-example="크기">
     <div class="pv-cap">크기 6 · 8 · 10</div>
     <div class="pv-row">
-      <span class="ui-status ui-status--sm"><span class="ui-status-dot ui-status-dot--sm ui-status-dot--success" aria-hidden="true"></span>작게 6</span>
-      <span class="ui-status"><span class="ui-status-dot ui-status-dot--success" aria-hidden="true"></span>보통 8</span>
-      <span class="ui-status"><span class="ui-status-dot ui-status-dot--lg ui-status-dot--success" aria-hidden="true"></span>크게 10</span>
+      <span class="cherrie-status cherrie-status--sm"><span class="cherrie-status-dot cherrie-status-dot--sm cherrie-status-dot--success" aria-hidden="true"></span>작게 6</span>
+      <span class="cherrie-status"><span class="cherrie-status-dot cherrie-status-dot--success" aria-hidden="true"></span>보통 8</span>
+      <span class="cherrie-status"><span class="cherrie-status-dot cherrie-status-dot--lg cherrie-status-dot--success" aria-hidden="true"></span>크게 10</span>
     </div>
   </section>
   <section data-example="살아 있음">
     <div class="pv-cap">살아 있음 — 진행 중인 것만 맥박을 친다. 누르면 꺼지고 다시 누르면 켜진다.</div>
     <div class="pv-row">
-      <span class="ui-status"><span class="ui-status-dot ui-status-dot--lg ui-status-dot--success ui-status-dot--live" id="pv-live" aria-hidden="true"></span><span id="pv-live-t">실시간 연결 중</span></span>
-      <span class="ui-status"><span class="ui-status-dot ui-status-dot--lg ui-status-dot--danger ui-status-dot--live" aria-hidden="true"></span>녹화 중</span>
-      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pv-live-btn">연결 끊기</button>
+      <span class="cherrie-status"><span class="cherrie-status-dot cherrie-status-dot--lg cherrie-status-dot--success cherrie-status-dot--live" id="pv-live" aria-hidden="true"></span><span id="pv-live-t">실시간 연결 중</span></span>
+      <span class="cherrie-status"><span class="cherrie-status-dot cherrie-status-dot--lg cherrie-status-dot--danger cherrie-status-dot--live" aria-hidden="true"></span>녹화 중</span>
+      <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pv-live-btn">연결 끊기</button>
     </div>
   </section>
   <section data-example="점만 쓸 때">
     <div class="pv-cap">글자 없이 점만 쓸 때는 이름을 단다 (role="img" · aria-label)</div>
     <div class="pv-row">
-      <span class="ui-status-dot ui-status-dot--success" role="img" aria-label="온라인"></span>
+      <span class="cherrie-status-dot cherrie-status-dot--success" role="img" aria-label="온라인"></span>
       <span class="pv-out" style="margin:0">김하늘 — 점에 「온라인」이라는 이름이 달려 있습니다</span>
     </div>
   </section>
@@ -63,9 +63,9 @@
   document.getElementById("pv-live-btn").addEventListener("click", function () {
     live = !live;
     const d = document.getElementById("pv-live");
-    d.classList.toggle("ui-status-dot--live", live);
-    d.classList.toggle("ui-status-dot--success", live);
-    d.classList.toggle("ui-status-dot--neutral", !live);
+    d.classList.toggle("cherrie-status-dot--live", live);
+    d.classList.toggle("cherrie-status-dot--success", live);
+    d.classList.toggle("cherrie-status-dot--neutral", !live);
     document.getElementById("pv-live-t").textContent = live ? "실시간 연결 중" : "연결 끊김";
     this.textContent = live ? "연결 끊기" : "다시 연결";
   });

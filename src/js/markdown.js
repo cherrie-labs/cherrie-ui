@@ -2,7 +2,7 @@
    DOMPurify 가 없으면 렌더를 거부하고 원문을 글자로 보인다. 정화 없이 innerHTML 에 넣는 길은 없다. */
 (() => {
   const warned = {};
-  function warn(key, msg) { if (!warned[key]) { warned[key] = 1; if (window.console) console.warn(`Armatura.markdown: ${msg}`); } }
+  function warn(key, msg) { if (!warned[key]) { warned[key] = 1; if (window.console) console.warn(`Cherrie.markdown: ${msg}`); } }
 
   function slug(text, used) {
     const base = text.trim().toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, "").replace(/\s+/g, "-") || "section";
@@ -15,7 +15,7 @@
   function mk(tag, cls) { const e = document.createElement(tag); if (cls) e.className = cls; return e; }
 
   function refuse(el, source, why) {
-    el.classList.add("ui-prose", "ui-prose--raw");
+    el.classList.add("cherrie-prose", "cherrie-prose--raw");
     el.textContent = source;
     el.setAttribute("data-rendered", "refused");
     warn(why, why === "dompurify"
@@ -29,15 +29,15 @@
     [].forEach.call(el.querySelectorAll("h1, h2, h3, h4"), h => {
       const id = slug(h.textContent, used);
       h.id = id;
-      const a = mk("a", "ui-prose__anchor");
+      const a = mk("a", "cherrie-prose__anchor");
       a.href = `#${id}`; a.textContent = "#";
       a.setAttribute("aria-label", `이 제목 링크: ${h.textContent.trim()}`);
       h.appendChild(a);
     });
     /* 표: 가로 스크롤 상자 */
     [].forEach.call(el.querySelectorAll("table"), t => {
-      if (t.parentNode.classList.contains("ui-prose__scroll")) return;
-      const w = mk("div", "ui-prose__scroll");
+      if (t.parentNode.classList.contains("cherrie-prose__scroll")) return;
+      const w = mk("div", "cherrie-prose__scroll");
       t.parentNode.insertBefore(w, t); w.appendChild(t);
     });
     /* 그림: 제목(title)이 있으면 figure + figcaption */
@@ -56,14 +56,14 @@
       const t = node.getAttribute("title").trim();
       node.removeAttribute("title");
       if (!t || t === node.textContent.trim()) return;
-      const note = mk("span", "ui-prose__title-note");
+      const note = mk("span", "cherrie-prose__title-note");
       note.textContent = ` (${t})`;
       node.parentNode.insertBefore(note, node.nextSibling);
     });
     /* 코드 블록: mermaid 는 뷰어로, 나머지는 CodeBlock 으로 */
     [].forEach.call(el.querySelectorAll("pre > code"), code => {
       const pre = code.parentNode;
-      if (pre.closest(".ui-code-block, .ui-mermaid")) return;
+      if (pre.closest(".cherrie-code-block, .cherrie-mermaid")) return;
       const m = /(?:^|\s)language-([\w+#-]+)/.exec(code.className || "");
       const lang = m ? m[1] : "";
       const text = code.textContent;
@@ -72,14 +72,14 @@
         /* Mermaid 틀(탭·확대·복사)이 있으면 그 안에서 Armatura 렌더를 먼저 시도한다. 틀이 없으면 Diagram 그림만 직접 넣는다.
            data-mermaid-renderer="mermaid" (글 요소) 또는 render 의 mermaid: "mermaid" 옵션이면 Mermaid 로 강제 */
         const rend = (mermaidRenderer || el.getAttribute("data-mermaid-renderer") || "").toLowerCase();
-        if (Armatura.mermaid) fig = Armatura.mermaid.create(text, rend === "mermaid" ? { renderer: "mermaid" } : {});
-        else if (rend !== "mermaid" && Armatura.diagram && Armatura.diagram.fromMermaid) {
-          Armatura.diagram.fromMermaid(text, {}).then(d => { if (d && pre.parentNode) pre.parentNode.replaceChild(d, pre); });
+        if (Cherrie.mermaid) fig = Cherrie.mermaid.create(text, rend === "mermaid" ? { renderer: "mermaid" } : {});
+        else if (rend !== "mermaid" && Cherrie.diagram && Cherrie.diagram.fromMermaid) {
+          Cherrie.diagram.fromMermaid(text, {}).then(d => { if (d && pre.parentNode) pre.parentNode.replaceChild(d, pre); });
           return;
         } else return;
       } else {
-        fig = mk("figure", "ui-code-block");
-        fig.setAttribute("data-ui", "code-block");
+        fig = mk("figure", "cherrie-code-block");
+        fig.setAttribute("data-cherrie", "code-block");
         if (lang) fig.setAttribute("data-lang", lang);
         const p2 = mk("pre"), c2 = mk("code");
         c2.textContent = text; p2.appendChild(c2); fig.appendChild(p2);
@@ -90,7 +90,7 @@
 
   /* 변환 → 정화 → 넣기. opts.sanitize 는 DOMPurify 설정 객체(허용을 더할 때). 정화를 끌 수는 없다. */
   function render(el, source, opts) {
-    el = Armatura.byId(el);
+    el = Cherrie.byId(el);
     if (!el) return;
     source = String(source == null ? "" : source);
     opts = opts || {};
@@ -100,16 +100,16 @@
     const html = typeof window.marked.parse === "function" ? window.marked.parse(source, { gfm: true }) : window.marked(source);
     const cfg = (opts.sanitize && typeof opts.sanitize === "object") ? opts.sanitize : {};
     const clean = window.DOMPurify.sanitize(html, cfg);
-    el.classList.remove("ui-prose--raw");
-    el.classList.add("ui-prose");
+    el.classList.remove("cherrie-prose--raw");
+    el.classList.add("cherrie-prose");
     el.innerHTML = clean;
     el.setAttribute("data-rendered", "true");
     decorate(el, opts.mermaid);
-    Armatura.init(el);
+    Cherrie.init(el);
   }
 
-  /* data-ui="markdown": 요소 속 <script type="text/markdown"> 또는 data-source 를 그린다 */
-  Armatura.register("markdown", el => {
+  /* data-cherrie="markdown": 요소 속 <script type="text/markdown"> 또는 data-source 를 그린다 */
+  Cherrie.register("markdown", el => {
     const s = el.querySelector("script[type='text/markdown']");
     const src = s ? s.textContent : el.getAttribute("data-source");
     if (src == null) return;
@@ -117,5 +117,5 @@
     render(el, src.replace(/^\n+|\s+$/g, ""), {});
   });
 
-  Armatura.markdown = { render };
+  Cherrie.markdown = { render };
 })();

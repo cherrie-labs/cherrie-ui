@@ -1,22 +1,22 @@
 /* BottomSheet — 휴대폰 아래에서 올라오는 시트. 높이 단계(half·full), 끌어 내려 닫기, 본문 스크롤과 끌기 구분.
-   마크업: <dialog class="ui-bottom-sheet" id="id" data-ui="bottom-sheet" data-snap="half" aria-labelledby="…">
-             <section class="ui-bottom-sheet__panel"> 손잡이(button.__grabber) · __head · __body </section></dialog>
+   마크업: <dialog class="cherrie-bottom-sheet" id="id" data-cherrie="bottom-sheet" data-snap="half" aria-labelledby="…">
+             <section class="cherrie-bottom-sheet__panel"> 손잡이(button.__grabber) · __head · __body </section></dialog>
    <dialog> 의 showModal() 로 열린다. 바깥 비활성·포커스 가두기·연 요소로 복귀는 브라우저가 한다.
-   여는 단추 data-ui-open="id", 닫는 단추 data-ui-close. ui-bottom-sheet--adaptive 는 768px 이상에서 가운데 상자로 보인다. */
+   여는 단추 data-cherrie-open="id", 닫는 단추 data-cherrie-close. cherrie-bottom-sheet--adaptive 는 768px 이상에서 가운데 상자로 보인다. */
 (() => {
-  const TOP_GAP = 32;          // CSS 의 --space-32 (full 일 때 위에 남는 틈)
+  const TOP_GAP = 32;          // CSS 의 --cherrie-space-32 (full 일 때 위에 남는 틈)
   const DRAG_START = 6;
 
-  function isSheet(el) { return !!el && el.nodeType === 1 && /(^|\s)bottom-sheet(\s|$)/.test(el.getAttribute("data-ui") || ""); }
+  function isSheet(el) { return !!el && el.nodeType === 1 && /(^|\s)bottom-sheet(\s|$)/.test(el.getAttribute("data-cherrie") || ""); }
   function modalMode(root) {
-    return root.classList.contains("ui-bottom-sheet--adaptive") && window.matchMedia("(min-width: 768px)").matches;
+    return root.classList.contains("cherrie-bottom-sheet--adaptive") && window.matchMedia("(min-width: 768px)").matches;
   }
-  function dispatch(root, name, detail) { root.dispatchEvent(new CustomEvent(`ui-bottom-sheet:${name}`, { bubbles: true, detail: detail || {} })); }
+  function dispatch(root, name, detail) { root.dispatchEvent(new CustomEvent(`cherrie-bottom-sheet:${name}`, { bubbles: true, detail: detail || {} })); }
 
   function setup(root) {
-    const panel = root.querySelector(".ui-bottom-sheet__panel");
-    const body = root.querySelector(".ui-bottom-sheet__body");
-    const grabber = root.querySelector(".ui-bottom-sheet__grabber");
+    const panel = root.querySelector(".cherrie-bottom-sheet__panel");
+    const body = root.querySelector(".cherrie-bottom-sheet__body");
+    const grabber = root.querySelector(".cherrie-bottom-sheet__grabber");
     if (root.tagName !== "DIALOG" || !panel) return null;
     let isOpen = false;
     let drag = null;       // 진행 중인 포인터 제스처
@@ -119,8 +119,8 @@
 
     /* ---- 열고 닫기 ---- */
     function onRootClick(e) {
-      const c = e.target.closest && e.target.closest("[data-ui-close]");
-      if (c && root.contains(c) && c.closest('[data-ui~="bottom-sheet"]') === root) close(true);
+      const c = e.target.closest && e.target.closest("[data-cherrie-close]");
+      if (c && root.contains(c) && c.closest('[data-cherrie~="bottom-sheet"]') === root) close(true);
     }
     function onResize() { if (isOpen) applySnap(); }
 
@@ -128,11 +128,11 @@
       if (isOpen) return;
       isOpen = true;
       root.removeAttribute("data-dragging");
-      Armatura.modal.open(root);
+      Cherrie.modal.open(root);
       applySnap();
       updateTop();
       const first = panel.querySelector("[data-autofocus],[autofocus]") ||
-        (body && body.querySelector(Armatura.focus.selector)) || panel;
+        (body && body.querySelector(Cherrie.focus.selector)) || panel;
       first.focus({ preventScroll: true });
       dispatch(root, "open");
     }
@@ -140,7 +140,7 @@
       if (!isOpen) return;
       drag = null;
       root.removeAttribute("data-dragging");
-      Armatura.modal.close(root);
+      Cherrie.modal.close(root);
     }
     /* 닫힘의 끝. Esc 를 거푸 눌러 움직임 없이 바로 닫혀도 여기로 온다 */
     function onClose() {
@@ -155,7 +155,7 @@
     root.addEventListener("click", onRootClick);
     root.addEventListener("close", onClose);
     root.addEventListener("keydown", onKey);
-    const unbind = Armatura.modal.bind(root, () => { if (dismissible) close(); });
+    const unbind = Cherrie.modal.bind(root, () => { if (dismissible) close(); });
     panel.addEventListener("pointerdown", onDown);
     panel.addEventListener("pointermove", onMove);
     panel.addEventListener("pointerup", onUp);
@@ -188,20 +188,20 @@
 
   const inst = new WeakMap();
   function get(idOrEl) {
-    const t = Armatura.byId(idOrEl);
-    if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
+    const t = Cherrie.byId(idOrEl);
+    if (t && !inst.get(t)) Cherrie.init(t.parentNode || document);
     return t && inst.get(t);
   }
 
   document.addEventListener("click", e => {
-    const btn = e.target.closest && e.target.closest("[data-ui-open]");
+    const btn = e.target.closest && e.target.closest("[data-cherrie-open]");
     if (!btn) return;
-    const t = Armatura.byId(btn.getAttribute("data-ui-open"));
+    const t = Cherrie.byId(btn.getAttribute("data-cherrie-open"));
     if (isSheet(t)) { e.preventDefault(); const a = get(t); if (a) a.open(); }
   });
 
-  Armatura.register("bottom-sheet", setup);
-  Armatura.bottomSheet = {
+  Cherrie.register("bottom-sheet", setup);
+  Cherrie.bottomSheet = {
     open(idOrEl) { const a = get(idOrEl); if (a) a.open(); },
     close(idOrEl) { const a = get(idOrEl); if (a) a.close(); },
     snap(idOrEl, name) { const a = get(idOrEl); return a ? a.snap(name) : undefined; }

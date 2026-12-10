@@ -16,7 +16,7 @@
 | 파일 | 화면 | 쓰는 컴포넌트 |
 | --- | --- | --- |
 | `index.html` | 오늘 현황. 출고 마감 기준의 제목(마감 전·후, 주말을 건너뛴 다음 출고일), 어제 같은 시각과 견준 요약 숫자(한 면 묶음, 줄인 꼴), 확인이 필요한 주문, 30일 주문 차트(오늘 막대는 집계 중), 많이 팔린 상품(상품 사진이 붙은 순위 목록), 오래 기다린 출고 준비 주문. 767px 이하에서는 「송장 목록 받기」·「출고 처리 시작」이 본문 바닥 ActionBar로 내려간다 | AppShell, SidebarNav, MobileNav, Drawer, Heading, Button, ActionBar, Stat(`--joined`, `data-format="compact"`), Chart(막대·스파크라인, `highlight`, `partialFrom`), AspectRatio(상품 사진), Avatar(머리글자), Grid, Section, List, Badge, Table, EmptyState, Banner, Skeleton, Toast |
-| `orders.html` | 주문 목록. 묶음(전체·처리 필요·진행 중·끝난 주문), 상태 거르기, 검색, 정렬, 쪽 넘김이 있다. 표는 `ui-table--compact`다. 행을 누르면 1024px 이상에서는 앱 틀 상세 칸(비모달)에, 그보다 좁으면 서랍에 상세와 처리 기록이 열린다. 상세 칸이 열린 동안 ↑↓로 행을 옮기면 상세가 따라 바뀐다. 600px보다 좁은 표는 2~3줄 목록 행으로 쌓이고(1행 주문 번호·상태·금액, 2행 상품·주문 일시), 상태 칩은 「필터 N」 단추 뒤 BottomSheet로 접힌다. 넓은 폭에서는 상태 칩이 검색 칸 옆 한 줄에 드는 만큼만 보이고 나머지는 +N 뒤에 접힌다(OverflowList). 상태마다 다른 동작(송장 등록, 입금 확인, 취소 승인과 되돌리기 등)이 있고, 여러 건을 골라 한 번에 출고한다. 검색 옆의 새로고침 단추는 아이콘뿐이라 Tooltip으로 이름을 보이고, 서랍의 배송지 머리에는 명세서·라벨 출력을 ButtonGroup으로 붙였으며, 송장 번호 복사 단추에도 Tooltip이 붙는다 | DataTable(`th[data-narrow]`, `setCurrent`), FilterBar(`data-narrow="sheet"`), OverflowList(상태 칩), BottomSheet, AppShell 상세 칸, SegmentedControl, Tag(거르기), Checkbox, Pagination, Tooltip, ButtonGroup, Drawer, Alert, MetadataList, Table, Timeline, Dialog, Select, TextField, FieldValidate, Toast |
+| `orders.html` | 주문 목록. 묶음(전체·처리 필요·진행 중·끝난 주문), 상태 거르기, 검색, 정렬, 쪽 넘김이 있다. 표는 `cherrie-table--compact`다. 행을 누르면 1024px 이상에서는 앱 틀 상세 칸(비모달)에, 그보다 좁으면 서랍에 상세와 처리 기록이 열린다. 상세 칸이 열린 동안 ↑↓로 행을 옮기면 상세가 따라 바뀐다. 600px보다 좁은 표는 2~3줄 목록 행으로 쌓이고(1행 주문 번호·상태·금액, 2행 상품·주문 일시), 상태 칩은 「필터 N」 단추 뒤 BottomSheet로 접힌다. 넓은 폭에서는 상태 칩이 검색 칸 옆 한 줄에 드는 만큼만 보이고 나머지는 +N 뒤에 접힌다(OverflowList). 상태마다 다른 동작(송장 등록, 입금 확인, 취소 승인과 되돌리기 등)이 있고, 여러 건을 골라 한 번에 출고한다. 검색 옆의 새로고침 단추는 아이콘뿐이라 Tooltip으로 이름을 보이고, 서랍의 배송지 머리에는 명세서·라벨 출력을 ButtonGroup으로 붙였으며, 송장 번호 복사 단추에도 Tooltip이 붙는다 | DataTable(`th[data-narrow]`, `setCurrent`), FilterBar(`data-narrow="sheet"`), OverflowList(상태 칩), BottomSheet, AppShell 상세 칸, SegmentedControl, Tag(거르기), Checkbox, Pagination, Tooltip, ButtonGroup, Drawer, Alert, MetadataList, Table, Timeline, Dialog, Select, TextField, FieldValidate, Toast |
 | `products.html` | 상품과 재고. 옵션별 재고를 행 펼치기로 본다. 품절·일부 품절·재고 부족·주문 제작·판매 중지 상태가 있다 | DataTable(펼침 행), Alert, Badge, Table(겹친 표), Code |
 | `settings.html` | 상점 정보 폼, 알림 스위치, 상점 닫기와 열기 | Container, FormLayout, TextField, Select, FieldValidate, Switch, List, Dialog, Spinner, Banner, Toast |
 
@@ -103,19 +103,19 @@ npx esbuild entry.mjs --bundle --format=iife --global-name=SampleFaker --minify 
 고친 기록(2026-12-05):
 
 - 한글 라벨의 낱말 사이가 넓던 것: 표지 글자(`overline`)를 본문 글꼴로 바꿨다. 고정폭 글꼴은 숫자·코드에만 쓴다.
-- 좁은 표에서 한글이 글자 단위로 꺾이던 것: 칸에 `word-break: keep-all`, 번호에는 `ui-table__nowrap`.
+- 좁은 표에서 한글이 글자 단위로 꺾이던 것: 칸에 `word-break: keep-all`, 번호에는 `cherrie-table__nowrap`.
 - 묶음 고르기가 좁은 폭에서 잘리던 것: SegmentedControl이 가로로 밀리고, 알약은 고른 칸의 실제 자리에 놓인다.
-- `ui-grid__span-7`이 없던 것: 7과 10을 더했다. 오늘 현황은 다시 7:5다.
+- `cherrie-grid__span-7`이 없던 것: 7과 10을 더했다. 오늘 현황은 다시 7:5다.
 - 제목 옆 동작 단추가 좁은 폭에서 오른쪽에 붙던 것: 줄 폭 520px 이하에서 왼쪽에서 시작한다.
 - 절 머리의 링크가 옆 글자보다 크던 것: 동작 자리가 14px를 준다.
 - 빈 칸과 틀린 꼴에 같은 오류 문구가 나오던 것: `data-error-missing`, `data-error-invalid`.
-- 이벤트 이름이 섞이던 것: `ui-<부품>:<사건>`으로 맞췄다(옛 이름도 한동안 함께 오른다).
+- 이벤트 이름이 섞이던 것: `cherrie-<부품>:<사건>`으로 맞췄다(옛 이름도 한동안 함께 오른다).
 - 서랍 머리(61px)와 상단 막대(56px)의 높이가 다르던 것: 머리 막대 높이 토큰 `bar`(56px)를 두고 상단 막대·상단 내비게이션·서랍 머리·휴대폰 메뉴 머리·사이드바 상호 줄이 모두 쓴다.
 - 「상점 닫기…」의 「…」가 글자가 잘린 것처럼 보이던 것: 대화상자를 여는 단추에 「…」를 붙이지 않는다(`copy.md`). 여는 단추에는 `aria-haspopup="dialog"`가 자동으로 붙는다.
 
-고친 기록(2026-12-08, 화면 구성 검토): 설정 쪽에 쪽 제목 「설정」을 달고 가운데 한 열(`data-width="narrow"`)로 두었다. 상점 닫기는 카드 대신 설정 행(왼쪽 상태·설명, 오른쪽 단추)이다. 오늘 현황의 세 목록을 카드 목록 하나로 통일했고, 아래 두 절은 `ui-grid--align-heads`라 표와 목록 상자의 윗선이 같다. 두 절의 본문 상자는 제 내용 높이에서 끝난다(짧은 목록이 옆 표 높이까지 늘어나지 않는다). 출고할 주문이 없으면 머리 단추와 「모두 보기」를 빼되, 두 절은 그대로 나란히 둔다(왼쪽에 빈 상태, 오른쪽에 많이 팔린 상품) — 목록을 본문 폭 전체로 펴면 넓은 화면에서 상품 이름과 판매 수량이 1,000px 넘게 벌어진다. 주문 상세 알림 문구는 `catalog.js`의 `STATUS[].next` 한곳에 둔다. 상점 잘못 반품은 첫 상품 1개만 돌려받으므로, 그 줄 수량이 2개 이상이면 상품 줄 상태가 「1개 반품됨」이다. 빈 화면 쪽 제목은 「오늘 현황」, 오류 화면도 쪽 제목을 남긴다. 주문 상세 알림 제목은 상태 배지를 되풀이하지 않고 다음 할 일을 말한다(「주소를 고쳐 다시 보내세요」). 환불 끝난 주문의 상품 줄은 「반품됨」이고, 환불 금액 옆에 차액 까닭(「왕복 배송비 6,000원 차감」 등)을 적는다.
+고친 기록(2026-12-08, 화면 구성 검토): 설정 쪽에 쪽 제목 「설정」을 달고 가운데 한 열(`data-width="narrow"`)로 두었다. 상점 닫기는 카드 대신 설정 행(왼쪽 상태·설명, 오른쪽 단추)이다. 오늘 현황의 세 목록을 카드 목록 하나로 통일했고, 아래 두 절은 `cherrie-grid--align-heads`라 표와 목록 상자의 윗선이 같다. 두 절의 본문 상자는 제 내용 높이에서 끝난다(짧은 목록이 옆 표 높이까지 늘어나지 않는다). 출고할 주문이 없으면 머리 단추와 「모두 보기」를 빼되, 두 절은 그대로 나란히 둔다(왼쪽에 빈 상태, 오른쪽에 많이 팔린 상품) — 목록을 본문 폭 전체로 펴면 넓은 화면에서 상품 이름과 판매 수량이 1,000px 넘게 벌어진다. 주문 상세 알림 문구는 `catalog.js`의 `STATUS[].next` 한곳에 둔다. 상점 잘못 반품은 첫 상품 1개만 돌려받으므로, 그 줄 수량이 2개 이상이면 상품 줄 상태가 「1개 반품됨」이다. 빈 화면 쪽 제목은 「오늘 현황」, 오류 화면도 쪽 제목을 남긴다. 주문 상세 알림 제목은 상태 배지를 되풀이하지 않고 다음 할 일을 말한다(「주소를 고쳐 다시 보내세요」). 환불 끝난 주문의 상품 줄은 「반품됨」이고, 환불 금액 옆에 차액 까닭(「왕복 배송비 6,000원 차감」 등)을 적는다.
 
-고친 기록(2026-12-07, 밀도 적용): 네 쪽을 `compact` 밀도로 옮겼다(`<html data-density="compact">`). 본문은 쪽 틀(`ui-page`)에 담고 주문 쪽만 `data-width="full"`이라 1920px에서도 표가 본문 끝까지 간다. 크기 변형(`ui-btn--sm`·`ui-table--compact`)을 지우고 밀도 값을 따른다. 주문 표에 행 높이 탭(한 줄 · 기본 · 넉넉)을 달았다. 1440×900에서 기본 49px 행 12줄, 한 줄 33px 행 18줄, 1280×720에서 8줄 · 13줄이 보인다. 설정 쪽은 읽는 쪽 틀, 상점 닫기 줄은 카드다. 재고 0 칸이 본문 줄 높이(Text)로 행을 1px 늘리던 것을 색만 바꾸게 고쳤다. 주문 표는 상품 열, 상품 표는 상품 이름 열이 남는 폭을 갖는다(열 머리 `ui-table__primary`). 주문 번호 열은 식별자라 `ui-table__nowrap`이고, 결제 수단·결제 금액·주문 일시·가격 칸도 꺾지 않아 내용 폭이다. 1920px 주문 표에서 상태 열이 226px에서 105px(내용 폭)로, 상품 열이 1001px로 바뀌었다. 재고 칸의 「주문 제작」·「0」은 칸 글자색 `ui-table__muted`·`ui-table__danger`다(샘플 CSS의 `.app-stock--*`를 지웠다).
+고친 기록(2026-12-07, 밀도 적용): 네 쪽을 `compact` 밀도로 옮겼다(`<html data-density="compact">`). 본문은 쪽 틀(`cherrie-page`)에 담고 주문 쪽만 `data-width="full"`이라 1920px에서도 표가 본문 끝까지 간다. 크기 변형(`cherrie-btn--sm`·`cherrie-table--compact`)을 지우고 밀도 값을 따른다. 주문 표에 행 높이 탭(한 줄 · 기본 · 넉넉)을 달았다. 1440×900에서 기본 49px 행 12줄, 한 줄 33px 행 18줄, 1280×720에서 8줄 · 13줄이 보인다. 설정 쪽은 읽는 쪽 틀, 상점 닫기 줄은 카드다. 재고 0 칸이 본문 줄 높이(Text)로 행을 1px 늘리던 것을 색만 바꾸게 고쳤다. 주문 표는 상품 열, 상품 표는 상품 이름 열이 남는 폭을 갖는다(열 머리 `cherrie-table__primary`). 주문 번호 열은 식별자라 `cherrie-table__nowrap`이고, 결제 수단·결제 금액·주문 일시·가격 칸도 꺾지 않아 내용 폭이다. 1920px 주문 표에서 상태 열이 226px에서 105px(내용 폭)로, 상품 열이 1001px로 바뀌었다. 재고 칸의 「주문 제작」·「0」은 칸 글자색 `cherrie-table__muted`·`cherrie-table__danger`다(샘플 CSS의 `.app-stock--*`를 지웠다).
 
 고친 기록(2026-12-06, 샘플 화면 검토): 대시보드 주문 일시 칸이 날짜를 두 번 찍던 것을 날짜 한 줄과 상대 시간(7일 넘으면 「N일 전」) 한 줄로 바꿨다. 주문 목록의 상태 거르기 태그에 상태 색 점을 붙이고, 390px에서는 상태·금액 칸을 감춰 첫 칸 아래 줄로 옮겼다. 주문 서랍의 품목은 좁은 화면에서 목록으로, 넓은 화면에서 표로 그린다. 머리에 「샘플 모음」 링크를 두었다.
 
@@ -123,7 +123,7 @@ npx esbuild entry.mjs --bundle --format=iife --global-name=SampleFaker --minify 
 
 - 주문 상태 배지를 뜻에 맞췄다. 입금 대기·재고 대기(외부를 기다림)는 중립, 출고 준비·제작 중·부분 출고·배송 중은 info, 취소 요청·반품 요청·배송 지연(운영자 조치)은 warning, 입금 기한 지남·주소 확인 필요(막힘)는 danger, 배송 완료는 success다. 상세의 경고 상자도 warning·danger 상태에만 뜬다.
 - 사이드바 「주문 24」와 오늘 현황 「확인이 필요한 주문 26」이 달랐다. 앞은 「처리 필요」 묶음만, 뒤는 거기에 배송 지연을 더해 셌기 때문이다. 배송 지연을 「처리 필요」 묶음으로 옮기고 세 곳이 모두 `App.needsAction`으로 센다.
-- 오늘 현황 숫자를 한 면 묶음(`ui-stat-group--joined`)으로 묶고 정밀도를 `data-format="compact"` 하나로 맞췄다. 전에는 「이번 달 매출」만 줄인 꼴이고 나머지는 천 단위 쉼표였다. 390px에서는 두 열이다.
+- 오늘 현황 숫자를 한 면 묶음(`cherrie-stat-group--joined`)으로 묶고 정밀도를 `data-format="compact"` 하나로 맞췄다. 전에는 「이번 달 매출」만 줄인 꼴이고 나머지는 천 단위 쉼표였다. 390px에서는 두 열이다.
 - 30일 주문 차트와 스파크라인은 계열이 하나라 `data-1`로 그린다. 오늘 막대 하나만 `highlight`로 key 색이고, 집계 중(`partialFrom`)이라 옅다.
 - 주문 목록 제목 아래의 위치 안내(「오른쪽에 열립니다」, 「왼쪽 상자로」)를 지웠다. 상세는 화면 폭에 따라 칸이나 서랍으로 열려 위치 낱말이 맞지 않는다.
 - 767px 이하에서 상단 막대의 메뉴 단추 대신 아래 탭 막대(MobileNav) 네 칸으로 화면을 오간다.

@@ -1,6 +1,6 @@
 /* Listbox — Combobox·MultiSelect·TagInput 이 같이 쓰는 목록 상자.
    입력 칸(role=combobox)에 붙는 role=listbox 하나를 만들고, 옵션 그리기·활성 항목·키보드·열고 닫기를 맡는다.
-   Armatura.listbox.create({ input, anchor, multiple, onSelect, onOpen }) → 컨트롤러. */
+   Cherrie.listbox.create({ input, anchor, multiple, onSelect, onOpen }) → 컨트롤러. */
 (() => {
   let uid = 0;
 
@@ -35,7 +35,7 @@
     parent.textContent = "";
     parent.appendChild(document.createTextNode(text.slice(0, i)));
     const b = document.createElement("b");
-    b.className = "ui-listbox__hit";
+    b.className = "cherrie-listbox__hit";
     b.textContent = text.slice(i, i + q.length);
     parent.appendChild(b);
     parent.appendChild(document.createTextNode(text.slice(i + q.length)));
@@ -45,16 +45,16 @@
 
   function create(cfg) {
     const input = cfg.input, anchor = cfg.anchor;
-    const id = cfg.id || `ui-lb-${++uid}`;
-    const list = el("div", "ui-listbox");
+    const id = cfg.id || `cherrie-lb-${++uid}`;
+    const list = el("div", "cherrie-listbox");
     list.id = id;
     list.setAttribute("role", "listbox");
     if (cfg.multiple) list.setAttribute("aria-multiselectable", "true");
     if (cfg.label) list.setAttribute("aria-label", cfg.label);
     anchor.appendChild(list);
     // 최상위 층에 띄워 부모의 overflow 에 잘리지 않게 한다. 포커스는 입력 칸에 있으므로 닫기는 컴포넌트가 맡는다(manual)
-    Armatura.float.to(list, anchor, "manual");
-    const live = el("div", "ui-sr-only");
+    Cherrie.float.to(list, anchor, "manual");
+    const live = el("div", "cherrie-sr-only");
     live.setAttribute("role", "status");
     live.setAttribute("aria-live", "polite");
     anchor.appendChild(live);
@@ -75,18 +75,18 @@
     function isSel(v) { return selected[String(v)] === true; }
 
     function optionEl(o, ctx, isCreate) {
-      const n = el("div", "ui-listbox__option");
+      const n = el("div", "cherrie-listbox__option");
       n.id = `${id}-o${seq++}`;
       n.setAttribute("role", "option");
       if (isCreate) {
         n.setAttribute("data-create", "");
         n.setAttribute("aria-selected", "false");
-        const ic = el("span", "ui-listbox__icon ui-listbox__icon--create");
-        ic.appendChild(Armatura.icon("plus", { weight: "bold" }));
+        const ic = el("span", "cherrie-listbox__icon cherrie-listbox__icon--create");
+        ic.appendChild(Cherrie.icon("plus", { weight: "bold" }));
         n.appendChild(ic);
-        const t = el("span", "ui-listbox__label");
+        const t = el("span", "cherrie-listbox__label");
         t.appendChild(document.createTextNode("“"));
-        const b = el("b", "ui-listbox__hit");
+        const b = el("b", "cherrie-listbox__hit");
         b.textContent = o.label;
         t.appendChild(b);
         t.appendChild(document.createTextNode("” 새로 만들기"));
@@ -96,26 +96,26 @@
       n.setAttribute("aria-selected", isSel(o.value) ? "true" : "false");
       if (o.disabled) n.setAttribute("aria-disabled", "true");
       if (o.icon) {
-        const ico = el("span", "ui-listbox__icon");
-        const svg = Armatura.icon(o.icon);
+        const ico = el("span", "cherrie-listbox__icon");
+        const svg = Cherrie.icon(o.icon);
         if (svg) ico.appendChild(svg);
         n.appendChild(ico);
       }
-      const lab = el("span", "ui-listbox__label");
+      const lab = el("span", "cherrie-listbox__label");
       highlight(lab, o.label, ctx.query);
       n.appendChild(lab);
-      if (o.meta) { const m = el("span", "ui-listbox__meta"); m.textContent = o.meta; n.appendChild(m); }
-      const ck = el("span", "ui-listbox__check");
+      if (o.meta) { const m = el("span", "cherrie-listbox__meta"); m.textContent = o.meta; n.appendChild(m); }
+      const ck = el("span", "cherrie-listbox__check");
       ck.setAttribute("aria-hidden", "true");
-      ck.appendChild(Armatura.icon("check", { weight: "bold" }));
+      ck.appendChild(Cherrie.icon("check", { weight: "bold" }));
       n.appendChild(ck);
       return n;
     }
 
     function statusRow(text, spinner) {
-      const s = el("div", "ui-listbox__status");
+      const s = el("div", "cherrie-listbox__status");
       s.setAttribute("role", "presentation");
-      if (spinner) { const sp = el("span", "ui-spinner"); sp.setAttribute("aria-hidden", "true"); s.appendChild(sp); }
+      if (spinner) { const sp = el("span", "cherrie-spinner"); sp.setAttribute("aria-hidden", "true"); s.appendChild(sp); }
       s.appendChild(document.createTextNode(text));
       return s;
     }
@@ -144,9 +144,9 @@
       order.forEach(g => {
         let host = list;
         if (g) {
-          host = el("div", "ui-listbox__groupbox");
+          host = el("div", "cherrie-listbox__groupbox");
           host.setAttribute("role", "group");
-          const gh = el("div", "ui-listbox__group");
+          const gh = el("div", "cherrie-listbox__group");
           gh.id = `${id}-g${seq++}`;
           gh.setAttribute("role", "presentation");
           gh.textContent = g;
@@ -161,7 +161,7 @@
         });
       });
       if (ctx.create) {
-        if (items.length) { const sep = el("div", "ui-listbox__sep"); sep.setAttribute("role", "presentation"); list.appendChild(sep); }
+        if (items.length) { const sep = el("div", "cherrie-listbox__sep"); sep.setAttribute("role", "presentation"); list.appendChild(sep); }
         const co = { value: ctx.create, label: ctx.create, created: true };
         const cn = optionEl(co, ctx, true);
         list.appendChild(cn);
@@ -198,7 +198,7 @@
       if (isOpen) return;
       isOpen = true;
       if (cfg.onOpen) cfg.onOpen();
-      Armatura.float.show(list);
+      Cherrie.float.show(list);
       input.setAttribute("aria-expanded", "true");
     }
 
@@ -207,7 +207,7 @@
       isOpen = false;
       input.setAttribute("aria-expanded", "false");
       setActive(-1);
-      Armatura.float.hide(list);
+      Cherrie.float.hide(list);
     }
 
     function move(delta) {
@@ -251,12 +251,12 @@
 
     function onListDown(e) { e.preventDefault(); }
     function onListClick(e) {
-      const n = e.target.closest ? e.target.closest(".ui-listbox__option") : null;
+      const n = e.target.closest ? e.target.closest(".cherrie-listbox__option") : null;
       if (!n || !list.contains(n) || n.getAttribute("aria-disabled") === "true") return;
       for (let i = 0; i < rows.length; i++) if (rows[i].el === n) { choose(i); return; }
     }
     function onListMove(e) {
-      const n = e.target.closest ? e.target.closest(".ui-listbox__option") : null;
+      const n = e.target.closest ? e.target.closest(".cherrie-listbox__option") : null;
       if (!n) return;
       for (let i = 0; i < rows.length; i++) if (rows[i].el === n) { if (i !== active) setActive(i, false); return; }
     }
@@ -293,5 +293,5 @@
     };
   }
 
-  Armatura.listbox = { create, parseSource, filter, highlight };
+  Cherrie.listbox = { create, parseSource, filter, highlight };
 })();

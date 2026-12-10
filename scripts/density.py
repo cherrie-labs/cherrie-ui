@@ -6,21 +6,21 @@
 
 블록 묶음은 범위가 둘이다.
 - 상자 범위(box): 어느 요소에 단 data-density 에도 걸린다. 섬(안쪽 상자에 단 data-density)도 이 값을 받는다.
-- 쪽 범위(page): scope 가 "page"인 역할(page-gutter · page-pad-*). :root, html, .ui-page 에 단 data-density 에만 걸린다.
+- 쪽 범위(page): scope 가 "page"인 역할(page-gutter · page-pad-*). :root, html, .cherrie-page 에 단 data-density 에만 걸린다.
   섬은 이 값을 다시 선언하지 않고 바깥 값을 물려받는다. Container · AppShell 본문이 자기 안에서 정한 여백을
   섬 안에서도 그대로 써야, 끝까지 붙는 표 · 목록의 음수 여백이 가장자리에 맞는다.
 
-틀 블록(.ui-page[data-frame="read"])은 frames 에서 만든다. 단계마다 값이 다를 수 있으므로 상자 범위 블록이
-도움 변수 --<틀>-<역할>(예: --read-copy-lead)을 선언하고, 틀 블록은 --<역할>: var(--<틀>-<역할>)로 바꿔 낀다.
+틀 블록(.cherrie-page[data-frame="read"])은 frames 에서 만든다. 단계마다 값이 다를 수 있으므로 상자 범위 블록이
+도움 변수 --cherrie-<틀>-<역할>(예: --cherrie-read-copy-lead)을 선언하고, 틀 블록은 --cherrie-<역할>: var(--cherrie-<틀>-<역할>)로 바꿔 낀다.
 검사 5 · 7 은 낸 블록의 선언을 따라가 글자 크기를 구하므로, tokens.css 에 나간 값을 그대로 본다.
 """
 import re
 
-from tokens_lib import ROOT
+from tokens_lib import ROOT, prefix_vars
 
 PX = re.compile(r"^(-?\d+(?:\.\d+)?)px$")
 REF = re.compile(r"^\{(.+)\}$")
-VAR = re.compile(r"^var\(--([a-z0-9-]+)\)$")
+VAR = re.compile(r"^var\(--cherrie-([a-z0-9-]+)\)$")
 MEDIA_ORDER = ("narrow", "touch", "typeNarrow")
 # 검사 5 가 보는 폭(넓은 폭 · 600px 미만)
 HEADING_WIDTHS = (False, True)
@@ -46,11 +46,11 @@ def type_styles(doc):
 
 def css_value(v):
     m = REF.match(v)
-    return f"var(--{m.group(1)})" if m else v
+    return f"var(--cherrie-{m.group(1)})" if m else prefix_vars(v)
 
 
 def px_of(value, raw, depth=0):
-    """{space-12}·44px·var(--space-16) → 숫자(px). 풀 수 없으면 None."""
+    """{space-12}·44px·var(--cherrie-space-16) → 숫자(px). 풀 수 없으면 None."""
     if depth > 8:
         return None
     m = PX.match(value)
@@ -71,11 +71,11 @@ def type_decls(name, value, styles):
     """글자 역할 하나 → 축약값 · -size · -line · -tracking 네 변수."""
     sname, weight = style_spec(value)
     st, fam = styles[sname]
-    short = f"var(--type-{sname})" if weight is None else \
-        f"{weight} var(--type-{sname}-size)/var(--type-{sname}-line) var(--font-{fam})"
-    track = f"var(--type-{sname}-tracking)" if "letterSpacing" in st else "0"
-    return [(f"--{name}", short), (f"--{name}-size", f"var(--type-{sname}-size)"),
-            (f"--{name}-line", f"var(--type-{sname}-line)"), (f"--{name}-tracking", track)]
+    short = f"var(--cherrie-type-{sname})" if weight is None else \
+        f"{weight} var(--cherrie-type-{sname}-size)/var(--cherrie-type-{sname}-line) var(--cherrie-font-{fam})"
+    track = f"var(--cherrie-type-{sname}-tracking)" if "letterSpacing" in st else "0"
+    return [(f"--cherrie-{name}", short), (f"--cherrie-{name}-size", f"var(--cherrie-type-{sname}-size)"),
+            (f"--cherrie-{name}-line", f"var(--cherrie-type-{sname}-line)"), (f"--cherrie-{name}-tracking", track)]
 
 
 # ── 블록 만들기 ──
@@ -91,14 +91,14 @@ def base_decls(den, level, styles):
     for role in den["roles"]:
         n, kind = role["name"], role["kind"]
         if kind in ("space", "size"):
-            out.append((f"--{n}", css_value(role["values"][level])))
+            out.append((f"--cherrie-{n}", css_value(role["values"][level])))
             if role.get("exposeNarrow"):
-                out.append((f"--{n}-narrow", css_value(role["narrow"][level])))
+                out.append((f"--cherrie-{n}-narrow", css_value(role["narrow"][level])))
         elif kind == "type":
             out += type_decls(n, role["values"][level], styles)
         elif kind == "sum":
-            parts = [css_value(p) if REF.match(p) else f"var(--{p})" for p in role["of"]]
-            out.append((f"--{n}", "calc(" + " + ".join(parts) + ")"))
+            parts = [css_value(p) if REF.match(p) else f"var(--cherrie-{p})" for p in role["of"]]
+            out.append((f"--cherrie-{n}", "calc(" + " + ".join(parts) + ")"))
     return out
 
 
@@ -107,9 +107,9 @@ def media_decls(den, media, level, styles):
     for role in den["roles"]:
         n, kind = role["name"], role["kind"]
         if media == "narrow" and kind in ("space", "size") and "narrow" in role:
-            out.append((f"--{n}", f"var(--{n}-narrow)" if role.get("exposeNarrow") else css_value(role["narrow"][level])))
+            out.append((f"--cherrie-{n}", f"var(--cherrie-{n}-narrow)" if role.get("exposeNarrow") else css_value(role["narrow"][level])))
         elif media == "touch" and "touch" in role:
-            out.append((f"--{n}", css_value(role["touch"][level])))
+            out.append((f"--cherrie-{n}", css_value(role["touch"][level])))
         elif media == "typeNarrow" and kind == "type" and "narrow" in role:
             # 이 역할을 바꿔 끼우는 단계가 하나라도 있으면 세 단계 모두 선언한다(검사 1). 바꾸지 않는 단계는 넓은 폭 스타일 그대로다
             out += type_decls(n, role["narrow"].get(level, role["values"][level]), styles)
@@ -134,7 +134,7 @@ def floating_selector(den, level):
 def selector(den, level, scope="box"):
     attr = den["attribute"]
     if scope == "page":
-        sel = [f'html[{attr}="{level}"]', f'.ui-page[{attr}="{level}"]']
+        sel = [f'html[{attr}="{level}"]', f'.cherrie-page[{attr}="{level}"]']
         return ",\n".join(([":root"] if level == den["default"] else []) + sel)
     if level != den["default"]:
         return f'[{attr}="{level}"]'
@@ -142,11 +142,11 @@ def selector(den, level, scope="box"):
 
 
 def frame_decls(den, frame):
-    """틀 블록 선언: --역할 · -size · -line · -tracking 을 도움 변수 --<틀>-<역할>로 바꿔 낀다."""
+    """틀 블록 선언: --cherrie-역할 · -size · -line · -tracking 을 도움 변수 --cherrie-<틀>-<역할>로 바꿔 낀다."""
     out = []
     for rn in den["frames"][frame]["roles"]:
         for suffix in ("", "-size", "-line", "-tracking"):
-            out.append((f"--{rn}{suffix}", f"var(--{frame}-{rn}{suffix})"))
+            out.append((f"--cherrie-{rn}{suffix}", f"var(--cherrie-{frame}-{rn}{suffix})"))
     return out
 
 
@@ -163,15 +163,16 @@ def frame_helper_decls(den, level, styles):
         for rn in den["frames"][frame]["roles"]:
             v = frame_value(den, frame, rn, level)
             if isinstance(v, str) and v in roles:
-                out += [(f"--{frame}-{rn}{sx}", f"var(--{v}{sx})") for sx in ("", "-size", "-line", "-tracking")]
+                out += [(f"--cherrie-{frame}-{rn}{sx}", f"var(--cherrie-{v}{sx})") for sx in ("", "-size", "-line", "-tracking")]
             else:
-                out += [(f"--{frame}-{k[2:]}", val) for k, val in type_decls(rn, v, styles)]
+                pre = "--cherrie-"  # f 문자열 안에 같은 따옴표를 쓰면 Python 3.12 앞 판에서 문법 오류다
+                out += [(f"{pre}{frame}-{k[len(pre):]}", val) for k, val in type_decls(rn, v, styles)]
     return out
 
 
 def split(decls, page):
     """선언을 (상자 범위, 쪽 범위)로 나눈다. 쪽 역할의 좁은 값(-narrow)도 쪽 범위다."""
-    names = {f"--{n}" for n in page} | {f"--{n}-narrow" for n in page}
+    names = {f"--cherrie-{n}" for n in page} | {f"--cherrie-{n}-narrow" for n in page}
     return [d for d in decls if d[0] not in names], [d for d in decls if d[0] in names]
 
 
@@ -195,7 +196,7 @@ def build(doc):
 
     lines = ["/* 밀도 — 역할 토큰. tokens.json 의 density 에서 만든다. 사이트 최상위 요소에 data-density 를 단다(없으면 "
              f"{den['default']}). 안쪽 상자에 달면 그 상자만 바뀌는 섬이다. 쪽 여백 역할(page-gutter · page-pad-*)은 "
-             ":root · html · .ui-page 의 data-density 만 따른다 */"]
+             ":root · html · .cherrie-page 의 data-density 만 따른다 */"]
 
     def emit(group, scope, indent):
         out = []
@@ -222,14 +223,14 @@ def build(doc):
         lines.append("")
     for frame, body in den.get("frames", {}).items():
         lines.append(f"/* 틀 — data-frame=\"{frame}\" 안에서 다시 선언하는 글자 역할. tokens.json 의 density.frames.{frame} 에서 만든다. "
-                     f"단계마다 다른 값은 밀도 블록의 --{frame}-<역할> 이 준다 */")
-        lines.append(f'.ui-page[data-frame="{frame}"] {{')
+                     f"단계마다 다른 값은 밀도 블록의 --cherrie-{frame}-<역할> 이 준다 */")
+        lines.append(f'.cherrie-page[data-frame="{frame}"] {{')
         lines += [f"  {k}: {v};" for k, v in frame_decls(den, frame)]
         lines.append("}")
         lines.append("")
     lines.append(f"/* 폭 — {den['width']['attribute']}. 밀도 블록 뒤에 둔다 */")
     for rule in den["width"]["rules"]:
-        lines.append(rule["selector"] + " { " + " ".join(f"--{k}: {v};" for k, v in rule["values"].items()) + " }")
+        lines.append(rule["selector"] + " { " + " ".join(f"--cherrie-{k}: {prefix_vars(v)};" for k, v in rule["values"].items()) + " }")
     lines.append("")
     return lines, blocks
 
@@ -240,16 +241,16 @@ def floating_in_base():
     """00-base.css 의 모달 층(:where(dialog…))과 떠 있는 층(:is(…)[popover]) 목록의 클래스."""
     css = (ROOT / "src" / "css" / "00-base.css").read_text()
     found = set()
-    for pat in (r":where\(([^)]*dialog\.ui-overlay[^)]*)\)", r":is\(([^)]*\.ui-popover[^)]*)\)\[popover\]"):
+    for pat in (r":where\(([^)]*dialog\.cherrie-overlay[^)]*)\)", r":is\(([^)]*\.cherrie-popover[^)]*)\)\[popover\]"):
         for m in re.finditer(pat, css):
-            found |= set(re.findall(r"\.(ui-[a-z0-9_-]+)", m.group(1)))
+            found |= set(re.findall(r"\.(cherrie-[a-z0-9_-]+)", m.group(1)))
     return found
 
 
 def defined_classes():
     out = set()
     for f in (ROOT / "src" / "css").glob("*.css"):
-        out |= set(re.findall(r"\.(ui-[a-z0-9_-]+)", f.read_text()))
+        out |= set(re.findall(r"\.(cherrie-[a-z0-9_-]+)", f.read_text()))
     return out
 
 
@@ -377,17 +378,17 @@ def check(doc, lines, blocks):
 
     def size_of(name, lv, narrow, frame=None, depth=0):
         """--name-size 의 px. name 은 역할이나 도움 변수 이름이다."""
-        key = f"--{name}-size"
+        key = f"--cherrie-{name}-size"
         fdecls = by_group.get((f"frame:{frame}", None), {}) if frame else {}
         v = fdecls.get(key) if key in fdecls else declared(key, lv, narrow)
         if key not in fdecls:
             frame = None
         if v is None or depth > 8:
             return None
-        m = re.match(r"^var\(--type-([a-z0-9-]+)-size\)$", v)
+        m = re.match(r"^var\(--cherrie-type-([a-z0-9-]+)-size\)$", v)
         if m and m.group(1) in styles:
             return style_size(m.group(1), narrow)
-        m = re.match(r"^var\(--([a-z0-9-]+)-size\)$", v)
+        m = re.match(r"^var\(--cherrie-([a-z0-9-]+)-size\)$", v)
         return size_of(m.group(1), lv, narrow, frame, depth + 1) if m else None
 
     frames = [None] + list(den.get("frames", {}))
@@ -427,8 +428,8 @@ def check(doc, lines, blocks):
         errors.append(f"[6 뜨는 면] density.floating.selectors 의 .{c} 가 src/css 에 없다")
 
     # 7. 읽는 쪽 틀(read) 안에서 copy-lead ≥ copy-prose. tokens.css 에 낸 틀 블록을 따라간다
-    if not any(l.startswith('.ui-page[data-frame="read"]') for l in lines):
-        errors.append('[7 읽는 쪽] tokens.css 에 .ui-page[data-frame="read"] 블록이 없다')
+    if not any(l.startswith('.cherrie-page[data-frame="read"]') for l in lines):
+        errors.append('[7 읽는 쪽] tokens.css 에 .cherrie-page[data-frame="read"] 블록이 없다')
     else:
         for lv in lvs:
             for narrow in (False, True):

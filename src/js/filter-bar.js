@@ -1,11 +1,11 @@
 /* FilterBar — 좁은 폭에서 거르기 묶음을 「필터 N」 단추 뒤 BottomSheet 로 접는다.
-   마크업: <div class="ui-filter-bar" data-ui="filter-bar" [data-sheet="시트 id"]> … <div class="ui-filter-bar__group" data-narrow="sheet"> … </div> … </div>
-   단추(.ui-filter-bar__sheet-toggle)가 없으면 스크립트가 검색 칸 뒤에 만든다. 단추는 CSS 가 바 600px 미만에서만 보인다.
+   마크업: <div class="cherrie-filter-bar" data-cherrie="filter-bar" [data-sheet="시트 id"]> … <div class="cherrie-filter-bar__group" data-narrow="sheet"> … </div> … </div>
+   단추(.cherrie-filter-bar__sheet-toggle)가 없으면 스크립트가 검색 칸 뒤에 만든다. 단추는 CSS 가 바 600px 미만에서만 보인다.
    단추를 누르면 data-narrow="sheet" 묶음 노드를 시트 본문으로 옮기고, 시트가 닫히면 원래 자리로 되돌린다.
    노드를 옮기므로 묶음 안의 요소에 붙은 이벤트와 상태가 그대로 남는다. 바깥 조상에 위임한 이벤트는 시트 안에서 받지 못한다. */
 (() => {
-  const FILTER_ICON = '<i class="ui-icon" data-icon="funnel"></i>';
-  const CLOSE_ICON = '<i class="ui-icon" data-icon="x"></i>';
+  const FILTER_ICON = '<i class="cherrie-icon" data-icon="funnel"></i>';
+  const CLOSE_ICON = '<i class="cherrie-icon" data-icon="x"></i>';
   let seq = 0;
 
   /* 기본값과 다른 거르기 수. 칩은 aria-pressed="true" 이면서 기본 칩(data-default)이 아닌 것,
@@ -15,10 +15,10 @@
   function countActive(groups) {
     return groups.reduce((sum, g) => {
       const chips = Array.from(g.querySelectorAll('[aria-pressed="true"]')).filter(b => !b.hasAttribute("data-default")).length;
-      const selects = Array.from(g.querySelectorAll("select:not(.ui-multi-select__source)")).filter(s => !s.disabled && Array.from(s.options).some(o => o.selected !== o.defaultSelected)).length;
+      const selects = Array.from(g.querySelectorAll("select:not(.cherrie-multi-select__source)")).filter(s => !s.disabled && Array.from(s.options).some(o => o.selected !== o.defaultSelected)).length;
       const inputs = Array.from(g.querySelectorAll('input[type="checkbox"], input[type="radio"]')).filter(i => i.checked && !i.defaultChecked).length;
       const ranges = Array.from(g.querySelectorAll('input[type="range"]')).filter(i => !i.disabled && i.value !== i.defaultValue).length;
-      const multis = Array.from(g.querySelectorAll(".ui-multi-select")).filter(m => Armatura.multiSelect.getValue(m).length).length;
+      const multis = Array.from(g.querySelectorAll(".cherrie-multi-select")).filter(m => Cherrie.multiSelect.getValue(m).length).length;
       return sum + chips + selects + inputs + ranges + multis;
     }, 0);
   }
@@ -30,7 +30,7 @@
       const chips = Array.from(g.querySelectorAll("[aria-pressed]"));
       chips.filter(b => b.hasAttribute("data-default") && b.getAttribute("aria-pressed") !== "true").forEach(b => { b.click(); });
       chips.filter(b => !b.hasAttribute("data-default") && b.getAttribute("aria-pressed") === "true").forEach(b => { b.click(); });
-      Array.from(g.querySelectorAll("select:not(.ui-multi-select__source)")).forEach(s => {
+      Array.from(g.querySelectorAll("select:not(.cherrie-multi-select__source)")).forEach(s => {
         const changed = Array.from(s.options).some(o => o.selected !== o.defaultSelected);
         if (!changed) return;
         Array.from(s.options).forEach(o => { o.selected = o.defaultSelected; });
@@ -47,61 +47,61 @@
         i.dispatchEvent(new Event("input", { bubbles: true }));
         i.dispatchEvent(new Event("change", { bubbles: true }));
       });
-      /* MultiSelect 는 모두 지운다. 지우면 ui-multi-select:change 가 난다 */
-      Array.from(g.querySelectorAll(".ui-multi-select")).forEach(m => { Armatura.multiSelect.clear(m); });
+      /* MultiSelect 는 모두 지운다. 지우면 cherrie-multi-select:change 가 난다 */
+      Array.from(g.querySelectorAll(".cherrie-multi-select")).forEach(m => { Cherrie.multiSelect.clear(m); });
     });
   }
 
   function buildSheet(id) {
     const sheet = document.createElement("dialog");
-    sheet.className = "ui-bottom-sheet ui-bottom-sheet--adaptive";
+    sheet.className = "cherrie-bottom-sheet cherrie-bottom-sheet--adaptive";
     sheet.id = id;
-    sheet.setAttribute("data-ui", "bottom-sheet");
+    sheet.setAttribute("data-cherrie", "bottom-sheet");
     sheet.setAttribute("data-snap", "half");
     sheet.setAttribute("aria-labelledby", `${id}-title`);
     sheet.setAttribute("data-filter-bar-sheet", "");
-    sheet.innerHTML = `<section class="ui-bottom-sheet__panel"><button type="button" class="ui-bottom-sheet__grabber"></button>`
-      + `<div class="ui-bottom-sheet__head"><h2 class="ui-bottom-sheet__title" id="${id}-title">필터</h2>`
-      + `<button type="button" class="ui-bottom-sheet__close" aria-label="닫기" data-ui-close>${CLOSE_ICON}</button></div>`
-      + `<div class="ui-bottom-sheet__body"></div>`
-      + `<div class="ui-bottom-sheet__foot"><div class="ui-filter-bar__sheet-actions">`
-      + `<button type="button" class="ui-btn ui-btn--secondary" data-filter-reset>초기화</button>`
-      + `<button type="button" class="ui-btn ui-btn--primary" data-ui-close>결과 보기</button>`
+    sheet.innerHTML = `<section class="cherrie-bottom-sheet__panel"><button type="button" class="cherrie-bottom-sheet__grabber"></button>`
+      + `<div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title" id="${id}-title">필터</h2>`
+      + `<button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close>${CLOSE_ICON}</button></div>`
+      + `<div class="cherrie-bottom-sheet__body"></div>`
+      + `<div class="cherrie-bottom-sheet__foot"><div class="cherrie-filter-bar__sheet-actions">`
+      + `<button type="button" class="cherrie-btn cherrie-btn--secondary" data-filter-reset>초기화</button>`
+      + `<button type="button" class="cherrie-btn cherrie-btn--primary" data-cherrie-close>결과 보기</button>`
       + `</div></div></section>`;
     return sheet;
   }
 
   function setup(root) {
-    const groups = Array.from(root.querySelectorAll(':scope > .ui-filter-bar__group[data-narrow="sheet"]'));
+    const groups = Array.from(root.querySelectorAll(':scope > .cherrie-filter-bar__group[data-narrow="sheet"]'));
     if (!groups.length) return null;
 
     const givenId = root.getAttribute("data-sheet");
     const found = givenId ? document.getElementById(givenId) : null;
-    const sheetId = found ? givenId : (givenId || `ui-filter-bar-sheet-${++seq}`);
+    const sheetId = found ? givenId : (givenId || `cherrie-filter-bar-sheet-${++seq}`);
     const sheet = found || buildSheet(sheetId);
     const madeSheet = !found;
     // 소비자가 준 시트에도 같은 본문 배치(묶음 세로 쌓기)를 입힌다
-    sheet.classList.add("ui-filter-bar__sheet");
+    sheet.classList.add("cherrie-filter-bar__sheet");
     if (madeSheet) {
       document.body.appendChild(sheet);
-      Armatura.init(sheet);
+      Cherrie.init(sheet);
     }
     if (!givenId) root.setAttribute("data-sheet", sheetId);
-    const body = sheet.querySelector(".ui-bottom-sheet__body");
+    const body = sheet.querySelector(".cherrie-bottom-sheet__body");
 
-    const givenToggle = root.querySelector(":scope > .ui-filter-bar__sheet-toggle");
+    const givenToggle = root.querySelector(":scope > .cherrie-filter-bar__sheet-toggle");
     const toggle = givenToggle || (() => {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "ui-btn ui-btn--secondary ui-btn--sm ui-filter-bar__sheet-toggle";
-      b.innerHTML = `${FILTER_ICON}<span class="ui-filter-bar__sheet-label">필터</span>`;
-      const search = root.querySelector(":scope > .ui-filter-bar__search");
+      b.className = "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-filter-bar__sheet-toggle";
+      b.innerHTML = `${FILTER_ICON}<span class="cherrie-filter-bar__sheet-label">필터</span>`;
+      const search = root.querySelector(":scope > .cherrie-filter-bar__search");
       root.insertBefore(b, search ? search.nextSibling : root.firstChild);
       return b;
     })();
     toggle.setAttribute("aria-haspopup", "dialog");
     toggle.setAttribute("aria-controls", sheetId);
-    const label = toggle.querySelector(".ui-filter-bar__sheet-label") || toggle;
+    const label = toggle.querySelector(".cherrie-filter-bar__sheet-label") || toggle;
 
     /* 시트가 열려 있는 동안만 값이 있다: 묶음마다 원래 자리를 가리키는 표식(주석 노드) */
     let parked = [];
@@ -116,12 +116,12 @@
     function openSheet() {
       if (parked.length || !body) return;
       parked = groups.map(g => {
-        const mark = document.createComment("ui-filter-bar group");
+        const mark = document.createComment("cherrie-filter-bar group");
         g.parentNode.insertBefore(mark, g);
         return { group: g, mark };
       });
       parked.forEach(p => { body.appendChild(p.group); });
-      Armatura.bottomSheet.open(sheet);
+      Cherrie.bottomSheet.open(sheet);
     }
     function restore() {
       parked.forEach(p => {
@@ -143,12 +143,12 @@
       g.addEventListener("click", settle);
       g.addEventListener("change", settle);
       g.addEventListener("input", settle);
-      g.addEventListener("ui-multi-select:change", settle);
+      g.addEventListener("cherrie-multi-select:change", settle);
       if (watch) watch.observe(g, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
     });
     toggle.addEventListener("click", onToggle);
     sheet.addEventListener("click", onSheetClick);
-    sheet.addEventListener("ui-bottom-sheet:close", onSheetClose);
+    sheet.addEventListener("cherrie-bottom-sheet:close", onSheetClose);
     updateCount();
 
     return function cleanup() {
@@ -160,15 +160,15 @@
         g.removeEventListener("click", settle);
         g.removeEventListener("change", settle);
         g.removeEventListener("input", settle);
-        g.removeEventListener("ui-multi-select:change", settle);
+        g.removeEventListener("cherrie-multi-select:change", settle);
       });
       toggle.removeEventListener("click", onToggle);
       sheet.removeEventListener("click", onSheetClick);
-      sheet.removeEventListener("ui-bottom-sheet:close", onSheetClose);
+      sheet.removeEventListener("cherrie-bottom-sheet:close", onSheetClose);
       if (!givenToggle) toggle.remove();
       if (madeSheet) sheet.remove();
     };
   }
 
-  Armatura.register("filter-bar", setup);
+  Cherrie.register("filter-bar", setup);
 })();

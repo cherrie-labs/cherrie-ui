@@ -10,7 +10,7 @@
   압축은 tools/capture 의 esbuild(개발 의존, npm ci --prefix tools/capture)가 한다(minify.mjs).
 최소 묶음: <폴더>/armatura.css · armatura.js · USED.md(무엇이 왜 들어갔는지).
 두 묶음 모두 규칙 요약 파일 AGENTS.armatura.md(scripts/build_rules.py)를 함께 쓴다.
-의존은 미리보기 마크업에서 찾는다 — 쓰는 ui- 클래스가 정의된 CSS, data-ui 행동을 등록하는 JS, data-icon 아이콘."""
+의존은 미리보기 마크업에서 찾는다 — 쓰는 cherrie- 클래스가 정의된 CSS, data-cherrie 행동을 등록하는 JS, data-icon 아이콘."""
 import argparse
 import json
 import re
@@ -29,16 +29,17 @@ COMP = ROOT / "components"
 DIST = ROOT / "dist"
 ALWAYS_CSS = ("00-base.css", "icon.css", "zz-reduced-motion.css")
 ALWAYS_JS = ("00-core.js",)
-CLASS_DEF = re.compile(r"\.(ui-[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?)")
-CLASS_USE = re.compile(r"\b(ui-[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?)")
-DATA_UI = re.compile(r'data-ui="([^"]+)"')
-REGISTER = re.compile(r'Armatura\.register\(\s*"([a-z0-9-]+)"')
-# data-ui 없이 선택자로 붙는 행동: Armatura.register("select", setup, { selector: "select.ui-select" }) → ui-select 를 쓰면 담는다
-REGISTER_SELECTOR = re.compile(r'Armatura\.register\([^;]*?selector:\s*"([^"]+)"')
-API_DEF = re.compile(r'Armatura\.([a-zA-Z]+)\s*=')
-API_USE = re.compile(r'Armatura\.([a-zA-Z]+)\b')
-DATA_UI_ATTR = re.compile(r'\b(data-ui-[a-z]+)')
-SHARED_ATTRS = {"data-ui-open", "data-ui-close", "data-ui-toggle"}
+CLASS_PREFIX = "cherrie-"  # 클래스 접두. 이름에서 접두를 뗄 때 길이를 이 값에서 얻는다
+CLASS_DEF = re.compile(r"\.(cherrie-[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?)")
+CLASS_USE = re.compile(r"\b(cherrie-[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?)")
+DATA_UI = re.compile(r'data-cherrie="([^"]+)"')
+REGISTER = re.compile(r'Cherrie\.register\(\s*"([a-z0-9-]+)"')
+# data-cherrie 없이 선택자로 붙는 행동: Cherrie.register("select", setup, { selector: "select.cherrie-select" }) → cherrie-select 를 쓰면 담는다
+REGISTER_SELECTOR = re.compile(r'Cherrie\.register\([^;]*?selector:\s*"([^"]+)"')
+API_DEF = re.compile(r'Cherrie\.([a-zA-Z]+)\s*=')
+API_USE = re.compile(r'Cherrie\.([a-zA-Z]+)\b')
+DATA_UI_ATTR = re.compile(r'\b(data-cherrie-[a-z]+)')
+SHARED_ATTRS = {"data-cherrie-open", "data-cherrie-close", "data-cherrie-toggle"}
 ICON = re.compile(r'data-icon="([a-z0-9-]+)"')
 JS_ICON = re.compile(r'icon\(\s*["\']([a-z0-9-]+)["\']')
 
@@ -53,21 +54,21 @@ def _index(folder, pattern):
 
 
 def _block(c):
-    """ui-tree__caret → ui-tree, ui-btn--sm → ui-btn"""
+    """cherrie-tree__caret → cherrie-tree, cherrie-btn--sm → cherrie-btn"""
     return c.split("__")[0].split("--")[0]
 
 
 def subject_classes(css):
-    """파일이 정의하는 ui- 클래스를 (소유, 문맥) 두 묶음으로 돌려준다.
+    """파일이 정의하는 cherrie- 클래스를 (소유, 문맥) 두 묶음으로 돌려준다.
 
-    주어 조각은 ui- 클래스가 있는 가장 오른쪽 복합 선택자다(`.ui-switch input` 이면 `.ui-switch`).
-    소유: 주어 조각의 클래스이고, 그 앞 조각에 다른 ui- 클래스가 없을 때다(`.ui-btn`, `.ui-btn:hover`).
-    문맥: 앞 조각에 ui- 클래스가 있으면(`.ui-chat__actions .ui-btn`, `.ui-code-block__more .ui-btn svg`)
+    주어 조각은 cherrie- 클래스가 있는 가장 오른쪽 복합 선택자다(`.cherrie-switch input` 이면 `.cherrie-switch`).
+    소유: 주어 조각의 클래스이고, 그 앞 조각에 다른 cherrie- 클래스가 없을 때다(`.cherrie-btn`, `.cherrie-btn:hover`).
+    문맥: 앞 조각에 cherrie- 클래스가 있으면(`.cherrie-chat__actions .cherrie-btn`, `.cherrie-code-block__more .cherrie-btn svg`)
     다른 부품 안에서 꾸미는 규칙이라 주어 클래스는 이 파일의 소유가 아니다 — 소유로 세면 Button 이 chat.css 까지 끌고 온다.
-    주어 조각에 블록이 다른 클래스가 붙어 있으면(`.ui-tree__caret.ui-icon`) 첫 클래스의 블록만 소유이고 나머지는 문맥이다.
-    주어 조각의 :has(...) 안에 블록이 다른 ui- 클래스가 있어도 문맥이다
-    (`body.ui-root:has(> .ui-page, > .ui-page-shell)` 는 쪽을 담은 바탕만 꾸민다 — 소유로 세면 .ui-root 를 쓰는 모든 부품이 page.css 를 끌고 온다).
-    :not(...) 안은 문맥으로 보지 않는다 — `.ui-x:not(.ui-y)` 는 .ui-x 자체를 꾸미는 규칙이다."""
+    주어 조각에 블록이 다른 클래스가 붙어 있으면(`.cherrie-tree__caret.cherrie-icon`) 첫 클래스의 블록만 소유이고 나머지는 문맥이다.
+    주어 조각의 :has(...) 안에 블록이 다른 cherrie- 클래스가 있어도 문맥이다
+    (`body.cherrie-root:has(> .cherrie-page, > .cherrie-page-shell)` 는 쪽을 담은 바탕만 꾸민다 — 소유로 세면 .cherrie-root 를 쓰는 모든 부품이 page.css 를 끌고 온다).
+    :not(...) 안은 문맥으로 보지 않는다 — `.cherrie-x:not(.cherrie-y)` 는 .cherrie-x 자체를 꾸미는 규칙이다."""
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     own, context = set(), set()
     for m in re.finditer(r"([^{}]+)\{", css):
@@ -112,9 +113,9 @@ def css_index():
     for c, files in context.items():
         if c not in owner:
             owner[c] = set(files)
-    # 다른 CSS 가 조합 선택자로만 부른 클래스도 이름이 같은 파일을 늘 담는다(.ui-popover → popover.css)
+    # 다른 CSS 가 조합 선택자로만 부른 클래스도 이름이 같은 파일을 늘 담는다(.cherrie-popover → popover.css)
     for c, files in owner.items():
-        same = SRC / "css" / (_block(c)[3:] + ".css")
+        same = SRC / "css" / (_block(c)[len(CLASS_PREFIX):] + ".css")
         if same.exists():
             files.add(same.name)
     return owner
@@ -125,7 +126,7 @@ def js_index():
 
 
 def selector_index():
-    """선택자로 붙는 행동의 ui- 클래스 -> 그 행동을 등록한 JS(00-core.js 는 늘 들어가므로 뺀다)."""
+    """선택자로 붙는 행동의 cherrie- 클래스 -> 그 행동을 등록한 JS(00-core.js 는 늘 들어가므로 뺀다)."""
     owner = {}
     for f in sorted((SRC / "js").glob("*.js")):
         if f.name in ALWAYS_JS:
@@ -141,7 +142,7 @@ def api_index():
 
 
 def attr_index():
-    """data-ui-toast 처럼 이름 하나가 행동 하나를 가리키는 속성 -> 그것을 읽는 JS. open/close/toggle 은 여러 행동이 공유하므로 뺀다."""
+    """data-cherrie-toast 처럼 이름 하나가 행동 하나를 가리키는 속성 -> 그것을 읽는 JS. open/close/toggle 은 여러 행동이 공유하므로 뺀다."""
     return {n: fs for n, fs in _index("js", DATA_UI_ATTR).items() if n not in SHARED_ATTRS}
 
 
@@ -164,14 +165,14 @@ def needs(comp, cidx, jidx):
     js = union(jidx, names)
     js |= union(selector_index(), CLASS_USE.findall(text))
     js |= union(attr_index(), DATA_UI_ATTR.findall(text))
-    # data-ui 없이 API 로만 쓰는 컴포넌트(<script> 안의 Armatura.toast.show 등)도 그 API 를 정의한 JS 를 담는다
+    # data-cherrie 없이 API 로만 쓰는 컴포넌트(<script> 안의 Cherrie.toast.show 등)도 그 API 를 정의한 JS 를 담는다
     js |= union(api_index(), API_USE.findall(text))
     icons = set(ICON.findall(text))
     return css, js, icons
 
 
 def close_js(js, cidx):
-    """JS 가 쓰는 아이콘·클래스·다른 행동·다른 API(Armatura.listbox 등)를 따라간다(더 늘지 않을 때까지)."""
+    """JS 가 쓰는 아이콘·클래스·다른 행동·다른 API(Cherrie.listbox 등)를 따라간다(더 늘지 않을 때까지)."""
     jidx, aidx, xidx, sidx = js_index(), api_index(), attr_index(), selector_index()
     icons, css = set(), set()
     while True:
@@ -183,7 +184,7 @@ def close_js(js, cidx):
             more |= union(jidx, [n for v in DATA_UI.findall(t) for n in v.split()])
             more |= union(xidx, DATA_UI_ATTR.findall(t))
             more |= union(aidx, API_USE.findall(t))
-            more |= union(sidx, CLASS_USE.findall(t))  # 다른 행동이 만든 마크업(ui-select)도 그 행동을 부른다
+            more |= union(sidx, CLASS_USE.findall(t))  # 다른 행동이 만든 마크업(cherrie-select)도 그 행동을 부른다
         if more <= js:
             return js, icons, css
         js = js | more
@@ -195,10 +196,10 @@ def icon_js(names):
 
 
 def pack(css_files, js_files, icons):
-    css = (ROOT / "tokens.css").read_text() + "\n@layer armatura {\n\n"
+    css = (ROOT / "tokens.css").read_text() + "\n@layer cherrie {\n\n"
     for f in sorted(set(css_files) | set(ALWAYS_CSS)):
         css += f"/* ── {f} ── */\n" + (SRC / "css" / f).read_text().strip() + "\n\n"
-    css += "} /* @layer armatura */\n"
+    css += "} /* @layer cherrie */\n"
     js = "/* Armatura — 참조 복사용 최소 묶음 */\n"
     for f in sorted(set(js_files) | set(ALWAYS_JS)):
         if f == "01-icons.js":
@@ -225,7 +226,7 @@ PARTS = "dist/parts/"
 MINIFY = ROOT / "tools" / "capture" / "minify.mjs"
 ICON_RUNTIME = "01-icons.js"
 # 부품별 아이콘 파일은 아이콘 하나에 하나다. 실행 파일(js/01-icons.min.js)보다 먼저 와서 이 자리에 모아 둔다
-ICON_DATA = "(Armatura.iconData||(Armatura.iconData={}))[NAME]=DATA;\n"
+ICON_DATA = "(Cherrie.iconData||(Cherrie.iconData={}))[NAME]=DATA;\n"
 PARTS_NOTE = ("scripts/build_dist.py 가 만든다. 묶음 주소 규칙은 scripts/parts.py 머리 설명에 있고, 문서 사이트의 assets/parts-url.js 가 같은 규칙으로 이 파일을 읽는다. "
               "size 는 파일마다 잰 brotli(품질 11) 바이트다.")
 # jsDelivr combine 한 주소의 글자 상한. 8,192자 안팎에서 414 를 돌려주어(2026-12-08 실측) 판 번호가 몇 자리 늘어도 남게 잡는다
@@ -244,8 +245,8 @@ def minify(items):
 
 
 def icon_runtime():
-    """01-icons.js 의 실행 부분만. 아이콘 자료는 Armatura.iconData 에 먼저 모인 것을 쓴다"""
-    return ICON_TEMPLATE.replace("__DATA__", "Armatura.iconData || (Armatura.iconData = {})")
+    """01-icons.js 의 실행 부분만. 아이콘 자료는 Cherrie.iconData 에 먼저 모인 것을 쓴다"""
+    return ICON_TEMPLATE.replace("__DATA__", "Cherrie.iconData || (Cherrie.iconData = {})")
 
 
 def icon_part(name):
@@ -274,7 +275,7 @@ def build_parts(out, man, full_css, full_js):
     jobs = [("full.css", "css", full_css, False), ("full.js", "js", full_js, False),
             ("raw.css", "css", full_css, True), ("raw.js", "js", full_js, True),
             ("tokens.min.css", "css", (ROOT / "tokens.css").read_text(), False)]
-    jobs += [(f"css/{f[:-4]}.min.css", "css", "@layer armatura {\n" + (SRC / "css" / f).read_text() + "\n}\n", False) for f in css_files]
+    jobs += [(f"css/{f[:-4]}.min.css", "css", "@layer cherrie {\n" + (SRC / "css" / f).read_text() + "\n}\n", False) for f in css_files]
     jobs += [(f"js/{f[:-3]}.min.js", "js", icon_runtime() if f == ICON_RUNTIME else (SRC / "js" / f).read_text(), False) for f in js_files]
     jobs += [(f"icons/{n}.min.js", "js", icon_part(n), False) for n in icons]
     done = dict(zip([j[0] for j in jobs], minify([(k, t, m) for _, k, t, m in jobs])))

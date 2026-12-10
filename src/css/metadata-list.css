@@ -1,32 +1,32 @@
 /* MetadataList */
-.ui-metadata { display: grid; gap: var(--space-16); margin: 0; color: var(--text); font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); }
-.ui-metadata__item { display: grid; align-content: start; gap: var(--space-4); min-width: 0; }
-.ui-metadata dt { color: var(--text-3); font-size: var(--type-body-sm-size); }
-.ui-metadata dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
-.ui-metadata__value { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-8); }
+.cherrie-metadata { display: grid; gap: var(--cherrie-space-16); margin: 0; color: var(--cherrie-text); font: 400 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); }
+.cherrie-metadata__item { display: grid; align-content: start; gap: var(--cherrie-space-4); min-width: 0; }
+.cherrie-metadata dt { color: var(--cherrie-text-3); font-size: var(--cherrie-type-body-sm-size); }
+.cherrie-metadata dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.cherrie-metadata__value { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--cherrie-space-8); }
 /* 값 줄 안의 단추·배지는 줄 높이(20px)를 키우지 않는다 — 위아래를 음수 여백으로 눌러 글줄 리듬을 지킨다 */
-.ui-metadata dd .ui-btn { margin-block: calc((20px - var(--_h)) / 2); align-self: center; }
-.ui-metadata dd .ui-badge, .ui-metadata dd .ui-tag { margin-block: -1px; }
-.ui-metadata__value > span { min-width: 0; overflow-wrap: anywhere; }
-.ui-metadata__empty { color: var(--text-3); }
+.cherrie-metadata dd .cherrie-btn { margin-block: calc((20px - var(--_h)) / 2); align-self: center; }
+.cherrie-metadata dd .cherrie-badge, .cherrie-metadata dd .cherrie-tag { margin-block: -1px; }
+.cherrie-metadata__value > span { min-width: 0; overflow-wrap: anywhere; }
+.cherrie-metadata__empty { color: var(--cherrie-text-3); }
 /* 가로형: 라벨 열은 모든 항목이 같은 폭(가장 긴 라벨, 최대 40%)이어야 값의 시작선이 맞는다.
    그래서 목록 자체를 두 열 격자로 두고 항목은 subgrid 로 그 열을 함께 쓴다. --_key-width 를 주면 그 폭으로 고정한다.
    키와 값은 첫 글자의 기준선으로 맞춘다. 값 칸에 단추·배지가 들어와도 「키 · 값」이 한 선에 놓인다 */
-.ui-metadata--horizontal { grid-template-columns: var(--_key-width, fit-content(40%)) minmax(0, 1fr); column-gap: var(--space-16); container-type: inline-size; }
-.ui-metadata--horizontal .ui-metadata__item { grid-column: 1 / -1; grid-template-columns: subgrid; gap: var(--space-16); align-items: baseline; }
+.cherrie-metadata--horizontal { grid-template-columns: var(--_key-width, fit-content(40%)) minmax(0, 1fr); column-gap: var(--cherrie-space-16); container-type: inline-size; }
+.cherrie-metadata--horizontal .cherrie-metadata__item { grid-column: 1 / -1; grid-template-columns: subgrid; gap: var(--cherrie-space-16); align-items: baseline; }
 /* 키 열의 최소 폭: 한 화면에 가로형 목록을 여럿 이어 두면(아코디언 항목마다 목록 하나) 목록마다 가장 긴 키가 달라 값의 시작선이 어긋난다.
    키 글자 6자 폭(6em)을 최소로 두어 키가 그보다 짧은 목록끼리는 값이 같은 선에서 시작한다. 더 긴 키가 섞이면 공통 부모에 --_key-width 를 준다(상속된다). --_key-width 가 길이가 아니면(fit-content 등) 이 선언은 무효가 되어 최소 폭이 없다 */
-.ui-metadata--horizontal > .ui-metadata__item > dt { min-width: min(var(--_key-min, 6em), 40cqi, var(--_key-width, 100cqi)); }
-.ui-metadata--horizontal.ui-metadata--columns { grid-template-columns: repeat(2, var(--_key-width, fit-content(40%)) minmax(0, 1fr)); }
-.ui-metadata--horizontal.ui-metadata--columns .ui-metadata__item { grid-column: span 2; }
-.ui-metadata--columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.ui-metadata__copy[data-copied="true"] { color: var(--success-text); }
-@media (max-width: 480px) { .ui-metadata--columns { grid-template-columns: minmax(0, 1fr); } }
+.cherrie-metadata--horizontal > .cherrie-metadata__item > dt { min-width: min(var(--_key-min, 6em), 40cqi, var(--_key-width, 100cqi)); }
+.cherrie-metadata--horizontal.cherrie-metadata--columns { grid-template-columns: repeat(2, var(--_key-width, fit-content(40%)) minmax(0, 1fr)); }
+.cherrie-metadata--horizontal.cherrie-metadata--columns .cherrie-metadata__item { grid-column: span 2; }
+.cherrie-metadata--columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cherrie-metadata__copy[data-copied="true"] { color: var(--cherrie-success-text); }
+@media (max-width: 480px) { .cherrie-metadata--columns { grid-template-columns: minmax(0, 1fr); } }
 /* 좁은 목록(360px 미만)에서는 라벨을 값 위로 쌓는다 */
 @container (max-width: 359.98px) {
-  .ui-metadata--horizontal > .ui-metadata__item { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .cherrie-metadata--horizontal > .cherrie-metadata__item { grid-template-columns: minmax(0, 1fr); gap: var(--cherrie-space-4); }
 }
 @media (max-width: 480px) {
-  .ui-metadata--horizontal, .ui-metadata--horizontal.ui-metadata--columns { grid-template-columns: minmax(0, 1fr); }
-  .ui-metadata--horizontal .ui-metadata__item, .ui-metadata--horizontal.ui-metadata--columns .ui-metadata__item { grid-column: auto; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .cherrie-metadata--horizontal, .cherrie-metadata--horizontal.cherrie-metadata--columns { grid-template-columns: minmax(0, 1fr); }
+  .cherrie-metadata--horizontal .cherrie-metadata__item, .cherrie-metadata--horizontal.cherrie-metadata--columns .cherrie-metadata__item { grid-column: auto; grid-template-columns: minmax(0, 1fr); gap: var(--cherrie-space-4); }
 }

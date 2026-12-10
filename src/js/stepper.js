@@ -7,11 +7,11 @@
     return v == null || v === "" ? STATUS[kind] : v;
   }
 
-  function steps(el) { return Array.prototype.slice.call(el.querySelectorAll(".ui-stepper__step")); }
+  function steps(el) { return Array.prototype.slice.call(el.querySelectorAll(".cherrie-stepper__step")); }
 
   /* index 앞 단계는 끝남, index 는 현재, 뒤는 예정. steps.length 를 주면 모두 끝난다. */
   function set(idOrEl, index) {
-    const el = Armatura.byId(idOrEl);
+    const el = Cherrie.byId(idOrEl);
     if (!el) return;
     const list = steps(el);
     index = Math.max(0, Math.min(list.length, index));
@@ -19,23 +19,23 @@
       const kind = i < index ? "done" : i === index ? "current" : "upcoming";
       if (kind === "done") s.setAttribute("data-state", "done"); else s.removeAttribute("data-state");
       if (kind === "current") s.setAttribute("aria-current", "step"); else s.removeAttribute("aria-current");
-      const st = s.querySelector(".ui-stepper__status");
+      const st = s.querySelector(".cherrie-stepper__status");
       if (st) st.textContent = ` (${label(el, kind)})`;
     });
     el.setAttribute("data-current", String(index));
-    el.dispatchEvent(new CustomEvent("ui-stepper:change", { bubbles: true, detail: { index } }));
+    el.dispatchEvent(new CustomEvent("cherrie-stepper:change", { bubbles: true, detail: { index } }));
   }
 
   function get(idOrEl) {
-    const el = Armatura.byId(idOrEl);
+    const el = Cherrie.byId(idOrEl);
     return el ? parseInt(el.getAttribute("data-current"), 10) || 0 : 0;
   }
 
-  Armatura.register("stepper", el => {
-    const cur = el.querySelector('.ui-stepper__step[aria-current="step"]');
+  Cherrie.register("stepper", el => {
+    const cur = el.querySelector('.cherrie-stepper__step[aria-current="step"]');
     const idx = cur ? steps(el).indexOf(cur) : parseInt(el.getAttribute("data-current"), 10) || 0;
     set(el, idx);
   });
 
-  Armatura.stepper = { set, get };
+  Cherrie.stepper = { set, get };
 })();

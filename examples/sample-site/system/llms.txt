@@ -1,12 +1,12 @@
 # Armatura
 
-> 프레임워크 없는 HTML 마크업과 `ui-` 클래스, CSS 변수 토큰으로 된 웹 디자인 시스템이다. 화면 견본(템플릿) 21종을 포함해 컴포넌트 122개가 있고, 설치하지 않고 복사해 가서 내 것으로 만든다.
+> 프레임워크 없는 HTML 마크업과 `cherrie-` 클래스, CSS 변수 토큰으로 된 웹 디자인 시스템이다. 화면 견본(템플릿) 21종을 포함해 컴포넌트 122개가 있고, 설치하지 않고 복사해 가서 내 것으로 만든다.
 
 이 파일은 에이전트가 Armatura 로 화면을 만들 때 여는 목록이다. 문서 사이트 쪽마다 짝을 이루는 에이전트용 마크다운(짝 문서)이 있다. 짝 문서 하나에 불러올 파일 · 마크업 · 해야 할 것과 하지 말 것 · 좁은 폭 · 접근성 · 끝나면 확인할 것이 다 있다. 저장소 진입 안내는 <https://yjun1806.github.io/armatura/AGENTS.md>.
 
 판: 개발 사본이라 판 번호가 없다. 공개 사이트는 배포할 때 이 줄에 판 번호를 찍는다. 판 목록과 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>.
 
-짝 문서를 모두 이은 llms-full.txt 는 두지 않는다. 152개를 이으면 4,720KB 라 한 번에 읽기에 크다. 일에 필요한 짝 문서만 연다.
+짝 문서를 모두 이은 llms-full.txt 는 두지 않는다. 152개를 이으면 4,830KB 라 한 번에 읽기에 크다. 일에 필요한 짝 문서만 연다.
 
 ## 시작 순서
 
@@ -69,14 +69,14 @@
 - [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md): 이미지나 동영상이 들어갈 자리를 일정한 비율로 유지하는 상자다. 정사각·4:3·16:9·21:9 비율과 비어 있는 자리 표시를 제공한다.
 - [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md): 내용을 묶는 면. 기본 카드, 눌리는 카드, 움푹한 카드가 있다.
 - [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md): 자식을 가로로 놓다가 폭이 모자라면 다음 줄로 내리는 배치 틀이다.
-- [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md): 본문 폭을 제한하고 가운데에 놓는 상자다. 좌우 여백은 「쪽 여백(`--page-gutter`)」과 「본문 최대 폭(`content-max`, 1200px)을 넘는 만큼의 절반」 중 큰 값이다. 그래서 안쪽 폭은 넓은 화면에서 1200px이고, 좁은 화면에서는 쪽 여백만 남는다.
+- [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md): 본문 폭을 제한하고 가운데에 놓는 상자다. 좌우 여백은 「쪽 여백(`--cherrie-page-gutter`)」과 「본문 최대 폭(`content-max`, 1200px)을 넘는 만큼의 절반」 중 큰 값이다. 그래서 안쪽 폭은 넓은 화면에서 1200px이고, 좁은 화면에서는 쪽 여백만 남는다.
 - [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md): 영역과 항목을 가르는 선이다. 가로, 세로, 글자가 든 선이 있다.
 - [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md): 폼 칸을 쌓고 묶고 나란히 놓고, 아래 제출 줄과 오류 요약까지 한 틀로 다루는 배치 틀이다.
 - [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md): 화면을 머리·탐색·목록·본문·옆 칸·아래 줄 여섯 영역으로 나누는 영역 틀이다. 영역을 격자 하나에 놓고 접기·스크롤·붙기·겹침 순서를 틀이 한 번만 계산한다. 배치마다 다른 것은 「영역이 어느 칸에 걸치나」 한 값뿐이다.
 - [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md): 열 격자다. 고정 열, 자동 열, 칸 걸치기를 갖고 768px 미만에서는 한 열이 된다.
 - [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md): 쪽 여백과 본문 최대 폭을 세 줄 이름(끝에서 끝 `bleed`, 본문 폭 `content`, 글 폭 `text`)으로 주는 폭 선이다. 좌우 여백 식 「쪽 여백과 (폭 − 최대 폭) ÷ 2 중 큰 값」이 이 한 곳에만 있다.
 - [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md): 글 안에서 다른 곳으로 이어 주는 링크. 색은 `accent-text`이고 밑줄은 늘 긋는다. 평소 밑줄은 옅은 `border-hover`이고, 올리면 글자색으로 진해진다.
-- [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md): 쪽의 위·아래·좌우 여백과 큰 덩어리 사이 간격을 주는 쪽 틀(`ui-page`)이다. 같은 폴더에 쪽 머리(`ui-page-header`)·띠(`ui-band`)·왼쪽 탐색 틀(`ui-page-shell`)이 있다.
+- [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md): 쪽의 위·아래·좌우 여백과 큰 덩어리 사이 간격을 주는 쪽 틀(`cherrie-page`)이다. 같은 폴더에 쪽 머리(`cherrie-page-header`)·띠(`cherrie-band`)·왼쪽 탐색 틀(`cherrie-page-shell`)이 있다.
 - [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md): 제한된 높이나 너비 안에서 내용을 스크롤하는 영역이다. 얇은 스크롤바와 가장자리 선으로 아직 남은 내용이 있는지 표시한다.
 - [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md): 화면 안의 절 머리. 제목과 건수, 보조 문장, 오른쪽 동작 단추를 한 줄에 묶는다.
 - [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md): 자식을 세로로 쌓고 간격을 부모의 `gap`으로 주는 배치 틀이다.
@@ -115,7 +115,7 @@
 - [Slider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Slider.md): 범위 입력. 네이티브 `input type="range"`를 꾸민 것으로, 끌어서 숫자 값을 고른다.
 - [Switch](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Switch.md): 바로 적용되는 켜기·끄기. 누르는 즉시 결과가 반영되는 설정에 쓴다.
 - [TagInput](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TagInput.md): 자유 입력 태그(Tokenizer). Enter·쉼표로 태그를 만들고, 형식이 틀린 태그는 붉게 표시한다.
-- [TextField](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TextField.md): 한 줄·여러 줄 글자 입력 칸. 이름(label)·도움말·오류·글자 수가 한 틀(`ui-field`)로 묶인다.
+- [TextField](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TextField.md): 한 줄·여러 줄 글자 입력 칸. 이름(label)·도움말·오류·글자 수가 한 틀(`cherrie-field`)로 묶인다.
 - [TimeInput](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TimeInput.md): 시각을 직접 쓰거나 간격 목록에서 고르는 입력이다.
 - [Alert](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Alert.md): 화면 안에 계속 남아 상태를 알리는 알림 상자다.
 - [Badge](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Badge.md): 상태를 색·점·낱말로 보이는 작은 칩과, 읽지 않은 개수를 보이는 개수 배지다.
@@ -139,7 +139,7 @@
 - [Popover](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Popover.md): 단추 옆에 뜨는 작은 상자이며, 필터 설정이나 짧은 설명을 담는다.
 - [Tooltip](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tooltip.md): 아이콘이나 줄인 글자의 이름을 알려 주는 말풍선이다.
 - [Chart](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Chart.md): 막대·선·스파크라인 차트. 라이브러리 없이 인라인 SVG로 그리고, 색은 `data-1`~`data-8` 토큰이라 테마가 바뀌어도 다시 그리지 않는다.
-- [DataTable](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/DataTable.md): `Table`에 정렬·검색·선택·쪽 나눔·열 보이기를 얹은 데이터 표. `data-ui="datatable"` 하나로 도구 막대, 일괄 동작 막대, 표, 발이 함께 움직인다.
+- [DataTable](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/DataTable.md): `Table`에 정렬·검색·선택·쪽 나눔·열 보이기를 얹은 데이터 표. `data-cherrie="datatable"` 하나로 도구 막대, 일괄 동작 막대, 표, 발이 함께 움직인다.
 - [FilterBar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FilterBar.md): 목록·표 위의 도구 한 줄이다. 찾기·거르기·정렬과 동작을 성격별로 묶고, 묶음 사이를 간격으로 갈라 「무엇을 보고 있나」와 「무엇을 할 수 있나」가 섞이지 않게 한다.
 - [List](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/List.md): 제목·설명·앞 표시·뒤 동작을 한 행으로 묶는 목록이다. 알림이나 검색 결과처럼 같은 형태의 항목을 훑을 때 쓴다.
 - [MetadataList](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/MetadataList.md): 주문 상세처럼 이름과 값을 짝지어 읽는 목록이다. 세로·가로·두 열 배치를 지원하고 복사 단추의 성공 상태를 표시한다.
@@ -154,14 +154,14 @@
 - [Blockquote](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Blockquote.md): 다른 사람의 말을 따옴표 기호와 출처 줄로 보이는 인용. 옆줄 강조 대신 큰 따옴표 기호로 인용임을 알린다.
 - [Chat](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Chat.md): 대화 목록이다. 내 말은 오른쪽 말풍선, 상대·AI의 말은 왼쪽에 말풍선 없이 글로 두고, 보내는 중·실패·입력 중·근거를 같은 틀로 보인다.
 - [CodeBlock](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/CodeBlock.md): 머리줄(파일 이름·언어·복사)이 달린 코드 상자와, 글 속에 끼우는 인라인 코드다. 줄 번호·줄 강조·diff·긴 줄 처리·펼치기를 갖춘다.
-- [Diagram](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Diagram.md): 손으로 자리를 잡아 그리는 편집용 다이어그램이다. 설명하는 글, 발표, 문서의 대표 그림에 쓴다. 인라인 SVG 위에 `ui-diagram__*` 클래스로 색과 글꼴을 입히고, 값은 전부 토큰에서 온다. 밝은 테마와 어두운 테마를 같은 마크업으로 따라간다.
+- [Diagram](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Diagram.md): 손으로 자리를 잡아 그리는 편집용 다이어그램이다. 설명하는 글, 발표, 문서의 대표 그림에 쓴다. 인라인 SVG 위에 `cherrie-diagram__*` 클래스로 색과 글꼴을 입히고, 값은 전부 토큰에서 온다. 밝은 테마와 어두운 테마를 같은 마크업으로 따라간다.
 - [DoDont](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/DoDont.md): 해야 할 것과 하지 말 것을 나란히 놓는 두 칸이다. 칸은 예시 그림과 그 아래 캡션이고, 캡션 첫 줄의 판정(아이콘 + 「해야 할 것」·「하지 말 것」)이 어느 쪽인지 알린다. 칸에는 면·테두리·색 띠가 없다.
 - [Example](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Example.md): 부품 예시를 보이는 틀이다. 위 막대에서 테마(밝음·어두움)와 폭(기본·넓게·390)을 바꾸고, 예시의 코드를 펼치거나 복사한다.
 - [Heading](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Heading.md): 화면과 절의 제목. 모양 단계(`display`·1·2·3)와 제목 옆 배지·동작 줄, 위 설명(eyebrow)이 있다.
-- [Kbd](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Kbd.md): 키보드 키를 글자로 보이는 작은 자판 모양 표시. 기본 `ui-kbd`는 툴팁 CSS에 있고, 이 컴포넌트가 크기와 키 조합을 더한다.
-- [Markdown](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Markdown.md): 마크다운이 바뀐 HTML 을 시스템 글꼴과 간격으로 읽게 하는 글 스타일 `ui-prose` 와, 변환·정화·렌더를 한 번에 하는 `Armatura.markdown.render` 다.
+- [Kbd](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Kbd.md): 키보드 키를 글자로 보이는 작은 자판 모양 표시. 기본 `cherrie-kbd`는 툴팁 CSS에 있고, 이 컴포넌트가 크기와 키 조합을 더한다.
+- [Markdown](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Markdown.md): 마크다운이 바뀐 HTML 을 시스템 글꼴과 간격으로 읽게 하는 글 스타일 `cherrie-prose` 와, 변환·정화·렌더를 한 번에 하는 `Cherrie.markdown.render` 다.
 - [Mermaid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Mermaid.md): Mermaid 문법으로 쓴 흐름도·시퀀스·상태도를 그리는 틀이다. 머리줄(제목·「다이어그램/원문」 탭·확대·축소·맞추기·원문 복사)과 그림 밑 설명(figcaption), 그리는 중·문법 오류 상태를 갖는다.
-- [Text](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Text.md): 본문 글자의 크기·색·굵기와 줄 자르기, 형광 강조. 날짜·숫자를 같은 꼴로 만드는 `Armatura.format`도 이 폴더의 규칙이다.
+- [Text](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Text.md): 본문 글자의 크기·색·굵기와 줄 자르기, 형광 강조. 날짜·숫자를 같은 꼴로 만드는 `Cherrie.format`도 이 폴더의 규칙이다.
 - [Avatar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Avatar.md): 사람이나 팀의 얼굴 사진 또는 머리글자를 동그랗게 보이는 표시이며, 겹친 묶음도 있다.
 
 ## 템플릿(화면 견본)
@@ -172,7 +172,7 @@
 - [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Table.md): 행이 수십~수백 개인 데이터를 쪽 전체 폭의 표 하나로 찾고, 거르고, 골라서 한꺼번에 처리하는 화면 견본이다.
 - [Form](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Form.md): 입력 칸이 많은 긴 폼의 견본이다. 묶음·두 칸 행·오류 요약·하단 고정 제출 줄을 갖춘다.
 - [Settings](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Settings.md): 왼쪽에 설정 분류를 두고 오른쪽에 분류별 내용을 보이는 설정 화면 견본이다.
-- [Auth](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Auth.md): 가운데 카드 하나로 이루어진 로그인 화면 견본이다. 화면 전체가 쪽 틀(`ui-page`)이고, 카드 안 제목과 설명은 쪽 머리(`ui-page-header`)다.
+- [Auth](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Auth.md): 가운데 카드 하나로 이루어진 로그인 화면 견본이다. 화면 전체가 쪽 틀(`cherrie-page`)이고, 카드 안 제목과 설명은 쪽 머리(`cherrie-page-header`)다.
 - [Board](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Board.md): 상태별 열에 카드를 늘어놓고 카드를 끌어 옮기는 칸반 보드 견본이다.
 - [Calendar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Calendar.md): 왼쪽에 한 달 달력, 오른쪽에 고른 날의 일정 목록을 두고 대화상자로 새 일정을 만드는 달력 일정 견본이다.
 - [Editor](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Editor.md): 왼쪽 레이어 나무, 가운데 캔버스, 오른쪽 속성 패널, 위 도구 막대로 이루어진 디자인·문서 편집기 견본이다.
@@ -183,7 +183,7 @@
 - [AiStart](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/AiStart.md): 「무엇부터 시작할까요?」 제목 아래 큰 입력 칸과 추천 작업을 두는 AI 첫 화면 견본이다.
 - [Chat](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Chat.md): 왼쪽에 대화 목록, 가운데에 메시지와 입력 칸을 두는 AI 대화 화면 견본이다.
 - [Gallery](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Gallery.md): 사진을 정사각 칸 격자로 늘어놓고, 분류로 거르고, 누르면 대화상자에서 크게 보는 갤러리 쪽 견본이다.
-- [Docs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Docs.md): 왼쪽 탐색, 읽는 본문, 오른쪽 목차로 이루어진 문서 쪽 견본이다. 겉 틀은 앱 틀(`ui-app-shell`)이고, 본문은 읽는 쪽 틀(`ui-page data-frame="read"`)이다.
+- [Docs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Docs.md): 왼쪽 탐색, 읽는 본문, 오른쪽 목차로 이루어진 문서 쪽 견본이다. 겉 틀은 앱 틀(`cherrie-app-shell`)이고, 본문은 읽는 쪽 틀(`cherrie-page data-frame="read"`)이다.
 - [Inbox](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Inbox.md): 폴더 · 메일 목록 · 읽기 창이 나란히 놓이는 세 칸 셸 견본이다. 좁은 화면에서는 목록과 읽기 창이 한 칸씩 보인다.
 - [Empty](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Empty.md): 처음 쓰는 사람이 데이터 없는 화면을 만났을 때 보이는 첫 사용 화면 견본이다. 빈 상태와 시작 체크리스트를 함께 둔다.
 - [Error](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates/Error.md): 404와 500 두 상태를 같은 틀로 보이는 오류 화면 견본이다. 일러스트 없이 큰 숫자와 글만 쓴다.

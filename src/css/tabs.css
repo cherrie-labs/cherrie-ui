@@ -1,57 +1,57 @@
 /* Tabs */
-.ui-tabs__list { position: relative; display: flex; gap: var(--space-4); border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
-.ui-tabs__list::-webkit-scrollbar { display: none; }
+.cherrie-tabs__list { position: relative; display: flex; gap: var(--cherrie-space-4); border-bottom: 1px solid var(--cherrie-border); overflow-x: auto; scrollbar-width: none; }
+.cherrie-tabs__list::-webkit-scrollbar { display: none; }
 /* 탭이 넘치면: 마지막 탭 뒤에 여백을 두어 가장자리에 붙지 않게 하고, 더 있는 쪽 끝을 흐린다(넘침 표시는 스크립트가 잰다) */
-.ui-tabs__list:is([data-overflow-start], [data-overflow-end]) { padding-inline-end: var(--space-16); }
-.ui-tabs__list[data-overflow-start] { --_fade-s: var(--space-24); }
-.ui-tabs__list[data-overflow-end] { --_fade-e: var(--space-24); }
+.cherrie-tabs__list:is([data-overflow-start], [data-overflow-end]) { padding-inline-end: var(--cherrie-space-16); }
+.cherrie-tabs__list[data-overflow-start] { --_fade-s: var(--cherrie-space-24); }
+.cherrie-tabs__list[data-overflow-end] { --_fade-e: var(--cherrie-space-24); }
 /* 흐림은 줄 안쪽(탭)에만 건다. 둘째·셋째 층이 테두리 자리(border-box 빼기 padding-box, 여기서는 아래 1px 선)를 늘 남겨
    아래 선이 양 끝에서 사라지지 않는다 */
-.ui-tabs__list:is([data-overflow-start], [data-overflow-end]) {
+.cherrie-tabs__list:is([data-overflow-start], [data-overflow-end]) {
   mask-image:
     linear-gradient(to right, transparent, #000 var(--_fade-s, 0px), #000 calc(100% - var(--_fade-e, 0px)), transparent),
     linear-gradient(#000 0 0), linear-gradient(#000 0 0);
   mask-clip: border-box, border-box, padding-box;
   mask-composite: add, exclude, add;
 }
-.ui-tabs__tab {
-  position: relative; display: inline-flex; align-items: center; gap: var(--space-8);
-  height: 44px; padding: 0 var(--space-12); border: 0; background: transparent; cursor: pointer;
-  font: var(--type-label); color: var(--text-2); white-space: nowrap;
+.cherrie-tabs__tab {
+  position: relative; display: inline-flex; align-items: center; gap: var(--cherrie-space-8);
+  height: 44px; padding: 0 var(--cherrie-space-12); border: 0; background: transparent; cursor: pointer;
+  font: var(--cherrie-type-label); color: var(--cherrie-text-2); white-space: nowrap;
 }
 /* 밑줄 탭의 첫 탭은 앞 여백이 없다: 첫 글자와 밑줄이 탭 줄 위의 제목·아래 본문과 같은 x 에서 시작한다(분할 단추는 상자라 그대로) */
-.ui-tabs__list > .ui-tabs__tab:first-of-type:not(.ui-tabs--segmented *) { padding-inline-start: 0; }
-.ui-tabs__list > .ui-tabs__tab:first-of-type:not(.ui-tabs--segmented *)::after { left: 0; }
-@media (hover: hover) { .ui-tabs__tab:hover { color: var(--text); } }
+.cherrie-tabs__list > .cherrie-tabs__tab:first-of-type:not(.cherrie-tabs--segmented *) { padding-inline-start: 0; }
+.cherrie-tabs__list > .cherrie-tabs__tab:first-of-type:not(.cherrie-tabs--segmented *)::after { left: 0; }
+@media (hover: hover) { .cherrie-tabs__tab:hover { color: var(--cherrie-text); } }
 /* 누름: 손가락 화면에서도 눌렸음이 보이게 면을 잠깐 칠한다 */
-.ui-tabs__tab:active:not(:disabled) { background: var(--surface-pressed); border-radius: var(--radius-sm); }
-.ui-tabs__tab::after { content: ""; position: absolute; left: var(--space-8); right: var(--space-8); bottom: -1px; height: 2px; border-radius: 2px 2px 0 0; background: transparent; transition: background-color var(--duration-fast) var(--ease-smooth-out); }
-.ui-tabs__tab[aria-selected="true"] { color: var(--accent-text); font-weight: 600; }
-.ui-tabs__tab[aria-selected="true"]::after { background: var(--key); }
-.ui-tabs__tab:disabled { color: var(--text-disabled); cursor: not-allowed; }
+.cherrie-tabs__tab:active:not(:disabled) { background: var(--cherrie-surface-pressed); border-radius: var(--cherrie-radius-sm); }
+.cherrie-tabs__tab::after { content: ""; position: absolute; left: var(--cherrie-space-8); right: var(--cherrie-space-8); bottom: -1px; height: 2px; border-radius: 2px 2px 0 0; background: transparent; transition: background-color var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out); }
+.cherrie-tabs__tab[aria-selected="true"] { color: var(--cherrie-accent-text); font-weight: 600; }
+.cherrie-tabs__tab[aria-selected="true"]::after { background: var(--cherrie-key); }
+.cherrie-tabs__tab:disabled { color: var(--cherrie-text-disabled); cursor: not-allowed; }
 /* 표시줄: JS 가 선택 탭의 자리를 --_x(위치)·--_w(폭 배율)로 준다. 움직임은 translate·scale 만 쓴다. */
-.ui-tabs__indicator { position: absolute; left: 0; bottom: 0; width: 1px; height: 2px; background: var(--key); transform-origin: 0 50%; translate: var(--_x, 0) 0; scale: var(--_w, 0) 1; pointer-events: none; }
-.ui-tabs__list[data-ready] > .ui-tabs__indicator { transition: translate var(--duration-fast) var(--ease-smooth-out), scale var(--duration-fast) var(--ease-smooth-out); }
-.ui-tabs__list:has(> .ui-tabs__indicator) .ui-tabs__tab::after { display: none; }
-.ui-tabs__panel { padding-top: var(--space-16); }
+.cherrie-tabs__indicator { position: absolute; left: 0; bottom: 0; width: 1px; height: 2px; background: var(--cherrie-key); transform-origin: 0 50%; translate: var(--_x, 0) 0; scale: var(--_w, 0) 1; pointer-events: none; }
+.cherrie-tabs__list[data-ready] > .cherrie-tabs__indicator { transition: translate var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out), scale var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out); }
+.cherrie-tabs__list:has(> .cherrie-tabs__indicator) .cherrie-tabs__tab::after { display: none; }
+.cherrie-tabs__panel { padding-top: var(--cherrie-space-16); }
 /* 고른 알약은 SegmentedControl 과 같은 control-selected 다. surface 는 어두운 테마에서 틀(surface-sunken)과 1.07:1 이라 고른 칸이 보이지 않았다 */
-.ui-tabs--segmented .ui-tabs__list { display: inline-flex; gap: 2px; padding: 2px; border: 0; border-radius: var(--radius-md); background: var(--surface-sunken); }
-.ui-tabs--segmented .ui-tabs__tab { height: 32px; border-radius: var(--radius-sm); }
-.ui-tabs--segmented .ui-tabs__tab::after { display: none; }
-.ui-tabs--segmented .ui-tabs__tab[aria-selected="true"] { background: var(--control-selected); color: var(--text); box-shadow: var(--shadow-sm); }
-.ui-tabs--segmented .ui-tabs__list > .ui-tabs__indicator { top: 2px; bottom: 2px; height: auto; width: var(--_px, 0); scale: none; border-radius: var(--radius-sm); background: var(--control-selected); box-shadow: var(--shadow-sm); }
-.ui-tabs--segmented .ui-tabs__list[data-ready] > .ui-tabs__indicator { transition: translate var(--duration-fast) var(--ease-smooth-out), width var(--duration-fast) var(--ease-smooth-out); }
-.ui-tabs--segmented .ui-tabs__list:has(> .ui-tabs__indicator) .ui-tabs__tab[aria-selected="true"] { background: transparent; box-shadow: none; }
+.cherrie-tabs--segmented .cherrie-tabs__list { display: inline-flex; gap: 2px; padding: 2px; border: 0; border-radius: var(--cherrie-radius-md); background: var(--cherrie-surface-sunken); }
+.cherrie-tabs--segmented .cherrie-tabs__tab { height: 32px; border-radius: var(--cherrie-radius-sm); }
+.cherrie-tabs--segmented .cherrie-tabs__tab::after { display: none; }
+.cherrie-tabs--segmented .cherrie-tabs__tab[aria-selected="true"] { background: var(--cherrie-control-selected); color: var(--cherrie-text); box-shadow: var(--cherrie-shadow-sm); }
+.cherrie-tabs--segmented .cherrie-tabs__list > .cherrie-tabs__indicator { top: 2px; bottom: 2px; height: auto; width: var(--_px, 0); scale: none; border-radius: var(--cherrie-radius-sm); background: var(--cherrie-control-selected); box-shadow: var(--cherrie-shadow-sm); }
+.cherrie-tabs--segmented .cherrie-tabs__list[data-ready] > .cherrie-tabs__indicator { transition: translate var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out), width var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out); }
+.cherrie-tabs--segmented .cherrie-tabs__list:has(> .cherrie-tabs__indicator) .cherrie-tabs__tab[aria-selected="true"] { background: transparent; box-shadow: none; }
 /* 탭 안 개수는 중립 회색 원이다. 체리는 한 화면 세 자리까지라(지금 위치·차트 한 점·결정 단추 또는 개수 배지)
    탭 넷의 개수가 모두 체리면 밑줄과 합쳐 다섯 자리가 된다. 고른 탭의 개수만 글자를 본문 색으로 올린다.
    원 바탕은 surface-hover 다. 밝은 테마는 surface-sunken 과 같은 neutral-100 이고, 어두운 테마는 33%로 bg·카드(surface)·대화상자(surface-raised) 위 모두 1.1:1 을 넘는다.
    surface-sunken 은 어두운 테마 카드 위에서 1.07:1 이라 카드 안 탭의 개수 원이 사라졌다 */
-.ui-tabs__tab > .ui-badge--count { background: var(--surface-hover); color: var(--text-2); }
-.ui-tabs__tab[aria-selected="true"] > .ui-badge--count { color: var(--text); }
+.cherrie-tabs__tab > .cherrie-badge--count { background: var(--cherrie-surface-hover); color: var(--cherrie-text-2); }
+.cherrie-tabs__tab[aria-selected="true"] > .cherrie-badge--count { color: var(--cherrie-text); }
 /* 손가락 화면·좁은 폭(600px 미만): 분할 탭의 틀 높이를 44px 로 둔다(칸 40 + 틀 안쪽 여백 2 × 2). 분할 선택(SegmentedControl)과 같은 누를 자리다 */
 @media (pointer: coarse), (max-width: 599.98px) {
-  .ui-tabs--segmented .ui-tabs__tab { height: calc(44px - var(--space-4)); }
+  .cherrie-tabs--segmented .cherrie-tabs__tab { height: calc(44px - var(--cherrie-space-4)); }
 }
 /* 분할 탭은 틀이 surface-sunken 이라 밝은 테마에서 고르지 않은 탭의 개수 원(neutral-100)이 틀과 같은 값이 되어 사라진다. 틀 위에서는 한 단계 진한 surface-pressed 로 띄운다
    (check_contrast 의 FRAMES 와 같은 짝). 고른 알약(control-selected) 위에서는 위의 surface-hover 그대로다 */
-.ui-tabs--segmented .ui-tabs__tab:not([aria-selected="true"]) > .ui-badge--count { background: var(--surface-pressed); }
+.cherrie-tabs--segmented .cherrie-tabs__tab:not([aria-selected="true"]) > .cherrie-badge--count { background: var(--cherrie-surface-pressed); }

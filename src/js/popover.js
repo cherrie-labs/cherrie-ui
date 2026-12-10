@@ -1,13 +1,13 @@
 /* Popover — 단추 옆에 뜨는 작은 상자.
-   트리거: <button data-ui="popover" aria-controls="상자id">. 상자: <div class="ui-popover" id="상자id" popover>, role="dialog".
+   트리거: <button data-cherrie="popover" aria-controls="상자id">. 상자: <div class="cherrie-popover" id="상자id" popover>, role="dialog".
    열고 닫기·바깥 누르기·Esc 는 popover 속성(popovertarget)이 하고, 자리는 CSS anchor positioning 이 잡는다. */
 (() => {
   const inst = new WeakMap();
 
   function setup(trigger) {
-    const pop = Armatura.byId(trigger.getAttribute("aria-controls"));
+    const pop = Cherrie.byId(trigger.getAttribute("aria-controls"));
     if (!pop) return null;
-    Armatura.float.to(pop, trigger);
+    Cherrie.float.to(pop, trigger);
     trigger.setAttribute("popovertarget", pop.id);
     trigger.setAttribute("aria-expanded", "false");
     trigger.setAttribute("aria-haspopup", "dialog");
@@ -21,7 +21,7 @@
       const open = e.newState === "open";
       trigger.setAttribute("aria-expanded", open ? "true" : "false");
       if (open) {
-        const first = byKeyboard ? pop.querySelector(Armatura.focus.selector) : null;
+        const first = byKeyboard ? pop.querySelector(Cherrie.focus.selector) : null;
         (first || pop).focus();
       } else if (!document.activeElement || document.activeElement === document.body || pop.contains(document.activeElement)) {
         trigger.focus();
@@ -31,15 +31,15 @@
     /* Enter·Space 로 누른 단추의 click 은 detail 이 0 이다. toggle 은 click 뒤에 오므로 여기서 적어 둔다 */
     function onTriggerClick(e) { byKeyboard = e.detail === 0; }
     function onInnerClose(e) {
-      if (e.target.closest && e.target.closest("[data-ui-close]")) Armatura.float.hide(pop);
+      if (e.target.closest && e.target.closest("[data-cherrie-close]")) Cherrie.float.hide(pop);
     }
     trigger.addEventListener("click", onTriggerClick);
     pop.addEventListener("toggle", onToggle);
     pop.addEventListener("click", onInnerClose);
 
     inst.set(trigger, {
-      open() { byKeyboard = false; Armatura.float.show(pop); },
-      close() { Armatura.float.hide(pop); }
+      open() { byKeyboard = false; Cherrie.float.show(pop); },
+      close() { Cherrie.float.hide(pop); }
     });
     return function cleanup() {
       trigger.removeEventListener("click", onTriggerClick);
@@ -50,13 +50,13 @@
   }
 
   function get(idOrEl) {
-    const t = Armatura.byId(idOrEl);
-    if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
+    const t = Cherrie.byId(idOrEl);
+    if (t && !inst.get(t)) Cherrie.init(t.parentNode || document);
     return t && inst.get(t);
   }
 
-  Armatura.register("popover", setup);
-  Armatura.popover = {
+  Cherrie.register("popover", setup);
+  Cherrie.popover = {
     open(idOrEl) { const a = get(idOrEl); if (a) a.open(); },
     close(idOrEl) { const a = get(idOrEl); if (a) a.close(); }
   };

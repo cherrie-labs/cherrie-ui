@@ -1,73 +1,73 @@
-/* SectionSummary — 이 화면의 절(ui-section)마다 몇 건인지 보이고, 누르면 그 절로 가는 목차 타일 줄.
+/* SectionSummary — 이 화면의 절(cherrie-section)마다 몇 건인지 보이고, 누르면 그 절로 가는 목차 타일 줄.
    타일은 <a href="#절id"> 라 이동은 브라우저가 한다. 상태 색은 라벨 앞 점 하나에만 켠다(옆줄 강조는 쓰지 않는다). */
 /* 열 수: 타일 수와 놓인 칸의 폭으로 정한다. 어느 폭에서도 마지막 줄에 타일 하나만 외따로 남지 않게 한다.
    한 칸은 148px 아래로 줄지 않으므로 칸 폭이 열 수의 상한을 정한다(308px 미만 1열 · 468px 미만 2열 · 628px 미만 3열 · 788px 미만 4열 · 그 위 5열).
    그 상한 안에서 마지막 줄이 하나로 끝나지 않는 열 수를 고르고(8개 → 4 × 2, 5개 → 5 / 3 + 2, 7개 → 4 + 3),
    어떤 열 수로도 하나가 남으면(두 열의 홀수 개, 세 열의 7·13개 …) 마지막 타일이 그 줄을 다 쓴다 */
-.ui-section-summary { container: ui-section-summary / inline-size; }
-.ui-section-summary__list {
+.cherrie-section-summary { container: cherrie-section-summary / inline-size; }
+.cherrie-section-summary__list {
   --_cols: 4;
-  display: grid; gap: var(--space-12);
+  display: grid; gap: var(--cherrie-space-12);
   grid-template-columns: repeat(var(--_cols), minmax(0, 1fr));
   margin: 0; padding: 0; list-style: none;
 }
 /* 넓은 칸(788px 이상, 다섯 열까지): 다섯 개까지 한 줄, 6·9개 세 열, 10개와 4로 나눠 하나 남는 13·17개 … 다섯 열, 나머지 네 열 */
-.ui-section-summary__list:has(> :last-child:nth-child(-n + 5)) { --_cols: 5; }
-.ui-section-summary__list:has(> :last-child:nth-child(4n + 9)) { --_cols: 5; }
-.ui-section-summary__list:has(> :last-child:nth-child(1)) { --_cols: 1; }
-.ui-section-summary__list:has(> :last-child:nth-child(2)) { --_cols: 2; }
-.ui-section-summary__list:has(> :last-child:nth-child(3)) { --_cols: 3; }
-.ui-section-summary__list:has(> :last-child:nth-child(4)) { --_cols: 4; }
-.ui-section-summary__list:has(> :last-child:nth-child(6)) { --_cols: 3; }
-.ui-section-summary__list:has(> :last-child:nth-child(9)) { --_cols: 3; }
-.ui-section-summary__list:has(> :last-child:nth-child(10)) { --_cols: 5; }
-.ui-section-summary__list:has(> :last-child:nth-child(20n + 21)) { --_cols: 3; }
+.cherrie-section-summary__list:has(> :last-child:nth-child(-n + 5)) { --_cols: 5; }
+.cherrie-section-summary__list:has(> :last-child:nth-child(4n + 9)) { --_cols: 5; }
+.cherrie-section-summary__list:has(> :last-child:nth-child(1)) { --_cols: 1; }
+.cherrie-section-summary__list:has(> :last-child:nth-child(2)) { --_cols: 2; }
+.cherrie-section-summary__list:has(> :last-child:nth-child(3)) { --_cols: 3; }
+.cherrie-section-summary__list:has(> :last-child:nth-child(4)) { --_cols: 4; }
+.cherrie-section-summary__list:has(> :last-child:nth-child(6)) { --_cols: 3; }
+.cherrie-section-summary__list:has(> :last-child:nth-child(9)) { --_cols: 3; }
+.cherrie-section-summary__list:has(> :last-child:nth-child(10)) { --_cols: 5; }
+.cherrie-section-summary__list:has(> :last-child:nth-child(20n + 21)) { --_cols: 3; }
 /* 네 열까지(628~788px): 다섯 열이던 것을 줄인다. 5개 → 3 + 2, 9·17·21개 … → 세 열, 10개 → 4 + 4 + 2. 13·25개 … 는 네 열에 마지막 타일이 줄을 다 쓴다 */
-@container ui-section-summary (max-width: 787.98px) {
-  .ui-section-summary__list:has(> :last-child:nth-child(5)), .ui-section-summary__list:has(> :last-child:nth-child(4n + 9)) { --_cols: 3; }
-  .ui-section-summary__list:has(> :last-child:nth-child(10)), .ui-section-summary__list:has(> :last-child:nth-child(12n + 13)) { --_cols: 4; }
-  .ui-section-summary__list > :last-child:nth-child(12n + 13) { grid-column: 1 / -1; }
+@container cherrie-section-summary (max-width: 787.98px) {
+  .cherrie-section-summary__list:has(> :last-child:nth-child(5)), .cherrie-section-summary__list:has(> :last-child:nth-child(4n + 9)) { --_cols: 3; }
+  .cherrie-section-summary__list:has(> :last-child:nth-child(10)), .cherrie-section-summary__list:has(> :last-child:nth-child(12n + 13)) { --_cols: 4; }
+  .cherrie-section-summary__list > :last-child:nth-child(12n + 13) { grid-column: 1 / -1; }
 }
 /* 세 열까지(468~628px): 4개 이상은 세 열. 3으로 나눠 하나 남는 짝수 개(4·10·16 …)는 두 열, 홀수 개(7·13 …)는 마지막 타일이 줄을 다 쓴다 */
-@container ui-section-summary (max-width: 627.98px) {
-  .ui-section-summary__list:has(> :last-child:nth-child(n + 4)) { --_cols: 3; }
-  .ui-section-summary__list:has(> :last-child:nth-child(6n + 4)) { --_cols: 2; }
-  .ui-section-summary__list > :last-child:nth-child(6n + 7) { grid-column: 1 / -1; }
+@container cherrie-section-summary (max-width: 627.98px) {
+  .cherrie-section-summary__list:has(> :last-child:nth-child(n + 4)) { --_cols: 3; }
+  .cherrie-section-summary__list:has(> :last-child:nth-child(6n + 4)) { --_cols: 2; }
+  .cherrie-section-summary__list > :last-child:nth-child(6n + 7) { grid-column: 1 / -1; }
 }
 /* 두 열(308~468px, 390px 휴대폰의 칸 358px): 홀수 개면 마지막 타일이 두 칸을 다 쓴다 */
-@container ui-section-summary (max-width: 467.98px) {
-  .ui-section-summary__list:has(> :last-child:nth-child(n + 2)) { --_cols: 2; }
-  .ui-section-summary__list > :last-child:nth-child(2n + 3) { grid-column: 1 / -1; }
+@container cherrie-section-summary (max-width: 467.98px) {
+  .cherrie-section-summary__list:has(> :last-child:nth-child(n + 2)) { --_cols: 2; }
+  .cherrie-section-summary__list > :last-child:nth-child(2n + 3) { grid-column: 1 / -1; }
 }
-@container ui-section-summary (max-width: 307.98px) {
-  .ui-section-summary__list:has(> :last-child:nth-child(n)) { --_cols: 1; }
+@container cherrie-section-summary (max-width: 307.98px) {
+  .cherrie-section-summary__list:has(> :last-child:nth-child(n)) { --_cols: 1; }
 }
-.ui-section-summary__item {
-  --_c: var(--text-3);
-  display: grid; align-content: start; gap: var(--space-4); height: 100%; padding: var(--space-12) var(--space-16);
-  border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface);
-  color: var(--text); text-decoration: none; cursor: pointer;
-  transition: border-color var(--duration-quick) var(--ease-smooth-out);
+.cherrie-section-summary__item {
+  --_c: var(--cherrie-text-3);
+  display: grid; align-content: start; gap: var(--cherrie-space-4); height: 100%; padding: var(--cherrie-space-12) var(--cherrie-space-16);
+  border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); background: var(--cherrie-surface);
+  color: var(--cherrie-text); text-decoration: none; cursor: pointer;
+  transition: border-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out);
 }
-@media (hover: hover) { .ui-section-summary__item:hover { border-color: var(--border-strong); } }
-.ui-section-summary__item:active { background: var(--surface-pressed); }
-.ui-section-summary__item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+@media (hover: hover) { .cherrie-section-summary__item:hover { border-color: var(--cherrie-border-strong); } }
+.cherrie-section-summary__item:active { background: var(--cherrie-surface-pressed); }
+.cherrie-section-summary__item:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; }
 /* 지금 보고 있는 절(제품이 aria-current 를 단다) */
-.ui-section-summary__item[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.ui-section-summary__count { font: 500 var(--type-heading-1-size)/var(--type-heading-1-line) var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--text); }
-.ui-section-summary__label { display: flex; align-items: flex-start; gap: var(--space-8); min-width: 0; word-break: keep-all; text-wrap: balance; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text-2); }
-.ui-section-summary__label::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: var(--radius-full); background: var(--_c); } /* 두 줄이 돼도 첫 줄 가운데 */
-.ui-section-summary__item--danger { --_c: var(--danger); }
-.ui-section-summary__item--warning { --_c: var(--warning); }
-.ui-section-summary__item--info { --_c: var(--info); }
-.ui-section-summary__item--success { --_c: var(--success); }
+.cherrie-section-summary__item[aria-current="true"] { border-color: var(--cherrie-accent); box-shadow: inset 0 0 0 1px var(--cherrie-accent); }
+.cherrie-section-summary__count { font: 500 var(--cherrie-type-heading-1-size)/var(--cherrie-type-heading-1-line) var(--cherrie-font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--cherrie-text); }
+.cherrie-section-summary__label { display: flex; align-items: flex-start; gap: var(--cherrie-space-8); min-width: 0; word-break: keep-all; text-wrap: balance; font: 400 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); color: var(--cherrie-text-2); }
+.cherrie-section-summary__label::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: var(--cherrie-radius-full); background: var(--_c); } /* 두 줄이 돼도 첫 줄 가운데 */
+.cherrie-section-summary__item--danger { --_c: var(--cherrie-danger); }
+.cherrie-section-summary__item--warning { --_c: var(--cherrie-warning); }
+.cherrie-section-summary__item--info { --_c: var(--cherrie-info); }
+.cherrie-section-summary__item--success { --_c: var(--cherrie-success); }
 /* 0건: 숫자를 흐리고 점을 속 빈 점으로. 볼 것이 있는 타일만 눈에 띈다 */
-.ui-section-summary__item--empty .ui-section-summary__count { color: var(--text-3); }
-.ui-section-summary__item--empty .ui-section-summary__label::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--_c); }
+.cherrie-section-summary__item--empty .cherrie-section-summary__count { color: var(--cherrie-text-3); }
+.cherrie-section-summary__item--empty .cherrie-section-summary__label::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--_c); }
 
 /* 타일을 눌러 절로 갈 때 미끄러지게(움직임 줄이기면 바로 간다). 스크롤 상자는 문서 또는 AppShell 본문이다 */
 @media (prefers-reduced-motion: no-preference) {
-  html:has(.ui-section-summary), .ui-app-shell__main:has(.ui-section-summary) { scroll-behavior: smooth; }
+  html:has(.cherrie-section-summary), .cherrie-app-shell__main:has(.cherrie-section-summary) { scroll-behavior: smooth; }
 }
 /* 도착한 절의 제목이 화면 맨 위에 붙거나 상단 막대에 가리지 않게 */
-.ui-section[id] { scroll-margin-top: var(--space-24); }
+.cherrie-section[id] { scroll-margin-top: var(--cherrie-space-24); }

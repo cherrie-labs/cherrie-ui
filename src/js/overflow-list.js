@@ -3,21 +3,21 @@
 (() => {
   const states = new WeakMap();
   let sequence = 0;
-  Armatura.register("overflow-list", root => {
-    const track = root.querySelector(".ui-overflow__track"), more = root.querySelector(".ui-overflow__more"), panel = root.querySelector(".ui-overflow__panel"), list = root.querySelector(".ui-overflow__panel-list");
+  Cherrie.register("overflow-list", root => {
+    const track = root.querySelector(".cherrie-overflow__track"), more = root.querySelector(".cherrie-overflow__more"), panel = root.querySelector(".cherrie-overflow__panel"), list = root.querySelector(".cherrie-overflow__panel-list");
     if (!track || !more || !panel || !list) return;
-    let items = [].slice.call(track.querySelectorAll(".ui-overflow__item")), frame;
-    if (!panel.id) panel.id = `ui-overflow-panel-${++sequence}`;
+    let items = [].slice.call(track.querySelectorAll(".cherrie-overflow__item")), frame;
+    if (!panel.id) panel.id = `cherrie-overflow-panel-${++sequence}`;
     more.setAttribute("aria-controls", panel.id); more.setAttribute("aria-expanded", "false"); more.setAttribute("aria-haspopup", "dialog");
     panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "나머지 항목"); panel.tabIndex = -1;
-    Armatura.float.to(panel, more); more.setAttribute("popovertarget", panel.id);
-    function isOpen() { return Armatura.float.isOpen(panel); }
+    Cherrie.float.to(panel, more); more.setAttribute("popovertarget", panel.id);
+    function isOpen() { return Cherrie.float.isOpen(panel); }
     function close(restore) {
       if (!isOpen()) return;
-      Armatura.float.hide(panel);
+      Cherrie.float.hide(panel);
       if (restore) more.focus();
     }
-    function open() { if (!more.hidden) Armatura.float.show(panel); }
+    function open() { if (!more.hidden) Cherrie.float.show(panel); }
     function toggle(e) {
       more.setAttribute("aria-expanded", e.newState === "open" ? "true" : "false");
       if (e.newState === "open") panel.focus();
@@ -25,11 +25,11 @@
     }
     function refresh() {
       items = items.filter(i => root.contains(i));
-      [].forEach.call(root.querySelectorAll(".ui-overflow__item"), i => { if (!items.includes(i)) items.push(i); });
-      const measure = document.createElement("div"); measure.className = "ui-overflow__measure ui-overflow__track"; measure.setAttribute("aria-hidden", "true"); measure.setAttribute("inert", "");
+      [].forEach.call(root.querySelectorAll(".cherrie-overflow__item"), i => { if (!items.includes(i)) items.push(i); });
+      const measure = document.createElement("div"); measure.className = "cherrie-overflow__measure cherrie-overflow__track"; measure.setAttribute("aria-hidden", "true"); measure.setAttribute("inert", "");
       const clones = items.map(i => { const c = i.cloneNode(true); c.removeAttribute("hidden"); measure.appendChild(c); return c; });
       const button = more.cloneNode(true); button.hidden = false; button.textContent = `+${items.length}`; measure.appendChild(button);
-      [].forEach.call(measure.querySelectorAll("[id]"), i => { i.removeAttribute("id"); }); [].forEach.call(measure.querySelectorAll("[data-ui]"), i => { i.removeAttribute("data-ui"); }); root.appendChild(measure);
+      [].forEach.call(measure.querySelectorAll("[id]"), i => { i.removeAttribute("id"); }); [].forEach.call(measure.querySelectorAll("[data-cherrie]"), i => { i.removeAttribute("data-cherrie"); }); root.appendChild(measure);
       const widths = clones.map(c => c.getBoundingClientRect().width);
       const trackStyle = getComputedStyle(track), buttonWidth = button.getBoundingClientRect().width, gap = parseFloat(trackStyle.columnGap) || 0, available = track.clientWidth - (parseFloat(trackStyle.paddingLeft) || 0) - (parseFloat(trackStyle.paddingRight) || 0);
       measure.remove();
@@ -48,7 +48,7 @@
       const remaining = items.length - count;
       more.hidden = remaining === 0; more.textContent = `+${remaining}`; more.setAttribute("aria-label", `항목 ${remaining}개 더 보기`);
       if (!remaining) close(false);
-      if (list.contains(active) && !isOpen()) more.hidden ? items[0] && items[0].querySelector(Armatura.focus.selector) && items[0].querySelector(Armatura.focus.selector).focus() : more.focus();
+      if (list.contains(active) && !isOpen()) more.hidden ? items[0] && items[0].querySelector(Cherrie.focus.selector) && items[0].querySelector(Cherrie.focus.selector).focus() : more.focus();
     }
     function focusout(e) { if (e.relatedTarget && !root.contains(e.relatedTarget)) close(false); }
     function schedule() { cancelAnimationFrame(frame); frame = requestAnimationFrame(refresh); }
@@ -59,6 +59,6 @@
     refresh(); states.set(root, { refresh, open, close() { close(true); } });
     return () => { cancelAnimationFrame(frame); resize.disconnect(); mutation.disconnect(); panel.removeEventListener("toggle", toggle); root.removeEventListener("focusout", focusout); states.delete(root); };
   });
-  Armatura.overflowList = {};
-  ["refresh", "open", "close"].forEach(method => { Armatura.overflowList[method] = root => { root = Armatura.byId(root); if (states.has(root)) states.get(root)[method](); }; });
+  Cherrie.overflowList = {};
+  ["refresh", "open", "close"].forEach(method => { Cherrie.overflowList[method] = root => { root = Cherrie.byId(root); if (states.has(root)) states.get(root)[method](); }; });
 })();

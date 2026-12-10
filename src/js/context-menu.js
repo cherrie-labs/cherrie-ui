@@ -1,8 +1,8 @@
 /* ContextMenu — 우클릭·메뉴 키·Shift+F10·터치 길게 누르기(500ms)로 포인터 자리에 여는 메뉴.
-   영역: <div data-ui="context-menu" data-context-menu="메뉴id">. 영역 안 어디서든 열리고, 어느 요소에서 열었는지는
-   가장 가까운 [data-context-target] (없으면 눌린 요소)가 ui-context-menu:select 의 detail.target 으로 간다.
-   메뉴: <div class="ui-menu ui-context-menu" id="…" role="menu" popover="manual"> 안에 Menu 의 항목을 쓴다. 최상위 층에 떠 잘리지 않는다.
-   하위 메뉴: <div class="ui-context-menu__sub"><button class="ui-menu__item" role="menuitem" aria-haspopup="menu" aria-controls="sub">…</button><div class="ui-menu ui-context-menu__submenu" id="sub" role="menu" hidden>…</div></div> */
+   영역: <div data-cherrie="context-menu" data-context-menu="메뉴id">. 영역 안 어디서든 열리고, 어느 요소에서 열었는지는
+   가장 가까운 [data-context-target] (없으면 눌린 요소)가 cherrie-context-menu:select 의 detail.target 으로 간다.
+   메뉴: <div class="cherrie-menu cherrie-context-menu" id="…" role="menu" popover="manual"> 안에 Menu 의 항목을 쓴다. 최상위 층에 떠 잘리지 않는다.
+   하위 메뉴: <div class="cherrie-context-menu__sub"><button class="cherrie-menu__item" role="menuitem" aria-haspopup="menu" aria-controls="sub">…</button><div class="cherrie-menu cherrie-context-menu__submenu" id="sub" role="menu" hidden>…</div></div> */
 (() => {
   const ITEM = '[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]';
   const LONG_PRESS = 500, MOVE_SLOP = 10, EDGE = 8;
@@ -14,7 +14,7 @@
   function isSub(item) { return item.getAttribute("aria-haspopup") === "menu"; }
 
   function setup(region) {
-    const menu = Armatura.byId(region.getAttribute("data-context-menu"));
+    const menu = Cherrie.byId(region.getAttribute("data-context-menu"));
     if (!menu) return null;
     let isOpen = false, target = null, returnTo = null, timer = 0, press = null, openedAt = 0, suppressClick = false;
     let openSub = null; // { item, sub }
@@ -26,8 +26,8 @@
     Array.prototype.forEach.call(menu.querySelectorAll(ITEM), it => { it.tabIndex = -1; });
     Array.prototype.forEach.call(menu.querySelectorAll('[role="menuitem"][aria-haspopup="menu"]'), it => {
       it.setAttribute("aria-expanded", "false");
-      if (!it.querySelector(".ui-context-menu__next") && Armatura.icon) {
-        const c = Armatura.icon("caret-right", { className: "ui-context-menu__next" });
+      if (!it.querySelector(".cherrie-context-menu__next") && Cherrie.icon) {
+        const c = Cherrie.icon("caret-right", { className: "cherrie-context-menu__next" });
         if (c) it.appendChild(c);
       }
     });
@@ -56,7 +56,7 @@
     }
 
     function showSub(item, focusFirst) {
-      const sub = Armatura.byId(item.getAttribute("aria-controls"));
+      const sub = Cherrie.byId(item.getAttribute("aria-controls"));
       if (!sub) return;
       if (openSub && openSub.item === item) { if (focusFirst) focusAt(sub, 0); return; }
       hideSub(false);
@@ -72,7 +72,7 @@
       const s = openSub;
       openSub = null;
       s.item.setAttribute("aria-expanded", "false");
-      Armatura.motion.leave(s.sub, () => { if (!openSub || openSub.sub !== s.sub) s.sub.hidden = true; });
+      Cherrie.motion.leave(s.sub, () => { if (!openSub || openSub.sub !== s.sub) s.sub.hidden = true; });
       if (returnFocus) s.item.focus();
     }
 
@@ -118,7 +118,7 @@
         });
       }
       const tgt = target;
-      region.dispatchEvent(new CustomEvent("ui-context-menu:select", {
+      region.dispatchEvent(new CustomEvent("cherrie-context-menu:select", {
         bubbles: true,
         detail: { item, value: item.getAttribute("data-value") || item.textContent.trim(), checked: item.getAttribute("aria-checked") === "true", target: tgt }
       }));
@@ -138,7 +138,7 @@
       const wasOpen = isOpen;
       if (!wasOpen) returnTo = document.activeElement;
       isOpen = true; current = api;
-      Armatura.float.show(menu);
+      Cherrie.float.show(menu);
       if (wasOpen) hideSub(false);
       place(x, y);
       openedAt = Date.now();
@@ -149,7 +149,7 @@
         window.addEventListener("blur", onWinChange);
       }
       if (viaKeyboard) focusAt(menu, 0); else menu.focus({ preventScroll: true });
-      region.dispatchEvent(new CustomEvent("ui-context-menu:open", { bubbles: true, detail: { target, x, y } }));
+      region.dispatchEvent(new CustomEvent("cherrie-context-menu:open", { bubbles: true, detail: { target, x, y } }));
     }
     function close(returnFocus) {
       if (!isOpen) return;
@@ -160,7 +160,7 @@
       window.removeEventListener("resize", onWinChange);
       window.removeEventListener("scroll", onWinChange, true);
       window.removeEventListener("blur", onWinChange);
-      Armatura.float.hide(menu);
+      Cherrie.float.hide(menu);
       if (returnFocus && returnTo && returnTo.focus && document.contains(returnTo)) returnTo.focus({ preventScroll: true });
     }
 
@@ -239,13 +239,13 @@
 
   const inst = new WeakMap();
   function get(idOrEl) {
-    const t = Armatura.byId(idOrEl);
-    if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
+    const t = Cherrie.byId(idOrEl);
+    if (t && !inst.get(t)) Cherrie.init(t.parentNode || document);
     return t && inst.get(t);
   }
 
-  Armatura.register("context-menu", setup);
-  Armatura.contextMenu = {
+  Cherrie.register("context-menu", setup);
+  Cherrie.contextMenu = {
     open(idOrEl, x, y, from) { const a = get(idOrEl); if (a) a.open(x, y, from, false); },
     close(idOrEl) { const a = get(idOrEl); if (a) a.close(true); }
   };

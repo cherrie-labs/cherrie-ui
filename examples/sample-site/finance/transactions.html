@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-density="regular" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="regular" data-cherrie-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,28 +15,28 @@
 <link rel="alternate" type="text/plain" href="../../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
-<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell" data-page="transactions" data-title="거래 내역">
-  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
-  <div class="ui-app-shell__grid">
-    <div class="ui-app-shell__side" data-shell="side"></div>
-    <header class="ui-app-shell__top" data-shell="top"></header>
-    <main class="ui-app-shell__main" id="main" tabindex="-1">
-      <div class="ui-page">
-        <header class="ui-page-header">
-          <div class="ui-page-header__row">
-            <h2 class="ui-page-header__title">거래 내역</h2>
-            <div class="ui-page-header__actions"><button type="button" class="ui-btn ui-btn--primary" id="open-add"><i class="ui-icon" data-icon="plus"></i>거래 추가</button></div>
+<body class="cherrie-root">
+<div class="cherrie-app-shell cherrie-app-shell--rail" data-cherrie="app-shell" data-page="transactions" data-title="거래 내역">
+  <a class="cherrie-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="cherrie-app-shell__grid">
+    <div class="cherrie-app-shell__side" data-shell="side"></div>
+    <header class="cherrie-app-shell__top" data-shell="top"></header>
+    <main class="cherrie-app-shell__main" id="main" tabindex="-1">
+      <div class="cherrie-page">
+        <header class="cherrie-page-header">
+          <div class="cherrie-page-header__row">
+            <h2 class="cherrie-page-header__title">거래 내역</h2>
+            <div class="cherrie-page-header__actions"><button type="button" class="cherrie-btn cherrie-btn--primary" id="open-add"><i class="cherrie-icon" data-icon="plus"></i>거래 추가</button></div>
           </div>
-          <p class="ui-page-header__desc">거래를 고르면 분류와 메모를 고치고 한 거래를 여러 분류로 나눕니다. 여러 건을 골라 분류를 한꺼번에 바꿀 수도 있습니다.</p>
+          <p class="cherrie-page-header__desc">거래를 고르면 분류와 메모를 고치고 한 거래를 여러 분류로 나눕니다. 여러 건을 골라 분류를 한꺼번에 바꿀 수도 있습니다.</p>
         </header>
         <div id="view">
-          <div class="ui-stack ui-stack--group" aria-hidden="true">
-            <div class="ui-grid ui-grid--2"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
-            <span class="ui-skeleton ui-skeleton--block"></span>
-            <span class="ui-skeleton ui-skeleton--block"></span>
+          <div class="cherrie-stack cherrie-stack--group" aria-hidden="true">
+            <div class="cherrie-grid cherrie-grid--2"><span class="cherrie-skeleton cherrie-skeleton--block"></span><span class="cherrie-skeleton cherrie-skeleton--block"></span></div>
+            <span class="cherrie-skeleton cherrie-skeleton--block"></span>
+            <span class="cherrie-skeleton cherrie-skeleton--block"></span>
           </div>
-          <span class="ui-sr-only">불러오는 중</span>
+          <span class="cherrie-sr-only">불러오는 중</span>
         </div>
       </div>
     </main>
@@ -44,133 +44,133 @@
 </div>
 
 <!-- 거래 고치기 서랍 -->
-<dialog class="ui-overlay ui-overlay--drawer" id="edit" data-ui="drawer" aria-labelledby="edit-title">
-  <form class="ui-drawer" id="edit-form" data-ui="field-validate" novalidate>
-    <div class="ui-drawer__head">
-      <h2 class="ui-drawer__title" id="edit-title">거래</h2>
-      <button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
+<dialog class="cherrie-overlay cherrie-overlay--drawer" id="edit" data-cherrie="drawer" aria-labelledby="edit-title">
+  <form class="cherrie-drawer" id="edit-form" data-cherrie="field-validate" novalidate>
+    <div class="cherrie-drawer__head">
+      <h2 class="cherrie-drawer__title" id="edit-title">거래</h2>
+      <button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
-    <div class="ui-drawer__body">
+    <div class="cherrie-drawer__body">
       <div class="app-detail">
-        <dl class="ui-metadata ui-metadata--horizontal" id="edit-meta"></dl>
-        <div class="ui-field">
-          <label class="ui-field__label" for="e-name">내용</label>
-          <input class="ui-input" id="e-name" required maxlength="60" data-error-missing="내용을 입력해 주세요. 가게 이름이나 무엇에 썼는지 적습니다.">
+        <dl class="cherrie-metadata cherrie-metadata--horizontal" id="edit-meta"></dl>
+        <div class="cherrie-field">
+          <label class="cherrie-field__label" for="e-name">내용</label>
+          <input class="cherrie-input" id="e-name" required maxlength="60" data-error-missing="내용을 입력해 주세요. 가게 이름이나 무엇에 썼는지 적습니다.">
         </div>
-        <div class="ui-field" id="e-cat-field">
-          <label class="ui-field__label" for="e-cat">분류</label>
-          <div class="ui-combobox" data-ui="combobox" data-name="cat" id="e-cat-root">
-            <div class="ui-combobox__control"><input class="ui-combobox__input" id="e-cat" type="text" placeholder="분류를 찾습니다" aria-describedby="e-cat-help"></div>
+        <div class="cherrie-field" id="e-cat-field">
+          <label class="cherrie-field__label" for="e-cat">분류</label>
+          <div class="cherrie-combobox" data-cherrie="combobox" data-name="cat" id="e-cat-root">
+            <div class="cherrie-combobox__control"><input class="cherrie-combobox__input" id="e-cat" type="text" placeholder="분류를 찾습니다" aria-describedby="e-cat-help"></div>
           </div>
-          <div class="ui-field__help" id="e-cat-help">나누면 분류는 나눈 줄에서 정합니다.</div>
+          <div class="cherrie-field__help" id="e-cat-help">나누면 분류는 나눈 줄에서 정합니다.</div>
         </div>
-        <div class="ui-field">
-          <label class="ui-field__label" for="e-memo">메모 <span class="ui-field__opt">(선택)</span></label>
-          <textarea class="ui-input" id="e-memo" rows="3" maxlength="200" aria-describedby="e-memo-c"></textarea>
-          <div class="ui-field__count" id="e-memo-c">0 / 200</div>
+        <div class="cherrie-field">
+          <label class="cherrie-field__label" for="e-memo">메모 <span class="cherrie-field__opt">(선택)</span></label>
+          <textarea class="cherrie-input" id="e-memo" rows="3" maxlength="200" aria-describedby="e-memo-c"></textarea>
+          <div class="cherrie-field__count" id="e-memo-c">0 / 200</div>
         </div>
-        <section class="ui-section" aria-labelledby="split-t">
-          <div class="ui-section__header">
-            <div class="ui-section__heading">
-              <div class="ui-section__titleline"><h3 class="ui-section__title" id="split-t">나누기</h3></div>
-              <p class="ui-section__desc" id="split-desc">한 번에 결제한 돈을 여러 분류로 나눕니다. 나눈 금액의 합은 결제 금액과 같아야 합니다.</p>
+        <section class="cherrie-section" aria-labelledby="split-t">
+          <div class="cherrie-section__header">
+            <div class="cherrie-section__heading">
+              <div class="cherrie-section__titleline"><h3 class="cherrie-section__title" id="split-t">나누기</h3></div>
+              <p class="cherrie-section__desc" id="split-desc">한 번에 결제한 돈을 여러 분류로 나눕니다. 나눈 금액의 합은 결제 금액과 같아야 합니다.</p>
             </div>
-            <div class="ui-section__actions"><button type="button" class="ui-btn ui-btn--secondary" id="split-toggle">나누기</button></div>
+            <div class="cherrie-section__actions"><button type="button" class="cherrie-btn cherrie-btn--secondary" id="split-toggle">나누기</button></div>
           </div>
-          <!-- ui-stack 은 hidden 속성을 이기므로(README 결함 표) 숨김은 바깥 div 가 맡는다 -->
-          <div id="split-box" hidden><div class="ui-stack ui-stack--group">
+          <!-- cherrie-stack 은 hidden 속성을 이기므로(README 결함 표) 숨김은 바깥 div 가 맡는다 -->
+          <div id="split-box" hidden><div class="cherrie-stack cherrie-stack--group">
             <div class="app-split" data-split="0">
-              <div class="ui-field"><label class="ui-field__label" for="sp0-cat">분류 1</label><div class="ui-select-wrap"><select class="ui-select" id="sp0-cat"></select><i class="ui-icon" data-icon="caret-down"></i></div></div>
-              <div class="ui-field"><label class="ui-field__label" for="sp0-amt">금액 1</label><div class="ui-number-input ui-number-input--block" data-ui="number-input" data-min="0" data-step="100" data-unit="원" id="sp0-root"><input class="ui-number-input__input" id="sp0-amt" type="text"></div></div>
+              <div class="cherrie-field"><label class="cherrie-field__label" for="sp0-cat">분류 1</label><div class="cherrie-select-wrap"><select class="cherrie-select" id="sp0-cat"></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
+              <div class="cherrie-field"><label class="cherrie-field__label" for="sp0-amt">금액 1</label><div class="cherrie-number-input cherrie-number-input--block" data-cherrie="number-input" data-min="0" data-step="100" data-unit="원" id="sp0-root"><input class="cherrie-number-input__input" id="sp0-amt" type="text"></div></div>
             </div>
             <div class="app-split" data-split="1">
-              <div class="ui-field"><label class="ui-field__label" for="sp1-cat">분류 2</label><div class="ui-select-wrap"><select class="ui-select" id="sp1-cat"></select><i class="ui-icon" data-icon="caret-down"></i></div></div>
-              <div class="ui-field"><label class="ui-field__label" for="sp1-amt">금액 2</label><div class="ui-number-input ui-number-input--block" data-ui="number-input" data-min="0" data-step="100" data-unit="원" id="sp1-root"><input class="ui-number-input__input" id="sp1-amt" type="text"></div></div>
+              <div class="cherrie-field"><label class="cherrie-field__label" for="sp1-cat">분류 2</label><div class="cherrie-select-wrap"><select class="cherrie-select" id="sp1-cat"></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
+              <div class="cherrie-field"><label class="cherrie-field__label" for="sp1-amt">금액 2</label><div class="cherrie-number-input cherrie-number-input--block" data-cherrie="number-input" data-min="0" data-step="100" data-unit="원" id="sp1-root"><input class="cherrie-number-input__input" id="sp1-amt" type="text"></div></div>
             </div>
             <div class="app-split" data-split="2" hidden>
-              <div class="ui-field"><label class="ui-field__label" for="sp2-cat">분류 3</label><div class="ui-select-wrap"><select class="ui-select" id="sp2-cat"></select><i class="ui-icon" data-icon="caret-down"></i></div></div>
-              <div class="ui-field"><label class="ui-field__label" for="sp2-amt">금액 3</label><div class="ui-number-input ui-number-input--block" data-ui="number-input" data-min="0" data-step="100" data-unit="원" id="sp2-root"><input class="ui-number-input__input" id="sp2-amt" type="text"></div></div>
+              <div class="cherrie-field"><label class="cherrie-field__label" for="sp2-cat">분류 3</label><div class="cherrie-select-wrap"><select class="cherrie-select" id="sp2-cat"></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
+              <div class="cherrie-field"><label class="cherrie-field__label" for="sp2-amt">금액 3</label><div class="cherrie-number-input cherrie-number-input--block" data-cherrie="number-input" data-min="0" data-step="100" data-unit="원" id="sp2-root"><input class="cherrie-number-input__input" id="sp2-amt" type="text"></div></div>
             </div>
-            <div class="ui-cluster ui-cluster--16"><button type="button" class="ui-btn ui-btn--text" id="split-add"><i class="ui-icon" data-icon="plus"></i>줄 더하기</button><button type="button" class="ui-btn ui-btn--text" id="split-remove" hidden><i class="ui-icon" data-icon="trash"></i>셋째 줄 지우기</button></div>
-            <p class="ui-text" id="split-left" role="status"></p>
+            <div class="cherrie-cluster cherrie-cluster--16"><button type="button" class="cherrie-btn cherrie-btn--text" id="split-add"><i class="cherrie-icon" data-icon="plus"></i>줄 더하기</button><button type="button" class="cherrie-btn cherrie-btn--text" id="split-remove" hidden><i class="cherrie-icon" data-icon="trash"></i>셋째 줄 지우기</button></div>
+            <p class="cherrie-text" id="split-left" role="status"></p>
           </div></div>
         </section>
       </div>
     </div>
-    <div class="ui-drawer__foot">
-      <button type="button" class="ui-btn ui-btn--secondary" data-ui-close>취소</button>
-      <button type="submit" class="ui-btn ui-btn--primary">저장</button>
+    <div class="cherrie-drawer__foot">
+      <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close>취소</button>
+      <button type="submit" class="cherrie-btn cherrie-btn--primary">저장</button>
     </div>
   </form>
 </dialog>
 
 <!-- 거래 추가 -->
-<dialog class="ui-overlay ui-overlay--sheet" id="add" data-ui="dialog" aria-labelledby="add-t">
-  <form class="ui-dialog" id="add-form" data-ui="field-validate" novalidate>
-    <div class="ui-dialog__head">
-      <h2 class="ui-dialog__title" id="add-t">거래 추가</h2>
-      <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+<dialog class="cherrie-overlay cherrie-overlay--sheet" id="add" data-cherrie="dialog" aria-labelledby="add-t">
+  <form class="cherrie-dialog" id="add-form" data-cherrie="field-validate" novalidate>
+    <div class="cherrie-dialog__head">
+      <h2 class="cherrie-dialog__title" id="add-t">거래 추가</h2>
+      <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
-    <div class="ui-dialog__body">
-      <div class="ui-stack ui-stack--group">
-        <div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="거래 종류" id="a-kind">
-          <span class="ui-segmented__thumb" aria-hidden="true"></span>
-          <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="a-kind" value="expense" checked><span>지출</span></label>
-          <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="a-kind" value="income"><span>수입</span></label>
+    <div class="cherrie-dialog__body">
+      <div class="cherrie-stack cherrie-stack--group">
+        <div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="거래 종류" id="a-kind">
+          <span class="cherrie-segmented__thumb" aria-hidden="true"></span>
+          <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="a-kind" value="expense" checked><span>지출</span></label>
+          <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="a-kind" value="income"><span>수입</span></label>
         </div>
-        <div class="ui-field ui-date-input" data-ui="date-input" data-name="date" id="a-date-root" data-quick="today,yesterday">
-          <label class="ui-field__label" for="a-date">날짜</label>
-          <input class="ui-input" id="a-date" placeholder="YYYY-MM-DD" required data-error-missing="날짜를 입력해 주세요.">
+        <div class="cherrie-field cherrie-date-input" data-cherrie="date-input" data-name="date" id="a-date-root" data-quick="today,yesterday">
+          <label class="cherrie-field__label" for="a-date">날짜</label>
+          <input class="cherrie-input" id="a-date" placeholder="YYYY-MM-DD" required data-error-missing="날짜를 입력해 주세요.">
         </div>
-        <div class="ui-field">
-          <label class="ui-field__label" for="a-name">내용</label>
-          <input class="ui-input" id="a-name" required maxlength="60" placeholder="예: 동네 마트" data-error-missing="내용을 입력해 주세요. 가게 이름이나 무엇에 썼는지 적습니다.">
+        <div class="cherrie-field">
+          <label class="cherrie-field__label" for="a-name">내용</label>
+          <input class="cherrie-input" id="a-name" required maxlength="60" placeholder="예: 동네 마트" data-error-missing="내용을 입력해 주세요. 가게 이름이나 무엇에 썼는지 적습니다.">
         </div>
-        <div class="ui-field">
-          <label class="ui-field__label" for="a-amt">금액</label>
-          <div class="ui-number-input" data-ui="number-input" data-min="1" data-max="1000000000" data-step="1000" data-unit="원" id="a-amt-root" data-range-error="1원 이상 10억 원 이하로 입력해 주세요.">
-            <input class="ui-number-input__input" id="a-amt" type="text" required aria-describedby="a-amt-help" data-error-missing="금액을 입력해 주세요.">
+        <div class="cherrie-field">
+          <label class="cherrie-field__label" for="a-amt">금액</label>
+          <div class="cherrie-number-input" data-cherrie="number-input" data-min="1" data-max="1000000000" data-step="1000" data-unit="원" id="a-amt-root" data-range-error="1원 이상 10억 원 이하로 입력해 주세요.">
+            <input class="cherrie-number-input__input" id="a-amt" type="text" required aria-describedby="a-amt-help" data-error-missing="금액을 입력해 주세요.">
           </div>
-          <div class="ui-field__help" id="a-amt-help">1원부터 10억 원까지 적습니다. 환불은 거래를 고칠 때 넣습니다.</div>
+          <div class="cherrie-field__help" id="a-amt-help">1원부터 10억 원까지 적습니다. 환불은 거래를 고칠 때 넣습니다.</div>
         </div>
-        <div class="ui-form-layout__row">
-          <div class="ui-field">
-            <label class="ui-field__label" for="a-cat">분류</label>
-            <div class="ui-select-wrap"><select class="ui-select" id="a-cat"></select><i class="ui-icon" data-icon="caret-down"></i></div>
+        <div class="cherrie-form-layout__row">
+          <div class="cherrie-field">
+            <label class="cherrie-field__label" for="a-cat">분류</label>
+            <div class="cherrie-select-wrap"><select class="cherrie-select" id="a-cat"></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
           </div>
-          <div class="ui-field">
-            <label class="ui-field__label" for="a-pay">결제 수단</label>
-            <div class="ui-select-wrap"><select class="ui-select" id="a-pay"></select><i class="ui-icon" data-icon="caret-down"></i></div>
+          <div class="cherrie-field">
+            <label class="cherrie-field__label" for="a-pay">결제 수단</label>
+            <div class="cherrie-select-wrap"><select class="cherrie-select" id="a-pay"></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
           </div>
         </div>
       </div>
     </div>
-    <div class="ui-dialog__foot">
-      <button type="button" class="ui-btn ui-btn--secondary" data-ui-close>취소</button>
-      <button type="submit" class="ui-btn ui-btn--primary">추가</button>
+    <div class="cherrie-dialog__foot">
+      <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close>취소</button>
+      <button type="submit" class="cherrie-btn cherrie-btn--primary">추가</button>
     </div>
   </form>
 </dialog>
 
 <!-- 고른 거래 분류 바꾸기 -->
-<dialog class="ui-overlay ui-overlay--sheet" id="recat" data-ui="dialog" aria-labelledby="recat-t" aria-describedby="recat-d">
-  <form class="ui-dialog" id="recat-form">
-    <div class="ui-dialog__head">
-      <h2 class="ui-dialog__title" id="recat-t">분류 바꾸기</h2>
-      <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+<dialog class="cherrie-overlay cherrie-overlay--sheet" id="recat" data-cherrie="dialog" aria-labelledby="recat-t" aria-describedby="recat-d">
+  <form class="cherrie-dialog" id="recat-form">
+    <div class="cherrie-dialog__head">
+      <h2 class="cherrie-dialog__title" id="recat-t">분류 바꾸기</h2>
+      <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
-    <div class="ui-dialog__body">
-      <div class="ui-stack ui-stack--group">
-        <p class="ui-text" id="recat-d"></p>
-        <div class="ui-field">
-          <label class="ui-field__label" for="recat-cat">새 분류</label>
-          <div class="ui-select-wrap"><select class="ui-select" id="recat-cat"></select><i class="ui-icon" data-icon="caret-down"></i></div>
+    <div class="cherrie-dialog__body">
+      <div class="cherrie-stack cherrie-stack--group">
+        <p class="cherrie-text" id="recat-d"></p>
+        <div class="cherrie-field">
+          <label class="cherrie-field__label" for="recat-cat">새 분류</label>
+          <div class="cherrie-select-wrap"><select class="cherrie-select" id="recat-cat"></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
         </div>
       </div>
     </div>
-    <div class="ui-dialog__foot">
-      <button type="button" class="ui-btn ui-btn--secondary" data-ui-close>취소</button>
-      <button type="submit" class="ui-btn ui-btn--primary" id="recat-go">분류 바꾸기</button>
+    <div class="cherrie-dialog__foot">
+      <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close>취소</button>
+      <button type="submit" class="cherrie-btn cherrie-btn--primary" id="recat-go">분류 바꾸기</button>
     </div>
   </form>
 </dialog>
@@ -186,7 +186,7 @@
 <script src="assets/app.js"></script>
 <script>
 App.boot((data, view, m) => {
-  const F = Armatura.format, H = FinanceData.helpers, C = FinanceCatalog, esc = App.esc, NOW = data.NOW;
+  const F = Cherrie.format, H = FinanceData.helpers, C = FinanceCatalog, esc = App.esc, NOW = data.NOW;
   let txs = data.transactions.slice();
   const catsOf = kind => C.CATEGORIES.filter(c => c.kind === kind).map(c => c.name);
   const KIND_LABEL = { expense: "지출", income: "수입", saving: "저축", transfer: "이체" };
@@ -196,7 +196,7 @@ App.boot((data, view, m) => {
 
   if (!txs.length) {
     view.innerHTML = App.emptyState({ icon: "receipt", title: "아직 적은 거래가 없습니다", text: "거래를 추가하면 날짜순으로 쌓이고, 분류와 기간으로 거를 수 있습니다.",
-      action: '<button type="button" class="ui-btn ui-btn--primary" id="empty-add"><i class="ui-icon" data-icon="plus"></i>첫 거래 추가</button>' });
+      action: '<button type="button" class="cherrie-btn cherrie-btn--primary" id="empty-add"><i class="cherrie-icon" data-icon="plus"></i>첫 거래 추가</button>' });
     document.getElementById("empty-add").addEventListener("click", openAdd);
     setupAdd();
     if (App.params.get("add")) openAdd();
@@ -226,7 +226,7 @@ App.boot((data, view, m) => {
 
   function row(t) {
     const sub = t.fx ? `${F.currency(t.fx.amount, t.fx.currency)} · 환율 ${F.number(t.fx.rate, { decimals: 2 })}원` : t.memo;
-    return `<tr data-key="${t.id}"><td class="ui-table__select">${App.check(`${t.name} 고르기`)}</td><td data-col="at" data-value="${t.ts}"><span class="ui-table__nowrap">${F.date(t.ts, "short")}</span><span class="ui-table__sub ui-table__nowrap">${F.date(t.ts, "time")}</span></td><td class="ui-table__primary" data-col="name" data-value="${esc(`${t.name} ${t.memo}`)}"><span class="ui-table__primary ui-table__truncate">${esc(t.name)}</span>${sub ? `<span class="ui-table__sub ui-table__truncate">${esc(sub)}</span>` : ""}<span class="app-narrow">${t.splits ? t.splits.map(s => App.tag(s.cat)).join("") : App.tag(t.cat)}<span class="ui-table__nowrap app-narrow__amount">${App.signed(t.flow)}</span></span></td><td class="app-wide ui-table__nowrap" data-col="cat" data-value="${esc(t.splits ? t.splits.map(s => s.cat).join(" ") : t.cat)}"><span class="ui-tag-group">${t.splits ? t.splits.map(s => App.tag(s.cat)).join("") : App.tag(t.cat)}</span></td><td class="app-wide" data-col="pay" data-value="${esc(t.pay)}"><span class="ui-table__nowrap">${esc(t.pay)}</span></td><td class="ui-table__num app-wide" data-col="amount" data-value="${t.flow}"><span class="ui-table__nowrap">${App.signed(t.flow)}</span><span class="ui-table__sub">${App.flowWord(t)}</span></td></tr>`;
+    return `<tr data-key="${t.id}"><td class="cherrie-table__select">${App.check(`${t.name} 고르기`)}</td><td data-col="at" data-value="${t.ts}"><span class="cherrie-table__nowrap">${F.date(t.ts, "short")}</span><span class="cherrie-table__sub cherrie-table__nowrap">${F.date(t.ts, "time")}</span></td><td class="cherrie-table__primary" data-col="name" data-value="${esc(`${t.name} ${t.memo}`)}"><span class="cherrie-table__primary cherrie-table__truncate">${esc(t.name)}</span>${sub ? `<span class="cherrie-table__sub cherrie-table__truncate">${esc(sub)}</span>` : ""}<span class="app-narrow">${t.splits ? t.splits.map(s => App.tag(s.cat)).join("") : App.tag(t.cat)}<span class="cherrie-table__nowrap app-narrow__amount">${App.signed(t.flow)}</span></span></td><td class="app-wide cherrie-table__nowrap" data-col="cat" data-value="${esc(t.splits ? t.splits.map(s => s.cat).join(" ") : t.cat)}"><span class="cherrie-tag-group">${t.splits ? t.splits.map(s => App.tag(s.cat)).join("") : App.tag(t.cat)}</span></td><td class="app-wide" data-col="pay" data-value="${esc(t.pay)}"><span class="cherrie-table__nowrap">${esc(t.pay)}</span></td><td class="cherrie-table__num app-wide" data-col="amount" data-value="${t.flow}"><span class="cherrie-table__nowrap">${App.signed(t.flow)}</span><span class="cherrie-table__sub">${App.flowWord(t)}</span></td></tr>`;
   }
 
   const allCats = C.CATEGORIES.map(c => ({
@@ -237,7 +237,7 @@ App.boot((data, view, m) => {
   let counts = { all: 0, expense: 0, income: 0, other: 0 };
 
   view.innerHTML =
-    `<div class="ui-stack ui-stack--group"><div class="app-filters"><div class="ui-field ui-date-range-input" data-ui="date-range-input" id="range" data-name-start="from" data-name-end="to" data-start="${filter.from}" data-end="${filter.to}" data-max="${today}" data-min="2026-01-01"><span class="ui-field__label">기간</span><div class="ui-field__help">2026년 1월 1일부터 오늘까지 볼 수 있습니다.</div></div><div class="ui-field"><label class="ui-field__label" for="f-cat">분류</label><div class="ui-multi-select" data-ui="multi-select" data-name="cat" data-max-visible="3" id="f-cat-root"><div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="f-cat" type="text" placeholder="모든 분류" aria-describedby="f-cat-help"></div></div></div><div class="ui-field__help" id="f-cat-help">여럿 고르면 그중 하나에 든 거래를 봅니다.</div></div></div><p class="ui-text ui-text--sm ui-text--meta" id="sum" role="status" aria-live="polite"></p><div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="거래 종류" id="kinds"><span class="ui-segmented__thumb" aria-hidden="true"></span>${[["all", "전체"], ["expense", "지출"], ["income", "수입"], ["other", "저축·이체"]].map(k => `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="kind" value="${k[0]}"${k[0] === filter.kind ? " checked" : ""}><span>${k[1]} <span data-kind-count="${k[0]}"></span></span></label>`).join("")}</div><div class="ui-datatable" id="txs" data-ui="datatable" data-size="50" data-row-open><div class="ui-datatable__head"><div class="ui-datatable__toolbar"><div class="ui-input-wrap ui-datatable__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="내용·메모·결제 수단으로 찾기" aria-label="거래 검색"></div></div><div class="ui-datatable__bulk" role="group" aria-label="고른 거래 일괄 동작"><span class="ui-datatable__count"><span data-dt="count">0</span>건 고름</span><div class="ui-datatable__bulk-actions"><button type="button" class="ui-btn ui-btn--text" data-action="recat">분류 바꾸기</button><button type="button" class="ui-btn ui-btn--text" data-action="export">CSV로 받기</button></div><button type="button" class="ui-btn ui-btn--text ui-datatable__bulk-end" data-dt="clear">고르기 해제</button></div></div><div class="ui-table-wrap ui-table-wrap--scroll" style="--_max: 64vh"><table class="ui-table ui-table--compact"><caption class="ui-sr-only">거래 목록</caption><thead><tr><th scope="col" class="ui-table__select">${App.check("이 쪽의 거래 모두 고르기")}</th><th scope="col" data-col="at" data-type="date" aria-sort="descending">날짜</th><th scope="col" class="ui-table__primary" data-col="name" data-type="text" aria-sort="none">내용</th><th scope="col" data-col="cat" data-type="text" aria-sort="none" class="app-wide">분류</th><th scope="col" data-col="pay" data-type="text" aria-sort="none" class="app-wide">결제 수단</th><th scope="col" class="ui-table__num app-wide" data-col="amount" data-type="number" aria-sort="none" data-narrow="end">금액</th></tr></thead><tbody></tbody></table></div><div class="ui-datatable__foot"><span class="ui-datatable__range" data-dt="range"></span><div class="ui-datatable__foot-end"><label class="ui-datatable__size">쪽당 <span class="ui-select-wrap"><select class="ui-select ui-select--sm" data-dt="size" aria-label="쪽당 개수"><option value="20">20개</option><option value="50" selected>50개</option><option value="100">100개</option></select><i class="ui-icon" data-icon="caret-down"></i></span></label><nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div><div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div></div></div>`;
+    `<div class="cherrie-stack cherrie-stack--group"><div class="app-filters"><div class="cherrie-field cherrie-date-range-input" data-cherrie="date-range-input" id="range" data-name-start="from" data-name-end="to" data-start="${filter.from}" data-end="${filter.to}" data-max="${today}" data-min="2026-01-01"><span class="cherrie-field__label">기간</span><div class="cherrie-field__help">2026년 1월 1일부터 오늘까지 볼 수 있습니다.</div></div><div class="cherrie-field"><label class="cherrie-field__label" for="f-cat">분류</label><div class="cherrie-multi-select" data-cherrie="multi-select" data-name="cat" data-max-visible="3" id="f-cat-root"><div class="cherrie-multi-select__control"><div class="cherrie-multi-select__tags"><input class="cherrie-multi-select__input" id="f-cat" type="text" placeholder="모든 분류" aria-describedby="f-cat-help"></div></div></div><div class="cherrie-field__help" id="f-cat-help">여럿 고르면 그중 하나에 든 거래를 봅니다.</div></div></div><p class="cherrie-text cherrie-text--sm cherrie-text--meta" id="sum" role="status" aria-live="polite"></p><div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="거래 종류" id="kinds"><span class="cherrie-segmented__thumb" aria-hidden="true"></span>${[["all", "전체"], ["expense", "지출"], ["income", "수입"], ["other", "저축·이체"]].map(k => `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="kind" value="${k[0]}"${k[0] === filter.kind ? " checked" : ""}><span>${k[1]} <span data-kind-count="${k[0]}"></span></span></label>`).join("")}</div><div class="cherrie-datatable" id="txs" data-cherrie="datatable" data-size="50" data-row-open><div class="cherrie-datatable__head"><div class="cherrie-datatable__toolbar"><div class="cherrie-input-wrap cherrie-datatable__search"><i class="cherrie-icon" data-icon="magnifying-glass"></i><input class="cherrie-input cherrie-input--sm" type="search" data-dt="search" placeholder="내용·메모·결제 수단으로 찾기" aria-label="거래 검색"></div></div><div class="cherrie-datatable__bulk" role="group" aria-label="고른 거래 일괄 동작"><span class="cherrie-datatable__count"><span data-dt="count">0</span>건 고름</span><div class="cherrie-datatable__bulk-actions"><button type="button" class="cherrie-btn cherrie-btn--text" data-action="recat">분류 바꾸기</button><button type="button" class="cherrie-btn cherrie-btn--text" data-action="export">CSV로 받기</button></div><button type="button" class="cherrie-btn cherrie-btn--text cherrie-datatable__bulk-end" data-dt="clear">고르기 해제</button></div></div><div class="cherrie-table-wrap cherrie-table-wrap--scroll" style="--_max: 64vh"><table class="cherrie-table cherrie-table--compact"><caption class="cherrie-sr-only">거래 목록</caption><thead><tr><th scope="col" class="cherrie-table__select">${App.check("이 쪽의 거래 모두 고르기")}</th><th scope="col" data-col="at" data-type="date" aria-sort="descending">날짜</th><th scope="col" class="cherrie-table__primary" data-col="name" data-type="text" aria-sort="none">내용</th><th scope="col" data-col="cat" data-type="text" aria-sort="none" class="app-wide">분류</th><th scope="col" data-col="pay" data-type="text" aria-sort="none" class="app-wide">결제 수단</th><th scope="col" class="cherrie-table__num app-wide" data-col="amount" data-type="number" aria-sort="none" data-narrow="end">금액</th></tr></thead><tbody></tbody></table></div><div class="cherrie-datatable__foot"><span class="cherrie-datatable__range" data-dt="range"></span><div class="cherrie-datatable__foot-end"><label class="cherrie-datatable__size">쪽당 <span class="cherrie-select-wrap"><select class="cherrie-select cherrie-select--sm" data-dt="size" aria-label="쪽당 개수"><option value="20">20개</option><option value="50" selected>50개</option><option value="100">100개</option></select><i class="cherrie-icon" data-icon="caret-down"></i></span></label><nav class="cherrie-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div><div class="cherrie-sr-only" role="status" aria-live="polite" data-dt="live"></div></div></div>`;
 
   const table = document.getElementById("txs");
   function byId(id) { for (let i = 0; i < txs.length; i++) if (txs[i].id === id) return txs[i]; return null; }
@@ -249,17 +249,17 @@ App.boot((data, view, m) => {
     Object.keys(counts).forEach(k => { const el = document.querySelector(`[data-kind-count="${k}"]`); if (el) el.textContent = F.number(counts[k]); });
     const list = txs.filter(inFilter);
     const T = H.totals(list);
-    /* 메타 줄(ui-text--meta): 항목마다 span. 줄 끝에 「·」가 매달리지 않는다 */
+    /* 메타 줄(cherrie-text--meta): 항목마다 span. 줄 끝에 「·」가 매달리지 않는다 */
     /* 날짜는 주소에서 온 글이라 textContent 로 넣는다 */
     const item = text => { const el = document.createElement("span"); el.textContent = text; return el; };
     document.getElementById("sum").replaceChildren(...[`${filter.from} ~ ${filter.to}`, `${F.number(list.length)}건`, `지출 ${App.won(T.expense)}`, `수입 ${App.won(T.income)}`].concat(T.saving ? [`저축 ${App.won(T.saving)}`] : []).map(item));
-    Armatura.datatable.setRows(table, list.map(row).join(""));
+    Cherrie.datatable.setRows(table, list.map(row).join(""));
   }
 
   /* 컴포넌트가 행동을 붙인 뒤에 값을 넣는다 */
   requestAnimationFrame(() => {
-    Armatura.multiSelect.setOptions("f-cat-root", allCats);
-    if (filter.cats.length) Armatura.multiSelect.setValue("f-cat-root", filter.cats);
+    Cherrie.multiSelect.setOptions("f-cat-root", allCats);
+    if (filter.cats.length) Cherrie.multiSelect.setValue("f-cat-root", filter.cats);
     refresh();
     setupAdd();
     const want = App.params.get("open");
@@ -272,12 +272,12 @@ App.boot((data, view, m) => {
     if (App.params.get("add")) openAdd();
   });
 
-  document.getElementById("range").addEventListener("ui-date-range-input:change", e => {
+  document.getElementById("range").addEventListener("cherrie-date-range-input:change", e => {
     if (!e.detail.start || !e.detail.end) return;
     filter.from = e.detail.start; filter.to = e.detail.end; refresh();
   });
-  document.getElementById("f-cat-root").addEventListener("ui-multi-select:change", e => { filter.cats = e.detail.values; refresh(); });
-  document.getElementById("kinds").addEventListener("ui-segmented:change", e => { filter.kind = e.detail.value; refresh(); });
+  document.getElementById("f-cat-root").addEventListener("cherrie-multi-select:change", e => { filter.cats = e.detail.values; refresh(); });
+  document.getElementById("kinds").addEventListener("cherrie-segmented:change", e => { filter.kind = e.detail.value; refresh(); });
 
   /* ── 고치기 서랍 ── */
   let current = null, splitOn = false, splitRows = 2;
@@ -285,14 +285,14 @@ App.boot((data, view, m) => {
   function catOptions(sel, kind, value) {
     sel.innerHTML = catsOf(kind).map(c => `<option${c === value ? " selected" : ""}>${esc(c)}</option>`).join("");
   }
-  function meta(k, v) { return `<div class="ui-metadata__item"><dt>${esc(k)}</dt><dd>${v}</dd></div>`; }
+  function meta(k, v) { return `<div class="cherrie-metadata__item"><dt>${esc(k)}</dt><dd>${v}</dd></div>`; }
   function openEdit(id) {
     const t = byId(id);
     if (!t) return;
     current = t.id;
     document.getElementById("edit-title").textContent = t.name;
     document.getElementById("edit-meta").innerHTML =
-      meta("금액", `<span class="ui-table__nowrap">${App.signed(t.flow)}</span> ${App.flowWord(t)}`) +
+      meta("금액", `<span class="cherrie-table__nowrap">${App.signed(t.flow)}</span> ${App.flowWord(t)}`) +
       (t.fx ? meta("외화", `${F.currency(t.fx.amount, t.fx.currency)} · 환율 ${F.number(t.fx.rate, { decimals: 2 })}원`) : "") +
       meta("날짜", F.date(t.ts, "full")) + meta("결제 수단", esc(t.pay)) + meta("쓴 사람", esc(data.household.members[t.who] || "")) +
       (t.fixed ? meta("반복", "매달 같은 날") : "");
@@ -300,19 +300,19 @@ App.boot((data, view, m) => {
     const memo = document.getElementById("e-memo");
     memo.value = t.memo || "";
     document.getElementById("e-memo-c").textContent = `${memo.value.length} / 200`;
-    Armatura.combobox.setOptions("e-cat-root", catsOf(t.kind).map(c => ({
+    Cherrie.combobox.setOptions("e-cat-root", catsOf(t.kind).map(c => ({
       value: c,
       label: c
     })));
-    Armatura.combobox.setValue("e-cat-root", t.cat, t.cat);
+    Cherrie.combobox.setValue("e-cat-root", t.cat, t.cat);
     /* 나누기는 나간 지출만 */
     const can = t.kind === "expense" && t.flow < 0;
     document.getElementById("split-toggle").hidden = !can;
     document.getElementById("split-desc").textContent = can ? `한 번에 결제한 돈을 여러 분류로 나눕니다. 나눈 금액의 합은 ${App.won(-t.flow)}이어야 합니다.` : `나간 지출만 나눌 수 있습니다. 이 거래는 ${App.flowWord(t)}입니다.`;
     setSplit(!!t.splits, t);
-    if (!document.getElementById("edit").open) Armatura.drawer.open("edit");
+    if (!document.getElementById("edit").open) Cherrie.drawer.open("edit");
     /* 서랍이 열린 동안 고친 거래의 행을 표시한다. 닫으면 아래 close 처리가 지운다 */
-    Armatura.datatable.setCurrent(table, t.id);
+    Cherrie.datatable.setCurrent(table, t.id);
   }
   function setSplit(on, t) {
     splitOn = on;
@@ -321,12 +321,12 @@ App.boot((data, view, m) => {
     SPLITS.forEach(i => {
       const p = parts[i] || { cat: "기타", amount: 0 };
       catOptions(document.getElementById(`sp${i}-cat`), "expense", p.cat);
-      Armatura.numberInput.setValue(`sp${i}-root`, p.amount);
+      Cherrie.numberInput.setValue(`sp${i}-root`, p.amount);
     });
     document.getElementById("split-box").hidden = !on;
     document.getElementById("split-toggle").textContent = on ? "나누지 않기" : "나누기";
     document.getElementById("e-cat").disabled = on;
-    Armatura.combobox.setValue("e-cat-root", t.cat, t.cat);
+    Cherrie.combobox.setValue("e-cat-root", t.cat, t.cat);
     layoutSplit();
   }
   function layoutSplit() {
@@ -338,7 +338,7 @@ App.boot((data, view, m) => {
   function splitValues() {
     return SPLITS.slice(0, splitRows).map(i => ({
       cat: document.getElementById(`sp${i}-cat`).value,
-      amount: Armatura.numberInput.getValue(`sp${i}-root`) || 0
+      amount: Cherrie.numberInput.getValue(`sp${i}-root`) || 0
     }));
   }
   function splitLeft() {
@@ -348,12 +348,12 @@ App.boot((data, view, m) => {
     document.getElementById("split-left").textContent = left === 0 ? "나눈 금액이 결제 금액과 같습니다." : left > 0 ? `${App.won(left)}이 남았습니다. 어느 줄에 더할지 정해 주세요.` : `${App.won(-left)}을 더 나눴습니다. 줄 금액을 줄여 주세요.`;
     return left;
   }
-  table.addEventListener("ui-datatable:open", e => { openEdit(e.detail.key); });
-  document.getElementById("edit").addEventListener("close", () => { Armatura.datatable.setCurrent(table, null); });
+  table.addEventListener("cherrie-datatable:open", e => { openEdit(e.detail.key); });
+  document.getElementById("edit").addEventListener("close", () => { Cherrie.datatable.setCurrent(table, null); });
   document.getElementById("split-toggle").addEventListener("click", () => { const t = byId(current); if (t) setSplit(!splitOn, Object.assign({}, t, splitOn ? { splits: null } : {})); });
   document.getElementById("split-add").addEventListener("click", () => { splitRows = 3; layoutSplit(); document.getElementById("sp2-cat").focus(); });
-  document.getElementById("split-remove").addEventListener("click", () => { splitRows = 2; Armatura.numberInput.setValue("sp2-root", 0); layoutSplit(); document.getElementById("split-add").focus(); });
-  document.getElementById("split-box").addEventListener("ui-number-input:change", splitLeft);
+  document.getElementById("split-remove").addEventListener("click", () => { splitRows = 2; Cherrie.numberInput.setValue("sp2-root", 0); layoutSplit(); document.getElementById("split-add").focus(); });
+  document.getElementById("split-box").addEventListener("cherrie-number-input:change", splitLeft);
   document.getElementById("split-box").addEventListener("change", splitLeft);
   document.getElementById("e-memo").addEventListener("input", e => { document.getElementById("e-memo-c").textContent = `${e.target.value.length} / 200`; });
 
@@ -365,7 +365,7 @@ App.boot((data, view, m) => {
     if (splitOn) {
       const parts = splitValues().filter(p => p.amount > 0);
       if (splitLeft() !== 0 || parts.length < 2) {
-        Armatura.motion.replay(document.getElementById("split-left"), "ui-shake");
+        Cherrie.motion.replay(document.getElementById("split-left"), "cherrie-shake");
         if (parts.length < 2) document.getElementById("split-left").textContent = "두 줄 이상에 금액을 넣어야 나눌 수 있습니다.";
         return;
       }
@@ -376,35 +376,35 @@ App.boot((data, view, m) => {
       patch.cat = merged[0].cat;
     } else {
       patch.splits = null;
-      patch.cat = Armatura.combobox.getValue("e-cat-root") || t.cat;
+      patch.cat = Cherrie.combobox.getValue("e-cat-root") || t.cat;
     }
     replace(Object.assign({}, t, patch));
-    Armatura.drawer.close("edit");
-    Armatura.toast.show({ tone: "success", title: "거래를 고쳤습니다", text: patch.splits ? `${patch.splits.length}개 분류로 나눴습니다.` : undefined, action: { label: "되돌리기", onClick() { replace(t); } } });
+    Cherrie.drawer.close("edit");
+    Cherrie.toast.show({ tone: "success", title: "거래를 고쳤습니다", text: patch.splits ? `${patch.splits.length}개 분류로 나눴습니다.` : undefined, action: { label: "되돌리기", onClick() { replace(t); } } });
   });
   function replace(t) { txs = txs.map(x => x.id === t.id ? t : x); refresh(); }
 
   /* ── 여러 건 분류 바꾸기 ── */
   let recatKeys = [];
-  table.addEventListener("ui-datatable:bulk", e => {
+  table.addEventListener("cherrie-datatable:bulk", e => {
     const keys = e.detail.keys;
     if (e.detail.action === "export") { download(keys.map(byId).filter(Boolean)); return; }
     const ok = keys.map(byId).filter(t => t && t.kind === "expense" && !t.splits);
     const skip = keys.length - ok.length;
-    if (!ok.length) { Armatura.toast.show({ tone: "warning", title: "분류를 바꿀 거래가 없습니다", text: `고른 ${keys.length}건이 모두 수입·저축·이체이거나 나눈 거래입니다.` }); return; }
+    if (!ok.length) { Cherrie.toast.show({ tone: "warning", title: "분류를 바꿀 거래가 없습니다", text: `고른 ${keys.length}건이 모두 수입·저축·이체이거나 나눈 거래입니다.` }); return; }
     recatKeys = ok.map(t => t.id);
     catOptions(document.getElementById("recat-cat"), "expense", ok[0].cat);
     document.getElementById("recat-d").textContent = `지출 ${ok.length}건의 분류를 바꿉니다.${skip ? ` 수입·저축·이체와 나눈 거래 ${skip}건은 건너뜁니다.` : ""}`;
-    Armatura.dialog.open("recat");
+    Cherrie.dialog.open("recat");
   });
   document.getElementById("recat-form").addEventListener("submit", e => {
     e.preventDefault();
     const cat = document.getElementById("recat-cat").value, before = txs;
     txs = txs.map(t => recatKeys.includes(t.id) ? Object.assign({}, t, { cat }) : t);
     refresh();
-    Armatura.dialog.close("recat");
+    Cherrie.dialog.close("recat");
     const clear = table.querySelector('[data-dt="clear"]'); if (clear) clear.click();
-    Armatura.toast.show({ tone: "success", title: `${recatKeys.length}건의 분류를 바꿨습니다`, text: `새 분류: ${cat}`, action: { label: "되돌리기", onClick() { txs = before; refresh(); } } });
+    Cherrie.toast.show({ tone: "success", title: `${recatKeys.length}건의 분류를 바꿨습니다`, text: `새 분류: ${cat}`, action: { label: "되돌리기", onClick() { txs = before; refresh(); } } });
   });
 
   function download(list) {
@@ -413,7 +413,7 @@ App.boot((data, view, m) => {
     a.href = URL.createObjectURL(new Blob([`${lines.join("\n")}`], { type: "text/csv" }));
     a.download = `살림-거래-${list.length}건.csv`;
     document.body.appendChild(a); a.click(); a.remove();
-    Armatura.toast.show({ tone: "success", title: `${list.length}건을 CSV로 받았습니다` });
+    Cherrie.toast.show({ tone: "success", title: `${list.length}건을 CSV로 받았습니다` });
   }
 
   /* ── 거래 추가 ── */
@@ -425,18 +425,18 @@ App.boot((data, view, m) => {
     function fillCats(kind) { catOptions(document.getElementById("a-cat"), kind, kind === "expense" ? "식비" : "급여"); }
     document.getElementById("a-pay").innerHTML = C.PAYMENTS.map(p => `<option>${p}</option>`).join("");
     fillCats("expense");
-    kindBox.addEventListener("ui-segmented:change", e => { fillCats(e.detail.value); });
+    kindBox.addEventListener("cherrie-segmented:change", e => { fillCats(e.detail.value); });
     document.getElementById("add-form").addEventListener("submit", e => {
-      const amtRoot = document.getElementById("a-amt-root"), amt = Armatura.numberInput.getValue(amtRoot);
+      const amtRoot = document.getElementById("a-amt-root"), amt = Cherrie.numberInput.getValue(amtRoot);
       /* NumberInput 의 범위 오류는 field-validate 가 모르므로 여기서 막는다 */
       if (amt != null && (amt < 1 || amt > 1e9)) {
         const firstBad = !e.defaultPrevented;
         e.preventDefault();
         const input = document.getElementById("a-amt");
         input.setAttribute("aria-invalid", "true");
-        const box = amtRoot.closest(".ui-field").querySelector(".ui-field__error");
+        const box = amtRoot.closest(".cherrie-field").querySelector(".cherrie-field__error");
         if (box) { box.querySelector("span").textContent = amtRoot.getAttribute("data-range-error"); box.hidden = false; }
-        Armatura.motion.replay(amtRoot, "ui-shake");
+        Cherrie.motion.replay(amtRoot, "cherrie-shake");
         if (firstBad) input.focus();
       }
       if (e.defaultPrevented) return;
@@ -448,24 +448,24 @@ App.boot((data, view, m) => {
       const t = { id: `N${String(txs.length + 1)}`, ts: Math.min(ts, NOW), kind, cat: document.getElementById("a-cat").value, name: document.getElementById("a-name").value.trim(),
         pay: document.getElementById("a-pay").value, flow: kind === "income" ? amt : -amt, memo: "", splits: null, fx: null, fixed: false, who: 0 };
       txs = [t].concat(txs);
-      Armatura.dialog.close("add");
+      Cherrie.dialog.close("add");
       if (document.getElementById("txs")) {
         if (filter.to < H.isoDay(t.ts)) filter.to = H.isoDay(t.ts);
         refresh();
       }
-      Armatura.toast.show({ tone: "success", title: "거래를 추가했습니다", text: `${t.name} ${App.signed(t.flow)}` });
+      Cherrie.toast.show({ tone: "success", title: "거래를 추가했습니다", text: `${t.name} ${App.signed(t.flow)}` });
       e.target.reset();
-      Armatura.numberInput.setValue(amtRoot, null);
+      Cherrie.numberInput.setValue(amtRoot, null);
     });
   }
   function openAdd() {
     setupAdd();
     const dateRoot = document.getElementById("a-date-root");
-    const di = Armatura.dateInput && Armatura.dateInput.get(dateRoot);
+    const di = Cherrie.dateInput && Cherrie.dateInput.get(dateRoot);
     if (di) { di.setOptions({ max: today, min: "2026-01-01" }); di.setValue(today); }
-    Armatura.dialog.open("add");
+    Cherrie.dialog.open("add");
     if (App.params.get("invalid")) {
-      Armatura.numberInput.setValue("a-amt-root", 0);
+      Cherrie.numberInput.setValue("a-amt-root", 0);
       document.getElementById("add-form").requestSubmit();
     }
   }

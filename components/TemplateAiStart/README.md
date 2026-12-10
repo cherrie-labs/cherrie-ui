@@ -10,17 +10,17 @@
 ## 화면 순서
 
 1. **왼쪽 대화 목록:** 「새 대화」가 흰 알약(지금 화면)이고, 아래에 날짜 묶음의 지난 대화.
-2. **제목 묶음:** `h1` 「무엇부터 시작할까요?」(`ui-heading--display`)와 한 줄 설명. 가운데 정렬이다.
+2. **제목 묶음:** `h1` 「무엇부터 시작할까요?」(`cherrie-heading--display`)와 한 줄 설명. 가운데 정렬이다.
 3. **입력 칸:** 붙인 파일 칩 줄 · 세 줄 높이의 글 칸 · 아래 막대(파일 붙이기 · 답하는 방식 고르기 · 보내기).
 4. **추천 작업:** 절 제목과 카드 네 개(아이콘 · 이름 · 한 줄 설명).
 
 ## 쓰는 컴포넌트
 
-`AppShell` · `SidebarNav` · `Heading`(`ui-heading-group`·`--display`·`__desc`) · `Composer` · `Tag`(지우기 단추) · `Select`(`--sm`) · `Section` · `Card`(`--interactive`, `button`) · `Avatar` · `Toast`.
+`AppShell` · `SidebarNav` · `Heading`(`cherrie-heading-group`·`--display`·`__desc`) · `Composer` · `Tag`(지우기 단추) · `Select`(`--sm`) · `Section` · `Card`(`--interactive`, `button`) · `Avatar` · `Toast`.
 
 ## 행동
 
-- 추천 카드를 누르면 `Armatura.composer.setValue`가 그 작업의 첫 문장을 입력 칸에 넣고 포커스한다.
+- 추천 카드를 누르면 `Cherrie.composer.setValue`가 그 작업의 첫 문장을 입력 칸에 넣고 포커스한다.
 - 칩의 빼기 단추를 누르면 칩이 사라지고 포커스가 이웃 칩의 빼기 단추로 간다. 마지막 칩이면 글 칸으로 간다. 칩이 없으면 칩 줄이 숨는다.
 - 보내면 대화 화면(`TemplateChat`)으로 넘어가는 자리다. 견본은 토스트로 알리고 글을 지우지 않는다.
 

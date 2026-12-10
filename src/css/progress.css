@@ -1,64 +1,64 @@
 /* Progress */
-.ui-progress {
+.cherrie-progress {
   --_h: 8px;
   --_v: 0;
-  --_c: var(--key);
+  --_c: var(--cherrie-key);
   position: relative; display: block; width: 100%; height: var(--_h); overflow: hidden;
-  border-radius: var(--radius-full); background: var(--control-track);
+  border-radius: var(--cherrie-radius-full); background: var(--cherrie-control-track);
 }
-.ui-progress--sm { --_h: 4px; }
-.ui-progress--success { --_c: var(--success); }
-.ui-progress--warning { --_c: var(--warning); }
-.ui-progress--danger { --_c: var(--danger); }
+.cherrie-progress--sm { --_h: 4px; }
+.cherrie-progress--success { --_c: var(--cherrie-success); }
+.cherrie-progress--warning { --_c: var(--cherrie-warning); }
+.cherrie-progress--danger { --_c: var(--cherrie-danger); }
 
 /* 채움 — 너비가 아니라 scaleX 로 움직인다. 값 --_v 는 0~1 */
-.ui-progress__bar {
+.cherrie-progress__bar {
   position: absolute; inset: 0; background: var(--_c);
   transform-origin: left center; transform: scaleX(var(--_v));
-  transition: transform var(--duration-slow) var(--ease-smooth-out);
+  transition: transform var(--cherrie-duration-slow) var(--cherrie-ease-smooth-out);
 }
 
 /* 불확정 — 값을 모르면 띠가 흐른다 */
-.ui-progress--indeterminate .ui-progress__bar {
+.cherrie-progress--indeterminate .cherrie-progress__bar {
   right: auto; width: 40%; transform: none; transition: none;
-  animation: ui-progress-flow 1400ms var(--ease-linear) infinite;
+  animation: cherrie-progress-flow 1400ms var(--cherrie-ease-linear) infinite;
 }
-@keyframes ui-progress-flow { from { translate: -100% 0; } to { translate: 250% 0; } }
+@keyframes cherrie-progress-flow { from { translate: -100% 0; } to { translate: 250% 0; } }
 
 /* 이름과 퍼센트 글자 줄 */
-.ui-progress-field { display: grid; gap: var(--space-8); }
-.ui-progress-field__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-12); }
-.ui-progress-field__label { font: var(--type-label); color: var(--text); min-width: 0; }
+.cherrie-progress-field { display: grid; gap: var(--cherrie-space-8); }
+.cherrie-progress-field__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--cherrie-space-12); }
+.cherrie-progress-field__label { font: var(--cherrie-type-label); color: var(--cherrie-text); min-width: 0; }
 /* 「329,400원」처럼 단위(한글)가 붙으므로 본문 글꼴이다. 숫자만 맞추려고 tabular-nums */
-.ui-progress-field__value { font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-2); flex: none; }
+.cherrie-progress-field__value { font: 500 var(--cherrie-type-body-sm-size)/var(--cherrie-type-body-sm-line) var(--cherrie-font-sans); font-variant-numeric: tabular-nums; color: var(--cherrie-text-2); flex: none; }
 
 /* 단계 막대 — 칸마다 채워진다 */
-.ui-progress-steps { display: flex; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
-.ui-progress-steps__step {
+.cherrie-progress-steps { display: flex; gap: var(--cherrie-space-4); margin: 0; padding: 0; list-style: none; }
+.cherrie-progress-steps__step {
   --_f: 0;
   position: relative; flex: 1 1 0; height: 4px; overflow: hidden;
-  border-radius: var(--radius-full); background: var(--control-track);
+  border-radius: var(--cherrie-radius-full); background: var(--cherrie-control-track);
 }
-.ui-progress-steps__step::after {
-  content: ""; position: absolute; inset: 0; background: var(--key);
+.cherrie-progress-steps__step::after {
+  content: ""; position: absolute; inset: 0; background: var(--cherrie-key);
   transform-origin: left center; transform: scaleX(var(--_f));
-  transition: transform var(--duration-slow) var(--ease-smooth-out);
+  transition: transform var(--cherrie-duration-slow) var(--cherrie-ease-smooth-out);
 }
-.ui-progress-steps__step[data-state="done"] { --_f: 1; }
-.ui-progress-steps__step[data-state="current"] { --_f: 0.5; }
+.cherrie-progress-steps__step[data-state="done"] { --_f: 1; }
+.cherrie-progress-steps__step[data-state="current"] { --_f: 0.5; }
 
-/* 기준 눈금(.ui-progress__mark): 막대 위 한 지점(예: 오늘까지 써도 되는 예산)을 세로 선으로 표시한다. --_at 은 0~100.
-   .ui-progress 는 둥근 끝을 만들려고 overflow: hidden 이라, 눈금은 막대를 감싸는 .ui-progress-track 에 막대와 나란히 둔다 */
-.ui-progress-track { position: relative; display: block; }
-.ui-progress-track:has(.ui-progress__mark-label) { margin-top: calc(var(--type-caption-line) + var(--space-2)); }
-.ui-progress__mark { position: absolute; inset: -2px 0; pointer-events: none; }
-.ui-progress__mark::before {
+/* 기준 눈금(.cherrie-progress__mark): 막대 위 한 지점(예: 오늘까지 써도 되는 예산)을 세로 선으로 표시한다. --_at 은 0~100.
+   .cherrie-progress 는 둥근 끝을 만들려고 overflow: hidden 이라, 눈금은 막대를 감싸는 .cherrie-progress-track 에 막대와 나란히 둔다 */
+.cherrie-progress-track { position: relative; display: block; }
+.cherrie-progress-track:has(.cherrie-progress__mark-label) { margin-top: calc(var(--cherrie-type-caption-line) + var(--cherrie-space-2)); }
+.cherrie-progress__mark { position: absolute; inset: -2px 0; pointer-events: none; }
+.cherrie-progress__mark::before {
   content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--_at, 0) * 1%); width: 2px; translate: -50% 0;
-  border-radius: 1px; background: var(--text);
+  border-radius: 1px; background: var(--cherrie-text);
 }
 /* 라벨은 눈금 위에 둔다. 라벨을 자기 폭의 --_at% 만큼 왼쪽으로 당겨, 0이면 왼쪽 끝·100이면 오른쪽 끝에 맞춘다.
    그래서 390px 처럼 좁아도 라벨이 막대 밖으로 넘치지 않는다 */
-.ui-progress__mark-label {
-  position: absolute; bottom: calc(100% + var(--space-2)); left: calc(var(--_at, 0) * 1%); translate: calc(var(--_at, 0) * -1%) 0;
-  font: var(--type-caption); color: var(--text-2); white-space: nowrap;
+.cherrie-progress__mark-label {
+  position: absolute; bottom: calc(100% + var(--cherrie-space-2)); left: calc(var(--_at, 0) * 1%); translate: calc(var(--_at, 0) * -1%) 0;
+  font: var(--cherrie-type-caption); color: var(--cherrie-text-2); white-space: nowrap;
 }

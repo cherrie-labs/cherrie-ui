@@ -8,6 +8,14 @@ ROOT = Path(__file__).resolve().parent.parent
 TOKENS = ROOT / "tokens.json"
 
 
+VAR_REF = re.compile(r"var\(--(?!cherrie-)([a-z0-9][a-z0-9-]*)")
+
+
+def prefix_vars(v):
+    """tokens.json 은 접두 없이 var(--measure) 로 적는다. CSS 로 낼 때 var(--cherrie-measure) 로 바꾼다(이미 붙은 것·--_ 안쪽 변수는 그대로)."""
+    return VAR_REF.sub(lambda m: "var(--cherrie-" + m.group(1), v) if isinstance(v, str) else v
+
+
 def load():
     return json.loads(TOKENS.read_text())
 

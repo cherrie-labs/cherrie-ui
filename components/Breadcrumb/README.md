@@ -12,20 +12,20 @@
 ## 마크업
 
 ```html
-<nav class="ui-breadcrumb" aria-label="경로">
-  <ol class="ui-breadcrumb__list">
-    <li class="ui-breadcrumb__item">
-      <a class="ui-breadcrumb__link" href="/projects">프로젝트</a>
-      <span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span>
+<nav class="cherrie-breadcrumb" aria-label="경로">
+  <ol class="cherrie-breadcrumb__list">
+    <li class="cherrie-breadcrumb__item">
+      <a class="cherrie-breadcrumb__link" href="/projects">프로젝트</a>
+      <span class="cherrie-breadcrumb__sep" aria-hidden="true"><i class="cherrie-icon" data-icon="caret-right"></i></span>
     </li>
-    <li class="ui-breadcrumb__item">
-      <span class="ui-breadcrumb__current" aria-current="page">작업 목록</span>
+    <li class="cherrie-breadcrumb__item">
+      <span class="cherrie-breadcrumb__current" aria-current="page">작업 목록</span>
     </li>
   </ol>
 </nav>
 ```
 
-- 길 때는 가운데 항목을 `ui-breadcrumb__more` 단추(`aria-label`에 숨은 개수)로 줄인다. 누르면 숨은 항목을 펼친다. 미리보기의 스크립트가 한 예다.
+- 길 때는 가운데 항목을 `cherrie-breadcrumb__more` 단추(`aria-label`에 숨은 개수)로 줄인다. 누르면 숨은 항목을 펼친다. 미리보기의 스크립트가 한 예다.
 
 ## 움직임
 
@@ -45,13 +45,13 @@
 - 항목 이름은 화면 제목과 같은 말을 쓴다.
 
 ```html
-<nav class="ui-breadcrumb" aria-label="경로">
-  <ol class="ui-breadcrumb__list">
-    <li class="ui-breadcrumb__item">
-      <a class="ui-breadcrumb__link" href="#">프로젝트</a>
-      <span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span>
+<nav class="cherrie-breadcrumb" aria-label="경로">
+  <ol class="cherrie-breadcrumb__list">
+    <li class="cherrie-breadcrumb__item">
+      <a class="cherrie-breadcrumb__link" href="#">프로젝트</a>
+      <span class="cherrie-breadcrumb__sep" aria-hidden="true"><i class="cherrie-icon" data-icon="caret-right"></i></span>
     </li>
-    <li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">작업 목록</span></li>
+    <li class="cherrie-breadcrumb__item"><span class="cherrie-breadcrumb__current" aria-current="page">작업 목록</span></li>
   </ol>
 </nav>
 ```
@@ -63,13 +63,13 @@
 - 경로에 없는 화면(최근 본 것)을 섞지 않는다.
 
 ```html
-<nav class="ui-breadcrumb" aria-label="경로">
-  <ol class="ui-breadcrumb__list">
-    <li class="ui-breadcrumb__item">
-      <a class="ui-breadcrumb__link" href="#">프로젝트</a>
-      <span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span>
+<nav class="cherrie-breadcrumb" aria-label="경로">
+  <ol class="cherrie-breadcrumb__list">
+    <li class="cherrie-breadcrumb__item">
+      <a class="cherrie-breadcrumb__link" href="#">프로젝트</a>
+      <span class="cherrie-breadcrumb__sep" aria-hidden="true"><i class="cherrie-icon" data-icon="caret-right"></i></span>
     </li>
-    <li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="#">작업 목록</a></li>
+    <li class="cherrie-breadcrumb__item"><a class="cherrie-breadcrumb__link" href="#">작업 목록</a></li>
   </ol>
 </nav>
 ```

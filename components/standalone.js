@@ -1,11 +1,11 @@
 /* 미리보기를 그대로 열 때(파일로 열거나, 샘플 사이트가 iframe 으로 넣을 때) 토큰·컴포넌트 스타일과 스크립트를 불러온다.
    캡처 도구처럼 스스로 넣는 곳에서는 이미 Armatura 나 토큰이 있으므로 아무것도 하지 않는다.
    각 preview.html 의 <head> 바로 뒤에 <script src="../standalone.js"></script> 로 둔다. */
-if (!window.Armatura && !getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()) {
+if (!window.Cherrie && !getComputedStyle(document.documentElement).getPropertyValue("--cherrie-bg").trim()) {
   document.write(
     '<link rel="stylesheet" href="../../tokens.css">' +
     '<link rel="stylesheet" href="../bundle.css">' +
-    '<style>html{background:var(--bg);color:var(--text)}</style>' +
+    '<style>html{background:var(--cherrie-bg);color:var(--cherrie-text)}</style>' +
     '<script src="../bundle.js"><\/script>'
   );
 }
@@ -30,7 +30,7 @@ if (!window.Armatura && !getComputedStyle(document.documentElement).getPropertyV
     if (label) label.style.display = "none";
   }
   const isLabel = e => e.matches(".pv-cap") && e.tagName !== "CAPTION";
-  const isUi = e => Array.prototype.some.call(e.classList, c => c.indexOf("ui-") === 0) || e.hasAttribute("data-ui") || /^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(e.tagName);
+  const isUi = e => Array.prototype.some.call(e.classList, c => c.indexOf("cherrie-") === 0) || e.hasAttribute("data-cherrie") || /^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(e.tagName);
   /* ?example=<제목>: data-example="<제목>" 묶음 하나만 남긴다. 문서 사이트 컴포넌트 상세의 「변형과 상태」 예시 틀이 쓴다.
      묶음의 이름표는 예시 틀의 제목이 대신하므로 숨긴다. 이름표는 묶음 안에서 부품 마크업보다 먼저 나오는 첫 .pv-cap 이다
      (examples/sample-site/system/component_doc.py 의 example_label 과 같은 규칙) */
@@ -82,7 +82,7 @@ if (!window.Armatura && !getComputedStyle(document.documentElement).getPropertyV
      armatura:shortcut 메시지로 부모에게 넘긴다. 부모의 CommandPalette 가 받아 검색을 연다. */
   document.addEventListener("keydown", e => {
     if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey || e.isComposing || String(e.key).toLowerCase() !== "k") return;
-    if (document.querySelector('[data-ui~="command-palette"]:not([data-shortcut="off"])')) return;
+    if (document.querySelector('[data-cherrie~="command-palette"]:not([data-shortcut="off"])')) return;
     e.preventDefault();
     window.parent.postMessage({ type: "armatura:shortcut", key: "k" }, "*");
   });

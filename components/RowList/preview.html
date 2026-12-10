@@ -9,99 +9,99 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
   .pv-box { max-width: 560px; margin-inline: auto; }
-  .pv-result { margin: var(--space-12) 0 0; font: 400 13px/20px var(--font-sans); color: var(--text-3); }
+  .pv-result { margin: var(--cherrie-space-12) 0 0; font: 400 13px/20px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
   /* 390px 휴대폰 화면 폭을 흉내 내는 틀. 쌓기와 접기([data-collapse])는 목록 폭(480px 미만) 기준이라 넓은 화면에서도 이 틀 안에서는 일어난다 */
-  .pv-phone { width: 390px; max-width: 100%; margin: var(--space-32) auto 0; padding: var(--space-16); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); box-sizing: border-box; }
-  .pv-cap { margin: 0 0 var(--space-12); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+  .pv-phone { width: 390px; max-width: 100%; margin: var(--cherrie-space-32) auto 0; padding: var(--cherrie-space-16); border: 1px dashed var(--cherrie-border-strong); border-radius: var(--cherrie-radius-lg); box-sizing: border-box; }
+  .pv-cap { margin: 0 0 var(--cherrie-space-12); font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/RowList.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
-<div class="pv-box" data-example="할 일 행" data-example-note="행을 누르거나 Enter 를 치면 ui-row-list:open 이 온다(detail.key 로 행을 찾는다). 두 줄을 넘는 제목과 +n 으로 접힌 PR 번호는 상세에서 전부 보인다">
-  <div class="ui-row-list" data-ui="row-list" id="todo-rows" style="--_cols: 28px minmax(0, 1fr) max-content max-content max-content">
-    <p class="ui-row-list__head">할 일 11개 · 완료 9</p>
-    <ul class="ui-row-list__rows">
-      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-0">
-        <span class="ui-row-list__mark" aria-label="열림"></span>
-        <span class="ui-row-list__title">큐 조회 응답에 스냅샷 결합</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end ui-row-list__cell--accent">P0</span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+<body class="cherrie-root">
+<div class="pv-box" data-example="할 일 행" data-example-note="행을 누르거나 Enter 를 치면 cherrie-row-list:open 이 온다(detail.key 로 행을 찾는다). 두 줄을 넘는 제목과 +n 으로 접힌 PR 번호는 상세에서 전부 보인다">
+  <div class="cherrie-row-list" data-cherrie="row-list" id="todo-rows" style="--_cols: 28px minmax(0, 1fr) max-content max-content max-content">
+    <p class="cherrie-row-list__head">할 일 11개 · 완료 9</p>
+    <ul class="cherrie-row-list__rows">
+      <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-0">
+        <span class="cherrie-row-list__mark" aria-label="열림"></span>
+        <span class="cherrie-row-list__title">큐 조회 응답에 스냅샷 결합</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-5)">API</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end cherrie-row-list__cell--accent">P0</span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-1">
-        <span class="ui-row-list__mark" aria-label="열림"></span>
-        <span class="ui-row-list__title">지원된 최근 수정 시각·제한 상태 표시.</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end ui-row-list__cell--strong">P1</span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-1">
+        <span class="cherrie-row-list__mark" aria-label="열림"></span>
+        <span class="cherrie-row-list__title">지원된 최근 수정 시각·제한 상태 표시.</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-1)">웹</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end cherrie-row-list__cell--strong">P1</span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-2" data-state="done">
-        <span class="ui-row-list__mark" aria-label="완료"></span>
-        <span class="ui-row-list__title">판정·위반 없음 아지트 Command 호출</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end">10-13 · <a class="ui-link" href="#" target="_blank" rel="noopener">#234<span aria-hidden="true">↗</span></a></span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-2" data-state="done">
+        <span class="cherrie-row-list__mark" aria-label="완료"></span>
+        <span class="cherrie-row-list__title">판정·위반 없음 아지트 Command 호출</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-5)">API</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-13 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#234<span aria-hidden="true">↗</span></a></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-3" data-state="done">
-        <span class="ui-row-list__mark" aria-label="완료"></span>
-        <span class="ui-row-list__title">임시 대기 기준을 직전 신고 단위 하나로</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end">10-13 · <a class="ui-link" href="#" target="_blank" rel="noopener">#236<span aria-hidden="true">↗</span></a></span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-3" data-state="done">
+        <span class="cherrie-row-list__mark" aria-label="완료"></span>
+        <span class="cherrie-row-list__title">임시 대기 기준을 직전 신고 단위 하나로</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-5)">API</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-13 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#236<span aria-hidden="true">↗</span></a></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-4" data-state="done">
-        <span class="ui-row-list__mark" aria-label="완료"></span>
-        <span class="ui-row-list__title">신고 단위 판정·위반 없음의 아지트 Command 연결</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end">10-13 · <a class="ui-link" href="#" target="_blank" rel="noopener">#234<span aria-hidden="true">↗</span></a></span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-4" data-state="done">
+        <span class="cherrie-row-list__mark" aria-label="완료"></span>
+        <span class="cherrie-row-list__title">신고 단위 판정·위반 없음의 아지트 Command 연결</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-5)">API</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-13 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#234<span aria-hidden="true">↗</span></a></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-5" data-state="done">
-        <span class="ui-row-list__mark" aria-label="완료"></span>
-        <span class="ui-row-list__title">큐별 처리 대기 건수</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end">10-12 · <a class="ui-link" href="#" target="_blank" rel="noopener">#227<span aria-hidden="true">↗</span></a></span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-5" data-state="done">
+        <span class="cherrie-row-list__mark" aria-label="완료"></span>
+        <span class="cherrie-row-list__title">큐별 처리 대기 건수</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-5)">API</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-12 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#227<span aria-hidden="true">↗</span></a></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-6" data-state="done">
-        <span class="ui-row-list__mark" aria-label="완료"></span>
-        <span class="ui-row-list__title">사이드바 처리 대기 건수</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end">10-12 · <a class="ui-link" href="#" target="_blank" rel="noopener">#227<span aria-hidden="true">↗</span></a></span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-6" data-state="done">
+        <span class="cherrie-row-list__mark" aria-label="완료"></span>
+        <span class="cherrie-row-list__title">사이드바 처리 대기 건수</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-1)">웹</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-12 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#227<span aria-hidden="true">↗</span></a></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-7" data-state="done">
-        <span class="ui-row-list__mark" aria-label="완료"></span>
-        <span class="ui-row-list__title">콘텐츠 세 목록 실데이터 연결</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end">10-12 · <a class="ui-link" href="#" target="_blank" rel="noopener">#224<span aria-hidden="true">↗</span></a></span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-7" data-state="done">
+        <span class="cherrie-row-list__mark" aria-label="완료"></span>
+        <span class="cherrie-row-list__title">콘텐츠 세 목록 실데이터 연결</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-1)">웹</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-12 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#224<span aria-hidden="true">↗</span></a></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-8" data-state="done">
-        <span class="ui-row-list__mark" aria-label="완료"></span>
-        <span class="ui-row-list__title">신고 큐 API 연결</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end">10-08 · <a class="ui-link" href="#" target="_blank" rel="noopener">#199<span aria-hidden="true">↗</span></a></span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-8" data-state="done">
+        <span class="cherrie-row-list__mark" aria-label="완료"></span>
+        <span class="cherrie-row-list__title">신고 큐 API 연결</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-1)">웹</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-08 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#199<span aria-hidden="true">↗</span></a></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-9" data-state="done">
-        <span class="ui-row-list__mark" aria-label="완료"></span>
-        <span class="ui-row-list__title">신고 큐 조회·판정 연산</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end">10-08 · <a class="ui-link" href="#" target="_blank" rel="noopener">#199<span aria-hidden="true">↗</span></a></span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-9" data-state="done">
+        <span class="cherrie-row-list__mark" aria-label="완료"></span>
+        <span class="cherrie-row-list__title">신고 큐 조회·판정 연산</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-5)">API</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-08 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#199<span aria-hidden="true">↗</span></a></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-10" data-state="done">
-        <span class="ui-row-list__mark" aria-label="완료"></span>
-        <span class="ui-row-list__title">신고 검토 화면</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end">10-07 · <a class="ui-link" href="#" target="_blank" rel="noopener">#191<span aria-hidden="true">↗</span></a></span>
-        <span class="ui-row-list__cell ui-row-list__more">+3<span class="ui-sr-only"> PR 더 있음</span></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-10" data-state="done">
+        <span class="cherrie-row-list__mark" aria-label="완료"></span>
+        <span class="cherrie-row-list__title">신고 검토 화면</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-1)">웹</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-07 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#191<span aria-hidden="true">↗</span></a></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more">+3<span class="cherrie-sr-only"> PR 더 있음</span></span>
       </li>
     </ul>
   </div>
@@ -109,96 +109,96 @@
 </div>
 <div class="pv-phone" data-example="390px 틀">
   <p class="pv-cap">390px 틀 — 목록 폭이 480px 미만이라 줄을 쌓는다. 제목이 첫 줄을 다 쓰고, 분류·날짜는 둘째 줄에 선다. 담당 칸(data-collapse)은 숨는다</p>
-  <div class="ui-row-list" style="--_cols: 28px minmax(0, 1fr) max-content max-content max-content max-content">
-    <p class="ui-row-list__head">할 일 11개 · 완료 9</p>
-    <ul class="ui-row-list__rows">
-      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-0">
-        <span class="ui-row-list__mark" aria-label="열림"></span>
-        <span class="ui-row-list__title">큐 조회 응답에 스냅샷 결합</span>
-        <span class="ui-row-list__cell" data-collapse>정다은</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end ui-row-list__cell--accent">P0</span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+  <div class="cherrie-row-list" style="--_cols: 28px minmax(0, 1fr) max-content max-content max-content max-content">
+    <p class="cherrie-row-list__head">할 일 11개 · 완료 9</p>
+    <ul class="cherrie-row-list__rows">
+      <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-0">
+        <span class="cherrie-row-list__mark" aria-label="열림"></span>
+        <span class="cherrie-row-list__title">큐 조회 응답에 스냅샷 결합</span>
+        <span class="cherrie-row-list__cell" data-collapse>정다은</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-5)">API</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end cherrie-row-list__cell--accent">P0</span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-1">
-        <span class="ui-row-list__mark" aria-label="열림"></span>
-        <span class="ui-row-list__title">지원된 최근 수정 시각·제한 상태 표시.</span>
-        <span class="ui-row-list__cell" data-collapse>오민재</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end ui-row-list__cell--strong">P1</span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-1">
+        <span class="cherrie-row-list__mark" aria-label="열림"></span>
+        <span class="cherrie-row-list__title">지원된 최근 수정 시각·제한 상태 표시.</span>
+        <span class="cherrie-row-list__cell" data-collapse>오민재</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-1)">웹</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end cherrie-row-list__cell--strong">P1</span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-2" data-state="done">
-        <span class="ui-row-list__mark" aria-label="완료"></span>
-        <span class="ui-row-list__title">판정·위반 없음 아지트 Command 호출</span>
-        <span class="ui-row-list__cell" data-collapse>한수아</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end">10-13 · <a class="ui-link" href="#" target="_blank" rel="noopener">#234<span aria-hidden="true">↗</span></a></span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-2" data-state="done">
+        <span class="cherrie-row-list__mark" aria-label="완료"></span>
+        <span class="cherrie-row-list__title">판정·위반 없음 아지트 Command 호출</span>
+        <span class="cherrie-row-list__cell" data-collapse>한수아</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-5)">API</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-13 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#234<span aria-hidden="true">↗</span></a></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-3" data-state="done">
-        <span class="ui-row-list__mark" aria-label="완료"></span>
-        <span class="ui-row-list__title">임시 대기 기준을 직전 신고 단위 하나로</span>
-        <span class="ui-row-list__cell" data-collapse>정다은</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end">10-13 · <a class="ui-link" href="#" target="_blank" rel="noopener">#236<span aria-hidden="true">↗</span></a></span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-3" data-state="done">
+        <span class="cherrie-row-list__mark" aria-label="완료"></span>
+        <span class="cherrie-row-list__title">임시 대기 기준을 직전 신고 단위 하나로</span>
+        <span class="cherrie-row-list__cell" data-collapse>정다은</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-5)">API</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-13 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#236<span aria-hidden="true">↗</span></a></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-4" data-state="done">
-        <span class="ui-row-list__mark" aria-label="완료"></span>
-        <span class="ui-row-list__title">신고 단위 판정·위반 없음의 아지트 Command 연결</span>
-        <span class="ui-row-list__cell" data-collapse>오민재</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end">10-13 · <a class="ui-link" href="#" target="_blank" rel="noopener">#234<span aria-hidden="true">↗</span></a></span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-4" data-state="done">
+        <span class="cherrie-row-list__mark" aria-label="완료"></span>
+        <span class="cherrie-row-list__title">신고 단위 판정·위반 없음의 아지트 Command 연결</span>
+        <span class="cherrie-row-list__cell" data-collapse>오민재</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-5)">API</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-13 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#234<span aria-hidden="true">↗</span></a></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-5" data-state="done">
-        <span class="ui-row-list__mark" aria-label="완료"></span>
-        <span class="ui-row-list__title">큐별 처리 대기 건수</span>
-        <span class="ui-row-list__cell" data-collapse>한수아</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end">10-12 · <a class="ui-link" href="#" target="_blank" rel="noopener">#227<span aria-hidden="true">↗</span></a></span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-5" data-state="done">
+        <span class="cherrie-row-list__mark" aria-label="완료"></span>
+        <span class="cherrie-row-list__title">큐별 처리 대기 건수</span>
+        <span class="cherrie-row-list__cell" data-collapse>한수아</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-5)">API</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-12 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#227<span aria-hidden="true">↗</span></a></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-6" data-state="done">
-        <span class="ui-row-list__mark" aria-label="완료"></span>
-        <span class="ui-row-list__title">사이드바 처리 대기 건수</span>
-        <span class="ui-row-list__cell" data-collapse>정다은</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end">10-12 · <a class="ui-link" href="#" target="_blank" rel="noopener">#227<span aria-hidden="true">↗</span></a></span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-6" data-state="done">
+        <span class="cherrie-row-list__mark" aria-label="완료"></span>
+        <span class="cherrie-row-list__title">사이드바 처리 대기 건수</span>
+        <span class="cherrie-row-list__cell" data-collapse>정다은</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-1)">웹</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-12 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#227<span aria-hidden="true">↗</span></a></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-7" data-state="done">
-        <span class="ui-row-list__mark" aria-label="완료"></span>
-        <span class="ui-row-list__title">콘텐츠 세 목록 실데이터 연결</span>
-        <span class="ui-row-list__cell" data-collapse>오민재</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end">10-12 · <a class="ui-link" href="#" target="_blank" rel="noopener">#224<span aria-hidden="true">↗</span></a></span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-7" data-state="done">
+        <span class="cherrie-row-list__mark" aria-label="완료"></span>
+        <span class="cherrie-row-list__title">콘텐츠 세 목록 실데이터 연결</span>
+        <span class="cherrie-row-list__cell" data-collapse>오민재</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-1)">웹</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-12 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#224<span aria-hidden="true">↗</span></a></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-8" data-state="done">
-        <span class="ui-row-list__mark" aria-label="완료"></span>
-        <span class="ui-row-list__title">신고 큐 API 연결</span>
-        <span class="ui-row-list__cell" data-collapse>한수아</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end">10-08 · <a class="ui-link" href="#" target="_blank" rel="noopener">#199<span aria-hidden="true">↗</span></a></span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-8" data-state="done">
+        <span class="cherrie-row-list__mark" aria-label="완료"></span>
+        <span class="cherrie-row-list__title">신고 큐 API 연결</span>
+        <span class="cherrie-row-list__cell" data-collapse>한수아</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-1)">웹</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-08 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#199<span aria-hidden="true">↗</span></a></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-9" data-state="done">
-        <span class="ui-row-list__mark" aria-label="완료"></span>
-        <span class="ui-row-list__title">신고 큐 조회·판정 연산</span>
-        <span class="ui-row-list__cell" data-collapse>정다은</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end">10-08 · <a class="ui-link" href="#" target="_blank" rel="noopener">#199<span aria-hidden="true">↗</span></a></span>
-        <span class="ui-row-list__cell ui-row-list__more"></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-9" data-state="done">
+        <span class="cherrie-row-list__mark" aria-label="완료"></span>
+        <span class="cherrie-row-list__title">신고 큐 조회·판정 연산</span>
+        <span class="cherrie-row-list__cell" data-collapse>정다은</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-5)">API</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-08 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#199<span aria-hidden="true">↗</span></a></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
       </li>
-      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-10" data-state="done">
-        <span class="ui-row-list__mark" aria-label="완료"></span>
-        <span class="ui-row-list__title">신고 검토 화면</span>
-        <span class="ui-row-list__cell" data-collapse>오민재</span>
-        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
-        <span class="ui-row-list__cell ui-row-list__cell--end">10-07 · <a class="ui-link" href="#" target="_blank" rel="noopener">#191<span aria-hidden="true">↗</span></a></span>
-        <span class="ui-row-list__cell ui-row-list__more">+3<span class="ui-sr-only"> PR 더 있음</span></span>
+      <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-10" data-state="done">
+        <span class="cherrie-row-list__mark" aria-label="완료"></span>
+        <span class="cherrie-row-list__title">신고 검토 화면</span>
+        <span class="cherrie-row-list__cell" data-collapse>오민재</span>
+        <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-1)">웹</span></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-07 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#191<span aria-hidden="true">↗</span></a></span>
+        <span class="cherrie-row-list__cell cherrie-row-list__more">+3<span class="cherrie-sr-only"> PR 더 있음</span></span>
       </li>
     </ul>
   </div>
@@ -207,11 +207,11 @@
 (() => {
   /* 미리보기 결과 줄: 연 행의 제목과 PR 번호를 모두 적는다 */
   const PR = { "t-2": [234], "t-3": [236], "t-4": [234], "t-5": [227], "t-6": [227], "t-7": [224], "t-8": [199], "t-9": [199], "t-10": [191, 188, 186, 185] };
-  document.getElementById("todo-rows").addEventListener("ui-row-list:open", e => {
-    document.querySelectorAll(".ui-row-list__row[aria-selected]").forEach(r => { r.removeAttribute("aria-selected"); });
+  document.getElementById("todo-rows").addEventListener("cherrie-row-list:open", e => {
+    document.querySelectorAll(".cherrie-row-list__row[aria-selected]").forEach(r => { r.removeAttribute("aria-selected"); });
     e.detail.row.setAttribute("aria-selected", "true");
     const pr = PR[e.detail.key];
-    document.getElementById("pv-out").textContent = "열린 행: " + e.detail.row.querySelector(".ui-row-list__title").textContent + (pr ? " · PR " + pr.map(n => "#" + n).join(" ") : "");
+    document.getElementById("pv-out").textContent = "열린 행: " + e.detail.row.querySelector(".cherrie-row-list__title").textContent + (pr ? " · PR " + pr.map(n => "#" + n).join(" ") : "");
   });
 })();
 </script>

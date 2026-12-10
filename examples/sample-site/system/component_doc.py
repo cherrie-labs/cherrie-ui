@@ -303,8 +303,8 @@ def _is_label(n):
 
 
 def _is_ui(n):
-    """부품 마크업: ui- 클래스나 data-ui 가 있거나, 사람이 조작하는 요소."""
-    return any(c.startswith("ui-") for c in _classes(n)) or "data-ui" in n["attrs"] or n["tag"] in ("button", "input", "select", "textarea")
+    """부품 마크업: cherrie- 클래스나 data-cherrie 가 있거나, 사람이 조작하는 요소."""
+    return any(c.startswith("cherrie-") for c in _classes(n)) or "data-cherrie" in n["attrs"] or n["tag"] in ("button", "input", "select", "textarea")
 
 
 def _text(html, n):
@@ -343,9 +343,9 @@ def _layout_of(decls, loose=False):
     if loose:
         decls = {k: v for k, v in decls.items() if k not in LOOSE}
     # 쪽 바탕과 같은 바탕(밀도 상자가 다시 까는 bg)은 보이지 않으므로 배치 판단에서 뺀다
-    if decls.get("background") == "var(--bg)":
+    if decls.get("background") == "var(--cherrie-bg)":
         decls = {k: v for k, v in decls.items() if k != "background"}
-    gap = re.fullmatch(r"var\(--space-(\d+)\)", decls.get("gap", ""))
+    gap = re.fullmatch(r"var\(--cherrie-space-(\d+)\)", decls.get("gap", ""))
     if not gap or gap.group(1) not in STEPS:
         return None
     n = gap.group(1)
@@ -355,30 +355,30 @@ def _layout_of(decls, loose=False):
         return None
     d = decls.get("display")
     if d == "flex" and decls.get("flex-direction", "row") == "row" and "justify-items" not in decls and "grid-template-columns" not in decls:
-        out = ["ui-cluster", f"ui-cluster--{n}"]
+        out = ["cherrie-cluster", f"cherrie-cluster--{n}"]
         if decls.get("flex-wrap", "nowrap") != "wrap":
-            out.append("ui-cluster--nowrap")
+            out.append("cherrie-cluster--nowrap")
         align = {"center": None, "flex-start": "top", "start": "top", "flex-end": "bottom", "end": "bottom", "baseline": "baseline"}
         if decls.get("align-items", "center") not in align:
             return None
         if align[decls.get("align-items", "center")]:
-            out.append("ui-cluster--" + align[decls.get("align-items", "center")])
+            out.append("cherrie-cluster--" + align[decls.get("align-items", "center")])
         justify = {"flex-start": None, "start": None, "center": "center", "flex-end": "end", "end": "end", "space-between": "between"}
         if decls.get("justify-content", "flex-start") not in justify:
             return None
         if justify[decls.get("justify-content", "flex-start")]:
-            out.append("ui-cluster--" + justify[decls.get("justify-content", "flex-start")])
+            out.append("cherrie-cluster--" + justify[decls.get("justify-content", "flex-start")])
         return " ".join(out)
     column = d == "flex" and decls.get("flex-direction") == "column" and "flex-wrap" not in decls
     grid = d == "grid" and decls.get("grid-template-columns", "minmax(0, 1fr)") == "minmax(0, 1fr)" and "flex-wrap" not in decls and "flex-direction" not in decls
     if column or grid:
-        out = ["ui-stack", f"ui-stack--{n}"]
+        out = ["cherrie-stack", f"cherrie-stack--{n}"]
         cross = decls.get("align-items" if column else "justify-items", "stretch")
         side = {"stretch": None, "start": "start", "flex-start": "start", "center": "center", "end": "end", "flex-end": "end"}
         if cross not in side or "justify-content" in decls or (grid and "align-items" in decls):
             return None
         if side[cross]:
-            out.append("ui-stack--" + side[cross])
+            out.append("cherrie-stack--" + side[cross])
         return " ".join(out)
     return None
 
@@ -487,7 +487,7 @@ class _Emit:
     def node(self, n):
         # 실행하는 스크립트와 미리보기 스타일은 코드가 아니다. 부품이 읽는 자료(<script type="application/json">·
         # Mermaid 원문 <script type="text/plain"> 처럼 실행하지 않는 스크립트)와 그 예시를 채우는 스크립트
-        # (<script data-example-script>: 표에 행을 넣는 setRows, 차트를 그리는 Armatura.chart 등)는 코드다
+        # (<script data-example-script>: 표에 행을 넣는 setRows, 차트를 그리는 Cherrie.chart 등)는 코드다
         if n["tag"] == "script" and ("data-example-script" in n["attrs"] or "data-example-lib" in n["attrs"]):
             return self.keep(n, {"data-example-script", "data-example-lib"})
         if n["tag"] == "script" and not _runs(n):
@@ -677,7 +677,7 @@ def preview_examples(html):
                 problems.append(f"data-example=\"{name}\" 은 그림만 보이는 묶음이라 inert 와 aria-hidden=\"true\" 를 단다")
             out.append({"name": name, "title": name, "note": note, "source": "", "figure": True})
             continue
-        # <template data-example-code> 가 있으면 그 글이 코드다(스크립트로 그리는 부품: 원문을 Armatura.markdown.render 로 넣는 글 등)
+        # <template data-example-code> 가 있으면 그 글이 코드다(스크립트로 그리는 부품: 원문을 Cherrie.markdown.render 로 넣는 글 등)
         given = next((n for n in _walk(ex) if n["tag"] == "template" and "data-example-code" in n["attrs"]), None)
         if given is not None:
             source = dedent(html[given["open_end"]:given["close_start"]])
@@ -860,7 +860,7 @@ SHAPE_NATIVE = ("disabled", "checked", "readonly", "required", "open", "selected
 def example_shape(source, own_classes, own_attrs):
     """예시 코드에서 모양을 정하는 이름: 부품 자기 클래스(블록·변형)와 부품이 읽는 속성. 나온 차례대로."""
     classes, attrs = [], []
-    # API 표에 요소 클래스(ui-tabs__list)만 있고 블록·변형(ui-tabs·ui-tabs--segmented)이 빠진 부품도 있다. 요소 클래스의 앞 이름을 블록으로 본다
+    # API 표에 요소 클래스(cherrie-tabs__list)만 있고 블록·변형(cherrie-tabs·cherrie-tabs--segmented)이 빠진 부품도 있다. 요소 클래스의 앞 이름을 블록으로 본다
     stems = {c.split("__")[0] for c in own_classes}
     for m in re.finditer(r'\sclass="([^"]*)"', source):
         for c in m.group(1).split():
@@ -880,12 +880,12 @@ def example_shape(source, own_classes, own_attrs):
         if v and re.fullmatch(r"""["'][a-z0-9-]{1,16}["']""", v) and a not in SHAPE_CONTENT and v not in values[a]:
             values[a].append(v)
     attrs = [a if not values[a] or len(values[a]) > 3 else " · ".join(f"{a}={v}" for v in values[a]) for a in attrs]
-    # data-ui 값은 어떤 행동이 붙는지 말한다(API 표의 속성 목록에 data-ui 가 없는 부품도 있다)
-    for v in re.findall(r'\sdata-ui="([a-z0-9-]+)"', tags):
-        if f"data-ui={v}" not in attrs:
-            attrs.append(f"data-ui={v}")
-    if any(a.startswith("data-ui=") for a in attrs):
-        attrs = [a for a in attrs if a != "data-ui" and not a.startswith("data-ui · ")]
+    # data-cherrie 값은 어떤 행동이 붙는지 말한다(API 표의 속성 목록에 data-cherrie 가 없는 부품도 있다)
+    for v in re.findall(r'\sdata-cherrie="([a-z0-9-]+)"', tags):
+        if f"data-cherrie={v}" not in attrs:
+            attrs.append(f"data-cherrie={v}")
+    if any(a.startswith("data-cherrie=") for a in attrs):
+        attrs = [a for a in attrs if a != "data-cherrie" and not a.startswith("data-cherrie · ")]
     # 차트 명세(<script type="application/json" data-chart-spec>)의 맨 위 type 이 그림 종류다
     for m in re.finditer(r"<script\b[^>]*data-chart-spec[^>]*>(.*?)</script>", source, flags=re.S):
         try:
@@ -899,26 +899,26 @@ def example_shape(source, own_classes, own_attrs):
         for m in re.finditer(r'\sclass="([^"]*)"', tags):
             for c in m.group(1).split():
                 block = c.split("__")[0].split("--")[0]
-                if c.startswith("ui-") and block not in LAYOUT_BLOCKS and c not in classes and ("__" not in c or block in stems):
+                if c.startswith("cherrie-") and block not in LAYOUT_BLOCKS and c not in classes and ("__" not in c or block in stems):
                     classes.append(c)
     return {"classes": classes, "attrs": attrs}
 
 
 # 모양을 말하지 않는 배치·글자 부품. 다른 이름이 없을 때 끌어오는 클래스에서 뺀다
-LAYOUT_BLOCKS = {"ui-stack", "ui-cluster", "ui-grid", "ui-text", "ui-icon", "ui-sr-only", "ui-root"}
+LAYOUT_BLOCKS = {"cherrie-stack", "cherrie-cluster", "cherrie-grid", "cherrie-text", "cherrie-icon", "cherrie-sr-only", "cherrie-root"}
 
 
 # 행·칸마다 다른 자료를 담는 속성. 모양이 아니므로 값을 보이지 않는다
-SHAPE_CONTENT = {"data-value", "data-key", "data-ui-open", "data-action", "data-col", "data-label", "data-detail-for", "data-for", "data-copy", "data-name",
+SHAPE_CONTENT = {"data-value", "data-key", "data-cherrie-open", "data-action", "data-col", "data-label", "data-detail-for", "data-for", "data-copy", "data-name",
                  "aria-label", "aria-labelledby", "aria-describedby", "aria-controls"}
 
 
 # ── src/css·src/js 에서 뽑는 표 ──
-CLASS_DEF = re.compile(r"\.(ui-[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?)")
+CLASS_DEF = re.compile(r"\.(cherrie-[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?)")
 ATTR_CSS = re.compile(r"\[((?:data|aria)-[a-z0-9-]+)")
 ATTR_JS = re.compile(r"""(?:get|set|has|remove|toggle)Attribute\(\s*["'`]((?:data|aria)-[a-z0-9-]+)|["'`\[]((?:data|aria)-[a-z0-9-]+)(?:[=\]"'`])""")
-EVENT = re.compile(r"""["'`](ui-[a-z0-9-]+:[a-z0-9-]+)["'`]""")
-VAR = re.compile(r"var\(--([a-z0-9-]+)")
+EVENT = re.compile(r"""["'`](cherrie-[a-z0-9-]+:[a-z0-9-]+)["'`]""")
+VAR = re.compile(r"var\(--cherrie-([a-z0-9-]+)")
 
 
 def natural(s):
@@ -927,11 +927,11 @@ def natural(s):
 
 def first_mention(text_items, needle):
     """README 문장 가운데 needle 을 `코드`로 처음 부르는 문장."""
-    # 먼저 그 이름만 든 `코드`(값을 붙인 `aria-busy="true"`·`.ui-x` 꼴 포함), 없으면 이름이 섞인 `코드`
+    # 먼저 그 이름만 든 `코드`(값을 붙인 `aria-busy="true"`·`.cherrie-x` 꼴 포함), 없으면 이름이 섞인 `코드`
     exact = re.compile(r"`\.?" + re.escape(needle) + r"(?:=[^`]*)?`")
     loose = re.compile(r"`[^`]*" + re.escape(needle) + r"(?![a-z0-9_-])[^`]*`")
     pats = [exact]
-    short = re.search(r"(?:__|--)[a-z0-9-]+$", needle) if needle.startswith("ui-") else None
+    short = re.search(r"(?:__|--)[a-z0-9-]+$", needle) if needle.startswith("cherrie-") else None
     if short:  # README 가 부분·변형을 줄여 부르는 꼴(`__close`, `--sm`)
         pats.append(re.compile(r"`" + re.escape(short.group(0)) + r"`"))
     pats.append(loose)
@@ -963,7 +963,7 @@ def api_tables(name, stems, own_blocks, readme_texts, token_names, token_kind, s
     attrs = set(ATTR_CSS.findall(css))
     for a, b in ATTR_JS.findall(js):
         attrs.add(a or b)
-    attrs -= {"data-ui", "data-theme"}
+    attrs -= {"data-cherrie", "data-theme"}
     attributes = [{"name": a, "text": first_mention(readme_texts, a)} for a in sorted(attrs)]
 
     events = sorted(set(EVENT.findall(js)))
@@ -976,12 +976,12 @@ def api_tables(name, stems, own_blocks, readme_texts, token_names, token_kind, s
             continue
         base = None
         for code in re.findall(r"`([^`]+)`", m.group(1)):
-            full = re.match(r"(Armatura\.[A-Za-z]+)\.", code)
+            full = re.match(r"(Cherrie\.[A-Za-z]+)\.", code)
             if full:
                 base = full.group(1)
             elif code.startswith(".") and base:
                 code = base + code
-            if code.startswith("Armatura.") and code not in methods:
+            if code.startswith("Cherrie.") and code not in methods:
                 methods.append(code)
 
     used = []
@@ -997,12 +997,12 @@ def api_tables(name, stems, own_blocks, readme_texts, token_names, token_kind, s
 # 원천 둘 가운데 하나에서만 만든다. 지어낸 이름·역할 글은 없다.
 #   1. README 에 부분 클래스(`__부분`)를 행 머리에 둔 표(머리가 「클래스·요소·부분 | 뜻·하는 일·역할·설명」)가 있으면 그 표의 행.
 #      첫 칸이 클래스 이름(태그를 앞에 붙인 꼴 포함)만으로 된 행만 옮긴다. 속성 선택자가 든 행(상태: `tbody[aria-busy="true"]`)과
-#      첫 칸에 설명 글이 붙은 행(「`td.ui-table__primary`와 같은 행의 …」)은 부분이 아니라 쓰는 법이라 뺀다.
-#      `ui-table__truncate` 같은 도우미 클래스도 BEM 부분(`__`)이라 남긴다.
-#   2. 없으면 「마크업」 절의 html 코드 블록. 자기 블록의 부분 클래스(ui-x__y)를 나온 차례로, 부분 안 부분은 한 단계 들여 적는다.
+#      첫 칸에 설명 글이 붙은 행(「`td.cherrie-table__primary`와 같은 행의 …」)은 부분이 아니라 쓰는 법이라 뺀다.
+#      `cherrie-table__truncate` 같은 도우미 클래스도 BEM 부분(`__`)이라 남긴다.
+#   2. 없으면 「마크업」 절의 html 코드 블록. 자기 블록의 부분 클래스(cherrie-x__y)를 나온 차례로, 부분 안 부분은 한 단계 들여 적는다.
 #      코드에 없어도 README 「부분:」 목록에 있거나 README 가 이름·역할을 준 자기 부분은 끝에 더한다(깊이 0, 요소 칸 —).
 #      이름 칸은 README 가 그 부분을 「이름(`__부분`)」·「이름은 `__부분`이다」 꼴로 부른 낱말이다(표 칸·번호 목록의 글에서도 찾는다).
-#      역할 칸은 그 부분이 주어인 문장(「`__foot`은 …」 「발(`__foot`)은 …」)이나 그 부분을 정의하는 문장(「날짜 구분은 `ui-chat__day`」),
+#      역할 칸은 그 부분이 주어인 문장(「`__foot`은 …」 「발(`__foot`)은 …」)이나 그 부분을 정의하는 문장(「날짜 구분은 `cherrie-chat__day`」),
 #      없으면 이 부품의 부분 가운데 그 부분 하나만 부르는 문장을 「언급」으로 적는다.
 #      문장 원천은 README 문단과 글머리표 항목뿐이다. 표 칸(좁은 폭 동작 표 등)과 번호 목록(순서를 말한다)의 조각은 쓰지 않는다.
 #   줄인 이름(`__foot`)은 그 접미사를 가진 자기 부분이 하나뿐이고, 부품 블록이 하나이거나 그 부분이 주된 블록(코드에 먼저 나온 블록)의 것일 때 그 부분이다.
@@ -1015,8 +1015,8 @@ LISTING = re.compile(r"^\s*부분\s*[:：]")
 # 「서랍 안 사이드바(`…`)」처럼 앞 낱말이 자리를 말하는 꼴은 뒤 낱말만 이름이다
 PLACE_WORDS = {"안", "밖", "위", "아래", "옆", "뒤", "앞", "속", "끝의", "각"}
 PARTICLE_END = re.compile(r"(은|는|이|가|을|를|의|에|와|과|로|도|만|고|며|면|서|다|해|한|된|인|게|어|아|여)$")
-# README 표 첫 칸의 클래스 하나: `ui-table__sub` · `tr.ui-table__detail` · `__node--store` · `--external`
-TABLE_CLASS = re.compile(r"(?:[a-z]+\.)?(?:ui-[a-z0-9-]+)?(?:__|--)[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?|(?:[a-z]+\.)?ui-[a-z0-9-]+")
+# README 표 첫 칸의 클래스 하나: `cherrie-table__sub` · `tr.cherrie-table__detail` · `__node--store` · `--external`
+TABLE_CLASS = re.compile(r"(?:[a-z]+\.)?(?:cherrie-[a-z0-9-]+)?(?:__|--)[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?|(?:[a-z]+\.)?cherrie-[a-z0-9-]+")
 
 
 def anatomy_texts(sections, intro):
@@ -1040,7 +1040,7 @@ def anatomy_texts(sections, intro):
 
 def _short_ok(part, parts, primary=""):
     """줄인 이름(`__foot`)이 이 부분 하나만 가리키는가. 자기 부분 가운데 그 접미사가 하나뿐이고, 부품의 블록이 하나이거나
-    그 부분이 주된 블록(「마크업」 코드에 먼저 나온 블록, Chat 의 ui-chat)의 것일 때다.
+    그 부분이 주된 블록(「마크업」 코드에 먼저 나온 블록, Chat 의 cherrie-chat)의 것일 때다.
     블록이 여럿인 부품의 README 는 다른 블록이나 다른 부품의 같은 이름 부분도 줄여 부른다(Page 의 `__row` 는 FormLayout 의 줄이다)."""
     tail = part.split("__", 1)[1]
     if sum(1 for p in parts if p.split("__", 1)[1] == tail) != 1:
@@ -1049,7 +1049,7 @@ def _short_ok(part, parts, primary=""):
 
 
 def _part_code(part, short_ok, variants=True):
-    """README 가 부분 하나만 부르는 `코드` 꼴: `ui-card__foot` · `.ui-card__foot` · `a.ui-list__row` · 변형 붙은 꼴, short_ok 이면 `__foot` 도."""
+    """README 가 부분 하나만 부르는 `코드` 꼴: `cherrie-card__foot` · `.cherrie-card__foot` · `a.cherrie-list__row` · 변형 붙은 꼴, short_ok 이면 `__foot` 도."""
     names = [re.escape(part)]
     if short_ok:
         names.append(re.escape("__" + part.split("__", 1)[1]))
@@ -1067,14 +1067,14 @@ def _name_words(words):
 
 
 def _define_pat(part, short_ok):
-    """「날짜 구분은 `ui-chat__day`」「근거는 `ui-chat__cite` 단추다」처럼 낱말이 그 부분을 정의하는 꼴. 변형 붙은 꼴(`--success`)은 아니다."""
+    """「날짜 구분은 `cherrie-chat__day`」「근거는 `cherrie-chat__cite` 단추다」처럼 낱말이 그 부분을 정의하는 꼴. 변형 붙은 꼴(`--success`)은 아니다."""
     return re.compile(r"(?:^|(?<=[\s(「,]))((?:[가-힣]+ )?[가-힣]+(?:·[가-힣]+)*)(?:은|는) " + _part_code(part, short_ok, variants=False)
                       + r"(?=(?:이)?다(?:\.|\s|$)|,| [가-힣]+(?:이)?다(?:\.|$))")
 
 
 def part_name(texts, part, short_ok):
-    """「발(`__foot`)」「가격(`ui-card__price`)은」처럼 괄호 안이 이 부분의 코드 하나뿐인 자리의 앞 낱말(둘까지),
-    없으면 「날짜 구분은 `ui-chat__day`」처럼 그 부분을 정의하는 낱말."""
+    """「발(`__foot`)」「가격(`cherrie-card__price`)은」처럼 괄호 안이 이 부분의 코드 하나뿐인 자리의 앞 낱말(둘까지),
+    없으면 「날짜 구분은 `cherrie-chat__day`」처럼 그 부분을 정의하는 낱말."""
     code = _part_code(part, short_ok)
     pat = re.compile(r"(?:^|(?<=[\s(「,]))((?:(?:한|두|세|네) )?(?:[가-힣A-Za-z]+ )?[가-힣]+(?:·[가-힣]+)*)\(" + code + r"(?:,[^)`]*)?\)")
     for t in texts:
@@ -1090,7 +1090,7 @@ def part_name(texts, part, short_ok):
 
 
 def part_role(texts, part, short_ok, parts=(), primary=""):
-    """(문장, 종류). 종류 role 은 그 부분이 주어인 문장(「`__foot`은 …」「발(`__foot`)은 …」)이나 정의하는 문장(「날짜 구분은 `ui-chat__day`」),
+    """(문장, 종류). 종류 role 은 그 부분이 주어인 문장(「`__foot`은 …」「발(`__foot`)은 …」)이나 정의하는 문장(「날짜 구분은 `cherrie-chat__day`」),
     mention 은 이 부품의 부분 가운데 그 부분 하나만 부르는 문장이다. 「부분: …」처럼 이름만 늘어놓은 문장은 쓰지 않는다."""
     code = _part_code(part, short_ok)
     # 「`__foot`은」 「`__foot`(설명)은」 「발(`__foot`)은」
@@ -1141,7 +1141,7 @@ def _table_row_classes(cell):
 
 
 def _listed_parts(texts, parts, primary=""):
-    """README 「부분: `ui-card__head` · …」 목록에 든 자기 부분, 적힌 차례."""
+    """README 「부분: `cherrie-card__head` · …」 목록에 든 자기 부분, 적힌 차례."""
     out = []
     for t in texts:
         for s in sentences(t):
@@ -1242,7 +1242,7 @@ def anatomy_notes(items, table):
         gone = " ".join(s for s in whole if s.strip() in used)
         names = []
         for code in re.findall(r"`([^`]+)`", gone):
-            for v in re.findall(r"(?:ui-[a-z0-9-]+)?__[a-z0-9-]+", code):
+            for v in re.findall(r"(?:cherrie-[a-z0-9-]+)?__[a-z0-9-]+", code):
                 if v not in names:
                     names.append(v)
         out.append({**it, "text": " ".join(s.strip() for s in kept), "parts": names})
@@ -1251,15 +1251,15 @@ def anatomy_notes(items, table):
 
 # ── 색 대비 ──
 # 부품의 CSS 규칙이 읽는 색 토큰 가운데 scripts/check_contrast.py 의 pairs() 가 짝으로 재는 조합.
-# 규칙의 몫: 주어 조각의 첫 클래스 블록이 다른 부품의 블록이면 그 부품 몫이다(tooltip.css 의 `.ui-kbd` 는 Kbd).
-# 다른 부품 클래스 안에서 꾸미는 문맥 규칙(`.ui-tooltip .ui-kbd`)과 클래스가 없는 규칙은 그 파일 부품의 몫이다.
+# 규칙의 몫: 주어 조각의 첫 클래스 블록이 다른 부품의 블록이면 그 부품 몫이다(tooltip.css 의 `.cherrie-kbd` 는 Kbd).
+# 다른 부품 클래스 안에서 꾸미는 문맥 규칙(`.cherrie-tooltip .cherrie-kbd`)과 클래스가 없는 규칙은 그 파일 부품의 몫이다.
 # 글자·선 토큰과 바탕 토큰이 같은 부품 규칙에 나오면 짝으로 넣는다(두 색이 실제로 한 자리에서 겹치는지는 보지 않는다).
 # 글자·선 토큰의 짝 바탕이 그 부품 규칙에 하나도 없으면 쪽 바탕(PAGE_BG) 위에서 잰다(page: true).
 # 값은 같은 계산식(tokens_lib.contrast)으로 기본 프리셋의 두 테마에서 잰다.
 WCAG = {4.5: ("1.4.3", "글자 대비(최소)"), 3: ("1.4.11", "텍스트 아닌 대비")}
 PAGE_BG = ("bg", "surface")
 CSS_RULE = re.compile(r"([^{}]+)\{([^{}]*)\}")
-CLASS_SEL = re.compile(r"\.(ui-[a-z0-9_-]+)")
+CLASS_SEL = re.compile(r"\.(cherrie-[a-z0-9_-]+)")
 
 
 def _block(cls):

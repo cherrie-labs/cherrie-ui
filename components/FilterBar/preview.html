@@ -9,11 +9,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-section); max-width: 880px; margin-inline: auto; }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cherrie-gap-section); max-width: 880px; margin-inline: auto; }
+  .pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); margin-bottom: var(--cherrie-space-8); }
   /* 390px 휴대폰 화면 폭(본문 358px)을 흉내 내는 틀. 바는 자기 폭으로 좁은 모양을 고른다 */
-  .pv-narrow { width: 390px; max-width: 100%; margin-inline: auto; padding: var(--space-16); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); box-sizing: border-box; }
+  .pv-narrow { width: 390px; max-width: 100%; margin-inline: auto; padding: var(--cherrie-space-16); border: 1px dashed var(--cherrie-border-strong); border-radius: var(--cherrie-radius-lg); box-sizing: border-box; }
   /* 좁은 틀 견본은 이름표와 함께 틀 폭(390)으로 묶어 가운데에 둔다(한쪽 빈 상자) */
   @media (min-width: 600px) { [data-example]:has(> .pv-narrow) { max-width: 390px; margin-inline: auto; } }
 </style>
@@ -22,70 +22,70 @@
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-stack">
   <section data-example="찾기 · 거르기 · 동작">
     <div class="pv-cap">찾기 · 거르기 ←16→ … 동작은 오른쪽 끝</div>
-    <div class="ui-filter-bar" role="group" aria-label="할 일 도구" data-ui="filter-bar">
-      <div class="ui-input-wrap ui-filter-bar__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" placeholder="제목으로 찾기" aria-label="할 일 찾기"></div>
-      <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태로 거르기" data-narrow="sheet">
-        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true" data-default>전체 <span class="ui-tag__n">83</span></button>
-        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">진행 중 <span class="ui-tag__n">12</span></button>
-        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">막힘 <span class="ui-tag__n">29</span></button>
+    <div class="cherrie-filter-bar" role="group" aria-label="할 일 도구" data-cherrie="filter-bar">
+      <div class="cherrie-input-wrap cherrie-filter-bar__search"><i class="cherrie-icon" data-icon="magnifying-glass"></i><input class="cherrie-input cherrie-input--sm" type="search" placeholder="제목으로 찾기" aria-label="할 일 찾기"></div>
+      <div class="cherrie-tag-group cherrie-filter-bar__group" role="group" aria-label="상태로 거르기" data-narrow="sheet">
+        <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="true" data-default>전체 <span class="cherrie-tag__n">83</span></button>
+        <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">진행 중 <span class="cherrie-tag__n">12</span></button>
+        <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">막힘 <span class="cherrie-tag__n">29</span></button>
       </div>
-      <div class="ui-filter-bar__actions"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm"><i class="ui-icon" data-icon="export"></i><span class="ui-filter-bar__action-label">내보내기</span></button></div>
+      <div class="cherrie-filter-bar__actions"><button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm"><i class="cherrie-icon" data-icon="export"></i><span class="cherrie-filter-bar__action-label">내보내기</span></button></div>
     </div>
   </section>
   <section data-example="정렬 구분선">
     <div class="pv-cap">거르기와 정렬을 세로선으로 더 가른다</div>
-    <div class="ui-filter-bar" role="group" aria-label="기획서 도구">
-      <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="거르기">
-        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true" data-default>전체</button>
-        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">막힘 있음</button>
-        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">P0 있음</button>
+    <div class="cherrie-filter-bar" role="group" aria-label="기획서 도구">
+      <div class="cherrie-tag-group cherrie-filter-bar__group" role="group" aria-label="거르기">
+        <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="true" data-default>전체</button>
+        <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">막힘 있음</button>
+        <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">P0 있음</button>
       </div>
-      <hr class="ui-filter-bar__sep" aria-orientation="vertical">
-      <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="정렬">
-        <span class="ui-filter-bar__label">정렬</span>
-        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true">기본</button>
-        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">막힘순</button>
+      <hr class="cherrie-filter-bar__sep" aria-orientation="vertical">
+      <div class="cherrie-tag-group cherrie-filter-bar__group" role="group" aria-label="정렬">
+        <span class="cherrie-filter-bar__label">정렬</span>
+        <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="true">기본</button>
+        <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">막힘순</button>
       </div>
-      <div class="ui-filter-bar__actions"><button type="button" class="ui-btn ui-btn--text ui-btn--sm">조건 지우기</button><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">내보내기</button></div>
+      <div class="cherrie-filter-bar__actions"><button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm">조건 지우기</button><button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">내보내기</button></div>
     </div>
   </section>
   <section data-example="390px 틀">
     <div class="pv-cap">390px 틀 — 첫 줄에 [검색 칸][필터 N][동작 아이콘]만 남는다. 「필터」를 누르면 칩이 아래 시트로 옮겨 간다</div>
     <div class="pv-narrow">
-      <div class="ui-filter-bar" role="group" aria-label="주문 도구" data-ui="filter-bar">
-        <div class="ui-input-wrap ui-filter-bar__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" placeholder="주문 찾기" aria-label="주문 찾기"></div>
-        <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet">
-          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true" data-default>전체 <span class="ui-tag__n">412</span></button>
-          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">결제 완료 <span class="ui-tag__n">38</span></button>
-          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">배송 준비 <span class="ui-tag__n">21</span></button>
-          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">배송 중 <span class="ui-tag__n">57</span></button>
-          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">배송 완료 <span class="ui-tag__n">270</span></button>
-          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">취소 <span class="ui-tag__n">14</span></button>
-          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">반품 <span class="ui-tag__n">12</span></button>
+      <div class="cherrie-filter-bar" role="group" aria-label="주문 도구" data-cherrie="filter-bar">
+        <div class="cherrie-input-wrap cherrie-filter-bar__search"><i class="cherrie-icon" data-icon="magnifying-glass"></i><input class="cherrie-input cherrie-input--sm" type="search" placeholder="주문 찾기" aria-label="주문 찾기"></div>
+        <div class="cherrie-tag-group cherrie-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet">
+          <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="true" data-default>전체 <span class="cherrie-tag__n">412</span></button>
+          <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">결제 완료 <span class="cherrie-tag__n">38</span></button>
+          <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">배송 준비 <span class="cherrie-tag__n">21</span></button>
+          <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">배송 중 <span class="cherrie-tag__n">57</span></button>
+          <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">배송 완료 <span class="cherrie-tag__n">270</span></button>
+          <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">취소 <span class="cherrie-tag__n">14</span></button>
+          <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">반품 <span class="cherrie-tag__n">12</span></button>
         </div>
-        <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="결제 수단" data-narrow="sheet">
-          <span class="ui-filter-bar__label">결제 수단</span>
-          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true" data-default>전체</button>
-          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">카드</button>
-          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">계좌 이체</button>
-          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">간편 결제</button>
+        <div class="cherrie-tag-group cherrie-filter-bar__group" role="group" aria-label="결제 수단" data-narrow="sheet">
+          <span class="cherrie-filter-bar__label">결제 수단</span>
+          <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="true" data-default>전체</button>
+          <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">카드</button>
+          <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">계좌 이체</button>
+          <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">간편 결제</button>
         </div>
-        <div class="ui-filter-bar__actions">
-          <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm"><i class="ui-icon" data-icon="export"></i><span class="ui-filter-bar__action-label">내보내기</span></button>
+        <div class="cherrie-filter-bar__actions">
+          <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm"><i class="cherrie-icon" data-icon="export"></i><span class="cherrie-filter-bar__action-label">내보내기</span></button>
         </div>
       </div>
     </div>
   </section>
 </div>
 <script>
-document.querySelectorAll('.ui-filter-bar__group').forEach(g => {
+document.querySelectorAll('.cherrie-filter-bar__group').forEach(g => {
   g.addEventListener('click', e => {
-    const b = e.target.closest('.ui-tag--filter'); if (!b) return;
-    g.querySelectorAll('.ui-tag--filter').forEach(x => { x.setAttribute('aria-pressed', String(x === b)); });
+    const b = e.target.closest('.cherrie-tag--filter'); if (!b) return;
+    g.querySelectorAll('.cherrie-tag--filter').forEach(x => { x.setAttribute('aria-pressed', String(x === b)); });
   });
 });
 </script>

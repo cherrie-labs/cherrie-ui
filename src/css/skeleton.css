@@ -1,10 +1,10 @@
 /* Skeleton */
-.ui-skeleton { display: block; height: 16px; border-radius: var(--radius-xs); background: var(--surface-skeleton); animation: ui-pulse 1000ms var(--ease-linear) infinite alternate; }
-.ui-skeleton--text { height: 12px; margin: 4px 0; }
-.ui-skeleton--title { height: 20px; width: 40%; }
-.ui-skeleton--circle { width: var(--control-md); height: var(--control-md); flex: none; border-radius: var(--radius-full); }
-.ui-skeleton--block { height: 120px; border-radius: var(--radius-lg); }
-/* 내용이 오면 틀을 치우고 내용에 ui-reveal 을 단다 */
-.ui-reveal { animation: ui-reveal var(--duration-slow) var(--ease-in-out) both; }
-@keyframes ui-pulse { from { opacity: 1; } to { opacity: 0.5; } }
-@keyframes ui-reveal { from { opacity: 0; filter: blur(var(--blur-small)); } }
+.cherrie-skeleton { display: block; height: 16px; border-radius: var(--cherrie-radius-xs); background: var(--cherrie-surface-skeleton); animation: cherrie-pulse 1000ms var(--cherrie-ease-linear) infinite alternate; }
+.cherrie-skeleton--text { height: 12px; margin: 4px 0; }
+.cherrie-skeleton--title { height: 20px; width: 40%; }
+.cherrie-skeleton--circle { width: var(--cherrie-control-md); height: var(--cherrie-control-md); flex: none; border-radius: var(--cherrie-radius-full); }
+.cherrie-skeleton--block { height: 120px; border-radius: var(--cherrie-radius-lg); }
+/* 내용이 오면 틀을 치우고 내용에 cherrie-reveal 을 단다 */
+.cherrie-reveal { animation: cherrie-reveal var(--cherrie-duration-slow) var(--cherrie-ease-in-out) both; }
+@keyframes cherrie-pulse { from { opacity: 1; } to { opacity: 0.5; } }
+@keyframes cherrie-reveal { from { opacity: 0; filter: blur(var(--cherrie-blur-small)); } }

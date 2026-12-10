@@ -1,10 +1,10 @@
 /* DateInput — 날짜 칸. 직접 입력하거나 달력 팝오버에서 고른다. 폼에는 ISO(YYYY-MM-DD)가 숨은 입력으로 간다.
-   <div class="ui-field ui-date-input" data-ui="date-input" data-name="visit" data-value="2026-10-17"
+   <div class="cherrie-field cherrie-date-input" data-cherrie="date-input" data-name="visit" data-value="2026-10-17"
         data-min="2026-10-01" data-max="2026-12-31" data-format="iso|long" data-quick="today,tomorrow" data-week-start="1">
-     <label class="ui-field__label" for="visit">예약일</label>
-     <input class="ui-input" id="visit">
+     <label class="cherrie-field__label" for="visit">예약일</label>
+     <input class="cherrie-input" id="visit">
    </div>
-   명령형: Armatura.dateInput.get(el) → {getValue, setValue, setOptions, open, close, setDisabled, setReadOnly}. */
+   명령형: Cherrie.dateInput.get(el) → {getValue, setValue, setOptions, open, close, setDisabled, setReadOnly}. */
 (() => {
   const inst = new WeakMap();
   let U;
@@ -16,7 +16,7 @@
   };
 
   function setup(host) {
-    U = Armatura.dateUtil;
+    U = Cherrie.dateUtil;
     const d = host.dataset;
     const o = { isDisabled: null };
     if (d.disableWeekends !== undefined) o.isDisabled = dt => { const w = dt.getDay(); return w === 0 || w === 6; };
@@ -24,12 +24,12 @@
     /* ── 뼈대 만들기 ── */
     let input = host.querySelector("input:not([type=hidden])");
     if (!input) { input = document.createElement("input"); host.appendChild(input); }
-    input.classList.add("ui-input");
+    input.classList.add("cherrie-input");
     input.type = "text";
     input.autocomplete = "off";
     input.spellcheck = false;
-    if (!input.id) input.id = U.uid("ui-date");
-    const label = host.querySelector(".ui-field__label");
+    if (!input.id) input.id = U.uid("cherrie-date");
+    const label = host.querySelector(".cherrie-field__label");
     if (label && !label.getAttribute("for")) label.setAttribute("for", input.id);
 
     const ownName = input.getAttribute("name");
@@ -40,12 +40,12 @@
     host.appendChild(hidden);
 
     const box = document.createElement("div");
-    box.className = "ui-input-wrap ui-date-input__box";
+    box.className = "cherrie-input-wrap cherrie-date-input__box";
     input.parentNode.insertBefore(box, input);
     box.appendChild(input);
 
-    const clearBtn = U.button("ui-date-input__clear", "x", "날짜 지우기");
-    const openBtn = U.button("ui-date-input__open", "calendar-blank", "달력 열기");
+    const clearBtn = U.button("cherrie-date-input__clear", "x", "날짜 지우기");
+    const openBtn = U.button("cherrie-date-input__open", "calendar-blank", "달력 열기");
     openBtn.setAttribute("aria-haspopup", "dialog");
     openBtn.setAttribute("aria-expanded", "false");
     clearBtn.hidden = true;
@@ -53,8 +53,8 @@
     box.appendChild(openBtn);
 
     const pop = document.createElement("div");
-    pop.className = "ui-popover ui-date-input__pop";
-    pop.id = U.uid("ui-date-pop");
+    pop.className = "cherrie-popover cherrie-date-input__pop";
+    pop.id = U.uid("cherrie-date-pop");
     pop.setAttribute("role", "dialog");
     pop.setAttribute("aria-label", `${label ? `${label.textContent.replace(/\(선택\)/, "").trim()} ` : ""}날짜 고르기`);
     pop.hidden = true;
@@ -65,17 +65,17 @@
     let quickBox = null;
     if (quickKeys.length) {
       quickBox = document.createElement("div");
-      quickBox.className = "ui-date-input__quick";
+      quickBox.className = "cherrie-date-input__quick";
       quickKeys.forEach(k => {
         const b = document.createElement("button");
-        b.type = "button"; b.className = "ui-btn ui-btn--text ui-btn--sm"; b.setAttribute("data-pick", k);
+        b.type = "button"; b.className = "cherrie-btn cherrie-btn--text cherrie-btn--sm"; b.setAttribute("data-pick", k);
         b.textContent = QUICK[k].label;
         quickBox.appendChild(b);
       });
       pop.appendChild(quickBox);
     }
     box.appendChild(pop);
-    Armatura.init(box);
+    Cherrie.init(box);
 
     /* ── 값과 옵션 ── */
     let value = "";
@@ -111,7 +111,7 @@
     }
     function emit() {
       hidden.dispatchEvent(new Event("change", { bubbles: true }));
-      host.dispatchEvent(new CustomEvent("ui-date-input:change", { bubbles: true, detail: { value, date: value ? U.parseISO(value) : null } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ host.dispatchEvent(new CustomEvent("date-input:change", { bubbles: true, detail: { value, date: value ? U.parseISO(value) : null } }));
+      host.dispatchEvent(new CustomEvent("cherrie-date-input:change", { bubbles: true, detail: { value, date: value ? U.parseISO(value) : null } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ host.dispatchEvent(new CustomEvent("date-input:change", { bubbles: true, detail: { value, date: value ? U.parseISO(value) : null } }));
     }
     function set(iso, notify) {
       const changed = iso !== value;
@@ -149,7 +149,7 @@
     }
 
     /* ── 달력 ── */
-    const cal = Armatura.calendar.mount(calEl, {
+    const cal = Cherrie.calendar.mount(calEl, {
       weekStart: d.weekStart === "1" ? 1 : 0,
       min: min(), max: max(), isDisabled: o.isDisabled,
       onChange(detail) {
@@ -274,14 +274,14 @@
   }
 
   function get(idOrEl) {
-    const el = Armatura.byId(idOrEl);
-    if (el && !inst.get(el)) Armatura.init(el.parentNode || document);
+    const el = Cherrie.byId(idOrEl);
+    if (el && !inst.get(el)) Cherrie.init(el.parentNode || document);
     return el && inst.get(el);
   }
 
-  function boot() { Armatura.register("date-input", setup); }
+  function boot() { Cherrie.register("date-input", setup); }
   Promise.resolve().then(boot);
-  Armatura.dateInput = {
+  Cherrie.dateInput = {
     get,
     open(id) { const a = get(id); a && a.open(); },
     close(id) { const a = get(id); a && a.close(); }

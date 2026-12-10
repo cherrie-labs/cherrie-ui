@@ -1499,8 +1499,8 @@ window.SystemData = {
   {
    "name": "key-solid",
    "group": "key",
-   "usage": "키 단추(`ui-btn--key`)의 바탕. 상세 화면에 하나뿐인 결정적 동작(결제하기·가입하기)에만 쓴다. 목록·설정·폼 등 일반 화면의 주 단추는 `accent`(검정)다. 그 위 글자는 `text-on-key`.",
-   "summary": "키 단추(`ui-btn--key`)의 바탕. 상세 화면에 하나뿐인 결정적 동작에만 쓴다.",
+   "usage": "키 단추(`cherrie-btn--key`)의 바탕. 상세 화면에 하나뿐인 결정적 동작(결제하기·가입하기)에만 쓴다. 목록·설정·폼 등 일반 화면의 주 단추는 `accent`(검정)다. 그 위 글자는 `text-on-key`.",
+   "summary": "키 단추(`cherrie-btn--key`)의 바탕. 상세 화면에 하나뿐인 결정적 동작에만 쓴다.",
    "themed": true,
    "values": {
     "light": {
@@ -3279,7 +3279,7 @@ window.SystemData = {
      "light": "inset 0 0 0 1px oklch(20% 0.01 260 / 0.06)",
      "dark": "inset 0 0 0 1px oklch(100% 0 0 / 0.08)"
     },
-    "usage": "사진 안쪽 1px 고리. 밝은 사진이 흰 바탕에 녹지 않게 사진 틀(`.ui-aspect::after`) 위에 그린다. 떠 있는 정도를 나타내는 그림자가 아니다."
+    "usage": "사진 안쪽 1px 고리. 밝은 사진이 흰 바탕에 녹지 않게 사진 틀(`.cherrie-aspect::after`) 위에 그린다. 떠 있는 정도를 나타내는 그림자가 아니다."
    }
   ]
  },
@@ -3599,7 +3599,7 @@ window.SystemData = {
   ]
  },
  "density": {
-  "note": "사이트 최상위 요소(`<html>`)에 `data-density=\"<id>\"`를 단다. 속성이 없으면 `default` 단계다. 안쪽 상자에 다시 달면 그 상자 안만 바뀐다(섬). 섬은 쪽 여백 역할(`scope: page`인 `page-gutter`·`page-pad-*`)을 다시 선언하지 않고 바깥 값을 물려받는다. 그 역할은 `<html>`과 `.ui-page`에 단 `data-density`만 따른다. 역할 토큰은 원시 토큰을 가리키고, 부품과 제품 CSS는 역할 토큰을 읽는다. 제품 CSS는 역할 토큰 값을 다시 선언하지 않는다.",
+  "note": "사이트 최상위 요소(`<html>`)에 `data-density=\"<id>\"`를 단다. 속성이 없으면 `default` 단계다. 안쪽 상자에 다시 달면 그 상자 안만 바뀐다(섬). 섬은 쪽 여백 역할(`scope: page`인 `page-gutter`·`page-pad-*`)을 다시 선언하지 않고 바깥 값을 물려받는다. 그 역할은 `<html>`과 `.cherrie-page`에 단 `data-density`만 따른다. 역할 토큰은 원시 토큰을 가리키고, 부품과 제품 CSS는 역할 토큰을 읽는다. 제품 CSS는 역할 토큰 값을 다시 선언하지 않는다.",
   "attribute": "data-density",
   "default": "regular",
   "levels": [
@@ -3640,33 +3640,33 @@ window.SystemData = {
    ],
    "usage": "뜨는 면은 `spacious` 안에서도 `regular` 값으로 그린다. 가장 가까운 `data-density` 조상이 `spacious`일 때만 그렇고, `compact` 사이트·`compact` 섬 안에서는 `compact`, `compact` 사이트 안 `spacious` 섬에서는 `regular`다. 뜨는 면 자신에 `data-density`를 달면 그 값을 따른다. `selectors`는 `src/css/00-base.css`의 모달 층·떠 있는 층 목록 전부에 `outsideBase`를 더한 것이다. 빌드가 두 집합이 같은지 검사한다.",
    "selectors": [
-    ".ui-dialog",
-    ".ui-drawer",
-    ".ui-overlay",
-    ".ui-bottom-sheet",
-    ".ui-popover",
-    ".ui-menu",
-    ".ui-listbox",
-    ".ui-command-palette",
-    ".ui-toast",
-    ".ui-hover-card",
-    ".ui-tooltip",
-    ".ui-context-menu",
-    ".ui-mobile-menu",
-    ".ui-overflow__panel"
+    ".cherrie-dialog",
+    ".cherrie-drawer",
+    ".cherrie-overlay",
+    ".cherrie-bottom-sheet",
+    ".cherrie-popover",
+    ".cherrie-menu",
+    ".cherrie-listbox",
+    ".cherrie-command-palette",
+    ".cherrie-toast",
+    ".cherrie-hover-card",
+    ".cherrie-tooltip",
+    ".cherrie-context-menu",
+    ".cherrie-mobile-menu",
+    ".cherrie-overflow__panel"
    ],
    "outsideBase": [
-    ".ui-dialog",
-    ".ui-drawer",
-    ".ui-toast",
-    ".ui-tooltip",
-    ".ui-context-menu"
+    ".cherrie-dialog",
+    ".cherrie-drawer",
+    ".cherrie-toast",
+    ".cherrie-tooltip",
+    ".cherrie-context-menu"
    ],
-   "outsideBaseUsage": "00-base.css 목록 밖에서 뜨는 면. `ui-dialog`·`ui-drawer`는 `dialog.ui-overlay` 안의 상자이고, 토스트·툴팁·컨텍스트 메뉴는 자기 CSS로 띄운다."
+   "outsideBaseUsage": "00-base.css 목록 밖에서 뜨는 면. `cherrie-dialog`·`cherrie-drawer`는 `dialog.cherrie-overlay` 안의 상자이고, 토스트·툴팁·컨텍스트 메뉴는 자기 CSS로 띄운다."
   },
   "frames": {
    "read": {
-    "usage": "읽는 쪽 틀(`.ui-page[data-frame=\"read\"]`) 안에서 다시 선언하는 글자 역할. 값이 역할 이름이면 그 역할을 가리키고, 글자 스타일 이름이면 그 스타일이다. 쪽 머리 설명은 본문(`copy-prose`)과 같은 크기로 둔다. `regular`의 표 칸은 `body`로 올려 본문 아래 두 단계로 내려가지 않게 한다. 절 제목은 읽는 글 h2(`heading-prose-2`)와 같게 두어, `Section`으로 짠 절과 마크다운 절의 제목이 같은 크기가 된다. `compact`는 쪽 제목(`heading-2`)과 같아지므로 자기 절 제목을 그대로 쓴다. `build_tokens.py`가 이 값으로 `.ui-page[data-frame=\"read\"]` 블록과 도움 변수 `--read-<역할>`을 내고, 검사 5·7이 그 블록을 따라가 본다.",
+    "usage": "읽는 쪽 틀(`.cherrie-page[data-frame=\"read\"]`) 안에서 다시 선언하는 글자 역할. 값이 역할 이름이면 그 역할을 가리키고, 글자 스타일 이름이면 그 스타일이다. 쪽 머리 설명은 본문(`copy-prose`)과 같은 크기로 둔다. `regular`의 표 칸은 `body`로 올려 본문 아래 두 단계로 내려가지 않게 한다. 절 제목은 읽는 글 h2(`heading-prose-2`)와 같게 두어, `Section`으로 짠 절과 마크다운 절의 제목이 같은 크기가 된다. `compact`는 쪽 제목(`heading-2`)과 같아지므로 자기 절 제목을 그대로 쓴다. `build_tokens.py`가 이 값으로 `.cherrie-page[data-frame=\"read\"]` 블록과 도움 변수 `--cherrie-read-<역할>`을 내고, 검사 5·7이 그 블록을 따라가 본다.",
     "roles": {
      "copy-lead": "copy-prose",
      "copy-cell": {
@@ -3684,7 +3684,7 @@ window.SystemData = {
   },
   "width": {
    "attribute": "data-width",
-   "usage": "폭을 바꾸는 속성. `<html data-width=\"read\">`는 사이트 전체를 읽는 사이트로 만들어 `content-max`를 `read-max`로 줄인다. `ui-page`에 단 `data-width=\"full\"`은 그 쪽만 `content-max`를 없앤다.",
+   "usage": "폭을 바꾸는 속성. `<html data-width=\"read\">`는 사이트 전체를 읽는 사이트로 만들어 `content-max`를 `read-max`로 줄인다. `cherrie-page`에 단 `data-width=\"full\"`은 그 쪽만 `content-max`를 없앤다.",
    "rules": [
     {
      "selector": ":root[data-width=\"read\"]",
@@ -3693,7 +3693,7 @@ window.SystemData = {
      }
     },
     {
-     "selector": ".ui-page[data-width=\"full\"]",
+     "selector": ".cherrie-page[data-width=\"full\"]",
      "values": {
       "content-max": "100%"
      }
@@ -3930,7 +3930,7 @@ window.SystemData = {
    {
     "name": "copy-body",
     "kind": "type",
-    "usage": "화면 기본 본문(`ui-text`, 폼 설명).",
+    "usage": "화면 기본 본문(`cherrie-text`, 폼 설명).",
     "values": {
      "compact": "body",
      "regular": "body",
@@ -3940,7 +3940,7 @@ window.SystemData = {
    {
     "name": "copy-prose",
     "kind": "type",
-    "usage": "읽는 글(`ui-prose`).",
+    "usage": "읽는 글(`cherrie-prose`).",
     "values": {
      "compact": "body",
      "regular": "body-lg",
@@ -3950,7 +3950,7 @@ window.SystemData = {
    {
     "name": "copy-lead",
     "kind": "type",
-    "usage": "쪽 머리 설명(`ui-heading__desc`), 띠 소개 문단.",
+    "usage": "쪽 머리 설명(`cherrie-heading__desc`), 띠 소개 문단.",
     "values": {
      "compact": "body",
      "regular": "body",
@@ -3970,7 +3970,7 @@ window.SystemData = {
    {
     "name": "copy-card",
     "kind": "type",
-    "usage": "카드 본문(`ui-card__body`).",
+    "usage": "카드 본문(`cherrie-card__body`).",
     "values": {
      "compact": "body-sm",
      "regular": {
@@ -3996,7 +3996,7 @@ window.SystemData = {
    {
     "name": "heading-section",
     "kind": "type",
-    "usage": "절 제목(`ui-section__title`).",
+    "usage": "절 제목(`cherrie-section__title`).",
     "values": {
      "compact": "section-title",
      "regular": "title-lg",
@@ -4006,7 +4006,7 @@ window.SystemData = {
    {
     "name": "heading-card",
     "kind": "type",
-    "usage": "카드 제목(`ui-card__title`).",
+    "usage": "카드 제목(`cherrie-card__title`).",
     "values": {
      "compact": {
       "style": "label",
@@ -4986,7 +4986,7 @@ window.SystemData = {
   {
    "name": "Container",
    "group": "Layout",
-   "summary": "본문 폭을 제한하고 가운데에 놓는 상자다. 좌우 여백은 「쪽 여백(`--page-gutter`)」과 「본문 최대 폭(`content-max`, 1200px)을 넘는 만큼의 절반」 중 큰 값이다. 그래서 안쪽 폭은 넓은 화면에서 1200px이고, 좁은 화면에서는 쪽 여백만 남는다.",
+   "summary": "본문 폭을 제한하고 가운데에 놓는 상자다. 좌우 여백은 「쪽 여백(`--cherrie-page-gutter`)」과 「본문 최대 폭(`content-max`, 1200px)을 넘는 만큼의 절반」 중 큰 값이다. 그래서 안쪽 폭은 넓은 화면에서 1200px이고, 좁은 화면에서는 쪽 여백만 남는다.",
    "readme": true,
    "previewHeight": 520,
    "thumb": true,
@@ -5632,7 +5632,7 @@ window.SystemData = {
   {
    "name": "Page",
    "group": "Layout",
-   "summary": "쪽의 위·아래·좌우 여백과 큰 덩어리 사이 간격을 주는 쪽 틀(`ui-page`)이다. 같은 폴더에 쪽 머리(`ui-page-header`)·띠(`ui-band`)·왼쪽 탐색 틀(`ui-page-shell`)이 있다.",
+   "summary": "쪽의 위·아래·좌우 여백과 큰 덩어리 사이 간격을 주는 쪽 틀(`cherrie-page`)이다. 같은 폴더에 쪽 머리(`cherrie-page-header`)·띠(`cherrie-band`)·왼쪽 탐색 틀(`cherrie-page-shell`)이 있다.",
    "readme": true,
    "previewHeight": 900,
    "thumb": true,
@@ -8243,7 +8243,7 @@ window.SystemData = {
   {
    "name": "TextField",
    "group": "Forms",
-   "summary": "한 줄·여러 줄 글자 입력 칸. 이름(label)·도움말·오류·글자 수가 한 틀(`ui-field`)로 묶인다.",
+   "summary": "한 줄·여러 줄 글자 입력 칸. 이름(label)·도움말·오류·글자 수가 한 틀(`cherrie-field`)로 묶인다.",
    "readme": true,
    "previewHeight": 760,
    "thumb": true,
@@ -10150,7 +10150,7 @@ window.SystemData = {
   {
    "name": "DataTable",
    "group": "Data",
-   "summary": "`Table`에 정렬·검색·선택·쪽 나눔·열 보이기를 얹은 데이터 표. `data-ui=\"datatable\"` 하나로 도구 막대, 일괄 동작 막대, 표, 발이 함께 움직인다.",
+   "summary": "`Table`에 정렬·검색·선택·쪽 나눔·열 보이기를 얹은 데이터 표. `data-cherrie=\"datatable\"` 하나로 도구 막대, 일괄 동작 막대, 표, 발이 함께 움직인다.",
    "readme": true,
    "previewHeight": 1400,
    "thumb": true,
@@ -10873,7 +10873,7 @@ window.SystemData = {
   {
    "name": "Diagram",
    "group": "Content",
-   "summary": "손으로 자리를 잡아 그리는 편집용 다이어그램이다. 설명하는 글, 발표, 문서의 대표 그림에 쓴다. 인라인 SVG 위에 `ui-diagram__*` 클래스로 색과 글꼴을 입히고, 값은 전부 토큰에서 온다. 밝은 테마와 어두운 테마를 같은 마크업으로 따라간다.",
+   "summary": "손으로 자리를 잡아 그리는 편집용 다이어그램이다. 설명하는 글, 발표, 문서의 대표 그림에 쓴다. 인라인 SVG 위에 `cherrie-diagram__*` 클래스로 색과 글꼴을 입히고, 값은 전부 토큰에서 온다. 밝은 테마와 어두운 테마를 같은 마크업으로 따라간다.",
    "readme": true,
    "previewHeight": 1500,
    "thumb": true,
@@ -11107,7 +11107,7 @@ window.SystemData = {
   {
    "name": "Kbd",
    "group": "Content",
-   "summary": "키보드 키를 글자로 보이는 작은 자판 모양 표시. 기본 `ui-kbd`는 툴팁 CSS에 있고, 이 컴포넌트가 크기와 키 조합을 더한다.",
+   "summary": "키보드 키를 글자로 보이는 작은 자판 모양 표시. 기본 `cherrie-kbd`는 툴팁 CSS에 있고, 이 컴포넌트가 크기와 키 조합을 더한다.",
    "readme": true,
    "previewHeight": 380,
    "thumb": true,
@@ -11139,7 +11139,7 @@ window.SystemData = {
   {
    "name": "Markdown",
    "group": "Content",
-   "summary": "마크다운이 바뀐 HTML 을 시스템 글꼴과 간격으로 읽게 하는 글 스타일 `ui-prose` 와, 변환·정화·렌더를 한 번에 하는 `Armatura.markdown.render` 다.",
+   "summary": "마크다운이 바뀐 HTML 을 시스템 글꼴과 간격으로 읽게 하는 글 스타일 `cherrie-prose` 와, 변환·정화·렌더를 한 번에 하는 `Cherrie.markdown.render` 다.",
    "readme": true,
    "previewHeight": 900,
    "thumb": true,
@@ -11237,7 +11237,7 @@ window.SystemData = {
   {
    "name": "Text",
    "group": "Content",
-   "summary": "본문 글자의 크기·색·굵기와 줄 자르기, 형광 강조. 날짜·숫자를 같은 꼴로 만드는 `Armatura.format`도 이 폴더의 규칙이다.",
+   "summary": "본문 글자의 크기·색·굵기와 줄 자르기, 형광 강조. 날짜·숫자를 같은 꼴로 만드는 `Cherrie.format`도 이 폴더의 규칙이다.",
    "readme": true,
    "previewHeight": 760,
    "thumb": true,
@@ -11742,7 +11742,7 @@ window.SystemData = {
   {
    "name": "TemplateAuth",
    "group": "Templates",
-   "summary": "가운데 카드 하나로 이루어진 로그인 화면 견본이다. 화면 전체가 쪽 틀(`ui-page`)이고, 카드 안 제목과 설명은 쪽 머리(`ui-page-header`)다.",
+   "summary": "가운데 카드 하나로 이루어진 로그인 화면 견본이다. 화면 전체가 쪽 틀(`cherrie-page`)이고, 카드 안 제목과 설명은 쪽 머리(`cherrie-page-header`)다.",
    "readme": true,
    "previewHeight": 760,
    "thumb": true,
@@ -11885,7 +11885,7 @@ window.SystemData = {
   {
    "name": "TemplateDocs",
    "group": "Templates",
-   "summary": "왼쪽 탐색, 읽는 본문, 오른쪽 목차로 이루어진 문서 쪽 견본이다. 겉 틀은 앱 틀(`ui-app-shell`)이고, 본문은 읽는 쪽 틀(`ui-page data-frame=\"read\"`)이다.",
+   "summary": "왼쪽 탐색, 읽는 본문, 오른쪽 목차로 이루어진 문서 쪽 견본이다. 겉 틀은 앱 틀(`cherrie-app-shell`)이고, 본문은 읽는 쪽 틀(`cherrie-page data-frame=\"read\"`)이다.",
    "readme": true,
    "previewHeight": 820,
    "thumb": true,
@@ -11949,8 +11949,8 @@ window.SystemData = {
       "사람이 아는 이름으로 부른다. 「웹훅 설정」 대신 「알림 받을 곳」. 화면에 내부 동작(「캐시를 갱신하는 중」)을 설명하지 않는다.",
       "빈 상태는 무엇이 비었는지와 첫 동작을 쓴다: 「아직 프로젝트가 없습니다」 + 「새 프로젝트」 단추.",
       "빈 상태·오류 화면도 쪽 머리는 정상 화면과 같다. 목록 자리에만 빈 상태·오류를 넣고, 쪽 제목을 상태 문장으로 바꾸거나 쪽 머리를 지우지 않는다(`patterns.md` 「빈·불러오는 중·오류 세 상태 고르기」).",
-      "숫자는 손으로 적지 않고 화면 코드가 데이터에서 센다. 천 단위 쉼표(`1,284`), 단위는 붙여 쓴다(`10MB`, `3분 전`). 자리가 좁은 큰 수는 `Armatura.format.compact`로 줄인다 — 한국어 화면은 `1.2만`·`3.5억`, 영어 화면은 `1.2K`·`2.5M`. 표처럼 정확한 값을 견줘야 하는 자리에서는 줄이지 않는다.",
-      "이름 뒤 조사는 `Armatura.format.particle(이름, \"은/는\")`으로 받침에 맞춰 고른다. 이름과 조사 사이에 따옴표가 끼면 조사만 주는 `Armatura.format.josa`를 쓴다(`「${t}」${josa(t, \"은/는\")}`). 「국그릇은(는)」처럼 둘을 함께 적지 않는다 — 토스트·대화상자·접근성 이름(`aria-label`)도 같다.",
+      "숫자는 손으로 적지 않고 화면 코드가 데이터에서 센다. 천 단위 쉼표(`1,284`), 단위는 붙여 쓴다(`10MB`, `3분 전`). 자리가 좁은 큰 수는 `Cherrie.format.compact`로 줄인다 — 한국어 화면은 `1.2만`·`3.5억`, 영어 화면은 `1.2K`·`2.5M`. 표처럼 정확한 값을 견줘야 하는 자리에서는 줄이지 않는다.",
+      "이름 뒤 조사는 `Cherrie.format.particle(이름, \"은/는\")`으로 받침에 맞춰 고른다. 이름과 조사 사이에 따옴표가 끼면 조사만 주는 `Cherrie.format.josa`를 쓴다(`「${t}」${josa(t, \"은/는\")}`). 「국그릇은(는)」처럼 둘을 함께 적지 않는다 — 토스트·대화상자·접근성 이름(`aria-label`)도 같다.",
       "날짜·시각은 한 제품 안에서 한 꼴로 통일하고, 한 함수에서 만든다. 기본 스타일의 꼴은 `10-15 16:46`(월-일 시:분), 연도가 필요한 기록에서만 `2026-10-15 16:46`이다. 상대 시각은 하루 안만 「3시간 전」이고, 하루가 넘으면 「12월 3일」(해가 다르면 「2025년 12월 3일」)이다.",
       "제품 이름은 공식 표기 그대로 쓴다(GitHub, Slack). 이모지를 장식으로 쓰지 않는다."
      ]
@@ -11989,8 +11989,8 @@ window.SystemData = {
     {
      "title": "묶음과 배치",
      "items": [
-      "모든 내용을 카드에 담지 않는다. 구역은 제목, 여백, 구분선으로 나눈다. `ui-card`는 눌리는 것이나 서로 바꿀 수 있는 항목(상품, 글, 요금제)에만 쓴다.",
-      "구역에 01·02·03 번호를 붙이지 않는다. 번호는 실제 순서가 있는 절차(`ui-stepper`, 설치 단계)에만 쓴다.",
+      "모든 내용을 카드에 담지 않는다. 구역은 제목, 여백, 구분선으로 나눈다. `cherrie-card`는 눌리는 것이나 서로 바꿀 수 있는 항목(상품, 글, 요금제)에만 쓴다.",
+      "구역에 01·02·03 번호를 붙이지 않는다. 번호는 실제 순서가 있는 절차(`cherrie-stepper`, 설치 단계)에만 쓴다.",
       "구역 제목은 왼쪽 정렬이 기본이다. 가운데 정렬은 첫 화면 한 구역이나 빈 상태처럼 홀로 선 블록에만 쓴다.",
       "똑같은 크기의 카드 세 개를 가로로 나란히 두는 배치를 습관으로 쓰지 않는다. 항목 수와 무게가 다르면 배치도 달라야 한다.",
       "장식으로 기울이지 않는다. 카드, 휴대폰 목업, 스티커를 비스듬히 놓는 것은 기울임에 뜻이 있을 때만 쓴다."
@@ -12075,7 +12075,7 @@ window.SystemData = {
    "name": "먹",
    "summary": "남색 키 컬러에 명조 제목, 각진 모서리, 얕고 또렷한 그림자다. 글을 오래 읽는 문서·잡지 화면에 맞춘다.",
    "file": "themes/ink.css",
-   "css": "@import url(\"https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&display=swap\");\n\n/* Armatura 견본 테마 「먹」(ink) — themes/themes.json 에서 만든 파일이다. 손으로 고치지 않는다.\n   남색 키 컬러에 명조 제목, 각진 모서리, 얕고 또렷한 그림자다. 글을 오래 읽는 문서·잡지 화면에 맞춘다.\n   대표색 #3b5bdb → brand-50~900. tokens.css 다음에 불러온다. 바꾸는 값: 브랜드 색 · 글꼴 · 모서리 · 그림자. */\n\n:root, [data-theme=\"light\"] {\n  --brand-50: oklch(97.5% 0.016 268);\n  --brand-100: oklch(94.0% 0.036 268);\n  --brand-200: oklch(87.0% 0.080 268);\n  --brand-300: oklch(77.0% 0.134 268);\n  --brand-400: oklch(59.1% 0.199 268);\n  --brand-500: oklch(58.0% 0.211 268);\n  --brand-600: oklch(51.0% 0.189 268);\n  --brand-700: oklch(44.0% 0.164 268);\n  --brand-800: oklch(36.0% 0.129 268);\n  --brand-900: oklch(28.0% 0.094 268);\n  --shadow-xs: 0 1px 0 oklch(22% 0.02 268 / 0.08);\n  --shadow-sm: 0 1px 2px oklch(22% 0.02 268 / 0.12);\n  --shadow-md: 0 2px 6px oklch(22% 0.02 268 / 0.12), 0 0 0 1px oklch(22% 0.02 268 / 0.06);\n  --shadow-lg: 0 6px 16px oklch(22% 0.02 268 / 0.16), 0 0 0 1px oklch(22% 0.02 268 / 0.06);\n}\n\n[data-theme=\"dark\"] {\n  --shadow-xs: 0 1px 0 oklch(0% 0 0 / 0.5);\n  --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.5);\n  --shadow-md: 0 2px 6px oklch(0% 0 0 / 0.55), 0 0 0 1px oklch(100% 0 0 / 0.08);\n  --shadow-lg: 0 6px 16px oklch(0% 0 0 / 0.6), 0 0 0 1px oklch(100% 0 0 / 0.1);\n}\n\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme]) {\n    --shadow-xs: 0 1px 0 oklch(0% 0 0 / 0.5);\n    --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.5);\n    --shadow-md: 0 2px 6px oklch(0% 0 0 / 0.55), 0 0 0 1px oklch(100% 0 0 / 0.08);\n    --shadow-lg: 0 6px 16px oklch(0% 0 0 / 0.6), 0 0 0 1px oklch(100% 0 0 / 0.1);\n  }\n}\n\n:root {\n  --font-display: Hahmlet, \"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", serif;\n  --radius-xs: 2px;\n  --radius-sm: 3px;\n  --radius-md: 4px;\n  --radius-lg: 6px;\n  --radius-xl: 8px;\n}\n",
+   "css": "@import url(\"https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&display=swap\");\n\n/* Armatura 견본 테마 「먹」(ink) — themes/themes.json 에서 만든 파일이다. 손으로 고치지 않는다.\n   남색 키 컬러에 명조 제목, 각진 모서리, 얕고 또렷한 그림자다. 글을 오래 읽는 문서·잡지 화면에 맞춘다.\n   대표색 #3b5bdb → brand-50~900. tokens.css 다음에 불러온다. 바꾸는 값: 브랜드 색 · 글꼴 · 모서리 · 그림자. */\n\n:root, [data-theme=\"light\"] {\n  --cherrie-brand-50: oklch(97.5% 0.016 268);\n  --cherrie-brand-100: oklch(94.0% 0.036 268);\n  --cherrie-brand-200: oklch(87.0% 0.080 268);\n  --cherrie-brand-300: oklch(77.0% 0.134 268);\n  --cherrie-brand-400: oklch(59.1% 0.199 268);\n  --cherrie-brand-500: oklch(58.0% 0.211 268);\n  --cherrie-brand-600: oklch(51.0% 0.189 268);\n  --cherrie-brand-700: oklch(44.0% 0.164 268);\n  --cherrie-brand-800: oklch(36.0% 0.129 268);\n  --cherrie-brand-900: oklch(28.0% 0.094 268);\n  --cherrie-shadow-xs: 0 1px 0 oklch(22% 0.02 268 / 0.08);\n  --cherrie-shadow-sm: 0 1px 2px oklch(22% 0.02 268 / 0.12);\n  --cherrie-shadow-md: 0 2px 6px oklch(22% 0.02 268 / 0.12), 0 0 0 1px oklch(22% 0.02 268 / 0.06);\n  --cherrie-shadow-lg: 0 6px 16px oklch(22% 0.02 268 / 0.16), 0 0 0 1px oklch(22% 0.02 268 / 0.06);\n}\n\n[data-theme=\"dark\"] {\n  --cherrie-shadow-xs: 0 1px 0 oklch(0% 0 0 / 0.5);\n  --cherrie-shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.5);\n  --cherrie-shadow-md: 0 2px 6px oklch(0% 0 0 / 0.55), 0 0 0 1px oklch(100% 0 0 / 0.08);\n  --cherrie-shadow-lg: 0 6px 16px oklch(0% 0 0 / 0.6), 0 0 0 1px oklch(100% 0 0 / 0.1);\n}\n\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme]) {\n    --cherrie-shadow-xs: 0 1px 0 oklch(0% 0 0 / 0.5);\n    --cherrie-shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.5);\n    --cherrie-shadow-md: 0 2px 6px oklch(0% 0 0 / 0.55), 0 0 0 1px oklch(100% 0 0 / 0.08);\n    --cherrie-shadow-lg: 0 6px 16px oklch(0% 0 0 / 0.6), 0 0 0 1px oklch(100% 0 0 / 0.1);\n  }\n}\n\n:root {\n  --cherrie-font-display: Hahmlet, \"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", serif;\n  --cherrie-radius-xs: 2px;\n  --cherrie-radius-sm: 3px;\n  --cherrie-radius-md: 4px;\n  --cherrie-radius-lg: 6px;\n  --cherrie-radius-xl: 8px;\n}\n",
    "brandHex": "#3b5bdb",
    "brand": {
     "50": "oklch(97.5% 0.016 268)",
@@ -12121,7 +12121,7 @@ window.SystemData = {
    "name": "숲",
    "summary": "초록 키 컬러에 IBM Plex Sans KR, 둥근 모서리, 넓게 퍼지는 그림자다. 손님이 보는 상점·예약 화면에 맞춘다.",
    "file": "themes/forest.css",
-   "css": "@import url(\"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap\");\n\n/* Armatura 견본 테마 「숲」(forest) — themes/themes.json 에서 만든 파일이다. 손으로 고치지 않는다.\n   초록 키 컬러에 IBM Plex Sans KR, 둥근 모서리, 넓게 퍼지는 그림자다. 손님이 보는 상점·예약 화면에 맞춘다.\n   대표색 #2f9e44 → brand-50~900. tokens.css 다음에 불러온다. 바꾸는 값: 브랜드 색 · 글꼴 · 모서리 · 그림자. */\n\n:root, [data-theme=\"light\"] {\n  --brand-50: oklch(97.5% 0.013 146);\n  --brand-100: oklch(94.0% 0.029 146);\n  --brand-200: oklch(87.0% 0.065 146);\n  --brand-300: oklch(77.0% 0.110 146);\n  --brand-400: oklch(61.7% 0.162 146);\n  --brand-500: oklch(54.5% 0.172 146);\n  --brand-600: oklch(51.0% 0.154 146);\n  --brand-700: oklch(44.0% 0.134 146);\n  --brand-800: oklch(36.0% 0.106 146);\n  --brand-900: oklch(28.0% 0.077 146);\n  --shadow-xs: 0 1px 3px oklch(30% 0.04 146 / 0.08);\n  --shadow-sm: 0 2px 8px oklch(30% 0.04 146 / 0.1);\n  --shadow-md: 0 12px 32px oklch(30% 0.04 146 / 0.12);\n  --shadow-lg: 0 24px 56px oklch(30% 0.04 146 / 0.18), 0 4px 12px oklch(30% 0.04 146 / 0.08);\n}\n\n[data-theme=\"dark\"] {\n  --shadow-xs: 0 1px 3px oklch(0% 0 0 / 0.45);\n  --shadow-sm: 0 2px 8px oklch(0% 0 0 / 0.45);\n  --shadow-md: 0 12px 32px oklch(0% 0 0 / 0.55), 0 0 0 1px oklch(100% 0 0 / 0.06);\n  --shadow-lg: 0 24px 56px oklch(0% 0 0 / 0.65), 0 0 0 1px oklch(100% 0 0 / 0.08);\n}\n\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme]) {\n    --shadow-xs: 0 1px 3px oklch(0% 0 0 / 0.45);\n    --shadow-sm: 0 2px 8px oklch(0% 0 0 / 0.45);\n    --shadow-md: 0 12px 32px oklch(0% 0 0 / 0.55), 0 0 0 1px oklch(100% 0 0 / 0.06);\n    --shadow-lg: 0 24px 56px oklch(0% 0 0 / 0.65), 0 0 0 1px oklch(100% 0 0 / 0.08);\n  }\n}\n\n:root {\n  --font-sans: \"IBM Plex Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif;\n  --font-display: \"IBM Plex Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif;\n  --radius-xs: 6px;\n  --radius-sm: 8px;\n  --radius-md: 12px;\n  --radius-lg: 16px;\n  --radius-xl: 20px;\n}\n",
+   "css": "@import url(\"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap\");\n\n/* Armatura 견본 테마 「숲」(forest) — themes/themes.json 에서 만든 파일이다. 손으로 고치지 않는다.\n   초록 키 컬러에 IBM Plex Sans KR, 둥근 모서리, 넓게 퍼지는 그림자다. 손님이 보는 상점·예약 화면에 맞춘다.\n   대표색 #2f9e44 → brand-50~900. tokens.css 다음에 불러온다. 바꾸는 값: 브랜드 색 · 글꼴 · 모서리 · 그림자. */\n\n:root, [data-theme=\"light\"] {\n  --cherrie-brand-50: oklch(97.5% 0.013 146);\n  --cherrie-brand-100: oklch(94.0% 0.029 146);\n  --cherrie-brand-200: oklch(87.0% 0.065 146);\n  --cherrie-brand-300: oklch(77.0% 0.110 146);\n  --cherrie-brand-400: oklch(61.7% 0.162 146);\n  --cherrie-brand-500: oklch(54.5% 0.172 146);\n  --cherrie-brand-600: oklch(51.0% 0.154 146);\n  --cherrie-brand-700: oklch(44.0% 0.134 146);\n  --cherrie-brand-800: oklch(36.0% 0.106 146);\n  --cherrie-brand-900: oklch(28.0% 0.077 146);\n  --cherrie-shadow-xs: 0 1px 3px oklch(30% 0.04 146 / 0.08);\n  --cherrie-shadow-sm: 0 2px 8px oklch(30% 0.04 146 / 0.1);\n  --cherrie-shadow-md: 0 12px 32px oklch(30% 0.04 146 / 0.12);\n  --cherrie-shadow-lg: 0 24px 56px oklch(30% 0.04 146 / 0.18), 0 4px 12px oklch(30% 0.04 146 / 0.08);\n}\n\n[data-theme=\"dark\"] {\n  --cherrie-shadow-xs: 0 1px 3px oklch(0% 0 0 / 0.45);\n  --cherrie-shadow-sm: 0 2px 8px oklch(0% 0 0 / 0.45);\n  --cherrie-shadow-md: 0 12px 32px oklch(0% 0 0 / 0.55), 0 0 0 1px oklch(100% 0 0 / 0.06);\n  --cherrie-shadow-lg: 0 24px 56px oklch(0% 0 0 / 0.65), 0 0 0 1px oklch(100% 0 0 / 0.08);\n}\n\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme]) {\n    --cherrie-shadow-xs: 0 1px 3px oklch(0% 0 0 / 0.45);\n    --cherrie-shadow-sm: 0 2px 8px oklch(0% 0 0 / 0.45);\n    --cherrie-shadow-md: 0 12px 32px oklch(0% 0 0 / 0.55), 0 0 0 1px oklch(100% 0 0 / 0.06);\n    --cherrie-shadow-lg: 0 24px 56px oklch(0% 0 0 / 0.65), 0 0 0 1px oklch(100% 0 0 / 0.08);\n  }\n}\n\n:root {\n  --cherrie-font-sans: \"IBM Plex Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif;\n  --cherrie-font-display: \"IBM Plex Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif;\n  --cherrie-radius-xs: 6px;\n  --cherrie-radius-sm: 8px;\n  --cherrie-radius-md: 12px;\n  --cherrie-radius-lg: 16px;\n  --cherrie-radius-xl: 20px;\n}\n",
    "brandHex": "#2f9e44",
    "brand": {
     "50": "oklch(97.5% 0.013 146)",
@@ -12167,7 +12167,7 @@ window.SystemData = {
    "name": "자두",
    "summary": "자주 키 컬러에 운영체제 글꼴, 조금 좁힌 모서리, 그림자 대신 1px 고리다. 글꼴을 내려받지 않는 업무 도구에 맞춘다.",
    "file": "themes/plum.css",
-   "css": "/* Armatura 견본 테마 「자두」(plum) — themes/themes.json 에서 만든 파일이다. 손으로 고치지 않는다.\n   자주 키 컬러에 운영체제 글꼴, 조금 좁힌 모서리, 그림자 대신 1px 고리다. 글꼴을 내려받지 않는 업무 도구에 맞춘다.\n   대표색 #ae3ec9 → brand-50~900. tokens.css 다음에 불러온다. 바꾸는 값: 브랜드 색 · 글꼴 · 모서리 · 그림자. */\n\n:root, [data-theme=\"light\"] {\n  --brand-50: oklch(97.5% 0.017 319);\n  --brand-100: oklch(94.0% 0.039 319);\n  --brand-200: oklch(87.0% 0.087 319);\n  --brand-300: oklch(77.0% 0.148 319);\n  --brand-400: oklch(60.8% 0.219 319);\n  --brand-500: oklch(59.0% 0.232 319);\n  --brand-600: oklch(51.0% 0.208 319);\n  --brand-700: oklch(44.0% 0.180 319);\n  --brand-800: oklch(36.0% 0.142 319);\n  --brand-900: oklch(28.0% 0.104 319);\n  --shadow-xs: 0 0 0 1px oklch(22% 0.01 319 / 0.08);\n  --shadow-sm: 0 0 0 1px oklch(22% 0.01 319 / 0.1);\n  --shadow-md: 0 0 0 1px oklch(22% 0.01 319 / 0.14), 0 2px 4px oklch(22% 0.01 319 / 0.06);\n  --shadow-lg: 0 0 0 1px oklch(22% 0.01 319 / 0.16), 0 4px 8px oklch(22% 0.01 319 / 0.08);\n}\n\n[data-theme=\"dark\"] {\n  --shadow-xs: 0 0 0 1px oklch(100% 0 0 / 0.08);\n  --shadow-sm: 0 0 0 1px oklch(100% 0 0 / 0.1);\n  --shadow-md: 0 0 0 1px oklch(100% 0 0 / 0.14), 0 2px 4px oklch(0% 0 0 / 0.4);\n  --shadow-lg: 0 0 0 1px oklch(100% 0 0 / 0.16), 0 4px 8px oklch(0% 0 0 / 0.5);\n}\n\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme]) {\n    --shadow-xs: 0 0 0 1px oklch(100% 0 0 / 0.08);\n    --shadow-sm: 0 0 0 1px oklch(100% 0 0 / 0.1);\n    --shadow-md: 0 0 0 1px oklch(100% 0 0 / 0.14), 0 2px 4px oklch(0% 0 0 / 0.4);\n    --shadow-lg: 0 0 0 1px oklch(100% 0 0 / 0.16), 0 4px 8px oklch(0% 0 0 / 0.5);\n  }\n}\n\n:root {\n  --font-sans: system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif;\n  --font-display: system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif;\n  --font-mono: ui-monospace, Menlo, Consolas, \"Apple SD Gothic Neo\", \"Malgun Gothic\", monospace;\n  --radius-xs: 3px;\n  --radius-sm: 5px;\n  --radius-md: 6px;\n  --radius-lg: 8px;\n  --radius-xl: 10px;\n}\n",
+   "css": "/* Armatura 견본 테마 「자두」(plum) — themes/themes.json 에서 만든 파일이다. 손으로 고치지 않는다.\n   자주 키 컬러에 운영체제 글꼴, 조금 좁힌 모서리, 그림자 대신 1px 고리다. 글꼴을 내려받지 않는 업무 도구에 맞춘다.\n   대표색 #ae3ec9 → brand-50~900. tokens.css 다음에 불러온다. 바꾸는 값: 브랜드 색 · 글꼴 · 모서리 · 그림자. */\n\n:root, [data-theme=\"light\"] {\n  --cherrie-brand-50: oklch(97.5% 0.017 319);\n  --cherrie-brand-100: oklch(94.0% 0.039 319);\n  --cherrie-brand-200: oklch(87.0% 0.087 319);\n  --cherrie-brand-300: oklch(77.0% 0.148 319);\n  --cherrie-brand-400: oklch(60.8% 0.219 319);\n  --cherrie-brand-500: oklch(59.0% 0.232 319);\n  --cherrie-brand-600: oklch(51.0% 0.208 319);\n  --cherrie-brand-700: oklch(44.0% 0.180 319);\n  --cherrie-brand-800: oklch(36.0% 0.142 319);\n  --cherrie-brand-900: oklch(28.0% 0.104 319);\n  --cherrie-shadow-xs: 0 0 0 1px oklch(22% 0.01 319 / 0.08);\n  --cherrie-shadow-sm: 0 0 0 1px oklch(22% 0.01 319 / 0.1);\n  --cherrie-shadow-md: 0 0 0 1px oklch(22% 0.01 319 / 0.14), 0 2px 4px oklch(22% 0.01 319 / 0.06);\n  --cherrie-shadow-lg: 0 0 0 1px oklch(22% 0.01 319 / 0.16), 0 4px 8px oklch(22% 0.01 319 / 0.08);\n}\n\n[data-theme=\"dark\"] {\n  --cherrie-shadow-xs: 0 0 0 1px oklch(100% 0 0 / 0.08);\n  --cherrie-shadow-sm: 0 0 0 1px oklch(100% 0 0 / 0.1);\n  --cherrie-shadow-md: 0 0 0 1px oklch(100% 0 0 / 0.14), 0 2px 4px oklch(0% 0 0 / 0.4);\n  --cherrie-shadow-lg: 0 0 0 1px oklch(100% 0 0 / 0.16), 0 4px 8px oklch(0% 0 0 / 0.5);\n}\n\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme]) {\n    --cherrie-shadow-xs: 0 0 0 1px oklch(100% 0 0 / 0.08);\n    --cherrie-shadow-sm: 0 0 0 1px oklch(100% 0 0 / 0.1);\n    --cherrie-shadow-md: 0 0 0 1px oklch(100% 0 0 / 0.14), 0 2px 4px oklch(0% 0 0 / 0.4);\n    --cherrie-shadow-lg: 0 0 0 1px oklch(100% 0 0 / 0.16), 0 4px 8px oklch(0% 0 0 / 0.5);\n  }\n}\n\n:root {\n  --cherrie-font-sans: system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif;\n  --cherrie-font-display: system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif;\n  --cherrie-font-mono: ui-monospace, Menlo, Consolas, \"Apple SD Gothic Neo\", \"Malgun Gothic\", monospace;\n  --cherrie-radius-xs: 3px;\n  --cherrie-radius-sm: 5px;\n  --cherrie-radius-md: 6px;\n  --cherrie-radius-lg: 8px;\n  --cherrie-radius-xl: 10px;\n}\n",
    "brandHex": "#ae3ec9",
    "brand": {
     "50": "oklch(97.5% 0.017 319)",
@@ -13408,7 +13408,7 @@ window.SystemData = {
    {
     "name": "Page",
     "group": "배치",
-    "hint": "쪽의 위·아래·좌우 여백과 큰 덩어리 사이 간격을 주는 쪽 틀(ui-page)이다."
+    "hint": "쪽의 위·아래·좌우 여백과 큰 덩어리 사이 간격을 주는 쪽 틀(cherrie-page)이다."
    },
    {
     "name": "ScrollArea",
@@ -13823,7 +13823,7 @@ window.SystemData = {
    {
     "name": "Markdown",
     "group": "내용",
-    "hint": "마크다운이 바뀐 HTML 을 시스템 글꼴과 간격으로 읽게 하는 글 스타일 ui-prose 와, 변환·정화·렌더를 한 번에 하는 Armatura…"
+    "hint": "마크다운이 바뀐 HTML 을 시스템 글꼴과 간격으로 읽게 하는 글 스타일 cherrie-prose 와, 변환·정화·렌더를 한 번에 하는 Che…"
    },
    {
     "name": "Mermaid",
@@ -14327,7 +14327,7 @@ window.SystemData = {
    {
     "name": "key-solid",
     "kind": "색",
-    "hint": "키 단추(`ui-btn--key`)의 바탕. 상세 화면에 하나뿐인 결정적 동작에만 쓴다.",
+    "hint": "키 단추(`cherrie-btn--key`)의 바탕. 상세 화면에 하나뿐인 결정적 동작에만 쓴다.",
     "href": "foundations-color.html#token-key-solid"
    },
    {
@@ -15389,19 +15389,19 @@ window.SystemData = {
    {
     "name": "copy-body",
     "kind": "밀도 역할",
-    "hint": "화면 기본 본문(ui-text, 폼 설명).",
+    "hint": "화면 기본 본문(cherrie-text, 폼 설명).",
     "href": "foundations-space.html#token-copy-body"
    },
    {
     "name": "copy-prose",
     "kind": "밀도 역할",
-    "hint": "읽는 글(ui-prose).",
+    "hint": "읽는 글(cherrie-prose).",
     "href": "foundations-space.html#token-copy-prose"
    },
    {
     "name": "copy-lead",
     "kind": "밀도 역할",
-    "hint": "쪽 머리 설명(ui-heading__desc), 띠 소개 문단.",
+    "hint": "쪽 머리 설명(cherrie-heading__desc), 띠 소개 문단.",
     "href": "foundations-space.html#token-copy-lead"
    },
    {
@@ -15413,7 +15413,7 @@ window.SystemData = {
    {
     "name": "copy-card",
     "kind": "밀도 역할",
-    "hint": "카드 본문(ui-card__body).",
+    "hint": "카드 본문(cherrie-card__body).",
     "href": "foundations-space.html#token-copy-card"
    },
    {
@@ -15425,13 +15425,13 @@ window.SystemData = {
    {
     "name": "heading-section",
     "kind": "밀도 역할",
-    "hint": "절 제목(ui-section__title).",
+    "hint": "절 제목(cherrie-section__title).",
     "href": "foundations-space.html#token-heading-section"
    },
    {
     "name": "heading-card",
     "kind": "밀도 역할",
-    "hint": "카드 제목(ui-card__title).",
+    "hint": "카드 제목(cherrie-card__title).",
     "href": "foundations-space.html#token-heading-card"
    },
    {
@@ -15455,3439 +15455,3439 @@ window.SystemData = {
   ],
   "classes": [
    {
-    "name": "ui-accordion",
+    "name": "cherrie-accordion",
     "component": "Accordion"
    },
    {
-    "name": "ui-accordion__content",
+    "name": "cherrie-accordion__content",
     "component": "Accordion"
    },
    {
-    "name": "ui-accordion__icon",
+    "name": "cherrie-accordion__icon",
     "component": "Accordion"
    },
    {
-    "name": "ui-accordion__inner",
+    "name": "cherrie-accordion__inner",
     "component": "Accordion"
    },
    {
-    "name": "ui-accordion__item",
+    "name": "cherrie-accordion__item",
     "component": "Accordion"
    },
    {
-    "name": "ui-accordion__title",
+    "name": "cherrie-accordion__title",
     "component": "Accordion"
    },
    {
-    "name": "ui-accordion__trigger",
+    "name": "cherrie-accordion__trigger",
     "component": "Accordion"
    },
    {
-    "name": "ui-action-bar",
+    "name": "cherrie-action-bar",
     "component": "ActionBar"
    },
    {
-    "name": "ui-alert",
+    "name": "cherrie-alert",
     "component": "Alert"
    },
    {
-    "name": "ui-alert--danger",
+    "name": "cherrie-alert--danger",
     "component": "Alert"
    },
    {
-    "name": "ui-alert--outline",
+    "name": "cherrie-alert--outline",
     "component": "Alert"
    },
    {
-    "name": "ui-alert--success",
+    "name": "cherrie-alert--success",
     "component": "Alert"
    },
    {
-    "name": "ui-alert--warning",
+    "name": "cherrie-alert--warning",
     "component": "Alert"
    },
    {
-    "name": "ui-alert__actions",
+    "name": "cherrie-alert__actions",
     "component": "Alert"
    },
    {
-    "name": "ui-alert__body",
+    "name": "cherrie-alert__body",
     "component": "Alert"
    },
    {
-    "name": "ui-alert__text",
+    "name": "cherrie-alert__text",
     "component": "Alert"
    },
    {
-    "name": "ui-alert__title",
+    "name": "cherrie-alert__title",
     "component": "Alert"
    },
    {
-    "name": "ui-app-shell",
+    "name": "cherrie-app-shell",
     "component": "AppShell"
    },
    {
-    "name": "ui-app-shell--wide-detail",
+    "name": "cherrie-app-shell--wide-detail",
     "component": "AppShell"
    },
    {
-    "name": "ui-app-shell--window",
+    "name": "cherrie-app-shell--window",
     "component": "AppShell"
    },
    {
-    "name": "ui-app-shell__actions",
+    "name": "cherrie-app-shell__actions",
     "component": "AppShell"
    },
    {
-    "name": "ui-app-shell__detail",
+    "name": "cherrie-app-shell__detail",
     "component": "AppShell"
    },
    {
-    "name": "ui-app-shell__detail-body",
+    "name": "cherrie-app-shell__detail-body",
     "component": "AppShell"
    },
    {
-    "name": "ui-app-shell__detail-head",
+    "name": "cherrie-app-shell__detail-head",
     "component": "AppShell"
    },
    {
-    "name": "ui-app-shell__detail-title",
+    "name": "cherrie-app-shell__detail-title",
     "component": "AppShell"
    },
    {
-    "name": "ui-app-shell__drawer",
+    "name": "cherrie-app-shell__drawer",
     "component": "AppShell"
    },
    {
-    "name": "ui-app-shell__grid",
+    "name": "cherrie-app-shell__grid",
     "component": "AppShell"
    },
    {
-    "name": "ui-app-shell__main",
+    "name": "cherrie-app-shell__main",
     "component": "AppShell"
    },
    {
-    "name": "ui-app-shell__side",
+    "name": "cherrie-app-shell__side",
     "component": "AppShell"
    },
    {
-    "name": "ui-app-shell__skip",
+    "name": "cherrie-app-shell__skip",
     "component": "AppShell"
    },
    {
-    "name": "ui-app-shell__spacer",
+    "name": "cherrie-app-shell__spacer",
     "component": "AppShell"
    },
    {
-    "name": "ui-app-shell__title",
+    "name": "cherrie-app-shell__title",
     "component": "AppShell"
    },
    {
-    "name": "ui-app-shell__top",
+    "name": "cherrie-app-shell__top",
     "component": "AppShell"
    },
    {
-    "name": "ui-aspect",
+    "name": "cherrie-aspect",
     "component": "AspectRatio"
    },
    {
-    "name": "ui-aspect--1-1",
+    "name": "cherrie-aspect--1-1",
     "component": "AspectRatio"
    },
    {
-    "name": "ui-aspect--16-9",
+    "name": "cherrie-aspect--16-9",
     "component": "AspectRatio"
    },
    {
-    "name": "ui-aspect--21-9",
+    "name": "cherrie-aspect--21-9",
     "component": "AspectRatio"
    },
    {
-    "name": "ui-aspect--4-3",
+    "name": "cherrie-aspect--4-3",
     "component": "AspectRatio"
    },
    {
-    "name": "ui-aspect__placeholder",
+    "name": "cherrie-aspect__placeholder",
     "component": "AspectRatio"
    },
    {
-    "name": "ui-avatar",
+    "name": "cherrie-avatar",
     "component": "Avatar"
    },
    {
-    "name": "ui-avatar--lg",
+    "name": "cherrie-avatar--lg",
     "component": "Avatar"
    },
    {
-    "name": "ui-avatar--more",
+    "name": "cherrie-avatar--more",
     "component": "Avatar"
    },
    {
-    "name": "ui-avatar--sm",
+    "name": "cherrie-avatar--sm",
     "component": "Avatar"
    },
    {
-    "name": "ui-avatar--xl",
+    "name": "cherrie-avatar--xl",
     "component": "Avatar"
    },
    {
-    "name": "ui-avatar-stack",
+    "name": "cherrie-avatar-stack",
     "component": "Avatar"
    },
    {
-    "name": "ui-avatar__status",
+    "name": "cherrie-avatar__status",
     "component": "Avatar"
    },
    {
-    "name": "ui-avatar__status--away",
+    "name": "cherrie-avatar__status--away",
     "component": "Avatar"
    },
    {
-    "name": "ui-avatar__status--busy",
+    "name": "cherrie-avatar__status--busy",
     "component": "Avatar"
    },
    {
-    "name": "ui-avatar__status--online",
+    "name": "cherrie-avatar__status--online",
     "component": "Avatar"
    },
    {
-    "name": "ui-badge",
+    "name": "cherrie-badge",
     "component": "Badge"
    },
    {
-    "name": "ui-badge--accent",
+    "name": "cherrie-badge--accent",
     "component": "Badge"
    },
    {
-    "name": "ui-badge--count",
+    "name": "cherrie-badge--count",
     "component": "Badge"
    },
    {
-    "name": "ui-badge--danger",
+    "name": "cherrie-badge--danger",
     "component": "Badge"
    },
    {
-    "name": "ui-badge--info",
+    "name": "cherrie-badge--info",
     "component": "Badge"
    },
    {
-    "name": "ui-badge--ring",
+    "name": "cherrie-badge--ring",
     "component": "Badge"
    },
    {
-    "name": "ui-badge--subtle",
+    "name": "cherrie-badge--subtle",
     "component": "Badge"
    },
    {
-    "name": "ui-badge--success",
+    "name": "cherrie-badge--success",
     "component": "Badge"
    },
    {
-    "name": "ui-badge--warning",
+    "name": "cherrie-badge--warning",
     "component": "Badge"
    },
    {
-    "name": "ui-badge__dot",
+    "name": "cherrie-badge__dot",
     "component": "Badge"
    },
    {
-    "name": "ui-badge__text",
+    "name": "cherrie-badge__text",
     "component": "Badge"
    },
    {
-    "name": "ui-band",
+    "name": "cherrie-band",
     "component": "Page"
    },
    {
-    "name": "ui-band--plain-narrow",
+    "name": "cherrie-band--plain-narrow",
     "component": "Page"
    },
    {
-    "name": "ui-band--subtle",
+    "name": "cherrie-band--subtle",
     "component": "Page"
    },
    {
-    "name": "ui-banner",
+    "name": "cherrie-banner",
     "component": "Banner"
    },
    {
-    "name": "ui-banner--brand",
+    "name": "cherrie-banner--brand",
     "component": "Banner"
    },
    {
-    "name": "ui-banner--danger",
+    "name": "cherrie-banner--danger",
     "component": "Banner"
    },
    {
-    "name": "ui-banner--success",
+    "name": "cherrie-banner--success",
     "component": "Banner"
    },
    {
-    "name": "ui-banner--warning",
+    "name": "cherrie-banner--warning",
     "component": "Banner"
    },
    {
-    "name": "ui-banner-stack",
+    "name": "cherrie-banner-stack",
     "component": "Banner"
    },
    {
-    "name": "ui-banner__actions",
+    "name": "cherrie-banner__actions",
     "component": "Banner"
    },
    {
-    "name": "ui-banner__close",
+    "name": "cherrie-banner__close",
     "component": "Banner"
    },
    {
-    "name": "ui-banner__icon",
+    "name": "cherrie-banner__icon",
     "component": "Banner"
    },
    {
-    "name": "ui-banner__link",
+    "name": "cherrie-banner__link",
     "component": "Banner"
    },
    {
-    "name": "ui-banner__text",
+    "name": "cherrie-banner__text",
     "component": "Banner"
    },
    {
-    "name": "ui-banner__title",
+    "name": "cherrie-banner__title",
     "component": "Banner"
    },
    {
-    "name": "ui-blockquote",
+    "name": "cherrie-blockquote",
     "component": "Blockquote"
    },
    {
-    "name": "ui-blockquote__body",
+    "name": "cherrie-blockquote__body",
     "component": "Blockquote"
    },
    {
-    "name": "ui-blockquote__cite",
+    "name": "cherrie-blockquote__cite",
     "component": "Blockquote"
    },
    {
-    "name": "ui-blockquote__mark",
+    "name": "cherrie-blockquote__mark",
     "component": "Blockquote"
    },
    {
-    "name": "ui-bottom-sheet",
+    "name": "cherrie-bottom-sheet",
     "component": "BottomSheet"
    },
    {
-    "name": "ui-bottom-sheet--adaptive",
+    "name": "cherrie-bottom-sheet--adaptive",
     "component": "BottomSheet"
    },
    {
-    "name": "ui-bottom-sheet__body",
+    "name": "cherrie-bottom-sheet__body",
     "component": "BottomSheet"
    },
    {
-    "name": "ui-bottom-sheet__close",
+    "name": "cherrie-bottom-sheet__close",
     "component": "BottomSheet"
    },
    {
-    "name": "ui-bottom-sheet__foot",
+    "name": "cherrie-bottom-sheet__foot",
     "component": "BottomSheet"
    },
    {
-    "name": "ui-bottom-sheet__grabber",
+    "name": "cherrie-bottom-sheet__grabber",
     "component": "BottomSheet"
    },
    {
-    "name": "ui-bottom-sheet__head",
+    "name": "cherrie-bottom-sheet__head",
     "component": "BottomSheet"
    },
    {
-    "name": "ui-bottom-sheet__panel",
+    "name": "cherrie-bottom-sheet__panel",
     "component": "BottomSheet"
    },
    {
-    "name": "ui-bottom-sheet__title",
+    "name": "cherrie-bottom-sheet__title",
     "component": "BottomSheet"
    },
    {
-    "name": "ui-breadcrumb",
+    "name": "cherrie-breadcrumb",
     "component": "Breadcrumb"
    },
    {
-    "name": "ui-breadcrumb__current",
+    "name": "cherrie-breadcrumb__current",
     "component": "Breadcrumb"
    },
    {
-    "name": "ui-breadcrumb__item",
+    "name": "cherrie-breadcrumb__item",
     "component": "Breadcrumb"
    },
    {
-    "name": "ui-breadcrumb__link",
+    "name": "cherrie-breadcrumb__link",
     "component": "Breadcrumb"
    },
    {
-    "name": "ui-breadcrumb__list",
+    "name": "cherrie-breadcrumb__list",
     "component": "Breadcrumb"
    },
    {
-    "name": "ui-breadcrumb__more",
+    "name": "cherrie-breadcrumb__more",
     "component": "Breadcrumb"
    },
    {
-    "name": "ui-breadcrumb__sep",
+    "name": "cherrie-breadcrumb__sep",
     "component": "Breadcrumb"
    },
    {
-    "name": "ui-btn",
+    "name": "cherrie-btn",
     "component": "Button"
    },
    {
-    "name": "ui-btn--block",
+    "name": "cherrie-btn--block",
     "component": "Button"
    },
    {
-    "name": "ui-btn--danger",
+    "name": "cherrie-btn--danger",
     "component": "Button"
    },
    {
-    "name": "ui-btn--ghost",
+    "name": "cherrie-btn--ghost",
     "component": "Button"
    },
    {
-    "name": "ui-btn--icon",
+    "name": "cherrie-btn--icon",
     "component": "Button"
    },
    {
-    "name": "ui-btn--key",
+    "name": "cherrie-btn--key",
     "component": "Button"
    },
    {
-    "name": "ui-btn--lg",
+    "name": "cherrie-btn--lg",
     "component": "Button"
    },
    {
-    "name": "ui-btn--pill",
+    "name": "cherrie-btn--pill",
     "component": "Button"
    },
    {
-    "name": "ui-btn--primary",
+    "name": "cherrie-btn--primary",
     "component": "Button"
    },
    {
-    "name": "ui-btn--secondary",
+    "name": "cherrie-btn--secondary",
     "component": "Button"
    },
    {
-    "name": "ui-btn--sm",
+    "name": "cherrie-btn--sm",
     "component": "Button"
    },
    {
-    "name": "ui-btn--text",
+    "name": "cherrie-btn--text",
     "component": "Button"
    },
    {
-    "name": "ui-btn--xs",
+    "name": "cherrie-btn--xs",
     "component": "Button"
    },
    {
-    "name": "ui-button-group",
+    "name": "cherrie-button-group",
     "component": "ButtonGroup"
    },
    {
-    "name": "ui-button-group--vertical",
+    "name": "cherrie-button-group--vertical",
     "component": "ButtonGroup"
    },
    {
-    "name": "ui-calendar",
+    "name": "cherrie-calendar",
     "component": "Calendar"
    },
    {
-    "name": "ui-calendar--fill",
+    "name": "cherrie-calendar--fill",
     "component": "Calendar"
    },
    {
-    "name": "ui-calendar--fixed",
+    "name": "cherrie-calendar--fixed",
     "component": "Calendar"
    },
    {
-    "name": "ui-calendar__body",
+    "name": "cherrie-calendar__body",
     "component": "Calendar"
    },
    {
-    "name": "ui-calendar__day",
+    "name": "cherrie-calendar__day",
     "component": "Calendar"
    },
    {
-    "name": "ui-calendar__enter",
+    "name": "cherrie-calendar__enter",
     "component": "Calendar"
    },
    {
-    "name": "ui-calendar__ghost",
+    "name": "cherrie-calendar__ghost",
     "component": "Calendar"
    },
    {
-    "name": "ui-calendar__grid",
+    "name": "cherrie-calendar__grid",
     "component": "Calendar"
    },
    {
-    "name": "ui-calendar__head",
+    "name": "cherrie-calendar__head",
     "component": "Calendar"
    },
    {
-    "name": "ui-calendar__nav",
+    "name": "cherrie-calendar__nav",
     "component": "Calendar"
    },
    {
-    "name": "ui-calendar__nav--next",
+    "name": "cherrie-calendar__nav--next",
     "component": "Calendar"
    },
    {
-    "name": "ui-calendar__nav--prev",
+    "name": "cherrie-calendar__nav--prev",
     "component": "Calendar"
    },
    {
-    "name": "ui-calendar__panes",
+    "name": "cherrie-calendar__panes",
     "component": "Calendar"
    },
    {
-    "name": "ui-calendar__pick",
+    "name": "cherrie-calendar__pick",
     "component": "Calendar"
    },
    {
-    "name": "ui-calendar__picker",
+    "name": "cherrie-calendar__picker",
     "component": "Calendar"
    },
    {
-    "name": "ui-calendar__title",
+    "name": "cherrie-calendar__title",
     "component": "Calendar"
    },
    {
-    "name": "ui-card",
+    "name": "cherrie-card",
     "component": "Card"
    },
    {
-    "name": "ui-card--compact",
+    "name": "cherrie-card--compact",
     "component": "Card"
    },
    {
-    "name": "ui-card--interactive",
+    "name": "cherrie-card--interactive",
     "component": "Card"
    },
    {
-    "name": "ui-card--product",
+    "name": "cherrie-card--product",
     "component": "Card"
    },
    {
-    "name": "ui-card--sunken",
+    "name": "cherrie-card--sunken",
     "component": "Card"
    },
    {
-    "name": "ui-card__body",
+    "name": "cherrie-card__body",
     "component": "Card"
    },
    {
-    "name": "ui-card__end",
+    "name": "cherrie-card__end",
     "component": "Card"
    },
    {
-    "name": "ui-card__foot",
+    "name": "cherrie-card__foot",
     "component": "Card"
    },
    {
-    "name": "ui-card__head",
+    "name": "cherrie-card__head",
     "component": "Card"
    },
    {
-    "name": "ui-card__meta",
+    "name": "cherrie-card__meta",
     "component": "Card"
    },
    {
-    "name": "ui-card__price",
+    "name": "cherrie-card__price",
     "component": "Card"
    },
    {
-    "name": "ui-card__title",
+    "name": "cherrie-card__title",
     "component": "Card"
    },
    {
-    "name": "ui-chat",
+    "name": "cherrie-chat",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__actions",
+    "name": "cherrie-chat__actions",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__author",
+    "name": "cherrie-chat__author",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__avatar",
+    "name": "cherrie-chat__avatar",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__caret",
+    "name": "cherrie-chat__caret",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__cite",
+    "name": "cherrie-chat__cite",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__cites",
+    "name": "cherrie-chat__cites",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__day",
+    "name": "cherrie-chat__day",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__foot",
+    "name": "cherrie-chat__foot",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__head",
+    "name": "cherrie-chat__head",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__intro",
+    "name": "cherrie-chat__intro",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__jump",
+    "name": "cherrie-chat__jump",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__msg",
+    "name": "cherrie-chat__msg",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__msg--mine",
+    "name": "cherrie-chat__msg--mine",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__note",
+    "name": "cherrie-chat__note",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__retry",
+    "name": "cherrie-chat__retry",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__status",
+    "name": "cherrie-chat__status",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__status--failed",
+    "name": "cherrie-chat__status--failed",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__suggest",
+    "name": "cherrie-chat__suggest",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__text",
+    "name": "cherrie-chat__text",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__time",
+    "name": "cherrie-chat__time",
     "component": "Chat"
    },
    {
-    "name": "ui-chat__typing",
+    "name": "cherrie-chat__typing",
     "component": "Chat"
    },
    {
-    "name": "ui-check",
+    "name": "cherrie-check",
     "component": "Checkbox"
    },
    {
-    "name": "ui-check__box",
+    "name": "cherrie-check__box",
     "component": "Checkbox"
    },
    {
-    "name": "ui-check__dash",
+    "name": "cherrie-check__dash",
     "component": "Checkbox"
    },
    {
-    "name": "ui-check__desc",
+    "name": "cherrie-check__desc",
     "component": "Checkbox"
    },
    {
-    "name": "ui-check__text",
+    "name": "cherrie-check__text",
     "component": "Checkbox"
    },
    {
-    "name": "ui-check__tick",
+    "name": "cherrie-check__tick",
     "component": "Checkbox"
    },
    {
-    "name": "ui-choice-group",
+    "name": "cherrie-choice-group",
     "component": "Checkbox"
    },
    {
-    "name": "ui-cluster",
+    "name": "cherrie-cluster",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--12",
+    "name": "cherrie-cluster--12",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--16",
+    "name": "cherrie-cluster--16",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--2",
+    "name": "cherrie-cluster--2",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--24",
+    "name": "cherrie-cluster--24",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--32",
+    "name": "cherrie-cluster--32",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--4",
+    "name": "cherrie-cluster--4",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--8",
+    "name": "cherrie-cluster--8",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--baseline",
+    "name": "cherrie-cluster--baseline",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--between",
+    "name": "cherrie-cluster--between",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--block",
+    "name": "cherrie-cluster--block",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--bottom",
+    "name": "cherrie-cluster--bottom",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--center",
+    "name": "cherrie-cluster--center",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--end",
+    "name": "cherrie-cluster--end",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--group",
+    "name": "cherrie-cluster--group",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--item",
+    "name": "cherrie-cluster--item",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--nowrap",
+    "name": "cherrie-cluster--nowrap",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--section",
+    "name": "cherrie-cluster--section",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--start",
+    "name": "cherrie-cluster--start",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--tight",
+    "name": "cherrie-cluster--tight",
     "component": "Cluster"
    },
    {
-    "name": "ui-cluster--top",
+    "name": "cherrie-cluster--top",
     "component": "Cluster"
    },
    {
-    "name": "ui-code",
+    "name": "cherrie-code",
     "component": "CodeBlock"
    },
    {
-    "name": "ui-code-block",
+    "name": "cherrie-code-block",
     "component": "CodeBlock"
    },
    {
-    "name": "ui-code-block--wrap",
+    "name": "cherrie-code-block--wrap",
     "component": "CodeBlock"
    },
    {
-    "name": "ui-code-block__body",
+    "name": "cherrie-code-block__body",
     "component": "CodeBlock"
    },
    {
-    "name": "ui-code-block__copy",
+    "name": "cherrie-code-block__copy",
     "component": "CodeBlock"
    },
    {
-    "name": "ui-code-block__copy-icon",
+    "name": "cherrie-code-block__copy-icon",
     "component": "CodeBlock"
    },
    {
-    "name": "ui-code-block__copy-label",
+    "name": "cherrie-code-block__copy-label",
     "component": "CodeBlock"
    },
    {
-    "name": "ui-code-block__file",
+    "name": "cherrie-code-block__file",
     "component": "CodeBlock"
    },
    {
-    "name": "ui-code-block__head",
+    "name": "cherrie-code-block__head",
     "component": "CodeBlock"
    },
    {
-    "name": "ui-code-block__lang",
+    "name": "cherrie-code-block__lang",
     "component": "CodeBlock"
    },
    {
-    "name": "ui-code-block__line",
+    "name": "cherrie-code-block__line",
     "component": "CodeBlock"
    },
    {
-    "name": "ui-code-block__more",
+    "name": "cherrie-code-block__more",
     "component": "CodeBlock"
    },
    {
-    "name": "ui-code-block__sign",
+    "name": "cherrie-code-block__sign",
     "component": "CodeBlock"
    },
    {
-    "name": "ui-code-block__status",
+    "name": "cherrie-code-block__status",
     "component": "CodeBlock"
    },
    {
-    "name": "ui-command-palette",
+    "name": "cherrie-command-palette",
     "component": "CommandPalette"
    },
    {
-    "name": "ui-command-palette__crumb",
+    "name": "cherrie-command-palette__crumb",
     "component": "CommandPalette"
    },
    {
-    "name": "ui-command-palette__empty",
+    "name": "cherrie-command-palette__empty",
     "component": "CommandPalette"
    },
    {
-    "name": "ui-command-palette__foot",
+    "name": "cherrie-command-palette__foot",
     "component": "CommandPalette"
    },
    {
-    "name": "ui-command-palette__group-label",
+    "name": "cherrie-command-palette__group-label",
     "component": "CommandPalette"
    },
    {
-    "name": "ui-command-palette__hint",
+    "name": "cherrie-command-palette__hint",
     "component": "CommandPalette"
    },
    {
-    "name": "ui-command-palette__icon",
+    "name": "cherrie-command-palette__icon",
     "component": "CommandPalette"
    },
    {
-    "name": "ui-command-palette__input",
+    "name": "cherrie-command-palette__input",
     "component": "CommandPalette"
    },
    {
-    "name": "ui-command-palette__item",
+    "name": "cherrie-command-palette__item",
     "component": "CommandPalette"
    },
    {
-    "name": "ui-command-palette__keys",
+    "name": "cherrie-command-palette__keys",
     "component": "CommandPalette"
    },
    {
-    "name": "ui-command-palette__list",
+    "name": "cherrie-command-palette__list",
     "component": "CommandPalette"
    },
    {
-    "name": "ui-command-palette__mark",
+    "name": "cherrie-command-palette__mark",
     "component": "CommandPalette"
    },
    {
-    "name": "ui-command-palette__name",
+    "name": "cherrie-command-palette__name",
     "component": "CommandPalette"
    },
    {
-    "name": "ui-command-palette__next",
+    "name": "cherrie-command-palette__next",
     "component": "CommandPalette"
    },
    {
-    "name": "ui-command-palette__panel",
+    "name": "cherrie-command-palette__panel",
     "component": "CommandPalette"
    },
    {
-    "name": "ui-command-palette__search",
+    "name": "cherrie-command-palette__search",
     "component": "CommandPalette"
    },
    {
-    "name": "ui-command-palette__status",
+    "name": "cherrie-command-palette__status",
     "component": "CommandPalette"
    },
    {
-    "name": "ui-command-palette__text",
+    "name": "cherrie-command-palette__text",
     "component": "CommandPalette"
    },
    {
-    "name": "ui-composer",
+    "name": "cherrie-composer",
     "component": "Chat"
    },
    {
-    "name": "ui-composer__bar",
+    "name": "cherrie-composer__bar",
     "component": "Chat"
    },
    {
-    "name": "ui-composer__hint",
+    "name": "cherrie-composer__hint",
     "component": "Chat"
    },
    {
-    "name": "ui-composer__hint--keys",
+    "name": "cherrie-composer__hint--keys",
     "component": "Chat"
    },
    {
-    "name": "ui-composer__input",
+    "name": "cherrie-composer__input",
     "component": "Chat"
    },
    {
-    "name": "ui-composer__send",
+    "name": "cherrie-composer__send",
     "component": "Chat"
    },
    {
-    "name": "ui-composer__stop",
+    "name": "cherrie-composer__stop",
     "component": "Chat"
    },
    {
-    "name": "ui-composer__tools",
+    "name": "cherrie-composer__tools",
     "component": "Chat"
    },
    {
-    "name": "ui-container",
+    "name": "cherrie-container",
     "component": "Container"
    },
    {
-    "name": "ui-container--fluid",
+    "name": "cherrie-container--fluid",
     "component": "Container"
    },
    {
-    "name": "ui-container--prose",
+    "name": "cherrie-container--prose",
     "component": "Container"
    },
    {
-    "name": "ui-context-menu__sub",
+    "name": "cherrie-context-menu__sub",
     "component": "ContextMenu"
    },
    {
-    "name": "ui-copy",
+    "name": "cherrie-copy",
     "component": "CopyButton"
    },
    {
-    "name": "ui-copy-text",
+    "name": "cherrie-copy-text",
     "component": "CopyButton"
    },
    {
-    "name": "ui-copy__bubble",
+    "name": "cherrie-copy__bubble",
     "component": "CopyButton"
    },
    {
-    "name": "ui-copy__icon",
+    "name": "cherrie-copy__icon",
     "component": "CopyButton"
    },
    {
-    "name": "ui-datatable",
+    "name": "cherrie-datatable",
     "component": "DataTable"
    },
    {
-    "name": "ui-datatable__bulk",
+    "name": "cherrie-datatable__bulk",
     "component": "DataTable"
    },
    {
-    "name": "ui-datatable__bulk-actions",
+    "name": "cherrie-datatable__bulk-actions",
     "component": "DataTable"
    },
    {
-    "name": "ui-datatable__bulk-end",
+    "name": "cherrie-datatable__bulk-end",
     "component": "DataTable"
    },
    {
-    "name": "ui-datatable__count",
+    "name": "cherrie-datatable__count",
     "component": "DataTable"
    },
    {
-    "name": "ui-datatable__filters",
+    "name": "cherrie-datatable__filters",
     "component": "DataTable"
    },
    {
-    "name": "ui-datatable__foot",
+    "name": "cherrie-datatable__foot",
     "component": "DataTable"
    },
    {
-    "name": "ui-datatable__foot-end",
+    "name": "cherrie-datatable__foot-end",
     "component": "DataTable"
    },
    {
-    "name": "ui-datatable__head",
+    "name": "cherrie-datatable__head",
     "component": "DataTable"
    },
    {
-    "name": "ui-datatable__range",
+    "name": "cherrie-datatable__range",
     "component": "DataTable"
    },
    {
-    "name": "ui-datatable__search",
+    "name": "cherrie-datatable__search",
     "component": "DataTable"
    },
    {
-    "name": "ui-datatable__size",
+    "name": "cherrie-datatable__size",
     "component": "DataTable"
    },
    {
-    "name": "ui-datatable__toolbar",
+    "name": "cherrie-datatable__toolbar",
     "component": "DataTable"
    },
    {
-    "name": "ui-datatable__tools",
+    "name": "cherrie-datatable__tools",
     "component": "DataTable"
    },
    {
-    "name": "ui-date-input__clear",
+    "name": "cherrie-date-input__clear",
     "component": "DateInput"
    },
    {
-    "name": "ui-date-input__open",
+    "name": "cherrie-date-input__open",
     "component": "DateInput"
    },
    {
-    "name": "ui-date-input__quick",
+    "name": "cherrie-date-input__quick",
     "component": "DateInput"
    },
    {
-    "name": "ui-date-range-input__box",
+    "name": "cherrie-date-range-input__box",
     "component": "DateRangeInput"
    },
    {
-    "name": "ui-date-range-input__clear",
+    "name": "cherrie-date-range-input__clear",
     "component": "DateRangeInput"
    },
    {
-    "name": "ui-date-range-input__field",
+    "name": "cherrie-date-range-input__field",
     "component": "DateRangeInput"
    },
    {
-    "name": "ui-date-range-input__main",
+    "name": "cherrie-date-range-input__main",
     "component": "DateRangeInput"
    },
    {
-    "name": "ui-date-range-input__open",
+    "name": "cherrie-date-range-input__open",
     "component": "DateRangeInput"
    },
    {
-    "name": "ui-date-range-input__presets",
+    "name": "cherrie-date-range-input__presets",
     "component": "DateRangeInput"
    },
    {
-    "name": "ui-date-range-input__sep",
+    "name": "cherrie-date-range-input__sep",
     "component": "DateRangeInput"
    },
    {
-    "name": "ui-date-range-input__status",
+    "name": "cherrie-date-range-input__status",
     "component": "DateRangeInput"
    },
    {
-    "name": "ui-datetime-input__clear",
+    "name": "cherrie-datetime-input__clear",
     "component": "DateTimeInput"
    },
    {
-    "name": "ui-datetime-input__row",
+    "name": "cherrie-datetime-input__row",
     "component": "DateTimeInput"
    },
    {
-    "name": "ui-datetime-input__tz",
+    "name": "cherrie-datetime-input__tz",
     "component": "DateTimeInput"
    },
    {
-    "name": "ui-datetime-input__tz-inline",
+    "name": "cherrie-datetime-input__tz-inline",
     "component": "DateTimeInput"
    },
    {
-    "name": "ui-diagram",
+    "name": "cherrie-diagram",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram--bare",
+    "name": "cherrie-diagram--bare",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__budget",
+    "name": "cherrie-diagram__budget",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__caption",
+    "name": "cherrie-diagram__caption",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__dot",
+    "name": "cherrie-diagram__dot",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__dot--focal",
+    "name": "cherrie-diagram__dot--focal",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__dot-ring",
+    "name": "cherrie-diagram__dot-ring",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__dot-ring--focal",
+    "name": "cherrie-diagram__dot-ring--focal",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__edge",
+    "name": "cherrie-diagram__edge",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__edge--async",
+    "name": "cherrie-diagram__edge--async",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__edge--focal",
+    "name": "cherrie-diagram__edge--focal",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__edge--link",
+    "name": "cherrie-diagram__edge--link",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__frame",
+    "name": "cherrie-diagram__frame",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__head",
+    "name": "cherrie-diagram__head",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__head--focal",
+    "name": "cherrie-diagram__head--focal",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__head--link",
+    "name": "cherrie-diagram__head--link",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__label",
+    "name": "cherrie-diagram__label",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__label--focal",
+    "name": "cherrie-diagram__label--focal",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__label--ko",
+    "name": "cherrie-diagram__label--ko",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__label--link",
+    "name": "cherrie-diagram__label--link",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__label-mask",
+    "name": "cherrie-diagram__label-mask",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__legend-text",
+    "name": "cherrie-diagram__legend-text",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__lifeline",
+    "name": "cherrie-diagram__lifeline",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__name",
+    "name": "cherrie-diagram__name",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__node",
+    "name": "cherrie-diagram__node",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__node--async",
+    "name": "cherrie-diagram__node--async",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__node--external",
+    "name": "cherrie-diagram__node--external",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__node--focal",
+    "name": "cherrie-diagram__node--focal",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__node--store",
+    "name": "cherrie-diagram__node--store",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__node-mask",
+    "name": "cherrie-diagram__node-mask",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__note-text",
+    "name": "cherrie-diagram__note-text",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__overflow-hint",
+    "name": "cherrie-diagram__overflow-hint",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__row-label",
+    "name": "cherrie-diagram__row-label",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__rule",
+    "name": "cherrie-diagram__rule",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__scroll",
+    "name": "cherrie-diagram__scroll",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__sub",
+    "name": "cherrie-diagram__sub",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__svg",
+    "name": "cherrie-diagram__svg",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__tag",
+    "name": "cherrie-diagram__tag",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__tag--focal",
+    "name": "cherrie-diagram__tag--focal",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__tag-text",
+    "name": "cherrie-diagram__tag-text",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__tag-text--focal",
+    "name": "cherrie-diagram__tag-text--focal",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__zone",
+    "name": "cherrie-diagram__zone",
     "component": "Diagram"
    },
    {
-    "name": "ui-diagram__zone-label",
+    "name": "cherrie-diagram__zone-label",
     "component": "Diagram"
    },
    {
-    "name": "ui-dialog",
+    "name": "cherrie-dialog",
     "component": "Dialog"
    },
    {
-    "name": "ui-dialog--full",
+    "name": "cherrie-dialog--full",
     "component": "Dialog"
    },
    {
-    "name": "ui-dialog--lg",
+    "name": "cherrie-dialog--lg",
     "component": "Dialog"
    },
    {
-    "name": "ui-dialog__body",
+    "name": "cherrie-dialog__body",
     "component": "Dialog"
    },
    {
-    "name": "ui-dialog__close",
+    "name": "cherrie-dialog__close",
     "component": "Dialog"
    },
    {
-    "name": "ui-dialog__foot",
+    "name": "cherrie-dialog__foot",
     "component": "Dialog"
    },
    {
-    "name": "ui-dialog__head",
+    "name": "cherrie-dialog__head",
     "component": "Dialog"
    },
    {
-    "name": "ui-dialog__title",
+    "name": "cherrie-dialog__title",
     "component": "Dialog"
    },
    {
-    "name": "ui-divider",
+    "name": "cherrie-divider",
     "component": "Divider"
    },
    {
-    "name": "ui-divider--label",
+    "name": "cherrie-divider--label",
     "component": "Divider"
    },
    {
-    "name": "ui-divider--strong",
+    "name": "cherrie-divider--strong",
     "component": "Divider"
    },
    {
-    "name": "ui-divider--vertical",
+    "name": "cherrie-divider--vertical",
     "component": "Divider"
    },
    {
-    "name": "ui-divider__label",
+    "name": "cherrie-divider__label",
     "component": "Divider"
    },
    {
-    "name": "ui-do-dont",
+    "name": "cherrie-do-dont",
     "component": "DoDont"
    },
    {
-    "name": "ui-do-dont__body",
+    "name": "cherrie-do-dont__body",
     "component": "DoDont"
    },
    {
-    "name": "ui-do-dont__context",
+    "name": "cherrie-do-dont__context",
     "component": "DoDont"
    },
    {
-    "name": "ui-do-dont__example",
+    "name": "cherrie-do-dont__example",
     "component": "DoDont"
    },
    {
-    "name": "ui-do-dont__item",
+    "name": "cherrie-do-dont__item",
     "component": "DoDont"
    },
    {
-    "name": "ui-do-dont__item--dont",
+    "name": "cherrie-do-dont__item--dont",
     "component": "DoDont"
    },
    {
-    "name": "ui-do-dont__list",
+    "name": "cherrie-do-dont__list",
     "component": "DoDont"
    },
    {
-    "name": "ui-do-dont__text",
+    "name": "cherrie-do-dont__text",
     "component": "DoDont"
    },
    {
-    "name": "ui-do-dont__verdict",
+    "name": "cherrie-do-dont__verdict",
     "component": "DoDont"
    },
    {
-    "name": "ui-drawer",
+    "name": "cherrie-drawer",
     "component": "Drawer"
    },
    {
-    "name": "ui-drawer--bottom",
+    "name": "cherrie-drawer--bottom",
     "component": "Drawer"
    },
    {
-    "name": "ui-drawer--left",
+    "name": "cherrie-drawer--left",
     "component": "Drawer"
    },
    {
-    "name": "ui-drawer__back",
+    "name": "cherrie-drawer__back",
     "component": "Drawer"
    },
    {
-    "name": "ui-drawer__body",
+    "name": "cherrie-drawer__body",
     "component": "Drawer"
    },
    {
-    "name": "ui-drawer__close",
+    "name": "cherrie-drawer__close",
     "component": "Drawer"
    },
    {
-    "name": "ui-drawer__foot",
+    "name": "cherrie-drawer__foot",
     "component": "Drawer"
    },
    {
-    "name": "ui-drawer__head",
+    "name": "cherrie-drawer__head",
     "component": "Drawer"
    },
    {
-    "name": "ui-drawer__title",
+    "name": "cherrie-drawer__title",
     "component": "Drawer"
    },
    {
-    "name": "ui-empty",
+    "name": "cherrie-empty",
     "component": "EmptyState"
    },
    {
-    "name": "ui-empty--compact",
+    "name": "cherrie-empty--compact",
     "component": "EmptyState"
    },
    {
-    "name": "ui-empty__actions",
+    "name": "cherrie-empty__actions",
     "component": "EmptyState"
    },
    {
-    "name": "ui-empty__mark",
+    "name": "cherrie-empty__mark",
     "component": "EmptyState"
    },
    {
-    "name": "ui-empty__mark--art",
+    "name": "cherrie-empty__mark--art",
     "component": "EmptyState"
    },
    {
-    "name": "ui-empty__mark--wiggle",
+    "name": "cherrie-empty__mark--wiggle",
     "component": "EmptyState"
    },
    {
-    "name": "ui-empty__text",
+    "name": "cherrie-empty__text",
     "component": "EmptyState"
    },
    {
-    "name": "ui-empty__title",
+    "name": "cherrie-empty__title",
     "component": "EmptyState"
    },
    {
-    "name": "ui-example",
+    "name": "cherrie-example",
     "component": "Example"
    },
    {
-    "name": "ui-example__bar",
+    "name": "cherrie-example__bar",
     "component": "Example"
    },
    {
-    "name": "ui-example__canvas",
+    "name": "cherrie-example__canvas",
     "component": "Example"
    },
    {
-    "name": "ui-example__code",
+    "name": "cherrie-example__code",
     "component": "Example"
    },
    {
-    "name": "ui-example__controls",
+    "name": "cherrie-example__controls",
     "component": "Example"
    },
    {
-    "name": "ui-example__frame",
+    "name": "cherrie-example__frame",
     "component": "Example"
    },
    {
-    "name": "ui-example__note",
+    "name": "cherrie-example__note",
     "component": "Example"
    },
    {
-    "name": "ui-example__stage",
+    "name": "cherrie-example__stage",
     "component": "Example"
    },
    {
-    "name": "ui-example__title",
+    "name": "cherrie-example__title",
     "component": "Example"
    },
    {
-    "name": "ui-example__toggle",
+    "name": "cherrie-example__toggle",
     "component": "Example"
    },
    {
-    "name": "ui-field",
+    "name": "cherrie-field",
     "component": "TextField"
    },
    {
-    "name": "ui-field--medium",
+    "name": "cherrie-field--medium",
     "component": "TextField"
    },
    {
-    "name": "ui-field--short",
+    "name": "cherrie-field--short",
     "component": "TextField"
    },
    {
-    "name": "ui-field__count",
+    "name": "cherrie-field__count",
     "component": "TextField"
    },
    {
-    "name": "ui-field__error",
+    "name": "cherrie-field__error",
     "component": "TextField"
    },
    {
-    "name": "ui-field__help",
+    "name": "cherrie-field__help",
     "component": "TextField"
    },
    {
-    "name": "ui-field__label",
+    "name": "cherrie-field__label",
     "component": "TextField"
    },
    {
-    "name": "ui-filter-bar",
+    "name": "cherrie-filter-bar",
     "component": "FilterBar"
    },
    {
-    "name": "ui-filter-bar__action-label",
+    "name": "cherrie-filter-bar__action-label",
     "component": "FilterBar"
    },
    {
-    "name": "ui-filter-bar__actions",
+    "name": "cherrie-filter-bar__actions",
     "component": "FilterBar"
    },
    {
-    "name": "ui-filter-bar__group",
+    "name": "cherrie-filter-bar__group",
     "component": "FilterBar"
    },
    {
-    "name": "ui-filter-bar__label",
+    "name": "cherrie-filter-bar__label",
     "component": "FilterBar"
    },
    {
-    "name": "ui-filter-bar__search",
+    "name": "cherrie-filter-bar__search",
     "component": "FilterBar"
    },
    {
-    "name": "ui-filter-bar__sep",
+    "name": "cherrie-filter-bar__sep",
     "component": "FilterBar"
    },
    {
-    "name": "ui-filter-bar__sheet",
+    "name": "cherrie-filter-bar__sheet",
     "component": "FilterBar"
    },
    {
-    "name": "ui-filter-bar__sheet-actions",
+    "name": "cherrie-filter-bar__sheet-actions",
     "component": "FilterBar"
    },
    {
-    "name": "ui-filter-bar__sheet-toggle",
+    "name": "cherrie-filter-bar__sheet-toggle",
     "component": "FilterBar"
    },
    {
-    "name": "ui-form-layout",
+    "name": "cherrie-form-layout",
     "component": "FormLayout"
    },
    {
-    "name": "ui-form-layout__actions",
+    "name": "cherrie-form-layout__actions",
     "component": "FormLayout"
    },
    {
-    "name": "ui-form-layout__actions--sticky",
+    "name": "cherrie-form-layout__actions--sticky",
     "component": "FormLayout"
    },
    {
-    "name": "ui-form-layout__desc",
+    "name": "cherrie-form-layout__desc",
     "component": "FormLayout"
    },
    {
-    "name": "ui-form-layout__errors",
+    "name": "cherrie-form-layout__errors",
     "component": "FormLayout"
    },
    {
-    "name": "ui-form-layout__group",
+    "name": "cherrie-form-layout__group",
     "component": "FormLayout"
    },
    {
-    "name": "ui-form-layout__legend",
+    "name": "cherrie-form-layout__legend",
     "component": "FormLayout"
    },
    {
-    "name": "ui-form-layout__row",
+    "name": "cherrie-form-layout__row",
     "component": "FormLayout"
    },
    {
-    "name": "ui-form-layout__row--3",
+    "name": "cherrie-form-layout__row--3",
     "component": "FormLayout"
    },
    {
-    "name": "ui-form-layout__summary",
+    "name": "cherrie-form-layout__summary",
     "component": "FormLayout"
    },
    {
-    "name": "ui-frame",
+    "name": "cherrie-frame",
     "component": "Frame"
    },
    {
-    "name": "ui-grid",
+    "name": "cherrie-grid",
     "component": "Grid"
    },
    {
-    "name": "ui-grid--12",
+    "name": "cherrie-grid--12",
     "component": "Grid"
    },
    {
-    "name": "ui-grid--2",
+    "name": "cherrie-grid--2",
     "component": "Grid"
    },
    {
-    "name": "ui-grid--3",
+    "name": "cherrie-grid--3",
     "component": "Grid"
    },
    {
-    "name": "ui-grid--4",
+    "name": "cherrie-grid--4",
     "component": "Grid"
    },
    {
-    "name": "ui-grid--6",
+    "name": "cherrie-grid--6",
     "component": "Grid"
    },
    {
-    "name": "ui-grid--auto",
+    "name": "cherrie-grid--auto",
     "component": "Grid"
    },
    {
-    "name": "ui-grid--gap-12",
+    "name": "cherrie-grid--gap-12",
     "component": "Grid"
    },
    {
-    "name": "ui-grid--gap-16",
+    "name": "cherrie-grid--gap-16",
     "component": "Grid"
    },
    {
-    "name": "ui-grid--gap-24",
+    "name": "cherrie-grid--gap-24",
     "component": "Grid"
    },
    {
-    "name": "ui-grid--gap-32",
+    "name": "cherrie-grid--gap-32",
     "component": "Grid"
    },
    {
-    "name": "ui-grid--gap-8",
+    "name": "cherrie-grid--gap-8",
     "component": "Grid"
    },
    {
-    "name": "ui-grid--gap-section",
+    "name": "cherrie-grid--gap-section",
     "component": "Grid"
    },
    {
-    "name": "ui-grid--top",
+    "name": "cherrie-grid--top",
     "component": "Grid"
    },
    {
-    "name": "ui-grid__full",
+    "name": "cherrie-grid__full",
     "component": "Grid"
    },
    {
-    "name": "ui-grid__span-10",
+    "name": "cherrie-grid__span-10",
     "component": "Grid"
    },
    {
-    "name": "ui-grid__span-12",
+    "name": "cherrie-grid__span-12",
     "component": "Grid"
    },
    {
-    "name": "ui-grid__span-2",
+    "name": "cherrie-grid__span-2",
     "component": "Grid"
    },
    {
-    "name": "ui-grid__span-3",
+    "name": "cherrie-grid__span-3",
     "component": "Grid"
    },
    {
-    "name": "ui-grid__span-4",
+    "name": "cherrie-grid__span-4",
     "component": "Grid"
    },
    {
-    "name": "ui-grid__span-5",
+    "name": "cherrie-grid__span-5",
     "component": "Grid"
    },
    {
-    "name": "ui-grid__span-6",
+    "name": "cherrie-grid__span-6",
     "component": "Grid"
    },
    {
-    "name": "ui-grid__span-7",
+    "name": "cherrie-grid__span-7",
     "component": "Grid"
    },
    {
-    "name": "ui-grid__span-8",
+    "name": "cherrie-grid__span-8",
     "component": "Grid"
    },
    {
-    "name": "ui-grid__span-9",
+    "name": "cherrie-grid__span-9",
     "component": "Grid"
    },
    {
-    "name": "ui-heading",
+    "name": "cherrie-heading",
     "component": "Heading"
    },
    {
-    "name": "ui-heading--1",
+    "name": "cherrie-heading--1",
     "component": "Heading"
    },
    {
-    "name": "ui-heading--2",
+    "name": "cherrie-heading--2",
     "component": "Heading"
    },
    {
-    "name": "ui-heading--3",
+    "name": "cherrie-heading--3",
     "component": "Heading"
    },
    {
-    "name": "ui-heading--4",
+    "name": "cherrie-heading--4",
     "component": "Heading"
    },
    {
-    "name": "ui-heading--display",
+    "name": "cherrie-heading--display",
     "component": "Heading"
    },
    {
-    "name": "ui-heading--display-lg",
+    "name": "cherrie-heading--display-lg",
     "component": "Heading"
    },
    {
-    "name": "ui-heading-group",
+    "name": "cherrie-heading-group",
     "component": "Heading"
    },
    {
-    "name": "ui-heading-row",
+    "name": "cherrie-heading-row",
     "component": "Heading"
    },
    {
-    "name": "ui-heading-row__actions",
+    "name": "cherrie-heading-row__actions",
     "component": "Heading"
    },
    {
-    "name": "ui-heading__desc",
+    "name": "cherrie-heading__desc",
     "component": "Heading"
    },
    {
-    "name": "ui-heading__eyebrow",
+    "name": "cherrie-heading__eyebrow",
     "component": "Heading"
    },
    {
-    "name": "ui-hover-card",
+    "name": "cherrie-hover-card",
     "component": "HoverCard"
    },
    {
-    "name": "ui-hover-card-anchor",
+    "name": "cherrie-hover-card-anchor",
     "component": "HoverCard"
    },
    {
-    "name": "ui-hover-card__body",
+    "name": "cherrie-hover-card__body",
     "component": "HoverCard"
    },
    {
-    "name": "ui-hover-card__foot",
+    "name": "cherrie-hover-card__foot",
     "component": "HoverCard"
    },
    {
-    "name": "ui-hover-card__head",
+    "name": "cherrie-hover-card__head",
     "component": "HoverCard"
    },
    {
-    "name": "ui-hover-card__meta",
+    "name": "cherrie-hover-card__meta",
     "component": "HoverCard"
    },
    {
-    "name": "ui-hover-card__name",
+    "name": "cherrie-hover-card__name",
     "component": "HoverCard"
    },
    {
-    "name": "ui-hover-card__who",
+    "name": "cherrie-hover-card__who",
     "component": "HoverCard"
    },
    {
-    "name": "ui-icon",
+    "name": "cherrie-icon",
     "component": "Icon"
    },
    {
-    "name": "ui-icon--lg",
+    "name": "cherrie-icon--lg",
     "component": "Icon"
    },
    {
-    "name": "ui-icon--muted",
+    "name": "cherrie-icon--muted",
     "component": "Icon"
    },
    {
-    "name": "ui-icon--sm",
+    "name": "cherrie-icon--sm",
     "component": "Icon"
    },
    {
-    "name": "ui-inline-confirm",
+    "name": "cherrie-inline-confirm",
     "component": "InlineConfirm"
    },
    {
-    "name": "ui-inline-confirm__actions",
+    "name": "cherrie-inline-confirm__actions",
     "component": "InlineConfirm"
    },
    {
-    "name": "ui-inline-confirm__box",
+    "name": "cherrie-inline-confirm__box",
     "component": "InlineConfirm"
    },
    {
-    "name": "ui-inline-confirm__error",
+    "name": "cherrie-inline-confirm__error",
     "component": "InlineConfirm"
    },
    {
-    "name": "ui-inline-confirm__text",
+    "name": "cherrie-inline-confirm__text",
     "component": "InlineConfirm"
    },
    {
-    "name": "ui-input",
+    "name": "cherrie-input",
     "component": "TextField"
    },
    {
-    "name": "ui-input--lg",
+    "name": "cherrie-input--lg",
     "component": "TextField"
    },
    {
-    "name": "ui-input--sm",
+    "name": "cherrie-input--sm",
     "component": "TextField"
    },
    {
-    "name": "ui-input-wrap",
+    "name": "cherrie-input-wrap",
     "component": "TextField"
    },
    {
-    "name": "ui-input-wrap__end",
+    "name": "cherrie-input-wrap__end",
     "component": "TextField"
    },
    {
-    "name": "ui-kbd",
+    "name": "cherrie-kbd",
     "component": "Kbd"
    },
    {
-    "name": "ui-kbd--lg",
+    "name": "cherrie-kbd--lg",
     "component": "Kbd"
    },
    {
-    "name": "ui-kbd--sm",
+    "name": "cherrie-kbd--sm",
     "component": "Kbd"
    },
    {
-    "name": "ui-kbd-combo",
+    "name": "cherrie-kbd-combo",
     "component": "Kbd"
    },
    {
-    "name": "ui-kbd-combo__sep",
+    "name": "cherrie-kbd-combo__sep",
     "component": "Kbd"
    },
    {
-    "name": "ui-lines",
+    "name": "cherrie-lines",
     "component": "Lines"
    },
    {
-    "name": "ui-link",
+    "name": "cherrie-link",
     "component": "Link"
    },
    {
-    "name": "ui-link--external",
+    "name": "cherrie-link--external",
     "component": "Link"
    },
    {
-    "name": "ui-link--more",
+    "name": "cherrie-link--more",
     "component": "Link"
    },
    {
-    "name": "ui-link--subtle",
+    "name": "cherrie-link--subtle",
     "component": "Link"
    },
    {
-    "name": "ui-link__ext",
+    "name": "cherrie-link__ext",
     "component": "Link"
    },
    {
-    "name": "ui-list",
+    "name": "cherrie-list",
     "component": "List"
    },
    {
-    "name": "ui-list--card",
+    "name": "cherrie-list--card",
     "component": "List"
    },
    {
-    "name": "ui-list--divided",
+    "name": "cherrie-list--divided",
     "component": "List"
    },
    {
-    "name": "ui-list__actions",
+    "name": "cherrie-list__actions",
     "component": "List"
    },
    {
-    "name": "ui-list__body",
+    "name": "cherrie-list__body",
     "component": "List"
    },
    {
-    "name": "ui-list__description",
+    "name": "cherrie-list__description",
     "component": "List"
    },
    {
-    "name": "ui-list__description--truncate",
+    "name": "cherrie-list__description--truncate",
     "component": "List"
    },
    {
-    "name": "ui-list__heading",
+    "name": "cherrie-list__heading",
     "component": "List"
    },
    {
-    "name": "ui-list__leading",
+    "name": "cherrie-list__leading",
     "component": "List"
    },
    {
-    "name": "ui-list__meta",
+    "name": "cherrie-list__meta",
     "component": "List"
    },
    {
-    "name": "ui-list__row",
+    "name": "cherrie-list__row",
     "component": "List"
    },
    {
-    "name": "ui-list__title",
+    "name": "cherrie-list__title",
     "component": "List"
    },
    {
-    "name": "ui-list__title--truncate",
+    "name": "cherrie-list__title--truncate",
     "component": "List"
    },
    {
-    "name": "ui-loading",
+    "name": "cherrie-loading",
     "component": "Spinner"
    },
    {
-    "name": "ui-mark",
+    "name": "cherrie-mark",
     "component": "Text"
    },
    {
-    "name": "ui-menu",
+    "name": "cherrie-menu",
     "component": "Menu"
    },
    {
-    "name": "ui-menu--end",
+    "name": "cherrie-menu--end",
     "component": "Menu"
    },
    {
-    "name": "ui-menu-anchor",
+    "name": "cherrie-menu-anchor",
     "component": "Menu"
    },
    {
-    "name": "ui-menu__check",
+    "name": "cherrie-menu__check",
     "component": "Menu"
    },
    {
-    "name": "ui-menu__item",
+    "name": "cherrie-menu__item",
     "component": "Menu"
    },
    {
-    "name": "ui-menu__item--danger",
+    "name": "cherrie-menu__item--danger",
     "component": "Menu"
    },
    {
-    "name": "ui-menu__label",
+    "name": "cherrie-menu__label",
     "component": "Menu"
    },
    {
-    "name": "ui-menu__sep",
+    "name": "cherrie-menu__sep",
     "component": "Menu"
    },
    {
-    "name": "ui-menu__text",
+    "name": "cherrie-menu__text",
     "component": "Menu"
    },
    {
-    "name": "ui-metadata",
+    "name": "cherrie-metadata",
     "component": "MetadataList"
    },
    {
-    "name": "ui-metadata--columns",
+    "name": "cherrie-metadata--columns",
     "component": "MetadataList"
    },
    {
-    "name": "ui-metadata--horizontal",
+    "name": "cherrie-metadata--horizontal",
     "component": "MetadataList"
    },
    {
-    "name": "ui-metadata__copy",
+    "name": "cherrie-metadata__copy",
     "component": "MetadataList"
    },
    {
-    "name": "ui-metadata__empty",
+    "name": "cherrie-metadata__empty",
     "component": "MetadataList"
    },
    {
-    "name": "ui-metadata__item",
+    "name": "cherrie-metadata__item",
     "component": "MetadataList"
    },
    {
-    "name": "ui-metadata__value",
+    "name": "cherrie-metadata__value",
     "component": "MetadataList"
    },
    {
-    "name": "ui-mobile-menu",
+    "name": "cherrie-mobile-menu",
     "component": "MobileNav"
    },
    {
-    "name": "ui-mobile-menu__body",
+    "name": "cherrie-mobile-menu__body",
     "component": "MobileNav"
    },
    {
-    "name": "ui-mobile-menu__foot",
+    "name": "cherrie-mobile-menu__foot",
     "component": "MobileNav"
    },
    {
-    "name": "ui-mobile-menu__group-title",
+    "name": "cherrie-mobile-menu__group-title",
     "component": "MobileNav"
    },
    {
-    "name": "ui-mobile-menu__head",
+    "name": "cherrie-mobile-menu__head",
     "component": "MobileNav"
    },
    {
-    "name": "ui-mobile-menu__link",
+    "name": "cherrie-mobile-menu__link",
     "component": "MobileNav"
    },
    {
-    "name": "ui-mobile-menu__list",
+    "name": "cherrie-mobile-menu__list",
     "component": "MobileNav"
    },
    {
-    "name": "ui-mobile-menu__panel",
+    "name": "cherrie-mobile-menu__panel",
     "component": "MobileNav"
    },
    {
-    "name": "ui-mobile-menu__title",
+    "name": "cherrie-mobile-menu__title",
     "component": "MobileNav"
    },
    {
-    "name": "ui-mobile-nav",
+    "name": "cherrie-mobile-nav",
     "component": "MobileNav"
    },
    {
-    "name": "ui-mobile-nav--fixed",
+    "name": "cherrie-mobile-nav--fixed",
     "component": "MobileNav"
    },
    {
-    "name": "ui-mobile-nav__badge",
+    "name": "cherrie-mobile-nav__badge",
     "component": "MobileNav"
    },
    {
-    "name": "ui-mobile-nav__icon",
+    "name": "cherrie-mobile-nav__icon",
     "component": "MobileNav"
    },
    {
-    "name": "ui-mobile-nav__item",
+    "name": "cherrie-mobile-nav__item",
     "component": "MobileNav"
    },
    {
-    "name": "ui-mobile-nav__label",
+    "name": "cherrie-mobile-nav__label",
     "component": "MobileNav"
    },
    {
-    "name": "ui-number-input",
+    "name": "cherrie-number-input",
     "component": "NumberInput"
    },
    {
-    "name": "ui-number-input--block",
+    "name": "cherrie-number-input--block",
     "component": "NumberInput"
    },
    {
-    "name": "ui-number-input--lg",
+    "name": "cherrie-number-input--lg",
     "component": "NumberInput"
    },
    {
-    "name": "ui-number-input--sm",
+    "name": "cherrie-number-input--sm",
     "component": "NumberInput"
    },
    {
-    "name": "ui-number-input__btn",
+    "name": "cherrie-number-input__btn",
     "component": "NumberInput"
    },
    {
-    "name": "ui-number-input__input",
+    "name": "cherrie-number-input__input",
     "component": "NumberInput"
    },
    {
-    "name": "ui-number-input__minus",
+    "name": "cherrie-number-input__minus",
     "component": "NumberInput"
    },
    {
-    "name": "ui-number-input__plus",
+    "name": "cherrie-number-input__plus",
     "component": "NumberInput"
    },
    {
-    "name": "ui-number-input__unit",
+    "name": "cherrie-number-input__unit",
     "component": "NumberInput"
    },
    {
-    "name": "ui-otp-input",
+    "name": "cherrie-otp-input",
     "component": "OtpInput"
    },
    {
-    "name": "ui-otp-input__cell",
+    "name": "cherrie-otp-input__cell",
     "component": "OtpInput"
    },
    {
-    "name": "ui-otp-input__cells",
+    "name": "cherrie-otp-input__cells",
     "component": "OtpInput"
    },
    {
-    "name": "ui-otp-input__resend",
+    "name": "cherrie-otp-input__resend",
     "component": "OtpInput"
    },
    {
-    "name": "ui-overflow",
+    "name": "cherrie-overflow",
     "component": "OverflowList"
    },
    {
-    "name": "ui-overflow__item",
+    "name": "cherrie-overflow__item",
     "component": "OverflowList"
    },
    {
-    "name": "ui-overflow__measure",
+    "name": "cherrie-overflow__measure",
     "component": "OverflowList"
    },
    {
-    "name": "ui-overflow__more",
+    "name": "cherrie-overflow__more",
     "component": "OverflowList"
    },
    {
-    "name": "ui-overflow__panel",
+    "name": "cherrie-overflow__panel",
     "component": "OverflowList"
    },
    {
-    "name": "ui-overflow__panel-list",
+    "name": "cherrie-overflow__panel-list",
     "component": "OverflowList"
    },
    {
-    "name": "ui-overflow__track",
+    "name": "cherrie-overflow__track",
     "component": "OverflowList"
    },
    {
-    "name": "ui-page",
+    "name": "cherrie-page",
     "component": "Page"
    },
    {
-    "name": "ui-page-header",
+    "name": "cherrie-page-header",
     "component": "Page"
    },
    {
-    "name": "ui-page-header__actions",
+    "name": "cherrie-page-header__actions",
     "component": "Page"
    },
    {
-    "name": "ui-page-header__desc",
+    "name": "cherrie-page-header__desc",
     "component": "Page"
    },
    {
-    "name": "ui-page-header__label",
+    "name": "cherrie-page-header__label",
     "component": "Page"
    },
    {
-    "name": "ui-page-header__meta",
+    "name": "cherrie-page-header__meta",
     "component": "Page"
    },
    {
-    "name": "ui-page-header__row",
+    "name": "cherrie-page-header__row",
     "component": "Page"
    },
    {
-    "name": "ui-page-header__title",
+    "name": "cherrie-page-header__title",
     "component": "Page"
    },
    {
-    "name": "ui-page-shell",
+    "name": "cherrie-page-shell",
     "component": "Page"
    },
    {
-    "name": "ui-page-shell--fold-lg",
+    "name": "cherrie-page-shell--fold-lg",
     "component": "Page"
    },
    {
-    "name": "ui-page-shell__nav",
+    "name": "cherrie-page-shell__nav",
     "component": "Page"
    },
    {
-    "name": "ui-page__aside",
+    "name": "cherrie-page__aside",
     "component": "Page"
    },
    {
-    "name": "ui-page__body",
+    "name": "cherrie-page__body",
     "component": "Page"
    },
    {
-    "name": "ui-pagination",
+    "name": "cherrie-pagination",
     "component": "Pagination"
    },
    {
-    "name": "ui-pagination--compact",
+    "name": "cherrie-pagination--compact",
     "component": "Pagination"
    },
    {
-    "name": "ui-pagination__gap",
+    "name": "cherrie-pagination__gap",
     "component": "Pagination"
    },
    {
-    "name": "ui-pagination__list",
+    "name": "cherrie-pagination__list",
     "component": "Pagination"
    },
    {
-    "name": "ui-pagination__nav",
+    "name": "cherrie-pagination__nav",
     "component": "Pagination"
    },
    {
-    "name": "ui-pagination__page",
+    "name": "cherrie-pagination__page",
     "component": "Pagination"
    },
    {
-    "name": "ui-pagination__position",
+    "name": "cherrie-pagination__position",
     "component": "Pagination"
    },
    {
-    "name": "ui-pagination__range",
+    "name": "cherrie-pagination__range",
     "component": "Pagination"
    },
    {
-    "name": "ui-pagination__summary",
+    "name": "cherrie-pagination__summary",
     "component": "Pagination"
    },
    {
-    "name": "ui-popover",
+    "name": "cherrie-popover",
     "component": "Popover"
    },
    {
-    "name": "ui-popover--end",
+    "name": "cherrie-popover--end",
     "component": "Popover"
    },
    {
-    "name": "ui-popover--top",
+    "name": "cherrie-popover--top",
     "component": "Popover"
    },
    {
-    "name": "ui-popover-anchor",
+    "name": "cherrie-popover-anchor",
     "component": "Popover"
    },
    {
-    "name": "ui-popover__body",
+    "name": "cherrie-popover__body",
     "component": "Popover"
    },
    {
-    "name": "ui-popover__foot",
+    "name": "cherrie-popover__foot",
     "component": "Popover"
    },
    {
-    "name": "ui-popover__title",
+    "name": "cherrie-popover__title",
     "component": "Popover"
    },
    {
-    "name": "ui-progress",
+    "name": "cherrie-progress",
     "component": "Progress"
    },
    {
-    "name": "ui-progress--danger",
+    "name": "cherrie-progress--danger",
     "component": "Progress"
    },
    {
-    "name": "ui-progress--sm",
+    "name": "cherrie-progress--sm",
     "component": "Progress"
    },
    {
-    "name": "ui-progress--success",
+    "name": "cherrie-progress--success",
     "component": "Progress"
    },
    {
-    "name": "ui-progress--warning",
+    "name": "cherrie-progress--warning",
     "component": "Progress"
    },
    {
-    "name": "ui-progress-field",
+    "name": "cherrie-progress-field",
     "component": "Progress"
    },
    {
-    "name": "ui-progress-field__head",
+    "name": "cherrie-progress-field__head",
     "component": "Progress"
    },
    {
-    "name": "ui-progress-field__label",
+    "name": "cherrie-progress-field__label",
     "component": "Progress"
    },
    {
-    "name": "ui-progress-field__value",
+    "name": "cherrie-progress-field__value",
     "component": "Progress"
    },
    {
-    "name": "ui-progress-steps",
+    "name": "cherrie-progress-steps",
     "component": "Progress"
    },
    {
-    "name": "ui-progress-steps__step",
+    "name": "cherrie-progress-steps__step",
     "component": "Progress"
    },
    {
-    "name": "ui-progress-track",
+    "name": "cherrie-progress-track",
     "component": "Progress"
    },
    {
-    "name": "ui-progress__bar",
+    "name": "cherrie-progress__bar",
     "component": "Progress"
    },
    {
-    "name": "ui-progress__mark",
+    "name": "cherrie-progress__mark",
     "component": "Progress"
    },
    {
-    "name": "ui-progress__mark-label",
+    "name": "cherrie-progress__mark-label",
     "component": "Progress"
    },
    {
-    "name": "ui-prose",
+    "name": "cherrie-prose",
     "component": "Markdown"
    },
    {
-    "name": "ui-prose--nested",
+    "name": "cherrie-prose--nested",
     "component": "Markdown"
    },
    {
-    "name": "ui-prose--raw",
+    "name": "cherrie-prose--raw",
     "component": "Markdown"
    },
    {
-    "name": "ui-prose--sm",
+    "name": "cherrie-prose--sm",
     "component": "Markdown"
    },
    {
-    "name": "ui-prose__anchor",
+    "name": "cherrie-prose__anchor",
     "component": "Markdown"
    },
    {
-    "name": "ui-prose__scroll",
+    "name": "cherrie-prose__scroll",
     "component": "Markdown"
    },
    {
-    "name": "ui-radio",
+    "name": "cherrie-radio",
     "component": "Checkbox"
    },
    {
-    "name": "ui-radio__dot",
+    "name": "cherrie-radio__dot",
     "component": "Checkbox"
    },
    {
-    "name": "ui-reveal",
+    "name": "cherrie-reveal",
     "component": "Skeleton"
    },
    {
-    "name": "ui-row-list",
+    "name": "cherrie-row-list",
     "component": "RowList"
    },
    {
-    "name": "ui-row-list__cell",
+    "name": "cherrie-row-list__cell",
     "component": "RowList"
    },
    {
-    "name": "ui-row-list__cell--accent",
+    "name": "cherrie-row-list__cell--accent",
     "component": "RowList"
    },
    {
-    "name": "ui-row-list__cell--end",
+    "name": "cherrie-row-list__cell--end",
     "component": "RowList"
    },
    {
-    "name": "ui-row-list__cell--strong",
+    "name": "cherrie-row-list__cell--strong",
     "component": "RowList"
    },
    {
-    "name": "ui-row-list__head",
+    "name": "cherrie-row-list__head",
     "component": "RowList"
    },
    {
-    "name": "ui-row-list__kind",
+    "name": "cherrie-row-list__kind",
     "component": "RowList"
    },
    {
-    "name": "ui-row-list__mark",
+    "name": "cherrie-row-list__mark",
     "component": "RowList"
    },
    {
-    "name": "ui-row-list__more",
+    "name": "cherrie-row-list__more",
     "component": "RowList"
    },
    {
-    "name": "ui-row-list__row",
+    "name": "cherrie-row-list__row",
     "component": "RowList"
    },
    {
-    "name": "ui-row-list__rows",
+    "name": "cherrie-row-list__rows",
     "component": "RowList"
    },
    {
-    "name": "ui-row-list__title",
+    "name": "cherrie-row-list__title",
     "component": "RowList"
    },
    {
-    "name": "ui-scroll-area",
+    "name": "cherrie-scroll-area",
     "component": "ScrollArea"
    },
    {
-    "name": "ui-scroll-area--horizontal",
+    "name": "cherrie-scroll-area--horizontal",
     "component": "ScrollArea"
    },
    {
-    "name": "ui-section",
+    "name": "cherrie-section",
     "component": "Section"
    },
    {
-    "name": "ui-section--divided",
+    "name": "cherrie-section--divided",
     "component": "Section"
    },
    {
-    "name": "ui-section-summary",
+    "name": "cherrie-section-summary",
     "component": "SectionSummary"
    },
    {
-    "name": "ui-section-summary__count",
+    "name": "cherrie-section-summary__count",
     "component": "SectionSummary"
    },
    {
-    "name": "ui-section-summary__item",
+    "name": "cherrie-section-summary__item",
     "component": "SectionSummary"
    },
    {
-    "name": "ui-section-summary__item--danger",
+    "name": "cherrie-section-summary__item--danger",
     "component": "SectionSummary"
    },
    {
-    "name": "ui-section-summary__item--info",
+    "name": "cherrie-section-summary__item--info",
     "component": "SectionSummary"
    },
    {
-    "name": "ui-section-summary__item--success",
+    "name": "cherrie-section-summary__item--success",
     "component": "SectionSummary"
    },
    {
-    "name": "ui-section-summary__item--warning",
+    "name": "cherrie-section-summary__item--warning",
     "component": "SectionSummary"
    },
    {
-    "name": "ui-section-summary__label",
+    "name": "cherrie-section-summary__label",
     "component": "SectionSummary"
    },
    {
-    "name": "ui-section-summary__list",
+    "name": "cherrie-section-summary__list",
     "component": "SectionSummary"
    },
    {
-    "name": "ui-section__actions",
+    "name": "cherrie-section__actions",
     "component": "Section"
    },
    {
-    "name": "ui-section__count",
+    "name": "cherrie-section__count",
     "component": "Section"
    },
    {
-    "name": "ui-section__desc",
+    "name": "cherrie-section__desc",
     "component": "Section"
    },
    {
-    "name": "ui-section__eyebrow",
+    "name": "cherrie-section__eyebrow",
     "component": "Section"
    },
    {
-    "name": "ui-section__header",
+    "name": "cherrie-section__header",
     "component": "Section"
    },
    {
-    "name": "ui-section__heading",
+    "name": "cherrie-section__heading",
     "component": "Section"
    },
    {
-    "name": "ui-section__none",
+    "name": "cherrie-section__none",
     "component": "Section"
    },
    {
-    "name": "ui-section__title",
+    "name": "cherrie-section__title",
     "component": "Section"
    },
    {
-    "name": "ui-section__titleline",
+    "name": "cherrie-section__titleline",
     "component": "Section"
    },
    {
-    "name": "ui-segmented",
+    "name": "cherrie-segmented",
     "component": "SegmentedControl"
    },
    {
-    "name": "ui-segmented--block",
+    "name": "cherrie-segmented--block",
     "component": "SegmentedControl"
    },
    {
-    "name": "ui-segmented--on-sunken",
+    "name": "cherrie-segmented--on-sunken",
     "component": "SegmentedControl"
    },
    {
-    "name": "ui-segmented--sm",
+    "name": "cherrie-segmented--sm",
     "component": "SegmentedControl"
    },
    {
-    "name": "ui-segmented__input",
+    "name": "cherrie-segmented__input",
     "component": "SegmentedControl"
    },
    {
-    "name": "ui-segmented__item",
+    "name": "cherrie-segmented__item",
     "component": "SegmentedControl"
    },
    {
-    "name": "ui-segmented__item--icon",
+    "name": "cherrie-segmented__item--icon",
     "component": "SegmentedControl"
    },
    {
-    "name": "ui-segmented__thumb",
+    "name": "cherrie-segmented__thumb",
     "component": "SegmentedControl"
    },
    {
-    "name": "ui-select-wrap",
+    "name": "cherrie-select-wrap",
     "component": "Select"
    },
    {
-    "name": "ui-selectable-card",
+    "name": "cherrie-selectable-card",
     "component": "SelectableCard"
    },
    {
-    "name": "ui-selectable-card-group",
+    "name": "cherrie-selectable-card-group",
     "component": "SelectableCard"
    },
    {
-    "name": "ui-selectable-card__body",
+    "name": "cherrie-selectable-card__body",
     "component": "SelectableCard"
    },
    {
-    "name": "ui-selectable-card__desc",
+    "name": "cherrie-selectable-card__desc",
     "component": "SelectableCard"
    },
    {
-    "name": "ui-selectable-card__head",
+    "name": "cherrie-selectable-card__head",
     "component": "SelectableCard"
    },
    {
-    "name": "ui-selectable-card__input",
+    "name": "cherrie-selectable-card__input",
     "component": "SelectableCard"
    },
    {
-    "name": "ui-selectable-card__list",
+    "name": "cherrie-selectable-card__list",
     "component": "SelectableCard"
    },
    {
-    "name": "ui-selectable-card__mark",
+    "name": "cherrie-selectable-card__mark",
     "component": "SelectableCard"
    },
    {
-    "name": "ui-selectable-card__price",
+    "name": "cherrie-selectable-card__price",
     "component": "SelectableCard"
    },
    {
-    "name": "ui-sidebar",
+    "name": "cherrie-sidebar",
     "component": "SidebarNav"
    },
    {
-    "name": "ui-sidebar__brand",
+    "name": "cherrie-sidebar__brand",
     "component": "SidebarNav"
    },
    {
-    "name": "ui-sidebar__chevron",
+    "name": "cherrie-sidebar__chevron",
     "component": "SidebarNav"
    },
    {
-    "name": "ui-sidebar__count",
+    "name": "cherrie-sidebar__count",
     "component": "SidebarNav"
    },
    {
-    "name": "ui-sidebar__count--danger",
+    "name": "cherrie-sidebar__count--danger",
     "component": "SidebarNav"
    },
    {
-    "name": "ui-sidebar__group",
+    "name": "cherrie-sidebar__group",
     "component": "SidebarNav"
    },
    {
-    "name": "ui-sidebar__group-title",
+    "name": "cherrie-sidebar__group-title",
     "component": "SidebarNav"
    },
    {
-    "name": "ui-sidebar__item",
+    "name": "cherrie-sidebar__item",
     "component": "SidebarNav"
    },
    {
-    "name": "ui-sidebar__label",
+    "name": "cherrie-sidebar__label",
     "component": "SidebarNav"
    },
    {
-    "name": "ui-sidebar__list",
+    "name": "cherrie-sidebar__list",
     "component": "SidebarNav"
    },
    {
-    "name": "ui-sidebar__logo",
+    "name": "cherrie-sidebar__logo",
     "component": "SidebarNav"
    },
    {
-    "name": "ui-sidebar__sub",
+    "name": "cherrie-sidebar__sub",
     "component": "SidebarNav"
    },
    {
-    "name": "ui-sidebar__sublink",
+    "name": "cherrie-sidebar__sublink",
     "component": "SidebarNav"
    },
    {
-    "name": "ui-skeleton",
+    "name": "cherrie-skeleton",
     "component": "Skeleton"
    },
    {
-    "name": "ui-skeleton--block",
+    "name": "cherrie-skeleton--block",
     "component": "Skeleton"
    },
    {
-    "name": "ui-skeleton--circle",
+    "name": "cherrie-skeleton--circle",
     "component": "Skeleton"
    },
    {
-    "name": "ui-skeleton--text",
+    "name": "cherrie-skeleton--text",
     "component": "Skeleton"
    },
    {
-    "name": "ui-skeleton--title",
+    "name": "cherrie-skeleton--title",
     "component": "Skeleton"
    },
    {
-    "name": "ui-slider",
+    "name": "cherrie-slider",
     "component": "Slider"
    },
    {
-    "name": "ui-slider__head",
+    "name": "cherrie-slider__head",
     "component": "Slider"
    },
    {
-    "name": "ui-slider__input",
+    "name": "cherrie-slider__input",
     "component": "Slider"
    },
    {
-    "name": "ui-slider__label",
+    "name": "cherrie-slider__label",
     "component": "Slider"
    },
    {
-    "name": "ui-slider__scale",
+    "name": "cherrie-slider__scale",
     "component": "Slider"
    },
    {
-    "name": "ui-slider__value",
+    "name": "cherrie-slider__value",
     "component": "Slider"
    },
    {
-    "name": "ui-spinner",
+    "name": "cherrie-spinner",
     "component": "Spinner"
    },
    {
-    "name": "ui-spinner--accent",
+    "name": "cherrie-spinner--accent",
     "component": "Spinner"
    },
    {
-    "name": "ui-spinner--lg",
+    "name": "cherrie-spinner--lg",
     "component": "Spinner"
    },
    {
-    "name": "ui-spinner--md",
+    "name": "cherrie-spinner--md",
     "component": "Spinner"
    },
    {
-    "name": "ui-spinner--xl",
+    "name": "cherrie-spinner--xl",
     "component": "Spinner"
    },
    {
-    "name": "ui-stack",
+    "name": "cherrie-stack",
     "component": "Stack"
    },
    {
-    "name": "ui-stack--12",
+    "name": "cherrie-stack--12",
     "component": "Stack"
    },
    {
-    "name": "ui-stack--16",
+    "name": "cherrie-stack--16",
     "component": "Stack"
    },
    {
-    "name": "ui-stack--2",
+    "name": "cherrie-stack--2",
     "component": "Stack"
    },
    {
-    "name": "ui-stack--24",
+    "name": "cherrie-stack--24",
     "component": "Stack"
    },
    {
-    "name": "ui-stack--32",
+    "name": "cherrie-stack--32",
     "component": "Stack"
    },
    {
-    "name": "ui-stack--4",
+    "name": "cherrie-stack--4",
     "component": "Stack"
    },
    {
-    "name": "ui-stack--8",
+    "name": "cherrie-stack--8",
     "component": "Stack"
    },
    {
-    "name": "ui-stack--block",
+    "name": "cherrie-stack--block",
     "component": "Stack"
    },
    {
-    "name": "ui-stack--center",
+    "name": "cherrie-stack--center",
     "component": "Stack"
    },
    {
-    "name": "ui-stack--end",
+    "name": "cherrie-stack--end",
     "component": "Stack"
    },
    {
-    "name": "ui-stack--group",
+    "name": "cherrie-stack--group",
     "component": "Stack"
    },
    {
-    "name": "ui-stack--item",
+    "name": "cherrie-stack--item",
     "component": "Stack"
    },
    {
-    "name": "ui-stack--section",
+    "name": "cherrie-stack--section",
     "component": "Stack"
    },
    {
-    "name": "ui-stack--start",
+    "name": "cherrie-stack--start",
     "component": "Stack"
    },
    {
-    "name": "ui-stack--stretch",
+    "name": "cherrie-stack--stretch",
     "component": "Stack"
    },
    {
-    "name": "ui-stack--tight",
+    "name": "cherrie-stack--tight",
     "component": "Stack"
    },
    {
-    "name": "ui-stat",
+    "name": "cherrie-stat",
     "component": "Stat"
    },
    {
-    "name": "ui-stat--interactive",
+    "name": "cherrie-stat--interactive",
     "component": "Stat"
    },
    {
-    "name": "ui-stat-group",
+    "name": "cherrie-stat-group",
     "component": "Stat"
    },
    {
-    "name": "ui-stat-group--joined",
+    "name": "cherrie-stat-group--joined",
     "component": "Stat"
    },
    {
-    "name": "ui-stat__delta",
+    "name": "cherrie-stat__delta",
     "component": "Stat"
    },
    {
-    "name": "ui-stat__delta--danger",
+    "name": "cherrie-stat__delta--danger",
     "component": "Stat"
    },
    {
-    "name": "ui-stat__delta--success",
+    "name": "cherrie-stat__delta--success",
     "component": "Stat"
    },
    {
-    "name": "ui-stat__digit",
+    "name": "cherrie-stat__digit",
     "component": "Stat"
    },
    {
-    "name": "ui-stat__label",
+    "name": "cherrie-stat__label",
     "component": "Stat"
    },
    {
-    "name": "ui-stat__number",
+    "name": "cherrie-stat__number",
     "component": "Stat"
    },
    {
-    "name": "ui-stat__spark",
+    "name": "cherrie-stat__spark",
     "component": "Stat"
    },
    {
-    "name": "ui-stat__unit",
+    "name": "cherrie-stat__unit",
     "component": "Stat"
    },
    {
-    "name": "ui-stat__value",
+    "name": "cherrie-stat__value",
     "component": "Stat"
    },
    {
-    "name": "ui-stat__vs",
+    "name": "cherrie-stat__vs",
     "component": "Stat"
    },
    {
-    "name": "ui-status",
+    "name": "cherrie-status",
     "component": "StatusDot"
    },
    {
-    "name": "ui-status--sm",
+    "name": "cherrie-status--sm",
     "component": "StatusDot"
    },
    {
-    "name": "ui-status-bar",
+    "name": "cherrie-status-bar",
     "component": "StatusBar"
    },
    {
-    "name": "ui-status-bar--lg",
+    "name": "cherrie-status-bar--lg",
     "component": "StatusBar"
    },
    {
-    "name": "ui-status-bar-field",
+    "name": "cherrie-status-bar-field",
     "component": "StatusBar"
    },
    {
-    "name": "ui-status-bar-field__value",
+    "name": "cherrie-status-bar-field__value",
     "component": "StatusBar"
    },
    {
-    "name": "ui-status-bar__key",
+    "name": "cherrie-status-bar__key",
     "component": "StatusBar"
    },
    {
-    "name": "ui-status-bar__key--danger",
+    "name": "cherrie-status-bar__key--danger",
     "component": "StatusBar"
    },
    {
-    "name": "ui-status-bar__key--info",
+    "name": "cherrie-status-bar__key--info",
     "component": "StatusBar"
    },
    {
-    "name": "ui-status-bar__key--later",
+    "name": "cherrie-status-bar__key--later",
     "component": "StatusBar"
    },
    {
-    "name": "ui-status-bar__key--success",
+    "name": "cherrie-status-bar__key--success",
     "component": "StatusBar"
    },
    {
-    "name": "ui-status-bar__key--warning",
+    "name": "cherrie-status-bar__key--warning",
     "component": "StatusBar"
    },
    {
-    "name": "ui-status-bar__legend",
+    "name": "cherrie-status-bar__legend",
     "component": "StatusBar"
    },
    {
-    "name": "ui-status-bar__n",
+    "name": "cherrie-status-bar__n",
     "component": "StatusBar"
    },
    {
-    "name": "ui-status-bar__seg",
+    "name": "cherrie-status-bar__seg",
     "component": "StatusBar"
    },
    {
-    "name": "ui-status-bar__seg--danger",
+    "name": "cherrie-status-bar__seg--danger",
     "component": "StatusBar"
    },
    {
-    "name": "ui-status-bar__seg--info",
+    "name": "cherrie-status-bar__seg--info",
     "component": "StatusBar"
    },
    {
-    "name": "ui-status-bar__seg--later",
+    "name": "cherrie-status-bar__seg--later",
     "component": "StatusBar"
    },
    {
-    "name": "ui-status-bar__seg--success",
+    "name": "cherrie-status-bar__seg--success",
     "component": "StatusBar"
    },
    {
-    "name": "ui-status-bar__seg--warning",
+    "name": "cherrie-status-bar__seg--warning",
     "component": "StatusBar"
    },
    {
-    "name": "ui-status-dot",
+    "name": "cherrie-status-dot",
     "component": "StatusDot"
    },
    {
-    "name": "ui-status-dot--danger",
+    "name": "cherrie-status-dot--danger",
     "component": "StatusDot"
    },
    {
-    "name": "ui-status-dot--hollow",
+    "name": "cherrie-status-dot--hollow",
     "component": "StatusDot"
    },
    {
-    "name": "ui-status-dot--info",
+    "name": "cherrie-status-dot--info",
     "component": "StatusDot"
    },
    {
-    "name": "ui-status-dot--key",
+    "name": "cherrie-status-dot--key",
     "component": "StatusDot"
    },
    {
-    "name": "ui-status-dot--lg",
+    "name": "cherrie-status-dot--lg",
     "component": "StatusDot"
    },
    {
-    "name": "ui-status-dot--live",
+    "name": "cherrie-status-dot--live",
     "component": "StatusDot"
    },
    {
-    "name": "ui-status-dot--neutral",
+    "name": "cherrie-status-dot--neutral",
     "component": "StatusDot"
    },
    {
-    "name": "ui-status-dot--sm",
+    "name": "cherrie-status-dot--sm",
     "component": "StatusDot"
    },
    {
-    "name": "ui-status-dot--success",
+    "name": "cherrie-status-dot--success",
     "component": "StatusDot"
    },
    {
-    "name": "ui-status-dot--warning",
+    "name": "cherrie-status-dot--warning",
     "component": "StatusDot"
    },
    {
-    "name": "ui-stepper",
+    "name": "cherrie-stepper",
     "component": "Stepper"
    },
    {
-    "name": "ui-stepper--vertical",
+    "name": "cherrie-stepper--vertical",
     "component": "Stepper"
    },
    {
-    "name": "ui-stepper__body",
+    "name": "cherrie-stepper__body",
     "component": "Stepper"
    },
    {
-    "name": "ui-stepper__check",
+    "name": "cherrie-stepper__check",
     "component": "Stepper"
    },
    {
-    "name": "ui-stepper__desc",
+    "name": "cherrie-stepper__desc",
     "component": "Stepper"
    },
    {
-    "name": "ui-stepper__marker",
+    "name": "cherrie-stepper__marker",
     "component": "Stepper"
    },
    {
-    "name": "ui-stepper__num",
+    "name": "cherrie-stepper__num",
     "component": "Stepper"
    },
    {
-    "name": "ui-stepper__status",
+    "name": "cherrie-stepper__status",
     "component": "Stepper"
    },
    {
-    "name": "ui-stepper__step",
+    "name": "cherrie-stepper__step",
     "component": "Stepper"
    },
    {
-    "name": "ui-stepper__title",
+    "name": "cherrie-stepper__title",
     "component": "Stepper"
    },
    {
-    "name": "ui-switch",
+    "name": "cherrie-switch",
     "component": "Switch"
    },
    {
-    "name": "ui-switch__track",
+    "name": "cherrie-switch__track",
     "component": "Switch"
    },
    {
-    "name": "ui-table",
+    "name": "cherrie-table",
     "component": "Table"
    },
    {
-    "name": "ui-table--comfortable",
+    "name": "cherrie-table--comfortable",
     "component": "Table"
    },
    {
-    "name": "ui-table--compact",
+    "name": "cherrie-table--compact",
     "component": "Table"
    },
    {
-    "name": "ui-table--fixed",
+    "name": "cherrie-table--fixed",
     "component": "Table"
    },
    {
-    "name": "ui-table--single",
+    "name": "cherrie-table--single",
     "component": "Table"
    },
    {
-    "name": "ui-table--stack",
+    "name": "cherrie-table--stack",
     "component": "Table"
    },
    {
-    "name": "ui-table-wrap",
+    "name": "cherrie-table-wrap",
     "component": "Table"
    },
    {
-    "name": "ui-table-wrap--scroll",
+    "name": "cherrie-table-wrap--scroll",
     "component": "Table"
    },
    {
-    "name": "ui-table-wrap--stack",
+    "name": "cherrie-table-wrap--stack",
     "component": "Table"
    },
    {
-    "name": "ui-table__danger",
+    "name": "cherrie-table__danger",
     "component": "Table"
    },
    {
-    "name": "ui-table__expand",
+    "name": "cherrie-table__expand",
     "component": "Table"
    },
    {
-    "name": "ui-table__group-name",
+    "name": "cherrie-table__group-name",
     "component": "Table"
    },
    {
-    "name": "ui-table__muted",
+    "name": "cherrie-table__muted",
     "component": "Table"
    },
    {
-    "name": "ui-table__nowrap",
+    "name": "cherrie-table__nowrap",
     "component": "Table"
    },
    {
-    "name": "ui-table__num",
+    "name": "cherrie-table__num",
     "component": "Table"
    },
    {
-    "name": "ui-table__primary",
+    "name": "cherrie-table__primary",
     "component": "Table"
    },
    {
-    "name": "ui-table__row--interactive",
+    "name": "cherrie-table__row--interactive",
     "component": "Table"
    },
    {
-    "name": "ui-table__sort",
+    "name": "cherrie-table__sort",
     "component": "Table"
    },
    {
-    "name": "ui-table__sort-down",
+    "name": "cherrie-table__sort-down",
     "component": "Table"
    },
    {
-    "name": "ui-table__sort-up",
+    "name": "cherrie-table__sort-up",
     "component": "Table"
    },
    {
-    "name": "ui-table__sub",
+    "name": "cherrie-table__sub",
     "component": "Table"
    },
    {
-    "name": "ui-table__truncate",
+    "name": "cherrie-table__truncate",
     "component": "Table"
    },
    {
-    "name": "ui-tabs__indicator",
+    "name": "cherrie-tabs__indicator",
     "component": "Tabs"
    },
    {
-    "name": "ui-tabs__list",
+    "name": "cherrie-tabs__list",
     "component": "Tabs"
    },
    {
-    "name": "ui-tabs__panel",
+    "name": "cherrie-tabs__panel",
     "component": "Tabs"
    },
    {
-    "name": "ui-tabs__tab",
+    "name": "cherrie-tabs__tab",
     "component": "Tabs"
    },
    {
-    "name": "ui-tag",
+    "name": "cherrie-tag",
     "component": "Tag"
    },
    {
-    "name": "ui-tag--filter",
+    "name": "cherrie-tag--filter",
     "component": "Tag"
    },
    {
-    "name": "ui-tag-group",
+    "name": "cherrie-tag-group",
     "component": "Tag"
    },
    {
-    "name": "ui-tag__n",
+    "name": "cherrie-tag__n",
     "component": "Tag"
    },
    {
-    "name": "ui-tag__remove",
+    "name": "cherrie-tag__remove",
     "component": "Tag"
    },
    {
-    "name": "ui-tag__text",
+    "name": "cherrie-tag__text",
     "component": "Tag"
    },
    {
-    "name": "ui-text",
+    "name": "cherrie-text",
     "component": "Text"
    },
    {
-    "name": "ui-text--caption",
+    "name": "cherrie-text--caption",
     "component": "Text"
    },
    {
-    "name": "ui-text--clamp-2",
+    "name": "cherrie-text--clamp-2",
     "component": "Text"
    },
    {
-    "name": "ui-text--clamp-3",
+    "name": "cherrie-text--clamp-3",
     "component": "Text"
    },
    {
-    "name": "ui-text--danger",
+    "name": "cherrie-text--danger",
     "component": "Text"
    },
    {
-    "name": "ui-text--lg",
+    "name": "cherrie-text--lg",
     "component": "Text"
    },
    {
-    "name": "ui-text--medium",
+    "name": "cherrie-text--medium",
     "component": "Text"
    },
    {
-    "name": "ui-text--meta",
+    "name": "cherrie-text--meta",
     "component": "Text"
    },
    {
-    "name": "ui-text--muted",
+    "name": "cherrie-text--muted",
     "component": "Text"
    },
    {
-    "name": "ui-text--prose",
+    "name": "cherrie-text--prose",
     "component": "Text"
    },
    {
-    "name": "ui-text--sm",
+    "name": "cherrie-text--sm",
     "component": "Text"
    },
    {
-    "name": "ui-text--strong",
+    "name": "cherrie-text--strong",
     "component": "Text"
    },
    {
-    "name": "ui-text--subtle",
+    "name": "cherrie-text--subtle",
     "component": "Text"
    },
    {
-    "name": "ui-text--success",
+    "name": "cherrie-text--success",
     "component": "Text"
    },
    {
-    "name": "ui-text--tabular",
+    "name": "cherrie-text--tabular",
     "component": "Text"
    },
    {
-    "name": "ui-text--truncate",
+    "name": "cherrie-text--truncate",
     "component": "Text"
    },
    {
-    "name": "ui-time-input__list",
+    "name": "cherrie-time-input__list",
     "component": "TimeInput"
    },
    {
-    "name": "ui-time-input__open",
+    "name": "cherrie-time-input__open",
     "component": "TimeInput"
    },
    {
-    "name": "ui-time-input__option",
+    "name": "cherrie-time-input__option",
     "component": "TimeInput"
    },
    {
-    "name": "ui-timeline",
+    "name": "cherrie-timeline",
     "component": "Timeline"
    },
    {
-    "name": "ui-timeline__body",
+    "name": "cherrie-timeline__body",
     "component": "Timeline"
    },
    {
-    "name": "ui-timeline__desc",
+    "name": "cherrie-timeline__desc",
     "component": "Timeline"
    },
    {
-    "name": "ui-timeline__dot",
+    "name": "cherrie-timeline__dot",
     "component": "Timeline"
    },
    {
-    "name": "ui-timeline__item",
+    "name": "cherrie-timeline__item",
     "component": "Timeline"
    },
    {
-    "name": "ui-timeline__item--danger",
+    "name": "cherrie-timeline__item--danger",
     "component": "Timeline"
    },
    {
-    "name": "ui-timeline__item--info",
+    "name": "cherrie-timeline__item--info",
     "component": "Timeline"
    },
    {
-    "name": "ui-timeline__item--success",
+    "name": "cherrie-timeline__item--success",
     "component": "Timeline"
    },
    {
-    "name": "ui-timeline__item--warning",
+    "name": "cherrie-timeline__item--warning",
     "component": "Timeline"
    },
    {
-    "name": "ui-timeline__time",
+    "name": "cherrie-timeline__time",
     "component": "Timeline"
    },
    {
-    "name": "ui-timeline__title",
+    "name": "cherrie-timeline__title",
     "component": "Timeline"
    },
    {
-    "name": "ui-timeline__who",
+    "name": "cherrie-timeline__who",
     "component": "Timeline"
    },
    {
-    "name": "ui-timer",
+    "name": "cherrie-timer",
     "component": "Timer"
    },
    {
-    "name": "ui-timer-resend",
+    "name": "cherrie-timer-resend",
     "component": "Timer"
    },
    {
-    "name": "ui-timer-resend__count",
+    "name": "cherrie-timer-resend__count",
     "component": "Timer"
    },
    {
-    "name": "ui-timer__actions",
+    "name": "cherrie-timer__actions",
     "component": "Timer"
    },
    {
-    "name": "ui-timer__display",
+    "name": "cherrie-timer__display",
     "component": "Timer"
    },
    {
-    "name": "ui-timestamp",
+    "name": "cherrie-timestamp",
     "component": "Timestamp"
    },
    {
-    "name": "ui-timestamp--body",
+    "name": "cherrie-timestamp--body",
     "component": "Timestamp"
    },
    {
-    "name": "ui-toast",
+    "name": "cherrie-toast",
     "component": "Toast"
    },
    {
-    "name": "ui-toast--danger",
+    "name": "cherrie-toast--danger",
     "component": "Toast"
    },
    {
-    "name": "ui-toast--info",
+    "name": "cherrie-toast--info",
     "component": "Toast"
    },
    {
-    "name": "ui-toast--success",
+    "name": "cherrie-toast--success",
     "component": "Toast"
    },
    {
-    "name": "ui-toast--warning",
+    "name": "cherrie-toast--warning",
     "component": "Toast"
    },
    {
-    "name": "ui-toast__action",
+    "name": "cherrie-toast__action",
     "component": "Toast"
    },
    {
-    "name": "ui-toast__body",
+    "name": "cherrie-toast__body",
     "component": "Toast"
    },
    {
-    "name": "ui-toast__close",
+    "name": "cherrie-toast__close",
     "component": "Toast"
    },
    {
-    "name": "ui-toast__text",
+    "name": "cherrie-toast__text",
     "component": "Toast"
    },
    {
-    "name": "ui-toast__title",
+    "name": "cherrie-toast__title",
     "component": "Toast"
    },
    {
-    "name": "ui-toc",
+    "name": "cherrie-toc",
     "component": "TableOfContents"
    },
    {
-    "name": "ui-toc--sticky",
+    "name": "cherrie-toc--sticky",
     "component": "TableOfContents"
    },
    {
-    "name": "ui-toc__link",
+    "name": "cherrie-toc__link",
     "component": "TableOfContents"
    },
    {
-    "name": "ui-toc__list",
+    "name": "cherrie-toc__list",
     "component": "TableOfContents"
    },
    {
-    "name": "ui-toc__title",
+    "name": "cherrie-toc__title",
     "component": "TableOfContents"
    },
    {
-    "name": "ui-toc__toggle",
+    "name": "cherrie-toc__toggle",
     "component": "TableOfContents"
    },
    {
-    "name": "ui-toc__toggle-current",
+    "name": "cherrie-toc__toggle-current",
     "component": "TableOfContents"
    },
    {
-    "name": "ui-toc__toggle-label",
+    "name": "cherrie-toc__toggle-label",
     "component": "TableOfContents"
    },
    {
-    "name": "ui-toggle-button",
+    "name": "cherrie-toggle-button",
     "component": "ToggleButton"
    },
    {
-    "name": "ui-toggle-button--icon",
+    "name": "cherrie-toggle-button--icon",
     "component": "ToggleButton"
    },
    {
-    "name": "ui-toggle-button--outline",
+    "name": "cherrie-toggle-button--outline",
     "component": "ToggleButton"
    },
    {
-    "name": "ui-toggle-button--sm",
+    "name": "cherrie-toggle-button--sm",
     "component": "ToggleButton"
    },
    {
-    "name": "ui-toggle-group",
+    "name": "cherrie-toggle-group",
     "component": "ToggleGroup"
    },
    {
-    "name": "ui-toggle-group--outline",
+    "name": "cherrie-toggle-group--outline",
     "component": "ToggleGroup"
    },
    {
-    "name": "ui-toolbar",
+    "name": "cherrie-toolbar",
     "component": "Toolbar"
    },
    {
-    "name": "ui-toolbar__group",
+    "name": "cherrie-toolbar__group",
     "component": "Toolbar"
    },
    {
-    "name": "ui-toolbar__items",
+    "name": "cherrie-toolbar__items",
     "component": "Toolbar"
    },
    {
-    "name": "ui-toolbar__more",
+    "name": "cherrie-toolbar__more",
     "component": "Toolbar"
    },
    {
-    "name": "ui-toolbar__sep",
+    "name": "cherrie-toolbar__sep",
     "component": "Toolbar"
    },
    {
-    "name": "ui-toolbar__spacer",
+    "name": "cherrie-toolbar__spacer",
     "component": "Toolbar"
    },
    {
-    "name": "ui-tooltip",
+    "name": "cherrie-tooltip",
     "component": "Tooltip"
    },
    {
-    "name": "ui-tooltip--bottom",
+    "name": "cherrie-tooltip--bottom",
     "component": "Tooltip"
    },
    {
-    "name": "ui-tooltip--end",
+    "name": "cherrie-tooltip--end",
     "component": "Tooltip"
    },
    {
-    "name": "ui-tooltip--start",
+    "name": "cherrie-tooltip--start",
     "component": "Tooltip"
    },
    {
-    "name": "ui-tooltip-anchor",
+    "name": "cherrie-tooltip-anchor",
     "component": "Tooltip"
    },
    {
-    "name": "ui-top-nav",
+    "name": "cherrie-top-nav",
     "component": "TopNav"
    },
    {
-    "name": "ui-top-nav__actions",
+    "name": "cherrie-top-nav__actions",
     "component": "TopNav"
    },
    {
-    "name": "ui-top-nav__avatar",
+    "name": "cherrie-top-nav__avatar",
     "component": "TopNav"
    },
    {
-    "name": "ui-top-nav__brand",
+    "name": "cherrie-top-nav__brand",
     "component": "TopNav"
    },
    {
-    "name": "ui-top-nav__inner",
+    "name": "cherrie-top-nav__inner",
     "component": "TopNav"
    },
    {
-    "name": "ui-top-nav__link",
+    "name": "cherrie-top-nav__link",
     "component": "TopNav"
    },
    {
-    "name": "ui-top-nav__links",
+    "name": "cherrie-top-nav__links",
     "component": "TopNav"
    },
    {
-    "name": "ui-tree",
+    "name": "cherrie-tree",
     "component": "TreeList"
    },
    {
-    "name": "ui-tree__caret",
+    "name": "cherrie-tree__caret",
     "component": "TreeList"
    },
    {
-    "name": "ui-tree__file",
+    "name": "cherrie-tree__file",
     "component": "TreeList"
    },
    {
-    "name": "ui-tree__folder",
+    "name": "cherrie-tree__folder",
     "component": "TreeList"
    },
    {
-    "name": "ui-tree__label",
+    "name": "cherrie-tree__label",
     "component": "TreeList"
    },
    {
-    "name": "ui-tree__row",
+    "name": "cherrie-tree__row",
     "component": "TreeList"
    },
    {
-    "name": "ui-upload",
+    "name": "cherrie-upload",
     "component": "FileUpload"
    },
    {
-    "name": "ui-upload__drop",
+    "name": "cherrie-upload__drop",
     "component": "FileUpload"
    },
    {
-    "name": "ui-upload__error",
+    "name": "cherrie-upload__error",
     "component": "FileUpload"
    },
    {
-    "name": "ui-upload__hint",
+    "name": "cherrie-upload__hint",
     "component": "FileUpload"
    },
    {
-    "name": "ui-upload__icon",
+    "name": "cherrie-upload__icon",
     "component": "FileUpload"
    },
    {
-    "name": "ui-upload__info",
+    "name": "cherrie-upload__info",
     "component": "FileUpload"
    },
    {
-    "name": "ui-upload__input",
+    "name": "cherrie-upload__input",
     "component": "FileUpload"
    },
    {
-    "name": "ui-upload__item",
+    "name": "cherrie-upload__item",
     "component": "FileUpload"
    },
    {
-    "name": "ui-upload__list",
+    "name": "cherrie-upload__list",
     "component": "FileUpload"
    },
    {
-    "name": "ui-upload__name",
+    "name": "cherrie-upload__name",
     "component": "FileUpload"
    },
    {
-    "name": "ui-upload__size",
+    "name": "cherrie-upload__size",
     "component": "FileUpload"
    },
    {
-    "name": "ui-upload__title",
+    "name": "cherrie-upload__title",
     "component": "FileUpload"
    }
   ]
@@ -19082,7 +19082,7 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "부품마다 드는 파일은 `dist/parts.json`의 `components`(`dist/components.json`과 같다)에 있다. 미리보기에서 `<!-- pv-demo -->`로 감싼 시연용 조작부(OverflowList의 너비 막대 등)는 의존에 넣지 않는다. 다른 부품 안에서만 꾸미는 규칙(`.ui-chat__actions .ui-btn`, `body.ui-root:has(> .ui-page, > .ui-page-shell)`)도 의존으로 세지 않는다. 쪽 틀(`ui-page`)을 쓰는 화면이면 `Page`를 함께 고른다."
+       "text": "부품마다 드는 파일은 `dist/parts.json`의 `components`(`dist/components.json`과 같다)에 있다. 미리보기에서 `<!-- pv-demo -->`로 감싼 시연용 조작부(OverflowList의 너비 막대 등)는 의존에 넣지 않는다. 다른 부품 안에서만 꾸미는 규칙(`.cherrie-chat__actions .cherrie-btn`, `body.cherrie-root:has(> .cherrie-page, > .cherrie-page-shell)`)도 의존으로 세지 않는다. 쪽 틀(`cherrie-page`)을 쓰는 화면이면 `Page`를 함께 고른다."
       },
       {
        "t": "p",
@@ -19189,7 +19189,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "바깥 요소(대개 `body`)에 `class=\"ui-root\"`, 제품 CSS 맨 앞에 `@layer armatura, product;`. 제품 스타일은 `@layer product { … }` 안에 쓴다."
+           "text": "바깥 요소(대개 `body`)에 `class=\"cherrie-root\"`, 제품 CSS 맨 앞에 `@layer cherrie, product;`. 제품 스타일은 `@layer product { … }` 안에 쓴다."
           }
          ]
         },
@@ -19197,7 +19197,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "부품 CSS와 `tokens.css`를 같은 때 원본에서 함께 복사한다. 부품 CSS는 같은 원본의 `tokens.css`가 선언하는 역할 토큰(`--gap-block`·`--row-h` 등)을 읽고 폴백 값을 적지 않는다. 한쪽만 새로 가져오면 없는 변수를 읽은 간격이 0이 된다. `armatura.css`는 둘을 이미 한 파일에 담았다. 가져간 시점은 판(`v0.1.<N>`)과 `CHANGELOG.md` 맨 위 절의 날짜로 적는다."
+           "text": "부품 CSS와 `tokens.css`를 같은 때 원본에서 함께 복사한다. 부품 CSS는 같은 원본의 `tokens.css`가 선언하는 역할 토큰(`--cherrie-gap-block`·`--cherrie-row-h` 등)을 읽고 폴백 값을 적지 않는다. 한쪽만 새로 가져오면 없는 변수를 읽은 간격이 0이 된다. `armatura.css`는 둘을 이미 한 파일에 담았다. 가져간 시점은 판(`v0.1.<N>`)과 `CHANGELOG.md` 맨 위 절의 날짜로 적는다."
           }
          ]
         },
@@ -19221,7 +19221,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "제품에만 있는 컴포넌트는 `ui-` 대신 제품 접두(`app-`)를 쓰고, 값은 Armatura 토큰(`var(--surface)` 등)에서만 가져온다. 새 색·px를 만들지 않는다."
+           "text": "제품에만 있는 컴포넌트는 `cherrie-` 대신 제품 접두(`app-`)를 쓰고, 값은 Armatura 토큰(`var(--cherrie-surface)` 등)에서만 가져온다. 새 색·px를 만들지 않는다."
           }
          ]
         },
@@ -19294,7 +19294,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "쪽 본문을 `<main class=\"ui-page\">`로 감싼다. `AppShell` 안에서는 `ui-app-shell__main` 안의 `<div class=\"ui-page\">`다."
+           "text": "쪽 본문을 `<main class=\"cherrie-page\">`로 감싼다. `AppShell` 안에서는 `cherrie-app-shell__main` 안의 `<div class=\"cherrie-page\">`다."
           }
          ],
          "num": 2
@@ -19339,7 +19339,7 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "`compact` 사이트에서는 `ui-btn--sm`·`ui-table--compact`를 적지 않는다. 행과 밀도가 조작 요소 크기를 정한다. 쪽 틀과 겉 틀(`AppShell`·`TopNav --full` + `ui-page-shell`·`TopNav`)의 조합은 문서 사이트의 「레이아웃」 쪽(`foundations-layout.html`)에 있다."
+       "text": "`compact` 사이트에서는 `cherrie-btn--sm`·`cherrie-table--compact`를 적지 않는다. 행과 밀도가 조작 요소 크기를 정한다. 쪽 틀과 겉 틀(`AppShell`·`TopNav --full` + `cherrie-page-shell`·`TopNav`)의 조합은 문서 사이트의 「레이아웃」 쪽(`foundations-layout.html`)에 있다."
       },
       {
        "t": "h",
@@ -19354,7 +19354,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "바깥은 영역 틀 `Frame`(`ui-frame`, 머리·탐색·목록·본문·옆 칸·아래 줄)과 폭 선 `Lines`(`ui-lines`)로, 화면 안은 `Stack`·`Grid`·`Section`으로 배치한다. 요소마다 margin을 주지 않는다. 기존 화면의 `AppShell`·`Container`는 옮기기 단계(`docs/layout.md`)가 끝날 때까지 그대로 쓴다."
+           "text": "바깥은 영역 틀 `Frame`(`cherrie-frame`, 머리·탐색·목록·본문·옆 칸·아래 줄)과 폭 선 `Lines`(`cherrie-lines`)로, 화면 안은 `Stack`·`Grid`·`Section`으로 배치한다. 요소마다 margin을 주지 않는다. 기존 화면의 `AppShell`·`Container`는 옮기기 단계(`docs/layout.md`)가 끝날 때까지 그대로 쓴다."
           }
          ]
         },
@@ -19370,7 +19370,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "제품 CSS에서 글자 크기·줄 높이를 직접 쓰지 않는다(`font: 13px/20px …` 금지). `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`로 쓴다. 변수는 스타일마다 `--type-<이름>`(축약)·`-size`·`-line`·`-weight`와, 자간이 있는 `display-lg`·`display`·`heading-1`~`3`·`stat`의 `-tracking`이다. `font` 축약은 자간을 건드리지 않으니 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다. 목록은 `docs/foundations/type.md` 「글자」."
+           "text": "제품 CSS에서 글자 크기·줄 높이를 직접 쓰지 않는다(`font: 13px/20px …` 금지). `font: var(--cherrie-type-body-sm)` 또는 `font-size: var(--cherrie-type-body-sm-size); line-height: var(--cherrie-type-body-sm-line)`로 쓴다. 변수는 스타일마다 `--cherrie-type-<이름>`(축약)·`-size`·`-line`·`-weight`와, 자간이 있는 `display-lg`·`display`·`heading-1`~`3`·`stat`의 `-tracking`이다. `font` 축약은 자간을 건드리지 않으니 `letter-spacing: var(--cherrie-type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다. 목록은 `docs/foundations/type.md` 「글자」."
           }
          ]
         },
@@ -19378,7 +19378,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "문구는 `docs/principles.md` 「내용 원칙」과 `copy.md`를 따른다. 날짜·숫자는 `Armatura.format`으로 만든다."
+           "text": "문구는 `docs/principles.md` 「내용 원칙」과 `copy.md`를 따른다. 날짜·숫자는 `Cherrie.format`으로 만든다."
           }
          ]
         },
@@ -19386,7 +19386,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "쪽 여백은 `--page-gutter` 하나로 맞춘다. 600px 미만에서 표 감싸개(`ui-table-wrap`)·카드 목록(`ui-list--card`)·한 면 요약 묶음(`ui-stat-group--joined`)·테두리 알림(`ui-alert--outline`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 이것이 기본값이다. 부품은 `--page-gutter`만큼 음수 여백을 써서 화면 끝에 닿고, 행 글자는 쪽 제목과 같은 선에서 시작한다. `--page-gutter`는 밀도 역할이라 `<html data-density>`가 값을 정한다(768px 이상 `compact` 24 · `regular`·`spacious` 32, 미만 16). 쪽 본문은 쪽 틀 `<main class=\"ui-page\">`로 감싼다. 쪽 틀이 이 값으로 좌우 여백을 주고 위·아래 여백(`page-pad-top`·`page-pad-bottom`)과 덩어리 사이(`gap-section`)도 준다(`components/Page`). 제품 CSS에서 `--page-gutter`를 다시 선언하지 않는다. 여백을 바꾸려면 사이트 밀도를 고른다. 카드·대화상자·서랍·시트·팝오버 안은 붙지 않는다. 상자를 남겨야 하는 자리에는 그 요소나 조상에 `data-bleed=\"off\"`를 단다. 넘쳐서 끝까지 밀리는 쪽 안 분할 선택(`ui-segmented`)도 이 표시를 따른다."
+           "text": "쪽 여백은 `--cherrie-page-gutter` 하나로 맞춘다. 600px 미만에서 표 감싸개(`cherrie-table-wrap`)·카드 목록(`cherrie-list--card`)·한 면 요약 묶음(`cherrie-stat-group--joined`)·테두리 알림(`cherrie-alert--outline`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 이것이 기본값이다. 부품은 `--cherrie-page-gutter`만큼 음수 여백을 써서 화면 끝에 닿고, 행 글자는 쪽 제목과 같은 선에서 시작한다. `--cherrie-page-gutter`는 밀도 역할이라 `<html data-density>`가 값을 정한다(768px 이상 `compact` 24 · `regular`·`spacious` 32, 미만 16). 쪽 본문은 쪽 틀 `<main class=\"cherrie-page\">`로 감싼다. 쪽 틀이 이 값으로 좌우 여백을 주고 위·아래 여백(`page-pad-top`·`page-pad-bottom`)과 덩어리 사이(`gap-section`)도 준다(`components/Page`). 제품 CSS에서 `--cherrie-page-gutter`를 다시 선언하지 않는다. 여백을 바꾸려면 사이트 밀도를 고른다. 카드·대화상자·서랍·시트·팝오버 안은 붙지 않는다. 상자를 남겨야 하는 자리에는 그 요소나 조상에 `data-bleed=\"off\"`를 단다. 넘쳐서 끝까지 밀리는 쪽 안 분할 선택(`cherrie-segmented`)도 이 표시를 따른다."
           }
          ]
         },
@@ -19455,7 +19455,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "복사해 온 Armatura 파일은 보지 않는다. 이름이 `armatura.css`·`armatura.js`이거나, 첫 세 줄에 원본 머리(`/* Armatura @v0.1.<N> …`, 예전 꼴 `/* Armatura @<sha> */`, `/* Armatura — …`, `/* @ds-bundle`)가 있거나, 묶음 주소로 받아 jsDelivr 머리(`Combined by jsDelivr.`)에 이 저장소 파일이 적혔거나, CSS가 `@layer armatura {` 블록을 여는 파일이다. 그래서 `tokens.css`·`bundle.css`를 따로 복사했거나 `armatura.min.css`처럼 이름을 바꿔도 빠진다."
+           "text": "복사해 온 Armatura 파일은 보지 않는다. 이름이 `armatura.css`·`armatura.js`이거나, 첫 세 줄에 원본 머리(`/* Armatura @v0.1.<N> …`, 예전 꼴 `/* Armatura @<sha> */`, `/* Armatura — …`, `/* @ds-bundle`)가 있거나, 묶음 주소로 받아 jsDelivr 머리(`Combined by jsDelivr.`)에 이 저장소 파일이 적혔거나, CSS가 `@layer cherrie {` 블록을 여는 파일이다. 그래서 `tokens.css`·`bundle.css`를 따로 복사했거나 `armatura.min.css`처럼 이름을 바꿔도 빠진다."
           }
          ]
         },
@@ -19521,7 +19521,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "`body`에 `class=\"ui-root\"`. `data-theme`은 달지 않는다 — 속성이 없으면 시스템 설정(밝음·어두움)을 따르게 짜여 있어 아티팩트 규칙과 맞는다. `body` 바탕은 `var(--bg)`가 이미 칠한다."
+           "text": "`body`에 `class=\"cherrie-root\"`. `data-theme`은 달지 않는다 — 속성이 없으면 시스템 설정(밝음·어두움)을 따르게 짜여 있어 아티팩트 규칙과 맞는다. `body` 바탕은 `var(--cherrie-bg)`가 이미 칠한다."
           }
          ],
          "num": 3
@@ -19560,7 +19560,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "**글꼴 바꾸기:** `type.families`의 `sans`(본문·표지)·`display`(제목·큰 숫자)·`mono`(코드) 세 줄만 바꾼다. 스타일 이름(`heading-1`, `body` …)은 그대로 둔다. 화면에서 쓰는 클래스는 `ui-type-heading-1`, `ui-type-body`처럼 `ui-type-` 접두가 붙는다."
+           "text": "**글꼴 바꾸기:** `type.families`의 `sans`(본문·표지)·`display`(제목·큰 숫자)·`mono`(코드) 세 줄만 바꾼다. 스타일 이름(`heading-1`, `body` …)은 그대로 둔다. 화면에서 쓰는 클래스는 `cherrie-type-heading-1`, `cherrie-type-body`처럼 `cherrie-type-` 접두가 붙는다."
           }
          ]
         },
@@ -19589,7 +19589,7 @@ window.SystemData = {
           {
            "t": "code",
            "lang": "css",
-           "text": "[data-theme=\"ocean\"] {\n  --bg: var(--neutral-50);\n  --accent: oklch(55% 0.13 200);\n  --accent-text: oklch(48% 0.12 200);\n  --focus-ring: oklch(60% 0.13 200);\n}"
+           "text": "[data-theme=\"ocean\"] {\n  --cherrie-bg: var(--cherrie-neutral-50);\n  --cherrie-accent: oklch(55% 0.13 200);\n  --cherrie-accent-text: oklch(48% 0.12 200);\n  --cherrie-focus-ring: oklch(60% 0.13 200);\n}"
           }
          ]
         },
@@ -19597,12 +19597,12 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "**변형 더하기:** 기존 컴포넌트에 `ui-<이름>--<새 변형>` 클래스를 제품 층에 더한다. 컴포넌트가 내부 변수(`--_h`, `--_soft`, `--_ink` 같은 `--_` 접두)로 짜인 곳은 그 변수만 바꾸면 된다."
+           "text": "**변형 더하기:** 기존 컴포넌트에 `cherrie-<이름>--<새 변형>` 클래스를 제품 층에 더한다. 컴포넌트가 내부 변수(`--_h`, `--_soft`, `--_ink` 같은 `--_` 접두)로 짜인 곳은 그 변수만 바꾸면 된다."
           },
           {
            "t": "code",
            "lang": "css",
-           "text": "@layer product {\n  .ui-btn--brand-outline { background: transparent; color: var(--accent-text); border-color: var(--accent); }\n  .ui-badge--neutral-strong { --_soft: var(--text); --_ink: var(--bg); --_dot: var(--bg); }\n}"
+           "text": "@layer product {\n  .cherrie-btn--brand-outline { background: transparent; color: var(--cherrie-accent-text); border-color: var(--cherrie-accent); }\n  .cherrie-badge--neutral-strong { --_soft: var(--cherrie-text); --_ink: var(--cherrie-bg); --_dot: var(--cherrie-bg); }\n}"
           }
          ]
         },
@@ -19610,7 +19610,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "**새 컴포넌트 만들기:** 제품에만 있는 컴포넌트는 `ui-` 대신 제품 접두를 써서 `app-<이름>`으로 짓는다. `ui-`는 Armatura 부품의 이름이라, 같은 접두를 쓰면 다음에 원본을 다시 복사할 때 이름이 겹친다. 부분은 `__<부분>`, 변형은 `--<변형>`이다. 값은 의미 토큰에서만 가져오고, 상태는 클래스가 아니라 `aria-*`·`data-*`·`:disabled`로 건다. 포커스는 Armatura의 포커스 링(`--focus-ring`, 기초 「접근성」 쪽 「조작 요소의 상태 표시」)을 그대로 쓴다."
+           "text": "**새 컴포넌트 만들기:** 제품에만 있는 컴포넌트는 `cherrie-` 대신 제품 접두를 써서 `app-<이름>`으로 짓는다. `cherrie-`는 Armatura 부품의 이름이라, 같은 접두를 쓰면 다음에 원본을 다시 복사할 때 이름이 겹친다. 부분은 `__<부분>`, 변형은 `--<변형>`이다. 값은 의미 토큰에서만 가져오고, 상태는 클래스가 아니라 `aria-*`·`data-*`·`:disabled`로 건다. 포커스는 Armatura의 포커스 링(`--cherrie-focus-ring`, 기초 「접근성」 쪽 「조작 요소의 상태 표시」)을 그대로 쓴다."
           }
          ]
         },
@@ -19666,7 +19666,7 @@ window.SystemData = {
    "rules": {
     "file": "dist/AGENTS.armatura.md",
     "name": "AGENTS.armatura.md",
-    "text": "# Armatura 규칙 요약\n\n<!-- 손으로 고치지 않는다. Armatura 원본의 USING.md·docs/ 에서 만든 요약이다. 원본 CHANGELOG.md 2026-12-09 절까지. -->\n\n이 프로젝트의 화면은 Armatura의 토큰과 `ui-` 부품으로 짠다. 아래는 원본의 `USING.md` 절과 「간격」「상태 색」 절은 그대로, 나머지 `docs/` 규칙 절은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴 것이다.\n\n`<Armatura 원본>/`로 시작하는 경로와 글 속의 `docs/foundations/type.md` 「글자」 같은 문서 이름은 이 프로젝트가 아니라 Armatura 원본 저장소를 가리킨다. 규칙 전문과 부품마다의 마크업은 원본에서 읽는다.\n\n## 먼저 읽을 것\n\n원천: `USING.md` 「먼저 읽을 것」\n\n1. `<Armatura 원본>/docs/principles.md`(뼈대와 살, 문구, 조립, 사람이 짠 화면처럼)와 `<Armatura 원본>/docs/foundations/`의 아홉 파일(색·상태, 글자, 간격과 밀도, 모서리, 그림자, 움직임, 아이콘, 레이아웃, 접근성) — 규칙 전부. 화면을 만들기 전에 끝까지 읽는다. 컴포넌트 목록은 `<Armatura 원본>/dist/components.json`이다.\n2. 쓸 컴포넌트마다 `<Armatura 원본>/components/<이름>/README.md`(언제 쓰나·마크업·행동·움직임·하지 말 것)와 `preview.html`(그대로 옮겨 쓸 수 있는 마크업 예시). 저장소 없이 공개 주소만 읽을 때는 그 부품의 짝 문서를 연다. 짝 문서는 문서 사이트 폴더(`<Armatura 원본>/examples/sample-site/system/`)의 `agents/components/<이름>.md`이고, 템플릿은 `agents/templates/<이름>.md`다. README·예시 마크업·불러올 파일·끝나면 확인할 것이 한 파일에 있고, 문서 사이트 주소를 짝 문서 주소로 바꾸는 규칙은 `<Armatura 원본>/AGENTS.md`에 있다.\n3. 화면 견본 `<Armatura 원본>/components/Template*/` — 목록→상세, 설정, 폼, 로그인, 오류, 첫 사용 빈 화면. 새 화면은 템플릿 쪽(`<Armatura 원본>/examples/sample-site/system/templates.html`, 분류 탭과 큰 썸네일)에서 가장 가까운 견본을 골라 그 `preview.html`을 복사해 시작한다. 문서 사이트는 `<Armatura 원본>/examples/sample-site/index.html`(개요로 넘긴다)에서 시작하고, 부품을 붙인 사이트들은 위 막대 「샘플」(`<Armatura 원본>/examples/sample-site/system/samples.html`)에 있다.\n4. `<Armatura 원본>/patterns.md`(갱신되는 목록 같은 반복 문제의 해법)와 `<Armatura 원본>/copy.md`(표준 문구).\n5. `<Armatura 원본>/docs/layout.md` — 배치 구조. 화면의 큰 칸은 영역 틀(`Frame`)과 폭 선(`Lines`)으로 짜고, 조립 예시 아홉 개(`<Armatura 원본>/examples/layouts/`) 가운데 가장 가까운 것을 복사해 시작한다. 「새 배치를 만드는 법」이 순서를 적는다.\n\n## 프로젝트에 넣을 때\n\n원천: `USING.md` 「3. 프로젝트에 넣는다」\n\n| 프로젝트 | 넣는 법 |\n| --- | --- |\n| 정적 HTML·서버 템플릿 | `armatura.css`·`armatura.js`를 `vendor/armatura/`에 두고 불러온다. 마크업은 `preview.html`에서 옮긴다. |\n| React·Vue·Svelte | CSS는 그대로 불러오고, 컴포넌트는 그 프레임워크로 다시 짜되 **클래스 이름·속성(`aria-*`, `data-*`)은 미리보기 마크업 그대로** 쓴다. 열고 닫기·포커스 같은 행동은 `armatura.js`를 쓰거나, 그 프레임워크의 접근성 라이브러리(Radix 등)로 대신한다. 아이콘은 `@phosphor-icons/react`·`@phosphor-icons/vue`(이름이 같다). |\n| claude.ai 아티팩트 | 아래 「아티팩트에서」. |\n\n공통 규칙:\n- 바깥 요소(대개 `body`)에 `class=\"ui-root\"`, 제품 CSS 맨 앞에 `@layer armatura, product;`. 제품 스타일은 `@layer product { … }` 안에 쓴다.\n- 부품 CSS와 `<Armatura 원본>/tokens.css`를 같은 때 원본에서 함께 복사한다. 부품 CSS는 같은 원본의 `<Armatura 원본>/tokens.css`가 선언하는 역할 토큰(`--gap-block`·`--row-h` 등)을 읽고 폴백 값을 적지 않는다. 한쪽만 새로 가져오면 없는 변수를 읽은 간격이 0이 된다. `armatura.css`는 둘을 이미 한 파일에 담았다. 가져간 시점은 판(`v0.1.<N>`)과 `<Armatura 원본>/CHANGELOG.md` 맨 위 절의 날짜로 적는다.\n- 복사해 온 `armatura.css`·`armatura.js`는 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다. 파일 첫 줄에 원본 커밋을 적어 둔다(`/* Armatura @<git sha> */`).\n- 견본 테마(`<Armatura 원본>/themes/<id>.css`)는 `armatura.css` 뒤에 불러온다. 합본의 토큰이 층 밖 맨 위에 있어 앞에 둔 테마는 진다. `<Armatura 원본>/tokens.css`·`bundle.css`를 따로 쓰면 그 사이에 둔다(`<Armatura 원본>/themes/README.md` 「쓰는 법」).\n- 제품에만 있는 컴포넌트는 `ui-` 대신 제품 접두(`app-`)를 쓰고, 값은 Armatura 토큰(`var(--surface)` 등)에서만 가져온다. 새 색·px를 만들지 않는다.\n- 아이콘은 Phosphor 한 벌. 손으로 그리지 않는다.\n- 글꼴은 링크 두 개로 불러온다. 본문·제목은 Pretendard(쓰는 글자만 받는 분할판), 코드는 IBM Plex Mono:\n  `https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css` 와 `https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap`\n  Pretendard는 jsDelivr의 npm 경로(`/npm/pretendard@1.3.9/…`)로 부른다. claude.ai 아티팩트의 CSP(불러올 수 있는 주소 목록)가 이 경로를 허용하고, GitHub 경로(`/gh/…`)는 막는다. 저장소의 샘플·미리보기도 모두 이 주소를 쓴다.\n\n## 밀도와 폭\n\n원천: `USING.md` 「4. 밀도와 폭을 고른다」\n\n사이트 하나에 밀도 하나다. 사이트 성격으로 단계를 고른다. 값은 `<Armatura 원본>/docs/foundations/space.md` 「밀도」와 문서 사이트의 「간격과 밀도」 쪽(`foundations-space.html`)에 있다.\n\n| 사이트 성격 | 단계 | 샘플(`<Armatura 원본>/examples/sample-site/`) |\n| --- | --- | --- |\n| 행 수십~수백 개를 훑고 고치는 업무 화면(주문·재고 관리, 이슈 목록, 관리 콘솔) | `compact` | `commerce`·`workspace` |\n| 찾아 읽고 조금 조작하는 화면(문서, 소비자 앱, 설정) | `regular`(기본값) | `docs`·`store`·`community`·`booking`·`finance`·`system` |\n| 처음부터 끝까지 읽거나 한 가지를 결정하는 화면(읽는 글, 랜딩) | `spacious` | `blog`·`landing` |\n\n1. 고른 단계를 `<html data-density=\"…\">`로 단다. `regular`도 적는다. 속성이 없으면 정적 검사(`<Armatura 원본>/scripts/check_spacing.py`)가 경고한다.\n2. 쪽 본문을 `<main class=\"ui-page\">`로 감싼다. `AppShell` 안에서는 `ui-app-shell__main` 안의 `<div class=\"ui-page\">`다.\n3. 글 쪽은 쪽 틀에 `data-frame=\"read\"`를 단다. 랜딩 띠 쪽은 `data-frame=\"bands\"`다. 목록·설정 쪽은 달지 않는다.\n4. 사이트 전체가 읽는 글이면 `<html>`에 `data-width=\"read\"`를 더 단다. 본문 폭이 `read-max`로 줄어든다.\n5. 열이 7개 이상인 업무 목록 쪽은 그 쪽 틀에 `data-width=\"full\"`을 단다.\n6. `spacious` 쪽 안의 폼·표·가격 견줌표는 테두리나 바탕이 있는 상자에 `data-density=\"regular\"`를 단다.\n\n`compact` 사이트에서는 `ui-btn--sm`·`ui-table--compact`를 적지 않는다. 행과 밀도가 조작 요소 크기를 정한다. 쪽 틀과 겉 틀(`AppShell`·`TopNav --full` + `ui-page-shell`·`TopNav`)의 조합은 문서 사이트의 「레이아웃」 쪽(`foundations-layout.html`)에 있다.\n\n## 화면을 짤 때\n\n원천: `USING.md` 「5. 화면을 짠다」\n\n- 바깥은 영역 틀 `Frame`(`ui-frame`, 머리·탐색·목록·본문·옆 칸·아래 줄)과 폭 선 `Lines`(`ui-lines`)로, 화면 안은 `Stack`·`Grid`·`Section`으로 배치한다. 요소마다 margin을 주지 않는다. 기존 화면의 `AppShell`·`Container`는 옮기기 단계(`<Armatura 원본>/docs/layout.md`)가 끝날 때까지 그대로 쓴다.\n- 상태는 `Badge`(상태)와 `Tag`(분류)를 섞지 않는다. 빈 자리·불러오는 중·오류는 `EmptyState`·`Skeleton`으로.\n- 제품 CSS에서 글자 크기·줄 높이를 직접 쓰지 않는다(`font: 13px/20px …` 금지). `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`로 쓴다. 변수는 스타일마다 `--type-<이름>`(축약)·`-size`·`-line`·`-weight`와, 자간이 있는 `display-lg`·`display`·`heading-1`~`3`·`stat`의 `-tracking`이다. `font` 축약은 자간을 건드리지 않으니 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다. 목록은 `<Armatura 원본>/docs/foundations/type.md` 「글자」.\n- 문구는 `<Armatura 원본>/docs/principles.md` 「내용 원칙」과 `<Armatura 원본>/copy.md`를 따른다. 날짜·숫자는 `Armatura.format`으로 만든다.\n- 쪽 여백은 `--page-gutter` 하나로 맞춘다. 600px 미만에서 표 감싸개(`ui-table-wrap`)·카드 목록(`ui-list--card`)·한 면 요약 묶음(`ui-stat-group--joined`)·테두리 알림(`ui-alert--outline`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 이것이 기본값이다. 부품은 `--page-gutter`만큼 음수 여백을 써서 화면 끝에 닿고, 행 글자는 쪽 제목과 같은 선에서 시작한다. `--page-gutter`는 밀도 역할이라 `<html data-density>`가 값을 정한다(768px 이상 `compact` 24 · `regular`·`spacious` 32, 미만 16). 쪽 본문은 쪽 틀 `<main class=\"ui-page\">`로 감싼다. 쪽 틀이 이 값으로 좌우 여백을 주고 위·아래 여백(`page-pad-top`·`page-pad-bottom`)과 덩어리 사이(`gap-section`)도 준다(`<Armatura 원본>/components/Page`). 제품 CSS에서 `--page-gutter`를 다시 선언하지 않는다. 여백을 바꾸려면 사이트 밀도를 고른다. 카드·대화상자·서랍·시트·팝오버 안은 붙지 않는다. 상자를 남겨야 하는 자리에는 그 요소나 조상에 `data-bleed=\"off\"`를 단다. 넘쳐서 끝까지 밀리는 쪽 안 분할 선택(`ui-segmented`)도 이 표시를 따른다.\n- 끝나면 두 테마(`data-theme=\"light\"`·`\"dark\"`)와 휴대폰 폭(390px)에서 한 번씩 본다.\n\n## 간격\n\n원천: `docs/foundations/space.md` 「간격 — 그릇이 정한다」\n\n- 간격은 원시 값(`space-*`)이 아니라 역할 토큰에서 고른다. 역할은 요소가 어느 그릇 안에 있느냐로 정해진다. 항목 안 낱말과 아이콘 사이는 `space-4`, 한 항목의 두 줄 사이 `gap-tight`, 줄 안 `gap-item`, 상자 안 `gap-group`, 절 안 `gap-block`, 쪽 안 `gap-section`이다.\n- **묶음 안은 가깝게, 묶음 사이는 멀게.** 절 안 덩어리 사이(`gap-block`)와 쪽 안 덩어리 사이(`gap-section`)는 모든 밀도와 모든 폭에서 1:2다. 두 값이 비슷하면 모든 것이 고르게 떠서 답답해 보인다. 그래서 절 제목 아래(`gap-block`)는 절 위(`gap-section`)보다 좁다.\n- 한 그릇 안의 형제 사이는 한 값이다. 요소마다 margin을 주지 않고 부모의 `gap`으로 준다. 쪽의 위·아래·좌우 여백과 큰 덩어리 사이는 쪽 틀(`ui-page`)이 준다(`Page`).\n- 카드·타일 안쪽은 `pad-box-block`·`pad-box-inline`, 표·목록 행의 위아래는 `pad-row-block`이다. 행의 첫 칸 왼쪽과 끝 칸 오른쪽은 `pad-box-inline`이라 카드 안 글자와 표 안 글자가 같은 선에서 시작한다.\n- 부품 안쪽의 고정 치수(배지 안쪽, 메뉴 항목 높이)만 `space-*`를 직접 쓴다. 화면을 조립하는 CSS는 `space-16` 이상을 직접 쓰지 않는다. `<Armatura 원본>/scripts/check_spacing.py`가 샘플 사이트에서 이 자리를 센다.\n\n## 상태 색\n\n원천: `docs/foundations/color.md` 「상태 색 — 색 하나에 뜻 하나」\n\n| 상태 | 진한 색(아이콘·점·테두리) | 옅은 바탕 | 글자 | 뜻 |\n| --- | --- | --- | --- | --- |\n| success | `success` | `success-soft` | `success-text` | 끝났다·정상이다 |\n| info | `info` | `info-soft` | `info-text` | 진행 중이다·알아 두면 좋다 |\n| warning | `warning` | `warning-soft` | `warning-text` | 누군가의 답·확인을 기다린다·곧 문제가 된다 |\n| danger | `danger` | `danger-soft` | `danger-text` | 막혔다·실패했다·되돌릴 수 없다 |\n| 중립 | `text-3` | `surface-sunken` | `text-2` | 시작 전·꺼짐·판단할 수 없음 |\n\n- 자리마다 낱말이 달라도(완료·반영됨·성공) 뜻이 같으면 같은 상태 색을 쓴다. 제품은 낱말을 상태에 놓는 대응표를 하나 갖는다.\n- 상태 색은 브랜드 색을 따라 바뀌지 않는다. 브랜드가 빨강이어도 `danger`는 그대로다.\n- 색만으로 상태를 말하지 않는다. 낱말이나 아이콘이 늘 같이 간다(`Badge`, `Alert`, `Toast`).\n- 분류(종류·출처·부서)는 상태가 아니다. 상태 색 대신 테두리만 있는 중립 `Tag`로 그린다. 같은 색이 상태로 읽히기 때문이다.\n- 상태 색은 두 벌이다. 점·아이콘·테두리처럼 작은 표식은 진한 색(`success` …), 누적 막대 칸처럼 면적이 있는 표식은 채도를 낮춘 채움 색(`success-fill`·`info-fill`·`warning-fill`·`danger-fill`)이다. 진한 색을 넓게 칠하면 여러 칸이 이어질 때 화면이 시끄러워진다. 채움 색도 `surface` 위 3:1 이상이다.\n- 상태를 더 나눠야 하면(예: 「이번 범위 밖」) 새 색을 만들지 말고 기존 색에 모양(빗금·속 빈 점)을 더한 변형으로 만든다.\n\n## 글자\n\n원천: `docs/foundations/type.md` 「글자」 · 항목마다 첫 문장\n\n- 세 역할이다. 제목·큰 숫자는 `font-display`(`display-lg`, `display`, `heading-*`), 본문은 `font-sans`(Pretendard), 코드는 `font-mono`(IBM Plex Mono, `code`)다.\n- **제목 굵기는 크기로 정한다.** 20px 이상 제목은 700, 15~17px 제목과 요약 숫자는 600, 라벨·캡션은 500, 본문은 400이다.\n- 스타일은 아래 표에서 고른다. 새 크기는 밀도 역할 표(`<Armatura 원본>/tokens.json`의 `density.roles`)에 그 크기가 들어갈 자리가 있을 때만 더한다.\n\n  | 스타일 | 크기/줄 높이 | 굵기 | 좁은 폭 | 쓰는 곳 |\n  | --- | --- | --- | --- | --- |\n  | `display-lg` | 56/64 | 700 | 31/38(`display`의 좁은 폭 값과 같다) | 랜딩 첫 제목. 한 화면에 하나 |\n  | `display` | 36/44 | 700 | 31/38 | 답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」) |\n  | `heading-1` | 26/32 | 700 | 24/32 | 화면 제목 h1, 상품 이름 |\n  | `heading-2` | 20/28 | 700 | 18/26 600, 자간 -0.01em | 대화상자·서랍·시트 제목, 랜딩 절 제목 |\n  | `heading-3` | 16/24 | 600 | 17/24 | 카드 제목, 상단 막대 제목 |\n  | `title` | 15/24 | 600 | 15/24 그대로 | 입력 칸 글자, 체크·스위치 라벨, 큰 단추, 목록 상자 항목 |\n  | `section-title` | 15/24 | 600 | 17/24 | 절 제목(`ui-section__title`), 차트 제목, 알림 제목 |\n  | `title-lg` | 17/24 | 600 | 그대로 | 밀도 역할용. `regular`의 절 제목·읽는 글 h3, `spacious`의 카드 제목 |\n  | `stat` | `clamp(20px, 13cqi, 28px)`/1.2 | 600 | 같은 식(390px 2열에서 20) | 요약 타일 숫자. `tabular-nums` |\n  | `body-xl` | 17/28 | 400 | 그대로 | 밀도 역할용. `spacious`의 읽는 글과 쪽 머리 설명 |\n  | `body-lg` | 16/26 | 400 | 그대로 | 읽는 글, 랜딩 소개 문단 |\n  | `body` | 14/22 | 400 | 16/24 | 기본 본문 |\n  | `body-sm` | 13/20 | 400 | 14/20 | 표 칸, 도움말, 도구 줄 컨트롤 글자, 쌓인 행 메타 줄 |\n  | `label` | 14/20 | 500 | 그대로 | 단추·탭·입력 칸 이름 |\n  | `label-sm` | 12/16 | 600 | 그대로 | 작은 단추, 사진 위 배지 |\n  | `caption`·`overline` | 12/16 | 500 | 그대로 | 시각·메타, 요약 타일 라벨 |\n  | `code` | 12.5/18 | 400 | 그대로 | 코드(IBM Plex Mono) |\n  | `numeric` | 13/20 | 500 | 그대로 | 자릿수를 맞추는 숫자 |\n\n- **요약 숫자는 제목보다 한 단계 가볍다.** `stat`은 600이고 상한 28px이다.\n- **좁은 폭에서 절 제목은 본문보다 크다.** 599px 이하에서 본문이 16px로 커지므로 `section-title`·`ui-heading--3`·카드 제목은 17/24, 절·서랍 안 소제목은 16/24 600이다.\n- 제품 CSS 는 글자 크기·줄 높이를 숫자로 쓰지 않고 변수로 쓴다.\n- **좁은 화면(599px 이하)에서는 본문 두 단계와 절 제목(`section-title`)이 커지고, 큰 제목 넷의 값이 바뀐다.** `body`가 14/22에서 16/24로, `body-sm`이 13/20에서 14/20으로, `section-title`이 15/24에서 17/24로 바뀐다.\n- 마크업에서 스타일을 통째로 입히는 클래스는 `ui-type-display`, `ui-type-heading-1`, `ui-type-body`, `ui-type-label`, `ui-type-code` …처럼 `ui-type-` 접두가 붙고 `@layer armatura` 안에 있다.\n- `hidden` 속성은 부품이 `display`를 정해 둔 곳(`ui-alert`·`ui-card`·`ui-btn`·`ui-stack` …)에서도 늘 감춘다(`00-base`의 전역 규칙, 층 안 `!important`).\n- 한글 본문에는 `word-break: keep-all`(`ui-root`가 건다), 제목에는 `text-wrap: balance`.\n- **줄바꿈 단위.** 한 덩어리로 읽는 값은 줄 사이에서 갈라지지 않는다.\n- 읽는 글의 폭은 본문 칸이 정한다. 글 묶음(`ui-prose`·`ui-text--prose`·쪽 머리 설명)은 자기 최대 폭을 두지 않고 놓인 칸 끝까지 간다.\n\n## 문구\n\n원천: `docs/principles.md` 「내용 원칙」 · 항목마다 첫 문장\n\n- 화면 문구는 한 제품 안에서 한 말투로 통일한다. 고객이 보는 화면은 합니다체(「저장했습니다」), 내부 도구는 한다체(「막힌 항목이 없다」)가 기본값이다.\n- 단추 글자는 무슨 일이 일어나는지 동사로 쓴다: 「저장」「초대 보내기」.\n- 오류 문구는 무엇이 잘못됐고 어떻게 고치는지를 한 문장씩 쓴다: 「비밀번호가 맞지 않습니다. 대소문자를 확인해 주세요.」 사과나 「알 수 없는 오류」로 끝내지 않는다.\n- 사람이 아는 이름으로 부른다. 「웹훅 설정」 대신 「알림 받을 곳」.\n- 빈 상태는 무엇이 비었는지와 첫 동작을 쓴다: 「아직 프로젝트가 없습니다」 + 「새 프로젝트」 단추.\n- 빈 상태·오류 화면도 쪽 머리는 정상 화면과 같다. 목록 자리에만 빈 상태·오류를 넣고, 쪽 제목을 상태 문장으로 바꾸거나 쪽 머리를 지우지 않는다(`<Armatura 원본>/patterns.md` 「빈·불러오는 중·오류 세 상태 고르기」).\n- 숫자는 손으로 적지 않고 화면 코드가 데이터에서 센다. 천 단위 쉼표(`1,284`), 단위는 붙여 쓴다(`10MB`, `3분 전`).\n- 이름 뒤 조사는 `Armatura.format.particle(이름, \"은/는\")`으로 받침에 맞춰 고른다.\n- 날짜·시각은 한 제품 안에서 한 꼴로 통일하고, 한 함수에서 만든다.\n- 제품 이름은 공식 표기 그대로 쓴다(GitHub, Slack).\n\n## 조립\n\n원천: `docs/principles.md` 「조립 원칙」 · 항목마다 첫 문장\n\n- **기본값만으로 맞는다.** 부품을 어디에 붙여도 덮어쓰기 없이 높이·간격·글자 위계가 맞아야 한다.\n- **같은 역할은 같은 값이다.** 같은 관계의 요소 사이 간격은 같은 단계, 같은 역할의 글자는 같은 크기와 굵기다.\n- **어려운 내용에서 깨지지 않는다.** 긴 이름, 0건, 수천 건, 오류, 390px 폭, 어두운 테마에서도 잘리거나 넘치거나 겹치지 않아야 한다.\n\n## 사람이 짠 화면처럼\n\n원천: `docs/principles.md` 「사람이 짠 화면처럼」 · 항목마다 첫 문장\n\n**위계와 강조**\n\n- 제목 하나로 말한다. 제목 위의 작은 라벨(`overline`)은 제목에 없는 정보(날짜, 분류)가 있을 때만 쓰고, 제목을 되풀이하지 않는다.\n- 강조는 크기와 굵기의 위계로 한다. 제목 속 한 단어만 기울이거나 다른 색으로 칠하지 않는다.\n- 글자 크기는 정해진 단계(`type`)에서 고른다. 제목이 본문의 네 배를 넘는 것은 첫 화면의 결과 숫자나 이름 하나뿐이다.\n- 첫 화면에는 시선을 받을 것 하나(큰 숫자, 그림, 제목)에 힘을 준다.\n\n**묶음과 배치**\n\n- 모든 내용을 카드에 담지 않는다. 구역은 제목, 여백, 구분선으로 나눈다.\n- 구역에 01·02·03 번호를 붙이지 않는다. 번호는 실제 순서가 있는 절차(`ui-stepper`, 설치 단계)에만 쓴다.\n- 구역 제목은 왼쪽 정렬이 기본이다. 가운데 정렬은 첫 화면 한 구역이나 빈 상태처럼 홀로 선 블록에만 쓴다.\n- 똑같은 크기의 카드 세 개를 가로로 나란히 두는 배치를 습관으로 쓰지 않는다.\n- 장식으로 기울이지 않는다. 카드, 휴대폰 목업, 스티커를 비스듬히 놓는 것은 기울임에 뜻이 있을 때만 쓴다.\n\n**장식과 기호**\n\n- 단추와 링크 끝에 `→`·`↗`를 붙이지 않는다. 동사로 된 단추 글자로 충분하다.\n- 독자가 쓰지 않는 기술 수치(상태 표시, 버전 번호, 좌표)를 장식으로 붙이지 않는다.\n- 곳곳에 작은 보조 문구를 달지 않는다. 보조 문구 없이 읽히게 본문을 고친다.\n- 보라·파랑 그라데이션 배경, 네온 강조색, 카드 왼쪽의 색 막대, 아이콘 대신 쓴 이모지를 쓰지 않는다.\n\n**내용**\n\n- 제목은 무엇을 주는지 한 문장으로 쓴다. 「빠르게. 쉽게. 함께.」처럼 짧은 구절을 늘어놓은 슬로건으로 쓰지 않는다.\n- 혜택만 말하고 멈추지 않는다. 어떻게, 얼마나, 무엇으로 증명되는지까지 쓴다.\n- 지어낸 후기, 실적 숫자, 인증, 고객 로고를 넣지 않는다.\n\n**취향**\n\n- 주제에서 출발한다. 색, 사진, 글꼴 변형은 그 제품의 세계에서 가져온다.\n- 대담함보다 마감이 먼저다. 눌림, 포커스, 꺼짐, 빈 상태, 오류, 바닥글까지 빈 데 없이 채운 화면이 반쯤 만든 대담한 화면을 이긴다.\n\n## 접근성\n\n원천: `docs/foundations/accessibility.md` 「접근성」 · 항목마다 첫 문장\n\n- 글자 대비는 두 테마 모두 4.5:1 이상(24px 이상 제목은 3:1), 포커스 링·뜻을 가진 아이콘은 3:1 이상이다.\n- 체크박스·라디오·스위치·슬라이더 손잡이의 꺼진 윤곽은 `check-border`이고, 두 테마의 모든 바탕(`bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken`) 위 3:1 이상이다(WCAG 1.4.11).\n- 입력 칸·선택 상자·보조 단추의 평소 테두리(`control-border`)는 3:1 이 되지 않는다. 사용자 결정에 따른 예외다(`<Armatura 원본>/docs/decisions.md` 「조작 요소 테두리를 3:1 로 두지 않는다」).\n- 고대비 모드(`forced-colors: active`)를 지원한다.\n- 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서 기본 단추·입력 칸과 작은 컨트롤(`--sm` 단추·입력 칸·선택 상자, 분할 선택, 도구 줄·쪽 넘김 안 컨트롤)은 44px이다.\n- **정보를 `title` 말풍선에만 두지 않는다.** 마우스를 올려야 보이는 OS 기본 말풍선은 휴대폰에서 볼 길이 없다.\n- 움직임 줄이기(`prefers-reduced-motion: reduce`)에서는 투명도·색 변화만 남는다(「움직임」).\n- 누르는 것은 실제 `button`·`a`·`input`으로 만든다.\n- 모든 입력 칸에는 보이는 `label`이 있다. 도움말과 오류는 `aria-describedby`로 칸에 잇는다.\n- 대화상자·서랍·시트는 `<dialog>`를 `showModal()`로 열고 `aria-labelledby`(또는 `aria-label`)를 `<dialog>`에 단다.\n- 토스트 영역은 `role=\"status\"`(오류는 `role=\"alert\"`)라 화면 낭독기가 읽는다.\n\n## 아이콘\n\n원천: `docs/foundations/icons.md` 「아이콘」 · 항목마다 첫 문장\n\n- 아이콘은 [Phosphor](https://phosphoricons.com)(MIT) 한 벌만 쓴다.\n- 마크업은 `<i class=\"ui-icon\" data-icon=\"trash\"></i>`다.\n- 굵기는 `regular`가 기본이다. 선택·켜짐 상태(선택된 내비 항목 등)는 `data-weight=\"fill\"`(글자·정렬 아이콘은 채우면 속이 찬 네모가 되므로 제외), 16px 이하에서 가늘어 보이면 `bold`.\n- 색은 글자색을 따르고(`fill: currentColor`), 상태 아이콘만 상태의 진한 색을 쓴다.\n- 크기는 `icon-sm`(16px)·`icon-md`(20px)·`icon-lg`(24px) 셋이다. 바깥으로 나가는 링크는 아이콘 대신 끝에 ↗를 붙인다.\n- 다른 스택에서는 같은 아이콘을 공식 패키지로 쓴다: React `@phosphor-icons/react`, Vue `@phosphor-icons/vue`.\n- 체크박스의 체크 선, 단계 표시의 체크, 스피너, 표의 정렬 표시는 아이콘이 아니라 컴포넌트가 그리는 표식이다.\n- 글자 없는 아이콘 단추(`ui-btn--icon`)에는 `aria-label`을 달고 툴팁으로 이름을 보인다.\n- 로고와 마스코트는 뼈대에 없다. 제품이 자기 파일로 넣는다.\n\n## 하지 말 것\n\n원천: `USING.md` 「하지 말 것」\n\n- 원본 저장소의 파일을 다른 프로젝트 요청 때문에 고치지 않는다. 원본에 넣을 만한 개선이면 그 사실을 사용자에게 알리고 원본에서 따로 작업한다.\n- 클래스 이름을 바꾸거나 다른 디자인 시스템(shadcn 기본 테마, Material 등)의 생김새와 섞지 않는다.\n- 미리보기 마크업의 접근성 속성을 빼고 옮기지 않는다.\n\n## 원본과 브라우저 하한\n\n원천: `USING.md` 첫 절 앞 목록\n\n- 원본: https://github.com/yjun1806/armatura (공개). 이 문서는 원본을 내려받은 폴더를 「원본을 받은 폴더」라 부른다.\n- 둘러보기: 문서 사이트 https://yjun1806.github.io/armatura/examples/sample-site/system/ (컴포넌트·템플릿을 눌러 볼 수 있다)\n- 브라우저 기준선: 각 브라우저의 최신 판, Safari 26 이다. CSS가 `popover`·`@starting-style`·anchor positioning 을 쓰고, JS는 ES2022 문법이다(`<Armatura 원본>/docs/platform.md` 「브라우저와 플랫폼 기능」). 복사해 가는 프로젝트가 더 낮은 브라우저를 지원해야 하면 그 프로젝트에서 따로 바꾼다.\n\n## 검사\n\n원본의 간격 정적 검사를 이 프로젝트 폴더에 돌린다. 판정은 아래 일곱이고, 다른 폴더를 볼 때는 모두 경고다. `--strict`를 붙이면 경고가 하나라도 있을 때 종료 코드 1이다. 읽는 파일과 꼴, 밀도를 찾는 법은 원본 `USING.md` 「내 코드가 규칙을 지키나」에 있다.\n\n```bash\npython3 <Armatura 원본>/scripts/check_spacing.py --root <화면 코드 폴더> --verbose\n```\n\n- **밀도 속성** — 사이트의 `<html>`에 `data-density`가 없거나 값이 `compact`·`regular`·`spacious` 밖이다\n- **원시 간격** — `gap`·`padding`·`margin`에 px 숫자가 있다. 0, ±1px(선 겹침), 44·48·56px(누를 영역)는 뺀다\n- **역할 건너뛰기** — `gap`·`padding`·`margin`이 `--space-16` 이상을 직접 읽는다. 줄에 `/* spacing: 이유 */`가 있으면 뺀다\n- **숫자 변형** — 마크업이 `ui-stack--16` 이상, `ui-grid--gap-16` 이상을 쓴다. `ui-cluster`의 숫자 변형은 뺀다 — 글자 단추·글자 링크 줄은 밀도와 관계없이 16이라 `ui-cluster--16`을 쓴다\n- **역할 토큰 덮기** — CSS·`style` 속성·`setProperty`가 밀도 역할(`<Armatura 원본>/tokens.json`의 `density.roles`)과 `measure`·`content-max`를 다시 선언한다\n- **작은 변형** — `compact` 사이트의 마크업에 `ui-btn--sm`·`ui-table--compact`·`ui-card--compact`가 있다\n- **옛 쪽 여백** — 쪽 틀(`ui-page`) 이전의 이름 `--page-bottom`을 선언한다. 쪽 틀로 옮긴 뒤 지울 선언이다\n",
+    "text": "# Armatura 규칙 요약\n\n<!-- 손으로 고치지 않는다. Armatura 원본의 USING.md·docs/ 에서 만든 요약이다. 원본 CHANGELOG.md 2026-12-10 절까지. -->\n\n이 프로젝트의 화면은 Armatura의 토큰과 `cherrie-` 부품으로 짠다. 아래는 원본의 `USING.md` 절과 「간격」「상태 색」 절은 그대로, 나머지 `docs/` 규칙 절은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴 것이다.\n\n`<Armatura 원본>/`로 시작하는 경로와 글 속의 `docs/foundations/type.md` 「글자」 같은 문서 이름은 이 프로젝트가 아니라 Armatura 원본 저장소를 가리킨다. 규칙 전문과 부품마다의 마크업은 원본에서 읽는다.\n\n## 먼저 읽을 것\n\n원천: `USING.md` 「먼저 읽을 것」\n\n1. `<Armatura 원본>/docs/principles.md`(뼈대와 살, 문구, 조립, 사람이 짠 화면처럼)와 `<Armatura 원본>/docs/foundations/`의 아홉 파일(색·상태, 글자, 간격과 밀도, 모서리, 그림자, 움직임, 아이콘, 레이아웃, 접근성) — 규칙 전부. 화면을 만들기 전에 끝까지 읽는다. 컴포넌트 목록은 `<Armatura 원본>/dist/components.json`이다.\n2. 쓸 컴포넌트마다 `<Armatura 원본>/components/<이름>/README.md`(언제 쓰나·마크업·행동·움직임·하지 말 것)와 `preview.html`(그대로 옮겨 쓸 수 있는 마크업 예시). 저장소 없이 공개 주소만 읽을 때는 그 부품의 짝 문서를 연다. 짝 문서는 문서 사이트 폴더(`<Armatura 원본>/examples/sample-site/system/`)의 `agents/components/<이름>.md`이고, 템플릿은 `agents/templates/<이름>.md`다. README·예시 마크업·불러올 파일·끝나면 확인할 것이 한 파일에 있고, 문서 사이트 주소를 짝 문서 주소로 바꾸는 규칙은 `<Armatura 원본>/AGENTS.md`에 있다.\n3. 화면 견본 `<Armatura 원본>/components/Template*/` — 목록→상세, 설정, 폼, 로그인, 오류, 첫 사용 빈 화면. 새 화면은 템플릿 쪽(`<Armatura 원본>/examples/sample-site/system/templates.html`, 분류 탭과 큰 썸네일)에서 가장 가까운 견본을 골라 그 `preview.html`을 복사해 시작한다. 문서 사이트는 `<Armatura 원본>/examples/sample-site/index.html`(개요로 넘긴다)에서 시작하고, 부품을 붙인 사이트들은 위 막대 「샘플」(`<Armatura 원본>/examples/sample-site/system/samples.html`)에 있다.\n4. `<Armatura 원본>/patterns.md`(갱신되는 목록 같은 반복 문제의 해법)와 `<Armatura 원본>/copy.md`(표준 문구).\n5. `<Armatura 원본>/docs/layout.md` — 배치 구조. 화면의 큰 칸은 영역 틀(`Frame`)과 폭 선(`Lines`)으로 짜고, 조립 예시 아홉 개(`<Armatura 원본>/examples/layouts/`) 가운데 가장 가까운 것을 복사해 시작한다. 「새 배치를 만드는 법」이 순서를 적는다.\n\n## 프로젝트에 넣을 때\n\n원천: `USING.md` 「3. 프로젝트에 넣는다」\n\n| 프로젝트 | 넣는 법 |\n| --- | --- |\n| 정적 HTML·서버 템플릿 | `armatura.css`·`armatura.js`를 `vendor/armatura/`에 두고 불러온다. 마크업은 `preview.html`에서 옮긴다. |\n| React·Vue·Svelte | CSS는 그대로 불러오고, 컴포넌트는 그 프레임워크로 다시 짜되 **클래스 이름·속성(`aria-*`, `data-*`)은 미리보기 마크업 그대로** 쓴다. 열고 닫기·포커스 같은 행동은 `armatura.js`를 쓰거나, 그 프레임워크의 접근성 라이브러리(Radix 등)로 대신한다. 아이콘은 `@phosphor-icons/react`·`@phosphor-icons/vue`(이름이 같다). |\n| claude.ai 아티팩트 | 아래 「아티팩트에서」. |\n\n공통 규칙:\n- 바깥 요소(대개 `body`)에 `class=\"cherrie-root\"`, 제품 CSS 맨 앞에 `@layer cherrie, product;`. 제품 스타일은 `@layer product { … }` 안에 쓴다.\n- 부품 CSS와 `<Armatura 원본>/tokens.css`를 같은 때 원본에서 함께 복사한다. 부품 CSS는 같은 원본의 `<Armatura 원본>/tokens.css`가 선언하는 역할 토큰(`--cherrie-gap-block`·`--cherrie-row-h` 등)을 읽고 폴백 값을 적지 않는다. 한쪽만 새로 가져오면 없는 변수를 읽은 간격이 0이 된다. `armatura.css`는 둘을 이미 한 파일에 담았다. 가져간 시점은 판(`v0.1.<N>`)과 `<Armatura 원본>/CHANGELOG.md` 맨 위 절의 날짜로 적는다.\n- 복사해 온 `armatura.css`·`armatura.js`는 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다. 파일 첫 줄에 원본 커밋을 적어 둔다(`/* Armatura @<git sha> */`).\n- 견본 테마(`<Armatura 원본>/themes/<id>.css`)는 `armatura.css` 뒤에 불러온다. 합본의 토큰이 층 밖 맨 위에 있어 앞에 둔 테마는 진다. `<Armatura 원본>/tokens.css`·`bundle.css`를 따로 쓰면 그 사이에 둔다(`<Armatura 원본>/themes/README.md` 「쓰는 법」).\n- 제품에만 있는 컴포넌트는 `cherrie-` 대신 제품 접두(`app-`)를 쓰고, 값은 Armatura 토큰(`var(--cherrie-surface)` 등)에서만 가져온다. 새 색·px를 만들지 않는다.\n- 아이콘은 Phosphor 한 벌. 손으로 그리지 않는다.\n- 글꼴은 링크 두 개로 불러온다. 본문·제목은 Pretendard(쓰는 글자만 받는 분할판), 코드는 IBM Plex Mono:\n  `https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css` 와 `https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap`\n  Pretendard는 jsDelivr의 npm 경로(`/npm/pretendard@1.3.9/…`)로 부른다. claude.ai 아티팩트의 CSP(불러올 수 있는 주소 목록)가 이 경로를 허용하고, GitHub 경로(`/gh/…`)는 막는다. 저장소의 샘플·미리보기도 모두 이 주소를 쓴다.\n\n## 밀도와 폭\n\n원천: `USING.md` 「4. 밀도와 폭을 고른다」\n\n사이트 하나에 밀도 하나다. 사이트 성격으로 단계를 고른다. 값은 `<Armatura 원본>/docs/foundations/space.md` 「밀도」와 문서 사이트의 「간격과 밀도」 쪽(`foundations-space.html`)에 있다.\n\n| 사이트 성격 | 단계 | 샘플(`<Armatura 원본>/examples/sample-site/`) |\n| --- | --- | --- |\n| 행 수십~수백 개를 훑고 고치는 업무 화면(주문·재고 관리, 이슈 목록, 관리 콘솔) | `compact` | `commerce`·`workspace` |\n| 찾아 읽고 조금 조작하는 화면(문서, 소비자 앱, 설정) | `regular`(기본값) | `docs`·`store`·`community`·`booking`·`finance`·`system` |\n| 처음부터 끝까지 읽거나 한 가지를 결정하는 화면(읽는 글, 랜딩) | `spacious` | `blog`·`landing` |\n\n1. 고른 단계를 `<html data-density=\"…\">`로 단다. `regular`도 적는다. 속성이 없으면 정적 검사(`<Armatura 원본>/scripts/check_spacing.py`)가 경고한다.\n2. 쪽 본문을 `<main class=\"cherrie-page\">`로 감싼다. `AppShell` 안에서는 `cherrie-app-shell__main` 안의 `<div class=\"cherrie-page\">`다.\n3. 글 쪽은 쪽 틀에 `data-frame=\"read\"`를 단다. 랜딩 띠 쪽은 `data-frame=\"bands\"`다. 목록·설정 쪽은 달지 않는다.\n4. 사이트 전체가 읽는 글이면 `<html>`에 `data-width=\"read\"`를 더 단다. 본문 폭이 `read-max`로 줄어든다.\n5. 열이 7개 이상인 업무 목록 쪽은 그 쪽 틀에 `data-width=\"full\"`을 단다.\n6. `spacious` 쪽 안의 폼·표·가격 견줌표는 테두리나 바탕이 있는 상자에 `data-density=\"regular\"`를 단다.\n\n`compact` 사이트에서는 `cherrie-btn--sm`·`cherrie-table--compact`를 적지 않는다. 행과 밀도가 조작 요소 크기를 정한다. 쪽 틀과 겉 틀(`AppShell`·`TopNav --full` + `cherrie-page-shell`·`TopNav`)의 조합은 문서 사이트의 「레이아웃」 쪽(`foundations-layout.html`)에 있다.\n\n## 화면을 짤 때\n\n원천: `USING.md` 「5. 화면을 짠다」\n\n- 바깥은 영역 틀 `Frame`(`cherrie-frame`, 머리·탐색·목록·본문·옆 칸·아래 줄)과 폭 선 `Lines`(`cherrie-lines`)로, 화면 안은 `Stack`·`Grid`·`Section`으로 배치한다. 요소마다 margin을 주지 않는다. 기존 화면의 `AppShell`·`Container`는 옮기기 단계(`<Armatura 원본>/docs/layout.md`)가 끝날 때까지 그대로 쓴다.\n- 상태는 `Badge`(상태)와 `Tag`(분류)를 섞지 않는다. 빈 자리·불러오는 중·오류는 `EmptyState`·`Skeleton`으로.\n- 제품 CSS에서 글자 크기·줄 높이를 직접 쓰지 않는다(`font: 13px/20px …` 금지). `font: var(--cherrie-type-body-sm)` 또는 `font-size: var(--cherrie-type-body-sm-size); line-height: var(--cherrie-type-body-sm-line)`로 쓴다. 변수는 스타일마다 `--cherrie-type-<이름>`(축약)·`-size`·`-line`·`-weight`와, 자간이 있는 `display-lg`·`display`·`heading-1`~`3`·`stat`의 `-tracking`이다. `font` 축약은 자간을 건드리지 않으니 `letter-spacing: var(--cherrie-type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다. 목록은 `<Armatura 원본>/docs/foundations/type.md` 「글자」.\n- 문구는 `<Armatura 원본>/docs/principles.md` 「내용 원칙」과 `<Armatura 원본>/copy.md`를 따른다. 날짜·숫자는 `Cherrie.format`으로 만든다.\n- 쪽 여백은 `--cherrie-page-gutter` 하나로 맞춘다. 600px 미만에서 표 감싸개(`cherrie-table-wrap`)·카드 목록(`cherrie-list--card`)·한 면 요약 묶음(`cherrie-stat-group--joined`)·테두리 알림(`cherrie-alert--outline`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 이것이 기본값이다. 부품은 `--cherrie-page-gutter`만큼 음수 여백을 써서 화면 끝에 닿고, 행 글자는 쪽 제목과 같은 선에서 시작한다. `--cherrie-page-gutter`는 밀도 역할이라 `<html data-density>`가 값을 정한다(768px 이상 `compact` 24 · `regular`·`spacious` 32, 미만 16). 쪽 본문은 쪽 틀 `<main class=\"cherrie-page\">`로 감싼다. 쪽 틀이 이 값으로 좌우 여백을 주고 위·아래 여백(`page-pad-top`·`page-pad-bottom`)과 덩어리 사이(`gap-section`)도 준다(`<Armatura 원본>/components/Page`). 제품 CSS에서 `--cherrie-page-gutter`를 다시 선언하지 않는다. 여백을 바꾸려면 사이트 밀도를 고른다. 카드·대화상자·서랍·시트·팝오버 안은 붙지 않는다. 상자를 남겨야 하는 자리에는 그 요소나 조상에 `data-bleed=\"off\"`를 단다. 넘쳐서 끝까지 밀리는 쪽 안 분할 선택(`cherrie-segmented`)도 이 표시를 따른다.\n- 끝나면 두 테마(`data-theme=\"light\"`·`\"dark\"`)와 휴대폰 폭(390px)에서 한 번씩 본다.\n\n## 간격\n\n원천: `docs/foundations/space.md` 「간격 — 그릇이 정한다」\n\n- 간격은 원시 값(`space-*`)이 아니라 역할 토큰에서 고른다. 역할은 요소가 어느 그릇 안에 있느냐로 정해진다. 항목 안 낱말과 아이콘 사이는 `space-4`, 한 항목의 두 줄 사이 `gap-tight`, 줄 안 `gap-item`, 상자 안 `gap-group`, 절 안 `gap-block`, 쪽 안 `gap-section`이다.\n- **묶음 안은 가깝게, 묶음 사이는 멀게.** 절 안 덩어리 사이(`gap-block`)와 쪽 안 덩어리 사이(`gap-section`)는 모든 밀도와 모든 폭에서 1:2다. 두 값이 비슷하면 모든 것이 고르게 떠서 답답해 보인다. 그래서 절 제목 아래(`gap-block`)는 절 위(`gap-section`)보다 좁다.\n- 한 그릇 안의 형제 사이는 한 값이다. 요소마다 margin을 주지 않고 부모의 `gap`으로 준다. 쪽의 위·아래·좌우 여백과 큰 덩어리 사이는 쪽 틀(`cherrie-page`)이 준다(`Page`).\n- 카드·타일 안쪽은 `pad-box-block`·`pad-box-inline`, 표·목록 행의 위아래는 `pad-row-block`이다. 행의 첫 칸 왼쪽과 끝 칸 오른쪽은 `pad-box-inline`이라 카드 안 글자와 표 안 글자가 같은 선에서 시작한다.\n- 부품 안쪽의 고정 치수(배지 안쪽, 메뉴 항목 높이)만 `space-*`를 직접 쓴다. 화면을 조립하는 CSS는 `space-16` 이상을 직접 쓰지 않는다. `<Armatura 원본>/scripts/check_spacing.py`가 샘플 사이트에서 이 자리를 센다.\n\n## 상태 색\n\n원천: `docs/foundations/color.md` 「상태 색 — 색 하나에 뜻 하나」\n\n| 상태 | 진한 색(아이콘·점·테두리) | 옅은 바탕 | 글자 | 뜻 |\n| --- | --- | --- | --- | --- |\n| success | `success` | `success-soft` | `success-text` | 끝났다·정상이다 |\n| info | `info` | `info-soft` | `info-text` | 진행 중이다·알아 두면 좋다 |\n| warning | `warning` | `warning-soft` | `warning-text` | 누군가의 답·확인을 기다린다·곧 문제가 된다 |\n| danger | `danger` | `danger-soft` | `danger-text` | 막혔다·실패했다·되돌릴 수 없다 |\n| 중립 | `text-3` | `surface-sunken` | `text-2` | 시작 전·꺼짐·판단할 수 없음 |\n\n- 자리마다 낱말이 달라도(완료·반영됨·성공) 뜻이 같으면 같은 상태 색을 쓴다. 제품은 낱말을 상태에 놓는 대응표를 하나 갖는다.\n- 상태 색은 브랜드 색을 따라 바뀌지 않는다. 브랜드가 빨강이어도 `danger`는 그대로다.\n- 색만으로 상태를 말하지 않는다. 낱말이나 아이콘이 늘 같이 간다(`Badge`, `Alert`, `Toast`).\n- 분류(종류·출처·부서)는 상태가 아니다. 상태 색 대신 테두리만 있는 중립 `Tag`로 그린다. 같은 색이 상태로 읽히기 때문이다.\n- 상태 색은 두 벌이다. 점·아이콘·테두리처럼 작은 표식은 진한 색(`success` …), 누적 막대 칸처럼 면적이 있는 표식은 채도를 낮춘 채움 색(`success-fill`·`info-fill`·`warning-fill`·`danger-fill`)이다. 진한 색을 넓게 칠하면 여러 칸이 이어질 때 화면이 시끄러워진다. 채움 색도 `surface` 위 3:1 이상이다.\n- 상태를 더 나눠야 하면(예: 「이번 범위 밖」) 새 색을 만들지 말고 기존 색에 모양(빗금·속 빈 점)을 더한 변형으로 만든다.\n\n## 글자\n\n원천: `docs/foundations/type.md` 「글자」 · 항목마다 첫 문장\n\n- 세 역할이다. 제목·큰 숫자는 `font-display`(`display-lg`, `display`, `heading-*`), 본문은 `font-sans`(Pretendard), 코드는 `font-mono`(IBM Plex Mono, `code`)다.\n- **제목 굵기는 크기로 정한다.** 20px 이상 제목은 700, 15~17px 제목과 요약 숫자는 600, 라벨·캡션은 500, 본문은 400이다.\n- 스타일은 아래 표에서 고른다. 새 크기는 밀도 역할 표(`<Armatura 원본>/tokens.json`의 `density.roles`)에 그 크기가 들어갈 자리가 있을 때만 더한다.\n\n  | 스타일 | 크기/줄 높이 | 굵기 | 좁은 폭 | 쓰는 곳 |\n  | --- | --- | --- | --- | --- |\n  | `display-lg` | 56/64 | 700 | 31/38(`display`의 좁은 폭 값과 같다) | 랜딩 첫 제목. 한 화면에 하나 |\n  | `display` | 36/44 | 700 | 31/38 | 답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」) |\n  | `heading-1` | 26/32 | 700 | 24/32 | 화면 제목 h1, 상품 이름 |\n  | `heading-2` | 20/28 | 700 | 18/26 600, 자간 -0.01em | 대화상자·서랍·시트 제목, 랜딩 절 제목 |\n  | `heading-3` | 16/24 | 600 | 17/24 | 카드 제목, 상단 막대 제목 |\n  | `title` | 15/24 | 600 | 15/24 그대로 | 입력 칸 글자, 체크·스위치 라벨, 큰 단추, 목록 상자 항목 |\n  | `section-title` | 15/24 | 600 | 17/24 | 절 제목(`cherrie-section__title`), 차트 제목, 알림 제목 |\n  | `title-lg` | 17/24 | 600 | 그대로 | 밀도 역할용. `regular`의 절 제목·읽는 글 h3, `spacious`의 카드 제목 |\n  | `stat` | `clamp(20px, 13cqi, 28px)`/1.2 | 600 | 같은 식(390px 2열에서 20) | 요약 타일 숫자. `tabular-nums` |\n  | `body-xl` | 17/28 | 400 | 그대로 | 밀도 역할용. `spacious`의 읽는 글과 쪽 머리 설명 |\n  | `body-lg` | 16/26 | 400 | 그대로 | 읽는 글, 랜딩 소개 문단 |\n  | `body` | 14/22 | 400 | 16/24 | 기본 본문 |\n  | `body-sm` | 13/20 | 400 | 14/20 | 표 칸, 도움말, 도구 줄 컨트롤 글자, 쌓인 행 메타 줄 |\n  | `label` | 14/20 | 500 | 그대로 | 단추·탭·입력 칸 이름 |\n  | `label-sm` | 12/16 | 600 | 그대로 | 작은 단추, 사진 위 배지 |\n  | `caption`·`overline` | 12/16 | 500 | 그대로 | 시각·메타, 요약 타일 라벨 |\n  | `code` | 12.5/18 | 400 | 그대로 | 코드(IBM Plex Mono) |\n  | `numeric` | 13/20 | 500 | 그대로 | 자릿수를 맞추는 숫자 |\n\n- **요약 숫자는 제목보다 한 단계 가볍다.** `stat`은 600이고 상한 28px이다.\n- **좁은 폭에서 절 제목은 본문보다 크다.** 599px 이하에서 본문이 16px로 커지므로 `section-title`·`cherrie-heading--3`·카드 제목은 17/24, 절·서랍 안 소제목은 16/24 600이다.\n- 제품 CSS 는 글자 크기·줄 높이를 숫자로 쓰지 않고 변수로 쓴다.\n- **좁은 화면(599px 이하)에서는 본문 두 단계와 절 제목(`section-title`)이 커지고, 큰 제목 넷의 값이 바뀐다.** `body`가 14/22에서 16/24로, `body-sm`이 13/20에서 14/20으로, `section-title`이 15/24에서 17/24로 바뀐다.\n- 마크업에서 스타일을 통째로 입히는 클래스는 `cherrie-type-display`, `cherrie-type-heading-1`, `cherrie-type-body`, `cherrie-type-label`, `cherrie-type-code` …처럼 `cherrie-type-` 접두가 붙고 `@layer cherrie` 안에 있다.\n- `hidden` 속성은 부품이 `display`를 정해 둔 곳(`cherrie-alert`·`cherrie-card`·`cherrie-btn`·`cherrie-stack` …)에서도 늘 감춘다(`00-base`의 전역 규칙, 층 안 `!important`).\n- 한글 본문에는 `word-break: keep-all`(`cherrie-root`가 건다), 제목에는 `text-wrap: balance`.\n- **줄바꿈 단위.** 한 덩어리로 읽는 값은 줄 사이에서 갈라지지 않는다.\n- 읽는 글의 폭은 본문 칸이 정한다. 글 묶음(`cherrie-prose`·`cherrie-text--prose`·쪽 머리 설명)은 자기 최대 폭을 두지 않고 놓인 칸 끝까지 간다.\n\n## 문구\n\n원천: `docs/principles.md` 「내용 원칙」 · 항목마다 첫 문장\n\n- 화면 문구는 한 제품 안에서 한 말투로 통일한다. 고객이 보는 화면은 합니다체(「저장했습니다」), 내부 도구는 한다체(「막힌 항목이 없다」)가 기본값이다.\n- 단추 글자는 무슨 일이 일어나는지 동사로 쓴다: 「저장」「초대 보내기」.\n- 오류 문구는 무엇이 잘못됐고 어떻게 고치는지를 한 문장씩 쓴다: 「비밀번호가 맞지 않습니다. 대소문자를 확인해 주세요.」 사과나 「알 수 없는 오류」로 끝내지 않는다.\n- 사람이 아는 이름으로 부른다. 「웹훅 설정」 대신 「알림 받을 곳」.\n- 빈 상태는 무엇이 비었는지와 첫 동작을 쓴다: 「아직 프로젝트가 없습니다」 + 「새 프로젝트」 단추.\n- 빈 상태·오류 화면도 쪽 머리는 정상 화면과 같다. 목록 자리에만 빈 상태·오류를 넣고, 쪽 제목을 상태 문장으로 바꾸거나 쪽 머리를 지우지 않는다(`<Armatura 원본>/patterns.md` 「빈·불러오는 중·오류 세 상태 고르기」).\n- 숫자는 손으로 적지 않고 화면 코드가 데이터에서 센다. 천 단위 쉼표(`1,284`), 단위는 붙여 쓴다(`10MB`, `3분 전`).\n- 이름 뒤 조사는 `Cherrie.format.particle(이름, \"은/는\")`으로 받침에 맞춰 고른다.\n- 날짜·시각은 한 제품 안에서 한 꼴로 통일하고, 한 함수에서 만든다.\n- 제품 이름은 공식 표기 그대로 쓴다(GitHub, Slack).\n\n## 조립\n\n원천: `docs/principles.md` 「조립 원칙」 · 항목마다 첫 문장\n\n- **기본값만으로 맞는다.** 부품을 어디에 붙여도 덮어쓰기 없이 높이·간격·글자 위계가 맞아야 한다.\n- **같은 역할은 같은 값이다.** 같은 관계의 요소 사이 간격은 같은 단계, 같은 역할의 글자는 같은 크기와 굵기다.\n- **어려운 내용에서 깨지지 않는다.** 긴 이름, 0건, 수천 건, 오류, 390px 폭, 어두운 테마에서도 잘리거나 넘치거나 겹치지 않아야 한다.\n\n## 사람이 짠 화면처럼\n\n원천: `docs/principles.md` 「사람이 짠 화면처럼」 · 항목마다 첫 문장\n\n**위계와 강조**\n\n- 제목 하나로 말한다. 제목 위의 작은 라벨(`overline`)은 제목에 없는 정보(날짜, 분류)가 있을 때만 쓰고, 제목을 되풀이하지 않는다.\n- 강조는 크기와 굵기의 위계로 한다. 제목 속 한 단어만 기울이거나 다른 색으로 칠하지 않는다.\n- 글자 크기는 정해진 단계(`type`)에서 고른다. 제목이 본문의 네 배를 넘는 것은 첫 화면의 결과 숫자나 이름 하나뿐이다.\n- 첫 화면에는 시선을 받을 것 하나(큰 숫자, 그림, 제목)에 힘을 준다.\n\n**묶음과 배치**\n\n- 모든 내용을 카드에 담지 않는다. 구역은 제목, 여백, 구분선으로 나눈다.\n- 구역에 01·02·03 번호를 붙이지 않는다. 번호는 실제 순서가 있는 절차(`cherrie-stepper`, 설치 단계)에만 쓴다.\n- 구역 제목은 왼쪽 정렬이 기본이다. 가운데 정렬은 첫 화면 한 구역이나 빈 상태처럼 홀로 선 블록에만 쓴다.\n- 똑같은 크기의 카드 세 개를 가로로 나란히 두는 배치를 습관으로 쓰지 않는다.\n- 장식으로 기울이지 않는다. 카드, 휴대폰 목업, 스티커를 비스듬히 놓는 것은 기울임에 뜻이 있을 때만 쓴다.\n\n**장식과 기호**\n\n- 단추와 링크 끝에 `→`·`↗`를 붙이지 않는다. 동사로 된 단추 글자로 충분하다.\n- 독자가 쓰지 않는 기술 수치(상태 표시, 버전 번호, 좌표)를 장식으로 붙이지 않는다.\n- 곳곳에 작은 보조 문구를 달지 않는다. 보조 문구 없이 읽히게 본문을 고친다.\n- 보라·파랑 그라데이션 배경, 네온 강조색, 카드 왼쪽의 색 막대, 아이콘 대신 쓴 이모지를 쓰지 않는다.\n\n**내용**\n\n- 제목은 무엇을 주는지 한 문장으로 쓴다. 「빠르게. 쉽게. 함께.」처럼 짧은 구절을 늘어놓은 슬로건으로 쓰지 않는다.\n- 혜택만 말하고 멈추지 않는다. 어떻게, 얼마나, 무엇으로 증명되는지까지 쓴다.\n- 지어낸 후기, 실적 숫자, 인증, 고객 로고를 넣지 않는다.\n\n**취향**\n\n- 주제에서 출발한다. 색, 사진, 글꼴 변형은 그 제품의 세계에서 가져온다.\n- 대담함보다 마감이 먼저다. 눌림, 포커스, 꺼짐, 빈 상태, 오류, 바닥글까지 빈 데 없이 채운 화면이 반쯤 만든 대담한 화면을 이긴다.\n\n## 접근성\n\n원천: `docs/foundations/accessibility.md` 「접근성」 · 항목마다 첫 문장\n\n- 글자 대비는 두 테마 모두 4.5:1 이상(24px 이상 제목은 3:1), 포커스 링·뜻을 가진 아이콘은 3:1 이상이다.\n- 체크박스·라디오·스위치·슬라이더 손잡이의 꺼진 윤곽은 `check-border`이고, 두 테마의 모든 바탕(`bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken`) 위 3:1 이상이다(WCAG 1.4.11).\n- 입력 칸·선택 상자·보조 단추의 평소 테두리(`control-border`)는 3:1 이 되지 않는다. 사용자 결정에 따른 예외다(`<Armatura 원본>/docs/decisions.md` 「조작 요소 테두리를 3:1 로 두지 않는다」).\n- 고대비 모드(`forced-colors: active`)를 지원한다.\n- 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서 기본 단추·입력 칸과 작은 컨트롤(`--sm` 단추·입력 칸·선택 상자, 분할 선택, 도구 줄·쪽 넘김 안 컨트롤)은 44px이다.\n- **정보를 `title` 말풍선에만 두지 않는다.** 마우스를 올려야 보이는 OS 기본 말풍선은 휴대폰에서 볼 길이 없다.\n- 움직임 줄이기(`prefers-reduced-motion: reduce`)에서는 투명도·색 변화만 남는다(「움직임」).\n- 누르는 것은 실제 `button`·`a`·`input`으로 만든다.\n- 모든 입력 칸에는 보이는 `label`이 있다. 도움말과 오류는 `aria-describedby`로 칸에 잇는다.\n- 대화상자·서랍·시트는 `<dialog>`를 `showModal()`로 열고 `aria-labelledby`(또는 `aria-label`)를 `<dialog>`에 단다.\n- 토스트 영역은 `role=\"status\"`(오류는 `role=\"alert\"`)라 화면 낭독기가 읽는다.\n\n## 아이콘\n\n원천: `docs/foundations/icons.md` 「아이콘」 · 항목마다 첫 문장\n\n- 아이콘은 [Phosphor](https://phosphoricons.com)(MIT) 한 벌만 쓴다.\n- 마크업은 `<i class=\"cherrie-icon\" data-icon=\"trash\"></i>`다.\n- 굵기는 `regular`가 기본이다. 선택·켜짐 상태(선택된 내비 항목 등)는 `data-weight=\"fill\"`(글자·정렬 아이콘은 채우면 속이 찬 네모가 되므로 제외), 16px 이하에서 가늘어 보이면 `bold`.\n- 색은 글자색을 따르고(`fill: currentColor`), 상태 아이콘만 상태의 진한 색을 쓴다.\n- 크기는 `icon-sm`(16px)·`icon-md`(20px)·`icon-lg`(24px) 셋이다. 바깥으로 나가는 링크는 아이콘 대신 끝에 ↗를 붙인다.\n- 다른 스택에서는 같은 아이콘을 공식 패키지로 쓴다: React `@phosphor-icons/react`, Vue `@phosphor-icons/vue`.\n- 체크박스의 체크 선, 단계 표시의 체크, 스피너, 표의 정렬 표시는 아이콘이 아니라 컴포넌트가 그리는 표식이다.\n- 글자 없는 아이콘 단추(`cherrie-btn--icon`)에는 `aria-label`을 달고 툴팁으로 이름을 보인다.\n- 로고와 마스코트는 뼈대에 없다. 제품이 자기 파일로 넣는다.\n\n## 하지 말 것\n\n원천: `USING.md` 「하지 말 것」\n\n- 원본 저장소의 파일을 다른 프로젝트 요청 때문에 고치지 않는다. 원본에 넣을 만한 개선이면 그 사실을 사용자에게 알리고 원본에서 따로 작업한다.\n- 클래스 이름을 바꾸거나 다른 디자인 시스템(shadcn 기본 테마, Material 등)의 생김새와 섞지 않는다.\n- 미리보기 마크업의 접근성 속성을 빼고 옮기지 않는다.\n\n## 원본과 브라우저 하한\n\n원천: `USING.md` 첫 절 앞 목록\n\n- 원본: https://github.com/yjun1806/armatura (공개). 이 문서는 원본을 내려받은 폴더를 「원본을 받은 폴더」라 부른다.\n- 둘러보기: 문서 사이트 https://yjun1806.github.io/armatura/examples/sample-site/system/ (컴포넌트·템플릿을 눌러 볼 수 있다)\n- 브라우저 기준선: 각 브라우저의 최신 판, Safari 26 이다. CSS가 `popover`·`@starting-style`·anchor positioning 을 쓰고, JS는 ES2022 문법이다(`<Armatura 원본>/docs/platform.md` 「브라우저와 플랫폼 기능」). 복사해 가는 프로젝트가 더 낮은 브라우저를 지원해야 하면 그 프로젝트에서 따로 바꾼다.\n\n## 검사\n\n원본의 간격 정적 검사를 이 프로젝트 폴더에 돌린다. 판정은 아래 일곱이고, 다른 폴더를 볼 때는 모두 경고다. `--strict`를 붙이면 경고가 하나라도 있을 때 종료 코드 1이다. 읽는 파일과 꼴, 밀도를 찾는 법은 원본 `USING.md` 「내 코드가 규칙을 지키나」에 있다.\n\n```bash\npython3 <Armatura 원본>/scripts/check_spacing.py --root <화면 코드 폴더> --verbose\n```\n\n- **밀도 속성** — 사이트의 `<html>`에 `data-density`가 없거나 값이 `compact`·`regular`·`spacious` 밖이다\n- **원시 간격** — `gap`·`padding`·`margin`에 px 숫자가 있다. 0, ±1px(선 겹침), 44·48·56px(누를 영역)는 뺀다\n- **역할 건너뛰기** — `gap`·`padding`·`margin`이 `--cherrie-space-16` 이상을 직접 읽는다. 줄에 `/* spacing: 이유 */`가 있으면 뺀다\n- **숫자 변형** — 마크업이 `cherrie-stack--16` 이상, `cherrie-grid--gap-16` 이상을 쓴다. `cherrie-cluster`의 숫자 변형은 뺀다 — 글자 단추·글자 링크 줄은 밀도와 관계없이 16이라 `cherrie-cluster--16`을 쓴다\n- **역할 토큰 덮기** — CSS·`style` 속성·`setProperty`가 밀도 역할(`<Armatura 원본>/tokens.json`의 `density.roles`)과 `measure`·`content-max`를 다시 선언한다\n- **작은 변형** — `compact` 사이트의 마크업에 `cherrie-btn--sm`·`cherrie-table--compact`·`cherrie-card--compact`가 있다\n- **옛 쪽 여백** — 쪽 틀(`cherrie-page`) 이전의 이름 `--cherrie-page-bottom`을 선언한다. 쪽 틀로 옮긴 뒤 지울 선언이다\n",
     "lines": 260,
     "sections": [
      "먼저 읽을 것",
@@ -19792,7 +19792,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "받지 못했을 때는 마지막으로 받은 목록을 그대로 두고 머리 옆에 「새로 받지 못했습니다」만 보인다. `Badge`(`ui-badge--warning`)나 `Text`의 `--danger` 한 줄이다. 화면을 오류 상태로 바꾸지 않는다. 앞서 받은 값이 아직 유효하기 때문이다. 처음부터 받지 못했다면 `EmptyState`의 오류 변형(`ui-empty--danger`)에 「다시 시도」 단추를 준다."
+           "text": "받지 못했을 때는 마지막으로 받은 목록을 그대로 두고 머리 옆에 「새로 받지 못했습니다」만 보인다. `Badge`(`cherrie-badge--warning`)나 `Text`의 `--danger` 한 줄이다. 화면을 오류 상태로 바꾸지 않는다. 앞서 받은 값이 아직 유효하기 때문이다. 처음부터 받지 못했다면 `EmptyState`의 오류 변형(`cherrie-empty--danger`)에 「다시 시도」 단추를 준다."
           }
          ]
         },
@@ -19857,7 +19857,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "`DataTable`을 쓰면 `Armatura.datatable.setRows`가 같은 일을 한다. 선택이 `data-key`로 남고 포커스가 같은 컨트롤에 남는다."
+           "text": "`DataTable`을 쓰면 `Cherrie.datatable.setRows`가 같은 일을 한다. 선택이 `data-key`로 남고 포커스가 같은 컨트롤에 남는다."
           }
          ]
         }
@@ -19979,7 +19979,7 @@ window.SystemData = {
       {
        "t": "code",
        "lang": "js",
-       "text": "async function toggle(el, id) {          // change 이벤트에서 부른다. el.checked 는 이미 바뀐 값이다\n  const next = el.checked;               // 사용자가 원한 값\n  try {\n    await api.setEnabled(id, next);\n  } catch (e) {\n    el.checked = !next;                  // 이전 값으로 되돌린다\n    Armatura.toast.show({ tone: \"danger\", title: \"설정을 바꾸지 못했습니다\", text: \"연결을 확인한 뒤 다시 시도해 주세요.\" });\n  }\n}\n\nfunction archive(item) {\n  removeRow(item.id);                     // 먼저 화면에서 치운다\n  Armatura.toast.show({\n    tone: \"success\", title: \"보관했습니다\", duration: 6000,\n    action: { label: \"되돌리기\", onClick: () => { restoreRow(item); api.unarchive(item.id); } }\n  });\n  api.archive(item.id).catch(() => {\n    restoreRow(item);\n    Armatura.toast.show({ tone: \"danger\", title: \"보관하지 못했습니다\", text: \"목록을 원래대로 되돌렸습니다.\" });\n  });\n}"
+       "text": "async function toggle(el, id) {          // change 이벤트에서 부른다. el.checked 는 이미 바뀐 값이다\n  const next = el.checked;               // 사용자가 원한 값\n  try {\n    await api.setEnabled(id, next);\n  } catch (e) {\n    el.checked = !next;                  // 이전 값으로 되돌린다\n    Cherrie.toast.show({ tone: \"danger\", title: \"설정을 바꾸지 못했습니다\", text: \"연결을 확인한 뒤 다시 시도해 주세요.\" });\n  }\n}\n\nfunction archive(item) {\n  removeRow(item.id);                     // 먼저 화면에서 치운다\n  Cherrie.toast.show({\n    tone: \"success\", title: \"보관했습니다\", duration: 6000,\n    action: { label: \"되돌리기\", onClick: () => { restoreRow(item); api.unarchive(item.id); } }\n  });\n  api.archive(item.id).catch(() => {\n    restoreRow(item);\n    Cherrie.toast.show({ tone: \"danger\", title: \"보관하지 못했습니다\", text: \"목록을 원래대로 되돌렸습니다.\" });\n  });\n}"
       },
       {
        "t": "h",
@@ -20187,7 +20187,7 @@ window.SystemData = {
         [
          "불러오는 중",
          "요청을 보냈고 답이 아직 없다",
-         "자리 모양을 아는 곳은 `Skeleton`, 단추 안은 `ui-spinner`",
+         "자리 모양을 아는 곳은 `Skeleton`, 단추 안은 `cherrie-spinner`",
          "기다린다. 진행률을 모르면 숫자를 지어내지 않는다"
         ],
         [
@@ -20199,7 +20199,7 @@ window.SystemData = {
         [
          "오류",
          "답을 받지 못했다",
-         "`EmptyState`(`ui-empty--danger`) 또는 `Alert`: 무엇이·왜·어떻게 + 「다시 시도」",
+         "`EmptyState`(`cherrie-empty--danger`) 또는 `Alert`: 무엇이·왜·어떻게 + 「다시 시도」",
          "다시 시도한다"
         ]
        ]
@@ -20385,7 +20385,7 @@ window.SystemData = {
       {
        "t": "code",
        "lang": "js",
-       "text": "const t = Armatura.toast.show({ tone: \"info\", title: \"내보내는 중입니다\", text: \"끝나면 알려 드립니다.\", duration: 0 });\nconst result = await exportAll(onProgress);\nt.close();\nArmatura.toast.show({ tone: \"success\", title: \"내보냈습니다\", action: { label: \"열기\", onClick: () => open(result) } });"
+       "text": "const t = Cherrie.toast.show({ tone: \"info\", title: \"내보내는 중입니다\", text: \"끝나면 알려 드립니다.\", duration: 0 });\nconst result = await exportAll(onProgress);\nt.close();\nCherrie.toast.show({ tone: \"success\", title: \"내보냈습니다\", action: { label: \"열기\", onClick: () => open(result) } });"
       }
      ],
      "components": [
@@ -20506,7 +20506,7 @@ window.SystemData = {
        "rows": [
         [
          "1024px 이상",
-         "`AppShell` 상세 칸(`ui-app-shell__detail`, 넓게는 `ui-app-shell--wide-detail` 480px). 막이 없다",
+         "`AppShell` 상세 칸(`cherrie-app-shell__detail`, 넓게는 `cherrie-app-shell--wide-detail` 480px). 막이 없다",
          "계속 눌린다. 다른 행을 누르면 상세만 바뀐다. 덜 중요한 열(`data-collapse`)은 접힌다"
         ],
         [
@@ -20523,7 +20523,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "행을 누르면 `Armatura.appShell.openDetail(id, 행)`이다. 고른 행은 `aria-selected=\"true\"`, 상세 머리로 포커스가 가고 Esc·닫기로 그 행에 돌아온다."
+           "text": "행을 누르면 `Cherrie.appShell.openDetail(id, 행)`이다. 고른 행은 `aria-selected=\"true\"`, 상세 머리로 포커스가 가고 Esc·닫기로 그 행에 돌아온다."
           }
          ]
         },
@@ -20531,7 +20531,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "목록이 `DataTable`이면 연 행 표시는 `aria-selected`가 아니라 `aria-current=\"true\"`다. `DataTable`은 렌더할 때마다 `aria-selected`를 선택 체크 상태로 덮어쓰기 때문이다. 화면 코드가 상세를 열 때 `Armatura.datatable.setCurrent(표, 키)`를, 닫을 때 `setCurrent(표, null)`을 부른다. 표시가 있는 동안 ↑↓가 옆 행으로 옮기며 `ui-datatable:open`을 다시 낸다. 그래서 1024px 이상에서는 상세 칸을 연 채로 키보드만으로 행을 차례로 훑는다."
+           "text": "목록이 `DataTable`이면 연 행 표시는 `aria-selected`가 아니라 `aria-current=\"true\"`다. `DataTable`은 렌더할 때마다 `aria-selected`를 선택 체크 상태로 덮어쓰기 때문이다. 화면 코드가 상세를 열 때 `Cherrie.datatable.setCurrent(표, 키)`를, 닫을 때 `setCurrent(표, null)`을 부른다. 표시가 있는 동안 ↑↓가 옆 행으로 옮기며 `cherrie-datatable:open`을 다시 낸다. 그래서 1024px 이상에서는 상세 칸을 연 채로 키보드만으로 행을 차례로 훑는다."
           }
          ]
         },
@@ -20631,7 +20631,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "**상세: 같은 종류는 같은 절 순서.** 값이 없는 절도 빼지 않고 제목 아래 「— 없음」(`ui-section__none`)으로 남긴다. 두 항목을 번갈아 열었을 때 같은 자리에 같은 절이 있어야 빈 곳이 보인다."
+           "text": "**상세: 같은 종류는 같은 절 순서.** 값이 없는 절도 빼지 않고 제목 아래 「— 없음」(`cherrie-section__none`)으로 남긴다. 두 항목을 번갈아 열었을 때 같은 자리에 같은 절이 있어야 빈 곳이 보인다."
           }
          ]
         },
@@ -20671,7 +20671,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "행 안의 선택지는 `ui-tag--filter`(`aria-pressed`)다. 누르는 것은 **아직 저장되지 않은 값**을 바꿀 뿐이다."
+           "text": "행 안의 선택지는 `cherrie-tag--filter`(`aria-pressed`)다. 누르는 것은 **아직 저장되지 않은 값**을 바꿀 뿐이다."
           }
          ]
         },
@@ -20747,7 +20747,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "칩 안의 건수(`ui-tag__n`)는 **다른 줄에서 고른 조건 안에서** 센 값이다. 상태를 「닫힌 것」으로 바꾸면 아래 「태그」 줄의 건수가 그 안에서 다시 세어진다. 0인 칩은 꺼지지 않고 0을 보인다."
+           "text": "칩 안의 건수(`cherrie-tag__n`)는 **다른 줄에서 고른 조건 안에서** 센 값이다. 상태를 「닫힌 것」으로 바꾸면 아래 「태그」 줄의 건수가 그 안에서 다시 세어진다. 0인 칩은 꺼지지 않고 0을 보인다."
           }
          ]
         },
@@ -20755,7 +20755,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "목록에 따로 봐야 할 것(분류되지 않은 항목, 확인 대기)이 있으면 목록 위에 **주의 띠**(`ui-attention`)를 둔다: 「분류 대기 7」, 한 문장 안내, 그것만 보는 칩 하나. 칩을 누르면 글자가 「분류 대기만 보는 중」으로 바뀌고 다시 누르면 풀린다."
+           "text": "목록에 따로 봐야 할 것(분류되지 않은 항목, 확인 대기)이 있으면 목록 위에 **주의 띠**(`cherrie-attention`)를 둔다: 「분류 대기 7」, 한 문장 안내, 그것만 보는 칩 하나. 칩을 누르면 글자가 「분류 대기만 보는 중」으로 바뀌고 다시 누르면 풀린다."
           }
          ]
         },
@@ -20796,31 +20796,31 @@ window.SystemData = {
        "rows": [
         [
          "지금 우리가 할 일이 있다",
-         "`ui-badge--warning`",
+         "`cherrie-badge--warning`",
          "확인 필요·답변 대기·검토 요청·결제 실패 재시도",
          "이 화면을 보는 사람이 움직여야 풀린다"
         ],
         [
          "바깥을 기다린다",
-         "`ui-badge`(중립) 또는 `ui-badge--subtle`에 상태 수식어",
+         "`cherrie-badge`(중립) 또는 `cherrie-badge--subtle`에 상태 수식어",
          "배송 중(택배사)·고객 답 대기·외부 승인 대기",
          "우리가 할 일은 없고 기다리기만 한다. 주황으로 칠하지 않는다"
         ],
         [
          "진행 중",
-         "`ui-badge--info`",
+         "`cherrie-badge--info`",
          "처리 중·만드는 중·올리는 중",
          "시스템이나 담당자가 지금 하고 있다"
         ],
         [
          "끝났다",
-         "`ui-badge--success`",
+         "`cherrie-badge--success`",
          "완료·반영됨·배송 완료·승인",
          "더 할 일이 없다"
         ],
         [
          "막혔다",
-         "`ui-badge--danger`",
+         "`cherrie-badge--danger`",
          "실패·반려·취소됨(오류로)·연결 끊김",
          "누군가 손대지 않으면 앞으로 가지 않는다"
         ]
@@ -20841,7 +20841,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "시작 전·꺼짐·보관은 중립(`ui-badge`)이다. 이번 범위 밖은 `ui-badge--later`(빗금 점)다."
+           "text": "시작 전·꺼짐·보관은 중립(`cherrie-badge`)이다. 이번 범위 밖은 `cherrie-badge--later`(빗금 점)다."
           }
          ]
         },
@@ -20849,7 +20849,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "상태 배지가 한 화면에 많아 색이 시끄러우면 `ui-badge--subtle`(회색 바탕, 점만 상태색)로 바꾼다. 색의 뜻은 점이 그대로 갖는다."
+           "text": "상태 배지가 한 화면에 많아 색이 시끄러우면 `cherrie-badge--subtle`(회색 바탕, 점만 상태색)로 바꾼다. 색의 뜻은 점이 그대로 갖는다."
           }
          ]
         }
@@ -20878,7 +20878,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "**상단 막대 제목과 h1은 같은 말을 쓰지 않는다.** 상단 막대(`ui-app-shell__title`)에는 상위 맥락(가게 이름, 작업 공간 이름)을 두거나 비운다. h1은 이 화면이 무엇인지(「주문」) 또는 답 숫자(「오늘 출고할 주문 9건」)를 담는다. 두 곳에 「주문」을 적으면 390px에서 같은 낱말이 81px 간격으로 두 번 나온다."
+           "text": "**상단 막대 제목과 h1은 같은 말을 쓰지 않는다.** 상단 막대(`cherrie-app-shell__title`)에는 상위 맥락(가게 이름, 작업 공간 이름)을 두거나 비운다. h1은 이 화면이 무엇인지(「주문」) 또는 답 숫자(「오늘 출고할 주문 9건」)를 담는다. 두 곳에 「주문」을 적으면 390px에서 같은 낱말이 81px 간격으로 두 번 나온다."
           }
          ]
         },
@@ -20886,7 +20886,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "**제목 위 여백은 앱 틀이 정한다.** `AppShell` 본문 위 여백은 넓은 화면 32px, 767px 이하 24px다. 쪽 머리와 첫 덩어리 사이는 32px(좁은 폭 24px)다. 띠·알림이 나중에 들어올 빈 자리표시 칸은 `hidden`을 달아 접어 둔다. 빈 칸이 세로 쌓기(`ui-stack`)의 첫 자식이면 간격 하나가 더 붙어 제목이 화면마다 다른 높이에서 시작한다."
+           "text": "**제목 위 여백은 앱 틀이 정한다.** `AppShell` 본문 위 여백은 넓은 화면 32px, 767px 이하 24px다. 쪽 머리와 첫 덩어리 사이는 32px(좁은 폭 24px)다. 띠·알림이 나중에 들어올 빈 자리표시 칸은 `hidden`을 달아 접어 둔다. 빈 칸이 세로 쌓기(`cherrie-stack`)의 첫 자식이면 간격 하나가 더 붙어 제목이 화면마다 다른 높이에서 시작한다."
           }
          ]
         },
@@ -21033,7 +21033,7 @@ window.SystemData = {
         [
          "화면 사이 이동",
          "`MobileNav`",
-         "아래 탭 막대(`ui-mobile-nav--fixed`)에 목적지 3~5개. 그 밖은 위쪽 메뉴 단추의 전체 화면 메뉴로 보낸다"
+         "아래 탭 막대(`cherrie-mobile-nav--fixed`)에 목적지 3~5개. 그 밖은 위쪽 메뉴 단추의 전체 화면 메뉴로 보낸다"
         ]
        ]
       },
@@ -21060,7 +21060,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "**가로 스크롤이 맞는 표도 있다.** 열끼리 견줘야 하는 표(월별 금액, 비교표)는 쌓지 않고 바깥 요소에 `data-narrow-layout=\"scroll\"`을 달아 가로 스크롤을 남긴다. 마크업 표 `Table`은 기본이 가로 스크롤이고, 쌓으려면 `ui-table-wrap--stack`·`ui-table--stack`을 단다."
+           "text": "**가로 스크롤이 맞는 표도 있다.** 열끼리 견줘야 하는 표(월별 금액, 비교표)는 쌓지 않고 바깥 요소에 `data-narrow-layout=\"scroll\"`을 달아 가로 스크롤을 남긴다. 마크업 표 `Table`은 기본이 가로 스크롤이고, 쌓으려면 `cherrie-table-wrap--stack`·`cherrie-table--stack`을 단다."
           }
          ]
         },
@@ -21076,7 +21076,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "**탭 막대는 다섯 개까지다.** 여섯째 목적지부터는 메뉴로 보낸다. 장바구니처럼 개수가 있는 목적지는 아이콘에 개수 배지(`ui-badge--count`)를 단다."
+           "text": "**탭 막대는 다섯 개까지다.** 여섯째 목적지부터는 메뉴로 보낸다. 장바구니처럼 개수가 있는 목적지는 아이콘에 개수 배지(`cherrie-badge--count`)를 단다."
           }
          ]
         },
@@ -21100,7 +21100,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "**ActionBar를 `ui-mobile-nav--fixed` 탭 막대와 함께 쓰면** ActionBar가 탭 막대 위(56px + 선 1px)에 선다. 바닥 자리는 하나뿐이므로 한 화면에 ActionBar는 하나다. 이 조합은 긴 폼처럼 예외일 때만 쓴다(「쪽 머리」)."
+           "text": "**ActionBar를 `cherrie-mobile-nav--fixed` 탭 막대와 함께 쓰면** ActionBar가 탭 막대 위(56px + 선 1px)에 선다. 바닥 자리는 하나뿐이므로 한 화면에 ActionBar는 하나다. 이 조합은 긴 폼처럼 예외일 때만 쓴다(「쪽 머리」)."
           }
          ]
         },
@@ -21183,7 +21183,7 @@ window.SystemData = {
         ],
         [
          "`regular` 쪽에 긴 데이터 표 하나",
-         "그 표에만 `ui-table--compact`",
+         "그 표에만 `cherrie-table--compact`",
          "사이트 밀도를 바꾸지 않고 표 하나만 촘촘하게 한다"
         ]
        ]
@@ -21195,7 +21195,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "`TemplateListDetail` 견본은 `compact` 사이트다. 표에 `ui-table--compact`를 따로 달지 않는다. `compact` 사이트에서 `ui-btn--sm`·`ui-table--compact`를 적으면 `scripts/check_spacing.py`가 경고한다."
+           "text": "`TemplateListDetail` 견본은 `compact` 사이트다. 표에 `cherrie-table--compact`를 따로 달지 않는다. `compact` 사이트에서 `cherrie-btn--sm`·`cherrie-table--compact`를 적으면 `scripts/check_spacing.py`가 경고한다."
           }
          ]
         },
@@ -21203,7 +21203,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "샘플 사이트의 주문 관리(`commerce`)·업무(`workspace`)는 `compact` 사이트다. 쪽마다 `<html data-density=\"compact\">`를 달고, 표에 `ui-table--compact`를 따로 달지 않는다."
+           "text": "샘플 사이트의 주문 관리(`commerce`)·업무(`workspace`)는 `compact` 사이트다. 쪽마다 `<html data-density=\"compact\">`를 달고, 표에 `cherrie-table--compact`를 따로 달지 않는다."
           }
          ]
         },
@@ -21211,7 +21211,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "열이 7개 이상인 업무 목록 쪽은 `.ui-page[data-width=\"full\"]`로 그 쪽만 본문 폭 제한(1200)을 푼다."
+           "text": "열이 7개 이상인 업무 목록 쪽은 `.cherrie-page[data-width=\"full\"]`로 그 쪽만 본문 폭 제한(1200)을 푼다."
           }
          ]
         },
@@ -21748,7 +21748,7 @@ window.SystemData = {
        "rows": [
         [
          "화면·목록",
-         "`Skeleton` 틀. 화면 낭독기용 「불러오는 중」(`ui-sr-only`)"
+         "`Skeleton` 틀. 화면 낭독기용 「불러오는 중」(`cherrie-sr-only`)"
         ],
         [
          "독립 스피너",
@@ -22017,7 +22017,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "**겹치는 설명 줄은 화면 낭독용으로만 남긴다.** 시연 그림·차트 옆에 같은 내용을 글로 한 번 더 적은 줄은 390px에서 `ui-sr-only`로 돌린다."
+           "text": "**겹치는 설명 줄은 화면 낭독용으로만 남긴다.** 시연 그림·차트 옆에 같은 내용을 글로 한 번 더 적은 줄은 390px에서 `cherrie-sr-only`로 돌린다."
           }
          ]
         },
@@ -22039,7 +22039,7 @@ window.SystemData = {
      "blocks": [
       {
        "t": "p",
-       "text": "모두 `Armatura.format`에서 만든다. 손으로 조립하지 않는다."
+       "text": "모두 `Cherrie.format`에서 만든다. 손으로 조립하지 않는다."
       },
       {
        "t": "table",
@@ -22164,7 +22164,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "한 묶음(`ui-stat-group`) 안에서는 정밀도를 하나로 맞춘다. 한 타일이 「1.2만」이면 옆 타일도 줄여 쓰고, 한 타일이 「12,480」이면 옆 타일도 정확한 값이다. 묶음에 `data-format=\"exact\"`(기본) 또는 `\"compact\"`를 단다. 소수 자릿수도 묶음 안에서 같게 둔다."
+           "text": "한 묶음(`cherrie-stat-group`) 안에서는 정밀도를 하나로 맞춘다. 한 타일이 「1.2만」이면 옆 타일도 줄여 쓰고, 한 타일이 「12,480」이면 옆 타일도 정확한 값이다. 묶음에 `data-format=\"exact\"`(기본) 또는 `\"compact\"`를 단다. 소수 자릿수도 묶음 안에서 같게 둔다."
           }
          ]
         },
@@ -22331,7 +22331,7 @@ window.SystemData = {
                "blocks": [
                 {
                  "t": "p",
-                 "text": "진행 막대(`ui-progress`), 선택된 탭·상단 메뉴의 밑줄, 사이드바·하단 메뉴에서 지금 있는 곳의 아이콘"
+                 "text": "진행 막대(`cherrie-progress`), 선택된 탭·상단 메뉴의 밑줄, 사이드바·하단 메뉴에서 지금 있는 곳의 아이콘"
                 }
                ]
               },
@@ -22339,7 +22339,7 @@ window.SystemData = {
                "blocks": [
                 {
                  "t": "p",
-                 "text": "개수 배지(`ui-badge--count`), 새 소식 점(`ui-status-dot--key`)"
+                 "text": "개수 배지(`cherrie-badge--count`), 새 소식 점(`cherrie-status-dot--key`)"
                 }
                ]
               },
@@ -22363,7 +22363,7 @@ window.SystemData = {
                "blocks": [
                 {
                  "t": "p",
-                 "text": "상세 화면에 하나뿐인 결정적 동작의 키 단추(`ui-btn--key`) — 「결제하기」「가입하기」 정도. 목록·설정·폼의 주 단추는 검정이다."
+                 "text": "상세 화면에 하나뿐인 결정적 동작의 키 단추(`cherrie-btn--key`) — 「결제하기」「가입하기」 정도. 목록·설정·폼의 주 단추는 검정이다."
                 }
                ]
               }
@@ -22417,7 +22417,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**선은 두 단계다.** 묶기만 하는 상자(표·카드·목록)는 바깥 틀에 `border`, 그 안의 행 사이에 한 단계 옅은 `border-subtle`을 쓴다. 회색 사이드(`bg-side`)와 떠 있는 면(`surface-raised`: 팝오버·메뉴·대화상자·서랍·시트) 위에서는 `border-subtle`이 바탕에 묻히므로 안쪽 선도 `border`다. 언제나 들어가는 바탕 CSS(`00-base.css`)가 그 안에서 `--border-subtle`을 `--border`로 덮어 둔다. 그래서 `--pick`으로 `AppShell` 없이 만든 묶음에도 이 덮기가 들어간다."
+             "text": "**선은 두 단계다.** 묶기만 하는 상자(표·카드·목록)는 바깥 틀에 `border`, 그 안의 행 사이에 한 단계 옅은 `border-subtle`을 쓴다. 회색 사이드(`bg-side`)와 떠 있는 면(`surface-raised`: 팝오버·메뉴·대화상자·서랍·시트) 위에서는 `border-subtle`이 바탕에 묻히므로 안쪽 선도 `border`다. 언제나 들어가는 바탕 CSS(`00-base.css`)가 그 안에서 `--cherrie-border-subtle`을 `--cherrie-border`로 덮어 둔다. 그래서 `--pick`으로 `AppShell` 없이 만든 묶음에도 이 덮기가 들어간다."
             }
            ]
           }
@@ -22435,7 +22435,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**누르거나 입력하는 요소의 테두리는 옅은 `control-border` 하나다.** 입력 칸·선택 상자·보조 단추·거르기 칩·토글·「+N」이 같은 선을 쓴다. 한 줄에 입력 칸과 단추가 나란히 있을 때 테두리 색이 갈리지 않는다. 마우스를 올리면 한 단계 진한 `border-hover`(밝은 테마 74%), 포커스는 포커스 윤곽이다. 분할 선택(`SegmentedControl`) 틀은 선 없이 옅은 바탕(`surface-sunken`)으로만 묶고, 옆 띠·사이드바·움푹한 면 위에서는 한 단계 진한 `surface-pressed`를 쓴다(`ui-segmented--on-sunken`)."
+             "text": "**누르거나 입력하는 요소의 테두리는 옅은 `control-border` 하나다.** 입력 칸·선택 상자·보조 단추·거르기 칩·토글·「+N」이 같은 선을 쓴다. 한 줄에 입력 칸과 단추가 나란히 있을 때 테두리 색이 갈리지 않는다. 마우스를 올리면 한 단계 진한 `border-hover`(밝은 테마 74%), 포커스는 포커스 윤곽이다. 분할 선택(`SegmentedControl`) 틀은 선 없이 옅은 바탕(`surface-sunken`)으로만 묶고, 옆 띠·사이드바·움푹한 면 위에서는 한 단계 진한 `surface-pressed`를 쓴다(`cherrie-segmented--on-sunken`)."
             }
            ]
           },
@@ -22680,7 +22680,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "세 역할이다. 제목·큰 숫자는 `font-display`(`display-lg`, `display`, `heading-*`), 본문은 `font-sans`(Pretendard), 코드는 `font-mono`(IBM Plex Mono, `code`)다. 자릿수를 맞추는 숫자(`numeric`)는 고정폭 글꼴이 아니라 본문 글꼴에 `tabular-nums`를 켠 것이다. `ui-type-numeric` 클래스는 `tabular-nums`까지 입히지만, `font: var(--type-numeric)` 축약은 `font-variant-numeric`을 담지 못한다. 그래서 부품·제품 CSS에서 축약을 쓰면 `font-variant-numeric: tabular-nums`를 따로 단다. 표지 글자(`overline`)는 한글이므로 본문 글꼴로 쓴다. 고정폭 글꼴에는 한글이 없어 한글 문장에 쓰면 낱말 사이가 벌어진다. 그래서 `mono` 스택은 한글이 나오면 Pretendard → Apple SD Gothic Neo → Malgun Gothic 순으로 받는다. 그래도 빈칸은 고정폭 글꼴의 넓은 빈칸이라 낱말 사이가 벌어져 보인다. 한글 문장(폼 값 결과 줄, 이벤트 기록, 안내)은 `mono`로 쓰지 않고 본문 글꼴에 `tabular-nums`를 켠다. 코드 속 주석의 한글만 `mono`다."
+             "text": "세 역할이다. 제목·큰 숫자는 `font-display`(`display-lg`, `display`, `heading-*`), 본문은 `font-sans`(Pretendard), 코드는 `font-mono`(IBM Plex Mono, `code`)다. 자릿수를 맞추는 숫자(`numeric`)는 고정폭 글꼴이 아니라 본문 글꼴에 `tabular-nums`를 켠 것이다. `cherrie-type-numeric` 클래스는 `tabular-nums`까지 입히지만, `font: var(--cherrie-type-numeric)` 축약은 `font-variant-numeric`을 담지 못한다. 그래서 부품·제품 CSS에서 축약을 쓰면 `font-variant-numeric: tabular-nums`를 따로 단다. 표지 글자(`overline`)는 한글이므로 본문 글꼴로 쓴다. 고정폭 글꼴에는 한글이 없어 한글 문장에 쓰면 낱말 사이가 벌어진다. 그래서 `mono` 스택은 한글이 나오면 Pretendard → Apple SD Gothic Neo → Malgun Gothic 순으로 받는다. 그래도 빈칸은 고정폭 글꼴의 넓은 빈칸이라 낱말 사이가 벌어져 보인다. 한글 문장(폼 값 결과 줄, 이벤트 기록, 안내)은 `mono`로 쓰지 않고 본문 글꼴에 `tabular-nums`를 켠다. 코드 속 주석의 한글만 `mono`다."
             }
            ]
           }
@@ -22739,7 +22739,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**좁은 폭에서 절 제목은 본문보다 크다.** 599px 이하에서 본문이 16px로 커지므로 `section-title`·`ui-heading--3`·카드 제목은 17/24, 절·서랍 안 소제목은 16/24 600이다. 컨트롤이 빌려 쓰는 `title` 토큰은 바꾸지 않는다. 입력 칸 글자와 단추 글자가 17px로 커지지 않게 하려는 것이다."
+             "text": "**좁은 폭에서 절 제목은 본문보다 크다.** 599px 이하에서 본문이 16px로 커지므로 `section-title`·`cherrie-heading--3`·카드 제목은 17/24, 절·서랍 안 소제목은 16/24 600이다. 컨트롤이 빌려 쓰는 `title` 토큰은 바꾸지 않는다. 입력 칸 글자와 단추 글자가 17px로 커지지 않게 하려는 것이다."
             }
            ]
           }
@@ -22757,7 +22757,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "제품 CSS 는 글자 크기·줄 높이를 숫자로 쓰지 않고 변수로 쓴다. 스타일마다 `--type-<이름>-size`·`-line`·`-weight`, 자간이 있는 것(`display-lg`·`display`·`heading-1`~`3`·`stat`)은 `-tracking`, 그리고 한 줄로 쓰는 `--type-<이름>`(`<굵기> <크기>/<줄 높이> <글꼴>`)이 있다. 이름은 위 19개 스타일과 같다. `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`. `font` 축약은 자간을 건드리지 않으니 자간이 있으면 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다(`-size`는 `body`, `-line`은 `body-sm` 같은 조합 금지). 값은 테마에 따라 바뀌지 않고 `:root`에 있다."
+             "text": "제품 CSS 는 글자 크기·줄 높이를 숫자로 쓰지 않고 변수로 쓴다. 스타일마다 `--cherrie-type-<이름>-size`·`-line`·`-weight`, 자간이 있는 것(`display-lg`·`display`·`heading-1`~`3`·`stat`)은 `-tracking`, 그리고 한 줄로 쓰는 `--cherrie-type-<이름>`(`<굵기> <크기>/<줄 높이> <글꼴>`)이 있다. 이름은 위 19개 스타일과 같다. `font: var(--cherrie-type-body-sm)` 또는 `font-size: var(--cherrie-type-body-sm-size); line-height: var(--cherrie-type-body-sm-line)`. `font` 축약은 자간을 건드리지 않으니 자간이 있으면 `letter-spacing: var(--cherrie-type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다(`-size`는 `body`, `-line`은 `body-sm` 같은 조합 금지). 값은 테마에 따라 바뀌지 않고 `:root`에 있다."
             }
            ]
           },
@@ -22765,7 +22765,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "마크업에서 스타일을 통째로 입히는 클래스는 `ui-type-display`, `ui-type-heading-1`, `ui-type-body`, `ui-type-label`, `ui-type-code` …처럼 `ui-type-` 접두가 붙고 `@layer armatura` 안에 있다. 값은 위 변수를 읽는다. 제품의 `.title`·`.label`·`.code` 같은 이름과 부딪치지 않는다. 접두 없는 옛 이름(`.title`, `.body` …)은 없앴다. 옛 이름을 쓰던 제품은 마크업을 `ui-type-*`로 바꾸거나, 바꾸는 동안 제품 CSS에 `.title { font: var(--type-title); }`처럼 필요한 줄만 둔다."
+             "text": "마크업에서 스타일을 통째로 입히는 클래스는 `cherrie-type-display`, `cherrie-type-heading-1`, `cherrie-type-body`, `cherrie-type-label`, `cherrie-type-code` …처럼 `cherrie-type-` 접두가 붙고 `@layer cherrie` 안에 있다. 값은 위 변수를 읽는다. 제품의 `.title`·`.label`·`.code` 같은 이름과 부딪치지 않는다. 접두 없는 옛 이름(`.title`, `.body` …)은 없앴다. 옛 이름을 쓰던 제품은 마크업을 `cherrie-type-*`로 바꾸거나, 바꾸는 동안 제품 CSS에 `.title { font: var(--cherrie-type-title); }`처럼 필요한 줄만 둔다."
             }
            ]
           },
@@ -22773,7 +22773,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "`hidden` 속성은 부품이 `display`를 정해 둔 곳(`ui-alert`·`ui-card`·`ui-btn`·`ui-stack` …)에서도 늘 감춘다(`00-base`의 전역 규칙, 층 안 `!important`). 보이려면 `hidden`을 뗀다. 브라우저 찾기에 열리는 `hidden=\"until-found\"`는 뺀다."
+             "text": "`hidden` 속성은 부품이 `display`를 정해 둔 곳(`cherrie-alert`·`cherrie-card`·`cherrie-btn`·`cherrie-stack` …)에서도 늘 감춘다(`00-base`의 전역 규칙, 층 안 `!important`). 보이려면 `hidden`을 뗀다. 브라우저 찾기에 열리는 `hidden=\"until-found\"`는 뺀다."
             }
            ]
           }
@@ -22790,7 +22790,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "읽는 글의 폭은 본문 칸이 정한다. 글 묶음(`ui-prose`·`ui-text--prose`·쪽 머리 설명)은 자기 최대 폭을 두지 않고 놓인 칸 끝까지 간다. 한 줄을 짧게 둘 쪽은 칸 자체를 `measure`(680px, 옛 이름 `prose-max`)로 좁힌다(읽는 쪽 `read`의 본문 칸, 가운데 한 열 `data-width=\"narrow\"`, 폭 선 `data-max=\"text\"`). 680px 칸은 16px 글자로 한 줄 약 42자, 줄 번호가 붙은 코드 상자에 약 80자가 들어간다. 줄을 맞추는 숫자는 `tabular-nums`."
+             "text": "읽는 글의 폭은 본문 칸이 정한다. 글 묶음(`cherrie-prose`·`cherrie-text--prose`·쪽 머리 설명)은 자기 최대 폭을 두지 않고 놓인 칸 끝까지 간다. 한 줄을 짧게 둘 쪽은 칸 자체를 `measure`(680px, 옛 이름 `prose-max`)로 좁힌다(읽는 쪽 `read`의 본문 칸, 가운데 한 열 `data-width=\"narrow\"`, 폭 선 `data-max=\"text\"`). 680px 칸은 16px 글자로 한 줄 약 42자, 줄 번호가 붙은 코드 상자에 약 80자가 들어간다. 줄을 맞추는 숫자는 `tabular-nums`."
             }
            ]
           }
@@ -22805,7 +22805,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "한글 본문에는 `word-break: keep-all`(`ui-root`가 건다), 제목에는 `text-wrap: balance`. 그 밖의 글에는 `ui-root`가 `text-wrap-style: pretty`를 물려, 문단 마지막 줄에 한 어절(「주세요.」)만 남지 않는다."
+             "text": "한글 본문에는 `word-break: keep-all`(`cherrie-root`가 건다), 제목에는 `text-wrap: balance`. 그 밖의 글에는 `cherrie-root`가 `text-wrap-style: pretty`를 물려, 문단 마지막 줄에 한 어절(「주세요.」)만 남지 않는다."
             }
            ]
           },
@@ -22813,7 +22813,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**줄바꿈 단위.** 한 덩어리로 읽는 값은 줄 사이에서 갈라지지 않는다. 인라인 코드(`ui-prose`의 `code`, `ui-code`)는 줄 안 상자라 붙임표(「radius- / md」)에서 꺾이지 않고 통째로 다음 줄로 넘어간다. 줄 폭보다 긴 코드만 안에서 꺾인다. 표 칸 안의 코드·날짜는 아예 꺾지 않는다. 날짜·시각은 `<time>`으로 감싼다(`ui-root` 안의 `time`은 한 줄이다). 표의 숫자 칸(`ui-table__num`, 「12 / 24」)도 한 줄이다. 주문 번호처럼 붙임표가 든 값은 `ui-table__nowrap`. 가운뎃점으로 잇는 메타 줄은 글자 「 · 」로 잇지 않고 항목마다 span 으로 감싸 `ui-text--meta`를 단다. 점이 줄 끝에 매달리지 않고, 「담당 / 선이안」처럼 항목이 갈리지 않는다. 문장 속에 이름을 늘어놓을 때(「클래스·속성: `ui-btn`, `ui-btn--primary`」)는 쉼표로 잇는다. 링크 안 인라인 코드는 링크 밑줄을 그대로 받는다(줄 안 상자라 `text-decoration: inherit`로 잇는다). 칩 바로 뒤에 붙은 쉼표·조사는 칩과 한 덩어리다(`bundle.js`가 `ui-code-glue`로 감싼다). 오류 번호는 문장 끝 괄호 「(503).」 대신 「(오류 503).」로 쓰고 「오류」와 숫자 사이는 줄바꿈 없는 빈칸(U+00A0)이다. 화면 검사의 「낱말 안 줄바꿈」·「감긴 마지막 줄」·「줄 끝 가운뎃점」·「빈 들여쓰기 줄」·「링크 밑줄 빠짐」 경고가 이 규칙을 본다."
+             "text": "**줄바꿈 단위.** 한 덩어리로 읽는 값은 줄 사이에서 갈라지지 않는다. 인라인 코드(`cherrie-prose`의 `code`, `cherrie-code`)는 줄 안 상자라 붙임표(「radius- / md」)에서 꺾이지 않고 통째로 다음 줄로 넘어간다. 줄 폭보다 긴 코드만 안에서 꺾인다. 표 칸 안의 코드·날짜는 아예 꺾지 않는다. 날짜·시각은 `<time>`으로 감싼다(`cherrie-root` 안의 `time`은 한 줄이다). 표의 숫자 칸(`cherrie-table__num`, 「12 / 24」)도 한 줄이다. 주문 번호처럼 붙임표가 든 값은 `cherrie-table__nowrap`. 가운뎃점으로 잇는 메타 줄은 글자 「 · 」로 잇지 않고 항목마다 span 으로 감싸 `cherrie-text--meta`를 단다. 점이 줄 끝에 매달리지 않고, 「담당 / 선이안」처럼 항목이 갈리지 않는다. 문장 속에 이름을 늘어놓을 때(「클래스·속성: `cherrie-btn`, `cherrie-btn--primary`」)는 쉼표로 잇는다. 링크 안 인라인 코드는 링크 밑줄을 그대로 받는다(줄 안 상자라 `text-decoration: inherit`로 잇는다). 칩 바로 뒤에 붙은 쉼표·조사는 칩과 한 덩어리다(`bundle.js`가 `cherrie-code-glue`로 감싼다). 오류 번호는 문장 끝 괄호 「(503).」 대신 「(오류 503).」로 쓰고 「오류」와 숫자 사이는 줄바꿈 없는 빈칸(U+00A0)이다. 화면 검사의 「낱말 안 줄바꿈」·「감긴 마지막 줄」·「줄 끝 가운뎃점」·「빈 들여쓰기 줄」·「링크 밑줄 빠짐」 경고가 이 규칙을 본다."
             }
            ]
           }
@@ -22878,7 +22878,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "한 그릇 안의 형제 사이는 한 값이다. 요소마다 margin을 주지 않고 부모의 `gap`으로 준다. 쪽의 위·아래·좌우 여백과 큰 덩어리 사이는 쪽 틀(`ui-page`)이 준다(`Page`)."
+             "text": "한 그릇 안의 형제 사이는 한 값이다. 요소마다 margin을 주지 않고 부모의 `gap`으로 준다. 쪽의 위·아래·좌우 여백과 큰 덩어리 사이는 쪽 틀(`cherrie-page`)이 준다(`Page`)."
             }
            ]
           }
@@ -22957,7 +22957,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "사이트 하나에 밀도 하나다. 다른 밀도는 네 경우에만 둔다. `spacious` 쪽 안의 폼·표·가격 견줌표는 `regular` 섬, 제품 화면을 보여 주는 판은 그 제품의 밀도, `regular` 쪽의 긴 데이터 표 하나는 `ui-table--compact`, 사용자가 행 높이를 고르는 표는 고른 변형이다. 섬은 테두리나 바탕이 있는 상자에 단다."
+             "text": "사이트 하나에 밀도 하나다. 다른 밀도는 네 경우에만 둔다. `spacious` 쪽 안의 폼·표·가격 견줌표는 `regular` 섬, 제품 화면을 보여 주는 판은 그 제품의 밀도, `regular` 쪽의 긴 데이터 표 하나는 `cherrie-table--compact`, 사용자가 행 높이를 고르는 표는 고른 변형이다. 섬은 테두리나 바탕이 있는 상자에 단다."
             }
            ]
           }
@@ -22976,7 +22976,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "`compact` 사이트에서는 `ui-btn--sm`·`ui-table--compact`를 적지 않는다. 행 안의 단추에도 크기 변형을 적지 않는다. 행이 조작 요소 크기를 정한다."
+             "text": "`compact` 사이트에서는 `cherrie-btn--sm`·`cherrie-table--compact`를 적지 않는다. 행 안의 단추에도 크기 변형을 적지 않는다. 행이 조작 요소 크기를 정한다."
             }
            ]
           }
@@ -23087,7 +23087,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**「+N」은 옆 항목의 모양을 따른다.** `ui-overflow__more`는 태그 줄이면 태그(22px·`radius-xs`), 거르기 칩 줄이면 칩(`control-sm`·`radius-md`·13px·`surface` 바탕), 아바타 줄이면 아바타 크기의 원이다. 테두리는 어느 줄에서나 `control-border`다. 표식 줄 안의 다른 조작 요소(답 안의 근거 칩)도 단추 크기를 쓰지 않고 그 줄의 표식 높이·모서리를 따른다. 한 줄에 크기가 다른 상자가 섞이지 않게 한다."
+             "text": "**「+N」은 옆 항목의 모양을 따른다.** `cherrie-overflow__more`는 태그 줄이면 태그(22px·`radius-xs`), 거르기 칩 줄이면 칩(`control-sm`·`radius-md`·13px·`surface` 바탕), 아바타 줄이면 아바타 크기의 원이다. 테두리는 어느 줄에서나 `control-border`다. 표식 줄 안의 다른 조작 요소(답 안의 근거 칩)도 단추 크기를 쓰지 않고 그 줄의 표식 높이·모서리를 따른다. 한 줄에 크기가 다른 상자가 섞이지 않게 한다."
             }
            ]
           },
@@ -23137,7 +23137,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**손가락 화면과 600px 미만 화면에서 작은 컨트롤도 44px다.** 작은 단추(`ui-btn--sm`)·작은 입력 칸·작은 선택 상자·분할 선택, 그리고 `FilterBar`·DataTable 도구 줄·일괄 동작 줄·바닥 줄·`Pagination` 안의 컨트롤이 44px로 선다. 한 화면의 글자가 든 단추가 36·44 두 높이로 갈리지 않게 하려는 것이다. 아이콘 단추(`ui-btn--icon`)와 `ui-btn--xs`는 보이는 크기를 두고 누름 범위만 44×44px로 넓힌다."
+             "text": "**손가락 화면과 600px 미만 화면에서 작은 컨트롤도 44px다.** 작은 단추(`cherrie-btn--sm`)·작은 입력 칸·작은 선택 상자·분할 선택, 그리고 `FilterBar`·DataTable 도구 줄·일괄 동작 줄·바닥 줄·`Pagination` 안의 컨트롤이 44px로 선다. 한 화면의 글자가 든 단추가 36·44 두 높이로 갈리지 않게 하려는 것이다. 아이콘 단추(`cherrie-btn--icon`)와 `cherrie-btn--xs`는 보이는 크기를 두고 누름 범위만 44×44px로 넓힌다."
             }
            ]
           }
@@ -23229,7 +23229,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "상품 사진은 실제 상품과 맞는 것만 쓴다. 이름은 「가죽 지갑」인데 사진이 다른 물건이면 손님은 사진을 믿고, 화면 전체를 믿지 않게 된다. 맞는 사진이 없으면 중립 자리표시를 쓴다. 자리표시는 `ui-aspect`(1:1) 상자에 `surface-sunken` 바탕과 회색 아이콘 하나다."
+             "text": "상품 사진은 실제 상품과 맞는 것만 쓴다. 이름은 「가죽 지갑」인데 사진이 다른 물건이면 손님은 사진을 믿고, 화면 전체를 믿지 않게 된다. 맞는 사진이 없으면 중립 자리표시를 쓴다. 자리표시는 `cherrie-aspect`(1:1) 상자에 `surface-sunken` 바탕과 회색 아이콘 하나다."
             }
            ]
           },
@@ -23387,7 +23387,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "움직이는 것은 상태가 바뀐 것뿐이다. 데이터를 읽는 그림(차트·흐름도·표)은 움직이지 않는다. `prefers-reduced-motion: reduce`에서는 옮김·커짐·흐림을 끄고 투명도·색 변화만 남긴다. `ui-root`가 `distance-*`를 0, `scale-*`를 1, `blur-*`를 0으로 덮고 전환 길이를 `duration-quick` 하나로 맞춘다. 이 토큰을 읽는 부품은 따로 고치지 않아도 따라온다."
+             "text": "움직이는 것은 상태가 바뀐 것뿐이다. 데이터를 읽는 그림(차트·흐름도·표)은 움직이지 않는다. `prefers-reduced-motion: reduce`에서는 옮김·커짐·흐림을 끄고 투명도·색 변화만 남긴다. `cherrie-root`가 `distance-*`를 0, `scale-*`를 1, `blur-*`를 0으로 덮고 전환 길이를 `duration-quick` 하나로 맞춘다. 이 토큰을 읽는 부품은 따로 고치지 않아도 따라온다."
             }
            ]
           },
@@ -23395,7 +23395,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "나가는 움직임은 `data-state=\"closing\"`으로 건다. 스크립트는 `Armatura.motion.leave(el, done)`으로 그 움직임이 끝난 뒤 요소를 치운다."
+             "text": "나가는 움직임은 `data-state=\"closing\"`으로 건다. 스크립트는 `Cherrie.motion.leave(el, done)`으로 그 움직임이 끝난 뒤 요소를 치운다."
             }
            ]
           }
@@ -23444,7 +23444,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "마크업은 `<i class=\"ui-icon\" data-icon=\"trash\"></i>`다. `bundle.js`가 실제 svg로 바꾼다. 스크립트에서는 `Armatura.icon('trash')`."
+             "text": "마크업은 `<i class=\"cherrie-icon\" data-icon=\"trash\"></i>`다. `bundle.js`가 실제 svg로 바꾼다. 스크립트에서는 `Cherrie.icon('trash')`."
             }
            ]
           },
@@ -23468,7 +23468,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "글자 없는 아이콘 단추(`ui-btn--icon`)에는 `aria-label`을 달고 툴팁으로 이름을 보인다. 장식 아이콘은 `aria-hidden=\"true\"`다."
+             "text": "글자 없는 아이콘 단추(`cherrie-btn--icon`)에는 `aria-label`을 달고 툴팁으로 이름을 보인다. 장식 아이콘은 `aria-hidden=\"true\"`다."
             }
            ]
           },
@@ -23552,7 +23552,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "**한 사이트의 시작선은 하나다.** 상단 막대 상표와 모든 쪽의 제목이 같은 x에서 시작한다. `TopNav`·`Container`·`AppShell`·`ui-page`가 같은 식(`max(page-gutter, (100% − content-max) ÷ 2)`)으로 좌우 여백을 준다. 1440px `TopNav` 사이트에서는 x=120이다."
+           "text": "**한 사이트의 시작선은 하나다.** 상단 막대 상표와 모든 쪽의 제목이 같은 x에서 시작한다. `TopNav`·`Container`·`AppShell`·`cherrie-page`가 같은 식(`max(page-gutter, (100% − content-max) ÷ 2)`)으로 좌우 여백을 준다. 1440px `TopNav` 사이트에서는 x=120이다."
           }
          ]
         }
@@ -23584,7 +23584,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "본문 영역은 `content-max`(1200px)에서 멈춘다. `AppShell`이 기본으로 그렇게 둔다. 480px 이하에서 대화상자는 아래에서 올라오는 시트(`ui-overlay--sheet`)가 된다."
+             "text": "본문 영역은 `content-max`(1200px)에서 멈춘다. `AppShell`이 기본으로 그렇게 둔다. 480px 이하에서 대화상자는 아래에서 올라오는 시트(`cherrie-overlay--sheet`)가 된다."
             }
            ]
           }
@@ -23605,7 +23605,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**최대 폭:** 본문은 `content-max`에서 멈추고 가운데에 놓인다. 넓은 화면에서 표의 열 사이가 벌어지지 않는다. 열이 7개 이상인 업무 목록 쪽은 `.ui-page[data-width=\"full\"]`로 그 쪽만 폭 제한을 푼다."
+             "text": "**최대 폭:** 본문은 `content-max`에서 멈추고 가운데에 놓인다. 넓은 화면에서 표의 열 사이가 벌어지지 않는다. 열이 7개 이상인 업무 목록 쪽은 `.cherrie-page[data-width=\"full\"]`로 그 쪽만 폭 제한을 푼다."
             }
            ]
           }
@@ -23649,7 +23649,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**600px 미만에서 목록·표·요약 묶음은 화면 끝까지 붙는다.** 표 감싸개(`ui-table-wrap`)·카드 목록(`ui-list--card`)·한 면 요약 묶음(`ui-stat-group--joined`)이 좌우 테두리·모서리를 버리고 쪽 여백(`--page-gutter`)만큼 밖으로 나간다. 위·아래 선만 `border-subtle`로 남고 바탕은 페이지 바탕 `bg`다. 행 안쪽 여백이 쪽 여백(16)과 같아져, 행 글자가 쪽 제목과 같은 선(x=16)에서 시작한다. 넓은 화면에서는 지금처럼 상자다."
+             "text": "**600px 미만에서 목록·표·요약 묶음은 화면 끝까지 붙는다.** 표 감싸개(`cherrie-table-wrap`)·카드 목록(`cherrie-list--card`)·한 면 요약 묶음(`cherrie-stat-group--joined`)이 좌우 테두리·모서리를 버리고 쪽 여백(`--cherrie-page-gutter`)만큼 밖으로 나간다. 위·아래 선만 `border-subtle`로 남고 바탕은 페이지 바탕 `bg`다. 행 안쪽 여백이 쪽 여백(16)과 같아져, 행 글자가 쪽 제목과 같은 선(x=16)에서 시작한다. 넓은 화면에서는 지금처럼 상자다."
             },
             {
              "t": "ul",
@@ -23666,7 +23666,7 @@ window.SystemData = {
                "blocks": [
                 {
                  "t": "p",
-                 "text": "테두리 알림(`ui-alert--outline`)은 상자 대신 옅은 상태색 띠로 끝까지 붙는다. 띠 색이 알림이라는 뜻을 남기고, 본문 글자가 쪽 제목과 같은 선에서 시작한다."
+                 "text": "테두리 알림(`cherrie-alert--outline`)은 상자 대신 옅은 상태색 띠로 끝까지 붙는다. 띠 색이 알림이라는 뜻을 남기고, 본문 글자가 쪽 제목과 같은 선에서 시작한다."
                 }
                ]
               },
@@ -23674,7 +23674,7 @@ window.SystemData = {
                "blocks": [
                 {
                  "t": "p",
-                 "text": "목록 위 쪽 안 분할 선택(`ui-segmented`)이 넘치면 화면 끝까지 밀리고 오른쪽 끝 24px를 흐린다. 표·목록과 같은 예외를 따라, 앱 틀 상세 안이나 `data-bleed=\"off\"` 안에서는 밀리지 않는다."
+                 "text": "목록 위 쪽 안 분할 선택(`cherrie-segmented`)이 넘치면 화면 끝까지 밀리고 오른쪽 끝 24px를 흐린다. 표·목록과 같은 예외를 따라, 앱 틀 상세 안이나 `data-bleed=\"off\"` 안에서는 밀리지 않는다."
                 }
                ]
               },
@@ -23682,7 +23682,7 @@ window.SystemData = {
                "blocks": [
                 {
                  "t": "p",
-                 "text": "쪽 여백(`--page-gutter`)은 사이트 밀도가 정한다. `AppShell` 본문·`Container`·쪽 틀(`ui-page`)이 이 값을 읽는다. TopNav 아래 본문은 `<main class=\"ui-page\">`로 감싼다. 제품 CSS에서 `--page-gutter`를 다시 선언하지 않는다."
+                 "text": "쪽 여백(`--cherrie-page-gutter`)은 사이트 밀도가 정한다. `AppShell` 본문·`Container`·쪽 틀(`cherrie-page`)이 이 값을 읽는다. TopNav 아래 본문은 `<main class=\"cherrie-page\">`로 감싼다. 제품 CSS에서 `--cherrie-page-gutter`를 다시 선언하지 않는다."
                 }
                ]
               }
@@ -23726,7 +23726,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**보이는 시작으로 맞춘다.** 시작선에 서는 것은 상자 가장자리가 아니라 보이는 첫 모양이다. 바탕 없는 단추(아이콘 도구 단추, 테두리 없는 토글)가 줄 맨 앞에 오면 `ui-flush-start`로 아이콘의 왼쪽 끝을 시작선에 세운다. 바탕·테두리 있는 단추는 테두리가 곧 시작이다."
+             "text": "**보이는 시작으로 맞춘다.** 시작선에 서는 것은 상자 가장자리가 아니라 보이는 첫 모양이다. 바탕 없는 단추(아이콘 도구 단추, 테두리 없는 토글)가 줄 맨 앞에 오면 `cherrie-flush-start`로 아이콘의 왼쪽 끝을 시작선에 세운다. 바탕·테두리 있는 단추는 테두리가 곧 시작이다."
             }
            ]
           },
@@ -23734,7 +23734,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**끝선은 하나다.** 한 칸 안의 읽는 글·쪽 머리 설명·목록·표·격자·도구 줄·폼은 모두 칸 끝에서 멈춘다. 글이 `measure`에서 따로 끊기고 표·미리보기만 칸 끝까지 가면 한 쪽의 오른쪽 끝선이 들쭉날쭉하다(문서 사이트 1440px: 본문 칸 848 안에서 문단만 680에서 끊겨 168px 빔). 한 줄 길이는 글 묶음이 아니라 칸의 폭으로 정한다. 폭 선의 `data-span=\"text\"`는 랜딩 첫 화면의 제목 묶음처럼 그 덩어리만 좁게 세우는 예외 쪽에만 쓴다. 한 열 폼처럼 좁은 내용만 있는 쪽은 칸을 억지로 채우지 않고 쪽 전체를 가운데 한 열(`.ui-page[data-width=\"narrow\"]`, 폭 `measure`)로 두어 좌우 여백을 같게 한다. 상자 안에서 한쪽만 비는 배치는 어느 경우에도 두지 않는다. 표에서 남는 폭을 가질 열은 하나다: 숫자·날짜·상태(배지 하나)·꺾지 않는 칸은 내용 폭(`width: 1%`)이고, 글 열이 둘 이상이면 하나의 열 머리에 `ui-table__primary`를 단다. 본문 폭보다 넓은 쪽(`data-width=\"full\"`)에서는 남는 폭을 열마다 나눈다."
+             "text": "**끝선은 하나다.** 한 칸 안의 읽는 글·쪽 머리 설명·목록·표·격자·도구 줄·폼은 모두 칸 끝에서 멈춘다. 글이 `measure`에서 따로 끊기고 표·미리보기만 칸 끝까지 가면 한 쪽의 오른쪽 끝선이 들쭉날쭉하다(문서 사이트 1440px: 본문 칸 848 안에서 문단만 680에서 끊겨 168px 빔). 한 줄 길이는 글 묶음이 아니라 칸의 폭으로 정한다. 폭 선의 `data-span=\"text\"`는 랜딩 첫 화면의 제목 묶음처럼 그 덩어리만 좁게 세우는 예외 쪽에만 쓴다. 한 열 폼처럼 좁은 내용만 있는 쪽은 칸을 억지로 채우지 않고 쪽 전체를 가운데 한 열(`.cherrie-page[data-width=\"narrow\"]`, 폭 `measure`)로 두어 좌우 여백을 같게 한다. 상자 안에서 한쪽만 비는 배치는 어느 경우에도 두지 않는다. 표에서 남는 폭을 가질 열은 하나다: 숫자·날짜·상태(배지 하나)·꺾지 않는 칸은 내용 폭(`width: 1%`)이고, 글 열이 둘 이상이면 하나의 열 머리에 `cherrie-table__primary`를 단다. 본문 폭보다 넓은 쪽(`data-width=\"full\"`)에서는 남는 폭을 열마다 나눈다."
             }
            ]
           }
@@ -23752,7 +23752,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**옆 칸은 본문에 붙인다.** 목차·요약 칸은 본문 오른쪽 끝에서 `gap-aside`만큼 떨어진 자리에 둔다(`.ui-page[data-frame=\"read\"]`). 묶음은 시작선에 붙이고, 읽는 사이트는 `data-width=\"read\"`로 사이트 폭을 묶음 폭까지 줄인다."
+             "text": "**옆 칸은 본문에 붙인다.** 목차·요약 칸은 본문 오른쪽 끝에서 `gap-aside`만큼 떨어진 자리에 둔다(`.cherrie-page[data-frame=\"read\"]`). 묶음은 시작선에 붙이고, 읽는 사이트는 `data-width=\"read\"`로 사이트 폭을 묶음 폭까지 줄인다."
             }
            ]
           }
@@ -23770,7 +23770,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**끝 맞추기:** 나란한 카드는 높이를 맞추고, 큰 숫자·링크 줄·발은 바닥에 붙인다(`ui-card__end`, `ui-card__foot`). 내용 길이가 달라도 숫자들이 한 수평선에 놓인다."
+             "text": "**끝 맞추기:** 나란한 카드는 높이를 맞추고, 큰 숫자·링크 줄·발은 바닥에 붙인다(`cherrie-card__end`, `cherrie-card__foot`). 내용 길이가 달라도 숫자들이 한 수평선에 놓인다."
             }
            ]
           },
@@ -23974,7 +23974,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "모든 입력 칸에는 보이는 `label`이 있다. 도움말과 오류는 `aria-describedby`로 칸에 잇는다. 화면 낭독기에만 읽힐 글자는 `ui-sr-only`로 단다."
+             "text": "모든 입력 칸에는 보이는 `label`이 있다. 도움말과 오류는 `aria-describedby`로 칸에 잇는다. 화면 낭독기에만 읽힐 글자는 `cherrie-sr-only`로 단다."
             }
            ]
           }
@@ -24126,7 +24126,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**누름은 작게 줄어든다.** 단추(`ui-btn`)·토글 단추·분할 선택 칸·필터 칩은 `:active`에서 `scale: var(--scale-medium)`(0.97)이다. 꺼진 단추와 `aria-busy=\"true\"` 단추는 줄지 않는다."
+             "text": "**누름은 작게 줄어든다.** 단추(`cherrie-btn`)·토글 단추·분할 선택 칸·필터 칩은 `:active`에서 `scale: var(--cherrie-scale-medium)`(0.97)이다. 꺼진 단추와 `aria-busy=\"true\"` 단추는 줄지 않는다."
             }
            ]
           },
@@ -24150,7 +24150,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "불러오는 중은 자리 모양을 아는 곳이면 `Skeleton`, 단추 안이면 `ui-spinner`다. 진행률을 모르면 숫자를 지어내지 않는다."
+             "text": "불러오는 중은 자리 모양을 아는 곳이면 `Skeleton`, 단추 안이면 `cherrie-spinner`다. 진행률을 모르면 숫자를 지어내지 않는다."
             }
            ]
           }
@@ -27866,16 +27866,16 @@ window.SystemData = {
      }
     ]
    },
-   "focusCss": "/* 포커스 — 모든 조작 요소가 같은 윤곽선을 쓴다 */\n.ui-focusable:focus-visible,\n.ui-btn:focus-visible,\n.ui-input:focus-visible,\n.ui-select:focus-visible,\n.ui-check input:focus-visible + .ui-check__box,\n.ui-radio input:focus-visible + .ui-radio__dot,\n.ui-switch input:focus-visible + .ui-switch__track,\n.ui-tabs__tab:focus-visible,\n.ui-card--interactive:focus-visible,\n.ui-table__row--interactive:focus-visible,\n.ui-tag__remove:focus-visible,\n.ui-dialog__close:focus-visible,\n.ui-toast__close:focus-visible {\n  outline: 2px solid var(--focus-ring);\n  outline-offset: 2px;\n}",
-   "reducedMotionCss": "/* 움직임 줄이기 — 미끄러짐·확대·흐림은 없애고 투명도·색 전환만 짧게 남긴다.\n   움직임 토큰(거리·배율·흐림)을 .ui-root 에서 덮어, 토큰으로 움직이는 부품은 따로 손대지 않아도 제자리에서 나타나고 사라진다.\n   토큰은 :root 에 층 밖으로 선언되어 있어 :root 에서는 덮지 못한다. 그래서 ui-root 를 단 요소(보통 body)에서 덮는다 */\n@media (prefers-reduced-motion: reduce) {\n  .ui-root {\n    --distance-micro: 0px; --distance-small: 0px; --distance-base: 0px; --distance-medium: 0px; --distance-large: 0px;\n    --scale-large: 1; --scale-medium: 1; --scale-small: 1; --scale-tiny: 1;\n    --blur-small: 0px; --blur-medium: 0px; --blur-large: 0px;\n  }\n  /* 전환은 duration-quick(150ms) 하나로 맞춘다. 움직임이 빠진 뒤라 남는 것은 투명도·색 변화다 */\n  .ui-root *, .ui-root *::before, .ui-root *::after { transition-duration: var(--duration-quick) !important; transition-delay: 0s !important; }\n  /* 키프레임 움직임은 바로 끝낸다. 불러오는 중 표시(ui-spinner)는 멈추면 「멈춘 화면」으로 읽혀 계속 돈다 */\n  .ui-root :not(.ui-spinner), .ui-root ::before, .ui-root ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }\n  .ui-skeleton::after { display: none; }\n  /* 토큰을 쓰지 않고 자리를 옮기는 전환: 미끄러지지 않고 바로 옮긴다 */\n  .ui-switch__track::after { transition-property: background-color; }\n  .ui-segmented[data-ready] > .ui-segmented__thumb { transition: none; }\n  .ui-slider__input:active::-webkit-slider-thumb { transform: none; }\n  .ui-slider__input:active::-moz-range-thumb { transform: none; }\n  /* 눌림 줄어듦도 없앤다. 토큰이 1이 되어 이미 줄지 않지만, 제품 CSS 가 배율을 숫자로 덮어도 줄지 않게 !important 로 둔다 */\n  .ui-btn:active, .ui-toggle-button:active, .ui-segmented__item:active, .ui-tag--filter:active { scale: 1 !important; }\n}",
+   "focusCss": "/* 포커스 — 모든 조작 요소가 같은 윤곽선을 쓴다 */\n.cherrie-focusable:focus-visible,\n.cherrie-btn:focus-visible,\n.cherrie-input:focus-visible,\n.cherrie-select:focus-visible,\n.cherrie-check input:focus-visible + .cherrie-check__box,\n.cherrie-radio input:focus-visible + .cherrie-radio__dot,\n.cherrie-switch input:focus-visible + .cherrie-switch__track,\n.cherrie-tabs__tab:focus-visible,\n.cherrie-card--interactive:focus-visible,\n.cherrie-table__row--interactive:focus-visible,\n.cherrie-tag__remove:focus-visible,\n.cherrie-dialog__close:focus-visible,\n.cherrie-toast__close:focus-visible {\n  outline: 2px solid var(--cherrie-focus-ring);\n  outline-offset: 2px;\n}",
+   "reducedMotionCss": "/* 움직임 줄이기 — 미끄러짐·확대·흐림은 없애고 투명도·색 전환만 짧게 남긴다.\n   움직임 토큰(거리·배율·흐림)을 .cherrie-root 에서 덮어, 토큰으로 움직이는 부품은 따로 손대지 않아도 제자리에서 나타나고 사라진다.\n   토큰은 :root 에 층 밖으로 선언되어 있어 :root 에서는 덮지 못한다. 그래서 cherrie-root 를 단 요소(보통 body)에서 덮는다 */\n@media (prefers-reduced-motion: reduce) {\n  .cherrie-root {\n    --cherrie-distance-micro: 0px; --cherrie-distance-small: 0px; --cherrie-distance-base: 0px; --cherrie-distance-medium: 0px; --cherrie-distance-large: 0px;\n    --cherrie-scale-large: 1; --cherrie-scale-medium: 1; --cherrie-scale-small: 1; --cherrie-scale-tiny: 1;\n    --cherrie-blur-small: 0px; --cherrie-blur-medium: 0px; --cherrie-blur-large: 0px;\n  }\n  /* 전환은 duration-quick(150ms) 하나로 맞춘다. 움직임이 빠진 뒤라 남는 것은 투명도·색 변화다 */\n  .cherrie-root *, .cherrie-root *::before, .cherrie-root *::after { transition-duration: var(--cherrie-duration-quick) !important; transition-delay: 0s !important; }\n  /* 키프레임 움직임은 바로 끝낸다. 불러오는 중 표시(cherrie-spinner)는 멈추면 「멈춘 화면」으로 읽혀 계속 돈다 */\n  .cherrie-root :not(.cherrie-spinner), .cherrie-root ::before, .cherrie-root ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }\n  .cherrie-skeleton::after { display: none; }\n  /* 토큰을 쓰지 않고 자리를 옮기는 전환: 미끄러지지 않고 바로 옮긴다 */\n  .cherrie-switch__track::after { transition-property: background-color; }\n  .cherrie-segmented[data-ready] > .cherrie-segmented__thumb { transition: none; }\n  .cherrie-slider__input:active::-webkit-slider-thumb { transform: none; }\n  .cherrie-slider__input:active::-moz-range-thumb { transform: none; }\n  /* 눌림 줄어듦도 없앤다. 토큰이 1이 되어 이미 줄지 않지만, 제품 CSS 가 배율을 숫자로 덮어도 줄지 않게 !important 로 둔다 */\n  .cherrie-btn:active, .cherrie-toggle-button:active, .cherrie-segmented__item:active, .cherrie-tag--filter:active { scale: 1 !important; }\n}",
    "layout": {
     "Container": {
-     "summary": "본문 폭을 제한하고 가운데에 놓는 상자다. 좌우 여백은 「쪽 여백(`--page-gutter`)」과 「본문 최대 폭(`content-max`, 1200px)을 넘는 만큼의 절반」 중 큰 값이다. 그래서 안쪽 폭은 넓은 화면에서 1200px이고, 좁은 화면에서는 쪽 여백만 남는다.",
+     "summary": "본문 폭을 제한하고 가운데에 놓는 상자다. 좌우 여백은 「쪽 여백(`--cherrie-page-gutter`)」과 「본문 최대 폭(`content-max`, 1200px)을 넘는 만큼의 절반」 중 큰 값이다. 그래서 안쪽 폭은 넓은 화면에서 1200px이고, 좁은 화면에서는 쪽 여백만 남는다.",
      "markup": [
       {
        "t": "code",
        "lang": "html",
-       "text": "<main class=\"ui-container\">…</main>\n<article class=\"ui-container ui-container--prose\">…</article>\n<div class=\"ui-container ui-container--fluid\">…</div>"
+       "text": "<main class=\"cherrie-container\">…</main>\n<article class=\"cherrie-container cherrie-container--prose\">…</article>\n<div class=\"cherrie-container cherrie-container--fluid\">…</div>"
       },
       {
        "t": "ul",
@@ -27892,7 +27892,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "`ui-container--prose`: 본문 최대 폭이 `measure`(680px)다. 좌우 여백은 같은 식으로 더한다."
+           "text": "`cherrie-container--prose`: 본문 최대 폭이 `measure`(680px)다. 좌우 여백은 같은 식으로 더한다."
           }
          ]
         },
@@ -27900,7 +27900,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "`ui-container--fluid`: 폭 제한이 없고 좌우 여백만 준다."
+           "text": "`cherrie-container--fluid`: 폭 제한이 없고 좌우 여백만 준다."
           }
          ]
         },
@@ -27916,7 +27916,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "`ui-container--prose`는 본문 최대 폭을 읽는 폭(`measure`)으로, `ui-container--fluid`는 100%로 바꾼다."
+           "text": "`cherrie-container--prose`는 본문 최대 폭을 읽는 폭(`measure`)으로, `cherrie-container--fluid`는 100%로 바꾼다."
           }
          ]
         },
@@ -27924,7 +27924,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "이 여백을 `--page-gutter`로 내려 준다. 600px 미만에서 안의 표·카드 목록·한 면 요약 묶음·테두리 알림은 이 값만큼 음수 여백을 써서 화면 끝까지 붙는다(각 부품 README의 「좁은 폭」)."
+           "text": "이 여백을 `--cherrie-page-gutter`로 내려 준다. 600px 미만에서 안의 표·카드 목록·한 면 요약 묶음·테두리 알림은 이 값만큼 음수 여백을 써서 화면 끝까지 붙는다(각 부품 README의 「좁은 폭」)."
           }
          ]
         },
@@ -27932,7 +27932,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "앱 틀 본문(`ui-app-shell__main`) 안에 둔 `ui-container`는 좌우 여백이 0이고 본문의 `--page-gutter`를 그대로 물려받는다. 본문이 이미 쪽 여백을 준다. 안쪽 상자가 여백을 한 번 더 얹으면 글은 32에서 시작하는데 끝까지 붙는 목록은 16까지만 나가 화면 끝에도 글 시작선에도 닿지 않는다. `ui-container--prose`는 이때 글 폭 `measure`에서 멈춘다."
+           "text": "앱 틀 본문(`cherrie-app-shell__main`) 안에 둔 `cherrie-container`는 좌우 여백이 0이고 본문의 `--cherrie-page-gutter`를 그대로 물려받는다. 본문이 이미 쪽 여백을 준다. 안쪽 상자가 여백을 한 번 더 얹으면 글은 32에서 시작하는데 끝까지 붙는 목록은 16까지만 나가 화면 끝에도 글 시작선에도 닿지 않는다. `cherrie-container--prose`는 이때 글 폭 `measure`에서 멈춘다."
           }
          ]
         },
@@ -27954,7 +27954,7 @@ window.SystemData = {
       {
        "t": "code",
        "lang": "html",
-       "text": "<div class=\"ui-grid ui-grid--3 ui-grid--gap-24\">…</div>\n\n<div class=\"ui-grid ui-grid--12\">\n  <div class=\"ui-grid__span-8\">…</div>\n  <div class=\"ui-grid__span-4\">…</div>\n</div>\n\n<div class=\"ui-grid ui-grid--auto\" style=\"--_min: 200px\">…</div>\n\n<div class=\"ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top ui-grid--align-heads\">\n  <section class=\"ui-grid__span-7 ui-section\"><div class=\"ui-section__header\">…</div><div class=\"ui-table-wrap\">…</div></section>\n  <section class=\"ui-grid__span-5 ui-section\"><div class=\"ui-section__header\">…</div><ul class=\"ui-list ui-list--card\">…</ul></section>\n</div>"
+       "text": "<div class=\"cherrie-grid cherrie-grid--3 cherrie-grid--gap-24\">…</div>\n\n<div class=\"cherrie-grid cherrie-grid--12\">\n  <div class=\"cherrie-grid__span-8\">…</div>\n  <div class=\"cherrie-grid__span-4\">…</div>\n</div>\n\n<div class=\"cherrie-grid cherrie-grid--auto\" style=\"--_min: 200px\">…</div>\n\n<div class=\"cherrie-grid cherrie-grid--12 cherrie-grid--gap-section cherrie-grid--top cherrie-grid--align-heads\">\n  <section class=\"cherrie-grid__span-7 cherrie-section\"><div class=\"cherrie-section__header\">…</div><div class=\"cherrie-table-wrap\">…</div></section>\n  <section class=\"cherrie-grid__span-5 cherrie-section\"><div class=\"cherrie-section__header\">…</div><ul class=\"cherrie-list cherrie-list--card\">…</ul></section>\n</div>"
       },
       {
        "t": "ul",
@@ -27963,7 +27963,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "고정 열: `ui-grid--2|3|4|6|12`. 768px 미만에서는 전부 한 열이다."
+           "text": "고정 열: `cherrie-grid--2|3|4|6|12`. 768px 미만에서는 전부 한 열이다."
           }
          ]
         },
@@ -27971,7 +27971,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "자동 열: `ui-grid--auto`. 칸의 최소 너비는 `--_min`(기본 240px)이고, 남는 폭은 칸이 나눠 가진다."
+           "text": "자동 열: `cherrie-grid--auto`. 칸의 최소 너비는 `--_min`(기본 240px)이고, 남는 폭은 칸이 나눠 가진다."
           }
          ]
         },
@@ -27979,7 +27979,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "칸 걸치기: `ui-grid__span-2|3|4|5|6|7|8|9|10|12`, 한 줄을 다 쓰는 `ui-grid__full`. 12칸을 나누는 짝(2+10, 3+9, 4+8, 5+7, 6+6)이 모두 있다. 한 열로 접히면 풀린다. 없는 이름(예: `span-11`)은 오류 없이 한 칸짜리가 되니 이 목록에서만 고른다."
+           "text": "칸 걸치기: `cherrie-grid__span-2|3|4|5|6|7|8|9|10|12`, 한 줄을 다 쓰는 `cherrie-grid__full`. 12칸을 나누는 짝(2+10, 3+9, 4+8, 5+7, 6+6)이 모두 있다. 한 열로 접히면 풀린다. 없는 이름(예: `span-11`)은 오류 없이 한 칸짜리가 되니 이 목록에서만 고른다."
           }
          ]
         },
@@ -27987,7 +27987,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "간격: 없으면 절 안 덩어리 사이(`gap-block`, `regular` 16 · `compact` 12 · `spacious` 24)다. 큰 열 사이는 `ui-grid--gap-section`(`regular` 32)이다. 숫자 변형 `ui-grid--gap-8|12|16|24|32`는 밀도가 바뀌어도 그대로다. 맞춤은 `ui-grid--top`."
+           "text": "간격: 없으면 절 안 덩어리 사이(`gap-block`, `regular` 16 · `compact` 12 · `spacious` 24)다. 큰 열 사이는 `cherrie-grid--gap-section`(`regular` 32)이다. 숫자 변형 `cherrie-grid--gap-8|12|16|24|32`는 밀도가 바뀌어도 그대로다. 맞춤은 `cherrie-grid--top`."
           }
          ]
         },
@@ -27995,7 +27995,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "나란한 절의 본문 윗선: `ui-grid--align-heads`. 같은 줄에 놓인 절(`ui-section`, 자식은 머리와 본문 둘)이 머리 행과 본문 행을 함께 쓴다(subgrid). 한쪽 머리에만 단추나 두 줄 설명이 있어도 두 절의 목록·표 상자가 같은 높이에서 시작한다. 본문 상자는 제 내용 높이에서 끝난다(본문 행 높이는 긴 쪽이 정하지만 짧은 쪽 상자가 그만큼 늘어나지 않는다). 절을 칸 걸치기 클래스와 함께 격자 바로 아래에 둔다(감싸는 `div`를 두지 않는다). 768px 미만에서 한 열로 접히면 걸리지 않는다."
+           "text": "나란한 절의 본문 윗선: `cherrie-grid--align-heads`. 같은 줄에 놓인 절(`cherrie-section`, 자식은 머리와 본문 둘)이 머리 행과 본문 행을 함께 쓴다(subgrid). 한쪽 머리에만 단추나 두 줄 설명이 있어도 두 절의 목록·표 상자가 같은 높이에서 시작한다. 본문 상자는 제 내용 높이에서 끝난다(본문 행 높이는 긴 쪽이 정하지만 짧은 쪽 상자가 그만큼 늘어나지 않는다). 절을 칸 걸치기 클래스와 함께 격자 바로 아래에 둔다(감싸는 `div`를 두지 않는다). 768px 미만에서 한 열로 접히면 걸리지 않는다."
           }
          ]
         }
@@ -28008,7 +28008,7 @@ window.SystemData = {
     "쪽 틀과 겉 틀": [
      {
       "t": "p",
-      "text": "`data-frame`은 본문 배치만 뜻한다. 값은 셋이고, 없으면 `content`다. 선택자는 언제나 `.ui-page[data-frame=\"…\"]`처럼 클래스와 함께 쓴다(`DateRangeInput`의 `data-layout`과 섞이지 않게 이름도 다르다)."
+      "text": "`data-frame`은 본문 배치만 뜻한다. 값은 셋이고, 없으면 `content`다. 선택자는 언제나 `.cherrie-page[data-frame=\"…\"]`처럼 클래스와 함께 쓴다(`DateRangeInput`의 `data-layout`과 섞이지 않게 이름도 다르다)."
      },
      {
       "t": "table",
@@ -28030,14 +28030,14 @@ window.SystemData = {
        ],
        [
         "`bands`",
-        "화면 폭 띠(`ui-band`)를 쌓는다. 쪽 틀은 여백과 간격을 두지 않는다",
+        "화면 폭 띠(`cherrie-band`)를 쌓는다. 쪽 틀은 여백과 간격을 두지 않는다",
         "랜딩"
        ]
       ]
      },
      {
       "t": "p",
-      "text": "겉 틀은 `data-frame`이 아니라 어떤 부품을 쓰느냐로 정한다. `AppShell`(사이드 240 + 위 막대 56), `TopNav --full` + `ui-page-shell`(왼쪽 탐색 240), `TopNav` 셋이다. 그래서 「앱 틀 안의 읽는 쪽」도 적을 수 있다."
+      "text": "겉 틀은 `data-frame`이 아니라 어떤 부품을 쓰느냐로 정한다. `AppShell`(사이드 240 + 위 막대 56), `TopNav --full` + `cherrie-page-shell`(왼쪽 탐색 240), `TopNav` 셋이다. 그래서 「앱 틀 안의 읽는 쪽」도 적을 수 있다."
      },
      {
       "t": "ul",
@@ -28046,7 +28046,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "**여백.** `ui-page`는 위 `page-pad-top`, 아래 `page-pad-bottom`, 좌우 `max(page-gutter, (100% − content-max) ÷ 2)`를 준다. 좌우 식은 `Container`·`TopNav` 안쪽·`AppShell` 본문과 같다. 1440px `TopNav` 사이트에서 상표와 쪽 제목이 x=120에서 만난다."
+          "text": "**여백.** `cherrie-page`는 위 `page-pad-top`, 아래 `page-pad-bottom`, 좌우 `max(page-gutter, (100% − content-max) ÷ 2)`를 준다. 좌우 식은 `Container`·`TopNav` 안쪽·`AppShell` 본문과 같다. 1440px `TopNav` 사이트에서 상표와 쪽 제목이 x=120에서 만난다."
          }
         ]
        },
@@ -28054,7 +28054,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "**앱 틀 안.** `.ui-app-shell__main > .ui-page`는 여백이 0이다. 앱 틀 본문이 같은 식으로 여백을 이미 준다. 쪽 틀은 배치(`gap-section`, `read` 격자)만 준다."
+          "text": "**앱 틀 안.** `.cherrie-app-shell__main > .cherrie-page`는 여백이 0이다. 앱 틀 본문이 같은 식으로 여백을 이미 준다. 쪽 틀은 배치(`gap-section`, `read` 격자)만 준다."
          }
         ]
        },
@@ -28062,7 +28062,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "**큰 덩어리 사이.** 쪽 머리 ↔ 첫 덩어리, 절 ↔ 절은 `gap-section`이다. 쪽 머리는 아래 여백을 갖지 않는다. `ui-page__body`도 자식 사이를 `gap-section`으로 둔다."
+          "text": "**큰 덩어리 사이.** 쪽 머리 ↔ 첫 덩어리, 절 ↔ 절은 `gap-section`이다. 쪽 머리는 아래 여백을 갖지 않는다. `cherrie-page__body`도 자식 사이를 `gap-section`으로 둔다."
          }
         ]
        },
@@ -28070,7 +28070,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "**폭.** `.ui-page[data-width=\"full\"]`은 그 쪽만 본문 폭을 `content-max` + 옆 칸 둘(1200 + 240 × 2 = 1680)까지 넓힌다. 열이 7개 이상인 업무 목록 쪽에 단다. 상한이 없으면 2560 화면에서 표가 2,300px로 늘고 남는 폭을 갖는 열 하나에 1,500px이 빈다. 상한보다 넓은 화면에서는 좌우 여백이 같게 가운데에 선다. 겉 틀의 막대도 함께 넓어진다. 앱 틀 안에서는 본문과 상단 막대의 좌우 여백이 모두 `page-gutter` 하나가 되고, `TopNav` 사이트에서는 쪽 틀과 같은 부모 아래의 `TopNav` 안쪽 여백이 `page-gutter`가 된다. 그래서 1920px에서도 막대 제목·상표와 쪽 제목이 같은 x에서 시작한다. 사이트 전체가 읽는 사이트면 `<html data-width=\"read\">`를 단다(`content-max`가 `read-max`가 된다)."
+          "text": "**폭.** `.cherrie-page[data-width=\"full\"]`은 그 쪽만 본문 폭을 `content-max` + 옆 칸 둘(1200 + 240 × 2 = 1680)까지 넓힌다. 열이 7개 이상인 업무 목록 쪽에 단다. 상한이 없으면 2560 화면에서 표가 2,300px로 늘고 남는 폭을 갖는 열 하나에 1,500px이 빈다. 상한보다 넓은 화면에서는 좌우 여백이 같게 가운데에 선다. 겉 틀의 막대도 함께 넓어진다. 앱 틀 안에서는 본문과 상단 막대의 좌우 여백이 모두 `page-gutter` 하나가 되고, `TopNav` 사이트에서는 쪽 틀과 같은 부모 아래의 `TopNav` 안쪽 여백이 `page-gutter`가 된다. 그래서 1920px에서도 막대 제목·상표와 쪽 제목이 같은 x에서 시작한다. 사이트 전체가 읽는 사이트면 `<html data-width=\"read\">`를 단다(`content-max`가 `read-max`가 된다)."
          }
         ]
        },
@@ -28078,7 +28078,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "**채우는 읽는 쪽.** `.ui-page[data-frame=\"read\"][data-width=\"fill\"]`은 본문 칸이 `measure`에서 멈추지 않고 남는 폭을 받는다. 옆 칸이 있으면 쪽 안쪽 폭 상한이 `content-max` + `gap-aside` + 옆 칸(1200 + 48 + 240 = 1488)이라, 넓은 화면에서 본문 칸 자체가 `content-max`(1200)까지 넓어지고 목차는 그 오른쪽에 선다. 2560px 문서 사이트에서 본문 656~1856, 목차 1904~2144다(전에는 본문이 912에서 멈췄다). 목차는 쪽 안쪽 폭 오른쪽 끝에 붙어 넓은 화면에서도 좌우 여백이 같다. 앱 틀 안에서는 앱 틀 본문 폭(`--_content`)을 같은 상한으로 넓히고, TopNav 사이트에서는 같은 부모 아래 막대(`ui-top-nav__inner`)도 같은 상한을 써서 상표와 쪽 제목이 한 세로선에서 시작한다(1920px에서 둘 다 216). 표·코드·견본이 많은 문서 사이트(system)에 단다. 문단(`ui-text--prose`·쪽 머리 설명·`ui-prose`)도 본문 칸 끝까지 간다(아래 「글 폭」). 2560px에서 본문 칸 1200은 16px 한글 한 줄 약 85~90자다. 읽기에 긴 편이지만 칸을 줄이면 미리보기·표도 함께 줄어 2026-12-08 이전(본문 912)으로 돌아가므로 두었다."
+          "text": "**채우는 읽는 쪽.** `.cherrie-page[data-frame=\"read\"][data-width=\"fill\"]`은 본문 칸이 `measure`에서 멈추지 않고 남는 폭을 받는다. 옆 칸이 있으면 쪽 안쪽 폭 상한이 `content-max` + `gap-aside` + 옆 칸(1200 + 48 + 240 = 1488)이라, 넓은 화면에서 본문 칸 자체가 `content-max`(1200)까지 넓어지고 목차는 그 오른쪽에 선다. 2560px 문서 사이트에서 본문 656~1856, 목차 1904~2144다(전에는 본문이 912에서 멈췄다). 목차는 쪽 안쪽 폭 오른쪽 끝에 붙어 넓은 화면에서도 좌우 여백이 같다. 앱 틀 안에서는 앱 틀 본문 폭(`--_content`)을 같은 상한으로 넓히고, TopNav 사이트에서는 같은 부모 아래 막대(`cherrie-top-nav__inner`)도 같은 상한을 써서 상표와 쪽 제목이 한 세로선에서 시작한다(1920px에서 둘 다 216). 표·코드·견본이 많은 문서 사이트(system)에 단다. 문단(`cherrie-text--prose`·쪽 머리 설명·`cherrie-prose`)도 본문 칸 끝까지 간다(아래 「글 폭」). 2560px에서 본문 칸 1200은 16px 한글 한 줄 약 85~90자다. 읽기에 긴 편이지만 칸을 줄이면 미리보기·표도 함께 줄어 2026-12-08 이전(본문 912)으로 돌아가므로 두었다."
          }
         ]
        },
@@ -28086,7 +28086,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "**옆 칸 자리 잡아 두기.** `.ui-page[data-aside=\"reserve\"]`는 옆 칸(목차)이 있든 없든 채우는 읽는 쪽의 옆 칸이 있을 때와 같은 여백(상한 1488)과 칸 나눔(본문 `1fr` + `gap-aside` + 옆 칸 240)을 쓴다. 옆 칸이 없으면 그 칸은 빈다. `data-frame`이 `content`든 `read`든 단다. 쪽마다 목차 유무가 달라도 본문 시작선과 폭이 같아야 하는 문서 사이트(system)의 모든 문서 쪽에 단다. 왼쪽 탐색이 있는 1440px 화면에서 본문 칸은 목차 쪽·목록 쪽 모두 272~1120(848), 2560px에서 656~1856(1200)이다. 쪽 안쪽 968px 미만에서는 빈 칸을 두지 않고 한 열이 된다(채우는 읽는 쪽과 같은 경계). 목록 쪽 격자가 1440px에서 288px 좁아지는 손해가 있다(템플릿 카드가 한 줄에 세 장 → 두 장). 쪽 안쪽 폭이 968을 막 넘는 화면(왼쪽 탐색이 있으면 1208~1295px)에서는 빈 칸이 생기면서 본문 칸이 더 좁은 1200px 화면보다 좁다(1280px 688, 1200px 896). 목차 쪽도 전부터 같으며 쪽끼리 폭은 같다. 앱 틀 안과 `TopNav` 사이트의 막대 정렬은 채우는 읽는 쪽과 같은 짝 규칙을 따른다. `data-width=\"full\"`·`narrow`와 함께 달지 않는다."
+          "text": "**옆 칸 자리 잡아 두기.** `.cherrie-page[data-aside=\"reserve\"]`는 옆 칸(목차)이 있든 없든 채우는 읽는 쪽의 옆 칸이 있을 때와 같은 여백(상한 1488)과 칸 나눔(본문 `1fr` + `gap-aside` + 옆 칸 240)을 쓴다. 옆 칸이 없으면 그 칸은 빈다. `data-frame`이 `content`든 `read`든 단다. 쪽마다 목차 유무가 달라도 본문 시작선과 폭이 같아야 하는 문서 사이트(system)의 모든 문서 쪽에 단다. 왼쪽 탐색이 있는 1440px 화면에서 본문 칸은 목차 쪽·목록 쪽 모두 272~1120(848), 2560px에서 656~1856(1200)이다. 쪽 안쪽 968px 미만에서는 빈 칸을 두지 않고 한 열이 된다(채우는 읽는 쪽과 같은 경계). 목록 쪽 격자가 1440px에서 288px 좁아지는 손해가 있다(템플릿 카드가 한 줄에 세 장 → 두 장). 쪽 안쪽 폭이 968을 막 넘는 화면(왼쪽 탐색이 있으면 1208~1295px)에서는 빈 칸이 생기면서 본문 칸이 더 좁은 1200px 화면보다 좁다(1280px 688, 1200px 896). 목차 쪽도 전부터 같으며 쪽끼리 폭은 같다. 앱 틀 안과 `TopNav` 사이트의 막대 정렬은 채우는 읽는 쪽과 같은 짝 규칙을 따른다. `data-width=\"full\"`·`narrow`와 함께 달지 않는다."
          }
         ]
        },
@@ -28094,7 +28094,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "**밀도.** 쪽 여백(`page-pad-*`·`page-gutter`)은 `<html>`과 `.ui-page`의 `data-density`만 따른다. 쪽 안의 상자에 단 `data-density`(섬)는 쪽 여백을 바꾸지 않는다."
+          "text": "**밀도.** 쪽 여백(`page-pad-*`·`page-gutter`)은 `<html>`과 `.cherrie-page`의 `data-density`만 따른다. 쪽 안의 상자에 단 `data-density`(섬)는 쪽 여백을 바꾸지 않는다."
          }
         ]
        },
@@ -28102,7 +28102,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "**폼 폭.** `FormLayout`은 쪽 틀 안이든 밖이든 놓인 칸의 폭을 그대로 쓴다. 글 끝선(`measure`)에서 왼쪽에 붙어 멈추면 넓은 화면에서 폼 오른쪽만 빈다(아래 「한쪽 빈 상자」). 칸 하나하나의 폭은 필드가 정한다(`ui-field--short` 120 · `ui-field--medium` 240). 폼을 좁게 두려면 읽는 쪽(`read`)의 옆 칸에 도움말·요약을 두거나, 쪽 전체를 가운데 한 열(`data-width=\"narrow\"`)로 둔다."
+          "text": "**폼 폭.** `FormLayout`은 쪽 틀 안이든 밖이든 놓인 칸의 폭을 그대로 쓴다. 글 끝선(`measure`)에서 왼쪽에 붙어 멈추면 넓은 화면에서 폼 오른쪽만 빈다(아래 「한쪽 빈 상자」). 칸 하나하나의 폭은 필드가 정한다(`cherrie-field--short` 120 · `cherrie-field--medium` 240). 폼을 좁게 두려면 읽는 쪽(`read`)의 옆 칸에 도움말·요약을 두거나, 쪽 전체를 가운데 한 열(`data-width=\"narrow\"`)로 둔다."
          }
         ]
        },
@@ -28110,7 +28110,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "**가운데 한 열.** `.ui-page[data-width=\"narrow\"]`는 쪽 머리와 본문을 글 폭(`measure` 680) 한 열에 담고 쪽 안쪽 폭 가운데에 둔다. 한 열 폼·가입 흐름처럼 좁은 내용만 있는 쪽에 단다(커뮤니티 글쓰기, 랜딩 가입, `TemplateForm`). 칸을 억지로 채우지 않고 좌우 여백을 같게 해 1200·1440·2560px에서 균형이 같다. 쪽 제목은 상단 막대 상표와 다른 x에서 시작한다. 옆 칸이 있는 읽는 쪽에는 달지 않는다. 쪽 폭이 `measure`보다 좁으면 한 열이 쪽 폭을 다 쓴다."
+          "text": "**가운데 한 열.** `.cherrie-page[data-width=\"narrow\"]`는 쪽 머리와 본문을 글 폭(`measure` 680) 한 열에 담고 쪽 안쪽 폭 가운데에 둔다. 한 열 폼·가입 흐름처럼 좁은 내용만 있는 쪽에 단다(커뮤니티 글쓰기, 랜딩 가입, `TemplateForm`). 칸을 억지로 채우지 않고 좌우 여백을 같게 해 1200·1440·2560px에서 균형이 같다. 쪽 제목은 상단 막대 상표와 다른 x에서 시작한다. 옆 칸이 있는 읽는 쪽에는 달지 않는다. 쪽 폭이 `measure`보다 좁으면 한 열이 쪽 폭을 다 쓴다."
          }
         ]
        },
@@ -28118,7 +28118,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "**가로 flex 안.** 쪽 틀은 `inline-size` 컨테이너라 안 내용으로 폭을 정하지 못한다. 그래서 `flex: 1 1 auto`로 남는 폭을 받는다. 제품이 짠 가로 flex 줄(사이드바 + 쪽)에 `ui-page`를 놓아도 0 폭이 되지 않는다. 세로 flex 줄 안에서는 쪽 틀이 남는 높이를 받는다."
+          "text": "**가로 flex 안.** 쪽 틀은 `inline-size` 컨테이너라 안 내용으로 폭을 정하지 못한다. 그래서 `flex: 1 1 auto`로 남는 폭을 받는다. 제품이 짠 가로 flex 줄(사이드바 + 쪽)에 `cherrie-page`를 놓아도 0 폭이 되지 않는다. 세로 flex 줄 안에서는 쪽 틀이 남는 높이를 받는다."
          }
         ]
        },
@@ -28126,7 +28126,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "**바닥글.** 쪽 틀(`ui-page`·`ui-page-shell`)을 `body`에 바로 둔 사이트는 `body`가 화면 높이(`min-height: 100dvh`)의 세로 flex 줄이 된다(`page.css`의 `body.ui-root:has(> .ui-page, > .ui-page-shell)`). 쪽 틀이 남는 높이를 받아, 빈 상태·오류처럼 내용이 짧은 쪽에서도 바닥글이 화면 아래에 붙는다. 제품 CSS가 `body`를 다시 세로 flex로 짤 필요가 없다."
+          "text": "**바닥글.** 쪽 틀(`cherrie-page`·`cherrie-page-shell`)을 `body`에 바로 둔 사이트는 `body`가 화면 높이(`min-height: 100dvh`)의 세로 flex 줄이 된다(`page.css`의 `body.cherrie-root:has(> .cherrie-page, > .cherrie-page-shell)`). 쪽 틀이 남는 높이를 받아, 빈 상태·오류처럼 내용이 짧은 쪽에서도 바닥글이 화면 아래에 붙는다. 제품 CSS가 `body`를 다시 세로 flex로 짤 필요가 없다."
          }
         ]
        },
@@ -28181,7 +28181,7 @@ window.SystemData = {
      },
      {
       "t": "p",
-      "text": "`AppShell` 두 칸은 `ui-page-shell`의 문서 사이트(system)와 같은 자리로, `data-width=\"fill\"`을 단 읽는 쪽이다. `fill`이 없으면 1440px `AppShell`에서 본문 272~952(680), 옆 칸 1000~1240이고 옆 칸 오른쪽 168px이 빈다. 쪽 안쪽 폭이 읽는 묶음(본문 680 + `gap-aside` 48 + 옆 칸 240 = 968)보다 넓은 곳(`AppShell`, `ui-page-shell`)에서는 `fill`을 단다. `TopNav` 사이트는 `<html data-width=\"read\">`로 쪽 안쪽 폭을 묶음 폭에 맞춘다."
+      "text": "`AppShell` 두 칸은 `cherrie-page-shell`의 문서 사이트(system)와 같은 자리로, `data-width=\"fill\"`을 단 읽는 쪽이다. `fill`이 없으면 1440px `AppShell`에서 본문 272~952(680), 옆 칸 1000~1240이고 옆 칸 오른쪽 168px이 빈다. 쪽 안쪽 폭이 읽는 묶음(본문 680 + `gap-aside` 48 + 옆 칸 240 = 968)보다 넓은 곳(`AppShell`, `cherrie-page-shell`)에서는 `fill`을 단다. `TopNav` 사이트는 `<html data-width=\"read\">`로 쪽 안쪽 폭을 묶음 폭에 맞춘다."
      },
      {
       "t": "p",
@@ -28202,7 +28202,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "채우는 읽는 쪽(`fill`)은 경계가 968px(본문 `measure` 680 + 48 + 240)이다. 본문 칸에 미리보기·표·예시 틀이 놓이므로 본문 칸이 글 폭보다 좁아지기 전에 목차를 접는다. 1200px 화면의 `AppShell`·`ui-page-shell`은 안쪽 896이라 목차가 접히고 본문이 896이다. 전에는 목차가 옆에 남고 본문이 608이어서, 화면 견본이 600px 미만 규칙으로 쌓여 보였다."
+          "text": "채우는 읽는 쪽(`fill`)은 경계가 968px(본문 `measure` 680 + 48 + 240)이다. 본문 칸에 미리보기·표·예시 틀이 놓이므로 본문 칸이 글 폭보다 좁아지기 전에 목차를 접는다. 1200px 화면의 `AppShell`·`cherrie-page-shell`은 안쪽 896이라 목차가 접히고 본문이 896이다. 전에는 목차가 옆에 남고 본문이 608이어서, 화면 견본이 600px 미만 규칙으로 쌓여 보였다."
          }
         ]
        },
@@ -28210,7 +28210,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "본문 요소는 옆 칸에 들어가지 않는다. 예시 틀 「넓게」(`ui-example[data-width=\"full\"]`)를 고르면 그동안 옆 칸을 좁은 폭처럼 접어 쪽 머리 아래 한 줄로 올린다. 칸 나눔은 그대로라 본문 칸 폭이 바뀌지 않고, 고른 예시만 비워진 옆 칸 자리까지 편다(`Example`). 본문 칸을 넓히면 자동 열 격자의 열 수가 늘어 다른 예시가 좁아진다. 쪽 틀은 옆 칸이 옆에 설 때(쪽 안쪽 896px 이상, `fill`은 968px 이상) 본문 자식에 `--_full-extra`(gap-aside + 옆 칸)와 `--_full-ok: 1`을 준다. 전에는 넓은 예시가 목차 칸까지 펴졌고, 붙어 따라오는 목차가 스크롤하면 그 위에 겹쳤다."
+          "text": "본문 요소는 옆 칸에 들어가지 않는다. 예시 틀 「넓게」(`cherrie-example[data-width=\"full\"]`)를 고르면 그동안 옆 칸을 좁은 폭처럼 접어 쪽 머리 아래 한 줄로 올린다. 칸 나눔은 그대로라 본문 칸 폭이 바뀌지 않고, 고른 예시만 비워진 옆 칸 자리까지 편다(`Example`). 본문 칸을 넓히면 자동 열 격자의 열 수가 늘어 다른 예시가 좁아진다. 쪽 틀은 옆 칸이 옆에 설 때(쪽 안쪽 896px 이상, `fill`은 968px 이상) 본문 자식에 `--_full-extra`(gap-aside + 옆 칸)와 `--_full-ok: 1`을 준다. 전에는 넓은 예시가 목차 칸까지 펴졌고, 붙어 따라오는 목차가 스크롤하면 그 위에 겹쳤다."
          }
         ]
        },
@@ -28218,7 +28218,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "896px(`fill`은 968px)보다 좁으면 옆 칸이 쪽 머리 바로 아래, 본문 위로 온다. 옆 칸 안의 `TableOfContents`는 접힌 한 줄이 된다. 목차가 아닌 옆 칸(글쓴이 소개·태그·관련 글)은 `ui-page__aside--end`를 달아 본문 뒤로 보낸다. 다 읽은 뒤 이어 갈 곳이라 본문 앞에 두면 글이 화면 아래로 밀린다. 접힘은 `ui-page` 컨테이너 쿼리(와 「넓게」 예시)가 정하고, 목차 스크립트는 쪽 틀이나 옆 칸의 폭이 바뀔 때 그 결과(옆 칸의 `--_folded`)를 읽는다."
+          "text": "896px(`fill`은 968px)보다 좁으면 옆 칸이 쪽 머리 바로 아래, 본문 위로 온다. 옆 칸 안의 `TableOfContents`는 접힌 한 줄이 된다. 목차가 아닌 옆 칸(글쓴이 소개·태그·관련 글)은 `cherrie-page__aside--end`를 달아 본문 뒤로 보낸다. 다 읽은 뒤 이어 갈 곳이라 본문 앞에 두면 글이 화면 아래로 밀린다. 접힘은 `cherrie-page` 컨테이너 쿼리(와 「넓게」 예시)가 정하고, 목차 스크립트는 쪽 틀이나 옆 칸의 폭이 바뀔 때 그 결과(옆 칸의 `--_folded`)를 읽는다."
          }
         ]
        },
@@ -28234,7 +28234,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "본문은 `ui-page__body` 하나에 담는다. 절을 쪽 틀에 바로 넣으면 첫 절이 본문 줄이 되어, 목차가 길 때 첫 절과 둘째 절 사이가 벌어진다. 앱 틀 안에서는 목차가 본문 위 여백(`page-pad-top`) 높이에 멈추고, 목차의 스크롤 상자는 앱 틀 본문이다."
+          "text": "본문은 `cherrie-page__body` 하나에 담는다. 절을 쪽 틀에 바로 넣으면 첫 절이 본문 줄이 되어, 목차가 길 때 첫 절과 둘째 절 사이가 벌어진다. 앱 틀 안에서는 목차가 본문 위 여백(`page-pad-top`) 높이에 멈추고, 목차의 스크롤 상자는 앱 틀 본문이다."
          }
         ]
        },
@@ -28265,7 +28265,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "`ui-band`는 화면 폭 전체를 쓰는 가로 구역이다. 안쪽 위아래 여백은 `band-pad`(`compact` 48 · `regular` 64 · `spacious` 96, 768px 미만 32·48·64)다. 좌우는 쪽 틀과 같은 식이라 띠 안의 내용이 `content-max` 안에 놓인다."
+          "text": "`cherrie-band`는 화면 폭 전체를 쓰는 가로 구역이다. 안쪽 위아래 여백은 `band-pad`(`compact` 48 · `regular` 64 · `spacious` 96, 768px 미만 32·48·64)다. 좌우는 쪽 틀과 같은 식이라 띠 안의 내용이 `content-max` 안에 놓인다."
          }
         ]
        },
@@ -28273,7 +28273,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "띠 제목 묶음은 `ui-page-header`를 쓴다. 제목이 `heading-page`(`spacious` 36)라 띠 소개 문단(`copy-lead`, `spacious` 17)과 2배 넘게 차이 난다. 띠 제목 묶음 ↔ 띠 내용은 `gap-section`이다."
+          "text": "띠 제목 묶음은 `cherrie-page-header`를 쓴다. 제목이 `heading-page`(`spacious` 36)라 띠 소개 문단(`copy-lead`, `spacious` 17)과 2배 넘게 차이 난다. 띠 제목 묶음 ↔ 띠 내용은 `gap-section`이다."
          }
         ]
        },
@@ -28281,7 +28281,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "**바탕이 같은 띠가 이어지면 둘째 띠의 위 여백을 접는다.** 내용 사이가 `band-pad` 한 번이다. 바탕이 바뀌는 띠(`ui-band--subtle`, 바탕 `bg-subtle`)에서만 위아래 여백을 모두 둔다."
+          "text": "**바탕이 같은 띠가 이어지면 둘째 띠의 위 여백을 접는다.** 내용 사이가 `band-pad` 한 번이다. 바탕이 바뀌는 띠(`cherrie-band--subtle`, 바탕 `bg-subtle`)에서만 위아래 여백을 모두 둔다."
          }
         ]
        },
@@ -28289,7 +28289,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "바탕이 바뀌는 띠(`ui-band--subtle`)는 위아래 선(`border`)을 긋는다. 밝음에서 `bg`와 `bg-subtle`의 차이가 옅어서다. 이어진 회색 띠 사이에는 선을 한 번만 긋는다."
+          "text": "바탕이 바뀌는 띠(`cherrie-band--subtle`)는 위아래 선(`border`)을 긋는다. 밝음에서 `bg`와 `bg-subtle`의 차이가 옅어서다. 이어진 회색 띠 사이에는 선을 한 번만 긋는다."
          }
         ]
        },
@@ -28297,7 +28297,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "`ui-band--plain-narrow`를 `ui-band--subtle`에 함께 달면 600px 미만에서 띠 바탕이 `bg`, 선이 `border-subtle`이 된다. 띠 안의 움푹한 판(`surface-sunken`)이 좁은 폭에서 화면 끝까지 붙는 띠에 단다. 달지 않으면 회색 띠 위에 회색 판이 두 겹으로 겹친다."
+          "text": "`cherrie-band--plain-narrow`를 `cherrie-band--subtle`에 함께 달면 600px 미만에서 띠 바탕이 `bg`, 선이 `border-subtle`이 된다. 띠 안의 움푹한 판(`surface-sunken`)이 좁은 폭에서 화면 끝까지 붙는 띠에 단다. 달지 않으면 회색 띠 위에 회색 판이 두 겹으로 겹친다."
          }
         ]
        },
@@ -29123,11 +29123,11 @@ window.SystemData = {
      },
      {
       "name": "역할 건너뛰기",
-      "text": "`gap`·`padding`·`margin`이 `--space-16` 이상을 직접 읽는다. 줄에 `/* spacing: 이유 */`가 있으면 뺀다"
+      "text": "`gap`·`padding`·`margin`이 `--cherrie-space-16` 이상을 직접 읽는다. 줄에 `/* spacing: 이유 */`가 있으면 뺀다"
      },
      {
       "name": "숫자 변형",
-      "text": "마크업이 `ui-stack--16` 이상, `ui-grid--gap-16` 이상을 쓴다. `ui-cluster`의 숫자 변형은 뺀다 — 글자 단추·글자 링크 줄은 밀도와 관계없이 16이라 `ui-cluster--16`을 쓴다"
+      "text": "마크업이 `cherrie-stack--16` 이상, `cherrie-grid--gap-16` 이상을 쓴다. `cherrie-cluster`의 숫자 변형은 뺀다 — 글자 단추·글자 링크 줄은 밀도와 관계없이 16이라 `cherrie-cluster--16`을 쓴다"
      },
      {
       "name": "역할 토큰 덮기",
@@ -29135,11 +29135,11 @@ window.SystemData = {
      },
      {
       "name": "작은 변형",
-      "text": "`compact` 사이트의 마크업에 `ui-btn--sm`·`ui-table--compact`·`ui-card--compact`가 있다"
+      "text": "`compact` 사이트의 마크업에 `cherrie-btn--sm`·`cherrie-table--compact`·`cherrie-card--compact`가 있다"
      },
      {
       "name": "옛 쪽 여백",
-      "text": "쪽 틀(`ui-page`) 이전의 이름 `--page-bottom`을 선언한다. 쪽 틀로 옮긴 뒤 지울 선언이다"
+      "text": "쪽 틀(`cherrie-page`) 이전의 이름 `--cherrie-page-bottom`을 선언한다. 쪽 틀로 옮긴 뒤 지울 선언이다"
      }
     ]
    },
@@ -29148,14 +29148,14 @@ window.SystemData = {
      "component": "Table",
      "name": "밀도 세 단계",
      "title": "밀도 세 단계",
-     "note": "한 줄 행은 글자·행 안 단추·배지·아바타·선택 칸·작은 아이콘 단추(ui-btn--sm)가 든 행 모두 row-h(33 · 45 · 55px)다. 보조 줄이 있는 행은 pad-row-block 여백으로 49 · 61 · 71px다. 줄이 감기는 설명 칸도 pad-row-block 여백을 지켜 글자가 행 선에 닿지 않는다. 첫 칸·끝 칸 여백은 pad-box-inline 이다",
-     "source": "<div class=\"ui-stack ui-stack--32\">\n  <section data-density=\"compact\" aria-label=\"표 compact\" class=\"ui-stack ui-stack--8\">\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">팀원 (compact)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"ui-table__primary\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\">상태</th>\n            <th scope=\"col\" class=\"ui-table__num\">프로젝트</th>\n            <th scope=\"col\" class=\"ui-table__actions\"><span class=\"ui-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td class=\"ui-table__nowrap\">편집자</td>\n            <td><span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>활성</span></td>\n            <td class=\"ui-table__num\">12</td>\n            <td class=\"ui-table__actions\"></td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td class=\"ui-table__nowrap\">편집자</td>\n            <td><span class=\"ui-badge\"><span class=\"ui-badge__dot\"></span>초대 만료</span></td>\n            <td class=\"ui-table__num\">3</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--secondary\">초대 다시 보내기</button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">이도윤</td>\n            <td class=\"ui-table__nowrap\">관리자</td>\n            <td><span class=\"ui-badge ui-badge--warning\"><span class=\"ui-badge__dot\"></span>초대 대기</span></td>\n            <td class=\"ui-table__num\">7</td>\n            <td class=\"ui-table__actions\"></td>\n          </tr>\n          <tr>\n            <td><span class=\"ui-table__primary\">정민호</span><span class=\"ui-table__sub\">minho.jung@example.com</span></td>\n            <td class=\"ui-table__nowrap\">보기 전용</td>\n            <td><span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>활성</span></td>\n            <td class=\"ui-table__num\">0</td>\n            <td class=\"ui-table__actions\"></td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">최유진</td>\n            <td class=\"ui-table__nowrap\">편집자</td>\n            <td><span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>활성</span></td>\n            <td class=\"ui-table__num\">5</td>\n            <td class=\"ui-table__actions\"></td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">선택 칸과 행 동작 (compact)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"ui-table__select\"><span class=\"ui-sr-only\">선택</span></th>\n            <th scope=\"col\"><span class=\"ui-sr-only\">사진</span></th>\n            <th scope=\"col\" class=\"ui-table__primary\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\" class=\"ui-table__actions\"><span class=\"ui-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"김하늘 선택 (compact)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td><span class=\"ui-avatar ui-avatar--sm\" aria-hidden=\"true\">김</span></td>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td class=\"ui-table__nowrap\">편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"김하늘 더보기 (compact)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"박서준 선택 (compact)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td><span class=\"ui-avatar ui-avatar--sm\" aria-hidden=\"true\">박</span></td>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td class=\"ui-table__nowrap\">편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"박서준 더보기 (compact)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap ui-table-wrap--stack\">\n      <table class=\"ui-table ui-table--stack\">\n        <caption class=\"ui-sr-only\">표 변형 (compact)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">변형</th>\n            <th scope=\"col\">하는 일</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__nowrap\" data-narrow=\"title\"><code>ui-table--single</code></td>\n            <td data-narrow=\"block\" data-label=\"하는 일\">보조 줄(<code>ui-table__sub</code>)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__nowrap\" data-narrow=\"title\"><code>ui-table--compact</code></td>\n            <td data-narrow=\"block\" data-label=\"하는 일\">이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </section>\n  <section data-density=\"regular\" aria-label=\"표 regular\" class=\"ui-stack ui-stack--8\">\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">팀원 (regular)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"ui-table__primary\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\">상태</th>\n            <th scope=\"col\" class=\"ui-table__num\">프로젝트</th>\n            <th scope=\"col\" class=\"ui-table__actions\"><span class=\"ui-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td class=\"ui-table__nowrap\">편집자</td>\n            <td><span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>활성</span></td>\n            <td class=\"ui-table__num\">12</td>\n            <td class=\"ui-table__actions\"></td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td class=\"ui-table__nowrap\">편집자</td>\n            <td><span class=\"ui-badge\"><span class=\"ui-badge__dot\"></span>초대 만료</span></td>\n            <td class=\"ui-table__num\">3</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--secondary\">초대 다시 보내기</button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">이도윤</td>\n            <td class=\"ui-table__nowrap\">관리자</td>\n            <td><span class=\"ui-badge ui-badge--warning\"><span class=\"ui-badge__dot\"></span>초대 대기</span></td>\n            <td class=\"ui-table__num\">7</td>\n            <td class=\"ui-table__actions\"></td>\n          </tr>\n          <tr>\n            <td><span class=\"ui-table__primary\">정민호</span><span class=\"ui-table__sub\">minho.jung@example.com</span></td>\n            <td class=\"ui-table__nowrap\">보기 전용</td>\n            <td><span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>활성</span></td>\n            <td class=\"ui-table__num\">0</td>\n            <td class=\"ui-table__actions\"></td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">최유진</td>\n            <td class=\"ui-table__nowrap\">편집자</td>\n            <td><span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>활성</span></td>\n            <td class=\"ui-table__num\">5</td>\n            <td class=\"ui-table__actions\"></td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">선택 칸과 행 동작 (regular)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"ui-table__select\"><span class=\"ui-sr-only\">선택</span></th>\n            <th scope=\"col\"><span class=\"ui-sr-only\">사진</span></th>\n            <th scope=\"col\" class=\"ui-table__primary\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\" class=\"ui-table__actions\"><span class=\"ui-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"김하늘 선택 (regular)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td><span class=\"ui-avatar ui-avatar--sm\" aria-hidden=\"true\">김</span></td>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td class=\"ui-table__nowrap\">편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"김하늘 더보기 (regular)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"박서준 선택 (regular)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td><span class=\"ui-avatar ui-avatar--sm\" aria-hidden=\"true\">박</span></td>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td class=\"ui-table__nowrap\">편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"박서준 더보기 (regular)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap ui-table-wrap--stack\">\n      <table class=\"ui-table ui-table--stack\">\n        <caption class=\"ui-sr-only\">표 변형 (regular)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">변형</th>\n            <th scope=\"col\">하는 일</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__nowrap\" data-narrow=\"title\"><code>ui-table--single</code></td>\n            <td data-narrow=\"block\" data-label=\"하는 일\">보조 줄(<code>ui-table__sub</code>)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__nowrap\" data-narrow=\"title\"><code>ui-table--compact</code></td>\n            <td data-narrow=\"block\" data-label=\"하는 일\">이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"표 spacious\" class=\"ui-stack ui-stack--8\">\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">팀원 (spacious)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"ui-table__primary\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\">상태</th>\n            <th scope=\"col\" class=\"ui-table__num\">프로젝트</th>\n            <th scope=\"col\" class=\"ui-table__actions\"><span class=\"ui-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td class=\"ui-table__nowrap\">편집자</td>\n            <td><span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>활성</span></td>\n            <td class=\"ui-table__num\">12</td>\n            <td class=\"ui-table__actions\"></td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td class=\"ui-table__nowrap\">편집자</td>\n            <td><span class=\"ui-badge\"><span class=\"ui-badge__dot\"></span>초대 만료</span></td>\n            <td class=\"ui-table__num\">3</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--secondary\">초대 다시 보내기</button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">이도윤</td>\n            <td class=\"ui-table__nowrap\">관리자</td>\n            <td><span class=\"ui-badge ui-badge--warning\"><span class=\"ui-badge__dot\"></span>초대 대기</span></td>\n            <td class=\"ui-table__num\">7</td>\n            <td class=\"ui-table__actions\"></td>\n          </tr>\n          <tr>\n            <td><span class=\"ui-table__primary\">정민호</span><span class=\"ui-table__sub\">minho.jung@example.com</span></td>\n            <td class=\"ui-table__nowrap\">보기 전용</td>\n            <td><span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>활성</span></td>\n            <td class=\"ui-table__num\">0</td>\n            <td class=\"ui-table__actions\"></td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">최유진</td>\n            <td class=\"ui-table__nowrap\">편집자</td>\n            <td><span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>활성</span></td>\n            <td class=\"ui-table__num\">5</td>\n            <td class=\"ui-table__actions\"></td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">선택 칸과 행 동작 (spacious)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"ui-table__select\"><span class=\"ui-sr-only\">선택</span></th>\n            <th scope=\"col\"><span class=\"ui-sr-only\">사진</span></th>\n            <th scope=\"col\" class=\"ui-table__primary\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\" class=\"ui-table__actions\"><span class=\"ui-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"김하늘 선택 (spacious)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td><span class=\"ui-avatar ui-avatar--sm\" aria-hidden=\"true\">김</span></td>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td class=\"ui-table__nowrap\">편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"김하늘 더보기 (spacious)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"박서준 선택 (spacious)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td><span class=\"ui-avatar ui-avatar--sm\" aria-hidden=\"true\">박</span></td>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td class=\"ui-table__nowrap\">편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"박서준 더보기 (spacious)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap ui-table-wrap--stack\">\n      <table class=\"ui-table ui-table--stack\">\n        <caption class=\"ui-sr-only\">표 변형 (spacious)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">변형</th>\n            <th scope=\"col\">하는 일</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__nowrap\" data-narrow=\"title\"><code>ui-table--single</code></td>\n            <td data-narrow=\"block\" data-label=\"하는 일\">보조 줄(<code>ui-table__sub</code>)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__nowrap\" data-narrow=\"title\"><code>ui-table--compact</code></td>\n            <td data-narrow=\"block\" data-label=\"하는 일\">이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </section>\n</div>",
+     "note": "한 줄 행은 글자·행 안 단추·배지·아바타·선택 칸·작은 아이콘 단추(cherrie-btn--sm)가 든 행 모두 row-h(33 · 45 · 55px)다. 보조 줄이 있는 행은 pad-row-block 여백으로 49 · 61 · 71px다. 줄이 감기는 설명 칸도 pad-row-block 여백을 지켜 글자가 행 선에 닿지 않는다. 첫 칸·끝 칸 여백은 pad-box-inline 이다",
+     "source": "<div class=\"cherrie-stack cherrie-stack--32\">\n  <section data-density=\"compact\" aria-label=\"표 compact\" class=\"cherrie-stack cherrie-stack--8\">\n    <div class=\"cherrie-table-wrap\">\n      <table class=\"cherrie-table\">\n        <caption class=\"cherrie-sr-only\">팀원 (compact)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"cherrie-table__primary\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\">상태</th>\n            <th scope=\"col\" class=\"cherrie-table__num\">프로젝트</th>\n            <th scope=\"col\" class=\"cherrie-table__actions\"><span class=\"cherrie-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"cherrie-table__primary\">김하늘</td>\n            <td class=\"cherrie-table__nowrap\">편집자</td>\n            <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n            <td class=\"cherrie-table__num\">12</td>\n            <td class=\"cherrie-table__actions\"></td>\n          </tr>\n          <tr>\n            <td class=\"cherrie-table__primary\">박서준</td>\n            <td class=\"cherrie-table__nowrap\">편집자</td>\n            <td><span class=\"cherrie-badge\"><span class=\"cherrie-badge__dot\"></span>초대 만료</span></td>\n            <td class=\"cherrie-table__num\">3</td>\n            <td class=\"cherrie-table__actions\">\n              <button type=\"button\" class=\"cherrie-btn cherrie-btn--secondary\">초대 다시 보내기</button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"cherrie-table__primary\">이도윤</td>\n            <td class=\"cherrie-table__nowrap\">관리자</td>\n            <td><span class=\"cherrie-badge cherrie-badge--warning\"><span class=\"cherrie-badge__dot\"></span>초대 대기</span></td>\n            <td class=\"cherrie-table__num\">7</td>\n            <td class=\"cherrie-table__actions\"></td>\n          </tr>\n          <tr>\n            <td><span class=\"cherrie-table__primary\">정민호</span><span class=\"cherrie-table__sub\">minho.jung@example.com</span></td>\n            <td class=\"cherrie-table__nowrap\">보기 전용</td>\n            <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n            <td class=\"cherrie-table__num\">0</td>\n            <td class=\"cherrie-table__actions\"></td>\n          </tr>\n          <tr>\n            <td class=\"cherrie-table__primary\">최유진</td>\n            <td class=\"cherrie-table__nowrap\">편집자</td>\n            <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n            <td class=\"cherrie-table__num\">5</td>\n            <td class=\"cherrie-table__actions\"></td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"cherrie-table-wrap\">\n      <table class=\"cherrie-table\">\n        <caption class=\"cherrie-sr-only\">선택 칸과 행 동작 (compact)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"cherrie-table__select\"><span class=\"cherrie-sr-only\">선택</span></th>\n            <th scope=\"col\"><span class=\"cherrie-sr-only\">사진</span></th>\n            <th scope=\"col\" class=\"cherrie-table__primary\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\" class=\"cherrie-table__actions\"><span class=\"cherrie-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"cherrie-table__select\">\n              <label class=\"cherrie-check\">\n                <input type=\"checkbox\" aria-label=\"김하늘 선택 (compact)\">\n                <span class=\"cherrie-check__box\">\n                  <svg class=\"cherrie-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"cherrie-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td><span class=\"cherrie-avatar cherrie-avatar--sm\" aria-hidden=\"true\">김</span></td>\n            <td class=\"cherrie-table__primary\">김하늘</td>\n            <td class=\"cherrie-table__nowrap\">편집자</td>\n            <td class=\"cherrie-table__actions\">\n              <button type=\"button\" class=\"cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm\" aria-label=\"김하늘 더보기 (compact)\"><i class=\"cherrie-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"cherrie-table__select\">\n              <label class=\"cherrie-check\">\n                <input type=\"checkbox\" aria-label=\"박서준 선택 (compact)\">\n                <span class=\"cherrie-check__box\">\n                  <svg class=\"cherrie-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"cherrie-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td><span class=\"cherrie-avatar cherrie-avatar--sm\" aria-hidden=\"true\">박</span></td>\n            <td class=\"cherrie-table__primary\">박서준</td>\n            <td class=\"cherrie-table__nowrap\">편집자</td>\n            <td class=\"cherrie-table__actions\">\n              <button type=\"button\" class=\"cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm\" aria-label=\"박서준 더보기 (compact)\"><i class=\"cherrie-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"cherrie-table-wrap cherrie-table-wrap--stack\">\n      <table class=\"cherrie-table cherrie-table--stack\">\n        <caption class=\"cherrie-sr-only\">표 변형 (compact)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">변형</th>\n            <th scope=\"col\">하는 일</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"cherrie-table__nowrap\" data-narrow=\"title\"><code>cherrie-table--single</code></td>\n            <td data-narrow=\"block\" data-label=\"하는 일\">보조 줄(<code>cherrie-table__sub</code>)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>\n          </tr>\n          <tr>\n            <td class=\"cherrie-table__nowrap\" data-narrow=\"title\"><code>cherrie-table--compact</code></td>\n            <td data-narrow=\"block\" data-label=\"하는 일\">이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </section>\n  <section data-density=\"regular\" aria-label=\"표 regular\" class=\"cherrie-stack cherrie-stack--8\">\n    <div class=\"cherrie-table-wrap\">\n      <table class=\"cherrie-table\">\n        <caption class=\"cherrie-sr-only\">팀원 (regular)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"cherrie-table__primary\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\">상태</th>\n            <th scope=\"col\" class=\"cherrie-table__num\">프로젝트</th>\n            <th scope=\"col\" class=\"cherrie-table__actions\"><span class=\"cherrie-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"cherrie-table__primary\">김하늘</td>\n            <td class=\"cherrie-table__nowrap\">편집자</td>\n            <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n            <td class=\"cherrie-table__num\">12</td>\n            <td class=\"cherrie-table__actions\"></td>\n          </tr>\n          <tr>\n            <td class=\"cherrie-table__primary\">박서준</td>\n            <td class=\"cherrie-table__nowrap\">편집자</td>\n            <td><span class=\"cherrie-badge\"><span class=\"cherrie-badge__dot\"></span>초대 만료</span></td>\n            <td class=\"cherrie-table__num\">3</td>\n            <td class=\"cherrie-table__actions\">\n              <button type=\"button\" class=\"cherrie-btn cherrie-btn--secondary\">초대 다시 보내기</button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"cherrie-table__primary\">이도윤</td>\n            <td class=\"cherrie-table__nowrap\">관리자</td>\n            <td><span class=\"cherrie-badge cherrie-badge--warning\"><span class=\"cherrie-badge__dot\"></span>초대 대기</span></td>\n            <td class=\"cherrie-table__num\">7</td>\n            <td class=\"cherrie-table__actions\"></td>\n          </tr>\n          <tr>\n            <td><span class=\"cherrie-table__primary\">정민호</span><span class=\"cherrie-table__sub\">minho.jung@example.com</span></td>\n            <td class=\"cherrie-table__nowrap\">보기 전용</td>\n            <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n            <td class=\"cherrie-table__num\">0</td>\n            <td class=\"cherrie-table__actions\"></td>\n          </tr>\n          <tr>\n            <td class=\"cherrie-table__primary\">최유진</td>\n            <td class=\"cherrie-table__nowrap\">편집자</td>\n            <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n            <td class=\"cherrie-table__num\">5</td>\n            <td class=\"cherrie-table__actions\"></td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"cherrie-table-wrap\">\n      <table class=\"cherrie-table\">\n        <caption class=\"cherrie-sr-only\">선택 칸과 행 동작 (regular)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"cherrie-table__select\"><span class=\"cherrie-sr-only\">선택</span></th>\n            <th scope=\"col\"><span class=\"cherrie-sr-only\">사진</span></th>\n            <th scope=\"col\" class=\"cherrie-table__primary\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\" class=\"cherrie-table__actions\"><span class=\"cherrie-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"cherrie-table__select\">\n              <label class=\"cherrie-check\">\n                <input type=\"checkbox\" aria-label=\"김하늘 선택 (regular)\">\n                <span class=\"cherrie-check__box\">\n                  <svg class=\"cherrie-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"cherrie-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td><span class=\"cherrie-avatar cherrie-avatar--sm\" aria-hidden=\"true\">김</span></td>\n            <td class=\"cherrie-table__primary\">김하늘</td>\n            <td class=\"cherrie-table__nowrap\">편집자</td>\n            <td class=\"cherrie-table__actions\">\n              <button type=\"button\" class=\"cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm\" aria-label=\"김하늘 더보기 (regular)\"><i class=\"cherrie-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"cherrie-table__select\">\n              <label class=\"cherrie-check\">\n                <input type=\"checkbox\" aria-label=\"박서준 선택 (regular)\">\n                <span class=\"cherrie-check__box\">\n                  <svg class=\"cherrie-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"cherrie-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td><span class=\"cherrie-avatar cherrie-avatar--sm\" aria-hidden=\"true\">박</span></td>\n            <td class=\"cherrie-table__primary\">박서준</td>\n            <td class=\"cherrie-table__nowrap\">편집자</td>\n            <td class=\"cherrie-table__actions\">\n              <button type=\"button\" class=\"cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm\" aria-label=\"박서준 더보기 (regular)\"><i class=\"cherrie-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"cherrie-table-wrap cherrie-table-wrap--stack\">\n      <table class=\"cherrie-table cherrie-table--stack\">\n        <caption class=\"cherrie-sr-only\">표 변형 (regular)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">변형</th>\n            <th scope=\"col\">하는 일</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"cherrie-table__nowrap\" data-narrow=\"title\"><code>cherrie-table--single</code></td>\n            <td data-narrow=\"block\" data-label=\"하는 일\">보조 줄(<code>cherrie-table__sub</code>)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>\n          </tr>\n          <tr>\n            <td class=\"cherrie-table__nowrap\" data-narrow=\"title\"><code>cherrie-table--compact</code></td>\n            <td data-narrow=\"block\" data-label=\"하는 일\">이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"표 spacious\" class=\"cherrie-stack cherrie-stack--8\">\n    <div class=\"cherrie-table-wrap\">\n      <table class=\"cherrie-table\">\n        <caption class=\"cherrie-sr-only\">팀원 (spacious)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"cherrie-table__primary\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\">상태</th>\n            <th scope=\"col\" class=\"cherrie-table__num\">프로젝트</th>\n            <th scope=\"col\" class=\"cherrie-table__actions\"><span class=\"cherrie-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"cherrie-table__primary\">김하늘</td>\n            <td class=\"cherrie-table__nowrap\">편집자</td>\n            <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n            <td class=\"cherrie-table__num\">12</td>\n            <td class=\"cherrie-table__actions\"></td>\n          </tr>\n          <tr>\n            <td class=\"cherrie-table__primary\">박서준</td>\n            <td class=\"cherrie-table__nowrap\">편집자</td>\n            <td><span class=\"cherrie-badge\"><span class=\"cherrie-badge__dot\"></span>초대 만료</span></td>\n            <td class=\"cherrie-table__num\">3</td>\n            <td class=\"cherrie-table__actions\">\n              <button type=\"button\" class=\"cherrie-btn cherrie-btn--secondary\">초대 다시 보내기</button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"cherrie-table__primary\">이도윤</td>\n            <td class=\"cherrie-table__nowrap\">관리자</td>\n            <td><span class=\"cherrie-badge cherrie-badge--warning\"><span class=\"cherrie-badge__dot\"></span>초대 대기</span></td>\n            <td class=\"cherrie-table__num\">7</td>\n            <td class=\"cherrie-table__actions\"></td>\n          </tr>\n          <tr>\n            <td><span class=\"cherrie-table__primary\">정민호</span><span class=\"cherrie-table__sub\">minho.jung@example.com</span></td>\n            <td class=\"cherrie-table__nowrap\">보기 전용</td>\n            <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n            <td class=\"cherrie-table__num\">0</td>\n            <td class=\"cherrie-table__actions\"></td>\n          </tr>\n          <tr>\n            <td class=\"cherrie-table__primary\">최유진</td>\n            <td class=\"cherrie-table__nowrap\">편집자</td>\n            <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n            <td class=\"cherrie-table__num\">5</td>\n            <td class=\"cherrie-table__actions\"></td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"cherrie-table-wrap\">\n      <table class=\"cherrie-table\">\n        <caption class=\"cherrie-sr-only\">선택 칸과 행 동작 (spacious)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"cherrie-table__select\"><span class=\"cherrie-sr-only\">선택</span></th>\n            <th scope=\"col\"><span class=\"cherrie-sr-only\">사진</span></th>\n            <th scope=\"col\" class=\"cherrie-table__primary\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\" class=\"cherrie-table__actions\"><span class=\"cherrie-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"cherrie-table__select\">\n              <label class=\"cherrie-check\">\n                <input type=\"checkbox\" aria-label=\"김하늘 선택 (spacious)\">\n                <span class=\"cherrie-check__box\">\n                  <svg class=\"cherrie-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"cherrie-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td><span class=\"cherrie-avatar cherrie-avatar--sm\" aria-hidden=\"true\">김</span></td>\n            <td class=\"cherrie-table__primary\">김하늘</td>\n            <td class=\"cherrie-table__nowrap\">편집자</td>\n            <td class=\"cherrie-table__actions\">\n              <button type=\"button\" class=\"cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm\" aria-label=\"김하늘 더보기 (spacious)\"><i class=\"cherrie-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"cherrie-table__select\">\n              <label class=\"cherrie-check\">\n                <input type=\"checkbox\" aria-label=\"박서준 선택 (spacious)\">\n                <span class=\"cherrie-check__box\">\n                  <svg class=\"cherrie-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"cherrie-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td><span class=\"cherrie-avatar cherrie-avatar--sm\" aria-hidden=\"true\">박</span></td>\n            <td class=\"cherrie-table__primary\">박서준</td>\n            <td class=\"cherrie-table__nowrap\">편집자</td>\n            <td class=\"cherrie-table__actions\">\n              <button type=\"button\" class=\"cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm\" aria-label=\"박서준 더보기 (spacious)\"><i class=\"cherrie-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"cherrie-table-wrap cherrie-table-wrap--stack\">\n      <table class=\"cherrie-table cherrie-table--stack\">\n        <caption class=\"cherrie-sr-only\">표 변형 (spacious)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">변형</th>\n            <th scope=\"col\">하는 일</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"cherrie-table__nowrap\" data-narrow=\"title\"><code>cherrie-table--single</code></td>\n            <td data-narrow=\"block\" data-label=\"하는 일\">보조 줄(<code>cherrie-table__sub</code>)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>\n          </tr>\n          <tr>\n            <td class=\"cherrie-table__nowrap\" data-narrow=\"title\"><code>cherrie-table--compact</code></td>\n            <td data-narrow=\"block\" data-label=\"하는 일\">이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </section>\n</div>",
      "shape": {
       "classes": [
-       "ui-table-wrap",
-       "ui-table",
-       "ui-table-wrap--stack",
-       "ui-table--stack"
+       "cherrie-table-wrap",
+       "cherrie-table",
+       "cherrie-table-wrap--stack",
+       "cherrie-table--stack"
       ],
       "attrs": [
        "data-narrow=\"title\" · data-narrow=\"block\"",
@@ -29167,11 +29167,11 @@ window.SystemData = {
      "component": "DataTable",
      "name": "밀도 세 단계",
      "title": "밀도 세 단계",
-     "note": "표 행이 밀도를 따른다(33 · 45 · 55px). 도구 막대의 찾기 칸·거르기 칩·행 높이 탭·단추는 크기 변형 없이도 세 밀도 모두 32px이고, 손가락 화면·600px 미만에서 44px다. 도구 막대 밖의 분할 선택(ui-segmented)은 control-h(32 · 40 · 40)를 따른다. 「한 줄 · 기본 · 넉넉」 탭은 그 탭이 든 표 하나만 바꾼다",
-     "source": "<div class=\"ui-stack ui-stack--32\">\n  <section data-density=\"compact\" aria-label=\"데이터 표 compact\" class=\"ui-stack ui-stack--8\">\n    <div class=\"ui-segmented\" data-ui=\"segmented\" style=\"justify-self:start\" role=\"radiogroup\" aria-label=\"상태로 보기 (compact)\">\n      <span class=\"ui-segmented__thumb\" aria-hidden=\"true\"></span>\n      <label class=\"ui-segmented__item\">\n        <input class=\"ui-segmented__input\" type=\"radio\" name=\"dt-status-compact\" value=\"모두\" checked>\n        <span>모두</span>\n      </label>\n      <label class=\"ui-segmented__item\">\n        <input class=\"ui-segmented__input\" type=\"radio\" name=\"dt-status-compact\" value=\"활성\">\n        <span>활성</span>\n      </label>\n      <label class=\"ui-segmented__item\">\n        <input class=\"ui-segmented__input\" type=\"radio\" name=\"dt-status-compact\" value=\"초대 대기\">\n        <span>초대 대기</span>\n      </label>\n    </div>\n    <div class=\"ui-datatable\" data-ui=\"datatable\">\n      <div class=\"ui-datatable__head\">\n        <div class=\"ui-datatable__toolbar\">\n          <div class=\"ui-input-wrap ui-datatable__search\">\n            <i class=\"ui-icon\" data-icon=\"magnifying-glass\"></i>\n            <input class=\"ui-input\" type=\"search\" data-dt=\"search\" placeholder=\"이름·이메일로 찾기\" aria-label=\"팀원 검색 (compact)\">\n          </div>\n          <div class=\"ui-datatable__filters\" role=\"group\" aria-label=\"역할로 거르기 (compact)\">\n            <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"관리자\">관리자</button>\n            <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"편집자\">편집자</button>\n          </div>\n          <div class=\"ui-datatable__tools\">\n            <div class=\"ui-tabs ui-tabs--segmented\" data-ui=\"tabs\">\n              <div class=\"ui-tabs__list\" role=\"tablist\" aria-label=\"행 높이 (compact)\">\n                <button type=\"button\" class=\"ui-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"single\">한 줄</button>\n                <button type=\"button\" class=\"ui-tabs__tab\" role=\"tab\" aria-selected=\"true\" data-rows=\"default\">기본</button>\n                <button type=\"button\" class=\"ui-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"comfortable\">넉넉</button>\n              </div>\n            </div>\n            <button type=\"button\" class=\"ui-btn ui-btn--primary\">팀원 초대</button>\n          </div>\n        </div>\n      </div>\n      <div class=\"ui-table-wrap\">\n        <table class=\"ui-table\">\n          <caption class=\"ui-sr-only\">팀원 목록 (compact)</caption>\n          <thead>\n            <tr>\n              <th scope=\"col\" class=\"ui-table__primary\" data-narrow=\"title\">이름</th>\n              <th scope=\"col\" data-narrow=\"meta\">역할</th>\n              <th scope=\"col\" data-narrow=\"meta\">상태</th>\n              <th scope=\"col\" class=\"ui-table__num\" data-col=\"projects\" data-narrow=\"meta\">프로젝트</th>\n              <th scope=\"col\" class=\"ui-table__actions\" data-narrow=\"end\"><span class=\"ui-sr-only\">동작</span></th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr data-key=\"member-1\">\n              <td class=\"ui-table__primary\">김하늘</td>\n              <td class=\"ui-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>활성</span></td>\n              <td class=\"ui-table__num\">12</td>\n              <td class=\"ui-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-2\">\n              <td class=\"ui-table__primary\">박서준</td>\n              <td class=\"ui-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"ui-badge\"><span class=\"ui-badge__dot\"></span>초대 만료</span></td>\n              <td class=\"ui-table__num\">3</td>\n              <td class=\"ui-table__actions\">\n                <button type=\"button\" class=\"ui-btn ui-btn--secondary\">초대 다시 보내기</button>\n              </td>\n            </tr>\n            <tr data-key=\"member-3\">\n              <td class=\"ui-table__primary\">이도윤</td>\n              <td class=\"ui-table__nowrap\" data-col=\"role\" data-value=\"관리자\">관리자</td>\n              <td><span class=\"ui-badge ui-badge--warning\"><span class=\"ui-badge__dot\"></span>초대 대기</span></td>\n              <td class=\"ui-table__num\">7</td>\n              <td class=\"ui-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-4\">\n              <td><span class=\"ui-table__primary\">정민호</span><span class=\"ui-table__sub\">minho.jung@example.com</span></td>\n              <td class=\"ui-table__nowrap\" data-col=\"role\" data-value=\"보기 전용\">보기 전용</td>\n              <td><span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>활성</span></td>\n              <td class=\"ui-table__num\">0</td>\n              <td class=\"ui-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-5\">\n              <td class=\"ui-table__primary\">최유진</td>\n              <td class=\"ui-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>활성</span></td>\n              <td class=\"ui-table__num\">5</td>\n              <td class=\"ui-table__actions\"></td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n  </section>\n  <section data-density=\"regular\" aria-label=\"데이터 표 regular\" class=\"ui-stack ui-stack--8\">\n    <div class=\"ui-segmented\" data-ui=\"segmented\" style=\"justify-self:start\" role=\"radiogroup\" aria-label=\"상태로 보기 (regular)\">\n      <span class=\"ui-segmented__thumb\" aria-hidden=\"true\"></span>\n      <label class=\"ui-segmented__item\">\n        <input class=\"ui-segmented__input\" type=\"radio\" name=\"dt-status-regular\" value=\"모두\" checked>\n        <span>모두</span>\n      </label>\n      <label class=\"ui-segmented__item\">\n        <input class=\"ui-segmented__input\" type=\"radio\" name=\"dt-status-regular\" value=\"활성\">\n        <span>활성</span>\n      </label>\n      <label class=\"ui-segmented__item\">\n        <input class=\"ui-segmented__input\" type=\"radio\" name=\"dt-status-regular\" value=\"초대 대기\">\n        <span>초대 대기</span>\n      </label>\n    </div>\n    <div class=\"ui-datatable\" data-ui=\"datatable\">\n      <div class=\"ui-datatable__head\">\n        <div class=\"ui-datatable__toolbar\">\n          <div class=\"ui-input-wrap ui-datatable__search\">\n            <i class=\"ui-icon\" data-icon=\"magnifying-glass\"></i>\n            <input class=\"ui-input\" type=\"search\" data-dt=\"search\" placeholder=\"이름·이메일로 찾기\" aria-label=\"팀원 검색 (regular)\">\n          </div>\n          <div class=\"ui-datatable__filters\" role=\"group\" aria-label=\"역할로 거르기 (regular)\">\n            <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"관리자\">관리자</button>\n            <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"편집자\">편집자</button>\n          </div>\n          <div class=\"ui-datatable__tools\">\n            <div class=\"ui-tabs ui-tabs--segmented\" data-ui=\"tabs\">\n              <div class=\"ui-tabs__list\" role=\"tablist\" aria-label=\"행 높이 (regular)\">\n                <button type=\"button\" class=\"ui-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"single\">한 줄</button>\n                <button type=\"button\" class=\"ui-tabs__tab\" role=\"tab\" aria-selected=\"true\" data-rows=\"default\">기본</button>\n                <button type=\"button\" class=\"ui-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"comfortable\">넉넉</button>\n              </div>\n            </div>\n            <button type=\"button\" class=\"ui-btn ui-btn--primary\">팀원 초대</button>\n          </div>\n        </div>\n      </div>\n      <div class=\"ui-table-wrap\">\n        <table class=\"ui-table\">\n          <caption class=\"ui-sr-only\">팀원 목록 (regular)</caption>\n          <thead>\n            <tr>\n              <th scope=\"col\" class=\"ui-table__primary\" data-narrow=\"title\">이름</th>\n              <th scope=\"col\" data-narrow=\"meta\">역할</th>\n              <th scope=\"col\" data-narrow=\"meta\">상태</th>\n              <th scope=\"col\" class=\"ui-table__num\" data-col=\"projects\" data-narrow=\"meta\">프로젝트</th>\n              <th scope=\"col\" class=\"ui-table__actions\" data-narrow=\"end\"><span class=\"ui-sr-only\">동작</span></th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr data-key=\"member-6\">\n              <td class=\"ui-table__primary\">김하늘</td>\n              <td class=\"ui-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>활성</span></td>\n              <td class=\"ui-table__num\">12</td>\n              <td class=\"ui-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-7\">\n              <td class=\"ui-table__primary\">박서준</td>\n              <td class=\"ui-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"ui-badge\"><span class=\"ui-badge__dot\"></span>초대 만료</span></td>\n              <td class=\"ui-table__num\">3</td>\n              <td class=\"ui-table__actions\">\n                <button type=\"button\" class=\"ui-btn ui-btn--secondary\">초대 다시 보내기</button>\n              </td>\n            </tr>\n            <tr data-key=\"member-8\">\n              <td class=\"ui-table__primary\">이도윤</td>\n              <td class=\"ui-table__nowrap\" data-col=\"role\" data-value=\"관리자\">관리자</td>\n              <td><span class=\"ui-badge ui-badge--warning\"><span class=\"ui-badge__dot\"></span>초대 대기</span></td>\n              <td class=\"ui-table__num\">7</td>\n              <td class=\"ui-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-9\">\n              <td><span class=\"ui-table__primary\">정민호</span><span class=\"ui-table__sub\">minho.jung@example.com</span></td>\n              <td class=\"ui-table__nowrap\" data-col=\"role\" data-value=\"보기 전용\">보기 전용</td>\n              <td><span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>활성</span></td>\n              <td class=\"ui-table__num\">0</td>\n              <td class=\"ui-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-10\">\n              <td class=\"ui-table__primary\">최유진</td>\n              <td class=\"ui-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>활성</span></td>\n              <td class=\"ui-table__num\">5</td>\n              <td class=\"ui-table__actions\"></td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"데이터 표 spacious\" class=\"ui-stack ui-stack--8\">\n    <div class=\"ui-segmented\" data-ui=\"segmented\" style=\"justify-self:start\" role=\"radiogroup\" aria-label=\"상태로 보기 (spacious)\">\n      <span class=\"ui-segmented__thumb\" aria-hidden=\"true\"></span>\n      <label class=\"ui-segmented__item\">\n        <input class=\"ui-segmented__input\" type=\"radio\" name=\"dt-status-spacious\" value=\"모두\" checked>\n        <span>모두</span>\n      </label>\n      <label class=\"ui-segmented__item\">\n        <input class=\"ui-segmented__input\" type=\"radio\" name=\"dt-status-spacious\" value=\"활성\">\n        <span>활성</span>\n      </label>\n      <label class=\"ui-segmented__item\">\n        <input class=\"ui-segmented__input\" type=\"radio\" name=\"dt-status-spacious\" value=\"초대 대기\">\n        <span>초대 대기</span>\n      </label>\n    </div>\n    <div class=\"ui-datatable\" data-ui=\"datatable\">\n      <div class=\"ui-datatable__head\">\n        <div class=\"ui-datatable__toolbar\">\n          <div class=\"ui-input-wrap ui-datatable__search\">\n            <i class=\"ui-icon\" data-icon=\"magnifying-glass\"></i>\n            <input class=\"ui-input\" type=\"search\" data-dt=\"search\" placeholder=\"이름·이메일로 찾기\" aria-label=\"팀원 검색 (spacious)\">\n          </div>\n          <div class=\"ui-datatable__filters\" role=\"group\" aria-label=\"역할로 거르기 (spacious)\">\n            <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"관리자\">관리자</button>\n            <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"편집자\">편집자</button>\n          </div>\n          <div class=\"ui-datatable__tools\">\n            <div class=\"ui-tabs ui-tabs--segmented\" data-ui=\"tabs\">\n              <div class=\"ui-tabs__list\" role=\"tablist\" aria-label=\"행 높이 (spacious)\">\n                <button type=\"button\" class=\"ui-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"single\">한 줄</button>\n                <button type=\"button\" class=\"ui-tabs__tab\" role=\"tab\" aria-selected=\"true\" data-rows=\"default\">기본</button>\n                <button type=\"button\" class=\"ui-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"comfortable\">넉넉</button>\n              </div>\n            </div>\n            <button type=\"button\" class=\"ui-btn ui-btn--primary\">팀원 초대</button>\n          </div>\n        </div>\n      </div>\n      <div class=\"ui-table-wrap\">\n        <table class=\"ui-table\">\n          <caption class=\"ui-sr-only\">팀원 목록 (spacious)</caption>\n          <thead>\n            <tr>\n              <th scope=\"col\" class=\"ui-table__primary\" data-narrow=\"title\">이름</th>\n              <th scope=\"col\" data-narrow=\"meta\">역할</th>\n              <th scope=\"col\" data-narrow=\"meta\">상태</th>\n              <th scope=\"col\" class=\"ui-table__num\" data-col=\"projects\" data-narrow=\"meta\">프로젝트</th>\n              <th scope=\"col\" class=\"ui-table__actions\" data-narrow=\"end\"><span class=\"ui-sr-only\">동작</span></th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr data-key=\"member-11\">\n              <td class=\"ui-table__primary\">김하늘</td>\n              <td class=\"ui-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>활성</span></td>\n              <td class=\"ui-table__num\">12</td>\n              <td class=\"ui-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-12\">\n              <td class=\"ui-table__primary\">박서준</td>\n              <td class=\"ui-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"ui-badge\"><span class=\"ui-badge__dot\"></span>초대 만료</span></td>\n              <td class=\"ui-table__num\">3</td>\n              <td class=\"ui-table__actions\">\n                <button type=\"button\" class=\"ui-btn ui-btn--secondary\">초대 다시 보내기</button>\n              </td>\n            </tr>\n            <tr data-key=\"member-13\">\n              <td class=\"ui-table__primary\">이도윤</td>\n              <td class=\"ui-table__nowrap\" data-col=\"role\" data-value=\"관리자\">관리자</td>\n              <td><span class=\"ui-badge ui-badge--warning\"><span class=\"ui-badge__dot\"></span>초대 대기</span></td>\n              <td class=\"ui-table__num\">7</td>\n              <td class=\"ui-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-14\">\n              <td><span class=\"ui-table__primary\">정민호</span><span class=\"ui-table__sub\">minho.jung@example.com</span></td>\n              <td class=\"ui-table__nowrap\" data-col=\"role\" data-value=\"보기 전용\">보기 전용</td>\n              <td><span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>활성</span></td>\n              <td class=\"ui-table__num\">0</td>\n              <td class=\"ui-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-15\">\n              <td class=\"ui-table__primary\">최유진</td>\n              <td class=\"ui-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>활성</span></td>\n              <td class=\"ui-table__num\">5</td>\n              <td class=\"ui-table__actions\"></td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n  </section>\n</div>",
+     "note": "표 행이 밀도를 따른다(33 · 45 · 55px). 도구 막대의 찾기 칸·거르기 칩·행 높이 탭·단추는 크기 변형 없이도 세 밀도 모두 32px이고, 손가락 화면·600px 미만에서 44px다. 도구 막대 밖의 분할 선택(cherrie-segmented)은 control-h(32 · 40 · 40)를 따른다. 「한 줄 · 기본 · 넉넉」 탭은 그 탭이 든 표 하나만 바꾼다",
+     "source": "<div class=\"cherrie-stack cherrie-stack--32\">\n  <section data-density=\"compact\" aria-label=\"데이터 표 compact\" class=\"cherrie-stack cherrie-stack--8\">\n    <div class=\"cherrie-segmented\" data-cherrie=\"segmented\" style=\"justify-self:start\" role=\"radiogroup\" aria-label=\"상태로 보기 (compact)\">\n      <span class=\"cherrie-segmented__thumb\" aria-hidden=\"true\"></span>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-compact\" value=\"모두\" checked>\n        <span>모두</span>\n      </label>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-compact\" value=\"활성\">\n        <span>활성</span>\n      </label>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-compact\" value=\"초대 대기\">\n        <span>초대 대기</span>\n      </label>\n    </div>\n    <div class=\"cherrie-datatable\" data-cherrie=\"datatable\">\n      <div class=\"cherrie-datatable__head\">\n        <div class=\"cherrie-datatable__toolbar\">\n          <div class=\"cherrie-input-wrap cherrie-datatable__search\">\n            <i class=\"cherrie-icon\" data-icon=\"magnifying-glass\"></i>\n            <input class=\"cherrie-input\" type=\"search\" data-dt=\"search\" placeholder=\"이름·이메일로 찾기\" aria-label=\"팀원 검색 (compact)\">\n          </div>\n          <div class=\"cherrie-datatable__filters\" role=\"group\" aria-label=\"역할로 거르기 (compact)\">\n            <button type=\"button\" class=\"cherrie-tag cherrie-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"관리자\">관리자</button>\n            <button type=\"button\" class=\"cherrie-tag cherrie-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"편집자\">편집자</button>\n          </div>\n          <div class=\"cherrie-datatable__tools\">\n            <div class=\"cherrie-tabs cherrie-tabs--segmented\" data-cherrie=\"tabs\">\n              <div class=\"cherrie-tabs__list\" role=\"tablist\" aria-label=\"행 높이 (compact)\">\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"single\">한 줄</button>\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"true\" data-rows=\"default\">기본</button>\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"comfortable\">넉넉</button>\n              </div>\n            </div>\n            <button type=\"button\" class=\"cherrie-btn cherrie-btn--primary\">팀원 초대</button>\n          </div>\n        </div>\n      </div>\n      <div class=\"cherrie-table-wrap\">\n        <table class=\"cherrie-table\">\n          <caption class=\"cherrie-sr-only\">팀원 목록 (compact)</caption>\n          <thead>\n            <tr>\n              <th scope=\"col\" class=\"cherrie-table__primary\" data-narrow=\"title\">이름</th>\n              <th scope=\"col\" data-narrow=\"meta\">역할</th>\n              <th scope=\"col\" data-narrow=\"meta\">상태</th>\n              <th scope=\"col\" class=\"cherrie-table__num\" data-col=\"projects\" data-narrow=\"meta\">프로젝트</th>\n              <th scope=\"col\" class=\"cherrie-table__actions\" data-narrow=\"end\"><span class=\"cherrie-sr-only\">동작</span></th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr data-key=\"member-1\">\n              <td class=\"cherrie-table__primary\">김하늘</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">12</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-2\">\n              <td class=\"cherrie-table__primary\">박서준</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge\"><span class=\"cherrie-badge__dot\"></span>초대 만료</span></td>\n              <td class=\"cherrie-table__num\">3</td>\n              <td class=\"cherrie-table__actions\">\n                <button type=\"button\" class=\"cherrie-btn cherrie-btn--secondary\">초대 다시 보내기</button>\n              </td>\n            </tr>\n            <tr data-key=\"member-3\">\n              <td class=\"cherrie-table__primary\">이도윤</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"관리자\">관리자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--warning\"><span class=\"cherrie-badge__dot\"></span>초대 대기</span></td>\n              <td class=\"cherrie-table__num\">7</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-4\">\n              <td><span class=\"cherrie-table__primary\">정민호</span><span class=\"cherrie-table__sub\">minho.jung@example.com</span></td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"보기 전용\">보기 전용</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">0</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-5\">\n              <td class=\"cherrie-table__primary\">최유진</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">5</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n  </section>\n  <section data-density=\"regular\" aria-label=\"데이터 표 regular\" class=\"cherrie-stack cherrie-stack--8\">\n    <div class=\"cherrie-segmented\" data-cherrie=\"segmented\" style=\"justify-self:start\" role=\"radiogroup\" aria-label=\"상태로 보기 (regular)\">\n      <span class=\"cherrie-segmented__thumb\" aria-hidden=\"true\"></span>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-regular\" value=\"모두\" checked>\n        <span>모두</span>\n      </label>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-regular\" value=\"활성\">\n        <span>활성</span>\n      </label>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-regular\" value=\"초대 대기\">\n        <span>초대 대기</span>\n      </label>\n    </div>\n    <div class=\"cherrie-datatable\" data-cherrie=\"datatable\">\n      <div class=\"cherrie-datatable__head\">\n        <div class=\"cherrie-datatable__toolbar\">\n          <div class=\"cherrie-input-wrap cherrie-datatable__search\">\n            <i class=\"cherrie-icon\" data-icon=\"magnifying-glass\"></i>\n            <input class=\"cherrie-input\" type=\"search\" data-dt=\"search\" placeholder=\"이름·이메일로 찾기\" aria-label=\"팀원 검색 (regular)\">\n          </div>\n          <div class=\"cherrie-datatable__filters\" role=\"group\" aria-label=\"역할로 거르기 (regular)\">\n            <button type=\"button\" class=\"cherrie-tag cherrie-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"관리자\">관리자</button>\n            <button type=\"button\" class=\"cherrie-tag cherrie-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"편집자\">편집자</button>\n          </div>\n          <div class=\"cherrie-datatable__tools\">\n            <div class=\"cherrie-tabs cherrie-tabs--segmented\" data-cherrie=\"tabs\">\n              <div class=\"cherrie-tabs__list\" role=\"tablist\" aria-label=\"행 높이 (regular)\">\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"single\">한 줄</button>\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"true\" data-rows=\"default\">기본</button>\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"comfortable\">넉넉</button>\n              </div>\n            </div>\n            <button type=\"button\" class=\"cherrie-btn cherrie-btn--primary\">팀원 초대</button>\n          </div>\n        </div>\n      </div>\n      <div class=\"cherrie-table-wrap\">\n        <table class=\"cherrie-table\">\n          <caption class=\"cherrie-sr-only\">팀원 목록 (regular)</caption>\n          <thead>\n            <tr>\n              <th scope=\"col\" class=\"cherrie-table__primary\" data-narrow=\"title\">이름</th>\n              <th scope=\"col\" data-narrow=\"meta\">역할</th>\n              <th scope=\"col\" data-narrow=\"meta\">상태</th>\n              <th scope=\"col\" class=\"cherrie-table__num\" data-col=\"projects\" data-narrow=\"meta\">프로젝트</th>\n              <th scope=\"col\" class=\"cherrie-table__actions\" data-narrow=\"end\"><span class=\"cherrie-sr-only\">동작</span></th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr data-key=\"member-6\">\n              <td class=\"cherrie-table__primary\">김하늘</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">12</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-7\">\n              <td class=\"cherrie-table__primary\">박서준</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge\"><span class=\"cherrie-badge__dot\"></span>초대 만료</span></td>\n              <td class=\"cherrie-table__num\">3</td>\n              <td class=\"cherrie-table__actions\">\n                <button type=\"button\" class=\"cherrie-btn cherrie-btn--secondary\">초대 다시 보내기</button>\n              </td>\n            </tr>\n            <tr data-key=\"member-8\">\n              <td class=\"cherrie-table__primary\">이도윤</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"관리자\">관리자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--warning\"><span class=\"cherrie-badge__dot\"></span>초대 대기</span></td>\n              <td class=\"cherrie-table__num\">7</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-9\">\n              <td><span class=\"cherrie-table__primary\">정민호</span><span class=\"cherrie-table__sub\">minho.jung@example.com</span></td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"보기 전용\">보기 전용</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">0</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-10\">\n              <td class=\"cherrie-table__primary\">최유진</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">5</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"데이터 표 spacious\" class=\"cherrie-stack cherrie-stack--8\">\n    <div class=\"cherrie-segmented\" data-cherrie=\"segmented\" style=\"justify-self:start\" role=\"radiogroup\" aria-label=\"상태로 보기 (spacious)\">\n      <span class=\"cherrie-segmented__thumb\" aria-hidden=\"true\"></span>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-spacious\" value=\"모두\" checked>\n        <span>모두</span>\n      </label>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-spacious\" value=\"활성\">\n        <span>활성</span>\n      </label>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-spacious\" value=\"초대 대기\">\n        <span>초대 대기</span>\n      </label>\n    </div>\n    <div class=\"cherrie-datatable\" data-cherrie=\"datatable\">\n      <div class=\"cherrie-datatable__head\">\n        <div class=\"cherrie-datatable__toolbar\">\n          <div class=\"cherrie-input-wrap cherrie-datatable__search\">\n            <i class=\"cherrie-icon\" data-icon=\"magnifying-glass\"></i>\n            <input class=\"cherrie-input\" type=\"search\" data-dt=\"search\" placeholder=\"이름·이메일로 찾기\" aria-label=\"팀원 검색 (spacious)\">\n          </div>\n          <div class=\"cherrie-datatable__filters\" role=\"group\" aria-label=\"역할로 거르기 (spacious)\">\n            <button type=\"button\" class=\"cherrie-tag cherrie-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"관리자\">관리자</button>\n            <button type=\"button\" class=\"cherrie-tag cherrie-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"편집자\">편집자</button>\n          </div>\n          <div class=\"cherrie-datatable__tools\">\n            <div class=\"cherrie-tabs cherrie-tabs--segmented\" data-cherrie=\"tabs\">\n              <div class=\"cherrie-tabs__list\" role=\"tablist\" aria-label=\"행 높이 (spacious)\">\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"single\">한 줄</button>\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"true\" data-rows=\"default\">기본</button>\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"comfortable\">넉넉</button>\n              </div>\n            </div>\n            <button type=\"button\" class=\"cherrie-btn cherrie-btn--primary\">팀원 초대</button>\n          </div>\n        </div>\n      </div>\n      <div class=\"cherrie-table-wrap\">\n        <table class=\"cherrie-table\">\n          <caption class=\"cherrie-sr-only\">팀원 목록 (spacious)</caption>\n          <thead>\n            <tr>\n              <th scope=\"col\" class=\"cherrie-table__primary\" data-narrow=\"title\">이름</th>\n              <th scope=\"col\" data-narrow=\"meta\">역할</th>\n              <th scope=\"col\" data-narrow=\"meta\">상태</th>\n              <th scope=\"col\" class=\"cherrie-table__num\" data-col=\"projects\" data-narrow=\"meta\">프로젝트</th>\n              <th scope=\"col\" class=\"cherrie-table__actions\" data-narrow=\"end\"><span class=\"cherrie-sr-only\">동작</span></th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr data-key=\"member-11\">\n              <td class=\"cherrie-table__primary\">김하늘</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">12</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-12\">\n              <td class=\"cherrie-table__primary\">박서준</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge\"><span class=\"cherrie-badge__dot\"></span>초대 만료</span></td>\n              <td class=\"cherrie-table__num\">3</td>\n              <td class=\"cherrie-table__actions\">\n                <button type=\"button\" class=\"cherrie-btn cherrie-btn--secondary\">초대 다시 보내기</button>\n              </td>\n            </tr>\n            <tr data-key=\"member-13\">\n              <td class=\"cherrie-table__primary\">이도윤</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"관리자\">관리자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--warning\"><span class=\"cherrie-badge__dot\"></span>초대 대기</span></td>\n              <td class=\"cherrie-table__num\">7</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-14\">\n              <td><span class=\"cherrie-table__primary\">정민호</span><span class=\"cherrie-table__sub\">minho.jung@example.com</span></td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"보기 전용\">보기 전용</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">0</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-15\">\n              <td class=\"cherrie-table__primary\">최유진</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">5</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n  </section>\n</div>",
      "shape": {
       "classes": [
-       "ui-datatable"
+       "cherrie-datatable"
       ],
       "attrs": [
        "data-density=\"compact\" · data-density=\"regular\" · data-density=\"spacious\"",
@@ -29186,9 +29186,9 @@ window.SystemData = {
        "data-rows=\"single\" · data-rows=\"default\" · data-rows=\"comfortable\"",
        "data-narrow=\"title\" · data-narrow=\"meta\" · data-narrow=\"end\"",
        "data-key",
-       "data-ui=segmented",
-       "data-ui=datatable",
-       "data-ui=tabs"
+       "data-cherrie=segmented",
+       "data-cherrie=datatable",
+       "data-cherrie=tabs"
       ]
      }
     },
@@ -29197,10 +29197,10 @@ window.SystemData = {
      "name": "밀도 세 단계",
      "title": "밀도 세 단계",
      "note": "안쪽 여백(pad-box)·머리와 본문 사이(gap-group)·제목(heading-card)·본문(copy-card)·단추 높이(control-h)가 함께 바뀐다",
-     "source": "<div class=\"ui-stack ui-stack--32\">\n  <section data-density=\"compact\" aria-label=\"카드 compact\">\n    <article class=\"ui-card\">\n      <div class=\"ui-card__head\">\n        <div>\n          <h3 class=\"ui-card__title\">3분기 보고서</h3>\n          <div class=\"ui-card__meta\">김하늘 · 3분 전 수정</div>\n        </div>\n        <span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>게시됨</span>\n      </div>\n      <div class=\"ui-card__body\">매출과 방문자 수를 분기 기준으로 정리했습니다.</div>\n      <div class=\"ui-card__foot\">\n        <button type=\"button\" class=\"ui-btn ui-btn--text\">삭제</button>\n        <button type=\"button\" class=\"ui-btn ui-btn--primary\">저장</button>\n      </div>\n    </article>\n  </section>\n  <section data-density=\"regular\" aria-label=\"카드 regular\">\n    <article class=\"ui-card\">\n      <div class=\"ui-card__head\">\n        <div>\n          <h3 class=\"ui-card__title\">3분기 보고서</h3>\n          <div class=\"ui-card__meta\">김하늘 · 3분 전 수정</div>\n        </div>\n        <span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>게시됨</span>\n      </div>\n      <div class=\"ui-card__body\">매출과 방문자 수를 분기 기준으로 정리했습니다.</div>\n      <div class=\"ui-card__foot\">\n        <button type=\"button\" class=\"ui-btn ui-btn--text\">삭제</button>\n        <button type=\"button\" class=\"ui-btn ui-btn--primary\">저장</button>\n      </div>\n    </article>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"카드 spacious\">\n    <article class=\"ui-card\">\n      <div class=\"ui-card__head\">\n        <div>\n          <h3 class=\"ui-card__title\">3분기 보고서</h3>\n          <div class=\"ui-card__meta\">김하늘 · 3분 전 수정</div>\n        </div>\n        <span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>게시됨</span>\n      </div>\n      <div class=\"ui-card__body\">매출과 방문자 수를 분기 기준으로 정리했습니다.</div>\n      <div class=\"ui-card__foot\">\n        <button type=\"button\" class=\"ui-btn ui-btn--text\">삭제</button>\n        <button type=\"button\" class=\"ui-btn ui-btn--primary\">저장</button>\n      </div>\n    </article>\n  </section>\n</div>",
+     "source": "<div class=\"cherrie-stack cherrie-stack--32\">\n  <section data-density=\"compact\" aria-label=\"카드 compact\">\n    <article class=\"cherrie-card\">\n      <div class=\"cherrie-card__head\">\n        <div>\n          <h3 class=\"cherrie-card__title\">3분기 보고서</h3>\n          <div class=\"cherrie-card__meta\">김하늘 · 3분 전 수정</div>\n        </div>\n        <span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>게시됨</span>\n      </div>\n      <div class=\"cherrie-card__body\">매출과 방문자 수를 분기 기준으로 정리했습니다.</div>\n      <div class=\"cherrie-card__foot\">\n        <button type=\"button\" class=\"cherrie-btn cherrie-btn--text\">삭제</button>\n        <button type=\"button\" class=\"cherrie-btn cherrie-btn--primary\">저장</button>\n      </div>\n    </article>\n  </section>\n  <section data-density=\"regular\" aria-label=\"카드 regular\">\n    <article class=\"cherrie-card\">\n      <div class=\"cherrie-card__head\">\n        <div>\n          <h3 class=\"cherrie-card__title\">3분기 보고서</h3>\n          <div class=\"cherrie-card__meta\">김하늘 · 3분 전 수정</div>\n        </div>\n        <span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>게시됨</span>\n      </div>\n      <div class=\"cherrie-card__body\">매출과 방문자 수를 분기 기준으로 정리했습니다.</div>\n      <div class=\"cherrie-card__foot\">\n        <button type=\"button\" class=\"cherrie-btn cherrie-btn--text\">삭제</button>\n        <button type=\"button\" class=\"cherrie-btn cherrie-btn--primary\">저장</button>\n      </div>\n    </article>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"카드 spacious\">\n    <article class=\"cherrie-card\">\n      <div class=\"cherrie-card__head\">\n        <div>\n          <h3 class=\"cherrie-card__title\">3분기 보고서</h3>\n          <div class=\"cherrie-card__meta\">김하늘 · 3분 전 수정</div>\n        </div>\n        <span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>게시됨</span>\n      </div>\n      <div class=\"cherrie-card__body\">매출과 방문자 수를 분기 기준으로 정리했습니다.</div>\n      <div class=\"cherrie-card__foot\">\n        <button type=\"button\" class=\"cherrie-btn cherrie-btn--text\">삭제</button>\n        <button type=\"button\" class=\"cherrie-btn cherrie-btn--primary\">저장</button>\n      </div>\n    </article>\n  </section>\n</div>",
      "shape": {
       "classes": [
-       "ui-card"
+       "cherrie-card"
       ],
       "attrs": []
      }
@@ -29210,11 +29210,11 @@ window.SystemData = {
      "name": "밀도 세 단계",
      "title": "밀도 세 단계",
      "note": "절 제목(heading-section 15 · 17 · 20)이 카드 제목(heading-card 14 · 15 · 17)보다 크고, 머리와 본문 사이(gap-block)와 구분선 절의 선 아래 여백(gap-section)이 함께 바뀐다",
-     "source": "<div class=\"ui-stack ui-stack--32\">\n  <section data-density=\"compact\" aria-label=\"절 compact\">\n    <div class=\"ui-stack ui-stack--section\">\n      <section class=\"ui-section\" aria-labelledby=\"dn-compact\">\n        <div class=\"ui-section__header\">\n          <div class=\"ui-section__heading\">\n            <div class=\"ui-section__titleline\">\n              <h2 class=\"ui-section__title\" id=\"dn-compact\">열린 항목</h2>\n              <span class=\"ui-section__count\">3</span>\n            </div>\n            <p class=\"ui-section__desc\">아직 끝나지 않은 일을 마감이 가까운 순서로 보여 줍니다.</p>\n          </div>\n          <div class=\"ui-section__actions\">\n            <button type=\"button\" class=\"ui-btn ui-btn--secondary ui-btn--sm\">항목 추가</button>\n          </div>\n        </div>\n        <article class=\"ui-card\">\n          <div class=\"ui-card__head\">\n            <h3 class=\"ui-card__title\">디자인 검토</h3>\n          </div>\n          <div class=\"ui-card__body\">10-17</div>\n        </article>\n      </section>\n      <section class=\"ui-section ui-section--divided\" aria-labelledby=\"dn2-compact\">\n        <div class=\"ui-section__header\">\n          <div class=\"ui-section__heading\">\n            <div class=\"ui-section__titleline\">\n              <h2 class=\"ui-section__title\" id=\"dn2-compact\">완료한 항목</h2>\n              <span class=\"ui-section__count\">12</span>\n            </div>\n          </div>\n        </div>\n        <article class=\"ui-card\">\n          <div class=\"ui-card__head\">\n            <h3 class=\"ui-card__title\">요구사항 정리</h3>\n          </div>\n          <div class=\"ui-card__body\">10-12</div>\n        </article>\n      </section>\n    </div>\n  </section>\n  <section data-density=\"regular\" aria-label=\"절 regular\">\n    <div class=\"ui-stack ui-stack--section\">\n      <section class=\"ui-section\" aria-labelledby=\"dn-regular\">\n        <div class=\"ui-section__header\">\n          <div class=\"ui-section__heading\">\n            <div class=\"ui-section__titleline\">\n              <h2 class=\"ui-section__title\" id=\"dn-regular\">열린 항목</h2>\n              <span class=\"ui-section__count\">3</span>\n            </div>\n            <p class=\"ui-section__desc\">아직 끝나지 않은 일을 마감이 가까운 순서로 보여 줍니다.</p>\n          </div>\n          <div class=\"ui-section__actions\">\n            <button type=\"button\" class=\"ui-btn ui-btn--secondary ui-btn--sm\">항목 추가</button>\n          </div>\n        </div>\n        <article class=\"ui-card\">\n          <div class=\"ui-card__head\">\n            <h3 class=\"ui-card__title\">디자인 검토</h3>\n          </div>\n          <div class=\"ui-card__body\">10-17</div>\n        </article>\n      </section>\n      <section class=\"ui-section ui-section--divided\" aria-labelledby=\"dn2-regular\">\n        <div class=\"ui-section__header\">\n          <div class=\"ui-section__heading\">\n            <div class=\"ui-section__titleline\">\n              <h2 class=\"ui-section__title\" id=\"dn2-regular\">완료한 항목</h2>\n              <span class=\"ui-section__count\">12</span>\n            </div>\n          </div>\n        </div>\n        <article class=\"ui-card\">\n          <div class=\"ui-card__head\">\n            <h3 class=\"ui-card__title\">요구사항 정리</h3>\n          </div>\n          <div class=\"ui-card__body\">10-12</div>\n        </article>\n      </section>\n    </div>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"절 spacious\">\n    <div class=\"ui-stack ui-stack--section\">\n      <section class=\"ui-section\" aria-labelledby=\"dn-spacious\">\n        <div class=\"ui-section__header\">\n          <div class=\"ui-section__heading\">\n            <div class=\"ui-section__titleline\">\n              <h2 class=\"ui-section__title\" id=\"dn-spacious\">열린 항목</h2>\n              <span class=\"ui-section__count\">3</span>\n            </div>\n            <p class=\"ui-section__desc\">아직 끝나지 않은 일을 마감이 가까운 순서로 보여 줍니다.</p>\n          </div>\n          <div class=\"ui-section__actions\">\n            <button type=\"button\" class=\"ui-btn ui-btn--secondary ui-btn--sm\">항목 추가</button>\n          </div>\n        </div>\n        <article class=\"ui-card\">\n          <div class=\"ui-card__head\">\n            <h3 class=\"ui-card__title\">디자인 검토</h3>\n          </div>\n          <div class=\"ui-card__body\">10-17</div>\n        </article>\n      </section>\n      <section class=\"ui-section ui-section--divided\" aria-labelledby=\"dn2-spacious\">\n        <div class=\"ui-section__header\">\n          <div class=\"ui-section__heading\">\n            <div class=\"ui-section__titleline\">\n              <h2 class=\"ui-section__title\" id=\"dn2-spacious\">완료한 항목</h2>\n              <span class=\"ui-section__count\">12</span>\n            </div>\n          </div>\n        </div>\n        <article class=\"ui-card\">\n          <div class=\"ui-card__head\">\n            <h3 class=\"ui-card__title\">요구사항 정리</h3>\n          </div>\n          <div class=\"ui-card__body\">10-12</div>\n        </article>\n      </section>\n    </div>\n  </section>\n</div>",
+     "source": "<div class=\"cherrie-stack cherrie-stack--32\">\n  <section data-density=\"compact\" aria-label=\"절 compact\">\n    <div class=\"cherrie-stack cherrie-stack--section\">\n      <section class=\"cherrie-section\" aria-labelledby=\"dn-compact\">\n        <div class=\"cherrie-section__header\">\n          <div class=\"cherrie-section__heading\">\n            <div class=\"cherrie-section__titleline\">\n              <h2 class=\"cherrie-section__title\" id=\"dn-compact\">열린 항목</h2>\n              <span class=\"cherrie-section__count\">3</span>\n            </div>\n            <p class=\"cherrie-section__desc\">아직 끝나지 않은 일을 마감이 가까운 순서로 보여 줍니다.</p>\n          </div>\n          <div class=\"cherrie-section__actions\">\n            <button type=\"button\" class=\"cherrie-btn cherrie-btn--secondary cherrie-btn--sm\">항목 추가</button>\n          </div>\n        </div>\n        <article class=\"cherrie-card\">\n          <div class=\"cherrie-card__head\">\n            <h3 class=\"cherrie-card__title\">디자인 검토</h3>\n          </div>\n          <div class=\"cherrie-card__body\">10-17</div>\n        </article>\n      </section>\n      <section class=\"cherrie-section cherrie-section--divided\" aria-labelledby=\"dn2-compact\">\n        <div class=\"cherrie-section__header\">\n          <div class=\"cherrie-section__heading\">\n            <div class=\"cherrie-section__titleline\">\n              <h2 class=\"cherrie-section__title\" id=\"dn2-compact\">완료한 항목</h2>\n              <span class=\"cherrie-section__count\">12</span>\n            </div>\n          </div>\n        </div>\n        <article class=\"cherrie-card\">\n          <div class=\"cherrie-card__head\">\n            <h3 class=\"cherrie-card__title\">요구사항 정리</h3>\n          </div>\n          <div class=\"cherrie-card__body\">10-12</div>\n        </article>\n      </section>\n    </div>\n  </section>\n  <section data-density=\"regular\" aria-label=\"절 regular\">\n    <div class=\"cherrie-stack cherrie-stack--section\">\n      <section class=\"cherrie-section\" aria-labelledby=\"dn-regular\">\n        <div class=\"cherrie-section__header\">\n          <div class=\"cherrie-section__heading\">\n            <div class=\"cherrie-section__titleline\">\n              <h2 class=\"cherrie-section__title\" id=\"dn-regular\">열린 항목</h2>\n              <span class=\"cherrie-section__count\">3</span>\n            </div>\n            <p class=\"cherrie-section__desc\">아직 끝나지 않은 일을 마감이 가까운 순서로 보여 줍니다.</p>\n          </div>\n          <div class=\"cherrie-section__actions\">\n            <button type=\"button\" class=\"cherrie-btn cherrie-btn--secondary cherrie-btn--sm\">항목 추가</button>\n          </div>\n        </div>\n        <article class=\"cherrie-card\">\n          <div class=\"cherrie-card__head\">\n            <h3 class=\"cherrie-card__title\">디자인 검토</h3>\n          </div>\n          <div class=\"cherrie-card__body\">10-17</div>\n        </article>\n      </section>\n      <section class=\"cherrie-section cherrie-section--divided\" aria-labelledby=\"dn2-regular\">\n        <div class=\"cherrie-section__header\">\n          <div class=\"cherrie-section__heading\">\n            <div class=\"cherrie-section__titleline\">\n              <h2 class=\"cherrie-section__title\" id=\"dn2-regular\">완료한 항목</h2>\n              <span class=\"cherrie-section__count\">12</span>\n            </div>\n          </div>\n        </div>\n        <article class=\"cherrie-card\">\n          <div class=\"cherrie-card__head\">\n            <h3 class=\"cherrie-card__title\">요구사항 정리</h3>\n          </div>\n          <div class=\"cherrie-card__body\">10-12</div>\n        </article>\n      </section>\n    </div>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"절 spacious\">\n    <div class=\"cherrie-stack cherrie-stack--section\">\n      <section class=\"cherrie-section\" aria-labelledby=\"dn-spacious\">\n        <div class=\"cherrie-section__header\">\n          <div class=\"cherrie-section__heading\">\n            <div class=\"cherrie-section__titleline\">\n              <h2 class=\"cherrie-section__title\" id=\"dn-spacious\">열린 항목</h2>\n              <span class=\"cherrie-section__count\">3</span>\n            </div>\n            <p class=\"cherrie-section__desc\">아직 끝나지 않은 일을 마감이 가까운 순서로 보여 줍니다.</p>\n          </div>\n          <div class=\"cherrie-section__actions\">\n            <button type=\"button\" class=\"cherrie-btn cherrie-btn--secondary cherrie-btn--sm\">항목 추가</button>\n          </div>\n        </div>\n        <article class=\"cherrie-card\">\n          <div class=\"cherrie-card__head\">\n            <h3 class=\"cherrie-card__title\">디자인 검토</h3>\n          </div>\n          <div class=\"cherrie-card__body\">10-17</div>\n        </article>\n      </section>\n      <section class=\"cherrie-section cherrie-section--divided\" aria-labelledby=\"dn2-spacious\">\n        <div class=\"cherrie-section__header\">\n          <div class=\"cherrie-section__heading\">\n            <div class=\"cherrie-section__titleline\">\n              <h2 class=\"cherrie-section__title\" id=\"dn2-spacious\">완료한 항목</h2>\n              <span class=\"cherrie-section__count\">12</span>\n            </div>\n          </div>\n        </div>\n        <article class=\"cherrie-card\">\n          <div class=\"cherrie-card__head\">\n            <h3 class=\"cherrie-card__title\">요구사항 정리</h3>\n          </div>\n          <div class=\"cherrie-card__body\">10-12</div>\n        </article>\n      </section>\n    </div>\n  </section>\n</div>",
      "shape": {
       "classes": [
-       "ui-section",
-       "ui-section--divided"
+       "cherrie-section",
+       "cherrie-section--divided"
       ],
       "attrs": []
      }
@@ -29224,10 +29224,10 @@ window.SystemData = {
      "name": "밀도 세 단계",
      "title": "밀도 세 단계",
      "note": "묶음 사이(gap-section)·칸 사이(gap-block)·이름표와 칸 사이(gap-tight)·입력 칸 높이(control-h)가 함께 바뀐다",
-     "source": "<div class=\"ui-stack ui-stack--32\">\n  <section data-density=\"compact\" aria-label=\"폼 compact\">\n    <form class=\"ui-form-layout\" aria-label=\"프로필 편집 (compact)\" onsubmit=\"return false\">\n      <fieldset class=\"ui-form-layout__group\">\n        <legend class=\"ui-form-layout__legend\">기본 정보</legend>\n        <p class=\"ui-form-layout__desc\">이름과 이메일은 다른 멤버에게 보입니다.</p>\n        <div class=\"ui-field\">\n          <label class=\"ui-field__label\" for=\"dn-name-compact\">이름</label>\n          <input class=\"ui-input\" id=\"dn-name-compact\" type=\"text\" autocomplete=\"off\">\n        </div>\n        <div class=\"ui-field\">\n          <label class=\"ui-field__label\" for=\"dn-mail-compact\">이메일</label>\n          <input class=\"ui-input\" id=\"dn-mail-compact\" type=\"email\" autocomplete=\"off\" placeholder=\"name@example.com\" aria-describedby=\"dn-mail-h-compact\">\n          <div class=\"ui-field__help\" id=\"dn-mail-h-compact\">로그인과 알림에 쓰입니다.</div>\n        </div>\n      </fieldset>\n      <fieldset class=\"ui-form-layout__group\">\n        <legend class=\"ui-form-layout__legend\">권한</legend>\n        <p class=\"ui-form-layout__desc\">이 멤버가 할 수 있는 일을 정합니다.</p>\n        <div class=\"ui-field\">\n          <label class=\"ui-field__label\" for=\"dn-role-compact\">역할</label>\n          <div class=\"ui-select-wrap\">\n            <select class=\"ui-select\" id=\"dn-role-compact\">\n              <option>편집자</option>\n              <option>관리자</option>\n              <option>보기 전용</option>\n            </select>\n            <i class=\"ui-icon\" data-icon=\"caret-down\"></i>\n          </div>\n        </div>\n      </fieldset>\n      <div class=\"ui-form-layout__actions\">\n        <button type=\"reset\" class=\"ui-btn ui-btn--text\">취소</button>\n        <button type=\"submit\" class=\"ui-btn ui-btn--primary\">저장</button>\n      </div>\n    </form>\n  </section>\n  <section data-density=\"regular\" aria-label=\"폼 regular\">\n    <form class=\"ui-form-layout\" aria-label=\"프로필 편집 (regular)\" onsubmit=\"return false\">\n      <fieldset class=\"ui-form-layout__group\">\n        <legend class=\"ui-form-layout__legend\">기본 정보</legend>\n        <p class=\"ui-form-layout__desc\">이름과 이메일은 다른 멤버에게 보입니다.</p>\n        <div class=\"ui-field\">\n          <label class=\"ui-field__label\" for=\"dn-name-regular\">이름</label>\n          <input class=\"ui-input\" id=\"dn-name-regular\" type=\"text\" autocomplete=\"off\">\n        </div>\n        <div class=\"ui-field\">\n          <label class=\"ui-field__label\" for=\"dn-mail-regular\">이메일</label>\n          <input class=\"ui-input\" id=\"dn-mail-regular\" type=\"email\" autocomplete=\"off\" placeholder=\"name@example.com\" aria-describedby=\"dn-mail-h-regular\">\n          <div class=\"ui-field__help\" id=\"dn-mail-h-regular\">로그인과 알림에 쓰입니다.</div>\n        </div>\n      </fieldset>\n      <fieldset class=\"ui-form-layout__group\">\n        <legend class=\"ui-form-layout__legend\">권한</legend>\n        <p class=\"ui-form-layout__desc\">이 멤버가 할 수 있는 일을 정합니다.</p>\n        <div class=\"ui-field\">\n          <label class=\"ui-field__label\" for=\"dn-role-regular\">역할</label>\n          <div class=\"ui-select-wrap\">\n            <select class=\"ui-select\" id=\"dn-role-regular\">\n              <option>편집자</option>\n              <option>관리자</option>\n              <option>보기 전용</option>\n            </select>\n            <i class=\"ui-icon\" data-icon=\"caret-down\"></i>\n          </div>\n        </div>\n      </fieldset>\n      <div class=\"ui-form-layout__actions\">\n        <button type=\"reset\" class=\"ui-btn ui-btn--text\">취소</button>\n        <button type=\"submit\" class=\"ui-btn ui-btn--primary\">저장</button>\n      </div>\n    </form>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"폼 spacious\">\n    <form class=\"ui-form-layout\" aria-label=\"프로필 편집 (spacious)\" onsubmit=\"return false\">\n      <fieldset class=\"ui-form-layout__group\">\n        <legend class=\"ui-form-layout__legend\">기본 정보</legend>\n        <p class=\"ui-form-layout__desc\">이름과 이메일은 다른 멤버에게 보입니다.</p>\n        <div class=\"ui-field\">\n          <label class=\"ui-field__label\" for=\"dn-name-spacious\">이름</label>\n          <input class=\"ui-input\" id=\"dn-name-spacious\" type=\"text\" autocomplete=\"off\">\n        </div>\n        <div class=\"ui-field\">\n          <label class=\"ui-field__label\" for=\"dn-mail-spacious\">이메일</label>\n          <input class=\"ui-input\" id=\"dn-mail-spacious\" type=\"email\" autocomplete=\"off\" placeholder=\"name@example.com\" aria-describedby=\"dn-mail-h-spacious\">\n          <div class=\"ui-field__help\" id=\"dn-mail-h-spacious\">로그인과 알림에 쓰입니다.</div>\n        </div>\n      </fieldset>\n      <fieldset class=\"ui-form-layout__group\">\n        <legend class=\"ui-form-layout__legend\">권한</legend>\n        <p class=\"ui-form-layout__desc\">이 멤버가 할 수 있는 일을 정합니다.</p>\n        <div class=\"ui-field\">\n          <label class=\"ui-field__label\" for=\"dn-role-spacious\">역할</label>\n          <div class=\"ui-select-wrap\">\n            <select class=\"ui-select\" id=\"dn-role-spacious\">\n              <option>편집자</option>\n              <option>관리자</option>\n              <option>보기 전용</option>\n            </select>\n            <i class=\"ui-icon\" data-icon=\"caret-down\"></i>\n          </div>\n        </div>\n      </fieldset>\n      <div class=\"ui-form-layout__actions\">\n        <button type=\"reset\" class=\"ui-btn ui-btn--text\">취소</button>\n        <button type=\"submit\" class=\"ui-btn ui-btn--primary\">저장</button>\n      </div>\n    </form>\n  </section>\n</div>",
+     "source": "<div class=\"cherrie-stack cherrie-stack--32\">\n  <section data-density=\"compact\" aria-label=\"폼 compact\">\n    <form class=\"cherrie-form-layout\" aria-label=\"프로필 편집 (compact)\" onsubmit=\"return false\">\n      <fieldset class=\"cherrie-form-layout__group\">\n        <legend class=\"cherrie-form-layout__legend\">기본 정보</legend>\n        <p class=\"cherrie-form-layout__desc\">이름과 이메일은 다른 멤버에게 보입니다.</p>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-name-compact\">이름</label>\n          <input class=\"cherrie-input\" id=\"dn-name-compact\" type=\"text\" autocomplete=\"off\">\n        </div>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-mail-compact\">이메일</label>\n          <input class=\"cherrie-input\" id=\"dn-mail-compact\" type=\"email\" autocomplete=\"off\" placeholder=\"name@example.com\" aria-describedby=\"dn-mail-h-compact\">\n          <div class=\"cherrie-field__help\" id=\"dn-mail-h-compact\">로그인과 알림에 쓰입니다.</div>\n        </div>\n      </fieldset>\n      <fieldset class=\"cherrie-form-layout__group\">\n        <legend class=\"cherrie-form-layout__legend\">권한</legend>\n        <p class=\"cherrie-form-layout__desc\">이 멤버가 할 수 있는 일을 정합니다.</p>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-role-compact\">역할</label>\n          <div class=\"cherrie-select-wrap\">\n            <select class=\"cherrie-select\" id=\"dn-role-compact\">\n              <option>편집자</option>\n              <option>관리자</option>\n              <option>보기 전용</option>\n            </select>\n            <i class=\"cherrie-icon\" data-icon=\"caret-down\"></i>\n          </div>\n        </div>\n      </fieldset>\n      <div class=\"cherrie-form-layout__actions\">\n        <button type=\"reset\" class=\"cherrie-btn cherrie-btn--text\">취소</button>\n        <button type=\"submit\" class=\"cherrie-btn cherrie-btn--primary\">저장</button>\n      </div>\n    </form>\n  </section>\n  <section data-density=\"regular\" aria-label=\"폼 regular\">\n    <form class=\"cherrie-form-layout\" aria-label=\"프로필 편집 (regular)\" onsubmit=\"return false\">\n      <fieldset class=\"cherrie-form-layout__group\">\n        <legend class=\"cherrie-form-layout__legend\">기본 정보</legend>\n        <p class=\"cherrie-form-layout__desc\">이름과 이메일은 다른 멤버에게 보입니다.</p>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-name-regular\">이름</label>\n          <input class=\"cherrie-input\" id=\"dn-name-regular\" type=\"text\" autocomplete=\"off\">\n        </div>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-mail-regular\">이메일</label>\n          <input class=\"cherrie-input\" id=\"dn-mail-regular\" type=\"email\" autocomplete=\"off\" placeholder=\"name@example.com\" aria-describedby=\"dn-mail-h-regular\">\n          <div class=\"cherrie-field__help\" id=\"dn-mail-h-regular\">로그인과 알림에 쓰입니다.</div>\n        </div>\n      </fieldset>\n      <fieldset class=\"cherrie-form-layout__group\">\n        <legend class=\"cherrie-form-layout__legend\">권한</legend>\n        <p class=\"cherrie-form-layout__desc\">이 멤버가 할 수 있는 일을 정합니다.</p>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-role-regular\">역할</label>\n          <div class=\"cherrie-select-wrap\">\n            <select class=\"cherrie-select\" id=\"dn-role-regular\">\n              <option>편집자</option>\n              <option>관리자</option>\n              <option>보기 전용</option>\n            </select>\n            <i class=\"cherrie-icon\" data-icon=\"caret-down\"></i>\n          </div>\n        </div>\n      </fieldset>\n      <div class=\"cherrie-form-layout__actions\">\n        <button type=\"reset\" class=\"cherrie-btn cherrie-btn--text\">취소</button>\n        <button type=\"submit\" class=\"cherrie-btn cherrie-btn--primary\">저장</button>\n      </div>\n    </form>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"폼 spacious\">\n    <form class=\"cherrie-form-layout\" aria-label=\"프로필 편집 (spacious)\" onsubmit=\"return false\">\n      <fieldset class=\"cherrie-form-layout__group\">\n        <legend class=\"cherrie-form-layout__legend\">기본 정보</legend>\n        <p class=\"cherrie-form-layout__desc\">이름과 이메일은 다른 멤버에게 보입니다.</p>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-name-spacious\">이름</label>\n          <input class=\"cherrie-input\" id=\"dn-name-spacious\" type=\"text\" autocomplete=\"off\">\n        </div>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-mail-spacious\">이메일</label>\n          <input class=\"cherrie-input\" id=\"dn-mail-spacious\" type=\"email\" autocomplete=\"off\" placeholder=\"name@example.com\" aria-describedby=\"dn-mail-h-spacious\">\n          <div class=\"cherrie-field__help\" id=\"dn-mail-h-spacious\">로그인과 알림에 쓰입니다.</div>\n        </div>\n      </fieldset>\n      <fieldset class=\"cherrie-form-layout__group\">\n        <legend class=\"cherrie-form-layout__legend\">권한</legend>\n        <p class=\"cherrie-form-layout__desc\">이 멤버가 할 수 있는 일을 정합니다.</p>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-role-spacious\">역할</label>\n          <div class=\"cherrie-select-wrap\">\n            <select class=\"cherrie-select\" id=\"dn-role-spacious\">\n              <option>편집자</option>\n              <option>관리자</option>\n              <option>보기 전용</option>\n            </select>\n            <i class=\"cherrie-icon\" data-icon=\"caret-down\"></i>\n          </div>\n        </div>\n      </fieldset>\n      <div class=\"cherrie-form-layout__actions\">\n        <button type=\"reset\" class=\"cherrie-btn cherrie-btn--text\">취소</button>\n        <button type=\"submit\" class=\"cherrie-btn cherrie-btn--primary\">저장</button>\n      </div>\n    </form>\n  </section>\n</div>",
      "shape": {
       "classes": [
-       "ui-form-layout"
+       "cherrie-form-layout"
       ],
       "attrs": []
      }
@@ -29237,11 +29237,11 @@ window.SystemData = {
      "name": "쪽 머리 자리 넷과 밀도",
      "title": "쪽 머리 자리 넷과 밀도",
      "note": "경로 · 제목 줄(배지 · 동작) · 설명 · 메타 줄. 520px 미만에서 동작이 설명 아래로 내려간다",
-     "source": "<div class=\"ui-page\" data-density=\"compact\">\n  <header class=\"ui-page-header\">\n    <nav class=\"ui-breadcrumb\" aria-label=\"경로 (compact)\">\n      <ol class=\"ui-breadcrumb__list\">\n        <li class=\"ui-breadcrumb__item\"><a class=\"ui-breadcrumb__link\" href=\"#\">주문</a><span class=\"ui-breadcrumb__sep\" aria-hidden=\"true\"><i class=\"ui-icon\" data-icon=\"caret-right\"></i></span></li>\n        <li class=\"ui-breadcrumb__item\"><span class=\"ui-breadcrumb__current\" aria-current=\"page\">목록</span></li>\n      </ol>\n    </nav>\n    <div class=\"ui-page-header__row\">\n      <h2 class=\"ui-page-header__title\">compact — 쪽 제목 20</h2>\n      <span class=\"ui-badge ui-badge--info\">미리보기</span>\n      <div class=\"ui-page-header__actions\">\n        <button type=\"button\" class=\"ui-btn ui-btn--secondary\">내보내기</button>\n        <button type=\"button\" class=\"ui-btn ui-btn--primary\"><i class=\"ui-icon\" data-icon=\"plus\"></i>새로 만들기</button>\n      </div>\n    </div>\n    <p class=\"ui-page-header__desc\">쪽 위 여백 24, 동작 단추 32, 쪽 머리 아래 24.</p>\n  </header>\n</div>\n<div class=\"ui-page\">\n  <header class=\"ui-page-header\">\n    <p class=\"ui-page-header__label\">기초</p>\n    <div class=\"ui-page-header__row\">\n      <h2 class=\"ui-page-header__title\">regular — 쪽 제목 26</h2>\n      <div class=\"ui-page-header__actions\">\n        <button type=\"button\" class=\"ui-btn ui-btn--secondary\">내보내기</button>\n        <button type=\"button\" class=\"ui-btn ui-btn--primary\"><i class=\"ui-icon\" data-icon=\"plus\"></i>새로 만들기</button>\n      </div>\n    </div>\n    <p class=\"ui-page-header__desc\">쪽 위 여백 32, 동작 단추 40, 쪽 머리 아래 32.</p>\n  </header>\n</div>\n<div class=\"ui-page\" data-density=\"spacious\">\n  <header class=\"ui-page-header\">\n    <p class=\"ui-page-header__label\">글</p>\n    <div class=\"ui-page-header__row\">\n      <h2 class=\"ui-page-header__title\">spacious — 쪽 제목 36</h2>\n    </div>\n    <p class=\"ui-page-header__desc\">쪽 위 여백 48, 설명 17/28. 동작은 설명 아래 줄에 둔다.</p>\n    <div class=\"ui-page-header__actions\">\n      <button type=\"button\" class=\"ui-btn ui-btn--primary\">구독하기</button>\n    </div>\n    <div class=\"ui-page-header__meta\"><span>디자인 시스템 문서</span><span aria-hidden=\"true\">·</span><time datetime=\"2026-12-07\">2026년 12월 7일</time></div>\n  </header>\n</div>",
+     "source": "<div class=\"cherrie-page\" data-density=\"compact\">\n  <header class=\"cherrie-page-header\">\n    <nav class=\"cherrie-breadcrumb\" aria-label=\"경로 (compact)\">\n      <ol class=\"cherrie-breadcrumb__list\">\n        <li class=\"cherrie-breadcrumb__item\"><a class=\"cherrie-breadcrumb__link\" href=\"#\">주문</a><span class=\"cherrie-breadcrumb__sep\" aria-hidden=\"true\"><i class=\"cherrie-icon\" data-icon=\"caret-right\"></i></span></li>\n        <li class=\"cherrie-breadcrumb__item\"><span class=\"cherrie-breadcrumb__current\" aria-current=\"page\">목록</span></li>\n      </ol>\n    </nav>\n    <div class=\"cherrie-page-header__row\">\n      <h2 class=\"cherrie-page-header__title\">compact — 쪽 제목 20</h2>\n      <span class=\"cherrie-badge cherrie-badge--info\">미리보기</span>\n      <div class=\"cherrie-page-header__actions\">\n        <button type=\"button\" class=\"cherrie-btn cherrie-btn--secondary\">내보내기</button>\n        <button type=\"button\" class=\"cherrie-btn cherrie-btn--primary\"><i class=\"cherrie-icon\" data-icon=\"plus\"></i>새로 만들기</button>\n      </div>\n    </div>\n    <p class=\"cherrie-page-header__desc\">쪽 위 여백 24, 동작 단추 32, 쪽 머리 아래 24.</p>\n  </header>\n</div>\n<div class=\"cherrie-page\">\n  <header class=\"cherrie-page-header\">\n    <p class=\"cherrie-page-header__label\">기초</p>\n    <div class=\"cherrie-page-header__row\">\n      <h2 class=\"cherrie-page-header__title\">regular — 쪽 제목 26</h2>\n      <div class=\"cherrie-page-header__actions\">\n        <button type=\"button\" class=\"cherrie-btn cherrie-btn--secondary\">내보내기</button>\n        <button type=\"button\" class=\"cherrie-btn cherrie-btn--primary\"><i class=\"cherrie-icon\" data-icon=\"plus\"></i>새로 만들기</button>\n      </div>\n    </div>\n    <p class=\"cherrie-page-header__desc\">쪽 위 여백 32, 동작 단추 40, 쪽 머리 아래 32.</p>\n  </header>\n</div>\n<div class=\"cherrie-page\" data-density=\"spacious\">\n  <header class=\"cherrie-page-header\">\n    <p class=\"cherrie-page-header__label\">글</p>\n    <div class=\"cherrie-page-header__row\">\n      <h2 class=\"cherrie-page-header__title\">spacious — 쪽 제목 36</h2>\n    </div>\n    <p class=\"cherrie-page-header__desc\">쪽 위 여백 48, 설명 17/28. 동작은 설명 아래 줄에 둔다.</p>\n    <div class=\"cherrie-page-header__actions\">\n      <button type=\"button\" class=\"cherrie-btn cherrie-btn--primary\">구독하기</button>\n    </div>\n    <div class=\"cherrie-page-header__meta\"><span>디자인 시스템 문서</span><span aria-hidden=\"true\">·</span><time datetime=\"2026-12-07\">2026년 12월 7일</time></div>\n  </header>\n</div>",
      "shape": {
       "classes": [
-       "ui-page",
-       "ui-page-header"
+       "cherrie-page",
+       "cherrie-page-header"
       ],
       "attrs": []
      }
@@ -29250,20 +29250,20 @@ window.SystemData = {
      "component": "Page",
      "name": "앱 틀 안의 읽는 쪽",
      "title": "앱 틀 안의 읽는 쪽",
-     "note": "AppShell + ui-page[data-frame=\"read\"][data-width=\"fill\"]. 쪽 안쪽 폭이 896px 이상이면 목차가 본문 폭 오른쪽 끝에 붙고, 본문 칸이 남는 폭을 받는다(오른쪽만 비지 않게)",
-     "source": "<div class=\"ui-app-shell\" data-ui=\"app-shell\">\n  <a class=\"ui-app-shell__skip\" href=\"#pf-read-main\">본문으로 건너뛰기</a>\n  <div class=\"ui-app-shell__grid\">\n    <div class=\"ui-app-shell__side\">\n      <nav class=\"ui-sidebar\" data-ui=\"sidebar\" aria-label=\"문서 탐색\">\n        <p class=\"ui-sidebar__brand\">Armatura</p>\n        <div class=\"ui-sidebar__group\">\n          <p class=\"ui-sidebar__group-title\">기초</p>\n          <ul class=\"ui-sidebar__list\">\n            <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">색</span></a></li>\n            <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">글자</span></a></li>\n            <li><a class=\"ui-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"ui-sidebar__label\">간격과 밀도</span></a></li>\n            <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">레이아웃</span></a></li>\n          </ul>\n        </div>\n      </nav>\n    </div>\n    <header class=\"ui-app-shell__top\">\n      <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu\" data-ui-open=\"pf-read-nav\" aria-label=\"메뉴 열기\" aria-haspopup=\"dialog\"><i class=\"ui-icon\" data-icon=\"list\"></i></button>\n      <div class=\"ui-app-shell__spacer\"></div>\n      <div class=\"ui-app-shell__actions\"><a class=\"ui-btn ui-btn--text\" href=\"#\">변경 기록</a></div>\n    </header>\n    <main class=\"ui-app-shell__main\" id=\"pf-read-main\" tabindex=\"-1\">\n      <div class=\"ui-page\" data-frame=\"read\" data-width=\"fill\">\n        <header class=\"ui-page-header\">\n          <nav class=\"ui-breadcrumb\" aria-label=\"경로\">\n            <ol class=\"ui-breadcrumb__list\">\n              <li class=\"ui-breadcrumb__item\"><a class=\"ui-breadcrumb__link\" href=\"#\">기초</a><span class=\"ui-breadcrumb__sep\" aria-hidden=\"true\"><i class=\"ui-icon\" data-icon=\"caret-right\"></i></span></li>\n              <li class=\"ui-breadcrumb__item\"><span class=\"ui-breadcrumb__current\" aria-current=\"page\">간격과 밀도</span></li>\n            </ol>\n          </nav>\n          <div class=\"ui-page-header__row\">\n            <h1 class=\"ui-page-header__title\">간격과 밀도</h1>\n          </div>\n          <p class=\"ui-page-header__desc\">간격은 숫자가 아니라 요소가 어느 그릇 안에 있느냐로 고른다. 사이트 최상위 요소에 data-density 하나를 달면 간격·여백·글자·조작 높이가 함께 바뀐다.</p>\n        </header>\n        <div class=\"ui-page__body\">\n          <section class=\"ui-section\" aria-labelledby=\"pf-s1\">\n            <div class=\"ui-section__header\">\n              <h2 class=\"ui-section__title\" id=\"pf-s1\">그릇이 간격을 정한다</h2>\n            </div>\n            <div class=\"ui-prose\">\n              <p>역할은 요소가 어느 그릇 안에 있느냐로 정해진다. 줄 안은 <code>gap-item</code>, 상자 안은 <code>gap-group</code>, 절 안은 <code>gap-block</code>, 쪽 안은 <code>gap-section</code>이다.</p>\n              <p>절 안 덩어리 사이와 쪽 안 덩어리 사이는 모든 밀도와 모든 폭에서 1:2다. 두 값이 비슷하면 모든 것이 고르게 떠서 답답해 보인다.</p>\n            </div>\n          </section>\n          <section class=\"ui-section\" aria-labelledby=\"pf-s2\">\n            <div class=\"ui-section__header\">\n              <h2 class=\"ui-section__title\" id=\"pf-s2\">밀도 셋</h2>\n            </div>\n            <div class=\"ui-table-wrap\">\n              <table class=\"ui-table\">\n                <caption class=\"ui-sr-only\">밀도별 값</caption>\n                <thead>\n                  <tr>\n                    <th scope=\"col\">값</th>\n                    <th scope=\"col\" class=\"ui-table__num\">compact</th>\n                    <th scope=\"col\" class=\"ui-table__num\">regular</th>\n                    <th scope=\"col\" class=\"ui-table__num\">spacious</th>\n                  </tr>\n                </thead>\n                <tbody>\n                  <tr>\n                    <td class=\"ui-table__primary\">절 안 / 쪽 안 간격</td>\n                    <td class=\"ui-table__num\">12 / 24</td>\n                    <td class=\"ui-table__num\">16 / 32</td>\n                    <td class=\"ui-table__num\">24 / 48</td>\n                  </tr>\n                  <tr>\n                    <td class=\"ui-table__primary\">표 행 높이</td>\n                    <td class=\"ui-table__num\">33</td>\n                    <td class=\"ui-table__num\">45</td>\n                    <td class=\"ui-table__num\">55</td>\n                  </tr>\n                  <tr>\n                    <td class=\"ui-table__primary\">본문 ↔ 옆 칸</td>\n                    <td class=\"ui-table__num\">32</td>\n                    <td class=\"ui-table__num\">48</td>\n                    <td class=\"ui-table__num\">64</td>\n                  </tr>\n                </tbody>\n              </table>\n            </div>\n          </section>\n          <section class=\"ui-section\" aria-labelledby=\"pf-s3\">\n            <div class=\"ui-section__header\">\n              <h2 class=\"ui-section__title\" id=\"pf-s3\">읽는 쪽 틀</h2>\n            </div>\n            <div class=\"ui-prose\">\n              <p>본문과 옆 칸을 한 묶음으로 만들어 시작선에 붙인다. 본문은 680px에서 멈추고, 옆 칸은 본문 오른쪽 끝에서 <code>gap-aside</code>만큼 떨어진다.</p>\n              <p>쪽 안쪽 폭이 896px보다 좁으면 옆 칸이 본문 위의 접힌 목차가 된다.</p>\n            </div>\n          </section>\n        </div>\n        <aside class=\"ui-page__aside\">\n          <nav class=\"ui-toc ui-toc--sticky\" data-ui=\"toc\" aria-label=\"이 쪽 목차\">\n            <p class=\"ui-toc__title\">이 쪽 목차</p>\n            <ol class=\"ui-toc__list\">\n              <li><a class=\"ui-toc__link\" href=\"#pf-s1\">그릇이 간격을 정한다</a></li>\n              <li><a class=\"ui-toc__link\" href=\"#pf-s2\">밀도 셋</a></li>\n              <li><a class=\"ui-toc__link\" href=\"#pf-s3\">읽는 쪽 틀</a></li>\n            </ol>\n          </nav>\n        </aside>\n      </div>\n    </main>\n  </div>\n  <dialog class=\"ui-overlay ui-overlay--drawer ui-app-shell__drawer\" id=\"pf-read-nav\" data-ui=\"drawer\" aria-label=\"문서 탐색\">\n    <section class=\"ui-drawer ui-drawer--left\">\n      <div class=\"ui-drawer__head\">\n        <h2 class=\"ui-drawer__title\">Armatura</h2>\n        <button type=\"button\" class=\"ui-drawer__close\" data-ui-close aria-label=\"메뉴 닫기\"><i class=\"ui-icon\" data-icon=\"x\"></i></button>\n      </div>\n      <div class=\"ui-drawer__body\">\n        <nav class=\"ui-sidebar\" data-ui=\"sidebar\" aria-label=\"문서 탐색\">\n          <div class=\"ui-sidebar__group\">\n            <p class=\"ui-sidebar__group-title\">기초</p>\n            <ul class=\"ui-sidebar__list\">\n              <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">색</span></a></li>\n              <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">글자</span></a></li>\n              <li><a class=\"ui-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"ui-sidebar__label\">간격과 밀도</span></a></li>\n              <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">레이아웃</span></a></li>\n            </ul>\n          </div>\n        </nav>\n      </div>\n    </section>\n  </dialog>\n</div>",
+     "note": "AppShell + cherrie-page[data-frame=\"read\"][data-width=\"fill\"]. 쪽 안쪽 폭이 896px 이상이면 목차가 본문 폭 오른쪽 끝에 붙고, 본문 칸이 남는 폭을 받는다(오른쪽만 비지 않게)",
+     "source": "<div class=\"cherrie-app-shell\" data-cherrie=\"app-shell\">\n  <a class=\"cherrie-app-shell__skip\" href=\"#pf-read-main\">본문으로 건너뛰기</a>\n  <div class=\"cherrie-app-shell__grid\">\n    <div class=\"cherrie-app-shell__side\">\n      <nav class=\"cherrie-sidebar\" data-cherrie=\"sidebar\" aria-label=\"문서 탐색\">\n        <p class=\"cherrie-sidebar__brand\">Armatura</p>\n        <div class=\"cherrie-sidebar__group\">\n          <p class=\"cherrie-sidebar__group-title\">기초</p>\n          <ul class=\"cherrie-sidebar__list\">\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">색</span></a></li>\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">글자</span></a></li>\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"cherrie-sidebar__label\">간격과 밀도</span></a></li>\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">레이아웃</span></a></li>\n          </ul>\n        </div>\n      </nav>\n    </div>\n    <header class=\"cherrie-app-shell__top\">\n      <button type=\"button\" class=\"cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-app-shell__menu\" data-cherrie-open=\"pf-read-nav\" aria-label=\"메뉴 열기\" aria-haspopup=\"dialog\"><i class=\"cherrie-icon\" data-icon=\"list\"></i></button>\n      <div class=\"cherrie-app-shell__spacer\"></div>\n      <div class=\"cherrie-app-shell__actions\"><a class=\"cherrie-btn cherrie-btn--text\" href=\"#\">변경 기록</a></div>\n    </header>\n    <main class=\"cherrie-app-shell__main\" id=\"pf-read-main\" tabindex=\"-1\">\n      <div class=\"cherrie-page\" data-frame=\"read\" data-width=\"fill\">\n        <header class=\"cherrie-page-header\">\n          <nav class=\"cherrie-breadcrumb\" aria-label=\"경로\">\n            <ol class=\"cherrie-breadcrumb__list\">\n              <li class=\"cherrie-breadcrumb__item\"><a class=\"cherrie-breadcrumb__link\" href=\"#\">기초</a><span class=\"cherrie-breadcrumb__sep\" aria-hidden=\"true\"><i class=\"cherrie-icon\" data-icon=\"caret-right\"></i></span></li>\n              <li class=\"cherrie-breadcrumb__item\"><span class=\"cherrie-breadcrumb__current\" aria-current=\"page\">간격과 밀도</span></li>\n            </ol>\n          </nav>\n          <div class=\"cherrie-page-header__row\">\n            <h1 class=\"cherrie-page-header__title\">간격과 밀도</h1>\n          </div>\n          <p class=\"cherrie-page-header__desc\">간격은 숫자가 아니라 요소가 어느 그릇 안에 있느냐로 고른다. 사이트 최상위 요소에 data-density 하나를 달면 간격·여백·글자·조작 높이가 함께 바뀐다.</p>\n        </header>\n        <div class=\"cherrie-page__body\">\n          <section class=\"cherrie-section\" aria-labelledby=\"pf-s1\">\n            <div class=\"cherrie-section__header\">\n              <h2 class=\"cherrie-section__title\" id=\"pf-s1\">그릇이 간격을 정한다</h2>\n            </div>\n            <div class=\"cherrie-prose\">\n              <p>역할은 요소가 어느 그릇 안에 있느냐로 정해진다. 줄 안은 <code>gap-item</code>, 상자 안은 <code>gap-group</code>, 절 안은 <code>gap-block</code>, 쪽 안은 <code>gap-section</code>이다.</p>\n              <p>절 안 덩어리 사이와 쪽 안 덩어리 사이는 모든 밀도와 모든 폭에서 1:2다. 두 값이 비슷하면 모든 것이 고르게 떠서 답답해 보인다.</p>\n            </div>\n          </section>\n          <section class=\"cherrie-section\" aria-labelledby=\"pf-s2\">\n            <div class=\"cherrie-section__header\">\n              <h2 class=\"cherrie-section__title\" id=\"pf-s2\">밀도 셋</h2>\n            </div>\n            <div class=\"cherrie-table-wrap\">\n              <table class=\"cherrie-table\">\n                <caption class=\"cherrie-sr-only\">밀도별 값</caption>\n                <thead>\n                  <tr>\n                    <th scope=\"col\">값</th>\n                    <th scope=\"col\" class=\"cherrie-table__num\">compact</th>\n                    <th scope=\"col\" class=\"cherrie-table__num\">regular</th>\n                    <th scope=\"col\" class=\"cherrie-table__num\">spacious</th>\n                  </tr>\n                </thead>\n                <tbody>\n                  <tr>\n                    <td class=\"cherrie-table__primary\">절 안 / 쪽 안 간격</td>\n                    <td class=\"cherrie-table__num\">12 / 24</td>\n                    <td class=\"cherrie-table__num\">16 / 32</td>\n                    <td class=\"cherrie-table__num\">24 / 48</td>\n                  </tr>\n                  <tr>\n                    <td class=\"cherrie-table__primary\">표 행 높이</td>\n                    <td class=\"cherrie-table__num\">33</td>\n                    <td class=\"cherrie-table__num\">45</td>\n                    <td class=\"cherrie-table__num\">55</td>\n                  </tr>\n                  <tr>\n                    <td class=\"cherrie-table__primary\">본문 ↔ 옆 칸</td>\n                    <td class=\"cherrie-table__num\">32</td>\n                    <td class=\"cherrie-table__num\">48</td>\n                    <td class=\"cherrie-table__num\">64</td>\n                  </tr>\n                </tbody>\n              </table>\n            </div>\n          </section>\n          <section class=\"cherrie-section\" aria-labelledby=\"pf-s3\">\n            <div class=\"cherrie-section__header\">\n              <h2 class=\"cherrie-section__title\" id=\"pf-s3\">읽는 쪽 틀</h2>\n            </div>\n            <div class=\"cherrie-prose\">\n              <p>본문과 옆 칸을 한 묶음으로 만들어 시작선에 붙인다. 본문은 680px에서 멈추고, 옆 칸은 본문 오른쪽 끝에서 <code>gap-aside</code>만큼 떨어진다.</p>\n              <p>쪽 안쪽 폭이 896px보다 좁으면 옆 칸이 본문 위의 접힌 목차가 된다.</p>\n            </div>\n          </section>\n        </div>\n        <aside class=\"cherrie-page__aside\">\n          <nav class=\"cherrie-toc cherrie-toc--sticky\" data-cherrie=\"toc\" aria-label=\"이 쪽 목차\">\n            <p class=\"cherrie-toc__title\">이 쪽 목차</p>\n            <ol class=\"cherrie-toc__list\">\n              <li><a class=\"cherrie-toc__link\" href=\"#pf-s1\">그릇이 간격을 정한다</a></li>\n              <li><a class=\"cherrie-toc__link\" href=\"#pf-s2\">밀도 셋</a></li>\n              <li><a class=\"cherrie-toc__link\" href=\"#pf-s3\">읽는 쪽 틀</a></li>\n            </ol>\n          </nav>\n        </aside>\n      </div>\n    </main>\n  </div>\n  <dialog class=\"cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer\" id=\"pf-read-nav\" data-cherrie=\"drawer\" aria-label=\"문서 탐색\">\n    <section class=\"cherrie-drawer cherrie-drawer--left\">\n      <div class=\"cherrie-drawer__head\">\n        <h2 class=\"cherrie-drawer__title\">Armatura</h2>\n        <button type=\"button\" class=\"cherrie-drawer__close\" data-cherrie-close aria-label=\"메뉴 닫기\"><i class=\"cherrie-icon\" data-icon=\"x\"></i></button>\n      </div>\n      <div class=\"cherrie-drawer__body\">\n        <nav class=\"cherrie-sidebar\" data-cherrie=\"sidebar\" aria-label=\"문서 탐색\">\n          <div class=\"cherrie-sidebar__group\">\n            <p class=\"cherrie-sidebar__group-title\">기초</p>\n            <ul class=\"cherrie-sidebar__list\">\n              <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">색</span></a></li>\n              <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">글자</span></a></li>\n              <li><a class=\"cherrie-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"cherrie-sidebar__label\">간격과 밀도</span></a></li>\n              <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">레이아웃</span></a></li>\n            </ul>\n          </div>\n        </nav>\n      </div>\n    </section>\n  </dialog>\n</div>",
      "shape": {
       "classes": [
-       "ui-page",
-       "ui-page-header"
+       "cherrie-page",
+       "cherrie-page-header"
       ],
       "attrs": [
        "data-frame=\"read\"",
        "data-width=\"fill\"",
-       "data-ui=app-shell",
-       "data-ui=sidebar",
-       "data-ui=toc",
-       "data-ui=drawer"
+       "data-cherrie=app-shell",
+       "data-cherrie=sidebar",
+       "data-cherrie=toc",
+       "data-cherrie=drawer"
       ]
      }
     },
@@ -29271,16 +29271,16 @@ window.SystemData = {
      "component": "Page",
      "name": "상단 막대 사이트의 한 열 쪽",
      "title": "상단 막대 사이트의 한 열 쪽",
-     "note": "TopNav + ui-page(data-frame 없음 = content). 상표와 쪽 제목이 같은 세로선에서 시작한다",
-     "source": "<header class=\"ui-top-nav\" data-ui=\"top-nav\">\n  <div class=\"ui-top-nav__inner\">\n    <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle\" data-ui-open=\"pf-content-menu\" aria-label=\"메뉴 열기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><i class=\"ui-icon\" data-icon=\"list\"></i></button>\n    <a class=\"ui-top-nav__brand\" href=\"#\">Armatura</a>\n    <nav class=\"ui-top-nav__links\" aria-label=\"주요 메뉴\">\n      <a class=\"ui-top-nav__link\" href=\"#\">시작하기</a>\n      <a class=\"ui-top-nav__link\" href=\"#\" aria-current=\"page\">컴포넌트</a>\n      <a class=\"ui-top-nav__link\" href=\"#\">변경 기록</a>\n    </nav>\n  </div>\n</header>\n<main class=\"ui-page\">\n  <header class=\"ui-page-header\">\n    <div class=\"ui-page-header__row\">\n      <h1 class=\"ui-page-header__title\">배치 부품</h1>\n      <span class=\"ui-badge\">4</span>\n      <div class=\"ui-page-header__actions\">\n        <a class=\"ui-btn ui-btn--text\" href=\"#\">README 열기</a>\n        <button type=\"button\" class=\"ui-btn ui-btn--secondary\">묶음 내려받기</button>\n      </div>\n    </div>\n    <p class=\"ui-page-header__desc\">화면을 조립하는 틀이다. 간격은 부모의 gap 으로 주고, 요소마다 margin 을 주지 않는다.</p>\n  </header>\n  <div class=\"ui-grid ui-grid--auto\" style=\"--_min: 240px\">\n    <article class=\"ui-card\">\n      <h2 class=\"ui-card__title\">Stack</h2>\n      <div class=\"ui-card__body\">자식을 세로로 쌓고 간격을 부모의 gap 으로 준다.</div>\n    </article>\n    <article class=\"ui-card\">\n      <h2 class=\"ui-card__title\">Cluster</h2>\n      <div class=\"ui-card__body\">자식을 가로로 놓다가 폭이 모자라면 다음 줄로 내린다.</div>\n    </article>\n    <article class=\"ui-card\">\n      <h2 class=\"ui-card__title\">Grid</h2>\n      <div class=\"ui-card__body\">열 격자다. 열 사이는 절 안 간격이다.</div>\n    </article>\n    <article class=\"ui-card\">\n      <h2 class=\"ui-card__title\">Page</h2>\n      <div class=\"ui-card__body\">쪽의 여백과 큰 덩어리 사이 간격을 준다.</div>\n    </article>\n  </div>\n</main>\n<dialog class=\"ui-mobile-menu\" id=\"pf-content-menu\" data-ui=\"mobile-menu\" aria-label=\"메뉴\">\n  <div class=\"ui-mobile-menu__panel\">\n    <div class=\"ui-mobile-menu__head\">\n      <p class=\"ui-mobile-menu__title\">Armatura</p>\n      <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon\" data-ui-close aria-label=\"메뉴 닫기\"><i class=\"ui-icon\" data-icon=\"x\"></i></button>\n    </div>\n    <nav class=\"ui-mobile-menu__body\" aria-label=\"전체 메뉴\">\n      <ul class=\"ui-mobile-menu__list\">\n        <li><a class=\"ui-mobile-menu__link\" href=\"#\">시작하기<i class=\"ui-icon\" data-icon=\"caret-right\"></i></a></li>\n        <li><a class=\"ui-mobile-menu__link\" href=\"#\" aria-current=\"page\">컴포넌트<i class=\"ui-icon\" data-icon=\"caret-right\"></i></a></li>\n        <li><a class=\"ui-mobile-menu__link\" href=\"#\">변경 기록<i class=\"ui-icon\" data-icon=\"caret-right\"></i></a></li>\n      </ul>\n    </nav>\n  </div>\n</dialog>",
+     "note": "TopNav + cherrie-page(data-frame 없음 = content). 상표와 쪽 제목이 같은 세로선에서 시작한다",
+     "source": "<header class=\"cherrie-top-nav\" data-cherrie=\"top-nav\">\n  <div class=\"cherrie-top-nav__inner\">\n    <button type=\"button\" class=\"cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-top-nav__toggle\" data-cherrie-open=\"pf-content-menu\" aria-label=\"메뉴 열기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><i class=\"cherrie-icon\" data-icon=\"list\"></i></button>\n    <a class=\"cherrie-top-nav__brand\" href=\"#\">Armatura</a>\n    <nav class=\"cherrie-top-nav__links\" aria-label=\"주요 메뉴\">\n      <a class=\"cherrie-top-nav__link\" href=\"#\">시작하기</a>\n      <a class=\"cherrie-top-nav__link\" href=\"#\" aria-current=\"page\">컴포넌트</a>\n      <a class=\"cherrie-top-nav__link\" href=\"#\">변경 기록</a>\n    </nav>\n  </div>\n</header>\n<main class=\"cherrie-page\">\n  <header class=\"cherrie-page-header\">\n    <div class=\"cherrie-page-header__row\">\n      <h1 class=\"cherrie-page-header__title\">배치 부품</h1>\n      <span class=\"cherrie-badge\">4</span>\n      <div class=\"cherrie-page-header__actions\">\n        <a class=\"cherrie-btn cherrie-btn--text\" href=\"#\">README 열기</a>\n        <button type=\"button\" class=\"cherrie-btn cherrie-btn--secondary\">묶음 내려받기</button>\n      </div>\n    </div>\n    <p class=\"cherrie-page-header__desc\">화면을 조립하는 틀이다. 간격은 부모의 gap 으로 주고, 요소마다 margin 을 주지 않는다.</p>\n  </header>\n  <div class=\"cherrie-grid cherrie-grid--auto\" style=\"--_min: 240px\">\n    <article class=\"cherrie-card\">\n      <h2 class=\"cherrie-card__title\">Stack</h2>\n      <div class=\"cherrie-card__body\">자식을 세로로 쌓고 간격을 부모의 gap 으로 준다.</div>\n    </article>\n    <article class=\"cherrie-card\">\n      <h2 class=\"cherrie-card__title\">Cluster</h2>\n      <div class=\"cherrie-card__body\">자식을 가로로 놓다가 폭이 모자라면 다음 줄로 내린다.</div>\n    </article>\n    <article class=\"cherrie-card\">\n      <h2 class=\"cherrie-card__title\">Grid</h2>\n      <div class=\"cherrie-card__body\">열 격자다. 열 사이는 절 안 간격이다.</div>\n    </article>\n    <article class=\"cherrie-card\">\n      <h2 class=\"cherrie-card__title\">Page</h2>\n      <div class=\"cherrie-card__body\">쪽의 여백과 큰 덩어리 사이 간격을 준다.</div>\n    </article>\n  </div>\n</main>\n<dialog class=\"cherrie-mobile-menu\" id=\"pf-content-menu\" data-cherrie=\"mobile-menu\" aria-label=\"메뉴\">\n  <div class=\"cherrie-mobile-menu__panel\">\n    <div class=\"cherrie-mobile-menu__head\">\n      <p class=\"cherrie-mobile-menu__title\">Armatura</p>\n      <button type=\"button\" class=\"cherrie-btn cherrie-btn--ghost cherrie-btn--icon\" data-cherrie-close aria-label=\"메뉴 닫기\"><i class=\"cherrie-icon\" data-icon=\"x\"></i></button>\n    </div>\n    <nav class=\"cherrie-mobile-menu__body\" aria-label=\"전체 메뉴\">\n      <ul class=\"cherrie-mobile-menu__list\">\n        <li><a class=\"cherrie-mobile-menu__link\" href=\"#\">시작하기<i class=\"cherrie-icon\" data-icon=\"caret-right\"></i></a></li>\n        <li><a class=\"cherrie-mobile-menu__link\" href=\"#\" aria-current=\"page\">컴포넌트<i class=\"cherrie-icon\" data-icon=\"caret-right\"></i></a></li>\n        <li><a class=\"cherrie-mobile-menu__link\" href=\"#\">변경 기록<i class=\"cherrie-icon\" data-icon=\"caret-right\"></i></a></li>\n      </ul>\n    </nav>\n  </div>\n</dialog>",
      "shape": {
       "classes": [
-       "ui-page",
-       "ui-page-header"
+       "cherrie-page",
+       "cherrie-page-header"
       ],
       "attrs": [
-       "data-ui=top-nav",
-       "data-ui=mobile-menu"
+       "data-cherrie=top-nav",
+       "data-cherrie=mobile-menu"
       ]
      }
     },
@@ -29288,19 +29288,19 @@ window.SystemData = {
      "component": "Page",
      "name": "왼쪽 탐색이 있는 문서 사이트",
      "title": "왼쪽 탐색이 있는 문서 사이트",
-     "note": "TopNav --full + ui-page-shell + 읽는 쪽. 탐색 항목 글자가 상표와 같은 x에서 시작한다",
-     "source": "<header class=\"ui-top-nav ui-top-nav--full\" data-ui=\"top-nav\">\n  <div class=\"ui-top-nav__inner\">\n    <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle\" data-ui-open=\"pf-shell-menu\" aria-label=\"메뉴 열기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><i class=\"ui-icon\" data-icon=\"list\"></i></button>\n    <a class=\"ui-top-nav__brand\" href=\"#\">Armatura</a>\n    <nav class=\"ui-top-nav__links\" aria-label=\"주요 메뉴\">\n      <a class=\"ui-top-nav__link\" href=\"#\" aria-current=\"page\">문서</a>\n      <a class=\"ui-top-nav__link\" href=\"#\">변경 기록</a>\n    </nav>\n  </div>\n</header>\n<div class=\"ui-page-shell\">\n  <nav class=\"ui-page-shell__nav\" aria-label=\"문서 탐색\">\n    <div class=\"ui-sidebar\" data-ui=\"sidebar\">\n      <div class=\"ui-sidebar__group\">\n        <p class=\"ui-sidebar__group-title\">시작</p>\n        <ul class=\"ui-sidebar__list\">\n          <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">시작하기</span></a></li>\n          <li><a class=\"ui-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"ui-sidebar__label\">쪽 틀 고르기</span></a></li>\n          <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">밀도 고르기</span></a></li>\n        </ul>\n      </div>\n    </div>\n  </nav>\n  <main class=\"ui-page\" data-frame=\"read\">\n    <header class=\"ui-page-header\">\n      <p class=\"ui-page-header__label\">시작</p>\n      <div class=\"ui-page-header__row\">\n        <h1 class=\"ui-page-header__title\">쪽 틀 고르기</h1>\n      </div>\n      <p class=\"ui-page-header__desc\">겉 틀은 AppShell · TopNav · ui-page-shell 중 무엇을 쓰느냐로 정하고, 본문 배치는 data-frame 으로 고른다.</p>\n    </header>\n    <div class=\"ui-page__body\">\n      <section class=\"ui-section\" aria-labelledby=\"pf-t1\">\n        <div class=\"ui-section__header\">\n          <h2 class=\"ui-section__title\" id=\"pf-t1\">본문 배치 셋</h2>\n        </div>\n        <div class=\"ui-prose\">\n          <p><code>content</code>는 한 열이고 표·격자가 쪽 끝선까지 간다. <code>read</code>는 글 본문 680px와 옆 칸 240px다. <code>bands</code>는 화면 폭 띠를 쌓는다.</p>\n        </div>\n      </section>\n    </div>\n  </main>\n</div>\n<dialog class=\"ui-overlay ui-overlay--drawer\" id=\"pf-shell-menu\" data-ui=\"drawer\" aria-label=\"문서 탐색\">\n  <section class=\"ui-drawer ui-drawer--left\">\n    <div class=\"ui-drawer__head\">\n      <h2 class=\"ui-drawer__title\">Armatura</h2>\n      <button type=\"button\" class=\"ui-drawer__close\" data-ui-close aria-label=\"메뉴 닫기\"><i class=\"ui-icon\" data-icon=\"x\"></i></button>\n    </div>\n    <div class=\"ui-drawer__body\">\n      <nav class=\"ui-sidebar\" data-ui=\"sidebar\" aria-label=\"문서 탐색\">\n        <div class=\"ui-sidebar__group\">\n          <p class=\"ui-sidebar__group-title\">시작</p>\n          <ul class=\"ui-sidebar__list\">\n            <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">시작하기</span></a></li>\n            <li><a class=\"ui-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"ui-sidebar__label\">쪽 틀 고르기</span></a></li>\n            <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">밀도 고르기</span></a></li>\n          </ul>\n        </div>\n      </nav>\n    </div>\n  </section>\n</dialog>",
+     "note": "TopNav --full + cherrie-page-shell + 읽는 쪽. 탐색 항목 글자가 상표와 같은 x에서 시작한다",
+     "source": "<header class=\"cherrie-top-nav cherrie-top-nav--full\" data-cherrie=\"top-nav\">\n  <div class=\"cherrie-top-nav__inner\">\n    <button type=\"button\" class=\"cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-top-nav__toggle\" data-cherrie-open=\"pf-shell-menu\" aria-label=\"메뉴 열기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><i class=\"cherrie-icon\" data-icon=\"list\"></i></button>\n    <a class=\"cherrie-top-nav__brand\" href=\"#\">Armatura</a>\n    <nav class=\"cherrie-top-nav__links\" aria-label=\"주요 메뉴\">\n      <a class=\"cherrie-top-nav__link\" href=\"#\" aria-current=\"page\">문서</a>\n      <a class=\"cherrie-top-nav__link\" href=\"#\">변경 기록</a>\n    </nav>\n  </div>\n</header>\n<div class=\"cherrie-page-shell\">\n  <nav class=\"cherrie-page-shell__nav\" aria-label=\"문서 탐색\">\n    <div class=\"cherrie-sidebar\" data-cherrie=\"sidebar\">\n      <div class=\"cherrie-sidebar__group\">\n        <p class=\"cherrie-sidebar__group-title\">시작</p>\n        <ul class=\"cherrie-sidebar__list\">\n          <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">시작하기</span></a></li>\n          <li><a class=\"cherrie-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"cherrie-sidebar__label\">쪽 틀 고르기</span></a></li>\n          <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">밀도 고르기</span></a></li>\n        </ul>\n      </div>\n    </div>\n  </nav>\n  <main class=\"cherrie-page\" data-frame=\"read\">\n    <header class=\"cherrie-page-header\">\n      <p class=\"cherrie-page-header__label\">시작</p>\n      <div class=\"cherrie-page-header__row\">\n        <h1 class=\"cherrie-page-header__title\">쪽 틀 고르기</h1>\n      </div>\n      <p class=\"cherrie-page-header__desc\">겉 틀은 AppShell · TopNav · cherrie-page-shell 중 무엇을 쓰느냐로 정하고, 본문 배치는 data-frame 으로 고른다.</p>\n    </header>\n    <div class=\"cherrie-page__body\">\n      <section class=\"cherrie-section\" aria-labelledby=\"pf-t1\">\n        <div class=\"cherrie-section__header\">\n          <h2 class=\"cherrie-section__title\" id=\"pf-t1\">본문 배치 셋</h2>\n        </div>\n        <div class=\"cherrie-prose\">\n          <p><code>content</code>는 한 열이고 표·격자가 쪽 끝선까지 간다. <code>read</code>는 글 본문 680px와 옆 칸 240px다. <code>bands</code>는 화면 폭 띠를 쌓는다.</p>\n        </div>\n      </section>\n    </div>\n  </main>\n</div>\n<dialog class=\"cherrie-overlay cherrie-overlay--drawer\" id=\"pf-shell-menu\" data-cherrie=\"drawer\" aria-label=\"문서 탐색\">\n  <section class=\"cherrie-drawer cherrie-drawer--left\">\n    <div class=\"cherrie-drawer__head\">\n      <h2 class=\"cherrie-drawer__title\">Armatura</h2>\n      <button type=\"button\" class=\"cherrie-drawer__close\" data-cherrie-close aria-label=\"메뉴 닫기\"><i class=\"cherrie-icon\" data-icon=\"x\"></i></button>\n    </div>\n    <div class=\"cherrie-drawer__body\">\n      <nav class=\"cherrie-sidebar\" data-cherrie=\"sidebar\" aria-label=\"문서 탐색\">\n        <div class=\"cherrie-sidebar__group\">\n          <p class=\"cherrie-sidebar__group-title\">시작</p>\n          <ul class=\"cherrie-sidebar__list\">\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">시작하기</span></a></li>\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"cherrie-sidebar__label\">쪽 틀 고르기</span></a></li>\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">밀도 고르기</span></a></li>\n          </ul>\n        </div>\n      </nav>\n    </div>\n  </section>\n</dialog>",
      "shape": {
       "classes": [
-       "ui-page-shell",
-       "ui-page",
-       "ui-page-header"
+       "cherrie-page-shell",
+       "cherrie-page",
+       "cherrie-page-header"
       ],
       "attrs": [
        "data-frame=\"read\"",
-       "data-ui=top-nav",
-       "data-ui=sidebar",
-       "data-ui=drawer"
+       "data-cherrie=top-nav",
+       "data-cherrie=sidebar",
+       "data-cherrie=drawer"
       ]
      }
     },
@@ -29308,14 +29308,14 @@ window.SystemData = {
      "component": "Page",
      "name": "띠 쪽",
      "title": "띠 쪽",
-     "note": "ui-page[data-frame=\"bands\"] + ui-band. 바탕이 같은 띠가 이어지면 둘째 띠의 위 여백을 접는다",
-     "source": "<main class=\"ui-page\" data-frame=\"bands\">\n  <section class=\"ui-band\" aria-labelledby=\"pf-b1\">\n    <header class=\"ui-page-header\">\n      <div class=\"ui-page-header__row\">\n        <h2 class=\"ui-page-header__title\" id=\"pf-b1\">사이트 성격에 맞춘 밀도</h2>\n      </div>\n      <p class=\"ui-page-header__desc\">행을 훑고 고치는 업무 화면은 compact, 문서와 소비자 앱은 regular, 읽는 글과 랜딩은 spacious 다.</p>\n      <div class=\"ui-page-header__actions\"><a class=\"ui-btn ui-btn--primary\" href=\"#\">밀도 고르기</a></div>\n    </header>\n  </section>\n  <section class=\"ui-band\" aria-labelledby=\"pf-b2\">\n    <header class=\"ui-page-header\">\n      <div class=\"ui-page-header__row\">\n        <h2 class=\"ui-page-header__title\" id=\"pf-b2\">본문 폭은 밀도와 무관하다</h2>\n      </div>\n      <p class=\"ui-page-header__desc\">본문 폭(content-max 1200)과 읽는 폭(measure 680)은 세 밀도에서 같다.</p>\n    </header>\n  </section>\n  <section class=\"ui-band ui-band--subtle\" aria-labelledby=\"pf-b3\">\n    <header class=\"ui-page-header\">\n      <div class=\"ui-page-header__row\">\n        <h2 class=\"ui-page-header__title\" id=\"pf-b3\">44px 규칙은 밀도보다 먼저다</h2>\n      </div>\n      <p class=\"ui-page-header__desc\">손가락 화면과 600px 미만에서는 글자 조작 요소와 행이 44px 이상이 된다.</p>\n    </header>\n  </section>\n</main>",
+     "note": "cherrie-page[data-frame=\"bands\"] + cherrie-band. 바탕이 같은 띠가 이어지면 둘째 띠의 위 여백을 접는다",
+     "source": "<main class=\"cherrie-page\" data-frame=\"bands\">\n  <section class=\"cherrie-band\" aria-labelledby=\"pf-b1\">\n    <header class=\"cherrie-page-header\">\n      <div class=\"cherrie-page-header__row\">\n        <h2 class=\"cherrie-page-header__title\" id=\"pf-b1\">사이트 성격에 맞춘 밀도</h2>\n      </div>\n      <p class=\"cherrie-page-header__desc\">행을 훑고 고치는 업무 화면은 compact, 문서와 소비자 앱은 regular, 읽는 글과 랜딩은 spacious 다.</p>\n      <div class=\"cherrie-page-header__actions\"><a class=\"cherrie-btn cherrie-btn--primary\" href=\"#\">밀도 고르기</a></div>\n    </header>\n  </section>\n  <section class=\"cherrie-band\" aria-labelledby=\"pf-b2\">\n    <header class=\"cherrie-page-header\">\n      <div class=\"cherrie-page-header__row\">\n        <h2 class=\"cherrie-page-header__title\" id=\"pf-b2\">본문 폭은 밀도와 무관하다</h2>\n      </div>\n      <p class=\"cherrie-page-header__desc\">본문 폭(content-max 1200)과 읽는 폭(measure 680)은 세 밀도에서 같다.</p>\n    </header>\n  </section>\n  <section class=\"cherrie-band cherrie-band--subtle\" aria-labelledby=\"pf-b3\">\n    <header class=\"cherrie-page-header\">\n      <div class=\"cherrie-page-header__row\">\n        <h2 class=\"cherrie-page-header__title\" id=\"pf-b3\">44px 규칙은 밀도보다 먼저다</h2>\n      </div>\n      <p class=\"cherrie-page-header__desc\">손가락 화면과 600px 미만에서는 글자 조작 요소와 행이 44px 이상이 된다.</p>\n    </header>\n  </section>\n</main>",
      "shape": {
       "classes": [
-       "ui-page",
-       "ui-band",
-       "ui-page-header",
-       "ui-band--subtle"
+       "cherrie-page",
+       "cherrie-band",
+       "cherrie-page-header",
+       "cherrie-band--subtle"
       ],
       "attrs": [
        "data-frame=\"bands\""
