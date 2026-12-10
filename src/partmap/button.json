@@ -1,0 +1,50 @@
+{
+  "component": "Button",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "button",
+      "class": "cherrie-btn",
+      "variants": {
+        "variant": {
+          "primary": "cherrie-btn--primary",
+          "key": "cherrie-btn--key",
+          "secondary": "cherrie-btn--secondary",
+          "text": "cherrie-btn--text",
+          "danger": "cherrie-btn--danger",
+          "ghost": "cherrie-btn--ghost"
+        },
+        "size": {
+          "xs": "cherrie-btn--xs",
+          "sm": "cherrie-btn--sm",
+          "lg": "cherrie-btn--lg"
+        },
+        "block": {
+          "true": "cherrie-btn--block"
+        },
+        "iconOnly": {
+          "true": "cherrie-btn--icon"
+        },
+        "pill": {
+          "true": "cherrie-btn--pill"
+        }
+      },
+      "states": [
+        "[disabled]",
+        "[aria-busy=true]"
+      ],
+      "note": "모양은 variant·size. 꺼짐은 disabled, 불러오는 중은 aria-busy"
+    },
+    "label": {
+      "name": "Label",
+      "tag": "span",
+      "class": "cherrie-btn__label",
+      "markers": [
+        "cherrie-btn__label"
+      ],
+      "in": "root",
+      "note": "불러오는 중 단추의 글자. 표시 클래스(CSS 규칙 없음)"
+    }
+  }
+}

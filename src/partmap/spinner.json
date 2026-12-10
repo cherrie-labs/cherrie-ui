@@ -1,0 +1,24 @@
+{
+  "component": "Spinner",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "span",
+      "class": "cherrie-spinner",
+      "props": {
+        "aria-hidden": "true"
+      },
+      "variants": {
+        "size": {
+          "md": "cherrie-spinner--md",
+          "lg": "cherrie-spinner--lg",
+          "xl": "cherrie-spinner--xl"
+        },
+        "accent": {
+          "true": "cherrie-spinner--accent"
+        }
+      }
+    }
+  }
+}

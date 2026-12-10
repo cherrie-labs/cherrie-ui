@@ -4,7 +4,7 @@
 //   node tools/react/test-react.mjs --quick        React 19 한 판만
 //   node tools/react/test-react.mjs --shots <폴더>  캡처를 남긴다
 //   node tools/react/test-react.mjs --component Menu  고른 부품만(견주기·SSR)
-//   node tools/react/test-react.mjs --only tailwind  한 절만(types · ssr · compare · controlled · edge · vue · tailwind)
+//   node tools/react/test-react.mjs --only tailwind  한 절만(types · ssr · compare · controlled · edge · vue · tailwind · static)
 // 장면(걸음)은 헤드리스 바닐라 시험과 같은 것(tools/headless/scenarios.mjs)을 쓴다.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -37,12 +37,7 @@ const pickArg = args.includes('--component') ? args[args.indexOf('--component') 
 const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
 
 /** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 따로 띄우면 같은 화소이고 장면을 이어 돌릴 때만 나는 차이만 적는다 */
-const SHOT_ALLOW = {
-  'Combobox/목록에 없는 도시는 새로 만들기 행': {
-    visible: 4,
-    why: '▾ 단추 아이콘 가장자리 화소 3~4개가 3 단계 다르다. 마크업·계산 스타일이 같고 이 장면만 따로 돌리면 같은 화소다(앞 걸음에서 남은 회전 전환의 래스터 반올림)'
-  }
-};
+const SHOT_ALLOW = {};
 
 let failed = false;
 const fail = msg => { failed = true; console.log(`  ✗ ${msg}`); };
@@ -376,6 +371,13 @@ try {
     errors.forEach(e => fail(`Tailwind 쪽 콘솔: ${e}`));
     await page.close();
     console.log(`\nTailwind 쪽: 확인 ${checks.length}개 — ${checks.join(' / ')}`);
+  }
+
+  /* 코어 없는 부품(순수 표현 부품): 생성한 React·Vue 부품이 지금 미리보기와 같은 DOM 을 낸다(SSR, test-static.mjs) */
+  if (want('static')) {
+    try {
+      execFileSync(process.execPath, [path.join(here, 'test-static.mjs'), ...(quick ? ['--quick'] : [])], { stdio: 'inherit' });
+    } catch { fail('코어 없는 부품의 서버 그리기 견주기(test-static.mjs)'); }
   }
 
   if (failed) { console.log('\nFAIL'); process.exitCode = 1; }

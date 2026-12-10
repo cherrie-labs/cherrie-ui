@@ -1,0 +1,48 @@
+{
+  "component": "Divider",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "hr",
+      "class": "cherrie-divider",
+      "variants": {
+        "variant": {
+          "strong": "cherrie-divider--strong"
+        },
+        "orientation": {
+          "vertical": "cherrie-divider--vertical"
+        },
+        "labeled": {
+          "true": "cherrie-divider--label"
+        }
+      },
+      "variantTags": {
+        "orientation": {
+          "vertical": {
+            "tag": "span",
+            "props": {
+              "role": "separator",
+              "aria-orientation": "vertical"
+            }
+          }
+        },
+        "labeled": {
+          "true": {
+            "tag": "div",
+            "props": {
+              "role": "separator"
+            }
+          }
+        }
+      },
+      "note": "가로선은 hr, 세로선은 span(role=separator, aria-orientation=vertical), 글자 든 선(labeled)은 div(role=separator). 변형이 태그를 정한다"
+    },
+    "label": {
+      "name": "Label",
+      "tag": "span",
+      "class": "cherrie-divider__label",
+      "in": "root"
+    }
+  }
+}

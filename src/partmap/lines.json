@@ -1,0 +1,12 @@
+{
+  "component": "Lines",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "div",
+      "class": "cherrie-lines",
+      "note": "쪽 여백과 본문 폭은 data-pad·data-gap 으로 준다"
+    }
+  }
+}

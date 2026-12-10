@@ -1,0 +1,51 @@
+{
+  "component": "Avatar",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "span",
+      "class": "cherrie-avatar",
+      "propsWhen": {
+        "aria-label": {
+          "role": "img"
+        }
+      },
+      "variants": {
+        "size": {
+          "sm": "cherrie-avatar--sm",
+          "lg": "cherrie-avatar--lg",
+          "xl": "cherrie-avatar--xl"
+        },
+        "more": {
+          "true": "cherrie-avatar--more"
+        }
+      },
+      "note": "글자 아바타는 aria-label 이 있을 때만 role=img 가 붙는다. 꾸밈이면 aria-hidden=\"true\" 를 단다"
+    },
+    "status": {
+      "name": "Status",
+      "tag": "span",
+      "class": "cherrie-avatar__status",
+      "props": {
+        "role": "img"
+      },
+      "variants": {
+        "status": {
+          "online": "cherrie-avatar__status--online",
+          "away": "cherrie-avatar__status--away",
+          "busy": "cherrie-avatar__status--busy"
+        }
+      },
+      "in": "root"
+    },
+    "group": {
+      "name": "Group",
+      "tag": "div",
+      "class": "cherrie-avatar-stack",
+      "props": {
+        "role": "group"
+      }
+    }
+  }
+}

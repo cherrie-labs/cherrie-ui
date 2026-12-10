@@ -1,0 +1,48 @@
+{
+  "component": "StatusDot",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "span",
+      "class": "cherrie-status-dot",
+      "propsWhen": {
+        "!aria-label": {
+          "aria-hidden": "true"
+        }
+      },
+      "variants": {
+        "tone": {
+          "success": "cherrie-status-dot--success",
+          "warning": "cherrie-status-dot--warning",
+          "danger": "cherrie-status-dot--danger",
+          "info": "cherrie-status-dot--info",
+          "neutral": "cherrie-status-dot--neutral",
+          "key": "cherrie-status-dot--key"
+        },
+        "size": {
+          "sm": "cherrie-status-dot--sm",
+          "lg": "cherrie-status-dot--lg"
+        },
+        "hollow": {
+          "true": "cherrie-status-dot--hollow"
+        },
+        "live": {
+          "true": "cherrie-status-dot--live"
+        }
+      },
+      "note": "꾸밈이면 aria-hidden 이 붙고, 점만 뜻을 나르면 aria-label 과 role=\"img\"를 단다(aria-label 이 있으면 aria-hidden 이 붙지 않는다)"
+    },
+    "wrap": {
+      "name": "Status",
+      "tag": "span",
+      "class": "cherrie-status",
+      "variants": {
+        "size": {
+          "sm": "cherrie-status--sm"
+        }
+      },
+      "note": "점과 글자를 한 줄로 묶는다"
+    }
+  }
+}
