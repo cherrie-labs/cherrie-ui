@@ -159,6 +159,11 @@ async function compare(component, scenario, o = {}) {
     }
   }
   // 장면 전체에서 본 디자인 클래스 자국이 같아야 한다. 대응표로 설명 못 하는 클래스가 새 쪽에 남거나, 대응표에서 빠져 새 쪽에 없으면 실패다
+  // o.classIgnore: { 자국: 까닭 } — 쪽 구성이 달라 생기는 차이(Vue 증명 쪽에는 정적 「열린 모양」 예가 없다)
+  Object.entries(o.classIgnore || {}).forEach(([c, why]) => {
+    if (seen.before.has(c) !== seen.after.has(c)) intended.push({ step: '끝', label: '디자인 클래스 자국', key: 'classes', why: `${c}: ${why}` });
+    seen.before.delete(c); seen.after.delete(c);
+  });
   const onlyBefore = [...seen.before].filter(c => !seen.after.has(c)).sort();
   const onlyAfter = [...seen.after].filter(c => !seen.before.has(c)).sort();
   if (onlyBefore.length || onlyAfter.length) {

@@ -451,6 +451,10 @@ function MultiSelectDemo() {
         </section>
       </div>
       <div className="pv-pad"></div>
+    </>
+  );
+}
+
 /* ── ToggleButton ── */
 // aria-pressed 는 앱 상태가 원천이다(Menu 체크 항목과 같다). 누르면 onChange 로 받아 바꾸고, 켜진 모양 아이콘은 채운 굵기로 그린다
 function Toggle({ initial = false, ic, onPressed, children, ...rest }) {

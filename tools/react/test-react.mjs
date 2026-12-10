@@ -315,7 +315,7 @@ try {
   /* 6. Vue 증명: Vue 연결 층 + Vue 틀로 만든 Dialog. 미리보기의 눌러 보는 두 예만 옮겼으므로(정적 「열린 모양」 예는 없다) 캡처는 견주지 않고 동작만 견준다 */
   if (want('vue')) {
     const noShots = SCENARIOS.Dialog.map(([label, act, o = {}]) => [label, act, { ...o, shot: false }]);
-    const r = await compare('Dialog', noShots, { after: '/components/Dialog/vue.html', ready: 'html[data-react-ready]', tag: '-vue' });
+    const r = await compare('Dialog', noShots, { after: '/components/Dialog/vue.html', ready: 'html[data-react-ready]', tag: '-vue', classIgnore: { 'div.cherrie-overlay': 'Vue 증명 쪽은 눌러 보는 두 예만 옮겨 정적 「열린 모양」 예(막만 그린 div)가 없다' } });
     report('Dialog — Vue 3', r);
     // 템플릿 꼴: 선언하지 않은 속성의 케밥 이름(default-open)과 값 없는 참(defaultOpen), v-model:open
     const { page: vp, errors: verr } = await open('/tools/react/vue-edge.html', { ready: 'html[data-react-ready]' });
