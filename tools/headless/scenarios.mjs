@@ -85,9 +85,14 @@ export function observe() {
  * @param {{ browser: any, base: string, shotsDir?: string | null }} env
  */
 export function harness({ browser, base, shotsDir = null }) {
+/** 쪽 → 손가락 화면으로 열었나(isMobile) */
+const MOBILE = new WeakMap();
+
 async function open(url, { width = 1200, height = 900, ready = null, touch = false } = {}) {
   // touch: 손가락 화면(pointer: coarse)으로 연다
   const page = await browser.newPage({ viewport: { width, height }, ...(touch ? { hasTouch: true, isMobile: true } : {}) });
+  // 캡처 전 다시 래스터(기기 화소 비율 바꾸기)가 연 모양(isMobile)을 그대로 되돌리게 적어 둔다
+  MOBILE.set(page, touch);
   page.setDefaultTimeout(2500);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -150,6 +155,12 @@ async function compare(component, scenario, o = {}) {
       await before.page.mouse.move(0, 0); await after.page.mouse.move(0, 0);
       for (const pg of [before.page, after.page]) await pg.addStyleTag({ content: '* { caret-color: transparent !important; }' });
       await Promise.all([waitAnimations(before.page), waitAnimations(after.page)]);
+      // 쪽 전체를 한 번 다시 그린 뒤 찍는다. 부분 다시 그리기만 거친 초점 고리 모서리는 같은 쪽끼리 찍어도
+      // 안티에일리어싱이 달라진다(말풍선 장면에서 옛 미리보기끼리 견줘도 24화소가 오락가락했다)
+      await Promise.all([before.page, after.page].map(pg => pg.evaluate(() => new Promise(r => {
+        const b = document.body; b.style.opacity = '0.99'; void b.offsetHeight;
+        requestAnimationFrame(() => { b.style.opacity = ''; requestAnimationFrame(() => requestAnimationFrame(r)); });
+      }))));
       await Promise.all([settle(before.page), settle(after.page)]);
       // 찍기 전에 쪽 전체를 다시 래스터한다(기기 화소 비율을 잠깐 2로 바꿨다 되돌림). 앞 캡처가 굳힌 래스터 조각은
       // 행이 밀렸다 돌아올 때 일부만 다시 그려져 획 가장자리가 1~3 단계 흔들린다(TreeList 체크 표시에서 확인: 첫 캡처·펼침·접힘이
@@ -158,7 +169,7 @@ async function compare(component, scenario, o = {}) {
         const cdp = await pg.context().newCDPSession(pg);
         const v = pg.viewportSize();
         for (const deviceScaleFactor of [2, 1]) {
-          await cdp.send('Emulation.setDeviceMetricsOverride', { width: v.width, height: v.height, deviceScaleFactor, mobile: false });
+          await cdp.send('Emulation.setDeviceMetricsOverride', { width: v.width, height: v.height, deviceScaleFactor, mobile: !!MOBILE.get(pg) });
           await settle(pg);
         }
         await cdp.detach();
