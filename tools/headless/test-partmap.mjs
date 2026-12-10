@@ -39,6 +39,11 @@ assert.equal(schemaProblems('t', { component: 'X', headless: 'x', parts: { a: { 
 assert.equal(schemaProblems('t', { component: 'X', headless: 'x', parts: { a: { in: 'b' } } }).length, 1);
 assert.equal(schemaProblems('t', { component: 'X', headless: 'x', parts: { a: { class: 'y' } }, extra: 1 }).length, 1);
 assert.deepEqual(schemaProblems('t', { component: 'X', headless: 'x', parts: { a: { class: 'y' } } }), []);
+// of 는 대응표의 다른 코어 부위를 가리킨다(없는 부위·별칭의 별칭·디자인 부위는 막는다)
+assert.deepEqual(schemaProblems('t', { component: 'X', headless: 'x', parts: { a: { class: 'y' }, b: { of: 'a' } } }), []);
+assert.equal(schemaProblems('t', { component: 'X', headless: 'x', parts: { b: { of: 'a' } } }).length, 1);
+assert.equal(schemaProblems('t', { component: 'X', headless: 'x', parts: { a: {}, b: { of: 'a' }, c: { of: 'b' } } }).length, 1);
+assert.equal(schemaProblems('t', { component: 'X', headless: 'x', parts: { a: {}, b: { of: 'a', design: true } } }).length, 1);
 assert.equal(hasClass('cherrie-dialog'), true);
 assert.equal(hasClass('cherrie-dialog__nope'), false);
 // 코어 없는 부품(static): main 부위 root 하나, headless 없음, vnode 없음

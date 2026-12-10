@@ -24,7 +24,7 @@ export async function readPartmaps() {
 export const TOP_KEYS = ['component', 'headless', 'static', 'parts', 'iconSlots', 'designExports', 'unpublished'];
 /** 코어 없는 부품의 부위에 붙일 수 있는 헤드리스 동작(behavior). 값은 코어 명세 이름이고, 생성 부품이 그 명세의 뿌리 부위로 그 부위를 그린다 */
 export const BEHAVIORS = ['overflow'];
-export const PART_KEYS = ['name', 'class', 'in', 'design', 'vnode', 'tag', 'props', 'icon', 'variants', 'states', 'note', 'main', 'markers', 'variantTags', 'propsWhen', 'asIcon', 'iconWeight', 'wrapText', 'allowNative', 'behavior'];
+export const PART_KEYS = ['name', 'class', 'in', 'design', 'vnode', 'tag', 'props', 'icon', 'variants', 'states', 'note', 'main', 'markers', 'variantTags', 'propsWhen', 'asIcon', 'iconWeight', 'wrapText', 'allowNative', 'behavior', 'of'];
 export const SLOT_KEYS = ['part', 'icon', 'note'];
 
 /**
@@ -74,6 +74,7 @@ export function schemaProblems(file, map) {
       p.markers.filter(c => !all.includes(c)).forEach(c => out.push(`${file}: 부위 ${name} 의 표시 클래스 ${c} 가 class·변형 클래스에 없다`));
     }
     if (p.in && !map.parts[p.in]) out.push(`${file}: 부위 ${name} 의 in(${p.in}) 이 대응표에 없다`);
+    if (p.of !== undefined && (p.design || p.vnode || !map.parts[p.of] || map.parts[p.of].of)) out.push(`${file}: 부위 ${name} 의 of(${p.of}) 는 대응표의 다른 코어 부위여야 하고, design·vnode 와 함께 달 수 없다`);
     if (p.name !== undefined && !/^[A-Z][A-Za-z0-9]*$/.test(p.name)) out.push(`${file}: 부위 ${name} 의 name(${p.name}) 은 대문자로 시작하는 낙타 이름이어야 한다`);
   }
   // 프레임워크용 이름은 부품 안에서 겹치지 않는다(vnode 부위는 컴포넌트가 아니다)
@@ -105,6 +106,7 @@ export async function coreSpecs() {
  *   name: string, Name: string, HName: string, kind: 'headless' | 'design' | 'vnode',
  *   tag: string, retag: boolean, classes: string[], props: Record<string, unknown>, icon: string | null,
  *   variants: Array<{ prop: string, boolean: boolean, map: Record<string, string> }>,
+ *   optionAttrs?: Array<{ prop: string, attr: string }>,
  *   many: boolean, generated: boolean, also: string[],
  *   prepend: Slot[], append: Slot[], before: Slot[], after: Slot[],
  *   scope: Record<string, number>,
@@ -115,6 +117,20 @@ export async function coreSpecs() {
  *   rank 는 코어 generate 의 자리(0)와 fallback(1…) 순위. multi 면 자리 후보가 여럿이라 가장 앞선 후보 하나만 그린다(연결 층의 Slot)
  * @typedef {{ component: string, headless: string, specExport: string, apiMethods: string[], file: string, parts: PartModel[], options: string[], controls: string[], controlTypes: Record<string, string>, controlNullable: string[], optionTypes: Record<string, string>, iconSlots: any[], designExports: Array<{ from: string, names: string[] }>, unpublished: string }} ComponentModel
  */
+
+/**
+ * 변형 중 코어 옵션을 이 부위의 속성 값으로 읽는 것(참·거짓 변형, 있음·같음·여럿·조상·숫자 읽기는 뺀다).
+ * 옵션은 part 를 적지 않으면 뿌리(root)에서 읽는다
+ * @returns {Array<{ prop: string, attr: string }>}
+ */
+function optionAttrsOf(spec, core, variants) {
+  return Object.entries(variants || {}).flatMap(([prop, vmap]) => {
+    const rs = spec.options && spec.options[prop];
+    if (!rs || Object.keys(vmap).join() === 'true' || typeof rs.attr !== 'string') return [];
+    if (rs.present || rs.equals !== undefined || rs.any || rs.ancestor || rs.number) return [];
+    return (rs.part || 'root') === core ? [{ prop, attr: rs.attr }] : [];
+  });
+}
 
 /**
  * 옵션의 타입을 읽는 방법에서 정한다. 있음·같음 → 참·거짓, number → 수, DOM 참·거짓 prop → 참·거짓, 그 밖 → 글자.
@@ -161,12 +177,14 @@ export async function buildModels() {
     /** @type {Record<string, PartModel>} */
     const parts = {};
     for (const [name, p] of Object.entries(map.parts)) {
-      const ps = spec.parts[name];
+      // of: 같은 코어 부위를 다른 클래스로 그리는 두 번째 이름(사이드바의 하위 링크 SubItem 은 코어의 item 이다)
+      const core = p.of || name;
+      const ps = spec.parts[core];
       const kind = p.vnode ? 'vnode' : p.design ? 'design' : ps ? 'headless' : fail(`부위 ${name} 는 코어에 없다. 디자인만의 부위면 "design": true, 코어가 그리는 VNode 면 "vnode": true 를 단다`);
       parts[name] = {
         // Name: 프레임워크용 이름(대응표 name, 없으면 부위 이름의 낙타 대문자). 생성 부품이 <Dialog.Trigger> 처럼 이 이름으로 낸다
         // HName: 헤드리스 연결 층의 부위 컴포넌트 이름(코어 부위 이름의 낙타 대문자, createComponent 가 단다)
-        name, Name: p.name || pascal(name), HName: pascal(name), kind,
+        name, Name: p.name || pascal(name), HName: pascal(core), kind,
         tag: p.tag || (ps && (ps.tag || (ps.generate && ps.generate.tag))) || 'div',
         // 대응표가 코어의 기본 태그와 다른 태그를 고르면(서랍 상자는 section) 생성 부품이 as 로 넘긴다
         retag: !!(p.tag && ps && p.tag !== (ps.tag || (ps.generate && ps.generate.tag) || 'div')),
@@ -174,8 +192,11 @@ export async function buildModels() {
         props: p.props || {},
         icon: p.icon || null,
         variants: Object.entries(p.variants || {}).map(([prop, vmap]) => ({ prop, boolean: Object.keys(vmap).join() === 'true', map: vmap })),
+        // 변형 이름이 코어 옵션 이름과 같고 그 옵션을 이 부위의 속성 값 그대로 읽으면, 변형 값을 그 속성으로도 낸다.
+        // 연결 층이 그린 뒤 문서에서 옵션을 다시 읽으므로 <Tabs.Root variant="segmented"> 만으로 코어 옵션이 닿는다(공급자 prop 이 있으면 그쪽이 먼저)
+        optionAttrs: ps ? optionAttrsOf(spec, core, p.variants) : [],
         many: !!(ps && ps.many),
-        generated: !!(ps && ps.generate),
+        generated: !p.of && !!(ps && ps.generate),
         also: (ps && ps.also) || [],
         prepend: [], append: [], before: [], after: [],
         scope: {},
@@ -219,7 +240,7 @@ export async function buildModels() {
       // 공개 옵션(prop). 연결 층이 쓰는 안쪽 값(internal: Chart 의 count·drawn)은 prop 이 아니다
       options: Object.entries(spec.options || {}).filter(([, rs]) => !rs.internal).map(([k]) => k),
       controls: Object.keys(spec.controls || {}),
-      // 옵션의 타입: 읽는 방법에서 정한다(있음·같음·여럿 중 하나 → 참·거짓, number → 수, DOM 참·거짓 prop → 참·거짓, 그 밖 → 글자)
+      // 옵션의 타입: optionType 이 읽는 방법에서 정한다(여럿 중 하나는 갈래 타입을 모은다. Sidebar sync 는 글자, Dialog alert 는 참·거짓)
       optionTypes: Object.fromEntries(Object.entries(spec.options || {}).map(([k, rs]) => [k, optionType(rs)])),
       controlNullable: Object.entries(spec.controls || {}).filter(([, c]) => c.nullable).map(([k]) => k),
       controlTypes: Object.fromEntries(Object.entries(spec.controls || {}).map(([k, c]) => [k, c.type || 'unknown'])),

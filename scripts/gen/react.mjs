@@ -29,7 +29,9 @@ function partCode(m, p) {
   const defaults = [
     design ? `...((as || ${q(p.tag)}) === "button" ? { "type": "button" } : {}), ` : '',
     Object.keys(bound).length ? `...(as ? {} : { ${Object.entries(bound).map(([k, v]) => `${q(k)}: ${q(v)}`).join(', ')} }), ` : '',
-    Object.entries(always).map(([k, v]) => `${q(k)}: ${q(v)}, `).join('')
+    Object.entries(always).map(([k, v]) => `${q(k)}: ${q(v)}, `).join(''),
+    // 코어 옵션을 읽는 속성(variant → data-variant). 작성자가 그 속성을 직접 주면 그쪽이 이긴다
+    (p.optionAttrs || []).map(o => `${q(o.attr)}: ${o.prop}, `).join('')
   ].join('');
   const own = p.icon ? `children === undefined ? icon(${q(p.icon)}) : children` : 'children';
   // 자리 후보가 여럿인 생성 부위를 감싸면 그 순위를 아래로 알린다

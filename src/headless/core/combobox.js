@@ -365,7 +365,9 @@ export function createCombobox(init) {
         if ((v === "" || v == null) ? !s.sel && !s.dirty : !!s.sel && String(s.sel.value) === String(v) && !s.dirty) return s;
         const found = s.options.find(x => String(x.value) === String(v));
         const opt = v === "" || v == null ? null : (found || { value: String(v), label: /** @type {string} */ (e.label) || String(v) });
-        return { ...s, sel: opt, dirty: false, inputValue: opt ? opt.label : "" };
+        // 옵션을 아직 모르고 이름표도 없으면(서버 그리기 첫 상태) 입력 칸에 코드값을 보이지 않고 비워 둔다. 옵션이 오면($items) 이름표로 채운다
+        const shown = !opt ? "" : found || e.label ? opt.label : "";
+        return { ...s, sel: opt, dirty: false, inputValue: shown };
       }
       case "$items": {
         // 옵션 원천(<select> 의 <option>)을 앱이 바꿨다. 목록을 다시 읽고, <option selected> 가 바뀌었으면 고른 값도 따른다
@@ -374,6 +376,9 @@ export function createCombobox(init) {
         const mark = list.find(x => x.selected) || null;
         let next = { ...s, options: list, marked: mark ? mark.value : null };
         if (mark && mark.value !== s.marked) next = { ...next, sel: mark, dirty: false, inputValue: mark.label };
+        // 값이 목록보다 먼저 왔으면(서버 그리기 첫 상태의 defaultValue) 이름표를 값 그대로 두었다. 목록이 오면 이름표를 맞춘다
+        const known = next.sel && list.find(x => x.value === String(next.sel.value));
+        if (known && next.sel && (known.label !== next.sel.label || (!next.dirty && next.inputValue !== known.label))) next = { ...next, sel: known, inputValue: next.dirty ? next.inputValue : known.label };
         return next.open ? rerender(next, fx) : next;
       }
       case "$options": {

@@ -93,7 +93,7 @@ export function start(specs, opts = {}) {
       const ps = inst.spec.parts[name];
       done.set(name, ps.many ? [] : null); // 서로 가리키는 within 을 끊는다
       const scope = ps.within ? single(locate(ps.within)) : null;
-      let v = ps.within && !scope ? (ps.many ? [] : null) : findPart(inst.root, name, ps, scope, claimed);
+      let v = ps.within && !scope ? (ps.many ? [] : null) : findPart(inst.root, name, ps, scope, claimed, locate);
       if (!ps.many && !v) v = inst.generated.get(name) || null;
       done.set(name, v);
       return v;
@@ -300,7 +300,6 @@ export function start(specs, opts = {}) {
           if (ps.many) {
             /** @type {Element[]} */ (v || []).forEach(el => {
               add(el, inst.machine.props(name, keyOf(el)));
-              // 모음 항목마다 채우는 자식(복사 단추의 아이콘 등)
               const kids = inst.machine.children(name, keyOf(el));
               if (kids !== undefined) fills.push([el, kids]);
             });

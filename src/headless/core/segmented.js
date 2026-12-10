@@ -61,7 +61,7 @@ export function createSegmented(init) {
   function measure(s, fx, reveal) {
     const label = s.labels[index(s)];
     if (!label) return;
-    fx.push({ type: "measure", target: ref("item", label), into: ref("root"), vars: { left: "--_x", width: "--_w" }, reveal });
+    fx.push({ type: "measure-into", target: ref("item", label), into: ref("root"), vars: { left: "--_x", width: "--_w" }, reveal });
   }
   function watch(fx) {
     fx.push({ type: "observe-resize", id: "segmented", targets: [ref("root"), ref("item")], then: { type: "resize" } });

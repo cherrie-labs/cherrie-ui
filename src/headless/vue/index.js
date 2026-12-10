@@ -209,8 +209,7 @@ export function createComponent(spec, opts = {}) {
         out = keepAuthorTrue(out, rest);
         if (Object.keys(merged.style).length || userStyle) out.style = [userStyle, merged.style];
         const tag = props.as || main.tag || (main.generate && main.generate.tag) || "div";
-        // 모음 부위는 항목 열쇠(key)로 그 항목의 자식을 받는다(React 연결 층과 같다)
-        const kids = main.many ? inst.machine.children(names[0], key) : inst.machine.children(names[0]);
+        const kids = inst.view().children(names[0], main.many ? key : undefined);
         const el = kids !== undefined ? h(tag, out, kids.map((/** @type {VNode | string} */ c, /** @type {number} */ i) => renderVNode(inst, c, i))) : h(tag, out, slots.default ? slots.default() : undefined);
         const extra = main.many ? eachNodes(inst, names[0], key) : [];
         return extra.length ? [el, ...extra] : el;

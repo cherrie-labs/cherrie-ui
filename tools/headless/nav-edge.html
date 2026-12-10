@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Cherrie 헤드리스 — 탐색 부품 경계(클래스 없음)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 반대 검토(PR #106) 4·8·9·11 의 바닐라 장면. test-browser 가 연다.
+     4: 앱이 aria-current="step" 을 옮기면 Stepper 가 따른다.
+     8: 영역은 틀의 직계 자식 [data-region] 만이다(서랍 안의 data-region 이 inert 로 막히지 않는다).
+     9: 작성자가 둔 inert 는 붙을 때도, 서랍을 여닫은 뒤에도 남는다.
+     11: data-scroll-target 이 없는 id 를 가리키면 창의 스크롤을 본다.
+     7: 앱 틀 안의 사이드바 둘은 data-cherrie-sync 없이도 고른 항목을 맞춘다(옛 app-shell.js 와 같은 범위). 틀 밖 막대는 맞추지 않는다. -->
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 24px; }
+  #tall { height: 3000px; }
+</style>
+<script type="module">
+  import { specs } from "../../src/headless/core/index.js";
+  import { start } from "../../src/headless/vanilla/index.js";
+  window.CherrieHeadless = start(specs);
+  document.documentElement.setAttribute("data-headless-ready", "");
+</script>
+</head>
+<body>
+  <header id="ne-top" data-cherrie="top-nav" data-scroll-target="no-such-box">위 막대</header>
+
+  <ol id="ne-steps" data-cherrie="stepper">
+    <li aria-current="step">하나</li>
+    <li>둘</li>
+    <li>셋</li>
+  </ol>
+  <button type="button" id="ne-step-move">앱이 셋째 단계로 옮긴다</button>
+
+  <div id="ne-frame" data-cherrie="frame">
+    <header data-region="head"><button type="button" id="ne-open" popovertarget="ne-nav">메뉴 열기</button></header>
+    <nav data-region="nav" id="ne-nav" popover aria-label="메뉴">
+      <a href="#" id="ne-nav-a" aria-current="page">홈</a>
+      <div data-region="inner" id="ne-inner"><a href="#" id="ne-inner-a">안쪽 링크</a></div>
+    </nav>
+    <main data-region="main"><a href="#" id="ne-main-a">본문 링크</a></main>
+    <aside data-region="aside" id="ne-aside" inert><a href="#" id="ne-aside-a">작성자가 막아 둔 칸</a></aside>
+  </div>
+
+  <div id="ne-shell" data-cherrie="app-shell">
+    <nav id="ne-sb1" data-cherrie="sidebar" data-select aria-label="데스크톱 메뉴"><a href="#a" aria-current="page">가</a> <a href="#b">나</a> <a href="#c">다</a></nav>
+    <nav id="ne-sb2" data-cherrie="sidebar" data-select aria-label="서랍 메뉴"><a href="#a" aria-current="page">가</a> <a href="#b">나</a> <a href="#c">다</a></nav>
+  </div>
+  <nav id="ne-sb3" data-cherrie="sidebar" data-select aria-label="틀 밖 메뉴"><a href="#a" aria-current="page">가</a> <a href="#b">나</a> <a href="#c">다</a></nav>
+
+  <div id="tall"></div>
+<script>
+document.getElementById("ne-step-move").addEventListener("click", () => {
+  const lis = document.querySelectorAll("#ne-steps li");
+  lis.forEach(li => li.removeAttribute("aria-current"));
+  lis[2].setAttribute("aria-current", "step");
+});
+</script>
+</body>
+</html>

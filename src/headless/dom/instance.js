@@ -21,6 +21,46 @@ import { readValue, labelOf } from "../vanilla/find.js";
 
 export const pascal = s => s.replace(/(^|[-_:])([a-z])/g, (_, __, c) => c.toUpperCase());
 
+export { sameValue };
+
+/**
+ * 요소 없이 읽는 곳(React·Vue 가 그리는 중의 작성자 prop). 읽기 명세를 DOM 과 같은 뜻으로 푼다
+ * @typedef {{ attr(name: string): unknown, prop(name: string): unknown, text(): string | undefined, elements(): number | undefined }} PropSource
+ */
+
+/**
+ * 읽기 명세(ReadSpec)를 작성자 prop 에서 읽는다. readValue(DOM)와 같은 값을 낸다. 다른 부위·조상에서 읽는 명세는 모른다(기본값)
+ * @param {import("../core/contract").ReadSpec} rs
+ * @param {PropSource} src
+ * @returns {unknown}
+ */
+export function readFromSource(rs, src) {
+  if (rs.any) {
+    /** @type {unknown} */
+    let last;
+    for (const r of rs.any) {
+      last = readFromSource(r, src);
+      if (last !== undefined && last !== null && last !== "" && last !== false) return last;
+    }
+    return rs.default !== undefined ? rs.default : last;
+  }
+  if (rs.part || rs.ancestor) return rs.default;
+  /** @type {unknown} */
+  let v;
+  if (rs.text) v = src.text();
+  else if (rs.elements) v = src.elements();
+  else if (rs.prop) v = src.prop(rs.prop);
+  else if (rs.attr) {
+    const a = src.attr(rs.attr);
+    const on = a !== undefined && a !== null && a !== false;
+    if (rs.present) v = on;
+    else if (rs.equals !== undefined) v = on && String(a) === rs.equals;
+    else v = on ? String(a === true ? "" : a) : null;
+  }
+  if (rs.number && v != null) v = Number(v);
+  if (v === undefined || v === null || (typeof v === "number" && Number.isNaN(v))) return rs.default;
+  return v;
+}
 
 /**
  * 연결 층 하나(React, Vue …)가 공급자마다 하나씩 만든다. 프레임워크를 모른다.
@@ -67,6 +107,12 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     fixed: {},
     /** @type {Record<string, boolean>} 코어에 「바깥이 제어한다」고 알린 값 */
     ctl: {},
+    /** @type {any} 붙기 전 그림의 미리 보기 기계 */
+    preview: null,
+    /** 미리 보기 기계를 만든 항목의 서명 */
+    previewSig: "",
+    /** 붙기 전에 미리 보기로 그렸다(붙은 뒤 한 번 다시 그린다) */
+    previewed: false,
     /** @type {() => void} idref 부위가 붙거나 떨어지면 부른다(연결 층이 뿌리를 다시 그린다) */
     relink: () => {},
     /** @type {Map<string, Map<string, { rank: number, force: () => void }>>} 만들어 넣는 부위의 자리 후보 */
@@ -126,13 +172,58 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     rootWatch.mo.observe(el, { attributes: true, attributeFilter: ROOT_ATTRS });
   }
 
+  /** 모음에서 한 항목만 갖는 읽기 속성(ReadSpec.exclusive): 부위 → 속성 이름 */
+  const EXCLUSIVE = (() => {
+    /** @type {Record<string, Set<string>>} */
+    const out = {};
+    Object.entries(parts).forEach(([p, ps]) => Object.values(ps.read || {}).forEach(rs => {
+      if (rs.exclusive && rs.attr) (out[p] = out[p] || new Set()).add(rs.attr);
+    }));
+    return out;
+  })();
+  /** 작성자가 한 항목에라도 준 exclusive 속성: 부위 → 속성 이름. 한 번 맡으면 그 모음은 작성자가 맡는다 */
+  /** @type {Map<string, Set<string>>} */
+  const authored = new Map();
+
+  /** 다른 모음 부위가 가리키는 id 로 찾는 모음 부위(목차의 절 ← 링크의 href): 부위 → 찾기 */
+  /** @type {Record<string, { idref: string, from: string }>} */
+  const DERIVED = {};
+  Object.entries(parts).forEach(([p, ps]) => {
+    if (!ps.many) return;
+    for (const x of ps.find || []) {
+      if ("idref" in x && x.from && parts[x.from] && parts[x.from].many) { DERIVED[p] = { idref: x.idref, from: x.from }; return; }
+    }
+  });
+  /**
+   * 그리지 않은(등록되지 않은) idref 모음 부위는 문서에서 찾는다(바닐라와 같은 규칙). 열쇠는 가리키는 항목의 열쇠
+   * @param {string} part
+   * @returns {Map<string, Element>}
+   */
+  function itemsOf(part) {
+    const reg = many.get(part);
+    if ((reg && reg.size) || !DERIVED[part]) return reg || new Map();
+    const { idref, from } = DERIVED[part];
+    /** @type {Map<string, Element>} */
+    const out = new Map();
+    for (const [k, el] of many.get(from) || []) {
+      let v = (el.getAttribute(idref) || "").trim();
+      if (idref === "href") {
+        if (v.charAt(0) !== "#") continue;
+        try { v = decodeURIComponent(v.slice(1)); } catch (e) { continue; }
+      } else v = v.split(/\s+/)[0] || "";
+      const t = v ? el.ownerDocument.getElementById(v) : null;
+      if (t && ![...out.values()].includes(t)) out.set(k, t);
+    }
+    return out;
+  }
+
   /** 모음 부위의 요소: 문서 순서대로(등록 순서가 아니다. 나중에 끼어든 항목도 제자리에 선다) */
   function manyEls(part) {
-    const list = [...(many.get(part) || new Map()).values()];
+    const list = [...itemsOf(part).values()];
     return list.sort((a, b) => (a === b ? 0 : a.compareDocumentPosition(b) & 4 ? -1 : 1));
   }
   function keyOfEl(part, el) {
-    for (const [k, v] of many.get(part) || []) if (v === el) return k;
+    for (const [k, v] of itemsOf(part)) if (v === el) return k;
     return undefined;
   }
 
@@ -141,11 +232,19 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     const ps = parts[r.$part];
     if (ps && ps.many) {
       if (r.key === undefined) return manyEls(r.$part);
-      return (many.get(r.$part) || new Map()).get(r.key) || null;
+      return itemsOf(r.$part).get(r.key) || null;
     }
     let el = els.get(r.$part) || null;
     // 그리지 않은 부위가 찾기 목록에 「뿌리 자신」을 두면 뿌리로 본다(상자가 없는 대화상자는 뿌리가 상자)
     if (!el && ps && (ps.find || []).some(f => "self" in f)) el = rootEl();
+    // 그리지 않은 부위가 뿌리의 속성으로 가리키는 요소(목차의 data-scroll-target 상자)는 문서에서 찾는다(바닐라와 같은 규칙)
+    if (!el && ps) {
+      let attr = "";
+      for (const x of ps.find || []) if ("idref" in x && !x.from) { attr = x.idref; break; }
+      const root = rootEl();
+      const id = attr && root ? (root.getAttribute(attr) || "").trim().split(/\s+/)[0] : "";
+      if (id && root) el = root.ownerDocument.getElementById(id);
+    }
     if (r.key === undefined) return el;
     const host = el || rootEl();
     // [ 로 시작하는 열쇠는 그 부위 안에서 찾는 속성 선택자다(달력의 초점 받을 날처럼 id 를 달지 않는 VNode 요소). 계약 변경(0.2 7단계 input)
@@ -165,7 +264,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       const internal = !!(/** @type {any} */ (rs).internal);
       if (!(spec.controls && k in spec.controls) && !fact && !internal && inst.props[k] !== undefined) { out[k] = inst.props[k]; return; }
       out[k] = fromDom && rootEl()
-        ? readValue(rs, rootEl(), p => (parts[p] && parts[p].many ? manyEls(p)[0] || null : resolve({ $part: p })))
+        ? readValue(rs, rootEl(), p => { const r = parts[p] && parts[p].many ? manyEls(p)[0] || null : resolve({ $part: p }); return Array.isArray(r) ? r[0] || null : r; })
         : rs.default;
     });
     return out;
@@ -216,6 +315,11 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     // 문서에서 읽을 수 없으므로 바닐라가 마크업에서 읽던 처음 항목을 prop 으로 준다. 계약 변경(0.2 7단계 input)
     const first = inst.props.defaultItems && typeof inst.props.defaultItems === "object" ? inst.props.defaultItems : {};
     inst.machine = spec.create({ name: spec.name, options, ids: ids(), items: first, label: inst.lastLabel, idBase, shared });
+    // 제어 값·기본값(default<이름>)은 붙은 뒤 첫 맞추기(syncControls)에서 항목을 읽은 다음에 넣는다(항목 기준 값이 버려지지 않게).
+    // 붙기 전 그림(서버 그리기·첫 그림)은 작성자 prop 으로 읽은 항목과 그 값으로 만든 미리 보기(view)로 그린다
+    inst.preview = null;
+    inst.previewSig = "";
+    inst.previewed = false;
     inst.runner = null;
     inst.reported = {};
     inst.fixed = {};
@@ -420,7 +524,58 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       // 부모가 값을 바꿨다(요청을 승인했거나 스스로 정했다). 닫히는 중처럼 지금 받을 수 없으면 코어가 무시하고, 다음 맞추기에서 다시 보낸다
       give(want);
     });
-    inst.started = true;
+    if (!inst.started) {
+      inst.started = true;
+      // 붙기 전 그림은 미리 보기 기계로 그렸다. 처리기도 그 기계 것이라, 진짜 기계로 한 번 다시 그린다
+      if (inst.previewed) { inst.previewed = false; inst.relink(); }
+    }
+  }
+
+  /** 붙기 전(서버 그리기·첫 그림)에 그리는 동안 작성자 prop 에서 읽은 모음 항목: 부위 → 열쇠 → 항목 */
+  /** @type {Map<string, Map<string, Record<string, unknown>>>} */
+  const hints = new Map();
+  /**
+   * 그리는 중의 모음 부위 항목을 작성자 prop 으로 읽어 둔다(붙기 전만). 붙은 뒤의 열쇠와 같은 열쇠(React useId)를 쓴다
+   * @param {string} part @param {string} key @param {PropSource} src
+   */
+  function hint(part, key, src) {
+    if (inst.started) return;
+    const ps = parts[part];
+    if (!ps || !ps.many) return;
+    /** @type {Record<string, unknown>} */
+    const item = { key };
+    Object.entries(ps.read || {}).forEach(([field, rs]) => { item[field] = readFromSource(rs, src); });
+    const byKey = hints.get(part) || new Map();
+    byKey.set(key, item);
+    hints.set(part, byKey);
+  }
+  /**
+   * 그릴 때 속성을 물을 기계. 붙은 뒤는 진짜 기계, 붙기 전은 읽어 둔 항목과 제어 값·기본값으로 만든 미리 보기 기계
+   * (효과를 실행하지 않고 버린다). 서버 그리기·수화·첫 그림이 붙은 뒤의 첫 상태와 같다
+   */
+  function view() {
+    if (inst.started || inst.dead) return inst.machine;
+    /** @type {Record<string, Record<string, unknown>[]>} */
+    const items = {};
+    hints.forEach((byKey, part) => { items[part] = [...byKey.values()]; });
+    const sig = JSON.stringify(items);
+    if (!inst.preview || sig !== inst.previewSig) {
+      // 붙은 뒤의 차례와 같게: 항목 없이 만들고, 제어 값·기본값을 대기 값으로 넣고, 그다음 항목을 준다.
+      // 서버 그리기는 앞 항목부터 하나씩 그리므로 뒤 항목을 가리키는 값은 그 항목이 들어올 때까지 아무 항목에도 표시하지 않는다
+      const pm = spec.create({ name: spec.name, options: readOptions(false), ids: ids(), items: {}, label: inst.lastLabel, idBase, shared });
+      Object.entries(spec.controls || {}).forEach(([k, c]) => {
+        const first = inst.props[k] !== undefined ? inst.props[k] : inst.props[`default${pascal(k)}`];
+        const norm = /** @param {unknown} v */ v => (c.normalize ? c.normalize(v) : v);
+        if (first !== undefined && !sameValue(norm(first), c.get(pm.getState()))) pm.send({ type: "$control", name: k, value: first });
+      });
+      Object.entries(items).forEach(([part, list]) => pm.send({ type: "$items", part, items: list }));
+      pm.takeEffects();
+      pm.takeRequests();
+      inst.preview = pm;
+      inst.previewSig = sig;
+    }
+    inst.previewed = true;
+    return inst.preview;
   }
 
   /**
@@ -436,6 +591,26 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       if (n === "root") IDREFS.forEach(([p, attr]) => { const el = els.get(p); if (el && el.id) out[attr] = el.id; });
     });
     return out;
+  }
+
+  /**
+   * 작성자가 준 입력 속성을 적는다. exclusive 속성을 처음 맡았으면 true(이미 그린 다른 항목을 다시 그려야 한다)
+   * @param {string} part @param {string} attr
+   */
+  function noteAuthored(part, attr) {
+    if (!(EXCLUSIVE[part] && EXCLUSIVE[part].has(attr))) return false;
+    const set = authored.get(part) || new Set();
+    if (set.has(attr)) return false;
+    authored.set(part, set.add(attr));
+    return true;
+  }
+  /**
+   * 이 모음의 이 속성을 작성자가 맡았나(exclusive 속성만)
+   * @param {string} part @param {string} attr
+   */
+  function isAuthored(part, attr) {
+    const set = authored.get(part);
+    return !!set && set.has(attr);
   }
 
   /** 이 부위들에서 코어가 읽는 속성 이름(DOM 이름). 작성자가 주면 코어 묶음보다 앞선다 */
@@ -473,7 +648,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
    * @param {string} key  모음 부위(many)일 때 이 요소의 항목 key
    */
   function partBundle(names, key) {
-    const m = inst.machine;
+    const m = view();
     const main = parts[names[0]];
     const bundles = names.map(p => m.props(p, parts[p].many ? key : undefined));
     if (main.generate && bundles[0] === null) return null;
@@ -509,7 +684,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   }
 
   Object.assign(inst, {
-    resolve, sync, flush, makeMachine, partBundle, links, inputs, claim, bestClaim, readItems, readLive,
+    resolve, sync, flush, makeMachine, partBundle, links, inputs, noteAuthored, isAuthored, claim, bestClaim, readItems, readLive, hint, view,
     /** 부위 컴포넌트가 그려졌다: 이번 그리기가 끝난 뒤 한 번 맞춘다 */
     markDirty() {
       inst.dirty = true;

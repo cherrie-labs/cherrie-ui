@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add AppShel
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 31개(토큰 포함)와 스크립트 16개 · 아이콘 18개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 34.9KB · JS 약 48.1KB다(전체 압축판은 CSS 42.2KB · JS 118.7KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 31개(토큰 포함)와 스크립트 16개 · 아이콘 18개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 34.9KB · JS 약 48.1KB다(전체 압축판은 CSS 42.3KB · JS 118.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/action-bar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/alert.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/app-shell.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/badge.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chart.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chat.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/code-block.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/diagram.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mermaid.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/prose.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/section-summary.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/section.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/sidebar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/skeleton.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/stack.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/stat.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tabs.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/text.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tooltip.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -146,7 +146,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add AppShel
 <div class="cherrie-app-shell cherrie-app-shell--rail" data-cherrie="app-shell">
   <a class="cherrie-app-shell__skip" href="#main">본문으로 건너뛰기</a>
   <div class="cherrie-app-shell__grid">
-    <div class="cherrie-app-shell__side"><nav class="cherrie-sidebar" data-cherrie="sidebar" data-select aria-label="주 메뉴">…</nav></div>
+    <div class="cherrie-app-shell__side"><nav class="cherrie-sidebar" data-cherrie="sidebar" data-select data-cherrie-sync="main-nav" aria-label="주 메뉴">…</nav></div>
     <header class="cherrie-app-shell__top">
       <button class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-app-shell__menu" data-cherrie-open="drawer" aria-label="메뉴 열기">…</button>
       <h1 class="cherrie-app-shell__title">홈</h1><div class="cherrie-app-shell__spacer"></div>
@@ -156,7 +156,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add AppShel
     <aside class="cherrie-app-shell__detail" id="detail" aria-label="상세" hidden>…</aside>
   </div>
   <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="drawer" data-cherrie="drawer" aria-label="주 메뉴">
-    <section class="cherrie-drawer cherrie-drawer--left">…<nav class="cherrie-sidebar" data-cherrie="sidebar" data-select>…</nav></section>
+    <section class="cherrie-drawer cherrie-drawer--left">…<nav class="cherrie-sidebar" data-cherrie="sidebar" data-select data-cherrie-sync="main-nav">…</nav></section>
   </dialog>
 </div>
 ```
@@ -166,6 +166,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add AppShel
 - 768px 미만: 사이드바가 숨고 `__menu` 단추가 `Drawer`를 연다. `__menu`는 위 내비게이션의 메뉴 단추(`cherrie-top-nav__toggle`)와 같은 40px(`control-md`)다. 상단 막대의 다른 단추는 32px(`control-sm`) 그대로다.
 - 서랍 안 사이드바(`cherrie-app-shell__drawer`)는 휴대폰 메뉴(`MobileNav`의 전체 화면 메뉴)와 한 모양이다. 좌우 여백 16px이 시작선이고 눌리는 행(`cherrie-sidebar__list`, `cherrie-tree`)은 8px 밖으로 나가 글자가 그 선에 선다. 항목 글자 15px/24px·높이 `control-lg`다. 서랍 면은 넓은 화면의 사이드와 같은 `bg-side`이고, 현재 쪽도 같은 흰 알약이다.
 - 높이는 부모가 준다. 앱에서는 `height: 100dvh`인 부모 안에 둔다.
+- 틀 안의 두 사이드바(넓은 화면 자리와 서랍 속)는 한쪽에서 고른 항목이 다른 쪽에도 지금 쪽으로 표시된다. 틀 밖의 막대와 맞추거나 틀 안의 사이드바를 따로 두려면 `data-cherrie-sync`로 이름을 준다(같은 이름끼리 맞춘다). 서랍 안 링크를 누르면 서랍이 닫힌다.
 
 ## 예시 묶음
 
@@ -180,7 +181,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add AppShel
   <a class="cherrie-app-shell__skip" href="#as-main">본문으로 건너뛰기</a>
   <div class="cherrie-app-shell__grid">
     <div class="cherrie-app-shell__side">
-      <nav class="cherrie-sidebar" data-cherrie="sidebar" data-select aria-label="주 메뉴">
+      <nav class="cherrie-sidebar" data-cherrie="sidebar" data-select data-cherrie-sync="as-nav" aria-label="주 메뉴">
         <p class="cherrie-sidebar__brand">서비스 이름</p>
         <div class="cherrie-sidebar__group">
           <ul class="cherrie-sidebar__list">
@@ -290,7 +291,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add AppShel
         <button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button>
       </div>
       <div class="cherrie-drawer__body">
-        <nav class="cherrie-sidebar" data-cherrie="sidebar" data-select aria-label="주 메뉴">
+        <nav class="cherrie-sidebar" data-cherrie="sidebar" data-select data-cherrie-sync="as-nav" aria-label="주 메뉴">
           <div class="cherrie-sidebar__group">
             <ul class="cherrie-sidebar__list">
               <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><i class="cherrie-icon" data-icon="house"></i><span class="cherrie-sidebar__label">홈</span></a></li>
