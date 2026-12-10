@@ -19,6 +19,51 @@ import { navigate, typeahead, isTypeKey } from "./listbox.js";
 
 const TYPE_MS = 700;
 
+/** 같은 내용의 값 목록은 같은 객체로(연결 층이 제어 값을 === 로 견준다) */
+const LISTS = new Map();
+const intern = list => {
+  const key = list.join("\u0000");
+  if (!LISTS.has(key)) LISTS.set(key, Object.freeze(list.slice()));
+  return LISTS.get(key);
+};
+/** 고른 항목의 값(단일 선택 나무. 없으면 null) */
+const selectedValue = s => {
+  const it = s.checking ? null : s.items.find(x => x.selected);
+  return it ? it.value : null;
+};
+/** 펼친 가지 항목의 값들(문서 차례, data-value 가 있는 것만) */
+const expandedValues = s => intern(s.items.filter(x => x.branch && x.expanded && x.value !== null).map(x => /** @type {string} */ (x.value)));
+const dropEmit = (fx, name) => fx.filter(f => !(f.type === "emit" && f.name.endsWith(`:${name}`)));
+
+/**
+ * 제어 값. value 는 단일 선택 나무에서 고른 항목의 data-value(없으면 null, 체크 나무는 늘 null),
+ * expanded 는 펼친 가지 항목의 data-value 목록(문서 차례). 바깥이 제어하는 동안 사용자 조작은 요청만 하고
+ * 초점 이동은 남긴다(keep). 접기가 막히면 자손의 초점을 부모로 올리지 않는다
+ * @type {Record<string, import("./contract").ControlSpec>}
+ */
+const CONTROLS = {
+  value: {
+    type: "string",
+    get: selectedValue,
+    set: v => ({ type: "set-value", value: v }),
+    normalize: v => (v == null ? null : String(v)),
+    keep: (next, prev, fx) => [
+      { ...next, items: next.items.map((x, i) => (prev.items[i] && prev.items[i].key === x.key ? { ...x, selected: prev.items[i].selected } : x)) },
+      dropEmit(fx, "select")
+    ]
+  },
+  expanded: {
+    type: "string[]",
+    get: expandedValues,
+    set: v => ({ type: "set-expanded", values: v }),
+    normalize: v => intern(v == null ? [] : [].concat(v).map(String)),
+    keep: (next, prev, fx) => [
+      { ...next, items: next.items.map((x, i) => (prev.items[i] && prev.items[i].key === x.key ? { ...x, expanded: prev.items[i].expanded } : x)) },
+      dropEmit(fx, "toggle").filter(f => !(f.type === "focus" && f.onlyIfFocusIn))
+    ]
+  }
+};
+
 /** @type {ComponentSpec} */
 export const treeList = {
   name: "tree-list",
@@ -44,6 +89,7 @@ export const treeList = {
   options: {
     checkable: { attr: "data-checkable", present: true }
   },
+  controls: CONTROLS,
   create: init => createTreeList(init)
 };
 
@@ -229,6 +275,18 @@ export function createTreeList(init) {
         const it = s.items.find(x => x.value === String(e.value));
         return it ? choose(s, it.key, fx) : s;
       }
+      case "set-value": {
+        // 바깥이 정한 값: 초점을 옮기지 않고 사건도 내지 않는다(체크 나무에는 없다)
+        const v = e.value == null ? null : String(e.value);
+        if (s.checking || selectedValue(s) === v) return s;
+        return { ...s, items: s.items.map(x => ({ ...x, selected: v !== null && x.value === v })) };
+      }
+      case "set-expanded": {
+        // 바깥이 정한 펼침: data-value 가 있는 가지 항목만 따른다. 사건은 내지 않는다
+        const want = new Set(/** @type {string[]} */ (e.values || []));
+        if (expandedValues(s) === intern(s.items.filter(x => x.branch && x.value !== null && want.has(x.value)).map(x => /** @type {string} */ (x.value)))) return s;
+        return { ...s, items: s.items.map(x => (x.branch && x.value !== null ? { ...x, expanded: want.has(x.value) } : x)) };
+      }
       case "$items":
         if (e.part === "item") return { ...s, items: build(/** @type {any[]} */ (e.items)) };
         if (e.part === "group") return { ...s, groups: /** @type {any[]} */ (e.items).map(g => g.key) };
@@ -284,6 +342,7 @@ export function createTreeList(init) {
   return createMachine({
     initial,
     transition,
+    controls: CONTROLS,
     props,
     api: send => ({
       /** data-value 가 value 인 항목을 펼치거나(open 이 false 면 접는다) */

@@ -198,6 +198,31 @@ try {
     check(s.valAcc === '미국' && s.valAccOut === 'us', `받아들이는 부모: 고르면 onValueChange(us) → 미국(${s.valAcc}, ${s.valAccOut})`);
     check(s.valRej === '대한민국' && s.log.includes('val-rej:us'), `거부하는 부모: onValueChange(us) 는 오지만 kr 로 되돌아간다(${s.valRej})`);
 
+    // List·TreeList 제어 값(요청-승인): 누르기는 on<값>Change 만, 부모가 받아들여야 바뀐다
+    const sel = ids => page.evaluate(ids => ids.map(id => document.getElementById(id).getAttribute('aria-selected')), ids);
+    const exp = id => page.evaluate(id => document.getElementById(id).getAttribute('aria-expanded'), id);
+    check((await sel(['ls-acc-b', 'ls-rej-b'])).join() === 'true,true', '제어 List value="b" 가 aria-selected 로 나온다');
+    await page.click('#ls-acc-c'); await page.click('#ls-rej-a'); await tick();
+    let l = await sel(['ls-acc-b', 'ls-acc-c', 'ls-rej-a', 'ls-rej-b']);
+    s = await state();
+    check(l.join() === 'false,true,false,true' && s.log.includes('ls-acc:c') && s.log.includes('ls-rej:a'),
+      `List: 받아들이면 c 로, 거부하면 b 그대로(onValueChange 는 둘 다 온다)(${l})`);
+    check(await page.evaluate(() => document.activeElement && document.activeElement.id) === 'ls-rej-a', 'List: 거부해도 누른 항목으로 초점은 옮긴다');
+    await page.evaluate(() => window.T.setListValue('a')); await tick();
+    check((await sel(['ls-acc-a', 'ls-acc-c'])).join() === 'true,false', '부모가 List value 를 a 로 바꾸면 따른다');
+    check((await sel(['tr-acc-r', 'tr-rej-r'])).join() === 'true,true' && await exp('tr-acc-p') === 'false', '제어 TreeList value="r"·expanded=[] 가 속성으로 나온다(마크업의 펼침보다 제어 값)');
+    await page.click('#tr-acc-p-caret'); await page.click('#tr-rej-p-caret'); await tick();
+    s = await state();
+    check(await exp('tr-acc-p') === 'true' && await exp('tr-rej-p') === 'false' && s.log.includes('tr-acc:expanded:p') && s.log.includes('tr-rej:expanded:p'),
+      `TreeList: 갈매기 → onExpandedChange([p]), 받아들이면 펼치고 거부하면 접힌 그대로(${await exp('tr-acc-p')}, ${await exp('tr-rej-p')})`);
+    await page.click('#tr-acc-a'); await tick();
+    check((await sel(['tr-acc-a', 'tr-acc-r'])).join() === 'true,false', 'TreeList: 받아들이면 누른 항목을 고른다');
+    await page.click('#tr-rej-p'); await tick();
+    s = await state();
+    check((await sel(['tr-rej-p', 'tr-rej-r'])).join() === 'false,true' && s.log.includes('tr-rej:value:p'), 'TreeList: 거부하면 고름이 그대로(onValueChange 는 온다)');
+    await page.evaluate(() => window.T.setTreeExpanded([])); await tick();
+    check(await exp('tr-acc-p') === 'false', '부모가 expanded 를 []로 바꾸면 접는다');
+
     // 여러 루트: 첫 루트의 서랍 A·B 는 쌓이고, 둘째 루트의 서랍 A 는 따로 첫 단이다
     await page.click('#r1-a-open'); await page.waitForTimeout(400);
     await page.click('#r1-b-open'); await page.waitForTimeout(400);

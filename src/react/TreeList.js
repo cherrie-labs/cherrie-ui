@@ -45,7 +45,7 @@ const TreeListGroup = React.forwardRef(function TreeListGroup({ className, child
 });
 TreeListGroup.displayName = "TreeList.Group";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(checkable)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+/** 공급자. DOM 을 그리지 않는다. 옵션(checkable)·제어 값(value, expanded)·on<사건> 을 prop 으로 받는다 */
 export function TreeList(props) {
   return h(H, props);
 }

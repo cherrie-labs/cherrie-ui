@@ -51,7 +51,7 @@ const ListMeta = React.forwardRef(function ListMeta({ as, className, children, .
 });
 ListMeta.displayName = "List.Meta";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+/** 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(value)·on<사건> 을 prop 으로 받는다 */
 export function List(props) {
   return h(H, props);
 }

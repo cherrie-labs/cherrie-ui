@@ -1294,6 +1294,66 @@ test('TreeList: 보이는 항목 사이 이동, → 펼치기·첫 자식, ← �
   assert.equal(m.props('item', 'p').attrs['aria-selected'], 'false', '자식 항목을 누른 것은 부모가 받지 않는다');
 });
 
+test('List 제어 값: 제어하면 누르기는 요청만(고름·:select 없음, 초점은 옮김), $control 은 사건 없이 바꾼다', () => {
+  const items = [{ key: 'a', value: 'all' }, { key: 'b', value: 'm', selected: true }, { key: 'c', value: 'u', disabled: true }];
+  const m = list.create({ name: 'list', options: {}, ids: {}, items: { option: items } });
+  assert.equal(list.controls.value.get(m.getState()), 'm');
+  m.send({ type: '$controlled', name: 'value', on: true });
+  fire(m, 'option', 'click', ev(), info(), 'a');
+  assert.deepEqual(m.takeRequests(), [{ name: 'value', value: 'all' }]);
+  assert.deepEqual(m.takeEffects(), [{ type: 'focus', target: { $part: 'option', key: 'a' } }], '초점 이동은 남고 :select 는 내지 않는다');
+  assert.equal(m.props('option', 'b').attrs['aria-selected'], 'true', '승인 전에는 그대로');
+  assert.equal(m.props('option', 'a').attrs.tabindex, '0', 'Tab 진입점은 누른 항목');
+  m.send({ type: '$control', name: 'value', value: 'all' });
+  assert.equal(m.props('option', 'a').attrs['aria-selected'], 'true');
+  assert.equal(m.props('option', 'b').attrs['aria-selected'], 'false');
+  assert.deepEqual(m.takeEffects(), [], '바깥이 정한 값은 사건을 내지 않는다');
+  const before = m.getState();
+  m.send({ type: '$control', name: 'value', value: 'all' });
+  assert.equal(m.getState(), before, '같은 값은 상태를 바꾸지 않는다(다시 그리지 않는다)');
+  m.send({ type: '$control', name: 'value', value: null });
+  assert.equal(list.controls.value.get(m.getState()), null, 'null 은 모두 푼다');
+  assert.equal(m.props('option', 'c').attrs['aria-selected'], 'false', '꺼진 항목은 마크업 그대로');
+  m.send({ type: '$controlled', name: 'value', on: false });
+  fire(m, 'option', 'click', ev(), info(), 'a');
+  assert.equal(m.takeEffects()[1].name, 'cherrie-list:select', '제어를 풀면 다시 스스로 고른다');
+});
+
+test('TreeList 제어 값: value·expanded 는 요청만, 막힌 접기는 초점을 올리지 않는다, 같은 내용의 펼침 목록은 같은 객체', () => {
+  const items = [
+    { key: 'p', depth: 0, expanded: 'true', text: 'p', value: 'p' },
+    { key: 's', depth: 1, expanded: 'false', text: 's', value: 's' },
+    { key: 'a', depth: 2, expanded: null, text: 'a', value: 'a' },
+    { key: 'r', depth: 1, expanded: null, text: 'r', value: 'r', selected: true }
+  ];
+  const m = treeList.create({ name: 'tree-list', options: {}, ids: {}, items: { item: items, group: [{ key: 'gp' }, { key: 'gs' }] } });
+  const C = treeList.controls;
+  assert.equal(C.value.get(m.getState()), 'r');
+  assert.deepEqual([...C.expanded.get(m.getState())], ['p']);
+  assert.equal(C.expanded.get(m.getState()), C.expanded.normalize(['p']), '같은 내용이면 === 로 같다');
+  m.send({ type: '$controlled', name: 'value', on: true });
+  m.send({ type: '$controlled', name: 'expanded', on: true });
+  fire(m, 'item', 'keydown', ev({ key: 'Enter' }), info({ self: true }), 's');
+  assert.deepEqual(m.takeRequests(), [{ name: 'value', value: 's' }]);
+  assert.deepEqual(m.takeEffects(), [], ':select 는 내지 않는다');
+  assert.equal(m.props('item', 'r').attrs['aria-selected'], 'true');
+  fire(m, 'item', 'click', ev(), info({ targetParts: ['caret', 'item'] }), 'p');
+  const req = m.takeRequests();
+  assert.deepEqual(req.map(r => [r.name, [...r.value]]), [['expanded', []]]);
+  assert.deepEqual(m.takeEffects(), [{ type: 'focus', target: { $part: 'item', key: 'p' } }], '누른 항목 초점만 남고 :toggle·초점 올리기는 없다');
+  assert.equal(m.props('item', 'p').attrs['aria-expanded'], 'true', '승인 전에는 펼친 그대로');
+  m.send({ type: '$control', name: 'expanded', value: ['p', 's'] });
+  assert.equal(m.props('item', 's').attrs['aria-expanded'], 'true');
+  assert.equal(m.props('group', 'gs').attrs.hidden, false);
+  assert.deepEqual(m.takeEffects(), [], '바깥이 정한 펼침은 사건을 내지 않는다');
+  const before = m.getState();
+  m.send({ type: '$control', name: 'expanded', value: ['s', 'p'] });
+  assert.equal(m.getState(), before, '같은 집합이면 바꾸지 않는다');
+  m.send({ type: '$control', name: 'value', value: 'a' });
+  assert.equal(m.props('item', 'a').attrs['aria-selected'], 'true');
+  assert.equal(m.props('item', 'r').attrs['aria-selected'], 'false');
+});
+
 test('TreeList 체크: 부모 체크는 자손 모두, 일부면 mixed, 처음 상태도 자식으로 셈', () => {
   const items = [
     { key: 'p', depth: 0, expanded: 'true', text: 'p', checked: 'false' },

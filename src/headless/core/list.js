@@ -14,6 +14,27 @@ import { navigate } from "./listbox.js";
  * @typedef {{ items: ListItem[], tabKey: string | null, focusedKey: string | null }} ListState
  */
 
+/** 고른 항목의 값(없으면 null) */
+const valueOf = s => {
+  const it = s.items.find(x => x.selected && !x.hidden && !x.disabled);
+  return it ? it.value : null;
+};
+
+/**
+ * 제어 값. value 는 고른 항목의 data-value(없으면 null). 숫자는 문자열로 견준다.
+ * 바깥이 제어하는 동안 누르기·Enter 는 요청만 하고(고름과 :select 사건은 남기지 않는다) 초점 이동은 남긴다(keep)
+ * @type {Record<string, import("./contract").ControlSpec>}
+ */
+const CONTROLS = {
+  value: {
+    type: "string",
+    get: valueOf,
+    set: v => ({ type: "set-value", value: v }),
+    normalize: v => (v == null ? null : String(v)),
+    keep: (next, prev, fx) => [{ ...next, items: prev.items }, fx.filter(f => !(f.type === "emit" && /:select$/.test(f.name)))]
+  }
+};
+
 /** @type {ComponentSpec} */
 export const list = {
   name: "list",
@@ -31,6 +52,7 @@ export const list = {
       }
     }
   },
+  controls: CONTROLS,
   create: init => createList(init)
 };
 
@@ -93,6 +115,12 @@ export function createList(init) {
         const it = s.items.find(x => x.value === String(e.value));
         return it ? transition(s, { type: "click", key: it.key }, fx) : s;
       }
+      case "set-value": {
+        // 바깥이 정한 값: 초점을 옮기지 않고 사건도 내지 않는다. 맞는 항목이 없으면 모두 푼다
+        const v = e.value == null ? null : String(e.value);
+        if (valueOf(s) === v) return s;
+        return { ...s, items: s.items.map(x => (x.hidden || x.disabled ? x : { ...x, selected: v !== null && x.value === v })) };
+      }
       case "$items":
         return e.part === "option" ? { ...s, items: /** @type {any[]} */ (e.items).map(toItem) } : s;
       default:
@@ -130,6 +158,7 @@ export function createList(init) {
   return createMachine({
     initial,
     transition,
+    controls: CONTROLS,
     props,
     api: send => ({
       /** data-value 가 value 인 항목을 고른다(누른 것과 같다: 초점도 옮긴다) */

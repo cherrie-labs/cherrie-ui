@@ -2,12 +2,14 @@
 // 시험(test-react.mjs --only controlled)이 window.T 로 부모 상태를 바꾸고 결과를 읽는다.
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
-import { dialog, drawer, combobox } from '../../../src/headless/core/index.js';
+import { dialog, drawer, combobox, list, treeList } from '../../../src/headless/core/index.js';
 import { createComponent, CherrieRoot } from '../../../src/headless/react/index.js';
 
 const Dialog = createComponent(dialog);
 const Drawer = createComponent(drawer);
 const Combobox = createComponent(combobox);
+const List = createComponent(list);
+const TreeList = createComponent(treeList);
 const log = [];
 window.T = { log };
 
@@ -66,6 +68,42 @@ function ValueBox({ id, accept }) {
   );
 }
 
+/** 제어 List value: 부모가 받아들이거나(accept) 거부한다(늘 b) */
+function ValueList({ id, accept }) {
+  const [value, setValue] = React.useState('b');
+  if (accept) window.T.setListValue = setValue;
+  return (
+    <List value={value} onValueChange={v => { log.push(`${id}:${v}`); if (accept) setValue(v); }}>
+      <List.Root id={id} aria-label="목록">
+        {['a', 'b', 'c'].map(k => <List.Option key={k} id={`${id}-${k}`} data-value={k}>{k}</List.Option>)}
+      </List.Root>
+      <output id={`${id}-state`}>{value}</output>
+    </List>
+  );
+}
+
+/** 제어 TreeList value·expanded: 부모가 받아들이거나(accept) 거부한다(늘 펼침 없음, 고름 r) */
+function ValueTree({ id, accept }) {
+  const [value, setValue] = React.useState('r');
+  const [expanded, setExpanded] = React.useState([]);
+  if (accept) Object.assign(window.T, { setTreeValue: setValue, setTreeExpanded: setExpanded });
+  const leaf = (v, t) => <TreeList.Item key={v} id={`${id}-${v}`} data-value={v}><span data-cherrie-part="label">{t}</span></TreeList.Item>;
+  return (
+    <TreeList value={value} expanded={expanded}
+      onValueChange={v => { log.push(`${id}:value:${v}`); if (accept) setValue(v); }}
+      onExpandedChange={v => { log.push(`${id}:expanded:${v.join(',')}`); if (accept) setExpanded(v); }}>
+      <TreeList.Root id={id} aria-label="나무">
+        <TreeList.Item id={`${id}-p`} data-value="p" aria-expanded="false">
+          <span id={`${id}-p-caret`} data-cherrie-part="caret">›</span><span data-cherrie-part="label">프로젝트</span>
+          <TreeList.Group>{leaf('a', 'App')}</TreeList.Group>
+        </TreeList.Item>
+        {leaf('r', 'README')}
+      </TreeList.Root>
+      <output id={`${id}-state`}>{value}|{expanded.join(',')}</output>
+    </TreeList>
+  );
+}
+
 /** 서랍 둘. 같은 저장소 안이면 쌓이고(둘째 단), 다른 CherrieRoot 면 따로 첫 단이다 */
 function Drawers({ prefix }) {
   return (
@@ -93,6 +131,8 @@ createRoot(document.getElementById('a')).render(wrap(
   <CherrieRoot>
     <AcceptDialog /><RejectDialog /><DefaultOpenDialog />
     <ValueBox id="val-acc" accept /><ValueBox id="val-rej" />
+    <ValueList id="ls-acc" accept /><ValueList id="ls-rej" />
+    <ValueTree id="tr-acc" accept /><ValueTree id="tr-rej" />
     <Drawers prefix="r1" />
   </CherrieRoot>
 ));
