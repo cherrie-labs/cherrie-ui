@@ -4,7 +4,7 @@
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
 import { calendar } from '../../../src/headless/core/index.js';
-import { calInit, calLive } from '../../../src/headless/core/calendar.js';
+import { calInit, calLive, calPatch } from '../../../src/headless/core/calendar.js';
 import { firstToday, toISO } from '../../../src/headless/core/date.js';
 
 export const script = 'calendar.js';
@@ -90,6 +90,25 @@ export function coreTests({ test }) {
     const withValue = calLive(calInit({ today: '2026-01-31', value: '2026-01-10' }, 'u'), '2026-02-01');
     assert.equal(withValue.focus, '2026-01-10');
     assert.equal(calLive(live, '2026-02-01'), live);
+  });
+  test('Calendar: 붙은 뒤 오늘·범위(min·max)가 바뀌면 아직 처음 자리인 Tab 날·보는 달을 다시 잡는다(한국 0시 30분: 첫 그림은 UTC 전날)', () => {
+    // 첫 그림은 오늘·max 가 UTC 날짜(12월 10일). 붙으면 기기의 오늘(11일)이 되고, 그 뒤 예시가 max 를 11일로 바꾼다
+    let c = calInit({ today: '2026-12-10', max: '2026-12-10', mode: 'range' }, 'u');
+    assert.equal(c.focus, '2026-12-10');
+    c = calLive(c, '2026-12-11');
+    assert.equal(c.focus, '2026-12-10', 'max 가 아직 전날이면 그 날에 머문다');
+    c = calPatch(c, { max: '2026-12-11' });
+    assert.equal(c.focus, '2026-12-11', 'max 가 기기의 오늘로 바뀌면 Tab 날도 오늘로');
+    assert.deepEqual([c.vy, c.vm], [2026, 11]);
+    // 오늘만 바뀌어도(data-today·now) 같다. 첫 그림 뒤 한 번만이 아니라 처음 자리인 동안 계속 따른다
+    const live = calLive(calInit({ today: '2026-12-31' }, 'u'), '2026-12-31');
+    assert.equal(calPatch(live, { today: '2027-01-01' }).focus, '2027-01-01');
+    assert.equal(calLive(live, '2027-01-01').focus, '2027-01-01');
+    // 사람이 옮긴 Tab 날·고른 값·시작 달은 범위가 바뀌어도 그대로
+    const moved = { ...calInit({ today: '2026-12-10', max: '2026-12-31' }, 'u'), focus: '2026-12-03' };
+    assert.equal(calPatch(moved, { max: '2026-12-30' }).focus, '2026-12-03');
+    assert.equal(calPatch(calInit({ today: '2026-12-10', value: '2026-11-02' }, 'u'), { today: '2026-12-11' }).focus, '2026-11-02');
+    assert.equal(calPatch(calInit({ today: '2026-12-10', month: '2026-08' }, 'u'), { today: '2026-12-11' }).focus, '2026-08-01');
   });
   test('Calendar: 처음 그림 — 보는 판·달 수, 6주 42칸, 고름은 aria-selected, 오늘은 붙은 뒤에 aria-current="date"', () => {
     const m = make({ value: '2026-10-17' });

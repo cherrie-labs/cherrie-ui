@@ -148,7 +148,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Calenda
      data-start="2026-10-12" data-end="2026-10-20"></div>
 ```
 
-- 「오늘」 표시는 기기 시계가 아니라 기준 시각을 따른다. 전역은 `Cherrie.config({ now })` 또는 `<html data-cherrie-now="2026-12-04T14:00:00+09:00">`, 이 달력(과 그 안의 `DateInput`·`DateRangeInput`)만이면 `data-today="2026-12-05"`다. 설정이 없으면 실제 시계다. 서버에서 그린 첫 화면과 수화가 어긋나지 않게, 기준일을 주지 않은 달력의 첫 그림은 UTC 날짜를 오늘로 쓰고 붙은 뒤 기기 시간대의 오늘로 바꾼다.
+- 「오늘」 표시는 기기 시계가 아니라 기준 시각을 따른다. 전역은 `Cherrie.config({ now })` 또는 `<html data-cherrie-now="2026-12-04T14:00:00+09:00">`, 이 달력(과 그 안의 `DateInput`·`DateRangeInput`)만이면 `data-today="2026-12-05"`다. 설정이 없으면 실제 시계다. 서버에서 그린 첫 화면과 수화가 어긋나지 않게, 기준일을 주지 않은 달력의 첫 그림은 UTC 날짜를 오늘로 쓰고 붙은 뒤 기기 시간대의 오늘로 바꾼다. 그때 아직 사람이 옮기지 않은 초점 날과 보이는 달도 기기의 오늘로 옮기고, 붙은 뒤 `min`·`max`·오늘이 바뀌어도 같게 따른다(한국 0시~9시처럼 UTC 날짜가 기기의 오늘보다 하루 이를 때).
 - 처음 보이는 달은 값(`data-value`·`data-start`) → `data-month="2026-12"` → 오늘이 있는 달 순이다. 고를 수 있는 날이 하나도 없으면(모든 날이 `data-min`·`data-max`·`isDisabled`로 꺼짐) 마지막 달이 아니라 이 달을 연다.
 - 속성: `data-mode`(`single`·`range`), `data-months`(1·2), `data-min`·`data-max`(`YYYY-MM-DD`), `data-week-start`(0 일요일, 1 월요일), `data-name`·`data-name-start`·`data-name-end`(숨은 입력).
 - 안은 스크립트가 그린다. 표는 `role="grid"`, 날은 단추다.

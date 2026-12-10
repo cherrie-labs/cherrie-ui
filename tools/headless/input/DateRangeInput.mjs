@@ -115,6 +115,21 @@ export function coreTests({ test }) {
     assert.equal(done.at(-1).target.$part, 'start');
   });
 
+  test('DateRangeInput: 붙은 뒤 오늘·max 가 기기 시간대의 날로 바뀌면 열 때 Tab 날·오늘 표시·빠른 범위가 그 날을 따른다(한국 0시 30분)', () => {
+    // 첫 그림은 오늘·max 가 UTC 날짜(12월 10일). 붙은 뒤 React 예시처럼 오늘·max 가 기기의 오늘(11일)로 바뀐다
+    const m = make({ today: '2026-12-10', max: '2026-12-10' });
+    m.connect();
+    m.send({ type: '$options', options: { today: '2026-12-11', max: '2026-12-11' } });
+    m.props('toggle').on.click(ev(), info());
+    m.takeEffects();
+    assert.equal(m.getState().cal.focus, '2026-12-11', 'Tab 날이 UTC 전날에 남지 않는다');
+    assert.equal(dayBtn(m, '2026-12-11').attrs.tabindex, '0');
+    assert.equal(dayBtn(m, '2026-12-11').attrs['aria-current'], 'date', '오늘 표시도 기기의 오늘');
+    assert.equal(dayBtn(m, '2026-12-10').attrs['aria-current'], null);
+    byPart(m, 'preset', n => n.attrs['data-preset'] === 'today')[0].on.click(ev());
+    assert.deepEqual(m.api.getValue(), { start: '2026-12-11', end: '2026-12-11' });
+  });
+
   test('DateRangeInput: 끝이 시작보다 앞이면 바꾸고 알림 칸에 적는다, 오류는 두 칸에 함께', () => {
     const m = make();
     typeIn(m, 'start', '2026-10-15');

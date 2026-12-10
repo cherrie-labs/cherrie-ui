@@ -83,6 +83,18 @@ export function coreTests({ test }) {
     assert.equal(m.props('error'), null);
   });
 
+  test('DateInput: 붙은 뒤 오늘·min·max 가 기기 시간대의 날로 바뀌면 열 때 Tab 날·오늘 표시가 그 날을 따른다(한국 0시 30분)', () => {
+    // 첫 그림은 오늘·min·max 가 UTC 날짜(12월 10일). 붙은 뒤 React 예시처럼 기기의 오늘(11일)로 바뀐다
+    const m = make({ today: '2026-12-10', min: '2026-12-10', max: '2026-12-10' });
+    m.connect();
+    m.send({ type: '$options', options: { today: '2026-12-11', min: '2026-12-11', max: '2026-12-11' } });
+    m.props('toggle').on.click(ev(), info());
+    m.takeEffects();
+    assert.equal(m.getState().cal.focus, '2026-12-11', 'Tab 날이 UTC 전날에 남지 않는다');
+    assert.equal(dayBtn(m, '2026-12-11').attrs.tabindex, '0');
+    assert.equal(dayBtn(m, '2026-12-11').attrs['aria-current'], 'date', '오늘 표시도 기기의 오늘');
+  });
+
   test('DateInput: 열면 달력을 값에 맞추고 날에 초점, 날을 고르면 값·change 를 내고 닫으며 칸에 초점', () => {
     const m = make({ value: '2026-10-17' });
     m.props('toggle').on.click(ev(), info());

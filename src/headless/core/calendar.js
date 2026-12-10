@@ -81,7 +81,7 @@ export function calInit(o, uid) {
     today: o.today || U.toISO(U.firstToday()),
     // 첫 그림의 오늘은 UTC 날짜(date.js firstToday)이고 오늘 표시(aria-current="date")는 붙은 뒤($mount)에 단다. 서버에서 그린 첫 화면과
     // 브라우저의 첫 그림이 두 쪽 시간대의 「오늘」로 갈리지 않게 한다(수화 어긋남). 붙은 뒤 calLive 가 기기 시간대의 오늘로 바꾸고,
-    // 값·시작 달이 없으면 Tab 이 닿는 날·보이는 달도 그 오늘로 다시 잡는다. 오늘을 고정하려면 today 옵션(data-today)을 준다. 계약 변경(0.2 7단계 input)
+    // Tab 이 닿는 날이 아직 처음 자리면 그 날·보이는 달도 그 오늘로 다시 잡는다(calRefocus). 오늘을 고정하려면 today 옵션(data-today)을 준다. 계약 변경(0.2 7단계 input)
     live: false,
     uid,
     view: "days", value: o.value || "", start: o.start || "", end: o.end || "", hover: "", focus: "",
@@ -93,15 +93,26 @@ export function calInit(o, uid) {
 
 /**
  * 붙은 뒤: 이 기기의 시계로 오늘을 다시 정하고 오늘 표시를 켠다(calInit 의 live).
- * 처음 붙을 때 값·시작·보일 달이 없으면 첫 그림(UTC 날짜)에서 잡은 Tab 날·보이는 달을 기기의 오늘로 다시 잡는다
+ * Tab 날이 아직 처음 자리면(calRefocus) 첫 그림(UTC 날짜)에서 잡은 Tab 날·보이는 달을 기기의 오늘로 다시 잡는다
  * @param {Cal} c
  * @param {string} today
  * @returns {Cal}
  */
 export function calLive(c, today) {
   if (c.live && c.today === today) return c;
-  const next = { ...c, live: true, today };
-  return !c.live && today !== c.today && !c.value && !c.start && !c.month ? initFocus({ ...next, focus: "" }) : next;
+  return calRefocus(c, { ...c, live: true, today });
+}
+
+/**
+ * 오늘·범위(min·max)가 바뀐 뒤 Tab 날을 다시 잡는다. 바뀌기 전 Tab 날이 처음 자리(값·시작일·시작 달, 없으면 오늘에서 나온 자리)였을 때만이다.
+ * 사람이 옮긴 Tab 날은 그대로 둔다. 한국 0시 30분처럼 첫 그림의 오늘(UTC 날짜)이 기기의 오늘보다 하루 이르면, 붙은 뒤 오늘과
+ * 그 오늘로 정한 범위(React 예시의 max={오늘})가 차례로 들어온다. 그때마다 Tab 날·보는 달이 기기의 오늘을 따른다
+ * @param {Cal} prev 바뀌기 전 @param {Cal} next 바뀐 뒤 @returns {Cal}
+ */
+function calRefocus(prev, next) {
+  if (prev.focus !== initFocus({ ...prev, focus: "" }).focus) return next;
+  const n = initFocus({ ...next, focus: "" });
+  return n.focus === next.focus ? next : n;
 }
 
 /* ── 판정 ── */
@@ -307,7 +318,9 @@ export function calPatch(c, patch) {
     else if (k === "isDisabled") n.isDisabled = typeof v === "function" ? v : null;
     else if (["value", "start", "end"].includes(k)) n[k] = v || "";
   });
-  return /** @type {Cal} */ (n);
+  // 오늘·범위가 바뀌면 처음 자리의 Tab 날을 다시 잡는다(calRefocus)
+  const moved = ["today", "min", "max"].some(k => n[k] !== /** @type {Record<string, any>} */ (c)[k]);
+  return moved ? calRefocus(c, /** @type {Cal} */ (n)) : /** @type {Cal} */ (n);
 }
 
 /* ── 그리기 ── */
@@ -710,7 +723,7 @@ function createCalendar(init) {
         /** @type {Record<string, any>} */
         const change = {};
         Object.keys(patch).forEach(k => {
-          if (k === "today" || k === "now") change.today = p.today;
+          if (k === "today" || k === "now") change.today = s.cal.live ? todayOf(n) : p.today;
           else change[k] = p[k];
         });
         let cal = calPatch(s.cal, change);
