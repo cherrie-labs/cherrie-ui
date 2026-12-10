@@ -524,7 +524,7 @@ FOUNDATION_FLOW = {
             ("닫을 때가 열 때보다 빠르다.", "s-pairs^"),
             ("`opacity`·`transform`·`filter`만 움직인다.", "s-how"),
             ("움직이는 것은 상태가 바뀐 것뿐이다.", "s-how"),
-            ("나가는 움직임은 `data-state=\"closing\"`", "s-how"),
+            ("나가는 움직임은 `data-closing`", "s-how"),
         ],
     },
     "icons": {

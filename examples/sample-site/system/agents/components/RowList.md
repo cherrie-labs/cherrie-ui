@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add RowList
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 6개(토큰 포함)와 스크립트 3개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 7.8KB · JS 약 3.6KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 6개(토큰 포함)와 스크립트 3개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 7.8KB · JS 약 3.6KB다(전체 압축판은 CSS 42.0KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/link.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/row-list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -152,7 +152,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add RowList
       <span class="cherrie-row-list__cell cherrie-row-list__cell--end cherrie-row-list__cell--accent">P0</span>
       <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
     </li>
-    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-7" data-state="done">
+    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-7" data-status="done">
       <span class="cherrie-row-list__mark" aria-label="완료"></span>
       <span class="cherrie-row-list__title">판정·위반 없음 아지트 Command 호출</span>
       <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-2)">API</span></span>
@@ -164,7 +164,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add RowList
 ```
 
 - 열은 `--_cols`로 준다(기본 `28px minmax(0, 1fr) max-content`). 행은 그 열을 subgrid로 나눠 쓴다. 행 안 칸의 개수와 순서가 열과 같아야 한다.
-- 앞 표식(`__mark`): 없음 = 열림(빈 원), `data-state="done"` = 끝남(채움 원 + 체크, 제목이 한 단계 옅어진다), `data-state="blocked"` = 막힘(빨간 테두리 원). 표식에 `aria-label`로 낱말을 준다.
+- 앞 표식(`__mark`): 없음 = 열림(빈 원), `data-status="done"` = 끝남(채움 원 + 체크, 제목이 한 단계 옅어진다), `data-status="blocked"` = 막힘(빨간 테두리 원). 표식에 `aria-label`로 낱말을 준다.
 - 제목(`__title`)은 두 줄까지 보이고 넘치면 자른다. 전체 제목은 행을 열면 나오는 상세에 둔다. 행의 `title` 말풍선에 두지 않는다(손가락 화면에는 마우스 올림이 없다). 아랫줄 설명은 `<small>`이다.
 - 분류(`__kind`)는 색 점과 낱말이다. 상태가 아니므로 상태 색이 아니라 차트 색(`--_c: var(--cherrie-data-1)` …)을 쓰고, 한 제품 안에서 분류마다 색을 고정한다.
 - 끝 칸(`__cell--end`)은 오른쪽 정렬이고 본문 글꼴에 `tabular-nums`다(날짜·번호의 자릿수 폭이 같다). 상태에 따라 한 칸이 다른 값을 맡는다: 열린 일은 우선순위(`--accent` P0, `--strong` P1), 끝난 일은 완료일과 PR. 둘 이상이면 첫 개만 끝 칸에 두고, 나머지 수 `+n`은 **끝 칸 뒤의 따로 된 열**(`__cell __more`)에 두고, 나머지 PR 번호는 상세에 보인다. 끝 칸 안에 붙이면 그 줄만 날짜·번호가 왼쪽으로 밀려 열이 어긋난다. `+n`이 없는 줄도 빈 칸으로 자리를 지킨다.
@@ -197,63 +197,63 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add RowList
       <span class="cherrie-row-list__cell cherrie-row-list__cell--end cherrie-row-list__cell--strong">P1</span>
       <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
     </li>
-    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-2" data-state="done">
+    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-2" data-status="done">
       <span class="cherrie-row-list__mark" aria-label="완료"></span>
       <span class="cherrie-row-list__title">판정·위반 없음 아지트 Command 호출</span>
       <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-5)">API</span></span>
       <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-13 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#234<span aria-hidden="true">↗</span></a></span>
       <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
     </li>
-    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-3" data-state="done">
+    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-3" data-status="done">
       <span class="cherrie-row-list__mark" aria-label="완료"></span>
       <span class="cherrie-row-list__title">임시 대기 기준을 직전 신고 단위 하나로</span>
       <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-5)">API</span></span>
       <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-13 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#236<span aria-hidden="true">↗</span></a></span>
       <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
     </li>
-    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-4" data-state="done">
+    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-4" data-status="done">
       <span class="cherrie-row-list__mark" aria-label="완료"></span>
       <span class="cherrie-row-list__title">신고 단위 판정·위반 없음의 아지트 Command 연결</span>
       <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-5)">API</span></span>
       <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-13 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#234<span aria-hidden="true">↗</span></a></span>
       <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
     </li>
-    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-5" data-state="done">
+    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-5" data-status="done">
       <span class="cherrie-row-list__mark" aria-label="완료"></span>
       <span class="cherrie-row-list__title">큐별 처리 대기 건수</span>
       <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-5)">API</span></span>
       <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-12 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#227<span aria-hidden="true">↗</span></a></span>
       <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
     </li>
-    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-6" data-state="done">
+    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-6" data-status="done">
       <span class="cherrie-row-list__mark" aria-label="완료"></span>
       <span class="cherrie-row-list__title">사이드바 처리 대기 건수</span>
       <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-1)">웹</span></span>
       <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-12 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#227<span aria-hidden="true">↗</span></a></span>
       <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
     </li>
-    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-7" data-state="done">
+    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-7" data-status="done">
       <span class="cherrie-row-list__mark" aria-label="완료"></span>
       <span class="cherrie-row-list__title">콘텐츠 세 목록 실데이터 연결</span>
       <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-1)">웹</span></span>
       <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-12 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#224<span aria-hidden="true">↗</span></a></span>
       <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
     </li>
-    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-8" data-state="done">
+    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-8" data-status="done">
       <span class="cherrie-row-list__mark" aria-label="완료"></span>
       <span class="cherrie-row-list__title">신고 큐 API 연결</span>
       <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-1)">웹</span></span>
       <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-08 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#199<span aria-hidden="true">↗</span></a></span>
       <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
     </li>
-    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-9" data-state="done">
+    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-9" data-status="done">
       <span class="cherrie-row-list__mark" aria-label="완료"></span>
       <span class="cherrie-row-list__title">신고 큐 조회·판정 연산</span>
       <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-5)">API</span></span>
       <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-08 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#199<span aria-hidden="true">↗</span></a></span>
       <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
     </li>
-    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-10" data-state="done">
+    <li class="cherrie-row-list__row" role="button" tabindex="0" data-key="t-10" data-status="done">
       <span class="cherrie-row-list__mark" aria-label="완료"></span>
       <span class="cherrie-row-list__title">신고 검토 화면</span>
       <span class="cherrie-row-list__cell"><span class="cherrie-row-list__kind" style="--_c: var(--cherrie-data-1)">웹</span></span>
@@ -288,7 +288,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add RowList
       <span class="cherrie-row-list__cell cherrie-row-list__cell--end cherrie-row-list__cell--strong">P1</span>
       <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
     </li>
-    <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-2" data-state="done">
+    <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-2" data-status="done">
       <span class="cherrie-row-list__mark" aria-label="완료"></span>
       <span class="cherrie-row-list__title">판정·위반 없음 아지트 Command 호출</span>
       <span class="cherrie-row-list__cell" data-collapse>한수아</span>
@@ -296,7 +296,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add RowList
       <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-13 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#234<span aria-hidden="true">↗</span></a></span>
       <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
     </li>
-    <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-3" data-state="done">
+    <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-3" data-status="done">
       <span class="cherrie-row-list__mark" aria-label="완료"></span>
       <span class="cherrie-row-list__title">임시 대기 기준을 직전 신고 단위 하나로</span>
       <span class="cherrie-row-list__cell" data-collapse>정다은</span>
@@ -304,7 +304,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add RowList
       <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-13 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#236<span aria-hidden="true">↗</span></a></span>
       <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
     </li>
-    <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-4" data-state="done">
+    <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-4" data-status="done">
       <span class="cherrie-row-list__mark" aria-label="완료"></span>
       <span class="cherrie-row-list__title">신고 단위 판정·위반 없음의 아지트 Command 연결</span>
       <span class="cherrie-row-list__cell" data-collapse>오민재</span>
@@ -312,7 +312,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add RowList
       <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-13 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#234<span aria-hidden="true">↗</span></a></span>
       <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
     </li>
-    <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-5" data-state="done">
+    <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-5" data-status="done">
       <span class="cherrie-row-list__mark" aria-label="완료"></span>
       <span class="cherrie-row-list__title">큐별 처리 대기 건수</span>
       <span class="cherrie-row-list__cell" data-collapse>한수아</span>
@@ -320,7 +320,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add RowList
       <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-12 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#227<span aria-hidden="true">↗</span></a></span>
       <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
     </li>
-    <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-6" data-state="done">
+    <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-6" data-status="done">
       <span class="cherrie-row-list__mark" aria-label="완료"></span>
       <span class="cherrie-row-list__title">사이드바 처리 대기 건수</span>
       <span class="cherrie-row-list__cell" data-collapse>정다은</span>
@@ -328,7 +328,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add RowList
       <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-12 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#227<span aria-hidden="true">↗</span></a></span>
       <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
     </li>
-    <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-7" data-state="done">
+    <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-7" data-status="done">
       <span class="cherrie-row-list__mark" aria-label="완료"></span>
       <span class="cherrie-row-list__title">콘텐츠 세 목록 실데이터 연결</span>
       <span class="cherrie-row-list__cell" data-collapse>오민재</span>
@@ -336,7 +336,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add RowList
       <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-12 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#224<span aria-hidden="true">↗</span></a></span>
       <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
     </li>
-    <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-8" data-state="done">
+    <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-8" data-status="done">
       <span class="cherrie-row-list__mark" aria-label="완료"></span>
       <span class="cherrie-row-list__title">신고 큐 API 연결</span>
       <span class="cherrie-row-list__cell" data-collapse>한수아</span>
@@ -344,7 +344,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add RowList
       <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-08 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#199<span aria-hidden="true">↗</span></a></span>
       <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
     </li>
-    <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-9" data-state="done">
+    <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-9" data-status="done">
       <span class="cherrie-row-list__mark" aria-label="완료"></span>
       <span class="cherrie-row-list__title">신고 큐 조회·판정 연산</span>
       <span class="cherrie-row-list__cell" data-collapse>정다은</span>
@@ -352,7 +352,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add RowList
       <span class="cherrie-row-list__cell cherrie-row-list__cell--end">10-08 · <a class="cherrie-link" href="#" target="_blank" rel="noopener">#199<span aria-hidden="true">↗</span></a></span>
       <span class="cherrie-row-list__cell cherrie-row-list__more"></span>
     </li>
-    <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-10" data-state="done">
+    <li class="cherrie-row-list__row" role="button" tabindex="-1" data-key="t-10" data-status="done">
       <span class="cherrie-row-list__mark" aria-label="완료"></span>
       <span class="cherrie-row-list__title">신고 검토 화면</span>
       <span class="cherrie-row-list__cell" data-collapse>오민재</span>

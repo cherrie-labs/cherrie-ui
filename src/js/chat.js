@@ -186,7 +186,7 @@
     }
     function submit() {
       const text = ta.value.trim();
-      if (!text || root.getAttribute("aria-disabled") === "true" || root.getAttribute("data-state") === "streaming") return;
+      if (!text || root.getAttribute("aria-disabled") === "true" || root.getAttribute("data-status") === "streaming") return;
       const ev = new CustomEvent("cherrie-composer:send", { bubbles: true, cancelable: true, detail: { text: text } });
       if (!root.dispatchEvent(ev)) return; // 소비자가 막으면(예: 검증 실패) 쓴 글을 지우지 않는다
       ta.value = "";
@@ -217,7 +217,7 @@
   function setStreaming(idOrEl, on) {
     const root = Cherrie.byId(idOrEl);
     if (!root) return;
-    if (on) root.setAttribute("data-state", "streaming"); else root.removeAttribute("data-state");
+    if (on) root.setAttribute("data-status", "streaming"); else root.removeAttribute("data-status");
     const send = root.querySelector(".cherrie-composer__send");
     if (send) send.disabled = on || !root.querySelector(".cherrie-composer__input").value.trim();
   }
@@ -237,7 +237,7 @@
     const panel = Cherrie.byId(idOrEl);
     if (!panel || !panel.hidden) return;
     openers.set(panel, document.activeElement);
-    panel.removeAttribute("data-state");
+    panel.removeAttribute("data-closing");
     panel.hidden = false;
     launchersFor(panel).forEach((b) => { b.setAttribute("aria-expanded", "true"); });
     const first = panel.querySelector(".cherrie-composer__input") || panel.querySelector(Cherrie.focus.selector);

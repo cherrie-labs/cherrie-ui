@@ -159,12 +159,12 @@
     function owner() { return mode === "sheet" ? sheetList : trigger; }
     function box() { return mode === "sheet" ? sheetList : list; }
     function setActive(i) {
-      if (active >= 0 && rows[active]) rows[active].el.removeAttribute("data-active");
+      if (active >= 0 && rows[active]) rows[active].el.removeAttribute("data-highlighted");
       active = i;
       const host = owner();
       if (i < 0 || !rows[i]) { active = -1; host.removeAttribute("aria-activedescendant"); return; }
       const n = rows[i].el;
-      n.setAttribute("data-active", "");
+      n.setAttribute("data-highlighted", "");
       host.setAttribute("aria-activedescendant", n.id);
       const b = box(), top = n.offsetTop, bottom = top + n.offsetHeight;
       if (top < b.scrollTop) b.scrollTop = top - 4;

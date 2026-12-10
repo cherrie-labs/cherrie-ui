@@ -84,7 +84,7 @@
       const it = items[n++ % items.length];
       const li = document.createElement("li");
       li.className = `cherrie-timeline__item cherrie-timeline__item--${it[0]}`;
-      li.setAttribute("data-state", "new");
+      li.setAttribute("data-status", "new");
       li.innerHTML = '<span class="cherrie-timeline__dot"></span><div class="cherrie-timeline__body"><time class="cherrie-timeline__time"></time><p class="cherrie-timeline__title"></p><p class="cherrie-timeline__desc"></p></div>';
       li.querySelector("time").textContent = stamp();
       li.querySelector(".cherrie-timeline__title").textContent = it[1];

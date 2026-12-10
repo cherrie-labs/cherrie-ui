@@ -30,8 +30,8 @@ try {
     // 계속 다시 내려가는 쪽: 되돌려도 찍을 때 scrollY 가 0 이 아니다
     Drifting: page(tall(30), `setInterval(() => scrollTo(0, 400), 5);`),
     // 그리기를 끝내지 못한 Mermaid 틀(뼈대 남음)과 다 그린 틀
-    MermaidStuck: page(`<figure class="cherrie-mermaid" data-state="idle">그리는 중</figure>`),
-    MermaidDrawn: page(`<figure class="cherrie-mermaid" data-state="drawn">그림</figure>`),
+    MermaidStuck: page(`<figure class="cherrie-mermaid" data-status="idle">그리는 중</figure>`),
+    MermaidDrawn: page(`<figure class="cherrie-mermaid" data-status="drawn">그림</figure>`),
     // 16,384px 보다 긴 쪽: 조각으로 찍어 이어 반복이 없어야 한다
     Tall: page(tall(200)),
     // 브라우저가 한 장으로 디코딩하지 못하는 그림(1440 × 47,000 = 67,680,000화소 > 2^26). 맨 아래에 예시 틀 막대를 둬 그 자리의 잉크도 그림에서 읽게 한다

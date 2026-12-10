@@ -159,7 +159,7 @@ App.boot((data, view) => {
   upload.addEventListener("cherrie-upload:files", e => {
     dirty = true;
     e.detail.rows.forEach(row => {
-      const ok = upload.querySelectorAll('.cherrie-upload__item:not([data-state="error"])');
+      const ok = upload.querySelectorAll('.cherrie-upload__item:not([data-status="error"])');
       if ([].indexOf.call(ok, row) >= MAX_PHOTOS) { Cherrie.upload.fail(row, `사진은 ${MAX_PHOTOS}장까지 올릴 수 있습니다. 다른 사진을 지운 뒤 다시 올려 주세요.`); return; }
       let f = 0;
 

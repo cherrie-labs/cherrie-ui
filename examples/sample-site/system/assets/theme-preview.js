@@ -89,9 +89,9 @@
     .map(t => ({ ...t, count: t.id === "all" ? list.length : list.filter(p => p.state === t.id).length }))
     .filter(t => t.count);
   const stock = p => p.options.every(o => o.stock === null) ? "주문 제작" : `${F.number(p.options.reduce((n, o) => n + (o.stock || 0), 0))}개`;
-  const row = p => `<tr data-state="${esc(p.state)}"><td data-narrow="title"><span class="cherrie-table__primary">${esc(p.name)}</span><span class="cherrie-table__sub"><span class="cherrie-text--meta">${p.options.map(o => `<span>${esc(o.sku)}</span>`).join("")}</span></span></td><td class="cherrie-table__num">${priceText(p)}</td><td class="cherrie-table__num">${stock(p)}</td><td data-narrow="end">${STATE_TONE[p.state] ? `<span class="cherrie-badge cherrie-badge--${STATE_TONE[p.state]}"><span class="cherrie-badge__dot"></span>${esc(p.state)}</span>` : `<span class="cherrie-badge">${esc(p.state)}</span>`}</td></tr>`;
+  const row = p => `<tr data-stock="${esc(p.state)}"><td data-narrow="title"><span class="cherrie-table__primary">${esc(p.name)}</span><span class="cherrie-table__sub"><span class="cherrie-text--meta">${p.options.map(o => `<span>${esc(o.sku)}</span>`).join("")}</span></span></td><td class="cherrie-table__num">${priceText(p)}</td><td class="cherrie-table__num">${stock(p)}</td><td data-narrow="end">${STATE_TONE[p.state] ? `<span class="cherrie-badge cherrie-badge--${STATE_TONE[p.state]}"><span class="cherrie-badge__dot"></span>${esc(p.state)}</span>` : `<span class="cherrie-badge">${esc(p.state)}</span>`}</td></tr>`;
   const table = `<section class="cherrie-card tp-stock" aria-labelledby="tp-stock-t"><div class="cherrie-card__head"><div><h2 class="cherrie-card__title" id="tp-stock-t">재고</h2><div class="cherrie-card__meta">관리 화면 · 판매 중인 상품 ${F.number(list.length)}개</div></div><button type="button" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm"><i class="cherrie-icon" data-icon="plus"></i>상품 더하기</button></div>`
-    + `<div class="cherrie-tabs" data-cherrie="tabs"><div class="cherrie-tabs__list" role="tablist" aria-label="재고 상태">${TABS.map((t, i) => `<button type="button" class="cherrie-tabs__tab" role="tab" id="tp-tab-${i}" data-state="${esc(t.id)}" aria-selected="${i === 0}" aria-controls="tp-stock-p"${i ? ' tabindex="-1"' : ""}>${esc(t.label)} <span class="cherrie-badge cherrie-badge--count">${t.count}</span></button>`).join("")}</div>`
+    + `<div class="cherrie-tabs" data-cherrie="tabs"><div class="cherrie-tabs__list" role="tablist" aria-label="재고 상태">${TABS.map((t, i) => `<button type="button" class="cherrie-tabs__tab" role="tab" id="tp-tab-${i}" data-stock="${esc(t.id)}" aria-selected="${i === 0}" aria-controls="tp-stock-p"${i ? ' tabindex="-1"' : ""}>${esc(t.label)} <span class="cherrie-badge cherrie-badge--count">${t.count}</span></button>`).join("")}</div>`
     + `<div class="cherrie-tabs__panel" role="tabpanel" id="tp-stock-p" aria-labelledby="tp-tab-0"><div class="cherrie-table-wrap cherrie-table-wrap--stack"><table class="cherrie-table cherrie-table--stack"><caption class="cherrie-sr-only">상품별 재고</caption><thead><tr><th scope="col">상품</th><th scope="col" class="cherrie-table__num">가격</th><th scope="col" class="cherrie-table__num">재고</th><th scope="col">상태</th></tr></thead><tbody>${list.map(row).join("")}</tbody></table></div></div></div></section>`;
 
   const root = document.getElementById("tp");
@@ -101,8 +101,8 @@
 
   /* 재고 탭: 고른 상태의 행만 남긴다(탭 행동은 Tabs 가 맡는다) */
   root.addEventListener("cherrie-tabs:change", e => {
-    const want = e.detail.tab.getAttribute("data-state");
-    root.querySelectorAll(".tp-stock tbody tr").forEach(tr => { tr.hidden = want !== "all" && tr.getAttribute("data-state") !== want; });
+    const want = e.detail.tab.getAttribute("data-stock");
+    root.querySelectorAll(".tp-stock tbody tr").forEach(tr => { tr.hidden = want !== "all" && tr.getAttribute("data-stock") !== want; });
   });
 
   /* ── 부모 쪽과 주고받기 ── */

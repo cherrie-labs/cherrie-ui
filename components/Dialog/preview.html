@@ -33,7 +33,7 @@ body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg
   <div class="pv-set" data-example="삭제 확인" data-example-note="단추의 data-cherrie-open 이 같은 id 의 대화상자를 연다. Esc · 바깥 · 취소로 닫는다">
     <div class="pv-cap">눌러 보기 — 단추를 누르면 열린다. Esc · 바깥 · 취소로 닫는다.</div>
     <div class="pv-row"><button type="button" class="cherrie-btn cherrie-btn--danger" data-cherrie-open="dlg">프로젝트 삭제</button></div>
-    <dialog class="cherrie-overlay" id="dlg" data-cherrie="dialog" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
+    <dialog class="cherrie-overlay" id="dlg" data-cherrie="dialog" role="alertdialog" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
       <div class="cherrie-dialog">
         <div class="cherrie-dialog__head">
           <h2 class="cherrie-dialog__title" id="dlg-title">프로젝트를 삭제할까요?</h2>
@@ -41,7 +41,7 @@ body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg
         </div>
         <div class="cherrie-dialog__body" id="dlg-desc">삭제하면 프로젝트와 안에 있는 파일 42개가 모두 사라지고 되돌릴 수 없습니다.</div>
         <div class="cherrie-dialog__foot">
-          <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus>취소</button>
+          <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus data-cherrie-part="cancel">취소</button>
           <button type="button" class="cherrie-btn cherrie-btn--danger" data-cherrie-close>프로젝트 삭제</button>
         </div>
       </div>

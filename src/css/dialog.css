@@ -6,8 +6,8 @@
   background: var(--cherrie-surface-raised); border-radius: var(--cherrie-radius-xl); box-shadow: var(--cherrie-shadow-lg);
   animation: cherrie-dialog-in var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out);
 }
-.cherrie-overlay[data-state="closing"] { animation: cherrie-overlay-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
-.cherrie-overlay[data-state="closing"] .cherrie-dialog { animation: cherrie-dialog-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
+.cherrie-overlay[data-closing] { animation: cherrie-overlay-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
+.cherrie-overlay[data-closing] .cherrie-dialog { animation: cherrie-dialog-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
 /* form 으로 감싸도 머리·몸·발이 같은 줄 간격으로 놓인다 */
 .cherrie-dialog > form { display: contents; }
 .cherrie-dialog--lg { width: min(720px, 100%); }

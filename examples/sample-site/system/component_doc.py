@@ -1368,7 +1368,7 @@ def component_doc(name, source, preview_html, names, marks, stems, helpers):
                         t = it["text"]
                         if re.search(r"`[^`]*__[a-z]", t) and not re.match(r"^\s*(변형|크기)\s*[:：]", t):
                             doc["anatomy"].append(it)
-                        elif re.search(r"`[^`]*--[a-z]|aria-|disabled|data-state|변형|상태", t):
+                        elif re.search(r"`[^`]*--[a-z]|aria-|disabled|data-status|data-closing|변형|상태", t):
                             doc["variantNotes"].append(it)
                         else:
                             doc["codeNotes"].append({"t": "ul", "items": [it]})

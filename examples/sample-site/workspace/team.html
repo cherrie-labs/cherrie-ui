@@ -34,7 +34,7 @@
   </div>
 </div>
 
-<dialog class="cherrie-overlay cherrie-overlay--sheet" id="kick" data-cherrie="dialog" aria-labelledby="kick-t" aria-describedby="kick-d">
+<dialog class="cherrie-overlay cherrie-overlay--sheet" id="kick" data-cherrie="dialog" role="alertdialog" aria-labelledby="kick-t" aria-describedby="kick-d">
   <div class="cherrie-dialog">
     <div class="cherrie-dialog__head">
       <h2 class="cherrie-dialog__title" id="kick-t">팀에서 내보낼까요?</h2>
@@ -42,7 +42,7 @@
     </div>
     <div class="cherrie-dialog__body"><p class="cherrie-text" id="kick-d"></p></div>
     <div class="cherrie-dialog__foot">
-      <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus>취소</button>
+      <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus data-cherrie-part="cancel">취소</button>
       <button type="button" class="cherrie-btn cherrie-btn--danger" id="kick-ok">내보내기</button>
     </div>
   </div>

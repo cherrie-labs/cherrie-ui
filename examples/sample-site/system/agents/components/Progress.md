@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Progres
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 6개(토큰 포함)와 스크립트 2개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 7.8KB · JS 약 3.3KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 6개(토큰 포함)와 스크립트 2개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 7.9KB · JS 약 3.3KB다(전체 압축판은 CSS 42.0KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/progress.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -155,14 +155,14 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Progres
 </div>
 
 <ol class="cherrie-progress-steps" aria-label="가입 단계">
-  <li class="cherrie-progress-steps__step" data-state="done">…</li>
-  <li class="cherrie-progress-steps__step" data-state="current" aria-current="step">…</li>
+  <li class="cherrie-progress-steps__step" data-status="done">…</li>
+  <li class="cherrie-progress-steps__step" aria-current="step">…</li>
 </ol>
 ```
 
 - 크기: 기본 8px, `cherrie-progress--sm` 4px. 상태가 둘 이상으로 갈리면(완료·진행·막힘) `StatusBar`를 쓴다. 상태: `--success` · `--warning` · `--danger`.
 - 채움 값은 `--_v`(0~1)다. 소비자가 `aria-valuenow`와 함께 바꾼다.
-- 단계 막대는 칸마다 `data-state="done"`(꽉 참)·`"current"`(반)·없음(빔)이다.
+- 단계 막대는 칸마다 `data-status="done"`(꽉 참)·`aria-current="step"`(반)·없음(빔)이다.
 - 진행 막대 옆 값(`cherrie-progress-field__value`)은 본문 글꼴에 `tabular-nums`다. 「329,400원」처럼 단위(한글)가 붙어도 자간이 벌어지지 않는다.
 - 기준 눈금: 막대 위 한 지점(예산에서 「오늘까지 써도 되는 만큼」)을 세로 선으로 표시한다. 막대와 눈금을 `cherrie-progress-track`으로 함께 감싸고, 눈금(`cherrie-progress__mark`)에 `--_at`(0~100)을 준다. 라벨(`cherrie-progress__mark-label`)은 눈금 위에 `caption`·`text-2`로 놓인다.
 
@@ -243,8 +243,8 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Progres
 
 ```html
 <ol class="cherrie-progress-steps" aria-label="가입 단계">
-  <li class="cherrie-progress-steps__step" data-state="done"><span class="cherrie-sr-only">계정 정보 완료</span></li>
-  <li class="cherrie-progress-steps__step" data-state="current" aria-current="step"><span class="cherrie-sr-only">프로필 진행 중</span></li>
+  <li class="cherrie-progress-steps__step" data-status="done"><span class="cherrie-sr-only">계정 정보 완료</span></li>
+  <li class="cherrie-progress-steps__step" aria-current="step"><span class="cherrie-sr-only">프로필 진행 중</span></li>
   <li class="cherrie-progress-steps__step"><span class="cherrie-sr-only">알림 설정 전</span></li>
 </ol>
 ```

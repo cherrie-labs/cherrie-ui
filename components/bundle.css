@@ -545,7 +545,7 @@ a.cherrie-avatar { text-decoration: none; }
 .cherrie-banner--warning { --_bg: var(--cherrie-warning-soft); --_ink: var(--cherrie-warning-text); --_mark: var(--cherrie-warning); }
 .cherrie-banner--danger  { --_bg: var(--cherrie-danger-soft);  --_ink: var(--cherrie-danger-text);  --_mark: var(--cherrie-danger); }
 .cherrie-banner--brand { --_bg: var(--cherrie-accent); --_ink: var(--cherrie-text-on-accent); --_mark: var(--cherrie-text-on-accent); --_hover: var(--cherrie-accent-hover); color: var(--cherrie-text-on-accent); border-bottom-color: var(--cherrie-accent-pressed); }
-.cherrie-banner[data-state="closing"] { animation: cherrie-banner-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; pointer-events: none; }
+.cherrie-banner[data-closing] { animation: cherrie-banner-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; pointer-events: none; }
 @keyframes cherrie-banner-in { from { opacity: 0; translate: 0 calc(var(--cherrie-distance-base) * -1); filter: blur(var(--cherrie-blur-small)); } }
 @keyframes cherrie-banner-out { to { opacity: 0; translate: 0 calc(var(--cherrie-distance-base) * -1); filter: blur(var(--cherrie-blur-small)); } }
 /* 휴대폰: 문장이 줄을 차지하고 동작 단추는 문장 아래로 내려간다 */
@@ -591,9 +591,9 @@ a.cherrie-avatar { text-decoration: none; }
 /* 초점이 패널 자체로 갈 때(조작 요소가 없을 때) 윤곽을 그리지 않는다 */
 .cherrie-bottom-sheet__panel:focus { outline: none; }
 .cherrie-bottom-sheet[data-dragging] .cherrie-bottom-sheet__panel { transition: none; }
-.cherrie-bottom-sheet[data-state="closing"] { pointer-events: none; }
-.cherrie-bottom-sheet[data-state="closing"]::before { animation: cherrie-bs-fade-out var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
-.cherrie-bottom-sheet[data-state="closing"] .cherrie-bottom-sheet__panel { animation: cherrie-bs-out var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
+.cherrie-bottom-sheet[data-closing] { pointer-events: none; }
+.cherrie-bottom-sheet[data-closing]::before { animation: cherrie-bs-fade-out var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
+.cherrie-bottom-sheet[data-closing] .cherrie-bottom-sheet__panel { animation: cherrie-bs-out var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
 .cherrie-bottom-sheet__grabber {
   flex: none; display: grid; place-items: center; width: 100%; height: var(--cherrie-space-24); padding: 0; border: 0; border-radius: var(--cherrie-radius-xl) var(--cherrie-radius-xl) 0 0;
   background: transparent; cursor: grab; touch-action: none;
@@ -636,9 +636,9 @@ a.cherrie-avatar { text-decoration: none; }
     border: 0; border-radius: var(--cherrie-radius-xl); translate: none; transition: none;
     animation: cherrie-bs-dialog-in var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out);
   }
-  .cherrie-bottom-sheet--adaptive[data-state="closing"] .cherrie-bottom-sheet__panel { animation: cherrie-bs-dialog-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
+  .cherrie-bottom-sheet--adaptive[data-closing] .cherrie-bottom-sheet__panel { animation: cherrie-bs-dialog-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
   .cherrie-bottom-sheet--adaptive::before { animation-duration: var(--cherrie-duration-fast); }
-  .cherrie-bottom-sheet--adaptive[data-state="closing"]::before { animation-duration: var(--cherrie-duration-quick); }
+  .cherrie-bottom-sheet--adaptive[data-closing]::before { animation-duration: var(--cherrie-duration-quick); }
   .cherrie-bottom-sheet--adaptive .cherrie-bottom-sheet__grabber { display: none; }
   .cherrie-bottom-sheet--adaptive .cherrie-bottom-sheet__head { padding-top: var(--cherrie-space-16); touch-action: auto; }
   .cherrie-bottom-sheet--adaptive .cherrie-bottom-sheet__body { padding-bottom: var(--cherrie-space-24); touch-action: auto; }
@@ -894,7 +894,7 @@ td > .cherrie-calendar__day[aria-disabled="true"] {
 }
 /* 날마다 표시(Cherrie.calendar.mark): 개수만큼 점 1~3개. 정확한 수는 낭독 문구가 말한다 */
 td[data-mark] { --_mark: var(--cherrie-accent); }
-td[data-mark][data-selected] { --_mark: var(--cherrie-text-on-accent); }
+td[data-mark][aria-selected="true"]:where(:not([data-range="middle"])) { --_mark: var(--cherrie-text-on-accent); }
 td[data-mark] > .cherrie-calendar__day::after {
   content: ""; position: absolute; left: 50%; bottom: 4px; width: 4px; height: 4px; border-radius: 50%;
   background: var(--_mark); translate: -50% 0;
@@ -904,9 +904,9 @@ td[data-mark="3"] > .cherrie-calendar__day::after { box-shadow: -6px 0 0 var(--_
 .cherrie-calendar__day:focus-visible, .cherrie-calendar__pick:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; z-index: 1; }
 
 /* 선택 */
-td[data-selected] > .cherrie-calendar__day { background: var(--cherrie-accent); color: var(--cherrie-text-on-accent); border-color: var(--cherrie-accent); }
-@media (hover: hover) { td[data-selected] > .cherrie-calendar__day:hover:not([aria-disabled="true"]) { background: var(--cherrie-accent-hover); } }
-td[data-selected] > .cherrie-calendar__day:active:not([aria-disabled="true"]) { background: var(--cherrie-accent-pressed); }
+td[aria-selected="true"]:where(:not([data-range="middle"])) > .cherrie-calendar__day { background: var(--cherrie-accent); color: var(--cherrie-text-on-accent); border-color: var(--cherrie-accent); }
+@media (hover: hover) { td[aria-selected="true"]:where(:not([data-range="middle"])) > .cherrie-calendar__day:hover:not([aria-disabled="true"]) { background: var(--cherrie-accent-hover); } }
+td[aria-selected="true"]:where(:not([data-range="middle"])) > .cherrie-calendar__day:active:not([aria-disabled="true"]) { background: var(--cherrie-accent-pressed); }
 
 /* 범위: 칸 바탕이 띠가 되고, 시작·끝은 속이 찬 날로 띠 끝을 막는다 */
 td[data-range="middle"] { background: var(--cherrie-accent-soft); }
@@ -942,7 +942,7 @@ td[data-preview][data-range="end"] > .cherrie-calendar__day { background: var(--
 /* 꺼짐 */
 .cherrie-calendar[aria-disabled="true"] { pointer-events: none; }
 .cherrie-calendar[aria-disabled="true"] .cherrie-calendar__day { color: var(--cherrie-text-disabled); }
-.cherrie-calendar[aria-disabled="true"] td[data-selected] > .cherrie-calendar__day { background: var(--cherrie-surface-sunken); border-color: var(--cherrie-border); }
+.cherrie-calendar[aria-disabled="true"] td[aria-selected="true"]:where(:not([data-range="middle"])) > .cherrie-calendar__day { background: var(--cherrie-surface-sunken); border-color: var(--cherrie-border); }
 
 /* 달 넘김: 페이지 슬라이드. 들어오는 쪽은 distance-base 옆에서 blur-medium 로 흐릿하게 시작하고, 나가는 쪽은 반대로 빠진다 */
 .cherrie-calendar__enter[data-dir="next"] { animation: cherrie-calendar-in-next var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out); }
@@ -1106,7 +1106,7 @@ button.cherrie-card { inline-size: 100%; font: inherit; text-align: start; }
 
 /* 표시 */
 .cherrie-chart__bar { fill: var(--_c); transition: filter var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out); }
-.cherrie-chart__bar[data-active] { filter: brightness(1.14) saturate(1.05); }
+.cherrie-chart__bar[data-highlighted] { filter: brightness(1.14) saturate(1.05); }
 .cherrie-chart__line { fill: none; stroke: var(--_c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .cherrie-chart__area { fill: var(--_c); fill-opacity: 0.1; stroke: none; }
 .cherrie-chart__dot { fill: var(--_c); stroke: var(--_surface); stroke-width: 2; }
@@ -1252,8 +1252,8 @@ button.cherrie-card { inline-size: 100%; font: inherit; text-align: start; }
 @media (pointer: coarse) { .cherrie-composer__hint--keys { display: none; } }
 .cherrie-composer__send, .cherrie-composer__stop { flex: none; }
 .cherrie-composer__stop { display: none; }
-.cherrie-composer[data-state="streaming"] .cherrie-composer__send { display: none; }
-.cherrie-composer[data-state="streaming"] .cherrie-composer__stop { display: inline-flex; }
+.cherrie-composer[data-status="streaming"] .cherrie-composer__send { display: none; }
+.cherrie-composer[data-status="streaming"] .cherrie-composer__stop { display: inline-flex; }
 .cherrie-composer[aria-disabled="true"] { background: var(--cherrie-control-disabled); border-color: var(--cherrie-border); }
 .cherrie-composer[aria-disabled="true"] .cherrie-composer__input { color: var(--cherrie-text-disabled); cursor: not-allowed; }
 
@@ -1277,7 +1277,7 @@ button.cherrie-card { inline-size: 100%; font: inherit; text-align: start; }
   animation: cherrie-chat-panel-in var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out);
 }
 .cherrie-chat-panel[hidden] { display: none; }
-.cherrie-chat-panel[data-state="closing"] { animation: cherrie-chat-panel-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; pointer-events: none; }
+.cherrie-chat-panel[data-closing] { animation: cherrie-chat-panel-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; pointer-events: none; }
 @keyframes cherrie-chat-panel-in { from { opacity: 0; translate: 0 var(--cherrie-distance-medium); scale: var(--cherrie-scale-medium); filter: blur(var(--cherrie-blur-small)); } }
 @keyframes cherrie-chat-panel-out { to { opacity: 0; translate: 0 var(--cherrie-distance-base); scale: var(--cherrie-scale-tiny); } }
 .cherrie-chat-panel__head { flex: none; display: flex; align-items: center; gap: var(--cherrie-space-10); min-height: calc(var(--cherrie-control-lg) + var(--cherrie-space-8)); padding: 0 var(--cherrie-space-8) 0 var(--cherrie-space-16); border-bottom: 1px solid var(--cherrie-border); }
@@ -1491,7 +1491,7 @@ a .cherrie-code { text-decoration: inherit; }
 /* ── combobox.css ── */
 /* Combobox — 검색되는 선택 상자. 입력 상자 틀과 목록은 listbox.css 가 준다 */
 .cherrie-combobox__source { display: none; }
-.cherrie-combobox[data-loading] .cherrie-combobox__toggle { visibility: hidden; }
+.cherrie-combobox[aria-busy="true"] .cherrie-combobox__toggle { visibility: hidden; }
 
 /* 꺼짐(disabled): 값이 있으면 빈 칸(자리 표시)처럼 보이지 않게 값은 text-3 으로 읽히고, 자리 표시는 text-disabled 로 더 옅다.
    ▾ 는 숨기지 않고 흐리게 남겨 고르는 칸임을 보인다(누를 수는 없다). listbox.css 의 「단추 숨김」보다 세게 쓴다 */
@@ -1516,8 +1516,8 @@ a .cherrie-code { text-decoration: inherit; }
   background: var(--cherrie-surface-raised); border-radius: var(--cherrie-radius-xl); box-shadow: var(--cherrie-shadow-lg);
   animation: cherrie-cp-in var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out);
 }
-.cherrie-command-palette[data-state="closing"] { animation: cherrie-cp-overlay-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; pointer-events: none; }
-.cherrie-command-palette[data-state="closing"] .cherrie-command-palette__panel { animation: cherrie-cp-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
+.cherrie-command-palette[data-closing] { animation: cherrie-cp-overlay-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; pointer-events: none; }
+.cherrie-command-palette[data-closing] .cherrie-command-palette__panel { animation: cherrie-cp-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
 .cherrie-command-palette__search { flex: none; display: flex; align-items: center; gap: var(--cherrie-space-12); padding: 0 var(--cherrie-space-16); height: var(--cherrie-space-48); border-bottom: 1px solid var(--cherrie-border); color: var(--cherrie-text-3); }
 .cherrie-command-palette__search > .cherrie-icon { flex: none; width: var(--cherrie-icon-md); height: var(--cherrie-icon-md); }
 .cherrie-command-palette__crumb { flex: none; max-width: 50%; padding: 0 var(--cherrie-space-8); border-radius: var(--cherrie-radius-sm); background: var(--cherrie-accent-soft); color: var(--cherrie-accent-text); font: 500 var(--cherrie-type-body-sm-size)/var(--cherrie-type-body-sm-line) var(--cherrie-font-sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1922,8 +1922,8 @@ a .cherrie-code { text-decoration: inherit; }
   background: var(--cherrie-surface-raised); border-radius: var(--cherrie-radius-xl); box-shadow: var(--cherrie-shadow-lg);
   animation: cherrie-dialog-in var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out);
 }
-.cherrie-overlay[data-state="closing"] { animation: cherrie-overlay-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
-.cherrie-overlay[data-state="closing"] .cherrie-dialog { animation: cherrie-dialog-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
+.cherrie-overlay[data-closing] { animation: cherrie-overlay-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
+.cherrie-overlay[data-closing] .cherrie-dialog { animation: cherrie-dialog-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
 /* form 으로 감싸도 머리·몸·발이 같은 줄 간격으로 놓인다 */
 .cherrie-dialog > form { display: contents; }
 .cherrie-dialog--lg { width: min(720px, 100%); }
@@ -2055,11 +2055,11 @@ a .cherrie-code { text-decoration: inherit; }
   width: min(640px, 100%); height: auto; max-height: 85%; border: 1px solid var(--cherrie-border); border-bottom: 0;
   border-radius: var(--cherrie-radius-xl) var(--cherrie-radius-xl) 0 0; animation-name: cherrie-drawer-in-bottom;
 }
-.cherrie-overlay--drawer[data-state="closing"]::before { animation: cherrie-drawer-fade-out var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
-.cherrie-overlay--drawer[data-state="closing"] { pointer-events: none; }
-.cherrie-overlay--drawer[data-state="closing"] > .cherrie-drawer { animation: cherrie-drawer-out-right var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
-.cherrie-overlay--drawer[data-state="closing"] > .cherrie-drawer--left { animation-name: cherrie-drawer-out-left; }
-.cherrie-overlay--drawer[data-state="closing"] > .cherrie-drawer--bottom { animation-name: cherrie-drawer-out-bottom; }
+.cherrie-overlay--drawer[data-closing]::before { animation: cherrie-drawer-fade-out var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
+.cherrie-overlay--drawer[data-closing] { pointer-events: none; }
+.cherrie-overlay--drawer[data-closing] > .cherrie-drawer { animation: cherrie-drawer-out-right var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
+.cherrie-overlay--drawer[data-closing] > .cherrie-drawer--left { animation-name: cherrie-drawer-out-left; }
+.cherrie-overlay--drawer[data-closing] > .cherrie-drawer--bottom { animation-name: cherrie-drawer-out-bottom; }
 /* 위에 서랍이 쌓이면 아래 서랍은 흐려지고 눌리지 않는다 */
 /* 아래 단은 위에 쌓인 단 수만큼 왼쪽으로 밀려 가장자리가 보인다. 흐려지고 눌리지 않는다 */
 .cherrie-overlay--drawer[data-under="true"] > .cherrie-drawer { translate: calc(-24px * var(--_depth, 1)) 0; opacity: 0.55; pointer-events: none; transition: translate var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out), opacity var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out); }
@@ -2890,7 +2890,7 @@ a.cherrie-list__row:active, button.cherrie-list__row:active, .cherrie-list__row[
   border-radius: var(--cherrie-radius-sm); color: var(--cherrie-text); font: 400 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); cursor: pointer;
 }
 /* 어두운 테마에서는 surface-hover 가 surface-raised 와 같은 값이라, 활성 행은 글자색을 조금 섞어 낸다 */
-.cherrie-listbox__option[data-active] { background: var(--cherrie-surface-hover); }
+.cherrie-listbox__option[data-highlighted] { background: var(--cherrie-surface-hover); }
 .cherrie-listbox__option:active { background: var(--cherrie-surface-pressed); }
 /* 꺼진 항목은 바탕 없이 글자색(text-disabled)으로만 보인다. surface-sunken 바탕은 밝은 테마에서 활성 바탕(surface-hover)과 같은 회색이라 현재 항목과 가릴 수 없다(Select 와 같은 규칙) */
 .cherrie-listbox__option[aria-disabled="true"] { background: transparent; color: var(--cherrie-text-disabled); cursor: not-allowed; }
@@ -2970,8 +2970,8 @@ a.cherrie-list__row:active, button.cherrie-list__row:active, .cherrie-list__row[
 .cherrie-menu[hidden] { display: none; }
 .cherrie-menu--end { left: auto; right: 0; transform-origin: top right; }
 .cherrie-menu--end[popover] { position-area: block-end span-inline-start; }
-/* popover 가 아닌 메뉴(ContextMenu)는 data-state="closing" 으로 나간다 */
-.cherrie-menu:not([popover])[data-state="closing"] { animation: cherrie-menu-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; pointer-events: none; }
+/* popover 가 아닌 메뉴(ContextMenu)는 data-closing 으로 나간다 */
+.cherrie-menu:not([popover])[data-closing] { animation: cherrie-menu-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; pointer-events: none; }
 .cherrie-menu__item {
   display: flex; align-items: center; gap: var(--cherrie-space-8); width: 100%; min-height: var(--cherrie-control-sm); padding: 0 var(--cherrie-space-8);
   border: 0; border-radius: var(--cherrie-radius-sm); background: transparent; color: var(--cherrie-text);
@@ -3113,8 +3113,8 @@ a.cherrie-list__row:active, button.cherrie-list__row:active, .cherrie-list__row[
   padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
   animation: cherrie-mobile-menu-in var(--cherrie-duration-slow) var(--cherrie-ease-smooth-out);
 }
-.cherrie-mobile-menu[data-state="closing"] { pointer-events: none; }
-.cherrie-mobile-menu[data-state="closing"] .cherrie-mobile-menu__panel { animation: cherrie-mobile-menu-out var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
+.cherrie-mobile-menu[data-closing] { pointer-events: none; }
+.cherrie-mobile-menu[data-closing] .cherrie-mobile-menu__panel { animation: cherrie-mobile-menu-out var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
 .cherrie-mobile-menu__head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--cherrie-space-12); height: var(--cherrie-bar); padding-inline: var(--cherrie-space-16); border-bottom: 1px solid var(--cherrie-border); }
 .cherrie-mobile-menu__title { margin: 0; font: 600 var(--cherrie-type-heading-3-size)/var(--cherrie-type-heading-3-line) var(--cherrie-font-display); letter-spacing: -0.01em; }
 /* 시작선 하나: 본문 좌우 여백 16px 이 글자·입력 칸의 시작선이다. 눌리는 행(목록·트리)은 안쪽 여백(8px)만큼 음수 여백으로 밖으로 내어
@@ -3654,8 +3654,8 @@ body.cherrie-root > .cherrie-page-shell { flex: 1 1 auto; }
   transform-origin: left center; transform: scaleX(var(--_f));
   transition: transform var(--cherrie-duration-slow) var(--cherrie-ease-smooth-out);
 }
-.cherrie-progress-steps__step[data-state="done"] { --_f: 1; }
-.cherrie-progress-steps__step[data-state="current"] { --_f: 0.5; }
+.cherrie-progress-steps__step[data-status="done"] { --_f: 1; }
+.cherrie-progress-steps__step[aria-current="step"] { --_f: 0.5; }
 
 /* 기준 눈금(.cherrie-progress__mark): 막대 위 한 지점(예: 오늘까지 써도 되는 예산)을 세로 선으로 표시한다. --_at 은 0~100.
    .cherrie-progress 는 둥근 끝을 만들려고 overflow: hidden 이라, 눈금은 막대를 감싸는 .cherrie-progress-track 에 막대와 나란히 둔다 */
@@ -3863,18 +3863,18 @@ body.cherrie-root > .cherrie-page-shell { flex: 1 1 auto; }
 
 /* 앞 표식: 열린 일은 빈 원, 끝난 일은 채움 원 + 체크. 빈 원은 테두리가 곧 모양이라 Checkbox·Radio 와 같은 check-border(바탕과 3:1)다 */
 .cherrie-row-list__mark { position: relative; justify-self: center; width: 18px; height: 18px; border: 1.5px solid var(--cherrie-check-border); border-radius: var(--cherrie-radius-full); }
-.cherrie-row-list__row[data-state="done"] .cherrie-row-list__mark { border-color: var(--cherrie-success-fill); background: var(--cherrie-success-fill); }
-.cherrie-row-list__row[data-state="done"] .cherrie-row-list__mark::after {
+.cherrie-row-list__row[data-status="done"] .cherrie-row-list__mark { border-color: var(--cherrie-success-fill); background: var(--cherrie-success-fill); }
+.cherrie-row-list__row[data-status="done"] .cherrie-row-list__mark::after {
   content: ""; position: absolute; inset: 3px; background: var(--cherrie-text-on-accent, #fff);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.cherrie-row-list__row[data-state="blocked"] .cherrie-row-list__mark { border-color: var(--cherrie-danger-fill); }
+.cherrie-row-list__row[data-status="blocked"] .cherrie-row-list__mark { border-color: var(--cherrie-danger-fill); }
 
 /* 제목: 두 줄까지, 넘치면 자른다. 전체 제목은 행을 열면 나오는 상세에 둔다(title 말풍선에 두지 않는다). 끝난 일은 한 단계 옅게 */
 .cherrie-row-list__title { min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .cherrie-row-list__title small { display: block; font: var(--cherrie-type-body-sm); color: var(--cherrie-text-3); }
-.cherrie-row-list__row[data-state="done"] .cherrie-row-list__title { color: var(--cherrie-text-2); }
+.cherrie-row-list__row[data-status="done"] .cherrie-row-list__title { color: var(--cherrie-text-2); }
 
 /* 칸 */
 .cherrie-row-list__cell { min-width: 0; font: var(--cherrie-type-body-sm); color: var(--cherrie-text-2); white-space: nowrap; }
@@ -4142,27 +4142,27 @@ body.cherrie-root > .cherrie-page-shell { flex: 1 1 auto; }
 .cherrie-select__group + .cherrie-select__group, .cherrie-select__option + .cherrie-select__group { margin-top: var(--cherrie-space-4); padding-top: var(--cherrie-space-4); border-top: 1px solid var(--cherrie-border); }
 .cherrie-select__option { cursor: pointer; user-select: none; }
 /* 키보드·마우스가 가리키는 항목. 포커스는 트리거에 남고 aria-activedescendant 가 이 항목을 가리킨다 */
-.cherrie-select__option[data-active] { background: var(--cherrie-surface-hover); }
-.cherrie-select__option[data-active]:active { background: var(--cherrie-surface-pressed); }
+.cherrie-select__option[data-highlighted] { background: var(--cherrie-surface-hover); }
+.cherrie-select__option[data-highlighted]:active { background: var(--cherrie-surface-pressed); }
 .cherrie-select__option[aria-selected="true"] { font-weight: 500; }
 .cherrie-select__option[aria-selected="true"] .cherrie-menu__check svg { visibility: visible; }
-/* 꺼진 항목은 Menu 와 같이 바탕 없이 글자색(text-disabled)으로만 보인다. 키보드 활성(data-active)이 닿아도 칠하지 않는다 */
+/* 꺼진 항목은 Menu 와 같이 바탕 없이 글자색(text-disabled)으로만 보인다. 키보드 활성(data-highlighted)이 닿아도 칠하지 않는다 */
 .cherrie-select__option[aria-disabled="true"] { background: transparent; cursor: not-allowed; }
-/* 마우스로 가리킨 항목과 키보드 항목이 둘 다 칠해지지 않게, 목록 안의 hover 바탕은 data-active 하나로 그린다 */
-@media (hover: hover) { .cherrie-select__list .cherrie-select__option:not([data-active]):hover { background: transparent; } }
+/* 마우스로 가리킨 항목과 키보드 항목이 둘 다 칠해지지 않게, 목록 안의 hover 바탕은 data-highlighted 하나로 그린다 */
+@media (hover: hover) { .cherrie-select__list .cherrie-select__option:not([data-highlighted]):hover { background: transparent; } }
 
 /* 휴대폰(600px 미만 손가락 화면): 같은 목록을 바닥 시트로 연다. 항목은 손가락 높이(control-lg) */
 .cherrie-select__sheet-list { display: grid; gap: 1px; outline: none; }
 .cherrie-select__sheet-list .cherrie-select__option { min-height: var(--cherrie-control-lg); padding: 0 var(--cherrie-space-12); font: 400 var(--cherrie-type-title-size)/var(--cherrie-type-title-line) var(--cherrie-font-sans); }
-.cherrie-select__sheet-list:focus-visible .cherrie-select__option[data-active] { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
+.cherrie-select__sheet-list:focus-visible .cherrie-select__option[data-highlighted] { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
 /* 손가락으로 연 시트는 활성 항목을 칠하지 않는다(눌러 보지 않은 항목이 눌린 것처럼 보이지 않게). 고른 항목은 체크 표시로 보인다 */
-.cherrie-select__sheet-list[data-touch] .cherrie-select__option[data-active]:not(:active) { background: transparent; }
+.cherrie-select__sheet-list[data-touch] .cherrie-select__option[data-highlighted]:not(:active) { background: transparent; }
 /* 시트 높이는 항목 수에 맞춘다. 화면 절반보다 길면 절반에서 멈추고(시트 기본), 끌어 올리면 전체가 된다 */
 .cherrie-select__sheet[data-fit] .cherrie-bottom-sheet__panel { height: auto; max-height: calc(100% - var(--cherrie-space-32)); }
 
 /* 고대비 모드: 바탕색이 사라지므로 활성 항목은 Highlight 윤곽으로 그린다(고른 항목의 SelectedItem 윤곽은 00-base.css) */
 @media (forced-colors: active) {
-  .cherrie-select__option[data-active] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .cherrie-select__option[data-highlighted] { outline: 2px solid Highlight; outline-offset: -2px; }
 }
 
 /* ── selectable-card.css ── */
@@ -4553,12 +4553,12 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
 
 .cherrie-stepper__step[aria-current="step"] .cherrie-stepper__marker { border-color: var(--cherrie-accent); border-width: 2px; color: var(--cherrie-accent-text); }
 .cherrie-stepper__step[aria-current="step"] .cherrie-stepper__title { color: var(--cherrie-text); font-weight: 600; }
-.cherrie-stepper__step[data-state="done"] .cherrie-stepper__marker { background: var(--cherrie-accent); border-color: var(--cherrie-accent); color: var(--cherrie-text-on-accent); }
-.cherrie-stepper__step[data-state="done"] .cherrie-stepper__num { opacity: 0; }
-.cherrie-stepper__step[data-state="done"] .cherrie-stepper__check { opacity: 1; }
-.cherrie-stepper__step[data-state="done"] .cherrie-stepper__check path { stroke-dashoffset: 0; }
-.cherrie-stepper__step[data-state="done"]::after { background: var(--cherrie-accent); }
-.cherrie-stepper__step[data-state="done"] .cherrie-stepper__title { color: var(--cherrie-text); }
+.cherrie-stepper__step[data-status="done"] .cherrie-stepper__marker { background: var(--cherrie-accent); border-color: var(--cherrie-accent); color: var(--cherrie-text-on-accent); }
+.cherrie-stepper__step[data-status="done"] .cherrie-stepper__num { opacity: 0; }
+.cherrie-stepper__step[data-status="done"] .cherrie-stepper__check { opacity: 1; }
+.cherrie-stepper__step[data-status="done"] .cherrie-stepper__check path { stroke-dashoffset: 0; }
+.cherrie-stepper__step[data-status="done"]::after { background: var(--cherrie-accent); }
+.cherrie-stepper__step[data-status="done"] .cherrie-stepper__title { color: var(--cherrie-text); }
 
 .cherrie-stepper--vertical { flex-direction: column; }
 .cherrie-stepper--vertical .cherrie-stepper__step {
@@ -5190,7 +5190,7 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
   .cherrie-time-input__option:hover { background: var(--cherrie-surface-hover); }
 }
 .cherrie-time-input__option[aria-selected="true"] { background: var(--cherrie-accent-soft); color: var(--cherrie-accent-text); font-weight: 600; }
-.cherrie-time-input__option[data-active] { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
+.cherrie-time-input__option[data-highlighted] { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
 
 /* ── timeline.css ── */
 /* Timeline */
@@ -5222,7 +5222,7 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
 .cherrie-timeline__who { display: inline-flex; align-items: center; gap: var(--cherrie-space-8); margin-top: var(--cherrie-space-4); font: var(--cherrie-type-caption); color: var(--cherrie-text-2); }
 
 /* 새 항목이 위에 들어온다 — 항목 사이 duration-stagger. --_i 는 들어오는 순서 */
-.cherrie-timeline__item[data-state="new"] {
+.cherrie-timeline__item[data-status="new"] {
   animation: cherrie-timeline-in var(--cherrie-duration-very-slow) var(--cherrie-ease-smooth-out) both;
   animation-delay: calc(var(--_i, 0) * var(--cherrie-duration-stagger));
 }
@@ -5270,7 +5270,7 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
   font: var(--cherrie-type-body); color: var(--cherrie-text);
   animation: cherrie-toast-in var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out);
 }
-.cherrie-toast[data-state="closing"] { animation: cherrie-toast-out var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out) forwards; }
+.cherrie-toast[data-closing] { animation: cherrie-toast-out var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out) forwards; }
 .cherrie-toast > svg { width: var(--cherrie-icon-md); height: var(--cherrie-icon-md); margin-top: 1px; color: var(--_mark); }
 /* 본문 칸은 닫기 단추 앞까지 다 쓴다. 표시 아이콘이 없는 토스트도 본문이 가운데 넓은 칸에 오도록 칸을 둘로 줄인다 */
 .cherrie-toast__body { display: grid; gap: var(--cherrie-space-2); min-width: 0; }
@@ -5290,12 +5290,12 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
    막대 높이가 다르면 제품이 :root 에 --cherrie-sticky-bottom-h 를 준다 */
 html:has([data-sticky-bottom]:not([hidden])) .cherrie-toast-region { --_toast-lift: var(--cherrie-sticky-bottom-h, calc(var(--cherrie-control-lg) + var(--cherrie-space-24))); }
 /* 서랍·시트가 열려 있으면 아래 단추 줄(약 73px)을 가리지 않도록 토스트를 올린다. 서랍이 막대를 덮으므로 막대 규칙보다 뒤에 둔다 */
-html:has(.cherrie-overlay--drawer[open]:not([data-state="closing"]), .cherrie-bottom-sheet[open]) .cherrie-toast-region { --_toast-lift: 80px; }
+html:has(.cherrie-overlay--drawer[open]:not([data-closing]), .cherrie-bottom-sheet[open]) .cherrie-toast-region { --_toast-lift: 80px; }
 @keyframes cherrie-toast-in { from { opacity: 0; translate: 0 var(--cherrie-space-16); scale: var(--cherrie-scale-medium); filter: blur(var(--cherrie-blur-small)); } }
 @keyframes cherrie-toast-out { to { opacity: 0; translate: 0 var(--cherrie-space-16); scale: var(--cherrie-scale-medium); filter: blur(var(--cherrie-blur-small)); } }
 @media (max-width: 480px) {
   .cherrie-toast-region { --cherrie-toast-offset-bottom: calc(var(--cherrie-space-16) + env(safe-area-inset-bottom, 0px)); left: var(--cherrie-space-16); right: var(--cherrie-space-16); width: auto; }
-  html:has(.cherrie-overlay--drawer[open]:not([data-state="closing"]), .cherrie-overlay--sheet[open]:not([data-state="closing"]), .cherrie-bottom-sheet[open]) .cherrie-toast-region { --_toast-lift: 80px; }
+  html:has(.cherrie-overlay--drawer[open]:not([data-closing]), .cherrie-overlay--sheet[open]:not([data-closing]), .cherrie-bottom-sheet[open]) .cherrie-toast-region { --_toast-lift: 80px; }
 }
 
 /* ── toggle-button.css ── */
@@ -5380,7 +5380,7 @@ html:has(.cherrie-overlay--drawer[open]:not([data-state="closing"]), .cherrie-bo
   transition: opacity 50ms var(--cherrie-ease-out), scale 50ms var(--cherrie-ease-out); /* 사라짐 */
 }
 /* 마우스 화면은 :hover 로, 손가락 화면은 :focus-within 과 data-open(스크립트)으로 연다 */
-.cherrie-tooltip[data-open="true"],
+.cherrie-tooltip[data-open],
 .cherrie-tooltip-anchor:focus-within > .cherrie-tooltip {
   opacity: 1; scale: 1;
   transition: opacity var(--cherrie-duration-quick) var(--cherrie-ease-out) var(--cherrie-duration-micro), scale var(--cherrie-duration-quick) var(--cherrie-ease-out) var(--cherrie-duration-micro); /* 나타남: 80ms 기다린 뒤 */
@@ -5546,8 +5546,8 @@ html:has(.cherrie-overlay--drawer[open]:not([data-state="closing"]), .cherrie-bo
   padding: var(--cherrie-space-12); border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-md); background: var(--cherrie-surface);
   animation: cherrie-upload-in var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out);
 }
-.cherrie-upload__item[data-state="closing"] { animation: cherrie-upload-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
-.cherrie-upload__item[data-state="error"] { border-color: var(--cherrie-danger); }
+.cherrie-upload__item[data-closing] { animation: cherrie-upload-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
+.cherrie-upload__item[data-status="error"] { border-color: var(--cherrie-danger); }
 .cherrie-upload__info { display: flex; align-items: baseline; gap: var(--cherrie-space-8); min-width: 0; }
 /* 파일 이름은 자르지 않는다. 긴 이름은 글자 단위로 꺾어 전체가 보인다(손가락 화면에는 title 말풍선이 없다) */
 .cherrie-upload__name { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; font: var(--cherrie-type-label); color: var(--cherrie-text); }
@@ -5556,7 +5556,7 @@ html:has(.cherrie-overlay--drawer[open]:not([data-state="closing"]), .cherrie-bo
 .cherrie-upload__item > .cherrie-progress, .cherrie-upload__error { grid-column: 1 / -1; }
 .cherrie-upload__item > .cherrie-progress { margin-top: calc(var(--cherrie-space-4) * -1); }
 .cherrie-upload__error { margin: 0; font: var(--cherrie-type-body-sm); color: var(--cherrie-danger-text); }
-.cherrie-upload__item[data-state="error"] .cherrie-upload__size { color: var(--cherrie-danger-text); }
+.cherrie-upload__item[data-status="error"] .cherrie-upload__size { color: var(--cherrie-danger-text); }
 
 @keyframes cherrie-upload-in { from { opacity: 0; transform: translateY(var(--cherrie-distance-micro)); filter: blur(var(--cherrie-blur-small)); } }
 @keyframes cherrie-upload-out { to { opacity: 0; transform: translateY(var(--cherrie-distance-micro)); filter: blur(var(--cherrie-blur-small)); } }

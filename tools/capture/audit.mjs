@@ -2540,7 +2540,7 @@ export function auditFrame(options = {}) {
       if (!visible(el) || el.closest('[inert]')) return false;
       if (el.matches('dialog[open], :popover-open')) return true;
       const cs = getComputedStyle(el);
-      return ['fixed', 'absolute'].includes(cs.position) && cs.opacity !== '0' && !el.matches('[data-state="closing"]');
+      return ['fixed', 'absolute'].includes(cs.position) && cs.opacity !== '0' && !el.matches('[data-closing]');
     });
     if (floats.length) {
       const style = document.createElement('style');

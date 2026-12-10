@@ -177,20 +177,20 @@ function dropBottomBars() {
   return moved;
 }
 // Mermaid 틀(.cherrie-mermaid)은 화면에 들어올 때 그린다. 전체 쪽 캡처는 스크롤하지 않아 첫 화면 밖 틀이 뼈대(Skeleton)로 남았다.
-// 아직 안 그린 틀(data-state="idle")을 그리게 하고, 모든 틀이 drawn 이나 error 가 될 때까지 기다린다(쪽·iframe 모두)
+// 아직 안 그린 틀(data-status="idle")을 그리게 하고, 모든 틀이 drawn 이나 error 가 될 때까지 기다린다(쪽·iframe 모두)
 async function settleMermaid(page, timeout = 20000) {
   const result = { total: 0, drawn: 0, error: 0, pending: 0 };
   for (const frame of page.frames()) {
     let n = 0;
-    try { n = await frame.evaluate(() => { const els = [...document.querySelectorAll('.cherrie-mermaid')]; for (const el of els) if ((el.getAttribute('data-state') || 'idle') === 'idle') el.__armaturaMermaid?.redraw(); return els.length; }); } catch { continue; }
+    try { n = await frame.evaluate(() => { const els = [...document.querySelectorAll('.cherrie-mermaid')]; for (const el of els) if ((el.getAttribute("data-status") || 'idle') === 'idle') el.__armaturaMermaid?.redraw(); return els.length; }); } catch { continue; }
     if (!n) continue;
-    await frame.waitForFunction(() => [...document.querySelectorAll('.cherrie-mermaid')].every(el => ['drawn', 'error'].includes(el.getAttribute('data-state'))), null, { timeout }).catch(() => {});
+    await frame.waitForFunction(() => [...document.querySelectorAll('.cherrie-mermaid')].every(el => ['drawn', 'error'].includes(el.getAttribute("data-status"))), null, { timeout }).catch(() => {});
     // 막 그린 그림은 나타나는 움직임(cherrie-mermaid__rendered)으로 흐리게 시작한다. 끝날 때까지 기다려야 대비 검사와 그림이 맞다
     await frame.evaluate(() => Promise.race([
       Promise.all([...document.querySelectorAll('.cherrie-mermaid')].flatMap(el => el.getAnimations({ subtree: true })).filter(a => a.effect?.getComputedTiming().iterations !== Infinity).map(a => a.finished.catch(() => {}))),
       new Promise(resolve => setTimeout(resolve, 3000)),
     ])).catch(() => {});
-    const c = await frame.evaluate(() => [...document.querySelectorAll('.cherrie-mermaid')].map(el => el.getAttribute('data-state') || 'idle')).catch(() => []);
+    const c = await frame.evaluate(() => [...document.querySelectorAll('.cherrie-mermaid')].map(el => el.getAttribute("data-status") || 'idle')).catch(() => []);
     result.total += c.length; result.drawn += c.filter(x => x === 'drawn').length; result.error += c.filter(x => x === 'error').length;
     result.pending += c.filter(x => x !== 'drawn' && x !== 'error').length;
   }

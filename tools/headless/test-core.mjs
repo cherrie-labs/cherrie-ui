@@ -124,11 +124,24 @@ test('Dialog: 막은 누르기와 떼기가 둘 다 막 위일 때만 닫는다'
   assert.equal(m.getState().status, 'closing');
 });
 
-test('Dialog: role=alertdialog 면 첫 초점이 발의 닫는 단추', () => {
+test('Dialog: role=alertdialog 면 첫 초점은 data-autofocus → cancel 부위 → 상자 자체', () => {
   const m = dialog.create(dlgInit({ options: { variant: 'dialog', alert: true } }));
   m.api.open();
   const f = m.takeEffects().find(x => x.type === 'focus-initial');
-  assert.deepEqual(f.strategies[1], { match: 'ref', ref: { $part: 'closer' }, within: { $part: 'footer' }, exclude: [{ $part: 'close' }] });
+  assert.deepEqual(f.strategies, [
+    { match: 'autofocus', within: { $part: 'panel' } },
+    { match: 'ref', ref: { $part: 'cancel' }, within: { $part: 'panel' } }
+  ]);
+  assert.deepEqual(f.fallback, { $part: 'panel' }, 'cancel 부위가 없으면 상자 자체(어떤 단추에도 주지 않는다)');
+  assert.ok(dialog.parts.cancel, 'cancel 부위가 명세에 있다');
+});
+
+test('Dialog: alertdialog 가 아니면 첫 초점이 cancel 부위를 보지 않는다', () => {
+  const m = dialog.create(dlgInit({ options: { variant: 'dialog', alert: false } }));
+  m.api.open();
+  const f = m.takeEffects().find(x => x.type === 'focus-initial');
+  assert.ok(!JSON.stringify(f.strategies).includes('cancel'));
+  assert.ok(f.strategies.some(x => x.match === 'tabbable'));
 });
 
 /* ── Drawer(같은 기계의 변형) ── */

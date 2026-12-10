@@ -32,7 +32,7 @@
   function setState(root, state, message) {
     const p = parts(root);
     if (!p.box) return;
-    root.setAttribute("data-state", state);
+    root.setAttribute("data-status", state);
     const err = errorBox(p.box);
     if (state === "idle") {
       p.box.hidden = true; err.hidden = true;
@@ -73,9 +73,9 @@
       }
     }
     function onKey(e) {
-      if (e.key === "Escape" && root.getAttribute("data-state") === "confirm") { e.preventDefault(); setState(root, "idle"); }
+      if (e.key === "Escape" && root.getAttribute("data-status") === "confirm") { e.preventDefault(); setState(root, "idle"); }
     }
-    root.setAttribute("data-state", "idle");
+    root.setAttribute("data-status", "idle");
     root.addEventListener("click", onClick);
     root.addEventListener("keydown", onKey);
     return function cleanup() { root.removeEventListener("click", onClick); root.removeEventListener("keydown", onKey); };

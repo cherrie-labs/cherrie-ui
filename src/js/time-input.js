@@ -125,10 +125,10 @@
     }
     function options() { return [].slice.call(list.children); }
     function setActive(li, scroll) {
-      if (active) active.removeAttribute("data-active");
+      if (active) active.removeAttribute("data-highlighted");
       active = li || null;
       if (active) {
-        active.setAttribute("data-active", "");
+        active.setAttribute("data-highlighted", "");
         input.setAttribute("aria-activedescendant", active.id);
         if (scroll !== false) {
           const top = active.offsetTop, bottom = top + active.offsetHeight;

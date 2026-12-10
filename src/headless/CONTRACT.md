@@ -201,7 +201,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 
 ### Dialog·Drawer
 
-- 위험 확인은 뿌리(`<dialog>`)나 상자의 `role="alertdialog"`로 안다. 첫 초점이 발의 닫는 단추(대개 「취소」)로 간다. 위험 단추의 클래스(`cherrie-btn--danger`)는 읽지 않는다. 지금 스크립트는 그 클래스가 있는 `role="dialog"`도 위험 확인으로 보지만, 헤드리스에서는 `role="alertdialog"`를 달아야 한다.
+- 위험 확인은 뿌리(`<dialog>`)나 상자의 `role="alertdialog"`로 안다. 첫 초점은 `data-autofocus` → 취소 부위(`data-cherrie-part="cancel"`) → 상자 자체 순이다. 취소 부위가 없으면 어떤 단추에도 초점을 주지 않는다. 위험 단추의 클래스(`cherrie-btn--danger`)와 `data-cherrie-close`가 달렸는지, 단추의 자리는 읽지 않는다. 지금 스크립트는 그 클래스가 있는 `role="dialog"`도 위험 확인으로 보지만, 헤드리스에서는 `role="alertdialog"`를 달아야 한다.
 - 앱이 `showModal()`로 직접 열면 코어가 열림을 따라잡고 첫 초점 규칙, 쌓임, `cherrie-<이름>:open`을 같게 한다. 따라잡기 전에 온 Esc는 막지 않는다.
 - 서랍의 돌아가기 단추는 제목이 없으면(`aria-label`로 이름을 단 서랍) 머리, 그것도 없으면 상자 맨 앞에 둔다.
 
@@ -223,6 +223,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 3단계 검토 반영 | Dialog 옵션 `open`, `alert`가 상자의 role도 읽음. 상태 `stackRev` → `pos` | 없음(명세 자료로 온다) |
 | 3단계 검토 반영 | Menu `$items`의 `checked`를 그대로 받음 | 없음 |
 | 3단계 검토 반영 | Combobox `query` detail에 `id`, `setOptions(list, meta)`, `$items`(옵션 원천) 처리 | 응답 짝짓기를 쓰려면 `meta`를 넘긴다 |
+| 2단계 검토 반영 | Dialog 부위 `cancel` 추가. alertdialog의 첫 초점이 「발의 첫 닫는 단추」에서 「`data-autofocus` → `cancel` 부위 → 상자 자체」로 바뀜 | 위험 확인 대화상자의 취소 단추에 `data-cherrie-part="cancel"`을 단다. 없으면 초점이 상자로 간다 |
 
 ## 디자인 묶음과의 경계
 

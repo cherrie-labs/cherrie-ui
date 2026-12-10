@@ -44,7 +44,7 @@
 ## 움직임
 
 - 열림: `duration-medium`, 16px(`space-16`) 아래·`scale-medium`·`blur-small`에서 제자리로, `ease-smooth-out`.
-- 닫힘: `duration-fast`, 같은 모양으로 되돌아가며 사라진다(`data-state="closing"`).
+- 닫힘: `duration-fast`, 같은 모양으로 되돌아가며 사라진다(`data-closing`).
 
 ## 소비자가 주는 것
 

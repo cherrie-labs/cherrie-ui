@@ -1,15 +1,19 @@
 /* Dialog — <dialog class="cherrie-overlay"> 를 모달로 연다. 바깥 비활성·포커스 가두기·연 요소로 복귀·Esc 는 브라우저가 한다.
    여는 단추 data-cherrie-open="id", 닫는 단추 data-cherrie-close, 막을 누르면 닫힌다. */
 (() => {
+  /* 서랍 여부는 클래스가 아니라 data-cherrie="drawer" 로 가른다(drawer.js 와 같은 기준) */
+  function isDrawerEl(el) { return /(^|\s)drawer(\s|$)/.test(el.getAttribute("data-cherrie") || ""); }
+
   function isDialog(el) {
-    return !!el && el.tagName === "DIALOG" && el.classList.contains("cherrie-overlay") && !el.classList.contains("cherrie-overlay--drawer");
+    return !!el && el.tagName === "DIALOG" && el.classList.contains("cherrie-overlay") && !isDrawerEl(el);
   }
 
   function panelOf(dlg) { return dlg.querySelector(".cherrie-dialog") || dlg; }
 
   /* 첫 초점: data-autofocus·autofocus → (위험 확인이면) 바닥의 안전한 단추 → 본문 첫 조작부 → 바닥 첫 조작부 → 대화상자 자체.
      머리의 닫기(X)는 건너뛴다. 브라우저는 첫 조작부(대개 닫기 X)로 보내므로 열고 나서 다시 옮긴다.
-     위험 확인 = role="alertdialog" 이거나 위험 단추(.cherrie-btn--danger)가 있는 대화상자 */
+     위험 확인 = role="alertdialog" 인 대화상자. 첫 초점 = data-autofocus → 취소 단추(data-cherrie-part="cancel") → 대화상자 자체.
+     취소 단추가 없으면 어떤 단추에도 초점을 주지 않는다. 클래스는 읽지 않는다 */
   function firstFocus(dlg) {
     const panel = panelOf(dlg);
     const marked = panel.querySelector("[data-autofocus],[autofocus]");
@@ -17,10 +21,13 @@
     const usable = el => !el.disabled && el.type !== "hidden" && !el.closest("[hidden]") && !el.matches(".cherrie-dialog__close");
     const pick = (root, sel) => root ? [...root.querySelectorAll(sel)].find(usable) : null;
     const foot = panel.querySelector(".cherrie-dialog__foot");
-    const risky = panel.getAttribute("role") === "alertdialog" || !!panel.querySelector(".cherrie-btn--danger");
+    const risky = dlg.getAttribute("role") === "alertdialog" || panel.getAttribute("role") === "alertdialog";
     if (risky) {
-      const safe = pick(foot, ".cherrie-btn:not(.cherrie-btn--danger):not(.cherrie-btn--primary)") || pick(foot, "[data-cherrie-close]:not(.cherrie-btn--danger)");
-      if (safe) return safe;
+      const cancel = pick(panel, '[data-cherrie-part="cancel"]');
+      if (cancel) return cancel;
+      const box = dlg.getAttribute("role") === "alertdialog" ? dlg : panel;
+      if (box !== dlg && !box.hasAttribute("tabindex")) box.setAttribute("tabindex", "-1");
+      return box;
     }
     const found = pick(panel.querySelector(".cherrie-dialog__body"), Cherrie.focus.selector) ||
       pick(foot, Cherrie.focus.selector) || pick(panel, Cherrie.focus.selector);

@@ -29,7 +29,7 @@
 <footer class="app-footer" data-shell="foot"></footer>
 
 <!-- 차단 확인 -->
-<dialog class="cherrie-overlay cherrie-overlay--sheet" id="dlg-block" data-cherrie="dialog" aria-labelledby="dlg-block-title" aria-describedby="dlg-block-desc">
+<dialog class="cherrie-overlay cherrie-overlay--sheet" id="dlg-block" data-cherrie="dialog" role="alertdialog" aria-labelledby="dlg-block-title" aria-describedby="dlg-block-desc">
   <div class="cherrie-dialog">
     <div class="cherrie-dialog__head">
       <h2 class="cherrie-dialog__title" id="dlg-block-title">차단할까요?</h2>
@@ -37,7 +37,7 @@
     </div>
     <div class="cherrie-dialog__body" id="dlg-block-desc">차단하면 이 사람의 글과 댓글이 내 화면에서 가려지고, 이 사람은 내 글에 댓글을 달 수 없습니다. 상대에게는 알리지 않고, 이 쪽에서 언제든 풀 수 있습니다.</div>
     <div class="cherrie-dialog__foot">
-      <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus>취소</button>
+      <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus data-cherrie-part="cancel">취소</button>
       <button type="button" class="cherrie-btn cherrie-btn--danger" id="block-confirm">차단</button>
     </div>
   </div>

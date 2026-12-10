@@ -109,7 +109,7 @@
 </div>
 </div>
 
-<dialog class="cherrie-overlay cherrie-overlay--sheet" id="st-dlg" data-cherrie="dialog" aria-labelledby="st-dlg-t" aria-describedby="st-dlg-d">
+<dialog class="cherrie-overlay cherrie-overlay--sheet" id="st-dlg" data-cherrie="dialog" role="alertdialog" aria-labelledby="st-dlg-t" aria-describedby="st-dlg-d">
   <div class="cherrie-dialog">
     <div class="cherrie-dialog__head">
       <h2 class="cherrie-dialog__title" id="st-dlg-t">계정을 삭제할까요?</h2>
@@ -125,7 +125,7 @@
       </div>
     </div>
     <div class="cherrie-dialog__foot">
-      <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus>취소</button>
+      <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus data-cherrie-part="cancel">취소</button>
       <button type="button" class="cherrie-btn cherrie-btn--danger" id="st-delete" disabled>계정 삭제</button>
     </div>
   </div>

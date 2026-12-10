@@ -24,18 +24,18 @@
 
 /* 앞 표식: 열린 일은 빈 원, 끝난 일은 채움 원 + 체크. 빈 원은 테두리가 곧 모양이라 Checkbox·Radio 와 같은 check-border(바탕과 3:1)다 */
 .cherrie-row-list__mark { position: relative; justify-self: center; width: 18px; height: 18px; border: 1.5px solid var(--cherrie-check-border); border-radius: var(--cherrie-radius-full); }
-.cherrie-row-list__row[data-state="done"] .cherrie-row-list__mark { border-color: var(--cherrie-success-fill); background: var(--cherrie-success-fill); }
-.cherrie-row-list__row[data-state="done"] .cherrie-row-list__mark::after {
+.cherrie-row-list__row[data-status="done"] .cherrie-row-list__mark { border-color: var(--cherrie-success-fill); background: var(--cherrie-success-fill); }
+.cherrie-row-list__row[data-status="done"] .cherrie-row-list__mark::after {
   content: ""; position: absolute; inset: 3px; background: var(--cherrie-text-on-accent, #fff);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.cherrie-row-list__row[data-state="blocked"] .cherrie-row-list__mark { border-color: var(--cherrie-danger-fill); }
+.cherrie-row-list__row[data-status="blocked"] .cherrie-row-list__mark { border-color: var(--cherrie-danger-fill); }
 
 /* 제목: 두 줄까지, 넘치면 자른다. 전체 제목은 행을 열면 나오는 상세에 둔다(title 말풍선에 두지 않는다). 끝난 일은 한 단계 옅게 */
 .cherrie-row-list__title { min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .cherrie-row-list__title small { display: block; font: var(--cherrie-type-body-sm); color: var(--cherrie-text-3); }
-.cherrie-row-list__row[data-state="done"] .cherrie-row-list__title { color: var(--cherrie-text-2); }
+.cherrie-row-list__row[data-status="done"] .cherrie-row-list__title { color: var(--cherrie-text-2); }
 
 /* 칸 */
 .cherrie-row-list__cell { min-width: 0; font: var(--cherrie-type-body-sm); color: var(--cherrie-text-2); white-space: nowrap; }

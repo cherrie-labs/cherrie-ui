@@ -3,7 +3,7 @@
    바깥 비활성·Tab 가두기·연 요소로 초점 복귀는 브라우저(showModal)가 한다. 코어는 그 요청만 낸다.
 
    상태: closed → open → closing → closed. closing 동안 뿌리에 data-closing 이 붙고, 나가는 움직임이 끝나면 닫는다.
-   변형: role="alertdialog"(위험 확인, 뿌리나 상자에) — 첫 초점이 발의 닫는 단추로 간다. variant "drawer" — 첫 초점이 패널 자체이고 세 단까지 쌓인다.
+   변형: role="alertdialog"(위험 확인, 뿌리나 상자에) — 첫 초점이 취소 부위(data-cherrie-part="cancel")로 가고, 없으면 상자 자체로 간다. variant "drawer" — 첫 초점이 패널 자체이고 세 단까지 쌓인다.
    원천은 브라우저다: 앱이 showModal()·close() 를 직접 불러도, 마크업이 처음부터 open 이어도 코어가 그 열림을 따른다($options.open).
    서랍의 쌓임 기록은 연결 층이 준 공유 저장소(init.shared)의 "cherrie:drawer-stack" 에 있고, 구독은 connect() 때 한다. */
 
@@ -37,6 +37,8 @@ const PARTS = {
   panel: { find: [{ role: ["dialog", "alertdialog", "document"] }, { part: true }, { self: true }] },
   /** 제목(뿌리의 aria-labelledby 가 가리키는 요소) */
   title: { find: [{ idref: "aria-labelledby" }] },
+  /** 위험 확인의 취소 단추. 첫 초점이 간다. 클래스·닫는 단추 여부·자리는 보지 않는다 */
+  cancel: { find: [{ part: true }] },
   /** 머리의 X 단추. 첫 초점 후보에서 뺀다 */
   close: { find: [{ part: true }] },
   /** 몸·발. 첫 초점을 몸 → 발 순으로 찾는다. 서랍은 열 때 몸을 맨 위로 되돌린다 */
@@ -111,9 +113,9 @@ export function createDialog(init) {
     }
     const strategies = [{ match: "autofocus", within: panel }];
     if (state.alert) {
-      // 위험 확인: 발의 닫는 단추(대개 「취소」), 없으면 X 가 아닌 첫 닫는 단추
-      strategies.push({ match: "ref", ref: closer, within: ref("footer"), exclude: [close] });
-      strategies.push({ match: "ref", ref: closer, within: panel, exclude: [close] });
+      // 위험 확인: data-autofocus → 취소 부위 → 상자 자체. 어떤 단추에도 초점을 주지 않는다
+      strategies.push({ match: "ref", ref: ref("cancel"), within: panel });
+      return { type: "focus-initial", strategies, fallback: panel };
     }
     strategies.push({ match: "tabbable", within: ref("body") });
     strategies.push({ match: "tabbable", within: ref("footer") });

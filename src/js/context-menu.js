@@ -60,7 +60,7 @@
       if (!sub) return;
       if (openSub && openSub.item === item) { if (focusFirst) focusAt(sub, 0); return; }
       hideSub(false);
-      sub.removeAttribute("data-state");
+      sub.removeAttribute("data-closing");
       sub.hidden = false;
       item.setAttribute("aria-expanded", "true");
       placeSub(item, sub);

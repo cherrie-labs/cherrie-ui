@@ -117,16 +117,16 @@ const Cherrie = (() => {
   }
 
   /* 나가는 움직임을 끝까지 보여 준 뒤 done 을 부른다.
-     el 에 data-state="closing" 을 걸고, CSS 의 animation 이 끝나면 지운다. 움직임 줄이기면 바로 끝낸다. */
+     el 에 data-closing 을 걸고, CSS 의 animation 이 끝나면 지운다. 움직임 줄이기면 바로 끝낸다. */
   function leave(el, done) {
     if (reducedMotion()) { done && done(); return; }
-    el.setAttribute("data-state", "closing");
+    el.setAttribute("data-closing", "");
     let finished = false;
     function end() {
       if (finished) return;
       finished = true;
       el.removeEventListener("animationend", end);
-      el.removeAttribute("data-state");
+      el.removeAttribute("data-closing");
       done && done();
     }
     el.addEventListener("animationend", end);
@@ -151,7 +151,7 @@ const Cherrie = (() => {
   const modals = []; // 열린 모달, 아래부터(최상위 층의 쌓임 순서)
   function modalOpen(dlg) {
     if (!dlg || dlg.open) return false;
-    dlg.removeAttribute("data-state");
+    dlg.removeAttribute("data-closing");
     dlg.showModal();
     modals.push(dlg);
     dlg.addEventListener("close", function off() {
@@ -171,7 +171,7 @@ const Cherrie = (() => {
     return null;
   }
   function modalClose(dlg, done) {
-    if (!dlg || !dlg.open || dlg.getAttribute("data-state") === "closing") return false;
+    if (!dlg || !dlg.open || dlg.hasAttribute("data-closing")) return false;
     leave(dlg, () => { if (dlg.open) dlg.close(); done && done(); });
     return true;
   }

@@ -109,7 +109,8 @@
     function updateCount() {
       const n = countActive(groups);
       label.textContent = n ? `필터 ${n}` : "필터";
-      if (n) toggle.setAttribute("data-active", ""); else toggle.removeAttribute("data-active");
+      toggle.setAttribute("aria-pressed", n ? "true" : "false");
+      toggle.toggleAttribute("data-pressed", n > 0);
     }
     function settle() { queueMicrotask(updateCount); }
 

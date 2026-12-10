@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add FileUpl
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 3개 · 아이콘 2개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 9.6KB · JS 약 5.2KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 3개 · 아이콘 2개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 9.6KB · JS 약 5.1KB다(전체 압축판은 CSS 42.0KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/progress.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/upload.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -153,7 +153,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add FileUpl
 </div>
 ```
 
-- 올린 행은 `cherrie-upload__item`: 이름(`__name`)·크기(`__size`)·지우기 단추·진행 막대(`cherrie-progress cherrie-progress--sm`). 이름은 자르지 않고, 긴 이름은 글자 단위로 꺾어 여러 줄로 보인다. 오류 행은 `data-state="error"`와 `cherrie-upload__error` 문장이다.
+- 올린 행은 `cherrie-upload__item`: 이름(`__name`)·크기(`__size`)·지우기 단추·진행 막대(`cherrie-progress cherrie-progress--sm`). 이름은 자르지 않고, 긴 이름은 글자 단위로 꺾어 여러 줄로 보인다. 오류 행은 `data-status="error"`와 `cherrie-upload__error` 문장이다.
 - 끌고 있는 동안 `__drop`에 `data-dragging`이 붙는다.
 - 올린 파일이 없어 목록이 비어 있으면 목록 자리(간격 12px)도 없어진다.
 
@@ -179,7 +179,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add FileUpl
         <div class="cherrie-progress__bar"></div>
       </div>
     </li>
-    <li class="cherrie-upload__item" data-state="error">
+    <li class="cherrie-upload__item" data-status="error">
       <div class="cherrie-upload__info"><span class="cherrie-upload__name">현장 영상.mov</span><span class="cherrie-upload__size">48.2MB</span></div>
       <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="현장 영상.mov 지우기"><i class="cherrie-icon" data-icon="x"></i></button>
       <p class="cherrie-upload__error">파일이 너무 큽니다. 10MB 이하로 올려 주세요.</p>

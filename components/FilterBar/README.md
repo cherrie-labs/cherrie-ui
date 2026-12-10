@@ -121,7 +121,7 @@
 | `data-narrow`가 없는 `__group` | 그대로 남아 검색 칸·「필터 N」·동작 뒤에 이어진다. 검색 칸이 있으면 검색 칸이 첫 줄을 채워 둘째 줄로 가고, 없으면 자리가 남는 한 첫 줄에 남는다(상점 상품 목록의 정렬) |
 | `__sep` | 숨는다 |
 | `__actions` | 첫 줄 끝에 남는다. 글자를 `__action-label`에 담은 단추는 아이콘만 보이는 정사각 단추가 되고, 글자는 화면 낭독용 이름으로 남는다 |
-| `__sheet-toggle` | 평소 `display: none`. 접을 묶음이 있으면 스크립트가 검색 칸 뒤에 만든다 |
+| `__sheet-toggle` | 평소 `display: none`. 접을 묶음이 있으면 스크립트가 검색 칸 뒤에 만든다. 거르기가 하나라도 걸려 있으면 `aria-pressed="true"`, 없으면 `"false"`다 |
 
 「필터 N」 시트는 이렇게 움직인다(`data-cherrie="filter-bar"`, `src/js/filter-bar.js`).
 

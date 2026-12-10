@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Stepper
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 6개(토큰 포함)와 스크립트 3개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 8.0KB · JS 약 3.8KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 6개(토큰 포함)와 스크립트 3개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 8.0KB · JS 약 3.8KB다(전체 압축판은 CSS 42.0KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/stepper.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -144,7 +144,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Stepper
 
 ```html
 <ol class="cherrie-stepper" data-cherrie="stepper">
-  <li class="cherrie-stepper__step" data-state="done">
+  <li class="cherrie-stepper__step" data-status="done">
     <span class="cherrie-stepper__marker">
       <span class="cherrie-stepper__num" aria-hidden="true">1</span>
       <svg class="cherrie-stepper__check" viewBox="0 0 24 24" aria-hidden="true">
@@ -162,7 +162,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Stepper
 ```
 
 - 가로가 기본이고, `cherrie-stepper--vertical`을 더하면 세로다.
-- 끝난 단계는 `data-state="done"`: `accent` 채움 원에 체크, 뒤따르는 선도 `accent`다. 현재 단계는 `aria-current="step"`: `accent` 테두리와 `accent-text` 번호. 앞으로의 단계는 `border-strong` 테두리와 `text-3` 번호다.
+- 끝난 단계는 `data-status="done"`: `accent` 채움 원에 체크, 뒤따르는 선도 `accent`다. 현재 단계는 `aria-current="step"`: `accent` 테두리와 `accent-text` 번호. 앞으로의 단계는 `border-strong` 테두리와 `text-3` 번호다.
 - 각 단계 이름 곁의 `cherrie-stepper__status`는 화면 낭독기에만 읽히는 상태 글자다. 스크립트가 함께 갱신한다. 문구는 기본이 「완료」「진행 중」「예정」이고, 루트에 `data-label-done`·`data-label-current`·`data-label-upcoming`을 달면 그 문구로 바꾼다(예: `data-label-upcoming="대기"`). 마크업의 처음 글자와 `set`이 쓰는 글자를 같은 속성에서 읽는다.
 
 ## 예시 묶음
@@ -175,7 +175,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Stepper
 
 ```html
 <ol class="cherrie-stepper" data-cherrie="stepper" id="stp">
-  <li class="cherrie-stepper__step" data-state="done">
+  <li class="cherrie-stepper__step" data-status="done">
     <span class="cherrie-stepper__marker">
       <span class="cherrie-stepper__num" aria-hidden="true">1</span>
       <svg class="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg>
@@ -210,14 +210,14 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Stepper
 
 ```html
 <ol class="cherrie-stepper cherrie-stepper--vertical" data-cherrie="stepper">
-  <li class="cherrie-stepper__step" data-state="done">
+  <li class="cherrie-stepper__step" data-status="done">
     <span class="cherrie-stepper__marker">
       <span class="cherrie-stepper__num" aria-hidden="true">1</span>
       <svg class="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg>
     </span>
     <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">계정 만들기<span class="cherrie-sr-only cherrie-stepper__status"> (완료)</span></span><span class="cherrie-stepper__desc">이메일과 비밀번호</span></span>
   </li>
-  <li class="cherrie-stepper__step" data-state="done">
+  <li class="cherrie-stepper__step" data-status="done">
     <span class="cherrie-stepper__marker">
       <span class="cherrie-stepper__num" aria-hidden="true">2</span>
       <svg class="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg>
@@ -254,7 +254,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Stepper
 
 ```html
 <ol class="cherrie-stepper" style="inline-size: min(100%, 320px)">
-  <li class="cherrie-stepper__step" data-state="done">
+  <li class="cherrie-stepper__step" data-status="done">
     <span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">1</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
     <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">계정 만들기</span></span>
   </li>
@@ -277,11 +277,11 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Stepper
 
 ```html
 <ol class="cherrie-stepper" style="inline-size: min(100%, 320px)">
-  <li class="cherrie-stepper__step" data-state="done">
+  <li class="cherrie-stepper__step" data-status="done">
     <span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">1</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
     <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">약관</span></span>
   </li>
-  <li class="cherrie-stepper__step" data-state="done">
+  <li class="cherrie-stepper__step" data-status="done">
     <span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">2</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
     <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">계정</span></span>
   </li>
@@ -327,7 +327,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Stepper
 ## 행동
 
 - `Cherrie.stepper.set(el, index)`: `index`(0부터) 앞 단계를 끝남, 그 단계를 현재, 뒤를 예정으로 바꾼다. 단계 수와 같은 값을 주면 모두 끝난다. 바뀌면 `cherrie-stepper:change` 이벤트가 오른다. `get(el)`은 현재 번호를 돌려준다.
-- 처음 상태는 마크업의 `aria-current="step"` 위치(없으면 `data-current`)에서 읽는다.
+- 처음 상태는 마크업의 `aria-current="step"` 위치(없으면 루트의 `data-step="<번호>"`)에서 읽는다.
 - 단계 원은 누르는 요소가 아니다. 이동 단추는 소비자가 만든다.
 
 ## 움직임

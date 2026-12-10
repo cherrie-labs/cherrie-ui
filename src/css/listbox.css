@@ -18,7 +18,7 @@
   border-radius: var(--cherrie-radius-sm); color: var(--cherrie-text); font: 400 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); cursor: pointer;
 }
 /* 어두운 테마에서는 surface-hover 가 surface-raised 와 같은 값이라, 활성 행은 글자색을 조금 섞어 낸다 */
-.cherrie-listbox__option[data-active] { background: var(--cherrie-surface-hover); }
+.cherrie-listbox__option[data-highlighted] { background: var(--cherrie-surface-hover); }
 .cherrie-listbox__option:active { background: var(--cherrie-surface-pressed); }
 /* 꺼진 항목은 바탕 없이 글자색(text-disabled)으로만 보인다. surface-sunken 바탕은 밝은 테마에서 활성 바탕(surface-hover)과 같은 회색이라 현재 항목과 가릴 수 없다(Select 와 같은 규칙) */
 .cherrie-listbox__option[aria-disabled="true"] { background: transparent; color: var(--cherrie-text-disabled); cursor: not-allowed; }

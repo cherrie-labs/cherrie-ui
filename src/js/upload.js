@@ -36,7 +36,7 @@
     li.appendChild(rm);
 
     if (error) {
-      li.setAttribute("data-state", "error");
+      li.setAttribute("data-status", "error");
       const msg = document.createElement("p");
       msg.className = "cherrie-upload__error";
       msg.textContent = error;
@@ -62,7 +62,7 @@
   function syncValidity(root) {
     const input = root.querySelector(".cherrie-upload__input");
     if (!input || !root.hasAttribute("data-required")) return;
-    const ok = root.querySelectorAll('.cherrie-upload__item:not([data-state="error"]):not([data-state="closing"])').length;
+    const ok = root.querySelectorAll('.cherrie-upload__item:not([data-status="error"]):not([data-closing])').length;
     input.setCustomValidity(ok ? "" : input.getAttribute("data-error-missing") || "파일을 하나 이상 올려 주세요.");
     if (ok && input.getAttribute("aria-invalid") === "true") {
       input.removeAttribute("aria-invalid");
@@ -73,7 +73,7 @@
   }
 
   function remove(root, li, file) {
-    li.setAttribute("data-state", "closing");
+    li.setAttribute("data-closing", "");
     syncValidity(root);
     Cherrie.motion.leave(li, () => {
       if (li.parentNode) li.parentNode.removeChild(li);
@@ -160,7 +160,7 @@
       if (!row) return;
       const bar = row.querySelector(".cherrie-progress");
       if (bar) bar.parentNode.removeChild(bar);
-      row.setAttribute("data-state", "error");
+      row.setAttribute("data-status", "error");
       syncValidity(row.closest(".cherrie-upload"));
       let msg = row.querySelector(".cherrie-upload__error");
       if (!msg) { msg = document.createElement("p"); msg.className = "cherrie-upload__error"; row.appendChild(msg); }
