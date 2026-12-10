@@ -14,6 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { launchBrowser } from '../capture/browser.mjs';
 import { harness, SCENARIOS } from '../headless/scenarios.mjs';
 import { INPUT_REACT } from '../headless/input/registry.mjs';
+import { auditInput } from './audit-input.mjs';
 import { build, OUT } from './build.mjs';
 import { createServer } from './serve.mjs';
 
@@ -138,6 +139,12 @@ try {
   for (const [component, scenario] of want('compare') ? REACT_SCENARIOS : []) {
     const r = await compare(component, shotOnly(scenario), { after: `/components/${component}/react.html`, ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: '-390-dark' });
     report(`${component} — 390px 어두운 테마`, r);
+  }
+
+  /* 3-1. 입력 부품 묶음(0.2 7단계 input): 견주기가 동어반복이 아닌가(손으로 적은 대응표 클래스, 설명 못 하는 클래스, 양성 대조) */
+  if (want('audit') || want('compare')) {
+    const list = INPUT_REACT.filter(n => !pickArg || pickArg.includes(n));
+    if (list.length) await auditInput({ open, components: list, fail, pass });
   }
 
   /* 5. 제어·비제어 값, 여러 루트(공유 저장소 경계), StrictMode. React 19·18 */
