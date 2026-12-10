@@ -54,6 +54,9 @@ for (const n of ['Tabs', 'Accordion', 'Stepper', 'Pagination', 'SidebarNav', 'Mo
 // 입력 부품 묶음(0.2 7단계 input)
 for (const n of INPUT_REACT) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
 
+/** 오늘에 매인 날짜 부품. 시간대 시험(ssr-tz)이 한국 0시 30분 시계로 한 번 더 견준다 */
+const DATE_COMPONENTS = ['Calendar', 'DateInput', 'DateRangeInput', 'DateTimeInput'];
+
 /** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 원인을 확인하기 전에는 아무것도 적지 않는다(눈으로 같아도 허용으로 덮지 않는다) */
 const SHOT_ALLOW = {};
 
@@ -221,6 +224,40 @@ try {
       }
     } finally {
       await ctx.close();
+      if (tz0 === undefined) delete process.env.TZ; else process.env.TZ = tz0;
+    }
+
+    /* 서버는 UTC 로 전날, 브라우저는 현지(한국 UTC+9)로 다음날인 때: 한국 0시 30분. 첫 그림의 오늘은 UTC 날짜(date.js firstToday)라
+       붙은 뒤 오늘과 그로부터 나온 값(오늘 표시, Tab 날, 보는 달, 예시의 min·max, 빠른 범위)이 모두 기기의 오늘로 넘어가야 한다.
+       브라우저 시계는 이 시험이 도는 UTC 날짜의 15시 30분(한국 다음날 0시 30분)에 멈춘다. 서버 그림의 오늘(실제 UTC 날짜)과 같은 날이라
+       수화는 같은 첫 그림을 받고, 옛 쪽(미리보기)도 같은 시계로 견준다 */
+    const now = new Date();
+    const kstAt = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 15, 30));
+    const kstContexts = new Set();
+    const kst = harness({
+      base, shotsDir,
+      browser: {
+        /** @param {Record<string, unknown>} o */
+        newPage: async o => {
+          const c = await browser.newContext({ ...o, timezoneId: 'Asia/Seoul' });
+          kstContexts.add(c);
+          const page = await c.newPage();
+          await page.clock.setFixedTime(kstAt);
+          page.on('close', () => { kstContexts.delete(c); c.close().catch(() => {}); });
+          return page;
+        }
+      }
+    });
+    process.env.TZ = 'UTC';
+    try {
+      for (const [component, scenario] of REACT_SCENARIOS.filter(([n]) => DATE_COMPONENTS.includes(n))) {
+        for (const v of [{ tag: '-kst', q: '' }, { tag: '-kst-ssr', q: '?ssr' }]) {
+          const r = await kst.compare(component, scenario, { after: `/components/${component}/react.html${v.q}`, ready: 'html[data-react-ready]', tag: v.tag });
+          report(`${component} — 서버 UTC 전날·브라우저 한국 다음날 0시 30분${v.q ? ' SSR 수화' : ''}`, r);
+        }
+      }
+    } finally {
+      await Promise.all([...kstContexts].map(c => c.close().catch(() => {})));
       if (tz0 === undefined) delete process.env.TZ; else process.env.TZ = tz0;
     }
   }
