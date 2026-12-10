@@ -22,10 +22,10 @@ const EXIT_FALLBACK_MS = 600;
 export function lineText(el) {
   let box = el;
   while (box.children.length === 1 && box.textContent === box.children[0].textContent) box = box.children[0];
-  const kids = [...box.children];
+  const kids = Array.from(box.children);
   const win = box.ownerDocument.defaultView;
   const block = (/** @type {Element} */ k) => { const d = win ? win.getComputedStyle(k).display : "inline"; return !d.startsWith("inline") && d !== "contents"; };
-  const bareText = [...box.childNodes].some(n => n.nodeType === 3 && /\S/.test(n.textContent || ""));
+  const bareText = Array.from(box.childNodes).some(n => n.nodeType === 3 && /\S/.test(n.textContent || ""));
   if (kids.length > 1 && !bareText && kids.every(block)) return kids.map(k => k.textContent || "").join("\n");
   return el.textContent || "";
 }

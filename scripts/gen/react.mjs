@@ -102,12 +102,18 @@ export function icon(name, weight, extra) {
 ${REACT_SHARED_EXTRA}`;
 }
 
+/** 공개 묶음에 넣는 부품(대응표의 unpublished 가 없는 것) */
+const published = models => models.filter(m => !m.unpublished);
+/** 대응표의 designExports: 디자인 층 함수 다시 내보내기. index.js 와 index.d.ts 가 같은 줄을 쓴다(타입은 그 파일 옆 .d.ts) */
+const designExportLines = models => published(models).flatMap(m => m.designExports.map(d => `export { ${d.names.join(', ')} } from "../design/${d.from}";\n`)).join('');
+
 function indexFile(models) {
-  return `${HEAD('src/partmap/*.json')}${models.map(m => `export { ${m.component} } from "./${m.component}.js";`).join('\n')}
+  const unpub = models.filter(m => m.unpublished).map(m => `// ${m.component}: 공개하지 않는다. ${m.unpublished}\n`).join('');
+  return `${HEAD('src/partmap/*.json')}${published(models).map(m => `export { ${m.component} } from "./${m.component}.js";`).join('\n')}
 export { icon } from "./shared.js";
 export { addIcons } from "../design/icons.js";
 export { createComponent, CherrieRoot } from "../headless/react/index.js";
-${models.some(m => m.component === 'CodeBlock') ? 'export { codeLines, langName } from "../design/code-lines.js";\n' : ''}`;
+${designExportLines(models)}${unpub}`;
 }
 
 function dtsFile(models) {
@@ -146,19 +152,13 @@ export interface ProviderProps {
   [event: \`on\${string}\`]: ((...args: any[]) => void) | undefined;
 }
 
-${models.map(comp).join('\n\n')}
+${published(models).map(comp).join('\n\n')}
 
 ${STATIC_DTS_HEAD}
 export declare function icon(name: string, weight?: "regular" | "bold" | "fill", extra?: Record<string, any>): React.ReactElement;
 export declare function addIcons(data: Record<string, Partial<Record<"regular" | "bold" | "fill", string>>>): void;
 export { createComponent, CherrieRoot } from "../headless/react/index.js";
-${models.some(m => m.component === 'CodeBlock') ? `/** CodeBlock 줄 나누기(디자인 층). CodeBlock.Line 에 html 을 넣는다. hljs 를 주면 칠한다 */
-export declare function codeLines(o: { source: string; lang?: string; diff?: boolean; diffLang?: string; highlight?: string; hljs?: unknown }): {
-  source: string; lang: string; label: string; digits: number;
-  lines: { html: string; diff?: "add" | "del" | "ctx" | "hunk"; hl: boolean }[];
-};
-export declare function langName(lang: string): string;
-` : ''}`;
+${designExportLines(models)}`;
 }
 
 /** @param {import('./model.mjs').ComponentModel[]} models */

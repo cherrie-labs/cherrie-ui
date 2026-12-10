@@ -108,7 +108,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     rootWatch.mo = null;
     const win = el && el.ownerDocument.defaultView;
     if (!el || !ROOT_ATTRS.length || !win || !win.MutationObserver) return;
-    rootWatch.mo = new win.MutationObserver(() => inst.markDirty());
+    rootWatch.mo = new win.MutationObserver(() => /** @type {any} */ (inst).markDirty());
     rootWatch.mo.observe(el, { attributes: true, attributeFilter: ROOT_ATTRS });
   }
 
@@ -145,7 +145,9 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       // 제어 값과 이름이 같은 옵션(Dialog 의 open)은 prop 이 아니라 문서(브라우저의 실제 열림)에서만 읽는다. prop 은 제어 값이다
       // 사실 옵션(fact: 창의 hidden)은 prop 이 처음 값만 정한다. 붙은 뒤로는 문서가 원천이다(앱이 속성을 직접 바꿔도 따른다)
       const fact = !!(/** @type {any} */ (rs).fact) && fromDom && inst.started;
-      if (!(spec.controls && k in spec.controls) && !fact && inst.props[k] !== undefined) { out[k] = inst.props[k]; return; }
+      // 안쪽 값(internal: Chart 의 count)은 prop 이 아니다. 문서에서만 읽는다
+      const internal = !!(/** @type {any} */ (rs).internal);
+      if (!(spec.controls && k in spec.controls) && !fact && !internal && inst.props[k] !== undefined) { out[k] = inst.props[k]; return; }
       out[k] = fromDom && rootEl()
         ? readValue(rs, rootEl(), p => (parts[p] && parts[p].many ? manyEls(p)[0] || null : resolve({ $part: p })))
         : rs.default;

@@ -21,7 +21,8 @@ export const composer = {
   },
   options: {
     value: { part: "input", prop: "value" },
-    disabled: { attr: "aria-disabled" },
+    // 막힘: 마크업은 aria-disabled="true", React 는 disabled(참·거짓)
+    disabled: { attr: "aria-disabled", equals: "true" },
     // 마크업이 흘러나오는 중으로 시작할 수 있다(미리보기의 「답을 기다리는 중」)
     streaming: { attr: "data-status", equals: "streaming" }
   },

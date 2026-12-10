@@ -153,5 +153,42 @@ export function completeness(staticMaps, sources) {
   DRAWN.Mermaid.classes = saved;
 }
 
+// 7. 공개 묶음 칸(7단계 검토 반영): 생성기는 부품 이름으로 갈라지지 않고 대응표 칸(designExports·unpublished)을 따른다
+{
+  /** designExports 의 이름이 그 디자인 파일(js)에서 내보내지고 옆 .d.ts 에 선언됐나 */
+  const exportProblems = async list => {
+    const out = [];
+    for (const m of list) {
+      for (const d of m.designExports) {
+        const mod = await import(path.join(root, 'src/design', d.from));
+        const dts = await fs.readFile(path.join(root, 'src/design', d.from.replace(/\.js$/, '.d.ts')), 'utf8').catch(() => '');
+        d.names.filter(n => typeof mod[n] !== 'function').forEach(n => out.push(`${m.component}: designExports 의 ${n} 이 src/design/${d.from} 에 없다`));
+        d.names.filter(n => !new RegExp(`export declare function ${n}\\b`).test(dts)).forEach(n => out.push(`${m.component}: designExports 의 ${n} 이 ${d.from.replace(/\.js$/, '.d.ts')} 에 선언되지 않았다`));
+      }
+    }
+    return out;
+  };
+  problems.push(...await exportProblems(models));
+  // 양성 대조: 없는 이름은 잡는다
+  const fake = [{ component: 'X', designExports: [{ from: 'code-lines.js', names: ['codeLinez'] }] }];
+  assert.equal((await exportProblems(fake)).length, 2, 'designExports 검사가 없는 이름을 못 잡는다');
+  // 공개 묶음: unpublished 부품은 index.js·index.d.ts 에 없고, 나머지는 있다
+  const idx = await fs.readFile(path.join(root, 'src/react/index.js'), 'utf8');
+  const dts = await fs.readFile(path.join(root, 'src/react/index.d.ts'), 'utf8');
+  for (const m of models) {
+    const inJs = new RegExp(`^export \\{ ${m.component} \\}`, 'm').test(idx);
+    const inDts = new RegExp(`^export declare const ${m.component}\\b`, 'm').test(dts);
+    if (m.unpublished && (inJs || inDts)) problems.push(`${m.component}: unpublished 인데 공개 묶음에 있다`);
+    if (!m.unpublished && !(inJs && inDts)) problems.push(`${m.component}: 공개 묶음(index.js·d.ts)에 없다`);
+  }
+  assert.ok(models.some(m => m.unpublished), 'unpublished 부품이 하나도 없다(Chart·Mermaid)');
+  // 생성기에 부품 이름 분기가 없다(m.component === '…')
+  for (const f of ['react.mjs', 'vue.mjs', 'static-react.mjs', 'static-vue.mjs', 'model.mjs']) {
+    const src = await fs.readFile(path.join(root, 'scripts/gen', f), 'utf8');
+    const hit = src.match(/\.component\s*===\s*['"][A-Z]/g);
+    if (hit) problems.push(`scripts/gen/${f}: 부품 이름 분기(${hit.join(', ')})가 있다. 대응표 칸으로 옮긴다`);
+  }
+}
+
 assert.deepEqual(problems, []);
-console.log(`PASS: 대응표 ${models.length}개 — 꼴(알 수 없는 칸·기준 없는 vnode 부위 없음)이 맞고, 클래스 ${classes}개가 src/css(표시 클래스는 src/js)에 있고, vnode 부위 ${vnodes}개를 코어가 내고, 코어 부위가 모두 대응표에 있고, 코어 없는 부품의 클래스(src/css·미리보기·README)가 모두 대응표에 있고, 아이콘 ${icons.length}개가 vendor 에 있다`);
+console.log(`PASS: 대응표 ${models.length}개 — 꼴(알 수 없는 칸·기준 없는 vnode 부위 없음)이 맞고, 클래스 ${classes}개가 src/css(표시 클래스는 src/js)에 있고, vnode 부위 ${vnodes}개를 코어가 내고, 코어 부위가 모두 대응표에 있고, 코어 없는 부품의 클래스(src/css·미리보기·README)가 모두 대응표에 있고, 아이콘 ${icons.length}개가 vendor 에 있고, 공개 묶음이 대응표 칸(designExports·unpublished)을 따른다`);

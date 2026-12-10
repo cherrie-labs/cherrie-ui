@@ -19,19 +19,11 @@ export async function readPartmaps() {
 }
 
 /** 대응표에 쓸 수 있는 칸. 오타(「clas」)는 조용히 무시되지 않고 실패한다 */
-export const TOP_KEYS = ['component', 'headless', 'static', 'parts', 'iconSlots'];
+export const TOP_KEYS = ['component', 'headless', 'static', 'parts', 'iconSlots', 'designExports', 'unpublished'];
 /** 코어 없는 부품의 부위에 붙일 수 있는 헤드리스 동작(behavior). 값은 코어 명세 이름이고, 생성 부품이 그 명세의 뿌리 부위로 그 부위를 그린다 */
 export const BEHAVIORS = ['overflow'];
 export const PART_KEYS = ['name', 'class', 'in', 'design', 'vnode', 'tag', 'props', 'icon', 'variants', 'states', 'note', 'main', 'markers', 'variantTags', 'propsWhen', 'asIcon', 'iconWeight', 'wrapText', 'allowNative', 'behavior'];
 export const SLOT_KEYS = ['part', 'icon', 'note'];
-
-/** 옵션 읽기 규칙(ReadSpec)에서 prop 타입을 정한다 @param {any} rs @returns {'boolean' | 'number' | 'string'} */
-function optionType(rs) {
-  if (rs.any) return rs.any.every(r => optionType(r) === 'boolean') ? 'boolean' : 'string';
-  if (rs.present || rs.equals !== undefined) return 'boolean';
-  if (rs.number) return 'number';
-  return ['disabled', 'readOnly', 'checked', 'open'].includes(rs.prop) ? 'boolean' : 'string';
-}
 
 /**
  * 대응표의 꼴을 본다. 문제 목록을 돌려준다(빈 목록이면 통과)
@@ -91,6 +83,13 @@ export function schemaProblems(file, map) {
     used.set(n, name);
   }
   (map.iconSlots || []).forEach((sl, i) => unknown(`iconSlots[${i}]`, sl, SLOT_KEYS));
+  // 디자인 층 함수를 React 묶음에서 함께 내보낼 때: [{ from: src/design 의 파일, names: [내보낼 이름] }]. 타입은 그 파일 옆 .d.ts 가 맡는다
+  (map.designExports || []).forEach((d, i) => {
+    unknown(`designExports[${i}]`, d, ['from', 'names']);
+    if (typeof d.from !== 'string' || !/^[a-z0-9-]+\.js$/.test(d.from) || !Array.isArray(d.names) || !d.names.length) out.push(`${file}: designExports[${i}] 는 { from: "<src/design 의 파일>.js", names: [이름…] } 꼴이어야 한다`);
+  });
+  // 공개 묶음(src/react/index.js·d.ts)에서 뺀다. 값은 까닭(글자)
+  if (map.unpublished !== undefined && (typeof map.unpublished !== 'string' || !map.unpublished.trim())) out.push(`${file}: unpublished 는 빼는 까닭(글자)이어야 한다`);
   return out;
 }
 
@@ -112,8 +111,23 @@ export async function coreSpecs() {
  * 만들어 넣는 부위(generated)는 공개 부위로 내보내지 않는다. 생성 부품이 그 자리(Slot)에 스스로 그린다.
  * @typedef {{ name: string, rank: number, multi: boolean }} Slot
  *   rank 는 코어 generate 의 자리(0)와 fallback(1…) 순위. multi 면 자리 후보가 여럿이라 가장 앞선 후보 하나만 그린다(연결 층의 Slot)
- * @typedef {{ component: string, headless: string, specExport: string, file: string, parts: PartModel[], options: string[], controls: string[], controlTypes: Record<string, string>, optionTypes: Record<string, string>, iconSlots: any[] }} ComponentModel
+ * @typedef {{ component: string, headless: string, specExport: string, file: string, parts: PartModel[], options: string[], controls: string[], controlTypes: Record<string, string>, optionTypes: Record<string, string>, iconSlots: any[], designExports: Array<{ from: string, names: string[] }>, unpublished: string }} ComponentModel
  */
+
+/**
+ * 옵션의 타입을 읽는 방법에서 정한다. 있음·같음 → 참·거짓, number → 수, DOM 참·거짓 prop → 참·거짓, 그 밖 → 글자.
+ * 여럿 중 하나(any)는 갈래들의 타입을 모은다(갈래가 모두 글자면 글자, 섞이면 합친 꼴).
+ * propType 이 있으면 그것이다(읽은 값 말고도 받는 꼴: Timestamp now 의 Date)
+ * @param {any} rs
+ * @returns {string}
+ */
+export function optionType(rs) {
+  if (rs.propType) return rs.propType;
+  if (rs.any) return [...new Set(rs.any.map(optionType))].join(' | ');
+  if (rs.present || rs.equals !== undefined) return 'boolean';
+  if (rs.number) return 'number';
+  return ['disabled', 'readOnly', 'checked', 'open', 'required', 'hidden'].includes(rs.prop) ? 'boolean' : 'string';
+}
 
 /** @returns {Promise<ComponentModel[]>} */
 export async function buildModels() {
@@ -186,13 +200,14 @@ export async function buildModels() {
       // 코어가 내보내는 이름: 명세 이름의 낮은 낙타 꼴(metadata-list → metadataList)
       specExport: specExport(map.headless),
       parts: Object.values(parts),
-      options: Object.keys(spec.options || {}),
+      // 공개 옵션(prop). 연결 층이 쓰는 안쪽 값(internal: Chart 의 count·drawn)은 prop 이 아니다
+      options: Object.entries(spec.options || {}).filter(([, rs]) => !rs.internal).map(([k]) => k),
       controls: Object.keys(spec.controls || {}),
-      // 옵션의 타입: 읽는 방법에서 정한다(있음·같음 → 참·거짓, number → 수, DOM 참·거짓 prop → 참·거짓, 그 밖 → 글자).
-      // any(차례로 읽어 처음 참인 값)는 갈래들의 타입을 따른다. 갈래가 모두 참·거짓이면 참·거짓, 아니면 글자
       optionTypes: Object.fromEntries(Object.entries(spec.options || {}).map(([k, rs]) => [k, optionType(rs)])),
       controlTypes: Object.fromEntries(Object.entries(spec.controls || {}).map(([k, c]) => [k, c.type || 'unknown'])),
-      iconSlots: map.iconSlots || []
+      iconSlots: map.iconSlots || [],
+      designExports: map.designExports || [],
+      unpublished: map.unpublished || ''
     });
   }
   return out;
@@ -221,7 +236,7 @@ function buildStaticModel(file, map) {
     asIcon: p.asIcon || null, iconWeight: p.iconWeight || null, wrapText: p.wrapText || null, allowNative: p.allowNative || [],
     behavior: p.behavior || null
   }));
-  return { component: map.component, headless: '', static: true, file, parts, options: [], controls: [], optionTypes: {}, controlTypes: {}, iconSlots: [] };
+  return { component: map.component, headless: '', static: true, file, parts, options: [], controls: [], optionTypes: {}, controlTypes: {}, iconSlots: [], designExports: [], unpublished: '' };
 }
 
 /** 대응표가 부르는 아이콘(부위의 icon, 아이콘 자리). "*" 는 앱이 등록한다 */

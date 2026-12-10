@@ -65,23 +65,6 @@ export declare const Card: StaticPart<"article", { interactive?: boolean; densit
   Footer: StaticPart<"div", {  }>;
 };
 
-export declare const Chart: ((props: ProviderProps & { count?: string; drawn?: string }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType; variant?: "spark" } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Head: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Titles: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Title: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Subtitle: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Legend: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  LegendItem: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Key: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType; variant?: "line" | "rect" } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  LegendLabel: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  Plot: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Tip: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Table: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  useApi(): Record<string, (...args: any[]) => any> | null;
-  Headless: any;
-};
-
 export declare const ChatPanel: ((props: ProviderProps & { hidden?: boolean }) => React.ReactElement) & {
   Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"section"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["section"]>>;
   Launcher: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
@@ -164,7 +147,7 @@ export declare const Combobox: ((props: ProviderProps & { disabled?: boolean; re
   Headless: any;
 };
 
-export declare const Composer: ((props: ProviderProps & { value?: string; disabled?: string; streaming?: boolean }) => React.ReactElement) & {
+export declare const Composer: ((props: ProviderProps & { value?: string; disabled?: boolean; streaming?: boolean }) => React.ReactElement) & {
   Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"form"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["form"]>>;
   Input: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"textarea"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["textarea"]>>;
   Bar: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
@@ -262,28 +245,6 @@ export declare const Menu: ((props: ProviderProps & { popover?: string; open?: b
   ItemIndicator: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
   ItemText: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
   Separator: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"hr"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["hr"]>>;
-  useApi(): Record<string, (...args: any[]) => any> | null;
-  Headless: any;
-};
-
-export declare const Mermaid: ((props: ProviderProps & { view?: string; zoom?: string }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"figure"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["figure"]>>;
-  Head: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Title: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  TabList: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Tab: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Tools: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  ZoomOut: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  ZoomLabel: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  ZoomIn: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Fit: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Copy: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Body: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Viewport: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Stage: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Source: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"pre"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["pre"]>>;
-  Caption: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"figcaption"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["figcaption"]>>;
-  Status: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
   useApi(): Record<string, (...args: any[]) => any> | null;
   Headless: any;
 };
@@ -469,7 +430,7 @@ export declare const Timer: ((props: ProviderProps & { mode?: string; duration?:
   Headless: any;
 };
 
-export declare const Timestamp: ((props: ProviderProps & { datetime?: string; format?: string; now?: string }) => React.ReactElement) & {
+export declare const Timestamp: ((props: ProviderProps & { datetime?: string; format?: string; now?: Date | string }) => React.ReactElement) & {
   Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"time"> & { as?: React.ElementType; size?: "body" } & React.RefAttributes<HTMLElementTagNameMap["time"]>>;
   useApi(): Record<string, (...args: any[]) => any> | null;
   Headless: any;
@@ -488,9 +449,4 @@ export interface StaticPart<Tag extends keyof React.JSX.IntrinsicElements, V = {
 export declare function icon(name: string, weight?: "regular" | "bold" | "fill", extra?: Record<string, any>): React.ReactElement;
 export declare function addIcons(data: Record<string, Partial<Record<"regular" | "bold" | "fill", string>>>): void;
 export { createComponent, CherrieRoot } from "../headless/react/index.js";
-/** CodeBlock 줄 나누기(디자인 층). CodeBlock.Line 에 html 을 넣는다. hljs 를 주면 칠한다 */
-export declare function codeLines(o: { source: string; lang?: string; diff?: boolean; diffLang?: string; highlight?: string; hljs?: unknown }): {
-  source: string; lang: string; label: string; digits: number;
-  lines: { html: string; diff?: "add" | "del" | "ctx" | "hunk"; hl: boolean }[];
-};
-export declare function langName(lang: string): string;
+export { codeLines, langName } from "../design/code-lines.js";

@@ -4,6 +4,7 @@ export const partmap = {
   "chart": {
     "component": "Chart",
     "headless": "chart",
+    "unpublished": "명령형 그리기 묶음 전까지: 지금 React 부품은 그림(막대·선·도형)을 그리지 않는 껍데기다. 바닐라는 src/js 가 그린다",
     "parts": {
       "root": {
         "name": "Root",
@@ -519,7 +520,16 @@ export const partmap = {
         "note": "「펼치기」·「접기」. 글자는 헤드리스가 쓴다"
       }
     },
-    "iconSlots": []
+    "iconSlots": [],
+    "designExports": [
+      {
+        "from": "code-lines.js",
+        "names": [
+          "codeLines",
+          "langName"
+        ]
+      }
+    ]
   },
   "combobox": {
     "component": "Combobox",
@@ -1043,6 +1053,7 @@ export const partmap = {
   "mermaid": {
     "component": "Mermaid",
     "headless": "mermaid",
+    "unpublished": "명령형 그리기 묶음 전까지: 지금 React 부품은 그림(막대·선·도형)을 그리지 않는 껍데기다. 바닐라는 src/js 가 그린다",
     "parts": {
       "root": {
         "name": "Root",

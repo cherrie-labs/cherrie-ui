@@ -306,6 +306,10 @@ export interface ReadSpec {
    * 공급자 prop 은 처음 값만 정하고, 붙은 뒤로는 문서에서 읽는다(앱이 속성을 직접 바꾸면 그것을 따른다)
    */
   fact?: true;
+  /** 계약 변경(0.2 7단계 검토 반영): 요소를 그리는 연결 층 prop 의 타입(TypeScript 꼴). 읽은 값 말고도 받는 꼴이 있을 때(Timestamp now: "Date | string") */
+  propType?: string;
+  /** 계약 변경(0.2 7단계 검토 반영): 연결 층·그리기가 적는 안쪽 값(Chart 의 count·drawn). 공개 prop 이 아니고 늘 문서에서 읽는다 */
+  internal?: true;
 }
 
 export interface PartSpec {

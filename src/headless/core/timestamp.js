@@ -23,7 +23,8 @@ export const timestamp = {
     // 꼴. React prop 이름 style 과 겹치지 않게 옵션 이름은 format 이다
     format: { attr: "data-style", default: "relative" },
     // 기준 시각: 가까운 조상의 data-now, 없으면 문서의 data-cherrie-now
-    now: { any: [{ ancestor: "[data-now]", attr: "data-now" }, { ancestor: "html", attr: "data-cherrie-now" }] }
+    // React 는 Date 도 받는다(propType)
+    now: { any: [{ ancestor: "[data-now]", attr: "data-now" }, { ancestor: "html", attr: "data-cherrie-now" }], propType: "Date | string" }
   },
   create: init => createTimestamp(init)
 };

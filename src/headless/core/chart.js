@@ -21,8 +21,9 @@ export const chart = {
     "legend-item": { find: [{ part: true }], tag: "button", many: true, read: { series: { attr: "data-key" } } }
   },
   options: {
-    count: { part: "plot", attr: "data-count", default: "0" },
-    drawn: { attr: "data-chart-id", default: "" }
+    // 그리기가 적은 안쪽 값이다. 공개 prop 이 아니다(internal)
+    count: { part: "plot", attr: "data-count", default: "0", internal: true },
+    drawn: { attr: "data-chart-id", default: "", internal: true }
   },
   create: init => createChart(init)
 };

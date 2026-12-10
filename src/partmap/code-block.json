@@ -21,5 +21,6 @@
     "expand": { "name": "Expand", "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm", "in": "more", "props": { "type": "button" }, "states": ["aria-expanded"] },
     "expand-label": { "name": "ExpandLabel", "class": null, "in": "expand", "note": "「펼치기」·「접기」. 글자는 헤드리스가 쓴다" }
   },
-  "iconSlots": []
+  "iconSlots": [],
+  "designExports": [{ "from": "code-lines.js", "names": ["codeLines", "langName"] }]
 }

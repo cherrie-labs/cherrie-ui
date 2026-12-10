@@ -9,7 +9,6 @@ export { Breadcrumb } from "./Breadcrumb.js";
 export { ButtonGroup } from "./ButtonGroup.js";
 export { Button } from "./Button.js";
 export { Card } from "./Card.js";
-export { Chart } from "./Chart.js";
 export { ChatPanel } from "./ChatPanel.js";
 export { Chat } from "./Chat.js";
 export { Checkbox } from "./Checkbox.js";
@@ -29,7 +28,6 @@ export { Kbd } from "./Kbd.js";
 export { Lines } from "./Lines.js";
 export { Link } from "./Link.js";
 export { Menu } from "./Menu.js";
-export { Mermaid } from "./Mermaid.js";
 export { MetadataList } from "./MetadataList.js";
 export { Page } from "./Page.js";
 export { Progress } from "./Progress.js";
@@ -56,3 +54,5 @@ export { icon } from "./shared.js";
 export { addIcons } from "../design/icons.js";
 export { createComponent, CherrieRoot } from "../headless/react/index.js";
 export { codeLines, langName } from "../design/code-lines.js";
+// Chart: 공개하지 않는다. 명령형 그리기 묶음 전까지: 지금 React 부품은 그림(막대·선·도형)을 그리지 않는 껍데기다. 바닐라는 src/js 가 그린다
+// Mermaid: 공개하지 않는다. 명령형 그리기 묶음 전까지: 지금 React 부품은 그림(막대·선·도형)을 그리지 않는 껍데기다. 바닐라는 src/js 가 그린다

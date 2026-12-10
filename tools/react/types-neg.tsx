@@ -1,7 +1,8 @@
 // .d.ts 반례: 잘못 쓴 코드는 tsc 가 막아야 한다. 막지 않으면 「쓰이지 않은 @ts-expect-error」로 tsc 가 실패한다.
 //   test-react.mjs --only types 가 types-check.tsx 와 함께 돌린다
 import * as React from 'react';
-import { Dialog, Menu, Combobox, Button, Stack, Text, Table, StatusDot, Heading, TextField, Divider } from '../../src/react/index.js';
+import { Dialog, Menu, Combobox, Button, Stack, Text, Table, StatusDot, Heading, TextField, Divider, Timestamp, Composer } from '../../src/react/index.js';
+import * as Pub from '../../src/react/index.js';
 
 export const bad = () => {
   const input = React.useRef<HTMLInputElement>(null);
@@ -47,6 +48,14 @@ export const bad = () => {
       <TextField size={20} />
       {/* @ts-expect-error 구분선 방향은 orientation 이다 */}
       <Divider vertical />
+      {/* @ts-expect-error disabled 는 참·거짓이다(마크업의 aria-disabled 글자가 아니다) */}
+      <Composer disabled="true" />
+      {/* @ts-expect-error now 는 Date 나 글자다 */}
+      <Timestamp now={1765324800000} />
+      {/* @ts-expect-error 그리기 없는 Chart 는 공개하지 않는다(대응표 unpublished) */}
+      <Pub.Chart />
+      {/* @ts-expect-error 그리기 없는 Mermaid 도 공개하지 않는다 */}
+      <Pub.Mermaid />
     </>
   );
 };

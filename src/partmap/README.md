@@ -37,6 +37,8 @@
 | `parts.<부위>.states` | 디자인 CSS가 읽는 상태(문서용. `data-open`·`aria-expanded`·`:popover-open` …) |
 | `parts.<부위>.note` | 생성 부품 주석으로 옮겨지는 설명 |
 | `iconSlots` | 코어가 내는 아이콘 자리(`iconSlot`)와 그 아이콘. `*`는 앱이 고르는 아이콘(옵션의 `data-icon`)이라 앱이 등록한다 |
+| `designExports` | 디자인 층 함수를 React 묶음(`src/react/index.js`·`index.d.ts`)에서 함께 내보낸다. `[{ "from": "code-lines.js", "names": ["codeLines", "langName"] }]`이면 `src/design/code-lines.js`에서 그 이름들을 내보낸다. 타입은 그 파일 옆 `.d.ts`(`code-lines.d.ts`)가 맡고, 이름이 어긋나면 `test-partmap`이 잡는다. 생성기는 부품 이름으로 갈라지지 않는다 |
+| `unpublished` | 공개 묶음(`src/react/index.js`·`index.d.ts`)에서 뺀다. 값은 빼는 까닭이다. 부품 파일(`src/react/Chart.js`)은 만들지만 내보내지 않는다. 지금 `Chart`·`Mermaid`가 이렇다: React 부품이 그림을 그리지 않아 「명령형 그리기 묶음」 전까지 공개하지 않는다 |
 
 쓸 수 있는 칸은 위 표의 것뿐이다. 모르는 칸(`clas` 같은 오타)이나 기준 부위(`in`)가 없는 `vnode` 부위가 있으면 생성기와 `test-partmap`이 멈춘다(`scripts/gen/model.mjs`의 `schemaProblems`).
 

@@ -1,7 +1,7 @@
 // .d.ts 확인: 스타일 입힌 부품(src/react/index.d.ts)과 헤드리스 연결 층(src/headless/react/index.d.ts)의 타입으로 짠 코드가 tsc 를 지나는가.
 //   node_modules/.bin/tsc -p tools/react/tsconfig.json   (test-react.mjs 가 부른다)
 import * as React from 'react';
-import { Dialog, Menu, Combobox, Drawer, CherrieRoot, Button, Card, Stack, Text, AspectRatio, Table, Progress, StatusDot, TextField, DoDont } from '../../src/react/index.js';
+import { Dialog, Menu, Combobox, Drawer, CherrieRoot, Button, Card, Stack, Text, AspectRatio, Table, Progress, StatusDot, TextField, DoDont, Timestamp, Composer, codeLines, langName } from '../../src/react/index.js';
 import { createComponent } from '../../src/headless/react/index.js';
 import { dialog } from '../../src/headless/core/index.js';
 
@@ -46,6 +46,12 @@ export function App() {
       <TextField.Field measure="short"><TextField.Label htmlFor="a">이름<TextField.Optional>(선택)</TextField.Optional></TextField.Label><TextField id="a" size="sm" aria-invalid /></TextField.Field>
       <TextField as="textarea" rows={3} />
       <DoDont><DoDont.Item verdict="dont" /></DoDont>
+      {/* 옵션 타입은 읽기 규칙에서: now 는 Date 도(propType), disabled 는 참·거짓(aria-disabled="true" 읽기) */}
+      <Timestamp now={new Date()} datetime="2026-12-10T09:00:00+09:00"><Timestamp.Root /></Timestamp>
+      <Timestamp now="2026-12-10T09:00:00+09:00" />
+      <Composer disabled streaming={false} />
+      {/* 디자인 층 함수(대응표 designExports) */}
+      <pre>{codeLines({ source: 'a\n\nb', lang: 'js' }).lines.map(l => l.html).join('') + langName('js')}</pre>
     </CherrieRoot>
   );
 }
