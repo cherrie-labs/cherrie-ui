@@ -5,8 +5,6 @@
 //   node tools/react/test-react.mjs --shots <폴더>  캡처를 남긴다
 //   node tools/react/test-react.mjs --component Menu  고른 부품만(견주기·SSR)
 //   node tools/react/test-react.mjs --only tailwind  한 절만(types · ssr · compare · controlled · edge · vue · tailwind · static)
-//     compare 는 묶음이다: compare-19 · compare-18 · compare-strict · compare-ssr · compare-390 · ssr-tz · audit · strict-emit. 쉼표로 여러 절을 고른다
-//   node tools/react/test-react.mjs --skip compare-19,compare-18  그 절만 뺀 나머지 전부(CI 가 시간을 나누려고 쓴다. 나눠 돈 합이 전부와 같다)
 // 장면(걸음)은 헤드리스 바닐라 시험과 같은 것(tools/headless/scenarios.mjs)을 쓴다.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -24,12 +22,8 @@ import { createServer } from './serve.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const quick = args.includes('--quick');
-const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;  // ssr | compare | tailwind | vue (쉼표로 여럿)
-const onlySet = only ? new Set(only.split(',')) : null;
-const skipSet = new Set(args.includes('--skip') ? args[args.indexOf('--skip') + 1].split(',') : []);
-/** 묶음 compare 에 드는 절. 묶음 이름을 고르거나 빼면 그 절 모두에 걸린다 */
-const GROUP = { 'compare-19': 'compare', 'compare-18': 'compare', 'compare-strict': 'compare', 'compare-ssr': 'compare', 'compare-390': 'compare', 'ssr-tz': 'compare', audit: 'compare', 'strict-emit': 'compare' };
-const want = k => !skipSet.has(k) && !skipSet.has(GROUP[k]) && (!onlySet || onlySet.has(k) || onlySet.has(GROUP[k]));
+const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;  // ssr | compare | tailwind | vue
+const want = k => !only || only === k;
 const shotsArg = args.indexOf('--shots');
 const shotsDir = shotsArg >= 0 ? args[shotsArg + 1] : null;
 if (shotsDir) await fs.mkdir(shotsDir, { recursive: true });
@@ -188,10 +182,10 @@ try {
 
   /* 2. 미리보기와 견주기: React 19 1200px 밝은 테마(캡처 포함) */
   const variants = quick
-    ? [{ tag: '', q: '', key: 'compare-19' }]
-    : [{ tag: '', q: '', key: 'compare-19' }, { tag: '-18', q: '?react=18', key: 'compare-18' }, { tag: '-strict', q: '?strict', key: 'compare-strict' }, { tag: '-ssr', q: '?ssr', key: 'compare-ssr' }];
+    ? [{ tag: '', q: '' }]
+    : [{ tag: '', q: '' }, { tag: '-18', q: '?react=18' }, { tag: '-strict', q: '?strict' }, { tag: '-ssr', q: '?ssr' }];
   const titles = { '': 'React 19', '-18': 'React 18', '-strict': 'React 19 StrictMode', '-ssr': 'React 19 SSR 수화' };
-  for (const v of variants.filter(v => want(v.key))) {
+  for (const v of want('compare') ? variants : []) {
     for (const [component, scenario] of REACT_SCENARIOS) {
       const r = await compare(component, scenario, { after: `/components/${component.replace(/Sheet$/, '')}/react.html${v.q}`, ready: 'html[data-react-ready]', tag: v.tag });
       report(`${component} — ${titles[v.tag]}`, r);
@@ -201,7 +195,7 @@ try {
   /* 2-1. 시간대·로캘이 다른 SSR 수화: 서버(이 Node)는 UTC, 브라우저는 UTC+14·en-US 로 띄운다.
      같은 시간대의 개발 기기에서는 서버 그림과 브라우저 첫 그림이 같아 시각·시간대 의존 글자(오늘, 시간대 이름)가 숨는다.
      그런 글자는 붙은 뒤($mount)에 채워야 수화가 어긋나지 않는다 */
-  if (want('ssr-tz')) {
+  if (want('compare') || want('ssr-tz')) {
     const tz0 = process.env.TZ;
     process.env.TZ = 'UTC';
     const ctx = await browser.newContext({ timezoneId: 'Pacific/Kiritimati', locale: 'en-US' });
@@ -226,19 +220,19 @@ try {
   }
 
   /* 3. 390px 어두운 테마 캡처 */
-  for (const [component, scenario] of want('compare-390') ? REACT_SCENARIOS : []) {
+  for (const [component, scenario] of want('compare') ? REACT_SCENARIOS : []) {
     const r = await compare(component, shotOnly(scenario), { after: `/components/${component.replace(/Sheet$/, '')}/react.html`, ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: '-390-dark' });
     report(`${component} — 390px 어두운 테마`, r);
   }
 
   /* 3-1. 입력 부품 묶음(0.2 7단계 input): 견주기가 동어반복이 아닌가(손으로 적은 대응표 클래스, 설명 못 하는 클래스, 양성 대조) */
-  if (want('audit')) {
+  if (want('audit') || want('compare')) {
     const list = INPUT_REACT.filter(n => !pickArg || pickArg.includes(n));
     if (list.length) await auditInput({ open, components: list, fail, pass });
   }
 
   /* 3-2. 입력 부품 묶음: StrictMode 로 붙였다 떼었다 다시 붙여도 붙을 때의 바깥 알림(처음 change 등)이 한 번만 나간다 */
-  if (want('strict-emit')) {
+  if (want('compare') || want('strict-emit')) {
     const list = INPUT_REACT.filter(n => !pickArg || pickArg.includes(n));
     const sent = async (component, q) => {
       const page = await browser.newPage();
@@ -667,7 +661,7 @@ try {
   }
 
   if (failed) { console.log('\nFAIL'); process.exitCode = 1; }
-  else console.log(`\nPASS: React 시험${only ? ` (${only})` : skipSet.size ? ` (${[...skipSet]} 뺀 나머지)` : ' 전부'}`);
+  else console.log(`\nPASS: React 시험${only ? ` (${only})` : ' 전부'}`);
 } finally {
   await browser.close();
   srv.close();
