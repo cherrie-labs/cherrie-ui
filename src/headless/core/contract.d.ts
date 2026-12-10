@@ -33,6 +33,10 @@ export interface NeutralEvent {
   readonly type: string;
   readonly key?: string;
   readonly isComposing?: boolean;
+  /** 수정 키. 글자 찾기·단축키가 Alt·Ctrl·⌘ 조합을 가른다. 계약 변경(0.2 7단계 Select) */
+  readonly altKey?: boolean;
+  readonly ctrlKey?: boolean;
+  readonly metaKey?: boolean;
   /** click 의 누른 횟수. 키보드로 누른 click 은 0 이다 */
   readonly detail?: number;
   /** toggle 이벤트(popover)의 새 상태 */
@@ -132,6 +136,8 @@ export type Effect =
       type: "emit"; target: Ref; name: string; detail?: Record<string, unknown>;
       native?: boolean; cancelable?: boolean; then?: MachineEvent; otherwise?: MachineEvent;
     }
+  /** 요소의 살아 있는 값(property) 하나를 한 번 쓴다(원본 select 의 selectedIndex). 다시 그릴 때 되쓰지 않으므로 앱이 바꾼 값을 덮지 않는다. 계약 변경(0.2 7단계 Select) */
+  | { type: "set-prop"; target: Ref; prop: string; value: unknown }
   | { type: "timer"; id: string; ms: number; then: MachineEvent }
   | { type: "cancel-timer"; id: string };
 
@@ -221,6 +227,8 @@ export type Finder =
   | { attr: string }
   /** from 부위의 attr 값이 가리키는 id 의 요소(aria-controls, aria-labelledby) */
   | { idref: string; from?: string }
+  /** within 부위(폼 조작부)의 이름표(브라우저의 labels: <label for>, 감싼 label). 계약 변경(0.2 7단계 Select) */
+  | { labels: true }
   /** 문서 어디서든 attr 값이 뿌리의 id 와 같은 요소(data-cherrie-open="id") */
   | { opener: string };
 

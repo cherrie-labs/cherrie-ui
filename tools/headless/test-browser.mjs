@@ -36,7 +36,13 @@ try {
 
   // 양성 대조: 대응표에서 부위 하나의 클래스를 지우면 견주기가 실패해야 한다(클래스 자국이 동어반복이 아님을 보인다)
   const control = [];
-  for (const [component, drop, n] of [['Combobox', 'combobox.option', 2], ['MultiSelect', 'multi-select.tag', 3]]) {
+  // 부품마다 한 줄: [장면, 지울 부위(<부품>.<부위>), 돌릴 걸음 수]. 지울 부위는 첫 몇 걸음 안에 보이는 것
+  const CONTROLS = [
+    ['Combobox', 'combobox.option', 2],
+    ['MultiSelect', 'multi-select.tag', 3],
+    ['Select', 'select.option', 2],
+  ];
+  for (const [component, drop, n] of CONTROLS) {
     if (only && !only.includes(component)) continue;
     const r = await compare(component, SCENARIOS[component].slice(0, n).map(([l, a, o = {}]) => [l, a, { ...o, shot: false }]), { after: `/components/${component}/headless.html?drop=${drop}` });
     const caught = r.diffs.some(d => d.step === '끝');

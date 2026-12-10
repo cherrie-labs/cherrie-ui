@@ -98,7 +98,10 @@ function dtsFile(models) {
     const variants = p.variants.map(v => `${v.prop}?: ${v.boolean ? 'boolean' : Object.keys(v.map).map(q).join(' | ')}`);
     const extra = ['as?: React.ElementType', ...variants].join('; ');
     // ref 는 부위 태그의 요소(Dialog.Root → HTMLDialogElement). as 로 태그를 바꾸면 그 요소가 오지만 타입은 기본 태그를 따른다
-    return `React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<${q(p.tag)}> & { ${extra} } & React.RefAttributes<HTMLElementTagNameMap[${q(p.tag)}]>>`;
+    // 변형 이름이 네이티브 속성과 겹치면(select 의 size) 네이티브 쪽을 뺀다(추가 규칙: 크기는 늘 size, 겹치면 타입에서 Omit)
+    const base = `React.ComponentPropsWithoutRef<${q(p.tag)}>`;
+    const own = p.variants.length ? `Omit<${base}, ${p.variants.map(v => q(v.prop)).join(' | ')}>` : base;
+    return `React.ForwardRefExoticComponent<${own} & { ${extra} } & React.RefAttributes<HTMLElementTagNameMap[${q(p.tag)}]>>`;
   };
   /** 제어 값의 타입(코어 ControlSpec.type). 받는 값은 null 도 된다(값 없음), 알리는 값은 코어의 꼴이다 */
   const ctlType = t => (t === 'boolean' ? 'boolean' : t === 'string' ? 'string' : t === 'string[]' ? 'readonly string[]' : 'unknown');

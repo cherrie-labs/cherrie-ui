@@ -168,6 +168,12 @@ export function createEffectRunner(io) {
         send(fx.cancelable && !ok ? fx.otherwise : fx.then);
         return;
       }
+      case "set-prop": {
+        // 요소의 살아 있는 값(property)을 한 번 쓴다(원본 select 의 selectedIndex). 속성 묶음의 value 와 달리 다시 그릴 때 되쓰지 않는다
+        const el = one(fx.target);
+        if (el && el[fx.prop] !== fx.value) el[fx.prop] = fx.value;
+        return;
+      }
       case "timer": {
         clearTimeout(timers.get(fx.id));
         timers.set(fx.id, setTimeout(() => { timers.delete(fx.id); send(fx.then); }, fx.ms));

@@ -10,6 +10,7 @@ import { createStack } from '../../src/headless/core/stack.js';
 import { applyBundle, restore } from '../../src/headless/vanilla/apply.js';
 import { navigate, typeahead, startsWithText, listboxNodes } from '../../src/headless/core/listbox.js';
 import { multiSelect } from '../../src/headless/core/multi-select.js';
+import { select } from '../../src/headless/core/select.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 assert.equal(typeof globalThis.document, 'undefined', 'node 에는 document 가 없어야 한다');
@@ -799,6 +800,98 @@ test('MultiSelect 제어 value: 고르기는 요청만, 같은 고른 목록은 
   assert.ok(!m.takeEffects().some(f => f.type === 'emit'), '요청만 하고 change 사건은 내지 않는다');
   m.send({ type: '$control', name: 'value', value: ['js'] });
   assert.deepEqual(m.api.getValue(), ['js']);
+});
+
+/* ── Select ── */
+const selItems = () => [
+  { key: 'a', value: '서울', label: '서울', group: '수도권', disabled: false, hidden: false, selected: false, index: 0 },
+  { key: 'b', value: '경기', label: '경기', group: '수도권', disabled: false, hidden: false, selected: true, index: 1 },
+  { key: 'c', value: '보통', label: '보통', group: '', disabled: false, hidden: false, selected: false, index: 2 },
+  { key: 'd', value: '제주', label: '제주', group: '', disabled: true, hidden: false, selected: false, index: 3 },
+  { key: 'e', value: '숨김', label: '숨김', group: '', disabled: false, hidden: true, selected: false, index: 4 }
+];
+const mkSelect = (o = {}) => select.create({ name: 'select', options: { disabled: false, ...o }, ids: { source: 's' }, items: { sourceOption: selItems(), label: [{ key: 'L' }] } });
+
+test('Select: 열면 고른 칸 강조, 꺼진·숨은 항목은 칸이 아니고, 끝에서 멈춘다', () => {
+  const m = mkSelect();
+  const e = fire(m, 'trigger', 'keydown', ev({ key: 'ArrowDown' }));
+  assert.equal(e.prevented, true);
+  assert.equal(m.getState().open, true);
+  assert.equal(m.getState().active, 1);
+  assert.deepEqual(types(m.takeEffects()), ['show-popover', 'position', 'scroll-into-view']);
+  fire(m, 'trigger', 'keydown', ev({ key: 'ArrowDown' }));
+  fire(m, 'trigger', 'keydown', ev({ key: 'ArrowDown' }));
+  assert.equal(m.getState().active, 2, '꺼진 제주·숨은 항목은 건너뛰고 끝에서 멈춘다');
+  assert.equal(m.props('trigger').attrs['aria-activedescendant'], 's-list-o2');
+  const kids = m.children('listbox');
+  assert.equal(kids.filter(k => k.attrs.role === 'option').length, 2, '묶이지 않은 옵션: 보통·제주(숨김은 그리지 않는다)');
+  assert.equal(m.props('trigger').attrs['aria-labelledby'], 's-label', '이름표에 id 를 지어 가리킨다');
+  assert.equal(m.props('label', 'L').attrs.id, 's-label');
+});
+
+test('Select: 고르면 selectedIndex 를 한 번 쓰고 input·change 를 내고 트리거로 초점', () => {
+  const m = mkSelect();
+  fire(m, 'trigger', 'keydown', ev({ key: 'Home' }));
+  m.takeEffects();
+  fire(m, 'trigger', 'keydown', ev({ key: 'Enter' }));
+  const fx = m.takeEffects();
+  assert.deepEqual(types(fx), ['set-prop', 'hide-popover', 'focus', 'emit', 'emit']);
+  assert.deepEqual([fx[0].prop, fx[0].value], ['selectedIndex', 0]);
+  assert.deepEqual(fx.filter(f => f.type === 'emit').map(f => [f.name, f.native]), [['input', true], ['change', true]]);
+  assert.equal(m.getState().selKey, 'a');
+  assert.equal(m.children('trigger')[0].children[0], '서울');
+  // 같은 것을 다시 고르면 이벤트가 없다
+  fire(m, 'trigger', 'keydown', ev({ key: 'ArrowDown' }));
+  m.takeEffects();
+  fire(m, 'trigger', 'keydown', ev({ key: 'Enter' }));
+  assert.equal(m.takeEffects().filter(f => f.type === 'emit').length, 0);
+});
+
+test('Select: 첫소리 글자 찾기(닫힌 채로 열기), Space 는 글자를 치는 중이면 글자다', () => {
+  const m = mkSelect();
+  fire(m, 'trigger', 'keydown', ev({ key: 'ㅂ' }));
+  assert.equal(m.getState().open, true);
+  assert.equal(m.getState().active, 2, 'ㅂ → 보통');
+  const fx = m.takeEffects();
+  assert.ok(fx.some(f => f.type === 'timer' && f.ms === 600));
+  fire(m, 'trigger', 'keydown', ev({ key: ' ' }));
+  assert.equal(m.getState().open, true, '글자를 치는 중의 Space 는 고르기가 아니다');
+  m.send({ type: 'typed-reset' });
+  fire(m, 'trigger', 'keydown', ev({ key: ' ' }));
+  assert.equal(m.getState().open, false, '쌓인 글자가 비면 Space 로 고른다');
+  assert.equal(m.getState().selKey, 'c');
+  fire(m, 'trigger', 'keydown', ev({ key: 'a', metaKey: true }));
+  assert.equal(m.getState().open, false, '⌘ 조합은 받지 않는다');
+});
+
+test('Select: 원본이 원천 — 앱이 낸 input, $items, 꺼짐($options)을 따른다', () => {
+  const m = mkSelect();
+  fire(m, 'source', 'input', ev(), info({ value: '서울' }));
+  assert.equal(m.getState().selKey, 'a');
+  m.send({ type: '$items', part: 'sourceOption', items: selItems().map(x => ({ ...x, selected: x.key === 'c' })) });
+  assert.equal(m.getState().selKey, 'c');
+  assert.equal(m.props('root').attrs['data-enhanced'], true);
+  assert.equal(m.props('source').attrs['aria-hidden'], 'true');
+  m.send({ type: '$options', options: { disabled: true, invalid: 'true' } });
+  const t = m.props('trigger').attrs;
+  assert.equal(t.disabled, true);
+  assert.equal(t['aria-invalid'], 'true');
+  assert.equal(t['data-invalid'], true);
+  fire(m, 'trigger', 'keydown', ev({ key: 'ArrowDown' }));
+  assert.equal(m.getState().open, false, '꺼진 칸은 열리지 않는다');
+});
+
+test('Select: 마우스 — 열린 채 트리거를 누르면 닫고 다시 열지 않는다, 바깥 닫힘(toggle) 을 따른다', () => {
+  const m = mkSelect();
+  fire(m, 'trigger', 'click', ev({ detail: 1 }));
+  assert.equal(m.getState().open, true);
+  fire(m, 'trigger', 'pointerdown');
+  m.send({ type: 'toggle', newState: 'closed' });
+  assert.equal(m.getState().open, false);
+  fire(m, 'trigger', 'click', ev({ detail: 1 }));
+  assert.equal(m.getState().open, false, '누르는 순간 바깥 누르기로 닫힌 목록을 다시 열지 않는다');
+  fire(m, 'trigger', 'click', ev({ detail: 0 }));
+  assert.equal(m.getState().open, false, '키보드 click(detail 0)은 keydown 이 맡는다');
 });
 
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);
