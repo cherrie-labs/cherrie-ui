@@ -111,7 +111,7 @@ function ControlledTable({ id, accept }) {
     setView(v);
   }, []);
   return (
-    <DT size={2} apiRef={api} onView={onView}
+    <DT apiRef={api} onView={onView}
       sort={sort} onSortChange={ask('sort', setSort)} selected={selected} onSelectedChange={ask('selected', setSelected)}
       search={search} onSearchChange={ask('search', setSearch)} pageSize={pageSize} onPageSizeChange={ask('pageSize', setPageSize)}
       page={page} onPageChange={ask('page', setPage)}>

@@ -56,6 +56,8 @@ export const bad = () => {
       <Pub.Chart />
       {/* @ts-expect-error 그리기 없는 Mermaid 도 공개하지 않는다 */}
       <Pub.Mermaid />
+      {/* @ts-expect-error DataTable 쪽당 개수는 제어 값 pageSize·defaultPageSize 하나다(옵션 prop size 는 없다) */}
+      <DataTable size={10} />
       {/* @ts-expect-error DataTable 고른 행은 행 key(글자) 배열이다 */}
       <DataTable selected={[1, 2]} />
       {/* @ts-expect-error DataTable 쪽은 수다 */}

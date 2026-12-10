@@ -686,12 +686,13 @@ export const DATATABLE_NARROW = [
 ];
 
 /* 7단계: DataTable 의 React 장면(넓힌 것). 미리보기의 「클라이언트 모드」·「서버 모드」 절을 앱이 그린 쪽과 견준다.
-   걸음은 바닐라 장면(SCENARIOS.DataTable)의 것을 그대로 쓴다. 열 보이기 메뉴·행 높이 탭·행 메뉴 걸음은 뺀다(React 시범은 그 부품을 그리기만 한다) */
+   걸음은 바닐라 장면(SCENARIOS.DataTable)의 것을 그대로 쓴다. 행 높이 탭 두 걸음만 뺀다: 아직 생성 React 부품(Tabs·SegmentedControl)이 없어
+   React 시범이 옛 tabs.js 를 붙인 생 마크업으로 그리기만 한다(#107 이 base 에 들어오면 넣는다). 행 메뉴·열 메뉴는 생성 Menu 로 그리고 견준다 */
 const stripOthers = async p => {
   await p.evaluate(() => document.querySelectorAll('.pv-stack > section, .pv-density').forEach(s => { if (getComputedStyle(s).display === 'none') s.remove(); }));
   await listenTable(p);
 };
-const REACT_SKIP = new Set(['행 메뉴 단추도 열지 않는다', '열 메뉴: 역할 열을 숨긴다', '숨긴 열은 검색하지 않는다', '역할 열을 다시 보인다', '행 높이 「한 줄」: 보조 줄은 title 로', '「넉넉」']);
+const REACT_SKIP = new Set(['행 높이 「한 줄」: 보조 줄은 title 로', '「넉넉」']);
 const dtSteps = SCENARIOS.DataTable;
 const dtAt = label => dtSteps.findIndex(s => s[0] === label);
 export const DATATABLE_CLIENT_BEFORE = `/components/DataTable/preview.html?example=${encodeURIComponent('클라이언트 모드')}`;

@@ -75,7 +75,8 @@ const shotOnly = scenario => scenario.map(([label, act, o = {}]) => [label, act,
 /** 좁은 폭(390px)에서는 표 머리·체크 칸·쪽당 개수가 목록 모양 뒤로 숨는다. 두 쪽 모두 누르기·고르기를 요소에 직접 보낸다(같은 걸음을 두 쪽에 똑같이) */
 const direct = scenario => scenario.map(([label, act, o = {}]) => [label, p => act(new Proxy(p, {
   get(t, k) {
-    if (k === 'click') return sel => t.evaluate(s => /** @type {HTMLElement} */ (document.querySelector(s)).click(), sel);
+    // 마우스로 누르면 단추가 초점을 받는다. 그것까지 흉내 낸다(메뉴가 닫히며 초점을 돌려줄 자리가 같게)
+    if (k === 'click') return sel => t.evaluate(s => { const el = /** @type {HTMLElement} */ (document.querySelector(s)); el.focus({ preventScroll: true }); el.click(); }, sel);
     if (k === 'selectOption') return (sel, v) => t.evaluate(([s, val]) => {
       const el = /** @type {HTMLSelectElement} */ (document.querySelector(s));
       el.value = val;

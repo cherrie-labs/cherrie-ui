@@ -6,7 +6,7 @@
 // 장면 시험이 같은 선택자로 누르고 Cherrie.datatable.* 를 부를 수 있게 id·data-* 와 전역 이름을 미리보기와 같게 둔다.
 // ?example=<절 이름> 이면 그 절만 남긴다(미리보기의 ?example 과 같다). 서버 그리기와 맞추려고 처음에는 모두 그리고, 붙은 뒤 나머지를 뺀다.
 import * as React from 'react';
-import { DataTable, Menu, icon } from '../../../src/react/index.js';
+import { DataTable, Menu, Table, icon } from '../../../src/react/index.js';
 
 const { useState, useRef, useMemo, useCallback, useEffect, useLayoutEffect } = React;
 const useIso = typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -155,8 +155,8 @@ const checkBox = (
   </span>
 );
 const sortIcon = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline className="cherrie-table__sort-up" points="7 9 12 4 17 9" /><polyline className="cherrie-table__sort-down" points="7 15 12 20 17 15" /></svg>;
-const SortHead = ({ col, type, className, children }) => (
-  <DataTable.ColumnHeader scope="col" className={className} data-col={col} data-type={type}><DataTable.SortButton>{children} {sortIcon}</DataTable.SortButton></DataTable.ColumnHeader>
+const SortHead = ({ col, type, className, children, hidden }) => (
+  <DataTable.ColumnHeader scope="col" className={className} data-col={col} data-type={type} hidden={hidden}><DataTable.SortButton>{children} {sortIcon}</DataTable.SortButton></DataTable.ColumnHeader>
 );
 const Badge = ({ status }) => <span className={`cherrie-badge cherrie-badge--${BADGE[status]}`}><span className="cherrie-badge__dot" /><span className="cherrie-badge__text">{status}</span></span>;
 
@@ -187,16 +187,16 @@ const clientCells = p => ({
   seen: { text: when(p.ts), value: String(p.ts) }, projects: { text: String(p.projects), value: String(p.projects) }
 });
 
-function ClientRow({ p, onRowMenu }) {
+function ClientRow({ p, onRowMenu, off }) {
   return (
     <DataTable.Row data-key={p.key} className="cherrie-table__row--interactive" tabIndex={-1}>
       <td className="cherrie-table__select"><label className="cherrie-check"><DataTable.RowSelect aria-label={`${p.name} 선택`} />{checkBox}</label></td>
       <td data-narrow="end"><DataTable.Expand aria-controls={`d-${p.key}`} aria-label={`${p.name} 자세히 보기`}>{icon('caret-right')}</DataTable.Expand></td>
       <td data-col="name" data-value={p.name} data-narrow="title"><span className="cherrie-table__primary">{p.name}</span><span className="cherrie-table__sub">{p.email}</span></td>
-      <td className="cherrie-table__nowrap" data-col="role" data-value={p.role} data-narrow="meta"><span className="cherrie-tag">{p.role}</span></td>
-      <td data-col="status" data-value={p.status} data-narrow="meta"><Badge status={p.status} /></td>
-      <td data-col="seen" data-value={String(p.ts)} className="cherrie-table__nowrap" data-narrow="meta" data-empty={p.ts ? undefined : ''}>{p.ts ? <time dateTime={new Date(p.ts).toISOString()}>{when(p.ts)}</time> : when(p.ts)}</td>
-      <td className="cherrie-table__num cherrie-table__nowrap" data-col="projects" data-value={String(p.projects)} data-narrow="meta" data-label="프로젝트">{p.projects}</td>
+      <td className="cherrie-table__nowrap" data-col="role" data-value={p.role} data-narrow="meta" hidden={off.has('role')}><span className="cherrie-tag">{p.role}</span></td>
+      <td data-col="status" data-value={p.status} data-narrow="meta" hidden={off.has('status')}><Badge status={p.status} /></td>
+      <td data-col="seen" data-value={String(p.ts)} className="cherrie-table__nowrap" data-narrow="meta" data-empty={p.ts ? undefined : ''} hidden={off.has('seen')}>{p.ts ? <time dateTime={new Date(p.ts).toISOString()}>{when(p.ts)}</time> : when(p.ts)}</td>
+      <td className="cherrie-table__num cherrie-table__nowrap" data-col="projects" data-value={String(p.projects)} data-narrow="meta" data-label="프로젝트" hidden={off.has('projects')}>{p.projects}</td>
       <td className="cherrie-table__actions" data-narrow="end">
         <Menu ids={{ content: `m-${p.key}` }} onSelect={d => onRowMenu(d.value, p.key)}>
           <Menu.Anchor>
@@ -227,6 +227,23 @@ function ClientDemo({ hidden }) {
   const [view, setView] = useState({ ready: false, keys: all.slice(0, 10).map(p => p.key), expanded: [], total: all.length, page: 1, size: 10, q: '', loading: false });
   const capture = useDrawEffects(view, { pager, wrap, table, lock: true });
   const [out, setOut] = useState('이벤트가 여기에 찍힙니다.');
+  // 숨긴 열(열 보이기 메뉴). 행·머리의 칸을 숨기고 코어에 알린다(숨긴 열은 찾지 않는다)
+  const [off, setOff] = useState(() => new Set());
+  const onColumns = d => {
+    const col = d.value, show = d.checked;
+    const name = (COLS.find(c => c[0] === col) || [col, col])[1];
+    if (!show && COLS.every(([c]) => c === col || off.has(c))) {
+      api.current.announce('열을 모두 숨길 수는 없습니다');
+      setOff(new Set(off));
+      return;
+    }
+    const next = new Set(off);
+    if (show) next.delete(col); else next.add(col);
+    setOff(next);
+    api.current.setHidden([...next]);
+    api.current.announce(`${name} 열 ${show ? '보임' : '숨김'}`);
+  };
+  const span = 8 - off.size;
   const log = (n, d) => setOut(`cherrie-datatable:${n} ${n === 'open' ? d.key : JSON.stringify(d.keys || d)}`);
   const onView = useCallback(v => {
     if (!v.ready) { queueMicrotask(() => api.current && api.current.sync({ rows: allRef.current.map(p => ({ key: p.key, cells: clientCells(p) })) })); return; }
@@ -250,7 +267,7 @@ function ClientDemo({ hidden }) {
     <section className="pv-set" aria-labelledby="pv-t1" data-example="클라이언트 모드" style={hidden ? { display: 'none' } : undefined}>
       <h2 className="pv-title" id="pv-t1" style={{ display: 'none' }}>클라이언트 모드 — 팀원 37명</h2>
       <div className="pv-cap" style={{ display: 'none' }}>머리를 눌러 정렬하고, 검색·필터·체크·열 보이기·행 높이·쪽 넘기기를 모두 눌러 볼 수 있다. 행을 누르면 아래 칸에 이벤트가 찍힌다.</div>
-      <DataTable size={10} rowOpen apiRef={api} onView={onView} onSelect={d => log('select', d)} onBulk={onBulk} onOpen={d => log('open', d)}>
+      <DataTable defaultPageSize={10} rowOpen apiRef={api} onView={onView} onSelect={d => log('select', d)} onBulk={onBulk} onOpen={d => log('open', d)}>
         <DataTable.Root id="dt-client" data-cherrie="datatable" data-size="10" data-row-open="">
           <DataTable.Header>
             <DataTable.Toolbar>
@@ -259,12 +276,12 @@ function ClientDemo({ hidden }) {
                 {ROLES.map(r => <DataTable.Filter key={r} data-dt-filter="" data-col="role" data-value={r}>{r}</DataTable.Filter>)}
               </DataTable.Filters>
               <DataTable.Tools>
-                <Menu ids={{ content: 'dt-cols' }}>
+                <Menu ids={{ content: 'dt-cols' }} onSelect={onColumns}>
                   <Menu.Anchor>
                     <Menu.Trigger className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-cherrie="menu" data-dt-columns="" aria-controls="dt-cols">{icon('columns')}열</Menu.Trigger>
                     <Menu.Content align="end">
                       <Menu.Label>보이는 열</Menu.Label>
-                      {COLS.map(([v, t]) => <Menu.Item key={v} role="menuitemcheckbox" aria-checked="true" data-value={v}><Menu.ItemIndicator /><Menu.ItemText>{t}</Menu.ItemText></Menu.Item>)}
+                      {COLS.map(([v, t]) => <Menu.Item key={v} role="menuitemcheckbox" aria-checked={off.has(v) ? 'false' : 'true'} data-value={v}><Menu.ItemIndicator /><Menu.ItemText>{t}</Menu.ItemText></Menu.Item>)}
                     </Menu.Content>
                   </Menu.Anchor>
                 </Menu>
@@ -290,8 +307,7 @@ function ClientDemo({ hidden }) {
               <DataTable.Clear>선택 해제</DataTable.Clear>
             </DataTable.Bulk>
           </DataTable.Header>
-          {/* 시범 쪽에 함께 실린 바닐라 넘침 스크립트가 수화 전에 서버 HTML 에 data-overflow-* 를 적는다. 그 속성 차이만 넘긴다 */}
-          <DataTable.Wrap ref={wrap} className="cherrie-table-wrap--scroll cherrie-table-wrap--stack" style={{ '--_max': '520px' }} suppressHydrationWarning>
+          <Table.Wrap ref={wrap} scroll stack style={{ '--_max': '520px' }}>
             <DataTable.Table ref={table} className="cherrie-table--stack">
               <caption className="cherrie-sr-only">팀원 목록</caption>
               <thead>
@@ -299,23 +315,23 @@ function ClientDemo({ hidden }) {
                   <th scope="col" className="cherrie-table__select"><label className="cherrie-check"><DataTable.SelectAll aria-label="이 쪽 전체 선택" />{checkBox}</label></th>
                   <th scope="col" style={{ width: '40px' }}><span className="cherrie-sr-only">자세히</span></th>
                   <SortHead col="name" type="text" className="cherrie-table__primary">이름</SortHead>
-                  <SortHead col="role" type="text">역할</SortHead>
-                  <SortHead col="status" type="text">상태</SortHead>
-                  <SortHead col="seen" type="date">마지막 접속</SortHead>
-                  <SortHead col="projects" type="number" className="cherrie-table__num">프로젝트</SortHead>
+                  <SortHead col="role" type="text" hidden={off.has('role')}>역할</SortHead>
+                  <SortHead col="status" type="text" hidden={off.has('status')}>상태</SortHead>
+                  <SortHead col="seen" type="date" hidden={off.has('seen')}>마지막 접속</SortHead>
+                  <SortHead col="projects" type="number" className="cherrie-table__num" hidden={off.has('projects')}>프로젝트</SortHead>
                   <th scope="col" className="cherrie-table__actions"><span className="cherrie-sr-only">동작</span></th>
                 </tr>
               </thead>
               <DataTable.Body>
                 {rows.length ? rows.map(p => (
                   <React.Fragment key={p.key}>
-                    <ClientRow p={p} onRowMenu={(v, k) => setOut(`행 동작 ${v} — ${k}`)} />
-                    {expanded.has(p.key) ? <tr className="cherrie-table__detail" data-detail-for={p.key} id={`d-${p.key}`}><td colSpan={8}>{`${p.name}님은 ${p.projects}개 프로젝트에 참여하고 있습니다. 초대 메일: ${p.email}`}</td></tr> : null}
+                    <ClientRow p={p} off={off} onRowMenu={(v, k) => setOut(`행 동작 ${v} — ${k}`)} />
+                    {expanded.has(p.key) ? <tr className="cherrie-table__detail" data-detail-for={p.key} id={`d-${p.key}`}><td colSpan={span}>{`${p.name}님은 ${p.projects}개 프로젝트에 참여하고 있습니다. 초대 메일: ${p.email}`}</td></tr> : null}
                   </React.Fragment>
-                )) : <EmptyRow q={view.q} span={8} />}
+                )) : <EmptyRow q={view.q} span={span} />}
               </DataTable.Body>
             </DataTable.Table>
-          </DataTable.Wrap>
+          </Table.Wrap>
           <DataTable.Foot>
             <DataTable.Range>{view.ready ? rangeText(view) : ''}</DataTable.Range>
             <DataTable.FootEnd>
@@ -393,7 +409,7 @@ function ServerDemo({ hidden }) {
     <section className="pv-set" aria-labelledby="pv-t2" data-example="서버 모드" style={hidden ? { display: 'none' } : undefined}>
       <h2 className="pv-title" id="pv-t2" style={{ display: 'none' }}>서버 모드 — 가짜 서버 응답 600ms</h2>
       <div className="pv-cap" style={{ display: 'none' }}>정렬·검색·쪽 이동을 표가 직접 하지 않고 이벤트만 낸다. 이 시연은 이벤트마다 600ms 스켈레톤을 보이고 결과를 넣는다.</div>
-      <DataTable mode="server" size={5} total={37} apiRef={api} onView={onView}
+      <DataTable mode="server" defaultPageSize={5} total={37} apiRef={api} onView={onView}
         onSort={d => { Object.assign(q.current, { key: d.key, dir: d.dir, page: 1 }); fetchRows(); }}
         onSearch={d => { Object.assign(q.current, { q: d.q, page: 1 }); fetchRows(); }}
         onPage={d => { Object.assign(q.current, { page: d.page, size: d.size }); fetchRows(); }}>
@@ -408,7 +424,7 @@ function ServerDemo({ hidden }) {
               <DataTable.Clear>선택 해제</DataTable.Clear>
             </DataTable.Bulk>
           </DataTable.Header>
-          <DataTable.Wrap ref={wrap} className="cherrie-table-wrap--scroll cherrie-table-wrap--stack" suppressHydrationWarning>
+          <Table.Wrap ref={wrap} scroll stack>
             <DataTable.Table ref={table} className="cherrie-table--stack">
               <caption className="cherrie-sr-only">팀원 목록(서버)</caption>
               <thead>
@@ -432,7 +448,7 @@ function ServerDemo({ hidden }) {
                   )) : <EmptyRow q={view.q} span={4} />}
               </DataTable.Body>
             </DataTable.Table>
-          </DataTable.Wrap>
+          </Table.Wrap>
           <DataTable.Foot>
             <DataTable.Range>{view.ready ? rangeText(view) : ''}</DataTable.Range>
             <DataTable.FootEnd>
@@ -496,7 +512,7 @@ function NarrowDemo({ hidden }) {
       <h2 className="pv-title" id="pv-t3" style={{ display: 'none' }}>390px 틀 — 행을 목록 모양으로 쌓는다</h2>
       <div className="pv-cap" style={{ display: 'none' }}>1행은 이름(title)과 상태(end), 2행은 역할 · 마지막 접속(meta)다. 행에 초점을 두고 ↑↓ Home End로 옮기고, Enter로 연다. 한 번 열면 ↑↓이 연 행을 따라 바꾼다.</div>
       <div className="pv-narrow">
-        <DataTable size={6} rowOpen apiRef={api} onView={onView} onOpen={onOpen}>
+        <DataTable defaultPageSize={6} rowOpen apiRef={api} onView={onView} onOpen={onOpen}>
           <DataTable.Root id="dt-narrow" data-cherrie="datatable" data-size="6" data-row-open="">
             <DataTable.Header>
               <DataTable.Toolbar>
@@ -504,7 +520,7 @@ function NarrowDemo({ hidden }) {
                 <DataTable.Tools><button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">{icon('export')}내보내기</button></DataTable.Tools>
               </DataTable.Toolbar>
             </DataTable.Header>
-            <DataTable.Wrap ref={wrap} className="cherrie-table-wrap--stack">
+            <Table.Wrap ref={wrap} stack>
               <DataTable.Table ref={table} className="cherrie-table--stack">
                 <caption className="cherrie-sr-only">팀원 목록(좁은 폭)</caption>
                 <thead>
@@ -520,7 +536,7 @@ function NarrowDemo({ hidden }) {
                   {rows.length ? rows.map(p => <NarrowRow key={p.key} p={p} />) : <EmptyRow q={view.q} span={5} />}
                 </DataTable.Body>
               </DataTable.Table>
-            </DataTable.Wrap>
+            </Table.Wrap>
             <DataTable.Foot>
               <DataTable.Range>{rangeText(view)}</DataTable.Range>
               <Pager key={view.pagerSeq || 0} ref={pager} view={view} />

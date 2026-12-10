@@ -1149,7 +1149,7 @@ test('Overflow: 8px 넘게 넘칠 때만 앞·뒤·아래 표시, 오른쪽에�
   const off = m.connect();
   const [watch] = m.takeEffects();
   assert.deepEqual([watch.type, watch.then, watch.content, watch.children], ['observe-overflow', 'metrics', true, true]);
-  assert.deepEqual(Object.keys(m.props('root').attrs).filter(k => m.props('root').attrs[k] !== undefined && m.props('root').attrs[k] !== false), [], '처음엔 표시가 없다');
+  assert.deepEqual(Object.keys(m.props('root').attrs).filter(k => m.props('root').attrs[k] !== undefined && m.props('root').attrs[k] !== false), ['data-overflow-headless'], '처음엔 넘침 표시가 없다(헤드리스 명세가 맡는다는 표시만)');
   m.send({ type: 'metrics', ...M({ scrollWidth: 400, scrollLeft: 100 }) });
   const a = m.props('root').attrs;
   assert.deepEqual([a['data-overflow-start'], a['data-overflow-end'], a['data-overflow-bottom']].map(v => v !== undefined && v !== false), [true, true, false]);
@@ -1183,7 +1183,7 @@ const dtItems = () => ({
 });
 /** 표 하나: 자료를 넣고 첫 뷰까지 받는다 */
 const dtMake = (options = {}, n = 12) => {
-  const m = dtSpec.create({ name: 'datatable', options: { size: 5, ...options }, ids: {}, items: dtItems() });
+  const m = dtSpec.create({ name: 'datatable', options: { pageSize: 5, ...options }, ids: {}, items: dtItems() });
   m.connect();
   m.takeEffects();
   m.send({ type: 'rows', rows: dtRows(n) });
@@ -1195,7 +1195,7 @@ const said = fx => fx.filter(f => f.type === 'timer' && f.id === 'live').map(f =
 const rowItems = keys => keys.map((k, i) => ({ key: `k${i}`, row: k, href: '', open: true }));
 
 test('DataTable: 연결하면 ready:false 뷰를 내고, 자료를 받으면 그 쪽의 행 차례를 낸다', () => {
-  const m = dtSpec.create({ name: 'datatable', options: { size: 5 }, ids: {}, items: dtItems() });
+  const m = dtSpec.create({ name: 'datatable', options: { pageSize: 5 }, ids: {}, items: dtItems() });
   m.connect();
   assert.deepEqual(views(m.takeEffects()).map(v => [v.ready, v.reason]), [[false, 'connect']]);
   m.send({ type: 'rows', rows: dtRows(12) });
@@ -1329,7 +1329,7 @@ test('DataTable: 행 키보드(roving tabindex, ↑↓ Home End, 보조 키는 �
 });
 
 test('DataTable: 서버 모드는 정렬·검색·쪽·거르기를 사건으로만 내고(쪽 넘김만 다시 그린다), setRows 의 total·page 를 쓴다', () => {
-  const m = dtSpec.create({ name: 'datatable', options: { mode: 'server', size: 5, total: 37 }, ids: {}, items: dtItems() });
+  const m = dtSpec.create({ name: 'datatable', options: { mode: 'server', pageSize: 5, total: 37 }, ids: {}, items: dtItems() });
   m.connect(); m.takeEffects();
   m.api.setRows(dtRows(5), { total: 37, page: 1 });
   let fx = m.takeEffects();
@@ -1408,8 +1408,9 @@ test('DataTable 제어 값 search·pageSize: 적용될 때 요청만, 거부하�
   assert.equal(dtSpec.controls.search.normalize(undefined), '');
   assert.equal(dtSpec.controls.pageSize.normalize('10'), 10);
   assert.equal(dtSpec.controls.pageSize.normalize(0), 1);
-  assert.ok(!('query' in dtSpec.options) && !('sizeValue' in dtSpec.options), '옛 옵션 이름은 없다');
-  // 옵션 search·pageSize 는 처음 값(마크업의 검색 칸·select value)
+  assert.ok(!('query' in dtSpec.options) && !('sizeValue' in dtSpec.options) && !('size' in dtSpec.options), '옛 옵션 이름은 없다(쪽당 개수는 pageSize 하나)');
+  assert.deepEqual(dtSpec.options.pageSize, { attr: 'data-size', number: true }, '쪽당 개수의 처음 값은 뿌리 data-size 에서 읽는다');
+  // 옵션 search·pageSize 는 처음 값(마크업의 검색 칸 value·뿌리 data-size)
   const o = dtSpec.create({ name: 'datatable', options: { search: ' 관리 ', pageSize: '10' }, ids: {}, items: dtItems() });
   assert.deepEqual([o.getState().q, o.getState().text, o.getState().size], ['관리', ' 관리 ', 10]);
   const m = dtMake();
@@ -1445,6 +1446,25 @@ test('DataTable 제어 값 search·pageSize: 적용될 때 요청만, 거부하�
   assert.deepEqual(said(fx), ['쪽당 20개']);
   m.send({ type: '$control', name: 'pageSize', value: '20' });
   assert.deepEqual(m.takeEffects(), [], '같은 값은 아무 일도 없다');
+});
+
+test('DataTable defaultPageSize: 행을 받기 전에 맞춘 쪽당 개수는 마크업 data-size 와 같다(page 사건·알림 없음). 받은 뒤 바꾸면 알린다', () => {
+  for (const mode of ['', 'server']) {
+    const m = dtSpec.create({ name: 'datatable', options: { mode, total: 37 }, ids: {}, items: dtItems() });
+    m.connect();
+    m.takeEffects();
+    m.send({ type: '$control', name: 'pageSize', value: 5 });
+    let fx = m.takeEffects();
+    assert.equal(m.getState().size, 5);
+    assert.deepEqual(said(fx), [], `${mode || 'client'}: 처음 맞추기는 읽어 주지 않는다`);
+    assert.ok(!fx.some(f => f.name === 'cherrie-datatable:page'), `${mode || 'client'}: 처음 맞추기는 새 쪽을 청하지 않는다`);
+    m.send({ type: 'rows', rows: dtRows(12) });
+    m.takeEffects();
+    m.send({ type: '$control', name: 'pageSize', value: 10 });
+    fx = m.takeEffects();
+    assert.deepEqual(said(fx), ['쪽당 10개'], `${mode || 'client'}: 받은 뒤에는 읽어 준다`);
+    assert.equal(fx.some(f => f.name === 'cherrie-datatable:page'), mode === 'server', '서버 모드만 새 쪽을 청한다');
+  }
 });
 
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);

@@ -7,7 +7,8 @@
    알림 칸 글은 옛 스크립트처럼 비웠다가 30ms 뒤에 적는다. 검색은 친 뒤 150ms 를 기다린다(Enter 는 바로).
    제어 값(요청-승인): sort("name"·"-name"·""), selected·expanded(행 key 배열, 같은 내용이면 같은 참조), page(수),
    search(적용된 검색어. 앞뒤 빈칸을 뗀 글자. 칸에 치는 글자는 150ms 뒤 적용될 때 요청이 된다), pageSize(쪽당 개수).
-   옵션 search·pageSize 는 제어 값과 이름이 같아 prop 이 아니라 마크업(검색 칸·쪽당 개수 select 의 value)에서만 읽는다. */
+   옵션 search·pageSize 는 제어 값과 이름이 같아 prop 이 아니라 마크업(검색 칸 value, 뿌리 data-size)에서만 읽는다.
+   쪽당 개수의 공개 prop 은 제어 값 pageSize·defaultPageSize 하나다. data-size 는 그 처음 값을 마크업에서 읽는 자리일 뿐이다. */
 
 import { createMachine, bundle, flag, ariaBool, ref } from "./machine.js";
 
@@ -122,8 +123,7 @@ export const datatable = {
   },
   options: {
     mode: { attr: "data-mode", default: "" },
-    size: { attr: "data-size", number: true },
-    pageSize: { part: "size", prop: "value", number: true },
+    pageSize: { attr: "data-size", number: true },
     total: { attr: "data-total", number: true },
     rowOpen: { attr: "data-row-open", present: true },
     search: { part: "search", prop: "value", default: "" }
@@ -283,7 +283,7 @@ function createDataTable(init) {
     selects: rowPartsOf(items.select), expands: rowPartsOf(items.expand), pages: pagesOf(items.page), actions: actionsOf(items.action),
     sort: first ? { key: first.col, dir: /** @type {SortDir} */ (first.dir) } : { key: null, dir: "none" }, sortSeen: heads.length > 0,
     text: query, q: query.trim(), filters, filtersSeen: filterItems.length > 0,
-    page: 1, size: Math.max(1, num(o.size, num(o.pageSize, 20))), loading: false,
+    page: 1, size: Math.max(1, num(o.pageSize, 20)), loading: false,
     selected: EMPTY, expanded: EMPTY, focusKey: null, current: null,
     order: EMPTY, total: 0, pageCount: 1, keys: EMPTY,
     viewSeq: 0, viewPart: "all", viewReason: "", bulkEver: false
@@ -526,6 +526,8 @@ function createDataTable(init) {
         const size = Math.max(1, num(e.value, s.size));
         if (size === s.size) return s;
         let n = derive({ ...s, size, page: 1 });
+        // 행을 받기 전(처음 맞추는 defaultPageSize·pageSize)은 마크업 data-size 로 준 처음 값과 같다: 새 쪽을 청하지도, 읽어 주지도 않는다
+        if (!s.ready) return redraw(n, "all", "size");
         if (s.server) {
           n = redraw(n, "foot", "size");
           emit(fx, "page", { page: 1, size: n.size });

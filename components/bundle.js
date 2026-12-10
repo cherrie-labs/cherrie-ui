@@ -297,7 +297,8 @@ const Cherrie = (() => {
     if (bottom !== el.hasAttribute("data-overflow-bottom")) el.toggleAttribute("data-overflow-bottom", bottom);
   }
   function watchOverflow(el) {
-    if (!el || overflowWatched.has(el)) return;
+    // 헤드리스 넘침 명세(React·Vue 의 Table.Wrap 등)가 맡은 칸은 그쪽이 표시를 단다
+    if (!el || overflowWatched.has(el) || el.hasAttribute("data-overflow-headless")) return;
     overflowWatched.add(el);
     if (el.matches(".cherrie-diagram__scroll") && !el.closest(".cherrie-mermaid")) {
       const fig = el.parentElement;

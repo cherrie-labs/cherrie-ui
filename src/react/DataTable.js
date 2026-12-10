@@ -194,7 +194,7 @@ const DataTableLive = React.forwardRef(function DataTableLive({ className, child
 });
 DataTableLive.displayName = "DataTable.Live";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(mode, size, pageSize, total, rowOpen, search)·제어 값(sort, selected, expanded, search, pageSize, page)·on<사건> 을 prop 으로 받는다 */
+/** 공급자. DOM 을 그리지 않는다. 옵션(mode, pageSize, total, rowOpen, search)·제어 값(sort, selected, expanded, search, pageSize, page)·on<사건> 을 prop 으로 받는다 */
 export function DataTable(props) {
   return h(H, props);
 }
