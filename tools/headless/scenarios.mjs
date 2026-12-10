@@ -162,7 +162,11 @@ export function observe() {
         tips: [...document.querySelectorAll('[role="tooltip"], .cherrie-tooltip')].filter(live).map(t => {
           const a = t.parentElement;
           const trigger = a && a.querySelector('button, a[href]');
-          return `${t.id}|${trigger ? trigger.getAttribute('aria-describedby') : ''}|${a && a.hasAttribute('data-dismissed') ? 'dismissed' : ''}`;
+          // 스크립트가 지은 id(옛 cherrie-tip-1·2·3…, 헤드리스는 36진 고유 번호)는 숫자를 보지 않고, 단추가 그 말풍선을 가리키는지만 본다
+          const ids = trigger ? (trigger.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean) : [];
+          const linked = !!t.id && ids.includes(t.id);
+          const own = /^cherrie-tip-/.test(t.id) ? 'auto' : t.id;
+          return `${own}|${linked ? 'linked' : `unlinked:${ids.join(' ')}`}|${a && a.hasAttribute('data-dismissed') ? 'dismissed' : ''}`;
         }),
         banners: [...document.querySelectorAll('[data-cherrie="banner"]')].map((b, i) => `${b.id || i}:${b.hidden ? 'hidden' : 'shown'}${b.hasAttribute('data-closing') ? '+closing' : ''}`),
         // 보이는지(checkVisibility·높이)와 영역이 든 곳(모달 id, 없으면 body). 닫힌 dialog 안에 남은 토스트는 hidden 이다

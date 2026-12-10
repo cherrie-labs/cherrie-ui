@@ -9533,7 +9533,11 @@ window.Cherrie = Cherrie;
     b.setAttribute("data-cherrie-part", part);
     b.appendChild(Cherrie.icon(icon));
     anchor.appendChild(b);
-    anchor.appendChild(mk("span", "cherrie-tooltip", label));
+    // 말풍선은 role="tooltip" 으로 짓는다(Tooltip README 의 마크업). 헤드리스 Tooltip 은 이 role 로 말풍선을 찾는다.
+    // 없으면 단추의 aria-describedby 가 없는 id 를 가리킨다
+    const tip = mk("span", "cherrie-tooltip", label);
+    tip.setAttribute("role", "tooltip");
+    anchor.appendChild(tip);
     return { anchor, button: b };
   }
 
