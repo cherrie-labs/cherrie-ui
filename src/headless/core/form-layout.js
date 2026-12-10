@@ -2,7 +2,7 @@
    마크업: <form data-cherrie="form-layout"> 안에 role="alert" tabindex="-1" hidden 인 요약 상자. 상자 안에 제목(목록 바로 앞 요소)과 목록(ul).
    showSummary([{ id, message }]) 가 목록을 채우고(칸이 화면에 놓인 순서로) 제목에 개수를 적고 상자를 보이며 초점을 상자로 옮긴다.
    hideSummary() 로 숨긴다. 칸의 순서는 폼 안 입력 칸(control)을 읽은 차례(문서 순서)로 정한다. 폼에 없는 id 는 맨 뒤.
-   링크를 누르면 효과 reveal(block center) + focus(preventScroll). 폼에 없는 id 의 링크는 브라우저 기본 이동에 맡긴다.
+   링크를 누르면 효과 scroll-into-view(block center, 담는 칸 없음) + focus(preventScroll). 폼에 없는 id 의 링크는 브라우저 기본 이동에 맡긴다.
    목록·제목은 한 번이라도 showSummary 를 부르기 전에는 건드리지 않는다(작성자가 서버에서 그린 요약을 지우지 않는다). */
 
 import { createMachine, bundle, flag, ref } from "./machine.js";
@@ -54,7 +54,7 @@ export function createFormLayout(init) {
         return s.shown ? { ...s, shown: false } : s;
       case "go":
         // 칸으로: 가운데로 스크롤하고(움직임 줄이기면 바로) 초점을 둔다. 초점이 스크롤을 다시 하지 않게 preventScroll
-        fx.push({ type: "reveal", target: ref("root", /** @type {string} */ (e.id)), block: "center" });
+        fx.push({ type: "scroll-into-view", target: ref("root", /** @type {string} */ (e.id)), block: "center" });
         fx.push({ type: "focus", target: ref("root", /** @type {string} */ (e.id)), preventScroll: true });
         return s;
       default:

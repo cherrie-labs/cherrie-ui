@@ -1877,7 +1877,7 @@ window.Cherrie = Cherrie;
       const detail = isRange() ? { start: st.start, end: st.end, complete: !!(st.start && st.end) } : { value: st.value };
       if (extra) for (const k in extra) detail[k] = extra[k];
       o.onChange && o.onChange(detail);
-      el.dispatchEvent(new CustomEvent("cherrie-calendar:change", { bubbles: true, detail })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ el.dispatchEvent(new CustomEvent("calendar:change", { bubbles: true, detail }));
+      el.dispatchEvent(new CustomEvent("cherrie-calendar:change", { bubbles: true, detail }));
     }
 
     function goToMonth(d, dir) {
@@ -5644,7 +5644,7 @@ window.Cherrie = Cherrie;
     }
     function emit() {
       hidden.dispatchEvent(new Event("change", { bubbles: true }));
-      host.dispatchEvent(new CustomEvent("cherrie-date-input:change", { bubbles: true, detail: { value, date: value ? U.parseISO(value) : null } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ host.dispatchEvent(new CustomEvent("date-input:change", { bubbles: true, detail: { value, date: value ? U.parseISO(value) : null } }));
+      host.dispatchEvent(new CustomEvent("cherrie-date-input:change", { bubbles: true, detail: { value, date: value ? U.parseISO(value) : null } }));
     }
     function set(iso, notify) {
       const changed = iso !== value;
@@ -5968,7 +5968,7 @@ window.Cherrie = Cherrie;
     }
     function emit() {
       hiddenS.dispatchEvent(new Event("change", { bubbles: true }));
-      host.dispatchEvent(new CustomEvent("cherrie-date-range-input:change", { bubbles: true, detail: { start: value.start, end: value.end } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ host.dispatchEvent(new CustomEvent("date-range-input:change", { bubbles: true, detail: { start: value.start, end: value.end } }));
+      host.dispatchEvent(new CustomEvent("cherrie-date-range-input:change", { bubbles: true, detail: { start: value.start, end: value.end } }));
     }
     function setValue(s, e, notify) {
       let swapped = false;
@@ -6305,7 +6305,7 @@ window.Cherrie = Cherrie;
       if (v !== value) {
         value = v;
         hidden.dispatchEvent(new Event("change", { bubbles: true }));
-        host.dispatchEvent(new CustomEvent("cherrie-datetime-input:change", { bubbles: true, detail: { value: v } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ host.dispatchEvent(new CustomEvent("datetime-input:change", { bubbles: true, detail: { value: v } }));
+        host.dispatchEvent(new CustomEvent("cherrie-datetime-input:change", { bubbles: true, detail: { value: v } }));
       }
     }
     function onChild(e) { if (e.target !== host) combine(); }
@@ -12278,7 +12278,7 @@ window.Cherrie = Cherrie;
     }
     function emit() {
       hidden.dispatchEvent(new Event("change", { bubbles: true }));
-      host.dispatchEvent(new CustomEvent("cherrie-time-input:change", { bubbles: true, detail: { value } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ host.dispatchEvent(new CustomEvent("time-input:change", { bubbles: true, detail: { value } }));
+      host.dispatchEvent(new CustomEvent("cherrie-time-input:change", { bubbles: true, detail: { value } }));
     }
     function set(hhmm, notify) {
       const changed = hhmm !== value;

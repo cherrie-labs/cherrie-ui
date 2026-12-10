@@ -90,12 +90,12 @@ export function coreTests({ test }) {
     assert.equal(grid.attrs['data-pane-month'], '2026-10');
   });
 
-  test('Calendar: 날을 누르면 값이 바뀌고 change(새 이름·옛 이름)를 낸다. 꺼진 날은 무시', () => {
+  test('Calendar: 날을 누르면 값이 바뀌고 change(cherrie- 이름만)를 낸다. 꺼진 날은 무시', () => {
     const m = make({ min: '2026-10-08' });
     btn(m, '2026-10-12').on.click(ev());
     const fx = m.takeEffects();
     const emits = fx.filter(f => f.type === 'emit');
-    assert.deepEqual(emits.map(f => f.name), ['cherrie-calendar:change', 'calendar:change']);
+    assert.deepEqual(emits.map(f => f.name), ['cherrie-calendar:change']);
     assert.deepEqual(emits[0].detail, { value: '2026-10-12' });
     assert.equal(m.api.getValue(), '2026-10-12');
     btn(m, '2026-10-03').on.click(ev());

@@ -195,8 +195,6 @@ export function createDateInput(init) {
     fx.push({ type: "emit", target: ref("hidden"), name: "change", native: true });
     const detail = { value: v, date: v ? U.parseISO(v) : null };
     fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail });
-    // 옛 이름도 보낸다(옛 스크립트와 같다. 저장소 안 사용처를 다 옮기면 뺀다)
-    fx.push({ type: "emit", target: ref("root"), name: `${init.name}:change`, detail });
   }
 
   /** 오류 문장을 바꾼다. 새로 보일 때 칸 틀을 흔든다. 같은 문장을 입력 칸의 setCustomValidity 에도 건다 */

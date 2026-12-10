@@ -80,7 +80,7 @@
     }
     function emit() {
       hidden.dispatchEvent(new Event("change", { bubbles: true }));
-      host.dispatchEvent(new CustomEvent("cherrie-time-input:change", { bubbles: true, detail: { value } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ host.dispatchEvent(new CustomEvent("time-input:change", { bubbles: true, detail: { value } }));
+      host.dispatchEvent(new CustomEvent("cherrie-time-input:change", { bubbles: true, detail: { value } }));
     }
     function set(hhmm, notify) {
       const changed = hhmm !== value;

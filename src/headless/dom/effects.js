@@ -138,12 +138,22 @@ export function createEffectRunner(io) {
         return;
       }
       case "scroll-into-view": {
-        const n = one(fx.target), list = one(fx.container);
-        if (!n || !list) return;
+        const n = one(fx.target);
+        if (!n) return;
+        const block = fx.block || "nearest";
+        // 담는 칸이 없으면 브라우저에 맡긴다(창·조상 스크롤 모두). 움직임 줄이기면 바로 간다
+        if (!fx.container) {
+          n.scrollIntoView({ block, behavior: reducedMotion(n) ? "auto" : "smooth" });
+          return;
+        }
+        const list = one(fx.container);
+        if (!list) return;
         const m = fx.margin || 0;
-        if (fx.center) { list.scrollTop = Math.max(0, n.offsetTop - list.clientHeight / 2 + n.offsetHeight / 2); return; }
         const top = n.offsetTop, bottom = top + n.offsetHeight;
-        if (top < list.scrollTop) list.scrollTop = top - m;
+        if (block === "center") list.scrollTop = Math.max(0, top - list.clientHeight / 2 + n.offsetHeight / 2);
+        else if (block === "start") list.scrollTop = Math.max(0, top - m);
+        else if (block === "end") list.scrollTop = Math.max(0, bottom - list.clientHeight + m);
+        else if (top < list.scrollTop) list.scrollTop = top - m;
         else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight + m;
         return;
       }
@@ -234,11 +244,6 @@ export function createEffectRunner(io) {
       case "cancel-media":
         stopMedia(fx.id);
         return;
-      case "reveal": {
-        const el = one(fx.target);
-        if (el) el.scrollIntoView({ block: fx.block || "nearest", behavior: reducedMotion(el) ? "auto" : "smooth" });
-        return;
-      }
       default:
         // 모르는 효과는 조용히 넘기지 않는다: 코어와 실행기의 판이 어긋났다는 뜻이다
         throw new Error(`Cherrie headless: 모르는 효과 ${/** @type {any} */ (fx).type}`);

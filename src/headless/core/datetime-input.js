@@ -110,8 +110,6 @@ export function createDatetimeInput(init) {
   function emitChange(fx, value) {
     fx.push({ type: "emit", target: ref("hidden"), name: "change", native: true });
     fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value } });
-    // 옛 이름도 보낸다(옛 스크립트와 같다. 저장소 안 사용처를 다 옮기면 뺀다)
-    fx.push({ type: "emit", target: ref("root"), name: `${init.name}:change`, detail: { value } });
   }
 
   function withError(prev, next, fx) {

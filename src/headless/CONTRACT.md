@@ -114,7 +114,7 @@ interface Machine {
 - `idBase`는 코어가 짓는 이름(대화상자 쌓임 id, 메뉴·목록 상자 id, anchor 이름)의 접두다. 있으면 모듈 전역 번호 대신 `<idBase>-<이름>`으로 짓는다. 서버에서 그린 HTML과 수화한 것이 같은 이름이어야 하는 React 연결 층이 `useId()`로 지어 준다. 바닐라는 주지 않는다. CSS 이름에 들어가므로 영문자·숫자·`-`·`_`만 쓴다.
 - 연결 층은 뿌리의 이름이 바뀌면 `{ type: "$label", label }`을 보낸다. React는 제목이 그려진 뒤에야 이름을 알기 때문이다(서랍 쌓임의 「← 아래 단 제목」이 쓴다).
 - `shared(key, make)`는 연결 층 하나(바닐라 `start()` 한 번, React Provider 하나)가 나눠 주는 공유 저장소다. 부품끼리 나누는 기록은 모듈 전역이 아니라 여기에 둔다. 지금 쓰는 키는 서랍 쌓임 `"cherrie:drawer-stack"` 하나다. 주지 않으면 기계 하나만의 저장소를 쓴다.
-- `create`는 바깥을 건드리지 않는다. 공유 저장소 구독은 `connect()`에서 한다. 연결 층은 붙일 때(바닐라 mount, React `useEffect`) 부르고, 뗄 때 돌려받은 함수를 부른다. 그 함수는 여러 번 불러도 한 번만 돈다. 만들고 버린 기계(React StrictMode)는 아무것도 구독하지 않는다.
+- `create`는 바깥을 건드리지 않는다. 공유 저장소 구독은 `connect()`에서 한다. 연결 층은 붙일 때(바닐라 mount, React `useEffect`) 부르고, 뗄 때 돌려받은 함수를 부른다. 그 함수는 여러 번 불러도 한 번만 돈다. 만들고 버린 기계(React StrictMode)는 아무것도 구독하지 않는다. 명세가 `createMachine`에 `mount: true`를 주면 `connect()`가 사건 `{ type: "$mount" }`를 한 번 보낸다. 붙은 뒤에야 할 일(처음 `change` 알림, 타이머 시작)을 여기서 한다. 만들고 버린 기계는 받지 않는다(OtpInput·TagInput·FileUpload).
 - 제어 값은 요청-승인이다. 연결 층이 `{ type: "$controlled", name, on: true }`로 「바깥이 이 값을 쥔다」고 알리면, 그 값을 바꾸는 사용자 조작(여는 단추, 닫기, Esc, 바깥 누르기, 고르기)은 상태도 효과도 바꾸지 않고 요청 `{ name, value }`만 쌓는다. 연결 층은 `takeRequests()`로 꺼내 `on<이름>Change(value)`를 부르고, 부모가 값을 바꾸면 `{ type: "$control", name, value }`로 보낸다. `$` 사건과 명세가 `facts`로 적은 사건(대화상자의 `native-close`, 메뉴 popover의 `toggle`)은 브라우저가 이미 한 일이라 관문을 지나지 않는다. 이때 연결 층이 부모에게 알리고, 부모가 받아들이지 않으면 부모 값으로 되돌린다. `ControlSpec.keep`이 있는 값(Combobox `value`·`open`)은 전이를 통째로 버리지 않고 그 값만 되돌린다(치는 글자는 남는다). `ControlSpec.normalize`는 바깥 값을 코어 꼴로 바꾼다(Combobox `value`의 `null`은 「값 없음」 `""`, 숫자는 글자).
 - `props()`·`children()`은 상태만 읽는다. 쌓임 자리처럼 바깥에서 온 값은 사건(`stack`)으로 상태에 담은 뒤 읽는다.
 - `destroy`는 여러 번 불러도 된다. 남은 연결도 끊는다.
@@ -208,7 +208,8 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | `show-modal`, `close-modal` | `<dialog>`의 `showModal()`·`close()` |
 | `show-popover`, `hide-popover` | `showPopover()`·`hidePopover()` |
 | `exit` | CSS 나가는 움직임의 `animationend`(없으면 600ms, 움직임 줄이기면 바로)를 기다렸다가 `then`을 코어에 보낸다 |
-| `scroll-top`, `scroll-into-view` | 스크롤 맞추기 |
+| `scroll-top` | 담는 칸을 맨 위로 |
+| `scroll-into-view` | 대상이 보이게 스크롤한다. `container`가 있으면 그 칸의 `scrollTop`만 맞추고(`block` 기본 `nearest`, `margin`만큼 띄운다), 없으면 브라우저 `scrollIntoView`에 맡긴다(움직임 줄이기면 바로). `block`은 `nearest`·`center`·`start`·`end` |
 | `position` | anchor positioning이 없는 브라우저에서만 기준 요소 아래(자리가 없으면 위)에 둔다 |
 | `announce` | 알림 칸의 글자를 비웠다가 다시 적는다(같은 문장도 다시 읽힌다) |
 | `emit` | 이벤트를 낸다(`native`면 `Event`, 아니면 `CustomEvent`). `cancelable`이면 막혔을 때 `otherwise`, 아니면 `then`을 보낸다. `detail`의 최상위 `Ref`는 요소로 바꾼다 |
@@ -217,7 +218,6 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | `replay` | 한 번 도는 움직임(오류 흔들림)을 다시 돌린다. `attr`를 지웠다가 다시 달고 `animationend`에 지운다. 움직임 줄이기면 달지 않는다 |
 | `select` | 입력 칸의 글자를 모두 고른다 |
 | `pick` | 요소를 누른다(숨긴 파일 칸의 고르기 창) |
-| `reveal` | 요소가 보이게 스크롤한다(움직임 줄이기면 바로) |
 | `fill` | 사용자가 친 것처럼 칸에 글자를 넣는다(value를 바꾸고 `input`·`change`를 낸다). 묶음 부품(DateTimeInput)이 품은 다른 부품의 칸을 바꿀 때 |
 | `media`, `cancel-media` | 미디어 쿼리를 지켜본다. 붙일 때와 바뀔 때마다 `{ type: event, matches }`를 보낸다(기간 칸의 두 달 달력, 1024px) |
 
@@ -254,7 +254,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 2단계 검토 반영 | Dialog 부위 `cancel` 추가. alertdialog의 첫 초점이 「발의 첫 닫는 단추」에서 「`data-autofocus` → `cancel` 부위 → 상자 자체」로 바뀜 | 위험 확인 대화상자의 취소 단추에 `data-cherrie-part="cancel"`을 단다. 없으면 초점이 상자로 간다 |
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
-| 7단계 input | 이벤트 이름 `change`·`paste`·`submit`·`pointer*`·`drag*`·`drop`·`composition*`, `NeutralEvent`의 `keyCode`·수정 키, `EventInfo`의 `checked`·`text`·`files`·`noValidate`(`dom/facts.js`), 효과 `validity`·`replay`·`select`·`pick`·`reveal`, 찾기 `closest`, `scroll-into-view`의 `center`, `NeutralEvent.button`, `ControlSpec.type`의 `"number"`(값 없음은 `null`). F1(날짜): `Ref.key`의 속성 선택자(`[`로 시작), 효과 `media`·`cancel-media`·`fill`, 한 요소를 여럿이 맡을 때 `aria-invalid`는 한 쪽이라도 `"true"`면 `"true"`(바닐라 연결 층). F4(파일·폼): `ReadSpec.child`·`prop` 점 경로, `PartSpec.live`와 `EventInfo.items`·`targetKey`, `PropBundle.capture`, `NeutralEvent.stopImmediatePropagation`, `GenerateSpec.each`·`Placement.closest`, `Machine.children(part, key)`, `emit` detail 의 Ref 배열, `replay`의 `closest` | 연결 층은 새 이벤트를 프레임워크 꼴로 단다(React는 `change`를 요소에 직접). 효과 실행기는 새 효과를 한다. F4: 바닐라는 `capture` 이벤트를 잡기 단계로 달고 `each` 부위를 항목마다 만든다. React는 `capture`를 `on…Capture`로 단다(`each` 부위는 그리지 않는다) |
+| 7단계 input | 이벤트 이름 `change`·`paste`·`submit`·`pointer*`·`drag*`·`drop`·`composition*`, `NeutralEvent`의 `keyCode`·수정 키, `EventInfo`의 `checked`·`text`·`files`·`noValidate`(`dom/facts.js`), 효과 `validity`·`replay`·`select`·`pick`, 찾기 `closest`, `scroll-into-view`의 `block`과 `container` 생략(옛 `reveal` 효과와 `center`를 이 하나로 합침), `NeutralEvent.button`, `ControlSpec.type`의 `"number"`(값 없음은 `null`). F1(날짜): `Ref.key`의 속성 선택자(`[`로 시작), 효과 `media`·`cancel-media`·`fill`, 한 요소를 여럿이 맡을 때 `aria-invalid`는 한 쪽이라도 `"true"`면 `"true"`(바닐라 연결 층). F4(파일·폼): `ReadSpec.child`·`prop` 점 경로, `PartSpec.live`와 `EventInfo.items`·`targetKey`, `PropBundle.capture`, `NeutralEvent.stopImmediatePropagation`, `GenerateSpec.each`·`Placement.closest`, `Machine.children(part, key)`, `emit` detail 의 Ref 배열, `replay`의 `closest`, `createMachine`의 `mount`와 사건 `$mount` | 연결 층은 새 이벤트를 프레임워크 꼴로 단다(React는 `change`를 요소에 직접). 효과 실행기는 새 효과를 한다. F4: 바닐라는 `capture` 이벤트를 잡기 단계로 달고 `each` 부위를 항목마다 만든다. React는 `capture`를 `on…Capture`로 단다(`each` 부위는 그리지 않는다) |
 | 7단계 input(React·Vue 견주기 F4) | 공급자 prop `defaultItems`(`{ 부위: 항목[] }`, `dom/instance.js`가 `MachineInit.items`로 넘긴다). React·Vue 연결 층이 `GenerateSpec.each` 부위를 항목 요소 바로 뒤에 그린다(조상 `closest` 자리에는 끼우지 못한다). Vue 연결 층도 `PropBundle.capture`를 `on…Capture`로 단다 | 코어가 목록을 그리는 부위의 처음 항목(Upload 의 처음 행)은 마크업 대신 `defaultItems`로 준다. 오류 칸을 묶음(`[data-cherrie-part=field]`) 끝에 두려면 칸을 묶음의 마지막 자식으로 둔다(바닐라와 같은 자리가 된다) |
 
 ## 요소를 그리는 연결 층(React·Vue)

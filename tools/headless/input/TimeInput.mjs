@@ -75,7 +75,7 @@ export function coreTests({ test }) {
     m.props('input').on.click(ev(), info());
     let fx = m.takeEffects();
     assert.deepEqual(fx.map(f => f.type), ['show-popover', 'position', 'scroll-into-view']);
-    assert.equal(fx[2].center, true);
+    assert.equal(fx[2].block, 'center');
     const list = () => m.children('pop')[0].children;
     assert.equal(list().length, 19);
     assert.equal(list().find(o => o.attrs['data-highlighted']).attrs['data-value'], '14:00');
@@ -88,7 +88,7 @@ export function coreTests({ test }) {
     m.props('input').on.keydown(e, info());
     assert.equal(e.prevented, true);
     fx = m.takeEffects();
-    assert.deepEqual(fx.filter(f => f.type === 'emit').map(f => f.name), ['change', 'cherrie-time-input:change', 'time-input:change']);
+    assert.deepEqual(fx.filter(f => f.type === 'emit').map(f => f.name), ['change', 'cherrie-time-input:change']);
     assert.deepEqual(fx.slice(-2).map(f => f.type), ['hide-popover', 'focus']);
     assert.equal(m.getState().value, '12:30');
     assert.equal(m.props('input').attrs.value, '12:30');

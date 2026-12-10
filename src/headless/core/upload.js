@@ -128,7 +128,7 @@ export function createUpload(init) {
   /** @param {UploadState} s */
   function transition(s, e, fx) {
     switch (e.type) {
-      case "sync":
+      case "$mount":
         return validity(s, fx);
       case "drag-enter":
         return { ...s, depth: s.depth + 1 };
@@ -242,7 +242,7 @@ export function createUpload(init) {
     props,
     children: (s, part, send) => (part === "list" ? s.rows.map(r => rowNode(r, send)) : undefined),
     // 붙을 때 필수 검사를 한 번 건다(옛 스크립트는 붙일 때 syncValidity)
-    onConnect: send => { send({ type: "sync" }); return () => {}; },
+    mount: true,
     api: (send, get) => ({
       /** 행의 진행률(0~1). row 는 행 요소(cherrie-upload:files 의 rows)나 그 id */
       progress: (row, fraction) => send({ type: "progress", id: rowId(row), fraction }),

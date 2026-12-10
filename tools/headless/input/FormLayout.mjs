@@ -58,7 +58,7 @@ export function coreTests(t) {
     a1.on.click(e1, info());
     assert.equal(e1.prevented, true);
     const fx = m.takeEffects();
-    assert.deepEqual(types(fx), ['reveal', 'focus']);
+    assert.deepEqual(types(fx), ['scroll-into-view', 'focus']);
     assert.equal(fx[0].block, 'center');
     assert.deepEqual(fx[1], { type: 'focus', target: { $part: 'root', key: 'fl-name' }, preventScroll: true });
     const e2 = ev();

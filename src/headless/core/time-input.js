@@ -158,8 +158,6 @@ export function createTimeInput(init) {
   function emitChange(fx, value) {
     fx.push({ type: "emit", target: ref("hidden"), name: "change", native: true });
     fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value } });
-    // 옛 이름도 보낸다(옛 스크립트와 같다. 저장소 안 사용처를 다 옮기면 뺀다)
-    fx.push({ type: "emit", target: ref("root"), name: `${init.name}:change`, detail: { value } });
   }
 
   /** 오류 문장을 바꾼다. 새로 보일 때 칸 틀을 흔든다. 같은 문장을 입력 칸의 setCustomValidity 에도 건다 */
@@ -202,7 +200,7 @@ export function createTimeInput(init) {
     fx.push({ type: "show-popover", target: ref("pop") });
     fx.push({ type: "position", target: ref("pop"), anchor: ref("box") });
     const list = slots(s);
-    if (i >= 0) fx.push({ type: "scroll-into-view", target: ref("pop", optionId(list[i])), container: ref("pop", listId), center: true });
+    if (i >= 0) fx.push({ type: "scroll-into-view", target: ref("pop", optionId(list[i])), container: ref("pop", listId), block: "center" });
     return { ...s, open: true, active: i };
   }
 

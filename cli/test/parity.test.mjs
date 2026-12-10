@@ -34,6 +34,7 @@ const EDGE = [
   "@theme {\n  --font-sans: Inter;\n  --radius-md: 4px;\n  --scale-large: 2;\n}\n.a { font-family: var(--font-sans); border-radius: var(--radius-md); color: var(--text); transform: scale(var(--scale-large)); }",
   "@theme inline { --color-surface: var(--surface); } .b { color: var(--surface); }",
   "--ui-anchor-x `--type-${n}-size` '--font-' + k 한ui-btn ui-mine",
+  'on("time-input:change") on("datetime-input:change") 한date-range-input:change cherrie-time-input:change time-input:changed',
 ];
 
 function corpus() {

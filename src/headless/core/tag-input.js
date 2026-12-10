@@ -493,7 +493,7 @@ export function createTagInput(init) {
     transition,
     props,
     children,
-    onConnect: send => { send({ type: "$mount" }); return () => {}; },
+    mount: true,
     api: (send, get) => ({
       getValue: () => get().values.slice(),
       setValue: arr => send({ type: "set-value", value: arr || [], reset: true }),

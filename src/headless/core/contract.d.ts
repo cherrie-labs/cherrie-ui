@@ -147,8 +147,12 @@ export type Effect =
   /** 나가는 움직임(CSS animation)이 끝나기를 기다렸다가 then 을 코어에 보낸다. 움직임 줄이기면 바로 보낸다 */
   | { type: "exit"; target: Ref; then: MachineEvent }
   | { type: "scroll-top"; target: Ref }
-  /** center 면 target 을 container 가운데로 둔다(시각 목록을 열 때). 계약 변경(0.2 7단계 input) */
-  | { type: "scroll-into-view"; target: Ref; container: Ref; margin?: number; center?: boolean }
+  /**
+   * target 이 보이게 스크롤한다. container 가 있으면 그 칸의 scrollTop 만 맞추고(block 기본 nearest, margin 만큼 띄운다),
+   * 없으면 브라우저 scrollIntoView 에 맡긴다(움직임 줄이기가 아니면 부드럽게).
+   * block 과 container 생략은 계약 변경(0.2 7단계 input). 옛 reveal 효과와 center 를 이 하나로 합쳤다
+   */
+  | { type: "scroll-into-view"; target: Ref; container?: Ref; margin?: number; block?: "nearest" | "center" | "start" | "end" }
   /** anchor positioning 을 못 쓰는 브라우저에서만 target 을 anchor 아래(자리가 없으면 위)에 둔다 */
   | { type: "position"; target: Ref; anchor: Ref }
   /** 화면 낭독기 알림 칸의 글자를 비웠다가 다시 적는다(같은 문장도 다시 읽히게) */
@@ -174,8 +178,6 @@ export type Effect =
   | { type: "select"; target: Ref }
   /** 요소를 누른다(click()). 숨긴 파일 칸의 고르기 창을 연다 */
   | { type: "pick"; target: Ref }
-  /** 요소가 보이게 스크롤한다(scrollIntoView). 움직임 줄이기면 바로 간다 */
-  | { type: "reveal"; target: Ref; block?: "start" | "center" | "end" | "nearest" }
   /** 사용자가 친 것처럼 칸에 글자를 넣는다(value 를 바꾸고 input·change 를 낸다). 묶음 부품이 품은 다른 부품의 칸을 바꿀 때. 계약 변경(0.2 7단계 input) */
   | { type: "fill"; target: Ref; value: string }
   /** 미디어 쿼리를 지켜본다. 붙일 때와 바뀔 때마다 { type: event, matches } 를 보낸다. 같은 id 는 바꾼다 */
@@ -247,6 +249,8 @@ export interface Machine<S = unknown> {
    * 바깥(공유 저장소)을 구독한다. 연결 층은 붙일 때(바닐라 mount, React useEffect) 부르고, 뗄 때 돌려받은 함수를 부른다.
    * 만들기(create)는 바깥을 건드리지 않는다. 그래서 만들고 버린 기계(React StrictMode)는 새지 않는다.
    * 돌려받은 함수는 여러 번 불러도 한 번만 돈다. destroy 는 남은 연결을 모두 끊는다. 계약 변경(0.2 3단계 검토 반영)
+   * 명세가 createMachine 에 mount: true 를 주면 connect 가 사건 { type: "$mount" } 를 한 번 보낸다(붙은 뒤에 할 일: 처음 change 알림, 타이머 시작).
+   * $mount 는 $ 사건이라 제어 관문을 지나지 않는다. 계약 변경(0.2 7단계 input — OtpInput·TagInput·FileUpload)
    */
   connect(): () => void;
   destroy(): void;

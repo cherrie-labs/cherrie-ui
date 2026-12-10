@@ -91,7 +91,8 @@ export function coreTests({ test }) {
     assert.equal(dayBtn(m, '2026-10-17').attrs.tabindex, '0');
     dayBtn(m, '2026-10-20').on.click(ev());
     fx = m.takeEffects();
-    assert.deepEqual(fx.map(f => f.type), ['emit', 'emit', 'emit', 'hide-popover', 'focus']);
+    assert.deepEqual(fx.map(f => f.type), ['emit', 'emit', 'hide-popover', 'focus']);
+    assert.ok(!fx.some(f => f.name === 'date-input:change'), '접두 없는 옛 이름은 0.2 에서 뺐다');
     assert.equal(fx.find(f => f.name === 'cherrie-date-input:change').detail.value, '2026-10-20');
     assert.equal(fx.at(-1).target.$part, 'input');
     assert.equal(m.api.getValue(), '2026-10-20');

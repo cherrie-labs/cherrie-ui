@@ -144,7 +144,7 @@
     }
     function emit() {
       hiddenS.dispatchEvent(new Event("change", { bubbles: true }));
-      host.dispatchEvent(new CustomEvent("cherrie-date-range-input:change", { bubbles: true, detail: { start: value.start, end: value.end } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ host.dispatchEvent(new CustomEvent("date-range-input:change", { bubbles: true, detail: { start: value.start, end: value.end } }));
+      host.dispatchEvent(new CustomEvent("cherrie-date-range-input:change", { bubbles: true, detail: { start: value.start, end: value.end } }));
     }
     function setValue(s, e, notify) {
       let swapped = false;

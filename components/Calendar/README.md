@@ -30,7 +30,7 @@
 
 ## 행동
 
-- 날을 누르면 `cherrie-calendar:change`가 올라온다(옛 이름도 함께 오르고, 저장소 안 사용처를 다 옮기면 지운다)(`detail.value`, 기간은 `start`·`end`·`complete`).
+- 날을 누르면 `cherrie-calendar:change`가 올라온다(`detail.value`, 기간은 `start`·`end`·`complete`).
 - 기간은 시작을 고르고 마우스를 옮기면 범위가 미리 보인다. 끝이 시작보다 앞이면 자리를 바꾼다.
 - 키보드: 화살표 하루·일주, PageUp·PageDown 달, Shift와 함께 연, Home·End 주의 처음·끝, Enter 선택, Esc 연·월 보기에서 나오기.
 - 머리의 「2026년 10월」을 누르면 월 고르기, 다시 누르면 연 고르기가 열린다.

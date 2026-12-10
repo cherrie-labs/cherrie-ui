@@ -163,8 +163,6 @@ export function createDateRangeInput(init) {
     fx.push({ type: "emit", target: ref("hiddenStart"), name: "change", native: true });
     const detail = { start: s.start, end: s.end };
     fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail });
-    // 옛 이름도 보낸다(옛 스크립트와 같다. 저장소 안 사용처를 다 옮기면 뺀다)
-    fx.push({ type: "emit", target: ref("root"), name: `${init.name}:change`, detail });
   }
 
   /** 오류 문장을 바꾼다. 두 칸 모두 틀림으로 걸고, 새로 보일 때 칸 틀을 흔든다 */

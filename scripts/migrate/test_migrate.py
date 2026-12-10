@@ -209,6 +209,28 @@ class LayerAndGlobal(unittest.TestCase):
             self.assertEqual(run(s), s, s)
 
 
+class OldEventNames(unittest.TestCase):
+    """0.2 에서 뺀 접두 없는 옛 이벤트 이름(rules.json event)"""
+
+    def setUp(self):
+        self.rules = migrate.load_rules()
+
+    def conv(self, s):
+        return migrate.convert(s, self.rules)
+
+    def test_bare_names_get_prefix(self):
+        out, counts, _, _ = self.conv('el.addEventListener("time-input:change", f); on("datetime-input:change"); x.on(\'date-range-input:change\')')
+        self.assertEqual(out, 'el.addEventListener("cherrie-time-input:change", f); on("cherrie-datetime-input:change"); x.on(\'cherrie-date-range-input:change\')')
+        self.assertEqual(counts["event"], 3)
+
+    def test_prefixed_and_longer_names_stay(self):
+        for s in ["cherrie-time-input:change", "cherrie-datetime-input:change", "my-time-input:change", "time-input:changed", "a:time-input:change"]:
+            self.assertEqual(self.conv(s)[0], s, s)
+
+    def test_old_ui_prefix_becomes_cherrie_once(self):
+        self.assertEqual(self.conv('"ui-time-input:change"')[0], '"cherrie-time-input:change"')
+
+
 class Idempotent(unittest.TestCase):
     SAMPLE = ('<link rel="stylesheet" href="armatura.css"><div class="ui-dialog ui-btn--lg" data-ui="dialog" data-ui-open>'
               "<style>@layer armatura, product; .ui-dialog { color: var(--text); gap: var(--text-2); --_h: 1px; }"

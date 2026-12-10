@@ -55,7 +55,7 @@
     const U = Cherrie.dateUtil;
     Cherrie.dateRangeInput.get("dr-filter").setOptions({ max: U.toISO(U.today()) });
     const out = document.getElementById("dr-out");
-    document.getElementById("dr-filter").addEventListener("date-range-input:change", e => {
+    document.getElementById("dr-filter").addEventListener("cherrie-date-range-input:change", e => {
       const s = e.detail.start, t = e.detail.end;
       out.textContent = `폼 값: from=${s || ""} to=${t || ""}`;
     });

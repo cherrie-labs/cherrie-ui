@@ -1703,5 +1703,30 @@
    "to": "data-step",
    "note": "Stepper 루트의 숫자 값(data-current=\"2\")만 data-step 으로 바꾼다. aria-current 와 값 없는 data-current 는 건드리지 않는다."
   }
+ },
+ "event": {
+  "$comment": "접두 없는 옛 change 이벤트 이름(0.1 이 cherrie- 이름과 함께 보내던 것). 0.2 에서 뺐다. 이름 앞이 영문·숫자·_·-·: 가 아닐 때만 바꾼다. 그래서 이미 cherrie- 가 붙은 이름이나 더 긴 이름의 꼬리는 건드리지 않는다.",
+  "rename": [
+   {
+    "from": "calendar:change",
+    "to": "cherrie-calendar:change"
+   },
+   {
+    "from": "date-input:change",
+    "to": "cherrie-date-input:change"
+   },
+   {
+    "from": "date-range-input:change",
+    "to": "cherrie-date-range-input:change"
+   },
+   {
+    "from": "datetime-input:change",
+    "to": "cherrie-datetime-input:change"
+   },
+   {
+    "from": "time-input:change",
+    "to": "cherrie-time-input:change"
+   }
+  ]
  }
 }

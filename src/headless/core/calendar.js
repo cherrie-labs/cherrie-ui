@@ -583,8 +583,6 @@ function createCalendar(init) {
   function emit(s, fx) {
     const detail = calDetail(s.cal);
     fx.push({ type: "emit", target: ref(P), name: `cherrie-${init.name}:change`, detail });
-    // 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다)
-    fx.push({ type: "emit", target: ref(P), name: `${init.name}:change`, detail });
   }
 
   function transition(s, e, fx) {

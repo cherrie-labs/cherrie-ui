@@ -302,7 +302,7 @@ export function createOtp(init) {
     transition,
     props,
     children,
-    onConnect: send => { send({ type: "$mount" }); return () => {}; },
+    mount: true,
     api: (send, get) => ({
       getValue: () => value(get()),
       setError: msg => send({ type: "set-error", message: msg }),

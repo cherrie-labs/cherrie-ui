@@ -23,7 +23,7 @@
 ## 행동
 
 - 날짜와 시각이 모두 있어야 값이 생긴다. 하나만 있으면 숨은 입력은 빈 값이고, 필수일 때는 칸을 벗어나면 빈 쪽을 알린다.
-- 숨은 입력이 `data-name`으로 `2026-10-17T14:30`을 보낸다. `cherrie-datetime-input:change`(`detail.value`)가 올라온다(옛 이름도 함께 오르고, 저장소 안 사용처를 다 옮기면 지운다).
+- 숨은 입력이 `data-name`으로 `2026-10-17T14:30`을 보낸다. `cherrie-datetime-input:change`(`detail.value`)가 올라온다.
 - 시간대 줄은 `Intl`로 읽은 이 기기의 시간대다(「시간대: 한국 표준시(KST)」).
 - 명령형: `Cherrie.datetimeInput.get(el)`의 `setValue`·`getValue`·`setOptions`.
 - 날짜 칸과 시각 칸 모두 글자가 있으면 지우기(×)가 보인다(시각 칸의 ×는 `cherrie-datetime-input__clear`, 2026-12-06).
