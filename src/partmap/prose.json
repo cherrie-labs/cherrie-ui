@@ -1,0 +1,42 @@
+{
+  "component": "Prose",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "div",
+      "class": "cherrie-prose",
+      "variants": {
+        "size": {
+          "sm": "cherrie-prose--sm"
+        },
+        "nested": {
+          "true": "cherrie-prose--nested"
+        },
+        "raw": {
+          "true": "cherrie-prose--raw"
+        }
+      },
+      "note": "마크다운이 바꾼 HTML 이나 글 덩어리를 읽는 글 스타일로 감싼다"
+    },
+    "anchor": {
+      "name": "Anchor",
+      "tag": "a",
+      "class": "cherrie-prose__anchor",
+      "in": "root"
+    },
+    "titleNote": {
+      "name": "TitleNote",
+      "tag": "span",
+      "class": "cherrie-prose__title-note",
+      "in": "root",
+      "note": "따옴표 제목을 요소 뒤 「(설명)」 글자로 붙인다"
+    },
+    "scroll": {
+      "name": "Scroll",
+      "tag": "div",
+      "class": "cherrie-prose__scroll",
+      "in": "root"
+    }
+  }
+}

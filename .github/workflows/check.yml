@@ -61,6 +61,11 @@ jobs:
             echo "::endgroup::"
           done
           exit $status
+      # 부위 대응표가 디자인 CSS·코어와 맞는지, 코어 없는 부품의 클래스가 대응표에 빠지지 않았는지(브라우저 없이 node 로 돈다)
+      - name: 부위 대응표·헤드리스 코어 시험(브라우저 없이)
+        run: |
+          node tools/headless/test-partmap.mjs
+          node tools/headless/test-core.mjs
       - name: CLI 시험(끝에서 끝까지 포함)
         run: node --test cli/test/*.test.mjs
       - name: 패키지 꼴
@@ -110,4 +115,15 @@ jobs:
             node "$t" || { echo "::error::$t 실패"; status=1; }
             echo "::endgroup::"
           done
+          exit $status
+      # 스타일 입힌 React·Vue 부품: 타입(통과·반례), 서버 그리기, 코어 없는 부품이 미리보기와 같은 DOM인지(양성 대조 포함)
+      - name: tools/react 의존 설치
+        run: |
+          npm ci --prefix tools/react
+          npm ci --prefix tools/react/r18
+      - name: React·Vue 부품 시험(타입, 서버 그리기, 코어 없는 부품)
+        run: |
+          status=0
+          tools/react/node_modules/.bin/tsc -p tools/react/tsconfig.json || { echo "::error::tsc 실패"; status=1; }
+          node tools/react/test-react.mjs || { echo "::error::test-react 실패"; status=1; }
           exit $status

@@ -1,0 +1,25 @@
+{
+  "component": "AspectRatio",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "div",
+      "class": "cherrie-aspect",
+      "variants": {
+        "ratio": {
+          "1:1": "cherrie-aspect--1-1",
+          "4:3": "cherrie-aspect--4-3",
+          "16:9": "cherrie-aspect--16-9",
+          "21:9": "cherrie-aspect--21-9"
+        }
+      }
+    },
+    "placeholder": {
+      "name": "Placeholder",
+      "tag": "span",
+      "class": "cherrie-aspect__placeholder",
+      "in": "root"
+    }
+  }
+}

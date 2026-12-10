@@ -1,0 +1,47 @@
+{
+  "component": "Badge",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "span",
+      "class": "cherrie-badge",
+      "variants": {
+        "tone": {
+          "success": "cherrie-badge--success",
+          "warning": "cherrie-badge--warning",
+          "danger": "cherrie-badge--danger",
+          "info": "cherrie-badge--info",
+          "accent": "cherrie-badge--accent",
+          "later": "cherrie-badge--later"
+        },
+        "variant": {
+          "subtle": "cherrie-badge--subtle"
+        },
+        "count": {
+          "true": "cherrie-badge--count"
+        },
+        "ring": {
+          "true": "cherrie-badge--ring"
+        }
+      },
+      "wrapText": {
+        "part": "text",
+        "unless": "count"
+      },
+      "note": "글자 덩어리가 하나뿐이면 Badge.Text 로 감싼다(count 변형은 제외). 말줄임은 이 감싸개가 맡는다"
+    },
+    "dot": {
+      "name": "Dot",
+      "tag": "span",
+      "class": "cherrie-badge__dot",
+      "in": "root"
+    },
+    "text": {
+      "name": "Text",
+      "tag": "span",
+      "class": "cherrie-badge__text",
+      "in": "root"
+    }
+  }
+}

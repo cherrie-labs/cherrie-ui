@@ -1,0 +1,48 @@
+{
+  "component": "Heading",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "h2",
+      "class": "cherrie-heading",
+      "variants": {
+        "size": {
+          "1": "cherrie-heading--1",
+          "2": "cherrie-heading--2",
+          "3": "cherrie-heading--3",
+          "4": "cherrie-heading--4",
+          "display": "cherrie-heading--display",
+          "display-lg": "cherrie-heading--display-lg"
+        }
+      },
+      "note": "글자 크기는 size, 문서 개요 단계는 as(\"h1\" …)로 정한다"
+    },
+    "eyebrow": {
+      "name": "Eyebrow",
+      "tag": "p",
+      "class": "cherrie-heading__eyebrow"
+    },
+    "desc": {
+      "name": "Description",
+      "tag": "p",
+      "class": "cherrie-heading__desc"
+    },
+    "group": {
+      "name": "Group",
+      "tag": "div",
+      "class": "cherrie-heading-group"
+    },
+    "row": {
+      "name": "Row",
+      "tag": "div",
+      "class": "cherrie-heading-row"
+    },
+    "actions": {
+      "name": "Actions",
+      "tag": "div",
+      "class": "cherrie-heading-row__actions",
+      "in": "row"
+    }
+  }
+}

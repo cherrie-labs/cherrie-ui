@@ -5,11 +5,25 @@ import { iconInner, iconWeight } from "../design/icons.js";
 /** 클래스 이름 잇기(빈 값은 뺀다) */
 export const cx = (...list) => list.filter(Boolean).join(" ") || undefined;
 
-/** 아이콘 하나. 바닐라 아이콘 런타임(<i class="cherrie-icon" data-icon>)이 만드는 svg 와 같은 꼴이다 */
-export function icon(name, weight) {
+/** 같은 그림이면 같은 { __html } 객체. React 는 이 prop 의 객체가 바뀌면 innerHTML 을 다시 써서(글자가 같아도) 아이콘을 다시 그린다 */
+const HTML = new Map();
+const html = s => { if (!HTML.has(s)) HTML.set(s, { __html: s }); return HTML.get(s); };
+
+/** 아이콘 하나. 바닐라 아이콘 런타임(<i class="cherrie-icon" data-icon>)이 만드는 svg 와 같은 꼴이다. extra 는 svg 에 더하는 속성(className 은 합친다) */
+export function icon(name, weight, extra) {
   const w = iconWeight(name, weight);
+  const { className, ...rest } = extra || {};
   return React.createElement("svg", {
-    viewBox: "0 0 256 256", fill: "currentColor", className: "cherrie-icon", "data-icon": name, "data-weight": w, "aria-hidden": "true",
-    dangerouslySetInnerHTML: { __html: iconInner(name, w) || "" }
+    viewBox: "0 0 256 256", fill: "currentColor", "data-icon": name, "data-weight": w, "aria-hidden": "true", ...rest,
+    className: cx("cherrie-icon", className),
+    dangerouslySetInnerHTML: html(iconInner(name, w) || "")
   });
+}
+
+/** 글자 덩어리가 정확히 하나일 때만 Wrap 컴포넌트로 감싼다(바닐라 badge-text 스크립트와 같다). 글자가 요소 사이에 흩어져 있으면 그대로 둔다 */
+export function wrapText(children, Wrap) {
+  const list = React.Children.toArray(children);
+  const texts = list.filter(n => (typeof n === "string" || typeof n === "number") && String(n).trim());
+  if (texts.length !== 1) return children;
+  return list.map(n => (n === texts[0] ? React.createElement(Wrap, { key: "text" }, n) : n));
 }

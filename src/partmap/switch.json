@@ -1,0 +1,28 @@
+{
+  "component": "Switch",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "label",
+      "class": "cherrie-switch",
+      "note": "안에 <input type=\"checkbox\" role=\"switch\">를 둔다. 켜짐은 input 의 checked"
+    },
+    "input": {
+      "name": "Input",
+      "tag": "input",
+      "props": {
+        "type": "checkbox",
+        "role": "switch"
+      },
+      "in": "root",
+      "note": "네이티브 체크박스. role=\"switch\"가 기본이다"
+    },
+    "track": {
+      "name": "Track",
+      "tag": "span",
+      "class": "cherrie-switch__track",
+      "in": "root"
+    }
+  }
+}

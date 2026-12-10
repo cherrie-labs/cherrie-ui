@@ -1,0 +1,37 @@
+{
+  "component": "Blockquote",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "figure",
+      "class": "cherrie-blockquote",
+      "variants": {
+        "pull": {
+          "true": "cherrie-blockquote--pull"
+        }
+      }
+    },
+    "mark": {
+      "name": "Mark",
+      "tag": "svg",
+      "class": "cherrie-blockquote__mark",
+      "asIcon": "quotes",
+      "iconWeight": "fill",
+      "in": "root",
+      "note": "부위 자신이 아이콘(svg)이다"
+    },
+    "body": {
+      "name": "Body",
+      "tag": "blockquote",
+      "class": "cherrie-blockquote__body",
+      "in": "root"
+    },
+    "cite": {
+      "name": "Cite",
+      "tag": "figcaption",
+      "class": "cherrie-blockquote__cite",
+      "in": "root"
+    }
+  }
+}

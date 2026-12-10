@@ -4,6 +4,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { RESERVED, NATIVE, SIZE_NATIVE_TAGS } from './attrs.mjs';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const pascal = s => s.replace(/(^|[-_])([a-z])/g, (_, __, c) => c.toUpperCase());
@@ -16,8 +17,8 @@ export async function readPartmaps() {
 }
 
 /** 대응표에 쓸 수 있는 칸. 오타(「clas」)는 조용히 무시되지 않고 실패한다 */
-export const TOP_KEYS = ['component', 'headless', 'parts', 'iconSlots'];
-export const PART_KEYS = ['name', 'class', 'in', 'design', 'vnode', 'tag', 'props', 'icon', 'variants', 'states', 'note'];
+export const TOP_KEYS = ['component', 'headless', 'static', 'parts', 'iconSlots'];
+export const PART_KEYS = ['name', 'class', 'in', 'design', 'vnode', 'tag', 'props', 'icon', 'variants', 'states', 'note', 'main', 'markers', 'variantTags', 'propsWhen', 'asIcon', 'iconWeight', 'wrapText', 'allowNative'];
 export const SLOT_KEYS = ['part', 'icon', 'note'];
 
 /**
@@ -28,12 +29,43 @@ export function schemaProblems(file, map) {
   const out = [];
   const unknown = (where, obj, keys) => Object.keys(obj || {}).filter(k => !keys.includes(k)).forEach(k => out.push(`${file}: ${where}에 알 수 없는 칸 "${k}"(쓸 수 있는 칸: ${keys.join(', ')})`));
   unknown('맨 위', map, TOP_KEYS);
-  if (typeof map.component !== 'string' || typeof map.headless !== 'string') out.push(`${file}: component·headless 가 없다`);
+  if (typeof map.component !== 'string' || (!map.static && typeof map.headless !== 'string')) out.push(`${file}: component·headless 가 없다`);
   if (!map.parts || typeof map.parts !== 'object') { out.push(`${file}: parts 가 없다`); return out; }
+  // 코어 없는 부품(순수 표현 부품): "static": true. 코어 명세가 없으니 headless 를 달지 않고, 부위는 모두 태그 하나(design)이며, 부품 자신인 부위 root 에 "main": true 를 단다
+  if (map.static) {
+    if (map.headless !== undefined) out.push(`${file}: static 부품에 headless 가 있다`);
+    const mains = Object.entries(map.parts).filter(([, p]) => p.main);
+    if (mains.length !== 1 || mains[0][0] !== 'root') out.push(`${file}: static 부품은 main 부위가 root 하나여야 한다`);
+    for (const [name, p] of Object.entries(map.parts)) {
+      // 변형 이름과 값의 규칙: 예약 이름·네이티브 속성 이름 금지(allowNative 로 허용), 값은 참·거짓(키 true 하나)이거나 글자 값뿐이다
+      for (const [prop, vmap] of Object.entries(p.variants || {})) {
+        if (RESERVED.includes(prop)) out.push(`${file}: 부위 ${name} 의 변형 이름 ${prop} 은 생성 코드가 쓰는 예약 이름이다`);
+        if (NATIVE.includes(prop) && !(p.allowNative || []).includes(prop)) out.push(`${file}: 부위 ${name} 의 변형 이름 ${prop} 은 네이티브 HTML 속성 이름이다(꼭 필요하면 allowNative)`);
+        if (prop === 'size' && SIZE_NATIVE_TAGS.includes(p.tag) && !(p.allowNative || []).includes('size')) out.push(`${file}: 부위 ${name} 의 변형 size 가 ${p.tag} 의 네이티브 size 와 겹친다(allowNative 에 적는다)`);
+        const keys = Object.keys(vmap);
+        if ((keys.includes('true') || keys.includes('false')) && keys.join() !== 'true') out.push(`${file}: 부위 ${name} 의 변형 ${prop} 이 참·거짓과 글자 값을 섞었다(참·거짓이면 키 true 하나만)`);
+      }
+      for (const [prop, vals] of Object.entries(p.variantTags || {})) {
+        for (const [val, spec] of Object.entries(vals)) {
+          if (!p.variants || !p.variants[prop] || !(val in p.variants[prop])) out.push(`${file}: 부위 ${name} 의 variantTags ${prop}=${val} 이 variants 에 없다`);
+          if (!spec || typeof spec.tag !== 'string') out.push(`${file}: 부위 ${name} 의 variantTags ${prop}=${val} 에 tag 가 없다`);
+        }
+      }
+      if (p.wrapText && (!map.parts[p.wrapText.part] || (p.wrapText.unless && !(p.variants || {})[p.wrapText.unless]))) out.push(`${file}: 부위 ${name} 의 wrapText 가 없는 부위·변형을 가리킨다`);
+      if (p.vnode) out.push(`${file}: static 부품의 부위 ${name} 에 vnode 를 달 수 없다`);
+      if (p.main && p.name !== undefined) out.push(`${file}: main 부위 root 는 name 을 달지 않는다(부품 이름이 곧 이름이다)`);
+    }
+    if (map.iconSlots) out.push(`${file}: static 부품에 iconSlots 가 있다`);
+  } else if (Object.values(map.parts).some(p => p.main)) out.push(`${file}: main 은 static 부품에서만 쓴다`);
   for (const [name, p] of Object.entries(map.parts)) {
     unknown(`부위 ${name}`, p, PART_KEYS);
     if (p.vnode && !p.in) out.push(`${file}: vnode 부위 ${name} 에 기준 부위(in)가 없다`);
     if (p.vnode && p.design) out.push(`${file}: 부위 ${name} 가 vnode 와 design 을 함께 단다`);
+    // 표시(marker) 클래스: CSS 규칙 없이 마크업에만 다는 클래스. 부위의 class·변형 클래스 안에 있어야 하고, 클래스 존재 검사에서 빠진다
+    if (p.markers) {
+      const all = [...(p.class || '').split(/\s+/), ...Object.values(p.variants || {}).flatMap(v => Object.values(v))];
+      p.markers.filter(c => !all.includes(c)).forEach(c => out.push(`${file}: 부위 ${name} 의 표시 클래스 ${c} 가 class·변형 클래스에 없다`));
+    }
     if (p.in && !map.parts[p.in]) out.push(`${file}: 부위 ${name} 의 in(${p.in}) 이 대응표에 없다`);
     if (p.name !== undefined && !/^[A-Z][A-Za-z0-9]*$/.test(p.name)) out.push(`${file}: 부위 ${name} 의 name(${p.name}) 은 대문자로 시작하는 낙타 이름이어야 한다`);
   }
@@ -75,6 +107,7 @@ export async function buildModels() {
   const specs = await coreSpecs();
   const out = [];
   for (const { file, map } of await readPartmaps()) {
+    if (map.static) { out.push(buildStaticModel(file, map)); continue; }
     const spec = specs[map.headless];
     if (!spec) throw new Error(`${file}: 코어 명세 ${map.headless} 가 없다`);
     const fail = msg => { throw new Error(`${file}: ${msg}`); };
@@ -149,12 +182,44 @@ export async function buildModels() {
   return out;
 }
 
+/**
+ * 코어 없는 부품(순수 표현 부품)의 모형. 코어 명세가 없어 부위는 모두 태그 하나(kind 'design')이고, main 부위 root 가 부품 자신이다.
+ * 생성 틀은 같은 모형을 읽고 부품 이름으로 갈라지지 않는다
+ * @returns {ComponentModel}
+ */
+function buildStaticModel(file, map) {
+  const bad = schemaProblems(file, map);
+  if (bad.length) throw new Error(bad.join('\n'));
+  const parts = Object.entries(map.parts).map(([name, p]) => ({
+    name, Name: p.main ? 'Root' : p.name || pascal(name), HName: pascal(name), kind: 'design', main: !!p.main,
+    tag: p.tag || 'div', retag: false,
+    classes: (p.class || '').split(/\s+/).filter(Boolean),
+    props: p.props || {}, icon: p.icon || null,
+    variants: Object.entries(p.variants || {}).map(([prop, vmap]) => ({ prop, boolean: Object.keys(vmap).join() === 'true', map: vmap })),
+    many: false, generated: false, also: [],
+    prepend: [], append: [], before: [], after: [], scope: {},
+    states: p.states || [], note: p.note || '',
+    // 코어 없는 부품만의 칸: 변형이 태그·속성을 정함, 조건부 기본 prop, 부위 자신이 아이콘, 글자 감싸기, 허용한 네이티브 이름
+    variantTags: Object.entries(p.variantTags || {}).flatMap(([prop, vals]) => Object.entries(vals).map(([value, spec]) => ({ prop, value, boolean: value === 'true', tag: spec.tag, props: spec.props || {} }))),
+    propsWhen: Object.entries(p.propsWhen || {}).map(([k, props]) => ({ key: k.replace(/^!/, ''), absent: k.startsWith('!'), props })),
+    asIcon: p.asIcon || null, iconWeight: p.iconWeight || null, wrapText: p.wrapText || null, allowNative: p.allowNative || []
+  }));
+  return { component: map.component, headless: '', static: true, file, parts, options: [], controls: [], optionTypes: {}, controlTypes: {}, iconSlots: [] };
+}
+
 /** 대응표가 부르는 아이콘(부위의 icon, 아이콘 자리). "*" 는 앱이 등록한다 */
 export function iconNames(models) {
   const set = new Set();
   models.forEach(m => {
-    m.parts.forEach(p => { if (p.icon) set.add(p.icon); });
+    m.parts.forEach(p => { if (p.icon) set.add(p.icon); if (p.asIcon) set.add(p.asIcon); });
     m.iconSlots.forEach(s => { if (s.icon !== '*') set.add(s.icon); });
   });
   return [...set].sort();
+}
+
+/** 이름 → 더 넣을 굵기(부위의 iconWeight). 기본 regular·bold 에 더한다 */
+export function extraIconWeights(models) {
+  const out = {};
+  models.forEach(m => m.parts.forEach(p => { if (p.asIcon && p.iconWeight) (out[p.asIcon] = out[p.asIcon] || new Set()).add(p.iconWeight); }));
+  return out;
 }

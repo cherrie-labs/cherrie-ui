@@ -1,0 +1,32 @@
+{
+  "component": "Link",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "a",
+      "class": "cherrie-link",
+      "variants": {
+        "tone": {
+          "subtle": "cherrie-link--subtle"
+        },
+        "more": {
+          "true": "cherrie-link--more"
+        },
+        "external": {
+          "true": "cherrie-link--external"
+        }
+      },
+      "note": "바깥 링크는 external + target=\"_blank\" rel=\"noopener\""
+    },
+    "ext": {
+      "name": "ExternalMark",
+      "tag": "span",
+      "class": "cherrie-link__ext",
+      "props": {
+        "aria-hidden": "true"
+      },
+      "in": "root"
+    }
+  }
+}

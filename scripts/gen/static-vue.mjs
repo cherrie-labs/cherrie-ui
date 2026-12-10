@@ -1,0 +1,73 @@
+// Vue 생성기 틀의 코어 없는 부품(대응표 "static": true) 쪽. vue.mjs 가 m.static 일 때 부른다. 규칙은 static-react.mjs 와 같다
+// (태그 결정: as > 변형이 정한 태그 > 기본 태그, 기본 prop: button 이면 type, 태그 묶음 속성은 기본 태그일 때만, role·aria 는 늘).
+import { TAG_BOUND, VOID_TAGS } from './attrs.mjs';
+
+const q = s => JSON.stringify(s);
+const objCode = o => `{ ${Object.entries(o).map(([k, v]) => `${q(k)}: ${q(v)}`).join(', ')} }`;
+
+/** shared.js 에 들어가는 글 감싸기 도우미(React 판과 같은 규칙) */
+export const VUE_SHARED_EXTRA = `
+/** 글자 덩어리가 정확히 하나일 때만 Wrap 컴포넌트로 감싼다(바닐라 badge-text 스크립트와 같다) */
+export function wrapText(nodes, Wrap) {
+  const textOf = n => (typeof n === "string" ? n : n && n.type === Text ? String(n.children) : "");
+  const texts = nodes.filter(n => textOf(n).trim());
+  if (texts.length !== 1) return nodes;
+  return nodes.map(n => (n === texts[0] ? h(Wrap, null, { default: () => [n] }) : n));
+}
+`;
+
+function partCode(m, p) {
+  const fn = `${m.component}${p.Name}`;
+  const vprops = p.variants.map(v => v.prop);
+  const classArgs = [
+    ...p.classes.map(q),
+    ...p.variants.map(v => (v.boolean ? `props.${v.prop} && ${q(v.map.true)}` : `${q(v.map)}[props.${v.prop}]`)),
+    'attrs.class'
+  ].join(', ');
+  // 코어 없는 부품: 빈 속성(<Button block>)이 참이 되도록 Boolean 을 앞에 둔다. as 는 태그 이름이나 컴포넌트
+  const declared = [`as: { type: [String, Object, Function], default: undefined }`, ...vprops.map(v => `${v}: { type: [Boolean, String, Number], default: undefined }`)];
+  const open = `const ${fn} = defineComponent({\n  name: ${q(p.main ? m.component : `${m.component}${p.Name}`)},\n  inheritAttrs: false,\n  props: { ${declared.join(', ')} },\n  setup(props, { attrs, slots }) {\n`;
+  const close = `  }\n});\n`;
+  if (p.asIcon) {
+    return `${open}    return () => icon(${q(p.asIcon)}, ${q(p.iconWeight || 'regular')}, { ...attrs, class: cx(${classArgs}) });\n${close}`;
+  }
+  const cond = r => (r.boolean ? `props.${r.prop}` : `props.${r.prop} === ${q(r.value)}`);
+  const vt = p.variantTags.length
+    ? `      const vt = ${p.variantTags.map(r => `(${cond(r)} && ${q({ tag: r.tag, props: r.props })})`).join(' || ')} || null;\n`
+    : '';
+  const bound = Object.fromEntries(Object.entries(p.props).filter(([k]) => TAG_BOUND.includes(k)));
+  const always = Object.fromEntries(Object.entries(p.props).filter(([k]) => !TAG_BOUND.includes(k)));
+  const tagExpr = `props.as || ${p.variantTags.length ? '(vt && vt.tag) || ' : ''}${q(p.tag)}`;
+  const spread = [
+    `...(tag === "button" ? { "type": "button" } : {})`,
+    Object.keys(bound).length ? `...(tag === ${q(p.tag)} ? ${objCode(bound)} : {})` : null,
+    Object.keys(always).length ? `...${objCode(always)}` : null,
+    p.variantTags.length ? '...(!props.as && vt ? vt.props : {})' : null,
+    ...p.propsWhen.map(w => `...(tag === ${q(p.tag)} && attrs[${q(w.key)}] ${w.absent ? '==' : '!='} null ? ${objCode(w.props)} : {})`)
+  ].filter(Boolean).join(', ');
+  const nodes = 'slots.default ? slots.default() : []';
+  const text = p.wrapText ? `wrapText(${nodes}, ${m.component}${m.parts.find(x => x.name === p.wrapText.part).Name})` : nodes;
+  const wrapped = p.wrapText && p.wrapText.unless ? `props.${p.wrapText.unless} ? ${nodes} : ${text}` : text;
+  const own = p.icon ? `slots.default ? slots.default() : [icon(${q(p.icon)})]` : wrapped;
+  const kids = VOID_TAGS.includes(p.tag) && !p.variantTags.length ? '' : `, ${own}`;
+  return `${open}    return () => {\n${vt}      const tag = ${tagExpr};\n      return h(tag, { ${spread}, ...attrs, class: cx(${classArgs}) }${kids});\n    };\n${close}`;
+}
+
+/**
+ * @param {import('./model.mjs').ComponentModel} m
+ * @param {string} headLine 생성물 머리 주석
+ */
+export function staticVueFile(m, headLine) {
+  const main = m.parts.find(p => p.main);
+  const subs = m.parts.filter(p => !p.main);
+  const uses = s => m.parts.some(p => (s === 'icon' ? p.icon || p.asIcon : p.wrapText));
+  const imports = ['cx', ...(uses('icon') ? ['icon'] : []), ...(uses('wrap') ? ['wrapText'] : [])];
+  return `${headLine}import { defineComponent, h } from "vue";
+import { ${imports.join(', ')} } from "./shared.js";
+
+${m.parts.map(p => partCode(m, p)).join('\n')}
+${subs.length ? `export const ${m.component} = Object.assign(${m.component}${main.Name}, {
+${subs.map(p => `  ${p.Name}: ${m.component}${p.Name}`).join(',\n')}
+});` : `export const ${m.component} = ${m.component}${main.Name};`}
+`;
+}

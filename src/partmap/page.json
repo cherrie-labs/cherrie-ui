@@ -1,0 +1,88 @@
+{
+  "component": "Page",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "div",
+      "class": "cherrie-page",
+      "note": "틀·폭·밀도는 data-frame·data-width·data-density 로 준다. 본문 영역이면 as=\"main\""
+    },
+    "body": {
+      "name": "Body",
+      "tag": "div",
+      "class": "cherrie-page__body",
+      "in": "root"
+    },
+    "aside": {
+      "name": "Aside",
+      "tag": "aside",
+      "class": "cherrie-page__aside",
+      "variants": {
+        "side": {
+          "end": "cherrie-page__aside--end"
+        }
+      },
+      "in": "root"
+    },
+    "header": {
+      "name": "Header",
+      "tag": "header",
+      "class": "cherrie-page-header",
+      "in": "root"
+    },
+    "headerRow": {
+      "name": "HeaderRow",
+      "tag": "div",
+      "class": "cherrie-page-header__row",
+      "in": "header"
+    },
+    "label": {
+      "name": "Label",
+      "tag": "p",
+      "class": "cherrie-page-header__label",
+      "in": "header"
+    },
+    "title": {
+      "name": "Title",
+      "tag": "h1",
+      "class": "cherrie-page-header__title",
+      "in": "headerRow"
+    },
+    "desc": {
+      "name": "Description",
+      "tag": "p",
+      "class": "cherrie-page-header__desc",
+      "in": "header"
+    },
+    "meta": {
+      "name": "Meta",
+      "tag": "div",
+      "class": "cherrie-page-header__meta",
+      "in": "header"
+    },
+    "actions": {
+      "name": "Actions",
+      "tag": "div",
+      "class": "cherrie-page-header__actions",
+      "in": "headerRow"
+    },
+    "shell": {
+      "name": "Shell",
+      "tag": "div",
+      "class": "cherrie-page-shell",
+      "variants": {
+        "fold": {
+          "lg": "cherrie-page-shell--fold-lg"
+        }
+      },
+      "note": "fold=\"lg\" 는 탐색이 서랍으로 접히는 폭을 1023px 이하로 넓힌다"
+    },
+    "shellNav": {
+      "name": "ShellNav",
+      "tag": "nav",
+      "class": "cherrie-page-shell__nav",
+      "in": "shell"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "component": "Radio",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "label",
+      "class": "cherrie-radio",
+      "note": "안에 <input type=\"radio\">를 둔다"
+    },
+    "input": {
+      "name": "Input",
+      "tag": "input",
+      "props": {
+        "type": "radio"
+      },
+      "in": "root",
+      "note": "네이티브 라디오"
+    },
+    "dot": {
+      "name": "Dot",
+      "tag": "span",
+      "class": "cherrie-radio__dot",
+      "in": "root"
+    }
+  }
+}

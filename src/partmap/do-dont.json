@@ -1,0 +1,64 @@
+{
+  "component": "DoDont",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "div",
+      "class": "cherrie-do-dont",
+      "note": "목록으로 쓰면 as=\"ul\""
+    },
+    "item": {
+      "name": "Item",
+      "tag": "figure",
+      "class": "cherrie-do-dont__item",
+      "variants": {
+        "verdict": {
+          "do": "cherrie-do-dont__item--do",
+          "dont": "cherrie-do-dont__item--dont"
+        }
+      },
+      "markers": [
+        "cherrie-do-dont__item--do"
+      ],
+      "in": "root",
+      "note": "--do 는 표시 클래스(CSS 규칙 없음, 기본이 하기)"
+    },
+    "example": {
+      "name": "Example",
+      "tag": "div",
+      "class": "cherrie-do-dont__example",
+      "in": "item"
+    },
+    "body": {
+      "name": "Body",
+      "tag": "figcaption",
+      "class": "cherrie-do-dont__body",
+      "in": "item"
+    },
+    "verdict": {
+      "name": "Verdict",
+      "tag": "p",
+      "class": "cherrie-do-dont__verdict",
+      "in": "body"
+    },
+    "text": {
+      "name": "Text",
+      "tag": "p",
+      "class": "cherrie-do-dont__text",
+      "in": "body"
+    },
+    "list": {
+      "name": "List",
+      "tag": "ul",
+      "class": "cherrie-do-dont__list",
+      "in": "root"
+    },
+    "context": {
+      "name": "Context",
+      "tag": "p",
+      "class": "cherrie-do-dont__context",
+      "in": "root"
+    }
+  }
+}

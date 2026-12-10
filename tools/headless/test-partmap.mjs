@@ -4,6 +4,7 @@
 // 2. 코어 부위가 모두 대응표에 있고(생성기 모형이 멈추지 않는다), 대응표의 "vnode" 부위는 코어가 data-cherrie-part 로 낸다
 // 3. 대응표가 부르는 아이콘이 vendor/phosphor 에 있다
 // 4. 꼴: 알 수 없는 칸(오타), 기준 부위(in) 없는 vnode 부위는 실패다(생성기도 같은 검사로 멈춘다)
+// 코어 없는 부품("static": true)은 코어 명세 대신 main 부위 root 하나를 두고, 1·3·4 를 같게 본다(코어 부위·vnode 검사는 해당 없음)
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -23,7 +24,7 @@ for (const { file, map } of await readPartmaps()) {
   problems.push(...schemaProblems(file, map));
   for (const [name, p] of Object.entries(map.parts)) {
     const list = [...(p.class || '').split(/\s+/), ...Object.values(p.variants || {}).flatMap(v => Object.values(v))].filter(Boolean);
-    for (const c of list) { classes++; if (!hasClass(c) && !js.includes(`"${c}"`)) problems.push(`${file}: 부위 ${name} 의 클래스 .${c} 가 src/css·src/js 에 없다`); }
+    for (const c of list) { classes++; if ((p.markers || []).includes(c)) continue; if (!hasClass(c) && !js.includes(`"${c}"`)) problems.push(`${file}: 부위 ${name} 의 클래스 .${c} 가 src/css·src/js 에 없다`); }
     if (p.vnode) { vnodes++; if (!core.includes(`"data-cherrie-part": "${name}"`)) problems.push(`${file}: vnode 부위 ${name} 를 코어가 내지 않는다`); }
   }
 }
@@ -40,5 +41,61 @@ assert.equal(schemaProblems('t', { component: 'X', headless: 'x', parts: { a: { 
 assert.deepEqual(schemaProblems('t', { component: 'X', headless: 'x', parts: { a: { class: 'y' } } }), []);
 assert.equal(hasClass('cherrie-dialog'), true);
 assert.equal(hasClass('cherrie-dialog__nope'), false);
+// 코어 없는 부품(static): main 부위 root 하나, headless 없음, vnode 없음
+const st = parts => ({ component: 'X', static: true, parts });
+assert.deepEqual(schemaProblems('t', st({ root: { main: true, tag: 'div' } })), []);
+assert.equal(schemaProblems('t', st({ root: { tag: 'div' } })).length, 1);
+assert.equal(schemaProblems('t', st({ other: { main: true } })).length, 1);
+assert.equal(schemaProblems('t', { ...st({ root: { main: true } }), headless: 'x' }).length, 1);
+assert.equal(schemaProblems('t', st({ root: { main: true }, v: { vnode: true, in: 'root' } })).length, 1);
+assert.equal(schemaProblems('t', { component: 'X', headless: 'x', parts: { root: { main: true } } }).length, 1);
+assert.equal(schemaProblems('t', st({ root: { main: true, name: 'Foo' } })).length, 1);
+// 표시 클래스는 부위의 클래스 안에 있어야 한다
+assert.deepEqual(schemaProblems('t', st({ root: { main: true, class: 'a b', markers: ['b'] } })), []);
+assert.equal(schemaProblems('t', st({ root: { main: true, class: 'a', markers: ['zz'] } })).length, 1);
+// 5. 완전성(코어 없는 부품): 부품 줄기(cherrie-btn, cherrie-table …)를 가진 클래스가 src/css·components/*/preview.html·README 에 나오면 대응표에 있어야 한다.
+//    대응표를 지우거나 빠뜨려도 시험이 통과하는 순환(대응표에서 prop 을 풀어 견주기)을 끊는다. 일부러 뺀 것은 COMPLETE_IGNORE 에 까닭과 함께 적는다
+const COMPLETE_IGNORE = {
+  // 'cherrie-xxx__yyy': '까닭'
+};
+export function completeness(staticMaps, sources) {
+  const stemOf = c => c.split(/__|--/)[0];
+  const owned = new Map(); // 줄기 → 부품
+  const known = new Set();
+  for (const m of staticMaps) for (const p of Object.values(m.parts)) {
+    for (const c of [...(p.class || '').split(/\s+/), ...Object.values(p.variants || {}).flatMap(v => Object.values(v)), ...(p.markers || [])].filter(Boolean)) { known.add(c); owned.set(stemOf(c), m.component); }
+  }
+  const out = [];
+  for (const [where, text] of Object.entries(sources)) {
+    for (const c of new Set(text.match(/cherrie-[a-z0-9]+(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?(?![\w*-])/g) || [])) {
+      if (!owned.has(stemOf(c)) || known.has(c) || COMPLETE_IGNORE[c]) continue;
+      out.push(`${owned.get(stemOf(c))}: .${c} 가 ${where} 에 있는데 대응표에 없다`);
+    }
+  }
+  return out;
+}
+{
+  const staticMaps = (await readPartmaps()).map(r => r.map).filter(m => m.static);
+  const readMany = async (dir, name) => (await Promise.all((await fs.readdir(dir, { withFileTypes: true })).filter(d => d.isDirectory()).map(d => fs.readFile(path.join(dir, d.name, name), 'utf8').catch(() => '')))).join('\n');
+  const sources = { 'src/css': css, 'components 미리보기': await readMany(path.join(root, 'components'), 'preview.html'), 'components README': await readMany(path.join(root, 'components'), 'README.md') };
+  const miss = completeness(staticMaps, sources);
+  problems.push(...miss);
+  // 양성 대조: 대응표에서 부위·변형 하나를 지우면 이 검사가 잡는다
+  const clone = structuredClone(staticMaps);
+  delete clone.find(m => m.component === 'Button').parts.root.variants.variant.danger;
+  assert.ok(completeness(clone, sources).some(x => /cherrie-btn--danger/.test(x)), '완전성 검사가 지운 변형을 못 잡는다');
+  const clone2 = structuredClone(staticMaps);
+  delete clone2.find(m => m.component === 'Tag').parts.remove;
+  assert.ok(completeness(clone2, sources).some(x => /cherrie-tag__remove/.test(x)), '완전성 검사가 지운 부위를 못 잡는다');
+  // 변형 이름 규칙의 반례
+  const bad = v => schemaProblems('t', { component: 'X', static: true, parts: { root: { main: true, tag: 'div', variants: v } } }).length;
+  assert.equal(bad({ as: { a: 'x' } }), 1);       // 예약 이름
+  assert.equal(bad({ title: { a: 'x' } }), 1);    // 네이티브 속성 이름
+  assert.equal(bad({ tone: { true: 'a', b: 'c' } }), 1); // 참·거짓과 글자 값을 섞음
+  assert.equal(bad({ tone: { a: 'x' }, flag: { true: 'y' } }), 0);
+  assert.equal(schemaProblems('t', { component: 'X', static: true, parts: { root: { main: true, tag: 'input', variants: { size: { sm: 'x' } } } } }).length, 1); // input 의 size
+  assert.equal(schemaProblems('t', { component: 'X', static: true, parts: { root: { main: true, tag: 'input', allowNative: ['size'], variants: { size: { sm: 'x' } } } } }).length, 0);
+}
+
 assert.deepEqual(problems, []);
-console.log(`PASS: 대응표 ${models.length}개 — 꼴(알 수 없는 칸·기준 없는 vnode 부위 없음)이 맞고, 클래스 ${classes}개가 src/css(표시 클래스는 src/js)에 있고, vnode 부위 ${vnodes}개를 코어가 내고, 코어 부위가 모두 대응표에 있고, 아이콘 ${icons.length}개가 vendor 에 있다`);
+console.log(`PASS: 대응표 ${models.length}개 — 꼴(알 수 없는 칸·기준 없는 vnode 부위 없음)이 맞고, 클래스 ${classes}개가 src/css(표시 클래스는 src/js)에 있고, vnode 부위 ${vnodes}개를 코어가 내고, 코어 부위가 모두 대응표에 있고, 코어 없는 부품의 클래스(src/css·미리보기·README)가 모두 대응표에 있고, 아이콘 ${icons.length}개가 vendor 에 있다`);
