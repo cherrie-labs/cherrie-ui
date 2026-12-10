@@ -20,7 +20,8 @@ const byEl = new WeakMap();
 function lookupByElement() {
   if (typeof window === 'undefined' || !window.CherrieHeadless) return;
   const byId = window.CherrieHeadless.get;
-  window.CherrieHeadless = { ...window.CherrieHeadless, get: x => (typeof x === 'string' ? byId(x) : (byEl.get(x) && byEl.get(x).current) || null) };
+  // 요소로 찾을 때 이 모음에 없으면 앞 get 에 넘긴다(목차 장면은 요소의 id 로 찾는다)
+  window.CherrieHeadless = { ...window.CherrieHeadless, get: x => (typeof x === 'string' ? byId(x) : (byEl.get(x) && byEl.get(x).current) || byId(x)) };
 }
 
 /** 글자는 코어가 붙은 뒤에 센다. 서버 그리기에서는 빈 <time datetime> 이다 */
