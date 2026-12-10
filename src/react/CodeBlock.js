@@ -10,96 +10,144 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "CodeBlock" });
 
 /** 헤드리스 부위 root. 줄 나누기·칠하기·머리줄·펼칠 만큼 긴지 재기는 디자인 층(그리기)이 맡는다. 헤드리스는 복사와 펼치기만 한다 */
-const CodeBlockRoot = React.forwardRef(function CodeBlockRoot({ className, children, numbered, wrapLines, ...props }, ref) {
+const CodeBlockRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { numbered?: boolean, wrapLines?: boolean }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CodeBlockRoot({ className, children, numbered, wrapLines, ...props }, ref) {
   return h(H.Root, { "as": "figure", ...props, ref, className: cx("cherrie-code-block", numbered && "cherrie-code-block--numbered", wrapLines && "cherrie-code-block--wrap", className) }, children);
 });
 CodeBlockRoot.displayName = "CodeBlock.Root";
 
 /** 디자인만의 부위(figcaption) */
-const CodeBlockHead = React.forwardRef(function CodeBlockHead({ as, className, children, ...props }, ref) {
+const CodeBlockHead = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CodeBlockHead({ as, className, children, ...props }, ref) {
   return h(as || "figcaption", { ...((as || "figcaption") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-code-block__head", className) }, children);
 });
 CodeBlockHead.displayName = "CodeBlock.Head";
 
 /** 디자인만의 부위(span) */
-const CodeBlockFile = React.forwardRef(function CodeBlockFile({ as, className, children, ...props }, ref) {
+const CodeBlockFile = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CodeBlockFile({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-code-block__file", className) }, children);
 });
 CodeBlockFile.displayName = "CodeBlock.File";
 
 /** 디자인만의 부위(span) */
-const CodeBlockLang = React.forwardRef(function CodeBlockLang({ as, className, children, ...props }, ref) {
+const CodeBlockLang = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CodeBlockLang({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-code-block__lang", className) }, children);
 });
 CodeBlockLang.displayName = "CodeBlock.Lang";
 
 /** 헤드리스 부위 copy */
-const CodeBlockCopy = React.forwardRef(function CodeBlockCopy({ className, children, ...props }, ref) {
+const CodeBlockCopy = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CodeBlockCopy({ className, children, ...props }, ref) {
   return h(H.Copy, { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--text", "cherrie-btn--sm", "cherrie-code-block__copy", className) }, children);
 });
 CodeBlockCopy.displayName = "CodeBlock.Copy";
 
 /** 디자인만의 부위(span) */
-const CodeBlockCopyIcon = React.forwardRef(function CodeBlockCopyIcon({ as, className, children, ...props }, ref) {
+const CodeBlockCopyIcon = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CodeBlockCopyIcon({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-code-block__copy-icon", className) }, children);
 });
 CodeBlockCopyIcon.displayName = "CodeBlock.CopyIcon";
 
 /** 헤드리스 부위 copy-label. 「복사」·「복사했습니다」·「선택했습니다」. 글자는 헤드리스가 쓴다 */
-const CodeBlockCopyLabel = React.forwardRef(function CodeBlockCopyLabel({ className, children, ...props }, ref) {
+const CodeBlockCopyLabel = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CodeBlockCopyLabel({ className, children, ...props }, ref) {
   return h(H.CopyLabel, { ...props, ref, className: cx("cherrie-code-block__copy-label", className) }, children);
 });
 CodeBlockCopyLabel.displayName = "CodeBlock.CopyLabel";
 
 /** 디자인만의 부위(div) */
-const CodeBlockBody = React.forwardRef(function CodeBlockBody({ as, className, children, ...props }, ref) {
+const CodeBlockBody = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CodeBlockBody({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-code-block__body", className) }, children);
 });
 CodeBlockBody.displayName = "CodeBlock.Body";
 
 /** 헤드리스 부위 code. pre. 복사는 이 칸의 줄마다 글자를 줄바꿈으로 이어 쓴다(빈 줄도 남는다) */
-const CodeBlockCode = React.forwardRef(function CodeBlockCode({ className, children, ...props }, ref) {
+const CodeBlockCode = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CodeBlockCode({ className, children, ...props }, ref) {
   return h(H.Code, { ...props, ref, className: cx(className) }, children);
 });
 CodeBlockCode.displayName = "CodeBlock.Code";
 
 /** 디자인만의 부위(span). 줄 하나. data-diff(add·del·ctx·hunk)·data-hl(강조). 줄 나누기는 src/design/code-lines.js */
-const CodeBlockLine = React.forwardRef(function CodeBlockLine({ as, className, children, ...props }, ref) {
+const CodeBlockLine = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CodeBlockLine({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-code-block__line", className) }, children);
 });
 CodeBlockLine.displayName = "CodeBlock.Line";
 
 /** 디자인만의 부위(span). diff 줄 앞 기호(+·-). aria-hidden */
-const CodeBlockSign = React.forwardRef(function CodeBlockSign({ as, className, children, ...props }, ref) {
+const CodeBlockSign = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CodeBlockSign({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-code-block__sign", className) }, children);
 });
 CodeBlockSign.displayName = "CodeBlock.Sign";
 
 /** 헤드리스 부위 status */
-const CodeBlockStatus = React.forwardRef(function CodeBlockStatus({ className, children, ...props }, ref) {
+const CodeBlockStatus = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CodeBlockStatus({ className, children, ...props }, ref) {
   return h(H.Status, { "role": "status", ...props, ref, className: cx("cherrie-code-block__status", className) }, children);
 });
 CodeBlockStatus.displayName = "CodeBlock.Status";
 
 /** 디자인만의 부위(div) */
-const CodeBlockMore = React.forwardRef(function CodeBlockMore({ as, className, children, ...props }, ref) {
+const CodeBlockMore = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CodeBlockMore({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-code-block__more", className) }, children);
 });
 CodeBlockMore.displayName = "CodeBlock.More";
 
 /** 헤드리스 부위 expand */
-const CodeBlockExpand = React.forwardRef(function CodeBlockExpand({ className, children, ...props }, ref) {
+const CodeBlockExpand = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CodeBlockExpand({ className, children, ...props }, ref) {
   return h(H.Expand, { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--text", "cherrie-btn--sm", className) }, children);
 });
 CodeBlockExpand.displayName = "CodeBlock.Expand";
 
 /** 헤드리스 부위 expand-label. 「펼치기」·「접기」. 글자는 헤드리스가 쓴다 */
-const CodeBlockExpandLabel = React.forwardRef(function CodeBlockExpandLabel({ className, children, ...props }, ref) {
+const CodeBlockExpandLabel = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CodeBlockExpandLabel({ className, children, ...props }, ref) {
   return h(H.ExpandLabel, { ...props, ref, className: cx(className) }, children);
 });
 CodeBlockExpandLabel.displayName = "CodeBlock.ExpandLabel";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(collapsible)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(collapsible)·제어 값(없음)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function CodeBlock(props) {
   return h(H, props);
 }

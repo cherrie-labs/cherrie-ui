@@ -2,14 +2,21 @@
 // (태그 결정: as > 변형이 정한 태그 > 기본 태그, 기본 prop: button 이면 type, 태그 묶음 속성은 기본 태그일 때만, role·aria 는 늘).
 import { TAG_BOUND, VOID_TAGS } from './attrs.mjs';
 import { specExport, pascal } from './model.mjs';
+import { variantClass, variantType, vueProp, VUE_SLOT_CALL } from './jsdoc.mjs';
 
 const q = s => JSON.stringify(s);
 const objCode = o => `{ ${Object.entries(o).map(([k, v]) => `${q(k)}: ${q(v)}`).join(', ')} }`;
 
 /** shared.js 에 들어가는 글 감싸기 도우미(React 판과 같은 규칙) */
 export const VUE_SHARED_EXTRA = `
-/** 글자 덩어리가 정확히 하나일 때만 Wrap 컴포넌트로 감싼다(바닐라 badge-text 스크립트와 같다) */
+/**
+ * 글자 덩어리가 정확히 하나일 때만 Wrap 컴포넌트로 감싼다(바닐라 badge-text 스크립트와 같다)
+ * @param {import("vue").VNode[]} nodes
+ * @param {import("vue").Component} Wrap
+ * @returns {import("vue").VNode[]}
+ */
 export function wrapText(nodes, Wrap) {
+  /** @param {import("vue").VNode} n */
   const textOf = n => (typeof n === "string" ? n : n && n.type === Text ? String(n.children) : "");
   const texts = nodes.filter(n => textOf(n).trim());
   if (texts.length !== 1) return nodes;
@@ -22,11 +29,11 @@ function partCode(m, p) {
   const vprops = p.variants.map(v => v.prop);
   const classArgs = [
     ...p.classes.map(q),
-    ...p.variants.map(v => (v.boolean ? `props.${v.prop} && ${q(v.map.true)}` : `${q(v.map)}[props.${v.prop}]`)),
+    ...p.variants.map(v => (v.boolean ? `props.${v.prop} && ${q(v.map.true)}` : variantClass(v.map, `props.${v.prop}`))),
     'attrs.class'
   ].join(', ');
   // 코어 없는 부품: 빈 속성(<Button block>)이 참이 되도록 Boolean 을 앞에 둔다. as 는 태그 이름이나 컴포넌트
-  const declared = [`as: { type: [String, Object, Function], default: undefined }`, ...vprops.map(v => `${v}: { type: [Boolean, String, Number], default: undefined }`)];
+  const declared = [`as: ${vueProp('String, Object, Function', 'string | import("vue").Component')}`, ...p.variants.map(v => `${v.prop}: ${vueProp('Boolean, String, Number', variantType(v, true))}`)];
   const open = `const ${fn} = defineComponent({\n  name: ${q(p.main ? m.component : `${m.component}${p.Name}`)},\n  inheritAttrs: false,\n  props: { ${declared.join(', ')} },\n  setup(props, { attrs, slots }) {\n`;
   const close = `  }\n});\n`;
   if (p.asIcon) {
@@ -46,10 +53,10 @@ function partCode(m, p) {
     p.variantTags.length ? '...(!props.as && vt ? vt.props : {})' : null,
     ...p.propsWhen.map(w => `...(tag === ${q(p.tag)} && attrs[${q(w.key)}] ${w.absent ? '==' : '!='} null ? ${objCode(w.props)} : {})`)
   ].filter(Boolean).join(', ');
-  const nodes = 'slots.default ? slots.default() : []';
+  const nodes = VUE_SLOT_CALL;
   const text = p.wrapText ? `wrapText(${nodes}, ${m.component}${m.parts.find(x => x.name === p.wrapText.part).Name})` : nodes;
   const wrapped = p.wrapText && p.wrapText.unless ? `props.${p.wrapText.unless} ? ${nodes} : ${text}` : text;
-  const own = p.icon ? `slots.default ? slots.default() : [icon(${q(p.icon)})]` : wrapped;
+  const own = p.icon ? `slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [icon(${q(p.icon)})]` : wrapped;
   const kids = VOID_TAGS.includes(p.tag) && !p.variantTags.length ? '' : `, ${own}`;
   const plain = `h(tag, { ${spread}, ...attrs, class: cx(${classArgs}) }${kids})`;
   if (p.behavior) {
@@ -57,7 +64,9 @@ function partCode(m, p) {
     const B = pascal(p.behavior);
     const kidFn = kids ? `{ default: () => ${own} }` : 'null';
     const withB = `h(${B}, null, { default: () => h(${B}.Root, { ${spread}, ...attrs, as: tag, class: cx(${classArgs}) }, ${kidFn}) })`;
-    return `${open}    return () => {\n${vt}      const tag = ${tagExpr};\n      return typeof tag === "string" ? ${withB} : ${plain};\n    };\n${close}`;
+    // 거짓 갈래에서 tag 는 컴포넌트로 좁혀져 tag === "button" 비교가 타입 오류가 된다(늘 거짓이라 실행은 같다). 비교 자리만 넓힌 타입으로 단언한다
+    const plainB = plain.replace('...(tag === "button" ?', '...(/** @type {string | import("vue").Component} */ (tag) === "button" ?');
+    return `${open}    return () => {\n${vt}      const tag = ${tagExpr};\n      return typeof tag === "string" ? ${withB} : ${plainB};\n    };\n${close}`;
   }
   return `${open}    return () => {\n${vt}      const tag = ${tagExpr};\n      return ${plain};\n    };\n${close}`;
 }

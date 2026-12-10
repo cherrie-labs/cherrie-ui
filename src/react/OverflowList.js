@@ -10,54 +10,81 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "OverflowList" });
 
 /** 헤드리스 부위 measure. 헤드리스가 만드는 숨은 측정 상자(aria-hidden, 화면 밖) */
-const OverflowListMeasure = React.forwardRef(function OverflowListMeasure({ className, children, ...props }, ref) {
+const OverflowListMeasure = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function OverflowListMeasure({ className, children, ...props }, ref) {
   return h(H.Measure, { ...props, ref, className: cx("cherrie-overflow__measure", className) }, children, h(OverflowListGauge));
 });
 OverflowListMeasure.displayName = "OverflowList.Measure";
 
 /** 헤드리스 부위 gauge. 헤드리스가 만드는 측정 단추. 「+N」 단추와 같은 클래스에 글자 「+전체 개수」를 고정해 그 자리 폭을 잰다 */
-const OverflowListGauge = React.forwardRef(function OverflowListGauge({ className, children, ...props }, ref) {
+const OverflowListGauge = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function OverflowListGauge({ className, children, ...props }, ref) {
   return h(H.Gauge, { ...props, ref, className: cx("cherrie-btn", "cherrie-btn--secondary", "cherrie-btn--sm", "cherrie-overflow__more", className) }, children);
 });
 OverflowListGauge.displayName = "OverflowList.Gauge";
 
 /** 헤드리스 부위 root. data-max 로 줄에 두는 최대 개수를 준다(React 는 공급자의 max prop) */
-const OverflowListRoot = React.forwardRef(function OverflowListRoot({ className, children, ...props }, ref) {
+const OverflowListRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function OverflowListRoot({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-overflow", className) }, children, h(OverflowListMeasure));
 });
 OverflowListRoot.displayName = "OverflowList.Root";
 
 /** 헤드리스 부위 track */
-const OverflowListTrack = React.forwardRef(function OverflowListTrack({ className, children, ...props }, ref) {
+const OverflowListTrack = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function OverflowListTrack({ className, children, ...props }, ref) {
   return h(H.Track, { ...props, ref, className: cx("cherrie-overflow__track", className) }, children);
 });
 OverflowListTrack.displayName = "OverflowList.Track";
 
 /** 헤드리스 부위 item. 바닐라는 원본 항목을 줄과 상자로 옮긴다. React 는 onCountChange 로 받은 개수만큼 Track 에, 나머지는 PanelList 에 그린다 */
-const OverflowListItem = React.forwardRef(function OverflowListItem({ className, children, ...props }, ref) {
+const OverflowListItem = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function OverflowListItem({ className, children, ...props }, ref) {
   return h(H.Item, { ...props, ref, className: cx("cherrie-overflow__item", className) }, children);
 });
 OverflowListItem.displayName = "OverflowList.Item";
 
 /** 헤드리스 부위 more. 「+N」 단추. 글자와 이름은 코어가 채운다 */
-const OverflowListMore = React.forwardRef(function OverflowListMore({ className, children, ...props }, ref) {
+const OverflowListMore = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function OverflowListMore({ className, children, ...props }, ref) {
   return h(H.More, { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--secondary", "cherrie-btn--sm", "cherrie-overflow__more", className) }, children);
 });
 OverflowListMore.displayName = "OverflowList.More";
 
 /** 헤드리스 부위 panel */
-const OverflowListPanel = React.forwardRef(function OverflowListPanel({ className, children, ...props }, ref) {
+const OverflowListPanel = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function OverflowListPanel({ className, children, ...props }, ref) {
   return h(H.Panel, { "popover": "auto", ...props, ref, className: cx("cherrie-popover", "cherrie-overflow__panel", className) }, children);
 });
 OverflowListPanel.displayName = "OverflowList.Panel";
 
 /** 헤드리스 부위 list */
-const OverflowListPanelList = React.forwardRef(function OverflowListPanelList({ className, children, ...props }, ref) {
+const OverflowListPanelList = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function OverflowListPanelList({ className, children, ...props }, ref) {
   return h(H.List, { ...props, ref, className: cx("cherrie-overflow__panel-list", className) }, children);
 });
 OverflowListPanelList.displayName = "OverflowList.PanelList";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(max)·제어 값(count)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(max)·제어 값(count)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function OverflowList(props) {
   return h(H, props);
 }

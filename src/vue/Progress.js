@@ -5,11 +5,11 @@ import { cx } from "./shared.js";
 const ProgressRoot = defineComponent({
   name: "Progress",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined }, tone: { type: [Boolean, String, Number], default: undefined }, size: { type: [Boolean, String, Number], default: undefined }, indeterminate: { type: [Boolean, String, Number], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined }, tone: { type: /** @type {import("vue").PropType<"success" | "warning" | "danger">} */ ([Boolean, String, Number]), default: undefined }, size: { type: /** @type {import("vue").PropType<"sm">} */ ([Boolean, String, Number]), default: undefined }, indeterminate: { type: /** @type {import("vue").PropType<boolean>} */ ([Boolean, String, Number]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "div";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...{ "role": "progressbar" }, ...(tag === "div" && attrs["aria-valuenow"] != null ? { "aria-valuemin": "0", "aria-valuemax": "100" } : {}), ...attrs, class: cx("cherrie-progress", {"success":"cherrie-progress--success","warning":"cherrie-progress--warning","danger":"cherrie-progress--danger"}[props.tone], {"sm":"cherrie-progress--sm"}[props.size], props.indeterminate && "cherrie-progress--indeterminate", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...{ "role": "progressbar" }, ...(tag === "div" && attrs["aria-valuenow"] != null ? { "aria-valuemin": "0", "aria-valuemax": "100" } : {}), ...attrs, class: cx("cherrie-progress", {"success":"cherrie-progress--success","warning":"cherrie-progress--warning","danger":"cherrie-progress--danger"}[/** @type {NonNullable<typeof props.tone>} */ (props.tone)], {"sm":"cherrie-progress--sm"}[/** @type {NonNullable<typeof props.size>} */ (props.size)], props.indeterminate && "cherrie-progress--indeterminate", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -17,11 +17,11 @@ const ProgressRoot = defineComponent({
 const ProgressBar = defineComponent({
   name: "ProgressBar",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "div";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-progress__bar", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-progress__bar", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -29,11 +29,11 @@ const ProgressBar = defineComponent({
 const ProgressField = defineComponent({
   name: "ProgressField",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "div";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-progress-field", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-progress-field", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -41,11 +41,11 @@ const ProgressField = defineComponent({
 const ProgressFieldHead = defineComponent({
   name: "ProgressFieldHead",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "div";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-progress-field__head", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-progress-field__head", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -53,11 +53,11 @@ const ProgressFieldHead = defineComponent({
 const ProgressFieldLabel = defineComponent({
   name: "ProgressFieldLabel",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "span";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-progress-field__label", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-progress-field__label", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -65,11 +65,11 @@ const ProgressFieldLabel = defineComponent({
 const ProgressFieldValue = defineComponent({
   name: "ProgressFieldValue",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "span";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-progress-field__value", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-progress-field__value", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -77,11 +77,11 @@ const ProgressFieldValue = defineComponent({
 const ProgressTrack = defineComponent({
   name: "ProgressTrack",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "div";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-progress-track", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-progress-track", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -89,11 +89,11 @@ const ProgressTrack = defineComponent({
 const ProgressMark = defineComponent({
   name: "ProgressMark",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "span";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...{ "aria-hidden": "true" }, ...attrs, class: cx("cherrie-progress__mark", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...{ "aria-hidden": "true" }, ...attrs, class: cx("cherrie-progress__mark", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -101,11 +101,11 @@ const ProgressMark = defineComponent({
 const ProgressMarkLabel = defineComponent({
   name: "ProgressMarkLabel",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "span";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-progress__mark-label", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-progress__mark-label", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -113,11 +113,11 @@ const ProgressMarkLabel = defineComponent({
 const ProgressSteps = defineComponent({
   name: "ProgressSteps",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "ol";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-progress-steps", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-progress-steps", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -125,11 +125,11 @@ const ProgressSteps = defineComponent({
 const ProgressStep = defineComponent({
   name: "ProgressStep",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "li";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-progress-steps__step", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-progress-steps__step", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });

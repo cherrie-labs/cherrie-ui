@@ -12,7 +12,7 @@ const MultiSelectTagList = defineComponent({
   name: "MultiSelectTagList",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.TagList, { ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.TagList, { ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 
@@ -20,7 +20,7 @@ const MultiSelectClear = defineComponent({
   name: "MultiSelectClear",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Clear, { ...attrs, class: cx("cherrie-multi-select__clear", attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Clear, { ...attrs, class: cx("cherrie-multi-select__clear", attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 
@@ -28,7 +28,7 @@ const MultiSelectTrigger = defineComponent({
   name: "MultiSelectTrigger",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Toggle, { ...attrs, class: cx("cherrie-multi-select__toggle", attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Toggle, { ...attrs, class: cx("cherrie-multi-select__toggle", attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 
@@ -36,7 +36,7 @@ const MultiSelectHiddenInputs = defineComponent({
   name: "MultiSelectHiddenInputs",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Values, { ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Values, { ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 
@@ -44,7 +44,7 @@ const MultiSelectListbox = defineComponent({
   name: "MultiSelectListbox",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Listbox, { ...attrs, class: cx("cherrie-listbox", attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Listbox, { ...attrs, class: cx("cherrie-listbox", attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 
@@ -52,7 +52,7 @@ const MultiSelectLive = defineComponent({
   name: "MultiSelectLive",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Live, { ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Live, { ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 
@@ -60,7 +60,7 @@ const MultiSelectField = defineComponent({
   name: "MultiSelectField",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Root, { ...attrs, class: cx("cherrie-multi-select", attrs.class) }, { default: () => [...(slots.default ? slots.default() : []), h(MultiSelectHiddenInputs), h(MultiSelectListbox), h(MultiSelectLive)] });
+    return () => h(H.Root, { ...attrs, class: cx("cherrie-multi-select", attrs.class) }, { default: () => [...(slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []), h(MultiSelectHiddenInputs), h(MultiSelectListbox), h(MultiSelectLive)] });
   }
 });
 
@@ -68,7 +68,7 @@ const MultiSelectInputGroup = defineComponent({
   name: "MultiSelectInputGroup",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h("div", { ...attrs, class: cx("cherrie-multi-select__control", attrs.class) }, [...((slots.default ? [h(H.Scope, { ranks: {"clear":0,"toggle":0} }, { default: () => slots.default ? slots.default() : [] })] : slots.default ? slots.default() : [])), h(H.Slot, { part: "clear", rank: 0, render: MultiSelectClear }), h(H.Slot, { part: "toggle", rank: 0, render: MultiSelectTrigger })]);
+    return () => h("div", { ...attrs, class: cx("cherrie-multi-select__control", attrs.class) }, [...((slots.default ? [h(H.Scope, { ranks: {"clear":0,"toggle":0} }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] })] : slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [])), h(H.Slot, { part: "clear", rank: 0, render: MultiSelectClear }), h(H.Slot, { part: "toggle", rank: 0, render: MultiSelectTrigger })]);
   }
 });
 
@@ -76,7 +76,7 @@ const MultiSelectTags = defineComponent({
   name: "MultiSelectTags",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h("div", { ...attrs, class: cx("cherrie-multi-select__tags", attrs.class) }, slots.default ? slots.default() : []);
+    return () => h("div", { ...attrs, class: cx("cherrie-multi-select__tags", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
   }
 });
 
@@ -84,7 +84,7 @@ const MultiSelectInput = defineComponent({
   name: "MultiSelectInput",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => [h(MultiSelectTagList), h(H.Input, { "type": "text", ...attrs, class: cx("cherrie-multi-select__input", attrs.class) }, { default: () => (slots.default ? [h(H.Scope, { ranks: {"clear":1,"toggle":1} }, { default: () => slots.default ? slots.default() : [] })] : slots.default ? slots.default() : []) }), h(H.Slot, { part: "clear", rank: 1, render: MultiSelectClear }), h(H.Slot, { part: "toggle", rank: 1, render: MultiSelectTrigger })];
+    return () => [h(MultiSelectTagList), h(H.Input, { "type": "text", ...attrs, class: cx("cherrie-multi-select__input", attrs.class) }, { default: () => (slots.default ? [h(H.Scope, { ranks: {"clear":1,"toggle":1} }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] })] : slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []) }), h(H.Slot, { part: "clear", rank: 1, render: MultiSelectClear }), h(H.Slot, { part: "toggle", rank: 1, render: MultiSelectTrigger })];
   }
 });
 
@@ -92,7 +92,7 @@ const MultiSelectSource = defineComponent({
   name: "MultiSelectSource",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Source, { "hidden": true, "multiple": true, ...attrs, class: cx("cherrie-multi-select__source", attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Source, { "hidden": true, "multiple": true, ...attrs, class: cx("cherrie-multi-select__source", attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 
@@ -100,7 +100,7 @@ const MultiSelectOption = defineComponent({
   name: "MultiSelectOption",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.SourceOption, { ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.SourceOption, { ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 

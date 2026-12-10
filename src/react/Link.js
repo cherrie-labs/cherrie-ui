@@ -5,14 +5,20 @@ import { cx } from "./shared.js";
 const h = React.createElement;
 
 /** Link 자신(a). 바깥 링크는 external + target="_blank" rel="noopener" */
-const LinkRoot = React.forwardRef(function LinkRoot({ as, className, children, tone, more, external, ...props }, ref) {
+const LinkRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { tone?: "subtle", more?: boolean, external?: boolean }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function LinkRoot({ as, className, children, tone, more, external, ...props }, ref) {
   const tag = as || "a";
-  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-link", {"subtle":"cherrie-link--subtle"}[tone], more && "cherrie-link--more", external && "cherrie-link--external", className) }, children);
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-link", {"subtle":"cherrie-link--subtle"}[/** @type {NonNullable<typeof tone>} */ (tone)], more && "cherrie-link--more", external && "cherrie-link--external", className) }, children);
 });
 LinkRoot.displayName = "Link";
 
 /** 부위(span) */
-const LinkExternalMark = React.forwardRef(function LinkExternalMark({ as, className, children, ...props }, ref) {
+const LinkExternalMark = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function LinkExternalMark({ as, className, children, ...props }, ref) {
   const tag = as || "span";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...{ "aria-hidden": "true" }, ...props, ref, className: cx("cherrie-link__ext", className) }, children);
 });

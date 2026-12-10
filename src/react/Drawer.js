@@ -10,72 +10,108 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "Drawer" });
 
 /** 헤드리스 부위 back. 헤드리스가 둘째 단부터 만드는 「← 아래 단 제목」 단추 */
-const DrawerBack = React.forwardRef(function DrawerBack({ className, children, ...props }, ref) {
+const DrawerBack = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DrawerBack({ className, children, ...props }, ref) {
   return h(H.Back, { ...props, ref, className: cx("cherrie-drawer__back", className) }, children);
 });
 DrawerBack.displayName = "Drawer.Back";
 
 /** 헤드리스 부위 opener. 여는 단추. 모양은 Button 을 작성자가 고른다 */
-const DrawerTrigger = React.forwardRef(function DrawerTrigger({ className, children, ...props }, ref) {
+const DrawerTrigger = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DrawerTrigger({ className, children, ...props }, ref) {
   return h(H.Opener, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 DrawerTrigger.displayName = "Drawer.Trigger";
 
 /** 헤드리스 부위 root */
-const DrawerOverlay = React.forwardRef(function DrawerOverlay({ className, children, ...props }, ref) {
+const DrawerOverlay = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DrawerOverlay({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-overlay", "cherrie-overlay--drawer", className) }, children);
 });
 DrawerOverlay.displayName = "Drawer.Overlay";
 
 /** 헤드리스 부위 panel. 폭은 style 의 --_w 로 준다 */
-const DrawerContent = React.forwardRef(function DrawerContent({ className, children, side, ...props }, ref) {
-  return h(H.Panel, { "as": "section", ...props, ref, className: cx("cherrie-drawer", {"left":"cherrie-drawer--left","bottom":"cherrie-drawer--bottom"}[side], className) }, h(H.Slot, { part: "back", rank: 1, render: DrawerBack }), children == null ? children : h(H.Scope, { ranks: {"back":1} }, children));
+const DrawerContent = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { side?: "left" | "bottom" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DrawerContent({ className, children, side, ...props }, ref) {
+  return h(H.Panel, { "as": "section", ...props, ref, className: cx("cherrie-drawer", {"left":"cherrie-drawer--left","bottom":"cherrie-drawer--bottom"}[/** @type {NonNullable<typeof side>} */ (side)], className) }, h(H.Slot, { part: "back", rank: 1, render: DrawerBack }), children == null ? children : h(H.Scope, { ranks: {"back":1} }, children));
 });
 DrawerContent.displayName = "Drawer.Content";
 
 /** 헤드리스 부위 head */
-const DrawerHeader = React.forwardRef(function DrawerHeader({ className, children, ...props }, ref) {
+const DrawerHeader = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DrawerHeader({ className, children, ...props }, ref) {
   return h(H.Head, { ...props, ref, className: cx("cherrie-drawer__head", className) }, h(H.Slot, { part: "back", rank: 0, render: DrawerBack }), children == null ? children : h(H.Scope, { ranks: {"back":0} }, children));
 });
 DrawerHeader.displayName = "Drawer.Header";
 
 /** 헤드리스 부위 title */
-const DrawerTitle = React.forwardRef(function DrawerTitle({ className, children, ...props }, ref) {
+const DrawerTitle = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DrawerTitle({ className, children, ...props }, ref) {
   return h(H.Title, { ...props, ref, className: cx("cherrie-drawer__title", className) }, children);
 });
 DrawerTitle.displayName = "Drawer.Title";
 
 /** 헤드리스 부위 close */
-const DrawerCloseIcon = React.forwardRef(function DrawerCloseIcon({ className, children, ...props }, ref) {
+const DrawerCloseIcon = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DrawerCloseIcon({ className, children, ...props }, ref) {
   return h(H.Close, { "type": "button", "aria-label": "닫기", ...props, ref, className: cx("cherrie-drawer__close", className) }, children === undefined ? icon("x") : children);
 });
 DrawerCloseIcon.displayName = "Drawer.CloseIcon";
 
 /** 헤드리스 부위 body */
-const DrawerBody = React.forwardRef(function DrawerBody({ className, children, ...props }, ref) {
+const DrawerBody = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DrawerBody({ className, children, ...props }, ref) {
   return h(H.Body, { ...props, ref, className: cx("cherrie-drawer__body", className) }, children);
 });
 DrawerBody.displayName = "Drawer.Body";
 
 /** 헤드리스 부위 footer */
-const DrawerFooter = React.forwardRef(function DrawerFooter({ className, children, ...props }, ref) {
+const DrawerFooter = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DrawerFooter({ className, children, ...props }, ref) {
   return h(H.Footer, { ...props, ref, className: cx("cherrie-drawer__foot", className) }, children);
 });
 DrawerFooter.displayName = "Drawer.Footer";
 
 /** 헤드리스 부위 cancel. 위험 확인의 「취소」 단추. 코어 부위 목록이 대화상자와 같아 둔다. 모양은 Button 을 작성자가 고른다 */
-const DrawerCancel = React.forwardRef(function DrawerCancel({ className, children, ...props }, ref) {
+const DrawerCancel = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DrawerCancel({ className, children, ...props }, ref) {
   return h(H.Cancel, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 DrawerCancel.displayName = "Drawer.Cancel";
 
 /** 헤드리스 부위 closer. 닫는 단추. 모양은 Button 을 작성자가 고른다 */
-const DrawerClose = React.forwardRef(function DrawerClose({ className, children, ...props }, ref) {
+const DrawerClose = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DrawerClose({ className, children, ...props }, ref) {
   return h(H.Closer, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 DrawerClose.displayName = "Drawer.Close";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(alert, variant, sheet, open)·제어 값(open)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(alert, variant, sheet, open)·제어 값(open)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function Drawer(props) {
   return h(H, props);
 }

@@ -10,42 +10,63 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "MobileNav" });
 
 /** 헤드리스 부위 root. data-select 를 주면(시연용) 누른 탭이 지금 쪽이 된다 */
-const MobileNavRoot = React.forwardRef(function MobileNavRoot({ className, children, ...props }, ref) {
+const MobileNavRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileNavRoot({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-mobile-nav", className) }, children);
 });
 MobileNavRoot.displayName = "MobileNav.Root";
 
 /** 헤드리스 부위 item */
-const MobileNavItem = React.forwardRef(function MobileNavItem({ className, children, ...props }, ref) {
+const MobileNavItem = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileNavItem({ className, children, ...props }, ref) {
   return h(H.Item, { ...props, ref, className: cx("cherrie-mobile-nav__item", className) }, children);
 });
 MobileNavItem.displayName = "MobileNav.Item";
 
 /** 디자인만의 부위(span) */
-const MobileNavIcon = React.forwardRef(function MobileNavIcon({ as, className, children, ...props }, ref) {
+const MobileNavIcon = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileNavIcon({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-mobile-nav__icon", className) }, children);
 });
 MobileNavIcon.displayName = "MobileNav.Icon";
 
 /** 디자인만의 부위(span) */
-const MobileNavLabel = React.forwardRef(function MobileNavLabel({ as, className, children, ...props }, ref) {
+const MobileNavLabel = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileNavLabel({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-mobile-nav__label", className) }, children);
 });
 MobileNavLabel.displayName = "MobileNav.Label";
 
 /** 헤드리스 부위 toggle. 하위 목록 단추(아래 탭 막대에는 보통 없다) */
-const MobileNavTrigger = React.forwardRef(function MobileNavTrigger({ className, children, ...props }, ref) {
+const MobileNavTrigger = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileNavTrigger({ className, children, ...props }, ref) {
   return h(H.Toggle, { ...props, ref, className: cx(className) }, children);
 });
 MobileNavTrigger.displayName = "MobileNav.Trigger";
 
 /** 헤드리스 부위 sub */
-const MobileNavSub = React.forwardRef(function MobileNavSub({ className, children, ...props }, ref) {
+const MobileNavSub = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileNavSub({ className, children, ...props }, ref) {
   return h(H.Sub, { ...props, ref, className: cx(className) }, children);
 });
 MobileNavSub.displayName = "MobileNav.Sub";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(select, sync)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(select, sync)·제어 값(없음)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function MobileNav(props) {
   return h(H, props);
 }

@@ -5,21 +5,30 @@ import { cx } from "./shared.js";
 const h = React.createElement;
 
 /** Kbd 자신(kbd) */
-const KbdRoot = React.forwardRef(function KbdRoot({ as, className, children, size, ...props }, ref) {
+const KbdRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { size?: "sm" | "lg" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function KbdRoot({ as, className, children, size, ...props }, ref) {
   const tag = as || "kbd";
-  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-kbd", {"sm":"cherrie-kbd--sm","lg":"cherrie-kbd--lg"}[size], className) }, children);
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-kbd", {"sm":"cherrie-kbd--sm","lg":"cherrie-kbd--lg"}[/** @type {NonNullable<typeof size>} */ (size)], className) }, children);
 });
 KbdRoot.displayName = "Kbd";
 
 /** 부위(span) */
-const KbdCombo = React.forwardRef(function KbdCombo({ as, className, children, ...props }, ref) {
+const KbdCombo = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function KbdCombo({ as, className, children, ...props }, ref) {
   const tag = as || "span";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-kbd-combo", className) }, children);
 });
 KbdCombo.displayName = "Kbd.Combo";
 
 /** 부위(span) */
-const KbdSeparator = React.forwardRef(function KbdSeparator({ as, className, children, ...props }, ref) {
+const KbdSeparator = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function KbdSeparator({ as, className, children, ...props }, ref) {
   const tag = as || "span";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...{ "aria-hidden": "true" }, ...props, ref, className: cx("cherrie-kbd-combo__sep", className) }, children);
 });

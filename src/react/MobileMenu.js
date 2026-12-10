@@ -10,90 +10,135 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "MobileMenu" });
 
 /** 헤드리스 부위 back. 헤드리스가 만드는 부위. 전체 화면 메뉴는 쌓이지 않아 늘 비어 있다 */
-const MobileMenuBack = React.forwardRef(function MobileMenuBack({ className, children, ...props }, ref) {
+const MobileMenuBack = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileMenuBack({ className, children, ...props }, ref) {
   return h(H.Back, { ...props, ref, className: cx(className) }, children);
 });
 MobileMenuBack.displayName = "MobileMenu.Back";
 
 /** 헤드리스 부위 opener. 여는 단추. 모양은 Button 을 작성자가 고른다 */
-const MobileMenuTrigger = React.forwardRef(function MobileMenuTrigger({ className, children, ...props }, ref) {
+const MobileMenuTrigger = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileMenuTrigger({ className, children, ...props }, ref) {
   return h(H.Opener, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 MobileMenuTrigger.displayName = "MobileMenu.Trigger";
 
 /** 헤드리스 부위 root */
-const MobileMenuOverlay = React.forwardRef(function MobileMenuOverlay({ className, children, ...props }, ref) {
+const MobileMenuOverlay = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileMenuOverlay({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-mobile-menu", className) }, children);
 });
 MobileMenuOverlay.displayName = "MobileMenu.Overlay";
 
 /** 헤드리스 부위 panel */
-const MobileMenuContent = React.forwardRef(function MobileMenuContent({ className, children, ...props }, ref) {
+const MobileMenuContent = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileMenuContent({ className, children, ...props }, ref) {
   return h(H.Panel, { ...props, ref, className: cx("cherrie-mobile-menu__panel", className) }, h(H.Slot, { part: "back", rank: 1, render: MobileMenuBack }), children == null ? children : h(H.Scope, { ranks: {"back":1} }, children));
 });
 MobileMenuContent.displayName = "MobileMenu.Content";
 
 /** 헤드리스 부위 head */
-const MobileMenuHeader = React.forwardRef(function MobileMenuHeader({ className, children, ...props }, ref) {
+const MobileMenuHeader = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileMenuHeader({ className, children, ...props }, ref) {
   return h(H.Head, { ...props, ref, className: cx("cherrie-mobile-menu__head", className) }, h(H.Slot, { part: "back", rank: 0, render: MobileMenuBack }), children == null ? children : h(H.Scope, { ranks: {"back":0} }, children));
 });
 MobileMenuHeader.displayName = "MobileMenu.Header";
 
 /** 헤드리스 부위 title */
-const MobileMenuTitle = React.forwardRef(function MobileMenuTitle({ className, children, ...props }, ref) {
+const MobileMenuTitle = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileMenuTitle({ className, children, ...props }, ref) {
   return h(H.Title, { "as": "p", ...props, ref, className: cx("cherrie-mobile-menu__title", className) }, children);
 });
 MobileMenuTitle.displayName = "MobileMenu.Title";
 
 /** 헤드리스 부위 close */
-const MobileMenuCloseIcon = React.forwardRef(function MobileMenuCloseIcon({ className, children, ...props }, ref) {
+const MobileMenuCloseIcon = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileMenuCloseIcon({ className, children, ...props }, ref) {
   return h(H.Close, { "type": "button", "aria-label": "메뉴 닫기", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--ghost", "cherrie-btn--icon", className) }, children === undefined ? icon("x") : children);
 });
 MobileMenuCloseIcon.displayName = "MobileMenu.CloseIcon";
 
 /** 헤드리스 부위 body */
-const MobileMenuBody = React.forwardRef(function MobileMenuBody({ className, children, ...props }, ref) {
+const MobileMenuBody = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileMenuBody({ className, children, ...props }, ref) {
   return h(H.Body, { ...props, ref, className: cx("cherrie-mobile-menu__body", className) }, children);
 });
 MobileMenuBody.displayName = "MobileMenu.Body";
 
 /** 디자인만의 부위(p) */
-const MobileMenuGroupLabel = React.forwardRef(function MobileMenuGroupLabel({ as, className, children, ...props }, ref) {
+const MobileMenuGroupLabel = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileMenuGroupLabel({ as, className, children, ...props }, ref) {
   return h(as || "p", { ...((as || "p") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-mobile-menu__group-title", className) }, children);
 });
 MobileMenuGroupLabel.displayName = "MobileMenu.GroupLabel";
 
 /** 디자인만의 부위(ul) */
-const MobileMenuList = React.forwardRef(function MobileMenuList({ as, className, children, ...props }, ref) {
+const MobileMenuList = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileMenuList({ as, className, children, ...props }, ref) {
   return h(as || "ul", { ...((as || "ul") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-mobile-menu__list", className) }, children);
 });
 MobileMenuList.displayName = "MobileMenu.List";
 
 /** 헤드리스 부위 link. 누르면 메뉴가 닫힌다. 첫 초점이 간다 */
-const MobileMenuLink = React.forwardRef(function MobileMenuLink({ className, children, ...props }, ref) {
+const MobileMenuLink = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileMenuLink({ className, children, ...props }, ref) {
   return h(H.Link, { ...props, ref, className: cx("cherrie-mobile-menu__link", className) }, children);
 });
 MobileMenuLink.displayName = "MobileMenu.Link";
 
 /** 헤드리스 부위 footer */
-const MobileMenuFooter = React.forwardRef(function MobileMenuFooter({ className, children, ...props }, ref) {
+const MobileMenuFooter = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileMenuFooter({ className, children, ...props }, ref) {
   return h(H.Footer, { ...props, ref, className: cx("cherrie-mobile-menu__foot", className) }, children);
 });
 MobileMenuFooter.displayName = "MobileMenu.Footer";
 
 /** 헤드리스 부위 cancel */
-const MobileMenuCancel = React.forwardRef(function MobileMenuCancel({ className, children, ...props }, ref) {
+const MobileMenuCancel = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileMenuCancel({ className, children, ...props }, ref) {
   return h(H.Cancel, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 MobileMenuCancel.displayName = "MobileMenu.Cancel";
 
 /** 헤드리스 부위 closer. 닫는 단추. 모양은 Button 을 작성자가 고른다 */
-const MobileMenuClose = React.forwardRef(function MobileMenuClose({ className, children, ...props }, ref) {
+const MobileMenuClose = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MobileMenuClose({ className, children, ...props }, ref) {
   return h(H.Closer, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 MobileMenuClose.displayName = "MobileMenu.Close";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(alert, variant, sheet, open)·제어 값(open)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(alert, variant, sheet, open)·제어 값(open)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function MobileMenu(props) {
   return h(H, props);
 }
