@@ -64,6 +64,10 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     /** @type {any[]} 뿌리가 붙기를 기다리는 효과 */
     waiting: [],
     committed: /** @type {unknown} */ (undefined),
+    /** 효과를 실행하는 중인가(emit 듣개 안에서 API 를 부르면 그 효과도 그 자리에서 실행한다) */
+    effecting: false,
+    /** @type {Set<string>} 지금 on<사건> prop 을 잇고 있는 사건 이름(겹쳐 실행할 때 두 번 잇지 않는다) */
+    listening: new Set(),
     /** @type {(cb: () => void) => () => void} */ sub: () => () => {},
     /** @type {() => unknown} */ snap: () => undefined
   };
@@ -189,8 +193,10 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     const m = inst.machine;
     inst.sub = cb => m.subscribe(() => {
       cb();
-      // 상태는 그대로고 효과만 쌓였으면 다시 그려지지 않는다. 그 효과는 지금 실행한다
-      if (m.getState() === inst.committed) flush();
+      // 상태는 그대로고 효과만 쌓였으면 다시 그려지지 않는다. 그 효과는 지금 실행한다.
+      // 계약 변경(0.2 7단계 DataTable): 효과를 실행하는 중에(emit 듣개 안에서 API 를 불러) 생긴 효과도 다시 그리기를 기다리지 않고 그 자리에서 실행한다.
+      // 바닐라 연결 층과 같은 차례다(듣개가 돌아오기 전에 결과 사건이 나간다). 속성은 다음 그리기에서 적힌다
+      if (m.getState() === inst.committed || inst.effecting) flush();
     });
     inst.snap = () => m.getState();
   }
@@ -225,7 +231,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     /** @type {Array<() => void>} */
     const offs = [];
     fx.forEach(f => {
-      if (f.type !== "emit" || !f.name.startsWith(prefix)) return;
+      if (f.type !== "emit" || !f.name.startsWith(prefix) || inst.listening.has(f.name)) return;
       const handler = inst.props[`on${pascal(f.name.slice(prefix.length))}`];
       if (typeof handler !== "function") return;
       const t = resolve(f.target);
@@ -233,9 +239,12 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       if (!el) return;
       const fn = e => handler(e.detail, e);
       el.addEventListener(f.name, fn);
-      offs.push(() => el.removeEventListener(f.name, fn));
+      inst.listening.add(f.name);
+      offs.push(() => { el.removeEventListener(f.name, fn); inst.listening.delete(f.name); });
     });
-    try { runner().run(fx); } finally { offs.forEach(off => off()); }
+    const outer = inst.effecting;
+    inst.effecting = true;
+    try { runner().run(fx); } finally { inst.effecting = outer; offs.forEach(off => off()); }
   }
 
   /** 그린 뒤: 항목·옵션·이름을 문서에서 다시 읽어 달라졌으면 코어에 알리고, 제어 값을 맞추고, 효과를 실행한다 */

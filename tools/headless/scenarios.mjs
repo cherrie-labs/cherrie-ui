@@ -684,3 +684,23 @@ export const DATATABLE_NARROW = [
   ['마지막 쪽', p => p.evaluate(sel => document.querySelector(sel).click(), `${DN} [data-pg="7"]`), { wait: 120, shot: true }],
   ['정렬 해제', p => p.evaluate(sel => document.querySelector(sel).click(), head(DN, 'name')), T]
 ];
+
+/* 7단계: DataTable 의 React 장면(넓힌 것). 미리보기의 「클라이언트 모드」·「서버 모드」 절을 앱이 그린 쪽과 견준다.
+   걸음은 바닐라 장면(SCENARIOS.DataTable)의 것을 그대로 쓴다. 열 보이기 메뉴·행 높이 탭·행 메뉴 걸음은 뺀다(React 시범은 그 부품을 그리기만 한다) */
+const stripOthers = async p => {
+  await p.evaluate(() => document.querySelectorAll('.pv-stack > section, .pv-density').forEach(s => { if (getComputedStyle(s).display === 'none') s.remove(); }));
+  await listenTable(p);
+};
+const REACT_SKIP = new Set(['행 메뉴 단추도 열지 않는다', '열 메뉴: 역할 열을 숨긴다', '숨긴 열은 검색하지 않는다', '역할 열을 다시 보인다', '행 높이 「한 줄」: 보조 줄은 title 로', '「넉넉」']);
+const dtSteps = SCENARIOS.DataTable;
+const dtAt = label => dtSteps.findIndex(s => s[0] === label);
+export const DATATABLE_CLIENT_BEFORE = `/components/DataTable/preview.html?example=${encodeURIComponent('클라이언트 모드')}`;
+export const DATATABLE_CLIENT = [
+  ['처음: 37명 가운데 1쪽 10행', stripOthers, { shot: true }],
+  ...dtSteps.slice(1, dtAt('서버: 첫 응답')).filter(s => !REACT_SKIP.has(s[0]))
+];
+export const DATATABLE_SERVER_BEFORE = `/components/DataTable/preview.html?example=${encodeURIComponent('서버 모드')}`;
+export const DATATABLE_SERVER = [
+  ['처음: 불러오는 중', stripOthers, { shot: true }],
+  ...dtSteps.slice(dtAt('서버: 첫 응답'), dtAt('390px 틀: 처음'))
+];

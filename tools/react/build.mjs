@@ -45,8 +45,8 @@ export async function build() {
       icons[n][w] = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
     }
   }
-  // 7단계 DataTable: 쪽 넘김 화살표, 검색·빈 행·내보내기 아이콘
-  for (const n of ['caret-left', 'caret-right', 'magnifying-glass', 'tray', 'export']) {
+  // 7단계 DataTable: 쪽 넘김 화살표, 검색·빈 행·내보내기·열 메뉴·행 메뉴 아이콘
+  for (const n of ['caret-left', 'caret-right', 'magnifying-glass', 'tray', 'export', 'columns', 'dots-three-vertical']) {
     icons[n] = {};
     for (const w of ['regular', 'bold']) {
       const svg = await fs.readFile(path.join(root, 'vendor/phosphor', w, `${n}.svg`), 'utf8');

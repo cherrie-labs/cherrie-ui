@@ -2,12 +2,13 @@
 // 시험(test-react.mjs --only controlled)이 window.T 로 부모 상태를 바꾸고 결과를 읽는다.
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
-import { dialog, drawer, combobox } from '../../../src/headless/core/index.js';
+import { dialog, drawer, combobox, datatable } from '../../../src/headless/core/index.js';
 import { createComponent, CherrieRoot } from '../../../src/headless/react/index.js';
 
 const Dialog = createComponent(dialog);
 const Drawer = createComponent(drawer);
 const Combobox = createComponent(combobox);
+const DT = createComponent(datatable);
 const log = [];
 window.T = { log };
 
@@ -87,6 +88,52 @@ function Drawers({ prefix }) {
   );
 }
 
+
+/* 7단계 DataTable: 제어 값(sort·selected·search·pageSize·page)을 부모가 받아들이거나(accept) 거부한다(늘 처음 값).
+   행은 앱이 코어의 뷰(onView)대로 그린다. window.T[id] 로 부모 상태를 코드에서 바꾼다 */
+const PEOPLE = [['a', '가람'], ['b', '보라'], ['c', '다온'], ['d', '라희'], ['e', '마루']];
+const DT_ROWS = PEOPLE.map(([key, name]) => ({ key, cells: { name: { text: name } } }));
+const NAMES = Object.fromEntries(PEOPLE);
+function ControlledTable({ id, accept }) {
+  const [sort, setSort] = React.useState('');
+  const [selected, setSelected] = React.useState([]);
+  const [search, setSearch] = React.useState('');
+  const [pageSize, setPageSize] = React.useState(2);
+  const [page, setPage] = React.useState(1);
+  const [view, setView] = React.useState({ keys: [], page: 1, total: 0 });
+  const api = React.useRef(null);
+  const renders = React.useRef(0);
+  renders.current++;
+  window.T[id] = { setSort, setSelected, setSearch, setPageSize, setPage, renders: () => renders.current };
+  const ask = (name, set) => v => { log.push(`${id}:${name}:${JSON.stringify(v)}`); if (accept) set(v); };
+  const onView = React.useCallback(v => {
+    if (!v.ready) { queueMicrotask(() => api.current && api.current.sync({ rows: DT_ROWS })); return; }
+    setView(v);
+  }, []);
+  return (
+    <DT size={2} apiRef={api} onView={onView}
+      sort={sort} onSortChange={ask('sort', setSort)} selected={selected} onSelectedChange={ask('selected', setSelected)}
+      search={search} onSearchChange={ask('search', setSearch)} pageSize={pageSize} onPageSizeChange={ask('pageSize', setPageSize)}
+      page={page} onPageChange={ask('page', setPage)}>
+      <DT.Root id={id}>
+        <DT.Search id={`${id}-q`} aria-label="찾기" />
+        <table>
+          <thead><tr>
+            <th><DT.SelectAll type="checkbox" id={`${id}-all`} aria-label="이 쪽 전체" /></th>
+            <DT.Head data-col="name" id={`${id}-head`}><DT.Sort id={`${id}-sort`}>이름</DT.Sort></DT.Head>
+          </tr></thead>
+          <DT.Body>
+            {view.keys.map(k => <DT.Row key={k} data-key={k}><td><DT.Select type="checkbox" aria-label={`${NAMES[k]} 선택`} /></td><td>{NAMES[k]}</td></DT.Row>)}
+          </DT.Body>
+        </table>
+        <DT.Size id={`${id}-size`} aria-label="쪽당"><option value="2">2</option><option value="5">5</option></DT.Size>
+        <DT.Page id={`${id}-next`} data-pg="next">다음</DT.Page>
+        <output id={`${id}-state`}>{`${view.page}/${view.keys.join(',')}`}</output>
+      </DT.Root>
+    </DT>
+  );
+}
+
 const strict = new URLSearchParams(location.search).has('strict');
 const wrap = el => (strict ? <React.StrictMode>{el}</React.StrictMode> : el);
 createRoot(document.getElementById('a')).render(wrap(
@@ -94,6 +141,7 @@ createRoot(document.getElementById('a')).render(wrap(
     <AcceptDialog /><RejectDialog /><DefaultOpenDialog />
     <ValueBox id="val-acc" accept /><ValueBox id="val-rej" />
     <Drawers prefix="r1" />
+    <ControlledTable id="dt-acc" accept /><ControlledTable id="dt-rej" />
   </CherrieRoot>
 ));
 // 둘째 루트: 저장소가 따로라 첫 루트의 서랍과 쌓이지 않는다

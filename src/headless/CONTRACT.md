@@ -280,7 +280,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계 DataTable | `EventInfo.interactive`(대상과 듣개 사이에 조작 요소가 있나), 중립 키 이벤트에 `altKey`·`ctrlKey`·`metaKey` | 바닐라·React·Vue 연결 층이 채운다. 행을 누르면 여는 표가 행 안의 단추·체크 상자·메뉴를 가른다 |
 | 7단계 DataTable | 효과 `navigate { href }` | DOM 실행기가 `location.assign` 한다 |
 | 7단계 DataTable | `ControlSpec.type`에 `number`·`string[]` | 생성기가 `number`·`readonly string[]` 타입을 쓴다 |
-| 7단계 DataTable | 바닐라 연결 층: 효과를 실행하는 동안(emit 듣개 안에서 API 를 부른 경우) 보낸 사건의 속성·효과를 그 자리에서 마저 적고 실행한다. 전에는 이번 차례가 끝난 뒤로 미뤘다 | 없음. React·Vue 연결 층은 이미 그 자리에서 실행했다. 옛 스크립트처럼 듣개가 돌아오기 전에 결과 사건(`select` 등)이 나간다 |
+| 7단계 DataTable | 바닐라·React·Vue 연결 층: 효과를 실행하는 동안(emit 듣개 안에서 API 를 부른 경우) 보낸 사건의 효과를 그 자리에서 마저 실행한다(바닐라는 속성도 먼저 적는다. React·Vue 는 속성을 다음 그리기에서 적는다). 전에는 이번 차례가 끝난 뒤(React·Vue 는 다시 그린 뒤)로 미뤘다 | 없음. 옛 스크립트처럼 듣개가 돌아오기 전에 결과 사건(`select` 등)이 나간다. 같은 사건 이름의 on<사건> prop 은 겹쳐 실행해도 한 번만 부른다 |
 
 ## 요소를 그리는 연결 층(React·Vue)
 

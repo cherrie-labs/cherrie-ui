@@ -703,7 +703,8 @@ function createDataTable(init) {
       }
       case "select": {
         const it = s.selects.find(x => x.key === key);
-        if (!it) return bundle();
+        // 아직 읽지 않은 칸도 checked 와 (빈) 듣개를 준다(React 가 처음부터 제어되는 칸으로 그린다. 읽으면 그 행의 값으로 바뀐다)
+        if (!it) return bundle({ checked: false }, { input: () => {} });
         return bundle({ checked: s.selected.includes(it.row) }, { input: () => send({ type: "select-row", row: it.row }) });
       }
       case "expand": {

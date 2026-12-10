@@ -13,7 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { launchBrowser } from '../capture/browser.mjs';
 import { harness, SCENARIOS } from '../headless/scenarios.mjs';
-import { DATATABLE_NARROW, DATATABLE_NARROW_BEFORE } from '../headless/scenarios.mjs';
+import { DATATABLE_NARROW, DATATABLE_NARROW_BEFORE, DATATABLE_CLIENT, DATATABLE_CLIENT_BEFORE, DATATABLE_SERVER, DATATABLE_SERVER_BEFORE } from '../headless/scenarios.mjs';
 import { build, OUT } from './build.mjs';
 import { createServer } from './serve.mjs';
 
@@ -72,6 +72,20 @@ function report(title, r) {
 
 /** 캡처만 하는 장면: 장면의 shot 걸음까지 그대로 따라가되 캡처를 찍는 걸음만 남긴다(390px 어두운 테마) */
 const shotOnly = scenario => scenario.map(([label, act, o = {}]) => [label, act, { ...o }]);
+/** 좁은 폭(390px)에서는 표 머리·체크 칸·쪽당 개수가 목록 모양 뒤로 숨는다. 두 쪽 모두 누르기·고르기를 요소에 직접 보낸다(같은 걸음을 두 쪽에 똑같이) */
+const direct = scenario => scenario.map(([label, act, o = {}]) => [label, p => act(new Proxy(p, {
+  get(t, k) {
+    if (k === 'click') return sel => t.evaluate(s => /** @type {HTMLElement} */ (document.querySelector(s)).click(), sel);
+    if (k === 'selectOption') return (sel, v) => t.evaluate(([s, val]) => {
+      const el = /** @type {HTMLSelectElement} */ (document.querySelector(s));
+      el.value = val;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    }, [sel, v]);
+    const v = Reflect.get(t, k);
+    return typeof v === 'function' ? v.bind(t) : v;
+  }
+})), { ...o }]);
 
 try {
   /* 0. 타입: 생성한 index.d.ts 와 헤드리스 연결 층 d.ts 로 짠 코드(types-check.tsx)가 tsc 를 지나고, 반례(types-neg.tsx 의 @ts-expect-error)가 모두 오류다 */
@@ -136,15 +150,23 @@ try {
     }
   }
 
-  /* 2-1. 7단계 DataTable: 앱이 코어의 뷰대로 행을 그린다. 미리보기의 「390px 틀」 절만 견준다(서버 그리기·수화 포함) */
+  /* 2-1. 7단계 DataTable: 앱이 코어의 뷰대로 행을 그린다. 미리보기의 절(클라이언트 모드·서버 모드·390px 틀)마다 ?example 로 그 절만 남겨 견준다(서버 그리기·수화 포함) */
   const dtWanted = !pickArg || pickArg.includes('DataTable');
+  const DT_SETS = [
+    ['클라이언트 모드', DATATABLE_CLIENT, DATATABLE_CLIENT_BEFORE],
+    ['서버 모드', DATATABLE_SERVER, DATATABLE_SERVER_BEFORE],
+    ['390px 틀', DATATABLE_NARROW, DATATABLE_NARROW_BEFORE]
+  ];
+  const dtAfter = (example, q) => `/components/DataTable/react.html?example=${encodeURIComponent(example)}${q ? `&${q.slice(1)}` : ''}`;
   for (const v of want('compare') && dtWanted ? variants : []) {
-    const r = await compare('DataTable', DATATABLE_NARROW, { before: DATATABLE_NARROW_BEFORE, after: `/components/DataTable/react.html${v.q}`, ready: 'html[data-react-ready]', tag: v.tag });
-    report(`DataTable(390px 틀) — ${titles[v.tag]}`, r);
+    for (const [example, scenario, before] of DT_SETS) {
+      const r = await compare('DataTable', scenario, { before, after: dtAfter(example, v.q), ready: 'html[data-react-ready]', tag: `-${example.replace(/\s+/g, '')}${v.tag}` });
+      report(`DataTable(${example}) — ${titles[v.tag]}`, r);
+    }
   }
-  if (want('compare') && dtWanted) {
-    const r = await compare('DataTable', shotOnly(DATATABLE_NARROW), { before: DATATABLE_NARROW_BEFORE, after: '/components/DataTable/react.html', ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: '-390-dark' });
-    report('DataTable(390px 틀) — 390px 어두운 테마', r);
+  for (const [example, scenario, before] of want('compare') && dtWanted ? DT_SETS : []) {
+    const r = await compare('DataTable', example === '390px 틀' ? shotOnly(scenario) : direct(scenario), { before, after: dtAfter(example, ''), ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: `-${example.replace(/\s+/g, '')}-390-dark` });
+    report(`DataTable(${example}) — 390px 어두운 테마`, r);
   }
 
   /* 3. 390px 어두운 테마 캡처 */
@@ -205,6 +227,51 @@ try {
     s = await state();
     check(s.valAcc === '미국' && s.valAccOut === 'us', `받아들이는 부모: 고르면 onValueChange(us) → 미국(${s.valAcc}, ${s.valAccOut})`);
     check(s.valRej === '대한민국' && s.log.includes('val-rej:us'), `거부하는 부모: onValueChange(us) 는 오지만 kr 로 되돌아간다(${s.valRej})`);
+
+    // 7단계 DataTable: 사용자 조작은 요청(on<값>Change)만, 받아들이는 부모는 따르고 거부하는 부모는 그대로. 코드로 바꾼 값은 따르고, 같은 내용의 배열 되울림은 다시 알리지 않는다
+    const dt = id => page.evaluate(i => {
+      const q = s => document.querySelector(s);
+      const all = /** @type {HTMLInputElement} */ (q(`#${i}-all`));
+      return {
+        state: q(`#${i}-state`).textContent, sort: q(`#${i}-head`).getAttribute('aria-sort'), q: /** @type {HTMLInputElement} */ (q(`#${i}-q`)).value,
+        size: /** @type {HTMLSelectElement} */ (q(`#${i}-size`)).value, all: `${all.checked}${all.indeterminate}`,
+        checked: [...document.querySelectorAll(`#${i} tbody tr`)].filter(tr => /** @type {HTMLInputElement} */ (tr.querySelector('input')).checked).map(tr => tr.getAttribute('data-key')).join(',')
+      };
+    }, id);
+    const logOf = async pre => (await page.evaluate(() => window.T.log.slice())).filter(l => l.startsWith(pre));
+    let d = await dt('dt-acc');
+    check(d.state === '1/a,b' && d.sort === 'none', `DataTable 처음: 1쪽 a,b(${d.state})`);
+    for (const id of ['dt-acc', 'dt-rej']) {
+      await page.click(`#${id}-sort`); await tick();
+      await page.click(`#${id} tbody tr[data-key="a"] input`); await tick();
+      await page.fill(`#${id}-q`, '보'); await page.press(`#${id}-q`, 'Enter'); await tick();
+    }
+    d = await dt('dt-acc');
+    check(d.sort === 'ascending' && d.checked === '' && d.state === '1/b' && d.q === '보', `받아들이는 부모: 정렬·검색을 따른다(${JSON.stringify(d)})`);
+    const r = await dt('dt-rej');
+    check(r.sort === 'none' && r.checked === '' && r.state === '1/a,b' && r.q === '보', `거부하는 부모: 정렬·고르기·검색이 그대로(칸 글자만 남는다)(${JSON.stringify(r)})`);
+    const rl = await logOf('dt-rej:');
+    check(['dt-rej:sort:"name"', 'dt-rej:selected:["a"]', 'dt-rej:search:"보"'].every(x => rl.includes(x)), `거부하는 부모도 요청은 받는다(${rl})`);
+    const al = await logOf('dt-acc:selected');
+    check(al.includes('dt-acc:selected:["a"]'), `받아들이는 부모: 고르기 요청(${al})`);
+    // 코드로 바꾼다: 검색 지우기·쪽당 5·고른 행 둘·내림차순
+    await page.evaluate(() => { const t = window.T['dt-acc']; t.setSearch(''); t.setPageSize(5); t.setSelected(['a', 'c']); t.setSort('-name'); }); await tick();
+    d = await dt('dt-acc');
+    check(d.q === '' && d.size === '5' && d.sort === 'descending' && d.state === '1/b,e,d,c,a', `코드로 바꾼 값: 검색·쪽당 개수·정렬(${JSON.stringify(d)})`);
+    check(d.checked.split(',').sort().join(',') === 'a,c' && d.all === 'falsetrue', `코드로 고른 행: 체크와 전체 칸 일부(${JSON.stringify(d)})`);
+    const before = (await logOf('dt-acc:')).length;
+    const n0 = await page.evaluate(() => window.T['dt-acc'].renders());
+    await page.evaluate(() => window.T['dt-acc'].setSelected(['a', 'c'])); await tick();
+    const n1 = await page.evaluate(() => window.T['dt-acc'].renders());
+    check((await logOf('dt-acc:')).length === before, '같은 내용의 배열을 다시 내려도 onSelectedChange 를 부르지 않는다(되울림 없음)');
+    check(n1 - n0 <= 2, `같은 내용의 배열 되울림은 한 번만 다시 그린다(${n1 - n0})`);
+    // 거부하는 부모: 쪽당 개수·쪽 넘김도 요청만
+    await page.selectOption('#dt-rej-size', '5'); await tick();
+    await page.click('#dt-rej-next'); await tick();
+    const r2 = await dt('dt-rej');
+    check(r2.size === '2' && r2.state.startsWith('1/'), `거부하는 부모: 쪽당 개수·쪽이 그대로(${JSON.stringify(r2)})`);
+    const rl2 = await logOf('dt-rej:');
+    check(rl2.includes('dt-rej:pageSize:5') && rl2.includes('dt-rej:page:2'), `거부하는 부모: 쪽당 개수·쪽 요청(${rl2})`);
 
     // 여러 루트: 첫 루트의 서랍 A·B 는 쌓이고, 둘째 루트의 서랍 A 는 따로 첫 단이다
     await page.click('#r1-a-open'); await page.waitForTimeout(400);
