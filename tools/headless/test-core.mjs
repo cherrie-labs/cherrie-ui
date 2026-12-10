@@ -8,6 +8,7 @@ import { dialog, drawer, menu, combobox } from '../../src/headless/core/index.js
 import { splitHit, particle, filterOptions } from '../../src/headless/core/text.js';
 import { createStack } from '../../src/headless/core/stack.js';
 import { applyBundle, restore } from '../../src/headless/vanilla/apply.js';
+import { navigate, typeahead, startsWithText, listboxNodes } from '../../src/headless/core/listbox.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 assert.equal(typeof globalThis.document, 'undefined', 'node 에는 document 가 없어야 한다');
@@ -650,6 +651,67 @@ test('Combobox 제어 value: 고르기는 요청만 하고 고른 값을 두되,
 test('Menu 항목: 역할을 모르는 항목은 menuitem', () => {
   const m = menu.create({ name: 'menu', options: {}, ids: { content: 'mc' }, items: {} });
   assert.equal(m.props('item', 'x').attrs.role, 'menuitem');
+});
+
+/* ── 목록 상자 공용(listbox.js) ── */
+test('목록 상자 이동: 감아 돌기·끝에서 멈춤·PageUp/Down·가로 화살표', () => {
+  assert.equal(navigate('ArrowDown', -1, 3), 0);
+  assert.equal(navigate('ArrowUp', -1, 3), 2);
+  assert.equal(navigate('ArrowDown', 2, 3), 0, '감아 돈다');
+  assert.equal(navigate('ArrowDown', 2, 3, { wrap: false }), 2, '끝에서 멈춘다');
+  assert.equal(navigate('ArrowUp', 0, 3, { wrap: false }), 0);
+  assert.equal(navigate('End', 0, 3), 2);
+  assert.equal(navigate('PageDown', 1, 30, { page: 10 }), 11);
+  assert.equal(navigate('PageDown', 1, 30), null, 'page 가 없으면 PageDown 을 받지 않는다');
+  assert.equal(navigate('ArrowRight', 0, 3), null, '가로 화살표는 horizontal 일 때만');
+  assert.equal(navigate('ArrowRight', 0, 3, { horizontal: true }), 1);
+  assert.equal(navigate('ArrowDown', 0, 0), null, '칸이 없으면 null');
+});
+
+test('글자 찾기: 첫소리, 같은 글자 거듭 치기, 쌓인 글자 비우기 타이머', () => {
+  assert.equal(startsWithText('보통', 'ㅂ'), true);
+  assert.equal(startsWithText('보통', 'ㅂㅌ'), true);
+  assert.equal(startsWithText('보통', 'ㅂ', false), false);
+  const labels = ['빠름', '보통', '느림', '바다'];
+  let fx = [];
+  let r = typeahead('', 'ㅂ', labels, -1, fx);
+  assert.deepEqual([r.index, r.buffer], [1, 'ㅂ']);
+  assert.deepEqual(types(fx), ['cancel-timer', 'timer']);
+  assert.deepEqual(fx[1].then, { type: 'typeahead-reset' });
+  r = typeahead(r.buffer, 'ㅂ', labels, r.index, fx = []);
+  assert.equal(r.index, 3, '같은 글자를 거듭 치면 다음 항목');
+  r = typeahead('', 'n', ['Apple', 'nut', 'Nest'], 1, fx = [], { from: 'next', ms: 700, resetType: 'reset' });
+  assert.equal(r.index, 2);
+  assert.equal(fx[1].ms, 700);
+  assert.equal(typeahead('', 'z', ['a'], 0, []).index, -1);
+});
+
+test('목록 상자 그리기: 고름·꺼짐·강조를 ARIA 와 data-* 로 한 번에, 묶음 머리, 결과 없음', () => {
+  const items = [{ value: 'a', label: '사과', group: '과일' }, { value: 'b', label: '배', group: '과일', disabled: true }, { value: 'c', label: '오이' }];
+  const picked = [];
+  const nodes = listboxNodes({
+    listId: 'L', items, optionId: o => `L-${o.value}`, optionKey: o => o.value,
+    row: o => ['a', 'c'].indexOf(o.value), selected: o => o.value === 'c', active: 0, query: '사',
+    onPick: i => picked.push(i)
+  });
+  assert.equal(nodes[0].attrs.role, 'group');
+  const [head, a, b] = nodes[0].children;
+  assert.equal(head.attrs['data-cherrie-part'], 'group-label');
+  assert.equal(a.attrs['data-highlighted'], true);
+  assert.equal(a.attrs['aria-selected'], 'false');
+  assert.equal(b.attrs['aria-disabled'], 'true');
+  assert.equal(b.attrs['data-disabled'], true);
+  assert.deepEqual(b.on, {}, '꺼진 옵션은 누를 수 없다');
+  assert.equal(nodes[1].attrs['aria-selected'], 'true');
+  assert.equal(nodes[1].attrs['data-selected'], true);
+  const label = a.children.find(k => k.attrs['data-cherrie-part'] === 'option-label');
+  assert.equal(label.children[0].attrs['data-cherrie-part'], 'hit', '일치 구간');
+  a.on.click();
+  assert.deepEqual(picked, [0]);
+  const empty = listboxNodes({ listId: 'L', items: [], optionId: String, optionKey: String, row: () => -1, selected: () => false, active: -1, empty: '없음' });
+  assert.equal(empty[0].attrs['data-cherrie-part'], 'status');
+  const start = listboxNodes({ listId: 'L', items: [items[2]], optionId: String, optionKey: o => o.value, row: () => 0, selected: () => true, active: -1, check: 'start' });
+  assert.equal(start[0].children[0].attrs['data-cherrie-part'], 'option-check', '체크 표시를 앞에 둘 수 있다(메뉴 면)');
 });
 
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);
