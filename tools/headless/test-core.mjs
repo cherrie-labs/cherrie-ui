@@ -726,7 +726,7 @@ test('Stat: 글자를 칸으로 나누고 sr 하나만 읽힌다. set 은 묶음
   assert.deepEqual(ex.children('root')[0].children, ['5,322']);
 });
 
-test('MetadataList: 복사 성공이면 체크·이름표·알림, 1.5초 뒤 되돌림. 실패면 알림만', () => {
+test('MetadataList: 복사 성공이면 체크·알림, 1.5초 뒤 되돌림. 단추 이름은 작성자 것 그대로. 실패면 알림만', () => {
   const m = metadataList.create({ name: 'metadata-list', options: {}, ids: {}, items: { copy: [{ key: 'c1', value: 'ORD-1', label: '주문 번호 복사' }] } });
   assert.equal(m.props('copy', 'c1').attrs['aria-label'], '주문 번호 복사');
   assert.equal(m.children('copy', 'c1')[0].attrs['data-icon'], 'copy');
@@ -735,13 +735,11 @@ test('MetadataList: 복사 성공이면 체크·이름표·알림, 1.5초 뒤 �
   assert.deepEqual([clip.type, clip.text], ['clipboard', 'ORD-1']);
   m.send(clip.then);
   const b = m.props('copy', 'c1').attrs;
-  assert.deepEqual([b['aria-label'], b['data-copy-label'], b['data-copied']], ['복사했습니다', '주문 번호 복사', true]);
+  assert.deepEqual([b['aria-label'], b['data-copy-label'], b['data-copied']], ['주문 번호 복사', undefined, true], '이름은 바꾸지 않는다(작성자 ARIA 가 원천)');
   assert.equal(m.children('copy', 'c1')[0].attrs['data-icon'], 'check');
   assert.deepEqual(m.children('live'), ['복사했습니다.']);
   const t = m.takeEffects().find(f => f.type === 'timer');
   assert.equal(t.ms, 1500);
-  // 바뀐 aria-label 을 다시 읽어도(data-copy-label 이 먼저) 원래 이름을 잃지 않는다
-  m.send({ type: '$items', part: 'copy', items: [{ key: 'c1', value: 'ORD-1', label: '주문 번호 복사' }] });
   m.send(t.then);
   assert.equal(m.props('copy', 'c1').attrs['aria-label'], '주문 번호 복사');
   assert.equal(m.props('copy', 'c1').attrs['data-copied'], false);
@@ -750,6 +748,11 @@ test('MetadataList: 복사 성공이면 체크·이름표·알림, 1.5초 뒤 �
   assert.equal(m.props('copy', 'c1').attrs['data-copied'], false);
   assert.match(m.children('live')[0], /직접 복사/);
   assert.equal(m.props('live').attrs.role, 'status');
+  // 작성자가 이름을 주지 않았으면 기본 이름. 다시 읽어도(값 복사) 같은 값이라 흔들리지 않는다
+  const bare = metadataList.create({ name: 'metadata-list', options: {}, ids: {}, items: { copy: [{ key: 'c', value: 'x', label: null }] } });
+  assert.equal(bare.props('copy', 'c').attrs['aria-label'], '값 복사');
+  bare.send({ type: '$items', part: 'copy', items: [{ key: 'c', value: 'x', label: '값 복사' }] });
+  assert.equal(bare.props('copy', 'c').attrs['aria-label'], '값 복사');
 });
 
 test('Timer: 시작·멈춤·계속·경고·끝. 글자는 시계에서 읽는다. 사건과 aria-pressed·data-pressed·data-status', () => {

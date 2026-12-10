@@ -50,3 +50,7 @@ node tools/headless/test-partmap.mjs
 ```
 
 생성물을 손으로 고치지 않는다. 손으로 고칠 일이 생기면 표에 칸을 더하거나 틀을 고친다. `tools/capture/test-built-fresh.mjs`가 생성물과 생성기 출력이 한 글자라도 다르면 실패한다.
+
+## 변형 prop 이름
+
+변형 prop은 뜻에 따라 이름을 고른다. 방향은 `orientation`, 시각 모양은 `variant`(solid·subtle·outline·ghost·joined 같은 것), 의미·색은 `tone`, 촘촘함은 `density`, 크기는 `size`, 배치 꼴(칸 수·격자처럼 자식을 늘어놓는 방법)은 `layout`이다. 예약된 이름과 네이티브 HTML 속성 이름(`as`·`className`·`children`·`style`·`key`·`ref`·`icon`·`type`·`value`·`name`·`width`·`height`·`color`·`hidden`·`title` 등)은 변형 이름으로 쓰지 않는다.

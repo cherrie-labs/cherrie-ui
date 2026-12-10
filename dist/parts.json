@@ -193,8 +193,8 @@
   ]
  },
  "size": {
-  "dist/armatura.min.css": 43051,
-  "dist/armatura.min.js": 120392,
+  "dist/armatura.min.css": 43062,
+  "dist/armatura.min.js": 120317,
   "dist/parts/tokens.min.css": 4259,
   "dist/parts/css/00-base.min.css": 1415,
   "dist/parts/css/accordion.min.css": 550,
@@ -285,7 +285,7 @@
   "dist/parts/css/text.min.css": 497,
   "dist/parts/css/time-input.min.css": 443,
   "dist/parts/css/timeline.min.css": 595,
-  "dist/parts/css/timer.min.css": 296,
+  "dist/parts/css/timer.min.css": 318,
   "dist/parts/css/timestamp.min.css": 224,
   "dist/parts/css/toast.min.css": 846,
   "dist/parts/css/toggle-button.min.css": 611,
@@ -331,7 +331,7 @@
   "dist/parts/js/markdown.min.js": 1288,
   "dist/parts/js/menu.min.js": 943,
   "dist/parts/js/mermaid.min.js": 5416,
-  "dist/parts/js/metadata-list.min.js": 641,
+  "dist/parts/js/metadata-list.min.js": 609,
   "dist/parts/js/mobile-nav.min.js": 619,
   "dist/parts/js/multi-select.min.js": 1914,
   "dist/parts/js/number-input.min.js": 2150,

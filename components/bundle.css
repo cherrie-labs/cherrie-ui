@@ -5242,8 +5242,10 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
 .cherrie-timer[data-tone="danger"] .cherrie-timer__display { color: var(--cherrie-danger-text); }
 
 /* 「N초 뒤 다시」 작은 변형 */
-.cherrie-timer-resend { display: inline-flex; align-items: center; gap: var(--cherrie-space-8); }
+.cherrie-timer-resend { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: var(--cherrie-space-8); }
 .cherrie-timer-resend__count { font: 500 var(--cherrie-type-body-sm-size)/var(--cherrie-type-body-sm-line) var(--cherrie-font-sans); font-variant-numeric: tabular-nums; color: var(--cherrie-text-2); }
+/* 생성 부품(Timer.Root variant="resend")은 cherrie-timer 와 함께 붙고, 초 글자 칸이 Timer.Display(cherrie-timer__display)다. 작은 줄 글자를 그대로 따르게 한다 */
+.cherrie-timer-resend .cherrie-timer-resend__count .cherrie-timer__display { font: inherit; letter-spacing: inherit; color: inherit; }
 
 /* ── timestamp.css ── */
 /* Timestamp */

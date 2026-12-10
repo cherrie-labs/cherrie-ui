@@ -14,9 +14,9 @@ const TimerLive = React.forwardRef(function TimerLive({ className, children, ...
 });
 TimerLive.displayName = "Timer.Live";
 
-/** 헤드리스 부위 root */
-const TimerRoot = React.forwardRef(function TimerRoot({ className, children, size, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-timer", {"sm":"cherrie-timer--sm"}[size], className) }, children, h(TimerLive));
+/** 헤드리스 부위 root. variant="resend" 는 「N초 뒤 다시」 꼴(다시 보내기 단추 옆 작은 초 글자) */
+const TimerRoot = React.forwardRef(function TimerRoot({ className, children, size, variant, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-timer", {"sm":"cherrie-timer--sm"}[size], {"resend":"cherrie-timer-resend"}[variant], className) }, children, h(TimerLive));
 });
 TimerRoot.displayName = "Timer.Root";
 
@@ -38,9 +38,9 @@ const TimerAction = React.forwardRef(function TimerAction({ className, children,
 });
 TimerAction.displayName = "Timer.Action";
 
-/** 헤드리스 부위 when. data-timer-when 의 상태(idle running paused ended)일 때만 보인다 */
-const TimerWhen = React.forwardRef(function TimerWhen({ className, children, ...props }, ref) {
-  return h(H.When, { ...props, ref, className: cx(className) }, children);
+/** 헤드리스 부위 when. data-timer-when 의 상태(idle running paused ended)일 때만 보인다. variant="count" 는 「N초 뒤 다시」의 초 글자 줄 */
+const TimerWhen = React.forwardRef(function TimerWhen({ className, children, variant, ...props }, ref) {
+  return h(H.When, { ...props, ref, className: cx({"count":"cherrie-timer-resend__count"}[variant], className) }, children);
 });
 TimerWhen.displayName = "Timer.When";
 

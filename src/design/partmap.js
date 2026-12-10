@@ -626,8 +626,12 @@ export const partmap = {
         "variants": {
           "size": {
             "sm": "cherrie-timer--sm"
+          },
+          "variant": {
+            "resend": "cherrie-timer-resend"
           }
-        }
+        },
+        "note": "variant=\"resend\" 는 「N초 뒤 다시」 꼴(다시 보내기 단추 옆 작은 초 글자)"
       },
       "display": {
         "name": "Display",
@@ -665,7 +669,12 @@ export const partmap = {
         "states": [
           "[hidden]"
         ],
-        "note": "data-timer-when 의 상태(idle running paused ended)일 때만 보인다"
+        "variants": {
+          "variant": {
+            "count": "cherrie-timer-resend__count"
+          }
+        },
+        "note": "data-timer-when 의 상태(idle running paused ended)일 때만 보인다. variant=\"count\" 는 「N초 뒤 다시」의 초 글자 줄"
       },
       "live": {
         "name": "Live",

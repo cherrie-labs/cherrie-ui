@@ -46,16 +46,6 @@ const SHOT_ALLOW = {
   }
 };
 
-// data 묶음(7단계)
-const TIMER_ICON_EDGE = {
-  visible: 5,
-  why: '390px 어두운 테마에서 스톱워치 「재설정」 아이콘(arrow-counter-clockwise) 가장자리 화소 5개가 3~21 단계 다르다. 마크업과 아이콘 경로가 같고 첫 캡처(시간이 흐르기 전)에서는 같은 화소다. 앞 걸음의 시간 흐름 뒤 래스터 반올림으로 본다(원인 확정 못 함)'
-};
-Object.assign(SHOT_ALLOW, {
-  'Timer/남은 59초: 경고 색(data-tone=warning)': TIMER_ICON_EDGE,
-  'Timer/끝: data-tone=danger, 알림 칸, 다시 보내기 단추가 켜진다': TIMER_ICON_EDGE
-});
-
 let failed = false;
 const fail = msg => { failed = true; console.log(`  ✗ ${msg}`); };
 const pass = msg => console.log(`PASS: ${msg}`);

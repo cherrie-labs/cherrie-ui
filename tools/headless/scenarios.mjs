@@ -57,8 +57,10 @@ export function observe() {
     timerLog: (document.getElementById('pv-log') || { textContent: null }).textContent,
     copies: [...document.querySelectorAll('[data-cherrie~="metadata-list"] [data-copy]')].map(b => {
       const icon = b.querySelector('svg[data-icon]');
-      return `${b.getAttribute('aria-label')}|copied=${b.hasAttribute('data-copied')}|${icon ? icon.getAttribute('data-icon') : '-'}`;
+      return `copied=${b.hasAttribute('data-copied')}|${icon ? icon.getAttribute('data-icon') : '-'}`;
     }),
+    // 복사 단추 이름: 복사한 동안에도 작성자 이름 그대로다(「복사했습니다.」는 알림 칸만 읽는다)
+    copyNames: [...document.querySelectorAll('[data-cherrie~="metadata-list"] [data-copy]')].map(b => b.getAttribute('aria-label')),
     copyLive: [...document.querySelectorAll('[data-cherrie~="metadata-list"] + [role="status"]')].map(l => l.textContent),
     clip: document.body.dataset.clip || null
   };
@@ -307,13 +309,13 @@ Object.assign(SCENARIOS, {
   MetadataList: [
     ['처음', () => {}, { shot: true }],
     ['클립보드를 못 쓰면 직접 복사하라고 알린다', click('#order-meta [data-copy]'), { wait: 200 }],
-    ['클립보드 권한을 주고 누르면 체크·「복사했습니다」', async p => {
+    ['클립보드 권한을 주고 누르면 체크·알림 칸 「복사했습니다.」', async p => {
       await p.context().grantPermissions(['clipboard-read', 'clipboard-write']);
       await p.click('#order-meta [data-copy]');
-    }, { wait: 200, shot: true }],
-    ['복사한 글자', async p => p.evaluate(async () => { document.body.dataset.clip = await navigator.clipboard.readText(); }), { wait: 50 }],
+    }, { wait: 200, shot: true  }],
+    ['복사한 글자', async p => p.evaluate(async () => { document.body.dataset.clip = await navigator.clipboard.readText(); }), { wait: 50  }],
     ['1.5초 뒤 단추가 돌아온다', () => {}, { wait: 1600 }],
-    ['키보드로 다시 누르기', async p => { await p.focus('#order-meta [data-copy]'); await p.keyboard.press('Enter'); }, { wait: 200 }]
+    ['키보드로 다시 누르기', async p => { await p.focus('#order-meta [data-copy]'); await p.keyboard.press('Enter'); }, { wait: 200  }]
   ],
   Timer: [
     ['처음: 거꾸로 세기 01:10, 자동 시작한 타이머', () => {}, { shot: true }],

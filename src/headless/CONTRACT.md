@@ -222,7 +222,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 
 - Timestamp 글자는 붙은 뒤(`connect`)에 처음 센다. 서버 그리기와 수화 첫 그림에서는 빈 `<time datetime>`이다. 기준 시각은 옵션 `now`(조상 `data-now`, 없으면 `<html data-cherrie-now>`), 없으면 지금이다. 꼴 옵션 이름은 React `style`과 겹치지 않게 `format`(마크업은 그대로 `data-style`)이다.
 - Stat은 숫자 묶음의 꼴을 조상 `[data-format]`에서 읽는다(지금 스크립트는 `.cherrie-stat-group` 클래스에서 읽었다). 칸으로 나눈 글자는 `aria-hidden`, 읽히는 글자는 `sr` 부위 하나다.
-- MetadataList 복사 단추의 이름은 `data-copy-label` → `aria-label` 순으로 읽는다. 복사한 뒤 1.5초 동안 이름을 「복사했습니다」로 바꾸고 원래 이름은 `data-copy-label`에 남긴다. React에서 작성자가 `aria-label`을 주면 작성자 값이 이기므로 이름이 바뀌지 않는다. 바뀌게 하려면 `data-copy-label`로 이름을 준다.
+- MetadataList 복사 단추의 이름(`aria-label`)은 작성자 것이 원천이라 복사한 동안에도 바꾸지 않는다. 「복사했습니다.」는 목록 뒤 알림 칸(`live`)만 읽는다. 작성자가 이름을 주지 않았을 때만 「값 복사」를 단다. 복사한 1.5초 동안은 값 없는 `data-copied`와 check 아이콘이다.
 - Timer는 시각을 `clockSource.now()`에서 읽고 250ms마다 다시 센다. 토글 단추는 `aria-pressed`와 `data-pressed`를 함께 바꾼다.
 
 ### Combobox(비동기)

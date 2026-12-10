@@ -1,7 +1,9 @@
 /* MetadataList — 값 옆 복사 단추. 복사가 성공한 뒤에만 체크를 보이고 1.5초 뒤 되돌린다. DOM 을 모른다.
    복사 단추는 data-copy="<값>" 을 단 단추다. 복사는 효과(clipboard)로 요청하고, 성공·실패를 받아 상태를 바꾼다.
-   성공: 단추 aria-label 「복사했습니다」, data-copied, 아이콘 check, 알림 칸 「복사했습니다.」. 실패: 알림 칸에 직접 복사하라는 글.
-   원래 이름표는 data-copy-label 에 남긴다(바뀐 aria-label 을 다시 읽어도 원래 이름을 잃지 않는다).
+   성공: data-copied, 아이콘 check, 알림 칸 「복사했습니다.」. 실패: 알림 칸에 직접 복사하라는 글.
+   단추의 이름(aria-label)은 작성자 것이 원천이라 바꾸지 않는다. 「복사했습니다.」는 알림 칸만 읽는다.
+   작성자가 이름을 주지 않았을 때만 「값 복사」를 단다(아이콘만 있는 단추에 이름이 없지 않게).
+   옛 스크립트와 다른 점: 복사한 동안 단추 이름을 「복사했습니다」로 바꾸고 data-copy-label 에 원래 이름을 남기던 것을 하지 않는다.
    알림 칸(live)은 목록 바로 뒤에 연결 층이 만든다(dl 안에는 dt·dd 묶음만 둔다). */
 
 import { createMachine, flag, bundle, iconSlot, VISUALLY_HIDDEN } from "./machine.js";
@@ -26,7 +28,7 @@ export const metadataList = {
       many: true,
       read: {
         value: { attr: "data-copy" },
-        label: { any: [{ attr: "data-copy-label" }, { attr: "aria-label" }], default: "값 복사" }
+        label: { attr: "aria-label" }
       }
     },
     live: { generate: { tag: "span", near: "root", where: "after" } }
@@ -37,7 +39,7 @@ export const metadataList = {
 /** @param {import("./contract").MachineInit} init */
 function createMetadataList(init) {
   const initial = {
-    items: (init.items.copy || []).map(i => ({ key: i.key, value: i.value == null ? null : String(i.value), label: String(i.label || "값 복사") })),
+    items: (init.items.copy || []).map(i => ({ key: i.key, value: i.value == null ? null : String(i.value), label: i.label ? String(i.label) : null })),
     copied: /** @type {Record<string, boolean>} */ ({}),
     status: "",
     seq: 0
@@ -61,7 +63,7 @@ function createMetadataList(init) {
         return restore(s, /** @type {string} */ (e.key), fx);
       case "$items":
         if (e.part !== "copy") return s;
-        return { ...s, items: /** @type {any[]} */ (e.items).map(i => ({ key: i.key, value: i.value == null ? null : String(i.value), label: String(i.label || "값 복사") })) };
+        return { ...s, items: /** @type {any[]} */ (e.items).map(i => ({ key: i.key, value: i.value == null ? null : String(i.value), label: i.label ? String(i.label) : null })) };
       default:
         return s;
     }
@@ -82,9 +84,8 @@ function createMetadataList(init) {
     if (!it) return bundle();
     const on = !!s.copied[it.key];
     return bundle({
-      "aria-label": on ? "복사했습니다" : it.label,
-      // 원래 이름표. 복사한 동안 aria-label 이 바뀌어도 다시 읽으면 원래 이름이 돌아온다
-      "data-copy-label": on ? it.label : undefined,
+      // 작성자 이름을 그대로 둔다(같은 값을 다시 적는다). 없을 때만 기본 이름
+      "aria-label": it.label || "값 복사",
       "data-copied": flag(on)
     }, { click: () => send({ type: "copy", key: it.key }) });
   }

@@ -9663,7 +9663,7 @@ window.Cherrie = Cherrie;
 })();
 
 /* ── metadata-list.js ── */
-/* MetadataList — 복사가 성공한 뒤에만 체크를 보인다. */
+/* MetadataList — 복사가 성공한 뒤에만 체크를 보인다. 단추 이름(aria-label)은 작성자 것을 그대로 두고 「복사했습니다.」는 알림 칸만 읽는다. */
 (() => {
   const states = new WeakMap();
   Cherrie.register("metadata-list", root => {
@@ -9671,16 +9671,14 @@ window.Cherrie = Cherrie;
     function restore(button) {
       clearTimeout(timers.get(button)); timers.delete(button);
       button.removeAttribute("data-copied");
-      if (button.hasAttribute("data-copy-label")) button.setAttribute("aria-label", button.getAttribute("data-copy-label"));
       const icon = button.querySelector(".cherrie-icon"); if (icon) icon.replaceWith(Cherrie.icon("copy"));
     }
     function copy(button) {
       const value = button.getAttribute("data-copy");
       if (value === null || !navigator.clipboard || !navigator.clipboard.writeText) { restore(button); status("이 환경에서는 복사할 수 없습니다. 값을 선택해 직접 복사해 주세요."); return Promise.resolve(false); }
       return navigator.clipboard.writeText(value).then(() => {
-        const original = button.getAttribute("data-copy-label") || button.getAttribute("aria-label") || "값 복사";
-        button.setAttribute("data-copy-label", original);
-        button.setAttribute("data-copied", "true"); button.setAttribute("aria-label", "복사했습니다");
+        if (!button.hasAttribute("aria-label")) button.setAttribute("aria-label", "값 복사");
+        button.setAttribute("data-copied", "");
         const icon = button.querySelector(".cherrie-icon"); if (icon) icon.replaceWith(Cherrie.icon("check"));
         status("복사했습니다.");
         clearTimeout(timers.get(button));

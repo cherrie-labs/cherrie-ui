@@ -105,6 +105,13 @@ function eventProps(inst, on, user) {
   return out;
 }
 
+/** 같은 그림이면 같은 { __html } 객체. React 는 이 prop 의 객체가 바뀌면 글자가 같아도 innerHTML 을 다시 써서 아이콘을 다시 그린다 */
+const HTML_PROPS = new Map();
+function htmlProp(s) {
+  if (!HTML_PROPS.has(s)) HTML_PROPS.set(s, { __html: s });
+  return HTML_PROPS.get(s);
+}
+
 /** 코어가 낸 VNode 를 React 요소로. 디자인 묶음의 decorate 가 클래스와 아이콘 그림을 준다 */
 function renderVNode(inst, vn, i) {
   if (typeof vn === "string") return vn;
@@ -117,7 +124,7 @@ function renderVNode(inst, vn, i) {
   if (d && d.className) props.className = d.className;
   if (d && d.attrs) Object.assign(props, normalizeAttrs(d.attrs));
   if (vn.children === undefined) {
-    if (d && d.html) props.dangerouslySetInnerHTML = { __html: d.html };
+    if (d && d.html) props.dangerouslySetInnerHTML = htmlProp(d.html);
     return h(vn.tag, props);
   }
   return h(vn.tag, props, ...vn.children.map((c, j) => renderVNode(inst, c, j)));

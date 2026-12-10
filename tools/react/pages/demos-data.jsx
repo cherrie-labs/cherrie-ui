@@ -160,7 +160,7 @@ function MetadataListDemo() {
       <section className="pv-section" data-example="가로 배치"><h2 className="pv-cap">주문 상세 · 키와 값을 가로로 배치</h2>
         <M>
           <M.Root orientation="horizontal" className="pv-box" id="order-meta" data-cherrie="metadata-list">
-            <M.Item><M.Key>주문 번호</M.Key><M.Detail><M.Value><span>ORD-20261017-20481</span><M.Copy data-copy="ORD-20261017-20481" data-copy-label="주문 번호 복사" /></M.Value></M.Detail></M.Item>
+            <M.Item><M.Key>주문 번호</M.Key><M.Detail><M.Value><span>ORD-20261017-20481</span><M.Copy data-copy="ORD-20261017-20481" aria-label="주문 번호 복사" /></M.Value></M.Detail></M.Item>
             <M.Item><M.Key>결제 상태</M.Key><M.Detail><ClientOnly><span className="cherrie-badge cherrie-badge--success"><span className="cherrie-badge__dot"></span>결제 완료</span></ClientOnly></M.Detail></M.Item>
             <M.Item><M.Key>주문자</M.Key><M.Detail>김서연</M.Detail></M.Item>
             <M.Item><M.Key>배송지</M.Key><M.Detail>서울특별시 성동구 성수이로 100, 12층 공동 작업실 안내 데스크</M.Detail></M.Item>
@@ -229,12 +229,11 @@ function TimerDemo() {
         <div className="pv-cap">N초 뒤 다시 — 인증번호 다시 보내기 (10초짜리)</div>
         <div className="cherrie-card cherrie-card--compact">
           <Timer mode="countdown" duration={10} autostart>
-            <Timer.Headless.Root className="cherrie-timer-resend" data-cherrie="timer">
+            <Timer.Root variant="resend" data-cherrie="timer">
               <Timer.Action className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pv-resend" data-timer-action="restart" onClick={() => setSent(n => n + 1)}>인증번호 다시 보내기</Timer.Action>
-              <Timer.When className="cherrie-timer-resend__count" data-timer-when="running"><Timer.Headless.Display as="span" data-timer-display="" data-format="seconds" />초 뒤 다시 보낼 수 있습니다</Timer.When>
-              <Timer.When className="cherrie-timer-resend__count" data-timer-when="idle ended">다시 보낼 수 있습니다</Timer.When>
-              <Timer.Headless.Live className="cherrie-sr-only" />
-            </Timer.Headless.Root>
+              <Timer.When variant="count" data-timer-when="running"><Timer.Display as="span" data-timer-display="" data-format="seconds" />초 뒤 다시 보낼 수 있습니다</Timer.When>
+              <Timer.When variant="count" data-timer-when="idle ended">다시 보낼 수 있습니다</Timer.When>
+            </Timer.Root>
           </Timer>
           <span className="cherrie-text cherrie-text--sm cherrie-text--muted" id="pv-sent">보낸 횟수 {sent}</span>
         </div>
