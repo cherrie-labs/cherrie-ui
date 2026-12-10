@@ -2,13 +2,16 @@
 //   node tools/headless/serve.mjs            → http://127.0.0.1:4174/components/Dialog/headless.html 등
 // 저장소 파일은 그대로 내고, 아래 두 주소만 만들어 낸다.
 //   /components/<부품>/headless.html : 그 부품의 preview.html 에서 행동 스크립트만 헤드리스로 바꿔 끼운 쪽
-//   /tools/headless/edge.html·edge-old.html : 경계 장면 쪽(edge.html)에 헤드리스 또는 옛 행동 스크립트를 끼운 쪽
+//   /tools/headless/edge.html : 경계 장면 쪽(edge.html)에 헤드리스를 끼운 쪽
+//   /legacy/…                        : 견줄 옛 쪽. 작업 트리가 아니라 얼린 기준(legacy.mjs, 태그의 파일)에서 낸다
+//        /legacy/components/<부품>/preview.html 옛 행동 스크립트로 도는 미리보기 · /legacy/tools/headless/edge-old.html 경계 장면 쪽에 옛 묶음을 끼운 쪽
 //   /tools/headless/legacy.js        : src/js 가운데 시범 부품(Dialog·Drawer·Menu·Combobox)의 행동을 뺀 나머지(아이콘·Segmented 등)
 import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { INPUT_SCRIPTS, INPUT_MARKUP_EDITS } from './input/registry.mjs';
+import { legacyPath, legacyRoot } from './legacy.mjs';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -199,7 +202,7 @@ export async function demoPage(name) {
   return html;
 }
 
-/** 옛 행동 스크립트(지금 묶음)를 싣는 머리. 경계 장면 쪽의 견줄 쪽이다 */
+/** 옛 행동 스크립트(얼린 기준의 묶음)를 싣는 머리. 경계 장면 쪽의 견줄 쪽이다. /legacy/ 아래에서 열리므로 상대 주소가 얼린 기준으로 풀린다 */
 const OLD_HEAD = `<link rel="stylesheet" href="../../tokens.css">
 <link rel="stylesheet" href="../../components/bundle.css">
 <style>html{background:var(--cherrie-bg);color:var(--cherrie-text)}</style>
@@ -219,7 +222,28 @@ export async function legacyScript(skip = []) {
   return parts.join('\n;\n');
 }
 
+/** 경계 장면 쪽에 옛 묶음을 끼운 쪽. 장면 마크업(edge.html)은 시험 자료라 작업 트리 것을 쓰고, 묶음·스타일만 얼린 기준에서 온다 */
+const EDGE_OLD = '/tools/headless/edge-old.html';
+
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
+
+/** @param {string} base 뿌리 폴더 @param {string} p 주소 경로 */
+async function staticFile(base, p) {
+  const file = path.join(base, p);
+  if (!file.startsWith(base + path.sep)) throw new Error('밖');
+  return { body: await fs.readFile(file), type: TYPES[path.extname(file)] || 'application/octet-stream' };
+}
+
+/**
+ * 옛 쪽 주소(/legacy/…)면 얼린 기준에서 낸다. React 시범 서버(tools/react/serve.mjs)도 같이 쓴다
+ * @param {string} p 주소 경로 @returns {Promise<{ body: string | Buffer, type: string } | null>} 옛 쪽 주소가 아니면 null
+ */
+export async function legacyResponse(p) {
+  const inner = legacyPath(p);
+  if (inner === null) return null;
+  if (inner === EDGE_OLD) return { body: await edgePage(true), type: TYPES['.html'] };
+  return staticFile(await legacyRoot(), inner);
+}
 
 export function createServer() {
   return http.createServer(async (req, res) => {
@@ -227,16 +251,13 @@ export function createServer() {
       const url = new URL(req.url, 'http://x');
       const p = decodeURIComponent(url.pathname);
       const demo = p.match(/^\/components\/([A-Za-z]+)\/headless\.html$/);
+      const old = await legacyResponse(p);
       let body, type;
-      if (demo) { body = await demoPage(demo[1]); type = TYPES['.html']; }
-      else if (p === '/tools/headless/edge.html' || p === '/tools/headless/edge-old.html') { body = await edgePage(p.endsWith('-old.html')); type = TYPES['.html']; }
+      if (old) ({ body, type } = old);
+      else if (demo) { body = await demoPage(demo[1]); type = TYPES['.html']; }
+      else if (p === '/tools/headless/edge.html') { body = await edgePage(false); type = TYPES['.html']; }
       else if (p === '/tools/headless/legacy.js') { body = await legacyScript(); type = TYPES['.js']; }
-      else {
-        const file = path.join(root, p);
-        if (!file.startsWith(root)) throw new Error('밖');
-        body = await fs.readFile(file);
-        type = TYPES[path.extname(file)] || 'application/octet-stream';
-      }
+      else ({ body, type } = await staticFile(root, p));
       res.writeHead(200, { 'content-type': type });
       res.end(body);
     } catch {

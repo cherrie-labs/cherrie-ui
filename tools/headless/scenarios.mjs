@@ -6,6 +6,7 @@ import path from 'node:path';
 import { decodePNG } from '../capture/png.mjs';
 import { compareImages } from '../capture/image-check.mjs';
 import { inputScenarios, INPUT_CLASS_STRIP } from './input/registry.mjs';
+import { legacyUrl } from './legacy.mjs';
 
 // 페이지 안에서 지금 상태를 같은 꼴로 적는다. 상태 사전의 이름(data-closing, data-highlighted)으로 읽는다
 export function observe() {
@@ -350,7 +351,7 @@ const settle = page => page.evaluate(() => new Promise(r => setTimeout(() => req
 const waitAnimations = page => page.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running'), null, { timeout: 3000 }).catch(() => {});
 
 /**
- * 장면 하나를 두 쪽에서 돌려 걸음마다 견준다. 기본은 지금 미리보기(옛 행동) ↔ 헤드리스 시범 쪽
+ * 장면 하나를 두 쪽에서 돌려 걸음마다 견준다. 기본은 얼린 기준의 미리보기(옛 행동) ↔ 헤드리스 시범 쪽
  * @param {{ after?: string, ready?: string, width?: number, height?: number, theme?: string, tag?: string }} [o]
  */
 async function compare(component, scenario, o = {}) {
@@ -359,7 +360,8 @@ async function compare(component, scenario, o = {}) {
   // 쪽 표(PAGES)가 보기(폭·높이·손가락 화면)를 주기도 한다
   const view = { width: o.width || urls.width || 1200, height: o.height || urls.height || 900, touch: !!(o.touch || urls.touch) };
   const clock = o.clock || CLOCKS[component] || null;
-  const before = await open(withTheme(o.before || urls.before || `/components/${component}/preview.html`), { ...view, clock });
+  // 옛 쪽은 작업 트리가 아니라 얼린 기준(legacy.mjs)에서 연다. 주소는 저장소 뿌리 기준으로 적고 여기서 한 번 옮긴다
+  const before = await open(legacyUrl(withTheme(o.before || urls.before || `/components/${component}/preview.html`)), { ...view, clock });
   const after = await open(withTheme(o.after || urls.after || `/components/${component}/headless.html`), { ...view, ready: o.ready || null, clock });
   const diffs = [];
   const intended = [];
