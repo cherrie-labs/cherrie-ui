@@ -11,7 +11,7 @@
   .app-state { padding-block: var(--cherrie-gap-section); }
 
   /* 게시판 도구 줄: 검색 칸이 남는 폭을 차지한다 */
-  .app-search { flex: 1 1 calc(var(--cherrie-bp-sm) / 2); min-width: 0; }
+  .app-search { flex: 1 1 calc(480px / 2); min-width: 0; }
 
   /* 글 한 줄: 제목 줄(말머리·제목·상태)과 메타 줄 */
   /* 말머리·상태는 제목 글자와 한 흐름에 둔다. flex 로 두면 긴 제목이 통째로 다음 줄로 내려가 말머리만 윗줄에 남는다. */
@@ -80,7 +80,7 @@
   /* 「쓰던 글을 두고 나갈까요?」: 채운 주 단추는 「임시 저장하고 나가기」 하나다. 버리고 나가기는 테두리 단추에 위험 글자색만 둔다.
      좁은 폭 시트에서는 단추 셋을 세로로 쌓는다(2+1 로 꺾이지 않게). 주 단추가 맨 위다 */
   .app-btn-danger-text { color: var(--cherrie-danger-text); }
-  @media (max-width: 599.98px) {
+  @media (max-width: 639.98px) {
     .app-leave .cherrie-dialog__foot { flex-direction: column-reverse; }
     .app-leave .cherrie-dialog__foot .cherrie-btn { flex: none; }
   }

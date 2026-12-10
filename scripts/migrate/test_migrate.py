@@ -157,6 +157,23 @@ class Notices(unittest.TestCase):
     def test_class_chain_is_not_a_path(self):
         self.assertEqual(run(".ui-btn.is-on .ui-btn.ui-btn--lg"), ".cherrie-btn.is-on .cherrie-btn.cherrie-btn--lg")
 
+    def test_breakpoint_changes_are_noted(self):
+        # 분기점 값이 바뀌었다(bp-sm 480→640, bp-xl 1440→1280)는 알림. 글은 그대로 둔다
+        bp = "분기점 토큰 bp-sm(480→640px)·bp-xl(1440→1280px) 값이 바뀜"
+        for s in ["max-width: var(--cherrie-bp-sm);", "max-width: var(--armatura-bp-sm);", "width: var(--bp-xl)", "tokens: bp-xl 를 쓴다"]:
+            _, _, _, notes = self.conv(s)
+            self.assertIn(bp, notes, s)
+        for s in ["var(--cherrie-bp-md)", "var(--cherrie-bp-lg)", "--cherrie-bp-smx: 1px"]:
+            _, _, _, notes = self.conv(s)
+            self.assertNotIn(bp, notes, s)
+        old = "옛 화면 폭 쿼리 599.98·600px(→ 639.98·640px)"
+        for s in ["@media (max-width: 599.98px) { .a {} }", "@media (min-width: 600px) { .a {} }", "@media (pointer: coarse), (max-width: 600px) {}", "window.matchMedia('(max-width: 599px)')"]:
+            out, _, _, notes = self.conv(s)
+            self.assertIn(old, notes, s)
+        for s in ["@media (max-width: 639.98px) { .a {} }", "@media (min-width: 640px) { .a {} }", "@container (max-width: 599.98px) { .a {} }", ".a { max-width: 600px; }"]:
+            _, _, _, notes = self.conv(s)
+            self.assertNotIn(old, notes, s)
+
     def test_unconvertible_forms_are_noted(self):
         cases = {
             "정규식 \\bui-": r're.compile(r"\bui-btn")',

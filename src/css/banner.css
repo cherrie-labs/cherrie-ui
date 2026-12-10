@@ -30,7 +30,7 @@
 @keyframes cherrie-banner-in { from { opacity: 0; translate: 0 calc(var(--cherrie-distance-base) * -1); filter: blur(var(--cherrie-blur-small)); } }
 @keyframes cherrie-banner-out { to { opacity: 0; translate: 0 calc(var(--cherrie-distance-base) * -1); filter: blur(var(--cherrie-blur-small)); } }
 /* 휴대폰: 문장이 줄을 차지하고 동작 단추는 문장 아래로 내려간다 */
-@media (max-width: 480px) {
+@media (max-width: 479.98px) {
   .cherrie-banner { grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; }
   .cherrie-banner__icon { margin-top: var(--cherrie-space-6); }
   .cherrie-banner__actions { grid-column: 2 / 3; grid-row: 2; padding-bottom: var(--cherrie-space-4); }

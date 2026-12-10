@@ -129,7 +129,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품
 
 ### display-lg
 
-56px / 64px · 700 · -0.035em. 랜딩 첫 제목. 한 화면에 하나만. 599px 이하 화면에서는 좁은 화면의 `display`와 같은 31px / 38px로 내린다. 그래야 390 폭에서 열 자리 숫자·짧은 제목이 한 글자만 다음 줄로 넘어가지 않고, 쪽 제목보다 커지지 않는다.
+56px / 64px · 700 · -0.035em. 랜딩 첫 제목. 한 화면에 하나만. 640px 미만 화면에서는 좁은 화면의 `display`와 같은 31px / 38px로 내린다. 그래야 390 폭에서 열 자리 숫자·짧은 제목이 한 글자만 다음 줄로 넘어가지 않고, 쪽 제목보다 커지지 않는다.
 
 ```html
 <p class="cherrie-type-display-lg">98%</p>
@@ -137,7 +137,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품
 
 ### display
 
-36px / 44px · 700 · -0.03em. 답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」)·첫 화면의 큰 숫자. 숫자에는 `tabular-nums`를 켠다. 599px 이하 화면에서는 31px / 38px.
+36px / 44px · 700 · -0.03em. 답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」)·첫 화면의 큰 숫자. 숫자에는 `tabular-nums`를 켠다. 640px 미만 화면에서는 31px / 38px.
 
 ```html
 <p class="cherrie-type-display">1,284건 · 98.2%</p>
@@ -145,7 +145,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품
 
 ### heading-1
 
-26px / 32px · 700 · -0.02em. 화면 제목 h1. 599px 이하 화면에서는 24px / 32px.
+26px / 32px · 700 · -0.02em. 화면 제목 h1. 640px 미만 화면에서는 24px / 32px.
 
 ```html
 <p class="cherrie-type-heading-1">결제 수단 관리</p>
@@ -153,7 +153,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품
 
 ### heading-2
 
-20px / 28px · 700 · -0.02em. 대화상자·서랍 제목, 큰 절 제목. 599px 이하 화면에서는 18px / 26px, 굵기 600, 자간 -0.01em.
+20px / 28px · 700 · -0.02em. 대화상자·서랍 제목, 큰 절 제목. 640px 미만 화면에서는 18px / 26px, 굵기 600, 자간 -0.01em.
 
 ```html
 <p class="cherrie-type-heading-2">최근 주문 12건</p>
@@ -161,7 +161,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품
 
 ### heading-3
 
-16px / 24px · 600 · -0.01em. 카드 제목·상단 바 제목. 599px 이하 화면에서는 17px / 24px(좁은 폭 본문 16px보다 크다).
+16px / 24px · 600 · -0.01em. 카드 제목·상단 바 제목. 640px 미만 화면에서는 17px / 24px(좁은 폭 본문 16px보다 크다).
 
 ```html
 <p class="cherrie-type-heading-3">배송지 · Seoul</p>
@@ -185,7 +185,7 @@ clamp(20px, 13cqi, 28px) / 1.2 · 600 · -0.02em. 요약 타일 숫자. 타일 �
 
 ### section-title
 
-15px / 24px · 600. 절 제목·차트 제목·알림 상자 제목. 599px 이하 화면에서는 17px / 24px 로 올려 좁은 폭 본문(16px)보다 작아지지 않는다.
+15px / 24px · 600. 절 제목·차트 제목·알림 상자 제목. 640px 미만 화면에서는 17px / 24px 로 올려 좁은 폭 본문(16px)보다 작아지지 않는다.
 
 ```html
 <p class="cherrie-type-section-title">최근 주문 12건</p>
@@ -217,7 +217,7 @@ clamp(20px, 13cqi, 28px) / 1.2 · 600 · -0.02em. 요약 타일 숫자. 타일 �
 
 ### body
 
-14px / 22px · 400. 기본 본문·입력 칸 글자. 599px 이하 화면에서는 16px / 24px.
+14px / 22px · 400. 기본 본문·입력 칸 글자. 640px 미만 화면에서는 16px / 24px.
 
 ```html
 <p class="cherrie-type-body">변경 사항은 저장하면 바로 반영됩니다. (v2.1)</p>
@@ -225,7 +225,7 @@ clamp(20px, 13cqi, 28px) / 1.2 · 600 · -0.02em. 요약 타일 숫자. 타일 �
 
 ### body-sm
 
-13px / 20px · 400. 표 셀·도움말·보조 설명. 599px 이하 화면에서는 14px / 20px.
+13px / 20px · 400. 표 셀·도움말·보조 설명. 640px 미만 화면에서는 14px / 20px.
 
 ```html
 <p class="cherrie-type-body-sm">최대 10MB까지 올릴 수 있습니다.</p>
@@ -291,15 +291,15 @@ README에 「하지 말 것」 절이 없다. 공통 규칙은 [원칙](https://
 
 견본 카드는 넓은 화면 값을 보여 준다. 좁은 화면에서는 다음 크기가 바뀐다.
 
-- `display-lg`: 56px / 64px → 31px / 38px. `tokens.css`가 `(max-width: 599.98px)`에서 `--cherrie-type-display-lg-size`·`--cherrie-type-display-lg-line`을 바꾼다.
-- `display`: 36px / 44px → 31px / 38px. `tokens.css`가 `(max-width: 599.98px)`에서 `--cherrie-type-display-size`·`--cherrie-type-display-line`을 바꾼다.
-- `heading-1`: 26px / 32px → 24px / 32px. `tokens.css`가 `(max-width: 599.98px)`에서 `--cherrie-type-heading-1-size`·`--cherrie-type-heading-1-line`을 바꾼다.
-- `heading-2`: 20px / 28px → 18px / 26px. `tokens.css`가 `(max-width: 599.98px)`에서 `--cherrie-type-heading-2-size`·`--cherrie-type-heading-2-line`을 바꾼다.
-- `heading-3`: 16px / 24px → 17px / 24px. `tokens.css`가 `(max-width: 599.98px)`에서 `--cherrie-type-heading-3-size`·`--cherrie-type-heading-3-line`을 바꾼다.
-- `section-title`: 15px / 24px → 17px / 24px. `tokens.css`가 `(max-width: 599.98px)`에서 `--cherrie-type-section-title-size`·`--cherrie-type-section-title-line`을 바꾼다.
-- `body`: 14px / 22px → 16px / 24px. `tokens.css`가 `(max-width: 599.98px)`에서 `--cherrie-type-body-size`·`--cherrie-type-body-line`을 바꾼다.
-- `body-sm`: 13px / 20px → 14px / 20px. `tokens.css`가 `(max-width: 599.98px)`에서 `--cherrie-type-body-sm-size`·`--cherrie-type-body-sm-line`을 바꾼다.
-- `cherrie-heading--display-lg`: 599px 이하에서 `display` 크기(36 / 44)로 내린다. 56px로는 휴대폰 한 줄에 네댓 글자만 들어간다.
+- `display-lg`: 56px / 64px → 31px / 38px. `tokens.css`가 `(max-width: 639.98px)`에서 `--cherrie-type-display-lg-size`·`--cherrie-type-display-lg-line`을 바꾼다.
+- `display`: 36px / 44px → 31px / 38px. `tokens.css`가 `(max-width: 639.98px)`에서 `--cherrie-type-display-size`·`--cherrie-type-display-line`을 바꾼다.
+- `heading-1`: 26px / 32px → 24px / 32px. `tokens.css`가 `(max-width: 639.98px)`에서 `--cherrie-type-heading-1-size`·`--cherrie-type-heading-1-line`을 바꾼다.
+- `heading-2`: 20px / 28px → 18px / 26px. `tokens.css`가 `(max-width: 639.98px)`에서 `--cherrie-type-heading-2-size`·`--cherrie-type-heading-2-line`을 바꾼다.
+- `heading-3`: 16px / 24px → 17px / 24px. `tokens.css`가 `(max-width: 639.98px)`에서 `--cherrie-type-heading-3-size`·`--cherrie-type-heading-3-line`을 바꾼다.
+- `section-title`: 15px / 24px → 17px / 24px. `tokens.css`가 `(max-width: 639.98px)`에서 `--cherrie-type-section-title-size`·`--cherrie-type-section-title-line`을 바꾼다.
+- `body`: 14px / 22px → 16px / 24px. `tokens.css`가 `(max-width: 639.98px)`에서 `--cherrie-type-body-size`·`--cherrie-type-body-line`을 바꾼다.
+- `body-sm`: 13px / 20px → 14px / 20px. `tokens.css`가 `(max-width: 639.98px)`에서 `--cherrie-type-body-sm-size`·`--cherrie-type-body-sm-line`을 바꾼다.
+- `cherrie-heading--display-lg`: 640px 미만에서 `display` 크기(36 / 44)로 내린다. 56px로는 휴대폰 한 줄에 네댓 글자만 들어간다.
 - `cherrie-heading--display`: 500px 이하에서 `display`와 `heading-1`의 가운데 크기(31 / 38)로 내린다.
 - `cherrie-heading--1`: 500px 이하에서 22 / 28로 내린다.
 

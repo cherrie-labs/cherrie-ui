@@ -51,6 +51,8 @@ export function compileRules(data) {
       "정규식 \\bui-": /\\b(?:ui-|data-ui)/g,
       "dataset.ui*": /dataset\.ui(?![a-z0-9_])/g,
       "조립하는 변수 이름": /var\(--\$\{|['"]--['"]\s*\+/g,
+      "분기점 토큰 bp-sm(480→640px)·bp-xl(1440→1280px) 값이 바뀜": /(?<![\w-])(?:--(?:cherrie-|armatura-)?)?bp-(?:sm|xl)(?![\w-])/g,
+      "옛 화면 폭 쿼리 599.98·600px(→ 639.98·640px)": /(?:@media|matchMedia\()[^{};]*?(?:max-width\s*:\s*(?:599(?:\.98)?|600)px|min-width\s*:\s*600px)/g,
     },
     stemRe: new RegExp(`${NOT_AFTER_WORD_OR_DASH}--(${stems})(?![A-Za-z0-9_-])`, "g"),
     anchorRe: new RegExp(`${NOT_AFTER_WORD_OR_DASH}${esc(v.anchorNameFrom)}`, "g"),

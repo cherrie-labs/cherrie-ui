@@ -256,7 +256,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add FormLay
 
 ### 라벨 왼쪽 두 열
 
-아래 상자의 오른쪽 아래 모서리를 끌어 폭을 줄이면 600px 미만에서 세로로 접힌다
+아래 상자의 오른쪽 아래 모서리를 끌어 폭을 줄이면 640px 미만에서 세로로 접힌다
 
 ```html
 <div class="cherrie-card">

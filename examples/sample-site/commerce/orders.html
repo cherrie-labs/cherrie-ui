@@ -145,8 +145,8 @@ App.boot((data, view) => {
 
   const table = document.getElementById("orders");
 
-  /* 좁은 폭(600px 미만): 검색 자리표시는 칸에 드는 「주문 찾기」로 줄인다 */
-  const narrowMq = matchMedia("(max-width: 599.98px)");
+  /* 좁은 폭(640px 미만): 검색 자리표시는 칸에 드는 「주문 찾기」로 줄인다 */
+  const narrowMq = matchMedia("(max-width: 639.98px)");
   const search = table.querySelector('input[data-dt="search"]');
   const wideHint = search.placeholder;
   function fitPlaceholder() { search.placeholder = narrowMq.matches ? search.dataset.placeholderNarrow : wideHint; }

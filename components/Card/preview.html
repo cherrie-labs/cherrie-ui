@@ -12,13 +12,13 @@
   body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
   .pv-stack { display: grid; gap: var(--cherrie-gap-section); }
   .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-12); }
-  .pv-page { display: grid; gap: var(--cherrie-gap-section); max-width: var(--cherrie-bp-sm); margin-inline: auto; }
+  .pv-page { display: grid; gap: var(--cherrie-gap-section); max-width: 480px; margin-inline: auto; }
   .pv-cap { margin: 0 0 var(--cherrie-space-8); font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
   .pv-dcap { margin: 0; font: 500 var(--cherrie-type-caption-size)/var(--cherrie-type-caption-line) var(--cherrie-font-sans); color: var(--cherrie-text-3); }
   .pv-dset { display: grid; gap: var(--cherrie-space-8); min-width: 0; background: var(--cherrie-bg); }
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
   body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }
-  .pv-density { max-width: var(--cherrie-bp-sm); margin-inline: auto; }
+  .pv-density { max-width: 480px; margin-inline: auto; }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Card.md" title="에이전트용 문서">

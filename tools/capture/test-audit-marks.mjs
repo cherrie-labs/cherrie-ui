@@ -6,7 +6,7 @@
 // - 켜질 때 채우는 아이콘 목록(Cherrie.toggleButton.fillOn): 모두 묶음에 있고 fill 칠 면적이 75% 이하.
 // - 대화상자 발이 본문을 덮음(footCover): 스크롤 없는 시트의 발이 본문을 덮으면 실패. 번들은 통과, 고치기 전 sticky bottom: 0 은 실패.
 // - 떠 있는 층과 기준(floatAnchors): 390 폭 시각 목록이 시각 칸 아래, --top --end 팝오버가 화면 끝에 붙지 않고 단추를 덮지 않으면 통과.
-// - 390px 수렴의 큰 글자: 600px 미만에서 좁은 폭 display(31px)보다 큰 글자가 있으면 관문 경고. display-lg 토큰·cherrie-heading--display-lg 는 통과.
+// - 390px 수렴의 큰 글자: 640px 미만에서 좁은 폭 display(31px)보다 큰 글자가 있으면 관문 경고. display-lg 토큰·cherrie-heading--display-lg 는 통과.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -130,7 +130,7 @@ try {
   const gap = await page.evaluate(() => { const d = document.querySelector('.cherrie-dialog').getBoundingClientRect(), f = document.querySelector('.cherrie-dialog__foot').getBoundingClientRect(); return Math.round(d.bottom - f.bottom); });
   assert.equal(gap, 0, `시트 발 아래 빈 띠 없음 (${gap}px)`);
   // 양성: 고치기 전 규칙(sticky bottom: 0)은 발이 안쪽 여백만큼 떠올라 본문을 덮는다
-  await load(sheet + `<style>@media (max-width: 480px) { .cherrie-overlay--sheet .cherrie-dialog__foot { bottom: 0 } }</style>`);
+  await load(sheet + `<style>@media (max-width: 479.98px) { .cherrie-overlay--sheet .cherrie-dialog__foot { bottom: 0 } }</style>`);
   await page.evaluate(() => document.getElementById('d').showModal());
   await page.waitForTimeout(300);
   r = await page.evaluate(audit);
@@ -148,7 +148,7 @@ try {
   r = await page.evaluate(audit);
   assert.deepEqual(r.floatAnchors, [], `음성: 시각 목록 (${JSON.stringify(r.floatAnchors)})`);
   // 양성: 좁은 폭 팝오버 규칙이 펼침 상자에도 걸리면(고치기 전) 목록이 왼쪽 여백선(날짜 칸 아래)에 뜬다
-  await load(time + `<style>@media (max-width: 599.98px) { .cherrie-popover[popover] { position-area: block-end; inset-inline: var(--cherrie-space-16); justify-self: start; } }</style>`);
+  await load(time + `<style>@media (max-width: 639.98px) { .cherrie-popover[popover] { position-area: block-end; inset-inline: var(--cherrie-space-16); justify-self: start; } }</style>`);
   await openTime();
   r = await page.evaluate(audit);
   assert.equal(r.floatAnchors.length, 1, '양성: 날짜 칸 아래로 옮겨진 시각 목록');

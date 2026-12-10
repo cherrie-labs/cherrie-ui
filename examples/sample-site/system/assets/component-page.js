@@ -14,7 +14,7 @@
    쓰는 부품: Breadcrumb, PageHeader, Section, Tag, Example, DoDont, Table, Kbd, CodeBlock, CopyButton, List, Card, AspectRatio, Accordion, EmptyState. */
 (() => {
   const ROOT = "../../../components/";
-  const NARROW = window.matchMedia ? matchMedia("(max-width: 599.98px)") : null;
+  const NARROW = window.matchMedia ? matchMedia("(max-width: 639.98px)") : null;
 
   function render(data, view) {
     const S = SystemApp, esc = S.esc;
@@ -227,7 +227,7 @@
          대비 표는 이 부품 몫 CSS 규칙(component_doc.py rule_tokens)이 읽는 색 토큰의 조합 가운데 scripts/check_contrast.py 의 pairs() 가 재는 것이다.
          바탕 짝이 부품 규칙에 없는 글자·선 토큰은 쪽 바탕(bg·surface) 위에서 잰 행(page)이다. build.py 가 같은 계산식으로 쟀다.
          기준 4.5:1 은 글자(WCAG 1.4.3), 3:1 은 선·채움·포커스 링(WCAG 1.4.11)이다.
-         테마 칸 이름(밝음·어두움)은 열 머리에 있고, 쌓인 표(표 상자 600px 미만)에서는 칸 위 data-label 로 보인다.
+         테마 칸 이름(밝음·어두움)은 열 머리에 있고, 쌓인 표(표 상자 640px 미만)에서는 칸 위 data-label 로 보인다.
          칸 안은 줄바꿈되는 묶음이라 넓은 화면에서도 표가 본문 폭을 넘지 않는다. 수치는 고정 폭이라 통과 배지의 시작선이 행마다 같다 */
       const C = doc.contrast || [];
       const themeIds = data.themes.map(t => t.id);

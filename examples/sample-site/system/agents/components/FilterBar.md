@@ -162,7 +162,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add FilterB
 - 정렬처럼 이름이 필요한 묶음은 앞에 `cherrie-filter-bar__label`(「정렬」)을 둔다. 거르기와 정렬 사이를 더 갈라야 하면 `<hr class="cherrie-filter-bar__sep">`(세로 1px)을 둔다.
 - 절 제목과 한 줄에 둘 때는 제목 바로 뒤에 둔다. 제목과 24px 떨어진다.
 - 한 줄 안의 컨트롤은 높이와 글자가 같다. 바가 줄 안의 `cherrie-input`·`cherrie-select`·`cherrie-btn`·`cherrie-segmented`·칩·복합 입력 칸(MultiSelect 등)을 `control-sm`(32px) 높이와 `body-sm`(13px) 글자로 맞추므로 `--sm` 수식어를 빠뜨려도 섞이지 않는다.
-- 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서는 바가 `control-sm`을 44px로 올려 줄 안의 모든 컨트롤이 44px다. 「필터 N」 단추·검색 칸·정렬 칸·분할 선택·아이콘 단추가 한 높이로 선다. 「필터」 시트(`cherrie-filter-bar__sheet`)로 옮겨 간 칩과 입력 칸도 바 밖이지만 같은 44px다.
+- 손가락 화면(`pointer: coarse`)과 640px 미만 화면에서는 바가 `control-sm`을 44px로 올려 줄 안의 모든 컨트롤이 44px다. 「필터 N」 단추·검색 칸·정렬 칸·분할 선택·아이콘 단추가 한 높이로 선다. 「필터」 시트(`cherrie-filter-bar__sheet`)로 옮겨 간 칩과 입력 칸도 바 밖이지만 같은 44px다.
 - 테두리는 모두 `control-border` 하나다(입력 칸·선택 상자·보조 단추·칩·+N).
 
 ## 예시 묶음
@@ -287,9 +287,9 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add FilterB
 
 ## 좁은 폭
 
-바 자신의 폭이 600px보다 좁으면(컨테이너 쿼리 `cherrie-filter-bar`) 거르기 묶음을 「필터 N」 단추 뒤 BottomSheet로 접는다. 390px 휴대폰(본문 358px)에서는 첫 줄에 [검색 칸][필터 N][동작 아이콘]만 남는다. 칩 14개가 네 줄을 차지하던 목록 위 공간이 한 줄(32px)로 줄어든다.
+바 자신의 폭이 640px보다 좁으면(컨테이너 쿼리 `cherrie-filter-bar`) 거르기 묶음을 「필터 N」 단추 뒤 BottomSheet로 접는다. 390px 휴대폰(본문 358px)에서는 첫 줄에 [검색 칸][필터 N][동작 아이콘]만 남는다. 칩 14개가 네 줄을 차지하던 목록 위 공간이 한 줄(32px)로 줄어든다.
 
-| 요소 | 600px 미만에서 |
+| 요소 | 640px 미만에서 |
 | --- | --- |
 | `__search` | 남은 폭을 다 쓴다(`flex: 1 1 auto`). 입력 글자는 `type-body`(16px)라 초점이 가도 휴대폰 화면이 확대되지 않는다 |
 | `__group[data-narrow="sheet"]` | 숨는다. 「필터 N」 단추를 누르면 시트 본문으로 옮겨 간다 |
@@ -307,7 +307,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add FilterB
 
 - N은 기본값과 다른 거르기 수다: `aria-pressed="true"`이면서 `data-default`가 아닌 칩, 처음 값과 다른 `select`, 처음과 달리 체크된 체크 칸·라디오, `value` 속성과 지금 값이 다른 슬라이더(`input[type="range"]`), 하나라도 고른 `MultiSelect`. 0이면 「필터」로만 적는다. 주소 질의로 거르기를 되살리는 화면은 거르지 않는 값을 속성(`value`·`checked`·`selected`)으로 그리고, 지금 값은 속성 대신 속성값(property)으로 넣는다. 그래야 N이 되살린 거르기도 센다.
 - 노드를 옮기므로 묶음 안 요소에 직접 붙인 이벤트와 상태가 남는다. 바 바깥 조상에 위임한 클릭 처리는 시트 안에서 받지 못한다. 칩 처리는 묶음이나 칩에 붙인다.
-- 바가 다시 600px 이상이 되어도 열린 시트는 닫힐 때까지 묶음을 품는다. 닫히면 제자리로 돌아간다.
+- 바가 다시 640px 이상이 되어도 열린 시트는 닫힐 때까지 묶음을 품는다. 닫히면 제자리로 돌아간다.
 - 390px 캡처에서 볼 것: 첫 줄 높이가 44px 하나인가, 동작 단추가 정사각인가, 「필터 2」처럼 수가 맞는가, 시트를 닫은 뒤 칩이 원래 순서로 돌아왔는가.
 
 ## 접근성
@@ -349,7 +349,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add FilterB
 - 고른 칩이 +N 뒤에 있으면 +N이 고른 칩과 같은 모양(`accent-soft` 바탕, `accent` 테두리)이 된다. 줄만 봐도 거르기가 걸려 있다는 것을 안다.
 - 칩 처리는 묶음에 위임한다. 펼친 상자도 묶음 안에 있어 상자 안 칩의 클릭이 묶음까지 올라온다.
 - 칩을 갈아 끼우면 `Cherrie.overflowList.refresh(루트)`를 부른다.
-- 600px 미만의 「필터 N」 시트 안에서는 바가 `OverflowList`를 풀어 칩을 모두 줄바꿈해 펼치고 +N을 숨긴다(CSS `display: contents`).
+- 640px 미만의 「필터 N」 시트 안에서는 바가 `OverflowList`를 풀어 칩을 모두 줄바꿈해 펼치고 +N을 숨긴다(CSS `display: contents`).
 
 ## 관련
 

@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Card
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 10개(토큰 포함)와 스크립트 2개 · 아이콘 1개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 9.7KB · JS 약 3.7KB다(전체 압축판은 CSS 42.2KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 10개(토큰 포함)와 스크립트 2개 · 아이콘 1개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 9.8KB · JS 약 3.7KB다(전체 압축판은 CSS 42.2KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/aspect-ratio.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/badge.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/card.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/grid.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/stack.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -163,8 +163,8 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Card
 
 - 부분: `cherrie-card__head` · `cherrie-card__title` · `cherrie-card__meta` · `cherrie-card__body` · `cherrie-card__foot` · `cherrie-card__end`.
 - 바깥 테두리는 `border`, 발(`__foot`) 위 선은 한 단계 옅은 `border-subtle`이다(선 두 단계).
-- 제목은 밀도 역할 `heading-card`다. `compact` 14/20 · `regular` 15/24(`title`) · `spacious` 17/24이고 굵기는 600이다. 600px 미만에서도 같다. 절 제목(`regular` 17)보다 작고 카드 본문(`copy-card`, `regular` 15/24)보다 작지 않다. 촘촘한 카드·상품 카드는 각자 크기를 지킨다.
-- 카드 안의 표·카드 목록·한 면 요약 묶음은 600px 미만에서도 화면 끝까지 붙지 않고 상자 그대로다.
+- 제목은 밀도 역할 `heading-card`다. `compact` 14/20 · `regular` 15/24(`title`) · `spacious` 17/24이고 굵기는 600이다. 640px 미만에서도 같다. 절 제목(`regular` 17)보다 작고 카드 본문(`copy-card`, `regular` 15/24)보다 작지 않다. 촘촘한 카드·상품 카드는 각자 크기를 지킨다.
+- 카드 안의 표·카드 목록·한 면 요약 묶음은 640px 미만에서도 화면 끝까지 붙지 않고 상자 그대로다.
 - 카드는 세로로 흐른다. 같은 줄의 카드가 높이를 맞추면 발(`__foot`)과 끝 줄(`__end`, 큰 숫자·링크 줄처럼 바닥에 둘 것)이 **바닥에 붙어** 줄마다 수평선이 맞는다.
 - 카드에서 이동하는 길은 하나다. 카드 전체가 눌리거나(`cherrie-card--interactive`), 눌리지 않는 카드의 머리 오른쪽 끝에 더 보기 링크(`cherrie-link--more`)를 둔다. 둘을 함께 두지 않는다.
 - `cherrie-card--compact`: 대시보드처럼 작은 카드가 여럿 놓이는 자리. 여백 위아래 16·좌우 `pad-box-inline`(768px 이상 20, 미만 16. 보통 카드와 같은 시작선), 제목 15px, 본문 13px/20px. 기본 카드는 문서처럼 넉넉한 자리에 쓴다.

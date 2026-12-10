@@ -27,7 +27,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Templat
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 템플릿이 쓰는 CSS 파일 16개(토큰 포함)와 스크립트 10개 · 아이콘 15개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 20.0KB · JS 약 17.5KB다(전체 압축판은 CSS 42.2KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 템플릿이 쓰는 CSS 파일 16개(토큰 포함)와 스크립트 10개 · 아이콘 15개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 20.1KB · JS 약 17.5KB다(전체 압축판은 CSS 42.2KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/app-shell.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/card.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chat.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/code-block.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/prose.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/sidebar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/text.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/toast.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -110,7 +110,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 - 1024px 이상: 사이드 240 · 기록 · 문서 칸 480 세 열이다. 기록 열은 `TemplateChat`과 같은 폭 공식(얼굴 칸 28 + 간격 10 + `measure`)으로 가운데에 서고, 문서 칸이 열려 본문이 좁아지면 쪽 여백까지 줄어든다. 이 폭을 앱 틀의 본문 폭(`--_content`)으로 걸어, 문서 칸을 닫아도 작업 이름과 기록 열이 한 세로선에서 시작한다.
 - 1024px 미만: 문서 칸이 기록 위에 그림자를 두고 뜬다(`AppShell` 규칙). 768px 미만에서 작업 목록은 서랍이 되고, 문서 칸은 화면 폭 전체를 덮는다.
 - 문서 카드는 폭을 내용에 맞춘다. 카드 안이 한쪽만 비지 않는다.
-- 600px 미만에서 AI 기록의 글·발이 얼굴 칸 아래로 내려와 쪽 시작선에서 시작한다(`TemplateChat`과 같은 이 화면의 배치).
+- 640px 미만에서 AI 기록의 글·발이 얼굴 칸 아래로 내려와 쪽 시작선에서 시작한다(`TemplateChat`과 같은 이 화면의 배치).
 - 사이트 밀도는 `regular`다.
 
 ## 접근성
@@ -232,8 +232,8 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
   .aw-doc .cherrie-card__head { justify-content: flex-start; align-items: center; }
   .aw-doc .cherrie-card__head > .cherrie-icon { flex: none; }
   .aw-detail-meta { margin: 0; }
-  /* 600px 미만: AI 기록의 글·발이 얼굴 칸 아래로 내려와 쪽 시작선에서 시작한다. 얼굴은 이름 줄 앞에 남는다(Chat 부품의 기본 배치는 그대로) */
-  @media (max-width: 599.98px) {
+  /* 640px 미만: AI 기록의 글·발이 얼굴 칸 아래로 내려와 쪽 시작선에서 시작한다. 얼굴은 이름 줄 앞에 남는다(Chat 부품의 기본 배치는 그대로) */
+  @media (max-width: 639.98px) {
     .aw-main .cherrie-chat__msg:not(.cherrie-chat__msg--mine):has(> .cherrie-chat__head) > :is(.cherrie-chat__text, .cherrie-chat__cites, .cherrie-chat__foot) { grid-column: 1 / -1; }
     .aw-main .cherrie-chat__msg:has(> .cherrie-chat__head) > .cherrie-chat__avatar { grid-row: auto; align-self: center; }
   }

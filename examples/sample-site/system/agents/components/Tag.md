@@ -202,7 +202,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Tag
 - 분류 이름. 짧은 명사로 쓴다.
 - 필터 칩의 선택 상태는 `aria-pressed="true|false"`로 건다. 클래스로 걸지 않는다.
 - 지우기 단추의 `aria-label`에 어떤 태그를 지우는지 적는다. 지운 뒤 포커스는 이웃 태그나 묶음으로 옮긴다.
-- 지우기 단추는 보이는 크기 16px이다. 손가락 화면과 600px 미만에서는 누를 영역만 칩 안에서 가로 22 × 세로 20px로 넓힌다(`::after`). 칩 상자 밖으로는 넓히지 않는다 — 칩 글자·이웃 칩·옆 입력 칸을 누를 때 칩이 지워지면 안 된다. 더 큰 누를 영역이 필요하면 칩 자체를 키운다.
+- 지우기 단추는 보이는 크기 16px이다. 손가락 화면과 640px 미만에서는 누를 영역만 칩 안에서 가로 22 × 세로 20px로 넓힌다(`::after`). 칩 상자 밖으로는 넓히지 않는다 — 칩 글자·이웃 칩·옆 입력 칸을 누를 때 칩이 지워지면 안 된다. 더 큰 누를 영역이 필요하면 칩 자체를 키운다.
 - 필터 묶음에는 이름을 가리키는 `aria-labelledby`를 단다.
 
 ## 해야 할 것
@@ -235,7 +235,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Tag
 
 ### 좁은 폭·손가락 화면
 
-- 필터 칩(`cherrie-tag--filter`)은 `control-sm` 높이라 손가락 화면(`pointer: coarse`)에서 36px 이다. 거르기 줄(`FilterBar`) 안과, 좁은 폭에서 칩을 옮겨 담는 「필터」 시트 안에서는 손가락 화면과 600px 미만 화면에서 44px다. 줄 끝 +N 단추(`OverflowList`)는 칩 줄에서 칩과 같은 높이·모서리·글자다. 누르는 동안 97%(`scale-medium`)로 줄어들고, 움직임 줄이기 설정에서는 줄지 않는다.
+- 필터 칩(`cherrie-tag--filter`)은 `control-sm` 높이라 손가락 화면(`pointer: coarse`)에서 36px 이다. 거르기 줄(`FilterBar`) 안과, 좁은 폭에서 칩을 옮겨 담는 「필터」 시트 안에서는 손가락 화면과 640px 미만 화면에서 44px다. 줄 끝 +N 단추(`OverflowList`)는 칩 줄에서 칩과 같은 높이·모서리·글자다. 누르는 동안 97%(`scale-medium`)로 줄어들고, 움직임 줄이기 설정에서는 줄지 않는다.
 - hover 바탕은 마우스가 있는 화면에만 생긴다. 고른 칩(`aria-pressed="true"`)은 고대비 모드에서 `SelectedItem` 윤곽으로 보인다.
 - 칩 안 개수(`cherrie-tag__n`)는 본문 글꼴에 고정 폭 숫자(`tabular-nums`)다.
 - 지우기 단추(`cherrie-tag__remove`)는 16px 이라 손가락으로 누르기 어렵다. 손가락 화면에서 지우는 일이 잦으면 태그를 누르면 지우기 확인이 뜨게 한다.

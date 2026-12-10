@@ -266,7 +266,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Page
 - 제목 줄의 동작 단추가 제목 줄보다 높으면(`regular` 40 > 32) 위아래로 음수 여백을 줘 줄 높이를 늘리지 않는다. 그래서 제목 ↔ 설명은 동작 단추가 있든 없든 위 표의 값이다.
 - 동작을 설명 아래 줄에 두려면 `__actions`를 제목 줄 밖, 설명 뒤에 둔다(`spacious` 쪽 머리, 띠 제목 묶음). 위로 `gap-group` 떨어진다.
 - 쪽 머리 폭이 520px보다 좁으면 제목 줄을 풀어 동작 단추만 설명 아래 줄로 보낸다. 제목과 배지는 한 줄에 남는다.
-- 600px 미만에서 `compact`의 제목은 `regular`와 같은 24/32다(`heading-page`의 좁은 폭 값).
+- 640px 미만에서 `compact`의 제목은 `regular`와 같은 24/32다(`heading-page`의 좁은 폭 값).
 - 제목 태그는 쪽의 제목 단계에 맞춘다. 앱 틀 상단 막대에 이미 `h1`(`cherrie-app-shell__title`)이 있으면 쪽 머리 제목은 `h2`다. 글자 모양은 태그가 아니라 `__title`이 정한다.
 
 ### Band
@@ -275,7 +275,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Page
 - 띠 제목 묶음은 `cherrie-page-header`를 쓴다. 제목이 `heading-page`(`spacious` 36)라 띠 소개 문단(`copy-lead`, `spacious` 17)과 2배 넘게 차이 난다. 띠 제목 묶음 ↔ 띠 내용은 `gap-section`이다.
 - **바탕이 같은 띠가 이어지면 둘째 띠의 위 여백을 접는다.** 내용 사이가 `band-pad` 한 번이다. 바탕이 바뀌는 띠(`cherrie-band--subtle`, 바탕 `bg-subtle`)에서만 위아래 여백을 모두 둔다.
 - 바탕이 바뀌는 띠(`cherrie-band--subtle`)는 위아래 선(`border`)을 긋는다. 밝음에서 `bg`와 `bg-subtle`의 차이가 옅어서다. 이어진 회색 띠 사이에는 선을 한 번만 긋는다.
-- `cherrie-band--plain-narrow`를 `cherrie-band--subtle`에 함께 달면 600px 미만에서 띠 바탕이 `bg`, 선이 `border-subtle`이 된다. 띠 안의 움푹한 판(`surface-sunken`)이 좁은 폭에서 화면 끝까지 붙는 띠에 단다. 달지 않으면 회색 띠 위에 회색 판이 두 겹으로 겹친다.
+- `cherrie-band--plain-narrow`를 `cherrie-band--subtle`에 함께 달면 640px 미만에서 띠 바탕이 `bg`, 선이 `border-subtle`이 된다. 띠 안의 움푹한 판(`surface-sunken`)이 좁은 폭에서 화면 끝까지 붙는 띠에 단다. 달지 않으면 회색 띠 위에 회색 판이 두 겹으로 겹친다.
 - 띠 제목은 왼쪽 정렬이 기본이다. 가운데 정렬은 히어로나 마지막 가입 띠 하나에만 쓴다.
 
 ### Page shell
@@ -637,7 +637,7 @@ cherrie-page[data-frame="bands"] + cherrie-band. 바탕이 같은 띠가 이어�
       <div class="cherrie-page-header__row">
         <h2 class="cherrie-page-header__title" id="pf-b3">44px 규칙은 밀도보다 먼저다</h2>
       </div>
-      <p class="cherrie-page-header__desc">손가락 화면과 600px 미만에서는 글자 조작 요소와 행이 44px 이상이 된다.</p>
+      <p class="cherrie-page-header__desc">손가락 화면과 640px 미만에서는 글자 조작 요소와 행이 44px 이상이 된다.</p>
     </header>
   </section>
 </main>
@@ -762,7 +762,7 @@ cherrie-page 의 마지막 ActionBar. 768px 미만에서 스크롤 상자 아래
 ## 좁은 폭
 
 - 768px 미만에서 쪽 좌우 여백은 세 밀도 모두 16, 위·아래는 `page-pad-top-narrow`·`page-pad-bottom-narrow`다. 앱 틀 안에서는 앱 틀 폭(767px 이하)으로 바꿔 끼운다.
-- 600px 미만에서 쪽 안의 표 감싸개·카드 목록·한 면 요약 묶음은 쪽 여백만큼 밖으로 나가 화면 끝까지 붙는다. 행 글자가 쪽 제목과 같은 x=16에서 시작한다.
+- 640px 미만에서 쪽 안의 표 감싸개·카드 목록·한 면 요약 묶음은 쪽 여백만큼 밖으로 나가 화면 끝까지 붙는다. 행 글자가 쪽 제목과 같은 x=16에서 시작한다.
 - `read` 쪽은 쪽 안쪽 폭 896px 미만(`fill`은 968px 미만)에서 한 열이 된다(위 「읽는 쪽」).
 
 ## 접근성
@@ -781,7 +781,7 @@ cherrie-page 의 마지막 ActionBar. 768px 미만에서 스크롤 상자 아래
 - **가운데**: `margin-inline: auto`로 좌우 빈 폭을 같게 한다. 달력·휴대폰 틀처럼 늘리면 모양이 깨지는 것.
 - **상자 폭 맞추기**: 상자를 덩어리 폭으로 줄인다(`inline-size: fit-content`).
 
-글과 폼은 예외다. 읽는 폭(`measure`)에서 멈춘 글, 말줄임 글, 폼 조작 칸(시작선에 붙는 것이 폼 규칙이다), 600px 미만에서 시작선 16에 붙은 덩어리는 한쪽이 비어도 그대로 둔다. 폼(`FormLayout`)과 쪽 본문 덩어리는 글이 아니라서 `measure`에서 멈추면 위 셋 가운데 하나로 고친다.
+글과 폼은 예외다. 읽는 폭(`measure`)에서 멈춘 글, 말줄임 글, 폼 조작 칸(시작선에 붙는 것이 폼 규칙이다), 640px 미만에서 시작선 16에 붙은 덩어리는 한쪽이 비어도 그대로 둔다. 폼(`FormLayout`)과 쪽 본문 덩어리는 글이 아니라서 `measure`에서 멈추면 위 셋 가운데 하나로 고친다.
 
 테두리 상자 하나로 묶인 칸 줄(한 면 지표 묶음 같은 것)이 감기면 마지막 줄이 첫 줄보다 덜 차지 않게 한다(3 + 1로 두지 않는다). 칸 넷 지표 묶음(`cherrie-stat-group`)은 4열이 들어가지 않으면 2 + 2로 감긴다.
 

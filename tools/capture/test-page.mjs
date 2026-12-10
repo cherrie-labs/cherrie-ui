@@ -434,7 +434,7 @@ try {
   r = await run(card(`<div style="display:flex;gap:8px"><button class="cherrie-btn">저장</button><button class="cherrie-btn">취소</button></div>`, 900)); no(r);
   // 들여쓰기(자동이 아닌 margin 만큼 좁아진 것)는 멈춘 것이 아니다
   r = await run(card(block('indent', 'margin-left:48px'), 900)); no(r);
-  // 600px 미만은 시작선에 붙는 것이 규칙이다(390px 수렴). 같은 덩어리를 오른쪽에 붙이면 걸린다
+  // 640px 미만은 시작선에 붙는 것이 규칙이다(390px 수렴). 같은 덩어리를 오른쪽에 붙이면 걸린다
   r = await run(`<main class="cherrie-page">${block('n390', 'max-width:280px')}</main>`, { width: 390 }); no(r);
   r = await run(`<main class="cherrie-page">${block('n390', 'width:280px;margin-left:auto')}</main>`, { width: 390 });
   yes(r, 'n390', '390 에서 오른쪽에 붙은 좁은 덩어리');
@@ -472,7 +472,7 @@ try {
   // 말줄임으로 잘린 칸도 같다(옆 열이 절반 넘게 빈다)
   r = await run(`<main class="cherrie-page"><div class="cherrie-table-wrap" style="width:800px"><table class="cherrie-table"><thead><tr><th scope="col">이름</th><th scope="col">최근 활동</th></tr></thead><tbody><tr><td>김하늘</td><td><span class="cherrie-table__truncate" style="--_w:120px">지난 분기 결제 흐름 개선 작업을 이어받았습니다</span></td></tr></tbody></table></div></main>`);
   assert(hits(r, COLS).some(w => /말줄임/.test(w.message)), '말줄임 칸 옆 빈 열');
-  // 쌓인 표(600px 미만 감싸개)는 열이 없어 보지 않는다
+  // 쌓인 표(640px 미만 감싸개)는 열이 없어 보지 않는다
   r = await run(squeeze('sq3', '<td>주문 제작</td>').replace('class="cherrie-table-wrap"', 'class="cherrie-table-wrap cherrie-table-wrap--stack"').replace('class="cherrie-table"', 'class="cherrie-table cherrie-table--stack"').replace('width:640px', 'width:360px'), { width: 390 }); none(r, COLS);
   // 부품 미리보기(pv-* 틀 안)는 previews 옵션을 줄 때만 본다
   const pv = squeeze('sq4', '<td>주문 제작</td>').replace('<main class="cherrie-page">', '<main class="cherrie-page"><div class="pv-set">').replace('</main>', '</div></main>');

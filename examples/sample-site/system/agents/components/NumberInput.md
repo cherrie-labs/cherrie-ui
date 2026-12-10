@@ -284,7 +284,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add NumberI
 
 ### 좁은 폭·손가락 화면
 
-- 손가락 화면(`pointer: coarse`)과 600px 미만 폭에서 기본 칸과 `--sm` 칸이 모두 44px 이다(2026-12-07, 작은 단추가 44px 로 커지는 규칙과 같다). 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css). 빼기·더하기 단추 폭은 칸 높이를 따라 손가락 화면에서 42px 이 된다.
+- 손가락 화면(`pointer: coarse`)과 640px 미만 폭에서 기본 칸과 `--sm` 칸이 모두 44px 이다(2026-12-07, 작은 단추가 44px 로 커지는 규칙과 같다). 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css). 빼기·더하기 단추 폭은 칸 높이를 따라 손가락 화면에서 42px 이 된다.
 - 테두리는 `control-border`다. 옅은 회색이라 바탕과 3:1 이 되지 않는다. 칸 경계는 칸 바탕(`surface`)과 이름표가 함께 알린다(`docs/foundations/color.md` 「색 — 두 층」). 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.
 - 빼기·더하기 단추의 hover 바탕은 마우스가 있는 화면에만 생긴다.
 - 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.

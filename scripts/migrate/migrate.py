@@ -73,6 +73,8 @@ class Rules:
             "정규식 \\bui-": rc(r"\\b(?:ui-|data-ui)"),
             "dataset.ui*": rc(r"dataset\.ui(?![a-z0-9_])"),
             "조립하는 변수 이름": rc(r"var\(--\$\{|['\"]--['\"]\s*\+"),
+            "분기점 토큰 bp-sm(480→640px)·bp-xl(1440→1280px) 값이 바뀜": rc(r"(?<![\w-])(?:--(?:cherrie-|armatura-)?)?bp-(?:sm|xl)(?![\w-])"),
+            "옛 화면 폭 쿼리 599.98·600px(→ 639.98·640px)": rc(r"(?:@media|matchMedia\()[^{};]*?(?:max-width\s*:\s*(?:599(?:\.98)?|600)px|min-width\s*:\s*600px)"),
         }
         self.anchor_re = rc(r"(?<![\w-])" + re.escape(var["anchorNameFrom"]))
         self.anchor_to = var["anchorNameTo"]

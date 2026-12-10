@@ -6,8 +6,8 @@
 // 목록에서 테마를 고르면 견본 화면 전체가 그 테마 값(brand-400·font-display·radius-lg·shadow-lg)으로 바뀌고 주소에 ?id= 가 붙는지,
 // 「이 테마 CSS 복사」가 themes/<id>.css 글 그대로를 클립보드에 넣고 「복사했습니다」를 보이는지, 기본 스타일에서는 단추가 꺼지는지,
 // 위 막대 테마를 바꾸면 견본 화면도 따라 바뀌는지, 왼쪽 탐색에 아이콘 달린 「견본 테마」 항목이 있는지 본다.
-// 배치: 600px 이상은 견본을 「넓은 화면」(1,024px 배치를 칸 폭에 맞춰 줄임)으로 열어 상품 카드가 네 칸 한 줄인지, 넓은 쪽(1440·1200)에서
-// 견본을 내려 봐도 목록 칸이 위 막대 아래에 붙어 있는지, 600px 미만은 목록 카드 대신 위에 붙는 Segmented 로 고르는지 본다.
+// 배치: 640px 이상은 견본을 「넓은 화면」(1,024px 배치를 칸 폭에 맞춰 줄임)으로 열어 상품 카드가 네 칸 한 줄인지, 넓은 쪽(1440·1200)에서
+// 견본을 내려 봐도 목록 칸이 위 막대 아래에 붙어 있는지, 640px 미만은 목록 카드 대신 위에 붙는 Segmented 로 고르는지 본다.
 // 복사 실패: 클립보드가 막히면 코드 상자를 펼쳐 화면에 보이고 글자를 선택하며, 오류 문장을 낭독 칸에 넣는지 본다.
 // 글꼴: 글꼴 주소(fonts.googleapis.com · fonts.gstatic.com)만 열어 두고 먹·숲의 @import 글꼴이 실제로 들어오는지,
 // 들어온 뒤 견본 틀 높이가 견본 쪽 높이와 맞는지 본다(글꼴 주소에 닿지 못하면 그 시험만 건너뛴다고 찍는다).
@@ -97,7 +97,7 @@ try {
       assert.equal(r.legend, `기본 스타일과 견본 테마 ${r.expected - 1}벌`, `${where}: 목록 이름`);
       assert.ok(Math.abs(r.stageH - 2 - f.height * r.scale) <= 2, `${where}: 견본 틀 높이 ${r.stageH} ≠ 견본 쪽 높이 ${f.height} × ${r.scale}`);
       assert.equal(f.theme, theme, `${where}: 견본 화면이 쪽 테마를 따른다`);
-      if (width >= 600) {
+      if (width >= 640) {
         // 넓은 화면 배치: 견본 안쪽 폭 1,024px 이상, 상품 카드 넷이 한 줄
         assert.equal(r.mode, 'wide', `${where}: 처음 견본 폭`);
         assert.ok(inner.vw >= 1024, `${where}: 견본 안쪽 폭 ${inner.vw}`);
@@ -105,7 +105,7 @@ try {
         assert.ok(r.list && !r.pick, `${where}: 목록 카드로 고른다`);
       } else {
         assert.equal(r.mode, 'narrow', `${where}: 처음 견본 폭`);
-        assert.ok(!r.list && r.pick, `${where}: 600px 미만은 Segmented 로 고른다`);
+        assert.ok(!r.list && r.pick, `${where}: 640px 미만은 Segmented 로 고른다`);
         assert.ok(r.pickH >= 44, `${where}: 테마 Segmented 높이 ${r.pickH}`);
         assert.ok(r.copyH >= 44, `${where}: 복사 단추 높이 ${r.copyH}`);
       }

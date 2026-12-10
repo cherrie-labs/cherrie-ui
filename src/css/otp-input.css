@@ -26,7 +26,7 @@
 .cherrie-otp-input[data-expired] .cherrie-otp-input__resend .cherrie-type-numeric { color: var(--cherrie-text-3); }
 [data-otp-hint][hidden] { display: none; }
 
-@media (max-width: 480px) {
+@media (max-width: 479.98px) {
   .cherrie-otp-input__cells { gap: var(--cherrie-space-4); }
   .cherrie-otp-input__cell { width: var(--cherrie-control-md); height: var(--cherrie-control-lg); font-size: var(--cherrie-type-heading-2-size); }
   .cherrie-otp-input[data-length="6"] .cherrie-otp-input__cell:nth-child(3) { margin-right: var(--cherrie-space-4); }
