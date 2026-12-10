@@ -8,9 +8,21 @@ import { cx, icon } from "./shared.js";
 const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, displayName: "OverflowList" });
 
+/** 헤드리스 부위 measure. 헤드리스가 만드는 숨은 측정 상자(aria-hidden, 화면 밖) */
+const OverflowListMeasure = React.forwardRef(function OverflowListMeasure({ className, children, ...props }, ref) {
+  return h(H.Measure, { ...props, ref, className: cx("cherrie-overflow__measure", className) }, children, h(OverflowListGauge));
+});
+OverflowListMeasure.displayName = "OverflowList.Measure";
+
+/** 헤드리스 부위 gauge. 헤드리스가 만드는 측정 단추. 「+N」 단추와 같은 클래스에 글자 「+전체 개수」를 고정해 그 자리 폭을 잰다 */
+const OverflowListGauge = React.forwardRef(function OverflowListGauge({ className, children, ...props }, ref) {
+  return h(H.Gauge, { ...props, ref, className: cx("cherrie-btn", "cherrie-btn--secondary", "cherrie-btn--sm", "cherrie-overflow__more", className) }, children);
+});
+OverflowListGauge.displayName = "OverflowList.Gauge";
+
 /** 헤드리스 부위 root. data-max 로 줄에 두는 최대 개수를 준다(React 는 공급자의 max prop) */
 const OverflowListRoot = React.forwardRef(function OverflowListRoot({ className, children, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-overflow", className) }, children);
+  return h(H.Root, { ...props, ref, className: cx("cherrie-overflow", className) }, children, h(OverflowListMeasure));
 });
 OverflowListRoot.displayName = "OverflowList.Root";
 
@@ -48,7 +60,7 @@ OverflowListPanelList.displayName = "OverflowList.PanelList";
 export function OverflowList(props) {
   return h(H, props);
 }
-// 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
+// 만들어 넣는 부위(Measure, Gauge)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 Object.assign(OverflowList, {
   Root: OverflowListRoot,
   Track: OverflowListTrack,

@@ -401,6 +401,16 @@ Object.assign(SCENARIOS, {
     ['폭을 35% 로 줄이면 더 접는다', p => p.evaluate(() => { document.getElementById('overflow-wrap').style.width = '35%'; }), { wait: 300 }],
     ['폭을 100% 로 넓히면 다시 편다', p => p.evaluate(() => { document.getElementById('overflow-wrap').style.width = '100%'; }), { wait: 300 }],
     ['다시 50%', p => p.evaluate(() => { document.getElementById('overflow-wrap').style.width = '50%'; }), { wait: 300 }],
+    // 「+N」 자리는 「+전체 개수」 글자 폭으로 잡는다(옛 스크립트와 같다). 지금 보이는 「+N」 폭으로 잡으면 이 폭에서 줄에 두는 개수가 하나 달라진다
+    ['화면 620px·폭 35%: 「+N」 자리를 「+전체 개수」 폭으로 잡는다', async p => {
+      p.olView = p.viewportSize();
+      await p.setViewportSize({ width: 620, height: p.olView.height });
+      await p.evaluate(() => { document.getElementById('overflow-wrap').style.width = '35%'; });
+    }, { wait: 300 }],
+    ['화면과 폭을 되돌린다', async p => {
+      await p.setViewportSize(p.olView);
+      await p.evaluate(() => { document.getElementById('overflow-wrap').style.width = '50%'; });
+    }, { wait: 300 }],
     ['+N 을 누르면 상자가 열리고 상자에 초점', click('#topic-overflow .cherrie-overflow__more'), { shot: true, wait: 200, differs: { active: OVERFLOW_PANEL_ID, popovers: OVERFLOW_PANEL_ID },
       // 390px 에서는 열린 상자 안 순서가 달라 글자 자리가 다르다(OVERFLOW_ORDER)
       shotDiffers: { why: OVERFLOW_ORDER, visible: { 390: 3500 } } }],

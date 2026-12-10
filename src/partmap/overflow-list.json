@@ -7,7 +7,9 @@
     "item": { "name": "Item", "class": "cherrie-overflow__item", "in": "track", "note": "바닐라는 원본 항목을 줄과 상자로 옮긴다. React 는 onCountChange 로 받은 개수만큼 Track 에, 나머지는 PanelList 에 그린다" },
     "more": { "name": "More", "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more", "in": "track", "props": { "type": "button" }, "states": ["aria-expanded", "hidden"], "note": "「+N」 단추. 글자와 이름은 코어가 채운다" },
     "panel": { "name": "Panel", "class": "cherrie-popover cherrie-overflow__panel", "in": "root", "props": { "popover": "auto" }, "states": [":popover-open"] },
-    "list": { "name": "PanelList", "class": "cherrie-overflow__panel-list", "in": "panel" }
+    "list": { "name": "PanelList", "class": "cherrie-overflow__panel-list", "in": "panel" },
+    "measure": { "name": "Measure", "class": "cherrie-overflow__measure", "in": "root", "note": "헤드리스가 만드는 숨은 측정 상자(aria-hidden, 화면 밖)" },
+    "gauge": { "name": "Gauge", "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more", "in": "measure", "note": "헤드리스가 만드는 측정 단추. 「+N」 단추와 같은 클래스에 글자 「+전체 개수」를 고정해 그 자리 폭을 잰다" }
   },
   "iconSlots": []
 }

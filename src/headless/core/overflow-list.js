@@ -1,6 +1,9 @@
 /* OverflowList — 한 줄에 들어가는 만큼만 항목을 두고, 나머지는 「+N」 단추가 여는 상자에 둔다. DOM 을 모른다.
    - 몇 개가 한 줄에 들어가나(count)는 코어가 정한다. 연결 층이 재어(measure) 준다: 줄의 clientWidth·column-gap·좌우 안쪽 여백,
-     「+N」 단추의 폭, 항목마다의 폭. 줄·항목·단추의 크기가 바뀌면(observe resize) 다시 잰다.
+     「+N」 단추 자리의 폭, 항목마다의 폭. 줄·항목·측정 단추의 크기가 바뀌면(observe resize) 다시 잰다.
+   - 「+N」 단추 자리는 옛 스크립트처럼 「+전체 개수」 글자의 폭으로 잡는다. 보이는 단추는 글자가 바뀌므로 재지 않고,
+     숨은 측정 상자(measure, aria-hidden) 안의 측정 단추(gauge, 같은 단추 클래스, 글자 「+전체 개수」 고정)를 잰다.
+     글자가 항목 수로만 바뀌어 크기 감시가 개수를 정할 때마다 되돌지 않는다.
    - 항목 폭은 항목이 보일 때(줄 안, 또는 열린 상자 안 — 둘 다 flex: none 이라 폭이 같다) 잰 값을 순서(번호)로 기억해 쓴다.
      키로 기억하지 않는 까닭: React 는 줄과 상자 사이로 옮긴 항목을 다시 붙여 키가 새로 생긴다(순서는 문서 순서라 그대로다).
      닫힌 상자 안의 항목은 폭을 잴 수 없다. 기억한 폭이 없는 항목은 들어간다고 보고 줄로 옮겨 재게 한 뒤 다시 정한다.
@@ -56,7 +59,11 @@ export const overflowList = {
     /** 나머지 항목을 담는 상자(popover) */
     panel: { find: [{ part: true }], tag: "div" },
     /** 상자 안의 목록 */
-    list: { find: [{ part: true }], tag: "div" }
+    list: { find: [{ part: true }], tag: "div" },
+    /** 숨은 측정 상자(aria-hidden). 화면 밖에 두고 측정 단추만 담는다. 연결 층이 뿌리 끝에 만들어 넣는다 */
+    measure: { generate: { tag: "div", near: "root", where: "append" } },
+    /** 측정 단추. 「+N」 단추와 같은 모양에 글자 「+전체 개수」를 고정해 「+N」 자리 폭을 잰다 */
+    gauge: { generate: { tag: "button", near: "measure", where: "append" } }
   },
   options: {
     max: { attr: "data-max" }
@@ -113,7 +120,7 @@ export function createOverflowList(init) {
   /** @param {Effect[]} fx */
   function remeasure(fx) {
     fx.push({ type: "measure", target: ref("track"), css: ["column-gap", "padding-left", "padding-right"], then: { type: "ol-track" } });
-    fx.push({ type: "measure", target: ref("more"), then: { type: "ol-more" } });
+    fx.push({ type: "measure", target: ref("gauge"), then: { type: "ol-more" } });
     fx.push({ type: "measure", target: ref("item"), then: { type: "ol-items" } });
   }
   /** @param {Effect[]} fx */
@@ -121,7 +128,7 @@ export function createOverflowList(init) {
     // 크기 알림은 ResizeObserver 안에서 오므로 다음 차례로 미룬다(같은 차례에 옮기면 알림이 되돌아 돈다)
     fx.push({ type: "observe", id: "ol-size", on: "resize", target: ref("track"), then: { type: "ol-resize" } });
     fx.push({ type: "observe", id: "ol-items", on: "resize", target: ref("item"), then: { type: "ol-resize" } });
-    fx.push({ type: "observe", id: "ol-more", on: "resize", target: ref("more"), then: { type: "ol-resize" } });
+    fx.push({ type: "observe", id: "ol-more", on: "resize", target: ref("gauge"), then: { type: "ol-resize" } });
   }
   /**
    * 개수를 다시 정하고, 바뀌었으면 원본 항목을 옮긴다(바닐라). 남은 것이 없으면 상자를 닫는다
@@ -165,7 +172,7 @@ export function createOverflowList(init) {
       }
       case "ol-more": {
         const b = /** @type {Measure[]} */ (e.boxes)[0];
-        // 숨은 단추는 0 이다. 한 번 보였을 때 잰 폭을 기억한다
+        // 아직 그려지지 않은 측정 단추는 0 이다. 0 이 아닌 마지막 값을 기억한다
         return b && b.rect.width > 0 ? { ...s, moreW: b.rect.width } : s;
       }
       case "ol-items": {
@@ -243,6 +250,10 @@ export function createOverflowList(init) {
         return bundle({ id: panelId, role: "dialog", "aria-label": "나머지 항목", tabindex: "-1" }, {
           toggle: ev => send({ type: "toggle", newState: ev.newState })
         }, anchor.floatStyle);
+      case "measure":
+        return bundle({ "aria-hidden": "true" });
+      case "gauge":
+        return bundle({ type: "button", tabindex: "-1" });
       default:
         return bundle();
     }
@@ -250,8 +261,9 @@ export function createOverflowList(init) {
 
   /** @param {OverflowState} s @param {string} part @returns {string[] | undefined} */
   function children(s, part) {
-    if (part !== "more") return undefined;
-    return [`+${rest(s)}`];
+    if (part === "more") return [`+${rest(s)}`];
+    if (part === "gauge") return [`+${s.keys.length}`];
+    return undefined;
   }
 
   return createMachine({

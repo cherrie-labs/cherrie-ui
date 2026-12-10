@@ -1082,6 +1082,14 @@ test('OverflowList: 옛 셈과 같다 — 다 들어가면 모두, 아니면 앞
   assert.equal(m.props('more').attrs.hidden, false);
   assert.equal(m.props('more').attrs['aria-label'], '항목 2개 더 보기');
   assert.deepEqual(m.children('more'), ['+2']);
+  // 「+N」 자리는 숨은 측정 단추(글자 「+전체 개수」 고정)로 잰다. 보이는 단추를 재면 글자가 바뀔 때마다 폭이 달라진다
+  m.send({ type: 'ol-start' });
+  const fx = m.takeEffects();
+  assert.deepEqual(fx.filter(f => f.target && f.target.$part === 'more'), [], '보이는 +N 단추는 재지도 지켜보지도 않는다');
+  assert.ok(fx.some(f => f.type === 'measure' && f.target.$part === 'gauge' && f.then.type === 'ol-more'), '측정 단추를 잰다');
+  assert.deepEqual(m.children('gauge'), ['+4'], '측정 단추 글자는 남은 수가 아니라 전체 개수다');
+  assert.equal(m.props('measure').attrs['aria-hidden'], 'true');
+  assert.equal(m.props('gauge').attrs.tabindex, '-1');
 });
 
 test('OverflowList: 개수가 바뀌면 뒤에서부터 「다음 항목 앞」에 옮겨 몇 번에 걸쳐도 순서가 원본과 같다', () => {

@@ -895,6 +895,18 @@ export const partmap = {
         "name": "PanelList",
         "class": "cherrie-overflow__panel-list",
         "in": "panel"
+      },
+      "measure": {
+        "name": "Measure",
+        "class": "cherrie-overflow__measure",
+        "in": "root",
+        "note": "헤드리스가 만드는 숨은 측정 상자(aria-hidden, 화면 밖)"
+      },
+      "gauge": {
+        "name": "Gauge",
+        "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more",
+        "in": "measure",
+        "note": "헤드리스가 만드는 측정 단추. 「+N」 단추와 같은 클래스에 글자 「+전체 개수」를 고정해 그 자리 폭을 잰다"
       }
     },
     "iconSlots": []
