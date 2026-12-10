@@ -10,8 +10,8 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "List" });
 
 /** 헤드리스 부위 root. 단일 선택 목록. 이름(aria-label·aria-labelledby)은 작성자가 준다 */
-const ListRoot = React.forwardRef(function ListRoot({ className, children, card, divided, ...props }, ref) {
-  return h(H.Root, { "role": "listbox", ...props, ref, className: cx("cherrie-list", card && "cherrie-list--card", divided && "cherrie-list--divided", className) }, children);
+const ListRoot = React.forwardRef(function ListRoot({ className, children, variant, divided, ...props }, ref) {
+  return h(H.Root, { "role": "listbox", ...props, ref, className: cx("cherrie-list", {"card":"cherrie-list--card","plain":null}[variant], divided && "cherrie-list--divided", className) }, children);
 });
 ListRoot.displayName = "List.Root";
 

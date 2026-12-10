@@ -83,7 +83,7 @@ export declare const Drawer: ((props: ProviderProps & { alert?: boolean; variant
 };
 
 export declare const List: ((props: ProviderProps & {  }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"div">, "card" | "divided"> & { as?: React.ElementType; card?: boolean; divided?: boolean } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Root: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"div">, "variant" | "divided"> & { as?: React.ElementType; variant?: "card" | "plain"; divided?: boolean } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Item: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Leading: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
   Body: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
@@ -125,7 +125,7 @@ export declare const RowList: ((props: ProviderProps & {  }) => React.ReactEleme
   Row: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"li"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["li"]>>;
   Mark: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
   Title: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  Cell: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"span">, "end"> & { as?: React.ElementType; end?: boolean } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Cell: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"span">, "align"> & { as?: React.ElementType; align?: "end" } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
   Action: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"a"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["a"]>>;
   useApi(): Record<string, (...args: any[]) => any> | null;
   Headless: any;

@@ -3,7 +3,7 @@
   "headless": "list",
   "parts": {
     "root": { "name": "Root", "class": "cherrie-list", "props": { "role": "listbox" },
-      "variants": { "card": { "true": "cherrie-list--card" }, "divided": { "true": "cherrie-list--divided" } },
+      "variants": { "variant": { "card": "cherrie-list--card", "plain": null }, "divided": { "true": "cherrie-list--divided" } },
       "note": "단일 선택 목록. 이름(aria-label·aria-labelledby)은 작성자가 준다" },
     "option": { "name": "Item", "class": "cherrie-list__row", "in": "root", "props": { "role": "option" },
       "states": ["aria-selected", "aria-disabled", ":focus-visible"], "note": "고르는 행. data-value 가 고른 값이다" },

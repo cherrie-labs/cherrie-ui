@@ -650,8 +650,9 @@ export const partmap = {
           "role": "listbox"
         },
         "variants": {
-          "card": {
-            "true": "cherrie-list--card"
+          "variant": {
+            "card": "cherrie-list--card",
+            "plain": null
           },
           "divided": {
             "true": "cherrie-list--divided"
@@ -1044,8 +1045,8 @@ export const partmap = {
         "class": "cherrie-row-list__cell",
         "in": "row",
         "variants": {
-          "end": {
-            "true": "cherrie-row-list__cell--end"
+          "align": {
+            "end": "cherrie-row-list__cell--end"
           }
         }
       },

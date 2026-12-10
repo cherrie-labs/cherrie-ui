@@ -46,8 +46,8 @@ const RowListTitle = React.forwardRef(function RowListTitle({ as, className, chi
 RowListTitle.displayName = "RowList.Title";
 
 /** 디자인만의 부위(span) */
-const RowListCell = React.forwardRef(function RowListCell({ as, className, children, end, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-row-list__cell", end && "cherrie-row-list__cell--end", className) }, children);
+const RowListCell = React.forwardRef(function RowListCell({ as, className, children, align, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-row-list__cell", {"end":"cherrie-row-list__cell--end"}[align], className) }, children);
 });
 RowListCell.displayName = "RowList.Cell";
 
