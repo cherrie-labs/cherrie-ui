@@ -150,7 +150,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Compose
     </div>
     <span class="cherrie-composer__hint cherrie-composer__hint--keys">Enter 보내기 · Shift+Enter 줄바꿈</span>
     <button type="submit" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send" aria-label="보내기"><i class="cherrie-icon" data-icon="arrow-up"></i></button>
-    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
+    <button type="button" data-cherrie-part="stop" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
   </div>
 </form>
 ```
@@ -178,7 +178,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Compose
     </div>
     <span class="cherrie-composer__hint cherrie-composer__hint--keys">Enter 보내기 · Shift+Enter 줄바꿈</span>
     <button type="submit" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send" aria-label="보내기"><i class="cherrie-icon" data-icon="arrow-up"></i></button>
-    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
+    <button type="button" data-cherrie-part="stop" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
   </div>
 </form>
 ```
@@ -193,7 +193,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Compose
   <div class="cherrie-composer__bar">
     <div class="cherrie-composer__tools"></div>
     <button type="submit" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send" aria-label="보내기"><i class="cherrie-icon" data-icon="arrow-up"></i></button>
-    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
+    <button type="button" data-cherrie-part="stop" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
   </div>
 </form>
 ```
@@ -229,7 +229,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
   <textarea class="cherrie-composer__input" rows="1" aria-label="메시지" disabled>다음 질문을 미리 적어 두고 싶은데</textarea>
   <div class="cherrie-composer__bar">
     <span class="cherrie-composer__hint">답을 받는 중에는 쓸 수 없습니다</span>
-    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
+    <button type="button" data-cherrie-part="stop" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
   </div>
 </form>
 ```

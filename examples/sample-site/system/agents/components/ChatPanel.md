@@ -199,7 +199,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add ChatPan
       <div class="cherrie-composer__bar">
         <div class="cherrie-composer__tools"></div>
         <button type="submit" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send" aria-label="보내기"><i class="cherrie-icon" data-icon="arrow-up"></i></button>
-        <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
+        <button type="button" data-cherrie-part="stop" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
       </div>
     </form>
   </div>
@@ -243,6 +243,7 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 - 여는 단추가 창을 열고 닫는다(`aria-controls`·`aria-expanded`). `Cherrie.chatPanel.open(id)`·`close(id)`·`toggle(id)`도 있다.
 - 모달이 아니다. 포커스를 가두지 않고 막도 없다. 창 안에 포커스가 있을 때 Esc가 창을 닫고, 닫으면 여는 단추로 포커스가 돌아간다.
 - 열면 입력 칸에 포커스가 가고 대화의 바닥으로 내려간다.
+- 열림은 창의 `hidden`을 따른다. 앱이 `panel.hidden = true`로 직접 숨기면 여는 단추가 `aria-expanded="false"`로 돌아와 다시 보이고, 누르면 창이 열린다. React의 `<ChatPanel hidden>`은 처음 값만 정한다.
 - 500px 미만에서는 화면 전체를 덮는다.
 
 ## 움직임

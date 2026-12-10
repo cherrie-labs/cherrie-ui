@@ -3496,7 +3496,7 @@ window.Cherrie = Cherrie;
    <div class="cherrie-chat" data-cherrie="chat" role="log" aria-live="polite" aria-label="대화"> … .cherrie-chat__msg … </div>
    <form class="cherrie-composer" data-cherrie="composer"><textarea class="cherrie-composer__input" rows="1" aria-label="메시지"></textarea>
      <div class="cherrie-composer__bar"> … <button class="cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send" type="submit" aria-label="보내기">…</button>
-     <button class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop" type="button">멈추기</button></div></form>
+     <button data-cherrie-part="stop" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop" type="button">멈추기</button></div></form>
    <button class="cherrie-chat-launcher" data-cherrie="chat-launcher" aria-controls="ask" aria-expanded="false">…</button>
    <section class="cherrie-chat-panel" id="ask" data-cherrie="chat-panel" role="dialog" aria-modal="false" aria-labelledby="…" hidden> … </section>
    이벤트: cherrie-composer:send {text}(취소하면 칸을 비우지 않는다) · cherrie-composer:stop · cherrie-chat:retry {message} · cherrie-chat:cite {cite} · cherrie-chat:copy {text} */

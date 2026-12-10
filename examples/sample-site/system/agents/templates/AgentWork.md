@@ -276,15 +276,15 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
     </header>
     <main class="cherrie-app-shell__main aw-main" id="aw-main" tabindex="-1">
       <div class="cherrie-chat" id="aw-log" data-cherrie="chat" role="log" aria-live="polite" aria-label="작업 기록">
-        <div class="cherrie-chat__msg cherrie-chat__msg--mine">
-          <div class="cherrie-chat__text">예약 시작 24시간 안에 취소해도 수수료가 0원으로 나오는 경우가 있어. 고치고, 바꾼 내용을 팀이 읽을 설계 문서로 정리해 줘.</div>
+        <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine">
+          <div data-cherrie-part="text" class="cherrie-chat__text">예약 시작 24시간 안에 취소해도 수수료가 0원으로 나오는 경우가 있어. 고치고, 바꾼 내용을 팀이 읽을 설계 문서로 정리해 줘.</div>
           <div class="cherrie-chat__foot"><time class="cherrie-chat__time">10:12</time></div>
         </div>
 
-        <div class="cherrie-chat__msg">
+        <div data-cherrie-part="message" class="cherrie-chat__msg">
           <div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="AI 도우미"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
           <div class="cherrie-chat__head"><span class="cherrie-chat__author">AI 도우미</span><time class="cherrie-chat__time">10:14</time></div>
-          <div class="cherrie-chat__text cherrie-prose cherrie-prose--sm">
+          <div data-cherrie-part="text" class="cherrie-chat__text cherrie-prose cherrie-prose--sm">
             <details>
               <summary>파일 세 개를 읽었습니다</summary>
               <ul>
@@ -303,10 +303,10 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
           </div>
         </div>
 
-        <div class="cherrie-chat__msg">
+        <div data-cherrie-part="message" class="cherrie-chat__msg">
           <div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="AI 도우미"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
           <div class="cherrie-chat__head"><span class="cherrie-chat__author">AI 도우미</span><time class="cherrie-chat__time">10:21</time></div>
-          <div class="cherrie-chat__text cherrie-prose cherrie-prose--sm">
+          <div data-cherrie-part="text" class="cherrie-chat__text cherrie-prose cherrie-prose--sm">
             <details>
               <summary>시험 두 개를 더하고 돌렸습니다</summary>
               <ul>
@@ -324,15 +324,15 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
           </div>
         </div>
 
-        <div class="cherrie-chat__msg cherrie-chat__msg--mine">
-          <div class="cherrie-chat__text">배포 순서도 문서에 넣어 줘.</div>
+        <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine">
+          <div data-cherrie-part="text" class="cherrie-chat__text">배포 순서도 문서에 넣어 줘.</div>
           <div class="cherrie-chat__foot"><time class="cherrie-chat__time">10:24</time></div>
         </div>
 
-        <div class="cherrie-chat__msg">
+        <div data-cherrie-part="message" class="cherrie-chat__msg">
           <div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="AI 도우미"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
           <div class="cherrie-chat__head"><span class="cherrie-chat__author">AI 도우미</span><time class="cherrie-chat__time">10:26</time></div>
-          <div class="cherrie-chat__text cherrie-prose cherrie-prose--sm">
+          <div data-cherrie-part="text" class="cherrie-chat__text cherrie-prose cherrie-prose--sm">
             <p>문서 끝에 「배포」 절을 더했습니다. 고친 계산은 한 번에 내보내고, 첫 주 동안 수수료가 붙은 취소 건수를 따로 봅니다.</p>
             <a class="cherrie-card cherrie-card--interactive aw-doc" href="#aw-doc" data-open-doc>
               <div class="cherrie-card__head"><i class="cherrie-icon" data-icon="file-text"></i><div><div class="cherrie-card__title">예약 취소 수수료: 원인과 고친 내용</div><div class="cherrie-card__meta">문서 · 10:26 고침</div></div></div>
@@ -353,7 +353,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
             </div>
             <span class="cherrie-composer__hint">Enter 보내기 · Shift+Enter 줄바꿈</span>
             <button type="submit" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send" aria-label="보내기"><i class="cherrie-icon" data-icon="arrow-up"></i></button>
-            <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
+            <button type="button" data-cherrie-part="stop" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
           </div>
         </form>
         <p class="cherrie-text cherrie-text--sm cherrie-text--muted">바꾼 코드는 합치기 전에 사람이 검토합니다.</p>

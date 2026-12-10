@@ -14,15 +14,15 @@
 <div class="cherrie-chat" data-cherrie="chat" role="log" aria-live="polite" aria-label="대화">
   <div class="cherrie-chat__day">10-19 월요일</div>
 
-  <div class="cherrie-chat__msg cherrie-chat__msg--mine">
-    <div class="cherrie-chat__text">막힌 요구 중에 기획 결정이 필요한 건 몇 개야?</div>
+  <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine">
+    <div data-cherrie-part="text" class="cherrie-chat__text">막힌 요구 중에 기획 결정이 필요한 건 몇 개야?</div>
     <div class="cherrie-chat__foot"><time class="cherrie-chat__time">14:20</time></div>
   </div>
 
-  <div class="cherrie-chat__msg">
+  <div data-cherrie-part="message" class="cherrie-chat__msg">
     <div class="cherrie-chat__avatar"><img src="bot.svg" alt=""></div>
     <div class="cherrie-chat__head"><span class="cherrie-chat__author">HQ Board</span><time class="cherrie-chat__time">14:20</time></div>
-    <div class="cherrie-chat__text">4개입니다. 인증 알림 보내기, 서류 인증 취소 위치, …</div>
+    <div data-cherrie-part="text" class="cherrie-chat__text">4개입니다. 인증 알림 보내기, 서류 인증 취소 위치, …</div>
     <div class="cherrie-chat__cites">
       <button type="button" class="cherrie-chat__cite" data-cite="req:212"><b>요구</b><span>인증 알림 보내기</span></button>
     </div>
@@ -35,6 +35,7 @@
 </div>
 ```
 
+- 손으로 쓴 메시지에는 부위 이름표를 단다. 메시지 `data-cherrie-part="message"`, 글 `data-cherrie-part="text"`, 다시 보내기 단추 `data-cherrie-part="retry"`다. 복사 단추가 이 이름표로 자기 메시지와 글을 찾는다(`Cherrie.chat.append`로 지은 메시지에는 저절로 달린다). 0.1 마크업은 `scripts/migrate/migrate.py`가 달아 준다.
 - 메시지는 `cherrie-chat__msg`, 내 말은 `--mine`이다. 상대 메시지는 얼굴(`__avatar`) · 머리(`__author`·`__time`) · 글(`__text`) · 근거(`__cites`) · 발(`__foot`) 순서다.
 - 내 말에는 얼굴과 이름을 두지 않는다. 시각은 말풍선 아래 발에 둔다.
 - 날짜 구분은 `cherrie-chat__day`, 들어옴·나감 같은 안내는 `cherrie-chat__note`다.
@@ -74,11 +75,11 @@
 
 ```html
 <div class="cherrie-chat" role="log" aria-label="대화">
-  <div class="cherrie-chat__msg cherrie-chat__msg--mine">
-    <div class="cherrie-chat__text">막힌 요구는 몇 개야?</div>
+  <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine">
+    <div data-cherrie-part="text" class="cherrie-chat__text">막힌 요구는 몇 개야?</div>
   </div>
-  <div class="cherrie-chat__msg cherrie-chat__msg--mine">
-    <div class="cherrie-chat__text">4개입니다. 인증 알림 보내기, 서류 인증 취소 위치, 반려 사유 문구, 재신청 기한입니다.</div>
+  <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine">
+    <div data-cherrie-part="text" class="cherrie-chat__text">4개입니다. 인증 알림 보내기, 서류 인증 취소 위치, 반려 사유 문구, 재신청 기한입니다.</div>
   </div>
 </div>
 ```

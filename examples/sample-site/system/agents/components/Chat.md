@@ -145,15 +145,15 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Chat
 <div class="cherrie-chat" data-cherrie="chat" role="log" aria-live="polite" aria-label="대화">
   <div class="cherrie-chat__day">10-19 월요일</div>
 
-  <div class="cherrie-chat__msg cherrie-chat__msg--mine">
-    <div class="cherrie-chat__text">막힌 요구 중에 기획 결정이 필요한 건 몇 개야?</div>
+  <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine">
+    <div data-cherrie-part="text" class="cherrie-chat__text">막힌 요구 중에 기획 결정이 필요한 건 몇 개야?</div>
     <div class="cherrie-chat__foot"><time class="cherrie-chat__time">14:20</time></div>
   </div>
 
-  <div class="cherrie-chat__msg">
+  <div data-cherrie-part="message" class="cherrie-chat__msg">
     <div class="cherrie-chat__avatar"><img src="bot.svg" alt=""></div>
     <div class="cherrie-chat__head"><span class="cherrie-chat__author">HQ Board</span><time class="cherrie-chat__time">14:20</time></div>
-    <div class="cherrie-chat__text">4개입니다. 인증 알림 보내기, 서류 인증 취소 위치, …</div>
+    <div data-cherrie-part="text" class="cherrie-chat__text">4개입니다. 인증 알림 보내기, 서류 인증 취소 위치, …</div>
     <div class="cherrie-chat__cites">
       <button type="button" class="cherrie-chat__cite" data-cite="req:212"><b>요구</b><span>인증 알림 보내기</span></button>
     </div>
@@ -166,6 +166,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Chat
 </div>
 ```
 
+- 손으로 쓴 메시지에는 부위 이름표를 단다. 메시지 `data-cherrie-part="message"`, 글 `data-cherrie-part="text"`, 다시 보내기 단추 `data-cherrie-part="retry"`다. 복사 단추가 이 이름표로 자기 메시지와 글을 찾는다(`Cherrie.chat.append`로 지은 메시지에는 저절로 달린다). 0.1 마크업은 `scripts/migrate/migrate.py`가 달아 준다.
 - 메시지는 `cherrie-chat__msg`, 내 말은 `--mine`이다. 상대 메시지는 얼굴(`__avatar`) · 머리(`__author`·`__time`) · 글(`__text`) · 근거(`__cites`) · 발(`__foot`) 순서다.
 - 내 말에는 얼굴과 이름을 두지 않는다. 시각은 말풍선 아래 발에 둔다.
 - 날짜 구분은 `cherrie-chat__day`, 들어옴·나감 같은 안내는 `cherrie-chat__note`다.
@@ -182,14 +183,14 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Chat
 ```html
 <div class="cherrie-chat" data-cherrie="chat" role="log" aria-live="polite" aria-label="대화">
   <div class="cherrie-chat__day">10-19 월요일</div>
-  <div class="cherrie-chat__msg cherrie-chat__msg--mine">
-    <div class="cherrie-chat__text">막힌 요구 중에 기획 결정이 필요한 건 몇 개야?</div>
+  <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine">
+    <div data-cherrie-part="text" class="cherrie-chat__text">막힌 요구 중에 기획 결정이 필요한 건 몇 개야?</div>
     <div class="cherrie-chat__foot"><time class="cherrie-chat__time">14:20</time></div>
   </div>
-  <div class="cherrie-chat__msg">
+  <div data-cherrie-part="message" class="cherrie-chat__msg">
     <div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" aria-hidden="true"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
     <div class="cherrie-chat__head"><span class="cherrie-chat__author">도우미</span><time class="cherrie-chat__time">14:20</time></div>
-    <div class="cherrie-chat__text">4개입니다. 인증 알림을 알림톡과 푸시 중 무엇으로 보낼지, 서류 인증 취소 단추를 어디에 둘지, 카테고리 이름 수정을 허용할지가 남았습니다.</div>
+    <div data-cherrie-part="text" class="cherrie-chat__text">4개입니다. 인증 알림을 알림톡과 푸시 중 무엇으로 보낼지, 서류 인증 취소 단추를 어디에 둘지, 카테고리 이름 수정을 허용할지가 남았습니다.</div>
     <div class="cherrie-chat__cites">
       <button type="button" class="cherrie-chat__cite" data-cite="req:212"><b>요구</b><span>인증 알림 보내기</span></button>
       <button type="button" class="cherrie-chat__cite" data-cite="req:230"><b>요구</b><span>서류 인증 취소</span></button>
@@ -202,25 +203,25 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Chat
     </div>
   </div>
   <p class="cherrie-chat__note">김하늘 님이 대화에 들어왔습니다</p>
-  <div class="cherrie-chat__msg">
+  <div data-cherrie-part="message" class="cherrie-chat__msg">
     <div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="김하늘">김</span></div>
     <div class="cherrie-chat__head"><span class="cherrie-chat__author">김하늘</span><time class="cherrie-chat__time">14:23</time></div>
-    <div class="cherrie-chat__text">알림 방식은 내일 회의에서 정할게요.</div>
+    <div data-cherrie-part="text" class="cherrie-chat__text">알림 방식은 내일 회의에서 정할게요.</div>
     <div class="cherrie-chat__foot"></div>
   </div>
-  <div class="cherrie-chat__msg cherrie-chat__msg--mine" data-status="failed">
-    <div class="cherrie-chat__text">좋아요, 회의 뒤에 결정 기록 남겨 주세요.</div>
+  <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine" data-status="failed">
+    <div data-cherrie-part="text" class="cherrie-chat__text">좋아요, 회의 뒤에 결정 기록 남겨 주세요.</div>
     <div class="cherrie-chat__foot">
       <span class="cherrie-chat__status cherrie-chat__status--failed" role="alert">
         <i class="cherrie-icon" data-icon="warning-circle"></i>보내지 못했습니다 ·
-        <button type="button" class="cherrie-chat__retry">다시 보내기</button>
+        <button type="button" data-cherrie-part="retry" class="cherrie-chat__retry">다시 보내기</button>
       </span>
     </div>
   </div>
-  <div class="cherrie-chat__msg" data-typing>
+  <div data-cherrie-part="message" class="cherrie-chat__msg" data-typing>
     <div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" aria-hidden="true"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
     <div class="cherrie-chat__head"><span class="cherrie-chat__author">도우미</span></div>
-    <div class="cherrie-chat__text"><span class="cherrie-chat__typing" role="status" aria-label="답을 쓰는 중"><i></i><i></i><i></i></span></div>
+    <div data-cherrie-part="text" class="cherrie-chat__text"><span class="cherrie-chat__typing" role="status" aria-label="답을 쓰는 중"><i></i><i></i><i></i></span></div>
   </div>
 </div>
 <form class="cherrie-composer" data-cherrie="composer">
@@ -231,7 +232,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Chat
     </div>
     <span class="cherrie-composer__hint cherrie-composer__hint--keys">Enter 보내기 · Shift+Enter 줄바꿈</span>
     <button type="submit" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send" aria-label="보내기"><i class="cherrie-icon" data-icon="arrow-up"></i></button>
-    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
+    <button type="button" data-cherrie-part="stop" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
   </div>
 </form>
 ```
@@ -255,11 +256,11 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 
 ```html
 <div class="cherrie-chat" role="log" aria-label="대화">
-  <div class="cherrie-chat__msg cherrie-chat__msg--mine">
-    <div class="cherrie-chat__text">막힌 요구는 몇 개야?</div>
+  <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine">
+    <div data-cherrie-part="text" class="cherrie-chat__text">막힌 요구는 몇 개야?</div>
   </div>
-  <div class="cherrie-chat__msg cherrie-chat__msg--mine">
-    <div class="cherrie-chat__text">4개입니다. 인증 알림 보내기, 서류 인증 취소 위치, 반려 사유 문구, 재신청 기한입니다.</div>
+  <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine">
+    <div data-cherrie-part="text" class="cherrie-chat__text">4개입니다. 인증 알림 보내기, 서류 인증 취소 위치, 반려 사유 문구, 재신청 기한입니다.</div>
   </div>
 </div>
 ```

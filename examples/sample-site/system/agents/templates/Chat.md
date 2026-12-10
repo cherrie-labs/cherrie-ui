@@ -283,15 +283,15 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
       <div class="cherrie-chat" id="chat-log" data-cherrie="chat" role="log" aria-live="polite" aria-label="대화">
         <div class="cherrie-chat__day">오늘</div>
 
-        <div class="cherrie-chat__msg cherrie-chat__msg--mine">
-          <div class="cherrie-chat__text">주문 목록 표에 결제 대기·배송 중·완료로 거르는 칩을 붙이고 싶어. 어떻게 해?</div>
+        <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine">
+          <div data-cherrie-part="text" class="cherrie-chat__text">주문 목록 표에 결제 대기·배송 중·완료로 거르는 칩을 붙이고 싶어. 어떻게 해?</div>
           <div class="cherrie-chat__foot"><time class="cherrie-chat__time">14:02</time></div>
         </div>
 
-        <div class="cherrie-chat__msg">
+        <div data-cherrie-part="message" class="cherrie-chat__msg">
           <div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="AI 도우미"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
           <div class="cherrie-chat__head"><span class="cherrie-chat__author">AI 도우미</span><time class="cherrie-chat__time">14:02</time></div>
-          <div class="cherrie-chat__text cherrie-prose cherrie-prose--sm">
+          <div data-cherrie-part="text" class="cherrie-chat__text cherrie-prose cherrie-prose--sm">
             <details>
               <summary>README 두 개를 읽었습니다</summary>
               <ul>
@@ -322,15 +322,15 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
           </div>
         </div>
 
-        <div class="cherrie-chat__msg cherrie-chat__msg--mine">
-          <div class="cherrie-chat__text">칩마다 건수도 보이게 할 수 있어?</div>
+        <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine">
+          <div data-cherrie-part="text" class="cherrie-chat__text">칩마다 건수도 보이게 할 수 있어?</div>
           <div class="cherrie-chat__foot"><time class="cherrie-chat__time">14:05</time></div>
         </div>
 
-        <div class="cherrie-chat__msg">
+        <div data-cherrie-part="message" class="cherrie-chat__msg">
           <div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="AI 도우미"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
           <div class="cherrie-chat__head"><span class="cherrie-chat__author">AI 도우미</span><time class="cherrie-chat__time">14:05</time></div>
-          <div class="cherrie-chat__text cherrie-prose cherrie-prose--sm">
+          <div data-cherrie-part="text" class="cherrie-chat__text cherrie-prose cherrie-prose--sm">
             <p>칩 글자 뒤에 <code>cherrie-tag__n</code>을 두면 건수가 고정 폭 숫자로 붙습니다. 숫자는 표가 세지 않습니다. 화면 코드가 데이터에서 세어 넣습니다.</p>
             <figure class="cherrie-code-block" data-cherrie="code-block" data-file="orders.js" data-lang="javascript"><pre><code>for (const chip of table.querySelectorAll("[data-dt-filter]")) {
   const n = orders.filter(o =&gt; o.status === chip.dataset.value).length;
@@ -356,7 +356,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
             </div>
             <span class="cherrie-composer__hint">Enter 보내기 · Shift+Enter 줄바꿈</span>
             <button type="submit" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send" aria-label="보내기"><i class="cherrie-icon" data-icon="arrow-up"></i></button>
-            <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
+            <button type="button" data-cherrie-part="stop" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
           </div>
         </form>
         <p class="cherrie-text cherrie-text--sm cherrie-text--muted">AI 답은 틀릴 수 있습니다. 코드는 저장소의 README와 견주어 확인하세요.</p>
