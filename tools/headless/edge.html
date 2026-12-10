@@ -184,5 +184,13 @@
     });
   })();
   </script>
+  <!-- Frame: 건너뛰기 링크가 swap 으로 숨은 칸을 가리키면 보이는 칸으로 간다(좁은 틀) -->
+  <a class="cherrie-skip" id="e-skip" href="#e-fr-main">본문으로 건너뛰기</a>
+  <div style="inline-size: 420px; block-size: 240px">
+    <div class="cherrie-frame" data-cherrie="frame" data-scroll="regions">
+      <section data-region="sub" data-fold="swap" aria-label="편지 목록"><h2>편지 목록</h2><button type="button" id="e-fr-open" data-frame-view="main">첫 편지</button></section>
+      <div data-region="main" id="e-fr-main" tabindex="-1"><h2>첫 편지 본문</h2><button type="button" id="e-fr-back" data-frame-view="sub">목록</button></div>
+    </div>
+  </div>
 </body>
 </html>

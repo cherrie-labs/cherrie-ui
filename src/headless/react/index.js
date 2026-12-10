@@ -56,7 +56,7 @@ const EVENT_PROP = {
   contextmenu: "onContextMenu"
 };
 /** React 18 이 모든 요소에 위임하지 않는 이벤트(popover 의 toggle, dialog 의 cancel·close). 연결 층이 요소에 직접 단다 */
-const NATIVE_EVENTS = ["toggle", "cancel", "close", "change"];
+const NATIVE_EVENTS = ["toggle", "cancel", "close", "beforetoggle", "change"];
 /**
  * 거품이 없는 focus·blur. React 의 onFocus·onBlur 는 focusin·focusout 처럼 자손에서도 오므로 그 요소 자신의 것만 코어에 넘긴다.
  * 같은 부위가 focusin 과 focus 를 함께 내면 한 prop 에서 차례로 부른다. 계약 변경(0.2 7단계 input)
@@ -171,6 +171,13 @@ function renderVNode(inst, vn, i) {
   const props = { key: vn.key !== undefined ? vn.key : `#${i}:${vn.tag}`, ...normalizeAttrs(attrs), ...eventProps(inst, vn.on, null) };
   const style = normalizeStyle(vn.style);
   if (style) props.style = style;
+  // 모음 부위 이름표를 단 VNode(목차가 만든 링크)는 그 부위의 항목이다. 열쇠는 VNode 열쇠(바닐라는 다시 찾기로 같은 일을 한다)
+  const part = typeof attrs["data-cherrie-part"] === "string" ? attrs["data-cherrie-part"] : "";
+  const ps = part ? inst.spec.parts[part] : null;
+  if (ps && ps.many && vn.key !== undefined) {
+    const k = `v:${vn.key}`;
+    props.ref = /** @param {Element | null} el */ el => inst.register(part, k, el);
+  }
   const d = inst.decorate ? inst.decorate({ component: inst.spec.name, part: attrs["data-cherrie-part"] || "", tag: vn.tag, attrs }) : null;
   if (d && d.className) props.className = d.className;
   if (d && d.attrs) Object.assign(props, normalizeAttrs(d.attrs));
@@ -205,6 +212,24 @@ export function CherrieRoot({ children, idPrefix = "" }) {
   const [shared] = React.useState(privateShared);
   const value = React.useMemo(() => ({ shared, idPrefix: String(idPrefix).replace(/[^A-Za-z0-9_-]/g, "") }), [shared, idPrefix]);
   return h(SharedCtx.Provider, { value }, children);
+}
+
+/**
+ * 작성자 prop 을 읽기 명세의 읽는 곳으로(속성 이름은 React prop 이름으로, 글자는 글자 자식만, 자식 요소 수)
+ * @param {Record<string, any>} props
+ * @returns {import("../dom/instance.js").PropSource}
+ */
+function propSource(props) {
+  /** @param {unknown} c @returns {string} */
+  const textOf = c => (typeof c === "string" || typeof c === "number" ? String(c) : Array.isArray(c) ? c.map(textOf).join("") : "");
+  /** @param {unknown} c @returns {number} */
+  const countOf = c => (Array.isArray(c) ? c.reduce((n, x) => n + countOf(x), 0) : c && typeof c === "object" ? 1 : 0);
+  return {
+    attr: name => props[/** @type {Record<string, string>} */ (PROP_NAME)[name] || name],
+    prop: name => props[name],
+    text: () => textOf(props.children).trim(),
+    elements: () => countOf(props.children)
+  };
 }
 
 /**
@@ -259,6 +284,9 @@ export function createComponent(spec, opts = {}) {
       inst.committed = state;
       syncing++;
       try { inst.sync(); } finally { syncing--; }
+      // 맞추는 동안 상태가 바뀌었으면(처음 붙어 항목을 읽음 등) 칠하기 전에 다시 그린다.
+      // 구독(useSyncExternalStore)은 칠한 뒤에 붙으므로 기다리면 첫 화면이 한 번 칠해진 뒤 바뀌어 CSS 전환이 돈다
+      if (!inst.dead && inst.machine.getState() !== state) force();
     });
     useIso(() => {
       const r = props.apiRef;
@@ -303,6 +331,11 @@ export function createComponent(spec, opts = {}) {
     const nestedRef = React.useCallback(el => { if (spec.nested && spec.nested.length) setHostEl(el); }, []);
     useIso(() => (hostEl && m.children(names[0]) !== undefined ? attachNested(hostEl, spec.nested || [], { shared, decorate: opts.decorateElement }) : undefined), [hostEl, inst]);
 
+    // 붙기 전(서버 그리기·첫 그림): 모음 항목을 작성자 prop 으로 읽어 둔다. 코어는 그 항목으로 첫 그림을 정한다(DOM 을 읽은 뒤와 같은 값)
+    if (!inst.started) {
+      const src = propSource(props);
+      all.forEach((/** @type {string} */ p) => { if (spec.parts[p] && spec.parts[p].many) inst.hint(p, key, src); });
+    }
     const merged = inst.partBundle(all, key);
     // 만들어 넣는 부위가 지금 없어야 하면 그리지 않는다
     if (!merged) return null;
@@ -335,10 +368,21 @@ export function createComponent(spec, opts = {}) {
       ...eventProps(inst, chained, rest, merged.capture),
       ref: mergeRefs(userRef, own, listen, nestedRef)
     };
-    // 코어가 읽는 속성(항목의 role·aria-checked, 꺼짐 …)을 작성자가 주면 그것이 원천이다. 코어 묶음이 덮지 않는다
+    // 코어가 읽는 속성(항목의 role·aria-checked, 꺼짐 …)을 작성자가 주면 그것이 원천이다. 코어 묶음이 덮지 않는다.
+    // 모음에서 한 항목만 갖는 값(exclusive: 지금 쪽의 aria-current)은 한 항목에라도 주면 모음 전체를 작성자가 맡는다.
+    // 라우터는 지금 항목에만 값을 주고(나머지 undefined) 코어의 고르기·맞추기가 다른 항목에 표시를 더하면 두 곳에 남기 때문이다
     inst.inputs(all).forEach(a => {
       const name = PROP_NAME[a] || a;
-      if (rest[name] !== undefined) out[name] = rest[name];
+      const given = rest[name] !== undefined;
+      if (given && inst.noteAuthored(names[0], a)) queueMicrotask(() => { if (!inst.dead) inst.relink(); });
+      if (!given && !inst.isAuthored(names[0], a)) return;
+      out[name] = given ? rest[name] : undefined;
+      // 같은 뜻의 상태 data-*(aria-current ↔ data-current)도 작성자 값을 따른다(상태 사전: 둘은 늘 함께 바뀐다)
+      const pair = a.startsWith("aria-") ? `data-${a.slice(5)}` : "";
+      if (pair && Object.prototype.hasOwnProperty.call(out, pair)) {
+        const v = given ? rest[name] : undefined;
+        out[pair] = v !== undefined && v !== null && v !== false && v !== "false" ? "" : undefined;
+      }
     });
     // 코어가 value 를 주는 칸(파일 칸은 늘 "")에 작성자 onChange 가 없으면 React 가 「읽기 전용 칸」으로 경고한다.
     // 코어의 change 는 요소에 직접 달고(NATIVE_EVENTS), 값은 코어가 다시 그리므로 빈 처리기를 둔다. 입력 부품 묶음(0.2 7단계 input)
@@ -347,7 +391,8 @@ export function createComponent(spec, opts = {}) {
     out = keepAuthorTrue(out, rest);
     const s = normalizeStyle(style);
     if (s || userStyle) out.style = { ...(userStyle || {}), ...(s || {}) };
-    const kids = m.children(names[0]);
+    // 모음 부위는 항목 열쇠로 자식을 받는다(계약 변경 0.2 7단계 nav)
+    const kids = inst.view().children(names[0], main.many ? key : undefined);
     const Tag = as || main.tag || (main.generate && main.generate.tag) || "div";
     const el = kids !== undefined ? h(Tag, out, ...kids.map((/** @type {VNode | string} */ c, /** @type {number} */ i) => renderVNode(inst, c, i))) : h(Tag, out, children);
     const extra = main.many ? eachNodes(inst, names[0], key) : [];

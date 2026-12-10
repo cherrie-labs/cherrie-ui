@@ -22,6 +22,9 @@ PILOT_SCRIPTS.push('command-palette.js');
 PILOT_SCRIPTS.push('list.js', 'row-list.js', 'tree-list.js');
 // 7단계 묶음 B(float): 떠 있는 층·알림
 PILOT_SCRIPTS.push('popover.js', 'tooltip.js', 'hover-card.js', 'banner.js', 'toast.js', 'inline-confirm.js', 'copy-button.js', 'bottom-sheet.js', 'overflow-list.js');
+// 7단계 묶음 D(탐색·쪽 틀)
+PILOT_SCRIPTS.push('tabs.js', 'accordion.js', 'stepper.js', 'pagination.js', 'sidebar.js', 'mobile-nav.js', 'top-nav.js', 'scroll-area.js');
+PILOT_SCRIPTS.push('app-shell.js', 'table-of-contents.js', 'frame.js');
 
 /**
  * 미리보기 마크업에 더하는 것(부품별). 판정 자료 「클래스와 data-cherrie-part 를 둘 다 다는 부위」가 여기서 나온다.
@@ -91,6 +94,29 @@ Object.assign(MARKUP_EDITS, {
     { part: 'caret', from: /(<i class="cherrie-icon cherrie-tree__caret")/g, to: '$1 data-cherrie-part="caret"' },
   ]
 });
+Object.assign(MARKUP_EDITS, {
+  // 7단계 묶음 D(탐색·쪽 틀)
+  // 분할 단추는 미리보기 마크업이 data-variant="segmented" 를 단다(옛 스크립트는 클래스로, 헤드리스는 이 속성으로 안다)
+  Tabs: [],
+  Accordion: [
+    // 옛 판은 행동 스크립트 없이 <details> 만 썼다. 헤드리스는 data-open(Tailwind 용)과 명령형 toggle 을 더하려고 붙인다
+    { part: null, from: /(<div class="cherrie-accordion")/g, to: '$1 data-cherrie="accordion"' }
+  ],
+  Stepper: [
+    // 단계마다의 낭독 글자: role·네이티브 요소로 가를 수 없다
+    { part: 'status', from: /(<span class="cherrie-sr-only cherrie-stepper__status")/g, to: '$1 data-cherrie-part="status"' },
+    { part: null, page: true, from: /Cherrie\.stepper\.set\(el, Cherrie\.stepper\.get\(el\) ([+-]) 1\)/g, to: "CherrieHeadless.get(el).set((+el.getAttribute('data-step') || 0) $1 1)" },
+    { part: null, page: true, from: /Cherrie\.stepper\.get\(el\)/g, to: "(+el.getAttribute('data-step') || 0)" }
+  ],
+  Pagination: [
+    { part: null, page: true, from: /Cherrie\.pagination\.set\("pg-filtered", /g, to: 'CherrieHeadless.get("pg-filtered").set(' }
+  ]
+});
+// 앱 틀의 서랍은 Drawer 부품 그대로다: 같은 부위 이름표(패널·몸)를 단다
+MARKUP_EDITS.AppShell = MARKUP_EDITS.Drawer.slice();
+MARKUP_EDITS.TableOfContents = [
+  { part: null, page: true, from: /Cherrie\.toc\.open\("toc-open"\)/g, to: 'CherrieHeadless.get("toc-open").open()' }
+];
 
 // 7단계 묶음 B(float): 떠 있는 층·알림
 Object.assign(MARKUP_EDITS, {

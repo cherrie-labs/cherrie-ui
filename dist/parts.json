@@ -193,14 +193,14 @@
   ]
  },
  "size": {
-  "dist/armatura.min.css": 43245,
-  "dist/armatura.min.js": 120330,
+  "dist/armatura.min.css": 43269,
+  "dist/armatura.min.js": 120418,
   "dist/parts/tokens.min.css": 4266,
   "dist/parts/css/00-base.min.css": 1415,
   "dist/parts/css/accordion.min.css": 550,
   "dist/parts/css/action-bar.min.css": 470,
   "dist/parts/css/alert.min.css": 626,
-  "dist/parts/css/app-shell.min.css": 1803,
+  "dist/parts/css/app-shell.min.css": 1810,
   "dist/parts/css/aspect-ratio.min.css": 353,
   "dist/parts/css/avatar.min.css": 405,
   "dist/parts/css/badge.min.css": 904,
@@ -277,7 +277,7 @@
   "dist/parts/css/status-dot.min.css": 449,
   "dist/parts/css/stepper.min.css": 850,
   "dist/parts/css/switch.min.css": 447,
-  "dist/parts/css/table-of-contents.min.css": 900,
+  "dist/parts/css/table-of-contents.min.css": 910,
   "dist/parts/css/table.min.css": 3368,
   "dist/parts/css/tabs.min.css": 889,
   "dist/parts/css/tag-input.min.css": 266,
@@ -348,7 +348,7 @@
   "dist/parts/js/stat.min.js": 545,
   "dist/parts/js/stepper.min.js": 507,
   "dist/parts/js/table-of-contents.min.js": 2119,
-  "dist/parts/js/tabs.min.js": 860,
+  "dist/parts/js/tabs.min.js": 857,
   "dist/parts/js/tag-input.min.js": 2501,
   "dist/parts/js/time-input.min.js": 2521,
   "dist/parts/js/timer.min.js": 1317,
@@ -1515,7 +1515,9 @@
     "text.css",
     "zz-reduced-motion.css"
    ],
-   "js": [],
+   "js": [
+    "frame.js"
+   ],
    "icons": [
     "arrow-left",
     "calendar-blank",

@@ -93,7 +93,7 @@ export function start(specs, opts = {}) {
       const ps = inst.spec.parts[name];
       done.set(name, ps.many ? [] : null); // 서로 가리키는 within 을 끊는다
       const scope = ps.within ? single(locate(ps.within)) : null;
-      let v = ps.within && !scope ? (ps.many ? [] : null) : findPart(inst.root, name, ps, scope, claimed);
+      let v = ps.within && !scope ? (ps.many ? [] : null) : findPart(inst.root, name, ps, scope, claimed, locate);
       if (!ps.many && !v) v = inst.generated.get(name) || null;
       done.set(name, v);
       return v;
@@ -306,7 +306,11 @@ export function start(specs, opts = {}) {
           placeGenerated(inst, name);
           const v = inst.els.get(name);
           if (ps.many) {
-            /** @type {Element[]} */ (v || []).forEach(el => add(el, inst.machine.props(name, keyOf(el))));
+            /** @type {Element[]} */ (v || []).forEach(el => {
+              add(el, inst.machine.props(name, keyOf(el)));
+              const kids = inst.machine.children(name, keyOf(el));
+              if (kids !== undefined) fills.push([el, kids]);
+            });
             return;
           }
           if (!v) return;

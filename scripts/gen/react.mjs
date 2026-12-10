@@ -20,7 +20,9 @@ function partCode(m, p) {
     'className'
   ].join(', ');
   const target = p.kind === 'design' ? `as || ${q(p.tag)}` : `H.${p.HName}`;
-  const defaults = Object.entries({ ...(p.retag ? { as: p.tag } : {}), ...p.props }).map(([k, v]) => `${q(k)}: ${q(v)}, `).join('');
+  const defaults = Object.entries({ ...(p.retag ? { as: p.tag } : {}), ...p.props }).map(([k, v]) => `${q(k)}: ${q(v)}, `).join('')
+    // 코어 옵션을 읽는 속성(variant → data-variant). 작성자가 그 속성을 직접 주면 그쪽이 이긴다
+    + (p.optionAttrs || []).map(o => `${q(o.attr)}: ${o.prop}, `).join('');
   const own = p.icon ? `children === undefined ? icon(${q(p.icon)}) : children` : 'children';
   // 자리 후보가 여럿인 생성 부위를 감싸면 그 순위를 아래로 알린다
   // (자식이 없으면 감싸지 않는다. 입력 칸 같은 빈 요소는 자식을 가질 수 없다)

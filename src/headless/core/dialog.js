@@ -115,7 +115,7 @@ export const drawer = makeSpec("drawer", "drawer");
 
 /**
  * @param {MachineInit} init
- * @param {DialogTweak} [tweak]
+ * @param {DialogTweak} [tweak] 같은 기계를 쓰는 다른 부품(MobileNav 의 전체 화면 메뉴)의 차이
  */
 export function createDialog(init, tweak = {}) {
   const holder = { machine: /** @type {any} */ (null) };

@@ -15,6 +15,11 @@ const esc = s => (typeof CSS !== "undefined" && CSS.escape ? CSS.escape(s) : Str
 /** @param {Finder} f */
 export const finderKey = f => JSON.stringify(f);
 
+/** href 의 # 뒤를 푼다. 잘못된 % 꼴이면 빈 글자 @param {string} v */
+function safeDecode(v) {
+  try { return decodeURIComponent(v); } catch (e) { return ""; }
+}
+
 /**
  * 요소를 품은 가장 가까운 <dialog>(네이티브 요소 검사)
  * @param {Element} el
@@ -37,9 +42,10 @@ function openNonModal(el) {
  * @param {PartSpec} spec
  * @param {Element | null} scope within 부위의 요소(없으면 root)
  * @param {(el: Element, key: string) => boolean} claimedByInner 안쪽 부품이 같은 찾기로 가져가는 요소인가
+ * @param {(part: string) => Element | Element[] | null} [partEls] 다른 부위의 요소(idref 의 from)
  * @returns {Element | Element[] | null}
  */
-export function findPart(root, name, spec, scope, claimedByInner) {
+export function findPart(root, name, spec, scope, claimedByInner, partEls) {
   const box = scope || root;
   /** @type {Finder[]} */
   let list = spec.find || [];
@@ -72,9 +78,17 @@ export function findPart(root, name, spec, scope, claimedByInner) {
     else if ("attr" in f) hits = [...box.querySelectorAll(`[${f.attr}]`)];
     else if ("part" in f) hits = [...box.querySelectorAll(`[${PART_ATTR}="${esc(name)}"]`)];
     else if ("idref" in f) {
-      const id = (root.getAttribute(f.idref) || "").trim().split(/\s+/)[0];
-      const el = id ? root.ownerDocument.getElementById(id) : null;
-      hits = el ? [el] : [];
+      // from 이 있으면 그 부위의 요소들(모음이면 모두)이 가리키는 id 들, 없으면 뿌리가 가리키는 첫 id
+      const from = f.from && partEls ? partEls(f.from) : null;
+      const srcs = f.from ? (Array.isArray(from) ? from : from ? [from] : []) : [root];
+      const ids = srcs.flatMap(src => {
+        // href 처럼 # 로 시작하는 값은 # 뒤(고친 꼴)를 id 로 읽는다. # 가 아닌 주소(다른 쪽 링크)는 가리키는 id 가 없다
+        const all = (src.getAttribute(f.idref) || "").trim().split(/\s+/).filter(Boolean)
+          .map(v => (f.idref === "href" ? (v.charAt(0) === "#" ? safeDecode(v.slice(1)) : "") : v)).filter(Boolean);
+        return f.from ? all : all.slice(0, 1);
+      });
+      hits = ids.map(id => root.ownerDocument.getElementById(id)).filter(/** @returns {el is HTMLElement} */ el => !!el && !hits.includes(el));
+      hits = hits.filter((el, i) => hits.indexOf(el) === i);
       scoped = false;
     } else if ("sibling" in f) {
       const prev = root.previousElementSibling;
@@ -91,6 +105,12 @@ export function findPart(root, name, spec, scope, claimedByInner) {
       scoped = false;
     } else if ("opener" in f) {
       hits = root.id ? [...root.ownerDocument.querySelectorAll(`[${f.opener}="${esc(root.id)}"]`)] : [];
+      scoped = false;
+    } else if ("linkTo" in f) {
+      // 문서 어디서든 href="#id" 가 linkTo 부위(모음이면 모두)의 id 를 가리키는 링크(건너뛰기 링크)
+      const to = partEls ? partEls(f.linkTo) : null;
+      const ids = new Set((Array.isArray(to) ? to : to ? [to] : []).map(el => el.id).filter(Boolean));
+      hits = ids.size ? [...root.ownerDocument.querySelectorAll('a[href^="#"]')].filter(a => ids.has(safeDecode((a.getAttribute("href") || "").slice(1)))) : [];
       scoped = false;
     }
     if (scoped) {
@@ -131,6 +151,8 @@ export function readValue(rs, el, partEl) {
   /** @type {any} */
   let v;
   if (rs.text) v = (node.textContent || "").trim();
+  // 자식 요소 수. 줄 꺾을 자리(<wbr>)는 내용이 아니다(목차가 넣는다)
+  else if (rs.elements) v = [...node.children].filter(c => c.localName !== "wbr").length;
   // 점 경로(validity.valueMissing)는 차례로 따라간다. 계약 변경(0.2 7단계 input)
   else if (rs.prop) v = rs.prop.split(".").reduce((o, k) => (o == null ? o : o[k]), /** @type {any} */ (node));
   else if (rs.attr) {
@@ -169,6 +191,7 @@ export function finderAttrs(ps, out = new Set()) {
     else if ("attr" in f) { out.add(f.attr); if (f.owner) out.add(f.owner); }
     else if ("idref" in f) out.add(f.idref);
     else if ("opener" in f) out.add(f.opener);
+    else if ("linkTo" in f) out.add("href");
   });
   return out;
 }

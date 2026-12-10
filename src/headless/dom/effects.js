@@ -94,6 +94,8 @@ export function createEffectRunner(io) {
   const homes = new WeakMap();
   /** 문서에 단 키 듣개(listen-key). id → 떼는 함수 */
   const keyListeners = new Map();
+  /** remember-focus 의 id → 그때 초점이 있던 요소 */
+  const remembered = new Map();
   /** observe-resize 의 지켜보기(id → 끊기) */
   const watchers = new Map();
   /** @type {Map<string, () => void>} listen 효과의 떼기 */
@@ -140,7 +142,11 @@ export function createEffectRunner(io) {
       if (s.match === "autofocus") found = scope && scope.querySelector("[data-autofocus],[autofocus]");
       else if (s.match === "tabbable") found = scope && [...scope.querySelectorAll(TABBABLE)].find(usable);
       else if (s.match === "ref") found = all(s.ref).find(el => (!scope || within(scope, el)) && usable(el));
-      if (found) { found.focus(); return; }
+      if (!found) continue;
+      // 제목처럼 초점을 받지 못하는 요소: 그때 tabindex=-1 을 단다(작성자가 단 tabindex 는 그대로)
+      if (s.match === "ref" && s.makeFocusable && !found.matches(TABBABLE) && !found.hasAttribute("tabindex")) found.setAttribute("tabindex", "-1");
+      found.focus();
+      return;
     }
     const fb = one(fx.fallback);
     if (!fb) return;
@@ -237,22 +243,20 @@ export function createEffectRunner(io) {
     return out;
   }
 
-  /**
-   * 스크롤 상태. 창이면 문서 전체
-   * @param {any} box
-   */
+  /** 스크롤 상태. 창이면 문서 전체
+   * @param {HTMLElement | Window} box */
   function scrollState(box) {
-    if (box.nodeType === 1) {
-      return { window: false, scrollTop: box.scrollTop, scrollLeft: box.scrollLeft, clientHeight: box.clientHeight, clientWidth: box.clientWidth, scrollHeight: box.scrollHeight, scrollWidth: box.scrollWidth };
+    /** @param {Element} el */
+    const pad = el => { const v = parseFloat(viewOf(el).getComputedStyle(el).scrollPaddingTop); return isNaN(v) ? 0 : v; };
+    if ("nodeType" in box) {
+      return { window: false, top: box.getBoundingClientRect().top, scrollPaddingTop: pad(box), scrollTop: box.scrollTop, scrollLeft: box.scrollLeft, clientHeight: box.clientHeight, clientWidth: box.clientWidth, scrollHeight: box.scrollHeight, scrollWidth: box.scrollWidth };
     }
     const de = box.document.documentElement;
-    return { window: true, scrollTop: box.scrollY, scrollLeft: box.scrollX, clientHeight: box.innerHeight, clientWidth: de.clientWidth, scrollHeight: de.scrollHeight, scrollWidth: de.scrollWidth };
+    return { window: true, top: 0, scrollPaddingTop: pad(de), scrollTop: box.scrollY, scrollLeft: box.scrollX, clientHeight: box.innerHeight, clientWidth: de.clientWidth, scrollHeight: de.scrollHeight, scrollWidth: de.scrollWidth };
   }
 
-  /**
-   * 가장 가까운 스크롤 상자(overflow-y auto·scroll), 없으면 창
-   * @param {Element} el
-   */
+  /** 가장 가까운 스크롤 상자(overflow-y auto·scroll), 없으면 창
+   * @param {Element} el @returns {HTMLElement | Window} */
   function scrollParent(el) {
     const win = viewOf(el);
     for (let p = el.parentElement; p; p = p.parentElement) {
@@ -263,11 +267,11 @@ export function createEffectRunner(io) {
   }
 
   /** 지켜보기: 이름 붙은 것 하나마다 끊는 함수 하나 */
-  const watches = new Map();
+  /** @type {Map<string, () => void>} */
   /** @param {string} id */
   function stopWatch(id) {
-    const off = watches.get(id);
-    if (off) { watches.delete(id); off(); }
+    const off = watchers.get(id);
+    if (off) { watchers.delete(id); off(); }
   }
 
   /** @param {Extract<Effect, { type: "observe" }>} fx */
@@ -278,9 +282,11 @@ export function createEffectRunner(io) {
     /** @type {Array<() => void>} */
     const offs = [];
     if (fx.on === "scroll") {
-      // 스크롤 상자: 대상 자신(scroller 가 "self"), 대상에서 가장 가까운 스크롤 상자("nearest"), 대상이 없으면 창
-      const win = first ? viewOf(first) : null;
-      const box = !first ? null : fx.scroller === "nearest" ? scrollParent(first) : fx.scroller === "window" ? win : first;
+      // 스크롤 상자: 대상 자신(scroller 가 "self"), 대상에서 가장 가까운 스크롤 상자("nearest"),
+      // 대상이 없으면(data-scroll-target 이 없는 id 를 가리킴) orWindow 부위가 든 창
+      const alt = !first && fx.orWindow ? one(fx.orWindow) : null;
+      const win = first ? viewOf(first) : alt ? viewOf(alt) : null;
+      const box = !first ? win : fx.scroller === "nearest" ? scrollParent(first) : fx.scroller === "window" ? win : first;
       if (!box) return;
       const fire = () => send({ ...fx.then, scroll: scrollState(box) });
       box.addEventListener("scroll", fire, { passive: true });
@@ -296,9 +302,23 @@ export function createEffectRunner(io) {
         offs.push(() => ro.disconnect());
       }
       if (fx.viewport) { win.addEventListener("resize", fire); offs.push(() => win.removeEventListener("resize", fire)); }
+    } else if (fx.on === "tab-loop") {
+      // 열린 동안 Tab 이 끝에서 처음으로, Shift+Tab 이 처음(또는 칸 자체)에서 끝으로 돈다. 보이는 초점 자리만 센다
+      if (!first) return;
+      const doc = first.ownerDocument;
+      /** @param {KeyboardEvent} e */
+      const onKey = e => {
+        if (e.key !== "Tab") return;
+        const items = [.../** @type {NodeListOf<HTMLElement>} */ (first.querySelectorAll(TABBABLE))].filter(el => (el.checkVisibility ? el.checkVisibility() : true));
+        if (!items.length) return;
+        const head = items[0], tail = items[items.length - 1], at = doc.activeElement;
+        if (e.shiftKey && (at === head || at === first)) { e.preventDefault(); tail.focus(); }
+        else if (!e.shiftKey && at === tail) { e.preventDefault(); head.focus(); }
+      };
+      first.addEventListener("keydown", onKey);
+      offs.push(() => first.removeEventListener("keydown", onKey));
     } else if (fx.on === "media") {
       const win = first ? viewOf(first) : null;
-      // 질의를 못 하는 곳(창 없음·matchMedia 없음)은 맞지 않는 것으로 한 번 알린다(Select 가 바닥 시트를 고르지 않게)
       if (!win || typeof win.matchMedia !== "function") { send({ ...fx.then, matches: false }); return; }
       if (!fx.query) return;
       const mq = win.matchMedia(fx.query);
@@ -309,7 +329,7 @@ export function createEffectRunner(io) {
     } else {
       throw new Error(`Cherrie headless: 모르는 지켜보기 ${fx.on}`);
     }
-    watches.set(fx.id, () => offs.forEach(f => f()));
+    watchers.set(fx.id, () => offs.forEach(f => f()));
   }
 
   /** @param {Effect} fx */
@@ -329,6 +349,48 @@ export function createEffectRunner(io) {
       case "focus-initial":
         focusInitial(fx);
         return;
+      case "read-headings": {
+        // 목차 만들기: 제목의 id·이름·단계. 이름에서 제목 자신을 가리키는 고리 링크(Markdown 의 #)와 aria-hidden 은 뺀다
+        const base = one(fx.target);
+        if (!base) return;
+        const scope = fx.within ? one(fx.within) : base.ownerDocument;
+        const heads = scope ? [...scope.querySelectorAll(fx.selector || "h2[id], h3[id]")] : [];
+        const items = heads.map(h => {
+          const given = h.getAttribute("data-toc-label");
+          let label = given !== null ? given.trim() : "";
+          if (given === null) {
+            const c = /** @type {Element} */ (h.cloneNode(true));
+            c.querySelectorAll('[aria-hidden="true"]').forEach(n => n.remove());
+            if (h.id) c.querySelectorAll("a[href]").forEach(a => {
+              const href = a.getAttribute("href") || "";
+              let to = "";
+              try { to = decodeURIComponent(href.slice(1)); } catch (e) { to = ""; }
+              if (href.charAt(0) === "#" && to === h.id) a.remove();
+            });
+            label = (c.textContent || "").replace(/\s+/g, " ").trim();
+          }
+          return { id: h.id, label, level: Number(h.localName.charAt(1)) || 2 };
+        }).filter(it => it.id && it.label);
+        send({ ...fx.then, items });
+        return;
+      }
+      case "remember-focus": {
+        // 지금 초점이 있는 요소를 기억한다(문서 몸통이면 기억하지 않는다)
+        const el = one(fx.target);
+        const a = el ? el.ownerDocument.activeElement : null;
+        if (a && a !== el.ownerDocument.body) remembered.set(fx.id, a); else remembered.delete(fx.id);
+        return;
+      }
+      case "restore-focus": {
+        // prefer 가 있으면 그리로, 없으면 기억한 요소로. 기억한 요소가 문서에서 빠졌으면 옮기지 않는다
+        const back = remembered.get(fx.id);
+        remembered.delete(fx.id);
+        // 문서에 붙어 있는 요소만 쓴다(React 의 부위 참조는 떼어 낸 요소를 아직 쥐고 있을 수 있다)
+        const pref = fx.prefer ? one(fx.prefer) : null;
+        const el = (pref && pref.isConnected ? pref : null) || (back && back.isConnected ? back : null);
+        if (el && el.focus) el.focus({ preventScroll: !!fx.preventScroll });
+        return;
+      }
       case "show-modal": {
         const el = one(fx.target);
         if (el) watchModals(el.ownerDocument);
@@ -522,6 +584,9 @@ export function createEffectRunner(io) {
         return;
       case "observe":
         observe(fx);
+        return;
+      case "unobserve":
+        stopWatch(fx.id);
         return;
       case "validity":
         all(fx.target).forEach(el => { if (typeof el.setCustomValidity === "function") el.setCustomValidity(fx.message || ""); });
@@ -727,13 +792,6 @@ export function createEffectRunner(io) {
         if (off) off();
         return;
       }
-      case "unobserve": {
-        // observe(scroll·resize·media)와 observe-resize·watch-overflow 둘 다 id 로 끊는다
-        stopWatch(fx.id);
-        const stop = watchers.get(fx.id);
-        if (stop) { watchers.delete(fx.id); stop(); }
-        return;
-      }
       default:
         // 모르는 효과는 조용히 넘기지 않는다: 코어와 실행기의 판이 어긋났다는 뜻이다
         throw new Error(`Cherrie headless: 모르는 효과 ${/** @type {any} */ (fx).type}`);
@@ -750,10 +808,9 @@ export function createEffectRunner(io) {
       keyListeners.forEach(off => off());
       keyListeners.clear();
       exits.clear();
-      [...watches.keys()].forEach(stopWatch);
-      watchers.forEach(stop => stop());
-      watchers.clear();
+      [...watchers.keys()].forEach(stopWatch);
       [...listeners.values()].forEach(off => off());
+      remembered.clear();
     }
   };
 }

@@ -259,6 +259,48 @@ class Idempotent(unittest.TestCase):
         self.assertEqual(migrate.convert(once, rules, prefix_all=True)[0], once)
 
 
+class Events(unittest.TestCase):
+    """옛 붙임표 이벤트 이름(rules.json event.names 의 tabs-change). 실제 규칙으로 본다."""
+
+    def test_tabs_change_renamed(self):
+        rules = migrate.load_rules()
+        for old in ["ui-tabs-change", "cherrie-tabs-change"]:
+            out, counts, _, _ = migrate.convert(f'el.addEventListener("{old}", f); new CustomEvent(\'{old}\')', rules)
+            self.assertEqual(out, 'el.addEventListener("cherrie-tabs:change", f); new CustomEvent(\'cherrie-tabs:change\')', old)
+            self.assertEqual(counts["event"], 2)
+
+    def test_event_boundary_and_twice(self):
+        rules = migrate.load_rules()
+        for s in ["cherrie-tabs-changed", "my-cherrie-tabs-change", "cherrie-tabs:change", "cherrie-tabs-change-x"]:
+            self.assertEqual(migrate.convert(s, rules)[0], s, s)
+
+
+class AddAttribute(unittest.TestCase):
+    """클래스로만 알리던 변형에 속성을 더한다(rules.json addAttribute). 실제 규칙으로 본다."""
+
+    def test_segmented_tabs_get_variant(self):
+        rules = migrate.load_rules()
+        out, counts, _, _ = migrate.convert('<div class="cherrie-tabs cherrie-tabs--segmented" data-cherrie="tabs">', rules)
+        self.assertEqual(out, '<div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented" data-cherrie="tabs">')
+        self.assertEqual(counts["addAttribute"], 1)
+        # 옛 이름(ui-)도 클래스를 바꾼 뒤 더한다. 작은따옴표·JSX className 도 같은 따옴표로
+        self.assertEqual(migrate.convert("<section class='ui-tabs ui-tabs--segmented'>", rules)[0],
+                         "<section class='cherrie-tabs cherrie-tabs--segmented' data-variant='segmented'>")
+        self.assertEqual(migrate.convert('<Tabs.Root className="cherrie-tabs--segmented x">', rules)[0],
+                         '<Tabs.Root className="cherrie-tabs--segmented x" data-variant="segmented">')
+
+    def test_left_alone(self):
+        rules = migrate.load_rules()
+        for s in ['<div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented">',
+                  '<div data-variant="line" class="cherrie-tabs--segmented">',
+                  '<div class="cherrie-tabs cherrie-tabs--segmented-x">',
+                  '<div class="cherrie-tabs">',
+                  'querySelector(".cherrie-tabs--segmented")']:
+            self.assertEqual(migrate.convert(s, rules)[0], s, s)
+        once = migrate.convert('<div class="cherrie-tabs--segmented">', rules)[0]
+        self.assertEqual(migrate.convert(once, rules)[0], once)
+
+
 class RulesFile(unittest.TestCase):
     def test_shape(self):
         data = json.loads((HERE / "rules.json").read_text(encoding="utf-8"))

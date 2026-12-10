@@ -1,6 +1,50 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/*.json. 다시 만들기: node scripts/gen/build.mjs */
 /** 헤드리스 부품 이름 → 부위 대응표 */
 export const partmap = {
+  "accordion": {
+    "component": "Accordion",
+    "headless": "accordion",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-accordion"
+      },
+      "item": {
+        "name": "Item",
+        "class": "cherrie-accordion__item",
+        "in": "root",
+        "states": [
+          "[open]"
+        ]
+      },
+      "trigger": {
+        "name": "Trigger",
+        "class": "cherrie-accordion__trigger",
+        "in": "item"
+      },
+      "title": {
+        "name": "Title",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-accordion__title",
+        "in": "trigger"
+      },
+      "inner": {
+        "name": "Panel",
+        "design": true,
+        "class": "cherrie-accordion__inner",
+        "in": "item",
+        "note": "열리고 닫히는 높이를 움직이는 감싸개"
+      },
+      "content": {
+        "name": "Content",
+        "design": true,
+        "class": "cherrie-accordion__content",
+        "in": "inner"
+      }
+    },
+    "iconSlots": []
+  },
   "banner": {
     "component": "Banner",
     "headless": "banner",
@@ -2014,6 +2058,153 @@ export const partmap = {
     },
     "iconSlots": []
   },
+  "mobile-menu": {
+    "component": "MobileMenu",
+    "headless": "mobile-menu",
+    "parts": {
+      "opener": {
+        "name": "Trigger",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "aria-expanded"
+        ],
+        "note": "여는 단추. 모양은 Button 을 작성자가 고른다"
+      },
+      "root": {
+        "name": "Overlay",
+        "class": "cherrie-mobile-menu",
+        "states": [
+          "[open]",
+          "data-closing"
+        ]
+      },
+      "panel": {
+        "name": "Content",
+        "class": "cherrie-mobile-menu__panel",
+        "in": "root"
+      },
+      "head": {
+        "name": "Header",
+        "class": "cherrie-mobile-menu__head",
+        "in": "panel"
+      },
+      "title": {
+        "name": "Title",
+        "class": "cherrie-mobile-menu__title",
+        "in": "head",
+        "tag": "p"
+      },
+      "close": {
+        "name": "CloseIcon",
+        "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon",
+        "in": "head",
+        "props": {
+          "type": "button",
+          "aria-label": "메뉴 닫기"
+        },
+        "icon": "x"
+      },
+      "body": {
+        "name": "Body",
+        "class": "cherrie-mobile-menu__body",
+        "in": "panel"
+      },
+      "groupTitle": {
+        "name": "GroupLabel",
+        "design": true,
+        "tag": "p",
+        "class": "cherrie-mobile-menu__group-title",
+        "in": "body"
+      },
+      "list": {
+        "name": "List",
+        "design": true,
+        "tag": "ul",
+        "class": "cherrie-mobile-menu__list",
+        "in": "body"
+      },
+      "link": {
+        "name": "Link",
+        "class": "cherrie-mobile-menu__link",
+        "in": "list",
+        "states": [
+          "aria-current"
+        ],
+        "note": "누르면 메뉴가 닫힌다. 첫 초점이 간다"
+      },
+      "footer": {
+        "name": "Footer",
+        "class": "cherrie-mobile-menu__foot",
+        "in": "panel"
+      },
+      "cancel": {
+        "name": "Cancel",
+        "in": "footer",
+        "props": {
+          "type": "button"
+        }
+      },
+      "closer": {
+        "name": "Close",
+        "props": {
+          "type": "button"
+        },
+        "note": "닫는 단추. 모양은 Button 을 작성자가 고른다"
+      },
+      "back": {
+        "name": "Back",
+        "class": null,
+        "in": "head",
+        "note": "헤드리스가 만드는 부위. 전체 화면 메뉴는 쌓이지 않아 늘 비어 있다"
+      }
+    },
+    "iconSlots": []
+  },
+  "mobile-nav": {
+    "component": "MobileNav",
+    "headless": "mobile-nav",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-mobile-nav",
+        "note": "data-select 를 주면(시연용) 누른 탭이 지금 쪽이 된다"
+      },
+      "item": {
+        "name": "Item",
+        "class": "cherrie-mobile-nav__item",
+        "in": "root",
+        "states": [
+          "aria-current"
+        ]
+      },
+      "icon": {
+        "name": "Icon",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-mobile-nav__icon",
+        "in": "item"
+      },
+      "label": {
+        "name": "Label",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-mobile-nav__label",
+        "in": "item"
+      },
+      "toggle": {
+        "name": "Trigger",
+        "in": "root",
+        "note": "하위 목록 단추(아래 탭 막대에는 보통 없다)"
+      },
+      "sub": {
+        "name": "Sub",
+        "in": "root"
+      }
+    },
+    "iconSlots": []
+  },
   "multi-select": {
     "component": "MultiSelect",
     "headless": "multi-select",
@@ -2450,6 +2641,88 @@ export const partmap = {
     },
     "iconSlots": []
   },
+  "pagination": {
+    "component": "Pagination",
+    "headless": "pagination",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-pagination",
+        "props": {
+          "aria-label": "쪽 넘김"
+        },
+        "states": [
+          "[hidden]",
+          "data-single"
+        ],
+        "note": "안은 헤드리스가 그린다(data-total·data-page, 건수형은 data-count·data-size)"
+      },
+      "prev": {
+        "vnode": true,
+        "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm",
+        "in": "root",
+        "states": [
+          ":disabled"
+        ]
+      },
+      "next": {
+        "vnode": true,
+        "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm",
+        "in": "root",
+        "states": [
+          ":disabled"
+        ]
+      },
+      "list": {
+        "vnode": true,
+        "class": "cherrie-pagination__list",
+        "in": "root"
+      },
+      "page": {
+        "vnode": true,
+        "class": "cherrie-pagination__page",
+        "in": "list",
+        "states": [
+          "aria-current"
+        ]
+      },
+      "gap": {
+        "vnode": true,
+        "class": "cherrie-pagination__gap",
+        "in": "list"
+      },
+      "position": {
+        "vnode": true,
+        "class": "cherrie-pagination__summary cherrie-pagination__position",
+        "in": "root"
+      },
+      "range": {
+        "vnode": true,
+        "class": "cherrie-pagination__summary cherrie-pagination__range",
+        "in": "root"
+      },
+      "nav": {
+        "vnode": true,
+        "class": "cherrie-pagination__nav",
+        "in": "root"
+      },
+      "sr-only": {
+        "vnode": true,
+        "class": "cherrie-sr-only",
+        "in": "position"
+      }
+    },
+    "iconSlots": [
+      {
+        "part": "prev",
+        "icon": "caret-left"
+      },
+      {
+        "part": "next",
+        "icon": "caret-right"
+      }
+    ]
+  },
   "popover": {
     "component": "Popover",
     "headless": "popover",
@@ -2585,6 +2858,22 @@ export const partmap = {
         "class": null,
         "in": "cell",
         "note": "행 안의 링크·단추. 이것을 누르면 행이 열리지 않는다(바닐라는 a[href]·button·input 을 저절로 찾는다)"
+      }
+    },
+    "iconSlots": []
+  },
+  "scroll-area": {
+    "component": "ScrollArea",
+    "headless": "scroll-area",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-scroll-area",
+        "variants": {
+          "orientation": {
+            "horizontal": "cherrie-scroll-area--horizontal"
+          }
+        }
       }
     },
     "iconSlots": []
@@ -2804,6 +3093,108 @@ export const partmap = {
       }
     ]
   },
+  "sidebar": {
+    "component": "Sidebar",
+    "headless": "sidebar",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-sidebar",
+        "note": "data-select 를 주면(시연용) 누른 항목이 지금 쪽이 된다"
+      },
+      "brand": {
+        "name": "Brand",
+        "design": true,
+        "tag": "p",
+        "class": "cherrie-sidebar__brand",
+        "in": "root"
+      },
+      "group": {
+        "name": "Group",
+        "design": true,
+        "class": "cherrie-sidebar__group",
+        "in": "root"
+      },
+      "groupTitle": {
+        "name": "GroupLabel",
+        "design": true,
+        "tag": "p",
+        "class": "cherrie-sidebar__group-title",
+        "in": "group"
+      },
+      "list": {
+        "name": "List",
+        "design": true,
+        "tag": "ul",
+        "class": "cherrie-sidebar__list",
+        "in": "group"
+      },
+      "item": {
+        "name": "Item",
+        "class": "cherrie-sidebar__item",
+        "in": "list",
+        "states": [
+          "aria-current"
+        ],
+        "note": "하위 목록 안의 링크는 SubItem"
+      },
+      "toggle": {
+        "name": "Trigger",
+        "class": "cherrie-sidebar__item",
+        "in": "list",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "aria-expanded"
+        ]
+      },
+      "sub": {
+        "name": "Sub",
+        "class": "cherrie-sidebar__sub",
+        "in": "list",
+        "states": [
+          "[hidden]"
+        ]
+      },
+      "sublink": {
+        "name": "SubItem",
+        "of": "item",
+        "class": "cherrie-sidebar__sublink",
+        "in": "sub",
+        "states": [
+          "aria-current"
+        ],
+        "note": "하위 목록 안의 링크(코어 부위 item)"
+      },
+      "label": {
+        "name": "Label",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-sidebar__label",
+        "in": "item"
+      },
+      "count": {
+        "name": "Count",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-sidebar__count",
+        "in": "item"
+      },
+      "chevron": {
+        "name": "Chevron",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-sidebar__chevron",
+        "in": "toggle",
+        "props": {
+          "aria-hidden": "true"
+        },
+        "icon": "caret-right"
+      }
+    },
+    "iconSlots": []
+  },
   "slider": {
     "component": "Slider",
     "headless": "slider",
@@ -2848,6 +3239,217 @@ export const partmap = {
         "design": true,
         "class": "cherrie-slider__scale",
         "in": "root"
+      }
+    },
+    "iconSlots": []
+  },
+  "stepper": {
+    "component": "Stepper",
+    "headless": "stepper",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-stepper",
+        "variants": {
+          "orientation": {
+            "vertical": "cherrie-stepper--vertical"
+          }
+        }
+      },
+      "step": {
+        "name": "Step",
+        "class": "cherrie-stepper__step",
+        "in": "root",
+        "states": [
+          "aria-current",
+          "data-status"
+        ]
+      },
+      "marker": {
+        "name": "Marker",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-stepper__marker",
+        "in": "step"
+      },
+      "num": {
+        "name": "Number",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-stepper__num",
+        "in": "marker",
+        "props": {
+          "aria-hidden": "true"
+        }
+      },
+      "body": {
+        "name": "Body",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-stepper__body",
+        "in": "step"
+      },
+      "title": {
+        "name": "Title",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-stepper__title",
+        "in": "body"
+      },
+      "status": {
+        "name": "Status",
+        "class": "cherrie-sr-only cherrie-stepper__status",
+        "in": "title",
+        "note": "화면 낭독기용 상태 글자. 헤드리스가 채운다"
+      },
+      "desc": {
+        "name": "Description",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-stepper__desc",
+        "in": "body"
+      }
+    },
+    "iconSlots": []
+  },
+  "toc": {
+    "component": "TableOfContents",
+    "headless": "toc",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-toc",
+        "tag": "nav",
+        "variants": {
+          "variant": {
+            "sticky": "cherrie-toc--sticky",
+            "fold": "cherrie-toc--fold"
+          }
+        },
+        "states": [
+          "data-folded",
+          "data-open"
+        ],
+        "note": "이름(aria-label·aria-labelledby)이 없으면 헤드리스가 「이 쪽 목차」를 단다. 스크롤 상자가 창이 아니면 data-scroll-target 에 상자 id, 폭으로 접으려면 data-fold 에 px"
+      },
+      "title": {
+        "name": "Title",
+        "class": "cherrie-toc__title",
+        "in": "root"
+      },
+      "toggle": {
+        "name": "Toggle",
+        "class": "cherrie-toc__toggle",
+        "in": "root",
+        "states": [
+          "aria-expanded"
+        ],
+        "note": "접혔을 때만 보이는 단추. 마크업에 없으면 헤드리스가 목록 앞에 만든다"
+      },
+      "toggleLabel": {
+        "vnode": true,
+        "class": "cherrie-toc__toggle-label",
+        "in": "toggle"
+      },
+      "toggleCurrent": {
+        "vnode": true,
+        "class": "cherrie-toc__toggle-current",
+        "in": "toggle"
+      },
+      "list": {
+        "name": "List",
+        "class": "cherrie-toc__list",
+        "tag": "ol",
+        "in": "root"
+      },
+      "link": {
+        "name": "Link",
+        "class": "cherrie-toc__link",
+        "tag": "a",
+        "in": "list",
+        "states": [
+          "aria-current"
+        ]
+      },
+      "sublist": {
+        "vnode": true,
+        "class": "cherrie-toc__list",
+        "in": "list",
+        "note": "build·fromHeadings 가 만든 하위 목록(level 3)"
+      },
+      "target": {
+        "name": "Target",
+        "note": "링크의 href(#id)가 가리키는 절. 목차 밖 본문에 있다"
+      },
+      "scroller": {
+        "name": "Scroller",
+        "note": "data-scroll-target 이 가리키는 스크롤 상자"
+      }
+    },
+    "iconSlots": [
+      {
+        "part": "toggle",
+        "icon": "caret-down"
+      }
+    ]
+  },
+  "tabs": {
+    "component": "Tabs",
+    "headless": "tabs",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": null,
+        "tag": "section",
+        "variants": {
+          "variant": {
+            "segmented": "cherrie-tabs--segmented"
+          }
+        },
+        "note": "분할 단추. variant=\"segmented\" 는 클래스와 함께 data-variant 를 달아 코어 옵션에 닿는다(표시줄을 탭 끝에서 끝까지 둔다). 바닐라는 뿌리에 data-variant 를 직접 단다"
+      },
+      "list": {
+        "name": "List",
+        "class": "cherrie-tabs__list",
+        "in": "root",
+        "states": [
+          "data-ready",
+          "data-overflow-start",
+          "data-overflow-end"
+        ],
+        "props": {
+          "role": "tablist"
+        }
+      },
+      "tab": {
+        "name": "Tab",
+        "class": "cherrie-tabs__tab",
+        "in": "list",
+        "props": {
+          "type": "button",
+          "role": "tab"
+        },
+        "states": [
+          "aria-selected",
+          ":disabled"
+        ]
+      },
+      "panel": {
+        "name": "Panel",
+        "class": "cherrie-tabs__panel",
+        "in": "root",
+        "states": [
+          "[hidden]"
+        ],
+        "props": {
+          "role": "tabpanel"
+        }
+      },
+      "indicator": {
+        "name": "Indicator",
+        "class": "cherrie-tabs__indicator",
+        "in": "list",
+        "note": "헤드리스가 목록 맨 앞에 만드는 표시줄"
       }
     },
     "iconSlots": []
@@ -3406,6 +4008,63 @@ export const partmap = {
           "data-align"
         ],
         "note": "놓인 쪽은 data-side(top·bottom)·data-align(start·center·end)이 정한다. 값은 공급자 prop side·align 으로 준다(헤드리스가 말풍선에 적고 디자인 CSS 가 읽는다)"
+      }
+    },
+    "iconSlots": []
+  },
+  "top-nav": {
+    "component": "TopNav",
+    "headless": "top-nav",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-top-nav",
+        "tag": "header",
+        "states": [
+          "data-scrolled"
+        ],
+        "note": "스크롤 상자가 창이 아니면 data-scroll-target 에 상자 id"
+      },
+      "scroller": {
+        "name": "Scroller",
+        "note": "data-scroll-target 이 가리키는 스크롤 상자"
+      },
+      "inner": {
+        "name": "Inner",
+        "design": true,
+        "class": "cherrie-top-nav__inner",
+        "in": "root"
+      },
+      "brand": {
+        "name": "Brand",
+        "design": true,
+        "tag": "a",
+        "class": "cherrie-top-nav__brand",
+        "in": "inner"
+      },
+      "links": {
+        "name": "Links",
+        "design": true,
+        "tag": "nav",
+        "class": "cherrie-top-nav__links",
+        "in": "inner"
+      },
+      "link": {
+        "name": "Link",
+        "design": true,
+        "tag": "a",
+        "class": "cherrie-top-nav__link",
+        "in": "links",
+        "states": [
+          "aria-current"
+        ],
+        "note": "메뉴를 여는 단추로 쓸 때는 Menu.Trigger 에 같은 클래스(cherrie-top-nav__link)를 단다"
+      },
+      "actions": {
+        "name": "Actions",
+        "design": true,
+        "class": "cherrie-top-nav__actions",
+        "in": "inner"
       }
     },
     "iconSlots": []

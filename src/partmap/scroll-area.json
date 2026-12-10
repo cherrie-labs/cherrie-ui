@@ -1,0 +1,16 @@
+{
+  "component": "ScrollArea",
+  "headless": "scroll-area",
+  "parts": {
+    "root": {
+      "name": "Root",
+      "class": "cherrie-scroll-area",
+      "variants": {
+        "orientation": {
+          "horizontal": "cherrie-scroll-area--horizontal"
+        }
+      }
+    }
+  },
+  "iconSlots": []
+}
