@@ -70,7 +70,7 @@ function write(el, st) {
   // 잡기 단계에서 들을 이벤트(PropBundle.capture). 계약 변경(0.2 7단계 input)
   const capture = new Set();
   st.owners.forEach(sh => {
-    (sh.bundle.capture || []).forEach(n => capture.add(n));
+    (sh.bundle.capture || []).forEach((/** @type {string} */ n) => capture.add(n));
     Object.entries(sh.bundle.attrs || {}).forEach(([k, v]) => { if (v !== undefined) attrs.set(k, stackAttr(k, attrs.get(k), v)); });
     Object.entries(sh.bundle.style || {}).forEach(([k, v]) => { if (v !== undefined) style.set(k, v); });
     Object.entries(sh.bundle.on || {}).forEach(([n, fn]) => { if (fn) events.add(n); });
@@ -96,7 +96,7 @@ function write(el, st) {
   events.forEach(n => {
     if (on.has(n)) return;
     on.add(n);
-    el.addEventListener(n, e => dispatch(el, n, e), capture.has(n));
+    el.addEventListener(n, (/** @type {Event} */ e) => dispatch(el, n, e), capture.has(n));
   });
 }
 
@@ -125,12 +125,17 @@ export function applyBundle(el, b, info, owner = ANON) {
  */
 export function mergeBundles(list) {
   if (list.length === 1) return list[0];
-  const attrs = {}, style = {}, on = {};
+  /** @type {Record<string, import("../core/contract").AttrValue>} */
+  const attrs = {};
+  /** @type {Record<string, string | null>} */
+  const style = {};
+  /** @type {NonNullable<PropBundle["on"]>} */
+  const on = {};
   /** @type {any[]} */
   const capture = [];
   list.forEach(b => {
     (b.capture || []).forEach(n => { if (!capture.includes(n)) capture.push(n); });
-    Object.entries(b.attrs || {}).forEach(([k, v]) => { if (v !== undefined) attrs[k] = stackAttr(k, attrs[k], v); });
+    Object.entries(b.attrs || {}).forEach(([k, v]) => { if (v !== undefined) attrs[k] = /** @type {import("../core/contract").AttrValue} */ (stackAttr(k, attrs[k], v)); });
     Object.assign(style, b.style || {});
     Object.entries(b.on || {}).forEach(([name, fn]) => {
       if (!fn) return;

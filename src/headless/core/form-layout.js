@@ -15,9 +15,14 @@ import { createMachine, bundle, flag, ref } from "./machine.js";
  * @typedef {{ controls: Array<{ key: string, id?: string }>, errors: SummaryError[] | null, shown: boolean }} LayoutState
  */
 
-/** 칸이 놓인 순서로. 폼에 없는 칸은 맨 뒤(제자리 순서는 그대로) */
+/**
+ * 칸이 놓인 순서로. 폼에 없는 칸은 맨 뒤(제자리 순서는 그대로)
+ * @param {SummaryError[]} errors
+ * @param {string[]} ids
+ * @returns {SummaryError[]}
+ */
 export function inDocumentOrder(errors, ids) {
-  const at = id => { const i = ids.indexOf(id); return i < 0 ? Infinity : i; };
+  const at = (/** @type {string} */ id) => { const i = ids.indexOf(id); return i < 0 ? Infinity : i; };
   return errors.map((er, i) => ({ er, i })).sort((a, b) => (at(a.er.id) - at(b.er.id)) || (a.i - b.i)).map(x => x.er);
 }
 
@@ -38,9 +43,9 @@ export const formLayout = {
 export function createFormLayout(init) {
   /** @type {LayoutState} */
   const initial = { controls: /** @type {any} */ (init.items.control || []), errors: null, shown: false };
-  const ids = s => s.controls.map(c => String(c.id || ""));
+  const ids = (/** @type {LayoutState} */ s) => s.controls.map(c => String(c.id || ""));
 
-  /** @param {LayoutState} s */
+  /** @param {LayoutState} s @param {import("./contract").MachineEvent} e @param {import("./contract").Effect[]} fx @returns {LayoutState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "$items":
@@ -62,7 +67,7 @@ export function createFormLayout(init) {
     }
   }
 
-  /** @param {LayoutState} s */
+  /** @param {LayoutState} s @param {string} part */
   function props(s, part) {
     switch (part) {
       case "summary":
@@ -72,6 +77,7 @@ export function createFormLayout(init) {
     }
   }
 
+  /** @param {LayoutState} s @param {string} part @param {(e: import("./contract").MachineEvent) => void} send */
   function children(s, part, send) {
     if (!s.errors) return undefined;
     if (part === "title") return [`입력을 확인해 주세요. 오류가 ${s.errors.length}개 있습니다`];
@@ -82,7 +88,7 @@ export function createFormLayout(init) {
       children: [{
         tag: "a", key: "a", attrs: { href: `#${er.id}`, "data-cherrie-part": "error-link" },
         on: {
-          click: ev => {
+          click: (/** @type {import("./contract").NeutralEvent} */ ev) => {
             if (!known.includes(er.id)) return;
             ev.preventDefault();
             send({ type: "go", id: er.id });

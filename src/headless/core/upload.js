@@ -10,14 +10,20 @@ import { createMachine, flag, ref, bundle, iconSlot, idFor } from "./machine.js"
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
 /** @typedef {import("./contract").VNode} VNode */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").PropBundle} PropBundle */
+/** @typedef {import("./contract").Ref} Ref */
+/** @typedef {{ readonly name: string, readonly size: number, readonly type: string }} FileLike */
+/** @typedef {(e: MachineEvent) => void} Send */
 
 /**
- * @typedef {{ id: string, name: string, sizeText: string, status: string, error: string, progress: number, closing: boolean, file: any }} Row
+ * @typedef {{ id: string, name: string, sizeText: string, status: string, error: string, progress: number, closing: boolean, file: FileLike | null }} Row
  * @typedef {{ required: boolean, disabled: boolean, maxSize: number, errorMissing: string, depth: number, rows: Row[], seq: number, msg: string }} UploadState
  */
 
 /** 크기 글자. 옛 스크립트와 같다 */
-export function sizeText(bytes) {
+export function sizeText(/** @type {number} */ bytes) {
   if (bytes < 1024) return `${bytes}B`;
   if (bytes < 1048576) return `${Math.round(bytes / 1024)}KB`;
   return `${Math.round(bytes / 104857.6) / 10}MB`;
@@ -85,14 +91,23 @@ export function createUpload(init) {
     msg: /** @type {any} */ (null)
   };
 
-  /** 지금 파일 칸에 걸 문장. 필수가 아니면 건드리지 않는다(null) */
+  /**
+   * 지금 파일 칸에 걸 문장. 필수가 아니면 건드리지 않는다(null)
+   * @param {UploadState} s
+   * @returns {string | null}
+   */
   function wanted(s) {
     if (!s.required) return null;
     const ok = s.rows.filter(r => r.status !== "error" && !r.closing).length;
     return ok ? "" : s.errorMissing || MISSING;
   }
 
-  /** 문장이 바뀌었으면 칸에 건다. 틀림이 풀렸으면 칸에 input 을 내 폼 검사(Field)가 다시 보게 한다 */
+  /**
+   * 문장이 바뀌었으면 칸에 건다. 틀림이 풀렸으면 칸에 input 을 내 폼 검사(Field)가 다시 보게 한다
+   * @param {UploadState} s
+   * @param {Effect[]} fx
+   * @returns {UploadState}
+   */
   function validity(s, fx) {
     const m = wanted(s);
     if (m === null || m === s.msg) return s;
@@ -101,10 +116,21 @@ export function createUpload(init) {
     return { ...s, msg: m };
   }
 
+  /**
+   * @param {UploadState} s
+   * @param {FileLike[]} files
+   * @param {Effect[]} fx
+   * @returns {UploadState}
+   */
   function addFiles(s, files, fx) {
     let seq = s.seq;
     const rows = s.rows.slice();
-    const accepted = [], made = [], rejected = [];
+    /** @type {FileLike[]} */
+    const accepted = [];
+    /** @type {Ref[]} */
+    const made = [];
+    /** @type {Array<{ file: FileLike, reason: string }>} */
+    const rejected = [];
     files.forEach(file => {
       const id = `${base}-r${++seq}`;
       const tooBig = s.maxSize && file.size > s.maxSize;
@@ -122,10 +148,15 @@ export function createUpload(init) {
     return next;
   }
 
-  const rowId = row => (typeof row === "string" ? row : row && /** @type {any} */ (row).id) || "";
-  const patch = (s, id, f) => ({ ...s, rows: s.rows.map(r => (r.id === id ? f(r) : r)) });
+  const rowId = (/** @type {unknown} */ row) => (typeof row === "string" ? row : row && /** @type {{ id?: string }} */ (row).id) || "";
+  const patch = (/** @type {UploadState} */ s, /** @type {string} */ id, /** @type {(r: Row) => Row} */ f) => ({ ...s, rows: s.rows.map(r => (r.id === id ? f(r) : r)) });
 
-  /** @param {UploadState} s */
+  /**
+   * @param {UploadState} s
+   * @param {MachineEvent} e
+   * @param {Effect[]} fx
+   * @returns {UploadState}
+   */
   function transition(s, e, fx) {
     switch (e.type) {
       case "$mount":
@@ -136,12 +167,12 @@ export function createUpload(init) {
         return { ...s, depth: Math.max(0, s.depth - 1) };
       case "drop": {
         const next = { ...s, depth: 0 };
-        const files = /** @type {any[]} */ (e.files || []);
+        const files = /** @type {FileLike[]} */ (e.files || []);
         if (next.disabled || !files.length) return next;
         return addFiles(next, files, fx);
       }
       case "files": {
-        const files = /** @type {any[]} */ (e.files || []);
+        const files = /** @type {FileLike[]} */ (e.files || []);
         return files.length ? addFiles(s, files, fx) : s;
       }
       case "remove": {
@@ -176,7 +207,13 @@ export function createUpload(init) {
     }
   }
 
-  /** @param {UploadState} s */
+  /**
+   * @param {UploadState} s
+   * @param {string} part
+   * @param {string | undefined} key
+   * @param {Send} send
+   * @returns {PropBundle | null}
+   */
   function props(s, part, key, send) {
     switch (part) {
       case "root":
@@ -198,7 +235,11 @@ export function createUpload(init) {
     }
   }
 
-  /** @returns {VNode} */
+  /**
+   * @param {Row} r
+   * @param {Send} send
+   * @returns {VNode}
+   */
   function rowNode(r, send) {
     /** @type {Array<VNode | string>} */
     const kids = [
@@ -240,16 +281,16 @@ export function createUpload(init) {
     initial,
     transition,
     props,
-    children: (s, part, send) => (part === "list" ? s.rows.map(r => rowNode(r, send)) : undefined),
+    children: (/** @type {UploadState} */ s, /** @type {string} */ part, /** @type {Send} */ send) => (part === "list" ? s.rows.map(r => rowNode(r, send)) : undefined),
     // 붙을 때 필수 검사를 한 번 건다(옛 스크립트는 붙일 때 syncValidity)
     mount: true,
     api: (send, get) => ({
       /** 행의 진행률(0~1). row 는 행 요소(cherrie-upload:files 의 rows)나 그 id */
-      progress: (row, fraction) => send({ type: "progress", id: rowId(row), fraction }),
+      progress: (/** @type {unknown} */ row, /** @type {number} */ fraction) => send({ type: "progress", id: rowId(row), fraction }),
       /** 행을 오류로 바꾼다 */
-      fail: (row, message) => send({ type: "fail", id: rowId(row), message }),
+      fail: (/** @type {unknown} */ row, /** @type {string} */ message) => send({ type: "fail", id: rowId(row), message }),
       /** 행을 지운다(나가는 움직임 뒤 cherrie-upload:remove) */
-      remove: row => send({ type: "remove", id: rowId(row) }),
+      remove: (/** @type {unknown} */ row) => send({ type: "remove", id: rowId(row) }),
       rows: () => get().rows.map(r => ({ id: r.id, name: r.name, status: r.status, progress: r.progress, closing: r.closing }))
     })
   });

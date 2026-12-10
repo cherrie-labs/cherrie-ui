@@ -25,22 +25,24 @@ export function toSuggestion(raw) {
  */
 export function suggestView(list, q, have) {
   const taken = new Set(have.map(t => t.toLowerCase()));
-  const items = filterOptions(list, q).filter(o => !taken.has(o.label.toLowerCase()));
+  const items = /** @type {Suggestion[]} */ (filterOptions(list, q)).filter(o => !taken.has(o.label.toLowerCase()));
   const rows = items.filter(o => !o.disabled);
   return { items, rows };
 }
 
-/** 결과 수 알림 글자(옛 목록 상자의 render 와 같다) */
+/** 결과 수 알림 글자(옛 목록 상자의 render 와 같다)
+ * @param {number} count @param {string} emptyText */
 export const resultText = (count, emptyText) => (count ? `${count}개 결과` : emptyText);
 
 /**
  * 목록 상자의 안: 묶음 머리, 옵션, 빈 결과 상태 행
  * @param {{ items: Suggestion[], rows: Suggestion[] }} v
  * @param {{ q: string, listId: string, list: Suggestion[], active: number, emptyText: string }} ctx
- * @param {(e: any) => void} send
+ * @param {(e: import("./contract").MachineEvent) => void} send
  * @returns {Array<VNode | string>}
  */
 export function suggestChildren(v, ctx, send) {
+  /** @param {Suggestion} opt */
   const idOf = opt => `${ctx.listId}-o${ctx.list.indexOf(opt)}`;
 
   /** @param {Suggestion} opt @returns {VNode} */
@@ -75,15 +77,17 @@ export function suggestChildren(v, ctx, send) {
 
   /** @type {Array<VNode | string>} */
   const out = [];
+  /** @type {string[]} */
   const order = [];
+  /** @type {Map<string, Suggestion[]>} */
   const byGroup = new Map();
   v.items.forEach(opt => {
     const g = opt.group || "";
     if (!byGroup.has(g)) { byGroup.set(g, []); order.push(g); }
-    byGroup.get(g).push(opt);
+    /** @type {Suggestion[]} */ (byGroup.get(g)).push(opt);
   });
   order.forEach((g, gi) => {
-    const nodes = byGroup.get(g).map(optionNode);
+    const nodes = /** @type {Suggestion[]} */ (byGroup.get(g)).map(optionNode);
     if (!g) { out.push(...nodes); return; }
     const gid = `${ctx.listId}-g${gi}`;
     out.push({
@@ -96,10 +100,11 @@ export function suggestChildren(v, ctx, send) {
   return out;
 }
 
-/** 옵션 id(aria-activedescendant 와 스크롤 대상) */
+/** 옵션 id(aria-activedescendant 와 스크롤 대상)
+ * @param {string} listId @param {Suggestion[]} list @param {Suggestion} opt */
 export const suggestionId = (listId, list, opt) => `${listId}-o${list.indexOf(opt)}`;
 
-/** @returns {Array<VNode | string>} */
+/** @param {string} label @param {string} q @returns {Array<VNode | string>} */
 function hitNodes(label, q) {
   return splitHit(label, q).filter(p => p.text).map((p, i) => (p.hit ? { tag: "b", key: `hit${i}`, attrs: { "data-cherrie-part": "hit" }, children: [p.text] } : p.text));
 }

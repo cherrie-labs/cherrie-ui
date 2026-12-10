@@ -3,6 +3,7 @@
    코어의 부위·효과(field-error.js, popover 효과)로 바뀌었으므로 옮기지 않는다.
    모든 날짜는 사용자 기기의 시간대 기준 「벽시계 날짜」다. 문자열 꼴: 날짜 YYYY-MM-DD, 시각 HH:MM, 날짜+시각 YYYY-MM-DDTHH:MM. */
 
+/** @param {number | string} n @param {number} [w] */
 export function pad(n, w) {
   let s = String(n);
   while (s.length < (w || 2)) s = `0${s}`;
@@ -10,20 +11,25 @@ export function pad(n, w) {
 }
 
 /* ── 날짜 ── */
+/** @param {number} y @param {number} m @param {number} d */
 export function make(y, m, d) { return new Date(y, m, d); }
+/** @param {number} y @param {number} mo @param {number} d */
 export function valid(y, mo, d) {
   if (y < 1000 || y > 9999) return null;
   const dt = new Date(y, mo - 1, d);
   if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
   return dt;
 }
+/** @param {Date} d */
 export function toISO(d) { return `${pad(d.getFullYear(), 4)}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+/** @param {unknown} s */
 export function parseISO(s) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s == null ? "" : s).trim());
   return m ? valid(+m[1], +m[2], +m[3]) : null;
 }
 
 /** Date·밀리초·ISO 글자를 Date 로. 못 읽으면 null */
+/** @param {unknown} v */
 export function toDateValue(v) {
   if (v == null || v === "") return null;
   const d = v instanceof Date ? new Date(v.getTime()) : new Date(/** @type {any} */ (v));
@@ -41,26 +47,41 @@ export function today(o = {}) {
   const n = toDateValue(o.now) || new Date();
   return make(n.getFullYear(), n.getMonth(), n.getDate());
 }
+/** @param {Date} d @param {number} n */
 export function addDays(d, n) { return make(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+/** @param {number} y @param {number} m */
 export function daysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
-/** 같은 날짜를 유지하되 그 달에 없으면 말일로 줄인다(1월 31일 + 1달 = 2월 28일) */
+/** 같은 날짜를 유지하되 그 달에 없으면 말일로 줄인다(1월 31일 + 1달 = 2월 28일)
+ * @param {Date} d @param {number} n */
 export function addMonths(d, n) {
   const t = d.getMonth() + n;
   const y = d.getFullYear() + Math.floor(t / 12);
   const m = ((t % 12) + 12) % 12;
   return make(y, m, Math.min(d.getDate(), daysInMonth(y, m)));
 }
+/** @param {Date} d @param {number} weekStart */
 export function startOfWeek(d, weekStart) { return addDays(d, -((d.getDay() - weekStart + 7) % 7)); }
+/** @param {Date} d @param {number} weekStart */
 export function endOfWeek(d, weekStart) { return addDays(startOfWeek(d, weekStart), 6); }
+/** @param {Date} d */
 export function startOfMonth(d) { return make(d.getFullYear(), d.getMonth(), 1); }
+/** @param {Date} d */
 export function endOfMonth(d) { return make(d.getFullYear(), d.getMonth() + 1, 0); }
 
-let WEEKDAY_SHORT = null, WEEKDAY_LONG = null, FULL_FMT = null;
+/** @type {string[] | null} */
+let WEEKDAY_SHORT = null;
+/** @type {string[] | null} */
+let WEEKDAY_LONG = null;
+/** @type {Intl.DateTimeFormat | null} */
+let FULL_FMT = null;
 function weekdayNames() {
   if (WEEKDAY_SHORT) return;
   const s = new Intl.DateTimeFormat("ko-KR", { weekday: "short" });
   const l = new Intl.DateTimeFormat("ko-KR", { weekday: "long" });
-  const short = [], long = [];
+  /** @type {string[]} */
+  const short = [];
+  /** @type {string[]} */
+  const long = [];
   for (let i = 0; i < 7; i++) {
     const d = make(2026, 9, 18 + i); // 2026-10-18 은 일요일
     short.push(s.format(d));
@@ -69,12 +90,16 @@ function weekdayNames() {
   WEEKDAY_SHORT = short; WEEKDAY_LONG = long;
   FULL_FMT = new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "long" });
 }
-export function weekdayShort(i) { weekdayNames(); return WEEKDAY_SHORT[i]; }
-export function weekdayLong(i) { weekdayNames(); return WEEKDAY_LONG[i]; }
-/** 화면 낭독기용 전체 이름: 2026년 10월 17일 토요일 */
-export function fullName(d) { weekdayNames(); return FULL_FMT.format(d); }
+/** @param {number} i */
+export function weekdayShort(i) { weekdayNames(); return /** @type {string[]} */ (WEEKDAY_SHORT)[i]; }
+/** @param {number} i */
+export function weekdayLong(i) { weekdayNames(); return /** @type {string[]} */ (WEEKDAY_LONG)[i]; }
+/** 화면 낭독기용 전체 이름: 2026년 10월 17일 토요일
+ * @param {Date} d */
+export function fullName(d) { weekdayNames(); return /** @type {Intl.DateTimeFormat} */ (FULL_FMT).format(d); }
 
-/** 화면에 보이는 꼴. iso = 2026-10-17, long = 2026년 10월 17일 (토) */
+/** 화면에 보이는 꼴. iso = 2026-10-17, long = 2026년 10월 17일 (토)
+ * @param {Date} d @param {string} [kind] */
 export function format(d, kind) {
   if (kind === "long") return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${weekdayShort(d.getDay())})`;
   return toISO(d);
@@ -82,6 +107,7 @@ export function format(d, kind) {
 
 /**
  * 직접 입력한 글자를 날짜로 읽는다. 2026-10-17 · 2026. 10. 17. · 2026/10/17 · 20261017 · 2026년 10월 17일
+ * @param {unknown} text
  * @returns {{ empty: true } | { date: Date } | { error: "format" | "invalid" }}
  */
 export function parseDateText(text) {
@@ -94,13 +120,16 @@ export function parseDateText(text) {
 }
 
 /* ── 시각 ── */
+/** @param {number} h @param {number} m */
 export function toHHMM(h, m) { return `${pad(h)}:${pad(m)}`; }
+/** @param {unknown} s */
 export function parseHHMM(s) {
   const m = /^(\d{2}):(\d{2})$/.exec(String(s == null ? "" : s).trim());
   if (!m || +m[1] > 23 || +m[2] > 59) return null;
   return { h: +m[1], m: +m[2] };
 }
-/** 24시간 14:30, 12시간 오후 2:30 */
+/** 24시간 14:30, 12시간 오후 2:30
+ * @param {{ h: number, m: number }} t @param {boolean} [hour12] */
 export function formatTime(t, hour12) {
   if (!hour12) return toHHMM(t.h, t.m);
   const h = t.h % 12 === 0 ? 12 : t.h % 12;
@@ -108,6 +137,7 @@ export function formatTime(t, hour12) {
 }
 /**
  * 14:30 · 1430 · 14 · 2:30 · 오후 2:30 · 오후 2시 30분 · 2:30 PM · 14시 30분 을 읽는다
+ * @param {unknown} text
  * @returns {{ empty: true } | { h: number, m: number } | { error: "format" | "invalid" }}
  */
 export function parseTimeText(text) {
@@ -117,7 +147,9 @@ export function parseTimeText(text) {
   if (/(오전|a\.?m\.?)/.test(t)) mer = "am";
   else if (/(오후|p\.?m\.?)/.test(t)) mer = "pm";
   t = t.replace(/오전|오후|a\.?m\.?|p\.?m\.?/g, "").trim();
-  let h, mi, m;
+  /** @type {number} */ let h;
+  /** @type {number} */ let mi;
+  /** @type {RegExpExecArray | null} */ let m;
   if ((m = /^(\d{1,2})\s*(?:[:.]\s*(\d{1,2})|시\s*(?:(\d{1,2})\s*분?)?)?\s*$/.exec(t))) {
     h = +m[1]; mi = m[2] != null ? +m[2] : (m[3] != null ? +m[3] : 0);
   } else if ((m = /^(\d{1,2})(\d{2})$/.exec(t))) {
@@ -133,6 +165,7 @@ export function parseTimeText(text) {
 }
 
 /* ── 날짜+시각 ── */
+/** @param {unknown} s */
 export function splitDateTime(s) {
   const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})$/.exec(String(s == null ? "" : s).trim());
   return m ? { date: m[1], time: m[2] } : null;
@@ -140,9 +173,11 @@ export function splitDateTime(s) {
 
 /* ── 시간대 이름 ──
    Intl 이 주는 긴 이름(대한민국 표준시)이 제품 용어와 다른 두 곳만 이름표를 고친다. 나머지는 Intl 그대로다. */
+/** @type {Record<string, string[]>} */
 const ZONE_LABEL = { "Asia/Seoul": ["한국 표준시", "KST"], "Asia/Tokyo": ["일본 표준시", "JST"] };
+/** @param {string} [zone] */
 export function timeZoneLabel(zone) {
-  let id;
+  /** @type {string} */ let id;
   try { id = zone || Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { id = "UTC"; }
   if (ZONE_LABEL[id]) return `${ZONE_LABEL[id][0]}(${ZONE_LABEL[id][1]})`;
   try {
@@ -155,6 +190,7 @@ export function timeZoneLabel(zone) {
 }
 
 /* ── 어림 ── */
+/** @param {string} iso @param {string} [min] @param {string} [max] */
 export function clampISO(iso, min, max) {
   if (min && iso < min) return min;
   if (max && iso > max) return max;

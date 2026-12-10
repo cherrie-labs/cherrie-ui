@@ -14,6 +14,11 @@ import { calUid, calInit, calStep, calNodes, calAttrs, calKeydown, calPatch, cal
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
 /** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").NeutralEvent} NeutralEvent */
+/** @typedef {import("./contract").EventInfo} EventInfo */
+/** @typedef {import("./contract").VNode} VNode */
+/** @typedef {(e: MachineEvent) => void} Send */
 
 /* ── 날짜 칸 둘(DateInput·DateRangeInput)이 함께 쓰는 것 ── */
 
@@ -22,20 +27,25 @@ import { calUid, calInit, calStep, calNodes, calAttrs, calKeydown, calPatch, cal
  * 서버 그림과 이름이 같아야 하는 연결 층(React)은 idBase 를 준다
  */
 let dateSeq = 0;
+/** @param {{ idBase?: string }} init @param {string} prefix @param {string} name */
 export const dateUid = (init, prefix, name) => (init.idBase ? `${init.idBase}-${name}` : `${prefix}-${++dateSeq}`);
 
-/** 표시 꼴의 예시(오류 문장) */
+/** 표시 꼴의 예시(오류 문장)
+ * @param {string} kind */
 export const example = kind => (kind === "long" ? "2026년 10월 17일" : "2026-10-17");
-/** ISO → 보이는 글자 */
+/** ISO → 보이는 글자
+ * @param {string} iso @param {string} kind */
 export const showISO = (iso, kind) => (iso ? U.format(/** @type {Date} */ (U.parseISO(iso)), kind) : "");
-/** 꺼진 날: data-disable-weekends(주말) 또는 setOptions 의 isDisabled 함수 */
+/** 꺼진 날: data-disable-weekends(주말) 또는 setOptions 의 isDisabled 함수
+ * @param {Pick<DateState, "weekends" | "isDisabled">} s @param {string} iso */
 export function blockedISO(s, iso) {
   const d = U.parseISO(iso);
   if (!d) return false;
   if (s.weekends && (d.getDay() === 0 || d.getDay() === 6)) return true;
   return !!(s.isDisabled && s.isDisabled(d, iso));
 }
-/** 범위 밖·꺼진 날의 오류 문장(없으면 빈 글자) */
+/** 범위 밖·꺼진 날의 오류 문장(없으면 빈 글자)
+ * @param {Pick<DateState, "min" | "max" | "format" | "weekends" | "isDisabled">} s @param {string} iso */
 export function dateProblem(s, iso) {
   if ((s.min && iso < s.min) || (s.max && iso > s.max)) {
     if (s.min && s.max) return `${showISO(s.min, s.format)}부터 ${showISO(s.max, s.format)}까지 고를 수 있습니다.`;
@@ -44,18 +54,21 @@ export function dateProblem(s, iso) {
   if (blockedISO(s, iso)) return "이 날짜는 고를 수 없습니다. 다른 날짜를 입력해 주세요.";
   return "";
 }
-/** 팝오버 안 달력에 넘길 옵션(열 때마다 맞춘다) */
+/** 팝오버 안 달력에 넘길 옵션(열 때마다 맞춘다)
+ * @param {Pick<DateState, "min" | "max" | "weekStart" | "weekends" | "isDisabled">} s */
 export const calOptions = s => ({ min: s.min, max: s.max, weekStart: s.weekStart, weekends: s.weekends, isDisabled: s.isDisabled });
 
 /** 팝오버 안에서 누를 수 있는 부위. 그 밖(빈 곳)을 눌러도 초점이 칸 밖으로 새지 않게 mousedown 기본 동작을 막는다 */
 const PRESSABLE = new Set(["day", "pick", "prev", "next", "title", "quick-btn", "preset"]);
-/** 팝오버의 mousedown: 단추가 아닌 곳을 누르면 초점을 지킨다(옛 스크립트는 바깥 pointerdown 만 닫았다. 헤드리스는 초점이 뿌리 밖으로 나가면 닫는다) */
+/** 팝오버의 mousedown: 단추가 아닌 곳을 누르면 초점을 지킨다(옛 스크립트는 바깥 pointerdown 만 닫았다. 헤드리스는 초점이 뿌리 밖으로 나가면 닫는다)
+ * @param {NeutralEvent} ev @param {EventInfo} info */
 export const popMousedown = (ev, info) => { if (!info.targetParts.some(p => PRESSABLE.has(p))) ev.preventDefault(); };
 
 /** 한글 조합 중(machine.js 의 composing). 날짜 부품들이 이 파일에서 가져다 쓴다 */
 export { composing };
 
 /** 옛 마크업 속성의 공통 옵션 */
+/** @type {Record<string, import("./contract").ReadSpec>} */
 export const DATE_OPTIONS = {
   min: { attr: "data-min" },
   max: { attr: "data-max" },
@@ -65,11 +78,15 @@ export const DATE_OPTIONS = {
   today: { ancestor: "[data-today]", attr: "data-today" },
   now: { ancestor: "[data-cherrie-now]", attr: "data-cherrie-now" }
 };
+/** @param {unknown} v @returns {"iso" | "long"} */
 export const kindOf = v => (v === "long" ? "long" : "iso");
+/** @param {unknown} v @returns {number} */
 export const weekStartOf = v => (v === "1" || v === 1 ? 1 : 0);
+/** @param {{ today?: unknown, now?: unknown }} o */
 export const todayISO = o => U.toISO(U.today({ today: o.today, now: o.now }));
 
 /* ── 빠른 고르기 ── */
+/** @type {Record<string, { label: string, at: (t: Date) => Date }>} */
 const QUICK = {
   today: { label: "오늘", at: t => t },
   tomorrow: { label: "내일", at: t => U.addDays(t, 1) },
@@ -189,15 +206,20 @@ export function createDateInput(init) {
   /** @type {DateState} */
   const initial = { ...base, value, text: value || !typed ? showISO(value, base.format) : typed };
 
+  /** @param {Pick<DateState, "disabled" | "readOnly">} s */
   const inactive = s => s.disabled || s.readOnly;
 
+  /** @param {Effect[]} fx @param {string} v */
   function emitChange(fx, v) {
     fx.push({ type: "emit", target: ref("hidden"), name: "change", native: true });
     const detail = { value: v, date: v ? U.parseISO(v) : null };
     fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail });
   }
 
-  /** 오류 문장을 바꾼다. 새로 보일 때 칸 틀을 흔든다. 같은 문장을 입력 칸의 setCustomValidity 에도 건다 */
+  /**
+   * 오류 문장을 바꾼다. 새로 보일 때 칸 틀을 흔든다. 같은 문장을 입력 칸의 setCustomValidity 에도 건다
+   * @param {DateState} prev @param {DateState} next @param {Effect[]} fx @returns {DateState}
+   */
   function withError(prev, next, fx) {
     if (next.error === prev.error && prev.errorMade === next.errorMade) return next;
     fx.push({ type: "validity", target: ref("input"), message: next.error });
@@ -205,6 +227,7 @@ export function createDateInput(init) {
     return next.error ? { ...next, errorMade: true } : next;
   }
 
+  /** @param {DateState} s @param {Effect[]} fx @returns {DateState} */
   function commit(s, fx) {
     const { next, notify } = settle(s);
     const done = withError(s, next, fx);
@@ -212,18 +235,21 @@ export function createDateInput(init) {
     return done;
   }
 
-  /** 값을 정한다(옛 set). 오류를 지운다 */
+  /** 값을 정한다(옛 set). 오류를 지운다
+   * @param {DateState} s @param {string} iso @param {boolean} notify @param {Effect[]} fx @returns {DateState} */
   function set(s, iso, notify, fx) {
     const next = withError(s, { ...s, value: iso, text: showISO(iso, s.format), error: "" }, fx);
     if (notify && iso !== s.value) emitChange(fx, iso);
     return next;
   }
 
+  /** @param {DateState} s @param {Effect[]} fx @returns {DateState} */
   function open(s, fx) {
     if (s.open) return s;
     // 열 때 달력을 지금 옵션·값에 맞추고 처음으로(값의 달, 날 판) 돌린다. 빠른 고르기 단추도 이때 다시 본다
     const cal = calReset(calSetValue(calPatch(s.cal, calOptions(s)), s.value));
     const t = /** @type {Date} */ (U.parseISO(s.today));
+    /** @type {Record<string, boolean>} */
     const quickOff = {};
     s.quick.forEach(k => { quickOff[k] = !!dateProblem(s, U.toISO(QUICK[k].at(t))); });
     fx.push({ type: "show-popover", target: ref(P) });
@@ -232,6 +258,7 @@ export function createDateInput(init) {
     return { ...s, open: true, cal, quickOff };
   }
 
+  /** @param {DateState} s @param {Effect[]} fx @param {boolean} focus @returns {DateState} */
   function close(s, fx, focus) {
     if (!s.open) return s;
     fx.push({ type: "hide-popover", target: ref(P) });
@@ -239,7 +266,7 @@ export function createDateInput(init) {
     return { ...s, open: false };
   }
 
-  /** @param {DateState} s */
+  /** @param {DateState} s @param {MachineEvent} e @param {Effect[]} fx @returns {DateState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "$mount": {
@@ -274,8 +301,8 @@ export function createDateInput(init) {
         // 누른 × 가 숨으며 초점을 잃는다(focusout, 옮겨 갈 곳 없음). 칸으로 초점을 돌릴 때까지 그 focusout 을 떠남으로 보지 않는다
         return { ...set(s, "", true, fx), refocus: true };
       case "quick": {
-        if (s.quickOff[e.key]) return s;
-        const iso = U.toISO(QUICK[e.key].at(/** @type {Date} */ (U.parseISO(s.today))));
+        if (s.quickOff[/** @type {string} */ (e.key)]) return s;
+        const iso = U.toISO(QUICK[/** @type {string} */ (e.key)].at(/** @type {Date} */ (U.parseISO(s.today))));
         return close(set(s, iso, true, fx), fx, true);
       }
       case "cal": {
@@ -311,7 +338,8 @@ export function createDateInput(init) {
         return { ...next, text: showISO(next.value, next.format) };
       }
       case "set-state": {
-        const next = { ...s, ...e.patch, forced: { ...s.forced, ...e.patch } };
+        const patch = /** @type {Partial<DateState>} */ (e.patch);
+        const next = { ...s, ...patch, forced: { ...s.forced, ...patch } };
         return inactive(next) ? close(next, fx, false) : next;
       }
       case "open":
@@ -336,7 +364,7 @@ export function createDateInput(init) {
     }
   }
 
-  /** @param {DateState} s */
+  /** @param {DateState} s @param {string} part @param {string | undefined} key @param {Send} send */
   function props(s, part, key, send) {
     switch (part) {
       case "root":
@@ -400,12 +428,13 @@ export function createDateInput(init) {
     }
   }
 
-  /** @param {DateState} s */
+  /** @param {DateState} s @param {string} part @param {Send} send */
   function children(s, part, send) {
     if (part === "toggle") return [iconSlot("calendar-blank")];
     if (part === "clear") return [iconSlot("x")];
     if (part === "error") return errorChildren(s.error);
     if (part !== "pop") return undefined;
+    /** @type {VNode[]} */
     const kids = [{
       tag: "div", key: "calendar",
       attrs: { "data-cherrie-part": "calendar", ...calAttrs(s.cal) },

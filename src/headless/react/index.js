@@ -16,6 +16,7 @@ import { privateShared } from "../core/machine.js";
 /** @typedef {import("../core/contract").PropBundle} PropBundle */
 /** @typedef {import("../core/contract").VNode} VNode */
 /** @typedef {import("../core/contract").Ref} Ref */
+/** @typedef {ReturnType<typeof createInstance>} Inst */
 
 const h = React.createElement;
 const REACT_MAJOR = parseInt(React.version, 10) || 18;
@@ -42,6 +43,7 @@ const PROP_NAME = {
     inert 는 React 19 부터 참·거짓 prop 이다. React 18 은 모르는 속성이라 true 를 주면 경고하고, ""를 주면 inert="" 로 적는다 */
 const BOOL_PROPS = new Set(["hidden", "disabled", "readOnly", "open", "autoFocus", "checked", "multiple", "required", "selected", "noValidate", ...(REACT_MAJOR >= 19 ? ["inert"] : [])]);
 /** 표준 이벤트 이름 → React prop. React 는 onFocus·onBlur 를 focusin·focusout 으로, onChange 를 input 으로 위임한다 */
+/** @type {Record<string, string>} */
 const EVENT_PROP = {
   click: "onClick", keydown: "onKeyDown", pointerdown: "onPointerDown", mousedown: "onMouseDown", mousemove: "onMouseMove",
   focusin: "onFocus", focusout: "onBlur", input: "onChange",
@@ -56,6 +58,7 @@ const NATIVE_EVENTS = ["toggle", "cancel", "close", "change"];
  * 거품이 없는 focus·blur. React 의 onFocus·onBlur 는 focusin·focusout 처럼 자손에서도 오므로 그 요소 자신의 것만 코어에 넘긴다.
  * 같은 부위가 focusin 과 focus 를 함께 내면 한 prop 에서 차례로 부른다. 계약 변경(0.2 7단계 input)
  */
+/** @type {Record<string, string>} */
 const SELF_ONLY = { focus: "onFocus", blur: "onBlur" };
 
 const camel = k => (k.startsWith("--") ? k : k.replace(/-([a-z])/g, (_, c) => c.toUpperCase()));
@@ -112,7 +115,13 @@ function neutral(e) {
 
 /* ── 이벤트 처리기와 VNode ─────────────────────────────────────── */
 
-/** 표준 이름의 처리기 묶음 → React prop. 작성자 처리기를 먼저 부르고, 작성자가 기본 동작을 막았으면 코어 처리기는 부르지 않는다 */
+/**
+ * 표준 이름의 처리기 묶음 → React prop. 작성자 처리기를 먼저 부르고, 작성자가 기본 동작을 막았으면 코어 처리기는 부르지 않는다
+ * @param {Inst} inst
+ * @param {PropBundle["on"] | undefined} on
+ * @param {Record<string, unknown> | null | undefined} user
+ * @param {Array<import("../core/contract").EventName> | undefined} [capture]
+ */
 function eventProps(inst, on, user, capture) {
   /** @type {Record<string, Function>} */
   const out = {};
@@ -121,7 +130,7 @@ function eventProps(inst, on, user, capture) {
   Object.entries(on || {}).forEach(([name, fn]) => {
     const base = EVENT_PROP[name] || SELF_ONLY[name];
     // 잡기 단계(PropBundle.capture)는 onSubmitCapture 꼴. 계약 변경(0.2 7단계 input)
-    const prop = base && capture && capture.includes(name) ? `${base}Capture` : base;
+    const prop = base && capture && capture.includes(/** @type {import("../core/contract").EventName} */ (name)) ? `${base}Capture` : base;
     if (!prop || !fn) return;
     const self = !EVENT_PROP[name];
     (core[prop] = core[prop] || []).push(e => { if (!self || e.target === e.currentTarget) fn(neutral(e), infoOf(inst, e, e.currentTarget)); });
@@ -200,16 +209,17 @@ export function createComponent(spec, opts = {}) {
   const display = opts.displayName || pascal(spec.name);
   // 모음 부위 → 그 항목마다 만들어 넣는 부위들(generate.each). 계약 변경(0.2 7단계 input)
   /** @type {Record<string, string[]>} */
+  /** @type {Record<string, string[]>} */
   const EACH = {};
   Object.entries(spec.parts).forEach(([n, ps]) => { if (ps.generate && ps.generate.each) (EACH[ps.generate.each] = EACH[ps.generate.each] || []).push(n); });
   /**
    * 항목 하나(key)의 만들어 넣는 부위들을 그 항목 요소 바로 뒤에 그린다. React 는 조상(closest)에 끼워 넣지 못하므로
    * 바닐라의 자리(항목을 감싼 묶음 끝)가 아니라 항목 뒤다. 묶음 안에서 항목이 마지막이면 같은 자리다
    */
-  const eachNodes = (inst, part, key) => (EACH[part] || []).map(name => {
+  const eachNodes = (/** @type {Inst} */ inst, /** @type {string} */ part, /** @type {string} */ key) => (EACH[part] || []).map(name => {
     const b = inst.machine.props(name, key);
     if (!b) return null;
-    const g = spec.parts[name].generate;
+    const g = /** @type {import("../core/contract").GenerateSpec} */ (spec.parts[name].generate);
     const vn = { tag: g.tag || "div", key: `${name}:${key}`, attrs: { "data-cherrie-part": name, ...b.attrs }, style: b.style, on: b.on, children: inst.machine.children(name, key) };
     return renderVNode(inst, vn, 0);
   }).filter(Boolean);
@@ -324,7 +334,7 @@ export function createComponent(spec, opts = {}) {
     if (s || userStyle) out.style = { ...(userStyle || {}), ...(s || {}) };
     const kids = m.children(names[0]);
     const Tag = as || main.tag || (main.generate && main.generate.tag) || "div";
-    const el = kids !== undefined ? h(Tag, out, ...kids.map((c, i) => renderVNode(inst, c, i))) : h(Tag, out, children);
+    const el = kids !== undefined ? h(Tag, out, ...kids.map((/** @type {VNode | string} */ c, /** @type {number} */ i) => renderVNode(inst, c, i))) : h(Tag, out, children);
     const extra = main.many ? eachNodes(inst, names[0], key) : [];
     return extra.length ? h(React.Fragment, null, el, ...extra) : el;
   }

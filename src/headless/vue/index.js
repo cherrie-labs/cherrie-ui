@@ -11,6 +11,9 @@ import { keepAuthorTrue } from "../dom/attr-merge.js";
 import { privateShared } from "../core/machine.js";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
+/** @typedef {import("../core/contract").PropBundle} PropBundle */
+/** @typedef {import("../core/contract").VNode} VNode */
+/** @typedef {ReturnType<typeof createInstance>} Inst */
 
 const SHARED = Symbol("cherrie-shared");
 const defaultShared = { shared: privateShared(), idPrefix: "" };
@@ -68,14 +71,20 @@ export function specProps(spec, attrs) {
   });
 }
 
-/** 표준 이벤트 이름의 처리기 → Vue on<이름>. 작성자 처리기를 먼저 부르고, 작성자가 기본 동작을 막았으면 코어 처리기는 건너뛴다 */
+/**
+ * 표준 이벤트 이름의 처리기 → Vue on<이름>. 작성자 처리기를 먼저 부르고, 작성자가 기본 동작을 막았으면 코어 처리기는 건너뛴다
+ * @param {Inst} inst
+ * @param {PropBundle["on"] | undefined} on
+ * @param {Record<string, unknown> | null | undefined} user
+ * @param {Array<import("../core/contract").EventName> | undefined} [capture]
+ */
 function eventProps(inst, on, user, capture) {
   /** @type {Record<string, Function>} */
   const out = {};
   Object.entries(on || {}).forEach(([name, fn]) => {
     // 잡기 단계(PropBundle.capture)는 Vue 의 onSubmitCapture 꼴(React 연결 층과 같다). 계약 변경(0.2 7단계 input)
     const base = `on${name[0].toUpperCase()}${name.slice(1)}`;
-    const prop = capture && capture.includes(name) ? `${base}Capture` : base;
+    const prop = capture && capture.includes(/** @type {import("../core/contract").EventName} */ (name)) ? `${base}Capture` : base;
     const mine = user && user[prop];
     out[prop] = e => {
       if (typeof mine === "function") mine(e);
@@ -111,12 +120,13 @@ export function createComponent(spec, opts = {}) {
   const display = opts.displayName || pascal(spec.name);
   // 모음 부위 → 그 항목마다 만들어 넣는 부위들(generate.each). 항목 요소 바로 뒤에 그린다(React 연결 층과 같다). 계약 변경(0.2 7단계 input)
   /** @type {Record<string, string[]>} */
+  /** @type {Record<string, string[]>} */
   const EACH = {};
   Object.entries(spec.parts).forEach(([n, ps]) => { if (ps.generate && ps.generate.each) (EACH[ps.generate.each] = EACH[ps.generate.each] || []).push(n); });
-  const eachNodes = (inst, part, key) => (EACH[part] || []).map(name => {
+  const eachNodes = (/** @type {Inst} */ inst, /** @type {string} */ part, /** @type {string} */ key) => (EACH[part] || []).map(name => {
     const b = inst.machine.props(name, key);
     if (!b) return null;
-    const g = spec.parts[name].generate;
+    const g = /** @type {import("../core/contract").GenerateSpec} */ (spec.parts[name].generate);
     return renderVNode(inst, { tag: g.tag || "div", key: `${name}:${key}`, attrs: { "data-cherrie-part": name, ...b.attrs }, style: b.style, on: b.on, children: inst.machine.children(name, key) }, 0);
   }).filter(Boolean);
 
@@ -187,7 +197,7 @@ export function createComponent(spec, opts = {}) {
         if (Object.keys(merged.style).length || userStyle) out.style = [userStyle, merged.style];
         const tag = props.as || main.tag || (main.generate && main.generate.tag) || "div";
         const kids = inst.machine.children(names[0]);
-        const el = kids !== undefined ? h(tag, out, kids.map((c, i) => renderVNode(inst, c, i))) : h(tag, out, slots.default ? slots.default() : undefined);
+        const el = kids !== undefined ? h(tag, out, kids.map((/** @type {VNode | string} */ c, /** @type {number} */ i) => renderVNode(inst, c, i))) : h(tag, out, slots.default ? slots.default() : undefined);
         const extra = main.many ? eachNodes(inst, names[0], key) : [];
         return extra.length ? [el, ...extra] : el;
       };

@@ -152,7 +152,11 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     return out;
   }
 
-  /** 모음 부위의 항목 하나를 읽는다 */
+  /**
+   * 모음 부위의 항목 하나를 읽는다
+   * @param {string} part
+   * @param {Element} el
+   */
   function readItem(part, el) {
     const ps = parts[part];
     /** @type {Record<string, unknown>} */
@@ -166,6 +170,11 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   }
 
   /** live 모음 부위를 이 사건에서 다시 읽는다(전부 또는 대상과 그 묶음만, dom/live.js) */
+  /**
+   * @param {string} part
+   * @param {string} type
+   * @param {Node | null} target
+   */
   function readLive(part, type, target) {
     const ps = parts[part];
     return liveItems(ps, type, manyEls(part), target, el => readItem(part, el),
@@ -423,7 +432,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     const capture = [];
     bundles.forEach(b => {
       if (!b) return;
-      (b.capture || []).forEach(n => { if (!capture.includes(n)) capture.push(n); });
+      (b.capture || []).forEach((/** @type {string} */ n) => { if (!capture.includes(n)) capture.push(n); });
       // 한 요소를 맡은 여러 부위의 같은 속성: 나중 부위가 이기고, aria-invalid 는 한 쪽이라도 "true" 면 "true"(attr-merge.js)
       Object.entries(b.attrs || {}).forEach(([k, v]) => { if (v !== undefined) attrs[k] = stackAttr(k, attrs[k], v); });
       Object.assign(style, b.style || {});
@@ -492,11 +501,11 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       const fresh = inst.machine.takeEffects();
       const again = new Set(fresh.filter(f => f.type === "emit").map(f => f.name));
       const fx = seeded.filter(f => f.type !== "emit" || !again.has(f.name)).concat(fresh);
-      const sig = f => JSON.stringify([f.name, f.detail === undefined ? null : f.detail]);
+      const sig = (/** @type {any} */ f) => JSON.stringify([f.name, f.detail === undefined ? null : f.detail]);
       const seen = inst.connectEmits;
       inst.connectEmits = fx.filter(f => f.type === "emit").map(sig);
       inst.waiting = inst.waiting.concat(seen ? fx.filter(f => f.type !== "emit" || !seen.includes(sig(f))) : fx);
-      inst.markDirty();
+      /** @type {{ markDirty(): void }} */ (/** @type {unknown} */ (inst)).markDirty();
       return off;
     },
     /** @returns {Element | null} */
@@ -529,7 +538,7 @@ export function infoOf(inst, e, el) {
   // 이벤트 처리 직전에 다시 읽는 모음 부위(PartSpec.live)와 대상이 든 항목의 열쇠. 계약 변경(0.2 7단계 input)
   /** @type {Record<string, any[]> | undefined} */
   let items;
-  Object.entries(inst.spec.parts).forEach(([name, ps]) => { if (ps.many && ps.live) (items = items || {})[name] = inst.readLive(name, e.type, target); });
+  Object.entries(inst.spec.parts).forEach(([name, ps]) => { if (ps.many && ps.live) (items = items || /** @type {Record<string, any[]>} */ ({}))[name] = inst.readLive(name, e.type, target); });
   let targetKey;
   for (let n = target; !targetKey && n && n.nodeType === 1; n = n.parentElement) {
     for (const [name, m] of inst.many) for (const [k, v] of m) if (v === n && inst.spec.parts[name].many) targetKey = k;

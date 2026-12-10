@@ -356,8 +356,8 @@ export interface PartSpec {
  * 상태 모양은 부품마다 다르므로, 연결 층이 부품 이름 없이 값을 읽고 바꾸도록 코어가 읽기·바꾸기를 함께 낸다.
  */
 export interface ControlSpec<S = any> {
-  /** 값의 꼴. 생성기가 타입을 쓸 때 읽는다(boolean → open: boolean, string → value: string | null). 동작에는 쓰지 않는다 */
-  type?: "boolean" | "string" | "number";
+  /** 값의 꼴. 생성기가 타입을 쓸 때 읽는다(boolean → open: boolean, string → value: string | null, unknown → 생성기가 따로 정한 꼴). 동작에는 쓰지 않는다 */
+  type?: "boolean" | "string" | "number" | "unknown";
   /** number 값이 비어(null) 있을 수 있나. 없으면 있다고 본다(NumberInput 의 빈칸). false 면 생성기가 number 만 쓴다(Slider). 동작에는 쓰지 않는다 */
   nullable?: boolean;
   /** 지금 상태에서 그 값. normalize 를 거친 꼴로 돌려준다(같은 값이면 같다: 배열은 칸마다, 그 밖은 Object.is) */

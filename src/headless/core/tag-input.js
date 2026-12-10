@@ -13,6 +13,9 @@ import { toSuggestion, suggestView, suggestChildren, suggestionId, resultText } 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
 /** @typedef {import("./contract").VNode} VNode */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").PropBundle} PropBundle */
 /** @typedef {import("./tag-input-listbox.js").Suggestion} Suggestion */
 
 /**
@@ -37,7 +40,9 @@ import { toSuggestion, suggestView, suggestChildren, suggestionId, resultText } 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SPLIT = /[,\n;]+/;
 const EMPTY_TEXT = "추천할 항목이 없습니다";
+/** @param {unknown} t */
 const clean = t => String(t == null ? "" : t).replace(/\s+/g, " ").trim();
+/** @param {string[]} a @param {string[]} b */
 const sameList = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 
 /**
@@ -58,10 +63,11 @@ function withTags(s, tags) {
  * 틀린 태그를 값에서 빼면, 부모가 준 값([“nope”])과 코어의 값([])이 늘 달라 그릴 때마다 다시 맞추게 된다(무한 갱신).
  * 폼 값(숨은 칸)·change 의 values·getValue 는 옛 스크립트처럼 맞는 태그만이다. 계약 변경(0.2 7단계 input)
  */
+/** @param {unknown} v @returns {string[]} */
 function normalizeValue(v) {
   const arr = v == null ? [] : Array.isArray(v) ? v : [v];
   // 이미 고른 꼴이면 같은 배열(부모가 받은 배열을 그대로 돌려줄 때 === 로 같다)
-  if (arr.every(x => typeof x === "string" && x === clean(x) && x)) return arr;
+  if (arr.every(x => typeof x === "string" && x === clean(x) && x)) return /** @type {string[]} */ (arr);
   return arr.map(clean).filter(Boolean);
 }
 
@@ -153,6 +159,7 @@ export function createTagInput(init) {
   const listId = `${base}-list`;
   const max = Math.max(0, Math.floor(Number(o.max) || 0));
   const kind = /** @type {string} */ (o.validate || "");
+  /** @type {RegExp | null} */
   let pattern = null;
   try { pattern = o.pattern ? new RegExp(/** @type {string} */ (o.pattern)) : null; } catch { pattern = null; }
   const invalidText = /** @type {string} */ (o.invalidText || "");
@@ -179,8 +186,10 @@ export function createTagInput(init) {
     describedBy: /** @type {string} */ (o.describedBy || "")
   };
 
+  /** @param {TagState} s */
   const inactive = s => s.disabled || s.readOnly;
 
+  /** @param {TagState} s @param {string} text @returns {string} */
   function check(s, text) {
     if (s.validator) { const c = s.validator(text); if (c) return String(c); }
     if (kind === "email" && !EMAIL.test(text)) return invalidText || `“${text}”${josa(text, "은/는")} 이메일 주소 형식이 아닙니다. name@example.com 처럼 입력해 주세요.`;
@@ -188,6 +197,7 @@ export function createTagInput(init) {
     return "";
   }
 
+  /** @param {TagState} s @param {Effect[]} fx */
   function changed(s, fx) {
     fx.push({
       type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`,
@@ -197,6 +207,7 @@ export function createTagInput(init) {
   }
 
   /** 글 조각 여럿을 태그로. 중복·상한에 걸린 조각은 건너뛰고 안내(흔들림)만 남긴다 */
+  /** @param {TagState} s @param {unknown[]} parts @param {boolean} fromList @param {Effect[]} fx */
   function addMany(s, parts, fromList, fx) {
     let skipped = "";
     let tags = s.tags;
@@ -212,6 +223,7 @@ export function createTagInput(init) {
     return tags !== s.tags ? changed(next, fx) : next;
   }
 
+  /** @param {TagState} s @param {number} i @param {Effect[]} fx */
   function removeAt(s, i, fx) {
     const t = s.tags[i];
     if (!t) return s;
@@ -222,15 +234,18 @@ export function createTagInput(init) {
   }
 
   /* ── 제안 목록 ── */
+  /** @param {TagState} s */
   const view = s => suggestView(s.suggestions, s.text, s.tags.map(t => t.text));
 
   /** 목록을 다시 그린 것으로 친다: 강조를 지우고 결과 수를 알린다(옛 목록 상자의 render) */
+  /** @param {TagState} s @param {Effect[]} fx @returns {TagState} */
   function rerender(s, fx) {
     if (!s.open) return s;
     fx.push({ type: "announce", target: ref("live"), text: resultText(view(s).items.length, EMPTY_TEXT) });
     return s.active === -1 ? s : { ...s, active: -1 };
   }
 
+  /** @param {TagState} s @param {Effect[]} fx */
   function openList(s, fx) {
     if (!s.hasList || s.open) return s;
     const next = rerender({ ...s, open: true }, fx);
@@ -239,12 +254,14 @@ export function createTagInput(init) {
     return next;
   }
 
+  /** @param {TagState} s @param {Effect[]} fx */
   function closeList(s, fx) {
     if (!s.open) return s;
     fx.push({ type: "hide-popover", target: ref("listbox") });
     return { ...s, open: false, active: -1 };
   }
 
+  /** @param {TagState} s @param {number} i @param {Effect[]} fx @param {boolean} [scroll] */
   function setActive(s, i, fx, scroll) {
     const rows = view(s).rows;
     const next = i < 0 || !rows[i] ? -1 : i;
@@ -254,6 +271,7 @@ export function createTagInput(init) {
     return next === s.active ? s : { ...s, active: next };
   }
 
+  /** @param {TagState} s @param {number} i @param {Effect[]} fx */
   function choose(s, i, fx) {
     const row = view(s).rows[i];
     if (!row) return s;
@@ -261,6 +279,7 @@ export function createTagInput(init) {
   }
 
   /** 입력 칸의 글자를 받는다. 조합 중이 아니면 쉼표 앞 조각을 태그로 만들고, 제안 목록을 여닫는다 */
+  /** @param {TagState} s @param {string} value @param {Effect[]} fx */
   function takeText(s, value, fx) {
     let next = { ...s, text: value, transient: "" };
     if (value.includes(",") && !next.composing) {
@@ -273,12 +292,13 @@ export function createTagInput(init) {
     return closeList(next, fx);
   }
 
+  /** @param {TagState} s @param {Effect[]} fx */
   function commit(s, fx) {
     if (!clean(s.text)) return s.text ? { ...s, text: "" } : s;
     return { ...addMany(s, [s.text], false, fx), text: "" };
   }
 
-  /** @param {TagState} s */
+  /** @param {TagState} s @param {MachineEvent} e @param {Effect[]} fx @returns {TagState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "$mount":
@@ -385,7 +405,7 @@ export function createTagInput(init) {
     }
   }
 
-  /** @param {TagState} s */
+  /** @param {TagState} s @param {string} part @param {string | undefined} key @param {(e: MachineEvent) => void} send @returns {PropBundle | null} */
   function props(s, part, key, send) {
     const bad = s.tags.filter(t => t.error);
     const message = s.transient || (bad.length ? (bad.length > 1 ? `${bad[0].error} 외 ${bad.length - 1}개도 지우거나 고쳐 주세요.` : bad[0].error) : "");
@@ -481,7 +501,7 @@ export function createTagInput(init) {
     }
   }
 
-  /** @param {TagState} s */
+  /** @param {TagState} s @param {string} part @param {(e: MachineEvent) => void} send @returns {Array<VNode | string> | undefined} */
   function children(s, part, send) {
     if (part === "tags") {
       return s.tags.map((t, i) => ({

@@ -15,8 +15,11 @@ import { example, showISO, dateProblem, calOptions, popMousedown, composing, DAT
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
 /** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {(e: MachineEvent) => void} Send */
 
 /** 빠른 범위. ws 는 한 주의 시작 요일(0 일, 1 월) */
+/** @type {Record<string, { label: string, at: (t: Date, ws: number) => Date[] }>} */
 const PRESETS = {
   today: { label: "오늘", at: t => [t, t] },
   last7: { label: "지난 7일", at: t => [U.addDays(t, -6), t] },
@@ -55,14 +58,18 @@ const REQUIRED_MSG = "기간을 입력해 주세요.";
  * }} RangeState
  */
 
-const days = (a, b) => Math.round((/** @type {any} */ (U.parseISO(b)) - /** @type {any} */ (U.parseISO(a))) / 86400000) + 1;
-const rangeValue = s => (s.start || s.end ? `${s.start}/${s.end}` : "");
-const off = s => s.disabled || s.readOnly;
+const days = (/** @type {string} */ a, /** @type {string} */ b) => Math.round((/** @type {any} */ (U.parseISO(b)) - /** @type {any} */ (U.parseISO(a))) / 86400000) + 1;
+const rangeValue = (/** @type {RangeState} */ s) => (s.start || s.end ? `${s.start}/${s.end}` : "");
+const off = (/** @type {RangeState} */ s) => s.disabled || s.readOnly;
 
-/** 확정(옛 commit): 두 칸의 글자를 읽는다. 오류면 { error }, 아니면 { start, end } */
+/**
+ * 확정(옛 commit): 두 칸의 글자를 읽는다. 오류면 { error }, 아니면 { start, end }
+ * @param {RangeState} s
+ * @returns {{ error: string, start?: undefined, end?: undefined } | { error?: undefined, start: string, end: string }}
+ */
 function readTexts(s) {
   const rs = U.parseDateText(s.startText), re = U.parseDateText(s.endText);
-  const bad = (r, who) => {
+  const bad = (/** @type {ReturnType<typeof U.parseDateText>} */ r, /** @type {string} */ who) => {
     if ("error" in r) return who + (r.error === "invalid" ? "이 없는 날짜입니다. 월과 일을 확인해 주세요." : ` 형식이 맞지 않습니다. ${example(s.format)} 꼴로 입력해 주세요.`);
     if ("date" in r) return dateProblem(s, U.toISO(r.date));
     return "";
@@ -90,6 +97,7 @@ const CONTROLS = {
   }
 };
 
+/** @type {import("./contract").GenerateSpec} */
 const INPUT_GEN = { tag: "input", near: "box", where: "append" };
 
 /** @type {ComponentSpec} */
@@ -113,7 +121,7 @@ export const dateRangeInput = {
     error: ERROR_PART
   },
   options: {
-    ...DATE_OPTIONS,
+    ...(/** @type {Record<string, import("./contract").ReadSpec>} */ (DATE_OPTIONS)),
     start: { attr: "data-start" },
     end: { attr: "data-end" },
     nameStart: { attr: "data-name-start" },
@@ -159,13 +167,14 @@ export function createDateRangeInput(init) {
   base.cal = calInit({ ...calOptions(base), mode: "range", today: base.today }, calUid(init));
   const initial = { ...base, startText: showISO(si, base.format), endText: showISO(ei, base.format) };
 
+  /** @param {Effect[]} fx @param {RangeState} s */
   function emitChange(fx, s) {
     fx.push({ type: "emit", target: ref("hiddenStart"), name: "change", native: true });
     const detail = { start: s.start, end: s.end };
     fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail });
   }
 
-  /** 오류 문장을 바꾼다. 두 칸 모두 틀림으로 걸고, 새로 보일 때 칸 틀을 흔든다 */
+  /** 오류 문장을 바꾼다. 두 칸 모두 틀림으로 걸고, 새로 보일 때 칸 틀을 흔든다 @param {RangeState} prev @param {RangeState} next @param {Effect[]} fx */
   function withError(prev, next, fx) {
     if (next.error === prev.error && prev.errorMade === next.errorMade) return next;
     fx.push({ type: "validity", target: ref("start"), message: next.error });
@@ -174,7 +183,7 @@ export function createDateRangeInput(init) {
     return next.error ? { ...next, errorMade: true } : next;
   }
 
-  /** 값을 정한다(옛 setValue). 끝이 시작보다 앞이면 바꾸고 알린다 */
+  /** 값을 정한다(옛 setValue). 끝이 시작보다 앞이면 바꾸고 알린다 @param {RangeState} s @param {string} a @param {string} b @param {boolean} notify @param {Effect[]} fx */
   function setRange(s, a, b, notify, fx) {
     let swapped = false;
     if (a && b && b < a) { [a, b] = [b, a]; swapped = true; }
@@ -186,6 +195,7 @@ export function createDateRangeInput(init) {
     return next;
   }
 
+  /** @param {RangeState} s @param {Effect[]} fx */
   function commit(s, fx) {
     const r = readTexts(s);
     if (r.error) {
@@ -199,7 +209,7 @@ export function createDateRangeInput(init) {
     return next;
   }
 
-  /** 빠른 범위 하나의 [시작, 끝]. 범위(min·max) 안으로 자르고, 통째로 밖이면 null */
+  /** 빠른 범위 하나의 [시작, 끝]. 범위(min·max) 안으로 자르고, 통째로 밖이면 null @param {RangeState} s @param {string} key @returns {[string, string] | null} */
   function presetRange(s, key) {
     const r = PRESETS[key].at(/** @type {Date} */ (U.parseISO(s.today)), s.weekStart);
     const a = U.clampISO(U.toISO(r[0]), s.min, s.max), b = U.clampISO(U.toISO(r[1]), s.min, s.max);
@@ -208,8 +218,9 @@ export function createDateRangeInput(init) {
     return [a, b];
   }
   /** 빠른 범위 단추의 꺼짐·눌림(옛 markPresets). 열 때와 달력으로 기간을 마칠 때 다시 본다 */
+  /** @param {RangeState} s */
   function markPresets(s) {
-    const marks = {};
+    const marks = /** @type {RangeState["marks"]} */ ({});
     s.presets.forEach(k => {
       const r = presetRange(s, k);
       marks[k] = { off: !r, on: !!r && r[0] === s.start && r[1] === s.end };
@@ -217,12 +228,14 @@ export function createDateRangeInput(init) {
     return { ...s, marks };
   }
 
+  /** @param {{ start: string, end: string, fmt: "iso" | "long" }} st */
   function describe(st) {
     if (!st.start) return "시작일을 고르세요.";
     if (!st.end) return `${showISO(st.start, st.fmt)}부터. 종료일을 고르세요.`;
     return `${showISO(st.start, st.fmt)} ~ ${showISO(st.end, st.fmt)} · ${days(st.start, st.end)}일`;
   }
 
+  /** @param {RangeState} s @param {Effect[]} fx */
   function open(s, fx) {
     if (s.open) return s;
     const cal = calReset(calSetRange(calPatch(s.cal, { ...calOptions(s), months: s.wide ? 2 : 1 }), s.start, s.end));
@@ -234,6 +247,7 @@ export function createDateRangeInput(init) {
     return markPresets({ ...s, open: true, cal, layout: s.wide ? "wide" : "narrow", msg: describe({ start: "", end: "", fmt: s.format }), refocus: true });
   }
 
+  /** @param {RangeState} s @param {Effect[]} fx @param {boolean} focus */
   function close(s, fx, focus) {
     if (!s.open) return s;
     fx.push({ type: "hide-popover", target: ref(P) });
@@ -243,7 +257,7 @@ export function createDateRangeInput(init) {
     return { ...s, open: false, startText: showISO(s.start, s.format), endText: showISO(s.end, s.format) };
   }
 
-  /** @param {RangeState} s */
+  /** @param {RangeState} s @param {MachineEvent} e @param {Effect[]} fx @returns {RangeState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "$mount": {
@@ -265,7 +279,7 @@ export function createDateRangeInput(init) {
       case "key": {
         if (e.composing) return s;
         if (e.key === "Enter") return commit(s, fx);
-        if (e.key === "ArrowDown" && !off(s)) return open({ ...s, last: e.which }, fx);
+        if (e.key === "ArrowDown" && !off(s)) return open({ ...s, last: /** @type {"start" | "end"} */ (e.which) }, fx);
         return s;
       }
       case "escape":
@@ -277,7 +291,8 @@ export function createDateRangeInput(init) {
         fx.push({ type: "focus", target: ref("start") });
         return { ...setRange(s, "", "", true, fx), refocus: true };
       case "preset": {
-        const r = s.marks[e.key] && s.marks[e.key].off ? null : presetRange(s, e.key);
+        const key = /** @type {string} */ (e.key);
+        const r = s.marks[key] && s.marks[key].off ? null : presetRange(s, key);
         if (!r) return s;
         return close(setRange(s, r[0], r[1], true, fx), fx, true);
       }
@@ -307,7 +322,7 @@ export function createDateRangeInput(init) {
         return { ...next, startText: showISO(c.start, s.format), endText: "", refocus: true };
       }
       case "focusin":
-        return { ...s, touched: true, refocus: false, last: e.which || s.last };
+        return { ...s, touched: true, refocus: false, last: /** @type {"start" | "end" | undefined} */ (e.which) || s.last };
       case "focusout": {
         if (e.inside || s.refocus) return s;
         if (s.open) return close(s, fx, false);
@@ -328,7 +343,7 @@ export function createDateRangeInput(init) {
         return { ...next, startText: showISO(next.start, next.format), endText: showISO(next.end, next.format) };
       }
       case "set-state": {
-        const next = { ...s, ...e.patch };
+        const next = { ...s, .../** @type {Partial<RangeState>} */ (e.patch) };
         return off(next) ? close(next, fx, false) : next;
       }
       case "open":
@@ -352,7 +367,7 @@ export function createDateRangeInput(init) {
     }
   }
 
-  /** @param {RangeState} s */
+  /** @param {RangeState} s @param {"start" | "end"} which @param {Send} send */
   function field(s, which, send) {
     const text = which === "start" ? "시작일" : "종료일";
     return bundle({
@@ -378,7 +393,7 @@ export function createDateRangeInput(init) {
     });
   }
 
-  /** @param {RangeState} s */
+  /** @param {RangeState} s @param {string} part @param {string | undefined} key @param {Send} send */
   function props(s, part, key, send) {
     switch (part) {
       case "root":
@@ -430,7 +445,7 @@ export function createDateRangeInput(init) {
     }
   }
 
-  /** @param {RangeState} s */
+  /** @param {RangeState} s @param {string} part @param {Send} send */
   function children(s, part, send) {
     switch (part) {
       case "sep": return ["~"];

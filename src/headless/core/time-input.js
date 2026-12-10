@@ -11,6 +11,8 @@ import { ERROR_PART, errorProps, errorChildren, describedBy, invalidAttrs, ERROR
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
 
 /**
  * @typedef {{
@@ -25,13 +27,13 @@ import { ERROR_PART, errorProps, errorChildren, describedBy, invalidAttrs, ERROR
 const REQUIRED_MSG = "시각을 입력해 주세요.";
 
 /** 옛 hour12 표시: 속성이 있고 "false" 가 아니면 12시간 */
-const on12 = v => v !== undefined && v !== null && v !== false && v !== "false";
-const stepOf = v => { const n = parseInt(String(v ?? ""), 10); return n > 0 && n <= 120 ? n : 30; };
+const on12 = (/** @type {unknown} */ v) => v !== undefined && v !== null && v !== false && v !== "false";
+const stepOf = (/** @type {unknown} */ v) => { const n = parseInt(String(v ?? ""), 10); return n > 0 && n <= 120 ? n : 30; };
 
-const show = (s, hhmm) => { const t = parseHHMM(hhmm); return t ? formatTime(t, s.hour12) : ""; };
-const toMin = hhmm => { const t = /** @type {{h:number,m:number}} */ (parseHHMM(hhmm)); return t.h * 60 + t.m; };
+const show = (/** @type {TimeState} */ s, /** @type {string} */ hhmm) => { const t = parseHHMM(hhmm); return t ? formatTime(t, s.hour12) : ""; };
+const toMin = (/** @type {string} */ hhmm) => { const t = /** @type {{h:number,m:number}} */ (parseHHMM(hhmm)); return t.h * 60 + t.m; };
 
-/** 범위 밖이면 그 문장 */
+/** 범위 밖이면 그 문장 @param {TimeState} s @param {string} hhmm */
 function problem(s, hhmm) {
   if ((s.min && hhmm < s.min) || (s.max && hhmm > s.max)) {
     if (s.min && s.max) return `${show(s, s.min)}부터 ${show(s, s.max)}까지 고를 수 있습니다.`;
@@ -40,10 +42,11 @@ function problem(s, hhmm) {
   return "";
 }
 
-/** 목록의 시각들(분 단위 m, HH:MM, 보이는 글자) */
+/** 목록의 시각들(분 단위 m, HH:MM, 보이는 글자) @param {TimeState} s */
 function slots(s) {
   const from = s.min && parseHHMM(s.min) ? toMin(s.min) : 0;
   const to = s.max && parseHHMM(s.max) ? toMin(s.max) : 24 * 60 - 1;
+  /** @type {Array<{ m: number, hhmm: string, label: string }>} */
   const out = [];
   for (let m = Math.ceil(from / s.step) * s.step; m <= to; m += s.step) {
     const t = { h: Math.floor(m / 60), m: m % 60 };
@@ -52,7 +55,7 @@ function slots(s) {
   return out;
 }
 
-/** 이 시각 이상인 첫 칸(없으면 마지막) */
+/** 이 시각 이상인 첫 칸(없으면 마지막) @param {TimeState} s @param {string} hhmm */
 function nearest(s, hhmm) {
   const list = slots(s);
   if (!hhmm || !list.length) return -1;
@@ -61,6 +64,7 @@ function nearest(s, hhmm) {
 }
 
 /** 확정(옛 commit): 글자를 읽어 값을 정하거나 오류를 둔다. 이벤트를 낼지(notify)와 새 상태를 돌려준다. 효과는 없다(처리기가 미리 견줄 수 있게) */
+/** @param {TimeState} s */
 function settle(s) {
   const r = parseTimeText(s.text);
   if ("empty" in r) {
@@ -135,7 +139,7 @@ export function createTimeInput(init) {
   const listId = idFor(init, "time-list");
   const anchor = `--${idFor(init, "anchor")}`;
   const errId = idFor(init, "time-err");
-  const optionId = slot => `${listId}-${slot.m}`;
+  const optionId = (/** @type {{ m: number }} */ slot) => `${listId}-${slot.m}`;
 
   /** @type {TimeState} */
   const base = {
@@ -153,14 +157,18 @@ export function createTimeInput(init) {
   /** @type {TimeState} */
   const initial = { ...base, value, text: value || !typed ? show(base, value) : typed };
 
-  const inactive = s => s.disabled || s.readOnly;
+  const inactive = (/** @type {TimeState} */ s) => s.disabled || s.readOnly;
 
+  /** @param {Effect[]} fx @param {string} value */
   function emitChange(fx, value) {
     fx.push({ type: "emit", target: ref("hidden"), name: "change", native: true });
     fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value } });
   }
 
-  /** 오류 문장을 바꾼다. 새로 보일 때 칸 틀을 흔든다. 같은 문장을 입력 칸의 setCustomValidity 에도 건다 */
+  /**
+   * 오류 문장을 바꾼다. 새로 보일 때 칸 틀을 흔든다. 같은 문장을 입력 칸의 setCustomValidity 에도 건다
+   * @param {TimeState} prev @param {TimeState} next @param {Effect[]} fx
+   */
   function withError(prev, next, fx) {
     if (next.error === prev.error && prev.errorMade === next.errorMade) return next;
     fx.push({ type: "validity", target: ref("input"), message: next.error });
@@ -168,6 +176,7 @@ export function createTimeInput(init) {
     return next.error ? { ...next, errorMade: true } : next;
   }
 
+  /** @param {TimeState} s @param {Effect[]} fx */
   function commit(s, fx) {
     const { next, notify } = settle(s);
     const done = withError(s, next, fx);
@@ -175,13 +184,14 @@ export function createTimeInput(init) {
     return done;
   }
 
-  /** 값을 정한다(옛 set). 오류를 지운다 */
+  /** 값을 정한다(옛 set). 오류를 지운다 @param {TimeState} s @param {string} hhmm @param {boolean} notify @param {Effect[]} fx */
   function set(s, hhmm, notify, fx) {
     const next = withError(s, { ...s, value: hhmm, text: show(s, hhmm), error: "" }, fx);
     if (notify && hhmm !== s.value) emitChange(fx, hhmm);
     return next;
   }
 
+  /** @param {TimeState} s @param {number} i @param {boolean} scroll @param {Effect[]} fx */
   function setActive(s, i, scroll, fx) {
     const list = slots(s);
     const next = i < 0 || !list[i] ? -1 : i;
@@ -189,11 +199,13 @@ export function createTimeInput(init) {
     return next === s.active ? s : { ...s, active: next };
   }
 
+  /** @param {TimeState} s */
   function nowHHMM(s) {
     const n = toDateValue(s.now) || new Date();
     return toHHMM(n.getHours(), n.getMinutes());
   }
 
+  /** @param {TimeState} s @param {Effect[]} fx */
   function open(s, fx) {
     if (s.open) return s;
     const i = nearest(s, s.value || nowHHMM(s));
@@ -204,6 +216,7 @@ export function createTimeInput(init) {
     return { ...s, open: true, active: i };
   }
 
+  /** @param {TimeState} s @param {Effect[]} fx @param {boolean} focus */
   function close(s, fx, focus) {
     if (!s.open) return s;
     fx.push({ type: "hide-popover", target: ref("pop") });
@@ -211,19 +224,21 @@ export function createTimeInput(init) {
     return { ...s, open: false, active: -1 };
   }
 
+  /** @param {TimeState} s @param {number} i @param {Effect[]} fx */
   function pick(s, i, fx) {
     const slot = slots(s)[i];
     if (!slot) return s;
     return close(set(s, slot.hhmm, true, fx), fx, true);
   }
 
+  /** @param {TimeState} s @param {number} delta @param {Effect[]} fx */
   function move(s, delta, fx) {
     const n = slots(s).length;
     if (!n) return s;
     return setActive(s, Math.max(0, Math.min(n - 1, s.active + delta)), true, fx);
   }
 
-  /** @param {TimeState} s */
+  /** @param {TimeState} s @param {MachineEvent} e @param {Effect[]} fx @returns {TimeState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "input": {
@@ -290,7 +305,7 @@ export function createTimeInput(init) {
     }
   }
 
-  /** @param {TimeState} s */
+  /** @param {TimeState} s @param {string} part @param {string | undefined} key @param {(e: MachineEvent) => void} send */
   function props(s, part, key, send) {
     switch (part) {
       case "root":
@@ -361,7 +376,7 @@ export function createTimeInput(init) {
     }
   }
 
-  /** @param {TimeState} s */
+  /** @param {TimeState} s @param {string} part @param {(e: MachineEvent) => void} send */
   function children(s, part, send) {
     if (part === "toggle") return [iconSlot("clock")];
     if (part === "error") return errorChildren(s.error);
@@ -373,7 +388,7 @@ export function createTimeInput(init) {
       key: "list",
       attrs: { id: listId, role: "listbox", "aria-label": name, "data-cherrie-part": "list" },
       // 목록을 눌러도 입력 칸의 초점을 지킨다
-      on: { mousedown: ev => ev.preventDefault() },
+      on: { mousedown: (/** @type {import("./contract").NeutralEvent} */ ev) => ev.preventDefault() },
       children: list.map((slot, i) => ({
         tag: "li",
         key: slot.hhmm,

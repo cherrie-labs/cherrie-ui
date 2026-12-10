@@ -28,7 +28,10 @@ export function errorProps(id, message, made) {
   return bundle({ id, hidden: flag(!message), "data-cherrie-part": "error" });
 }
 
-/** 오류 칸의 안: 경고 아이콘 자리 + 문장 */
+/**
+ * 오류 칸의 안: 경고 아이콘 자리 + 문장
+ * @param {string | null | undefined} message
+ */
 export function errorChildren(message) {
   return [iconSlot("warning-circle", null, "error-icon"), { tag: "span", key: "text", attrs: { "data-cherrie-part": "error-text" }, children: [message || ""] }];
 }
@@ -45,5 +48,8 @@ export function describedBy(raw, id, on) {
   return ids.length ? ids.join(" ") : null;
 }
 
-/** 틀린 칸의 상태 속성: aria-invalid 와 data-invalid 를 함께 바꾼다 */
+/**
+ * 틀린 칸의 상태 속성: aria-invalid 와 data-invalid 를 함께 바꾼다
+ * @param {unknown} on
+ */
 export const invalidAttrs = on => ({ "aria-invalid": ariaBool(on), "data-invalid": flag(on) });

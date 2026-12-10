@@ -11,6 +11,9 @@ import * as U from "./date.js";
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").VNode} VNode */
 /** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").NeutralEvent} NeutralEvent */
+/** @typedef {(e: MachineEvent) => void} Send */
 
 /** 초점 받을 날·고르기 판의 단추를 부르는 열쇠(속성 선택자) */
 export const DAY_FOCUS = '[data-cherrie-part="day"][tabindex="0"]';
@@ -25,7 +28,7 @@ const GHOST = '[data-cherrie-part="ghost"]';
  *   name: string, nameStart: string, nameEnd: string, today: string, live: boolean, uid: string,
  *   view: "days" | "months" | "years", value: string, start: string, end: string, hover: string, focus: string,
  *   vy: number, vm: number, py: number, ys: number,
- *   dir: string | null, drawn: boolean, ghost: { n: number, dir: string, snap: any } | null, seq: number,
+ *   dir: string | null, drawn: boolean, ghost: { n: number, dir: string, snap: Cal } | null, seq: number,
  * }} Cal
  */
 
@@ -34,24 +37,35 @@ const GHOST = '[data-cherrie-part="ghost"]';
  * 서버 그림과 이름이 같아야 하는 연결 층(React)은 idBase 를 준다
  */
 let calSeq = 0;
+/** @param {{ idBase?: string }} init */
 export const calUid = init => (init.idBase ? `${init.idBase}-cal` : `cherrie-cal-${++calSeq}`);
 
-/** 날마다 표시 지도: 날짜 꼴이 맞는 열쇠만 */
+/**
+ * 날마다 표시 지도: 날짜 꼴이 맞는 열쇠만
+ * @param {Record<string, any>} map
+ */
 function cleanMarks(map) {
+  /** @type {Record<string, any>} */
   const out = {};
   Object.keys(map || {}).forEach(k => { if (U.parseISO(k)) out[k] = map[k]; });
   return out;
 }
 
-/** 깨진 JSON 은 무시한다(옛 스크립트와 같다) */
+/**
+ * 깨진 JSON 은 무시한다(옛 스크립트와 같다)
+ * @param {unknown} raw
+ * @returns {Record<string, any>}
+ */
 function parseMarks(raw) {
   if (!raw) return {};
-  if (typeof raw === "object") return raw;
+  if (typeof raw === "object") return /** @type {Record<string, any>} */ (raw);
   try { return JSON.parse(String(raw)); } catch { return {}; }
 }
 
 /**
  * 달력 상태 하나. o 는 옵션(옛 mount 의 opts 와 같은 이름)
+ * @param {Record<string, any>} o
+ * @param {string} uid
  * @returns {Cal}
  */
 export function calInit(o, uid) {
@@ -85,26 +99,32 @@ export function calInit(o, uid) {
 export const calLive = (c, today) => (c.live && c.today === today ? c : { ...c, live: true, today });
 
 /* ── 판정 ── */
+/** @param {Cal} c @param {string} iso */
 export function calDisabled(c, iso) {
   if ((c.min && iso < c.min) || (c.max && iso > c.max)) return true;
   const d = U.parseISO(iso);
   if (c.weekends && d && (d.getDay() === 0 || d.getDay() === 6)) return true;
   return !!(c.isDisabled && d && c.isDisabled(d, iso));
 }
+/** @param {Cal} c */
 const isRange = c => c.mode === "range";
+/** @param {Cal} c @param {Date} d */
 const inView = (c, d) => {
   const idx = (d.getFullYear() - c.vy) * 12 + d.getMonth() - c.vm;
   return idx >= 0 && idx < c.months;
 };
+/** @param {Cal} c @param {Date} d @returns {Cal} */
 const withView = (c, d) => ({ ...c, vy: d.getFullYear(), vm: d.getMonth() });
+/** @param {Cal} c @param {Date} d @returns {Date} */
 function clampFocus(c, d) {
   const iso = U.toISO(d);
   const x = U.clampISO(iso, c.min, c.max);
-  return x === iso ? d : U.parseISO(x);
+  return x === iso ? d : /** @type {Date} */ (U.parseISO(x));
 }
+/** @param {Cal} c @returns {Cal} */
 function initFocus(c) {
   const base = c.value || c.start || c.focus || (c.month ? `${c.month}-01` : c.today);
-  const raw = U.parseISO(base) || U.parseISO(c.today);
+  const raw = /** @type {Date} */ (U.parseISO(base) || U.parseISO(c.today));
   let d = clampFocus(c, raw);
   // 시작 날이 꺼져 있으면 가까운 앞날 중 고를 수 있는 날로. 62일 안에 없으면 처음 날(이번 달)에 둔다
   let found = !calDisabled(c, U.toISO(d));
@@ -121,7 +141,8 @@ function initFocus(c) {
 /**
  * 판을 다시 그린다. dir: "next" | "prev" | "none" 이면 들어오는 움직임, null 이면 움직임 없음.
  * 옆으로 넘길 때(next·prev)는 이전 판을 나가는 판(ghost)으로 남겨 반대로 내보낸다
- * @param {Cal} prev 넘기기 전 상태 @param {Cal} c 넘긴 뒤 상태 @param {Effect[]} fx @param {string} part 달력을 그린 부위
+ * @param {Cal} prev 넘기기 전 상태 @param {Cal} c 넘긴 뒤 상태 @param {string | null} dir @param {Effect[]} fx @param {string} part 달력을 그린 부위
+ * @returns {Cal}
  */
 function redraw(prev, c, dir, fx, part) {
   let next = { ...c, drawn: true };
@@ -137,13 +158,16 @@ function redraw(prev, c, dir, fx, part) {
   return next;
 }
 
+/** @param {Effect[]} fx @param {string} part */
 const focusDay = (fx, part) => fx.push({ type: "focus", target: ref(part, DAY_FOCUS) });
+/** @param {Effect[]} fx @param {string} part */
 function focusPick(fx, part) {
   const first = ref(part, '[data-cherrie-part="pick"]');
   fx.push({ type: "focus-initial", strategies: [{ match: "ref", ref: ref(part, '[data-cherrie-part="pick"][aria-pressed="true"]') }, { match: "ref", ref: first }], fallback: first });
 }
 
-/** 바뀐 값의 알림 내용(옛 cherrie-calendar:change 의 detail) */
+/** 바뀐 값의 알림 내용(옛 cherrie-calendar:change 의 detail)
+ * @param {Cal} c */
 export function calDetail(c) {
   return isRange(c) ? { start: c.start, end: c.end, complete: !!(c.start && c.end) } : { value: c.value };
 }
@@ -158,7 +182,7 @@ export function calStep(c, e, fx, part) {
     case "choose": {
       const iso = e.iso;
       if (calDisabled(c, iso)) return { cal: c };
-      const d = U.parseISO(iso);
+      const d = /** @type {Date} */ (U.parseISO(iso));
       let n = { ...c, focus: iso };
       if (isRange(n)) {
         if (!n.start || n.end) n = { ...n, start: iso, end: "", hover: "" };
@@ -196,6 +220,7 @@ export function calStep(c, e, fx, part) {
       return { cal: redraw(c, { ...c, ys: c.ys + k * 12 }, k > 0 ? "next" : "prev", fx, part) };
     }
     case "title": {
+      /** @type {Cal} */
       let n;
       if (c.view === "days") n = { ...c, view: "months", py: new Date(c.vy, c.vm + e.i, 1).getFullYear() };
       else if (c.view === "months") n = { ...c, view: "years", ys: c.py - 4 };
@@ -236,31 +261,35 @@ export function calStep(c, e, fx, part) {
   }
 }
 
-/** 처음으로: 날 판, 미리보기 없음, 값(없으면 오늘)의 달 */
+/** 처음으로: 날 판, 미리보기 없음, 값(없으면 오늘)의 달
+ * @param {Cal} c @returns {Cal} */
 export function calReset(c) {
   const n = initFocus({ ...c, view: "days", hover: "" });
-  return withView(n, U.parseISO(n.focus));
+  return withView(n, /** @type {Date} */ (U.parseISO(n.focus)));
 }
 
-/** 값 바꾸기(명령형). 단일 */
+/** 값 바꾸기(명령형). 단일
+ * @param {Cal} c @param {string | null | undefined} iso @returns {Cal} */
 export function calSetValue(c, iso) {
-  let n = { ...c, value: iso || "", view: "days" };
+  let n = { ...c, value: iso || "", view: /** @type {"days"} */ ("days") };
   if (iso) n = { ...n, focus: iso };
   const d = U.parseISO(n.focus);
   return d && !inView(n, d) ? withView(n, d) : n;
 }
 
-/** 값 바꾸기(명령형). 기간 */
+/** 값 바꾸기(명령형). 기간
+ * @param {Cal} c @param {string | null | undefined} s @param {string | null | undefined} e @returns {Cal} */
 export function calSetRange(c, s, e) {
-  let n = { ...c, start: s || "", end: e || "", hover: "", view: "days" };
+  let n = { ...c, start: s || "", end: e || "", hover: "", view: /** @type {"days"} */ ("days") };
   if (s) n = { ...n, focus: s };
   const d = U.parseISO(n.focus);
   return d && !inView(n, d) ? withView(n, d) : n;
 }
 
-/** 옵션 바꾸기(setOptions). 옛 옵션 이름: min, max, isDisabled, weekStart, months, mode, marks, markLabel, name… */
+/** 옵션 바꾸기(setOptions). 옛 옵션 이름: min, max, isDisabled, weekStart, months, mode, marks, markLabel, name…
+ * @param {Cal} c @param {Record<string, any>} patch @returns {Cal} */
 export function calPatch(c, patch) {
-  const n = { ...c };
+  const n = /** @type {Record<string, any>} */ ({ ...c });
   Object.keys(patch || {}).forEach(k => {
     const v = patch[k];
     if (k === "weekStart") n.weekStart = v === 1 || v === "1" ? 1 : 0;
@@ -272,24 +301,27 @@ export function calPatch(c, patch) {
     else if (k === "isDisabled") n.isDisabled = typeof v === "function" ? v : null;
     else if (["value", "start", "end"].includes(k)) n[k] = v || "";
   });
-  return n;
+  return /** @type {Cal} */ (n);
 }
 
 /* ── 그리기 ── */
 
+/** @param {any} v @returns {number} */
 function markCount(v) {
   if (v && typeof v === "object") v = v.count;
   if (v === true) return 1;
   v = Number(v);
   return v > 0 ? Math.floor(v) : 0;
 }
+/** @param {Cal} c @param {string} iso @returns {string} */
 function markText(c, iso) {
   const v = c.marks[iso], n = markCount(v);
   if (!n) return "";
-  if (v && typeof v === "object" && v.label) return String(v.label).replace("{n}", n);
-  if (v === true) return c.markLabel ? c.markLabel.replace("{n}", 1) : "표시 있음";
-  return (c.markLabel || "{n}건").replace("{n}", n);
+  if (v && typeof v === "object" && v.label) return String(v.label).replace("{n}", /** @type {string} */ (/** @type {unknown} */ (n)));
+  if (v === true) return c.markLabel ? c.markLabel.replace("{n}", /** @type {string} */ (/** @type {unknown} */ (1))) : "표시 있음";
+  return (c.markLabel || "{n}건").replace("{n}", /** @type {string} */ (/** @type {unknown} */ (n)));
 }
+/** @param {Cal} c @param {string} iso */
 function rangeKind(c, iso) {
   const s = c.start;
   let e = c.end;
@@ -305,7 +337,11 @@ function rangeKind(c, iso) {
   return { kind, preview: preview && iso !== s };
 }
 
-/** 머리의 단추 묶음 */
+/**
+ * 머리의 단추 묶음
+ * @param {Cal} c @param {Send} send @param {boolean} ghost
+ * @returns {VNode}
+ */
 function headNodes(c, send, ghost) {
   const n = c.view === "days" ? c.months : 1;
   const unit = c.view === "days" ? "달" : c.view === "months" ? "해" : "12년";
@@ -320,7 +356,7 @@ function headNodes(c, send, ghost) {
     pm = c.min && c.ys <= +c.min.slice(0, 4);
     nm = c.max && c.ys + 11 >= +c.max.slice(0, 4);
   }
-  /** @returns {VNode} */
+  /** @param {number} i @returns {VNode} */
   const title = i => {
     /** @type {Record<string, any>} */
     const attrs = { type: "button", "data-cherrie-part": "title", "data-i": String(i), "aria-live": "polite", id: `${c.uid}-t${i}`, hidden: flag(i >= n) };
@@ -350,9 +386,14 @@ function headNodes(c, send, ghost) {
   };
 }
 
-/** 판 묶음의 안(날 표 또는 달·연 고르기). ghost 면 나가는 판의 사본(초점·id·처리기 없음) */
+/**
+ * 판 묶음의 안(날 표 또는 달·연 고르기). ghost 면 나가는 판의 사본(초점·id·처리기 없음)
+ * @param {Cal} c @param {Send} send @param {boolean} ghost
+ * @returns {VNode[]}
+ */
 function paneNodes(c, send, ghost) {
   if (c.view !== "days") return [pickerNode(c, send, ghost)];
+  /** @type {VNode[]} */
   const out = [];
   // 이 화면에 Tab 이 닿는 날이 있는가(없으면 이번 달의 첫 고를 수 있는 날, 그것도 없으면 첫 날)
   const rows = [];
@@ -408,7 +449,7 @@ function paneNodes(c, send, ghost) {
             },
             on: ghost ? {} : {
               click: () => send({ type: "cal", act: "choose", iso }),
-              keydown: ev => {
+              keydown: (/** @type {NeutralEvent} */ ev) => {
                 const d = x.d;
                 let to = null;
                 switch (ev.key) {
@@ -451,9 +492,14 @@ function paneNodes(c, send, ghost) {
   return out;
 }
 
-/** 달·연 고르기 판 */
+/**
+ * 달·연 고르기 판
+ * @param {Cal} c @param {Send} send @param {boolean} ghost
+ * @returns {VNode}
+ */
 function pickerNode(c, send, ghost) {
   const months = c.view === "months";
+  /** @type {Array<{ attrs: Record<string, import("./contract").AttrValue>, text: string, act: MachineEvent | null, sel: string }>} */
   const picks = [];
   const cols = c.months === 2 ? 4 : 3;
   for (let i = 0; i < 12; i++) {
@@ -485,8 +531,8 @@ function pickerNode(c, send, ghost) {
       tag: "button", key: `p${i}`, attrs: ghost ? { ...p.attrs, tabindex: "-1" } : p.attrs,
       on: ghost ? {} : {
         click: () => { if (p.act) send(p.act); },
-        keydown: ev => {
-          let step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[ev.key];
+        keydown: (/** @type {NeutralEvent} */ ev) => {
+          let step = /** @type {Record<string, number | undefined>} */ ({ ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols })[/** @type {string} */ (ev.key)];
           if (ev.key === "Home") step = -i;
           if (ev.key === "End") step = picks.length - 1 - i;
           if (step == null) return;
@@ -529,10 +575,13 @@ export function calNodes(c, send) {
   ];
 }
 
-/** 달력 상자(뿌리 또는 팝오버 안 상자)의 속성: 보는 판·달 수 */
+/** 달력 상자(뿌리 또는 팝오버 안 상자)의 속성: 보는 판·달 수
+ * @param {Cal} c */
 export const calAttrs = c => ({ "data-view": c.view, "data-months": String(c.months) });
 
-/** 달력 상자의 keydown: 달·연 고르기 판에서 Esc 는 날 판으로(팝오버를 닫지 않는다) */
+/** 달력 상자의 keydown: 달·연 고르기 판에서 Esc 는 날 판으로(팝오버를 닫지 않는다)
+ * @param {Cal} c @param {Send} send
+ * @returns {(ev: NeutralEvent) => void} */
 export function calKeydown(c, send) {
   return ev => {
     if (ev.key === "Escape" && c.view !== "days") {
@@ -545,6 +594,7 @@ export function calKeydown(c, send) {
 /* ── 부품: Calendar ── */
 
 /** 값 글자(제어 값). 단일은 ISO 날짜, 기간은 ISO 8601 구간 「시작/끝」(한쪽이 비면 빈 글자) */
+/** @param {Cal} c */
 const calValue = c => (isRange(c) ? (c.start || c.end ? `${c.start}/${c.end}` : "") : c.value);
 
 /** @type {ComponentSpec} */
@@ -576,7 +626,9 @@ export const calendar = {
   create: init => createCalendar(init)
 };
 
+/** @param {Record<string, any>} o */
 const todayOf = o => U.toISO(U.today({ today: o.today, now: o.now }));
+/** @param {Record<string, any>} o @returns {Record<string, any>} */
 const optsOf = o => ({
   mode: o.mode, weekStart: o.weekStart === "1" ? 1 : 0, months: o.months === "2" ? 2 : 1,
   min: o.min, max: o.max, value: o.value, start: o.start, end: o.end,
@@ -584,18 +636,23 @@ const optsOf = o => ({
   marks: o.marks, markLabel: o.markLabel, month: o.month, today: todayOf(o)
 });
 
+/** @typedef {{ cal: Cal, attrs: Record<string, any> }} CalState */
+
 /** @param {import("./contract").MachineInit} init */
 function createCalendar(init) {
   const o = /** @type {Record<string, any>} */ (init.options);
   const uid = calUid(init);
+  /** @type {CalState} */
   const initial = { cal: calInit(optsOf(o), uid), attrs: o };
   const P = "root";
 
+  /** @param {CalState} s @param {Effect[]} fx */
   function emit(s, fx) {
     const detail = calDetail(s.cal);
     fx.push({ type: "emit", target: ref(P), name: `cherrie-${init.name}:change`, detail });
   }
 
+  /** @param {CalState} s @param {MachineEvent} e @param {Effect[]} fx */
   function transition(s, e, fx) {
     switch (e.type) {
       case "$mount": {
@@ -619,17 +676,17 @@ function createCalendar(init) {
         return { ...s, cal: calSetValue(s.cal, U.parseISO(v) ? v : "") };
       }
       case "set-single":
-        return { ...s, cal: calSetValue(s.cal, e.value) };
+        return { ...s, cal: calSetValue(s.cal, /** @type {string} */ (e.value)) };
       case "set-range":
-        return { ...s, cal: calSetRange(s.cal, e.start, e.end) };
+        return { ...s, cal: calSetRange(s.cal, /** @type {string} */ (e.start), /** @type {string} */ (e.end)) };
       case "patch":
-        return { ...s, cal: calPatch(s.cal, e.patch) };
+        return { ...s, cal: calPatch(s.cal, /** @type {Record<string, any>} */ (e.patch)) };
       case "view":
-        return { ...s, cal: withView({ ...s.cal, view: "days" }, new Date(e.y, e.m - 1, 1)) };
+        return { ...s, cal: withView({ ...s.cal, view: "days" }, new Date(/** @type {number} */ (e.y), /** @type {number} */ (e.m) - 1, 1)) };
       case "reset":
         return { ...s, cal: calReset(s.cal) };
       case "focus": {
-        const d = U.parseISO(s.cal.focus) || U.parseISO(s.cal.today);
+        const d = /** @type {Date} */ (U.parseISO(s.cal.focus) || U.parseISO(s.cal.today));
         focusDay(fx, P);
         return inView(s.cal, d) ? s : { ...s, cal: withView(s.cal, d) };
       }
@@ -637,10 +694,12 @@ function createCalendar(init) {
         // 마크업 속성이 바뀌면 그 옵션만 따른다. 값 속성(data-value·data-start·data-end)도 바뀐 것만 받는다
         const n = /** @type {Record<string, any>} */ (e.options);
         const was = s.attrs;
+        /** @type {Record<string, any>} */
         const patch = {};
         Object.keys(n).forEach(k => { if (n[k] !== was[k]) patch[k] = n[k]; });
         if (!Object.keys(patch).length) return s;
         const p = optsOf(n);
+        /** @type {Record<string, any>} */
         const change = {};
         Object.keys(patch).forEach(k => {
           if (k === "today" || k === "now") change.today = p.today;
@@ -656,15 +715,18 @@ function createCalendar(init) {
     }
   }
 
+  /** @param {CalState} s @param {string} part @param {string | undefined} key @param {Send} send */
   function props(s, part, key, send) {
     if (part !== "root") return bundle();
     return bundle(calAttrs(s.cal), { keydown: calKeydown(s.cal, send) });
   }
 
+  /** @param {CalState} s @param {string} part @param {Send} send */
   function children(s, part, send) {
     if (part !== "root") return undefined;
     const c = s.cal;
     const kids = calNodes(c, send);
+    /** @param {string} key @param {string} name @param {string} value @returns {VNode[]} */
     const hidden = (key, name, value) => (name ? [{ tag: "input", key, attrs: { type: "hidden", name, value: value || "" } }] : []);
     if (isRange(c)) kids.push(...hidden("hs", c.nameStart, c.start), ...hidden("he", c.nameEnd, c.end));
     else kids.push(...hidden("h", c.name, c.value));

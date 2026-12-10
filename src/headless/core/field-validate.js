@@ -17,6 +17,11 @@ import { errorProps, errorChildren, describedBy, invalidAttrs } from "./field-er
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").PropBundle} PropBundle */
+/** @typedef {import("./contract").NeutralEvent} NeutralEvent */
+/** @typedef {import("./contract").EventInfo} EventInfo */
 
 /**
  * 칸 하나를 읽은 것
@@ -32,19 +37,19 @@ const DEFAULT_MISSING = "필수 항목입니다. 값을 입력해 주세요.";
 const DEFAULT_INVALID = "형식이 올바르지 않습니다. 다시 확인해 주세요.";
 
 /** 검사할 칸: 꺼진 칸은 빼고, 체크·라디오는 필수일 때만, 나머지는 필수이거나 브라우저 검사 대상일 때 */
-export function checkable(c) {
+export function checkable(/** @type {Control} */ c) {
   if (c.disabled) return false;
   if (c.type === "checkbox" || c.type === "radio") return !!c.required;
   return !!(c.required || c.willValidate);
 }
 
 /** 비었나. 체크·라디오는 값이 늘 있으므로 체크 여부(라디오는 묶음의 valueMissing)로 가린다 */
-const empty = c => (c.type === "checkbox" ? !c.checked
+const empty = (/** @type {Control} */ c) => (c.type === "checkbox" ? !c.checked
   : c.type === "radio" ? !!c.valueMissing
     : String(c.value || "").trim() === "" || !!c.valueMissing);
 
 /** 틀렸나. 다른 부품이 건 setCustomValidity 오류가 먼저. 빈 칸은 필수일 때만 틀림, 값이 있으면 꼴 검사 */
-export function bad(c) {
+export function bad(/** @type {Control} */ c) {
   if (c.customError) return true;
   if (c.type === "checkbox" || c.type === "radio") return empty(c);
   if (String(c.value || "").trim() === "") return !!c.required;
@@ -52,7 +57,7 @@ export function bad(c) {
 }
 
 /** 오류 문장: 다른 부품이 건 문장 → data-error-missing / data-error-invalid → data-error → 기본 문장 */
-export function messageOf(c) {
+export function messageOf(/** @type {Control} */ c) {
   if (c.customError && c.message) return c.message;
   const isEmpty = empty(c);
   return (isEmpty ? c.errorMissing : c.errorInvalid) || c.error || (isEmpty ? DEFAULT_MISSING : DEFAULT_INVALID);
@@ -80,7 +85,7 @@ const READ = {
 };
 
 /** 이 칸의 틀림 문장을 이 검사가 보여야 하나: 스스로 오류 칸을 그리는 부품이 건 오류(customError)는 그 부품이 보인다 */
-export const showsHere = c => !(c.ownError && c.customError);
+export const showsHere = (/** @type {Control} */ c) => !(c.ownError && c.customError);
 
 /** @type {ComponentSpec} */
 export const fieldValidate = {
@@ -120,18 +125,27 @@ export function createFieldValidate(init) {
   /** @type {FieldState} */
   const initial = { controls: /** @type {Control[]} */ (init.items.control || []), marks: {} };
 
-  /** 오류 칸을 가진 칸의 열쇠: 라디오는 같은 name 의 첫 칸 */
+  /**
+   * 오류 칸을 가진 칸의 열쇠: 라디오는 같은 name 의 첫 칸
+   * @param {Control[]} controls
+   * @param {Control} c
+   */
   function boxKey(controls, c) {
     if (c.type !== "radio" || !c.name) return c.key;
     const first = controls.find(x => x.type === "radio" && x.name === c.name);
     return first ? first.key : c.key;
   }
-  const boxId = (controls, key) => {
+  const boxId = (/** @type {Control[]} */ controls, /** @type {string} */ key) => {
     const c = controls.find(x => x.key === key);
     return `${(c && c.id) || `cherrie-field-${key}`}-err`;
   };
 
-  /** 지금 칸들로 표시를 다시 매긴다. 오류 칸은 묶음에서 하나라도 틀리면 보인다 */
+  /**
+   * 지금 칸들로 표시를 다시 매긴다. 오류 칸은 묶음에서 하나라도 틀리면 보인다
+   * @param {Control[]} controls
+   * @param {Record<string, Mark>} marks
+   * @param {Record<string, boolean>} flags
+   */
   function remark(controls, marks, flags) {
     /** @type {Record<string, Mark>} */
     const next = { ...marks };
@@ -144,7 +158,12 @@ export function createFieldValidate(init) {
     return next;
   }
 
-  /** @param {FieldState} s */
+  /**
+   * @param {FieldState} s
+   * @param {MachineEvent} e
+   * @param {Effect[]} fx
+   * @returns {FieldState}
+   */
   function transition(s, e, fx) {
     switch (e.type) {
       case "$items": {
@@ -153,7 +172,9 @@ export function createFieldValidate(init) {
       }
       case "submit": {
         const controls = /** @type {Control[]} */ (e.controls || s.controls);
+        /** @type {Record<string, boolean>} */
         const flags = {};
+        /** @type {Control[]} */
         const invalid = [];
         controls.filter(checkable).forEach(c => {
           const b = bad(c);
@@ -177,6 +198,7 @@ export function createFieldValidate(init) {
         const c = controls.find(x => x.key === e.key);
         if (!c) return { ...s, controls };
         const group = c.type === "radio" && c.name ? controls.filter(x => x.type === "radio" && x.name === c.name) : [c];
+        /** @type {Record<string, boolean>} */
         const flags = {};
         group.forEach(x => { if (s.marks[x.key] && s.marks[x.key].on && !bad(x)) flags[x.key] = false; });
         return Object.keys(flags).length ? { controls, marks: remark(controls, s.marks, flags) } : { ...s, controls };
@@ -187,21 +209,29 @@ export function createFieldValidate(init) {
   }
 
   /** 칸의 오류 칸이 보이나: 그 칸을 가리키는 묶음(라디오) 가운데 하나라도 틀렸고, 그 문장을 이 검사가 보여야 하나 */
-  const shown = (s, c) => !!(s.marks[c.key] && s.marks[c.key].on && showsHere(c));
+  const shown = (/** @type {FieldState} */ s, /** @type {Control} */ c) => !!(s.marks[c.key] && s.marks[c.key].on && showsHere(c));
+  /** @param {FieldState} s @param {string} key */
   function boxOn(s, key) {
     return s.controls.some(c => boxKey(s.controls, c) === key && shown(s, c));
   }
+  /** @param {FieldState} s @param {string} key */
   function boxText(s, key) {
     const c = s.controls.find(x => boxKey(s.controls, x) === key && shown(s, x));
     const m = s.marks[c ? c.key : key];
     return m ? m.text : "";
   }
 
-  /** @param {FieldState} s */
+  /**
+   * @param {FieldState} s
+   * @param {string} part
+   * @param {string | undefined} key
+   * @param {(e: MachineEvent) => void} send
+   * @returns {PropBundle | null}
+   */
   function props(s, part, key, send) {
     switch (part) {
       case "root": {
-        const live = info => (info.items && info.items.control) || undefined;
+        const live = (/** @type {EventInfo} */ info) => /** @type {Control[] | undefined} */ (info.items && info.items.control) || undefined;
         return {
           ...bundle({ novalidate: true }, {
             submit: (ev, info) => {
@@ -217,14 +247,14 @@ export function createFieldValidate(init) {
             input: (ev, info) => { if (info.targetKey) send({ type: "edit", key: info.targetKey, controls: live(info) }); },
             change: (ev, info) => { if (info.targetKey) send({ type: "edit", key: info.targetKey, controls: live(info) }); }
           }),
-          capture: ["submit"]
+          capture: /** @type {["submit"]} */ (["submit"])
         };
       }
       case "control": {
         const m = key !== undefined ? s.marks[key] : undefined;
         if (!m) return bundle();
         const c = s.controls.find(x => x.key === key);
-        const id = boxId(s.controls, boxKey(s.controls, c || { key }));
+        const id = boxId(s.controls, boxKey(s.controls, c || { key: /** @type {string} */ (key) }));
         // 오류 칸을 이 검사가 보이지 않는 칸(스스로 그리는 부품의 오류)은 aria-describedby 에 더하지 않는다
         return bundle({ ...invalidAttrs(m.on), "aria-describedby": describedBy(c && c.describedby, id, m.on && (!c || showsHere(c))) });
       }
@@ -244,7 +274,7 @@ export function createFieldValidate(init) {
     initial,
     transition,
     props,
-    children: (s, part, send, key) => (part === "error" && key !== undefined ? errorChildren(boxText(s, key)) : undefined),
+    children: (/** @type {FieldState} */ s, /** @type {string} */ part, /** @type {(e: MachineEvent) => void} */ send, /** @type {string | undefined} */ key) => (part === "error" && key !== undefined ? errorChildren(boxText(s, key)) : undefined),
     api: (send, get) => ({
       /** 지금 틀렸다고 표시한 칸의 열쇠 */
       invalid: () => Object.entries(get().marks).filter(([, m]) => m.on).map(([k]) => k)

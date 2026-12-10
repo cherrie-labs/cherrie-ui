@@ -12,6 +12,9 @@ import { ERROR_PART, errorProps, errorChildren, ERROR_OWNER } from "./field-erro
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").EventInfo} EventInfo */
 
 /**
  * @typedef {{
@@ -90,15 +93,19 @@ export function createDatetimeInput(init) {
   base.timeText = !!base.time;
   const initial = { ...base, value: base.date && base.time && !problem(base, `${base.date}T${base.time}`) ? `${base.date}T${base.time}` : "" };
 
-  const off = s => s.disabled || s.readOnly;
+  const off = (/** @type {DtState} */ s) => s.disabled || s.readOnly;
 
-  /** 보이는 글자(오류 문장) */
+  /** 보이는 글자(오류 문장) @param {DtState} s @param {string} iso */
   function show(s, iso) {
     const p = U.splitDateTime(iso);
     const day = U.format(/** @type {Date} */ (U.parseISO((p ? p.date : iso).slice(0, 10))), s.format);
     return p ? `${day} ${U.formatTime(/** @type {any} */ (U.parseHHMM(p.time)), s.hour12)}` : day;
   }
-  /** 범위 밖이면 { msg, which }. 날짜가 경계일과 같으면 시각이, 아니면 날짜가 문제다. 날짜만 적은 min·max 는 날짜 칸이 맡는다 */
+  /**
+   * 범위 밖이면 { msg, which }. 날짜가 경계일과 같으면 시각이, 아니면 날짜가 문제다. 날짜만 적은 min·max 는 날짜 칸이 맡는다
+   * @param {DtState} s @param {string} v
+   * @returns {{ msg: string, which: "date" | "time" } | null}
+   */
   function problem(s, v) {
     const lo = s.min.length > 10 ? s.min : "", hi = s.max.length > 10 ? s.max : "";
     const day = v.slice(0, 10);
@@ -107,18 +114,20 @@ export function createDatetimeInput(init) {
     return null;
   }
 
+  /** @param {Effect[]} fx @param {string} value */
   function emitChange(fx, value) {
     fx.push({ type: "emit", target: ref("hidden"), name: "change", native: true });
     fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value } });
   }
 
+  /** @param {DtState} prev @param {DtState} next @param {Effect[]} fx */
   function withError(prev, next, fx) {
     if (next.error === prev.error && prev.errorMade === next.errorMade) return next;
     if (next.error && !prev.error) fx.push({ type: "replay", target: ref("row"), attr: "data-shake" });
     return next.error ? { ...next, errorMade: true } : next;
   }
 
-  /** 두 칸을 합친다(옛 combine). 범위 밖이면 값을 비우고 오류를 보인다 */
+  /** 두 칸을 합친다(옛 combine). 범위 밖이면 값을 비우고 오류를 보인다 @param {DtState} s @param {Effect[]} fx */
   function combine(s, fx) {
     let v = s.date && s.time ? `${s.date}T${s.time}` : "";
     const bad = v ? problem(s, v) : null;
@@ -133,9 +142,9 @@ export function createDatetimeInput(init) {
   }
 
   /** 안쪽 칸에 글자를 넣는다(사용자가 친 것처럼 input·change 를 낸다) */
-  const fill = (fx, part, text) => fx.push({ type: "fill", target: ref(part), value: text });
+  const fill = (/** @type {Effect[]} */ fx, /** @type {string} */ part, /** @type {string} */ text) => fx.push({ type: "fill", target: ref(part), value: text });
 
-  /** @param {DtState} s */
+  /** @param {DtState} s @param {MachineEvent} e @param {Effect[]} fx @returns {DtState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "inner-change": {
@@ -174,7 +183,7 @@ export function createDatetimeInput(init) {
         return combine({ ...next, over }, fx);
       }
       case "set-state":
-        return { ...s, ...e.patch };
+        return { ...s, .../** @type {Partial<DtState>} */ (e.patch) };
       case "$options": {
         const n = /** @type {any} */ (e.options);
         const next = { ...s, disabled: !!n.disabled, readOnly: !!n.readOnly, required: !!n.required, labelId: String(n.labelId || s.labelId), zone: String(n.timezone || ""), attrs: n };
@@ -188,11 +197,11 @@ export function createDatetimeInput(init) {
   }
 
   /** 안쪽 칸이 어느 쪽인가(이벤트 대상에서 뿌리까지 만난 부위) */
-  const sideOf = info => (info.targetParts.includes(HOSTS.date) ? "date" : info.targetParts.includes(HOSTS.time) ? "time" : null);
+  const sideOf = (/** @type {EventInfo} */ info) => (info.targetParts.includes(HOSTS.date) ? "date" : info.targetParts.includes(HOSTS.time) ? "time" : null);
   /** setOptions 로 바꾼 값만 안쪽 뿌리의 속성에 쓴다(마크업에 적은 값은 건드리지 않는다) */
-  const overAttr = (s, k) => (k in s.over ? s.over[k] || null : undefined);
+  const overAttr = (/** @type {DtState} */ s, /** @type {"min" | "max" | "timeMin" | "timeMax" | "timeStep"} */ k) => (k in s.over ? s.over[k] || null : undefined);
 
-  /** @param {DtState} s */
+  /** @param {DtState} s @param {string} part @param {string | undefined} key @param {(e: MachineEvent) => void} send */
   function props(s, part, key, send) {
     switch (part) {
       case "root":
@@ -237,7 +246,7 @@ export function createDatetimeInput(init) {
     }
   }
 
-  /** @param {DtState} s */
+  /** @param {DtState} s @param {string} part */
   function children(s, part) {
     if (part === "timeClear") return [iconSlot("x")];
     if (part === "tz") return [{ ...TZ_ICON, attrs: { ...TZ_ICON.attrs, "data-cherrie-part": "tz-icon" } }, { tag: "span", key: "text", children: [`시간대: ${U.timeZoneLabel(s.zone || undefined)}`] }];

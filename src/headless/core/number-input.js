@@ -11,6 +11,9 @@ import { errorProps, errorChildren, describedBy, invalidAttrs, ERROR_OWNER } fro
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").PropBundle} PropBundle */
 
 /**
  * @typedef {{
@@ -21,17 +24,25 @@ import { errorProps, errorChildren, describedBy, invalidAttrs, ERROR_OWNER } fro
  * }} NumberState
  */
 
+/**
+ * @template {number | null} D
+ * @param {unknown} v
+ * @param {D} d
+ * @returns {number | D}
+ */
 const num = (v, d) => {
   if (v == null || v === "") return d;
   const n = Number(v);
   return Number.isFinite(n) ? n : d;
 };
+/** @param {number} x */
 function decimals(x) {
   const s = String(x);
   if (s.includes("e-")) return parseInt(s.split("e-")[1], 10);
   const i = s.indexOf(".");
   return i < 0 ? 0 : s.length - i - 1;
 }
+/** @param {number} n */
 function group(n) {
   let s = String(n);
   const neg = s.charAt(0) === "-";
@@ -40,6 +51,7 @@ function group(n) {
   p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return (neg ? "-" : "") + p.join(".");
 }
+/** @param {unknown} str @returns {number | null} */
 function parse(str) {
   const s = String(str).replace(/[,\s]/g, "");
   if (s === "" || s === "-" || s === "." || s === "-.") return null;
@@ -112,10 +124,15 @@ export function createNumberInput(init) {
   const name = String(o.name || o.inputName || "");
   const errId = idFor(init, "num-err");
 
+  /** @param {number} n */
   const round = n => Number(n.toFixed(precision));
+  /** @param {number} n */
   const clamp = n => (min != null && n < min ? min : max != null && n > max ? max : n);
+  /** @param {number} n */
   const fmt = n => (plain ? String(n) : group(n));
+  /** @param {number | null} n */
   const outOfRange = n => n != null && ((min != null && n < min) || (max != null && n > max));
+  /** @param {number | null} value @param {boolean} focused */
   const shown = (value, focused) => (value == null ? "" : focused ? String(value) : fmt(value));
   const rangeText = () => {
     if (o.rangeError) return String(o.rangeError);
@@ -133,13 +150,16 @@ export function createNumberInput(init) {
     error: outOfRange(v0), errorMade: outOfRange(v0)
   };
 
+  /** @param {NumberState} s */
   const inactive = s => s.disabled || s.readOnly;
 
+  /** @param {Effect[]} fx @param {number | null} value */
   function emit(fx, value) {
     fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value, valid: !outOfRange(value) } });
   }
 
   /** 범위 오류를 켜고 끈다. 문장은 입력 칸의 setCustomValidity 에도 건다(FieldValidate 가 제출 때 알아본다) */
+  /** @param {NumberState} s @param {boolean} on @param {Effect[]} fx */
   function withError(s, on, fx) {
     if (on === s.error) return s;
     fx.push({ type: "validity", target: ref("input"), message: on ? rangeText() : "" });
@@ -147,18 +167,21 @@ export function createNumberInput(init) {
   }
 
   /** 값을 정한다(단추·키). 오류를 지우고 알린다 */
+  /** @param {NumberState} s @param {number | null} value @param {Effect[]} fx */
   function setTo(s, value, fx) {
     const next = withError({ ...s, value, text: shown(value, s.focused), typed: false, base: value }, false, fx);
     emit(fx, value);
     return next;
   }
 
+  /** @param {NumberState} s @param {number} dir @param {number} mult @param {Effect[]} fx */
   function stepBy(s, dir, mult, fx) {
     if (inactive(s)) return s;
     const next = s.value == null ? clamp(0) : clamp(round(s.value + dir * step * (mult || 1)));
     return setTo(s, next, fx);
   }
 
+  /** @param {NumberState} s @param {boolean} announce @param {Effect[]} fx */
   function commit(s, announce, fx) {
     const n = parse(s.text);
     const value = n == null ? null : round(n);
@@ -167,10 +190,13 @@ export function createNumberInput(init) {
     return next;
   }
 
+  /** @param {NumberState} s */
   const atMin = s => s.value != null && min != null && s.value <= min;
+  /** @param {NumberState} s */
   const atMax = s => s.value != null && max != null && s.value >= max;
 
   /** 단추를 누르고 있으면 400ms 뒤부터 80ms 마다 되풀이한다. 그 쪽 단추가 꺼지면(끝에 닿으면) 멈춘다 */
+  /** @param {NumberState} s @param {number} dir @param {Effect[]} fx @param {boolean} first */
   function hold(s, dir, fx, first) {
     const next = stepBy(s, dir, 1, fx);
     if (dir > 0 ? atMax(next) : atMin(next)) fx.push({ type: "cancel-timer", id: "hold" });
@@ -178,7 +204,7 @@ export function createNumberInput(init) {
     return next;
   }
 
-  /** @param {NumberState} s */
+  /** @param {NumberState} s @param {MachineEvent} e @param {Effect[]} fx @returns {NumberState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "input": {
@@ -238,13 +264,14 @@ export function createNumberInput(init) {
     }
   }
 
+  /** @param {NumberState} s @param {number} dir */
   const btn = (s, dir) => {
     const label = dir < 0 ? o.minusLabel || "값 줄이기" : o.plusLabel || "값 늘리기";
     const off = inactive(s) || (dir < 0 ? atMin(s) : atMax(s));
     return { type: "button", tabindex: "-1", "aria-label": String(label), disabled: flag(off), "data-cherrie-part": dir < 0 ? "minus" : "plus" };
   };
 
-  /** @param {NumberState} s */
+  /** @param {NumberState} s @param {string} part @param {string | undefined} key @param {(e: MachineEvent) => void} send @returns {PropBundle | null} */
   function props(s, part, key, send) {
     switch (part) {
       case "root":
@@ -265,7 +292,7 @@ export function createNumberInput(init) {
           ...invalidAttrs(s.error),
           "aria-describedby": describedBy(s.described, errId, s.error),
           "data-disabled": flag(s.disabled)
-        }, {
+        }, /** @type {PropBundle["on"]} */ ({
           // 한글 조합 중에는 거르지 않는다(조합이 깨진다). 조합이 끝나면 compositionend 에서 거른다.
           // 거른 글자가 상태와 같아도 칸 글자는 연결 층이 사건 뒤에 상태로 맞춘다(dom/settle.js)
           input: (ev, info) => { if (!composing(ev)) send({ type: "input", value: info.value }); },
@@ -278,7 +305,7 @@ export function createNumberInput(init) {
           },
           focus: () => send({ type: "focus" }),
           blur: () => send({ type: "blur" })
-        });
+        }));
       case "minus":
       case "plus": {
         const dir = part === "minus" ? -1 : 1;
@@ -306,7 +333,7 @@ export function createNumberInput(init) {
     }
   }
 
-  /** @param {NumberState} s */
+  /** @param {NumberState} s @param {string} part */
   function children(s, part) {
     if (part === "minus") return [iconSlot("minus", "bold")];
     if (part === "plus") return [iconSlot("plus", "bold")];

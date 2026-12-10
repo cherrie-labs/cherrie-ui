@@ -8,9 +8,11 @@ import { createMachine, bundle } from "./machine.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
 
 /** @typedef {{ value: number, min: number, max: number, step: number | null, disabled: boolean }} SliderState */
 
+/** @type {(v: unknown, d: number) => number} */
 const num = (v, d) => {
   if (v == null || v === "") return d;
   const n = Number(v);
@@ -94,15 +96,17 @@ export function createSlider(init) {
   const o = init.options;
   const unit = String(o.unit || "");
   const comma = o.format === "comma";
+  /** @param {unknown} v */
   const fmt = v => (comma ? Number(v).toLocaleString("ko-KR") : String(v)) + unit;
 
   const r0 = { min: num(o.min, 0), max: num(o.max, 100), step: stepOf(o.step) };
   /** @type {SliderState} */
   const initial = { ...r0, value: snapRange(num(o.value, (r0.min + r0.max) / 2), r0), disabled: !!o.disabled };
 
+  /** @param {SliderState} s */
   const ratio = s => (s.max > s.min ? Math.min(1, Math.max(0, (s.value - s.min) / (s.max - s.min))) : 0);
 
-  /** @param {SliderState} s */
+  /** @param {SliderState} s @param {MachineEvent} e @returns {SliderState} */
   function transition(s, e) {
     switch (e.type) {
       case "input": {
@@ -125,7 +129,7 @@ export function createSlider(init) {
     }
   }
 
-  /** @param {SliderState} s */
+  /** @param {SliderState} s @param {string} part @param {string | undefined} key @param {(e: MachineEvent) => void} send */
   function props(s, part, key, send) {
     switch (part) {
       case "input":
@@ -141,7 +145,7 @@ export function createSlider(init) {
     }
   }
 
-  /** @param {SliderState} s */
+  /** @param {SliderState} s @param {string} part */
   function children(s, part) {
     return part === "output" ? [fmt(s.value)] : undefined;
   }

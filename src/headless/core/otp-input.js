@@ -10,6 +10,9 @@ import { errorProps, errorChildren, invalidAttrs, ERROR_OWNER } from "./field-er
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
 /** @typedef {import("./contract").VNode} VNode */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").PropBundle} PropBundle */
 
 /**
  * @typedef {{
@@ -22,8 +25,11 @@ import { errorProps, errorChildren, invalidAttrs, ERROR_OWNER } from "./field-er
  */
 
 const DEFAULT_ERROR = "인증번호가 맞지 않습니다. 다시 확인해 주세요.";
+/** @param {unknown} s */
 const digitsOf = s => String(s == null ? "" : s).replace(/\D/g, "");
+/** @param {number} n */
 const pad2 = n => (n < 10 ? "0" : "") + n;
+/** @param {number} sec */
 const clockText = sec => `${pad2(Math.floor(sec / 60))}:${pad2(sec % 60)}`;
 
 /** @type {Record<string, import("./contract").ControlSpec>} */
@@ -72,6 +78,7 @@ export function createOtp(init) {
   const length = Math.max(1, Math.floor(Number(o.length) || 6));
   const base = init.ids.root || idFor(init, "otp");
   const errId = `${base}-err`;
+  /** @param {number} i */
   const cellId = i => `${base}-c${i}`;
   const first = digitsOf(o.value).slice(0, length);
 
@@ -87,11 +94,15 @@ export function createOtp(init) {
     left: null
   };
 
+  /** @param {OtpState} s */
   const locked = s => s.disabled || s.readOnly;
+  /** @param {OtpState} s */
   const value = s => s.digits.join("");
+  /** @param {Effect[]} fx @param {number} i */
   const focusCell = (fx, i) => fx.push({ type: "focus", target: ref("cells", cellId(i)) });
 
   /** 값이 바뀌었음을 알린다. 사용자가 다 채웠으면 complete 도 */
+  /** @param {OtpState} s @param {Effect[]} fx @param {boolean} fromUser */
   function update(s, fx, fromUser) {
     const v = value(s);
     fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value: v } });
@@ -99,9 +110,11 @@ export function createOtp(init) {
     return s;
   }
 
+  /** @param {OtpState} s */
   const clearError = s => (s.error ? { ...s, error: "" } : s);
 
   /** i 칸부터 숫자를 채운다. 마지막으로 채운 칸 다음(없으면 마지막 칸)으로 초점을 옮기고 글자를 고른다 */
+  /** @param {OtpState} s @param {number} i @param {unknown} str @param {Effect[]} fx */
   function fill(s, i, str, fx) {
     const d = digitsOf(str);
     if (!d) return s;
@@ -113,6 +126,7 @@ export function createOtp(init) {
     return update({ ...clearError(s), digits }, fx, true);
   }
 
+  /** @param {OtpState} s @param {number} i @param {string} v */
   const setDigit = (s, i, v) => {
     if (s.digits[i] === v) return s;
     const digits = s.digits.slice();
@@ -120,6 +134,7 @@ export function createOtp(init) {
     return { ...s, digits };
   };
 
+  /** @param {OtpState} s @param {unknown} sec @param {Effect[]} fx */
   function startTimer(s, sec, fx) {
     fx.push({ type: "cancel-timer", id: "tick" });
     const left = Math.max(0, Math.floor(Number(sec) || 0));
@@ -127,7 +142,7 @@ export function createOtp(init) {
     return { ...s, left };
   }
 
-  /** @param {OtpState} s */
+  /** @param {OtpState} s @param {MachineEvent} e @param {Effect[]} fx @returns {OtpState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "$mount": {
@@ -219,7 +234,7 @@ export function createOtp(init) {
     }
   }
 
-  /** @param {OtpState} s */
+  /** @param {OtpState} s @param {string} part @param {string | undefined} key @param {(e: MachineEvent) => void} send @returns {PropBundle | null} */
   function props(s, part, key, send) {
     const timed = s.left !== null;
     switch (part) {
@@ -245,7 +260,7 @@ export function createOtp(init) {
     }
   }
 
-  /** @param {OtpState} s */
+  /** @param {OtpState} s @param {number} i @param {(e: MachineEvent) => void} send @returns {VNode} */
   function cellNode(s, i, send) {
     return {
       tag: "input",
@@ -288,7 +303,7 @@ export function createOtp(init) {
     };
   }
 
-  /** @param {OtpState} s */
+  /** @param {OtpState} s @param {string} part @param {(e: MachineEvent) => void} send */
   function children(s, part, send) {
     if (part === "cells") return s.digits.map((_, i) => cellNode(s, i, send));
     if (part === "error") return errorChildren(s.error);

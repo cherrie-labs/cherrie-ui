@@ -23,7 +23,7 @@ export function createEffectRunner(io) {
   const exits = new Set();
   /** @type {Map<string, () => void>} 지켜보는 미디어 쿼리(media 효과) */
   const medias = new Map();
-  const stopMedia = id => { const off = medias.get(id); if (off) { off(); medias.delete(id); } };
+  const stopMedia = (/** @type {string} */ id) => { const off = medias.get(id); if (off) { off(); medias.delete(id); } };
   let dead = false;
 
   /** @returns {any} */
@@ -172,10 +172,11 @@ export function createEffectRunner(io) {
       case "emit": {
         const el = one(fx.target);
         if (!el) { send(fx.then); return; }
+        /** @type {Record<string, unknown>} */
         const detail = {};
         Object.entries(fx.detail || {}).forEach(([k, v]) => {
           // 최상위 Ref 와 Ref 의 배열(파일 올리기의 rows, 폼 검사의 fields)은 요소로 바꾼다. 배열은 계약 변경(0.2 7단계 input)
-          const isRef = x => x && typeof x === "object" && "$part" in x;
+          const isRef = (/** @type {any} */ x) => x && typeof x === "object" && "$part" in x;
           detail[k] = isRef(v) ? one(/** @type {Ref} */ (v)) : Array.isArray(v) && v.length && v.every(isRef) ? v.map(one) : v;
         });
         const init = { bubbles: true, cancelable: !!fx.cancelable };

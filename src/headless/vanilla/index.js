@@ -32,6 +32,7 @@ import { liveItems, readsAll } from "../dom/live.js";
  *   partByEl: WeakMap<Element, string>,
  *   lastItems: Map<string, string>,
  *   lastOptions: string,
+ *   each?: Map<string, Map<string, Element>>,
  *   flushing: boolean,
  *   again: boolean,
  *   off: () => void,
@@ -101,14 +102,24 @@ export function start(specs, opts = {}) {
     });
   }
 
-  /** 모음 부위의 항목 하나를 읽는다 */
+  /**
+   * 모음 부위의 항목 하나를 읽는다
+   * @param {Instance} inst
+   * @param {string} name
+   * @param {Element} el
+   */
   function readItem(inst, name, el) {
     const ps = inst.spec.parts[name];
+    /** @type {Record<string, unknown>} */
     const item = { key: keyOf(el) };
     Object.entries(ps.read || {}).forEach(([field, rs]) => { item[field] = readValue(rs, el, () => el); });
     return item;
   }
 
+  /**
+   * @param {Instance} inst
+   * @param {string} name
+   */
   function readItems(inst, name) {
     const list = /** @type {Element[]} */ (inst.els.get(name) || []);
     return list.map(el => readItem(inst, name, el));
@@ -205,14 +216,15 @@ export function start(specs, opts = {}) {
   /**
    * 모음 항목(generate.each 부위)마다 하나씩 만들어 넣는다. 자리는 그 항목(near 가 each 이면)이나 near 부위에서 closest·up 으로 찾는다.
    * props(부위, 항목 열쇠)가 null 이면 그 항목의 요소는 없어야 한다. 항목이 빠지면 뺀다. 계약 변경(0.2 7단계 input)
+   * @param {Instance} inst
+   * @param {string} name
    * @returns {Array<[string, Element]>}
    */
   function placeEach(inst, name) {
     const g = /** @type {any} */ (inst.spec.parts[name].generate);
     if (!inst.each) inst.each = new Map();
     if (!inst.each.has(name)) inst.each.set(name, new Map());
-    /** @type {Map<string, Element>} */
-    const made = inst.each.get(name);
+    const made = /** @type {Map<string, Element>} */ (inst.each.get(name));
     const items = /** @type {Element[]} */ (inst.els.get(g.each) || []);
     const keep = new Set();
     /** @type {Array<[string, Element]>} */
@@ -359,7 +371,7 @@ export function start(specs, opts = {}) {
     inst.runner.destroy();
     inst.machine.destroy();
     inst.generated.forEach(el => el.remove());
-    if (inst.each) inst.each.forEach(made => made.forEach(el => el.remove()));
+    if (inst.each) inst.each.forEach((/** @type {Map<string, Element>} */ made) => made.forEach(el => el.remove()));
     // 이 부품의 몫만 뗀다. 같은 요소를 맡은 다른 부품의 속성·처리기는 남는다
     inst.els.forEach(v => (Array.isArray(v) ? v : v ? [v] : []).forEach(el => restore(el, inst)));
     const there = mounted.get(inst.root);

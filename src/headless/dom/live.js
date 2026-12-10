@@ -13,7 +13,7 @@
 export function readsAll(ps, type) {
   const live = ps.live;
   if (live === true) return true;
-  return !!live && Array.isArray(live.full) && live.full.includes(type);
+  return !!live && Array.isArray(live.full) && live.full.includes(/** @type {import("../core/contract").EventName} */ (type));
 }
 
 /**
@@ -33,6 +33,6 @@ export function liveItems(ps, type, els, target, read, readField) {
   const group = ps.live && ps.live !== true ? ps.live.group : undefined;
   const g = group ? first[group] : undefined;
   if (!group || g === undefined || g === null || g === "") return [first];
-  return els.map(el => (el === hit ? first : readField(el, group) === g ? read(el) : null)).filter(Boolean);
+  return /** @type {Array<Record<string, unknown>>} */ (els.map(el => (el === hit ? first : readField(el, group) === g ? read(el) : null)).filter(Boolean));
 }
 
