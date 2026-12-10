@@ -327,7 +327,7 @@ export declare const SelectableCard: StaticPart<"label", { check?: boolean }> & 
 
 export declare const Skeleton: StaticPart<"span", { shape?: "circle" | "title" | "text" | "block" }>;
 
-export declare const Slider: ((props: ProviderProps & { unit?: string; format?: string; min?: string; max?: string; disabled?: boolean; value?: number; defaultValue?: number; onValueChange?: (value: number) => void }) => React.ReactElement) & {
+export declare const Slider: ((props: ProviderProps & { unit?: string; format?: string; min?: string; max?: string; step?: string; disabled?: boolean; value?: number; defaultValue?: number; onValueChange?: (value: number) => void }) => React.ReactElement) & {
   Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Header: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Label: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"label"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["label"]>>;

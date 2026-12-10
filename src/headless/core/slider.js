@@ -9,13 +9,49 @@ import { createMachine, bundle } from "./machine.js";
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
 
-/** @typedef {{ value: number, min: number, max: number, disabled: boolean }} SliderState */
+/** @typedef {{ value: number, min: number, max: number, step: number | null, disabled: boolean }} SliderState */
 
 const num = (v, d) => {
   if (v == null || v === "") return d;
   const n = Number(v);
   return Number.isFinite(n) ? n : d;
 };
+
+/** 소수 자릿수(step·min 의 자릿수로 반올림해 0.1 + 0.2 같은 오차를 지운다) */
+function places(/** @type {number} */ x) {
+  const t = String(x);
+  if (t.includes("e-")) return parseInt(t.split("e-")[1], 10);
+  const i = t.indexOf(".");
+  return i < 0 ? 0 : t.length - i - 1;
+}
+
+/**
+ * 범위 칸이 값을 받을 때의 브라우저 규칙(HTML range 의 값 정리): 범위 안으로 당기고, min 에서 step 간격의 가장 가까운 값으로 맞춘다.
+ * 두 값의 한가운데면 큰 쪽. step 에 맞는 값 가운데 max 를 넘지 않는 가장 큰 값이 실제 끝이다. max < min 이면 min. step 이 null(any)이면 맞추지 않는다.
+ * 옛 Cherrie.slider.set 은 input.value 에 넣어 브라우저가 이렇게 정리했다
+ * @param {number} v
+ * @param {{ min: number, max: number, step: number | null }} r
+ * @returns {number}
+ */
+export function snapRange(v, r) {
+  const { min, step } = r;
+  if (r.max < min) return min;
+  let n = Math.min(r.max, Math.max(min, v));
+  if (!step) return n;
+  const p = Math.max(places(step), places(min));
+  const fix = (/** @type {number} */ x) => Number(x.toFixed(p));
+  const top = fix(min + Math.floor(fix((r.max - min) / step)) * step);
+  n = fix(min + Math.floor(fix((n - min) / step) + 0.5) * step);
+  return Math.min(top, Math.max(min, n));
+}
+
+/** step 꼴: 비었으면 1, "any" 면 null(맞추지 않는다), 0 이하·못 읽으면 1(브라우저 기본) */
+function stepOf(/** @type {unknown} */ v) {
+  if (v == null || v === "") return 1;
+  if (String(v).toLowerCase() === "any") return null;
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 ? n : 1;
+}
 
 /**
  * 제어 value(number). 바깥이 제어하는 동안 끌기·키는 요청만 하고, 범위 칸은 승인된 값으로 되돌린다
@@ -46,6 +82,7 @@ export const slider = {
     value: { part: "input", prop: "value" },
     min: { part: "input", attr: "min" },
     max: { part: "input", attr: "max" },
+    step: { part: "input", attr: "step" },
     disabled: { part: "input", prop: "disabled" }
   },
   controls: CONTROLS,
@@ -59,8 +96,9 @@ export function createSlider(init) {
   const comma = o.format === "comma";
   const fmt = v => (comma ? Number(v).toLocaleString("ko-KR") : String(v)) + unit;
 
+  const r0 = { min: num(o.min, 0), max: num(o.max, 100), step: stepOf(o.step) };
   /** @type {SliderState} */
-  const initial = { value: num(o.value, 50), min: num(o.min, 0), max: num(o.max, 100), disabled: !!o.disabled };
+  const initial = { ...r0, value: snapRange(num(o.value, (r0.min + r0.max) / 2), r0), disabled: !!o.disabled };
 
   const ratio = s => (s.max > s.min ? Math.min(1, Math.max(0, (s.value - s.min) / (s.max - s.min))) : 0);
 
@@ -72,13 +110,15 @@ export function createSlider(init) {
         return value === s.value ? s : { ...s, value };
       }
       case "set-value": {
-        const value = Math.min(s.max, Math.max(s.min, num(e.value, s.value)));
+        // 브라우저가 범위 칸에 값을 넣을 때처럼 범위·step 에 맞춘다(제어 값·set() 모두)
+        const value = snapRange(num(e.value, s.value), s);
         return value === s.value ? s : { ...s, value };
       }
       case "$options": {
-        // 범위 칸의 min·max 가 바뀌면 따라간다(값은 브라우저가 이미 범위 안으로 당겼다)
+        // 범위 칸의 min·max·step 이 바뀌면 따라간다(값은 브라우저가 이미 정리했다. 같은 규칙으로 한 번 더 맞춘다)
         const n = /** @type {any} */ (e.options);
-        return { ...s, min: num(n.min, 0), max: num(n.max, 100), disabled: !!n.disabled, value: num(n.value, s.value) };
+        const r = { min: num(n.min, 0), max: num(n.max, 100), step: stepOf(n.step) };
+        return { ...s, ...r, disabled: !!n.disabled, value: snapRange(num(n.value, s.value), r) };
       }
       default:
         return s;

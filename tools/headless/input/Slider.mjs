@@ -3,6 +3,7 @@
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
 import { slider } from '../../../src/headless/core/index.js';
+import { snapRange } from '../../../src/headless/core/slider.js';
 
 export const script = 'slider.js';
 export const edits = [];
@@ -57,6 +58,25 @@ export function coreTests({ test }) {
     m.props('input').on.input({}, info({ value: '3000' }));
     assert.deepEqual(m.takeRequests(), [{ name: 'value', value: 3000 }]);
     assert.equal(m.props('input').attrs.value, '50000');
+  });
+
+  test('Slider: set·제어 값은 브라우저 범위 칸처럼 step 에 맞춘다(옛 set 은 input.value 에 넣어 브라우저가 맞췄다)', () => {
+    // #price: min 1000, step 1000. 21500 은 두 값의 한가운데라 큰 쪽 22000
+    const m = make({ step: '1000' });
+    m.api.set(21500);
+    assert.equal(m.getState().value, 22000);
+    assert.deepEqual(m.children('output'), ['22,000원']);
+    assert.equal(Number(m.props('input').style['--_p']).toFixed(4), (21000 / 49000).toFixed(4));
+    m.api.set(21400);
+    assert.equal(m.getState().value, 21000);
+    m.send({ type: '$control', name: 'value', value: 21500 });
+    assert.equal(m.getState().value, 22000);
+    // 규칙 자체: step 에 맞는 끝(max 가 step 에 안 맞으면 그 아래), 소수 step, any, max < min
+    assert.equal(snapRange(99, { min: 0, max: 100, step: 7 }), 98);
+    assert.equal(snapRange(0.35, { min: 0, max: 1, step: 0.1 }), 0.4);
+    assert.equal(snapRange(0.33, { min: 0, max: 1, step: null }), 0.33);
+    assert.equal(snapRange(5, { min: 10, max: 0, step: 1 }), 10);
+    assert.equal(snapRange(-3, { min: 0, max: 100, step: 1 }), 0);
   });
 }
 /** React 쪽(tools/react/pages/input/Slider.jsx)이 있으면 true. 아이콘: React 쪽이 쓰는 대응표 밖 아이콘 */
