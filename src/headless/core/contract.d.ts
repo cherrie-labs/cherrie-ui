@@ -74,6 +74,8 @@ export interface EventInfo {
   files?: Array<{ readonly name: string; readonly size: number; readonly type: string }>;
   /** submit 을 누른 단추가 formnovalidate 인가 */
   noValidate?: boolean;
+  /** paste 때 대상 글자 칸의 고른 구간 [selectionStart, selectionEnd]. 구간이 없는 칸이면 undefined. 계약 변경(0.2 7단계 input) */
+  selection?: [number, number];
   /** live 모음 부위(PartSpec.live)를 이벤트 처리 직전에 다시 읽은 항목. 부위 이름 → 항목. live.full 밖의 사건이면 대상과 그 묶음만 든다. 계약 변경(0.2 7단계 input) */
   items?: Record<string, Array<{ key: string; [field: string]: unknown }>>;
   /** 이벤트 대상(이나 그 조상)이 모음 부위의 항목이면 그 항목 열쇠. 계약 변경(0.2 7단계 input) */

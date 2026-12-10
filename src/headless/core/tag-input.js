@@ -298,8 +298,11 @@ export function createTagInput(init) {
       }
       case "paste": {
         if (inactive(s)) return s;
-        // 나눔 글자가 든 글만 받는다. 붙일 자리는 칸 글자의 끝이다(연결 층이 고른 구간을 알리지 않는다)
-        const parts = (s.text + /** @type {string} */ (e.text)).split(SPLIT);
+        // 나눔 글자가 든 글만 받는다. 칸 글자의 고른 구간을 붙인 글로 바꾼 뒤 나눈다(옛 스크립트와 같다). 구간을 모르면 끝에 붙인다
+        const cur = typeof e.value === "string" ? e.value : s.text;
+        const sel = /** @type {[number, number] | undefined} */ (e.selection);
+        const [a, b] = sel ? sel : [cur.length, cur.length];
+        const parts = (cur.slice(0, a) + /** @type {string} */ (e.text) + cur.slice(b)).split(SPLIT);
         const rest = /** @type {string} */ (parts.pop());
         return { ...addMany({ ...s, transient: "" }, parts, false, fx), text: rest };
       }
@@ -419,7 +422,7 @@ export function createTagInput(init) {
             const text = info.text || "";
             if (!SPLIT.test(text)) return;
             ev.preventDefault();
-            send({ type: "paste", text });
+            send({ type: "paste", text, value: info.value, selection: info.selection });
           }
         });
       }

@@ -42,6 +42,17 @@ export const steps = ({ click, press }) => [
   ['Tab 으로 떠나면 목록이 닫히고 친 글자가 태그가 된다', press('Tab')],
   ['한글 입력기 글자(조합 확정 글자)를 넣고 쉼표', async p => { await p.click(KW); await p.keyboard.insertText('모션'); await p.keyboard.type(','); }],
   ['칸 틀의 빈 곳을 누르면 입력 칸에 초점', async p => { await p.click('#ti-mail', { force: true }); const box = await p.locator('#ti-kw').evaluate(i => { const r = i.parentElement.getBoundingClientRect(); return { x: r.right - 4, y: r.top + r.height / 2 }; }); await p.mouse.click(box.x, box.y); }],
+  // 붙여 넣기는 고른 구간을 바꾼다: 'abXYcd' 의 'XY' 를 골라 '1,2' → 태그 'ab1', 칸에 '2cd'(옛 스크립트와 같다)
+  ['고른 구간에 나눔 글자가 든 글을 붙여 넣는다', async p => {
+    await p.click(KW); await p.keyboard.type('abXYcd');
+    await p.evaluate(sel => {
+      const i = document.querySelector(sel);
+      i.setSelectionRange(2, 4);
+      const dt = new DataTransfer();
+      dt.setData('text', '1,2');
+      i.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+    }, KW);
+  }],
   // 꺼진 칸의 지우기 단추는 CSS 가 감춘다. 스크립트로 누른다
   ['꺼진 칸의 태그 지우기 단추는 아무것도 하지 않는다', p => p.evaluate(() => document.getElementById('ti-dis').parentElement.querySelector('button').click())],
   ['읽기 전용 칸은 Backspace 로 태그를 지우지 않는다', async p => { await p.click('#ti-ro'); await p.keyboard.press('Backspace'); }]
@@ -137,6 +148,23 @@ export function coreTests({ test, ev, info, types }) {
     assert.equal(e.prevented, true);
     assert.deepEqual(m.api.getValue(), ['a', 'b', 'c']);
     assert.equal(input(m).attrs.value, ' d');
+  });
+
+  test('TagInput: 붙여 넣기는 칸 글자의 고른 구간을 바꾼다(EventInfo.selection, 옛 스크립트와 같다)', () => {
+    const m = make();
+    typeIn(m, 'abXYcd');
+    const e = ev();
+    // 'XY'(2~4)를 골라 '1,2' 를 붙인다 → 'ab1,2cd' → 태그 'ab1', 칸에 '2cd'
+    input(m).on.paste(e, info({ text: '1,2', value: 'abXYcd', selection: [2, 4] }));
+    assert.equal(e.prevented, true);
+    assert.deepEqual(m.api.getValue(), ['ab1']);
+    assert.equal(input(m).attrs.value, '2cd');
+    // 양성 대조: 구간을 모르면 끝에 붙인다 → 'ab'+'2cd'… 와 달라야 한다
+    const m2 = make();
+    typeIn(m2, 'abXYcd');
+    input(m2).on.paste(ev(), info({ text: '1,2', value: 'abXYcd' }));
+    assert.deepEqual(m2.api.getValue(), ['abXYcd1']);
+    assert.equal(input(m2).attrs.value, '2');
   });
 
   test('TagInput: 떠나면(뿌리 밖으로 focusout) 친 글자를 태그로, 꺼진 칸은 키를 받지 않는다', () => {
