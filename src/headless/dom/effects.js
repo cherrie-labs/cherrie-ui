@@ -331,6 +331,20 @@ export function createEffectRunner(io) {
         if (off) off();
         return;
       }
+      case "watch-media": {
+        // 미디어 질의를 지켜본다: 지금 맞는지 곧바로, 그 뒤 바뀔 때마다 { ...then, matches } 를 보낸다. 같은 id 는 바꿔 단다
+        const prev = watchers.get(fx.id);
+        if (prev) prev();
+        const el = one(fx.target);
+        const win = el ? viewOf(el) : null;
+        if (!win || typeof win.matchMedia !== "function") { watchers.delete(fx.id); send({ ...fx.then, matches: false }); return; }
+        const mq = win.matchMedia(fx.query);
+        const ping = () => send({ ...fx.then, matches: mq.matches });
+        mq.addEventListener("change", ping);
+        watchers.set(fx.id, () => mq.removeEventListener("change", ping));
+        ping();
+        return;
+      }
       default:
         // 모르는 효과는 조용히 넘기지 않는다: 코어와 실행기의 판이 어긋났다는 뜻이다
         throw new Error(`Cherrie headless: 모르는 효과 ${/** @type {any} */ (fx).type}`);

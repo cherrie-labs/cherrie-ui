@@ -85,8 +85,9 @@ export function observe() {
  * @param {{ browser: any, base: string, shotsDir?: string | null }} env
  */
 export function harness({ browser, base, shotsDir = null }) {
-async function open(url, { width = 1200, height = 900, ready = null } = {}) {
-  const page = await browser.newPage({ viewport: { width, height } });
+async function open(url, { width = 1200, height = 900, ready = null, touch = false } = {}) {
+  // touch: 손가락 화면(pointer: coarse)으로 연다
+  const page = await browser.newPage({ viewport: { width, height }, ...(touch ? { hasTouch: true, isMobile: true } : {}) });
   page.setDefaultTimeout(2500);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -113,8 +114,9 @@ const waitAnimations = page => page.waitForFunction(() => document.getAnimations
  */
 async function compare(component, scenario, o = {}) {
   const withTheme = url => (o.theme ? `${url}${url.includes('?') ? '&' : '?'}theme=${o.theme}` : url);
-  const view = { width: o.width || 1200, height: o.height || 900 };
   const urls = PAGES[component] || {};
+  // 쪽 표(PAGES)가 보기(폭·높이·손가락 화면)를 주기도 한다
+  const view = { width: o.width || urls.width || 1200, height: o.height || urls.height || 900, touch: !!(o.touch || urls.touch) };
   const before = await open(withTheme(o.before || urls.before || `/components/${component}/preview.html`), view);
   const after = await open(withTheme(o.after || urls.after || `/components/${component}/headless.html`), { ...view, ready: o.ready || null });
   const diffs = [];
@@ -202,11 +204,16 @@ export const focus = sel => p => p.focus(sel);
 export const type = (sel, text) => async p => { await p.focus(sel); await p.keyboard.type(text); };
 export const fill = (sel, text) => p => p.fill(sel, text);
 export const exitWait = { wait: 450 };
+// 바닥 시트의 id: 옛 스크립트는 문서 전체 번호를 붙이고(sel-a-sheet-7), 헤드리스는 원본 id 에서 짓는다(sel-a-sheet). 떼면 시트도 지우므로 다시 그려도 겹치지 않는다
+const SHEET_WHY = '시트 id 번호: 옛 스크립트는 문서 전체 번호를 붙이고(sel-a-sheet-7) 헤드리스는 원본 id 에서 짓는다(sel-a-sheet). 떼면 시트도 지우므로 다시 그려도 id 가 겹치지 않는다';
+const SHEET_ID = { active: SHEET_WHY, dialogs: SHEET_WHY };
 /** Toolbar 더보기 메뉴의 id 번호: 옛 스크립트는 막대마다 번호를 세고(cherrie-toolbar-menu-1), 헤드리스는 코어 공용 번호로 짓는다 */
 const MENU_ID = { popovers: '더보기 메뉴 id 의 번호만 다르다(옛 cherrie-toolbar-menu-1, 새 코어 공용 번호). 열린 메뉴는 같다' };
 
 /** 미리보기가 아닌 쪽에서 견주는 장면: 경계 장면 쪽(tools/headless/edge.html)의 옛 행동 스크립트판과 헤드리스판 */
 export const PAGES = { Edge: { before: '/tools/headless/edge-old.html', after: '/tools/headless/edge.html' } };
+// Select 의 바닥 시트: 같은 미리보기를 좁은 손가락 화면(390px, pointer coarse)으로 연다
+PAGES.SelectSheet = { before: '/components/Select/preview.html', after: '/components/Select/headless.html', width: 390, height: 844, touch: true };
 
 // CommandPalette: 같은 쪽에 팔레트를 하나 더 붙인다(한 번에 하나만 열림을 보려고). React 시범 쪽은 window.pvAddPalette 로 같은 마크업을 그린다
 function addSecondPalette() {
@@ -344,6 +351,19 @@ export const SCENARIOS = {
     ['Tab 은 닫고 다음으로', async p => { await p.focus('#sel-a-trigger'); await p.keyboard.press('Enter'); await p.keyboard.press('Tab'); }],
     ['꺼진 칸은 열리지 않는다', p => p.click('#sel-c-trigger', { force: true })]
   ],
+  // Select 의 바닥 시트(390px 손가락 화면, PAGES.SelectSheet)
+  SelectSheet: [
+    ['손가락으로 트리거를 누르면 바닥 시트가 열리고 목록에 초점(고른 항목 강조)', p => p.tap('#sel-a-trigger'), { wait: 500, shot: true, differs: SHEET_ID }],
+    ['↓ 는 다음 항목(활성 바탕을 다시 그린다)', press('ArrowDown'), { differs: SHEET_ID }],
+    ['Enter 로 고르면 시트가 닫히고 트리거에 초점', press('Enter'), { wait: 500 }],
+    ['키(↓)로 열어도 시트', press('ArrowDown'), { wait: 500, shot: true, differs: SHEET_ID }],
+    ['Esc 로 닫는다', press('Escape'), { wait: 500 }],
+    ['시트의 항목을 누르면 고르고 닫힌다', async p => { await p.tap('#sel-b-trigger'); await p.waitForTimeout(500); await p.tap('dialog[open] [role="option"]:nth-child(3)'); }, { wait: 500 }],
+    ['닫기 단추로 닫는다', async p => { await p.tap('#sel-a-trigger'); await p.waitForTimeout(500); await p.tap('dialog[open] [aria-label="닫기"]'); }, { wait: 500 }],
+    ['손잡이를 누르면 시트가 전체 높이가 된다', async p => { await p.tap('#sel-d-trigger'); await p.waitForTimeout(500); await p.tap('dialog[open] [aria-label="시트 높이 바꾸기"]'); }, { wait: 500, differs: SHEET_ID }],
+    ['키를 눌러 다시 그려도 전체 높이가 남는다', async p => { await p.focus('dialog[open] [role="listbox"]'); await p.keyboard.press('ArrowDown'); }, { wait: 300, shot: true, differs: SHEET_ID }],
+    ['Esc 로 닫는다(전체 높이에서)', press('Escape'), { wait: 500 }]
+  ],
   // 반대 검토에서 나온 경계 장면
   Edge: [
     ['메뉴 항목이 대화상자를 여는 단추이기도 하다: 열리고 「취소」에 초점', async p => { await p.click('#e-menu-btn'); await p.click('#e-menu [data-value="delete"]'); }, { wait: 300 }],
@@ -372,7 +392,12 @@ export const SCENARIOS = {
     ['Esc 두 번', async p => { await p.keyboard.press('Escape'); await p.waitForTimeout(450); await p.keyboard.press('Escape'); }, exitWait],
     ['(정리) 열린 대화상자를 모두 닫는다', p => p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())), exitWait],
     ['비동기: 치고 기다리는 동안 칸을 떠난다', async p => { await p.focus('#e-cb'); await p.keyboard.type('호'); await p.mouse.click(1100, 850); }, { wait: 600 }],
-    ['다시 누르면 다시 요청해 결과가 온다', click('#e-cb'), { wait: 600 }]
+    ['다시 누르면 다시 요청해 결과가 온다', click('#e-cb'), { wait: 600 }],
+    ['(정리) 칸 밖을 눌러 목록을 닫는다', p => p.mouse.click(1100, 850), { wait: 300 }],
+    ['필수 Select 가 빈 채 제출하면 트리거로 초점', click('#e-form-submit'), { wait: 300 }],
+    ['optgroup 사이에 낀 항목은 원본 차례 그대로 선다', press('ArrowDown'), { wait: 300 }],
+    ['항목을 고른다', async p => { await p.keyboard.press('End'); await p.keyboard.press('Enter'); }, { wait: 300 }],
+    ['폼 reset 이면 트리거 글자도 처음 값으로', click('#e-form-reset'), { wait: 300 }]
   ],
   // 7단계 묶음 A: 켜기·묶음·막대
   ToggleButton: [

@@ -120,9 +120,11 @@ export function typeahead(buffer, ch, labels, current, fx, o = {}) {
  *   hitTag?: string,
  *   create?: { text: string, row: number, id: string } | null,
  *   empty?: string | null,
+ *   runs?: boolean,
  * }} ListboxDraw
  *   row(opt): 고를 수 있는 칸 번호(-1 이면 고를 수 없다). active: 강조할 칸 번호.
  *   check: 체크 표시의 자리(start 는 메뉴 면을 쓰는 Select 꼴). hitTag: 일치 구간의 태그(b, CommandPalette 는 mark)
+ *   runs: 묶음을 이름으로 모으지 않고 받은 차례 그대로 이어진 것끼리 묶는다(원본 select 의 optgroup 사이에 낀 option 은 그 자리에 선다)
  */
 
 /** 일치 구간을 나눈 VNode(일치한 곳은 data-cherrie-part="hit") */
@@ -182,17 +184,23 @@ export function listboxNodes(d) {
   const out = [];
   const order = [];
   const byGroup = new Map();
+  let last = null;
   d.items.forEach(opt => {
     const g = opt.group || "";
-    if (!byGroup.has(g)) { byGroup.set(g, []); order.push(g); }
-    byGroup.get(g).push(opt);
+    // runs: 이어진 같은 묶음만 한 덩이(차례가 원본 그대로다). 아니면 이름마다 한 덩이(처음 나온 차례)
+    const k = d.runs ? (last && last.g === g ? last.k : `${order.length}`) : g;
+    if (!byGroup.has(k)) { byGroup.set(k, []); order.push(k); }
+    byGroup.get(k).push(opt);
+    last = { g, k };
   });
-  order.forEach((g, gi) => {
-    const nodes = byGroup.get(g).map(optionNode);
+  order.forEach((k, gi) => {
+    const list = byGroup.get(k);
+    const g = list[0].group || "";
+    const nodes = list.map(optionNode);
     if (!g) { out.push(...nodes); return; }
     const gid = `${d.listId}-g${gi}`;
     out.push({
-      tag: "div", key: `g:${g}`,
+      tag: "div", key: d.runs ? `g${gi}:${g}` : `g:${g}`,
       attrs: { role: "group", "aria-labelledby": gid, "data-cherrie-part": "group" },
       children: [{ tag: "div", key: "head", attrs: { id: gid, role: "presentation", "data-cherrie-part": "group-label" }, children: [g] }, ...nodes]
     });

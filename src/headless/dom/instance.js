@@ -61,6 +61,8 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     /** @type {Map<string, Map<string, { rank: number, force: () => void }>>} 만들어 넣는 부위의 자리 후보 */
     claims: new Map(),
     lastLinks: "",
+    /** @type {(() => void) | null} 폼 reset 지켜보기를 뗀다 */
+    offReset: null,
     /** @type {any[]} 뿌리가 붙기를 기다리는 효과 */
     waiting: [],
     committed: /** @type {unknown} */ (undefined),
@@ -226,6 +228,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       inst.lastItems.set(name, sig);
       m.send({ type: "$items", part: name, items });
     });
+    if (root && !inst.offReset) watchReset(root);
     const label = root ? labelOf(root) || "" : inst.lastLabel;
     if (label !== inst.lastLabel) { inst.lastLabel = label; m.send({ type: "$label", label }); }
     // 제어 값은 뿌리가 없어도 맞춘다(열기 요청을 받은 부모가 그제야 뿌리를 그린다)
@@ -239,6 +242,23 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     const options = readOptions(true);
     const osig = JSON.stringify(options);
     if (osig !== inst.lastOptions) { inst.lastOptions = osig; m.send({ type: "$options", options }); }
+  }
+
+  /** 폼 reset 은 속성이 아니라 값(selected·checked·value)을 되돌린다. 뿌리를 품은 폼이 되돌린 뒤(다음 틱) 다시 읽는다 */
+  function watchReset(root) {
+    const doc = root.ownerDocument;
+    const fn = e => {
+      const r = rootEl(), form = e.target;
+      if (r && form && form.contains && form.contains(r)) setTimeout(() => {
+        if (inst.dead) return;
+        // 지난 읽기 기록은 코어가 고른 뒤로 낡았을 수 있다(되돌린 값이 처음 읽은 값과 같다). 비우고 다시 읽는다
+        inst.lastItems = new Map();
+        inst.lastOptions = "";
+        inst.markDirty();
+      }, 0);
+    };
+    doc.addEventListener("reset", fn, true);
+    inst.offReset = () => doc.removeEventListener("reset", fn, true);
   }
 
   /**
@@ -389,6 +409,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     kill() {
       if (inst.dead) return;
       inst.dead = true;
+      if (inst.offReset) inst.offReset();
       if (inst.runner) inst.runner.destroy();
       inst.machine.destroy();
     }
