@@ -85,6 +85,13 @@ export function observe() {
     panels: [...document.querySelectorAll('[data-cherrie~="chat-panel"]')].map(p => `${p.hidden}|${p.hasAttribute('data-closing')}`),
     chatCopies: [...document.querySelectorAll('[data-chat-copy]')].map(b => `${b.getAttribute('aria-label')}|${b.hasAttribute('data-copied')}|${(b.querySelector('svg[data-icon]') || { getAttribute: () => '-' }).getAttribute('data-icon')}`),
     chatLive: [...document.querySelectorAll('[data-cherrie~="chat"] + [role="status"]')].map(l => l.textContent).filter(t => t),
+    // 차트: 범례 단추(켜짐·막힘), 그린 막대·선 수, 툴팁(보이나·제목), 알림 칸 글
+    charts: [...document.querySelectorAll('[data-cherrie~="chart"] .cherrie-chart__legend')].map(lg => {
+      const c = lg.closest('[data-cherrie~="chart"]');
+      const tip = c.querySelector('.cherrie-chart__tip');
+      const live = c.querySelector('[aria-live]');
+      return `${c.id}|${[...lg.querySelectorAll('button')].map(b => `${b.getAttribute('aria-pressed')}${b.getAttribute('aria-disabled') === 'true' ? '!' : ''}`).join(',')}|${c.querySelectorAll('.cherrie-chart__bar, .cherrie-chart__line').length}|${tip && !tip.hidden ? (tip.querySelector('.cherrie-chart__tip-title') || {}).textContent : '-'}|${live ? live.textContent : ''}`;
+    }),
     events: document.body.dataset.events || null
   };
 }
@@ -166,6 +173,12 @@ async function compare(component, scenario, o = {}) {
       // 가리킴이 풀린 뒤의 전환(배경색 등)이 시작된 다음에 기다린다. 바로 재면 아직 시작하지 않은 전환을 놓친다
       await Promise.all([settle(before.page), settle(after.page)]);
       await Promise.all([waitAnimations(before.page), waitAnimations(after.page)]);
+      // 쪽 전체를 한 번 다시 그린 뒤 찍는다. 부분 다시 그리기만 거친 초점 고리 모서리는 같은 쪽끼리 찍어도
+      // 안티에일리어싱이 달라진다(말풍선 장면에서 옛 미리보기끼리 견줘도 24화소가 오락가락했다)
+      await Promise.all([before.page, after.page].map(pg => pg.evaluate(() => new Promise(r => {
+        const b = document.body; b.style.opacity = '0.99'; void b.offsetHeight;
+        requestAnimationFrame(() => { b.style.opacity = ''; requestAnimationFrame(() => requestAnimationFrame(r)); });
+      }))));
       await Promise.all([settle(before.page), settle(after.page)]);
       const [pa, pb] = await Promise.all([before.page.screenshot(), after.page.screenshot()]);
       const ia = decodePNG(pa), ib = decodePNG(pb);
@@ -445,3 +458,35 @@ Object.assign(SCENARIOS, {
   ]
 });
 
+
+/* data 묶음(7단계): Chart — 범례 켜고 끄기와 키보드로 값 훑기. 그림은 그리기(chart.js)가 그린다 */
+export const listenChart = p => p.evaluate(() => {
+  const log = t => { document.body.dataset.events = `${document.body.dataset.events || ''}${t};`; };
+  document.addEventListener('cherrie-chart:series', e => log(`series:${e.target.id}:${e.detail.hidden.join('+')}`));
+});
+const legend = (id, n) => `#${id} .cherrie-chart__legend button:nth-child(${n})`;
+Object.assign(SCENARIOS, {
+  Chart: [
+    ['처음: 모든 계열이 켜져 있다', listenChart, { shot: true }],
+    ['범례 둘째 단추: 그 계열을 끈다', click(legend('pv-revenue', 2)), { wait: 100 }],
+    ['셋째도 끄면 남은 하나는 막힌다', click(legend('pv-revenue', 3)), { wait: 100 }],
+    // aria-disabled 단추는 Playwright 가 누를 수 없다고 보고 기다리므로 강제로 누른다
+    ['마지막 하나는 끄지 않는다', p => p.click(legend('pv-revenue', 1), { force: true }), { wait: 100 }],
+    ['Shift+누르기: 그 계열만 남긴다', p => p.click(legend('pv-revenue', 3), { modifiers: ['Shift'] }), { wait: 100 }],
+    ['그것만 남은 계열을 Shift+누르면 모두 켠다', p => p.click(legend('pv-revenue', 3), { modifiers: ['Shift'], force: true }), { wait: 100 }],
+    ['그림 칸에서 →: 첫 값과 알림', async p => { await p.focus('#pv-revenue .cherrie-chart__plot'); await p.keyboard.press('ArrowRight'); }, { wait: 100 }],
+    ['End: 마지막 값', press('End'), { wait: 100 }],
+    ['←: 하나 앞', press('ArrowLeft'), { wait: 100 }],
+    ['Esc: 푼다', press('Escape'), { wait: 100 }],
+    ['가리킨 값에서 →로 이어 간다', async p => { await p.hover('#pv-revenue [data-i="4"]'); await p.keyboard.press('ArrowRight'); }, { wait: 100 }],
+    ['초점이 떠나면 푼다', async p => { await p.mouse.move(0, 0); await p.keyboard.press('Shift+Tab'); }, { wait: 100 }],
+    ['선 차트: Home 은 첫 값', async p => { await p.focus('#pv-current .cherrie-chart__plot'); await p.keyboard.press('Home'); }, { wait: 100 }],
+    // 선 차트(pv-current)는 선 끝에 계열 이름을 달아 범례를 숨긴다. 범례가 보이는 막대 차트로 본다
+    ['꺼 둔 뒤 다시 그리면(update) 처음 상태', async p => {
+      await p.click(legend('texture-chart', 2));
+      await p.evaluate(() => window.Cherrie.chart.update('texture-chart', { title: '다시 그린 차트' }));
+      await p.waitForTimeout(100);
+      await p.click(legend('texture-chart', 1));
+    }, { wait: 150 }]
+  ]
+});

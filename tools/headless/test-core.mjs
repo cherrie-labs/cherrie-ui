@@ -965,5 +965,49 @@ test('ChatPanel: 열면 쓰는 칸 초점·목록 끝·open, 닫으면 나가는
   assert.deepEqual([fill.type, fill.value, submit.type], ['fill', '이번 주 할 일은?', 'request-submit']);
 });
 
+/* ── data 묶음(7단계): Chart ── */
+import { chart } from '../../src/headless/core/index.js';
+
+test('Chart: 범례는 계열을 켜고 끄고(aria-pressed·data-pressed), 마지막 하나는 막고, Shift 는 그것만 남기거나 모두 켠다', () => {
+  const legend = [{ key: 'a', series: 'sub' }, { key: 'b', series: 'ads' }, { key: 'c', series: 'fee' }];
+  const m = chart.create({ name: 'chart', options: { count: '12', drawn: 'x1' }, ids: {}, items: { 'legend-item': legend } });
+  const st = k => { const a = m.props('legend-item', k).attrs; return `${a['aria-pressed']}${a['data-pressed'] ? '+' : '-'}${a['aria-disabled'] ? '!' : ''}`; };
+  assert.deepEqual(['a', 'b', 'c'].map(st), ['true+', 'true+', 'true+']);
+  fire(m, 'legend-item', 'click', ev(), info(), 'b');
+  assert.deepEqual(m.takeEffects().map(f => [f.name, f.detail.hidden]), [['cherrie-chart:series', ['ads']]]);
+  fire(m, 'legend-item', 'click', ev(), info(), 'c');
+  m.takeEffects();
+  assert.deepEqual(['a', 'b', 'c'].map(st), ['true+!', 'false-', 'false-'], '남은 하나는 막힌다');
+  fire(m, 'legend-item', 'click', ev(), info(), 'a');
+  assert.deepEqual(m.takeEffects(), [], '마지막 하나는 끄지 않는다');
+  fire(m, 'legend-item', 'click', ev({ shiftKey: true }), info(), 'c');
+  assert.deepEqual(m.takeEffects()[0].detail.hidden, ['sub', 'ads'], 'Shift: 그것만 남긴다');
+  fire(m, 'legend-item', 'click', ev({ shiftKey: true }), info(), 'c');
+  assert.deepEqual(m.takeEffects()[0].detail.hidden, [], '그것만 남은 계열을 Shift 로 누르면 모두 켠다');
+  fire(m, 'legend-item', 'click', ev(), info(), 'b');
+  m.send({ type: '$options', options: { count: '12', drawn: 'x2' } });
+  assert.equal(st('b'), 'true+', '다시 그리면 처음 상태');
+});
+
+test('Chart: 그림 칸 키로 값을 훑고(처음이면 끝·처음부터), Esc·초점 떠남은 풀고, 가리킨 점에서 이어 간다. 점이 없으면 키를 받지 않는다', () => {
+  const m = chart.create({ name: 'chart', options: { count: '5', drawn: 'x' }, ids: {}, items: {} });
+  const key = k => { const e = fire(m, 'plot', 'keydown', ev({ key: k }), info()); const fx = m.takeEffects(); return [e.prevented, fx.map(f => `${f.detail.index}${f.detail.key ? 'k' : ''}`).join()]; };
+  assert.deepEqual(key('ArrowLeft'), [true, '4k'], '처음 ← 는 끝');
+  assert.deepEqual(key('Home'), [true, '0k']);
+  assert.deepEqual(key('ArrowUp'), [true, '0k'], '처음보다 앞으로는 가지 않고 다시 알린다');
+  assert.deepEqual(key('Escape'), [true, '-1k']);
+  assert.deepEqual(key('Escape'), [false, ''], '풀린 뒤 Esc 는 넘긴다');
+  assert.deepEqual(key('Tab'), [false, '']);
+  m.api.point(2);
+  assert.equal(m.takeEffects()[0].detail.index, 2);
+  m.api.point(2);
+  assert.deepEqual(m.takeEffects(), [], '같은 점을 다시 가리키면 알리지 않는다');
+  assert.deepEqual(key('ArrowRight'), [true, '3k'], '가리킨 점에서 이어 간다');
+  fire(m, 'plot', 'focusout', ev(), info());
+  assert.equal(m.takeEffects()[0].detail.index, -1);
+  m.send({ type: '$options', options: { count: '0', drawn: 'x' } });
+  assert.deepEqual(key('ArrowRight'), [false, ''], '훑기를 끈 차트(점 0개)는 키를 받지 않는다');
+});
+
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);
 if (failed.length) process.exitCode = 1;

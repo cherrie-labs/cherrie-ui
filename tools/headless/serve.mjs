@@ -129,3 +129,5 @@ const CHAT_PARTS = [
   { part: null, from: /Cherrie\.composer\.setStreaming\(comp, (true|false)\)/g, to: 'CherrieHeadless.get(comp).setStreaming($1)' }
 ];
 Object.assign(MARKUP_EDITS, { Chat: CHAT_PARTS, Composer: CHAT_PARTS, ChatPanel: CHAT_PARTS });
+PILOT_SCRIPTS.push('chart-actions.js');
+MARKUP_EDITS.Chart = [];

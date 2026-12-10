@@ -28,3 +28,6 @@ import { composer } from "./composer.js";
 import { chatPanel } from "./chat-panel.js";
 export { chat, composer, chatPanel };
 specs.push(chat, composer, chatPanel);
+import { chart } from "./chart.js";
+export { chart };
+specs.push(chart);

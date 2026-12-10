@@ -1,4 +1,5 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/*.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+export { Chart } from "./Chart.js";
 export { ChatPanel } from "./ChatPanel.js";
 export { Chat } from "./Chat.js";
 export { CodeBlock } from "./CodeBlock.js";

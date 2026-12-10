@@ -2144,6 +2144,93 @@ window.Cherrie = Cherrie;
   Cherrie.calendar = { mount, get, mark };
 })();
 
+/* ── chart-actions.js ── */
+/* Chart 동작 — 범례로 계열 켜고 끄기, 키보드로 값 훑기. 그리기(chart.js)가 단 data-cherrie-part·data-key·data-count·data-chart-id 로 찾는다.
+   문서에 위임으로 붙으므로 그리기보다 먼저 붙어도 된다. 헤드리스에서는 코어 chart 가 같은 일을 한다.
+   알림: cherrie-chart:series { hidden: 꺼진 계열[] }, cherrie-chart:active { index(풀면 -1), key }. 그리기가 받아 다시 그리고 툴팁을 띄운다.
+   그리기가 가리킨 점은 cherrie-chart:ask { name: "point"|"clear", index } 로 온다. */
+(() => {
+  const states = new WeakMap();
+  const KEYS = ["ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown", "Home", "End", "Escape"];
+
+  /** 그 차트의 상태. 다시 그리면(data-chart-id 가 바뀌면) 처음으로 */
+  function stateOf(root) {
+    const id = root.getAttribute("data-chart-id") || "";
+    let st = states.get(root);
+    if (!st || st.id !== id) { st = { id, hidden: {}, active: -1 }; states.set(root, st); }
+    return st;
+  }
+  const items = root => Array.prototype.slice.call(root.querySelectorAll('[data-cherrie-part="legend-item"]'));
+  const count = root => {
+    const plot = root.querySelector('[data-cherrie-part="plot"]');
+    return plot ? Number(plot.getAttribute("data-count")) || 0 : 0;
+  };
+  function emit(root, name, detail) { root.dispatchEvent(new CustomEvent(`cherrie-chart:${name}`, { detail, bubbles: true })); }
+  function move(root, index, key) {
+    const st = stateOf(root);
+    if (index === st.active && !key) return;
+    st.active = index;
+    emit(root, "active", { index, key });
+  }
+
+  function syncLegend(root) {
+    const st = stateOf(root);
+    const bs = items(root);
+    const vis = bs.filter(b => !st.hidden[b.getAttribute("data-key")]);
+    bs.forEach(b => {
+      const hid = !!st.hidden[b.getAttribute("data-key")];
+      b.setAttribute("aria-pressed", hid ? "false" : "true");
+      if (!hid && vis.length === 1) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled");
+    });
+  }
+  function toggle(root, key, isolate) {
+    const st = stateOf(root);
+    const keys = items(root).map(b => b.getAttribute("data-key"));
+    const vis = keys.filter(k => !st.hidden[k]);
+    const h = {};
+    if (isolate) {
+      const only = vis.length === 1 && vis[0] === key;
+      keys.forEach(k => { h[k] = only ? false : k !== key; });
+    } else {
+      if (!st.hidden[key] && vis.length === 1) return; // 마지막 하나는 끄지 않는다
+      Object.keys(st.hidden).forEach(k => { h[k] = st.hidden[k]; });
+      h[key] = !h[key];
+    }
+    st.hidden = h;
+    st.active = -1;
+    syncLegend(root);
+    emit(root, "series", { hidden: keys.filter(k => h[k]) });
+  }
+
+  const chartOf = el => el.closest('[data-chart-id]');
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest('[data-cherrie-part="legend-item"]');
+    const root = b && chartOf(b);
+    if (root) toggle(root, b.getAttribute("data-key"), e.shiftKey);
+  });
+  document.addEventListener("keydown", e => {
+    const plot = e.target.closest && e.target.closest('[data-cherrie-part="plot"]');
+    const root = plot && chartOf(plot);
+    if (!root || KEYS.indexOf(e.key) < 0) return;
+    const n = count(root), cur = stateOf(root).active;
+    if (!n) return;
+    if (e.key === "Escape") { if (cur >= 0) { e.preventDefault(); move(root, -1, true); } return; }
+    const next = { ArrowLeft: cur < 0 ? n - 1 : Math.max(0, cur - 1), ArrowUp: cur < 0 ? n - 1 : Math.max(0, cur - 1),
+      ArrowRight: cur < 0 ? 0 : Math.min(n - 1, cur + 1), ArrowDown: cur < 0 ? 0 : Math.min(n - 1, cur + 1), Home: 0, End: n - 1 }[e.key];
+    e.preventDefault();
+    move(root, next, true);
+  });
+  document.addEventListener("focusout", e => {
+    const plot = e.target.closest && e.target.closest('[data-cherrie-part="plot"]');
+    if (plot && plot === e.target && chartOf(plot) && stateOf(chartOf(plot)).active >= 0) move(chartOf(plot), -1, false);
+  });
+  document.addEventListener("cherrie-chart:ask", e => {
+    const root = e.target, d = e.detail || {};
+    if (d.name === "point") { if (d.index >= 0 && d.index < count(root)) move(root, d.index, false); }
+    else if (d.name === "clear" && stateOf(root).active >= 0) move(root, -1, false);
+  });
+})();
+
 /* ── chart.js ── */
 /* Chart — 라이브러리 없이 그리는 인라인 SVG 차트. 막대(세로·가로, 묶음·누적·비율 누적), 선(면 채움 선택), 스파크라인.
    Cherrie.chart.render(el, spec) 와 선언형(요소에 data-cherrie="chart", 안의 JSON 스크립트 data-chart-spec 에 spec) 둘 다 된다.
@@ -2399,6 +2486,8 @@ window.Cherrie = Cherrie;
     if (spark) root.classList.add("cherrie-chart--spark");
     if (texture) root.classList.add("cherrie-chart--texture");
     root.setAttribute("data-chart-type", type);
+    // 그릴 때마다 새 값. 동작(헤드리스 코어·chart-actions.js)이 이 값이 바뀌면 꺼 둔 계열과 훑던 점을 비운다
+    root.setAttribute("data-chart-id", id);
     if (root.tagName !== "FIGURE") root.setAttribute("role", "figure");
 
     /* 머리: 제목과 차트/표 전환 */
@@ -2413,6 +2502,8 @@ window.Cherrie = Cherrie;
       root.setAttribute("aria-label", spec.title);
     }
     els.plot = html("div", "cherrie-chart__plot", root);
+    els.plot.setAttribute("data-cherrie-part", "plot");
+    els.plot.setAttribute("data-count", "0");
     els.plot.setAttribute("tabindex", "0");
     els.plot.setAttribute("role", "group");
     els.svg = svg("svg", { "aria-hidden": "true", focusable: "false" }, els.plot);
@@ -2455,42 +2546,42 @@ window.Cherrie = Cherrie;
       data.series.forEach(s => {
         const b = html("button", "cherrie-chart__legend-item", lg);
         b.type = "button";
+        // 켜고 끄기(aria-pressed·aria-disabled)는 동작이 맡는다. 그리기는 처음 상태(모두 켜짐)만 적는다
         b.setAttribute("aria-pressed", "true");
+        b.setAttribute("data-cherrie-part", "legend-item");
         b.setAttribute("data-c", s.color);
         b.setAttribute("data-key", s.key);
         const k = html("span", `cherrie-chart__key cherrie-chart__key--${kind}`, b);
         k.setAttribute("aria-hidden", "true");
         html("span", "cherrie-chart__legend-label", b, s.label);
-        b.addEventListener("click", e => { toggleSeries(s.key, e.shiftKey); });
       });
-      syncLegend();
     }
 
     function visible() { return data.series.filter(s => !state.hidden[s.key]); }
-    function syncLegend() {
-      if (!els.legend) return;
-      const vis = visible();
-      [].forEach.call(els.legend.children, b => {
-        const hid = !!state.hidden[b.getAttribute("data-key")];
-        b.setAttribute("aria-pressed", hid ? "false" : "true");
-        if (!hid && vis.length === 1) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled");
-      });
+    /** 훑을 수 있는 점 수를 그림 칸에 적고, 다시 그렸으니 훑던 점을 푼다(옛 스크립트도 다시 그리면 처음부터 훑었다) */
+    function drawn() {
+      els.plot.setAttribute("data-count", String(spec.hover === false || !model ? 0 : model.count));
+      ask("clear");
     }
-    function toggleSeries(key, isolate) {
-      const vis = visible();
+    /* 범례로 계열을 켜고 끄면 동작이 cherrie-chart:series { hidden } 을 낸다. 그 계열을 빼고 다시 그린다 */
+    root.addEventListener("cherrie-chart:series", e => {
       const h = {};
-      if (isolate) {
-        const only = vis.length === 1 && vis[0].key === key;
-        data.series.forEach(s => { h[s.key] = only ? false : s.key !== key; });
-      } else {
-        for (const k in state.hidden) h[k] = state.hidden[k];
-        if (!h[key] && vis.length === 1) return; // 마지막 하나는 끄지 않는다
-        h[key] = !h[key];
-      }
+      ((e.detail && e.detail.hidden) || []).forEach(k => { h[k] = true; });
       state.hidden = h;
-      syncLegend();
       deactivate();
       draw();
+    });
+    /* 훑던 점이 바뀌면 동작이 cherrie-chart:active { index, key } 를 낸다 */
+    root.addEventListener("cherrie-chart:active", e => {
+      const d = e.detail || {};
+      if (d.index < 0) deactivate(); else activate(d.index, !!d.key);
+    });
+    /** 가리킨 점을 동작에 알린다. 헤드리스 코어가 붙어 있으면 그 API, 아니면 옛 동작 스크립트(chart-actions.js)가 받는 사건 */
+    function ask(name, index) {
+      const H = window.CherrieHeadless;
+      const api = H && H.get && H.get(root);
+      if (api && api[name]) { api[name](index); return; }
+      root.dispatchEvent(new CustomEvent("cherrie-chart:ask", { detail: { name, index }, bubbles: true }));
     }
 
     function setView(v) {
@@ -2501,7 +2592,7 @@ window.Cherrie = Cherrie;
       els.tableWrap.hidden = !isTable;
       if (isTable && !els.tableWrap.firstChild) buildTable();
       root.setAttribute("data-view", v);
-      deactivate();
+      ask("clear");
       if (!isTable) { state.width = 0; sizeCheck(); }
     }
 
@@ -2584,9 +2675,9 @@ window.Cherrie = Cherrie;
     function descText(d) {
       return [d.title].concat(d.rows.map(r => `${r.label} ${r.exact}`)).join(", ");
     }
+    /* 강조·툴팁만 그린다. 어느 점인지는 동작이 정한다(cherrie-chart:active) */
     function activate(i, byKey) {
       if (!model || i < 0 || i >= model.count || spec.hover === false) return;
-      if (state.active === i && !byKey) return;
       state.active = i;
       model.apply(i);
       const d = model.describe(i);
@@ -2599,22 +2690,7 @@ window.Cherrie = Cherrie;
       if (els.tip) els.tip.hidden = true;
     }
 
-    els.plot.addEventListener("keydown", e => {
-      if (!model || spec.hover === false) return;
-      const k = e.key;
-      const n = model.count;
-      const cur = state.active;
-      let next = null;
-      if (k === "ArrowLeft" || k === "ArrowUp") next = cur < 0 ? n - 1 : Math.max(0, cur - 1);
-      else if (k === "ArrowRight" || k === "ArrowDown") next = cur < 0 ? 0 : Math.min(n - 1, cur + 1);
-      else if (k === "Home") next = 0;
-      else if (k === "End") next = n - 1;
-      else if (k === "Escape") { if (cur >= 0) { e.preventDefault(); deactivate(); } return; }
-      if (next === null) return;
-      e.preventDefault();
-      activate(next, true);
-    });
-    els.plot.addEventListener("blur", () => { deactivate(); });
+    // 키보드로 값 훑기(←→↑↓·Home·End·Esc)와 초점이 떠나면 풀기는 동작이 맡는다
 
     /* ── 그리기 ── */
     function draw() {
@@ -2629,6 +2705,7 @@ window.Cherrie = Cherrie;
         ctx.H = H; state.height = H; sizeSvg(H);
         const t = svg("text", { x: ctx.W / 2, y: H / 2, "text-anchor": "middle", class: "cherrie-chart__empty" }, svgEl); t.textContent = T.none;
         model = null;
+        drawn();
         return;
       }
       defs(ctx);
@@ -2644,6 +2721,7 @@ window.Cherrie = Cherrie;
       }
       state.active = -1;
       els.tip.hidden = true;
+      drawn();
       /* 선 끝에 계열 이름이 붙었으면 범례는 같은 말을 되풀이하므로 숨긴다. 표 보기에서는 늘 숨는다 */
       if (els.legend) els.legend.hidden = state.view === "table" || state.endLabels;
     }
@@ -2811,9 +2889,9 @@ window.Cherrie = Cherrie;
         for (let i = 0; i < n; i++) { const dd = Math.abs(px(i) - mx); if (dd < bd) { bd = dd; best = i; } }
         return best;
       }
-      hit.addEventListener("pointermove", e => { activate(nearest(e.clientX)); });
-      hit.addEventListener("pointerdown", e => { activate(nearest(e.clientX)); });
-      hit.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") deactivate(); });
+      hit.addEventListener("pointermove", e => { ask("point", nearest(e.clientX)); });
+      hit.addEventListener("pointerdown", e => { ask("point", nearest(e.clientX)); });
+      hit.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") ask("clear"); });
       return {
         count: n,
         apply(i) {
@@ -3085,10 +3163,10 @@ window.Cherrie = Cherrie;
 
       [].forEach.call(gHit.children, h => {
         const i = +h.getAttribute("data-i");
-        h.addEventListener("pointerenter", () => { activate(i); });
-        h.addEventListener("pointermove", () => { activate(i); });
-        h.addEventListener("pointerdown", () => { activate(i); });
-        h.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") deactivate(); });
+        h.addEventListener("pointerenter", () => { ask("point", i); });
+        h.addEventListener("pointermove", () => { ask("point", i); });
+        h.addEventListener("pointerdown", () => { ask("point", i); });
+        h.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") ask("clear"); });
       });
 
       return {

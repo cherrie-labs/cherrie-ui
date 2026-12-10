@@ -238,6 +238,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 - Chat 코어는 목록 따라가기와 메시지 단추만 한다. 메시지를 짓고 붙이는 일(`Cherrie.chat.append`·`typing`, React 상태)은 디자인 층이 맡고, 그리기가 메시지·글 칸·다시 보내기에 `data-cherrie-part`(`message`·`text`·`retry`)를 단다. 메시지 단추(근거·다시 보내기·복사)는 그 이름표로 자기를 품은 메시지를 찾아 사건에 넘긴다. 바닥에서 48px 안을 보고 있으면 새 내용이 올 때 끝으로 따라가고, 아니면 「새 메시지」 단추만 띄운다. 복사가 되면 1.5초 동안 단추에 `data-copied`와 check 아이콘을 달고 목록 뒤 알림 칸에 「복사했습니다.」를 쓴다. 단추 이름(`aria-label`)은 작성자 것 그대로 둔다(MetadataList 와 같은 규칙).
 - Composer 코어는 Enter 보내기(Shift+Enter·한글 조합 중에는 보내지 않는다), 빈 칸·꺼짐·흘러나오는 중의 보내기 막기, 멈추기, 높이 늘리기를 한다. `cherrie-composer:send`는 취소할 수 있고, 취소하지 않으면 칸을 비운다. 흘러나오기가 시작되면 보내기 단추를 끄고, 그 뒤 글을 치면 다시 켠다(보내기 자체는 흘러나오는 동안 막힌다). 흘러나오는 중은 React `streaming` prop, 바닐라 `data-status="streaming"` 또는 `setStreaming()`으로 준다.
 - ChatPanel 코어는 모달이 아닌 대화창의 열고 닫기를 한다. 열면 쓰는 칸에 초점을 두고 목록 끝으로 넘긴다. 창 안의 Esc·닫기 단추는 나가는 움직임 뒤 숨기고 초점을 여는 단추로, 여는 단추가 없으면 열 때 초점이 있던 요소로 돌린다. 창 밖의 Esc 는 닫지 않는다. 제안 단추는 그 글을 쓰는 칸에 채우고 폼을 제출한다(`fill`·`request-submit`).
+- Chart 코어는 범례 켜고 끄기와 키보드로 값 훑기만 한다. 축·막대·선·툴팁·표는 디자인 층(바닐라 `src/js/chart.js`)이 그리고, 범례 단추에 `data-cherrie-part="legend-item"`·`data-key`, 그림 칸에 `data-cherrie-part="plot"`·`data-count`(훑을 수 있는 점 수), 뿌리에 그릴 때마다 새 `data-chart-id`를 단다. 코어는 범례 단추에 `aria-pressed`·`data-pressed`, 마지막 하나에 `aria-disabled`를 적고 `cherrie-chart:series { hidden }`·`cherrie-chart:active { index, key }`를 낸다. 그리기는 그 사건으로 다시 그리고 툴팁을 띄우며, 가리킨 점은 API `point(i)`·`clear()`로 알린다. `data-chart-id`가 바뀌면 꺼 둔 계열과 훑던 점을 비운다.
 
 ### Combobox(비동기)
 
@@ -306,3 +307,7 @@ cherrie.get("dlg").open();                    // 명령형 API
 ```
 
 `start`는 문서의 `[data-cherrie]`를 찾아 붙이고, 이후 들어오고 빠지는 요소를 지켜본다. 뿌리가 문서에서 빠지면 떼고, 그 부품이 적었던 속성을 처음 값으로 되돌리고(같은 요소를 맡은 다른 부품의 몫은 남긴다), 만든 요소를 뺀다.
+
+## 미결
+
+- 그리기가 명령형인 부품(Chart·Mermaid)의 React 시범. 두 부품은 범례 단추·그림 칸·탭까지 그리기(바닐라 스크립트, Mermaid 라이브러리)가 명령형으로 짓는데, React 연결 층은 React 가 그린 부위에만 속성과 처리기를 단다. 그래서 지금은 바닐라 비교와 코어 시험까지만 한다. 따로 묶어 할 일: 그리기가 React 가 그린 뼈대(머리·범례·그림 칸)를 받아 그 안만 그리는 방식, 서버 그리기에서도 범례를 그리도록 계열 이름·색 계산을 순수 함수(`src/design/`)로 떼기.
