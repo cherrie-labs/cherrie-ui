@@ -14,6 +14,7 @@ import { compareImages } from '../capture/image-check.mjs';
 import { createServer } from './serve.mjs';
 import { harness, SCENARIOS } from './scenarios.mjs';
 import { checkFormOwner } from './input/form-owner.mjs';
+import { checkIme } from './input/ime.mjs';
 
 const shotsArg = process.argv.indexOf('--shots');
 const shotsDir = shotsArg > 0 ? process.argv[shotsArg + 1] : null;
@@ -92,6 +93,7 @@ try {
   console.log('PASS: 한 요소를 두 부품이 맡아도 처리기·속성이 덮이지 않고, 떼면 자기 몫만 빠진다');
   // 입력 부품 묶음(0.2 7단계 input): 폼 검사 안의 오류 칸 주인
   await checkFormOwner(open);
+  await checkIme(open);
 
   const bareResult = { classes, classesAfter, dlgFocus, dlgBack, alertFocus, drawerFocus, back, under, menuFocus, menuSkip, menuOut, cbList, cbOut, errors: bare.errors };
   await p.close();

@@ -4,6 +4,7 @@
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
 import { numberInput } from '../../../src/headless/core/index.js';
+import { composeAndCommit } from './ime.mjs';
 
 export const script = 'number-input.js';
 export const edits = [];
@@ -43,7 +44,10 @@ export const steps = ({ click, press }) => [
     await p.mouse.up();
   }, { shot: true }],
   ['꺼진 칸의 단추는 꺼져 있다', p => p.click('#ni-dis', { force: true })],
-  ['읽기 전용 칸은 화살표로 바뀌지 않는다', async p => { await p.click('#ni-ro'); await p.keyboard.press('ArrowUp'); }]
+  ['읽기 전용 칸은 화살표로 바뀌지 않는다', async p => { await p.click('#ni-ro'); await p.keyboard.press('ArrowUp'); }],
+  // 거른 글자로 값이 그대로여도 칸 글자는 걸러진다(연결 층의 사건 뒤 맞추기, dom/settle.js)
+  ['값이 그대로인 글자(a·b)를 더 쳐도 칸에 남지 않는다', async p => { await p.click('#ni-qty'); await p.keyboard.press('End'); await p.keyboard.type('ab'); }],
+  ['한글 입력기로 조합해 확정한 글자(ㅇ)도 걸러진다', async p => { await p.keyboard.press('End'); await composeAndCommit('ㅇ')(p); }]
 ];
 
 const ev = (fields = {}) => {

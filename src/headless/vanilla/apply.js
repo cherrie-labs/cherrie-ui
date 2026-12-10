@@ -10,6 +10,7 @@
    - 전역 document 를 쓰지 않는다. 새 노드는 부모 요소의 ownerDocument 로 만든다. */
 
 import { stackAttr } from "../dom/attr-merge.js";
+import { SETTLE_EVENTS, settleValue } from "../dom/settle.js";
 
 /** @typedef {import("../core/contract").PropBundle} PropBundle */
 /** @typedef {import("../core/contract").VNode} VNode */
@@ -42,6 +43,21 @@ function dispatch(el, name, e) {
     const h = sh.bundle.on && sh.bundle.on[name];
     if (h) h(/** @type {any} */ (e), sh.info(e, el));
   });
+  // 칸 글자를 코어 상태로 맞춘다(거른 글자가 남지 않게, dom/settle.js). 처리기가 다시 그렸으면 새 묶음을 읽는다
+  if (SETTLE_EVENTS.has(name)) settleValue(el, liveValue(el), e);
+}
+
+/**
+ * 이 요소를 맡은 쪽들의 묶음이 정한 value(맡은 쪽이 없으면 undefined)
+ * @param {Element} el
+ * @returns {unknown}
+ */
+function liveValue(el) {
+  const st = states.get(el);
+  /** @type {unknown} */
+  let v;
+  if (st) st.owners.forEach(sh => { const a = sh.bundle.attrs; if (a && a.value !== undefined) v = a.value; });
+  return v;
 }
 
 /** 맡은 쪽들의 묶음을 합쳐 적는다 */

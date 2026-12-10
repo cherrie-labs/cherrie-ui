@@ -4,6 +4,7 @@
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
 import { tagInput } from '../../../src/headless/core/tag-input.js';
+import { composeAndCommit } from './ime.mjs';
 
 export const script = 'tag-input.js';
 
@@ -41,6 +42,8 @@ export const steps = ({ click, press }) => [
   ['맞는 것이 없으면 빈 결과 행', async p => { await p.keyboard.press('Escape'); await p.keyboard.type('없는말'); }],
   ['Tab 으로 떠나면 목록이 닫히고 친 글자가 태그가 된다', press('Tab')],
   ['한글 입력기 글자(조합 확정 글자)를 넣고 쉼표', async p => { await p.click(KW); await p.keyboard.insertText('모션'); await p.keyboard.type(','); }],
+  // 실제 조합 사건(compositionstart·update·end): 조합 중 쉼표로는 나누지 않고, 확정하면 쉼표 앞이 태그가 된다
+  ['한글 입력기로 「반응형,다」를 조합해 확정하면 쉼표 앞이 태그', async p => { await p.click(KW); await composeAndCommit('반응형,다')(p); }],
   ['칸 틀의 빈 곳을 누르면 입력 칸에 초점', async p => { await p.click('#ti-mail', { force: true }); const box = await p.locator('#ti-kw').evaluate(i => { const r = i.parentElement.getBoundingClientRect(); return { x: r.right - 4, y: r.top + r.height / 2 }; }); await p.mouse.click(box.x, box.y); }],
   // 붙여 넣기는 고른 구간을 바꾼다: 'abXYcd' 의 'XY' 를 골라 '1,2' → 태그 'ab1', 칸에 '2cd'(옛 스크립트와 같다)
   ['고른 구간에 나눔 글자가 든 글을 붙여 넣는다', async p => {
@@ -219,20 +222,31 @@ export function coreTests({ test, ev, info, types }) {
     assert.notEqual(m.props('listbox'), null, '한 번 생긴 목록 상자는 원천이 비어도 남는다(빈 결과 행을 보인다)');
   });
 
-  test('TagInput 제어 value: 맞는 태그 배열. 더하면 요청만, 승인하면 든다. 같은 배열은 === 로 같다', () => {
+  test('TagInput 제어 value: 보이는 모든 태그(틀린 것 포함)의 글자 배열, 보이는 차례. 더하면 요청만, 승인하면 든다. 같은 값은 같은 상태', () => {
     const m = make({ validate: 'email' });
     m.send({ type: '$controlled', name: 'value', on: true });
     typeIn(m, 'a@b.co'); key(m, 'Enter');
     assert.deepEqual(m.takeRequests(), [{ name: 'value', value: ['a@b.co'] }]);
     assert.deepEqual(m.api.getValue(), []);
     assert.equal(input(m).attrs.value, '', '입력 칸은 비운다');
+    // 틀린 태그도 값이다(값에서 빼면 부모 값과 늘 달라 무한 갱신). 폼 값·getValue 는 맞는 태그만
     typeIn(m, 'bad'); key(m, 'Enter');
-    assert.deepEqual(m.takeRequests(), [], '틀린 태그는 값을 바꾸지 않는다');
-    assert.equal(m.children('tags').length, 1, '틀린 태그는 칸에 남는다');
-    m.send({ type: '$control', name: 'value', value: ['a@b.co'] });
-    assert.deepEqual(m.getState().tags.map(t => t.text), ['bad', 'a@b.co']);
-    const v = m.getState().values;
-    assert.equal(tagInput.controls.value.normalize(v), v);
+    assert.deepEqual(m.takeRequests(), [{ name: 'value', value: ['bad'] }]);
+    m.takeEffects();
+    m.send({ type: '$control', name: 'value', value: ['nope', 'a@b.co'] });
+    assert.deepEqual(m.getState().tags.map(t => `${t.text}${t.error ? '!' : ''}`), ['nope!', 'a@b.co']);
+    assert.deepEqual(m.api.getValue(), ['a@b.co']);
+    // 같은 값(새 배열이어도)은 같은 상태, 차례가 다르면 그 차례
+    const st = m.getState();
+    m.send({ type: '$control', name: 'value', value: ['nope', 'a@b.co'] });
+    assert.equal(m.getState(), st, '같은 값의 $control 은 같은 상태');
+    assert.deepEqual(m.takeEffects().filter(f => f.type === 'emit'), [{ type: 'emit', target: { $part: 'root' }, name: 'cherrie-tag-input:change', detail: { values: ['a@b.co'], invalid: ['nope'] } }], '바뀐 때 한 번만 알린다');
+    m.send({ type: '$control', name: 'value', value: ['a@b.co', 'nope'] });
+    assert.deepEqual(m.getState().tags.map(t => t.text), ['a@b.co', 'nope']);
+    m.send({ type: '$control', name: 'value', value: ['A@b.co', 'a@b.co'] });
+    assert.deepEqual(m.getState().tags.map(t => t.text), ['A@b.co'], '대소문자만 다른 중복은 앞의 것만');
+    const v = m.getState().texts;
+    assert.equal(tagInput.controls.value.get(m.getState()), v);
     assert.deepEqual(tagInput.controls.value.normalize([' x ', '', null]), ['x']);
   });
 }

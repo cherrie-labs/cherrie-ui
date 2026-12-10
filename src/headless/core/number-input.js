@@ -6,7 +6,7 @@
    값의 꼴: number | null(비었음). 수를 그대로 두어야 범위·단계 계산과 aria-valuenow 가 글자 변환 없이 맞고,
    옛 API(getValue)와 change 사건의 detail.value 도 number|null 이었다. 「비었음」을 0 과 가르려고 null 을 쓴다. */
 
-import { createMachine, flag, ref, bundle, iconSlot, idFor } from "./machine.js";
+import { createMachine, flag, ref, bundle, iconSlot, idFor, composing } from "./machine.js";
 import { errorProps, errorChildren, describedBy, invalidAttrs, ERROR_OWNER } from "./field-error.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
@@ -16,6 +16,7 @@ import { errorProps, errorChildren, describedBy, invalidAttrs, ERROR_OWNER } fro
  * @typedef {{
  *   disabled: boolean, readOnly: boolean, described: string,
  *   value: number | null, text: string, focused: boolean,
+ *   typed: boolean, base: number | null,
  *   error: boolean, errorMade: boolean,
  * }} NumberState
  */
@@ -48,19 +49,18 @@ function parse(str) {
 
 /**
  * 제어 값. value 는 number | null. 못 읽는 값은 null(비었음)
- * 바깥이 제어하는 동안 단추·키·확정은 요청만 하고, 값과 change 알림은 되돌린다. 치는 글자는 남긴다
+ * 치는 동안의 값(typed)은 초안이다: 제어 값은 마지막으로 정한 값(base)이고, 확정(Enter·칸 떠남)과 단추·키에서만 요청한다.
+ * 그래서 「1.」·「-」처럼 치는 중의 글자가 부모의 승인으로 지워지지 않는다.
+ * 바깥이 제어하는 동안 단추·키·확정은 요청만 하고, 값·칸 글자·오류·change 알림을 승인된 값으로 되돌린다(DateInput·TimeInput 과 같다).
+ * keep 은 표시 꼴(쉼표)을 알아야 해서 createNumberInput 안에서 단다
  */
-/** @type {Record<string, import("./contract").ControlSpec>} */
+/** @type {Record<string, import("./contract").ControlSpec<NumberState>>} */
 const CONTROLS = {
   value: {
     type: "number",
-    get: s => s.value,
+    get: s => (s.typed ? s.base : s.value),
     set: v => ({ type: "set-value", value: v }),
-    normalize: v => (v == null || v === "" ? null : num(v, null)),
-    keep: (next, prev, fx) => [
-      { ...next, value: prev.value, error: prev.error, errorMade: prev.errorMade },
-      fx.filter(f => !(f.type === "emit" || f.type === "validity"))
-    ]
+    normalize: v => (v == null || v === "" ? null : num(v, null))
   }
 };
 
@@ -129,7 +129,7 @@ export function createNumberInput(init) {
   /** @type {NumberState} */
   const initial = {
     disabled: !!o.disabled, readOnly: !!o.readOnly, described: String(o.described || ""),
-    value: v0, text: shown(v0, false), focused: false,
+    value: v0, text: shown(v0, false), focused: false, typed: false, base: v0,
     error: outOfRange(v0), errorMade: outOfRange(v0)
   };
 
@@ -148,7 +148,7 @@ export function createNumberInput(init) {
 
   /** 값을 정한다(단추·키). 오류를 지우고 알린다 */
   function setTo(s, value, fx) {
-    const next = withError({ ...s, value, text: shown(value, s.focused) }, false, fx);
+    const next = withError({ ...s, value, text: shown(value, s.focused), typed: false, base: value }, false, fx);
     emit(fx, value);
     return next;
   }
@@ -162,7 +162,7 @@ export function createNumberInput(init) {
   function commit(s, announce, fx) {
     const n = parse(s.text);
     const value = n == null ? null : round(n);
-    const next = withError({ ...s, value, text: shown(value, s.focused) }, outOfRange(value), fx);
+    const next = withError({ ...s, value, text: shown(value, s.focused), typed: false, base: value }, outOfRange(value), fx);
     if (announce) emit(fx, value);
     return next;
   }
@@ -189,9 +189,10 @@ export function createNumberInput(init) {
         const dot = v.indexOf(".");
         if (dot >= 0) v = v.slice(0, dot + 1) + v.slice(dot + 1).replace(/\./g, "");
         if (precision === 0) v = v.replace(/\./g, "");
+        else if (dot >= 0) v = v.slice(0, v.indexOf(".") + 1 + precision + 20); // 너무 긴 소수는 확정할 때 반올림한다(옛 스크립트)
         v = (neg ? "-" : "") + v;
         const value = parse(v);
-        const next = { ...s, text: v, value };
+        const next = { ...s, text: v, value, typed: true, base: s.typed ? s.base : s.value };
         return s.error && !outOfRange(value) ? withError(next, false, fx) : next;
       }
       case "key": {
@@ -221,7 +222,7 @@ export function createNumberInput(init) {
       case "set-value": {
         const value = e.value == null || e.value === "" ? null : round(Number(e.value));
         const v = Number.isFinite(value) ? value : null;
-        return withError({ ...s, value: v, text: shown(v, s.focused) }, outOfRange(v), fx);
+        return withError({ ...s, value: v, text: shown(v, s.focused), typed: false, base: v }, outOfRange(v), fx);
       }
       case "sync-validity":
         fx.push({ type: "validity", target: ref("input"), message: s.error ? rangeText() : "" });
@@ -265,9 +266,12 @@ export function createNumberInput(init) {
           "aria-describedby": describedBy(s.described, errId, s.error),
           "data-disabled": flag(s.disabled)
         }, {
-          input: (ev, info) => send({ type: "input", value: info.value }),
+          // 한글 조합 중에는 거르지 않는다(조합이 깨진다). 조합이 끝나면 compositionend 에서 거른다.
+          // 거른 글자가 상태와 같아도 칸 글자는 연결 층이 사건 뒤에 상태로 맞춘다(dom/settle.js)
+          input: (ev, info) => { if (!composing(ev)) send({ type: "input", value: info.value }); },
+          compositionend: (ev, info) => send({ type: "input", value: info.value }),
           keydown: ev => {
-            if (inactive(s)) return;
+            if (inactive(s) || composing(ev)) return;
             const k = ev.key;
             if (k === "ArrowUp" || k === "ArrowDown" || k === "PageUp" || k === "PageDown" || (k === "Home" && min != null) || (k === "End" && max != null)) ev.preventDefault();
             send({ type: "key", key: k, shiftKey: !!ev.shiftKey });
@@ -311,8 +315,23 @@ export function createNumberInput(init) {
     return undefined;
   }
 
+  /** @type {Record<string, import("./contract").ControlSpec<NumberState>>} */
+  const controls = {
+    value: {
+      ...CONTROLS.value,
+      // 승인된 값(base)으로 값·칸 글자·오류를 되돌린다. 알림(change)·validity 효과는 버린다
+      keep: (next, prev, fx) => {
+        const v = prev.typed ? prev.base : prev.value;
+        return [
+          { ...next, value: v, base: v, typed: false, text: shown(v, next.focused), error: prev.error, errorMade: prev.errorMade },
+          fx.filter(f => !(f.type === "emit" || f.type === "validity"))
+        ];
+      }
+    }
+  };
+
   return createMachine({
-    controls: CONTROLS,
+    controls,
     initial,
     transition,
     props,
