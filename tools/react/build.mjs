@@ -1,0 +1,61 @@
+// React 시범 쪽 묶기. esbuild 로 tools/react/.build/ 에 낸다. 저장소 루트에는 의존성을 두지 않는다.
+//   npm ci --prefix tools/react && npm ci --prefix tools/react/r18   (처음 한 번)
+//   node tools/react/build.mjs
+// 낸 것: styled.js·styled-18.js(브라우저, React 19·18), ssr.mjs·ssr-18.mjs(node), tailwind.js·tailwind.css, vue-dialog.js, demo-icons.json
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const here = path.dirname(fileURLToPath(import.meta.url));
+export const root = path.resolve(here, '../..');
+export const OUT = path.join(here, '.build');
+const require = createRequire(path.join(here, 'package.json'));
+const esbuild = require('esbuild');
+
+/** react·react-dom 을 고른 판의 폴더에서 찾게 한다(src/ 는 node_modules 위에 있지 않다) */
+const reactFrom = dir => ({
+  name: 'react-version',
+  setup(b) {
+    const req = createRequire(path.join(dir, 'package.json'));
+    b.onResolve({ filter: /^(react|react-dom|scheduler|vue)(\/.*)?$/ }, a => ({ path: req.resolve(a.path) }));
+  }
+});
+
+export async function build() {
+  await fs.mkdir(OUT, { recursive: true });
+  // 시범 쪽이 쓰는 아이콘(대응표 밖의 것). vendor/phosphor 에서 읽는다
+  const names = ['x', 'dots-three', 'pencil-simple', 'copy', 'arrow-right', 'trash', 'caret-down', 'check', 'map-pin', 'globe-simple', 'warning-circle'];
+  const icons = {};
+  for (const n of names) {
+    icons[n] = {};
+    for (const w of ['regular', 'bold']) {
+      const svg = await fs.readFile(path.join(root, 'vendor/phosphor', w, `${n}.svg`), 'utf8');
+      icons[n][w] = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+    }
+  }
+  await fs.writeFile(path.join(OUT, 'demo-icons.json'), JSON.stringify(icons));
+
+  const common = { bundle: true, jsx: 'transform', logLevel: 'error', define: { 'process.env.NODE_ENV': '"development"' }, loader: { '.jsx': 'jsx' } };
+  const r19 = reactFrom(here), r18 = reactFrom(path.join(here, 'r18'));
+  const node = { platform: 'node', banner: { js: "import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);" } };
+  await Promise.all([
+    esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/entry.jsx')], outfile: path.join(OUT, 'styled.js'), format: 'esm', plugins: [r19] }),
+    esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/entry.jsx')], outfile: path.join(OUT, 'styled-18.js'), format: 'esm', plugins: [r18] }),
+    esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/ssr.jsx')], outfile: path.join(OUT, 'ssr.mjs'), format: 'esm', ...node, plugins: [r19] }),
+    esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/ssr.jsx')], outfile: path.join(OUT, 'ssr-18.mjs'), format: 'esm', ...node, plugins: [r18] }),
+    esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/tailwind.jsx')], outfile: path.join(OUT, 'tailwind.js'), format: 'esm', plugins: [r19] }),
+    esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/controlled.jsx')], outfile: path.join(OUT, 'controlled.js'), format: 'esm', plugins: [r19] }),
+    esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/controlled.jsx')], outfile: path.join(OUT, 'controlled-18.js'), format: 'esm', plugins: [r18] }),
+    esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/vue-dialog.js')], outfile: path.join(OUT, 'vue-dialog.js'), format: 'esm', plugins: [r19],
+      define: { ...common.define, __VUE_OPTIONS_API__: 'false', __VUE_PROD_DEVTOOLS__: 'false', __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false' } })
+  ]);
+  // Tailwind 쪽 CSS: 층 순서 견본(설계 「Tailwind와 함께 쓰기」)대로
+  execFileSync(path.join(here, 'node_modules/.bin/tailwindcss'), ['-i', path.join(here, 'pages/tailwind.css'), '-o', path.join(OUT, 'tailwind.css')], { cwd: here, stdio: 'pipe' });
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  await build();
+  console.log('tools/react/.build 에 묶음');
+}

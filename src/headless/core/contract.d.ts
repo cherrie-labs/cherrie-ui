@@ -137,7 +137,7 @@ export type Effect =
 
 /* ── 상태 기계 ─────────────────────────────────────────────── */
 
-/** 코어에 보내는 사건. 연결 층이 보내는 것은 $ 로 시작한다($options, $items) */
+/** 코어에 보내는 사건. 연결 층이 보내는 것은 $ 로 시작한다($options, $items, $label — 뿌리의 이름이 바뀜) */
 export interface MachineEvent {
   type: string;
   [field: string]: unknown;
@@ -165,6 +165,12 @@ export interface MachineInit {
    * 주지 않으면 기계 하나만의 저장소를 쓴다(다른 기계와 나누지 않는다). 계약 변경(0.2 3단계 검토 반영)
    */
   shared?: <T>(key: string, make: () => T) => T;
+  /**
+   * 코어가 짓는 이름(id, anchor 이름)의 접두. 있으면 코어는 모듈 전역 고유 번호 대신 이것으로 짓는다.
+   * 서버에서 그린 HTML 과 브라우저에서 다시 그린 것이 같은 이름이어야 하는 연결 층(React 수화)이 useId 로 지어 준다. 바닐라는 주지 않는다.
+   * CSS 이름(dashed ident)에 들어가므로 영문자·숫자·-·_ 만 쓴다.
+   */
+  idBase?: string;
 }
 
 export interface Machine<S = unknown> {
@@ -245,6 +251,16 @@ export interface ReadSpec {
 
 export interface PartSpec {
   find?: Finder[];
+  /**
+   * 연결 층이 이 부위를 직접 그릴 때(React·Vue 의 부위 컴포넌트) 쓰는 기본 태그. 바닐라는 읽지 않는다.
+   * generate 가 있는 부위는 generate.tag 를 쓴다.
+   */
+  tag?: string;
+  /**
+   * 이 부위의 요소는 이 부위들도 맡는다(머리의 X 단추 close 는 닫는 단추 closer 이기도 하다).
+   * 요소를 직접 그리는 연결 층은 이 부위들의 묶음을 함께 합쳐 단다. 바닐라 마크업은 두 표시를 다 달므로 바닐라는 읽지 않는다.
+   */
+  also?: string[];
   /** 이 부위 안에서 찾는다(기본 root). opener·idref·self 는 무시 */
   within?: string;
   many?: boolean;
@@ -254,9 +270,22 @@ export interface PartSpec {
   read?: Record<string, ReadSpec>;
 }
 
+/**
+ * 바깥에서 제어할 수 있는 값 하나(React 의 open·onOpenChange, value·onValueChange 꼴).
+ * 상태 모양은 부품마다 다르므로, 연결 층이 부품 이름 없이 값을 읽고 바꾸도록 코어가 읽기·바꾸기를 함께 낸다.
+ */
+export interface ControlSpec<S = any> {
+  /** 지금 상태에서 그 값 */
+  get(state: S): unknown;
+  /** 그 값으로 바꾸는 사건 */
+  set(value: any): MachineEvent;
+}
+
 export interface ComponentSpec {
   name: string;
   parts: Record<string, PartSpec>;
   options?: Record<string, ReadSpec>;
+  /** 제어할 수 있는 값. 이름이 open 이면 React 는 open·defaultOpen·onOpenChange prop 을 받는다 */
+  controls?: Record<string, ControlSpec>;
   create(init: MachineInit): Machine;
 }

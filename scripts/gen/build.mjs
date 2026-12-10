@@ -1,0 +1,64 @@
+// 부위 대응표에서 만드는 파일을 모두 쓴다.
+//   node scripts/gen/build.mjs
+// 만드는 것
+//   src/design/partmap.js  대응표 묶음(바닐라 디자인 묶음과 생성 부품이 읽는다)
+//   src/design/icons.js    대응표가 부르는 아이콘의 그림(vendor/phosphor 에서)
+//   src/react/*            스타일 입힌 React 부품(React 틀 scripts/gen/react.mjs)
+//   src/vue/*              스타일 입힌 Vue 부품(Vue 틀 scripts/gen/vue.mjs, 시범: Dialog)
+// 틀은 프레임워크마다 하나이고 files(models) → { 경로: 내용 } 꼴이다. 새 프레임워크는 TEMPLATES 에 하나를 더한다.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { root, readPartmaps, buildModels, iconNames } from './model.mjs';
+import * as react from './react.mjs';
+import * as vue from './vue.mjs';
+
+const TEMPLATES = [react, vue];
+const HEAD = '/* 생성물 — 고치지 않는다. 원천: src/partmap/*.json. 다시 만들기: node scripts/gen/build.mjs */\n';
+
+const models = await buildModels();
+
+/** @type {Record<string, string>} */
+const out = {};
+
+const maps = await readPartmaps();
+out['src/design/partmap.js'] = `${HEAD}/** 헤드리스 부품 이름 → 부위 대응표 */\nexport const partmap = ${JSON.stringify(Object.fromEntries(maps.map(({ map }) => [map.headless, map])), null, 2)};\n`;
+
+const WEIGHTS = ['regular', 'bold'];
+const icons = {};
+for (const name of iconNames(models)) {
+  icons[name] = {};
+  for (const w of WEIGHTS) {
+    const svg = await fs.readFile(path.join(root, 'vendor/phosphor', w, `${name}.svg`), 'utf8');
+    icons[name][w] = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+  }
+}
+out['src/design/icons.js'] = `${HEAD}/* 아이콘 등록부. 대응표가 부르는 아이콘(${Object.keys(icons).join(', ')})이 들어 있고, 앱이 쓰는 아이콘은 addIcons 로 더한다.
+   그림은 Phosphor(MIT, vendor/phosphor)다. 굵기는 regular·bold 만 넣는다 */
+const ICONS = ${JSON.stringify(icons, null, 1)};
+
+/** 아이콘 더하기: { 이름: { regular, bold, fill } } (dist/parts/icons/*.min.js 의 Cherrie.iconData 와 같은 꼴) */
+export function addIcons(data) {
+  Object.entries(data || {}).forEach(([name, set]) => { ICONS[name] = { ...(ICONS[name] || {}), ...set }; });
+}
+
+/** 있는 굵기(없으면 regular) */
+export function iconWeight(name, weight) {
+  const set = ICONS[name] || {};
+  return weight && set[weight] ? weight : "regular";
+}
+
+/** svg 안에 넣을 그림. 없는 아이콘이면 null */
+export function iconInner(name, weight) {
+  const set = ICONS[name];
+  return set ? set[iconWeight(name, weight)] || null : null;
+}
+`;
+
+for (const t of TEMPLATES) Object.assign(out, t.files(models));
+
+for (const [rel, text] of Object.entries(out)) {
+  const file = path.join(root, rel);
+  await fs.mkdir(path.dirname(file), { recursive: true });
+  await fs.writeFile(file, text);
+}
+console.log(`부위 대응표 ${models.length}개 → 파일 ${Object.keys(out).length}개`);

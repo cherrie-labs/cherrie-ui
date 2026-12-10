@@ -1,0 +1,269 @@
+/* Cherrie 헤드리스 React 연결 층.
+   부품 명세(ComponentSpec) 하나를 받아 공급자 컴포넌트와 부위 컴포넌트를 만든다. 부품별 코드는 없다.
+   하는 일은 셋뿐이다.
+   1. 구독: 상태 기계를 useSyncExternalStore 로 구독해 다시 그리고, 그린 뒤 효과를 실행기에 넘긴다.
+   2. 이름 바꾸기(normalizeProps 자리): 속성 묶음의 속성·style·표준 이벤트 이름을 React 꼴로 바꾼다.
+   3. 요소 참조: 부위 컴포넌트가 ref 로 등록한 요소를 코어의 Ref 에 대어 효과 실행기에 넘긴다.
+   부품마다 다른 것(태그, 제어 값, 옵션, 항목 필드)은 모두 명세의 자료에서 온다. 계약은 ../CONTRACT.md */
+
+import * as React from "react";
+import { flushSync } from "react-dom";
+import { createInstance, infoOf, pascal } from "../dom/instance.js";
+import { privateShared } from "../core/machine.js";
+
+/** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
+/** @typedef {import("../core/contract").PropBundle} PropBundle */
+/** @typedef {import("../core/contract").VNode} VNode */
+/** @typedef {import("../core/contract").Ref} Ref */
+
+const h = React.createElement;
+const REACT_MAJOR = parseInt(React.version, 10) || 18;
+/* 서버에서는 레이아웃 효과가 돌지 않는다. 경고 없이 넘기려고 서버에서는 useEffect 를 쓴다(어차피 돌지 않는다) */
+const useIso = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
+
+/* ── 이름 바꾸기 ─────────────────────────────────────────────── */
+
+/** DOM 속성 이름 → React prop 이름. 여기 없는 이름(aria-*, data-*, role, id, type …)은 그대로다 */
+const PROP_NAME = {
+  class: "className", for: "htmlFor", tabindex: "tabIndex", autocomplete: "autoComplete", spellcheck: "spellCheck",
+  readonly: "readOnly", maxlength: "maxLength", minlength: "minLength", autofocus: "autoFocus", enterkeyhint: "enterKeyHint",
+  inputmode: "inputMode", contenteditable: "contentEditable",
+  // React 19 는 popoverTarget 을 알고, 18 은 모르는 속성을 소문자 그대로 넘긴다
+  popovertarget: REACT_MAJOR >= 19 ? "popoverTarget" : "popovertarget",
+  popovertargetaction: REACT_MAJOR >= 19 ? "popoverTargetAction" : "popovertargetaction"
+};
+/** React 가 참·거짓으로 다루는 prop. true 를 그대로 넘긴다(""로 바꾸면 React 는 거짓으로 읽는다) */
+const BOOL_PROPS = new Set(["hidden", "disabled", "readOnly", "open", "autoFocus", "checked", "multiple", "required", "selected", "inert"]);
+/** 표준 이벤트 이름 → React prop. React 는 onFocus·onBlur 를 focusin·focusout 으로, onChange 를 input 으로 위임한다 */
+const EVENT_PROP = {
+  click: "onClick", keydown: "onKeyDown", pointerdown: "onPointerDown", mousedown: "onMouseDown", mousemove: "onMouseMove",
+  focusin: "onFocus", focusout: "onBlur", input: "onChange"
+};
+/** React 18 이 모든 요소에 위임하지 않는 이벤트(popover 의 toggle, dialog 의 cancel·close). 연결 층이 요소에 직접 단다 */
+const NATIVE_EVENTS = ["toggle", "cancel", "close"];
+
+const camel = k => (k.startsWith("--") ? k : k.replace(/-([a-z])/g, (_, c) => c.toUpperCase()));
+
+/**
+ * 속성 묶음의 attrs 를 React prop 으로. undefined 는 넣지 않는다(작성자 prop 을 그대로 둔다).
+ * false·null 은 undefined 로 넣어 작성자 prop 을 지운다. true 는 aria·data 에서 ""(값 없는 속성), React 참·거짓 prop 에서 true 다.
+ * @param {Record<string, any> | undefined} attrs
+ */
+export function normalizeAttrs(attrs) {
+  /** @type {Record<string, any>} */
+  const out = {};
+  Object.entries(attrs || {}).forEach(([k, v]) => {
+    if (v === undefined) return;
+    const name = PROP_NAME[k] || k;
+    if (v === false || v === null) { out[name] = undefined; return; }
+    if (v === true) { out[name] = BOOL_PROPS.has(name) ? true : ""; return; }
+    out[name] = typeof v === "number" ? String(v) : v;
+  });
+  return out;
+}
+
+/** style 키: 케밥 → 낙타. 사용자 정의 속성(--x)은 그대로. null 은 뺀다 */
+export function normalizeStyle(style) {
+  if (!style) return undefined;
+  /** @type {Record<string, string>} */
+  const out = {};
+  Object.entries(style).forEach(([k, v]) => { if (v !== null && v !== undefined) out[camel(k)] = v; });
+  return out;
+}
+
+/** React 합성 이벤트를 코어가 읽는 중립 이벤트로. 코어는 아래 이름만 읽는다 */
+function neutral(e) {
+  const n = e.nativeEvent || e;
+  return {
+    type: n.type,
+    key: e.key,
+    isComposing: !!n.isComposing,
+    detail: n.detail,
+    newState: n.newState,
+    get defaultPrevented() { return !!e.defaultPrevented; },
+    preventDefault() { e.preventDefault(); },
+    stopPropagation() { e.stopPropagation(); }
+  };
+}
+
+/* ── 이벤트 처리기와 VNode ─────────────────────────────────────── */
+
+/** 표준 이름의 처리기 묶음 → React prop. 작성자 처리기를 먼저 부르고, 작성자가 기본 동작을 막았으면 코어 처리기는 부르지 않는다 */
+function eventProps(inst, on, user) {
+  /** @type {Record<string, Function>} */
+  const out = {};
+  Object.entries(on || {}).forEach(([name, fn]) => {
+    const prop = EVENT_PROP[name];
+    if (!prop || !fn) return;
+    const mine = user && user[prop];
+    out[prop] = e => {
+      if (typeof mine === "function") mine(e);
+      if (e.defaultPrevented && mine) return;
+      fn(neutral(e), infoOf(inst, e, e.currentTarget));
+    };
+  });
+  return out;
+}
+
+/** 코어가 낸 VNode 를 React 요소로. 디자인 묶음의 decorate 가 클래스와 아이콘 그림을 준다 */
+function renderVNode(inst, vn, i) {
+  if (typeof vn === "string") return vn;
+  const attrs = vn.attrs || {};
+  /** @type {Record<string, any>} */
+  const props = { key: vn.key !== undefined ? vn.key : `#${i}:${vn.tag}`, ...normalizeAttrs(attrs), ...eventProps(inst, vn.on, null) };
+  const style = normalizeStyle(vn.style);
+  if (style) props.style = style;
+  const d = inst.decorate ? inst.decorate({ component: inst.spec.name, part: attrs["data-cherrie-part"] || "", tag: vn.tag, attrs }) : null;
+  if (d && d.className) props.className = d.className;
+  if (d && d.attrs) Object.assign(props, normalizeAttrs(d.attrs));
+  if (vn.children === undefined) {
+    if (d && d.html) props.dangerouslySetInnerHTML = { __html: d.html };
+    return h(vn.tag, props);
+  }
+  return h(vn.tag, props, ...vn.children.map((c, j) => renderVNode(inst, c, j)));
+}
+
+/* ── 공장 ──────────────────────────────────────────────────────── */
+
+const mergeRefs = (...refs) => el => refs.forEach(r => {
+  if (typeof r === "function") r(el);
+  else if (r) r.current = el;
+});
+
+/* ── 공유 저장소 ───────────────────────────────────────────── */
+
+/** 문서 하나에 공유 저장소 하나(MachineInit.shared). 서랍 쌓임처럼 부품끼리 나누는 기록이 여기 있다 */
+const defaultShared = privateShared();
+const SharedCtx = React.createContext(defaultShared);
+
+/**
+ * 공유 저장소의 경계. 감싼 안쪽의 부품끼리만 서랍 쌓임 등을 나눈다. 없으면 모든 부품이 기본 저장소 하나를 나눈다.
+ * 한 페이지에 서로 모르는 앱(루트) 둘을 띄울 때, 시험에서 매번 깨끗한 저장소가 필요할 때 감싼다.
+ * @param {{ children?: React.ReactNode }} props
+ */
+export function CherrieRoot({ children }) {
+  const [shared] = React.useState(privateShared);
+  return h(SharedCtx.Provider, { value: shared }, children);
+}
+
+/**
+ * 부품 명세 하나로 React 컴포넌트를 만든다.
+ * 돌려준 것은 공급자 컴포넌트이고, 부위마다 부위 이름을 낙타 대문자로 바꾼 부위 컴포넌트를 속성으로 단다(root → Root, sourceOption → SourceOption).
+ * @param {ComponentSpec} spec
+ * @param {{ decorate?: (args: { component: string, part: string, tag: string, attrs: Record<string, any> }) => ({ className?: string, html?: string, attrs?: Record<string, any> } | null | undefined), displayName?: string }} [opts]
+ */
+export function createComponent(spec, opts = {}) {
+  const Ctx = React.createContext(/** @type {any} */ (null));
+  const display = opts.displayName || pascal(spec.name);
+
+  /** 공급자: DOM 을 그리지 않는다. 옵션·제어 값·on<사건> 을 prop 으로 받는다 */
+  function Provider(props) {
+    const rawId = React.useId();
+    const idBase = `cherrie-${rawId.replace(/[^A-Za-z0-9_-]/g, "")}`;
+    const ref = React.useRef(/** @type {any} */ (null));
+    const shared = React.useContext(SharedCtx);
+    if (!ref.current) ref.current = createInstance(spec, { idBase, props, decorate: opts.decorate, shared });
+    const inst = ref.current;
+    inst.props = props;
+    const [, force] = React.useReducer(x => x + 1, 0);
+    const state = React.useSyncExternalStore(inst.sub, inst.snap, inst.snap);
+
+    // 붙기·떼기. StrictMode 는 붙였다 떼었다 다시 붙인다: 뗄 때 기계를 없애고, 다시 붙으면 새 기계를 만든다
+    useIso(() => {
+      if (inst.dead) { inst.makeMachine(); force(); }
+      // 공유 저장소 구독 등 바깥에 거는 일은 붙을 때만 한다(만들기는 부작용이 없다)
+      const disconnect = inst.machine.connect();
+      return () => { disconnect(); inst.kill(); };
+    }, []);
+    // 그릴 때마다: 그린 상태를 적고 문서와 맞춘 뒤 효과를 실행한다(속성이 먼저, 효과가 나중)
+    useIso(() => {
+      inst.committed = state;
+      inst.sync();
+    });
+    useIso(() => {
+      const r = props.apiRef;
+      if (!r) return undefined;
+      if (typeof r === "function") r(inst.machine.api); else r.current = inst.machine.api;
+      return () => { if (typeof r === "function") r(null); else r.current = null; };
+    }, [props.apiRef, inst.machine]);
+
+    const value = React.useMemo(() => ({ inst, state, machine: inst.machine }), [inst, state, inst.machine]);
+    return h(Ctx.Provider, { value }, props.children);
+  }
+  Provider.displayName = display;
+
+  /** 부위 하나(또는 같은 요소가 맡는 여럿)를 그린다 */
+  function usePart(names, props, userRef) {
+    const ctx = React.useContext(Ctx);
+    if (!ctx) throw new Error(`Cherrie: <${display}.${pascal(names[0])}> 는 <${display}> 안에서 쓴다`);
+    const { inst } = ctx;
+    const m = inst.machine;
+    const key = React.useId();
+    const main = spec.parts[names[0]];
+    const all = names.concat(main.also || []).filter((n, i, a) => a.indexOf(n) === i);
+
+    // 부위 등록(ref). 이름 목록은 그리는 동안 바뀌지 않는다
+    const own = React.useCallback(el => { all.forEach(p => inst.register(p, key, el)); }, [inst, key]);
+    // popover 의 toggle, dialog 의 cancel·close 는 요소에 직접 단다
+    const nativeRef = React.useRef(/** @type {Record<string, Function>} */ ({}));
+    const listen = React.useMemo(() => {
+      /** @type {Element | null} */
+      let cur = null;
+      const fns = NATIVE_EVENTS.map(name => [name, e => { const f = nativeRef.current[name]; if (f) f(e); }]);
+      return el => {
+        if (cur) fns.forEach(([n, f]) => cur.removeEventListener(n, f));
+        cur = el;
+        if (cur) fns.forEach(([n, f]) => cur.addEventListener(n, f));
+      };
+    }, []);
+    useIso(() => { inst.markDirty(); });
+
+    const merged = inst.partBundle(all, key);
+    // 만들어 넣는 부위가 지금 없어야 하면 그리지 않는다
+    if (!merged) return null;
+    const { attrs, style, on: chained } = merged;
+
+    const { as, children, style: userStyle, ...rest } = props;
+    nativeRef.current = {};
+    NATIVE_EVENTS.forEach(n => {
+      if (!chained[n]) return;
+      // React 밖에서 온 사건(popover 의 toggle 등)으로 바뀐 상태는 React 가 다음 작업에서야 그린다. 그사이 다음 키가 오면
+      // 초점 효과(열린 메뉴의 첫 항목)보다 키가 먼저 닿는다. 바로 그리고 효과까지 실행한다
+      nativeRef.current[n] = e => flushSync(() => chained[n](e, infoOf(inst, e, e.currentTarget)));
+    });
+    const out = {
+      ...rest,
+      ...normalizeAttrs(attrs),
+      ...eventProps(inst, chained, rest),
+      ref: mergeRefs(userRef, own, listen)
+    };
+    const s = normalizeStyle(style);
+    if (s || userStyle) out.style = { ...(userStyle || {}), ...(s || {}) };
+    const kids = m.children(names[0]);
+    const Tag = as || main.tag || (main.generate && main.generate.tag) || "div";
+    if (kids !== undefined) return h(Tag, out, ...kids.map((c, i) => renderVNode(inst, c, i)));
+    return h(Tag, out, children);
+  }
+
+  /** @type {any} */
+  const Comp = Provider;
+  Object.keys(spec.parts).forEach(name => {
+    const P = React.forwardRef((props, ref) => usePart([name], props, ref));
+    P.displayName = `${display}.${pascal(name)}`;
+    Comp[pascal(name)] = P;
+  });
+  /** 부위 이름을 직접 주는 부위 컴포넌트. part 에 여럿을 주면 한 요소가 그 부위를 모두 맡는다 */
+  const Part = React.forwardRef((props, ref) => {
+    const { part, ...rest } = props;
+    return usePart(Array.isArray(part) ? part : [part], rest, ref);
+  });
+  Part.displayName = `${display}.Part`;
+  Comp.Part = Part;
+  /** 명령형 API(open, close, setOptions…) */
+  Comp.useApi = () => {
+    const ctx = React.useContext(Ctx);
+    return ctx ? ctx.machine.api : null;
+  };
+  Comp.spec = spec;
+  return Comp;
+}

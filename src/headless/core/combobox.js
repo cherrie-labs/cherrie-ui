@@ -3,7 +3,7 @@
    연결 층이 지우기·열기 단추, 숨은 값 칸, 목록 상자, 알림 칸을 만들어 넣는다. 목록 상자의 옵션은 children("listbox") 로 그린다.
    목록 상자는 popover(manual)로 최상위 층에 뜨고 뿌리에 anchor 로 붙는다. 초점은 늘 입력 칸에 있고, 강조는 aria-activedescendant 다. */
 
-import { createMachine, flag, ariaBool, ref, bundle, iconSlot, uid, VISUALLY_HIDDEN } from "./machine.js";
+import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN } from "./machine.js";
 import { filterOptions, splitHit } from "./text.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
@@ -37,11 +37,12 @@ const INNER = ["input", "clear", "toggle"];
 export const combobox = {
   name: "combobox",
   parts: {
-    root: { find: [{ self: true }] },
-    input: { find: [{ role: ["combobox"] }, { native: "input:not([type=hidden])" }] },
-    source: { find: [{ native: "select" }] },
+    root: { find: [{ self: true }], tag: "div" },
+    input: { find: [{ role: ["combobox"] }, { native: "input:not([type=hidden])" }], tag: "input" },
+    source: { find: [{ native: "select" }], tag: "select" },
     sourceOption: {
       find: [{ native: "option" }],
+      tag: "option",
       within: "source",
       many: true,
       read: {
@@ -73,6 +74,10 @@ export const combobox = {
     inputValue: { part: "input", prop: "value" },
     hiddenValue: { part: "hidden", prop: "value" }
   },
+  controls: {
+    open: { get: s => s.open, set: v => ({ type: v ? "open" : "close" }) },
+    value: { get: s => (s.sel ? String(s.sel.value) : ""), set: v => ({ type: "set-value", value: v }) }
+  },
   create: init => createCombobox(init)
 };
 
@@ -87,8 +92,8 @@ function toOption(raw) {
 /** @param {MachineInit} init */
 export function createCombobox(init) {
   const o = init.options;
-  const anchor = `--${uid("cherrie-anchor")}`;
-  const listId = init.ids.input ? `${init.ids.input}-list` : `${uid("cherrie-cb")}-list`;
+  const anchor = `--${idFor(init, "anchor")}`;
+  const listId = init.ids.input ? `${init.ids.input}-list` : `${idFor(init, "cb")}-list`;
   const options = (init.items.sourceOption || []).map(toOption);
 
   // 처음 고른 값: <option selected>, 없으면 숨은 칸에 이미 있는 값(서버가 채운 값)

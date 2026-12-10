@@ -4,7 +4,7 @@
    코어는 키보드, 고르기, 초점 요청만 낸다. 항목은 role=menuitem|menuitemcheckbox|menuitemradio 로 찾는다.
    항목의 체크·꺼짐은 마크업의 aria-checked·disabled·aria-disabled 가 원천이다. 앱이 바꾸면($items) 코어가 따른다. */
 
-import { createMachine, flag, ariaBool, ref, bundle, uid } from "./machine.js";
+import { createMachine, flag, ariaBool, ref, bundle, idFor } from "./machine.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
@@ -26,10 +26,11 @@ const ITEM_ROLES = ["menuitem", "menuitemcheckbox", "menuitemradio"];
 export const menu = {
   name: "menu",
   parts: {
-    root: { find: [{ self: true }] },
-    content: { find: [{ idref: "aria-controls" }] },
+    root: { find: [{ self: true }], tag: "button" },
+    content: { find: [{ idref: "aria-controls" }], tag: "div" },
     item: {
       find: [{ role: ITEM_ROLES }],
+      tag: "button",
       within: "content",
       many: true,
       read: {
@@ -44,6 +45,12 @@ export const menu = {
   },
   options: {
     popover: { part: "content", attr: "popover" }
+  },
+  controls: {
+    open: {
+      get: s => s.open,
+      set: v => (v ? { type: "open", focusFirst: true } : { type: "close", returnFocus: true })
+    }
   },
   create: init => createMenu(init)
 };
@@ -63,8 +70,8 @@ function toItem(raw) {
 
 /** @param {MachineInit} init */
 export function createMenu(init) {
-  const anchor = `--${uid("cherrie-anchor")}`;
-  const contentId = init.ids.content || uid("cherrie-menu");
+  const anchor = `--${idFor(init, "anchor")}`;
+  const contentId = init.ids.content || idFor(init, "menu");
 
   /** @type {MenuState} */
   const initial = {

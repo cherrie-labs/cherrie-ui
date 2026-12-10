@@ -1,0 +1,24 @@
+{
+  "component": "Menu",
+  "headless": "menu",
+  "parts": {
+    "anchor": { "design": true, "class": "cherrie-menu-anchor", "note": "단추와 메뉴를 감싸는 기준 상자. anchor positioning 이 없는 브라우저에서 자리를 잡는다" },
+    "root": { "in": "anchor", "props": { "type": "button" }, "states": ["aria-expanded"], "note": "여는 단추. 모양은 Button 을 작성자가 고른다" },
+    "content": {
+      "class": "cherrie-menu", "in": "anchor",
+      "states": [":popover-open"],
+      "variants": { "align": { "end": "cherrie-menu--end" } }
+    },
+    "label": { "design": true, "class": "cherrie-menu__label", "in": "content", "props": { "role": "presentation" } },
+    "item": {
+      "class": "cherrie-menu__item", "in": "content",
+      "props": { "type": "button" },
+      "states": ["aria-checked", ":disabled", "aria-disabled"],
+      "variants": { "tone": { "danger": "cherrie-menu__item--danger" } }
+    },
+    "check": { "design": true, "tag": "span", "class": "cherrie-menu__check", "in": "item", "icon": "check" },
+    "text": { "design": true, "tag": "span", "class": "cherrie-menu__text", "in": "item" },
+    "sep": { "design": true, "tag": "hr", "class": "cherrie-menu__sep", "in": "content", "props": { "role": "separator" } }
+  },
+  "iconSlots": []
+}

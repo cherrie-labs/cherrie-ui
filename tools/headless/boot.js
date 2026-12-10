@@ -1,8 +1,13 @@
-/* 시범 화면의 시작: 헤드리스 코어 명세 전부를 바닐라 연결 층에 붙인다.
+/* 시범 화면의 시작: 헤드리스 코어 명세 전부를 바닐라 연결 층에 붙인다. 디자인 꾸미기는 부위 대응표(src/partmap)를 읽는 디자인 묶음이 맡는다.
    window.CherrieHeadless.get(요소나 id) 로 명령형 API(open, close, setOptions…)를 얻는다. */
 import { specs } from "../../src/headless/core/index.js";
 import { start } from "../../src/headless/vanilla/index.js";
-import { decorate } from "./glue.js";
+import { createDecorator } from "../../src/design/decorate.js";
 
-window.CherrieHeadless = start(specs, { decorate });
+// 대응표의 아이콘 등록부에 없는 아이콘(옵션의 data-icon 등)은 옛 아이콘 런타임(legacy.js 의 Cherrie.icon)에서 받는다
+const iconSource = (name, weight) => {
+  const art = window.Cherrie && window.Cherrie.icon ? window.Cherrie.icon(name, { weight }) : null;
+  return art ? art.innerHTML : null;
+};
+window.CherrieHeadless = start(specs, { decorate: createDecorator({ iconSource }) });
 document.documentElement.setAttribute("data-headless-ready", "");

@@ -1,0 +1,88 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/drawer.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { drawer as spec } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
+import { describe } from "../design/decorate.js";
+import { cx, icon } from "./shared.js";
+
+const h = React.createElement;
+const H = createComponent(spec, { decorate: describe, displayName: "Drawer" });
+
+/** 헤드리스 부위 back. 헤드리스가 둘째 단부터 만드는 「← 아래 단 제목」 단추 */
+const DrawerBack = React.forwardRef(function DrawerBack({ className, children, ...props }, ref) {
+  return h(H.Back, { ...props, ref, className: cx("cherrie-drawer__back", className) }, children);
+});
+DrawerBack.displayName = "Drawer.Back";
+
+/** 헤드리스 부위 opener. 여는 단추. 모양은 Button 을 작성자가 고른다 */
+const DrawerOpener = React.forwardRef(function DrawerOpener({ className, children, ...props }, ref) {
+  return h(H.Opener, { "type": "button", ...props, ref, className: cx(className) }, children);
+});
+DrawerOpener.displayName = "Drawer.Opener";
+
+/** 헤드리스 부위 root */
+const DrawerRoot = React.forwardRef(function DrawerRoot({ className, children, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-overlay", "cherrie-overlay--drawer", className) }, children);
+});
+DrawerRoot.displayName = "Drawer.Root";
+
+/** 헤드리스 부위 panel. 폭은 style 의 --_w 로 준다 */
+const DrawerPanel = React.forwardRef(function DrawerPanel({ className, children, side, ...props }, ref) {
+  return h(H.Panel, { "as": "section", ...props, ref, className: cx("cherrie-drawer", {"left":"cherrie-drawer--left","bottom":"cherrie-drawer--bottom"}[side], className) }, children);
+});
+DrawerPanel.displayName = "Drawer.Panel";
+
+/** 헤드리스 부위 head */
+const DrawerHead = React.forwardRef(function DrawerHead({ className, children, ...props }, ref) {
+  return h(H.Head, { ...props, ref, className: cx("cherrie-drawer__head", className) }, h(DrawerBack), children);
+});
+DrawerHead.displayName = "Drawer.Head";
+
+/** 헤드리스 부위 title */
+const DrawerTitle = React.forwardRef(function DrawerTitle({ className, children, ...props }, ref) {
+  return h(H.Title, { ...props, ref, className: cx("cherrie-drawer__title", className) }, children);
+});
+DrawerTitle.displayName = "Drawer.Title";
+
+/** 헤드리스 부위 close */
+const DrawerClose = React.forwardRef(function DrawerClose({ className, children, ...props }, ref) {
+  return h(H.Close, { "type": "button", "aria-label": "닫기", ...props, ref, className: cx("cherrie-drawer__close", className) }, children === undefined ? icon("x") : children);
+});
+DrawerClose.displayName = "Drawer.Close";
+
+/** 헤드리스 부위 body */
+const DrawerBody = React.forwardRef(function DrawerBody({ className, children, ...props }, ref) {
+  return h(H.Body, { ...props, ref, className: cx("cherrie-drawer__body", className) }, children);
+});
+DrawerBody.displayName = "Drawer.Body";
+
+/** 헤드리스 부위 footer */
+const DrawerFooter = React.forwardRef(function DrawerFooter({ className, children, ...props }, ref) {
+  return h(H.Footer, { ...props, ref, className: cx("cherrie-drawer__foot", className) }, children);
+});
+DrawerFooter.displayName = "Drawer.Footer";
+
+/** 헤드리스 부위 closer. 닫는 단추. 모양은 Button 을 작성자가 고른다 */
+const DrawerCloser = React.forwardRef(function DrawerCloser({ className, children, ...props }, ref) {
+  return h(H.Closer, { "type": "button", ...props, ref, className: cx(className) }, children);
+});
+DrawerCloser.displayName = "Drawer.Closer";
+
+/** 공급자. DOM 을 그리지 않는다. 옵션(alert, variant, open)·제어 값(open)·on<사건> 을 prop 으로 받는다 */
+export function Drawer(props) {
+  return h(H, props);
+}
+Object.assign(Drawer, {
+  Opener: DrawerOpener,
+  Root: DrawerRoot,
+  Panel: DrawerPanel,
+  Head: DrawerHead,
+  Title: DrawerTitle,
+  Close: DrawerClose,
+  Body: DrawerBody,
+  Footer: DrawerFooter,
+  Closer: DrawerCloser,
+  Back: DrawerBack,
+  useApi: H.useApi,
+  Headless: H
+});

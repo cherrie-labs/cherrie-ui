@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>헤드리스 React: 제어 값·여러 루트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<div id="a"></div>
+<div id="b"></div>
+<script>
+  // ?react=18 이면 React 18 묶음
+  const s = document.createElement("script");
+  s.type = "module";
+  s.src = new URLSearchParams(location.search).get("react") === "18" ? ".build/controlled-18.js" : ".build/controlled.js";
+  document.body.append(s);
+</script>
+</body>
+</html>

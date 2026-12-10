@@ -15,6 +15,13 @@ const BUILT = [
   'examples/sample-site/system/assets/data.js', 'examples/sample-site/system/assets/component-docs.js', 'examples/sample-site/system/assets/playground-data.js', 'examples/sample-site/system/assets/playground-assets.js', 'examples/sample-site/system/assets/parts-data.js'
 ];
 const BUILDS = ['scripts/build_bundle.py', 'scripts/build_dist.py', 'scripts/build_tailwind.py', 'examples/sample-site/system/build.py'];
+// 부위 대응표(src/partmap/*.json)에서 만드는 파일: 디자인 묶음의 대응표·아이콘, 스타일 입힌 React·Vue 부품(scripts/gen/build.mjs).
+// 생성물을 손으로 고치면 여기서 실패한다(손 수정 0 을 지킨다). 폴더째 쓰므로 새로 생기거나 사라진 파일도 목록으로 견준다
+const NODE_BUILDS = ['scripts/gen/build.mjs'];
+const GEN_DIRS = ['src/react', 'src/vue'];
+const genFiles = async () => (await Promise.all(GEN_DIRS.map(async d => (await fs.readdir(path.join(root, d)).catch(() => [])).map(f => `${d}/${f}`)))).flat().sort();
+const genBefore = await genFiles();
+BUILT.push('src/design/partmap.js', 'src/design/icons.js', ...genBefore);
 // 문서 사이트 쪽 HTML 의 겉 틀 뼈대(build.py 의 shell.py 가 다시 쓴다). 컴포넌트를 더하고 빌드를 빠뜨리면 정적 탐색이 낡는다
 const SYS = 'examples/sample-site/system';
 // theme-preview.html 처럼 틀이 없는 쪽도 <head> 의 짝 문서 링크는 빌드가 쓴다
@@ -44,17 +51,19 @@ const before = await read();
 assert.deepEqual(stale(before, { ...before }), [], '같은 내용인데 다르다고 했다');
 assert.deepEqual(stale(before, { ...before, 'examples/sample-site/system/assets/data.js': before['examples/sample-site/system/assets/data.js'] + ' ' }), ['examples/sample-site/system/assets/data.js'], '한 글자 차이를 못 잡았다');
 
-let after, agentsAfter, partsAfter;
+let after, agentsAfter, partsAfter, genAfter;
 try {
   for (const b of BUILDS) execFileSync('python3', [path.join(root, b)], { cwd: root, stdio: 'pipe' });
+  for (const b of NODE_BUILDS) execFileSync(process.execPath, [path.join(root, b)], { cwd: root, stdio: 'pipe' });
   after = await read();
   agentsAfter = await agentFiles();
   partsAfter = await partFiles();
+  genAfter = await genFiles();
 } finally {
   for (const f of BUILT) if (before[f] !== null) await fs.writeFile(path.join(root, f), before[f]);
   // 빌드가 새로 만든 짝 문서는 지워 작업 폴더를 그대로 둔다
-  for (const f of [...(agentsAfter || []), ...(partsAfter || [])]) if (!agentsBefore.includes(f) && !partsBefore.includes(f)) await fs.rm(path.join(root, f));
+  for (const f of [...(agentsAfter || []), ...(partsAfter || []), ...(genAfter || [])]) if (!agentsBefore.includes(f) && !partsBefore.includes(f) && !genBefore.includes(f)) await fs.rm(path.join(root, f));
 }
-const changed = [...stale(before, after), ...(agentsAfter || []).filter(f => !agentsBefore.includes(f)), ...(partsAfter || []).filter(f => !partsBefore.includes(f))];
-assert.deepEqual(changed, [], `만든 파일이 소스보다 낡았다. python3 ${BUILDS.join(' && python3 ')} 를 돌리고 함께 커밋한다`);
+const changed = [...stale(before, after), ...(agentsAfter || []).filter(f => !agentsBefore.includes(f)), ...(partsAfter || []).filter(f => !partsBefore.includes(f)), ...(genAfter || []).filter(f => !genBefore.includes(f))];
+assert.deepEqual(changed, [], `만든 파일이 소스보다 낡았다. python3 ${BUILDS.join(' && python3 ')} && node ${NODE_BUILDS.join(' && node ')} 를 돌리고 함께 커밋한다`);
 console.log(`test-built-fresh: 만든 파일 ${BUILT.length}개가 소스와 맞음, 비교 시험 둘 통과`);

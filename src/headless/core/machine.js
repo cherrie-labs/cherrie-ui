@@ -146,3 +146,12 @@ export function privateShared() {
 /** 고유 번호. 코어가 id·anchor 이름을 지을 때 쓴다 */
 let seq = 0;
 export const uid = prefix => `${prefix}-${(++seq).toString(36)}`;
+
+/**
+ * 코어가 짓는 이름(id, anchor 이름). 연결 층이 init.idBase 를 주면 그것으로 짓는다.
+ * 서버에서 그린 HTML 과 브라우저에서 다시 그린 것이 같은 이름을 가져야 할 때(React 수화) 연결 층이 idBase 를 준다.
+ * 없으면 고유 번호로 짓는다(바닐라).
+ * @param {import("./contract").MachineInit} init
+ * @param {string} name
+ */
+export const idFor = (init, name) => (init.idBase ? `${init.idBase}-${name}` : uid(`cherrie-${name}`));

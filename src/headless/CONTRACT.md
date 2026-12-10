@@ -33,7 +33,8 @@ Cherrie 헤드리스는 세 겹이다. 코어(`core/`)는 부품마다 상태 �
 | --- | --- |
 | `name` | 붙는 이름. 바닐라에서는 `data-cherrie` 값, 이벤트 이름 `cherrie-<name>:select`의 가운데 |
 | `parts` | 부위 이름 → `PartSpec`(찾기, 만들어 넣기, 항목 읽기) |
-| `options` | 옵션 이름 → `ReadSpec`. 바닐라는 마크업에서 읽고, React는 같은 이름의 prop으로 받는다 |
+| `options` | 옵션 이름 → `ReadSpec`. 바닐라는 마크업에서 읽고, React는 같은 이름의 prop으로 받는다(prop이 없으면 그린 문서에서 같은 규칙으로 읽는다). 제어 값과 이름이 같은 옵션(Dialog의 `open`)은 prop이 아니라 문서에서만 읽는다 |
+| `controls` | 바깥에서 제어할 수 있는 값 이름 → `{ get(state), set(value) → 사건 }`. 상태 모양을 모르는 연결 층이 값을 읽고 바꾼다. React는 `<이름>`·`default<이름>`·`on<이름>Change`, Vue는 `v-model:<이름>`으로 받는다. 지금은 Dialog·Drawer `open`, Menu `open`, Combobox `open`·`value` |
 | `create(init)` | 상태 기계(`Machine`)를 만든다 |
 
 ### 부위 찾기(바닐라)
@@ -55,6 +56,11 @@ Cherrie 헤드리스는 세 겹이다. 코어(`core/`)는 부품마다 상태 �
 `generate`가 있는 부위를 찾지 못하면 연결 층이 만들어 넣는다. 자리는 `near` 부위에서 `up` 단계 올라간 요소를 기준으로 `append`·`prepend`·`before`·`after`다. `near` 부위가 없으면 `fallback`의 자리를 차례로 본다. 서랍의 돌아가기 단추는 제목의 부모, 머리(`data-cherrie-part="head"`), 상자 차례다. `props(part)`가 `null`이면 그 부위는 지금 없어야 하므로 만든 요소를 뺀다. 만든 요소에는 코어가 `data-cherrie-part`를 단다. 클래스는 디자인 묶음이 `decorate` 갈고리로 단다(아래 「디자인 묶음과의 경계」).
 
 React 연결 층은 찾기를 쓰지 않는다. 부위는 부품 컴포넌트(`<Dialog.Panel>` 등)가 렌더하고 ref로 등록한다. 찾기 표는 바닐라 마크업의 약속이다.
+
+요소를 직접 그리는 연결 층(React·Vue)을 위해 `PartSpec`에 두 칸이 있다. 바닐라는 읽지 않는다.
+
+- `tag`: 부위 컴포넌트의 기본 태그(`<Dialog.Root>`는 `dialog`, `<Menu.Root>`는 `button`). 작성자가 `as`로 바꿀 수 있다.
+- `also`: 이 부위의 요소가 함께 맡는 부위. 머리의 X 단추(`close`)는 닫는 단추(`closer`)이기도 하다. 바닐라 마크업은 두 표시를 다 달고, 부위 컴포넌트는 두 묶음을 합쳐 단다.
 
 ### 항목과 옵션 읽기
 
@@ -100,7 +106,9 @@ interface Machine {
 
 - `subscribe`의 듣개는 상태가 바뀌거나 효과가 쌓이면 불린다. 인자는 없다. React는 `useSyncExternalStore(subscribe, getState)`로 쓴다. `getState()`는 바뀔 때마다 새 객체이고, 안 바뀌면 같은 객체다.
 - `send` 도중에 다시 들어온 사건은 지금 전이가 끝난 뒤 차례로 처리한다.
-- `init`(`MachineInit`)은 `name`, `options`, `ids`(작성자가 적은 부위 id), `items`(모음 부위의 첫 항목), `label`(뿌리의 이름: `aria-labelledby`가 가리키는 글자, 없으면 `aria-label`), `shared`다.
+- `init`(`MachineInit`)은 `name`, `options`, `ids`(작성자가 적은 부위 id), `items`(모음 부위의 첫 항목), `label`(뿌리의 이름: `aria-labelledby`가 가리키는 글자, 없으면 `aria-label`), `shared`, `idBase`다.
+- `idBase`는 코어가 짓는 이름(대화상자 쌓임 id, 메뉴·목록 상자 id, anchor 이름)의 접두다. 있으면 모듈 전역 번호 대신 `<idBase>-<이름>`으로 짓는다. 서버에서 그린 HTML과 수화한 것이 같은 이름이어야 하는 React 연결 층이 `useId()`로 지어 준다. 바닐라는 주지 않는다. CSS 이름에 들어가므로 영문자·숫자·`-`·`_`만 쓴다.
+- 연결 층은 뿌리의 이름이 바뀌면 `{ type: "$label", label }`을 보낸다. React는 제목이 그려진 뒤에야 이름을 알기 때문이다(서랍 쌓임의 「← 아래 단 제목」이 쓴다).
 - `shared(key, make)`는 연결 층 하나(바닐라 `start()` 한 번, React Provider 하나)가 나눠 주는 공유 저장소다. 부품끼리 나누는 기록은 모듈 전역이 아니라 여기에 둔다. 지금 쓰는 키는 서랍 쌓임 `"cherrie:drawer-stack"` 하나다. 주지 않으면 기계 하나만의 저장소를 쓴다.
 - `create`는 바깥을 건드리지 않는다. 공유 저장소 구독은 `connect()`에서 한다. 연결 층은 붙일 때(바닐라 mount, React `useEffect`) 부르고, 뗄 때 돌려받은 함수를 부른다. 그 함수는 여러 번 불러도 한 번만 돈다. 만들고 버린 기계(React StrictMode)는 아무것도 구독하지 않는다.
 - `props()`·`children()`은 상태만 읽는다. 쌓임 자리처럼 바깥에서 온 값은 사건(`stack`)으로 상태에 담은 뒤 읽는다.
@@ -224,6 +232,22 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 3단계 검토 반영 | Menu `$items`의 `checked`를 그대로 받음 | 없음 |
 | 3단계 검토 반영 | Combobox `query` detail에 `id`, `setOptions(list, meta)`, `$items`(옵션 원천) 처리 | 응답 짝짓기를 쓰려면 `meta`를 넘긴다 |
 | 2단계 검토 반영 | Dialog 부위 `cancel` 추가. alertdialog의 첫 초점이 「발의 첫 닫는 단추」에서 「`data-autofocus` → `cancel` 부위 → 상자 자체」로 바뀜 | 위험 확인 대화상자의 취소 단추에 `data-cherrie-part="cancel"`을 단다. 없으면 초점이 상자로 간다 |
+| 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
+
+## 요소를 그리는 연결 층(React·Vue)
+
+React(`react/index.js`)와 Vue(`vue/index.js`, 증명판)는 `createComponent(spec, { decorate })` 하나로 공급자 컴포넌트와 부위 컴포넌트(부위 이름의 낙타 대문자: `<Dialog.Root>`, `<Combobox.SourceOption>`)를 만든다. 부품 이름으로 갈라지는 코드는 없다. 프레임워크와 무관한 일은 `dom/instance.js`가 한다.
+
+- 부위 등록: 부위 컴포넌트가 ref로 요소를 등록하고, 인스턴스가 `Ref`를 요소로 바꿔 효과 실행기에 넘긴다. 모음 부위는 문서 순서로 정렬한다. 그리지 않은 부위가 찾기에 「뿌리 자신」을 두면 뿌리로 본다(상자가 없는 대화상자).
+- 그린 뒤 맞추기: `$items`·`$label`을 보내고, 제어 값을 맞추고, 효과를 실행한 뒤 옵션을 문서에서 읽어 `$options`를 보낸다. 옵션을 효과 뒤에 읽는 까닭은 `<dialog>`의 `open`처럼 효과가 바꾸는 브라우저 상태가 옵션의 원천이기 때문이다.
+- 제어 값: 처음 붙을 때 `<이름>`(없으면 `default<이름>`)으로 맞춘다. 코어가 값을 바꾸면 `on<이름>Change`를 부르고, 부모가 prop을 바꾸지 않으면(거부) 다음 마이크로태스크에 제어 값으로 되돌린다.
+- 사건: `cherrie-<name>:<사건>`을 공급자의 `on<사건>` prop으로 부른다(`onSelect`, `onQuery`).
+- id: 부위 id는 `<idBase>-<부위>`다. 작성자 id가 필요한 부위는 공급자 `ids`로 준다(`<Menu ids={{ content: "m1" }}>`). 코어가 짓는 id(메뉴 `content` 등)는 부위 컴포넌트의 `id` prop보다 앞선다.
+- 공유 저장소: 기본은 문서 하나에 저장소 하나다. 서로 모르는 앱 둘을 한 쪽에 띄우거나 시험에서 매번 새 저장소가 필요하면 `<CherrieRoot>`로 감싼다. 서랍 쌓임은 같은 `CherrieRoot` 안에서만 나눈다.
+- 붙기·떼기: 만들 때는 부작용이 없고, 붙을 때(`useLayoutEffect`, Vue `onMounted`) `connect()`, 뗄 때 끊고 기계를 없앤다. StrictMode가 붙였다 떼었다 다시 붙이면 새 기계를 만든다.
+- 서버 그리기: `renderToString`은 처음 상태(닫힘, 빈 목록 상자)를 그린다. 처음 `open`·`value`, 문서에서 읽는 항목·옵션은 수화한 뒤에 붙는다. id·anchor 이름은 `idBase`로 지어 서버와 같다.
+- 이름 바꾸기: React는 표준 이벤트 이름을 `onClick`·`onKeyDown`…으로, `focusin`·`focusout`을 `onFocus`·`onBlur`로, `input`을 `onChange`로 바꾼다. React 18이 위임하지 않는 `toggle`·`cancel`·`close`는 요소에 직접 단다. `popovertarget`은 React 19에서 `popoverTarget`, 18에서 소문자 그대로 넘긴다. Vue는 모든 이벤트를 요소에 직접 달므로 `on<이름>` 그대로다.
+- 디자인 묶음: `decorate({ component, part, tag, attrs })`가 `{ className, html, attrs }`를 돌려주면 VNode에 클래스와 아이콘 그림을 단다(`src/design/decorate.js`의 `describe`). 스타일 입힌 부품(`src/react`·`src/vue`)은 부위 대응표(`src/partmap`)에서 생성기가 만든다.
 
 ## 디자인 묶음과의 경계
 

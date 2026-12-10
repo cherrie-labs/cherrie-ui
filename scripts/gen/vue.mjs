@@ -1,0 +1,96 @@
+// Vue 생성기 틀(증명판) — 부품 모형(model.mjs)에서 스타일 입힌 Vue 부품을 쓴다. React 틀(react.mjs)과 같은 모형을 읽고, 부품 이름으로 갈라지지 않는다.
+// 지금은 Dialog 하나만 낸다(VUE_COMPONENTS). 틀 자체는 모든 부품에 같은 규칙을 쓴다.
+
+const HEAD = src => `/* 생성물 — 고치지 않는다. 원천: ${src} + scripts/gen/vue.mjs(Vue 틀). 다시 만들기: node scripts/gen/build.mjs */\n`;
+const q = s => JSON.stringify(s);
+/** 증명으로 내는 부품 */
+const VUE_COMPONENTS = ['Dialog'];
+
+const pascalOf = (m, name) => m.parts.find(p => p.name === name).Name;
+
+/** @param {import('./model.mjs').PartModel} p */
+function partCode(m, p) {
+  const fn = `${m.component}${p.Name}`;
+  const variantProps = p.variants.map(v => v.prop);
+  const classArgs = [
+    ...p.classes.map(q),
+    ...p.variants.map(v => (v.boolean ? `props.${v.prop} && ${q(v.map.true)}` : `${q(v.map)}[props.${v.prop}]`)),
+    'attrs.class'
+  ].join(', ');
+  const target = p.kind === 'design' ? q(p.tag) : `H.${p.Name}`;
+  const defaults = Object.entries({ ...(p.retag ? { as: p.tag } : {}), ...p.props }).map(([k, v]) => `${q(k)}: ${q(v)}, `).join('');
+  const own = p.icon ? `slots.default ? slots.default() : [icon(${q(p.icon)})]` : 'slots.default ? slots.default() : []';
+  const gen = n => `h(${m.component}${pascalOf(m, n)})`;
+  const kids = p.prepend.length || p.append.length ? `[${[...p.prepend.map(gen), `...(${own})`, ...p.append.map(gen)].join(', ')}]` : own;
+  // 헤드리스 부위 컴포넌트는 기본 슬롯 함수로, 태그(디자인만의 부위)는 자식 배열로 넘긴다
+  const children = p.kind === 'design' ? kids : `{ default: () => ${kids} }`;
+  let body = `h(${target}, { ${defaults}...attrs, class: cx(${classArgs}) }, ${children})`;
+  if (p.before.length || p.after.length) body = `[${[...p.before.map(gen), body, ...p.after.map(gen)].join(', ')}]`;
+  const propsDecl = variantProps.length ? `\n  props: { ${variantProps.map(v => `${v}: { type: [String, Boolean], default: undefined }`).join(', ')} },` : '';
+  return `const ${fn} = defineComponent({
+  name: ${q(`${m.component}${p.Name}`)},
+  inheritAttrs: false,${propsDecl}
+  setup(props, { attrs, slots }) {
+    return () => ${body};
+  }
+});
+`;
+}
+
+/** @param {import('./model.mjs').ComponentModel} m */
+function componentFile(m) {
+  const parts = m.parts.filter(p => p.kind !== 'vnode');
+  const order = [...parts.filter(p => p.generated), ...parts.filter(p => !p.generated)];
+  return `${HEAD(m.file)}import { defineComponent, h } from "vue";
+import { ${m.headless} as spec } from "../headless/core/index.js";
+import { createComponent } from "../headless/vue/index.js";
+import { describe } from "../design/decorate.js";
+import { cx, icon } from "./shared.js";
+
+const H = createComponent(spec, { decorate: describe, displayName: ${q(m.component)} });
+
+${order.map(p => partCode(m, p)).join('\n')}
+/** 공급자. DOM 을 그리지 않는다. 옵션(${m.options.join(', ') || '없음'})·v-model 값(${m.controls.join(', ') || '없음'})·on<사건> 을 받는다 */
+export const ${m.component} = defineComponent({
+  name: ${q(m.component)},
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    return () => h(H, attrs, slots);
+  }
+});
+Object.assign(${m.component}, {
+${parts.map(p => `  ${p.Name}: ${m.component}${p.Name},`).join('\n')}
+  Headless: H
+});
+`;
+}
+
+function sharedFile() {
+  return `${HEAD('src/design/icons.js')}import { h } from "vue";
+import { iconInner, iconWeight } from "../design/icons.js";
+
+/** 클래스 이름 잇기(빈 값은 뺀다) */
+export const cx = (...list) => list.filter(Boolean).join(" ") || undefined;
+
+/** 아이콘 하나. 바닐라 아이콘 런타임이 만드는 svg 와 같은 꼴이다 */
+export function icon(name, weight) {
+  const w = iconWeight(name, weight);
+  return h("svg", {
+    viewBox: "0 0 256 256", fill: "currentColor", class: "cherrie-icon", "data-icon": name, "data-weight": w, "aria-hidden": "true",
+    innerHTML: iconInner(name, w) || ""
+  });
+}
+`;
+}
+
+/** @param {import('./model.mjs').ComponentModel[]} models */
+export function files(models) {
+  const picked = models.filter(m => VUE_COMPONENTS.includes(m.component));
+  /** @type {Record<string, string>} */
+  const out = {
+    'src/vue/shared.js': sharedFile(),
+    'src/vue/index.js': `${HEAD('src/partmap/*.json')}${picked.map(m => `export { ${m.component} } from "./${m.component}.js";`).join('\n')}\nexport { icon } from "./shared.js";\nexport { addIcons } from "../design/icons.js";\nexport { createComponent, CherrieRoot } from "../headless/vue/index.js";\n`
+  };
+  picked.forEach(m => { out[`src/vue/${m.component}.js`] = componentFile(m); });
+  return out;
+}
