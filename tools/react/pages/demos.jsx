@@ -366,3 +366,7 @@ function ComboboxDemo() {
 }
 
 export const demos = { Dialog: DialogDemo, Drawer: DrawerDemoFlat, Menu: MenuDemo, Combobox: ComboboxDemo };
+
+// data 묶음(7단계)
+import { dataDemos } from './demos-data.jsx';
+Object.assign(demos, dataDemos({ useApiFor }));

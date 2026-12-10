@@ -3,7 +3,7 @@
   "headless": "metadata-list",
   "parts": {
     "root": { "name": "Root", "class": "cherrie-metadata",
-      "variants": { "horizontal": { "true": "cherrie-metadata--horizontal" }, "columns": { "true": "cherrie-metadata--columns" } } },
+      "variants": { "orientation": { "horizontal": "cherrie-metadata--horizontal" }, "layout": { "columns": "cherrie-metadata--columns" } } },
     "item": { "name": "Item", "design": true, "class": "cherrie-metadata__item", "in": "root" },
     "key": { "name": "Key", "design": true, "tag": "dt", "class": null, "in": "item" },
     "detail": { "name": "Detail", "design": true, "tag": "dd", "class": null, "in": "item" },

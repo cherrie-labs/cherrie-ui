@@ -3,7 +3,7 @@
   "headless": "stat",
   "parts": {
     "group": { "name": "Group", "design": true, "class": "cherrie-stat-group",
-      "variants": { "joined": { "true": "cherrie-stat-group--joined" } },
+      "variants": { "variant": { "joined": "cherrie-stat-group--joined" } },
       "note": "지표 묶음. 숫자 꼴은 data-format(exact·compact)으로 정한다" },
     "item": { "name": "Item", "design": true, "class": "cherrie-stat", "in": "group",
       "variants": { "interactive": { "true": "cherrie-stat--interactive" } } },

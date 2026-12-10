@@ -460,11 +460,11 @@ export const partmap = {
         "name": "Root",
         "class": "cherrie-metadata",
         "variants": {
-          "horizontal": {
-            "true": "cherrie-metadata--horizontal"
+          "orientation": {
+            "horizontal": "cherrie-metadata--horizontal"
           },
-          "columns": {
-            "true": "cherrie-metadata--columns"
+          "layout": {
+            "columns": "cherrie-metadata--columns"
           }
         }
       },
@@ -534,8 +534,8 @@ export const partmap = {
         "design": true,
         "class": "cherrie-stat-group",
         "variants": {
-          "joined": {
-            "true": "cherrie-stat-group--joined"
+          "variant": {
+            "joined": "cherrie-stat-group--joined"
           }
         },
         "note": "지표 묶음. 숫자 꼴은 data-format(exact·compact)으로 정한다"
@@ -687,8 +687,8 @@ export const partmap = {
           "data-swap"
         ],
         "variants": {
-          "body": {
-            "true": "cherrie-timestamp--body"
+          "size": {
+            "body": "cherrie-timestamp--body"
           }
         },
         "note": "datetime 에 ISO 시각, data-style 에 꼴(relative·short·datetime·full·time·long). 글자는 헤드리스가 쓴다"

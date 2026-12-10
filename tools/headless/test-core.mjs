@@ -685,9 +685,12 @@ test('서식: 옛 Cherrie.format 과 같은 글자(기준 시각은 넘긴다)',
 test('Timestamp: 상대 시각 글자, 60초 타이머, datetime 이 바뀌면 다시 쓰고 data-swap', () => {
   const now = '2026-12-10T10:00:00+09:00';
   const m = timestamp.create({ name: 'timestamp', options: { datetime: '2026-12-10T09:57:00+09:00', format: 'relative', now }, ids: {}, items: {} });
-  assert.deepEqual(m.children('root'), ['3분 전']);
-  assert.equal(m.props('root').attrs['data-swap'], false);
+  assert.deepEqual(m.children('root'), [''], '붙기 전(서버 그리기)에는 비어 있다');
+  m.api.refresh();
+  assert.deepEqual(m.children('root'), [''], '붙기 전에는 다시 세지 않는다');
   m.connect();
+  assert.deepEqual(m.children('root'), ['3분 전']);
+  assert.equal(m.props('root').attrs['data-swap'], false, '처음 세기는 움직이지 않는다');
   assert.deepEqual(m.takeEffects().map(f => [f.type, f.ms]), [['timer', 60000]]);
   m.send({ type: '$options', options: { datetime: '2026-12-10T09:50:00+09:00', format: 'relative', now } });
   assert.deepEqual(m.children('root'), ['10분 전']);

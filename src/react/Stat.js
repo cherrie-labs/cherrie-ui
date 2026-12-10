@@ -9,8 +9,8 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, displayName: "Stat" });
 
 /** 디자인만의 부위(div). 지표 묶음. 숫자 꼴은 data-format(exact·compact)으로 정한다 */
-const StatGroup = React.forwardRef(function StatGroup({ as, className, children, joined, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-stat-group", joined && "cherrie-stat-group--joined", className) }, children);
+const StatGroup = React.forwardRef(function StatGroup({ as, className, children, variant, ...props }, ref) {
+  return h(as || "div", { ...props, ref, className: cx("cherrie-stat-group", {"joined":"cherrie-stat-group--joined"}[variant], className) }, children);
 });
 StatGroup.displayName = "Stat.Group";
 

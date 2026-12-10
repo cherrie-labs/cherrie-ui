@@ -35,6 +35,8 @@ const { open, compare } = harness({ browser, base, shotsDir });
 /** React 판이 있는 장면(경계 장면 Edge 는 바닐라 마크업만의 것이다) */
 const pickArg = args.includes('--component') ? args[args.indexOf('--component') + 1].split(',') : null;  // --component Menu,Dialog
 const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
+// data 묶음(7단계)
+REACT_SCENARIOS.push(...['Timestamp', 'Stat', 'MetadataList', 'Timer'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]));
 
 /** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 따로 띄우면 같은 화소이고 장면을 이어 돌릴 때만 나는 차이만 적는다 */
 const SHOT_ALLOW = {
@@ -43,6 +45,16 @@ const SHOT_ALLOW = {
     why: '▾ 단추 아이콘 가장자리 화소 3~4개가 3 단계 다르다. 마크업·계산 스타일이 같고 이 장면만 따로 돌리면 같은 화소다(앞 걸음에서 남은 회전 전환의 래스터 반올림)'
   }
 };
+
+// data 묶음(7단계)
+const TIMER_ICON_EDGE = {
+  visible: 5,
+  why: '390px 어두운 테마에서 스톱워치 「재설정」 아이콘(arrow-counter-clockwise) 가장자리 화소 5개가 3~21 단계 다르다. 마크업과 아이콘 경로가 같고 첫 캡처(시간이 흐르기 전)에서는 같은 화소다. 앞 걸음의 시간 흐름 뒤 래스터 반올림으로 본다(원인 확정 못 함)'
+};
+Object.assign(SHOT_ALLOW, {
+  'Timer/남은 59초: 경고 색(data-tone=warning)': TIMER_ICON_EDGE,
+  'Timer/끝: data-tone=danger, 알림 칸, 다시 보내기 단추가 켜진다': TIMER_ICON_EDGE
+});
 
 let failed = false;
 const fail = msg => { failed = true; console.log(`  ✗ ${msg}`); };

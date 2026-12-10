@@ -20,6 +20,14 @@ export const TOP_KEYS = ['component', 'headless', 'parts', 'iconSlots'];
 export const PART_KEYS = ['name', 'class', 'in', 'design', 'vnode', 'tag', 'props', 'icon', 'variants', 'states', 'note'];
 export const SLOT_KEYS = ['part', 'icon', 'note'];
 
+/** 옵션 읽기 규칙(ReadSpec)에서 prop 타입을 정한다 @param {any} rs @returns {'boolean' | 'number' | 'string'} */
+function optionType(rs) {
+  if (rs.any) return rs.any.every(r => optionType(r) === 'boolean') ? 'boolean' : 'string';
+  if (rs.present || rs.equals !== undefined) return 'boolean';
+  if (rs.number) return 'number';
+  return ['disabled', 'readOnly', 'checked', 'open'].includes(rs.prop) ? 'boolean' : 'string';
+}
+
 /**
  * 대응표의 꼴을 본다. 문제 목록을 돌려준다(빈 목록이면 통과)
  * @param {string} file @param {any} map
@@ -67,7 +75,7 @@ export async function coreSpecs() {
  * 만들어 넣는 부위(generated)는 공개 부위로 내보내지 않는다. 생성 부품이 그 자리(Slot)에 스스로 그린다.
  * @typedef {{ name: string, rank: number, multi: boolean }} Slot
  *   rank 는 코어 generate 의 자리(0)와 fallback(1…) 순위. multi 면 자리 후보가 여럿이라 가장 앞선 후보 하나만 그린다(연결 층의 Slot)
- * @typedef {{ component: string, headless: string, file: string, parts: PartModel[], options: string[], controls: string[], controlTypes: Record<string, string>, optionTypes: Record<string, string>, iconSlots: any[] }} ComponentModel
+ * @typedef {{ component: string, headless: string, exportName: string, file: string, parts: PartModel[], options: string[], controls: string[], controlTypes: Record<string, string>, optionTypes: Record<string, string>, iconSlots: any[] }} ComponentModel
  */
 
 /** @returns {Promise<ComponentModel[]>} */
@@ -81,6 +89,9 @@ export async function buildModels() {
     const bad = schemaProblems(file, map);
     if (bad.length) throw new Error(bad.join('\n'));
     for (const p of Object.keys(spec.parts)) if (!map.parts[p]) fail(`코어 부위 ${p} 가 대응표에 없다`);
+    // 생성 부품은 낙타 꼴 이름으로 명세를 가져온다. 코어가 그 이름으로 같은 명세를 내보내는지 본다
+    const core = await import(pathToFileURL(path.join(root, 'src/headless/core/index.js')).href);
+    if (core[map.headless.replace(/-([a-z])/g, (_, c) => c.toUpperCase())] !== spec) fail(`코어가 명세 ${map.headless} 를 낙타 꼴 이름으로 내보내지 않는다`);
     /** @type {Record<string, PartModel>} */
     const parts = {};
     for (const [name, p] of Object.entries(map.parts)) {
@@ -134,14 +145,14 @@ export async function buildModels() {
     }
     out.push({
       component: map.component, headless: map.headless, file,
+      // 코어가 내보내는 이름: 명세 이름의 낮은 낙타 꼴(metadata-list → metadataList)
+      exportName: map.headless.replace(/-([a-z])/g, (_, c) => c.toUpperCase()),
       parts: Object.values(parts),
       options: Object.keys(spec.options || {}),
       controls: Object.keys(spec.controls || {}),
-      // 옵션의 타입: 읽는 방법에서 정한다(있음·같음·여럿 중 하나 → 참·거짓, number → 수, DOM 참·거짓 prop → 참·거짓, 그 밖 → 글자)
-      optionTypes: Object.fromEntries(Object.entries(spec.options || {}).map(([k, rs]) => [k,
-        rs.present || rs.equals !== undefined || rs.any ? 'boolean'
-          : rs.number ? 'number'
-            : ['disabled', 'readOnly', 'checked', 'open'].includes(rs.prop) ? 'boolean' : 'string'])),
+      // 옵션의 타입: 읽는 방법에서 정한다(있음·같음 → 참·거짓, number → 수, DOM 참·거짓 prop → 참·거짓, 그 밖 → 글자).
+      // any(차례로 읽어 처음 참인 값)는 갈래들의 타입을 따른다. 갈래가 모두 참·거짓이면 참·거짓, 아니면 글자
+      optionTypes: Object.fromEntries(Object.entries(spec.options || {}).map(([k, rs]) => [k, optionType(rs)])),
       controlTypes: Object.fromEntries(Object.entries(spec.controls || {}).map(([k, c]) => [k, c.type || 'unknown'])),
       iconSlots: map.iconSlots || []
     });

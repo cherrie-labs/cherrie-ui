@@ -35,6 +35,14 @@ export async function build() {
       icons[n][w] = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
     }
   }
+  // data 묶음(7단계): Timer 의 재생·멈춤(채움 굵기)·재설정, Stat 의 증감 화살표
+  for (const n of ['play', 'pause', 'arrow-counter-clockwise', 'arrow-up', 'arrow-down']) {
+    icons[n] = {};
+    for (const w of ['regular', 'bold', 'fill']) {
+      const svg = await fs.readFile(path.join(root, 'vendor/phosphor', w, `${n}.svg`), 'utf8');
+      icons[n][w] = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+    }
+  }
   await fs.writeFile(path.join(OUT, 'demo-icons.json'), JSON.stringify(icons));
 
   const common = { bundle: true, jsx: 'transform', logLevel: 'error', define: { 'process.env.NODE_ENV': '"development"' }, loader: { '.jsx': 'jsx' } };

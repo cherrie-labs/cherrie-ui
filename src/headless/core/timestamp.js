@@ -1,6 +1,7 @@
 /* Timestamp — <time datetime> 의 글자를 상대 시각(「3분 전」)이나 정한 꼴로 쓰고, 상대 시각이면 60초마다 다시 센다. DOM 을 모른다.
    원천은 마크업이다: datetime, data-style, 기준 시각(조상의 data-now, 없으면 <html data-cherrie-now>, 없으면 지금).
    앱이 datetime 을 바꾸면 연결 층이 다시 읽어 보내고($options) 코어가 새 글자를 쓴다. 글자가 바뀌면 data-swap 을 잠깐 단다(디자인 CSS 의 바뀜 움직임).
+   글자는 붙은 뒤(start)에 처음 센다. 그 전(서버 그리기·수화 첫 그림)에는 비어 있다. 서버와 브라우저의 「지금」·시간대가 달라 글자가 어긋나지 않게 하려는 것이고, 옛 마크업도 스크립트가 돌기 전에는 비어 있었다.
    옛 스크립트와 다른 점: 화면에 보일 때만 세던 것(IntersectionObserver)은 하지 않는다. 숨어 있어도 60초마다 센다(글자만 바뀐다). */
 
 import { createMachine, flag, bundle } from "./machine.js";
@@ -40,7 +41,7 @@ function createTimestamp(init) {
   }
 
   const o0 = init.options;
-  const initial = { options: o0, text: textOf(o0), swap: false, rev: 0 };
+  const initial = { options: o0, text: "", swap: false, rev: 0, connected: false };
   const relative = s => (s.options.format || "relative") === "relative";
 
   /** 글자를 다시 센다. 바뀌었으면 data-swap 을 달고 움직임이 끝나면 뗀다 */
@@ -59,18 +60,22 @@ function createTimestamp(init) {
 
   function transition(s, e, fx) {
     switch (e.type) {
-      case "start":
-        arm(s, fx);
-        return s;
+      case "start": {
+        // 붙은 순간 처음 센다(움직임 없이)
+        const next = recount({ ...s, connected: true }, fx, false);
+        arm(next, fx);
+        return next;
+      }
       case "tick": {
         const next = recount(s, fx, true);
         arm(next, fx);
         return next;
       }
       case "refresh":
-        return recount(s, fx, true);
+        return s.connected ? recount(s, fx, true) : s;
       case "$options": {
         const next = { ...s, options: /** @type {any} */ (e.options) };
+        if (!s.connected) return next;
         const out = recount(next, fx, true);
         if (relative(out) !== relative(s)) arm(out, fx);
         return out;

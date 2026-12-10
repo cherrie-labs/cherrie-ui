@@ -24,7 +24,7 @@
 | 칸 | 뜻 |
 | --- | --- |
 | `component` | 스타일 입힌 부품의 이름(`<Menu>`, `<Menu.Item>`) |
-| `headless` | 코어 명세 이름(`src/headless/core/index.js`의 `specs`) |
+| `headless` | 코어 명세 이름(`src/headless/core/index.js`의 `specs`). 생성 부품은 이 이름의 낮은 낙타 꼴(`metadata-list` → `metadataList`)로 명세를 가져오므로 코어가 그 이름으로 내보내야 한다 |
 | `parts.<부위>.name` | 프레임워크용 이름(React·Vue 생성 부품의 `<Dialog.Trigger>`). Radix·Base UI 관례를 따른다. 없으면 부위 이름의 낙타 대문자. 코어 부위 이름·바닐라 속성은 바뀌지 않고, 헤드리스 연결 층(`createComponent`)은 코어 부위 이름(`<Dialog.Opener>`)을 쓴다 |
 | `parts.<부위>.class` | 그 부위에 붙는 클래스(빈칸으로 여럿). `null`이면 클래스가 없다 |
 | `parts.<부위>.in` | 해부 나무의 부모 부위. 연결 층이 만들어 넣는 부위의 자리(코어 `generate`의 `near`·`up`)를 이 나무에서 푼다 |

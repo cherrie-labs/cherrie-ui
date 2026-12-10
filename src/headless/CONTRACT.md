@@ -12,7 +12,7 @@ Cherrie 헤드리스는 세 겹이다. 코어(`core/`)는 부품마다 상태 �
 
 연결 층에는 부품 이름으로 갈라지는 분기가 없다. 부품마다 다른 것은 모두 부품 명세(`ComponentSpec`)의 자료에서 온다. 연결 층이 하는 일은 셋이다.
 
-1. 코어를 구독해, 바뀔 때마다 부위마다 `props(part, key)`를 요소에 다시 옮겨 적는다. `children(part)`가 배열이면 그 부위의 자식을 VNode로 맞춘다.
+1. 코어를 구독해, 바뀔 때마다 부위마다 `props(part, key)`를 요소에 다시 옮겨 적는다. `children(part)`가 배열이면 그 부위의 자식을 VNode로 맞춘다. 여러 개 부위(`many`)는 항목마다 `children(part, key)`를 묻는다.
 2. 속성 묶음의 표준 이벤트 이름을 프레임워크 꼴로 바꿔 단다.
 3. 코어가 부위 이름으로 부르는 요소(`Ref`)를 실제 요소로 바꿔 효과 실행기에 넘긴다.
 
@@ -96,7 +96,7 @@ interface Machine {
   subscribe(listener: () => void): () => void;
   send(event: MachineEvent): void;
   props(part: string, key?: string): PropBundle | null;
-  children(part: string): Array<VNode | string> | undefined;
+  children(part: string, key?: string): Array<VNode | string> | undefined;
   takeEffects(): Effect[];
   takeRequests(): Array<{ name: string; value: unknown }>;   // 제어 값 요청
   api: Record<string, Function>;   // open, close, setOptions …
@@ -204,6 +204,7 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | `announce` | 알림 칸의 글자를 비웠다가 다시 적는다(같은 문장도 다시 읽힌다) |
 | `emit` | 이벤트를 낸다(`native`면 `Event`, 아니면 `CustomEvent`). `cancelable`이면 막혔을 때 `otherwise`, 아니면 `then`을 보낸다. `detail`의 최상위 `Ref`는 요소로 바꾼다 |
 | `timer`, `cancel-timer` | 이름 붙은 타이머 |
+| `clipboard` | `text`를 클립보드에 쓴다(`navigator.clipboard.writeText`, `timeout`이 있으면 그 안에). 되면 `then`, 안 되거나 클립보드가 없으면 `otherwise`를 보낸다 |
 
 모르는 효과를 받으면 실행기는 오류를 던진다. 코어와 실행기의 판이 어긋났다는 뜻이기 때문이다.
 
@@ -216,6 +217,13 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 - 위험 확인은 뿌리(`<dialog>`)나 상자의 `role="alertdialog"`로 안다. 첫 초점은 `data-autofocus` → 취소 부위(`data-cherrie-part="cancel"`) → 상자 자체 순이다. 취소 부위가 없으면 어떤 단추에도 초점을 주지 않는다. 위험 단추의 클래스(`cherrie-btn--danger`)와 `data-cherrie-close`가 달렸는지, 단추의 자리는 읽지 않는다. 지금 스크립트는 그 클래스가 있는 `role="dialog"`도 위험 확인으로 보지만, 헤드리스에서는 `role="alertdialog"`를 달아야 한다.
 - 앱이 `showModal()`로 직접 열면 코어가 열림을 따라잡고 첫 초점 규칙, 쌓임, `cherrie-<이름>:open`을 같게 한다. 따라잡기 전에 온 Esc는 막지 않는다.
 - 서랍의 돌아가기 단추는 제목이 없으면(`aria-label`로 이름을 단 서랍) 머리, 그것도 없으면 상자 맨 앞에 둔다.
+
+### Timestamp·Stat·MetadataList·Timer(7단계 data 묶음)
+
+- Timestamp 글자는 붙은 뒤(`connect`)에 처음 센다. 서버 그리기와 수화 첫 그림에서는 빈 `<time datetime>`이다. 기준 시각은 옵션 `now`(조상 `data-now`, 없으면 `<html data-cherrie-now>`), 없으면 지금이다. 꼴 옵션 이름은 React `style`과 겹치지 않게 `format`(마크업은 그대로 `data-style`)이다.
+- Stat은 숫자 묶음의 꼴을 조상 `[data-format]`에서 읽는다(지금 스크립트는 `.cherrie-stat-group` 클래스에서 읽었다). 칸으로 나눈 글자는 `aria-hidden`, 읽히는 글자는 `sr` 부위 하나다.
+- MetadataList 복사 단추의 이름은 `data-copy-label` → `aria-label` 순으로 읽는다. 복사한 뒤 1.5초 동안 이름을 「복사했습니다」로 바꾸고 원래 이름은 `data-copy-label`에 남긴다. React에서 작성자가 `aria-label`을 주면 작성자 값이 이기므로 이름이 바뀌지 않는다. 바뀌게 하려면 `data-copy-label`로 이름을 준다.
+- Timer는 시각을 `clockSource.now()`에서 읽고 250ms마다 다시 센다. 토글 단추는 `aria-pressed`와 `data-pressed`를 함께 바꾼다.
 
 ### Combobox(비동기)
 
@@ -236,6 +244,8 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 3단계 검토 반영 | Menu `$items`의 `checked`를 그대로 받음 | 없음 |
 | 3단계 검토 반영 | Combobox `query` detail에 `id`, `setOptions(list, meta)`, `$items`(옵션 원천) 처리 | 응답 짝짓기를 쓰려면 `meta`를 넘긴다 |
 | 2단계 검토 반영 | Dialog 부위 `cancel` 추가. alertdialog의 첫 초점이 「발의 첫 닫는 단추」에서 「`data-autofocus` → `cancel` 부위 → 상자 자체」로 바뀜 | 위험 확인 대화상자의 취소 단추에 `data-cherrie-part="cancel"`을 단다. 없으면 초점이 상자로 간다 |
+| 7단계 data 묶음 | `Machine.children(part, key?)`: 여러 개 부위는 항목마다 자식을 준다(복사 단추의 아이콘, 타이머 글자 칸) | 연결 층은 `many` 부위의 항목마다 `key`를 넘겨 묻는다. 한 개 부위는 그대로 |
+| 7단계 data 묶음 | 효과 `clipboard` 추가 | DOM 실행기가 `text`를 클립보드에 쓰고 `then`·`otherwise`를 보낸다 |
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
 

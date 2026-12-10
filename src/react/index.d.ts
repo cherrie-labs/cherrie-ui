@@ -11,7 +11,7 @@ export interface ProviderProps {
   [event: `on${string}`]: ((...args: any[]) => void) | undefined;
 }
 
-export declare const Combobox: ((props: ProviderProps & { disabled?: boolean; readOnly?: boolean; invalid?: boolean; async?: boolean; creatable?: boolean; debounce?: number; name?: boolean; emptyText?: string; loadingText?: string; inputValue?: string; hiddenValue?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string) => void }) => React.ReactElement) & {
+export declare const Combobox: ((props: ProviderProps & { disabled?: boolean; readOnly?: boolean; invalid?: boolean; async?: boolean; creatable?: boolean; debounce?: number; name?: string; emptyText?: string; loadingText?: string; inputValue?: string; hiddenValue?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string) => void }) => React.ReactElement) & {
   Field: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   InputGroup: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Input: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"input"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["input"]>>;
@@ -66,7 +66,7 @@ export declare const Menu: ((props: ProviderProps & { popover?: string; open?: b
 };
 
 export declare const MetadataList: ((props: ProviderProps & {  }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"dl"> & { as?: React.ElementType; horizontal?: boolean; columns?: boolean } & React.RefAttributes<HTMLElementTagNameMap["dl"]>>;
+  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"dl"> & { as?: React.ElementType; orientation?: "horizontal"; layout?: "columns" } & React.RefAttributes<HTMLElementTagNameMap["dl"]>>;
   Item: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Key: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"dt"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["dt"]>>;
   Detail: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"dd"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["dd"]>>;
@@ -77,7 +77,7 @@ export declare const MetadataList: ((props: ProviderProps & {  }) => React.React
 };
 
 export declare const Stat: ((props: ProviderProps & { text?: string; format?: string; decimals?: string; locale?: string }) => React.ReactElement) & {
-  Group: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType; joined?: boolean } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Group: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType; variant?: "joined" } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Item: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType; interactive?: boolean } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Label: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Value: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
@@ -99,8 +99,8 @@ export declare const Timer: ((props: ProviderProps & { mode?: string; duration?:
   Headless: any;
 };
 
-export declare const Timestamp: ((props: ProviderProps & { datetime?: string; format?: string; now?: boolean }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"time"> & { as?: React.ElementType; body?: boolean } & React.RefAttributes<HTMLElementTagNameMap["time"]>>;
+export declare const Timestamp: ((props: ProviderProps & { datetime?: string; format?: string; now?: string }) => React.ReactElement) & {
+  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"time"> & { as?: React.ElementType; size?: "body" } & React.RefAttributes<HTMLElementTagNameMap["time"]>>;
   useApi(): Record<string, (...args: any[]) => any> | null;
   Headless: any;
 };

@@ -9,8 +9,8 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, displayName: "Timestamp" });
 
 /** 헤드리스 부위 root. datetime 에 ISO 시각, data-style 에 꼴(relative·short·datetime·full·time·long). 글자는 헤드리스가 쓴다 */
-const TimestampRoot = React.forwardRef(function TimestampRoot({ className, children, body, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-timestamp", body && "cherrie-timestamp--body", className) }, children);
+const TimestampRoot = React.forwardRef(function TimestampRoot({ className, children, size, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-timestamp", {"body":"cherrie-timestamp--body"}[size], className) }, children);
 });
 TimestampRoot.displayName = "Timestamp.Root";
 

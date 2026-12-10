@@ -1,6 +1,6 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/metadata-list.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import * as React from "react";
-import { metadata-list as spec } from "../headless/core/index.js";
+import { metadataList as spec } from "../headless/core/index.js";
 import { createComponent } from "../headless/react/index.js";
 import { describe } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
@@ -15,8 +15,8 @@ const MetadataListLive = React.forwardRef(function MetadataListLive({ className,
 MetadataListLive.displayName = "MetadataList.Live";
 
 /** 헤드리스 부위 root */
-const MetadataListRoot = React.forwardRef(function MetadataListRoot({ className, children, horizontal, columns, ...props }, ref) {
-  return h(React.Fragment, null, h(H.Root, { ...props, ref, className: cx("cherrie-metadata", horizontal && "cherrie-metadata--horizontal", columns && "cherrie-metadata--columns", className) }, children), h(MetadataListLive));
+const MetadataListRoot = React.forwardRef(function MetadataListRoot({ className, children, orientation, layout, ...props }, ref) {
+  return h(React.Fragment, null, h(H.Root, { ...props, ref, className: cx("cherrie-metadata", {"horizontal":"cherrie-metadata--horizontal"}[orientation], {"columns":"cherrie-metadata--columns"}[layout], className) }, children), h(MetadataListLive));
 });
 MetadataListRoot.displayName = "MetadataList.Root";
 
