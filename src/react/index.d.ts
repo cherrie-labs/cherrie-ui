@@ -34,6 +34,18 @@ export declare const Badge: StaticPart<"span", { tone?: "success" | "warning" | 
   Text: StaticPart<"span", {  }>;
 };
 
+export declare const Banner: ((props: ProviderProps & { hidden?: boolean }) => React.ReactElement) & {
+  Stack: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType; tone?: "success" | "warning" | "danger" | "brand" } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Text: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"p"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["p"]>>;
+  Title: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Link: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"a"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["a"]>>;
+  Actions: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Close: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  useApi(): Record<string, (...args: any[]) => any> | null;
+  Headless: any;
+};
+
 export declare const Blockquote: StaticPart<"figure", { pull?: boolean }> & {
   Mark: StaticPart<"svg", {  }>;
   Body: StaticPart<"blockquote", {  }>;
@@ -87,6 +99,14 @@ export declare const Combobox: ((props: ProviderProps & { disabled?: boolean; re
 };
 
 export declare const Container: StaticPart<"div", { measure?: "fluid" | "prose" }>;
+
+export declare const CopyButton: ((props: ProviderProps & { copy?: string; targetText?: boolean; label?: string; ownText?: string; type?: string; copied?: boolean }) => React.ReactElement) & {
+  Text: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Target: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"code"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["code"]>>;
+  Button: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  useApi(): Record<string, (...args: any[]) => any> | null;
+  Headless: any;
+};
 
 export declare const Dialog: ((props: ProviderProps & { alert?: boolean; variant?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }) => React.ReactElement) & {
   Trigger: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
@@ -152,6 +172,32 @@ export declare const Heading: StaticPart<"h2", { size?: "1" | 1 | "2" | 2 | "3" 
   Actions: StaticPart<"div", {  }>;
 };
 
+export declare const HoverCard: ((props: ProviderProps & { openDelay?: number; closeDelay?: number; popover?: string; role?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }) => React.ReactElement) & {
+  Anchor: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Trigger: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"a"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["a"]>>;
+  Content: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Header: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Who: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Name: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Meta: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Body: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Footer: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  useApi(): Record<string, (...args: any[]) => any> | null;
+  Headless: any;
+};
+
+export declare const InlineConfirm: ((props: ProviderProps & { async?: boolean; busyLabel?: string; idleLabel?: string }) => React.ReactElement) & {
+  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Trigger: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  Content: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Text: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"p"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["p"]>>;
+  Actions: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Confirm: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  Cancel: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  useApi(): Record<string, (...args: any[]) => any> | null;
+  Headless: any;
+};
+
 export declare const Kbd: StaticPart<"kbd", { size?: "sm" | "lg" }> & {
   Combo: StaticPart<"span", {  }>;
   Separator: StaticPart<"span", {  }>;
@@ -188,6 +234,18 @@ export declare const Page: StaticPart<"div", {  }> & {
   Actions: StaticPart<"div", {  }>;
   Shell: StaticPart<"div", { fold?: "lg" }>;
   ShellNav: StaticPart<"nav", {  }>;
+};
+
+export declare const Popover: ((props: ProviderProps & { popover?: string; tabindex?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }) => React.ReactElement) & {
+  Anchor: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Trigger: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  Content: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType; side?: "top"; align?: "end" } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Title: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"h2"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["h2"]>>;
+  Body: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Footer: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Close: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  useApi(): Record<string, (...args: any[]) => any> | null;
+  Headless: any;
 };
 
 export declare const Progress: StaticPart<"div", { tone?: "success" | "warning" | "danger"; size?: "sm"; indeterminate?: boolean }> & {
@@ -319,6 +377,21 @@ export declare const Timeline: StaticPart<"ol", {  }> & {
   Title: StaticPart<"p", {  }>;
   Description: StaticPart<"p", {  }>;
   Who: StaticPart<"span", {  }>;
+};
+
+export declare const Toast: ((props: ProviderProps & {  }) => React.ReactElement) & {
+  Region: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Trigger: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  useApi(): Record<string, (...args: any[]) => any> | null;
+  Headless: any;
+};
+
+export declare const Tooltip: ((props: ProviderProps & { side?: string; align?: string; describedby?: string }) => React.ReactElement) & {
+  Anchor: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Trigger: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  Content: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType; side?: "bottom"; align?: "start" | "end" } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  useApi(): Record<string, (...args: any[]) => any> | null;
+  Headless: any;
 };
 
 /** 부위 태그의 요소 타입(HTML·SVG) */

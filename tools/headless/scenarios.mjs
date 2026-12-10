@@ -38,7 +38,31 @@ export function observe() {
       const input = r.querySelector('input:not([type=hidden])'), hidden = r.querySelector('input[type=hidden]');
       return `${r.id}:${input ? input.value : ''}|${hidden ? `${hidden.name}=${hidden.value}` : '-'}|clear=${(() => { const c = r.querySelector('button[aria-label="선택 지우기"]'); return c ? !c.hidden : null; })()}`;
     }),
-    outputs: [...document.querySelectorAll('.pv-out')].map(o => o.textContent.trim())
+    outputs: [...document.querySelectorAll('.pv-out')].map(o => o.textContent.trim()),
+    // 7단계 묶음 B(float): 떠 있는 층·알림. 미리보기의 정지 그림(inert·aria-hidden)은 빼고 움직이는 예만 본다
+    float: (() => {
+      const live = el => !el.closest('[inert], [aria-hidden="true"]');
+      const shown = el => !el.hidden && !el.closest('[hidden]');
+      return {
+        tips: [...document.querySelectorAll('[role="tooltip"], .cherrie-tooltip')].filter(live).map(t => {
+          const a = t.parentElement;
+          const trigger = a && a.querySelector('button, a[href]');
+          return `${t.id}|${trigger ? trigger.getAttribute('aria-describedby') : ''}|${a && a.hasAttribute('data-dismissed') ? 'dismissed' : ''}`;
+        }),
+        banners: [...document.querySelectorAll('[data-cherrie="banner"]')].map((b, i) => `${b.id || i}:${b.hidden ? 'hidden' : 'shown'}${b.hasAttribute('data-closing') ? '+closing' : ''}`),
+        toasts: [...document.querySelectorAll('.cherrie-toast-region .cherrie-toast')].map(t =>
+          `${[...t.classList].filter(c => c.startsWith('cherrie-toast--')).join(',')}|${t.textContent.replace(/\s+/g, '')}|${t.closest('[role]') ? t.closest('[role]').getAttribute('role') : ''}${t.hasAttribute('data-closing') ? '+closing' : ''}`),
+        confirms: [...document.querySelectorAll('[data-cherrie="inline-confirm"]')].map(r => {
+          const box = r.querySelector('[role="group"]'), ok = r.querySelector('[data-confirm-ok]');
+          const err = [...r.querySelectorAll('[role="alert"]')].filter(shown).map(e => e.textContent.trim()).join('');
+          return `${r.getAttribute('data-status')}|box=${box ? !box.hidden : null}|ok=${ok ? `${ok.textContent.trim()}${ok.disabled ? '+disabled' : ''}` : ''}|err=${err}`;
+        }),
+        copies: [...document.querySelectorAll('[data-cherrie="copy"]')].map(b => {
+          const bubble = b.nextElementSibling && [b.nextElementSibling, b.nextElementSibling.nextElementSibling].find(n => n && n.matches('[popover], .cherrie-copy__bubble'));
+          return `${b.getAttribute('aria-label')}|${b.hasAttribute('data-copied') ? 'copied' : ''}|${bubble && bubble.matches(':popover-open') ? bubble.textContent.trim() : ''}`;
+        })
+      };
+    })()
   };
 }
 
@@ -255,4 +279,59 @@ export const SCENARIOS = {
     ['다시 누르면 다시 요청해 결과가 온다', click('#e-cb'), { wait: 600 }]
   ]
 };
+
+// 7단계 묶음 B(float): 떠 있는 층·알림
+const tipBtn = label => `[data-cherrie="tooltip"] [aria-label="${label}"]`;
+Object.assign(SCENARIOS, {
+  Popover: [
+    ['마우스로 열면 상자 자체에 초점', click('[aria-controls="pop-1"]'), { shot: true }],
+    ['Tab 은 첫 조작 요소로', press('Tab')],
+    ['Esc 로 닫고 단추로', press('Escape')],
+    ['Enter 로 열면 첫 조작 요소에 초점', press('Enter')],
+    ['상자 안 닫는 단추(초기화)로 닫으면 단추로', click('#pop-1 [data-cherrie-close]')],
+    ['다시 열고 바깥 누르기', async p => { await p.click('[aria-controls="pop-1"]'); await p.mouse.click(700, 600); }]
+  ],
+  Tooltip: [
+    ['가리키면 말풍선', p => p.hover(tipBtn('새 프로젝트')), { shot: true, wait: 300 }],
+    ['가리킨 채 Esc 로 닫기', async p => { await p.hover(tipBtn('새 프로젝트')); await p.keyboard.press('Escape'); }, { wait: 200 }],
+    ['초점을 옮기면 다시 뜬다', p => p.focus(tipBtn('검색')), { shot: true, wait: 300 }],
+    ['초점 상태에서 Esc', press('Escape'), { wait: 200 }],
+    ['Tab 으로 다음 단추', press('Tab'), { wait: 300 }]
+  ],
+  HoverCard: [
+    ['링크를 0.5초 가리키면 카드', p => p.hover('[data-cherrie="hover-card"] a.cherrie-link'), { wait: 800, shot: true }],
+    ['떠나면 0.2초 뒤 닫힌다', p => p.mouse.move(5, 5), { wait: 500 }],
+    ['키보드로 초점이 오면 바로 연다', press('Tab'), { wait: 100, shot: true }],
+    ['Tab 으로 카드 안 링크', press('Tab'), { wait: 300 }],
+    ['Esc 는 닫고 트리거로', press('Escape'), { wait: 300 }],
+    ['다음 트리거로 Tab', press('Tab'), { wait: 300 }],
+    ['Esc', press('Escape'), { wait: 300 }]
+  ],
+  Banner: [
+    ['닫기를 누르면 닫히고 알린다', click('#pv-b1 [data-cherrie-close]'), { wait: 450 }],
+    ['둘째 띠도 닫기', click('#pv-b2 [data-cherrie-close]'), { wait: 450, shot: true }],
+    ['모두 다시 띄우기', click('#pv-reset'), { wait: 600, shot: true }],
+    ['키보드로 셋째 띠 닫기', async p => { await p.focus('#pv-b3 [data-cherrie-close]'); await p.keyboard.press('Enter'); }, { wait: 450 }]
+  ],
+  Toast: [
+    ['저장: 성공 토스트', click('button[data-cherrie-toast*="success"]'), { shot: true }],
+    ['전송: 오류 토스트(되돌리기 단추)', click('#pv-err'), { shot: true }],
+    ['되돌리기를 누르면 닫히고 새 토스트', click('.cherrie-toast-region .cherrie-toast__action'), { wait: 450 }],
+    ['첫 토스트를 닫기 단추로 닫기', p => p.click('.cherrie-toast-region .cherrie-toast button[aria-label="닫기"]'), { wait: 450 }],
+    ['5초 뒤 저절로 닫힌다', () => {}, { wait: 5300 }]
+  ],
+  InlineConfirm: [
+    ['시작 단추를 누르면 확인 상자, 초점은 취소', click('#pv-ic [data-confirm-start]'), { shot: true }],
+    ['Esc 로 돌아가고 시작 단추에 초점', press('Escape')],
+    ['Enter 로 다시 열기', press('Enter')],
+    ['Shift+Tab 으로 확인 단추, Enter 로 바쁨', async p => { await p.keyboard.press('Shift+Tab'); await p.keyboard.press('Enter'); }, { shot: true }],
+    ['실패하면 문장과 확인 단추에 초점', () => {}, { wait: 1100, shot: true }],
+    ['다시 누르면 성공해 처음으로', press('Enter'), { wait: 1100 }]
+  ],
+  CopyButton: [
+    ['data-copy 단추 누르기', click('[data-cherrie="copy"][data-copy="--cherrie-border-subtle"]'), { wait: 1200, shot: true }],
+    ['앞 형제 글자를 복사하는 단추', p => p.click('.pv-row .cherrie-copy-text:nth-child(2) [data-cherrie="copy"]'), { wait: 1200 }],
+    ['말풍선이 사라진다', () => {}, { wait: 3200 }]
+  ]
+});
 

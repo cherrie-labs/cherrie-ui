@@ -8,6 +8,7 @@ import { dialog, drawer, menu, combobox } from '../../src/headless/core/index.js
 import { splitHit, particle, filterOptions } from '../../src/headless/core/text.js';
 import { createStack } from '../../src/headless/core/stack.js';
 import { applyBundle, restore } from '../../src/headless/vanilla/apply.js';
+import { popover, tooltip, hoverCard, banner, toast, inlineConfirm, copyButton } from '../../src/headless/core/index.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 assert.equal(typeof globalThis.document, 'undefined', 'node 에는 document 가 없어야 한다');
@@ -650,6 +651,217 @@ test('Combobox 제어 value: 고르기는 요청만 하고 고른 값을 두되,
 test('Menu 항목: 역할을 모르는 항목은 menuitem', () => {
   const m = menu.create({ name: 'menu', options: {}, ids: { content: 'mc' }, items: {} });
   assert.equal(m.props('item', 'x').attrs.role, 'menuitem');
+});
+
+/* ── 7단계 묶음 B(float): 떠 있는 층·알림 ── */
+const mk = (spec, options = {}, ids = {}, items = {}) => spec.create({ name: spec.name, options, ids, items });
+
+test('Popover: 키보드로 열면 첫 조작 요소, 포인터로 열면 상자, 닫히면 초점이 안에 있을 때만 단추로', () => {
+  const m = mk(popover, {}, { content: 'p1' });
+  assert.equal(m.props('root').attrs.popovertarget, 'p1');
+  assert.equal(m.props('root').attrs['aria-expanded'], 'false');
+  fire(m, 'root', 'click', ev({ detail: 0 }));
+  fire(m, 'content', 'toggle', ev({ newState: 'open' }));
+  assert.deepEqual(types(m.takeEffects()), ['position', 'focus-initial']);
+  assert.equal(m.props('root').attrs['aria-expanded'], 'true');
+  assert.equal(m.props('content').attrs['data-open'], true);
+  fire(m, 'content', 'toggle', ev({ newState: 'closed' }));
+  const back = m.takeEffects();
+  assert.deepEqual(back.map(f => [f.type, f.target.$part, !!f.orBody]), [['focus', 'root', true]]);
+  fire(m, 'root', 'click', ev({ detail: 1 }));
+  fire(m, 'content', 'toggle', ev({ newState: 'open' }));
+  assert.deepEqual(m.takeEffects().map(f => [f.type, f.target.$part]), [['position', 'content'], ['focus', 'content']]);
+  fire(m, 'closer', 'click', ev(), info(), 'k1');
+  assert.deepEqual(types(m.takeEffects()), ['hide-popover']);
+});
+
+test('Popover: 작성자 tabindex 는 건드리지 않고, 열림의 원천은 브라우저 popover(toggle 은 사실)다', () => {
+  assert.equal(mk(popover, { tabindex: '0' }).props('content').attrs.tabindex, undefined);
+  assert.equal(mk(popover, {}).props('content').attrs.tabindex, '-1');
+  // Menu 와 같다: 제어 중이어도 toggle 은 관문을 지나지 않고, 연결 층이 부모에게 알린 뒤 부모 값으로 되돌린다
+  const m = mk(popover);
+  m.send({ type: '$controlled', name: 'open', on: true });
+  fire(m, 'content', 'toggle', ev({ newState: 'open' }));
+  assert.equal(m.getState().open, true);
+  m.send({ type: '$control', name: 'open', value: false });
+  assert.deepEqual(types(m.takeEffects()), ['position', 'focus', 'hide-popover']);
+});
+
+test('Tooltip: aria-describedby 를 잇고, 가리키는 동안만 Esc 를 듣고, Esc 는 data-dismissed', () => {
+  const m = mk(tooltip, { describedby: 'help', side: 'left', align: 'start' }, { tip: 't1' });
+  assert.equal(m.props('trigger').attrs['aria-describedby'], 'help t1');
+  assert.deepEqual([m.props('tip').attrs['data-side'], m.props('tip').attrs['data-align']], ['top', 'start'], '모르는 쪽은 top');
+  assert.equal(m.props('tip').attrs['data-open'], false);
+  fire(m, 'root', 'pointerenter');
+  assert.deepEqual(types(m.takeEffects()), ['listen-key']);
+  assert.equal(m.props('tip').attrs['data-open'], true);
+  fire(m, 'root', 'focusin');
+  assert.deepEqual(m.takeEffects(), [], '이미 듣고 있다');
+  m.send({ type: 'escape' });
+  assert.equal(m.props('root').attrs['data-dismissed'], true);
+  assert.equal(m.props('tip').attrs['data-open'], false);
+  fire(m, 'root', 'pointerleave');
+  fire(m, 'root', 'focusout', ev(), info({ relatedInside: false }));
+  assert.deepEqual(types(m.takeEffects()), ['unlisten']);
+  fire(m, 'root', 'pointerenter');
+  assert.equal(m.props('root').attrs['data-dismissed'], false, '다시 가리키면 푼다');
+  // 아무도 가리키지 않을 때의 Esc 는 닫지 않는다
+  const idle = mk(tooltip, {});
+  idle.send({ type: 'escape' });
+  assert.equal(idle.props('root').attrs['data-dismissed'], false);
+});
+
+test('HoverCard: 손가락은 무시, 가리키면 지연 뒤 열고, Esc 뒤에는 다시 가리킬 때까지 열지 않는다', () => {
+  const m = mk(hoverCard, { openDelay: 300 });
+  fire(m, 'root', 'pointerenter', ev({ pointerType: 'touch' }));
+  assert.deepEqual(m.takeEffects(), []);
+  fire(m, 'root', 'pointerenter', ev({ pointerType: 'mouse' }));
+  const fx = m.takeEffects();
+  assert.deepEqual(fx.map(f => f.type), ['cancel-timer', 'timer']);
+  assert.equal(fx[1].ms, 300);
+  m.send(fx[1].then);
+  assert.deepEqual(types(m.takeEffects()), ['cancel-timer', 'show-popover', 'position', 'listen-key', 'emit']);
+  assert.equal(m.props('trigger').attrs['aria-expanded'], 'true');
+  assert.equal(m.props('card').attrs.popover, 'manual');
+  m.send({ type: 'escape' });
+  assert.deepEqual(types(m.takeEffects()), ['cancel-timer', 'unlisten', 'hide-popover', 'focus']);
+  m.send({ type: 'show' });
+  assert.equal(m.getState().open, false, '닫은 뒤 다시 가리키기 전에는 열지 않는다');
+  fire(m, 'root', 'pointerleave', ev({ pointerType: 'mouse' }));
+  m.send({ type: 'show' });
+  assert.equal(m.getState().open, true);
+});
+
+test('HoverCard: 키보드 초점이 트리거에 오면 바로, 포인터 초점이면 열지 않는다. 처음에는 aria-expanded 를 적지 않는다', () => {
+  const m = mk(hoverCard);
+  assert.equal(m.props('trigger').attrs['aria-expanded'], undefined);
+  fire(m, 'root', 'focusin', ev(), info({ targetParts: ['trigger'], focusVisible: false }));
+  assert.equal(m.getState().open, false);
+  fire(m, 'root', 'focusout', ev(), info({ relatedInside: false }));
+  fire(m, 'root', 'focusin', ev(), info({ targetParts: ['trigger'], focusVisible: true }));
+  assert.equal(m.getState().open, true);
+});
+
+test('Banner: 닫기는 막을 수 있는 사건 → data-closing → hidden, show 로 다시, 마크업 hidden 을 따른다', () => {
+  const m = mk(banner);
+  fire(m, 'closer', 'click', ev(), info(), 'k1');
+  const [e] = m.takeEffects();
+  assert.equal(e.type, 'emit');
+  assert.equal(e.name, 'cherrie-banner:dismiss');
+  assert.equal(e.cancelable, true);
+  assert.deepEqual(e.detail.banner, { $part: 'root' });
+  assert.equal(m.getState().status, 'shown', '앱이 막을 수 있게 사건 뒤에 닫는다');
+  m.send(e.then);
+  assert.equal(m.props('root').attrs['data-closing'], true);
+  const [exit] = m.takeEffects();
+  m.send(exit.then);
+  assert.deepEqual(m.props('root').attrs, { hidden: true, 'data-closing': false });
+  m.api.show();
+  assert.equal(m.props('root').attrs.hidden, false);
+  m.send({ type: '$options', options: { hidden: true } });
+  assert.equal(m.getState().status, 'hidden');
+  assert.equal(mk(banner, { hidden: true }).getState().status, 'hidden');
+});
+
+test('Toast: 종류별 칸·자동 닫힘·멈춤과 남은 시간·닫힘 움직임 뒤 빼기·단추의 JSON', () => {
+  const m = mk(toast, {}, {}, { trigger: [{ key: 'b1', opts: '{"tone":"success","title":"저장"}' }, { key: 'b2', opts: '{망가짐' }] });
+  m.send({ type: 'show', opts: { tone: 'success', title: '저장했습니다' }, now: 1000 });
+  let fx = m.takeEffects();
+  assert.deepEqual(fx.map(f => f.type), ['top-layer', 'timer']);
+  assert.equal(fx[1].ms, 5000);
+  const [t] = m.children('status');
+  assert.equal(t.attrs['data-tone'], 'success');
+  assert.equal(m.children('alert').length, 0);
+  m.send({ type: 'show', opts: { tone: 'danger', title: '실패' }, now: 1000 });
+  assert.deepEqual(types(m.takeEffects()), ['top-layer'], '오류는 저절로 닫히지 않는다');
+  assert.equal(m.children('alert').length, 1);
+  m.send({ type: 'pause', id: t.key, now: 4500 });
+  assert.equal(m.getState().items[0].left, 1500);
+  m.send({ type: 'pause', id: t.key, now: 6000 });
+  m.send({ type: 'resume', id: t.key, now: 7000 });
+  fx = m.takeEffects();
+  assert.equal(fx[fx.length - 1].ms, 1000, '남은 시간은 1초보다 줄지 않는다');
+  m.send({ type: 'dismiss', id: t.key });
+  fx = m.takeEffects();
+  assert.deepEqual(fx.map(f => f.type), ['cancel-timer', 'exit']);
+  assert.deepEqual(fx[1].target, { $part: 'status', key: t.key });
+  assert.equal(m.children('status')[0].attrs['data-closing'], true);
+  m.send(fx[1].then);
+  assert.equal(m.children('status').length, 0);
+  fire(m, 'trigger', 'click', ev(), info(), 'b2');
+  assert.equal(m.getState().items.length, 1, '읽을 수 없는 JSON 은 무시');
+  fire(m, 'trigger', 'click', ev(), info(), 'b1');
+  assert.equal(m.children('status')[0].children[1].children[0].children[0], '저장');
+  // 되돌리기 단추: 앱의 함수를 부르고 닫는다
+  let called = 0;
+  const api = m.api.show({ tone: 'info', title: 'x', action: { label: '되돌리기', onClick: () => { called++; } } });
+  const node = m.children('status').find(v => v.key === api.id);
+  const action = node.children[1].children.find(c => c.attrs['data-cherrie-part'] === 'action');
+  action.on.click(ev(), info());
+  assert.equal(called, 1);
+  assert.equal(m.getState().items.find(x => x.id === api.id).closing, true);
+});
+
+test('InlineConfirm: 시작 → 취소에 초점, 확인 → 바쁨 → 실패 문장 → 성공, 막지 않으면 바로 끝', () => {
+  const m = mk(inlineConfirm, { idleLabel: '연결 해제', busyLabel: '해제하는 중…' });
+  assert.equal(m.props('box').attrs.hidden, true);
+  assert.equal(m.props('error'), null);
+  assert.equal(m.children('confirm'), undefined, '바쁘기 전에는 단추 글자를 건드리지 않는다');
+  fire(m, 'start', 'click');
+  assert.deepEqual(m.takeEffects().map(f => f.target.$part), ['cancel']);
+  assert.equal(m.props('root').attrs['data-status'], 'confirm');
+  fire(m, 'confirm', 'click');
+  const [e] = m.takeEffects();
+  assert.equal(e.name, 'cherrie-inline-confirm:confirm');
+  assert.deepEqual(m.children('confirm'), ['해제하는 중…']);
+  assert.equal(m.props('cancel').attrs.disabled, true);
+  e.detail.fail('서버에 닿지 못했습니다');
+  assert.equal(m.props('root').attrs['data-status'], 'confirm');
+  assert.equal(m.props('error').attrs.role, 'alert');
+  assert.equal(m.children('error')[1].children[0], '서버에 닿지 못했습니다');
+  assert.deepEqual(m.takeEffects().map(f => f.target.$part), ['confirm'], '실패 뒤에는 확인 단추에 초점');
+  e.detail.done();
+  assert.equal(m.getState().status, 'confirm', '끝난 요청의 done 은 무시');
+  fire(m, 'confirm', 'click');
+  const [e2] = m.takeEffects();
+  m.send(e2.then);
+  assert.equal(m.getState().status, 'idle', '아무도 막지 않으면 바로 끝낸다');
+  const a = mk(inlineConfirm, { async: true });
+  a.send({ type: 'start' }); a.send({ type: 'ok' });
+  const [e3] = a.takeEffects().filter(f => f.type === 'emit');
+  a.send(e3.then);
+  assert.equal(a.getState().status, 'busy', 'data-async 면 done 을 기다린다');
+  fire(a, 'root', 'keydown', ev({ key: 'Escape' }));
+  assert.equal(a.getState().status, 'busy', '바쁜 동안 Esc 는 닫지 않는다');
+});
+
+test('CopyButton: 이름 짓기, 클립보드 성공·실패, 말풍선은 처음 복사 전에는 popover 가 아니다', () => {
+  assert.equal(mk(copyButton, { copy: 'a'.repeat(41) }).props('root').attrs['aria-label'], '복사');
+  assert.equal(mk(copyButton, { copy: 'x', label: '명령 복사' }).props('root').attrs['aria-label'], undefined);
+  const m = mk(copyButton, { targetText: '  --gap  ' });
+  assert.equal(m.props('root').attrs['aria-label'], '--gap 복사');
+  assert.equal(m.props('bubble').attrs.popover, null);
+  fire(m, 'root', 'click');
+  const [c] = m.takeEffects();
+  assert.deepEqual([c.type, c.text], ['clipboard', '--gap']);
+  m.send(c.then);
+  let fx = m.takeEffects();
+  assert.deepEqual(fx.map(f => f.type), ['hide-popover', 'show-popover', 'announce', 'emit', 'timer']);
+  assert.equal(fx[4].ms, 1500);
+  assert.deepEqual(fx[3].detail, { text: '--gap', ok: true });
+  assert.equal(m.props('root').attrs['data-copied'], true);
+  assert.equal(m.props('bubble').attrs.popover, 'manual');
+  assert.deepEqual(m.children('bubble'), ['복사했습니다']);
+  m.send(c.otherwise);
+  fx = m.takeEffects();
+  assert.equal(fx[0].type, 'select-text');
+  assert.equal(fx[fx.length - 1].ms, 3000);
+  assert.equal(m.props('root').attrs['data-copied'], false);
+  m.send({ type: 'flash-end' });
+  assert.deepEqual(types(m.takeEffects()), ['hide-popover']);
+  const none = mk(copyButton, {});
+  fire(none, 'root', 'click');
+  assert.deepEqual(none.takeEffects(), [], '복사할 글자가 없으면 아무것도 하지 않는다');
 });
 
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);

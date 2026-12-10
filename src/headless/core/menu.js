@@ -5,6 +5,7 @@
    항목의 체크·꺼짐은 마크업의 aria-checked·disabled·aria-disabled 가 원천이다. 앱이 바꾸면($items) 코어가 따른다. */
 
 import { createMachine, flag, ariaBool, ref, bundle, idFor } from "./machine.js";
+import { createAnchor, placeEffect } from "./float.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
@@ -72,7 +73,7 @@ function toItem(raw) {
 
 /** @param {MachineInit} init */
 export function createMenu(init) {
-  const anchor = `--${idFor(init, "anchor")}`;
+  const anchor = createAnchor(init);
   const contentId = init.ids.content || idFor(init, "menu");
 
   /** @type {MenuState} */
@@ -119,7 +120,7 @@ export function createMenu(init) {
           const first = checked && list.includes(checked) ? checked : list[0];
           if (first) fx.push({ type: "focus", target: ref("item", first.key) });
         }
-        if (isOpen) fx.push({ type: "position", target: ref("content"), anchor: ref("root") });
+        if (isOpen) fx.push(placeEffect("content", "root"));
         if (!isOpen) fx.push({ type: "focus", target: ref("root"), onlyIfFocusIn: [ref("content")], orBody: true });
         return { ...s, open: isOpen, focusFirst: true, focusedKey: isOpen ? s.focusedKey : null };
       }
@@ -190,7 +191,7 @@ export function createMenu(init) {
             ev.preventDefault();
             send({ type: "trigger-arrow", key: ev.key });
           }
-        }, { "anchor-name": anchor });
+        }, anchor.anchorStyle);
       case "content":
         return bundle({
           id: contentId,
@@ -204,7 +205,7 @@ export function createMenu(init) {
             send({ type: "content-key", key: ev.key });
           },
           toggle: ev => send({ type: "toggle", newState: ev.newState })
-        }, { "position-anchor": anchor });
+        }, anchor.floatStyle);
       case "item": {
         const it = s.items.find(x => x.key === key);
         // 역할은 항목의 kind(마크업의 role 이 원천). 아직 읽지 않은 항목(처음 그리기)·역할을 주지 않은 항목은 menuitem

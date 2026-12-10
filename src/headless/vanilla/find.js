@@ -34,12 +34,17 @@ export function findPart(root, name, spec, scope, claimedByInner) {
     if ("self" in f) { hits = [root]; scoped = false; }
     else if ("role" in f) hits = [...box.querySelectorAll(f.role.map(r => `[role="${r}"]`).join(","))];
     else if ("native" in f) hits = [...box.querySelectorAll(f.native)];
+    else if ("attr" in f && f.anywhere) { hits = [...root.ownerDocument.querySelectorAll(`[${f.attr}]`)]; scoped = false; }
     else if ("attr" in f) hits = [...box.querySelectorAll(`[${f.attr}]`)];
     else if ("part" in f) hits = [...box.querySelectorAll(`[${PART_ATTR}="${esc(name)}"]`)];
     else if ("idref" in f) {
       const id = (root.getAttribute(f.idref) || "").trim().split(/\s+/)[0];
       const el = id ? root.ownerDocument.getElementById(id) : null;
       hits = el ? [el] : [];
+      scoped = false;
+    } else if ("sibling" in f) {
+      const prev = root.previousElementSibling;
+      hits = prev ? [prev] : [];
       scoped = false;
     } else if ("opener" in f) {
       hits = root.id ? [...root.ownerDocument.querySelectorAll(`[${f.opener}="${esc(root.id)}"]`)] : [];

@@ -4,6 +4,7 @@
    목록 상자는 popover(manual)로 최상위 층에 뜨고 뿌리에 anchor 로 붙는다. 초점은 늘 입력 칸에 있고, 강조는 aria-activedescendant 다. */
 
 import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN } from "./machine.js";
+import { createAnchor, placeEffect } from "./float.js";
 import { filterOptions, splitHit } from "./text.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
@@ -118,7 +119,7 @@ function toOption(raw) {
 /** @param {MachineInit} init */
 export function createCombobox(init) {
   const o = init.options;
-  const anchor = `--${idFor(init, "anchor")}`;
+  const anchor = createAnchor(init);
   const listId = init.ids.input ? `${init.ids.input}-list` : `${idFor(init, "cb")}-list`;
   const options = (init.items.sourceOption || []).map(toOption);
 
@@ -210,7 +211,7 @@ export function createCombobox(init) {
     if (next.async && !next.loading && (!next.options.length || next.stale)) next = request(next, fx);
     next = rerender(next, fx);
     fx.push({ type: "show-popover", target: ref("listbox") });
-    fx.push({ type: "position", target: ref("listbox"), anchor: ref("root") });
+    fx.push(placeEffect("listbox", "root"));
     return next;
   }
 
@@ -398,7 +399,7 @@ export function createCombobox(init) {
             send({ type: "root-down" });
           },
           focusout: (ev, info) => send({ type: "focusout", inside: info.relatedInside })
-        }, { "anchor-name": anchor });
+        }, anchor.anchorStyle);
       case "input": {
         const v = view(s);
         const row = s.open && s.active >= 0 ? v.rows[s.active] : null;
@@ -462,7 +463,7 @@ export function createCombobox(init) {
           "data-cherrie-part": "listbox"
         }, {
           mousedown: ev => ev.preventDefault()
-        }, { "position-anchor": anchor });
+        }, anchor.floatStyle);
       case "live":
         return bundle({ role: "status", "aria-live": "polite", "data-cherrie-part": "live" }, {}, { ...VISUALLY_HIDDEN });
       default:

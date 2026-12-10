@@ -21,6 +21,10 @@ const EXIT_FALLBACK_MS = 600;
 export function createEffectRunner(io) {
   const timers = new Map();
   const exits = new Set();
+  /** 문서에 단 키 듣개(listen-key). id → 떼는 함수 */
+  const keyListeners = new Map();
+  /** top-layer 로 옮긴 요소의 처음 자리. 요소 → { parent, next } */
+  const homes = new WeakMap();
   let dead = false;
 
   /** @returns {any} */
@@ -73,6 +77,40 @@ export function createEffectRunner(io) {
     if (top + p.height > (win ? win.innerHeight : Infinity) && r.top - p.height - 4 > 0) top = r.top - p.height - 4;
     pop.style.top = `${top}px`;
     pop.style.left = `${Math.max(8, Math.min(r.left, vw - p.width - 8))}px`;
+  }
+
+  /** 맨 위 모달(:modal). 열린 차례는 실행기가 모른다: 문서 순서의 마지막 모달을 쓴다 */
+  function topModal(doc) {
+    let list = [];
+    try { list = [...doc.querySelectorAll(":modal")]; } catch { list = []; }
+    return list[list.length - 1] || null;
+  }
+
+  /** 모달이 열려 있으면 그 바깥은 비활성이다. 위에 떠야 하는 요소(알림 영역)를 맨 위 모달 안으로 옮기고, 그 모달이 닫히면 처음 자리로 되돌린다 */
+  function toTopLayer(el) {
+    const doc = el.ownerDocument;
+    if (!homes.has(el)) homes.set(el, { parent: el.parentNode, next: el.nextSibling });
+    const home = homes.get(el);
+    const host = topModal(doc);
+    const parent = host || home.parent;
+    if (!parent || el.parentNode === parent) return;
+    if (host) {
+      host.appendChild(el);
+      host.addEventListener("close", function off() {
+        host.removeEventListener("close", off);
+        if (el.parentNode === host) toTopLayer(el);
+      });
+    } else parent.insertBefore(el, home.next && home.next.parentNode === parent ? home.next : null);
+  }
+
+  /** 클립보드에 쓰기. 권한 거절·1초 안에 답이 없으면 실패다 */
+  function writeClipboard(win, text) {
+    const nav = win && win.navigator;
+    if (!(nav && nav.clipboard && nav.clipboard.writeText)) return Promise.reject(new Error("no clipboard"));
+    return Promise.race([
+      nav.clipboard.writeText(text),
+      new Promise((_, no) => { setTimeout(() => { no(new Error("timeout")); }, 1000); })
+    ]);
   }
 
   /** @param {Effect} fx */
@@ -177,6 +215,48 @@ export function createEffectRunner(io) {
         clearTimeout(timers.get(fx.id));
         timers.delete(fx.id);
         return;
+      case "listen-key": {
+        // 문서 전체의 키(초점이 부품 밖이어도 받는 Esc). 같은 id 는 하나만 둔다
+        const el = one(fx.target);
+        if (!el || keyListeners.has(fx.id)) return;
+        const doc = el.ownerDocument;
+        const capture = !!fx.capture;
+        const fn = e => {
+          if (!fx.keys.includes(e.key)) return;
+          if (fx.prevent) { e.preventDefault(); e.stopPropagation(); }
+          send({ ...fx.then, key: e.key });
+        };
+        doc.addEventListener("keydown", fn, capture);
+        keyListeners.set(fx.id, () => doc.removeEventListener("keydown", fn, capture));
+        return;
+      }
+      case "unlisten": {
+        const off = keyListeners.get(fx.id);
+        if (off) { off(); keyListeners.delete(fx.id); }
+        return;
+      }
+      case "clipboard": {
+        const el = one(fx.target);
+        writeClipboard(el ? viewOf(el) : null, fx.text).then(() => send(fx.then), () => send(fx.otherwise));
+        return;
+      }
+      case "select-text": {
+        // 입력 칸이면 select(), 아니면 글자 범위를 고른다(복사하지 못했을 때 사용자가 직접 복사하게)
+        const el = one(fx.target);
+        if (!el) return;
+        if (typeof el.select === "function") { el.select(); return; }
+        const doc = el.ownerDocument, win = viewOf(el);
+        const r = doc.createRange();
+        r.selectNodeContents(el);
+        const sel = win && win.getSelection();
+        if (sel) { sel.removeAllRanges(); sel.addRange(r); }
+        return;
+      }
+      case "top-layer": {
+        const el = one(fx.target);
+        if (el) toTopLayer(el);
+        return;
+      }
       default:
         // 모르는 효과는 조용히 넘기지 않는다: 코어와 실행기의 판이 어긋났다는 뜻이다
         throw new Error(`Cherrie headless: 모르는 효과 ${/** @type {any} */ (fx).type}`);
@@ -190,6 +270,8 @@ export function createEffectRunner(io) {
       dead = true;
       timers.forEach(t => clearTimeout(t));
       timers.clear();
+      keyListeners.forEach(off => off());
+      keyListeners.clear();
       exits.clear();
     }
   };

@@ -1,0 +1,67 @@
+{
+  "component": "Popover",
+  "headless": "popover",
+  "parts": {
+    "anchor": {
+      "name": "Anchor",
+      "design": true,
+      "class": "cherrie-popover-anchor",
+      "note": "단추와 상자를 감싸는 기준 상자. anchor positioning 이 없는 브라우저에서 자리를 잡는다"
+    },
+    "root": {
+      "name": "Trigger",
+      "in": "anchor",
+      "props": {
+        "type": "button"
+      },
+      "states": [
+        "aria-expanded"
+      ],
+      "note": "여는 단추. 모양은 Button 을 작성자가 고른다"
+    },
+    "content": {
+      "name": "Content",
+      "class": "cherrie-popover",
+      "in": "anchor",
+      "states": [
+        ":popover-open"
+      ],
+      "variants": {
+        "side": {
+          "top": "cherrie-popover--top"
+        },
+        "align": {
+          "end": "cherrie-popover--end"
+        }
+      }
+    },
+    "title": {
+      "name": "Title",
+      "design": true,
+      "tag": "h2",
+      "class": "cherrie-popover__title",
+      "in": "content"
+    },
+    "body": {
+      "name": "Body",
+      "design": true,
+      "class": "cherrie-popover__body",
+      "in": "content"
+    },
+    "footer": {
+      "name": "Footer",
+      "design": true,
+      "class": "cherrie-popover__foot",
+      "in": "content"
+    },
+    "closer": {
+      "name": "Close",
+      "in": "footer",
+      "props": {
+        "type": "button"
+      },
+      "note": "상자를 닫는 단추(초기화·적용 등). 모양은 Button 을 작성자가 고른다"
+    }
+  },
+  "iconSlots": []
+}

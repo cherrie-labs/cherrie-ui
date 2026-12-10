@@ -1,0 +1,68 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/banner.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { banner as spec } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
+import { describe } from "../design/decorate.js";
+import { cx, icon } from "./shared.js";
+
+const h = React.createElement;
+const H = createComponent(spec, { decorate: describe, displayName: "Banner" });
+
+/** 디자인만의 부위(div). 여러 띠를 쌓는 상자 */
+const BannerStack = React.forwardRef(function BannerStack({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...props, ref, className: cx("cherrie-banner-stack", className) }, children);
+});
+BannerStack.displayName = "Banner.Stack";
+
+/** 헤드리스 부위 root */
+const BannerRoot = React.forwardRef(function BannerRoot({ className, children, tone, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-banner", {"success":"cherrie-banner--success","warning":"cherrie-banner--warning","danger":"cherrie-banner--danger","brand":"cherrie-banner--brand"}[tone], className) }, children);
+});
+BannerRoot.displayName = "Banner.Root";
+
+/** 디자인만의 부위(p) */
+const BannerText = React.forwardRef(function BannerText({ as, className, children, ...props }, ref) {
+  return h(as || "p", { ...props, ref, className: cx("cherrie-banner__text", className) }, children);
+});
+BannerText.displayName = "Banner.Text";
+
+/** 디자인만의 부위(span) */
+const BannerTitle = React.forwardRef(function BannerTitle({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-banner__title", className) }, children);
+});
+BannerTitle.displayName = "Banner.Title";
+
+/** 디자인만의 부위(a) */
+const BannerLink = React.forwardRef(function BannerLink({ as, className, children, ...props }, ref) {
+  return h(as || "a", { ...props, ref, className: cx("cherrie-banner__link", className) }, children);
+});
+BannerLink.displayName = "Banner.Link";
+
+/** 디자인만의 부위(div) */
+const BannerActions = React.forwardRef(function BannerActions({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...props, ref, className: cx("cherrie-banner__actions", className) }, children);
+});
+BannerActions.displayName = "Banner.Actions";
+
+/** 헤드리스 부위 closer */
+const BannerClose = React.forwardRef(function BannerClose({ className, children, ...props }, ref) {
+  return h(H.Closer, { "type": "button", "aria-label": "닫기", ...props, ref, className: cx("cherrie-banner__close", className) }, children === undefined ? icon("x") : children);
+});
+BannerClose.displayName = "Banner.Close";
+
+/** 공급자. DOM 을 그리지 않는다. 옵션(hidden)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+export function Banner(props) {
+  return h(H, props);
+}
+// 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
+Object.assign(Banner, {
+  Stack: BannerStack,
+  Root: BannerRoot,
+  Text: BannerText,
+  Title: BannerTitle,
+  Link: BannerLink,
+  Actions: BannerActions,
+  Close: BannerClose,
+  useApi: H.useApi,
+  Headless: H
+});

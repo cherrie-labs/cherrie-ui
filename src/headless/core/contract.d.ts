@@ -23,7 +23,9 @@ export type LiveProp = "value";
 /** 표준 DOM 이벤트 이름. 코어는 이 이름으로만 듣개를 낸다. 연결 층이 프레임워크 꼴(onClick 등)로 바꾼다. */
 export type EventName =
   | "click" | "keydown" | "pointerdown" | "mousedown" | "mousemove"
-  | "focusin" | "focusout" | "input" | "toggle" | "cancel" | "close";
+  | "focusin" | "focusout" | "input" | "toggle" | "cancel" | "close"
+  /** 가리킴이 요소에 들어오고 나감(버블링하지 않는다). 호버 카드·말풍선·알림의 멈춤. 계약 변경(0.2 7단계 float) */
+  | "pointerenter" | "pointerleave";
 
 /**
  * 코어가 이벤트에서 읽는 것. 연결 층은 플랫폼 이벤트를 그대로 넘기고, 코어는 아래 이름만 읽는다.
@@ -37,6 +39,8 @@ export interface NeutralEvent {
   readonly detail?: number;
   /** toggle 이벤트(popover)의 새 상태 */
   readonly newState?: "open" | "closed";
+  /** 가리킴 이벤트의 장치(mouse·pen·touch). 손가락으로는 호버 카드를 열지 않는다. 계약 변경(0.2 7단계 float) */
+  readonly pointerType?: string;
   readonly defaultPrevented?: boolean;
   preventDefault(): void;
   stopPropagation(): void;
@@ -52,6 +56,8 @@ export interface EventInfo {
   targetParts: string[];
   /** 이벤트 대상의 value(입력 칸). 없으면 undefined */
   value?: string;
+  /** 이벤트 대상이 :focus-visible 인가(키보드로 온 초점). 포인터로 누른 초점에는 호버 카드를 열지 않는다. 계약 변경(0.2 7단계 float) */
+  focusVisible?: boolean;
 }
 
 export type Handler = (event: NeutralEvent, info: EventInfo) => void;
@@ -133,7 +139,22 @@ export type Effect =
       native?: boolean; cancelable?: boolean; then?: MachineEvent; otherwise?: MachineEvent;
     }
   | { type: "timer"; id: string; ms: number; then: MachineEvent }
-  | { type: "cancel-timer"; id: string };
+  | { type: "cancel-timer"; id: string }
+  /**
+   * target 이 든 문서 전체의 keydown 을 듣는다(초점이 부품 밖이어도 받는 Esc). keys 가운데 하나면 then 에 key 를 더해 보낸다.
+   * prevent 면 기본 동작과 전파를 막는다. 같은 id 는 하나만 단다. unlisten 이나 실행기 destroy 로 뗀다. 계약 변경(0.2 7단계 float)
+   */
+  | { type: "listen-key"; id: string; target: Ref; keys: string[]; capture?: boolean; prevent?: boolean; then: MachineEvent }
+  | { type: "unlisten"; id: string }
+  /** 클립보드에 text 를 쓴다. 되면 then, 권한 거절·1초 안에 답이 없으면 otherwise. 계약 변경(0.2 7단계 float) */
+  | { type: "clipboard"; target: Ref; text: string; then: MachineEvent; otherwise: MachineEvent }
+  /** target 의 글자를 고른다(입력 칸은 select()). 복사하지 못했을 때 사용자가 직접 복사하게. 계약 변경(0.2 7단계 float) */
+  | { type: "select-text"; target: Ref }
+  /**
+   * 모달이 열려 있으면 target 을 맨 위 모달 안으로 옮기고, 그 모달이 닫히면 처음 자리로 되돌린다(모달 바깥은 비활성이라 알림을 누를 수 없다).
+   * 요소를 옮기므로 요소를 직접 그리는 연결 층(React)은 이 효과가 나는 부품을 포털 밖에 두지 않는다. 계약 변경(0.2 7단계 float)
+   */
+  | { type: "top-layer"; target: Ref };
 
 /* ── 상태 기계 ─────────────────────────────────────────────── */
 
@@ -217,12 +238,14 @@ export type Finder =
   | { role: string[] }
   /** 네이티브 요소. 태그와 속성 조건만 쓴 CSS 선택자(예: input:not([type=hidden]), select, option) */
   | { native: string }
-  /** 이 속성을 단 요소(data-cherrie-close 같은 Q9 속성) */
-  | { attr: string }
+  /** 이 속성을 단 요소(data-cherrie-close 같은 Q9 속성). anywhere 면 뿌리 안이 아니라 문서 어디서든 찾는다(data-cherrie-toast 단추). 계약 변경(0.2 7단계 float) */
+  | { attr: string; anywhere?: true }
   /** from 부위의 attr 값이 가리키는 id 의 요소(aria-controls, aria-labelledby) */
   | { idref: string; from?: string }
   /** 문서 어디서든 attr 값이 뿌리의 id 와 같은 요소(data-cherrie-open="id") */
-  | { opener: string };
+  | { opener: string }
+  /** 뿌리 바로 앞 형제 요소(이름 옆 복사 단추의 대상 글자). 계약 변경(0.2 7단계 float) */
+  | { sibling: "previous" };
 
 /** 만들어 넣는 요소의 자리: near 부위(에서 up 단계 위의 요소)를 기준으로 */
 export interface Placement {

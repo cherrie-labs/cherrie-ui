@@ -10,3 +10,14 @@ export { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 
 /** 바닐라 연결 층이 data-cherrie 값으로 찾는 명세 목록 */
 export const specs = [dialog, drawer, menu, combobox];
+
+/* 7단계 묶음 B(float): 떠 있는 층·알림 */
+import { popover } from "./popover.js";
+import { tooltip } from "./tooltip.js";
+import { hoverCard } from "./hover-card.js";
+import { banner } from "./banner.js";
+import { toast } from "./toast.js";
+import { inlineConfirm } from "./inline-confirm.js";
+import { copyButton } from "./copy-button.js";
+export { popover, tooltip, hoverCard, banner, toast, inlineConfirm, copyButton };
+specs.push(popover, tooltip, hoverCard, banner, toast, inlineConfirm, copyButton);

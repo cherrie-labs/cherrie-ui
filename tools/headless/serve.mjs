@@ -13,6 +13,8 @@ export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 
 /** 시범 부품. 새 헤드리스가 맡으므로 옛 행동 스크립트를 싣지 않는다 */
 export const PILOT_SCRIPTS = ['dialog.js', 'drawer.js', 'menu.js', 'combobox.js'];
+// 7단계 묶음 B(float): 떠 있는 층·알림
+PILOT_SCRIPTS.push('popover.js', 'tooltip.js', 'hover-card.js', 'banner.js', 'toast.js', 'inline-confirm.js', 'copy-button.js');
 
 /**
  * 미리보기 마크업에 더하는 것(부품별). 판정 자료 「클래스와 data-cherrie-part 를 둘 다 다는 부위」가 여기서 나온다.
@@ -34,6 +36,34 @@ export const MARKUP_EDITS = {
     { part: null, from: /Cherrie\.combobox\.setOptions\(root, /g, to: 'CherrieHeadless.get(root).setOptions(' }
   ]
 };
+
+// 7단계 묶음 B(float): 떠 있는 층·알림
+Object.assign(MARKUP_EDITS, {
+  Popover: [],
+  HoverCard: [],
+  CopyButton: [],
+  Tooltip: [
+    // 말풍선: 옛 스크립트는 클래스로 찾아 role 을 달았다. 헤드리스는 작성자가 쓴 role="tooltip" 으로 찾는다(ARIA 라 부위 이름표가 아니다)
+    { part: null, from: /(<span class="cherrie-tooltip[^"]*" id="pv-tip\d")/g, to: '$1 role="tooltip"' },
+    // 놓인 쪽: 클래스 변형과 같은 값을 헤드리스 옵션(data-side·data-align)으로도 적는다(Tailwind 사용자가 읽는 값)
+    { part: null, from: /(class="cherrie-tooltip cherrie-tooltip--bottom" id="pv-tip\d")/g, to: '$1 data-side="bottom"' },
+    { part: null, from: /(class="cherrie-tooltip cherrie-tooltip--start" id="pv-tip\d")/g, to: '$1 data-align="start"' }
+  ],
+  Banner: [
+    { part: null, from: /Cherrie\.banner\.show\(el\)/g, to: 'CherrieHeadless.get(el).show()' }
+  ],
+  Toast: [
+    // 알림 영역: 옛 스크립트는 처음 띄울 때 body 끝에 만든다. 헤드리스는 작성자가 둔 영역(data-cherrie="toast")에 붙는다
+    { part: null, from: /<\/body>/, to: '<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>\n</body>' },
+    { part: null, from: /Cherrie\.toast\.show\(/g, to: "CherrieHeadless.get('toast-region').show(" }
+  ],
+  InlineConfirm: [
+    // 시작·확인 단추: role·네이티브 요소로 가를 수 없어 이름표가 필요하다. 취소는 닫는 단추(data-cherrie-close)다
+    { part: 'start', from: /data-confirm-start>/g, to: 'data-confirm-start data-cherrie-part="start">' },
+    { part: 'confirm', from: /data-confirm-ok /g, to: 'data-confirm-ok data-cherrie-part="confirm" ' },
+    { part: null, from: /data-confirm-cancel>/g, to: 'data-confirm-cancel data-cherrie-close>' }
+  ]
+});
 
 const HEAD = `<link rel="stylesheet" href="../../dist/armatura.css">
 <link rel="stylesheet" href="../../tools/headless/compat-state.css">

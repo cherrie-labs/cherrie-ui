@@ -1,0 +1,185 @@
+/* Toast — 잠깐 뜨는 알림. 쌓기, 자동 닫힘, 가리키거나 초점이 있는 동안 멈춤, 되돌리기 단추. DOM 을 모른다.
+   뿌리는 알림 영역(data-cherrie="toast", 문서에 하나)이다. 연결 층이 그 안에 낭독 칸 둘(알림은 role="status", 오류는 role="alert")을 만들어 넣고,
+   코어가 토스트를 VNode 로 그린다. 띄우기는 명령형 API show({ tone, title, text, duration, action })나,
+   문서 어디서든 data-cherrie-toast='{"tone":"success","title":"…"}' 를 단 단추를 누르는 것이다.
+   성공·안내는 5초 뒤 닫히고(duration), 오류(danger)는 직접 닫는다. 닫힐 때 data-closing 을 단 채 나가는 움직임을 기다렸다가 뺀다.
+   모달이 열려 있으면 그 바깥은 비활성이라 누를 수 없다. 띄울 때 영역을 맨 위 모달 안으로 옮긴다(top-layer 효과). */
+
+import { createMachine, flag, ref, bundle, iconSlot, idFor } from "./machine.js";
+
+/** @typedef {import("./contract").ComponentSpec} ComponentSpec */
+/** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").VNode} VNode */
+
+/**
+ * @typedef {{ label: string, onClick?: () => void }} ToastAction
+ * @typedef {{
+ *   id: string, tone: string, title: string, text: string, action: ToastAction | null,
+ *   duration: number, left: number, started: number, closing: boolean,
+ * }} ToastItem
+ * @typedef {{ seq: number, items: ToastItem[], triggers: Record<string, string> }} ToastState
+ */
+
+const ICONS = { success: "check-circle", danger: "warning-circle", warning: "warning", info: "info" };
+
+/** @type {ComponentSpec} */
+export const toast = {
+  name: "toast",
+  parts: {
+    /** 알림 영역 */
+    root: { find: [{ self: true }], tag: "div" },
+    /** 문서 어디서든 data-cherrie-toast(JSON)를 단 단추. 누르면 그 내용으로 띄운다 */
+    trigger: { find: [{ attr: "data-cherrie-toast", anywhere: true }], many: true, read: { opts: { attr: "data-cherrie-toast" } }, tag: "button" },
+    /** 알림(성공·안내·주의) 낭독 칸 */
+    status: { generate: { tag: "div", near: "root", where: "append" } },
+    /** 오류 낭독 칸 */
+    alert: { generate: { tag: "div", near: "root", where: "append" } }
+  },
+  create: init => createToast(init)
+};
+
+/** @param {MachineInit} init */
+export function createToast(init) {
+  const base = idFor(init, "toast");
+  /** 단추 열쇠 → 띄울 내용(JSON) */
+  const readTriggers = items => Object.fromEntries((items || []).map(it => [it.key, String(it.opts || "")]));
+
+  /** @type {ToastState} */
+  const initial = { seq: 0, items: [], triggers: readTriggers(init.items.trigger) };
+
+  const listOf = t => (t.tone === "danger" ? "alert" : "status");
+  const timerId = id => `toast-${id}`;
+
+  /** 남은 시간만큼 닫힘 타이머를 건다 */
+  function start(t, now, fx) {
+    if (!t.duration || t.closing) return t;
+    fx.push({ type: "timer", id: timerId(t.id), ms: t.left, then: { type: "dismiss", id: t.id } });
+    return { ...t, started: now };
+  }
+
+  const update = (s, id, fn) => ({ ...s, items: s.items.map(t => (t.id === id ? fn(t) : t)) });
+
+  /** @param {ToastState} s */
+  function transition(s, e, fx) {
+    switch (e.type) {
+      case "show": {
+        const o = /** @type {any} */ (e.opts) || {};
+        const tone = ICONS[o.tone] ? o.tone : "info";
+        const duration = o.duration != null ? Number(o.duration) || 0 : tone === "danger" ? 0 : 5000;
+        const seq = s.seq + 1;
+        /** @type {ToastItem} */
+        let t = {
+          id: `${base}-${seq}`, tone, title: o.title ? String(o.title) : "", text: o.text ? String(o.text) : "",
+          action: o.action && o.action.label ? { label: String(o.action.label), onClick: o.action.onClick } : null,
+          duration, left: duration, started: 0, closing: false
+        };
+        fx.push({ type: "top-layer", target: ref("root") });
+        t = start(t, /** @type {number} */ (e.now), fx);
+        return { ...s, seq, items: s.items.concat([t]) };
+      }
+      case "dismiss": {
+        const t = s.items.find(x => x.id === e.id);
+        if (!t || t.closing) return s;
+        fx.push({ type: "cancel-timer", id: timerId(t.id) });
+        fx.push({ type: "exit", target: ref(listOf(t), t.id), then: { type: "remove", id: t.id } });
+        return update(s, t.id, x => ({ ...x, closing: true }));
+      }
+      case "remove":
+        return s.items.some(x => x.id === e.id) ? { ...s, items: s.items.filter(x => x.id !== e.id) } : s;
+      case "pause": {
+        const t = s.items.find(x => x.id === e.id);
+        if (!t || !t.duration || t.closing) return s;
+        fx.push({ type: "cancel-timer", id: timerId(t.id) });
+        return update(s, t.id, x => ({ ...x, left: Math.max(1000, x.left - (/** @type {number} */ (e.now) - x.started)) }));
+      }
+      case "resume": {
+        const t = s.items.find(x => x.id === e.id);
+        if (!t) return s;
+        return update(s, t.id, x => start(x, /** @type {number} */ (e.now), fx));
+      }
+      case "trigger": {
+        const raw = s.triggers[/** @type {string} */ (e.key)];
+        let opts;
+        try { opts = JSON.parse(raw || ""); } catch { return s; }
+        return transition(s, { type: "show", opts, now: e.now }, fx);
+      }
+      case "$items":
+        return e.part === "trigger" ? { ...s, triggers: readTriggers(e.items) } : s;
+      default:
+        return s;
+    }
+  }
+
+  /** @param {ToastState} s */
+  function props(s, part, key, send) {
+    switch (part) {
+      case "trigger":
+        return bundle({}, { click: () => send({ type: "trigger", key, now: Date.now() }) });
+      case "status":
+        return bundle({ "data-cherrie-part": "status", role: "status" });
+      case "alert":
+        return bundle({ "data-cherrie-part": "alert", role: "alert" });
+      default:
+        return bundle();
+    }
+  }
+
+  /**
+   * 토스트 하나
+   * @param {ToastItem} t
+   * @param {(e: any) => void} send
+   * @returns {VNode}
+   */
+  function view(t, send) {
+    const dismiss = () => send({ type: "dismiss", id: t.id });
+    /** @type {Array<VNode | string>} */
+    const body = [];
+    if (t.title) body.push({ tag: "div", attrs: { "data-cherrie-part": "title" }, children: [t.title] });
+    if (t.text) body.push({ tag: "div", attrs: { "data-cherrie-part": "text" }, children: [t.text] });
+    if (t.action) {
+      const action = t.action;
+      body.push({
+        tag: "button", attrs: { type: "button", "data-cherrie-part": "action" },
+        on: { click: () => { if (typeof action.onClick === "function") action.onClick(); dismiss(); } },
+        children: [action.label]
+      });
+    }
+    return {
+      tag: "div", key: t.id,
+      attrs: { id: t.id, "data-cherrie-part": "toast", "data-tone": t.tone, "data-closing": flag(t.closing) },
+      on: {
+        pointerenter: () => send({ type: "pause", id: t.id, now: Date.now() }),
+        pointerleave: () => send({ type: "resume", id: t.id, now: Date.now() }),
+        focusin: () => send({ type: "pause", id: t.id, now: Date.now() }),
+        focusout: (ev, info) => { if (!info.relatedInside) send({ type: "resume", id: t.id, now: Date.now() }); }
+      },
+      children: [
+        iconSlot(ICONS[t.tone]),
+        { tag: "div", key: "body", attrs: { "data-cherrie-part": "body" }, children: body },
+        {
+          tag: "button", key: "close", attrs: { type: "button", "aria-label": "닫기", "data-cherrie-part": "close" },
+          on: { click: dismiss },
+          children: [iconSlot("x")]
+        }
+      ]
+    };
+  }
+
+  const m = createMachine({
+    initial,
+    transition,
+    props,
+    children: (s, part, send) => (part === "status" || part === "alert" ? s.items.filter(t => listOf(t) === part).map(t => view(t, send)) : undefined),
+    api: send => ({
+      /** 띄우고 { id, close } 를 돌려준다(옛 스크립트는 { el, close }) */
+      show: opts => {
+        send({ type: "show", opts, now: Date.now() });
+        const st = /** @type {ToastState} */ (m.getState());
+        const id = st.items.length ? st.items[st.items.length - 1].id : "";
+        return { id, close: () => send({ type: "dismiss", id }) };
+      },
+      dismiss: id => send({ type: "dismiss", id })
+    })
+  });
+  return m;
+}

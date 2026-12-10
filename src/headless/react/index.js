@@ -37,7 +37,8 @@ const BOOL_PROPS = new Set(["hidden", "disabled", "readOnly", "open", "autoFocus
 /** 표준 이벤트 이름 → React prop. React 는 onFocus·onBlur 를 focusin·focusout 으로, onChange 를 input 으로 위임한다 */
 const EVENT_PROP = {
   click: "onClick", keydown: "onKeyDown", pointerdown: "onPointerDown", mousedown: "onMouseDown", mousemove: "onMouseMove",
-  focusin: "onFocus", focusout: "onBlur", input: "onChange"
+  focusin: "onFocus", focusout: "onBlur", input: "onChange",
+  pointerenter: "onPointerEnter", pointerleave: "onPointerLeave"
 };
 /** React 18 이 모든 요소에 위임하지 않는 이벤트(popover 의 toggle, dialog 의 cancel·close). 연결 층이 요소에 직접 단다 */
 const NATIVE_EVENTS = ["toggle", "cancel", "close"];
@@ -80,6 +81,7 @@ function neutral(e) {
     isComposing: !!n.isComposing,
     detail: n.detail,
     newState: n.newState,
+    pointerType: n.pointerType,
     get defaultPrevented() { return !!e.defaultPrevented; },
     preventDefault() { e.preventDefault(); },
     stopPropagation() { e.stopPropagation(); }

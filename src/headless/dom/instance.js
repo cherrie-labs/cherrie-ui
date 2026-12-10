@@ -413,7 +413,8 @@ export function infoOf(inst, e, el) {
     self: target === el,
     relatedInside: !!related && !!root && root.contains(related),
     targetParts,
-    value: target && "value" in target ? String(target.value) : undefined
+    value: target && "value" in target ? String(target.value) : undefined,
+    focusVisible: (() => { try { return !!target && target.nodeType === 1 && target.matches(":focus-visible"); } catch { return false; } })()
   };
 }
 
