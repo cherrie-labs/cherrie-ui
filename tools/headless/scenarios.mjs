@@ -405,7 +405,8 @@ export const SCENARIOS = {
     ['Enter 로 가운데 정렬을 고른다(ToggleGroup 이 맡는다)', press('Enter')],
     ['Tab 은 막대를 한 번에 지나간다', press('Tab')],
     ['Shift+Tab 으로 돌아오면 마지막 칸', press('Shift+Tab')],
-    ['링크 단추를 누르면 그 칸이 다음 Tab 자리', click('[aria-label="글 서식"] [aria-label="링크"]'), { shot: true }],
+    // wideOnly: 390px 에서는 첫 막대도 넘쳐 링크 칸이 더보기로 접힌다(옛 쪽도 누를 수 없다). 좁은 폭 실행에서는 건너뛴다
+    ['링크 단추를 누르면 그 칸이 다음 Tab 자리', click('[aria-label="글 서식"] [aria-label="링크"]'), { shot: true, wideOnly: true }],
     ['보통 폭: 뒤쪽 묶음이 더보기로 접힌다', click('[aria-label="막대 폭"] label:nth-of-type(2)'), { wait: 300 }],
     ['좁게: 더 접힌다', click('[aria-label="막대 폭"] label:nth-of-type(3)'), { wait: 300, shot: true }],
     ['더보기를 누르면 접힌 칸이 메뉴로', click('[aria-label="글 서식 (좁은 폭 시연)"] [aria-label="더보기"]'), { wait: 200, shot: true, differs: MENU_ID }],

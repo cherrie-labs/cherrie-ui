@@ -2,11 +2,12 @@
 import * as React from "react";
 import { contextMenu as spec } from "../headless/core/index.js";
 import { createComponent } from "../headless/react/index.js";
-import { describe } from "../design/decorate.js";
+import { describe, createDecorator } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
 
 const h = React.createElement;
-const H = createComponent(spec, { decorate: describe, displayName: "ContextMenu" });
+// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
+const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "ContextMenu" });
 
 /** 헤드리스 부위 root. 오른쪽 단추·메뉴 키·Shift+F10·길게 누르기를 받는 영역. 모양은 작성자가 고른다(List 등) */
 const ContextMenuTrigger = React.forwardRef(function ContextMenuTrigger({ className, children, ...props }, ref) {

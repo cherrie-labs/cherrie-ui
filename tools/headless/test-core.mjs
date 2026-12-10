@@ -989,7 +989,8 @@ const barItems = [
 test('Toolbar: roving tabindex, 꺼진 칸 건너뛰기, 끝에서 처음으로', () => {
   const m = toolbar.create(baseInit('toolbar', { items: { item: barItems, group: [{ key: 'g1' }, { key: 'g2' }, { key: 'g3' }], sep: [{ key: 's1' }, { key: 's2' }] } }));
   assert.equal(m.props('item', 'b').attrs.tabindex, '0');
-  assert.deepEqual(m.props('item', 'x').attrs, {}, '꺼진 칸은 칸이 아니다');
+  assert.deepEqual(m.props('item', 'x').attrs, { tabindex: '-1' }, '꺼진 칸은 칸이 아니다(Tab 자리 아님, 이동 처리기 없음)');
+  assert.deepEqual(Object.keys(m.props('item', 'x').on), []);
   fire(m, 'item', 'keydown', ev({ key: 'ArrowRight' }), info(), 'b');
   let fx = m.takeEffects();
   assert.equal(fx[0].target.key, 'r1', '꺼진 칸을 건너뛴다');

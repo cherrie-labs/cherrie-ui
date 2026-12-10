@@ -382,5 +382,11 @@ export interface ComponentSpec {
   options?: Record<string, ReadSpec>;
   /** 제어할 수 있는 값. 이름이 open 이면 React 는 open·defaultOpen·onOpenChange prop 을 받는다 */
   controls?: Record<string, ControlSpec>;
+  /**
+   * 중첩 부품: 이 부품의 VNode 안에 data-cherrie="<이름>" 으로 그리는 다른 부품의 명세(Toolbar 더보기의 Menu).
+   * 요소를 직접 그리는 연결 층(React·Vue)은 VNode 내용을 그린 부위 요소 안에서 이 목록의 부품만 바닐라와 같은 규칙으로 붙인다
+   * (생기면 붙이고, 다시 그려도 유지하고, 사라지면 뗀다). 바닐라는 문서 전체를 지켜보므로 이 칸을 읽지 않는다. 계약 변경(7단계 묶음 A Toolbar React)
+   */
+  nested?: ComponentSpec[];
   create(init: MachineInit): Machine;
 }
