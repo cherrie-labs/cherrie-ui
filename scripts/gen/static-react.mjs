@@ -6,6 +6,10 @@
 //   - 그 밖의 속성(role, aria-*)은 늘(끄려면 undefined 를 준다)
 //   - 조건부 기본 prop(propsWhen)은 기본 태그일 때만(<Avatar as="a" aria-label> 에 role=img 가 붙지 않는다)
 import { TAG_BOUND, VOID_TAGS, reactProp } from './attrs.mjs';
+import { specExport, pascal } from './model.mjs';
+
+/** 동작 공급자의 이름(overflow → Overflow) @param {string} b */
+const behaviorName = b => pascal(b);
 
 const q = s => JSON.stringify(s);
 const objCode = (o, rename = k => k) => `{ ${Object.entries(o).map(([k, v]) => `${q(rename(k))}: ${q(v)}`).join(', ')} }`;
@@ -82,7 +86,11 @@ function partCode(m, p) {
   const wrapped = p.wrapText && p.wrapText.unless ? `${p.wrapText.unless} ? children : ${text}` : text;
   const own = p.icon ? `children === undefined ? icon(${q(p.icon)}) : ${wrapped}` : wrapped;
   const kidsArg = VOID_TAGS.includes(p.tag) && !p.variantTags.length ? '' : `, ${own}`;
-  const body = `h(tag, { ${spread}, ...props, ref, className: cx(${classArgs}) }${kidsArg})`;
+  // 헤드리스 동작이 붙은 부위(behavior): 그 명세의 공급자 안에서 뿌리 부위로 그린다(태그는 as 로 넘긴다)
+  const B = p.behavior && behaviorName(p.behavior);
+  const body = B
+    ? `h(${B}, null, h(${B}.Root, { ${spread}, ...props, as: tag, ref, className: cx(${classArgs}) }${kidsArg}))`
+    : `h(tag, { ${spread}, ...props, ref, className: cx(${classArgs}) }${kidsArg})`;
   return `${head}${vt}  const tag = ${tagExpr};\n  return ${body};\n${tail}`;
 }
 
@@ -95,11 +103,18 @@ export function staticReactFile(m, headLine) {
   const subs = m.parts.filter(p => !p.main);
   const uses = s => m.parts.some(p => (s === 'icon' ? p.icon || p.asIcon : p.wrapText));
   const imports = ['cx', ...(uses('icon') ? ['icon'] : []), ...(uses('wrap') ? ['wrapText'] : [])];
+  const behaviors = [...new Set(m.parts.map(p => p.behavior).filter(Boolean))];
+  const bImports = behaviors.length
+    ? `import { ${behaviors.map(b => `${specExport(b)} as ${specExport(b)}Spec`).join(', ')} } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
+`
+    : '';
+  const bDefs = behaviors.map(b => `/** 헤드리스 동작 ${b}(넘침 표시 등)을 붙이는 공급자 */\nconst ${behaviorName(b)} = createComponent(${specExport(b)}Spec, { displayName: ${q(pascal(b))} });\n`).join('');
   return `${headLine}import * as React from "react";
-import { ${imports.join(', ')} } from "./shared.js";
+${bImports}import { ${imports.join(', ')} } from "./shared.js";
 
 const h = React.createElement;
-
+${bDefs}
 ${m.parts.map(p => partCode(m, p)).join('\n')}
 ${subs.length ? `export const ${m.component} = Object.assign(${m.component}${main.Name}, {
 ${subs.map(p => `  ${p.Name}: ${m.component}${p.Name}`).join(',\n')}

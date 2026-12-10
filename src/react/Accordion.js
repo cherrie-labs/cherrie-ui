@@ -29,19 +29,19 @@ AccordionTrigger.displayName = "Accordion.Trigger";
 
 /** 디자인만의 부위(span) */
 const AccordionTitle = React.forwardRef(function AccordionTitle({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-accordion__title", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-accordion__title", className) }, children);
 });
 AccordionTitle.displayName = "Accordion.Title";
 
 /** 디자인만의 부위(div). 열리고 닫히는 높이를 움직이는 감싸개 */
 const AccordionPanel = React.forwardRef(function AccordionPanel({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-accordion__inner", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-accordion__inner", className) }, children);
 });
 AccordionPanel.displayName = "Accordion.Panel";
 
 /** 디자인만의 부위(div) */
 const AccordionContent = React.forwardRef(function AccordionContent({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-accordion__content", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-accordion__content", className) }, children);
 });
 AccordionContent.displayName = "Accordion.Content";
 

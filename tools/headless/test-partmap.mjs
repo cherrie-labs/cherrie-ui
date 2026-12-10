@@ -102,5 +102,105 @@ export function completeness(staticMaps, sources) {
   assert.equal(schemaProblems('t', { component: 'X', static: true, parts: { root: { main: true, tag: 'input', allowNative: ['size'], variants: { size: { sm: 'x' } } } } }).length, 0);
 }
 
+// 6. 완전성(코어 있는 부품, 7단계 묶음 E): 같은 검사를 data 묶음 부품에도 건다. 부품 줄기는 그 부품이 처음 갖는 줄기만이다
+//    (MetadataList.Copy 가 함께 다는 cherrie-btn 은 Button 의 줄기라 빌린 것). 그리기 층(src/js)이 SVG·그림 안에 만드는 클래스는
+//    대응표 부위가 아니므로 DRAWN 에 까닭과 함께 적고, 그 파일에 실제로 있는지 본다(목록이 낡지 않게)
+{
+  const DATA = ['Timestamp', 'Stat', 'MetadataList', 'Timer', 'CodeBlock', 'Chat', 'Composer', 'ChatPanel', 'Chart', 'Mermaid', 'Popover', 'Tooltip', 'HoverCard', 'Banner', 'Toast', 'InlineConfirm', 'CopyButton', 'BottomSheet', 'OverflowList'];
+  const BORROWED = { 'cherrie-tabs': 'Tabs 부품의 클래스. Mermaid 보기 탭이 빌려 쓴다', 'cherrie-icon': 'Icon 부품의 클래스. Banner 앞머리 아이콘이 빌려 쓴다' };
+  /** @type {Record<string, { file: string, why: string, classes: string[] }>} */
+  const DRAWN = {
+    Chart: { file: 'src/js/chart.js', why: '그리기가 SVG 안에 만드는 축·선·막대·점·도움말 칸', classes: ['cherrie-chart--texture', 'cherrie-chart__area', 'cherrie-chart__bar', 'cherrie-chart__cross', 'cherrie-chart__dot', 'cherrie-chart__empty', 'cherrie-chart__gridline', 'cherrie-chart__gridline--base', 'cherrie-chart__hit', 'cherrie-chart__label', 'cherrie-chart__line', 'cherrie-chart__mark--partial', 'cherrie-chart__note', 'cherrie-chart__note--danger', 'cherrie-chart__note--info', 'cherrie-chart__note--success', 'cherrie-chart__note--warning', 'cherrie-chart__pattern-bg', 'cherrie-chart__pattern-ink', 'cherrie-chart__switch', 'cherrie-chart__tick', 'cherrie-chart__tick--cat', 'cherrie-chart__tip-exact', 'cherrie-chart__tip-key', 'cherrie-chart__tip-label', 'cherrie-chart__tip-row', 'cherrie-chart__tip-row--on', 'cherrie-chart__tip-title', 'cherrie-chart__tip-value'] },
+    Mermaid: { file: 'src/js/mermaid.js', why: '그리기가 Mermaid 그림 둘레에 만드는 칸(그림·원문 줄·오류·기다림)', classes: ['cherrie-mermaid--captioned', 'cherrie-mermaid__error', 'cherrie-mermaid__excerpt', 'cherrie-mermaid__ln', 'cherrie-mermaid__msg', 'cherrie-mermaid__overflow-hint', 'cherrie-mermaid__rendered', 'cherrie-mermaid__sep', 'cherrie-mermaid__sizer', 'cherrie-mermaid__wait'] }
+  };
+  const drawnSrc = Object.fromEntries(await Promise.all(Object.entries(DRAWN).map(async ([k, d]) => [k, await fs.readFile(path.join(root, d.file), 'utf8')])));
+  for (const [k, d] of Object.entries(DRAWN)) for (const c of d.classes) {
+    const short = c.replace(/^cherrie-[a-z]+(?:-[a-z]+)*?(?=__|--)/, '');
+    // 갈래 끝을 값으로 잇는 꼴(`cherrie-chart__note--${tone}`)도 만든 것으로 본다
+    if (![c, short, c.replace(/--[a-z]+$/, '--$')].some(x => drawnSrc[k].includes(x))) problems.push(`DRAWN ${k}: .${c} 를 ${d.file} 가 만들지 않는다(목록이 낡았다)`);
+  }
+  const all = (await readPartmaps()).map(r => r.map);
+  const rootStem = m => ((m.parts.root || Object.values(m.parts).find(p => p.main) || {}).class || '').split(/\s+/)[0].split(/__|--/)[0];
+  const others = new Set(all.filter(m => !DATA.includes(m.component)).map(rootStem).filter(Boolean));
+  /** @param {any[]} maps @param {Record<string, string>} sources */
+  const coreComplete = (maps, sources) => {
+    const stemOf = c => c.split(/__|--/)[0];
+    const owned = new Map(), known = new Set();
+    for (const m of maps) {
+      for (const p of Object.values(m.parts)) for (const c of [...(p.class || '').split(/\s+/), ...Object.values(p.variants || {}).flatMap(v => Object.values(v)), ...(p.markers || [])].filter(Boolean)) {
+        known.add(c);
+        const s = stemOf(c);
+        if (!others.has(s) && !BORROWED[s] && s !== 'cherrie-sr-only') owned.set(s, m.component);
+      }
+      for (const c of DRAWN[m.component]?.classes || []) known.add(c);
+    }
+    const out = [];
+    for (const [where, text] of Object.entries(sources)) {
+      for (const c of new Set(text.match(/cherrie-[a-z0-9]+(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?(?![\w*-])/g) || [])) {
+        if (!owned.has(stemOf(c)) || known.has(c)) continue;
+        out.push(`${owned.get(stemOf(c))}: .${c} 가 ${where} 에 있는데 대응표·DRAWN 에 없다`);
+      }
+    }
+    return out;
+  };
+  const dataMaps = all.filter(m => DATA.includes(m.component));
+  assert.equal(dataMaps.length, DATA.length, 'data 묶음 대응표가 모자란다');
+  const readMany = async (dir, name) => (await Promise.all((await fs.readdir(dir, { withFileTypes: true })).filter(d => d.isDirectory()).map(d => fs.readFile(path.join(dir, d.name, name), 'utf8').catch(() => '')))).join('\n');
+  const sources = { 'src/css': css, 'components 미리보기': await readMany(path.join(root, 'components'), 'preview.html'), 'components README': await readMany(path.join(root, 'components'), 'README.md') };
+  problems.push(...coreComplete(dataMaps, sources));
+  // 양성 대조: 부위 하나(Stat.Spark), 변형 하나(Chart spark), DRAWN 한 줄을 빼면 잡는다
+  const c1 = structuredClone(dataMaps); delete c1.find(m => m.component === 'Stat').parts.spark;
+  assert.ok(coreComplete(c1, sources).some(x => /cherrie-stat__spark/.test(x)), '완전성 검사(코어 부품)가 지운 부위를 못 잡는다');
+  const c2 = structuredClone(dataMaps); delete c2.find(m => m.component === 'Chart').parts.root.variants.variant.spark;
+  assert.ok(coreComplete(c2, sources).some(x => /cherrie-chart--spark/.test(x)), '완전성 검사(코어 부품)가 지운 변형을 못 잡는다');
+  const saved = DRAWN.Mermaid.classes; DRAWN.Mermaid.classes = saved.filter(c => c !== 'cherrie-mermaid__wait');
+  assert.ok(coreComplete(dataMaps, sources).some(x => /cherrie-mermaid__wait/.test(x)), '완전성 검사(코어 부품)가 DRAWN 에서 뺀 클래스를 못 잡는다');
+  DRAWN.Mermaid.classes = saved;
+  // 양성 대조: 부위 하나(Banner.Icon), 변형 하나(Banner tone success), 측정 상자(OverflowList.Measure)를 빼면 잡는다
+  const c4 = structuredClone(dataMaps); delete c4.find(m => m.component === 'Banner').parts.icon;
+  assert.ok(coreComplete(c4, sources).some(x => /cherrie-banner__icon/.test(x)), '완전성 검사(코어 부품)가 지운 부위를 못 잡는다');
+  const c5 = structuredClone(dataMaps); delete c5.find(m => m.component === 'Banner').parts.root.variants.tone.success;
+  assert.ok(coreComplete(c5, sources).some(x => /cherrie-banner--success/.test(x)), '완전성 검사(코어 부품)가 지운 변형을 못 잡는다');
+  const c6 = structuredClone(dataMaps); delete c6.find(m => m.component === 'OverflowList').parts.measure;
+  assert.ok(coreComplete(c6, sources).some(x => /cherrie-overflow__measure/.test(x)), '완전성 검사(코어 부품)가 지운 측정 상자를 못 잡는다');
+}
+
+// 7. 공개 묶음 칸(7단계 검토 반영): 생성기는 부품 이름으로 갈라지지 않고 대응표 칸(designExports·unpublished)을 따른다
+{
+  /** designExports 의 이름이 그 디자인 파일(js)에서 내보내지고 옆 .d.ts 에 선언됐나 */
+  const exportProblems = async list => {
+    const out = [];
+    for (const m of list) {
+      for (const d of m.designExports) {
+        const mod = await import(path.join(root, 'src/design', d.from));
+        const dts = await fs.readFile(path.join(root, 'src/design', d.from.replace(/\.js$/, '.d.ts')), 'utf8').catch(() => '');
+        d.names.filter(n => typeof mod[n] !== 'function').forEach(n => out.push(`${m.component}: designExports 의 ${n} 이 src/design/${d.from} 에 없다`));
+        d.names.filter(n => !new RegExp(`export declare function ${n}\\b`).test(dts)).forEach(n => out.push(`${m.component}: designExports 의 ${n} 이 ${d.from.replace(/\.js$/, '.d.ts')} 에 선언되지 않았다`));
+      }
+    }
+    return out;
+  };
+  problems.push(...await exportProblems(models));
+  // 양성 대조: 없는 이름은 잡는다
+  const fake = [{ component: 'X', designExports: [{ from: 'code-lines.js', names: ['codeLinez'] }] }];
+  assert.equal((await exportProblems(fake)).length, 2, 'designExports 검사가 없는 이름을 못 잡는다');
+  // 공개 묶음: unpublished 부품은 index.js·index.d.ts 에 없고, 나머지는 있다
+  const idx = await fs.readFile(path.join(root, 'src/react/index.js'), 'utf8');
+  const dts = await fs.readFile(path.join(root, 'src/react/index.d.ts'), 'utf8');
+  for (const m of models) {
+    const inJs = new RegExp(`^export \\{ ${m.component} \\}`, 'm').test(idx);
+    const inDts = new RegExp(`^export declare const ${m.component}\\b`, 'm').test(dts);
+    if (m.unpublished && (inJs || inDts)) problems.push(`${m.component}: unpublished 인데 공개 묶음에 있다`);
+    if (!m.unpublished && !(inJs && inDts)) problems.push(`${m.component}: 공개 묶음(index.js·d.ts)에 없다`);
+  }
+  assert.ok(models.some(m => m.unpublished), 'unpublished 부품이 하나도 없다(Chart·Mermaid)');
+  // 생성기에 부품 이름 분기가 없다(m.component === '…')
+  for (const f of ['react.mjs', 'vue.mjs', 'static-react.mjs', 'static-vue.mjs', 'model.mjs']) {
+    const src = await fs.readFile(path.join(root, 'scripts/gen', f), 'utf8');
+    const hit = src.match(/\.component\s*===\s*['"][A-Z]/g);
+    if (hit) problems.push(`scripts/gen/${f}: 부품 이름 분기(${hit.join(', ')})가 있다. 대응표 칸으로 옮긴다`);
+  }
+}
+
 assert.deepEqual(problems, []);
-console.log(`PASS: 대응표 ${models.length}개 — 꼴(알 수 없는 칸·기준 없는 vnode 부위 없음)이 맞고, 클래스 ${classes}개가 src/css(표시 클래스는 src/js)에 있고, vnode 부위 ${vnodes}개를 코어가 내고, 코어 부위가 모두 대응표에 있고, 코어 없는 부품의 클래스(src/css·미리보기·README)가 모두 대응표에 있고, 아이콘 ${icons.length}개가 vendor 에 있다`);
+console.log(`PASS: 대응표 ${models.length}개 — 꼴(알 수 없는 칸·기준 없는 vnode 부위 없음)이 맞고, 클래스 ${classes}개가 src/css(표시 클래스는 src/js)에 있고, vnode 부위 ${vnodes}개를 코어가 내고, 코어 부위가 모두 대응표에 있고, 코어 없는 부품의 클래스(src/css·미리보기·README)가 모두 대응표에 있고, 아이콘 ${icons.length}개가 vendor 에 있고, 공개 묶음이 대응표 칸(designExports·unpublished)을 따른다`);

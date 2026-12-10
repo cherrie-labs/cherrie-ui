@@ -29,7 +29,7 @@ OtpInputError.displayName = "OtpInput.Error";
 
 /** 디자인만의 부위(div). 필드 묶음. 오류 문장이 이 묶음 끝에 붙는다 */
 const OtpInputField = React.forwardRef(function OtpInputField({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-field", className) }, children == null ? children : h(H.Scope, { ranks: {"error":0} }, children), h(H.Slot, { part: "error", rank: 0, render: OtpInputError }));
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-field", className) }, children == null ? children : h(H.Scope, { ranks: {"error":0} }, children), h(H.Slot, { part: "error", rank: 0, render: OtpInputError }));
 });
 OtpInputField.displayName = "OtpInput.Field";
 
@@ -41,7 +41,7 @@ OtpInputRoot.displayName = "OtpInput.Root";
 
 /** 디자인만의 부위(div) */
 const OtpInputResendRow = React.forwardRef(function OtpInputResendRow({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-otp-input__resend", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-otp-input__resend", className) }, children);
 });
 OtpInputResendRow.displayName = "OtpInput.ResendRow";
 

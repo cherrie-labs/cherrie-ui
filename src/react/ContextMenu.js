@@ -29,7 +29,7 @@ ContextMenuContent.displayName = "ContextMenu.Content";
 
 /** 디자인만의 부위(div) */
 const ContextMenuLabel = React.forwardRef(function ContextMenuLabel({ as, className, children, ...props }, ref) {
-  return h(as || "div", { "role": "presentation", ...props, ref, className: cx("cherrie-menu__label", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), "role": "presentation", ...props, ref, className: cx("cherrie-menu__label", className) }, children);
 });
 ContextMenuLabel.displayName = "ContextMenu.Label";
 
@@ -41,13 +41,13 @@ ContextMenuItem.displayName = "ContextMenu.Item";
 
 /** 디자인만의 부위(span) */
 const ContextMenuItemText = React.forwardRef(function ContextMenuItemText({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-menu__text", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-menu__text", className) }, children);
 });
 ContextMenuItemText.displayName = "ContextMenu.ItemText";
 
 /** 디자인만의 부위(div). 하위 메뉴를 여는 항목과 그 하위 메뉴를 감싼다 */
 const ContextMenuSub = React.forwardRef(function ContextMenuSub({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-context-menu__sub", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-context-menu__sub", className) }, children);
 });
 ContextMenuSub.displayName = "ContextMenu.Sub";
 
@@ -59,7 +59,7 @@ ContextMenuSubContent.displayName = "ContextMenu.SubContent";
 
 /** 디자인만의 부위(hr) */
 const ContextMenuSeparator = React.forwardRef(function ContextMenuSeparator({ as, className, children, ...props }, ref) {
-  return h(as || "hr", { "role": "separator", ...props, ref, className: cx("cherrie-menu__sep", className) }, children);
+  return h(as || "hr", { ...((as || "hr") === "button" ? { "type": "button" } : {}), "role": "separator", ...props, ref, className: cx("cherrie-menu__sep", className) }, children);
 });
 ContextMenuSeparator.displayName = "ContextMenu.Separator";
 

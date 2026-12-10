@@ -23,31 +23,31 @@ TopNavScroller.displayName = "TopNav.Scroller";
 
 /** 디자인만의 부위(div) */
 const TopNavInner = React.forwardRef(function TopNavInner({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-top-nav__inner", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-top-nav__inner", className) }, children);
 });
 TopNavInner.displayName = "TopNav.Inner";
 
 /** 디자인만의 부위(a) */
 const TopNavBrand = React.forwardRef(function TopNavBrand({ as, className, children, ...props }, ref) {
-  return h(as || "a", { ...props, ref, className: cx("cherrie-top-nav__brand", className) }, children);
+  return h(as || "a", { ...((as || "a") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-top-nav__brand", className) }, children);
 });
 TopNavBrand.displayName = "TopNav.Brand";
 
 /** 디자인만의 부위(nav) */
 const TopNavLinks = React.forwardRef(function TopNavLinks({ as, className, children, ...props }, ref) {
-  return h(as || "nav", { ...props, ref, className: cx("cherrie-top-nav__links", className) }, children);
+  return h(as || "nav", { ...((as || "nav") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-top-nav__links", className) }, children);
 });
 TopNavLinks.displayName = "TopNav.Links";
 
 /** 디자인만의 부위(a). 메뉴를 여는 단추로 쓸 때는 Menu.Trigger 에 같은 클래스(cherrie-top-nav__link)를 단다 */
 const TopNavLink = React.forwardRef(function TopNavLink({ as, className, children, ...props }, ref) {
-  return h(as || "a", { ...props, ref, className: cx("cherrie-top-nav__link", className) }, children);
+  return h(as || "a", { ...((as || "a") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-top-nav__link", className) }, children);
 });
 TopNavLink.displayName = "TopNav.Link";
 
 /** 디자인만의 부위(div) */
 const TopNavActions = React.forwardRef(function TopNavActions({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-top-nav__actions", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-top-nav__actions", className) }, children);
 });
 TopNavActions.displayName = "TopNav.Actions";
 

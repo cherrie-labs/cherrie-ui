@@ -1,0 +1,27 @@
+{
+  "component": "Mermaid",
+  "headless": "mermaid",
+  "unpublished": "명령형 그리기 묶음 전까지: 지금 React 부품은 그림(막대·선·도형)을 그리지 않는 껍데기다. 바닐라는 src/js 가 그린다",
+  "parts": {
+    "root": { "name": "Root", "tag": "figure", "class": "cherrie-mermaid", "states": ["data-view", "data-zoom", "data-status", "data-overflow-x"],
+      "note": "그림은 디자인 층(그리기: Armatura 렌더 또는 mermaid 라이브러리)이 그린다. 헤드리스는 보기 탭, 확대·축소, 원문 복사만 한다. 맞추기 배율은 그리기가 셈해 data-zoom 에 적는다" },
+    "head": { "name": "Head", "design": true, "class": "cherrie-mermaid__head", "in": "root" },
+    "title": { "name": "Title", "design": true, "tag": "span", "class": "cherrie-mermaid__title", "in": "head" },
+    "tablist": { "name": "TabList", "class": "cherrie-tabs__list", "in": "head", "props": { "role": "tablist" }, "note": "←·Home 다이어그램, →·End 원문" },
+    "tab": { "name": "Tab", "class": "cherrie-tabs__tab", "in": "tablist", "props": { "type": "button", "role": "tab" }, "states": ["aria-selected"],
+      "note": "data-mermaid-view 에 diagram 또는 source 를 단다" },
+    "tools": { "name": "Tools", "design": true, "class": "cherrie-mermaid__tools", "in": "head" },
+    "zoom-out": { "name": "ZoomOut", "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon", "in": "tools", "props": { "type": "button" }, "note": "25% 에 닿으면 disabled" },
+    "zoom-label": { "name": "ZoomLabel", "class": "cherrie-mermaid__zoom", "in": "tools", "note": "배율 글자. 헤드리스가 쓴다" },
+    "zoom-in": { "name": "ZoomIn", "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon", "in": "tools", "props": { "type": "button" }, "note": "300% 에 닿으면 disabled" },
+    "fit": { "name": "Fit", "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon", "in": "tools", "props": { "type": "button" } },
+    "copy": { "name": "Copy", "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon", "in": "tools", "props": { "type": "button" }, "note": "아이콘(copy·check)은 헤드리스가 쓴다" },
+    "body": { "name": "Body", "design": true, "class": "cherrie-mermaid__body", "in": "root" },
+    "viewport": { "name": "Viewport", "class": "cherrie-mermaid__viewport", "in": "body", "props": { "tabIndex": 0, "role": "region" }, "note": "그림 칸. + = 확대, - 축소, 0 맞추기" },
+    "stage": { "name": "Stage", "design": true, "class": "cherrie-mermaid__stage", "in": "viewport" },
+    "source": { "name": "Source", "class": "cherrie-mermaid__source", "in": "body", "props": { "tabIndex": 0, "role": "region" }, "note": "원문 pre. 복사는 이 칸의 글자를 쓴다" },
+    "caption": { "name": "Caption", "design": true, "tag": "figcaption", "class": "cherrie-mermaid__caption", "in": "root" },
+    "status": { "name": "Status", "class": "cherrie-mermaid__status", "in": "root", "props": { "role": "status" } }
+  },
+  "iconSlots": [{ "part": "copy", "icon": "copy" }]
+}

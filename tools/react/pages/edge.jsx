@@ -4,7 +4,7 @@ import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import { dialog, drawer, combobox, menu, numberInput } from '../../../src/headless/core/index.js';
 import { createComponent, CherrieRoot } from '../../../src/headless/react/index.js';
-import { Menu as SMenu, Drawer as SDrawer, Select as SSelect, Sidebar, Tabs, Accordion, Pagination, Stepper } from '../../../src/react/index.js';
+import { Menu as SMenu, Drawer as SDrawer, Select as SSelect, Dialog as SDialog, Toast as SToast, Sidebar, Tabs, Accordion, Pagination, Stepper } from '../../../src/react/index.js';
 
 const Dialog = createComponent(dialog);
 const Combobox = createComponent(combobox);
@@ -266,7 +266,27 @@ function FormSelect() {
   );
 }
 
-const SCENES = { NullValue, NumValue, RefuseClose, RejectOpen, Echo, CondRoot, SuspenseRoot, CheckMenu, PlainMenu, BlockEsc, TitleLink, BackNoHead, AuthoredCurrent, NavControlled, FormSelect };
+/** 모달 위 토스트(React): 모달 안 토스트는 Dialog.Content 안에 <Toast.Region> 을 두고 그 Toast 공급자로 띄운다(바닐라처럼 영역을 옮기지 않는다) */
+function ToastInModal() {
+  return (
+    <SDialog>
+      <SDialog.Trigger id="tm-open">모달 열기</SDialog.Trigger>
+      <SDialog.Overlay id="tm-dlg" aria-labelledby="tm-t">
+        <SDialog.Content>
+          <SDialog.Title id="tm-t">모달</SDialog.Title>
+          <SToast>
+            <SDialog.Body>
+              <SToast.Trigger id="tm-show" data-cherrie-toast='{"tone":"danger","title":"모달 안 토스트"}'>띄우기</SToast.Trigger>
+            </SDialog.Body>
+            <SToast.Region id="tm-region" />
+          </SToast>
+        </SDialog.Content>
+      </SDialog.Overlay>
+    </SDialog>
+  );
+}
+
+const SCENES = { ToastInModal, NullValue, NumValue, RefuseClose, RejectOpen, Echo, CondRoot, SuspenseRoot, CheckMenu, PlainMenu, BlockEsc, TitleLink, BackNoHead, AuthoredCurrent, NavControlled, FormSelect };
 /** aria-invalid 합치기(dom/attr-merge.js): 작성자가 "true" 로 표시한 칸은 코어가 "false" 로 봐도 "true". 표시가 없으면 코어 값 */
 const HNum = createComponent(numberInput);
 function InvalidMerge() {
@@ -289,3 +309,62 @@ for (const [name, Scene] of Object.entries(SCENES)) {
 }
 ['refuse-dlg', 'reject-dlg', 'echo-dlg', 'cond-dlg', 'lazy-dlg', 'blk-dlg'].forEach(watch);
 setTimeout(() => document.documentElement.setAttribute('data-react-ready', ''), 100);
+
+// 7단계 묶음 E: 표 감싸개(Table.Wrap)의 넘침 표시. 생성 부품이 헤드리스 명세 overflow 를 붙인다(이 쪽에는 옛 스크립트가 없다).
+// 양성 대조: 같은 클래스의 맨 div(동작 없음)에는 표시가 붙지 않는다
+import { Table as STable } from '../../../src/react/index.js';
+function WrapOverflow() {
+  const box = { width: 200, height: 120, overflow: 'auto' };
+  const wide = { width: 600, height: 300 };
+  // 자식 바꾸기: 표를 새 요소로 갈아 끼운 뒤(key) 그 표만 넓힌다. 글자·요소 더하기가 없어 자식 크기 감시만 잡는다
+  const [k, setK] = React.useState(0);
+  const [w2, setW2] = React.useState(150);
+  window.T.wrapSwap = () => setK(1);
+  window.T.wrapWiden = () => setW2(600);
+  return (
+    <>
+      <STable.Wrap id="wo-wrap" style={box}><STable style={wide}><tbody><tr><td>넓은 표</td></tr></tbody></STable></STable.Wrap>
+      <div id="wo-plain" className="cherrie-table-wrap" style={box}><table style={wide}><tbody><tr><td>맨 div</td></tr></tbody></table></div>
+      <STable.Wrap id="ws-wrap" style={box}><STable key={k} style={{ width: w2, height: 60 }}><tbody><tr><td>{`표 ${k}`}</td></tr></tbody></STable></STable.Wrap>
+    </>
+  );
+}
+{
+  const host = document.createElement('section');
+  host.id = 'scene-WrapOverflow';
+  document.body.append(host);
+  createRoot(host, { onUncaughtError: e => L(`UNCAUGHT WrapOverflow: ${String(e && e.message).slice(0, 160)}`) }).render(<CherrieRoot><WrapOverflow /></CherrieRoot>);
+}
+
+// 7단계 묶음 E(as 규칙): 코어 있는 부품의 디자인만의 부위도 결과 태그가 button 이면 type="button", role 은 as 를 바꿔도 남는다
+import { Chat as SChat, MetadataList as SMeta } from '../../../src/react/index.js';
+{
+  const host = document.createElement('section');
+  host.id = 'scene-DesignAs';
+  document.body.append(host);
+  createRoot(host).render(<><SMeta.Item as="button" id="as-btn">항목</SMeta.Item><SChat.Typing as="div" id="as-role" /><SMeta.Item as="button" id="as-btn-sub" type="submit">제출</SMeta.Item></>);
+}
+
+// 7단계 검토 반영(Timer): Timer.Root 의 data-duration 을 따르고, duration prop 을 바꾸면 따르고, 같은 초 안에서는 다시 그리지 않는다
+import { Timer as STimer } from '../../../src/react/index.js';
+const renders = { tm: 0 };
+window.T.renders = renders;
+function TimerProp() {
+  const [dur, setDur] = React.useState(10);
+  window.T.setDur = setDur;
+  return <STimer duration={dur}><STimer.Root data-cherrie="timer"><STimer.Display data-timer-display="" id="tm-prop-d" /></STimer.Root></STimer>;
+}
+{
+  const host = document.createElement('section');
+  host.id = 'scene-Timer';
+  document.body.append(host);
+  createRoot(host, { onUncaughtError: e => L(`UNCAUGHT Timer: ${String(e && e.message).slice(0, 160)}`) }).render(
+    <CherrieRoot>
+      <STimer><STimer.Root data-cherrie="timer" data-duration="5"><STimer.Display data-timer-display="" id="tm-attr-d" /></STimer.Root></STimer>
+      <TimerProp />
+      <React.Profiler id="tm-run" onRender={() => { renders.tm++; }}>
+        <STimer mode="stopwatch" autostart><STimer.Root data-cherrie="timer" id="tm-run"><STimer.Display data-timer-display="" /></STimer.Root></STimer>
+      </React.Profiler>
+    </CherrieRoot>
+  );
+}

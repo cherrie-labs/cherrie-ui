@@ -20,6 +20,18 @@ def conv(text):
 
 
 class ConvertStates(unittest.TestCase):
+    def test_chat_part_labels(self):
+        # 헤드리스 대화 묶음이 클래스 없이 찾는 부위 이름표를 단다(이미 있으면 그대로, 변형 클래스는 아니다)
+        self.assertEqual(conv('<div class="cherrie-chat__msg cherrie-chat__msg--user">'), '<div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--user">')
+        self.assertEqual(conv('<p class="cherrie-chat__text">안녕</p>'), '<p data-cherrie-part="text" class="cherrie-chat__text">안녕</p>')
+        self.assertEqual(conv('<button type="button" class="cherrie-btn cherrie-btn--sm cherrie-composer__stop">'), '<button type="button" data-cherrie-part="stop" class="cherrie-btn cherrie-btn--sm cherrie-composer__stop">')
+        self.assertEqual(conv('<button class="cherrie-chat__retry">'), '<button data-cherrie-part="retry" class="cherrie-chat__retry">')
+        done = '<div data-cherrie-part="message" class="cherrie-chat__msg">'
+        self.assertEqual(conv(done), done, '두 번 돌려도 같다')
+        for other in ['<div class="cherrie-chat__msg--user">', '<div class="cherrie-chat__meta">', '.cherrie-chat__msg { x: y }']:
+            self.assertEqual(conv(other), other)
+        self.assertEqual(states.convert_states('<div class="cherrie-chat__msg"><p class="cherrie-chat__text">', RULES)[1]["part"], 2)
+
     def test_closing_attribute_becomes_valueless(self):
         self.assertEqual(conv('<dialog data-state="closing">'), "<dialog data-closing>")
         self.assertEqual(conv(".a[data-state=\"closing\"] .b { x: y }"), ".a[data-closing] .b { x: y }")
@@ -93,6 +105,11 @@ class ConvertStates(unittest.TestCase):
         for text in ('<i data-open="false">', 'tip.setAttribute("data-open", String(on))', "tip.setAttribute('data-open', 'false')"):
             self.assertEqual(states.notices(text, RULES), {"data-open-value": 1}, text)
         for ok in ('<i data-open>', 'tip.toggleAttribute("data-open", on)', '<i data-open-delay="300">'):
+            self.assertEqual(states.notices(ok, RULES), {}, ok)
+
+    def test_tooltip_side_class_is_reported(self):
+        self.assertEqual(states.notices('<span class="cherrie-tooltip cherrie-tooltip--bottom cherrie-tooltip--end">', RULES), {"tooltip-side-class": 2})
+        for ok in ('<span class="cherrie-tooltip" data-side="bottom">', '.cherrie-tooltip--bottomish', 'cherrie-tooltip-anchor'):
             self.assertEqual(states.notices(ok, RULES), {}, ok)
 
     def test_idempotent(self):

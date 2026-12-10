@@ -1,0 +1,78 @@
+{
+  "component": "Banner",
+  "headless": "banner",
+  "parts": {
+    "stack": {
+      "name": "Stack",
+      "design": true,
+      "class": "cherrie-banner-stack",
+      "note": "여러 띠를 쌓는 상자"
+    },
+    "root": {
+      "name": "Root",
+      "class": "cherrie-banner",
+      "in": "stack",
+      "states": [
+        "[hidden]",
+        "data-closing"
+      ],
+      "variants": {
+        "tone": {
+          "success": "cherrie-banner--success",
+          "warning": "cherrie-banner--warning",
+          "danger": "cherrie-banner--danger",
+          "brand": "cherrie-banner--brand"
+        }
+      }
+    },
+    "icon": {
+      "name": "Icon",
+      "design": true,
+      "tag": "i",
+      "class": "cherrie-icon cherrie-banner__icon",
+      "in": "root",
+      "props": {
+        "aria-hidden": "true"
+      },
+      "note": "앞머리 아이콘. 작성자가 data-icon 으로 그림을 고른다"
+    },
+    "text": {
+      "name": "Text",
+      "design": true,
+      "tag": "p",
+      "class": "cherrie-banner__text",
+      "in": "root"
+    },
+    "title": {
+      "name": "Title",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-banner__title",
+      "in": "text"
+    },
+    "link": {
+      "name": "Link",
+      "design": true,
+      "tag": "a",
+      "class": "cherrie-banner__link",
+      "in": "text"
+    },
+    "actions": {
+      "name": "Actions",
+      "design": true,
+      "class": "cherrie-banner__actions",
+      "in": "root"
+    },
+    "closer": {
+      "name": "Close",
+      "class": "cherrie-banner__close",
+      "in": "root",
+      "props": {
+        "type": "button",
+        "aria-label": "닫기"
+      },
+      "icon": "x"
+    }
+  },
+  "iconSlots": []
+}

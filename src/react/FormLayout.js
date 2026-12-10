@@ -23,7 +23,7 @@ FormLayoutSummary.displayName = "FormLayout.Summary";
 
 /** 디자인만의 부위(div) */
 const FormLayoutSummaryBody = React.forwardRef(function FormLayoutSummaryBody({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-alert__body", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-alert__body", className) }, children);
 });
 FormLayoutSummaryBody.displayName = "FormLayout.SummaryBody";
 
@@ -47,31 +47,31 @@ FormLayoutControl.displayName = "FormLayout.Control";
 
 /** 디자인만의 부위(fieldset) */
 const FormLayoutGroup = React.forwardRef(function FormLayoutGroup({ as, className, children, ...props }, ref) {
-  return h(as || "fieldset", { ...props, ref, className: cx("cherrie-form-layout__group", className) }, children);
+  return h(as || "fieldset", { ...((as || "fieldset") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-form-layout__group", className) }, children);
 });
 FormLayoutGroup.displayName = "FormLayout.Group";
 
 /** 디자인만의 부위(legend) */
 const FormLayoutLegend = React.forwardRef(function FormLayoutLegend({ as, className, children, ...props }, ref) {
-  return h(as || "legend", { ...props, ref, className: cx("cherrie-form-layout__legend", className) }, children);
+  return h(as || "legend", { ...((as || "legend") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-form-layout__legend", className) }, children);
 });
 FormLayoutLegend.displayName = "FormLayout.Legend";
 
 /** 디자인만의 부위(p) */
 const FormLayoutDescription = React.forwardRef(function FormLayoutDescription({ as, className, children, ...props }, ref) {
-  return h(as || "p", { ...props, ref, className: cx("cherrie-form-layout__desc", className) }, children);
+  return h(as || "p", { ...((as || "p") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-form-layout__desc", className) }, children);
 });
 FormLayoutDescription.displayName = "FormLayout.Description";
 
 /** 디자인만의 부위(div) */
 const FormLayoutRow = React.forwardRef(function FormLayoutRow({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-form-layout__row", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-form-layout__row", className) }, children);
 });
 FormLayoutRow.displayName = "FormLayout.Row";
 
 /** 디자인만의 부위(div) */
 const FormLayoutActions = React.forwardRef(function FormLayoutActions({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-form-layout__actions", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-form-layout__actions", className) }, children);
 });
 FormLayoutActions.displayName = "FormLayout.Actions";
 

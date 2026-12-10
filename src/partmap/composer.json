@@ -1,0 +1,17 @@
+{
+  "component": "Composer",
+  "headless": "composer",
+  "parts": {
+    "root": { "name": "Root", "tag": "form", "class": "cherrie-composer", "states": ["data-status", "aria-disabled"] },
+    "input": { "name": "Input", "tag": "textarea", "class": "cherrie-composer__input", "in": "root", "props": { "rows": "1" }, "note": "높이는 헤드리스가 글에 맞춘다" },
+    "bar": { "name": "Bar", "design": true, "class": "cherrie-composer__bar", "in": "root" },
+    "tools": { "name": "Tools", "design": true, "class": "cherrie-composer__tools", "in": "bar" },
+    "hint": { "name": "Hint", "design": true, "tag": "span", "class": "cherrie-composer__hint", "in": "bar",
+      "variants": { "variant": { "keys": "cherrie-composer__hint--keys" } } },
+    "send": { "name": "Send", "class": "cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send", "in": "bar",
+      "props": { "type": "submit" }, "note": "aria-label 에 이름(「보내기」). 쓴 글이 없거나 막혔거나 흘러나오는 중이면 disabled" },
+    "stop": { "name": "Stop", "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop", "in": "bar", "props": { "type": "button" },
+      "note": "흘러나오는 중(data-status=streaming)에만 보인다. 누르면 cherrie-composer:stop" }
+  },
+  "iconSlots": []
+}

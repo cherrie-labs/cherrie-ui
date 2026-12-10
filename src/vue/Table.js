@@ -1,6 +1,11 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/table.json + scripts/gen/vue.mjs(Vue 틀). 다시 만들기: node scripts/gen/build.mjs */
 import { defineComponent, h } from "vue";
+import { overflow as overflowSpec } from "../headless/core/index.js";
+import { createComponent } from "../headless/vue/index.js";
 import { cx } from "./shared.js";
+
+/** 헤드리스 동작 overflow(넘침 표시 등)을 붙이는 공급자 */
+const Overflow = createComponent(overflowSpec, { displayName: "Overflow" });
 
 const TableRoot = defineComponent({
   name: "Table",
@@ -21,7 +26,7 @@ const TableWrap = defineComponent({
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "div";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-table-wrap", props.scroll && "cherrie-table-wrap--scroll", props.stack && "cherrie-table-wrap--stack", attrs.class) }, slots.default ? slots.default() : []);
+      return typeof tag === "string" ? h(Overflow, null, { default: () => h(Overflow.Root, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, as: tag, class: cx("cherrie-table-wrap", props.scroll && "cherrie-table-wrap--scroll", props.stack && "cherrie-table-wrap--stack", attrs.class) }, { default: () => slots.default ? slots.default() : [] }) }) : h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-table-wrap", props.scroll && "cherrie-table-wrap--scroll", props.stack && "cherrie-table-wrap--stack", attrs.class) }, slots.default ? slots.default() : []);
     };
   }
 });

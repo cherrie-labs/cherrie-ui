@@ -37,7 +37,7 @@ def sources():
 SRC_ALLOWED = {
     "css": (".css",), "js": (".js",), "headless": (".js", ".d.ts", ".md", "package.json"),
     # 부위 대응표 원천과 그 생성물(scripts/gen/build.mjs): 디자인 묶음, 스타일 입힌 React·Vue 부품
-    "partmap": (".json", ".md"), "design": (".js",), "react": (".js", ".d.ts"), "vue": (".js",),
+    "partmap": (".json", ".md"), "design": (".js", ".d.ts"), "react": (".js", ".d.ts"), "vue": (".js",),
 }
 
 

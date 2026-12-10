@@ -11,42 +11,144 @@ import { asOwnWrite } from "./own-write.js";
 
 export const TABBABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
+/** 끌기를 시작하지 않는 자리: 입력 칸과 작성자가 data-no-drag 를 단 요소. EventInfo.inField 가 이것으로 정해진다 */
+export const FIELD = "input,textarea,select,[contenteditable]:not([contenteditable=\"false\"]),[data-no-drag]";
+
+/**
+ * 이벤트 대상이 듣개를 단 요소(el) 안에서 입력 칸 안에 있나
+ * @param {EventTarget | null | undefined} target @param {Element | null | undefined} el
+ */
+export function inField(target, el) {
+  try {
+    const f = target && /** @type {Node} */ (target).nodeType === 1 ? /** @type {Element} */ (target).closest(FIELD) : null;
+    return !!f && (!el || el.contains(f));
+  } catch { return false; }
+}
+
+/**
+ * 듣개 단 요소 안에 열린 popover 가 있나. EventInfo.popoverInside 가 이것으로 정해진다(그 안의 Esc 는 popover 가 먼저 받는다)
+ * @param {Element | null | undefined} el
+ */
+export function popoverInside(el) {
+  try { return !!el && !!el.querySelector(":popover-open"); } catch { return false; }
+}
+
+/** 문서마다 모달이 열린 차례(아래부터). dialog 의 beforetoggle 사건(showModal() 안에서 바로 온다)으로 적으므로 누가 열었든 차례를 안다 */
+/** @type {WeakMap<Document, Element[]>} */
+const modalOrders = new WeakMap();
+
+/**
+ * 문서의 모달 열림 차례를 적기 시작한다(문서마다 한 번)
+ * @param {Document | null | undefined} doc
+ */
+export function watchModals(doc) {
+  if (!doc || modalOrders.has(doc)) return;
+  /** @type {Element[]} */
+  const order = [];
+  modalOrders.set(doc, order);
+  doc.addEventListener("beforetoggle", e => {
+    const t = /** @type {Element | null} */ (e.target);
+    if (!t || t.tagName !== "DIALOG") return;
+    const i = order.indexOf(t);
+    if (i >= 0) order.splice(i, 1);
+    if (/** @type {ToggleEvent} */ (e).newState === "open") order.push(t);
+  }, true);
+}
+
+/**
+ * 맨 위 모달(:modal). 열린 차례로 정한다(옛 Cherrie.modal.top() 의 쌓임 차례). 차례를 적기 전에 열린 모달은 가장 나중에 열린 것으로 본다
+ * @param {Document} doc
+ * @returns {Element | null}
+ */
+function topModal(doc) {
+  /** @type {Element[]} */
+  let list = [];
+  try { list = [...doc.querySelectorAll(":modal")]; } catch { list = []; }
+  if (!list.length) return null;
+  const order = modalOrders.get(doc) || [];
+  const unseen = list.filter(m => !order.includes(m));
+  if (unseen.length) return unseen[unseen.length - 1];
+  for (let i = order.length - 1; i >= 0; i--) if (list.includes(order[i])) return order[i];
+  return list[list.length - 1];
+}
+
 /** 나가는 움직임이 없을 때 기다리는 끝(지금 Cherrie.motion.leave 와 같다) */
 const EXIT_FALLBACK_MS = 600;
+
+/**
+ * 요소의 글자를 줄 단위로 읽는다(클립보드 from). 글자를 모두 담은 외자식(pre > code)은 걸러 들어가고,
+ * 자식이 모두 블록이고 사이에 맨 글자가 없으면 자식 하나를 한 줄로 보고 textContent 를 "\n" 으로 잇는다(빈 줄도 남는다).
+ * 줄로 나뉘지 않았으면 textContent 그대로다. innerText 는 빈 블록 줄을 버려 쓰지 않는다.
+ * @param {Element} el
+ * @returns {string}
+ */
+export function lineText(el) {
+  let box = el;
+  while (box.children.length === 1 && box.textContent === box.children[0].textContent) box = box.children[0];
+  const kids = Array.from(box.children);
+  const win = box.ownerDocument.defaultView;
+  const block = (/** @type {Element} */ k) => { const d = win ? win.getComputedStyle(k).display : "inline"; return !d.startsWith("inline") && d !== "contents"; };
+  const bareText = Array.from(box.childNodes).some(n => n.nodeType === 3 && /\S/.test(n.textContent || ""));
+  if (kids.length > 1 && !bareText && kids.every(block)) return kids.map(k => k.textContent || "").join("\n");
+  return el.textContent || "";
+}
 
 /**
  * @param {{
  *   resolve: (ref: Ref) => Element | Element[] | null,
  *   send: (event: MachineEvent) => void,
+ *   ownsDom?: boolean,
+ *   sendTo?: (root: Element, event: MachineEvent) => boolean,
  * }} io
+ *   ownsDom: 연결 층이 요소 자리를 직접 다룬다(바닐라). 참일 때만 요소를 옮기는 효과(into-modal·place)를 한다.
+ *   React·Vue 는 요소 자리를 프레임워크가 쥐므로 거짓이고, into-modal 은 then 만 보낸다.
+ *   sendTo: 같은 부품의 다른 뿌리 root 의 기계에 사건을 보낸다(바닐라). 보냈으면 참
  */
 export function createEffectRunner(io) {
+  if (typeof document !== "undefined") watchModals(document);
   const timers = new Map();
   const exits = new Set();
+  /** into-modal 이 옮긴 요소의 원래 자리 */
+  const homes = new WeakMap();
+  /** 문서에 단 키 듣개(listen-key). id → 떼는 함수 */
+  const keyListeners = new Map();
   /** remember-focus 의 id → 그때 초점이 있던 요소 */
   const remembered = new Map();
-  /** observe-resize 의 지켜보기(id → 끊기) */
+  /** 지켜보기(id → 끊기): observe·observe-resize·observe-overflow·watch-overflow 가 한 표를 쓰고 unobserve 가 같은 id 로 끊는다 */
   const watchers = new Map();
   /** @type {Map<string, () => void>} listen 효과의 떼기 */
   const listeners = new Map();
   let dead = false;
 
-  /** @returns {any} */
+  /** 부위 이름표로 찾는 선택자. 연결 층과 디자인 그리기가 다는 data-cherrie-part 를 본다 */
+  const partSel = (/** @type {string} */ name) => `[data-cherrie-part="${String(name).replace(/["\\]/g, "\\$&")}"]`;
+  /** @param {Ref | null | undefined} r @returns {any} */
   const one = r => {
     const v = r ? io.resolve(r) : null;
-    return Array.isArray(v) ? v[0] || null : v || null;
+    let el = Array.isArray(v) ? v[0] || null : v || null;
+    // closest: 그 요소를 품은 가장 가까운 부위(메시지 안 단추 → 메시지). inner: 그 안의 부위(없으면 그대로)
+    if (el && r.closest) el = el.closest(partSel(r.closest));
+    if (el && r.inner) el = el.querySelector(partSel(r.inner)) || el;
+    return el;
   };
-  /** @returns {any[]} */
+  /** @param {Ref | null | undefined} r @returns {any[]} */
   const all = r => {
     const v = r ? io.resolve(r) : null;
     return Array.isArray(v) ? v : v ? [v] : [];
   };
+  /** @param {MachineEvent | undefined} e */
   const send = e => { if (!dead && e) io.send(e); };
+  /** @param {Element | null | undefined} box @param {Node | null | undefined} el */
   const within = (box, el) => !!box && !!el && (box === el || box.contains(el));
 
-  /** 전역 document·window 대신 요소가 든 문서와 창을 쓴다(iframe·여러 문서) */
-  const viewOf = el => el.ownerDocument.defaultView;
+  /**
+   * 전역 document·window 대신 요소가 든 문서와 창을 쓴다(iframe·여러 문서)
+   * @param {Element} el
+   * @returns {Window & typeof globalThis}
+   */
+  const viewOf = el => /** @type {Window & typeof globalThis} */ (/** @type {Document} */ (el.ownerDocument).defaultView);
 
+  /** @param {Element} el */
   function reducedMotion(el) {
     const win = viewOf(el);
     return !!win && typeof win.matchMedia === "function" && win.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -58,6 +160,7 @@ export function createEffectRunner(io) {
       const scope = s.within ? one(s.within) : null;
       if (s.within && !scope) continue;
       const excluded = ("exclude" in s && s.exclude ? s.exclude : []).flatMap(all);
+      /** @param {any} el */
       const usable = el => !el.disabled && el.type !== "hidden" && !el.closest("[hidden]") && !excluded.some(x => within(x, el));
       let found = null;
       if (s.match === "autofocus") found = scope && scope.querySelector("[data-autofocus],[autofocus]");
@@ -76,7 +179,10 @@ export function createEffectRunner(io) {
     fb.focus({ preventScroll: !!fx.preventScroll });
   }
 
-  /** anchor positioning 이 없는 브라우저: 기준 요소 아래(자리가 없으면 위)에 둔다 */
+  /**
+   * anchor positioning 이 없는 브라우저: 기준 요소 아래(자리가 없으면 위)에 둔다
+   * @param {HTMLElement} pop @param {Element} anchor
+   */
   function place(pop, anchor) {
     const win = viewOf(pop);
     if (win && win.CSS && win.CSS.supports && win.CSS.supports("anchor-name: --a")) return;
@@ -85,6 +191,61 @@ export function createEffectRunner(io) {
     if (top + p.height > (win ? win.innerHeight : Infinity) && r.top - p.height - 4 > 0) top = r.top - p.height - 4;
     pop.style.top = `${top}px`;
     pop.style.left = `${Math.max(8, Math.min(r.left, vw - p.width - 8))}px`;
+  }
+
+  /**
+   * 모달 안의 같은 부품(data-cherrie 값이 같은) 뿌리. el 자신은 빼고 본다
+   * @param {Element} modal @param {Element} el @returns {Element | null}
+   */
+  function sameKindIn(modal, el) {
+    const kind = el.getAttribute("data-cherrie");
+    if (!kind) return null;
+    return [...modal.querySelectorAll("[data-cherrie]")].find(x => x !== el && x.getAttribute("data-cherrie") === kind) || null;
+  }
+
+  /** 옮겨 둔 요소를 원래 자리로 돌린다 @param {Element} el */
+  function restore(el) {
+    const home = homes.get(el);
+    if (!home) return;
+    homes.delete(el);
+    if (home.parent && home.parent.isConnected) home.parent.insertBefore(el, home.next && home.next.parentNode === home.parent ? home.next : null);
+  }
+
+  /**
+   * 요소를 모달 안으로 옮기고, 그 모달이 닫히면 다음 맨 위 모달(없으면 원래 자리)로 옮긴다. 떠 있던 popover 는 옮긴 뒤 다시 띄운다
+   * (닫힌 dialog 안의 popover 는 열린 채로 안 보이고, 문서에서 뺐다 넣으면 닫힌다). 옛 src/js/toast.js 의 home() 과 같다
+   * @param {Element} el @param {Element} modal
+   */
+  function moveInto(el, modal) {
+    if (!homes.has(el)) homes.set(el, { parent: el.parentNode, next: el.nextSibling });
+    const pop = /** @type {HTMLElement} */ (el);
+    const open = el.matches(":popover-open");
+    if (open) pop.hidePopover();
+    modal.appendChild(el);
+    if (open) pop.showPopover();
+    modal.addEventListener("close", function off() {
+      modal.removeEventListener("close", off);
+      if (dead || !modal.contains(el)) return;
+      const wasOpen = el.matches(":popover-open");
+      if (wasOpen) pop.hidePopover();
+      const next = topModal(el.ownerDocument);
+      if (next && next !== modal && !sameKindIn(next, el)) moveInto(el, next);
+      else restore(el);
+      if (wasOpen && el.isConnected && !el.matches(":popover-open")) pop.showPopover();
+    });
+  }
+
+  /**
+   * 클립보드에 쓰기. 권한 거절·ms(기본 1초) 안에 답이 없으면 실패다
+   * @param {Window | null} win @param {string} text @param {number} [ms]
+   */
+  function writeClipboard(win, text, ms = 1000) {
+    const nav = win && win.navigator;
+    if (!(nav && nav.clipboard && nav.clipboard.writeText)) return Promise.reject(new Error("no clipboard"));
+    return Promise.race([
+      nav.clipboard.writeText(text),
+      new Promise((_, no) => { setTimeout(() => { no(new Error("timeout")); }, ms); })
+    ]);
   }
 
   /**
@@ -256,6 +417,7 @@ export function createEffectRunner(io) {
       }
       case "show-modal": {
         const el = one(fx.target);
+        if (el) watchModals(el.ownerDocument);
         if (el && !el.open) el.showModal();
         return;
       }
@@ -264,9 +426,44 @@ export function createEffectRunner(io) {
         if (el && el.open) el.close();
         return;
       }
+      case "into-modal": {
+        // 바닐라 전용. 열린 모달 밖의 popover 는 맨 위 층에 있어도 눌리지 않으므로 맨 위 모달 안으로 옮긴다.
+        // 모달 안에 같은 부품(data-cherrie 값이 같은) 뿌리가 따로 있으면 옮기지 않는다(그쪽이 그 모달의 영역이다). handoff 를 그쪽 기계에 보내고
+        // 보냈으면 then 을 이 기계에 보낸다. 모달이 없으면 옮겨 두었던 요소를 원래 자리로 돌린다. React·Vue 는 아무것도 하지 않는다
+        if (!io.ownsDom) return;
+        const el = one(fx.target);
+        if (!el) return;
+        const modal = topModal(el.ownerDocument);
+        if (modal && !modal.contains(el)) {
+          const other = sameKindIn(modal, el);
+          if (!other) moveInto(el, modal);
+          else if (fx.handoff && io.sendTo && io.sendTo(other, fx.handoff)) send(fx.then);
+        } else if (!modal && homes.has(el)) {
+          if (el.matches(":popover-open")) /** @type {HTMLElement} */ (el).hidePopover();
+          restore(el);
+        }
+        return;
+      }
+      case "place": {
+        // 바닐라 전용. 요소를 container 안 before 앞(없으면 끝)으로 옮긴다. 이미 그 자리면 두어 초점이 빠지지 않게 한다.
+        // 원본 노드를 옮기므로 이름·처리기·상태가 그대로다
+        if (!io.ownsDom) return;
+        const box = one(fx.container);
+        if (!box) return;
+        const found = fx.before ? one(fx.before) : null;
+        const before = found && found.parentElement === box ? found : null;
+        all(fx.target).forEach(el => {
+          if (el.parentElement === box && el.nextElementSibling === before) return;
+          box.insertBefore(el, before);
+        });
+        return;
+      }
       case "show-popover": {
         const el = one(fx.target);
-        if (el && !el.matches(":popover-open")) el.showPopover();
+        if (!el) return;
+        // raise: 이미 떠 있어도 열린 모달이 있으면 닫았다 다시 띄워 맨 위 층의 끝(모달 위)으로 올린다. DOM 자리는 그대로다
+        if (el.matches(":popover-open") && fx.raise && topModal(el.ownerDocument)) el.hidePopover();
+        if (!el.matches(":popover-open")) el.showPopover();
         return;
       }
       case "hide-popover": {
@@ -293,7 +490,17 @@ export function createEffectRunner(io) {
       }
       case "scroll-top": {
         const el = one(fx.target);
-        if (el) el.scrollTop = 0;
+        if (el) el.scrollTop = fx.top || 0;
+        return;
+      }
+      case "pointer-capture": {
+        // 끌기 동안 포인터가 요소 밖으로 나가도 그 요소가 사건을 받게 한다. 이미 놓인 포인터면 브라우저가 던지므로 삼킨다
+        const el = one(fx.target);
+        if (!el) return;
+        try {
+          if (fx.release) el.releasePointerCapture(fx.pointerId);
+          else el.setPointerCapture(fx.pointerId);
+        } catch { /* 무시 */ }
         return;
       }
       case "scroll-into-view": {
@@ -324,8 +531,11 @@ export function createEffectRunner(io) {
       case "announce": {
         const el = one(fx.target);
         if (!el) return;
+        // 비웠다가 30ms 뒤에 적는다. 같은 글자를 바로 다시 적으면 화면 낭독기가 바뀜으로 듣지 않는다(옛 복사 단추와 같다)
         el.textContent = "";
-        el.textContent = fx.text;
+        const key = "\u0000announce";
+        clearTimeout(timers.get(key));
+        timers.set(key, setTimeout(() => { timers.delete(key); if (!dead) el.textContent = fx.text; }, 30));
         return;
       }
       case "emit": {
@@ -336,6 +546,8 @@ export function createEffectRunner(io) {
         Object.entries(fx.detail || {}).forEach(([k, v]) => {
           // 최상위 Ref 와 Ref 의 배열(파일 올리기의 rows, 폼 검사의 fields)은 요소로 바꾼다. 배열은 계약 변경(0.2 7단계 input)
           const isRef = (/** @type {any} */ x) => x && typeof x === "object" && "$part" in x;
+          // Ref 의 text: 요소 대신 그 보이는 글자(innerText). 계약 변경(0.2 7단계 Chat)
+          if (isRef(v) && /** @type {any} */ (v).text) { const t = one(/** @type {Ref} */ (v)); detail[k] = t ? t.innerText ?? t.textContent : ""; return; }
           detail[k] = isRef(v) ? one(/** @type {Ref} */ (v)) : Array.isArray(v) && v.length && v.every(isRef) ? v.map(one) : v;
         });
         const init = { bubbles: true, cancelable: !!fx.cancelable };
@@ -349,10 +561,113 @@ export function createEffectRunner(io) {
         timers.set(fx.id, setTimeout(() => { timers.delete(fx.id); send(fx.then); }, fx.ms));
         return;
       }
+      case "request-submit": {
+        const el = one(fx.target);
+        if (el && typeof el.requestSubmit === "function") el.requestSubmit();
+        return;
+      }
+      case "autosize": {
+        // 글 칸 높이를 글에 맞춘다(한 번 auto 로 줄였다가 scrollHeight 로)
+        const el = one(fx.target);
+        if (!el) return;
+        el.style.height = "auto";
+        el.style.height = `${el.scrollHeight}px`;
+        return;
+      }
+      case "scroll-end": {
+        // 끝(맨 아래)으로 넘긴다. smooth 면 부드럽게, 움직임 줄이기면 바로
+        const el = one(fx.target);
+        if (!el) return;
+        el.scrollTo({ top: el.scrollHeight, behavior: fx.smooth && !reducedMotion(el) ? "smooth" : "auto" });
+        return;
+      }
+      case "observe-overflow": {
+        // 크기·스크롤 치수를 사건(then)으로 보낸다: 처음 한 번, 넘길 때, 크기가 바뀔 때(children 이면 자식 크기도), content 면 안에 요소·글자가 더해질 때
+        const el = one(fx.target);
+        stopWatch(fx.id);
+        if (!el) return;
+        const win = viewOf(el);
+        const report = reason => send({
+          type: fx.then, reason,
+          scrollTop: el.scrollTop, scrollLeft: el.scrollLeft, scrollWidth: el.scrollWidth, scrollHeight: el.scrollHeight,
+          clientWidth: el.clientWidth, clientHeight: el.clientHeight
+        });
+        const onScroll = () => report("scroll");
+        el.addEventListener("scroll", onScroll, { passive: true });
+        const ro = win && win.ResizeObserver ? new win.ResizeObserver(() => report("resize")) : null;
+        if (ro) ro.observe(el);
+        // children 이면 자식의 크기도 본다(칸 크기는 그대로인데 안의 표·코드만 넓어질 때). 자식이 바뀌면 새 자식으로 다시 건다
+        /** @type {Set<Element>} */
+        const watched = new Set();
+        const watchKids = () => {
+          if (!ro || !fx.children) return;
+          const now = new Set(Array.from(el.children));
+          watched.forEach(c => { if (!now.has(c)) { ro.unobserve(c); watched.delete(c); } });
+          now.forEach(c => { if (!watched.has(c)) { ro.observe(c); watched.add(c); } });
+        };
+        watchKids();
+        const kidsMo = ro && fx.children && win && win.MutationObserver ? new win.MutationObserver(watchKids) : null;
+        if (kidsMo) kidsMo.observe(el, { childList: true });
+        const mo = fx.content && win && win.MutationObserver ? new win.MutationObserver(records => {
+          // 글이 든 글자 노드도 센다. React 는 같은 요소를 두고 안의 글자 노드만 바꿔 넣기도 한다(쓰는 중 → 답)
+          const grew = records.some(r => r.type === "characterData" || Array.from(r.addedNodes).some(n => n.nodeType === 1 || (n.nodeType === 3 && !!(n.textContent || "").trim())));
+          if (grew) report("content");
+        }) : null;
+        if (mo) mo.observe(el, { childList: true, subtree: true, characterData: true });
+        watchers.set(fx.id, () => { el.removeEventListener("scroll", onScroll); if (ro) ro.disconnect(); if (kidsMo) kidsMo.disconnect(); if (mo) mo.disconnect(); });
+        report("start");
+        return;
+      }
       case "cancel-timer":
         clearTimeout(timers.get(fx.id));
         timers.delete(fx.id);
         return;
+      case "listen-key": {
+        // 문서 전체의 키(초점이 부품 밖이어도 받는 Esc). 같은 id 는 하나만 둔다
+        const el = one(fx.target);
+        if (!el || keyListeners.has(fx.id)) return;
+        const doc = el.ownerDocument;
+        const capture = !!fx.capture;
+        /** @param {KeyboardEvent} e */
+        const fn = e => {
+          if (!fx.keys.includes(e.key)) return;
+          if (fx.prevent) { e.preventDefault(); e.stopPropagation(); }
+          send({ ...fx.then, key: e.key });
+        };
+        doc.addEventListener("keydown", fn, capture);
+        keyListeners.set(fx.id, () => doc.removeEventListener("keydown", fn, capture));
+        return;
+      }
+      case "clipboard": {
+        // 글자를 클립보드에 쓴다. 되면 then, 못 하면(클립보드 없음·거절·timeout ms(기본 1초) 안에 답이 없음) otherwise.
+        // from 이 있으면 그 요소의 글자를 줄 단위로 읽어 쓴다(lineText: 블록으로 나눈 줄마다 한 줄, 빈 줄도 남는다)
+        const src = "from" in fx ? one(fx.from) : null;
+        const at = src || ("target" in fx && fx.target ? one(fx.target) : null);
+        const win = at ? viewOf(at) : /** @type {any} */ (globalThis).window || null;
+        const done = (/** @type {MachineEvent | undefined} */ ev) => { if (ev) send(ev); };
+        if ("from" in fx && !src) { done(fx.otherwise); return; }
+        writeClipboard(win, src ? lineText(src) : /** @type {{ text: string }} */ (fx).text, fx.timeout).then(() => done(fx.then), () => done(fx.otherwise));
+        return;
+      }
+      case "select-text": {
+        // 입력 칸이면 select(), 아니면 글자 범위를 고른다(복사하지 못했을 때 사용자가 직접 복사하게)
+        const el = one(fx.target);
+        if (!el) return;
+        if (typeof el.select === "function") { el.select(); return; }
+        const doc = el.ownerDocument, win = viewOf(el);
+        const r = doc.createRange();
+        r.selectNodeContents(el);
+        const sel = win && win.getSelection();
+        if (sel) { sel.removeAllRanges(); sel.addRange(r); }
+        return;
+      }
+      case "read-text": {
+        // 누른 때의 값. 입력 칸은 value, 그 밖은 글자(단추의 value 는 글자가 아니다. 옛 복사 단추와 같다)
+        const el = one(fx.target);
+        const text = !el ? "" : typeof el.value === "string" && el.tagName !== "BUTTON" ? el.value : el.textContent || "";
+        send({ ...fx.then, text });
+        return;
+      }
       case "measure":
         send({ ...fx.then, boxes: all(fx.target).map(el => measure(el, fx.css)) });
         return;
@@ -410,6 +725,7 @@ export function createEffectRunner(io) {
           const win = viewOf(box);
           if (!win) return;
           const cs = win.getComputedStyle(box);
+          /** @param {string} scrollPad @param {string} pad */
           const edge = (scrollPad, pad) => {
             const sp = parseFloat(scrollPad);
             return Number.isFinite(sp) ? sp : Math.max(8, parseFloat(pad) || 0);
@@ -530,6 +846,7 @@ export function createEffectRunner(io) {
         const doc = base.ownerDocument;
         const where = fx.on === "window" ? doc.defaultView : doc;
         if (!where) return;
+        /** @param {any} e 문서·창의 아무 이벤트(키 이벤트면 key·수정 키를 읽는다) */
         const fn = e => {
           if (fx.outside && all(fx.target).some(box => within(box, e.target))) return;
           if (fx.key) {
@@ -557,6 +874,9 @@ export function createEffectRunner(io) {
         return;
       }
       case "unlisten": {
+        // listen-key(문서 Esc)와 listen(문서·창 듣개) 둘 다 id 로 뗀다
+        const offKey = keyListeners.get(fx.id);
+        if (offKey) { offKey(); keyListeners.delete(fx.id); }
         const off = listeners.get(fx.id);
         if (off) off();
         return;
@@ -574,6 +894,8 @@ export function createEffectRunner(io) {
       dead = true;
       timers.forEach(t => clearTimeout(t));
       timers.clear();
+      keyListeners.forEach(off => off());
+      keyListeners.clear();
       exits.clear();
       [...watchers.keys()].forEach(stopWatch);
       [...listeners.values()].forEach(off => off());

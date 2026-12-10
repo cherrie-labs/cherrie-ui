@@ -4,6 +4,7 @@
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
 import { datetimeInput } from '../../../src/headless/core/index.js';
+import { fromToday } from './today.mjs';
 
 export const script = 'datetime-input.js';
 
@@ -35,12 +36,10 @@ export const edits = [
 const M = '#dt-meet';
 const DATE = `${M} input[aria-label="날짜"]`;
 const TIME = `${M} input[aria-label="시각"]`;
-/** 이 시험이 도는 날에서 n 일 뒤의 ISO */
-const fromToday = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 /** @param {{ click: Function, press: Function, focus: Function, type: Function, fill: Function, exitWait: object }} h */
 export const steps = ({ click, press, exitWait }) => [
-  ['날짜만 치고 칸을 떠나면 「시각을 입력해 주세요」', async p => { await p.fill(DATE, fromToday(3)); await p.keyboard.press('Enter'); await p.click('h1, .pv-cap'); }, { shot: true }],
+  ['날짜만 치고 칸을 떠나면 「시각을 입력해 주세요」', async p => { await p.fill(DATE, await fromToday(p, 3)); await p.keyboard.press('Enter'); await p.click('h1, .pv-cap'); }, { shot: true }],
   ['시각 목록을 열어 고르면 폼 값이 하나로 합쳐진다', async p => { await p.click(TIME); await p.click(`${M} [role="option"][data-value="10:00"]`); }],
   ['시각 지우기(×)는 시각만 비우고 폼 값을 비운다', click(`${M} button[aria-label="시각 지우기"]`), { shot: true }],
   ['시각을 쳐서 확정', async p => { await p.fill(TIME, '15:30'); await p.keyboard.press('Enter'); }],
