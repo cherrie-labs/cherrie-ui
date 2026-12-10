@@ -70,3 +70,19 @@ specs.push(mermaid);
 import { overflow } from "./overflow.js";
 export { overflow };
 specs.push(overflow);
+
+/* 입력 부품 묶음(0.2 7단계 input): 날짜·시간·입력. 공용 계산은 date.js(날짜·시각), field-error.js(오류 칸) */
+import { calendar } from "./calendar.js";
+import { dateInput } from "./date-input.js";
+import { dateRangeInput } from "./date-range-input.js";
+import { datetimeInput } from "./datetime-input.js";
+import { timeInput } from "./time-input.js";
+import { numberInput } from "./number-input.js";
+import { otpInput } from "./otp-input.js";
+import { tagInput } from "./tag-input.js";
+import { slider } from "./slider.js";
+import { fieldValidate } from "./field-validate.js";
+import { formLayout } from "./form-layout.js";
+import { upload } from "./upload.js";
+export { calendar, dateInput, dateRangeInput, datetimeInput, timeInput, numberInput, otpInput, tagInput, slider, fieldValidate, formLayout, upload };
+specs.push(calendar, dateInput, dateRangeInput, datetimeInput, timeInput, numberInput, otpInput, tagInput, slider, fieldValidate, formLayout, upload);

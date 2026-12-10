@@ -1,0 +1,13 @@
+{
+  "component": "Slider",
+  "headless": "slider",
+  "parts": {
+    "root": { "name": "Root", "class": "cherrie-slider" },
+    "head": { "name": "Header", "design": true, "class": "cherrie-slider__head", "in": "root" },
+    "label": { "name": "Label", "design": true, "tag": "label", "class": "cherrie-slider__label", "in": "head" },
+    "output": { "name": "Value", "class": "cherrie-slider__value", "in": "head", "note": "값 글자. 헤드리스가 단위·쉼표를 붙여 쓴다" },
+    "input": { "name": "Input", "class": "cherrie-slider__input", "in": "root", "props": { "type": "range" }, "states": [":disabled"], "note": "네이티브 범위 칸. 채운 비율은 --_p(0~1)" },
+    "scale": { "name": "Scale", "design": true, "class": "cherrie-slider__scale", "in": "root" }
+  },
+  "iconSlots": []
+}

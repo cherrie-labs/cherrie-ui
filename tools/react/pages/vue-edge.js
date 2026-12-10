@@ -2,6 +2,8 @@
 // 시험(test-react.mjs --only vue)이 window.T 를 읽는다. 묶을 때 vue 를 컴파일러가 든 판(vue.esm-bundler.js)으로 바꾼다
 import { createApp, ref } from 'vue';
 import { Dialog, CherrieRoot } from '../../../src/vue/index.js';
+import { createComponent } from '../../../src/headless/vue/index.js';
+import { numberInput } from '../../../src/headless/core/index.js';
 
 const log = [];
 window.T = { log };
@@ -20,6 +22,8 @@ const app = createApp({
         <c-dialog-overlay id="v-model" aria-label="v-model"><c-dialog-close id="v-model-close">닫기</c-dialog-close></c-dialog-overlay>
       </c-dialog>
       <output id="v-model-state">{{ open }}</output>
+      <c-num><c-num-input id="v-inv-author" aria-invalid="true" aria-label="작성자가 틀렸다고 표시" /></c-num>
+      <c-num><c-num-input id="v-inv-core" aria-label="표시 없음" /></c-num>
     </cherrie-root>`
 });
 app.component('CherrieRoot', CherrieRoot);
@@ -28,6 +32,10 @@ app.component('CDialog', Dialog);
 Object.entries(Dialog).forEach(([name, part]) => {
   if (/^[A-Z]/.test(name) && name !== 'Headless') app.component(`CDialog${name}`, part);
 });
+// aria-invalid 합치기(dom/attr-merge.js)를 보는 헤드리스 숫자 칸
+const N = createComponent(numberInput);
+app.component('CNum', N);
+app.component('CNumInput', N.Input);
 app.mount('#a');
 setTimeout(() => document.documentElement.setAttribute('data-react-ready', ''), 100);
 

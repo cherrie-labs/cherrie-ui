@@ -1,6 +1,8 @@
 /* 상태 기계 틀 — 부품마다 상태(불변 객체)·전이 함수·속성 묶음 함수를 주면 계약의 Machine 을 만든다.
    DOM 을 모른다. 전이 함수는 새 상태를 돌려주고, DOM 이 필요한 일은 효과 목록(fx)에 요청으로 넣는다. */
 
+import { sameValue } from "./values.js";
+
 /** @typedef {import("./contract").Machine} Machine */
 /** @typedef {import("./contract").MachineEvent} MachineEvent */
 /** @typedef {import("./contract").Effect} Effect */
@@ -18,6 +20,7 @@
  *   api?: (send: (e: MachineEvent) => void, get: () => S) => Record<string, (...args: any[]) => unknown>,
  *   onDestroy?: (state: S) => void,
  *   onConnect?: (send: (e: MachineEvent) => void, get: () => S) => (() => void),
+ *   mount?: boolean,
  *   controls?: Record<string, import("./contract").ControlSpec>,
  *   facts?: string[],
  *   after?: (prev: S, next: S, send: (e: MachineEvent) => void) => void,
@@ -26,6 +29,8 @@
  *     그 값을 바꾸는 전이는 버리고(상태·효과 모두) 요청({ name, value })만 쌓는다(takeRequests). 부모가 승인하면 연결 층이 $control 로 보낸다.
  *     ControlSpec.keep 이 있으면 버리는 대신 그 값만 되돌린 상태와 고른 효과로 바꿔 넣는다(치는 글자는 남기고 고른 값만 두기).
  *   facts 는 브라우저가 이미 한 일을 알리는 사건(dialog 의 native-close 등)이다. $ 로 시작하는 사건과 함께 관문을 지나지 않는다.
+ *   mount 가 참이면 connect() 가 onConnect 앞에서 { type: "$mount" } 를 한 번 보낸다. 붙은 뒤에야 할 일(처음 change 알림, 타이머 시작)의 자리다.
+ *     만들고 버린 기계(React StrictMode)는 connect 하지 않으므로 받지 않는다
  *   after 는 상태를 바꾼 뒤마다 부른다. 전이 함수 밖의 기록(서랍 쌓임)을 맞추는 자리다. 전이 함수는 순수해야 버릴 수 있다
  * @returns {Machine & { getState(): S }}
  */
@@ -52,7 +57,7 @@ export function createMachine(def) {
 
   /** 제어 값을 바꾸려는 전이를 요청으로 바꾼다. 돌려준 것이 null 이면 전이를 버린다 */
   function gate(prev, next, fx) {
-    const hit = [...controlled].filter(k => controls[k] && controls[k].get(next) !== controls[k].get(prev));
+    const hit = [...controlled].filter(k => controls[k] && !sameValue(controls[k].get(next), controls[k].get(prev)));
     if (!hit.length) return [next, fx];
     hit.forEach(k => {
       const value = controls[k].get(next);
@@ -119,7 +124,7 @@ export function createMachine(def) {
     },
     send,
     props: (part, key) => def.props(state, part, key, send),
-    // key: 모음 부위(many)의 항목 열쇠. 항목마다 자식을 채울 때(복사 단추 안의 아이콘, 타이머 글자 칸) 준다
+    // key: 항목 열쇠. 항목마다 만들어 넣는 부위(generate.each)와 모음 부위(many)의 항목마다 자식을 채울 때 준다. 계약 변경(0.2 7단계 input·data 묶음)
     children: (part, key) => (def.children ? def.children(state, part, send, key) : undefined),
     takeEffects() {
       const out = queue;
@@ -135,7 +140,9 @@ export function createMachine(def) {
     connect() {
       // 바깥(공유 저장소 등)을 구독하는 일은 만들 때가 아니라 연결 층이 붙일 때 한다.
       // 만들고 버린 기계(React StrictMode)는 아무것도 구독하지 않는다. 떼기는 여러 번 불러도 한 번만 돈다
-      if (destroyed || !def.onConnect) return () => {};
+      if (destroyed) return () => {};
+      if (def.mount) send({ type: "$mount" });
+      if (!def.onConnect) return () => {};
       const off = def.onConnect(send, get);
       let done = false;
       const stop = () => { if (done) return; done = true; disconnects.delete(stop); off(); };
@@ -159,6 +166,13 @@ function shallowEqual(a, b) {
   const ka = Object.keys(a), kb = Object.keys(b);
   return ka.length === kb.length && ka.every(k => Object.is(a[k], b[k]));
 }
+
+/**
+ * 한글 조합 중인가: isComposing, 그리고 Safari 는 조합을 끝내는 Enter 를 keyCode 229 로만 알린다
+ * @param {{ isComposing?: boolean, keyCode?: number }} ev
+ * @returns {boolean}
+ */
+export const composing = ev => !!ev.isComposing || ev.keyCode === 229;
 
 /** 값 없는 상태 속성(data-open 등): 참이면 true(값 없이 적음), 거짓이면 false(지움) */
 export const flag = on => !!on;

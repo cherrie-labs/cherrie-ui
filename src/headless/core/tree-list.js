@@ -7,7 +7,7 @@
 
 import { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 import { navigate, typeahead, isTypeKey } from "./listbox.js";
-import { intern, normalizeList, askedOr } from "./values.js";
+import { sameValue, normalizeList, askedOr } from "./values.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
@@ -15,7 +15,7 @@ import { intern, normalizeList, askedOr } from "./values.js";
 /**
  * @typedef {{ key: string, depth: number, branch: boolean, expanded: boolean, selected: boolean,
  *   checked: "true" | "false" | "mixed", value: string | null, label: string, labelledby: boolean, text: string }} TreeItem
- * @typedef {{ checking: boolean, items: TreeItem[], groups: string[], tabKey: string | null, focusedKey: string | null, typed: string }} TreeState
+ * @typedef {{ checking: boolean, items: TreeItem[], groups: string[], tabKey: string | null, focusedKey: string | null, typed: string, askedExpanded?: readonly string[] }} TreeState
  */
 
 const TYPE_MS = 700;
@@ -25,10 +25,10 @@ const selectedValue = s => {
   const it = s.checking ? null : s.items.find(x => x.selected);
   return it ? it.value : null;
 };
-/** 펼친 가지 항목의 값들(문서 차례, data-value 가 있는 것만) */
-const expandedValues = s => intern(s.items.filter(x => x.branch && x.expanded && x.value !== null).map(x => /** @type {string} */ (x.value)));
-/** 펼칠 수 있는 가지 가운데 want 에 든 것(문서 차례) */
-const branchesIn = (s, want) => intern(s.items.filter(x => x.branch && x.value !== null && want.has(x.value)).map(x => /** @type {string} */ (x.value)));
+/** 펼친 가지 항목의 값들(문서 차례, data-value 가 있는 것만) @param {TreeState} s @returns {string[]} */
+const expandedValues = s => s.items.filter(x => x.branch && x.expanded && x.value !== null).map(x => /** @type {string} */ (x.value));
+/** 펼칠 수 있는 가지 가운데 want 에 든 것(문서 차례) @param {TreeState} s @param {Set<string>} want @returns {string[]} */
+const branchesIn = (s, want) => s.items.filter(x => x.branch && x.value !== null && want.has(x.value)).map(x => /** @type {string} */ (x.value));
 /** 제어 expanded: 부모가 준 값(askedExpanded)과 뜻이 같으면(차례가 다르거나 없는 값이 섞여도) 그 값 그대로 */
 const controlledExpanded = s => askedOr(expandedValues(s), s.askedExpanded || null, asked => branchesIn(s, new Set(asked)));
 const dropEmit = (fx, name) => fx.filter(f => !(f.type === "emit" && f.name.endsWith(`:${name}`)));
@@ -285,8 +285,8 @@ export function createTreeList(init) {
         // 부모 값을 받아 두어(askedExpanded) 차례가 다르거나 없는 값이 섞여도 같은 값으로 돌려준다
         const asked = normalizeList(e.values);
         const want = new Set(asked);
-        const base = s.askedExpanded === asked ? s : { ...s, askedExpanded: asked };
-        if (expandedValues(s) === branchesIn(s, want)) return base;
+        const base = sameValue(s.askedExpanded, asked) ? s : { ...s, askedExpanded: asked };
+        if (sameValue(expandedValues(s), branchesIn(s, want))) return base;
         return { ...base, items: s.items.map(x => (x.branch && x.value !== null ? { ...x, expanded: want.has(x.value) } : x)) };
       }
       case "$items":

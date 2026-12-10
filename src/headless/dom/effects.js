@@ -189,11 +189,22 @@ export function createEffectRunner(io) {
         return;
       }
       case "scroll-into-view": {
-        const n = one(fx.target), list = one(fx.container);
-        if (!n || !list) return;
+        const n = one(fx.target);
+        if (!n) return;
+        const block = fx.block || "nearest";
+        // 담는 칸이 없으면 브라우저에 맡긴다(창·조상 스크롤 모두). 움직임 줄이기면 바로 간다
+        if (!fx.container) {
+          n.scrollIntoView({ block, behavior: reducedMotion(n) ? "auto" : "smooth" });
+          return;
+        }
+        const list = one(fx.container);
+        if (!list) return;
         const m = fx.margin || 0;
         const top = n.offsetTop, bottom = top + n.offsetHeight;
-        if (top < list.scrollTop) list.scrollTop = top - m;
+        if (block === "center") list.scrollTop = Math.max(0, top - list.clientHeight / 2 + n.offsetHeight / 2);
+        else if (block === "start") list.scrollTop = Math.max(0, top - m);
+        else if (block === "end") list.scrollTop = Math.max(0, bottom - list.clientHeight + m);
+        else if (top < list.scrollTop) list.scrollTop = top - m;
         else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight + m;
         return;
       }
@@ -212,12 +223,14 @@ export function createEffectRunner(io) {
       case "emit": {
         const el = one(fx.target);
         if (!el) { send(fx.then); return; }
+        /** @type {Record<string, unknown>} */
         const detail = {};
         Object.entries(fx.detail || {}).forEach(([k, v]) => {
-          if (!(v && typeof v === "object" && "$part" in v)) { detail[k] = v; return; }
-          const target = one(/** @type {Ref} */ (v));
-          // text: 요소 대신 그 보이는 글자(innerText)
-          detail[k] = /** @type {any} */ (v).text ? (target ? target.innerText ?? target.textContent : "") : target;
+          // 최상위 Ref 와 Ref 의 배열(파일 올리기의 rows, 폼 검사의 fields)은 요소로 바꾼다. 배열은 계약 변경(0.2 7단계 input)
+          const isRef = (/** @type {any} */ x) => x && typeof x === "object" && "$part" in x;
+          // Ref 의 text: 요소 대신 그 보이는 글자(innerText). 계약 변경(0.2 7단계 Chat)
+          if (isRef(v) && /** @type {any} */ (v).text) { const t = one(/** @type {Ref} */ (v)); detail[k] = t ? t.innerText ?? t.textContent : ""; return; }
+          detail[k] = isRef(v) ? one(/** @type {Ref} */ (v)) : Array.isArray(v) && v.length && v.every(isRef) ? v.map(one) : v;
         });
         const init = { bubbles: true, cancelable: !!fx.cancelable };
         const ev = fx.native ? new Event(fx.name, init) : new CustomEvent(fx.name, { ...init, detail });
@@ -252,17 +265,6 @@ export function createEffectRunner(io) {
         r.selectNodeContents(el);
         sel.removeAllRanges();
         sel.addRange(r);
-        return;
-      }
-      case "fill": {
-        // 입력 칸에 글을 넣고 input 이벤트를 내고 초점을 준다(그 칸을 맡은 부품이 input 으로 값을 받는다)
-        const el = one(fx.target);
-        if (!el) return;
-        // 원형의 value 설정자로 쓴다. 요소에 바로 쓰면 React 가 값이 바뀐 줄 몰라 onChange 를 부르지 않는다
-        const desc = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), "value");
-        if (desc && desc.set) desc.set.call(el, fx.value); else el.value = fx.value;
-        el.dispatchEvent(new (viewOf(el).Event)("input", { bubbles: true }));
-        el.focus();
         return;
       }
       case "request-submit": {
@@ -326,6 +328,42 @@ export function createEffectRunner(io) {
         clearTimeout(timers.get(fx.id));
         timers.delete(fx.id);
         return;
+      case "validity":
+        all(fx.target).forEach(el => { if (typeof el.setCustomValidity === "function") el.setCustomValidity(fx.message || ""); });
+        return;
+      case "replay":
+        // closest: 대상에서 가장 가까운 이 선택자의 조상(없으면 대상 자신)을 흔든다. 계약 변경(0.2 7단계 input)
+        all(fx.target).map(t => (fx.closest && t.closest(fx.closest)) || t).forEach(el => {
+          el.removeAttribute(fx.attr);
+          if (reducedMotion(el)) return;
+          void el.offsetWidth; // 같은 움직임을 처음부터 다시 돌린다
+          el.setAttribute(fx.attr, "");
+          el.addEventListener("animationend", function off() { el.removeAttribute(fx.attr); el.removeEventListener("animationend", off); });
+        });
+        return;
+      case "select": {
+        const el = one(fx.target);
+        if (el && typeof el.select === "function") el.select();
+        return;
+      }
+      case "pick": {
+        const el = one(fx.target);
+        if (el) el.click();
+        return;
+      }
+      case "fill": {
+        // 사용자가 친 것처럼 글자를 넣는다: value 를 바꾸고 input·change 를 낸다(다른 부품이 품은 칸의 글자를 바꿀 때)
+        const el = /** @type {any} */ (one(fx.target));
+        if (!el || !("value" in el)) return;
+        // 원형(HTMLInputElement 등)의 setter 로 넣는다. React 는 요소 자신의 value setter 로 값을 기억해 두고, 기억과 같으면
+        // 뒤따르는 input 사건을 바뀜이 아니라고 보고 버린다(사용자가 친 것과 같게 하려면 기억을 건너야 한다)
+        const desc = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), "value");
+        if (desc && desc.set) desc.set.call(el, fx.value); else el.value = fx.value;
+        const View = el.ownerDocument.defaultView;
+        el.dispatchEvent(new View.Event("input", { bubbles: true }));
+        el.dispatchEvent(new View.Event("change", { bubbles: true }));
+        return;
+      }
       case "measure": {
         const item = one(fx.target), box = one(fx.into);
         if (!item || !box || !item.offsetWidth) return;

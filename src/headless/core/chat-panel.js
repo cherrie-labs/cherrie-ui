@@ -66,7 +66,9 @@ function createChatPanel(init) {
       case "suggest": {
         const it = s.suggests.find(/** @param {{ key: string, text: string }} x */ x => x.key === e.key);
         if (!it) return s;
+        // fill 은 공용 규칙(값·input·change)만 한다. 옛 스크립트처럼 초점도 칸으로 옮긴다
         fx.push({ type: "fill", target: { $part: "input" }, value: it.text });
+        fx.push({ type: "focus", target: { $part: "input" } });
         fx.push({ type: "request-submit", target: { $part: "composer" } });
         return s;
       }

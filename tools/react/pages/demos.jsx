@@ -10,6 +10,7 @@ import { Select } from '../../../src/react/index.js';
 import { ContextMenu } from '../../../src/react/index.js';
 import { CommandPalette } from '../../../src/react/index.js';
 import { pressedWeight } from '../../../src/design/pressed-icons.js';
+import { inputDemos } from './input/index.jsx';
 
 const { useState, useRef, useEffect } = React;
 
@@ -973,3 +974,5 @@ import { codeDemos } from './demos-code.jsx';
 Object.assign(demos, codeDemos);
 import { chatDemos } from './demos-chat.jsx';
 Object.assign(demos, chatDemos);
+// 입력 부품 묶음(0.2 7단계 input)의 쪽. tools/react/pages/input/<부품>.jsx
+Object.assign(demos, inputDemos);

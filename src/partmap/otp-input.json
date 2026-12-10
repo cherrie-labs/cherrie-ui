@@ -1,0 +1,19 @@
+{
+  "component": "OtpInput",
+  "headless": "otp-input",
+  "parts": {
+    "field": { "name": "Field", "design": true, "class": "cherrie-field", "note": "필드 묶음. 오류 문장이 이 묶음 끝에 붙는다" },
+    "root": { "name": "Root", "class": "cherrie-otp-input", "in": "field", "props": { "role": "group" }, "states": ["data-length", "data-invalid", "data-expired"] },
+    "cells": { "name": "Cells", "class": "cherrie-otp-input__cells", "in": "root", "note": "헤드리스가 만드는 칸 상자. 칸은 코어가 그린다" },
+    "cell": { "vnode": true, "class": "cherrie-otp-input__cell", "in": "cells", "states": ["aria-invalid", ":disabled", "[readonly]"] },
+    "hidden": { "name": "HiddenInput", "in": "root", "note": "헤드리스가 만드는 폼 값 칸" },
+    "error": { "name": "Error", "class": "cherrie-field__error", "in": "field", "states": ["[hidden]"], "note": "헤드리스가 만드는 오류 문장 칸" },
+    "resendRow": { "name": "ResendRow", "design": true, "class": "cherrie-otp-input__resend", "in": "root" },
+    "timer": { "name": "Timer", "class": "cherrie-type-numeric", "in": "resendRow", "props": { "data-otp-timer": "" } },
+    "resend": { "name": "Resend", "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm", "in": "resendRow", "props": { "type": "button", "data-otp-resend": "" }, "states": [":disabled"] },
+    "hint": { "name": "Hint", "in": "root", "props": { "data-otp-hint": "" }, "states": ["[hidden]"] }
+  },
+  "iconSlots": [
+    { "part": "error-icon", "icon": "warning-circle" }
+  ]
+}

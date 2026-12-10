@@ -8,6 +8,7 @@ import { dialog, drawer, menu, combobox } from '../../src/headless/core/index.js
 import { splitHit, particle, filterOptions } from '../../src/headless/core/text.js';
 import { createStack } from '../../src/headless/core/stack.js';
 import { applyBundle, restore } from '../../src/headless/vanilla/apply.js';
+import { inputCoreTests } from './input/registry.mjs';
 import { navigate, typeahead, startsWithText, listboxNodes } from '../../src/headless/core/listbox.js';
 import { toggleButton } from '../../src/headless/core/toggle-button.js';
 import { toggleGroup } from '../../src/headless/core/toggle-group.js';
@@ -16,6 +17,7 @@ import { toolbar } from '../../src/headless/core/toolbar.js';
 import { contextMenu } from '../../src/headless/core/context-menu.js';
 import { commandPalette } from '../../src/headless/core/command-palette.js';
 import { list, rowList, treeList } from '../../src/headless/core/index.js';
+import { sameValue } from '../../src/headless/core/values.js';
 import { multiSelect } from '../../src/headless/core/multi-select.js';
 import { select } from '../../src/headless/core/select.js';
 
@@ -1047,8 +1049,8 @@ test('ChatPanel: 열면 쓰는 칸 초점·목록 끝·open, 닫으면 나가는
   m.send(fx[0].then);
   assert.equal(m.props('root').attrs.hidden, true);
   fire(m, 'suggest', 'click', ev(), info(), 's');
-  const [fill, submit] = m.takeEffects();
-  assert.deepEqual([fill.type, fill.value, submit.type], ['fill', '이번 주 할 일은?', 'request-submit']);
+  const [fill, focus, submit] = m.takeEffects();
+  assert.deepEqual([fill.type, fill.value, focus.type, focus.target.$part, submit.type], ['fill', '이번 주 할 일은?', 'focus', 'input', 'request-submit']);
 });
 
 test('ChatPanel: 열림의 원천은 창의 hidden 이다. 앱이 숨기면($options) 효과 없이 닫힘으로, 그 뒤 여는 단추는 연다', () => {
@@ -1185,6 +1187,8 @@ test('CodeBlock: 코드 칸이 넘치면 넘침 표시를 단다(옛 00-core 넘
   assert.deepEqual([a['data-overflow-start'], a['data-overflow-end']].map(v => v !== undefined && v !== false), [false, true]);
 });
 
+// 입력 부품 묶음(0.2 7단계 input)의 코어 시험. 부품마다 tools/headless/input/<부품>.mjs 의 coreTests
+inputCoreTests({ test, ev, info, fire, types, sharedScope });
 /* ── 목록 상자 공용(listbox.js) ── */
 test('목록 상자 이동: 감아 돌기·끝에서 멈춤·PageUp/Down·가로 화살표', () => {
   assert.equal(navigate('ArrowDown', -1, 3), 0);
@@ -1315,10 +1319,10 @@ test('MultiSelect: 최대 개수에 닿으면 안 고른 옵션이 꺼지고, �
   assert.equal(d.getState().open, false);
 });
 
-test('MultiSelect 제어 value: 고르기는 요청만, 같은 고른 목록은 같은 배열(=== 로 견줌)', () => {
+test('MultiSelect 제어 value: 고르기는 요청만, 같은 고른 목록은 같은 값(sameValue 로 견줌)', () => {
   const m = msInit();
   const c = multiSelect.controls.value;
-  assert.equal(c.get(m.getState()), c.get(m.getState()));
+  assert.ok(sameValue(c.get(m.getState()), c.get(m.getState())));
   assert.deepEqual(c.normalize(null), []);
   m.send({ type: '$controlled', name: 'value', on: true });
   m.api.open();
@@ -1913,7 +1917,7 @@ test('List 제어 값: 제어하면 누르기는 요청만(고름·:select 없�
   assert.equal(m.takeEffects()[1].name, 'cherrie-list:select', '제어를 풀면 다시 스스로 고른다');
 });
 
-test('TreeList 제어 값: value·expanded 는 요청만, 막힌 접기는 초점을 올리지 않는다, 같은 내용의 펼침 목록은 같은 객체', () => {
+test('TreeList 제어 값: value·expanded 는 요청만, 막힌 접기는 초점을 올리지 않는다, 같은 내용의 펼침 목록은 같은 값', () => {
   const items = [
     { key: 'p', depth: 0, expanded: 'true', text: 'p', value: 'p' },
     { key: 's', depth: 1, expanded: 'false', text: 's', value: 's' },
@@ -1924,7 +1928,7 @@ test('TreeList 제어 값: value·expanded 는 요청만, 막힌 접기는 초�
   const C = treeList.controls;
   assert.equal(C.value.get(m.getState()), 'r');
   assert.deepEqual([...C.expanded.get(m.getState())], ['p']);
-  assert.equal(C.expanded.get(m.getState()), C.expanded.normalize(['p']), '같은 내용이면 === 로 같다');
+  assert.ok(sameValue(C.expanded.get(m.getState()), C.expanded.normalize(['p'])), '같은 내용이면 sameValue 로 같다');
   m.send({ type: '$controlled', name: 'value', on: true });
   m.send({ type: '$controlled', name: 'expanded', on: true });
   fire(m, 'item', 'keydown', ev({ key: 'Enter' }), info({ self: true }), 's');
@@ -1943,20 +1947,20 @@ test('TreeList 제어 값: value·expanded 는 요청만, 막힌 접기는 초�
   const items0 = m.getState().items;
   m.send({ type: '$control', name: 'expanded', value: ['s', 'p'] });
   assert.equal(m.getState().items, items0, '같은 집합이면 항목은 그대로다');
-  assert.equal(C.expanded.get(m.getState()), C.expanded.normalize(['s', 'p']), '부모가 준 차례 그대로 돌려준다(되울림 없음)');
+  assert.deepEqual([...C.expanded.get(m.getState())], ['s', 'p'], '부모가 준 차례 그대로 돌려준다(되울림 없음)');
   m.send({ type: '$control', name: 'value', value: 'a' });
   assert.equal(m.props('item', 'a').attrs['aria-selected'], 'true');
   assert.equal(m.props('item', 'r').attrs['aria-selected'], 'false');
 });
 
-// 연결 층은 normalize(prop) === get(state) 로 견준다. 다르면 on<값>Change 를 부르고 되돌리기를 되풀이한다(되울림)
+// 연결 층은 sameValue(normalize(prop), get(state)) 로 견준다(core/values.js). 다르면 on<값>Change 를 부르고 되돌리기를 되풀이한다(되울림)
 const settles = (spec, m, name, prop) => {
   m.send({ type: '$controlled', name, on: true });
   m.send({ type: '$control', name, value: prop });
-  return spec.controls[name].get(m.getState()) === spec.controls[name].normalize(prop);
+  return sameValue(spec.controls[name].get(m.getState()), spec.controls[name].normalize(prop));
 };
 
-test('제어 값 되울림 없음: MultiSelect value·TreeList expanded 를 부모가 새 배열·다른 차례·없는 값으로 줘도 get 이 그 값과 === 다', () => {
+test('제어 값 되울림 없음: MultiSelect value·TreeList expanded 를 부모가 새 배열·다른 차례·없는 값으로 줘도 get 이 그 값과 같다', () => {
   for (const v of [['go', 'ts'], ['ts', 'go'], ['zz'], ['ts', 'zz'], [], ['ts', 'ts']]) {
     assert.ok(settles(multiSelect, msInit(), 'value', v.slice()), `MultiSelect value ${JSON.stringify(v)}`);
   }
