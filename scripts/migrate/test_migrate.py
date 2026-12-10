@@ -18,11 +18,11 @@ import migrate  # noqa: E402
 # 규칙 목록과 무관하게 동작을 시험하도록 작은 규칙을 따로 만든다
 SMALL = {
     "class": {"from": "ui-", "to": "cherrie-",
-              "names": ["btn", "btn--lg", "dialog", "dialog__head", "dialog-in", "type-body", "dialog:open", "alert--text", "btn--surface-x"],
+              "names": ["btn", "btn--lg", "dialog", "dialog__head", "dialog-in", "type-body", "dialog:open", "alert--text", "btn--surface-x", "alert"],
               "stems": ["stack--", "grid--gap-", "cal-", "type-"]},
     "attribute": {"from": "data-ui", "to": "data-cherrie", "names": ["", "-open", "-close"]},
     "cssVar": {"from": "--", "to": "--cherrie-",
-               "tokens": ["text", "text-2", "surface", "radius-xl", "lines-max"],
+               "tokens": ["text", "text-2", "surface", "radius-xl", "lines-max", "font-sans", "radius-md"],
                "layoutParams": ["lines-max"], "publicVars": ["page-bottom"],
                "stems": ["type-", "font-"], "internalPrefix": "--_",
                "anchorNameFrom": "--ui-", "anchorNameTo": "--cherrie-"},
@@ -249,6 +249,104 @@ class Files(unittest.TestCase):
             self.assertEqual(f.read_text(encoding="utf-8"), '<p class="cherrie-btn">x</p>\n')
             self.assertEqual((skipped / "b.css").read_text(encoding="utf-8"), ".ui-btn{}")  # vendor 는 건드리지 않는다
             self.assertEqual(png.read_bytes(), b"\x89PNG\x00\xff")
+
+
+class PreservedStandardNames(unittest.TestCase):
+    """CSS 표준 ui- 글꼴 키워드와 사용자 Tailwind 테마는 바꾸지 않는다."""
+
+    def test_css_ui_font_keywords_stay(self):
+        rules = migrate.load_rules()
+        text = "font-family: ui-monospace, ui-sans-serif, ui-serif, ui-rounded, monospace;"
+        self.assertEqual(migrate.convert(text, rules, prefix_all=True)[0], text)
+        self.assertEqual(migrate.convert(text, rules)[0], text)
+
+    def test_monospace_is_not_a_class_name(self):
+        data = json.loads((HERE / "rules.json").read_text(encoding="utf-8"))
+        self.assertNotIn("monospace", data["class"]["names"])
+
+    def test_tailwind_theme_vars_stay(self):
+        text = "@theme {\n  --font-sans: Inter;\n  --radius-md: 4px;\n}\n.a { font-family: var(--font-sans); border-radius: var(--radius-md); color: var(--text); }"
+        out, counts, _, notes = migrate.convert(text, migrate.Rules(SMALL))
+        self.assertIn("--font-sans: Inter;", out)
+        self.assertIn("var(--font-sans)", out)
+        self.assertIn("var(--radius-md)", out)
+        self.assertIn("var(--cherrie-text)", out)  # 테마에 없는 토큰은 바꾼다
+        self.assertTrue(any("Tailwind" in k for k in notes), notes)
+
+    def test_repo_dry_run_changes_nothing(self):
+        # 이미 새 이름인 이 저장소에는 바꿀 파일이 없다(ui-monospace 같은 표준 키워드를 건드리지 않는다)
+        rules = migrate.load_rules()
+        changed = []
+        for f in migrate.iter_files([str(ROOT / d) for d in ("src", "components", "tokens.css")]):
+            try:
+                text = f.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError):
+                continue
+            if migrate.convert(text, rules)[0] != text:
+                changed.append(str(f))
+        self.assertEqual(changed, [])
+
+
+class BoundariesAndBytes(unittest.TestCase):
+    def test_korean_particle_after_file_name_is_a_path(self):
+        out, _, _, notes = migrate.convert("ui-alert.md에서 본다", migrate.Rules(SMALL))
+        self.assertEqual(out, "ui-alert.md에서 본다")
+        self.assertIn("경로 속 이름", notes)
+
+    def test_more_path_extensions(self):
+        for ext in ("scss", "sass", "less", "ts", "tsx", "jsx", "vue", "svelte", "mjs", "cjs", "json", "md"):
+            s = f"import ui-btn.{ext} 를 본다"
+            self.assertEqual(run(s), s, ext)
+
+    def test_boundary_is_ascii_even_next_to_korean(self):
+        self.assertEqual(run("한ui-btn"), "한cherrie-btn")
+        self.assertEqual(run("var(--text)에서 --text: red"), "var(--cherrie-text)에서 --cherrie-text: red")
+
+    def test_bom_and_crlf_survive(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "a.css"
+            f.write_bytes(b"\xef\xbb\xbf.ui-btn {\r\n  color: red;\r\n}\r\n")
+            g = Path(d) / "b.css"
+            g.write_bytes(b".ui-btn {\n}\n")
+            self.assertEqual(migrate.main(["--rules", str(HERE / "rules.json"), d]), 0)
+            self.assertEqual(f.read_bytes(), b"\xef\xbb\xbf.cherrie-btn {\r\n  color: red;\r\n}\r\n")
+            self.assertEqual(g.read_bytes(), b".cherrie-btn {\n}\n")
+
+
+class SkipAndLimit(unittest.TestCase):
+    def test_build_dirs_and_big_files_are_skipped(self):
+        with tempfile.TemporaryDirectory() as d:
+            for name in ("dist", "build", ".next", "coverage", "node_modules"):
+                (Path(d) / name).mkdir()
+                (Path(d) / name / "x.css").write_text(".ui-btn{}", encoding="utf-8")
+            big = Path(d) / "big.css"
+            big.write_text(".ui-btn{}" + " " * (migrate.MAX_BYTES + 1), encoding="utf-8")
+            ok = Path(d) / "ok.css"
+            ok.write_text(".ui-btn{}", encoding="utf-8")
+            self.assertEqual(migrate.main(["--rules", str(HERE / "rules.json"), d]), 0)
+            self.assertEqual(ok.read_text(encoding="utf-8"), ".cherrie-btn{}")
+            self.assertTrue(big.read_text(encoding="utf-8").startswith(".ui-btn{}"))
+            for name in ("dist", "build", ".next", "coverage", "node_modules"):
+                self.assertEqual((Path(d) / name / "x.css").read_text(encoding="utf-8"), ".ui-btn{}", name)
+
+
+class AtomicWrite(unittest.TestCase):
+    def test_unwritable_target_stops_before_any_write(self):
+        import os
+        with tempfile.TemporaryDirectory() as d:
+            a = Path(d) / "a.css"
+            b = Path(d) / "b.css"
+            a.write_text(".ui-btn{}", encoding="utf-8")
+            b.write_text(".ui-btn{}", encoding="utf-8")
+            os.chmod(b, 0o444)
+            try:
+                if os.access(b, os.W_OK):
+                    self.skipTest("읽기 전용을 지킬 수 없는 환경(root)")
+                rc = migrate.main(["--rules", str(HERE / "rules.json"), d])
+                self.assertEqual(rc, 1)
+                self.assertEqual(a.read_text(encoding="utf-8"), ".ui-btn{}")
+            finally:
+                os.chmod(b, 0o644)
 
 
 if __name__ == "__main__":

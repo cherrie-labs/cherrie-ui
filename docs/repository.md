@@ -23,6 +23,8 @@
 | `docs/brand/` | Armatura 상징 SVG·PNG와 쓰는 법(`docs/brand/README.md`) |
 | `docs/layout.md`·`examples/layouts/` | 배치 구조(원시 블록 다섯, 쌓임 설계, 옮기기 단계)와 영역 틀·폭 선 조립 예시 아홉 개 |
 | `scripts/` | 만들기와 검사(아래) |
+| `package.json`·`bin/`·`cli/` | npm 패키지 `cherrie`의 꼴과 CLI(`init`·`add`·`update`·`migrate`·`docs`), CLI 시험 `cli/test/`(`docs/maintaining.md` 「npm 패키지와 CLI」) |
+| `.github/workflows/check.yml` | PR·push 검사(`docs/maintaining.md` 「PR 검사」) |
 | `docs/principles.md`·`docs/foundations/` | 원칙과 기초 규칙. 문서 사이트 「원칙」·「기초」 쪽의 글이다 |
 | `docs/platform.md`·`docs/extending.md`·`docs/decisions.md` | 브라우저 기능과 스크립트 행동, 바꾸고 더하는 법, 사용자 결정으로 정한 예외의 이유 |
 | `ROADMAP.md`·`docs/maintaining.md` | 앞으로 할 일, 고친 뒤 다시 만들고 검사하는 순서 |
