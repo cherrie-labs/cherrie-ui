@@ -43,7 +43,9 @@
 `.github/workflows/check.yml`이 모든 base의 PR과 모든 push에서 돈다. 작업은 둘이다.
 
 - `check`: 브라우저 없이 되는 검사를 돈다. `scripts/test_*.py`, `scripts/migrate/test_migrate.py`, `scripts/check_*.py`, `build_rules.py --check`, `tools/capture`의 `test-built-fresh.mjs`·`test-image-check.mjs`, CLI 시험 `node --test cli/test/*.test.mjs`, 패키지 꼴 `node cli/check-package.mjs`.
-- `browser`: Playwright 전용 브라우저를 설치해 `tools/capture/test-*.mjs`(위 두 개 빼고)를 돈다.
+- `browser`: Playwright 전용 브라우저를 설치해 `tools/capture/test-*.mjs`(위 두 개와 아래 「로컬 필수, CI 제외」 넷 빼고)를 돈다. 러너에 Pretendard(공식 릴리스 otf)와 IBM Plex Mono를 먼저 깐다.
+
+로컬 필수, CI 제외(환경 의존): `test-page-copy.mjs`, `test-parts.mjs`, `test-token-pages.mjs`, `test-wrap.mjs`. 시험이 웹 글꼴을 막고 시스템 글꼴로 줄바꿈 위치·글 너비·그림 픽셀을 기준값과 견주는데, 글꼴을 깔아도 Linux 러너의 글자 모양과 배치가 기준을 만든 macOS와 달라 실패한다(2026-12-10 실행 48474263466: 열 시작 x 불일치, `radius-`와 `md` 줄 갈림, 그림 3장 차이, 단추 줄 꺾임). 코드 결함이 아니라 기준 환경 차이다. 화면이나 글꼴 규칙을 바꾸면 이 넷을 로컬에서 돌려야 하고, CI에서 같은 기준으로 돌리려면 기준값을 Linux에서 다시 잡아야 한다.
 
 전체 캡처(`capture.mjs`)는 1,700장이라 돌리지 않는다. 화면을 바꾼 PR은 위 「바꾼 뒤 할 일」대로 손으로 돌린다. 로컬에서 같은 검사를 도는 순서는 이 파일 위쪽 명령과 같고, 워크플로 문법은 `actionlint .github/workflows/check.yml`로 본다.
 

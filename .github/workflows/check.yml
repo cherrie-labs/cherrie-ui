@@ -102,6 +102,9 @@ jobs:
             case "$t" in
               # check 작업이 이미 돈다
               tools/capture/test-built-fresh.mjs|tools/capture/test-image-check.mjs) continue ;;
+              # 환경 의존: 글꼴을 깔아도 러너(Linux)에서 줄바꿈·너비·그림 기준이 로컬(macOS)과 달라 실패한다. 로컬에서는 필수다(docs/maintaining.md)
+              tools/capture/test-page-copy.mjs|tools/capture/test-parts.mjs|tools/capture/test-token-pages.mjs|tools/capture/test-wrap.mjs)
+                echo "::notice::$t 는 환경 의존이라 CI 에서 건너뛴다(로컬 필수)"; continue ;;
             esac
             echo "::group::$t"
             node "$t" || { echo "::error::$t 실패"; status=1; }
