@@ -7,6 +7,7 @@
 import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN } from "./machine.js";
 import { filterOptions } from "./text.js";
 import { navigate, listboxNodes } from "./listbox.js";
+import { intern, normalizeList, askedOr } from "./values.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
@@ -32,13 +33,13 @@ const INNER = ["input", "clear", "toggle", "tag-remove", "listbox"];
 /** 입력 칸의 틀이 없을 때의 자리: 입력 칸 바로 뒤 */
 const INPUT_SIDE = [{ near: "input", where: "after" }];
 
-/** 고른 값 목록. 같은 고른 목록(picked)에는 같은 배열을 돌려준다(제어 값은 === 로 견준다) */
-const valuesCache = new WeakMap();
-const valuesOf = picked => {
-  let v = valuesCache.get(picked);
-  if (!v) { v = Object.freeze(picked.map(o => String(o.value))); valuesCache.set(picked, v); }
-  return v;
-};
+/** 고른 값 목록. 같은 내용이면 같은 배열을 돌려준다(제어 값은 === 로 견준다) */
+const valuesOf = picked => intern(picked.map(o => String(o.value)));
+/** 제어 value: 부모가 준 값(asked)과 뜻이 같으면 그 값 그대로(차례·없는 값 때문에 되울리지 않는다) */
+const controlledValue = s => askedOr(valuesOf(s.picked), s.asked || null, asked => {
+  const seen = new Set();
+  return intern(asked.filter(v => !seen.has(v) && !!seen.add(v) && s.options.some(o => String(o.value) === v)));
+});
 
 /**
  * 제어 값. value 는 고른 옵션 값의 배열(문자열). null·undefined 는 빈 배열.
@@ -48,9 +49,9 @@ const valuesOf = picked => {
 const CONTROLS = {
   value: {
     type: "string[]",
-    get: s => valuesOf(s.picked),
-    set: v => ({ type: "set-value", value: v, quiet: true }),
-    normalize: v => (v == null ? [] : [].concat(v).map(String)),
+    get: controlledValue,
+    set: v => ({ type: "set-value", value: v, quiet: true, asked: true }),
+    normalize: normalizeList,
     keep: (next, prev, fx) => [{ ...next, picked: prev.picked }, fx.filter(f => !(f.type === "emit" && /:change$/.test(f.name)))]
   }
 };
@@ -301,8 +302,12 @@ export function createMultiSelect(init) {
         return closeList(s, fx);
       case "clear":
         return clearAll(s, fx);
-      case "set-value":
-        return setValue(s, e.value, fx, !!e.quiet);
+      case "set-value": {
+        const next = setValue(s, e.value, fx, !!e.quiet);
+        // 부모가 정한 값이면 받아 둔다(controlledValue 가 견준다). 앱 API 로 바꾼 값은 부모 값이 아니다
+        const asked = e.asked ? normalizeList(e.value) : null;
+        return (next.asked || null) === asked ? next : { ...next, asked };
+      }
       case "set-options": {
         const next = { ...s, options: /** @type {any[]} */ (e.list || []).map(toOption) };
         return next.open ? rerender(next, fx) : next;

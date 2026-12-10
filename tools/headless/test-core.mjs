@@ -1426,12 +1426,42 @@ test('TreeList 제어 값: value·expanded 는 요청만, 막힌 접기는 초�
   assert.equal(m.props('item', 's').attrs['aria-expanded'], 'true');
   assert.equal(m.props('group', 'gs').attrs.hidden, false);
   assert.deepEqual(m.takeEffects(), [], '바깥이 정한 펼침은 사건을 내지 않는다');
-  const before = m.getState();
+  const items0 = m.getState().items;
   m.send({ type: '$control', name: 'expanded', value: ['s', 'p'] });
-  assert.equal(m.getState(), before, '같은 집합이면 바꾸지 않는다');
+  assert.equal(m.getState().items, items0, '같은 집합이면 항목은 그대로다');
+  assert.equal(C.expanded.get(m.getState()), C.expanded.normalize(['s', 'p']), '부모가 준 차례 그대로 돌려준다(되울림 없음)');
   m.send({ type: '$control', name: 'value', value: 'a' });
   assert.equal(m.props('item', 'a').attrs['aria-selected'], 'true');
   assert.equal(m.props('item', 'r').attrs['aria-selected'], 'false');
+});
+
+// 연결 층은 normalize(prop) === get(state) 로 견준다. 다르면 on<값>Change 를 부르고 되돌리기를 되풀이한다(되울림)
+const settles = (spec, m, name, prop) => {
+  m.send({ type: '$controlled', name, on: true });
+  m.send({ type: '$control', name, value: prop });
+  return spec.controls[name].get(m.getState()) === spec.controls[name].normalize(prop);
+};
+
+test('제어 값 되울림 없음: MultiSelect value·TreeList expanded 를 부모가 새 배열·다른 차례·없는 값으로 줘도 get 이 그 값과 === 다', () => {
+  for (const v of [['go', 'ts'], ['ts', 'go'], ['zz'], ['ts', 'zz'], [], ['ts', 'ts']]) {
+    assert.ok(settles(multiSelect, msInit(), 'value', v.slice()), `MultiSelect value ${JSON.stringify(v)}`);
+  }
+  const tree = () => treeList.create({ name: 'tree-list', options: {}, ids: {}, items: { item: [
+    { key: 'a', depth: 0, expanded: 'false', text: 'a', value: 'a' },
+    { key: 'x', depth: 1, expanded: null, text: 'x', value: 'x' },
+    { key: 'b', depth: 0, expanded: 'false', text: 'b', value: 'b' },
+    { key: 'y', depth: 1, expanded: null, text: 'y', value: 'y' }
+  ], group: [{ key: 'ga' }, { key: 'gb' }] } });
+  for (const v of [['a', 'b'], ['b', 'a'], ['zz'], ['b', 'zz'], []]) {
+    const m = tree();
+    assert.ok(settles(treeList, m, 'expanded', v.slice()), `TreeList expanded ${JSON.stringify(v)}`);
+  }
+  const m = tree();
+  settles(treeList, m, 'expanded', ['b', 'zz']);
+  assert.equal(m.props('item', 'b').attrs['aria-expanded'], 'true', '있는 값은 따른다');
+  assert.equal(m.props('item', 'a').attrs['aria-expanded'], 'false');
+  fire(m, 'item', 'click', ev(), info({ targetParts: ['caret', 'item'] }), 'a');
+  assert.deepEqual(m.takeRequests().map(r => [...r.value]), [['a', 'b']], '사용자가 바꾸려 하면 실제 값으로 요청한다');
 });
 
 test('TreeList 체크: 부모 체크는 자손 모두, 일부면 mixed, 처음 상태도 자식으로 셈', () => {
