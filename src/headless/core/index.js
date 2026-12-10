@@ -31,3 +31,6 @@ specs.push(chat, composer, chatPanel);
 import { chart } from "./chart.js";
 export { chart };
 specs.push(chart);
+import { mermaid } from "./mermaid.js";
+export { mermaid };
+specs.push(mermaid);

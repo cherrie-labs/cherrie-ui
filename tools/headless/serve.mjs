@@ -131,3 +131,5 @@ const CHAT_PARTS = [
 Object.assign(MARKUP_EDITS, { Chat: CHAT_PARTS, Composer: CHAT_PARTS, ChatPanel: CHAT_PARTS });
 PILOT_SCRIPTS.push('chart-actions.js');
 MARKUP_EDITS.Chart = [];
+PILOT_SCRIPTS.push('mermaid-actions.js');
+MARKUP_EDITS.Mermaid = [];

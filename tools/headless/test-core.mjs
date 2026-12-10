@@ -1009,5 +1009,43 @@ test('Chart: 그림 칸 키로 값을 훑고(처음이면 끝·처음부터), Es
   assert.deepEqual(key('ArrowRight'), [false, ''], '훑기를 끈 차트(점 0개)는 키를 받지 않는다');
 });
 
+/* ── data 묶음(7단계): Mermaid ── */
+import { mermaid } from '../../src/headless/core/index.js';
+
+test('Mermaid: 탭과 탭 목록 키로 보기를 바꾸고(키면 그 탭에 초점), 확대는 25%~300% 에서 막히고, 맞추기는 그리기에 맡기고 그 배율을 읽는다', () => {
+  const m = mermaid.create({ name: 'mermaid', options: { view: 'diagram', zoom: '1' }, ids: {}, items: { tab: [{ key: 'd', view: 'diagram' }, { key: 's', view: 'source' }] } });
+  assert.deepEqual([m.props('tab', 'd').attrs['aria-selected'], m.props('tab', 's').attrs.tabIndex], ['true', -1]);
+  fire(m, 'tab', 'click', ev(), info(), 's');
+  assert.deepEqual(m.takeEffects().map(f => [f.name, f.detail.view]), [['cherrie-mermaid:view', 'source']]);
+  assert.equal(m.props('root').attrs['data-view'], 'source');
+  const k = fire(m, 'tablist', 'keydown', ev({ key: 'Home' }), info());
+  assert.equal(k.prevented, true);
+  assert.deepEqual(types(m.takeEffects()), ['focus', 'emit'], '키로 옮기면 그 탭에 초점');
+  for (let i = 0; i < 10; i++) fire(m, 'viewport', 'keydown', ev({ key: '=' }), info());
+  assert.deepEqual([m.children('zoom-label')[0], m.props('zoom-in').attrs.disabled, m.props('root').attrs['data-zoom']], ['300%', true, '3']);
+  m.takeEffects();
+  fire(m, 'viewport', 'keydown', ev({ key: '0' }), info());
+  assert.deepEqual(m.takeEffects().map(f => f.name), ['cherrie-mermaid:fit']);
+  m.send({ type: '$options', options: { view: 'diagram', zoom: '0.73' } });
+  assert.deepEqual([m.children('zoom-label')[0], m.props('zoom-in').attrs.disabled], ['73%', false], '그리기가 맞춘 배율을 읽는다');
+  for (let i = 0; i < 5; i++) fire(m, 'zoom-out', 'click', ev(), info());
+  assert.deepEqual([m.children('zoom-label')[0], m.props('zoom-out').attrs.disabled], ['25%', true]);
+});
+
+test('Mermaid: 원문 칸 글자를 복사하면 1.5초 동안 check·알림, 못 하면 원문 탭으로 바꾸고 골라 두되 check 는 띄우지 않는다', () => {
+  const m = mermaid.create({ name: 'mermaid', options: {}, ids: {}, items: { tab: [{ key: 'd', view: 'diagram' }, { key: 's', view: 'source' }] } });
+  fire(m, 'copy', 'click', ev(), info());
+  const [clip] = m.takeEffects();
+  assert.deepEqual([clip.type, clip.from, clip.timeout], ['clipboard', { $part: 'source' }, 1000]);
+  m.send(clip.otherwise);
+  const fx = m.takeEffects();
+  assert.deepEqual(types(fx), ['emit', 'select-text', 'timer']);
+  assert.deepEqual([m.props('root').attrs['data-view'], m.children('copy')[0].attrs['data-icon'], m.children('status')[0]], ['source', 'copy', '복사하지 못했습니다. 선택된 원문을 직접 복사해 주세요.']);
+  m.send(fx[2].then);
+  assert.deepEqual(m.children('status'), []);
+  m.send(clip.then);
+  assert.deepEqual([m.children('copy')[0].attrs['data-icon'], m.children('status')[0]], ['check', '원문을 복사했습니다.']);
+});
+
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);
 if (failed.length) process.exitCode = 1;

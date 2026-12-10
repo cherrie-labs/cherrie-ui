@@ -8,6 +8,7 @@ export { Composer } from "./Composer.js";
 export { Dialog } from "./Dialog.js";
 export { Drawer } from "./Drawer.js";
 export { Menu } from "./Menu.js";
+export { Mermaid } from "./Mermaid.js";
 export { MetadataList } from "./MetadataList.js";
 export { Stat } from "./Stat.js";
 export { Timer } from "./Timer.js";

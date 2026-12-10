@@ -1,0 +1,138 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/mermaid.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { mermaid as spec } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
+import { describe } from "../design/decorate.js";
+import { cx, icon } from "./shared.js";
+
+const h = React.createElement;
+const H = createComponent(spec, { decorate: describe, displayName: "Mermaid" });
+
+/** 헤드리스 부위 root. 그림은 디자인 층(그리기: Armatura 렌더 또는 mermaid 라이브러리)이 그린다. 헤드리스는 보기 탭, 확대·축소, 원문 복사만 한다. 맞추기 배율은 그리기가 셈해 data-zoom 에 적는다 */
+const MermaidRoot = React.forwardRef(function MermaidRoot({ className, children, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-mermaid", className) }, children);
+});
+MermaidRoot.displayName = "Mermaid.Root";
+
+/** 디자인만의 부위(div) */
+const MermaidHead = React.forwardRef(function MermaidHead({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...props, ref, className: cx("cherrie-mermaid__head", className) }, children);
+});
+MermaidHead.displayName = "Mermaid.Head";
+
+/** 디자인만의 부위(span) */
+const MermaidTitle = React.forwardRef(function MermaidTitle({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-mermaid__title", className) }, children);
+});
+MermaidTitle.displayName = "Mermaid.Title";
+
+/** 헤드리스 부위 tablist. ←·Home 다이어그램, →·End 원문 */
+const MermaidTabList = React.forwardRef(function MermaidTabList({ className, children, ...props }, ref) {
+  return h(H.Tablist, { "role": "tablist", ...props, ref, className: cx("cherrie-tabs__list", className) }, children);
+});
+MermaidTabList.displayName = "Mermaid.TabList";
+
+/** 헤드리스 부위 tab. data-mermaid-view 에 diagram 또는 source 를 단다 */
+const MermaidTab = React.forwardRef(function MermaidTab({ className, children, ...props }, ref) {
+  return h(H.Tab, { "type": "button", "role": "tab", ...props, ref, className: cx("cherrie-tabs__tab", className) }, children);
+});
+MermaidTab.displayName = "Mermaid.Tab";
+
+/** 디자인만의 부위(div) */
+const MermaidTools = React.forwardRef(function MermaidTools({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...props, ref, className: cx("cherrie-mermaid__tools", className) }, children);
+});
+MermaidTools.displayName = "Mermaid.Tools";
+
+/** 헤드리스 부위 zoom-out. 25% 에 닿으면 disabled */
+const MermaidZoomOut = React.forwardRef(function MermaidZoomOut({ className, children, ...props }, ref) {
+  return h(H.ZoomOut, { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--ghost", "cherrie-btn--sm", "cherrie-btn--icon", className) }, children);
+});
+MermaidZoomOut.displayName = "Mermaid.ZoomOut";
+
+/** 헤드리스 부위 zoom-label. 배율 글자. 헤드리스가 쓴다 */
+const MermaidZoomLabel = React.forwardRef(function MermaidZoomLabel({ className, children, ...props }, ref) {
+  return h(H.ZoomLabel, { ...props, ref, className: cx("cherrie-mermaid__zoom", className) }, children);
+});
+MermaidZoomLabel.displayName = "Mermaid.ZoomLabel";
+
+/** 헤드리스 부위 zoom-in. 300% 에 닿으면 disabled */
+const MermaidZoomIn = React.forwardRef(function MermaidZoomIn({ className, children, ...props }, ref) {
+  return h(H.ZoomIn, { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--ghost", "cherrie-btn--sm", "cherrie-btn--icon", className) }, children);
+});
+MermaidZoomIn.displayName = "Mermaid.ZoomIn";
+
+/** 헤드리스 부위 fit */
+const MermaidFit = React.forwardRef(function MermaidFit({ className, children, ...props }, ref) {
+  return h(H.Fit, { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--ghost", "cherrie-btn--sm", "cherrie-btn--icon", className) }, children);
+});
+MermaidFit.displayName = "Mermaid.Fit";
+
+/** 헤드리스 부위 copy. 아이콘(copy·check)은 헤드리스가 쓴다 */
+const MermaidCopy = React.forwardRef(function MermaidCopy({ className, children, ...props }, ref) {
+  return h(H.Copy, { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--ghost", "cherrie-btn--sm", "cherrie-btn--icon", className) }, children);
+});
+MermaidCopy.displayName = "Mermaid.Copy";
+
+/** 디자인만의 부위(div) */
+const MermaidBody = React.forwardRef(function MermaidBody({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...props, ref, className: cx("cherrie-mermaid__body", className) }, children);
+});
+MermaidBody.displayName = "Mermaid.Body";
+
+/** 헤드리스 부위 viewport. 그림 칸. + = 확대, - 축소, 0 맞추기 */
+const MermaidViewport = React.forwardRef(function MermaidViewport({ className, children, ...props }, ref) {
+  return h(H.Viewport, { "tabIndex": 0, "role": "region", ...props, ref, className: cx("cherrie-mermaid__viewport", className) }, children);
+});
+MermaidViewport.displayName = "Mermaid.Viewport";
+
+/** 디자인만의 부위(div) */
+const MermaidStage = React.forwardRef(function MermaidStage({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...props, ref, className: cx("cherrie-mermaid__stage", className) }, children);
+});
+MermaidStage.displayName = "Mermaid.Stage";
+
+/** 헤드리스 부위 source. 원문 pre. 복사는 이 칸의 글자를 쓴다 */
+const MermaidSource = React.forwardRef(function MermaidSource({ className, children, ...props }, ref) {
+  return h(H.Source, { "tabIndex": 0, "role": "region", ...props, ref, className: cx("cherrie-mermaid__source", className) }, children);
+});
+MermaidSource.displayName = "Mermaid.Source";
+
+/** 디자인만의 부위(figcaption) */
+const MermaidCaption = React.forwardRef(function MermaidCaption({ as, className, children, ...props }, ref) {
+  return h(as || "figcaption", { ...props, ref, className: cx("cherrie-mermaid__caption", className) }, children);
+});
+MermaidCaption.displayName = "Mermaid.Caption";
+
+/** 헤드리스 부위 status */
+const MermaidStatus = React.forwardRef(function MermaidStatus({ className, children, ...props }, ref) {
+  return h(H.Status, { "role": "status", ...props, ref, className: cx("cherrie-mermaid__status", className) }, children);
+});
+MermaidStatus.displayName = "Mermaid.Status";
+
+/** 공급자. DOM 을 그리지 않는다. 옵션(view, zoom)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+export function Mermaid(props) {
+  return h(H, props);
+}
+// 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
+Object.assign(Mermaid, {
+  Root: MermaidRoot,
+  Head: MermaidHead,
+  Title: MermaidTitle,
+  TabList: MermaidTabList,
+  Tab: MermaidTab,
+  Tools: MermaidTools,
+  ZoomOut: MermaidZoomOut,
+  ZoomLabel: MermaidZoomLabel,
+  ZoomIn: MermaidZoomIn,
+  Fit: MermaidFit,
+  Copy: MermaidCopy,
+  Body: MermaidBody,
+  Viewport: MermaidViewport,
+  Stage: MermaidStage,
+  Source: MermaidSource,
+  Caption: MermaidCaption,
+  Status: MermaidStatus,
+  useApi: H.useApi,
+  Headless: H
+});

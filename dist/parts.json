@@ -162,6 +162,7 @@
    "list.js",
    "markdown.js",
    "menu.js",
+   "mermaid-actions.js",
    "mermaid.js",
    "metadata-list.js",
    "mobile-nav.js",
@@ -197,7 +198,7 @@
  },
  "size": {
   "dist/armatura.min.css": 43062,
-  "dist/armatura.min.js": 121223,
+  "dist/armatura.min.js": 121627,
   "dist/parts/tokens.min.css": 4259,
   "dist/parts/css/00-base.min.css": 1415,
   "dist/parts/css/accordion.min.css": 550,
@@ -336,7 +337,8 @@
   "dist/parts/js/list.min.js": 587,
   "dist/parts/js/markdown.min.js": 1288,
   "dist/parts/js/menu.min.js": 943,
-  "dist/parts/js/mermaid.min.js": 5416,
+  "dist/parts/js/mermaid-actions.min.js": 1048,
+  "dist/parts/js/mermaid.min.js": 5156,
   "dist/parts/js/metadata-list.min.js": 609,
   "dist/parts/js/mobile-nav.min.js": 619,
   "dist/parts/js/multi-select.min.js": 1914,
@@ -724,6 +726,7 @@
   "Calendar": {
    "css": [
     "00-base.css",
+    "alert.css",
     "avatar.css",
     "badge.css",
     "button.css",
@@ -739,8 +742,11 @@
     "mermaid.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "table.css",
     "tabs.css",
+    "text.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -755,8 +761,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
-    "drawer.js"
+    "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js"
    ],
    "icons": [
     "arrow-down",
@@ -790,19 +799,26 @@
   "Chart": {
    "css": [
     "00-base.css",
+    "alert.css",
     "avatar.css",
     "button.css",
     "card.css",
     "chart.css",
     "chat.css",
     "code-block.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "icon.css",
+    "mermaid.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "stat.css",
     "table.css",
+    "tabs.css",
+    "text.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -814,8 +830,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
-    "drawer.js"
+    "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js"
    ],
    "icons": [
     "arrow-down",
@@ -831,17 +850,24 @@
   "Chat": {
    "css": [
     "00-base.css",
+    "alert.css",
     "avatar.css",
     "button.css",
     "chart.css",
     "chat.css",
     "code-block.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "icon.css",
+    "mermaid.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "table.css",
+    "tabs.css",
+    "text.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -853,8 +879,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
-    "drawer.js"
+    "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js"
    ],
    "icons": [
     "arrow-down",
@@ -872,17 +901,24 @@
   "ChatPanel": {
    "css": [
     "00-base.css",
+    "alert.css",
     "avatar.css",
     "button.css",
     "chart.css",
     "chat.css",
     "code-block.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "icon.css",
+    "mermaid.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "table.css",
+    "tabs.css",
+    "text.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -894,8 +930,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
-    "drawer.js"
+    "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js"
    ],
    "icons": [
     "arrow-down",
@@ -954,17 +993,24 @@
   "CodeBlock": {
    "css": [
     "00-base.css",
+    "alert.css",
     "avatar.css",
     "button.css",
     "chart.css",
     "chat.css",
     "code-block.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "icon.css",
+    "mermaid.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "table.css",
+    "tabs.css",
+    "text.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -976,8 +1022,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
-    "drawer.js"
+    "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js"
    ],
    "icons": [
     "arrow-down",
@@ -1045,17 +1094,24 @@
   "Composer": {
    "css": [
     "00-base.css",
+    "alert.css",
     "avatar.css",
     "button.css",
     "chart.css",
     "chat.css",
     "code-block.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "icon.css",
+    "mermaid.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "table.css",
+    "tabs.css",
+    "text.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -1067,8 +1123,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
-    "drawer.js"
+    "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js"
    ],
    "icons": [
     "arrow-down",
@@ -1123,18 +1182,25 @@
   "CopyButton": {
    "css": [
     "00-base.css",
+    "alert.css",
     "avatar.css",
     "button.css",
     "chart.css",
     "chat.css",
     "code-block.css",
     "copy-button.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "icon.css",
+    "mermaid.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "table.css",
+    "tabs.css",
+    "text.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -1147,8 +1213,11 @@
     "code-block-actions.js",
     "code-block.js",
     "copy-button.js",
+    "diagram-render.js",
     "dialog.js",
-    "drawer.js"
+    "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js"
    ],
    "icons": [
     "arrow-down",
@@ -1209,6 +1278,7 @@
   "DateInput": {
    "css": [
     "00-base.css",
+    "alert.css",
     "avatar.css",
     "badge.css",
     "button.css",
@@ -1228,9 +1298,12 @@
     "popover.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "table.css",
     "tabs.css",
+    "text.css",
     "time-input.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -1246,8 +1319,11 @@
     "code-block-actions.js",
     "code-block.js",
     "date-input.js",
+    "diagram-render.js",
     "dialog.js",
-    "drawer.js"
+    "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js"
    ],
    "icons": [
     "arrow-down",
@@ -1264,6 +1340,7 @@
   "DateRangeInput": {
    "css": [
     "00-base.css",
+    "alert.css",
     "avatar.css",
     "badge.css",
     "button.css",
@@ -1282,10 +1359,13 @@
     "popover.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "table.css",
     "tabs.css",
+    "text.css",
     "time-input.css",
     "toggle-button.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -1301,8 +1381,11 @@
     "code-block-actions.js",
     "code-block.js",
     "date-range-input.js",
+    "diagram-render.js",
     "dialog.js",
-    "drawer.js"
+    "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js"
    ],
    "icons": [
     "arrow-down",
@@ -1319,6 +1402,7 @@
   "DateTimeInput": {
    "css": [
     "00-base.css",
+    "alert.css",
     "avatar.css",
     "badge.css",
     "button.css",
@@ -1338,9 +1422,12 @@
     "popover.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "table.css",
     "tabs.css",
+    "text.css",
     "time-input.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -1357,8 +1444,11 @@
     "code-block.js",
     "date-input.js",
     "datetime-input.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "time-input.js"
    ],
    "icons": [
@@ -1390,17 +1480,24 @@
   "Dialog": {
    "css": [
     "00-base.css",
+    "alert.css",
     "avatar.css",
     "button.css",
     "chart.css",
     "chat.css",
     "code-block.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "icon.css",
+    "mermaid.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "table.css",
+    "tabs.css",
+    "text.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -1412,8 +1509,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "segmented.js"
    ],
    "icons": [
@@ -1444,21 +1544,27 @@
   "DoDont": {
    "css": [
     "00-base.css",
+    "alert.css",
     "avatar.css",
     "button.css",
     "chart.css",
     "chat.css",
     "cluster.css",
     "code-block.css",
+    "diagram.css",
     "dialog.css",
     "do-dont.css",
     "drawer.css",
     "icon.css",
     "kbd.css",
+    "mermaid.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "table.css",
+    "tabs.css",
     "tag.css",
+    "text.css",
     "tooltip.css",
     "zz-reduced-motion.css"
    ],
@@ -1471,8 +1577,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
-    "drawer.js"
+    "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js"
    ],
    "icons": [
     "arrow-down",
@@ -1526,6 +1635,7 @@
   "Example": {
    "css": [
     "00-base.css",
+    "alert.css",
     "avatar.css",
     "badge.css",
     "button.css",
@@ -1534,17 +1644,22 @@
     "cluster.css",
     "code-block.css",
     "copy-button.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "example.css",
     "field.css",
     "icon.css",
     "kbd.css",
+    "mermaid.css",
     "page.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "stack.css",
     "table.css",
+    "tabs.css",
+    "text.css",
     "tooltip.css",
     "zz-reduced-motion.css"
    ],
@@ -1558,9 +1673,12 @@
     "code-block-actions.js",
     "code-block.js",
     "copy-button.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
     "example.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "segmented.js"
    ],
    "icons": [
@@ -1917,6 +2035,7 @@
     "dialog.js",
     "drawer.js",
     "markdown.js",
+    "mermaid-actions.js",
     "mermaid.js"
    ],
    "icons": [
@@ -1958,11 +2077,20 @@
    "css": [
     "00-base.css",
     "alert.css",
+    "avatar.css",
     "button.css",
+    "chart.css",
+    "chat.css",
+    "code-block.css",
     "diagram.css",
+    "dialog.css",
+    "drawer.css",
     "icon.css",
     "mermaid.css",
+    "prose.css",
+    "segmented.css",
     "skeleton.css",
+    "table.css",
     "tabs.css",
     "text.css",
     "tooltip.css",
@@ -1971,10 +2099,22 @@
    "js": [
     "01-icons.js",
     "02-format.js",
+    "chart-actions.js",
+    "chart.js",
+    "chat-actions.js",
+    "chat.js",
+    "code-block-actions.js",
+    "code-block.js",
     "diagram-render.js",
+    "dialog.js",
+    "drawer.js",
+    "mermaid-actions.js",
     "mermaid.js"
    ],
    "icons": [
+    "arrow-down",
+    "arrow-left",
+    "caret-down",
     "check",
     "copy",
     "trash",
@@ -2113,6 +2253,7 @@
    "css": [
     "00-base.css",
     "action-bar.css",
+    "alert.css",
     "app-shell.css",
     "avatar.css",
     "badge.css",
@@ -2122,12 +2263,14 @@
     "chart.css",
     "chat.css",
     "code-block.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "field.css",
     "grid.css",
     "icon.css",
     "link.css",
+    "mermaid.css",
     "mobile-nav.css",
     "page.css",
     "prose.css",
@@ -2135,10 +2278,13 @@
     "section.css",
     "segmented.css",
     "sidebar.css",
+    "skeleton.css",
     "stack.css",
     "table-of-contents.css",
     "table.css",
+    "tabs.css",
     "text.css",
+    "tooltip.css",
     "top-nav.css",
     "zz-reduced-motion.css"
    ],
@@ -2152,8 +2298,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "mobile-nav.js",
     "sidebar.js",
     "table-of-contents.js",
@@ -2434,18 +2583,25 @@
   "Stat": {
    "css": [
     "00-base.css",
+    "alert.css",
     "avatar.css",
     "button.css",
     "chart.css",
     "chat.css",
     "code-block.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "icon.css",
+    "mermaid.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "stat.css",
     "table.css",
+    "tabs.css",
+    "text.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -2457,8 +2613,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "stat.js"
    ],
    "icons": [
@@ -2539,23 +2698,29 @@
   "TableOfContents": {
    "css": [
     "00-base.css",
+    "alert.css",
     "app-shell.css",
     "avatar.css",
     "button.css",
     "chart.css",
     "chat.css",
     "code-block.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "heading.css",
     "icon.css",
+    "mermaid.css",
     "page.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "stack.css",
     "table-of-contents.css",
     "table.css",
+    "tabs.css",
     "text.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -2567,8 +2732,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "table-of-contents.js"
    ],
    "icons": [
@@ -2634,6 +2802,7 @@
   "TemplateAgentWork": {
    "css": [
     "00-base.css",
+    "alert.css",
     "app-shell.css",
     "avatar.css",
     "button.css",
@@ -2641,15 +2810,20 @@
     "chart.css",
     "chat.css",
     "code-block.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "icon.css",
+    "mermaid.css",
     "prose.css",
     "segmented.css",
     "sidebar.css",
+    "skeleton.css",
     "table.css",
+    "tabs.css",
     "text.css",
     "toast.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -2662,8 +2836,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "sidebar.js",
     "toast.js"
    ],
@@ -2688,6 +2865,7 @@
   "TemplateAiStart": {
    "css": [
     "00-base.css",
+    "alert.css",
     "app-shell.css",
     "avatar.css",
     "bottom-sheet.css",
@@ -2697,12 +2875,14 @@
     "chat.css",
     "code-block.css",
     "context-menu.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "field.css",
     "heading.css",
     "icon.css",
     "menu.css",
+    "mermaid.css",
     "mobile-nav.css",
     "prose.css",
     "section-summary.css",
@@ -2710,9 +2890,13 @@
     "segmented.css",
     "select.css",
     "sidebar.css",
+    "skeleton.css",
     "table.css",
+    "tabs.css",
     "tag.css",
+    "text.css",
     "toast.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -2726,8 +2910,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "select.js",
     "sidebar.js",
     "toast.js"
@@ -2754,6 +2941,7 @@
   "TemplateAnalytics": {
    "css": [
     "00-base.css",
+    "alert.css",
     "app-shell.css",
     "avatar.css",
     "badge.css",
@@ -2773,9 +2961,12 @@
     "prose.css",
     "segmented.css",
     "sidebar.css",
+    "skeleton.css",
     "stat.css",
     "table.css",
     "tabs.css",
+    "text.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -2791,8 +2982,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "segmented.js",
     "sidebar.js"
    ],
@@ -2819,6 +3013,7 @@
   "TemplateArticle": {
    "css": [
     "00-base.css",
+    "alert.css",
     "app-shell.css",
     "aspect-ratio.css",
     "avatar.css",
@@ -2829,18 +3024,23 @@
     "chat.css",
     "cluster.css",
     "code-block.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "grid.css",
     "icon.css",
+    "mermaid.css",
     "mobile-nav.css",
     "page.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "table-of-contents.css",
     "table.css",
+    "tabs.css",
     "tag.css",
     "text.css",
+    "tooltip.css",
     "top-nav.css",
     "zz-reduced-motion.css"
    ],
@@ -2853,8 +3053,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "mobile-nav.js",
     "table-of-contents.js",
     "top-nav.js"
@@ -2906,6 +3109,7 @@
   "TemplateBoard": {
    "css": [
     "00-base.css",
+    "alert.css",
     "app-shell.css",
     "avatar.css",
     "badge.css",
@@ -2931,12 +3135,14 @@
     "section.css",
     "segmented.css",
     "sidebar.css",
+    "skeleton.css",
     "spinner.css",
     "table.css",
     "tabs.css",
     "tag.css",
     "text.css",
     "toast.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -2954,9 +3160,12 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
     "filter-bar.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "multi-select.js",
     "scroll-area.js",
     "sidebar.js",
@@ -2987,6 +3196,7 @@
   "TemplateCalendar": {
    "css": [
     "00-base.css",
+    "alert.css",
     "app-shell.css",
     "avatar.css",
     "badge.css",
@@ -3024,13 +3234,16 @@
     "segmented.css",
     "select.css",
     "sidebar.css",
+    "skeleton.css",
     "spinner.css",
     "switch.css",
     "table.css",
     "tabs.css",
     "tag.css",
+    "text.css",
     "time-input.css",
     "toast.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -3049,10 +3262,13 @@
     "code-block-actions.js",
     "code-block.js",
     "date-input.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
     "field.js",
     "filter-bar.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "multi-select.js",
     "select.js",
     "sidebar.js",
@@ -3084,6 +3300,7 @@
   "TemplateChat": {
    "css": [
     "00-base.css",
+    "alert.css",
     "app-shell.css",
     "avatar.css",
     "button.css",
@@ -3091,16 +3308,21 @@
     "chat.css",
     "code-block.css",
     "datatable.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "icon.css",
+    "mermaid.css",
     "prose.css",
     "segmented.css",
     "sidebar.css",
+    "skeleton.css",
     "table.css",
+    "tabs.css",
     "tag.css",
     "text.css",
     "toast.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -3113,8 +3335,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "sidebar.js",
     "toast.js"
    ],
@@ -3140,6 +3365,7 @@
   "TemplateDashboard": {
    "css": [
     "00-base.css",
+    "alert.css",
     "app-shell.css",
     "avatar.css",
     "badge.css",
@@ -3148,22 +3374,27 @@
     "chart.css",
     "chat.css",
     "code-block.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "field.css",
     "icon.css",
     "link.css",
     "list.css",
+    "mermaid.css",
     "page.css",
     "prose.css",
     "section-summary.css",
     "section.css",
     "segmented.css",
     "sidebar.css",
+    "skeleton.css",
     "stat.css",
     "status-bar.css",
     "table.css",
+    "tabs.css",
     "text.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -3176,8 +3407,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "sidebar.js"
    ],
    "icons": [
@@ -3202,6 +3436,7 @@
   "TemplateDocs": {
    "css": [
     "00-base.css",
+    "alert.css",
     "app-shell.css",
     "avatar.css",
     "breadcrumb.css",
@@ -3209,18 +3444,23 @@
     "chart.css",
     "chat.css",
     "code-block.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "icon.css",
+    "mermaid.css",
     "page.css",
     "prose.css",
     "section-summary.css",
     "section.css",
     "segmented.css",
     "sidebar.css",
+    "skeleton.css",
     "table-of-contents.css",
     "table.css",
+    "tabs.css",
     "text.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -3233,8 +3473,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "sidebar.js",
     "table-of-contents.js"
    ],
@@ -3439,6 +3682,7 @@
   "TemplateGallery": {
    "css": [
     "00-base.css",
+    "alert.css",
     "app-shell.css",
     "aspect-ratio.css",
     "avatar.css",
@@ -3447,18 +3691,23 @@
     "chart.css",
     "chat.css",
     "code-block.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "empty.css",
     "grid.css",
     "icon.css",
+    "mermaid.css",
     "mobile-nav.css",
     "page.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "stack.css",
     "table.css",
+    "tabs.css",
     "text.css",
+    "tooltip.css",
     "top-nav.css",
     "zz-reduced-motion.css"
    ],
@@ -3471,8 +3720,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "mobile-nav.js",
     "segmented.js",
     "top-nav.js"
@@ -3496,6 +3748,7 @@
   "TemplateInbox": {
    "css": [
     "00-base.css",
+    "alert.css",
     "app-shell.css",
     "avatar.css",
     "badge.css",
@@ -3519,6 +3772,7 @@
     "section.css",
     "segmented.css",
     "sidebar.css",
+    "skeleton.css",
     "status-dot.css",
     "table.css",
     "tabs.css",
@@ -3541,9 +3795,12 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
     "list.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "segmented.js",
     "sidebar.js",
     "toast.js",
@@ -3713,6 +3970,7 @@
   "TemplateSettings": {
    "css": [
     "00-base.css",
+    "alert.css",
     "app-shell.css",
     "avatar.css",
     "bottom-sheet.css",
@@ -3722,6 +3980,7 @@
     "check.css",
     "code-block.css",
     "context-menu.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "field.css",
@@ -3729,6 +3988,7 @@
     "icon.css",
     "list.css",
     "menu.css",
+    "mermaid.css",
     "mobile-nav.css",
     "page.css",
     "prose.css",
@@ -3737,11 +3997,14 @@
     "segmented.css",
     "select.css",
     "sidebar.css",
+    "skeleton.css",
     "spinner.css",
     "switch.css",
     "table.css",
+    "tabs.css",
     "text.css",
     "toast.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -3755,9 +4018,12 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
     "field.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "select.js",
     "sidebar.js",
     "toast.js"
@@ -3780,6 +4046,7 @@
   "TemplateTable": {
    "css": [
     "00-base.css",
+    "alert.css",
     "app-shell.css",
     "avatar.css",
     "badge.css",
@@ -3815,7 +4082,9 @@
     "table.css",
     "tabs.css",
     "tag.css",
+    "text.css",
     "toast.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -3834,10 +4103,13 @@
     "code-block-actions.js",
     "code-block.js",
     "datatable.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
     "filter-bar.js",
     "menu.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "multi-select.js",
     "select.js",
     "sidebar.js",
@@ -3873,6 +4145,7 @@
   "Text": {
    "css": [
     "00-base.css",
+    "alert.css",
     "avatar.css",
     "button.css",
     "card.css",
@@ -3880,14 +4153,19 @@
     "chat.css",
     "cluster.css",
     "code-block.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "field.css",
     "icon.css",
+    "mermaid.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "table.css",
+    "tabs.css",
     "text.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -3899,8 +4177,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
-    "drawer.js"
+    "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js"
    ],
    "icons": [
     "arrow-down",
@@ -3934,6 +4215,7 @@
   "TimeInput": {
    "css": [
     "00-base.css",
+    "alert.css",
     "avatar.css",
     "badge.css",
     "button.css",
@@ -3953,9 +4235,12 @@
     "popover.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "table.css",
     "tabs.css",
+    "text.css",
     "time-input.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -3970,8 +4255,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "time-input.js"
    ],
    "icons": [
@@ -4019,21 +4307,27 @@
   "Timestamp": {
    "css": [
     "00-base.css",
+    "alert.css",
     "avatar.css",
     "button.css",
     "chart.css",
     "chat.css",
     "cluster.css",
     "code-block.css",
+    "diagram.css",
     "dialog.css",
     "drawer.css",
     "icon.css",
     "list.css",
+    "mermaid.css",
     "prose.css",
     "segmented.css",
+    "skeleton.css",
     "table.css",
+    "tabs.css",
     "text.css",
     "timestamp.css",
+    "tooltip.css",
     "zz-reduced-motion.css"
    ],
    "js": [
@@ -4045,8 +4339,11 @@
     "chat.js",
     "code-block-actions.js",
     "code-block.js",
+    "diagram-render.js",
     "dialog.js",
     "drawer.js",
+    "mermaid-actions.js",
+    "mermaid.js",
     "timestamp.js"
    ],
    "icons": [

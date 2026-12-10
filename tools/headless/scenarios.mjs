@@ -86,6 +86,14 @@ export function observe() {
     chatCopies: [...document.querySelectorAll('[data-chat-copy]')].map(b => `${b.getAttribute('aria-label')}|${b.hasAttribute('data-copied')}|${(b.querySelector('svg[data-icon]') || { getAttribute: () => '-' }).getAttribute('data-icon')}`),
     chatLive: [...document.querySelectorAll('[data-cherrie~="chat"] + [role="status"]')].map(l => l.textContent).filter(t => t),
     // 차트: 범례 단추(켜짐·막힘), 그린 막대·선 수, 툴팁(보이나·제목), 알림 칸 글
+    // Mermaid: 탭 선택·배율 글자·막힌 확대 단추·알림·복사 아이콘·원문 칸 숨김. 고치기 전 그리기와도 견주도록 클래스·역할·이름으로 찾는다
+    mermaids: [...document.querySelectorAll('figure[data-cherrie~="mermaid"]')].map(f => {
+      const q = sel => f.querySelector(sel);
+      const copy = q('button[aria-label="원문 복사"]');
+      const icon = copy && copy.querySelector('svg[data-icon]');
+      return `${f.getAttribute('data-title')}|${[...f.querySelectorAll('[role="tab"]')].map(t => `${t.getAttribute('aria-selected')}${t.tabIndex}`).join(',')}|${q('.cherrie-mermaid__zoom') ? q('.cherrie-mermaid__zoom').textContent : ''}|${q('button[aria-label="축소"]') && q('button[aria-label="축소"]').disabled ? 'out!' : ''}${q('button[aria-label="확대"]') && q('button[aria-label="확대"]').disabled ? 'in!' : ''}|${q('.cherrie-mermaid__status') ? q('.cherrie-mermaid__status').textContent : ''}|${icon ? icon.getAttribute('data-icon') : '-'}|${q('.cherrie-mermaid__source') ? q('.cherrie-mermaid__source').hidden : ''}`;
+    }),
+    selection: String(window.getSelection() || '').length,
     charts: [...document.querySelectorAll('[data-cherrie~="chart"] .cherrie-chart__legend')].map(lg => {
       const c = lg.closest('[data-cherrie~="chart"]');
       const tip = c.querySelector('.cherrie-chart__tip');
@@ -488,5 +496,29 @@ Object.assign(SCENARIOS, {
       await p.waitForTimeout(100);
       await p.click(legend('texture-chart', 1));
     }, { wait: 150 }]
+  ]
+});
+
+/* data 묶음(7단계): Mermaid — 보기 탭, 확대·축소, 원문 복사. 그림은 그리기(mermaid.js)가 그린다 */
+// 시험은 바깥 주소를 막는다. mermaid 라이브러리가 없으면 Armatura 가 직접 그리는 시퀀스 그림만 그려진다
+const MMD = '[data-title="로그인 요청 순서"]';
+Object.assign(SCENARIOS, {
+  Mermaid: [
+    ['처음: 그림이 그려진다', p => p.waitForFunction(sel => document.querySelector(sel).getAttribute('data-status') === 'drawn', MMD, { timeout: 15000 }), { wait: 300, shot: true }],
+    ['확대 단추: 25% 커진다', click(`${MMD} button[aria-label="확대"]`), { wait: 100 }],
+    ['그림 칸의 - 는 축소', async p => { await p.focus(`${MMD} .cherrie-mermaid__viewport`); await p.keyboard.press('-'); }, { wait: 100 }],
+    ['0 은 맞추기', press('0'), { wait: 100 }],
+    ['300% 에 닿으면 확대 단추가 막힌다', async p => { for (let i = 0; i < 12; i++) await p.keyboard.press('='); }, { wait: 100 }],
+    ['원문 탭', click(`${MMD} [role="tab"]:nth-child(2)`), { wait: 100 }],
+    ['탭 목록에서 ← 는 다이어그램(그 탭에 초점)', press('ArrowLeft'), { wait: 100 }],
+    ['End 는 원문', press('End'), { wait: 100 }],
+    ['클립보드를 못 쓰면 원문 탭에서 원문을 골라 두고 알린다', click(`${MMD} button[aria-label="원문 복사"]`), { wait: 1200,
+      differs: { mermaids: '옛 스크립트는 복사하지 못했어도 check 아이콘을 띄웠다. 헤드리스는 성공할 때만 띄운다' } }],
+    ['1.5초 뒤 알림이 걷힌다', () => {}, { wait: 1600 }],
+    ['클립보드 권한을 주고 누르면 check 와 「원문을 복사했습니다.」', async p => {
+      await p.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+      await p.click(`${MMD} button[aria-label="원문 복사"]`);
+    }, { wait: 200 }],
+    ['복사한 글자는 원문', async p => p.evaluate(async () => { document.body.dataset.clip = (await navigator.clipboard.readText()).slice(0, 40); }), { wait: 50 }]
   ]
 });
