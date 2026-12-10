@@ -39,32 +39,8 @@ for (const n of ['ContextMenu', 'CommandPalette']) if (!pickArg || pickArg.inclu
 for (const n of ['List', 'RowList', 'TreeList']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
 
 /** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 따로 띄우면 같은 화소이고 장면을 이어 돌릴 때만 나는 차이만 적는다 */
-const SHOT_ALLOW = {
-  'ToggleButton/관심 등록: 하트가 채워진다': {
-    visible: 16,
-    why: '하트 아이콘 가장자리 화소 13개(390px 어두운 테마에서는 16개). 마크업·data-weight(fill)·계산 스타일이 같고, 같은 React 19 를 SSR 수화로 띄운 판과 React 18 은 0 이다(누름 scale 전환 뒤 래스터 반올림)'
-  },
-  'Combobox/목록에 없는 도시는 새로 만들기 행': {
-    visible: 4,
-    why: '▾ 단추 아이콘 가장자리 화소 3~4개가 3 단계 다르다. 마크업·계산 스타일이 같고 이 장면만 따로 돌리면 같은 화소다(앞 걸음에서 남은 회전 전환의 래스터 반올림)'
-  }
-};
-// MultiSelect: 아이콘(▾·태그의 ×) 가장자리 화소 몇 개가 3~4 단계 다르다. svg 마크업(outerHTML)이 옛 미리보기·바닐라와 한 글자도 같고, 바닐라 견주기에서는 0 이다(React 쪽 층 나눔에 따른 래스터 반올림)
-const MS_ICON_EDGE = '아이콘(▾·태그 ×) 가장자리 화소 몇 개가 3~4 단계 다르다. svg 마크업이 옛 미리보기와 같고 바닐라 견주기는 0 이다(React 쪽 층 나눔의 래스터 반올림)';
-Object.assign(SHOT_ALLOW, {
-  'MultiSelect/「ja」를 치면 걸러지고 첫 행 강조': { visible: 8, why: MS_ICON_EDGE },
-  'MultiSelect/바깥을 누르면 닫히고 넘친 태그는 +N 으로': { visible: 2, why: MS_ICON_EDGE },
-  'MultiSelect/최대 개수: 셋을 고르면 나머지가 꺼진다': { visible: 5, why: MS_ICON_EDGE }
-});
-
-Object.assign(SHOT_ALLOW, {
-  'TreeList/체크 트리: 폴더를 누르면 자손 모두 체크': { visible: 8, why: '체크 표시(✓·—) 획 가장자리 화소 4~6개. 확대해 보면 모양·자리가 같다(stroke-dashoffset 전환이 끝난 뒤 획의 래스터 반올림)' },
-  'TreeList/자식 하나를 풀면 부모는 mixed': { visible: 8, why: '체크 표시(✓·—) 획 가장자리 화소 4~6개. 확대해 보면 모양·자리가 같다(stroke-dashoffset 전환이 끝난 뒤 획의 래스터 반올림)' },
-  'List/둘째 항목을 누르면 초점과 고름이 옮겨 간다': { visible: 4, why: '아이콘 가장자리 화소 4개. 전체를 돌릴 때만 나고 --component List 로 따로 돌리면 0 이다(앞 쪽에서 남은 래스터 반올림)' },
-  'List/↑': { visible: 4, why: '아이콘 가장자리 화소 4개. 전체를 돌릴 때만 나고 --component List 로 따로 돌리면 0 이다(앞 쪽에서 남은 래스터 반올림)' },
-  'RowList/행을 누르면 열린다': { visible: 12, why: '초점 고리 가장자리 화소 11개가 돌릴 때마다 생기거나 없어진다(따로 돌리면 0)' },
-  'RowList/Tab 다음 행에서 Space': { visible: 12, why: '초점 고리 가장자리 화소 11개가 돌릴 때마다 생기거나 없어진다. 바닐라 견주기에서도 같은 걸음에 같은 수가 났다가 다시 돌리면 0 이다' }
-});
+// 캡처 허용: 「부품/걸음 이름」 → { visible, why }. 원인을 확인하기 전에는 아무것도 적지 않는다(눈으로 같아도 허용으로 덮지 않는다)
+const SHOT_ALLOW = {};
 
 let failed = false;
 const fail = msg => { failed = true; console.log(`  ✗ ${msg}`); };

@@ -117,12 +117,8 @@ try {
   await p.close();
 
   // ── 보고 ──
-  // 캡처 허용: 「부품/걸음 이름」 → 허용할 「2 단계 넘게 다른 화소」 수와 까닭. 눈으로 같은 래스터 반올림만 적는다(React 쪽 SHOT_ALLOW 와 같은 꼴)
-  const SHOT_ALLOW = {
-    'TreeList/체크 트리: 폴더를 누르면 자손 모두 체크': { visible: 2, why: '체크 표시(✓·—) 획 가장자리 화소 1개가 3 단계 다르다. 확대해 보면 모양·자리가 같고, 기다림을 400→800ms 로 늘려도 같다(획의 래스터 반올림)' },
-    'List/둘째 항목을 누르면 초점과 고름이 옮겨 간다': { visible: 4, why: '아이콘 가장자리 화소 4개. 전체를 이어 돌릴 때만 나고 --only List 로 따로 돌리면 0 이다(앞 쪽에서 남은 래스터 반올림)' },
-    'List/↑': { visible: 4, why: '아이콘 가장자리 화소 4개. 전체를 이어 돌릴 때만 나고 --only List 로 따로 돌리면 0 이다(앞 쪽에서 남은 래스터 반올림)' }
-  };
+  // 캡처 허용: 「부품/걸음 이름」 → { visible, why }. 원인을 확인하기 전에는 아무것도 적지 않는다(React 쪽 SHOT_ALLOW 와 같은 꼴)
+  const SHOT_ALLOW = {};
   let failed = false;
   for (const r of results) {
     const errs = [...r.errors.before.map(e => `옛: ${e}`), ...r.errors.after.map(e => `새: ${e}`)];
