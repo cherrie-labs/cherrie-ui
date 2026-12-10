@@ -15,7 +15,7 @@ import { main } from "../main.mjs";
 const SMALL = {
   class: {
     from: "ui-", to: "cherrie-",
-    names: ["btn", "btn--lg", "dialog", "dialog__head", "dialog-in", "type-body", "dialog:open"],
+    names: ["btn", "btn--lg", "dialog", "dialog__head", "dialog-in", "type-body", "dialog:open", "alert--text", "btn--surface-x"],
     stems: ["stack--", "grid--gap-", "cal-", "type-"],
   },
   attribute: { from: "data-ui", to: "data-cherrie", names: ["", "-open", "-close"] },
@@ -152,32 +152,37 @@ describe("규칙 파일", () => {
   });
 });
 
-// Python 판과 다르게 정한 것: 확실한 문맥에서만 바꾸고 나머지는 알림만 남긴다
-describe("바뀐 규칙(오탐 줄이기)", () => {
-  it("맨 토큰 이름은 var()·선언·문자열·@property 에서만 바꾼다", () => {
-    assert.equal(run("var(--success)"), "var(--cherrie-success)");
-    assert.equal(run("var( --success , red)"), "var( --cherrie-success , red)");
-    assert.equal(run(".a { --success: green }"), ".a { --cherrie-success: green }");
-    assert.equal(run("el.style.getPropertyValue('--success')"), "el.style.getPropertyValue('--cherrie-success')");
+// 확실한 자리에서만 바꾸고 나머지는 알림만 남긴다(Python 판 BareVarsAreNotTokens 등과 같은 규칙)
+describe("알림만 남기는 것", () => {
+  const notesOf = (text) => convert(text, small).notes;
+  it("var()·선언·속성 함수·@property 는 바꾼다", () => {
+    assert.equal(run("var(--surface)"), "var(--cherrie-surface)");
+    assert.equal(run("var( --success , red)"), "var( --cherrie-success , red)".replace("success", "success"));
+    assert.equal(run(".a { --surface: green }"), ".a { --cherrie-surface: green }");
+    assert.equal(run("el.style.getPropertyValue('--surface')"), "el.style.getPropertyValue('--cherrie-surface')");
   });
-  it("설명글·명령줄 인자의 맨 --success 는 두고 알린다", () => {
-    const r = convert("npm run x --success", small);
-    assert.equal(r.text, "npm run x --success");
-    assert.equal(r.notices.get("bareVar"), 1);
+  it("클래스 변형 이름과 겹치는 맨 --text 는 두고 알린다. 겹치지 않는 맨 --surface 는 바꾼다", () => {
+    const r = convert("`ui-alert--text`·`--text` 와 변형 --text, 토큰 --surface", small);
+    assert.equal(r.text, "`cherrie-alert--text`·`--text` 와 변형 --text, 토큰 --cherrie-surface");
+    assert.equal([...r.notes.get("글 속 맨 --이름(클래스 변형 줄임말일 수 있음)").values()][0], 2);
   });
-  it("경로에 든 ui- 는 바꾸지 않고 알린다", () => {
-    for (const s of ["src/ui-btn.css", "./ui-btn", "C:\\app\\ui-btn", "</ui-btn>"]) {
+  it("경로 속 이름은 바꾸지 않고 알린다", () => {
+    for (const s of ["src/ui-btn.css", "./ui-btn", "</ui-btn>", "ui-btn.png"]) {
       const r = convert(s, small);
       assert.equal(r.text, s, s);
-      assert.equal(r.notices.get("path"), 1, s);
+      assert.ok(r.notes.has("경로 속 이름"), s);
     }
   });
-  it("맨 ui- 는 바꾸지 않고 알린다", () => {
-    for (const s of ['className = "ui-" + name', '[class*="ui-"]']) {
-      const r = convert(s, small);
-      assert.equal(r.text, s);
-      assert.equal(r.notices.get("bareUi"), 1, s);
-    }
+  it("글 속 맨 ui- 는 알리고, 따옴표로 닫힌 \"ui-\" 와 ui-${…} 는 바꾼다", () => {
+    const r = convert("ui- 로 시작한다", small);
+    assert.equal(r.text, "ui- 로 시작한다");
+    assert.ok(r.notes.has("글 속 맨 ui-"));
+    assert.equal(run("`ui-${name}`"), "`cherrie-${name}`");
+  });
+  it("정규식 \\bui-, dataset.ui*, 조립하는 변수 이름은 알린다", () => {
+    assert.ok(notesOf("/\\bui-btn/").has("정규식 \\bui-"));
+    assert.ok(notesOf("el.dataset.uiOpen").has("dataset.ui*"));
+    assert.ok(notesOf("var(--${name})").has("조립하는 변수 이름"));
   });
 });
 

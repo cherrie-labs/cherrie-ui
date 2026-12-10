@@ -9,12 +9,6 @@ export const DEFAULT_RULES = path.join(PACKAGE_ROOT, "scripts", "migrate", "rule
 const SKIP_DIRS = new Set([".git", "node_modules", "vendor", "out", "__pycache__"]);
 
 const KIND_LABEL = { class: "클래스", attribute: "속성", cssVar: "변수", layer: "층", global: "전역" };
-const NOTICE_LABEL = {
-  path: "경로에 든 ui-",
-  bareUi: "맨 ui-",
-  bareVar: "var()·선언·문자열 밖의 맨 토큰 이름(--success 등)",
-};
-
 export function* walk(target) {
   const st = fs.statSync(target, { throwIfNoEntry: false });
   if (!st) {
@@ -54,26 +48,33 @@ export function plan(paths, rules, opts) {
   const files = [];
   const total = new Map();
   const unlisted = new Map();
-  const notices = new Map();
+  const notes = new Map();
   for (const p of paths) {
     for (const file of walk(p)) {
       const text = readText(file);
       if (text === null) continue;
       const r = convert(text, rules, opts);
       addAll(unlisted, r.unlisted);
-      addAll(notices, r.notices);
+      for (const [kind, items] of r.notes) {
+        if (!notes.has(kind)) notes.set(kind, new Map());
+        for (const [what, n] of items) {
+          const where = notes.get(kind);
+          if (!where.has(what)) where.set(what, []);
+          where.get(what).push(`${file}×${n}`);
+        }
+      }
       if (r.text === text) continue;
       addAll(total, r.counts);
       files.push({ file, text: r.text, counts: r.counts });
     }
   }
-  return { files, total, unlisted, notices };
+  return { files, total, unlisted, notes };
 }
 
 export async function runMigrate(args, io) {
   const rules = compileRules(JSON.parse(fs.readFileSync(args.rules ?? DEFAULT_RULES, "utf8")));
   const paths = args.positional.length ? args.positional : ["."];
-  const { files, total, unlisted, notices } = plan(paths, rules, { prefixAll: args.prefixAll });
+  const { files, total, unlisted, notes } = plan(paths, rules, { prefixAll: args.prefixAll });
 
   const rel = (f) => path.relative(process.cwd(), f) || f;
   for (const f of files) io.out(`${rel(f.file)}: ${fmt(f.counts, KIND_LABEL)}`);
@@ -84,7 +85,13 @@ export async function runMigrate(args, io) {
     io.out(`목록에 없어 그대로 둔 ui- 이름 ${unlisted.size}개(앱이 따로 지은 이름일 수 있다): ${names}`);
     io.out("  모두 바꾸려면 --prefix-all");
   }
-  if (notices.size) io.out(`확인할 곳(바꾸지 않았다): ${fmt(notices, NOTICE_LABEL)}`);
+  for (const [kind, items] of [...notes].sort(([a], [b]) => (a < b ? -1 : 1))) {
+    const total = [...items.values()].reduce((n, w) => n + w.length, 0);
+    io.out(`바꾸지 않고 알림 - ${kind} ${total}곳(직접 본다):`);
+    for (const [what, where] of [...items].sort(([a], [b]) => (a < b ? -1 : 1))) {
+      io.out(`  ${what}  ${where.slice(0, 3).map((w) => path.relative(process.cwd(), w.replace(/×\d+$/, "")) + w.match(/×\d+$/)[0]).join(", ")}${where.length > 3 ? ` 외 ${where.length - 3}곳` : ""}`);
+    }
+  }
 
   if (files.length === 0) return 0;
   if (args.dryRun) {

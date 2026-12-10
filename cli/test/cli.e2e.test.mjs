@@ -10,7 +10,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { PACKAGE_ROOT } from "../paths.mjs";
-import { latestTag, layerNameFor } from "../source.mjs";
+import { latestTag, layerNameOf } from "../source.mjs";
 import { parseParts, resolve } from "../parts.mjs";
 
 const BIN = path.join(PACKAGE_ROOT, "bin", "cherrie.mjs");
@@ -92,11 +92,10 @@ describe("부품 차례", () => {
       delete process.env.CHERRIE_DEFAULT_TAG;
     }
   });
-  it("층 이름은 판을 따른다: 0.1 은 armatura, 0.2 부터 cherrie", () => {
-    assert.equal(layerNameFor([0, 1]), "armatura");
-    assert.equal(layerNameFor([0, 2]), "cherrie");
-    assert.equal(layerNameFor([0, 3]), "cherrie");
-    assert.equal(layerNameFor([1, 0]), "cherrie");
+  it("층 이름은 받은 tokens.css 가 정한다", () => {
+    assert.equal(layerNameOf("/* x */\n@layer armatura {\n"), "armatura");
+    assert.equal(layerNameOf("@layer cherrie {\n.a{}"), "cherrie");
+    assert.throws(() => layerNameOf(":root{}"), /@layer 이름/);
   });
 });
 
@@ -257,8 +256,7 @@ describe("옛 판(0.1) 기록과 섞일 때", () => {
   it("받는 판이 0.1 이면 부품 CSS 를 @layer armatura 로 감싼다(가짜 저장소 폴더로)", () => {
     const src = mkTmp();
     const put = (rel, text) => { fs.mkdirSync(path.dirname(path.join(src, rel)), { recursive: true }); fs.writeFileSync(path.join(src, rel), text); };
-    put("VERSION", "0.1\n");
-    put("tokens.css", ":root{--text:#000}\n");
+    put("tokens.css", "@layer armatura {\n:root{--text:#000}\n}\n");
     put("src/css/00-base.css", ".base{}\n");
     put("src/css/x.css", ".x{}\n");
     put("src/js/00-core.js", "core()\n");

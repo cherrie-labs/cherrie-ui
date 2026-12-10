@@ -77,19 +77,9 @@ export async function latestTag() {
   throw new CliError("가장 새 판을 알아내지 못했다. --tag v0.2.N 으로 판을 준다");
 }
 
-/** 판 (주, 부). local 이면 저장소 VERSION 파일을 읽는다 */
-export async function versionOf(src) {
-  if (src.tag === LOCAL_TAG) {
-    const v = (await textOf(src, "VERSION")).trim();
-    const m = /^(\d+)\.(\d+)/.exec(v);
-    if (!m) throw new CliError(`VERSION 을 읽지 못했다: ${v}`);
-    return [Number(m[1]), Number(m[2])];
-  }
-  const m = /^v(\d+)\.(\d+)\./.exec(src.tag);
-  return [Number(m[1]), Number(m[2])];
-}
-
-/** 부품 CSS 를 감쌀 층 이름. 0.1 판은 armatura, 0.2 부터 cherrie 다. 옛 판 파일과 섞여도 그 판의 이름을 쓴다. */
-export function layerNameFor([major, minor]) {
-  return major === 0 && minor < 2 ? "armatura" : "cherrie";
+/** 부품 CSS 를 감쌀 층 이름. 받은 판의 tokens.css 가 `@layer <이름> {` 줄로 정한다(0.1 은 armatura, 0.2 는 cherrie). 옛 판 파일과 섞여도 그 판의 이름을 쓴다. */
+export function layerNameOf(tokensCss) {
+  const m = /^@layer ([A-Za-z][A-Za-z0-9_-]*) *\{/m.exec(tokensCss);
+  if (!m) throw new CliError("받은 tokens.css 에서 @layer 이름을 읽지 못했다");
+  return m[1];
 }

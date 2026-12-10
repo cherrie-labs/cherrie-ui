@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { CliError } from "./errors.mjs";
 import { parseParts, resolve } from "./parts.mjs";
-import { LOCAL_TAG, TAG_RE, latestTag, layerNameFor, openSource, textOf, versionOf } from "./source.mjs";
+import { LOCAL_TAG, TAG_RE, latestTag, layerNameOf, openSource, textOf } from "./source.mjs";
 
 export const DEFAULT_DIR = "cherrie";
 const STATE = "cherrie.json";
@@ -64,7 +64,7 @@ export async function build({ src, min, components, icons }) {
   if (unknown.length) throw new CliError(`없는 부품: ${unknown.join(" ")}(이름은 cherrie list)`);
   if (unknownIcons.length) throw new CliError(`없는 아이콘: ${unknownIcons.join(" ")}(이름은 문서 사이트 기초 > 아이콘)`);
 
-  const layer = layerNameFor(await versionOf(src));
+  let layer = null;
   let css = "";
   let js = "";
   const addCss = async (rel, label) => { css += label ?? ""; css += (await textOf(src, rel)) + "\n"; };
@@ -74,6 +74,7 @@ export async function build({ src, min, components, icons }) {
     await addCss("dist/parts/tokens.min.css");
   } else {
     await addCss("tokens.css");
+    layer = layerNameOf(css);
     css += `\n@layer ${layer} {\n\n`;
   }
   for (const { kind, file } of ops) {
