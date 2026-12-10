@@ -1,0 +1,72 @@
+{
+  "component": "HoverCard",
+  "headless": "hover-card",
+  "parts": {
+    "root": {
+      "name": "Anchor",
+      "tag": "span",
+      "class": "cherrie-hover-card-anchor",
+      "note": "트리거와 카드를 감싸는 기준 상자"
+    },
+    "trigger": {
+      "name": "Trigger",
+      "in": "root",
+      "states": [
+        "aria-expanded"
+      ],
+      "note": "링크·아바타. 모양은 Link·Avatar 를 작성자가 고른다"
+    },
+    "card": {
+      "name": "Content",
+      "tag": "span",
+      "class": "cherrie-hover-card",
+      "in": "root",
+      "states": [
+        ":popover-open"
+      ]
+    },
+    "head": {
+      "name": "Header",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-hover-card__head",
+      "in": "card"
+    },
+    "who": {
+      "name": "Who",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-hover-card__who",
+      "in": "head"
+    },
+    "name": {
+      "name": "Name",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-hover-card__name",
+      "in": "who"
+    },
+    "meta": {
+      "name": "Meta",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-hover-card__meta",
+      "in": "who"
+    },
+    "body": {
+      "name": "Body",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-hover-card__body",
+      "in": "card"
+    },
+    "footer": {
+      "name": "Footer",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-hover-card__foot",
+      "in": "card"
+    }
+  },
+  "iconSlots": []
+}

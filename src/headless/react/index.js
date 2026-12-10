@@ -51,7 +51,7 @@ const EVENT_PROP = {
   focusin: "onFocus", focusout: "onBlur", input: "onChange",
   // 입력 부품 묶음(0.2 7단계 input)에서 더함. change 는 React 의 onChange(input)와 겹치므로 아래 NATIVE_EVENTS 로 요소에 직접 단다
   paste: "onPaste", submit: "onSubmit", pointerup: "onPointerUp", pointermove: "onPointerMove", pointerover: "onPointerOver",
-  pointerleave: "onPointerLeave", pointercancel: "onPointerCancel", dragenter: "onDragEnter", dragover: "onDragOver",
+  pointerenter: "onPointerEnter", pointerleave: "onPointerLeave", pointercancel: "onPointerCancel", dragenter: "onDragEnter", dragover: "onDragOver",
   dragleave: "onDragLeave", drop: "onDrop", compositionstart: "onCompositionStart", compositionend: "onCompositionEnd",
   // 7단계 묶음 A(오른쪽 단추 메뉴)
   contextmenu: "onContextMenu"
@@ -109,10 +109,12 @@ function neutral(e) {
     keyCode: n.keyCode,
     shiftKey: !!n.shiftKey,
     button: n.button,
-    // 7단계 묶음 A(오른쪽 단추 메뉴): 누른 자리와 도구
+    // 7단계 묶음 A(오른쪽 단추 메뉴): 누른 자리와 도구. 하단 시트 끌기(7단계 float)는 pointerId·timeStamp 도 읽는다
     clientX: n.clientX,
     clientY: n.clientY,
     pointerType: n.pointerType,
+    pointerId: n.pointerId,
+    timeStamp: n.timeStamp,
     get defaultPrevented() { return !!e.defaultPrevented; },
     preventDefault() { e.preventDefault(); },
     stopPropagation() { e.stopPropagation(); },

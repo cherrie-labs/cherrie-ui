@@ -14,6 +14,7 @@
    옛 src/js/filter-bar.js 와 같은 걸음이다. */
 
 import { createMachine, flag, ariaBool, ref, bundle, idFor, iconSlot } from "./machine.js";
+import { bottomSheet } from "./bottom-sheet.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
@@ -77,6 +78,8 @@ export const filterBar = {
     sheetFound: { part: "sheet", attr: "data-cherrie", present: true, default: false },
     sheetMade: { part: "sheet", attr: "data-filter-bar-sheet", present: true, default: false }
   },
+  // 만든 시트(data-cherrie="bottom-sheet")의 여닫기·끌기·높이 단계는 BottomSheet 부품이 맡는다. React·Vue 연결 층은 이 목록으로 그 시트에 붙인다
+  nested: [bottomSheet],
   create: init => createFilterBar(init)
 };
 
@@ -264,18 +267,23 @@ export function createFilterBar(init) {
       case "toggle": {
         if (!on) return null;
         const n = count(s);
-        return bundle({
-          type: "button",
-          "aria-haspopup": "dialog",
-          "aria-controls": sid,
-          "aria-pressed": ariaBool(n > 0),
-          "data-pressed": flag(n > 0),
-          // 바닥 시트 부품이 이 단추의 click 을 받아 시트를 연다. 코어의 처리기가 먼저 묶음을 옮긴다
-          "data-cherrie-open": sid,
-          "data-cherrie-part": "toggle"
-        }, {
-          click: (_ev, info) => send({ type: "toggle-click", items: info.items && info.items.group })
-        });
+        return {
+          ...bundle({
+            type: "button",
+            "aria-haspopup": "dialog",
+            "aria-controls": sid,
+            "aria-pressed": ariaBool(n > 0),
+            "data-pressed": flag(n > 0),
+            // 바닥 시트 부품이 이 단추의 click 을 받아 시트를 연다(첫 초점을 그때 바로 준다)
+            "data-cherrie-open": sid,
+            "data-cherrie-part": "toggle"
+          }, {
+            click: (_ev, info) => send({ type: "toggle-click", items: info.items && info.items.group })
+          }),
+          // 묶음을 시트 몸으로 먼저 옮겨야 시트의 첫 초점이 첫 거르기 조작부로 간다. 잡기 단계에서 들어 바닥 시트 부품의 듣개보다
+          // 먼저 돈다(React 는 뿌리 그릇에서 위임받으므로 잡기 단계가 아니면 단추에 직접 단 바닥 시트 듣개가 먼저 돈다)
+          capture: ["click"]
+        };
       }
       case "sheet": {
         if (!on) return null;
@@ -316,18 +324,18 @@ export function createFilterBar(init) {
     if (part !== "sheet" || s.author) return undefined;
     return [{
       // 판의 tabindex·손잡이 이름은 바닥 시트 부품이 비어 있으면 채우는 값과 같다
-      tag: "section", key: "panel", attrs: { tabindex: "-1", "data-cherrie-part": "sheet-panel" },
+      tag: "section", key: "panel", attrs: { tabindex: "-1", "data-cherrie-part": "panel" },
       children: [
-        { tag: "button", key: "grabber", attrs: { type: "button", "aria-label": "시트 높이 바꾸기", "data-cherrie-part": "sheet-grabber" } },
+        { tag: "button", key: "grabber", attrs: { type: "button", "aria-label": "시트 높이 바꾸기", "data-cherrie-part": "grabber" } },
         {
-          tag: "div", key: "head", attrs: { "data-cherrie-part": "sheet-head" },
+          tag: "div", key: "head", attrs: { "data-cherrie-part": "head" },
           children: [
             { tag: "h2", key: "title", attrs: { id: tid, "data-cherrie-part": "sheet-title" }, children: ["필터"] },
-            { tag: "button", key: "close", attrs: { type: "button", "aria-label": "닫기", "data-cherrie-close": true, "data-cherrie-part": "sheet-close" }, children: [iconSlot("x")] }
+            { tag: "button", key: "close", attrs: { type: "button", "aria-label": "닫기", "data-cherrie-close": true, "data-cherrie-part": "close" }, children: [iconSlot("x")] }
           ]
         },
         // 몸의 내용은 옮겨 온 묶음이다. 코어가 그리지 않는다(children 없음)
-        { tag: "div", key: "body", attrs: { id: bid, "data-cherrie-part": "sheet-body" } },
+        { tag: "div", key: "body", attrs: { id: bid, "data-cherrie-part": "body" } },
         {
           tag: "div", key: "foot", attrs: { "data-cherrie-part": "sheet-foot" },
           children: [{

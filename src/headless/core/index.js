@@ -76,6 +76,27 @@ import { upload } from "./upload.js";
 export { calendar, dateInput, dateRangeInput, datetimeInput, timeInput, numberInput, otpInput, tagInput, slider, fieldValidate, formLayout, upload };
 specs.push(calendar, dateInput, dateRangeInput, datetimeInput, timeInput, numberInput, otpInput, tagInput, slider, fieldValidate, formLayout, upload);
 
+/* 7단계 묶음 B(float): 떠 있는 층·알림 */
+import { popover } from "./popover.js";
+import { tooltip } from "./tooltip.js";
+import { hoverCard } from "./hover-card.js";
+import { banner } from "./banner.js";
+import { toast } from "./toast.js";
+import { inlineConfirm } from "./inline-confirm.js";
+import { copyButton } from "./copy-button.js";
+export { popover, tooltip, hoverCard, banner, toast, inlineConfirm, copyButton, copyButton as copy };
+specs.push(popover, tooltip, hoverCard, banner, toast, inlineConfirm, copyButton);
+
+/* 7단계 묶음 B(float): 하단 시트(Dialog 기계 위에 높이 단계와 끌기) */
+import { bottomSheet } from "./bottom-sheet.js";
+export { bottomSheet };
+specs.push(bottomSheet);
+
+/* 7단계 묶음 B(float): 넘침 목록(measure·observe 로 한 줄에 들어갈 개수를 정한다) */
+import { overflowList } from "./overflow-list.js";
+export { overflowList };
+specs.push(overflowList);
+
 /* 7단계 FilterBar: 좁은 폭에서 거르기 묶음을 바닥 시트로 접는 도구 줄 */
 import { filterBar } from "./filter-bar.js";
 export { filterBar };

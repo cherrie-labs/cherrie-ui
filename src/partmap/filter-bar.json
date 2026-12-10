@@ -22,13 +22,13 @@
     "sheet": { "name": "Sheet", "class": "cherrie-bottom-sheet cherrie-bottom-sheet--adaptive cherrie-filter-bar__sheet", "in": "root",
       "states": ["open"],
       "note": "「필터」 바닥 시트(<dialog data-cherrie=\"bottom-sheet\">). data-sheet 가 가리키는 시트가 없으면 헤드리스가 문서 body 끝에 만든다(React 는 CherrieRoot 층 그릇이나 바 부모 끝, Vue 는 body 로 포털). 접은 묶음이 몸으로 옮겨 온다" },
-    "sheet-panel": { "vnode": true, "class": "cherrie-bottom-sheet__panel", "in": "sheet" },
-    "sheet-grabber": { "vnode": true, "class": "cherrie-bottom-sheet__grabber", "in": "sheet-panel" },
-    "sheet-head": { "vnode": true, "class": "cherrie-bottom-sheet__head", "in": "sheet-panel" },
-    "sheet-title": { "vnode": true, "class": "cherrie-bottom-sheet__title", "in": "sheet-head" },
-    "sheet-close": { "vnode": true, "class": "cherrie-bottom-sheet__close", "in": "sheet-head" },
-    "sheet-body": { "vnode": true, "class": "cherrie-bottom-sheet__body", "in": "sheet-panel" },
-    "sheet-foot": { "vnode": true, "class": "cherrie-bottom-sheet__foot", "in": "sheet-panel" },
+    "panel": { "vnode": true, "class": "cherrie-bottom-sheet__panel", "in": "sheet" },
+    "grabber": { "vnode": true, "class": "cherrie-bottom-sheet__grabber", "in": "panel" },
+    "head": { "vnode": true, "class": "cherrie-bottom-sheet__head", "in": "panel" },
+    "sheet-title": { "vnode": true, "class": "cherrie-bottom-sheet__title", "in": "head" },
+    "close": { "vnode": true, "class": "cherrie-bottom-sheet__close", "in": "head" },
+    "body": { "vnode": true, "class": "cherrie-bottom-sheet__body", "in": "panel" },
+    "sheet-foot": { "vnode": true, "class": "cherrie-bottom-sheet__foot", "in": "panel" },
     "sheet-actions": { "vnode": true, "class": "cherrie-filter-bar__sheet-actions", "in": "sheet-foot" },
     "sheet-reset": { "vnode": true, "class": "cherrie-btn cherrie-btn--secondary", "in": "sheet-actions" },
     "sheet-done": { "vnode": true, "class": "cherrie-btn cherrie-btn--primary", "in": "sheet-actions" },
@@ -37,6 +37,6 @@
   },
   "iconSlots": [
     { "part": "toggle", "icon": "funnel" },
-    { "part": "sheet-close", "icon": "x" }
+    { "part": "close", "icon": "x" }
   ]
 }

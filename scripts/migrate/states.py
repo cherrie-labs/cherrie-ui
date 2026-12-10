@@ -48,6 +48,7 @@ class StateRules:
         self.notify = {n["pattern"]: n["reason"] for n in spec["notify"]}
         self.state_left = re.compile(r"(?<![\w-])data-state" + NAME_TAIL)
         self.loading_left = re.compile(r"(?<![\w-])data-loading" + NAME_TAIL)
+        self.tooltip_side = re.compile(r"(?<![\w-])cherrie-tooltip--(?:bottom|start|end)(?![\w-])")
 
 
 def convert_states(text, rules):
@@ -91,6 +92,9 @@ def notices(text, rules):
     n = len(rules.open_value.findall(text))
     if n:
         found["data-open-value"] = n
+    n = len(rules.tooltip_side.findall(text))
+    if n:
+        found["tooltip-side-class"] = n
     for m in DIALOG.finditer(text):
         if "btn--danger" in m.group(0) and "alertdialog" not in m.group(0):
             found["alertdialog-missing"] += 1
