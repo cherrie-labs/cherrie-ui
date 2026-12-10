@@ -1,7 +1,8 @@
 /* TagInput 의 제안 목록 상자 — 입력 칸(role=combobox)에 붙는 role=listbox 의 보기 계산과 그리기. DOM 을 모른다.
    옛 공용 목록 상자(src/js/03-listbox.js)의 행동 가운데 TagInput 이 쓰는 것만 옮겼다(고른 표시·만들기 행·불러오는 중 없음).
    Combobox 코어(core/combobox.js)의 옵션 그리기와 같은 부위 이름(option·option-label·hit·option-check·status·group)을 쓴다.
-   두 부품이 이 모듈을 함께 쓸지는 정하지 않았다(7단계 input 보고의 결정 거리). 지금은 TagInput 묶음 안에만 둔다. */
+   할 일(정해짐): 묶음 A(PR #107, 브랜치 cherrie/port-list)의 공용 core/listbox.js 가 병합되면 다시 얹고 이 모듈을 그것으로 합친다.
+   그때까지만 TagInput 묶음 안에 둔다. */
 
 import { ariaBool, flag, iconSlot } from "./machine.js";
 import { filterOptions, splitHit } from "./text.js";
