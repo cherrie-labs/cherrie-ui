@@ -34,6 +34,17 @@ try {
     if (!only || only.includes(component)) results.push(await compare(component, scenario));
   }
 
+  // 양성 대조: 대응표에서 부위 하나의 클래스를 지우면 견주기가 실패해야 한다(클래스 자국이 동어반복이 아님을 보인다)
+  const control = [];
+  for (const [component, drop, n] of [['Combobox', 'combobox.option', 2], ['MultiSelect', 'multi-select.tag', 3]]) {
+    if (only && !only.includes(component)) continue;
+    const r = await compare(component, SCENARIOS[component].slice(0, n).map(([l, a, o = {}]) => [l, a, { ...o, shot: false }]), { after: `/components/${component}/headless.html?drop=${drop}` });
+    const caught = r.diffs.some(d => d.step === '끝');
+    control.push(`${drop}: ${caught ? '잡음' : '못 잡음'}`);
+    assert.ok(caught, `양성 대조: 대응표에서 ${drop} 의 클래스를 지웠는데 견주기가 못 잡는다`);
+  }
+  if (control.length) console.log(`PASS: 양성 대조 — 대응표 부위 클래스를 지우면 클래스 자국 견주기가 실패한다(${control.join(', ')})`);
+
   // 클래스 없는 맨 쪽
   const bare = await open('/tools/headless/bare.html');
   const p = bare.page;
