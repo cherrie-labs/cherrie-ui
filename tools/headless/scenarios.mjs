@@ -62,7 +62,17 @@ export function observe() {
     // 복사 단추 이름: 복사한 동안에도 작성자 이름 그대로다(「복사했습니다.」는 알림 칸만 읽는다)
     copyNames: [...document.querySelectorAll('[data-cherrie~="metadata-list"] [data-copy]')].map(b => b.getAttribute('aria-label')),
     copyLive: [...document.querySelectorAll('[data-cherrie~="metadata-list"] + [role="status"]')].map(l => l.textContent),
-    clip: document.body.dataset.clip || null
+    clip: document.body.dataset.clip || null,
+    // CodeBlock: 접힘, 복사 단추(표시·글자), 펼치기 단추(aria-expanded·글자), 알림 칸, 고른 글자 길이
+    codeBlocks: [...document.querySelectorAll('[data-cherrie~="code-block"]')].map(r => {
+      const q = n => r.querySelector(`[data-cherrie-part="${n}"]`);
+      const copy = q('copy'), expand = q('expand'), status = q('status');
+      return [r.hasAttribute('data-collapsible'), r.hasAttribute('data-collapsed'),
+        copy ? `${copy.hasAttribute('data-copied')}:${copy.textContent.trim()}` : '-',
+        expand ? `${expand.getAttribute('aria-expanded')}:${expand.textContent.trim()}` : '-',
+        status ? status.textContent : '-'].join('|');
+    }),
+    selected: String(getSelection()).length
   };
 }
 
@@ -316,6 +326,24 @@ Object.assign(SCENARIOS, {
     ['복사한 글자', async p => p.evaluate(async () => { document.body.dataset.clip = await navigator.clipboard.readText(); }), { wait: 50  }],
     ['1.5초 뒤 단추가 돌아온다', () => {}, { wait: 1600 }],
     ['키보드로 다시 누르기', async p => { await p.focus('#order-meta [data-copy]'); await p.keyboard.press('Enter'); }, { wait: 200  }]
+  ],
+  CodeBlock: [
+    ['처음: 긴 코드는 접힌 채', () => {}, { shot: true }],
+    ['클립보드를 못 쓰면 코드를 골라 두고 직접 복사하라고 알린다', click('[data-cherrie="code-block"] [data-cherrie-part="copy"]'), { wait: 200 }],
+    ['1.5초 뒤 단추 글자가 돌아온다', () => {}, { wait: 1600 }],
+    ['클립보드 권한을 주고 누르면 「복사했습니다」', async p => {
+      await p.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+      await p.evaluate(() => getSelection().removeAllRanges());
+      await p.click('[data-cherrie="code-block"] [data-cherrie-part="copy"]');
+    }, { wait: 200, shot: true }],
+    ['복사한 글자(원문 그대로)', async p => p.evaluate(async () => { document.body.dataset.clip = await navigator.clipboard.readText(); }), { wait: 50 }],
+    ['diff 블록 복사: 기호가 붙은 원문', async p => {
+      await p.click('[data-cherrie="code-block"][data-diff] [data-cherrie-part="copy"]');
+      await p.waitForTimeout(200);
+      await p.evaluate(async () => { document.body.dataset.clip = await navigator.clipboard.readText(); });
+    }, { wait: 50 }],
+    ['펼치기', click('[data-cherrie="code-block"][data-max-height] [data-cherrie-part="expand"]'), { wait: 300, shot: true }],
+    ['키보드로 접기', async p => { await p.focus('[data-cherrie="code-block"][data-max-height] [data-cherrie-part="expand"]'); await p.keyboard.press('Enter'); }, { wait: 300 }]
   ],
   Timer: [
     ['처음: 거꾸로 세기 01:10, 자동 시작한 타이머', () => {}, { shot: true }],

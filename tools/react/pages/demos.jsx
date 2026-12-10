@@ -370,3 +370,5 @@ export const demos = { Dialog: DialogDemo, Drawer: DrawerDemoFlat, Menu: MenuDem
 // data 묶음(7단계)
 import { dataDemos } from './demos-data.jsx';
 Object.assign(demos, dataDemos({ useApiFor }));
+import { codeDemos } from './demos-code.jsx';
+Object.assign(demos, codeDemos);

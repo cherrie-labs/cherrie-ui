@@ -1,0 +1,102 @@
+/* CodeBlock — 복사와 펼치기. DOM 을 모른다.
+   줄 나누기·칠하기·머리줄 만들기·펼칠 만큼 긴지 재기는 디자인 층(그리기)이 맡는다. 그리기가 단 부위 이름으로 조작부를 찾는다:
+   copy(복사 단추)·copy-label(단추 글자)·status(알림 칸)·expand(펼치기 단추)·expand-label(그 글자). 코드 칸은 네이티브 pre 다.
+   복사: 코드 칸의 글자(effect clipboard 의 from)를 1초 안에 쓴다. 되면 단추에 data-copied, 글자 「복사했습니다」, 알림 「코드를 복사했습니다.」.
+   안 되면 코드 칸 글자를 골라 두고(select-text) 「선택했습니다」와 직접 복사하라는 알림. 1.5초 뒤 되돌린다.
+   펼치기: 그리기가 data-collapsible 을 달면(최대 높이를 넘을 때) 접힌 채(data-collapsed)로 시작하고, 단추가 aria-expanded 와 글자를 바꾼다.
+   옛 스크립트와 다른 점: 복사할 글자를 원문 대신 코드 칸의 보이는 글자(innerText)에서 읽는다. diff 의 기호 칸이 앞에 붙은 줄도 원문과 같다. */
+
+import { createMachine, flag, bundle } from "./machine.js";
+
+/** @typedef {import("./contract").ComponentSpec} ComponentSpec */
+
+const RESTORE_MS = 1500;
+const CLIP_TIMEOUT = 1000;
+const MSG = {
+  ok: "코드를 복사했습니다.",
+  fail: "복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요."
+};
+
+/** @type {ComponentSpec} */
+export const codeBlock = {
+  name: "code-block",
+  parts: {
+    root: { find: [{ self: true }] },
+    code: { find: [{ native: "pre" }], tag: "pre" },
+    copy: { find: [{ part: true }], tag: "button" },
+    "copy-label": { find: [{ part: true }], tag: "span" },
+    status: { find: [{ part: true }], tag: "span" },
+    expand: { find: [{ part: true }], tag: "button" },
+    "expand-label": { find: [{ part: true }], tag: "span" }
+  },
+  options: {
+    // 그리기가 펼칠 만큼 길다고 잰 표시
+    collapsible: { attr: "data-collapsible", present: true }
+  },
+  create: init => createCodeBlock(init)
+};
+
+/** @param {import("./contract").MachineInit} init */
+function createCodeBlock(init) {
+  const initial = { collapsible: !!init.options.collapsible, open: false, copied: false, label: "복사", status: "" };
+
+  function restore(s, fx) {
+    fx.push({ type: "cancel-timer", id: "restore" });
+    fx.push({ type: "timer", id: "restore", ms: RESTORE_MS, then: { type: "restore" } });
+    return s;
+  }
+
+  function transition(s, e, fx) {
+    switch (e.type) {
+      case "copy":
+        fx.push({ type: "clipboard", from: { $part: "code" }, timeout: CLIP_TIMEOUT, then: { type: "copied" }, otherwise: { type: "copy-failed" } });
+        return s;
+      case "copied":
+        return restore({ ...s, copied: true, label: "복사했습니다", status: MSG.ok }, fx);
+      case "copy-failed":
+        fx.push({ type: "select-text", target: { $part: "code" } });
+        return restore({ ...s, label: "선택했습니다", status: MSG.fail }, fx);
+      case "restore":
+        return { ...s, copied: false, label: "복사", status: "" };
+      case "toggle":
+        return { ...s, open: !s.open };
+      case "$options": {
+        const collapsible = !!(/** @type {any} */ (e.options).collapsible);
+        return collapsible === s.collapsible ? s : { ...s, collapsible };
+      }
+      default:
+        return s;
+    }
+  }
+
+  function props(s, part, _key, send) {
+    switch (part) {
+      case "root":
+        return bundle({ "data-collapsed": flag(s.collapsible && !s.open) });
+      case "copy":
+        return bundle({ "data-copied": flag(s.copied) }, { click: () => send({ type: "copy" }) });
+      case "expand":
+        return bundle({ "aria-expanded": s.open ? "true" : "false" }, { click: () => send({ type: "toggle" }) });
+      default:
+        return bundle();
+    }
+  }
+
+  function children(s, part) {
+    if (part === "copy-label") return [s.label];
+    if (part === "status") return s.status ? [s.status] : [];
+    if (part === "expand-label") return [s.open ? "접기" : "펼치기"];
+    return undefined;
+  }
+
+  return createMachine({
+    initial,
+    transition,
+    props,
+    children,
+    api: send => ({
+      copy: () => send({ type: "copy" }),
+      toggle: () => send({ type: "toggle" })
+    })
+  });
+}

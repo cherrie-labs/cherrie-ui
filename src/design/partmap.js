@@ -1,6 +1,135 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/*.json. 다시 만들기: node scripts/gen/build.mjs */
 /** 헤드리스 부품 이름 → 부위 대응표 */
 export const partmap = {
+  "code-block": {
+    "component": "CodeBlock",
+    "headless": "code-block",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "tag": "figure",
+        "class": "cherrie-code-block",
+        "states": [
+          "data-collapsed",
+          "data-collapsible"
+        ],
+        "variants": {
+          "numbered": {
+            "true": "cherrie-code-block--numbered"
+          },
+          "wrapLines": {
+            "true": "cherrie-code-block--wrap"
+          }
+        },
+        "note": "줄 나누기·칠하기·머리줄·펼칠 만큼 긴지 재기는 디자인 층(그리기)이 맡는다. 헤드리스는 복사와 펼치기만 한다"
+      },
+      "head": {
+        "name": "Head",
+        "design": true,
+        "tag": "figcaption",
+        "class": "cherrie-code-block__head",
+        "in": "root"
+      },
+      "file": {
+        "name": "File",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-code-block__file",
+        "in": "head"
+      },
+      "lang": {
+        "name": "Lang",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-code-block__lang",
+        "in": "head"
+      },
+      "copy": {
+        "name": "Copy",
+        "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-code-block__copy",
+        "in": "head",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "data-copied"
+        ]
+      },
+      "copyIcon": {
+        "name": "CopyIcon",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-code-block__copy-icon",
+        "in": "copy"
+      },
+      "copy-label": {
+        "name": "CopyLabel",
+        "class": "cherrie-code-block__copy-label",
+        "in": "copy",
+        "note": "「복사」·「복사했습니다」·「선택했습니다」. 글자는 헤드리스가 쓴다"
+      },
+      "body": {
+        "name": "Body",
+        "design": true,
+        "class": "cherrie-code-block__body",
+        "in": "root"
+      },
+      "code": {
+        "name": "Code",
+        "class": null,
+        "in": "body",
+        "note": "pre. 복사는 이 칸의 보이는 글자를 쓴다"
+      },
+      "line": {
+        "name": "Line",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-code-block__line",
+        "in": "code",
+        "note": "줄 하나. data-diff(add·del·ctx·hunk)·data-hl(강조). 줄 나누기는 src/design/code-lines.js"
+      },
+      "sign": {
+        "name": "Sign",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-code-block__sign",
+        "in": "line",
+        "note": "diff 줄 앞 기호(+·-). aria-hidden"
+      },
+      "status": {
+        "name": "Status",
+        "class": "cherrie-code-block__status",
+        "in": "root",
+        "props": {
+          "role": "status"
+        }
+      },
+      "more": {
+        "name": "More",
+        "design": true,
+        "class": "cherrie-code-block__more",
+        "in": "root"
+      },
+      "expand": {
+        "name": "Expand",
+        "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm",
+        "in": "more",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "aria-expanded"
+        ]
+      },
+      "expand-label": {
+        "name": "ExpandLabel",
+        "class": null,
+        "in": "expand",
+        "note": "「펼치기」·「접기」. 글자는 헤드리스가 쓴다"
+      }
+    },
+    "iconSlots": []
+  },
   "combobox": {
     "component": "Combobox",
     "headless": "combobox",

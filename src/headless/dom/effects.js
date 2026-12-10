@@ -21,12 +21,20 @@ const EXIT_FALLBACK_MS = 600;
 export function createEffectRunner(io) {
   const timers = new Map();
   const exits = new Set();
+  /** observe-overflow 의 id → 끊는 함수 */
+  const watches = new Map();
   let dead = false;
 
+  /** 부위 이름표로 찾는 선택자. 연결 층과 디자인 그리기가 다는 data-cherrie-part 를 본다 */
+  const partSel = name => `[data-cherrie-part="${String(name).replace(/["\\]/g, "\\$&")}"]`;
   /** @returns {any} */
   const one = r => {
     const v = r ? io.resolve(r) : null;
-    return Array.isArray(v) ? v[0] || null : v || null;
+    let el = Array.isArray(v) ? v[0] || null : v || null;
+    // closest: 그 요소를 품은 가장 가까운 부위(메시지 안 단추 → 메시지). inner: 그 안의 부위(없으면 그대로)
+    if (el && r.closest) el = el.closest(partSel(r.closest));
+    if (el && r.inner) el = el.querySelector(partSel(r.inner)) || el;
+    return el;
   };
   /** @returns {any[]} */
   const all = r => {
@@ -73,6 +81,11 @@ export function createEffectRunner(io) {
     if (top + p.height > (win ? win.innerHeight : Infinity) && r.top - p.height - 4 > 0) top = r.top - p.height - 4;
     pop.style.top = `${top}px`;
     pop.style.left = `${Math.max(8, Math.min(r.left, vw - p.width - 8))}px`;
+  }
+
+  function stopWatch(id) {
+    const off = watches.get(id);
+    if (off) { off(); watches.delete(id); }
   }
 
   /** @param {Effect} fx */
@@ -160,7 +173,10 @@ export function createEffectRunner(io) {
         if (!el) { send(fx.then); return; }
         const detail = {};
         Object.entries(fx.detail || {}).forEach(([k, v]) => {
-          detail[k] = v && typeof v === "object" && "$part" in v ? one(/** @type {Ref} */ (v)) : v;
+          if (!(v && typeof v === "object" && "$part" in v)) { detail[k] = v; return; }
+          const target = one(/** @type {Ref} */ (v));
+          // text: 요소 대신 그 보이는 글자(innerText)
+          detail[k] = /** @type {any} */ (v).text ? (target ? target.innerText ?? target.textContent : "") : target;
         });
         const init = { bubbles: true, cancelable: !!fx.cancelable };
         const ev = fx.native ? new Event(fx.name, init) : new CustomEvent(fx.name, { ...init, detail });
@@ -177,11 +193,82 @@ export function createEffectRunner(io) {
         // 글자를 클립보드에 쓴다. 성공하면 then, 못 하면(클립보드 없음·거절·timeout ms 안에 답이 없음) otherwise
         const nav = /** @type {any} */ (globalThis).navigator;
         if (!nav || !nav.clipboard || typeof nav.clipboard.writeText !== "function") { send(fx.otherwise); return; }
-        const write = nav.clipboard.writeText(fx.text);
+        // from 이 있으면 그 요소의 보이는 글자(innerText: 블록으로 나눈 줄이 줄바꿈이 된다)를 쓴다
+        const src = fx.from ? one(fx.from) : null;
+        if (fx.from && !src) { send(fx.otherwise); return; }
+        const write = nav.clipboard.writeText(src ? (/** @type {any} */ (src).innerText ?? src.textContent ?? "") : fx.text);
         const wait = fx.timeout ? Promise.race([write, new Promise((_, no) => { setTimeout(() => no(new Error("timeout")), fx.timeout); })]) : write;
         wait.then(() => send(fx.then), () => send(fx.otherwise));
         return;
       }
+      case "select-text": {
+        // 요소의 글자를 모두 고른다(복사를 못 했을 때 직접 복사하게)
+        const el = one(fx.target);
+        const doc = el && el.ownerDocument;
+        const sel = doc && doc.defaultView && doc.defaultView.getSelection();
+        if (!el || !sel) return;
+        const r = doc.createRange();
+        r.selectNodeContents(el);
+        sel.removeAllRanges();
+        sel.addRange(r);
+        return;
+      }
+      case "fill": {
+        // 입력 칸에 글을 넣고 input 이벤트를 내고 초점을 준다(그 칸을 맡은 부품이 input 으로 값을 받는다)
+        const el = one(fx.target);
+        if (!el) return;
+        el.value = fx.value;
+        el.dispatchEvent(new (viewOf(el).Event)("input", { bubbles: true }));
+        el.focus();
+        return;
+      }
+      case "request-submit": {
+        const el = one(fx.target);
+        if (el && typeof el.requestSubmit === "function") el.requestSubmit();
+        return;
+      }
+      case "autosize": {
+        // 글 칸 높이를 글에 맞춘다(한 번 auto 로 줄였다가 scrollHeight 로)
+        const el = one(fx.target);
+        if (!el) return;
+        el.style.height = "auto";
+        el.style.height = `${el.scrollHeight}px`;
+        return;
+      }
+      case "scroll-end": {
+        // 끝(맨 아래)으로 넘긴다. smooth 면 부드럽게, 움직임 줄이기면 바로
+        const el = one(fx.target);
+        if (!el) return;
+        el.scrollTo({ top: el.scrollHeight, behavior: fx.smooth && !reducedMotion(el) ? "smooth" : "auto" });
+        return;
+      }
+      case "observe-overflow": {
+        // 크기·스크롤 치수를 사건(then)으로 보낸다: 처음 한 번, 넘길 때, 크기가 바뀔 때, content 면 안에 요소·글자가 더해질 때
+        const el = one(fx.target);
+        stopWatch(fx.id);
+        if (!el) return;
+        const win = viewOf(el);
+        const report = reason => send({
+          type: fx.then, reason,
+          scrollTop: el.scrollTop, scrollLeft: el.scrollLeft, scrollWidth: el.scrollWidth, scrollHeight: el.scrollHeight,
+          clientWidth: el.clientWidth, clientHeight: el.clientHeight
+        });
+        const onScroll = () => report("scroll");
+        el.addEventListener("scroll", onScroll, { passive: true });
+        const ro = win && win.ResizeObserver ? new win.ResizeObserver(() => report("resize")) : null;
+        if (ro) ro.observe(el);
+        const mo = fx.content && win && win.MutationObserver ? new win.MutationObserver(records => {
+          const grew = records.some(r => r.type === "characterData" || [...r.addedNodes].some(n => n.nodeType === 1));
+          if (grew) report("content");
+        }) : null;
+        if (mo) mo.observe(el, { childList: true, subtree: true, characterData: true });
+        watches.set(fx.id, () => { el.removeEventListener("scroll", onScroll); if (ro) ro.disconnect(); if (mo) mo.disconnect(); });
+        report("start");
+        return;
+      }
+      case "unobserve":
+        stopWatch(fx.id);
+        return;
       case "cancel-timer":
         clearTimeout(timers.get(fx.id));
         timers.delete(fx.id);
@@ -200,6 +287,8 @@ export function createEffectRunner(io) {
       timers.forEach(t => clearTimeout(t));
       timers.clear();
       exits.clear();
+      watches.forEach(off => off());
+      watches.clear();
     }
   };
 }

@@ -18,3 +18,7 @@ export { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 export const specs = [dialog, drawer, menu, combobox];
 // data 묶음(7단계)
 specs.push(timestamp, stat, metadataList, timer);
+// data 묶음(7단계): 그리기는 디자인 층에 두고 동작만 옮긴 부품
+import { codeBlock } from "./code-block.js";
+export { codeBlock };
+specs.push(codeBlock);

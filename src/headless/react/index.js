@@ -78,6 +78,9 @@ function neutral(e) {
     type: n.type,
     key: e.key,
     isComposing: !!n.isComposing,
+    // Safari 는 한글 조합을 끝내는 Enter 를 keyCode 229 로만 알린다(Combobox·Composer 가 읽는다)
+    keyCode: n.keyCode,
+    shiftKey: !!n.shiftKey,
     detail: n.detail,
     newState: n.newState,
     get defaultPrevented() { return !!e.defaultPrevented; },

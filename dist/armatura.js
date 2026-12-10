@@ -3495,9 +3495,72 @@ window.Cherrie = Cherrie;
   Cherrie.chatPanel = { open: open, close: close, toggle: toggle };
 })();
 
+/* ── code-block-actions.js ── */
+/* CodeBlock 동작 — 복사와 펼치기. 그리기(code-block.js)가 단 data-cherrie-part 로 조작부를 찾는다.
+   뿌리에 위임으로 붙으므로 그리기보다 먼저 붙어도 된다. 헤드리스에서는 코어 code-block 이 같은 일을 한다. */
+(() => {
+  /* 복사: 권한 창이 열린 채 답이 없는 환경에서도 1초 뒤엔 글자 선택으로 넘어간다 */
+  function writeClip(text) {
+    if (!(navigator.clipboard && navigator.clipboard.writeText)) return Promise.reject(new Error("no clipboard"));
+    return Promise.race([
+      navigator.clipboard.writeText(text),
+      new Promise((_, no) => { setTimeout(() => { no(new Error("timeout")); }, 1000); })
+    ]);
+  }
+  const part = (root, name) => root.querySelector(`[data-cherrie-part="${name}"]`);
+
+  Cherrie.register("code-block-actions", root => {
+    let timer = 0;
+    function flash(msg, labelText, ok) {
+      const copyBtn = part(root, "copy"), status = part(root, "status");
+      const tx = part(root, "copy-label");
+      if (copyBtn && ok) copyBtn.setAttribute("data-copied", "");
+      if (copyBtn && tx) tx.textContent = labelText;
+      if (status) status.textContent = msg;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (copyBtn) copyBtn.removeAttribute("data-copied");
+        if (copyBtn && tx) tx.textContent = "복사";
+        if (status) status.textContent = "";
+      }, 1500);
+    }
+    function selectAll() {
+      const code = root.querySelector("pre code") || root.querySelector("pre");
+      if (!code) return;
+      const r = document.createRange(); r.selectNodeContents(code);
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    }
+    function copy() {
+      const source = Cherrie.codeBlock.source(root);
+      const done = () => { flash("코드를 복사했습니다.", "복사했습니다", true); };
+      const fail = () => { selectAll(); flash("복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요.", "선택했습니다"); };
+      (source === null ? Promise.reject(new Error("not drawn")) : writeClip(source)).then(done, fail);
+    }
+    function toggle(b) {
+      const open = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", String(open));
+      if (open) root.removeAttribute("data-collapsed"); else root.setAttribute("data-collapsed", "");
+      const t = part(b, "expand-label");
+      if (t) t.textContent = open ? "접기" : "펼치기";
+    }
+    function click(e) {
+      const hit = e.target.closest("[data-cherrie-part]");
+      if (!hit || !root.contains(hit)) return;
+      const name = hit.getAttribute("data-cherrie-part");
+      const owner = name === "copy" || name === "expand" ? hit : hit.closest('[data-cherrie-part="copy"], [data-cherrie-part="expand"]');
+      if (!owner) return;
+      if (owner.getAttribute("data-cherrie-part") === "copy") copy(); else toggle(owner);
+    }
+    root.addEventListener("click", click);
+    return () => { root.removeEventListener("click", click); clearTimeout(timer); };
+  }, { selector: ".cherrie-code-block" });
+})();
+
 /* ── code-block.js ── */
-/* CodeBlock — 머리줄(파일·언어·복사), 줄 나누기(번호·강조·diff), 펼치기.
-   window.hljs 가 있으면 칠하고, 없으면 칠하지 않은 채로 둔다. 뼈대는 라이브러리에 기대지 않는다. */
+/* CodeBlock 그리기 — 머리줄(파일·언어·복사 단추), 줄 나누기(번호·강조·diff), 펼치기 단추의 자리.
+   window.hljs 가 있으면 칠하고, 없으면 칠하지 않은 채로 둔다. 뼈대는 라이브러리에 기대지 않는다.
+   누르는 동작(복사·펼치기)은 code-block-actions.js 가 맡는다(헤드리스에서는 코어 code-block). 그려 넣은 조작부에는
+   data-cherrie-part(copy·copy-label·status·expand·expand-label)를 달아 동작 쪽이 클래스 없이 찾게 한다. */
 (() => {
   const NAMES = {
     js: "JavaScript", javascript: "JavaScript", jsx: "JSX", ts: "TypeScript", typescript: "TypeScript", tsx: "TSX",
@@ -3512,15 +3575,8 @@ window.Cherrie = Cherrie;
     return NAMES[lang.toLowerCase()] || lang.charAt(0).toUpperCase() + lang.slice(1);
   }
   let uid = 0;
-
-  /* 복사: 권한 창이 열린 채 답이 없는 환경에서도 1초 뒤엔 글자 선택으로 넘어간다 */
-  function writeClip(text) {
-    if (!(navigator.clipboard && navigator.clipboard.writeText)) return Promise.reject(new Error("no clipboard"));
-    return Promise.race([
-      navigator.clipboard.writeText(text),
-      new Promise((_, no) => { setTimeout(() => { no(new Error("timeout")); }, 1000); })
-    ]);
-  }
+  /* 원문(줄로 나누기 전 글자). 복사는 이것을 쓴다 */
+  const sources = new WeakMap();
 
   function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
@@ -3657,44 +3713,25 @@ window.Cherrie = Cherrie;
         copyBtn = document.createElement("button");
         copyBtn.type = "button";
         copyBtn.className = "cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-code-block__copy";
+        copyBtn.setAttribute("data-cherrie-part", "copy");
         const ic = document.createElement("span"); ic.className = "cherrie-code-block__copy-icon";
         ic.appendChild(Cherrie.icon("copy")); ic.appendChild(Cherrie.icon("check"));
-        const tx = document.createElement("span"); tx.className = "cherrie-code-block__copy-label"; tx.textContent = "복사";
+        const tx = document.createElement("span"); tx.className = "cherrie-code-block__copy-label"; tx.setAttribute("data-cherrie-part", "copy-label"); tx.textContent = "복사";
         copyBtn.appendChild(ic); copyBtn.appendChild(tx);
         head.appendChild(copyBtn);
       }
       root.insertBefore(head, body);
     } else {
+      /* 작성자가 머리줄을 직접 쓴 경우: 복사 단추와 글자 칸에 부위 이름을 단다 */
       copyBtn = root.querySelector(".cherrie-code-block__copy");
+      if (copyBtn && !copyBtn.hasAttribute("data-cherrie-part")) copyBtn.setAttribute("data-cherrie-part", "copy");
+      const tx = copyBtn && copyBtn.querySelector(".cherrie-code-block__copy-label");
+      if (tx && !tx.hasAttribute("data-cherrie-part")) tx.setAttribute("data-cherrie-part", "copy-label");
     }
     status = document.createElement("span");
-    status.className = "cherrie-code-block__status"; status.setAttribute("role", "status");
+    status.className = "cherrie-code-block__status"; status.setAttribute("role", "status"); status.setAttribute("data-cherrie-part", "status");
     root.appendChild(status);
-
-    let timer = 0;
-    function flash(msg, labelText, ok) {
-      if (!copyBtn) { status.textContent = msg; return; }
-      const tx = copyBtn.querySelector(".cherrie-code-block__copy-label");
-      if (ok) copyBtn.setAttribute("data-copied", "");
-      if (tx) tx.textContent = labelText;
-      status.textContent = msg;
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        copyBtn.removeAttribute("data-copied");
-        if (tx) tx.textContent = "복사";
-        status.textContent = "";
-      }, 1500);
-    }
-    function selectAll() {
-      const r = document.createRange(); r.selectNodeContents(code);
-      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-    }
-    function copy() {
-      const done = () => { flash("코드를 복사했습니다.", "복사했습니다", true); };
-      const fail = () => { selectAll(); flash("복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요.", "선택했습니다"); };
-      writeClip(source).then(done, fail);
-    }
-    if (copyBtn) copyBtn.addEventListener("click", copy);
+    sources.set(root, source);
 
     /* 펼치기 */
     const maxAttr = parseInt(root.getAttribute("data-max-height"), 10);
@@ -3708,29 +3745,27 @@ window.Cherrie = Cherrie;
       more = document.createElement("div"); more.className = "cherrie-code-block__more";
       const b = document.createElement("button");
       b.type = "button"; b.className = "cherrie-btn cherrie-btn--text cherrie-btn--sm";
-      b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", pre.id);
-      const t = document.createElement("span"); t.textContent = "펼치기";
+      b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", pre.id); b.setAttribute("data-cherrie-part", "expand");
+      const t = document.createElement("span"); t.textContent = "펼치기"; t.setAttribute("data-cherrie-part", "expand-label");
       b.appendChild(t); b.appendChild(Cherrie.icon("caret-down"));
-      b.addEventListener("click", () => {
-        const open = b.getAttribute("aria-expanded") !== "true";
-        b.setAttribute("aria-expanded", String(open));
-        if (open) root.removeAttribute("data-collapsed"); else root.setAttribute("data-collapsed", "");
-        t.textContent = open ? "접기" : "펼치기";
-      });
       more.appendChild(b); root.appendChild(more);
     }
     setupCollapse();
 
     /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 줄로 나눈 코드를 원문 글자로 되돌리고 지은 칸을 걷는다 */
     return function cleanup() {
-      clearTimeout(timer);
-      if (copyBtn) copyBtn.removeEventListener("click", copy);
+      sources.delete(root);
       code.textContent = source;
       status.remove();
       if (head) head.remove();
       if (more) { more.remove(); root.removeAttribute("data-collapsible"); root.removeAttribute("data-collapsed"); }
     };
   });
+
+  Cherrie.codeBlock = {
+    /** 줄로 나누기 전 원문. 그리기 전이면 null */
+    source(root) { return sources.has(root) ? sources.get(root) : null; }
+  };
 })();
 
 /* ── combobox.js ── */

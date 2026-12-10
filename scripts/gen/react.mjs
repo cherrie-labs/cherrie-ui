@@ -92,7 +92,7 @@ function indexFile(models) {
 export { icon } from "./shared.js";
 export { addIcons } from "../design/icons.js";
 export { createComponent, CherrieRoot } from "../headless/react/index.js";
-`;
+${models.some(m => m.component === 'CodeBlock') ? 'export { codeLines, langName } from "../design/code-lines.js";\n' : ''}`;
 }
 
 function dtsFile(models) {
@@ -135,7 +135,13 @@ ${models.map(comp).join('\n\n')}
 export declare function icon(name: string, weight?: "regular" | "bold" | "fill"): React.ReactElement;
 export declare function addIcons(data: Record<string, Partial<Record<"regular" | "bold" | "fill", string>>>): void;
 export { createComponent, CherrieRoot } from "../headless/react/index.js";
-`;
+${models.some(m => m.component === 'CodeBlock') ? `/** CodeBlock 줄 나누기(디자인 층). CodeBlock.Line 에 html 을 넣는다. hljs 를 주면 칠한다 */
+export declare function codeLines(o: { source: string; lang?: string; diff?: boolean; diffLang?: string; highlight?: string; hljs?: unknown }): {
+  source: string; lang: string; label: string; digits: number;
+  lines: { html: string; diff?: "add" | "del" | "ctx" | "hunk"; hl: boolean }[];
+};
+export declare function langName(lang: string): string;
+` : ''}`;
 }
 
 /** @param {import('./model.mjs').ComponentModel[]} models */

@@ -71,9 +71,10 @@ export async function edgePage(old) {
   return html.replace('<!--BEHAVIOR-->', old ? OLD_HEAD : HEAD);
 }
 
-export async function legacyScript() {
+/** @param {string[]} [skip] 더 뺄 옛 스크립트(React 쪽은 React 가 그리는 부품의 그리기 스크립트를 뺀다: REACT_DRAWN) */
+export async function legacyScript(skip = []) {
   const dir = path.join(root, 'src/js');
-  const files = (await fs.readdir(dir)).filter(f => f.endsWith('.js') && !PILOT_SCRIPTS.includes(f)).sort();
+  const files = (await fs.readdir(dir)).filter(f => f.endsWith('.js') && !PILOT_SCRIPTS.includes(f) && !skip.includes(f)).sort();
   const parts = await Promise.all(files.map(f => fs.readFile(path.join(dir, f), 'utf8')));
   return parts.join('\n;\n');
 }
@@ -112,3 +113,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(`http://127.0.0.1:${port}/tools/headless/bare.html`);
   });
 }
+// data 묶음(7단계): CodeBlock 은 동작 파일만 뺀다(그리기 code-block.js 는 디자인 층으로 남는다)
+PILOT_SCRIPTS.push('code-block-actions.js');
+MARKUP_EDITS.CodeBlock = [];
+// React 쪽은 그리기도 React 가 한다(src/design/code-lines.js). 옛 그리기 스크립트가 React 의 DOM 을 고치지 않게 뺀다
+export const REACT_DRAWN = ['code-block.js'];

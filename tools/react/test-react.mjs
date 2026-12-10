@@ -36,7 +36,7 @@ const { open, compare } = harness({ browser, base, shotsDir });
 const pickArg = args.includes('--component') ? args[args.indexOf('--component') + 1].split(',') : null;  // --component Menu,Dialog
 const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
 // data 묶음(7단계)
-REACT_SCENARIOS.push(...['Timestamp', 'Stat', 'MetadataList', 'Timer'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]));
+REACT_SCENARIOS.push(...['Timestamp', 'Stat', 'MetadataList', 'Timer', 'CodeBlock'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]));
 
 /** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 따로 띄우면 같은 화소이고 장면을 이어 돌릴 때만 나는 차이만 적는다 */
 const SHOT_ALLOW = {

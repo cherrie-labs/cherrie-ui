@@ -804,5 +804,86 @@ test('Timer: 시작·멈춤·계속·경고·끝. 글자는 시계에서 읽는�
   } finally { clockSource.now = real; }
 });
 
+/* ── data 묶음(7단계): CodeBlock — 동작만(그리기는 디자인 층) ── */
+import { codeBlock } from '../../src/headless/core/index.js';
+
+test('CodeBlock: 복사는 코드 칸 글자를 1초 안에 쓰고, 되면 data-copied·「복사했습니다」, 안 되면 글자를 고르고 알린다. 1.5초 뒤 되돌림', () => {
+  const m = codeBlock.create({ name: 'code-block', options: {}, ids: {}, items: {} });
+  assert.deepEqual(m.children('copy-label'), ['복사']);
+  assert.deepEqual(m.children('status'), []);
+  fire(m, 'copy', 'click', ev(), info());
+  const [clip] = m.takeEffects();
+  assert.deepEqual([clip.type, clip.from, clip.timeout], ['clipboard', { $part: 'code' }, 1000]);
+  m.send(clip.then);
+  assert.equal(m.props('copy').attrs['data-copied'], true);
+  assert.deepEqual(m.children('copy-label'), ['복사했습니다']);
+  assert.deepEqual(m.children('status'), ['코드를 복사했습니다.']);
+  const t = m.takeEffects().find(f => f.type === 'timer');
+  assert.equal(t.ms, 1500);
+  m.send(t.then);
+  assert.equal(m.props('copy').attrs['data-copied'], false);
+  assert.deepEqual(m.children('status'), []);
+  fire(m, 'copy', 'click', ev(), info());
+  m.send(m.takeEffects()[0].otherwise);
+  const fx = m.takeEffects();
+  assert.deepEqual(fx.find(f => f.type === 'select-text').target, { $part: 'code' });
+  assert.equal(m.props('copy').attrs['data-copied'], false, '못 했으면 표시하지 않는다');
+  assert.deepEqual(m.children('copy-label'), ['선택했습니다']);
+  assert.match(m.children('status')[0], /직접 복사/);
+});
+
+test('CodeBlock: 펼칠 만큼 길 때만 접힌 채 시작하고, 단추가 aria-expanded·글자를 바꾼다', () => {
+  const short = codeBlock.create({ name: 'code-block', options: {}, ids: {}, items: {} });
+  assert.equal(short.props('root').attrs['data-collapsed'], false);
+  const m = codeBlock.create({ name: 'code-block', options: { collapsible: true }, ids: {}, items: {} });
+  assert.equal(m.props('root').attrs['data-collapsed'], true);
+  assert.equal(m.props('expand').attrs['aria-expanded'], 'false');
+  assert.deepEqual(m.children('expand-label'), ['펼치기']);
+  fire(m, 'expand', 'click', ev(), info());
+  assert.equal(m.props('root').attrs['data-collapsed'], false);
+  assert.equal(m.props('expand').attrs['aria-expanded'], 'true');
+  assert.deepEqual(m.children('expand-label'), ['접기']);
+  // 그리기가 뒤늦게 길다고 재면($options) 접힘이 켜진다
+  short.send({ type: '$options', options: { collapsible: true } });
+  assert.equal(short.props('root').attrs['data-collapsed'], true);
+});
+
+/* ── data 묶음(7단계): Composer ── */
+import { composer } from '../../src/headless/core/composer.js';
+
+test('Composer: Enter 는 보내고 Shift+Enter·한글 조합 중(isComposing·keyCode 229)은 보내지 않는다. 막히지 않으면 칸을 비운다', () => {
+  const m = composer.create({ name: 'composer', options: { value: '' }, ids: {}, items: {} });
+  assert.equal(m.props('send').attrs.disabled, true, '빈 칸이면 보내기 단추가 꺼진다');
+  fire(m, 'input', 'input', ev(), { ...info(), value: '  안녕  ' });
+  assert.equal(m.props('send').attrs.disabled, false);
+  m.takeEffects();
+  for (const k of [{ key: 'Enter', shiftKey: true }, { key: 'Enter', isComposing: true }, { key: 'Enter', keyCode: 229 }]) {
+    fire(m, 'input', 'keydown', ev(k), info());
+    assert.deepEqual(m.takeEffects(), [], JSON.stringify(k));
+  }
+  fire(m, 'input', 'keydown', ev({ key: 'Enter' }), info());
+  const [e] = m.takeEffects();
+  assert.deepEqual([e.type, e.name, e.detail, e.cancelable], ['emit', 'cherrie-composer:send', { text: '안녕' }, true]);
+  assert.equal(m.props('input').attrs.value, '  안녕  ', '막힐 수 있으니 답을 받기 전에는 지우지 않는다');
+  m.send(e.then);
+  assert.equal(m.props('input').attrs.value, '');
+});
+
+test('Composer: 흘러나오는 중이면 data-status=streaming·보내기 꺼짐·보내지 않음. aria-disabled 도 막는다. 멈추기는 stop 을 낸다', () => {
+  const m = composer.create({ name: 'composer', options: { value: '글' }, ids: {}, items: {} });
+  m.api.setStreaming(true);
+  assert.equal(m.props('root').attrs['data-status'], 'streaming');
+  assert.equal(m.props('send').attrs.disabled, true);
+  m.takeEffects();
+  fire(m, 'root', 'submit', ev(), info());
+  assert.deepEqual(m.takeEffects(), []);
+  fire(m, 'stop', 'click', ev(), info());
+  assert.equal(m.takeEffects()[0].name, 'cherrie-composer:stop');
+  m.api.setStreaming(false);
+  m.send({ type: '$options', options: { value: '글', disabled: 'true' } });
+  fire(m, 'root', 'submit', ev(), info());
+  assert.deepEqual(m.takeEffects(), []);
+});
+
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);
 if (failed.length) process.exitCode = 1;

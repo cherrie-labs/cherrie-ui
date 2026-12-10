@@ -9,7 +9,7 @@ import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { root, legacyScript, demoPage } from '../headless/serve.mjs';
+import { root, legacyScript, demoPage, REACT_DRAWN } from '../headless/serve.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
@@ -53,7 +53,7 @@ export function createServer() {
       if (vue) { body = await reactPage('Dialog', url.searchParams, 'vue-dialog.js'); type = TYPES['.html']; }
       else if (page) { body = await reactPage(page[1], url.searchParams); type = TYPES['.html']; }
       else if (demo) { body = await demoPage(demo[1]); type = TYPES['.html']; }
-      else if (p === '/tools/headless/legacy.js') { body = await legacyScript(); type = TYPES['.js']; }
+      else if (p === '/tools/headless/legacy.js') { body = await legacyScript(REACT_DRAWN); type = TYPES['.js']; }
       else {
         const file = path.join(root, p);
         if (!file.startsWith(root)) throw new Error('밖');

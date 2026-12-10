@@ -33,6 +33,9 @@ export interface NeutralEvent {
   readonly type: string;
   readonly key?: string;
   readonly isComposing?: boolean;
+  /** 계약 변경(0.2 7단계 Composer): 조합을 끝내는 Enter 의 keyCode 229(Safari)와 Shift+Enter 를 가린다 */
+  readonly keyCode?: number;
+  readonly shiftKey?: boolean;
   /** click 의 누른 횟수. 키보드로 누른 click 은 0 이다 */
   readonly detail?: number;
   /** toggle 이벤트(popover)의 새 상태 */
@@ -95,6 +98,12 @@ export interface VNode {
 export interface Ref {
   $part: string;
   key?: string;
+  /** 계약 변경(0.2 7단계 Chat): 그 요소를 품은 가장 가까운 부위(data-cherrie-part). 메시지 안 단추 → 메시지 */
+  closest?: string;
+  /** 계약 변경(0.2 7단계 Chat): 그 안의 부위(data-cherrie-part). 없으면 요소 그대로 */
+  inner?: string;
+  /** 계약 변경(0.2 7단계 Chat): emit detail 에서만. 요소 대신 그 보이는 글자(innerText)를 넣는다 */
+  text?: boolean;
 }
 
 /* ── 효과(코어가 내는 DOM 요청) ────────────────────────────── */
@@ -138,6 +147,27 @@ export type Effect =
    * 계약 변경(0.2 7단계 data 묶음): 복사 단추(MetadataList)가 쓴다
    */
   | { type: "clipboard"; text: string; then?: MachineEvent; otherwise?: MachineEvent; timeout?: number }
+  // 계약 변경(0.2 7단계 code-block): 글자 대신 요소(from)의 보이는 글자(innerText)를 쓴다. 요소를 못 찾으면 otherwise
+  | { type: "clipboard"; from: Ref; then?: MachineEvent; otherwise?: MachineEvent; timeout?: number }
+  // 계약 변경(0.2 7단계 code-block): 요소의 글자를 모두 고른다(복사를 못 했을 때 직접 복사하게)
+  | { type: "select-text"; target: Ref }
+  // 계약 변경(0.2 7단계 Chat): 입력 칸에 글을 넣고 input 이벤트를 내고 초점을 준다(대화창의 제안 단추)
+  | { type: "fill"; target: Ref; value: string }
+  // 계약 변경(0.2 7단계 Chat): form 의 requestSubmit()
+  | { type: "request-submit"; target: Ref }
+  // 계약 변경(0.2 7단계 넘침 감시): 글 칸 높이를 글에 맞춘다(Composer)
+  | { type: "autosize"; target: Ref }
+  // 계약 변경(0.2 7단계 넘침 감시): 끝(맨 아래)으로 넘긴다. smooth 면 부드럽게(움직임 줄이기면 바로)
+  | { type: "scroll-end"; target: Ref; smooth?: boolean }
+  /**
+   * 계약 변경(0.2 7단계 넘침 감시): target 의 크기·스크롤 치수를 사건 then 으로 보낸다. 처음 한 번(reason start), 넘길 때(scroll),
+   * 크기가 바뀔 때(resize), content 면 안에 요소·글자가 더해질 때(content). 같은 id 로 다시 내면 앞의 감시를 끊고 새로 건다.
+   * 사건: { type: then, reason, scrollTop, scrollLeft, scrollWidth, scrollHeight, clientWidth, clientHeight }.
+   * 넘침 표시(data-overflow-start·end·bottom)는 코어가 이 치수로 셈한다(Table.Wrap·코드 블록·탭 목록이 같이 쓴다)
+   */
+  | { type: "observe-overflow"; id: string; target: Ref; then: string; content?: boolean }
+  /** 계약 변경(0.2 7단계 넘침 감시): observe-overflow 감시를 끊는다 */
+  | { type: "unobserve"; id: string }
   | { type: "cancel-timer"; id: string };
 
 /* ── 상태 기계 ─────────────────────────────────────────────── */
