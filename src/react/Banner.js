@@ -11,7 +11,7 @@ const H = createComponent(spec, { decorate: describe, decorateElement: createDec
 
 /** 디자인만의 부위(div). 여러 띠를 쌓는 상자 */
 const BannerStack = React.forwardRef(function BannerStack({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-banner-stack", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-banner-stack", className) }, children);
 });
 BannerStack.displayName = "Banner.Stack";
 
@@ -23,31 +23,31 @@ BannerRoot.displayName = "Banner.Root";
 
 /** 디자인만의 부위(i). 앞머리 아이콘. 작성자가 data-icon 으로 그림을 고른다 */
 const BannerIcon = React.forwardRef(function BannerIcon({ as, className, children, ...props }, ref) {
-  return h(as || "i", { "aria-hidden": "true", ...props, ref, className: cx("cherrie-icon", "cherrie-banner__icon", className) }, children);
+  return h(as || "i", { ...((as || "i") === "button" ? { "type": "button" } : {}), "aria-hidden": "true", ...props, ref, className: cx("cherrie-icon", "cherrie-banner__icon", className) }, children);
 });
 BannerIcon.displayName = "Banner.Icon";
 
 /** 디자인만의 부위(p) */
 const BannerText = React.forwardRef(function BannerText({ as, className, children, ...props }, ref) {
-  return h(as || "p", { ...props, ref, className: cx("cherrie-banner__text", className) }, children);
+  return h(as || "p", { ...((as || "p") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-banner__text", className) }, children);
 });
 BannerText.displayName = "Banner.Text";
 
 /** 디자인만의 부위(span) */
 const BannerTitle = React.forwardRef(function BannerTitle({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-banner__title", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-banner__title", className) }, children);
 });
 BannerTitle.displayName = "Banner.Title";
 
 /** 디자인만의 부위(a) */
 const BannerLink = React.forwardRef(function BannerLink({ as, className, children, ...props }, ref) {
-  return h(as || "a", { ...props, ref, className: cx("cherrie-banner__link", className) }, children);
+  return h(as || "a", { ...((as || "a") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-banner__link", className) }, children);
 });
 BannerLink.displayName = "Banner.Link";
 
 /** 디자인만의 부위(div) */
 const BannerActions = React.forwardRef(function BannerActions({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-banner__actions", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-banner__actions", className) }, children);
 });
 BannerActions.displayName = "Banner.Actions";
 

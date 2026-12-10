@@ -11,7 +11,7 @@ const H = createComponent(spec, { decorate: describe, decorateElement: createDec
 
 /** 디자인만의 부위(div). 단추와 상자를 감싸는 기준 상자. anchor positioning 이 없는 브라우저에서 자리를 잡는다 */
 const PopoverAnchor = React.forwardRef(function PopoverAnchor({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-popover-anchor", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-popover-anchor", className) }, children);
 });
 PopoverAnchor.displayName = "Popover.Anchor";
 
@@ -29,19 +29,19 @@ PopoverContent.displayName = "Popover.Content";
 
 /** 디자인만의 부위(h2) */
 const PopoverTitle = React.forwardRef(function PopoverTitle({ as, className, children, ...props }, ref) {
-  return h(as || "h2", { ...props, ref, className: cx("cherrie-popover__title", className) }, children);
+  return h(as || "h2", { ...((as || "h2") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-popover__title", className) }, children);
 });
 PopoverTitle.displayName = "Popover.Title";
 
 /** 디자인만의 부위(div) */
 const PopoverBody = React.forwardRef(function PopoverBody({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-popover__body", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-popover__body", className) }, children);
 });
 PopoverBody.displayName = "Popover.Body";
 
 /** 디자인만의 부위(div) */
 const PopoverFooter = React.forwardRef(function PopoverFooter({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-popover__foot", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-popover__foot", className) }, children);
 });
 PopoverFooter.displayName = "Popover.Footer";
 

@@ -277,7 +277,8 @@ const Cherrie = (() => {
      가로로 스크롤되는 칸에 앞·뒤로 더 있는지를 [data-overflow-start]·[data-overflow-end] 로 알린다.
      CSS 가 그 끝을 흐리게 하거나(탭·분할 단추·코드) 그림자를 그린다(표). 크기·내용이 바뀌거나 스크롤하면 다시 잰다.
      아래 OVERFLOW_SCROLLERS 에 맞는 칸에는 자동으로 붙는다. 다른 칸은 Cherrie.overflow.watch(el) 로 붙인다. */
-  const OVERFLOW_SCROLLERS = ".cherrie-tabs__list, .cherrie-segmented, .cherrie-table-wrap, .cherrie-code-block pre, .cherrie-diagram__scroll";
+  /* 코드 블록의 코드 칸(.cherrie-code-block pre)은 CodeBlock 동작(code-block-actions.js)이 붙인다. 헤드리스에서는 코어 code-block 이 같은 표시를 단다 */
+  const OVERFLOW_SCROLLERS = ".cherrie-tabs__list, .cherrie-segmented, .cherrie-table-wrap, .cherrie-diagram__scroll";
   const OVERFLOW_HINT = "그림이 넓어 옆으로 넘겨 보아야 합니다(가로 스크롤).";
   const overflowWatched = new WeakSet();
   let overflowRO = null;
@@ -1353,7 +1354,7 @@ window.Cherrie = Cherrie;
 /* ── bottom-sheet.js ── */
 /* BottomSheet — 휴대폰 아래에서 올라오는 시트. 높이 단계(half·full), 끌어 내려 닫기, 본문 스크롤과 끌기 구분.
    마크업: <dialog class="cherrie-bottom-sheet" id="id" data-cherrie="bottom-sheet" data-snap="half" aria-labelledby="…">
-             <section class="cherrie-bottom-sheet__panel"> 손잡이(button.__grabber) · __head · __body </section></dialog>
+             <section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel"> 손잡이(button.__grabber) · __head · __body </section></dialog>
    <dialog> 의 showModal() 로 열린다. 바깥 비활성·포커스 가두기·연 요소로 복귀는 브라우저가 한다.
    여는 단추 data-cherrie-open="id", 닫는 단추 data-cherrie-close. cherrie-bottom-sheet--adaptive 는 768px 이상에서 가운데 상자로 보인다. */
 (() => {
@@ -2146,6 +2147,93 @@ window.Cherrie = Cherrie;
   Cherrie.calendar = { mount, get, mark };
 })();
 
+/* ── chart-actions.js ── */
+/* Chart 동작 — 범례로 계열 켜고 끄기, 키보드로 값 훑기. 그리기(chart.js)가 단 data-cherrie-part·data-key·data-count·data-chart-id 로 찾는다.
+   문서에 위임으로 붙으므로 그리기보다 먼저 붙어도 된다. 헤드리스에서는 코어 chart 가 같은 일을 한다.
+   알림: cherrie-chart:series { hidden: 꺼진 계열[] }, cherrie-chart:active { index(풀면 -1), key }. 그리기가 받아 다시 그리고 툴팁을 띄운다.
+   그리기가 가리킨 점은 cherrie-chart:ask { name: "point"|"clear", index } 로 온다. */
+(() => {
+  const states = new WeakMap();
+  const KEYS = ["ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown", "Home", "End", "Escape"];
+
+  /** 그 차트의 상태. 다시 그리면(data-chart-id 가 바뀌면) 처음으로 */
+  function stateOf(root) {
+    const id = root.getAttribute("data-chart-id") || "";
+    let st = states.get(root);
+    if (!st || st.id !== id) { st = { id, hidden: {}, active: -1 }; states.set(root, st); }
+    return st;
+  }
+  const items = root => Array.prototype.slice.call(root.querySelectorAll('[data-cherrie-part="legend-item"]'));
+  const count = root => {
+    const plot = root.querySelector('[data-cherrie-part="plot"]');
+    return plot ? Number(plot.getAttribute("data-count")) || 0 : 0;
+  };
+  function emit(root, name, detail) { root.dispatchEvent(new CustomEvent(`cherrie-chart:${name}`, { detail, bubbles: true })); }
+  function move(root, index, key) {
+    const st = stateOf(root);
+    if (index === st.active && !key) return;
+    st.active = index;
+    emit(root, "active", { index, key });
+  }
+
+  function syncLegend(root) {
+    const st = stateOf(root);
+    const bs = items(root);
+    const vis = bs.filter(b => !st.hidden[b.getAttribute("data-key")]);
+    bs.forEach(b => {
+      const hid = !!st.hidden[b.getAttribute("data-key")];
+      b.setAttribute("aria-pressed", hid ? "false" : "true");
+      if (!hid && vis.length === 1) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled");
+    });
+  }
+  function toggle(root, key, isolate) {
+    const st = stateOf(root);
+    const keys = items(root).map(b => b.getAttribute("data-key"));
+    const vis = keys.filter(k => !st.hidden[k]);
+    const h = {};
+    if (isolate) {
+      const only = vis.length === 1 && vis[0] === key;
+      keys.forEach(k => { h[k] = only ? false : k !== key; });
+    } else {
+      if (!st.hidden[key] && vis.length === 1) return; // 마지막 하나는 끄지 않는다
+      Object.keys(st.hidden).forEach(k => { h[k] = st.hidden[k]; });
+      h[key] = !h[key];
+    }
+    st.hidden = h;
+    st.active = -1;
+    syncLegend(root);
+    emit(root, "series", { hidden: keys.filter(k => h[k]) });
+  }
+
+  const chartOf = el => el.closest('[data-chart-id]');
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest('[data-cherrie-part="legend-item"]');
+    const root = b && chartOf(b);
+    if (root) toggle(root, b.getAttribute("data-key"), e.shiftKey);
+  });
+  document.addEventListener("keydown", e => {
+    const plot = e.target.closest && e.target.closest('[data-cherrie-part="plot"]');
+    const root = plot && chartOf(plot);
+    if (!root || KEYS.indexOf(e.key) < 0) return;
+    const n = count(root), cur = stateOf(root).active;
+    if (!n) return;
+    if (e.key === "Escape") { if (cur >= 0) { e.preventDefault(); move(root, -1, true); } return; }
+    const next = { ArrowLeft: cur < 0 ? n - 1 : Math.max(0, cur - 1), ArrowUp: cur < 0 ? n - 1 : Math.max(0, cur - 1),
+      ArrowRight: cur < 0 ? 0 : Math.min(n - 1, cur + 1), ArrowDown: cur < 0 ? 0 : Math.min(n - 1, cur + 1), Home: 0, End: n - 1 }[e.key];
+    e.preventDefault();
+    move(root, next, true);
+  });
+  document.addEventListener("focusout", e => {
+    const plot = e.target.closest && e.target.closest('[data-cherrie-part="plot"]');
+    if (plot && plot === e.target && chartOf(plot) && stateOf(chartOf(plot)).active >= 0) move(chartOf(plot), -1, false);
+  });
+  document.addEventListener("cherrie-chart:ask", e => {
+    const root = e.target, d = e.detail || {};
+    if (d.name === "point") { if (d.index >= 0 && d.index < count(root)) move(root, d.index, false); }
+    else if (d.name === "clear" && stateOf(root).active >= 0) move(root, -1, false);
+  });
+})();
+
 /* ── chart.js ── */
 /* Chart — 라이브러리 없이 그리는 인라인 SVG 차트. 막대(세로·가로, 묶음·누적·비율 누적), 선(면 채움 선택), 스파크라인.
    Cherrie.chart.render(el, spec) 와 선언형(요소에 data-cherrie="chart", 안의 JSON 스크립트 data-chart-spec 에 spec) 둘 다 된다.
@@ -2401,6 +2489,8 @@ window.Cherrie = Cherrie;
     if (spark) root.classList.add("cherrie-chart--spark");
     if (texture) root.classList.add("cherrie-chart--texture");
     root.setAttribute("data-chart-type", type);
+    // 그릴 때마다 새 값. 동작(헤드리스 코어·chart-actions.js)이 이 값이 바뀌면 꺼 둔 계열과 훑던 점을 비운다
+    root.setAttribute("data-chart-id", id);
     if (root.tagName !== "FIGURE") root.setAttribute("role", "figure");
 
     /* 머리: 제목과 차트/표 전환 */
@@ -2415,6 +2505,8 @@ window.Cherrie = Cherrie;
       root.setAttribute("aria-label", spec.title);
     }
     els.plot = html("div", "cherrie-chart__plot", root);
+    els.plot.setAttribute("data-cherrie-part", "plot");
+    els.plot.setAttribute("data-count", "0");
     els.plot.setAttribute("tabindex", "0");
     els.plot.setAttribute("role", "group");
     els.svg = svg("svg", { "aria-hidden": "true", focusable: "false" }, els.plot);
@@ -2457,42 +2549,42 @@ window.Cherrie = Cherrie;
       data.series.forEach(s => {
         const b = html("button", "cherrie-chart__legend-item", lg);
         b.type = "button";
+        // 켜고 끄기(aria-pressed·aria-disabled)는 동작이 맡는다. 그리기는 처음 상태(모두 켜짐)만 적는다
         b.setAttribute("aria-pressed", "true");
+        b.setAttribute("data-cherrie-part", "legend-item");
         b.setAttribute("data-c", s.color);
         b.setAttribute("data-key", s.key);
         const k = html("span", `cherrie-chart__key cherrie-chart__key--${kind}`, b);
         k.setAttribute("aria-hidden", "true");
         html("span", "cherrie-chart__legend-label", b, s.label);
-        b.addEventListener("click", e => { toggleSeries(s.key, e.shiftKey); });
       });
-      syncLegend();
     }
 
     function visible() { return data.series.filter(s => !state.hidden[s.key]); }
-    function syncLegend() {
-      if (!els.legend) return;
-      const vis = visible();
-      [].forEach.call(els.legend.children, b => {
-        const hid = !!state.hidden[b.getAttribute("data-key")];
-        b.setAttribute("aria-pressed", hid ? "false" : "true");
-        if (!hid && vis.length === 1) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled");
-      });
+    /** 훑을 수 있는 점 수를 그림 칸에 적고, 다시 그렸으니 훑던 점을 푼다(옛 스크립트도 다시 그리면 처음부터 훑었다) */
+    function drawn() {
+      els.plot.setAttribute("data-count", String(spec.hover === false || !model ? 0 : model.count));
+      ask("clear");
     }
-    function toggleSeries(key, isolate) {
-      const vis = visible();
+    /* 범례로 계열을 켜고 끄면 동작이 cherrie-chart:series { hidden } 을 낸다. 그 계열을 빼고 다시 그린다 */
+    root.addEventListener("cherrie-chart:series", e => {
       const h = {};
-      if (isolate) {
-        const only = vis.length === 1 && vis[0].key === key;
-        data.series.forEach(s => { h[s.key] = only ? false : s.key !== key; });
-      } else {
-        for (const k in state.hidden) h[k] = state.hidden[k];
-        if (!h[key] && vis.length === 1) return; // 마지막 하나는 끄지 않는다
-        h[key] = !h[key];
-      }
+      ((e.detail && e.detail.hidden) || []).forEach(k => { h[k] = true; });
       state.hidden = h;
-      syncLegend();
       deactivate();
       draw();
+    });
+    /* 훑던 점이 바뀌면 동작이 cherrie-chart:active { index, key } 를 낸다 */
+    root.addEventListener("cherrie-chart:active", e => {
+      const d = e.detail || {};
+      if (d.index < 0) deactivate(); else activate(d.index, !!d.key);
+    });
+    /** 가리킨 점을 동작에 알린다. 헤드리스 코어가 붙어 있으면 그 API, 아니면 옛 동작 스크립트(chart-actions.js)가 받는 사건 */
+    function ask(name, index) {
+      const H = window.CherrieHeadless;
+      const api = H && H.get && H.get(root);
+      if (api && api[name]) { api[name](index); return; }
+      root.dispatchEvent(new CustomEvent("cherrie-chart:ask", { detail: { name, index }, bubbles: true }));
     }
 
     function setView(v) {
@@ -2503,7 +2595,7 @@ window.Cherrie = Cherrie;
       els.tableWrap.hidden = !isTable;
       if (isTable && !els.tableWrap.firstChild) buildTable();
       root.setAttribute("data-view", v);
-      deactivate();
+      ask("clear");
       if (!isTable) { state.width = 0; sizeCheck(); }
     }
 
@@ -2586,9 +2678,9 @@ window.Cherrie = Cherrie;
     function descText(d) {
       return [d.title].concat(d.rows.map(r => `${r.label} ${r.exact}`)).join(", ");
     }
+    /* 강조·툴팁만 그린다. 어느 점인지는 동작이 정한다(cherrie-chart:active) */
     function activate(i, byKey) {
       if (!model || i < 0 || i >= model.count || spec.hover === false) return;
-      if (state.active === i && !byKey) return;
       state.active = i;
       model.apply(i);
       const d = model.describe(i);
@@ -2601,22 +2693,7 @@ window.Cherrie = Cherrie;
       if (els.tip) els.tip.hidden = true;
     }
 
-    els.plot.addEventListener("keydown", e => {
-      if (!model || spec.hover === false) return;
-      const k = e.key;
-      const n = model.count;
-      const cur = state.active;
-      let next = null;
-      if (k === "ArrowLeft" || k === "ArrowUp") next = cur < 0 ? n - 1 : Math.max(0, cur - 1);
-      else if (k === "ArrowRight" || k === "ArrowDown") next = cur < 0 ? 0 : Math.min(n - 1, cur + 1);
-      else if (k === "Home") next = 0;
-      else if (k === "End") next = n - 1;
-      else if (k === "Escape") { if (cur >= 0) { e.preventDefault(); deactivate(); } return; }
-      if (next === null) return;
-      e.preventDefault();
-      activate(next, true);
-    });
-    els.plot.addEventListener("blur", () => { deactivate(); });
+    // 키보드로 값 훑기(←→↑↓·Home·End·Esc)와 초점이 떠나면 풀기는 동작이 맡는다
 
     /* ── 그리기 ── */
     function draw() {
@@ -2631,6 +2708,7 @@ window.Cherrie = Cherrie;
         ctx.H = H; state.height = H; sizeSvg(H);
         const t = svg("text", { x: ctx.W / 2, y: H / 2, "text-anchor": "middle", class: "cherrie-chart__empty" }, svgEl); t.textContent = T.none;
         model = null;
+        drawn();
         return;
       }
       defs(ctx);
@@ -2646,6 +2724,7 @@ window.Cherrie = Cherrie;
       }
       state.active = -1;
       els.tip.hidden = true;
+      drawn();
       /* 선 끝에 계열 이름이 붙었으면 범례는 같은 말을 되풀이하므로 숨긴다. 표 보기에서는 늘 숨는다 */
       if (els.legend) els.legend.hidden = state.view === "table" || state.endLabels;
     }
@@ -2813,9 +2892,9 @@ window.Cherrie = Cherrie;
         for (let i = 0; i < n; i++) { const dd = Math.abs(px(i) - mx); if (dd < bd) { bd = dd; best = i; } }
         return best;
       }
-      hit.addEventListener("pointermove", e => { activate(nearest(e.clientX)); });
-      hit.addEventListener("pointerdown", e => { activate(nearest(e.clientX)); });
-      hit.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") deactivate(); });
+      hit.addEventListener("pointermove", e => { ask("point", nearest(e.clientX)); });
+      hit.addEventListener("pointerdown", e => { ask("point", nearest(e.clientX)); });
+      hit.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") ask("clear"); });
       return {
         count: n,
         apply(i) {
@@ -3087,10 +3166,10 @@ window.Cherrie = Cherrie;
 
       [].forEach.call(gHit.children, h => {
         const i = +h.getAttribute("data-i");
-        h.addEventListener("pointerenter", () => { activate(i); });
-        h.addEventListener("pointermove", () => { activate(i); });
-        h.addEventListener("pointerdown", () => { activate(i); });
-        h.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") deactivate(); });
+        h.addEventListener("pointerenter", () => { ask("point", i); });
+        h.addEventListener("pointermove", () => { ask("point", i); });
+        h.addEventListener("pointerdown", () => { ask("point", i); });
+        h.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") ask("clear"); });
       });
 
       return {
@@ -3207,16 +3286,9 @@ window.Cherrie = Cherrie;
   Cherrie.chart = { render, update, niceTicks };
 })();
 
-/* ── chat.js ── */
-/* Chat · Composer · ChatPanel — 대화 목록, 쓰고 보내는 칸, 떠 있는 대화창.
-   마크업:
-   <div class="cherrie-chat" data-cherrie="chat" role="log" aria-live="polite" aria-label="대화"> … .cherrie-chat__msg … </div>
-   <form class="cherrie-composer" data-cherrie="composer"><textarea class="cherrie-composer__input" rows="1" aria-label="메시지"></textarea>
-     <div class="cherrie-composer__bar"> … <button class="cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send" type="submit" aria-label="보내기">…</button>
-     <button class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop" type="button">멈추기</button></div></form>
-   <button class="cherrie-chat-launcher" data-cherrie="chat-launcher" aria-controls="ask" aria-expanded="false">…</button>
-   <section class="cherrie-chat-panel" id="ask" data-cherrie="chat-panel" role="dialog" aria-modal="false" aria-labelledby="…" hidden> … </section>
-   이벤트: cherrie-composer:send {text}(취소하면 칸을 비우지 않는다) · cherrie-composer:stop · cherrie-chat:retry {message} · cherrie-chat:cite {cite} · cherrie-chat:copy {text} */
+/* ── chat-actions.js ── */
+/* Chat 동작 — 대화 목록 따라가기·메시지 단추, 쓰고 보내는 칸, 떠 있는 대화창과 여는 단추. 메시지 짓기는 chat.js(그리기)가 맡는다.
+   헤드리스에서는 코어 chat·composer·chat-panel 이 같은 일을 한다. 마크업과 이벤트는 chat.js 머리 설명에 있다. */
 (() => {
   const NEAR = 48; // 바닥에서 이만큼 안이면 「바닥을 보고 있다」
 
@@ -3259,7 +3331,7 @@ window.Cherrie = Cherrie;
         list.dispatchEvent(new CustomEvent("cherrie-chat:cite", { bubbles: true, detail: { cite: t.getAttribute("data-cite"), message: msg } }));
       } else if (t.hasAttribute("data-chat-copy") && msg) {
         const text = (msg.querySelector(".cherrie-chat__text") || msg).innerText;
-        copy(text).then(() => { flash(t); }, () => {});
+        copy(text).then(() => { flash(t, list); }, () => {});
         list.dispatchEvent(new CustomEvent("cherrie-chat:copy", { bubbles: true, detail: { text: text, message: msg } }));
       }
     }
@@ -3283,101 +3355,21 @@ window.Cherrie = Cherrie;
     if (!(navigator.clipboard && navigator.clipboard.writeText)) return Promise.reject(new Error("no clipboard"));
     return navigator.clipboard.writeText(text);
   }
-  function flash(btn) {
-    const label = btn.getAttribute("aria-label") || "";
-    btn.setAttribute("aria-label", "복사했습니다");
+  /* 복사한 1.5초 동안 data-copied 와 check 아이콘, 목록 뒤 알림 칸에 「복사했습니다.」. 단추 이름(aria-label)은 작성자 것이 원천이라 바꾸지 않는다 */
+  function flash(btn, list) {
+    let live = list.nextElementSibling;
+    if (!live || !live.hasAttribute("data-chat-live")) {
+      live = document.createElement("span"); live.className = "cherrie-sr-only"; live.setAttribute("role", "status"); live.setAttribute("data-chat-live", "");
+      list.insertAdjacentElement("afterend", live);
+    }
+    btn.setAttribute("data-copied", "");
     btn.replaceChildren(Cherrie.icon("check"));
-    setTimeout(() => { btn.setAttribute("aria-label", label); btn.replaceChildren(Cherrie.icon("copy")); }, 1500);
+    live.textContent = "복사했습니다.";
+    clearTimeout(btn._cherrieCopied);
+    btn._cherrieCopied = setTimeout(() => { btn.removeAttribute("data-copied"); btn.replaceChildren(Cherrie.icon("copy")); live.textContent = ""; }, 1500);
   }
 
-  /* 메시지 한 건을 만든다. 글은 textContent 로 넣는다(서식이 필요하면 소비자가 만든 노드를 append 에 바로 넘긴다).
-     m: { mine, author, avatar(img 주소), time, text, status: "sending"|"failed", cites: [{id, label, kind}] } */
-  function message(m) {
-    const el = document.createElement("div");
-    el.className = "cherrie-chat__msg" + (m.mine ? " cherrie-chat__msg--mine" : "");
-    if (!m.mine) {
-      const av = document.createElement("div");
-      av.className = "cherrie-chat__avatar";
-      if (m.avatar) { const img = document.createElement("img"); img.src = m.avatar; img.alt = ""; av.appendChild(img); }
-      else { const a = document.createElement("span"); a.className = "cherrie-avatar cherrie-avatar--sm"; a.textContent = (m.author || "?").slice(0, 1); av.appendChild(a); }
-      el.appendChild(av);
-      const head = document.createElement("div");
-      head.className = "cherrie-chat__head";
-      head.innerHTML = '<span class="cherrie-chat__author"></span><time class="cherrie-chat__time"></time>';
-      head.firstChild.textContent = m.author || "";
-      head.lastChild.textContent = m.time || "";
-      el.appendChild(head);
-    }
-    const text = document.createElement("div");
-    text.className = "cherrie-chat__text";
-    text.textContent = m.text || "";
-    el.appendChild(text);
-    if (m.cites && m.cites.length) {
-      const cs = document.createElement("div");
-      cs.className = "cherrie-chat__cites";
-      m.cites.forEach(c => {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "cherrie-chat__cite"; b.setAttribute("data-cite", c.id);
-        if (c.kind) { const k = document.createElement("b"); k.textContent = c.kind; b.appendChild(k); }
-        const s = document.createElement("span"); s.textContent = c.label; b.appendChild(s);
-        cs.appendChild(b);
-      });
-      el.appendChild(cs);
-    }
-    const foot = document.createElement("div");
-    foot.className = "cherrie-chat__foot";
-    if (m.mine && m.time) { const t = document.createElement("time"); t.className = "cherrie-chat__time"; t.textContent = m.time; foot.appendChild(t); }
-    el.appendChild(foot);
-    setStatus(el, m.status || null);
-    return el;
-  }
-
-  function append(idOrEl, m) {
-    const list = Cherrie.byId(idOrEl);
-    if (!list) return null;
-    const node = m && m.nodeType === 1 ? m : message(m || {});
-    const jump = list.querySelector(".cherrie-chat__jump");
-    list.insertBefore(node, jump || null);
-    return node;
-  }
-
-  /* 상태: "sending"(보내는 중…) · "failed"(보내지 못했다 + 다시 보내기) · null(지운다) */
-  function setStatus(msg, state) {
-    const foot = msg.querySelector(".cherrie-chat__foot");
-    if (!foot) return;
-    const old = foot.querySelector(".cherrie-chat__status");
-    if (old) old.remove();
-    msg.removeAttribute("data-status");
-    if (!state) return;
-    msg.setAttribute("data-status", state);
-    const s = document.createElement("span");
-    if (state === "sending") { s.className = "cherrie-chat__status"; s.textContent = "보내는 중…"; }
-    else {
-      s.className = "cherrie-chat__status cherrie-chat__status--failed";
-      s.setAttribute("role", "alert");
-      s.appendChild(Cherrie.icon("warning-circle"));
-      s.appendChild(document.createTextNode("보내지 못했습니다 · "));
-      const r = document.createElement("button"); r.type = "button"; r.className = "cherrie-chat__retry"; r.textContent = "다시 보내기";
-      s.appendChild(r);
-    }
-    foot.insertBefore(s, foot.firstChild);
-  }
-
-  /* 상대가 쓰는 중: 목록 끝에 점 셋을 둔다. on=false 면 지운다 */
-  function typing(idOrEl, on, m) {
-    const list = Cherrie.byId(idOrEl);
-    if (!list) return null;
-    const cur = list.querySelector(".cherrie-chat__msg[data-typing]");
-    if (!on) { if (cur) cur.remove(); return null; }
-    if (cur) return cur;
-    const el = message(Object.assign({}, m || {}, { text: "" }));
-    el.setAttribute("data-typing", "");
-    const t = el.querySelector(".cherrie-chat__text");
-    t.innerHTML = '<span class="cherrie-chat__typing" role="status" aria-label="답을 쓰는 중"><i></i><i></i><i></i></span>';
-    return append(list, el);
-  }
-
-  Cherrie.chat = { append: append, message: message, setStatus: setStatus, typing: typing, scrollToEnd: scrollToEnd };
+  Cherrie.chat = Object.assign(Cherrie.chat || {}, { scrollToEnd: scrollToEnd });
 
   /* ── 쓰고 보내는 칸 ── */
   function autosize(ta) {
@@ -3497,9 +3489,181 @@ window.Cherrie = Cherrie;
   Cherrie.chatPanel = { open: open, close: close, toggle: toggle };
 })();
 
+/* ── chat.js ── */
+/* Chat 그리기 — 메시지를 짓고(Cherrie.chat.message·append·setStatus·typing) 목록에 넣는다.
+   지은 메시지·글·다시 보내기 단추에 data-cherrie-part(message·text·retry)를 달아 동작 쪽이 클래스 없이 찾게 한다.
+   따라가기·쓰고 보내기·대화창 여닫기 같은 동작은 chat-actions.js 가 맡는다(헤드리스에서는 코어 chat·composer·chat-panel).
+   아래는 세 부품의 마크업과 이벤트다.
+   마크업:
+   <div class="cherrie-chat" data-cherrie="chat" role="log" aria-live="polite" aria-label="대화"> … .cherrie-chat__msg … </div>
+   <form class="cherrie-composer" data-cherrie="composer"><textarea class="cherrie-composer__input" rows="1" aria-label="메시지"></textarea>
+     <div class="cherrie-composer__bar"> … <button class="cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send" type="submit" aria-label="보내기">…</button>
+     <button data-cherrie-part="stop" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop" type="button">멈추기</button></div></form>
+   <button class="cherrie-chat-launcher" data-cherrie="chat-launcher" aria-controls="ask" aria-expanded="false">…</button>
+   <section class="cherrie-chat-panel" id="ask" data-cherrie="chat-panel" role="dialog" aria-modal="false" aria-labelledby="…" hidden> … </section>
+   이벤트: cherrie-composer:send {text}(취소하면 칸을 비우지 않는다) · cherrie-composer:stop · cherrie-chat:retry {message} · cherrie-chat:cite {cite} · cherrie-chat:copy {text} */
+(() => {
+  /* 메시지 한 건을 만든다. 글은 textContent 로 넣는다(서식이 필요하면 소비자가 만든 노드를 append 에 바로 넘긴다).
+     m: { mine, author, avatar(img 주소), time, text, status: "sending"|"failed", cites: [{id, label, kind}] } */
+  function message(m) {
+    const el = document.createElement("div");
+    el.className = "cherrie-chat__msg" + (m.mine ? " cherrie-chat__msg--mine" : "");
+    el.setAttribute("data-cherrie-part", "message");
+    if (!m.mine) {
+      const av = document.createElement("div");
+      av.className = "cherrie-chat__avatar";
+      if (m.avatar) { const img = document.createElement("img"); img.src = m.avatar; img.alt = ""; av.appendChild(img); }
+      else { const a = document.createElement("span"); a.className = "cherrie-avatar cherrie-avatar--sm"; a.textContent = (m.author || "?").slice(0, 1); av.appendChild(a); }
+      el.appendChild(av);
+      const head = document.createElement("div");
+      head.className = "cherrie-chat__head";
+      head.innerHTML = '<span class="cherrie-chat__author"></span><time class="cherrie-chat__time"></time>';
+      head.firstChild.textContent = m.author || "";
+      head.lastChild.textContent = m.time || "";
+      el.appendChild(head);
+    }
+    const text = document.createElement("div");
+    text.className = "cherrie-chat__text";
+    text.setAttribute("data-cherrie-part", "text");
+    text.textContent = m.text || "";
+    el.appendChild(text);
+    if (m.cites && m.cites.length) {
+      const cs = document.createElement("div");
+      cs.className = "cherrie-chat__cites";
+      m.cites.forEach(c => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "cherrie-chat__cite"; b.setAttribute("data-cite", c.id);
+        if (c.kind) { const k = document.createElement("b"); k.textContent = c.kind; b.appendChild(k); }
+        const s = document.createElement("span"); s.textContent = c.label; b.appendChild(s);
+        cs.appendChild(b);
+      });
+      el.appendChild(cs);
+    }
+    const foot = document.createElement("div");
+    foot.className = "cherrie-chat__foot";
+    if (m.mine && m.time) { const t = document.createElement("time"); t.className = "cherrie-chat__time"; t.textContent = m.time; foot.appendChild(t); }
+    el.appendChild(foot);
+    setStatus(el, m.status || null);
+    return el;
+  }
+
+  function append(idOrEl, m) {
+    const list = Cherrie.byId(idOrEl);
+    if (!list) return null;
+    const node = m && m.nodeType === 1 ? m : message(m || {});
+    const jump = list.querySelector(".cherrie-chat__jump");
+    list.insertBefore(node, jump || null);
+    return node;
+  }
+
+  /* 상태: "sending"(보내는 중…) · "failed"(보내지 못했다 + 다시 보내기) · null(지운다) */
+  function setStatus(msg, state) {
+    const foot = msg.querySelector(".cherrie-chat__foot");
+    if (!foot) return;
+    const old = foot.querySelector(".cherrie-chat__status");
+    if (old) old.remove();
+    msg.removeAttribute("data-status");
+    if (!state) return;
+    msg.setAttribute("data-status", state);
+    const s = document.createElement("span");
+    if (state === "sending") { s.className = "cherrie-chat__status"; s.textContent = "보내는 중…"; }
+    else {
+      s.className = "cherrie-chat__status cherrie-chat__status--failed";
+      s.setAttribute("role", "alert");
+      s.appendChild(Cherrie.icon("warning-circle"));
+      s.appendChild(document.createTextNode("보내지 못했습니다 · "));
+      const r = document.createElement("button"); r.type = "button"; r.className = "cherrie-chat__retry"; r.setAttribute("data-cherrie-part", "retry"); r.textContent = "다시 보내기";
+      s.appendChild(r);
+    }
+    foot.insertBefore(s, foot.firstChild);
+  }
+
+  /* 상대가 쓰는 중: 목록 끝에 점 셋을 둔다. on=false 면 지운다 */
+  function typing(idOrEl, on, m) {
+    const list = Cherrie.byId(idOrEl);
+    if (!list) return null;
+    const cur = list.querySelector(".cherrie-chat__msg[data-typing]");
+    if (!on) { if (cur) cur.remove(); return null; }
+    if (cur) return cur;
+    const el = message(Object.assign({}, m || {}, { text: "" }));
+    el.setAttribute("data-typing", "");
+    const t = el.querySelector(".cherrie-chat__text");
+    t.innerHTML = '<span class="cherrie-chat__typing" role="status" aria-label="답을 쓰는 중"><i></i><i></i><i></i></span>';
+    return append(list, el);
+  }
+
+  Cherrie.chat = Object.assign(Cherrie.chat || {}, { append: append, message: message, setStatus: setStatus, typing: typing });
+})();
+
+/* ── code-block-actions.js ── */
+/* CodeBlock 동작 — 복사와 펼치기. 그리기(code-block.js)가 단 data-cherrie-part 로 조작부를 찾는다.
+   뿌리에 위임으로 붙으므로 그리기보다 먼저 붙어도 된다. 헤드리스에서는 코어 code-block 이 같은 일을 한다. */
+(() => {
+  /* 복사: 권한 창이 열린 채 답이 없는 환경에서도 1초 뒤엔 글자 선택으로 넘어간다 */
+  function writeClip(text) {
+    if (!(navigator.clipboard && navigator.clipboard.writeText)) return Promise.reject(new Error("no clipboard"));
+    return Promise.race([
+      navigator.clipboard.writeText(text),
+      new Promise((_, no) => { setTimeout(() => { no(new Error("timeout")); }, 1000); })
+    ]);
+  }
+  const part = (root, name) => root.querySelector(`[data-cherrie-part="${name}"]`);
+
+  /* 코드 칸의 가로 넘침 표시(data-overflow-start·end). 00-core 의 넘침 감시를 쓴다 */
+  Cherrie.register("code-block-overflow", pre => { Cherrie.overflow.watch(pre); }, { selector: ".cherrie-code-block pre" });
+
+  Cherrie.register("code-block-actions", root => {
+    let timer = 0;
+    function flash(msg, labelText, ok) {
+      const copyBtn = part(root, "copy"), status = part(root, "status");
+      const tx = part(root, "copy-label");
+      if (copyBtn && ok) copyBtn.setAttribute("data-copied", "");
+      if (copyBtn && tx) tx.textContent = labelText;
+      if (status) status.textContent = msg;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (copyBtn) copyBtn.removeAttribute("data-copied");
+        if (copyBtn && tx) tx.textContent = "복사";
+        if (status) status.textContent = "";
+      }, 1500);
+    }
+    function selectAll() {
+      const code = root.querySelector("pre code") || root.querySelector("pre");
+      if (!code) return;
+      const r = document.createRange(); r.selectNodeContents(code);
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    }
+    function copy() {
+      const source = Cherrie.codeBlock.source(root);
+      const done = () => { flash("코드를 복사했습니다.", "복사했습니다", true); };
+      const fail = () => { selectAll(); flash("복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요.", "선택했습니다"); };
+      (source === null ? Promise.reject(new Error("not drawn")) : writeClip(source)).then(done, fail);
+    }
+    function toggle(b) {
+      const open = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", String(open));
+      if (open) root.removeAttribute("data-collapsed"); else root.setAttribute("data-collapsed", "");
+      const t = part(b, "expand-label");
+      if (t) t.textContent = open ? "접기" : "펼치기";
+    }
+    function click(e) {
+      const hit = e.target.closest("[data-cherrie-part]");
+      if (!hit || !root.contains(hit)) return;
+      const name = hit.getAttribute("data-cherrie-part");
+      const owner = name === "copy" || name === "expand" ? hit : hit.closest('[data-cherrie-part="copy"], [data-cherrie-part="expand"]');
+      if (!owner) return;
+      if (owner.getAttribute("data-cherrie-part") === "copy") copy(); else toggle(owner);
+    }
+    root.addEventListener("click", click);
+    return () => { root.removeEventListener("click", click); clearTimeout(timer); };
+  }, { selector: ".cherrie-code-block" });
+})();
+
 /* ── code-block.js ── */
-/* CodeBlock — 머리줄(파일·언어·복사), 줄 나누기(번호·강조·diff), 펼치기.
-   window.hljs 가 있으면 칠하고, 없으면 칠하지 않은 채로 둔다. 뼈대는 라이브러리에 기대지 않는다. */
+/* CodeBlock 그리기 — 머리줄(파일·언어·복사 단추), 줄 나누기(번호·강조·diff), 펼치기 단추의 자리.
+   window.hljs 가 있으면 칠하고, 없으면 칠하지 않은 채로 둔다. 뼈대는 라이브러리에 기대지 않는다.
+   누르는 동작(복사·펼치기)은 code-block-actions.js 가 맡는다(헤드리스에서는 코어 code-block). 그려 넣은 조작부에는
+   data-cherrie-part(copy·copy-label·status·expand·expand-label)를 달아 동작 쪽이 클래스 없이 찾게 한다. */
 (() => {
   const NAMES = {
     js: "JavaScript", javascript: "JavaScript", jsx: "JSX", ts: "TypeScript", typescript: "TypeScript", tsx: "TSX",
@@ -3514,15 +3678,8 @@ window.Cherrie = Cherrie;
     return NAMES[lang.toLowerCase()] || lang.charAt(0).toUpperCase() + lang.slice(1);
   }
   let uid = 0;
-
-  /* 복사: 권한 창이 열린 채 답이 없는 환경에서도 1초 뒤엔 글자 선택으로 넘어간다 */
-  function writeClip(text) {
-    if (!(navigator.clipboard && navigator.clipboard.writeText)) return Promise.reject(new Error("no clipboard"));
-    return Promise.race([
-      navigator.clipboard.writeText(text),
-      new Promise((_, no) => { setTimeout(() => { no(new Error("timeout")); }, 1000); })
-    ]);
-  }
+  /* 원문(줄로 나누기 전 글자). 복사는 이것을 쓴다 */
+  const sources = new WeakMap();
 
   function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
@@ -3659,44 +3816,25 @@ window.Cherrie = Cherrie;
         copyBtn = document.createElement("button");
         copyBtn.type = "button";
         copyBtn.className = "cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-code-block__copy";
+        copyBtn.setAttribute("data-cherrie-part", "copy");
         const ic = document.createElement("span"); ic.className = "cherrie-code-block__copy-icon";
         ic.appendChild(Cherrie.icon("copy")); ic.appendChild(Cherrie.icon("check"));
-        const tx = document.createElement("span"); tx.className = "cherrie-code-block__copy-label"; tx.textContent = "복사";
+        const tx = document.createElement("span"); tx.className = "cherrie-code-block__copy-label"; tx.setAttribute("data-cherrie-part", "copy-label"); tx.textContent = "복사";
         copyBtn.appendChild(ic); copyBtn.appendChild(tx);
         head.appendChild(copyBtn);
       }
       root.insertBefore(head, body);
     } else {
+      /* 작성자가 머리줄을 직접 쓴 경우: 복사 단추와 글자 칸에 부위 이름을 단다 */
       copyBtn = root.querySelector(".cherrie-code-block__copy");
+      if (copyBtn && !copyBtn.hasAttribute("data-cherrie-part")) copyBtn.setAttribute("data-cherrie-part", "copy");
+      const tx = copyBtn && copyBtn.querySelector(".cherrie-code-block__copy-label");
+      if (tx && !tx.hasAttribute("data-cherrie-part")) tx.setAttribute("data-cherrie-part", "copy-label");
     }
     status = document.createElement("span");
-    status.className = "cherrie-code-block__status"; status.setAttribute("role", "status");
+    status.className = "cherrie-code-block__status"; status.setAttribute("role", "status"); status.setAttribute("data-cherrie-part", "status");
     root.appendChild(status);
-
-    let timer = 0;
-    function flash(msg, labelText, ok) {
-      if (!copyBtn) { status.textContent = msg; return; }
-      const tx = copyBtn.querySelector(".cherrie-code-block__copy-label");
-      if (ok) copyBtn.setAttribute("data-copied", "");
-      if (tx) tx.textContent = labelText;
-      status.textContent = msg;
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        copyBtn.removeAttribute("data-copied");
-        if (tx) tx.textContent = "복사";
-        status.textContent = "";
-      }, 1500);
-    }
-    function selectAll() {
-      const r = document.createRange(); r.selectNodeContents(code);
-      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-    }
-    function copy() {
-      const done = () => { flash("코드를 복사했습니다.", "복사했습니다", true); };
-      const fail = () => { selectAll(); flash("복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요.", "선택했습니다"); };
-      writeClip(source).then(done, fail);
-    }
-    if (copyBtn) copyBtn.addEventListener("click", copy);
+    sources.set(root, source);
 
     /* 펼치기 */
     const maxAttr = parseInt(root.getAttribute("data-max-height"), 10);
@@ -3710,29 +3848,27 @@ window.Cherrie = Cherrie;
       more = document.createElement("div"); more.className = "cherrie-code-block__more";
       const b = document.createElement("button");
       b.type = "button"; b.className = "cherrie-btn cherrie-btn--text cherrie-btn--sm";
-      b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", pre.id);
-      const t = document.createElement("span"); t.textContent = "펼치기";
+      b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", pre.id); b.setAttribute("data-cherrie-part", "expand");
+      const t = document.createElement("span"); t.textContent = "펼치기"; t.setAttribute("data-cherrie-part", "expand-label");
       b.appendChild(t); b.appendChild(Cherrie.icon("caret-down"));
-      b.addEventListener("click", () => {
-        const open = b.getAttribute("aria-expanded") !== "true";
-        b.setAttribute("aria-expanded", String(open));
-        if (open) root.removeAttribute("data-collapsed"); else root.setAttribute("data-collapsed", "");
-        t.textContent = open ? "접기" : "펼치기";
-      });
       more.appendChild(b); root.appendChild(more);
     }
     setupCollapse();
 
     /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 줄로 나눈 코드를 원문 글자로 되돌리고 지은 칸을 걷는다 */
     return function cleanup() {
-      clearTimeout(timer);
-      if (copyBtn) copyBtn.removeEventListener("click", copy);
+      sources.delete(root);
       code.textContent = source;
       status.remove();
       if (head) head.remove();
       if (more) { more.remove(); root.removeAttribute("data-collapsible"); root.removeAttribute("data-collapsed"); }
     };
   });
+
+  Cherrie.codeBlock = {
+    /** 줄로 나누기 전 원문. 그리기 전이면 null */
+    source(root) { return sources.has(root) ? sources.get(root) : null; }
+  };
 })();
 
 /* ── combobox.js ── */
@@ -8407,10 +8543,10 @@ window.Cherrie = Cherrie;
     sheet.setAttribute("data-snap", "half");
     sheet.setAttribute("aria-labelledby", `${id}-title`);
     sheet.setAttribute("data-filter-bar-sheet", "");
-    sheet.innerHTML = `<section class="cherrie-bottom-sheet__panel"><button type="button" class="cherrie-bottom-sheet__grabber"></button>`
-      + `<div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title" id="${id}-title">필터</h2>`
+    sheet.innerHTML = `<section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel"><button type="button" class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber"></button>`
+      + `<div class="cherrie-bottom-sheet__head" data-cherrie-part="head"><h2 class="cherrie-bottom-sheet__title" id="${id}-title">필터</h2>`
       + `<button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close>${CLOSE_ICON}</button></div>`
-      + `<div class="cherrie-bottom-sheet__body"></div>`
+      + `<div class="cherrie-bottom-sheet__body" data-cherrie-part="body"></div>`
       + `<div class="cherrie-bottom-sheet__foot"><div class="cherrie-filter-bar__sheet-actions">`
       + `<button type="button" class="cherrie-btn cherrie-btn--secondary" data-filter-reset>초기화</button>`
       + `<button type="button" class="cherrie-btn cherrie-btn--primary" data-cherrie-close>결과 보기</button>`
@@ -9157,18 +9293,15 @@ window.Cherrie = Cherrie;
   };
 })();
 
-/* ── mermaid.js ── */
-/* Mermaid — window.mermaid 가 있으면 그린다. 엄격 모드(securityLevel strict)·테마 변수는 현재 CSS 변수에서 읽는다.
-   화면에 들어올 때 그리고, data-theme 이 바뀌면 다시 그린다. */
+/* ── mermaid-actions.js ── */
+/* Mermaid 동작 — 보기 탭, 확대·축소·맞추기, 원문 복사. 그리기(mermaid.js)가 단 data-cherrie-part 로 조작부를 찾는다.
+   문서에 위임으로 붙으므로 그리기보다 먼저 붙어도 된다. 헤드리스에서는 코어 mermaid 가 같은 일을 한다.
+   알림: cherrie-mermaid:view { view }·zoom { zoom }·fit. 그리기가 받아 칸을 바꾸고 배율을 적용한다. 배율은 뿌리 data-zoom 에 있다. */
 (() => {
-  let uid = 0;
-  let instances = [];
-  const kept = new WeakMap(); // 문서에서 빠질 때의 보기(다이어그램·원문)와 확대 배율. 다시 붙으면 이어받는다
-  let queue = Promise.resolve();
-  const cache = {}; // 테마+원문 → 그린 svg. 같은 원문을 다시 그릴 때(글 미리보기) 아낀다
-  const cvs = document.createElement("canvas");
-  cvs.width = cvs.height = 1;
-  const cx = cvs.getContext("2d", { willReadFrequently: true });
+  const MIN = 0.25, MAX = 3, STEP = 0.25;
+  const part = (root, name) => root.querySelector(`[data-cherrie-part="${name}"]`);
+  const rootOf = el => el.closest('[data-cherrie~="mermaid"]');
+  function emit(root, name, detail) { root.dispatchEvent(new CustomEvent(`cherrie-mermaid:${name}`, { detail, bubbles: true })); }
 
   /* 복사: 권한 창이 열린 채 답이 없는 환경에서도 1초 뒤엔 글자 선택으로 넘어간다 */
   function writeClip(text) {
@@ -9178,6 +9311,95 @@ window.Cherrie = Cherrie;
       new Promise((_, no) => { setTimeout(() => { no(new Error("timeout")); }, 1000); })
     ]);
   }
+
+  function setView(root, v, focusTab) {
+    const tabs = Array.prototype.slice.call(root.querySelectorAll('[data-cherrie-part="tab"]'));
+    tabs.forEach(t => {
+      const on = t.getAttribute("data-mermaid-view") === v;
+      t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
+      if (on && focusTab) t.focus();
+    });
+    if (root.getAttribute("data-view") === v) return;
+    root.setAttribute("data-view", v);
+    emit(root, "view", { view: v });
+  }
+  /** 배율 글자와 끝에 닿은 단추. 그리기가 맞춘 배율(data-zoom)이 바뀔 때도 부른다 */
+  function syncZoom(root) {
+    const z = Number(root.getAttribute("data-zoom")) || 1;
+    const label = part(root, "zoom-label"), out = part(root, "zoom-out"), inn = part(root, "zoom-in");
+    if (label) label.textContent = `${Math.round(z * 100)}%`;
+    if (out) out.disabled = z <= MIN;
+    if (inn) inn.disabled = z >= MAX;
+  }
+  function zoomBy(root, d) {
+    const z = Number(root.getAttribute("data-zoom")) || 1;
+    emit(root, "zoom", { zoom: Math.min(MAX, Math.max(MIN, Math.round((z + d) * 100) / 100)) });
+  }
+
+  const timers = new WeakMap();
+  function flash(root, msg) {
+    const status = part(root, "status"), btn = part(root, "copy");
+    status.textContent = msg;
+    // 옛 버릇: 복사하지 못했어도 check 를 띄웠다(헤드리스는 성공할 때만)
+    btn.replaceChildren(Cherrie.icon("check"));
+    clearTimeout(timers.get(root));
+    timers.set(root, setTimeout(() => { status.textContent = ""; btn.replaceChildren(Cherrie.icon("copy")); }, 1500));
+  }
+  function copy(root) {
+    const src = part(root, "source");
+    writeClip(src.textContent).then(() => { flash(root, "원문을 복사했습니다."); }, () => {
+      setView(root, "source");
+      const r = document.createRange(); r.selectNodeContents(src);
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      flash(root, "복사하지 못했습니다. 선택된 원문을 직접 복사해 주세요.");
+    });
+  }
+
+  document.addEventListener("click", e => {
+    const el = e.target.closest && e.target.closest("[data-cherrie-part]");
+    const root = el && rootOf(el);
+    if (!root) return;
+    const name = el.getAttribute("data-cherrie-part");
+    if (name === "tab") setView(root, el.getAttribute("data-mermaid-view"));
+    else if (name === "zoom-in") zoomBy(root, STEP);
+    else if (name === "zoom-out") zoomBy(root, -STEP);
+    else if (name === "fit") emit(root, "fit");
+    else if (name === "copy") copy(root);
+  });
+  document.addEventListener("keydown", e => {
+    const el = e.target.closest && e.target.closest('[data-cherrie-part="tablist"], [data-cherrie-part="viewport"]');
+    const root = el && rootOf(el);
+    if (!root) return;
+    if (el.getAttribute("data-cherrie-part") === "tablist") {
+      if (["ArrowRight", "ArrowLeft", "Home", "End"].indexOf(e.key) < 0) return;
+      e.preventDefault();
+      setView(root, e.key === "ArrowLeft" || e.key === "Home" ? "diagram" : "source", true);
+      return;
+    }
+    if (e.key === "+" || e.key === "=") zoomBy(root, STEP);
+    else if (e.key === "-") zoomBy(root, -STEP);
+    else if (e.key === "0") emit(root, "fit");
+  });
+  new MutationObserver(records => {
+    records.forEach(r => { if (r.target.matches && r.target.matches('[data-cherrie~="mermaid"]')) syncZoom(r.target); });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-zoom"], subtree: true });
+})();
+
+/* ── mermaid.js ── */
+/* Mermaid — window.mermaid 가 있으면 그린다. 엄격 모드(securityLevel strict)·테마 변수는 현재 CSS 변수에서 읽는다.
+   화면에 들어올 때 그리고, data-theme 이 바뀌면 다시 그린다.
+   보기 탭·확대 단추·원문 복사의 동작은 mermaid-actions.js(헤드리스에서는 코어 mermaid)가 맡는다. 그리기는 조작부에 data-cherrie-part 를 달고,
+   동작이 내는 cherrie-mermaid:view { view }·zoom { zoom }·fit 을 받아 칸을 바꾸고 배율을 적용한다.
+   맞춘 배율과 지금 보기는 뿌리 data-zoom·data-view 에 적어 동작과 나눈다. */
+(() => {
+  let uid = 0;
+  let instances = [];
+  const kept = new WeakMap(); // 문서에서 빠질 때의 보기(다이어그램·원문)와 확대 배율. 다시 붙으면 이어받는다
+  let queue = Promise.resolve();
+  const cache = {}; // 테마+원문 → 그린 svg. 같은 원문을 다시 그릴 때(글 미리보기) 아낀다
+  const cvs = document.createElement("canvas");
+  cvs.width = cvs.height = 1;
+  const cx = cvs.getContext("2d", { willReadFrequently: true });
 
   function enqueue(fn) {
     const run = queue.then(fn, fn);
@@ -9301,13 +9523,13 @@ window.Cherrie = Cherrie;
     return e;
   }
 
-  function iconBtn(label, icon, onClick) {
+  function iconBtn(label, icon, part) {
     const anchor = mk("span", "cherrie-tooltip-anchor");
     anchor.setAttribute("data-cherrie", "tooltip");
     const b = mk("button", "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon");
     b.type = "button"; b.setAttribute("aria-label", label);
+    b.setAttribute("data-cherrie-part", part);
     b.appendChild(Cherrie.icon(icon));
-    b.addEventListener("click", onClick);
     anchor.appendChild(b);
     anchor.appendChild(mk("span", "cherrie-tooltip", label));
     return { anchor, button: b };
@@ -9322,7 +9544,7 @@ window.Cherrie = Cherrie;
     /* 캡션: 이 그림이 말하는 주장 한 문장. data-caption 이 먼저, 없으면 원문의 accDescr */
     const caption = (root.getAttribute("data-caption") || (accD && accD[1].replace(/\s+/g, " ").trim()) || "");
     const id = ++uid;
-    let z = 1, auto = true, nat = null, state = "idle", view = "diagram", dead = false, timer = 0;
+    let z = 1, auto = true, nat = null, state = "idle", view = "diagram", dead = false;
     const was = kept.get(root);
     kept.delete(root);
     if (was) { z = was.z; auto = was.auto; }
@@ -9338,22 +9560,26 @@ window.Cherrie = Cherrie;
     head.appendChild(mk("span", "cherrie-mermaid__title", title));
     const tabs = mk("div", "cherrie-tabs cherrie-tabs--segmented");
     const list = mk("div", "cherrie-tabs__list"); list.setAttribute("role", "tablist"); list.setAttribute("aria-label", `${title} 보기 방식`);
+    list.setAttribute("data-cherrie-part", "tablist");
     const tabD = mk("button", "cherrie-tabs__tab", "다이어그램");
     const tabS = mk("button", "cherrie-tabs__tab", "원문");
     [tabD, tabS].forEach((t, i) => {
       t.type = "button"; t.setAttribute("role", "tab");
       t.id = `cherrie-mmd-tab-${id}-${i}`;
+      t.setAttribute("data-cherrie-part", "tab");
+      t.setAttribute("data-mermaid-view", i ? "source" : "diagram");
     });
     list.appendChild(tabD); list.appendChild(tabS); tabs.appendChild(list); head.appendChild(tabs);
 
     const tools = mk("div", "cherrie-mermaid__tools");
-    const zoomOut = iconBtn("축소", "magnifying-glass-minus", () => { zoomBy(-0.25); });
+    const zoomOut = iconBtn("축소", "magnifying-glass-minus", "zoom-out");
     const zoomLabel = mk("span", "cherrie-mermaid__zoom", "100%");
-    const zoomIn = iconBtn("확대", "magnifying-glass-plus", () => { zoomBy(0.25); });
-    const fitBtn = iconBtn("화면에 맞추기", "corners-in", () => { auto = true; fitAll = true; fit(); });
+    zoomLabel.setAttribute("data-cherrie-part", "zoom-label");
+    const zoomIn = iconBtn("확대", "magnifying-glass-plus", "zoom-in");
+    const fitBtn = iconBtn("화면에 맞추기", "corners-in", "fit");
     const zoomGroup = mk("div", "cherrie-mermaid__tools");
     [zoomOut.anchor, zoomLabel, zoomIn.anchor, fitBtn.anchor].forEach(n => { zoomGroup.appendChild(n); });
-    const copyBtn = iconBtn("원문 복사", "copy", copy);
+    const copyBtn = iconBtn("원문 복사", "copy", "copy");
     tools.appendChild(zoomGroup); tools.appendChild(mk("span", "cherrie-mermaid__sep")); tools.appendChild(copyBtn.anchor);
     head.appendChild(tools);
     root.appendChild(head);
@@ -9362,6 +9588,7 @@ window.Cherrie = Cherrie;
     const body = mk("div", "cherrie-mermaid__body");
     const viewport = mk("div", "cherrie-mermaid__viewport");
     viewport.tabIndex = 0; viewport.setAttribute("role", "region"); viewport.setAttribute("aria-label", `${title} 그림`);
+    viewport.setAttribute("data-cherrie-part", "viewport");
     const sizer = mk("div", "cherrie-mermaid__sizer");
     const stage = mk("div", "cherrie-mermaid__stage");
     sizer.appendChild(stage); viewport.appendChild(sizer);
@@ -9372,6 +9599,7 @@ window.Cherrie = Cherrie;
     const err = mk("div", "cherrie-mermaid__error"); err.hidden = true;
     const srcPre = mk("pre", "cherrie-mermaid__source", source); srcPre.hidden = true; srcPre.tabIndex = 0;
     srcPre.setAttribute("role", "region"); srcPre.setAttribute("aria-label", `${title} 원문`);
+    srcPre.setAttribute("data-cherrie-part", "source");
     viewport.hidden = true;
     [wait, viewport, err, srcPre].forEach(n => { body.appendChild(n); });
     root.appendChild(body);
@@ -9380,16 +9608,20 @@ window.Cherrie = Cherrie;
       root.appendChild(mk("figcaption", "cherrie-mermaid__caption", caption));
     }
     const status = mk("span", "cherrie-mermaid__status"); status.setAttribute("role", "status");
+    status.setAttribute("data-cherrie-part", "status");
     root.appendChild(status);
 
-    function setView(v, focusTab) {
+    /* 처음 보기(다시 붙으면 이어받은 보기)는 그리기가 적는다. 탭 상태는 동작이 이 값을 보고 맞춘다 */
+    function setView(v) {
       view = v;
       const isD = v === "diagram";
+      root.setAttribute("data-view", v);
       tabD.setAttribute("aria-selected", String(isD)); tabD.tabIndex = isD ? 0 : -1;
       tabS.setAttribute("aria-selected", String(!isD)); tabS.tabIndex = isD ? -1 : 0;
       refreshPanels();
-      if (focusTab) (isD ? tabD : tabS).focus();
     }
+    const onView = e => { view = e.detail.view === "source" ? "source" : "diagram"; refreshPanels(); };
+    root.addEventListener("cherrie-mermaid:view", onView);
     /* state: idle(아직 안 그림) · loading · drawn · error. 바깥(캡처 도구·시험)이 그리기가 끝났는지 알 수 있게 data-status 로도 둔다 */
     function refreshPanels() {
       const isD = view === "diagram";
@@ -9400,14 +9632,7 @@ window.Cherrie = Cherrie;
       srcPre.hidden = isD;
       zoomGroup.hidden = !(isD && state === "drawn");
     }
-    tabD.addEventListener("click", () => { setView("diagram"); });
-    tabS.addEventListener("click", () => { setView("source"); });
-    list.addEventListener("keydown", e => {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "Home" || e.key === "End") {
-        e.preventDefault();
-        setView(e.key === "ArrowLeft" || e.key === "Home" ? "diagram" : "source", true);
-      }
-    });
+
 
     /* 확대·축소·맞추기 */
     if (root.hasAttribute("data-max")) root.style.setProperty("--_max", root.getAttribute("data-max"));
@@ -9422,9 +9647,7 @@ window.Cherrie = Cherrie;
       sizer.style.height = `${Math.ceil(nat.h * z)}px`;
       // 실제로 가로로 넘칠 때만(계산값 대신 상자의 스크롤 폭으로 판정)
       root.toggleAttribute("data-overflow-x", viewport.scrollWidth - viewport.clientWidth > 24 && !(auto && z < 1)); // 반올림으로 생기는 몇 px 넘침은 무시
-      zoomLabel.textContent = `${Math.round(z * 100)}%`;
-      zoomOut.button.disabled = z <= 0.25;
-      zoomIn.button.disabled = z >= 3;
+      root.setAttribute("data-zoom", String(z));
     }
     /* 저절로 줄이는 한도. 두 렌더러(Mermaid·Armatura) 모두 같다. 이보다 더 줄여야 들어가면 줄이지 않고(100%) 가로 스크롤로 보인다.
        390 폭에서 Mermaid 그림을 61% 로 줄여 13px 상자 글자가 8px 남짓이 되던 것을 막는다(13px × 0.7 ≈ 9px).
@@ -9438,37 +9661,17 @@ window.Cherrie = Cherrie;
       if (!force && z < READABLE) z = 1;
       apply();
     }
-    function zoomBy(d) { auto = false; fitAll = false; z = Math.min(3, Math.max(0.25, Math.round((z + d) * 100) / 100)); apply(); }
-    viewport.addEventListener("keydown", e => {
-      if (e.key === "+" || e.key === "=") zoomBy(0.25);
-      else if (e.key === "-") zoomBy(-0.25);
-      else if (e.key === "0") { auto = true; fitAll = true; fit(); }
-    });
+    const onZoom = e => { auto = false; fitAll = false; z = e.detail.zoom; apply(); };
+    const onFit = () => { auto = true; fitAll = true; fit(); };
+    root.addEventListener("cherrie-mermaid:zoom", onZoom);
+    root.addEventListener("cherrie-mermaid:fit", onFit);
     let ro = null;
     if (window.ResizeObserver) {
       ro = new ResizeObserver(() => { if (auto && state === "drawn" && view === "diagram") fit(); });
       ro.observe(viewport);
     }
 
-    /* 원문 복사 */
-    function copy() {
-      const ok = () => { flash("원문을 복사했습니다."); };
-      const ng = () => {
-        setView("source");
-        const r = document.createRange(); r.selectNodeContents(srcPre);
-        const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-        flash("복사하지 못했습니다. 선택된 원문을 직접 복사해 주세요.");
-      };
-      writeClip(source).then(ok, ng);
-    }
-    function flash(msg) {
-      status.textContent = msg;
-      const ic = copyBtn.button.querySelector("svg");
-      const done = Cherrie.icon("check");
-      ic.replaceWith(done);
-      clearTimeout(timer);
-      timer = setTimeout(() => { status.textContent = ""; done.replaceWith(Cherrie.icon("copy")); }, 1500);
-    }
+    /* 원문 복사는 동작이 맡는다(원문 칸 data-cherrie-part="source" 의 글자) */
 
     /* 오류 상자 */
     function showError(e) {
@@ -9602,6 +9805,7 @@ window.Cherrie = Cherrie;
     instances = instances.filter(i => i.root.isConnected);
     instances.push(entry);
     setView(was ? was.view : "diagram");
+    root.setAttribute("data-zoom", String(z));
     refreshPanels();
     if (window.IntersectionObserver) {
       io = new IntersectionObserver(items => {
@@ -9613,7 +9817,10 @@ window.Cherrie = Cherrie;
     root.__armaturaMermaid = { redraw: draw, source() { return source; } };
 
     return function cleanup() {
-      dead = true; clearTimeout(timer);
+      dead = true;
+      root.removeEventListener("cherrie-mermaid:view", onView);
+      root.removeEventListener("cherrie-mermaid:zoom", onZoom);
+      root.removeEventListener("cherrie-mermaid:fit", onFit);
       if (io) io.disconnect();
       if (ro) ro.disconnect();
       instances = instances.filter(x => x !== entry);
@@ -9664,7 +9871,7 @@ window.Cherrie = Cherrie;
 })();
 
 /* ── metadata-list.js ── */
-/* MetadataList — 복사가 성공한 뒤에만 체크를 보인다. */
+/* MetadataList — 복사가 성공한 뒤에만 체크를 보인다. 단추 이름(aria-label)은 작성자 것을 그대로 두고 「복사했습니다.」는 알림 칸만 읽는다. */
 (() => {
   const states = new WeakMap();
   Cherrie.register("metadata-list", root => {
@@ -9672,16 +9879,14 @@ window.Cherrie = Cherrie;
     function restore(button) {
       clearTimeout(timers.get(button)); timers.delete(button);
       button.removeAttribute("data-copied");
-      if (button.hasAttribute("data-copy-label")) button.setAttribute("aria-label", button.getAttribute("data-copy-label"));
       const icon = button.querySelector(".cherrie-icon"); if (icon) icon.replaceWith(Cherrie.icon("copy"));
     }
     function copy(button) {
       const value = button.getAttribute("data-copy");
       if (value === null || !navigator.clipboard || !navigator.clipboard.writeText) { restore(button); status("이 환경에서는 복사할 수 없습니다. 값을 선택해 직접 복사해 주세요."); return Promise.resolve(false); }
       return navigator.clipboard.writeText(value).then(() => {
-        const original = button.getAttribute("data-copy-label") || button.getAttribute("aria-label") || "값 복사";
-        button.setAttribute("data-copy-label", original);
-        button.setAttribute("data-copied", "true"); button.setAttribute("aria-label", "복사했습니다");
+        if (!button.hasAttribute("aria-label")) button.setAttribute("aria-label", "값 복사");
+        button.setAttribute("data-copied", "");
         const icon = button.querySelector(".cherrie-icon"); if (icon) icon.replaceWith(Cherrie.icon("check"));
         status("복사했습니다.");
         clearTimeout(timers.get(button));
@@ -11204,10 +11409,10 @@ window.Cherrie = Cherrie;
       // 시트 높이는 항목 수에 맞춘다(select.css). 화면 절반을 넘으면 절반에서 멈추고 끌어 올리면 전체가 된다
       sheet.setAttribute("data-fit", "");
       const title = (select.labels && select.labels[0] ? select.labels[0].textContent : select.getAttribute("aria-label") || "").trim() || "고르기";
-      sheet.innerHTML = '<section class="cherrie-bottom-sheet__panel"><button type="button" class="cherrie-bottom-sheet__grabber"></button>'
-        + '<div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title"></h2>'
+      sheet.innerHTML = '<section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel"><button type="button" class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber"></button>'
+        + '<div class="cherrie-bottom-sheet__head" data-cherrie-part="head"><h2 class="cherrie-bottom-sheet__title"></h2>'
         + '<button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>'
-        + '<div class="cherrie-bottom-sheet__body"></div></section>';
+        + '<div class="cherrie-bottom-sheet__body" data-cherrie-part="body"></div></section>';
       const h = sheet.querySelector(".cherrie-bottom-sheet__title");
       h.id = `${sid}-title`;
       h.textContent = title;

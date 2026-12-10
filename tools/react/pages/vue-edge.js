@@ -38,3 +38,16 @@ app.component('CNum', N);
 app.component('CNumInput', N.Input);
 app.mount('#a');
 setTimeout(() => document.documentElement.setAttribute('data-react-ready', ''), 100);
+
+// 7단계 묶음 E: 생성 Vue 부품 Table.Wrap 의 넘침 표시(헤드리스 overflow)
+import { h } from 'vue';
+import { Table as VTable } from '../../../src/vue/index.js';
+{
+  const host = document.createElement('div');
+  document.body.append(host);
+  const box = { width: '200px', height: '120px', overflow: 'auto' };
+  const wide = { width: '600px', height: '300px' };
+  createApp({
+    render: () => h(VTable.Wrap, { id: 'v-wo-wrap', style: box }, { default: () => [h(VTable, { style: wide }, { default: () => [h('tbody', null, [h('tr', null, [h('td', null, '넓은 표')])])] })] })
+  }).mount(host);
+}

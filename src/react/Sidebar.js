@@ -17,25 +17,25 @@ SidebarRoot.displayName = "Sidebar.Root";
 
 /** 디자인만의 부위(p) */
 const SidebarBrand = React.forwardRef(function SidebarBrand({ as, className, children, ...props }, ref) {
-  return h(as || "p", { ...props, ref, className: cx("cherrie-sidebar__brand", className) }, children);
+  return h(as || "p", { ...((as || "p") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-sidebar__brand", className) }, children);
 });
 SidebarBrand.displayName = "Sidebar.Brand";
 
 /** 디자인만의 부위(div) */
 const SidebarGroup = React.forwardRef(function SidebarGroup({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-sidebar__group", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-sidebar__group", className) }, children);
 });
 SidebarGroup.displayName = "Sidebar.Group";
 
 /** 디자인만의 부위(p) */
 const SidebarGroupLabel = React.forwardRef(function SidebarGroupLabel({ as, className, children, ...props }, ref) {
-  return h(as || "p", { ...props, ref, className: cx("cherrie-sidebar__group-title", className) }, children);
+  return h(as || "p", { ...((as || "p") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-sidebar__group-title", className) }, children);
 });
 SidebarGroupLabel.displayName = "Sidebar.GroupLabel";
 
 /** 디자인만의 부위(ul) */
 const SidebarList = React.forwardRef(function SidebarList({ as, className, children, ...props }, ref) {
-  return h(as || "ul", { ...props, ref, className: cx("cherrie-sidebar__list", className) }, children);
+  return h(as || "ul", { ...((as || "ul") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-sidebar__list", className) }, children);
 });
 SidebarList.displayName = "Sidebar.List";
 
@@ -65,19 +65,19 @@ SidebarSubItem.displayName = "Sidebar.SubItem";
 
 /** 디자인만의 부위(span) */
 const SidebarLabel = React.forwardRef(function SidebarLabel({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-sidebar__label", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-sidebar__label", className) }, children);
 });
 SidebarLabel.displayName = "Sidebar.Label";
 
 /** 디자인만의 부위(span) */
 const SidebarCount = React.forwardRef(function SidebarCount({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-sidebar__count", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-sidebar__count", className) }, children);
 });
 SidebarCount.displayName = "Sidebar.Count";
 
 /** 디자인만의 부위(span) */
 const SidebarChevron = React.forwardRef(function SidebarChevron({ as, className, children, ...props }, ref) {
-  return h(as || "span", { "aria-hidden": "true", ...props, ref, className: cx("cherrie-sidebar__chevron", className) }, children === undefined ? icon("caret-right") : children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), "aria-hidden": "true", ...props, ref, className: cx("cherrie-sidebar__chevron", className) }, children === undefined ? icon("caret-right") : children);
 });
 SidebarChevron.displayName = "Sidebar.Chevron";
 

@@ -3,6 +3,7 @@
 // data-cherrie-open·data-cherrie-close 는 React 에서 동작에 쓰이지 않는다. 장면의 선택자를 맞추려는 표시일 뿐이다.
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
+import { config } from '../../../src/headless/core/index.js';
 import { Dialog, Drawer, Menu, Combobox, ToggleButton, ToggleGroup, SegmentedControl, icon } from '../../../src/react/index.js';
 import { MultiSelect } from '../../../src/react/index.js';
 import { Select } from '../../../src/react/index.js';
@@ -19,8 +20,8 @@ const { useState, useRef, useEffect } = React;
 
 /** 장면 시험이 명령형 API 를 부를 수 있게(window.CherrieHeadless.get(id)) id 별로 모아 둔다 */
 const apis = {};
-// 요소를 주면 그 요소의 id 로 찾는다(장면이 목차 요소를 넘긴다)
-if (typeof window !== 'undefined') window.CherrieHeadless = { get: x => { const id = typeof x === 'string' ? x : x && x.id; return (apis[id] && apis[id].current) || null; } };
+// 요소를 주면 그 요소의 id 로 찾는다(장면이 목차 요소를 넘긴다). config: 코어의 전역 설정(기준 시각). 장면이 React 앱처럼 코어 config 를 부른다
+if (typeof window !== 'undefined') window.CherrieHeadless = { get: x => { const id = typeof x === 'string' ? x : x && x.id; return (apis[id] && apis[id].current) || null; }, config };
 function useApiFor(id) {
   const ref = useRef(null);
   apis[id] = ref;
@@ -1456,6 +1457,13 @@ function ToolbarDemo() {
 }
 demos.Toolbar = ToolbarDemo;
 
+// data 묶음(7단계)
+import { dataDemos } from './demos-data.jsx';
+Object.assign(demos, dataDemos({ useApiFor }));
+import { codeDemos } from './demos-code.jsx';
+Object.assign(demos, codeDemos);
+import { chatDemos } from './demos-chat.jsx';
+Object.assign(demos, chatDemos);
 /* ── 7단계 묶음 B(float): 떠 있는 층·알림 ──
    data-cherrie="tooltip|banner|inline-confirm"·data-confirm-* 도 장면 선택자와 관찰(observe)을 맞추려는 표시다. React 동작에는 쓰이지 않는다 */
 import { Popover, Tooltip, Banner, InlineConfirm } from '../../../src/react/index.js';

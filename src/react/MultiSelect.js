@@ -53,13 +53,13 @@ MultiSelectField.displayName = "MultiSelect.Field";
 
 /** 디자인만의 부위(div) */
 const MultiSelectInputGroup = React.forwardRef(function MultiSelectInputGroup({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-multi-select__control", className) }, children == null ? children : h(H.Scope, { ranks: {"clear":0,"toggle":0} }, children), h(H.Slot, { part: "clear", rank: 0, render: MultiSelectClear }), h(H.Slot, { part: "toggle", rank: 0, render: MultiSelectTrigger }));
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-multi-select__control", className) }, children == null ? children : h(H.Scope, { ranks: {"clear":0,"toggle":0} }, children), h(H.Slot, { part: "clear", rank: 0, render: MultiSelectClear }), h(H.Slot, { part: "toggle", rank: 0, render: MultiSelectTrigger }));
 });
 MultiSelectInputGroup.displayName = "MultiSelect.InputGroup";
 
 /** 디자인만의 부위(div). 태그 줄과 입력 칸을 한 줄에 흘리는 상자 */
 const MultiSelectTags = React.forwardRef(function MultiSelectTags({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-multi-select__tags", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-multi-select__tags", className) }, children);
 });
 MultiSelectTags.displayName = "MultiSelect.Tags";
 

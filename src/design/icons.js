@@ -1,7 +1,11 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/*.json. 다시 만들기: node scripts/gen/build.mjs */
-/* 아이콘 등록부. 대응표가 부르는 아이콘(arrow-left, calendar-blank, caret-down, caret-left, caret-right, check, check-circle, clock, copy, dots-three, funnel, globe-hemisphere-east, info, minus, plus, quotes, warning, warning-circle, x)이 들어 있고, 앱이 쓰는 아이콘은 addIcons 로 더한다.
+/* 아이콘 등록부. 대응표가 부르는 아이콘(arrow-down, arrow-left, calendar-blank, caret-down, caret-left, caret-right, check, check-circle, clock, copy, dots-three, funnel, globe-hemisphere-east, info, minus, plus, quotes, warning, warning-circle, x)이 들어 있고, 앱이 쓰는 아이콘은 addIcons 로 더한다.
    그림은 Phosphor(MIT, vendor/phosphor)다. 굵기는 regular·bold 와 대응표 iconWeight 가 부른 것(blockquote 의 fill)만 넣는다 */
 const ICONS = {
+ "arrow-down": {
+  "regular": "<path d=\"M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z\"/>",
+  "bold": "<path d=\"M208.49,152.49l-72,72a12,12,0,0,1-17,0l-72-72a12,12,0,0,1,17-17L116,187V40a12,12,0,0,1,24,0V187l51.51-51.52a12,12,0,0,1,17,17Z\"/>"
+ },
  "arrow-left": {
   "regular": "<path d=\"M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z\"/>",
   "bold": "<path d=\"M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z\"/>"

@@ -289,6 +289,19 @@ class AddAttribute(unittest.TestCase):
         self.assertEqual(migrate.convert('<Tabs.Root className="cherrie-tabs--segmented x">', rules)[0],
                          '<Tabs.Root className="cherrie-tabs--segmented x" data-variant="segmented">')
 
+    def test_old_bottom_sheet_parts(self):
+        # 옛 바닥 시트(FilterBar 작성자 시트)의 부위에 data-cherrie-part. 헤드리스는 클래스로 부위를 찾지 않는다
+        rules = migrate.load_rules()
+        old = ('<dialog class="ui-bottom-sheet" id="fs" data-ui="bottom-sheet"><section class="ui-bottom-sheet__panel">'
+               '<div class="ui-bottom-sheet__head"></div><div class="ui-bottom-sheet__body"></div></section></dialog>')
+        out, counts, _, _ = migrate.convert(old, rules)
+        self.assertEqual(out, '<dialog class="cherrie-bottom-sheet" id="fs" data-cherrie="bottom-sheet"><section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel">'
+                              '<div class="cherrie-bottom-sheet__head" data-cherrie-part="head"></div><div class="cherrie-bottom-sheet__body" data-cherrie-part="body"></div></section></dialog>')
+        self.assertEqual(counts["addAttribute"], 3)
+        self.assertEqual(migrate.convert(out, rules)[0], out)
+        own = '<div class="cherrie-bottom-sheet__body" data-cherrie-part="list">'
+        self.assertEqual(migrate.convert(own, rules)[0], own)
+
     def test_left_alone(self):
         rules = migrate.load_rules()
         for s in ['<div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented">',

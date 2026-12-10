@@ -45,6 +45,70 @@ export function observe() {
       return `${r.id}:${input ? input.value : ''}|${hidden ? `${hidden.name}=${hidden.value}` : '-'}|clear=${(() => { const c = r.querySelector('button[aria-label="선택 지우기"]'); return c ? !c.hidden : null; })()}`;
     }),
     outputs: [...document.querySelectorAll('.pv-out')].map(o => o.textContent.trim()),
+    // data 묶음(7단계): 숫자 칸, 시각 글자, 타이머, 복사 단추
+    stats: [...document.querySelectorAll('[data-cherrie~="stat"]')].map(e => {
+      const kids = [...e.children];
+      const sr = kids.find(k => k.getAttribute('aria-hidden') !== 'true');
+      const digits = kids.filter(k => k.getAttribute('aria-hidden') === 'true');
+      return `${sr ? sr.textContent : ''}|${digits.map(d => d.textContent).join('')}|pop=${digits.filter(d => d.hasAttribute('data-pop')).length}`;
+    }),
+    timestamps: [...document.querySelectorAll('[data-cherrie~="timestamp"]')].map(e => e.textContent),
+    timers: [...document.querySelectorAll('[data-cherrie~="timer"]')].map(t => [
+      t.getAttribute('data-status'), t.getAttribute('data-tone'),
+      [...t.querySelectorAll('[data-timer-display]')].map(d => d.textContent).join(','),
+      [...t.querySelectorAll('[data-timer-action]')].map(b => `${b.getAttribute('data-timer-action')}:${b.getAttribute('aria-pressed')}:${b.disabled}`).join(','),
+      [...t.querySelectorAll('[data-timer-when]')].filter(w => !w.hidden).map(w => w.textContent.trim()).join(','),
+      [...t.querySelectorAll('[role="status"]')].map(l => l.textContent).join(',')
+    ].join('|')),
+    timerLog: (document.getElementById('pv-log') || { textContent: null }).textContent,
+    copies: [...document.querySelectorAll('[data-cherrie~="metadata-list"] [data-copy]')].map(b => {
+      const icon = b.querySelector('svg[data-icon]');
+      return `copied=${b.hasAttribute('data-copied')}|${icon ? icon.getAttribute('data-icon') : '-'}`;
+    }),
+    // 복사 단추 이름: 복사한 동안에도 작성자 이름 그대로다(「복사했습니다.」는 알림 칸만 읽는다)
+    copyNames: [...document.querySelectorAll('[data-cherrie~="metadata-list"] [data-copy]')].map(b => b.getAttribute('aria-label')),
+    copyLive: [...document.querySelectorAll('[data-cherrie~="metadata-list"] + [role="status"]')].map(l => l.textContent).filter(t => t),
+    clip: document.body.dataset.clip || null,
+    // CodeBlock: 접힘, 복사 단추(표시·글자), 펼치기 단추(aria-expanded·글자), 알림 칸, 고른 글자 길이
+    codeBlocks: [...document.querySelectorAll('[data-cherrie~="code-block"]')].map(r => {
+      const q = n => r.querySelector(`[data-cherrie-part="${n}"]`);
+      const copy = q('copy'), expand = q('expand'), status = q('status');
+      return [r.hasAttribute('data-collapsible'), r.hasAttribute('data-collapsed'),
+        copy ? `${copy.hasAttribute('data-copied')}:${copy.textContent.trim()}` : '-',
+        expand ? `${expand.getAttribute('aria-expanded')}:${expand.textContent.trim()}` : '-',
+        status ? status.textContent : '-'].join('|');
+    }),
+    selected: String(getSelection()).length,
+    // 코드 칸의 넘침 표시(앞·뒤·아래). 옛 00-core 넘침 감시를 코어 code-block 으로 옮겼다
+    codeOverflow: [...document.querySelectorAll('[data-cherrie~="code-block"] pre')].map(p => ['start', 'end', 'bottom'].filter(k => p.hasAttribute(`data-overflow-${k}`)).join(',')),
+    // 대화 묶음: 목록(새 메시지 단추·바닥에 있나·메시지 수), 쓰는 칸(값·보내기 꺼짐·상태·높이), 대화창(숨김·닫는 중), 복사 단추 이름, 받은 이벤트
+    chats: [...document.querySelectorAll('[data-cherrie~="chat"]')].map(l => {
+      const j = l.querySelector('.cherrie-chat__jump');
+      return `${j ? j.hidden : '-'}|${l.scrollHeight - l.scrollTop - l.clientHeight < 2}|${l.querySelectorAll('.cherrie-chat__msg').length}`;
+    }),
+    composers: [...document.querySelectorAll('[data-cherrie~="composer"]')].map(c => {
+      const ta = c.querySelector('textarea'), send = c.querySelector('[type=submit]');
+      return `${ta.value}|${send ? send.disabled : '-'}|${c.getAttribute('data-status')}|${ta.style.height}`;
+    }),
+    panels: [...document.querySelectorAll('[data-cherrie~="chat-panel"]')].map(p => `${p.hidden}|${p.hasAttribute('data-closing')}`),
+    chatCopies: [...document.querySelectorAll('[data-chat-copy]')].map(b => `${b.getAttribute('aria-label')}|${b.hasAttribute('data-copied')}|${(b.querySelector('svg[data-icon]') || { getAttribute: () => '-' }).getAttribute('data-icon')}`),
+    chatLive: [...document.querySelectorAll('[data-cherrie~="chat"] + [role="status"]')].map(l => l.textContent).filter(t => t),
+    // 차트: 범례 단추(켜짐·막힘), 그린 막대·선 수, 툴팁(보이나·제목), 알림 칸 글
+    // Mermaid: 탭 선택·배율 글자·막힌 확대 단추·알림·복사 아이콘·원문 칸 숨김. 고치기 전 그리기와도 견주도록 클래스·역할·이름으로 찾는다
+    mermaids: [...document.querySelectorAll('figure[data-cherrie~="mermaid"]')].map(f => {
+      const q = sel => f.querySelector(sel);
+      const copy = q('button[aria-label="원문 복사"]');
+      const icon = copy && copy.querySelector('svg[data-icon]');
+      return `${f.getAttribute('data-title')}|${[...f.querySelectorAll('[role="tab"]')].map(t => `${t.getAttribute('aria-selected')}${t.tabIndex}`).join(',')}|${q('.cherrie-mermaid__zoom') ? q('.cherrie-mermaid__zoom').textContent : ''}|${q('button[aria-label="축소"]') && q('button[aria-label="축소"]').disabled ? 'out!' : ''}${q('button[aria-label="확대"]') && q('button[aria-label="확대"]').disabled ? 'in!' : ''}|${q('.cherrie-mermaid__status') ? q('.cherrie-mermaid__status').textContent : ''}|${icon ? icon.getAttribute('data-icon') : '-'}|${q('.cherrie-mermaid__source') ? q('.cherrie-mermaid__source').hidden : ''}`;
+    }),
+    selection: String(window.getSelection() || '').length,
+    charts: [...document.querySelectorAll('[data-cherrie~="chart"] .cherrie-chart__legend')].map(lg => {
+      const c = lg.closest('[data-cherrie~="chart"]');
+      const tip = c.querySelector('.cherrie-chart__tip');
+      const live = c.querySelector('[aria-live]');
+      return `${c.id}|${[...lg.querySelectorAll('button')].map(b => `${b.getAttribute('aria-pressed')}${b.getAttribute('aria-disabled') === 'true' ? '!' : ''}`).join(',')}|${c.querySelectorAll('.cherrie-chart__bar, .cherrie-chart__line').length}|${tip && !tip.hidden ? (tip.querySelector('.cherrie-chart__tip-title') || {}).textContent : '-'}|${live ? live.textContent : ''}`;
+    }),
+    events: document.body.dataset.events || null,
     // 넘침 목록: 줄에 둔 항목 / 상자에 둔 항목 / +N 단추(숨으면 -) / 펼침
     overflows: [...document.querySelectorAll('[data-cherrie="overflow-list"]')].map((r, i) => {
       const names = box => box ? [...box.querySelectorAll('.cherrie-overflow__item')].map(it => it.textContent.trim() || (it.querySelector('[aria-label]') || {}).getAttribute?.('aria-label') || '').join(',') : '';
@@ -197,6 +261,14 @@ export function observe() {
   };
 }
 
+/** 시계를 멈춰 둘 부품(두 쪽의 Date.now 를 같게 한다. 타이머는 setInterval 이 돌고, 시각만 걸음이 정한다) */
+export const CLOCKS = { Timer: '2026-12-10T10:00:00+09:00', Timestamp: '2026-12-10T10:00:00+09:00' };
+/** 걸음에서 멈춘 시계를 ms 만큼 옮긴다 */
+export const advance = ms => async p => {
+  const now = await p.evaluate(() => Date.now());
+  await p.clock.setFixedTime(now + ms);
+};
+
 /**
  * 장면을 돌릴 도구 한 벌. browser·base(서버 주소)를 받는다. 다른 시험(tools/react)도 같은 걸음을 쓴다.
  * @param {{ browser: any, base: string, shotsDir?: string | null }} env
@@ -205,12 +277,14 @@ export function harness({ browser, base, shotsDir = null }) {
 /** 쪽 → 손가락 화면으로 열었나(isMobile) */
 const MOBILE = new WeakMap();
 
-async function open(url, { width = 1200, height = 900, ready = null, touch = false } = {}) {
+async function open(url, { width = 1200, height = 900, ready = null, touch = false, clock = null } = {}) {
   // touch: 손가락 화면(pointer: coarse)으로 연다
   const page = await browser.newPage({ viewport: { width, height }, ...(touch ? { hasTouch: true, isMobile: true } : {}) });
   // 캡처 전 다시 래스터(기기 화소 비율 바꾸기)가 연 모양(isMobile)을 그대로 되돌리게 적어 둔다
   MOBILE.set(page, touch);
   page.setDefaultTimeout(2500);
+  // 시계 멈추기(CLOCKS): Date.now 만 고정하고 타이머는 그대로 돈다
+  if (clock) await page.clock.setFixedTime(new Date(clock));
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   // 막은 바깥 글꼴의 불러오기 실패는 세지 않는다
@@ -250,8 +324,9 @@ async function compare(component, scenario, o = {}) {
   const urls = PAGES[component] || {};
   // 쪽 표(PAGES)가 보기(폭·높이·손가락 화면)를 주기도 한다
   const view = { width: o.width || urls.width || 1200, height: o.height || urls.height || 900, touch: !!(o.touch || urls.touch) };
-  const before = await open(withTheme(o.before || urls.before || `/components/${component}/preview.html`), view);
-  const after = await open(withTheme(o.after || urls.after || `/components/${component}/headless.html`), { ...view, ready: o.ready || null });
+  const clock = o.clock || CLOCKS[component] || null;
+  const before = await open(withTheme(o.before || urls.before || `/components/${component}/preview.html`), { ...view, clock });
+  const after = await open(withTheme(o.after || urls.after || `/components/${component}/headless.html`), { ...view, ready: o.ready || null, clock });
   const diffs = [];
   const intended = [];
   const shots = [];
@@ -268,6 +343,9 @@ async function compare(component, scenario, o = {}) {
       await settle(side.page);
       if (opts.wait) await side.page.waitForTimeout(opts.wait);
     }
+    // gone: 관찰 전에 두 쪽 모두에서 사라져야 하는 요소(나가는 움직임이 끝나면 지우는 것). 시간만 기다리면 쪽의 타이머가 밀릴 때
+    // (부하가 큰 CI) 옛 쪽의 정리가 관찰보다 늦어 흔들린다. 3초 안에 안 사라지면 그대로 관찰해 차이로 드러낸다
+    if (opts.gone) await Promise.all([before, after].map(side => side.page.waitForFunction(sel => !document.querySelector(sel), opts.gone, { timeout: 3000 }).catch(() => {})));
     const [a, b] = await Promise.all([before.page.evaluate(observe), after.page.evaluate(observe)]);
     // 클래스 자국은 걸음마다 견주지 않고 장면 전체에서 본 종류를 모아 끝에 견준다(닫히는 움직임 동안 보이는 때가 쪽마다 조금 다르다)
     a.classes.forEach(c => seen.before.add(strip(c))); b.classes.forEach(c => seen.after.add(strip(c)));
@@ -290,8 +368,8 @@ async function compare(component, scenario, o = {}) {
       // (전에는 전환이 생기기 전에 기다림을 지나, 먼저 누른 쪽 아이콘이 색 전환 중간으로 찍혔다)
       await Promise.all([settle(before.page), settle(after.page)]);
       await Promise.all([waitAnimations(before.page), waitAnimations(after.page)]);
-      // 쪽 전체를 한 번 다시 그린 뒤 찍는다. 부분 다시 그리기만 거친 가장자리는 같은 쪽끼리 찍어도
-      // 안티에일리어싱이 달라진다(7단계 묶음 B가 찾은 흔들림)
+      // 쪽 전체를 한 번 다시 그린 뒤 찍는다. 부분 다시 그리기만 거친 초점 고리 모서리는 같은 쪽끼리 찍어도
+      // 안티에일리어싱이 달라진다(말풍선 장면에서 옛 미리보기끼리 견줘도 24화소가 오락가락했다)
       await Promise.all([before.page, after.page].map(pg => pg.evaluate(() => new Promise(r => {
         const b = document.body; b.style.opacity = '0.99'; void b.offsetHeight;
         requestAnimationFrame(() => { b.style.opacity = ''; requestAnimationFrame(() => requestAnimationFrame(r)); });
@@ -362,6 +440,18 @@ export const type = (sel, text) => async p => { await p.focus(sel); await p.keyb
 export const fill = (sel, text) => p => p.fill(sel, text);
 export const exitWait = { wait: 450 };
 /**
+ * 클립보드 권한을 주고 눌러 복사한 뒤 그 쪽에서 바로 읽어 body 의 data-clip 에 둔다.
+ * 클립보드는 브라우저 하나에 하나라, 옛·새 쪽을 다 누른 뒤 따로 읽으면 두 쪽 모두 나중에 쓴 글자를 읽는다(견줌이 늘 같아진다)
+ */
+export const copyRead = (sel, max = 0) => async p => {
+  await p.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await p.evaluate(() => getSelection().removeAllRanges());
+  await p.click(sel);
+  await p.waitForTimeout(150);
+  await p.evaluate(async n => { const t = await navigator.clipboard.readText(); document.body.dataset.clip = n ? t.slice(0, n) : t; }, max);
+};
+
+/**
  * 요소 가운데를 눌러 세로로 dy 만큼 끌고 놓는다. 한 걸음은 10px 안팎(걸음 사이 16ms).
  * 첫 걸음이 크면 포인터를 붙잡기(끌기 시작, 6px) 전에 패널 밖으로 나가 사건이 오지 않는다(옛 스크립트도 같다)
  */
@@ -381,6 +471,37 @@ const SHEET_ID = { active: SHEET_WHY, dialogs: SHEET_WHY };
 const MENU_ID = { popovers: '더보기 메뉴 id 의 번호만 다르다(옛 cherrie-toolbar-menu-1, 새 코어 공용 번호). 열린 메뉴는 같다' };
 
 /** 미리보기가 아닌 쪽에서 견주는 장면: 경계 장면 쪽(tools/headless/edge.html)의 옛 행동 스크립트판과 헤드리스판 */
+/**
+ * 스크롤 칸을 top 으로 옮기고, 그 자리에 닿은 scroll 이벤트가 난 뒤(다음 그리기까지)를 기다린다.
+ * 대화 목록은 scroll-behavior: smooth 라 scrollTop 을 바꿔도 여러 그리기에 걸쳐 움직인다. 시간만 기다리면 바쁜 CI 에서
+ * 아직 바닥 48px 안에 있을 때 다음 걸음이 시작돼, 그 쪽은 「바닥을 보고 있다」고 옳게 판단하고 새 메시지를 따라간다.
+ * 부품의 scroll 듣개가 먼저 달려 있으니, 여기서 단 듣개가 불리면 부품도 그 이벤트를 받았다. 3초 안에 못 닿으면 실패한다
+ */
+export const scrollAndSettle = (p, sel, top) => p.evaluate(([s, t]) => new Promise((done, fail) => {
+  const el = document.querySelector(s);
+  if (Math.abs(el.scrollTop - t) < 1) { done(); return; }
+  const timer = setTimeout(() => { el.removeEventListener('scroll', on); fail(new Error(`${s} 가 ${t} 에 닿지 않았다(${el.scrollTop})`)); }, 3000);
+  function on() {
+    if (Math.abs(el.scrollTop - t) >= 1) return;
+    el.removeEventListener('scroll', on); clearTimeout(timer);
+    requestAnimationFrame(() => done());
+  }
+  el.addEventListener('scroll', on);
+  el.scrollTop = t;
+}), [sel, top]);
+
+/** 대화 묶음의 이벤트를 body 의 data-events 에 적는다(관찰 events) */
+export const listenChat = p => p.evaluate(() => {
+  const log = t => { document.body.dataset.events = `${document.body.dataset.events || ''}${t};`; };
+  document.addEventListener('cherrie-chat:cite', e => log(`cite:${e.detail.cite}:${!!(e.detail.message && e.detail.message.matches('.cherrie-chat__msg'))}`));
+  document.addEventListener('cherrie-chat:retry', e => log(`retry:${!!(e.detail.message && e.detail.message.matches('.cherrie-chat__msg'))}`));
+  document.addEventListener('cherrie-chat:copy', e => log(`copy:${e.detail.text}`));
+  document.addEventListener('cherrie-composer:send', e => log(`send:${e.detail.text}`));
+  document.addEventListener('cherrie-composer:stop', () => log('stop'));
+  document.addEventListener('cherrie-chat-panel:open', () => log('open'));
+  document.addEventListener('cherrie-chat-panel:close', () => log('close'));
+});
+
 export const PAGES = { Edge: { before: '/tools/headless/edge-old.html', after: '/tools/headless/edge.html' } };
 // Select 의 바닥 시트: 같은 미리보기를 좁은 손가락 화면(390px, pointer coarse)으로 연다
 PAGES.SelectSheet = { before: '/components/Select/preview.html', after: '/components/Select/headless.html', width: 390, height: 844, touch: true };
@@ -924,6 +1045,132 @@ export const SCENARIOS = {
   ]
 };
 
+/** 두 쪽에서 같은 값을 넣는다(옛 Cherrie.stat.set ↔ 헤드리스 api.set). 미리보기의 「새로 고침」은 난수라 쓰지 않는다 */
+const statSet = values => p => p.evaluate(v => {
+  Object.entries(v).forEach(([id, n]) => (window.CherrieHeadless ? window.CherrieHeadless.get(id).set(n) : window.Cherrie.stat.set(id, n)));
+}, values);
+
+// data 묶음(7단계)
+Object.assign(SCENARIOS, {
+  Timestamp: [
+    ['처음: 상대 시각과 꼴별 글자', () => {}, { shot: true }],
+    ['시간을 1분 앞으로(datetime 을 바꾼다)', click('#pv-skip'), { wait: 400 }],
+    ['방금 일 추가', click('#pv-new'), { wait: 400, shot: true }],
+    ['기준 시각이 2시간 흐른 뒤 다시 세기(refresh)', async p => {
+      await advance(2 * 3600000)(p);
+      await p.evaluate(() => document.querySelectorAll('#activity time').forEach(el => (window.CherrieHeadless ? window.CherrieHeadless.get(el).refresh() : window.Cherrie.timestamp.refresh(el))));
+    }, { wait: 400 }],
+    // 기준 시각의 차례(옛 00-core): config({ now })(함수도) 가 <html data-cherrie-now> 보다 먼저다
+    ['전역 기준 시각 config({ now: 함수 })가 data-cherrie-now 보다 먼저', async p => {
+      await p.evaluate(() => {
+        document.documentElement.setAttribute('data-cherrie-now', '2026-12-10T20:00:00+09:00');
+        // 옛 쪽·바닐라 헤드리스는 옛 전역 Cherrie.config(바닐라는 boot 가 헤드리스 설정으로 잇는다), React 쪽은 코어의 config
+        ((window.CherrieHeadless && window.CherrieHeadless.config) || window.Cherrie.config)({ now: () => '2026-12-11T09:00:00+09:00' });
+        document.querySelectorAll('[data-cherrie~="timestamp"]').forEach(el => (window.CherrieHeadless ? window.CherrieHeadless.get(el).refresh() : window.Cherrie.timestamp.refresh(el)));
+      });
+    }, { wait: 400 }]
+  ],
+  Stat: [
+    ['처음: 칸으로 나뉜 숫자(exact·compact)', () => {}, { shot: true }],
+    ['값 바꾸기: 묶음 꼴로 다시 그리고 튀어 오른다', statSet({ 'pv-s1': 5321, 'pv-s2': 7654321, 'pv-s3': 7, 'pv-j1': 12345678 }), { wait: 100 }],
+    ['움직임이 끝난 화면', () => {}, { wait: 1200, shot: true }]
+  ],
+  MetadataList: [
+    ['처음', () => {}, { shot: true }],
+    ['클립보드를 못 쓰면 직접 복사하라고 알린다', click('#order-meta [data-copy]'), { wait: 200 }],
+    ['클립보드 권한을 주고 누르면 체크·알림 칸 「복사했습니다.」, 복사한 글자', copyRead('#order-meta [data-copy]'), { wait: 50, shot: true  }],
+    ['1.5초 뒤 단추가 돌아온다', () => {}, { wait: 1600 }],
+    ['키보드로 다시 누르기', async p => { await p.focus('#order-meta [data-copy]'); await p.keyboard.press('Enter'); }, { wait: 200  }]
+  ],
+  CodeBlock: [
+    ['처음: 긴 코드는 접힌 채', () => {}, { shot: true }],
+    ['클립보드를 못 쓰면 코드를 골라 두고 직접 복사하라고 알린다', click('[data-cherrie="code-block"] [data-cherrie-part="copy"]'), { wait: 200 }],
+    ['1.5초 뒤 단추 글자가 돌아온다', () => {}, { wait: 1600 }],
+    ['클립보드 권한을 주고 누르면 「복사했습니다」, 빈 줄이 있는 원문 그대로 복사한다', copyRead('[data-cherrie="code-block"] [data-cherrie-part="copy"]'), { wait: 50, shot: true }],
+    ['1.5초 뒤 단추 글자가 다시 돌아온다', () => {}, { wait: 1600 }],
+    ['diff 블록 복사: 기호가 붙은 원문', copyRead('[data-cherrie="code-block"][data-diff] [data-cherrie-part="copy"]'), { wait: 50 }],
+    ['펼치기', click('[data-cherrie="code-block"][data-max-height] [data-cherrie-part="expand"]'), { wait: 300, shot: true }],
+    ['키보드로 접기', async p => { await p.focus('[data-cherrie="code-block"][data-max-height] [data-cherrie-part="expand"]'); await p.keyboard.press('Enter'); }, { wait: 300 }],
+    ['가로로 넘치는 코드 칸을 끝까지 넘기면 앞에 더 있다는 표시만 남는다', async p => {
+      await p.evaluate(() => { [...document.querySelectorAll('[data-cherrie~="code-block"] pre')].forEach(pre => { pre.scrollLeft = pre.scrollWidth; }); });
+    }, { wait: 200 }],
+    ['처음으로 되돌리면 뒤에 더 있다는 표시', async p => {
+      await p.evaluate(() => { [...document.querySelectorAll('[data-cherrie~="code-block"] pre')].forEach(pre => { pre.scrollLeft = 0; }); });
+    }, { wait: 200 }]
+  ],
+  Chat: [
+    // 첫 화면에는 쓰는 중 점 셋이 끝없이 움직여 캡처가 그 위상에 따라 다르다. 캡처는 점이 걷힌 뒤에 한다
+    ['처음: 목록은 끝까지 넘겨져 있다', listenChat, { wait: 50 }],
+    ['Shift+Enter 는 줄을 바꾸고 보내지 않는다', async p => { await p.focus('#pv-comp textarea'); await p.keyboard.type('첫 줄'); await p.keyboard.press('Shift+Enter'); await p.keyboard.type('둘째 줄'); }, { wait: 100 }],
+    ['Enter 로 보내면 칸을 비우고 내 메시지·쓰는 중이 붙고 끝으로 따라간다', press('Enter'), { wait: 200 }],
+    ['답이 붙는다', () => {}, { wait: 1300, shot: true }],
+    ['위로 올려 둔 채 새 메시지가 오면 「새 메시지」 단추만 뜬다', async p => {
+      // 부드러운 스크롤이 맨 위에 닿을 때까지 기다린다(시간으로 기다리면 CI 에서 한쪽만 아직 바닥 근처라 따라 내려갔다)
+      await scrollAndSettle(p, '#pv-chat', 0);
+      await p.focus('#pv-comp textarea'); await p.keyboard.type('하나 더'); await p.keyboard.press('Enter');
+    }, { wait: 1500 }],
+    ['「새 메시지」 단추로 끝까지 내려간다', click('#pv-chat .cherrie-chat__jump'), { wait: 900 }],
+    ['근거 단추는 cite 이벤트', click('#pv-chat [data-cite="req:230"]'), { wait: 50 }],
+    ['다시 보내기는 retry 이벤트', click('#pv-chat .cherrie-chat__retry'), { wait: 50 }],
+    ['복사가 되면 data-copied·check·알림 칸 「복사했습니다.」(단추 이름은 그대로), 복사한 글자', copyRead('#pv-chat [data-chat-copy]'), { wait: 50 }],
+    ['1.5초 뒤 되돌린다', () => {}, { wait: 1600 }]
+  ],
+  Composer: [
+    ['처음: 빈 칸은 보내기가 꺼지고, 흘러나오는 중·막힌 칸', listenChat, { shot: true }],
+    ['글을 치면 보내기가 켜지고 칸이 늘어난다', fill('[data-cherrie="composer"] textarea', '첫 줄\n둘째 줄\n셋째 줄'), { wait: 100 }],
+    ['보내기를 막으면(미리보기) 글이 남는다', click('[data-cherrie="composer"] [type=submit]'), { wait: 100 }],
+    ['흘러나오는 중에 글을 치면 보내기 단추가 다시 켜진다(보내기는 멈추기 단추에 가려 있다)', fill('[data-cherrie="composer"][data-status="streaming"] textarea', '다음 질문'), { wait: 100 }],
+    ['한글 조합 중 Enter 는 보내지 않는다', async p => {
+      await p.focus('[data-cherrie="composer"] textarea');
+      await p.evaluate(() => {
+        const ta = document.querySelector('[data-cherrie="composer"] textarea');
+        ta.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true, cancelable: true }));
+        ta.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 229, bubbles: true, cancelable: true }));
+      });
+    }, { wait: 50 }],
+    ['흘러나오는 중의 멈추기', click('[data-cherrie="composer"][data-status="streaming"] .cherrie-composer__stop'), { wait: 50 }],
+    ['칸을 비우면 보내기가 꺼진다', fill('[data-cherrie="composer"] textarea', ''), { wait: 100 }]
+  ],
+  ChatPanel: [
+    ['처음: 열린 대화창(여는 단추는 열린 동안 숨는다)', listenChat, { shot: true }],
+    ['닫기 단추: 나가는 움직임 뒤 숨고 초점이 여는 단추로', click('#ask [data-cherrie-close]'), { wait: 400 }],
+    ['여는 단추: 쓰는 칸에 초점, 목록 끝으로', click('.cherrie-chat-launcher'), { wait: 200 }],
+    ['창 안에서 Esc 는 닫는다', press('Escape'), { wait: 400 }],
+    ['창 밖에서 Esc 는 닫지 않는다(모달이 아니다)', async p => { await p.click('.cherrie-chat-launcher'); await p.waitForTimeout(200); await p.evaluate(() => document.activeElement && document.activeElement.blur()); await p.keyboard.press('Escape'); }, { wait: 300 }],
+    ['제안 단추: 그 글을 보내고 답이 흘러나온다(멈추기 단추)', click('#ask [data-chat-suggest]'), { wait: 300 }],
+    ['멈추기', click('#ask .cherrie-composer__stop'), { wait: 100 }],
+    // 열림의 원천은 창의 hidden 이다. 앱이 직접 숨긴 뒤 여는 단추는 닫기가 아니라 열기다
+    ['앱이 panel.hidden = true 로 창을 직접 숨긴다', async p => { await p.evaluate(() => { document.getElementById('ask').hidden = true; }); }, { wait: 200,
+      differs: { expanded: '옛 스크립트는 앱이 숨겨도 여는 단추의 aria-expanded 를 true 로 두어 단추가 CSS 로 숨은 채였다. 헤드리스는 hidden 을 읽어 false 로 맞추고 단추가 다시 보인다' } }],
+    ['그 뒤 여는 단추는 창을 연다(쓰는 칸에 초점)', async p => { await p.evaluate(() => document.querySelector('.cherrie-chat-launcher').click()); }, { wait: 200 }],
+    // 여는 단추를 떼고 제목에 초점을 둔 채 API 로 연다. 닫으면 초점이 제목으로 돌아온다(옛 스크립트와 같다)
+    ['여는 단추가 없으면 닫을 때 열 때 초점이 있던 요소로 돌아온다', async p => {
+      await p.click('#ask [data-cherrie-close]');
+      await p.waitForTimeout(400);
+      await p.evaluate(() => {
+        document.querySelector('.cherrie-chat-launcher').remove();
+        const h = document.querySelector('.pv-page h1');
+        h.tabIndex = -1; h.focus();
+        if (window.CherrieHeadless) window.CherrieHeadless.get('ask').open(); else window.Cherrie.chatPanel.open('ask');
+      });
+      await p.waitForTimeout(200);
+      await p.click('#ask [data-cherrie-close]');
+    }, { wait: 400 }]
+  ],
+  Timer: [
+    ['처음: 거꾸로 세기 01:10, 자동 시작한 타이머', () => {}, { shot: true }],
+    ['시작', click('#pv-cd [data-timer-action="toggle"]'), { wait: 100 }],
+    ['2초 흐름', advance(2000), { wait: 400 }],
+    ['멈춤', click('#pv-cd [data-timer-action="toggle"]'), { wait: 100 }],
+    ['멈춘 동안 시간이 흘러도 그대로', advance(5000), { wait: 400 }],
+    ['계속', click('#pv-cd [data-timer-action="toggle"]'), { wait: 100 }],
+    ['남은 59초: 경고 색(data-tone=warning)', advance(9000), { wait: 400, shot: true }],
+    ['끝: data-tone=danger, 알림 칸, 다시 보내기 단추가 켜진다', advance(60000), { wait: 400, shot: true }],
+    ['재설정', click('#pv-cd [data-timer-action="reset"]'), { wait: 100 }],
+    ['다시 보내기: 다시 센다', click('#pv-resend'), { wait: 400 }]
+  ]
+});
+
 // 7단계 묶음 B(float): 떠 있는 층·알림
 const tipBtn = label => `[data-cherrie="tooltip"] [aria-label="${label}"]`;
 Object.assign(SCENARIOS, {
@@ -1107,6 +1354,57 @@ Object.assign(SCENARIOS, {
 });
 
 
+/* data 묶음(7단계): Chart — 범례 켜고 끄기와 키보드로 값 훑기. 그림은 그리기(chart.js)가 그린다 */
+export const listenChart = p => p.evaluate(() => {
+  const log = t => { document.body.dataset.events = `${document.body.dataset.events || ''}${t};`; };
+  document.addEventListener('cherrie-chart:series', e => log(`series:${e.target.id}:${e.detail.hidden.join('+')}`));
+});
+const legend = (id, n) => `#${id} .cherrie-chart__legend button:nth-child(${n})`;
+Object.assign(SCENARIOS, {
+  Chart: [
+    ['처음: 모든 계열이 켜져 있다', listenChart, { shot: true }],
+    ['범례 둘째 단추: 그 계열을 끈다', click(legend('pv-revenue', 2)), { wait: 100 }],
+    ['셋째도 끄면 남은 하나는 막힌다', click(legend('pv-revenue', 3)), { wait: 100 }],
+    // aria-disabled 단추는 Playwright 가 누를 수 없다고 보고 기다리므로 강제로 누른다
+    ['마지막 하나는 끄지 않는다', p => p.click(legend('pv-revenue', 1), { force: true }), { wait: 100 }],
+    ['Shift+누르기: 그 계열만 남긴다', p => p.click(legend('pv-revenue', 3), { modifiers: ['Shift'] }), { wait: 100 }],
+    ['그것만 남은 계열을 Shift+누르면 모두 켠다', p => p.click(legend('pv-revenue', 3), { modifiers: ['Shift'], force: true }), { wait: 100 }],
+    ['그림 칸에서 →: 첫 값과 알림', async p => { await p.focus('#pv-revenue .cherrie-chart__plot'); await p.keyboard.press('ArrowRight'); }, { wait: 100 }],
+    ['End: 마지막 값', press('End'), { wait: 100 }],
+    ['←: 하나 앞', press('ArrowLeft'), { wait: 100 }],
+    ['Esc: 푼다', press('Escape'), { wait: 100 }],
+    ['가리킨 값에서 →로 이어 간다', async p => { await p.hover('#pv-revenue [data-i="4"]'); await p.keyboard.press('ArrowRight'); }, { wait: 100 }],
+    ['초점이 떠나면 푼다', async p => { await p.mouse.move(0, 0); await p.keyboard.press('Shift+Tab'); }, { wait: 100 }],
+    ['선 차트: Home 은 첫 값', async p => { await p.focus('#pv-current .cherrie-chart__plot'); await p.keyboard.press('Home'); }, { wait: 100 }],
+    // 선 차트(pv-current)는 선 끝에 계열 이름을 달아 범례를 숨긴다. 범례가 보이는 막대 차트로 본다
+    ['꺼 둔 뒤 다시 그리면(update) 처음 상태', async p => {
+      await p.click(legend('texture-chart', 2));
+      await p.evaluate(() => window.Cherrie.chart.update('texture-chart', { title: '다시 그린 차트' }));
+      await p.waitForTimeout(100);
+      await p.click(legend('texture-chart', 1));
+    }, { wait: 150 }]
+  ]
+});
+
+/* data 묶음(7단계): Mermaid — 보기 탭, 확대·축소, 원문 복사. 그림은 그리기(mermaid.js)가 그린다 */
+// 시험은 바깥 주소를 막는다. mermaid 라이브러리가 없으면 Armatura 가 직접 그리는 시퀀스 그림만 그려진다
+const MMD = '[data-title="로그인 요청 순서"]';
+Object.assign(SCENARIOS, {
+  Mermaid: [
+    ['처음: 그림이 그려진다', p => p.waitForFunction(sel => document.querySelector(sel).getAttribute('data-status') === 'drawn', MMD, { timeout: 15000 }), { wait: 300, shot: true }],
+    ['확대 단추: 25% 커진다', click(`${MMD} button[aria-label="확대"]`), { wait: 100 }],
+    ['그림 칸의 - 는 축소', async p => { await p.focus(`${MMD} .cherrie-mermaid__viewport`); await p.keyboard.press('-'); }, { wait: 100 }],
+    ['0 은 맞추기', press('0'), { wait: 100 }],
+    ['300% 에 닿으면 확대 단추가 막힌다', async p => { for (let i = 0; i < 12; i++) await p.keyboard.press('='); }, { wait: 100 }],
+    ['원문 탭', click(`${MMD} [role="tab"]:nth-child(2)`), { wait: 100 }],
+    ['탭 목록에서 ← 는 다이어그램(그 탭에 초점)', press('ArrowLeft'), { wait: 100 }],
+    ['End 는 원문', press('End'), { wait: 100 }],
+    ['클립보드를 못 쓰면 원문 탭에서 원문을 골라 두고 알린다', click(`${MMD} button[aria-label="원문 복사"]`), { wait: 1200,
+      differs: { mermaids: '옛 스크립트는 복사하지 못했어도 check 아이콘을 띄웠다. 헤드리스는 성공할 때만 띄운다' } }],
+    ['1.5초 뒤 알림이 걷힌다', () => {}, { wait: 1600 }],
+    ['클립보드 권한을 주고 누르면 check 와 「원문을 복사했습니다.」, 복사한 글자는 원문', copyRead(`${MMD} button[aria-label="원문 복사"]`, 40), { wait: 50 }]
+  ]
+});
 SCENARIOS.OverflowList = SCENARIOS.OverflowList.map(([label, act, o = {}]) => [label, act, { ...o, differs: { ...(o.differs || {}), overflowOrder: OVERFLOW_ORDER } }]);
 
 // 입력 부품 묶음(0.2 7단계 input)의 장면. 부품마다 tools/headless/input/<부품>.mjs 에 있다

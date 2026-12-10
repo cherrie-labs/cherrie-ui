@@ -1707,6 +1707,15 @@
     "reason": "말풍선 클래스 변형 cherrie-tooltip--bottom·--start·--end 는 없어졌다. 놓인 쪽은 말풍선에 data-side=\"bottom\", data-align=\"start\"·\"end\" 로 단다(디자인 CSS 가 그 값을 읽는다). React 는 Tooltip 의 side·align prop 이다."
    }
   ],
+  "parts": {
+   "$comment": "헤드리스가 클래스 없이 찾는 부위 이름표(0.2 7단계 대화 묶음). 이 클래스를 단 시작 태그에 data-cherrie-part 가 없으면 단다. 이미 있으면 건드리지 않는다.",
+   "classes": {
+    "cherrie-chat__msg": "message",
+    "cherrie-chat__text": "text",
+    "cherrie-chat__retry": "retry",
+    "cherrie-composer__stop": "stop"
+   }
+  },
   "step": {
    "from": "data-current",
    "to": "data-step",
@@ -1721,6 +1730,30 @@
     "name": "data-variant",
     "value": "segmented",
     "note": "분할 Tabs. 헤드리스 Tabs 는 클래스를 읽지 않고 data-variant 로 분할을 안다(표시줄이 탭 끝에서 끝까지)."
+   },
+   {
+    "class": "cherrie-bottom-sheet__panel",
+    "name": "data-cherrie-part",
+    "value": "panel",
+    "note": "옛 바닥 시트 마크업(클래스만). 헤드리스 바닥 시트와 FilterBar 는 클래스로 부위를 찾지 않는다. 몸 표지가 없는 작성자 시트(data-sheet)는 FilterBar 가 열지 않고 알린다(0.2 7단계 FilterBar)."
+   },
+   {
+    "class": "cherrie-bottom-sheet__grabber",
+    "name": "data-cherrie-part",
+    "value": "grabber",
+    "note": "옛 바닥 시트 마크업(클래스만). 헤드리스 바닥 시트와 FilterBar 는 클래스로 부위를 찾지 않는다. 몸 표지가 없는 작성자 시트(data-sheet)는 FilterBar 가 열지 않고 알린다(0.2 7단계 FilterBar)."
+   },
+   {
+    "class": "cherrie-bottom-sheet__head",
+    "name": "data-cherrie-part",
+    "value": "head",
+    "note": "옛 바닥 시트 마크업(클래스만). 헤드리스 바닥 시트와 FilterBar 는 클래스로 부위를 찾지 않는다. 몸 표지가 없는 작성자 시트(data-sheet)는 FilterBar 가 열지 않고 알린다(0.2 7단계 FilterBar)."
+   },
+   {
+    "class": "cherrie-bottom-sheet__body",
+    "name": "data-cherrie-part",
+    "value": "body",
+    "note": "옛 바닥 시트 마크업(클래스만). 헤드리스 바닥 시트와 FilterBar 는 클래스로 부위를 찾지 않는다. 몸 표지가 없는 작성자 시트(data-sheet)는 FilterBar 가 열지 않고 알린다(0.2 7단계 FilterBar)."
    }
   ]
  },

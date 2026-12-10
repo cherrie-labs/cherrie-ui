@@ -29,37 +29,37 @@ HoverCardContent.displayName = "HoverCard.Content";
 
 /** 디자인만의 부위(span) */
 const HoverCardHeader = React.forwardRef(function HoverCardHeader({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-hover-card__head", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-hover-card__head", className) }, children);
 });
 HoverCardHeader.displayName = "HoverCard.Header";
 
 /** 디자인만의 부위(span) */
 const HoverCardWho = React.forwardRef(function HoverCardWho({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-hover-card__who", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-hover-card__who", className) }, children);
 });
 HoverCardWho.displayName = "HoverCard.Who";
 
 /** 디자인만의 부위(span) */
 const HoverCardName = React.forwardRef(function HoverCardName({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-hover-card__name", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-hover-card__name", className) }, children);
 });
 HoverCardName.displayName = "HoverCard.Name";
 
 /** 디자인만의 부위(span) */
 const HoverCardMeta = React.forwardRef(function HoverCardMeta({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-hover-card__meta", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-hover-card__meta", className) }, children);
 });
 HoverCardMeta.displayName = "HoverCard.Meta";
 
 /** 디자인만의 부위(span) */
 const HoverCardBody = React.forwardRef(function HoverCardBody({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-hover-card__body", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-hover-card__body", className) }, children);
 });
 HoverCardBody.displayName = "HoverCard.Body";
 
 /** 디자인만의 부위(span) */
 const HoverCardFooter = React.forwardRef(function HoverCardFooter({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-hover-card__foot", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-hover-card__foot", className) }, children);
 });
 HoverCardFooter.displayName = "HoverCard.Footer";
 

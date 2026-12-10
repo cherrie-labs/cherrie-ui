@@ -45,6 +45,8 @@ for (const n of ['List', 'RowList', 'TreeList']) if (!pickArg || pickArg.include
 if (!pickArg || pickArg.includes('Toolbar')) REACT_SCENARIOS.push(['Toolbar', SCENARIOS.Toolbar]);
 // Select 의 바닥 시트(390px 손가락 화면). 쪽은 Select 의 것을 쓴다(이름 끝 Sheet 를 뗀다)
 if (!pickArg || pickArg.includes('Select')) REACT_SCENARIOS.push(['SelectSheet', SCENARIOS.SelectSheet]);
+// data 묶음(7단계)
+REACT_SCENARIOS.push(...['Timestamp', 'Stat', 'MetadataList', 'Timer', 'CodeBlock', 'Chat', 'Composer', 'ChatPanel'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]));
 /** 같은 쪽을 다른 보기로 여는 장면 → 그 쪽 폴더(이름 끝 Sheet 를 떼지 않는다: BottomSheet 는 제 쪽이다) */
 const VIEW_OF = { SelectSheet: 'Select' };
 const pageOf = n => VIEW_OF[n] || n;
@@ -551,6 +553,34 @@ try {
     const invA = await el('inv-author', e => e.getAttribute('aria-invalid')), invC = await el('inv-core', e => e.getAttribute('aria-invalid'));
     check(invA === 'true' && invC === 'false', `aria-invalid: 작성자 true 는 남고(${invA}), 표시 없으면 코어 값(${invC})`);
 
+    // as 규칙(디자인만의 부위): 결과 태그가 button 이면 type="button"(작성자가 주면 그것), role 은 as 를 바꿔도 남는다
+    check(await el('as-btn', e => e.getAttribute('type')) === 'button', '디자인 부위 as="button" 에 type="button"');
+    check(await el('as-btn-sub', e => e.getAttribute('type')) === 'submit', '작성자가 준 type 이 이긴다');
+    check(await el('as-role', e => e.tagName + ':' + e.getAttribute('role')) === 'DIV:status', 'as 를 바꿔도 role 이 남는다');
+
+    // 표 감싸개의 넘침 표시(헤드리스 overflow): 처음엔 뒤(end)·아래(bottom), 끝까지 넘기면 앞(start)만. 맨 div 에는 없다(양성 대조)
+    const ov = id => el(id, e => ['start', 'end', 'bottom'].filter(k => e.hasAttribute(`data-overflow-${k}`)).join(','));
+    check(await ov('wo-wrap') === 'end,bottom', `Table.Wrap: 넘치면 data-overflow-end·bottom(${await ov('wo-wrap')})`);
+    check(await ov('wo-plain') === '', `동작 없는 맨 감싸개에는 넘침 표시가 없다(${await ov('wo-plain')})`);
+    await el('wo-wrap', e => { e.scrollLeft = e.scrollWidth; e.scrollTop = e.scrollHeight; return 0; }); await w(150);
+    check(await ov('wo-wrap') === 'start', `Table.Wrap: 끝까지 넘기면 data-overflow-start 만(${await ov('wo-wrap')})`);
+    // 자식이 바뀐 뒤: 새 표의 크기도 본다(처음 자식만 보면 새 표가 넓어져도 표시가 없다)
+    check(await ov('ws-wrap') === '', `좁은 표에는 넘침 표시가 없다(${await ov('ws-wrap')})`);
+    await page.evaluate(() => window.T.wrapSwap()); await w(150);
+    await page.evaluate(() => window.T.wrapWiden()); await w(200);
+    check(await ov('ws-wrap') === 'end', `갈아 끼운 표가 넓어지면 data-overflow-end(${await ov('ws-wrap')})`);
+
+    // Timer: 뿌리의 data-duration(prop 없음)을 따르고, duration prop 을 바꾸면 따른다
+    const txt = id => el(id, e => e.textContent);
+    check(await txt('tm-attr-d') === '00:05', `Timer.Root data-duration="5" 를 따른다(${await txt('tm-attr-d')})`);
+    check(await txt('tm-prop-d') === '00:10', `duration={10}(${await txt('tm-prop-d')})`);
+    await page.evaluate(() => window.T.setDur(20)); await w(100);
+    check(await txt('tm-prop-d') === '00:20', `duration prop 을 20 으로 바꾸면 따른다(${await txt('tm-prop-d')})`);
+    // 도는 초시계: 2초 동안 다시 그림은 초가 바뀔 때만(째깍은 250ms 마다지만 같은 초 안에서는 상태가 그대로다)
+    const r0 = await page.evaluate(() => window.T.renders.tm);
+    await w(2000);
+    const r1 = await page.evaluate(() => window.T.renders.tm);
+    check(r1 - r0 >= 1 && r1 - r0 <= 3, `도는 타이머는 2초에 다시 그림 1~3번(째깍마다면 8번)(${r1 - r0})`);
     // 작성자 aria-current 가 원천(묶음 D 후속): 코어 선택이 표시를 하나 더 얹지 않는다. aria-current 와 data-current 는 늘 짝
     const cur = root => page.evaluate(r => [...document.querySelectorAll(`#${r} a`)].map(a => `${a.getAttribute('aria-current') || '-'}/${a.hasAttribute('data-current') ? 'd' : '-'}`).join(' '), root);
     check(await cur('ac-auth') === 'page/d -/- -/-' && await cur('ac-bare') === '-/- -/- -/-', `처음: 작성자 표시만(${await cur('ac-auth')} | ${await cur('ac-bare')})`);
@@ -721,6 +751,11 @@ try {
     vcheck(await vopen('v-model') === false && await vp.textContent('#v-model-state') === 'false', 'v-model:open — 닫기 → false → 닫힘');
     const vlog = await vp.evaluate(() => window.T.log.slice());
     vcheck(JSON.stringify(vlog) === '["model:true","model:false"]', `v-model 알림은 요청마다 한 번(${vlog})`);
+    const vov = () => vp.evaluate(() => { const e = document.getElementById('v-wo-wrap'); return e ? ['start', 'end', 'bottom'].filter(k => e.hasAttribute(`data-overflow-${k}`)).join(',') : null; });
+    vcheck(await vov() === 'end,bottom', `Table.Wrap(Vue): 넘치면 data-overflow-end·bottom(${await vov()})`);
+    await vp.evaluate(() => { const e = document.getElementById('v-wo-wrap'); e.scrollLeft = e.scrollWidth; e.scrollTop = e.scrollHeight; });
+    await vp.waitForTimeout(150);
+    vcheck(await vov() === 'start', `Table.Wrap(Vue): 끝까지 넘기면 data-overflow-start 만(${await vov()})`);
     const vinv = await vp.evaluate(() => ['v-inv-author', 'v-inv-core'].map(i => document.getElementById(i)?.getAttribute('aria-invalid')));
     vcheck(vinv[0] === 'true' && vinv[1] === 'false', `aria-invalid: 작성자 true 는 코어 false 에 덮이지 않고, 표시 없으면 코어 값(${vinv})`);
     verr.forEach(e => fail(`Vue 템플릿 콘솔: ${e}`));

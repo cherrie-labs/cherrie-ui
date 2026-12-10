@@ -14,6 +14,8 @@ export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 
 /** 시범 부품. 새 헤드리스가 맡으므로 옛 행동 스크립트를 싣지 않는다 */
 export const PILOT_SCRIPTS = ['dialog.js', 'drawer.js', 'menu.js', 'combobox.js'];
+// data 묶음(7단계)
+PILOT_SCRIPTS.push('timestamp.js', 'stat.js', 'metadata-list.js', 'timer.js');
 PILOT_SCRIPTS.push('multi-select.js');
 PILOT_SCRIPTS.push('select.js');
 PILOT_SCRIPTS.push('toggle-button.js', 'toggle-group.js', 'segmented.js', 'toolbar.js');
@@ -81,6 +83,14 @@ export const MARKUP_EDITS = {
     { part: null, page: true, from: /Cherrie\.commandPalette\.setItems\(cp, /g, to: 'CherrieHeadless.get(cp).setItems(' }
   ]
 };
+// data 묶음(7단계). 옛 전역 API 를 부르던 예시 스크립트 줄만 바꾼다. 부위는 마크업의 Q9 자리 속성(data-copy, data-timer-*)으로 찾아 data-cherrie-part 를 더하지 않는다
+Object.assign(MARKUP_EDITS, {
+  Stat: [{ part: null, from: /Cherrie\.stat\.set\(("[^"]+"), /g, to: 'CherrieHeadless.get($1).set(' }],
+  // datetime 을 바꾸면 헤드리스가 다시 읽는다. 붙기 전(인라인 예시 스크립트)에는 부를 것이 없다
+  Timestamp: [{ part: null, from: /Cherrie\.timestamp\.refresh\(el\)/g, to: '(window.CherrieHeadless && CherrieHeadless.get(el) && CherrieHeadless.get(el).refresh())' }],
+  MetadataList: [],
+  Timer: []
+});
 // Select: 옛판은 select.cherrie-select 에 클래스로 붙는다. 헤드리스는 감싸는 상자의 data-cherrie 로만 붙는다(부위 이름표는 없다)
 MARKUP_EDITS.Select = [
   { part: null, from: /<div class="cherrie-select-wrap">/g, to: '<div class="cherrie-select-wrap" data-cherrie="select">' },
@@ -139,10 +149,7 @@ Object.assign(MARKUP_EDITS, {
     { part: null, from: /Cherrie\.toast\.show\(/g, to: "CherrieHeadless.get('toast-region').show(", page: true }
   ],
   BottomSheet: [
-    // 패널·몸·손잡이: role 이 없는 section·div·button 이라 이름표가 필요하다(서랍과 같다)
-    { part: 'panel', from: /(<section class="cherrie-bottom-sheet__panel")/g, to: '$1 data-cherrie-part="panel"' },
-    { part: 'body', from: /(<div class="cherrie-bottom-sheet__body")/g, to: '$1 data-cherrie-part="body"' },
-    { part: 'grabber', from: /(<button type="button" class="cherrie-bottom-sheet__grabber")/g, to: '$1 data-cherrie-part="grabber"' },
+    // 패널·머리·몸·손잡이의 이름표는 미리보기 마크업에 있다(이전 도구 rules.json addAttribute 가 옛 마크업에 다는 것과 같다)
     // 머리의 X 단추: 첫 초점 후보에서 빼는 부위(대화상자와 같다)
     { part: 'close', from: /(<button type="button" class="cherrie-bottom-sheet__close")/g, to: '$1 data-cherrie-part="close"' },
     { part: null, from: /Cherrie\.bottomSheet\.close\("share"\)/g, to: "CherrieHeadless.get('share').close()", page: true }
@@ -201,9 +208,10 @@ export async function edgePage(old) {
   return html.replace('<!--BEHAVIOR-->', old ? OLD_HEAD : HEAD);
 }
 
-export async function legacyScript() {
+/** @param {string[]} [skip] 더 뺄 옛 스크립트(React 쪽은 React 가 그리는 부품의 그리기 스크립트를 뺀다: REACT_DRAWN) */
+export async function legacyScript(skip = []) {
   const dir = path.join(root, 'src/js');
-  const files = (await fs.readdir(dir)).filter(f => f.endsWith('.js') && !PILOT_SCRIPTS.includes(f)).sort();
+  const files = (await fs.readdir(dir)).filter(f => f.endsWith('.js') && !PILOT_SCRIPTS.includes(f) && !skip.includes(f)).sort();
   const parts = await Promise.all(files.map(f => fs.readFile(path.join(dir, f), 'utf8')));
   return parts.join('\n;\n');
 }
@@ -242,3 +250,20 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(`http://127.0.0.1:${port}/tools/headless/bare.html`);
   });
 }
+// data 묶음(7단계): CodeBlock 은 동작 파일만 뺀다(그리기 code-block.js 는 디자인 층으로 남는다)
+PILOT_SCRIPTS.push('code-block-actions.js');
+MARKUP_EDITS.CodeBlock = [];
+// React 쪽은 그리기도 React 가 한다(src/design/code-lines.js). 옛 그리기 스크립트가 React 의 DOM 을 고치지 않게 뺀다
+export const REACT_DRAWN = ['code-block.js'];
+// 대화 묶음(7단계): 동작 파일만 뺀다(메시지 짓기 chat.js 는 디자인 층으로 남는다)
+PILOT_SCRIPTS.push('chat-actions.js');
+// 부위 이름표(message·text·retry·stop)는 공개 마크업(preview.html·README)에 있다. 여기서 더하지 않고 공개 마크업 그대로 시험한다.
+// 바꾸는 것은 옛 전역 API 를 부르던 예시 스크립트 한 줄뿐이다
+const CHAT_PARTS = [
+  { part: null, from: /Cherrie\.composer\.setStreaming\(comp, (true|false)\)/g, to: 'CherrieHeadless.get(comp).setStreaming($1)' }
+];
+Object.assign(MARKUP_EDITS, { Chat: CHAT_PARTS, Composer: CHAT_PARTS, ChatPanel: CHAT_PARTS });
+PILOT_SCRIPTS.push('chart-actions.js');
+MARKUP_EDITS.Chart = [];
+PILOT_SCRIPTS.push('mermaid-actions.js');
+MARKUP_EDITS.Mermaid = [];

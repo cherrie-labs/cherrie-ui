@@ -157,6 +157,29 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     return out;
   })();
 
+  /** 뿌리에서 읽는 옵션 속성(명세 options 의 attr). 앱이 이 속성을 직접 바꾸면(panel.hidden = true) 다시 읽는다. 바닐라 연결 층의 MutationObserver 와 같은 몫 */
+  const ROOT_ATTRS = (() => {
+    /** @type {Set<string>} */
+    const out = new Set();
+    const walk = (/** @type {any} */ rs) => { if (!rs || rs.part) return; if (rs.attr) out.add(rs.attr); (rs.any || []).forEach(walk); };
+    Object.values(spec.options || {}).forEach(walk);
+    return [...out];
+  })();
+  /** @type {{ el: Element | null, mo: MutationObserver | null }} */
+  const rootWatch = { el: null, mo: null };
+  /** 뿌리가 바뀌었으면 옵션 속성 감시를 옮긴다. 속성이 바뀌면 다시 읽기(sync)를 건다 */
+  function watchRoot() {
+    const el = rootEl();
+    if (el === rootWatch.el) return;
+    if (rootWatch.mo) rootWatch.mo.disconnect();
+    rootWatch.el = el;
+    rootWatch.mo = null;
+    const win = el && el.ownerDocument.defaultView;
+    if (!el || !ROOT_ATTRS.length || !win || !win.MutationObserver) return;
+    rootWatch.mo = new win.MutationObserver(() => /** @type {any} */ (inst).markDirty());
+    rootWatch.mo.observe(el, { attributes: true, attributeFilter: ROOT_ATTRS });
+  }
+
   /** 모음에서 한 항목만 갖는 읽기 속성(ReadSpec.exclusive): 부위 → 속성 이름 */
   const EXCLUSIVE = (() => {
     /** @type {Record<string, Set<string>>} */
@@ -243,7 +266,11 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     const out = {};
     Object.entries(spec.options || {}).forEach(([k, rs]) => {
       // 제어 값과 이름이 같은 옵션(Dialog 의 open)은 prop 이 아니라 문서(브라우저의 실제 열림)에서만 읽는다. prop 은 제어 값이다
-      if (!(spec.controls && k in spec.controls) && inst.props[k] !== undefined) { out[k] = inst.props[k]; return; }
+      // 사실 옵션(fact: 창의 hidden)은 prop 이 처음 값만 정한다. 붙은 뒤로는 문서가 원천이다(앱이 속성을 직접 바꿔도 따른다)
+      const fact = !!(/** @type {any} */ (rs).fact) && fromDom && inst.started;
+      // 안쪽 값(internal: Chart 의 count)은 prop 이 아니다. 문서에서만 읽는다
+      const internal = !!(/** @type {any} */ (rs).internal);
+      if (!(spec.controls && k in spec.controls) && !fact && !internal && inst.props[k] !== undefined) { out[k] = inst.props[k]; return; }
       out[k] = fromDom && rootEl()
         ? readValue(rs, rootEl(), p => { const r = parts[p] && parts[p].many ? manyEls(p)[0] || null : resolve({ $part: p }); return Array.isArray(r) ? r[0] || null : r; }, BASELINE)
         : rs.default;
@@ -416,6 +443,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     flush();
     const linkSig = IDREFS.map(([p]) => { const el = els.get(p); return el ? el.id : ""; }).join("|");
     if (linkSig !== inst.lastLinks) { inst.lastLinks = linkSig; inst.relink(); }
+    watchRoot();
     if (!root) return;
     // 이번 맞추기에서 상태가 바뀌었으면(제어 값·기본값을 맞췄다) 문서는 아직 옛 상태로 그려져 있다. 코어가 쓰는 값(범위 칸의 value)을
     // 옛 문서에서 읽으면 방금 맞춘 값을 되돌리므로, 옵션은 새 상태를 그린 다음 맞추기에서 읽는다. 계약 변경(0.2 7단계 input)
@@ -750,6 +778,8 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       if (inst.dead) return;
       inst.dead = true;
       if (counted) counted.disconnect();
+      if (rootWatch.mo) rootWatch.mo.disconnect();
+      rootWatch.el = null; rootWatch.mo = null;
       if (inst.offReset) inst.offReset();
       if (inst.runner) inst.runner.destroy();
       inst.machine.destroy();

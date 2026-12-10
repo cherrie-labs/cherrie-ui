@@ -24,6 +24,10 @@ export { appShell, tableOfContents, frame };
 export { tableOfContents as toc };
 import { multiSelect } from "./multi-select.js";
 import { select } from "./select.js";
+import { timestamp } from "./timestamp.js";
+import { stat } from "./stat.js";
+import { metadataList } from "./metadata-list.js";
+import { timer } from "./timer.js";
 
 export { multiSelect };
 export { select };
@@ -34,6 +38,10 @@ import { list } from "./list.js";
 import { rowList } from "./row-list.js";
 import { treeList } from "./tree-list.js";
 export { list, rowList, treeList };
+export { timestamp, stat, metadataList, timer };
+export { createFormat, format, clock, bytes, duration } from "./format.js";
+// 전역 설정(기준 시각). 옛 Cherrie.config 와 같은 꼴
+export { config } from "./config.js";
 export { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 
 /** 바닐라 연결 층이 data-cherrie 값으로 찾는 명세 목록 */
@@ -59,6 +67,28 @@ specs.push(commandPalette);
 
 // 7단계 묶음 A 중 목록·행 목록·나무 목록
 specs.push(list, rowList, treeList);
+// data 묶음(7단계)
+specs.push(timestamp, stat, metadataList, timer);
+// data 묶음(7단계): 그리기는 디자인 층에 두고 동작만 옮긴 부품
+import { codeBlock } from "./code-block.js";
+export { codeBlock };
+specs.push(codeBlock);
+// 대화 묶음(7단계): 대화 목록 따라가기·쓰고 보내는 칸·떠 있는 대화창
+import { chat } from "./chat.js";
+import { composer } from "./composer.js";
+import { chatPanel } from "./chat-panel.js";
+export { chat, composer, chatPanel };
+specs.push(chat, composer, chatPanel);
+import { chart } from "./chart.js";
+export { chart };
+specs.push(chart);
+import { mermaid } from "./mermaid.js";
+export { mermaid };
+specs.push(mermaid);
+// 넘침 표시(7단계 넘침 감시): 표 감싸개 등 스크롤 칸이 앞·뒤·아래로 더 있는지 알린다
+import { overflow } from "./overflow.js";
+export { overflow };
+specs.push(overflow);
 
 /* 입력 부품 묶음(0.2 7단계 input): 날짜·시간·입력. 공용 계산은 date.js(날짜·시각), field-error.js(오류 칸) */
 import { calendar } from "./calendar.js";

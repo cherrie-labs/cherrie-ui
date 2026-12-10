@@ -23,13 +23,13 @@ MobileNavItem.displayName = "MobileNav.Item";
 
 /** 디자인만의 부위(span) */
 const MobileNavIcon = React.forwardRef(function MobileNavIcon({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-mobile-nav__icon", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-mobile-nav__icon", className) }, children);
 });
 MobileNavIcon.displayName = "MobileNav.Icon";
 
 /** 디자인만의 부위(span) */
 const MobileNavLabel = React.forwardRef(function MobileNavLabel({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-mobile-nav__label", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-mobile-nav__label", className) }, children);
 });
 MobileNavLabel.displayName = "MobileNav.Label";
 

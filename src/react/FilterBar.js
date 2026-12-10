@@ -41,25 +41,25 @@ FilterBarGroup.displayName = "FilterBar.Group";
 
 /** 디자인만의 부위(span). 묶음 이름(「정렬」). 시트 안에서는 칩 위 제목 줄이 된다 */
 const FilterBarLabel = React.forwardRef(function FilterBarLabel({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-filter-bar__label", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-filter-bar__label", className) }, children);
 });
 FilterBarLabel.displayName = "FilterBar.Label";
 
 /** 디자인만의 부위(hr) */
 const FilterBarSeparator = React.forwardRef(function FilterBarSeparator({ as, className, children, ...props }, ref) {
-  return h(as || "hr", { "aria-orientation": "vertical", ...props, ref, className: cx("cherrie-filter-bar__sep", className) }, children);
+  return h(as || "hr", { ...((as || "hr") === "button" ? { "type": "button" } : {}), "aria-orientation": "vertical", ...props, ref, className: cx("cherrie-filter-bar__sep", className) }, children);
 });
 FilterBarSeparator.displayName = "FilterBar.Separator";
 
 /** 디자인만의 부위(div). 동작 묶음(내보내기 등). 오른쪽 끝에 붙는다 */
 const FilterBarActions = React.forwardRef(function FilterBarActions({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-filter-bar__actions", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-filter-bar__actions", className) }, children);
 });
 FilterBarActions.displayName = "FilterBar.Actions";
 
 /** 디자인만의 부위(span). 동작 단추의 글자. 좁은 폭에서 단추가 아이콘만 남기고 이 글자는 낭독용 이름으로 남는다 */
 const FilterBarActionLabel = React.forwardRef(function FilterBarActionLabel({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-filter-bar__action-label", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-filter-bar__action-label", className) }, children);
 });
 FilterBarActionLabel.displayName = "FilterBar.ActionLabel";
 

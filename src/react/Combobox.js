@@ -47,7 +47,7 @@ ComboboxField.displayName = "Combobox.Field";
 
 /** 디자인만의 부위(div) */
 const ComboboxInputGroup = React.forwardRef(function ComboboxInputGroup({ as, className, children, ...props }, ref) {
-  return h(React.Fragment, null, h(as || "div", { ...props, ref, className: cx("cherrie-combobox__control", className) }, children == null ? children : h(H.Scope, { ranks: {"hidden":0,"clear":0,"toggle":0} }, children), h(H.Slot, { part: "clear", rank: 0, render: ComboboxClear }), h(H.Slot, { part: "toggle", rank: 0, render: ComboboxTrigger })), h(H.Slot, { part: "hidden", rank: 0, render: ComboboxHiddenInput }));
+  return h(React.Fragment, null, h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-combobox__control", className) }, children == null ? children : h(H.Scope, { ranks: {"hidden":0,"clear":0,"toggle":0} }, children), h(H.Slot, { part: "clear", rank: 0, render: ComboboxClear }), h(H.Slot, { part: "toggle", rank: 0, render: ComboboxTrigger })), h(H.Slot, { part: "hidden", rank: 0, render: ComboboxHiddenInput }));
 });
 ComboboxInputGroup.displayName = "Combobox.InputGroup";
 

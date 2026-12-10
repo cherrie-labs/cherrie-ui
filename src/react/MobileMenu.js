@@ -59,13 +59,13 @@ MobileMenuBody.displayName = "MobileMenu.Body";
 
 /** 디자인만의 부위(p) */
 const MobileMenuGroupLabel = React.forwardRef(function MobileMenuGroupLabel({ as, className, children, ...props }, ref) {
-  return h(as || "p", { ...props, ref, className: cx("cherrie-mobile-menu__group-title", className) }, children);
+  return h(as || "p", { ...((as || "p") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-mobile-menu__group-title", className) }, children);
 });
 MobileMenuGroupLabel.displayName = "MobileMenu.GroupLabel";
 
 /** 디자인만의 부위(ul) */
 const MobileMenuList = React.forwardRef(function MobileMenuList({ as, className, children, ...props }, ref) {
-  return h(as || "ul", { ...props, ref, className: cx("cherrie-mobile-menu__list", className) }, children);
+  return h(as || "ul", { ...((as || "ul") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-mobile-menu__list", className) }, children);
 });
 MobileMenuList.displayName = "MobileMenu.List";
 

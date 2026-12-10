@@ -4,6 +4,7 @@
 // 다른 프레임워크는 이 파일과 같은 꼴의 틀 하나(files(models) → { 경로: 내용 })를 더한다.
 
 import { staticReactFile, staticReactDts, STATIC_DTS_HEAD, REACT_SHARED_EXTRA } from './static-react.mjs';
+import { TAG_BOUND } from './attrs.mjs';
 
 const HEAD = src => `/* 생성물 — 고치지 않는다. 원천: ${src} + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */\n`;
 const q = s => JSON.stringify(s);
@@ -20,9 +21,18 @@ function partCode(m, p) {
     'className'
   ].join(', ');
   const target = p.kind === 'design' ? `as || ${q(p.tag)}` : `H.${p.HName}`;
-  const defaults = Object.entries({ ...(p.retag ? { as: p.tag } : {}), ...p.props }).map(([k, v]) => `${q(k)}: ${q(v)}, `).join('')
+  // 기본 prop(코어 없는 부품과 같은 규칙, static-react.mjs): 디자인만의 부위는 결과 태그가 button 이면 type="button",
+  // 태그에 묶인 속성(type·scope)은 기본 태그일 때만, role·aria 는 as 를 바꿔도 늘 붙는다
+  const design = p.kind === 'design';
+  const bound = design ? Object.fromEntries(Object.entries(p.props).filter(([k]) => TAG_BOUND.includes(k))) : {};
+  const always = Object.fromEntries(Object.entries({ ...(p.retag ? { as: p.tag } : {}), ...p.props }).filter(([k]) => !(k in bound)));
+  const defaults = [
+    design ? `...((as || ${q(p.tag)}) === "button" ? { "type": "button" } : {}), ` : '',
+    Object.keys(bound).length ? `...(as ? {} : { ${Object.entries(bound).map(([k, v]) => `${q(k)}: ${q(v)}`).join(', ')} }), ` : '',
+    Object.entries(always).map(([k, v]) => `${q(k)}: ${q(v)}, `).join(''),
     // 코어 옵션을 읽는 속성(variant → data-variant). 작성자가 그 속성을 직접 주면 그쪽이 이긴다
-    + (p.optionAttrs || []).map(o => `${q(o.attr)}: ${o.prop}, `).join('');
+    (p.optionAttrs || []).map(o => `${q(o.attr)}: ${o.prop}, `).join('')
+  ].join('');
   const own = p.icon ? `children === undefined ? icon(${q(p.icon)}) : children` : 'children';
   // 자리 후보가 여럿인 생성 부위를 감싸면 그 순위를 아래로 알린다
   // (자식이 없으면 감싸지 않는다. 입력 칸 같은 빈 요소는 자식을 가질 수 없다)
@@ -95,12 +105,18 @@ export function icon(name, weight, extra) {
 ${REACT_SHARED_EXTRA}`;
 }
 
+/** 공개 묶음에 넣는 부품(대응표의 unpublished 가 없는 것) */
+const published = models => models.filter(m => !m.unpublished);
+/** 대응표의 designExports: 디자인 층 함수 다시 내보내기. index.js 와 index.d.ts 가 같은 줄을 쓴다(타입은 그 파일 옆 .d.ts) */
+const designExportLines = models => published(models).flatMap(m => m.designExports.map(d => `export { ${d.names.join(', ')} } from "../design/${d.from}";\n`)).join('');
+
 function indexFile(models) {
-  return `${HEAD('src/partmap/*.json')}${models.map(m => `export { ${m.component} } from "./${m.component}.js";`).join('\n')}
+  const unpub = models.filter(m => m.unpublished).map(m => `// ${m.component}: 공개하지 않는다. ${m.unpublished}\n`).join('');
+  return `${HEAD('src/partmap/*.json')}${published(models).map(m => `export { ${m.component} } from "./${m.component}.js";`).join('\n')}
 export { icon } from "./shared.js";
 export { addIcons } from "../design/icons.js";
 export { createComponent, CherrieRoot } from "../headless/react/index.js";
-`;
+${designExportLines(models)}${unpub}`;
 }
 
 function dtsFile(models) {
@@ -158,13 +174,13 @@ export interface ProviderProps<Api = Record<string, (...args: unknown[]) => unkn
 /** 부품의 명령형 API 타입: React.useRef<ApiOf<typeof Dialog> | null>(null) 로 apiRef 에 준다 */
 export type ApiOf<C> = C extends { useApi(): infer A } ? NonNullable<A> : never;
 
-${models.map(comp).join('\n\n')}
+${published(models).map(comp).join('\n\n')}
 
 ${STATIC_DTS_HEAD}
 export declare function icon(name: string, weight?: "regular" | "bold" | "fill", extra?: Record<string, any>): React.ReactElement;
 export declare function addIcons(data: Record<string, Partial<Record<"regular" | "bold" | "fill", string>>>): void;
 export { createComponent, CherrieRoot } from "../headless/react/index.js";
-`;
+${designExportLines(models)}`;
 }
 
 /** @param {import('./model.mjs').ComponentModel[]} models */
