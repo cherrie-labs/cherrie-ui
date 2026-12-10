@@ -5,6 +5,9 @@
 //   node tools/react/test-react.mjs --shots <폴더>  캡처를 남긴다
 //   node tools/react/test-react.mjs --component Menu  고른 부품만(견주기·SSR)
 //   node tools/react/test-react.mjs --only tailwind  한 절만(types · ssr · compare · controlled · edge · vue · tailwind · static)
+//     compare 는 묶음이다: compare-19 · compare-18 · compare-strict · compare-ssr · compare-390 · ssr-tz · audit · strict-emit · portal · dt-late. 쉼표로 여러 절을 고른다
+//   node tools/react/test-react.mjs --skip compare-19  그 절만 뺀 나머지
+//   node tools/react/test-react.mjs --shard 1/3  절을 3조각으로 나눈 첫째 조각만(CI 용. 조각의 합이 전체와 같음은 test-shard.mjs 가 본다. 규칙은 shard.mjs)
 // 장면(걸음)은 헤드리스 바닐라 시험과 같은 것(tools/headless/scenarios.mjs)을 쓴다.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -19,14 +22,20 @@ import { auditInput } from './audit-input.mjs';
 import { checkEdgeInput } from './edge-input.mjs';
 import { checkFilterBarEdge } from './filterbar-edge.mjs';
 import { build, OUT } from './build.mjs';
+import { GROUP, parseShard, unitOf, unitsOfShard } from './shard.mjs';
 import { createServer } from './serve.mjs';
 import { legacyRoot } from '../headless/legacy.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const quick = args.includes('--quick');
-const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;  // ssr | compare | tailwind | vue
-const want = k => !only || only === k;
+const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;  // ssr | compare | tailwind | vue (쉼표로 여럿)
+const onlySet = only ? new Set(only.split(',')) : null;
+const skipSet = new Set(args.includes('--skip') ? args[args.indexOf('--skip') + 1].split(',') : []);
+// --shard k/n: 절을 단위(shard.mjs)로 묶어 n 조각 가운데 k 번째만 돈다(CI 가 시간을 나누려고 쓴다)
+const shard = args.includes('--shard') ? parseShard(args[args.indexOf('--shard') + 1]) : null;
+const shardUnits = shard ? unitsOfShard(shard) : null;
+const want = k => !skipSet.has(k) && !skipSet.has(GROUP[k]) && (!onlySet || onlySet.has(k) || onlySet.has(GROUP[k])) && (!shardUnits || shardUnits.has(unitOf(k)));
 const shotsArg = args.indexOf('--shots');
 const shotsDir = shotsArg >= 0 ? args[shotsArg + 1] : null;
 if (shotsDir) await fs.mkdir(shotsDir, { recursive: true });
@@ -220,10 +229,10 @@ try {
 
   /* 2. 미리보기와 견주기: React 19 1200px 밝은 테마(캡처 포함) */
   const variants = quick
-    ? [{ tag: '', q: '' }]
-    : [{ tag: '', q: '' }, { tag: '-18', q: '?react=18' }, { tag: '-strict', q: '?strict' }, { tag: '-ssr', q: '?ssr' }];
+    ? [{ tag: '', q: '', key: 'compare-19' }]
+    : [{ tag: '', q: '', key: 'compare-19' }, { tag: '-18', q: '?react=18', key: 'compare-18' }, { tag: '-strict', q: '?strict', key: 'compare-strict' }, { tag: '-ssr', q: '?ssr', key: 'compare-ssr' }];
   const titles = { '': 'React 19', '-18': 'React 18', '-strict': 'React 19 StrictMode', '-ssr': 'React 19 SSR 수화' };
-  for (const v of want('compare') ? variants : []) {
+  for (const v of variants.filter(v => want(v.key))) {
     for (const [component, scenario] of REACT_SCENARIOS) {
       const r = await compare(component, scenario, { after: `/components/${pageOf(component)}/react.html${v.q}`, ready: 'html[data-react-ready]', tag: v.tag });
       report(`${component} — ${titles[v.tag]}`, r);
@@ -238,19 +247,19 @@ try {
     ['390px 틀', DATATABLE_NARROW, DATATABLE_NARROW_BEFORE]
   ];
   const dtAfter = (example, q) => `/components/DataTable/react.html?example=${encodeURIComponent(example)}${q ? `&${q.slice(1)}` : ''}`;
-  for (const v of want('compare') && dtWanted ? variants : []) {
+  for (const v of dtWanted ? variants.filter(v => want(v.key)) : []) {
     for (const [example, scenario, before] of DT_SETS) {
       const r = await compare('DataTable', scenario, { before, after: dtAfter(example, v.q), ready: 'html[data-react-ready]', tag: `-${example.replace(/\s+/g, '')}${v.tag}` });
       report(`DataTable(${example}) — ${titles[v.tag]}`, r);
     }
   }
-  for (const [example, scenario, before] of want('compare') && dtWanted ? DT_SETS : []) {
+  for (const [example, scenario, before] of want('compare-390') && dtWanted ? DT_SETS : []) {
     const r = await compare('DataTable', example === '390px 틀' ? shotOnly(scenario) : direct(scenario), { before, after: dtAfter(example, ''), ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: `-${example.replace(/\s+/g, '')}-390-dark` });
     report(`DataTable(${example}) — 390px 어두운 테마`, r);
   }
 
   // 서버 모드의 늦게 온 옛 응답: 앱이 요청 id 를 돌려주면 표와 앱의 행 자료가 마지막 요청의 것만 받는다(옛 스크립트에 없는 짝짓기라 직접 본다)
-  for (const [v, q] of want('compare') && dtWanted ? (quick ? [['19', '']] : [['19', ''], ['18', '?react=18']]) : []) {
+  for (const [v, q] of want('dt-late') && dtWanted ? (quick ? [['19', '']] : [['19', ''], ['18', '?react=18']]) : []) {
     const { page, errors } = await open(dtAfter('서버 모드', q), { ready: 'html[data-react-ready]' });
     const late = await lateServerResponse(page);
     await page.close();
@@ -260,7 +269,7 @@ try {
   }
   /* 1-2. FilterBar 시트의 포털 자리: <CherrieRoot> 안팎 모두 document.body(바 부모의 글꼴·정렬을 물려받지 않는다). 층 그릇은 없다.
      React 포털 안 사건은 React 나무를 따라 올라오므로 시트로 옮긴 칩의 onClick 이 산다(장면 견주기가 그 동작을 본다) */
-  if ((want('compare') || want('portal')) && REACT_SCENARIOS.some(([n]) => n === 'FilterBar')) {
+  if (want('portal') && REACT_SCENARIOS.some(([n]) => n === 'FilterBar')) {
     for (const [q, label] of [['', 'React 19'], ['?react=18', 'React 18']]) {
       const { page, errors } = await open(`/components/FilterBar/react.html${q}`, { ready: 'html[data-react-ready]' });
       const where = await page.evaluate(() => ['주문 도구', '할 일 도구'].map(name => {
@@ -282,7 +291,7 @@ try {
   /* 2-1. 시간대·로캘이 다른 SSR 수화: 서버(이 Node)는 UTC, 브라우저는 UTC+14·en-US 로 띄운다.
      같은 시간대의 개발 기기에서는 서버 그림과 브라우저 첫 그림이 같아 시각·시간대 의존 글자(오늘, 시간대 이름)가 숨는다.
      그런 글자는 붙은 뒤($mount)에 채워야 수화가 어긋나지 않는다 */
-  if (want('compare') || want('ssr-tz')) {
+  if (want('ssr-tz')) {
     const tz0 = process.env.TZ;
     process.env.TZ = 'UTC';
     const ctx = await browser.newContext({ timezoneId: 'Pacific/Kiritimati', locale: 'en-US' });
@@ -341,19 +350,19 @@ try {
   }
 
   /* 3. 390px 어두운 테마 캡처 */
-  for (const [component, scenario] of want('compare') ? REACT_SCENARIOS : []) {
+  for (const [component, scenario] of want('compare-390') ? REACT_SCENARIOS : []) {
     const r = await compare(component, shotOnly(scenario), { after: `/components/${pageOf(component)}/react.html`, ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: '-390-dark' });
     report(`${component} — 390px 어두운 테마`, r);
   }
 
   /* 3-1. 입력 부품 묶음(0.2 7단계 input): 견주기가 동어반복이 아닌가(손으로 적은 대응표 클래스, 설명 못 하는 클래스, 양성 대조) */
-  if (want('audit') || want('compare')) {
+  if (want('audit')) {
     const list = INPUT_REACT.filter(n => !pickArg || pickArg.includes(n));
     if (list.length) await auditInput({ open, components: list, fail, pass });
   }
 
   /* 3-2. 입력 부품 묶음: StrictMode 로 붙였다 떼었다 다시 붙여도 붙을 때의 바깥 알림(처음 change 등)이 한 번만 나간다 */
-  if (want('compare') || want('strict-emit')) {
+  if (want('strict-emit')) {
     const list = INPUT_REACT.filter(n => !pickArg || pickArg.includes(n));
     const sent = async (component, q) => {
       const page = await browser.newPage();
@@ -929,7 +938,7 @@ try {
   }
 
   if (failed) { console.log('\nFAIL'); process.exitCode = 1; }
-  else console.log(`\nPASS: React 시험${only ? ` (${only})` : ' 전부'}`);
+  else console.log(`\nPASS: React 시험${shard ? ` (조각 ${shard.k}/${shard.n})` : only ? ` (${only})` : skipSet.size ? ` (${[...skipSet]} 뺀 나머지)` : ' 전부'}`);
 } finally {
   await browser.close();
   srv.close();
