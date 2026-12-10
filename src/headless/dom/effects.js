@@ -13,6 +13,24 @@ export const TABBABLE = 'a[href],button:not([disabled]),input:not([disabled]),se
 const EXIT_FALLBACK_MS = 600;
 
 /**
+ * 요소의 글자를 줄 단위로 읽는다(클립보드 from). 글자를 모두 담은 외자식(pre > code)은 걸러 들어가고,
+ * 자식이 모두 블록이고 사이에 맨 글자가 없으면 자식 하나를 한 줄로 보고 textContent 를 "\n" 으로 잇는다(빈 줄도 남는다).
+ * 줄로 나뉘지 않았으면 textContent 그대로다. innerText 는 빈 블록 줄을 버려 쓰지 않는다.
+ * @param {Element} el
+ * @returns {string}
+ */
+export function lineText(el) {
+  let box = el;
+  while (box.children.length === 1 && box.textContent === box.children[0].textContent) box = box.children[0];
+  const kids = [...box.children];
+  const win = box.ownerDocument.defaultView;
+  const block = (/** @type {Element} */ k) => { const d = win ? win.getComputedStyle(k).display : "inline"; return !d.startsWith("inline") && d !== "contents"; };
+  const bareText = [...box.childNodes].some(n => n.nodeType === 3 && /\S/.test(n.textContent || ""));
+  if (kids.length > 1 && !bareText && kids.every(block)) return kids.map(k => k.textContent || "").join("\n");
+  return el.textContent || "";
+}
+
+/**
  * @param {{
  *   resolve: (ref: Ref) => Element | Element[] | null,
  *   send: (event: MachineEvent) => void,
@@ -212,10 +230,10 @@ export function createEffectRunner(io) {
         // 글자를 클립보드에 쓴다. 성공하면 then, 못 하면(클립보드 없음·거절·timeout ms 안에 답이 없음) otherwise
         const nav = /** @type {any} */ (globalThis).navigator;
         if (!nav || !nav.clipboard || typeof nav.clipboard.writeText !== "function") { send(fx.otherwise); return; }
-        // from 이 있으면 그 요소의 보이는 글자(innerText: 블록으로 나눈 줄이 줄바꿈이 된다)를 쓴다
+        // from 이 있으면 그 요소의 글자를 줄 단위로 읽어 쓴다(lineText: 블록으로 나눈 줄마다 한 줄, 빈 줄도 남는다)
         const src = fx.from ? one(fx.from) : null;
         if (fx.from && !src) { send(fx.otherwise); return; }
-        const write = nav.clipboard.writeText(src ? (/** @type {any} */ (src).innerText ?? src.textContent ?? "") : fx.text);
+        const write = nav.clipboard.writeText(src ? lineText(src) : fx.text);
         const wait = fx.timeout ? Promise.race([write, new Promise((_, no) => { setTimeout(() => no(new Error("timeout")), fx.timeout); })]) : write;
         wait.then(() => send(fx.then), () => send(fx.otherwise));
         return;

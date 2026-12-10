@@ -56,7 +56,7 @@ const CodeBlockBody = React.forwardRef(function CodeBlockBody({ as, className, c
 });
 CodeBlockBody.displayName = "CodeBlock.Body";
 
-/** 헤드리스 부위 code. pre. 복사는 이 칸의 보이는 글자를 쓴다 */
+/** 헤드리스 부위 code. pre. 복사는 이 칸의 줄마다 글자를 줄바꿈으로 이어 쓴다(빈 줄도 남는다) */
 const CodeBlockCode = React.forwardRef(function CodeBlockCode({ className, children, ...props }, ref) {
   return h(H.Code, { ...props, ref, className: cx(className) }, children);
 });

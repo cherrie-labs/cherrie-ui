@@ -153,7 +153,7 @@ export type Effect =
    * 계약 변경(0.2 7단계 data 묶음): 복사 단추(MetadataList)가 쓴다
    */
   | { type: "clipboard"; text: string; then?: MachineEvent; otherwise?: MachineEvent; timeout?: number }
-  // 계약 변경(0.2 7단계 code-block): 글자 대신 요소(from)의 보이는 글자(innerText)를 쓴다. 요소를 못 찾으면 otherwise
+  // 계약 변경(0.2 7단계 code-block): 글자 대신 요소(from)의 글자를 줄 단위로 읽어 쓴다(블록 자식 줄마다 textContent 를 "\n" 으로 잇고 빈 줄도 남긴다). 요소를 못 찾으면 otherwise
   | { type: "clipboard"; from: Ref; then?: MachineEvent; otherwise?: MachineEvent; timeout?: number }
   // 계약 변경(0.2 7단계 code-block): 요소의 글자를 모두 고른다(복사를 못 했을 때 직접 복사하게)
   | { type: "select-text"; target: Ref }

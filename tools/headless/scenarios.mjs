@@ -220,6 +220,17 @@ export const focus = sel => p => p.focus(sel);
 export const type = (sel, text) => async p => { await p.focus(sel); await p.keyboard.type(text); };
 export const fill = (sel, text) => p => p.fill(sel, text);
 export const exitWait = { wait: 450 };
+/**
+ * 클립보드 권한을 주고 눌러 복사한 뒤 그 쪽에서 바로 읽어 body 의 data-clip 에 둔다.
+ * 클립보드는 브라우저 하나에 하나라, 옛·새 쪽을 다 누른 뒤 따로 읽으면 두 쪽 모두 나중에 쓴 글자를 읽는다(견줌이 늘 같아진다)
+ */
+export const copyRead = (sel, max = 0) => async p => {
+  await p.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await p.evaluate(() => getSelection().removeAllRanges());
+  await p.click(sel);
+  await p.waitForTimeout(150);
+  await p.evaluate(async n => { const t = await navigator.clipboard.readText(); document.body.dataset.clip = n ? t.slice(0, n) : t; }, max);
+};
 
 /** 미리보기가 아닌 쪽에서 견주는 장면: 경계 장면 쪽(tools/headless/edge.html)의 옛 행동 스크립트판과 헤드리스판 */
 /** 대화 묶음의 이벤트를 body 의 data-events 에 적는다(관찰 events) */
@@ -369,11 +380,7 @@ Object.assign(SCENARIOS, {
   MetadataList: [
     ['처음', () => {}, { shot: true }],
     ['클립보드를 못 쓰면 직접 복사하라고 알린다', click('#order-meta [data-copy]'), { wait: 200 }],
-    ['클립보드 권한을 주고 누르면 체크·알림 칸 「복사했습니다.」', async p => {
-      await p.context().grantPermissions(['clipboard-read', 'clipboard-write']);
-      await p.click('#order-meta [data-copy]');
-    }, { wait: 200, shot: true  }],
-    ['복사한 글자', async p => p.evaluate(async () => { document.body.dataset.clip = await navigator.clipboard.readText(); }), { wait: 50  }],
+    ['클립보드 권한을 주고 누르면 체크·알림 칸 「복사했습니다.」, 복사한 글자', copyRead('#order-meta [data-copy]'), { wait: 50, shot: true  }],
     ['1.5초 뒤 단추가 돌아온다', () => {}, { wait: 1600 }],
     ['키보드로 다시 누르기', async p => { await p.focus('#order-meta [data-copy]'); await p.keyboard.press('Enter'); }, { wait: 200  }]
   ],
@@ -381,17 +388,9 @@ Object.assign(SCENARIOS, {
     ['처음: 긴 코드는 접힌 채', () => {}, { shot: true }],
     ['클립보드를 못 쓰면 코드를 골라 두고 직접 복사하라고 알린다', click('[data-cherrie="code-block"] [data-cherrie-part="copy"]'), { wait: 200 }],
     ['1.5초 뒤 단추 글자가 돌아온다', () => {}, { wait: 1600 }],
-    ['클립보드 권한을 주고 누르면 「복사했습니다」', async p => {
-      await p.context().grantPermissions(['clipboard-read', 'clipboard-write']);
-      await p.evaluate(() => getSelection().removeAllRanges());
-      await p.click('[data-cherrie="code-block"] [data-cherrie-part="copy"]');
-    }, { wait: 200, shot: true }],
-    ['복사한 글자(원문 그대로)', async p => p.evaluate(async () => { document.body.dataset.clip = await navigator.clipboard.readText(); }), { wait: 50 }],
-    ['diff 블록 복사: 기호가 붙은 원문', async p => {
-      await p.click('[data-cherrie="code-block"][data-diff] [data-cherrie-part="copy"]');
-      await p.waitForTimeout(200);
-      await p.evaluate(async () => { document.body.dataset.clip = await navigator.clipboard.readText(); });
-    }, { wait: 50 }],
+    ['클립보드 권한을 주고 누르면 「복사했습니다」, 빈 줄이 있는 원문 그대로 복사한다', copyRead('[data-cherrie="code-block"] [data-cherrie-part="copy"]'), { wait: 50, shot: true }],
+    ['1.5초 뒤 단추 글자가 다시 돌아온다', () => {}, { wait: 1600 }],
+    ['diff 블록 복사: 기호가 붙은 원문', copyRead('[data-cherrie="code-block"][data-diff] [data-cherrie-part="copy"]'), { wait: 50 }],
     ['펼치기', click('[data-cherrie="code-block"][data-max-height] [data-cherrie-part="expand"]'), { wait: 300, shot: true }],
     ['키보드로 접기', async p => { await p.focus('[data-cherrie="code-block"][data-max-height] [data-cherrie-part="expand"]'); await p.keyboard.press('Enter'); }, { wait: 300 }],
     ['가로로 넘치는 코드 칸을 끝까지 넘기면 앞에 더 있다는 표시만 남는다', async p => {
@@ -415,11 +414,7 @@ Object.assign(SCENARIOS, {
     ['「새 메시지」 단추로 끝까지 내려간다', click('#pv-chat .cherrie-chat__jump'), { wait: 900 }],
     ['근거 단추는 cite 이벤트', click('#pv-chat [data-cite="req:230"]'), { wait: 50 }],
     ['다시 보내기는 retry 이벤트', click('#pv-chat .cherrie-chat__retry'), { wait: 50 }],
-    ['복사가 되면 data-copied·check·알림 칸 「복사했습니다.」(단추 이름은 그대로)', async p => {
-      await p.context().grantPermissions(['clipboard-read', 'clipboard-write']);
-      await p.click('#pv-chat [data-chat-copy]');
-    }, { wait: 200 }],
-    ['복사한 글자', async p => p.evaluate(async () => { document.body.dataset.clip = await navigator.clipboard.readText(); }), { wait: 50 }],
+    ['복사가 되면 data-copied·check·알림 칸 「복사했습니다.」(단추 이름은 그대로), 복사한 글자', copyRead('#pv-chat [data-chat-copy]'), { wait: 50 }],
     ['1.5초 뒤 되돌린다', () => {}, { wait: 1600 }]
   ],
   Composer: [
@@ -523,10 +518,6 @@ Object.assign(SCENARIOS, {
     ['클립보드를 못 쓰면 원문 탭에서 원문을 골라 두고 알린다', click(`${MMD} button[aria-label="원문 복사"]`), { wait: 1200,
       differs: { mermaids: '옛 스크립트는 복사하지 못했어도 check 아이콘을 띄웠다. 헤드리스는 성공할 때만 띄운다' } }],
     ['1.5초 뒤 알림이 걷힌다', () => {}, { wait: 1600 }],
-    ['클립보드 권한을 주고 누르면 check 와 「원문을 복사했습니다.」', async p => {
-      await p.context().grantPermissions(['clipboard-read', 'clipboard-write']);
-      await p.click(`${MMD} button[aria-label="원문 복사"]`);
-    }, { wait: 200 }],
-    ['복사한 글자는 원문', async p => p.evaluate(async () => { document.body.dataset.clip = (await navigator.clipboard.readText()).slice(0, 40); }), { wait: 50 }]
+    ['클립보드 권한을 주고 누르면 check 와 「원문을 복사했습니다.」, 복사한 글자는 원문', copyRead(`${MMD} button[aria-label="원문 복사"]`, 40), { wait: 50 }]
   ]
 });

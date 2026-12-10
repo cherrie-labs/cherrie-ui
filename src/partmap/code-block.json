@@ -13,7 +13,7 @@
     "copyIcon": { "name": "CopyIcon", "design": true, "tag": "span", "class": "cherrie-code-block__copy-icon", "in": "copy" },
     "copy-label": { "name": "CopyLabel", "class": "cherrie-code-block__copy-label", "in": "copy", "note": "「복사」·「복사했습니다」·「선택했습니다」. 글자는 헤드리스가 쓴다" },
     "body": { "name": "Body", "design": true, "class": "cherrie-code-block__body", "in": "root" },
-    "code": { "name": "Code", "class": null, "in": "body", "note": "pre. 복사는 이 칸의 보이는 글자를 쓴다" },
+    "code": { "name": "Code", "class": null, "in": "body", "note": "pre. 복사는 이 칸의 줄마다 글자를 줄바꿈으로 이어 쓴다(빈 줄도 남는다)" },
     "line": { "name": "Line", "design": true, "tag": "span", "class": "cherrie-code-block__line", "in": "code", "note": "줄 하나. data-diff(add·del·ctx·hunk)·data-hl(강조). 줄 나누기는 src/design/code-lines.js" },
     "sign": { "name": "Sign", "design": true, "tag": "span", "class": "cherrie-code-block__sign", "in": "line", "note": "diff 줄 앞 기호(+·-). aria-hidden" },
     "status": { "name": "Status", "class": "cherrie-code-block__status", "in": "root", "props": { "role": "status" } },

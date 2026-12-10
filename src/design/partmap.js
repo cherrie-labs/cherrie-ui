@@ -469,7 +469,7 @@ export const partmap = {
         "name": "Code",
         "class": null,
         "in": "body",
-        "note": "pre. 복사는 이 칸의 보이는 글자를 쓴다"
+        "note": "pre. 복사는 이 칸의 줄마다 글자를 줄바꿈으로 이어 쓴다(빈 줄도 남는다)"
       },
       "line": {
         "name": "Line",
