@@ -29,10 +29,15 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: tools/capture/package-lock.json
+          cache-dependency-path: |
+            tools/capture/package-lock.json
+            tools/types/package-lock.json
       # esbuild(압축판 만들기)와 playwright-core 가 tools/capture 의 의존이다. test_build_dist.py 와 test-built-fresh 가 esbuild 를 쓴다
       - name: tools/capture 의존 설치
         run: npm ci --prefix tools/capture
+      # TypeScript 5.0·5.4·5.9·최신, attw, publint, vue-tsc, React 18·19 타입. 타입 게이트(docs/maintaining.md 「타입 게이트」)가 쓴다
+      - name: tools/types 의존 설치
+        run: npm ci --prefix tools/types
       - name: Python 시험
         run: |
           status=0
@@ -72,6 +77,24 @@ jobs:
         run: |
           node cli/check-package.mjs
           npm pack --dry-run
+      # 패키지 타입 해석(attw·publint), checkJs 허용 목록, 손 d.ts ↔ 구현 대조, 공개 타입 any, 소비자 시험(TS 판 × 해석 × React 판, vue-tsc).
+      # PR 이면 예외 목록 넷이 base 보다 늘지 않았는지도 본다
+      - name: 타입 게이트
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          status=0
+          for t in check-package-types check-js check-dts check-any check-consumer; do
+            echo "::group::$t"
+            node "tools/types/$t.mjs" || { echo "::error::tools/types/$t.mjs 실패"; status=1; }
+            echo "::endgroup::"
+          done
+          if [ -n "$BASE_REF" ]; then
+            echo "::group::check-lists"
+            node tools/types/check-lists.mjs --base "origin/$BASE_REF" || { echo "::error::tools/types/check-lists.mjs 실패"; status=1; }
+            echo "::endgroup::"
+          fi
+          exit $status
 
   browser:
     # Playwright 1.56.1 은 ubuntu-latest(26.04)에서 브라우저를 설치하지 못한다(2026-12-10 확인). 지원하는 24.04 로 고정한다
