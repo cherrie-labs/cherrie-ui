@@ -31,6 +31,8 @@ export async function build() {
     'list-bullets', 'squares-four', 'lock-simple', 'users', 'eye'];
   // 켜진 ToggleButton 이 채운 굵기로 그리는 아이콘(src/design/pressed-icons.js FILL_ON)
   const fills = ['star', 'bell', 'heart', 'eye', 'lock-simple'];
+  names.push('file-text', 'folder-open', 'export', 'caret-right');
+  names.push('magnifying-glass', 'gear', 'house', 'plus', 'link-simple', 'palette', 'sun', 'moon', 'sign-out');
   const icons = {};
   for (const n of names) {
     icons[n] = {};

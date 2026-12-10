@@ -194,7 +194,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     }
     const fx = all;
     if (!fx.length) return;
-    const prefix = `cherrie-${spec.name}:`;
+    const prefix = `${spec.event || `cherrie-${spec.name}`}:`;
     /** @type {Array<() => void>} */
     const offs = [];
     fx.forEach(f => {
@@ -402,8 +402,15 @@ export function infoOf(inst, e, el) {
   const related = e.relatedTarget;
   /** @type {string[]} */
   const targetParts = [];
+  /** @type {Record<string, string>} */
+  const targetItems = {};
   for (let n = target; n && n.nodeType === 1; n = n.parentElement) {
     const ps = inst.partOf.get(n);
+    // 모음 부위의 항목이면 가장 가까운 것의 열쇠
+    (ps || []).forEach(p => {
+      if (p in targetItems) return;
+      for (const [k, v] of inst.many.get(p) || []) if (v === n) { targetItems[p] = k; break; }
+    });
     if (ps) targetParts.push(...ps);
     else if (n.getAttribute("data-cherrie-part")) targetParts.push(n.getAttribute("data-cherrie-part"));
     if (n === el) break;
@@ -413,6 +420,7 @@ export function infoOf(inst, e, el) {
     self: target === el,
     relatedInside: !!related && !!root && root.contains(related),
     targetParts,
+    targetItems,
     value: target && "value" in target ? String(target.value) : undefined
   };
 }

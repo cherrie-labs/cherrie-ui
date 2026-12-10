@@ -123,15 +123,20 @@ export function start(specs, opts = {}) {
       const target = /** @type {any} */ (e.target);
       const related = /** @type {any} */ (e).relatedTarget;
       const targetParts = [];
+      /** @type {Record<string, string>} */
+      const targetItems = {};
       for (let n = target; n && n.nodeType === 1; n = n.parentElement) {
         const p = inst.partByEl.get(n) || n.getAttribute("data-cherrie-part");
         if (p) targetParts.push(p);
+        // 모음 부위의 항목이면 가장 가까운 것의 열쇠
+        if (p && inst.spec.parts[p] && inst.spec.parts[p].many && !(p in targetItems)) targetItems[p] = keyOf(n);
         if (n === el) break;
       }
       return {
         self: target === el,
         relatedInside: !!related && inst.root.contains(related),
         targetParts,
+        targetItems,
         value: target && "value" in target ? String(target.value) : undefined
       };
     };

@@ -88,6 +88,8 @@ React 연결 층은 찾기를 쓰지 않는다. 부위는 부품 컴포넌트(`<
 | Menu | 항목의 `aria-checked`, `disabled`·`aria-disabled`, `role` |
 | Select | 원본 `<select>`의 `<option>`(값·글자·`disabled`·`hidden`·`selected`)과 `disabled`·`required`·`aria-invalid`·`aria-describedby`, 원본의 `input`(앱이 값을 바꾸고 낸 것도 따른다) |
 | Combobox | 입력 칸의 `disabled`·`readOnly`·`aria-invalid`, 옵션 원천 `<option>` 목록과 `selected`(바뀌면 고른 값도 따른다) |
+| ContextMenu | 영역의 `data-context-menu`(메뉴 id), 대상의 `data-context-target`, 항목은 Menu 와 같고 하위 메뉴를 여는 항목의 `aria-haspopup="menu"`·`aria-controls` |
+| CommandPalette | Dialog 와 같고, 검색 칸의 `placeholder`(또는 `data-placeholder`), 루트의 `data-empty-title`·`data-empty-text`·`data-shortcut`(off 면 ⌘K 를 듣지 않는다), 목록의 `id` |
 
 연결 층이 지켜보는 속성 이름은 명세에서 모은다. 찾기의 `role`·`attr`·`idref`·`opener`, 늘 붙는 `data-cherrie-part`, `read`·`options`가 보는 속성이다. 연결 층 자신은 `data-cherrie`와 `id`만 안다.
 
@@ -150,16 +152,16 @@ interface PropBundle {
 
 ### 이벤트 이름
 
-코어는 표준 DOM 이벤트 이름으로만 낸다: `click`, `keydown`, `pointerdown`, `mousedown`, `mousemove`, `focusin`, `focusout`, `input`, `toggle`, `cancel`, `close`.
+코어는 표준 DOM 이벤트 이름으로만 낸다: `click`, `keydown`, `pointerdown`, `mousedown`, `mousemove`, `focusin`, `focusout`, `input`, `toggle`, `cancel`, `close`, `contextmenu`, `pointermove`, `pointerup`, `pointercancel`, `pointerover`.
 
 | 표준 이름 | 바닐라 | React |
 | --- | --- | --- |
-| `click`, `keydown`, `pointerdown`, `mousedown`, `mousemove` | 그대로 | `onClick` 등 낙타 꼴 |
+| `click`, `keydown`, `pointerdown`, `mousedown`, `mousemove`, `contextmenu`, `pointermove`, `pointerup`, `pointercancel`, `pointerover` | 그대로 | `onClick`·`onContextMenu` 등 낙타 꼴 |
 | `focusin`, `focusout` | 그대로 | `onFocus`, `onBlur`(React는 이 둘을 focusin·focusout으로 위임한다) |
 | `input` | 그대로 | `onChange` |
 | `toggle`(popover), `cancel`·`close`(dialog) | 그대로 | `onToggle`, `onCancel`, `onClose` |
 
-처리기는 `(event, info)`를 받는다. 코어는 `event`에서 `key`, `isComposing`, `altKey`·`ctrlKey`·`metaKey`, `detail`, `newState`, `preventDefault()`, `stopPropagation()`만 읽는다. 요소를 봐야 아는 사실은 연결 층이 모든 이벤트에 같은 방법으로 `info`에 채운다.
+처리기는 `(event, info)`를 받는다. 코어는 `event`에서 `key`, `isComposing`, `detail`, `newState`, `clientX`, `clientY`, `pointerType`, `shiftKey`·`ctrlKey`·`metaKey`·`altKey`, `preventDefault()`, `stopPropagation()`만 읽는다. 요소를 봐야 아는 사실은 연결 층이 모든 이벤트에 같은 방법으로 `info`에 채운다.
 
 | `info` | 뜻 |
 | --- | --- |
@@ -167,6 +169,7 @@ interface PropBundle {
 | `relatedInside` | `relatedTarget`이 뿌리 안인가(초점이 부품 밖으로 나갔나) |
 | `targetParts` | 대상에서 듣개를 단 요소까지 올라가며 만난 부위 이름(가까운 것부터) |
 | `value` | 대상의 `value` |
+| `targetItems` | 대상에서 올라가며 만난 모음 부위 항목의 열쇠(부위 이름 → 가장 가까운 항목의 `key`). 오른쪽 단추 메뉴의 대상 |
 
 ## VNode(연결 층이 만들어 넣는 내용)
 
@@ -212,6 +215,9 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | `observe-resize` | `targets`의 크기가 바뀌거나 글꼴을 다 읽으면 `then`을 보낸다. 같은 `id`는 바꿔 단다 |
 | `watch-overflow` | 가로로 넘치는 칸에 앞·뒤로 더 있음을 `data-overflow-start`·`data-overflow-end`로 알린다(스크롤·크기 바뀜마다). 옛 `00-core.js`의 가로 넘침 표시 |
 | `fit` | `items`를 모두 보이고 `container`가 가로로 넘치면 뒤에서부터 숨긴다(앞 `keep`개는 남기고, `alongside[i-1]`도 같이). 넘치지 않으면 `reserve`를 숨긴다. 숨긴 수를 `{ ...then, count }`로 보낸다 |
+| `place-point` | 대상을 뷰포트의 한 점(또는 `at` 요소의 아래쪽)에 fixed 로 두고, 넘치면 점의 왼쪽·위로 뒤집어 `then`에 `{ flipX, flipY, x, y }`를 붙여 보낸다 |
+| `measure-fit` | 열린 대상의 상자를 재어 `then`에 `{ flip, shift }`(오른쪽으로 넘침, 위아래로 옮길 px)를 붙여 보낸다 |
+| `listen`, `unlisten` | 대상이 든 문서·창에 이름 붙은 듣개를 단다. `outside`면 대상 밖에서 난 것만, `key`면 그 키(`mod`: Ctrl·⌘)만 받고, `prevent`면 기본 동작을 막고 `then`을 보낸다. 실행기를 없애면 모두 뗀다 |
 
 모르는 효과를 받으면 실행기는 오류를 던진다. 코어와 실행기의 판이 어긋났다는 뜻이기 때문이다.
 
@@ -249,6 +255,8 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계 묶음 A(MultiSelect) | `ControlSpec.type`에 `"string[]"`(고른 값 배열). 배열 제어 값의 `get`은 같은 상태면 같은 배열을 돌려준다(=== 견주기). 생성기는 코어 명세를 붙는 이름의 낙타 꼴(`multi-select` → `multiSelect`)로 가져온다 | 없음. React 생성 부품은 `value?: readonly string[] \| null`, `onValueChange(value: readonly string[])` |
 | 7단계 묶음 A(Select) | 찾기 `{ labels: true }`, 효과 `set-prop`, 코어가 읽는 이벤트 칸 `altKey`·`ctrlKey`·`metaKey` 추가 | 바닐라는 `find.js`, 효과 실행기는 `set-prop` 하나. React 는 중립 이벤트에 수정 키 셋을 옮긴다. Vue 는 없음(DOM 이벤트를 그대로 넘긴다) |
 | 7단계(list-b) | 효과 `measure`·`observe-resize`·`fit`·`watch-overflow`, `ReadSpec.descendant` 추가(`set-prop`은 Select 줄의 것을 같이 쓴다). Toolbar·ToggleGroup 방향 옵션 `orientation`. 부품 ToggleButton·ToggleGroup·SegmentedControl·Toolbar | 직접 그리는 연결 층의 효과 실행기는 새 효과 넷을 처리한다(바닐라·React·Vue는 공용 `dom/effects.js`) |
+| 7단계 묶음 A(ContextMenu) | 이벤트 이름 `contextmenu`·`pointermove`·`pointerup`·`pointercancel`·`pointerover`, `NeutralEvent`의 `clientX`·`clientY`·`pointerType`·`shiftKey`(Alt·Ctrl·⌘ 는 Select 줄의 것을 같이 쓴다), `EventInfo.targetItems`, 효과 `place-point`·`measure-fit`·`listen`·`unlisten` 추가. 코어 명세의 내보낸 이름은 명세 이름의 낙타 꼴(`contextMenu`)이고 생성기 틀이 그 이름으로 가져온다 | 연결 층은 새 이벤트 이름을 프레임워크 꼴로 바꾸고(React `onContextMenu` 등), 중립 이벤트에 새 칸을 옮기고, `info`에 `targetItems`를 채운다. 효과는 공용 실행기가 한다 |
+| 7단계 묶음 A(CommandPalette) | `ComponentSpec.event`(알리는 사건 이름의 앞부분, 없으면 `cherrie-<name>`). Dialog 코어가 정의 `dialogDef(init, holder, { event })`와 `DIALOG_PARTS`·`DIALOG_CONTROLS`를 내보내 다른 부품이 감싸 쓴다 | 연결 층은 `on<사건>` prop 을 `spec.event` 앞부분으로 찾는다(React·Vue 공용 dom/instance.js 한 줄). 바닐라는 없음 |
 
 ## 요소를 그리는 연결 층(React·Vue)
 

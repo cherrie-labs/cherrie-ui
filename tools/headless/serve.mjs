@@ -16,6 +16,8 @@ export const PILOT_SCRIPTS = ['dialog.js', 'drawer.js', 'menu.js', 'combobox.js'
 PILOT_SCRIPTS.push('multi-select.js');
 PILOT_SCRIPTS.push('select.js');
 PILOT_SCRIPTS.push('toggle-button.js', 'toggle-group.js', 'segmented.js', 'toolbar.js');
+PILOT_SCRIPTS.push('context-menu.js');
+PILOT_SCRIPTS.push('command-palette.js');
 
 /**
  * 미리보기 마크업에 더하는 것(부품별). 판정 자료 「클래스와 data-cherrie-part 를 둘 다 다는 부위」가 여기서 나온다.
@@ -51,6 +53,23 @@ export const MARKUP_EDITS = {
     { part: 'group', from: /(<div class="cherrie-toolbar__group")/g, to: '$1 data-cherrie-part="group"' },
     { part: null, from: /(<button[^>]*class="cherrie-toggle-button[^"]*"[^>]*?)(\saria-pressed=)/g, to: '$1 data-cherrie="toggle-button"$2' },
     { part: 'thumb', from: /(<span class="cherrie-segmented__thumb")/g, to: '$1 data-cherrie-part="thumb"' }
+
+  ],
+  ContextMenu: [
+    // 하위 메뉴를 여는 항목의 「›」 표시. 옛 스크립트가 만들어 넣던 아이콘을 마크업에 둔다(헤드리스는 아이콘을 만들지 않는다)
+    { part: null, from: /(aria-controls="file-menu-sub">[\s\S]*?)(<\/button>)/, to: '$1<i class="cherrie-icon cherrie-context-menu__next" data-icon="caret-right"></i>$2' }
+  ],
+  CommandPalette: [
+    // 상자·경로·목록·빈 상태: role 이 없는 div·span 이라 이름표가 필요하다
+    { part: 'panel', from: /(<div class="cherrie-command-palette__panel")>/, to: '$1 data-cherrie-part="panel">' },
+    { part: 'crumb', from: /(<span class="cherrie-command-palette__crumb")/, to: '$1 data-cherrie-part="crumb"' },
+    { part: 'list', from: /(<div class="cherrie-command-palette__list")>/, to: '$1 data-cherrie-part="list">' },
+    // 빈 상태의 Empty 모양(cherrie-empty·__actions)은 옛 스크립트가 붙이던 클래스다. 마크업에 둔다
+    { part: 'empty', from: /<div class="cherrie-command-palette__empty" hidden>/, to: '<div class="cherrie-command-palette__empty cherrie-empty" data-cherrie-part="empty" hidden>' },
+    { part: null, from: /class="cherrie-command-palette__empty-actions"/, to: 'class="cherrie-command-palette__empty-actions cherrie-empty__actions"' },
+    // 미리보기 스크립트는 헤드리스가 붙은 뒤(모듈 boot.js 다음)에 돈다
+    { part: null, page: true, from: /<script>\n\(\(\) => \{\n  const cp = /, to: '<script type="module">\n(() => {\n  const cp = ' },
+    { part: null, page: true, from: /Cherrie\.commandPalette\.setItems\(cp, /g, to: 'CherrieHeadless.get(cp).setItems(' }
   ]
 };
 // Select: 옛판은 select.cherrie-select 에 클래스로 붙는다. 헤드리스는 감싸는 상자의 data-cherrie 로만 붙는다(부위 이름표는 없다)

@@ -43,6 +43,8 @@ try {
     ['Select', 'select.option', 2],
     // Toolbar: 디자인 묶음이 클래스를 다는 곳은 코어가 만드는 더보기 묶음뿐이다(칸·묶음의 클래스는 작성자 마크업에 있다). 좁게 한 걸음(14)에서 보인다
     ['Toolbar', 'toolbar.more', 14],
+    // ContextMenu 는 없다: 그 클래스는 모두 작성자 마크업에서 오고 코어가 그려 대응표 클래스를 받는 요소가 없다
+    ['CommandPalette', 'command-palette.item-next', 1],
   ];
   for (const [component, drop, n] of CONTROLS) {
     if (only && !only.includes(component)) continue;

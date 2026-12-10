@@ -10,6 +10,9 @@ import { select } from "./select.js";
 export { dialog, drawer, menu, combobox };
 export { multiSelect };
 export { select };
+import { contextMenu } from "./context-menu.js";
+
+export { contextMenu };
 export { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 
 /** 바닐라 연결 층이 data-cherrie 값으로 찾는 명세 목록 */
@@ -24,3 +27,9 @@ import { segmented } from "./segmented.js";
 import { toolbar } from "./toolbar.js";
 export { toggleButton, toggleGroup, segmented, toolbar };
 specs.push(toggleButton, toggleGroup, segmented, toolbar);
+
+// 7단계 묶음 A 중 맞춤 메뉴·명령 팔레트
+specs.push(contextMenu);
+import { commandPalette } from "./command-palette.js";
+export { commandPalette };
+specs.push(commandPalette);
