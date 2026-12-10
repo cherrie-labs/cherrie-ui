@@ -176,7 +176,10 @@ Object.assign(MARKUP_EDITS, INPUT_MARKUP_EDITS);
 
 const HEAD = `<link rel="stylesheet" href="../../dist/armatura.css">
 <link rel="stylesheet" href="../../tools/headless/compat-state.css">
-<style>html{background:var(--cherrie-bg);color:var(--cherrie-text)}</style>
+<style>html{background:var(--cherrie-bg);color:var(--cherrie-text)}
+/* 연결 층(boot.js 는 module 이라 첫 그림 뒤에 돈다)이 붙기 전에는 그리지 않는다. 안 가리면 마크업 그대로의 첫 그림(열 폭을 잠그기 전, 행을 그리기 전)이 붙은 채로
+   뒤에 칸이 옮겨 가고, 붙은 머리 칸(sticky 합성 층)의 글자 래스터가 옛 소수 화소 자리 그대로 남아 글자 하나가 1 화소 밀린다(DataTable 「역할」의 「할」) */
+html:not([data-headless-ready]){visibility:hidden}</style>
 <script src="../../tools/headless/legacy.js"></script>
 <script type="module" src="../../tools/headless/boot.js"></script>`;
 

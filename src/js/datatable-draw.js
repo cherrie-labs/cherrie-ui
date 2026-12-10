@@ -513,7 +513,11 @@
     root.addEventListener("cherrie-menu:select", onMenuSelect);
     root.addEventListener("cherrie-tabs:change", onRowHeight);
     // 짧은 열의 폭 잠그기는 코어가 한다(measure 효과, 머리 칸의 min-width). 글꼴을 다 받으면 칸 폭이 바뀌므로 다시 재게 한다
-    if (document.fonts && document.fonts.status === "loading") document.fonts.ready.then(() => { const api = coreOf(root); if (api) api.relock(); });
+    // 글꼴 요청은 첫 그림 뒤에 시작하므로 지금 status 가 "loaded" 여도 곧 받는다: 상태를 보지 말고 loadingdone 마다 다시 재게 한다
+    if (document.fonts && document.fonts.addEventListener) {
+      const onFontsDone = () => { if (!root.isConnected) { document.fonts.removeEventListener("loadingdone", onFontsDone); return; } const api = coreOf(root); if (api) api.relock(); };
+      document.fonts.addEventListener("loadingdone", onFontsDone);
+    }
     const colRO = typeof ResizeObserver === "function" ? new ResizeObserver(() => { syncAllDetails(); }) : null;
     if (colRO) colRO.observe(table);
 
