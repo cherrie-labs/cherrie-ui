@@ -109,7 +109,7 @@ function CheckMenu() {
   return (
     <SMenu onSelect={d => { L(`menu:${d.value}:${d.checked}`); if (d.value === 'grid') setGrid(d.checked); }}>
       <SMenu.Anchor>
-        <SMenu.Root id="cm-root">보기</SMenu.Root>
+        <SMenu.Trigger id="cm-root">보기</SMenu.Trigger>
         <SMenu.Content>
           <SMenu.Item id="cm-grid" role="menuitemcheckbox" aria-checked={grid ? 'true' : 'false'} data-value="grid">격자</SMenu.Item>
           <SMenu.Item id="cm-plain">역할 없음</SMenu.Item>
@@ -153,17 +153,17 @@ function BackNoHead() {
   return (
     <>
       <SDrawer>
-        <SDrawer.Opener id="bn-a-open">서랍 A</SDrawer.Opener>
-        <SDrawer.Root id="bn-a" aria-labelledby="bn-a-t">
-          <SDrawer.Panel><SDrawer.Head><SDrawer.Title id="bn-a-t">첫 서랍</SDrawer.Title></SDrawer.Head>
+        <SDrawer.Trigger id="bn-a-open">서랍 A</SDrawer.Trigger>
+        <SDrawer.Overlay id="bn-a" aria-labelledby="bn-a-t">
+          <SDrawer.Content><SDrawer.Header><SDrawer.Title id="bn-a-t">첫 서랍</SDrawer.Title></SDrawer.Header>
             <SDrawer.Body><button id="bn-b-open" type="button" onClick={() => window.T.bnB.open()}>서랍 B</button></SDrawer.Body>
-          </SDrawer.Panel>
-        </SDrawer.Root>
+          </SDrawer.Content>
+        </SDrawer.Overlay>
       </SDrawer>
       <SDrawer apiRef={api => { window.T.bnB = api; }}>
-        <SDrawer.Root id="bn-b" aria-labelledby="bn-b-t">
-          <SDrawer.Panel><SDrawer.Title id="bn-b-t">둘째 서랍</SDrawer.Title><SDrawer.Body>내용</SDrawer.Body></SDrawer.Panel>
-        </SDrawer.Root>
+        <SDrawer.Overlay id="bn-b" aria-labelledby="bn-b-t">
+          <SDrawer.Content><SDrawer.Title id="bn-b-t">둘째 서랍</SDrawer.Title><SDrawer.Body>내용</SDrawer.Body></SDrawer.Content>
+        </SDrawer.Overlay>
       </SDrawer>
     </>
   );

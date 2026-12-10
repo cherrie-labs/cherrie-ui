@@ -15,16 +15,16 @@ const DialogBack = defineComponent({
   }
 });
 
-const DialogOpener = defineComponent({
-  name: "DialogOpener",
+const DialogTrigger = defineComponent({
+  name: "DialogTrigger",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
     return () => h(H.Opener, { "type": "button", ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? slots.default() : [] });
   }
 });
 
-const DialogRoot = defineComponent({
-  name: "DialogRoot",
+const DialogOverlay = defineComponent({
+  name: "DialogOverlay",
   inheritAttrs: false,
   props: { sheet: { type: [String, Boolean], default: undefined } },
   setup(props, { attrs, slots }) {
@@ -32,8 +32,8 @@ const DialogRoot = defineComponent({
   }
 });
 
-const DialogPanel = defineComponent({
-  name: "DialogPanel",
+const DialogContent = defineComponent({
+  name: "DialogContent",
   inheritAttrs: false,
   props: { size: { type: [String, Boolean], default: undefined } },
   setup(props, { attrs, slots }) {
@@ -41,8 +41,8 @@ const DialogPanel = defineComponent({
   }
 });
 
-const DialogHead = defineComponent({
-  name: "DialogHead",
+const DialogHeader = defineComponent({
+  name: "DialogHeader",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
     return () => h(H.Head, { ...attrs, class: cx("cherrie-dialog__head", attrs.class) }, { default: () => [h(H.Slot, { part: "back", rank: 0, render: DialogBack }), ...((slots.default ? [h(H.Scope, { ranks: {"back":0} }, { default: () => slots.default ? slots.default() : [] })] : slots.default ? slots.default() : []))] });
@@ -65,8 +65,8 @@ const DialogTools = defineComponent({
   }
 });
 
-const DialogClose = defineComponent({
-  name: "DialogClose",
+const DialogCloseIcon = defineComponent({
+  name: "DialogCloseIcon",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
     return () => h(H.Close, { "type": "button", "aria-label": "닫기", ...attrs, class: cx("cherrie-dialog__close", attrs.class) }, { default: () => slots.default ? slots.default() : [icon("x")] });
@@ -97,8 +97,8 @@ const DialogCancel = defineComponent({
   }
 });
 
-const DialogCloser = defineComponent({
-  name: "DialogCloser",
+const DialogClose = defineComponent({
+  name: "DialogClose",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
     return () => h(H.Closer, { "type": "button", ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? slots.default() : [] });
@@ -115,16 +115,16 @@ export const Dialog = defineComponent({
 });
 // 만들어 넣는 부위(Back)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다
 Object.assign(Dialog, {
-  Opener: DialogOpener,
-  Root: DialogRoot,
-  Panel: DialogPanel,
-  Head: DialogHead,
+  Trigger: DialogTrigger,
+  Overlay: DialogOverlay,
+  Content: DialogContent,
+  Header: DialogHeader,
   Title: DialogTitle,
   Tools: DialogTools,
-  Close: DialogClose,
+  CloseIcon: DialogCloseIcon,
   Body: DialogBody,
   Footer: DialogFooter,
   Cancel: DialogCancel,
-  Closer: DialogCloser,
+  Close: DialogClose,
   Headless: H
 });

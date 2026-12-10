@@ -17,7 +17,7 @@ export async function readPartmaps() {
 
 /** 대응표에 쓸 수 있는 칸. 오타(「clas」)는 조용히 무시되지 않고 실패한다 */
 export const TOP_KEYS = ['component', 'headless', 'parts', 'iconSlots'];
-export const PART_KEYS = ['class', 'in', 'design', 'vnode', 'tag', 'props', 'icon', 'variants', 'states', 'note'];
+export const PART_KEYS = ['name', 'class', 'in', 'design', 'vnode', 'tag', 'props', 'icon', 'variants', 'states', 'note'];
 export const SLOT_KEYS = ['part', 'icon', 'note'];
 
 /**
@@ -35,6 +35,15 @@ export function schemaProblems(file, map) {
     if (p.vnode && !p.in) out.push(`${file}: vnode 부위 ${name} 에 기준 부위(in)가 없다`);
     if (p.vnode && p.design) out.push(`${file}: 부위 ${name} 가 vnode 와 design 을 함께 단다`);
     if (p.in && !map.parts[p.in]) out.push(`${file}: 부위 ${name} 의 in(${p.in}) 이 대응표에 없다`);
+    if (p.name !== undefined && !/^[A-Z][A-Za-z0-9]*$/.test(p.name)) out.push(`${file}: 부위 ${name} 의 name(${p.name}) 은 대문자로 시작하는 낙타 이름이어야 한다`);
+  }
+  // 프레임워크용 이름은 부품 안에서 겹치지 않는다(vnode 부위는 컴포넌트가 아니다)
+  const used = new Map();
+  for (const [name, p] of Object.entries(map.parts)) {
+    if (p.vnode) continue;
+    const n = p.name || pascal(name);
+    if (used.has(n)) out.push(`${file}: 부위 ${used.get(n)} 와 ${name} 의 프레임워크용 이름이 ${n} 로 겹친다`);
+    used.set(n, name);
   }
   (map.iconSlots || []).forEach((sl, i) => unknown(`iconSlots[${i}]`, sl, SLOT_KEYS));
   return out;
@@ -47,7 +56,7 @@ export async function coreSpecs() {
 
 /**
  * @typedef {{
- *   name: string, Name: string, kind: 'headless' | 'design' | 'vnode',
+ *   name: string, Name: string, HName: string, kind: 'headless' | 'design' | 'vnode',
  *   tag: string, retag: boolean, classes: string[], props: Record<string, unknown>, icon: string | null,
  *   variants: Array<{ prop: string, boolean: boolean, map: Record<string, string> }>,
  *   many: boolean, generated: boolean, also: string[],
@@ -78,7 +87,9 @@ export async function buildModels() {
       const ps = spec.parts[name];
       const kind = p.vnode ? 'vnode' : p.design ? 'design' : ps ? 'headless' : fail(`부위 ${name} 는 코어에 없다. 디자인만의 부위면 "design": true, 코어가 그리는 VNode 면 "vnode": true 를 단다`);
       parts[name] = {
-        name, Name: pascal(name), kind,
+        // Name: 프레임워크용 이름(대응표 name, 없으면 부위 이름의 낙타 대문자). 생성 부품이 <Dialog.Trigger> 처럼 이 이름으로 낸다
+        // HName: 헤드리스 연결 층의 부위 컴포넌트 이름(코어 부위 이름의 낙타 대문자, createComponent 가 단다)
+        name, Name: p.name || pascal(name), HName: pascal(name), kind,
         tag: p.tag || (ps && (ps.tag || (ps.generate && ps.generate.tag))) || 'div',
         // 대응표가 코어의 기본 태그와 다른 태그를 고르면(서랍 상자는 section) 생성 부품이 as 로 넘긴다
         retag: !!(p.tag && ps && p.tag !== (ps.tag || (ps.generate && ps.generate.tag) || 'div')),

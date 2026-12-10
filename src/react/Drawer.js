@@ -15,28 +15,28 @@ const DrawerBack = React.forwardRef(function DrawerBack({ className, children, .
 DrawerBack.displayName = "Drawer.Back";
 
 /** 헤드리스 부위 opener. 여는 단추. 모양은 Button 을 작성자가 고른다 */
-const DrawerOpener = React.forwardRef(function DrawerOpener({ className, children, ...props }, ref) {
+const DrawerTrigger = React.forwardRef(function DrawerTrigger({ className, children, ...props }, ref) {
   return h(H.Opener, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
-DrawerOpener.displayName = "Drawer.Opener";
+DrawerTrigger.displayName = "Drawer.Trigger";
 
 /** 헤드리스 부위 root */
-const DrawerRoot = React.forwardRef(function DrawerRoot({ className, children, ...props }, ref) {
+const DrawerOverlay = React.forwardRef(function DrawerOverlay({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-overlay", "cherrie-overlay--drawer", className) }, children);
 });
-DrawerRoot.displayName = "Drawer.Root";
+DrawerOverlay.displayName = "Drawer.Overlay";
 
 /** 헤드리스 부위 panel. 폭은 style 의 --_w 로 준다 */
-const DrawerPanel = React.forwardRef(function DrawerPanel({ className, children, side, ...props }, ref) {
+const DrawerContent = React.forwardRef(function DrawerContent({ className, children, side, ...props }, ref) {
   return h(H.Panel, { "as": "section", ...props, ref, className: cx("cherrie-drawer", {"left":"cherrie-drawer--left","bottom":"cherrie-drawer--bottom"}[side], className) }, h(H.Slot, { part: "back", rank: 1, render: DrawerBack }), children == null ? children : h(H.Scope, { ranks: {"back":1} }, children));
 });
-DrawerPanel.displayName = "Drawer.Panel";
+DrawerContent.displayName = "Drawer.Content";
 
 /** 헤드리스 부위 head */
-const DrawerHead = React.forwardRef(function DrawerHead({ className, children, ...props }, ref) {
+const DrawerHeader = React.forwardRef(function DrawerHeader({ className, children, ...props }, ref) {
   return h(H.Head, { ...props, ref, className: cx("cherrie-drawer__head", className) }, h(H.Slot, { part: "back", rank: 0, render: DrawerBack }), children == null ? children : h(H.Scope, { ranks: {"back":0} }, children));
 });
-DrawerHead.displayName = "Drawer.Head";
+DrawerHeader.displayName = "Drawer.Header";
 
 /** 헤드리스 부위 title */
 const DrawerTitle = React.forwardRef(function DrawerTitle({ className, children, ...props }, ref) {
@@ -45,10 +45,10 @@ const DrawerTitle = React.forwardRef(function DrawerTitle({ className, children,
 DrawerTitle.displayName = "Drawer.Title";
 
 /** 헤드리스 부위 close */
-const DrawerClose = React.forwardRef(function DrawerClose({ className, children, ...props }, ref) {
+const DrawerCloseIcon = React.forwardRef(function DrawerCloseIcon({ className, children, ...props }, ref) {
   return h(H.Close, { "type": "button", "aria-label": "닫기", ...props, ref, className: cx("cherrie-drawer__close", className) }, children === undefined ? icon("x") : children);
 });
-DrawerClose.displayName = "Drawer.Close";
+DrawerCloseIcon.displayName = "Drawer.CloseIcon";
 
 /** 헤드리스 부위 body */
 const DrawerBody = React.forwardRef(function DrawerBody({ className, children, ...props }, ref) {
@@ -69,10 +69,10 @@ const DrawerCancel = React.forwardRef(function DrawerCancel({ className, childre
 DrawerCancel.displayName = "Drawer.Cancel";
 
 /** 헤드리스 부위 closer. 닫는 단추. 모양은 Button 을 작성자가 고른다 */
-const DrawerCloser = React.forwardRef(function DrawerCloser({ className, children, ...props }, ref) {
+const DrawerClose = React.forwardRef(function DrawerClose({ className, children, ...props }, ref) {
   return h(H.Closer, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
-DrawerCloser.displayName = "Drawer.Closer";
+DrawerClose.displayName = "Drawer.Close";
 
 /** 공급자. DOM 을 그리지 않는다. 옵션(alert, variant, open)·제어 값(open)·on<사건> 을 prop 으로 받는다 */
 export function Drawer(props) {
@@ -80,16 +80,16 @@ export function Drawer(props) {
 }
 // 만들어 넣는 부위(Back)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 Object.assign(Drawer, {
-  Opener: DrawerOpener,
-  Root: DrawerRoot,
-  Panel: DrawerPanel,
-  Head: DrawerHead,
+  Trigger: DrawerTrigger,
+  Overlay: DrawerOverlay,
+  Content: DrawerContent,
+  Header: DrawerHeader,
   Title: DrawerTitle,
-  Close: DrawerClose,
+  CloseIcon: DrawerCloseIcon,
   Body: DrawerBody,
   Footer: DrawerFooter,
   Cancel: DrawerCancel,
-  Closer: DrawerCloser,
+  Close: DrawerClose,
   useApi: H.useApi,
   Headless: H
 });

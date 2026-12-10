@@ -23,20 +23,20 @@ function DialogDemo() {
       <div className="pv-set" data-example="삭제 확인">
         <div className="pv-cap">눌러 보기 — 단추를 누르면 열린다. Esc · 바깥 · 취소로 닫는다.</div>
         <Dialog>
-          <div className="pv-row"><Dialog.Opener className="cherrie-btn cherrie-btn--danger" data-cherrie-open="dlg">프로젝트 삭제</Dialog.Opener></div>
-          <Dialog.Root id="dlg" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
-            <Dialog.Panel>
-              <Dialog.Head>
+          <div className="pv-row"><Dialog.Trigger className="cherrie-btn cherrie-btn--danger" data-cherrie-open="dlg">프로젝트 삭제</Dialog.Trigger></div>
+          <Dialog.Overlay id="dlg" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
+            <Dialog.Content>
+              <Dialog.Header>
                 <Dialog.Title id="dlg-title">프로젝트를 삭제할까요?</Dialog.Title>
-                <Dialog.Close data-cherrie-close />
-              </Dialog.Head>
+                <Dialog.CloseIcon data-cherrie-close />
+              </Dialog.Header>
               <Dialog.Body id="dlg-desc">삭제하면 프로젝트와 안에 있는 파일 42개가 모두 사라지고 되돌릴 수 없습니다.</Dialog.Body>
               <Dialog.Footer>
-                <Dialog.Closer className="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus>취소</Dialog.Closer>
-                <Dialog.Closer className="cherrie-btn cherrie-btn--danger" data-cherrie-close>프로젝트 삭제</Dialog.Closer>
+                <Dialog.Close className="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus>취소</Dialog.Close>
+                <Dialog.Close className="cherrie-btn cherrie-btn--danger" data-cherrie-close>프로젝트 삭제</Dialog.Close>
               </Dialog.Footer>
-            </Dialog.Panel>
-          </Dialog.Root>
+            </Dialog.Content>
+          </Dialog.Overlay>
         </Dialog>
       </div>
       <div className="pv-set" data-example="열린 모양" aria-hidden="true">
@@ -60,21 +60,21 @@ function DialogDemo() {
       <div className="pv-set" data-example="거의 화면 전체">
         <div className="pv-cap">눌러 보기 — 미리보기처럼 화면을 넓게 쓰는 내용을 연다.</div>
         <Dialog>
-          <div className="pv-row"><Dialog.Opener className="cherrie-btn cherrie-btn--secondary" data-cherrie-open="dlg-full">크게 열기</Dialog.Opener></div>
-          <Dialog.Root id="dlg-full" aria-labelledby="dlg-full-title">
-            <Dialog.Panel size="full">
-              <Dialog.Head>
+          <div className="pv-row"><Dialog.Trigger className="cherrie-btn cherrie-btn--secondary" data-cherrie-open="dlg-full">크게 열기</Dialog.Trigger></div>
+          <Dialog.Overlay id="dlg-full" aria-labelledby="dlg-full-title">
+            <Dialog.Content size="full">
+              <Dialog.Header>
                 <Dialog.Title id="dlg-full-title">대시보드 미리보기</Dialog.Title>
                 <Dialog.Tools>
                   {/* Segmented 는 옛 행동 스크립트(legacy.js)가 수화 전에 style 을 적는다. React 밖의 위젯이라 수화 경고를 끈다 */}
                   <div suppressHydrationWarning className="cherrie-segmented cherrie-segmented--sm" data-cherrie="segmented" role="radiogroup" aria-label="미리보기 폭"><span className="cherrie-segmented__thumb" aria-hidden="true"></span><label className="cherrie-segmented__item"><input className="cherrie-segmented__input" type="radio" name="dlg-full-w" value="wide" defaultChecked /><span>넓게</span></label><label className="cherrie-segmented__item"><input className="cherrie-segmented__input" type="radio" name="dlg-full-w" value="390" /><span>390</span></label></div>
                   <a className="cherrie-btn cherrie-btn--text cherrie-btn--sm" href="preview.html" target="_blank" rel="noopener">새 탭에서 열기</a>
                 </Dialog.Tools>
-                <Dialog.Close data-cherrie-close />
-              </Dialog.Head>
+                <Dialog.CloseIcon data-cherrie-close />
+              </Dialog.Header>
               <Dialog.Body><img className="pv-img" src="../Catalog/thumbs/TemplateDashboard-light.jpg" alt="대시보드 템플릿 화면의 위쪽" width="880" height="550" /></Dialog.Body>
-            </Dialog.Panel>
-          </Dialog.Root>
+            </Dialog.Content>
+          </Dialog.Overlay>
         </Dialog>
       </div>
     </div>
@@ -98,8 +98,8 @@ function DrawerDemoFlat() {
     <>
       <div className="pv-col">
         <div className="pv-row">
-          <Drawer apiRef={right}><Drawer.Opener className="cherrie-btn cherrie-btn--primary" data-cherrie-open="dr-right">오른쪽 서랍 열기</Drawer.Opener><RightDrawer stack={stack} /></Drawer>
-          <Drawer apiRef={bottom}><Drawer.Opener className="cherrie-btn cherrie-btn--secondary" data-cherrie-open="dr-bottom">아래 시트 열기</Drawer.Opener><BottomDrawer /></Drawer>
+          <Drawer apiRef={right}><Drawer.Trigger className="cherrie-btn cherrie-btn--primary" data-cherrie-open="dr-right">오른쪽 서랍 열기</Drawer.Trigger><RightDrawer stack={stack} /></Drawer>
+          <Drawer apiRef={bottom}><Drawer.Trigger className="cherrie-btn cherrie-btn--secondary" data-cherrie-open="dr-bottom">아래 시트 열기</Drawer.Trigger><BottomDrawer /></Drawer>
         </div>
         <div className="pv-col" data-example="정적 모양">
           <div className="pv-cap">정적 모양 — 오른쪽 서랍</div>
@@ -121,48 +121,48 @@ function DrawerDemoFlat() {
 /** 오른쪽 서랍. 안의 「권한 설정 열기」는 둘째 서랍의 공급자 안에 있어야 한다 */
 function RightDrawer({ stack }) {
   return (
-    <Drawer.Root id="dr-right" aria-labelledby="dr-right-t">
-      <Drawer.Panel>
-        <Drawer.Head><Drawer.Title id="dr-right-t">프로젝트 설정</Drawer.Title><Drawer.Close data-cherrie-close /></Drawer.Head>
+    <Drawer.Overlay id="dr-right" aria-labelledby="dr-right-t">
+      <Drawer.Content>
+        <Drawer.Header><Drawer.Title id="dr-right-t">프로젝트 설정</Drawer.Title><Drawer.CloseIcon data-cherrie-close /></Drawer.Header>
         <Drawer.Body>
           <div className="pv-fields">
             <div className="cherrie-field"><label className="cherrie-field__label" htmlFor="dr-name">프로젝트 이름</label><input className="cherrie-input" id="dr-name" defaultValue="새 프로젝트" /></div>
             <p>멤버 12명이 이 프로젝트를 보고 있습니다. 공개 범위를 바꾸면 다음 접속부터 적용됩니다.</p>
             <p>자세한 권한은 별도 화면에서 고칩니다. 아래 단추로 권한 서랍을 겹쳐 열어 볼 수 있습니다.</p>
             <Drawer apiRef={stack}>
-              <div><Drawer.Opener className="cherrie-btn cherrie-btn--secondary" data-cherrie-open="dr-stack">권한 설정 열기</Drawer.Opener></div>
+              <div><Drawer.Trigger className="cherrie-btn cherrie-btn--secondary" data-cherrie-open="dr-stack">권한 설정 열기</Drawer.Trigger></div>
               <AtBody><StackDrawer /></AtBody>
             </Drawer>
           </div>
         </Drawer.Body>
-        <Drawer.Footer><Drawer.Closer className="cherrie-btn cherrie-btn--secondary" data-cherrie-close>취소</Drawer.Closer><Drawer.Closer className="cherrie-btn cherrie-btn--primary" data-cherrie-close>저장</Drawer.Closer></Drawer.Footer>
-      </Drawer.Panel>
-    </Drawer.Root>
+        <Drawer.Footer><Drawer.Close className="cherrie-btn cherrie-btn--secondary" data-cherrie-close>취소</Drawer.Close><Drawer.Close className="cherrie-btn cherrie-btn--primary" data-cherrie-close>저장</Drawer.Close></Drawer.Footer>
+      </Drawer.Content>
+    </Drawer.Overlay>
   );
 }
 
 /** 둘째 서랍. 공급자(여는 단추의 문맥)는 오른쪽 서랍 몸 안에 있고, 요소는 AtBody 로 body 끝에 그린다 */
 function StackDrawer() {
   return (
-    <Drawer.Root id="dr-stack" aria-labelledby="dr-stack-t">
-      <Drawer.Panel style={{ '--_w': '400px' }}>
-        <Drawer.Head><Drawer.Title id="dr-stack-t">권한 설정</Drawer.Title><Drawer.Close data-cherrie-close /></Drawer.Head>
+    <Drawer.Overlay id="dr-stack" aria-labelledby="dr-stack-t">
+      <Drawer.Content style={{ '--_w': '400px' }}>
+        <Drawer.Header><Drawer.Title id="dr-stack-t">권한 설정</Drawer.Title><Drawer.CloseIcon data-cherrie-close /></Drawer.Header>
         <Drawer.Body>멤버별로 보기, 고치기, 관리 권한을 정합니다. 닫으면 아래 서랍으로 돌아갑니다.</Drawer.Body>
-        <Drawer.Footer><Drawer.Closer className="cherrie-btn cherrie-btn--primary" data-cherrie-close>완료</Drawer.Closer></Drawer.Footer>
-      </Drawer.Panel>
-    </Drawer.Root>
+        <Drawer.Footer><Drawer.Close className="cherrie-btn cherrie-btn--primary" data-cherrie-close>완료</Drawer.Close></Drawer.Footer>
+      </Drawer.Content>
+    </Drawer.Overlay>
   );
 }
 
 function BottomDrawer() {
   return (
-    <Drawer.Root id="dr-bottom" aria-labelledby="dr-bottom-t">
-      <Drawer.Panel side="bottom">
-        <Drawer.Head><Drawer.Title id="dr-bottom-t">공유하기</Drawer.Title><Drawer.Close data-cherrie-close /></Drawer.Head>
+    <Drawer.Overlay id="dr-bottom" aria-labelledby="dr-bottom-t">
+      <Drawer.Content side="bottom">
+        <Drawer.Header><Drawer.Title id="dr-bottom-t">공유하기</Drawer.Title><Drawer.CloseIcon data-cherrie-close /></Drawer.Header>
         <Drawer.Body>링크를 복사하거나 멤버에게 바로 보낼 수 있습니다. 링크를 아는 사람은 누구나 읽을 수 있습니다.</Drawer.Body>
-        <Drawer.Footer><Drawer.Closer className="cherrie-btn cherrie-btn--secondary" data-cherrie-close>닫기</Drawer.Closer><Drawer.Closer className="cherrie-btn cherrie-btn--primary" data-cherrie-close>링크 복사</Drawer.Closer></Drawer.Footer>
-      </Drawer.Panel>
-    </Drawer.Root>
+        <Drawer.Footer><Drawer.Close className="cherrie-btn cherrie-btn--secondary" data-cherrie-close>닫기</Drawer.Close><Drawer.Close className="cherrie-btn cherrie-btn--primary" data-cherrie-close>링크 복사</Drawer.Close></Drawer.Footer>
+      </Drawer.Content>
+    </Drawer.Overlay>
   );
 }
 
@@ -186,13 +186,13 @@ function MenuDemo() {
           <div className="pv-cap">눌러 보기 — 아이콘 단추</div>
           <Menu ids={{ content: 'menu-1' }} onSelect={onSelect}>
             <Menu.Anchor>
-              <Menu.Root className="cherrie-btn cherrie-btn--secondary cherrie-btn--icon" aria-controls="menu-1" aria-label="더보기">{icon('dots-three')}</Menu.Root>
+              <Menu.Trigger className="cherrie-btn cherrie-btn--secondary cherrie-btn--icon" aria-controls="menu-1" aria-label="더보기">{icon('dots-three')}</Menu.Trigger>
               <Menu.Content>
-                <Menu.Item role="menuitem" data-value="rename">{icon('pencil-simple')}<Menu.Text>이름 바꾸기</Menu.Text><kbd className="cherrie-kbd">F2</kbd></Menu.Item>
-                <Menu.Item role="menuitem" data-value="copy">{icon('copy')}<Menu.Text>복사본 만들기</Menu.Text><kbd className="cherrie-kbd">⌘D</kbd></Menu.Item>
-                <Menu.Item role="menuitem" data-value="move" disabled>{icon('arrow-right')}<Menu.Text>다른 폴더로 이동</Menu.Text></Menu.Item>
-                <Menu.Sep />
-                <Menu.Item role="menuitem" tone="danger" data-value="delete">{icon('trash')}<Menu.Text>삭제</Menu.Text></Menu.Item>
+                <Menu.Item role="menuitem" data-value="rename">{icon('pencil-simple')}<Menu.ItemText>이름 바꾸기</Menu.ItemText><kbd className="cherrie-kbd">F2</kbd></Menu.Item>
+                <Menu.Item role="menuitem" data-value="copy">{icon('copy')}<Menu.ItemText>복사본 만들기</Menu.ItemText><kbd className="cherrie-kbd">⌘D</kbd></Menu.Item>
+                <Menu.Item role="menuitem" data-value="move" disabled>{icon('arrow-right')}<Menu.ItemText>다른 폴더로 이동</Menu.ItemText></Menu.Item>
+                <Menu.Separator />
+                <Menu.Item role="menuitem" tone="danger" data-value="delete">{icon('trash')}<Menu.ItemText>삭제</Menu.ItemText></Menu.Item>
               </Menu.Content>
             </Menu.Anchor>
           </Menu>
@@ -201,14 +201,14 @@ function MenuDemo() {
           <div className="pv-cap">눌러 보기 — 묶음 머리와 체크 항목</div>
           <Menu ids={{ content: 'menu-2' }} onSelect={onSortSelect}>
             <Menu.Anchor>
-              <Menu.Root className="cherrie-btn cherrie-btn--secondary" aria-controls="menu-2"><span className="cherrie-btn__label">정렬</span>{icon('caret-down')}</Menu.Root>
+              <Menu.Trigger className="cherrie-btn cherrie-btn--secondary" aria-controls="menu-2"><span className="cherrie-btn__label">정렬</span>{icon('caret-down')}</Menu.Trigger>
               <Menu.Content>
                 <Menu.Label>정렬 기준</Menu.Label>
-                <Menu.Item {...radio('recent')}><Menu.Check /><Menu.Text>최근 수정순</Menu.Text></Menu.Item>
-                <Menu.Item {...radio('name')}><Menu.Check /><Menu.Text>이름순</Menu.Text></Menu.Item>
-                <Menu.Item {...radio('size')}><Menu.Check /><Menu.Text>크기순</Menu.Text></Menu.Item>
-                <Menu.Sep />
-                <Menu.Item role="menuitemcheckbox" aria-checked={String(foldersFirst)} data-value="folders-first"><Menu.Check /><Menu.Text>폴더를 위에</Menu.Text></Menu.Item>
+                <Menu.Item {...radio('recent')}><Menu.ItemIndicator /><Menu.ItemText>최근 수정순</Menu.ItemText></Menu.Item>
+                <Menu.Item {...radio('name')}><Menu.ItemIndicator /><Menu.ItemText>이름순</Menu.ItemText></Menu.Item>
+                <Menu.Item {...radio('size')}><Menu.ItemIndicator /><Menu.ItemText>크기순</Menu.ItemText></Menu.Item>
+                <Menu.Separator />
+                <Menu.Item role="menuitemcheckbox" aria-checked={String(foldersFirst)} data-value="folders-first"><Menu.ItemIndicator /><Menu.ItemText>폴더를 위에</Menu.ItemText></Menu.Item>
               </Menu.Content>
             </Menu.Anchor>
           </Menu>
@@ -238,7 +238,7 @@ const COUNTRIES = [
   ['de', '독일', '유럽'], ['es', '스페인', '유럽'], ['it', '이탈리아', '유럽'], ['nl', '네덜란드', '유럽'], ['se', '스웨덴', '유럽'],
   ['no', '노르웨이', '유럽'], ['tr', '튀르키예', '유럽'], ['eg', '이집트', '아프리카'], ['za', '남아프리카공화국', '아프리카'], ['ke', '케냐', '아프리카']
 ];
-const countryOptions = () => COUNTRIES.map(([v, l, m]) => <Combobox.SourceOption key={v} value={v} data-meta={m}>{l}</Combobox.SourceOption>);
+const countryOptions = () => COUNTRIES.map(([v, l, m]) => <Combobox.Option key={v} value={v} data-meta={m}>{l}</Combobox.Option>);
 const CITIES = [
   ['한국', [['seoul', '서울', 'map-pin', '본사'], ['busan', '부산', 'map-pin'], ['jeju', '제주', 'map-pin', '준비 중', true]]],
   ['일본', [['tokyo', '도쿄', 'map-pin'], ['osaka', '오사카', 'map-pin'], ['fukuoka', '후쿠오카', 'map-pin', '예약 마감', true]]],
@@ -265,10 +265,10 @@ function ComboboxDemo() {
           <div className="cherrie-field">
             <label className="cherrie-field__label" htmlFor="cb-country">나라</label>
             <Combobox ids={{ input: 'cb-country' }} name="country" onSelect={d => setCountry(d.value ? `고른 값: ${d.label} (${d.value})` : '고른 값이 없습니다.')}>
-              <Combobox.Root id="cb-country-root">
-                <Combobox.Control><Combobox.Input id="cb-country" placeholder="나라 이름을 검색합니다" aria-describedby="cb-country-help" /></Combobox.Control>
+              <Combobox.Field id="cb-country-root">
+                <Combobox.InputGroup><Combobox.Input id="cb-country" placeholder="나라 이름을 검색합니다" aria-describedby="cb-country-help" /></Combobox.InputGroup>
                 <Combobox.Source>{countryOptions()}</Combobox.Source>
-              </Combobox.Root>
+              </Combobox.Field>
             </Combobox>
             <div className="cherrie-field__help" id="cb-country-help">위아래 화살표로 고르고 Enter로 정합니다. Esc로 닫습니다.</div>
           </div>
@@ -280,16 +280,16 @@ function ComboboxDemo() {
           <div className="cherrie-field">
             <label className="cherrie-field__label" htmlFor="cb-city">출장 도시</label>
             <Combobox ids={{ input: 'cb-city' }} name="city" creatable onSelect={d => setCity(d.value ? (d.created ? '새로 만든 도시: ' : '고른 도시: ') + d.label : '')}>
-              <Combobox.Root id="cb-city-root">
-                <Combobox.Control><Combobox.Input id="cb-city" placeholder="도시를 고르거나 직접 추가합니다" /></Combobox.Control>
+              <Combobox.Field id="cb-city-root">
+                <Combobox.InputGroup><Combobox.Input id="cb-city" placeholder="도시를 고르거나 직접 추가합니다" /></Combobox.InputGroup>
                 <Combobox.Source>
                   {CITIES.map(([g, list]) => (
                     <optgroup key={g} label={g}>
-                      {list.map(([v, l, ic, meta, dis]) => <Combobox.SourceOption key={v} value={v} data-icon={ic} data-meta={meta} disabled={dis}>{l}</Combobox.SourceOption>)}
+                      {list.map(([v, l, ic, meta, dis]) => <Combobox.Option key={v} value={v} data-icon={ic} data-meta={meta} disabled={dis}>{l}</Combobox.Option>)}
                     </optgroup>
                   ))}
                 </Combobox.Source>
-              </Combobox.Root>
+              </Combobox.Field>
             </Combobox>
             <div className="cherrie-field__help">목록에 없는 도시는 「새로 만들기」 행으로 추가합니다.</div>
           </div>
@@ -301,9 +301,9 @@ function ComboboxDemo() {
           <div className="cherrie-field">
             <label className="cherrie-field__label" htmlFor="cb-async">나라 검색(서버)</label>
             <Combobox ids={{ input: 'cb-async' }} async name="country-remote" apiRef={asyncApi} onQuery={onQuery} onSelect={d => setRemote(d.value ? `고른 값: ${d.label}` : '')}>
-              <Combobox.Root id="cb-async-root">
-                <Combobox.Control><Combobox.Input id="cb-async" placeholder="두 글자 이상 입력하면 좋습니다" /></Combobox.Control>
-              </Combobox.Root>
+              <Combobox.Field id="cb-async-root">
+                <Combobox.InputGroup><Combobox.Input id="cb-async" placeholder="두 글자 이상 입력하면 좋습니다" /></Combobox.InputGroup>
+              </Combobox.Field>
             </Combobox>
             <div className="cherrie-field__help">치는 동안 목록에 스피너 행이 보입니다. 최대 8개를 보여 줍니다.</div>
           </div>
@@ -315,10 +315,10 @@ function ComboboxDemo() {
           <div className="cherrie-field">
             <label className="cherrie-field__label" htmlFor="cb-sel">거주 국가</label>
             <Combobox ids={{ input: 'cb-sel' }} name="home" defaultValue="kr">
-              <Combobox.Root id="cb-sel-root">
-                <Combobox.Control><Combobox.Input id="cb-sel" /></Combobox.Control>
+              <Combobox.Field id="cb-sel-root">
+                <Combobox.InputGroup><Combobox.Input id="cb-sel" /></Combobox.InputGroup>
                 <Combobox.Source>{countryOptions()}</Combobox.Source>
-              </Combobox.Root>
+              </Combobox.Field>
             </Combobox>
           </div>
         </section>
@@ -328,10 +328,10 @@ function ComboboxDemo() {
           <div className="cherrie-field">
             <label className="cherrie-field__label" htmlFor="cb-err">배송 국가</label>
             <Combobox ids={{ input: 'cb-err' }}>
-              <Combobox.Root id="cb-err-root">
-                <Combobox.Control><Combobox.Input id="cb-err" aria-invalid="true" aria-describedby="cb-err-msg" placeholder="나라 이름을 검색합니다" /></Combobox.Control>
+              <Combobox.Field id="cb-err-root">
+                <Combobox.InputGroup><Combobox.Input id="cb-err" aria-invalid="true" aria-describedby="cb-err-msg" placeholder="나라 이름을 검색합니다" /></Combobox.InputGroup>
                 <Combobox.Source>{countryOptions()}</Combobox.Source>
-              </Combobox.Root>
+              </Combobox.Field>
             </Combobox>
             <div className="cherrie-field__error" id="cb-err-msg">{icon('warning-circle')}<span>배송 국가를 목록에서 골라 주세요.</span></div>
           </div>
@@ -343,18 +343,18 @@ function ComboboxDemo() {
             <div className="cherrie-field">
               <label className="cherrie-field__label" htmlFor="cb-dis">나라</label>
               <Combobox ids={{ input: 'cb-dis' }}>
-                <Combobox.Root id="cb-dis-root">
-                  <Combobox.Control><Combobox.Input id="cb-dis" disabled placeholder="지금은 고를 수 없습니다" /></Combobox.Control>
-                </Combobox.Root>
+                <Combobox.Field id="cb-dis-root">
+                  <Combobox.InputGroup><Combobox.Input id="cb-dis" disabled placeholder="지금은 고를 수 없습니다" /></Combobox.InputGroup>
+                </Combobox.Field>
               </Combobox>
             </div>
             <div className="cherrie-field">
               <label className="cherrie-field__label" htmlFor="cb-ro">나라</label>
               <Combobox ids={{ input: 'cb-ro' }} defaultValue="jp">
-                <Combobox.Root id="cb-ro-root">
-                  <Combobox.Control><Combobox.Input id="cb-ro" readOnly /></Combobox.Control>
+                <Combobox.Field id="cb-ro-root">
+                  <Combobox.InputGroup><Combobox.Input id="cb-ro" readOnly /></Combobox.InputGroup>
                   <Combobox.Source>{countryOptions()}</Combobox.Source>
-                </Combobox.Root>
+                </Combobox.Field>
               </Combobox>
             </div>
           </div>

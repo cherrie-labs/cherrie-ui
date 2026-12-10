@@ -15,28 +15,28 @@ const DialogBack = React.forwardRef(function DialogBack({ className, children, .
 DialogBack.displayName = "Dialog.Back";
 
 /** 헤드리스 부위 opener. 여는 단추. 모양은 Button(cherrie-btn …)을 작성자가 고른다 */
-const DialogOpener = React.forwardRef(function DialogOpener({ className, children, ...props }, ref) {
+const DialogTrigger = React.forwardRef(function DialogTrigger({ className, children, ...props }, ref) {
   return h(H.Opener, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
-DialogOpener.displayName = "Dialog.Opener";
+DialogTrigger.displayName = "Dialog.Trigger";
 
 /** 헤드리스 부위 root */
-const DialogRoot = React.forwardRef(function DialogRoot({ className, children, sheet, ...props }, ref) {
+const DialogOverlay = React.forwardRef(function DialogOverlay({ className, children, sheet, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-overlay", sheet && "cherrie-overlay--sheet", className) }, children);
 });
-DialogRoot.displayName = "Dialog.Root";
+DialogOverlay.displayName = "Dialog.Overlay";
 
 /** 헤드리스 부위 panel */
-const DialogPanel = React.forwardRef(function DialogPanel({ className, children, size, ...props }, ref) {
+const DialogContent = React.forwardRef(function DialogContent({ className, children, size, ...props }, ref) {
   return h(H.Panel, { ...props, ref, className: cx("cherrie-dialog", {"lg":"cherrie-dialog--lg","full":"cherrie-dialog--full"}[size], className) }, h(H.Slot, { part: "back", rank: 1, render: DialogBack }), children == null ? children : h(H.Scope, { ranks: {"back":1} }, children));
 });
-DialogPanel.displayName = "Dialog.Panel";
+DialogContent.displayName = "Dialog.Content";
 
 /** 헤드리스 부위 head */
-const DialogHead = React.forwardRef(function DialogHead({ className, children, ...props }, ref) {
+const DialogHeader = React.forwardRef(function DialogHeader({ className, children, ...props }, ref) {
   return h(H.Head, { ...props, ref, className: cx("cherrie-dialog__head", className) }, h(H.Slot, { part: "back", rank: 0, render: DialogBack }), children == null ? children : h(H.Scope, { ranks: {"back":0} }, children));
 });
-DialogHead.displayName = "Dialog.Head";
+DialogHeader.displayName = "Dialog.Header";
 
 /** 헤드리스 부위 title */
 const DialogTitle = React.forwardRef(function DialogTitle({ className, children, ...props }, ref) {
@@ -51,10 +51,10 @@ const DialogTools = React.forwardRef(function DialogTools({ as, className, child
 DialogTools.displayName = "Dialog.Tools";
 
 /** 헤드리스 부위 close */
-const DialogClose = React.forwardRef(function DialogClose({ className, children, ...props }, ref) {
+const DialogCloseIcon = React.forwardRef(function DialogCloseIcon({ className, children, ...props }, ref) {
   return h(H.Close, { "type": "button", "aria-label": "닫기", ...props, ref, className: cx("cherrie-dialog__close", className) }, children === undefined ? icon("x") : children);
 });
-DialogClose.displayName = "Dialog.Close";
+DialogCloseIcon.displayName = "Dialog.CloseIcon";
 
 /** 헤드리스 부위 body */
 const DialogBody = React.forwardRef(function DialogBody({ className, children, ...props }, ref) {
@@ -75,10 +75,10 @@ const DialogCancel = React.forwardRef(function DialogCancel({ className, childre
 DialogCancel.displayName = "Dialog.Cancel";
 
 /** 헤드리스 부위 closer. 발의 취소·확인처럼 닫는 단추. 모양은 Button 을 작성자가 고른다 */
-const DialogCloser = React.forwardRef(function DialogCloser({ className, children, ...props }, ref) {
+const DialogClose = React.forwardRef(function DialogClose({ className, children, ...props }, ref) {
   return h(H.Closer, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
-DialogCloser.displayName = "Dialog.Closer";
+DialogClose.displayName = "Dialog.Close";
 
 /** 공급자. DOM 을 그리지 않는다. 옵션(alert, variant, open)·제어 값(open)·on<사건> 을 prop 으로 받는다 */
 export function Dialog(props) {
@@ -86,17 +86,17 @@ export function Dialog(props) {
 }
 // 만들어 넣는 부위(Back)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 Object.assign(Dialog, {
-  Opener: DialogOpener,
-  Root: DialogRoot,
-  Panel: DialogPanel,
-  Head: DialogHead,
+  Trigger: DialogTrigger,
+  Overlay: DialogOverlay,
+  Content: DialogContent,
+  Header: DialogHeader,
   Title: DialogTitle,
   Tools: DialogTools,
-  Close: DialogClose,
+  CloseIcon: DialogCloseIcon,
   Body: DialogBody,
   Footer: DialogFooter,
   Cancel: DialogCancel,
-  Closer: DialogCloser,
+  Close: DialogClose,
   useApi: H.useApi,
   Headless: H
 });

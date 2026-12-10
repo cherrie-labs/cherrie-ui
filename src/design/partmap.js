@@ -6,17 +6,20 @@ export const partmap = {
     "headless": "combobox",
     "parts": {
       "root": {
+        "name": "Field",
         "class": "cherrie-combobox",
         "states": [
           "aria-busy"
         ]
       },
       "control": {
+        "name": "InputGroup",
         "design": true,
         "class": "cherrie-combobox__control",
         "in": "root"
       },
       "input": {
+        "name": "Input",
         "class": "cherrie-combobox__input",
         "in": "control",
         "props": {
@@ -30,6 +33,7 @@ export const partmap = {
         ]
       },
       "source": {
+        "name": "Source",
         "class": "cherrie-combobox__source",
         "in": "root",
         "props": {
@@ -37,13 +41,16 @@ export const partmap = {
         }
       },
       "sourceOption": {
+        "name": "Option",
         "in": "source"
       },
       "hidden": {
+        "name": "HiddenInput",
         "in": "root",
         "note": "헤드리스가 만드는 폼 값 칸"
       },
       "clear": {
+        "name": "Clear",
         "class": "cherrie-combobox__clear",
         "in": "control",
         "states": [
@@ -51,10 +58,12 @@ export const partmap = {
         ]
       },
       "toggle": {
+        "name": "Trigger",
         "class": "cherrie-combobox__toggle",
         "in": "control"
       },
       "listbox": {
+        "name": "Listbox",
         "class": "cherrie-listbox",
         "in": "root",
         "states": [
@@ -63,6 +72,7 @@ export const partmap = {
         ]
       },
       "live": {
+        "name": "Live",
         "in": "root",
         "note": "결과 수를 읽어 주는 알림 칸. 화면에서 숨긴 모양은 헤드리스가 준다"
       },
@@ -169,12 +179,14 @@ export const partmap = {
     "headless": "dialog",
     "parts": {
       "opener": {
+        "name": "Trigger",
         "props": {
           "type": "button"
         },
         "note": "여는 단추. 모양은 Button(cherrie-btn …)을 작성자가 고른다"
       },
       "root": {
+        "name": "Overlay",
         "class": "cherrie-overlay",
         "states": [
           "[open]",
@@ -187,6 +199,7 @@ export const partmap = {
         }
       },
       "panel": {
+        "name": "Content",
         "class": "cherrie-dialog",
         "in": "root",
         "variants": {
@@ -197,19 +210,23 @@ export const partmap = {
         }
       },
       "head": {
+        "name": "Header",
         "class": "cherrie-dialog__head",
         "in": "panel"
       },
       "title": {
+        "name": "Title",
         "class": "cherrie-dialog__title",
         "in": "head"
       },
       "tools": {
+        "name": "Tools",
         "design": true,
         "class": "cherrie-dialog__tools",
         "in": "head"
       },
       "close": {
+        "name": "CloseIcon",
         "class": "cherrie-dialog__close",
         "in": "head",
         "props": {
@@ -219,14 +236,17 @@ export const partmap = {
         "icon": "x"
       },
       "body": {
+        "name": "Body",
         "class": "cherrie-dialog__body",
         "in": "panel"
       },
       "footer": {
+        "name": "Footer",
         "class": "cherrie-dialog__foot",
         "in": "panel"
       },
       "cancel": {
+        "name": "Cancel",
         "in": "footer",
         "props": {
           "type": "button"
@@ -234,12 +254,14 @@ export const partmap = {
         "note": "위험 확인의 「취소」 단추. 첫 초점이 간다(data-autofocus 다음). 모양은 Button 을 작성자가 고른다"
       },
       "closer": {
+        "name": "Close",
         "props": {
           "type": "button"
         },
         "note": "발의 취소·확인처럼 닫는 단추. 모양은 Button 을 작성자가 고른다"
       },
       "back": {
+        "name": "Back",
         "class": null,
         "in": "head",
         "note": "헤드리스가 만드는 부위. 대화상자는 쌓이지 않아 늘 비어 있다"
@@ -252,12 +274,14 @@ export const partmap = {
     "headless": "drawer",
     "parts": {
       "opener": {
+        "name": "Trigger",
         "props": {
           "type": "button"
         },
         "note": "여는 단추. 모양은 Button 을 작성자가 고른다"
       },
       "root": {
+        "name": "Overlay",
         "class": "cherrie-overlay cherrie-overlay--drawer",
         "states": [
           "[open]",
@@ -268,6 +292,7 @@ export const partmap = {
         ]
       },
       "panel": {
+        "name": "Content",
         "tag": "section",
         "class": "cherrie-drawer",
         "in": "root",
@@ -280,14 +305,17 @@ export const partmap = {
         "note": "폭은 style 의 --_w 로 준다"
       },
       "head": {
+        "name": "Header",
         "class": "cherrie-drawer__head",
         "in": "panel"
       },
       "title": {
+        "name": "Title",
         "class": "cherrie-drawer__title",
         "in": "head"
       },
       "close": {
+        "name": "CloseIcon",
         "class": "cherrie-drawer__close",
         "in": "head",
         "props": {
@@ -297,14 +325,17 @@ export const partmap = {
         "icon": "x"
       },
       "body": {
+        "name": "Body",
         "class": "cherrie-drawer__body",
         "in": "panel"
       },
       "footer": {
+        "name": "Footer",
         "class": "cherrie-drawer__foot",
         "in": "panel"
       },
       "cancel": {
+        "name": "Cancel",
         "in": "footer",
         "props": {
           "type": "button"
@@ -312,12 +343,14 @@ export const partmap = {
         "note": "위험 확인의 「취소」 단추. 코어 부위 목록이 대화상자와 같아 둔다. 모양은 Button 을 작성자가 고른다"
       },
       "closer": {
+        "name": "Close",
         "props": {
           "type": "button"
         },
         "note": "닫는 단추. 모양은 Button 을 작성자가 고른다"
       },
       "back": {
+        "name": "Back",
         "class": "cherrie-drawer__back",
         "in": "head",
         "note": "헤드리스가 둘째 단부터 만드는 「← 아래 단 제목」 단추"
@@ -335,11 +368,13 @@ export const partmap = {
     "headless": "menu",
     "parts": {
       "anchor": {
+        "name": "Anchor",
         "design": true,
         "class": "cherrie-menu-anchor",
         "note": "단추와 메뉴를 감싸는 기준 상자. anchor positioning 이 없는 브라우저에서 자리를 잡는다"
       },
       "root": {
+        "name": "Trigger",
         "in": "anchor",
         "props": {
           "type": "button"
@@ -350,6 +385,7 @@ export const partmap = {
         "note": "여는 단추. 모양은 Button 을 작성자가 고른다"
       },
       "content": {
+        "name": "Content",
         "class": "cherrie-menu",
         "in": "anchor",
         "states": [
@@ -362,6 +398,7 @@ export const partmap = {
         }
       },
       "label": {
+        "name": "Label",
         "design": true,
         "class": "cherrie-menu__label",
         "in": "content",
@@ -370,6 +407,7 @@ export const partmap = {
         }
       },
       "item": {
+        "name": "Item",
         "class": "cherrie-menu__item",
         "in": "content",
         "props": {
@@ -387,6 +425,7 @@ export const partmap = {
         }
       },
       "check": {
+        "name": "ItemIndicator",
         "design": true,
         "tag": "span",
         "class": "cherrie-menu__check",
@@ -394,12 +433,14 @@ export const partmap = {
         "icon": "check"
       },
       "text": {
+        "name": "ItemText",
         "design": true,
         "tag": "span",
         "class": "cherrie-menu__text",
         "in": "item"
       },
       "sep": {
+        "name": "Separator",
         "design": true,
         "tag": "hr",
         "class": "cherrie-menu__sep",

@@ -17,7 +17,7 @@ function partCode(m, p) {
     ...p.variants.map(v => (v.boolean ? `${v.prop} && ${q(v.map.true)}` : `${q(v.map)}[${v.prop}]`)),
     'className'
   ].join(', ');
-  const target = p.kind === 'design' ? `as || ${q(p.tag)}` : `H.${p.Name}`;
+  const target = p.kind === 'design' ? `as || ${q(p.tag)}` : `H.${p.HName}`;
   const defaults = Object.entries({ ...(p.retag ? { as: p.tag } : {}), ...p.props }).map(([k, v]) => `${q(k)}: ${q(v)}, `).join('');
   const own = p.icon ? `children === undefined ? icon(${q(p.icon)}) : children` : 'children';
   // 자리 후보가 여럿인 생성 부위를 감싸면 그 순위를 아래로 알린다

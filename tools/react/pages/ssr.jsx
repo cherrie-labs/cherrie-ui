@@ -20,12 +20,12 @@ export const version = React.version;
 /** 경계(반대 검토의 재현): 섬마다 다른 id, 생성 부위의 자리와 중복 */
 export function edge() {
   const island = prefix => renderToString(
-    <CherrieRoot idPrefix={prefix}><Menu><Menu.Anchor><Menu.Root>m</Menu.Root><Menu.Content><Menu.Item>a</Menu.Item></Menu.Content></Menu.Anchor></Menu></CherrieRoot>
+    <CherrieRoot idPrefix={prefix}><Menu><Menu.Anchor><Menu.Trigger>m</Menu.Trigger><Menu.Content><Menu.Item>a</Menu.Item></Menu.Content></Menu.Anchor></Menu></CherrieRoot>
   );
   return {
     islandA: island('a'), islandB: island('b'),
-    noControl: renderToString(<Combobox name="country"><Combobox.Root><Combobox.Input aria-label="x" /></Combobox.Root></Combobox>),
-    withControl: renderToString(<Combobox name="country"><Combobox.Root><Combobox.Control><Combobox.Input aria-label="x" /></Combobox.Control></Combobox.Root></Combobox>),
-    exported: ['Listbox', 'Hidden', 'Clear', 'Toggle', 'Live'].filter(n => Combobox[n] !== undefined)
+    noControl: renderToString(<Combobox name="country"><Combobox.Field><Combobox.Input aria-label="x" /></Combobox.Field></Combobox>),
+    withControl: renderToString(<Combobox name="country"><Combobox.Field><Combobox.InputGroup><Combobox.Input aria-label="x" /></Combobox.InputGroup></Combobox.Field></Combobox>),
+    exported: ['Listbox', 'HiddenInput', 'Clear', 'Trigger', 'Live'].filter(n => Combobox[n] !== undefined)
   };
 }

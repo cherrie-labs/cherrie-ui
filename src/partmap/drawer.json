@@ -2,24 +2,24 @@
   "component": "Drawer",
   "headless": "drawer",
   "parts": {
-    "opener": { "props": { "type": "button" }, "note": "여는 단추. 모양은 Button 을 작성자가 고른다" },
-    "root": {
+    "opener": { "name": "Trigger", "props": { "type": "button" }, "note": "여는 단추. 모양은 Button 을 작성자가 고른다" },
+    "root": { "name": "Overlay",
       "class": "cherrie-overlay cherrie-overlay--drawer",
       "states": ["[open]", "data-closing", "data-level", "data-under", "--_depth"]
     },
-    "panel": {
+    "panel": { "name": "Content",
       "tag": "section", "class": "cherrie-drawer", "in": "root",
       "variants": { "side": { "left": "cherrie-drawer--left", "bottom": "cherrie-drawer--bottom" } },
       "note": "폭은 style 의 --_w 로 준다"
     },
-    "head": { "class": "cherrie-drawer__head", "in": "panel" },
-    "title": { "class": "cherrie-drawer__title", "in": "head" },
-    "close": { "class": "cherrie-drawer__close", "in": "head", "props": { "type": "button", "aria-label": "닫기" }, "icon": "x" },
-    "body": { "class": "cherrie-drawer__body", "in": "panel" },
-    "footer": { "class": "cherrie-drawer__foot", "in": "panel" },
-    "cancel": { "in": "footer", "props": { "type": "button" }, "note": "위험 확인의 「취소」 단추. 코어 부위 목록이 대화상자와 같아 둔다. 모양은 Button 을 작성자가 고른다" },
-    "closer": { "props": { "type": "button" }, "note": "닫는 단추. 모양은 Button 을 작성자가 고른다" },
-    "back": { "class": "cherrie-drawer__back", "in": "head", "note": "헤드리스가 둘째 단부터 만드는 「← 아래 단 제목」 단추" }
+    "head": { "name": "Header", "class": "cherrie-drawer__head", "in": "panel" },
+    "title": { "name": "Title", "class": "cherrie-drawer__title", "in": "head" },
+    "close": { "name": "CloseIcon", "class": "cherrie-drawer__close", "in": "head", "props": { "type": "button", "aria-label": "닫기" }, "icon": "x" },
+    "body": { "name": "Body", "class": "cherrie-drawer__body", "in": "panel" },
+    "footer": { "name": "Footer", "class": "cherrie-drawer__foot", "in": "panel" },
+    "cancel": { "name": "Cancel", "in": "footer", "props": { "type": "button" }, "note": "위험 확인의 「취소」 단추. 코어 부위 목록이 대화상자와 같아 둔다. 모양은 Button 을 작성자가 고른다" },
+    "closer": { "name": "Close", "props": { "type": "button" }, "note": "닫는 단추. 모양은 Button 을 작성자가 고른다" },
+    "back": { "name": "Back", "class": "cherrie-drawer__back", "in": "head", "note": "헤드리스가 둘째 단부터 만드는 「← 아래 단 제목」 단추" }
   },
   "iconSlots": [{ "part": "back", "icon": "arrow-left" }]
 }

@@ -17,7 +17,7 @@ function partCode(m, p) {
     ...p.variants.map(v => (v.boolean ? `props.${v.prop} && ${q(v.map.true)}` : `${q(v.map)}[props.${v.prop}]`)),
     'attrs.class'
   ].join(', ');
-  const target = p.kind === 'design' ? q(p.tag) : `H.${p.Name}`;
+  const target = p.kind === 'design' ? q(p.tag) : `H.${p.HName}`;
   const defaults = Object.entries({ ...(p.retag ? { as: p.tag } : {}), ...p.props }).map(([k, v]) => `${q(k)}: ${q(v)}, `).join('');
   const own = p.icon ? `slots.default ? slots.default() : [icon(${q(p.icon)})]` : 'slots.default ? slots.default() : []';
   const gen = sl => (sl.multi

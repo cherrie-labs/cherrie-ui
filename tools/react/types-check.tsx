@@ -15,22 +15,22 @@ export function App() {
   return (
     <CherrieRoot idPrefix="app">
       <Dialog open={open} onOpenChange={(v: boolean) => setOpen(v)} apiRef={api}>
-        <Dialog.Opener className="cherrie-btn">열기</Dialog.Opener>
-        <Dialog.Root ref={dlg} aria-labelledby="t" sheet onClick={e => e.currentTarget.close()}>
-          <Dialog.Panel size="lg">
-            <Dialog.Head><Dialog.Title id="t">제목</Dialog.Title><Dialog.Tools as="section"><Dialog.Close /></Dialog.Tools></Dialog.Head>
+        <Dialog.Trigger className="cherrie-btn">열기</Dialog.Trigger>
+        <Dialog.Overlay ref={dlg} aria-labelledby="t" sheet onClick={e => e.currentTarget.close()}>
+          <Dialog.Content size="lg">
+            <Dialog.Header><Dialog.Title id="t">제목</Dialog.Title><Dialog.Tools as="section"><Dialog.CloseIcon /></Dialog.Tools></Dialog.Header>
             <Dialog.Body>본문</Dialog.Body>
-            <Dialog.Footer><Dialog.Closer data-autofocus>취소</Dialog.Closer></Dialog.Footer>
-          </Dialog.Panel>
-        </Dialog.Root>
+            <Dialog.Footer><Dialog.Close data-autofocus>취소</Dialog.Close></Dialog.Footer>
+          </Dialog.Content>
+        </Dialog.Overlay>
       </Dialog>
-      <Drawer><Drawer.Root aria-label="서랍"><Drawer.Panel side="left" /></Drawer.Root></Drawer>
+      <Drawer><Drawer.Overlay aria-label="서랍"><Drawer.Content side="left" /></Drawer.Overlay></Drawer>
       <Menu ids={{ content: 'm' }} onSelect={(d: any) => d}>
-        <Menu.Anchor><Menu.Root>메뉴</Menu.Root><Menu.Content align="end"><Menu.Item tone="danger" role="menuitem">삭제</Menu.Item></Menu.Content></Menu.Anchor>
+        <Menu.Anchor><Menu.Trigger>메뉴</Menu.Trigger><Menu.Content align="end"><Menu.Item tone="danger" role="menuitem">삭제</Menu.Item></Menu.Content></Menu.Anchor>
       </Menu>
       <Combobox value={null} onValueChange={(v: string) => v} />
       <Combobox value="kr" debounce={200} onValueChange={(v: string) => v}>
-        <Combobox.Root><Combobox.Control><Combobox.Input /></Combobox.Control></Combobox.Root>
+        <Combobox.Field><Combobox.InputGroup><Combobox.Input /></Combobox.InputGroup></Combobox.Field>
       </Combobox>
       <H><H.Root as="dialog" /></H>
     </CherrieRoot>

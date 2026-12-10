@@ -13,17 +13,17 @@ const SEGMENTED = '<span class="cherrie-segmented__thumb" aria-hidden="true"></s
 const DeleteDialog = () => h('div', { class: 'pv-set', 'data-example': '삭제 확인' }, [
   h('div', { class: 'pv-cap' }, '눌러 보기 — 단추를 누르면 열린다. Esc · 바깥 · 취소로 닫는다.'),
   h(Dialog, null, () => [
-    h('div', { class: 'pv-row' }, [h(Dialog.Opener, { class: 'cherrie-btn cherrie-btn--danger', 'data-cherrie-open': 'dlg' }, () => '프로젝트 삭제')]),
-    h(Dialog.Root, { id: 'dlg', 'aria-labelledby': 'dlg-title', 'aria-describedby': 'dlg-desc' }, () => [
-      h(Dialog.Panel, null, () => [
-        h(Dialog.Head, null, () => [
+    h('div', { class: 'pv-row' }, [h(Dialog.Trigger, { class: 'cherrie-btn cherrie-btn--danger', 'data-cherrie-open': 'dlg' }, () => '프로젝트 삭제')]),
+    h(Dialog.Overlay, { id: 'dlg', 'aria-labelledby': 'dlg-title', 'aria-describedby': 'dlg-desc' }, () => [
+      h(Dialog.Content, null, () => [
+        h(Dialog.Header, null, () => [
           h(Dialog.Title, { id: 'dlg-title' }, () => '프로젝트를 삭제할까요?'),
-          h(Dialog.Close, { 'data-cherrie-close': '' })
+          h(Dialog.CloseIcon, { 'data-cherrie-close': '' })
         ]),
         h(Dialog.Body, { id: 'dlg-desc' }, () => '삭제하면 프로젝트와 안에 있는 파일 42개가 모두 사라지고 되돌릴 수 없습니다.'),
         h(Dialog.Footer, null, () => [
-          h(Dialog.Closer, { class: 'cherrie-btn cherrie-btn--secondary', 'data-cherrie-close': '', 'data-autofocus': '' }, () => '취소'),
-          h(Dialog.Closer, { class: 'cherrie-btn cherrie-btn--danger', 'data-cherrie-close': '' }, () => '프로젝트 삭제')
+          h(Dialog.Close, { class: 'cherrie-btn cherrie-btn--secondary', 'data-cherrie-close': '', 'data-autofocus': '' }, () => '취소'),
+          h(Dialog.Close, { class: 'cherrie-btn cherrie-btn--danger', 'data-cherrie-close': '' }, () => '프로젝트 삭제')
         ])
       ])
     ])
@@ -33,16 +33,16 @@ const DeleteDialog = () => h('div', { class: 'pv-set', 'data-example': '삭제 �
 const FullDialog = () => h('div', { class: 'pv-set', 'data-example': '거의 화면 전체' }, [
   h('div', { class: 'pv-cap' }, '눌러 보기 — 미리보기처럼 화면을 넓게 쓰는 내용을 연다.'),
   h(Dialog, null, () => [
-    h('div', { class: 'pv-row' }, [h(Dialog.Opener, { class: 'cherrie-btn cherrie-btn--secondary', 'data-cherrie-open': 'dlg-full' }, () => '크게 열기')]),
-    h(Dialog.Root, { id: 'dlg-full', 'aria-labelledby': 'dlg-full-title' }, () => [
-      h(Dialog.Panel, { size: 'full' }, () => [
-        h(Dialog.Head, null, () => [
+    h('div', { class: 'pv-row' }, [h(Dialog.Trigger, { class: 'cherrie-btn cherrie-btn--secondary', 'data-cherrie-open': 'dlg-full' }, () => '크게 열기')]),
+    h(Dialog.Overlay, { id: 'dlg-full', 'aria-labelledby': 'dlg-full-title' }, () => [
+      h(Dialog.Content, { size: 'full' }, () => [
+        h(Dialog.Header, null, () => [
           h(Dialog.Title, { id: 'dlg-full-title' }, () => '대시보드 미리보기'),
           h(Dialog.Tools, null, () => [
             h('div', { class: 'cherrie-segmented cherrie-segmented--sm', 'data-cherrie': 'segmented', role: 'radiogroup', 'aria-label': '미리보기 폭', innerHTML: SEGMENTED }),
             h('a', { class: 'cherrie-btn cherrie-btn--text cherrie-btn--sm', href: 'preview.html', target: '_blank', rel: 'noopener' }, '새 탭에서 열기')
           ]),
-          h(Dialog.Close, { 'data-cherrie-close': '' })
+          h(Dialog.CloseIcon, { 'data-cherrie-close': '' })
         ]),
         h(Dialog.Body, null, () => [h('img', { class: 'pv-img', src: '../Catalog/thumbs/TemplateDashboard-light.jpg', alt: '대시보드 템플릿 화면의 위쪽', width: 880, height: 550 })])
       ])

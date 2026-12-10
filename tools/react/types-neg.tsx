@@ -8,7 +8,7 @@ export const bad = () => {
   return (
     <>
       {/* @ts-expect-error 없는 크기 */}
-      <Dialog.Panel size="xl" />
+      <Dialog.Content size="xl" />
       {/* @ts-expect-error value 는 글자(또는 null). 숫자는 안 된다 */}
       <Combobox value={1} />
       {/* @ts-expect-error open 은 참·거짓 */}
@@ -20,9 +20,9 @@ export const bad = () => {
       {/* @ts-expect-error 오타(없는 옵션) */}
       <Dialog opne />
       {/* @ts-expect-error ref 요소는 부위 태그(<dialog>)의 것 */}
-      <Dialog.Root ref={input} />
+      <Dialog.Overlay ref={input} />
       {/* @ts-expect-error 참·거짓 변형에 글자 */}
-      <Dialog.Root sheet="no" />
+      <Dialog.Overlay sheet="no" />
       {/* @ts-expect-error 만들어 넣는 부위는 공개 부위가 아니다 */}
       <Combobox.Listbox />
     </>

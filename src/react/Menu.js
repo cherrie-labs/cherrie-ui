@@ -15,10 +15,10 @@ const MenuAnchor = React.forwardRef(function MenuAnchor({ as, className, childre
 MenuAnchor.displayName = "Menu.Anchor";
 
 /** 헤드리스 부위 root. 여는 단추. 모양은 Button 을 작성자가 고른다 */
-const MenuRoot = React.forwardRef(function MenuRoot({ className, children, ...props }, ref) {
+const MenuTrigger = React.forwardRef(function MenuTrigger({ className, children, ...props }, ref) {
   return h(H.Root, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
-MenuRoot.displayName = "Menu.Root";
+MenuTrigger.displayName = "Menu.Trigger";
 
 /** 헤드리스 부위 content */
 const MenuContent = React.forwardRef(function MenuContent({ className, children, align, ...props }, ref) {
@@ -39,22 +39,22 @@ const MenuItem = React.forwardRef(function MenuItem({ className, children, tone,
 MenuItem.displayName = "Menu.Item";
 
 /** 디자인만의 부위(span) */
-const MenuCheck = React.forwardRef(function MenuCheck({ as, className, children, ...props }, ref) {
+const MenuItemIndicator = React.forwardRef(function MenuItemIndicator({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...props, ref, className: cx("cherrie-menu__check", className) }, children === undefined ? icon("check") : children);
 });
-MenuCheck.displayName = "Menu.Check";
+MenuItemIndicator.displayName = "Menu.ItemIndicator";
 
 /** 디자인만의 부위(span) */
-const MenuText = React.forwardRef(function MenuText({ as, className, children, ...props }, ref) {
+const MenuItemText = React.forwardRef(function MenuItemText({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...props, ref, className: cx("cherrie-menu__text", className) }, children);
 });
-MenuText.displayName = "Menu.Text";
+MenuItemText.displayName = "Menu.ItemText";
 
 /** 디자인만의 부위(hr) */
-const MenuSep = React.forwardRef(function MenuSep({ as, className, children, ...props }, ref) {
+const MenuSeparator = React.forwardRef(function MenuSeparator({ as, className, children, ...props }, ref) {
   return h(as || "hr", { "role": "separator", ...props, ref, className: cx("cherrie-menu__sep", className) }, children);
 });
-MenuSep.displayName = "Menu.Sep";
+MenuSeparator.displayName = "Menu.Separator";
 
 /** 공급자. DOM 을 그리지 않는다. 옵션(popover)·제어 값(open)·on<사건> 을 prop 으로 받는다 */
 export function Menu(props) {
@@ -63,13 +63,13 @@ export function Menu(props) {
 // 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 Object.assign(Menu, {
   Anchor: MenuAnchor,
-  Root: MenuRoot,
+  Trigger: MenuTrigger,
   Content: MenuContent,
   Label: MenuLabel,
   Item: MenuItem,
-  Check: MenuCheck,
-  Text: MenuText,
-  Sep: MenuSep,
+  ItemIndicator: MenuItemIndicator,
+  ItemText: MenuItemText,
+  Separator: MenuSeparator,
   useApi: H.useApi,
   Headless: H
 });

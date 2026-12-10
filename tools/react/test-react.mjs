@@ -120,7 +120,7 @@ try {
       assert.equal((e.withControl.match(/type="hidden"/g) || []).length, 1, 'Control 이 있으면 숨은 칸이 하나(입력 칸 옆에 또 만들지 않는다)');
       assert.equal((e.noControl.match(/aria-label="목록 열기"/g) || []).length, 1, 'Control 없이도 열기 단추가 하나');
       assert.equal((e.withControl.match(/role="listbox"/g) || []).length, 1, '목록 상자가 하나');
-      assert.deepEqual(e.exported, [], '생성 부위(Listbox·Hidden·Clear·Toggle·Live)는 공개 부위가 아니다');
+      assert.deepEqual(e.exported, [], '생성 부위(Listbox·HiddenInput·Clear·Trigger·Live)는 공개 부위가 아니다');
     } finally { console.error = orig; }
     assert.deepEqual(errors, [], `React ${v} 서버 그리기 경고`);
     pass(`SSR(React ${mod.version}) — 네 쪽이 renderToString 에서 오류·경고 없이 첫 화면(닫힌 대화상자, popover 메뉴, combobox 역할)을 내고, 섬마다 id 가 갈리고, 생성 부위가 틀 없이도 한 번만 생긴다`);
