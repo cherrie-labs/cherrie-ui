@@ -310,6 +310,25 @@ const SHEET_ID = { active: SHEET_WHY, dialogs: SHEET_WHY };
 const MENU_ID = { popovers: '더보기 메뉴 id 의 번호만 다르다(옛 cherrie-toolbar-menu-1, 새 코어 공용 번호). 열린 메뉴는 같다' };
 
 /** 미리보기가 아닌 쪽에서 견주는 장면: 경계 장면 쪽(tools/headless/edge.html)의 옛 행동 스크립트판과 헤드리스판 */
+/**
+ * 스크롤 칸을 top 으로 옮기고, 그 자리에 닿은 scroll 이벤트가 난 뒤(다음 그리기까지)를 기다린다.
+ * 대화 목록은 scroll-behavior: smooth 라 scrollTop 을 바꿔도 여러 그리기에 걸쳐 움직인다. 시간만 기다리면 바쁜 CI 에서
+ * 아직 바닥 48px 안에 있을 때 다음 걸음이 시작돼, 그 쪽은 「바닥을 보고 있다」고 옳게 판단하고 새 메시지를 따라간다.
+ * 부품의 scroll 듣개가 먼저 달려 있으니, 여기서 단 듣개가 불리면 부품도 그 이벤트를 받았다. 3초 안에 못 닿으면 실패한다
+ */
+export const scrollAndSettle = (p, sel, top) => p.evaluate(([s, t]) => new Promise((done, fail) => {
+  const el = document.querySelector(s);
+  if (Math.abs(el.scrollTop - t) < 1) { done(); return; }
+  const timer = setTimeout(() => { el.removeEventListener('scroll', on); fail(new Error(`${s} 가 ${t} 에 닿지 않았다(${el.scrollTop})`)); }, 3000);
+  function on() {
+    if (Math.abs(el.scrollTop - t) >= 1) return;
+    el.removeEventListener('scroll', on); clearTimeout(timer);
+    requestAnimationFrame(() => done());
+  }
+  el.addEventListener('scroll', on);
+  el.scrollTop = t;
+}), [sel, top]);
+
 /** 대화 묶음의 이벤트를 body 의 data-events 에 적는다(관찰 events) */
 export const listenChat = p => p.evaluate(() => {
   const log = t => { document.body.dataset.events = `${document.body.dataset.events || ''}${t};`; };
@@ -704,8 +723,8 @@ Object.assign(SCENARIOS, {
     ['Enter 로 보내면 칸을 비우고 내 메시지·쓰는 중이 붙고 끝으로 따라간다', press('Enter'), { wait: 200 }],
     ['답이 붙는다', () => {}, { wait: 1300, shot: true }],
     ['위로 올려 둔 채 새 메시지가 오면 「새 메시지」 단추만 뜬다', async p => {
-      await p.evaluate(() => { document.getElementById('pv-chat').scrollTop = 0; });
-      await p.waitForTimeout(100);
+      // 부드러운 스크롤이 맨 위에 닿을 때까지 기다린다(시간으로 기다리면 CI 에서 한쪽만 아직 바닥 근처라 따라 내려갔다)
+      await scrollAndSettle(p, '#pv-chat', 0);
       await p.focus('#pv-comp textarea'); await p.keyboard.type('하나 더'); await p.keyboard.press('Enter');
     }, { wait: 1500 }],
     ['「새 메시지」 단추로 끝까지 내려간다', click('#pv-chat .cherrie-chat__jump'), { wait: 900 }],
