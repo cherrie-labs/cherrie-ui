@@ -147,6 +147,18 @@ async function compare(component, scenario, o = {}) {
       for (const pg of [before.page, after.page]) await pg.addStyleTag({ content: '* { caret-color: transparent !important; }' });
       await Promise.all([waitAnimations(before.page), waitAnimations(after.page)]);
       await Promise.all([settle(before.page), settle(after.page)]);
+      // 찍기 전에 쪽 전체를 다시 래스터한다(기기 화소 비율을 잠깐 2로 바꿨다 되돌림). 앞 캡처가 굳힌 래스터 조각은
+      // 행이 밀렸다 돌아올 때 일부만 다시 그려져 획 가장자리가 1~3 단계 흔들린다(TreeList 체크 표시에서 확인: 첫 캡처·펼침·접힘이
+      // 함께 있을 때만 나고 다시 래스터하면 0). 지금 DOM 을 처음부터 그리므로 실제 차이(폴더 아이콘 모양 등)는 그대로 잡힌다
+      for (const pg of [before.page, after.page]) {
+        const cdp = await pg.context().newCDPSession(pg);
+        const v = pg.viewportSize();
+        for (const deviceScaleFactor of [2, 1]) {
+          await cdp.send('Emulation.setDeviceMetricsOverride', { width: v.width, height: v.height, deviceScaleFactor, mobile: false });
+          await settle(pg);
+        }
+        await cdp.detach();
+      }
       const [pa, pb] = await Promise.all([before.page.screenshot(), after.page.screenshot()]);
       const ia = decodePNG(pa), ib = decodePNG(pb);
       const cmp = compareImages(ib, ia);
