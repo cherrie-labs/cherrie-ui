@@ -12,7 +12,16 @@ export const steps = ({ click, press }) => [
   ['처음 모습(채운 비율·값 글자)', async () => {}, { shot: true }],
   ['볼륨: → 한 칸', async p => { await p.focus('#vol'); await p.keyboard.press('ArrowRight'); }],
   ['End 는 끝', press('End')],
-  ['Home 은 처음', press('Home'), { shot: true }],
+  // 캡처 전에 손대지 않은 가격 막대를 두 쪽 모두 다시 그린다. 이 막대 손잡이 가장자리 화소 8개는 load 뒤 처음 그림과
+  // 다시 그린 그림이 다르고, 옛 쪽은 앞 걸음에서 다시 그려질 때와 아닐 때가 반반이라 캡처가 흔들렸다(같은 코드 여러 번 찍기로 확인)
+  ['Home 은 처음', async p => {
+    await p.keyboard.press('Home');
+    await p.evaluate(() => new Promise(r => {
+      const i = document.getElementById('price');
+      i.style.visibility = 'hidden';
+      requestAnimationFrame(() => requestAnimationFrame(() => { i.style.visibility = ''; requestAnimationFrame(() => r()); }));
+    }));
+  }, { shot: true }],
   ['가격: PageUp(쉼표 붙은 글자)', async p => { await p.focus('#price'); await p.keyboard.press('PageUp'); }],
   ['가격: ← 두 번', async p => { await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowLeft'); }],
   ['막대 가운데를 누르면 그 값', async p => {
