@@ -39,6 +39,54 @@ export declare const toggleGroup: ComponentSpec;
 export declare const segmented: ComponentSpec;
 export declare const toolbar: ComponentSpec;
 export declare const commandPalette: ComponentSpec;
+export declare const tabs: ComponentSpec;
+export declare const accordion: ComponentSpec;
+export declare const stepper: ComponentSpec;
+export declare const pagination: ComponentSpec;
+export declare const sidebar: ComponentSpec;
+export declare const mobileNav: ComponentSpec;
+export declare const mobileMenu: ComponentSpec;
+export declare const topNav: ComponentSpec;
+export declare const scrollArea: ComponentSpec;
+export declare const appShell: ComponentSpec;
+export declare const tableOfContents: ComponentSpec;
+export declare const frame: ComponentSpec;
+export declare const toc: ComponentSpec;
+export declare const timestamp: ComponentSpec;
+export declare const stat: ComponentSpec;
+export declare const metadataList: ComponentSpec;
+export declare const timer: ComponentSpec;
+export declare const codeBlock: ComponentSpec;
+export declare const chat: ComponentSpec;
+export declare const composer: ComponentSpec;
+export declare const chatPanel: ComponentSpec;
+export declare const chart: ComponentSpec;
+export declare const mermaid: ComponentSpec;
+export declare const overflow: ComponentSpec;
+export declare const datatable: ComponentSpec;
+export declare const calendar: ComponentSpec;
+export declare const dateInput: ComponentSpec;
+export declare const dateRangeInput: ComponentSpec;
+export declare const datetimeInput: ComponentSpec;
+export declare const timeInput: ComponentSpec;
+export declare const numberInput: ComponentSpec;
+export declare const otpInput: ComponentSpec;
+export declare const tagInput: ComponentSpec;
+export declare const slider: ComponentSpec;
+export declare const fieldValidate: ComponentSpec;
+export declare const formLayout: ComponentSpec;
+export declare const upload: ComponentSpec;
+export declare const popover: ComponentSpec;
+export declare const tooltip: ComponentSpec;
+export declare const hoverCard: ComponentSpec;
+export declare const banner: ComponentSpec;
+export declare const toast: ComponentSpec;
+export declare const inlineConfirm: ComponentSpec;
+export declare const copyButton: ComponentSpec;
+export declare const copy: ComponentSpec;
+export declare const bottomSheet: ComponentSpec;
+export declare const overflowList: ComponentSpec;
+export declare const filterBar: ComponentSpec;
 
 /** 바닐라 연결 층이 data-cherrie 값으로 찾는 명세 목록 */
 export declare const specs: ComponentSpec[];
@@ -57,3 +105,40 @@ export declare function bundle(
   on?: Partial<Record<EventName, Handler>>,
   style?: Record<string, string | null>
 ): PropBundle;
+
+/** 서식 함수의 선택값 */
+export interface FormatOptions {
+  decimals?: number;
+  locale?: string;
+  style?: string;
+  trim?: boolean;
+}
+
+/** 날짜·수·크기·시간 서식. 값을 읽지 못하면 줄표(—)를 돌려준다 */
+export interface Formatter {
+  locale: string;
+  date(v: unknown, style?: string): string;
+  relative(v: unknown, now?: unknown): string;
+  day(v: unknown, now?: unknown): string;
+  number(n: unknown, o?: FormatOptions): string;
+  percent(n: unknown, o?: FormatOptions): string;
+  currency(n: unknown, code?: string): string;
+  bytes(n: unknown): string;
+  duration(ms: unknown): string;
+  compact(n: unknown, o?: FormatOptions): string;
+  particle(word: unknown, pair: string): string;
+  josa(word: unknown, pair: string): string;
+}
+
+/** 언어·시간대를 정한 서식 묶음을 만든다 */
+export declare function createFormat(opts?: { locale?: string; timeZone?: string }): Formatter;
+/** 기본 서식 묶음(문서 언어) */
+export declare const format: Formatter;
+/** 초 → 「분:초」(withHours 면 「시:분:초」) */
+export declare function clock(sec: number, withHours?: boolean): string;
+/** 바이트 수 → 「1.2 MB」 꼴 */
+export declare function bytes(n: unknown): string;
+/** 밀리초 → 「1분 20초」 꼴 */
+export declare function duration(ms: unknown): string;
+/** 전역 설정(기준 시각)을 바꾸고 지금 설정을 돌려준다 */
+export declare function config(opts?: { now?: unknown }): { now: unknown };
