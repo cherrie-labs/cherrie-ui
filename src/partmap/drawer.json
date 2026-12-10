@@ -17,6 +17,7 @@
     "close": { "class": "cherrie-drawer__close", "in": "head", "props": { "type": "button", "aria-label": "닫기" }, "icon": "x" },
     "body": { "class": "cherrie-drawer__body", "in": "panel" },
     "footer": { "class": "cherrie-drawer__foot", "in": "panel" },
+    "cancel": { "in": "footer", "props": { "type": "button" }, "note": "위험 확인의 「취소」 단추. 코어 부위 목록이 대화상자와 같아 둔다. 모양은 Button 을 작성자가 고른다" },
     "closer": { "props": { "type": "button" }, "note": "닫는 단추. 모양은 Button 을 작성자가 고른다" },
     "back": { "class": "cherrie-drawer__back", "in": "head", "note": "헤드리스가 둘째 단부터 만드는 「← 아래 단 제목」 단추" }
   },

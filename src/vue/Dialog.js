@@ -89,6 +89,14 @@ const DialogFooter = defineComponent({
   }
 });
 
+const DialogCancel = defineComponent({
+  name: "DialogCancel",
+  inheritAttrs: false,
+  setup(props, { attrs, slots }) {
+    return () => h(H.Cancel, { "type": "button", ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+  }
+});
+
 const DialogCloser = defineComponent({
   name: "DialogCloser",
   inheritAttrs: false,
@@ -115,6 +123,7 @@ Object.assign(Dialog, {
   Close: DialogClose,
   Body: DialogBody,
   Footer: DialogFooter,
+  Cancel: DialogCancel,
   Closer: DialogCloser,
   Back: DialogBack,
   Headless: H

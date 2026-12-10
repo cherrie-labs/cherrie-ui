@@ -226,6 +226,13 @@ export const partmap = {
         "class": "cherrie-dialog__foot",
         "in": "panel"
       },
+      "cancel": {
+        "in": "footer",
+        "props": {
+          "type": "button"
+        },
+        "note": "위험 확인의 「취소」 단추. 첫 초점이 간다(data-autofocus 다음). 모양은 Button 을 작성자가 고른다"
+      },
       "closer": {
         "props": {
           "type": "button"
@@ -296,6 +303,13 @@ export const partmap = {
       "footer": {
         "class": "cherrie-drawer__foot",
         "in": "panel"
+      },
+      "cancel": {
+        "in": "footer",
+        "props": {
+          "type": "button"
+        },
+        "note": "위험 확인의 「취소」 단추. 코어 부위 목록이 대화상자와 같아 둔다. 모양은 Button 을 작성자가 고른다"
       },
       "closer": {
         "props": {

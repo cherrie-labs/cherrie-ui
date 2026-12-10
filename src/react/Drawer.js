@@ -62,6 +62,12 @@ const DrawerFooter = React.forwardRef(function DrawerFooter({ className, childre
 });
 DrawerFooter.displayName = "Drawer.Footer";
 
+/** 헤드리스 부위 cancel. 위험 확인의 「취소」 단추. 코어 부위 목록이 대화상자와 같아 둔다. 모양은 Button 을 작성자가 고른다 */
+const DrawerCancel = React.forwardRef(function DrawerCancel({ className, children, ...props }, ref) {
+  return h(H.Cancel, { "type": "button", ...props, ref, className: cx(className) }, children);
+});
+DrawerCancel.displayName = "Drawer.Cancel";
+
 /** 헤드리스 부위 closer. 닫는 단추. 모양은 Button 을 작성자가 고른다 */
 const DrawerCloser = React.forwardRef(function DrawerCloser({ className, children, ...props }, ref) {
   return h(H.Closer, { "type": "button", ...props, ref, className: cx(className) }, children);
@@ -81,6 +87,7 @@ Object.assign(Drawer, {
   Close: DrawerClose,
   Body: DrawerBody,
   Footer: DrawerFooter,
+  Cancel: DrawerCancel,
   Closer: DrawerCloser,
   Back: DrawerBack,
   useApi: H.useApi,

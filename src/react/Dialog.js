@@ -68,6 +68,12 @@ const DialogFooter = React.forwardRef(function DialogFooter({ className, childre
 });
 DialogFooter.displayName = "Dialog.Footer";
 
+/** 헤드리스 부위 cancel. 위험 확인의 「취소」 단추. 첫 초점이 간다(data-autofocus 다음). 모양은 Button 을 작성자가 고른다 */
+const DialogCancel = React.forwardRef(function DialogCancel({ className, children, ...props }, ref) {
+  return h(H.Cancel, { "type": "button", ...props, ref, className: cx(className) }, children);
+});
+DialogCancel.displayName = "Dialog.Cancel";
+
 /** 헤드리스 부위 closer. 발의 취소·확인처럼 닫는 단추. 모양은 Button 을 작성자가 고른다 */
 const DialogCloser = React.forwardRef(function DialogCloser({ className, children, ...props }, ref) {
   return h(H.Closer, { "type": "button", ...props, ref, className: cx(className) }, children);
@@ -88,6 +94,7 @@ Object.assign(Dialog, {
   Close: DialogClose,
   Body: DialogBody,
   Footer: DialogFooter,
+  Cancel: DialogCancel,
   Closer: DialogCloser,
   Back: DialogBack,
   useApi: H.useApi,
