@@ -88,9 +88,16 @@
       lb.setSelected(sel ? [sel.value] : []);
     }
 
+    /* 불러오는 중: ARIA(aria-busy)와 값 없는 data-busy 를 늘 한 번에 붙이고 뗀다. 디자인 CSS 는 aria-busy 를 읽는다 */
+    function setBusy(on) {
+      if (on) root.setAttribute("aria-busy", "true"); else root.removeAttribute("aria-busy");
+      root.toggleAttribute("data-busy", !!on);
+    }
+
     function request() {
+      timer = 0;
       loading = true;
-      root.setAttribute("aria-busy", "true");
+      setBusy(true);
       if (lb.isOpen()) renderList();
       root.dispatchEvent(new CustomEvent("cherrie-combobox:query", { bubbles: true, detail: { q: query() } }));
     }
@@ -141,7 +148,7 @@
       if (isAsync) {
         clearTimeout(timer);
         loading = true;
-        root.setAttribute("aria-busy", "true");
+        setBusy(true);
         if (!lb.isOpen()) lb.open(); else renderList();
         timer = setTimeout(request, debounceMs);
       } else if (lb.isOpen()) renderList();
@@ -165,7 +172,8 @@
 
     function onFocusOut(e) {
       if (e.relatedTarget && root.contains(e.relatedTarget)) return;
-      clearTimeout(timer);
+      /* 기다리던 요청을 버리면 불러오는 중 표시도 거둔다(남기면 aria-busy 가 계속 켜져 있고 다시 열어도 요청하지 않는다) */
+      if (timer) { clearTimeout(timer); timer = 0; if (loading) { loading = false; setBusy(false); } }
       lb.close();
       if (dirty || (sel && input.value !== sel.label)) revert();
     }
@@ -194,12 +202,12 @@
       setOptions(list) {
         options = (list || []).slice();
         loading = false;
-        root.removeAttribute("aria-busy");
+        setBusy(false);
         if (lb.isOpen()) renderList();
       },
       setLoading(on) {
         loading = !!on;
-        if (on) root.setAttribute("aria-busy", "true"); else root.removeAttribute("aria-busy");
+        setBusy(on);
         if (lb.isOpen()) renderList();
       },
       setValue(value, label) {

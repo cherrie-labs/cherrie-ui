@@ -6,7 +6,8 @@
    선택자로 읽지 않는다. 옛 키보드 강조 data-active 도 읽지 않는다(→ data-highlighted).
    스크립트가 뜨기 전에도, 스크립트 없는 부품에서도 화면이 맞게 칠해지려면 aria-*·:checked·[open] 을 읽어야 한다.
 
-검사 대상(1·2): src/, components/ 의 README·preview·standalone, docs/, scripts/, examples/sample-site 의 손으로 쓴 파일, tools/capture.
+검사 대상(1·2): src/, components/ 의 README·preview·standalone, docs/, themes/, scripts/, examples/sample-site 의 손으로 쓴 파일, tools/capture, tools/headless.
+옛 이름에는 JS 의 dataset.state·loading·active 와 값을 단 data-open="true"·"false" 도 든다. scripts/test_*.py 는 시험 자료라 뺀다.
 만든 파일(components/bundle.*, dist/, 짝 문서 agents/, assets/data.js 등)은 원천에서 다시 만들어지므로 뺀다.
 옛 이름을 규칙으로 적는 scripts/migrate 와 변경 기록 CHANGELOG.md 도 뺀다."""
 import re
@@ -24,6 +25,8 @@ CSS_ALLOWED = {"date-range-input.css": {"data-disabled"}}
 OLD_NAMES = (
     (re.compile(r"data-state(?![-\w])"), "data-state 는 없앴다 — 열림 data-open · 닫는 중 data-closing · 진행 단계 data-status=\"…\""),
     (re.compile(r"data-loading(?![-\w])"), "data-loading 은 없앴다 — aria-busy=\"true\" 로 쓴다"),
+    (re.compile(r"dataset\.(?:state|loading|active)(?![\w])|dataset\[\s*[\"'](?:state|loading|active)[\"']"), "dataset.state·loading·active 는 없앴다 — data-closing·data-status·aria-busy·data-highlighted 를 읽는다"),
+    (re.compile(r"data-open=[\"']?(?:true|false)"), "data-open 은 값 없는 속성이다 — data-open=\"true\"·\"false\" 로 쓰지 않는다(값이 false 여도 [data-open] 이 걸린다)"),
     (re.compile(r"data-active(?![-\w])"), "data-active 는 없앴다 — 키보드 강조는 data-highlighted, 토글 단추의 눌림은 aria-pressed"),
 )
 
@@ -61,10 +64,14 @@ def check_old_names(text: str) -> list[tuple[int, str]]:
 
 
 def source_files():
-    roots = [ROOT / "src", ROOT / "components", ROOT / "docs", ROOT / "examples" / "sample-site", ROOT / "tools" / "capture", ROOT / "scripts"]
+    roots = [ROOT / "src", ROOT / "components", ROOT / "docs", ROOT / "themes", ROOT / "examples" / "sample-site",
+             ROOT / "tools" / "capture", ROOT / "tools" / "headless", ROOT / "scripts"]
     for base in roots:
         for f in sorted(base.rglob("*")):
             if not f.is_file() or f.suffix not in TEXT_SUFFIX or f.name in SKIP_FILES or f.name in SELF or f.relative_to(ROOT).as_posix() in DOCS_ABOUT_CHECK:
+                continue
+            # scripts/test_*.py 는 옛 이름을 고정 글자로 적는다(다른 검사의 시험 자료)
+            if base.name == "scripts" and f.name.startswith("test_"):
                 continue
             if SKIP_DIRS & set(f.relative_to(ROOT).parts):
                 continue

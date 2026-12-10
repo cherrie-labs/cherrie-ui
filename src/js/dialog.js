@@ -12,7 +12,8 @@
 
   /* 첫 초점: data-autofocus·autofocus → (위험 확인이면) 바닥의 안전한 단추 → 본문 첫 조작부 → 바닥 첫 조작부 → 대화상자 자체.
      머리의 닫기(X)는 건너뛴다. 브라우저는 첫 조작부(대개 닫기 X)로 보내므로 열고 나서 다시 옮긴다.
-     위험 확인 = role="alertdialog" 인 대화상자. 안전한 단추 = 바닥의 첫 닫기 단추(취소), 없으면 바닥의 첫 단추 */
+     위험 확인 = role="alertdialog" 인 대화상자. 첫 초점 = data-autofocus → 취소 단추(data-cherrie-part="cancel") → 대화상자 자체.
+     취소 단추가 없으면 어떤 단추에도 초점을 주지 않는다. 클래스는 읽지 않는다 */
   function firstFocus(dlg) {
     const panel = panelOf(dlg);
     const marked = panel.querySelector("[data-autofocus],[autofocus]");
@@ -22,8 +23,11 @@
     const foot = panel.querySelector(".cherrie-dialog__foot");
     const risky = dlg.getAttribute("role") === "alertdialog" || panel.getAttribute("role") === "alertdialog";
     if (risky) {
-      const safe = pick(foot, "[data-cherrie-close]") || pick(foot, "button");
-      if (safe) return safe;
+      const cancel = pick(panel, '[data-cherrie-part="cancel"]');
+      if (cancel) return cancel;
+      const box = dlg.getAttribute("role") === "alertdialog" ? dlg : panel;
+      if (box !== dlg && !box.hasAttribute("tabindex")) box.setAttribute("tabindex", "-1");
+      return box;
     }
     const found = pick(panel.querySelector(".cherrie-dialog__body"), Cherrie.focus.selector) ||
       pick(foot, Cherrie.focus.selector) || pick(panel, Cherrie.focus.selector);

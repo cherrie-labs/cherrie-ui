@@ -51,8 +51,8 @@ class ConvertStates(unittest.TestCase):
             self.assertEqual(conv(text), text, text)
 
     def test_active_becomes_highlighted(self):
-        self.assertEqual(conv(".o[data-active] { x: y }"), ".o[data-highlighted] { x: y }")
-        self.assertEqual(conv('n.setAttribute("data-active", "")'), 'n.setAttribute("data-highlighted", "")')
+        self.assertEqual(conv(".cherrie-listbox__option[data-active] { x: y }"), ".cherrie-listbox__option[data-highlighted] { x: y }")
+        self.assertEqual(conv('o.setAttribute("data-active", ""); // option'), 'o.setAttribute("data-highlighted", ""); // option')
         self.assertEqual(conv("data-active-color"), "data-active-color")
 
     def test_stepper_root_number_becomes_step(self):
@@ -61,14 +61,42 @@ class ConvertStates(unittest.TestCase):
         for text in ('<li aria-current="step">', '<li data-current>', '<li data-current="page">'):
             self.assertEqual(conv(text), text, text)
 
+    def test_alertdialog_without_cancel_part(self):
+        bad = '<dialog class="cherrie-overlay" role="alertdialog"><button class="cherrie-btn--danger">x</button></dialog>'
+        self.assertEqual(states.notices(bad, RULES), {"alertdialog-cancel": 1})
+        ok = bad.replace('<button', '<button data-cherrie-part="cancel">c</button><button')
+        self.assertEqual(states.notices(ok, RULES), {})
+
+    def test_active_converts_only_in_listbox_context(self):
+        self.assertEqual(conv('.cherrie-select__option[data-active] { x: y }'), '.cherrie-select__option[data-highlighted] { x: y }')
+        self.assertEqual(conv('<li role="option" data-active>'), '<li role="option" data-highlighted>')
+        for line in ('n.setAttribute("data-active", "")', '.bar[data-active] { x: y }'):
+            self.assertEqual(conv(line), line, line)
+            self.assertEqual(states.notices(line, RULES), {"data-active": 1})
+
     def test_filter_toggle_active_is_left_and_reported(self):
         line = '<button class="cherrie-filter-bar__sheet-toggle" data-active>필터 2</button>'
         self.assertEqual(conv(line), line)
         self.assertEqual(states.notices(line, RULES), {"filter-toggle-active": 1})
-        self.assertEqual(conv(line + '\n<li data-active>'), line + '\n<li data-highlighted>')
+
+    def test_dataset_reads_are_reported_not_changed(self):
+        for text in ('const s = el.dataset.state;', 'row.dataset.loading = "1"', "n.dataset['active']", 'el.dataset["state"]'):
+            self.assertEqual(conv(text), text, text)
+            self.assertEqual(states.notices(text, RULES), {"dataset": 1}, text)
+        self.assertEqual(states.notices("el.dataset.statusText", RULES), {})
+
+    def test_get_attribute_reads_are_reported(self):
+        for text in ('el.getAttribute("data-state") === "closing"', 'el.removeAttribute("data-state")'):
+            self.assertEqual(states.notices(text, RULES), {"data-state": 1}, text)
+
+    def test_valued_data_open_is_reported(self):
+        for text in ('<i data-open="false">', 'tip.setAttribute("data-open", String(on))', "tip.setAttribute('data-open', 'false')"):
+            self.assertEqual(states.notices(text, RULES), {"data-open-value": 1}, text)
+        for ok in ('<i data-open>', 'tip.toggleAttribute("data-open", on)', '<i data-open-delay="300">'):
+            self.assertEqual(states.notices(ok, RULES), {}, ok)
 
     def test_idempotent(self):
-        once = conv('<li data-state="done" data-active><b data-state="closing"></b>')
+        once = conv('<li role="option" data-state="done" data-active><b data-state="closing"></b>')
         self.assertEqual(conv(once), once)
 
 
@@ -83,7 +111,7 @@ class Notices(unittest.TestCase):
         self.assertEqual(states.notices('<div data-loading-text="x">', RULES), {})
 
     def test_danger_dialog_without_alertdialog(self):
-        bad = '<dialog class="cherrie-overlay"><div><button class="cherrie-btn cherrie-btn--danger">삭제</button></div></dialog>'
+        bad = '<dialog class="cherrie-overlay"><div><button class="cherrie-btn cherrie-btn--danger">삭제</button><i data-cherrie-part="cancel"></i></div></dialog>'
         self.assertEqual(states.notices(bad, RULES), {"alertdialog-missing": 1})
         ok = bad.replace('<dialog class="cherrie-overlay">', '<dialog class="cherrie-overlay" role="alertdialog">')
         self.assertEqual(states.notices(ok, RULES), {})
@@ -91,15 +119,15 @@ class Notices(unittest.TestCase):
         self.assertEqual(states.notices(plain, RULES), {})
 
     def test_two_dialogs_counted_separately(self):
-        one = '<dialog><b class="cherrie-btn--danger"></b></dialog>'
+        one = '<dialog><b class="cherrie-btn--danger" data-cherrie-part="cancel"></b></dialog>'
         self.assertEqual(states.notices(one + one, RULES), {"alertdialog-missing": 2})
 
 
 class ThroughMigrate(unittest.TestCase):
     def test_convert_counts_state_changes(self):
         rules = migrate.load_rules()
-        out, counts, _, _ = migrate.convert('<li data-state="done" data-active>', rules)
-        self.assertEqual(out, '<li data-status="done" data-highlighted>')
+        out, counts, _, _ = migrate.convert('<li role="option" data-state="done" data-active>', rules)
+        self.assertEqual(out, '<li role="option" data-status="done" data-highlighted>')
         self.assertEqual(counts["state"], 2)
 
     def test_leftover_goes_to_notes(self):

@@ -1,20 +1,6 @@
-/* 시범용 임시 다리 — 2단계(상태 정리)가 들어오기 전의 디자인 CSS 는 옛 상태 속성(data-state="closing", data-active,
-   data-loading, data-under="true")을 읽는다. 헤드리스는 상태 사전의 새 이름(data-closing, data-highlighted, aria-busy,
-   값 없는 data-under)을 낸다. 아래는 src/css 의 해당 규칙을 새 이름으로 그대로 옮긴 사본이다.
-   2단계가 src/css 를 고치면 이 파일을 지운다. */
+/* 시범용 임시 다리 — 디자인 CSS(drawer.css)는 아래층 서랍을 data-under="true" 로 읽고, 헤드리스는 값 없는 data-under 를 낸다.
+   상태 정리(2단계)로 닫는 중·강조·바쁨은 src/css 가 새 이름을 읽게 돼 사본을 지웠다. 이 두 줄은 data-under 의 이름을 정하는 단계에서 지운다. */
 @layer cherrie {
-  /* dialog.css */
-  .cherrie-overlay[data-closing] { animation: cherrie-overlay-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
-  .cherrie-overlay[data-closing] .cherrie-dialog { animation: cherrie-dialog-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
-  /* drawer.css */
-  .cherrie-overlay--drawer[data-closing]::before { animation: cherrie-drawer-fade-out var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
-  .cherrie-overlay--drawer[data-closing] { pointer-events: none; }
-  .cherrie-overlay--drawer[data-closing] > .cherrie-drawer { animation: cherrie-drawer-out-right var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
-  .cherrie-overlay--drawer[data-closing] > .cherrie-drawer--left { animation-name: cherrie-drawer-out-left; }
-  .cherrie-overlay--drawer[data-closing] > .cherrie-drawer--bottom { animation-name: cherrie-drawer-out-bottom; }
   .cherrie-overlay--drawer[data-under] > .cherrie-drawer { translate: calc(-24px * var(--_depth, 1)) 0; opacity: 0.55; pointer-events: none; transition: translate var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out), opacity var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out); }
   .cherrie-overlay--drawer[data-under] .cherrie-drawer__close { visibility: hidden; }
-  /* listbox.css · combobox.css */
-  .cherrie-listbox__option[data-highlighted] { background: var(--cherrie-surface-hover); }
-  .cherrie-combobox[aria-busy="true"] .cherrie-combobox__toggle { visibility: hidden; }
 }

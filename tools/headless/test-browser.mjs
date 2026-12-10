@@ -25,7 +25,7 @@ await new Promise(r => srv.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${srv.address().port}`;
 const browser = await launchBrowser();
 
-// 페이지 안에서 지금 상태를 같은 꼴로 적는다. 옛 상태 이름(data-state=closing, data-active)과 새 이름(data-closing, data-highlighted)을 같은 칸에 모은다
+// 페이지 안에서 지금 상태를 같은 꼴로 적는다. 상태 사전의 이름(data-closing, data-highlighted)으로 읽는다
 function observe() {
   const name = el => {
     if (!el || el === document.body) return 'body';
@@ -40,7 +40,7 @@ function observe() {
     activedescendant: ad ? name(document.getElementById(ad)) : null,
     dialogs: [...document.querySelectorAll('dialog')].filter(d => d.open).map(d => ({
       id: d.id,
-      closing: d.getAttribute('data-state') === 'closing' || d.hasAttribute('data-closing'),
+      closing: d.hasAttribute('data-closing'),
       under: d.getAttribute('data-under') === 'true' || d.hasAttribute('data-under'),
       level: d.getAttribute('data-level')
     })),
@@ -49,7 +49,7 @@ function observe() {
     expanded: [...document.querySelectorAll('[aria-expanded]')].map(e => `${e.id || e.getAttribute('aria-label') || e.textContent.trim().slice(0, 8)}=${e.getAttribute('aria-expanded')}`),
     checked: [...document.querySelectorAll('[role^="menuitem"][aria-checked]')].map(e => `${e.getAttribute('data-value')}=${e.getAttribute('aria-checked')}`),
     options: listbox ? [...listbox.querySelectorAll('[role="option"]')].map(o =>
-      `${o.textContent.trim()}${o.getAttribute('aria-selected') === 'true' ? '+sel' : ''}${o.getAttribute('aria-disabled') === 'true' ? '+dis' : ''}${o.hasAttribute('data-active') || o.hasAttribute('data-highlighted') ? '+hl' : ''}`) : null,
+      `${o.textContent.trim()}${o.getAttribute('aria-selected') === 'true' ? '+sel' : ''}${o.getAttribute('aria-disabled') === 'true' ? '+dis' : ''}${o.hasAttribute('data-highlighted') ? '+hl' : ''}`) : null,
     listStatus: listbox ? [...listbox.querySelectorAll('[role="presentation"]')].map(s => s.textContent.trim()).filter(Boolean) : null,
     busy: [...document.querySelectorAll('[data-cherrie="combobox"]')].filter(r => r.getAttribute('aria-busy') === 'true').map(r => r.id),
     values: [...document.querySelectorAll('[data-cherrie="combobox"]')].map(r => {
@@ -214,7 +214,7 @@ const SCENARIOS = {
     ['▾ 단추로 열고 닫기', async p => { await p.click('#cb-city-root button[aria-label="목록 열기"]'); }],
     ['▾ 다시 누르면 닫힘', p => p.click('#cb-city-root button[aria-label="목록 열기"]')],
     ['지우기 단추', p => p.click('#cb-sel-root button[aria-label="선택 지우기"]')],
-    ['비동기: 치면 불러오는 중', type('#cb-async', '아'), { shot: true, differs: { busy: "옛 스크립트는 기다리는 0.15초 동안 data-loading 만 달고 aria-busy 는 query 때 단다. 헤드리스는 불러오는 동안 늘 aria-busy·data-busy(상태 사전 「바쁨」)" } }],
+    ['비동기: 치면 불러오는 중', type('#cb-async', '아'), { shot: true }],
     ['0.4초 뒤 결과', () => {}, { wait: 900, shot: true }],
     ['↓ Enter 로 고르기', async p => { await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); }],
     ['꺼진 칸은 열리지 않는다', p => p.click('#cb-dis', { force: true })],
@@ -238,11 +238,18 @@ const SCENARIOS = {
     ['위험 단추가 있는 role=dialog(data-autofocus 없음)', click('#e-dD-open'), { differs: { active: '옛 스크립트는 .cherrie-btn--danger 클래스를 읽어 위험 확인으로 보고 발의 「취소」에 초점을 준다. 헤드리스는 클래스를 읽지 않으므로 role="alertdialog" 를 달아야 같은 규칙이 걸린다(없으면 몸의 첫 조작부)' } }],
     ['닫기', press('Escape'), exitWait],
     ['(정리) 열린 대화상자를 모두 닫는다', p => p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())), exitWait],
+    ['위험 앞 + 둘 다 닫기: 「취소」(cancel 부위)에 초점, 「지우기」가 아니다', click('#e-dF1-open'), { wait: 300 }],
+    ['닫기', press('Escape'), exitWait],
+    ['위험에만 닫기: cancel 부위가 닫기 단추가 아니어도 「취소」에 초점', click('#e-dF2-open'), { wait: 300 }],
+    ['닫기', press('Escape'), exitWait],
+    ['cancel 부위 없음: 어떤 단추에도 초점을 주지 않고 대화상자 자체에 준다', click('#e-dF3-open'), { wait: 300 }],
+    ['닫기', press('Escape'), exitWait],
+    ['(정리) 열린 대화상자를 모두 닫는다', p => p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())), exitWait],
     ['aria-label 로 이름을 단 서랍을 둘째 단으로', async p => { await p.click('#e-drE1-open'); await p.waitForTimeout(400); await p.click('#e-drE2-open'); }, { wait: 400 }],
     ['Esc 두 번', async p => { await p.keyboard.press('Escape'); await p.waitForTimeout(450); await p.keyboard.press('Escape'); }, exitWait],
     ['(정리) 열린 대화상자를 모두 닫는다', p => p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())), exitWait],
     ['비동기: 치고 기다리는 동안 칸을 떠난다', async p => { await p.focus('#e-cb'); await p.keyboard.type('호'); await p.mouse.click(1100, 850); }, { wait: 600 }],
-    ['다시 누르면 다시 요청해 결과가 온다', click('#e-cb'), { wait: 600, differs: { options: '옛 스크립트는 칸을 떠나며 버린 요청을 다시 하지 않아, 다시 열고 0.6초가 지나도 「검색하는 중」만 보인다. 헤드리스는 다시 요청해 결과를 보인다', listStatus: '위와 같은 까닭' } }]
+    ['다시 누르면 다시 요청해 결과가 온다', click('#e-cb'), { wait: 600 }]
   ]
 };
 
@@ -335,7 +342,7 @@ try {
   assert.equal(bareResult.classesAfter, 0, '헤드리스가 클래스를 달지 않는다');
   assert.equal(bareResult.dlgFocus, 'bare-name', '몸의 첫 조작부에 초점(X 는 건너뜀)');
   assert.deepEqual(bareResult.dlgBack, { open: false, active: 'bare-open' });
-  assert.equal(bareResult.alertFocus, 'bare-alert-cancel', 'alertdialog 는 발의 닫는 단추(도움말 링크보다 먼저)');
+  assert.equal(bareResult.alertFocus, 'bare-alert-cancel', 'alertdialog 는 cancel 부위(도움말 링크보다 먼저)');
   assert.equal(bareResult.drawerFocus, 'panel');
   assert.equal(bareResult.back, '설정으로 돌아가기');
   assert.equal(bareResult.under, true);

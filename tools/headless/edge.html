@@ -26,7 +26,7 @@
       </div>
       <div class="cherrie-dialog__body">되돌릴 수 없습니다. <a href="#help">자세히</a></div>
       <div class="cherrie-dialog__foot">
-        <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close>취소</button>
+        <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-cherrie-part="cancel">취소</button>
         <button type="button" class="cherrie-btn cherrie-btn--danger" data-cherrie-close>삭제</button>
       </div>
     </div>
@@ -65,6 +65,52 @@
     <div class="cherrie-dialog">
       <div class="cherrie-dialog__head">
         <h2 class="cherrie-dialog__title" id="dD-t">기록을 지울까요?</h2>
+        <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close data-cherrie-part="close">×</button>
+      </div>
+      <div class="cherrie-dialog__body">지운 기록은 되살릴 수 없습니다. <a href="#help">자세히</a></div>
+      <div class="cherrie-dialog__foot">
+        <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close>취소</button>
+        <button type="button" class="cherrie-btn cherrie-btn--danger" data-cherrie-close>지우기</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 4b. 위험 확인의 첫 초점 세 꼴: 클래스·닫는 단추 여부·자리와 상관없이 cancel 부위로 간다 -->
+  <button type="button" class="cherrie-btn cherrie-btn--secondary" id="e-dF1-open" data-cherrie-open="dF1">위험 앞 + 둘 다 닫기</button>
+  <dialog class="cherrie-overlay" id="dF1" data-cherrie="dialog" role="alertdialog" aria-labelledby="dF1-t">
+    <div class="cherrie-dialog">
+      <div class="cherrie-dialog__head">
+        <h2 class="cherrie-dialog__title" id="dF1-t">기록을 지울까요?</h2>
+        <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close data-cherrie-part="close">×</button>
+      </div>
+      <div class="cherrie-dialog__body">지운 기록은 되살릴 수 없습니다. <a href="#help">자세히</a></div>
+      <div class="cherrie-dialog__foot">
+        <button type="button" class="cherrie-btn cherrie-btn--danger" data-cherrie-close>지우기</button>
+        <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-cherrie-part="cancel">취소</button>
+      </div>
+    </div>
+  </dialog>
+
+  <button type="button" class="cherrie-btn cherrie-btn--secondary" id="e-dF2-open" data-cherrie-open="dF2">위험에만 닫기</button>
+  <dialog class="cherrie-overlay" id="dF2" data-cherrie="dialog" role="alertdialog" aria-labelledby="dF2-t">
+    <div class="cherrie-dialog">
+      <div class="cherrie-dialog__head">
+        <h2 class="cherrie-dialog__title" id="dF2-t">기록을 지울까요?</h2>
+        <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close data-cherrie-part="close">×</button>
+      </div>
+      <div class="cherrie-dialog__body">지운 기록은 되살릴 수 없습니다. <a href="#help">자세히</a></div>
+      <div class="cherrie-dialog__foot">
+        <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-part="cancel">취소</button>
+        <button type="button" class="cherrie-btn cherrie-btn--danger" data-cherrie-close>지우기</button>
+      </div>
+    </div>
+  </dialog>
+
+  <button type="button" class="cherrie-btn cherrie-btn--secondary" id="e-dF3-open" data-cherrie-open="dF3">취소 부위 없음</button>
+  <dialog class="cherrie-overlay" id="dF3" data-cherrie="dialog" role="alertdialog" aria-labelledby="dF3-t">
+    <div class="cherrie-dialog">
+      <div class="cherrie-dialog__head">
+        <h2 class="cherrie-dialog__title" id="dF3-t">기록을 지울까요?</h2>
         <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close data-cherrie-part="close">×</button>
       </div>
       <div class="cherrie-dialog__body">지운 기록은 되살릴 수 없습니다. <a href="#help">자세히</a></div>

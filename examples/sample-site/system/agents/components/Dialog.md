@@ -16,14 +16,14 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Dialog
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 4개 · 아이콘 1개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 10.6KB · JS 약 5.2KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 6개 · 아이콘 3개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 10.5KB · JS 약 8.2KB다(전체 압축판은 CSS 42.0KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
-<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/x.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/dialog.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/segmented.min.js"></script>
+<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/arrow-left.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/trash.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/x.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/02-format.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/dialog.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/drawer.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/segmented.min.js"></script>
 ```
 
-이 묶음에 든 아이콘: `x`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 설치 명령에는 `--icons <이름,…>`을 붙이고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
+이 묶음에 든 아이콘: `arrow-left`, `trash`, `x`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 설치 명령에는 `--icons <이름,…>`을 붙이고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
 
 부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, CSS 는 `tokens.min.css`를 맨 앞에 두고 나머지 `css/…`를 파일 이름 차례로, JS 는 `js/00-core.min.js`, `icons/…`(이름 차례), `js/01-icons.min.js`, 나머지 `js/…`(파일 이름 차례) 순으로 잇는다. 한 주소가 8,000자를 넘으면 차례를 지킨 채 두 주소로 나눠 `<link>`·`<script>`를 한 줄씩 더 둔다. CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다).
 
@@ -125,7 +125,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Dialog
 - `class="cherrie-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
 - `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
 - 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
-- 묶음 주소에 든 원천 파일. CSS 조각: `00-base.css`, `button.css`, `dialog.css`, `drawer.css`, `icon.css`, `segmented.css`, `zz-reduced-motion.css`. 전용 스크립트: `dialog.js`, `segmented.js`. 아이콘: `x`.
+- 묶음 주소에 든 원천 파일. CSS 조각: `00-base.css`, `button.css`, `dialog.css`, `drawer.css`, `icon.css`, `segmented.css`, `zz-reduced-motion.css`. 전용 스크립트: `01-icons.js`, `02-format.js`, `dialog.js`, `drawer.js`, `segmented.js`. 아이콘: `arrow-left`, `trash`, `x`.
 - 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--cherrie-`를 붙여 `var(--cherrie-space-16)`·`var(--cherrie-border)`·`var(--cherrie-text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
 - 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
 - 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `cherrie-cluster`, 세로 쌓기는 `cherrie-stack`, 칸 나누기는 `cherrie-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
@@ -145,7 +145,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Dialog
 ```html
 <button type="button" class="cherrie-btn" data-cherrie-open="dlg">프로젝트 삭제</button>
 
-<dialog class="cherrie-overlay" id="dlg" data-cherrie="dialog" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
+<dialog class="cherrie-overlay" id="dlg" data-cherrie="dialog" role="alertdialog" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
   <div class="cherrie-dialog">
     <div class="cherrie-dialog__head">
       <h2 class="cherrie-dialog__title" id="dlg-title">프로젝트를 삭제할까요?</h2>
@@ -153,7 +153,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Dialog
     </div>
     <div class="cherrie-dialog__body" id="dlg-desc">삭제하면 되돌릴 수 없습니다.</div>
     <div class="cherrie-dialog__foot">
-      <button class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus>취소</button>
+      <button class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus data-cherrie-part="cancel">취소</button>
       <button class="cherrie-btn cherrie-btn--danger">프로젝트 삭제</button>
     </div>
   </div>
@@ -177,7 +177,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Dialog
 ```html
 <div class="cherrie-stack cherrie-stack--8">
   <button type="button" class="cherrie-btn cherrie-btn--danger" data-cherrie-open="dlg">프로젝트 삭제</button>
-  <dialog class="cherrie-overlay" id="dlg" data-cherrie="dialog" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
+  <dialog class="cherrie-overlay" id="dlg" data-cherrie="dialog" role="alertdialog" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
     <div class="cherrie-dialog">
       <div class="cherrie-dialog__head">
         <h2 class="cherrie-dialog__title" id="dlg-title">프로젝트를 삭제할까요?</h2>
@@ -185,7 +185,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Dialog
       </div>
       <div class="cherrie-dialog__body" id="dlg-desc">삭제하면 프로젝트와 안에 있는 파일 42개가 모두 사라지고 되돌릴 수 없습니다.</div>
       <div class="cherrie-dialog__foot">
-        <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus>취소</button>
+        <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus data-cherrie-part="cancel">취소</button>
         <button type="button" class="cherrie-btn cherrie-btn--danger" data-cherrie-close>프로젝트 삭제</button>
       </div>
     </div>
@@ -240,8 +240,8 @@ cherrie-dialog--full 은 막의 안쪽 여백(상하좌우 24px)만 남기고 �
 
 ## 소비자가 주는 것
 
-- 제목, 본문, 단추 글자. 위험한 동작의 확인 단추는 동작 이름을 반복하고 `cherrie-btn--danger`를 쓴다.
-- 위험 동작은 확인 단추에 `cherrie-btn--danger`를 쓰면 처음 포커스가 저절로 취소 단추로 간다. 취소 단추에 `data-autofocus`를 달아도 같다.
+- 제목, 본문, 단추 글자. 위험한 동작의 확인 단추는 동작 이름을 반복하고 `cherrie-btn--danger`를 쓴다. 대화상자에는 `role="alertdialog"`를 단다.
+- 위험 동작은 대화상자에 `role="alertdialog"`를 달고 취소 단추에 `data-cherrie-part="cancel"`을 단다. 처음 포커스가 그 단추로 간다. 취소 단추의 자리나 `data-cherrie-close` 여부는 보지 않는다. 표시가 없으면 어떤 단추에도 포커스를 주지 않고 대화상자 자체로 보낸다(위험 단추에 Enter가 먼저 닿지 않게). 확인 단추의 `cherrie-btn--danger`는 색만 정하고 동작에는 영향이 없다.
 - 입력 중인 내용이 있으면 막 클릭으로 닫히지 않게 제품이 막는다.
 
 ## 해야 할 것
@@ -297,7 +297,7 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 - 닫는 단추에 `data-cherrie-close`를 단다. 막(대화상자 바깥)을 누르거나 Esc를 눌러도 닫힌다. 겹쳐 열려 있으면 맨 위 것만 닫힌다.
 - 열면 첫 포커스를 아래 순서로 정한다. 머리의 닫기 단추(`__close`)는 첫 포커스 후보에서 늘 빠진다. 브라우저는 첫 조작 요소(대개 닫기 단추)로 보내므로 스크립트가 열고 나서 다시 옮긴다.
   1. `data-autofocus`·`autofocus`가 달린 요소.
-  2. 위험 확인(`role="alertdialog"`이거나 안에 `cherrie-btn--danger`가 있음)이면 바닥(`__foot`)의 안전한 단추. 위험·주 단추가 아닌 단추(대개 `cherrie-btn--secondary`의 「취소」「돌아가기」)다. Enter를 잘못 눌러도 되돌릴 수 없는 동작이 일어나지 않는다. 위험 확인 대화상자에는 `role="alertdialog"`를 단다. 0.2부터는 위험 단추의 클래스(`cherrie-btn--danger`)로는 위험 확인을 알아보지 않는다.
+  2. 위험 확인(`role="alertdialog"`)이면 바닥의 취소 단추(`data-cherrie-part="cancel"`). 클래스는 읽지 않는다. 취소 단추가 없으면 어떤 단추에도 초점을 주지 않고 대화상자 자체(`tabindex="-1"`)에 준다. Enter를 잘못 눌러도 되돌릴 수 없는 동작이 일어나지 않는다. 0.2부터는 위험 단추의 클래스(`cherrie-btn--danger`)로는 위험 확인을 알아보지 않는다.
   3. 본문(`__body`)의 첫 조작 요소(입력 칸 등).
   4. 바닥의 첫 조작 요소, 그다음 대화상자 자체.
 - 뒤 문서는 브라우저가 비활성(inert)으로 만들어 Tab·클릭·낭독기가 닿지 않는다. 닫으면 연 요소로 포커스가 돌아온다.
@@ -308,7 +308,7 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 ## 움직임
 
 - 열림: `duration-fast`, `scale-large`에서 1로, 투명도, `ease-smooth-out`. 막(`cherrie-overlay`)도 같이 나타난다.
-- 닫힘: `duration-quick`, 1에서 `scale-large`로. `<dialog>`에 `data-state="closing"`이 걸려 막과 대화상자가 함께 사라진 뒤 `close()`된다.
+- 닫힘: `duration-quick`, 1에서 `scale-large`로. `<dialog>`에 `data-closing`이 걸려 막과 대화상자가 함께 사라진 뒤 `close()`된다.
 
 ## 관련
 

@@ -57,6 +57,27 @@ class CheckOldNames(unittest.TestCase):
         self.assertEqual(len(cs.check_old_names("toggle.setAttribute('data-active', '')")), 1)
         self.assertEqual(cs.check_old_names("data-active-color"), [])
 
+    def test_dataset_reads_are_flagged(self):
+        for text in ('el.dataset.state', 'if (row.dataset.loading) {}', 'n.dataset.active = ""', "el.dataset['state']", 'el.dataset["loading"]'):
+            self.assertEqual(len(cs.check_old_names(text)), 1, text)
+        for ok in ('el.dataset.stateful', 'el.dataset.statusText', 'el.dataset.closing', 'el.dataset.highlighted'):
+            self.assertEqual(cs.check_old_names(ok), [], ok)
+
+    def test_valued_data_open_is_flagged(self):
+        for text in ('<span class="cherrie-tooltip" data-open="true">', "<i data-open='false'>", "<i data-open=true>"):
+            self.assertEqual(len(cs.check_old_names(text)), 1, text)
+        for ok in ('<span data-open>', '<i data-open-delay="300">', 'tr.hasAttribute("data-open")'):
+            self.assertEqual(cs.check_old_names(ok), [], ok)
+
+    def test_scanned_folders_include_themes_and_headless(self):
+        names = {f.relative_to(cs.ROOT).parts[0] for f in cs.source_files()}
+        self.assertIn("themes", names)
+        self.assertIn("tools", names)
+        self.assertTrue(any(f.relative_to(cs.ROOT).as_posix().startswith("tools/headless/") for f in cs.source_files()))
+
+    def test_scripts_test_files_are_skipped(self):
+        self.assertFalse(any(f.name.startswith("test_") for f in cs.source_files() if f.parent.name == "scripts"))
+
     def test_new_names_are_allowed(self):
         self.assertEqual(cs.check_old_names('<li data-closing data-status="error" aria-busy="true" data-busy>'), [])
 

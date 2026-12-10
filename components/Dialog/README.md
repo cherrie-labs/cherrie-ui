@@ -22,7 +22,7 @@
     </div>
     <div class="cherrie-dialog__body" id="dlg-desc">삭제하면 되돌릴 수 없습니다.</div>
     <div class="cherrie-dialog__foot">
-      <button class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus>취소</button>
+      <button class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus data-cherrie-part="cancel">취소</button>
       <button class="cherrie-btn cherrie-btn--danger">프로젝트 삭제</button>
     </div>
   </div>
@@ -58,7 +58,7 @@
 ## 소비자가 주는 것
 
 - 제목, 본문, 단추 글자. 위험한 동작의 확인 단추는 동작 이름을 반복하고 `cherrie-btn--danger`를 쓴다. 대화상자에는 `role="alertdialog"`를 단다.
-- 위험 동작은 대화상자에 `role="alertdialog"`를 달면 처음 포커스가 저절로 취소 단추로 간다. 확인 단추의 `cherrie-btn--danger`는 색만 정하고 동작에는 영향이 없다. 취소 단추에 `data-autofocus`를 달아도 같다.
+- 위험 동작은 대화상자에 `role="alertdialog"`를 달고 취소 단추에 `data-cherrie-part="cancel"`을 단다. 처음 포커스가 그 단추로 간다. 취소 단추의 자리나 `data-cherrie-close` 여부는 보지 않는다. 표시가 없으면 어떤 단추에도 포커스를 주지 않고 대화상자 자체로 보낸다(위험 단추에 Enter가 먼저 닿지 않게). 확인 단추의 `cherrie-btn--danger`는 색만 정하고 동작에는 영향이 없다.
 - 입력 중인 내용이 있으면 막 클릭으로 닫히지 않게 제품이 막는다.
 
 ## 해야 할 것

@@ -1658,14 +1658,14 @@
    {
     "from": "data-active",
     "to": "data-highlighted",
-    "note": "키보드로 강조한 항목. 목록 상자·Select·Combobox·시간 입력·차트 막대. 한 줄에 sheet-toggle(FilterBar 토글)이 같이 있으면 바꾸지 않고 알린다.",
-    "skipLineWith": "sheet-toggle"
+    "note": "키보드로 강조한 항목. 줄에 option·listbox·menuitem·cherrie-select·cherrie-combobox·cherrie-time-input·chart__bar 가 있을 때만 바꾼다. 그 밖의 data-active 는 바꾸지 않고 알린다.",
+    "onlyLineWith": "option|listbox|menuitem|cherrie-select|cherrie-combobox|cherrie-time-input|chart__bar|role=[\"']?option"
    }
   ],
   "notify": [
    {
     "pattern": "data-state",
-    "reason": "값이 closing·진행 단계 목록에 없거나, 코드가 속성 이름만 읽고 지우는 꼴이다. data-closing(닫는 중)과 data-status(진행 단계)로 직접 나눈다."
+    "reason": "값이 closing·진행 단계 목록에 없거나, 코드가 getAttribute·removeAttribute 로 속성 이름만 읽고 지우는 꼴이다. data-closing(닫는 중)과 data-status(진행 단계)로 직접 나눈다."
    },
    {
     "pattern": "data-loading",
@@ -1678,6 +1678,22 @@
    {
     "pattern": "filter-toggle-active",
     "reason": "FilterBar 토글의 data-active 는 없어졌다. 거르기가 걸리면 aria-pressed=\"true\", 아니면 \"false\"로 읽고 쓴다(CSS 는 [aria-pressed=\"true\"])."
+   },
+   {
+    "pattern": "data-active",
+    "reason": "목록 상자류 줄이 아니라 바꾸지 않았다. 키보드로 강조한 항목이면 data-highlighted 로, 토글 단추의 눌림이면 aria-pressed 로 직접 바꾼다."
+   },
+   {
+    "pattern": "dataset",
+    "reason": "스크립트가 dataset.state·active·loading 을 읽거나 쓴다. 닫는 중은 dataset.closing, 진행 단계는 dataset.status, 강조는 dataset.highlighted, 바쁨은 aria-busy 로 직접 바꾼다. HTML 만 바뀌면 조용히 깨진다."
+   },
+   {
+    "pattern": "data-open-value",
+    "reason": "data-open=\"false\" 나 setAttribute(\"data-open\", String(…)) 꼴이다. 디자인 CSS 는 값과 상관없이 [data-open] 이면 연다. 끄려면 속성을 지운다(toggleAttribute(\"data-open\", open))."
+   },
+   {
+    "pattern": "alertdialog-cancel",
+    "reason": "위험 확인 대화상자에 취소 단추 표시 data-cherrie-part=\"cancel\" 이 없다. alertdialog 의 첫 초점은 data-autofocus → 취소 부위 → 대화상자 자체 순이라, 취소 단추에 이 속성을 달아야 「취소」에 초점이 간다."
    }
   ],
   "step": {

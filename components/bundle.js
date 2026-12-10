@@ -3824,9 +3824,16 @@ window.Cherrie = Cherrie;
       lb.setSelected(sel ? [sel.value] : []);
     }
 
+    /* 불러오는 중: ARIA(aria-busy)와 값 없는 data-busy 를 늘 한 번에 붙이고 뗀다. 디자인 CSS 는 aria-busy 를 읽는다 */
+    function setBusy(on) {
+      if (on) root.setAttribute("aria-busy", "true"); else root.removeAttribute("aria-busy");
+      root.toggleAttribute("data-busy", !!on);
+    }
+
     function request() {
+      timer = 0;
       loading = true;
-      root.setAttribute("aria-busy", "true");
+      setBusy(true);
       if (lb.isOpen()) renderList();
       root.dispatchEvent(new CustomEvent("cherrie-combobox:query", { bubbles: true, detail: { q: query() } }));
     }
@@ -3877,7 +3884,7 @@ window.Cherrie = Cherrie;
       if (isAsync) {
         clearTimeout(timer);
         loading = true;
-        root.setAttribute("aria-busy", "true");
+        setBusy(true);
         if (!lb.isOpen()) lb.open(); else renderList();
         timer = setTimeout(request, debounceMs);
       } else if (lb.isOpen()) renderList();
@@ -3901,7 +3908,8 @@ window.Cherrie = Cherrie;
 
     function onFocusOut(e) {
       if (e.relatedTarget && root.contains(e.relatedTarget)) return;
-      clearTimeout(timer);
+      /* 기다리던 요청을 버리면 불러오는 중 표시도 거둔다(남기면 aria-busy 가 계속 켜져 있고 다시 열어도 요청하지 않는다) */
+      if (timer) { clearTimeout(timer); timer = 0; if (loading) { loading = false; setBusy(false); } }
       lb.close();
       if (dirty || (sel && input.value !== sel.label)) revert();
     }
@@ -3930,12 +3938,12 @@ window.Cherrie = Cherrie;
       setOptions(list) {
         options = (list || []).slice();
         loading = false;
-        root.removeAttribute("aria-busy");
+        setBusy(false);
         if (lb.isOpen()) renderList();
       },
       setLoading(on) {
         loading = !!on;
-        if (on) root.setAttribute("aria-busy", "true"); else root.removeAttribute("aria-busy");
+        setBusy(on);
         if (lb.isOpen()) renderList();
       },
       setValue(value, label) {
@@ -7774,7 +7782,8 @@ window.Cherrie = Cherrie;
 
   /* 첫 초점: data-autofocus·autofocus → (위험 확인이면) 바닥의 안전한 단추 → 본문 첫 조작부 → 바닥 첫 조작부 → 대화상자 자체.
      머리의 닫기(X)는 건너뛴다. 브라우저는 첫 조작부(대개 닫기 X)로 보내므로 열고 나서 다시 옮긴다.
-     위험 확인 = role="alertdialog" 인 대화상자. 안전한 단추 = 바닥의 첫 닫기 단추(취소), 없으면 바닥의 첫 단추 */
+     위험 확인 = role="alertdialog" 인 대화상자. 첫 초점 = data-autofocus → 취소 단추(data-cherrie-part="cancel") → 대화상자 자체.
+     취소 단추가 없으면 어떤 단추에도 초점을 주지 않는다. 클래스는 읽지 않는다 */
   function firstFocus(dlg) {
     const panel = panelOf(dlg);
     const marked = panel.querySelector("[data-autofocus],[autofocus]");
@@ -7784,8 +7793,11 @@ window.Cherrie = Cherrie;
     const foot = panel.querySelector(".cherrie-dialog__foot");
     const risky = dlg.getAttribute("role") === "alertdialog" || panel.getAttribute("role") === "alertdialog";
     if (risky) {
-      const safe = pick(foot, "[data-cherrie-close]") || pick(foot, "button");
-      if (safe) return safe;
+      const cancel = pick(panel, '[data-cherrie-part="cancel"]');
+      if (cancel) return cancel;
+      const box = dlg.getAttribute("role") === "alertdialog" ? dlg : panel;
+      if (box !== dlg && !box.hasAttribute("tabindex")) box.setAttribute("tabindex", "-1");
+      return box;
     }
     const found = pick(panel.querySelector(".cherrie-dialog__body"), Cherrie.focus.selector) ||
       pick(foot, Cherrie.focus.selector) || pick(panel, Cherrie.focus.selector);
