@@ -5,11 +5,11 @@
 # 전체 캡처(tools/capture/capture.mjs, 1,700장)는 오래 걸려 여기서 돌리지 않는다. 화면을 바꾼 PR 은 손으로 돌린다.
 name: check
 
-# push 는 cherrie/0.2·main 만 돈다. 다른 브랜치는 PR 을 열면 pull_request 로 돈다(같은 커밋이 두 번 돌지 않게 한다)
+# push 는 main 만 돈다. 다른 브랜치는 PR 을 열면 pull_request 로 돈다(같은 커밋이 두 번 돌지 않게 한다). cherrie/0.2 는 PR 검사로 충분하고 러너가 적어 병합마다 전체를 다시 돌면 줄이 막혀 push 에서 뺐다
 on:
   pull_request:
   push:
-    branches: [cherrie/0.2, main]
+    branches: [main]
 
 # 같은 브랜치의 앞선 실행은 새 실행이 오면 끝낸다
 concurrency:
@@ -18,6 +18,10 @@ concurrency:
 
 permissions:
   contents: read
+
+# 러너 Mac 의 시간대(한국)에서는 UTC 자정 근처에 서버 날짜와 브라우저 날짜가 갈린다. 로컬 시험 관례와 옛 GitHub 러너처럼 UTC 로 고정한다. node 와 Playwright 가 띄우는 브라우저가 이 TZ 를 물려받는다. 시간대별 경우는 시험이 timezoneId 로 직접 다룬다
+env:
+  TZ: UTC
 
 jobs:
   check:
@@ -89,9 +93,9 @@ jobs:
           cache-dependency-path: tools/capture/package-lock.json
       - name: tools/capture 의존 설치
         run: npm ci --prefix tools/capture
-      # browser.mjs 가 쓰는 전용 창 없는 브라우저. macOS 는 시스템 라이브러리를 더 깔 필요가 없다(--with-deps 는 apt 용). 이미 받았으면 바로 끝난다
+      # browser.mjs 가 쓰는 전용 창 없는 브라우저. macOS 는 시스템 라이브러리를 더 깔 필요가 없다(--with-deps 는 apt 용). 이미 있으면 건너뛰고, 없을 때만 러너끼리 한 번에 하나씩 설치한다(tools/ci/ensure-browser.sh)
       - name: 브라우저 설치
-        run: node tools/capture/node_modules/playwright-core/cli.js install chromium-headless-shell
+        run: tools/ci/ensure-browser.sh
       # 시험은 웹 글꼴을 막고 시스템 글꼴로 잰다. 기준값을 만든 환경이 macOS 라 글꼴을 따로 깔지 않는다(Linux 러너에서는 Pretendard·IBM Plex Mono 를 깔았다). 시험이 쓰는 한글 시스템 글꼴이 있는지만 본다
       - name: 글꼴 확인
         run: |
@@ -129,9 +133,9 @@ jobs:
           cache-dependency-path: tools/capture/package-lock.json
       - name: tools/capture 의존 설치
         run: npm ci --prefix tools/capture
-      # browser.mjs 가 쓰는 전용 창 없는 브라우저. macOS 는 시스템 라이브러리를 더 깔 필요가 없다(--with-deps 는 apt 용). 이미 받았으면 바로 끝난다
+      # browser.mjs 가 쓰는 전용 창 없는 브라우저. macOS 는 시스템 라이브러리를 더 깔 필요가 없다(--with-deps 는 apt 용). 이미 있으면 건너뛰고, 없을 때만 러너끼리 한 번에 하나씩 설치한다(tools/ci/ensure-browser.sh)
       - name: 브라우저 설치
-        run: node tools/capture/node_modules/playwright-core/cli.js install chromium-headless-shell
+        run: tools/ci/ensure-browser.sh
       # 시험은 웹 글꼴을 막고 시스템 글꼴로 잰다. 기준값을 만든 환경이 macOS 라 글꼴을 따로 깔지 않는다(Linux 러너에서는 Pretendard·IBM Plex Mono 를 깔았다). 시험이 쓰는 한글 시스템 글꼴이 있는지만 본다
       - name: 글꼴 확인
         run: |
