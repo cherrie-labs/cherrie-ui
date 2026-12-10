@@ -90,6 +90,54 @@ try {
   assert.deepEqual(ed.errors, []);
   console.log('PASS: 한 요소를 두 부품이 맡아도 처리기·속성이 덮이지 않고, 떼면 자기 몫만 빠진다');
 
+  // 7단계 float: 토스트 단추는 영역 하나에만 묶이고(값 없으면 첫 영역), 모달 위에서도 토스트를 누를 수 있다(헤드리스만)
+  if (!only || only.includes('Toast')) {
+    const tp = await open('/components/Toast/headless.html');
+    const toastCheck = await tp.page.evaluate(async () => {
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      const count = id => document.querySelectorAll(`#${id} [data-cherrie-part="toast"]`).length;
+      const r2 = document.createElement('div');
+      r2.id = 'toast-region-2'; r2.className = 'cherrie-toast-region'; r2.setAttribute('data-cherrie', 'toast');
+      document.body.appendChild(r2);
+      const mk = (id, region) => {
+        const b = document.createElement('button');
+        b.id = id; b.type = 'button'; b.textContent = id;
+        b.setAttribute('data-cherrie-toast', JSON.stringify({ tone: 'danger', title: id }));
+        if (region) b.setAttribute('data-cherrie-toast-region', region);
+        document.querySelector('.pv-row').appendChild(b);
+        return b;
+      };
+      const plain = mk('t-plain'), to2 = mk('t-to2', 'toast-region-2');
+      await wait(100);
+      plain.click(); await wait(50);
+      const afterPlain = [count('toast-region'), count('toast-region-2')];
+      to2.click(); await wait(50);
+      const afterTo2 = [count('toast-region'), count('toast-region-2')];
+      // 모달을 연 뒤 띄운 토스트: 영역이 맨 위 층에 다시 올라가고 DOM 자리는 그대로다.
+      // 브라우저 규칙상 모달 바깥 요소는 맨 위 층에 있어도 비활성이다(Chrome 141 확인). 옛 스크립트는 영역을 모달 안으로 옮겨 누를 수 있었다: 이 차이를 그대로 적는다
+      const dlg = document.createElement('dialog');
+      dlg.textContent = '모달';
+      document.body.appendChild(dlg);
+      dlg.showModal();
+      window.CherrieHeadless.get('toast-region').show({ tone: 'danger', title: '모달 위' });
+      await wait(400);
+      const list = document.querySelectorAll('#toast-region [data-cherrie-part="toast"]');
+      const last = list[list.length - 1];
+      const close = last.querySelector('[data-cherrie-part="close"]');
+      const r = close.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      close.focus();
+      const out = { afterPlain, afterTo2, raised: document.getElementById('toast-region').matches(':popover-open'), hitByPointer: !!hit && close.contains(hit), focusable: document.activeElement === close, sameParent: document.getElementById('toast-region').parentElement === document.body };
+      dlg.close();
+      return out;
+    });
+    await tp.page.close();
+    console.log('\n토스트 영역 묶기·모달 위:', JSON.stringify(toastCheck));
+    assert.deepEqual(toastCheck, { afterPlain: [1, 0], afterTo2: [1, 1], raised: true, hitByPointer: false, focusable: false, sameParent: true }, '값 없는 단추는 첫 영역에만, 영역 id 를 단 단추는 그 영역에만 띄운다. 모달 위로 다시 올리지만 모달 바깥이라 비활성이다(DOM 자리는 그대로)');
+    assert.deepEqual(tp.errors, []);
+    console.log('PASS: 토스트 단추는 영역 하나에만 묶인다. 모달이 열리면 영역을 맨 위 층으로 다시 올린다(모달 바깥이라 누를 수는 없다)');
+  }
+
   const bareResult = { classes, classesAfter, dlgFocus, dlgBack, alertFocus, drawerFocus, back, under, menuFocus, menuSkip, menuOut, cbList, cbOut, errors: bare.errors };
   await p.close();
 

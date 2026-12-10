@@ -119,7 +119,8 @@ export type Effect =
   | { type: "focus-initial"; strategies: FocusStrategy[]; fallback: Ref; preventScroll?: boolean }
   | { type: "show-modal"; target: Ref }
   | { type: "close-modal"; target: Ref }
-  | { type: "show-popover"; target: Ref }
+  /** raise: 이미 떠 있어도 열린 모달이 있으면 닫았다 다시 띄워 모달 위로 올린다(토스트 영역). 계약 변경(0.2 7단계 float) */
+  | { type: "show-popover"; target: Ref; raise?: true }
   | { type: "hide-popover"; target: Ref }
   /** 나가는 움직임(CSS animation)이 끝나기를 기다렸다가 then 을 코어에 보낸다. 움직임 줄이기면 바로 보낸다 */
   | { type: "exit"; target: Ref; then: MachineEvent }
@@ -149,12 +150,7 @@ export type Effect =
   /** 클립보드에 text 를 쓴다. 되면 then, 권한 거절·1초 안에 답이 없으면 otherwise. 계약 변경(0.2 7단계 float) */
   | { type: "clipboard"; target: Ref; text: string; then: MachineEvent; otherwise: MachineEvent }
   /** target 의 글자를 고른다(입력 칸은 select()). 복사하지 못했을 때 사용자가 직접 복사하게. 계약 변경(0.2 7단계 float) */
-  | { type: "select-text"; target: Ref }
-  /**
-   * 모달이 열려 있으면 target 을 맨 위 모달 안으로 옮기고, 그 모달이 닫히면 처음 자리로 되돌린다(모달 바깥은 비활성이라 알림을 누를 수 없다).
-   * 요소를 옮기므로 요소를 직접 그리는 연결 층(React)은 이 효과가 나는 부품을 포털 밖에 두지 않는다. 계약 변경(0.2 7단계 float)
-   */
-  | { type: "top-layer"; target: Ref };
+  | { type: "select-text"; target: Ref };
 
 /* ── 상태 기계 ─────────────────────────────────────────────── */
 
@@ -238,8 +234,9 @@ export type Finder =
   | { role: string[] }
   /** 네이티브 요소. 태그와 속성 조건만 쓴 CSS 선택자(예: input:not([type=hidden]), select, option) */
   | { native: string }
-  /** 이 속성을 단 요소(data-cherrie-close 같은 Q9 속성). anywhere 면 뿌리 안이 아니라 문서 어디서든 찾는다(data-cherrie-toast 단추). 계약 변경(0.2 7단계 float) */
-  | { attr: string; anywhere?: true }
+  /** 이 속성을 단 요소(data-cherrie-close 같은 Q9 속성). anywhere 면 뿌리 안이 아니라 문서 어디서든 찾는다(data-cherrie-toast 단추). 계약 변경(0.2 7단계 float)
+   *  owner 는 anywhere 와 함께 쓴다: 요소의 owner 속성 값이 뿌리 id 면 그 뿌리 것, 값이 없으면 문서에서 같은 data-cherrie 를 단 첫 뿌리 것 */
+  | { attr: string; anywhere?: true; owner?: string }
   /** from 부위의 attr 값이 가리키는 id 의 요소(aria-controls, aria-labelledby) */
   | { idref: string; from?: string }
   /** 문서 어디서든 attr 값이 뿌리의 id 와 같은 요소(data-cherrie-open="id") */

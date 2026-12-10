@@ -181,12 +181,14 @@ export function reconcile(parent, vchildren, ctx) {
     if (vc.children !== undefined) reconcile(el, vc.children, ctx);
     return el;
   });
+  // 열쇠가 있는(이 함수가 만든) 남은 노드와, 열쇠 없는 낯선 노드를 먼저 지운다. 이 부모의 자식은 연결 층이 다 맡는다.
+  // 먼저 지워야 앞의 것이 빠질 때 뒤의 노드를 옮기지 않는다(옮기면 그 안의 초점이 풀린다: 앞 토스트가 닫힐 때 초점 있는 토스트)
+  const keep = new Set(nodes);
+  [...parent.childNodes].forEach(n => { if (!keep.has(n)) n.remove(); });
   nodes.forEach((n, i) => {
     const at = parent.childNodes[i];
     if (at !== n) parent.insertBefore(n, at || null);
   });
-  // 열쇠가 있는(이 함수가 만든) 남은 노드와, 열쇠 없는 낯선 노드를 지운다. 이 부모의 자식은 연결 층이 다 맡는다
-  [...parent.childNodes].slice(nodes.length).forEach(n => n.remove());
 }
 
 /**

@@ -318,7 +318,12 @@ Object.assign(SCENARIOS, {
     ['전송: 오류 토스트(되돌리기 단추)', click('#pv-err'), { shot: true }],
     ['되돌리기를 누르면 닫히고 새 토스트', click('.cherrie-toast-region .cherrie-toast__action'), { wait: 450 }],
     ['첫 토스트를 닫기 단추로 닫기', p => p.click('.cherrie-toast-region .cherrie-toast button[aria-label="닫기"]'), { wait: 450 }],
-    ['5초 뒤 저절로 닫힌다', () => {}, { wait: 5300 }]
+    ['5초 뒤 저절로 닫힌다', () => {}, { wait: 5300 }],
+    // 초점 멈춤: 토스트마다 따로 멈춘다. 첫 토스트에서 다음 토스트로 초점이 옮기면 첫 토스트는 다시 흐른다
+    ['포인터를 치우고 저장 두 번', async p => { await p.mouse.move(5, 5); await p.click('button[data-cherrie-toast*="success"]'); await p.click('button[data-cherrie-toast*="success"]'); await p.mouse.move(5, 5); }],
+    ['첫 토스트 닫기 단추에 초점', p => p.focus('.cherrie-toast-region [role="status"] > :first-child button[aria-label="닫기"]')],
+    ['Tab 으로 둘째 토스트로', press('Tab')],
+    ['5초 뒤: 첫 토스트만 닫히고 초점 있는 둘째는 남는다', () => {}, { wait: 5300 }]
   ],
   InlineConfirm: [
     ['시작 단추를 누르면 확인 상자, 초점은 취소', click('#pv-ic [data-confirm-start]'), { shot: true }],
@@ -335,3 +340,7 @@ Object.assign(SCENARIOS, {
   ]
 });
 
+
+// 토스트의 의도한 차이: 헤드리스는 영역을 popover="manual" 로 맨 위 층에 띄운다(모달이 열려도 위에 보이게, DOM 자리는 그대로). 옛 스크립트의 영역은 popover 가 아니다
+const TOAST_REGION_POPOVER = '헤드리스는 알림 영역을 popover="manual" 로 맨 위 층에 띄운다. 옛 스크립트는 영역을 모달 안으로 옮기고 popover 를 쓰지 않는다';
+SCENARIOS.Toast = SCENARIOS.Toast.map(([label, act, o = {}]) => [label, act, { ...o, differs: { ...(o.differs || {}), popovers: TOAST_REGION_POPOVER } }]);

@@ -3,7 +3,8 @@
    코어가 토스트를 VNode 로 그린다. 띄우기는 명령형 API show({ tone, title, text, duration, action })나,
    문서 어디서든 data-cherrie-toast='{"tone":"success","title":"…"}' 를 단 단추를 누르는 것이다.
    성공·안내는 5초 뒤 닫히고(duration), 오류(danger)는 직접 닫는다. 닫힐 때 data-closing 을 단 채 나가는 움직임을 기다렸다가 뺀다.
-   모달이 열려 있으면 그 바깥은 비활성이라 누를 수 없다. 띄울 때 영역을 맨 위 모달 안으로 옮긴다(top-layer 효과). */
+   영역은 popover="manual" 로 맨 위 층에 뜬다. 모달이 열려 있으면 띄울 때 닫았다 다시 띄워 모달 위로 올린다(show-popover raise). DOM 자리는 바꾸지 않는다.
+   단추는 data-cherrie-toast-region="<영역 id>" 로 영역을 고르고, 없으면 문서의 첫 영역 하나에만 묶인다(두 번 뜨지 않게). */
 
 import { createMachine, flag, ref, bundle, iconSlot, idFor } from "./machine.js";
 
@@ -29,7 +30,7 @@ export const toast = {
     /** 알림 영역 */
     root: { find: [{ self: true }], tag: "div" },
     /** 문서 어디서든 data-cherrie-toast(JSON)를 단 단추. 누르면 그 내용으로 띄운다 */
-    trigger: { find: [{ attr: "data-cherrie-toast", anywhere: true }], many: true, read: { opts: { attr: "data-cherrie-toast" } }, tag: "button" },
+    trigger: { find: [{ attr: "data-cherrie-toast", anywhere: true, owner: "data-cherrie-toast-region" }], many: true, read: { opts: { attr: "data-cherrie-toast" } }, tag: "button" },
     /** 알림(성공·안내·주의) 낭독 칸 */
     status: { generate: { tag: "div", near: "root", where: "append" } },
     /** 오류 낭독 칸 */
@@ -73,7 +74,7 @@ export function createToast(init) {
           action: o.action && o.action.label ? { label: String(o.action.label), onClick: o.action.onClick } : null,
           duration, left: duration, started: 0, closing: false
         };
-        fx.push({ type: "top-layer", target: ref("root") });
+        fx.push({ type: "show-popover", target: ref("root"), raise: true });
         t = start(t, /** @type {number} */ (e.now), fx);
         return { ...s, seq, items: s.items.concat([t]) };
       }
@@ -97,6 +98,17 @@ export function createToast(init) {
         if (!t) return s;
         return update(s, t.id, x => start(x, /** @type {number} */ (e.now), fx));
       }
+      case "focus-in": {
+        fx.push({ type: "cancel-timer", id: `focus-${e.id}` });
+        return transition(s, { type: "pause", id: e.id, now: e.now }, fx);
+      }
+      case "focus-out": {
+        // 초점이 영역 밖으로 나가면 바로 다시 흐른다. 영역 안이면 같은 토스트 안인지 아직 모른다:
+        // 0ms 뒤에 다시 흐르게 걸어 두고, 같은 토스트 안의 focusin 이 오면 그 타이머를 푼다(옛 스크립트의 t.contains(relatedTarget))
+        if (!e.inside) return transition(s, { type: "resume", id: e.id, now: e.now }, fx);
+        fx.push({ type: "timer", id: `focus-${e.id}`, ms: 0, then: { type: "resume", id: e.id, now: e.now } });
+        return s;
+      }
       case "trigger": {
         const raw = s.triggers[/** @type {string} */ (e.key)];
         let opts;
@@ -113,6 +125,8 @@ export function createToast(init) {
   /** @param {ToastState} s */
   function props(s, part, key, send) {
     switch (part) {
+      case "root":
+        return bundle({ popover: "manual" });
       case "trigger":
         return bundle({}, { click: () => send({ type: "trigger", key, now: Date.now() }) });
       case "status":
@@ -150,8 +164,8 @@ export function createToast(init) {
       on: {
         pointerenter: () => send({ type: "pause", id: t.id, now: Date.now() }),
         pointerleave: () => send({ type: "resume", id: t.id, now: Date.now() }),
-        focusin: () => send({ type: "pause", id: t.id, now: Date.now() }),
-        focusout: (ev, info) => { if (!info.relatedInside) send({ type: "resume", id: t.id, now: Date.now() }); }
+        focusin: () => send({ type: "focus-in", id: t.id, now: Date.now() }),
+        focusout: (ev, info) => send({ type: "focus-out", id: t.id, inside: info.relatedInside, now: Date.now() })
       },
       children: [
         iconSlot(ICONS[t.tone]),

@@ -23,8 +23,6 @@ export function createEffectRunner(io) {
   const exits = new Set();
   /** 문서에 단 키 듣개(listen-key). id → 떼는 함수 */
   const keyListeners = new Map();
-  /** top-layer 로 옮긴 요소의 처음 자리. 요소 → { parent, next } */
-  const homes = new WeakMap();
   let dead = false;
 
   /** @returns {any} */
@@ -86,23 +84,6 @@ export function createEffectRunner(io) {
     return list[list.length - 1] || null;
   }
 
-  /** 모달이 열려 있으면 그 바깥은 비활성이다. 위에 떠야 하는 요소(알림 영역)를 맨 위 모달 안으로 옮기고, 그 모달이 닫히면 처음 자리로 되돌린다 */
-  function toTopLayer(el) {
-    const doc = el.ownerDocument;
-    if (!homes.has(el)) homes.set(el, { parent: el.parentNode, next: el.nextSibling });
-    const home = homes.get(el);
-    const host = topModal(doc);
-    const parent = host || home.parent;
-    if (!parent || el.parentNode === parent) return;
-    if (host) {
-      host.appendChild(el);
-      host.addEventListener("close", function off() {
-        host.removeEventListener("close", off);
-        if (el.parentNode === host) toTopLayer(el);
-      });
-    } else parent.insertBefore(el, home.next && home.next.parentNode === parent ? home.next : null);
-  }
-
   /** 클립보드에 쓰기. 권한 거절·1초 안에 답이 없으면 실패다 */
   function writeClipboard(win, text) {
     const nav = win && win.navigator;
@@ -142,7 +123,10 @@ export function createEffectRunner(io) {
       }
       case "show-popover": {
         const el = one(fx.target);
-        if (el && !el.matches(":popover-open")) el.showPopover();
+        if (!el) return;
+        // raise: 이미 떠 있어도 열린 모달이 있으면 닫았다 다시 띄워 맨 위 층의 끝(모달 위)으로 올린다. DOM 자리는 그대로다
+        if (el.matches(":popover-open") && fx.raise && topModal(el.ownerDocument)) el.hidePopover();
+        if (!el.matches(":popover-open")) el.showPopover();
         return;
       }
       case "hide-popover": {
@@ -250,11 +234,6 @@ export function createEffectRunner(io) {
         r.selectNodeContents(el);
         const sel = win && win.getSelection();
         if (sel) { sel.removeAllRanges(); sel.addRange(r); }
-        return;
-      }
-      case "top-layer": {
-        const el = one(fx.target);
-        if (el) toTopLayer(el);
         return;
       }
       default:

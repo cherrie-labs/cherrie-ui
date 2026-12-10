@@ -193,7 +193,7 @@
   ]
  },
  "size": {
-  "dist/armatura.min.css": 43038,
+  "dist/armatura.min.css": 43037,
   "dist/armatura.min.js": 120284,
   "dist/parts/tokens.min.css": 4266,
   "dist/parts/css/00-base.min.css": 1415,
@@ -287,7 +287,7 @@
   "dist/parts/css/timeline.min.css": 595,
   "dist/parts/css/timer.min.css": 296,
   "dist/parts/css/timestamp.min.css": 224,
-  "dist/parts/css/toast.min.css": 856,
+  "dist/parts/css/toast.min.css": 893,
   "dist/parts/css/toggle-button.min.css": 611,
   "dist/parts/css/toggle-group.min.css": 158,
   "dist/parts/css/toolbar.min.css": 325,

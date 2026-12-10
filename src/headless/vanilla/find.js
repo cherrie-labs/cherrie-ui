@@ -34,7 +34,19 @@ export function findPart(root, name, spec, scope, claimedByInner) {
     if ("self" in f) { hits = [root]; scoped = false; }
     else if ("role" in f) hits = [...box.querySelectorAll(f.role.map(r => `[role="${r}"]`).join(","))];
     else if ("native" in f) hits = [...box.querySelectorAll(f.native)];
-    else if ("attr" in f && f.anywhere) { hits = [...root.ownerDocument.querySelectorAll(`[${f.attr}]`)]; scoped = false; }
+    else if ("attr" in f && f.anywhere) {
+      hits = [...root.ownerDocument.querySelectorAll(`[${f.attr}]`)];
+      // owner: 요소가 owner 속성으로 뿌리 id 를 가리키면 그 뿌리 것, 값이 없으면 문서에서 같은 data-cherrie 를 단 첫 뿌리 하나의 것(두 번 묶이지 않게)
+      if (f.owner) {
+        const owner = /** @type {string} */ (f.owner);
+        const first = root.ownerDocument.querySelector(`[data-cherrie="${esc(root.getAttribute("data-cherrie") || "")}"]`);
+        hits = hits.filter(el => {
+          const to = (el.getAttribute(owner) || "").trim();
+          return to ? to === root.id : first === root;
+        });
+      }
+      scoped = false;
+    }
     else if ("attr" in f) hits = [...box.querySelectorAll(`[${f.attr}]`)];
     else if ("part" in f) hits = [...box.querySelectorAll(`[${PART_ATTR}="${esc(name)}"]`)];
     else if ("idref" in f) {
@@ -110,7 +122,7 @@ export function finderAttrs(ps, out = new Set()) {
   out.add(PART_ATTR);
   ps.find.forEach(f => {
     if ("role" in f) out.add("role");
-    else if ("attr" in f) out.add(f.attr);
+    else if ("attr" in f) { out.add(f.attr); if (f.owner) out.add(f.owner); }
     else if ("idref" in f) out.add(f.idref);
     else if ("opener" in f) out.add(f.opener);
   });

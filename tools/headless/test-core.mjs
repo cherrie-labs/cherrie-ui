@@ -767,13 +767,13 @@ test('Toast: 종류별 칸·자동 닫힘·멈춤과 남은 시간·닫힘 움�
   const m = mk(toast, {}, {}, { trigger: [{ key: 'b1', opts: '{"tone":"success","title":"저장"}' }, { key: 'b2', opts: '{망가짐' }] });
   m.send({ type: 'show', opts: { tone: 'success', title: '저장했습니다' }, now: 1000 });
   let fx = m.takeEffects();
-  assert.deepEqual(fx.map(f => f.type), ['top-layer', 'timer']);
+  assert.deepEqual(fx.map(f => f.type), ['show-popover', 'timer']);
   assert.equal(fx[1].ms, 5000);
   const [t] = m.children('status');
   assert.equal(t.attrs['data-tone'], 'success');
   assert.equal(m.children('alert').length, 0);
   m.send({ type: 'show', opts: { tone: 'danger', title: '실패' }, now: 1000 });
-  assert.deepEqual(types(m.takeEffects()), ['top-layer'], '오류는 저절로 닫히지 않는다');
+  assert.deepEqual(types(m.takeEffects()), ['show-popover'], '오류는 저절로 닫히지 않는다');
   assert.equal(m.children('alert').length, 1);
   m.send({ type: 'pause', id: t.key, now: 4500 });
   assert.equal(m.getState().items[0].left, 1500);
@@ -800,6 +800,37 @@ test('Toast: 종류별 칸·자동 닫힘·멈춤과 남은 시간·닫힘 움�
   action.on.click(ev(), info());
   assert.equal(called, 1);
   assert.equal(m.getState().items.find(x => x.id === api.id).closing, true);
+});
+
+test('Toast: 영역은 popover=manual, 띄울 때 raise. 초점이 다른 토스트로 옮기면 앞 토스트는 다시 흐른다(옛 t.contains)', () => {
+  const m = mk(toast);
+  assert.equal(m.props('root').attrs.popover, 'manual');
+  m.send({ type: 'show', opts: { title: 'a' }, now: 0 });
+  m.send({ type: 'show', opts: { title: 'b' }, now: 0 });
+  const fx0 = m.takeEffects();
+  assert.equal(fx0[0].raise, true);
+  const [a, b] = m.children('status');
+  const on = node => node.on;
+  // a 에 초점 → 멈춤
+  on(a).focusin(ev(), info());
+  assert.ok(types(m.takeEffects()).includes('cancel-timer'));
+  // a 안에서 a 의 닫기 단추로: focusout(안) → 0ms 타이머, 곧 a 의 focusin 이 와서 푼다 → 계속 멈춤
+  on(a).focusout(ev(), info({ relatedInside: true }));
+  let fx = m.takeEffects();
+  assert.deepEqual(fx.map(f => [f.type, f.ms]), [['timer', 0]]);
+  on(a).focusin(ev(), info());
+  assert.deepEqual(types(m.takeEffects()).slice(0, 1), ['cancel-timer'], '같은 토스트 안이면 0ms 타이머를 푼다');
+  // a → b: a 의 0ms 타이머는 풀리지 않고 울려 a 가 다시 흐른다
+  on(a).focusout(ev(), info({ relatedInside: true }));
+  const [t0] = m.takeEffects();
+  on(b).focusin(ev(), info());
+  m.takeEffects();
+  m.send(t0.then);
+  fx = m.takeEffects();
+  assert.deepEqual(fx.map(f => [f.type, f.id]), [['timer', `toast-${a.key}`]], '앞 토스트는 다시 흐른다');
+  // 영역 밖으로 나가면 바로 흐른다
+  on(b).focusout(ev(), info({ relatedInside: false }));
+  assert.deepEqual(m.takeEffects().map(f => f.id), [`toast-${b.key}`]);
 });
 
 test('InlineConfirm: 시작 → 취소에 초점, 확인 → 바쁨 → 실패 문장 → 성공, 막지 않으면 바로 끝', () => {
