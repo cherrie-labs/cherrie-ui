@@ -1,0 +1,26 @@
+{
+  "component": "Chart",
+  "headless": "chart",
+  "unpublished": "명령형 그리기 묶음 전까지: 지금 React 부품은 그림(막대·선·도형)을 그리지 않는 껍데기다. 바닐라는 src/js 가 그린다",
+  "parts": {
+    "root": { "name": "Root", "tag": "div", "class": "cherrie-chart", "states": ["data-view", "data-chart-type", "data-chart-id"],
+      "variants": { "variant": { "spark": "cherrie-chart--spark" } },
+      "note": "축·막대·선·툴팁·표는 디자인 층(그리기)이 그린다. 헤드리스는 범례 켜고 끄기와 키보드로 값 훑기만 한다. 무늬 채움(cherrie-chart--texture)도 그리기가 붙인다" },
+    "head": { "name": "Head", "design": true, "class": "cherrie-chart__head", "in": "root" },
+    "titles": { "name": "Titles", "design": true, "class": "cherrie-chart__titles", "in": "head" },
+    "title": { "name": "Title", "design": true, "class": "cherrie-chart__title", "in": "titles" },
+    "subtitle": { "name": "Subtitle", "design": true, "class": "cherrie-chart__subtitle", "in": "titles" },
+    "legend": { "name": "Legend", "design": true, "class": "cherrie-chart__legend", "in": "root", "props": { "role": "group" } },
+    "legend-item": { "name": "LegendItem", "class": "cherrie-chart__legend-item", "in": "legend", "props": { "type": "button" },
+      "states": ["aria-pressed", "data-pressed", "aria-disabled"],
+      "note": "data-key 에 계열 이름을 단다. 누르면 켜고 끄고, Shift 와 함께면 그 계열만 남긴다. 마지막 하나는 끄지 않는다(aria-disabled)" },
+    "key": { "name": "Key", "design": true, "tag": "span", "class": "cherrie-chart__key", "in": "legend-item",
+      "variants": { "variant": { "line": "cherrie-chart__key--line", "rect": "cherrie-chart__key--rect" } }, "note": "계열 색 견본. aria-hidden" },
+    "legend-label": { "name": "LegendLabel", "design": true, "tag": "span", "class": "cherrie-chart__legend-label", "in": "legend-item" },
+    "plot": { "name": "Plot", "class": "cherrie-chart__plot", "in": "root", "props": { "tabIndex": 0, "role": "group" },
+      "note": "그림 칸. data-count 에 훑을 수 있는 점 수를 단다(훑기를 끈 차트는 0). 이 칸에서 ←→↑↓·Home·End 로 값을 훑고 Esc 로 푼다" },
+    "tip": { "name": "Tip", "design": true, "class": "cherrie-chart__tip", "in": "plot", "note": "툴팁. aria-hidden. 낭독은 알림 칸이 맡는다" },
+    "table": { "name": "Table", "design": true, "class": "cherrie-chart__table", "in": "root", "note": "표 보기" }
+  },
+  "iconSlots": []
+}

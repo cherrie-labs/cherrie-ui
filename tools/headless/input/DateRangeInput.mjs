@@ -4,6 +4,8 @@
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
 import { dateRangeInput } from '../../../src/headless/core/index.js';
+import { FLIP } from './Calendar.mjs';
+import { fromToday } from './today.mjs';
 
 export const script = 'date-range-input.js';
 export const edits = [
@@ -19,9 +21,7 @@ const F = '#dr-filter';
 const OPEN = `${F} button[aria-label="달력 열기"]`;
 const START = `${F} input[data-which="start"]`;
 const END = `${F} input[data-which="end"]`;
-/** 이 시험이 도는 날에서 n 일 앞뒤의 ISO. 미리보기의 고를 수 있는 끝(max)이 오늘이다 */
-const fromToday = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-const FLIP = { wait: 700 };
+// 달 넘김은 나가는 판이 지워질 때까지 기다린다(Calendar.mjs 의 FLIP 과 같은 까닭)
 /** 열린 달력에서 고를 수 있는 날 가운데 끝에서 k 째(오늘이 끝이라 날짜에 매이지 않는다). 그 날의 선택자 */
 const enabledFromEnd = k => async p => {
   const iso = await p.evaluate(([root, k]) => {
@@ -40,12 +40,12 @@ export const steps = ({ click, press }) => [
   ['열고 「지난 7일」', async p => { await p.click(OPEN); await p.click(`${F} [data-preset="last7"]`); }],
   ['다시 열면 「지난 7일」이 눌려 있다', click(OPEN), { shot: true }],
   ['Esc 로 닫는다', press('Escape')],
-  ['끝이 시작보다 앞이면 자리를 바꾸고 알린다', async p => { await p.fill(START, fromToday(-3)); await p.fill(END, fromToday(-9)); await p.keyboard.press('Enter'); }],
+  ['끝이 시작보다 앞이면 자리를 바꾸고 알린다', async p => { await p.fill(START, await fromToday(p, -3)); await p.fill(END, await fromToday(p, -9)); await p.keyboard.press('Enter'); }],
   ['없는 종료일은 오류 문장과 흔들림', async p => { await p.fill(END, '2026-13-01'); await p.keyboard.press('Enter'); }, { shot: true }],
-  ['맞는 날짜를 치면 오류가 바로 사라진다', p => p.fill(END, fromToday(-1))],
+  ['맞는 날짜를 치면 오류가 바로 사라진다', async p => p.fill(END, await fromToday(p, -1))],
   ['Enter 로 확정', press('Enter')],
   ['× 로 지우면 두 칸이 빈다', click(`${F} button[aria-label="기간 지우기"]`)],
-  ['범위 밖(내일)은 오류', async p => { await p.fill(END, fromToday(1)); await p.keyboard.press('Enter'); }],
+  ['범위 밖(내일)은 오류', async p => { await p.fill(END, await fromToday(p, 1)); await p.keyboard.press('Enter'); }],
   ['종료일 칸에서 ↓ 로 열고 키보드로 고른다', async p => {
     // 옛 스크립트는 다음 차례(setTimeout)에 달력으로 초점을 옮긴다. 그 뒤에 친다
     await p.focus(END); await p.keyboard.press('ArrowDown'); await p.waitForTimeout(50);
@@ -113,6 +113,21 @@ export function coreTests({ test }) {
     assert.deepEqual(done.find(f => f.name === 'cherrie-date-range-input:change').detail, { start: '2026-10-05', end: '2026-10-08' });
     assert.ok(done.some(f => f.type === 'hide-popover') && done.some(f => f.type === 'unobserve'));
     assert.equal(done.at(-1).target.$part, 'start');
+  });
+
+  test('DateRangeInput: 붙은 뒤 오늘·max 가 기기 시간대의 날로 바뀌면 열 때 Tab 날·오늘 표시·빠른 범위가 그 날을 따른다(한국 0시 30분)', () => {
+    // 첫 그림은 오늘·max 가 UTC 날짜(12월 10일). 붙은 뒤 React 예시처럼 오늘·max 가 기기의 오늘(11일)로 바뀐다
+    const m = make({ today: '2026-12-10', max: '2026-12-10' });
+    m.connect();
+    m.send({ type: '$options', options: { today: '2026-12-11', max: '2026-12-11' } });
+    m.props('toggle').on.click(ev(), info());
+    m.takeEffects();
+    assert.equal(m.getState().cal.focus, '2026-12-11', 'Tab 날이 UTC 전날에 남지 않는다');
+    assert.equal(dayBtn(m, '2026-12-11').attrs.tabindex, '0');
+    assert.equal(dayBtn(m, '2026-12-11').attrs['aria-current'], 'date', '오늘 표시도 기기의 오늘');
+    assert.equal(dayBtn(m, '2026-12-10').attrs['aria-current'], null);
+    byPart(m, 'preset', n => n.attrs['data-preset'] === 'today')[0].on.click(ev());
+    assert.deepEqual(m.api.getValue(), { start: '2026-12-11', end: '2026-12-11' });
   });
 
   test('DateRangeInput: 끝이 시작보다 앞이면 바꾸고 알림 칸에 적는다, 오류는 두 칸에 함께', () => {

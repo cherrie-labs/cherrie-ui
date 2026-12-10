@@ -45,6 +45,185 @@ export const partmap = {
     },
     "iconSlots": []
   },
+  "banner": {
+    "component": "Banner",
+    "headless": "banner",
+    "parts": {
+      "stack": {
+        "name": "Stack",
+        "design": true,
+        "class": "cherrie-banner-stack",
+        "note": "여러 띠를 쌓는 상자"
+      },
+      "root": {
+        "name": "Root",
+        "class": "cherrie-banner",
+        "in": "stack",
+        "states": [
+          "[hidden]",
+          "data-closing"
+        ],
+        "variants": {
+          "tone": {
+            "success": "cherrie-banner--success",
+            "warning": "cherrie-banner--warning",
+            "danger": "cherrie-banner--danger",
+            "brand": "cherrie-banner--brand"
+          }
+        }
+      },
+      "icon": {
+        "name": "Icon",
+        "design": true,
+        "tag": "i",
+        "class": "cherrie-icon cherrie-banner__icon",
+        "in": "root",
+        "props": {
+          "aria-hidden": "true"
+        },
+        "note": "앞머리 아이콘. 작성자가 data-icon 으로 그림을 고른다"
+      },
+      "text": {
+        "name": "Text",
+        "design": true,
+        "tag": "p",
+        "class": "cherrie-banner__text",
+        "in": "root"
+      },
+      "title": {
+        "name": "Title",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-banner__title",
+        "in": "text"
+      },
+      "link": {
+        "name": "Link",
+        "design": true,
+        "tag": "a",
+        "class": "cherrie-banner__link",
+        "in": "text"
+      },
+      "actions": {
+        "name": "Actions",
+        "design": true,
+        "class": "cherrie-banner__actions",
+        "in": "root"
+      },
+      "closer": {
+        "name": "Close",
+        "class": "cherrie-banner__close",
+        "in": "root",
+        "props": {
+          "type": "button",
+          "aria-label": "닫기"
+        },
+        "icon": "x"
+      }
+    },
+    "iconSlots": []
+  },
+  "bottom-sheet": {
+    "component": "BottomSheet",
+    "headless": "bottom-sheet",
+    "parts": {
+      "opener": {
+        "name": "Trigger",
+        "props": {
+          "type": "button"
+        },
+        "note": "여는 단추. 모양은 Button 을 작성자가 고른다"
+      },
+      "root": {
+        "name": "Root",
+        "class": "cherrie-bottom-sheet",
+        "variants": {
+          "variant": {
+            "adaptive": "cherrie-bottom-sheet--adaptive"
+          }
+        },
+        "states": [
+          "[open]",
+          "data-closing",
+          "data-snap",
+          "data-dragging"
+        ],
+        "note": "<dialog>. adaptive 는 768px 이상에서 가운데 상자로 보인다"
+      },
+      "panel": {
+        "name": "Content",
+        "tag": "section",
+        "class": "cherrie-bottom-sheet__panel",
+        "in": "root",
+        "states": [
+          "--_y"
+        ]
+      },
+      "grabber": {
+        "name": "Grabber",
+        "class": "cherrie-bottom-sheet__grabber",
+        "in": "panel",
+        "props": {
+          "type": "button"
+        },
+        "note": "끌기 손잡이. 누르면 반 높이 ↔ 전체"
+      },
+      "head": {
+        "name": "Header",
+        "class": "cherrie-bottom-sheet__head",
+        "in": "panel"
+      },
+      "title": {
+        "name": "Title",
+        "class": "cherrie-bottom-sheet__title",
+        "in": "head"
+      },
+      "close": {
+        "name": "CloseIcon",
+        "class": "cherrie-bottom-sheet__close",
+        "in": "head",
+        "props": {
+          "type": "button",
+          "aria-label": "닫기"
+        },
+        "icon": "x"
+      },
+      "body": {
+        "name": "Body",
+        "class": "cherrie-bottom-sheet__body",
+        "in": "panel",
+        "states": [
+          "data-at-top"
+        ]
+      },
+      "footer": {
+        "name": "Footer",
+        "class": "cherrie-bottom-sheet__foot",
+        "in": "panel"
+      },
+      "cancel": {
+        "name": "Cancel",
+        "in": "footer",
+        "props": {
+          "type": "button"
+        },
+        "note": "위험 확인의 「취소」 단추. 코어 부위 목록이 대화상자와 같아 둔다. 모양은 Button 을 작성자가 고른다"
+      },
+      "closer": {
+        "name": "Close",
+        "props": {
+          "type": "button"
+        },
+        "note": "닫는 단추. 모양은 Button 을 작성자가 고른다"
+      },
+      "back": {
+        "name": "Back",
+        "in": "head",
+        "note": "대화상자와 같은 부위 목록이라 둔다. 하단 시트는 쌓지 않으므로 만들지 않는다"
+      }
+    },
+    "iconSlots": []
+  },
   "calendar": {
     "component": "Calendar",
     "headless": "calendar",
@@ -167,6 +346,536 @@ export const partmap = {
       {
         "part": "next",
         "icon": "caret-right"
+      }
+    ]
+  },
+  "chart": {
+    "component": "Chart",
+    "headless": "chart",
+    "unpublished": "명령형 그리기 묶음 전까지: 지금 React 부품은 그림(막대·선·도형)을 그리지 않는 껍데기다. 바닐라는 src/js 가 그린다",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "tag": "div",
+        "class": "cherrie-chart",
+        "states": [
+          "data-view",
+          "data-chart-type",
+          "data-chart-id"
+        ],
+        "variants": {
+          "variant": {
+            "spark": "cherrie-chart--spark"
+          }
+        },
+        "note": "축·막대·선·툴팁·표는 디자인 층(그리기)이 그린다. 헤드리스는 범례 켜고 끄기와 키보드로 값 훑기만 한다. 무늬 채움(cherrie-chart--texture)도 그리기가 붙인다"
+      },
+      "head": {
+        "name": "Head",
+        "design": true,
+        "class": "cherrie-chart__head",
+        "in": "root"
+      },
+      "titles": {
+        "name": "Titles",
+        "design": true,
+        "class": "cherrie-chart__titles",
+        "in": "head"
+      },
+      "title": {
+        "name": "Title",
+        "design": true,
+        "class": "cherrie-chart__title",
+        "in": "titles"
+      },
+      "subtitle": {
+        "name": "Subtitle",
+        "design": true,
+        "class": "cherrie-chart__subtitle",
+        "in": "titles"
+      },
+      "legend": {
+        "name": "Legend",
+        "design": true,
+        "class": "cherrie-chart__legend",
+        "in": "root",
+        "props": {
+          "role": "group"
+        }
+      },
+      "legend-item": {
+        "name": "LegendItem",
+        "class": "cherrie-chart__legend-item",
+        "in": "legend",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "aria-pressed",
+          "data-pressed",
+          "aria-disabled"
+        ],
+        "note": "data-key 에 계열 이름을 단다. 누르면 켜고 끄고, Shift 와 함께면 그 계열만 남긴다. 마지막 하나는 끄지 않는다(aria-disabled)"
+      },
+      "key": {
+        "name": "Key",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-chart__key",
+        "in": "legend-item",
+        "variants": {
+          "variant": {
+            "line": "cherrie-chart__key--line",
+            "rect": "cherrie-chart__key--rect"
+          }
+        },
+        "note": "계열 색 견본. aria-hidden"
+      },
+      "legend-label": {
+        "name": "LegendLabel",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-chart__legend-label",
+        "in": "legend-item"
+      },
+      "plot": {
+        "name": "Plot",
+        "class": "cherrie-chart__plot",
+        "in": "root",
+        "props": {
+          "tabIndex": 0,
+          "role": "group"
+        },
+        "note": "그림 칸. data-count 에 훑을 수 있는 점 수를 단다(훑기를 끈 차트는 0). 이 칸에서 ←→↑↓·Home·End 로 값을 훑고 Esc 로 푼다"
+      },
+      "tip": {
+        "name": "Tip",
+        "design": true,
+        "class": "cherrie-chart__tip",
+        "in": "plot",
+        "note": "툴팁. aria-hidden. 낭독은 알림 칸이 맡는다"
+      },
+      "table": {
+        "name": "Table",
+        "design": true,
+        "class": "cherrie-chart__table",
+        "in": "root",
+        "note": "표 보기"
+      }
+    },
+    "iconSlots": []
+  },
+  "chat-panel": {
+    "component": "ChatPanel",
+    "headless": "chat-panel",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "tag": "section",
+        "class": "cherrie-chat-panel",
+        "props": {
+          "role": "dialog",
+          "aria-modal": "false"
+        },
+        "states": [
+          "data-closing"
+        ],
+        "note": "모달이 아니다. Esc 는 창 안에 초점이 있을 때만 닫는다"
+      },
+      "launcher": {
+        "name": "Launcher",
+        "class": "cherrie-chat-launcher",
+        "props": {
+          "type": "button"
+        },
+        "note": "aria-controls 로 창 id 를 가리킨다. 열림은 aria-expanded"
+      },
+      "head": {
+        "name": "Head",
+        "design": true,
+        "tag": "header",
+        "class": "cherrie-chat-panel__head",
+        "in": "root"
+      },
+      "title": {
+        "name": "Title",
+        "design": true,
+        "tag": "h2",
+        "class": "cherrie-chat-panel__title",
+        "in": "head"
+      },
+      "sub": {
+        "name": "Sub",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-chat-panel__sub",
+        "in": "title"
+      },
+      "close": {
+        "name": "Close",
+        "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon",
+        "in": "head",
+        "props": {
+          "type": "button"
+        },
+        "note": "data-cherrie-close 를 단다"
+      },
+      "suggest": {
+        "name": "Suggest",
+        "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm",
+        "props": {
+          "type": "button"
+        },
+        "note": "data-chat-suggest(값이 없으면 단추 글자)를 쓰는 칸에 넣고 보낸다. 대화 목록의 Suggestions 안에 둔다"
+      },
+      "foot": {
+        "name": "Foot",
+        "design": true,
+        "class": "cherrie-chat-panel__foot",
+        "in": "root"
+      },
+      "input": {
+        "name": "Input",
+        "class": null,
+        "note": "안의 Composer 쓰는 칸. 열 때 첫 초점"
+      },
+      "composer": {
+        "name": "Composer",
+        "class": null,
+        "note": "안의 Composer form. 제안 단추가 보낸다"
+      },
+      "list": {
+        "name": "List",
+        "class": null,
+        "note": "안의 Chat 목록(role=log). 열 때 끝으로 넘긴다"
+      }
+    },
+    "iconSlots": []
+  },
+  "chat": {
+    "component": "Chat",
+    "headless": "chat",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-chat",
+        "props": {
+          "role": "log",
+          "aria-live": "polite"
+        },
+        "note": "메시지 짓기(Cherrie.chat.message·append·setStatus·typing)는 디자인 층이다. 헤드리스는 따라가기·「새 메시지」 단추·메시지 단추만 한다"
+      },
+      "day": {
+        "name": "Day",
+        "design": true,
+        "class": "cherrie-chat__day",
+        "in": "root"
+      },
+      "note": {
+        "name": "Note",
+        "design": true,
+        "tag": "p",
+        "class": "cherrie-chat__note",
+        "in": "root"
+      },
+      "intro": {
+        "name": "Intro",
+        "design": true,
+        "class": "cherrie-chat__intro",
+        "in": "root"
+      },
+      "suggestions": {
+        "name": "Suggestions",
+        "design": true,
+        "class": "cherrie-chat__suggest",
+        "in": "intro"
+      },
+      "message": {
+        "name": "Message",
+        "design": true,
+        "class": "cherrie-chat__msg",
+        "in": "root",
+        "variants": {
+          "variant": {
+            "mine": "cherrie-chat__msg--mine"
+          }
+        },
+        "note": "data-cherrie-part=\"message\". 메시지 단추가 이 부위를 찾아 이벤트의 message 로 넘긴다. data-status(sending·failed)·data-typing"
+      },
+      "avatar": {
+        "name": "Avatar",
+        "design": true,
+        "class": "cherrie-chat__avatar",
+        "in": "message"
+      },
+      "head": {
+        "name": "Head",
+        "design": true,
+        "class": "cherrie-chat__head",
+        "in": "message"
+      },
+      "author": {
+        "name": "Author",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-chat__author",
+        "in": "head"
+      },
+      "time": {
+        "name": "Time",
+        "design": true,
+        "tag": "time",
+        "class": "cherrie-chat__time",
+        "in": "message"
+      },
+      "text": {
+        "name": "Text",
+        "design": true,
+        "class": "cherrie-chat__text",
+        "in": "message",
+        "note": "data-cherrie-part=\"text\". 복사는 이 칸의 보이는 글자를 쓴다"
+      },
+      "typing": {
+        "name": "Typing",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-chat__typing",
+        "in": "text",
+        "props": {
+          "role": "status"
+        }
+      },
+      "caret": {
+        "name": "Caret",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-chat__caret",
+        "in": "text"
+      },
+      "cites": {
+        "name": "Cites",
+        "design": true,
+        "class": "cherrie-chat__cites",
+        "in": "message"
+      },
+      "cite": {
+        "name": "Cite",
+        "class": "cherrie-chat__cite",
+        "in": "cites",
+        "props": {
+          "type": "button"
+        },
+        "note": "data-cite 에 근거 id. 누르면 cherrie-chat:cite { cite, message }"
+      },
+      "foot": {
+        "name": "Foot",
+        "design": true,
+        "class": "cherrie-chat__foot",
+        "in": "message"
+      },
+      "actions": {
+        "name": "Actions",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-chat__actions",
+        "in": "foot"
+      },
+      "copy": {
+        "name": "Copy",
+        "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon",
+        "in": "actions",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "data-copied"
+        ],
+        "note": "data-chat-copy 를 단다. aria-label 은 작성자 것 그대로. 메시지 글을 복사하고 cherrie-chat:copy { text, message }. 안의 아이콘은 헤드리스가 copy·check 로 갈아 끼운다"
+      },
+      "status": {
+        "name": "Status",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-chat__status",
+        "in": "foot",
+        "variants": {
+          "tone": {
+            "failed": "cherrie-chat__status--failed"
+          }
+        }
+      },
+      "retry": {
+        "name": "Retry",
+        "class": "cherrie-chat__retry",
+        "in": "status",
+        "props": {
+          "type": "button"
+        },
+        "note": "data-cherrie-part=\"retry\". 누르면 cherrie-chat:retry { message }"
+      },
+      "live": {
+        "name": "Live",
+        "class": "cherrie-sr-only",
+        "in": "root",
+        "note": "목록 바로 뒤에 헤드리스가 만드는 알림 칸. 복사하면 「복사했습니다.」"
+      },
+      "jump": {
+        "name": "Jump",
+        "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-chat__jump",
+        "in": "root",
+        "note": "목록 끝에 헤드리스가 만드는 「새 메시지」 단추"
+      }
+    },
+    "iconSlots": [
+      {
+        "part": "jump",
+        "icon": "arrow-down"
+      },
+      {
+        "part": "copy",
+        "icon": "copy"
+      },
+      {
+        "part": "copy",
+        "icon": "check"
+      }
+    ]
+  },
+  "code-block": {
+    "component": "CodeBlock",
+    "headless": "code-block",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "tag": "figure",
+        "class": "cherrie-code-block",
+        "states": [
+          "data-collapsed",
+          "data-collapsible"
+        ],
+        "variants": {
+          "numbered": {
+            "true": "cherrie-code-block--numbered"
+          },
+          "wrapLines": {
+            "true": "cherrie-code-block--wrap"
+          }
+        },
+        "note": "줄 나누기·칠하기·머리줄·펼칠 만큼 긴지 재기는 디자인 층(그리기)이 맡는다. 헤드리스는 복사와 펼치기만 한다"
+      },
+      "head": {
+        "name": "Head",
+        "design": true,
+        "tag": "figcaption",
+        "class": "cherrie-code-block__head",
+        "in": "root"
+      },
+      "file": {
+        "name": "File",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-code-block__file",
+        "in": "head"
+      },
+      "lang": {
+        "name": "Lang",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-code-block__lang",
+        "in": "head"
+      },
+      "copy": {
+        "name": "Copy",
+        "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-code-block__copy",
+        "in": "head",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "data-copied"
+        ]
+      },
+      "copyIcon": {
+        "name": "CopyIcon",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-code-block__copy-icon",
+        "in": "copy"
+      },
+      "copy-label": {
+        "name": "CopyLabel",
+        "class": "cherrie-code-block__copy-label",
+        "in": "copy",
+        "note": "「복사」·「복사했습니다」·「선택했습니다」. 글자는 헤드리스가 쓴다"
+      },
+      "body": {
+        "name": "Body",
+        "design": true,
+        "class": "cherrie-code-block__body",
+        "in": "root"
+      },
+      "code": {
+        "name": "Code",
+        "class": null,
+        "in": "body",
+        "note": "pre. 복사는 이 칸의 줄마다 글자를 줄바꿈으로 이어 쓴다(빈 줄도 남는다)"
+      },
+      "line": {
+        "name": "Line",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-code-block__line",
+        "in": "code",
+        "note": "줄 하나. data-diff(add·del·ctx·hunk)·data-hl(강조). 줄 나누기는 src/design/code-lines.js"
+      },
+      "sign": {
+        "name": "Sign",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-code-block__sign",
+        "in": "line",
+        "note": "diff 줄 앞 기호(+·-). aria-hidden"
+      },
+      "status": {
+        "name": "Status",
+        "class": "cherrie-code-block__status",
+        "in": "root",
+        "props": {
+          "role": "status"
+        }
+      },
+      "more": {
+        "name": "More",
+        "design": true,
+        "class": "cherrie-code-block__more",
+        "in": "root"
+      },
+      "expand": {
+        "name": "Expand",
+        "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm",
+        "in": "more",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "aria-expanded"
+        ]
+      },
+      "expand-label": {
+        "name": "ExpandLabel",
+        "class": null,
+        "in": "expand",
+        "note": "「펼치기」·「접기」. 글자는 헤드리스가 쓴다"
+      }
+    },
+    "iconSlots": [],
+    "designExports": [
+      {
+        "from": "code-lines.js",
+        "names": [
+          "codeLines",
+          "langName"
+        ]
       }
     ]
   },
@@ -525,6 +1234,74 @@ export const partmap = {
       }
     ]
   },
+  "composer": {
+    "component": "Composer",
+    "headless": "composer",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "tag": "form",
+        "class": "cherrie-composer",
+        "states": [
+          "data-status",
+          "aria-disabled"
+        ]
+      },
+      "input": {
+        "name": "Input",
+        "tag": "textarea",
+        "class": "cherrie-composer__input",
+        "in": "root",
+        "props": {
+          "rows": "1"
+        },
+        "note": "높이는 헤드리스가 글에 맞춘다"
+      },
+      "bar": {
+        "name": "Bar",
+        "design": true,
+        "class": "cherrie-composer__bar",
+        "in": "root"
+      },
+      "tools": {
+        "name": "Tools",
+        "design": true,
+        "class": "cherrie-composer__tools",
+        "in": "bar"
+      },
+      "hint": {
+        "name": "Hint",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-composer__hint",
+        "in": "bar",
+        "variants": {
+          "variant": {
+            "keys": "cherrie-composer__hint--keys"
+          }
+        }
+      },
+      "send": {
+        "name": "Send",
+        "class": "cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send",
+        "in": "bar",
+        "props": {
+          "type": "submit"
+        },
+        "note": "aria-label 에 이름(「보내기」). 쓴 글이 없거나 막혔거나 흘러나오는 중이면 disabled"
+      },
+      "stop": {
+        "name": "Stop",
+        "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop",
+        "in": "bar",
+        "props": {
+          "type": "button"
+        },
+        "note": "흘러나오는 중(data-status=streaming)에만 보인다. 누르면 cherrie-composer:stop"
+      }
+    },
+    "iconSlots": []
+  },
   "context-menu": {
     "component": "ContextMenu",
     "headless": "context-menu",
@@ -618,6 +1395,67 @@ export const partmap = {
       }
     },
     "iconSlots": []
+  },
+  "copy": {
+    "component": "CopyButton",
+    "headless": "copy",
+    "parts": {
+      "text": {
+        "name": "Text",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-copy-text",
+        "note": "이름과 단추를 한 덩어리로 묶는 상자"
+      },
+      "target": {
+        "name": "Target",
+        "in": "text",
+        "note": "복사할 글자. 모양은 Code 를 작성자가 고른다"
+      },
+      "root": {
+        "name": "Button",
+        "class": "cherrie-copy",
+        "in": "text",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "data-copied"
+        ],
+        "note": "모양은 Button(ghost·icon·xs)을 작성자가 고른다"
+      },
+      "icon": {
+        "name": "Icon",
+        "class": "cherrie-copy__icon",
+        "in": "root",
+        "note": "헤드리스가 만드는 아이콘 자리(복사·체크)"
+      },
+      "bubble": {
+        "name": "Bubble",
+        "class": "cherrie-copy__bubble",
+        "in": "text",
+        "states": [
+          ":popover-open"
+        ],
+        "note": "헤드리스가 만드는 말풍선"
+      },
+      "live": {
+        "name": "Live",
+        "class": "cherrie-sr-only",
+        "in": "text",
+        "note": "헤드리스가 만드는 알림 칸"
+      }
+    },
+    "iconSlots": [
+      {
+        "part": "icon",
+        "icon": "copy"
+      },
+      {
+        "part": "icon",
+        "icon": "check"
+      }
+    ]
   },
   "date-input": {
     "component": "DateInput",
@@ -1501,6 +2339,161 @@ export const partmap = {
     },
     "iconSlots": []
   },
+  "hover-card": {
+    "component": "HoverCard",
+    "headless": "hover-card",
+    "parts": {
+      "root": {
+        "name": "Anchor",
+        "tag": "span",
+        "class": "cherrie-hover-card-anchor",
+        "note": "트리거와 카드를 감싸는 기준 상자"
+      },
+      "trigger": {
+        "name": "Trigger",
+        "in": "root",
+        "states": [
+          "aria-expanded"
+        ],
+        "note": "링크·아바타. 모양은 Link·Avatar 를 작성자가 고른다"
+      },
+      "card": {
+        "name": "Content",
+        "tag": "span",
+        "class": "cherrie-hover-card",
+        "in": "root",
+        "states": [
+          ":popover-open"
+        ]
+      },
+      "head": {
+        "name": "Header",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-hover-card__head",
+        "in": "card"
+      },
+      "who": {
+        "name": "Who",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-hover-card__who",
+        "in": "head"
+      },
+      "name": {
+        "name": "Name",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-hover-card__name",
+        "in": "who"
+      },
+      "meta": {
+        "name": "Meta",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-hover-card__meta",
+        "in": "who"
+      },
+      "body": {
+        "name": "Body",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-hover-card__body",
+        "in": "card"
+      },
+      "footer": {
+        "name": "Footer",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-hover-card__foot",
+        "in": "card"
+      }
+    },
+    "iconSlots": []
+  },
+  "inline-confirm": {
+    "component": "InlineConfirm",
+    "headless": "inline-confirm",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-inline-confirm",
+        "states": [
+          "data-status"
+        ]
+      },
+      "start": {
+        "name": "Trigger",
+        "in": "root",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "[hidden]"
+        ],
+        "note": "처음 보이는 단추. 모양은 Button 을 작성자가 고른다"
+      },
+      "box": {
+        "name": "Content",
+        "class": "cherrie-inline-confirm__box",
+        "in": "root",
+        "props": {
+          "role": "group"
+        },
+        "states": [
+          "[hidden]"
+        ]
+      },
+      "text": {
+        "name": "Text",
+        "design": true,
+        "tag": "p",
+        "class": "cherrie-inline-confirm__text",
+        "in": "box"
+      },
+      "actions": {
+        "name": "Actions",
+        "design": true,
+        "class": "cherrie-inline-confirm__actions",
+        "in": "box"
+      },
+      "confirm": {
+        "name": "Confirm",
+        "in": "actions",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "aria-busy",
+          ":disabled"
+        ],
+        "note": "되돌릴 수 없는 일을 하는 단추. 모양은 Button(위험)을 작성자가 고른다"
+      },
+      "cancel": {
+        "name": "Cancel",
+        "in": "actions",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          ":disabled"
+        ],
+        "note": "모양은 Button(글자)을 작성자가 고른다"
+      },
+      "error": {
+        "name": "Error",
+        "class": "cherrie-inline-confirm__error",
+        "in": "box",
+        "note": "헤드리스가 만드는 실패 문장(role=alert)"
+      }
+    },
+    "iconSlots": [
+      {
+        "part": "error",
+        "icon": "warning-circle"
+      }
+    ]
+  },
   "list": {
     "component": "List",
     "headless": "list",
@@ -1662,6 +2655,241 @@ export const partmap = {
       }
     },
     "iconSlots": []
+  },
+  "mermaid": {
+    "component": "Mermaid",
+    "headless": "mermaid",
+    "unpublished": "명령형 그리기 묶음 전까지: 지금 React 부품은 그림(막대·선·도형)을 그리지 않는 껍데기다. 바닐라는 src/js 가 그린다",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "tag": "figure",
+        "class": "cherrie-mermaid",
+        "states": [
+          "data-view",
+          "data-zoom",
+          "data-status",
+          "data-overflow-x"
+        ],
+        "note": "그림은 디자인 층(그리기: Armatura 렌더 또는 mermaid 라이브러리)이 그린다. 헤드리스는 보기 탭, 확대·축소, 원문 복사만 한다. 맞추기 배율은 그리기가 셈해 data-zoom 에 적는다"
+      },
+      "head": {
+        "name": "Head",
+        "design": true,
+        "class": "cherrie-mermaid__head",
+        "in": "root"
+      },
+      "title": {
+        "name": "Title",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-mermaid__title",
+        "in": "head"
+      },
+      "tablist": {
+        "name": "TabList",
+        "class": "cherrie-tabs__list",
+        "in": "head",
+        "props": {
+          "role": "tablist"
+        },
+        "note": "←·Home 다이어그램, →·End 원문"
+      },
+      "tab": {
+        "name": "Tab",
+        "class": "cherrie-tabs__tab",
+        "in": "tablist",
+        "props": {
+          "type": "button",
+          "role": "tab"
+        },
+        "states": [
+          "aria-selected"
+        ],
+        "note": "data-mermaid-view 에 diagram 또는 source 를 단다"
+      },
+      "tools": {
+        "name": "Tools",
+        "design": true,
+        "class": "cherrie-mermaid__tools",
+        "in": "head"
+      },
+      "zoom-out": {
+        "name": "ZoomOut",
+        "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon",
+        "in": "tools",
+        "props": {
+          "type": "button"
+        },
+        "note": "25% 에 닿으면 disabled"
+      },
+      "zoom-label": {
+        "name": "ZoomLabel",
+        "class": "cherrie-mermaid__zoom",
+        "in": "tools",
+        "note": "배율 글자. 헤드리스가 쓴다"
+      },
+      "zoom-in": {
+        "name": "ZoomIn",
+        "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon",
+        "in": "tools",
+        "props": {
+          "type": "button"
+        },
+        "note": "300% 에 닿으면 disabled"
+      },
+      "fit": {
+        "name": "Fit",
+        "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon",
+        "in": "tools",
+        "props": {
+          "type": "button"
+        }
+      },
+      "copy": {
+        "name": "Copy",
+        "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon",
+        "in": "tools",
+        "props": {
+          "type": "button"
+        },
+        "note": "아이콘(copy·check)은 헤드리스가 쓴다"
+      },
+      "body": {
+        "name": "Body",
+        "design": true,
+        "class": "cherrie-mermaid__body",
+        "in": "root"
+      },
+      "viewport": {
+        "name": "Viewport",
+        "class": "cherrie-mermaid__viewport",
+        "in": "body",
+        "props": {
+          "tabIndex": 0,
+          "role": "region"
+        },
+        "note": "그림 칸. + = 확대, - 축소, 0 맞추기"
+      },
+      "stage": {
+        "name": "Stage",
+        "design": true,
+        "class": "cherrie-mermaid__stage",
+        "in": "viewport"
+      },
+      "source": {
+        "name": "Source",
+        "class": "cherrie-mermaid__source",
+        "in": "body",
+        "props": {
+          "tabIndex": 0,
+          "role": "region"
+        },
+        "note": "원문 pre. 복사는 이 칸의 글자를 쓴다"
+      },
+      "caption": {
+        "name": "Caption",
+        "design": true,
+        "tag": "figcaption",
+        "class": "cherrie-mermaid__caption",
+        "in": "root"
+      },
+      "status": {
+        "name": "Status",
+        "class": "cherrie-mermaid__status",
+        "in": "root",
+        "props": {
+          "role": "status"
+        }
+      }
+    },
+    "iconSlots": [
+      {
+        "part": "copy",
+        "icon": "copy"
+      }
+    ]
+  },
+  "metadata-list": {
+    "component": "MetadataList",
+    "headless": "metadata-list",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-metadata",
+        "variants": {
+          "orientation": {
+            "horizontal": "cherrie-metadata--horizontal"
+          },
+          "columns": {
+            "2": "cherrie-metadata--columns"
+          }
+        }
+      },
+      "item": {
+        "name": "Item",
+        "design": true,
+        "class": "cherrie-metadata__item",
+        "in": "root"
+      },
+      "key": {
+        "name": "Key",
+        "design": true,
+        "tag": "dt",
+        "class": null,
+        "in": "item"
+      },
+      "detail": {
+        "name": "Detail",
+        "design": true,
+        "tag": "dd",
+        "class": null,
+        "in": "item"
+      },
+      "value": {
+        "name": "Value",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-metadata__value",
+        "in": "detail"
+      },
+      "empty": {
+        "name": "Empty",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-metadata__empty",
+        "in": "detail",
+        "note": "값이 없을 때 쓰는 자리 글자(—). aria-label 에 「없음」을 단다"
+      },
+      "copy": {
+        "name": "Copy",
+        "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-metadata__copy",
+        "in": "value",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "data-copied"
+        ],
+        "note": "data-copy 에 복사할 값, aria-label 에 이름(「주문 번호 복사」). 안의 아이콘은 헤드리스가 copy·check 로 갈아 끼운다"
+      },
+      "live": {
+        "name": "Live",
+        "class": "cherrie-sr-only",
+        "in": "root",
+        "note": "목록 바로 뒤에 헤드리스가 만드는 알림 칸"
+      }
+    },
+    "iconSlots": [
+      {
+        "part": "copy",
+        "icon": "copy"
+      },
+      {
+        "part": "copy",
+        "icon": "check"
+      }
+    ]
   },
   "mobile-menu": {
     "component": "MobileMenu",
@@ -2182,6 +3410,70 @@ export const partmap = {
       }
     ]
   },
+  "overflow-list": {
+    "component": "OverflowList",
+    "headless": "overflow-list",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-overflow",
+        "note": "data-max 로 줄에 두는 최대 개수를 준다(React 는 공급자의 max prop)"
+      },
+      "track": {
+        "name": "Track",
+        "class": "cherrie-overflow__track",
+        "in": "root"
+      },
+      "item": {
+        "name": "Item",
+        "class": "cherrie-overflow__item",
+        "in": "track",
+        "note": "바닐라는 원본 항목을 줄과 상자로 옮긴다. React 는 onCountChange 로 받은 개수만큼 Track 에, 나머지는 PanelList 에 그린다"
+      },
+      "more": {
+        "name": "More",
+        "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more",
+        "in": "track",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "aria-expanded",
+          "hidden"
+        ],
+        "note": "「+N」 단추. 글자와 이름은 코어가 채운다"
+      },
+      "panel": {
+        "name": "Panel",
+        "class": "cherrie-popover cherrie-overflow__panel",
+        "in": "root",
+        "props": {
+          "popover": "auto"
+        },
+        "states": [
+          ":popover-open"
+        ]
+      },
+      "list": {
+        "name": "PanelList",
+        "class": "cherrie-overflow__panel-list",
+        "in": "panel"
+      },
+      "measure": {
+        "name": "Measure",
+        "class": "cherrie-overflow__measure",
+        "in": "root",
+        "note": "헤드리스가 만드는 숨은 측정 상자(aria-hidden, 화면 밖)"
+      },
+      "gauge": {
+        "name": "Gauge",
+        "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more",
+        "in": "measure",
+        "note": "헤드리스가 만드는 측정 단추. 「+N」 단추와 같은 클래스에 글자 「+전체 개수」를 고정해 그 자리 폭을 잰다"
+      }
+    },
+    "iconSlots": []
+  },
   "pagination": {
     "component": "Pagination",
     "headless": "pagination",
@@ -2263,6 +3555,73 @@ export const partmap = {
         "icon": "caret-right"
       }
     ]
+  },
+  "popover": {
+    "component": "Popover",
+    "headless": "popover",
+    "parts": {
+      "anchor": {
+        "name": "Anchor",
+        "design": true,
+        "class": "cherrie-popover-anchor",
+        "note": "단추와 상자를 감싸는 기준 상자. anchor positioning 이 없는 브라우저에서 자리를 잡는다"
+      },
+      "root": {
+        "name": "Trigger",
+        "in": "anchor",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "aria-expanded"
+        ],
+        "note": "여는 단추. 모양은 Button 을 작성자가 고른다"
+      },
+      "content": {
+        "name": "Content",
+        "class": "cherrie-popover",
+        "in": "anchor",
+        "states": [
+          ":popover-open"
+        ],
+        "variants": {
+          "side": {
+            "top": "cherrie-popover--top"
+          },
+          "align": {
+            "end": "cherrie-popover--end"
+          }
+        }
+      },
+      "title": {
+        "name": "Title",
+        "design": true,
+        "tag": "h2",
+        "class": "cherrie-popover__title",
+        "in": "content"
+      },
+      "body": {
+        "name": "Body",
+        "design": true,
+        "class": "cherrie-popover__body",
+        "in": "content"
+      },
+      "footer": {
+        "name": "Footer",
+        "design": true,
+        "class": "cherrie-popover__foot",
+        "in": "content"
+      },
+      "closer": {
+        "name": "Close",
+        "in": "footer",
+        "props": {
+          "type": "button"
+        },
+        "note": "상자를 닫는 단추(초기화·적용 등). 모양은 Button 을 작성자가 고른다"
+      }
+    },
+    "iconSlots": []
   },
   "row-list": {
     "component": "RowList",
@@ -2516,40 +3875,40 @@ export const partmap = {
         ],
         "note": "좁은 손가락 화면(639.98px 이하, pointer coarse)에서 같은 목록을 여는 바닥 시트(<dialog data-cherrie=\"bottom-sheet\">). 헤드리스가 뿌리 끝에 만들어 넣고, 끌기·높이 맞춤은 바닥 시트 부품이 맡는다"
       },
-      "sheet-panel": {
+      "panel": {
         "vnode": true,
         "class": "cherrie-bottom-sheet__panel",
         "in": "sheet"
       },
-      "sheet-grabber": {
+      "grabber": {
         "vnode": true,
         "class": "cherrie-bottom-sheet__grabber",
-        "in": "sheet-panel"
+        "in": "panel"
       },
-      "sheet-head": {
+      "head": {
         "vnode": true,
         "class": "cherrie-bottom-sheet__head",
-        "in": "sheet-panel"
+        "in": "panel"
       },
       "sheet-title": {
         "vnode": true,
         "class": "cherrie-bottom-sheet__title",
-        "in": "sheet-head"
+        "in": "head"
       },
-      "sheet-close": {
+      "close": {
         "vnode": true,
         "class": "cherrie-bottom-sheet__close",
-        "in": "sheet-head"
+        "in": "head"
       },
-      "sheet-body": {
+      "body": {
         "vnode": true,
         "class": "cherrie-bottom-sheet__body",
-        "in": "sheet-panel"
+        "in": "panel"
       },
       "sheet-list": {
         "vnode": true,
         "class": "cherrie-select__sheet-list",
-        "in": "sheet-body",
+        "in": "body",
         "states": [
           "aria-activedescendant",
           "data-touch"
@@ -2562,7 +3921,7 @@ export const partmap = {
         "icon": "check"
       },
       {
-        "part": "sheet-close",
+        "part": "close",
         "icon": "x"
       }
     ]
@@ -2713,6 +4072,100 @@ export const partmap = {
         "design": true,
         "class": "cherrie-slider__scale",
         "in": "root"
+      }
+    },
+    "iconSlots": []
+  },
+  "stat": {
+    "component": "Stat",
+    "headless": "stat",
+    "parts": {
+      "group": {
+        "name": "Group",
+        "design": true,
+        "class": "cherrie-stat-group",
+        "variants": {
+          "variant": {
+            "joined": "cherrie-stat-group--joined"
+          }
+        },
+        "note": "지표 묶음. 숫자 꼴은 data-format(exact·compact)으로 정한다"
+      },
+      "item": {
+        "name": "Item",
+        "design": true,
+        "class": "cherrie-stat",
+        "in": "group",
+        "variants": {
+          "interactive": {
+            "true": "cherrie-stat--interactive"
+          }
+        }
+      },
+      "label": {
+        "name": "Label",
+        "design": true,
+        "class": "cherrie-stat__label",
+        "in": "item"
+      },
+      "value": {
+        "name": "Value",
+        "design": true,
+        "class": "cherrie-stat__value",
+        "in": "item"
+      },
+      "root": {
+        "name": "Number",
+        "tag": "span",
+        "class": "cherrie-stat__number",
+        "in": "value",
+        "note": "큰 숫자. 헤드리스가 글자를 칸으로 나눠 다시 쓴다"
+      },
+      "unit": {
+        "name": "Unit",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-stat__unit",
+        "in": "value"
+      },
+      "delta": {
+        "name": "Delta",
+        "design": true,
+        "class": "cherrie-stat__delta",
+        "in": "item",
+        "variants": {
+          "tone": {
+            "success": "cherrie-stat__delta--success",
+            "danger": "cherrie-stat__delta--danger"
+          }
+        }
+      },
+      "vs": {
+        "name": "Vs",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-stat__vs",
+        "in": "delta"
+      },
+      "spark": {
+        "name": "Spark",
+        "design": true,
+        "class": "cherrie-stat__spark",
+        "in": "item",
+        "note": "스파크라인 자리. 안에 Chart(sparkline)를 둔다"
+      },
+      "sr": {
+        "vnode": true,
+        "class": "cherrie-sr-only",
+        "in": "root"
+      },
+      "digit": {
+        "vnode": true,
+        "class": "cherrie-stat__digit",
+        "in": "root",
+        "states": [
+          "data-pop"
+        ]
       }
     },
     "iconSlots": []
@@ -3184,6 +4637,192 @@ export const partmap = {
       }
     ]
   },
+  "timer": {
+    "component": "Timer",
+    "headless": "timer",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-timer",
+        "states": [
+          "data-status",
+          "data-tone"
+        ],
+        "variants": {
+          "size": {
+            "sm": "cherrie-timer--sm"
+          },
+          "variant": {
+            "resend": "cherrie-timer-resend"
+          }
+        },
+        "note": "variant=\"resend\" 는 「N초 뒤 다시」 꼴(다시 보내기 단추 옆 작은 초 글자)"
+      },
+      "display": {
+        "name": "Display",
+        "class": "cherrie-timer__display",
+        "in": "root",
+        "props": {
+          "role": "timer"
+        },
+        "note": "시간 글자. data-format=\"seconds\" 면 남은 초 수만"
+      },
+      "actions": {
+        "name": "Actions",
+        "design": true,
+        "class": "cherrie-timer__actions",
+        "in": "root"
+      },
+      "action": {
+        "name": "Action",
+        "class": null,
+        "in": "actions",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "aria-pressed",
+          ":disabled"
+        ],
+        "note": "data-timer-action 에 toggle·reset·restart. 모양은 Button 을 작성자가 고른다"
+      },
+      "when": {
+        "name": "When",
+        "tag": "span",
+        "class": null,
+        "in": "action",
+        "states": [
+          "[hidden]"
+        ],
+        "variants": {
+          "variant": {
+            "count": "cherrie-timer-resend__count"
+          }
+        },
+        "note": "data-timer-when 의 상태(idle running paused ended)일 때만 보인다. variant=\"count\" 는 「N초 뒤 다시」의 초 글자 줄"
+      },
+      "live": {
+        "name": "Live",
+        "class": "cherrie-sr-only",
+        "in": "root",
+        "note": "끝나면 알리는 칸. 헤드리스가 뿌리 끝에 만든다"
+      }
+    },
+    "iconSlots": []
+  },
+  "timestamp": {
+    "component": "Timestamp",
+    "headless": "timestamp",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-timestamp",
+        "states": [
+          "data-swap"
+        ],
+        "variants": {
+          "size": {
+            "body": "cherrie-timestamp--body"
+          }
+        },
+        "note": "datetime 에 ISO 시각, data-style 에 꼴(relative·short·datetime·full·time·long). 글자는 헤드리스가 쓴다"
+      }
+    },
+    "iconSlots": []
+  },
+  "toast": {
+    "component": "Toast",
+    "headless": "toast",
+    "parts": {
+      "root": {
+        "name": "Region",
+        "class": "cherrie-toast-region",
+        "note": "알림 영역. 문서에 하나 둔다"
+      },
+      "trigger": {
+        "name": "Trigger",
+        "props": {
+          "type": "button"
+        },
+        "note": "data-cherrie-toast(JSON)로 띄우는 단추. 문서 어디에 있어도 된다. 모양은 Button 을 작성자가 고른다"
+      },
+      "status": {
+        "name": "StatusList",
+        "class": "cherrie-toast-region__list",
+        "in": "root",
+        "note": "헤드리스가 만드는 알림 낭독 칸(role=status)"
+      },
+      "alert": {
+        "name": "AlertList",
+        "class": "cherrie-toast-region__list",
+        "in": "root",
+        "note": "헤드리스가 만드는 오류 낭독 칸(role=alert)"
+      },
+      "toast": {
+        "vnode": true,
+        "class": "cherrie-toast",
+        "in": "status",
+        "states": [
+          "data-closing"
+        ],
+        "variants": {
+          "tone": {
+            "success": "cherrie-toast--success",
+            "danger": "cherrie-toast--danger",
+            "warning": "cherrie-toast--warning",
+            "info": "cherrie-toast--info"
+          }
+        }
+      },
+      "body": {
+        "vnode": true,
+        "class": "cherrie-toast__body",
+        "in": "toast"
+      },
+      "title": {
+        "vnode": true,
+        "class": "cherrie-toast__title",
+        "in": "body"
+      },
+      "text": {
+        "vnode": true,
+        "class": "cherrie-toast__text",
+        "in": "body"
+      },
+      "action": {
+        "vnode": true,
+        "class": "cherrie-toast__action",
+        "in": "body"
+      },
+      "close": {
+        "vnode": true,
+        "class": "cherrie-toast__close",
+        "in": "toast"
+      }
+    },
+    "iconSlots": [
+      {
+        "part": "toast",
+        "icon": "check-circle"
+      },
+      {
+        "part": "toast",
+        "icon": "warning-circle"
+      },
+      {
+        "part": "toast",
+        "icon": "warning"
+      },
+      {
+        "part": "toast",
+        "icon": "info"
+      },
+      {
+        "part": "close",
+        "icon": "x"
+      }
+    ]
+  },
   "toggle-button": {
     "component": "ToggleButton",
     "headless": "toggle-button",
@@ -3355,6 +4994,43 @@ export const partmap = {
         "note": "접힌 칸의 아이콘(data-icon). 앱이 쓰는 아이콘을 아이콘 등록부에 더한다"
       }
     ]
+  },
+  "tooltip": {
+    "component": "Tooltip",
+    "headless": "tooltip",
+    "parts": {
+      "root": {
+        "name": "Anchor",
+        "class": "cherrie-tooltip-anchor",
+        "states": [
+          "data-dismissed"
+        ],
+        "note": "단추와 말풍선을 감싸는 기준 상자"
+      },
+      "trigger": {
+        "name": "Trigger",
+        "in": "root",
+        "props": {
+          "type": "button"
+        },
+        "note": "말풍선이 설명하는 단추. 모양은 Button 을 작성자가 고른다"
+      },
+      "tip": {
+        "name": "Content",
+        "tag": "span",
+        "class": "cherrie-tooltip",
+        "in": "root",
+        "states": [
+          ":hover",
+          ":focus-within",
+          "data-open",
+          "data-side",
+          "data-align"
+        ],
+        "note": "놓인 쪽은 data-side(top·bottom)·data-align(start·center·end)이 정한다. 값은 공급자 prop side·align 으로 준다(헤드리스가 말풍선에 적고 디자인 CSS 가 읽는다)"
+      }
+    },
+    "iconSlots": []
   },
   "top-nav": {
     "component": "TopNav",
@@ -5203,6 +6879,7 @@ export const staticPartmap = {
         "name": "Wrap",
         "tag": "div",
         "class": "cherrie-table-wrap",
+        "behavior": "overflow",
         "variants": {
           "scroll": {
             "true": "cherrie-table-wrap--scroll"
@@ -5210,7 +6887,8 @@ export const staticPartmap = {
           "stack": {
             "true": "cherrie-table-wrap--stack"
           }
-        }
+        },
+        "note": "가로로 넘치면 헤드리스 넘침 명세(overflow)가 data-overflow-start·end(세로 스크롤 상자는 bottom)를 단다. 바닐라에서는 00-core 의 넘침 감시가 단다"
       },
       "head": {
         "name": "Head",

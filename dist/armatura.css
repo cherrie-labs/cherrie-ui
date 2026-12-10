@@ -1452,7 +1452,9 @@ a.cherrie-avatar { text-decoration: none; }
   --_bg: var(--cherrie-info-soft); --_ink: var(--cherrie-info-text); --_mark: var(--cherrie-info); --_hover: var(--cherrie-surface-hover);
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; column-gap: var(--cherrie-space-12);
   padding: var(--cherrie-space-8) var(--cherrie-space-16); background: var(--_bg); color: var(--cherrie-text); border-bottom: 1px solid var(--cherrie-border);
-  animation: cherrie-banner-in var(--cherrie-duration-slow) var(--cherrie-ease-smooth-out) both;
+  /* backwards: 들어온 뒤에는 애니메이션 값을 붙들지 않는다. both 면 끝난 뒤에도 filter: blur(0px) 가 남아 띠 전체가 필터 층으로 그려지고,
+     아이콘 가장자리 화소가 그린 시점에 따라 달라진다 */
+  animation: cherrie-banner-in var(--cherrie-duration-slow) var(--cherrie-ease-smooth-out) backwards;
 }
 .cherrie-banner[hidden] { display: none; }
 .cherrie-banner__icon { width: var(--cherrie-icon-md); height: var(--cherrie-icon-md); color: var(--_mark); }
@@ -2536,6 +2538,8 @@ a .cherrie-code { text-decoration: inherit; }
 .cherrie-copy__icon > svg:last-child { opacity: 0; scale: var(--cherrie-scale-large); color: var(--cherrie-success-text); }
 .cherrie-copy[data-copied] .cherrie-copy__icon > svg:first-child { opacity: 0; scale: var(--cherrie-scale-large); }
 .cherrie-copy[data-copied] .cherrie-copy__icon > svg:last-child { opacity: 1; scale: 1; }
+/* 아직 띄운 적 없는 말풍선(popover 속성이 붙기 전)은 자리를 차지하지 않는다. 빈 칸으로 남으면 .cherrie-copy-text 의 gap 이 단추 뒤에 한 번 더 붙는다 */
+.cherrie-copy__bubble:not([popover]) { display: none; }
 /* 말풍선: 최상위 층(popover)에 떠서 표 상자·스크롤 영역에 잘리지 않는다. 단추 위, 자리가 없으면 아래 */
 .cherrie-copy__bubble[popover] {
   position: fixed; inset: auto; margin: 0; position-area: block-start; margin-block: var(--cherrie-space-4); position-try-fallbacks: flip-block;
@@ -3999,7 +4003,7 @@ a.cherrie-list__row:active, button.cherrie-list__row:active, .cherrie-list__row[
 .cherrie-metadata--horizontal.cherrie-metadata--columns { grid-template-columns: repeat(2, var(--_key-width, fit-content(40%)) minmax(0, 1fr)); }
 .cherrie-metadata--horizontal.cherrie-metadata--columns .cherrie-metadata__item { grid-column: span 2; }
 .cherrie-metadata--columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.cherrie-metadata__copy[data-copied="true"] { color: var(--cherrie-success-text); }
+.cherrie-metadata__copy[data-copied] { color: var(--cherrie-success-text); }
 @media (max-width: 479.98px) { .cherrie-metadata--columns { grid-template-columns: minmax(0, 1fr); } }
 /* 좁은 목록(360px 미만)에서는 라벨을 값 위로 쌓는다 */
 @container (max-width: 359.98px) {
@@ -6177,8 +6181,10 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
 .cherrie-timer[data-tone="danger"] .cherrie-timer__display { color: var(--cherrie-danger-text); }
 
 /* 「N초 뒤 다시」 작은 변형 */
-.cherrie-timer-resend { display: inline-flex; align-items: center; gap: var(--cherrie-space-8); }
+.cherrie-timer-resend { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: var(--cherrie-space-8); }
 .cherrie-timer-resend__count { font: 500 var(--cherrie-type-body-sm-size)/var(--cherrie-type-body-sm-line) var(--cherrie-font-sans); font-variant-numeric: tabular-nums; color: var(--cherrie-text-2); }
+/* 생성 부품(Timer.Root variant="resend")은 cherrie-timer 와 함께 붙고, 초 글자 칸이 Timer.Display(cherrie-timer__display)다. 작은 줄 글자를 그대로 따르게 한다 */
+.cherrie-timer-resend .cherrie-timer-resend__count .cherrie-timer__display { font: inherit; letter-spacing: inherit; color: inherit; }
 
 /* ── timestamp.css ── */
 /* Timestamp */
@@ -6195,6 +6201,8 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
 .cherrie-toast-region {
   --cherrie-toast-offset-bottom: var(--cherrie-space-24);
   position: fixed; z-index: var(--cherrie-z-toast); right: var(--cherrie-space-24); bottom: calc(var(--cherrie-toast-offset-bottom) + var(--_toast-lift, 0px)); display: grid; gap: var(--cherrie-space-8); width: min(380px, calc(100% - var(--cherrie-space-32))); }
+/* 헤드리스는 영역을 popover="manual" 로 맨 위 층(모달 위)에 띄운다. 브라우저 기본 popover 모양(가운데·테두리·바탕)을 지운다. 좁은 화면의 left 가 이기도록 :where 로 특이도를 낮춘다 */
+.cherrie-toast-region:where([popover]) { top: auto; left: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
 .cherrie-toast-region__list { display: grid; gap: var(--cherrie-space-8); }
 .cherrie-toast-region > :empty { display: none; }
 .cherrie-toast {
@@ -6330,13 +6338,14 @@ html:has(.cherrie-overlay--drawer[open]:not([data-closing]), .cherrie-bottom-she
 .cherrie-tooltip-anchor[data-dismissed] > .cherrie-tooltip,
 .cherrie-tooltip-anchor[data-dismissed]:focus-within > .cherrie-tooltip { opacity: 0; scale: var(--cherrie-scale-small); transition: opacity 50ms var(--cherrie-ease-out), scale 50ms var(--cherrie-ease-out); }
 @media (hover: hover) { .cherrie-tooltip-anchor[data-dismissed]:hover > .cherrie-tooltip { opacity: 0; scale: var(--cherrie-scale-small); transition: opacity 50ms var(--cherrie-ease-out), scale 50ms var(--cherrie-ease-out); } }
-.cherrie-tooltip--bottom { bottom: auto; top: calc(100% + var(--cherrie-space-8)); transform-origin: 50% 0; }
+/* 놓인 쪽은 상태 사전대로 data-side(top·bottom)·data-align(start·center·end)이 정한다(기본 top·center). 0.2 에서 클래스 변형 --bottom·--start·--end 를 대신한다 */
+.cherrie-tooltip[data-side="bottom"] { bottom: auto; top: calc(100% + var(--cherrie-space-8)); transform-origin: 50% 0; }
 /* 줄 맨 앞 아이콘의 말풍선: 가운데 대신 고정점의 왼쪽 끝에 맞춘다. 가운데로 두면 쪽 여백(16)보다 넓은 말풍선의 왼쪽이 화면 밖으로 나간다 */
-.cherrie-tooltip--start { left: 0; translate: none; transform-origin: 0 100%; }
-.cherrie-tooltip--start.cherrie-tooltip--bottom { transform-origin: 0 0; }
+.cherrie-tooltip[data-align="start"] { left: 0; translate: none; transform-origin: 0 100%; }
+.cherrie-tooltip[data-align="start"][data-side="bottom"] { transform-origin: 0 0; }
 /* 줄 맨 끝 아이콘(막대 오른쪽 끝 단추)의 말풍선: 앵커의 오른쪽 끝에 맞춘다. 가운데로 두면 쪽 여백(16px)보다 넓은 말풍선의 오른쪽이 화면 밖으로 나가 가로 스크롤이 생긴다 */
-.cherrie-tooltip--end { left: auto; right: 0; translate: none; transform-origin: 100% 100%; }
-.cherrie-tooltip--end.cherrie-tooltip--bottom { transform-origin: 100% 0; }
+.cherrie-tooltip[data-align="end"] { left: auto; right: 0; translate: none; transform-origin: 100% 100%; }
+.cherrie-tooltip[data-align="end"][data-side="bottom"] { transform-origin: 100% 0; }
 .cherrie-kbd { display: inline-block; min-width: 18px; padding: 0 4px; border: 1px solid var(--cherrie-border-strong); border-radius: var(--cherrie-radius-xs); background: var(--cherrie-surface-sunken); font: var(--cherrie-type-overline); color: var(--cherrie-text-2); text-align: center; }
 .cherrie-tooltip .cherrie-kbd { background: transparent; border-color: currentColor; color: inherit; opacity: 0.8; }
 

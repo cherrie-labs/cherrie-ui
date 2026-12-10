@@ -17,13 +17,13 @@ SliderRoot.displayName = "Slider.Root";
 
 /** 디자인만의 부위(div) */
 const SliderHeader = React.forwardRef(function SliderHeader({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-slider__head", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-slider__head", className) }, children);
 });
 SliderHeader.displayName = "Slider.Header";
 
 /** 디자인만의 부위(label) */
 const SliderLabel = React.forwardRef(function SliderLabel({ as, className, children, ...props }, ref) {
-  return h(as || "label", { ...props, ref, className: cx("cherrie-slider__label", className) }, children);
+  return h(as || "label", { ...((as || "label") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-slider__label", className) }, children);
 });
 SliderLabel.displayName = "Slider.Label";
 
@@ -41,7 +41,7 @@ SliderInput.displayName = "Slider.Input";
 
 /** 디자인만의 부위(div) */
 const SliderScale = React.forwardRef(function SliderScale({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-slider__scale", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-slider__scale", className) }, children);
 });
 SliderScale.displayName = "Slider.Scale";
 

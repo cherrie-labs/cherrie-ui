@@ -1,0 +1,19 @@
+{
+  "component": "ChatPanel",
+  "headless": "chat-panel",
+  "parts": {
+    "root": { "name": "Root", "tag": "section", "class": "cherrie-chat-panel", "props": { "role": "dialog", "aria-modal": "false" }, "states": ["data-closing"],
+      "note": "모달이 아니다. Esc 는 창 안에 초점이 있을 때만 닫는다" },
+    "launcher": { "name": "Launcher", "class": "cherrie-chat-launcher", "props": { "type": "button" }, "note": "aria-controls 로 창 id 를 가리킨다. 열림은 aria-expanded" },
+    "head": { "name": "Head", "design": true, "tag": "header", "class": "cherrie-chat-panel__head", "in": "root" },
+    "title": { "name": "Title", "design": true, "tag": "h2", "class": "cherrie-chat-panel__title", "in": "head" },
+    "sub": { "name": "Sub", "design": true, "tag": "span", "class": "cherrie-chat-panel__sub", "in": "title" },
+    "close": { "name": "Close", "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon", "in": "head", "props": { "type": "button" }, "note": "data-cherrie-close 를 단다" },
+    "suggest": { "name": "Suggest", "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm", "props": { "type": "button" }, "note": "data-chat-suggest(값이 없으면 단추 글자)를 쓰는 칸에 넣고 보낸다. 대화 목록의 Suggestions 안에 둔다" },
+    "foot": { "name": "Foot", "design": true, "class": "cherrie-chat-panel__foot", "in": "root" },
+    "input": { "name": "Input", "class": null, "note": "안의 Composer 쓰는 칸. 열 때 첫 초점" },
+    "composer": { "name": "Composer", "class": null, "note": "안의 Composer form. 제안 단추가 보낸다" },
+    "list": { "name": "List", "class": null, "note": "안의 Chat 목록(role=log). 열 때 끝으로 넘긴다" }
+  },
+  "iconSlots": []
+}

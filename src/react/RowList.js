@@ -17,13 +17,13 @@ RowListRoot.displayName = "RowList.Root";
 
 /** 디자인만의 부위(p) */
 const RowListHead = React.forwardRef(function RowListHead({ as, className, children, ...props }, ref) {
-  return h(as || "p", { ...props, ref, className: cx("cherrie-row-list__head", className) }, children);
+  return h(as || "p", { ...((as || "p") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-row-list__head", className) }, children);
 });
 RowListHead.displayName = "RowList.Head";
 
 /** 디자인만의 부위(ul) */
 const RowListRows = React.forwardRef(function RowListRows({ as, className, children, ...props }, ref) {
-  return h(as || "ul", { ...props, ref, className: cx("cherrie-row-list__rows", className) }, children);
+  return h(as || "ul", { ...((as || "ul") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-row-list__rows", className) }, children);
 });
 RowListRows.displayName = "RowList.Rows";
 
@@ -35,19 +35,19 @@ RowListRow.displayName = "RowList.Row";
 
 /** 디자인만의 부위(span) */
 const RowListMark = React.forwardRef(function RowListMark({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-row-list__mark", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-row-list__mark", className) }, children);
 });
 RowListMark.displayName = "RowList.Mark";
 
 /** 디자인만의 부위(span) */
 const RowListTitle = React.forwardRef(function RowListTitle({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-row-list__title", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-row-list__title", className) }, children);
 });
 RowListTitle.displayName = "RowList.Title";
 
 /** 디자인만의 부위(span) */
 const RowListCell = React.forwardRef(function RowListCell({ as, className, children, align, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-row-list__cell", {"end":"cherrie-row-list__cell--end"}[align], className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-row-list__cell", {"end":"cherrie-row-list__cell--end"}[align], className) }, children);
 });
 RowListCell.displayName = "RowList.Cell";
 

@@ -37,6 +37,8 @@ export async function build() {
   names.push('magnifying-glass', 'gear', 'house', 'plus', 'link-simple', 'palette', 'sun', 'moon', 'sign-out');
   // Toolbar 시범 쪽의 칸 아이콘
   names.push('image', 'arrow-u-up-left', 'arrow-u-up-right');
+  // 7단계 묶음 B(float) 시범 쪽
+  names.push('funnel', 'sparkle', 'warning', 'wifi-slash', 'info', 'check-circle', 'plus', 'magnifying-glass', 'question', 'export');
   // 7단계 묶음 D(탐색·쪽 틀)
   names.push('caret-left', 'archive', 'check-square', 'folder', 'list', 'chat-circle', 'user', 'chart-bar');
   names.push(...INPUT_DEMO_ICONS.filter(n => !names.includes(n))); // 입력 부품 묶음(0.2 7단계 input)의 쪽이 쓰는 아이콘
@@ -48,6 +50,15 @@ export async function build() {
       const file = path.join(root, 'vendor/phosphor', w, `${n}.svg`);
       if (w === 'fill' && !fills.includes(n) && !(await fs.stat(file).catch(() => null))) continue;
       const svg = await fs.readFile(file, 'utf8');
+      icons[n][w] = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+    }
+  }
+  // data 묶음(7단계): Timer 의 재생·멈춤(채움 굵기)·재설정, Stat 의 증감 화살표
+  // 대화 묶음: 도우미 아바타(채움), 붙이기 단추
+  for (const n of ['play', 'pause', 'arrow-counter-clockwise', 'arrow-up', 'arrow-down', 'sparkle', 'paperclip', 'image']) {
+    icons[n] = {};
+    for (const w of ['regular', 'bold', 'fill']) {
+      const svg = await fs.readFile(path.join(root, 'vendor/phosphor', w, `${n}.svg`), 'utf8');
       icons[n][w] = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
     }
   }

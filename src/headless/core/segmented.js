@@ -1,6 +1,6 @@
 /* Segmented — 고른 칸으로 알약(thumb)이 미끄러지는 라디오 묶음. DOM 을 모른다.
    고르기·키보드·폼 값은 실제 radio input 이 맡는다(브라우저가 원천). 코어는 고른 칸이 바뀌면 알리고,
-   알약 자리를 재 달라는 효과(measure)를 낸다. 칸 크기가 바뀌거나 글꼴이 들어오면 다시 잰다(observe-resize).
+   알약 자리를 재 달라는 효과(measure-into)를 낸다. 칸 크기가 바뀌거나 글꼴이 들어오면 다시 잰다(observe-resize).
    처음 자리는 움직임 없이 잡고, 조금 뒤 data-ready 를 달아 그다음 변화부터 미끄러지게 한다.
    부위: 뿌리(role=radiogroup), 칸(label), 입력(input[type=radio]), 알약(data-cherrie-part="thumb", 없으면 만들어 넣는다). */
 

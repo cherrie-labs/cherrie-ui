@@ -106,6 +106,21 @@ export function typeahead(buffer, ch, labels, current, fx, o = {}) {
 /* ── 3. 목록 상자 그리기 ──────────────────────────────────── */
 
 /**
+ * 원본 <option> 에서 읽은 항목(연결 층의 sourceOption)이나 setOptions·setItems 로 받은 항목을 목록 상자의 항목으로 고른다.
+ * Combobox·MultiSelect 가 같이 쓴다. 글자 칸은 글자로, 꺼짐·고름은 참거짓으로 맞춘다
+ * @param {unknown} raw
+ * @returns {ListOption & { selected: boolean }}
+ */
+export function toOption(raw) {
+  const r = /** @type {Record<string, unknown>} */ (raw);
+  return {
+    value: String(r.value ?? ""), label: String(r.label ?? ""),
+    icon: /** @type {string} */ (r.icon || ""), meta: /** @type {string} */ (r.meta || ""), group: /** @type {string} */ (r.group || ""),
+    disabled: !!r.disabled, selected: !!r.selected
+  };
+}
+
+/**
  * @typedef {{ value: string, label: string, icon?: string, meta?: string, group?: string, disabled?: boolean }} ListOption
  * @typedef {{
  *   listId: string,

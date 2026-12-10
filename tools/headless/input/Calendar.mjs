@@ -4,7 +4,7 @@
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
 import { calendar } from '../../../src/headless/core/index.js';
-import { calInit, calLive } from '../../../src/headless/core/calendar.js';
+import { calInit, calLive, calPatch } from '../../../src/headless/core/calendar.js';
 import { firstToday, toISO } from '../../../src/headless/core/date.js';
 
 export const script = 'calendar.js';
@@ -18,7 +18,9 @@ const day = (root, iso) => `${root} button[data-date="${iso}"]`;
 const R = '#cal-range';
 const B = '#cal-book';
 // 달을 넘기면 이전 판(나가는 판)이 움직임이 끝날 때까지 남는다. 두 쪽 모두 사라진 뒤에 견준다
-const FLIP = { wait: 700 };
+// 달 넘김: 나가는 판(옛 .cherrie-calendar__ghost, 헤드리스 data-cherrie-part="ghost")이 움직임 뒤에 지워질 때까지 기다린다.
+// 옛 스크립트는 animationend 나 600ms 타이머로 지우므로, 부하로 쪽의 타이머가 밀리면 700ms 기다림만으로는 남은 판을 관찰한다
+export const FLIP = { wait: 700, gone: '.cherrie-calendar__ghost, [data-cherrie-part="ghost"]' };
 const TWO = '[data-months="2"][data-cherrie="calendar"]';
 
 /** @param {{ click: Function, press: Function, focus: Function, type: Function, fill: Function, exitWait: object }} h */
@@ -90,6 +92,65 @@ export function coreTests({ test }) {
     const withValue = calLive(calInit({ today: '2026-01-31', value: '2026-01-10' }, 'u'), '2026-02-01');
     assert.equal(withValue.focus, '2026-01-10');
     assert.equal(calLive(live, '2026-02-01'), live);
+  });
+  test('Calendar: 붙은 뒤 오늘·범위(min·max)가 바뀌면 아직 처음 자리인 Tab 날·보는 달을 다시 잡는다(한국 0시 30분: 첫 그림은 UTC 전날)', () => {
+    // 첫 그림은 오늘·max 가 UTC 날짜(12월 10일). 붙으면 기기의 오늘(11일)이 되고, 그 뒤 예시가 max 를 11일로 바꾼다
+    let c = calInit({ today: '2026-12-10', max: '2026-12-10', mode: 'range' }, 'u');
+    assert.equal(c.focus, '2026-12-10');
+    c = calLive(c, '2026-12-11');
+    assert.equal(c.focus, '2026-12-10', 'max 가 아직 전날이면 그 날에 머문다');
+    c = calPatch(c, { max: '2026-12-11' });
+    assert.equal(c.focus, '2026-12-11', 'max 가 기기의 오늘로 바뀌면 Tab 날도 오늘로');
+    assert.deepEqual([c.vy, c.vm], [2026, 11]);
+    // 오늘만 바뀌어도(data-today·now) 같다. 첫 그림 뒤 한 번만이 아니라 처음 자리인 동안 계속 따른다
+    const live = calLive(calInit({ today: '2026-12-31' }, 'u'), '2026-12-31');
+    assert.equal(calPatch(live, { today: '2027-01-01' }).focus, '2027-01-01');
+    assert.equal(calLive(live, '2027-01-01').focus, '2027-01-01');
+    // 사람이 옮긴 Tab 날·고른 값·시작 달은 범위가 바뀌어도 그대로
+    const moved = { ...calInit({ today: '2026-12-10', max: '2026-12-31' }, 'u'), focus: '2026-12-03' };
+    assert.equal(calPatch(moved, { max: '2026-12-30' }).focus, '2026-12-03');
+    assert.equal(calPatch(calInit({ today: '2026-12-10', value: '2026-11-02' }, 'u'), { today: '2026-12-11' }).focus, '2026-11-02');
+    assert.equal(calPatch(calInit({ today: '2026-12-10', month: '2026-08' }, 'u'), { today: '2026-12-11' }).focus, '2026-08-01');
+  });
+  test('Calendar: 오늘·범위가 바뀌어도 사람·API 가 옮긴 보는 달, 값이 있는 달력의 보는 달, 날 판이 아닐 때의 보는 달은 그대로', () => {
+    const cal = m => m.getState().cal;
+    // setView 로 옮긴 보는 달은 min 이 바뀌어도 그대로다. Tab 날만 새 범위로 다시 잡는다
+    const a = make({ today: '2026-12-11' });
+    a.connect();
+    a.api.setView(2027, 3);
+    a.api.setOptions({ min: '2026-12-15' });
+    assert.deepEqual([cal(a).vy, cal(a).vm], [2027, 2], 'setView 로 옮긴 2027년 3월에 머문다');
+    assert.equal(cal(a).focus, '2026-12-15');
+    // 값이 있으면 보는 달도 Tab 날도 옮기지 않는다(옛 스크립트와 같다)
+    const b = make({ today: '2026-12-11', value: '2026-10-15' });
+    b.connect();
+    b.api.setOptions({ min: '2026-11-01' });
+    assert.deepEqual([cal(b).vy, cal(b).vm, cal(b).focus], [2026, 9, '2026-10-15'], '값의 달(10월)에 머문다');
+    // 달·연 고르기 판을 보는 동안 오늘이 바뀌면 숨은 보는 달을 옮기지 않는다
+    const c = { ...calLive(calInit({ today: '2026-12-31' }, 'u'), '2026-12-31'), view: /** @type {'months'} */ ('months') };
+    const n = calPatch(c, { today: '2027-01-01' });
+    assert.deepEqual([n.vy, n.vm, n.view], [2026, 11, 'months']);
+  });
+  test('Calendar: 붙은 뒤 today 속성을 떼면 오늘은 기기 시간대의 날(한국 0시 30분이면 UTC 전날이 아니라 그날)', () => {
+    // 이 시험만 Node 의 시간대를 서울로, 시계를 한국 2026-12-11 0시 30분(UTC 12-10 15:30)으로 둔다
+    const tz0 = process.env.TZ, RealDate = globalThis.Date;
+    const at = RealDate.UTC(2026, 11, 10, 15, 30);
+    process.env.TZ = 'Asia/Seoul';
+    globalThis.Date = /** @type {DateConstructor} */ (/** @type {unknown} */ (class extends RealDate {
+      /** @param {...any} a */
+      constructor(...a) { if (a.length) super(...a); else super(at); }
+      static now() { return at; }
+    }));
+    try {
+      const m = make({ today: '2026-12-01' });
+      m.connect();
+      m.send({ type: '$options', options: { today: '' } });
+      assert.equal(m.getState().cal.today, '2026-12-11');
+      assert.equal(btn(m, '2026-12-11').attrs['aria-current'], 'date');
+    } finally {
+      globalThis.Date = RealDate;
+      if (tz0 === undefined) delete process.env.TZ; else process.env.TZ = tz0;
+    }
   });
   test('Calendar: 처음 그림 — 보는 판·달 수, 6주 42칸, 고름은 aria-selected, 오늘은 붙은 뒤에 aria-current="date"', () => {
     const m = make({ value: '2026-10-17' });

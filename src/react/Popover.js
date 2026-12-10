@@ -1,0 +1,69 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/popover.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { popover as spec } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
+import { describe, createDecorator } from "../design/decorate.js";
+import { cx, icon } from "./shared.js";
+
+const h = React.createElement;
+// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
+const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "Popover" });
+
+/** 디자인만의 부위(div). 단추와 상자를 감싸는 기준 상자. anchor positioning 이 없는 브라우저에서 자리를 잡는다 */
+const PopoverAnchor = React.forwardRef(function PopoverAnchor({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-popover-anchor", className) }, children);
+});
+PopoverAnchor.displayName = "Popover.Anchor";
+
+/** 헤드리스 부위 root. 여는 단추. 모양은 Button 을 작성자가 고른다 */
+const PopoverTrigger = React.forwardRef(function PopoverTrigger({ className, children, ...props }, ref) {
+  return h(H.Root, { "type": "button", ...props, ref, className: cx(className) }, children);
+});
+PopoverTrigger.displayName = "Popover.Trigger";
+
+/** 헤드리스 부위 content */
+const PopoverContent = React.forwardRef(function PopoverContent({ className, children, side, align, ...props }, ref) {
+  return h(H.Content, { ...props, ref, className: cx("cherrie-popover", {"top":"cherrie-popover--top"}[side], {"end":"cherrie-popover--end"}[align], className) }, children);
+});
+PopoverContent.displayName = "Popover.Content";
+
+/** 디자인만의 부위(h2) */
+const PopoverTitle = React.forwardRef(function PopoverTitle({ as, className, children, ...props }, ref) {
+  return h(as || "h2", { ...((as || "h2") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-popover__title", className) }, children);
+});
+PopoverTitle.displayName = "Popover.Title";
+
+/** 디자인만의 부위(div) */
+const PopoverBody = React.forwardRef(function PopoverBody({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-popover__body", className) }, children);
+});
+PopoverBody.displayName = "Popover.Body";
+
+/** 디자인만의 부위(div) */
+const PopoverFooter = React.forwardRef(function PopoverFooter({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-popover__foot", className) }, children);
+});
+PopoverFooter.displayName = "Popover.Footer";
+
+/** 헤드리스 부위 closer. 상자를 닫는 단추(초기화·적용 등). 모양은 Button 을 작성자가 고른다 */
+const PopoverClose = React.forwardRef(function PopoverClose({ className, children, ...props }, ref) {
+  return h(H.Closer, { "type": "button", ...props, ref, className: cx(className) }, children);
+});
+PopoverClose.displayName = "Popover.Close";
+
+/** 공급자. DOM 을 그리지 않는다. 옵션(popover, tabindex)·제어 값(open)·on<사건> 을 prop 으로 받는다 */
+export function Popover(props) {
+  return h(H, props);
+}
+// 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
+Object.assign(Popover, {
+  Anchor: PopoverAnchor,
+  Trigger: PopoverTrigger,
+  Content: PopoverContent,
+  Title: PopoverTitle,
+  Body: PopoverBody,
+  Footer: PopoverFooter,
+  Close: PopoverClose,
+  useApi: H.useApi,
+  Headless: H
+});

@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Tooltip
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 3개 · 아이콘 3개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 8.1KB · JS 약 4.7KB다(전체 압축판은 CSS 42.2KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 3개 · 아이콘 3개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 8.1KB · JS 약 4.7KB다(전체 압축판은 CSS 42.3KB · JS 118.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/cluster.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/kbd.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tooltip.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -145,13 +145,13 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Tooltip
 ```html
 <span class="cherrie-tooltip-anchor" data-cherrie="tooltip">
   <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="검색" aria-describedby="tip-search"><svg …/></button>
-  <span class="cherrie-tooltip cherrie-tooltip--bottom" id="tip-search" role="tooltip">검색 <kbd class="cherrie-kbd">K</kbd></span>
+  <span class="cherrie-tooltip" data-side="bottom" id="tip-search" role="tooltip">검색 <kbd class="cherrie-kbd">K</kbd></span>
 </span>
 ```
 
-- 기본은 앵커 위쪽에 뜬다. 아래쪽은 `cherrie-tooltip--bottom`.
-- 줄 맨 앞 아이콘의 말풍선은 `cherrie-tooltip--start`를 더해 앵커의 왼쪽 끝에 맞춘다. 가운데로 두면 쪽 여백(16px)보다 넓은 말풍선의 왼쪽이 화면 밖으로 나간다. 아이콘 단추에 `cherrie-flush-start`를 달면(`Button`) 앵커의 왼쪽 끝이 아이콘의 왼쪽 끝이라, 말풍선도 위 글과 같은 시작선에서 시작한다.
-- 줄 맨 끝 아이콘(막대 오른쪽 끝 단추)의 말풍선은 `cherrie-tooltip--end`를 더해 앵커의 오른쪽 끝에 맞춘다. 가운데로 두면 390px에서 말풍선 오른쪽이 화면 밖으로 나가 가로 스크롤이 생긴다.
+- 기본은 앵커 위쪽에 뜬다. 아래쪽은 말풍선에 `data-side="bottom"`을 단다.
+- 줄 맨 앞 아이콘의 말풍선은 `data-align="start"`를 달아 앵커의 왼쪽 끝에 맞춘다. 가운데로 두면 쪽 여백(16px)보다 넓은 말풍선의 왼쪽이 화면 밖으로 나간다. 아이콘 단추에 `cherrie-flush-start`를 달면(`Button`) 앵커의 왼쪽 끝이 아이콘의 왼쪽 끝이라, 말풍선도 위 글과 같은 시작선에서 시작한다.
+- 줄 맨 끝 아이콘(막대 오른쪽 끝 단추)의 말풍선은 `data-align="end"`를 달아 앵커의 오른쪽 끝에 맞춘다. 가운데로 두면 390px에서 말풍선 오른쪽이 화면 밖으로 나가 가로 스크롤이 생긴다.
 - 앵커에 마우스를 올리거나 포커스가 들어오면 CSS가 `duration-micro`(80ms) 기다린 뒤 보인다. 소비자가 켜야 할 때는 `data-open`을 단다.
 - 단축키는 `cherrie-kbd`로 감싼다.
 - 최대 폭은 240px이고, 한두 줄 안에서 끝낸다.
@@ -168,11 +168,11 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Tooltip
 <div class="cherrie-cluster cherrie-cluster--32">
   <span class="cherrie-tooltip-anchor" data-cherrie="tooltip">
     <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-flush-start" aria-label="새 프로젝트"><i class="cherrie-icon" data-icon="plus"></i></button>
-    <span class="cherrie-tooltip cherrie-tooltip--start">새 프로젝트</span>
+    <span class="cherrie-tooltip" data-align="start">새 프로젝트</span>
   </span>
   <span class="cherrie-tooltip-anchor" data-cherrie="tooltip">
     <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="검색"><i class="cherrie-icon" data-icon="magnifying-glass"></i></button>
-    <span class="cherrie-tooltip cherrie-tooltip--bottom">검색 <kbd class="cherrie-kbd">K</kbd></span>
+    <span class="cherrie-tooltip" data-side="bottom">검색 <kbd class="cherrie-kbd">K</kbd></span>
   </span>
   <span class="cherrie-tooltip-anchor" data-cherrie="tooltip">
     <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="도움말"><i class="cherrie-icon" data-icon="question"></i></button>
@@ -196,7 +196,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Tooltip
 - 짧은 이름 한 줄. 문장 부호 없이 쓴다.
 - 앵커에 `data-cherrie="tooltip"`을 달면 스크립트가 툴팁 `id`·`role="tooltip"`과 단추의 `aria-describedby` 연결을 보장한다.
 - 아이콘 단추에는 `aria-label`도 단다. 툴팁이 이름을 대신하지 않는다.
-- 가장자리에서 잘리면 `cherrie-tooltip--bottom`으로 방향을 바꾼다.
+- 가장자리에서 잘리면 `data-side="bottom"`으로 방향을 바꾼다.
 
 ## 해야 할 것
 

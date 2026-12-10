@@ -54,9 +54,9 @@ export function dateProblem(s, iso) {
   if (blockedISO(s, iso)) return "이 날짜는 고를 수 없습니다. 다른 날짜를 입력해 주세요.";
   return "";
 }
-/** 팝오버 안 달력에 넘길 옵션(열 때마다 맞춘다)
- * @param {Pick<DateState, "min" | "max" | "weekStart" | "weekends" | "isDisabled">} s */
-export const calOptions = s => ({ min: s.min, max: s.max, weekStart: s.weekStart, weekends: s.weekends, isDisabled: s.isDisabled });
+/** 팝오버 안 달력에 넘길 옵션(열 때마다 맞춘다). 오늘도 넘겨 붙은 뒤 바뀐 오늘(data-today·now)이 오늘 표시·Tab 날에 닿게 한다
+ * @param {Pick<DateState, "min" | "max" | "weekStart" | "weekends" | "isDisabled" | "today">} s */
+export const calOptions = s => ({ min: s.min, max: s.max, weekStart: s.weekStart, weekends: s.weekends, isDisabled: s.isDisabled, today: s.today });
 
 /** 팝오버 안에서 누를 수 있는 부위. 그 밖(빈 곳)을 눌러도 초점이 칸 밖으로 새지 않게 mousedown 기본 동작을 막는다 */
 const PRESSABLE = new Set(["day", "pick", "prev", "next", "title", "quick-btn", "preset"]);
@@ -195,7 +195,7 @@ export function createDateInput(init) {
     value: "", text: "", error: "", errorMade: false, touched: false,
     open: false, cal: /** @type {any} */ (null), attrs: o, refocus: false, forced: {}
   };
-  base.cal = calInit({ ...calOptions(base), today: base.today }, calUid(init));
+  base.cal = calInit(calOptions(base), calUid(init));
   const typed = String(o.inputValue || "");
   const first = String(o.value || typed);
   let value = "";
