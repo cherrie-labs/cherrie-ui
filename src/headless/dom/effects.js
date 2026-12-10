@@ -5,8 +5,10 @@
 /** @typedef {import("../core/contract").Effect} Effect */
 /** @typedef {import("../core/contract").Ref} Ref */
 /** @typedef {import("../core/contract").MachineEvent} MachineEvent */
+import { asOwnWrite } from "./own-write.js";
 
 /** Tab 으로 갈 수 있는 요소. 지금 src/js 의 Cherrie.focus.selector 와 같다 */
+
 export const TABBABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
 /** 나가는 움직임이 없을 때 기다리는 끝(지금 Cherrie.motion.leave 와 같다) */
@@ -270,7 +272,7 @@ export function createEffectRunner(io) {
       }
       case "set-prop":
         // 요소의 살아 있는 값(property)을 다를 때만 한 번 쓴다(원본 select 의 selectedIndex, radio 의 checked). 다시 그릴 때 되쓰지 않는다
-        all(fx.target).forEach(el => { if (el[fx.prop] !== fx.value) el[fx.prop] = fx.value; });
+        all(fx.target).forEach(el => { if (el[fx.prop] !== fx.value) asOwnWrite(() => { el[fx.prop] = fx.value; }); });
         return;
       case "place-point": {
         const el = one(fx.target);

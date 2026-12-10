@@ -7,6 +7,7 @@
    - 듣개: 요소·이벤트 이름마다 듣개 하나를 달고, 맡은 쪽마다의 처리기를 붙은 차례로 부른다. 처리기에 넘기는 info 도 맡은 쪽마다 따로다.
    - class 는 쓰지도 읽지도 않는다. 만든 요소의 클래스는 decorate 갈고리(디자인 묶음)가 단다.
    - 전역 document 를 쓰지 않는다. 새 노드는 부모 요소의 ownerDocument 로 만든다. */
+import { asOwnWrite } from "../dom/own-write.js";
 
 /** @typedef {import("../core/contract").PropBundle} PropBundle */
 /** @typedef {import("../core/contract").VNode} VNode */
@@ -56,7 +57,7 @@ function write(el, st) {
   attrs.forEach((v, k) => {
     if (LIVE_PROPS.has(k)) {
       const sv = v === null || v === false ? "" : String(v);
-      if (/** @type {any} */ (el)[k] !== sv) /** @type {any} */ (el)[k] = sv;
+      if (/** @type {any} */ (el)[k] !== sv) asOwnWrite(() => { /** @type {any} */ (el)[k] = sv; });
       return;
     }
     if (!st.orig.has(k)) st.orig.set(k, el.getAttribute(k));

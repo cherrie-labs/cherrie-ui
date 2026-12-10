@@ -10,6 +10,7 @@
 import { findPart, readValue, watchedAttrs, finderAttrs, labelOf, finderKey } from "./find.js";
 import { applyBundle, mergeBundles, restore, reconcile, createElement } from "./apply.js";
 import { createEffectRunner } from "../dom/effects.js";
+import { ownWrite } from "../dom/own-write.js";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("../core/contract").Machine} Machine */
@@ -263,7 +264,11 @@ export function start(specs, opts = {}) {
         Object.defineProperty(el, prop, {
           configurable: true,
           get() { return desc.get ? desc.get.call(this) : undefined; },
-          set(v) { /** @type {any} */ (desc.set).call(this, v); queueMicrotask(() => set.forEach(i => { if (mountedInst(i)) reread(i); })); }
+          set(v) {
+            /** @type {any} */ (desc.set).call(this, v);
+            // 연결 층이 쓴 값(코어의 set-prop·속성 적용)은 다시 읽지 않는다. 앱이 코드로 바꾼 값만
+            if (!ownWrite.depth) queueMicrotask(() => set.forEach(i => { if (mountedInst(i)) reread(i); }));
+          }
         });
       });
     }));

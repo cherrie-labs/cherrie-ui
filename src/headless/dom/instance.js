@@ -212,16 +212,19 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       offs.push(() => el.removeEventListener(f.name, fn));
     });
     try { runner().run(fx); } finally { offs.forEach(off => off()); }
-    // 네이티브 폼 요소(select·input·textarea)에 브라우저 사건(input·change)을 낸 뒤: 프레임워크가 제어하는 요소면
-    // 부모가 받아들이지 않은 값을 사건 없이 되돌린다(React 의 제어 <select value>). 지난 읽기 기록을 비우고 다시 읽어 코어를 원본에 맞춘다
-    const touched = fx.some(f => {
-      if (f.type !== "emit" || !f.native) return false;
+    // 코어가 네이티브 폼 요소(select·input·textarea)의 값을 바꾼(set-prop) 뒤: 프레임워크가 제어하는 요소면 부모가 받아들이지 않은 값을
+    // 사건 없이 되돌린다(React 의 제어 <select value>). 그때만 지난 읽기 기록을 비우고 다시 읽어 코어를 원본에 맞춘다.
+    // 값이 그대로면 다시 읽지 않는다(코어에만 있는 항목, 예: Combobox 가 만든 항목을 지우지 않는다)
+    /** @type {Array<[any, string, unknown]>} */
+    const wrote = [];
+    fx.forEach(f => {
+      if (f.type !== "set-prop") return;
       const t = resolve(f.target);
       const el = Array.isArray(t) ? t[0] : t;
-      return !!el && /^(SELECT|INPUT|TEXTAREA)$/.test(el.tagName);
+      if (el && /^(SELECT|INPUT|TEXTAREA)$/.test(el.tagName)) wrote.push([el, f.prop, f.value]);
     });
-    if (touched) queueMicrotask(() => {
-      if (inst.dead) return;
+    if (wrote.length) queueMicrotask(() => {
+      if (inst.dead || wrote.every(([el, prop, value]) => el[prop] === value)) return;
       inst.lastItems = new Map();
       inst.lastOptions = "";
       inst.markDirty();
