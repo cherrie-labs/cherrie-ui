@@ -24297,8 +24297,7 @@ window.SystemData = {
        "Text",
        "Timestamp",
        "ToggleGroup",
-       "Toolbar",
-       "TreeList"
+       "Toolbar"
       ]
      },
      {
@@ -25768,8 +25767,7 @@ window.SystemData = {
        "Text",
        "Timestamp",
        "ToggleGroup",
-       "Toolbar",
-       "TreeList"
+       "Toolbar"
       ]
      },
      {

@@ -16,6 +16,10 @@
 /* 자식이 없는 항목은 갈매기 칸만큼(16px + 4px)만 비워 형제 폴더와 아이콘·이름의 시작선을 맞춘다 */
 .cherrie-tree [role="treeitem"]:not([aria-expanded]) > .cherrie-tree__row::before { content: ""; width: var(--cherrie-icon-sm); flex: none; margin-inline-end: calc(var(--cherrie-space-4) - var(--cherrie-space-8)); }
 .cherrie-tree__folder, .cherrie-tree__file { flex: none; color: var(--cherrie-text-3); }
+/* 펼침에 따라 바뀌는 폴더 아이콘: 마크업에 닫힌 꼴(--closed)·열린 꼴(--open) 둘을 두고 aria-expanded 로 하나만 보인다.
+   표시 클래스가 없는 아이콘(편집기의 레이어 아이콘 등)은 늘 보인다 */
+.cherrie-tree [role="treeitem"][aria-expanded="true"] > .cherrie-tree__row > .cherrie-tree__folder--closed,
+.cherrie-tree [role="treeitem"]:not([aria-expanded="true"]) > .cherrie-tree__row > .cherrie-tree__folder--open { display: none; }
 /* 이름은 한 줄 말줄임이 기본이다. 잘린 이름을 title 말풍선으로 보이지 않는다(손가락 화면에는 마우스 올림이 없다).
    고르면 본문 제목처럼 다른 자리에 전체 이름이 보이는 트리에만 이 기본을 쓰고, 그런 자리가 없으면 .cherrie-tree--wrap 으로 여러 줄로 보인다 */
 .cherrie-tree__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

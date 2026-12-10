@@ -15,7 +15,7 @@
   <li role="treeitem" id="source" aria-expanded="true" aria-selected="false">
     <div class="cherrie-tree__row">
       <i class="cherrie-icon cherrie-tree__caret" data-icon="caret-right"></i>
-      <i class="cherrie-icon cherrie-tree__folder" data-icon="folder-open" data-weight="fill"></i>
+      <i class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--closed" data-icon="folder" data-weight="fill"></i><i class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--open" data-icon="folder-open" data-weight="fill"></i>
       <span class="cherrie-tree__label">src</span>
     </div>
     <ul role="group">
@@ -31,6 +31,8 @@
 ```
 
 이름은 한 줄 말줄임이 기본이다. `scheduleRecurringReminderWithTimezoneAwareness` 같은 긴 코드 이름이 좁은 사이드바에서 여러 줄로 쪼개지지 않는다. 잘린 이름을 `title` 말풍선으로 보이지 않는다. 손가락 화면에는 마우스 올림이 없어 볼 수 없다. 그래서 기본 말줄임은 항목을 고르면 본문 제목·편집기 탭처럼 다른 자리에 전체 이름이 보이는 트리에만 쓴다. 그런 자리가 없으면 루트에 `cherrie-tree--wrap`을 더해 여러 줄로 보인다(낱말 단위로 꺾고, 정 모자랄 때만 낱말 안에서 꺾는다).
+
+폴더 아이콘은 닫힌 꼴(`cherrie-tree__folder--closed`, `folder`)과 열린 꼴(`cherrie-tree__folder--open`, `folder-open`) 둘을 나란히 두고, CSS가 항목의 `aria-expanded`로 하나만 보인다. 스크립트는 아이콘을 바꾸지 않는다. 펼침과 상관없는 아이콘은 표시 클래스 없이 `cherrie-tree__folder` 하나만 두면 늘 보인다.
 
 들여쓰기 한 단계는 갈매기 칸 폭(`icon-sm`, 16px) 하나다. 갈매기는 16px이고 아이콘과 4px 떨어진다. 자식이 없는 항목은 갈매기 칸(16px + 4px)만큼만 비워 형제 폴더와 아이콘·이름의 시작선을 맞춘다. 트리 자체는 `min-width: 0`이라 격자·flex 부모를 이름 폭으로 밀어 넓히지 않는다.
 

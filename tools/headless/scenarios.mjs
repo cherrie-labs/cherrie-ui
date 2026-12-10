@@ -501,12 +501,10 @@ Object.assign(SCENARIOS, {
     ['← 맨 위 폴더를 접는다', press('ArrowLeft')],
     ['End 는 보이는 끝', press('End')],
     ['→ 다시 펼치고 End', async p => { await p.keyboard.press('ArrowRight'); await p.keyboard.press('End'); }],
-    ['갈매기를 누르면 펼침만 바뀐다', click('#assets .cherrie-tree__caret')],
+    // 펼친 폴더는 열린 꼴 아이콘으로 보인다(마크업의 두 아이콘 가운데 CSS 가 aria-expanded 로 고른다)
+    ['갈매기를 누르면 펼침만 바뀐다', click('#assets .cherrie-tree__caret'), { shot: true, wait: 400 }],
     ['Space 로 고르기', async p => { await p.focus('#logo-file'); await p.keyboard.press(' '); }],
     ['글자를 이어 치면(re) 그 이름', async p => { await p.keyboard.press('r'); await p.keyboard.press('e'); }, { wait: 800 }],
-    // 옛 스크립트는 펼치면 폴더 아이콘을 folder-open 으로 바꿔 그린다. 헤드리스는 아이콘 모양을 바꾸지 않는다(의도한 차이, 디자인 몫).
-    // 아래 캡처가 그 차이를 다시 재지 않게 펼친 폴더를 처음 모양으로 접어 둔다
-    ['갈매기를 다시 눌러 접는다(폴더 아이콘은 처음 모양)', click('#assets .cherrie-tree__caret')],
     ['체크 트리: 폴더를 누르면 자손 모두 체크', click('#export-src .cherrie-tree__label'), { shot: true, wait: 400 }],
     ['자식 하나를 풀면 부모는 mixed', click('#export-style .cherrie-tree__label'), { shot: true, wait: 400 }],
     ['맨 위를 Space 로 체크', async p => { await p.focus('#export-root'); await p.keyboard.press(' '); }],

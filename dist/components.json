@@ -3419,26 +3419,18 @@
     "css": [
       "00-base.css",
       "check.css",
-      "dialog.css",
-      "drawer.css",
       "icon.css",
       "tree-list.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "02-format.js",
-      "dialog.js",
-      "drawer.js",
       "tree-list.js"
     ],
     "icons": [
-      "arrow-left",
       "caret-right",
       "file",
       "folder",
-      "folder-open",
-      "trash"
+      "folder-open"
     ]
   }
 }
