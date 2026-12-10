@@ -194,9 +194,11 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     inst.sub = cb => m.subscribe(() => {
       cb();
       // 상태는 그대로고 효과만 쌓였으면 다시 그려지지 않는다. 그 효과는 지금 실행한다.
-      // 계약 변경(0.2 7단계 DataTable): 효과를 실행하는 중에(emit 듣개 안에서 API 를 불러) 생긴 효과도 다시 그리기를 기다리지 않고 그 자리에서 실행한다.
-      // 바닐라 연결 층과 같은 차례다(듣개가 돌아오기 전에 결과 사건이 나간다). 속성은 다음 그리기에서 적힌다
-      if (m.getState() === inst.committed || inst.effecting) flush();
+      // 계약 변경(0.2 7단계 DataTable): 효과를 실행하는 중에(emit 듣개 안에서 API 를 불러) 상태가 바뀌면 사건 알림(emit)만 그 자리에서 낸다.
+      // 바닐라 연결 층과 같은 차례다(듣개가 돌아오기 전에 결과 사건이 나간다). DOM 을 읽고 쓰는 나머지 효과는 다음 그리기 뒤에 실행한다
+      // (새 상태가 DOM 에 적히기 전에 재면 틀린다. 예: Composer 가 보낸 뒤 칸 높이를 다시 재는 효과)
+      if (m.getState() === inst.committed) flush();
+      else if (inst.effecting) flush(true);
     });
     inst.snap = () => m.getState();
   }
@@ -207,7 +209,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   }
 
   /** 요청 전달과 효과 실행. emit 의 cherrie-<이름>:<사건> 은 공급자의 on<사건> prop 으로도 부른다(이름에서 기계적으로) */
-  function flush() {
+  function flush(emitsOnly = false) {
     if (inst.dead || typeof document === "undefined") return;
     // 바깥이 제어하는 값을 사용자가 바꾸려 했다: 부모에게 요청만 한다. 부모가 prop 을 바꾸면 syncControls 가 그 값으로 바꾼다
     inst.machine.takeRequests().forEach(r => {
@@ -225,7 +227,8 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       if (now.length) runner().run(now);
       return;
     }
-    const fx = all;
+    const fx = emitsOnly ? all.filter(f => f.type === "emit") : all;
+    if (emitsOnly) inst.waiting = all.filter(f => f.type !== "emit");
     if (!fx.length) return;
     const prefix = `cherrie-${spec.name}:`;
     /** @type {Array<() => void>} */

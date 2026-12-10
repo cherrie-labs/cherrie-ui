@@ -86,6 +86,16 @@ const drawn = (prev, v) => {
   return { ...v, pagerSeq };
 };
 
+/**
+ * 붙은 뒤에만 그린다. 행 높이 탭과 쪽당 개수 고르기는 아직 React 부품이 없어 옛 tabs.js·select.js 가 생 마크업에 붙는데,
+ * SSR 쪽에서는 그 스크립트가 수화 전에 서버 HTML 을 고쳐 수화가 어긋난다
+ */
+function AfterMount({ children }) {
+  const [on, setOn] = useState(false);
+  useEffect(() => setOn(true), []);
+  return on ? children : null;
+}
+
 const rangeText = view => {
   if (!view.total) return '0건';
   const from = (view.page - 1) * view.size + 1, to = Math.min(view.page * view.size, view.total);
@@ -258,13 +268,15 @@ function ClientDemo({ hidden }) {
                     </Menu.Content>
                   </Menu.Anchor>
                 </Menu>
-                <div className="cherrie-tabs cherrie-tabs--segmented" data-cherrie="tabs">
-                  <div className="cherrie-tabs__list" role="tablist" aria-label="행 높이">
-                    <button type="button" className="cherrie-tabs__tab" role="tab" aria-selected="false" tabIndex={-1} data-rows="single">한 줄</button>
-                    <button type="button" className="cherrie-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
-                    <button type="button" className="cherrie-tabs__tab" role="tab" aria-selected="false" tabIndex={-1} data-rows="comfortable">넉넉</button>
+                <AfterMount>
+                  <div className="cherrie-tabs cherrie-tabs--segmented" data-cherrie="tabs">
+                    <div className="cherrie-tabs__list" role="tablist" aria-label="행 높이">
+                      <button type="button" className="cherrie-tabs__tab" role="tab" aria-selected="false" tabIndex={-1} data-rows="single">한 줄</button>
+                      <button type="button" className="cherrie-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
+                      <button type="button" className="cherrie-tabs__tab" role="tab" aria-selected="false" tabIndex={-1} data-rows="comfortable">넉넉</button>
+                    </div>
                   </div>
-                </div>
+                </AfterMount>
                 <button type="button" className="cherrie-btn cherrie-btn--primary cherrie-btn--sm" id="dt-invite" onClick={() => setOut('팀원 초대 단추를 눌렀습니다.')}>팀원 초대</button>
               </DataTable.Tools>
             </DataTable.Toolbar>
@@ -278,7 +290,8 @@ function ClientDemo({ hidden }) {
               <DataTable.Clear>선택 해제</DataTable.Clear>
             </DataTable.Bulk>
           </DataTable.Header>
-          <DataTable.Wrap ref={wrap} className="cherrie-table-wrap--scroll cherrie-table-wrap--stack" style={{ '--_max': '520px' }}>
+          {/* 시범 쪽에 함께 실린 바닐라 넘침 스크립트가 수화 전에 서버 HTML 에 data-overflow-* 를 적는다. 그 속성 차이만 넘긴다 */}
+          <DataTable.Wrap ref={wrap} className="cherrie-table-wrap--scroll cherrie-table-wrap--stack" style={{ '--_max': '520px' }} suppressHydrationWarning>
             <DataTable.Table ref={table} className="cherrie-table--stack">
               <caption className="cherrie-sr-only">팀원 목록</caption>
               <thead>
@@ -307,10 +320,12 @@ function ClientDemo({ hidden }) {
             <DataTable.Range>{view.ready ? rangeText(view) : ''}</DataTable.Range>
             <DataTable.FootEnd>
               <DataTable.SizeLabel>쪽당
-                <span className="cherrie-select-wrap">
-                  <DataTable.PageSize aria-label="쪽당 개수"><option value="10">10개</option><option value="20">20개</option><option value="50">50개</option></DataTable.PageSize>
-                  {icon('caret-down')}
-                </span>
+                <AfterMount>
+                  <span className="cherrie-select-wrap">
+                    <DataTable.PageSize aria-label="쪽당 개수"><option value="10">10개</option><option value="20">20개</option><option value="50">50개</option></DataTable.PageSize>
+                    {icon('caret-down')}
+                  </span>
+                </AfterMount>
               </DataTable.SizeLabel>
               {view.ready ? <Pager key={view.pagerSeq} ref={pager} view={view} /> : <nav ref={pager} className="cherrie-pagination" data-dt="pagination" aria-label="쪽 넘김" />}
             </DataTable.FootEnd>
@@ -393,7 +408,7 @@ function ServerDemo({ hidden }) {
               <DataTable.Clear>선택 해제</DataTable.Clear>
             </DataTable.Bulk>
           </DataTable.Header>
-          <DataTable.Wrap ref={wrap} className="cherrie-table-wrap--scroll cherrie-table-wrap--stack">
+          <DataTable.Wrap ref={wrap} className="cherrie-table-wrap--scroll cherrie-table-wrap--stack" suppressHydrationWarning>
             <DataTable.Table ref={table} className="cherrie-table--stack">
               <caption className="cherrie-sr-only">팀원 목록(서버)</caption>
               <thead>
@@ -422,10 +437,12 @@ function ServerDemo({ hidden }) {
             <DataTable.Range>{view.ready ? rangeText(view) : ''}</DataTable.Range>
             <DataTable.FootEnd>
               <DataTable.SizeLabel>쪽당
-                <span className="cherrie-select-wrap">
-                  <DataTable.PageSize aria-label="쪽당 개수"><option value="5">5개</option><option value="10">10개</option></DataTable.PageSize>
-                  {icon('caret-down')}
-                </span>
+                <AfterMount>
+                  <span className="cherrie-select-wrap">
+                    <DataTable.PageSize aria-label="쪽당 개수"><option value="5">5개</option><option value="10">10개</option></DataTable.PageSize>
+                    {icon('caret-down')}
+                  </span>
+                </AfterMount>
               </DataTable.SizeLabel>
               {view.ready ? <Pager key={view.pagerSeq} ref={pager} view={view} /> : <nav ref={pager} className="cherrie-pagination" data-dt="pagination" aria-label="쪽 넘김" />}
             </DataTable.FootEnd>

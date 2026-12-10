@@ -62,6 +62,8 @@ export function normalizeAttrs(attrs) {
     if (k === "indeterminate") return;
     if (k === "checked") { out.checked = v === true || v === "" || v === "true"; return; }
     if (v === false || v === null) { out[name] = undefined; return; }
+    // React 18 은 inert 를 모르는 속성으로 보고 true 를 버린다(경고). 빈 글자로 넘긴다(0.2 7단계 DataTable 의 도구 막대·일괄 막대)
+    if (v === true && name === "inert" && REACT_MAJOR < 19) { out[name] = ""; return; }
     if (v === true) { out[name] = BOOL_PROPS.has(name) ? true : ""; return; }
     out[name] = typeof v === "number" ? String(v) : v;
   });
