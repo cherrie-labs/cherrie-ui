@@ -10,3 +10,11 @@ export { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 
 /** 바닐라 연결 층이 data-cherrie 값으로 찾는 명세 목록 */
 export const specs = [dialog, drawer, menu, combobox];
+
+// 7단계 묶음 A(목록·선택) 중 켜기·묶음·막대
+import { toggleButton } from "./toggle-button.js";
+import { toggleGroup } from "./toggle-group.js";
+import { segmented } from "./segmented.js";
+import { toolbar } from "./toolbar.js";
+export { toggleButton, toggleGroup, segmented, toolbar };
+specs.push(toggleButton, toggleGroup, segmented, toolbar);

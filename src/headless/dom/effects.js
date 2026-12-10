@@ -21,6 +21,8 @@ const EXIT_FALLBACK_MS = 600;
 export function createEffectRunner(io) {
   const timers = new Map();
   const exits = new Set();
+  /** observe-resize 의 지켜보기(id → 끊기) */
+  const watchers = new Map();
   let dead = false;
 
   /** @returns {any} */
@@ -177,6 +179,96 @@ export function createEffectRunner(io) {
         clearTimeout(timers.get(fx.id));
         timers.delete(fx.id);
         return;
+      case "measure": {
+        const item = one(fx.target), box = one(fx.into);
+        if (!item || !box || !item.offsetWidth) return;
+        /* 소수점 폭까지 잰다(offsetWidth 는 정수로 반올림한다). 누르는 동안 줄어 있으면(scale) 화면 상자가 작으니 offset 값을 쓴다 */
+        const ir = item.getBoundingClientRect(), rr = box.getBoundingClientRect();
+        const exact = Math.abs(ir.width - item.offsetWidth) <= 1;
+        if (fx.vars.left) box.style.setProperty(fx.vars.left, `${exact ? ir.left - rr.left - box.clientLeft + box.scrollLeft : item.offsetLeft}px`);
+        if (fx.vars.width) box.style.setProperty(fx.vars.width, `${exact ? ir.width : item.offsetWidth}px`);
+        if (fx.reveal && box.scrollWidth > box.clientWidth) {
+          const win = viewOf(box);
+          if (!win) return;
+          const cs = win.getComputedStyle(box);
+          const edge = (scrollPad, pad) => {
+            const sp = parseFloat(scrollPad);
+            return Number.isFinite(sp) ? sp : Math.max(8, parseFloat(pad) || 0);
+          };
+          const padStart = edge(cs.scrollPaddingInlineStart, cs.paddingInlineStart);
+          const padEnd = edge(cs.scrollPaddingInlineEnd, cs.paddingInlineEnd);
+          const left = item.offsetLeft, right = left + item.offsetWidth;
+          if (left - padStart < box.scrollLeft) box.scrollLeft = left - padStart;
+          else if (right + padEnd > box.scrollLeft + box.clientWidth) box.scrollLeft = right + padEnd - box.clientWidth;
+        }
+        return;
+      }
+      case "observe-resize": {
+        const prev = watchers.get(fx.id);
+        if (prev) prev();
+        const els = fx.targets.flatMap(all);
+        if (!els.length) { watchers.delete(fx.id); return; }
+        const win = viewOf(els[0]);
+        const doc = els[0].ownerDocument;
+        const ping = () => send(fx.then);
+        const ro = win && win.ResizeObserver ? new win.ResizeObserver(ping) : null;
+        if (ro) els.forEach(el => ro.observe(el));
+        const fonts = doc.fonts;
+        let live = true;
+        if (fonts && fonts.ready) fonts.ready.then(() => { if (live) ping(); });
+        if (fonts && fonts.addEventListener) fonts.addEventListener("loadingdone", ping);
+        watchers.set(fx.id, () => {
+          live = false;
+          if (ro) ro.disconnect();
+          if (fonts && fonts.removeEventListener) fonts.removeEventListener("loadingdone", ping);
+        });
+        return;
+      }
+      case "watch-overflow": {
+        // 가로 넘침 표시(옛 00-core.js 「가로 넘침 표시」를 옮김): 앞·뒤로 더 있으면 data-overflow-start·end. 스크롤·크기 바뀜마다 다시 잰다
+        const el = one(fx.target);
+        const prev = watchers.get(fx.id);
+        if (prev) prev();
+        if (!el) { watchers.delete(fx.id); return; }
+        const SLACK = 8;
+        const measure = () => {
+          const max = el.scrollWidth - el.clientWidth;
+          const x = Math.abs(el.scrollLeft);
+          const start = max > SLACK && x > 1, end = max > SLACK && x < max - 1;
+          if (start !== el.hasAttribute("data-overflow-start")) el.toggleAttribute("data-overflow-start", start);
+          if (end !== el.hasAttribute("data-overflow-end")) el.toggleAttribute("data-overflow-end", end);
+        };
+        const win = viewOf(el);
+        const ro = win && win.ResizeObserver ? new win.ResizeObserver(measure) : null;
+        if (ro) { ro.observe(el); [...el.children].forEach(c => ro.observe(c)); }
+        el.addEventListener("scroll", measure, { passive: true });
+        measure();
+        watchers.set(fx.id, () => { if (ro) ro.disconnect(); el.removeEventListener("scroll", measure); });
+        return;
+      }
+      case "fit": {
+        const box = one(fx.container);
+        if (!box) return;
+        const items = all(fx.items), along = fx.alongside ? all(fx.alongside) : [], reserve = fx.reserve ? one(fx.reserve) : null;
+        items.forEach(el => { el.hidden = false; });
+        along.forEach(el => { el.hidden = false; });
+        if (reserve) reserve.hidden = false;
+        const over = () => box.scrollWidth > box.clientWidth + 1;
+        let count = 0;
+        if (over()) {
+          for (let i = items.length - 1; i >= (fx.keep || 0) && over(); i--) {
+            items[i].hidden = true;
+            if (along[i - 1]) along[i - 1].hidden = true;
+            count++;
+          }
+        }
+        if (reserve && !count) reserve.hidden = true;
+        send({ ...fx.then, count });
+        return;
+      }
+      case "set-prop":
+        all(fx.target).forEach(el => { if (el[fx.prop] !== fx.value) el[fx.prop] = fx.value; });
+        return;
       default:
         // 모르는 효과는 조용히 넘기지 않는다: 코어와 실행기의 판이 어긋났다는 뜻이다
         throw new Error(`Cherrie headless: 모르는 효과 ${/** @type {any} */ (fx).type}`);
@@ -191,6 +283,8 @@ export function createEffectRunner(io) {
       timers.forEach(t => clearTimeout(t));
       timers.clear();
       exits.clear();
+      watchers.forEach(stop => stop());
+      watchers.clear();
     }
   };
 }

@@ -38,7 +38,15 @@ export function observe() {
       const input = r.querySelector('input:not([type=hidden])'), hidden = r.querySelector('input[type=hidden]');
       return `${r.id}:${input ? input.value : ''}|${hidden ? `${hidden.name}=${hidden.value}` : '-'}|clear=${(() => { const c = r.querySelector('button[aria-label="선택 지우기"]'); return c ? !c.hidden : null; })()}`;
     }),
-    outputs: [...document.querySelectorAll('.pv-out')].map(o => o.textContent.trim())
+    outputs: [...document.querySelectorAll('.pv-out')].map(o => o.textContent.trim()),
+    // 켜고 끄는 단추·라디오 단추(ToggleButton·ToggleGroup), 라디오 입력(Segmented), roving tabindex(Toolbar·ToggleGroup)
+    pressed: [...document.querySelectorAll('[aria-pressed], button[role="radio"]')].map(b => `${name(b)}=${b.getAttribute('aria-pressed') || ''}${b.getAttribute('aria-checked') || ''}`),
+    radios: [...document.querySelectorAll('input[type="radio"]')].filter(r => r.checked).map(r => `${r.name}=${r.value}`),
+    tabstops: [...document.querySelectorAll('[role="toolbar"] [tabindex], [role="radiogroup"] button[tabindex], [role="group"] button[tabindex]')].map(b => `${name(b)}=${b.getAttribute('tabindex')}`),
+    // 알약 자리는 SegmentedControl·Toolbar 쪽만 본다(다른 쪽의 미리보기 폭 조절 칸은 그 쪽 부품이 아니다. Vue 시범 쪽은 그것을 붙이지 않는다)
+    segments: !/\/(SegmentedControl|Toolbar)\//.test(location.pathname) ? [] : [...document.querySelectorAll('[role="radiogroup"]:has(input[type="radio"])')].map(g => `${g.getAttribute('aria-label')}:${g.style.getPropertyValue('--_i')}|${g.hasAttribute('data-ready')}|${g.scrollLeft}`),
+    hiddenGroups: [...document.querySelectorAll('[role="toolbar"] [hidden]:not(.cherrie-toolbar__more)')].length,
+    moreItems: [...document.querySelectorAll('.cherrie-toolbar__more:not([hidden]) [role^="menuitem"]')].map(m => `${m.textContent.trim()}${m.getAttribute('aria-checked') ? `=${m.getAttribute('aria-checked')}` : ''}${m.disabled ? '+dis' : ''}`)
   };
 }
 
@@ -137,6 +145,8 @@ export const focus = sel => p => p.focus(sel);
 export const type = (sel, text) => async p => { await p.focus(sel); await p.keyboard.type(text); };
 export const fill = (sel, text) => p => p.fill(sel, text);
 export const exitWait = { wait: 450 };
+/** Toolbar 더보기 메뉴의 id 번호: 옛 스크립트는 막대마다 번호를 세고(cherrie-toolbar-menu-1), 헤드리스는 코어 공용 번호로 짓는다 */
+const MENU_ID = { popovers: '더보기 메뉴 id 의 번호만 다르다(옛 cherrie-toolbar-menu-1, 새 코어 공용 번호). 열린 메뉴는 같다' };
 
 /** 미리보기가 아닌 쪽에서 견주는 장면: 경계 장면 쪽(tools/headless/edge.html)의 옛 행동 스크립트판과 헤드리스판 */
 export const PAGES = { Edge: { before: '/tools/headless/edge-old.html', after: '/tools/headless/edge.html' } };
@@ -247,6 +257,60 @@ export const SCENARIOS = {
     ['(정리) 열린 대화상자를 모두 닫는다', p => p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())), exitWait],
     ['비동기: 치고 기다리는 동안 칸을 떠난다', async p => { await p.focus('#e-cb'); await p.keyboard.type('호'); await p.mouse.click(1100, 850); }, { wait: 600 }],
     ['다시 누르면 다시 요청해 결과가 온다', click('#e-cb'), { wait: 600 }]
+  ],
+  // 7단계 묶음 A: 켜기·묶음·막대
+  ToggleButton: [
+    ['처음 모양: 켜진 별은 채운 굵기', () => {}, { shot: true }],
+    ['굵게를 누르면 켜진다', click('[data-demo="굵게"]')],
+    ['기울임을 누르면 꺼진다', click('[data-demo="기울임"]')],
+    ['밑줄에서 Space', async p => { await p.focus('[data-demo="밑줄"]'); await p.keyboard.press('Space'); }],
+    ['Enter 로 다시 끈다', press('Enter')],
+    ['관심 등록: 하트가 채워진다', click('#pv-fav'), { shot: true, wait: 300 }],
+    ['꺼진 단추는 누르지 못한다', p => p.click('button[disabled][aria-pressed="false"]', { force: true })]
+  ],
+  ToggleGroup: [
+    ['처음 모양', () => {}, { shot: true }],
+    ['여러 개: 담당자를 누르면 켜진다', click('#pv-multi [data-value="담당자"]')],
+    ['여러 개: 이름에서 → 는 옮기기만 한다', async p => { await p.focus('#pv-multi [data-value="이름"]'); await p.keyboard.press('ArrowRight'); }],
+    ['Space 로 켜고 끈다', press('Space')],
+    ['← ← 는 처음을 지나 끝으로 감아 돈다', async p => { await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowLeft'); }],
+    ['Home', press('Home')],
+    ['End', press('End')],
+    ['하나만: 가운데를 누르면 그것만 켜진다', click('#pv-single [data-value="가운데"]')],
+    ['→ 는 옮기면서 고른다', press('ArrowRight')],
+    ['→ 끝에서 처음으로', press('ArrowRight')],
+    ['↓ 도 옮긴다', press('ArrowDown')],
+    ['꺼진 칸은 건너뛴다', async p => { await p.focus('[aria-label="보기 방식"] button'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); }, { shot: true }]
+  ],
+  SegmentedControl: [
+    ['처음 모양: 알약이 고른 칸에', () => {}, { shot: true, wait: 200 }],
+    ['연간을 누르면 알약이 옮겨 간다', click('#pv-seg1 label:nth-of-type(2)'), { shot: true, wait: 400 }],
+    ['→ 로 평생', press('ArrowRight'), { wait: 300 }],
+    ['→ 끝에서 처음으로', press('ArrowRight'), { wait: 300 }],
+    ['꺼진 칸은 고르지 못한다', p => p.click('[aria-label="공개 범위"] label:nth-of-type(3)', { force: true }), { wait: 300 }],
+    ['넘치는 띠: 뒤쪽 칸을 누르면 띠가 밀려 보인다', click('[aria-label="주문 단계"] label:nth-of-type(5)'), { shot: true, wait: 400 }],
+    ['명령형 set: 알리지 않고 옮긴다', p => p.evaluate(() => (window.CherrieHeadless ? window.CherrieHeadless.get('pv-seg1').set('평생') : window.Cherrie.segmented.set('pv-seg1', '평생'))), { wait: 400, shot: true }]
+  ],
+  Toolbar: [
+    ['처음 모양', () => {}, { shot: true, wait: 200 }],
+    ['첫 칸에서 → 로 옮긴다', async p => { await p.focus('[aria-label="글 서식"] [data-demo="b"]'); await p.keyboard.press('ArrowRight'); }],
+    ['End 는 마지막 칸', press('End')],
+    ['→ 끝에서 처음으로', press('ArrowRight')],
+    ['← 처음에서 끝으로', press('ArrowLeft')],
+    ['Home', press('Home')],
+    ['Space 로 굵게를 켠다(ToggleButton 이 맡는다)', press('Space')],
+    ['정렬 묶음 안에서 → 는 옮기기만 한다(Toolbar 가 맡는다)', async p => { for (const _ of [1, 2, 3, 4]) await p.keyboard.press('ArrowRight'); }],
+    ['Enter 로 가운데 정렬을 고른다(ToggleGroup 이 맡는다)', press('Enter')],
+    ['Tab 은 막대를 한 번에 지나간다', press('Tab')],
+    ['Shift+Tab 으로 돌아오면 마지막 칸', press('Shift+Tab')],
+    ['링크 단추를 누르면 그 칸이 다음 Tab 자리', click('[aria-label="글 서식"] [aria-label="링크"]'), { shot: true }],
+    ['보통 폭: 뒤쪽 묶음이 더보기로 접힌다', click('[aria-label="막대 폭"] label:nth-of-type(2)'), { wait: 300 }],
+    ['좁게: 더 접힌다', click('[aria-label="막대 폭"] label:nth-of-type(3)'), { wait: 300, shot: true }],
+    ['더보기를 누르면 접힌 칸이 메뉴로', click('[aria-label="글 서식 (좁은 폭 시연)"] [aria-label="더보기"]'), { wait: 200, shot: true, differs: MENU_ID }],
+    ['메뉴의 가운데 정렬(라디오)을 누르면 원래 묶음이 고른다', p => p.click('[aria-label="글 서식 (좁은 폭 시연)"] [role="menu"] [role="menuitemradio"]:nth-of-type(2)'), { wait: 200 }],
+    ['다시 열면 메뉴 표시가 따라와 있다', click('[aria-label="글 서식 (좁은 폭 시연)"] [aria-label="더보기"]'), { wait: 200, differs: MENU_ID }],
+    ['Esc 로 닫는다', press('Escape'), { wait: 200 }],
+    ['넓게: 모두 다시 보인다', click('[aria-label="막대 폭"] label:nth-of-type(1)'), { wait: 300 }]
   ]
 };
 

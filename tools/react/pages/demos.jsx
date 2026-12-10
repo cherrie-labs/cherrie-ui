@@ -3,7 +3,8 @@
 // data-cherrie-open·data-cherrie-close 는 React 에서 동작에 쓰이지 않는다. 장면의 선택자를 맞추려는 표시일 뿐이다.
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
-import { Dialog, Drawer, Menu, Combobox, icon } from '../../../src/react/index.js';
+import { Dialog, Drawer, Menu, Combobox, ToggleButton, ToggleGroup, SegmentedControl, icon } from '../../../src/react/index.js';
+import { pressedWeight } from '../../../src/design/pressed-icons.js';
 
 const { useState, useRef, useEffect } = React;
 
@@ -365,4 +366,165 @@ function ComboboxDemo() {
   );
 }
 
-export const demos = { Dialog: DialogDemo, Drawer: DrawerDemoFlat, Menu: MenuDemo, Combobox: ComboboxDemo };
+/* ── ToggleButton ── */
+// aria-pressed 는 앱 상태가 원천이다(Menu 체크 항목과 같다). 누르면 onChange 로 받아 바꾸고, 켜진 모양 아이콘은 채운 굵기로 그린다
+function Toggle({ initial = false, ic, onPressed, children, ...rest }) {
+  const [on, setOn] = useState(initial);
+  return (
+    <ToggleButton onChange={d => { setOn(d.pressed); if (onPressed) onPressed(d.pressed); }}>
+      <ToggleButton.Root aria-pressed={String(on)} {...rest}>{ic ? icon(ic, pressedWeight(ic, null, on)) : null}{children}</ToggleButton.Root>
+    </ToggleButton>
+  );
+}
+
+function ToggleButtonDemo() {
+  const [fmt, setFmt] = useState({ '기울임': true });
+  const [fav, setFav] = useState(false);
+  const mark = k => p => setFmt(f => ({ ...f, [k]: p }));
+  const out = Object.keys(fmt).filter(k => fmt[k]).join(' · ') || '서식 없음';
+  return (
+    <div className="pv-stack">
+      <section data-example="상태">
+        <div className="pv-cap">상태 — 꺼짐 · 켜짐 · 꺼진 단추 · 켜진 채 꺼진 단추 (켜지면 아이콘이 굵게 채워진다)</div>
+        <div className="pv-row">
+          <Toggle ic="star" className="cherrie-flush-start">즐겨찾기</Toggle>
+          <Toggle ic="star" initial>즐겨찾기</Toggle>
+          <Toggle ic="star" disabled>즐겨찾기</Toggle>
+          <Toggle ic="star" initial disabled>즐겨찾기</Toggle>
+        </div>
+      </section>
+      <section data-example="테두리 변형 · 크기">
+        <div className="pv-cap">테두리 변형 · 크기 (작게 · 보통)</div>
+        <div className="pv-row">
+          <Toggle ic="bell" variant="outline">알림 받기</Toggle>
+          <Toggle ic="bell" variant="outline" initial>알림 받기</Toggle>
+        </div>
+        <div className="pv-row">
+          <Toggle size="sm" className="cherrie-flush-start">초안만 보기</Toggle>
+          <Toggle>초안만 보기</Toggle>
+        </div>
+      </section>
+      <section data-example="글자 모양">
+        <div className="pv-cap">눌러 보기 — 글자 모양 (아이콘만, 이름은 aria-label)</div>
+        <div className="pv-row">
+          <Toggle ic="text-b" iconOnly className="cherrie-flush-start" aria-label="굵게" data-demo="굵게" onPressed={mark('굵게')} />
+          <Toggle ic="text-italic" iconOnly initial aria-label="기울임" data-demo="기울임" onPressed={mark('기울임')} />
+          <Toggle ic="text-underline" iconOnly aria-label="밑줄" data-demo="밑줄" onPressed={mark('밑줄')} />
+          <span className="pv-out" id="pv-out" aria-live="polite">{out}</span>
+        </div>
+      </section>
+      <section data-example="즐겨찾기">
+        <div className="pv-cap">눌러 보기 — 즐겨찾기</div>
+        <div className="pv-row">
+          <Toggle ic="heart" variant="outline" id="pv-fav" onPressed={setFav}><span id="pv-fav-t">{fav ? '관심 등록됨' : '관심 등록'}</span></Toggle>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ── ToggleGroup ── */
+// 칸의 켜짐(aria-pressed·aria-checked)도 앱 상태가 원천이다. onChange 의 value 로 바꾼다
+function ToggleGroupDemo() {
+  const [cols, setCols] = useState(['이름', '상태']);
+  const [align, setAlign] = useState('왼쪽');
+  const [view, setView] = useState('목록');
+  const col = v => <ToggleGroup.Item key={v} variant="outline" data-value={v} aria-pressed={String(cols.includes(v))}>{v}</ToggleGroup.Item>;
+  const al = (v, label, ic) => <ToggleGroup.Item key={v} iconOnly data-value={v} aria-label={label} aria-checked={String(align === v)}>{icon(ic)}</ToggleGroup.Item>;
+  const vw = (v, dis) => <ToggleGroup.Item key={v} size="sm" data-value={v} aria-checked={String(view === v)} disabled={dis}>{v}</ToggleGroup.Item>;
+  return (
+    <div className="pv-stack">
+      <section data-example="여러 개 켜기">
+        <div className="pv-cap">여러 개 켜기 (role=group) — 방향키로 옮기고 Space 로 켠다.</div>
+        <div className="pv-row">
+          <ToggleGroup mode="multiple" onChange={d => setCols(d.value)}>
+            <ToggleGroup.Root aria-label="보이는 열" id="pv-multi">{['이름', '상태', '담당자', '마감일'].map(col)}</ToggleGroup.Root>
+          </ToggleGroup>
+        </div>
+        <p className="pv-out" id="pv-multi-out" aria-live="polite">켜진 열: {cols.join(', ') || '없음'}</p>
+      </section>
+      <section data-example="하나만">
+        <div className="pv-cap">하나만 (role=radiogroup) — 글자 정렬</div>
+        <div className="pv-row">
+          <ToggleGroup mode="single" onChange={d => setAlign(d.value)}>
+            <ToggleGroup.Root variant="outline" aria-label="글자 정렬" id="pv-single">
+              {al('왼쪽', '왼쪽 정렬', 'text-align-left')}{al('가운데', '가운데 정렬', 'text-align-center')}{al('오른쪽', '오른쪽 정렬', 'text-align-right')}
+            </ToggleGroup.Root>
+          </ToggleGroup>
+        </div>
+        <p className="pv-out" id="pv-single-out" aria-live="polite">정렬: {align}</p>
+      </section>
+      <section data-example="글자 칸 · 꺼진 칸이 있는 묶음">
+        <div className="pv-cap">글자 칸 · 꺼진 칸이 있는 묶음</div>
+        <div className="pv-row">
+          <ToggleGroup mode="single" onChange={d => setView(d.value)}>
+            <ToggleGroup.Root variant="outline" aria-label="보기 방식">{vw('목록')}{vw('카드')}{vw('지도', true)}</ToggleGroup.Root>
+          </ToggleGroup>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ── SegmentedControl ── */
+// 고르기는 radio 가 원천이다(처음 고른 칸은 defaultChecked). 알약 자리는 헤드리스가 재서 적는다
+function Seg({ name, items, label, size, block, onChange, id }) {
+  const api = useApiFor(id || name);
+  return (
+    <SegmentedControl onChange={onChange} apiRef={api}>
+      {/* 시험 쪽의 옛 공용 스크립트(legacy.js 의 넘침 가장자리)가 수화 전에 data-overflow-* 를 단다. 그 속성 차이만 넘긴다 */}
+      <SegmentedControl.Root aria-label={label} size={size} block={block} id={id} suppressHydrationWarning>
+        {items.map(([v, text, ic, dis, aria], i) => (
+          <SegmentedControl.Item key={v} iconOnly={!!ic && !text}>
+            <SegmentedControl.Input name={name} value={v} defaultChecked={i === 0} disabled={dis} aria-label={aria} />
+            {ic ? icon(ic) : null}{text ? <span>{text}</span> : null}
+          </SegmentedControl.Item>
+        ))}
+      </SegmentedControl.Root>
+    </SegmentedControl>
+  );
+}
+
+function SegmentedDemo() {
+  const [cycle, setCycle] = useState('월간');
+  return (
+    <>
+      <div className="pv-stack">
+        <section data-example="글자만">
+          <div className="pv-cap">글자만 — 누르면 알약이 미끄러진다. 방향키도 된다.</div>
+          <div className="pv-row">
+            <Seg name="cycle" label="청구 주기" id="pv-seg1" onChange={d => setCycle(d.value)} items={[['월간', '월간'], ['연간', '연간'], ['평생', '평생']]} />
+            <span className="pv-out" id="pv-seg1-out" aria-live="polite">{cycle}</span>
+          </div>
+        </section>
+        <section data-example="아이콘만 · 작은 크기">
+          <div className="pv-cap">아이콘만 (이름은 aria-label) · 작은 크기</div>
+          <div className="pv-row">
+            <Seg name="view" label="보기 방식" items={[['list', '', 'list-bullets', false, '목록'], ['grid', '', 'squares-four', false, '바둑판']]} />
+            <Seg name="seg-align" label="글자 정렬" size="sm" items={[['left', '', 'text-align-left', false, '왼쪽 정렬'], ['center', '', 'text-align-center', false, '가운데 정렬'], ['right', '', 'text-align-right', false, '오른쪽 정렬']]} />
+          </div>
+        </section>
+        <section data-example="아이콘과 글자 · 꺼진 칸">
+          <div className="pv-cap">아이콘과 글자 · 꺼진 칸</div>
+          <div className="pv-row">
+            <Seg name="scope" label="공개 범위" items={[['me', '나만', 'lock-simple'], ['team', '팀', 'users'], ['all', '전체', 'eye', true]]} />
+          </div>
+        </section>
+        <section data-example="한 줄을 채우는 변형">
+          <div className="pv-cap">한 줄을 채우는 변형</div>
+          <Seg name="term" label="기간" block items={[['7', '7일'], ['30', '30일'], ['90', '90일']]} />
+        </section>
+      </div>
+      <div className="pv-v2-wrap" style={{ padding: '0 0 var(--cherrie-space-24)' }}>
+        <section className="pv-v2 pv-v2--narrow" style={{ display: 'grid', gap: 'var(--cherrie-space-8)', marginTop: 'var(--cherrie-gap-section)', minWidth: 0 }} data-example="넘침">
+          <p className="pv-cap" style={{ margin: 0 }}>넘침 · 항목이 칸보다 넓으면 옆으로 밀리고, 더 있는 쪽 끝 24px 을 흐린다. 고른 칸 표시는 글꼴이 바뀌어도 칸에 맞는다(ResizeObserver)</p>
+          <div style={{ width: '300px', maxWidth: '100%' }}>
+            <Seg name="seg-over" label="주문 단계" items={['전체 1,240', '결제 완료 32', '출고 준비 18', '배송 중 54', '배송 완료 1,130', '취소 6'].map((t, i) => [String(i), t])} />
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}
+
+export const demos = { Dialog: DialogDemo, Drawer: DrawerDemoFlat, Menu: MenuDemo, Combobox: ComboboxDemo, ToggleButton: ToggleButtonDemo, ToggleGroup: ToggleGroupDemo, SegmentedControl: SegmentedDemo };

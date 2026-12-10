@@ -72,6 +72,7 @@ React 연결 층은 찾기를 쓰지 않는다. 부위는 부품 컴포넌트(`<
 | `prop` | DOM 프로퍼티(`disabled`, `readOnly`, `value`) |
 | `text` | 글자 내용(앞뒤 공백 뺌) |
 | `ancestor` | 가장 가까운 그 태그 조상에서 읽기 |
+| `descendant` | 안쪽의 처음 맞는 요소에서 읽기 |
 | `part` | 다른 부위에서 읽기(옵션 전용) |
 | `any` | 차례로 읽어 처음 참인 값 |
 | `number`, `default` | 수로 바꾸기, 비었을 때의 값 |
@@ -204,6 +205,11 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | `announce` | 알림 칸의 글자를 비웠다가 다시 적는다(같은 문장도 다시 읽힌다) |
 | `emit` | 이벤트를 낸다(`native`면 `Event`, 아니면 `CustomEvent`). `cancelable`이면 막혔을 때 `otherwise`, 아니면 `then`을 보낸다. `detail`의 최상위 `Ref`는 요소로 바꾼다 |
 | `timer`, `cancel-timer` | 이름 붙은 타이머 |
+| `measure` | `target`의 자리(왼쪽·폭)를 재서 `into`에 CSS 변수(`vars.left`·`vars.width`)로 적는다. `reveal`이면 `into`를 가로로 스크롤해 `target`을 보인다 |
+| `observe-resize` | `targets`의 크기가 바뀌거나 글꼴을 다 읽으면 `then`을 보낸다. 같은 `id`는 바꿔 단다 |
+| `set-prop` | DOM 프로퍼티를 적는다(라디오 `checked`처럼 속성으로 못 적는 값) |
+| `watch-overflow` | 가로로 넘치는 칸에 앞·뒤로 더 있음을 `data-overflow-start`·`data-overflow-end`로 알린다(스크롤·크기 바뀜마다). 옛 `00-core.js`의 가로 넘침 표시 |
+| `fit` | `items`를 모두 보이고 `container`가 가로로 넘치면 뒤에서부터 숨긴다(앞 `keep`개는 남기고, `alongside[i-1]`도 같이). 넘치지 않으면 `reserve`를 숨긴다. 숨긴 수를 `{ ...then, count }`로 보낸다 |
 
 모르는 효과를 받으면 실행기는 오류를 던진다. 코어와 실행기의 판이 어긋났다는 뜻이기 때문이다.
 
@@ -238,6 +244,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 2단계 검토 반영 | Dialog 부위 `cancel` 추가. alertdialog의 첫 초점이 「발의 첫 닫는 단추」에서 「`data-autofocus` → `cancel` 부위 → 상자 자체」로 바뀜 | 위험 확인 대화상자의 취소 단추에 `data-cherrie-part="cancel"`을 단다. 없으면 초점이 상자로 간다 |
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
+| 7단계(list-b) | 효과 `measure`·`observe-resize`·`set-prop`·`fit`·`watch-overflow`, `ReadSpec.descendant` 추가. Toolbar·ToggleGroup 방향 옵션 `orientation`. 부품 ToggleButton·ToggleGroup·SegmentedControl·Toolbar | 직접 그리는 연결 층의 효과 실행기는 새 효과 다섯을 처리한다(바닐라·React·Vue는 공용 `dom/effects.js`) |
 
 ## 요소를 그리는 연결 층(React·Vue)
 

@@ -9,6 +9,10 @@ import { splitHit, particle, filterOptions } from '../../src/headless/core/text.
 import { createStack } from '../../src/headless/core/stack.js';
 import { applyBundle, restore } from '../../src/headless/vanilla/apply.js';
 import { navigate, typeahead, startsWithText, listboxNodes } from '../../src/headless/core/listbox.js';
+import { toggleButton } from '../../src/headless/core/toggle-button.js';
+import { toggleGroup } from '../../src/headless/core/toggle-group.js';
+import { segmented } from '../../src/headless/core/segmented.js';
+import { toolbar } from '../../src/headless/core/toolbar.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 assert.equal(typeof globalThis.document, 'undefined', 'node 에는 document 가 없어야 한다');
@@ -712,6 +716,140 @@ test('목록 상자 그리기: 고름·꺼짐·강조를 ARIA 와 data-* 로 한
   assert.equal(empty[0].attrs['data-cherrie-part'], 'status');
   const start = listboxNodes({ listId: 'L', items: [items[2]], optionId: String, optionKey: o => o.value, row: () => 0, selected: () => true, active: -1, check: 'start' });
   assert.equal(start[0].children[0].attrs['data-cherrie-part'], 'option-check', '체크 표시를 앞에 둘 수 있다(메뉴 면)');
+});
+
+/* ── 7단계 list-b: ToggleButton·ToggleGroup·SegmentedControl·Toolbar ── */
+const baseInit = (name, over = {}) => ({ name, options: {}, ids: {}, items: {}, label: '', ...over });
+
+test('ToggleButton: 누르면 켜짐을 바꾸고 두 이름으로 알림, 묶음 안이면 손대지 않음', () => {
+  const m = toggleButton.create(baseInit('toggle-button', { options: { pressed: false } }));
+  assert.equal(m.props('root').attrs['aria-pressed'], 'false');
+  assert.equal(m.props('root').attrs['data-pressed'], false);
+  fire(m, 'root', 'click');
+  const fx = m.takeEffects();
+  assert.equal(m.props('root').attrs['aria-pressed'], 'true');
+  assert.equal(m.props('root').attrs['data-pressed'], true);
+  assert.deepEqual(fx.filter(f => f.type === 'emit').map(f => f.name), ['cherrie-toggle:change', 'cherrie-toggle-button:change']);
+  assert.deepEqual(fx[0].detail, { pressed: true });
+  const radio = toggleButton.create(baseInit('toggle-button', { options: { pressed: true, radio: true } }));
+  assert.equal(radio.props('root').attrs['aria-checked'], 'true', 'role=radio 면 aria-checked');
+  assert.equal(radio.props('root').attrs['aria-pressed'], undefined);
+  const managed = toggleButton.create(baseInit('toggle-button', { options: { managed: true } }));
+  assert.deepEqual(managed.props('root').attrs, {}, '묶음이 맡는 단추에는 아무것도 적지 않는다');
+  const off = toggleButton.create(baseInit('toggle-button', { options: { disabled: true } }));
+  fire(off, 'root', 'click');
+  assert.equal(off.props('root').attrs['aria-pressed'], 'false', '꺼진 단추는 바뀌지 않는다');
+});
+
+const tgItems = [{ key: 'a', value: 'L' }, { key: 'b', value: 'C', on: true }, { key: 'c', value: 'R' }];
+test('ToggleGroup: 하나 고르기는 radiogroup·aria-checked, 화살표로 옮기며 고름', () => {
+  const m = toggleGroup.create(baseInit('toggle-group', { options: { mode: 'single' }, items: { item: tgItems } }));
+  assert.equal(m.props('root').attrs.role, 'radiogroup');
+  assert.equal(m.props('item', 'b').attrs['aria-checked'], 'true');
+  assert.equal(m.props('item', 'b').attrs.tabindex, '0', '고른 칸이 Tab 자리');
+  assert.equal(m.props('item', 'a').attrs.tabindex, '-1');
+  const e = fire(m, 'item', 'keydown', ev({ key: 'ArrowRight' }), info(), 'b');
+  assert.ok(e.prevented);
+  const fx = m.takeEffects();
+  assert.equal(m.api.value(), 'R');
+  assert.ok(types(fx).includes('focus'));
+  assert.deepEqual(fx.find(f => f.type === 'emit').detail, { value: 'R' });
+});
+
+test('ToggleGroup: 여러 개는 group·aria-pressed, 막대 안이면 이동을 맡지 않음', () => {
+  const m = toggleGroup.create(baseInit('toggle-group', { options: { mode: 'multiple' }, items: { item: tgItems } }));
+  assert.equal(m.props('root').attrs.role, 'group');
+  fire(m, 'item', 'click', ev(), info(), 'a');
+  assert.deepEqual(m.api.value(), ['L', 'C']);
+  assert.equal(m.props('item', 'a').attrs['aria-pressed'], 'true');
+  m.api.set(['R']);
+  assert.deepEqual(m.api.value(), ['R']);
+  const bar = toggleGroup.create(baseInit('toggle-group', { options: { mode: 'single', inToolbar: true }, items: { item: tgItems } }));
+  assert.equal(bar.props('item', 'a').attrs.tabindex, undefined, 'tabindex 는 Toolbar 가 맡는다');
+  const e = fire(bar, 'item', 'keydown', ev({ key: 'ArrowRight' }), info(), 'b');
+  assert.equal(e.prevented, false);
+});
+
+test('SegmentedControl: 붙이면 재고 지켜보고 준비, 고르면 다시 재고 알림, set 은 checked 를 적음', () => {
+  const m = segmented.create(baseInit('segmented', { items: {
+    item: [{ key: 'l1' }, { key: 'l2' }, { key: 'l3' }],
+    input: [{ key: 'i1', value: 'd', checked: false }, { key: 'i2', value: 'w', checked: true }, { key: 'i3', value: 'm', checked: false }]
+  } }));
+  m.connect();
+  let fx = m.takeEffects();
+  assert.deepEqual(types(fx), ['measure', 'observe-resize', 'watch-overflow', 'timer']);
+  assert.equal(fx[0].target.key, 'l2', '고른 칸의 label 을 잰다');
+  assert.equal(fx[0].reveal, true);
+  assert.equal(m.props('root').style['--_i'], '1');
+  assert.equal(m.props('root').style['--_n'], '3');
+  m.send({ type: 'ready' });
+  assert.equal(m.props('root').attrs['data-ready'], true);
+  m.takeEffects();
+  fire(m, 'input', 'input', ev(), info(), 'i3');
+  fx = m.takeEffects();
+  assert.equal(fx[0].target.key, 'l3');
+  assert.deepEqual(fx.find(f => f.type === 'emit').detail, { value: 'm' });
+  m.api.set('d');
+  fx = m.takeEffects();
+  assert.deepEqual(fx.filter(f => f.type === 'set-prop').map(f => [f.target.key, f.value]), [['i1', true], ['i2', false], ['i3', false]]);
+  assert.equal(fx.some(f => f.type === 'emit'), false, '바깥에서 바꾸면 알리지 않는다');
+  assert.equal(m.api.value(), 'd');
+});
+
+const barItems = [
+  { key: 'b', label: '굵게', pressed: 'false', group: 'g1' },
+  { key: 'x', label: '꺼짐', disabled: true, group: 'g1' },
+  { key: 'r1', label: '왼쪽', role: 'radio', checked: 'true', group: 'g2', icon: 'align-left' },
+  { key: 'r2', label: '가운데', role: 'radio', checked: 'false', group: 'g2' },
+  { key: 'u', label: '실행 취소', group: 'g3' }
+];
+test('Toolbar: roving tabindex, 꺼진 칸 건너뛰기, 끝에서 처음으로', () => {
+  const m = toolbar.create(baseInit('toolbar', { items: { item: barItems, group: [{ key: 'g1' }, { key: 'g2' }, { key: 'g3' }], sep: [{ key: 's1' }, { key: 's2' }] } }));
+  assert.equal(m.props('item', 'b').attrs.tabindex, '0');
+  assert.deepEqual(m.props('item', 'x').attrs, {}, '꺼진 칸은 칸이 아니다');
+  fire(m, 'item', 'keydown', ev({ key: 'ArrowRight' }), info(), 'b');
+  let fx = m.takeEffects();
+  assert.equal(fx[0].target.key, 'r1', '꺼진 칸을 건너뛴다');
+  assert.equal(m.props('item', 'r1').attrs.tabindex, '0');
+  fire(m, 'item', 'keydown', ev({ key: 'End' }), info(), 'r1');
+  fire(m, 'item', 'keydown', ev({ key: 'ArrowRight' }), info(), 'u');
+  assert.equal(m.props('item', 'b').attrs.tabindex, '0', '끝에서 → 는 처음');
+  const v = toolbar.create(baseInit('toolbar', { options: { orientation: 'vertical' }, items: { item: barItems } }));
+  assert.equal(fire(v, 'item', 'keydown', ev({ key: 'ArrowRight' }), info(), 'b').prevented, false, '세로 막대는 ↓↑ 로 옮긴다');
+  assert.equal(fire(v, 'item', 'keydown', ev({ key: 'ArrowDown' }), info(), 'b').prevented, true);
+  assert.equal(v.props('root').attrs['aria-orientation'], 'vertical');
+  const vg = toggleGroup.create(baseInit('toggle-group', { options: { mode: 'single', orientation: 'vertical' }, items: { item: tgItems } }));
+  assert.equal(fire(vg, 'item', 'keydown', ev({ key: 'ArrowDown' }), info(), 'b').prevented, true, '세로 묶음도 orientation 으로');
+});
+
+test('Toolbar: 넘치면 fit 결과대로 뒤 묶음을 숨기고 더보기 메뉴에 같은 칸, 메뉴를 누르면 원래 칸을 누름', () => {
+  const m = toolbar.create(baseInit('toolbar', { items: { item: barItems, group: [{ key: 'g1' }, { key: 'g2' }, { key: 'g3' }], sep: [{ key: 's1' }, { key: 's2' }] } }));
+  m.connect();
+  let fx = m.takeEffects();
+  assert.deepEqual(types(fx), ['fit', 'observe-resize']);
+  assert.equal(fx[0].keep, 1);
+  assert.equal(m.props('more'), null, '넘치기 전에는 더보기를 만들지 않는다');
+  m.send({ type: 'fitted', count: 2 });
+  fx = m.takeEffects();
+  assert.deepEqual(types(fx), ['fit'], '처음 넘치면 더보기를 넣고 다시 잰다');
+  m.send({ type: 'fitted', count: 2 });
+  assert.equal(m.props('group', 'g1').attrs.hidden, false);
+  assert.equal(m.props('group', 'g2').attrs.hidden, true);
+  assert.equal(m.props('sep', 's1').attrs.hidden, true, '숨는 묶음 앞의 구분선도 숨는다');
+  assert.equal(m.props('more').attrs.hidden, false);
+  const [trigger, menuEl] = m.children('more');
+  assert.equal(trigger.attrs['data-cherrie'], 'menu');
+  assert.equal(trigger.attrs['aria-controls'], menuEl.attrs.id);
+  const entries = menuEl.children;
+  assert.deepEqual(entries.map(x => x.attrs.role), ['menuitemradio', 'menuitemradio', 'separator', 'menuitem']);
+  assert.equal(entries[0].attrs['aria-checked'], 'true');
+  assert.equal(entries[0].attrs.name, 'g2', '라디오 묶음 이름');
+  entries[1].on.click();
+  fx = m.takeEffects();
+  assert.deepEqual(fx[0], { type: 'emit', target: { $part: 'item', key: 'r2' }, name: 'click', native: true });
+  m.send({ type: 'fitted', count: 0 });
+  assert.equal(m.props('more').attrs.hidden, true);
+  assert.equal(m.children('more')[1].children.length, 4, '다시 넓어져도 메뉴는 마지막 것을 둔다');
 });
 
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);

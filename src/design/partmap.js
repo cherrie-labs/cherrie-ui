@@ -451,5 +451,237 @@ export const partmap = {
       }
     },
     "iconSlots": []
+  },
+  "segmented": {
+    "component": "SegmentedControl",
+    "headless": "segmented",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-segmented",
+        "states": [
+          "data-ready",
+          "data-overflow-start",
+          "data-overflow-end"
+        ],
+        "variants": {
+          "size": {
+            "sm": "cherrie-segmented--sm"
+          },
+          "block": {
+            "true": "cherrie-segmented--block"
+          },
+          "onSunken": {
+            "true": "cherrie-segmented--on-sunken"
+          }
+        },
+        "note": "알약 자리(--_x·--_w)는 헤드리스의 measure 효과가 적는다"
+      },
+      "thumb": {
+        "name": "Indicator",
+        "class": "cherrie-segmented__thumb",
+        "in": "root",
+        "note": "고른 칸을 따라가는 알약. 헤드리스가 만들어 넣는다"
+      },
+      "item": {
+        "name": "Item",
+        "class": "cherrie-segmented__item",
+        "in": "root",
+        "states": [
+          ":has(input:checked)",
+          ":has(input:disabled)"
+        ],
+        "variants": {
+          "iconOnly": {
+            "true": "cherrie-segmented__item--icon"
+          }
+        }
+      },
+      "input": {
+        "name": "Input",
+        "class": "cherrie-segmented__input",
+        "in": "item",
+        "props": {
+          "type": "radio"
+        },
+        "states": [
+          ":checked",
+          ":disabled"
+        ]
+      }
+    },
+    "iconSlots": []
+  },
+  "toggle-button": {
+    "component": "ToggleButton",
+    "headless": "toggle-button",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-toggle-button",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "aria-pressed",
+          "aria-checked",
+          ":disabled",
+          "aria-disabled"
+        ],
+        "variants": {
+          "variant": {
+            "outline": "cherrie-toggle-button--outline"
+          },
+          "size": {
+            "sm": "cherrie-toggle-button--sm"
+          },
+          "iconOnly": {
+            "true": "cherrie-toggle-button--icon"
+          }
+        },
+        "note": "켜진 모양 아이콘(별·하트·종·눈·자물쇠)을 채운 굵기로 그리는 일은 디자인 묶음(src/design/pressed-icons.js)이 aria-pressed 를 읽고 한다"
+      }
+    },
+    "iconSlots": []
+  },
+  "toggle-group": {
+    "component": "ToggleGroup",
+    "headless": "toggle-group",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-toggle-group",
+        "variants": {
+          "variant": {
+            "outline": "cherrie-toggle-group--outline"
+          }
+        }
+      },
+      "item": {
+        "name": "Item",
+        "class": "cherrie-toggle-button",
+        "in": "root",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "aria-pressed",
+          "aria-checked",
+          ":disabled",
+          "aria-disabled"
+        ],
+        "variants": {
+          "variant": {
+            "outline": "cherrie-toggle-button--outline"
+          },
+          "size": {
+            "sm": "cherrie-toggle-button--sm"
+          },
+          "iconOnly": {
+            "true": "cherrie-toggle-button--icon"
+          }
+        }
+      }
+    },
+    "iconSlots": []
+  },
+  "toolbar": {
+    "component": "Toolbar",
+    "headless": "toolbar",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-toolbar",
+        "props": {
+          "role": "toolbar"
+        }
+      },
+      "strip": {
+        "name": "Items",
+        "class": "cherrie-toolbar__items",
+        "in": "root",
+        "note": "넘침을 재는 칸 띠"
+      },
+      "group": {
+        "name": "Group",
+        "class": "cherrie-toolbar__group",
+        "in": "strip",
+        "states": [
+          "[hidden]"
+        ],
+        "note": "넘치면 뒤에서부터 접히는 단위"
+      },
+      "sep": {
+        "name": "Separator",
+        "class": "cherrie-toolbar__sep",
+        "in": "strip",
+        "props": {
+          "role": "separator",
+          "aria-orientation": "vertical"
+        },
+        "states": [
+          "[hidden]"
+        ]
+      },
+      "item": {
+        "name": "Item",
+        "in": "group",
+        "note": "막대의 칸. 모양은 Button·ToggleButton 을 작성자가 고른다"
+      },
+      "more": {
+        "name": "More",
+        "class": "cherrie-menu-anchor cherrie-toolbar__more",
+        "in": "root",
+        "states": [
+          "[hidden]"
+        ],
+        "note": "넘친 묶음을 담는 더보기. 헤드리스가 만들어 넣는다"
+      },
+      "more-trigger": {
+        "vnode": true,
+        "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm",
+        "in": "more"
+      },
+      "more-menu": {
+        "vnode": true,
+        "class": "cherrie-menu cherrie-menu--end",
+        "in": "more"
+      },
+      "more-item": {
+        "vnode": true,
+        "class": "cherrie-menu__item",
+        "in": "more-menu"
+      },
+      "more-text": {
+        "vnode": true,
+        "class": "cherrie-menu__text",
+        "in": "more-item"
+      },
+      "more-check": {
+        "vnode": true,
+        "class": "cherrie-menu__check",
+        "in": "more-item"
+      },
+      "more-sep": {
+        "vnode": true,
+        "class": "cherrie-menu__sep",
+        "in": "more-menu"
+      }
+    },
+    "iconSlots": [
+      {
+        "part": "more-trigger",
+        "icon": "dots-three"
+      },
+      {
+        "part": "more-check",
+        "icon": "check"
+      },
+      {
+        "part": "more-item",
+        "icon": "*",
+        "note": "접힌 칸의 아이콘(data-icon). 앱이 쓰는 아이콘을 아이콘 등록부에 더한다"
+      }
+    ]
   }
 };
