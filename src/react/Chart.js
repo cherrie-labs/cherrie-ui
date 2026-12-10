@@ -10,78 +10,117 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "Chart" });
 
 /** 헤드리스 부위 root. 축·막대·선·툴팁·표는 디자인 층(그리기)이 그린다. 헤드리스는 범례 켜고 끄기와 키보드로 값 훑기만 한다. 무늬 채움(cherrie-chart--texture)도 그리기가 붙인다 */
-const ChartRoot = React.forwardRef(function ChartRoot({ className, children, variant, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-chart", {"spark":"cherrie-chart--spark"}[variant], className) }, children);
+const ChartRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { variant?: "spark" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ChartRoot({ className, children, variant, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-chart", {"spark":"cherrie-chart--spark"}[/** @type {NonNullable<typeof variant>} */ (variant)], className) }, children);
 });
 ChartRoot.displayName = "Chart.Root";
 
 /** 디자인만의 부위(div) */
-const ChartHead = React.forwardRef(function ChartHead({ as, className, children, ...props }, ref) {
+const ChartHead = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ChartHead({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chart__head", className) }, children);
 });
 ChartHead.displayName = "Chart.Head";
 
 /** 디자인만의 부위(div) */
-const ChartTitles = React.forwardRef(function ChartTitles({ as, className, children, ...props }, ref) {
+const ChartTitles = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ChartTitles({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chart__titles", className) }, children);
 });
 ChartTitles.displayName = "Chart.Titles";
 
 /** 디자인만의 부위(div) */
-const ChartTitle = React.forwardRef(function ChartTitle({ as, className, children, ...props }, ref) {
+const ChartTitle = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ChartTitle({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chart__title", className) }, children);
 });
 ChartTitle.displayName = "Chart.Title";
 
 /** 디자인만의 부위(div) */
-const ChartSubtitle = React.forwardRef(function ChartSubtitle({ as, className, children, ...props }, ref) {
+const ChartSubtitle = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ChartSubtitle({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chart__subtitle", className) }, children);
 });
 ChartSubtitle.displayName = "Chart.Subtitle";
 
 /** 디자인만의 부위(div) */
-const ChartLegend = React.forwardRef(function ChartLegend({ as, className, children, ...props }, ref) {
+const ChartLegend = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ChartLegend({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), "role": "group", ...props, ref, className: cx("cherrie-chart__legend", className) }, children);
 });
 ChartLegend.displayName = "Chart.Legend";
 
 /** 헤드리스 부위 legend-item. data-key 에 계열 이름을 단다. 누르면 켜고 끄고, Shift 와 함께면 그 계열만 남긴다. 마지막 하나는 끄지 않는다(aria-disabled) */
-const ChartLegendItem = React.forwardRef(function ChartLegendItem({ className, children, ...props }, ref) {
+const ChartLegendItem = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ChartLegendItem({ className, children, ...props }, ref) {
   return h(H.LegendItem, { "type": "button", ...props, ref, className: cx("cherrie-chart__legend-item", className) }, children);
 });
 ChartLegendItem.displayName = "Chart.LegendItem";
 
 /** 디자인만의 부위(span). 계열 색 견본. aria-hidden */
-const ChartKey = React.forwardRef(function ChartKey({ as, className, children, variant, ...props }, ref) {
-  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chart__key", {"line":"cherrie-chart__key--line","rect":"cherrie-chart__key--rect"}[variant], className) }, children);
+const ChartKey = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { variant?: "line" | "rect" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ChartKey({ as, className, children, variant, ...props }, ref) {
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chart__key", {"line":"cherrie-chart__key--line","rect":"cherrie-chart__key--rect"}[/** @type {NonNullable<typeof variant>} */ (variant)], className) }, children);
 });
 ChartKey.displayName = "Chart.Key";
 
 /** 디자인만의 부위(span) */
-const ChartLegendLabel = React.forwardRef(function ChartLegendLabel({ as, className, children, ...props }, ref) {
+const ChartLegendLabel = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ChartLegendLabel({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chart__legend-label", className) }, children);
 });
 ChartLegendLabel.displayName = "Chart.LegendLabel";
 
 /** 헤드리스 부위 plot. 그림 칸. data-count 에 훑을 수 있는 점 수를 단다(훑기를 끈 차트는 0). 이 칸에서 ←→↑↓·Home·End 로 값을 훑고 Esc 로 푼다 */
-const ChartPlot = React.forwardRef(function ChartPlot({ className, children, ...props }, ref) {
+const ChartPlot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ChartPlot({ className, children, ...props }, ref) {
   return h(H.Plot, { "tabIndex": 0, "role": "group", ...props, ref, className: cx("cherrie-chart__plot", className) }, children);
 });
 ChartPlot.displayName = "Chart.Plot";
 
 /** 디자인만의 부위(div). 툴팁. aria-hidden. 낭독은 알림 칸이 맡는다 */
-const ChartTip = React.forwardRef(function ChartTip({ as, className, children, ...props }, ref) {
+const ChartTip = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ChartTip({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chart__tip", className) }, children);
 });
 ChartTip.displayName = "Chart.Tip";
 
 /** 디자인만의 부위(div). 표 보기 */
-const ChartTable = React.forwardRef(function ChartTable({ as, className, children, ...props }, ref) {
+const ChartTable = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ChartTable({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-chart__table", className) }, children);
 });
 ChartTable.displayName = "Chart.Table";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(없음)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function Chart(props) {
   return h(H, props);
 }

@@ -5,16 +5,22 @@ import { cx } from "./shared.js";
 const h = React.createElement;
 
 /** StatusDot 자신(span). 꾸밈이면 aria-hidden 이 붙고, 점만 뜻을 나르면 aria-label 과 role="img"를 단다(aria-label 이 있으면 aria-hidden 이 붙지 않는다) */
-const StatusDotRoot = React.forwardRef(function StatusDotRoot({ as, className, children, tone, size, hollow, live, ...props }, ref) {
+const StatusDotRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { tone?: "success" | "warning" | "danger" | "info" | "neutral" | "key", size?: "sm" | "lg", hollow?: boolean, live?: boolean }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function StatusDotRoot({ as, className, children, tone, size, hollow, live, ...props }, ref) {
   const tag = as || "span";
-  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...(tag === "span" && props["aria-label"] == null ? { "aria-hidden": "true" } : {}), ...props, ref, className: cx("cherrie-status-dot", {"success":"cherrie-status-dot--success","warning":"cherrie-status-dot--warning","danger":"cherrie-status-dot--danger","info":"cherrie-status-dot--info","neutral":"cherrie-status-dot--neutral","key":"cherrie-status-dot--key"}[tone], {"sm":"cherrie-status-dot--sm","lg":"cherrie-status-dot--lg"}[size], hollow && "cherrie-status-dot--hollow", live && "cherrie-status-dot--live", className) }, children);
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...(tag === "span" && props["aria-label"] == null ? { "aria-hidden": "true" } : {}), ...props, ref, className: cx("cherrie-status-dot", {"success":"cherrie-status-dot--success","warning":"cherrie-status-dot--warning","danger":"cherrie-status-dot--danger","info":"cherrie-status-dot--info","neutral":"cherrie-status-dot--neutral","key":"cherrie-status-dot--key"}[/** @type {NonNullable<typeof tone>} */ (tone)], {"sm":"cherrie-status-dot--sm","lg":"cherrie-status-dot--lg"}[/** @type {NonNullable<typeof size>} */ (size)], hollow && "cherrie-status-dot--hollow", live && "cherrie-status-dot--live", className) }, children);
 });
 StatusDotRoot.displayName = "StatusDot";
 
 /** 부위(span). 점과 글자를 한 줄로 묶는다 */
-const StatusDotStatus = React.forwardRef(function StatusDotStatus({ as, className, children, size, ...props }, ref) {
+const StatusDotStatus = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { size?: "sm" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function StatusDotStatus({ as, className, children, size, ...props }, ref) {
   const tag = as || "span";
-  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-status", {"sm":"cherrie-status--sm"}[size], className) }, children);
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-status", {"sm":"cherrie-status--sm"}[/** @type {NonNullable<typeof size>} */ (size)], className) }, children);
 });
 StatusDotStatus.displayName = "StatusDot.Status";
 

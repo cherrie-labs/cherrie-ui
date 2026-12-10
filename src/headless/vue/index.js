@@ -30,7 +30,8 @@ export const CherrieRoot = defineComponent({
   }
 });
 
-/** 묶음의 속성 → Vue 속성. undefined 는 넣지 않는다(작성자 값을 둔다). 참은 "", 거짓·null 은 null(뺀다) */
+/** 묶음의 속성 → Vue 속성. undefined 는 넣지 않는다(작성자 값을 둔다). 참은 "", 거짓·null 은 null(뺀다)
+ * @param {Record<string, unknown> | undefined} attrs */
 export function normalizeAttrs(attrs) {
   /** @type {Record<string, any>} */
   const out = {};
@@ -41,7 +42,7 @@ export function normalizeAttrs(attrs) {
   return out;
 }
 
-const kebab = k => k.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`);
+const kebab = (/** @type {string} */ k) => k.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`);
 
 /**
  * 공급자가 받은 속성(선언하지 않은 속성이라 Vue 가 이름을 바꾸지 않는다)을 명세의 이름과 값으로 읽는 보기.
@@ -60,13 +61,13 @@ export function specProps(spec, attrs) {
   Object.entries(spec.options || {}).forEach(([k, rs]) => {
     if (rs.present || rs.equals !== undefined || rs.any || ["disabled", "readOnly"].includes(/** @type {string} */ (rs.prop))) bools.add(k);
   });
-  const read = k => (k in attrs ? attrs[k] : attrs[kebab(k)]);
+  const read = (/** @type {string} */ k) => (k in attrs ? attrs[k] : attrs[kebab(k)]);
   return new Proxy({}, {
     get(_, k) {
       if (typeof k !== "string") return undefined;
       const v = read(k);
       // 같은 사건에 처리기가 여럿이면(v-model:open 과 @update:open) Vue 는 배열로 준다. 차례로 모두 부른다
-      if (Array.isArray(v) && /^on[A-Z]/.test(k)) return (...args) => v.forEach(fn => typeof fn === "function" && fn(...args));
+      if (Array.isArray(v) && /^on[A-Z]/.test(k)) return (/** @type {unknown[]} */ ...args) => v.forEach(fn => typeof fn === "function" && fn(...args));
       return v === "" && bools.has(k) ? true : v;
     },
     has(_, k) { return typeof k === "string" && read(k) !== undefined; }
@@ -88,15 +89,17 @@ function eventProps(inst, on, user, capture) {
     const base = `on${name[0].toUpperCase()}${name.slice(1)}`;
     const prop = capture && capture.includes(/** @type {import("../core/contract").EventName} */ (name)) ? `${base}Capture` : base;
     const mine = user && user[prop];
-    out[prop] = e => {
+    out[prop] = (/** @type {Event} */ e) => {
       if (typeof mine === "function") mine(e);
       if (e.defaultPrevented && mine) return;
-      fn(e, infoOf(inst, e, e.currentTarget));
+      fn(e, infoOf(inst, e, /** @type {Element} */ (e.currentTarget)));
     };
   });
   return out;
 }
 
+/** 코어가 낸 VNode 를 Vue 요소로(React 연결 층과 같다)
+ * @param {Inst} inst @param {VNode | string} vn @param {number} i @returns {import("vue").VNode | string} */
 function renderVNode(inst, vn, i) {
   if (typeof vn === "string") return vn;
   const attrs = vn.attrs || {};
@@ -119,7 +122,8 @@ function renderVNode(inst, vn, i) {
  *   decorateElement: 중첩 부품(명세의 nested)이 만들어 넣는 요소에 디자인을 적는 바닐라 꼴 갈고리(디자인 묶음의 createDecorator())
  */
 export function createComponent(spec, opts = {}) {
-  const CTX = Symbol(`cherrie-${spec.name}`);
+  /** 공급자가 부위에 나눠 주는 것 */
+  const CTX = /** @type {import("vue").InjectionKey<{ inst: Inst, state: import("vue").ShallowRef<unknown>, rev: import("vue").Ref<number> }>} */ (Symbol(`cherrie-${spec.name}`));
   const display = opts.displayName || pascal(spec.name);
   // 모음 부위 → 그 항목마다 만들어 넣는 부위들(generate.each). 항목 요소 바로 뒤에 그린다(React 연결 층과 같다). 계약 변경(0.2 7단계 input)
   /** @type {Record<string, string[]>} */
@@ -151,7 +155,7 @@ export function createComponent(spec, opts = {}) {
       let disconnect = () => {};
       onMounted(() => {
         // 붙기 전에 제어 값을 맞추고 붙을 때의 알림을 한 번으로 거르는 dom/instance.js 의 connect(React 와 같다)
-        disconnect = /** @type {{ connect(): () => void }} */ (/** @type {unknown} */ (inst)).connect();
+        disconnect = inst.connect();
         inst.committed = state.value;
         inst.sync();
       });
@@ -182,7 +186,7 @@ export function createComponent(spec, opts = {}) {
       /** @type {Element | null} */
       let host = null;
       let detach = () => {};
-      const own = el => {
+      const own = (/** @type {Element | null} */ el) => {
         all.forEach(p => inst.register(p, key, el));
         if (el === host || !(spec.nested && spec.nested.length)) return;
         detach(); detach = () => {};
@@ -210,7 +214,7 @@ export function createComponent(spec, opts = {}) {
           ...rest, ...normalizeAttrs(merged.attrs), ...eventProps(inst, merged.on, rest, merged.capture), ref: own
         };
         // 코어가 읽는 속성(항목의 role·aria-checked 등)을 작성자가 주면 그것이 원천이다
-        inst.inputs(all).forEach(a => { if (rest[a] !== undefined) out[a] = rest[a]; });
+        inst.inputs(all).forEach((/** @type {string} */ a) => { if (rest[a] !== undefined) out[a] = rest[a]; });
         // aria-invalid 는 작성자·코어 어느 쪽이라도 "true" 면 "true" 다(dom/attr-merge.js, 모든 연결 층이 같은 규칙)
         out = keepAuthorTrue(out, rest);
         if (Object.keys(merged.style).length || userStyle) out.style = [userStyle, merged.style];
@@ -231,7 +235,7 @@ export function createComponent(spec, opts = {}) {
   Object.keys(spec.parts).forEach(name => { Comp[pascal(name)] = makePart([name]); });
 
   /** 만들어 넣는 부위의 자리 후보 순위를 아래로 알린다(React 의 Scope 와 같다) */
-  const SCOPE = Symbol(`cherrie-${spec.name}-scope`);
+  const SCOPE = /** @type {import("vue").InjectionKey<import("vue").ComputedRef<Record<string, number>>>} */ (Symbol(`cherrie-${spec.name}-scope`));
   Comp.Scope = defineComponent({
     name: `${display}Scope`,
     props: { ranks: { type: Object, required: true } },
@@ -252,7 +256,7 @@ export function createComponent(spec, opts = {}) {
     props: { part: { type: String, required: true }, rank: { type: Number, required: true }, render: { type: Object, required: true } },
     setup(props) {
       const ctx = inject(CTX, null);
-      const up = inject(SCOPE, computed(() => ({})));
+      const up = inject(SCOPE, computed(() => /** @type {Record<string, number>} */ ({})));
       const tick = ref(0);
       const id = useId();
       let off = () => {};

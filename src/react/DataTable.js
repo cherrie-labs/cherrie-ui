@@ -12,192 +12,288 @@ const H = createComponent(spec, { decorate: describe, decorateElement: createDec
 const Overflow = createComponent(overflowSpec, { displayName: "Overflow" });
 
 /** 헤드리스 부위 root. 헤드리스는 정렬·검색·거르기·선택·펼침·쪽 상태와 행 사이 키 이동만 한다. 행은 cherrie-datatable:view 의 keys 차례대로 그리기(바닐라 src/js/datatable-draw.js, React 는 앱)가 놓는다. 좁은 폭 쌓기(cherrie-table--stack)·열 폭 잠금·쪽 넘김 단추·빈 행·불러오는 중 행도 그리기 몫이다 */
-const DataTableRoot = React.forwardRef(function DataTableRoot({ className, children, variant, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-datatable", {"scroll":"cherrie-datatable--scroll"}[variant], className) }, children);
+const DataTableRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { variant?: "scroll" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableRoot({ className, children, variant, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-datatable", {"scroll":"cherrie-datatable--scroll"}[/** @type {NonNullable<typeof variant>} */ (variant)], className) }, children);
 });
 DataTableRoot.displayName = "DataTable.Root";
 
 /** 디자인만의 부위(div) */
-const DataTableHeader = React.forwardRef(function DataTableHeader({ as, className, children, ...props }, ref) {
+const DataTableHeader = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableHeader({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-datatable__head", className) }, children);
 });
 DataTableHeader.displayName = "DataTable.Header";
 
 /** 헤드리스 부위 toolbar. 고른 행이 있으면 inert(일괄 막대와 자리를 바꾼다) */
-const DataTableToolbar = React.forwardRef(function DataTableToolbar({ className, children, ...props }, ref) {
+const DataTableToolbar = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableToolbar({ className, children, ...props }, ref) {
   return h(H.Toolbar, { ...props, ref, className: cx("cherrie-datatable__toolbar", className) }, children);
 });
 DataTableToolbar.displayName = "DataTable.Toolbar";
 
 /** 디자인만의 부위(div) */
-const DataTableSearchBox = React.forwardRef(function DataTableSearchBox({ as, className, children, ...props }, ref) {
+const DataTableSearchBox = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableSearchBox({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-input-wrap", "cherrie-datatable__search", className) }, children);
 });
 DataTableSearchBox.displayName = "DataTable.SearchBox";
 
 /** 헤드리스 부위 search. 친 뒤 150ms 뒤에 거른다. Enter 는 바로 */
-const DataTableSearch = React.forwardRef(function DataTableSearch({ className, children, ...props }, ref) {
+const DataTableSearch = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableSearch({ className, children, ...props }, ref) {
   return h(H.Search, { "type": "search", "data-dt": "search", ...props, ref, className: cx("cherrie-input", "cherrie-input--sm", className) }, children);
 });
 DataTableSearch.displayName = "DataTable.Search";
 
 /** 디자인만의 부위(div) */
-const DataTableFilters = React.forwardRef(function DataTableFilters({ as, className, children, ...props }, ref) {
+const DataTableFilters = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableFilters({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), "role": "group", ...props, ref, className: cx("cherrie-datatable__filters", className) }, children);
 });
 DataTableFilters.displayName = "DataTable.Filters";
 
 /** 헤드리스 부위 filter. data-dt-filter 와 data-col·data-value. 같은 열의 값끼리는 하나라도 맞으면 남긴다 */
-const DataTableFilter = React.forwardRef(function DataTableFilter({ className, children, ...props }, ref) {
+const DataTableFilter = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableFilter({ className, children, ...props }, ref) {
   return h(H.Filter, { "type": "button", ...props, ref, className: cx("cherrie-tag", "cherrie-tag--filter", className) }, children);
 });
 DataTableFilter.displayName = "DataTable.Filter";
 
 /** 디자인만의 부위(div). 열 보이기 메뉴(data-dt-columns)·행 높이 탭(data-rows)·단추 자리 */
-const DataTableTools = React.forwardRef(function DataTableTools({ as, className, children, ...props }, ref) {
+const DataTableTools = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableTools({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-datatable__tools", className) }, children);
 });
 DataTableTools.displayName = "DataTable.Tools";
 
 /** 헤드리스 부위 bulk. 고른 행이 없으면 inert */
-const DataTableBulk = React.forwardRef(function DataTableBulk({ className, children, ...props }, ref) {
+const DataTableBulk = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableBulk({ className, children, ...props }, ref) {
   return h(H.Bulk, { "role": "group", ...props, ref, className: cx("cherrie-datatable__bulk", className) }, children);
 });
 DataTableBulk.displayName = "DataTable.Bulk";
 
 /** 디자인만의 부위(span) */
-const DataTableCountBox = React.forwardRef(function DataTableCountBox({ as, className, children, ...props }, ref) {
+const DataTableCountBox = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableCountBox({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-datatable__count", className) }, children);
 });
 DataTableCountBox.displayName = "DataTable.CountBox";
 
 /** 헤드리스 부위 count. 고른 행 수(천 단위 쉼표)를 헤드리스가 채운다 */
-const DataTableCount = React.forwardRef(function DataTableCount({ className, children, ...props }, ref) {
+const DataTableCount = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableCount({ className, children, ...props }, ref) {
   return h(H.Count, { "data-dt": "count", ...props, ref, className: cx(className) }, children);
 });
 DataTableCount.displayName = "DataTable.Count";
 
 /** 디자인만의 부위(div) */
-const DataTableBulkActions = React.forwardRef(function DataTableBulkActions({ as, className, children, ...props }, ref) {
+const DataTableBulkActions = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableBulkActions({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-datatable__bulk-actions", className) }, children);
 });
 DataTableBulkActions.displayName = "DataTable.BulkActions";
 
 /** 헤드리스 부위 action. data-action. 누르면 cherrie-datatable:bulk { action, keys } */
-const DataTableAction = React.forwardRef(function DataTableAction({ className, children, ...props }, ref) {
+const DataTableAction = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableAction({ className, children, ...props }, ref) {
   return h(H.Action, { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--text", "cherrie-btn--sm", className) }, children);
 });
 DataTableAction.displayName = "DataTable.Action";
 
 /** 헤드리스 부위 clear. 선택을 풀고 검색 칸으로 초점을 옮긴다 */
-const DataTableClear = React.forwardRef(function DataTableClear({ className, children, ...props }, ref) {
+const DataTableClear = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableClear({ className, children, ...props }, ref) {
   return h(H.Clear, { "type": "button", "data-dt": "clear", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--text", "cherrie-btn--sm", "cherrie-datatable__bulk-end", className) }, children);
 });
 DataTableClear.displayName = "DataTable.Clear";
 
 /** 디자인만의 부위(div). Table.Wrap 과 같다: 가로로 넘치면 헤드리스 넘침 명세(overflow)가 data-overflow-start·end(세로 스크롤 상자는 bottom)를 단다 */
-const DataTableWrap = React.forwardRef(function DataTableWrap({ as, className, children, scroll, stack, ...props }, ref) {
+const DataTableWrap = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { scroll?: boolean, stack?: boolean }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableWrap({ as, className, children, scroll, stack, ...props }, ref) {
   return h(Overflow, null, h(Overflow.Root, { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, as: as || "div", ref, className: cx("cherrie-table-wrap", scroll && "cherrie-table-wrap--scroll", stack && "cherrie-table-wrap--stack", className) }, children));
 });
 DataTableWrap.displayName = "DataTable.Wrap";
 
 /** 디자인만의 부위(table) */
-const DataTableTable = React.forwardRef(function DataTableTable({ as, className, children, ...props }, ref) {
+const DataTableTable = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableTable({ as, className, children, ...props }, ref) {
   return h(as || "table", { ...((as || "table") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-table", className) }, children);
 });
 DataTableTable.displayName = "DataTable.Table";
 
 /** 헤드리스 부위 head. aria-sort 를 단 머리가 정렬할 수 있는 열이다. data-col·data-type(text·number·date)·data-label. 처음 정렬은 마크업의 aria-sort(ascending·descending)에서 읽는다. 바닐라는 aria-sort 없이 data-col 만 단 머리도 이 부위로 읽어 짧은 열의 폭만 잠근다(min-width) */
-const DataTableColumnHeader = React.forwardRef(function DataTableColumnHeader({ className, children, ...props }, ref) {
+const DataTableColumnHeader = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableColumnHeader({ className, children, ...props }, ref) {
   return h(H.Head, { ...props, ref, className: cx(className) }, children);
 });
 DataTableColumnHeader.displayName = "DataTable.ColumnHeader";
 
 /** 헤드리스 부위 sort. 없으면 그리기가 머리 글자를 감싸 만든다 */
-const DataTableSortButton = React.forwardRef(function DataTableSortButton({ className, children, ...props }, ref) {
+const DataTableSortButton = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableSortButton({ className, children, ...props }, ref) {
   return h(H.Sort, { "type": "button", ...props, ref, className: cx("cherrie-table__sort", className) }, children);
 });
 DataTableSortButton.displayName = "DataTable.SortButton";
 
 /** 헤드리스 부위 select-all. 이 쪽의 행을 모두 고르거나 푼다. 일부만 골랐으면 indeterminate */
-const DataTableSelectAll = React.forwardRef(function DataTableSelectAll({ className, children, ...props }, ref) {
+const DataTableSelectAll = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableSelectAll({ className, children, ...props }, ref) {
   return h(H.SelectAll, { "type": "checkbox", ...props, ref, className: cx(className) }, children);
 });
 DataTableSelectAll.displayName = "DataTable.SelectAll";
 
 /** 헤드리스 부위 body */
-const DataTableBody = React.forwardRef(function DataTableBody({ className, children, ...props }, ref) {
+const DataTableBody = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableBody({ className, children, ...props }, ref) {
   return h(H.Body, { ...props, ref, className: cx(className) }, children);
 });
 DataTableBody.displayName = "DataTable.Body";
 
 /** 헤드리스 부위 row. data-key 가 행 key. 열 수 있는 행(data-href·data-open, 또는 뿌리에 data-row-open)은 하나만 tabindex 0 이고 ↑↓·Home·End 로 옮기고 Enter·누르기로 연다(cherrie-datatable:open, 막지 않으면 data-href 로 간다) */
-const DataTableRow = React.forwardRef(function DataTableRow({ className, children, ...props }, ref) {
+const DataTableRow = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableRow({ className, children, ...props }, ref) {
   return h(H.Row, { ...props, ref, className: cx(className) }, children);
 });
 DataTableRow.displayName = "DataTable.Row";
 
 /** 헤드리스 부위 select */
-const DataTableRowSelect = React.forwardRef(function DataTableRowSelect({ className, children, ...props }, ref) {
+const DataTableRowSelect = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableRowSelect({ className, children, ...props }, ref) {
   return h(H.Select, { "type": "checkbox", ...props, ref, className: cx(className) }, children);
 });
 DataTableRowSelect.displayName = "DataTable.RowSelect";
 
 /** 헤드리스 부위 expand. aria-controls 로 상세 행(tr.cherrie-table__detail[data-detail-for])을 가리킨다 */
-const DataTableExpand = React.forwardRef(function DataTableExpand({ className, children, ...props }, ref) {
+const DataTableExpand = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableExpand({ className, children, ...props }, ref) {
   return h(H.Expand, { "type": "button", ...props, ref, className: cx("cherrie-table__expand", className) }, children);
 });
 DataTableExpand.displayName = "DataTable.Expand";
 
 /** 헤드리스 부위 clear-search. 검색 결과가 없을 때 빈 행에 그리기가 넣는다 */
-const DataTableClearSearch = React.forwardRef(function DataTableClearSearch({ className, children, ...props }, ref) {
+const DataTableClearSearch = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableClearSearch({ className, children, ...props }, ref) {
   return h(H.ClearSearch, { "type": "button", "data-dt": "clear-search", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--secondary", "cherrie-btn--sm", className) }, children);
 });
 DataTableClearSearch.displayName = "DataTable.ClearSearch";
 
 /** 디자인만의 부위(div) */
-const DataTableFoot = React.forwardRef(function DataTableFoot({ as, className, children, ...props }, ref) {
+const DataTableFoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableFoot({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-datatable__foot", className) }, children);
 });
 DataTableFoot.displayName = "DataTable.Foot";
 
 /** 디자인만의 부위(span). 「1–10 / 37건」. 그리기가 채운다 */
-const DataTableRange = React.forwardRef(function DataTableRange({ as, className, children, ...props }, ref) {
+const DataTableRange = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableRange({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), "data-dt": "range", ...props, ref, className: cx("cherrie-datatable__range", className) }, children);
 });
 DataTableRange.displayName = "DataTable.Range";
 
 /** 디자인만의 부위(div) */
-const DataTableFootEnd = React.forwardRef(function DataTableFootEnd({ as, className, children, ...props }, ref) {
+const DataTableFootEnd = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableFootEnd({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-datatable__foot-end", className) }, children);
 });
 DataTableFootEnd.displayName = "DataTable.FootEnd";
 
 /** 디자인만의 부위(label) */
-const DataTableSizeLabel = React.forwardRef(function DataTableSizeLabel({ as, className, children, ...props }, ref) {
+const DataTableSizeLabel = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableSizeLabel({ as, className, children, ...props }, ref) {
   return h(as || "label", { ...((as || "label") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-datatable__size", className) }, children);
 });
 DataTableSizeLabel.displayName = "DataTable.SizeLabel";
 
 /** 헤드리스 부위 size */
-const DataTablePageSize = React.forwardRef(function DataTablePageSize({ className, children, ...props }, ref) {
+const DataTablePageSize = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTablePageSize({ className, children, ...props }, ref) {
   return h(H.Size, { "data-dt": "size", ...props, ref, className: cx("cherrie-select", "cherrie-select--sm", className) }, children);
 });
 DataTablePageSize.displayName = "DataTable.PageSize";
 
 /** 헤드리스 부위 page. data-pg 에 쪽 번호·prev·next. 쪽 넘김(nav[data-dt=pagination])은 그리기가 짓는다 */
-const DataTablePage = React.forwardRef(function DataTablePage({ className, children, ...props }, ref) {
+const DataTablePage = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTablePage({ className, children, ...props }, ref) {
   return h(H.Page, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 DataTablePage.displayName = "DataTable.Page";
 
 /** 헤드리스 부위 live. 알림 칸. 비웠다가 30ms 뒤에 적는다 */
-const DataTableLive = React.forwardRef(function DataTableLive({ className, children, ...props }, ref) {
+const DataTableLive = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DataTableLive({ className, children, ...props }, ref) {
   return h(H.Live, { "role": "status", "data-dt": "live", ...props, ref, className: cx("cherrie-sr-only", className) }, children);
 });
 DataTableLive.displayName = "DataTable.Live";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(mode, pageSize, total, rowOpen, search)·제어 값(sort, selected, expanded, search, pageSize, page)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(mode, pageSize, total, rowOpen, search)·제어 값(sort, selected, expanded, search, pageSize, page)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function DataTable(props) {
   return h(H, props);
 }

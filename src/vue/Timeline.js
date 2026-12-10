@@ -5,11 +5,11 @@ import { cx } from "./shared.js";
 const TimelineRoot = defineComponent({
   name: "Timeline",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "ol";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-timeline", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-timeline", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -17,11 +17,11 @@ const TimelineRoot = defineComponent({
 const TimelineItem = defineComponent({
   name: "TimelineItem",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined }, tone: { type: [Boolean, String, Number], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined }, tone: { type: /** @type {import("vue").PropType<"info" | "success" | "warning" | "danger">} */ ([Boolean, String, Number]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "li";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-timeline__item", {"info":"cherrie-timeline__item--info","success":"cherrie-timeline__item--success","warning":"cherrie-timeline__item--warning","danger":"cherrie-timeline__item--danger"}[props.tone], attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-timeline__item", {"info":"cherrie-timeline__item--info","success":"cherrie-timeline__item--success","warning":"cherrie-timeline__item--warning","danger":"cherrie-timeline__item--danger"}[/** @type {NonNullable<typeof props.tone>} */ (props.tone)], attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -29,11 +29,11 @@ const TimelineItem = defineComponent({
 const TimelineDot = defineComponent({
   name: "TimelineDot",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "span";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-timeline__dot", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-timeline__dot", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -41,11 +41,11 @@ const TimelineDot = defineComponent({
 const TimelineBody = defineComponent({
   name: "TimelineBody",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "div";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-timeline__body", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-timeline__body", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -53,11 +53,11 @@ const TimelineBody = defineComponent({
 const TimelineTime = defineComponent({
   name: "TimelineTime",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "time";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-timeline__time", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-timeline__time", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -65,11 +65,11 @@ const TimelineTime = defineComponent({
 const TimelineTitle = defineComponent({
   name: "TimelineTitle",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "p";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-timeline__title", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-timeline__title", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -77,11 +77,11 @@ const TimelineTitle = defineComponent({
 const TimelineDescription = defineComponent({
   name: "TimelineDescription",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "p";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-timeline__desc", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-timeline__desc", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -89,11 +89,11 @@ const TimelineDescription = defineComponent({
 const TimelineWho = defineComponent({
   name: "TimelineWho",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "span";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-timeline__who", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-timeline__who", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });

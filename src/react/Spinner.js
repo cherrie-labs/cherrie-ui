@@ -5,9 +5,12 @@ import { cx } from "./shared.js";
 const h = React.createElement;
 
 /** Spinner 자신(span) */
-const SpinnerRoot = React.forwardRef(function SpinnerRoot({ as, className, children, size, accent, ...props }, ref) {
+const SpinnerRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { size?: "md" | "lg" | "xl", accent?: boolean }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function SpinnerRoot({ as, className, children, size, accent, ...props }, ref) {
   const tag = as || "span";
-  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...{ "aria-hidden": "true" }, ...props, ref, className: cx("cherrie-spinner", {"md":"cherrie-spinner--md","lg":"cherrie-spinner--lg","xl":"cherrie-spinner--xl"}[size], accent && "cherrie-spinner--accent", className) }, children);
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...{ "aria-hidden": "true" }, ...props, ref, className: cx("cherrie-spinner", {"md":"cherrie-spinner--md","lg":"cherrie-spinner--lg","xl":"cherrie-spinner--xl"}[/** @type {NonNullable<typeof size>} */ (size)], accent && "cherrie-spinner--accent", className) }, children);
 });
 SpinnerRoot.displayName = "Spinner";
 

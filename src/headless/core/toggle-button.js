@@ -9,6 +9,9 @@ import { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {(e: MachineEvent) => void} Send */
 
 /** @typedef {{ pressed: boolean, radio: boolean, disabled: boolean, managed: boolean }} ToggleState */
 
@@ -42,7 +45,7 @@ export function createToggleButton(init) {
   /** @type {ToggleState} */
   const initial = { pressed: !!o.pressed, radio: !!o.radio, disabled: !!o.disabled, managed: !!o.managed };
 
-  /** @param {ToggleState} s */
+  /** @param {ToggleState} s @param {MachineEvent} e @param {Effect[]} fx */
   function transition(s, e, fx) {
     switch (e.type) {
       case "click": {
@@ -64,7 +67,7 @@ export function createToggleButton(init) {
     }
   }
 
-  /** @param {ToggleState} s */
+  /** @param {ToggleState} s @param {string} part @param {string | undefined} key @param {Send} send */
   function props(s, part, key, send) {
     if (part !== "root" || s.managed) return bundle();
     return bundle({

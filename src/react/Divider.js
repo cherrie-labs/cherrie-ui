@@ -5,15 +5,21 @@ import { cx } from "./shared.js";
 const h = React.createElement;
 
 /** Divider 자신(hr). 가로선은 hr, 세로선은 span(role=separator, aria-orientation=vertical), 글자 든 선(labeled)은 div(role=separator). 변형이 태그를 정한다 */
-const DividerRoot = React.forwardRef(function DividerRoot({ as, className, children, variant, orientation, labeled, ...props }, ref) {
+const DividerRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { variant?: "strong", orientation?: "vertical", labeled?: boolean }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DividerRoot({ as, className, children, variant, orientation, labeled, ...props }, ref) {
   const vt = (orientation === "vertical" && {"tag":"span","props":{"role":"separator","aria-orientation":"vertical"}}) || (labeled && {"tag":"div","props":{"role":"separator"}}) || null;
   const tag = as || (vt && vt.tag) || "hr";
-  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...(!as && vt ? vt.props : {}), ...props, ref, className: cx("cherrie-divider", {"strong":"cherrie-divider--strong"}[variant], {"vertical":"cherrie-divider--vertical"}[orientation], labeled && "cherrie-divider--label", className) }, children);
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...(!as && vt ? vt.props : {}), ...props, ref, className: cx("cherrie-divider", {"strong":"cherrie-divider--strong"}[/** @type {NonNullable<typeof variant>} */ (variant)], {"vertical":"cherrie-divider--vertical"}[/** @type {NonNullable<typeof orientation>} */ (orientation)], labeled && "cherrie-divider--label", className) }, children);
 });
 DividerRoot.displayName = "Divider";
 
 /** 부위(span) */
-const DividerLabel = React.forwardRef(function DividerLabel({ as, className, children, ...props }, ref) {
+const DividerLabel = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DividerLabel({ as, className, children, ...props }, ref) {
   const tag = as || "span";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-divider__label", className) }, children);
 });

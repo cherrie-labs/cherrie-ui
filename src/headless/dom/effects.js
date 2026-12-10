@@ -187,8 +187,9 @@ export function createEffectRunner(io) {
     const v = r ? io.resolve(r) : null;
     let el = Array.isArray(v) ? v[0] || null : v || null;
     // closest: 그 요소를 품은 가장 가까운 부위(메시지 안 단추 → 메시지). inner: 그 안의 부위(없으면 그대로)
-    if (el && r.closest) el = el.closest(partSel(r.closest));
-    if (el && r.inner) el = el.querySelector(partSel(r.inner)) || el;
+    // el 이 있으면 r 도 있다
+    if (el && /** @type {Ref} */ (r).closest) el = el.closest(partSel(/** @type {Ref} */ (r).closest));
+    if (el && /** @type {Ref} */ (r).inner) el = el.querySelector(partSel(/** @type {Ref} */ (r).inner)) || el;
     return el;
   };
   /** @param {Ref | null | undefined} r @returns {any[]} */
@@ -647,7 +648,7 @@ export function createEffectRunner(io) {
         stopWatch(fx.id);
         if (!el) return;
         const win = viewOf(el);
-        const report = reason => send({
+        const report = (/** @type {string} */ reason) => send({
           type: fx.then, reason,
           scrollTop: el.scrollTop, scrollLeft: el.scrollLeft, scrollWidth: el.scrollWidth, scrollHeight: el.scrollHeight,
           clientWidth: el.clientWidth, clientHeight: el.clientHeight

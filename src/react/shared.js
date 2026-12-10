@@ -2,14 +2,29 @@
 import * as React from "react";
 import { iconInner, iconWeight } from "../design/icons.js";
 
-/** 클래스 이름 잇기(빈 값과 겹친 이름은 뺀다. 두 부품의 부위를 as 로 한 요소에 겹치면 같은 클래스가 두 번 온다) */
+/**
+ * 생성 부위 컴포넌트가 받는 prop. 태그 바꾸기(as)·클래스·자식 말고는 요소에 그대로 간다(공개 타입은 index.d.ts 가 부위마다 적는다)
+ * @typedef {{ as?: React.ElementType, className?: string, children?: React.ReactNode, [prop: string]: unknown }} PartProps
+ */
+
+/**
+ * 클래스 이름 잇기(빈 값과 겹친 이름은 뺀다. 두 부품의 부위를 as 로 한 요소에 겹치면 같은 클래스가 두 번 온다)
+ * @type {(...list: unknown[]) => string | undefined}
+ */
 export const cx = (...list) => [...new Set(list.filter(Boolean).join(" ").split(/\s+/).filter(Boolean))].join(" ") || undefined;
 
-/** 같은 그림이면 같은 { __html } 객체. React 는 이 prop 의 객체가 바뀌면 innerHTML 을 다시 써서(글자가 같아도) 아이콘을 다시 그린다 */
+/** 같은 그림이면 같은 { __html } 객체. React 는 이 prop 의 객체가 바뀌면 innerHTML 을 다시 써서(글자가 같아도) 아이콘을 다시 그린다 @type {Map<string, { __html: string }>} */
 const HTML = new Map();
-const html = s => { if (!HTML.has(s)) HTML.set(s, { __html: s }); return HTML.get(s); };
+/** @param {string} s @returns {{ __html: string }} */
+const html = s => { if (!HTML.has(s)) HTML.set(s, { __html: s }); return /** @type {{ __html: string }} */ (HTML.get(s)); };
 
-/** 아이콘 하나. 바닐라 아이콘 런타임(<i class="cherrie-icon" data-icon>)이 만드는 svg 와 같은 꼴이다. extra 는 svg 에 더하는 속성(className 은 합친다) */
+/**
+ * 아이콘 하나. 바닐라 아이콘 런타임(<i class="cherrie-icon" data-icon>)이 만드는 svg 와 같은 꼴이다. extra 는 svg 에 더하는 속성(className 은 합친다)
+ * @param {string} name
+ * @param {"regular" | "bold" | "fill"} [weight]
+ * @param {{ className?: string, [attr: string]: unknown }} [extra]
+ * @returns {React.ReactElement}
+ */
 export function icon(name, weight, extra) {
   const w = iconWeight(name, weight);
   const { className, ...rest } = extra || {};
@@ -20,7 +35,12 @@ export function icon(name, weight, extra) {
   });
 }
 
-/** 글자 덩어리가 정확히 하나일 때만 Wrap 컴포넌트로 감싼다(바닐라 badge-text 스크립트와 같다). 글자가 요소 사이에 흩어져 있으면 그대로 둔다 */
+/**
+ * 글자 덩어리가 정확히 하나일 때만 Wrap 컴포넌트로 감싼다(바닐라 badge-text 스크립트와 같다). 글자가 요소 사이에 흩어져 있으면 그대로 둔다
+ * @param {React.ReactNode} children
+ * @param {React.ElementType} Wrap
+ * @returns {React.ReactNode}
+ */
 export function wrapText(children, Wrap) {
   const list = React.Children.toArray(children);
   const texts = list.filter(n => (typeof n === "string" || typeof n === "number") && String(n).trim());

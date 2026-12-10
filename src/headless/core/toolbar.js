@@ -12,6 +12,11 @@ import { menu } from "./menu.js";
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
 /** @typedef {import("./contract").VNode} VNode */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").PropBundle} PropBundle */
+/** @typedef {import("./contract").AttrValue} AttrValue */
+/** @typedef {(e: MachineEvent) => void} Send */
 
 /**
  * @typedef {{ key: string, usable: boolean, disabled: boolean, hidden: boolean, role: string, pressed: string, checked: string, label: string, icon: string, group: string, more: boolean }} Cell
@@ -85,25 +90,26 @@ export function createToolbar(init) {
   };
 
   /** 더보기 단추 칸: 더보기가 있고 접힌 묶음이 있을 때만 쓸 수 있다(숨은 더보기 안의 단추는 칸이 아니다) */
-  const moreCell = s => (s.more && s.folded > 0 ? toCell({ key: MORE, label: "더보기", more: true }) : null);
+  const moreCell = /** @param {BarState} s */ s => (s.more && s.folded > 0 ? toCell({ key: MORE, label: "더보기", more: true }) : null);
   /** 쓸 수 있는 칸: 막대의 칸 뒤에 더보기 단추(문서 순서와 같다) */
-  const usable = s => { const l = s.items.filter(c => c.usable); const m = moreCell(s); return m ? l.concat(m) : l; };
+  const usable = /** @param {BarState} s @returns {Cell[]} */ s => { const l = s.items.filter(c => c.usable); const m = moreCell(s); return m ? l.concat(m) : l; };
   /** 숨은·꺼진 칸의 tabindex: 이동 처리기는 달지 않고, 마지막으로 초점이 간 칸이었으면 0 을 둔다(숨기 전 값 그대로. 옛 스크립트와 같다) */
-  const idleTab = (s, key) => (s.current === key ? "0" : "-1");
+  const idleTab = /** @param {BarState} s @param {string} key */ (s, key) => (s.current === key ? "0" : "-1");
   /** 칸 하나에 초점. 더보기 단추는 더보기 안의 첫 Tab 자리다(방금 tabindex 0 을 받았다) */
-  const focusCell = (fx, key) => fx.push(key === MORE
+  const focusCell = /** @param {Effect[]} fx @param {string} key */ (fx, key) => fx.push(key === MORE
     ? { type: "focus-initial", strategies: [{ match: "tabbable", within: ref("more") }], fallback: ref("root") }
     : { type: "focus", target: ref("item", key) });
   /** tabindex 0 을 받을 칸: 마지막으로 초점이 간 칸, 없으면 첫 칸 */
-  const rover = s => { const l = usable(s); return l.find(c => c.key === s.current) || l[0] || null; };
-  const opts = s => ({ vertical: s.vertical, horizontal: !s.vertical });
-  const isFolded = (s, gi) => s.folded > 0 && gi >= s.groups.length - s.folded;
+  const rover = /** @param {BarState} s */ s => { const l = usable(s); return l.find(c => c.key === s.current) || l[0] || null; };
+  const opts = /** @param {BarState} s */ s => ({ vertical: s.vertical, horizontal: !s.vertical });
+  const isFolded = /** @param {BarState} s @param {number} gi */ (s, gi) => s.folded > 0 && gi >= s.groups.length - s.folded;
 
+  /** @param {Effect[]} fx */
   function fit(fx) {
     fx.push({ type: "fit", container: ref("strip"), items: ref("group"), alongside: ref("sep"), reserve: ref("more"), keep: 1, then: { type: "fitted" } });
   }
 
-  /** @param {BarState} s */
+  /** @param {BarState} s @param {MachineEvent} e @param {Effect[]} fx @returns {BarState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "mount":
@@ -145,7 +151,7 @@ export function createToolbar(init) {
     }
   }
 
-  /** @param {BarState} s */
+  /** @param {BarState} s @param {string} part @param {string | undefined} key @param {Send} send @returns {PropBundle | null} */
   function props(s, part, key, send) {
     switch (part) {
       case "root":
@@ -173,11 +179,13 @@ export function createToolbar(init) {
     }
   }
 
-  /** 칸 하나의 tabindex 와 이동 처리기 */
+  /** 칸 하나의 tabindex 와 이동 처리기
+   * @param {BarState} s @param {Cell} c @param {Send} send
+   * @returns {[Record<string, AttrValue>, NonNullable<PropBundle["on"]>]} */
   function cellBundle(s, c, send) {
     const r = rover(s);
     return [{ tabindex: r && r.key === c.key ? "0" : "-1" }, {
-      keydown: ev => {
+      keydown: (/** @type {import("./contract").NeutralEvent} */ ev) => {
         const k = /** @type {string} */ (ev.key);
         const list = usable(s);
         if (navigate(k, list.findIndex(x => x.key === c.key), list.length, opts(s)) === null) return;
@@ -188,13 +196,15 @@ export function createToolbar(init) {
     }];
   }
 
-  /** 더보기: Menu 부품이 맡는 단추와 메뉴. 항목은 접힌 묶음의 칸 */
+  /** 더보기: Menu 부품이 맡는 단추와 메뉴. 항목은 접힌 묶음의 칸
+   * @param {BarState} s @param {string} part @param {Send} send @returns {Array<VNode | string> | undefined} */
   function children(s, part, send) {
     if (part !== "more") return undefined;
     if (!s.more) return [];
     const folded = new Set(s.groups.slice(s.groups.length - s.listed));
     /** @type {Array<VNode | string>} */
     const entries = [];
+    /** @type {string | null} */
     let last = null;
     s.items.filter(c => folded.has(c.group)).forEach(c => {
       if (last !== null && c.group !== last) entries.push({ tag: "hr", key: `sep-${c.group}`, attrs: { role: "separator", "data-cherrie-part": "more-sep" } });

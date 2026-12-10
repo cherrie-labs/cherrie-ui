@@ -5,35 +5,50 @@ import { cx } from "./shared.js";
 const h = React.createElement;
 
 /** Alert 자신(div). 실패·막힘은 role="alert"로 바꾼다 */
-const AlertRoot = React.forwardRef(function AlertRoot({ as, className, children, tone, variant, ...props }, ref) {
+const AlertRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { tone?: "success" | "warning" | "danger", variant?: "outline" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function AlertRoot({ as, className, children, tone, variant, ...props }, ref) {
   const tag = as || "div";
-  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...{ "role": "status" }, ...props, ref, className: cx("cherrie-alert", {"success":"cherrie-alert--success","warning":"cherrie-alert--warning","danger":"cherrie-alert--danger"}[tone], {"outline":"cherrie-alert--outline"}[variant], className) }, children);
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...{ "role": "status" }, ...props, ref, className: cx("cherrie-alert", {"success":"cherrie-alert--success","warning":"cherrie-alert--warning","danger":"cherrie-alert--danger"}[/** @type {NonNullable<typeof tone>} */ (tone)], {"outline":"cherrie-alert--outline"}[/** @type {NonNullable<typeof variant>} */ (variant)], className) }, children);
 });
 AlertRoot.displayName = "Alert";
 
 /** 부위(div) */
-const AlertBody = React.forwardRef(function AlertBody({ as, className, children, ...props }, ref) {
+const AlertBody = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function AlertBody({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-alert__body", className) }, children);
 });
 AlertBody.displayName = "Alert.Body";
 
 /** 부위(div) */
-const AlertTitle = React.forwardRef(function AlertTitle({ as, className, children, ...props }, ref) {
+const AlertTitle = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function AlertTitle({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-alert__title", className) }, children);
 });
 AlertTitle.displayName = "Alert.Title";
 
 /** 부위(div) */
-const AlertText = React.forwardRef(function AlertText({ as, className, children, ...props }, ref) {
+const AlertText = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function AlertText({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-alert__text", className) }, children);
 });
 AlertText.displayName = "Alert.Text";
 
 /** 부위(div) */
-const AlertActions = React.forwardRef(function AlertActions({ as, className, children, ...props }, ref) {
+const AlertActions = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function AlertActions({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-alert__actions", className) }, children);
 });

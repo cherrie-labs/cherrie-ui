@@ -5,35 +5,50 @@ import { cx } from "./shared.js";
 const h = React.createElement;
 
 /** SectionSummary 자신(nav). 작성자가 aria-label 을 단다 */
-const SectionSummaryRoot = React.forwardRef(function SectionSummaryRoot({ as, className, children, ...props }, ref) {
+const SectionSummaryRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function SectionSummaryRoot({ as, className, children, ...props }, ref) {
   const tag = as || "nav";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-section-summary", className) }, children);
 });
 SectionSummaryRoot.displayName = "SectionSummary";
 
 /** 부위(ul) */
-const SectionSummaryList = React.forwardRef(function SectionSummaryList({ as, className, children, ...props }, ref) {
+const SectionSummaryList = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function SectionSummaryList({ as, className, children, ...props }, ref) {
   const tag = as || "ul";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-section-summary__list", className) }, children);
 });
 SectionSummaryList.displayName = "SectionSummary.List";
 
 /** 부위(a) */
-const SectionSummaryItem = React.forwardRef(function SectionSummaryItem({ as, className, children, tone, empty, ...props }, ref) {
+const SectionSummaryItem = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { tone?: "danger" | "warning" | "info" | "success", empty?: boolean }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function SectionSummaryItem({ as, className, children, tone, empty, ...props }, ref) {
   const tag = as || "a";
-  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-section-summary__item", {"danger":"cherrie-section-summary__item--danger","warning":"cherrie-section-summary__item--warning","info":"cherrie-section-summary__item--info","success":"cherrie-section-summary__item--success"}[tone], empty && "cherrie-section-summary__item--empty", className) }, children);
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-section-summary__item", {"danger":"cherrie-section-summary__item--danger","warning":"cherrie-section-summary__item--warning","info":"cherrie-section-summary__item--info","success":"cherrie-section-summary__item--success"}[/** @type {NonNullable<typeof tone>} */ (tone)], empty && "cherrie-section-summary__item--empty", className) }, children);
 });
 SectionSummaryItem.displayName = "SectionSummary.Item";
 
 /** 부위(span) */
-const SectionSummaryCount = React.forwardRef(function SectionSummaryCount({ as, className, children, ...props }, ref) {
+const SectionSummaryCount = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function SectionSummaryCount({ as, className, children, ...props }, ref) {
   const tag = as || "span";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-section-summary__count", className) }, children);
 });
 SectionSummaryCount.displayName = "SectionSummary.Count";
 
 /** 부위(span) */
-const SectionSummaryLabel = React.forwardRef(function SectionSummaryLabel({ as, className, children, ...props }, ref) {
+const SectionSummaryLabel = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function SectionSummaryLabel({ as, className, children, ...props }, ref) {
   const tag = as || "span";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-section-summary__label", className) }, children);
 });

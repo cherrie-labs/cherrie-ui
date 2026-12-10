@@ -5,11 +5,11 @@ import { cx, icon } from "./shared.js";
 const BlockquoteRoot = defineComponent({
   name: "Blockquote",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined }, pull: { type: [Boolean, String, Number], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined }, pull: { type: /** @type {import("vue").PropType<boolean>} */ ([Boolean, String, Number]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "figure";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-blockquote", props.pull && "cherrie-blockquote--pull", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-blockquote", props.pull && "cherrie-blockquote--pull", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -17,7 +17,7 @@ const BlockquoteRoot = defineComponent({
 const BlockquoteMark = defineComponent({
   name: "BlockquoteMark",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => icon("quotes", "fill", { ...attrs, class: cx("cherrie-blockquote__mark", attrs.class) });
   }
@@ -26,11 +26,11 @@ const BlockquoteMark = defineComponent({
 const BlockquoteBody = defineComponent({
   name: "BlockquoteBody",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "blockquote";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-blockquote__body", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-blockquote__body", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -38,11 +38,11 @@ const BlockquoteBody = defineComponent({
 const BlockquoteCite = defineComponent({
   name: "BlockquoteCite",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "figcaption";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-blockquote__cite", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-blockquote__cite", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });

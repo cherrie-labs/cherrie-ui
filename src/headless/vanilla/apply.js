@@ -17,6 +17,8 @@ import { SETTLE_EVENTS, settleValue } from "../dom/settle.js";
 /** @typedef {import("../core/contract").VNode} VNode */
 /** @typedef {import("../core/contract").EventInfo} EventInfo */
 /** @typedef {(e: Event, el: Element) => EventInfo} InfoFn */
+/** @typedef {import("../core/contract").EventName} EventName */
+/** @typedef {import("../core/contract").NeutralEvent} NeutralEvent */
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const LIVE_PROPS = new Set(["value", "checked", "indeterminate"]);
@@ -39,12 +41,13 @@ const hooked = new WeakMap();
 /** 맡은 쪽을 주지 않은 호출(만들어 넣은 노드 등)의 몫 */
 const ANON = Symbol("anon");
 
+/** @param {Element} el @param {string} name 이벤트 이름 @param {Event} e */
 function dispatch(el, name, e) {
   const st = states.get(el);
   if (!st) return;
   [...st.owners.values()].forEach(sh => {
-    const h = sh.bundle.on && sh.bundle.on[name];
-    if (h) h(/** @type {any} */ (e), sh.info(e, el));
+    const h = sh.bundle.on && sh.bundle.on[/** @type {EventName} */ (name)];
+    if (h) h(/** @type {NeutralEvent} */ (/** @type {unknown} */ (e)), sh.info(e, el));
   });
   // 칸 글자를 코어 상태로 맞춘다(거른 글자가 남지 않게, dom/settle.js). 처리기가 다시 그렸으면 새 묶음을 읽는다
   if (SETTLE_EVENTS.has(name)) settleValue(el, liveValue(el), e);
@@ -63,7 +66,7 @@ function liveValue(el) {
   return v;
 }
 
-/** 맡은 쪽들의 묶음을 합쳐 적는다 */
+/** 맡은 쪽들의 묶음을 합쳐 적는다 @param {Element} el @param {ElState} st */
 function write(el, st) {
   /** @type {Map<string, any>} */
   const attrs = new Map();
@@ -76,7 +79,8 @@ function write(el, st) {
     (sh.bundle.capture || []).forEach((/** @type {string} */ n) => capture.add(n));
     Object.entries(sh.bundle.attrs || {}).forEach(([k, v]) => { if (v !== undefined) attrs.set(k, stackAttr(k, attrs.get(k), v)); });
     Object.entries(sh.bundle.style || {}).forEach(([k, v]) => { if (v !== undefined) style.set(k, v); });
-    Object.entries(sh.bundle.on || {}).forEach(([n, fn]) => { if (fn) events.add(n); });
+    // 빈 자리(undefined)로 준 처리기는 세지 않는다
+    Object.entries(sh.bundle.on || {}).forEach(([n, fn]) => { if (/** @type {import("../core/contract").Handler | undefined} */ (fn)) events.add(n); });
   });
   attrs.forEach((v, k) => {
     if (BOOL_LIVE.has(k)) {
@@ -147,8 +151,8 @@ export function mergeBundles(list) {
     Object.assign(style, b.style || {});
     Object.entries(b.on || {}).forEach(([name, fn]) => {
       if (!fn) return;
-      const prev = on[name];
-      on[name] = prev ? (e, i) => { prev(e, i); fn(e, i); } : fn;
+      const prev = on[/** @type {EventName} */ (name)];
+      on[/** @type {EventName} */ (name)] = prev ? (e, i) => { prev(e, i); fn(e, i); } : fn;
     });
   });
   return capture.length ? { attrs, on, style, capture } : { attrs, on, style };

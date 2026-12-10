@@ -2,13 +2,16 @@
 // 부위마다 forwardRef 컴포넌트 하나: 대응표의 클래스·변형 클래스·기본 prop·기본 아이콘을 얹고,
 // 헤드리스 연결 층이 만들어 넣는 부위(지우기 단추, 돌아가기 단추 …)를 그 기준 부위 안팎에 놓는다.
 // 다른 프레임워크는 이 파일과 같은 꼴의 틀 하나(files(models) → { 경로: 내용 })를 더한다.
+// 생성 JS 에는 JSDoc 타입(jsdoc.mjs)을 달아 tsc --allowJs --checkJs --strict 를 오류 없이 지나게 한다. 주석과 단언 괄호만 더하므로 압축 결과는 같다.
 
 import { staticReactFile, staticReactDts, STATIC_DTS_HEAD, REACT_SHARED_EXTRA } from './static-react.mjs';
 import { TAG_BOUND } from './attrs.mjs';
 import { specExport, pascal } from './model.mjs';
+import { variantClass, renderDoc, variantType } from './jsdoc.mjs';
 
 const HEAD = src => `/* 생성물 — 고치지 않는다. 원천: ${src} + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */\n`;
 const q = s => JSON.stringify(s);
+
 
 /** @param {import('./model.mjs').PartModel} p */
 function partCode(m, p) {
@@ -18,7 +21,7 @@ function partCode(m, p) {
   const destructure = [...(p.kind === 'design' ? ['as'] : []), 'className', 'children', ...variantProps].join(', ');
   const classArgs = [
     ...p.classes.map(q),
-    ...p.variants.map(v => (v.boolean ? `${v.prop} && ${q(v.map.true)}` : `${q(v.map)}[${v.prop}]`)),
+    ...p.variants.map(v => (v.boolean ? `${v.prop} && ${q(v.map.true)}` : variantClass(v.map, v.prop))),
     'className'
   ].join(', ');
   const target = p.kind === 'design' ? `as || ${q(p.tag)}` : `H.${p.HName}`;
@@ -50,7 +53,8 @@ function partCode(m, p) {
     body = `h(React.Fragment, null, ${[...p.before.map(gen), body, ...p.after.map(gen)].join(', ')})`;
   }
   const doc = [p.kind === 'design' ? `디자인만의 부위(${p.tag})` : `헤드리스 부위 ${p.name}`, p.note].filter(Boolean).join('. ');
-  return `/** ${doc} */\nconst ${fn} = React.forwardRef(function ${fn}({ ${destructure}, ...props }, ref) {\n  return ${body};\n});\n${fn}.displayName = ${q(`${m.component}.${p.Name}`)};\n`;
+  const fields = p.variants.map(v => `${v.prop}?: ${variantType(v)}`);
+  return `/** ${doc} */\nconst ${fn} = React.forwardRef(${renderDoc(fields)}function ${fn}({ ${destructure}, ...props }, ref) {\n  return ${body};\n});\n${fn}.displayName = ${q(`${m.component}.${p.Name}`)};\n`;
 }
 
 const pascalOf = (m, name) => m.parts.find(p => p.name === name).Name;
@@ -75,7 +79,10 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: ${q(m.component)} });
 ${bDefs}
 ${order.map(p => partCode(m, p)).join('\n')}
-/** 공급자. DOM 을 그리지 않는다. 옵션(${m.options.join(', ') || '없음'})·제어 값(${m.controls.join(', ') || '없음'})·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(${m.options.join(', ') || '없음'})·제어 값(${m.controls.join(', ') || '없음'})·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function ${m.component}(props) {
   return h(H, props);
 }
@@ -92,14 +99,29 @@ function sharedFile() {
   return `${HEAD('src/design/icons.js')}import * as React from "react";
 import { iconInner, iconWeight } from "../design/icons.js";
 
-/** 클래스 이름 잇기(빈 값과 겹친 이름은 뺀다. 두 부품의 부위를 as 로 한 요소에 겹치면 같은 클래스가 두 번 온다) */
+/**
+ * 생성 부위 컴포넌트가 받는 prop. 태그 바꾸기(as)·클래스·자식 말고는 요소에 그대로 간다(공개 타입은 index.d.ts 가 부위마다 적는다)
+ * @typedef {{ as?: React.ElementType, className?: string, children?: React.ReactNode, [prop: string]: unknown }} PartProps
+ */
+
+/**
+ * 클래스 이름 잇기(빈 값과 겹친 이름은 뺀다. 두 부품의 부위를 as 로 한 요소에 겹치면 같은 클래스가 두 번 온다)
+ * @type {(...list: unknown[]) => string | undefined}
+ */
 export const cx = (...list) => [...new Set(list.filter(Boolean).join(" ").split(/\\s+/).filter(Boolean))].join(" ") || undefined;
 
-/** 같은 그림이면 같은 { __html } 객체. React 는 이 prop 의 객체가 바뀌면 innerHTML 을 다시 써서(글자가 같아도) 아이콘을 다시 그린다 */
+/** 같은 그림이면 같은 { __html } 객체. React 는 이 prop 의 객체가 바뀌면 innerHTML 을 다시 써서(글자가 같아도) 아이콘을 다시 그린다 @type {Map<string, { __html: string }>} */
 const HTML = new Map();
-const html = s => { if (!HTML.has(s)) HTML.set(s, { __html: s }); return HTML.get(s); };
+/** @param {string} s @returns {{ __html: string }} */
+const html = s => { if (!HTML.has(s)) HTML.set(s, { __html: s }); return /** @type {{ __html: string }} */ (HTML.get(s)); };
 
-/** 아이콘 하나. 바닐라 아이콘 런타임(<i class="cherrie-icon" data-icon>)이 만드는 svg 와 같은 꼴이다. extra 는 svg 에 더하는 속성(className 은 합친다) */
+/**
+ * 아이콘 하나. 바닐라 아이콘 런타임(<i class="cherrie-icon" data-icon>)이 만드는 svg 와 같은 꼴이다. extra 는 svg 에 더하는 속성(className 은 합친다)
+ * @param {string} name
+ * @param {"regular" | "bold" | "fill"} [weight]
+ * @param {{ className?: string, [attr: string]: unknown }} [extra]
+ * @returns {React.ReactElement}
+ */
 export function icon(name, weight, extra) {
   const w = iconWeight(name, weight);
   const { className, ...rest } = extra || {};
@@ -128,7 +150,7 @@ ${designExportLines(models)}${unpub}`;
 
 function dtsFile(models) {
   const partType = (m, p) => {
-    const variants = p.variants.map(v => `${v.prop}?: ${v.boolean ? 'boolean' : Object.keys(v.map).map(q).join(' | ')}`);
+    const variants = p.variants.map(v => `${v.prop}?: ${variantType(v)}`);
     const extra = ['as?: React.ElementType', ...variants].join('; ');
     // ref 는 부위 태그의 요소(Dialog.Root → HTMLDialogElement). as 로 태그를 바꾸면 그 요소가 오지만 타입은 기본 태그를 따른다
     // 변형 이름이 네이티브 속성과 겹치면(select 의 size) 네이티브 쪽을 뺀다(추가 규칙: 크기는 늘 size, 겹치면 타입에서 Omit)
@@ -184,7 +206,7 @@ export type ApiOf<C> = C extends { useApi(): infer A } ? NonNullable<A> : never;
 ${published(models).map(comp).join('\n\n')}
 
 ${STATIC_DTS_HEAD}
-export declare function icon(name: string, weight?: "regular" | "bold" | "fill", extra?: Record<string, any>): React.ReactElement;
+export declare function icon(name: string, weight?: "regular" | "bold" | "fill", extra?: Record<string, unknown>): React.ReactElement;
 export declare function addIcons(data: Record<string, Partial<Record<"regular" | "bold" | "fill", string>>>): void;
 export { createComponent, CherrieRoot } from "../headless/react/index.js";
 ${designExportLines(models)}`;

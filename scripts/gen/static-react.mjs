@@ -7,6 +7,7 @@
 //   - 조건부 기본 prop(propsWhen)은 기본 태그일 때만(<Avatar as="a" aria-label> 에 role=img 가 붙지 않는다)
 import { TAG_BOUND, VOID_TAGS, reactProp } from './attrs.mjs';
 import { specExport, pascal } from './model.mjs';
+import { variantClass, renderDoc, variantType } from './jsdoc.mjs';
 
 /** 동작 공급자의 이름(overflow → Overflow) @param {string} b */
 const behaviorName = b => pascal(b);
@@ -16,7 +17,12 @@ const objCode = (o, rename = k => k) => `{ ${Object.entries(o).map(([k, v]) => `
 
 /** 글자 하나뿐인 자식만 감싸는 도우미(shared.js 에 들어간다). 바닐라 badge-text 스크립트와 같은 규칙: 글자 덩어리가 정확히 하나일 때만 */
 export const REACT_SHARED_EXTRA = `
-/** 글자 덩어리가 정확히 하나일 때만 Wrap 컴포넌트로 감싼다(바닐라 badge-text 스크립트와 같다). 글자가 요소 사이에 흩어져 있으면 그대로 둔다 */
+/**
+ * 글자 덩어리가 정확히 하나일 때만 Wrap 컴포넌트로 감싼다(바닐라 badge-text 스크립트와 같다). 글자가 요소 사이에 흩어져 있으면 그대로 둔다
+ * @param {React.ReactNode} children
+ * @param {React.ElementType} Wrap
+ * @returns {React.ReactNode}
+ */
 export function wrapText(children, Wrap) {
   const list = React.Children.toArray(children);
   const texts = list.filter(n => (typeof n === "string" || typeof n === "number") && String(n).trim());
@@ -32,16 +38,16 @@ type PartElement<Tag extends string> = Tag extends keyof HTMLElementTagNameMap ?
 /** 코어 없는 부품(순수 표현 부품)의 부위. 기본 태그의 속성과 변형 prop(V)을 받고(같은 이름의 네이티브 속성은 V 가 이긴다), as 로 다른 태그를 고르면 그 태그의 속성을 받는다 */
 export interface StaticPart<Tag extends keyof React.JSX.IntrinsicElements, V = {}> {
   (props: Omit<React.ComponentPropsWithoutRef<Tag>, keyof V> & V & { as?: undefined } & React.RefAttributes<PartElement<Tag>>): React.ReactElement | null;
-  <As extends React.ElementType>(props: { as: As } & Omit<React.ComponentPropsWithoutRef<As>, keyof V | "as"> & V & { ref?: React.Ref<any> }): React.ReactElement | null;
+  <As extends React.ElementType>(props: { as: As } & Omit<React.ComponentPropsWithoutRef<As>, keyof V | "as"> & V & { ref?: React.Ref<unknown> }): React.ReactElement | null;
   displayName?: string;
 }
 `;
 
 /** 변형 값의 타입. 값이 숫자 꼴("8")이면 숫자도 받는다(<Stack gap={8}>) */
-const variantType = v => (v.boolean ? 'boolean' : Object.keys(v.map).map(k => (/^\d+$/.test(k) ? `${q(k)} | ${k}` : q(k))).join(' | '));
+const staticVariantType = v => variantType(v, true);
 
 function staticType(p) {
-  const fields = p.variants.map(v => `${v.prop}?: ${variantType(v)}`);
+  const fields = p.variants.map(v => `${v.prop}?: ${staticVariantType(v)}`);
   // 자식을 가질 수 없는 태그(input·hr)이고 태그를 바꾸는 변형도 없으면 타입에서 children 을 막는다
   if (VOID_TAGS.includes(p.tag) && !p.variantTags.length) fields.push('children?: never');
   return `StaticPart<${q(p.tag)}, { ${fields.join('; ')} }>`;
@@ -58,11 +64,12 @@ function partCode(m, p) {
   const vprops = p.variants.map(v => v.prop);
   const classArgs = [
     ...p.classes.map(q),
-    ...p.variants.map(v => (v.boolean ? `${v.prop} && ${q(v.map.true)}` : `${q(v.map)}[${v.prop}]`)),
+    ...p.variants.map(v => (v.boolean ? `${v.prop} && ${q(v.map.true)}` : variantClass(v.map, v.prop))),
     'className'
   ].join(', ');
   const doc = [p.main ? `${m.component} 자신(${p.tag})` : `부위(${p.tag})`, p.note].filter(Boolean).join('. ');
-  const head = `/** ${doc} */\nconst ${fn} = React.forwardRef(function ${fn}({ as, className, children, ${vprops.join(', ')}${vprops.length ? ', ' : ''}...props }, ref) {\n`;
+  const fields = p.variants.map(v => `${v.prop}?: ${staticVariantType(v)}`);
+  const head = `/** ${doc} */\nconst ${fn} = React.forwardRef(${renderDoc(fields)}function ${fn}({ as, className, children, ${vprops.join(', ')}${vprops.length ? ', ' : ''}...props }, ref) {\n`;
   const tail = `});\n${fn}.displayName = ${q(p.main ? m.component : `${m.component}.${p.Name}`)};\n`;
   if (p.asIcon) {
     // 부위 자신이 아이콘(svg)이다. 클래스·속성은 svg 에 얹는다

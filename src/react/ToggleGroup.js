@@ -10,18 +10,27 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "ToggleGroup" });
 
 /** 헤드리스 부위 root */
-const ToggleGroupRoot = React.forwardRef(function ToggleGroupRoot({ className, children, variant, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-toggle-group", {"outline":"cherrie-toggle-group--outline"}[variant], className) }, children);
+const ToggleGroupRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { variant?: "outline" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ToggleGroupRoot({ className, children, variant, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-toggle-group", {"outline":"cherrie-toggle-group--outline"}[/** @type {NonNullable<typeof variant>} */ (variant)], className) }, children);
 });
 ToggleGroupRoot.displayName = "ToggleGroup.Root";
 
 /** 헤드리스 부위 item */
-const ToggleGroupItem = React.forwardRef(function ToggleGroupItem({ className, children, variant, size, iconOnly, ...props }, ref) {
-  return h(H.Item, { "type": "button", ...props, ref, className: cx("cherrie-toggle-button", {"outline":"cherrie-toggle-button--outline"}[variant], {"sm":"cherrie-toggle-button--sm"}[size], iconOnly && "cherrie-toggle-button--icon", className) }, children);
+const ToggleGroupItem = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { variant?: "outline", size?: "sm", iconOnly?: boolean }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ToggleGroupItem({ className, children, variant, size, iconOnly, ...props }, ref) {
+  return h(H.Item, { "type": "button", ...props, ref, className: cx("cherrie-toggle-button", {"outline":"cherrie-toggle-button--outline"}[/** @type {NonNullable<typeof variant>} */ (variant)], {"sm":"cherrie-toggle-button--sm"}[/** @type {NonNullable<typeof size>} */ (size)], iconOnly && "cherrie-toggle-button--icon", className) }, children);
 });
 ToggleGroupItem.displayName = "ToggleGroup.Item";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(mode, orientation, inToolbar)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(mode, orientation, inToolbar)·제어 값(없음)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function ToggleGroup(props) {
   return h(H, props);
 }

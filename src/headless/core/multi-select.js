@@ -12,6 +12,10 @@ import { sameValue, normalizeList, askedOr } from "./values.js";
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
 /** @typedef {import("./contract").VNode} VNode */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Placement} Placement */
+/** @typedef {(e: MachineEvent) => void} Send */
 
 /**
  * @typedef {{ value: string, label: string, icon?: string, meta?: string, group?: string, disabled?: boolean, selected?: boolean }} Option
@@ -25,17 +29,20 @@ import { sameValue, normalizeList, askedOr } from "./values.js";
  *   marked: string,
  *   open: boolean,
  *   active: number,
+ *   asked?: readonly string[] | null,
  * }} MultiState
  */
 
 /** 누르기를 그쪽이 맡는 부위(틀 빈 곳 누르기에서 뺀다) */
 const INNER = ["input", "clear", "toggle", "tag-remove", "listbox"];
 /** 입력 칸의 틀이 없을 때의 자리: 입력 칸 바로 뒤 */
+/** @type {Placement[]} */
 const INPUT_SIDE = [{ near: "input", where: "after" }];
 
 /** 고른 값 목록(제어 값은 values.js 의 sameValue 로 칸마다 견준다) @param {Array<{ value: unknown }>} picked @returns {string[]} */
 const valuesOf = picked => picked.map(o => String(o.value));
 /** 제어 value: 부모가 준 값(asked)과 뜻이 같으면 그 값 그대로(차례·없는 값 때문에 되울리지 않는다) */
+/** @param {MultiState} s */
 const controlledValue = s => askedOr(valuesOf(s.picked), s.asked || null, asked => {
   const seen = new Set();
   return asked.filter(v => !seen.has(v) && !!seen.add(v) && s.options.some((/** @type {{ value: unknown }} */ o) => String(o.value) === v));
@@ -103,6 +110,7 @@ export const multiSelect = {
 };
 
 
+/** @param {Option[]} list */
 const markOf = list => list.filter(o => o.selected).map(o => o.value).join("\u0000");
 
 /** @param {MachineInit} init */
@@ -129,21 +137,25 @@ export function createMultiSelect(init) {
     active: -1
   };
 
+  /** @param {MultiState} s */
   const inactive = s => s.disabled || s.readOnly;
+  /** @param {MultiState} s @param {unknown} v */
   const isPicked = (s, v) => s.picked.some(x => String(x.value) === String(v));
 
-  /** 보이는 옵션(개수 상한에 닿으면 안 고른 옵션은 꺼진다)과 고를 수 있는 행 */
+  /** 보이는 옵션(개수 상한에 닿으면 안 고른 옵션은 꺼진다)과 고를 수 있는 행 @param {MultiState} s */
   function view(s) {
     const q = s.inputValue;
     const full = s.max && s.picked.length >= s.max;
-    const items = filterOptions(s.options, q).map(x => (full && !isPicked(s, x.value) ? { ...x, disabled: true } : x));
+    const items = /** @type {Option[]} */ (filterOptions(s.options, q)).map(x => (full && !isPicked(s, x.value) ? { ...x, disabled: true } : x));
     const rows = items.filter(x => !x.disabled);
     return { q, items, rows };
   }
+  /** @param {MultiState} s @param {Option} opt */
   const indexOf = (s, opt) => s.options.findIndex(x => String(x.value) === String(opt.value));
+  /** @param {MultiState} s @param {Option} opt */
   const optionId = (s, opt) => `${listId}-o${indexOf(s, opt)}`;
 
-  /** 목록을 다시 그린 것으로 친다: 강조를 지우고, 친 글자가 있으면 첫 행을 강조하고, 결과 수를 알린다 */
+  /** 목록을 다시 그린 것으로 친다: 강조를 지우고, 친 글자가 있으면 첫 행을 강조하고, 결과 수를 알린다 @param {MultiState} s @param {Effect[]} fx @returns {MultiState} */
   function rerender(s, fx) {
     if (!s.open) return { ...s, active: -1 };
     const v = view(s);
@@ -151,6 +163,7 @@ export function createMultiSelect(init) {
     return { ...s, active: v.q.trim() && v.rows.length ? 0 : -1 };
   }
 
+  /** @param {MultiState} s @param {number} i @param {Effect[]} fx @param {boolean} [scroll] @returns {MultiState} */
   function setActive(s, i, fx, scroll) {
     const rows = view(s).rows;
     const next = i < 0 || !rows[i] ? -1 : i;
@@ -160,6 +173,7 @@ export function createMultiSelect(init) {
     return next === s.active ? s : { ...s, active: next };
   }
 
+  /** @param {MultiState} s @param {Effect[]} fx @returns {MultiState} */
   function openList(s, fx) {
     if (s.open) return s;
     const next = rerender({ ...s, open: true }, fx);
@@ -168,12 +182,14 @@ export function createMultiSelect(init) {
     return next;
   }
 
+  /** @param {MultiState} s @param {Effect[]} fx @returns {MultiState} */
   function closeList(s, fx) {
     if (!s.open) return s;
     fx.push({ type: "hide-popover", target: ref("listbox") });
     return { ...s, open: false, active: -1 };
   }
 
+  /** @param {MultiState} s @param {Effect[]} fx */
   function emitChange(s, fx) {
     fx.push({
       type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`,
@@ -181,6 +197,7 @@ export function createMultiSelect(init) {
     });
   }
 
+  /** @param {MultiState} s @param {Option} opt @param {Effect[]} fx @returns {MultiState} */
   function add(s, opt, fx) {
     if (isPicked(s, opt.value)) return remove(s, opt, fx);
     if (s.max && s.picked.length >= s.max) return s;
@@ -194,6 +211,7 @@ export function createMultiSelect(init) {
     return next;
   }
 
+  /** @param {MultiState} s @param {Option} opt @param {Effect[]} fx @returns {MultiState} */
   function remove(s, opt, fx) {
     const keep = s.open && s.inputValue === "" ? s.active : -1;
     let next = { ...s, picked: s.picked.filter(x => String(x.value) !== String(opt.value)) };
@@ -206,17 +224,20 @@ export function createMultiSelect(init) {
     return next;
   }
 
+  /** @param {MultiState} s @param {Effect[]} fx @returns {MultiState} */
   function clearAll(s, fx) {
     if (!s.picked.length) return s;
-    let next = { ...s, picked: [] };
+    let next = { ...s, picked: /** @type {Option[]} */ ([]) };
     emitChange(next, fx);
     if (next.open) next = rerender(next, fx);
     fx.push({ type: "announce", target: ref("live"), text: "모두 지움" });
     return next;
   }
 
+  /** @param {MultiState} s @param {unknown} values @param {Effect[]} fx @param {boolean} quiet @returns {MultiState} */
   function setValue(s, values, fx, quiet) {
-    const want = (values == null ? [] : [].concat(values)).map(String);
+    const want = (values == null ? [] : /** @type {unknown[]} */ ([]).concat(values)).map(String);
+    /** @type {Option[]} */
     const picked = [];
     want.forEach(v => { const f = s.options.find(x => String(x.value) === v); if (f && !picked.includes(f)) picked.push(f); });
     if (picked.length === s.picked.length && picked.every((x, i) => x === s.picked[i])) return s;
@@ -226,7 +247,7 @@ export function createMultiSelect(init) {
     return next;
   }
 
-  /** @param {MultiState} s */
+  /** @param {MultiState} s @param {MachineEvent} e @param {Effect[]} fx @returns {MultiState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "input": {
@@ -327,7 +348,7 @@ export function createMultiSelect(init) {
     }
   }
 
-  /** @param {MultiState} s */
+  /** @param {MultiState} s @param {string} part @param {string | undefined} key @param {Send} send */
   function props(s, part, key, send) {
     switch (part) {
       case "root":
@@ -413,7 +434,7 @@ export function createMultiSelect(init) {
     }
   }
 
-  /** 태그 줄(태그, +N), 숨은 값 칸, 단추 아이콘, 목록 상자 옵션 */
+  /** 태그 줄(태그, +N), 숨은 값 칸, 단추 아이콘, 목록 상자 옵션 @param {MultiState} s @param {string} part @param {Send} send */
   function children(s, part, send) {
     if (part === "clear") return [iconSlot("x", "bold")];
     if (part === "toggle") return [iconSlot("caret-down", "bold")];

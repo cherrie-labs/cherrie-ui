@@ -9,6 +9,9 @@ import { createAnchor, placeEffect } from "./float.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {(e: MachineEvent) => void} Send */
 
 /**
  * @typedef {{ key: string, kind: string, disabled: boolean, checked: boolean, group: string, value: string, text: string }} MenuItem
@@ -24,7 +27,8 @@ import { createAnchor, placeEffect } from "./float.js";
 /** 메뉴 항목의 역할. ContextMenu 도 같은 항목을 쓴다 */
 export const ITEM_ROLES = ["menuitem", "menuitemcheckbox", "menuitemradio"];
 
-/** 메뉴 항목에서 읽는 것(마크업이 원천). ContextMenu 가 같은 읽기에 하위 메뉴 칸을 더해 쓴다 */
+/** 메뉴 항목에서 읽는 것(마크업이 원천). ContextMenu 가 같은 읽기에 하위 메뉴 칸을 더해 쓴다
+ * @type {Record<string, import("./contract").ReadSpec>} */
 export const ITEM_READ = {
   kind: { attr: "role" },
   disabled: { any: [{ prop: "disabled" }, { attr: "aria-disabled", equals: "true" }] },
@@ -117,9 +121,10 @@ export function createMenu(init) {
     popover: /** @type {string} */ (init.options.popover) || "auto"
   };
 
+  /** @param {MenuState} s */
   const enabled = s => s.items.filter(it => !it.disabled);
 
-  /** 고를 수 있는 항목 가운데 i 번째(넘치면 감아 돈다)로 초점 */
+  /** 고를 수 있는 항목 가운데 i 번째(넘치면 감아 돈다)로 초점 @param {MenuState} s @param {number} i @param {Effect[]} fx */
   function focusAt(s, i, fx) {
     const list = enabled(s);
     if (!list.length) return;
@@ -127,7 +132,8 @@ export function createMenu(init) {
     fx.push({ type: "focus", target: ref("item", it.key) });
   }
 
-  /** 닫기. returnFocus 면 초점이 메뉴·단추에 있었을 때만 단추로 돌린다(선택 처리기가 초점을 옮겼으면 두지 않는다) */
+  /** 닫기. returnFocus 면 초점이 메뉴·단추에 있었을 때만 단추로 돌린다(선택 처리기가 초점을 옮겼으면 두지 않는다)
+   * @param {MenuState} s @param {Effect[]} fx @param {boolean} returnFocus @returns {MenuState} */
   function close(s, fx, returnFocus) {
     if (!s.open) return s;
     fx.push({ type: "hide-popover", target: ref("content") });
@@ -135,7 +141,7 @@ export function createMenu(init) {
     return s;
   }
 
-  /** @param {MenuState} s */
+  /** @param {MenuState} s @param {MachineEvent} e @param {Effect[]} fx @returns {MenuState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "open":
@@ -202,7 +208,7 @@ export function createMenu(init) {
     }
   }
 
-  /** @param {MenuState} s */
+  /** @param {MenuState} s @param {string} part @param {string | undefined} key @param {Send} send */
   function props(s, part, key, send) {
     switch (part) {
       case "root":

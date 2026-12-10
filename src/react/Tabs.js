@@ -10,36 +10,54 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "Tabs" });
 
 /** 헤드리스 부위 indicator. 헤드리스가 목록 맨 앞에 만드는 표시줄 */
-const TabsIndicator = React.forwardRef(function TabsIndicator({ className, children, ...props }, ref) {
+const TabsIndicator = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TabsIndicator({ className, children, ...props }, ref) {
   return h(H.Indicator, { ...props, ref, className: cx("cherrie-tabs__indicator", className) }, children);
 });
 TabsIndicator.displayName = "Tabs.Indicator";
 
 /** 헤드리스 부위 root. 분할 단추. variant="segmented" 는 클래스와 함께 data-variant 를 달아 코어 옵션에 닿는다(표시줄을 탭 끝에서 끝까지 둔다). 바닐라는 뿌리에 data-variant 를 직접 단다 */
-const TabsRoot = React.forwardRef(function TabsRoot({ className, children, variant, ...props }, ref) {
-  return h(H.Root, { "as": "section", "data-variant": variant, ...props, ref, className: cx({"segmented":"cherrie-tabs--segmented"}[variant], className) }, children);
+const TabsRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { variant?: "segmented" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TabsRoot({ className, children, variant, ...props }, ref) {
+  return h(H.Root, { "as": "section", "data-variant": variant, ...props, ref, className: cx({"segmented":"cherrie-tabs--segmented"}[/** @type {NonNullable<typeof variant>} */ (variant)], className) }, children);
 });
 TabsRoot.displayName = "Tabs.Root";
 
 /** 헤드리스 부위 list */
-const TabsList = React.forwardRef(function TabsList({ className, children, ...props }, ref) {
+const TabsList = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TabsList({ className, children, ...props }, ref) {
   return h(H.List, { "role": "tablist", ...props, ref, className: cx("cherrie-tabs__list", className) }, h(TabsIndicator), children);
 });
 TabsList.displayName = "Tabs.List";
 
 /** 헤드리스 부위 tab */
-const TabsTab = React.forwardRef(function TabsTab({ className, children, ...props }, ref) {
+const TabsTab = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TabsTab({ className, children, ...props }, ref) {
   return h(H.Tab, { "type": "button", "role": "tab", ...props, ref, className: cx("cherrie-tabs__tab", className) }, children);
 });
 TabsTab.displayName = "Tabs.Tab";
 
 /** 헤드리스 부위 panel */
-const TabsPanel = React.forwardRef(function TabsPanel({ className, children, ...props }, ref) {
+const TabsPanel = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TabsPanel({ className, children, ...props }, ref) {
   return h(H.Panel, { "role": "tabpanel", ...props, ref, className: cx("cherrie-tabs__panel", className) }, children);
 });
 TabsPanel.displayName = "Tabs.Panel";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(variant)·제어 값(value)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(variant)·제어 값(value)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function Tabs(props) {
   return h(H, props);
 }

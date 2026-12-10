@@ -10,48 +10,72 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "Popover" });
 
 /** 디자인만의 부위(div). 단추와 상자를 감싸는 기준 상자. anchor positioning 이 없는 브라우저에서 자리를 잡는다 */
-const PopoverAnchor = React.forwardRef(function PopoverAnchor({ as, className, children, ...props }, ref) {
+const PopoverAnchor = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function PopoverAnchor({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-popover-anchor", className) }, children);
 });
 PopoverAnchor.displayName = "Popover.Anchor";
 
 /** 헤드리스 부위 root. 여는 단추. 모양은 Button 을 작성자가 고른다 */
-const PopoverTrigger = React.forwardRef(function PopoverTrigger({ className, children, ...props }, ref) {
+const PopoverTrigger = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function PopoverTrigger({ className, children, ...props }, ref) {
   return h(H.Root, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 PopoverTrigger.displayName = "Popover.Trigger";
 
 /** 헤드리스 부위 content */
-const PopoverContent = React.forwardRef(function PopoverContent({ className, children, side, align, ...props }, ref) {
-  return h(H.Content, { ...props, ref, className: cx("cherrie-popover", {"top":"cherrie-popover--top"}[side], {"end":"cherrie-popover--end"}[align], className) }, children);
+const PopoverContent = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { side?: "top", align?: "end" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function PopoverContent({ className, children, side, align, ...props }, ref) {
+  return h(H.Content, { ...props, ref, className: cx("cherrie-popover", {"top":"cherrie-popover--top"}[/** @type {NonNullable<typeof side>} */ (side)], {"end":"cherrie-popover--end"}[/** @type {NonNullable<typeof align>} */ (align)], className) }, children);
 });
 PopoverContent.displayName = "Popover.Content";
 
 /** 디자인만의 부위(h2) */
-const PopoverTitle = React.forwardRef(function PopoverTitle({ as, className, children, ...props }, ref) {
+const PopoverTitle = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function PopoverTitle({ as, className, children, ...props }, ref) {
   return h(as || "h2", { ...((as || "h2") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-popover__title", className) }, children);
 });
 PopoverTitle.displayName = "Popover.Title";
 
 /** 디자인만의 부위(div) */
-const PopoverBody = React.forwardRef(function PopoverBody({ as, className, children, ...props }, ref) {
+const PopoverBody = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function PopoverBody({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-popover__body", className) }, children);
 });
 PopoverBody.displayName = "Popover.Body";
 
 /** 디자인만의 부위(div) */
-const PopoverFooter = React.forwardRef(function PopoverFooter({ as, className, children, ...props }, ref) {
+const PopoverFooter = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function PopoverFooter({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-popover__foot", className) }, children);
 });
 PopoverFooter.displayName = "Popover.Footer";
 
 /** 헤드리스 부위 closer. 상자를 닫는 단추(초기화·적용 등). 모양은 Button 을 작성자가 고른다 */
-const PopoverClose = React.forwardRef(function PopoverClose({ className, children, ...props }, ref) {
+const PopoverClose = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function PopoverClose({ className, children, ...props }, ref) {
   return h(H.Closer, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 PopoverClose.displayName = "Popover.Close";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(popover, tabindex)·제어 값(open)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(popover, tabindex)·제어 값(open)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function Popover(props) {
   return h(H, props);
 }

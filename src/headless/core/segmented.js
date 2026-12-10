@@ -8,6 +8,9 @@ import { createMachine, flag, ref, bundle } from "./machine.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {(e: MachineEvent) => void} Send */
 
 /**
  * @typedef {{ key: string, checked: boolean, value: string }} Radio
@@ -34,6 +37,7 @@ export const segmented = {
   controls: {
     value: {
       type: "string",
+      /** @param {SegState} s */
       get: s => { const r = s.radios.find(x => x.checked); return r ? r.value : ""; },
       set: v => ({ type: "set", value: v }),
       normalize: v => (v == null ? "" : String(v))
@@ -55,19 +59,21 @@ export function createSegmented(init) {
     mounted: false
   };
 
+  /** @param {SegState} s */
   const index = s => Math.max(0, s.radios.findIndex(r => r.checked));
 
-  /** 고른 칸(그 radio 의 label)의 자리를 잰다. 칸과 radio 는 같은 차례다 */
+  /** 고른 칸(그 radio 의 label)의 자리를 잰다. 칸과 radio 는 같은 차례다 @param {SegState} s @param {Effect[]} fx @param {boolean} reveal */
   function measure(s, fx, reveal) {
     const label = s.labels[index(s)];
     if (!label) return;
     fx.push({ type: "measure-into", target: ref("item", label), into: ref("root"), vars: { left: "--_x", width: "--_w" }, reveal });
   }
+  /** @param {Effect[]} fx */
   function watch(fx) {
     fx.push({ type: "observe-resize", id: "segmented", targets: [ref("root"), ref("item")], then: { type: "resize" } });
   }
 
-  /** @param {SegState} s */
+  /** @param {SegState} s @param {MachineEvent} e @param {Effect[]} fx */
   function transition(s, e, fx) {
     switch (e.type) {
       case "mount":
@@ -116,7 +122,7 @@ export function createSegmented(init) {
     }
   }
 
-  /** @param {SegState} s */
+  /** @param {SegState} s @param {string} part @param {string | undefined} key @param {Send} send */
   function props(s, part, key, send) {
     switch (part) {
       case "root":

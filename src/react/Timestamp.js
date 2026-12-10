@@ -10,12 +10,18 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "Timestamp" });
 
 /** 헤드리스 부위 root. datetime 에 ISO 시각, data-style 에 꼴(relative·short·datetime·full·time·long). 글자는 헤드리스가 쓴다 */
-const TimestampRoot = React.forwardRef(function TimestampRoot({ className, children, size, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-timestamp", {"body":"cherrie-timestamp--body"}[size], className) }, children);
+const TimestampRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { size?: "body" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TimestampRoot({ className, children, size, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-timestamp", {"body":"cherrie-timestamp--body"}[/** @type {NonNullable<typeof size>} */ (size)], className) }, children);
 });
 TimestampRoot.displayName = "Timestamp.Root";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(datetime, format, now)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(datetime, format, now)·제어 값(없음)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function Timestamp(props) {
   return h(H, props);
 }

@@ -5,9 +5,12 @@ import { cx } from "./shared.js";
 const h = React.createElement;
 
 /** ButtonGroup 자신(div). 작성자가 aria-label 을 단다 */
-const ButtonGroupRoot = React.forwardRef(function ButtonGroupRoot({ as, className, children, orientation, ...props }, ref) {
+const ButtonGroupRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { orientation?: "vertical" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ButtonGroupRoot({ as, className, children, orientation, ...props }, ref) {
   const tag = as || "div";
-  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...{ "role": "group" }, ...props, ref, className: cx("cherrie-button-group", {"vertical":"cherrie-button-group--vertical"}[orientation], className) }, children);
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...{ "role": "group" }, ...props, ref, className: cx("cherrie-button-group", {"vertical":"cherrie-button-group--vertical"}[/** @type {NonNullable<typeof orientation>} */ (orientation)], className) }, children);
 });
 ButtonGroupRoot.displayName = "ButtonGroup";
 

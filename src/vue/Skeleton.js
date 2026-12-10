@@ -5,11 +5,11 @@ import { cx } from "./shared.js";
 const SkeletonRoot = defineComponent({
   name: "Skeleton",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined }, shape: { type: [Boolean, String, Number], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined }, shape: { type: /** @type {import("vue").PropType<"circle" | "title" | "text" | "block">} */ ([Boolean, String, Number]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "span";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-skeleton", {"circle":"cherrie-skeleton--circle","title":"cherrie-skeleton--title","text":"cherrie-skeleton--text","block":"cherrie-skeleton--block"}[props.shape], attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-skeleton", {"circle":"cherrie-skeleton--circle","title":"cherrie-skeleton--title","text":"cherrie-skeleton--text","block":"cherrie-skeleton--block"}[/** @type {NonNullable<typeof props.shape>} */ (props.shape)], attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
