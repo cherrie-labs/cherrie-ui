@@ -104,7 +104,7 @@ export async function coreSpecs() {
  * 만들어 넣는 부위(generated)는 공개 부위로 내보내지 않는다. 생성 부품이 그 자리(Slot)에 스스로 그린다.
  * @typedef {{ name: string, rank: number, multi: boolean }} Slot
  *   rank 는 코어 generate 의 자리(0)와 fallback(1…) 순위. multi 면 자리 후보가 여럿이라 가장 앞선 후보 하나만 그린다(연결 층의 Slot)
- * @typedef {{ component: string, headless: string, specExport: string, file: string, parts: PartModel[], options: string[], controls: string[], controlTypes: Record<string, string>, controlNullable: string[], optionTypes: Record<string, string>, iconSlots: any[] }} ComponentModel
+ * @typedef {{ component: string, headless: string, specExport: string, apiMethods: string[], file: string, parts: PartModel[], options: string[], controls: string[], controlTypes: Record<string, string>, controlNullable: string[], optionTypes: Record<string, string>, iconSlots: any[] }} ComponentModel
  */
 
 /**
@@ -118,6 +118,18 @@ export function optionType(rs) {
   if (rs.present || rs.equals !== undefined) return 'boolean';
   if (rs.number) return 'number';
   return ['disabled', 'readOnly', 'checked', 'open', 'required', 'hidden'].includes(rs.prop) ? 'boolean' : 'string';
+}
+
+/**
+ * 명령형 API 의 이름들. 빈 처음 값으로 기계를 하나 만들어 api 의 열쇠를 읽고 버린다(코어는 DOM 을 모르니 node 에서 돈다)
+ * @param {any} spec
+ * @returns {string[]}
+ */
+export function apiMethods(spec) {
+  const m = spec.create({ name: spec.name, options: {}, ids: {}, items: {}, label: '' });
+  const names = Object.keys(m.api || {});
+  m.destroy();
+  return names;
 }
 
 /** @returns {Promise<ComponentModel[]>} */
@@ -186,6 +198,7 @@ export async function buildModels() {
     out.push({
       component: map.component, headless: map.headless, file,
       specExport: specExport(map.headless),
+      apiMethods: apiMethods(spec),
       // core/index.js 가 내보내는 이름: 명세 이름(tree-list)을 낙타 꼴(treeList)로
       parts: Object.values(parts),
       options: Object.keys(spec.options || {}),
@@ -222,7 +235,7 @@ function buildStaticModel(file, map) {
     propsWhen: Object.entries(p.propsWhen || {}).map(([k, props]) => ({ key: k.replace(/^!/, ''), absent: k.startsWith('!'), props })),
     asIcon: p.asIcon || null, iconWeight: p.iconWeight || null, wrapText: p.wrapText || null, allowNative: p.allowNative || []
   }));
-  return { component: map.component, headless: '', specExport: '', static: true, file, parts, options: [], controls: [], optionTypes: {}, controlTypes: {}, iconSlots: [] };
+  return { component: map.component, headless: '', specExport: '', apiMethods: [], static: true, file, parts, options: [], controls: [], optionTypes: {}, controlTypes: {}, iconSlots: [] };
 }
 
 /** 대응표가 부르는 아이콘(부위의 icon, 아이콘 자리). "*" 는 앱이 등록한다 */

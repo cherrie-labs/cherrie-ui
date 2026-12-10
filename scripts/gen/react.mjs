@@ -128,19 +128,29 @@ function dtsFile(models) {
       })
     ].join('; ');
     const parts = m.parts.filter(p => p.kind !== 'vnode' && !p.generated).map(p => `  ${p.Name}: ${partType(m, p)};`).join('\n');
-    return `export declare const ${m.component}: ((props: ProviderProps & { ${own} }) => React.ReactElement) & {\n${parts}\n  useApi(): Record<string, (...args: any[]) => any> | null;\n  Headless: any;\n};`;
+    // 명령형 API: 이름은 코어 명세에서 읽는다(인자·돌려주는 값의 타입은 코어가 적지 않아 unknown)
+    const api = `{ ${m.apiMethods.map(n => `${n}(...args: unknown[]): unknown`).join('; ')} }`;
+    return `export declare const ${m.component}: ((props: ProviderProps<${api}> & { ${own} }) => React.ReactElement) & {\n${parts}\n  useApi(): ${api} | null;\n  Headless: HeadlessComponent;\n};`;
   };
   return `${HEAD('src/partmap/*.json')}import type * as React from "react";
+import type { HeadlessComponent } from "../headless/react/index.js";
 
-/** 공급자 공통 prop. on<사건> 은 코어가 내는 cherrie-<부품>:<사건> 을 받는다(onSelect, onQuery, onCreate …) */
-export interface ProviderProps {
+/**
+ * 공급자 공통 prop. on<사건> 은 코어가 내는 cherrie-<부품>:<사건> 을 받는다(onSelect, onQuery, onCreate …).
+ * Api 는 부품마다의 명령형 API(이름은 코어 명세에서 읽는다)
+ */
+export interface ProviderProps<Api = Record<string, (...args: unknown[]) => unknown>> {
   children?: React.ReactNode;
   /** 부위 id 를 정해 줄 때(작성자 id 가 필요한 부위: Menu 의 content 등) */
   ids?: Record<string, string>;
   /** 명령형 API(open, close, setOptions …)를 받는 ref */
-  apiRef?: React.Ref<Record<string, (...args: any[]) => any> | null>;
-  [event: \`on\${string}\`]: ((...args: any[]) => void) | undefined;
+  apiRef?: React.Ref<Api | null>;
+  /** 받는 값은 사건마다 다르다(사건의 detail 과 DOM 사건). 어떤 꼴의 처리 함수도 받는다 */
+  [event: \`on\${string}\`]: ((...args: never[]) => void) | undefined;
 }
+
+/** 부품의 명령형 API 타입: React.useRef<ApiOf<typeof Dialog> | null>(null) 로 apiRef 에 준다 */
+export type ApiOf<C> = C extends { useApi(): infer A } ? NonNullable<A> : never;
 
 ${models.map(comp).join('\n\n')}
 

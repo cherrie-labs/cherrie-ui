@@ -2,8 +2,11 @@
 //   test-react.mjs --only types 가 types-check.tsx 와 함께 돌린다
 import * as React from 'react';
 import { Dialog, Menu, Combobox, Button, Stack, Text, Table, StatusDot, Heading, TextField, Divider, List, TreeList, MultiSelect } from '../../src/react/index.js';
+import type { ApiOf } from '../../src/react/index.js';
 
 export const bad = () => {
+  const dlgApi = React.useRef<ApiOf<typeof Dialog> | null>(null);
+
   const input = React.useRef<HTMLInputElement>(null);
   return (
     <>
@@ -17,6 +20,10 @@ export const bad = () => {
       <Dialog onOpenChange={(v: number) => v} />
       {/* @ts-expect-error 없는 tone */}
       <Menu.Item tone="warning" />
+      {/* @ts-expect-error 명령형 API 의 이름은 코어 명세에서 읽는다(없는 이름은 막힌다) */}
+      <button onClick={() => dlgApi.current?.opne()} />
+      {/* @ts-expect-error 다른 부품의 API 를 받는 ref 는 맞지 않는다(Dialog API 에는 setOptions 가 없다) */}
+      <Combobox apiRef={dlgApi} />
       {/* @ts-expect-error 오타(없는 옵션) */}
       <Dialog opne />
       {/* @ts-expect-error ref 요소는 부위 태그(<dialog>)의 것 */}

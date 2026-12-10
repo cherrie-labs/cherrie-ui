@@ -276,6 +276,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계 묶음 A(검토: 생성 옵션 타입) | 바뀌지 않음 | 생성기: 여럿 중 하나(`any`)로 읽는 옵션은 갈래들의 타입을 모은다. MultiSelect·Combobox `name` 이 `boolean` → `string` |
 | 7단계 묶음 A(검토: 시트 꼴 하나로) | 바뀌지 않음(옵션 `sheet` → 뿌리 `data-sheet-form`) | React·Vue: 시트 꼴은 공급자 `<Dialog sheet>` 하나가 정한다. 대응표 Overlay 의 `sheet` 변형을 뗐다. CSS 는 `.cherrie-overlay--sheet` 와 `.cherrie-overlay[data-sheet-form]` 를 함께 받는다 |
 | 7단계 묶음 A(검토: iframe ⌘K) | 효과 `listen` 에 `frames`(key 와 함께: 이 문서 안 iframe 이 `armatura:shortcut` 메시지로 넘긴 같은 키도 받는다). CommandPalette 의 ⌘K 듣기가 켠다 | DOM 효과 실행기가 창의 message 를 듣고 보낸 쪽이 이 문서의 iframe 인지 본다. 배포 묶음(src/js CommandPalette)도 다시 받는다. 문서 사이트(app.js)의 받기는 뗐다(두 번 뒤집히지 않게) |
+| 7단계 묶음 A(검토: 공개 타입의 any) | 바뀌지 않음 | 생성 React 타입: 명령형 API 이름을 코어 명세에서 읽어(`apiMethods`) `useApi()`·`apiRef` 를 부품마다 정확한 꼴로, `Headless` 는 `HeadlessComponent`, on<사건> 은 `(...args: never[]) => void`. 도우미 타입 `ApiOf<typeof 부품>`. 인자·돌려주는 값은 코어가 타입을 적지 않아 `unknown` |
 
 ## 요소를 그리는 연결 층(React·Vue)
 

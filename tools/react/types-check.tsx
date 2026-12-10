@@ -2,6 +2,7 @@
 //   node_modules/.bin/tsc -p tools/react/tsconfig.json   (test-react.mjs 가 부른다)
 import * as React from 'react';
 import { Dialog, Menu, Combobox, Drawer, CherrieRoot, Button, Card, Stack, Text, AspectRatio, Table, Progress, StatusDot, TextField, DoDont, List, TreeList, MultiSelect } from '../../src/react/index.js';
+import type { ApiOf } from '../../src/react/index.js';
 import { createComponent } from '../../src/headless/react/index.js';
 import { dialog } from '../../src/headless/core/index.js';
 
@@ -9,7 +10,7 @@ import { dialog } from '../../src/headless/core/index.js';
 const H = createComponent(dialog);
 
 export function App() {
-  const api = React.useRef<Record<string, (...a: any[]) => any> | null>(null);
+  const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
   const [open, setOpen] = React.useState(false);
   const dlg = React.useRef<HTMLDialogElement>(null);
   return (
