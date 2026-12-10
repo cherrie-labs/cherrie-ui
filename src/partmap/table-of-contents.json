@@ -16,7 +16,7 @@
         "data-folded",
         "data-open"
       ],
-      "note": "aria-label 을 준다. 스크롤 상자가 창이 아니면 data-scroll-target 에 상자 id, 폭으로 접으려면 data-fold 에 px"
+      "note": "이름(aria-label·aria-labelledby)이 없으면 헤드리스가 「이 쪽 목차」를 단다. 스크롤 상자가 창이 아니면 data-scroll-target 에 상자 id, 폭으로 접으려면 data-fold 에 px"
     },
     "title": {
       "name": "Title",
@@ -56,6 +56,12 @@
       "states": [
         "aria-current"
       ]
+    },
+    "sublist": {
+      "vnode": true,
+      "class": "cherrie-toc__list",
+      "in": "list",
+      "note": "build·fromHeadings 가 만든 하위 목록(level 3)"
     },
     "target": {
       "name": "Target",

@@ -7,12 +7,14 @@ import { Dialog, Drawer, Menu, Combobox, icon } from '../../../src/react/index.j
 // 7단계 묶음 D(탐색·쪽 틀)
 import { Tabs, Accordion, Stepper, Pagination } from '../../../src/react/index.js';
 import { Sidebar, MobileNav, MobileMenu, TopNav, ScrollArea } from '../../../src/react/index.js';
+import { TableOfContents as Toc } from '../../../src/react/index.js';
 
 const { useState, useRef, useEffect } = React;
 
 /** 장면 시험이 명령형 API 를 부를 수 있게(window.CherrieHeadless.get(id)) id 별로 모아 둔다 */
 const apis = {};
-if (typeof window !== 'undefined') window.CherrieHeadless = { get: id => (apis[id] && apis[id].current) || null };
+// 요소를 주면 그 요소의 id 로 찾는다(장면이 목차 요소를 넘긴다)
+if (typeof window !== 'undefined') window.CherrieHeadless = { get: x => { const id = typeof x === 'string' ? x : x && x.id; return (apis[id] && apis[id].current) || null; } };
 function useApiFor(id) {
   const ref = useRef(null);
   apis[id] = ref;
@@ -790,3 +792,68 @@ function ScrollAreaDemo() {
 }
 
 Object.assign(demos, { SidebarNav: SidebarNavDemo, MobileNav: MobileNavDemo, TopNav: TopNavDemo, ScrollArea: ScrollAreaDemo });
+
+/* ── 7단계 묶음 D 후속: TableOfContents ── */
+// 글 속 코드 칩은 옛 강화 스크립트(code-block.js)가 붙은 뒤 묶는 꼴(cherrie-code-glue)로 미리 그린다.
+// 서버가 그린 HTML 을 수화 전에 그 스크립트가 바꾸면 수화가 어긋난다. 이미 묶였으면 스크립트는 두지 않는다
+const TOC_SECTIONS = [
+  ['toc-color', '색 — 두 층'], ['toc-type', '글자'], ['toc-space', '간격 — 두 단계 리듬'], ['toc-align', '정렬 — 선을 잇는다'], ['toc-shape', '모양 — 모양 하나에 뜻 하나']
+];
+const tocLinks = n => TOC_SECTIONS.slice(0, n).map(([id, t]) => <li key={id}><Toc.Link href={`#${id}`}>{t}</Toc.Link></li>);
+
+function TocDemo() {
+  // 미리보기 「좁은 폭 · 펼침」: 붙은 뒤 연다(옛 Cherrie.toc.open("toc-open"))
+  const openApi = useApiFor('toc-open');
+  // 장면이 목차 요소로 API 를 찾는다(미리보기의 첫 목차에는 id 가 없어 이 쪽에서만 단다)
+  const mainApi = useApiFor('toc-main');
+  useEffect(() => { if (openApi.current) openApi.current.open(); }, []);
+  return (
+    <div className="pv-stack">
+      <section data-example="넓은 폭">
+        <div className="pv-cap">넓은 폭 — 본문 옆에 붙어 따라온다. 상자 안을 스크롤하면 지금 절이 바뀐다</div>
+        <div className="pv-page" id="toc-scroll">
+          <article className="pv-article cherrie-stack cherrie-stack--24">
+            <section><h2 className="cherrie-heading cherrie-heading--2" id="toc-color">색 — 두 층</h2><p className="cherrie-text">토큰은 두 층이다. 원시 팔레트(<span className="cherrie-code-glue"><code className="cherrie-code">neutral-*</code>,</span> <span className="cherrie-code-glue"><code className="cherrie-code">brand-*</code>)는</span> 값을 담고, 의미 토큰(<span className="cherrie-code-glue"><code className="cherrie-code">bg</code>,</span> <span className="cherrie-code-glue"><code className="cherrie-code">surface</code>,</span> <span className="cherrie-code-glue"><code className="cherrie-code">text</code>)은</span> 쓰임을 담는다.</p>
+              <h3 className="cherrie-heading cherrie-heading--3" id="toc-status">상태 색</h3><p className="cherrie-text">색 하나에 뜻 하나다.</p></section>
+            <section><h2 className="cherrie-heading cherrie-heading--2" id="toc-type">글자</h2><p className="cherrie-text">세 역할이다. 제목·큰 숫자는 <span className="cherrie-code-glue"><code className="cherrie-code">font-display</code>,</span> 본문은 <span className="cherrie-code-glue"><code className="cherrie-code">font-sans</code>,</span> 코드는 <span className="cherrie-code-glue"><code className="cherrie-code">font-mono</code>다.</span></p></section>
+            <section><h2 className="cherrie-heading cherrie-heading--2" id="toc-space">간격 — 두 단계 리듬</h2><p className="cherrie-text">간격은 <span className="cherrie-code-glue"><code className="cherrie-code">space-*</code>에서</span> 고른다. 원시 px를 새로 만들지 않는다.</p></section>
+            <section><h2 className="cherrie-heading cherrie-heading--2" id="toc-align">정렬 — 선을 잇는다</h2><p className="cherrie-text">상단 막대의 제목과 본문의 제목은 같은 세로선에서 시작한다.</p></section>
+            <section><h2 className="cherrie-heading cherrie-heading--2" id="toc-shape">모양 — 모양 하나에 뜻 하나</h2><p className="cherrie-text">모서리·높이·테두리가 그 요소가 누르는 것인지 읽는 것인지를 말한다.</p></section>
+          </article>
+          <Toc apiRef={mainApi} target="toc-scroll" offset={24}>
+            <Toc.Root id="toc-main" variant="sticky" data-scroll-target="toc-scroll" data-offset="24" aria-label="이 쪽 목차">
+              <Toc.Title>이 쪽 목차</Toc.Title>
+              <Toc.List>
+                <li><Toc.Link href="#toc-color">색 — 두 층</Toc.Link>
+                  <ol className="cherrie-toc__list"><li><Toc.Link href="#toc-status">상태 색</Toc.Link></li></ol></li>
+                {tocLinks(5).slice(1)}
+              </Toc.List>
+            </Toc.Root>
+          </Toc>
+        </div>
+      </section>
+      <div className="pv-pair">
+        <section className="pv-narrow" data-example="좁은 폭 · 접힘">
+          <div className="pv-cap">좁은 폭 — 본문 위의 접힌 단추(cherrie-toc--fold). 누르면 펼쳐진다</div>
+          <Toc>
+            <Toc.Root variant="fold" aria-label="이 쪽 목차 (접힘)">
+              <Toc.Title>이 쪽 목차</Toc.Title>
+              <Toc.List>{tocLinks(3)}</Toc.List>
+            </Toc.Root>
+          </Toc>
+        </section>
+        <section className="pv-narrow" data-example="좁은 폭 · 펼침">
+          <div className="pv-cap">좁은 폭 — 펼친 모습</div>
+          <Toc apiRef={openApi}>
+            <Toc.Root variant="fold" id="toc-open" aria-label="이 쪽 목차 (펼침)">
+              <Toc.Title>이 쪽 목차</Toc.Title>
+              <Toc.List>{tocLinks(3)}</Toc.List>
+            </Toc.Root>
+          </Toc>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+Object.assign(demos, { TableOfContents: TocDemo });

@@ -4,7 +4,7 @@ import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import { dialog, drawer, combobox, menu } from '../../../src/headless/core/index.js';
 import { createComponent, CherrieRoot } from '../../../src/headless/react/index.js';
-import { Menu as SMenu, Drawer as SDrawer } from '../../../src/react/index.js';
+import { Menu as SMenu, Drawer as SDrawer, Sidebar } from '../../../src/react/index.js';
 
 const Dialog = createComponent(dialog);
 const Combobox = createComponent(combobox);
@@ -169,7 +169,22 @@ function BackNoHead() {
   );
 }
 
-const SCENES = { NullValue, NumValue, RefuseClose, RejectOpen, Echo, CondRoot, SuspenseRoot, CheckMenu, PlainMenu, BlockEsc, TitleLink, BackNoHead };
+/** 7단계 묶음 D 후속: 작성자가 준 aria-current 가 원천이다. 시연용 data-select 사이드바에서
+    - authored: 작성자가 「가」에만 aria-current 를 주고 바꾸지 않는다 → 「나」를 눌러도 코어가 따로 표시를 더하지 않는다(지금 표시는 하나)
+    - bare: 작성자가 하나도 주지 않았다 → 코어가 누른 항목을 지금으로 고른다(대조) */
+function AuthoredCurrent() {
+  const items = (pfx, authored) => ['가', '나', '다'].map((n, i) => (
+    <li key={n}><Sidebar.Item id={`${pfx}-${i}`} href="#" aria-current={authored && i === 0 ? 'page' : undefined}><Sidebar.Label>{n}</Sidebar.Label></Sidebar.Item></li>
+  ));
+  return (
+    <>
+      <Sidebar><Sidebar.Root id="ac-auth" aria-label="작성자 표시" data-select=""><Sidebar.Group><Sidebar.List>{items('ac-a', true)}</Sidebar.List></Sidebar.Group></Sidebar.Root></Sidebar>
+      <Sidebar><Sidebar.Root id="ac-bare" aria-label="표시 없음" data-select=""><Sidebar.Group><Sidebar.List>{items('ac-b', false)}</Sidebar.List></Sidebar.Group></Sidebar.Root></Sidebar>
+    </>
+  );
+}
+
+const SCENES = { NullValue, NumValue, RefuseClose, RejectOpen, Echo, CondRoot, SuspenseRoot, CheckMenu, PlainMenu, BlockEsc, TitleLink, BackNoHead, AuthoredCurrent };
 window.onerror = m => L(`ERR ${m}`);
 const origErr = console.error;
 console.error = (...a) => { L(`CE ${String(a[0]).slice(0, 160)}`); origErr(...a); };

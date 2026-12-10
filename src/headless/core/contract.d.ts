@@ -107,12 +107,16 @@ export type FocusStrategy =
   | { match: "autofocus"; within?: Ref }
   /** within 안에서 Tab 으로 갈 수 있는 첫 요소. exclude 부위 안의 요소는 뺀다 */
   | { match: "tabbable"; within?: Ref; exclude?: Ref[] }
-  /** ref 가 가리키는 요소 가운데 within 안에 있고 exclude 가 아닌 첫 요소 */
-  | { match: "ref"; ref: Ref; within?: Ref; exclude?: Ref[] };
+  /** ref 가 가리키는 요소 가운데 within 안에 있고 exclude 가 아닌 첫 요소. makeFocusable 이면 초점을 받지 못하는 요소(제목)에 그때 tabindex="-1" 을 단다 */
+  | { match: "ref"; ref: Ref; within?: Ref; exclude?: Ref[]; makeFocusable?: boolean };
 
 export type Effect =
   | { type: "focus"; target: Ref; preventScroll?: boolean; onlyIfFocusIn?: Ref[]; orBody?: boolean }
   | { type: "focus-initial"; strategies: FocusStrategy[]; fallback: Ref; preventScroll?: boolean }
+  /** 지금 초점이 있는 요소를 id 로 기억한다(문서 몸통이면 기억하지 않는다). target 은 그 요소의 문서를 정한다 */
+  | { type: "remember-focus"; id: string; target: Ref }
+  /** prefer 가 있으면 그리로, 없으면 remember-focus 로 기억한 요소로 초점을 돌리고 기억을 지운다 */
+  | { type: "restore-focus"; id: string; prefer?: Ref; preventScroll?: boolean }
   | { type: "show-modal"; target: Ref }
   | { type: "close-modal"; target: Ref }
   | { type: "show-popover"; target: Ref }
@@ -149,6 +153,13 @@ export type Effect =
    * - media: 미디어 질의(query)의 참·거짓. then 에 matches 를 붙이고, 붙이자마자 한 번 보낸다
    */
   | { type: "observe"; id: string; on: "scroll" | "resize" | "media"; target: Ref; scroller?: "self" | "nearest" | "window"; initial?: boolean; viewport?: boolean; query?: string; then: MachineEvent }
+  /**
+   * within(없으면 target 의 문서) 안의 제목(selector, 기본 "h2[id], h3[id]")을 읽어 then 에 items: [{ id, label, level }] 로 보낸다.
+   * label 은 data-toc-label, 없으면 제목 글자(제목 자신을 가리키는 링크·aria-hidden 은 뺀다). 이름이 빈 제목은 뺀다
+   */
+  | { type: "read-headings"; target: Ref; within?: Ref; selector?: string; then: MachineEvent }
+  /** 지켜보기 tab-loop: 걸린 동안 Tab·Shift+Tab 이 target 안 보이는 초점 자리의 끝과 처음에서 감아 돈다(popover 처럼 브라우저가 가두지 않는 칸) */
+  | { type: "observe"; id: string; on: "tab-loop"; target: Ref }
   | { type: "unobserve"; id: string };
 
 /** measure 효과가 재는 값. offset* 은 offsetParent 기준, rect 는 화면 기준(getBoundingClientRect) */
@@ -292,6 +303,10 @@ export interface ReadSpec {
   present?: true;
   /** 수로 바꾼다 */
   number?: true;
+  /** 모음에서 한 항목만 갖는 값(지금 쪽의 aria-current). 작성자가 한 항목에라도 주면 그 모음 전체를 작성자가 맡고, 코어는 다른 항목에 표시를 더하지 않는다 */
+  exclusive?: true;
+  /** 자식 요소 수(<wbr> 은 세지 않는다). 글자만 든 요소인지 가린다 */
+  elements?: true;
   /** 앞의 것이 비면 차례로 본다 */
   any?: ReadSpec[];
   default?: unknown;

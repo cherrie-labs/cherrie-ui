@@ -89,13 +89,57 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     return out;
   })();
 
+  /** 모음에서 한 항목만 갖는 읽기 속성(ReadSpec.exclusive): 부위 → 속성 이름 */
+  const EXCLUSIVE = (() => {
+    /** @type {Record<string, Set<string>>} */
+    const out = {};
+    Object.entries(parts).forEach(([p, ps]) => Object.values(ps.read || {}).forEach(rs => {
+      if (rs.exclusive && rs.attr) (out[p] = out[p] || new Set()).add(rs.attr);
+    }));
+    return out;
+  })();
+  /** 작성자가 한 항목에라도 준 exclusive 속성: 부위 → 속성 이름. 한 번 맡으면 그 모음은 작성자가 맡는다 */
+  /** @type {Map<string, Set<string>>} */
+  const authored = new Map();
+
+  /** 다른 모음 부위가 가리키는 id 로 찾는 모음 부위(목차의 절 ← 링크의 href): 부위 → 찾기 */
+  /** @type {Record<string, { idref: string, from: string }>} */
+  const DERIVED = {};
+  Object.entries(parts).forEach(([p, ps]) => {
+    if (!ps.many) return;
+    const f = (ps.find || []).find(x => x.idref && x.from && parts[x.from] && parts[x.from].many);
+    if (f) DERIVED[p] = { idref: /** @type {string} */ (f.idref), from: /** @type {string} */ (f.from) };
+  });
+  /**
+   * 그리지 않은(등록되지 않은) idref 모음 부위는 문서에서 찾는다(바닐라와 같은 규칙). 열쇠는 가리키는 항목의 열쇠
+   * @param {string} part
+   * @returns {Map<string, Element>}
+   */
+  function itemsOf(part) {
+    const reg = many.get(part);
+    if ((reg && reg.size) || !DERIVED[part]) return reg || new Map();
+    const { idref, from } = DERIVED[part];
+    /** @type {Map<string, Element>} */
+    const out = new Map();
+    for (const [k, el] of many.get(from) || []) {
+      let v = (el.getAttribute(idref) || "").trim();
+      if (idref === "href") {
+        if (v.charAt(0) !== "#") continue;
+        try { v = decodeURIComponent(v.slice(1)); } catch (e) { continue; }
+      } else v = v.split(/\s+/)[0] || "";
+      const t = v ? el.ownerDocument.getElementById(v) : null;
+      if (t && ![...out.values()].includes(t)) out.set(k, t);
+    }
+    return out;
+  }
+
   /** 모음 부위의 요소: 문서 순서대로(등록 순서가 아니다. 나중에 끼어든 항목도 제자리에 선다) */
   function manyEls(part) {
-    const list = [...(many.get(part) || new Map()).values()];
+    const list = [...itemsOf(part).values()];
     return list.sort((a, b) => (a === b ? 0 : a.compareDocumentPosition(b) & 4 ? -1 : 1));
   }
   function keyOfEl(part, el) {
-    for (const [k, v] of many.get(part) || []) if (v === el) return k;
+    for (const [k, v] of itemsOf(part)) if (v === el) return k;
     return undefined;
   }
 
@@ -104,11 +148,18 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     const ps = parts[r.$part];
     if (ps && ps.many) {
       if (r.key === undefined) return manyEls(r.$part);
-      return (many.get(r.$part) || new Map()).get(r.key) || null;
+      return itemsOf(r.$part).get(r.key) || null;
     }
     let el = els.get(r.$part) || null;
     // 그리지 않은 부위가 찾기 목록에 「뿌리 자신」을 두면 뿌리로 본다(상자가 없는 대화상자는 뿌리가 상자)
     if (!el && ps && (ps.find || []).some(f => "self" in f)) el = rootEl();
+    // 그리지 않은 부위가 뿌리의 속성으로 가리키는 요소(목차의 data-scroll-target 상자)는 문서에서 찾는다(바닐라와 같은 규칙)
+    if (!el && ps) {
+      const f = (ps.find || []).find(x => x.idref && !x.from);
+      const root = rootEl();
+      const id = f && root ? (root.getAttribute(/** @type {string} */ (f.idref)) || "").trim().split(/\s+/)[0] : "";
+      if (id && root) el = root.ownerDocument.getElementById(id);
+    }
     if (r.key === undefined) return el;
     const host = el || rootEl();
     return host ? host.ownerDocument.getElementById(r.key) : null;
@@ -309,6 +360,26 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     return out;
   }
 
+  /**
+   * 작성자가 준 입력 속성을 적는다. exclusive 속성을 처음 맡았으면 true(이미 그린 다른 항목을 다시 그려야 한다)
+   * @param {string} part @param {string} attr
+   */
+  function noteAuthored(part, attr) {
+    if (!(EXCLUSIVE[part] && EXCLUSIVE[part].has(attr))) return false;
+    const set = authored.get(part) || new Set();
+    if (set.has(attr)) return false;
+    authored.set(part, set.add(attr));
+    return true;
+  }
+  /**
+   * 이 모음의 이 속성을 작성자가 맡았나(exclusive 속성만)
+   * @param {string} part @param {string} attr
+   */
+  function isAuthored(part, attr) {
+    const set = authored.get(part);
+    return !!set && set.has(attr);
+  }
+
   /** 이 부위들에서 코어가 읽는 속성 이름(DOM 이름). 작성자가 주면 코어 묶음보다 앞선다 */
   function inputs(names) {
     /** @type {Set<string>} */
@@ -367,7 +438,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   }
 
   Object.assign(inst, {
-    resolve, sync, flush, makeMachine, partBundle, links, inputs, claim, bestClaim,
+    resolve, sync, flush, makeMachine, partBundle, links, inputs, noteAuthored, isAuthored, claim, bestClaim,
     /** 부위 컴포넌트가 그려졌다: 이번 그리기가 끝난 뒤 한 번 맞춘다 */
     markDirty() {
       inst.dirty = true;

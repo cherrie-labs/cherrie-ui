@@ -21,6 +21,8 @@ const EXIT_FALLBACK_MS = 600;
 export function createEffectRunner(io) {
   const timers = new Map();
   const exits = new Set();
+  /** remember-focus 의 id → 그때 초점이 있던 요소 */
+  const remembered = new Map();
   let dead = false;
 
   /** @returns {any} */
@@ -55,7 +57,11 @@ export function createEffectRunner(io) {
       if (s.match === "autofocus") found = scope && scope.querySelector("[data-autofocus],[autofocus]");
       else if (s.match === "tabbable") found = scope && [...scope.querySelectorAll(TABBABLE)].find(usable);
       else if (s.match === "ref") found = all(s.ref).find(el => (!scope || within(scope, el)) && usable(el));
-      if (found) { found.focus(); return; }
+      if (!found) continue;
+      // 제목처럼 초점을 받지 못하는 요소: 그때 tabindex=-1 을 단다(작성자가 단 tabindex 는 그대로)
+      if (s.match === "ref" && s.makeFocusable && !found.matches(TABBABLE) && !found.hasAttribute("tabindex")) found.setAttribute("tabindex", "-1");
+      found.focus();
+      return;
     }
     const fb = one(fx.fallback);
     if (!fb) return;
@@ -146,6 +152,20 @@ export function createEffectRunner(io) {
         offs.push(() => ro.disconnect());
       }
       if (fx.viewport) { win.addEventListener("resize", fire); offs.push(() => win.removeEventListener("resize", fire)); }
+    } else if (fx.on === "tab-loop") {
+      // 열린 동안 Tab 이 끝에서 처음으로, Shift+Tab 이 처음(또는 칸 자체)에서 끝으로 돈다. 보이는 초점 자리만 센다
+      if (!first) return;
+      const doc = first.ownerDocument;
+      const onKey = e => {
+        if (e.key !== "Tab") return;
+        const items = [...first.querySelectorAll(TABBABLE)].filter(el => (el.checkVisibility ? el.checkVisibility() : true));
+        if (!items.length) return;
+        const head = items[0], tail = items[items.length - 1], at = doc.activeElement;
+        if (e.shiftKey && (at === head || at === first)) { e.preventDefault(); tail.focus(); }
+        else if (!e.shiftKey && at === tail) { e.preventDefault(); head.focus(); }
+      };
+      first.addEventListener("keydown", onKey);
+      offs.push(() => first.removeEventListener("keydown", onKey));
     } else if (fx.on === "media") {
       const win = first ? viewOf(first) : null;
       if (!win || typeof win.matchMedia !== "function" || !fx.query) return;
@@ -177,6 +197,48 @@ export function createEffectRunner(io) {
       case "focus-initial":
         focusInitial(fx);
         return;
+      case "read-headings": {
+        // 목차 만들기: 제목의 id·이름·단계. 이름에서 제목 자신을 가리키는 고리 링크(Markdown 의 #)와 aria-hidden 은 뺀다
+        const base = one(fx.target);
+        if (!base) return;
+        const scope = fx.within ? one(fx.within) : base.ownerDocument;
+        const heads = scope ? [...scope.querySelectorAll(fx.selector || "h2[id], h3[id]")] : [];
+        const items = heads.map(h => {
+          const given = h.getAttribute("data-toc-label");
+          let label = given !== null ? given.trim() : "";
+          if (given === null) {
+            const c = h.cloneNode(true);
+            c.querySelectorAll('[aria-hidden="true"]').forEach(n => n.remove());
+            if (h.id) c.querySelectorAll("a[href]").forEach(a => {
+              const href = a.getAttribute("href") || "";
+              let to = "";
+              try { to = decodeURIComponent(href.slice(1)); } catch (e) { to = ""; }
+              if (href.charAt(0) === "#" && to === h.id) a.remove();
+            });
+            label = (c.textContent || "").replace(/\s+/g, " ").trim();
+          }
+          return { id: h.id, label, level: Number(h.localName.charAt(1)) || 2 };
+        }).filter(it => it.id && it.label);
+        send({ ...fx.then, items });
+        return;
+      }
+      case "remember-focus": {
+        // 지금 초점이 있는 요소를 기억한다(문서 몸통이면 기억하지 않는다)
+        const el = one(fx.target);
+        const a = el ? el.ownerDocument.activeElement : null;
+        if (a && a !== el.ownerDocument.body) remembered.set(fx.id, a); else remembered.delete(fx.id);
+        return;
+      }
+      case "restore-focus": {
+        // prefer 가 있으면 그리로, 없으면 기억한 요소로. 기억한 요소가 문서에서 빠졌으면 옮기지 않는다
+        const back = remembered.get(fx.id);
+        remembered.delete(fx.id);
+        // 문서에 붙어 있는 요소만 쓴다(React 의 부위 참조는 떼어 낸 요소를 아직 쥐고 있을 수 있다)
+        const pref = fx.prefer ? one(fx.prefer) : null;
+        const el = (pref && pref.isConnected ? pref : null) || (back && back.isConnected ? back : null);
+        if (el && el.focus) el.focus({ preventScroll: !!fx.preventScroll });
+        return;
+      }
       case "show-modal": {
         const el = one(fx.target);
         if (el && !el.open) el.showModal();
@@ -286,6 +348,7 @@ export function createEffectRunner(io) {
       timers.clear();
       exits.clear();
       [...watches.keys()].forEach(stopWatch);
+      remembered.clear();
     }
   };
 }

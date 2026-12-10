@@ -95,6 +95,8 @@ export function readValue(rs, el, partEl) {
   /** @type {any} */
   let v;
   if (rs.text) v = (node.textContent || "").trim();
+  // 자식 요소 수. 줄 꺾을 자리(<wbr>)는 내용이 아니다(목차가 넣는다)
+  else if (rs.elements) v = [...node.children].filter(c => c.localName !== "wbr").length;
   else if (rs.prop) v = /** @type {any} */ (node)[rs.prop];
   else if (rs.attr) {
     if (rs.present) v = node.hasAttribute(rs.attr);

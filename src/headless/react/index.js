@@ -120,6 +120,13 @@ function renderVNode(inst, vn, i) {
   const props = { key: vn.key !== undefined ? vn.key : `#${i}:${vn.tag}`, ...normalizeAttrs(attrs), ...eventProps(inst, vn.on, null) };
   const style = normalizeStyle(vn.style);
   if (style) props.style = style;
+  // 모음 부위 이름표를 단 VNode(목차가 만든 링크)는 그 부위의 항목이다. 열쇠는 VNode 열쇠(바닐라는 다시 찾기로 같은 일을 한다)
+  const part = typeof attrs["data-cherrie-part"] === "string" ? attrs["data-cherrie-part"] : "";
+  const ps = part ? inst.spec.parts[part] : null;
+  if (ps && ps.many && vn.key !== undefined) {
+    const k = `v:${vn.key}`;
+    props.ref = el => inst.register(part, k, el);
+  }
   const d = inst.decorate ? inst.decorate({ component: inst.spec.name, part: attrs["data-cherrie-part"] || "", tag: vn.tag, attrs }) : null;
   if (d && d.className) props.className = d.className;
   if (d && d.attrs) Object.assign(props, normalizeAttrs(d.attrs));
@@ -262,10 +269,21 @@ export function createComponent(spec, opts = {}) {
       ...eventProps(inst, chained, rest),
       ref: mergeRefs(userRef, own, listen)
     };
-    // 코어가 읽는 속성(항목의 role·aria-checked, 꺼짐 …)을 작성자가 주면 그것이 원천이다. 코어 묶음이 덮지 않는다
+    // 코어가 읽는 속성(항목의 role·aria-checked, 꺼짐 …)을 작성자가 주면 그것이 원천이다. 코어 묶음이 덮지 않는다.
+    // 모음에서 한 항목만 갖는 값(exclusive: 지금 쪽의 aria-current)은 한 항목에라도 주면 모음 전체를 작성자가 맡는다.
+    // 라우터는 지금 항목에만 값을 주고(나머지 undefined) 코어의 고르기·맞추기가 다른 항목에 표시를 더하면 두 곳에 남기 때문이다
     inst.inputs(all).forEach(a => {
       const name = PROP_NAME[a] || a;
-      if (rest[name] !== undefined) out[name] = rest[name];
+      const given = rest[name] !== undefined;
+      if (given && inst.noteAuthored(names[0], a)) queueMicrotask(() => { if (!inst.dead) inst.relink(); });
+      if (!given && !inst.isAuthored(names[0], a)) return;
+      out[name] = given ? rest[name] : undefined;
+      // 같은 뜻의 상태 data-*(aria-current ↔ data-current)도 작성자 값을 따른다(상태 사전: 둘은 늘 함께 바뀐다)
+      const pair = a.startsWith("aria-") ? `data-${a.slice(5)}` : "";
+      if (pair && Object.prototype.hasOwnProperty.call(out, pair)) {
+        const v = given ? rest[name] : undefined;
+        out[pair] = v !== undefined && v !== null && v !== false && v !== "false" ? "" : undefined;
+      }
     });
     const s = normalizeStyle(style);
     if (s || userStyle) out.style = { ...(userStyle || {}), ...(s || {}) };

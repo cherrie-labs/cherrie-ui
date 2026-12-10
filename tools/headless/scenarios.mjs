@@ -341,6 +341,18 @@ export const SCENARIOS = {
     ['칸 안 Esc 로 닫고 연 단추로', press('Escape')],
     ['다시 열고 닫기 단추', async p => { await p.click('[data-cherrie-toggle="as-detail"]'); await p.waitForTimeout(500); await p.click('#as-detail [data-cherrie-close]'); }],
     ['같은 단추로 열고 다시 눌러 닫기', async p => { await p.click('[data-cherrie-toggle="as-detail"]'); await p.waitForTimeout(500); await p.click('[data-cherrie-toggle="as-detail"]'); }],
+    // API 로 연 칸: 옛 openDetail(칸, opener 요소) ↔ 헤드리스 openDetail(칸 id, opener id). 닫으면 opener, 없으면 열 때 초점이 있던 요소로
+    ['API 로 열고 닫으면 열 때 초점이 있던 사이드바 항목으로', async p => {
+      await p.focus('.cherrie-app-shell__side a:has-text("멤버")');
+      await p.evaluate(() => { const w = /** @type {any} */ (window); const root = document.querySelector('[data-cherrie="app-shell"]'); if (w.CherrieHeadless) w.CherrieHeadless.get(root).openDetail('as-detail'); else w.Cherrie.appShell.openDetail('as-detail'); });
+      await p.waitForTimeout(500);
+      await p.evaluate(() => { const w = /** @type {any} */ (window); const root = document.querySelector('[data-cherrie="app-shell"]'); if (w.CherrieHeadless) w.CherrieHeadless.get(root).closeDetail('as-detail'); else w.Cherrie.appShell.closeDetail('as-detail'); });
+    }],
+    ['API 에 opener 를 주면 닫을 때 그 요소로', async p => {
+      await p.evaluate(() => { const w = /** @type {any} */ (window); const root = document.querySelector('[data-cherrie="app-shell"]'); const el = document.querySelector('.cherrie-app-shell__side a'); el.id = 'as-row-opener'; if (w.CherrieHeadless) w.CherrieHeadless.get(root).openDetail('as-detail', 'as-row-opener'); else w.Cherrie.appShell.openDetail('as-detail', el); });
+      await p.waitForTimeout(500);
+      await p.keyboard.press('Escape');
+    }],
     ['휴대폰 폭: 메뉴 단추로 서랍 열기', async p => { await p.click('[data-w="390px"]'); await p.waitForTimeout(100); await p.click('.cherrie-app-shell__menu'); }, { wait: 450, shot: true }],
     ['서랍에서 「멤버」를 고르면 서랍이 닫히고 두 사이드바가 맞는다', click('#as-drawer a:has-text("멤버")'), { ...exitWait, shot: true }]
   ],
@@ -352,12 +364,42 @@ export const SCENARIOS = {
     ['접힌 목차의 단추를 누르면 펼친다', click('[data-example="좁은 폭 · 접힘"] button'), { shot: true }],
     ['Esc 로 접고 단추로', press('Escape')],
     ['펼친 목차의 링크를 누르면 접힌다', click('#toc-open a:has-text("글자")'), { wait: 300, shot: true }],
-    ['좁은 화면(390)', p => p.setViewportSize({ width: 390, height: 844 }), { wait: 300, shot: true }]
+    // 목록 만들기: 옛 Cherrie.toc.fromHeadings(목차, 뿌리) ↔ 헤드리스 fromHeadings(뿌리 id). 낙타 표기 이름·고리 링크(Markdown 이 다는 꼴)·data-toc-label 을 섞는다.
+    // 고리 링크: 옛 스크립트는 클래스로, 헤드리스는 「제목 자신을 가리키는 링크」로 뺀다(클래스를 읽지 않는다)
+    // 만든 수는 본문에 글자로 적어 캡처로 견준다
+    ['제목으로 첫 목차를 다시 만든다(fromHeadings)', p => p.evaluate(() => {
+      const w = /** @type {any} */ (window);
+      const sec = document.querySelector('#toc-type').parentElement;
+      sec.insertAdjacentHTML('beforeend', '<h3 class="cherrie-heading cherrie-heading--3" id="toc-api">getElementById 로 찾기<a class="cherrie-prose__anchor" href="#toc-api" aria-label="이 제목 링크">#</a></h3><p class="cherrie-text">id 로 찾는다.</p><h3 class="cherrie-heading cherrie-heading--3" id="toc-long" data-toc-label="짧은 이름">아주 길어서 목차에서는 줄이는 제목</h3>');
+      const nav = document.querySelector('[data-scroll-target="toc-scroll"]');
+      const n = w.CherrieHeadless ? w.CherrieHeadless.get(nav).fromHeadings('toc-scroll') : w.Cherrie.toc.fromHeadings(nav, 'toc-scroll');
+      sec.insertAdjacentHTML('beforeend', `<p class="cherrie-text" id="toc-count">${n}</p>`);
+    }), { wait: 300, shot: true }],
+    ['만든 목록에서 상자를 내리면 지금 절이 바뀐다', p => p.evaluate(() => { document.getElementById('toc-scroll').scrollTop = 330; }), { wait: 300, shot: true }],
+    ['항목으로 목록을 만든다(build)', p => p.evaluate(() => {
+      const w = /** @type {any} */ (window);
+      const nav = document.querySelector('[data-scroll-target="toc-scroll"]');
+      const items = [{ id: 'toc-color', label: 'colorTokens', level: 2 }, { id: 'toc-status', label: '상태 색', level: 3 }, { id: 'toc-space', label: '간격', level: 2 }];
+      if (w.CherrieHeadless) w.CherrieHeadless.get(nav).build(items); else w.Cherrie.toc.build(nav, items);
+      document.getElementById('toc-scroll').scrollTop = 0;
+    }), { wait: 300, shot: true }],
+    ['좁은 화면(390)', p => p.setViewportSize({ width: 390, height: 844 }), { wait: 300, shot: true }],
+    // 접힌 목차를 펼치면 목차 자신의 크기가 바뀐다. 헤드리스는 이때 지금 절을 다시 고르고, 옛 스크립트는 창 크기 변화 때만 다시 고른다
+    ['창 크기가 바뀐 뒤 상자를 맨 위로(창 스크롤만 보는 목차는 그대로)', async p => {
+      await p.evaluate(() => { document.getElementById('toc-scroll').scrollTop = 99999; });
+      await p.waitForTimeout(150);
+      const v = p.viewportSize(); await p.setViewportSize({ width: v.width + 1, height: v.height }); await p.waitForTimeout(150); await p.setViewportSize(v);
+      await p.waitForTimeout(150);
+      await p.evaluate(() => { document.getElementById('toc-scroll').scrollTop = 0; });
+    }, { wait: 200 }],
+    ['그 목차를 펼치면 지금 절을 다시 고른다', click('[data-example="좁은 폭 · 접힘"] button'), { differs: { nav: '헤드리스는 접힌 목차를 펼쳐 목차 자신의 크기가 바뀌면 지금 절을 다시 고른다(상자를 맨 위로 올린 지금 자리의 「색」). 옛 스크립트는 그 크기 변화를 접힘 판정에만 쓰고 창 크기 변화 때 고른 「간격」을 그대로 둔다(낡은 표시)', active: '위와 같은 까닭(단추 이름에 지금 절이 든다)', expanded: '위와 같은 까닭(단추 이름에 지금 절이 든다)' } }]
   ],
   Frame: [
     ['처음 모양', () => {}, { shot: true }],
     ['틀 420px: 탐색 칸이 숨고 메뉴 단추', click('[data-example="틀 폭으로 접기"] [data-stage-width="420px"]'), { wait: 200, shot: true }],
     ['메뉴 단추로 서랍 열기: 지금 항목에 초점, 다른 영역은 inert', click('[data-frame-open]'), { wait: 300, shot: true }],
+    ['열린 서랍에서 Tab 을 여러 번: 끝에서 처음으로 돈다', async p => { for (let i = 0; i < 9; i++) await p.keyboard.press('Tab'); }],
+    ['Shift+Tab 을 여러 번: 처음에서 끝으로 돈다', async p => { for (let i = 0; i < 11; i++) await p.keyboard.press('Shift+Tab'); }],
     ['Esc 로 닫으면 연 단추로', press('Escape'), { wait: 300 }],
     ['다시 열고 바깥(본문)을 누르면 닫히고 연 단추로', async p => { await p.click('[data-frame-open]'); await p.waitForTimeout(300); const b = await p.locator('#frame-demo-nav').boundingBox(); await p.mouse.click(b.x + b.width + 60, b.y + 120); }, { wait: 300 }],
     ['다시 열고 틀을 넓히면 서랍이 닫힌다', async p => { await p.click('[data-frame-open]'); await p.waitForTimeout(300); await p.evaluate(() => { document.querySelector('.pv-stage--app').style.inlineSize = '100%'; }); }, { wait: 400, shot: true }],

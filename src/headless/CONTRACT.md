@@ -197,7 +197,10 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | 효과 | 실행기가 하는 일 |
 | --- | --- |
 | `focus` | 초점. `onlyIfFocusIn`이 있으면 지금 초점이 그 부위 안(또는 `orBody`면 body)일 때만 |
-| `focus-initial` | 규칙(`autofocus`, `tabbable`, `ref`)을 차례로 보고 첫 요소에 초점. 없으면 `fallback`에 `tabindex="-1"`을 달고 초점(`preventScroll`은 이때만) |
+| `focus-initial` | 규칙(`autofocus`, `tabbable`, `ref`)을 차례로 보고 첫 요소에 초점. 없으면 `fallback`에 `tabindex="-1"`을 달고 초점(`preventScroll`은 이때만) 규칙 `ref`에 `makeFocusable`을 주면 고른 요소가 초점을 받지 못할 때 그때 `tabindex="-1"`을 단다 |
+| `remember-focus` | 지금 초점이 있는 요소를 `id`로 기억한다(문서 몸통이면 기억하지 않는다) |
+| `restore-focus` | `prefer`가 있으면 그리로, 없으면 같은 `id`로 기억한 요소로 초점을 돌리고 기억을 지운다 |
+| `read-headings` | `within`(없으면 `target`의 문서) 안 제목(`selector`, 기본 `h2[id], h3[id]`)을 읽어 `then`에 `items: [{ id, label, level }]`로 보낸다. 이름은 `data-toc-label`, 없으면 제목 글자(제목 자신을 가리키는 링크와 `aria-hidden`은 뺀다) |
 | `show-modal`, `close-modal` | `<dialog>`의 `showModal()`·`close()` |
 | `show-popover`, `hide-popover` | `showPopover()`·`hidePopover()` |
 | `exit` | CSS 나가는 움직임의 `animationend`(없으면 600ms, 움직임 줄이기면 바로)를 기다렸다가 `then`을 코어에 보낸다 |
@@ -207,7 +210,7 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | `emit` | 이벤트를 낸다(`native`면 `Event`, 아니면 `CustomEvent`). `cancelable`이면 막혔을 때 `otherwise`, 아니면 `then`을 보낸다. `detail`의 최상위 `Ref`는 요소로 바꾼다 |
 | `timer`, `cancel-timer` | 이름 붙은 타이머 |
 | `measure` | 대상 요소들을 재어(`offsetLeft`·`offsetWidth`·`rect`·스크롤 값과 `css`로 고른 계산 스타일) `then`에 `boxes`로 붙여 보낸다 |
-| `observe`, `unobserve` | 이름(`id`) 붙은 지켜보기. `on`은 `scroll`(대상 자체·가장 가까운 스크롤 조상·창, 붙일 때 한 번 보낸다), `resize`(ResizeObserver, `viewport`면 창 크기), `media`(미디어 질의, 붙일 때 한 번). 같은 `id`로 다시 부르면 앞의 것을 끈다. 뗄 때 모두 끈다 |
+| `observe`, `unobserve` | 이름(`id`) 붙은 지켜보기. `on`은 `scroll`(대상 자체·가장 가까운 스크롤 조상·창, 붙일 때 한 번 보낸다), `resize`(ResizeObserver, `viewport`면 창 크기), `media`(미디어 질의, 붙일 때 한 번). 같은 `id`로 다시 부르면 앞의 것을 끈다. 뗄 때 모두 끈다 `tab-loop`은 걸린 동안 Tab·Shift+Tab이 대상 안 보이는 초점 자리의 끝과 처음에서 감아 돈다(popover처럼 브라우저가 가두지 않는 칸) |
 
 모르는 효과를 받으면 실행기는 오류를 던진다. 코어와 실행기의 판이 어긋났다는 뜻이기 때문이다.
 
@@ -265,6 +268,10 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계 묶음 D 후속 | 찾기 `idref`가 `href`면 `#` 뒤를 id로 읽는다. 찾기 `{ linkTo }` 추가 | 바닐라 찾기를 이 판으로 올린다 |
 | 7단계 묶음 D 후속 | 이벤트 이름 `beforetoggle` 추가(Frame 서랍) | React 연결 층은 `toggle`처럼 요소에 직접 단다 |
 | 7단계 묶음 D 후속 | TableOfContents·Frame은 `data-cherrie="toc"`·`"frame"`으로 붙는다. 늘 접는 목차는 `--_folded: 1`(CSS가 `cherrie-toc--fold`에 준다) | Frame 마크업에 `data-cherrie="frame"`을 단다(옛 스크립트는 클래스로 찾았다) |
+| 7단계 묶음 D 후속 | 효과 `remember-focus`·`restore-focus` 추가(묶음 E와 같은 이름·모양) | AppShell 상세 칸이 API로 열린 뒤 닫힐 때 opener나 열 때의 초점 요소로 돌아간다 |
+| 7단계 묶음 D 후속 | 지켜보기 `tab-loop`, 초점 규칙 `ref`의 `makeFocusable` 추가 | Frame 서랍이 열린 동안 Tab을 가두고, 칸 제목에는 초점을 옮길 때만 `tabindex="-1"`을 단다(옛 동작) |
+| 7단계 묶음 D 후속 | 효과 `read-headings`, 읽기 칸 `elements`(`<wbr>`을 뺀 자식 요소 수)·`exclusive` 추가 | 목차의 `build`·`fromHeadings`·`<wbr>` 끊기. `exclusive` 읽기(지금 쪽의 `aria-current`)는 React에서 작성자가 한 항목에라도 주면 모음 전체를 작성자가 맡는다 |
+| 7단계 묶음 D 후속 | React: 작성자가 준 `aria-*` 입력이 있으면 같은 뜻의 `data-*`(상태 사전의 짝)도 그 값을 따른다. 코어가 그린 VNode가 모음 부위 이름표(`data-cherrie-part`)를 달면 그 부위 항목으로 등록하고, 그리지 않은 `idref … from` 모음 부위는 문서에서 찾는다 | 바닐라와 같은 규칙. 표시가 두 곳에 남지 않는다 |
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
 

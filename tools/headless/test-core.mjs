@@ -898,9 +898,11 @@ test('AppShell: 상세 칸을 단추로 열면 제목에 초점·data-entering, 
   assert.equal(m.props('detail', 'd').attrs['data-entering'], true);
   assert.equal(m.props('toggle', 't').attrs['aria-expanded'], 'true');
   const fx = m.takeEffects();
-  assert.deepEqual(types(fx), ['focus-initial', 'exit', 'emit']);
-  assert.equal(fx[2].name, 'cherrie-app-shell:detail-open');
-  m.send(fx[1].then);
+  // 제목으로 옮기기 전에 지금 초점을 기억한다
+  assert.deepEqual(types(fx), ['remember-focus', 'focus-initial', 'exit', 'emit']);
+  assert.equal(fx[0].id, 'app-shell:detail:det');
+  assert.equal(fx[3].name, 'cherrie-app-shell:detail-open');
+  m.send(fx[2].then);
   assert.equal(m.props('detail', 'd').attrs['data-entering'], false);
   // 칸 안의 다른 곳을 누르면 그대로
   fire(m, 'detail', 'click', ev(), info({ targetParts: ['detail'] }), 'd');
@@ -909,10 +911,27 @@ test('AppShell: 상세 칸을 단추로 열면 제목에 초점·data-entering, 
   assert.equal(esc.prevented, true);
   assert.equal(m.props('detail', 'd').attrs.hidden, true);
   const back = m.takeEffects();
-  assert.deepEqual(back[0], { type: 'focus', target: { $part: 'toggle', key: 't' } });
+  // 단추로 열었으면 그 단추로
+  assert.deepEqual(back[0], { type: 'restore-focus', id: 'app-shell:detail:det', prefer: { $part: 'toggle', key: 't' } });
   fire(m, 'toggle', 'click', ev(), info(), 't');
   fire(m, 'detail', 'click', ev(), info({ targetParts: ['detailClose', 'detail'] }), 'd');
   assert.equal(m.props('detail', 'd').attrs.hidden, true);
+});
+
+test('AppShell: API 로 연 상세 칸은 닫을 때 opener(id), 없으면 열 때 초점이 있던 요소로 돌아간다(옛 openers 기억)', () => {
+  const m = navAppShell.create({ name: 'app-shell', options: {}, ids: {}, items: { toggle: [{ key: 't', target: 'det' }], detail: [{ key: 'd', id: 'det', hidden: true }] } });
+  m.api.openDetail('det', 'row-3');
+  assert.equal(m.takeEffects()[0].type, 'remember-focus');
+  m.api.closeDetail('det');
+  assert.deepEqual(m.takeEffects()[0], { type: 'restore-focus', id: 'app-shell:detail:det', prefer: { $part: 'root', key: 'row-3' } });
+  // opener 없이 열었으면 기억한 요소로(prefer 없음). 앞서 단추로 연 기록도 남기지 않는다
+  fire(m, 'toggle', 'click', ev(), info(), 't');
+  fire(m, 'toggle', 'click', ev(), info(), 't');
+  m.takeEffects();
+  m.api.openDetail('det');
+  m.takeEffects();
+  m.api.closeDetail('det');
+  assert.deepEqual(m.takeEffects()[0], { type: 'restore-focus', id: 'app-shell:detail:det' });
 });
 
 test('AppShell: 서랍 안 링크를 누르면 서랍 쌓임의 맨 위 단에 닫기를 부탁한다', () => {
@@ -968,6 +987,58 @@ test('TableOfContents: 크기가 바뀌면 스크롤 지켜보기를 다시 걸�
   assert.ok(fx.some(f => f.type === 'measure' && f.css[0] === '--_folded'));
 });
 
+test('TableOfContents: build 는 목록을 VNode 로 내고(level 3 은 앞 항목의 하위 목록), 링크 이름의 낙타 표기 경계에 <wbr>', () => {
+  const m = tocMachine();
+  m.takeEffects();
+  m.api.build([{ id: 'a b', label: 'useState', level: 2 }, { id: 'c', label: 'getElementById', level: 3 }, { id: 'd', label: '정리', level: 2 }, { id: '', label: '빈 id' }]);
+  const kids = m.children('list');
+  assert.equal(kids.length, 2);
+  const [first, second] = kids;
+  const a = first.children[0];
+  assert.equal(a.attrs.href, '#a%20b');
+  assert.equal(a.attrs['data-cherrie-part'], 'link');
+  assert.deepEqual(a.children, ['use', { tag: 'wbr', key: 'w1' }, 'State']);
+  const sub = first.children[1];
+  assert.equal(sub.tag, 'ol');
+  assert.equal(sub.attrs['data-cherrie-part'], 'sublist');
+  assert.deepEqual(sub.children[0].children[0].children, ['get', { tag: 'wbr', key: 'w1' }, 'Element', { tag: 'wbr', key: 'w2' }, 'By', { tag: 'wbr', key: 'w3' }, 'Id']);
+  assert.deepEqual(second.children[0].children, ['정리']);
+  // 만든 링크로 지금 절을 고른다
+  m.send({ type: 'scroll', scroll: scrollAt(100) });
+  m.send({ type: 'targets', boxes: [box(-50), box(5), box(400)] });
+  assert.equal(m.children('list')[0].children[1].children[0].children[0].attrs['aria-current'], 'location');
+  // 마크업 목록(build 없음)은 건드리지 않는다
+  assert.equal(tocMachine().children('list'), undefined);
+});
+
+test('TableOfContents: 마크업 링크는 글자만 든 것만 <wbr> 을 넣고, fromHeadings 는 read-headings 로 읽어 build 한다', () => {
+  const m = navToc.create({ name: 'toc', options: {}, ids: {}, label: '', items: {
+    link: [{ key: 'p', href: '#p', text: 'fromHeadings', elements: 0 }, { key: 'i', href: '#i', text: 'withIcon', elements: 1 }, { key: 'k', href: '#k', text: '한글', elements: 0 }]
+  } });
+  assert.deepEqual(m.children('link', 'p'), ['from', { tag: 'wbr', key: 'w1' }, 'Headings']);
+  assert.equal(m.children('link', 'i'), undefined);
+  assert.equal(m.children('link', 'k'), undefined);
+  m.takeEffects();
+  m.api.fromHeadings('view', 'h2[id]');
+  const fx = m.takeEffects().find(f => f.type === 'read-headings');
+  assert.deepEqual(fx.within, { $part: 'root', key: 'view' });
+  assert.equal(fx.selector, 'h2[id]');
+  m.send({ ...fx.then, items: [{ id: 'x', label: '첫 절', level: 2 }] });
+  assert.equal(m.children('list').length, 1);
+});
+
+test('TableOfContents: 뿌리에 이름이 없으면 「이 쪽 목차」를 달고, 작성자가 다른 이름을 주면 그만 단다', () => {
+  const m = navToc.create({ name: 'toc', options: {}, ids: {}, label: '', items: {} });
+  assert.equal(m.props('root').attrs['aria-label'], '이 쪽 목차');
+  // 연결 층이 단 이름을 다시 읽어 와도 그대로
+  m.send({ type: '$label', label: '이 쪽 목차' });
+  assert.equal(m.props('root').attrs['aria-label'], '이 쪽 목차');
+  m.send({ type: '$label', label: '이 글 목차' });
+  assert.equal(m.props('root').attrs['aria-label'], undefined);
+  const named = navToc.create({ name: 'toc', options: {}, ids: {}, label: '문서 목차', items: {} });
+  assert.equal(named.props('root').attrs['aria-label'], undefined);
+});
+
 test('TableOfContents: data-offset 을 주면 그 값이 기준선이고 절의 scroll-margin-top 은 더하지 않는다', () => {
   const m = tocMachine({ offset: 24 });
   m.send({ type: 'scroll', scroll: scrollAt(100, { scrollPaddingTop: 200 }) });
@@ -1007,14 +1078,17 @@ test('Frame: 서랍이 열리면 다른 영역을 inert, 닫히기 직전(before
   fire(m, 'region', 'toggle', ev({ newState: 'open' }), info(), 'n');
   assert.equal(m.props('region', 'h').attrs.inert, true);
   assert.equal(m.props('region', 'n').attrs.inert, false);
-  assert.equal(m.takeEffects()[0].type, 'focus-initial');
+  const opened = m.takeEffects();
+  assert.equal(opened[0].type, 'focus-initial');
+  // 열린 동안 Tab 을 서랍 안에 가둔다
+  assert.deepEqual(opened[1], { type: 'observe', id: 'tab-loop', on: 'tab-loop', target: { $part: 'region', key: 'n' } });
   // 넓어지면(768 이상) 닫기
   m.send({ type: 'width', boxes: [{ clientWidth: 900 }] });
   assert.deepEqual(m.takeEffects(), [{ type: 'hide-popover', target: { $part: 'region', key: 'n' } }]);
   fire(m, 'region', 'beforetoggle', ev({ newState: 'closed' }), info(), 'n');
   assert.equal(m.props('region', 'h').attrs.inert, false);
   fire(m, 'region', 'toggle', ev({ newState: 'closed' }), info(), 'n');
-  assert.deepEqual(m.takeEffects(), [{ type: 'focus', target: { $part: 'opener', key: 'o' }, onlyIfFocusIn: [{ $part: 'region', key: 'n' }], orBody: true }]);
+  assert.deepEqual(m.takeEffects(), [{ type: 'unobserve', id: 'tab-loop' }, { type: 'focus', target: { $part: 'opener', key: 'o' }, onlyIfFocusIn: [{ $part: 'region', key: 'n' }], orBody: true }]);
 });
 
 test('Frame: 칸 바꾸기 단추는 data-view 를 바꾸고, 건너뛰기 링크는 대상 칸이 숨었을 때만 막고 보이는 swap 칸으로', () => {
@@ -1025,7 +1099,11 @@ test('Frame: 칸 바꾸기 단추는 data-view 를 바꾸고, 건너뛰기 링�
   m.send({ type: 'regions-measured', boxes: [{ css: { display: 'block' }, rect: { width: 400 } }, { css: { display: 'none' }, rect: { width: 0 } }] });
   const e1 = fire(m, 'skip', 'click', ev(), info(), 'k');
   assert.equal(e1.prevented, true);
-  assert.equal(m.takeEffects()[0].fallback.key, 's');
+  const jump = m.takeEffects()[0];
+  assert.equal(jump.fallback.key, 's');
+  // 제목은 미리 tabindex 를 받지 않고, 초점을 옮길 때만 받는다(옛 동작)
+  assert.equal(m.props('heading', 'x').attrs.tabindex, undefined);
+  assert.ok(jump.strategies.every(st => st.makeFocusable === true));
   fire(m, 'view', 'click', ev(), info(), 'v');
   assert.equal(m.props('root').attrs['data-view'], 'main');
   m.send({ type: 'regions-measured', boxes: [{ css: { display: 'none' }, rect: { width: 0 } }, { css: { display: 'block' }, rect: { width: 400 } }] });

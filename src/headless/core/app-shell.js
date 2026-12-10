@@ -1,10 +1,11 @@
 /* AppShell — 앱 바깥 틀의 행동. DOM 을 모른다.
    - 서랍은 Drawer 부품 그대로다(상단 막대의 단추 data-cherrie-open="서랍 id").
    - 두 사이드바(데스크톱 자리·서랍 속)의 고른 항목 맞추기는 사이드바가 한다: 둘에 같은 data-cherrie-sync 를 단다(sidebar.js).
-   - 서랍 안 링크를 누르면 서랍이 닫힌다. 서랍 쌓임 기록(공유 저장소 "cherrie:drawer-stack")의 맨 위 단을 닫는다.
-     모달 서랍 안을 눌렀으니 그 서랍이 맨 위다.
+   - 서랍 안 사이드바가 항목을 고르면(data-select 사이드바의 항목 링크를 누르면) 서랍이 닫힌다(옛 cherrie-sidebar:select 와 같은 범위).
+     서랍 쌓임 기록(공유 저장소 "cherrie:drawer-stack")의 맨 위 단을 닫는다. 모달 서랍 안을 눌렀으니 그 서랍이 맨 위다.
    - 오른쪽 상세 칸: 단추 data-cherrie-toggle="칸 id" 로 열고 닫는다(단추의 aria-expanded + data-expanded, 칸의 hidden).
-     칸 안 [data-cherrie-close] 와 칸 안 Esc 로 닫는다. 모달이 아니다: 열면 칸의 제목으로 초점이 가고, 닫으면 연 단추로 돌아간다.
+     칸 안 [data-cherrie-close] 와 칸 안 Esc 로 닫는다. 모달이 아니다: 열면 칸의 제목으로 초점이 가고, 닫으면 연 단추로,
+     API 로 열었으면 openDetail 의 opener(요소 id), 그것도 없으면 열 때 초점이 있던 요소로 돌아간다.
      여는 움직임은 칸의 data-entering(움직임이 끝나면 지운다). 열고 닫을 때 cherrie-app-shell:detail-open·detail-close 를 낸다. */
 
 import { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
@@ -12,9 +13,11 @@ import { createStack } from "./stack.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").ItemData} ItemData */
 
 /**
- * @typedef {{ key: string, id: string, open: boolean, entering: boolean, opener: string | null }} Detail
+ * opener: 연 단추의 키. back: API 가 준 돌아갈 요소 id
+ * @typedef {{ key: string, id: string, open: boolean, entering: boolean, opener: string | null, back: string | null }} Detail
  * @typedef {{ toggles: Array<{ key: string, target: string }>, details: Detail[] }} ShellState
  */
 
@@ -31,8 +34,8 @@ export const appShell = {
     detailTitle: { find: [{ native: "h2, h3" }], within: "detail", many: true, tag: "h2" },
     /** 상세 칸 안의 닫는 단추 */
     detailClose: { find: [{ attr: "data-cherrie-close" }], within: "detail", many: true, tag: "button" },
-    /** 서랍(모달 dialog) 안 링크. 누르면 서랍이 닫힌다 */
-    drawerLink: { find: [{ native: "dialog a[href]" }], many: true, tag: "a" }
+    /** 서랍(모달 dialog) 안, 항목을 고르는 사이드바(data-select)의 항목 링크. 누르면 서랍이 닫힌다 */
+    drawerLink: { find: [{ native: 'dialog [data-cherrie~="sidebar"][data-select] a[href]' }], many: true, tag: "a" }
   },
   create: init => createAppShell(init)
 };
@@ -40,10 +43,12 @@ export const appShell = {
 /** @param {MachineInit} init */
 function createAppShell(init) {
   const stack = init.shared ? init.shared("cherrie:drawer-stack", () => createStack(3)) : null;
+  /** @param {ItemData} it */
   const toToggle = it => ({ key: it.key, target: /** @type {string} */ (it.target) || "" });
+  /** @param {ItemData} it @param {Detail[] | null} prev @returns {Detail} */
   const toDetail = (it, prev) => {
     const old = prev && prev.find(d => d.id === it.id);
-    return { key: it.key, id: /** @type {string} */ (it.id) || "", open: !it.hidden, entering: old ? old.entering : false, opener: old ? old.opener : null };
+    return { key: it.key, id: /** @type {string} */ (it.id) || "", open: !it.hidden, entering: old ? old.entering : false, opener: old ? old.opener : null, back: old ? old.back : null };
   };
 
   /** @type {ShellState & { closing: number }} */
@@ -53,20 +58,35 @@ function createAppShell(init) {
     closing: 0
   };
 
-  /** 상세 칸 하나를 열고 닫는다. opener 는 연 단추의 키(초점을 돌려줄 곳) */
-  function setDetail(s, id, open, fx, opener) {
+  /**
+   * 상세 칸 하나를 열고 닫는다. opener 는 연 단추의 키, back 은 API 가 준 돌아갈 요소 id(초점을 돌려줄 곳)
+   * @param {ShellState & { closing: number }} s
+   * @param {string} id
+   * @param {boolean} open
+   * @param {import("./contract").Effect[]} fx
+   * @param {string | null} [opener]
+   * @param {string | null} [back]
+   */
+  function setDetail(s, id, open, fx, opener, back) {
     const d = s.details.find(x => x.id === id);
     if (!d || d.open === open) return s;
+    const memo = `app-shell:detail:${d.id}`;
     if (open) {
+      // 열 때 초점이 있던 요소를 기억한다(제목으로 옮기기 전에). 닫을 때 연 단추·opener 가 없으면 그리로 돌아간다
+      fx.push({ type: "remember-focus", id: memo, target: ref("detail", d.key) });
       const title = ref("detailTitle");
       fx.push({ type: "focus-initial", strategies: [{ match: "ref", ref: title, within: ref("detail", d.key) }], fallback: ref("detail", d.key), preventScroll: true });
       fx.push({ type: "exit", target: ref("detail", d.key), then: { type: "entered", id } });
       fx.push({ type: "emit", target: ref("detail", d.key), name: "cherrie-app-shell:detail-open" });
     } else {
-      if (d.opener) fx.push({ type: "focus", target: ref("toggle", d.opener) });
+      // 연 단추 → API 의 opener(id) → 열 때 초점이 있던 요소 차례로(옛 openers 기억과 같다)
+      const prefer = d.opener ? ref("toggle", d.opener) : d.back ? { $part: "root", key: d.back } : undefined;
+      fx.push(prefer ? { type: "restore-focus", id: memo, prefer } : { type: "restore-focus", id: memo });
       fx.push({ type: "emit", target: ref("detail", d.key), name: "cherrie-app-shell:detail-close" });
     }
-    const next = { ...d, open, entering: open, opener: open ? (opener !== undefined ? opener : d.opener) : d.opener };
+    const next = open
+      ? { ...d, open, entering: true, opener: opener !== undefined ? opener : d.opener, back: back !== undefined ? back : null }
+      : { ...d, open, entering: false };
     return { ...s, details: s.details.map(x => (x === d ? next : x)) };
   }
 
@@ -77,15 +97,15 @@ function createAppShell(init) {
         case "toggle-click": {
           const t = s.toggles.find(x => x.key === e.key);
           const d = t && s.details.find(x => x.id === t.target);
-          return d ? setDetail(s, d.id, !d.open, fx, t.key) : s;
+          return d ? setDetail(s, d.id, !d.open, fx, t.key, null) : s;
         }
         case "open":
-          return setDetail(s, /** @type {string} */ (e.id), true, fx, null);
+          return setDetail(s, /** @type {string} */ (e.id), true, fx, null, typeof e.opener === "string" && e.opener ? e.opener : null);
         case "close":
           return setDetail(s, /** @type {string} */ (e.id), false, fx);
         case "toggle": {
           const d = s.details.find(x => x.id === e.id);
-          return d ? setDetail(s, d.id, !d.open, fx, null) : s;
+          return d ? setDetail(s, d.id, !d.open, fx, null, null) : s;
         }
         case "entered": {
           const d = s.details.find(x => x.id === e.id);
@@ -94,7 +114,7 @@ function createAppShell(init) {
         case "drawer-link":
           return { ...s, closing: s.closing + 1 };
         case "$items": {
-          const list = /** @type {any[]} */ (e.items);
+          const list = /** @type {ItemData[]} */ (e.items);
           if (e.part === "toggle") return { ...s, toggles: list.map(toToggle) };
           if (e.part === "detail") return { ...s, details: list.map(it => toDetail(it, s.details)) };
           return s;
@@ -142,9 +162,15 @@ function createAppShell(init) {
       if (top) top.close();
     },
     api: send => ({
-      /** 상세 칸 열기·닫기·뒤집기: 칸 id */
-      openDetail: id => send({ type: "open", id }),
+      /**
+       * 상세 칸 열기. opener 는 닫을 때 초점을 돌려줄 요소의 id(행을 눌러 연 경우). 없으면 열 때 초점이 있던 요소로 돌아간다
+       * @param {string} id
+       * @param {string} [opener]
+       */
+      openDetail: (id, opener) => send(opener ? { type: "open", id, opener } : { type: "open", id }),
+      /** @param {string} id */
       closeDetail: id => send({ type: "close", id }),
+      /** @param {string} id */
       toggleDetail: id => send({ type: "toggle", id })
     })
   });

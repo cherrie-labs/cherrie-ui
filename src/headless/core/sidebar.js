@@ -14,6 +14,8 @@ import { createChannel } from "./channel.js";
 /** @typedef {import("./contract").MachineInit} MachineInit */
 
 /**
+ * @typedef {import("./contract").ItemData} ItemData
+ * @typedef {import("./contract").Effect} Effect
  * @typedef {{ key: string, current: string | null }} NavItem
  * @typedef {{ key: string, controls: string, expanded: boolean }} Expander
  * @typedef {{ items: NavItem[], toggles: Expander[], subs: Array<{ key: string, id: string }>, select: boolean, picked: { index: number } | null }} NavState
@@ -30,7 +32,7 @@ function makeNavSpec(name, tag) {
     name,
     parts: {
       root: { find: [{ self: true }], tag },
-      item: { find: [{ native: "a[href]" }], many: true, tag: "a", read: { current: { attr: "aria-current" } } },
+      item: { find: [{ native: "a[href]" }], many: true, tag: "a", read: { current: { attr: "aria-current", exclusive: true } } },
       /** 하위 목록을 여닫는 단추 */
       toggle: {
         find: [{ native: "[aria-controls][aria-expanded]:not([data-cherrie])" }], many: true, tag: "button",
@@ -54,8 +56,10 @@ export const mobileNav = makeNavSpec("mobile-nav", "nav");
 
 /** @param {MachineInit} init */
 function createNav(init) {
+  /** @param {ItemData} it @returns {NavItem} */
   const toItem = it => ({ key: it.key, current: /** @type {string} */ (it.current) || null });
-  const toToggle = it => ({ key: it.key, controls: it.controls || "", expanded: !!it.expanded });
+  /** @param {ItemData} it @returns {Expander} */
+  const toToggle = it => ({ key: it.key, controls: String(it.controls || ""), expanded: !!it.expanded });
 
   /** @type {NavState} */
   const initial = {
@@ -70,19 +74,21 @@ function createNav(init) {
   /** 통로에서 제 알림을 가릴 표 */
   const me = {};
 
-  /** 고르기: 이 항목만 aria-current="page" */
+  /** 고르기: 이 항목만 aria-current="page"
+   * @param {NavState} s @param {string} key @param {Effect[]} fx @returns {NavState} */
   function select(s, key, fx) {
     if (!s.items.some(it => it.key === key)) return s;
     fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:select`, detail: { item: ref("item", key) } });
     return { ...mark(s, key), picked: { index: s.items.findIndex(it => it.key === key) } };
   }
 
-  /** 이 항목만 aria-current="page"(알림 없이) */
+  /** 이 항목만 aria-current="page"(알림 없이)
+   * @param {NavState} s @param {string} key @returns {NavState} */
   function mark(s, key) {
     return { ...s, items: s.items.map(it => ({ ...it, current: it.key === key ? "page" : null })) };
   }
 
-  /** @param {NavState} s */
+  /** @param {NavState} s @param {(t: Expander) => boolean} match @param {boolean} [open] @returns {NavState} */
   function toggle(s, match, open) {
     let hit = false;
     const toggles = s.toggles.map(t => {
@@ -112,17 +118,17 @@ function createNav(init) {
         case "toggle-click":
           return toggle(s, t => t.key === e.key);
         case "toggle":
-          return toggle(s, t => t.controls === e.id, /** @type {any} */ (e.open));
+          return toggle(s, t => t.controls === e.id, typeof e.open === "boolean" ? e.open : undefined);
         case "$items": {
-          const list = /** @type {any[]} */ (e.items);
+          const list = /** @type {ItemData[]} */ (e.items);
           // 마크업이 원천이다: 라우터·앱이 바꾼 aria-current, 앱이 바꾼 aria-expanded 를 그대로 받는다
           if (e.part === "item") return { ...s, items: list.map(toItem) };
           if (e.part === "toggle") return { ...s, toggles: list.map(toToggle) };
-          if (e.part === "sub") return { ...s, subs: list.map(it => ({ key: it.key, id: it.id || "" })) };
+          if (e.part === "sub") return { ...s, subs: list.map(it => ({ key: it.key, id: String(it.id || "") })) };
           return s;
         }
         case "$options":
-          return { ...s, select: !!(/** @type {any} */ (e.options).select) };
+          return { ...s, select: !!(/** @type {Record<string, unknown>} */ (e.options).select) };
         default:
           return s;
       }
@@ -162,7 +168,7 @@ function createNav(init) {
     },
     onConnect(send) {
       if (!channel) return () => {};
-      return channel.subscribe((index, from) => { if (from !== me) send({ type: "synced", index }); });
+      return channel.subscribe((/** @type {unknown} */ index, /** @type {unknown} */ from) => { if (from !== me) send({ type: "synced", index }); });
     },
     api: send => ({
       /** 하위 목록 여닫기: 목록 id, 정한 값(없으면 뒤집기) */

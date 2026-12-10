@@ -15,7 +15,7 @@ export const stepper = {
   name: "stepper",
   parts: {
     root: { find: [{ self: true }], tag: "ol" },
-    step: { find: [{ native: "li" }], many: true, tag: "li", read: { current: { attr: "aria-current", equals: "step" } } },
+    step: { find: [{ native: "li" }], many: true, tag: "li", read: { current: { attr: "aria-current", equals: "step", exclusive: true } } },
     /** 단계마다 하나. 화면 낭독기용 상태 글자 */
     status: { find: [{ part: true }], many: true, tag: "span" }
   },
@@ -33,16 +33,21 @@ export const stepper = {
 
 /** @param {import("./contract").MachineInit} init */
 function createStepper(init) {
+  /** @typedef {import("./contract").ItemData} ItemData */
+  /** @typedef {{ steps: string[], statuses: string[], index: number, labels: { done: string, current: string, upcoming: string } }} StepState */
   const steps0 = init.items.step || [];
   const marked = steps0.findIndex(s => s.current);
+  /** @param {Record<string, unknown>} o */
   const labels = o => ({
     done: /** @type {string} */ (o.labelDone) || LABEL.done,
     current: /** @type {string} */ (o.labelCurrent) || LABEL.current,
     upcoming: /** @type {string} */ (o.labelUpcoming) || LABEL.upcoming
   });
   // 단계를 아직 모르면(서버 그리기, 붙기 전) 위 끝을 두지 않는다. 단계를 읽으면($items) 다시 맞춘다
+  /** @param {unknown} n @param {number} len */
   const clamp = (n, len) => Math.max(0, len ? Math.min(len, Math.round(Number(n) || 0)) : Math.round(Number(n) || 0));
 
+  /** @type {StepState} */
   const initial = {
     steps: steps0.map(s => s.key),
     statuses: (init.items.status || []).map(s => s.key),
@@ -50,6 +55,7 @@ function createStepper(init) {
     labels: labels(init.options)
   };
 
+  /** @param {StepState} s @param {number} i */
   const kindAt = (s, i) => (i < s.index ? "done" : i === s.index ? "current" : "upcoming");
 
   return createMachine({
@@ -64,13 +70,13 @@ function createStepper(init) {
         }
         case "$items":
           if (e.part === "step") {
-            const steps = /** @type {any[]} */ (e.items).map(x => x.key);
+            const steps = /** @type {ItemData[]} */ (e.items).map(x => x.key);
             return { ...s, steps, index: clamp(s.index, steps.length) };
           }
-          if (e.part === "status") return { ...s, statuses: /** @type {any[]} */ (e.items).map(x => x.key) };
+          if (e.part === "status") return { ...s, statuses: /** @type {ItemData[]} */ (e.items).map(x => x.key) };
           return s;
         case "$options":
-          return { ...s, labels: labels(/** @type {any} */ (e.options)) };
+          return { ...s, labels: labels(/** @type {Record<string, unknown>} */ (e.options)) };
         default:
           return s;
       }

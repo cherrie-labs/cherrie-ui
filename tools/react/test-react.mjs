@@ -34,7 +34,7 @@ const { open, compare } = harness({ browser, base, shotsDir });
 
 /** React 판이 있는 장면(경계 장면 Edge 는 바닐라 마크업만의 것이다) */
 const pickArg = args.includes('--component') ? args[args.indexOf('--component') + 1].split(',') : null;  // --component Menu,Dialog
-const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox', /* 7단계 묶음 D */ 'Tabs', 'Accordion', 'Stepper', 'Pagination', 'SidebarNav', 'MobileNav', 'TopNav', 'ScrollArea'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
+const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox', /* 7단계 묶음 D */ 'Tabs', 'Accordion', 'Stepper', 'Pagination', 'SidebarNav', 'MobileNav', 'TopNav', 'ScrollArea', /* 묶음 D 후속 */ 'TableOfContents'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
 
 /** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 따로 띄우면 같은 화소이고 장면을 이어 돌릴 때만 나는 차이만 적는다 */
 const SHOT_ALLOW = {};
@@ -298,6 +298,14 @@ try {
     const back = await el('bn-b', e => { const b = e.querySelector('[data-cherrie-part="back"]'); return b && [b.parentElement.tagName, b.getAttribute('aria-label')]; });
     check(!!back, `머리 없는 둘째 단 서랍에 돌아가기 단추(${back})`);
     await page.keyboard.press('Escape'); await w(450); await page.keyboard.press('Escape'); await w(450);
+
+    // 작성자 aria-current 가 원천(묶음 D 후속): 코어 선택이 표시를 하나 더 얹지 않는다. aria-current 와 data-current 는 늘 짝
+    const cur = root => page.evaluate(r => [...document.querySelectorAll(`#${r} a`)].map(a => `${a.getAttribute('aria-current') || '-'}/${a.hasAttribute('data-current') ? 'd' : '-'}`).join(' '), root);
+    check(await cur('ac-auth') === 'page/d -/- -/-' && await cur('ac-bare') === '-/- -/- -/-', `처음: 작성자 표시만(${await cur('ac-auth')} | ${await cur('ac-bare')})`);
+    // 앞 장면의 겹이 화면을 가릴 수 있어 요소를 바로 누른다(가림과 무관한 확인)
+    await page.evaluate(() => ['ac-a-1', 'ac-b-1'].forEach(id => document.getElementById(id).click())); await w(200);
+    check(await cur('ac-auth') === 'page/d -/- -/-', `작성자가 aria-current 를 쥔 사이드바: 다른 항목을 눌러도 지금 표시는 작성자 것 하나(${await cur('ac-auth')})`);
+    check(await cur('ac-bare') === '-/- page/d -/-', `작성자 표시가 없는 사이드바: 코어가 누른 항목을 지금으로(${await cur('ac-bare')})`);
 
     t = await T();
     errors.forEach(e => fail(`경계(React ${v}) 콘솔: ${e}`));

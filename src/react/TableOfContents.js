@@ -14,7 +14,7 @@ const TableOfContentsToggle = React.forwardRef(function TableOfContentsToggle({ 
 });
 TableOfContentsToggle.displayName = "TableOfContents.Toggle";
 
-/** 헤드리스 부위 root. aria-label 을 준다. 스크롤 상자가 창이 아니면 data-scroll-target 에 상자 id, 폭으로 접으려면 data-fold 에 px */
+/** 헤드리스 부위 root. 이름(aria-label·aria-labelledby)이 없으면 헤드리스가 「이 쪽 목차」를 단다. 스크롤 상자가 창이 아니면 data-scroll-target 에 상자 id, 폭으로 접으려면 data-fold 에 px */
 const TableOfContentsRoot = React.forwardRef(function TableOfContentsRoot({ className, children, variant, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-toc", {"sticky":"cherrie-toc--sticky","fold":"cherrie-toc--fold"}[variant], className) }, children);
 });
