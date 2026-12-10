@@ -260,7 +260,8 @@ function createCommandPalette(init) {
       const c = emptyCopy(s);
       return [c.text ? `${c.title}. ${c.text}` : c.title];
     }
-    if (part !== "list") return d.children(s, part, send);
+    // Dialog 의 children 은 send 를 받지 않는다(세 번째 인자는 쓰이지 않는다). 다른 부품과 같은 꼴로 부르려고 타입만 넓힌다
+    if (part !== "list") return /** @type {(s: PaletteState, part: string, send: Send) => Array<VNode | string> | undefined} */ (d.children)(s, part, send);
     const v = view(s);
     let i = 0;
     return v.groups.map((g, gi) => {
