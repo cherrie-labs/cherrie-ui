@@ -7,6 +7,7 @@
 //   - 그림 칸이 비었거나(보이는 요소 없음), 가로로 넘치거나(scrollWidth > clientWidth), 그림 속 요소가 칸 밖에 그려지면 실패
 // 빌드된 tokens.css·components/bundle.css·bundle.js 와 component-docs.js 를 쓴다(python3 examples/sample-site/system/build.py 먼저).
 // --only Button,DataTable 처럼 부품을 고를 수 있다. --cells-only 는 그림 칸만 본다.
+// --shard 1/4 처럼 쓰면 부품을 번호순으로 4묶음 나눠 그 첫째 묶음만 본다(CI 가 시간을 나누려고 쓴다. 묶음 4개를 다 돌면 전부와 같다).
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -15,10 +16,16 @@ import { launchBrowser } from './browser.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2);
-const only = args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : null;
+const onlyArg = args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : null;
+const shardArg = args.includes('--shard') ? args[args.indexOf('--shard') + 1].match(/^(\d+)\/(\d+)$/) : null;
+if (args.includes('--shard') && !shardArg) throw new Error('--shard 는 1/4 꼴로 쓴다');
+const shard = shardArg ? { k: Number(shardArg[1]), n: Number(shardArg[2]) } : null;
+if (shard && !(shard.k >= 1 && shard.k <= shard.n)) throw new Error(`--shard ${shard.k}/${shard.n}: 번호는 1 이상 ${shard.n} 이하`);
 const cellsOnly = args.includes('--cells-only'); // 그림 칸만 본다
 const src = await fs.readFile(path.join(root, 'examples/sample-site/system/assets/component-docs.js'), 'utf8');
 const docs = new Function('window', `${src}; return window.SystemComponentDocs;`)({});
+// 부품 이름을 번호순(docs 의 순서)으로 세어 묶음에 나눈다. 새 부품도 어느 묶음에든 든다
+const only = shard ? Object.keys(docs).filter((n, i) => i % shard.n === shard.k - 1 && (!onlyArg || onlyArg.includes(n))) : onlyArg;
 const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'armatura-example-code-'));
 const href = p => pathToFileURL(path.join(root, p)).href;
 
