@@ -2,7 +2,7 @@
 // 내려받지 않고 이 저장소 폴더를 CHERRIE_SOURCE 로 준다. 기대값은 dist/parts.json(JSON)에서 따로 셈한다
 // (CLI 는 dist/parts.txt 를 읽으므로, 두 표현이 같은 답을 내는지도 함께 본다).
 //
-//   node --test cli/test/
+//   node --test cli/test/*.test.mjs
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";

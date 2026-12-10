@@ -53,8 +53,8 @@
     "react-dom": { "optional": true }
   },
   "scripts": {
-    "test": "node --test cli/test/",
+    "test": "node --test cli/test/*.test.mjs",
     "check:package": "node cli/check-package.mjs",
-    "prepublishOnly": "node cli/check-package.mjs --strict && node --test cli/test/"
+    "prepublishOnly": "node cli/check-package.mjs --strict && node --test cli/test/*.test.mjs"
   }
 }

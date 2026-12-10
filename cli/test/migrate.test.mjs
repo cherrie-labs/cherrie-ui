@@ -1,7 +1,7 @@
 // migrate 시험. scripts/migrate/test_migrate.py 의 사례를 같은 입력·출력으로 옮겼다.
 // Python 판과 달라진 사례(오탐 줄이기)는 아래 「바뀐 규칙」 절에 따로 모았다.
 //
-//   node --test cli/test/
+//   node --test cli/test/*.test.mjs
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";

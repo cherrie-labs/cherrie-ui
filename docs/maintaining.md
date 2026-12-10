@@ -42,7 +42,7 @@
 
 `.github/workflows/check.yml`이 모든 base의 PR과 모든 push에서 돈다. 작업은 둘이다.
 
-- `check`: 브라우저 없이 되는 검사를 돈다. `scripts/test_*.py`, `scripts/migrate/test_migrate.py`, `scripts/check_*.py`, `build_rules.py --check`, `tools/capture`의 `test-built-fresh.mjs`·`test-image-check.mjs`, CLI 시험 `node --test cli/test/`, 패키지 꼴 `node cli/check-package.mjs`.
+- `check`: 브라우저 없이 되는 검사를 돈다. `scripts/test_*.py`, `scripts/migrate/test_migrate.py`, `scripts/check_*.py`, `build_rules.py --check`, `tools/capture`의 `test-built-fresh.mjs`·`test-image-check.mjs`, CLI 시험 `node --test cli/test/*.test.mjs`, 패키지 꼴 `node cli/check-package.mjs`.
 - `browser`: Playwright 전용 브라우저를 설치해 `tools/capture/test-*.mjs`(위 두 개 빼고)를 돈다.
 
 전체 캡처(`capture.mjs`)는 1,700장이라 돌리지 않는다. 화면을 바꾼 PR은 위 「바꾼 뒤 할 일」대로 손으로 돌린다. 로컬에서 같은 검사를 도는 순서는 이 파일 위쪽 명령과 같고, 워크플로 문법은 `actionlint .github/workflows/check.yml`로 본다.
@@ -77,4 +77,4 @@ CLI는 `bin/cherrie.mjs`와 `cli/`다. 외부 의존이 없고 Node 18 이상이
 - 내려받는 곳은 판 태그의 jsDelivr 주소다. `--source <저장소 폴더>`(또는 `CHERRIE_SOURCE`)를 주면 그 폴더에서 읽는다. 시험이 이 방법을 쓴다.
 - 부품 CSS를 감싸는 층 이름은 받는 판을 따른다(0.1은 `armatura`, 0.2부터 `cherrie`).
 - 규칙 원천은 `rules.json` 하나다. Python 판(`scripts/migrate/migrate.py`)과 JS 판(`cli/migrate-core.mjs`)이 같은 파일을 읽는다. 규칙을 고치면 두 시험(`test_migrate.py`, `cli/test/migrate.test.mjs`)을 함께 돈다.
-- 시험은 `node --test cli/test/`다. 끝에서 끝까지 시험(`cli.e2e.test.mjs`)이 임시 폴더에서 init → add → update → migrate → docs를 돈다.
+- 시험은 `node --test cli/test/*.test.mjs`다. 끝에서 끝까지 시험(`cli.e2e.test.mjs`)이 임시 폴더에서 init → add → update → migrate → docs를 돈다.
