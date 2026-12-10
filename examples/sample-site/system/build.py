@@ -22,7 +22,8 @@ from usage import block, components_in, used_in, own_stems  # noqa: E402
 from build_dist import subject_classes  # noqa: E402
 import shell  # noqa: E402
 import agents  # noqa: E402
-import react_doc
+import react_doc  # noqa: E402
+import state_table  # noqa: E402
 from public_scope import clean_md  # noqa: E402
 from component_doc import api_tables, component_doc, contrast_rows, css_rule_index, rule_tokens, section_name_issues, when_issues  # noqa: E402
 from guides import build as guides  # noqa: E402
@@ -196,7 +197,7 @@ def components():
                                  names, marks[e["name"]], own_stems(e["name"]), helpers)
         for t in docs[e["name"]]["api"]["tokens"]:
             t["href"] = tokens[t["name"]]["href"]
-        # 「React로 쓰기」 절: cherrie/react 가 이 부품을 내면 부위 구조·부위 표·공급자 prop 을 싣는다(react_doc.py). 없으면 빈 목록
+        # 「React로 쓰기」 절: 이 폴더에 이어진 cherrie/react 부품마다 부위 구조·부위 표·공급자 prop 을 싣는다(react_doc.py). 없으면 빈 목록
         docs[e["name"]]["react"] = react_doc.blocks(e["name"], react[e["name"]]) if e["name"] in react else []
         del e["readmeSource"]
     # 템플릿 상세도 같은 표준 절(component.html)을 쓴다. 자기 클래스·스크립트가 없어 쓰임·API 는 빈다.
@@ -499,6 +500,9 @@ def sample_themes(doc):
 
 
 def build():
+    # docs/headless.md 의 상태 속성 표를 코어에서 다시 만든다(안내 쪽과 짝 문서가 이 파일을 읽기 전에)
+    if state_table.write():
+        print("썼다: docs/headless.md 상태 속성 표")
     doc = load()
     comps, templates, marks, docs = components()
     used = {c["group"] for c in comps}

@@ -540,7 +540,7 @@ FOUNDATION_FLOW = {
             ("굵기는 `regular`가 기본이다.", "s-grid^"),
             ("색은 글자색을 따르고", "s-grid^"),
             ("크기는 `icon-sm`(16px)", "s-size^"),
-            ("다른 스택에서는 같은 아이콘을", "s-use"),
+            ("React에서는 `cherrie/react`의", "s-use"),
             ("체크박스의 체크 선, 단계 표시의 체크", "s-use"),
             ("글자 없는 아이콘 단추(`cherrie-btn--icon`)", "s-use"),
             ("로고와 마스코트는 뼈대에 없다.", "s-use"),
@@ -839,7 +839,9 @@ def relink_files(node):
 
 def plain_doc(path, prefix):
     """저장소 문서 한 파일 → {title, intro, sections, source}. 저장소 개발용 절·문장은 sections() 가 clean_md 로 걷어 낸다"""
-    doc, anchors = sections((ROOT / path).read_text(), prefix=prefix)
+    # 빌드가 채우는 자리의 표지 주석(<!-- states:begin --> 같은 줄)은 싣지 않는다
+    text = re.sub(r"^<!-- [\w:-]+ -->\n", "", (ROOT / path).read_text(), flags=re.M)
+    doc, anchors = sections(text, prefix=prefix)
     doc = relink_files(relink(doc, anchors))
     doc["source"] = path
     return doc

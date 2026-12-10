@@ -174,6 +174,57 @@ React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 
 - 서비스 이름 자리는 글자만 둔다. 로고는 제품이 넣는다. 넣을 때는 `cherrie-sidebar__brand` 안의 글자 앞에 `<img class="cherrie-sidebar__logo" alt="">`(28px)를 둔다.
 - 라벨(`cherrie-sidebar__label`)과 하위 링크(`cherrie-sidebar__sublink`)는 길면 말줄임(…)이다. 옆 개수(`cherrie-sidebar__count`·`cherrie-badge--count`)는 줄지 않는다. 하위 링크에 글자만 두면 블록으로, 라벨·개수를 함께 두면 가로 배치로 그려진다.
 
+## React로 쓰기
+
+코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 있는 한 덩어리이고, 부위가 놓이는 자리를 들여쓰기로 적었다. `…`에는 내용을 넣는다. 부위 컴포넌트가 없는 사이 요소는 HTML 요소(`<thead>`, `<tr>`)로 적었다. `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 주고, 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+
+```jsx
+import { Sidebar } from "cherrie/react";
+
+<Sidebar>
+  <Sidebar.Root>
+    <Sidebar.Brand>…</Sidebar.Brand>
+    <Sidebar.Group>
+      <Sidebar.GroupLabel>…</Sidebar.GroupLabel>
+      <Sidebar.List>
+        <Sidebar.Item>
+          <Sidebar.Label>…</Sidebar.Label>
+          <Sidebar.Count>…</Sidebar.Count>
+        </Sidebar.Item>
+        <Sidebar.Trigger>
+          <Sidebar.Chevron />
+        </Sidebar.Trigger>
+        <Sidebar.Sub>
+          <Sidebar.SubItem>…</Sidebar.SubItem>
+        </Sidebar.Sub>
+      </Sidebar.List>
+    </Sidebar.Group>
+  </Sidebar.Root>
+</Sidebar>
+```
+
+| 부위 | 요소 | 클래스 | 변형 prop | 설명 |
+| --- | --- | --- | --- | --- |
+| `<Sidebar.Root>` | `nav` | `cherrie-sidebar` | 없음 | data-select 를 주면(시연용) 누른 항목이 지금 쪽이 된다 |
+| `<Sidebar.Brand>` | `p` | `cherrie-sidebar__brand` | 없음 |  |
+| `<Sidebar.Group>` | `div` | `cherrie-sidebar__group` | 없음 |  |
+| `<Sidebar.GroupLabel>` | `p` | `cherrie-sidebar__group-title` | 없음 |  |
+| `<Sidebar.List>` | `ul` | `cherrie-sidebar__list` | 없음 |  |
+| `<Sidebar.Item>` | `a` | `cherrie-sidebar__item` | 없음 | 하위 목록 안의 링크는 SubItem |
+| `<Sidebar.Trigger>` | `button` | `cherrie-sidebar__item` | 없음 |  |
+| `<Sidebar.Sub>` | `ul` | `cherrie-sidebar__sub` | 없음 |  |
+| `<Sidebar.SubItem>` | `a` | `cherrie-sidebar__sublink` | 없음 | 하위 목록 안의 링크(코어 부위 item) |
+| `<Sidebar.Label>` | `span` | `cherrie-sidebar__label` | 없음 |  |
+| `<Sidebar.Count>` | `span` | `cherrie-sidebar__count` | 없음 |  |
+| `<Sidebar.Chevron>` | `span` | `cherrie-sidebar__chevron` | 없음 |  |
+
+공급자(`<Sidebar>`)는 DOM을 그리지 않고 상태를 쥔다.
+
+- 옵션: `select?: boolean` · `sync?: string`
+- 명령형 API: `toggle()` · `select()`. 공급자 `apiRef`로 받거나 공급자 안에서 `Sidebar.useApi()`로 읽는다.
+- 사건: 이 문서의 `cherrie-<이름>:<사건>` 사건은 공급자의 `on<사건>` prop으로 받는다(`cherrie-…:select` → `onSelect`).
+- 모양 없이 행동만 쓰려면 `Sidebar.Headless`를 쓴다. 제어 값과 작성자 속성의 규칙은 [헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md)에 있다.
+
 ## 예시 묶음
 
 `preview.html`의 예시 묶음(`data-example`) 코드 그대로다. 하나만 보려면 `https://yjun1806.github.io/armatura/components/SidebarNav/preview.html?example=<이름>`을 연다.

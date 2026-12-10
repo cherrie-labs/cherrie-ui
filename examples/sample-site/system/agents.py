@@ -315,7 +315,7 @@ class Common:
     def __init__(self, data, index):
         self.data, self.index = data, index
         self.fonts = font_links()
-        # 부품마다 「React로 쓰기」 자료(src/react/index.d.ts + src/partmap). 없는 부품은 그 절을 싣지 않는다
+        # 컴포넌트 폴더마다 「React로 쓰기」 자료(src/react/index.d.ts + src/partmap). 이어진 React 부품이 없는 폴더는 그 절을 싣지 않는다
         self.react = react_doc.build()
         self.levels = [l["id"] for l in (data.get("density") or {}).get("levels", [])]
         self.themes = [t for t in data.get("sampleThemes", []) if t.get("file")]
@@ -781,7 +781,8 @@ def guide_doc(p, common, files, lead):
     out = [f"# {p['title']}", "", lead, ""]
     out += meta_block(p, [pub(f) for f in files]) + [""]
     for f in files:
-        text = rebase_md((ROOT / f).read_text(), os.path.dirname(f), common.index)
+        # 빌드가 채우는 자리의 표지 주석(<!-- states:begin --> 같은 줄)은 싣지 않는다
+        text = rebase_md(re.sub(r"^<!-- [\w:-]+ -->\n", "", (ROOT / f).read_text(), flags=re.M), os.path.dirname(f), common.index)
         body = re.sub(r"\A# [^\n]*\n+", "", text.strip())
         # 원천의 ## 절을 그대로 두되, 여러 파일을 이을 때는 파일마다 절을 하나 연다
         if len(files) > 1:

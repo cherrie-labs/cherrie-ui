@@ -161,7 +161,7 @@ React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 
 
 ## React로 쓰기
 
-`cherrie/react`에서 가져온다(`ToggleButton`). 아래 코드는 부위가 놓이는 자리를 들여쓰기로 적은 부위 구조다. 부모가 정해지지 않은 부위는 맨 바깥 줄에 적었다. 내용과 `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 준다. 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 있는 한 덩어리이고, 부위가 놓이는 자리를 들여쓰기로 적었다. `…`에는 내용을 넣는다. 부위 컴포넌트가 없는 사이 요소는 HTML 요소(`<thead>`, `<tr>`)로 적었다. `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 주고, 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
 
 ```jsx
 import { ToggleButton } from "cherrie/react";
@@ -173,7 +173,7 @@ import { ToggleButton } from "cherrie/react";
 
 | 부위 | 요소 | 클래스 | 변형 prop | 설명 |
 | --- | --- | --- | --- | --- |
-| `<ToggleButton.Root>` | `button` | `cherrie-toggle-button` | `variant?: "outline"` · `size?: "sm"` · `iconOnly?: boolean` | 켜진 모양 아이콘(별·하트·종·눈·자물쇠)을 채운 굵기로 그리는 일은 디자인 묶음(src/design/pressed-icons.js)이 aria-pressed 를 읽고 한다 |
+| `<ToggleButton.Root>` | `button` | `cherrie-toggle-button` | `variant?: "outline"` · `size?: "sm"` · `iconOnly?: boolean` |  |
 
 공급자(`<ToggleButton>`)는 DOM을 그리지 않고 상태를 쥔다.
 

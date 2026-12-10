@@ -215,7 +215,7 @@ https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/themes/<id>.css
 
 공통 규칙:
 - 바깥 요소(대개 `body`)에 `class="cherrie-root"`를 단다. 움직임 줄이기와 한글 줄바꿈 규칙이 이 아래에서 돈다.
-- 제품 CSS 맨 앞에 `@layer cherrie, product;`를 둔다. 제품 스타일은 `@layer product { … }` 안에 쓴다. Tailwind를 쓰면 층 순서가 다르다(「Tailwind와 함께 쓰기」).
+- 제품 CSS 맨 앞에 `@layer cherrie, product;`를 둔다. 제품 스타일은 `@layer product { … }` 안에 쓴다. Tailwind를 쓰면 층 순서가 다르다(`docs/tailwind.md`).
 - Cherrie 파일(`cherrie.css`·`cherrie.js`, 패키지의 `cherrie/css`)은 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다.
 - 토큰과 부품 CSS는 같은 판을 쓴다. 부품 CSS는 같은 판의 토큰이 선언하는 역할 토큰(`--cherrie-gap-block`·`--cherrie-row-h` 등)을 읽고 폴백 값을 적지 않는다. 판이 어긋나면 없는 변수를 읽은 간격이 0이 된다. `cherrie.css`와 `cherrie/css`는 둘을 한 파일에 담았다.
 - 견본 테마(`themes/<id>.css`)는 Cherrie CSS 뒤에 불러온다. 토큰이 층 밖 맨 위에 있어 앞에 둔 테마는 진다.

@@ -158,6 +158,29 @@ React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 
 - 서랍·패널 안에 두는 글은 `cherrie-prose cherrie-prose--sm`(14px, 제목 15px 이하)을 쓴다. 서랍 제목보다 글 제목이 커 보이지 않는다.
 - 문단 뒤의 `figure`도 다른 요소처럼 16px 간격이 생긴다. 인라인 코드는 한 덩어리로 다음 줄로 넘어가고(붙임표에서 꺾이지 않는다) 줄 폭보다 긴 코드만 안에서 꺾인다. 표 칸 안의 코드는 꺾지 않고, 모자라면 표가 가로로 스크롤된다. 글 문단은 마지막 줄에 한 어절만 남지 않는다(`cherrie-root`의 `text-wrap-style: pretty`).
 
+## React로 쓰기
+
+코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 있는 한 덩어리이고, 부위가 놓이는 자리를 들여쓰기로 적었다. `…`에는 내용을 넣는다. 부위 컴포넌트가 없는 사이 요소는 HTML 요소(`<thead>`, `<tr>`)로 적었다. `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 주고, 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+
+```jsx
+import { Prose } from "cherrie/react";
+
+<Prose>
+  <Prose.Anchor>…</Prose.Anchor>
+  <Prose.TitleNote>…</Prose.TitleNote>
+  <Prose.Scroll>…</Prose.Scroll>
+</Prose>
+```
+
+| 부위 | 요소 | 클래스 | 변형 prop | 설명 |
+| --- | --- | --- | --- | --- |
+| `<Prose>` | `div` | `cherrie-prose` | `size?: "sm"` · `nested?: boolean` · `raw?: boolean` | 마크다운이 바꾼 HTML 이나 글 덩어리를 읽는 글 스타일로 감싼다 |
+| `<Prose.Anchor>` | `a` | `cherrie-prose__anchor` | 없음 |  |
+| `<Prose.TitleNote>` | `span` | `cherrie-prose__title-note` | 없음 | 따옴표 제목을 요소 뒤 「(설명)」 글자로 붙인다 |
+| `<Prose.Scroll>` | `div` | `cherrie-prose__scroll` | 없음 |  |
+
+행동이 없는 부품이라 공급자가 없다. 부위는 모두 그 태그의 네이티브 prop을 받고, `as`로 태그를 바꾼다.
+
 ## 예시 묶음
 
 `preview.html`의 예시 묶음(`data-example`) 코드 그대로다. 하나만 보려면 `https://yjun1806.github.io/armatura/components/Markdown/preview.html?example=<이름>`을 연다.

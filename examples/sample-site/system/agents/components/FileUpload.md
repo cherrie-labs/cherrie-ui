@@ -159,6 +159,46 @@ React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 
 - 끌고 있는 동안 `__drop`에 `data-dragging`이 붙는다.
 - 올린 파일이 없어 목록이 비어 있으면 목록 자리(간격 12px)도 없어진다.
 
+## React로 쓰기
+
+코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 있는 한 덩어리이고, 부위가 놓이는 자리를 들여쓰기로 적었다. `…`에는 내용을 넣는다. 부위 컴포넌트가 없는 사이 요소는 HTML 요소(`<thead>`, `<tr>`)로 적었다. `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 주고, 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+
+```jsx
+import { Upload } from "cherrie/react";
+
+<Upload>
+  <Upload.Root>
+    <Upload.Dropzone>
+      <Upload.Input />
+      <Upload.Icon>…</Upload.Icon>
+      <Upload.Title>…</Upload.Title>
+      <Upload.Hint>…</Upload.Hint>
+    </Upload.Dropzone>
+    <Upload.List>
+      <Upload.Row>…</Upload.Row>
+    </Upload.List>
+  </Upload.Root>
+</Upload>
+```
+
+| 부위 | 요소 | 클래스 | 변형 prop | 설명 |
+| --- | --- | --- | --- | --- |
+| `<Upload.Root>` | `div` | `cherrie-upload` | 없음 |  |
+| `<Upload.Dropzone>` | `label` | `cherrie-upload__drop` | 없음 |  |
+| `<Upload.Input>` | `input` | `cherrie-upload__input` | 없음 | 숨긴 파일 칸. 키보드 초점을 받는다(display: none 으로 숨기지 않는다) |
+| `<Upload.Icon>` | `svg` | `cherrie-upload__icon` | 없음 | 놓는 자리의 아이콘. 아이콘 그림(svg)을 as 로 준다. 클래스는 그림의 cherrie-icon 뒤에 붙는다 |
+| `<Upload.Title>` | `span` | `cherrie-upload__title` | 없음 |  |
+| `<Upload.Hint>` | `span` | `cherrie-upload__hint` | 없음 |  |
+| `<Upload.List>` | `ul` | `cherrie-upload__list` | 없음 | 행은 헤드리스가 그린다 |
+| `<Upload.Row>` | `div` | `cherrie-upload__item` | 없음 | 마크업에 처음부터 둔 행. 헤드리스가 처음 상태(이름·크기·진행·오류)로 읽은 뒤 다시 그린다 |
+
+공급자(`<Upload>`)는 DOM을 그리지 않고 상태를 쥔다.
+
+- 옵션: `required?: boolean` · `disabled?: boolean` · `maxSize?: number` · `errorMissing?: string`
+- 명령형 API: `progress()` · `fail()` · `remove()` · `rows()`. 공급자 `apiRef`로 받거나 공급자 안에서 `Upload.useApi()`로 읽는다.
+- 사건: 이 문서의 `cherrie-<이름>:<사건>` 사건은 공급자의 `on<사건>` prop으로 받는다(`cherrie-…:select` → `onSelect`).
+- 모양 없이 행동만 쓰려면 `Upload.Headless`를 쓴다. 제어 값과 작성자 속성의 규칙은 [헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md)에 있다.
+
 ## 예시 묶음
 
 `preview.html`의 예시 묶음(`data-example`) 코드 그대로다. 하나만 보려면 `https://yjun1806.github.io/armatura/components/FileUpload/preview.html?example=<이름>`을 연다.

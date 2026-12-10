@@ -60,8 +60,8 @@
 | --- | --- | --- |
 | `cherrie/css` | `dist/armatura.css` | `build_dist.py` |
 | `cherrie/js`(임시) | `dist/armatura.js` | `build_dist.py`. 헤드리스가 아직 시범 3부품뿐이라 바닐라 합본을 낸다. 0.2.0 전에 headless로 대체할지 다시 정한다 |
-| `cherrie/headless` | `dist/headless/index.js` | 헤드리스 코어 빌드(아직 없다) |
-| `cherrie/react` | `dist/react/index.js` | React 연결 층 빌드(아직 없다) |
+| `cherrie/headless` | `dist/headless/index.js` | 코어(명세·기계)와 바닐라 연결 층(`start`)을 함께 내보낸다. 헤드리스 빌드가 만든다(아직 없다) |
+| `cherrie/react` | `dist/react/index.js` | React 연결 층(`createComponent` 등)과 디자인 입힌 생성 부품을 함께 내보낸다. React 빌드가 만든다(아직 없다) |
 | `cherrie/tailwind.css` | `dist/tailwind.css` | Tailwind 생성기 |
 
 - `package.json`은 `"type": "module"`이다. 아직 없는 산출물(`dist/headless/`, `dist/react/`)은 자리 파일을 두지 않는다. 같은 경로를 각 빌드가 만들 때 충돌하기 때문이다. `node cli/check-package.mjs`는 그 파일이 없어도 알림만 하고 통과하고, `--strict`는 실패한다. `npm publish` 직전(`prepublishOnly`)에는 `--strict`가 돈다.

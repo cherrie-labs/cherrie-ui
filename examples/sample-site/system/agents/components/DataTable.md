@@ -176,7 +176,7 @@ React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 
 
 ## React로 쓰기
 
-`cherrie/react`에서 가져온다(`DataTable`). 아래 코드는 부위가 놓이는 자리를 들여쓰기로 적은 부위 구조다. 부모가 정해지지 않은 부위는 맨 바깥 줄에 적었다. 내용과 `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 준다. 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 있는 한 덩어리이고, 부위가 놓이는 자리를 들여쓰기로 적었다. `…`에는 내용을 넣는다. 부위 컴포넌트가 없는 사이 요소는 HTML 요소(`<thead>`, `<tr>`)로 적었다. `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 주고, 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
 
 ```jsx
 import { DataTable } from "cherrie/react";
@@ -205,16 +205,28 @@ import { DataTable } from "cherrie/react";
     </DataTable.Header>
     <DataTable.Wrap>
       <DataTable.Table>
-        <DataTable.ColumnHeader>
-          <DataTable.SortButton>…</DataTable.SortButton>
-        </DataTable.ColumnHeader>
-        <DataTable.SelectAll />
+        <thead>
+          <tr>
+            <DataTable.ColumnHeader>
+              <DataTable.SortButton>…</DataTable.SortButton>
+            </DataTable.ColumnHeader>
+            <th>
+              <DataTable.SelectAll />
+            </th>
+          </tr>
+        </thead>
         <DataTable.Body>
           <DataTable.Row>
-            <DataTable.RowSelect />
-            <DataTable.Expand>…</DataTable.Expand>
+            <td>
+              <DataTable.RowSelect />
+              <DataTable.Expand>…</DataTable.Expand>
+            </td>
           </DataTable.Row>
-          <DataTable.ClearSearch>…</DataTable.ClearSearch>
+          <tr>
+            <td>
+              <DataTable.ClearSearch>…</DataTable.ClearSearch>
+            </td>
+          </tr>
         </DataTable.Body>
       </DataTable.Table>
     </DataTable.Wrap>
@@ -222,7 +234,9 @@ import { DataTable } from "cherrie/react";
       <DataTable.Range>…</DataTable.Range>
       <DataTable.FootEnd>
         <DataTable.SizeLabel>
-          <DataTable.PageSize>…</DataTable.PageSize>
+          <DataTable.PageSize>
+            <option>…</option>
+          </DataTable.PageSize>
         </DataTable.SizeLabel>
         <DataTable.Page>…</DataTable.Page>
       </DataTable.FootEnd>
@@ -234,7 +248,7 @@ import { DataTable } from "cherrie/react";
 
 | 부위 | 요소 | 클래스 | 변형 prop | 설명 |
 | --- | --- | --- | --- | --- |
-| `<DataTable.Root>` | `div` | `cherrie-datatable` | `variant?: "scroll"` | 헤드리스는 정렬·검색·거르기·선택·펼침·쪽 상태와 행 사이 키 이동만 한다. 행은 cherrie-datatable:view 의 keys 차례대로 그리기(바닐라 src/js/datatable-draw.js, React 는 앱)가 놓는다. 좁은 폭 쌓기(cherrie-table--stack)·열 폭 잠금·쪽 넘김 단추·빈 행·불러오는 중 행도 그리기 몫이다 |
+| `<DataTable.Root>` | `div` | `cherrie-datatable` | `variant?: "scroll"` | 헤드리스는 정렬·검색·거르기·선택·펼침·쪽 상태와 행 사이 키 이동만 한다. 좁은 폭 쌓기(cherrie-table--stack)·열 폭 잠금·쪽 넘김 단추·빈 행·불러오는 중 행도 그리기 몫이다 |
 | `<DataTable.Header>` | `div` | `cherrie-datatable__head` | 없음 |  |
 | `<DataTable.Toolbar>` | `div` | `cherrie-datatable__toolbar` | 없음 | 고른 행이 있으면 inert(일괄 막대와 자리를 바꾼다) |
 | `<DataTable.SearchBox>` | `div` | `cherrie-input-wrap cherrie-datatable__search` | 없음 |  |
@@ -269,6 +283,11 @@ import { DataTable } from "cherrie/react";
 공급자(`<DataTable>`)는 DOM을 그리지 않고 상태를 쥔다.
 
 - 제어 값: `sort` · `defaultSort` · `onSortChange`. 값 prop(`sort`)을 주면 제어 모드이고, 사용자가 조작하면 요청만 온다(`onSortChange`).
+- 제어 값: `selected` · `defaultSelected` · `onSelectedChange`. 값 prop(`selected`)을 주면 제어 모드이고, 사용자가 조작하면 요청만 온다(`onSelectedChange`).
+- 제어 값: `expanded` · `defaultExpanded` · `onExpandedChange`. 값 prop(`expanded`)을 주면 제어 모드이고, 사용자가 조작하면 요청만 온다(`onExpandedChange`).
+- 제어 값: `search` · `defaultSearch` · `onSearchChange`. 값 prop(`search`)을 주면 제어 모드이고, 사용자가 조작하면 요청만 온다(`onSearchChange`).
+- 제어 값: `pageSize` · `defaultPageSize` · `onPageSizeChange`. 값 prop(`pageSize`)을 주면 제어 모드이고, 사용자가 조작하면 요청만 온다(`onPageSizeChange`).
+- 제어 값: `page` · `defaultPage` · `onPageChange`. 값 prop(`page`)을 주면 제어 모드이고, 사용자가 조작하면 요청만 온다(`onPageChange`).
 - 옵션: `mode?: string` · `total?: number` · `rowOpen?: boolean`
 - 명령형 API: `setRows()` · `isLatest()` · `sync()` · `setHidden()` · `setLoading()` · `getSelection()` · `clearSelection()` · `setCurrent()` · `refresh()` · `relock()` · `announce()`. 공급자 `apiRef`로 받거나 공급자 안에서 `DataTable.useApi()`로 읽는다.
 - 사건: 이 문서의 `cherrie-<이름>:<사건>` 사건은 공급자의 `on<사건>` prop으로 받는다(`cherrie-…:select` → `onSelect`).

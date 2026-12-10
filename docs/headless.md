@@ -45,21 +45,25 @@ Cherrie 헤드리스는 부품의 행동과 접근성만 맡고 모양은 정하
 - 참·거짓은 값 없는 속성(`data-open`)이다. 값이 셋 이상이면 값 있는 속성(`data-side="top"`)이다.
 - ARIA에 대응이 없는 상태(`data-closing`, `data-highlighted`, `data-side`)는 `data-*` 하나뿐이고, 디자인 CSS와 Tailwind가 함께 읽는다.
 
-| 상태 | ARIA·브라우저 상태 | 헤드리스가 함께 내는 것 | 쓰는 부품 |
+<!-- states:begin -->
+| 상태 | ARIA·브라우저 상태 | 헤드리스가 함께 내는 것 | 이 속성을 내는 부품 |
 | --- | --- | --- | --- |
-| 열림 | `[open]` · `:popover-open` | `data-open` | Dialog, Drawer, BottomSheet, Accordion, Popover, Menu, Select 목록, Tooltip |
-| 펼침(여는 단추) | `aria-expanded="true"` | `data-expanded` | Menu·Combobox·Select의 단추, TreeList 항목 |
-| 닫는 중 | 없음 | `data-closing` | Dialog, Drawer, BottomSheet, Toast, Banner, Upload 항목 |
-| 고름 | `aria-selected="true"` | `data-selected` | Tabs, 목록 상자 옵션, TreeList, 표 행, Calendar 날짜 |
-| 체크 | `:checked` · `:indeterminate` · `aria-checked` | `data-checked` · `data-indeterminate` | Checkbox, Radio, Switch, Menu 체크 항목 |
-| 눌림 | `aria-pressed="true"` | `data-pressed` | ToggleButton, Chart 범례 |
-| 지금 위치 | `aria-current="page"` 등 | `data-current` | 탐색 막대, Breadcrumb, Pagination, Stepper, 목차 |
-| 강조(키보드) | 없음 | `data-highlighted` | 목록 상자, Select, Combobox, Menu, CommandPalette |
-| 꺼짐 | `:disabled` · `aria-disabled="true"` | `data-disabled` | 입력 부품, Menu 항목 |
-| 틀림 | `aria-invalid="true"` | `data-invalid` | 입력 부품, OtpInput |
-| 바쁨 | `aria-busy="true"` | `data-busy` | Button, 표 본문, Combobox |
-| 놓인 쪽 | 없음 | `data-side="top·bottom·left·right"` · `data-align="start·center·end"` | Popover, Menu, Tooltip, HoverCard |
-| 진행 단계 | 없음 | `data-status="<값>"` | Stepper, Upload 항목, Chat, Timer. 값은 부품마다 다르다 |
+| 열림 | `[open]` · `:popover-open` | `data-open` | Accordion, Combobox, ContextMenu, CopyButton, DataTable, DateInput, DateRangeInput, Dialog, Drawer, HoverCard, Menu, MultiSelect, Popover, Select, TableOfContents, TagInput, TimeInput, Tooltip |
+| 펼침(여는 단추) | `aria-expanded="true"` | `data-expanded` | Combobox, ContextMenu, DataTable, DateInput, DateRangeInput, Dialog, Drawer, HoverCard, Menu, MobileNav, MultiSelect, OverflowList, Popover, Select, Sidebar, TagInput, TimeInput, TreeList |
+| 닫는 중 | 없음 | `data-closing` | Banner, ChatPanel, ContextMenu, Dialog, Drawer, Toast, Upload |
+| 고름 | `aria-selected="true"` | `data-selected` | Calendar, Combobox, CommandPalette, DataTable, List, MultiSelect, Select, Tabs, TagInput, TimeInput, ToggleGroup, Toolbar, TreeList |
+| 체크 | `aria-checked` | `data-checked` · `data-indeterminate` | `data-checked`: Menu, ToggleButton, ToggleGroup, TreeList. `data-indeterminate`: TreeList. |
+| 눌림 | `aria-pressed="true"` | `data-pressed` | Calendar, Chart, DataTable, DateRangeInput, FilterBar, Timer, ToggleButton, ToggleGroup |
+| 지금 위치 | `aria-current="page"` 등 | `data-current` | Calendar, MobileNav, Pagination, Sidebar, Stepper, TableOfContents |
+| 강조(키보드) | 없음 | `data-highlighted` | Combobox, CommandPalette, List, Menu, MultiSelect, Select, TagInput, TimeInput, ToggleGroup, Toolbar, TreeList |
+| 꺼짐 | `:disabled` · `aria-disabled="true"` | `data-disabled` | Calendar, Combobox, CommandPalette, DateRangeInput, DateTimeInput, List, Menu, MultiSelect, NumberInput, OtpInput, Select, Tabs, TagInput, TimeInput, ToggleButton, ToggleGroup, Toolbar, TreeList |
+| 틀림 | `aria-invalid="true"` | `data-invalid` | Combobox, DateInput, DateRangeInput, DateTimeInput, FieldValidate, MultiSelect, NumberInput, OtpInput, Select, TagInput, TimeInput |
+| 바쁨 | `aria-busy="true"` | `data-busy` | Combobox, InlineConfirm |
+| 놓인 쪽 | 없음 | `data-side="top·bottom·left·right"` · `data-align="start·center·end"` | `data-side`: ContextMenu, Tooltip. `data-align`: Tooltip. |
+| 진행 단계 | 없음 | `data-status="<값>"` | Composer, InlineConfirm, Stepper, Timer, Upload |
+<!-- states:end -->
+
+넷째 칸은 헤드리스 코어가 그 `data-*`를 실제로 적는 부품이다. Checkbox·Radio·Button처럼 스크립트가 없는 부품에는 `data-*` 상태가 없으니 `:checked`·`:disabled`·`aria-*`로 읽는다.
 
 0.1의 상태 속성 이름은 0.2에서 이 표의 이름으로 바뀌었다. 옮기는 법은 [쓰는 법](../USING.md)의 「0.1에서 옮기기」에 있다.
 

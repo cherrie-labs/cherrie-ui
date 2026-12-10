@@ -24,7 +24,7 @@ Tailwind v4 와 함께 쓰는 법이다(`docs/tailwind.md` 그대로). 시작 CS
 @import "cherrie/tailwind.css";   /* @theme inline + 별칭 변형 */
 ```
 
-층을 하나씩 나눠 쓰는 꼴은 이렇다. `npx cherrie init --tailwind`가 넣는 `cherrie/start.css`도 이렇게 층을 나눠 부른다.
+층을 하나씩 나눠 쓰는 꼴은 이렇다.
 
 ```css
 @layer theme, base, cherrie, components, utilities;
@@ -37,7 +37,7 @@ Tailwind v4 와 함께 쓰는 법이다(`docs/tailwind.md` 그대로). 시작 CS
 @source "./src";                  /* 클래스를 찾을 폴더는 제품이 정한다 */
 ```
 
-`source(none)`은 Tailwind가 작업 폴더 전체를 훑지 않게 한다. Tailwind 없이 쓰면 `cherrie/tailwind.css`는 필요 없고, `@layer cherrie, product;`로 시작한다.
+`source(none)`은 Tailwind가 작업 폴더 전체를 훑지 않게 한다. `npx cherrie init --tailwind`가 넣는 `cherrie/start.css`는 이 가운데 `@import` 다섯 줄만 담는다. 층 순서 선언 줄과 `source(none)`·`@source`는 없으므로, 층 순서는 `@import` 순서가 정하고 Tailwind는 작업 폴더에서 클래스를 찾는다. Tailwind 없이 쓰면 `cherrie/tailwind.css`는 필요 없고, `@layer cherrie, product;`로 시작한다.
 
 CLI로 고른 부품만 받은 제품은 `@import "cherrie/css";` 대신 `@import "./cherrie.css";`를 쓴다. `cherrie/tailwind.css`는 npm 패키지에만 있다.
 

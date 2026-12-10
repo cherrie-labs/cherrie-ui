@@ -161,7 +161,7 @@ React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 
 
 ## React로 쓰기
 
-`cherrie/react`에서 가져온다(`CodeBlock`). 아래 코드는 부위가 놓이는 자리를 들여쓰기로 적은 부위 구조다. 부모가 정해지지 않은 부위는 맨 바깥 줄에 적었다. 내용과 `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 준다. 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 있는 한 덩어리이고, 부위가 놓이는 자리를 들여쓰기로 적었다. `…`에는 내용을 넣는다. 부위 컴포넌트가 없는 사이 요소는 HTML 요소(`<thead>`, `<tr>`)로 적었다. `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 주고, 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
 
 ```jsx
 import { CodeBlock } from "cherrie/react";
@@ -204,7 +204,7 @@ import { CodeBlock } from "cherrie/react";
 | `<CodeBlock.CopyLabel>` | `span` | `cherrie-code-block__copy-label` | 없음 | 「복사」·「복사했습니다」·「선택했습니다」. 글자는 헤드리스가 쓴다 |
 | `<CodeBlock.Body>` | `div` | `cherrie-code-block__body` | 없음 |  |
 | `<CodeBlock.Code>` | `pre` | 없음 | 없음 | pre. 복사는 이 칸의 줄마다 글자를 줄바꿈으로 이어 쓴다(빈 줄도 남는다) |
-| `<CodeBlock.Line>` | `span` | `cherrie-code-block__line` | 없음 | 줄 하나. data-diff(add·del·ctx·hunk)·data-hl(강조). 줄 나누기는 src/design/code-lines.js |
+| `<CodeBlock.Line>` | `span` | `cherrie-code-block__line` | 없음 | 줄 하나. data-diff(add·del·ctx·hunk)·data-hl(강조). |
 | `<CodeBlock.Sign>` | `span` | `cherrie-code-block__sign` | 없음 | diff 줄 앞 기호(+·-). aria-hidden |
 | `<CodeBlock.Status>` | `span` | `cherrie-code-block__status` | 없음 |  |
 | `<CodeBlock.More>` | `div` | `cherrie-code-block__more` | 없음 |  |

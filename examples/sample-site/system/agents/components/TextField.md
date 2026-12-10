@@ -164,12 +164,13 @@ React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 
 
 ## React로 쓰기
 
-`cherrie/react`에서 가져온다(`TextField`). 아래 코드는 부위가 놓이는 자리를 들여쓰기로 적은 부위 구조다. 부모가 정해지지 않은 부위는 맨 바깥 줄에 적었다. 내용과 `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 준다. 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 있는 한 덩어리이고, 부위가 놓이는 자리를 들여쓰기로 적었다. `…`에는 내용을 넣는다. 부위 컴포넌트가 없는 사이 요소는 HTML 요소(`<thead>`, `<tr>`)로 적었다. `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 주고, 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+
+### TextField
 
 ```jsx
 import { TextField } from "cherrie/react";
 
-<TextField />
 <TextField.Field>
   <TextField.Label>
     <TextField.Optional>…</TextField.Optional>
@@ -178,6 +179,7 @@ import { TextField } from "cherrie/react";
   <TextField.Error>…</TextField.Error>
   <TextField.Count>…</TextField.Count>
   <TextField.Wrap>
+    <TextField />
     <TextField.WrapEnd>…</TextField.WrapEnd>
   </TextField.Wrap>
 </TextField.Field>
@@ -185,7 +187,7 @@ import { TextField } from "cherrie/react";
 
 | 부위 | 요소 | 클래스 | 변형 prop | 설명 |
 | --- | --- | --- | --- | --- |
-| `<TextField>` | `input` | `cherrie-input` | `size?: "sm" \| "lg"` | 크기 변형 prop size 가 input 의 네이티브 size(글자 수)를 대신한다(타입에서 네이티브 size 를 뺀다). 여러 줄은 as="textarea". 검사는 폼의 data-cherrie="field-validate"(field.js)가 따로 한다 |
+| `<TextField>` | `input` | `cherrie-input` | `size?: "sm" \| "lg"` | 크기 변형 prop size 가 input 의 네이티브 size(글자 수)를 대신한다(타입에서 네이티브 size 를 뺀다). 여러 줄은 as="textarea". |
 | `<TextField.Field>` | `div` | `cherrie-field` | `measure?: "short" \| "medium"` |  |
 | `<TextField.Label>` | `label` | `cherrie-field__label` | 없음 |  |
 | `<TextField.Optional>` | `span` | `cherrie-field__opt` | 없음 |  |
@@ -196,6 +198,28 @@ import { TextField } from "cherrie/react";
 | `<TextField.WrapEnd>` | `span` | `cherrie-input-wrap__end` | 없음 |  |
 
 행동이 없는 부품이라 공급자가 없다. 부위는 모두 그 태그의 네이티브 prop을 받고, `as`로 태그를 바꾼다.
+
+### FieldValidate
+
+```jsx
+import { FieldValidate } from "cherrie/react";
+
+<FieldValidate>
+  <FieldValidate.Form>…</FieldValidate.Form>
+  <FieldValidate.Control />
+</FieldValidate>
+```
+
+| 부위 | 요소 | 클래스 | 변형 prop | 설명 |
+| --- | --- | --- | --- | --- |
+| `<FieldValidate.Form>` | `form` | 없음 | 없음 | 검사할 폼. 모양 클래스는 작성자가 고른다(cherrie-stack 등) |
+| `<FieldValidate.Control>` | `input` | 없음 | 없음 | 폼 안의 입력 칸(input·select·textarea). 헤드리스가 제출 때마다 다시 찾고 validity 를 읽는다. 모양은 TextField 등 각 부품의 클래스 |
+
+공급자(`<FieldValidate>`)는 DOM을 그리지 않고 상태를 쥔다.
+
+- 명령형 API: `invalid()`. 공급자 `apiRef`로 받거나 공급자 안에서 `FieldValidate.useApi()`로 읽는다.
+- 사건: 이 문서의 `cherrie-<이름>:<사건>` 사건은 공급자의 `on<사건>` prop으로 받는다(`cherrie-…:select` → `onSelect`).
+- 모양 없이 행동만 쓰려면 `FieldValidate.Headless`를 쓴다. 제어 값과 작성자 속성의 규칙은 [헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md)에 있다.
 
 ## 예시 묶음
 

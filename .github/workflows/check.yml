@@ -151,6 +151,8 @@ jobs:
           status=0
           tools/react/node_modules/.bin/tsc -p tools/react/tsconfig.json || { echo "::error::tsc 실패"; status=1; }
           node tools/react/test-react.mjs || { echo "::error::test-react 실패"; status=1; }
+          # 문서의 「React로 쓰기」 부위 구조 코드 전부를 같은 tsc 로 본다
+          CI=1 python3 examples/sample-site/system/test_react_doc.py || { echo "::error::test_react_doc 실패"; status=1; }
           exit $status
 
   # 바닐라 헤드리스 장면 시험: 같은 장면을 지금 미리보기와 헤드리스 시범 화면에서 돌려 동작·캡처를 견준다(React 시험의 바닐라 쪽 짝). 맨 쪽(bare.html)·입력 부품 검사도 같이 돈다

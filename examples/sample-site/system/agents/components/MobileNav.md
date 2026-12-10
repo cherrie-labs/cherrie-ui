@@ -171,7 +171,9 @@ React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 
 
 ## React로 쓰기
 
-`cherrie/react`에서 가져온다(`MobileNav`). 아래 코드는 부위가 놓이는 자리를 들여쓰기로 적은 부위 구조다. 부모가 정해지지 않은 부위는 맨 바깥 줄에 적었다. 내용과 `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 준다. 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 있는 한 덩어리이고, 부위가 놓이는 자리를 들여쓰기로 적었다. `…`에는 내용을 넣는다. 부위 컴포넌트가 없는 사이 요소는 HTML 요소(`<thead>`, `<tr>`)로 적었다. `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 주고, 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+
+### MobileNav
 
 ```jsx
 import { MobileNav } from "cherrie/react";
@@ -183,7 +185,9 @@ import { MobileNav } from "cherrie/react";
       <MobileNav.Label>…</MobileNav.Label>
     </MobileNav.Item>
     <MobileNav.Trigger>…</MobileNav.Trigger>
-    <MobileNav.Sub>…</MobileNav.Sub>
+    <MobileNav.Sub>
+      <li>…</li>
+    </MobileNav.Sub>
   </MobileNav.Root>
 </MobileNav>
 ```
@@ -203,6 +207,58 @@ import { MobileNav } from "cherrie/react";
 - 명령형 API: `toggle()` · `select()`. 공급자 `apiRef`로 받거나 공급자 안에서 `MobileNav.useApi()`로 읽는다.
 - 사건: 이 문서의 `cherrie-<이름>:<사건>` 사건은 공급자의 `on<사건>` prop으로 받는다(`cherrie-…:select` → `onSelect`).
 - 모양 없이 행동만 쓰려면 `MobileNav.Headless`를 쓴다. 제어 값과 작성자 속성의 규칙은 [헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md)에 있다.
+
+### MobileMenu
+
+```jsx
+import { MobileMenu } from "cherrie/react";
+
+<MobileMenu>
+  <MobileMenu.Trigger>…</MobileMenu.Trigger>
+  <MobileMenu.Overlay>
+    <MobileMenu.Content>
+      <MobileMenu.Header>
+        <MobileMenu.Title>…</MobileMenu.Title>
+        <MobileMenu.CloseIcon />
+      </MobileMenu.Header>
+      <MobileMenu.Body>
+        <MobileMenu.GroupLabel>…</MobileMenu.GroupLabel>
+        <MobileMenu.List>
+          <MobileMenu.Link>…</MobileMenu.Link>
+        </MobileMenu.List>
+      </MobileMenu.Body>
+      <MobileMenu.Footer>
+        <MobileMenu.Cancel>…</MobileMenu.Cancel>
+      </MobileMenu.Footer>
+    </MobileMenu.Content>
+  </MobileMenu.Overlay>
+  <MobileMenu.Close>…</MobileMenu.Close>
+</MobileMenu>
+```
+
+| 부위 | 요소 | 클래스 | 변형 prop | 설명 |
+| --- | --- | --- | --- | --- |
+| `<MobileMenu.Trigger>` | `button` | 없음 | 없음 | 여는 단추. 모양은 Button 을 작성자가 고른다 |
+| `<MobileMenu.Overlay>` | `dialog` | `cherrie-mobile-menu` | 없음 |  |
+| `<MobileMenu.Content>` | `div` | `cherrie-mobile-menu__panel` | 없음 |  |
+| `<MobileMenu.Header>` | `div` | `cherrie-mobile-menu__head` | 없음 |  |
+| `<MobileMenu.Title>` | `p` | `cherrie-mobile-menu__title` | 없음 |  |
+| `<MobileMenu.CloseIcon>` | `button` | `cherrie-btn cherrie-btn--ghost cherrie-btn--icon` | 없음 |  |
+| `<MobileMenu.Body>` | `div` | `cherrie-mobile-menu__body` | 없음 |  |
+| `<MobileMenu.GroupLabel>` | `p` | `cherrie-mobile-menu__group-title` | 없음 |  |
+| `<MobileMenu.List>` | `ul` | `cherrie-mobile-menu__list` | 없음 |  |
+| `<MobileMenu.Link>` | `a` | `cherrie-mobile-menu__link` | 없음 | 누르면 메뉴가 닫힌다. 첫 초점이 간다 |
+| `<MobileMenu.Footer>` | `div` | `cherrie-mobile-menu__foot` | 없음 |  |
+| `<MobileMenu.Cancel>` | `button` | 없음 | 없음 |  |
+| `<MobileMenu.Close>` | `button` | 없음 | 없음 | 닫는 단추. 모양은 Button 을 작성자가 고른다 |
+
+공급자(`<MobileMenu>`)는 DOM을 그리지 않고 상태를 쥔다.
+
+- 제어 값: `open` · `defaultOpen` · `onOpenChange`. 값 prop(`open`)을 주면 제어 모드이고, 사용자가 조작하면 요청만 온다(`onOpenChange`).
+- 옵션: `alert?: boolean` · `variant?: string` · `sheet?: boolean`
+- 명령형 API: `open()` · `close()`. 공급자 `apiRef`로 받거나 공급자 안에서 `MobileMenu.useApi()`로 읽는다.
+- 사건: 이 문서의 `cherrie-<이름>:<사건>` 사건은 공급자의 `on<사건>` prop으로 받는다(`cherrie-…:select` → `onSelect`).
+- 모양 없이 행동만 쓰려면 `MobileMenu.Headless`를 쓴다. 제어 값과 작성자 속성의 규칙은 [헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md)에 있다.
 
 ## 예시 묶음
 

@@ -208,43 +208,57 @@ React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 
 
 ## React로 쓰기
 
-`cherrie/react`에서 가져온다(`Table`). 아래 코드는 부위가 놓이는 자리를 들여쓰기로 적은 부위 구조다. 부모가 정해지지 않은 부위는 맨 바깥 줄에 적었다. 내용과 `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 준다. 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 있는 한 덩어리이고, 부위가 놓이는 자리를 들여쓰기로 적었다. `…`에는 내용을 넣는다. 부위 컴포넌트가 없는 사이 요소는 HTML 요소(`<thead>`, `<tr>`)로 적었다. `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 주고, 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
 
 ```jsx
 import { Table } from "cherrie/react";
 
-<Table>
-  <Table.Head>…</Table.Head>
-  <Table.Body>
-    <Table.Detail>…</Table.Detail>
-    <Table.Empty>…</Table.Empty>
-    <Table.Loading>…</Table.Loading>
-    <Table.Group>
-      <Table.GroupName>…</Table.GroupName>
-    </Table.Group>
-  </Table.Body>
-  <Table.Row>
-    <Table.HeaderCell>
-      <Table.Sort>
-        <Table.SortUp>…</Table.SortUp>
-        <Table.SortDown>…</Table.SortDown>
-      </Table.Sort>
-    </Table.HeaderCell>
-    <Table.Cell>
-      <Table.Expand>…</Table.Expand>
-      <Table.Primary>…</Table.Primary>
-      <Table.Sub>…</Table.Sub>
-      <Table.Truncate>…</Table.Truncate>
-    </Table.Cell>
-  </Table.Row>
-</Table>
-<Table.Wrap>…</Table.Wrap>
+<Table.Wrap>
+  <Table>
+    <Table.Head>
+      <Table.Row>
+        <Table.HeaderCell>
+          <Table.Sort>
+            <svg>
+              <Table.SortUp />
+              <Table.SortDown />
+            </svg>
+          </Table.Sort>
+        </Table.HeaderCell>
+      </Table.Row>
+    </Table.Head>
+    <Table.Body>
+      <Table.Row>
+        <Table.Cell>
+          <Table.Expand>…</Table.Expand>
+          <Table.Primary>…</Table.Primary>
+          <Table.Sub>…</Table.Sub>
+          <Table.Truncate>…</Table.Truncate>
+        </Table.Cell>
+      </Table.Row>
+      <Table.Detail>
+        <td>…</td>
+      </Table.Detail>
+      <Table.Empty>
+        <td>…</td>
+      </Table.Empty>
+      <Table.Loading>
+        <td>…</td>
+      </Table.Loading>
+      <Table.Group>
+        <td>
+          <Table.GroupName>…</Table.GroupName>
+        </td>
+      </Table.Group>
+    </Table.Body>
+  </Table>
+</Table.Wrap>
 ```
 
 | 부위 | 요소 | 클래스 | 변형 prop | 설명 |
 | --- | --- | --- | --- | --- |
 | `<Table>` | `table` | `cherrie-table` | `density?: "compact" \| "comfortable"` · `fixed?: boolean` · `single?: boolean` · `stack?: boolean` | 가로로 넘치면 Table.Wrap 으로 감싼다 |
-| `<Table.Wrap>` | `div` | `cherrie-table-wrap` | `scroll?: boolean` · `stack?: boolean` | 가로로 넘치면 헤드리스 넘침 명세(overflow)가 data-overflow-start·end(세로 스크롤 상자는 bottom)를 단다. 바닐라에서는 00-core 의 넘침 감시가 단다 |
+| `<Table.Wrap>` | `div` | `cherrie-table-wrap` | `scroll?: boolean` · `stack?: boolean` | 가로로 넘치면 헤드리스 넘침 명세(overflow)가 data-overflow-start·end(세로 스크롤 상자는 bottom)를 단다. |
 | `<Table.Head>` | `thead` | 없음 | 없음 |  |
 | `<Table.Body>` | `tbody` | 없음 | 없음 |  |
 | `<Table.Row>` | `tr` | 없음 | `interactive?: boolean` |  |

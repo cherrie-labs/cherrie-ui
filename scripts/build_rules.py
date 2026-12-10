@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """규칙 요약 파일 dist/AGENTS.armatura.md 를 만든다. CLI(cherrie init·add)가 이 파일을 제품의 cherrie/AGENTS.cherrie.md 로 넣는다.
-저장소 안 파일 이름(AGENTS.armatura.md)은 dist 파일 이름을 바꾸는 작업이 함께 바꾼다. CLI 는 dist/AGENTS.cherrie.md 를 먼저 찾고 없으면 이 이름을 읽는다(cli/bundle.mjs 의 AGENTS_CANDIDATES).
 
 원천은 USING.md 와 docs/ 의 규칙 파일(docs/principles.md, docs/foundations/*.md)의 절이다(SOURCES). 옮기는 법은 둘이다.
   verbatim  절 본문을 그대로 옮긴다. USING.md 의 절 전부와 「간격 — 그릇이 정한다」(space.md)「상태 색」(color.md)

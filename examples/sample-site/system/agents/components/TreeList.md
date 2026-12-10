@@ -173,7 +173,7 @@ React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 
 
 ## React로 쓰기
 
-`cherrie/react`에서 가져온다(`TreeList`). 아래 코드는 부위가 놓이는 자리를 들여쓰기로 적은 부위 구조다. 부모가 정해지지 않은 부위는 맨 바깥 줄에 적었다. 내용과 `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 준다. 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 있는 한 덩어리이고, 부위가 놓이는 자리를 들여쓰기로 적었다. `…`에는 내용을 넣는다. 부위 컴포넌트가 없는 사이 요소는 HTML 요소(`<thead>`, `<tr>`)로 적었다. `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 주고, 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
 
 ```jsx
 import { TreeList } from "cherrie/react";
@@ -185,7 +185,9 @@ import { TreeList } from "cherrie/react";
         <TreeList.Caret>…</TreeList.Caret>
         <TreeList.Label>…</TreeList.Label>
       </TreeList.Row>
-      <TreeList.Group>…</TreeList.Group>
+      <TreeList.Group>
+        <li>…</li>
+      </TreeList.Group>
     </TreeList.Item>
   </TreeList.Root>
 </TreeList>
@@ -203,6 +205,7 @@ import { TreeList } from "cherrie/react";
 공급자(`<TreeList>`)는 DOM을 그리지 않고 상태를 쥔다.
 
 - 제어 값: `value` · `defaultValue` · `onValueChange`. 값 prop(`value`)을 주면 제어 모드이고, 사용자가 조작하면 요청만 온다(`onValueChange`).
+- 제어 값: `expanded` · `defaultExpanded` · `onExpandedChange`. 값 prop(`expanded`)을 주면 제어 모드이고, 사용자가 조작하면 요청만 온다(`onExpandedChange`).
 - 옵션: `checkable?: boolean`
 - 명령형 API: `expand()` · `select()`. 공급자 `apiRef`로 받거나 공급자 안에서 `TreeList.useApi()`로 읽는다.
 - 사건: 이 문서의 `cherrie-<이름>:<사건>` 사건은 공급자의 `on<사건>` prop으로 받는다(`cherrie-…:select` → `onSelect`).
