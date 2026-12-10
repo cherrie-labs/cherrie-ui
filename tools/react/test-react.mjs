@@ -136,6 +136,32 @@ try {
     }
   }
 
+  /* 2-1. 시간대·로캘이 다른 SSR 수화: 서버(이 Node)는 UTC, 브라우저는 UTC+14·en-US 로 띄운다.
+     같은 시간대의 개발 기기에서는 서버 그림과 브라우저 첫 그림이 같아 시각·시간대 의존 글자(오늘, 시간대 이름)가 숨는다.
+     그런 글자는 붙은 뒤($mount)에 채워야 수화가 어긋나지 않는다 */
+  if (want('compare') || want('ssr-tz')) {
+    const tz0 = process.env.TZ;
+    process.env.TZ = 'UTC';
+    const ctx = await browser.newContext({ timezoneId: 'Pacific/Kiritimati', locale: 'en-US' });
+    try {
+      for (const [component] of REACT_SCENARIOS) {
+        const page = await ctx.newPage();
+        const errs = [];
+        page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+        page.on('pageerror', e => errs.push(String(e)));
+        await page.goto(`${base}/components/${component}/react.html?ssr`);
+        await page.waitForSelector('html[data-react-ready]');
+        await page.waitForTimeout(200);
+        await page.close();
+        if (errs.length) fail(`${component}: 서버 UTC·브라우저 UTC+14 en-US 수화에서 콘솔 오류 ${errs.length}개\n      ${errs[0].split('\n')[0]}`);
+        else pass(`${component}: 서버와 브라우저의 시간대·로캘이 달라도 SSR 수화에 콘솔 오류 0개`);
+      }
+    } finally {
+      await ctx.close();
+      if (tz0 === undefined) delete process.env.TZ; else process.env.TZ = tz0;
+    }
+  }
+
   /* 3. 390px 어두운 테마 캡처 */
   for (const [component, scenario] of want('compare') ? REACT_SCENARIOS : []) {
     const r = await compare(component, shotOnly(scenario), { after: `/components/${component}/react.html`, ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: '-390-dark' });

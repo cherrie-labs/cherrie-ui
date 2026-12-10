@@ -4,7 +4,9 @@
      뿌리(data-cherrie="datetime-input") > 줄(data-cherrie-part="row") > [data-cherrie="date-input"] · [data-cherrie="time-input"], 그 뒤 시간대 줄(data-cherrie-part="tz")
    이 코어는 안쪽 코어를 부르지 않는다. 안쪽 칸이 숨은 값 칸에 내는 change 를 뿌리에서 듣고 합친다.
    안쪽 칸의 글자를 바꿀 때(시각 지우기, setValue)는 그 칸에 사용자가 친 것처럼 글자를 넣는다(효과 fill: input·change 를 낸다).
-   시간대 줄은 이 기기의 시간대를 Intl 로 읽어 한 줄로 보인다. 마크업에 없으면 도움말 앞(없으면 뿌리 끝)에 만든다. */
+   시간대 줄은 이 기기의 시간대를 Intl 로 읽어 한 줄로 보인다. 마크업에 없으면 도움말 앞(없으면 뿌리 끝)에 만든다.
+   시간대 이름은 붙은 뒤($mount)에 채운다. 서버(Node)와 브라우저는 시간대·로캘 자료가 달라 같은 시간대도 다른 글자로 쓰므로(협정 세계시(UTC+0)와 (UTC)),
+   서버 그림과 브라우저의 첫 그림은 이름 없이 같게 그린다(Calendar 의 오늘 표시와 같은 규칙). */
 
 import { createMachine, flag, ref, bundle, iconSlot, idFor } from "./machine.js";
 import * as U from "./date.js";
@@ -22,7 +24,7 @@ import { ERROR_PART, errorProps, errorChildren, ERROR_OWNER } from "./field-erro
  *   min: string, max: string, name: string, labelId: string, tzId: string, zone: string,
  *   date: string, time: string, timeText: boolean, value: string,
  *   error: string, errorMade: boolean, which: "" | "date" | "time", over: { min?: string, max?: string, timeMin?: string, timeMax?: string, timeStep?: string },
- *   attrs: Record<string, any>,
+ *   attrs: Record<string, any>, live: boolean,
  * }} DtState
  */
 
@@ -88,7 +90,9 @@ export function createDatetimeInput(init) {
     disabled: !!o.disabled, readOnly: !!o.readOnly, required: !!o.required, hour12: !!o.hour12, format: o.format === "long" ? "long" : "iso",
     min: String(o.min || ""), max: String(o.max || ""), name: String(o.name || ""), labelId: String(o.labelId || `${idBase}-l`), tzId: String(o.tzId || `${idBase}-tz`), zone: String(o.timezone || ""),
     date: v0 ? v0.date : String(o.dateValue || ""), time: v0 ? v0.time : String(o.timeValue || ""), timeText: false, value: "",
-    error: "", errorMade: false, which: "", over: {}, attrs: o
+    error: "", errorMade: false, which: "", over: {}, attrs: o,
+    // 붙기 전에는 시간대 이름을 쓰지 않는다(머리 주석)
+    live: false
   };
   base.timeText = !!base.time;
   const initial = { ...base, value: base.date && base.time && !problem(base, `${base.date}T${base.time}`) ? `${base.date}T${base.time}` : "" };
@@ -184,6 +188,8 @@ export function createDatetimeInput(init) {
       }
       case "set-state":
         return { ...s, .../** @type {Partial<DtState>} */ (e.patch) };
+      case "$mount":
+        return s.live ? s : { ...s, live: true };
       case "$options": {
         const n = /** @type {any} */ (e.options);
         const next = { ...s, disabled: !!n.disabled, readOnly: !!n.readOnly, required: !!n.required, labelId: String(n.labelId || s.labelId), zone: String(n.timezone || ""), attrs: n };
@@ -249,13 +255,14 @@ export function createDatetimeInput(init) {
   /** @param {DtState} s @param {string} part */
   function children(s, part) {
     if (part === "timeClear") return [iconSlot("x")];
-    if (part === "tz") return [{ ...TZ_ICON, attrs: { ...TZ_ICON.attrs, "data-cherrie-part": "tz-icon" } }, { tag: "span", key: "text", children: [`시간대: ${U.timeZoneLabel(s.zone || undefined)}`] }];
+    if (part === "tz") return [{ ...TZ_ICON, attrs: { ...TZ_ICON.attrs, "data-cherrie-part": "tz-icon" } }, { tag: "span", key: "text", children: [s.live ? `시간대: ${U.timeZoneLabel(s.zone || undefined)}` : ""] }];
     if (part === "error") return errorChildren(s.error);
     return undefined;
   }
 
   return createMachine({
     controls: datetimeInput.controls,
+    mount: true,
     initial,
     transition,
     props,
