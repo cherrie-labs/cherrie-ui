@@ -12,7 +12,7 @@ const FilterBarToggle = defineComponent({
   name: "FilterBarToggle",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Toggle, { ...attrs, class: cx("cherrie-btn", "cherrie-btn--secondary", "cherrie-btn--sm", "cherrie-filter-bar__sheet-toggle", attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Toggle, { ...attrs, class: cx("cherrie-btn", "cherrie-btn--secondary", "cherrie-btn--sm", "cherrie-filter-bar__sheet-toggle", attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 
@@ -20,7 +20,7 @@ const FilterBarSheet = defineComponent({
   name: "FilterBarSheet",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Sheet, { ...attrs, class: cx("cherrie-bottom-sheet", "cherrie-bottom-sheet--adaptive", "cherrie-filter-bar__sheet", attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Sheet, { ...attrs, class: cx("cherrie-bottom-sheet", "cherrie-bottom-sheet--adaptive", "cherrie-filter-bar__sheet", attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 
@@ -28,7 +28,7 @@ const FilterBarRoot = defineComponent({
   name: "FilterBarRoot",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Root, { "role": "group", ...attrs, class: cx("cherrie-filter-bar", attrs.class) }, { default: () => [h(H.Slot, { part: "toggle", rank: 1, render: FilterBarToggle }), ...((slots.default ? [h(H.Scope, { ranks: {"toggle":1} }, { default: () => slots.default ? slots.default() : [] })] : slots.default ? slots.default() : [])), h(FilterBarSheet)] });
+    return () => h(H.Root, { "role": "group", ...attrs, class: cx("cherrie-filter-bar", attrs.class) }, { default: () => [h(H.Slot, { part: "toggle", rank: 1, render: FilterBarToggle }), ...((slots.default ? [h(H.Scope, { ranks: {"toggle":1} }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] })] : slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [])), h(FilterBarSheet)] });
   }
 });
 
@@ -36,7 +36,7 @@ const FilterBarSearch = defineComponent({
   name: "FilterBarSearch",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => [h(H.Search, { ...attrs, class: cx("cherrie-input-wrap", "cherrie-filter-bar__search", attrs.class) }, { default: () => (slots.default ? [h(H.Scope, { ranks: {"toggle":0} }, { default: () => slots.default ? slots.default() : [] })] : slots.default ? slots.default() : []) }), h(H.Slot, { part: "toggle", rank: 0, render: FilterBarToggle })];
+    return () => [h(H.Search, { ...attrs, class: cx("cherrie-input-wrap", "cherrie-filter-bar__search", attrs.class) }, { default: () => (slots.default ? [h(H.Scope, { ranks: {"toggle":0} }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] })] : slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []) }), h(H.Slot, { part: "toggle", rank: 0, render: FilterBarToggle })];
   }
 });
 
@@ -44,7 +44,7 @@ const FilterBarGroup = defineComponent({
   name: "FilterBarGroup",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Group, { "role": "group", ...attrs, class: cx("cherrie-filter-bar__group", attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Group, { "role": "group", ...attrs, class: cx("cherrie-filter-bar__group", attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 
@@ -52,7 +52,7 @@ const FilterBarLabel = defineComponent({
   name: "FilterBarLabel",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h("span", { ...attrs, class: cx("cherrie-filter-bar__label", attrs.class) }, slots.default ? slots.default() : []);
+    return () => h("span", { ...attrs, class: cx("cherrie-filter-bar__label", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
   }
 });
 
@@ -60,7 +60,7 @@ const FilterBarSeparator = defineComponent({
   name: "FilterBarSeparator",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h("hr", { "aria-orientation": "vertical", ...attrs, class: cx("cherrie-filter-bar__sep", attrs.class) }, slots.default ? slots.default() : []);
+    return () => h("hr", { "aria-orientation": "vertical", ...attrs, class: cx("cherrie-filter-bar__sep", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
   }
 });
 
@@ -68,7 +68,7 @@ const FilterBarActions = defineComponent({
   name: "FilterBarActions",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h("div", { ...attrs, class: cx("cherrie-filter-bar__actions", attrs.class) }, slots.default ? slots.default() : []);
+    return () => h("div", { ...attrs, class: cx("cherrie-filter-bar__actions", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
   }
 });
 
@@ -76,7 +76,7 @@ const FilterBarActionLabel = defineComponent({
   name: "FilterBarActionLabel",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h("span", { ...attrs, class: cx("cherrie-filter-bar__action-label", attrs.class) }, slots.default ? slots.default() : []);
+    return () => h("span", { ...attrs, class: cx("cherrie-filter-bar__action-label", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
   }
 });
 
@@ -84,7 +84,7 @@ const FilterBarReset = defineComponent({
   name: "FilterBarReset",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Reset, { ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Reset, { ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 

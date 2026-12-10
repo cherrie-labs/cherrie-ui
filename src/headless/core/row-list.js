@@ -7,6 +7,10 @@ import { createMachine, ref, bundle } from "./machine.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {(e: MachineEvent) => void} Send */
+/** @typedef {{ rows: Array<{ key: string, id: string | null }> }} RowState */
 
 /** 행 안에서 스스로 눌리는 요소. 이 부위를 거쳐 온 누르기는 행을 열지 않는다 */
 const ACTIONS = "a[href], button, input, select, textarea, summary";
@@ -24,20 +28,22 @@ export const rowList = {
 
 /** @param {MachineInit} init */
 export function createRowList(init) {
-  /** @type {{ rows: Array<{ key: string, id: string | null }> }} */
+  /** @param {import("./contract").ItemData[]} list */
   const toRows = list => list.map(r => ({ key: r.key, id: /** @type {string | null} */ (r.dataKey ?? null) }));
+  /** @type {RowState} */
   const initial = { rows: toRows(init.items.row || []) };
 
-  /** 행 열쇠 → 앱이 단 data-key */
+  /** 행 열쇠 → 앱이 단 data-key @param {RowState} s @param {string} k */
   const keyOf = (s, k) => {
     const r = s.rows.find(x => x.key === k);
     return r ? r.id : null;
   };
 
+  /** @param {RowState} s @param {MachineEvent} e @param {Effect[]} fx @returns {RowState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "open":
-        fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:open`, detail: { key: keyOf(s, e.key), row: ref("row", e.key) } });
+        fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:open`, detail: { key: keyOf(s, /** @type {string} */ (e.key)), row: ref("row", /** @type {string} */ (e.key)) } });
         return s;
       case "$items":
         return e.part === "row" ? { ...s, rows: toRows(/** @type {any[]} */ (e.items)) } : s;
@@ -46,6 +52,7 @@ export function createRowList(init) {
     }
   }
 
+  /** @param {RowState} s @param {string} part @param {string | undefined} key @param {Send} send */
   function props(s, part, key, send) {
     if (part !== "row") return bundle();
     return bundle({}, {

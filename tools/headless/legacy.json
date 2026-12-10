@@ -1,0 +1,5 @@
+{
+  "tag": "legacy-0.1-baseline",
+  "commit": "9110ad4567971f7994d92d45b25ed672d6084446",
+  "paths": ["components", "tokens.css", "examples/sample-site/shared/images.js"]
+}

@@ -5,56 +5,80 @@ import { cx } from "./shared.js";
 const h = React.createElement;
 
 /** Timeline 자신(ol) */
-const TimelineRoot = React.forwardRef(function TimelineRoot({ as, className, children, ...props }, ref) {
+const TimelineRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TimelineRoot({ as, className, children, ...props }, ref) {
   const tag = as || "ol";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-timeline", className) }, children);
 });
 TimelineRoot.displayName = "Timeline";
 
 /** 부위(li) */
-const TimelineItem = React.forwardRef(function TimelineItem({ as, className, children, tone, ...props }, ref) {
+const TimelineItem = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { tone?: "info" | "success" | "warning" | "danger" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TimelineItem({ as, className, children, tone, ...props }, ref) {
   const tag = as || "li";
-  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-timeline__item", {"info":"cherrie-timeline__item--info","success":"cherrie-timeline__item--success","warning":"cherrie-timeline__item--warning","danger":"cherrie-timeline__item--danger"}[tone], className) }, children);
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-timeline__item", {"info":"cherrie-timeline__item--info","success":"cherrie-timeline__item--success","warning":"cherrie-timeline__item--warning","danger":"cherrie-timeline__item--danger"}[/** @type {NonNullable<typeof tone>} */ (tone)], className) }, children);
 });
 TimelineItem.displayName = "Timeline.Item";
 
 /** 부위(span) */
-const TimelineDot = React.forwardRef(function TimelineDot({ as, className, children, ...props }, ref) {
+const TimelineDot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TimelineDot({ as, className, children, ...props }, ref) {
   const tag = as || "span";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-timeline__dot", className) }, children);
 });
 TimelineDot.displayName = "Timeline.Dot";
 
 /** 부위(div) */
-const TimelineBody = React.forwardRef(function TimelineBody({ as, className, children, ...props }, ref) {
+const TimelineBody = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TimelineBody({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-timeline__body", className) }, children);
 });
 TimelineBody.displayName = "Timeline.Body";
 
 /** 부위(time) */
-const TimelineTime = React.forwardRef(function TimelineTime({ as, className, children, ...props }, ref) {
+const TimelineTime = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TimelineTime({ as, className, children, ...props }, ref) {
   const tag = as || "time";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-timeline__time", className) }, children);
 });
 TimelineTime.displayName = "Timeline.Time";
 
 /** 부위(p) */
-const TimelineTitle = React.forwardRef(function TimelineTitle({ as, className, children, ...props }, ref) {
+const TimelineTitle = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TimelineTitle({ as, className, children, ...props }, ref) {
   const tag = as || "p";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-timeline__title", className) }, children);
 });
 TimelineTitle.displayName = "Timeline.Title";
 
 /** 부위(p) */
-const TimelineDescription = React.forwardRef(function TimelineDescription({ as, className, children, ...props }, ref) {
+const TimelineDescription = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TimelineDescription({ as, className, children, ...props }, ref) {
   const tag = as || "p";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-timeline__desc", className) }, children);
 });
 TimelineDescription.displayName = "Timeline.Description";
 
 /** 부위(span) */
-const TimelineWho = React.forwardRef(function TimelineWho({ as, className, children, ...props }, ref) {
+const TimelineWho = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TimelineWho({ as, className, children, ...props }, ref) {
   const tag = as || "span";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-timeline__who", className) }, children);
 });

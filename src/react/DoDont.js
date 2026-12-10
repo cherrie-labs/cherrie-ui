@@ -5,56 +5,80 @@ import { cx } from "./shared.js";
 const h = React.createElement;
 
 /** DoDont 자신(div). 목록으로 쓰면 as="ul" */
-const DoDontRoot = React.forwardRef(function DoDontRoot({ as, className, children, ...props }, ref) {
+const DoDontRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DoDontRoot({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-do-dont", className) }, children);
 });
 DoDontRoot.displayName = "DoDont";
 
 /** 부위(figure). --do 는 표시 클래스(CSS 규칙 없음, 기본이 하기) */
-const DoDontItem = React.forwardRef(function DoDontItem({ as, className, children, verdict, ...props }, ref) {
+const DoDontItem = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { verdict?: "do" | "dont" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DoDontItem({ as, className, children, verdict, ...props }, ref) {
   const tag = as || "figure";
-  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-do-dont__item", {"do":"cherrie-do-dont__item--do","dont":"cherrie-do-dont__item--dont"}[verdict], className) }, children);
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-do-dont__item", {"do":"cherrie-do-dont__item--do","dont":"cherrie-do-dont__item--dont"}[/** @type {NonNullable<typeof verdict>} */ (verdict)], className) }, children);
 });
 DoDontItem.displayName = "DoDont.Item";
 
 /** 부위(div) */
-const DoDontExample = React.forwardRef(function DoDontExample({ as, className, children, ...props }, ref) {
+const DoDontExample = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DoDontExample({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-do-dont__example", className) }, children);
 });
 DoDontExample.displayName = "DoDont.Example";
 
 /** 부위(figcaption) */
-const DoDontBody = React.forwardRef(function DoDontBody({ as, className, children, ...props }, ref) {
+const DoDontBody = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DoDontBody({ as, className, children, ...props }, ref) {
   const tag = as || "figcaption";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-do-dont__body", className) }, children);
 });
 DoDontBody.displayName = "DoDont.Body";
 
 /** 부위(p) */
-const DoDontVerdict = React.forwardRef(function DoDontVerdict({ as, className, children, ...props }, ref) {
+const DoDontVerdict = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DoDontVerdict({ as, className, children, ...props }, ref) {
   const tag = as || "p";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-do-dont__verdict", className) }, children);
 });
 DoDontVerdict.displayName = "DoDont.Verdict";
 
 /** 부위(p) */
-const DoDontText = React.forwardRef(function DoDontText({ as, className, children, ...props }, ref) {
+const DoDontText = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DoDontText({ as, className, children, ...props }, ref) {
   const tag = as || "p";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-do-dont__text", className) }, children);
 });
 DoDontText.displayName = "DoDont.Text";
 
 /** 부위(ul) */
-const DoDontList = React.forwardRef(function DoDontList({ as, className, children, ...props }, ref) {
+const DoDontList = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DoDontList({ as, className, children, ...props }, ref) {
   const tag = as || "ul";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-do-dont__list", className) }, children);
 });
 DoDontList.displayName = "DoDont.List";
 
 /** 부위(p) */
-const DoDontContext = React.forwardRef(function DoDontContext({ as, className, children, ...props }, ref) {
+const DoDontContext = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DoDontContext({ as, className, children, ...props }, ref) {
   const tag = as || "p";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-do-dont__context", className) }, children);
 });

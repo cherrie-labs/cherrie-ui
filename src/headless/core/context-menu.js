@@ -9,6 +9,11 @@ import { ITEM_ROLES, ITEM_READ, toItem, pickItem, itemAttrs } from "./menu.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").PropBundle} PropBundle */
+/** @typedef {import("./contract").ReadSpec} ReadSpec */
+/** @typedef {(e: MachineEvent) => void} Send */
 
 const LONG_PRESS = 500, MOVE_SLOP = 10, FRESH_MS = 400;
 
@@ -30,7 +35,7 @@ export const contextMenu = {
       within: "content",
       many: true,
       read: {
-        ...ITEM_READ,
+        .../** @type {Record<string, ReadSpec>} */ (ITEM_READ),
         sub: { attr: "aria-haspopup", equals: "menu" },
         controls: { attr: "aria-controls" },
         menu: { ancestor: "[role=menu]", attr: "id" }
@@ -84,16 +89,18 @@ export function createContextMenu(init) {
     suppressClick: false
   };
 
-  const targetRef = s => (s.targetKey ? ref("target", s.targetKey) : ref("root"));
+  const targetRef = /** @param {CtxState} s */ s => (s.targetKey ? ref("target", s.targetKey) : ref("root"));
   /** 이 메뉴(id)의 고를 수 있는 항목 */
-  const itemsOf = (s, menuId) => s.items.filter(it => it.menu === menuId && !it.disabled);
+  const itemsOf = /** @param {CtxState} s @param {string} menuId */ (s, menuId) => s.items.filter(it => it.menu === menuId && !it.disabled);
 
+  /** @param {CtxState} s @param {string} menuId @param {number} i @param {Effect[]} fx */
   function focusAt(s, menuId, i, fx) {
     const list = itemsOf(s, menuId);
     if (!list.length) return;
     fx.push({ type: "focus", target: ref("item", list[(i + list.length) % list.length].key) });
   }
 
+  /** @param {CtxState} s @param {CtxItem} it @param {boolean} focusFirst @param {Effect[]} fx @returns {CtxState} */
   function showSub(s, it, focusFirst, fx) {
     const found = s.subs.find(x => x.id === it.controls);
     if (!found) return s;
@@ -109,6 +116,7 @@ export function createContextMenu(init) {
     return next;
   }
 
+  /** @param {CtxState} s @param {boolean} returnFocus @param {Effect[]} fx @returns {CtxState} */
   function hideSub(s, returnFocus, fx) {
     if (!s.sub) return s;
     const was = s.sub;
@@ -120,6 +128,7 @@ export function createContextMenu(init) {
     return { ...s, sub: null, subClosing: was.id };
   }
 
+  /** @param {CtxState} s @param {{ x?: number, y?: number, target?: string | null, keyboard: boolean }} o @param {Effect[]} fx @returns {CtxState} */
   function openAt(s, o, fx) {
     const wasOpen = s.open;
     let next = { ...s, open: true, targetKey: o.target || null, emitOpen: true, fresh: true };
@@ -143,6 +152,7 @@ export function createContextMenu(init) {
     return next;
   }
 
+  /** @param {CtxState} s @param {boolean} returnFocus @param {Effect[]} fx @returns {CtxState} */
   function close(s, returnFocus, fx) {
     if (!s.open) return s;
     let next = hideSub(s, false, fx);
@@ -155,18 +165,18 @@ export function createContextMenu(init) {
     return next;
   }
 
-  /** @param {CtxState} s */
+  /** @param {CtxState} s @param {MachineEvent} e @param {Effect[]} fx @returns {CtxState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "context": {
         // 길게 누르기·키보드가 방금 연 뒤 따라온 contextmenu 는 버린다
         if (s.open && s.fresh) return s;
-        return openAt(s, { x: e.x, y: e.y, target: e.target, keyboard: !!e.keyboard }, fx);
+        return openAt(s, { x: /** @type {number} */ (e.x), y: /** @type {number} */ (e.y), target: /** @type {string | null} */ (e.target), keyboard: !!e.keyboard }, fx);
       }
       case "open-key":
-        return openAt(s, { target: e.target, keyboard: true }, fx);
+        return openAt(s, { target: /** @type {string | null} */ (e.target), keyboard: true }, fx);
       case "open-at":
-        return openAt(s, { x: e.x, y: e.y, target: e.target || null, keyboard: false }, fx);
+        return openAt(s, { x: /** @type {number} */ (e.x), y: /** @type {number} */ (e.y), target: /** @type {string | null} */ (e.target || null), keyboard: false }, fx);
       case "placed": {
         const next = { ...s, flipX: !!e.flipX, flipY: !!e.flipY, emitOpen: false };
         if (s.emitOpen) fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:open`, detail: { target: targetRef(s), x: e.x, y: e.y } });
@@ -255,7 +265,7 @@ export function createContextMenu(init) {
     }
   }
 
-  /** @param {CtxState} s */
+  /** @param {CtxState} s @param {string} part @param {string | undefined} key @param {Send} send @returns {PropBundle | null} */
   function props(s, part, key, send) {
     switch (part) {
       case "root":

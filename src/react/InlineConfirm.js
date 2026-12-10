@@ -10,54 +10,81 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "InlineConfirm" });
 
 /** 헤드리스 부위 error. 헤드리스가 만드는 실패 문장(role=alert) */
-const InlineConfirmError = React.forwardRef(function InlineConfirmError({ className, children, ...props }, ref) {
+const InlineConfirmError = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function InlineConfirmError({ className, children, ...props }, ref) {
   return h(H.Error, { ...props, ref, className: cx("cherrie-inline-confirm__error", className) }, children);
 });
 InlineConfirmError.displayName = "InlineConfirm.Error";
 
 /** 헤드리스 부위 root */
-const InlineConfirmRoot = React.forwardRef(function InlineConfirmRoot({ className, children, ...props }, ref) {
+const InlineConfirmRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function InlineConfirmRoot({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-inline-confirm", className) }, children);
 });
 InlineConfirmRoot.displayName = "InlineConfirm.Root";
 
 /** 헤드리스 부위 start. 처음 보이는 단추. 모양은 Button 을 작성자가 고른다 */
-const InlineConfirmTrigger = React.forwardRef(function InlineConfirmTrigger({ className, children, ...props }, ref) {
+const InlineConfirmTrigger = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function InlineConfirmTrigger({ className, children, ...props }, ref) {
   return h(H.Start, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 InlineConfirmTrigger.displayName = "InlineConfirm.Trigger";
 
 /** 헤드리스 부위 box */
-const InlineConfirmContent = React.forwardRef(function InlineConfirmContent({ className, children, ...props }, ref) {
+const InlineConfirmContent = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function InlineConfirmContent({ className, children, ...props }, ref) {
   return h(H.Box, { "role": "group", ...props, ref, className: cx("cherrie-inline-confirm__box", className) }, children == null ? children : h(H.Scope, { ranks: {"error":1} }, children), h(H.Slot, { part: "error", rank: 1, render: InlineConfirmError }));
 });
 InlineConfirmContent.displayName = "InlineConfirm.Content";
 
 /** 디자인만의 부위(p) */
-const InlineConfirmText = React.forwardRef(function InlineConfirmText({ as, className, children, ...props }, ref) {
+const InlineConfirmText = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function InlineConfirmText({ as, className, children, ...props }, ref) {
   return h(as || "p", { ...((as || "p") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-inline-confirm__text", className) }, children);
 });
 InlineConfirmText.displayName = "InlineConfirm.Text";
 
 /** 디자인만의 부위(div) */
-const InlineConfirmActions = React.forwardRef(function InlineConfirmActions({ as, className, children, ...props }, ref) {
+const InlineConfirmActions = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function InlineConfirmActions({ as, className, children, ...props }, ref) {
   return h(React.Fragment, null, h(H.Slot, { part: "error", rank: 0, render: InlineConfirmError }), h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-inline-confirm__actions", className) }, children == null ? children : h(H.Scope, { ranks: {"error":0} }, children)));
 });
 InlineConfirmActions.displayName = "InlineConfirm.Actions";
 
 /** 헤드리스 부위 confirm. 되돌릴 수 없는 일을 하는 단추. 모양은 Button(위험)을 작성자가 고른다 */
-const InlineConfirmConfirm = React.forwardRef(function InlineConfirmConfirm({ className, children, ...props }, ref) {
+const InlineConfirmConfirm = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function InlineConfirmConfirm({ className, children, ...props }, ref) {
   return h(H.Confirm, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 InlineConfirmConfirm.displayName = "InlineConfirm.Confirm";
 
 /** 헤드리스 부위 cancel. 모양은 Button(글자)을 작성자가 고른다 */
-const InlineConfirmCancel = React.forwardRef(function InlineConfirmCancel({ className, children, ...props }, ref) {
+const InlineConfirmCancel = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function InlineConfirmCancel({ className, children, ...props }, ref) {
   return h(H.Cancel, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 InlineConfirmCancel.displayName = "InlineConfirm.Cancel";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(async, busyLabel, idleLabel)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(async, busyLabel, idleLabel)·제어 값(없음)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function InlineConfirm(props) {
   return h(H, props);
 }

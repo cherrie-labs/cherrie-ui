@@ -5,11 +5,11 @@ import { cx } from "./shared.js";
 const KbdRoot = defineComponent({
   name: "Kbd",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined }, size: { type: [Boolean, String, Number], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined }, size: { type: /** @type {import("vue").PropType<"sm" | "lg">} */ ([Boolean, String, Number]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "kbd";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-kbd", {"sm":"cherrie-kbd--sm","lg":"cherrie-kbd--lg"}[props.size], attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-kbd", {"sm":"cherrie-kbd--sm","lg":"cherrie-kbd--lg"}[/** @type {NonNullable<typeof props.size>} */ (props.size)], attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -17,11 +17,11 @@ const KbdRoot = defineComponent({
 const KbdCombo = defineComponent({
   name: "KbdCombo",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "span";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-kbd-combo", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-kbd-combo", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -29,11 +29,11 @@ const KbdCombo = defineComponent({
 const KbdSeparator = defineComponent({
   name: "KbdSeparator",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "span";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...{ "aria-hidden": "true" }, ...attrs, class: cx("cherrie-kbd-combo__sep", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...{ "aria-hidden": "true" }, ...attrs, class: cx("cherrie-kbd-combo__sep", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });

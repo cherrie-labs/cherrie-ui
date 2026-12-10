@@ -10,78 +10,117 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "MultiSelect" });
 
 /** 헤드리스 부위 tagList. 헤드리스가 입력 칸 앞에 만드는 태그 줄(display: contents) */
-const MultiSelectTagList = React.forwardRef(function MultiSelectTagList({ className, children, ...props }, ref) {
+const MultiSelectTagList = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MultiSelectTagList({ className, children, ...props }, ref) {
   return h(H.TagList, { ...props, ref, className: cx(className) }, children);
 });
 MultiSelectTagList.displayName = "MultiSelect.TagList";
 
 /** 헤드리스 부위 clear */
-const MultiSelectClear = React.forwardRef(function MultiSelectClear({ className, children, ...props }, ref) {
+const MultiSelectClear = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MultiSelectClear({ className, children, ...props }, ref) {
   return h(H.Clear, { ...props, ref, className: cx("cherrie-multi-select__clear", className) }, children);
 });
 MultiSelectClear.displayName = "MultiSelect.Clear";
 
 /** 헤드리스 부위 toggle */
-const MultiSelectTrigger = React.forwardRef(function MultiSelectTrigger({ className, children, ...props }, ref) {
+const MultiSelectTrigger = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MultiSelectTrigger({ className, children, ...props }, ref) {
   return h(H.Toggle, { ...props, ref, className: cx("cherrie-multi-select__toggle", className) }, children);
 });
 MultiSelectTrigger.displayName = "MultiSelect.Trigger";
 
 /** 헤드리스 부위 values. 헤드리스가 만드는 폼 값 칸 묶음(고른 값마다 숨은 칸 하나) */
-const MultiSelectHiddenInputs = React.forwardRef(function MultiSelectHiddenInputs({ className, children, ...props }, ref) {
+const MultiSelectHiddenInputs = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MultiSelectHiddenInputs({ className, children, ...props }, ref) {
   return h(H.Values, { ...props, ref, className: cx(className) }, children);
 });
 MultiSelectHiddenInputs.displayName = "MultiSelect.HiddenInputs";
 
 /** 헤드리스 부위 listbox */
-const MultiSelectListbox = React.forwardRef(function MultiSelectListbox({ className, children, ...props }, ref) {
+const MultiSelectListbox = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MultiSelectListbox({ className, children, ...props }, ref) {
   return h(H.Listbox, { ...props, ref, className: cx("cherrie-listbox", className) }, children);
 });
 MultiSelectListbox.displayName = "MultiSelect.Listbox";
 
 /** 헤드리스 부위 live. 고르기·지우기를 읽어 주는 알림 칸. 화면에서 숨긴 모양은 헤드리스가 준다 */
-const MultiSelectLive = React.forwardRef(function MultiSelectLive({ className, children, ...props }, ref) {
+const MultiSelectLive = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MultiSelectLive({ className, children, ...props }, ref) {
   return h(H.Live, { ...props, ref, className: cx(className) }, children);
 });
 MultiSelectLive.displayName = "MultiSelect.Live";
 
 /** 헤드리스 부위 root */
-const MultiSelectField = React.forwardRef(function MultiSelectField({ className, children, ...props }, ref) {
+const MultiSelectField = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MultiSelectField({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-multi-select", className) }, children, h(MultiSelectHiddenInputs), h(MultiSelectListbox), h(MultiSelectLive));
 });
 MultiSelectField.displayName = "MultiSelect.Field";
 
 /** 디자인만의 부위(div) */
-const MultiSelectInputGroup = React.forwardRef(function MultiSelectInputGroup({ as, className, children, ...props }, ref) {
+const MultiSelectInputGroup = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MultiSelectInputGroup({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-multi-select__control", className) }, children == null ? children : h(H.Scope, { ranks: {"clear":0,"toggle":0} }, children), h(H.Slot, { part: "clear", rank: 0, render: MultiSelectClear }), h(H.Slot, { part: "toggle", rank: 0, render: MultiSelectTrigger }));
 });
 MultiSelectInputGroup.displayName = "MultiSelect.InputGroup";
 
 /** 디자인만의 부위(div). 태그 줄과 입력 칸을 한 줄에 흘리는 상자 */
-const MultiSelectTags = React.forwardRef(function MultiSelectTags({ as, className, children, ...props }, ref) {
+const MultiSelectTags = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MultiSelectTags({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-multi-select__tags", className) }, children);
 });
 MultiSelectTags.displayName = "MultiSelect.Tags";
 
 /** 헤드리스 부위 input. 자리 글자는 공급자 placeholder 로 준다. 고른 것이 있으면 헤드리스가 비운다(입력 칸에 직접 준 값은 작성자 값이라 비우지 않는다) */
-const MultiSelectInput = React.forwardRef(function MultiSelectInput({ className, children, ...props }, ref) {
+const MultiSelectInput = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MultiSelectInput({ className, children, ...props }, ref) {
   return h(React.Fragment, null, h(MultiSelectTagList), h(H.Input, { "type": "text", ...props, ref, className: cx("cherrie-multi-select__input", className) }, children == null ? children : h(H.Scope, { ranks: {"clear":1,"toggle":1} }, children)), h(H.Slot, { part: "clear", rank: 1, render: MultiSelectClear }), h(H.Slot, { part: "toggle", rank: 1, render: MultiSelectTrigger }));
 });
 MultiSelectInput.displayName = "MultiSelect.Input";
 
 /** 헤드리스 부위 source */
-const MultiSelectSource = React.forwardRef(function MultiSelectSource({ className, children, ...props }, ref) {
+const MultiSelectSource = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MultiSelectSource({ className, children, ...props }, ref) {
   return h(H.Source, { "hidden": true, "multiple": true, ...props, ref, className: cx("cherrie-multi-select__source", className) }, children);
 });
 MultiSelectSource.displayName = "MultiSelect.Source";
 
 /** 헤드리스 부위 sourceOption */
-const MultiSelectOption = React.forwardRef(function MultiSelectOption({ className, children, ...props }, ref) {
+const MultiSelectOption = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function MultiSelectOption({ className, children, ...props }, ref) {
   return h(H.SourceOption, { ...props, ref, className: cx(className) }, children);
 });
 MultiSelectOption.displayName = "MultiSelect.Option";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(disabled, readOnly, invalid, name, placeholder, maxVisible, max, emptyText)·제어 값(value)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(disabled, readOnly, invalid, name, placeholder, maxVisible, max, emptyText)·제어 값(value)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function MultiSelect(props) {
   return h(H, props);
 }

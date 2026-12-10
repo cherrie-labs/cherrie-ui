@@ -11,6 +11,10 @@ import { sameValue, normalizeList, askedOr } from "./values.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").EventInfo} EventInfo */
+/** @typedef {(e: MachineEvent) => void} Send */
 
 /**
  * @typedef {{ key: string, depth: number, branch: boolean, expanded: boolean, selected: boolean,
@@ -20,7 +24,7 @@ import { sameValue, normalizeList, askedOr } from "./values.js";
 
 const TYPE_MS = 700;
 
-/** 고른 항목의 값(단일 선택 나무. 없으면 null) */
+/** 고른 항목의 값(단일 선택 나무. 없으면 null) @param {TreeState} s */
 const selectedValue = s => {
   const it = s.checking ? null : s.items.find(x => x.selected);
   return it ? it.value : null;
@@ -29,15 +33,16 @@ const selectedValue = s => {
 const expandedValues = s => s.items.filter(x => x.branch && x.expanded && x.value !== null).map(x => /** @type {string} */ (x.value));
 /** 펼칠 수 있는 가지 가운데 want 에 든 것(문서 차례) @param {TreeState} s @param {Set<string>} want @returns {string[]} */
 const branchesIn = (s, want) => s.items.filter(x => x.branch && x.value !== null && want.has(x.value)).map(x => /** @type {string} */ (x.value));
-/** 제어 expanded: 부모가 준 값(askedExpanded)과 뜻이 같으면(차례가 다르거나 없는 값이 섞여도) 그 값 그대로 */
+/** 제어 expanded: 부모가 준 값(askedExpanded)과 뜻이 같으면(차례가 다르거나 없는 값이 섞여도) 그 값 그대로 @param {TreeState} s */
 const controlledExpanded = s => askedOr(expandedValues(s), s.askedExpanded || null, asked => branchesIn(s, new Set(asked)));
+/** @param {Effect[]} fx @param {string} name */
 const dropEmit = (fx, name) => fx.filter(f => !(f.type === "emit" && f.name.endsWith(`:${name}`)));
 
 /**
  * 제어 값. value 는 단일 선택 나무에서 고른 항목의 data-value(없으면 null, 체크 나무는 늘 null),
  * expanded 는 펼친 가지 항목의 data-value 목록(문서 차례). 바깥이 제어하는 동안 사용자 조작은 요청만 하고
  * 초점 이동은 남긴다(keep). 접기가 막히면 자손의 초점을 부모로 올리지 않는다
- * @type {Record<string, import("./contract").ControlSpec>}
+ * @type {Record<string, import("./contract").ControlSpec<TreeState>>}
  */
 const CONTROLS = {
   value: {
@@ -111,19 +116,21 @@ function toItem(raw) {
 
 /* ── 나무 모양: 문서 차례와 깊이에서 ── */
 
-/** i 번째 항목의 부모 번호(없으면 -1) */
+/** i 번째 항목의 부모 번호(없으면 -1) @param {TreeItem[]} items @param {number} i @returns {number} */
 function parentOf(items, i) {
   for (let j = i - 1; j >= 0; j--) if (items[j].depth === items[i].depth - 1) return j;
   return -1;
 }
-/** i 번째 항목의 자손 번호들 */
+/** i 번째 항목의 자손 번호들 @param {TreeItem[]} items @param {number} i @returns {number[]} */
 function descendants(items, i) {
+  /** @type {number[]} */
   const out = [];
   for (let j = i + 1; j < items.length && items[j].depth > items[i].depth; j++) out.push(j);
   return out;
 }
-/** 보이는 항목(조상이 모두 펼쳐진 것) */
+/** 보이는 항목(조상이 모두 펼쳐진 것) @param {TreeItem[]} items @returns {TreeItem[]} */
 function visible(items) {
+  /** @type {TreeItem[]} */
   const out = [];
   let hideBelow = Infinity;
   items.forEach(it => {
@@ -135,7 +142,7 @@ function visible(items) {
   return out;
 }
 
-/** 체크 트리: 부모의 상태를 자식들로 다시 셈한다(깊은 것부터) */
+/** 체크 트리: 부모의 상태를 자식들로 다시 셈한다(깊은 것부터) @param {TreeItem[]} items @returns {TreeItem[]} */
 function reconcile(items) {
   const next = items.slice();
   for (let i = next.length - 1; i >= 0; i--) {
@@ -152,6 +159,7 @@ function reconcile(items) {
 export function createTreeList(init) {
   const checking = !!init.options.checkable;
 
+  /** @param {import("./contract").ItemData[]} raw @returns {TreeItem[]} */
   const build = raw => {
     const items = raw.map(toItem);
     return checking ? reconcile(items) : items;
@@ -160,7 +168,7 @@ export function createTreeList(init) {
   /** @type {TreeState} */
   const initial = { checking, items: build(init.items.item || []), groups: (init.items.group || []).map(g => g.key), tabKey: null, focusedKey: null, typed: "" };
 
-  /** Tab 진입점: 정해 둔 항목이 보이면 그것, 아니면 보이는 고른(체크한) 항목, 없으면 보이는 첫 항목 */
+  /** Tab 진입점: 정해 둔 항목이 보이면 그것, 아니면 보이는 고른(체크한) 항목, 없으면 보이는 첫 항목 @param {TreeState} s @returns {string | null} */
   function entry(s) {
     const vis = visible(s.items);
     if (vis.some(it => it.key === s.tabKey)) return s.tabKey;
@@ -168,19 +176,21 @@ export function createTreeList(init) {
     return (sel || vis[0] || { key: null }).key;
   }
 
-  /** 가지 항목 번호 → 짝 group 열쇠 */
+  /** 가지 항목 번호 → 짝 group 열쇠 @param {TreeState} s @param {string} key */
   function groupOf(s, key) {
     const branches = s.items.filter(it => it.branch);
     const g = branches.findIndex(it => it.key === key);
     return g >= 0 ? s.groups[g] || null : null;
   }
 
+  /** @param {TreeState} s @param {string | null} key @param {Effect[]} fx @returns {TreeState} */
   function focusTo(s, key, fx) {
     if (!key) return s;
     fx.push({ type: "focus", target: ref("item", key) });
     return s.tabKey === key ? s : { ...s, tabKey: key };
   }
 
+  /** @param {TreeState} s @param {string} name @param {string} key @param {Effect[]} fx */
   function emit(s, name, key, fx) {
     const it = s.items.find(x => x.key === key);
     if (!it) return;
@@ -190,6 +200,7 @@ export function createTreeList(init) {
     });
   }
 
+  /** @param {TreeState} s @param {string} key @param {boolean} open @param {Effect[]} fx @returns {TreeState} */
   function expand(s, key, open, fx) {
     const i = s.items.findIndex(x => x.key === key);
     const it = s.items[i];
@@ -207,9 +218,11 @@ export function createTreeList(init) {
     return next;
   }
 
+  /** @param {TreeState} s @param {string} key @param {Effect[]} fx @returns {TreeState} */
   function choose(s, key, fx) {
     const i = s.items.findIndex(x => x.key === key);
     if (i < 0) return s;
+    /** @type {TreeItem[]} */
     let items;
     if (s.checking) {
       const state = s.items[i].checked !== "true" ? "true" : "false";
@@ -223,7 +236,7 @@ export function createTreeList(init) {
     return next;
   }
 
-  /** @param {TreeState} s */
+  /** @param {TreeState} s @param {MachineEvent} e @param {Effect[]} fx @returns {TreeState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "click": {
@@ -298,10 +311,10 @@ export function createTreeList(init) {
     }
   }
 
-  /** 이 항목 자신의 사건인가: 대상에서 듣개까지 만난 항목이 자기 하나이고 자식 묶음을 거치지 않았다 */
+  /** 이 항목 자신의 사건인가: 대상에서 듣개까지 만난 항목이 자기 하나이고 자식 묶음을 거치지 않았다 @param {EventInfo} info */
   const own = info => info.targetParts.filter(p => p === "item").length === 1 && !info.targetParts.includes("group");
 
-  /** @param {TreeState} s */
+  /** @param {TreeState} s @param {string} part @param {string | undefined} key @param {Send} send */
   function props(s, part, key, send) {
     if (part === "root") return bundle({ role: "tree", "aria-multiselectable": s.checking ? "true" : undefined });
     if (part === "group") {

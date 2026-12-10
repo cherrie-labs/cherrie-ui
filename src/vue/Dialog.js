@@ -12,7 +12,7 @@ const DialogBack = defineComponent({
   name: "DialogBack",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Back, { ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Back, { ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 
@@ -20,7 +20,7 @@ const DialogTrigger = defineComponent({
   name: "DialogTrigger",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Opener, { "type": "button", ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Opener, { "type": "button", ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 
@@ -28,16 +28,16 @@ const DialogOverlay = defineComponent({
   name: "DialogOverlay",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Root, { ...attrs, class: cx("cherrie-overlay", attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Root, { ...attrs, class: cx("cherrie-overlay", attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 
 const DialogContent = defineComponent({
   name: "DialogContent",
   inheritAttrs: false,
-  props: { size: { type: [String, Boolean], default: undefined } },
+  props: { size: { type: /** @type {import("vue").PropType<"lg" | "full">} */ ([String, Boolean]), default: undefined } },
   setup(props, { attrs, slots }) {
-    return () => h(H.Panel, { ...attrs, class: cx("cherrie-dialog", {"lg":"cherrie-dialog--lg","full":"cherrie-dialog--full"}[props.size], attrs.class) }, { default: () => [h(H.Slot, { part: "back", rank: 1, render: DialogBack }), ...((slots.default ? [h(H.Scope, { ranks: {"back":1} }, { default: () => slots.default ? slots.default() : [] })] : slots.default ? slots.default() : []))] });
+    return () => h(H.Panel, { ...attrs, class: cx("cherrie-dialog", {"lg":"cherrie-dialog--lg","full":"cherrie-dialog--full"}[/** @type {NonNullable<typeof props.size>} */ (props.size)], attrs.class) }, { default: () => [h(H.Slot, { part: "back", rank: 1, render: DialogBack }), ...((slots.default ? [h(H.Scope, { ranks: {"back":1} }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] })] : slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []))] });
   }
 });
 
@@ -45,7 +45,7 @@ const DialogHeader = defineComponent({
   name: "DialogHeader",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Head, { ...attrs, class: cx("cherrie-dialog__head", attrs.class) }, { default: () => [h(H.Slot, { part: "back", rank: 0, render: DialogBack }), ...((slots.default ? [h(H.Scope, { ranks: {"back":0} }, { default: () => slots.default ? slots.default() : [] })] : slots.default ? slots.default() : []))] });
+    return () => h(H.Head, { ...attrs, class: cx("cherrie-dialog__head", attrs.class) }, { default: () => [h(H.Slot, { part: "back", rank: 0, render: DialogBack }), ...((slots.default ? [h(H.Scope, { ranks: {"back":0} }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] })] : slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []))] });
   }
 });
 
@@ -53,7 +53,7 @@ const DialogTitle = defineComponent({
   name: "DialogTitle",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Title, { ...attrs, class: cx("cherrie-dialog__title", attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Title, { ...attrs, class: cx("cherrie-dialog__title", attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 
@@ -61,7 +61,7 @@ const DialogTools = defineComponent({
   name: "DialogTools",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h("div", { ...attrs, class: cx("cherrie-dialog__tools", attrs.class) }, slots.default ? slots.default() : []);
+    return () => h("div", { ...attrs, class: cx("cherrie-dialog__tools", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
   }
 });
 
@@ -69,7 +69,7 @@ const DialogCloseIcon = defineComponent({
   name: "DialogCloseIcon",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Close, { "type": "button", "aria-label": "닫기", ...attrs, class: cx("cherrie-dialog__close", attrs.class) }, { default: () => slots.default ? slots.default() : [icon("x")] });
+    return () => h(H.Close, { "type": "button", "aria-label": "닫기", ...attrs, class: cx("cherrie-dialog__close", attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [icon("x")] });
   }
 });
 
@@ -77,7 +77,7 @@ const DialogBody = defineComponent({
   name: "DialogBody",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Body, { ...attrs, class: cx("cherrie-dialog__body", attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Body, { ...attrs, class: cx("cherrie-dialog__body", attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 
@@ -85,7 +85,7 @@ const DialogFooter = defineComponent({
   name: "DialogFooter",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Footer, { ...attrs, class: cx("cherrie-dialog__foot", attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Footer, { ...attrs, class: cx("cherrie-dialog__foot", attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 
@@ -93,7 +93,7 @@ const DialogCancel = defineComponent({
   name: "DialogCancel",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Cancel, { "type": "button", ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Cancel, { "type": "button", ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 
@@ -101,7 +101,7 @@ const DialogClose = defineComponent({
   name: "DialogClose",
   inheritAttrs: false,
   setup(props, { attrs, slots }) {
-    return () => h(H.Closer, { "type": "button", ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Closer, { "type": "button", ...attrs, class: cx(attrs.class) }, { default: () => slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [] });
   }
 });
 

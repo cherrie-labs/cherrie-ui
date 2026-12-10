@@ -1,7 +1,7 @@
 # 모든 작업은 이 저장소 주인의 Mac 에 등록한 자체 러너(self-hosted·macOS·ARM64·armatura)에서 돈다. GitHub 제공 러너는 쓰지 않는다(사용량 초과로 비용이 든다).
 # 러너는 작업이 끝나도 남고(같은 Mac 에 여러 개를 등록해 작업을 동시에 돈다), 작업 폴더는 러너마다 따로다. 시험 서버는 모두 빈 포트(listen(0))를 쓴다.
 # PR(모든 base 브랜치)과 push 마다 docs/maintaining.md 의 검사를 돈다. release.yml(main 병합 뒤 판·배포)과 따로다.
-# 네 작업이다. check 는 브라우저 없이 되는 검사와 CLI 시험, browser 는 tools/capture 의 시험, react 는 React·Vue 부품 시험, headless 는 바닐라 헤드리스 장면 시험이다. 브라우저는 Playwright 전용 브라우저다.
+# 작업은 다섯이다. changes 는 바뀐 파일을 보고 브라우저 시험이 필요한지 정한다(문서·cli 만 바뀐 PR 은 건너뛴다. main push 는 늘 전부). check 는 브라우저 없이 되는 검사와 CLI 시험, browser 는 tools/capture 의 시험, react 는 React·Vue 부품 시험, headless 는 바닐라 헤드리스 장면 시험이다. browser 는 2조각, react 는 3조각으로 나눠 동시에 돈다(조각의 합 = 전체는 check 작업이 본다). 브라우저는 Playwright 전용 브라우저다.
 # 전체 캡처(tools/capture/capture.mjs, 1,700장)는 오래 걸려 여기서 돌리지 않는다. 화면을 바꾼 PR 은 손으로 돌린다.
 name: check
 
@@ -24,6 +24,27 @@ env:
   TZ: UTC
 
 jobs:
+  # 바뀐 파일이 문서·cli 뿐이면 브라우저 시험(browser·react·headless)을 건너뛴다. 판정표는 tools/ci/needs-browser.sh(안전 쪽: 하나라도 밖이면 전부 돈다). push(main)는 늘 전부 돈다
+  changes:
+    runs-on: [self-hosted, macOS, ARM64, armatura]
+    timeout-minutes: 5
+    outputs:
+      heavy: ${{ steps.diff.outputs.heavy }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "$EVENT" != pull_request ]; then echo "heavy=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git diff --name-only "$BASE...HEAD" > /tmp/changed-$GITHUB_RUN_ID.txt || { echo "heavy=true" >> "$GITHUB_OUTPUT"; exit 0; }
+          cat /tmp/changed-$GITHUB_RUN_ID.txt
+          sh tools/ci/needs-browser.sh < /tmp/changed-$GITHUB_RUN_ID.txt | tee -a "$GITHUB_OUTPUT"
+          rm -f /tmp/changed-$GITHUB_RUN_ID.txt
+
   check:
     runs-on: [self-hosted, macOS, ARM64, armatura]
     timeout-minutes: 15
@@ -72,6 +93,12 @@ jobs:
         run: |
           node tools/headless/test-partmap.mjs
           node tools/headless/test-core.mjs
+      # 브라우저 시험을 조각으로 나눈 규칙과 건너뛰기 판정표(브라우저 없이)
+      - name: 나눠 돌리기·건너뛰기 규칙 시험
+        run: |
+          node tools/react/test-shard.mjs
+          sh tools/ci/test-capture-shard.sh
+          sh tools/ci/test-needs-browser.sh
       - name: CLI 시험(끝에서 끝까지 포함)
         run: node --test cli/test/*.test.mjs
       - name: 패키지 꼴
@@ -80,8 +107,16 @@ jobs:
           npm pack --dry-run
 
   browser:
+    needs: changes
+    if: needs.changes.outputs.heavy == 'true'
     runs-on: [self-hosted, macOS, ARM64, armatura]
     timeout-minutes: 60
+    # 시험 파일을 이름순으로 2조각에 나눈다(tools/ci/capture-shard.sh). 가장 긴 test-example-code 는 부품을 2조각으로 나눠 조각마다 하나씩 돈다
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    name: browser (${{ matrix.shard }}/2)
     steps:
       - uses: actions/checkout@v7
         with:
@@ -101,31 +136,29 @@ jobs:
         run: |
           fc-list 2>/dev/null | grep -ci -E 'apple sd gothic neo' || true
           system_profiler SPFontsDataType 2>/dev/null | grep -c -i 'AppleSDGothicNeo' || true
-      - name: tools/capture 시험
-        run: |
-          status=0
-          for t in tools/capture/test-*.mjs; do
-            case "$t" in
-              # check 작업이 이미 돈다
-              tools/capture/test-built-fresh.mjs|tools/capture/test-image-check.mjs) continue ;;
-              # 환경 의존: 글꼴을 깔아도 러너(Linux)에서 줄바꿈·너비·그림 기준이 로컬(macOS)과 달라 실패한다. 로컬에서는 필수다(docs/maintaining.md)
-              tools/capture/test-page-copy.mjs|tools/capture/test-parts.mjs|tools/capture/test-token-pages.mjs|tools/capture/test-wrap.mjs)
-                echo "::notice::$t 는 환경 의존이라 CI 에서 건너뛴다(로컬 필수)"; continue ;;
-            esac
-            echo "::group::$t"
-            node "$t" || { echo "::error::$t 실패"; status=1; }
-            echo "::endgroup::"
-          done
-          exit $status
+      - name: tools/capture 시험(${{ matrix.shard }}/2 조각)
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: tools/ci/capture-shard.sh "$SHARD" 2
 
   # React·Vue 부품 시험은 오래 걸려 browser 작업과 나눈다(한 작업에 두면 40분을 넘겼다). test-react 가 tools/capture 의 브라우저를 쓰므로 설치 단계는 browser 작업과 같다
   react:
+    needs: changes
+    if: needs.changes.outputs.heavy == 'true'
     runs-on: [self-hosted, macOS, ARM64, armatura]
     timeout-minutes: 60
+    # test-react.mjs --shard k/3: 미리보기와 견주는 판(React 19·18·StrictMode·SSR 수화·390px)과 나머지 절을 3조각에 나눈다(tools/react/shard.mjs)
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    name: react (${{ matrix.shard }}/3)
     steps:
+      # 견주기 시험의 옛 쪽은 태그(tools/headless/legacy.json)의 파일이다. 전체 기록과 태그를 함께 받는다
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          fetch-tags: true
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -146,23 +179,32 @@ jobs:
         run: |
           npm ci --prefix tools/react
           npm ci --prefix tools/react/r18
-      - name: React·Vue 부품 시험(타입, 서버 그리기, 코어 없는 부품)
+      - name: React·Vue 부품 시험(${{ matrix.shard }}/3 조각, 타입·서버 그리기·코어 없는 부품)
+        env:
+          SHARD: ${{ matrix.shard }}
         run: |
           status=0
-          tools/react/node_modules/.bin/tsc -p tools/react/tsconfig.json || { echo "::error::tsc 실패"; status=1; }
-          node tools/react/test-react.mjs || { echo "::error::test-react 실패"; status=1; }
-          # 문서의 「React로 쓰기」 부위 구조 코드 전부를 같은 tsc 로 본다
-          CI=1 python3 examples/sample-site/system/test_react_doc.py || { echo "::error::test_react_doc 실패"; status=1; }
+          # tsc 는 첫 조각에서만 돈다(모든 조각에서 돌 필요가 없다)
+          if [ "$SHARD" = 1 ]; then
+            tools/react/node_modules/.bin/tsc -p tools/react/tsconfig.json || { echo "::error::tsc 실패"; status=1; }
+            # 문서의 「React로 쓰기」 부위 구조 코드 전부를 같은 tsc 로 본다
+            CI=1 python3 examples/sample-site/system/test_react_doc.py || { echo "::error::test_react_doc 실패"; status=1; }
+          fi
+          node tools/react/test-react.mjs --shard "$SHARD/3" || { echo "::error::test-react $SHARD/3 실패"; status=1; }
           exit $status
 
   # 바닐라 헤드리스 장면 시험: 같은 장면을 지금 미리보기와 헤드리스 시범 화면에서 돌려 동작·캡처를 견준다(React 시험의 바닐라 쪽 짝). 맨 쪽(bare.html)·입력 부품 검사도 같이 돈다
   headless:
+    needs: changes
+    if: needs.changes.outputs.heavy == 'true'
     runs-on: [self-hosted, macOS, ARM64, armatura]
     timeout-minutes: 60
     steps:
+      # 견주기 시험의 옛 쪽은 태그(tools/headless/legacy.json)의 파일이다. 전체 기록과 태그를 함께 받는다
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          fetch-tags: true
       - uses: actions/setup-node@v4
         with:
           node-version: 24

@@ -10,78 +10,117 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "Dialog" });
 
 /** 헤드리스 부위 back. 헤드리스가 만드는 부위. 대화상자는 쌓이지 않아 늘 비어 있다 */
-const DialogBack = React.forwardRef(function DialogBack({ className, children, ...props }, ref) {
+const DialogBack = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DialogBack({ className, children, ...props }, ref) {
   return h(H.Back, { ...props, ref, className: cx(className) }, children);
 });
 DialogBack.displayName = "Dialog.Back";
 
 /** 헤드리스 부위 opener. 여는 단추. 모양은 Button(cherrie-btn …)을 작성자가 고른다 */
-const DialogTrigger = React.forwardRef(function DialogTrigger({ className, children, ...props }, ref) {
+const DialogTrigger = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DialogTrigger({ className, children, ...props }, ref) {
   return h(H.Opener, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 DialogTrigger.displayName = "Dialog.Trigger";
 
 /** 헤드리스 부위 root. 시트 꼴은 공급자 <Dialog sheet> 가 정한다. 코어가 뿌리에 data-sheet-form 을 적고 CSS 가 그 표지로 시트 꼴을 그린다(바닐라는 cherrie-overlay--sheet 와 data-sheet-form 을 함께 단다) */
-const DialogOverlay = React.forwardRef(function DialogOverlay({ className, children, ...props }, ref) {
+const DialogOverlay = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DialogOverlay({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-overlay", className) }, children);
 });
 DialogOverlay.displayName = "Dialog.Overlay";
 
 /** 헤드리스 부위 panel */
-const DialogContent = React.forwardRef(function DialogContent({ className, children, size, ...props }, ref) {
-  return h(H.Panel, { ...props, ref, className: cx("cherrie-dialog", {"lg":"cherrie-dialog--lg","full":"cherrie-dialog--full"}[size], className) }, h(H.Slot, { part: "back", rank: 1, render: DialogBack }), children == null ? children : h(H.Scope, { ranks: {"back":1} }, children));
+const DialogContent = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { size?: "lg" | "full" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DialogContent({ className, children, size, ...props }, ref) {
+  return h(H.Panel, { ...props, ref, className: cx("cherrie-dialog", {"lg":"cherrie-dialog--lg","full":"cherrie-dialog--full"}[/** @type {NonNullable<typeof size>} */ (size)], className) }, h(H.Slot, { part: "back", rank: 1, render: DialogBack }), children == null ? children : h(H.Scope, { ranks: {"back":1} }, children));
 });
 DialogContent.displayName = "Dialog.Content";
 
 /** 헤드리스 부위 head */
-const DialogHeader = React.forwardRef(function DialogHeader({ className, children, ...props }, ref) {
+const DialogHeader = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DialogHeader({ className, children, ...props }, ref) {
   return h(H.Head, { ...props, ref, className: cx("cherrie-dialog__head", className) }, h(H.Slot, { part: "back", rank: 0, render: DialogBack }), children == null ? children : h(H.Scope, { ranks: {"back":0} }, children));
 });
 DialogHeader.displayName = "Dialog.Header";
 
 /** 헤드리스 부위 title */
-const DialogTitle = React.forwardRef(function DialogTitle({ className, children, ...props }, ref) {
+const DialogTitle = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DialogTitle({ className, children, ...props }, ref) {
   return h(H.Title, { ...props, ref, className: cx("cherrie-dialog__title", className) }, children);
 });
 DialogTitle.displayName = "Dialog.Title";
 
 /** 디자인만의 부위(div) */
-const DialogTools = React.forwardRef(function DialogTools({ as, className, children, ...props }, ref) {
+const DialogTools = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DialogTools({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-dialog__tools", className) }, children);
 });
 DialogTools.displayName = "Dialog.Tools";
 
 /** 헤드리스 부위 close */
-const DialogCloseIcon = React.forwardRef(function DialogCloseIcon({ className, children, ...props }, ref) {
+const DialogCloseIcon = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DialogCloseIcon({ className, children, ...props }, ref) {
   return h(H.Close, { "type": "button", "aria-label": "닫기", ...props, ref, className: cx("cherrie-dialog__close", className) }, children === undefined ? icon("x") : children);
 });
 DialogCloseIcon.displayName = "Dialog.CloseIcon";
 
 /** 헤드리스 부위 body */
-const DialogBody = React.forwardRef(function DialogBody({ className, children, ...props }, ref) {
+const DialogBody = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DialogBody({ className, children, ...props }, ref) {
   return h(H.Body, { ...props, ref, className: cx("cherrie-dialog__body", className) }, children);
 });
 DialogBody.displayName = "Dialog.Body";
 
 /** 헤드리스 부위 footer */
-const DialogFooter = React.forwardRef(function DialogFooter({ className, children, ...props }, ref) {
+const DialogFooter = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DialogFooter({ className, children, ...props }, ref) {
   return h(H.Footer, { ...props, ref, className: cx("cherrie-dialog__foot", className) }, children);
 });
 DialogFooter.displayName = "Dialog.Footer";
 
 /** 헤드리스 부위 cancel. 위험 확인의 「취소」 단추. 첫 초점이 간다(data-autofocus 다음). 모양은 Button 을 작성자가 고른다 */
-const DialogCancel = React.forwardRef(function DialogCancel({ className, children, ...props }, ref) {
+const DialogCancel = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DialogCancel({ className, children, ...props }, ref) {
   return h(H.Cancel, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 DialogCancel.displayName = "Dialog.Cancel";
 
 /** 헤드리스 부위 closer. 발의 취소·확인처럼 닫는 단추. 모양은 Button 을 작성자가 고른다 */
-const DialogClose = React.forwardRef(function DialogClose({ className, children, ...props }, ref) {
+const DialogClose = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function DialogClose({ className, children, ...props }, ref) {
   return h(H.Closer, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 DialogClose.displayName = "Dialog.Close";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(alert, variant, sheet, open)·제어 값(open)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(alert, variant, sheet, open)·제어 값(open)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function Dialog(props) {
   return h(H, props);
 }

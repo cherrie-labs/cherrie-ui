@@ -1,8 +1,10 @@
 // Vue 생성기 틀(증명판) — 부품 모형(model.mjs)에서 스타일 입힌 Vue 부품을 쓴다. React 틀(react.mjs)과 같은 모형을 읽고, 부품 이름으로 갈라지지 않는다.
 // 지금은 Dialog 와 FilterBar(바닥 시트를 body 로 Teleport), 그 장면이 쓰는 MultiSelect 만 낸다(VUE_COMPONENTS). 틀 자체는 모든 부품에 같은 규칙을 쓴다.
+// 생성 JS 에는 JSDoc 타입(jsdoc.mjs)을 달아 tsc --allowJs --checkJs --strict 를 오류 없이 지나게 한다.
 
 import { staticVueFile, VUE_SHARED_EXTRA } from './static-vue.mjs';
 import { specExport, pascal } from './model.mjs';
+import { variantClass, variantType, vueProp, VUE_SLOT_CALL } from './jsdoc.mjs';
 
 const HEAD = src => `/* 생성물 — 고치지 않는다. 원천: ${src} + scripts/gen/vue.mjs(Vue 틀). 다시 만들기: node scripts/gen/build.mjs */\n`;
 const q = s => JSON.stringify(s);
@@ -17,14 +19,14 @@ function partCode(m, p) {
   const variantProps = p.variants.map(v => v.prop);
   const classArgs = [
     ...p.classes.map(q),
-    ...p.variants.map(v => (v.boolean ? `props.${v.prop} && ${q(v.map.true)}` : `${q(v.map)}[props.${v.prop}]`)),
+    ...p.variants.map(v => (v.boolean ? `props.${v.prop} && ${q(v.map.true)}` : variantClass(v.map, `props.${v.prop}`))),
     'attrs.class'
   ].join(', ');
   const target = p.kind === 'design' ? q(p.tag) : `H.${p.HName}`;
   const defaults = Object.entries({ ...(p.retag ? { as: p.tag } : {}), ...p.props }).map(([k, v]) => `${q(k)}: ${q(v)}, `).join('')
     // 코어 옵션을 읽는 속성(variant → data-variant). 작성자가 그 속성을 직접 주면 그쪽이 이긴다
     + (p.optionAttrs || []).map(o => `${q(o.attr)}: props.${o.prop}, `).join('');
-  const own = p.icon ? `slots.default ? slots.default() : [icon(${q(p.icon)})]` : 'slots.default ? slots.default() : []';
+  const own = p.icon ? `slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : [icon(${q(p.icon)})]` : VUE_SLOT_CALL;
   const gen = sl => (sl.multi
     ? `h(H.Slot, { part: ${q(sl.name)}, rank: ${sl.rank}, render: ${m.component}${pascalOf(m, sl.name)} })`
     : `h(${m.component}${pascalOf(m, sl.name)})`);
@@ -39,7 +41,7 @@ function partCode(m, p) {
     ? `h(${pascal(p.behavior)}, null, { default: () => h(${pascal(p.behavior)}.Root, { ${defaults}...attrs, as: ${q(p.tag)}, class: cx(${classArgs}) }, { default: () => ${kids} }) })`
     : `h(${target}, { ${defaults}...attrs, class: cx(${classArgs}) }, ${children})`;
   if (p.before.length || p.after.length) body = `[${[...p.before.map(gen), body, ...p.after.map(gen)].join(', ')}]`;
-  const propsDecl = variantProps.length ? `\n  props: { ${variantProps.map(v => `${v}: { type: [String, Boolean], default: undefined }`).join(', ')} },` : '';
+  const propsDecl = variantProps.length ? `\n  props: { ${p.variants.map(v => `${v.prop}: ${vueProp('String, Boolean', variantType(v))}`).join(', ')} },` : '';
   return `const ${fn} = defineComponent({
   name: ${q(`${m.component}${p.Name}`)},
   inheritAttrs: false,${propsDecl}
@@ -88,10 +90,19 @@ function sharedFile() {
   return `${HEAD('src/design/icons.js')}import { h, Text } from "vue";
 import { iconInner, iconWeight } from "../design/icons.js";
 
-/** 클래스 이름 잇기(빈 값과 겹친 이름은 뺀다. 두 부품의 부위를 as 로 한 요소에 겹치면 같은 클래스가 두 번 온다) */
+/**
+ * 클래스 이름 잇기(빈 값과 겹친 이름은 뺀다. 두 부품의 부위를 as 로 한 요소에 겹치면 같은 클래스가 두 번 온다)
+ * @type {(...list: unknown[]) => string | undefined}
+ */
 export const cx = (...list) => [...new Set(list.filter(Boolean).join(" ").split(/\\s+/).filter(Boolean))].join(" ") || undefined;
 
-/** 아이콘 하나. 바닐라 아이콘 런타임이 만드는 svg 와 같은 꼴이다. extra 는 svg 에 더하는 속성(class 는 합친다) */
+/**
+ * 아이콘 하나. 바닐라 아이콘 런타임이 만드는 svg 와 같은 꼴이다. extra 는 svg 에 더하는 속성(class 는 합친다)
+ * @param {string} name
+ * @param {"regular" | "bold" | "fill"} [weight]
+ * @param {{ class?: unknown, [attr: string]: unknown }} [extra]
+ * @returns {import("vue").VNode}
+ */
 export function icon(name, weight, extra) {
   const w = iconWeight(name, weight);
   const { class: cls, ...rest } = extra || {};

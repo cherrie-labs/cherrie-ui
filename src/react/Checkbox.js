@@ -5,49 +5,70 @@ import { cx } from "./shared.js";
 const h = React.createElement;
 
 /** Checkbox 자신(label). 안에 <input type="checkbox">를 둔다. 켜짐·섞임은 input 의 checked·indeterminate */
-const CheckboxRoot = React.forwardRef(function CheckboxRoot({ as, className, children, ...props }, ref) {
+const CheckboxRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CheckboxRoot({ as, className, children, ...props }, ref) {
   const tag = as || "label";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-check", className) }, children);
 });
 CheckboxRoot.displayName = "Checkbox";
 
 /** 부위(input). 네이티브 체크박스. 섞임은 indeterminate */
-const CheckboxInput = React.forwardRef(function CheckboxInput({ as, className, children, ...props }, ref) {
+const CheckboxInput = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CheckboxInput({ as, className, children, ...props }, ref) {
   const tag = as || "input";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...(tag === "input" ? { "type": "checkbox" } : {}), ...props, ref, className: cx(className) });
 });
 CheckboxInput.displayName = "Checkbox.Input";
 
 /** 부위(span) */
-const CheckboxBox = React.forwardRef(function CheckboxBox({ as, className, children, ...props }, ref) {
+const CheckboxBox = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CheckboxBox({ as, className, children, ...props }, ref) {
   const tag = as || "span";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-check__box", className) }, children);
 });
 CheckboxBox.displayName = "Checkbox.Box";
 
 /** 부위(svg) */
-const CheckboxTick = React.forwardRef(function CheckboxTick({ as, className, children, ...props }, ref) {
+const CheckboxTick = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CheckboxTick({ as, className, children, ...props }, ref) {
   const tag = as || "svg";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...{ "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round", "aria-hidden": "true" }, ...props, ref, className: cx("cherrie-check__tick", className) }, children);
 });
 CheckboxTick.displayName = "Checkbox.Tick";
 
 /** 부위(svg) */
-const CheckboxDash = React.forwardRef(function CheckboxDash({ as, className, children, ...props }, ref) {
+const CheckboxDash = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CheckboxDash({ as, className, children, ...props }, ref) {
   const tag = as || "svg";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...{ "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round", "aria-hidden": "true" }, ...props, ref, className: cx("cherrie-check__dash", className) }, children);
 });
 CheckboxDash.displayName = "Checkbox.Dash";
 
 /** 부위(span) */
-const CheckboxText = React.forwardRef(function CheckboxText({ as, className, children, ...props }, ref) {
+const CheckboxText = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CheckboxText({ as, className, children, ...props }, ref) {
   const tag = as || "span";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-check__text", className) }, children);
 });
 CheckboxText.displayName = "Checkbox.Text";
 
 /** 부위(span) */
-const CheckboxDescription = React.forwardRef(function CheckboxDescription({ as, className, children, ...props }, ref) {
+const CheckboxDescription = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CheckboxDescription({ as, className, children, ...props }, ref) {
   const tag = as || "span";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-check__desc", className) }, children);
 });

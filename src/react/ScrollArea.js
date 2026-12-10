@@ -10,12 +10,18 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "ScrollArea" });
 
 /** 헤드리스 부위 root */
-const ScrollAreaRoot = React.forwardRef(function ScrollAreaRoot({ className, children, orientation, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-scroll-area", {"horizontal":"cherrie-scroll-area--horizontal"}[orientation], className) }, children);
+const ScrollAreaRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { orientation?: "horizontal" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ScrollAreaRoot({ className, children, orientation, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-scroll-area", {"horizontal":"cherrie-scroll-area--horizontal"}[/** @type {NonNullable<typeof orientation>} */ (orientation)], className) }, children);
 });
 ScrollAreaRoot.displayName = "ScrollArea.Root";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(tabindex)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(tabindex)·제어 값(없음)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function ScrollArea(props) {
   return h(H, props);
 }

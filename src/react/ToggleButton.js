@@ -10,12 +10,18 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "ToggleButton" });
 
 /** 헤드리스 부위 root. 켜진 모양 아이콘(별·하트·종·눈·자물쇠)을 채운 굵기로 그리는 일은 디자인 묶음(src/design/pressed-icons.js)이 aria-pressed 를 읽고 한다 */
-const ToggleButtonRoot = React.forwardRef(function ToggleButtonRoot({ className, children, variant, size, iconOnly, ...props }, ref) {
-  return h(H.Root, { "type": "button", ...props, ref, className: cx("cherrie-toggle-button", {"outline":"cherrie-toggle-button--outline"}[variant], {"sm":"cherrie-toggle-button--sm"}[size], iconOnly && "cherrie-toggle-button--icon", className) }, children);
+const ToggleButtonRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { variant?: "outline", size?: "sm", iconOnly?: boolean }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ToggleButtonRoot({ className, children, variant, size, iconOnly, ...props }, ref) {
+  return h(H.Root, { "type": "button", ...props, ref, className: cx("cherrie-toggle-button", {"outline":"cherrie-toggle-button--outline"}[/** @type {NonNullable<typeof variant>} */ (variant)], {"sm":"cherrie-toggle-button--sm"}[/** @type {NonNullable<typeof size>} */ (size)], iconOnly && "cherrie-toggle-button--icon", className) }, children);
 });
 ToggleButtonRoot.displayName = "ToggleButton.Root";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(pressed, radio, disabled, managed)·제어 값(pressed)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(pressed, radio, disabled, managed)·제어 값(pressed)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function ToggleButton(props) {
   return h(H, props);
 }

@@ -10,48 +10,72 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "TopNav" });
 
 /** 헤드리스 부위 root. 스크롤 상자가 창이 아니면 data-scroll-target 에 상자 id */
-const TopNavRoot = React.forwardRef(function TopNavRoot({ className, children, ...props }, ref) {
+const TopNavRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TopNavRoot({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-top-nav", className) }, children);
 });
 TopNavRoot.displayName = "TopNav.Root";
 
 /** 헤드리스 부위 scroller. data-scroll-target 이 가리키는 스크롤 상자 */
-const TopNavScroller = React.forwardRef(function TopNavScroller({ className, children, ...props }, ref) {
+const TopNavScroller = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TopNavScroller({ className, children, ...props }, ref) {
   return h(H.Scroller, { ...props, ref, className: cx(className) }, children);
 });
 TopNavScroller.displayName = "TopNav.Scroller";
 
 /** 디자인만의 부위(div) */
-const TopNavInner = React.forwardRef(function TopNavInner({ as, className, children, ...props }, ref) {
+const TopNavInner = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TopNavInner({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-top-nav__inner", className) }, children);
 });
 TopNavInner.displayName = "TopNav.Inner";
 
 /** 디자인만의 부위(a) */
-const TopNavBrand = React.forwardRef(function TopNavBrand({ as, className, children, ...props }, ref) {
+const TopNavBrand = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TopNavBrand({ as, className, children, ...props }, ref) {
   return h(as || "a", { ...((as || "a") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-top-nav__brand", className) }, children);
 });
 TopNavBrand.displayName = "TopNav.Brand";
 
 /** 디자인만의 부위(nav) */
-const TopNavLinks = React.forwardRef(function TopNavLinks({ as, className, children, ...props }, ref) {
+const TopNavLinks = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TopNavLinks({ as, className, children, ...props }, ref) {
   return h(as || "nav", { ...((as || "nav") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-top-nav__links", className) }, children);
 });
 TopNavLinks.displayName = "TopNav.Links";
 
 /** 디자인만의 부위(a). 메뉴를 여는 단추로 쓸 때는 Menu.Trigger 에 같은 클래스(cherrie-top-nav__link)를 단다 */
-const TopNavLink = React.forwardRef(function TopNavLink({ as, className, children, ...props }, ref) {
+const TopNavLink = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TopNavLink({ as, className, children, ...props }, ref) {
   return h(as || "a", { ...((as || "a") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-top-nav__link", className) }, children);
 });
 TopNavLink.displayName = "TopNav.Link";
 
 /** 디자인만의 부위(div) */
-const TopNavActions = React.forwardRef(function TopNavActions({ as, className, children, ...props }, ref) {
+const TopNavActions = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TopNavActions({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-top-nav__actions", className) }, children);
 });
 TopNavActions.displayName = "TopNav.Actions";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(target)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(target)·제어 값(없음)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function TopNav(props) {
   return h(H, props);
 }

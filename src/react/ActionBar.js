@@ -5,7 +5,10 @@ import { cx } from "./shared.js";
 const h = React.createElement;
 
 /** ActionBar 자신(div). 화면 아래에 붙이려면 data-sticky-bottom */
-const ActionBarRoot = React.forwardRef(function ActionBarRoot({ as, className, children, ...props }, ref) {
+const ActionBarRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ActionBarRoot({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-action-bar", className) }, children);
 });

@@ -10,54 +10,81 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "RowList" });
 
 /** 헤드리스 부위 root. 행 전체가 눌리는 목록. 열 폭은 --_cols 로 준다 */
-const RowListRoot = React.forwardRef(function RowListRoot({ className, children, ...props }, ref) {
+const RowListRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function RowListRoot({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-row-list", className) }, children);
 });
 RowListRoot.displayName = "RowList.Root";
 
 /** 디자인만의 부위(p) */
-const RowListHead = React.forwardRef(function RowListHead({ as, className, children, ...props }, ref) {
+const RowListHead = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function RowListHead({ as, className, children, ...props }, ref) {
   return h(as || "p", { ...((as || "p") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-row-list__head", className) }, children);
 });
 RowListHead.displayName = "RowList.Head";
 
 /** 디자인만의 부위(ul) */
-const RowListRows = React.forwardRef(function RowListRows({ as, className, children, ...props }, ref) {
+const RowListRows = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function RowListRows({ as, className, children, ...props }, ref) {
   return h(as || "ul", { ...((as || "ul") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-row-list__rows", className) }, children);
 });
 RowListRows.displayName = "RowList.Rows";
 
 /** 헤드리스 부위 row. 누르면 onOpen({ key, row }). data-key 가 열쇠다 */
-const RowListRow = React.forwardRef(function RowListRow({ className, children, ...props }, ref) {
+const RowListRow = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function RowListRow({ className, children, ...props }, ref) {
   return h(H.Row, { "role": "button", "tabIndex": 0, ...props, ref, className: cx("cherrie-row-list__row", className) }, children);
 });
 RowListRow.displayName = "RowList.Row";
 
 /** 디자인만의 부위(span) */
-const RowListMark = React.forwardRef(function RowListMark({ as, className, children, ...props }, ref) {
+const RowListMark = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function RowListMark({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-row-list__mark", className) }, children);
 });
 RowListMark.displayName = "RowList.Mark";
 
 /** 디자인만의 부위(span) */
-const RowListTitle = React.forwardRef(function RowListTitle({ as, className, children, ...props }, ref) {
+const RowListTitle = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function RowListTitle({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-row-list__title", className) }, children);
 });
 RowListTitle.displayName = "RowList.Title";
 
 /** 디자인만의 부위(span) */
-const RowListCell = React.forwardRef(function RowListCell({ as, className, children, align, ...props }, ref) {
-  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-row-list__cell", {"end":"cherrie-row-list__cell--end"}[align], className) }, children);
+const RowListCell = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { align?: "end" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function RowListCell({ as, className, children, align, ...props }, ref) {
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-row-list__cell", {"end":"cherrie-row-list__cell--end"}[/** @type {NonNullable<typeof align>} */ (align)], className) }, children);
 });
 RowListCell.displayName = "RowList.Cell";
 
 /** 헤드리스 부위 action. 행 안의 링크·단추. 이것을 누르면 행이 열리지 않는다(바닐라는 a[href]·button·input 을 저절로 찾는다) */
-const RowListAction = React.forwardRef(function RowListAction({ className, children, ...props }, ref) {
+const RowListAction = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function RowListAction({ className, children, ...props }, ref) {
   return h(H.Action, { ...props, ref, className: cx(className) }, children);
 });
 RowListAction.displayName = "RowList.Action";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(없음)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function RowList(props) {
   return h(H, props);
 }
