@@ -36,8 +36,11 @@ try {
 
   // 양성 대조: 대응표에서 부위 하나의 클래스를 지우면 견주기가 실패해야 한다(클래스 자국이 동어반복이 아님을 보인다)
   const control = [];
-  for (const [component, drop, n] of [['Combobox', 'combobox.option', 2], ['MultiSelect', 'multi-select.tag', 3]]) {
+  for (const [component, drop, n] of [['Combobox', 'combobox.option', 2], ['MultiSelect', 'multi-select.tag', 3],
+    // Toolbar: 디자인 묶음이 클래스를 다는 곳은 코어가 만드는 더보기 묶음뿐이다(단추 클래스 줄은 막대의 다른 단추와 같아 자국 집합으로는 갈리지 않는다)(칸·묶음의 클래스는 작성자 마크업에 있다). 좁게 한 걸음(14)에서 보인다
+    ['Toolbar', 'toolbar.more', 14]]) {
     if (only && !only.includes(component)) continue;
+    if (!SCENARIOS[component]) continue;  // 이 갈래에 아직 없는 부품
     const r = await compare(component, SCENARIOS[component].slice(0, n).map(([l, a, o = {}]) => [l, a, { ...o, shot: false }]), { after: `/components/${component}/headless.html?drop=${drop}` });
     const caught = r.diffs.some(d => d.step === '끝');
     control.push(`${drop}: ${caught ? '잡음' : '못 잡음'}`);
