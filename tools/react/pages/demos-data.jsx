@@ -20,7 +20,8 @@ const byEl = new WeakMap();
 function lookupByElement() {
   if (typeof window === 'undefined' || !window.CherrieHeadless) return;
   const byId = window.CherrieHeadless.get;
-  window.CherrieHeadless = { ...window.CherrieHeadless, get: x => (typeof x === 'string' ? byId(x) : (byEl.get(x) && byEl.get(x).current) || null) };
+  // 요소로 찾을 때 이 모음에 없으면 앞 get 에 넘긴다(목차 장면은 요소의 id 로 찾는다)
+  window.CherrieHeadless = { ...window.CherrieHeadless, get: x => (typeof x === 'string' ? byId(x) : (byEl.get(x) && byEl.get(x).current) || byId(x)) };
 }
 
 /** 글자는 코어가 붙은 뒤에 센다. 서버 그리기에서는 빈 <time datetime> 이다 */
@@ -84,9 +85,10 @@ function TimestampDemo() {
           <Table density="compact">
             <caption className="cherrie-sr-only">형식 함수 결과표</caption>
             <Table.Head><Table.Row><Table.HeaderCell>호출</Table.HeaderCell><Table.HeaderCell>결과</Table.HeaderCell></Table.Row></Table.Head>
+            {/* 결과는 이 기기의 시간대로 센 글자라(서버와 브라우저의 시간대가 다르면 날짜가 갈린다) 붙은 뒤에 채운다. 옛 미리보기도 스크립트로 채운다 */}
             <Table.Body id="format-rows">
               {table.map(([call, out]) => (
-                <Table.Row key={call}><Table.Cell><code className="cherrie-code">{call}</code></Table.Cell><Table.Cell className="cherrie-text--tabular">{String(out).split(TIME_RE).map((s, i) => (i % 2 ? <time key={i}>{s}</time> : s))}</Table.Cell></Table.Row>
+                <Table.Row key={call}><Table.Cell><code className="cherrie-code">{call}</code></Table.Cell><Table.Cell className="cherrie-text--tabular"><ClientOnly>{String(out).split(TIME_RE).map((s, i) => (i % 2 ? <time key={i}>{s}</time> : s))}</ClientOnly></Table.Cell></Table.Row>
               ))}
             </Table.Body>
           </Table>

@@ -1,5 +1,5 @@
 /* Banner — 닫기 단추와 닫힘 움직임. 닫았다는 사실은 이벤트 cherrie-banner:dismiss 로만 알린다(기억은 소비자 몫).
-   마크업: <div class="cherrie-banner cherrie-banner--info" data-cherrie="banner" role="status"> … <button class="cherrie-banner__close" data-cherrie-close aria-label="닫기"> */
+   마크업: <div class="cherrie-banner" data-cherrie="banner" role="status"> … <button class="cherrie-banner__close" data-cherrie-close aria-label="닫기"> */
 (() => {
   Cherrie.register("banner", el => {
     function onClick(e) {

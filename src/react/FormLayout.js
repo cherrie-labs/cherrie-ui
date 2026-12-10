@@ -1,0 +1,97 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/form-layout.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { formLayout as spec } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
+import { describe, createDecorator } from "../design/decorate.js";
+import { cx, icon } from "./shared.js";
+
+const h = React.createElement;
+// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
+const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "FormLayout" });
+
+/** 헤드리스 부위 root */
+const FormLayoutRoot = React.forwardRef(function FormLayoutRoot({ className, children, orientation, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-form-layout", {"horizontal":"cherrie-form-layout--horizontal"}[orientation], className) }, children);
+});
+FormLayoutRoot.displayName = "FormLayout.Root";
+
+/** 헤드리스 부위 summary */
+const FormLayoutSummary = React.forwardRef(function FormLayoutSummary({ className, children, ...props }, ref) {
+  return h(H.Summary, { ...props, ref, className: cx("cherrie-alert", "cherrie-alert--danger", "cherrie-form-layout__summary", className) }, children);
+});
+FormLayoutSummary.displayName = "FormLayout.Summary";
+
+/** 디자인만의 부위(div) */
+const FormLayoutSummaryBody = React.forwardRef(function FormLayoutSummaryBody({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-alert__body", className) }, children);
+});
+FormLayoutSummaryBody.displayName = "FormLayout.SummaryBody";
+
+/** 헤드리스 부위 title. 요약을 처음 보일 때 헤드리스가 개수를 적는다 */
+const FormLayoutSummaryTitle = React.forwardRef(function FormLayoutSummaryTitle({ className, children, ...props }, ref) {
+  return h(H.Title, { ...props, ref, className: cx("cherrie-alert__title", className) }, children);
+});
+FormLayoutSummaryTitle.displayName = "FormLayout.SummaryTitle";
+
+/** 헤드리스 부위 list. 항목(li > a)은 헤드리스가 그린다 */
+const FormLayoutSummaryList = React.forwardRef(function FormLayoutSummaryList({ className, children, ...props }, ref) {
+  return h(H.List, { ...props, ref, className: cx("cherrie-form-layout__errors", className) }, children);
+});
+FormLayoutSummaryList.displayName = "FormLayout.SummaryList";
+
+/** 헤드리스 부위 control. 폼 안의 id 가 있는 입력 칸. 요약 순서(문서 순서)와 링크 이동의 대상이다. 모양은 각 부품의 클래스 */
+const FormLayoutControl = React.forwardRef(function FormLayoutControl({ className, children, ...props }, ref) {
+  return h(H.Control, { ...props, ref, className: cx(className) }, children);
+});
+FormLayoutControl.displayName = "FormLayout.Control";
+
+/** 디자인만의 부위(fieldset) */
+const FormLayoutGroup = React.forwardRef(function FormLayoutGroup({ as, className, children, ...props }, ref) {
+  return h(as || "fieldset", { ...((as || "fieldset") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-form-layout__group", className) }, children);
+});
+FormLayoutGroup.displayName = "FormLayout.Group";
+
+/** 디자인만의 부위(legend) */
+const FormLayoutLegend = React.forwardRef(function FormLayoutLegend({ as, className, children, ...props }, ref) {
+  return h(as || "legend", { ...((as || "legend") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-form-layout__legend", className) }, children);
+});
+FormLayoutLegend.displayName = "FormLayout.Legend";
+
+/** 디자인만의 부위(p) */
+const FormLayoutDescription = React.forwardRef(function FormLayoutDescription({ as, className, children, ...props }, ref) {
+  return h(as || "p", { ...((as || "p") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-form-layout__desc", className) }, children);
+});
+FormLayoutDescription.displayName = "FormLayout.Description";
+
+/** 디자인만의 부위(div) */
+const FormLayoutRow = React.forwardRef(function FormLayoutRow({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-form-layout__row", className) }, children);
+});
+FormLayoutRow.displayName = "FormLayout.Row";
+
+/** 디자인만의 부위(div) */
+const FormLayoutActions = React.forwardRef(function FormLayoutActions({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-form-layout__actions", className) }, children);
+});
+FormLayoutActions.displayName = "FormLayout.Actions";
+
+/** 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+export function FormLayout(props) {
+  return h(H, props);
+}
+// 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
+Object.assign(FormLayout, {
+  Root: FormLayoutRoot,
+  Summary: FormLayoutSummary,
+  SummaryBody: FormLayoutSummaryBody,
+  SummaryTitle: FormLayoutSummaryTitle,
+  SummaryList: FormLayoutSummaryList,
+  Control: FormLayoutControl,
+  Group: FormLayoutGroup,
+  Legend: FormLayoutLegend,
+  Description: FormLayoutDescription,
+  Row: FormLayoutRow,
+  Actions: FormLayoutActions,
+  useApi: H.useApi,
+  Headless: H
+});

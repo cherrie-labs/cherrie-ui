@@ -2,10 +2,11 @@
 import { defineComponent, h } from "vue";
 import { dialog as spec } from "../headless/core/index.js";
 import { createComponent } from "../headless/vue/index.js";
-import { describe } from "../design/decorate.js";
+import { describe, createDecorator } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
 
-const H = createComponent(spec, { decorate: describe, displayName: "Dialog" });
+// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
+const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "Dialog" });
 
 const DialogBack = defineComponent({
   name: "DialogBack",
@@ -26,9 +27,8 @@ const DialogTrigger = defineComponent({
 const DialogOverlay = defineComponent({
   name: "DialogOverlay",
   inheritAttrs: false,
-  props: { sheet: { type: [String, Boolean], default: undefined } },
   setup(props, { attrs, slots }) {
-    return () => h(H.Root, { ...attrs, class: cx("cherrie-overlay", props.sheet && "cherrie-overlay--sheet", attrs.class) }, { default: () => slots.default ? slots.default() : [] });
+    return () => h(H.Root, { ...attrs, class: cx("cherrie-overlay", attrs.class) }, { default: () => slots.default ? slots.default() : [] });
   }
 });
 
@@ -105,7 +105,7 @@ const DialogClose = defineComponent({
   }
 });
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(alert, variant, open)·v-model 값(open)·on<사건> 을 받는다 */
+/** 공급자. DOM 을 그리지 않는다. 옵션(alert, variant, sheet, open)·v-model 값(open)·on<사건> 을 받는다 */
 export const Dialog = defineComponent({
   name: "Dialog",
   inheritAttrs: false,

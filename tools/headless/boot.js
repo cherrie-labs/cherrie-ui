@@ -3,6 +3,14 @@
 import { specs, config } from "../../src/headless/core/index.js";
 import { start } from "../../src/headless/vanilla/index.js";
 import { createDecorator } from "../../src/design/decorate.js";
+import { partmap } from "../../src/design/partmap.js";
+
+// 양성 대조(시험 전용): ?drop=<부품>.<부위> 면 대응표에서 그 부위의 클래스를 지운다. 견주기의 클래스 자국이 이를 잡아야 한다
+const drop = new URLSearchParams(location.search).get("drop");
+if (drop) {
+  const [c, p] = drop.split(".");
+  if (partmap[c] && partmap[c].parts[p]) partmap[c].parts[p].class = null;
+}
 
 // 대응표의 아이콘 등록부에 없는 아이콘(옵션의 data-icon 등)은 옛 아이콘 런타임(legacy.js 의 Cherrie.icon)에서 받는다
 const iconSource = (name, weight) => {
@@ -13,3 +21,5 @@ const iconSource = (name, weight) => {
 config({ now: () => { const v = window.Cherrie && window.Cherrie.config ? window.Cherrie.config().now : null; return typeof v === "function" ? v() : v; } });
 window.CherrieHeadless = start(specs, { decorate: createDecorator({ iconSource }) });
 document.documentElement.setAttribute("data-headless-ready", "");
+// 켜진 ToggleButton 의 아이콘 굵기는 디자인 몫이다(헤드리스는 aria-pressed 만 바꾼다)
+import("../../src/design/pressed-icons.js").then(m => m.followPressedIcons(document, (name, weight) => iconSource(name, weight)));

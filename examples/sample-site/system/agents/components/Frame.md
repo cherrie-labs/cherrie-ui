@@ -16,11 +16,11 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Frame
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 17개(토큰 포함)와 스크립트 2개 · 아이콘 5개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 19.3KB · JS 약 4.7KB다(전체 압축판은 CSS 42.0KB · JS 118.9KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 17개(토큰 포함)와 스크립트 3개 · 아이콘 5개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 19.3KB · JS 약 5.6KB다(전체 압축판은 CSS 42.3KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/cluster.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/frame.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/grid.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/heading.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/lines.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/page.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/sidebar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/stack.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/stat.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/text.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
-<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/arrow-left.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/calendar-blank.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/check-square.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/house.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/list.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js"></script>
+<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/arrow-left.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/calendar-blank.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/check-square.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/house.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/list.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/frame.min.js"></script>
 ```
 
 이 묶음에 든 아이콘: `arrow-left`, `calendar-blank`, `check-square`, `house`, `list`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 설치 명령에는 `--icons <이름,…>`을 붙이고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
@@ -125,7 +125,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Frame
 - `class="cherrie-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
 - `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
 - 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
-- 묶음 주소에 든 원천 파일. CSS 조각: `00-base.css`, `button.css`, `cluster.css`, `frame.css`, `grid.css`, `heading.css`, `icon.css`, `lines.css`, `list.css`, `page.css`, `sidebar.css`, `stack.css`, `stat.css`, `table.css`, `text.css`, `zz-reduced-motion.css`. 전용 스크립트: 없음. 아이콘: `arrow-left`, `calendar-blank`, `check-square`, `house`, `list`.
+- 묶음 주소에 든 원천 파일. CSS 조각: `00-base.css`, `button.css`, `cluster.css`, `frame.css`, `grid.css`, `heading.css`, `icon.css`, `lines.css`, `list.css`, `page.css`, `sidebar.css`, `stack.css`, `stat.css`, `table.css`, `text.css`, `zz-reduced-motion.css`. 전용 스크립트: `frame.js`. 아이콘: `arrow-left`, `calendar-blank`, `check-square`, `house`, `list`.
 - 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--cherrie-`를 붙여 `var(--cherrie-space-16)`·`var(--cherrie-border)`·`var(--cherrie-text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
 - 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
 - 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `cherrie-cluster`, 세로 쌓기는 `cherrie-stack`, 칸 나누기는 `cherrie-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
@@ -146,7 +146,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Frame
 
 ```html
 <a class="cherrie-skip" href="#main">본문으로 건너뛰기</a>
-<div class="cherrie-frame" data-arrange="app" data-scroll="regions">
+<div class="cherrie-frame" data-cherrie="frame" data-arrange="app" data-scroll="regions">
   <header data-region="head" data-line="bottom">
     <div class="cherrie-lines" data-pad="0">
       <div class="cherrie-cluster cherrie-cluster--between">
@@ -177,7 +177,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Frame
 틀 상자의 폭을 바꾼다. 768px 미만이면 탐색 칸이 숨고 막대의 메뉴 단추가 나온다. 메뉴 단추는 같은 탐색 요소를 서랍으로 연다
 
 ```html
-<div class="cherrie-frame" data-arrange="app" data-scroll="regions">
+<div class="cherrie-frame" data-cherrie="frame" data-arrange="app" data-scroll="regions">
   <header data-region="head" data-line="bottom">
     <div class="cherrie-lines" data-pad="0">
       <div class="cherrie-cluster cherrie-cluster--between cherrie-cluster--nowrap">
@@ -231,7 +231,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Frame
 
 ```html
 <div tabindex="0" role="region" aria-label="옆 칸 예시 무대(가로로 밀어 보기)">
-  <div class="cherrie-frame" data-scroll="regions">
+  <div class="cherrie-frame" data-cherrie="frame" data-scroll="regions">
     <header data-region="head" data-line="bottom">
       <div class="cherrie-lines" data-pad="0">
         <div class="cherrie-cluster cherrie-cluster--between cherrie-cluster--nowrap">
@@ -295,7 +295,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Frame
 틀 폭이 768px 미만이면 목록 칸과 본문 칸을 하나씩 본다. 목록 행을 누르면 본문, 본문의 돌아가기 단추를 누르면 목록이다
 
 ```html
-<div class="cherrie-frame" data-scroll="regions" style="--cherrie-sub-size: 240px">
+<div class="cherrie-frame" data-cherrie="frame" data-scroll="regions" style="--cherrie-sub-size: 240px">
   <section data-region="sub" data-fold="swap" data-line="end" aria-label="편지 목록">
     <div class="cherrie-lines" data-max="none">
       <ul class="cherrie-list cherrie-list--divided">

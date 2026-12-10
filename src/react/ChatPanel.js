@@ -2,11 +2,12 @@
 import * as React from "react";
 import { chatPanel as spec } from "../headless/core/index.js";
 import { createComponent } from "../headless/react/index.js";
-import { describe } from "../design/decorate.js";
+import { describe, createDecorator } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
 
 const h = React.createElement;
-const H = createComponent(spec, { decorate: describe, displayName: "ChatPanel" });
+// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
+const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "ChatPanel" });
 
 /** 헤드리스 부위 root. 모달이 아니다. Esc 는 창 안에 초점이 있을 때만 닫는다 */
 const ChatPanelRoot = React.forwardRef(function ChatPanelRoot({ className, children, ...props }, ref) {

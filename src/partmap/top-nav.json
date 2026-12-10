@@ -1,0 +1,57 @@
+{
+  "component": "TopNav",
+  "headless": "top-nav",
+  "parts": {
+    "root": {
+      "name": "Root",
+      "class": "cherrie-top-nav",
+      "tag": "header",
+      "states": [
+        "data-scrolled"
+      ],
+      "note": "스크롤 상자가 창이 아니면 data-scroll-target 에 상자 id"
+    },
+    "scroller": {
+      "name": "Scroller",
+      "note": "data-scroll-target 이 가리키는 스크롤 상자"
+    },
+    "inner": {
+      "name": "Inner",
+      "design": true,
+      "class": "cherrie-top-nav__inner",
+      "in": "root"
+    },
+    "brand": {
+      "name": "Brand",
+      "design": true,
+      "tag": "a",
+      "class": "cherrie-top-nav__brand",
+      "in": "inner"
+    },
+    "links": {
+      "name": "Links",
+      "design": true,
+      "tag": "nav",
+      "class": "cherrie-top-nav__links",
+      "in": "inner"
+    },
+    "link": {
+      "name": "Link",
+      "design": true,
+      "tag": "a",
+      "class": "cherrie-top-nav__link",
+      "in": "links",
+      "states": [
+        "aria-current"
+      ],
+      "note": "메뉴를 여는 단추로 쓸 때는 Menu.Trigger 에 같은 클래스(cherrie-top-nav__link)를 단다"
+    },
+    "actions": {
+      "name": "Actions",
+      "design": true,
+      "class": "cherrie-top-nav__actions",
+      "in": "inner"
+    }
+  },
+  "iconSlots": []
+}

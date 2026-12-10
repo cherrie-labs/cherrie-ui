@@ -2,11 +2,12 @@
 import * as React from "react";
 import { stat as spec } from "../headless/core/index.js";
 import { createComponent } from "../headless/react/index.js";
-import { describe } from "../design/decorate.js";
+import { describe, createDecorator } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
 
 const h = React.createElement;
-const H = createComponent(spec, { decorate: describe, displayName: "Stat" });
+// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
+const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "Stat" });
 
 /** 디자인만의 부위(div). 지표 묶음. 숫자 꼴은 data-format(exact·compact)으로 정한다 */
 const StatGroup = React.forwardRef(function StatGroup({ as, className, children, variant, ...props }, ref) {

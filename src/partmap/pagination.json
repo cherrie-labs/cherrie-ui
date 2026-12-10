@@ -1,0 +1,82 @@
+{
+  "component": "Pagination",
+  "headless": "pagination",
+  "parts": {
+    "root": {
+      "name": "Root",
+      "class": "cherrie-pagination",
+      "props": {
+        "aria-label": "쪽 넘김"
+      },
+      "states": [
+        "[hidden]",
+        "data-single"
+      ],
+      "note": "안은 헤드리스가 그린다(data-total·data-page, 건수형은 data-count·data-size)"
+    },
+    "prev": {
+      "vnode": true,
+      "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm",
+      "in": "root",
+      "states": [
+        ":disabled"
+      ]
+    },
+    "next": {
+      "vnode": true,
+      "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm",
+      "in": "root",
+      "states": [
+        ":disabled"
+      ]
+    },
+    "list": {
+      "vnode": true,
+      "class": "cherrie-pagination__list",
+      "in": "root"
+    },
+    "page": {
+      "vnode": true,
+      "class": "cherrie-pagination__page",
+      "in": "list",
+      "states": [
+        "aria-current"
+      ]
+    },
+    "gap": {
+      "vnode": true,
+      "class": "cherrie-pagination__gap",
+      "in": "list"
+    },
+    "position": {
+      "vnode": true,
+      "class": "cherrie-pagination__summary cherrie-pagination__position",
+      "in": "root"
+    },
+    "range": {
+      "vnode": true,
+      "class": "cherrie-pagination__summary cherrie-pagination__range",
+      "in": "root"
+    },
+    "nav": {
+      "vnode": true,
+      "class": "cherrie-pagination__nav",
+      "in": "root"
+    },
+    "sr-only": {
+      "vnode": true,
+      "class": "cherrie-sr-only",
+      "in": "position"
+    }
+  },
+  "iconSlots": [
+    {
+      "part": "prev",
+      "icon": "caret-left"
+    },
+    {
+      "part": "next",
+      "icon": "caret-right"
+    }
+  ]
+}

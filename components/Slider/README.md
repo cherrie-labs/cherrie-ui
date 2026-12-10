@@ -25,7 +25,7 @@
 
 - `data-cherrie="slider"`는 `.cherrie-slider`에 단다. 끄는 동안 채운 부분(`--_p`, 0~1)과 `output` 글자를 갱신한다.
 - `data-unit`은 값 뒤에 붙일 단위, `data-format="comma"`는 천 단위 쉼표다.
-- 명령형: `Cherrie.slider.set(el, value)`.
+- 명령형: `Cherrie.slider.set(el, value)`. 브라우저 범위 칸처럼 범위 안으로 당기고 `step`에 맞춘다(`step="1000"`에 21500 → 22,000).
 - 키보드는 네이티브 그대로다. 화살표 키·Home·End·PageUp·PageDown이 먹는다.
 - 채운 트랙은 `check-fill`(선택 표시와 같은 잉크), 빈 트랙은 `control-track`, 손잡이는 `control-knob`(흰색) + `check-border` 윤곽이다. 현재값(`cherrie-slider__value`)은 아래 최소·최대와 같은 본문 글꼴 + `tabular-nums`다(2026-12-06).
 

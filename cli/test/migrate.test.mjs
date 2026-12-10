@@ -28,10 +28,42 @@ const SMALL = {
   },
   layer: { from: "armatura", to: "cherrie" },
   global: { from: "Armatura", to: "Cherrie" },
+  event: { names: { "tree:select": "tree-list:select", "toggle:change": "toggle-button:change" } },
 };
 const small = compileRules(SMALL);
 const run = (text, opts) => convert(text, small, opts).text;
 const same = (s) => assert.equal(run(s), s, s);
+
+describe("옛 붙임표 이벤트 이름(실제 규칙)", () => {
+  const real = compileRules(JSON.parse(fs.readFileSync(DEFAULT_RULES, "utf8")));
+  it("cherrie-tabs-change·ui-tabs-change → cherrie-tabs:change", () => {
+    for (const old of ["ui-tabs-change", "cherrie-tabs-change"]) {
+      const r = convert(`el.addEventListener("${old}", f); new CustomEvent('${old}')`, real);
+      assert.equal(r.text, `el.addEventListener("cherrie-tabs:change", f); new CustomEvent('cherrie-tabs:change')`);
+      assert.equal(r.counts.get("event"), 2);
+    }
+  });
+  it("경계와 두 번 돌리기", () => {
+    for (const s of ["cherrie-tabs-changed", "my-cherrie-tabs-change", "cherrie-tabs:change", "cherrie-tabs-change-x"]) assert.equal(convert(s, real).text, s);
+  });
+});
+
+describe("클래스로만 알리던 변형에 속성 더하기(실제 규칙 addAttribute)", () => {
+  const real = compileRules(JSON.parse(fs.readFileSync(DEFAULT_RULES, "utf8")));
+  it("분할 Tabs 에 data-variant=\"segmented\"", () => {
+    const r = convert('<div class="cherrie-tabs cherrie-tabs--segmented" data-cherrie="tabs">', real);
+    assert.equal(r.text, '<div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented" data-cherrie="tabs">');
+    assert.equal(r.counts.get("addAttribute"), 1);
+    assert.equal(convert("<section class='ui-tabs ui-tabs--segmented'>", real).text, "<section class='cherrie-tabs cherrie-tabs--segmented' data-variant='segmented'>");
+    assert.equal(convert('<Tabs.Root className="cherrie-tabs--segmented x">', real).text, '<Tabs.Root className="cherrie-tabs--segmented x" data-variant="segmented">');
+  });
+  it("이미 있거나 다른 클래스·글 속이면 그대로, 두 번 돌려도 같다", () => {
+    for (const s of ['<div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented">', '<div data-variant="line" class="cherrie-tabs--segmented">',
+      '<div class="cherrie-tabs cherrie-tabs--segmented-x">', '<div class="cherrie-tabs">', 'querySelector(".cherrie-tabs--segmented")']) assert.equal(convert(s, real).text, s);
+    const once = convert('<div class="cherrie-tabs--segmented">', real).text;
+    assert.equal(convert(once, real).text, once);
+  });
+});
 
 describe("클래스 이름", () => {
   it("마크업과 선택자의 목록 이름", () => {
@@ -64,6 +96,17 @@ describe("클래스 이름", () => {
     same("ui-btn--lg-x");
   });
   it("경계는 ASCII 다. 한글 바로 뒤의 ui- 는 바꾼다", () => assert.equal(run("한ui-btn"), "한cherrie-btn"));
+});
+
+describe("사건 이름", () => {
+  it("목록의 사건 이름만 부품 이름 꼴로 바꾼다. 옛 앞부분 ui-·cherrie- 둘 다, 두 번 돌려도 같다", () => {
+    assert.equal(run('el.addEventListener("ui-tree:select", f)'), 'el.addEventListener("cherrie-tree-list:select", f)');
+    assert.equal(run("on('cherrie-toggle:change')"), "on('cherrie-toggle-button:change')");
+    same('"cherrie-tree-list:select"');
+  });
+  it("선택자·목록에 없는 사건·단어 중간은 그대로", () => {
+    for (const s of [".cherrie-tree:hover {}", "cherrie-tree:focus", "my-cherrie-tree:select", ".cherrie-tree:select"]) same(s);
+  });
 });
 
 describe("data 속성", () => {
@@ -120,6 +163,22 @@ describe("층과 전역 이름", () => {
   it("브랜드 글자는 그대로", () => {
     for (const s of ["Armatura 디자인 시스템", "# Armatura", "Armatura는 토큰", "<title>Armatura</title>", "armatura.css", "MyArmatura.x", "Armatura. 다음"]) same(s);
   });
+});
+
+describe("0.2 에서 뺀 접두 없는 옛 이벤트 이름", () => {
+  const real = compileRules(JSON.parse(fs.readFileSync(DEFAULT_RULES, "utf8")));
+  const conv = (s) => convert(s, real);
+  it("접두를 붙인다", () => {
+    const r = conv('el.addEventListener("time-input:change", f); on("datetime-input:change"); x.on(\'date-range-input:change\')');
+    assert.equal(r.text, 'el.addEventListener("cherrie-time-input:change", f); on("cherrie-datetime-input:change"); x.on(\'cherrie-date-range-input:change\')');
+    assert.equal(r.counts.get("event"), 3);
+  });
+  it("이미 접두가 있거나 더 긴 이름은 그대로", () => {
+    for (const s of ["cherrie-time-input:change", "cherrie-datetime-input:change", "my-time-input:change", "time-input:changed", "a:time-input:change"]) {
+      assert.equal(conv(s).text, s, s);
+    }
+  });
+  it("옛 ui- 접두는 한 번만 바뀐다", () => assert.equal(conv('"ui-time-input:change"').text, '"cherrie-time-input:change"'));
 });
 
 describe("두 번 돌려도 같다", () => {

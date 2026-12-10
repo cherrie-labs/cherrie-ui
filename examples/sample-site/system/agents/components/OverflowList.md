@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Overflo
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 13개(토큰 포함)와 스크립트 3개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 11.8KB · JS 약 4.5KB다(전체 압축판은 CSS 42.0KB · JS 118.9KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 13개(토큰 포함)와 스크립트 3개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 11.8KB · JS 약 4.5KB다(전체 압축판은 CSS 42.3KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/date-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/date-range-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/filter-bar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/overflow-list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/popover.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tag.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/time-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -288,7 +288,24 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 
 ## 행동
 
-ResizeObserver로 너비가 바뀌면 다시 잰다. 항목과 +N 단추의 폭, 항목 사이 간격을 포함한다. 원본 항목을 줄과 패널 사이로 옮기므로 항목의 이벤트 리스너와 상태가 유지된다. 복제본은 측정에만 쓰고 바로 지운다.
+ResizeObserver로 줄·항목·+N 단추의 크기가 바뀌면 다시 잰다. 항목과 +N 단추의 폭, 항목 사이 간격을 포함한다. +N 단추 자리는 「+전체 개수」 글자 폭으로 잡는다. 남은 수가 바뀌어 단추 글자가 짧아져도 줄에 두는 개수가 흔들리지 않는다. 항목 폭은 보일 때(줄 안이나 열린 상자 안) 잰 값을 기억해 쓰므로, 닫힌 상자에 있는 항목도 다시 펼 자리를 셀 수 있다. 원본 항목을 줄과 패널 사이로 옮기므로 항목의 이벤트 리스너와 상태가 유지된다. 줄과 상자 안 항목은 늘 원래 순서를 지킨다.
+
+React에서는 항목을 옮기지 않는다. 공급자 `<OverflowList>`의 `onCountChange`로 줄에 둘 개수를 받아, 앞 `count`개는 `<OverflowList.Track>` 안에, 나머지는 `<OverflowList.PanelList>` 안에 그린다. 처음에는 모두 줄에 둔다(폭을 재야 하므로 `count`의 첫 값은 항목 수). 최대 개수는 공급자의 `max` prop으로 준다.
+
+```jsx
+const [count, setCount] = useState(items.length);
+<OverflowList max="3" count={count} onCountChange={setCount}>
+  <OverflowList.Root>
+    <OverflowList.Track>
+      {items.slice(0, count).map(render)}
+      <OverflowList.More />
+    </OverflowList.Track>
+    <OverflowList.Panel>
+      <OverflowList.PanelList>{items.slice(count).map(render)}</OverflowList.PanelList>
+    </OverflowList.Panel>
+  </OverflowList.Root>
+</OverflowList>
+```
 
 +N 단추는 단추 크기가 아니라 **옆 항목의 모양**을 따른다. 항목 종류는 CSS `:has`로 가른다(단추에 `cherrie-btn--sm` 같은 클래스를 함께 달아도 이 모양이 이긴다).
 

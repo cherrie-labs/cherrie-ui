@@ -39,6 +39,11 @@ assert.equal(schemaProblems('t', { component: 'X', headless: 'x', parts: { a: { 
 assert.equal(schemaProblems('t', { component: 'X', headless: 'x', parts: { a: { in: 'b' } } }).length, 1);
 assert.equal(schemaProblems('t', { component: 'X', headless: 'x', parts: { a: { class: 'y' } }, extra: 1 }).length, 1);
 assert.deepEqual(schemaProblems('t', { component: 'X', headless: 'x', parts: { a: { class: 'y' } } }), []);
+// of 는 대응표의 다른 코어 부위를 가리킨다(없는 부위·별칭의 별칭·디자인 부위는 막는다)
+assert.deepEqual(schemaProblems('t', { component: 'X', headless: 'x', parts: { a: { class: 'y' }, b: { of: 'a' } } }), []);
+assert.equal(schemaProblems('t', { component: 'X', headless: 'x', parts: { b: { of: 'a' } } }).length, 1);
+assert.equal(schemaProblems('t', { component: 'X', headless: 'x', parts: { a: {}, b: { of: 'a' }, c: { of: 'b' } } }).length, 1);
+assert.equal(schemaProblems('t', { component: 'X', headless: 'x', parts: { a: {}, b: { of: 'a', design: true } } }).length, 1);
 assert.equal(hasClass('cherrie-dialog'), true);
 assert.equal(hasClass('cherrie-dialog__nope'), false);
 // 코어 없는 부품(static): main 부위 root 하나, headless 없음, vnode 없음
@@ -101,8 +106,8 @@ export function completeness(staticMaps, sources) {
 //    (MetadataList.Copy 가 함께 다는 cherrie-btn 은 Button 의 줄기라 빌린 것). 그리기 층(src/js)이 SVG·그림 안에 만드는 클래스는
 //    대응표 부위가 아니므로 DRAWN 에 까닭과 함께 적고, 그 파일에 실제로 있는지 본다(목록이 낡지 않게)
 {
-  const DATA = ['Timestamp', 'Stat', 'MetadataList', 'Timer', 'CodeBlock', 'Chat', 'Composer', 'ChatPanel', 'Chart', 'Mermaid', 'DataTable'];
-  const BORROWED = { 'cherrie-tabs': 'Tabs 부품의 클래스. Mermaid 보기 탭이 빌려 쓴다' };
+  const DATA = ['Timestamp', 'Stat', 'MetadataList', 'Timer', 'CodeBlock', 'Chat', 'Composer', 'ChatPanel', 'Chart', 'Mermaid', 'Popover', 'Tooltip', 'HoverCard', 'Banner', 'Toast', 'InlineConfirm', 'CopyButton', 'BottomSheet', 'OverflowList', 'DataTable'];
+  const BORROWED = { 'cherrie-tabs': 'Tabs 부품의 클래스. Mermaid 보기 탭이 빌려 쓴다', 'cherrie-icon': 'Icon 부품의 클래스. Banner 앞머리 아이콘이 빌려 쓴다' };
   // DataTable 이 빌려 쓰는 다른 부품의 클래스(그 부품들은 대응표의 뿌리 줄기가 달라 others 에 안 잡힌다)
   Object.assign(BORROWED, { 'cherrie-input-wrap': 'Input 의 아이콘 감싸개. DataTable 검색 칸이 빌려 쓴다', 'cherrie-select': 'Select 의 클래스. DataTable 쪽당 개수가 빌려 쓴다', 'cherrie-table-wrap': 'Table.Wrap 의 클래스. DataTable 이 표를 감쌀 때 빌려 쓴다' });
   /** @type {Record<string, { file: string, why: string, classes: string[] }>} */
@@ -154,10 +159,17 @@ export function completeness(staticMaps, sources) {
   assert.ok(coreComplete(dataMaps, sources).some(x => /cherrie-mermaid__wait/.test(x)), '완전성 검사(코어 부품)가 DRAWN 에서 뺀 클래스를 못 잡는다');
   DRAWN.Mermaid.classes = saved;
   // DataTable: 부위(Range)나 변형(scroll)을 빼도 잡는다
-  const c3 = structuredClone(dataMaps); delete c3.find(m => m.component === 'DataTable').parts.range;
-  assert.ok(coreComplete(c3, sources).some(x => /cherrie-datatable__range/.test(x)), '완전성 검사가 DataTable 에서 지운 부위를 못 잡는다');
-  const c4 = structuredClone(dataMaps); delete c4.find(m => m.component === 'DataTable').parts.root.variants;
-  assert.ok(coreComplete(c4, sources).some(x => /cherrie-datatable--scroll/.test(x)), '완전성 검사가 DataTable 에서 지운 변형을 못 잡는다');
+  const cd3 = structuredClone(dataMaps); delete cd3.find(m => m.component === 'DataTable').parts.range;
+  assert.ok(coreComplete(cd3, sources).some(x => /cherrie-datatable__range/.test(x)), '완전성 검사가 DataTable 에서 지운 부위를 못 잡는다');
+  const cd4 = structuredClone(dataMaps); delete cd4.find(m => m.component === 'DataTable').parts.root.variants;
+  assert.ok(coreComplete(cd4, sources).some(x => /cherrie-datatable--scroll/.test(x)), '완전성 검사가 DataTable 에서 지운 변형을 못 잡는다');
+  // 양성 대조: 부위 하나(Banner.Icon), 변형 하나(Banner tone success), 측정 상자(OverflowList.Measure)를 빼면 잡는다
+  const c4 = structuredClone(dataMaps); delete c4.find(m => m.component === 'Banner').parts.icon;
+  assert.ok(coreComplete(c4, sources).some(x => /cherrie-banner__icon/.test(x)), '완전성 검사(코어 부품)가 지운 부위를 못 잡는다');
+  const c5 = structuredClone(dataMaps); delete c5.find(m => m.component === 'Banner').parts.root.variants.tone.success;
+  assert.ok(coreComplete(c5, sources).some(x => /cherrie-banner--success/.test(x)), '완전성 검사(코어 부품)가 지운 변형을 못 잡는다');
+  const c6 = structuredClone(dataMaps); delete c6.find(m => m.component === 'OverflowList').parts.measure;
+  assert.ok(coreComplete(c6, sources).some(x => /cherrie-overflow__measure/.test(x)), '완전성 검사(코어 부품)가 지운 측정 상자를 못 잡는다');
 }
 
 // 7. 공개 묶음 칸(7단계 검토 반영): 생성기는 부품 이름으로 갈라지지 않고 대응표 칸(designExports·unpublished)을 따른다

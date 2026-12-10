@@ -21,7 +21,9 @@ function partCode(m, p) {
     'attrs.class'
   ].join(', ');
   const target = p.kind === 'design' ? q(p.tag) : `H.${p.HName}`;
-  const defaults = Object.entries({ ...(p.retag ? { as: p.tag } : {}), ...p.props }).map(([k, v]) => `${q(k)}: ${q(v)}, `).join('');
+  const defaults = Object.entries({ ...(p.retag ? { as: p.tag } : {}), ...p.props }).map(([k, v]) => `${q(k)}: ${q(v)}, `).join('')
+    // 코어 옵션을 읽는 속성(variant → data-variant). 작성자가 그 속성을 직접 주면 그쪽이 이긴다
+    + (p.optionAttrs || []).map(o => `${q(o.attr)}: props.${o.prop}, `).join('');
   const own = p.icon ? `slots.default ? slots.default() : [icon(${q(p.icon)})]` : 'slots.default ? slots.default() : []';
   const gen = sl => (sl.multi
     ? `h(H.Slot, { part: ${q(sl.name)}, rank: ${sl.rank}, render: ${m.component}${pascalOf(m, sl.name)} })`
@@ -59,10 +61,11 @@ function componentFile(m) {
   return `${HEAD(m.file)}import { defineComponent, h } from "vue";
 import { ${m.specExport} as spec${bSpecs} } from "../headless/core/index.js";
 import { createComponent } from "../headless/vue/index.js";
-import { describe } from "../design/decorate.js";
+import { describe, createDecorator } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
 
-const H = createComponent(spec, { decorate: describe, displayName: ${q(m.component)} });
+// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
+const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: ${q(m.component)} });
 ${bDefs}
 ${order.map(p => partCode(m, p)).join('\n')}
 /** 공급자. DOM 을 그리지 않는다. 옵션(${m.options.join(', ') || '없음'})·v-model 값(${m.controls.join(', ') || '없음'})·on<사건> 을 받는다 */
@@ -85,8 +88,8 @@ function sharedFile() {
   return `${HEAD('src/design/icons.js')}import { h, Text } from "vue";
 import { iconInner, iconWeight } from "../design/icons.js";
 
-/** 클래스 이름 잇기(빈 값은 뺀다) */
-export const cx = (...list) => list.filter(Boolean).join(" ") || undefined;
+/** 클래스 이름 잇기(빈 값과 겹친 이름은 뺀다. 두 부품의 부위를 as 로 한 요소에 겹치면 같은 클래스가 두 번 온다) */
+export const cx = (...list) => [...new Set(list.filter(Boolean).join(" ").split(/\\s+/).filter(Boolean))].join(" ") || undefined;
 
 /** 아이콘 하나. 바닐라 아이콘 런타임이 만드는 svg 와 같은 꼴이다. extra 는 svg 에 더하는 속성(class 는 합친다) */
 export function icon(name, weight, extra) {

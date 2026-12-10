@@ -143,6 +143,33 @@
       <div class="cherrie-combobox__control"><input class="cherrie-combobox__input" id="e-cb" type="text"></div>
     </div>
   </div>
+  <!-- 7. 폼 안의 Select: 필수 칸이 비어 제출하면 트리거로 초점, 폼 reset 이면 처음 값으로. optgroup 사이에 낀 option 은 그 자리에 선다 -->
+  <form id="e-form" style="display: grid; gap: 8px; width: 320px" onsubmit="event.preventDefault()">
+    <div class="cherrie-field">
+      <label class="cherrie-field__label" for="e-sel">담당 팀</label>
+      <div class="cherrie-select-wrap" data-cherrie="select">
+        <select class="cherrie-select" id="e-sel" required>
+          <option value="">선택해 주세요</option>
+          <optgroup label="개발">
+            <option>프론트엔드</option>
+            <option>백엔드</option>
+          </optgroup>
+          <option>디자인</option>
+          <optgroup label="개발">
+            <option>인프라</option>
+          </optgroup>
+          <optgroup label="운영">
+            <option>고객 지원</option>
+          </optgroup>
+        </select>
+        <i class="cherrie-icon" data-icon="caret-down"></i>
+      </div>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <button type="submit" class="cherrie-btn cherrie-btn--primary" id="e-form-submit">제출</button>
+      <button type="reset" class="cherrie-btn cherrie-btn--secondary" id="e-form-reset">되돌리기</button>
+    </div>
+  </form>
   <script>
   (() => {
     const COUNTRIES = [["kr", "대한민국"], ["jp", "일본"], ["us", "미국"], ["au", "호주"], ["at", "오스트리아"]].map(([value, label]) => ({ value, label }));
@@ -157,5 +184,13 @@
     });
   })();
   </script>
+  <!-- Frame: 건너뛰기 링크가 swap 으로 숨은 칸을 가리키면 보이는 칸으로 간다(좁은 틀) -->
+  <a class="cherrie-skip" id="e-skip" href="#e-fr-main">본문으로 건너뛰기</a>
+  <div style="inline-size: 420px; block-size: 240px">
+    <div class="cherrie-frame" data-cherrie="frame" data-scroll="regions">
+      <section data-region="sub" data-fold="swap" aria-label="편지 목록"><h2>편지 목록</h2><button type="button" id="e-fr-open" data-frame-view="main">첫 편지</button></section>
+      <div data-region="main" id="e-fr-main" tabindex="-1"><h2>첫 편지 본문</h2><button type="button" id="e-fr-back" data-frame-view="sub">목록</button></div>
+    </div>
+  </div>
 </body>
 </html>

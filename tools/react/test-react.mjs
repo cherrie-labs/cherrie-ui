@@ -14,6 +14,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { launchBrowser } from '../capture/browser.mjs';
 import { harness, SCENARIOS } from '../headless/scenarios.mjs';
 import { DATATABLE_NARROW, DATATABLE_NARROW_BEFORE, DATATABLE_CLIENT, DATATABLE_CLIENT_BEFORE, DATATABLE_SERVER, DATATABLE_SERVER_BEFORE, lateServerResponse } from '../headless/scenarios.mjs';
+import { INPUT_REACT } from '../headless/input/registry.mjs';
+import { auditInput } from './audit-input.mjs';
+import { checkEdgeInput } from './edge-input.mjs';
 import { build, OUT } from './build.mjs';
 import { createServer } from './serve.mjs';
 
@@ -35,11 +38,29 @@ const { open, compare } = harness({ browser, base, shotsDir });
 
 /** React 판이 있는 장면(경계 장면 Edge 는 바닐라 마크업만의 것이다) */
 const pickArg = args.includes('--component') ? args[args.indexOf('--component') + 1].split(',') : null;  // --component Menu,Dialog
-const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
+const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox', 'MultiSelect', 'Select', 'ToggleButton', 'ToggleGroup', 'SegmentedControl'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
+for (const n of ['ContextMenu', 'CommandPalette']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
+for (const n of ['List', 'RowList', 'TreeList']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
+// Toolbar: 더보기 단추의 Menu 는 연결 층이 중첩 부품(명세의 nested)으로 붙인다
+if (!pickArg || pickArg.includes('Toolbar')) REACT_SCENARIOS.push(['Toolbar', SCENARIOS.Toolbar]);
+// Select 의 바닥 시트(390px 손가락 화면). 쪽은 Select 의 것을 쓴다(이름 끝 Sheet 를 뗀다)
+if (!pickArg || pickArg.includes('Select')) REACT_SCENARIOS.push(['SelectSheet', SCENARIOS.SelectSheet]);
 // data 묶음(7단계)
 REACT_SCENARIOS.push(...['Timestamp', 'Stat', 'MetadataList', 'Timer', 'CodeBlock', 'Chat', 'Composer', 'ChatPanel'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]));
+/** 같은 쪽을 다른 보기로 여는 장면 → 그 쪽 폴더(이름 끝 Sheet 를 떼지 않는다: BottomSheet 는 제 쪽이다) */
+const VIEW_OF = { SelectSheet: 'Select' };
+const pageOf = n => VIEW_OF[n] || n;
+// 7단계 묶음 B(float)
+for (const n of ['Popover', 'Tooltip', 'Banner', 'InlineConfirm', 'HoverCard', 'Toast', 'CopyButton', 'BottomSheet', 'OverflowList']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
+// 7단계 묶음 D(탐색·쪽 틀)
+for (const n of ['Tabs', 'Accordion', 'Stepper', 'Pagination', 'SidebarNav', 'MobileNav', 'TopNav', 'ScrollArea', 'TableOfContents']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
+// 입력 부품 묶음(0.2 7단계 input)
+for (const n of INPUT_REACT) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
 
-/** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 따로 띄우면 같은 화소이고 장면을 이어 돌릴 때만 나는 차이만 적는다 */
+/** 오늘에 매인 날짜 부품. 시간대 시험(ssr-tz)이 한국 0시 30분 시계로 한 번 더 견준다 */
+const DATE_COMPONENTS = ['Calendar', 'DateInput', 'DateRangeInput', 'DateTimeInput'];
+
+/** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 원인을 확인하기 전에는 아무것도 적지 않는다(눈으로 같아도 허용으로 덮지 않는다) */
 const SHOT_ALLOW = {};
 
 let failed = false;
@@ -62,7 +83,8 @@ function report(title, r) {
   for (const s of r.shots) {
     console.log(`  캡처 「${s.label}」: 다른 화소 ${s.changedPixels} (${s.percent}%), 그 가운데 2 단계 넘게 다른 화소 ${s.visible}`);
     const allow = SHOT_ALLOW[`${title.split(' — ')[0]}/${s.label}`];
-    if (s.visible > 0 && allow && s.visible <= allow.visible) console.log(`    허용: ${allow.why}`);
+    if (s.visible > 0 && s.why) console.log(`    의도한 캡처 차이: ${s.why}`);
+    else if (s.visible > 0 && allow && s.visible <= allow.visible) console.log(`    허용: ${allow.why}`);
     else if (s.visible > 0) ok = false;
   }
   errs.forEach(e => { console.log(`  콘솔: ${e}`); ok = false; });
@@ -71,7 +93,8 @@ function report(title, r) {
 }
 
 /** 캡처만 하는 장면: 장면의 shot 걸음까지 그대로 따라가되 캡처를 찍는 걸음만 남긴다(390px 어두운 테마) */
-const shotOnly = scenario => scenario.map(([label, act, o = {}]) => [label, act, { ...o }]);
+// 넓은 폭에서만 뜻이 있는 걸음(wideOnly: 좁으면 그 칸이 접혀 옛 쪽도 누를 수 없다)은 뺀다
+const shotOnly = scenario => scenario.filter(([, , o = {}]) => !o.wideOnly).map(([label, act, o = {}]) => [label, act, { ...o }]);
 /** 좁은 폭(390px)에서는 표 머리·체크 칸·쪽당 개수가 목록 모양 뒤로 숨는다. 두 쪽 모두 누르기·고르기를 요소에 직접 보낸다(같은 걸음을 두 쪽에 똑같이) */
 const direct = scenario => scenario.map(([label, act, o = {}]) => [label, p => act(new Proxy(p, {
   get(t, k) {
@@ -104,7 +127,8 @@ try {
     const orig = console.error;
     console.error = (...a) => errors.push(a.join(' '));
     try {
-      for (const [name] of REACT_SCENARIOS) {
+      // 시트 장면(SelectSheet)은 같은 쪽(Select)이라 서버 그리기를 다시 하지 않는다
+      for (const [name] of REACT_SCENARIOS.filter(([n]) => !(n in VIEW_OF))) {
         const html = mod.render(name);
         const strictHtml = mod.render(name, true);
         assert.ok(html.length > 1000, `${name} 서버 그리기가 비었다`);
@@ -118,7 +142,51 @@ try {
           assert.match(html, /role="menu" popover="auto"/);
           assert.match(html, /aria-expanded="false"/);
         }
+        // 7단계 묶음 D: 제어 값·default<이름> 은 서버 그리기 첫 화면부터 맞다
+        if (name === 'Pagination') {
+          assert.match(html, /id="pg-main"[^>]*data-page="5"|data-page="5"[^>]*id="pg-main"/, 'defaultPage=5 가 서버 그리기에 있다');
+          assert.match(html, /aria-current="page"[^>]*aria-label="5쪽"|aria-label="5쪽"[^>]*aria-current="page"/, '5쪽 단추가 지금 쪽');
+        }
+        if (name === 'Stepper') {
+          assert.match(html, /id="stp"[^>]*data-step="1"|data-step="1"[^>]*id="stp"/, '제어 step=1 이 서버 그리기에 있다');
+          assert.match(html, /data-step="2"/, 'defaultStep=2 가 서버 그리기에 있다');
+        }
+        // 반대 검토 3: 항목 기준 값(탭·접이 항목·단계)도 서버 그리기 첫 화면부터 맞다. 붙기 전에는 작성자 prop 에서 읽은 항목으로 그린다
+        const tagOf = (re) => (html.match(re) || [''])[0];
+        if (name === 'Tabs') {
+          assert.match(html, /role="tablist"/);
+          // 분할 단추: 데모는 Tabs.Root 에만 variant 를 준다. 생성 부품이 그 값을 data-variant 로도 내야 코어 옵션에 닿는다
+          assert.match(html, /<section[^>]*id="pv-seg"[^>]*>/, '분할 단추 데모가 서버 그리기에 있다');
+          assert.match(html.match(/<section[^>]*id="pv-seg"[^>]*>/)[0], /data-variant="segmented"/, 'Tabs.Root variant="segmented" 가 data-variant 를 낸다');
+          for (const [on, offs, panel, hiddenPanels] of [['t1', ['t2', 't3'], 'p1', ['p2', 'p3']], ['s2', ['s1', 's3'], null, []]]) {
+            const t = tagOf(new RegExp(`<button[^>]*id="${on}"[^>]*>`));
+            assert.match(t, /aria-selected="true"/, `defaultValue 탭 ${on} 이 골라져 있다: ${t}`);
+            assert.match(t, /tabindex="0"/, `${on} 만 Tab 으로 닿는다`);
+            for (const off of offs) {
+              const o = tagOf(new RegExp(`<button[^>]*id="${off}"[^>]*>`));
+              assert.match(o, /aria-selected="false"/, `${off} 는 고르지 않았다: ${o}`);
+              assert.match(o, /tabindex="-1"/);
+            }
+            if (panel) assert.doesNotMatch(tagOf(new RegExp(`<div[^>]*id="${panel}"[^>]*>`)), /hidden/, `${panel} 은 보인다`);
+            for (const hp of hiddenPanels) assert.match(tagOf(new RegExp(`<div[^>]*id="${hp}"[^>]*>`)), /hidden=""/, `${hp} 는 숨는다`);
+          }
+          assert.match(tagOf(/<div[^>]*id="sp1"[^>]*>/), /aria-labelledby="s2"/, '분할 탭 패널은 고른 탭(s2)을 가리킨다');
+        }
+        if (name === 'Accordion') {
+          assert.match(html, /<details name="[^"]*" data-value="faq-0"[^>]*open=""/, 'defaultValue 항목(faq-0)이 열려 있다');
+          assert.doesNotMatch(html, /<details[^>]*data-value="faq-1"[^>]*open=""/, '다른 항목은 닫혀 있다');
+        }
+        if (name === 'Stepper') {
+          const lis = html.match(/<li class="cherrie-stepper__step"[^>]*>/g) || [];
+          assert.equal(lis[1], '<li class="cherrie-stepper__step" aria-current="step" data-current="">', '제어 step=1: 둘째 단계가 지금');
+          assert.match(lis[0], /data-status="done"/);
+          assert.equal(lis[6], '<li class="cherrie-stepper__step" aria-current="step" data-current="">', 'defaultStep=2: 둘째 목록의 셋째 단계가 지금');
+          const status = [...html.matchAll(/cherrie-stepper__status">([^<]*)</g)].map(m => m[1]);
+          assert.deepEqual(status.slice(0, 4), [' (완료)', ' (진행 중)', ' (예정)', ' (예정)'], '화면 낭독기 상태 글자');
+        }
         if (name === 'Combobox') {
+          // 반대 검토 10: 값만 알고 옵션 이름표를 아직 모르면 입력 칸에 코드값(kr)을 보이지 않는다
+          assert.match(tagOf(/<input[^>]*id="cb-sel"[^>]*>/), /value=""/, `defaultValue="kr" 입력 칸: ${tagOf(/<input[^>]*id="cb-sel"[^>]*>/)}`);
           assert.match(html, /role="combobox"/);
           assert.match(html, /class="cherrie-listbox"[^>]*role="listbox"|role="listbox"[^>]*class="cherrie-listbox"/);
           assert.match(html, /aria-label="목록 열기"/);
@@ -146,7 +214,7 @@ try {
   const titles = { '': 'React 19', '-18': 'React 18', '-strict': 'React 19 StrictMode', '-ssr': 'React 19 SSR 수화' };
   for (const v of want('compare') ? variants : []) {
     for (const [component, scenario] of REACT_SCENARIOS) {
-      const r = await compare(component, scenario, { after: `/components/${component}/react.html${v.q}`, ready: 'html[data-react-ready]', tag: v.tag });
+      const r = await compare(component, scenario, { after: `/components/${pageOf(component)}/react.html${v.q}`, ready: 'html[data-react-ready]', tag: v.tag });
       report(`${component} — ${titles[v.tag]}`, r);
     }
   }
@@ -180,10 +248,105 @@ try {
     else fail(`DataTable 늦게 온 옛 응답(React ${v}): ${JSON.stringify(late)} ${errors.join(' ')}`);
   }
 
+  /* 2-1. 시간대·로캘이 다른 SSR 수화: 서버(이 Node)는 UTC, 브라우저는 UTC+14·en-US 로 띄운다.
+     같은 시간대의 개발 기기에서는 서버 그림과 브라우저 첫 그림이 같아 시각·시간대 의존 글자(오늘, 시간대 이름)가 숨는다.
+     그런 글자는 붙은 뒤($mount)에 채워야 수화가 어긋나지 않는다 */
+  if (want('compare') || want('ssr-tz')) {
+    const tz0 = process.env.TZ;
+    process.env.TZ = 'UTC';
+    const ctx = await browser.newContext({ timezoneId: 'Pacific/Kiritimati', locale: 'en-US' });
+    try {
+      // 같은 쪽을 다른 보기로 여는 장면(SelectSheet 는 Select 쪽)은 그 쪽 하나로 센다
+      for (const component of new Set(REACT_SCENARIOS.map(([n]) => pageOf(n)))) {
+        const page = await ctx.newPage();
+        const errs = [];
+        page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+        page.on('pageerror', e => errs.push(String(e)));
+        await page.goto(`${base}/components/${component}/react.html?ssr`);
+        await page.waitForSelector('html[data-react-ready]');
+        await page.waitForTimeout(200);
+        await page.close();
+        if (errs.length) fail(`${component}: 서버 UTC·브라우저 UTC+14 en-US 수화에서 콘솔 오류 ${errs.length}개\n      ${errs[0].split('\n').filter(l => /^\s*[+-] /.test(l)).concat(errs[0].split('\n')[0]).slice(0, 8).join('\n      ')}`);
+        else pass(`${component}: 서버와 브라우저의 시간대·로캘이 달라도 SSR 수화에 콘솔 오류 0개`);
+      }
+    } finally {
+      await ctx.close();
+      if (tz0 === undefined) delete process.env.TZ; else process.env.TZ = tz0;
+    }
+
+    /* 서버는 UTC 로 전날, 브라우저는 현지(한국 UTC+9)로 다음날인 때: 한국 0시 30분. 첫 그림의 오늘은 UTC 날짜(date.js firstToday)라
+       붙은 뒤 오늘과 그로부터 나온 값(오늘 표시, Tab 날, 보는 달, 예시의 min·max, 빠른 범위)이 모두 기기의 오늘로 넘어가야 한다.
+       브라우저 시계는 이 시험이 도는 UTC 날짜의 15시 30분(한국 다음날 0시 30분)에 멈춘다. 서버 그림의 오늘(실제 UTC 날짜)과 같은 날이라
+       수화는 같은 첫 그림을 받고, 옛 쪽(미리보기)도 같은 시계로 견준다 */
+    const now = new Date();
+    const kstAt = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 15, 30));
+    const kstContexts = new Set();
+    const kst = harness({
+      base, shotsDir,
+      browser: {
+        /** @param {Record<string, unknown>} o */
+        newPage: async o => {
+          const c = await browser.newContext({ ...o, timezoneId: 'Asia/Seoul' });
+          kstContexts.add(c);
+          const page = await c.newPage();
+          await page.clock.setFixedTime(kstAt);
+          page.on('close', () => { kstContexts.delete(c); c.close().catch(() => {}); });
+          return page;
+        }
+      }
+    });
+    process.env.TZ = 'UTC';
+    try {
+      for (const [component, scenario] of REACT_SCENARIOS.filter(([n]) => DATE_COMPONENTS.includes(n))) {
+        for (const v of [{ tag: '-kst', q: '' }, { tag: '-kst-ssr', q: '?ssr' }]) {
+          const r = await kst.compare(component, scenario, { after: `/components/${component}/react.html${v.q}`, ready: 'html[data-react-ready]', tag: v.tag });
+          report(`${component} — 서버 UTC 전날·브라우저 한국 다음날 0시 30분${v.q ? ' SSR 수화' : ''}`, r);
+        }
+      }
+    } finally {
+      await Promise.all([...kstContexts].map(c => c.close().catch(() => {})));
+      if (tz0 === undefined) delete process.env.TZ; else process.env.TZ = tz0;
+    }
+  }
+
   /* 3. 390px 어두운 테마 캡처 */
   for (const [component, scenario] of want('compare') ? REACT_SCENARIOS : []) {
-    const r = await compare(component, shotOnly(scenario), { after: `/components/${component}/react.html`, ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: '-390-dark' });
+    const r = await compare(component, shotOnly(scenario), { after: `/components/${pageOf(component)}/react.html`, ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: '-390-dark' });
     report(`${component} — 390px 어두운 테마`, r);
+  }
+
+  /* 3-1. 입력 부품 묶음(0.2 7단계 input): 견주기가 동어반복이 아닌가(손으로 적은 대응표 클래스, 설명 못 하는 클래스, 양성 대조) */
+  if (want('audit') || want('compare')) {
+    const list = INPUT_REACT.filter(n => !pickArg || pickArg.includes(n));
+    if (list.length) await auditInput({ open, components: list, fail, pass });
+  }
+
+  /* 3-2. 입력 부품 묶음: StrictMode 로 붙였다 떼었다 다시 붙여도 붙을 때의 바깥 알림(처음 change 등)이 한 번만 나간다 */
+  if (want('compare') || want('strict-emit')) {
+    const list = INPUT_REACT.filter(n => !pickArg || pickArg.includes(n));
+    const sent = async (component, q) => {
+      const page = await browser.newPage();
+      // 문서에 보내는 cherrie-<부품>:<사건> 을 모두 적는다(사건 이름을 몰라도 세도록 dispatchEvent 를 감싼다)
+      await page.addInitScript(() => {
+        window.__sent = [];
+        const orig = EventTarget.prototype.dispatchEvent;
+        EventTarget.prototype.dispatchEvent = function (e) {
+          if (/^cherrie-[a-z-]+:/.test(e.type)) window.__sent.push(`${e.type} ${JSON.stringify(e.detail ?? null)}`);
+          return orig.call(this, e);
+        };
+      });
+      await page.goto(`${base}/components/${component}/react.html${q}`);
+      await page.waitForSelector('html[data-react-ready]');
+      await page.waitForTimeout(300);
+      const out = await page.evaluate(() => window.__sent);
+      await page.close();
+      return out;
+    };
+    for (const component of list) {
+      const once = await sent(component, ''), strict = await sent(component, '?strict');
+      if (JSON.stringify(strict) === JSON.stringify(once)) pass(`${component}: StrictMode 에서도 붙을 때의 알림이 한 번(${once.length}개)`);
+      else fail(`${component}: StrictMode 의 붙을 때 알림 ${strict.length}개, 보통 ${once.length}개\n      보통 ${JSON.stringify(once)}\n      Strict ${JSON.stringify(strict)}`);
+    }
   }
 
   /* 5. 제어·비제어 값, 여러 루트(공유 저장소 경계), StrictMode. React 19·18 */
@@ -270,11 +433,11 @@ try {
     d = await dt('dt-acc');
     check(d.q === '' && d.size === '5' && d.sort === 'descending' && d.state === '1/b,e,d,c,a', `코드로 바꾼 값: 검색·쪽당 개수·정렬(${JSON.stringify(d)})`);
     check(d.checked.split(',').sort().join(',') === 'a,c' && d.all === 'falsetrue', `코드로 고른 행: 체크와 전체 칸 일부(${JSON.stringify(d)})`);
-    const before = (await logOf('dt-acc:')).length;
+    const dtBefore = (await logOf('dt-acc:')).length;
     const n0 = await page.evaluate(() => window.T['dt-acc'].renders());
     await page.evaluate(() => window.T['dt-acc'].setSelected(['a', 'c'])); await tick();
     const n1 = await page.evaluate(() => window.T['dt-acc'].renders());
-    check((await logOf('dt-acc:')).length === before, '같은 내용의 배열을 다시 내려도 onSelectedChange 를 부르지 않는다(되울림 없음)');
+    check((await logOf('dt-acc:')).length === dtBefore, '같은 내용의 배열을 다시 내려도 onSelectedChange 를 부르지 않는다(되울림 없음)');
     check(n1 - n0 <= 2, `같은 내용의 배열 되울림은 한 번만 다시 그린다(${n1 - n0})`);
     // 거부하는 부모: 쪽당 개수·쪽 넘김도 요청만
     await page.selectOption('#dt-rej-size', '5'); await tick();
@@ -292,6 +455,62 @@ try {
     check(def.log.length === 0, `처음 값은 서버 모드 sort·search·page 사건을 내지 않는다(${def.log})`);
     check(def.live === '', `처음 값은 알리지 않는다(${def.live})`);
     check(def.state === '2/c,d', `defaultPage=2 를 지킨다(${def.state})`);
+
+    // List·TreeList 제어 값(요청-승인): 누르기는 on<값>Change 만, 부모가 받아들여야 바뀐다
+    const sel = ids => page.evaluate(ids => ids.map(id => document.getElementById(id).getAttribute('aria-selected')), ids);
+    const exp = id => page.evaluate(id => document.getElementById(id).getAttribute('aria-expanded'), id);
+    check((await sel(['ls-acc-b', 'ls-rej-b'])).join() === 'true,true', '제어 List value="b" 가 aria-selected 로 나온다');
+    await page.click('#ls-acc-c'); await page.click('#ls-rej-a'); await tick();
+    let l = await sel(['ls-acc-b', 'ls-acc-c', 'ls-rej-a', 'ls-rej-b']);
+    s = await state();
+    check(l.join() === 'false,true,false,true' && s.log.includes('ls-acc:c') && s.log.includes('ls-rej:a'),
+      `List: 받아들이면 c 로, 거부하면 b 그대로(onValueChange 는 둘 다 온다)(${l})`);
+    check(await page.evaluate(() => document.activeElement && document.activeElement.id) === 'ls-rej-a', 'List: 거부해도 누른 항목으로 초점은 옮긴다');
+    await page.evaluate(() => window.T.setListValue('a')); await tick();
+    check((await sel(['ls-acc-a', 'ls-acc-c'])).join() === 'true,false', '부모가 List value 를 a 로 바꾸면 따른다');
+    check((await sel(['tr-acc-r', 'tr-rej-r'])).join() === 'true,true' && await exp('tr-acc-p') === 'false', '제어 TreeList value="r"·expanded=[] 가 속성으로 나온다(마크업의 펼침보다 제어 값)');
+    await page.click('#tr-acc-p-caret'); await page.click('#tr-rej-p-caret'); await tick();
+    s = await state();
+    check(await exp('tr-acc-p') === 'true' && await exp('tr-rej-p') === 'false' && s.log.includes('tr-acc:expanded:p') && s.log.includes('tr-rej:expanded:p'),
+      `TreeList: 갈매기 → onExpandedChange([p]), 받아들이면 펼치고 거부하면 접힌 그대로(${await exp('tr-acc-p')}, ${await exp('tr-rej-p')})`);
+    await page.click('#tr-acc-a'); await tick();
+    check((await sel(['tr-acc-a', 'tr-acc-r'])).join() === 'true,false', 'TreeList: 받아들이면 누른 항목을 고른다');
+    await page.click('#tr-rej-p'); await tick();
+    s = await state();
+    check((await sel(['tr-rej-p', 'tr-rej-r'])).join() === 'false,true' && s.log.includes('tr-rej:value:p'), 'TreeList: 거부하면 고름이 그대로(onValueChange 는 온다)');
+    await page.evaluate(() => window.T.setTreeExpanded([])); await tick();
+    check(await exp('tr-acc-p') === 'false', '부모가 expanded 를 []로 바꾸면 접는다');
+
+    // Select: 원본 <select> value 를 부모가 쥔다. 거부하면 화면(트리거)과 폼 값(원본) 모두 a 로 남는다
+    const pickSel = async id => { await page.click(`#${id}-trigger`); await tick(); await page.click(`#${id}-list [role="option"]:nth-child(2)`); await page.waitForTimeout(150); };
+    await pickSel('se-acc'); await pickSel('se-rej');
+    const selOut = await page.evaluate(() => ['se-acc', 'se-rej'].map(id => [document.getElementById(id).value, document.getElementById(`${id}-trigger`).textContent.trim()]));
+    s = await state();
+    check(selOut[0][0] === 'b' && selOut[0][1] === '비', `Select 받아들임: 원본 b, 트리거 비(${selOut[0]})`);
+    check(selOut[1][0] === 'a' && selOut[1][1] === '에이' && s.log.includes('se-rej:b'), `Select 거부: onChange(b) 는 오지만 원본·트리거 모두 a(${selOut[1]})`);
+
+    // MultiSelect: 거부하면 태그·폼 값이 그대로다. 부모가 다른 차례·없는 값을 줘도 onValueChange 가 다시 오지 않는다(되울림 없음)
+    const tags = id => page.evaluate(id => ({ hidden: [...document.querySelectorAll(`input[type=hidden][name="${id}"]`)].map(i => i.value).join(',') }), id);
+    for (const id of ['mu-acc', 'mu-rej']) { await page.focus(`#${id}`); await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter'); await page.keyboard.press('Escape'); await tick(); }
+    const ma = await tags('mu-acc'), mr = await tags('mu-rej');
+    s = await state();
+    check(ma.hidden === 'a,b' && s.log.includes('mu-acc:a,b'), `MultiSelect 받아들임: 폼 값 a,b(${JSON.stringify(ma)})`);
+    check(mr.hidden === 'a' && s.log.includes('mu-rej:a,b'), `MultiSelect 거부: onValueChange(a,b) 는 오지만 폼 값은 a(${JSON.stringify(mr)})`);
+    const before = (await state()).log.length;
+    await page.evaluate(() => window.T.setMulti(['b', 'a', 'zz'])); await tick();
+    await page.evaluate(() => window.T.setMulti(['c'])); await tick();
+    const echoed = (await state()).log.slice(before).filter(l => l.startsWith('mu-acc:'));
+    check(echoed.length === 0 && (await tags('mu-acc')).hidden === 'c', `MultiSelect: 부모가 ["b","a","zz"]·["c"] 를 줘도 되울리지 않는다(${echoed.join(' ')})`);
+
+    // 시트 꼴 대화상자: 공급자 <Dialog sheet> 하나가 정한다. 코어가 뿌리에 data-sheet-form 을 적고, CSS 가 390px 에서 그 표지로 시트 꼴을 그린다
+    await page.addStyleTag({ path: path.join(here, '../../dist/armatura.css') });
+    await page.setViewportSize({ width: 390, height: 800 });
+    const sheetOut = await page.evaluate(() => ['sheet-dlg', 'plain-dlg'].map(id => {
+      const el = document.getElementById(id);
+      return [el.hasAttribute('data-sheet-form'), getComputedStyle(el).placeItems];
+    }));
+    check(sheetOut[0][0] && sheetOut[0][1] === 'end stretch', `<Dialog sheet>: 뿌리 data-sheet-form, 390px 에서 시트 꼴(${sheetOut[0]})`);
+    check(!sheetOut[1][0] && sheetOut[1][1] !== 'end stretch', `<Dialog>: 표지·시트 꼴 없음(${sheetOut[1]})`);
 
     // 여러 루트: 첫 루트의 서랍 A·B 는 쌓이고, 둘째 루트의 서랍 A 는 따로 첫 단이다
     await page.click('#r1-a-open'); await page.waitForTimeout(400);
@@ -384,11 +603,30 @@ try {
     const tl = await el('tl-dlg', e => [e.getAttribute('aria-labelledby'), e.querySelector('h2') && e.querySelector('h2').id]);
     check(!!tl[0] && tl[0] === tl[1], `Dialog.Title 이 aria-labelledby 로 이어진다(${tl})`);
 
+    // 모달 위 토스트: Dialog.Content 안의 <Toast.Region> 에 띄우면 모달 위에서 누르고 초점을 받는다
+    await tap('#tm-open'); await w(400); await tap('#tm-show'); await w(400);
+    const tm = await page.evaluate(() => {
+      const close = document.querySelector('#tm-region [data-cherrie-part="close"]');
+      if (!close) return null;
+      const r = close.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      close.focus();
+      return { hit: !!hit && close.contains(hit), focused: document.activeElement === close };
+    });
+    check(!!tm && tm.hit && tm.focused, `모달 안 토스트 영역: 닫기 단추를 누를 수 있고 초점을 받는다(${JSON.stringify(tm)})`);
+    // 경계 쪽에는 토스트 움직임 CSS 가 없어 나가는 움직임의 끝(600ms)까지 기다린다
+    await tap('#tm-region [data-cherrie-part="close"]'); await w(900);
+    check(await page.evaluate(() => document.querySelectorAll('#tm-region [data-cherrie-part="toast"]').length) === 0, '모달 안 토스트를 포인터로 닫는다');
+    await page.keyboard.press('Escape'); await w(500);
+
     // 머리 없이 제목만 둔 둘째 단 서랍: 돌아가기 단추가 상자 맨 앞에
     await tap('#bn-a-open'); await w(400); await tap('#bn-b-open'); await w(400);
     const back = await el('bn-b', e => { const b = e.querySelector('[data-cherrie-part="back"]'); return b && [b.parentElement.tagName, b.getAttribute('aria-label')]; });
     check(!!back, `머리 없는 둘째 단 서랍에 돌아가기 단추(${back})`);
     await page.keyboard.press('Escape'); await w(450); await page.keyboard.press('Escape'); await w(450);
+    // aria-invalid 합치기: 작성자 "true" 는 코어 "false" 에 덮이지 않는다. 표시 없는 칸은 코어 값 "false"(양성 대조)
+    const invA = await el('inv-author', e => e.getAttribute('aria-invalid')), invC = await el('inv-core', e => e.getAttribute('aria-invalid'));
+    check(invA === 'true' && invC === 'false', `aria-invalid: 작성자 true 는 남고(${invA}), 표시 없으면 코어 값(${invC})`);
 
     // as 규칙(디자인만의 부위): 결과 태그가 button 이면 type="button"(작성자가 주면 그것), role 은 as 를 바꿔도 남는다
     check(await el('as-btn', e => e.getAttribute('type')) === 'button', '디자인 부위 as="button" 에 type="button"');
@@ -421,6 +659,98 @@ try {
     await w(2000);
     const r1 = await page.evaluate(() => window.T.renders.tm);
     check(r1 - r0 >= 1 && r1 - r0 <= 3, `도는 타이머는 2초에 다시 그림 1~3번(째깍마다면 8번)(${r1 - r0})`);
+    // 작성자 aria-current 가 원천(묶음 D 후속): 코어 선택이 표시를 하나 더 얹지 않는다. aria-current 와 data-current 는 늘 짝
+    const cur = root => page.evaluate(r => [...document.querySelectorAll(`#${r} a`)].map(a => `${a.getAttribute('aria-current') || '-'}/${a.hasAttribute('data-current') ? 'd' : '-'}`).join(' '), root);
+    check(await cur('ac-auth') === 'page/d -/- -/-' && await cur('ac-bare') === '-/- -/- -/-', `처음: 작성자 표시만(${await cur('ac-auth')} | ${await cur('ac-bare')})`);
+    // 앞 장면의 겹이 화면을 가릴 수 있어 요소를 바로 누른다(가림과 무관한 확인)
+    await page.evaluate(() => ['ac-a-1', 'ac-b-1'].forEach(id => document.getElementById(id).click())); await w(200);
+    check(await cur('ac-auth') === 'page/d -/- -/-', `작성자가 aria-current 를 쥔 사이드바: 다른 항목을 눌러도 지금 표시는 작성자 것 하나(${await cur('ac-auth')})`);
+    check(await cur('ac-bare') === '-/- page/d -/-', `작성자 표시가 없는 사이드바: 코어가 누른 항목을 지금으로(${await cur('ac-bare')})`);
+
+    // 반대 검토(PR #106) 1·2·5: 탐색 부품의 제어 값
+    const nav = () => page.evaluate(() => window.T.nav.splice(0));
+    const selOf = p => page.evaluate(pp => [1, 2, 3].map(i => { const t = document.getElementById(`${pp}${i}`); return `${t.getAttribute('aria-selected')}/${t.getAttribute('tabindex')}`; }).join(' '), p);
+    const active = () => page.evaluate(() => document.activeElement && (document.activeElement.id || document.activeElement.textContent.trim()));
+    // 앞 장면의 모달이 남아 있으면 뒤가 inert 라 초점·누르기가 막힌다
+    await page.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())); await w(700);
+    let n = await nav();
+    // 붙을 때: 기본값·부모 값은 알리지 않는다(change 없음). 범위 밖 값은 코어가 바로잡은 값을 한 번만 요청한다
+    check(!n.some(x => /change$/.test(x)), `기본값·부모 값으로 붙을 때 change 를 내지 않는다(${n})`);
+    check(n.filter(x => x.startsWith('cto:')).join() === 'cto:cto1', `없는 탭 id 는 첫 탭을 한 번 요청한다(${n})`);
+    check(n.filter(x => x.startsWith('pgo:')).join() === 'pgo:5', `page=99 total=5 는 5쪽을 한 번 요청한다(${n})`);
+    check(n.filter(x => x.startsWith('sto:')).join() === 'sto:3', `step=10(단계 3개)은 3 을 한 번 요청한다(${n})`);
+    check(await selOf('ctd') === 'false/-1 true/0 false/-1', `defaultValue 탭(${await selOf('ctd')})`);
+    // 부모가 값을 바꾸지 않고 다시 그려도(범위 밖 값 그대로) 요청을 되풀이하지 않는다
+    await page.evaluate(() => window.T.setCur(0)); await page.evaluate(() => window.T.setTab('cta1')); await w(100);
+    n = await nav();
+    check(!n.some(x => /^(cto|pgo|sto):/.test(x)), `다시 그려도 바로잡기 요청을 되풀이하지 않는다(${n})`);
+
+    // 제어 Tabs 키보드: 승인하는 부모는 → 한 번에 고르고 초점도 옮긴다. 거부하는 부모는 그대로(초점도 그대로)
+    await page.focus('#cta1'); await page.keyboard.press('ArrowRight'); await w(100);
+    check(await selOf('cta') === 'false/-1 true/0 false/-1' && await active() === 'cta2', `승인: → 한 번에 둘째 탭이 골라지고 초점도 간다(${await selOf('cta')}, 초점 ${await active()})`);
+    n = await nav();
+    check(n.join() === 'cta:cta2,cta:change', `승인: 요청 한 번, change 한 번(${n})`);
+    await page.focus('#ctr1'); await page.keyboard.press('ArrowRight'); await w(100);
+    check(await selOf('ctr') === 'true/0 false/-1 false/-1' && await active() === 'ctr1', `거부: 고른 탭과 초점이 그대로(${await selOf('ctr')}, 초점 ${await active()})`);
+    n = await nav();
+    check(n.join() === 'ctr:ctr2', `거부: 요청만 한 번(${n})`);
+    // 코드로 select(): 제어 중이면 요청, 부모가 받으면 고른다(초점은 옮기지 않는다)
+    await page.evaluate(() => window.T.tabsApi.current.select('cta3')); await w(100);
+    check(await selOf('cta') === 'false/-1 false/-1 true/0', `select() 를 부모가 받으면 셋째 탭(${await selOf('cta')})`);
+    // 앱이 aria-selected 를 옮긴다(비제어)
+    await page.evaluate(() => window.T.setUsel('ctu3')); await w(100);
+    check(await selOf('ctu') === 'false/-1 false/-1 true/0', `앱이 aria-selected 를 옮기면 따른다(${await selOf('ctu')})`);
+    nav();
+
+    // 제어 Accordion: 승인하는 부모는 열고, 거부하는 부모는 닫힌 채. toggle() 도 요청
+    const openOf = p => page.evaluate(pp => [0, 1].map(i => document.getElementById(`${pp}-${i}`).open ? 'o' : '-').join(''), p);
+    await page.evaluate(() => document.getElementById('cacc-0-t').click()); await w(150);
+    await page.evaluate(() => document.getElementById('cacr-0-t').click()); await w(150);
+    check(await openOf('cacc') === 'o-' && await openOf('cacr') === '--', `Accordion 승인은 열고 거부는 닫힌 채(${await openOf('cacc')} ${await openOf('cacr')})`);
+    await page.evaluate(() => window.T.accApi.current.toggle(1)); await w(150);
+    check(await openOf('cacc') === 'oo', `toggle(1) 을 부모가 받으면 둘째도 열린다(${await openOf('cacc')})`);
+    n = await nav();
+    check(n.includes('cacr:cacr-0') && n.includes('cacc:cacc-0 cacc-1'), `Accordion 요청(${n})`);
+
+    // 제어 Pagination: 「다음」을 승인하면 4쪽, 초점은 「다음」에 남는다(쪽 번호로 튀지 않는다)
+    await page.evaluate(() => { const b = [...document.querySelectorAll('#cpg button')].find(x => /다음/.test(x.textContent)); b.focus(); b.click(); }); await w(150);
+    const pg = await page.evaluate(() => ({ page: document.getElementById('cpg').getAttribute('data-page'), focus: document.activeElement.textContent.trim() }));
+    check(pg.page === '4' && /다음/.test(pg.focus), `Pagination 「다음」 승인 뒤 4쪽, 초점은 「다음」(${JSON.stringify(pg)})`);
+    // 앱이 Stepper 의 aria-current 를 옮긴다
+    await page.evaluate(() => window.T.setCur(2)); await w(100);
+    const st = await page.evaluate(() => document.getElementById('cstc').getAttribute('data-step'));
+    check(st === '2', `앱이 aria-current="step" 을 옮기면 Stepper 가 따른다(data-step ${st})`);
+    nav();
+    // 분할 Tabs: 공급자에 variant 없이 Tabs.Root 의 variant 만으로 분할로 동작한다(표시줄이 고른 탭 끝에서 끝까지)
+    {
+      const { page: tp, errors: terr } = await open(`/components/Tabs/react.html${q}`, { ready: 'html[data-react-ready]' });
+      await tp.waitForTimeout(300);
+      const seg = await tp.evaluate(() => {
+        const r = document.getElementById('pv-seg');
+        const bar = r && r.querySelector('[data-cherrie-part="indicator"]');
+        const tab = r && r.querySelector('[role="tab"][aria-selected="true"]');
+        if (!bar || !tab) return null;
+        const a = bar.getBoundingClientRect(), b = tab.getBoundingClientRect();
+        return { variant: r.getAttribute('data-variant'), dx: Math.abs(a.left - b.left), dw: Math.abs(a.width - b.width), w: b.width };
+      });
+      check(!!seg && seg.variant === 'segmented', `분할 Tabs: Tabs.Root variant 가 data-variant="segmented" 를 단다(${seg && seg.variant})`);
+      check(!!seg && seg.w > 0 && seg.dx <= 1 && seg.dw <= 1, `분할 Tabs: 표시줄이 고른 탭을 꽉 채운다(${JSON.stringify(seg)})`);
+      terr.forEach(e => fail(`분할 Tabs(React ${v}) 콘솔: ${e}`));
+      await tp.close();
+    }
+    // 폼 안의 Select: 필수 칸을 비운 채 제출하면 트리거로 초점, optgroup 사이 항목은 원본 차례, reset 이면 트리거 글자가 처음 값으로
+    const fsText = () => el('fs-sel-trigger', e => e.textContent.trim());
+    // 앞 장면에서 남은 서랍을 닫는다(모달 뒤는 누를 수 없다)
+    await page.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())); await w(450);
+    await tap('#fs-submit'); await w(200);
+    check(await page.evaluate(() => document.activeElement && document.activeElement.id) === 'fs-sel-trigger', `필수 Select 를 비운 채 제출하면 트리거로 초점`);
+    await page.keyboard.press('ArrowDown'); await w(200);
+    const order = await el('fs-sel-list', e => [...e.children].map(c => c.getAttribute('role') === 'group' ? `[${c.textContent.trim()}]` : c.textContent.trim()).join(' '));
+    check(order === '선택해 주세요 [개발프론트엔드] 디자인 [개발인프라]', `optgroup 사이의 항목은 원본 차례 그대로(${order})`);
+    await page.keyboard.press('End'); await page.keyboard.press('Enter'); await w(200);
+    check(await fsText() === '인프라', `고른 값이 트리거에(${await fsText()})`);
+    await tap('#fs-reset'); await w(200);
+    check(await fsText() === '선택해 주세요' && await el('fs-sel', e => e.value) === '', `폼 reset 이면 트리거 글자도 처음 값으로(${await fsText()})`);
 
     t = await T();
     errors.forEach(e => fail(`경계(React ${v}) 콘솔: ${e}`));
@@ -428,11 +758,17 @@ try {
     await page.close();
     console.log(`${results.every(Boolean) && !errors.length ? 'PASS' : 'FAIL'}: 경계 장면(React ${v}) — 확인 ${results.length}개`);
   }
+  // 입력 부품의 제어 값 경계(0.2 7단계 input): 같은 값의 $control 은 같은 상태, 알림은 사건마다 한 번, 바로잡은 값은 한 번 요청
+  for (const [v, q] of want('edge') ? (quick ? [['19', '']] : [['19', ''], ['18', '?react=18']]) : []) {
+    const r = await checkEdgeInput(open, v, q);
+    r.problems.forEach(p => fail(p));
+    console.log(`${r.problems.length ? 'FAIL' : 'PASS'}: 입력 부품 제어 값 경계(React ${v}) — 확인 ${r.results.length}개`);
+  }
 
   /* 6. Vue 증명: Vue 연결 층 + Vue 틀로 만든 Dialog. 미리보기의 눌러 보는 두 예만 옮겼으므로(정적 「열린 모양」 예는 없다) 캡처는 견주지 않고 동작만 견준다 */
   if (want('vue')) {
     const noShots = SCENARIOS.Dialog.map(([label, act, o = {}]) => [label, act, { ...o, shot: false }]);
-    const r = await compare('Dialog', noShots, { after: '/components/Dialog/vue.html', ready: 'html[data-react-ready]', tag: '-vue' });
+    const r = await compare('Dialog', noShots, { after: '/components/Dialog/vue.html', ready: 'html[data-react-ready]', tag: '-vue', classIgnore: { 'div.cherrie-overlay': 'Vue 증명 쪽은 눌러 보는 두 예만 옮겨 정적 「열린 모양」 예(막만 그린 div)가 없다' } });
     report('Dialog — Vue 3', r);
     // 템플릿 꼴: 선언하지 않은 속성의 케밥 이름(default-open)과 값 없는 참(defaultOpen), v-model:open
     const { page: vp, errors: verr } = await open('/tools/react/vue-edge.html', { ready: 'html[data-react-ready]' });
@@ -457,6 +793,8 @@ try {
     await vp.evaluate(() => { const e = document.getElementById('v-wo-wrap'); e.scrollLeft = e.scrollWidth; e.scrollTop = e.scrollHeight; });
     await vp.waitForTimeout(150);
     vcheck(await vov() === 'start', `Table.Wrap(Vue): 끝까지 넘기면 data-overflow-start 만(${await vov()})`);
+    const vinv = await vp.evaluate(() => ['v-inv-author', 'v-inv-core'].map(i => document.getElementById(i)?.getAttribute('aria-invalid')));
+    vcheck(vinv[0] === 'true' && vinv[1] === 'false', `aria-invalid: 작성자 true 는 코어 false 에 덮이지 않고, 표시 없으면 코어 값(${vinv})`);
     verr.forEach(e => fail(`Vue 템플릿 콘솔: ${e}`));
     await vp.close();
     console.log(`Vue 템플릿 꼴: 확인 ${vchecks.length}개 — ${vchecks.join(' / ')}`);

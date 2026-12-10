@@ -281,8 +281,8 @@
   function renderShell(shell) {
     const main = shell.querySelector(":scope > .cherrie-page");
     if (!main) return;
-    /* 테마 단추는 600px 미만에서 막대의 맨 끝 단추라 말풍선을 오른쪽 끝에 맞춘다(cherrie-tooltip--end) */
-    const tip = (id, text, end) => `<span class="cherrie-tooltip cherrie-tooltip--bottom${end ? " cherrie-tooltip--end" : ""}" id="${id}" role="tooltip">${text}</span>`;
+    /* 테마 단추는 600px 미만에서 막대의 맨 끝 단추라 말풍선을 오른쪽 끝에 맞춘다(data-align="end") */
+    const tip = (id, text, end) => `<span class="cherrie-tooltip" data-side="bottom"${end ? ' data-align="end"' : ""} id="${id}" role="tooltip">${text}</span>`;
     /* 단축키 글자는 운영체제를 따른다(맥 ⌘K, 그 밖 Ctrl+K). 팔레트는 둘 다 받는다 */
     const mod = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘" : "Ctrl";
     const searchBtn = `<span class="cherrie-tooltip-anchor" data-cherrie="tooltip"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon app-top-search" data-cherrie-open="docs-search" aria-haspopup="dialog" aria-label="검색 ${mod === "⌘" ? "⌘K" : "Ctrl+K"}" aria-keyshortcuts="Meta+K Control+K" aria-describedby="tip-search"><i class="cherrie-icon" data-icon="magnifying-glass"></i></button>${tip("tip-search", `검색 <span class="cherrie-kbd-combo"><kbd class="cherrie-kbd cherrie-kbd--sm">${mod}</kbd><kbd class="cherrie-kbd cherrie-kbd--sm">K</kbd></span>`)}</span>`;
@@ -448,8 +448,9 @@
     Cherrie.commandPalette.setItems(dlg, PAGES);
     /* 팔레트가 입력을 그리기 전에(캡처 단계) 항목을 검색어에 맞는 부분으로 바꿔 둔다 */
     dlg.addEventListener("input", e => { if (e.target === input) Cherrie.commandPalette.setItems(dlg, subset(input.value)); }, true);
-    dlg.addEventListener("cherrie-command:open", () => { Cherrie.commandPalette.setItems(dlg, subset(input.value)); });
-    dlg.addEventListener("cherrie-command:run", e => { const h = targets[e.detail.id]; if (h) location.href = h; });
+    dlg.addEventListener("cherrie-command-palette:open", () => { Cherrie.commandPalette.setItems(dlg, subset(input.value)); });
+    dlg.addEventListener("cherrie-command-palette:run", e => { const h = targets[e.detail.id]; if (h) location.href = h; });
+    /* 쪽 안 iframe(미리보기 문서)에서 넘어오는 ⌘K(armatura:shortcut 메시지)는 CommandPalette 가 받는다(배포 묶음) */
     /* 주소의 ?search=<검색어> 로 열린 채 시작한다(점검·캡처용 상태) */
     if (params.has("search")) {
       Cherrie.commandPalette.open(dlg);

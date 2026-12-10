@@ -3,6 +3,8 @@
 .cherrie-toast-region {
   --cherrie-toast-offset-bottom: var(--cherrie-space-24);
   position: fixed; z-index: var(--cherrie-z-toast); right: var(--cherrie-space-24); bottom: calc(var(--cherrie-toast-offset-bottom) + var(--_toast-lift, 0px)); display: grid; gap: var(--cherrie-space-8); width: min(380px, calc(100% - var(--cherrie-space-32))); }
+/* 헤드리스는 영역을 popover="manual" 로 맨 위 층(모달 위)에 띄운다. 브라우저 기본 popover 모양(가운데·테두리·바탕)을 지운다. 좁은 화면의 left 가 이기도록 :where 로 특이도를 낮춘다 */
+.cherrie-toast-region:where([popover]) { top: auto; left: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
 .cherrie-toast-region__list { display: grid; gap: var(--cherrie-space-8); }
 .cherrie-toast-region > :empty { display: none; }
 .cherrie-toast {
@@ -38,5 +40,5 @@ html:has(.cherrie-overlay--drawer[open]:not([data-closing]), .cherrie-bottom-she
 @keyframes cherrie-toast-out { to { opacity: 0; translate: 0 var(--cherrie-space-16); scale: var(--cherrie-scale-medium); filter: blur(var(--cherrie-blur-small)); } }
 @media (max-width: 479.98px) {
   .cherrie-toast-region { --cherrie-toast-offset-bottom: calc(var(--cherrie-space-16) + env(safe-area-inset-bottom, 0px)); left: var(--cherrie-space-16); right: var(--cherrie-space-16); width: auto; }
-  html:has(.cherrie-overlay--drawer[open]:not([data-closing]), .cherrie-overlay--sheet[open]:not([data-closing]), .cherrie-bottom-sheet[open]) .cherrie-toast-region { --_toast-lift: 80px; }
+  html:has(.cherrie-overlay--drawer[open]:not([data-closing]), :is(.cherrie-overlay--sheet, .cherrie-overlay[data-sheet-form])[open]:not([data-closing]), .cherrie-bottom-sheet[open]) .cherrie-toast-region { --_toast-lift: 80px; }
 }

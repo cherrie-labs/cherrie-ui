@@ -62,6 +62,15 @@ export function compileRules(data) {
       new RegExp(`(?<=layer )${layerFrom}(?![${W}-]|\\.[a-z])`, "g"),
       new RegExp(`(?<=layer\\()${layerFrom}(?=\\))`, "g"),
     ],
+    // 접두 없는 옛 change 이벤트 이름(rules.json event). 앞이 글자·-·: 면 다른 이름의 일부라 건드리지 않는다
+    eventRes: (data.event?.rename ?? []).map(r => [new RegExp(`(?<![${W}:-])${esc(r.from)}(?![${W}-])`, "g"), r.to]),
+    // 사건 이름(0.2 7단계): 목록의 cherrie-<옛>:<사건>·ui-<옛>:<사건> 만 cherrie-<새>:<사건> 으로. 선택자의 :hover 등은 목록에 없어 그대로다
+    eventNames: new Map(Object.entries((data.event && data.event.names) || {})),
+    eventRe: data.event && Object.keys(data.event.names || {}).length
+      ? new RegExp(`(?<![${W}.-])(?:ui|cherrie)-(${longestFirst(new Set(Object.keys(data.event.names))).map(esc).join("|")})(?![${W}-])`, "g")
+      : null,
+    // 클래스로만 알리던 변형에 행동이 읽는 속성을 더한다(cherrie-tabs--segmented -> data-variant="segmented"). 클래스 이름을 바꾼 뒤에 적용한다
+    addAttrs: (data.addAttribute?.rules ?? []).map((r) => ({ cls: r.class, name: r.name, value: r.value, has: new RegExp(`(?<![${W}-])${esc(r.name)}(?![${W}-])`) })),
     globalTo: data.global.to,
     globalRes: [
       new RegExp(`(?<![${W}$-])${g}(?=\\\\\\.|\\.[A-Za-z_<"'\\x60])`, "g"),
@@ -97,6 +106,29 @@ export function themeNames(text) {
   return names;
 }
 const bump = (map, key, n = 1) => map.set(key, (map.get(key) ?? 0) + n);
+
+// 여는 태그와 그 안의 class(JSX 는 className) 속성. Python 판(migrate.py OPEN_TAG·CLASS_ATTR)과 같은 꼴이다
+const OPEN_TAG = /<[A-Za-z][A-Za-z0-9.-]*(?:\s[^<>]*)?>/g;
+const CLASS_ATTR = /(?<![A-Za-z0-9_-])(?:class|className)\s*=\s*(["'])(.*?)\1/;
+
+/** class 에 그 클래스가 있고 그 속성이 없는 여는 태그에 속성을 더한다(class 속성 바로 뒤). 바꾼 수는 counts 의 addAttribute 에 센다 */
+function addAttributes(text, list, counts) {
+  if (!list.length) return text;
+  return text.replace(OPEN_TAG, (tag) => {
+    const m = CLASS_ATTR.exec(tag);
+    if (!m) return tag;
+    const names = m[2].split(/\s+/);
+    let extra = "";
+    for (const r of list) {
+      if (!names.includes(r.cls) || r.has.test(tag) || r.has.test(extra)) continue;
+      extra += ` ${r.name}=${m[1]}${r.value}${m[1]}`;
+      bump(counts, "addAttribute");
+    }
+    if (!extra) return tag;
+    const end = m.index + m[0].length;
+    return tag.slice(0, end) + extra + tag.slice(end);
+  });
+}
 
 /**
  * text 의 옛 이름을 새 이름으로 바꾼다.
@@ -177,12 +209,16 @@ export function convert(text, rules, { prefixAll = false } = {}) {
   };
 
   for (const [kind, rx] of Object.entries(rules.noteRes)) for (const m of text.matchAll(rx)) note(kind, m[0]);
-  let out = text.replace(rules.classRe, klass);
+  let out = text;
+  if (rules.eventRe) out = sub(rules.eventRe, (_m, name) => "cherrie-" + rules.eventNames.get(name), "event", out);
+  out = out.replace(rules.classRe, klass);
   out = sub(rules.attrRe, rules.attrTo, "attribute", out);
+  out = addAttributes(out, rules.addAttrs, counts);
   out = out.replace(rules.varRe, toVar);
   out = sub(rules.stemRe, (_m, name) => rules.varTo + name, "cssVar", out);
   out = sub(rules.anchorRe, rules.anchorTo, "cssVar", out);
   for (const rx of rules.layerRes) out = sub(rx, rules.layerTo, "layer", out);
   for (const rx of rules.globalRes) out = sub(rx, rules.globalTo, "global", out);
+  for (const [rx, to] of rules.eventRes) out = sub(rx, to, "event", out);
   return { text: out, counts, unlisted, notes };
 }
