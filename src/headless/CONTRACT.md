@@ -243,6 +243,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 - ChatPanel 코어는 모달이 아닌 대화창의 열고 닫기를 한다. 열면 쓰는 칸에 초점을 두고 목록 끝으로 넘긴다. 창 안의 Esc·닫기 단추는 나가는 움직임 뒤 숨기고 초점을 여는 단추로, 여는 단추가 없으면 열 때 초점이 있던 요소로 돌린다. 창 밖의 Esc 는 닫지 않는다. 제안 단추는 그 글을 쓰는 칸에 채우고 폼을 제출한다(`fill`·`request-submit`).
 - Chart 코어는 범례 켜고 끄기와 키보드로 값 훑기만 한다. 축·막대·선·툴팁·표는 디자인 층(바닐라 `src/js/chart.js`)이 그리고, 범례 단추에 `data-cherrie-part="legend-item"`·`data-key`, 그림 칸에 `data-cherrie-part="plot"`·`data-count`(훑을 수 있는 점 수), 뿌리에 그릴 때마다 새 `data-chart-id`를 단다. 코어는 범례 단추에 `aria-pressed`·`data-pressed`, 마지막 하나에 `aria-disabled`를 적고 `cherrie-chart:series { hidden }`·`cherrie-chart:active { index, key }`를 낸다. 그리기는 그 사건으로 다시 그리고 툴팁을 띄우며, 가리킨 점은 API `point(i)`·`clear()`로 알린다. `data-chart-id`가 바뀌면 꺼 둔 계열과 훑던 점을 비운다.
 - Mermaid 코어는 보기 탭, 확대·축소, 원문 복사만 한다. 그림은 디자인 층(바닐라 `src/js/mermaid.js`: Armatura 렌더 또는 mermaid 라이브러리)이 그리고 조작부에 `data-cherrie-part`(`tablist`·`tab`·`zoom-out`·`zoom-in`·`fit`·`zoom-label`·`viewport`·`source`·`copy`·`status`)를 단다. 탭은 `data-mermaid-view`로 보기를 밝힌다. 코어는 뿌리에 `data-view`·`data-zoom`을 적고 `cherrie-mermaid:view { view }`·`zoom { zoom }`·`fit`을 낸다. 맞추기 배율은 칸 너비를 재야 하므로 그리기가 셈해 `data-zoom`에 적고, 코어는 그 값을 옵션으로 읽는다. 복사는 원문 칸의 글자를 쓰고, 못 하면 원문 탭으로 바꿔 골라 둔다. 복사하지 못했을 때 check 아이콘을 띄우지 않는다(옛 스크립트는 띄웠다).
+- DataTable 코어는 정렬·검색·거르기·선택·펼침·쪽 상태와 행 사이 키 이동만 한다. 행을 옮기지 않는다. 행 자료(열마다 보이는 글자와 정렬값 `{ key, cells: { 열: { text, value } } }`)는 그리기가 API `sync`·`setRows`로 주고, 코어는 거르고 찾고 정렬한 행 차례와 지금 쪽의 범위를 셈해 상태가 바뀔 때마다 `cherrie-datatable:view { ready, keys, order, from, to, total, page, pages, size, loading, q, expanded, selected, current, part, reason }`를 낸다. 처음 붙으면 `ready: false` 뷰로 자료를 달라고 한다. 바닐라 그리기(`src/js/datatable-draw.js`)와 React 앱이 그 `keys` 차례대로 행을 놓고, 쪽 넘김·빈 행·불러오는 중 행·좁은 폭 자리·열 폭 잠금을 그린다. 서버 모드(`data-mode="server"`)의 정렬·쪽당 개수·쪽 이동은 `part: "foot"`(쪽 넘김만 다시), 검색·거르기는 사건만 낸다. 제어 값은 `sort`(`"name"`·`"-name"`·`""`), `selected`·`expanded`(행 key 배열, 같은 내용이면 같은 참조), `page`(쪽만 옮기는 조작은 통째로 버리고, 정렬·거르기는 받고 쪽만 되돌린다). 알림 칸은 옛 스크립트처럼 비웠다가 30ms 뒤에 적는다. 도구 막대·일괄 막대는 바닐라 마크업에 `data-cherrie-part`(`toolbar`·`bulk`)를 단다.
 
 ### Combobox(비동기)
 
@@ -275,6 +276,11 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계 넘침 표시 | 명세 `overflow` 추가. `observe-overflow`에 `children`(자식의 크기도 본다. 자식이 바뀌면 다시 건다) 추가 | 표 감싸개(`Table.Wrap`)의 생성 부품이 `overflow` 명세를 붙인다. 코드 블록의 코드 칸은 CodeBlock 코어가 같은 셈(`overflowFlags`)으로 `data-overflow-start·end·bottom`을 단다. 바닐라는 지금처럼 00-core 의 넘침 감시가 단다 |
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
+| 7단계 DataTable | `LiveProp`에 `checked`·`indeterminate`(참·거짓) 추가 | 바닐라는 요소의 값으로 적는다. React 는 `checked`를 거짓도 `false`로 넘기고(제어되는 칸), `indeterminate`는 그린 뒤 요소에 적는다 |
+| 7단계 DataTable | `EventInfo.interactive`(대상과 듣개 사이에 조작 요소가 있나), 중립 키 이벤트에 `altKey`·`ctrlKey`·`metaKey` | 바닐라·React·Vue 연결 층이 채운다. 행을 누르면 여는 표가 행 안의 단추·체크 상자·메뉴를 가른다 |
+| 7단계 DataTable | 효과 `navigate { href }` | DOM 실행기가 `location.assign` 한다 |
+| 7단계 DataTable | `ControlSpec.type`에 `number`·`string[]` | 생성기가 `number`·`readonly string[]` 타입을 쓴다 |
+| 7단계 DataTable | 바닐라 연결 층: 효과를 실행하는 동안(emit 듣개 안에서 API 를 부른 경우) 보낸 사건의 속성·효과를 그 자리에서 마저 적고 실행한다. 전에는 이번 차례가 끝난 뒤로 미뤘다 | 없음. React·Vue 연결 층은 이미 그 자리에서 실행했다. 옛 스크립트처럼 듣개가 돌아오기 전에 결과 사건(`select` 등)이 나간다 |
 
 ## 요소를 그리는 연결 층(React·Vue)
 

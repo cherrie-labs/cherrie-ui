@@ -325,6 +325,12 @@ export function createEffectRunner(io) {
         clearTimeout(timers.get(fx.id));
         timers.delete(fx.id);
         return;
+      case "navigate": {
+        // 계약 변경(0.2 7단계 DataTable): 행 열기를 막지 않았을 때 그 주소로 간다
+        const win = typeof window !== "undefined" ? window : null;
+        if (win && fx.href) win.location.assign(fx.href);
+        return;
+      }
       default:
         // 모르는 효과는 조용히 넘기지 않는다: 코어와 실행기의 판이 어긋났다는 뜻이다
         throw new Error(`Cherrie headless: 모르는 효과 ${/** @type {any} */ (fx).type}`);

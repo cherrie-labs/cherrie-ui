@@ -9,7 +9,7 @@
    - 작성자가 준 속성 가운데 코어가 읽는 것(항목의 role·aria-checked 등)이 코어 묶음보다 앞서게 하기 */
 
 import { createEffectRunner } from "./effects.js";
-import { readValue, labelOf } from "../vanilla/find.js";
+import { readValue, labelOf, interactiveBetween } from "../vanilla/find.js";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("../core/contract").Ref} Ref */
@@ -443,7 +443,8 @@ export function infoOf(inst, e, el) {
     self: target === el,
     relatedInside: !!related && !!root && root.contains(related),
     targetParts,
-    value: target && "value" in target ? String(target.value) : undefined
+    value: target && "value" in target ? String(target.value) : undefined,
+    interactive: interactiveBetween(target, el)
   };
 }
 

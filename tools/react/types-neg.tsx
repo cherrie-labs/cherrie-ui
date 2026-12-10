@@ -1,7 +1,7 @@
 // .d.ts 반례: 잘못 쓴 코드는 tsc 가 막아야 한다. 막지 않으면 「쓰이지 않은 @ts-expect-error」로 tsc 가 실패한다.
 //   test-react.mjs --only types 가 types-check.tsx 와 함께 돌린다
 import * as React from 'react';
-import { Dialog, Menu, Combobox, Button, Stack, Text, Table, StatusDot, Heading, TextField, Divider, Timestamp, Composer } from '../../src/react/index.js';
+import { Dialog, Menu, Combobox, Button, Stack, Text, Table, StatusDot, Heading, TextField, Divider, Timestamp, Composer, DataTable } from '../../src/react/index.js';
 import * as Pub from '../../src/react/index.js';
 
 export const bad = () => {
@@ -56,6 +56,12 @@ export const bad = () => {
       <Pub.Chart />
       {/* @ts-expect-error 그리기 없는 Mermaid 도 공개하지 않는다 */}
       <Pub.Mermaid />
+      {/* @ts-expect-error DataTable 고른 행은 행 key(글자) 배열이다 */}
+      <DataTable selected={[1, 2]} />
+      {/* @ts-expect-error DataTable 쪽은 수다 */}
+      <DataTable page="2" />
+      {/* @ts-expect-error onSelectedChange 는 읽기 전용 배열을 넘긴다(바꿀 수 있는 배열로 받으면 안 된다) */}
+      <DataTable onSelectedChange={(keys: string[]) => keys.push('x')} />
     </>
   );
 };

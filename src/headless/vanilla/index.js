@@ -6,7 +6,7 @@
    부품 이름으로 갈라지는 분기는 없다. 부품마다 다른 것은 모두 명세(자료)에서 온다. 지켜볼 속성 이름도 명세의 find·read 에서 모은다.
    start() 한 번이 공유 저장소(MachineInit.shared) 하나를 만든다. 서랍 쌓임처럼 부품끼리 나누는 기록은 그 안에 있다. */
 
-import { findPart, readValue, watchedAttrs, finderAttrs, labelOf, finderKey } from "./find.js";
+import { findPart, readValue, watchedAttrs, finderAttrs, labelOf, finderKey, interactiveBetween } from "./find.js";
 import { applyBundle, mergeBundles, restore, reconcile, createElement } from "./apply.js";
 import { createEffectRunner } from "../dom/effects.js";
 
@@ -31,6 +31,7 @@ import { createEffectRunner } from "../dom/effects.js";
  *   lastItems: Map<string, string>,
  *   lastOptions: string,
  *   flushing: boolean,
+ *   effecting: boolean,
  *   again: boolean,
  *   off: () => void,
  *   disconnect: () => void,
@@ -132,7 +133,8 @@ export function start(specs, opts = {}) {
         self: target === el,
         relatedInside: !!related && inst.root.contains(related),
         targetParts,
-        value: target && "value" in target ? String(target.value) : undefined
+        value: target && "value" in target ? String(target.value) : undefined,
+        interactive: interactiveBetween(target, el)
       };
     };
   }
@@ -174,8 +176,13 @@ export function start(specs, opts = {}) {
   }
 
   function flush(inst) {
-    if (inst.flushing) { inst.again = true; return; }
+    // 효과를 실행하는 동안(emit 듣개 안에서 API 를 부른 경우) 보낸 사건은 그 자리에서 마저 적고 실행한다. 옛 스크립트처럼
+    // 듣개가 돌아오기 전에 그 결과 사건이 나간다. 속성을 적는 동안 들어온 사건은 이번 차례가 끝난 뒤 다시 돈다
+    // 계약 변경(0.2 7단계 DataTable)
+    if (inst.flushing && !inst.effecting) { inst.again = true; return; }
+    const outer = inst.flushing, outerEffecting = inst.effecting;
     inst.flushing = true;
+    inst.effecting = false;
     const info = infoFor(inst);
     const ctx = {
       info,
@@ -216,11 +223,13 @@ export function start(specs, opts = {}) {
         // 이 부품(inst)의 몫으로 적는다. 같은 요소를 맡은 다른 부품의 몫은 그대로 남는다
         perEl.forEach((list, el) => applyBundle(el, mergeBundles(list), info, inst));
         fills.forEach(([el, kids]) => reconcile(el, kids, ctx));
-        inst.runner.run(inst.machine.takeEffects());
+        inst.effecting = true;
+        try { inst.runner.run(inst.machine.takeEffects()); } finally { inst.effecting = false; }
         if (++rounds > 50) throw new Error(`Cherrie headless: ${inst.spec.name} 이 멈추지 않고 다시 그려진다`);
       } while (inst.again);
     } finally {
-      inst.flushing = false;
+      inst.flushing = outer;
+      inst.effecting = outerEffecting;
     }
   }
 
@@ -242,7 +251,7 @@ export function start(specs, opts = {}) {
     /** @type {Instance} */
     const inst = /** @type {any} */ ({
       spec, root, els: new Map(), generated: new Map(), partByEl: new WeakMap(),
-      lastItems: new Map(), lastOptions: "", flushing: false, again: false
+      lastItems: new Map(), lastOptions: "", flushing: false, effecting: false, again: false
     });
     if (!there) { there = new Map(); mounted.set(root, there); }
     there.set(spec.name, inst);

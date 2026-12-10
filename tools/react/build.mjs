@@ -45,6 +45,14 @@ export async function build() {
       icons[n][w] = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
     }
   }
+  // 7단계 DataTable: 쪽 넘김 화살표, 검색·빈 행·내보내기 아이콘
+  for (const n of ['caret-left', 'caret-right', 'magnifying-glass', 'tray', 'export']) {
+    icons[n] = {};
+    for (const w of ['regular', 'bold']) {
+      const svg = await fs.readFile(path.join(root, 'vendor/phosphor', w, `${n}.svg`), 'utf8');
+      icons[n][w] = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+    }
+  }
   await fs.writeFile(path.join(OUT, 'demo-icons.json'), JSON.stringify(icons));
 
   const common = { bundle: true, jsx: 'transform', logLevel: 'error', define: { 'process.env.NODE_ENV': '"development"' }, loader: { '.jsx': 'jsx' } };

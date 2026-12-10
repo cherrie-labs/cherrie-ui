@@ -130,3 +130,11 @@ PILOT_SCRIPTS.push('chart-actions.js');
 MARKUP_EDITS.Chart = [];
 PILOT_SCRIPTS.push('mermaid-actions.js');
 MARKUP_EDITS.Mermaid = [];
+// 데이터 표(7단계): 옛 스크립트(datatable.js)를 빼고 그리기(datatable-draw.js)만 남긴다. 도구 막대·일괄 막대는 class 말고 가를 표시가 없어 이름표를 단다
+PILOT_SCRIPTS.push('datatable.js');
+MARKUP_EDITS.DataTable = [
+  { part: 'toolbar', from: /class="cherrie-datatable__toolbar"/g, to: 'data-cherrie-part="toolbar" class="cherrie-datatable__toolbar"' },
+  { part: 'bulk', from: /class="cherrie-datatable__bulk"/g, to: 'data-cherrie-part="bulk" class="cherrie-datatable__bulk"' }
+];
+// React 쪽은 행을 앱이 그린다. 바닐라 그리기(datatable-draw.js)가 React 의 DOM 을 고치지 않게 뺀다
+REACT_DRAWN.push('datatable-draw.js');

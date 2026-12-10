@@ -17,6 +17,7 @@ export { CodeBlock } from "./CodeBlock.js";
 export { Combobox } from "./Combobox.js";
 export { Composer } from "./Composer.js";
 export { Container } from "./Container.js";
+export { DataTable } from "./DataTable.js";
 export { Dialog } from "./Dialog.js";
 export { Divider } from "./Divider.js";
 export { DoDont } from "./DoDont.js";

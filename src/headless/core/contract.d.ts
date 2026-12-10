@@ -17,8 +17,12 @@
  */
 export type AttrValue = string | number | boolean | null | undefined;
 
-/** 연결 층이 속성(attribute)이 아니라 요소의 살아 있는 값(property)으로 다루는 이름. React 에서는 제어되는 값이다. */
-export type LiveProp = "value";
+/**
+ * 연결 층이 속성(attribute)이 아니라 요소의 살아 있는 값(property)으로 다루는 이름. React 에서는 제어되는 값이다.
+ * 계약 변경(0.2 7단계 DataTable): 체크 상자의 checked·indeterminate(참·거짓). 사용자가 누른 뒤에는 checked 속성이 칸의 상태를 바꾸지 못하고,
+ * indeterminate 는 속성이 없다
+ */
+export type LiveProp = "value" | "checked" | "indeterminate";
 
 /** 표준 DOM 이벤트 이름. 코어는 이 이름으로만 듣개를 낸다. 연결 층이 프레임워크 꼴(onClick 등)로 바꾼다. */
 export type EventName =
@@ -38,6 +42,10 @@ export interface NeutralEvent {
   /** 계약 변경(0.2 7단계 Composer): 조합을 끝내는 Enter 의 keyCode 229(Safari)와 Shift+Enter 를 가린다 */
   readonly keyCode?: number;
   readonly shiftKey?: boolean;
+  /** 계약 변경(0.2 7단계 DataTable): 행 사이 화살표 이동은 보조 키를 누른 채면 하지 않는다 */
+  readonly altKey?: boolean;
+  readonly ctrlKey?: boolean;
+  readonly metaKey?: boolean;
   /** click 의 누른 횟수. 키보드로 누른 click 은 0 이다 */
   readonly detail?: number;
   /** toggle 이벤트(popover)의 새 상태 */
@@ -57,6 +65,12 @@ export interface EventInfo {
   targetParts: string[];
   /** 이벤트 대상의 value(입력 칸). 없으면 undefined */
   value?: string;
+  /**
+   * 계약 변경(0.2 7단계 DataTable): 이벤트 대상에서 듣개를 단 요소 바로 아래까지 사이에 조작 요소가 있는가(듣개를 단 요소 자신은 세지 않는다).
+   * 조작 요소: a, button, input, select, textarea, label, summary, [role^="menuitem"], [popover], [contenteditable], 다른 부품이 붙은 [data-cherrie].
+   * 행을 누르면 여는 표가 행 안의 단추·체크 상자·메뉴를 누른 것은 열기로 보지 않을 때 쓴다
+   */
+  interactive?: boolean;
 }
 
 export type Handler = (event: NeutralEvent, info: EventInfo) => void;
@@ -175,7 +189,9 @@ export type Effect =
   | { type: "observe-overflow"; id: string; target: Ref; then: string; content?: boolean; children?: boolean }
   /** 계약 변경(0.2 7단계 넘침 감시): observe-overflow 감시를 끊는다 */
   | { type: "unobserve"; id: string }
-  | { type: "cancel-timer"; id: string };
+  | { type: "cancel-timer"; id: string }
+  /** 계약 변경(0.2 7단계 DataTable): 문서를 그 주소로 옮긴다(location.assign). 행 열기를 막지 않았을 때 data-href 로 간다 */
+  | { type: "navigate"; href: string };
 
 /* ── 상태 기계 ─────────────────────────────────────────────── */
 
@@ -339,8 +355,11 @@ export interface PartSpec {
  * 상태 모양은 부품마다 다르므로, 연결 층이 부품 이름 없이 값을 읽고 바꾸도록 코어가 읽기·바꾸기를 함께 낸다.
  */
 export interface ControlSpec<S = any> {
-  /** 값의 꼴. 생성기가 타입을 쓸 때 읽는다(boolean → open: boolean, string → value: string | null). 동작에는 쓰지 않는다 */
-  type?: "boolean" | "string";
+  /**
+   * 값의 꼴. 생성기가 타입을 쓸 때 읽는다(boolean → open: boolean, string → value: string | null). 동작에는 쓰지 않는다.
+   * 계약 변경(0.2 7단계 DataTable): number(쪽 → page: number), string[](고른 행 key 목록 → readonly string[]. normalize 가 같은 내용이면 같은 배열을 돌려준다)
+   */
+  type?: "boolean" | "string" | "number" | "string[]";
   /** 지금 상태에서 그 값. normalize 를 거친 꼴로 돌려준다(같은 값이면 === 로 같다) */
   get(state: S): unknown;
   /** 그 값으로 바꾸는 사건. value 는 normalize 를 거친 값이다 */

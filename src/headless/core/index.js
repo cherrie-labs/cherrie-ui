@@ -40,3 +40,7 @@ specs.push(mermaid);
 import { overflow } from "./overflow.js";
 export { overflow };
 specs.push(overflow);
+// 데이터 표(7단계): 정렬·검색·거르기·선택·펼침·쪽 상태. 행을 그리는 일은 그리기(바닐라 src/js/datatable-draw.js, React 는 앱)가 한다
+import { datatable } from "./datatable.js";
+export { datatable };
+specs.push(datatable);

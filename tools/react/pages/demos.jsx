@@ -376,3 +376,6 @@ import { codeDemos } from './demos-code.jsx';
 Object.assign(demos, codeDemos);
 import { chatDemos } from './demos-chat.jsx';
 Object.assign(demos, chatDemos);
+// 7단계 DataTable: 행은 앱이 코어의 뷰(onView)대로 그린다
+import { tableDemos } from './demos-datatable.jsx';
+Object.assign(demos, tableDemos);

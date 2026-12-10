@@ -13,6 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { launchBrowser } from '../capture/browser.mjs';
 import { harness, SCENARIOS } from '../headless/scenarios.mjs';
+import { DATATABLE_NARROW, DATATABLE_NARROW_BEFORE } from '../headless/scenarios.mjs';
 import { build, OUT } from './build.mjs';
 import { createServer } from './serve.mjs';
 
@@ -133,6 +134,17 @@ try {
       const r = await compare(component, scenario, { after: `/components/${component}/react.html${v.q}`, ready: 'html[data-react-ready]', tag: v.tag });
       report(`${component} — ${titles[v.tag]}`, r);
     }
+  }
+
+  /* 2-1. 7단계 DataTable: 앱이 코어의 뷰대로 행을 그린다. 미리보기의 「390px 틀」 절만 견준다(서버 그리기·수화 포함) */
+  const dtWanted = !pickArg || pickArg.includes('DataTable');
+  for (const v of want('compare') && dtWanted ? variants : []) {
+    const r = await compare('DataTable', DATATABLE_NARROW, { before: DATATABLE_NARROW_BEFORE, after: `/components/DataTable/react.html${v.q}`, ready: 'html[data-react-ready]', tag: v.tag });
+    report(`DataTable(390px 틀) — ${titles[v.tag]}`, r);
+  }
+  if (want('compare') && dtWanted) {
+    const r = await compare('DataTable', shotOnly(DATATABLE_NARROW), { before: DATATABLE_NARROW_BEFORE, after: '/components/DataTable/react.html', ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: '-390-dark' });
+    report('DataTable(390px 틀) — 390px 어두운 테마', r);
   }
 
   /* 3. 390px 어두운 테마 캡처 */

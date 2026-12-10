@@ -112,6 +112,21 @@ export function finderAttrs(ps, out = new Set()) {
   return out;
 }
 
+/** 조작 요소(EventInfo.interactive). 계약 변경(0.2 7단계 DataTable) */
+const INTERACTIVE = 'a,button,input,select,textarea,label,summary,[role^="menuitem"],[popover],[contenteditable],[data-cherrie]';
+
+/**
+ * 이벤트 대상에서 듣개를 단 요소 바로 아래까지 사이에 조작 요소가 있는가(듣개를 단 요소 자신은 세지 않는다)
+ * @param {any} target
+ * @param {Element} el
+ */
+export function interactiveBetween(target, el) {
+  for (let n = target; n && n.nodeType === 1 && n !== el; n = n.parentElement) {
+    if (n.matches(INTERACTIVE)) return true;
+  }
+  return false;
+}
+
 /** 뿌리의 이름: aria-labelledby 가 가리키는 글자, 없으면 aria-label */
 export function labelOf(root) {
   const ids = (root.getAttribute("aria-labelledby") || "").trim().split(/\s+/).filter(Boolean);

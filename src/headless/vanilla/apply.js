@@ -14,7 +14,9 @@
 /** @typedef {(e: Event, el: Element) => EventInfo} InfoFn */
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-const LIVE_PROPS = new Set(["value"]);
+const LIVE_PROPS = new Set(["value", "checked", "indeterminate"]);
+/** 살아 있는 값 가운데 참·거짓인 것(체크 상자). 계약 변경(0.2 7단계 DataTable) */
+const BOOL_LIVE = new Set(["checked", "indeterminate"]);
 
 /**
  * 맡은 쪽 하나의 몫
@@ -54,6 +56,11 @@ function write(el, st) {
     Object.entries(sh.bundle.on || {}).forEach(([n, fn]) => { if (fn) events.add(n); });
   });
   attrs.forEach((v, k) => {
+    if (BOOL_LIVE.has(k)) {
+      const bv = v === true || v === "" || v === "true";
+      if (/** @type {any} */ (el)[k] !== bv) /** @type {any} */ (el)[k] = bv;
+      return;
+    }
     if (LIVE_PROPS.has(k)) {
       const sv = v === null || v === false ? "" : String(v);
       if (/** @type {any} */ (el)[k] !== sv) /** @type {any} */ (el)[k] = sv;

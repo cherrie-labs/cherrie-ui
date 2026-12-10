@@ -57,6 +57,10 @@ export function normalizeAttrs(attrs) {
   Object.entries(attrs || {}).forEach(([k, v]) => {
     if (v === undefined) return;
     const name = PROP_NAME[k] || k;
+    // 계약 변경(0.2 7단계 DataTable): 체크 상자의 checked 는 살아 있는 값이다. 거짓도 false 로 넘겨 제어되는 칸으로 둔다.
+    // indeterminate 는 React prop 이 아니라서 부위 컴포넌트가 요소에 직접 적는다(여기서는 뺀다)
+    if (k === "indeterminate") return;
+    if (k === "checked") { out.checked = v === true || v === "" || v === "true"; return; }
     if (v === false || v === null) { out[name] = undefined; return; }
     if (v === true) { out[name] = BOOL_PROPS.has(name) ? true : ""; return; }
     out[name] = typeof v === "number" ? String(v) : v;
@@ -83,6 +87,10 @@ function neutral(e) {
     // Safari 는 한글 조합을 끝내는 Enter 를 keyCode 229 로만 알린다(Combobox·Composer 가 읽는다)
     keyCode: n.keyCode,
     shiftKey: !!n.shiftKey,
+    // 계약 변경(0.2 7단계 DataTable): 보조 키를 누른 화살표는 행 사이를 옮기지 않는다
+    altKey: !!n.altKey,
+    ctrlKey: !!n.ctrlKey,
+    metaKey: !!n.metaKey,
     detail: n.detail,
     newState: n.newState,
     get defaultPrevented() { return !!e.defaultPrevented; },
@@ -233,11 +241,20 @@ export function createComponent(spec, opts = {}) {
       };
     }, []);
     useIso(() => { inst.markDirty(); });
+    // 계약 변경(0.2 7단계 DataTable): indeterminate 는 속성이 없는 살아 있는 값이라 그린 뒤 요소에 적는다
+    const liveEl = React.useRef(/** @type {any} */ (null));
+    const indeterminate = React.useRef(/** @type {boolean | undefined} */ (undefined));
+    useIso(() => {
+      const el = liveEl.current;
+      if (el && indeterminate.current !== undefined && el.indeterminate !== indeterminate.current) el.indeterminate = indeterminate.current;
+    });
+    const keepEl = React.useCallback((/** @type {Element | null} */ el) => { liveEl.current = el; }, []);
 
     const merged = inst.partBundle(all, key);
     // 만들어 넣는 부위가 지금 없어야 하면 그리지 않는다
     if (!merged) return null;
     const { attrs, style, on: chained } = merged;
+    indeterminate.current = attrs.indeterminate === undefined ? undefined : attrs.indeterminate === true || attrs.indeterminate === "" || attrs.indeterminate === "true";
 
     const { as, children, style: userStyle, ...rest } = props;
     nativeRef.current = {};
@@ -262,7 +279,7 @@ export function createComponent(spec, opts = {}) {
       ...rest,
       ...normalizeAttrs(attrs),
       ...eventProps(inst, chained, rest),
-      ref: mergeRefs(userRef, own, listen)
+      ref: mergeRefs(userRef, own, listen, keepEl)
     };
     // 코어가 읽는 속성(항목의 role·aria-checked, 꺼짐 …)을 작성자가 주면 그것이 원천이다. 코어 묶음이 덮지 않는다
     inst.inputs(all).forEach(a => {
