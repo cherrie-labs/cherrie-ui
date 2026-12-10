@@ -84,9 +84,10 @@ function TimestampDemo() {
           <Table density="compact">
             <caption className="cherrie-sr-only">형식 함수 결과표</caption>
             <Table.Head><Table.Row><Table.HeaderCell>호출</Table.HeaderCell><Table.HeaderCell>결과</Table.HeaderCell></Table.Row></Table.Head>
+            {/* 결과는 이 기기의 시간대로 센 글자라(서버와 브라우저의 시간대가 다르면 날짜가 갈린다) 붙은 뒤에 채운다. 옛 미리보기도 스크립트로 채운다 */}
             <Table.Body id="format-rows">
               {table.map(([call, out]) => (
-                <Table.Row key={call}><Table.Cell><code className="cherrie-code">{call}</code></Table.Cell><Table.Cell className="cherrie-text--tabular">{String(out).split(TIME_RE).map((s, i) => (i % 2 ? <time key={i}>{s}</time> : s))}</Table.Cell></Table.Row>
+                <Table.Row key={call}><Table.Cell><code className="cherrie-code">{call}</code></Table.Cell><Table.Cell className="cherrie-text--tabular"><ClientOnly>{String(out).split(TIME_RE).map((s, i) => (i % 2 ? <time key={i}>{s}</time> : s))}</ClientOnly></Table.Cell></Table.Row>
               ))}
             </Table.Body>
           </Table>

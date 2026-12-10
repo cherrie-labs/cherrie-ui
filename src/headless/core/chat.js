@@ -115,7 +115,8 @@ function createChat(init) {
         return bundle({ "aria-label": (it && it.label) || null, "data-copied": flag(!!s.copied[/** @type {string} */ (key)]) }, { click: () => send({ type: "copy", key }) });
       }
       case "live":
-        return bundle({ role: "status" }, {}, { ...VISUALLY_HIDDEN });
+        // 알릴 것(복사 단추)이 있을 때만 만든다. 첫 알림 전에 있어야 읽히므로 복사 전에 미리 둔다. 단추가 없는 대화에는 두지 않는다
+        return s.copies.length ? bundle({ role: "status" }, {}, { ...VISUALLY_HIDDEN }) : null;
       default:
         return bundle();
     }

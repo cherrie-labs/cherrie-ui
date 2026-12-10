@@ -165,9 +165,9 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Timer
 ### N초 뒤 다시
 
 ```html
-<div class="cherrie-timer-resend" data-cherrie="timer" data-duration="30" data-timer-autostart>
+<div class="cherrie-timer cherrie-timer-resend" data-cherrie="timer" data-duration="30" data-timer-autostart>
   <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-timer-action="restart" disabled>인증번호 다시 보내기</button>
-  <span class="cherrie-timer-resend__count" data-timer-when="running"><span data-timer-display data-format="seconds"></span>초 뒤 다시 보낼 수 있습니다</span>
+  <span class="cherrie-timer-resend__count" data-timer-when="running"><span class="cherrie-timer__display" data-timer-display data-format="seconds"></span>초 뒤 다시 보낼 수 있습니다</span>
 </div>
 ```
 
@@ -234,9 +234,9 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Timer
 
 ```html
 <div class="cherrie-card cherrie-card--compact">
-  <div class="cherrie-timer-resend" data-cherrie="timer" data-mode="countdown" data-duration="10" data-timer-autostart>
+  <div class="cherrie-timer cherrie-timer-resend" data-cherrie="timer" data-mode="countdown" data-duration="10" data-timer-autostart>
     <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-timer-action="restart" disabled>인증번호 다시 보내기</button>
-    <span class="cherrie-timer-resend__count" data-timer-when="running"><span data-timer-display data-format="seconds"></span>초 뒤 다시 보낼 수 있습니다</span> <span class="cherrie-timer-resend__count" data-timer-when="idle ended" hidden>다시 보낼 수 있습니다</span>
+    <span class="cherrie-timer-resend__count" data-timer-when="running"><span class="cherrie-timer__display" data-timer-display data-format="seconds"></span>초 뒤 다시 보낼 수 있습니다</span> <span class="cherrie-timer-resend__count" data-timer-when="idle ended" hidden>다시 보낼 수 있습니다</span>
   </div>
   <span class="cherrie-text cherrie-text--sm cherrie-text--muted">보낸 횟수 1</span>
 </div>

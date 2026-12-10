@@ -1032,6 +1032,15 @@ test('Chat: 메시지 단추는 품은 메시지를 넘기고, 복사는 글 칸
   assert.deepEqual(m.children('live'), []);
 });
 
+test('Chat: 알림 칸(live)은 복사 단추가 있을 때만 만들고, 첫 복사 전에 미리 둔다', () => {
+  const bare = chat.create({ name: 'chat', options: {}, ids: {}, items: {} });
+  assert.equal(bare.props('live'), null, '복사 단추가 없으면 알릴 것이 없어 만들지 않는다(옛 스크립트도 복사 전에는 없었다)');
+  const withCopy = chat.create({ name: 'chat', options: {}, ids: {}, items: { copy: [{ key: 'k', label: '답 복사' }] } });
+  assert.equal(withCopy.props('live').attrs.role, 'status', '복사 단추가 있으면 복사 전에도 둔다');
+  bare.send({ type: '$items', part: 'copy', items: [{ key: 'n', label: '새 답 복사' }] });
+  assert.equal(bare.props('live').attrs.role, 'status', '복사 단추가 생기면 그때 만든다');
+});
+
 test('ChatPanel: 열면 쓰는 칸 초점·목록 끝·open, 닫으면 나가는 움직임 뒤 숨고 여는 단추로 초점·close. Esc 는 창에서 받는다', () => {
   const m = chatPanel.create({ name: 'chat-panel', options: { hidden: true }, ids: {}, items: { suggest: [{ key: 's', value: '', label: '이번 주 할 일은?' }] } });
   assert.equal(m.props('root').attrs.hidden, true);
