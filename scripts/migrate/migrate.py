@@ -86,6 +86,9 @@ class Rules:
             rc(r"(?<=layer\()" + frm + r"(?=\))"),
         ]
         self.state = state_rules.StateRules(data["state"]) if "state" in data else None
+        # 옛 붙임표 이벤트 이름(cherrie-tabs-change -> cherrie-tabs:change). 클래스 이름을 바꾼 뒤에 적용한다
+        self.event_res = [(rc(r"(?<![\w-])" + re.escape(r["from"]) + r"(?![\w:-])"), r["to"])
+                          for r in data.get("event", {}).get("rename", [])]
         glob = data["global"]
         self.global_to = glob["to"]
         g = re.escape(glob["from"])
@@ -191,6 +194,8 @@ def convert(text, rules, prefix_all=False):
         for m in rx.finditer(text):
             note(kind, m.group(0))
     out = rules.class_re.sub(klass, text)
+    for rx, to in rules.event_res:
+        out = sub(rx, to, "event", out)
     out = sub(rules.attr_re, rules.attr_to, "attribute", out)
     out = rules.var_re.sub(var, out)
     out = sub(rules.stem_re, lambda m: rules.var_to + m.group(1), "cssVar", out)

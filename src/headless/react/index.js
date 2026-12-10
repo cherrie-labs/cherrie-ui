@@ -40,7 +40,7 @@ const EVENT_PROP = {
   focusin: "onFocus", focusout: "onBlur", input: "onChange"
 };
 /** React 18 이 모든 요소에 위임하지 않는 이벤트(popover 의 toggle, dialog 의 cancel·close). 연결 층이 요소에 직접 단다 */
-const NATIVE_EVENTS = ["toggle", "cancel", "close"];
+const NATIVE_EVENTS = ["toggle", "cancel", "close", "beforetoggle"];
 
 const camel = k => (k.startsWith("--") ? k : k.replace(/-([a-z])/g, (_, c) => c.toUpperCase()));
 
@@ -190,6 +190,9 @@ export function createComponent(spec, opts = {}) {
     useIso(() => {
       inst.committed = state;
       inst.sync();
+      // 맞추는 동안 상태가 바뀌었으면(처음 붙어 항목을 읽음 등) 칠하기 전에 다시 그린다.
+      // 구독(useSyncExternalStore)은 칠한 뒤에 붙으므로 기다리면 첫 화면이 한 번 칠해진 뒤 바뀌어 CSS 전환이 돈다
+      if (!inst.dead && inst.machine.getState() !== state) force();
     });
     useIso(() => {
       const r = props.apiRef;

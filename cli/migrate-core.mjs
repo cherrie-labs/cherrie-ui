@@ -62,6 +62,8 @@ export function compileRules(data) {
       new RegExp(`(?<=layer )${layerFrom}(?![${W}-]|\\.[a-z])`, "g"),
       new RegExp(`(?<=layer\\()${layerFrom}(?=\\))`, "g"),
     ],
+    // 옛 붙임표 이벤트 이름(cherrie-tabs-change -> cherrie-tabs:change). 클래스 이름을 바꾼 뒤에 적용한다
+    eventRes: (data.event?.rename ?? []).map((r) => [new RegExp(`${NOT_AFTER_WORD_OR_DASH}${esc(r.from)}(?![${W}:-])`, "g"), r.to]),
     globalTo: data.global.to,
     globalRes: [
       new RegExp(`(?<![${W}$-])${g}(?=\\\\\\.|\\.[A-Za-z_<"'\\x60])`, "g"),
@@ -178,6 +180,7 @@ export function convert(text, rules, { prefixAll = false } = {}) {
 
   for (const [kind, rx] of Object.entries(rules.noteRes)) for (const m of text.matchAll(rx)) note(kind, m[0]);
   let out = text.replace(rules.classRe, klass);
+  for (const [rx, to] of rules.eventRes) out = sub(rx, to, "event", out);
   out = sub(rules.attrRe, rules.attrTo, "attribute", out);
   out = out.replace(rules.varRe, toVar);
   out = sub(rules.stemRe, (_m, name) => rules.varTo + name, "cssVar", out);

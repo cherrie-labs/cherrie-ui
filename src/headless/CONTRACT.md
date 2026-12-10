@@ -48,8 +48,9 @@ Cherrie 헤드리스는 세 겹이다. 코어(`core/`)는 부품마다 상태 �
 | `{ native: "select" }` | 네이티브 요소. 태그와 속성 조건만 쓴 선택자 |
 | `{ attr: "data-cherrie-close" }` | 그 속성을 단 자손(Q9 속성) |
 | `{ idref: "aria-controls" }` | 뿌리의 그 속성이 가리키는 id의 요소 |
-| `{ idref: "aria-controls", from: "toggle" }` | `from` 부위 요소들의 그 속성이 가리키는 id의 요소 모두(겹치면 하나로) |
+| `{ idref: "aria-controls", from: "toggle" }` | `from` 부위 요소들의 그 속성이 가리키는 id의 요소 모두(겹치면 하나로). 속성이 `href`면 `#` 뒤(고친 꼴)를 id로 읽고, `#`로 시작하지 않는 주소는 가리키는 요소가 없다 |
 | `{ opener: "data-cherrie-open" }` | 문서 어디서든 그 속성 값이 뿌리 id와 같은 요소 |
+| `{ linkTo: "region" }` | 문서 어디서든 `href="#id"`의 id가 그 부위(모음이면 모두)의 id인 링크(건너뛰기 링크) |
 | `{ part: true }` | `[data-cherrie-part="<부위 이름>"]`. 목록에 없으면 맨 끝에 있다고 본다 |
 
 `within`이 있으면 그 부위 안에서만 찾는다. 안쪽에 붙은 다른 부품이 같은 찾기로 가져가는 요소는 바깥 부품이 가져가지 않는다(대화상자 안 대화상자의 닫기 단추).
@@ -113,7 +114,7 @@ interface Machine {
 - `init`(`MachineInit`)은 `name`, `options`, `ids`(작성자가 적은 부위 id), `items`(모음 부위의 첫 항목), `label`(뿌리의 이름: `aria-labelledby`가 가리키는 글자, 없으면 `aria-label`), `shared`, `idBase`다.
 - `idBase`는 코어가 짓는 이름(대화상자 쌓임 id, 메뉴·목록 상자 id, anchor 이름)의 접두다. 있으면 모듈 전역 번호 대신 `<idBase>-<이름>`으로 짓는다. 서버에서 그린 HTML과 수화한 것이 같은 이름이어야 하는 React 연결 층이 `useId()`로 지어 준다. 바닐라는 주지 않는다. CSS 이름에 들어가므로 영문자·숫자·`-`·`_`만 쓴다.
 - 연결 층은 뿌리의 이름이 바뀌면 `{ type: "$label", label }`을 보낸다. React는 제목이 그려진 뒤에야 이름을 알기 때문이다(서랍 쌓임의 「← 아래 단 제목」이 쓴다).
-- `shared(key, make)`는 연결 층 하나(바닐라 `start()` 한 번, React Provider 하나)가 나눠 주는 공유 저장소다. 부품끼리 나누는 기록은 모듈 전역이 아니라 여기에 둔다. 지금 쓰는 키는 서랍 쌓임 `"cherrie:drawer-stack"` 하나다. 주지 않으면 기계 하나만의 저장소를 쓴다.
+- `shared(key, make)`는 연결 층 하나(바닐라 `start()` 한 번, React Provider 하나)가 나눠 주는 공유 저장소다. 부품끼리 나누는 기록은 모듈 전역이 아니라 여기에 둔다. 지금 쓰는 키는 둘이다. 서랍 쌓임 `"cherrie:drawer-stack"`(Dialog·Drawer가 쓰고 AppShell이 맨 위 단에 닫기를 부탁한다), 막대 맞추기 `"cherrie:nav-sync:<이름>"`(같은 `data-cherrie-sync` 이름의 Sidebar·MobileNav가 고른 순번을 나눈다). 주지 않으면 기계 하나만의 저장소를 쓴다.
 - `create`는 바깥을 건드리지 않는다. 공유 저장소 구독은 `connect()`에서 한다. 연결 층은 붙일 때(바닐라 mount, React `useEffect`) 부르고, 뗄 때 돌려받은 함수를 부른다. 그 함수는 여러 번 불러도 한 번만 돈다. 만들고 버린 기계(React StrictMode)는 아무것도 구독하지 않는다.
 - 제어 값은 요청-승인이다. 연결 층이 `{ type: "$controlled", name, on: true }`로 「바깥이 이 값을 쥔다」고 알리면, 그 값을 바꾸는 사용자 조작(여는 단추, 닫기, Esc, 바깥 누르기, 고르기)은 상태도 효과도 바꾸지 않고 요청 `{ name, value }`만 쌓는다. 연결 층은 `takeRequests()`로 꺼내 `on<이름>Change(value)`를 부르고, 부모가 값을 바꾸면 `{ type: "$control", name, value }`로 보낸다. `$` 사건과 명세가 `facts`로 적은 사건(대화상자의 `native-close`, 메뉴 popover의 `toggle`)은 브라우저가 이미 한 일이라 관문을 지나지 않는다. 이때 연결 층이 부모에게 알리고, 부모가 받아들이지 않으면 부모 값으로 되돌린다. `ControlSpec.keep`이 있는 값(Combobox `value`·`open`)은 전이를 통째로 버리지 않고 그 값만 되돌린다(치는 글자는 남는다). `ControlSpec.normalize`는 바깥 값을 코어 꼴로 바꾼다(Combobox `value`의 `null`은 「값 없음」 `""`, 숫자는 글자).
 - `props()`·`children()`은 상태만 읽는다. 쌓임 자리처럼 바깥에서 온 값은 사건(`stack`)으로 상태에 담은 뒤 읽는다.
@@ -148,7 +149,7 @@ interface PropBundle {
 
 ### 이벤트 이름
 
-코어는 표준 DOM 이벤트 이름으로만 낸다: `click`, `keydown`, `pointerdown`, `mousedown`, `mousemove`, `focusin`, `focusout`, `input`, `toggle`, `cancel`, `close`.
+코어는 표준 DOM 이벤트 이름으로만 낸다: `click`, `keydown`, `pointerdown`, `mousedown`, `mousemove`, `focusin`, `focusout`, `input`, `toggle`, `cancel`, `close`, `beforetoggle`(popover가 열리고 닫히기 직전).
 
 | 표준 이름 | 바닐라 | React |
 | --- | --- | --- |
@@ -222,11 +223,15 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 
 ### 탐색·쪽 틀(7단계 묶음 D)
 
-- Tabs는 `role="tablist"`·`tab`·`tabpanel`로 찾는다. 고른 탭은 `aria-selected`·`data-selected`·`tabindex`를 함께 바꾸고, 패널은 고른 탭이 가리키는 것만 보인다. 표시줄(`indicator`)은 목록 맨 앞에 만들어 넣고 고른 탭을 재어(`measure`) 목록의 `--_x`·`--_w`·`--_px`와 `data-ready`로 놓는다. 분할 단추는 뿌리의 `data-variant="segmented"`(React·Vue는 `variant`)로 안다. 목록이 가로로 넘치면 `data-overflow-start`·`data-overflow-end`를 단다(지금 00-core의 넘침 표시를 코어로 옮겼다). 이벤트는 `cherrie-tabs:change`이고 옛 `cherrie-tabs-change`는 내지 않는다.
+- Tabs는 `role="tablist"`·`tab`·`tabpanel`로 찾는다. 고른 탭은 `aria-selected`·`data-selected`·`tabindex`를 함께 바꾸고, 패널은 고른 탭이 가리키는 것만 보인다. 표시줄(`indicator`)은 목록 맨 앞에 만들어 넣고 고른 탭을 재어(`measure`) 목록의 `--_x`·`--_w`·`--_px`와 `data-ready`로 놓는다. 분할 단추는 뿌리의 `data-variant="segmented"`(React·Vue는 `variant`)로 안다. 목록이 가로로 넘치면 `data-overflow-start`·`data-overflow-end`를 단다(지금 00-core의 넘침 표시를 코어로 옮겼다). 이벤트는 `cherrie-tabs:change`이고 옛 붙임표 이름은 내지 않는다(migrate가 바꾼다).
 - Sidebar·MobileNav는 같은 코어다. `aria-current`를 원천으로 `data-current`를 함께 단다. 뿌리에 `data-select`가 있을 때만 누른 항목이 지금 쪽이 되고 `cherrie-<이름>:select`를 낸다. 하위 목록 단추는 `aria-controls`+`aria-expanded`를 단 단추이고, 가리키는 목록의 `hidden`을 맞춘다.
 - MobileMenu(전체 화면 메뉴)는 Dialog 코어를 쓴다. 다른 점은 셋이다. 여는 단추에 `aria-expanded`·`data-expanded`, 첫 초점은 첫 링크, 링크를 누르면 닫는다.
 - Stepper 뿌리는 `data-step`(지금 단계 번호, 0부터)이다. 단계는 `aria-current="step"`·`data-current`·`data-status="done"`, 낭독 글자는 `data-cherrie-part="status"` 부위에 채운다.
 - Pagination은 안을 모두 그린다(VNode). 쪽 단추·이전·다음에 id를 달아 누른 단추가 다시 그려져도 초점을 돌린다. 이벤트는 `cherrie-pagination:change`. `data-page`는 코어도 적으므로 값이 바뀔 때만 앱의 지시로 따른다.
+- Sidebar·MobileNav 뿌리에 `data-cherrie-sync="<이름>"`이 있으면 같은 연결 층 안 같은 이름의 막대끼리 고른 순번을 맞춘다(AppShell의 데스크톱 사이드바와 서랍 속 사이드바). 받은 쪽은 `aria-current`만 옮기고 알림을 내지 않는다.
+- AppShell은 상세 칸(`data-cherrie-toggle="칸 id"` 단추의 `aria-expanded`·`data-expanded`, 칸의 `hidden`)을 맡는다. 열면 칸 제목으로 초점·`data-entering`(여는 움직임이 끝나면 지운다)·`cherrie-app-shell:detail-open`, 닫으면(칸 안 `data-cherrie-close`, 칸 안 Esc, 단추) 연 단추로 초점·`detail-close`. 서랍 안 링크를 누르면 서랍 쌓임의 맨 위 단을 닫는다. 서랍은 Drawer 부품이다.
+- TableOfContents(`data-cherrie="toc"`)는 링크가 가리키는 절(`{ idref: "href", from: "link" }`)을 재어 지난 마지막 절의 링크에 `aria-current="location"`·`data-current`를 달고 `cherrie-toc:change`를 낸다. 기준선은 `data-offset`, 없으면 스크롤 상자의 `scroll-padding-top` + 8px + 절의 `scroll-margin-top`이다. 접힘(`data-folded`)은 `data-fold` 폭 질의나 뿌리의 계산 값 `--_folded: 1`(클래스 `cherrie-toc--fold`, 접힌 쪽 틀의 옆 칸)이다. 접히면 만들어 넣은 단추가 `data-open`을 여닫는다.
+- Frame(`data-cherrie="frame"`)은 popover 서랍 영역이 열린 동안 다른 영역에 `inert`를 달고, `beforetoggle`(닫힘)에서 먼저 푼다. 열면 서랍 안 지금 항목, 바깥 누르기로 닫혀 초점이 갈 곳이 없으면 `popovertarget` 단추로 초점. 틀이 접는 폭(768px, `data-fold-at="lg"`면 1024px) 이상이 되면 서랍을 닫는다. `data-frame-view` 단추가 `data-view`를 바꾸고 그 칸 제목으로 초점, 건너뛰기 링크(`{ linkTo: "region" }`)의 대상 칸이 숨었으면 보이는 swap 칸으로 간다.
 - TopNav는 `data-scroll-target`이 가리키는 상자(없으면 가장 가까운 스크롤 조상)를 지켜 `data-scrolled`를 단다. ScrollArea는 CSS 스크롤 타임라인이 없을 때만 `data-at-top`·`data-at-bottom`(`"true"`/`"false"`, 지금 CSS와 맞추려고 값이 있다)을 단다.
 
 ### Combobox(비동기)
@@ -251,8 +256,15 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계 묶음 D | 효과 `measure`·`observe`·`unobserve`와 타입 `Measure`·`ScrollState` 추가 | 실행기를 이 판으로 올린다. 모르는 효과는 오류를 던진다 |
 | 7단계 묶음 D | `Machine.children(part, key?)`: 여러 개인 부위는 요소마다 내용을 받는다 | 연결 층은 여러 개인 부위에도 `children(이름, 키)`를 불러 채운다 |
 | 7단계 묶음 D | `ControlSpec.type`에 `"number"` 추가(Pagination `page`, Stepper `step`) | 생성기는 `page?: number`·`onPageChange(page: number)`로 쓴다 |
+| 7단계 묶음 D | 요소를 그리는 연결 층은 제어 값·`default<이름>`을 기계를 만들 때 첫 상태에 넣는다(서버 그리기 첫 화면부터 맞음). 그때 낸 효과는 붙은 뒤 실행한다 | 없음(연결 층 규칙) |
+| 7단계 묶음 D | Accordion 제어 값 `value`(열린 절의 값, 빈칸으로 이음. 절 값은 `data-value`→id→순번). 제어 중이면 머리 누르기·`toggle()`은 요청(`onValueChange`)만 낸다. 브라우저가 연 것(찾기)은 사실(`native-toggle`) | 절마다 `open`을 주던 React 작성자는 뿌리의 `value`·`defaultValue`로 옮긴다 |
 | 7단계 묶음 D | 찾기 `{ idref, from }`를 바닐라 찾기가 구현(가리키는 요소 모두) | 없음 |
 | 7단계 묶음 D | Dialog 코어를 다른 부품이 다시 쓰도록 `createDialog(init, { first, closeOn, expanded })` | 없음(코어 안의 재사용) |
+| 7단계 묶음 D 후속 | 공유 저장소 키 `"cherrie:nav-sync:<이름>"`와 Sidebar·MobileNav 옵션 `data-cherrie-sync` | AppShell의 두 사이드바를 맞추려면 둘에 같은 `data-cherrie-sync`를 단다(옛 스크립트는 앱 틀 안을 클래스로 찾았다) |
+| 7단계 묶음 D 후속 | `ScrollState`에 `top`(상자의 화면 위 자리, 창은 0)·`scrollPaddingTop` | 실행기를 이 판으로 올린다 |
+| 7단계 묶음 D 후속 | 찾기 `idref`가 `href`면 `#` 뒤를 id로 읽는다. 찾기 `{ linkTo }` 추가 | 바닐라 찾기를 이 판으로 올린다 |
+| 7단계 묶음 D 후속 | 이벤트 이름 `beforetoggle` 추가(Frame 서랍) | React 연결 층은 `toggle`처럼 요소에 직접 단다 |
+| 7단계 묶음 D 후속 | TableOfContents·Frame은 `data-cherrie="toc"`·`"frame"`으로 붙는다. 늘 접는 목차는 `--_folded: 1`(CSS가 `cherrie-toc--fold`에 준다) | Frame 마크업에 `data-cherrie="frame"`을 단다(옛 스크립트는 클래스로 찾았다) |
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
 

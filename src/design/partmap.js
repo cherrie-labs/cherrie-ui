@@ -783,7 +783,8 @@ export const partmap = {
         "in": "list",
         "states": [
           "aria-current"
-        ]
+        ],
+        "note": "하위 목록 안의 링크는 SubItem"
       },
       "toggle": {
         "name": "Trigger",
@@ -804,6 +805,16 @@ export const partmap = {
           "[hidden]"
         ]
       },
+      "sublink": {
+        "name": "SubItem",
+        "of": "item",
+        "class": "cherrie-sidebar__sublink",
+        "in": "sub",
+        "states": [
+          "aria-current"
+        ],
+        "note": "하위 목록 안의 링크(코어 부위 item)"
+      },
       "label": {
         "name": "Label",
         "design": true,
@@ -817,6 +828,17 @@ export const partmap = {
         "tag": "span",
         "class": "cherrie-sidebar__count",
         "in": "item"
+      },
+      "chevron": {
+        "name": "Chevron",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-sidebar__chevron",
+        "in": "toggle",
+        "props": {
+          "aria-hidden": "true"
+        },
+        "icon": "caret-right"
       }
     },
     "iconSlots": []
@@ -889,6 +911,81 @@ export const partmap = {
       }
     },
     "iconSlots": []
+  },
+  "toc": {
+    "component": "TableOfContents",
+    "headless": "toc",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-toc",
+        "tag": "nav",
+        "variants": {
+          "variant": {
+            "sticky": "cherrie-toc--sticky",
+            "fold": "cherrie-toc--fold"
+          }
+        },
+        "states": [
+          "data-folded",
+          "data-open"
+        ],
+        "note": "aria-label 을 준다. 스크롤 상자가 창이 아니면 data-scroll-target 에 상자 id, 폭으로 접으려면 data-fold 에 px"
+      },
+      "title": {
+        "name": "Title",
+        "class": "cherrie-toc__title",
+        "in": "root"
+      },
+      "toggle": {
+        "name": "Toggle",
+        "class": "cherrie-toc__toggle",
+        "in": "root",
+        "states": [
+          "aria-expanded"
+        ],
+        "note": "접혔을 때만 보이는 단추. 마크업에 없으면 헤드리스가 목록 앞에 만든다"
+      },
+      "toggleLabel": {
+        "vnode": true,
+        "class": "cherrie-toc__toggle-label",
+        "in": "toggle"
+      },
+      "toggleCurrent": {
+        "vnode": true,
+        "class": "cherrie-toc__toggle-current",
+        "in": "toggle"
+      },
+      "list": {
+        "name": "List",
+        "class": "cherrie-toc__list",
+        "tag": "ol",
+        "in": "root"
+      },
+      "link": {
+        "name": "Link",
+        "class": "cherrie-toc__link",
+        "tag": "a",
+        "in": "list",
+        "states": [
+          "aria-current"
+        ]
+      },
+      "target": {
+        "name": "Target",
+        "note": "링크의 href(#id)가 가리키는 절. 목차 밖 본문에 있다"
+      },
+      "scroller": {
+        "name": "Scroller",
+        "note": "data-scroll-target 이 가리키는 스크롤 상자"
+      }
+    },
+    "iconSlots": [
+      {
+        "part": "toggle",
+        "icon": "caret-down"
+      }
+    ]
   },
   "tabs": {
     "component": "Tabs",
@@ -967,6 +1064,43 @@ export const partmap = {
       "scroller": {
         "name": "Scroller",
         "note": "data-scroll-target 이 가리키는 스크롤 상자"
+      },
+      "inner": {
+        "name": "Inner",
+        "design": true,
+        "class": "cherrie-top-nav__inner",
+        "in": "root"
+      },
+      "brand": {
+        "name": "Brand",
+        "design": true,
+        "tag": "a",
+        "class": "cherrie-top-nav__brand",
+        "in": "inner"
+      },
+      "links": {
+        "name": "Links",
+        "design": true,
+        "tag": "nav",
+        "class": "cherrie-top-nav__links",
+        "in": "inner"
+      },
+      "link": {
+        "name": "Link",
+        "design": true,
+        "tag": "a",
+        "class": "cherrie-top-nav__link",
+        "in": "links",
+        "states": [
+          "aria-current"
+        ],
+        "note": "메뉴를 여는 단추로 쓸 때는 Menu.Trigger 에 같은 클래스(cherrie-top-nav__link)를 단다"
+      },
+      "actions": {
+        "name": "Actions",
+        "design": true,
+        "class": "cherrie-top-nav__actions",
+        "in": "inner"
       }
     },
     "iconSlots": []

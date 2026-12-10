@@ -13,11 +13,16 @@ import { sidebar, mobileNav } from "./sidebar.js";
 import { mobileMenu } from "./mobile-nav.js";
 import { topNav } from "./top-nav.js";
 import { scrollArea } from "./scroll-area.js";
+import { appShell } from "./app-shell.js";
+import { tableOfContents } from "./table-of-contents.js";
+import { frame } from "./frame.js";
 
 export { dialog, drawer, menu, combobox };
 export { tabs, accordion, stepper, pagination, sidebar, mobileNav, mobileMenu, topNav, scrollArea };
+export { appShell, tableOfContents, frame };
 export { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 
 /** 바닐라 연결 층이 data-cherrie 값으로 찾는 명세 목록 */
 export const specs = [dialog, drawer, menu, combobox];
 specs.push(tabs, accordion, stepper, pagination, sidebar, mobileNav, mobileMenu, topNav, scrollArea);
+specs.push(appShell, tableOfContents, frame);

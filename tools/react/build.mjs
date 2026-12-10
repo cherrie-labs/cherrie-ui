@@ -27,12 +27,15 @@ const reactFrom = dir => ({
 export async function build() {
   await fs.mkdir(OUT, { recursive: true });
   // 시범 쪽이 쓰는 아이콘(대응표 밖의 것). vendor/phosphor 에서 읽는다
-  const names = ['x', 'dots-three', 'pencil-simple', 'copy', 'arrow-right', 'trash', 'caret-down', 'check', 'map-pin', 'globe-simple', 'warning-circle', /* 7단계 묶음 D */ 'caret-left', 'caret-right'];
+  const names = ['x', 'dots-three', 'pencil-simple', 'copy', 'arrow-right', 'trash', 'caret-down', 'check', 'map-pin', 'globe-simple', 'warning-circle', /* 7단계 묶음 D */ 'caret-left', 'caret-right', 'house', 'archive', 'check-square', 'folder', 'users', 'gear', 'list', 'magnifying-glass', 'chat-circle', 'bell', 'user', 'chart-bar', 'sign-out'];
   const icons = {};
   for (const n of names) {
     icons[n] = {};
-    for (const w of ['regular', 'bold']) {
-      const svg = await fs.readFile(path.join(root, 'vendor/phosphor', w, `${n}.svg`), 'utf8');
+    // fill 은 마크업이 data-weight="fill" 로 부를 때(사이드바의 지금 쪽 집 아이콘)만 쓴다. 없는 굵기는 건너뛴다
+    for (const w of ['regular', 'bold', 'fill']) {
+      const file = path.join(root, 'vendor/phosphor', w, `${n}.svg`);
+      if (w === 'fill' && !(await fs.stat(file).catch(() => null))) continue;
+      const svg = await fs.readFile(file, 'utf8');
       icons[n][w] = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
     }
   }

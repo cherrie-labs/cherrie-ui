@@ -40,7 +40,8 @@
       "in": "list",
       "states": [
         "aria-current"
-      ]
+      ],
+      "note": "하위 목록 안의 링크는 SubItem"
     },
     "toggle": {
       "name": "Trigger",
@@ -61,6 +62,16 @@
         "[hidden]"
       ]
     },
+    "sublink": {
+      "name": "SubItem",
+      "of": "item",
+      "class": "cherrie-sidebar__sublink",
+      "in": "sub",
+      "states": [
+        "aria-current"
+      ],
+      "note": "하위 목록 안의 링크(코어 부위 item)"
+    },
     "label": {
       "name": "Label",
       "design": true,
@@ -74,6 +85,17 @@
       "tag": "span",
       "class": "cherrie-sidebar__count",
       "in": "item"
+    },
+    "chevron": {
+      "name": "Chevron",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-sidebar__chevron",
+      "in": "toggle",
+      "props": {
+        "aria-hidden": "true"
+      },
+      "icon": "caret-right"
     }
   },
   "iconSlots": []

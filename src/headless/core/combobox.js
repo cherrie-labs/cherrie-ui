@@ -374,6 +374,9 @@ export function createCombobox(init) {
         const mark = list.find(x => x.selected) || null;
         let next = { ...s, options: list, marked: mark ? mark.value : null };
         if (mark && mark.value !== s.marked) next = { ...next, sel: mark, dirty: false, inputValue: mark.label };
+        // 값이 목록보다 먼저 왔으면(서버 그리기 첫 상태의 defaultValue) 이름표를 값 그대로 두었다. 목록이 오면 이름표를 맞춘다
+        const known = next.sel && list.find(x => x.value === String(next.sel.value));
+        if (known && known.label !== next.sel.label) next = { ...next, sel: known, inputValue: next.dirty ? next.inputValue : known.label };
         return next.open ? rerender(next, fx) : next;
       }
       case "$options": {

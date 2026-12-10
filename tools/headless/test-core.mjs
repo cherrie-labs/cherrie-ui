@@ -11,6 +11,9 @@ import { applyBundle, restore } from '../../src/headless/vanilla/apply.js';
 // 7단계 묶음 D(탐색·쪽 틀)
 import { tabs as navTabs, accordion as navAccordion, stepper as navStepper, pagination as navPagination, sidebar as navSidebar, mobileMenu as navMobileMenu, topNav as navTopNav, scrollArea as navScrollArea } from '../../src/headless/core/index.js';
 import { pageItems } from '../../src/headless/core/pagination.js';
+import { appShell as navAppShell } from '../../src/headless/core/index.js';
+import { tableOfContents as navToc } from '../../src/headless/core/index.js';
+import { frame as navFrame } from '../../src/headless/core/index.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 assert.equal(typeof globalThis.document, 'undefined', 'node 에는 document 가 없어야 한다');
@@ -746,6 +749,38 @@ test('Accordion: details 의 open 을 data-open 으로 비추고 toggle(index) �
   assert.equal(m.props('item', 'i2').attrs.open, false);
 });
 
+test('Accordion: 머리를 누르면 브라우저 기본 열기를 막고 코어가 연다', () => {
+  const m = navAccordion.create({ name: 'accordion', options: {}, ids: {}, items: { item: [{ key: 'i1' }, { key: 'i2' }] } });
+  const e = fire(m, 'item', 'click', ev(), info({ targetParts: ['trigger', 'item'] }), 'i1');
+  assert.equal(e.prevented, true);
+  assert.equal(m.props('item', 'i1').attrs.open, true);
+  const inside = fire(m, 'item', 'click', ev(), info({ targetParts: ['item'] }), 'i1');
+  assert.equal(inside.prevented, false);
+});
+
+test('Accordion 제어 value: 누르기·toggle() 은 요청만, 브라우저가 연 것(사실)은 따르고 연결 층이 되돌린다', () => {
+  const m = navAccordion.create({ name: 'accordion', options: {}, ids: {}, items: { item: [{ key: 'i1', value: 'a' }, { key: 'i2', value: 'b' }] } });
+  m.send({ type: '$controlled', name: 'value', on: true });
+  m.send({ type: '$control', name: 'value', value: 'a' });
+  assert.equal(m.props('item', 'i1').attrs.open, true);
+  m.api.toggle(1);
+  assert.equal(m.props('item', 'i2').attrs.open, false);
+  assert.deepEqual(m.takeRequests(), [{ name: 'value', value: 'a b' }]);
+  fire(m, 'item', 'click', ev(), info({ targetParts: ['trigger'] }), 'i1');
+  assert.equal(m.props('item', 'i1').attrs.open, true);
+  assert.deepEqual(m.takeRequests(), [{ name: 'value', value: '' }]);
+  fire(m, 'item', 'toggle', ev({ newState: 'open' }), info(), 'i2');
+  assert.equal(m.props('item', 'i2').attrs.open, true);
+});
+
+test('Accordion: 절을 읽기 전에 온 기본값(defaultValue)은 절을 읽을 때 연다', () => {
+  const m = navAccordion.create({ name: 'accordion', options: {}, ids: {}, items: {} });
+  m.send({ type: '$control', name: 'value', value: ['b'] });
+  m.send({ type: '$items', part: 'item', items: [{ key: 'i1', value: 'a' }, { key: 'i2', value: 'b' }] });
+  assert.equal(m.props('item', 'i2').attrs.open, true);
+  assert.equal(m.props('item', 'i1').attrs.open, false);
+});
+
 test('Stepper: 앞은 끝남, 지금은 aria-current=step, 뒤는 예정. 낭독 글자를 채운다', () => {
   const m = navStepper.create({ name: 'stepper', options: {}, ids: {}, items: { step: [{ key: 's1' }, { key: 's2', current: true }, { key: 's3' }], status: [{ key: 'a' }, { key: 'b' }, { key: 'c' }] } });
   assert.equal(m.props('root').attrs['data-step'], '1');
@@ -829,6 +864,162 @@ test('Sidebar: aria-current 를 data-current 로 비추고, data-select 일 때�
   assert.equal(on.props('toggle', 't').attrs['aria-expanded'], 'false');
   assert.equal(on.props('toggle', 't').attrs['data-expanded'], false);
   assert.equal(on.props('sub', 's').attrs.hidden, true);
+});
+
+test('Sidebar 맞추기: 같은 data-cherrie-sync 이름의 막대끼리 고른 순번을 맞추고, 받은 쪽은 알림을 내지 않는다', () => {
+  const mk = (shared, sync) => navSidebar.create({ name: 'sidebar', options: { select: true, sync }, ids: {}, shared, items: { item: [{ key: 'a', current: 'page' }, { key: 'b' }, { key: 'c' }] } });
+  const shared = sharedScope();
+  const desk = mk(shared, 'main'), drawerNav = mk(shared, 'main'), other = mk(shared, 'other'), none = mk(shared, undefined);
+  [desk, drawerNav, other, none].forEach(x => x.connect());
+  fire(desk, 'item', 'click', ev(), info(), 'c');
+  assert.equal(drawerNav.props('item', 'c').attrs['aria-current'], 'page');
+  assert.equal(drawerNav.props('item', 'a').attrs['aria-current'], null);
+  assert.equal(drawerNav.takeEffects().filter(f => f.type === 'emit').length, 0);
+  assert.equal(other.props('item', 'c').attrs['aria-current'], null);
+  assert.equal(none.props('item', 'c').attrs['aria-current'], null);
+  // 서랍 쪽에서 고르면 데스크톱 쪽이 따라온다
+  fire(drawerNav, 'item', 'click', ev(), info(), 'b');
+  assert.equal(desk.props('item', 'b').attrs['aria-current'], 'page');
+  // 연결 층이 다르면(저장소가 다르면) 맞추지 않는다
+  const far = mk(sharedScope(), 'main'); far.connect();
+  fire(desk, 'item', 'click', ev(), info(), 'a');
+  assert.equal(far.props('item', 'a').attrs['aria-current'], 'page');
+  assert.equal(far.props('item', 'b').attrs['aria-current'], null);
+  fire(far, 'item', 'click', ev(), info(), 'c');
+  assert.equal(desk.props('item', 'a').attrs['aria-current'], 'page');
+});
+
+test('AppShell: 상세 칸을 단추로 열면 제목에 초점·data-entering, 칸 안 닫기·Esc 로 닫으면 연 단추로 초점', () => {
+  const m = navAppShell.create({ name: 'app-shell', options: {}, ids: {}, items: { toggle: [{ key: 't', target: 'det' }], detail: [{ key: 'd', id: 'det', hidden: true }] } });
+  assert.equal(m.props('detail', 'd').attrs.hidden, true);
+  assert.equal(m.props('toggle', 't').attrs['aria-expanded'], 'false');
+  fire(m, 'toggle', 'click', ev(), info(), 't');
+  assert.equal(m.props('detail', 'd').attrs.hidden, false);
+  assert.equal(m.props('detail', 'd').attrs['data-entering'], true);
+  assert.equal(m.props('toggle', 't').attrs['aria-expanded'], 'true');
+  const fx = m.takeEffects();
+  assert.deepEqual(types(fx), ['focus-initial', 'exit', 'emit']);
+  assert.equal(fx[2].name, 'cherrie-app-shell:detail-open');
+  m.send(fx[1].then);
+  assert.equal(m.props('detail', 'd').attrs['data-entering'], false);
+  // 칸 안의 다른 곳을 누르면 그대로
+  fire(m, 'detail', 'click', ev(), info({ targetParts: ['detail'] }), 'd');
+  assert.equal(m.props('detail', 'd').attrs.hidden, false);
+  const esc = fire(m, 'detail', 'keydown', ev({ key: 'Escape' }), info(), 'd');
+  assert.equal(esc.prevented, true);
+  assert.equal(m.props('detail', 'd').attrs.hidden, true);
+  const back = m.takeEffects();
+  assert.deepEqual(back[0], { type: 'focus', target: { $part: 'toggle', key: 't' } });
+  fire(m, 'toggle', 'click', ev(), info(), 't');
+  fire(m, 'detail', 'click', ev(), info({ targetParts: ['detailClose', 'detail'] }), 'd');
+  assert.equal(m.props('detail', 'd').attrs.hidden, true);
+});
+
+test('AppShell: 서랍 안 링크를 누르면 서랍 쌓임의 맨 위 단에 닫기를 부탁한다', () => {
+  const shared = sharedScope();
+  const d = drawer.create({ ...dlgInit({ name: 'drawer', label: '주 메뉴' }), options: { variant: 'drawer' }, shared });
+  d.connect();
+  const m = navAppShell.create({ name: 'app-shell', options: {}, ids: {}, items: { drawerLink: [{ key: 'l' }] }, shared });
+  d.api.open(); d.takeEffects();
+  assert.equal(d.props('root').attrs['data-open'], true);
+  fire(m, 'drawerLink', 'click', ev(), info(), 'l');
+  assert.equal(d.props('root').attrs['data-closing'], true);
+  // 서랍이 없으면 아무 일도 없다
+  const lone = navAppShell.create({ name: 'app-shell', options: {}, ids: {}, items: { drawerLink: [{ key: 'l' }] }, shared: sharedScope() });
+  fire(lone, 'drawerLink', 'click', ev(), info(), 'l');
+});
+
+const tocMachine = (options = {}) => navToc.create({ name: 'toc', options, ids: {}, label: '이 쪽 목차', items: {
+  link: [{ key: 'a', href: '#s-a', text: '첫 절' }, { key: 'b', href: '#s-b', text: '둘째 절' }, { key: 'c', href: '#s-c', text: '셋째 절' }],
+  target: [{ key: 't1', id: 's-a' }, { key: 't2', id: 's-b' }, { key: 't3', id: 's-c' }]
+} });
+const box = (top, margin = '0px') => ({ rect: { top }, css: { 'scroll-margin-top': margin } });
+const scrollAt = (scrollTop, extra = {}) => ({ window: false, top: 0, scrollPaddingTop: 0, scrollTop, clientHeight: 300, scrollHeight: 1000, ...extra });
+
+test('TableOfContents: 기준선(scroll-padding-top + 8 + 절의 scroll-margin-top)을 지난 마지막 절의 링크가 지금 자리다', () => {
+  const m = tocMachine();
+  m.send({ type: 'scroll', scroll: scrollAt(100, { scrollPaddingTop: 16 }) });
+  assert.equal(m.takeEffects().find(f => f.type === 'measure').css[0], 'scroll-margin-top');
+  // 기준선 24. 둘째 절은 40 이지만 scroll-margin-top 24 를 더하면 48 안이라 지났다
+  m.send({ type: 'targets', boxes: [box(-50), box(40, '24px'), box(200)] });
+  assert.equal(m.props('link', 'b').attrs['aria-current'], 'location');
+  assert.equal(m.props('link', 'a').attrs['aria-current'], null);
+  const fx = m.takeEffects();
+  assert.equal(fx.find(f => f.type === 'emit').name, 'cherrie-toc:change');
+  assert.equal(fx.find(f => f.type === 'emit').detail.id, 's-b');
+  // 끝까지 내려오면 화면 안에 든 마지막 절
+  m.send({ type: 'scroll', scroll: scrollAt(700) });
+  m.send({ type: 'targets', boxes: [box(-500), box(-300), box(250)] });
+  assert.equal(m.props('link', 'c').attrs['aria-current'], 'location');
+  // 아무 절도 지나지 않았으면 첫 절
+  m.send({ type: 'scroll', scroll: scrollAt(0) });
+  m.send({ type: 'targets', boxes: [box(100), box(400), box(800)] });
+  assert.equal(m.props('link', 'a').attrs['aria-current'], 'location');
+});
+
+test('TableOfContents: data-offset 을 주면 그 값이 기준선이고 절의 scroll-margin-top 은 더하지 않는다', () => {
+  const m = tocMachine({ offset: 24 });
+  m.send({ type: 'scroll', scroll: scrollAt(100, { scrollPaddingTop: 200 }) });
+  m.send({ type: 'targets', boxes: [box(-50), box(40, '24px'), box(200)] });
+  assert.equal(m.props('link', 'a').attrs['aria-current'], 'location');
+});
+
+test('TableOfContents: 접힘은 --_folded 나 폭 질의로, 접히면 단추가 펴고 Esc 는 접고 단추로, 접힘이 풀리면 펼침도 푼다', () => {
+  const m = tocMachine({ fold: 1200 });
+  m.send({ type: 'watch' });
+  const watch = m.takeEffects();
+  assert.equal(watch.find(f => f.on === 'media').query, '(max-width: 1199.98px)');
+  m.send({ type: 'fold-css', boxes: [{ css: { '--_folded': '1' } }] });
+  assert.equal(m.props('root').attrs['data-folded'], true);
+  fire(m, 'toggle', 'click');
+  assert.equal(m.props('root').attrs['data-open'], true);
+  assert.equal(m.props('toggle').attrs['aria-expanded'], 'true');
+  fire(m, 'root', 'keydown', ev({ key: 'Escape' }));
+  assert.equal(m.props('root').attrs['data-open'], false);
+  assert.deepEqual(m.takeEffects().find(f => f.type === 'focus'), { type: 'focus', target: { $part: 'toggle' } });
+  m.api.open();
+  m.send({ type: 'fold-css', boxes: [{ css: { '--_folded': '0' } }] });
+  assert.equal(m.props('root').attrs['data-folded'], false);
+  assert.equal(m.props('root').attrs['data-open'], false);
+  m.send({ type: 'media', matches: true });
+  assert.equal(m.props('root').attrs['data-folded'], true);
+  m.api.open();
+  fire(m, 'link', 'click', ev(), info(), 'b');
+  assert.equal(m.props('root').attrs['data-open'], false);
+});
+
+test('Frame: 서랍이 열리면 다른 영역을 inert, 닫히기 직전(beforetoggle)에 먼저 풀고, 틀이 넓어지면 서랍을 닫는다', () => {
+  const m = navFrame.create({ name: 'frame', options: {}, ids: {}, items: {
+    region: [{ key: 'h', region: 'head' }, { key: 'n', region: 'nav', popover: true, id: 'nav' }, { key: 'm', region: 'main' }],
+    opener: [{ key: 'o', target: 'nav' }]
+  } });
+  fire(m, 'region', 'toggle', ev({ newState: 'open' }), info(), 'n');
+  assert.equal(m.props('region', 'h').attrs.inert, true);
+  assert.equal(m.props('region', 'n').attrs.inert, false);
+  assert.equal(m.takeEffects()[0].type, 'focus-initial');
+  // 넓어지면(768 이상) 닫기
+  m.send({ type: 'width', boxes: [{ clientWidth: 900 }] });
+  assert.deepEqual(m.takeEffects(), [{ type: 'hide-popover', target: { $part: 'region', key: 'n' } }]);
+  fire(m, 'region', 'beforetoggle', ev({ newState: 'closed' }), info(), 'n');
+  assert.equal(m.props('region', 'h').attrs.inert, false);
+  fire(m, 'region', 'toggle', ev({ newState: 'closed' }), info(), 'n');
+  assert.deepEqual(m.takeEffects(), [{ type: 'focus', target: { $part: 'opener', key: 'o' }, onlyIfFocusIn: [{ $part: 'region', key: 'n' }], orBody: true }]);
+});
+
+test('Frame: 칸 바꾸기 단추는 data-view 를 바꾸고, 건너뛰기 링크는 대상 칸이 숨었을 때만 막고 보이는 swap 칸으로', () => {
+  const m = navFrame.create({ name: 'frame', options: {}, ids: {}, items: {
+    region: [{ key: 's', region: 'sub', fold: 'swap' }, { key: 'm', region: 'main', id: 'main' }],
+    view: [{ key: 'v', view: 'main' }], skip: [{ key: 'k', href: '#main' }]
+  } });
+  m.send({ type: 'regions-measured', boxes: [{ css: { display: 'block' }, rect: { width: 400 } }, { css: { display: 'none' }, rect: { width: 0 } }] });
+  const e1 = fire(m, 'skip', 'click', ev(), info(), 'k');
+  assert.equal(e1.prevented, true);
+  assert.equal(m.takeEffects()[0].fallback.key, 's');
+  fire(m, 'view', 'click', ev(), info(), 'v');
+  assert.equal(m.props('root').attrs['data-view'], 'main');
+  m.send({ type: 'regions-measured', boxes: [{ css: { display: 'none' }, rect: { width: 0 } }, { css: { display: 'block' }, rect: { width: 400 } }] });
+  const e2 = fire(m, 'skip', 'click', ev(), info(), 'k');
+  assert.equal(e2.prevented, false);
 });
 
 test('MobileMenu: 대화상자 코어를 쓰고, 여는 단추에 aria-expanded, 첫 초점은 링크, 링크를 누르면 닫는다', () => {

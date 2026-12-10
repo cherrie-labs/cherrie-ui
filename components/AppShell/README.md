@@ -15,7 +15,7 @@
 <div class="cherrie-app-shell cherrie-app-shell--rail" data-cherrie="app-shell">
   <a class="cherrie-app-shell__skip" href="#main">본문으로 건너뛰기</a>
   <div class="cherrie-app-shell__grid">
-    <div class="cherrie-app-shell__side"><nav class="cherrie-sidebar" data-cherrie="sidebar" data-select aria-label="주 메뉴">…</nav></div>
+    <div class="cherrie-app-shell__side"><nav class="cherrie-sidebar" data-cherrie="sidebar" data-select data-cherrie-sync="main-nav" aria-label="주 메뉴">…</nav></div>
     <header class="cherrie-app-shell__top">
       <button class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-app-shell__menu" data-cherrie-open="drawer" aria-label="메뉴 열기">…</button>
       <h1 class="cherrie-app-shell__title">홈</h1><div class="cherrie-app-shell__spacer"></div>
@@ -25,7 +25,7 @@
     <aside class="cherrie-app-shell__detail" id="detail" aria-label="상세" hidden>…</aside>
   </div>
   <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="drawer" data-cherrie="drawer" aria-label="주 메뉴">
-    <section class="cherrie-drawer cherrie-drawer--left">…<nav class="cherrie-sidebar" data-cherrie="sidebar" data-select>…</nav></section>
+    <section class="cherrie-drawer cherrie-drawer--left">…<nav class="cherrie-sidebar" data-cherrie="sidebar" data-select data-cherrie-sync="main-nav">…</nav></section>
   </dialog>
 </div>
 ```
@@ -35,6 +35,7 @@
 - 768px 미만: 사이드바가 숨고 `__menu` 단추가 `Drawer`를 연다. `__menu`는 위 내비게이션의 메뉴 단추(`cherrie-top-nav__toggle`)와 같은 40px(`control-md`)다. 상단 막대의 다른 단추는 32px(`control-sm`) 그대로다.
 - 서랍 안 사이드바(`cherrie-app-shell__drawer`)는 휴대폰 메뉴(`MobileNav`의 전체 화면 메뉴)와 한 모양이다. 좌우 여백 16px이 시작선이고 눌리는 행(`cherrie-sidebar__list`, `cherrie-tree`)은 8px 밖으로 나가 글자가 그 선에 선다. 항목 글자 15px/24px·높이 `control-lg`다. 서랍 면은 넓은 화면의 사이드와 같은 `bg-side`이고, 현재 쪽도 같은 흰 알약이다.
 - 높이는 부모가 준다. 앱에서는 `height: 100dvh`인 부모 안에 둔다.
+- 두 사이드바(넓은 화면 자리와 서랍 속)에 같은 `data-cherrie-sync` 이름을 달면, 한쪽에서 고른 항목이 다른 쪽에도 지금 쪽으로 표시된다. 서랍 안 링크를 누르면 서랍이 닫힌다.
 
 ## 사이드와 본문의 바탕
 

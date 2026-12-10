@@ -22,6 +22,10 @@ export const finderKey = f => JSON.stringify(f);
  * @param {(part: string) => Element | Element[] | null} [partEls] 다른 부위의 요소(idref 의 from)
  * @returns {Element | Element[] | null}
  */
+function safeDecode(v) {
+  try { return decodeURIComponent(v); } catch (e) { return ""; }
+}
+
 export function findPart(root, name, spec, scope, claimedByInner, partEls) {
   const box = scope || root;
   /** @type {Finder[]} */
@@ -42,7 +46,9 @@ export function findPart(root, name, spec, scope, claimedByInner, partEls) {
       const from = f.from && partEls ? partEls(f.from) : null;
       const srcs = f.from ? (Array.isArray(from) ? from : from ? [from] : []) : [root];
       const ids = srcs.flatMap(src => {
-        const all = (src.getAttribute(f.idref) || "").trim().split(/\s+/).filter(Boolean);
+        // href 처럼 # 로 시작하는 값은 # 뒤(고친 꼴)를 id 로 읽는다. # 가 아닌 주소(다른 쪽 링크)는 가리키는 id 가 없다
+        const all = (src.getAttribute(f.idref) || "").trim().split(/\s+/).filter(Boolean)
+          .map(v => (f.idref === "href" ? (v.charAt(0) === "#" ? safeDecode(v.slice(1)) : "") : v)).filter(Boolean);
         return f.from ? all : all.slice(0, 1);
       });
       hits = ids.map(id => root.ownerDocument.getElementById(id)).filter(el => el && !hits.includes(el));
@@ -50,6 +56,12 @@ export function findPart(root, name, spec, scope, claimedByInner, partEls) {
       scoped = false;
     } else if ("opener" in f) {
       hits = root.id ? [...root.ownerDocument.querySelectorAll(`[${f.opener}="${esc(root.id)}"]`)] : [];
+      scoped = false;
+    } else if ("linkTo" in f) {
+      // 문서 어디서든 href="#id" 가 linkTo 부위(모음이면 모두)의 id 를 가리키는 링크(건너뛰기 링크)
+      const to = partEls ? partEls(f.linkTo) : null;
+      const ids = new Set((Array.isArray(to) ? to : to ? [to] : []).map(el => el.id).filter(Boolean));
+      hits = ids.size ? [...root.ownerDocument.querySelectorAll('a[href^="#"]')].filter(a => ids.has(safeDecode(a.getAttribute("href").slice(1)))) : [];
       scoped = false;
     }
     if (scoped) {
@@ -115,6 +127,7 @@ export function finderAttrs(ps, out = new Set()) {
     else if ("attr" in f) out.add(f.attr);
     else if ("idref" in f) out.add(f.idref);
     else if ("opener" in f) out.add(f.opener);
+    else if ("linkTo" in f) out.add("href");
   });
   return out;
 }

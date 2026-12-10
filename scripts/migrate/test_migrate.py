@@ -227,6 +227,22 @@ class Idempotent(unittest.TestCase):
         self.assertEqual(migrate.convert(once, rules, prefix_all=True)[0], once)
 
 
+class Events(unittest.TestCase):
+    """옛 붙임표 이벤트 이름(rules.json event.rename). 실제 규칙으로 본다."""
+
+    def test_tabs_change_renamed(self):
+        rules = migrate.load_rules()
+        for old in ["ui-tabs-change", "cherrie-tabs-change"]:
+            out, counts, _, _ = migrate.convert(f'el.addEventListener("{old}", f); new CustomEvent(\'{old}\')', rules)
+            self.assertEqual(out, 'el.addEventListener("cherrie-tabs:change", f); new CustomEvent(\'cherrie-tabs:change\')', old)
+            self.assertEqual(counts["event"], 2)
+
+    def test_event_boundary_and_twice(self):
+        rules = migrate.load_rules()
+        for s in ["cherrie-tabs-changed", "my-cherrie-tabs-change", "cherrie-tabs:change", "cherrie-tabs-change-x"]:
+            self.assertEqual(migrate.convert(s, rules)[0], s, s)
+
+
 class RulesFile(unittest.TestCase):
     def test_shape(self):
         data = json.loads((HERE / "rules.json").read_text(encoding="utf-8"))

@@ -23,7 +23,9 @@ export type LiveProp = "value";
 /** 표준 DOM 이벤트 이름. 코어는 이 이름으로만 듣개를 낸다. 연결 층이 프레임워크 꼴(onClick 등)로 바꾼다. */
 export type EventName =
   | "click" | "keydown" | "pointerdown" | "mousedown" | "mousemove"
-  | "focusin" | "focusout" | "input" | "toggle" | "cancel" | "close";
+  | "focusin" | "focusout" | "input" | "toggle" | "cancel" | "close"
+  /** popover 가 열리고 닫히기 직전(newState). 계약 변경(0.2 7단계 묶음 D 후속, Frame 서랍의 inert 를 닫기 전에 푼다) */
+  | "beforetoggle";
 
 /**
  * 코어가 이벤트에서 읽는 것. 연결 층은 플랫폼 이벤트를 그대로 넘기고, 코어는 아래 이름만 읽는다.
@@ -161,6 +163,8 @@ export interface Measure {
 /** observe scroll 이 붙이는 값. 창이면 window 가 참이고 문서 전체의 값이다 */
 export interface ScrollState {
   window: boolean;
+  /** 상자의 화면 위 자리(getBoundingClientRect().top, 창은 0)와 계산 값 scroll-padding-top(px). 계약 변경(0.2 7단계 묶음 D 후속, 목차 기준선) */
+  top: number; scrollPaddingTop: number;
   scrollTop: number; scrollLeft: number; clientHeight: number; clientWidth: number; scrollHeight: number; scrollWidth: number;
 }
 
@@ -254,7 +258,9 @@ export type Finder =
   /** from 부위의 attr 값이 가리키는 id 의 요소(aria-controls, aria-labelledby) */
   | { idref: string; from?: string }
   /** 문서 어디서든 attr 값이 뿌리의 id 와 같은 요소(data-cherrie-open="id") */
-  | { opener: string };
+  | { opener: string }
+  /** 문서 어디서든 href="#id" 의 id 가 linkTo 부위(모음이면 모두)의 id 인 링크(건너뛰기 링크). 계약 변경(0.2 7단계 묶음 D 후속, Frame) */
+  | { linkTo: string };
 
 /** 만들어 넣는 요소의 자리: near 부위(에서 up 단계 위의 요소)를 기준으로 */
 export interface Placement {

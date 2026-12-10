@@ -18,7 +18,7 @@ export async function readPartmaps() {
 
 /** 대응표에 쓸 수 있는 칸. 오타(「clas」)는 조용히 무시되지 않고 실패한다 */
 export const TOP_KEYS = ['component', 'headless', 'static', 'parts', 'iconSlots'];
-export const PART_KEYS = ['name', 'class', 'in', 'design', 'vnode', 'tag', 'props', 'icon', 'variants', 'states', 'note', 'main', 'markers', 'variantTags', 'propsWhen', 'asIcon', 'iconWeight', 'wrapText', 'allowNative'];
+export const PART_KEYS = ['name', 'class', 'in', 'design', 'vnode', 'tag', 'props', 'icon', 'variants', 'states', 'note', 'main', 'markers', 'variantTags', 'propsWhen', 'asIcon', 'iconWeight', 'wrapText', 'allowNative', 'of'];
 export const SLOT_KEYS = ['part', 'icon', 'note'];
 
 /**
@@ -67,6 +67,7 @@ export function schemaProblems(file, map) {
       p.markers.filter(c => !all.includes(c)).forEach(c => out.push(`${file}: 부위 ${name} 의 표시 클래스 ${c} 가 class·변형 클래스에 없다`));
     }
     if (p.in && !map.parts[p.in]) out.push(`${file}: 부위 ${name} 의 in(${p.in}) 이 대응표에 없다`);
+    if (p.of !== undefined && (p.design || p.vnode || !map.parts[p.of] || map.parts[p.of].of)) out.push(`${file}: 부위 ${name} 의 of(${p.of}) 는 대응표의 다른 코어 부위여야 하고, design·vnode 와 함께 달 수 없다`);
     if (p.name !== undefined && !/^[A-Z][A-Za-z0-9]*$/.test(p.name)) out.push(`${file}: 부위 ${name} 의 name(${p.name}) 은 대문자로 시작하는 낙타 이름이어야 한다`);
   }
   // 프레임워크용 이름은 부품 안에서 겹치지 않는다(vnode 부위는 컴포넌트가 아니다)
@@ -129,12 +130,14 @@ export async function buildModels() {
     /** @type {Record<string, PartModel>} */
     const parts = {};
     for (const [name, p] of Object.entries(map.parts)) {
-      const ps = spec.parts[name];
+      // of: 같은 코어 부위를 다른 클래스로 그리는 두 번째 이름(사이드바의 하위 링크 SubItem 은 코어의 item 이다)
+      const core = p.of || name;
+      const ps = spec.parts[core];
       const kind = p.vnode ? 'vnode' : p.design ? 'design' : ps ? 'headless' : fail(`부위 ${name} 는 코어에 없다. 디자인만의 부위면 "design": true, 코어가 그리는 VNode 면 "vnode": true 를 단다`);
       parts[name] = {
         // Name: 프레임워크용 이름(대응표 name, 없으면 부위 이름의 낙타 대문자). 생성 부품이 <Dialog.Trigger> 처럼 이 이름으로 낸다
         // HName: 헤드리스 연결 층의 부위 컴포넌트 이름(코어 부위 이름의 낙타 대문자, createComponent 가 단다)
-        name, Name: p.name || pascal(name), HName: pascal(name), kind,
+        name, Name: p.name || pascal(name), HName: pascal(core), kind,
         tag: p.tag || (ps && (ps.tag || (ps.generate && ps.generate.tag))) || 'div',
         // 대응표가 코어의 기본 태그와 다른 태그를 고르면(서랍 상자는 section) 생성 부품이 as 로 넘긴다
         retag: !!(p.tag && ps && p.tag !== (ps.tag || (ps.generate && ps.generate.tag) || 'div')),
@@ -143,7 +146,7 @@ export async function buildModels() {
         icon: p.icon || null,
         variants: Object.entries(p.variants || {}).map(([prop, vmap]) => ({ prop, boolean: Object.keys(vmap).join() === 'true', map: vmap })),
         many: !!(ps && ps.many),
-        generated: !!(ps && ps.generate),
+        generated: !p.of && !!(ps && ps.generate),
         also: (ps && ps.also) || [],
         prepend: [], append: [], before: [], after: [],
         scope: {},

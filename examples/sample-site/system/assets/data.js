@@ -18695,6 +18695,10 @@ window.SystemData = {
     "component": "TableOfContents"
    },
    {
+    "name": "cherrie-toc--fold",
+    "component": "TableOfContents"
+   },
+   {
     "name": "cherrie-toc--sticky",
     "component": "TableOfContents"
    },

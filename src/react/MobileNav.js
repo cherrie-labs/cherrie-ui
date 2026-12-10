@@ -44,7 +44,7 @@ const MobileNavSub = React.forwardRef(function MobileNavSub({ className, childre
 });
 MobileNavSub.displayName = "MobileNav.Sub";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(select)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+/** 공급자. DOM 을 그리지 않는다. 옵션(select, sync)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
 export function MobileNav(props) {
   return h(H, props);
 }

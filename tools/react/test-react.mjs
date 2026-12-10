@@ -34,7 +34,7 @@ const { open, compare } = harness({ browser, base, shotsDir });
 
 /** React 판이 있는 장면(경계 장면 Edge 는 바닐라 마크업만의 것이다) */
 const pickArg = args.includes('--component') ? args[args.indexOf('--component') + 1].split(',') : null;  // --component Menu,Dialog
-const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox', /* 7단계 묶음 D */ 'Tabs', 'Accordion', 'Stepper', 'Pagination'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
+const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox', /* 7단계 묶음 D */ 'Tabs', 'Accordion', 'Stepper', 'Pagination', 'SidebarNav', 'MobileNav', 'TopNav', 'ScrollArea'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
 
 /** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 따로 띄우면 같은 화소이고 장면을 이어 돌릴 때만 나는 차이만 적는다 */
 const SHOT_ALLOW = {};
@@ -100,6 +100,16 @@ try {
           assert.match(html, /role="menu" popover="auto"/);
           assert.match(html, /aria-expanded="false"/);
         }
+        // 7단계 묶음 D: 제어 값·default<이름> 은 서버 그리기 첫 화면부터 맞다
+        if (name === 'Pagination') {
+          assert.match(html, /id="pg-main"[^>]*data-page="5"|data-page="5"[^>]*id="pg-main"/, 'defaultPage=5 가 서버 그리기에 있다');
+          assert.match(html, /aria-current="page"[^>]*aria-label="5쪽"|aria-label="5쪽"[^>]*aria-current="page"/, '5쪽 단추가 지금 쪽');
+        }
+        if (name === 'Stepper') {
+          assert.match(html, /id="stp"[^>]*data-step="1"|data-step="1"[^>]*id="stp"/, '제어 step=1 이 서버 그리기에 있다');
+          assert.match(html, /data-step="2"/, 'defaultStep=2 가 서버 그리기에 있다');
+        }
+        if (name === 'Tabs') assert.match(html, /role="tablist"/);
         if (name === 'Combobox') {
           assert.match(html, /role="combobox"/);
           assert.match(html, /class="cherrie-listbox"[^>]*role="listbox"|role="listbox"[^>]*class="cherrie-listbox"/);

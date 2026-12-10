@@ -1629,6 +1629,16 @@
   "from": "Armatura",
   "to": "Cherrie"
  },
+ "event": {
+  "$comment": "옛 붙임표 이벤트 이름 -> cherrie-<부품>:<사건>. 클래스 이름 바꾸기(ui- -> cherrie-) 뒤에 적용하므로 ui- 꼴도 함께 바뀐다.",
+  "rename": [
+   {
+    "from": "cherrie-tabs-change",
+    "to": "cherrie-tabs:change",
+    "note": "Tabs 고름 이벤트. 헤드리스 Tabs 는 새 이름만 낸다(0.2 7단계)."
+   }
+  ]
+ },
  "state": {
   "$comment": "상태 속성 규칙(0.2 2단계). scripts/migrate/states.py 가 읽는다. 자동으로 바꾸는 꼴만 여기 적고, 나머지는 notify 로 알린다.",
   "closing": {

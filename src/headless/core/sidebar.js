@@ -3,9 +3,12 @@
    뿌리에 data-select 가 있으면(시연용) 누른 항목이 지금 쪽이 되고(aria-current="page", 나머지는 지운다) cherrie-<이름>:select(detail.item)를 낸다.
    하위 목록: aria-controls·aria-expanded 를 단 단추가 가리키는 목록을 접고 편다(aria-expanded + data-expanded, 목록의 hidden).
    다른 부품의 여는 단추(data-cherrie 가 달린 메뉴 단추 등)는 하위 목록 단추로 보지 않는다.
-   MobileNav 아래 탭 막대는 같은 규칙이다(하위 목록이 없다). */
+   MobileNav 아래 탭 막대는 같은 규칙이다(하위 목록이 없다).
+   맞추기: 뿌리에 data-cherrie-sync="<이름>" 이 있으면 같은 이름의 막대끼리(AppShell 의 데스크톱 사이드바와 서랍 속 사이드바)
+   고른 항목을 순번으로 맞춘다. 통로는 공유 저장소(MachineInit.shared)의 "cherrie:nav-sync:<이름>" 이다. 받은 쪽은 알림을 내지 않는다. */
 
 import { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
+import { createChannel } from "./channel.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
@@ -13,7 +16,7 @@ import { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 /**
  * @typedef {{ key: string, current: string | null }} NavItem
  * @typedef {{ key: string, controls: string, expanded: boolean }} Expander
- * @typedef {{ items: NavItem[], toggles: Expander[], subs: Array<{ key: string, id: string }>, select: boolean }} NavState
+ * @typedef {{ items: NavItem[], toggles: Expander[], subs: Array<{ key: string, id: string }>, select: boolean, picked: { index: number } | null }} NavState
  */
 
 /**
@@ -37,7 +40,9 @@ function makeNavSpec(name, tag) {
       sub: { find: [{ idref: "aria-controls", from: "toggle" }], many: true, tag: "ul", read: { id: { attr: "id" } } }
     },
     options: {
-      select: { attr: "data-select", present: true }
+      select: { attr: "data-select", present: true },
+      /** 같은 이름의 막대끼리 고른 항목을 맞춘다(붙을 때 한 번 읽는다) */
+      sync: { attr: "data-cherrie-sync" }
     },
     create: init => createNav(init)
   };
@@ -57,13 +62,23 @@ function createNav(init) {
     items: (init.items.item || []).map(toItem),
     toggles: (init.items.toggle || []).map(toToggle),
     subs: (init.items.sub || []).map(it => ({ key: it.key, id: /** @type {string} */ (it.id) || "" })),
-    select: !!init.options.select
+    select: !!init.options.select,
+    picked: null
   };
+  const syncName = typeof init.options.sync === "string" && init.options.sync ? init.options.sync : "";
+  const channel = syncName && init.shared ? init.shared(`cherrie:nav-sync:${syncName}`, createChannel) : null;
+  /** 통로에서 제 알림을 가릴 표 */
+  const me = {};
 
   /** 고르기: 이 항목만 aria-current="page" */
   function select(s, key, fx) {
     if (!s.items.some(it => it.key === key)) return s;
     fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:select`, detail: { item: ref("item", key) } });
+    return { ...mark(s, key), picked: { index: s.items.findIndex(it => it.key === key) } };
+  }
+
+  /** 이 항목만 aria-current="page"(알림 없이) */
+  function mark(s, key) {
     return { ...s, items: s.items.map(it => ({ ...it, current: it.key === key ? "page" : null })) };
   }
 
@@ -88,6 +103,11 @@ function createNav(init) {
         case "select": {
           const it = typeof e.index === "number" ? s.items[e.index] : null;
           return it ? select(s, it.key, fx) : s;
+        }
+        case "synced": {
+          // 같은 이름의 다른 막대가 골랐다. 같은 순번의 항목이 있으면 그 항목만 지금 쪽으로 둔다
+          const it = s.items[/** @type {number} */ (e.index)];
+          return it && it.current !== "page" ? mark(s, it.key) : s;
         }
         case "toggle-click":
           return toggle(s, t => t.key === e.key);
@@ -135,6 +155,14 @@ function createNav(init) {
         default:
           return bundle();
       }
+    },
+    // 고른 순번을 같은 이름의 막대에 알린다(전이는 순수하므로 여기서). 받기는 붙을 때 구독한다
+    after(prev, next) {
+      if (channel && next.picked !== prev.picked && next.picked) channel.publish(next.picked.index, me);
+    },
+    onConnect(send) {
+      if (!channel) return () => {};
+      return channel.subscribe((index, from) => { if (from !== me) send({ type: "synced", index }); });
     },
     api: send => ({
       /** 하위 목록 여닫기: 목록 id, 정한 값(없으면 뒤집기) */

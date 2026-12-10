@@ -41,7 +41,7 @@ export function observe() {
     outputs: [...document.querySelectorAll('.pv-out')].map(o => o.textContent.trim()),
     // 7단계 묶음 D(탐색·쪽 틀): 고름·지금 위치·숨김·열림·뿌리 표시. 그 부품이 있는 쪽에서만 적는다(다른 쪽의 견주기를 바꾸지 않는다)
     nav: (() => {
-      const roots = [...document.querySelectorAll('.cherrie-tabs, .cherrie-stepper, .cherrie-pagination, .cherrie-sidebar, .cherrie-mobile-nav, .cherrie-mobile-menu, .cherrie-top-nav, .cherrie-accordion, .cherrie-scroll-area')];
+      const roots = [...document.querySelectorAll('.cherrie-tabs, .cherrie-stepper, .cherrie-pagination, .cherrie-sidebar, .cherrie-mobile-nav, .cherrie-mobile-menu, .cherrie-top-nav, .cherrie-accordion, .cherrie-scroll-area, .cherrie-app-shell, .cherrie-toc, .cherrie-frame')];
       if (!roots.length) return null;
       const inside = sel => roots.flatMap(r => [...(r.matches(sel) ? [r] : []), ...r.querySelectorAll(sel)]).filter((e, i, a) => a.indexOf(e) === i);
       // id 를 빼고 부른다(헤드리스가 짓는 id 는 옛 스크립트에 없다)
@@ -54,7 +54,10 @@ export function observe() {
         hidden: inside('[hidden]').map(e => e.id || lab(e)),
         open: inside('details').map(d => (d.open ? 1 : 0)).join(''),
         marks: inside('[data-step], [data-scrolled], [data-page], [data-single], [data-status]').map(e => ['data-step', 'data-scrolled', 'data-page', 'data-single', 'data-status'].map(a => e.getAttribute(a)).join('|')),
-        text: inside('.cherrie-pagination, .cherrie-stepper').map(e => (e.hidden ? '(숨김)' : e.textContent.replace(/\s+/g, ' ').trim()))
+        views: inside('.cherrie-frame').map(e => e.getAttribute('data-view')),
+        inert: inside('[inert]').map(e => e.getAttribute('data-region') || lab(e)),
+        folds: inside('.cherrie-toc').map(e => `${e.hasAttribute('data-folded')}|${e.hasAttribute('data-open')}`),
+        text: inside('.cherrie-pagination, .cherrie-stepper, .cherrie-app-shell__title, .cherrie-toc__toggle').map(e => (e.hidden ? '(숨김)' : e.textContent.replace(/\s+/g, ' ').trim()))
       };
     })()
   };
@@ -74,6 +77,17 @@ async function open(url, { width = 1200, height = 900, ready = null } = {}) {
   page.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) errors.push(m.text()); });
   // 바깥 글꼴은 막는다: 두 쪽이 같은 글꼴(대체 글꼴)로 그려 캡처를 견줄 수 있게
   await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
+  // 캡처를 흔드는 두 가지는 문서가 생길 때 두 쪽에 똑같이 끈다(끝 상태는 바뀌지 않는다).
+  // - 깜빡이는 입력 커서. 전에는 캡처 직전에 스타일을 넣었는데, 그 스타일 계산이 이미 그려진 아이콘 svg 의 래스터를 한쪽에서만 바꾸는 때가 있었다
+  // - CSS 전환(transition). 변형 전환(scale·rotate)이 끝난 뒤에도 합성 층이 남느냐에 따라 소수 화소 자리의 아이콘 가장자리가
+  //   매번 다르게 그려졌다(MobileNav 탭 아이콘의 :active scale, Accordion ▾ 의 rotate). 같은 쪽을 두 번 찍어도 화소 10~21개가 달랐고,
+  //   그 전환을 끄면 같다. 전환 목록에서 변형만 골라 끌 수 없어 전환 전체를 끈다. 그래서 캡처는 끝 상태만 본다(전환 중간 모양은 보지 않는다).
+  //   나가는 움직임(keyframes animation)은 그대로 돈다
+  await page.addInitScript(() => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync('* { caret-color: transparent !important; } *, ::before, ::after { transition-property: none !important; }');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+  });
   await page.goto(base + url);
   await page.waitForFunction(() => document.readyState === 'complete');
   // 견줄 쪽(미리보기·옛 스크립트판)이 아니면 연결 층이 다 붙었다는 표시를 기다린다. React 쪽은 ready 로 제 표시를 준다
@@ -122,9 +136,11 @@ async function compare(component, scenario, o = {}) {
       diffs.push({ step, label, before: { ...a, failures: [] }, after: { ...b, failures } });
     }
     if (opts.shot) {
-      // 마우스를 먼저 치우고(가리킴 전환이 끝나게) 깜빡이는 입력 커서는 감춘 뒤 찍는다
+      // 마우스를 먼저 치우고(가리킴 전환이 끝나게) 찍는다. 입력 커서는 쪽을 열 때 감췄다(open)
       await before.page.mouse.move(0, 0); await after.page.mouse.move(0, 0);
-      for (const pg of [before.page, after.page]) await pg.addStyleTag({ content: '* { caret-color: transparent !important; }' });
+      // 가리킴을 뗀 전환은 다음 그리기의 스타일 계산 때 생긴다. 한 번 그린 뒤에 움직임을 기다려야 전환 중간을 찍지 않는다
+      // (전에는 전환이 생기기 전에 기다림을 지나, 먼저 누른 쪽 아이콘이 색 전환 중간으로 찍혔다)
+      await Promise.all([settle(before.page), settle(after.page)]);
       await Promise.all([waitAnimations(before.page), waitAnimations(after.page)]);
       // 쪽 전체를 한 번 다시 그린 뒤 찍는다. 부분 다시 그리기만 거친 가장자리는 같은 쪽끼리 찍어도
       // 안티에일리어싱이 달라진다(7단계 묶음 B가 찾은 흔들림)
@@ -256,19 +272,17 @@ export const SCENARIOS = {
     ['분할 단추에서 ← 두 번', async p => { await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowLeft'); }, { wait: 300, shot: true }]
   ],
   Accordion: [
-    ['처음 모양', () => {}, { shot: true, wait: 400 }],
+    ['처음 모양', () => {}, { shot: true }],
     ['둘째 절을 열면 같은 name 의 첫 절이 닫힌다', async p => { const s = await p.$$('details[name="faq-1"] summary'); await s[1].click(); }, { wait: 400, shot: true }],
     ['여럿 열기: 두 절을 연다', async p => { const s = await p.$$('[data-example="여럿 열기"] summary'); await s[0].click(); await s[2].click(); }, { wait: 400 }],
     ['Enter 로 닫기', async p => { await p.focus('[data-example="여럿 열기"] summary'); await p.keyboard.press('Enter'); }, { wait: 400, shot: true }]
   ],
   Stepper: [
-    // React 는 붙은 뒤 defaultStep 을 받아 단계 표시가 한 번 바뀐다(체크 선 긋기 전환). 전환이 끝난 뒤 찍는다
-    ['처음: 둘째 단계가 지금', () => {}, { shot: true, wait: 1500 }],
-    ['다음', click('#next'), { wait: 400 }],
-    // 단추를 누른 뒤의 캡처는 찍지 않는다: 지금 미리보기끼리 견줘도 단추 모서리·제목 글자 화소 12~15개가 매번 다르다(옛 쪽 자체의 흔들림)
-    ['다음(마지막)', click('#next'), { wait: 400 }],
-    ['다음(모두 끝남)', click('#next'), { wait: 400 }],
-    ['이전', click('#prev'), { wait: 400 }],
+    ['처음: 둘째 단계가 지금', () => {}, { shot: true }],
+    ['다음', click('#next'), { wait: 400, shot: true }],
+    ['다음(마지막)', click('#next'), { wait: 400, shot: true }],
+    ['다음(모두 끝남)', click('#next'), { wait: 400, shot: true }],
+    ['이전', click('#prev'), { wait: 400, shot: true }],
     ['이전 셋(첫 단계)', async p => { await p.click('#prev'); await p.click('#prev'); await p.click('#prev'); }, { wait: 400 }]
   ],
   Pagination: [
@@ -308,15 +322,46 @@ export const SCENARIOS = {
     ['Tab 으로 스크롤 상자에 초점', press('Tab')],
     ['PageDown 으로 스크롤하면 위 선도', press('PageDown'), { wait: 300, shot: true }]
   ],
+  AppShell: [
+    ['처음 모양', () => {}, { shot: true }],
+    ['사이드바 「대시보드」: 서랍 속 사이드바도 같은 항목이 지금 쪽, 제목이 바뀐다', click('.cherrie-app-shell__side a:has-text("대시보드")'), { shot: true }],
+    ['상세 패널 열기: 칸 제목에 초점', click('[data-cherrie-toggle="as-detail"]'), { wait: 500, shot: true }],
+    ['칸 안 Esc 로 닫고 연 단추로', press('Escape')],
+    ['다시 열고 닫기 단추', async p => { await p.click('[data-cherrie-toggle="as-detail"]'); await p.waitForTimeout(500); await p.click('#as-detail [data-cherrie-close]'); }],
+    ['같은 단추로 열고 다시 눌러 닫기', async p => { await p.click('[data-cherrie-toggle="as-detail"]'); await p.waitForTimeout(500); await p.click('[data-cherrie-toggle="as-detail"]'); }],
+    ['휴대폰 폭: 메뉴 단추로 서랍 열기', async p => { await p.click('[data-w="390px"]'); await p.waitForTimeout(100); await p.click('.cherrie-app-shell__menu'); }, { wait: 450, shot: true }],
+    ['서랍에서 「멤버」를 고르면 서랍이 닫히고 두 사이드바가 맞는다', click('#as-drawer a:has-text("멤버")'), { ...exitWait, shot: true }]
+  ],
+  TableOfContents: [
+    ['처음: 첫 절이 지금, 좁은 목차 둘은 접힘(하나는 펼침)', () => {}, { shot: true }],
+    ['상자를 내리면 지난 마지막 절로', p => p.evaluate(() => { document.getElementById('toc-scroll').scrollTop = 260; }), { wait: 200, shot: true }],
+    ['끝까지 내리면 화면 안의 마지막 절', p => p.evaluate(() => { document.getElementById('toc-scroll').scrollTop = 99999; }), { wait: 200, shot: true }],
+    ['맨 위로', p => p.evaluate(() => { document.getElementById('toc-scroll').scrollTop = 0; }), { wait: 200 }],
+    ['접힌 목차의 단추를 누르면 펼친다', click('[data-example="좁은 폭 · 접힘"] button'), { shot: true }],
+    ['Esc 로 접고 단추로', press('Escape')],
+    ['펼친 목차의 링크를 누르면 접힌다', click('#toc-open a:has-text("글자")'), { wait: 300, shot: true }],
+    ['좁은 화면(390)', p => p.setViewportSize({ width: 390, height: 844 }), { wait: 300, shot: true }]
+  ],
+  Frame: [
+    ['처음 모양', () => {}, { shot: true }],
+    ['틀 420px: 탐색 칸이 숨고 메뉴 단추', click('[data-example="틀 폭으로 접기"] [data-stage-width="420px"]'), { wait: 200, shot: true }],
+    ['메뉴 단추로 서랍 열기: 지금 항목에 초점, 다른 영역은 inert', click('[data-frame-open]'), { wait: 300, shot: true }],
+    ['Esc 로 닫으면 연 단추로', press('Escape'), { wait: 300 }],
+    ['다시 열고 바깥(본문)을 누르면 닫히고 연 단추로', async p => { await p.click('[data-frame-open]'); await p.waitForTimeout(300); const b = await p.locator('#frame-demo-nav').boundingBox(); await p.mouse.click(b.x + b.width + 60, b.y + 120); }, { wait: 300 }],
+    ['다시 열고 틀을 넓히면 서랍이 닫힌다', async p => { await p.click('[data-frame-open]'); await p.waitForTimeout(300); await p.evaluate(() => { document.querySelector('.pv-stage--app').style.inlineSize = '100%'; }); }, { wait: 400, shot: true }],
+    ['swap 420px', click('[data-example="목록과 본문을 한 칸씩(swap)"] [data-stage-width="420px"]'), { wait: 200 }],
+    ['목록 행을 누르면 본문 칸과 그 제목으로', click('[data-frame-view="main"] >> nth=0'), { wait: 200, shot: true }],
+    ['목록 단추로 돌아가기', click('[data-frame-view="sub"]'), { wait: 200 }]
+  ],
   // 반대 검토에서 나온 경계 장면
   Edge: [
     ['메뉴 항목이 대화상자를 여는 단추이기도 하다: 열리고 「취소」에 초점', async p => { await p.click('#e-menu-btn'); await p.click('#e-menu [data-value="delete"]'); }, { wait: 300 }],
     ['Esc 로 닫기', press('Escape'), exitWait],
-    ['앱이 showModal() 로 연 대화상자', click('#e-dB-show'), { wait: 100, differs: { active: '옛 스크립트는 앱이 직접 연 대화상자에 첫 초점 규칙을 쓰지 않아 브라우저가 고른 상자에 초점이 있다. 헤드리스는 열림을 따라잡고 같은 규칙(몸의 첫 입력 칸)을 쓴다' } }],
+    ['앱이 showModal() 로 연 대화상자', click('#e-dB-show'), { wait: 100, differs: { active: '옛 스크립트는 앱이 직접 연 대화상자에 첫 초점 규칙을 쓰지 않아 브라우저가 고른 상자에 초점이 있다. 헤드리스는 열림을 따라잡고 같은 규칙(몸의 첫 입력 칸)을 쓴다', nav: '위와 같은 까닭(nav.focus 는 active 와 같은 초점이다. 이 쪽에 Frame 이 있어 nav 칸이 생겼다)' } }],
     ['그 대화상자도 Esc 로 닫힌다', press('Escape'), exitWait],
     ['다시 showModal(), 닫기 단추로 닫힌다', async p => { await p.click('#e-dB-show'); await p.waitForTimeout(100); await p.click('#dB-close'); }, exitWait],
     ['(정리) 열린 대화상자를 모두 닫는다', p => p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())), exitWait],
-    ['앱이 showModal() 로 연 서랍을 Esc 로 닫는다', async p => { await p.click('#e-drB-show'); await p.waitForTimeout(400); await p.keyboard.press('Escape'); }, { ...exitWait, differs: { dialogs: '옛 서랍 스크립트는 앱이 직접 showModal() 한 서랍의 Esc 를 막고 닫지 않는다(옛 결함). 헤드리스는 브라우저의 실제 열림을 따라 닫는다', active: '위와 같은 까닭(옛은 서랍 안 닫기 단추에 초점이 남는다)' } }],
+    ['앱이 showModal() 로 연 서랍을 Esc 로 닫는다', async p => { await p.click('#e-drB-show'); await p.waitForTimeout(400); await p.keyboard.press('Escape'); }, { ...exitWait, differs: { dialogs: '옛 서랍 스크립트는 앱이 직접 showModal() 한 서랍의 Esc 를 막고 닫지 않는다(옛 결함). 헤드리스는 브라우저의 실제 열림을 따라 닫는다', active: '위와 같은 까닭(옛은 서랍 안 닫기 단추에 초점이 남는다)', nav: '위와 같은 까닭(nav.focus 는 active 와 같은 초점이다)' } }],
     ['(정리) 열린 대화상자를 모두 닫는다', p => p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())), exitWait],
     ['앱이 메뉴 항목의 aria-checked 를 바꾼다', click('#e-set-wrap'), { wait: 50 }],
     ['Enter 로 열면 앱이 체크한 항목에 초점', async p => { await p.focus('#e-menu2-btn'); await p.keyboard.press('Enter'); }, { wait: 100 }],
@@ -336,7 +381,11 @@ export const SCENARIOS = {
     ['Esc 두 번', async p => { await p.keyboard.press('Escape'); await p.waitForTimeout(450); await p.keyboard.press('Escape'); }, exitWait],
     ['(정리) 열린 대화상자를 모두 닫는다', p => p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())), exitWait],
     ['비동기: 치고 기다리는 동안 칸을 떠난다', async p => { await p.focus('#e-cb'); await p.keyboard.type('호'); await p.mouse.click(1100, 850); }, { wait: 600 }],
-    ['다시 누르면 다시 요청해 결과가 온다', click('#e-cb'), { wait: 600 }]
+    ['다시 누르면 다시 요청해 결과가 온다', click('#e-cb'), { wait: 600 }],
+    ['Frame: 건너뛰기 링크의 대상(본문 칸)이 숨었으면 보이는 목록 칸의 제목으로', async p => { await p.focus('#e-skip'); await p.keyboard.press('Enter'); }],
+    ['Frame: 목록의 행을 누르면 본문 칸(data-view="main")과 그 제목으로', click('#e-fr-open')],
+    ['Frame: 이제 본문 칸이 보이므로 건너뛰기 링크는 브라우저대로 본문 칸으로', async p => { await p.focus('#e-skip'); await p.keyboard.press('Enter'); }],
+    ['Frame: 목록 단추로 돌아가기', click('#e-fr-back')]
   ]
 };
 

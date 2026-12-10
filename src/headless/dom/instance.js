@@ -151,6 +151,13 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     inst.lastItems = new Map();
     inst.lastLabel = inst.props["aria-label"] || "";
     inst.machine = spec.create({ name: spec.name, options, ids: ids(), items: {}, label: inst.lastLabel, idBase, shared });
+    // 제어 값·기본값(default<이름>)은 첫 상태에 넣는다. 서버 그리기와 첫 그림부터 그 값이다.
+    // 여기서 낸 효과(대화상자 열기 등)는 버리지 않고 붙은 뒤 첫 flush 에서 실행한다
+    Object.entries(spec.controls || {}).forEach(([k, c]) => {
+      const first = inst.props[k] !== undefined ? inst.props[k] : inst.props[`default${pascal(k)}`];
+      const norm = v => (c.normalize ? c.normalize(v) : v);
+      if (first !== undefined && norm(first) !== c.get(inst.machine.getState())) inst.machine.send({ type: "$control", name: k, value: first });
+    });
     inst.runner = null;
     inst.reported = {};
     inst.ctl = {};

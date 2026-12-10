@@ -33,6 +33,20 @@ const small = compileRules(SMALL);
 const run = (text, opts) => convert(text, small, opts).text;
 const same = (s) => assert.equal(run(s), s, s);
 
+describe("옛 붙임표 이벤트 이름(실제 규칙)", () => {
+  const real = compileRules(JSON.parse(fs.readFileSync(DEFAULT_RULES, "utf8")));
+  it("cherrie-tabs-change·ui-tabs-change → cherrie-tabs:change", () => {
+    for (const old of ["ui-tabs-change", "cherrie-tabs-change"]) {
+      const r = convert(`el.addEventListener("${old}", f); new CustomEvent('${old}')`, real);
+      assert.equal(r.text, `el.addEventListener("cherrie-tabs:change", f); new CustomEvent('cherrie-tabs:change')`);
+      assert.equal(r.counts.get("event"), 2);
+    }
+  });
+  it("경계와 두 번 돌리기", () => {
+    for (const s of ["cherrie-tabs-changed", "my-cherrie-tabs-change", "cherrie-tabs:change", "cherrie-tabs-change-x"]) assert.equal(convert(s, real).text, s);
+  });
+});
+
 describe("클래스 이름", () => {
   it("마크업과 선택자의 목록 이름", () => {
     assert.equal(run('<button class="ui-btn ui-btn--lg">'), '<button class="cherrie-btn cherrie-btn--lg">');

@@ -11,7 +11,7 @@ export interface ProviderProps {
   [event: `on${string}`]: ((...args: any[]) => void) | undefined;
 }
 
-export declare const Accordion: ((props: ProviderProps & {  }) => React.ReactElement) & {
+export declare const Accordion: ((props: ProviderProps & { value?: string | null; defaultValue?: string | null; onValueChange?: (value: string) => void }) => React.ReactElement) & {
   Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Item: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"details"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["details"]>>;
   Trigger: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"summary"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["summary"]>>;
@@ -205,7 +205,7 @@ export declare const MobileMenu: ((props: ProviderProps & { alert?: boolean; var
   Headless: any;
 };
 
-export declare const MobileNav: ((props: ProviderProps & { select?: boolean }) => React.ReactElement) & {
+export declare const MobileNav: ((props: ProviderProps & { select?: boolean; sync?: string }) => React.ReactElement) & {
   Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"nav"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["nav"]>>;
   Item: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"a"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["a"]>>;
   Icon: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
@@ -296,7 +296,7 @@ export declare const SelectableCard: StaticPart<"label", { check?: boolean }> & 
   Group: StaticPart<"fieldset", {  }>;
 };
 
-export declare const Sidebar: ((props: ProviderProps & { select?: boolean }) => React.ReactElement) & {
+export declare const Sidebar: ((props: ProviderProps & { select?: boolean; sync?: string }) => React.ReactElement) & {
   Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"nav"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["nav"]>>;
   Brand: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"p"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["p"]>>;
   Group: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
@@ -305,8 +305,10 @@ export declare const Sidebar: ((props: ProviderProps & { select?: boolean }) => 
   Item: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"a"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["a"]>>;
   Trigger: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
   Sub: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"ul"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["ul"]>>;
+  SubItem: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"a"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["a"]>>;
   Label: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
   Count: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Chevron: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
   useApi(): Record<string, (...args: any[]) => any> | null;
   Headless: any;
 };
@@ -346,6 +348,17 @@ export declare const Stepper: ((props: ProviderProps & { labelDone?: string; lab
 export declare const Switch: StaticPart<"label", {  }> & {
   Input: StaticPart<"input", { children?: never }>;
   Track: StaticPart<"span", {  }>;
+};
+
+export declare const TableOfContents: ((props: ProviderProps & { offset?: number; fold?: number; target?: string; title?: string }) => React.ReactElement) & {
+  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"nav"> & { as?: React.ElementType; variant?: "sticky" | "fold" } & React.RefAttributes<HTMLElementTagNameMap["nav"]>>;
+  Title: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"p"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["p"]>>;
+  List: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"ol"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["ol"]>>;
+  Link: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"a"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["a"]>>;
+  Target: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"section"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["section"]>>;
+  Scroller: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  useApi(): Record<string, (...args: any[]) => any> | null;
+  Headless: any;
 };
 
 export declare const Table: StaticPart<"table", { density?: "compact" | "comfortable"; fixed?: boolean; single?: boolean; stack?: boolean }> & {
@@ -413,6 +426,11 @@ export declare const Timeline: StaticPart<"ol", {  }> & {
 export declare const TopNav: ((props: ProviderProps & { target?: string }) => React.ReactElement) & {
   Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"header"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["header"]>>;
   Scroller: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Inner: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Brand: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"a"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["a"]>>;
+  Links: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"nav"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["nav"]>>;
+  Link: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"a"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["a"]>>;
+  Actions: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   useApi(): Record<string, (...args: any[]) => any> | null;
   Headless: any;
 };

@@ -20,6 +20,36 @@ const TopNavScroller = React.forwardRef(function TopNavScroller({ className, chi
 });
 TopNavScroller.displayName = "TopNav.Scroller";
 
+/** 디자인만의 부위(div) */
+const TopNavInner = React.forwardRef(function TopNavInner({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...props, ref, className: cx("cherrie-top-nav__inner", className) }, children);
+});
+TopNavInner.displayName = "TopNav.Inner";
+
+/** 디자인만의 부위(a) */
+const TopNavBrand = React.forwardRef(function TopNavBrand({ as, className, children, ...props }, ref) {
+  return h(as || "a", { ...props, ref, className: cx("cherrie-top-nav__brand", className) }, children);
+});
+TopNavBrand.displayName = "TopNav.Brand";
+
+/** 디자인만의 부위(nav) */
+const TopNavLinks = React.forwardRef(function TopNavLinks({ as, className, children, ...props }, ref) {
+  return h(as || "nav", { ...props, ref, className: cx("cherrie-top-nav__links", className) }, children);
+});
+TopNavLinks.displayName = "TopNav.Links";
+
+/** 디자인만의 부위(a). 메뉴를 여는 단추로 쓸 때는 Menu.Trigger 에 같은 클래스(cherrie-top-nav__link)를 단다 */
+const TopNavLink = React.forwardRef(function TopNavLink({ as, className, children, ...props }, ref) {
+  return h(as || "a", { ...props, ref, className: cx("cherrie-top-nav__link", className) }, children);
+});
+TopNavLink.displayName = "TopNav.Link";
+
+/** 디자인만의 부위(div) */
+const TopNavActions = React.forwardRef(function TopNavActions({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...props, ref, className: cx("cherrie-top-nav__actions", className) }, children);
+});
+TopNavActions.displayName = "TopNav.Actions";
+
 /** 공급자. DOM 을 그리지 않는다. 옵션(target)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
 export function TopNav(props) {
   return h(H, props);
@@ -28,6 +58,11 @@ export function TopNav(props) {
 Object.assign(TopNav, {
   Root: TopNavRoot,
   Scroller: TopNavScroller,
+  Inner: TopNavInner,
+  Brand: TopNavBrand,
+  Links: TopNavLinks,
+  Link: TopNavLink,
+  Actions: TopNavActions,
   useApi: H.useApi,
   Headless: H
 });

@@ -26,7 +26,7 @@ export const stepper = {
     labelUpcoming: { attr: "data-label-upcoming" }
   },
   controls: {
-    step: { type: "number", get: s => s.index, set: v => ({ type: "set", index: v }), normalize: v => Number(v) || 0 }
+    step: { type: "number", get: s => s.index, set: v => ({ type: "set", index: v, silent: true }), normalize: v => Number(v) || 0 }
   },
   create: init => createStepper(init)
 };
@@ -40,7 +40,8 @@ function createStepper(init) {
     current: /** @type {string} */ (o.labelCurrent) || LABEL.current,
     upcoming: /** @type {string} */ (o.labelUpcoming) || LABEL.upcoming
   });
-  const clamp = (n, len) => Math.max(0, Math.min(len, Math.round(Number(n) || 0)));
+  // 단계를 아직 모르면(서버 그리기, 붙기 전) 위 끝을 두지 않는다. 단계를 읽으면($items) 다시 맞춘다
+  const clamp = (n, len) => Math.max(0, len ? Math.min(len, Math.round(Number(n) || 0)) : Math.round(Number(n) || 0));
 
   const initial = {
     steps: steps0.map(s => s.key),
@@ -57,12 +58,15 @@ function createStepper(init) {
       switch (e.type) {
         case "set": {
           const index = clamp(e.index, s.steps.length);
-          // 옛 스크립트처럼 같은 단계로 옮겨도 change 를 낸다
-          fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { index } });
+          // 옛 스크립트처럼 같은 단계로 옮겨도 change 를 낸다. 제어 값(부모가 정한 값)으로 옮길 때는 내지 않는다
+          if (!e.silent) fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { index } });
           return index === s.index ? s : { ...s, index };
         }
         case "$items":
-          if (e.part === "step") return { ...s, steps: /** @type {any[]} */ (e.items).map(x => x.key) };
+          if (e.part === "step") {
+            const steps = /** @type {any[]} */ (e.items).map(x => x.key);
+            return { ...s, steps, index: clamp(s.index, steps.length) };
+          }
           if (e.part === "status") return { ...s, statuses: /** @type {any[]} */ (e.items).map(x => x.key) };
           return s;
         case "$options":

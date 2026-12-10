@@ -44,6 +44,7 @@ export { StatusBar } from "./StatusBar.js";
 export { StatusDot } from "./StatusDot.js";
 export { Stepper } from "./Stepper.js";
 export { Switch } from "./Switch.js";
+export { TableOfContents } from "./TableOfContents.js";
 export { Table } from "./Table.js";
 export { Tabs } from "./Tabs.js";
 export { Tag } from "./Tag.js";

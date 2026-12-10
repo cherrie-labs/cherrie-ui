@@ -38,7 +38,7 @@ const SidebarList = React.forwardRef(function SidebarList({ as, className, child
 });
 SidebarList.displayName = "Sidebar.List";
 
-/** 헤드리스 부위 item */
+/** 헤드리스 부위 item. 하위 목록 안의 링크는 SubItem */
 const SidebarItem = React.forwardRef(function SidebarItem({ className, children, ...props }, ref) {
   return h(H.Item, { ...props, ref, className: cx("cherrie-sidebar__item", className) }, children);
 });
@@ -56,6 +56,12 @@ const SidebarSub = React.forwardRef(function SidebarSub({ className, children, .
 });
 SidebarSub.displayName = "Sidebar.Sub";
 
+/** 헤드리스 부위 sublink. 하위 목록 안의 링크(코어 부위 item) */
+const SidebarSubItem = React.forwardRef(function SidebarSubItem({ className, children, ...props }, ref) {
+  return h(H.Item, { ...props, ref, className: cx("cherrie-sidebar__sublink", className) }, children);
+});
+SidebarSubItem.displayName = "Sidebar.SubItem";
+
 /** 디자인만의 부위(span) */
 const SidebarLabel = React.forwardRef(function SidebarLabel({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...props, ref, className: cx("cherrie-sidebar__label", className) }, children);
@@ -68,7 +74,13 @@ const SidebarCount = React.forwardRef(function SidebarCount({ as, className, chi
 });
 SidebarCount.displayName = "Sidebar.Count";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(select)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+/** 디자인만의 부위(span) */
+const SidebarChevron = React.forwardRef(function SidebarChevron({ as, className, children, ...props }, ref) {
+  return h(as || "span", { "aria-hidden": "true", ...props, ref, className: cx("cherrie-sidebar__chevron", className) }, children === undefined ? icon("caret-right") : children);
+});
+SidebarChevron.displayName = "Sidebar.Chevron";
+
+/** 공급자. DOM 을 그리지 않는다. 옵션(select, sync)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
 export function Sidebar(props) {
   return h(H, props);
 }
@@ -82,8 +94,10 @@ Object.assign(Sidebar, {
   Item: SidebarItem,
   Trigger: SidebarTrigger,
   Sub: SidebarSub,
+  SubItem: SidebarSubItem,
   Label: SidebarLabel,
   Count: SidebarCount,
+  Chevron: SidebarChevron,
   useApi: H.useApi,
   Headless: H
 });
