@@ -192,12 +192,15 @@ try {
   assert.equal(await page.$eval('.cherrie-toast__title', el => el.textContent), `거른 ${await page.$eval('[data-dt="range"]', el => el.textContent.match(/\/ (\d+)/)[1])}행을 엑셀 파일로 만들었다`, '「내보내기」는 거른 행 수를 말한다');
   assert.equal(await page.$eval('.cherrie-table-wrap', el => el.getAttribute('style')), null, '표 감싸개에 인라인 --_max 를 두지 않는다');
   await page.done(); checks++;
-  for (const width of [700, 1200]) {
+  // 700 은 표 감싸개가 634px 라 쌓기(640px 미만)다. 쌓이지 않으면서 표가 한 줄에 다 들지 않는 720 에서 덜 중요한 열이 숨는다
+  for (const width of [700, 720, 1200]) {
     page = await open('TemplateTable', { width });
     const fitted = await page.$eval('.cherrie-table-wrap', el => el.scrollWidth - el.clientWidth);
     assert.equal(fitted, 0, `${width} 표가 가로로 넘치지 않는다(${fitted}px)`);
     const off = await page.$$eval('#tb-cols [aria-checked="false"]', is => is.map(i => i.dataset.value));
-    if (width === 700) assert.deepEqual(off, ['safe', 'price'], `700 덜 중요한 열(안전 재고·단가)이 숨고 열 메뉴에도 꺼져 보인다: ${off}`);
+    const stacked = await page.$eval('#tb-table .cherrie-table', t => getComputedStyle(t.tHead).position === 'absolute');
+    if (width === 700) { assert(stacked, '700 표 감싸개가 640px 미만이라 쌓인다'); assert.deepEqual(off, [], `700 쌓인 표는 열을 숨기지 않는다: ${off}`); }
+    else if (width === 720) { assert(!stacked, '720 표가 쌓이지 않는다'); assert.deepEqual(off, ['safe', 'price'], `720 덜 중요한 열(안전 재고·단가)이 숨고 열 메뉴에도 꺼져 보인다: ${off}`); }
     else assert.deepEqual(off, [], `${width} 모든 열이 보인다`);
     await page.done(); checks++;
   }

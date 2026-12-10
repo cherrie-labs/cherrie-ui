@@ -140,6 +140,6 @@
 .cherrie-chat-panel__sub { display: block; font: 400 var(--cherrie-type-caption-size)/var(--cherrie-type-caption-line) var(--cherrie-font-sans); color: var(--cherrie-text-3); }
 .cherrie-chat-panel > .cherrie-chat { flex: 1; }
 .cherrie-chat-panel__foot { flex: none; padding: var(--cherrie-space-12); border-top: 1px solid var(--cherrie-border); }
-@media (max-width: 500px) {
+@media (max-width: 499.98px) {
   .cherrie-chat-panel { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; border: 0; }
 }

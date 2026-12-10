@@ -335,7 +335,7 @@
     // 640px 미만에서는 상단 막대의 「내보내기」가 아이콘 단추가 된다. 막대의 아이콘 단추는 그 폭에서 44px 이고, 글자 단추는 32px 에 머물기 때문이다
     const exp = document.getElementById("ed-export"), expL = document.getElementById("ed-export-l");
     new ResizeObserver(() => {
-      const narrow = shell.getBoundingClientRect().width < 600;
+      const narrow = shell.getBoundingClientRect().width < 640;
       exp.classList.toggle("cherrie-btn--icon", narrow); expL.classList.toggle("cherrie-sr-only", narrow);
     }).observe(shell);
     if (shell.getBoundingClientRect().width < 1024) { document.getElementById("ed-props").hidden = true; document.getElementById("ed-props-toggle").setAttribute("aria-expanded", "false"); }

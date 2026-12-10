@@ -193,7 +193,7 @@
   ]
  },
  "size": {
-  "dist/armatura.min.css": 42999,
+  "dist/armatura.min.css": 43015,
   "dist/armatura.min.js": 120284,
   "dist/parts/tokens.min.css": 4266,
   "dist/parts/css/00-base.min.css": 1415,
@@ -213,7 +213,7 @@
   "dist/parts/css/calendar.min.css": 1741,
   "dist/parts/css/card.min.css": 709,
   "dist/parts/css/chart.min.css": 1540,
-  "dist/parts/css/chat.min.css": 2154,
+  "dist/parts/css/chat.min.css": 2159,
   "dist/parts/css/check.min.css": 864,
   "dist/parts/css/cluster.min.css": 265,
   "dist/parts/css/code-block.min.css": 1486,
@@ -222,7 +222,7 @@
   "dist/parts/css/container.min.css": 169,
   "dist/parts/css/context-menu.min.css": 319,
   "dist/parts/css/copy-button.min.css": 496,
-  "dist/parts/css/datatable.min.css": 1393,
+  "dist/parts/css/datatable.min.css": 1394,
   "dist/parts/css/date-input.min.css": 265,
   "dist/parts/css/date-range-input.min.css": 707,
   "dist/parts/css/datetime-input.min.css": 295,

@@ -1,4 +1,4 @@
-/* DataTable — 표의 쌓기(600px 미만 목록 모양)는 table.css 의 cherrie-table--stack 이 그린다. 스크립트가 표와 감싸개에 수식어를 단다 */
+/* DataTable — 표의 쌓기(640px 미만 목록 모양)는 table.css 의 cherrie-table--stack 이 그린다. 스크립트가 표와 감싸개에 수식어를 단다 */
 .cherrie-datatable { container: cherrie-datatable / inline-size; display: grid; gap: var(--cherrie-space-12); min-width: 0; font: 400 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); color: var(--cherrie-text-2); }
 
 /* 도구 막대와 일괄 동작 막대는 같은 자리에 겹쳐 있고, 글자 바꿈처럼 서로 바뀐다 */
@@ -42,8 +42,8 @@
 @media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-datatable__toolbar, .cherrie-datatable__bulk, .cherrie-datatable__foot { --cherrie-control-sm: 44px; }
 }
-/* 좁은 폭(표 600px 미만): 검색 칸이 줄 전체를 쓰고, 도구(__tools)는 다음 줄 오른쪽에 붙는다 */
-@container cherrie-datatable (max-width: 599.98px) {
+/* 좁은 폭(표 640px 미만): 검색 칸이 줄 전체를 쓰고, 도구(__tools)는 다음 줄 오른쪽에 붙는다 */
+@container cherrie-datatable (max-width: 639.98px) {
   .cherrie-datatable__search { flex: 1 1 100%; max-width: none; min-width: 0; }
   .cherrie-datatable__search .cherrie-input { font-size: var(--cherrie-type-body-size); }
   .cherrie-datatable__head { min-height: var(--cherrie-control-sm); }
@@ -71,10 +71,10 @@
    일괄 동작은 글자 단추(cherrie-btn--text)다. 좌우 여백이 없어 「N건 고름」과의 사이를 24 로 둔다(단추 사이 16 은 button.css) */
 .cherrie-datatable__bulk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-4); margin-left: var(--cherrie-space-24); }
 .cherrie-datatable__bulk-end { margin-left: auto; }
-/* 좁은 폭(표 600px 미만)의 일괄 동작 막대: 1행은 「N건 고름」과 오른쪽 끝 「고르기 해제」, 2행은 일괄 동작 단추다.
+/* 좁은 폭(표 640px 미만)의 일괄 동작 막대: 1행은 「N건 고름」과 오른쪽 끝 「고르기 해제」, 2행은 일괄 동작 단추다.
    단추가 그때그때 감겨 「고르기 해제」만 홀로 둘째 줄 끝에 떨어지지 않게 자리를 정해 둔다.
    2행 첫 글자 단추(cherrie-btn--text)는 좌우 여백이 없어 「N건 고름」 글자와 같은 선에서 시작한다 */
-@container cherrie-datatable (max-width: 599.98px) {
+@container cherrie-datatable (max-width: 639.98px) {
   .cherrie-datatable__bulk { row-gap: 0; }
   .cherrie-datatable__bulk-actions { order: 1; flex: 1 1 100%; margin-left: 0; }
 }
@@ -107,12 +107,12 @@
 .cherrie-datatable .cherrie-table__row--interactive:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
 .cherrie-datatable .cherrie-table tbody[aria-busy="true"] tr { pointer-events: none; }
 
-/* 쌓인 행(표 600px 미만)의 2행 meta 줄. Table 의 기본 쌓기 규칙(칸 앞 「·」)을 DataTable 에서는 다음처럼 바꾼다.
+/* 쌓인 행(표 640px 미만)의 2행 meta 줄. Table 의 기본 쌓기 규칙(칸 앞 「·」)을 DataTable 에서는 다음처럼 바꾼다.
    - 이름표: 숫자 열 칸은 스크립트가 머리 글자를 data-label 로 붙인다. 값 앞에 text-3 으로 보인다(「프로젝트 3」)
    - 빈 값: 비었거나 줄표 하나인 칸(data-empty)은 숨긴다. 「초대 대기 · —」처럼 줄표만 남지 않는다
    - 구분점: 뒤에 보이는 meta 칸이 있는 칸만 제 뒤에 「·」를 붙인다(숨긴 칸·빈 칸은 세지 않는다).
      칩(배지·태그)·단추·아바타가 든 칸과 그 앞 칸은 점 대신 gap-item 만큼 띄운다. 칩 테두리 옆의 점은 바닥에 떠 보인다 */
-@container cherrie-table-stack (max-width: 599.98px) {
+@container cherrie-table-stack (max-width: 639.98px) {
   .cherrie-datatable .cherrie-table--stack > tbody > tr > [data-narrow="meta"][data-empty] { display: none; }
   .cherrie-datatable .cherrie-table--stack > tbody > tr > :is([data-narrow="meta"], td:not([data-narrow], .cherrie-table__select)):not([hidden], [data-collapse])
     ~ :is([data-narrow="meta"], td:not([data-narrow], .cherrie-table__select)):not([hidden], [data-collapse])::before { content: none; }

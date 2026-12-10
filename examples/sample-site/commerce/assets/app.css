@@ -23,7 +23,7 @@
   /* 분할 선택의 건수: 이름 옆 따로 칸, 흐린 고정폭 숫자. 고른 칸에서만 한 단계 진하다 */
   .app-seg-count { margin-left: var(--cherrie-space-4); color: var(--cherrie-text-3); font-variant-numeric: tabular-nums; }
   .cherrie-segmented__item:has(input:checked) .app-seg-count { color: var(--cherrie-text-2); }
-  /* 고르기 단추는 선택 칸을 숨기는 쌓인 표(600px 미만)에서만 쓴다 */
+  /* 고르기 단추는 선택 칸을 숨기는 쌓인 표(640px 미만)에서만 쓴다 */
   .app-pick-toggle { display: none; }
   @media (max-width: 639.98px) {
     .app-pick-toggle { display: inline-flex; }
@@ -38,7 +38,7 @@
     #groups .app-seg-count { margin-left: var(--cherrie-space-2); }
   }
   /* 쌓인 행 세 줄(76px 이하): 1행 주문 번호 · 금액 / 2행 이름(선물) · 상품 · 수량 / 3행 상태 배지 · 시각 */
-  @container cherrie-table-stack (max-width: 599.98px) {
+  @container cherrie-table-stack (max-width: 639.98px) {
     #orders .cherrie-table--stack > tbody > tr { align-items: center; row-gap: 0; padding-block: var(--cherrie-space-6) var(--cherrie-space-8); min-height: 0; }
     #orders .cherrie-table--stack > tbody > tr > :is([data-col="no"] > .app-order-no, [data-col="amount"]) { font-size: 15px; line-height: 20px; }
     #orders .cherrie-table--stack > tbody > tr .cherrie-badge { height: 20px; }
@@ -129,8 +129,8 @@
   .app-ready > tbody > tr:has(.app-row-link:focus-visible) { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
   @media (hover: hover) { .app-ready > tbody > tr:hover > td { background: var(--cherrie-surface-hover); } }
   .app-ago--late { color: var(--cherrie-warning-text); font-weight: 600; }
-  /* 쌓인 행(600px 미만): 1행 주문 번호 · 경과 시간(오른쪽), 2행 상품 · 수량 · 받는 곳 */
-  @container cherrie-table-stack (max-width: 599.98px) {
+  /* 쌓인 행(640px 미만): 1행 주문 번호 · 경과 시간(오른쪽), 2행 상품 · 수량 · 받는 곳 */
+  @container cherrie-table-stack (max-width: 639.98px) {
     .app-ready > tbody > tr > td > .app-row-link .cherrie-table__primary { font-weight: 600; font-variant-numeric: tabular-nums; }
     .app-ready > tbody > tr > td .app-wide-line { display: none; }
     .app-ready > tbody > tr > td > .app-ready__qty { display: inline; margin: 0; font: inherit; color: inherit; }
@@ -142,7 +142,7 @@
   /* 받는 사람 이름은 표 모양(640px 이상)에서는 「주문」 칸 둘째 줄에 있다. 쌓인 행에서는 480px 미만(휴대폰)일 때만 뺀다 —
      넓은 화면의 span-7 칸(512px 안팎)은 쌓인 행이어도 받는 사람과 주문 일시(「12-04 11:58 · 2일 전」)를 보인다 */
   .app-ready__who { display: none; }
-  @container cherrie-table-stack (min-width: 480px) and (max-width: 599.98px) {
+  @container cherrie-table-stack (min-width: 480px) and (max-width: 639.98px) {
     .app-ready__who { display: inline; }
     .app-ready__who::after { content: "·"; margin-inline: var(--cherrie-space-6); color: var(--cherrie-text-3); }
     .app-ready > tbody > tr > td > .app-ready__date { display: inline; font: var(--cherrie-type-body-sm); color: var(--cherrie-text-2); }

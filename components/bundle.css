@@ -1286,7 +1286,7 @@ button.cherrie-card { inline-size: 100%; font: inherit; text-align: start; }
 .cherrie-chat-panel__sub { display: block; font: 400 var(--cherrie-type-caption-size)/var(--cherrie-type-caption-line) var(--cherrie-font-sans); color: var(--cherrie-text-3); }
 .cherrie-chat-panel > .cherrie-chat { flex: 1; }
 .cherrie-chat-panel__foot { flex: none; padding: var(--cherrie-space-12); border-top: 1px solid var(--cherrie-border); }
-@media (max-width: 500px) {
+@media (max-width: 499.98px) {
   .cherrie-chat-panel { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; border: 0; }
 }
 
@@ -1619,7 +1619,7 @@ a .cherrie-code { text-decoration: inherit; }
 @starting-style { .cherrie-copy__bubble[popover]:popover-open { opacity: 0; scale: var(--cherrie-scale-small); } }
 
 /* ── datatable.css ── */
-/* DataTable — 표의 쌓기(600px 미만 목록 모양)는 table.css 의 cherrie-table--stack 이 그린다. 스크립트가 표와 감싸개에 수식어를 단다 */
+/* DataTable — 표의 쌓기(640px 미만 목록 모양)는 table.css 의 cherrie-table--stack 이 그린다. 스크립트가 표와 감싸개에 수식어를 단다 */
 .cherrie-datatable { container: cherrie-datatable / inline-size; display: grid; gap: var(--cherrie-space-12); min-width: 0; font: 400 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); color: var(--cherrie-text-2); }
 
 /* 도구 막대와 일괄 동작 막대는 같은 자리에 겹쳐 있고, 글자 바꿈처럼 서로 바뀐다 */
@@ -1663,8 +1663,8 @@ a .cherrie-code { text-decoration: inherit; }
 @media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-datatable__toolbar, .cherrie-datatable__bulk, .cherrie-datatable__foot { --cherrie-control-sm: 44px; }
 }
-/* 좁은 폭(표 600px 미만): 검색 칸이 줄 전체를 쓰고, 도구(__tools)는 다음 줄 오른쪽에 붙는다 */
-@container cherrie-datatable (max-width: 599.98px) {
+/* 좁은 폭(표 640px 미만): 검색 칸이 줄 전체를 쓰고, 도구(__tools)는 다음 줄 오른쪽에 붙는다 */
+@container cherrie-datatable (max-width: 639.98px) {
   .cherrie-datatable__search { flex: 1 1 100%; max-width: none; min-width: 0; }
   .cherrie-datatable__search .cherrie-input { font-size: var(--cherrie-type-body-size); }
   .cherrie-datatable__head { min-height: var(--cherrie-control-sm); }
@@ -1692,10 +1692,10 @@ a .cherrie-code { text-decoration: inherit; }
    일괄 동작은 글자 단추(cherrie-btn--text)다. 좌우 여백이 없어 「N건 고름」과의 사이를 24 로 둔다(단추 사이 16 은 button.css) */
 .cherrie-datatable__bulk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-4); margin-left: var(--cherrie-space-24); }
 .cherrie-datatable__bulk-end { margin-left: auto; }
-/* 좁은 폭(표 600px 미만)의 일괄 동작 막대: 1행은 「N건 고름」과 오른쪽 끝 「고르기 해제」, 2행은 일괄 동작 단추다.
+/* 좁은 폭(표 640px 미만)의 일괄 동작 막대: 1행은 「N건 고름」과 오른쪽 끝 「고르기 해제」, 2행은 일괄 동작 단추다.
    단추가 그때그때 감겨 「고르기 해제」만 홀로 둘째 줄 끝에 떨어지지 않게 자리를 정해 둔다.
    2행 첫 글자 단추(cherrie-btn--text)는 좌우 여백이 없어 「N건 고름」 글자와 같은 선에서 시작한다 */
-@container cherrie-datatable (max-width: 599.98px) {
+@container cherrie-datatable (max-width: 639.98px) {
   .cherrie-datatable__bulk { row-gap: 0; }
   .cherrie-datatable__bulk-actions { order: 1; flex: 1 1 100%; margin-left: 0; }
 }
@@ -1728,12 +1728,12 @@ a .cherrie-code { text-decoration: inherit; }
 .cherrie-datatable .cherrie-table__row--interactive:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
 .cherrie-datatable .cherrie-table tbody[aria-busy="true"] tr { pointer-events: none; }
 
-/* 쌓인 행(표 600px 미만)의 2행 meta 줄. Table 의 기본 쌓기 규칙(칸 앞 「·」)을 DataTable 에서는 다음처럼 바꾼다.
+/* 쌓인 행(표 640px 미만)의 2행 meta 줄. Table 의 기본 쌓기 규칙(칸 앞 「·」)을 DataTable 에서는 다음처럼 바꾼다.
    - 이름표: 숫자 열 칸은 스크립트가 머리 글자를 data-label 로 붙인다. 값 앞에 text-3 으로 보인다(「프로젝트 3」)
    - 빈 값: 비었거나 줄표 하나인 칸(data-empty)은 숨긴다. 「초대 대기 · —」처럼 줄표만 남지 않는다
    - 구분점: 뒤에 보이는 meta 칸이 있는 칸만 제 뒤에 「·」를 붙인다(숨긴 칸·빈 칸은 세지 않는다).
      칩(배지·태그)·단추·아바타가 든 칸과 그 앞 칸은 점 대신 gap-item 만큼 띄운다. 칩 테두리 옆의 점은 바닥에 떠 보인다 */
-@container cherrie-table-stack (max-width: 599.98px) {
+@container cherrie-table-stack (max-width: 639.98px) {
   .cherrie-datatable .cherrie-table--stack > tbody > tr > [data-narrow="meta"][data-empty] { display: none; }
   .cherrie-datatable .cherrie-table--stack > tbody > tr > :is([data-narrow="meta"], td:not([data-narrow], .cherrie-table__select)):not([hidden], [data-collapse])
     ~ :is([data-narrow="meta"], td:not([data-narrow], .cherrie-table__select)):not([hidden], [data-collapse])::before { content: none; }
@@ -4410,7 +4410,7 @@ body.cherrie-root > .cherrie-page-shell { flex: 1 1 auto; }
 /* 한 면 묶음(.cherrie-stat-group--joined): 따로 선 카드 대신 테두리 하나 안에 칸을 나눈다.
    칸 사이 선은 칸마다 1px 그림자 고리를 1px 틈에 겹쳐 그린다. 바깥쪽 고리는 묶음의 overflow 가 잘라 내므로 선은 칸 사이에만 남는다.
    마지막 줄이 덜 찬 넓은 화면에서도 빈 칸이 회색 덩어리로 보이지 않는다(빈 칸은 묶음 바탕 surface 다).
-   좁은 폭(480px 이하)에서는 위 규칙대로 2열이고, 홀수 마지막 칸은 두 칸을 쓴다 */
+   좁은 폭(480px 미만)에서는 위 규칙대로 2열이고, 홀수 마지막 칸은 두 칸을 쓴다 */
 .cherrie-stat-group--joined {
   --_gap: 1px; gap: 1px; border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); background: var(--cherrie-surface); overflow: hidden;
 }
@@ -4756,12 +4756,12 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
   .cherrie-table--compact { --cherrie-row-h: 45px; --cherrie-pad-row-block: var(--cherrie-space-12); }
 }
 /* 한 줄(DataTable 「한 줄」 탭이 단다): 보조 줄을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 그대로 읽는다.
-   숨긴 글은 스크립트가 칸의 title 로도 옮긴다. 600px 미만 쌓기에서는 숨기지 않는다(아래 쌓기 블록) */
+   숨긴 글은 스크립트가 칸의 title 로도 옮긴다. 640px 미만 쌓기에서는 숨기지 않는다(아래 쌓기 블록) */
 .cherrie-table--single .cherrie-table__sub { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* 행의 바깥 가장자리: 첫 칸 왼쪽·끝 칸 오른쪽은 상자 안쪽 여백(pad-box-inline)이다. 한 열에 카드와 표를 쌓으면 글자가 같은 x 에서 시작한다.
    칸과 칸 사이 좌우 여백은 밀도와 무관하게 16 이다. 선택 칸은 40px 칸 가운데에 체크 상자를 둔다.
-   600px 미만 쌓기(cherrie-table--stack)에서는 쌓기 블록이 이 여백을 0 으로 되돌린다 */
+   640px 미만 쌓기(cherrie-table--stack)에서는 쌓기 블록이 이 여백을 0 으로 되돌린다 */
 .cherrie-table :is(th, td):first-child:not(.cherrie-table__select) { padding-left: var(--cherrie-pad-box-inline); }
 .cherrie-table :is(th, td):last-child:not(.cherrie-table__select) { padding-right: var(--cherrie-pad-box-inline); }
 
@@ -4795,7 +4795,7 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
 /* 짧은 열은 내용 폭이다(남는 폭을 가질 열은 하나다). 숫자 칸(cherrie-table__num)·꺾지 않는 칸(td.cherrie-table__nowrap)·배지 하나만 든 상태 칸,
    그리고 DataTable 의 숫자·날짜 열 머리(data-type)는 width: 1% 로 줄을 바꾸지 않고 제 글 폭만 쓴다.
    그래서 남는 폭은 짧은 열이 아닌 글 열(이름·제목·설명)로 간다. 글 열이 둘 이상이면 하나에 cherrie-table__primary 머리를 단다.
-   펼침 단추만 든 칸도 단추 폭이다. 고정 배치(cherrie-table--fixed)는 col 로 폭을 주므로 건드리지 않는다. 600px 미만 쌓기는 칸 폭을 auto 로 되돌린다 */
+   펼침 단추만 든 칸도 단추 폭이다. 고정 배치(cherrie-table--fixed)는 col 로 폭을 주므로 건드리지 않는다. 640px 미만 쌓기는 칸 폭을 auto 로 되돌린다 */
 .cherrie-table:not(.cherrie-table--fixed) :is(th, td):is(.cherrie-table__num, [data-type="number"], [data-type="date"]),
 .cherrie-table:not(.cherrie-table--fixed) td.cherrie-table__nowrap,
 .cherrie-table:not(.cherrie-table--fixed) td:has(> :is(.cherrie-badge, .cherrie-table__expand):only-child) { width: 1%; white-space: nowrap; }
@@ -4925,12 +4925,12 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
 .cherrie-table__empty .cherrie-empty { width: max-content; max-width: 100%; margin-inline: auto; padding: var(--cherrie-space-32) var(--cherrie-space-16); }
 .cherrie-table__empty .cherrie-empty__actions { grid-column: 2; justify-content: flex-start; margin-top: var(--cherrie-space-4); }
 
-/* 쌓기(cherrie-table--stack): 감싸개(cherrie-table-wrap--stack)가 600px 미만이면 행 하나를 2~3줄 목록 칸으로 바꾼다.
+/* 쌓기(cherrie-table--stack): 감싸개(cherrie-table-wrap--stack)가 640px 미만이면 행 하나를 2~3줄 목록 칸으로 바꾼다.
    칸 자리는 data-narrow 로 고른다 — title(1행 왼쪽) · end(1행 오른쪽, 금액·상태·동작) · meta(2행에 「 · 」로 이음) · hide(숨김).
    값이 없는 td 는 meta, 값이 없는 tbody 행 머리(th)는 title 이다. [data-collapse] 칸과 선택 칸도 숨긴다.
    수식어가 없는 cherrie-table 은 이 폭에서도 표 모양을 지키고 가로로 스크롤한다 */
 .cherrie-table-wrap--stack { container: cherrie-table-stack / inline-size; }
-@container cherrie-table-stack (max-width: 599.98px) {
+@container cherrie-table-stack (max-width: 639.98px) {
   .cherrie-table--stack, .cherrie-table--stack > tbody { display: block; width: 100%; }
   /* 감싸개 칸 폭(minmax(min-content, 1fr))이 표의 최소 폭을 따르므로, 쌓은 표는 내용 폭을 내놓지 않는다.
      그래야 한 줄로 두는 제목(cherrie-table__truncate)이 표를 넓히지 않고 칸 안에서 말줄임된다 */

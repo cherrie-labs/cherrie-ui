@@ -131,7 +131,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품
 
 - **새 화면의 큰 칸은 영역 틀(`Frame`)과 폭 선(`Lines`)으로 짠다.** 접기·스크롤·붙기·겹침 순서는 영역 틀이, 쪽 여백과 본문 최대 폭은 폭 선이 한 번만 계산한다. 가장 가까운 조립 예시(`examples/layouts/`)를 복사해 시작하고, 배치마다 CSS를 새로 쓰지 않는다. 구조와 옮기기 단계는 `docs/layout.md`에 있다. `AppShell`·`Page`·`Container`는 옮기기가 끝날 때까지 그대로 쓸 수 있다.
 - 폭 기준은 `bp-sm`(640px)·`bp-md`(768px)·`bp-lg`(1024px)·`bp-xl`(1280px)이다. Tailwind v4 기본값과 같다. 기본 스타일은 데스크톱 업무 화면을 먼저 짜고, 고객용 제품은 휴대폰부터 짠다.
-- 본문 영역은 `content-max`(1200px)에서 멈춘다. `AppShell`이 기본으로 그렇게 둔다. 480px 이하에서 대화상자는 아래에서 올라오는 시트(`cherrie-overlay--sheet`)가 된다.
+- 본문 영역은 `content-max`(1200px)에서 멈춘다. `AppShell`이 기본으로 그렇게 둔다. 480px 미만에서 대화상자는 아래에서 올라오는 시트(`cherrie-overlay--sheet`)가 된다.
 - 내용을 접어 숨기지 않는 것이 기본이다. 훑기 좋게 하려면 소제목과 개요 목록을 쓴다.
 - 묶음 간격은 요소마다 margin을 주지 않고 부모의 `gap`으로 준다.
 - **640px 미만에서 목록·표·요약 묶음은 화면 끝까지 붙는다.** 표 감싸개(`cherrie-table-wrap`)·카드 목록(`cherrie-list--card`)·한 면 요약 묶음(`cherrie-stat-group--joined`)이 좌우 테두리·모서리를 버리고 쪽 여백(`--cherrie-page-gutter`)만큼 밖으로 나간다. 위·아래 선만 `border-subtle`로 남고 바탕은 페이지 바탕 `bg`다. 행 안쪽 여백이 쪽 여백(16)과 같아져, 행 글자가 쪽 제목과 같은 선(x=16)에서 시작한다. 넓은 화면에서는 지금처럼 상자다.

@@ -89,12 +89,12 @@
   .cherrie-table--compact { --cherrie-row-h: 45px; --cherrie-pad-row-block: var(--cherrie-space-12); }
 }
 /* 한 줄(DataTable 「한 줄」 탭이 단다): 보조 줄을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 그대로 읽는다.
-   숨긴 글은 스크립트가 칸의 title 로도 옮긴다. 600px 미만 쌓기에서는 숨기지 않는다(아래 쌓기 블록) */
+   숨긴 글은 스크립트가 칸의 title 로도 옮긴다. 640px 미만 쌓기에서는 숨기지 않는다(아래 쌓기 블록) */
 .cherrie-table--single .cherrie-table__sub { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* 행의 바깥 가장자리: 첫 칸 왼쪽·끝 칸 오른쪽은 상자 안쪽 여백(pad-box-inline)이다. 한 열에 카드와 표를 쌓으면 글자가 같은 x 에서 시작한다.
    칸과 칸 사이 좌우 여백은 밀도와 무관하게 16 이다. 선택 칸은 40px 칸 가운데에 체크 상자를 둔다.
-   600px 미만 쌓기(cherrie-table--stack)에서는 쌓기 블록이 이 여백을 0 으로 되돌린다 */
+   640px 미만 쌓기(cherrie-table--stack)에서는 쌓기 블록이 이 여백을 0 으로 되돌린다 */
 .cherrie-table :is(th, td):first-child:not(.cherrie-table__select) { padding-left: var(--cherrie-pad-box-inline); }
 .cherrie-table :is(th, td):last-child:not(.cherrie-table__select) { padding-right: var(--cherrie-pad-box-inline); }
 
@@ -128,7 +128,7 @@
 /* 짧은 열은 내용 폭이다(남는 폭을 가질 열은 하나다). 숫자 칸(cherrie-table__num)·꺾지 않는 칸(td.cherrie-table__nowrap)·배지 하나만 든 상태 칸,
    그리고 DataTable 의 숫자·날짜 열 머리(data-type)는 width: 1% 로 줄을 바꾸지 않고 제 글 폭만 쓴다.
    그래서 남는 폭은 짧은 열이 아닌 글 열(이름·제목·설명)로 간다. 글 열이 둘 이상이면 하나에 cherrie-table__primary 머리를 단다.
-   펼침 단추만 든 칸도 단추 폭이다. 고정 배치(cherrie-table--fixed)는 col 로 폭을 주므로 건드리지 않는다. 600px 미만 쌓기는 칸 폭을 auto 로 되돌린다 */
+   펼침 단추만 든 칸도 단추 폭이다. 고정 배치(cherrie-table--fixed)는 col 로 폭을 주므로 건드리지 않는다. 640px 미만 쌓기는 칸 폭을 auto 로 되돌린다 */
 .cherrie-table:not(.cherrie-table--fixed) :is(th, td):is(.cherrie-table__num, [data-type="number"], [data-type="date"]),
 .cherrie-table:not(.cherrie-table--fixed) td.cherrie-table__nowrap,
 .cherrie-table:not(.cherrie-table--fixed) td:has(> :is(.cherrie-badge, .cherrie-table__expand):only-child) { width: 1%; white-space: nowrap; }
@@ -258,12 +258,12 @@
 .cherrie-table__empty .cherrie-empty { width: max-content; max-width: 100%; margin-inline: auto; padding: var(--cherrie-space-32) var(--cherrie-space-16); }
 .cherrie-table__empty .cherrie-empty__actions { grid-column: 2; justify-content: flex-start; margin-top: var(--cherrie-space-4); }
 
-/* 쌓기(cherrie-table--stack): 감싸개(cherrie-table-wrap--stack)가 600px 미만이면 행 하나를 2~3줄 목록 칸으로 바꾼다.
+/* 쌓기(cherrie-table--stack): 감싸개(cherrie-table-wrap--stack)가 640px 미만이면 행 하나를 2~3줄 목록 칸으로 바꾼다.
    칸 자리는 data-narrow 로 고른다 — title(1행 왼쪽) · end(1행 오른쪽, 금액·상태·동작) · meta(2행에 「 · 」로 이음) · hide(숨김).
    값이 없는 td 는 meta, 값이 없는 tbody 행 머리(th)는 title 이다. [data-collapse] 칸과 선택 칸도 숨긴다.
    수식어가 없는 cherrie-table 은 이 폭에서도 표 모양을 지키고 가로로 스크롤한다 */
 .cherrie-table-wrap--stack { container: cherrie-table-stack / inline-size; }
-@container cherrie-table-stack (max-width: 599.98px) {
+@container cherrie-table-stack (max-width: 639.98px) {
   .cherrie-table--stack, .cherrie-table--stack > tbody { display: block; width: 100%; }
   /* 감싸개 칸 폭(minmax(min-content, 1fr))이 표의 최소 폭을 따르므로, 쌓은 표는 내용 폭을 내놓지 않는다.
      그래야 한 줄로 두는 제목(cherrie-table__truncate)이 표를 넓히지 않고 칸 안에서 말줄임된다 */

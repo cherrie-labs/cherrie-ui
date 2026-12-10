@@ -34,7 +34,7 @@
 - 전체 화면 메뉴는 앱 틀(`AppShell`)의 사이드바 서랍과 한 모양이다. 표면은 두 테마 모두 `surface-raised`, 링크 글자는 15px/24px(높이 `control-lg`), 현재 쪽(`aria-current="page"`)은 `accent-soft` 바탕 + `accent-text` 600에 1px `border` 고리다. 어두운 테마의 `accent-soft`는 메뉴 면(`surface-raised`)과 같은 단계라 바탕만으로는 현재 쪽이 보이지 않는다.
 - 쪽이 많아 묶음과 접히는 하위 목록이 필요하면 본문 안에 `nav.cherrie-sidebar`(`data-cherrie="sidebar"`)를 그대로 둔다. 바탕·선·240px 폭이 빠지고, 항목은 15/24 글자에 높이 `control-lg`, 하위 링크는 `control-md`(손가락 화면 44px)가 된다. 앱 틀 서랍 안 사이드바와 같은 모양이다.
 - 본문(`__body`)의 좌우 여백 16px이 시작선 하나다. 묶음 제목과 입력 칸은 이 선에서 시작하고, 눌리는 행(`__list`, 본문 바로 안의 `cherrie-tree`·`cherrie-sidebar__list`)은 안쪽 여백 8px만큼 음수 여백으로 밖으로 나가 글자가 같은 16px 선에 선다.
-- 바닥(`__foot`)은 위 선, 16px 여백, 단추가 폭을 나눠 가지는 구성이다. 앱 틀 서랍에 바닥을 둘 때도 `cherrie-drawer__foot`(480px 이하에서 같은 구성)을 쓴다.
+- 바닥(`__foot`)은 위 선, 16px 여백, 단추가 폭을 나눠 가지는 구성이다. 앱 틀 서랍에 바닥을 둘 때도 `cherrie-drawer__foot`(480px 미만에서 같은 구성)을 쓴다.
 
 ## 좁은 폭
 

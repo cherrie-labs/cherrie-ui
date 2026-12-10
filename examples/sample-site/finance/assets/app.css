@@ -45,7 +45,7 @@
   .cherrie-section:has(#t-up) .cherrie-list > li > .cherrie-list__row > .cherrie-list__meta { align-self: flex-start; margin-top: var(--cherrie-space-2); }
 
   /* 최근 거래: 쌓인 행 두 줄 — 1행 가게 이름 · 금액(오른쪽), 2행 「12-04 11:58 · 식비 · 메모」. 금액 부호가 지출을 말해 「지출」 글자는 뺀다 */
-  @container cherrie-table-stack (max-width: 599.98px) {
+  @container cherrie-table-stack (max-width: 639.98px) {
     .app-recent > tbody > tr > [data-col="name"] { display: contents; }
     .app-recent > tbody > tr > [data-col="name"] > a { order: 1; flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cherrie-text); text-decoration: none; font-weight: 500; }
     .app-recent > tbody > tr > [data-col="amount"] { font-weight: 600; font-variant-numeric: tabular-nums; }

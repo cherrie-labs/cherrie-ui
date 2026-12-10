@@ -4658,7 +4658,7 @@ window.Cherrie = Cherrie;
   const INBOX = '<i class="cherrie-icon" data-icon="tray"></i>';
   const INTERACTIVE = "a,button,input,select,textarea,label,summary,[role=menuitem],[role=menuitemcheckbox],[role=menuitemradio],.cherrie-menu-anchor";
   /* 행 높이 탭(data-rows): single(한 줄) · default(기본) · comfortable(넉넉). 기본은 변형 없이 사이트 밀도를 따른다.
-     single 은 compact 세로 값(cherrie-table--compact)에 보조 줄 숨김(cherrie-table--single, 화면에서만 숨기고 600px 미만 쌓기에서는 보인다)을 더한다.
+     single 은 compact 세로 값(cherrie-table--compact)에 보조 줄 숨김(cherrie-table--single, 화면에서만 숨기고 640px 미만 쌓기에서는 보인다)을 더한다.
      숨긴 보조 줄 글은 그 칸의 title 로도 옮긴다 */
   const ROW_HEIGHT = { single: ["cherrie-table--compact", "cherrie-table--single"], comfortable: ["cherrie-table--comfortable"] };
   /* 2026-12-07 전의 탭 속성 data-density 와 값 compact 도 읽는다. 지우는 날은 CHANGELOG.md 「복사해 간 제품이 고칠 것」에 적는다.

@@ -25,7 +25,7 @@
 </dialog>
 ```
 
-- 변형: `cherrie-drawer--left`, `cherrie-drawer--bottom`. 폭은 `--_w`(기본 480px)로 바꾼다. 480px 이하에서는 전체 폭이다.
+- 변형: `cherrie-drawer--left`, `cherrie-drawer--bottom`. 폭은 `--_w`(기본 480px)로 바꾼다. 480px 미만에서는 전체 폭이다.
 - 부분: `__head`, `__title`, `__close`, `__body`(세로 스크롤), `__foot`.
 - 제목은 한 줄 말줄임이라 머리 높이가 늘 `--cherrie-bar`(56px)다. 상단 막대와 선이 어긋나지 않는다. 제목에 다 들어가지 않는 이름(긴 이슈 제목)은 몸 첫 줄에 전체를 다시 쓴다. 전체 글을 `title` 말풍선에만 두지 않는다.
 - 서랍도 `form`으로 감쌀 수 있다(`.cherrie-drawer > form`은 `display: contents`).

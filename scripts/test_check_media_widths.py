@@ -54,9 +54,48 @@ class CheckMediaWidths(unittest.TestCase):
         # 속성으로 쓴 max-width 는 화면 분기점이 아니다
         self.assertEqual(bad(".a { max-width: 600px; min-width: 599px; }"), [])
 
+    def test_range_syntax(self):
+        # 범위 문법: `<`·`>=` 는 경계 정수, `<=`·`>` 는 .98 꼴
+        for ok in ("(width < 640px)", "(width >= 768px)", "(640px <= width)", "(width <= 639.98px)", "(width > 1023.98px)", "(768px <= width < 1024px)"):
+            self.assertEqual(bad(f"@media {ok} {{ .a {{ gap: 0; }} }}"), [], ok)
+        for no in ("(width < 600px)", "(width <= 640px)", "(width >= 600px)", "(600px <= width)", "(width > 640px)", "(400px <= width < 700px)"):
+            self.assertGreaterEqual(len(bad(f"@media {no} {{ .a {{ gap: 0; }} }}")), 1, no)
+
+    def test_em_units_fail(self):
+        for q in ("(max-width: 40em)", "(min-width: 40rem)", "(width < 40em)"):
+            self.assertEqual(len(bad(f"@media {q} {{ .a {{ gap: 0; }} }}")), 1, q)
+
+    def test_optional_call_match_media(self):
+        self.assertEqual(len(bad('const m = window.matchMedia?.("(max-width: 599.98px)");', "src/js/a.js")), 1)
+        self.assertEqual(bad('const m = window.matchMedia?.("(max-width: 639.98px)");', "src/js/a.js"), [])
+        self.assertEqual(len(bad('const m = matchMedia ("(width < 600px)");', "src/js/a.js")), 1)
+
+    def test_object_property_and_argument_strings(self):
+        self.assertEqual(len(bad('const q = { phone: "(max-width: 599.98px)" };', "src/js/a.js")), 1)
+        self.assertEqual(len(bad("list.push('(max-width: 600px) and (pointer: coarse)');", "src/js/a.js")), 1)
+        self.assertEqual(bad('const q = { phone: "(max-width: 639.98px)" };', "src/js/a.js"), [])
+        self.assertEqual(len(bad("css`@media (min-width: 600px) { .a { gap: 0; } }`;", "src/js/a.js")), 1)
+
+    def test_container_prose_is_not_checked(self):
+        self.assertEqual(bad("`@container cherrie-app-shell (max-width: 767px)`도 본다.", "components/ActionBar/README.md"), [])
+        self.assertEqual(bad("@container (width < 600px) { .a { gap: 0; } }"), [])
+
+    def test_js_width_compare(self):
+        for code in ("el.getBoundingClientRect().width < 600", "if (innerWidth < 600)", "view.clientWidth >= 600", "window.innerWidth <= 640"):
+            self.assertEqual(len(bad(code, "src/js/a.js")), 1, code)
+        for code in ("el.getBoundingClientRect().width < 640", "if (innerWidth < 1024)", "view.clientWidth >= 768", "w.innerWidth <= 639.98", "state.width < 480"):
+            self.assertEqual(bad(code, "src/js/a.js"), [], code)
+        # 폭이 아닌 숫자 비교는 보지 않는다
+        self.assertEqual(bad("if (items.length < 600) {}", "src/js/a.js"), [])
+
+    def test_js_width_constant(self):
+        self.assertEqual(len(bad("const FOLD_BELOW = 600;", "examples/sample-site/system/assets/foundations.js")), 1)
+        self.assertEqual(bad("const FOLD_BELOW = 640;", "examples/sample-site/system/assets/foundations.js"), [])
+        self.assertEqual(bad("const NARROW_PX = 1100;", "src/js/a.js"), [])
+
     def test_exceptions_apply_to_one_file(self):
-        self.assertEqual(bad("@media (max-width: 500px) { .a { gap: 0; } }", "src/css/chat.css"), [])
-        self.assertEqual(len(bad("@media (max-width: 500px) { .a { gap: 0; } }", "src/css/other.css")), 1)
+        self.assertEqual(bad("@media (max-width: 499.98px) { .a { gap: 0; } }", "src/css/chat.css"), [])
+        self.assertEqual(len(bad("@media (max-width: 499.98px) { .a { gap: 0; } }", "src/css/other.css")), 1)
 
     def test_line_number(self):
         out = bad(".a { gap: 0; }\n\n@media (max-width: 600px) { .a { gap: 0; } }")

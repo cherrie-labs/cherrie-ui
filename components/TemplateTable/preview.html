@@ -15,7 +15,7 @@
   @container cherrie-filter-bar (min-width: 600px) and (max-width: 859.98px) {
     .pv-bar > .cherrie-filter-bar__search { flex: 1 1 100%; }
   }
-  /* 「고르기」는 선택 칸을 숨기는 쌓인 표(600px 미만)에서만 쓴다. 쌓인 표에는 열 머리와 행 높이가 없어 열 메뉴·행 높이 탭을 숨긴다 */
+  /* 「고르기」는 선택 칸을 숨기는 쌓인 표(640px 미만)에서만 쓴다. 쌓인 표에는 열 머리와 행 높이가 없어 열 메뉴·행 높이 탭을 숨긴다 */
   .pv-pick { display: none; }
   @media (max-width: 639.98px) {
     .pv-pick { display: inline-flex; }
@@ -245,7 +245,7 @@
   whSelect.addEventListener("change", load);
   load();
 
-  /* 표가 한 줄에 다 들지 않는 폭(쌓이지 않는 600px 이상)에서는 덜 중요한 열부터 숨긴다: 안전 재고 → 단가 → 분류.
+  /* 표가 한 줄에 다 들지 않는 폭(쌓이지 않는 640px 이상)에서는 덜 중요한 열부터 숨긴다: 안전 재고 → 단가 → 분류.
      열 메뉴와 같은 길(메뉴 항목의 aria-checked + cherrie-menu:select)로 숨겨, 열 메뉴에서 숨은 열이 꺼져 보이고 다시 켤 수 있다.
      숨길 때의 표 폭(need)을 적어 두고, 감싸개가 그 폭만큼 넓어지면 거꾸로 되살린다. 사람이 열 메뉴로 고른 열은 그 뒤로 건드리지 않는다 */
   const wrap = table.querySelector(".cherrie-table-wrap");
@@ -294,7 +294,7 @@
   fitHint();
   narrow.addEventListener("change", fitHint);
 
-  /* 쌓인 표(600px 미만)는 선택 칸을 숨긴다. 「고르기」가 data-narrow-select 로 선택 칸을 꺼낸다 */
+  /* 쌓인 표(640px 미만)는 선택 칸을 숨긴다. 「고르기」가 data-narrow-select 로 선택 칸을 꺼낸다 */
   const pickBtn = document.getElementById("tb-pick");
   const clearBtn = table.querySelector('[data-dt="clear"]');
   function setPick(on) {

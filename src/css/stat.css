@@ -38,7 +38,7 @@
 /* 한 면 묶음(.cherrie-stat-group--joined): 따로 선 카드 대신 테두리 하나 안에 칸을 나눈다.
    칸 사이 선은 칸마다 1px 그림자 고리를 1px 틈에 겹쳐 그린다. 바깥쪽 고리는 묶음의 overflow 가 잘라 내므로 선은 칸 사이에만 남는다.
    마지막 줄이 덜 찬 넓은 화면에서도 빈 칸이 회색 덩어리로 보이지 않는다(빈 칸은 묶음 바탕 surface 다).
-   좁은 폭(480px 이하)에서는 위 규칙대로 2열이고, 홀수 마지막 칸은 두 칸을 쓴다 */
+   좁은 폭(480px 미만)에서는 위 규칙대로 2열이고, 홀수 마지막 칸은 두 칸을 쓴다 */
 .cherrie-stat-group--joined {
   --_gap: 1px; gap: 1px; border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); background: var(--cherrie-surface); overflow: hidden;
 }

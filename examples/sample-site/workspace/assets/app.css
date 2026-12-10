@@ -65,7 +65,7 @@
   }
   /* 쌓인 행 두 줄: 1행 제목(두 줄까지) · 상태 배지 / 2행 APP-140 · 3.2 출시 · 낮음 · 오늘 마감 · 선이안.
      담당자는 아바타를 빼고 이름만 둔다. 이름을 title 말풍선에 숨기지 않고 글자로 보인다 */
-  @container cherrie-table-stack (max-width: 599.98px) {
+  @container cherrie-table-stack (max-width: 639.98px) {
     #issues .cherrie-table--stack > tbody > tr { align-items: flex-start; row-gap: var(--cherrie-space-4); }
     #issues .cherrie-table--stack > tbody > tr > [data-col="title"] { display: contents; }
     #issues .cherrie-table--stack > tbody > tr > [data-col="title"] > .cherrie-table__primary {

@@ -2,10 +2,10 @@
    값은 data.js 의 tokens.json 사본, 글은 docs/foundations/<쪽>.md 의 절(guides.foundations.flow)이다.
    원천 글은 쪽 끝에 절째 붙이지 않는다. guides.py 의 FOUNDATION_FLOW 가 낱개(문단·표·목록 항목)마다 정한 절의 시각화 앞(before)·뒤(after)에 둔다.
    원문 전체는 쪽 머리의 「<파일> 원문」 링크로 간다. 옛 주소 #<접두>-rule-<번호> 는 그 글이 옮겨 간 절로 간다(followMoved).
-   표는 이름 칸에 CopyButton(복사되는 글자는 CSS 변수 꼴 --이름)을 두고, 600px 미만 감싸개 폭에서는 행이 목록 모양으로 쌓인다(cherrie-table--stack).
+   표는 이름 칸에 CopyButton(복사되는 글자는 CSS 변수 꼴 --이름)을 두고, 640px 미만 감싸개 폭에서는 행이 목록 모양으로 쌓인다(cherrie-table--stack).
    표는 본문 폭(680) 안에 맞추고, 남는 폭을 가질 열은 하나(기본은 끝 열 「쓰임」)이며 다른 열은 줄을 바꾸지 않는다. 색 쪽 역할 표는 견본 칩·이름·쓰임 한 줄만 보이고
    밝음·어두움 값과 대비는 펼친 상세 행에 둔다. 640px 미만에서는 두 테마 값이 쓰임 앞 줄에 나온다(tools/capture/test-token-pages.mjs 가 잰다).
-   색 쪽은 600px 미만 감싸개 폭에서 절마다의 원천 규칙 글을 Accordion 으로 접는다(foldSection). 주소 #id 가 그 안을 가리키면 펼친다.
+   색 쪽은 640px 미만 감싸개 폭에서 절마다의 원천 규칙 글을 Accordion 으로 접는다(foldSection). 주소 #id 가 그 안을 가리키면 펼친다.
    행마다 id="token-<이름>"(글자 스타일은 token-type-<이름>)이 있어 ⌘K 검색이 그 행으로 온다. */
 (() => {
   const A = window.SystemApp, S = window.SystemDoc;
@@ -139,7 +139,7 @@
     return `<span class="app-chip" aria-hidden="true">${THEMES().map(t => `<span class="app-chip__half" data-theme="${t}" style="--_c: var(--cherrie-${esc(c.name)})"></span>`).join("")}</span>`;
   }
   function THEMES() { return D.themes.map(t => t.id); }
-  /* 두 테마 값 한 줄(가리키는 토큰 이름 또는 값). 600px 미만 감싸개 폭의 둘째 줄 앞에 보인다 */
+  /* 두 테마 값 한 줄(가리키는 토큰 이름 또는 값). 640px 미만 감싸개 폭의 둘째 줄 앞에 보인다 */
   function valuesText(c) {
     const v = THEMES().map(t => aliasText(c.values[t].raw));
     return c.themed && v[0] !== v[1] ? THEMES().map((t, i) => `${THEME_KO[t]} ${v[i]}`).join(" · ") : `두 테마 ${v[0]}`;
@@ -151,7 +151,7 @@
   }
   /* 역할 토큰 표: 펼침 · 토큰(견본 칩 + 이름) · 쓰임 한 줄. 밝음·어두움 값, 대비, 쓰임 전문은 펼친 상세 행에 둔다.
      색 쪽의 모든 역할 표가 같은 열 폭(app.css)을 쓴다.
-     600px 미만 감싸개 폭에서는 두 줄 목록 행(견본·이름·펼침 / 값·쓰임)으로 쌓인다 */
+     640px 미만 감싸개 폭에서는 두 줄 목록 행(견본·이름·펼침 / 값·쓰임)으로 쌓인다 */
   function roleTable(g, list, rev) {
     const rows = [];
     list.forEach(c => {
@@ -181,14 +181,14 @@
     const more = `<div class="cherrie-accordion"><details class="cherrie-accordion__item"><summary class="cherrie-accordion__trigger"><span class="cherrie-accordion__title">${esc(g.label)} 값 ${list.length}개</span><i class="cherrie-icon cherrie-accordion__icon" data-icon="caret-down"></i></summary><div class="cherrie-accordion__inner"><div class="cherrie-accordion__content">${values}</div></div></details></div>`;
     return sub(`${esc(g.label)} ${count(list.length)}`, `${strip}${more}`);
   }
-  /* 600px 미만 감싸개 폭에서 접는 덩어리(색 쪽의 역할 표 뒤에 둔 원천 규칙 글).
-     기준은 화면 폭이 아니라 본문(#view) 폭이다. 역할 표가 두 줄 목록 행으로 바뀌는 기준(cherrie-table-stack 컨테이너 600)과 같아,
-     사이드가 보이는 768~999px 화면(본문 464~596px)과 600~631px 화면에서도 접힌다.
+  /* 640px 미만 감싸개 폭에서 접는 덩어리(색 쪽의 역할 표 뒤에 둔 원천 규칙 글).
+     기준은 화면 폭이 아니라 본문(#view) 폭이다. 역할 표가 두 줄 목록 행으로 바뀌는 기준(cherrie-table-stack 컨테이너 640)과 같아,
+     사이드가 보이는 768~999px 화면(본문 464~596px)과 화면 폭 768px 미만(본문이 화면보다 32px 좁다, 640~671px 화면은 본문 608~639px)에서도 접힌다.
      역할 절마다 표 뒤의 규칙 글만 Accordion 하나에 옮겨 접는다. 머리 글자는 출처 파일과 화면에 보이는 문단·목록 항목·표의 개수다.
      640px 이상이면 접지 않은 원래 DOM 그대로다.
      접힌 내용 안의 표는 Accordion 내용 칸(overflow: hidden)에 잘리지 않게 끝까지 붙이지 않는다(data-bleed="off").
      그래서 펼친 접힘 안의 표는 쪽 여백 안의 테두리 상자이고, 접지 않은 역할 표(화면 끝까지 붙는 띠)와 끝선이 다르다. 의도다 — 표가 접힘 안에 있다는 것이 보인다 */
-  const FOLD_BELOW = 600;
+  const FOLD_BELOW = 640;
   function foldLabel(source, nodes) {
     const n = sel => nodes.reduce((k, el) => k + el.querySelectorAll(sel).length + (el.matches(sel) ? 1 : 0), 0);
     const parts = [];
@@ -301,7 +301,7 @@
       syncAll();
       if (A.frame.refresh) A.frame.refresh();
     }, { signal });
-    /* 600px 미만 감싸개 폭에서 절마다 표 뒤의 원천 규칙 글을 접는다. 폭이 600을 넘나들 때만 접고 편다 */
+    /* 640px 미만 감싸개 폭에서 절마다 표 뒤의 원천 규칙 글을 접는다. 폭이 640을 넘나들 때만 접고 편다 */
     const foldSecs = [...view.querySelectorAll("[data-rules]")].map(el => ({ sec: el.closest("section"), node: el, source: `${flow("color").file.split("/").pop()} 규칙` }));
     let folded = null;
     const applyFold = () => {
@@ -411,7 +411,7 @@
     if (!c) return '<span class="cherrie-text cherrie-text--subtle">—</span>';
     return `<span class="app-value"><span class="app-mono">${esc(c.main)}</span>${c.sub ? `<span class="cherrie-table__sub app-mono">${esc(c.sub)}</span>` : ""}</span>`;
   }
-  /* 세 단계 값 칸: 600px 미만에서 쌓인 표는 이 칸들을 2행 한 줄(meta)로 잇고, 칸 앞에 단계 이름을 보인다(app.css). 넓은 표에서는 열 머리가 단계 이름이다 */
+  /* 세 단계 값 칸: 640px 미만에서 쌓인 표는 이 칸들을 2행 한 줄(meta)로 잇고, 칸 앞에 단계 이름을 보인다(app.css). 넓은 표에서는 열 머리가 단계 이름이다 */
   const LEVEL_NARROW = "meta";
   const lvTag = l => `<span class="app-level__name">${esc(l.name)}</span>`;
   const lvValue = (l, c) => H(`${lvTag(l)}${valueHtml(c)}`);
@@ -474,7 +474,7 @@
     const comps = D.components.slice(0, 5);
     const groups = D.componentGroups.slice(0, 3);
     const seg = `<div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="견본의 밀도"><span class="cherrie-segmented__thumb" aria-hidden="true"></span>${lvs.map(l => `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="density-demo" value="${esc(l.id)}"${l.id === lv ? " checked" : ""}><span>${esc(l.name)}</span></label>`).join("")}</div>`;
-    /* 견본 표는 쌓지 않는다(카드 안 폭이 600 미만인 1200px 화면에서도 행 높이를 보여야 한다). 640px 미만 화면에서는 묶음·한 줄 열을 접어 이름과 행 끝 단추만 남긴다(app.css) */
+    /* 견본 표는 쌓지 않는다(카드 안 폭이 640 미만인 1200px 화면에서도 행 높이를 보여야 한다). 640px 미만 화면에서는 묶음·한 줄 열을 접어 이름과 행 끝 단추만 남긴다(app.css) */
     const table = `<div class="cherrie-table-wrap app-density-demo__table" data-bleed="off"><table class="cherrie-table"><caption class="cherrie-sr-only">컴포넌트 다섯</caption><thead><tr><th scope="col">이름</th><th scope="col">묶음</th><th scope="col" class="cherrie-table__primary">한 줄</th><th scope="col"><span class="cherrie-sr-only">동작</span></th></tr></thead><tbody>${comps.map(c => `<tr><td class="cherrie-table__nowrap"><code class="cherrie-code">${esc(c.name)}</code></td><td class="cherrie-table__nowrap">${esc((D.componentGroups.find(g => g.id === c.group) || {}).label || c.group)}</td><td class="cherrie-table__primary"><span class="cherrie-table__truncate" title="${esc(S.plain(c.summary || ""))}">${esc(S.plain(c.summary || ""))}</span></td><td><a class="cherrie-btn cherrie-btn--secondary" href="${esc(A.frame.componentHref(c.name))}">문서</a></td></tr>`).join("")}</tbody></table></div>`;
     const cards = `<div class="cherrie-grid cherrie-grid--3 cherrie-grid--gap-section">${groups.map(g => `<article class="cherrie-card"><div class="cherrie-card__head"><h4 class="cherrie-card__title">${esc(g.label)}</h4></div><div class="cherrie-card__body"><p>${esc(`컴포넌트 ${g.count}개`)}</p></div></article>`).join("")}</div>`;
     /* 섬은 테두리가 있는 상자(카드)에 단다. 카드가 한 덩어리라 안의 축소 화면은 쪽의 시작선·끝선 판정에 들지 않는다 */

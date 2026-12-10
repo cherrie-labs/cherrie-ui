@@ -472,7 +472,7 @@ try {
   // 말줄임으로 잘린 칸도 같다(옆 열이 절반 넘게 빈다)
   r = await run(`<main class="cherrie-page"><div class="cherrie-table-wrap" style="width:800px"><table class="cherrie-table"><thead><tr><th scope="col">이름</th><th scope="col">최근 활동</th></tr></thead><tbody><tr><td>김하늘</td><td><span class="cherrie-table__truncate" style="--_w:120px">지난 분기 결제 흐름 개선 작업을 이어받았습니다</span></td></tr></tbody></table></div></main>`);
   assert(hits(r, COLS).some(w => /말줄임/.test(w.message)), '말줄임 칸 옆 빈 열');
-  // 쌓인 표(600px 미만 감싸개)는 열이 없어 보지 않는다
+  // 쌓인 표(640px 미만 감싸개)는 열이 없어 보지 않는다
   r = await run(squeeze('sq3', '<td>주문 제작</td>').replace('class="cherrie-table-wrap"', 'class="cherrie-table-wrap cherrie-table-wrap--stack"').replace('class="cherrie-table"', 'class="cherrie-table cherrie-table--stack"').replace('width:640px', 'width:360px'), { width: 390 }); none(r, COLS);
   // 부품 미리보기(pv-* 틀 안)는 previews 옵션을 줄 때만 본다
   const pv = squeeze('sq4', '<td>주문 제작</td>').replace('<main class="cherrie-page">', '<main class="cherrie-page"><div class="pv-set">').replace('</main>', '</div></main>');
