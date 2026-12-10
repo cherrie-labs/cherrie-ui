@@ -210,3 +210,27 @@ import { Chat as SChat, MetadataList as SMeta } from '../../../src/react/index.j
   document.body.append(host);
   createRoot(host).render(<><SMeta.Item as="button" id="as-btn">항목</SMeta.Item><SChat.Typing as="div" id="as-role" /><SMeta.Item as="button" id="as-btn-sub" type="submit">제출</SMeta.Item></>);
 }
+
+// 7단계 검토 반영(Timer): Timer.Root 의 data-duration 을 따르고, duration prop 을 바꾸면 따르고, 같은 초 안에서는 다시 그리지 않는다
+import { Timer as STimer } from '../../../src/react/index.js';
+const renders = { tm: 0 };
+window.T.renders = renders;
+function TimerProp() {
+  const [dur, setDur] = React.useState(10);
+  window.T.setDur = setDur;
+  return <STimer duration={dur}><STimer.Root data-cherrie="timer"><STimer.Display data-timer-display="" id="tm-prop-d" /></STimer.Root></STimer>;
+}
+{
+  const host = document.createElement('section');
+  host.id = 'scene-Timer';
+  document.body.append(host);
+  createRoot(host, { onUncaughtError: e => L(`UNCAUGHT Timer: ${String(e && e.message).slice(0, 160)}`) }).render(
+    <CherrieRoot>
+      <STimer><STimer.Root data-cherrie="timer" data-duration="5"><STimer.Display data-timer-display="" id="tm-attr-d" /></STimer.Root></STimer>
+      <TimerProp />
+      <React.Profiler id="tm-run" onRender={() => { renders.tm++; }}>
+        <STimer mode="stopwatch" autostart><STimer.Root data-cherrie="timer" id="tm-run"><STimer.Display data-timer-display="" /></STimer.Root></STimer>
+      </React.Profiler>
+    </CherrieRoot>
+  );
+}

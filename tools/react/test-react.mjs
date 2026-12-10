@@ -303,6 +303,18 @@ try {
     await el('wo-wrap', e => { e.scrollLeft = e.scrollWidth; e.scrollTop = e.scrollHeight; return 0; }); await w(150);
     check(await ov('wo-wrap') === 'start', `Table.Wrap: 끝까지 넘기면 data-overflow-start 만(${await ov('wo-wrap')})`);
 
+    // Timer: 뿌리의 data-duration(prop 없음)을 따르고, duration prop 을 바꾸면 따른다
+    const txt = id => el(id, e => e.textContent);
+    check(await txt('tm-attr-d') === '00:05', `Timer.Root data-duration="5" 를 따른다(${await txt('tm-attr-d')})`);
+    check(await txt('tm-prop-d') === '00:10', `duration={10}(${await txt('tm-prop-d')})`);
+    await page.evaluate(() => window.T.setDur(20)); await w(100);
+    check(await txt('tm-prop-d') === '00:20', `duration prop 을 20 으로 바꾸면 따른다(${await txt('tm-prop-d')})`);
+    // 도는 초시계: 2초 동안 다시 그림은 초가 바뀔 때만(째깍은 250ms 마다지만 같은 초 안에서는 상태가 그대로다)
+    const r0 = await page.evaluate(() => window.T.renders.tm);
+    await w(2000);
+    const r1 = await page.evaluate(() => window.T.renders.tm);
+    check(r1 - r0 >= 1 && r1 - r0 <= 3, `도는 타이머는 2초에 다시 그림 1~3번(째깍마다면 8번)(${r1 - r0})`);
+
     t = await T();
     errors.forEach(e => fail(`경계(React ${v}) 콘솔: ${e}`));
     t.log.filter(l => /^(ERR|CE|UNCAUGHT)/.test(l)).forEach(l => fail(`경계(React ${v}): ${l}`));

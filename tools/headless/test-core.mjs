@@ -824,6 +824,41 @@ test('Timer: 시작·멈춤·계속·경고·끝. 글자는 시계에서 읽는�
   } finally { clockSource.now = real; }
 });
 
+test('Timer: 같은 초 안의 째깍은 상태를 바꾸지 않고(구독자를 깨우지 않는다) 타이머만 다시 건다. 옵션($options)이 바뀌면 길이를 따른다', () => {
+  let t = 2_000_000;
+  const real = clockSource.now;
+  clockSource.now = () => t;
+  try {
+    const m = timer.create({ name: 'timer', options: { mode: 'countdown', duration: 10 }, ids: {}, items: { display: [{ key: 'd' }] } });
+    m.api.start(); m.takeEffects();
+    const s0 = m.getState();
+    // 같은 초(10 → 남은 9.x 초는 올림 10) 안의 째깍 셋: 상태가 그대로다
+    for (const step of [250, 250, 250]) { t += step; m.send({ type: 'tick' }); }
+    assert.equal(m.getState(), s0, '같은 초 안에서는 같은 상태(React 가 다시 그리지 않는다)');
+    assert.deepEqual(types(m.takeEffects()), ['timer', 'timer', 'timer'], '타이머 효과는 계속 낸다');
+    t += 300; m.send({ type: 'tick' });
+    assert.notEqual(m.getState(), s0, '초가 바뀌면 상태가 바뀐다');
+    assert.deepEqual(m.children('display', 'd'), ['00:09']);
+    // 길이를 바꾼다(React 의 duration prop, 바닐라의 data-duration): 지난 1초는 그대로, 남은 시간을 다시 센다
+    m.send({ type: '$options', options: { mode: 'countdown', duration: 20 } });
+    assert.deepEqual(m.children('display', 'd'), ['00:19']);
+    // 길이보다 이미 많이 지났으면 끝난다
+    m.takeEffects();
+    m.send({ type: '$options', options: { mode: 'countdown', duration: 1 } });
+    assert.equal(m.props('root').attrs['data-status'], 'ended');
+    // React 의 첫 그림: 길이를 모른 채 붙고(자동 시작 못 함), 문서에서 읽은 길이가 오면 그때 자동 시작한다
+    const r = timer.create({ name: 'timer', options: { mode: 'countdown', duration: 0, autostart: true }, ids: {}, items: { display: [{ key: 'd' }] } });
+    r.connect();
+    assert.equal(r.props('root').attrs['data-status'], 'idle');
+    r.send({ type: '$options', options: { mode: 'countdown', duration: 5, autostart: true } });
+    assert.deepEqual([r.props('root').attrs['data-status'], r.children('display', 'd')[0]], ['running', '00:05']);
+    // 자동 시작은 한 번이다: 재설정 뒤 옵션이 다시 와도 저절로 시작하지 않는다
+    r.api.reset();
+    r.send({ type: '$options', options: { mode: 'countdown', duration: 6, autostart: true } });
+    assert.equal(r.props('root').attrs['data-status'], 'idle');
+  } finally { clockSource.now = real; }
+});
+
 /* ── data 묶음(7단계): CodeBlock — 동작만(그리기는 디자인 층) ── */
 import { codeBlock } from '../../src/headless/core/index.js';
 

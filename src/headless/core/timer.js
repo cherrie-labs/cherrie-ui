@@ -7,6 +7,9 @@
      live     연결 층이 뿌리 끝에 만드는 알림 칸. 끝나면 「시간이 끝났습니다」
    뿌리 상태: data-status="idle|running|paused|ended"(진행 단계), 거꾸로 세기의 data-tone="warning|danger".
    시간은 250ms 마다 타이머 효과로 다시 센다. 지난 시간은 시계(Date.now)에서 읽는다 — 탭이 잠들어 타이머가 늦어도 맞는 시간이다.
+   보이는 초가 같은 동안의 째깍은 상태를 바꾸지 않는다(타이머 효과만 낸다). 구독자(React)는 초가 바뀔 때만 다시 그린다.
+   옵션(data-duration·data-mode … 또는 React prop)이 바뀌면($options) 따른다. 지난 시간은 그대로 두고 전체 시간만 바꾼다.
+   자동 시작은 붙은 뒤 처음으로 셀 수 있게 됐을 때 한 번 한다(React 는 길이를 붙은 뒤 문서에서 읽기도 한다).
    사건: cherrie-timer:start·pause·reset·end, detail { state, elapsed, remaining }.
    옛 스크립트와 다른 점: 문서에서 빠졌다 다시 붙은 타이머가 상태를 잇던 것(kept)은 하지 않는다. 연결 층이 새 기계를 만든다. */
 
@@ -19,6 +22,7 @@ import { clock } from "./format.js";
  * @typedef {{
  *   mode: "countdown" | "stopwatch", total: number, warnAt: number, endLabel: string, autostart: boolean,
  *   state: "idle" | "running" | "paused" | "ended", base: number, t0: number, now: number, live: string,
+ *   connected: boolean, autoDone: boolean,
  *   displays: TimerItem[], actions: TimerItem[], whens: TimerItem[],
  * }} TimerState
  */
@@ -55,6 +59,17 @@ const remaining = s => (s.mode === "countdown" ? Math.max(0, s.total - elapsed(s
 /** @param {TimerState} s */
 const shown = s => (s.mode === "countdown" ? Math.ceil(/** @type {number} */ (remaining(s)) / 1000) : Math.floor(elapsed(s) / 1000));
 
+/** 옵션 → 상태의 설정 칸 @param {Record<string, unknown>} o */
+function settings(o) {
+  return {
+    mode: /** @type {"countdown" | "stopwatch"} */ (o.mode === "stopwatch" ? "stopwatch" : "countdown"),
+    total: Math.max(0, Number(o.duration) || 0) * 1000,
+    warnAt: Number.isFinite(Number(o.warnAt)) ? Number(o.warnAt) : 60,
+    endLabel: String(o.endLabel || "시간이 끝났습니다"),
+    autostart: !!o.autostart
+  };
+}
+
 /** @param {import("./contract").MachineInit} init */
 function createTimer(init) {
   const o = init.options;
@@ -62,17 +77,21 @@ function createTimer(init) {
   const items = (name, field) => (init.items[name] || []).map(i => ({ key: i.key, [field]: /** @type {any} */ (i)[field] || "" }));
   /** @type {TimerState} */
   const initial = {
-    mode: o.mode === "stopwatch" ? "stopwatch" : "countdown",
-    total: Math.max(0, Number(o.duration) || 0) * 1000,
-    warnAt: Number.isFinite(Number(o.warnAt)) ? Number(o.warnAt) : 60,
-    endLabel: String(o.endLabel || "시간이 끝났습니다"),
-    autostart: !!o.autostart,
-    state: "idle", base: 0, t0: 0, now: 0, live: "",
+    ...settings(o),
+    state: "idle", base: 0, t0: 0, now: 0, live: "", connected: false, autoDone: false,
     displays: items("display", "format"),
     actions: items("action", "action"),
     whens: items("when", "when")
   };
-  const useHours = initial.total >= 3600000;
+  /** @param {TimerState} s */
+  const useHours = s => s.total >= 3600000;
+
+  /** 자동 시작: 붙었고, 아직 안 했고, 셀 수 있으면(거꾸로 세기는 길이가 있으면) 한 번 @param {TimerState} s @param {import("./contract").Effect[]} fx @param {number} at @returns {TimerState} */
+  function auto(s, fx, at) {
+    if (!s.connected || !s.autostart || s.autoDone || s.state !== "idle") return s;
+    const next = start(s, fx, at);
+    return next.state === "running" ? { ...next, autoDone: true } : next;
+  }
 
   /** @param {TimerState} s @param {string} name @param {import("./contract").Effect[]} fx */
   const emit = (s, name, fx) => fx.push({
@@ -135,11 +154,18 @@ function createTimer(init) {
         const next = { ...s, now: at };
         if (next.mode === "countdown" && /** @type {number} */ (remaining(next)) <= 0) return end(next, fx);
         fx.push({ type: "timer", id: "tick", ms: TICK, then: { type: "tick" } });
-        // 보이는 초가 같으면 상태를 바꾸지 않는다(다시 그리지 않는다)
-        return shown(next) === shown(s) ? { ...s, now: at } : next;
+        // 보이는 초가 같으면 상태를 바꾸지 않는다(같은 상태 + 타이머 효과: 구독자가 다시 그리지 않는다). 초가 바뀔 때만 now 를 옮긴다
+        return shown(next) === shown(s) ? s : next;
       }
       case "connect":
-        return s.autostart && s.state === "idle" ? start(s, fx, at) : s;
+        return auto({ ...s, connected: true }, fx, at);
+      case "$options": {
+        // 길이·방식·경고 시점·끝 알림·자동 시작이 바뀌었다. 지난 시간(base·t0)은 그대로 두고 남은 시간을 다시 센다
+        const set = settings(/** @type {any} */ (e.options));
+        const next = { ...s, ...set, now: s.state === "running" ? at : s.now };
+        if (next.state === "running" && next.mode === "countdown" && /** @type {number} */ (remaining(next)) <= 0) return end(next, fx);
+        return auto(next, fx, at);
+      }
       case "$items": {
         const field = e.part === "display" ? "format" : e.part === "action" ? "action" : e.part === "when" ? "when" : null;
         if (!field) return s;
@@ -193,7 +219,7 @@ function createTimer(init) {
     if (part === "display" && key !== undefined) {
       const it = s.displays.find(x => x.key === key);
       const sec = shown(s);
-      return [it && it.format === "seconds" ? String(sec) : clock(sec, useHours)];
+      return [it && it.format === "seconds" ? String(sec) : clock(sec, useHours(s))];
     }
     return undefined;
   }
