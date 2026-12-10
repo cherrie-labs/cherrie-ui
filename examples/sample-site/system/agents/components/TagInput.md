@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add TagInpu
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 12개(토큰 포함)와 스크립트 7개 · 아이콘 6개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 12.6KB · JS 약 12.4KB다(전체 압축판은 CSS 42.3KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 12개(토큰 포함)와 스크립트 7개 · 아이콘 6개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 12.6KB · JS 약 12.4KB다(전체 압축판은 CSS 42.2KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/listbox.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/spinner.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tag-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tag.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -156,6 +156,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add TagInpu
 
 - 제안 목록(`cherrie-tag-input__source`)은 없어도 된다. 있으면 `Combobox`와 같은 목록 상자가 뜬다.
 - 시작 태그는 `data-initial="a,b"`. 유효한 태그마다 `data-name`의 숨은 `input`이 생기고, 틀린 태그는 폼에 담기지 않는다.
+- React·Vue 제어 값 `value`는 칸에 보이는 모든 태그의 글자 배열이다(보이는 차례, 틀린 태그 포함). 틀린 태그는 칸에서 틀림으로 보이고, 폼 값과 `change`의 `values`에는 들지 않는다. 같은 태그를 다른 차례로 주면 그 차례로 선다.
 
 ## 예시 묶음
 

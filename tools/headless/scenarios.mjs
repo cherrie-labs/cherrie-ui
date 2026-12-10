@@ -5,6 +5,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { decodePNG } from '../capture/png.mjs';
 import { compareImages } from '../capture/image-check.mjs';
+import { inputScenarios, INPUT_CLASS_STRIP } from './input/registry.mjs';
 
 // 페이지 안에서 지금 상태를 같은 꼴로 적는다. 상태 사전의 이름(data-closing, data-highlighted)으로 읽는다
 export function observe() {
@@ -12,7 +13,8 @@ export function observe() {
     if (!el || el === document.body) return 'body';
     // 글자 사이 공백은 뺀다(미리보기 HTML 의 줄바꿈과 JSX 처럼 공백 없이 쓴 마크업이 같게 읽힌다)
     const label = el.getAttribute('aria-label') || (el.textContent || '').replace(/\s+/g, '').slice(0, 24) || el.value || '';
-    return `${el.tagName.toLowerCase()}${el.id && el.getAttribute('role') !== 'option' ? `#${el.id}` : ''}${el.getAttribute('role') ? `[${el.getAttribute('role')}]` : ''}:${label}`;
+    // 연결 층이 지은 id(cherrie- 로 시작: 바닐라는 차례 번호, React 는 useId)는 두 쪽이 다르게 지으므로 적지 않는다
+    return `${el.tagName.toLowerCase()}${el.id && !el.id.startsWith('cherrie-') && el.getAttribute('role') !== 'option' ? `#${el.id}` : ''}${el.getAttribute('role') ? `[${el.getAttribute('role')}]` : ''}:${label}`;
   };
   const listbox = [...document.querySelectorAll('[role="listbox"]')].find(l => l.matches(':popover-open'));
   const active = document.activeElement;
@@ -28,8 +30,10 @@ export function observe() {
     })),
     back: [...document.querySelectorAll('.cherrie-drawer__back, [data-cherrie-part="back"]')].map(b => `${b.getAttribute('aria-label')}|${b.textContent.trim()}`),
     // 토스트 영역은 뺀다: 헤드리스는 영역을 popover="manual" 로 띄우고 옛 스크립트는 popover 가 아니다. 대신 float.toasts 가 토스트마다 보이는지 본다
-    popovers: [...document.querySelectorAll(':popover-open')].filter(p => !p.matches('.cherrie-toast-region')).map(p => p.id || p.getAttribute('role')),
-    expanded: [...document.querySelectorAll('[aria-expanded]')].map(e => `${e.id || e.getAttribute('aria-label') || e.textContent.trim().slice(0, 8)}=${e.getAttribute('aria-expanded')}`),
+    // 연결 층이 지은 id(cherrie- 로 시작)는 두 쪽이 다르게 지으므로 역할로 적는다(아래 expanded 와 같은 규칙)
+    popovers: [...document.querySelectorAll(':popover-open')].filter(p => !p.matches('.cherrie-toast-region')).map(p => (p.id && !p.id.startsWith('cherrie-') ? p.id : '') || p.getAttribute('role') || 'popover'),
+    // 연결 층이 지은 id(cherrie- 로 시작: 바닐라는 차례 번호, React 는 useId)는 두 쪽이 다르게 지으므로 이름표·글자로 적는다
+    expanded: [...document.querySelectorAll('[aria-expanded]')].map(e => `${(e.id && !e.id.startsWith('cherrie-') ? e.id : '') || e.getAttribute('aria-label') || e.textContent.trim().slice(0, 8)}=${e.getAttribute('aria-expanded')}`),
     checked: [...document.querySelectorAll('[role^="menuitem"][aria-checked]')].map(e => `${e.getAttribute('data-value')}=${e.getAttribute('aria-checked')}`),
     options: listbox ? [...listbox.querySelectorAll('[role="option"]')].map(o =>
       `${o.textContent.trim()}${o.getAttribute('aria-selected') === 'true' ? '+sel' : ''}${o.getAttribute('aria-disabled') === 'true' ? '+dis' : ''}${o.hasAttribute('data-highlighted') ? '+hl' : ''}`) : null,
@@ -78,6 +82,32 @@ export function observe() {
         })
       };
     })(),
+    // 입력 부품 묶음(0.2 7단계 input): 뿌리마다 칸 값·틀림·고름·지금·눌림·값 글자를 ARIA·브라우저 상태로 적는다(data-* 는 읽지 않는다)
+    // 뿌리: 바닐라는 data-cherrie, React 쪽은 data-cherrie 가 없으므로 같은 이름의 뿌리 클래스(cherrie-<이름>)로도 찾는다
+    inputs: (names => [...document.querySelectorAll(names.flatMap(n => [`[data-cherrie~="${n}"]`, `.cherrie-${n}`]).join(','))]
+      .map(r => [r, names.find(n => r.matches(`.cherrie-${n}`))]))(
+      ['calendar', 'date-input', 'date-range-input', 'datetime-input', 'time-input', 'number-input', 'otp-input', 'tag-input', 'slider', 'field-validate', 'form-layout', 'upload']).map(([r, byClass]) => {
+      const q = s => [...r.querySelectorAll(s)];
+      const text = e => (e.getAttribute('aria-label') || e.textContent || '').replace(/\s+/g, ' ').trim();
+      return {
+        id: r.id || r.getAttribute('data-cherrie') || byClass,
+        // 이름 차례: name → aria-label → 작성자 id(만든 칸의 id 는 두 쪽이 다르게 짓는다) → type
+        values: q('input, textarea, select').map(i => `${i.name || i.getAttribute('aria-label') || (i.id && !i.hasAttribute('data-cherrie-part') ? i.id : '') || i.type}=${i.type === 'checkbox' || i.type === 'radio' ? i.checked : i.value}${i.getAttribute('aria-invalid') === 'true' ? '!' : ''}${i.disabled ? '#dis' : ''}`),
+        // 닫힌 popover 안(옛 시각 목록은 닫은 뒤에도 지난 열림의 고름을 남긴다)은 보이지 않으므로 세지 않는다
+        selected: q('[aria-selected="true"]').filter(e => !e.closest('[popover]:not(:popover-open)')).map(text),
+        current: q('[aria-current]:not([aria-current="false"])').map(e => `${e.getAttribute('aria-current')}:${text(e)}`),
+        pressed: q('[aria-pressed="true"]').map(text),
+        valuetext: q('[aria-valuetext], [aria-valuenow]').map(e => e.getAttribute('aria-valuetext') || e.getAttribute('aria-valuenow')),
+        invalid: q('[aria-invalid="true"]').length,
+        // 초점: 뿌리 안 조작 요소 가운데 몇째인가(헤드리스가 만든 칸은 id 가 있어 active 의 #id 가 옛과 다르다. 자리로 견준다). 단추는 글자와 꺼짐
+        // 닫힌 대화상자 안(Select 의 바닥 시트)의 단추는 세지 않는다(아래 buttons 와 같은 까닭)
+        focus: q('input:not([type=hidden]), textarea, select, button').filter(e => !e.closest('dialog:not([open])')).indexOf(document.activeElement),
+        // 닫힌 대화상자 안(Select 의 바닥 시트)은 보이지 않으므로 세지 않는다
+        buttons: q('button').filter(b => !b.closest('dialog:not([open])')).map(b => `${text(b)}${b.disabled ? '#dis' : ''}${b.hidden ? '#hid' : ''}`)
+      };
+    }),
+    // 보이는 오류 문장(필드 묶음 어디에 붙든)
+    fieldErrors: [...document.querySelectorAll('.cherrie-field__error')].filter(e => !e.hidden && e.offsetParent !== null).map(e => e.textContent.replace(/\s+/g, ' ').trim()),
     // 켜고 끄는 단추·라디오 단추(ToggleButton·ToggleGroup), 라디오 입력(Segmented), roving tabindex(Toolbar·ToggleGroup)
     pressed: [...document.querySelectorAll('[aria-pressed], button[role="radio"]')].map(b => `${name(b)}=${b.getAttribute('aria-pressed') || ''}${b.getAttribute('aria-checked') || ''}`),
     radios: [...document.querySelectorAll('input[type="radio"]')].filter(r => r.checked).map(r => `${r.name}=${r.value}`),
@@ -88,7 +118,8 @@ export function observe() {
     moreItems: [...document.querySelectorAll('.cherrie-toolbar__more:not([hidden]) [role^="menuitem"]')].map(m => `${m.textContent.trim()}${m.getAttribute('aria-checked') ? `=${m.getAttribute('aria-checked')}` : ''}${m.disabled ? '+dis' : ''}`),
     // 목록·나무(List·RowList·TreeList): 결과 줄, 고름(대화상자 안의 목록 상자는 그 부품의 칸이 본다)·체크, Tab 진입점(listTabstops), 숨은 묶음(treeGroups)
     results: [...document.querySelectorAll('.pv-result')].map(o => o.textContent.trim()),
-    picked: [...document.querySelectorAll('[role="listbox"]:not([popover]) [role="option"][aria-selected="true"], [role="treeitem"][aria-selected="true"], [role="button"][aria-selected="true"]')].filter(e => !e.closest('dialog')).map(e => e.id || e.getAttribute('data-value') || e.getAttribute('data-key')),
+    // 고른 항목: 닫힌 popover 안(옛 시각 목록은 닫힌 뒤에도 고름을 남긴다)은 세지 않고, 지어 붙인 id(cherrie-…)는 쪽마다 달라 값·열쇠·글자로 적는다
+    picked: [...document.querySelectorAll('[role="listbox"]:not([popover]) [role="option"][aria-selected="true"], [role="treeitem"][aria-selected="true"], [role="button"][aria-selected="true"]')].filter(e => !e.closest('dialog') && !e.closest('[popover]:not(:popover-open)')).map(e => (e.id && !e.id.startsWith('cherrie-') ? e.id : '') || e.getAttribute('data-value') || e.getAttribute('data-key') || e.textContent.trim()),
     treeChecked: [...document.querySelectorAll('[role="treeitem"][aria-checked]')].map(e => `${e.id}=${e.getAttribute('aria-checked')}`),
     listTabstops: [...document.querySelectorAll('[role="listbox"]:not([popover]) [role="option"], [role="treeitem"]')].filter(e => e.getAttribute('tabindex') === '0').map(e => e.id || e.getAttribute('data-value')),
     treeGroups: [...document.querySelectorAll('[role="tree"] [role="group"]')].map(g => g.hidden),
@@ -167,6 +198,9 @@ async function compare(component, scenario, o = {}) {
   const intended = [];
   const shots = [];
   const seen = { before: new Set(), after: new Set() };
+  // classStrip: 자국에서 떼고 보는 클래스(옛 스크립트는 클래스, 헤드리스는 속성으로 다는 움직임 표시 등). 쪽 표(PAGES)나 o 로 준다
+  const stripped = new Set([...(urls.classStrip || []), ...(o.classStrip || [])]);
+  const strip = c => (stripped.size ? c.split('.').filter((t, i) => i === 0 || !stripped.has(t)).join('.') : c);
   let step = 0;
   for (const [label, act, opts = {}] of scenario) {
     step++;
@@ -178,7 +212,7 @@ async function compare(component, scenario, o = {}) {
     }
     const [a, b] = await Promise.all([before.page.evaluate(observe), after.page.evaluate(observe)]);
     // 클래스 자국은 걸음마다 견주지 않고 장면 전체에서 본 종류를 모아 끝에 견준다(닫히는 움직임 동안 보이는 때가 쪽마다 조금 다르다)
-    a.classes.forEach(c => seen.before.add(c)); b.classes.forEach(c => seen.after.add(c));
+    a.classes.forEach(c => seen.before.add(strip(c))); b.classes.forEach(c => seen.after.add(strip(c)));
     delete a.classes; delete b.classes;
     // 의도한 차이(opts.differs: 칸 → 까닭)는 견주지 않고 따로 적는다
     const allowed = opts.differs || {};
@@ -284,6 +318,8 @@ PAGES.SelectSheet = { before: '/components/Select/preview.html', after: '/compon
 PAGES.SelectProgrammatic = { before: '/components/Select/preview.html', after: '/components/Select/headless.html' };
 // 시트 꼴 대화상자 안의 Select(390px 손가락 화면). 바닐라만(React 쪽은 마크업을 붙여 넣어 만들 수 없다)
 PAGES.SelectInSheet = PAGES.SelectSheet;
+// 입력 부품 묶음(0.2 7단계 input): 클래스 자국에서 떼고 보는 클래스(input/registry.mjs)
+for (const [n, list] of Object.entries(INPUT_CLASS_STRIP)) PAGES[n] = { ...(PAGES[n] || {}), classStrip: list };
 
 /** 시트 꼴 대화상자(cherrie-overlay--sheet + data-sheet-form) 안에 Select 하나를 붙인다 */
 function addSheetDialog() {
@@ -803,6 +839,9 @@ Object.assign(SCENARIOS, {
 
 
 SCENARIOS.OverflowList = SCENARIOS.OverflowList.map(([label, act, o = {}]) => [label, act, { ...o, differs: { ...(o.differs || {}), overflowOrder: OVERFLOW_ORDER } }]);
+
+// 입력 부품 묶음(0.2 7단계 input)의 장면. 부품마다 tools/headless/input/<부품>.mjs 에 있다
+Object.assign(SCENARIOS, inputScenarios({ click, press, focus, type, fill, exitWait }));
 // 목록·선택 묶음 A: List·RowList·TreeList
 Object.assign(SCENARIOS, {
   List: [

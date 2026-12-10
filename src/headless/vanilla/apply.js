@@ -2,12 +2,16 @@
    - 한 요소를 여러 부품이 함께 맡을 수 있다(메뉴 항목이 대화상자를 여는 단추이기도 함). 요소마다 「맡은 쪽(owner, 붙은 부품 하나)」별로
      묶음을 따로 보관하고, 적을 때 합친다. 뗄 때는 자기 몫만 뺀다.
    - 속성: true 는 값 없이, false·null 은 지움, undefined 는 건드리지 않음. 맡은 쪽 여럿이 같은 속성을 적으면 나중에 붙은 쪽이 이긴다.
+     다만 aria-invalid 는 한 쪽이라도 "true" 면 "true" 다(dom/attr-merge.js, 모든 연결 층이 같은 규칙). 계약 변경(0.2 7단계 input)
      처음 건드린 속성의 원래 값을 적어 두었다가, 그 속성을 적는 쪽이 하나도 남지 않으면 되돌린다.
    - value 는 속성이 아니라 요소의 값(property)으로 적는다.
    - 듣개: 요소·이벤트 이름마다 듣개 하나를 달고, 맡은 쪽마다의 처리기를 붙은 차례로 부른다. 처리기에 넘기는 info 도 맡은 쪽마다 따로다.
    - class 는 쓰지도 읽지도 않는다. 만든 요소의 클래스는 decorate 갈고리(디자인 묶음)가 단다.
    - 전역 document 를 쓰지 않는다. 새 노드는 부모 요소의 ownerDocument 로 만든다. */
 import { asOwnWrite } from "../dom/own-write.js";
+
+import { stackAttr } from "../dom/attr-merge.js";
+import { SETTLE_EVENTS, settleValue } from "../dom/settle.js";
 
 /** @typedef {import("../core/contract").PropBundle} PropBundle */
 /** @typedef {import("../core/contract").VNode} VNode */
@@ -40,6 +44,21 @@ function dispatch(el, name, e) {
     const h = sh.bundle.on && sh.bundle.on[name];
     if (h) h(/** @type {any} */ (e), sh.info(e, el));
   });
+  // 칸 글자를 코어 상태로 맞춘다(거른 글자가 남지 않게, dom/settle.js). 처리기가 다시 그렸으면 새 묶음을 읽는다
+  if (SETTLE_EVENTS.has(name)) settleValue(el, liveValue(el), e);
+}
+
+/**
+ * 이 요소를 맡은 쪽들의 묶음이 정한 value(맡은 쪽이 없으면 undefined)
+ * @param {Element} el
+ * @returns {unknown}
+ */
+function liveValue(el) {
+  const st = states.get(el);
+  /** @type {unknown} */
+  let v;
+  if (st) st.owners.forEach(sh => { const a = sh.bundle.attrs; if (a && a.value !== undefined) v = a.value; });
+  return v;
 }
 
 /** 맡은 쪽들의 묶음을 합쳐 적는다 */
@@ -49,8 +68,11 @@ function write(el, st) {
   /** @type {Map<string, string | null>} */
   const style = new Map();
   const events = new Set();
+  // 잡기 단계에서 들을 이벤트(PropBundle.capture). 계약 변경(0.2 7단계 input)
+  const capture = new Set();
   st.owners.forEach(sh => {
-    Object.entries(sh.bundle.attrs || {}).forEach(([k, v]) => { if (v !== undefined) attrs.set(k, v); });
+    (sh.bundle.capture || []).forEach((/** @type {string} */ n) => capture.add(n));
+    Object.entries(sh.bundle.attrs || {}).forEach(([k, v]) => { if (v !== undefined) attrs.set(k, stackAttr(k, attrs.get(k), v)); });
     Object.entries(sh.bundle.style || {}).forEach(([k, v]) => { if (v !== undefined) style.set(k, v); });
     Object.entries(sh.bundle.on || {}).forEach(([n, fn]) => { if (fn) events.add(n); });
   });
@@ -75,7 +97,7 @@ function write(el, st) {
   events.forEach(n => {
     if (on.has(n)) return;
     on.add(n);
-    el.addEventListener(n, e => dispatch(el, n, e));
+    el.addEventListener(n, (/** @type {Event} */ e) => dispatch(el, n, e), capture.has(n));
   });
 }
 
@@ -104,9 +126,17 @@ export function applyBundle(el, b, info, owner = ANON) {
  */
 export function mergeBundles(list) {
   if (list.length === 1) return list[0];
-  const attrs = {}, style = {}, on = {};
+  /** @type {Record<string, import("../core/contract").AttrValue>} */
+  const attrs = {};
+  /** @type {Record<string, string | null>} */
+  const style = {};
+  /** @type {NonNullable<PropBundle["on"]>} */
+  const on = {};
+  /** @type {any[]} */
+  const capture = [];
   list.forEach(b => {
-    Object.entries(b.attrs || {}).forEach(([k, v]) => { if (v !== undefined) attrs[k] = v; });
+    (b.capture || []).forEach(n => { if (!capture.includes(n)) capture.push(n); });
+    Object.entries(b.attrs || {}).forEach(([k, v]) => { if (v !== undefined) attrs[k] = /** @type {import("../core/contract").AttrValue} */ (stackAttr(k, attrs[k], v)); });
     Object.assign(style, b.style || {});
     Object.entries(b.on || {}).forEach(([name, fn]) => {
       if (!fn) return;
@@ -114,7 +144,7 @@ export function mergeBundles(list) {
       on[name] = prev ? (e, i) => { prev(e, i); fn(e, i); } : fn;
     });
   });
-  return { attrs, on, style };
+  return capture.length ? { attrs, on, style, capture } : { attrs, on, style };
 }
 
 /**

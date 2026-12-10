@@ -3,7 +3,7 @@
    연결 층이 지우기·열기 단추, 숨은 값 칸, 목록 상자, 알림 칸을 만들어 넣는다. 목록 상자의 옵션은 children("listbox") 로 그린다.
    목록 상자는 popover(manual)로 최상위 층에 뜨고 뿌리에 anchor 로 붙는다. 초점은 늘 입력 칸에 있고, 강조는 aria-activedescendant 다. */
 
-import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN } from "./machine.js";
+import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN, composing } from "./machine.js";
 import { createAnchor, placeEffect } from "./float.js";
 import { filterOptions } from "./text.js";
 import { navigate, listboxNodes, statusRow } from "./listbox.js";
@@ -421,9 +421,8 @@ export function createCombobox(init) {
         }, {
           input: (ev, info) => send({ type: "input", value: info.value }),
           keydown: ev => {
-            // 한글 조합 중: isComposing, 그리고 Safari 는 조합을 끝내는 Enter 를 keyCode 229 로만 알린다
-            const composing = !!ev.isComposing || ev.keyCode === 229;
-            if (inactive(s) || composing) return;
+            // 한글 조합 중에는 넘긴다(machine.js composing)
+            if (inactive(s) || composing(ev)) return;
             const k = ev.key, rows = v.rows;
             const handled = k === "ArrowDown" || k === "ArrowUp" ||
               (k === "Enter" && s.open && s.active >= 0) ||
@@ -431,7 +430,7 @@ export function createCombobox(init) {
               ((k === "Home" || k === "End") && s.open && s.active >= 0 && rows.length > 0);
             if (handled) ev.preventDefault();
             if (k === "Escape" && s.open) ev.stopPropagation();
-            send({ type: "key", key: k, composing });
+            send({ type: "key", key: k, composing: composing(ev) });
           },
           click: () => send({ type: "input-click" })
         });

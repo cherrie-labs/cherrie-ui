@@ -1,0 +1,21 @@
+{
+  "component": "NumberInput",
+  "headless": "number-input",
+  "parts": {
+    "field": { "name": "Field", "design": true, "class": "cherrie-field", "note": "필드 묶음. 오류 문장이 이 묶음 끝(도움말 아래)에 붙는다" },
+    "root": { "name": "Root", "class": "cherrie-number-input", "in": "field", "states": ["data-has-unit"],
+      "variants": { "size": { "sm": "cherrie-number-input--sm", "lg": "cherrie-number-input--lg" }, "block": { "true": "cherrie-number-input--block" } }
+    },
+    "minus": { "name": "Decrement", "class": "cherrie-number-input__btn cherrie-number-input__minus", "in": "root", "states": [":disabled"] },
+    "input": { "name": "Input", "class": "cherrie-number-input__input", "in": "root", "states": ["aria-invalid", ":disabled", "[readonly]"] },
+    "unit": { "name": "Unit", "class": "cherrie-number-input__unit", "in": "root", "note": "헤드리스가 만드는 단위 글자(data-unit 이 있을 때)" },
+    "plus": { "name": "Increment", "class": "cherrie-number-input__btn cherrie-number-input__plus", "in": "root", "states": [":disabled"] },
+    "hidden": { "name": "HiddenInput", "in": "root", "note": "헤드리스가 만드는 폼 값 칸(숫자만)" },
+    "error": { "name": "Error", "class": "cherrie-field__error", "in": "field", "states": ["[hidden]"], "note": "헤드리스가 처음 범위를 벗어날 때 만드는 오류 문장 칸" }
+  },
+  "iconSlots": [
+    { "part": "minus", "icon": "minus" },
+    { "part": "plus", "icon": "plus" },
+    { "part": "error-icon", "icon": "warning-circle" }
+  ]
+}

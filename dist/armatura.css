@@ -1876,9 +1876,9 @@ td[data-preview][data-range="end"] > .cherrie-calendar__day { background: var(--
 .cherrie-calendar[aria-disabled="true"] td[aria-selected="true"]:where(:not([data-range="middle"])) > .cherrie-calendar__day { background: var(--cherrie-surface-sunken); border-color: var(--cherrie-border); }
 
 /* 달 넘김: 페이지 슬라이드. 들어오는 쪽은 distance-base 옆에서 blur-medium 로 흐릿하게 시작하고, 나가는 쪽은 반대로 빠진다 */
-.cherrie-calendar__enter[data-dir="next"] { animation: cherrie-calendar-in-next var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out); }
-.cherrie-calendar__enter[data-dir="prev"] { animation: cherrie-calendar-in-prev var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out); }
-.cherrie-calendar__enter[data-dir="none"] { animation: cherrie-calendar-in-none var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out); }
+.cherrie-calendar__enter[data-dir="next"], .cherrie-calendar__panes[data-enter][data-dir="next"] { animation: cherrie-calendar-in-next var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out); }
+.cherrie-calendar__enter[data-dir="prev"], .cherrie-calendar__panes[data-enter][data-dir="prev"] { animation: cherrie-calendar-in-prev var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out); }
+.cherrie-calendar__enter[data-dir="none"], .cherrie-calendar__panes[data-enter][data-dir="none"] { animation: cherrie-calendar-in-none var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out); }
 .cherrie-calendar__ghost[data-dir="next"] { animation: cherrie-calendar-out-next var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out) forwards; }
 .cherrie-calendar__ghost[data-dir="prev"] { animation: cherrie-calendar-out-prev var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out) forwards; }
 @keyframes cherrie-calendar-in-next { from { opacity: 0; translate: var(--cherrie-distance-base) 0; filter: blur(var(--cherrie-blur-medium)); } }
@@ -3157,8 +3157,8 @@ textarea.cherrie-input { height: auto; min-height: 96px; padding: var(--cherrie-
 .cherrie-select { appearance: none; padding-right: calc(var(--cherrie-space-12) + var(--cherrie-icon-sm) + var(--cherrie-space-8)); cursor: pointer; }
 .cherrie-select-wrap > svg { position: absolute; right: var(--cherrie-space-12); top: 50%; translate: 0 -50%; width: var(--cherrie-icon-sm); height: var(--cherrie-icon-sm); color: var(--cherrie-text-2); pointer-events: none; }
 
-/* 오류 흔들림: 좌우로 distance-base → distance-small, 토막마다 duration-micro. Cherrie.motion.replay(el, "cherrie-shake") */
-.cherrie-shake { animation: cherrie-shake calc(var(--cherrie-duration-micro) * 5) var(--cherrie-ease-smooth-out); }
+/* 오류 흔들림: 좌우로 distance-base → distance-small, 토막마다 duration-micro. Cherrie.motion.replay(el, "cherrie-shake"), 헤드리스는 효과 replay 로 data-shake 를 단다 */
+.cherrie-shake, [data-shake] { animation: cherrie-shake calc(var(--cherrie-duration-micro) * 5) var(--cherrie-ease-smooth-out); }
 @keyframes cherrie-shake {
   20% { translate: calc(var(--cherrie-distance-base) * -1) 0; }
   40% { translate: var(--cherrie-distance-base) 0; }

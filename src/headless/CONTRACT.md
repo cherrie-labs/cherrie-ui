@@ -19,7 +19,7 @@ Cherrie 헤드리스는 세 겹이다. 코어(`core/`)는 부품마다 상태 �
 한 요소가 부위 둘을 맡을 수 있다. 한 부품 안에서는 상자를 못 찾으면 뿌리가 상자이고, 머리의 X 단추는 닫는 단추이기도 하다. 부품 둘이 한 요소를 맡기도 한다. 메뉴 항목(`role="menuitem"`)이 `data-cherrie-open`으로 대화상자를 여는 단추이기도 한 경우다.
 
 - 연결 층은 요소마다 맡은 쪽(붙은 부품 하나)별로 묶음을 따로 보관하고, 적을 때 합친다. 한 부품 안의 부위 둘은 먼저 하나로 합친 뒤 그 부품의 몫으로 넣는다.
-- 속성은 나중에 붙은 쪽, 같은 부품 안에서는 뒤의 부위가 이긴다(`undefined`는 이기지 않는다).
+- 속성은 나중에 붙은 쪽, 같은 부품 안에서는 뒤의 부위가 이긴다(`undefined`는 이기지 않는다). 다만 `aria-invalid`와 짝 `data-invalid`는 한 쪽이라도 켜면 켜진다(`aria-invalid`는 `"true"`, 값 없는 `data-invalid`는 있으면 켜짐. 틀렸다는 판정은 합친다). 이 규칙은 모든 연결 층이 `dom/attr-merge.js` 하나로 쓴다. 한 요소를 맡은 여러 부위·여러 부품, 그리고 React prop·Vue 속성으로 작성자가 준 값에도 같다.
 - 같은 이벤트의 처리기는 모두 붙은 차례로 부른다. 처리기에 넘기는 `info`는 맡은 쪽마다 따로 계산한다.
 - 떼면 자기 몫만 빠진다. 자기가 적은 속성 가운데 남은 쪽이 아무도 적지 않는 것만 처음 값으로 되돌린다.
 
@@ -50,6 +50,7 @@ Cherrie 헤드리스는 세 겹이다. 코어(`core/`)는 부품마다 상태 �
 | `{ idref: "aria-controls" }` | 뿌리의 그 속성이 가리키는 id의 요소 |
 | `{ labels: true }` | `within` 부위(폼 조작부)의 이름표. 브라우저의 `labels`(`<label for>`, 감싼 `label`)를 그대로 쓴다 |
 | `{ opener: "data-cherrie-open" }` | 문서 어디서든 그 속성 값이 뿌리 id와 같은 요소 |
+| `{ closest: "[data-cherrie-part=field]" }` | 뿌리(자신 포함)에서 가장 가까운, 그 선택자에 맞는 조상. 태그·속성 조건만 쓴다 |
 | `{ part: true }` | `[data-cherrie-part="<부위 이름>"]`. 목록에 없으면 맨 끝에 있다고 본다 |
 | `{ attr, anywhere: true }` | 문서 어디서든 그 속성을 단 요소(토스트를 띄우는 단추). `owner`가 있으면 그 속성 값이 뿌리 id인 요소만 가져간다. 값이 없는 요소는 뿌리 하나만 가져간다: 요소가 든 `<dialog>`(모달이 아닌 채 열린 `<dialog open>`은 빼고) 안에 같은 `data-cherrie` 뿌리가 있으면 그것, 없으면 `<dialog>` 밖의 첫 뿌리 |
 | `{ sibling: "previous", notParts }` | 뿌리의 바로 앞 형제 요소(복사 단추의 복사할 글자). 앞 형제의 `data-cherrie-part`가 `notParts` 가운데 하나면(앞 단추가 만든 말풍선·알림 칸) 대상이 없다 |
@@ -122,7 +123,7 @@ interface Machine {
 - `idBase`는 코어가 짓는 이름(대화상자 쌓임 id, 메뉴·목록 상자 id, anchor 이름)의 접두다. 있으면 모듈 전역 번호 대신 `<idBase>-<이름>`으로 짓는다. 서버에서 그린 HTML과 수화한 것이 같은 이름이어야 하는 React 연결 층이 `useId()`로 지어 준다. 바닐라는 주지 않는다. CSS 이름에 들어가므로 영문자·숫자·`-`·`_`만 쓴다.
 - 연결 층은 뿌리의 이름이 바뀌면 `{ type: "$label", label }`을 보낸다. React는 제목이 그려진 뒤에야 이름을 알기 때문이다(서랍 쌓임의 「← 아래 단 제목」이 쓴다).
 - `shared(key, make)`는 연결 층 하나(바닐라 `start()` 한 번, React Provider 하나)가 나눠 주는 공유 저장소다. 부품끼리 나누는 기록은 모듈 전역이 아니라 여기에 둔다. 지금 쓰는 키는 서랍 쌓임 `"cherrie:drawer-stack"` 하나다. 주지 않으면 기계 하나만의 저장소를 쓴다.
-- `create`는 바깥을 건드리지 않는다. 공유 저장소 구독은 `connect()`에서 한다. 연결 층은 붙일 때(바닐라 mount, React `useEffect`) 부르고, 뗄 때 돌려받은 함수를 부른다. 그 함수는 여러 번 불러도 한 번만 돈다. 만들고 버린 기계(React StrictMode)는 아무것도 구독하지 않는다.
+- `create`는 바깥을 건드리지 않는다. 공유 저장소 구독은 `connect()`에서 한다. 연결 층은 붙일 때(바닐라 mount, React `useEffect`) 부르고, 뗄 때 돌려받은 함수를 부른다. 그 함수는 여러 번 불러도 한 번만 돈다. 만들고 버린 기계(React StrictMode)는 아무것도 구독하지 않는다. 명세가 `createMachine`에 `mount: true`를 주면 `connect()`가 사건 `{ type: "$mount" }`를 한 번 보낸다. 붙은 뒤에야 할 일(처음 `change` 알림, 타이머 시작)을 여기서 한다. 만들고 버린 기계는 받지 않는다(OtpInput·TagInput·FileUpload). 첫 그림은 서버와 브라우저에서 같아야 한다(수화). 그래서 기기 시계·시간대에 기대는 글자는 붙은 뒤에 쓴다. 날짜 부품(Calendar·DateInput·DateRangeInput)은 첫 그림의 오늘을 기기 시계의 UTC 날짜(`date.js`의 `firstToday`)로 잡고, `$mount`에서 기기 시간대의 오늘로 바꾸며 오늘 표시(`aria-current="date"`)를 켠다. 값·시작 달이 없으면 Tab이 닿는 날과 보이는 달도 그때 다시 잡는다(`calendar.js`의 `calLive`). DateTimeInput의 시간대 줄도 붙은 뒤에 채운다. 계약 변경(0.2 7단계 input)
 - 제어 값은 요청-승인이다. 연결 층이 `{ type: "$controlled", name, on: true }`로 「바깥이 이 값을 쥔다」고 알리면, 그 값을 바꾸는 사용자 조작(여는 단추, 닫기, Esc, 바깥 누르기, 고르기)은 상태도 효과도 바꾸지 않고 요청 `{ name, value }`만 쌓는다. 연결 층은 `takeRequests()`로 꺼내 `on<이름>Change(value)`를 부르고, 부모가 값을 바꾸면 `{ type: "$control", name, value }`로 보낸다. `$` 사건과 명세가 `facts`로 적은 사건(대화상자의 `native-close`, 메뉴 popover의 `toggle`)은 브라우저가 이미 한 일이라 관문을 지나지 않는다. 이때 연결 층이 부모에게 알리고, 부모가 받아들이지 않으면 부모 값으로 되돌린다. `ControlSpec.keep`이 있는 값(Combobox `value`·`open`)은 전이를 통째로 버리지 않고 그 값만 되돌린다(치는 글자는 남는다). `ControlSpec.normalize`는 바깥 값을 코어 꼴로 바꾼다(Combobox `value`의 `null`은 「값 없음」 `""`, 숫자는 글자).
 - `props()`·`children()`은 상태만 읽는다. 쌓임 자리처럼 바깥에서 온 값은 사건(`stack`)으로 상태에 담은 뒤 읽는다.
 - `destroy`는 여러 번 불러도 된다. 남은 연결도 끊는다.
@@ -156,16 +157,19 @@ interface PropBundle {
 
 ### 이벤트 이름
 
-코어는 표준 DOM 이벤트 이름으로만 낸다: `click`, `keydown`, `pointerdown`, `mousedown`, `mousemove`, `focusin`, `focusout`, `input`, `toggle`, `cancel`, `close`, `contextmenu`, `pointerenter`, `pointerleave`, `pointermove`, `pointerup`, `pointercancel`, `pointerover`.
+코어는 표준 DOM 이벤트 이름으로만 낸다: `click`, `keydown`, `pointerdown`, `mousedown`, `mousemove`, `focusin`, `focusout`, `input`, `toggle`, `cancel`, `close`, `contextmenu`, `pointerenter`, `pointerleave`, `pointermove`, `pointerup`, `pointercancel`, `pointerover`. 입력 부품이 `change`, `paste`, `submit`, `dragenter`·`dragover`·`dragleave`·`drop`, `compositionstart`·`compositionend`, 거품이 없는 `focus`·`blur`를 더 쓴다.
 
 | 표준 이름 | 바닐라 | React |
 | --- | --- | --- |
 | `click`, `keydown`, `pointerdown`, `mousedown`, `mousemove`, `contextmenu`, `pointermove`, `pointerup`, `pointercancel`, `pointerover` | 그대로 | `onClick`·`onContextMenu` 등 낙타 꼴 |
 | `focusin`, `focusout` | 그대로 | `onFocus`, `onBlur`(React는 이 둘을 focusin·focusout으로 위임한다) |
+| `focus`, `blur` | 그대로 | `onFocus`, `onBlur`. React는 자손에서 온 것을 걸러 그 요소 자신의 것만 넘긴다. 같은 부위가 `focusin`과 함께 내면 한 prop에서 차례로 부른다 |
 | `input` | 그대로 | `onChange` |
 | `toggle`(popover), `cancel`·`close`(dialog) | 그대로 | `onToggle`, `onCancel`, `onClose` |
+| `change` | 그대로 | 요소에 직접 단다. React의 `onChange`는 `input`이라 작성자의 `onChange`는 가로채지 않는다. VNode의 `change`는 React에서 달리지 않는다 |
+| `paste`, `submit`, `pointer*`, `drag*`·`drop`, `composition*` | 그대로 | `onPaste`, `onSubmit`, `onPointerUp` 등 낙타 꼴 |
 
-처리기는 `(event, info)`를 받는다. 코어는 `event`에서 `key`, `isComposing`, `detail`, `newState`, `clientX`, `clientY`, `pointerType`, `pointerId`, `button`, `timeStamp`, `shiftKey`·`ctrlKey`·`metaKey`·`altKey`, `defaultPrevented`, `preventDefault()`, `stopPropagation()`만 읽는다. 요소를 봐야 아는 사실은 연결 층이 모든 이벤트에 같은 방법으로 `info`에 채운다.
+처리기는 `(event, info)`를 받는다. 코어는 `event`에서 `key`, `isComposing`, `keyCode`, `button`, `detail`, `newState`, `clientX`, `clientY`, `pointerType`, `pointerId`, `timeStamp`, `shiftKey`·`ctrlKey`·`metaKey`·`altKey`, `defaultPrevented`, `preventDefault()`, `stopPropagation()`만 읽는다. 요소를 봐야 아는 사실은 연결 층이 모든 이벤트에 같은 방법으로 `info`에 채운다.
 
 | `info` | 뜻 |
 | --- | --- |
@@ -177,6 +181,12 @@ interface PropBundle {
 | `value` | 대상의 `value` |
 | `focusVisible` | 대상이 `:focus-visible`인가(키보드 초점). 호버 카드가 포인터 초점에는 열지 않는다 |
 | `inField` | 대상이 듣개 단 요소 안의 입력 칸(`input`·`textarea`·`select`·`contenteditable`·`data-no-drag`) 안인가. 하단 시트가 끌기를 시작하지 않는다 |
+| `checked` | 대상의 `checked`(체크 상자·라디오) |
+| `text` | `paste`의 붙여 넣은 글자 |
+| `files` | `change`의 대상 `files`(파일 칸), `drop`의 `dataTransfer.files` |
+| `noValidate` | `submit`을 누른 단추가 `formnovalidate`인가 |
+
+이 넷은 `dom/facts.js`의 `eventFacts`가 채운다. 바닐라와 요소를 그리는 연결 층이 같이 쓴다.
 | `targetItems` | 대상에서 올라가며 만난 모음 부위 항목의 열쇠(부위 이름 → 가장 가까운 항목의 `key`). 오른쪽 단추 메뉴의 대상 |
 
 `pointerenter`·`pointerleave`도 표준 이름으로 낸다(React `onPointerEnter`·`onPointerLeave`). 코어는 여기서 `pointerType`을 더 읽는다(손가락이면 호버 카드가 무시한다).
@@ -202,7 +212,7 @@ interface VNode { tag: string; key?: string; attrs?; style?; on?; children?: Arr
 
 - `key`가 없으면 그 부위의 요소(모음 부위면 전부).
 - 모음 부위에서 `key`는 항목 열쇠.
-- 모음이 아닌 부위에서 `key`는 그 부위가 그린 VNode 안 요소의 `id`(목록 상자 옵션).
+- 모음이 아닌 부위에서 `key`는 그 부위가 그린 VNode 안 요소의 `id`(목록 상자 옵션). `[`로 시작하면 그 부위 안에서 찾는 속성 선택자다(달력의 초점 받을 날 `[data-cherrie-part="day"][tabindex="0"]`). id를 달면 화면 낭독기·시험이 보는 이름이 바뀌는 요소에 쓴다.
 
 바닐라는 찾아 둔 요소와 만든 요소로 바꾼다. React는 부위 컴포넌트가 ref 콜백으로 등록한 요소로 바꾼다.
 
@@ -219,7 +229,8 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | `into-modal` | 바닐라 전용(실행기 `io.ownsDom`이 참일 때만). 열린 모달 안에 같은 `data-cherrie` 뿌리가 없으면 대상을 맨 위 모달 안으로 옮기고, 모달이 없으면 옮겨 둔 대상을 원래 자리로 돌린다. 모달 밖 popover는 맨 위 층에 있어도 눌리지 않기 때문이다. 맨 위 모달은 열린 차례(문서의 `beforetoggle` 사건으로 적은 차례)로 정한다. 옮긴 모달이 닫히면 대상을 다음 맨 위 모달이나 원래 자리로 옮기고, 떠 있었으면 다시 띄운다. 모달 안에 같은 뿌리가 따로 있으면 옮기지 않고 `handoff`를 그 뿌리의 기계에 보내고(`io.sendTo`), 보냈으면 `then`을 이 기계에 보낸다(토스트를 모달 안 영역에 넘기고 이쪽에서 거둔다). React·Vue 실행기는 아무것도 하지 않는다 |
 | `exit` | CSS 나가는 움직임의 `animationend`(없으면 600ms, 움직임 줄이기면 바로)를 기다렸다가 `then`을 코어에 보낸다 |
 | `place` | 바닐라 전용(실행기 `io.ownsDom`이 참일 때만). `target` 요소를 `container` 안 `before` 앞(없으면 끝)으로 옮긴다. 이미 그 자리면 두어 초점이 빠지지 않게 한다. 넘침 목록이 원본 항목을 줄과 상자 사이로 옮긴다. React·Vue 실행기는 아무것도 하지 않는다(작성자가 제어 값 `count`로 항목을 제자리에 그린다) |
-| `scroll-top`, `scroll-into-view` | 스크롤 맞추기. `scroll-top`에 `top`이 있으면 그 자리로(하단 시트가 맨 위에서 위로 끈 손가락만큼 본문을 민다) |
+| `scroll-top` | 담는 칸을 맨 위로. `top`이 있으면 그 자리로(하단 시트가 맨 위에서 위로 끈 손가락만큼 본문을 민다) |
+| `scroll-into-view` | 대상이 보이게 스크롤한다. `container`가 있으면 그 칸의 `scrollTop`만 맞추고(`block` 기본 `nearest`, `margin`만큼 띄운다), 없으면 브라우저 `scrollIntoView`에 맡긴다(움직임 줄이기면 바로). `block`은 `nearest`·`center`·`start`·`end` |
 | `pointer-capture` | `setPointerCapture(pointerId)`, `release`면 놓는다. 끄는 동안 포인터가 요소 밖으로 나가도 사건을 받는다 |
 | `position` | anchor positioning이 없는 브라우저에서만 기준 요소 아래(자리가 없으면 위)에 둔다 |
 | `announce` | 알림 칸의 글자를 비웠다가 30ms 뒤 다시 적는다(같은 문장도 다시 읽힌다. 옛 복사 단추와 같다) |
@@ -233,11 +244,17 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | `select-text` | `target`의 글자를 고른다(복사가 안 될 때 직접 복사하게) |
 | `read-text` | `target`의 지금 글자(입력 칸은 `value`, 그 밖은 `textContent`)를 읽어 `then`에 `text`로 더해 보낸다. 복사 단추가 누른 때의 값을 읽는다 |
 | `measure-into` | `target`의 자리(왼쪽·폭)를 재서 `into`에 CSS 변수(`vars.left`·`vars.width`)로 적는다. `reveal`이면 `into`를 가로로 스크롤해 `target`을 보인다 |
+| `validity` | 입력 칸의 `setCustomValidity(message)`. 폼 검사가 다른 부품이 건 오류를 알아본다 |
+| `replay` | 한 번 도는 움직임(오류 흔들림)을 다시 돌린다. `attr`를 지웠다가 다시 달고 `animationend`에 지운다. 움직임 줄이기면 달지 않는다 |
+| `select` | 입력 칸의 글자를 모두 고른다 |
+| `pick` | 요소를 누른다(숨긴 파일 칸의 고르기 창) |
+| `fill` | 사용자가 친 것처럼 칸에 글자를 넣는다(value를 바꾸고 `input`·`change`를 낸다). 묶음 부품(DateTimeInput)이 품은 다른 부품의 칸을 바꿀 때 |
 | `observe-resize` | `targets`의 크기가 바뀌거나 글꼴을 다 읽으면 `then`을 보낸다. 같은 `id`는 바꿔 단다 |
 | `watch-overflow` | 가로로 넘치는 칸에 앞·뒤로 더 있음을 `data-overflow-start`·`data-overflow-end`로 알린다(스크롤·크기 바뀜마다). 옛 `00-core.js`의 가로 넘침 표시 |
 | `fit` | `items`를 모두 보이고 `container`가 가로로 넘치면 뒤에서부터 숨긴다(앞 `keep`개는 남기고, `alongside[i-1]`도 같이). 넘치지 않으면 `reserve`를 숨긴다. 숨긴 수를 `{ ...then, count }`로 보낸다 |
 | `place-point` | 대상을 뷰포트의 한 점(또는 `at` 요소의 아래쪽)에 fixed 로 두고, 넘치면 점의 왼쪽·위로 뒤집어 `then`에 `{ flipX, flipY, x, y }`를 붙여 보낸다 |
 | `measure-fit` | 열린 대상의 상자를 재어 `then`에 `{ flip, shift }`(오른쪽으로 넘침, 위아래로 옮길 px)를 붙여 보낸다 |
+| `observe`, `unobserve` | 바깥 신호를 지켜본다. 지금은 `on: "media"`(대상이 든 창의 미디어 질의)만 있다. 붙이자마자, 그 뒤 바뀔 때마다 `{ ...then, matches }`를 보낸다. 같은 `id`는 바꿔 단다(Select 바닥 시트, 기간 칸의 두 달 달력) |
 | `listen`, `unlisten` | 대상이 든 문서·창에 이름 붙은 듣개를 단다. `outside`면 대상 밖에서 난 것만, `key`면 그 키(`mod`: Ctrl·⌘)만 받고, `prevent`면 기본 동작을 막고 `then`을 보낸다. 실행기를 없애면 모두 뗀다 |
 
 모르는 효과를 받으면 실행기는 오류를 던진다. 코어와 실행기의 판이 어긋났다는 뜻이기 때문이다.
@@ -251,6 +268,13 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 - 위험 확인은 뿌리(`<dialog>`)나 상자의 `role="alertdialog"`로 안다. 첫 초점은 `data-autofocus` → 취소 부위(`data-cherrie-part="cancel"`) → 상자 자체 순이다. 취소 부위가 없으면 어떤 단추에도 초점을 주지 않는다. 위험 단추의 클래스(`cherrie-btn--danger`)와 `data-cherrie-close`가 달렸는지, 단추의 자리는 읽지 않는다. 지금 스크립트는 그 클래스가 있는 `role="dialog"`도 위험 확인으로 보지만, 헤드리스에서는 `role="alertdialog"`를 달아야 한다.
 - 앱이 `showModal()`로 직접 열면 코어가 열림을 따라잡고 첫 초점 규칙, 쌓임, `cherrie-<이름>:open`을 같게 한다. 따라잡기 전에 온 Esc는 막지 않는다.
 - 서랍의 돌아가기 단추는 제목이 없으면(`aria-label`로 이름을 단 서랍) 머리, 그것도 없으면 상자 맨 앞에 둔다.
+
+### Field(폼 검사)·입력 부품의 오류 칸
+
+- 폼 검사(`field-validate`)는 클래스를 읽지 않는다. 오류 칸은 칸에서 가장 가까운 `[data-cherrie-part="field"]`의 맨 끝에 만들고, 없으면 칸 바로 뒤에 둔다(`GenerateSpec.each`와 `Placement.closest`). 흔들림(`replay`의 `data-shake`)은 칸에서 가장 가까운 `[data-cherrie-part="wrap"]`에, 없으면 칸에 건다(`replay`의 `closest`).
+- 오류 칸을 스스로 그리는 부품(DateInput·DateRangeInput·DateTimeInput·TimeInput·NumberInput·OtpInput·TagInput)은 뿌리에 값 없는 표지 `data-cherrie-error-owner`를 단다(`core/field-error.js`의 `ERROR_OWNER`). 폼 검사는 칸을 읽을 때 이 표지가 조상(자신 포함)에 있는지 본다(`ReadSpec.ancestor`). 표지 안의 칸이 `setCustomValidity`로 틀렸으면 그 부품이 문장을 보이므로, 폼 검사는 틀림 표시·초점·흔들림만 하고 오류 칸과 `aria-describedby`를 더하지 않는다. 필수 칸이 비어 틀렸으면 폼 검사가 오류 칸을 만든다. 부품 이름으로 가리지 않는다.
+- 칸은 `live` 모음 부위다. `submit`에서는 모든 칸을, 입력(`input`·`change`)에서는 바뀐 칸과 같은 `name`의 칸만 다시 읽는다(`PartSpec.live`의 `{ full: ["submit"], group: "name" }`). 코어는 일부만 받은 칸을 지금 목록에 열쇠로 얹는다.
+- `submit`은 폼에서 잡기 단계(`capture`)로 듣는다. 옛 스크립트는 `document`에서 들었다.
 
 ### Combobox(비동기)
 
@@ -294,6 +318,8 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계 float | 이벤트 `pointerenter`·`pointerleave`, `event.pointerType`, `info.focusVisible`. 이벤트 `pointermove`·`pointerup`·`pointercancel`, `event.pointerId`·`button`·`clientY`·`timeStamp`, `info.inField`·`relatedNone`. 효과 `listen-key`·`unlisten`·`clipboard`·`select-text`·`pointer-capture`, `show-popover`의 `raise`, `scroll-top`의 `top`, 바닐라 전용 `into-modal`·`place`(실행기 `io.ownsDom`). Dialog 기계의 `extend`(덧대는 부품의 상태·전이·속성·API·제어 값)와 Esc·막 누르기 닫기 요청의 `via`. 찾기 `{ attr, anywhere, owner }`·`{ sibling: "previous" }`. 떠 있는 층 공용 `core/float.js`(Menu·Combobox도 씀). 생성기가 명세를 `hover-card` → `hoverCard`처럼 낙타 꼴 이름으로 가져온다 | 직접 그리는 연결 층은 `onPointerEnter`·`onPointerLeave`·`onPointerMove`·`onPointerUp`·`onPointerCancel`을 잇고 `pointerType`·`pointerId`·`button`·`clientY`·`timeStamp`·`focusVisible`·`inField`·`relatedNone`을 채운다. 효과 실행기를 같은 판으로 올린다 |
 | 7단계 float 검토 | `info.popoverInside`. 효과 `read-text`, `into-modal`의 `handoff`·`then`(실행기 `io.sendTo`). 찾기 `{ sibling: "previous", notParts }` | 직접 그리는 연결 층은 `popoverInside`를 채운다. 바닐라 실행기에 `sendTo`를 넘긴다. 효과 실행기를 같은 판으로 올린다 |
 | 7단계 묶음 D | 효과 `measure`·`observe`·`unobserve`와 타입 `Measure`·`ScrollState` 추가. `ControlSpec.type`에 `"number"` 추가(Pagination `page`, Stepper `step`, OverflowList `count`) | 실행기를 이 판으로 올린다. 모르는 효과는 오류를 던진다 |
+| 7단계 input | 이벤트 이름 `change`·`paste`·`submit`·`pointer*`·`drag*`·`drop`·`composition*`, `NeutralEvent`의 `keyCode`·수정 키, `EventInfo`의 `checked`·`text`·`files`·`noValidate`·`selection`(paste 때 고른 구간, `dom/facts.js`), 효과 `validity`·`replay`·`select`·`pick`, 찾기 `closest`, `scroll-into-view`의 `block`과 `container` 생략(옛 `reveal` 효과와 `center`를 이 하나로 합침), `NeutralEvent.button`, `ControlSpec.type`의 `"number"`(값 없음은 `null`). F1(날짜): `Ref.key`의 속성 선택자(`[`로 시작), 효과 `fill`, 한 요소를 여럿이 맡을 때 `aria-invalid`·`data-invalid`는 한 쪽이라도 켜면 켜짐(모든 연결 층, `dom/attr-merge.js`. 부위끼리·부품끼리·작성자 속성과 코어 사이). F4(파일·폼): `ReadSpec.prop` 점 경로, `PartSpec.live`(`true`는 늘 전부, `{ full, group }`은 `full` 사건만 전부 읽고 나머지는 대상 항목과 같은 `group` 값의 항목만. `dom/live.js`)와 `EventInfo.items`, `PropBundle.capture`, `NeutralEvent.stopImmediatePropagation`, `GenerateSpec.each`·`Placement.closest`, `Machine.children(part, key)`, `emit` detail 의 Ref 배열, `replay`의 `closest`, `createMachine`의 `mount`와 사건 `$mount`, 오류 칸 주인 표지 `data-cherrie-error-owner`(`core/field-error.js` `ERROR_OWNER`, 「부품별 약속」). 검토 반영: 칸 글자 맞추기(`dom/settle.js`, 사건 `input`·`compositionend` 뒤), 제어 값 배열 견주기·바로잡은 값 한 번 요청·붙기 전 맞추기와 붙을 때 알림 한 번(`dom/instance.js`), `aria-invalid`와 짝 `data-invalid` 합치기, TagInput 제어 값은 보이는 모든 태그(틀린 것 포함), NumberInput 치는 중의 값은 초안(확정·단추·키에서만 요청), Slider `step` 옵션과 범위 칸 값 정리, 달력 오늘 표시와 DateTimeInput 시간대 이름은 붙은 뒤(`$mount`. 서버와 브라우저의 시각·시간대·로캘 자료가 달라 수화가 어긋나지 않게), `composing`은 `machine.js` | 연결 층은 새 이벤트를 프레임워크 꼴로 단다(React는 `change`를 요소에 직접). 효과 실행기는 새 효과를 한다. F4: 바닐라는 `capture` 이벤트를 잡기 단계로 달고 `each` 부위를 항목마다 만든다. React는 `capture`를 `on…Capture`로 단다(`each` 부위는 그리지 않는다) |
+| 7단계 input(React·Vue 견주기 F4) | 공급자 prop `defaultItems`(`{ 부위: 항목[] }`, `dom/instance.js`가 `MachineInit.items`로 넘긴다). React·Vue 연결 층이 `GenerateSpec.each` 부위를 항목 요소 바로 뒤에 그린다(조상 `closest` 자리에는 끼우지 못한다). Vue 연결 층도 `PropBundle.capture`를 `on…Capture`로 단다 | 코어가 목록을 그리는 부위의 처음 항목(Upload 의 처음 행)은 마크업 대신 `defaultItems`로 준다. 오류 칸을 묶음(`[data-cherrie-part=field]`) 끝에 두려면 칸을 묶음의 마지막 자식으로 둔다(바닐라와 같은 자리가 된다) |
 | 7단계 묶음 A(MultiSelect) | `ControlSpec.type`에 `"string[]"`(고른 값 배열). 배열 제어 값의 `get`은 같은 상태면 같은 배열을 돌려준다(=== 견주기). 생성기는 코어 명세를 붙는 이름의 낙타 꼴(`multi-select` → `multiSelect`)로 가져온다 | 없음. React 생성 부품은 `value?: readonly string[] \| null`, `onValueChange(value: readonly string[])` |
 | 7단계 묶음 A(Select) | 찾기 `{ labels: true }`, 효과 `set-prop`, 코어가 읽는 이벤트 칸 `altKey`·`ctrlKey`·`metaKey` 추가 | 바닐라는 `find.js`, 효과 실행기는 `set-prop` 하나. React 는 중립 이벤트에 수정 키 셋을 옮긴다. Vue 는 없음(DOM 이벤트를 그대로 넘긴다) |
 | 7단계(list-b) | 효과 `measure`·`observe-resize`·`fit`·`watch-overflow`, `ReadSpec.descendant` 추가(`set-prop`은 Select 줄의 것을 같이 쓴다). Toolbar·ToggleGroup 방향 옵션 `orientation`. 부품 ToggleButton·ToggleGroup·SegmentedControl·Toolbar | 직접 그리는 연결 층의 효과 실행기는 새 효과 넷을 처리한다(바닐라·React·Vue는 공용 `dom/effects.js`) |
@@ -312,14 +338,17 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계 묶음 A(검토: 연결 층의 자기 쓰기) | 바뀌지 않음 | DOM 연결 층 `dom/own-write.js`: 효과 `set-prop`·속성 적용이 쓰는 값은 「연결 층의 쓰기」로 표시한다. 바닐라 값 가로채기는 앱이 쓴 값만 다시 읽는다. React·Vue 의 다시 읽기는 코어가 set-prop 으로 쓴 값을 부모가 되돌렸을 때만 한다(코어에만 있는 항목, 예: Combobox 가 만든 항목을 지우지 않는다) |
 | 7단계 묶음 A(검토: 공개 타입의 any) | 바뀌지 않음 | 생성 React 타입: 명령형 API 이름을 코어 명세에서 읽어(`apiMethods`) `useApi()`·`apiRef` 를 부품마다 정확한 꼴로, `Headless` 는 `HeadlessComponent`, on<사건> 은 `(...args: never[]) => void`. 도우미 타입 `ApiOf<typeof 부품>`. 인자·돌려주는 값은 코어가 타입을 적지 않아 `unknown` |
 | 7단계 float 병합 | list-b 의 효과 `measure`(자리를 `into`의 CSS 변수로 적는다)를 `measure-into`로 이름을 바꿨다. `measure`는 묶음 D 꼴(재어 `boxes`로 돌려준다) 하나만 뜻한다. `observe`는 D 꼴(`scroll`·`resize`·`media`) 하나로 합쳤고, `unlisten`은 `listen-key`와 `listen` 둘 다 뗀다 | 직접 그리는 연결 층의 효과 실행기는 `measure-into`를 새 이름으로 받는다 |
+| 7단계 input(#107 병합: 한 벌로) | 묶음 A와 같은 일을 하던 것을 하나로 합쳤다. 미디어 지켜보기는 효과 `observe`(`on: "media"`)·`unobserve` 하나(`media`·`cancel-media`를 뗐다). 안쪽 요소에서 읽기는 `ReadSpec.descendant` 하나(`child`를 뗐다). 사건이 난 항목은 `EventInfo.targetItems` 하나(`targetKey`를 뗐다. 폼 검사는 `targetItems.control`). 제어 값 견주기는 `values.js`의 `sameValue`(배열은 칸마다) 하나(`intern`을 뗐다. 배열 `get`이 같은 객체를 돌려줄 필요가 없다). `ControlSpec.nullable`은 「알리는 값이 null 일 수 있다」 하나(NumberInput `value`는 `nullable: true`, Slider는 달지 않는다). `ControlSpec.type`은 `"boolean" \| "string" \| "number" \| "string[]"`(TagInput `value`는 `"string[]"`) | DOM 연결 층: 칸 글자 맞추기(`dom/settle.js`)의 쓰기도 연결 층의 쓰기(`asOwnWrite`)로 표시해 바닐라 값 가로채기가 다시 읽지 않는다. React 생성 타입: NumberInput `value?: number \| null`·`onValueChange(value: number \| null)`, Slider `onValueChange(value: number)`, TagInput `value?: readonly string[] \| null` |
 
 ## 요소를 그리는 연결 층(React·Vue)
 
 React(`react/index.js`)와 Vue(`vue/index.js`, 증명판)는 `createComponent(spec, { decorate })` 하나로 공급자 컴포넌트와 부위 컴포넌트(부위 이름의 낙타 대문자: `<Dialog.Root>`, `<Combobox.SourceOption>`)를 만든다. 부품 이름으로 갈라지는 코드는 없다. 프레임워크와 무관한 일은 `dom/instance.js`가 한다.
 
 - 부위 등록: 부위 컴포넌트가 ref로 요소를 등록하고, 인스턴스가 `Ref`를 요소로 바꿔 효과 실행기에 넘긴다. 모음 부위는 문서 순서로 정렬한다. 그리지 않은 부위가 찾기에 「뿌리 자신」을 두면 뿌리로 본다(상자가 없는 대화상자).
+- 붙을 때(connect): 문서에서 `$items`·`$label`을 읽고, 제어 값·기본값을 맞춘 뒤 기계를 붙인다(`$mount`). 붙을 때의 알림(TagInput의 처음 `change`)이 맞춘 값을 싣고, 맞추며 낸 알림 가운데 붙을 때 같은 이름으로 다시 나가는 것은 버린다(알림은 한 번). 계약 변경(0.2 7단계 input)
 - 그린 뒤 맞추기: `$items`·`$label`을 보내고, 제어 값을 맞추고, 효과를 실행한 뒤 옵션을 문서에서 읽어 `$options`를 보낸다. 옵션을 효과 뒤에 읽는 까닭은 `<dialog>`의 `open`처럼 효과가 바꾸는 브라우저 상태가 옵션의 원천이기 때문이다.
-- 제어 값(요청-승인): 처음 붙을 때 `<이름>`(없으면 `default<이름>`)으로 맞추고 알리지 않는다. prop이 있으면 제어 모드다. 사용자 조작은 `on<이름>Change` 요청만 내고, 부모가 prop을 바꾸기 전에는 여닫기 효과(움직임, `showModal`·`close`)가 없다(Radix와 같다). 부모가 바꾼 값은 `on<이름>Change`로 되울리지 않는다. 닫히는 중에 부모가 다시 열면 닫힘이 끝난 뒤 연다. 값은 `normalize`를 거쳐 견준다. 브라우저가 먼저 바꾼 값(메뉴 popover, `<dialog>`를 앱이 직접 `close()`)은 알린 뒤 부모 값으로 되돌린다. 그래서 제어하는 메뉴를 부모가 거부하면 popover가 한 틀 보였다가 닫힐 수 있다. prop이 없으면(비제어) 코어가 바꾼 값을 `on<이름>Change`로 알린다.
+- 제어 값(요청-승인): 처음 붙을 때 `<이름>`(없으면 `default<이름>`)으로 맞추고 알리지 않는다. prop이 있으면 제어 모드다. 사용자 조작은 `on<이름>Change` 요청만 내고, 부모가 prop을 바꾸기 전에는 여닫기 효과(움직임, `showModal`·`close`)가 없다(Radix와 같다). 부모가 바꾼 값은 `on<이름>Change`로 되울리지 않는다. 닫히는 중에 부모가 다시 열면 닫힘이 끝난 뒤 연다. 제어 값 견주기는 한 규칙이다. (1) 값은 `normalize`를 거쳐 `core/values.js`의 `sameValue`로 견준다. 배열은 칸마다, 그 밖은 `Object.is`라 부모가 그릴 때마다 새 배열을 줘도 같은 값이다. (2) 코어의 `get`은 부모가 준 값과 뜻이 같으면 그 값을 그대로 돌려준다(`askedOr`. MultiSelect `value`·TreeList `expanded`는 차례가 다르거나 없는 값이 섞여도 같다). (3) 그래도 다르면 코어가 받은 값을 바로잡은 것이다(범위 밖, step 어긋남, 시작 > 끝). 바로잡은 값을 `on<이름>Change`로 한 번 요청하고, 부모가 거부해 같은 값을 다시 주면 다시 요청하지 않고 바로잡은 상태로 머문다. 한 번에 같은 이름의 알림이 둘 나가도 `on<사건>` 처리기는 알림마다 한 번 불린다. 브라우저가 먼저 바꾼 값(메뉴 popover, `<dialog>`를 앱이 직접 `close()`)은 알린 뒤 부모 값으로 되돌린다. 그래서 제어하는 메뉴를 부모가 거부하면 popover가 한 틀 보였다가 닫힐 수 있다. prop이 없으면(비제어) 코어가 바꾼 값을 `on<이름>Change`로 알린다.
+- 칸 글자 맞추기(`dom/settle.js`): 브라우저가 칸 글자를 바꾸는 사건(`input`·`compositionend`)의 처리기가 끝나면, 칸의 `value`를 코어 묶음의 `value`로 맞춘다. 코어가 친 글자를 걸러 상태가 그대로여도(숫자 칸의 「a」) 걸러진 글자가 칸에 남지 않는다. 한글 조합 중(`isComposing`, Safari는 `keyCode` 229)에는 건드리지 않고 `compositionend`에서 맞춘다. 코어는 거른 글자를 상태에 두기만 하고 효과를 내지 않는다. 바닐라와 Vue가 쓰고, React는 제어 칸을 스스로 되돌린다. 계약 변경(0.2 7단계 input)
 - 뿌리가 없을 때: 조건부로 그리거나 Suspense 뒤에 있어 뿌리가 아직 없어도 제어 값과 요청은 맞춘다. 효과는 기다렸다가 뿌리가 붙을 때 실행한다. 끝을 알리는 효과(`then`이 있는 `exit`·`timer`)는 바로 실행해 닫는 중에 뿌리가 사라져도 닫힘으로 끝나게 한다.
 - 작성자 속성: 부위 컴포넌트에 준 속성은 요소에 그대로 간다. 코어가 읽는 속성(모음 항목의 `read`, 그 부위를 가리키는 `options`의 속성: 메뉴 항목의 `role`·`aria-checked`·`aria-disabled`, 상자의 `role` 등)을 작성자가 주면 그것이 원천이고 코어 묶음이 덮지 않는다. 그래서 체크 항목은 앱 상태로 `aria-checked`를 쥐고 `onSelect`로 바꾼다. 그 밖의 속성은 코어 묶음이 이긴다. 같은 이름의 처리기는 작성자 것이 먼저 불리고, `preventDefault()`하면 코어 처리기를 부르지 않는다. 요소에 직접 다는 `toggle`·`cancel`·`close`(`onCancel` 등)도 같다.
 - 연결 속성: `find`가 `idref`인 부위(대화상자 `title`, 메뉴 `content`)는 id가 없으면 `<idBase>-<부위>`를 받고, 뿌리는 그 id를 가리키는 속성(`aria-labelledby`, `aria-controls`)을 받는다. 작성자가 같은 속성을 주면 작성자 것이 이긴다. 서버 그리기에는 붙지 않고 붙은 뒤에 단다.
@@ -331,7 +360,7 @@ React(`react/index.js`)와 Vue(`vue/index.js`, 증명판)는 `createComponent(sp
 - Vue 템플릿: 공급자는 속성을 선언하지 않으므로 연결 층이 명세 자료로 읽는다. 케밥 이름(`default-open`)은 낙타 이름으로도 찾고, 참·거짓인 이름(제어 값 `type: "boolean"`과 그 `default`, 참·거짓 옵션)의 값 없는 속성(`defaultOpen`)은 참으로 읽는다. `v-model:open`과 `@update:open`을 함께 쓰면 둘 다 부른다.
 - 붙기·떼기: 만들 때는 부작용이 없고, 붙을 때(`useLayoutEffect`, Vue `onMounted`) `connect()`, 뗄 때 끊고 기계를 없앤다. StrictMode가 붙였다 떼었다 다시 붙이면 새 기계를 만든다.
 - 서버 그리기: `renderToString`은 처음 상태(닫힘, 빈 목록 상자)를 그린다. 처음 `open`·`value`, 문서에서 읽는 항목·옵션은 수화한 뒤에 붙는다. id·anchor 이름은 `idBase`로 지어 서버와 같다.
-- 이름 바꾸기: React는 표준 이벤트 이름을 `onClick`·`onKeyDown`…으로, `focusin`·`focusout`을 `onFocus`·`onBlur`로, `input`을 `onChange`로 바꾼다. React 18이 위임하지 않는 `toggle`·`cancel`·`close`는 요소에 직접 단다. `popovertarget`은 React 19에서 `popoverTarget`, 18에서 소문자 그대로 넘긴다. Vue는 모든 이벤트를 요소에 직접 달므로 `on<이름>` 그대로다.
+- 이름 바꾸기: React는 표준 이벤트 이름을 `onClick`·`onKeyDown`…으로, `focusin`·`focusout`을 `onFocus`·`onBlur`로, `input`을 `onChange`로 바꾼다. 거품이 없는 `focus`·`blur`도 `onFocus`·`onBlur`로 받되 그 요소 자신의 것만 넘긴다. React 18이 위임하지 않는 `toggle`·`cancel`·`close`는 요소에 직접 단다. `popovertarget`은 React 19에서 `popoverTarget`, 18에서 소문자 그대로 넘긴다. Vue는 모든 이벤트를 요소에 직접 달므로 `on<이름>` 그대로다.
 - 디자인 묶음: `decorate({ component, part, tag, attrs })`가 `{ className, html, attrs }`를 돌려주면 VNode에 클래스와 아이콘 그림을 단다(`src/design/decorate.js`의 `describe`). React는 같은 `html`이면 같은 `{ __html }` 객체를 넘긴다. React 19는 객체가 바뀌면 글자가 같아도 안쪽 노드를 갈아 끼워, 누르는 도중 다시 그리면 click이 나지 않는다. 스타일 입힌 부품(`src/react`·`src/vue`)은 부위 대응표(`src/partmap`)에서 생성기가 만든다. 생성 부품의 부위 이름은 대응표의 `name`(Radix·Base UI 관례: `<Dialog.Trigger>`·`<Dialog.Content>`·`<Menu.Item>`)이고, 헤드리스 연결 층의 부위 이름은 코어 부위 이름(`<Dialog.Opener>`·`<Dialog.Panel>`) 그대로다.
 - 중첩 부품: 코어가 낸 VNode 안의 요소에 `data-cherrie="<이름>"`이 있고 그 이름이 명세의 `nested`에 있으면, 연결 층은 VNode 내용을 그린 부위 요소 안에서 그 부품을 바닐라 연결 층과 같은 규칙으로 붙인다(`dom/nested.js`가 바닐라 `start`를 그 요소 안으로 좁혀 돌린다). 요소가 생기면 붙고, 다시 그려도 유지되고(지켜보며 항목·옵션을 다시 읽는다), 사라지거나 부위가 떨어지면 뗀다. 공유 저장소는 공급자의 것을 같이 쓰고, 중첩 부품이 만들어 넣는 요소의 디자인은 `createComponent`의 `decorateElement`(바닐라 꼴 갈고리)가 적는다. 부품 이름으로 가르지 않는다. 바닐라는 문서 전체를 지켜보므로 `nested`를 읽지 않고도 같은 요소에 같은 부품이 붙는다(Toolbar 더보기 단추의 Menu).
 

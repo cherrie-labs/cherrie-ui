@@ -1,13 +1,14 @@
 // React 시범 쪽 묶기. esbuild 로 tools/react/.build/ 에 낸다. 저장소 루트에는 의존성을 두지 않는다.
 //   npm ci --prefix tools/react && npm ci --prefix tools/react/r18   (처음 한 번)
 //   node tools/react/build.mjs
-// 낸 것: styled.js·styled-18.js(브라우저, React 19·18), ssr.mjs·ssr-18.mjs(node), tailwind.js·tailwind.css, controlled·edge(-18).js, vue-dialog.js, demo-icons.json,
+// 낸 것: styled.js·styled-18.js(브라우저, React 19·18), ssr.mjs·ssr-18.mjs(node), tailwind.js·tailwind.css, controlled·edge(-18).js·edge-input(-18).js, vue-dialog.js, demo-icons.json,
 //        static-react(-18).mjs·static-vue.mjs(코어 없는 부품의 서버 그리기, node)
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { INPUT_DEMO_ICONS } from '../headless/input/registry.mjs';
 
 export const here = path.dirname(fileURLToPath(import.meta.url));
 export const root = path.resolve(here, '../..');
@@ -38,6 +39,7 @@ export async function build() {
   names.push('image', 'arrow-u-up-left', 'arrow-u-up-right');
   // 7단계 묶음 B(float) 시범 쪽
   names.push('funnel', 'sparkle', 'warning', 'wifi-slash', 'info', 'check-circle', 'plus', 'magnifying-glass', 'question', 'export');
+  names.push(...INPUT_DEMO_ICONS.filter(n => !names.includes(n))); // 입력 부품 묶음(0.2 7단계 input)의 쪽이 쓰는 아이콘
   const icons = {};
   for (const n of names) {
     icons[n] = {};
@@ -71,6 +73,8 @@ export async function build() {
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/controlled.jsx')], outfile: path.join(OUT, 'controlled-18.js'), format: 'esm', plugins: [r18] }),
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/edge.jsx')], outfile: path.join(OUT, 'edge.js'), format: 'esm', plugins: [r19] }),
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/edge.jsx')], outfile: path.join(OUT, 'edge-18.js'), format: 'esm', plugins: [r18] }),
+    esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/edge-input.jsx')], outfile: path.join(OUT, 'edge-input.js'), format: 'esm', plugins: [r19] }),
+    esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/edge-input.jsx')], outfile: path.join(OUT, 'edge-input-18.js'), format: 'esm', plugins: [r18] }),
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/vue-dialog.js')], outfile: path.join(OUT, 'vue-dialog.js'), format: 'esm', plugins: [r19],
       define: { ...common.define, __VUE_OPTIONS_API__: 'false', __VUE_PROD_DEVTOOLS__: 'false', __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false' } }),
     // Vue 템플릿 꼴: 문자열 템플릿을 런타임에 컴파일하므로 컴파일러가 든 판을 쓴다

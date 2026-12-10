@@ -13,6 +13,9 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { launchBrowser } from '../capture/browser.mjs';
 import { harness, SCENARIOS } from '../headless/scenarios.mjs';
+import { INPUT_REACT } from '../headless/input/registry.mjs';
+import { auditInput } from './audit-input.mjs';
+import { checkEdgeInput } from './edge-input.mjs';
 import { build, OUT } from './build.mjs';
 import { createServer } from './serve.mjs';
 
@@ -43,6 +46,8 @@ if (!pickArg || pickArg.includes('Toolbar')) REACT_SCENARIOS.push(['Toolbar', SC
 if (!pickArg || pickArg.includes('Select')) REACT_SCENARIOS.push(['SelectSheet', SCENARIOS.SelectSheet]);
 // 7단계 묶음 B(float)
 for (const n of ['Popover', 'Tooltip', 'Banner', 'InlineConfirm', 'HoverCard', 'Toast', 'CopyButton', 'BottomSheet', 'OverflowList']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
+// 입력 부품 묶음(0.2 7단계 input)
+for (const n of INPUT_REACT) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
 
 /** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 원인을 확인하기 전에는 아무것도 적지 않는다(눈으로 같아도 허용으로 덮지 않는다) */
 const SHOT_ALLOW = {};
@@ -144,10 +149,71 @@ try {
     }
   }
 
+  /* 2-1. 시간대·로캘이 다른 SSR 수화: 서버(이 Node)는 UTC, 브라우저는 UTC+14·en-US 로 띄운다.
+     같은 시간대의 개발 기기에서는 서버 그림과 브라우저 첫 그림이 같아 시각·시간대 의존 글자(오늘, 시간대 이름)가 숨는다.
+     그런 글자는 붙은 뒤($mount)에 채워야 수화가 어긋나지 않는다 */
+  if (want('compare') || want('ssr-tz')) {
+    const tz0 = process.env.TZ;
+    process.env.TZ = 'UTC';
+    const ctx = await browser.newContext({ timezoneId: 'Pacific/Kiritimati', locale: 'en-US' });
+    try {
+      // 같은 쪽을 다른 보기로 여는 장면(SelectSheet 는 Select 쪽)은 그 쪽 하나로 센다
+      for (const component of new Set(REACT_SCENARIOS.map(([n]) => n.replace(/Sheet$/, '')))) {
+        const page = await ctx.newPage();
+        const errs = [];
+        page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+        page.on('pageerror', e => errs.push(String(e)));
+        await page.goto(`${base}/components/${component}/react.html?ssr`);
+        await page.waitForSelector('html[data-react-ready]');
+        await page.waitForTimeout(200);
+        await page.close();
+        if (errs.length) fail(`${component}: 서버 UTC·브라우저 UTC+14 en-US 수화에서 콘솔 오류 ${errs.length}개\n      ${errs[0].split('\n').filter(l => /^\s*[+-] /.test(l)).concat(errs[0].split('\n')[0]).slice(0, 8).join('\n      ')}`);
+        else pass(`${component}: 서버와 브라우저의 시간대·로캘이 달라도 SSR 수화에 콘솔 오류 0개`);
+      }
+    } finally {
+      await ctx.close();
+      if (tz0 === undefined) delete process.env.TZ; else process.env.TZ = tz0;
+    }
+  }
+
   /* 3. 390px 어두운 테마 캡처 */
   for (const [component, scenario] of want('compare') ? REACT_SCENARIOS : []) {
     const r = await compare(component, shotOnly(scenario), { after: `/components/${component.replace(/Sheet$/, '')}/react.html`, ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: '-390-dark' });
     report(`${component} — 390px 어두운 테마`, r);
+  }
+
+  /* 3-1. 입력 부품 묶음(0.2 7단계 input): 견주기가 동어반복이 아닌가(손으로 적은 대응표 클래스, 설명 못 하는 클래스, 양성 대조) */
+  if (want('audit') || want('compare')) {
+    const list = INPUT_REACT.filter(n => !pickArg || pickArg.includes(n));
+    if (list.length) await auditInput({ open, components: list, fail, pass });
+  }
+
+  /* 3-2. 입력 부품 묶음: StrictMode 로 붙였다 떼었다 다시 붙여도 붙을 때의 바깥 알림(처음 change 등)이 한 번만 나간다 */
+  if (want('compare') || want('strict-emit')) {
+    const list = INPUT_REACT.filter(n => !pickArg || pickArg.includes(n));
+    const sent = async (component, q) => {
+      const page = await browser.newPage();
+      // 문서에 보내는 cherrie-<부품>:<사건> 을 모두 적는다(사건 이름을 몰라도 세도록 dispatchEvent 를 감싼다)
+      await page.addInitScript(() => {
+        window.__sent = [];
+        const orig = EventTarget.prototype.dispatchEvent;
+        EventTarget.prototype.dispatchEvent = function (e) {
+          if (/^cherrie-[a-z-]+:/.test(e.type)) window.__sent.push(`${e.type} ${JSON.stringify(e.detail ?? null)}`);
+          return orig.call(this, e);
+        };
+      });
+      await page.goto(`${base}/components/${component}/react.html${q}`);
+      await page.waitForSelector('html[data-react-ready]');
+      await page.waitForTimeout(300);
+      const out = await page.evaluate(() => window.__sent);
+      await page.close();
+      return out;
+    };
+    for (const component of list) {
+      const once = await sent(component, ''), strict = await sent(component, '?strict');
+      if (JSON.stringify(strict) === JSON.stringify(once)) pass(`${component}: StrictMode 에서도 붙을 때의 알림이 한 번(${once.length}개)`);
+      else fail(`${component}: StrictMode 의 붙을 때 알림 ${strict.length}개, 보통 ${once.length}개\n      보통 ${JSON.stringify(once)}\n      Strict ${JSON.stringify(strict)}`);
+    }
   }
 
   /* 5. 제어·비제어 값, 여러 루트(공유 저장소 경계), StrictMode. React 19·18 */
@@ -371,6 +437,9 @@ try {
     const back = await el('bn-b', e => { const b = e.querySelector('[data-cherrie-part="back"]'); return b && [b.parentElement.tagName, b.getAttribute('aria-label')]; });
     check(!!back, `머리 없는 둘째 단 서랍에 돌아가기 단추(${back})`);
     await page.keyboard.press('Escape'); await w(450); await page.keyboard.press('Escape'); await w(450);
+    // aria-invalid 합치기: 작성자 "true" 는 코어 "false" 에 덮이지 않는다. 표시 없는 칸은 코어 값 "false"(양성 대조)
+    const invA = await el('inv-author', e => e.getAttribute('aria-invalid')), invC = await el('inv-core', e => e.getAttribute('aria-invalid'));
+    check(invA === 'true' && invC === 'false', `aria-invalid: 작성자 true 는 남고(${invA}), 표시 없으면 코어 값(${invC})`);
 
     // 폼 안의 Select: 필수 칸을 비운 채 제출하면 트리거로 초점, optgroup 사이 항목은 원본 차례, reset 이면 트리거 글자가 처음 값으로
     const fsText = () => el('fs-sel-trigger', e => e.textContent.trim());
@@ -391,6 +460,12 @@ try {
     t.log.filter(l => /^(ERR|CE|UNCAUGHT)/.test(l)).forEach(l => fail(`경계(React ${v}): ${l}`));
     await page.close();
     console.log(`${results.every(Boolean) && !errors.length ? 'PASS' : 'FAIL'}: 경계 장면(React ${v}) — 확인 ${results.length}개`);
+  }
+  // 입력 부품의 제어 값 경계(0.2 7단계 input): 같은 값의 $control 은 같은 상태, 알림은 사건마다 한 번, 바로잡은 값은 한 번 요청
+  for (const [v, q] of want('edge') ? (quick ? [['19', '']] : [['19', ''], ['18', '?react=18']]) : []) {
+    const r = await checkEdgeInput(open, v, q);
+    r.problems.forEach(p => fail(p));
+    console.log(`${r.problems.length ? 'FAIL' : 'PASS'}: 입력 부품 제어 값 경계(React ${v}) — 확인 ${r.results.length}개`);
   }
 
   /* 6. Vue 증명: Vue 연결 층 + Vue 틀로 만든 Dialog. 미리보기의 눌러 보는 두 예만 옮겼으므로(정적 「열린 모양」 예는 없다) 캡처는 견주지 않고 동작만 견준다 */
@@ -416,6 +491,8 @@ try {
     vcheck(await vopen('v-model') === false && await vp.textContent('#v-model-state') === 'false', 'v-model:open — 닫기 → false → 닫힘');
     const vlog = await vp.evaluate(() => window.T.log.slice());
     vcheck(JSON.stringify(vlog) === '["model:true","model:false"]', `v-model 알림은 요청마다 한 번(${vlog})`);
+    const vinv = await vp.evaluate(() => ['v-inv-author', 'v-inv-core'].map(i => document.getElementById(i)?.getAttribute('aria-invalid')));
+    vcheck(vinv[0] === 'true' && vinv[1] === 'false', `aria-invalid: 작성자 true 는 코어 false 에 덮이지 않고, 표시 없으면 코어 값(${vinv})`);
     verr.forEach(e => fail(`Vue 템플릿 콘솔: ${e}`));
     await vp.close();
     console.log(`Vue 템플릿 꼴: 확인 ${vchecks.length}개 — ${vchecks.join(' / ')}`);
