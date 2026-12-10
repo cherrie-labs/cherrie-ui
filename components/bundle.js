@@ -8346,7 +8346,7 @@ window.Cherrie = Cherrie;
 /* ── filter-bar.js ── */
 /* FilterBar — 좁은 폭에서 거르기 묶음을 「필터 N」 단추 뒤 BottomSheet 로 접는다.
    마크업: <div class="cherrie-filter-bar" data-cherrie="filter-bar" [data-sheet="시트 id"]> … <div class="cherrie-filter-bar__group" data-narrow="sheet"> … </div> … </div>
-   단추(.cherrie-filter-bar__sheet-toggle)가 없으면 스크립트가 검색 칸 뒤에 만든다. 단추는 CSS 가 바 600px 미만에서만 보인다.
+   단추(.cherrie-filter-bar__sheet-toggle)가 없으면 스크립트가 검색 칸 뒤에 만든다. 단추는 CSS 가 바 640px 미만에서만 보인다.
    단추를 누르면 data-narrow="sheet" 묶음 노드를 시트 본문으로 옮기고, 시트가 닫히면 원래 자리로 되돌린다.
    노드를 옮기므로 묶음 안의 요소에 붙은 이벤트와 상태가 그대로 남는다. 바깥 조상에 위임한 이벤트는 시트 안에서 받지 못한다. */
 (() => {

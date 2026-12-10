@@ -2237,7 +2237,7 @@ textarea.cherrie-input { height: auto; min-height: 96px; padding: var(--cherrie-
 /* ── filter-bar.css ── */
 /* FilterBar — 목록·표 위의 도구 한 줄. 성격이 다른 것은 간격으로 가른다:
    찾기·거르기 묶음(안쪽 4~8) ←16→ 다음 묶음 … 동작 묶음은 오른쪽 끝.
-   좁은 폭(바 600px 미만)에서는 data-narrow="sheet" 묶음을 「필터 N」 단추 뒤 BottomSheet 로 접는다(filter-bar.js) */
+   좁은 폭(바 640px 미만)에서는 data-narrow="sheet" 묶음을 「필터 N」 단추 뒤 BottomSheet 로 접는다(filter-bar.js) */
 .cherrie-filter-bar { container: cherrie-filter-bar / inline-size; display: flex; align-items: center; flex-wrap: wrap; gap: var(--cherrie-space-8) var(--cherrie-space-16); flex: 1 1 auto; min-width: 0; }
 .cherrie-filter-bar__group { display: flex; align-items: center; flex-wrap: wrap; gap: var(--cherrie-space-4); min-width: 0; }
 .cherrie-filter-bar__label { margin-right: var(--cherrie-space-4); font: var(--cherrie-type-caption); color: var(--cherrie-text-3); }
@@ -2281,8 +2281,8 @@ textarea.cherrie-input { height: auto; min-height: 96px; padding: var(--cherrie-
 @media (max-width: 639.98px) {
   .cherrie-filter-bar { column-gap: var(--cherrie-space-8); }
 }
-/* 좁은 폭(바 600px 미만): 첫 줄에 [검색 칸][필터 N][동작]만 남긴다. 접지 않은 묶음은 그다음 줄부터 이어진다 */
-@container cherrie-filter-bar (max-width: 599.98px) {
+/* 좁은 폭(바 640px 미만): 첫 줄에 [검색 칸][필터 N][동작]만 남긴다. 접지 않은 묶음은 그다음 줄부터 이어진다 */
+@container cherrie-filter-bar (max-width: 639.98px) {
   .cherrie-filter-bar__search { flex: 1 1 120px; min-width: 0; }
   /* 휴대폰에서 16px 아래 글자의 입력 칸은 초점이 가면 화면이 확대된다. 검색 칸만 본문 크기로 둔다 */
   .cherrie-filter-bar__search .cherrie-input { font-size: var(--cherrie-type-body-size); }

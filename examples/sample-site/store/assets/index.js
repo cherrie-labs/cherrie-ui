@@ -41,7 +41,7 @@ App.boot((data, view) => {
 
   /* 도구 줄(FilterBar) 한 줄: 왼쪽 「상품 N개」, 오른쪽 「가격」 팝오버 단추·「품절 빼기」·정렬. 모두 control-sm(32px)이다.
      분류는 상단 메뉴(좁은 폭은 분류 줄)가 맡으므로 칩 줄을 두지 않는다. 가격 슬라이더는 팝오버 안에 둔다.
-     가격·재고 묶음은 data-narrow="sheet" 라 바가 600px 보다 좁으면 「필터 N」 시트로 접힌다. 정렬은 접지 않는다.
+     가격·재고 묶음은 data-narrow="sheet" 라 바가 640px 보다 좁으면 「필터 N」 시트로 접힌다. 정렬은 접지 않는다.
      N 은 처음 값과 다른 거르기 수라서, 가격·재고는 거르지 않는 값(맨 끝·체크 안 함)을 처음 값으로 그리고 지금 상태는 아래에서 넣는다 */
   const CARET = '<i class="cherrie-icon" data-icon="caret-down" aria-hidden="true"></i>';
   const priceGroup = `<div class="cherrie-popover-anchor"><button type="button" class="cherrie-btn cherrie-btn--secondary app-price-btn" data-cherrie="popover" aria-controls="price-pop"><span id="price-label">가격</span>${CARET}</button><div class="cherrie-popover" id="price-pop" aria-labelledby="price-pop-t"><h2 class="cherrie-popover__title" id="price-pop-t">가격 상한</h2><div class="cherrie-popover__body"><div class="cherrie-slider app-price-slider" data-cherrie="slider" data-unit="원" data-format="comma"><div class="cherrie-slider__head"><label class="cherrie-slider__label" for="price">이 값 이하</label><output class="cherrie-slider__value" for="price" aria-live="polite">${F.number(PMAX)}원</output></div><input class="cherrie-slider__input" id="price" type="range" min="${PMIN}" max="${PMAX}" step="${PSTEP}" value="${PMAX}"><div class="cherrie-slider__scale"><span>${F.number(PMIN)}원</span><span>${F.number(PMAX)}원</span></div></div></div></div></div>`;

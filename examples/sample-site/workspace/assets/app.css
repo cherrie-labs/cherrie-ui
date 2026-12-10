@@ -102,7 +102,7 @@
   /* 「담당자 없음」은 짧은 값이라 꺾지 않는다(긴 이름만 낱말 단위로 꺾는다) */
   .app-who__name > .cherrie-text--muted { white-space: nowrap; }
 
-  /* 이슈 목록·보드 위 거르기 줄(FilterBar). 바가 600px 보다 좁으면 상태·라벨·담당자가 「필터 N」 시트로 접혀
+  /* 이슈 목록·보드 위 거르기 줄(FilterBar). 바가 640px 보다 좁으면 상태·라벨·담당자가 「필터 N」 시트로 접혀
      390px 첫 줄에 「필터 N」과 보기 고르기만 남는다. 라벨·담당자 칸은 넓은 줄에서 폭을 정해 둔다 */
   .app-issue-filters__pick .cherrie-multi-select { width: calc(var(--cherrie-space-64) * 2.5); }
   .cherrie-filter-bar__sheet .app-issue-filters__pick .cherrie-multi-select { width: 100%; }

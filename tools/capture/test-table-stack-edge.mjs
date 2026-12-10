@@ -2,6 +2,7 @@
 // 화면 폭 600·610·620·631·639·640px 에서 아래 쪽들의 쌓기 표(cherrie-table-wrap--stack)가
 //   - 화면 폭 640px 미만이면 모두 쌓여 있고(열 머리가 화면에서 숨고 행이 flex), 640px 이상에서는 쌓이거나 가로로 넘치지 않으며,
 //   - 쌓기 표 감싸개가 가로로 넘치지 않고, 쪽 전체도 화면 폭보다 넓어지지 않는지(가로 넘침 0) 잰다.
+//   - DataTable 안 FilterBar 는 표와 같은 폭에서 같은 배치다(바가 좁은 배치라 「필터 N」 단추가 보이는 것 ⇔ 표가 쌓인 것).
 // 경계가 어긋나면(감싸개는 화면 끝까지 붙는데 쌓이지 않던 600~639px) 표가 넘쳐 여기서 실패한다.
 // 빌드된 파일을 쓴다(python3 scripts/build_tokens.py · build_bundle.py 와 문서 사이트 build.py 먼저).
 import assert from 'node:assert/strict';
@@ -32,6 +33,7 @@ const PAGES = [
 
 const browser = await launchBrowser();
 let checks = 0;
+let pairCount = 0;
 try {
   for (const [label, url] of PAGES) {
     for (const width of WIDTHS) {
@@ -45,7 +47,14 @@ try {
       await page.waitForTimeout(500);
       const r = await page.evaluate(() => {
         const wraps = [...document.querySelectorAll('.cherrie-table-wrap--stack')].filter(e => e.offsetParent && e.getBoundingClientRect().width > 0);
+        const pairs = [...document.querySelectorAll('.cherrie-datatable')].filter(d => d.offsetParent).map(d => {
+          const toggle = d.querySelector('.cherrie-filter-bar__sheet-toggle');
+          const head = d.querySelector('.cherrie-table')?.tHead;
+          if (!toggle || !head) return null;
+          return { barNarrow: getComputedStyle(toggle).display !== 'none', stacked: getComputedStyle(head).position === 'absolute', id: d.id };
+        }).filter(Boolean);
         return {
+          pairs,
           docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           wraps: wraps.map(e => {
             const head = e.querySelector('table')?.tHead;
@@ -61,12 +70,17 @@ try {
         // 감싸개가 화면 끝까지 붙는 640px 미만에서는 쌓이지 않은 표가 있으면 안 된다
         if (width < 640) assert.ok(w.stacked, `${where}: 쌓기 표(폭 ${w.width}px, #${w.id})가 쌓이지 않았다`);
       }
+      for (const p of r.pairs) {
+        assert.equal(p.barNarrow, p.stacked, `${where}: DataTable(#${p.id})의 FilterBar 는 ${p.barNarrow ? '좁은' : '넓은'} 배치인데 표는 ${p.stacked ? '쌓였다' : '쌓이지 않았다'}`);
+        pairCount++;
+      }
       assert.deepEqual(errors, [], `${where} 스크립트 오류`);
       await context.close();
       checks++;
     }
   }
-  console.log(`표 쌓기 경계 시험 통과: ${PAGES.length}쪽 × 화면 폭 ${WIDTHS.join('·')}px = ${checks}개, 쌓기 표는 640px 미만에서 모두 쌓이고 넘침이 없다`);
+  console.log(`표 쌓기 경계 시험 통과: ${PAGES.length}쪽 × 화면 폭 ${WIDTHS.join('·')}px = ${checks}개(DataTable 안 FilterBar·표 짝 ${pairCount}쌍), 쌓기 표는 640px 미만에서 모두 쌓이고 넘침이 없다`);
+  assert.ok(pairCount > 0, 'FilterBar 와 표를 함께 든 DataTable 을 하나도 못 봤다');
 } finally {
   await browser.close();
   server.close();

@@ -193,7 +193,7 @@
   ]
  },
  "size": {
-  "dist/armatura.min.css": 43015,
+  "dist/armatura.min.css": 43038,
   "dist/armatura.min.js": 120284,
   "dist/parts/tokens.min.css": 4266,
   "dist/parts/css/00-base.min.css": 1415,
@@ -234,7 +234,7 @@
   "dist/parts/css/empty.min.css": 640,
   "dist/parts/css/example.min.css": 677,
   "dist/parts/css/field.min.css": 957,
-  "dist/parts/css/filter-bar.min.css": 1046,
+  "dist/parts/css/filter-bar.min.css": 1044,
   "dist/parts/css/form-layout.min.css": 759,
   "dist/parts/css/frame.min.css": 1555,
   "dist/parts/css/grid.min.css": 417,

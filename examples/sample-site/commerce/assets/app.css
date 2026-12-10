@@ -65,7 +65,7 @@
     #orders:is([data-bulk="true"], [data-narrow-select]) .cherrie-table--stack > tbody > tr > [data-col="status"] { margin-left: calc(44px - var(--cherrie-space-12) + var(--cherrie-space-2) + 1px); }
   }
 
-  /* 주문 목록 도구 줄: 데이터 표 도구 줄 안의 FilterBar 가 한 줄을 다 쓴다. 좁은 폭 접기는 FilterBar 가 자기 폭(600px 미만)으로 정한다 */
+  /* 주문 목록 도구 줄: 데이터 표 도구 줄 안의 FilterBar 가 한 줄을 다 쓴다. 좁은 폭 접기는 FilterBar 가 자기 폭(640px 미만)으로 정한다 */
   .app-toolbar-bar { flex: 1 1 100%; min-width: 0; }
 
   /* 주문 상세 칸(1024px 이상, 앱 틀 __detail): 머리 아래를 본문(스크롤)과 바닥 단추 줄로 나눈다.
