@@ -185,7 +185,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 </style></head>
 <body class="cherrie-root">
 <div class="cherrie-page pv-center">
-  <div class="cherrie-tabs cherrie-tabs--segmented" data-cherrie="tabs">
+  <div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented" data-cherrie="tabs">
     <div class="cherrie-tabs__list" role="tablist" aria-label="오류 종류 보기">
       <button type="button" class="cherrie-tabs__tab" role="tab" id="er-t1" aria-selected="true" aria-controls="er-p1">404 찾을 수 없음</button>
       <button type="button" class="cherrie-tabs__tab" role="tab" id="er-t2" aria-selected="false" aria-controls="er-p2" tabindex="-1">500 서버 오류</button>

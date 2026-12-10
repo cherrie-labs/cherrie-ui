@@ -34,7 +34,7 @@
 | `parts.<부위>.tag` | 생성 부품의 태그. 코어 기본 태그(`PartSpec.tag`)와 다르면 생성 부품이 `as`로 넘긴다(서랍 상자는 `section`) |
 | `parts.<부위>.props` | 생성 부품의 기본 prop(`type: "button"`, 닫기 단추의 `aria-label`) |
 | `parts.<부위>.icon` | 자식을 주지 않았을 때 그리는 아이콘 |
-| `parts.<부위>.variants` | prop → 값 → 클래스. `{ "size": { "lg": "cherrie-dialog--lg" } }`이면 `<Dialog.Content size="lg">` |
+| `parts.<부위>.variants` | prop → 값 → 클래스. `{ "size": { "lg": "cherrie-dialog--lg" } }`이면 `<Dialog.Content size="lg">`. 변형 이름이 코어 옵션 이름과 같고 코어가 그 옵션을 이 부위의 속성 값으로 읽으면(Tabs `variant` ← 뿌리 `data-variant`), 생성 부품은 클래스와 함께 그 속성도 단다. 그래서 `<Tabs.Root variant="segmented">`만으로 코어 옵션이 닿는다 |
 | `parts.<부위>.states` | 디자인 CSS가 읽는 상태(문서용. `data-open`·`aria-expanded`·`:popover-open` …) |
 | `parts.<부위>.note` | 생성 부품 주석으로 옮겨지는 설명 |
 | `iconSlots` | 코어가 내는 아이콘 자리(`iconSlot`)와 그 아이콘. `*`는 앱이 고르는 아이콘(옵션의 `data-icon`)이라 앱이 등록한다 |

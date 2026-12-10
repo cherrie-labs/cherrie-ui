@@ -113,6 +113,9 @@ try {
         const tagOf = (re) => (html.match(re) || [''])[0];
         if (name === 'Tabs') {
           assert.match(html, /role="tablist"/);
+          // 분할 단추: 데모는 Tabs.Root 에만 variant 를 준다. 생성 부품이 그 값을 data-variant 로도 내야 코어 옵션에 닿는다
+          assert.match(html, /<section[^>]*id="pv-seg"[^>]*>/, '분할 단추 데모가 서버 그리기에 있다');
+          assert.match(html.match(/<section[^>]*id="pv-seg"[^>]*>/)[0], /data-variant="segmented"/, 'Tabs.Root variant="segmented" 가 data-variant 를 낸다');
           for (const [on, offs, panel, hiddenPanels] of [['t1', ['t2', 't3'], 'p1', ['p2', 'p3']], ['s2', ['s1', 's3'], null, []]]) {
             const t = tagOf(new RegExp(`<button[^>]*id="${on}"[^>]*>`));
             assert.match(t, /aria-selected="true"/, `defaultValue 탭 ${on} 이 골라져 있다: ${t}`);
@@ -392,6 +395,23 @@ try {
     const st = await page.evaluate(() => document.getElementById('cstc').getAttribute('data-step'));
     check(st === '2', `앱이 aria-current="step" 을 옮기면 Stepper 가 따른다(data-step ${st})`);
     nav();
+    // 분할 Tabs: 공급자에 variant 없이 Tabs.Root 의 variant 만으로 분할로 동작한다(표시줄이 고른 탭 끝에서 끝까지)
+    {
+      const { page: tp, errors: terr } = await open(`/components/Tabs/react.html${q}`, { ready: 'html[data-react-ready]' });
+      await tp.waitForTimeout(300);
+      const seg = await tp.evaluate(() => {
+        const r = document.getElementById('pv-seg');
+        const bar = r && r.querySelector('[data-cherrie-part="indicator"]');
+        const tab = r && r.querySelector('[role="tab"][aria-selected="true"]');
+        if (!bar || !tab) return null;
+        const a = bar.getBoundingClientRect(), b = tab.getBoundingClientRect();
+        return { variant: r.getAttribute('data-variant'), dx: Math.abs(a.left - b.left), dw: Math.abs(a.width - b.width), w: b.width };
+      });
+      check(!!seg && seg.variant === 'segmented', `분할 Tabs: Tabs.Root variant 가 data-variant="segmented" 를 단다(${seg && seg.variant})`);
+      check(!!seg && seg.w > 0 && seg.dx <= 1 && seg.dw <= 1, `분할 Tabs: 표시줄이 고른 탭을 꽉 채운다(${JSON.stringify(seg)})`);
+      terr.forEach(e => fail(`분할 Tabs(React ${v}) 콘솔: ${e}`));
+      await tp.close();
+    }
 
     t = await T();
     errors.forEach(e => fail(`경계(React ${v}) 콘솔: ${e}`));

@@ -37,10 +37,8 @@ export const MARKUP_EDITS = {
     { part: null, from: /Cherrie\.combobox\.setOptions\(root, /g, to: 'CherrieHeadless.get(root).setOptions(' }
   ],
   // 7단계 묶음 D(탐색·쪽 틀)
-  Tabs: [
-    // 분할 단추: 표시줄이 탭 끝에서 끝까지다. 옛 스크립트는 클래스(cherrie-tabs--segmented)로 알았다
-    { part: null, from: /(<section class="cherrie-tabs cherrie-tabs--segmented")/g, to: '$1 data-variant="segmented"' }
-  ],
+  // 분할 단추는 미리보기 마크업이 data-variant="segmented" 를 단다(옛 스크립트는 클래스로, 헤드리스는 이 속성으로 안다)
+  Tabs: [],
   Accordion: [
     // 옛 판은 행동 스크립트 없이 <details> 만 썼다. 헤드리스는 data-open(Tailwind 용)과 명령형 toggle 을 더하려고 붙인다
     { part: null, from: /(<div class="cherrie-accordion")/g, to: '$1 data-cherrie="accordion"' }

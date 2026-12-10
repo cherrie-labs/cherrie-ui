@@ -205,7 +205,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add DataTab
               <button type="button" class="cherrie-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="projects"><span class="cherrie-menu__check"><i class="cherrie-icon" data-icon="check"></i></span><span class="cherrie-menu__text">프로젝트</span></button>
             </div>
           </div>
-          <div class="cherrie-tabs cherrie-tabs--segmented" data-cherrie="tabs">
+          <div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented" data-cherrie="tabs">
             <div class="cherrie-tabs__list" role="tablist" aria-label="행 높이">
               <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
               <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
@@ -604,7 +604,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add DataTab
             <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="편집자">편집자</button>
           </div>
           <div class="cherrie-datatable__tools">
-            <div class="cherrie-tabs cherrie-tabs--segmented" data-cherrie="tabs">
+            <div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented" data-cherrie="tabs">
               <div class="cherrie-tabs__list" role="tablist" aria-label="행 높이 (compact)">
                 <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
                 <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
@@ -698,7 +698,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add DataTab
             <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="편집자">편집자</button>
           </div>
           <div class="cherrie-datatable__tools">
-            <div class="cherrie-tabs cherrie-tabs--segmented" data-cherrie="tabs">
+            <div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented" data-cherrie="tabs">
               <div class="cherrie-tabs__list" role="tablist" aria-label="행 높이 (regular)">
                 <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
                 <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
@@ -792,7 +792,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add DataTab
             <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="편집자">편집자</button>
           </div>
           <div class="cherrie-datatable__tools">
-            <div class="cherrie-tabs cherrie-tabs--segmented" data-cherrie="tabs">
+            <div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented" data-cherrie="tabs">
               <div class="cherrie-tabs__list" role="tablist" aria-label="행 높이 (spacious)">
                 <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
                 <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>

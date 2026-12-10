@@ -20,7 +20,9 @@ function partCode(m, p) {
     'attrs.class'
   ].join(', ');
   const target = p.kind === 'design' ? q(p.tag) : `H.${p.HName}`;
-  const defaults = Object.entries({ ...(p.retag ? { as: p.tag } : {}), ...p.props }).map(([k, v]) => `${q(k)}: ${q(v)}, `).join('');
+  const defaults = Object.entries({ ...(p.retag ? { as: p.tag } : {}), ...p.props }).map(([k, v]) => `${q(k)}: ${q(v)}, `).join('')
+    // 코어 옵션을 읽는 속성(variant → data-variant). 작성자가 그 속성을 직접 주면 그쪽이 이긴다
+    + (p.optionAttrs || []).map(o => `${q(o.attr)}: props.${o.prop}, `).join('');
   const own = p.icon ? `slots.default ? slots.default() : [icon(${q(p.icon)})]` : 'slots.default ? slots.default() : []';
   const gen = sl => (sl.multi
     ? `h(H.Slot, { part: ${q(sl.name)}, rank: ${sl.rank}, render: ${m.component}${pascalOf(m, sl.name)} })`

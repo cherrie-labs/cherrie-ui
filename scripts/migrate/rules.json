@@ -5,7 +5,12 @@
  "class": {
   "from": "ui-",
   "to": "cherrie-",
-  "preserve": ["ui-monospace", "ui-sans-serif", "ui-serif", "ui-rounded"],
+  "preserve": [
+   "ui-monospace",
+   "ui-sans-serif",
+   "ui-serif",
+   "ui-rounded"
+  ],
   "preserveNote": "preserve: CSS 표준 글꼴 키워드. Armatura 클래스가 아니므로 --prefix-all 에서도 바꾸지 않는다.",
   "names": [
    "accordion",
@@ -1713,5 +1718,16 @@
    "to": "data-step",
    "note": "Stepper 루트의 숫자 값(data-current=\"2\")만 data-step 으로 바꾼다. aria-current 와 값 없는 data-current 는 건드리지 않는다."
   }
+ },
+ "addAttribute": {
+  "$comment": "클래스로만 알리던 변형을 행동이 읽는 속성으로도 알린다(0.2 7단계). 여는 태그의 class(JSX 는 className) 값에 그 클래스가 있고 그 속성이 없으면 class 속성 바로 뒤에 더한다. 클래스 이름 바꾸기(ui- -> cherrie-) 뒤에 적용한다. 이미 있으면 두지 않는다(두 번 돌려도 같다).",
+  "rules": [
+   {
+    "class": "cherrie-tabs--segmented",
+    "name": "data-variant",
+    "value": "segmented",
+    "note": "분할 Tabs. 헤드리스 Tabs 는 클래스를 읽지 않고 data-variant 로 분할을 안다(표시줄이 탭 끝에서 끝까지)."
+   }
+  ]
  }
 }

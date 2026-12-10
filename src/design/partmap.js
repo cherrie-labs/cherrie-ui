@@ -1006,7 +1006,7 @@ export const partmap = {
             "segmented": "cherrie-tabs--segmented"
           }
         },
-        "note": "분할 단추는 공급자에도 variant=\"segmented\" 를 준다(표시줄을 탭 끝에서 끝까지 둔다). 바닐라는 뿌리의 data-variant"
+        "note": "분할 단추. variant=\"segmented\" 는 클래스와 함께 data-variant 를 달아 코어 옵션에 닿는다(표시줄을 탭 끝에서 끝까지 둔다). 바닐라는 뿌리에 data-variant 를 직접 단다"
       },
       "list": {
         "name": "List",

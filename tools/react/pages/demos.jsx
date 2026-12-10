@@ -391,7 +391,7 @@ function TabsDemo() {
           <Tabs.Panel id="p4">결제 정보를 확인합니다.</Tabs.Panel>
         </Tabs.Root>
       </Tabs>
-      <Tabs variant="segmented" defaultValue="s2" onChange={d => setSeg(TEXT[d.tab.id])}>
+      <Tabs defaultValue="s2" onChange={d => setSeg(TEXT[d.tab.id])}>
         <Tabs.Root className="cherrie-tabs" variant="segmented" id="pv-seg" data-example="분할 단추">
           <div className="pv-cap">분할 단추 — 흰 알약이 미끄러진다.</div>
           <Tabs.List aria-label="기간">

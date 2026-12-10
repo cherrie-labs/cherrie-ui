@@ -100,6 +100,7 @@ export async function coreSpecs() {
  *   name: string, Name: string, HName: string, kind: 'headless' | 'design' | 'vnode',
  *   tag: string, retag: boolean, classes: string[], props: Record<string, unknown>, icon: string | null,
  *   variants: Array<{ prop: string, boolean: boolean, map: Record<string, string> }>,
+ *   optionAttrs?: Array<{ prop: string, attr: string }>,
  *   many: boolean, generated: boolean, also: string[],
  *   prepend: Slot[], append: Slot[], before: Slot[], after: Slot[],
  *   scope: Record<string, number>,
@@ -110,6 +111,20 @@ export async function coreSpecs() {
  *   rank 는 코어 generate 의 자리(0)와 fallback(1…) 순위. multi 면 자리 후보가 여럿이라 가장 앞선 후보 하나만 그린다(연결 층의 Slot)
  * @typedef {{ component: string, headless: string, specExport: string, file: string, parts: PartModel[], options: string[], controls: string[], controlTypes: Record<string, string>, optionTypes: Record<string, string>, iconSlots: any[] }} ComponentModel
  */
+
+/**
+ * 변형 중 코어 옵션을 이 부위의 속성 값으로 읽는 것(참·거짓 변형, 있음·같음·여럿·조상·숫자 읽기는 뺀다).
+ * 옵션은 part 를 적지 않으면 뿌리(root)에서 읽는다
+ * @returns {Array<{ prop: string, attr: string }>}
+ */
+function optionAttrsOf(spec, core, variants) {
+  return Object.entries(variants || {}).flatMap(([prop, vmap]) => {
+    const rs = spec.options && spec.options[prop];
+    if (!rs || Object.keys(vmap).join() === 'true' || typeof rs.attr !== 'string') return [];
+    if (rs.present || rs.equals !== undefined || rs.any || rs.ancestor || rs.number) return [];
+    return (rs.part || 'root') === core ? [{ prop, attr: rs.attr }] : [];
+  });
+}
 
 /** @returns {Promise<ComponentModel[]>} */
 export async function buildModels() {
@@ -144,6 +159,9 @@ export async function buildModels() {
         props: p.props || {},
         icon: p.icon || null,
         variants: Object.entries(p.variants || {}).map(([prop, vmap]) => ({ prop, boolean: Object.keys(vmap).join() === 'true', map: vmap })),
+        // 변형 이름이 코어 옵션 이름과 같고 그 옵션을 이 부위의 속성 값 그대로 읽으면, 변형 값을 그 속성으로도 낸다.
+        // 연결 층이 그린 뒤 문서에서 옵션을 다시 읽으므로 <Tabs.Root variant="segmented"> 만으로 코어 옵션이 닿는다(공급자 prop 이 있으면 그쪽이 먼저)
+        optionAttrs: ps ? optionAttrsOf(spec, core, p.variants) : [],
         many: !!(ps && ps.many),
         generated: !p.of && !!(ps && ps.generate),
         also: (ps && ps.also) || [],
