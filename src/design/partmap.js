@@ -836,6 +836,58 @@ export const partmap = {
     },
     "iconSlots": []
   },
+  "overflow-list": {
+    "component": "OverflowList",
+    "headless": "overflow-list",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-overflow",
+        "note": "data-max 로 줄에 두는 최대 개수를 준다(React 는 공급자의 max prop)"
+      },
+      "track": {
+        "name": "Track",
+        "class": "cherrie-overflow__track",
+        "in": "root"
+      },
+      "item": {
+        "name": "Item",
+        "class": "cherrie-overflow__item",
+        "in": "track",
+        "note": "바닐라는 원본 항목을 줄과 상자로 옮긴다. React 는 onCountChange 로 받은 개수만큼 Track 에, 나머지는 PanelList 에 그린다"
+      },
+      "more": {
+        "name": "More",
+        "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more",
+        "in": "track",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "aria-expanded",
+          "hidden"
+        ],
+        "note": "「+N」 단추. 글자와 이름은 코어가 채운다"
+      },
+      "panel": {
+        "name": "Panel",
+        "class": "cherrie-popover cherrie-overflow__panel",
+        "in": "root",
+        "props": {
+          "popover": "auto"
+        },
+        "states": [
+          ":popover-open"
+        ]
+      },
+      "list": {
+        "name": "PanelList",
+        "class": "cherrie-overflow__panel-list",
+        "in": "panel"
+      }
+    },
+    "iconSlots": []
+  },
   "popover": {
     "component": "Popover",
     "headless": "popover",

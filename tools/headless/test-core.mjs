@@ -8,7 +8,7 @@ import { dialog, drawer, menu, combobox } from '../../src/headless/core/index.js
 import { splitHit, particle, filterOptions } from '../../src/headless/core/text.js';
 import { createStack } from '../../src/headless/core/stack.js';
 import { applyBundle, restore } from '../../src/headless/vanilla/apply.js';
-import { popover, tooltip, hoverCard, banner, toast, inlineConfirm, copyButton, bottomSheet } from '../../src/headless/core/index.js';
+import { popover, tooltip, hoverCard, banner, toast, inlineConfirm, copyButton, bottomSheet, overflowList } from '../../src/headless/core/index.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 assert.equal(typeof globalThis.document, 'undefined', 'node 에는 document 가 없어야 한다');
@@ -1057,6 +1057,86 @@ test('BottomSheet: 제어 중인 snap 은 사용자가 바꿔도 단계만 그�
   // 부모가 승인하면 바뀐다
   m.send({ type: '$control', name: 'snap', value: 'full' });
   assert.equal(y(m), '0px');
+});
+
+/* ── 넘침 목록: measure 로 한 줄 개수를 정한다 ── */
+const olItems = n => ({ item: Array.from({ length: n }, (_, i) => ({ key: `k${i}` })) });
+// 줄 안쪽 폭 avail(좌우 안쪽 여백 11px 은 뺀다), 간격 gap, 항목 폭 widths, +N 폭 moreW 로 잰 결과를 넣는다
+const olMeasure = (m, { avail, widths, moreW = 0, gap = 8 }) => {
+  m.send({ type: 'ol-track', boxes: [{ clientWidth: avail + 22, css: { 'column-gap': `${gap}px`, 'padding-left': '11px', 'padding-right': '11px' } }] });
+  m.send({ type: 'ol-more', boxes: [{ rect: { width: moreW } }] });
+  m.send({ type: 'ol-items', boxes: widths.map(w => ({ rect: { width: w } })) });
+};
+const placed = fx => fx.filter(f => f.type === 'place').map(f => `${f.target.key}>${f.container.$part}${f.before ? `^${f.before.key || f.before.$part}` : ''}`);
+
+test('OverflowList: 옛 셈과 같다 — 다 들어가면 모두, 아니면 앞에서부터 「항목 + 간격 + 단추」가 들어가는 데까지. 안쪽 여백은 뺀다', () => {
+  const m = mk(overflowList, {}, {}, olItems(4));
+  m.send({ type: 'ol-start' });
+  assert.deepEqual(types(m.takeEffects()), ['observe', 'observe', 'observe', 'measure', 'measure', 'measure']);
+  olMeasure(m, { avail: 304, widths: [70, 70, 70, 70] });
+  assert.equal(m.getState().count, 4, '70×4 + 8×3 = 304 는 딱 들어간다');
+  olMeasure(m, { avail: 300, widths: [70, 70, 70, 70], moreW: 30 });
+  assert.equal(m.getState().count, 3, '226 + 8 + 30 = 264 ≤ 300 이라 셋, 넷째는 304 > 300');
+  olMeasure(m, { avail: 300, widths: [70, 70, 70, 70], moreW: 80 });
+  assert.equal(m.getState().count, 2, '셋째 뒤에 단추(8 + 80)를 둘 자리가 없다');
+  assert.equal(m.props('more').attrs.hidden, false);
+  assert.equal(m.props('more').attrs['aria-label'], '항목 2개 더 보기');
+  assert.deepEqual(m.children('more'), ['+2']);
+});
+
+test('OverflowList: 개수가 바뀌면 뒤에서부터 「다음 항목 앞」에 옮겨 몇 번에 걸쳐도 순서가 원본과 같다', () => {
+  const m = mk(overflowList, {}, {}, olItems(4));
+  olMeasure(m, { avail: 300, widths: [70, 70, 70, 70], moreW: 30 });
+  assert.deepEqual(placed(m.takeEffects()), ['k3>list', 'k2>track^more', 'k1>track^k2', 'k0>track^k1']);
+  olMeasure(m, { avail: 300, widths: [70, 70, 70, 70], moreW: 80 });
+  assert.deepEqual(placed(m.takeEffects()), ['k3>list', 'k2>list^k3', 'k1>track^more', 'k0>track^k1'], '셋째는 넷째 앞으로 간다(끝에 붙지 않는다)');
+  olMeasure(m, { avail: 400, widths: [70, 70, 70, 70], moreW: 80 });
+  assert.equal(m.props('more').attrs.hidden, true, '남은 것이 없으면 단추가 숨는다');
+  m.takeEffects();
+  olMeasure(m, { avail: 400, widths: [70, 70, 70, 70], moreW: 80 });
+  assert.deepEqual(m.takeEffects().filter(f => f.type === 'place'), [], '개수가 같으면 옮기지 않는다');
+});
+
+test('OverflowList: 숨은 단추·닫힌 상자의 항목(폭 0)은 기억한 폭을 쓰고, data-max 가 위 끝이다', () => {
+  const m = mk(overflowList, { max: '2' }, {}, olItems(4));
+  olMeasure(m, { avail: 1000, widths: [70, 70, 70, 70], moreW: 30 });
+  assert.equal(m.getState().count, 2);
+  olMeasure(m, { avail: 1000, widths: [70, 70, 0, 0], moreW: 0 });
+  assert.deepEqual([m.getState().widths[3], m.getState().moreW], [70, 30], '0 은 잰 값으로 받지 않는다');
+  m.send({ type: '$options', options: { max: null } });
+  assert.equal(m.getState().count, 4, 'data-max 를 지우면 모두');
+});
+
+test('OverflowList: 상자는 popover 로 열고 열리면 상자에 초점, 닫히면 초점이 상자 안일 때만 단추로. 초점이 부품 밖으로 나가면 닫는다', () => {
+  const m = mk(overflowList, {}, {}, olItems(4));
+  olMeasure(m, { avail: 200, widths: [70, 70, 70, 70], moreW: 30 });
+  const more = m.props('more').attrs, panel = m.props('panel').attrs;
+  assert.equal(more.popovertarget, panel.id);
+  assert.deepEqual([more['aria-controls'], more['aria-haspopup'], more['aria-expanded']], [panel.id, 'dialog', 'false']);
+  assert.deepEqual([panel.role, panel['aria-label'], panel.tabindex], ['dialog', '나머지 항목', '-1']);
+  m.takeEffects();
+  fire(m, 'panel', 'toggle', ev({ newState: 'open' }));
+  assert.deepEqual(types(m.takeEffects()), ['position', 'focus']);
+  assert.equal(m.props('more').attrs['aria-expanded'], 'true');
+  fire(m, 'root', 'focusout', ev(), info({ relatedInside: true }));
+  assert.deepEqual(m.takeEffects(), [], '상자 안으로 옮긴 초점은 닫지 않는다');
+  fire(m, 'root', 'focusout', ev(), info({ relatedInside: false }));
+  assert.deepEqual(types(m.takeEffects()), ['hide-popover']);
+  fire(m, 'panel', 'toggle', ev({ newState: 'closed' }));
+  const back = m.takeEffects()[0];
+  assert.deepEqual([back.type, back.target.$part, back.orBody], ['focus', 'more', true]);
+});
+
+test('OverflowList: 제어 중인 count 는 잰 폭은 남기고 개수·옮기기만 되돌려 요청한다(React 작성자가 항목을 자리에 그린다)', () => {
+  const m = mk(overflowList, {}, {}, olItems(4));
+  m.send({ type: '$controlled', name: 'count', on: true });
+  olMeasure(m, { avail: 300, widths: [70, 70, 70, 70], moreW: 30 });
+  assert.equal(m.getState().count, 4);
+  assert.equal(m.getState().widths[3], 70, '잰 폭은 남는다');
+  assert.deepEqual(m.takeEffects().filter(f => f.type === 'place'), []);
+  assert.deepEqual(m.takeRequests(), [{ name: 'count', value: 3 }]);
+  m.send({ type: '$control', name: 'count', value: 3 });
+  assert.equal(m.props('more').attrs['aria-label'], '항목 1개 더 보기');
 });
 
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);

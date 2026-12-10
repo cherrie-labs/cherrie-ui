@@ -26,3 +26,8 @@ specs.push(popover, tooltip, hoverCard, banner, toast, inlineConfirm, copyButton
 import { bottomSheet } from "./bottom-sheet.js";
 export { bottomSheet };
 specs.push(bottomSheet);
+
+/* 7단계 묶음 B(float): 넘침 목록(measure·observe 로 한 줄에 들어갈 개수를 정한다) */
+import { overflowList } from "./overflow-list.js";
+export { overflowList };
+specs.push(overflowList);

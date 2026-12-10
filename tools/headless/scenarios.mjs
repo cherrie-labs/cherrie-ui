@@ -39,6 +39,14 @@ export function observe() {
       return `${r.id}:${input ? input.value : ''}|${hidden ? `${hidden.name}=${hidden.value}` : '-'}|clear=${(() => { const c = r.querySelector('button[aria-label="선택 지우기"]'); return c ? !c.hidden : null; })()}`;
     }),
     outputs: [...document.querySelectorAll('.pv-out')].map(o => o.textContent.trim()),
+    // 넘침 목록: 줄에 둔 항목 / 상자에 둔 항목 / +N 단추(숨으면 -) / 펼침
+    overflows: [...document.querySelectorAll('[data-cherrie="overflow-list"]')].map((r, i) => {
+      const names = box => box ? [...box.querySelectorAll('.cherrie-overflow__item')].map(it => it.textContent.trim() || (it.querySelector('[aria-label]') || {}).getAttribute?.('aria-label') || '').join(',') : '';
+      const more = r.querySelector('.cherrie-overflow__more'), panel = r.querySelector('.cherrie-overflow__panel');
+      return `${r.id || i}|${names(r.querySelector('.cherrie-overflow__track'))}|${names(r.querySelector('.cherrie-overflow__panel-list')).split(',').sort().join(',')}|${more && !more.hidden ? `${more.textContent.trim()}:${more.getAttribute('aria-label')}:${more.getAttribute('aria-expanded')}` : '-'}|${panel && panel.matches(':popover-open') ? 'open' : ''}`;
+    }),
+    // 넘침 목록 상자 안 항목의 순서(위 overflows 는 상자 안을 집합으로 본다)
+    overflowOrder: [...document.querySelectorAll('[data-cherrie="overflow-list"] .cherrie-overflow__panel-list')].map(l => [...l.querySelectorAll('.cherrie-overflow__item')].map(it => it.textContent.trim() || (it.querySelector('[aria-label]') || {}).getAttribute?.('aria-label') || '').join(',')),
     // 하단 시트: 높이 단계·패널을 내린 만큼(--_y)·끄는 중·본문 맨 위
     sheets: [...document.querySelectorAll('[data-cherrie="bottom-sheet"]')].filter(d => d.open).map(d => {
       const panel = d.querySelector('.cherrie-bottom-sheet__panel'), body = d.querySelector('.cherrie-bottom-sheet__body');
@@ -195,6 +203,12 @@ export const PAGES = { Edge: { before: '/tools/headless/edge-old.html', after: '
 // 복사 단추의 의도한 캡처 차이: 헤드리스 말풍선은 처음부터 popover 라 자리를 차지하지 않는다. 옛 스크립트는 처음 복사할 때 popover 를 달아,
 // 그 전에는 빈 말풍선이 단추 옆에 2px 를 남겼다(아직 누르지 않은 단추가 있는 표 칸이 2px 넓다)
 const COPY_BUBBLE_POPOVER = { why: '복사 말풍선이 처음부터 popover 라 아직 누르지 않은 단추 옆에 2px 빈칸이 남지 않는다(옛 버릇을 버림). 표의 「쓰임」 열 글자가 2px 왼쪽으로 온다', visible: { 1200: 2195, 390: 2442 } };
+
+// 넘침 목록 상자의 id: 옛 스크립트는 cherrie-overflow-panel-<순번>, 헤드리스는 idFor 로 짓는다(번호가 다르다)
+// 넘침 목록 상자 안 순서: 옛 스크립트는 접힌 항목을 상자 끝에 붙여, 몇 번에 걸쳐 접히면 원본 순서가 깨진다(390px 에서 「…번역,접근성 검토,문서 작성」).
+// 헤드리스는 원본 순서를 지킨다(옛 결함을 고침). 개수·어느 항목이 상자에 있는지는 overflows 가 그대로 견준다
+const OVERFLOW_ORDER = '상자 안 순서: 옛 스크립트는 접힌 항목을 상자 끝에 붙여 여러 번 접히면 원본 순서가 깨진다. 헤드리스는 원본 순서를 지킨다(옛 결함을 고침)';
+const OVERFLOW_PANEL_ID = '상자 id 의 번호는 헤드리스가 idFor 로 짓는다(옛 스크립트의 순번과 다르다). 초점은 둘 다 상자 자체다';
 
 export const SCENARIOS = {
   Dialog: [
@@ -382,6 +396,21 @@ Object.assign(SCENARIOS, {
     ['adaptive 는 넓은 화면에서 가운데 상자(끌지 않는다)', click('[data-cherrie-open="view"]'), { shot: true, wait: 400 }],
     ['적용 단추로 닫힌다', click('#view .cherrie-bottom-sheet__body [data-cherrie-close]'), { wait: 450 }]
   ],
+  OverflowList: [
+    ['폭 70%: 줄에 들어가는 만큼만 두고 나머지는 +N', () => {}, { shot: true, wait: 300 }],
+    ['폭을 35% 로 줄이면 더 접는다', p => p.evaluate(() => { document.getElementById('overflow-wrap').style.width = '35%'; }), { wait: 300 }],
+    ['폭을 100% 로 넓히면 다시 편다', p => p.evaluate(() => { document.getElementById('overflow-wrap').style.width = '100%'; }), { wait: 300 }],
+    ['다시 50%', p => p.evaluate(() => { document.getElementById('overflow-wrap').style.width = '50%'; }), { wait: 300 }],
+    ['+N 을 누르면 상자가 열리고 상자에 초점', click('#topic-overflow .cherrie-overflow__more'), { shot: true, wait: 200, differs: { active: OVERFLOW_PANEL_ID, popovers: OVERFLOW_PANEL_ID },
+      // 390px 에서는 열린 상자 안 순서가 달라 글자 자리가 다르다(OVERFLOW_ORDER)
+      shotDiffers: { why: OVERFLOW_ORDER, visible: { 390: 3500 } } }],
+    ['Esc 로 닫고 +N 에 초점', press('Escape'), { wait: 200 }],
+    ['키보드로 열기', press('Enter'), { wait: 200, differs: { active: OVERFLOW_PANEL_ID, popovers: OVERFLOW_PANEL_ID } }],
+    ['초점이 부품 밖으로 나가면 닫힌다', p => p.evaluate(() => document.getElementById('overflow-width').focus()), { wait: 200 }],
+    ['data-max 를 5 로', p => p.evaluate(() => document.getElementById('people-overflow').setAttribute('data-max', '5')), { wait: 300 }],
+    ['data-max 를 지우면 모두', p => p.evaluate(() => document.getElementById('people-overflow').removeAttribute('data-max')), { wait: 300 }],
+    ['data-max 를 1 로', p => p.evaluate(() => document.getElementById('people-overflow').setAttribute('data-max', '1')), { wait: 300 }]
+  ],
   CopyButton: [
     // 캡처는 말풍선이 모두 닫힌 끝 걸음에서 찍는다. 두 쪽을 차례로 누르므로 누른 때가 1초 넘게 갈리고,
     // 클립보드 실패(1초 기다림) 뒤 3초 말풍선이 찍는 때에 따라 한쪽에만 남았다(React 서버 그리기 쪽에서 6159화소)
@@ -394,4 +423,5 @@ Object.assign(SCENARIOS, {
 
 // 토스트의 의도한 차이: 헤드리스는 영역을 popover="manual" 로 맨 위 층에 띄운다. 옛 스크립트의 영역은 popover 가 아니다(둘 다 열린 모달 위에서는 영역을 모달 안으로 옮긴다)
 const TOAST_REGION_POPOVER = '헤드리스는 알림 영역을 popover="manual" 로 맨 위 층에 띄운다. 옛 스크립트의 영역은 popover 가 아니다';
+SCENARIOS.OverflowList = SCENARIOS.OverflowList.map(([label, act, o = {}]) => [label, act, { ...o, differs: { ...(o.differs || {}), overflowOrder: OVERFLOW_ORDER } }]);
 SCENARIOS.Toast = SCENARIOS.Toast.map(([label, act, o = {}]) => [label, act, { ...o, differs: { ...(o.differs || {}), popovers: TOAST_REGION_POPOVER } }]);

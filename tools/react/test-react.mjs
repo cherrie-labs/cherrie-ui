@@ -34,7 +34,7 @@ const { open, compare } = harness({ browser, base, shotsDir });
 
 /** React 판이 있는 장면(경계 장면 Edge 는 바닐라 마크업만의 것이다) */
 const pickArg = args.includes('--component') ? args[args.indexOf('--component') + 1].split(',') : null;  // --component Menu,Dialog
-const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox', /* 7단계 float */ 'Popover', 'Tooltip', 'Banner', 'InlineConfirm', 'HoverCard', 'Toast', 'CopyButton', 'BottomSheet'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
+const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox', /* 7단계 float */ 'Popover', 'Tooltip', 'Banner', 'InlineConfirm', 'HoverCard', 'Toast', 'CopyButton', 'BottomSheet', 'OverflowList'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
 
 /** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 따로 띄우면 같은 화소이고 장면을 이어 돌릴 때만 나는 차이만 적는다 */
 const SHOT_ALLOW = {};

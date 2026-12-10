@@ -29,6 +29,7 @@ export { Kbd } from "./Kbd.js";
 export { Lines } from "./Lines.js";
 export { Link } from "./Link.js";
 export { Menu } from "./Menu.js";
+export { OverflowList } from "./OverflowList.js";
 export { Page } from "./Page.js";
 export { Popover } from "./Popover.js";
 export { Progress } from "./Progress.js";

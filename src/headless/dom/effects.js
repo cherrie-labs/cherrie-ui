@@ -244,6 +244,20 @@ export function createEffectRunner(io) {
         }
         return;
       }
+      case "place": {
+        // 바닐라 전용. 요소를 container 안 before 앞(없으면 끝)으로 옮긴다. 이미 그 자리면 두어 초점이 빠지지 않게 한다.
+        // 원본 노드를 옮기므로 이름·처리기·상태가 그대로다
+        if (!io.ownsDom) return;
+        const box = one(fx.container);
+        if (!box) return;
+        const found = fx.before ? one(fx.before) : null;
+        const before = found && found.parentElement === box ? found : null;
+        all(fx.target).forEach(el => {
+          if (el.parentElement === box && el.nextElementSibling === before) return;
+          box.insertBefore(el, before);
+        });
+        return;
+      }
       case "show-popover": {
         const el = one(fx.target);
         if (!el) return;

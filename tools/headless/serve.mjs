@@ -14,7 +14,7 @@ export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 /** 시범 부품. 새 헤드리스가 맡으므로 옛 행동 스크립트를 싣지 않는다 */
 export const PILOT_SCRIPTS = ['dialog.js', 'drawer.js', 'menu.js', 'combobox.js'];
 // 7단계 묶음 B(float): 떠 있는 층·알림
-PILOT_SCRIPTS.push('popover.js', 'tooltip.js', 'hover-card.js', 'banner.js', 'toast.js', 'inline-confirm.js', 'copy-button.js', 'bottom-sheet.js');
+PILOT_SCRIPTS.push('popover.js', 'tooltip.js', 'hover-card.js', 'banner.js', 'toast.js', 'inline-confirm.js', 'copy-button.js', 'bottom-sheet.js', 'overflow-list.js');
 
 /**
  * 미리보기 마크업에 더하는 것(부품별). 판정 자료 「클래스와 data-cherrie-part 를 둘 다 다는 부위」가 여기서 나온다.
@@ -63,6 +63,14 @@ Object.assign(MARKUP_EDITS, {
     // 머리의 X 단추: 첫 초점 후보에서 빼는 부위(대화상자와 같다)
     { part: 'close', from: /(<button type="button" class="cherrie-bottom-sheet__close")/g, to: '$1 data-cherrie-part="close"' },
     { part: null, from: /Cherrie\.bottomSheet\.close\("share"\)/g, to: "CherrieHeadless.get('share').close()" }
+  ],
+  OverflowList: [
+    // 줄·항목·+N 단추·상자·상자 목록: role 로 가를 수 없어 이름표가 필요하다
+    { part: 'track', from: /class="cherrie-overflow__track"/g, to: 'class="cherrie-overflow__track" data-cherrie-part="track"' },
+    { part: 'item', from: /class="cherrie-overflow__item"/g, to: 'class="cherrie-overflow__item" data-cherrie-part="item"' },
+    { part: 'more', from: /cherrie-overflow__more"/g, to: 'cherrie-overflow__more" data-cherrie-part="more"' },
+    { part: 'panel', from: /cherrie-overflow__panel" popover/g, to: 'cherrie-overflow__panel" popover data-cherrie-part="panel"' },
+    { part: 'list', from: /class="cherrie-overflow__panel-list"/g, to: 'class="cherrie-overflow__panel-list" data-cherrie-part="list"' }
   ],
   InlineConfirm: [
     // 시작·확인 단추: role·네이티브 요소로 가를 수 없어 이름표가 필요하다. 취소는 닫는 단추(data-cherrie-close)다

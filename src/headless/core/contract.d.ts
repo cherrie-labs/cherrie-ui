@@ -135,6 +135,11 @@ export type Effect =
    * 모달이 없으면 옮겨 둔 대상을 원래 자리로 돌린다. 모달 밖 popover 는 눌리지 않기 때문이다(토스트 영역). 계약 변경(0.2 7단계 float)
    */
   | { type: "into-modal"; target: Ref }
+  /**
+   * 바닐라 전용(실행기의 io.ownsDom 이 참일 때만 한다). target 요소(들)를 container 안 before 앞(없으면 끝)으로 옮긴다.
+   * 이미 그 자리면 두어 초점이 빠지지 않게 한다. 넘침 목록이 원본 항목을 한 줄과 펼친 상자 사이로 옮긴다. 계약 변경(0.2 7단계 float)
+   */
+  | { type: "place"; target: Ref; container: Ref; before?: Ref }
   | { type: "hide-popover"; target: Ref }
   /** 나가는 움직임(CSS animation)이 끝나기를 기다렸다가 then 을 코어에 보낸다. 움직임 줄이기면 바로 보낸다 */
   | { type: "exit"; target: Ref; then: MachineEvent }
@@ -351,8 +356,9 @@ export interface PartSpec {
  * 상태 모양은 부품마다 다르므로, 연결 층이 부품 이름 없이 값을 읽고 바꾸도록 코어가 읽기·바꾸기를 함께 낸다.
  */
 export interface ControlSpec<S = any> {
-  /** 값의 꼴. 생성기가 타입을 쓸 때 읽는다(boolean → open: boolean, string → value: string | null). 동작에는 쓰지 않는다 */
-  type?: "boolean" | "string";
+  /** 값의 꼴. 생성기가 타입을 쓸 때 읽는다(boolean → open: boolean, string → value: string | null, number → page: number). 동작에는 쓰지 않는다.
+   *  계약 변경(0.2 7단계 nav): number 추가(Pagination page, Stepper step) */
+  type?: "boolean" | "string" | "number";
   /** 지금 상태에서 그 값. normalize 를 거친 꼴로 돌려준다(같은 값이면 === 로 같다) */
   get(state: S): unknown;
   /** 그 값으로 바꾸는 사건. value 는 normalize 를 거친 값이다 */

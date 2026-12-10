@@ -1,0 +1,61 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/overflow-list.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { overflowList as spec } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
+import { describe } from "../design/decorate.js";
+import { cx, icon } from "./shared.js";
+
+const h = React.createElement;
+const H = createComponent(spec, { decorate: describe, displayName: "OverflowList" });
+
+/** 헤드리스 부위 root. data-max 로 줄에 두는 최대 개수를 준다(React 는 공급자의 max prop) */
+const OverflowListRoot = React.forwardRef(function OverflowListRoot({ className, children, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-overflow", className) }, children);
+});
+OverflowListRoot.displayName = "OverflowList.Root";
+
+/** 헤드리스 부위 track */
+const OverflowListTrack = React.forwardRef(function OverflowListTrack({ className, children, ...props }, ref) {
+  return h(H.Track, { ...props, ref, className: cx("cherrie-overflow__track", className) }, children);
+});
+OverflowListTrack.displayName = "OverflowList.Track";
+
+/** 헤드리스 부위 item. 바닐라는 원본 항목을 줄과 상자로 옮긴다. React 는 onCountChange 로 받은 개수만큼 Track 에, 나머지는 PanelList 에 그린다 */
+const OverflowListItem = React.forwardRef(function OverflowListItem({ className, children, ...props }, ref) {
+  return h(H.Item, { ...props, ref, className: cx("cherrie-overflow__item", className) }, children);
+});
+OverflowListItem.displayName = "OverflowList.Item";
+
+/** 헤드리스 부위 more. 「+N」 단추. 글자와 이름은 코어가 채운다 */
+const OverflowListMore = React.forwardRef(function OverflowListMore({ className, children, ...props }, ref) {
+  return h(H.More, { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--secondary", "cherrie-btn--sm", "cherrie-overflow__more", className) }, children);
+});
+OverflowListMore.displayName = "OverflowList.More";
+
+/** 헤드리스 부위 panel */
+const OverflowListPanel = React.forwardRef(function OverflowListPanel({ className, children, ...props }, ref) {
+  return h(H.Panel, { "popover": "auto", ...props, ref, className: cx("cherrie-popover", "cherrie-overflow__panel", className) }, children);
+});
+OverflowListPanel.displayName = "OverflowList.Panel";
+
+/** 헤드리스 부위 list */
+const OverflowListPanelList = React.forwardRef(function OverflowListPanelList({ className, children, ...props }, ref) {
+  return h(H.List, { ...props, ref, className: cx("cherrie-overflow__panel-list", className) }, children);
+});
+OverflowListPanelList.displayName = "OverflowList.PanelList";
+
+/** 공급자. DOM 을 그리지 않는다. 옵션(max)·제어 값(count)·on<사건> 을 prop 으로 받는다 */
+export function OverflowList(props) {
+  return h(H, props);
+}
+// 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
+Object.assign(OverflowList, {
+  Root: OverflowListRoot,
+  Track: OverflowListTrack,
+  Item: OverflowListItem,
+  More: OverflowListMore,
+  Panel: OverflowListPanel,
+  PanelList: OverflowListPanelList,
+  useApi: H.useApi,
+  Headless: H
+});

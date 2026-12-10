@@ -794,3 +794,91 @@ function BottomSheetView() {
 }
 
 Object.assign(demos, { BottomSheet: BottomSheetDemo });
+
+/* ── 7단계 float: 넘침 목록 ── */
+import { OverflowList } from '../../../src/react/index.js';
+
+/**
+ * React 는 원본 항목을 옮기지 않는다. 코어가 정한 개수(onCountChange)를 받아 앞 count 개는 Track 에, 나머지는 PanelList 에 그린다.
+ * 처음에는 모두 Track 에 둔다(폭을 재야 하므로)
+ */
+function Overflow({ id, max: initialMax, items, render }) {
+  const [count, setCount] = React.useState(items.length);
+  // 시범 쪽 장면은 루트의 data-max 를 바꾼다. React 는 옵션을 prop 으로 받으므로 그 변화를 상태로 옮겨 「작성자가 prop 을 바꾼 것」으로 다시 그린다
+  const [max, setMax] = React.useState(initialMax);
+  const root = React.useRef(null);
+  React.useEffect(() => {
+    const el = root.current;
+    if (!el) return undefined;
+    const mo = new MutationObserver(() => setMax(el.getAttribute('data-max') ?? undefined));
+    mo.observe(el, { attributes: true, attributeFilter: ['data-max'] });
+    return () => mo.disconnect();
+  }, []);
+  const item = (x, i) => <OverflowList.Item key={i}>{render(x)}</OverflowList.Item>;
+  return (
+    <OverflowList max={max} count={count} onCountChange={setCount}>
+      <OverflowList.Root ref={root} id={id} data-cherrie="overflow-list" data-max={max}>
+        <OverflowList.Track>
+          {items.slice(0, count).map(item)}
+          <OverflowList.More />
+        </OverflowList.Track>
+        <OverflowList.Panel>
+          <OverflowList.PanelList>{items.slice(count).map((x, i) => item(x, count + i))}</OverflowList.PanelList>
+        </OverflowList.Panel>
+      </OverflowList.Root>
+    </OverflowList>
+  );
+}
+
+const TOPICS = ['기획', '디자인 검토', '개발', '문서 작성', '고객 지원', '운영', '번역', '접근성 검토'];
+const PEOPLE = [['서', '서연'], ['도', '도윤'], ['지', '지우'], ['하', '하준'], ['수', '수아'], ['민', '민준']];
+const STAGES = ['전체', '결제 완료', '출고 준비', '배송 중', '배송 완료', '취소', '환불'];
+const tag = t => <span className="cherrie-tag">{t}</span>;
+const avatar = sm => ([a, n]) => <span className={`cherrie-avatar${sm ? ' cherrie-avatar--sm' : ''}`} role="img" aria-label={n}>{a}</span>;
+const stage = t => <button type="button" className="cherrie-tag cherrie-tag--filter" aria-pressed={t === '전체' ? 'true' : 'false'}>{t}</button>;
+
+function OverflowListDemo() {
+  const wrap = React.useRef(null);
+  const [width, setWidth] = React.useState(70);
+  return (
+    <>
+      <div className="pv-stack">
+        <section className="pv-section" data-example="프로젝트 분류">
+          <h2 className="pv-cap">프로젝트 분류 · 폭에 맞춰 나머지를 접는다</h2>
+          <div className="cherrie-slider" data-cherrie="slider" data-unit="%">
+            <div className="cherrie-slider__head">
+              <label className="cherrie-slider__label" htmlFor="overflow-width">목록 너비</label>
+              <output className="cherrie-slider__value" htmlFor="overflow-width">{`${width}%`}</output>
+            </div>
+            {/* 슬라이더는 아직 옛 바닐라 스크립트가 맡아 수화 전에 aria-valuetext·--_p 를 쓴다. 그 속성의 어긋남은 React 가 고칠 일이 아니다 */}
+            <input suppressHydrationWarning className="cherrie-slider__input" id="overflow-width" type="range" min="35" max="100" defaultValue="70"
+              onInput={e => { setWidth(e.currentTarget.value); wrap.current.style.width = `${e.currentTarget.value}%`; }} />
+          </div>
+          <div id="overflow-wrap" ref={wrap} style={{ width: '70%' }}>
+            <Overflow id="topic-overflow" items={TOPICS} render={tag} />
+          </div>
+          <p className="pv-result">+N 단추를 누르면 나머지 분류를 확인합니다. Esc로 닫을 수 있습니다.</p>
+        </section>
+        <section className="pv-section" data-example="담당자">
+          <h2 className="pv-cap">담당자 · 최대 3명까지 표시</h2>
+          <Overflow id="people-overflow" max="3" items={PEOPLE} render={avatar(false)} />
+          <p className="pv-result">원래 항목을 그대로 옮겨 이름과 동작을 유지합니다.</p>
+        </section>
+      </div>
+      <div className="pv-v2-wrap" style={{ padding: '0 0 var(--cherrie-space-24)' }}>
+        <section className="pv-v2 pv-v2--narrow" style={{ display: 'grid', gap: 'var(--cherrie-space-8)', marginTop: 'var(--cherrie-gap-section)', minWidth: 0 }} data-example="+N 모양">
+          <p className="pv-cap" style={{ margin: 0 }}>+N 은 옆 항목 모양을 따른다 · 칩 줄은 칩(줄 높이·모서리 8), 태그 줄은 태그(22px·모서리 4), 아바타 줄은 원. 테두리는 모두 control-border</p>
+          <div style={{ display: 'grid', gap: 'var(--cherrie-space-12)', width: '300px', maxWidth: '100%' }}>
+            <div className="cherrie-filter-bar" role="group" aria-label="주문 단계">
+              <div className="cherrie-filter-bar__group"><Overflow items={STAGES} render={stage} /></div>
+            </div>
+            <Overflow items={TOPICS.slice(0, 7)} render={tag} />
+            <div style={{ width: '120px' }}><Overflow items={PEOPLE} render={avatar(true)} /></div>
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}
+
+Object.assign(demos, { OverflowList: OverflowListDemo });

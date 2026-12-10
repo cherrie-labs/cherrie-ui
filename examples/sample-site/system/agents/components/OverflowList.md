@@ -288,7 +288,24 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 
 ## 행동
 
-ResizeObserver로 너비가 바뀌면 다시 잰다. 항목과 +N 단추의 폭, 항목 사이 간격을 포함한다. 원본 항목을 줄과 패널 사이로 옮기므로 항목의 이벤트 리스너와 상태가 유지된다. 복제본은 측정에만 쓰고 바로 지운다.
+ResizeObserver로 줄·항목·+N 단추의 크기가 바뀌면 다시 잰다. 항목과 +N 단추의 폭, 항목 사이 간격을 포함한다. 항목 폭은 보일 때(줄 안이나 열린 상자 안) 잰 값을 기억해 쓰므로, 닫힌 상자에 있는 항목도 다시 펼 자리를 셀 수 있다. 원본 항목을 줄과 패널 사이로 옮기므로 항목의 이벤트 리스너와 상태가 유지된다. 줄과 상자 안 항목은 늘 원래 순서를 지킨다.
+
+React에서는 항목을 옮기지 않는다. 공급자 `<OverflowList>`의 `onCountChange`로 줄에 둘 개수를 받아, 앞 `count`개는 `<OverflowList.Track>` 안에, 나머지는 `<OverflowList.PanelList>` 안에 그린다. 처음에는 모두 줄에 둔다(폭을 재야 하므로 `count`의 첫 값은 항목 수). 최대 개수는 공급자의 `max` prop으로 준다.
+
+```jsx
+const [count, setCount] = useState(items.length);
+<OverflowList max="3" count={count} onCountChange={setCount}>
+  <OverflowList.Root>
+    <OverflowList.Track>
+      {items.slice(0, count).map(render)}
+      <OverflowList.More />
+    </OverflowList.Track>
+    <OverflowList.Panel>
+      <OverflowList.PanelList>{items.slice(count).map(render)}</OverflowList.PanelList>
+    </OverflowList.Panel>
+  </OverflowList.Root>
+</OverflowList>
+```
 
 +N 단추는 단추 크기가 아니라 **옆 항목의 모양**을 따른다. 항목 종류는 CSS `:has`로 가른다(단추에 `cherrie-btn--sm` 같은 클래스를 함께 달아도 이 모양이 이긴다).
 
