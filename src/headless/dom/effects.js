@@ -100,17 +100,20 @@ export function createEffectRunner(io) {
     return out;
   }
 
-  /** 스크롤 상태. 창이면 문서 전체 */
+  /** 스크롤 상태. 창이면 문서 전체
+   * @param {HTMLElement | Window} box */
   function scrollState(box) {
+    /** @param {Element} el */
     const pad = el => { const v = parseFloat(viewOf(el).getComputedStyle(el).scrollPaddingTop); return isNaN(v) ? 0 : v; };
-    if (box.nodeType === 1) {
+    if ("nodeType" in box) {
       return { window: false, top: box.getBoundingClientRect().top, scrollPaddingTop: pad(box), scrollTop: box.scrollTop, scrollLeft: box.scrollLeft, clientHeight: box.clientHeight, clientWidth: box.clientWidth, scrollHeight: box.scrollHeight, scrollWidth: box.scrollWidth };
     }
     const de = box.document.documentElement;
     return { window: true, top: 0, scrollPaddingTop: pad(de), scrollTop: box.scrollY, scrollLeft: box.scrollX, clientHeight: box.innerHeight, clientWidth: de.clientWidth, scrollHeight: de.scrollHeight, scrollWidth: de.scrollWidth };
   }
 
-  /** 가장 가까운 스크롤 상자(overflow-y auto·scroll), 없으면 창 */
+  /** 가장 가까운 스크롤 상자(overflow-y auto·scroll), 없으면 창
+   * @param {Element} el @returns {HTMLElement | Window} */
   function scrollParent(el) {
     const win = viewOf(el);
     for (let p = el.parentElement; p; p = p.parentElement) {
@@ -121,7 +124,9 @@ export function createEffectRunner(io) {
   }
 
   /** 지켜보기: 이름 붙은 것 하나마다 끊는 함수 하나 */
+  /** @type {Map<string, () => void>} */
   const watches = new Map();
+  /** @param {string} id */
   function stopWatch(id) {
     const off = watches.get(id);
     if (off) { watches.delete(id); off(); }
@@ -132,6 +137,7 @@ export function createEffectRunner(io) {
     stopWatch(fx.id);
     const targets = all(fx.target);
     const first = targets[0] || null;
+    /** @type {Array<() => void>} */
     const offs = [];
     if (fx.on === "scroll") {
       // 스크롤 상자: 대상 자신(scroller 가 "self"), 대상에서 가장 가까운 스크롤 상자("nearest"), 대상이 없으면 창
@@ -156,9 +162,10 @@ export function createEffectRunner(io) {
       // 열린 동안 Tab 이 끝에서 처음으로, Shift+Tab 이 처음(또는 칸 자체)에서 끝으로 돈다. 보이는 초점 자리만 센다
       if (!first) return;
       const doc = first.ownerDocument;
+      /** @param {KeyboardEvent} e */
       const onKey = e => {
         if (e.key !== "Tab") return;
-        const items = [...first.querySelectorAll(TABBABLE)].filter(el => (el.checkVisibility ? el.checkVisibility() : true));
+        const items = [.../** @type {NodeListOf<HTMLElement>} */ (first.querySelectorAll(TABBABLE))].filter(el => (el.checkVisibility ? el.checkVisibility() : true));
         if (!items.length) return;
         const head = items[0], tail = items[items.length - 1], at = doc.activeElement;
         if (e.shiftKey && (at === head || at === first)) { e.preventDefault(); tail.focus(); }
@@ -207,7 +214,7 @@ export function createEffectRunner(io) {
           const given = h.getAttribute("data-toc-label");
           let label = given !== null ? given.trim() : "";
           if (given === null) {
-            const c = h.cloneNode(true);
+            const c = /** @type {Element} */ (h.cloneNode(true));
             c.querySelectorAll('[aria-hidden="true"]').forEach(n => n.remove());
             if (h.id) c.querySelectorAll("a[href]").forEach(a => {
               const href = a.getAttribute("href") || "";

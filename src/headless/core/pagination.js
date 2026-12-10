@@ -9,6 +9,10 @@ import { createMachine, flag, ref, bundle, iconSlot, idFor } from "./machine.js"
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").VNode} VNode */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {{ total: number, page: number, count: number | null, size: number }} PageNumbers */
+/** @typedef {PageNumbers & { focusKey: string | null, optPage: number | null }} PageState */
+/** 바꿀 값. 빈 칸은 지금 값을 잇는다 @typedef {{ total?: number | null, page?: number | null, count?: number | null, size?: number | null }} PagePatch */
 
 /** @type {ComponentSpec} */
 export const pagination = {
@@ -23,16 +27,20 @@ export const pagination = {
     size: { attr: "data-size", number: true }
   },
   controls: {
-    page: { type: "number", get: s => s.page, set: v => ({ type: "set", patch: { page: v }, silent: true }), normalize: v => Number(v) || 1 }
+    page: { type: "number", get: (/** @type {PageState} */ s) => s.page, set: v => ({ type: "set", patch: { page: v }, silent: true }), normalize: v => Number(v) || 1 }
   },
   create: init => createPagination(init)
 };
 
+/** @param {number} n @param {number} lo @param {number} hi */
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
-const int = (v, d) => { const n = parseInt(/** @type {any} */ (v), 10); return Number.isNaN(n) ? d : n; };
+/** 정수로 읽는다. 못 읽으면 d @param {unknown} v @param {number} d */
+const int = (v, d) => { const n = parseInt(String(v), 10); return Number.isNaN(n) ? d : n; };
+/** @param {number} n */
 const fmt = n => n.toLocaleString("en-US");
 
-/** 보일 쪽 번호. 숫자는 쪽, null 은 「…」. 처음·끝·지금 앞뒤 하나씩 둔다 */
+/** 보일 쪽 번호. 숫자는 쪽, null 은 「…」. 처음·끝·지금 앞뒤 하나씩 둔다
+ * @param {number} total @param {number} page @returns {Array<number | null>} */
 export function pageItems(total, page) {
   if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
   const keep = new Set([1, total, page - 1, page, page + 1].filter(p => p >= 1 && p <= total));
@@ -47,7 +55,7 @@ export function pageItems(total, page) {
 
 /**
  * 옵션(마크업)에서 상태를 만든다. 지금 상태(prev)가 있으면 빈 칸은 그것을 잇는다
- * @param {Record<string, unknown>} o
+ * @param {Record<string, unknown>} o @param {PageNumbers | null} prev @returns {PageNumbers}
  */
 function fromOptions(o, prev) {
   const count = o.count == null ? null : Math.max(0, int(o.count, 0));
@@ -60,15 +68,20 @@ function fromOptions(o, prev) {
 /** @param {import("./contract").MachineInit} init */
 function createPagination(init) {
   const base = idFor(init, "pagination");
+  /** @param {string} k */
   const idOf = k => `${base}-${k}`;
   // optPage: 마지막으로 본 data-page(옵션) 값. 옵션의 쪽은 값이 바뀔 때만 따른다(아래 $options).
   // 옵션이 없으면 코어가 처음 적을 값(처음 쪽)을 본 것으로 둔다
   const first = fromOptions(init.options, null);
+  /** @type {PageState} */
   const initial = { ...first, focusKey: /** @type {string | null} */ (null), optPage: /** @type {number | null} */ (first.page) };
 
-  /** 상태를 바꾼다. 쪽이 달라졌고 조용하지 않으면 change 를 낸다. 초점이 안에 있었으면 focusKey 단추로 돌린다 */
+  /** 상태를 바꾼다. 쪽이 달라졌고 조용하지 않으면 change 를 낸다. 초점이 안에 있었으면 focusKey 단추로 돌린다
+   * @param {PageState} s @param {PagePatch} patch @param {Effect[]} fx
+   * @param {{ silent?: boolean, focusKey?: string | null, always?: boolean, pressed?: boolean }} [how]
+   * @returns {PageState} */
   function apply(s, patch, fx, { silent = false, focusKey = null, always = false, pressed = false } = {}) {
-    const count = "count" in patch ? patch.count : s.count;
+    const count = "count" in patch && patch.count !== undefined ? patch.count : s.count;
     const size = patch.size != null ? Math.max(1, patch.size) : s.size;
     const total = count != null ? Math.max(1, Math.ceil(count / size)) : Math.max(1, patch.total != null ? patch.total : s.total);
     const page = clamp(patch.page != null ? patch.page : s.page, 1, total);
@@ -83,10 +96,11 @@ function createPagination(init) {
     return next;
   }
 
-  /** 초점을 돌릴 단추: 누른 것(꺼졌으면 빼고) → 지금 쪽 → 첫 켜진 단추 */
+  /** 초점을 돌릴 단추: 누른 것(꺼졌으면 빼고) → 지금 쪽 → 첫 켜진 단추
+   * @param {PageState} s @param {string} key @returns {string | null} */
   function focusTarget(s, key) {
     const compact = s.count != null;
-    const off = k => (k === "prev" && s.page <= 1) || (k === "next" && s.page >= s.total);
+    const off = (/** @type {string} */ k) => (k === "prev" && s.page <= 1) || (k === "next" && s.page >= s.total);
     const buttons = compact ? ["prev", "next"] : ["prev", ...pageItems(s.total, s.page).filter(p => p !== null).map(p => `p${p}`), "next"];
     const want = key === "prev" || key === "next" ? key : `p${key}`;
     if (buttons.includes(want) && !off(want)) return want;
@@ -104,17 +118,18 @@ function createPagination(init) {
           return apply(s, { page: to }, fx, { focusKey: String(e.key), always: true, pressed: true });
         }
         case "set": {
-          /** @type {any} */
-          const p = e.patch || {};
+          const p = /** @type {Record<string, unknown>} */ (e.patch || {});
+          /** @type {PagePatch} */
           const clean = {};
-          ["total", "page", "size"].forEach(k => { if (p[k] != null) { const n = parseInt(p[k], 10); if (!Number.isNaN(n)) clean[k] = n; } });
-          if ("count" in p) clean.count = p.count == null ? null : Math.max(0, parseInt(p.count, 10) || 0);
+          /** @type {Array<"total" | "page" | "size">} */ (["total", "page", "size"]).forEach(k => { if (p[k] != null) { const n = parseInt(String(p[k]), 10); if (!Number.isNaN(n)) clean[k] = n; } });
+          if ("count" in p) clean.count = p.count == null ? null : Math.max(0, parseInt(String(p.count), 10) || 0);
           return apply(s, clean, fx, { silent: !!e.silent });
         }
         case "$options": {
           // 앱이 data-* 를 바꾸면 이벤트 없이 따른다. data-page 는 코어도 적으므로 값이 바뀌었을 때만 따른다.
           // React 처럼 제어 값(defaultPage)이 먼저 오고, 아직 옛 쪽을 적은 문서를 읽는 경우에 그 옛 값으로 되돌리지 않는다
-          const o = /** @type {any} */ (e.options);
+          const o = /** @type {Record<string, unknown>} */ (e.options);
+          /** @type {PagePatch} */
           const patch = { count: o.count == null ? null : Math.max(0, int(o.count, 0)) };
           if (o.size != null) patch.size = int(o.size, 20);
           if (patch.count == null) patch.total = int(o.total, 1);
@@ -140,12 +155,14 @@ function createPagination(init) {
     children(s, part, send) {
       if (part !== "root") return undefined;
       const compact = s.count != null;
+      /** @param {string} k @param {string} label @param {string} icon @param {boolean} first @param {Record<string, string>} mark */
       const button = (k, label, icon, first, mark) => /** @type {VNode} */ ({
         tag: "button", key: k,
         attrs: { type: "button", id: idOf(k), ...mark, disabled: k === "prev" ? s.page <= 1 : s.page >= s.total },
         on: { click: () => send({ type: "go", key: k }) },
         children: first ? [iconSlot(icon), label] : [label, iconSlot(icon)]
       });
+      /** @param {string} k @param {string} text */
       const sr = (k, text) => /** @type {VNode} */ ({ tag: "span", key: k, attrs: { "data-cherrie-part": "sr-only" }, children: [text] });
       const prev = button("prev", "이전", "caret-left", true, { "data-cherrie-part": "prev" });
       const next = button("next", "다음", "caret-right", false, { "data-cherrie-part": "next" });

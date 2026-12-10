@@ -107,8 +107,9 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   const DERIVED = {};
   Object.entries(parts).forEach(([p, ps]) => {
     if (!ps.many) return;
-    const f = (ps.find || []).find(x => x.idref && x.from && parts[x.from] && parts[x.from].many);
-    if (f) DERIVED[p] = { idref: /** @type {string} */ (f.idref), from: /** @type {string} */ (f.from) };
+    for (const x of ps.find || []) {
+      if ("idref" in x && x.from && parts[x.from] && parts[x.from].many) { DERIVED[p] = { idref: x.idref, from: x.from }; return; }
+    }
   });
   /**
    * 그리지 않은(등록되지 않은) idref 모음 부위는 문서에서 찾는다(바닐라와 같은 규칙). 열쇠는 가리키는 항목의 열쇠
@@ -155,9 +156,10 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     if (!el && ps && (ps.find || []).some(f => "self" in f)) el = rootEl();
     // 그리지 않은 부위가 뿌리의 속성으로 가리키는 요소(목차의 data-scroll-target 상자)는 문서에서 찾는다(바닐라와 같은 규칙)
     if (!el && ps) {
-      const f = (ps.find || []).find(x => x.idref && !x.from);
+      let attr = "";
+      for (const x of ps.find || []) if ("idref" in x && !x.from) { attr = x.idref; break; }
       const root = rootEl();
-      const id = f && root ? (root.getAttribute(/** @type {string} */ (f.idref)) || "").trim().split(/\s+/)[0] : "";
+      const id = attr && root ? (root.getAttribute(attr) || "").trim().split(/\s+/)[0] : "";
       if (id && root) el = root.ownerDocument.getElementById(id);
     }
     if (r.key === undefined) return el;
@@ -173,7 +175,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       // 제어 값과 이름이 같은 옵션(Dialog 의 open)은 prop 이 아니라 문서(브라우저의 실제 열림)에서만 읽는다. prop 은 제어 값이다
       if (!(spec.controls && k in spec.controls) && inst.props[k] !== undefined) { out[k] = inst.props[k]; return; }
       out[k] = fromDom && rootEl()
-        ? readValue(rs, rootEl(), p => (parts[p] && parts[p].many ? manyEls(p)[0] || null : resolve({ $part: p })))
+        ? readValue(rs, rootEl(), p => { const r = parts[p] && parts[p].many ? manyEls(p)[0] || null : resolve({ $part: p }); return Array.isArray(r) ? r[0] || null : r; })
         : rs.default;
     });
     return out;
@@ -206,7 +208,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     // 여기서 낸 효과(대화상자 열기 등)는 버리지 않고 붙은 뒤 첫 flush 에서 실행한다
     Object.entries(spec.controls || {}).forEach(([k, c]) => {
       const first = inst.props[k] !== undefined ? inst.props[k] : inst.props[`default${pascal(k)}`];
-      const norm = v => (c.normalize ? c.normalize(v) : v);
+      const norm = /** @param {unknown} v */ v => (c.normalize ? c.normalize(v) : v);
       if (first !== undefined && norm(first) !== c.get(inst.machine.getState())) inst.machine.send({ type: "$control", name: k, value: first });
     });
     inst.runner = null;

@@ -13,6 +13,11 @@ const esc = s => (typeof CSS !== "undefined" && CSS.escape ? CSS.escape(s) : Str
 /** 찾기 하나의 서명. 같은 서명을 가진 안쪽 부품의 요소는 바깥 부품이 가져가지 않는다(대화상자 안 대화상자의 닫기 단추) */
 export const finderKey = f => JSON.stringify(f);
 
+/** href 의 # 뒤를 푼다. 잘못된 % 꼴이면 빈 글자 @param {string} v */
+function safeDecode(v) {
+  try { return decodeURIComponent(v); } catch (e) { return ""; }
+}
+
 /**
  * @param {Element} root 이 부품의 뿌리
  * @param {string} name 부위 이름
@@ -22,10 +27,6 @@ export const finderKey = f => JSON.stringify(f);
  * @param {(part: string) => Element | Element[] | null} [partEls] 다른 부위의 요소(idref 의 from)
  * @returns {Element | Element[] | null}
  */
-function safeDecode(v) {
-  try { return decodeURIComponent(v); } catch (e) { return ""; }
-}
-
 export function findPart(root, name, spec, scope, claimedByInner, partEls) {
   const box = scope || root;
   /** @type {Finder[]} */
@@ -51,7 +52,7 @@ export function findPart(root, name, spec, scope, claimedByInner, partEls) {
           .map(v => (f.idref === "href" ? (v.charAt(0) === "#" ? safeDecode(v.slice(1)) : "") : v)).filter(Boolean);
         return f.from ? all : all.slice(0, 1);
       });
-      hits = ids.map(id => root.ownerDocument.getElementById(id)).filter(el => el && !hits.includes(el));
+      hits = ids.map(id => root.ownerDocument.getElementById(id)).filter(/** @returns {el is HTMLElement} */ el => !!el && !hits.includes(el));
       hits = hits.filter((el, i) => hits.indexOf(el) === i);
       scoped = false;
     } else if ("opener" in f) {
@@ -61,7 +62,7 @@ export function findPart(root, name, spec, scope, claimedByInner, partEls) {
       // 문서 어디서든 href="#id" 가 linkTo 부위(모음이면 모두)의 id 를 가리키는 링크(건너뛰기 링크)
       const to = partEls ? partEls(f.linkTo) : null;
       const ids = new Set((Array.isArray(to) ? to : to ? [to] : []).map(el => el.id).filter(Boolean));
-      hits = ids.size ? [...root.ownerDocument.querySelectorAll('a[href^="#"]')].filter(a => ids.has(safeDecode(a.getAttribute("href").slice(1)))) : [];
+      hits = ids.size ? [...root.ownerDocument.querySelectorAll('a[href^="#"]')].filter(a => ids.has(safeDecode((a.getAttribute("href") || "").slice(1)))) : [];
       scoped = false;
     }
     if (scoped) {

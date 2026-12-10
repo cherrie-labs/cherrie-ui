@@ -99,14 +99,6 @@ async function open(url, { width = 1200, height = 900, ready = null } = {}) {
 }
 
 const settle = page => page.evaluate(() => new Promise(r => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 0)));
-// 쪽 전체를 새로 그린다. 뿌리의 불투명도를 잠깐 바꾸면 배치·창 크기·초점은 그대로 둔 채 모든 칸을 다시 그린다
-// (창 폭을 1px 바꿔도 새로 그려지지만, resize 를 받는 부품(옛 목차 스크립트)이 지금 절을 다시 골라 장면이 달라졌다)
-const repaint = async page => {
-  const was = await page.evaluate(() => { const s = document.documentElement.style; const w = s.opacity; s.opacity = '0.999'; return w; });
-  await settle(page);
-  await page.evaluate(w => { document.documentElement.style.opacity = w; }, was);
-  await settle(page);
-};
 const waitAnimations = page => page.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running'), null, { timeout: 3000 }).catch(() => {});
 
 /**
@@ -149,10 +141,6 @@ async function compare(component, scenario, o = {}) {
       // 가리킴을 뗀 전환은 다음 그리기의 스타일 계산 때 생긴다. 한 번 그린 뒤에 움직임을 기다려야 전환 중간을 찍지 않는다
       // (전에는 전환이 생기기 전에 기다림을 지나, 먼저 누른 쪽 아이콘이 색 전환 중간으로 찍혔다)
       await Promise.all([settle(before.page), settle(after.page)]);
-      // 찍기 전에 화면을 통째로 새로 그린다. 마우스로 누른 뒤 브라우저는 바뀐 곳만 다시 그리는데, 그렇게 부분만 다시 그린 아이콘 가장자리는
-      // 그릴 때마다 안티에일리어싱이 한두 단계 달랐다(MobileNav 「검색」을 눌렀을 때 같은 미리보기끼리도 열네 번 중 예닐곱 번 22 화소가 달랐다.
-      // DOM·계산 스타일·초점은 같았고, 스크립트 click() 이나 빈 곳 클릭은 갈리지 않았다). 통째로 새로 그리면 처음 그릴 때와 같아진다
-      await Promise.all([repaint(before.page), repaint(after.page)]);
       await Promise.all([waitAnimations(before.page), waitAnimations(after.page)]);
       // 쪽 전체를 한 번 다시 그린 뒤 찍는다. 부분 다시 그리기만 거친 가장자리는 같은 쪽끼리 찍어도
       // 안티에일리어싱이 달라진다(7단계 묶음 B가 찾은 흔들림)

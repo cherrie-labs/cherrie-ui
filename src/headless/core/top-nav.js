@@ -23,11 +23,11 @@ export const topNav = {
         case "watch":
           return watch(s, fx);
         case "scroll": {
-          const on = /** @type {any} */ (e.scroll).scrollTop > 0;
+          const on = /** @type {import("./contract").ScrollState} */ (e.scroll).scrollTop > 0;
           return on === s.scrolled ? s : { ...s, scrolled: on };
         }
         case "$options": {
-          const target = /** @type {string} */ (/** @type {any} */ (e.options).target) || "";
+          const target = /** @type {string} */ (/** @type {Record<string, unknown>} */ (e.options).target) || "";
           if (target === s.target) return s;
           return watch({ ...s, target }, fx);
         }
@@ -43,7 +43,8 @@ export const topNav = {
   })
 };
 
-/** 스크롤 상자가 바뀌면 다시 지켜본다 */
+/** 스크롤 상자가 바뀌면 다시 지켜본다
+ * @template {{ target: string }} S @param {S} s @param {import("./contract").Effect[]} fx @returns {S} */
 function watch(s, fx) {
   fx.push(s.target
     ? { type: "observe", id: "scroll", on: "scroll", target: ref("scroller"), then: { type: "scroll" } }

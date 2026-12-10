@@ -10,6 +10,10 @@ import { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").ItemData} ItemData */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").ScrollState} ScrollState */
 
 /**
  * @typedef {{ key: string, id: string, controls: string, disabled: boolean, selected: boolean }} Tab
@@ -47,7 +51,7 @@ export const tabs = {
   controls: {
     value: {
       type: "string",
-      get: s => {
+      get: (/** @type {TabsState} */ s) => {
         const t = s.tabs.find(x => x.key === s.selected);
         return t ? t.id : "";
       },
@@ -58,9 +62,9 @@ export const tabs = {
   create: init => createTabs(init)
 };
 
-/** @param {any} raw @returns {Tab} */
+/** @param {ItemData} raw @returns {Tab} */
 const toTab = raw => ({
-  key: raw.key, id: raw.id || "", controls: raw.controls || "", disabled: !!raw.disabled, selected: !!raw.selected
+  key: raw.key, id: String(raw.id || ""), controls: String(raw.controls || ""), disabled: !!raw.disabled, selected: !!raw.selected
 });
 
 /** @param {MachineInit} init */
@@ -81,23 +85,28 @@ export function createTabs(init) {
 
   /** 탭 목록이 가로로 넘치면 앞·뒤로 더 있음을 알린다(옛 00-core 의 가로 넘침 표시). 몇 px 넘침은 넘침으로 보지 않는다 */
   const SLACK = 8;
+  /** @param {Pick<ScrollState, "scrollWidth" | "clientWidth" | "scrollLeft">} b */
   const overflowOf = b => {
     const max = b.scrollWidth - b.clientWidth;
     const x = Math.abs(b.scrollLeft);
     return { start: max > SLACK && x > 1, end: max > SLACK && x < max - 1 };
   };
+  /** @param {TabsState} s @param {Pick<ScrollState, "scrollWidth" | "clientWidth" | "scrollLeft"> | undefined} b @returns {TabsState} */
   const withOverflow = (s, b) => {
     if (!b) return s;
     const o = overflowOf(b);
     return o.start === s.overflow.start && o.end === s.overflow.end ? s : { ...s, overflow: o };
   };
 
+  /** @param {TabsState} s */
   const enabled = s => s.tabs.filter(t => !t.disabled);
+  /** @param {TabsState} s @param {Effect[]} fx @param {boolean} animate */
   const measureBar = (s, fx, animate) => {
     if (s.selected) fx.push({ type: "measure", target: ref("tab", s.selected), css: ["padding-left", "padding-right"], then: { type: "measured", animate } });
   };
 
-  /** 고르기. focus 면 그 탭으로 초점 */
+  /** 고르기. focus 면 그 탭으로 초점
+   * @param {TabsState} s @param {string} key @param {Effect[]} fx @param {boolean} focus @returns {TabsState} */
   function select(s, key, fx, focus) {
     const t = s.tabs.find(x => x.key === key);
     if (!t || t.disabled) return s;
@@ -108,7 +117,7 @@ export function createTabs(init) {
     return next;
   }
 
-  /** @param {TabsState} s */
+  /** @param {TabsState} s @param {MachineEvent} e @param {Effect[]} fx @returns {TabsState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "mount":
@@ -119,17 +128,17 @@ export function createTabs(init) {
         fx.push({ type: "observe", id: "list-size", on: "resize", target: ref("list"), then: { type: "resized" } });
         return s;
       case "list-scroll":
-        return withOverflow(s, /** @type {any} */ (e.scroll));
+        return withOverflow(s, /** @type {import("./contract").ScrollState} */ (e.scroll));
       case "list-measured":
-        return withOverflow(s, /** @type {any[]} */ (e.boxes)[0]);
+        return withOverflow(s, /** @type {import("./contract").Measure[]} */ (e.boxes)[0]);
       case "resized":
         measureBar(s, fx, false);
         fx.push({ type: "measure", target: ref("list"), then: { type: "list-measured" } });
         return s.ready ? { ...s, ready: false } : s;
       case "measured": {
-        const box = /** @type {any[]} */ (e.boxes)[0];
+        const box = /** @type {import("./contract").Measure[]} */ (e.boxes)[0];
         if (!box) return s;
-        const pad = n => Math.max(0, (parseFloat(box.css[n]) || 0) - 4);
+        const pad = (/** @type {string} */ n) => Math.max(0, (parseFloat(box.css[n]) || 0) - 4);
         const start = s.segmented ? 0 : pad("padding-left");
         const end = s.segmented ? 0 : pad("padding-right");
         const bar = { x: box.offsetLeft + start, w: box.offsetWidth - start - end };
@@ -162,10 +171,10 @@ export function createTabs(init) {
         return t ? select(s, t.key, fx, false) : s;
       }
       case "$items": {
-        if (e.part === "panel") return { ...s, panels: /** @type {any[]} */ (e.items).map(p => ({ key: p.key, id: p.id || "" })) };
+        if (e.part === "panel") return { ...s, panels: /** @type {import("./contract").ItemData[]} */ (e.items).map(p => ({ key: p.key, id: String(p.id || "") })) };
         if (e.part !== "tab") return s;
         // 마크업이 원천이다: 앱이 aria-selected 를 바꾸면 그 탭을 고른 것으로 받는다
-        const tabsNow = /** @type {any[]} */ (e.items).map(toTab);
+        const tabsNow = /** @type {import("./contract").ItemData[]} */ (e.items).map(toTab);
         const marked = tabsNow.find(t => t.selected);
         const keep = tabsNow.find(t => t.key === s.selected);
         const sel = marked ? marked.key : keep ? keep.key : (tabsNow.find(t => !t.disabled) || { key: null }).key;
@@ -174,13 +183,13 @@ export function createTabs(init) {
         return next;
       }
       case "$options":
-        return { ...s, segmented: /** @type {any} */ (e.options).variant === "segmented" };
+        return { ...s, segmented: /** @type {Record<string, unknown>} */ (e.options).variant === "segmented" };
       default:
         return s;
     }
   }
 
-  /** @param {TabsState} s */
+  /** @param {TabsState} s @param {string} part @param {string | undefined} key @param {(e: MachineEvent) => void} send */
   function props(s, part, key, send) {
     switch (part) {
       case "list":

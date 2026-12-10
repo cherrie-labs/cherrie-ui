@@ -7,7 +7,8 @@ import { createMachine, ref, bundle } from "./machine.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 
-/** 스크롤 상태 → 시작·끝에 닿았는가 */
+/** 스크롤 상태 → 시작·끝에 닿았는가
+ * @param {Pick<import("./contract").ScrollState, "scrollTop" | "scrollLeft" | "clientHeight" | "clientWidth" | "scrollHeight" | "scrollWidth">} st 스크롤 상태나 잰 자리 @param {boolean} horizontal @returns {{ atTop: boolean, atBottom: boolean }} */
 function edges(st, horizontal) {
   const position = horizontal ? Math.abs(st.scrollLeft) : st.scrollTop;
   const size = horizontal ? st.clientWidth : st.clientHeight;
@@ -15,6 +16,7 @@ function edges(st, horizontal) {
   return { atTop: position <= 1, atBottom: position + size >= extent - 1 };
 }
 
+/** @param {{ atTop: boolean, atBottom: boolean }} s @param {{ atTop: boolean, atBottom: boolean }} ed */
 const same = (s, ed) => ed.atTop === s.atTop && ed.atBottom === s.atBottom;
 
 /** @type {ComponentSpec} */
@@ -30,7 +32,7 @@ export const scrollArea = {
           fx.push({ type: "measure", target: ref("root"), css: ["animation-timeline", "overflow-y"], then: { type: "probe" } });
           return s;
         case "probe": {
-          const box = /** @type {any[]} */ (e.boxes)[0];
+          const box = /** @type {import("./contract").Measure[]} */ (e.boxes)[0];
           if (!box) return s;
           const tl = box.css["animation-timeline"];
           // 계산된 타임라인이 있으면 CSS 가 선을 그린다
@@ -40,14 +42,14 @@ export const scrollArea = {
           return { ...s, fallback: true, horizontal: box.css["overflow-y"] === "hidden" };
         }
         case "scroll": {
-          const ed = edges(/** @type {any} */ (e.scroll), s.horizontal);
+          const ed = edges(/** @type {import("./contract").ScrollState} */ (e.scroll), s.horizontal);
           return same(s, ed) ? s : { ...s, ...ed };
         }
         case "resize":
           fx.push({ type: "measure", target: ref("root"), then: { type: "resized" } });
           return s;
         case "resized": {
-          const box = /** @type {any[]} */ (e.boxes)[0];
+          const box = /** @type {import("./contract").Measure[]} */ (e.boxes)[0];
           if (!box) return s;
           const ed = edges(box, s.horizontal);
           return same(s, ed) ? s : { ...s, ...ed };

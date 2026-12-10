@@ -125,7 +125,7 @@ function renderVNode(inst, vn, i) {
   const ps = part ? inst.spec.parts[part] : null;
   if (ps && ps.many && vn.key !== undefined) {
     const k = `v:${vn.key}`;
-    props.ref = el => inst.register(part, k, el);
+    props.ref = /** @param {Element | null} el */ el => inst.register(part, k, el);
   }
   const d = inst.decorate ? inst.decorate({ component: inst.spec.name, part: attrs["data-cherrie-part"] || "", tag: vn.tag, attrs }) : null;
   if (d && d.className) props.className = d.className;

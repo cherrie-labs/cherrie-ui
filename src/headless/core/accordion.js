@@ -9,7 +9,8 @@ import { createMachine, flag, bundle } from "./machine.js";
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {{ key: string, open: boolean, value: string }} Item */
 
-/** 값 목록을 같은 꼴(정렬해 빈칸으로 이은 글자)로 */
+/** 값 목록을 같은 꼴(정렬해 빈칸으로 이은 글자)로
+ * @param {unknown} v @returns {string} */
 const normalize = v => {
   const list = Array.isArray(v) ? v : String(v == null ? "" : v).split(/\s+/);
   return list.map(String).filter(Boolean).sort().join(" ");
@@ -29,21 +30,23 @@ export const accordion = {
   controls: {
     value: {
       type: "string",
-      get: s => normalize(s.items.filter(it => it.open).map(it => it.value)),
+      get: (/** @type {{ items: Item[] }} */ s) => normalize(s.items.filter(it => it.open).map(it => it.value)),
       set: v => ({ type: "set-open", values: normalize(v) }),
       normalize
     }
   },
   create: init => {
-    /** @param {any[]} list @returns {Item[]} */
+    /** @param {import("./contract").ItemData[]} list @returns {Item[]} */
     const toItems = list => list.map((it, i) => ({ key: it.key, open: !!it.open, value: String(it.value || it.id || i) }));
     /** @type {{ items: Item[], wanted: string | null }} */
     const initial = { items: toItems(init.items.item || []), wanted: null };
-    /** 열린 값 목록대로 절을 연다 */
+    /** 열린 값 목록대로 절을 연다
+     * @param {Item[]} items @param {string} values @returns {Item[]} */
     const openBy = (items, values) => {
       const set = new Set(values.split(" ").filter(Boolean));
       return items.map(it => (it.open === set.has(it.value) ? it : { ...it, open: set.has(it.value) }));
     };
+    /** @param {{ items: Item[], wanted: string | null }} s @param {Item | undefined} it @param {boolean} [force] */
     const toggleOne = (s, it, force) => {
       if (!it) return s;
       const open = typeof force === "boolean" ? force : !it.open;
@@ -58,10 +61,10 @@ export const accordion = {
         switch (e.type) {
           case "toggle": {
             const it = typeof e.index === "number" ? s.items[e.index] : s.items.find(x => x.key === e.key);
-            return toggleOne(s, it, e.force);
+            return toggleOne(s, it, typeof e.force === "boolean" ? e.force : undefined);
           }
           case "native-toggle":
-            return toggleOne(s, s.items.find(x => x.key === e.key), e.force);
+            return toggleOne(s, s.items.find(x => x.key === e.key), typeof e.force === "boolean" ? e.force : undefined);
           case "set-open": {
             const values = /** @type {string} */ (e.values);
             // 절을 아직 모르면(붙기 전) 바라는 값으로 두었다가 절을 읽을 때 연다
@@ -71,7 +74,7 @@ export const accordion = {
           case "$items": {
             if (e.part !== "item") return s;
             // 브라우저가 원천이다: 누르기·찾기·같은 name 의 닫힘이 바꾼 open 을 그대로 받는다
-            const items = toItems(/** @type {any[]} */ (e.items));
+            const items = toItems(/** @type {import("./contract").ItemData[]} */ (e.items));
             return s.wanted != null && items.length ? { items: openBy(items, s.wanted), wanted: null } : { ...s, items };
           }
           default:
