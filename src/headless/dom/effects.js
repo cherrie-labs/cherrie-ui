@@ -6,6 +6,7 @@
 /** @typedef {import("../core/contract").Ref} Ref */
 /** @typedef {import("../core/contract").MachineEvent} MachineEvent */
 import { asOwnWrite } from "./own-write.js";
+import { moveInto, moveBack } from "./move.js";
 
 /** Tab 으로 갈 수 있는 요소. 지금 src/js 의 Cherrie.focus.selector 와 같다 */
 
@@ -15,10 +16,47 @@ export const TABBABLE = 'a[href],button:not([disabled]),input:not([disabled]),se
 const EXIT_FALLBACK_MS = 600;
 
 /**
+ * 폼 조작부를 처음 값(defaultSelected·defaultChecked·defaultValue)으로 되돌린다. 바뀐 것만 사용자 입력처럼 사건을 낸다:
+ * select·체크 칸·라디오는 change, 그 밖의 칸은 input 다음 change. 계약 변경(0.2 7단계 FilterBar)
+ * @param {Element} target
+ */
+function restoreDefault(target) {
+  const View = target.ownerDocument.defaultView;
+  if (!View) return;
+  const fire = (/** @type {string} */ name) => target.dispatchEvent(new View.Event(name, { bubbles: true }));
+  // 요소 종류는 살아 있는 값으로 가른다(다른 창의 요소도 같게). 선택 상자만 selectedOptions, 입력 칸·글 칸만 defaultValue 와 setRangeText 가 함께 있다
+  if ("selectedOptions" in target) {
+    const opts = [.../** @type {HTMLSelectElement} */ (target).options];
+    if (!opts.some(o => o.selected !== o.defaultSelected)) return;
+    opts.forEach(o => { o.selected = o.defaultSelected; });
+    fire("change");
+    return;
+  }
+  if (!("defaultValue" in target) || !("setRangeText" in target)) return;
+  const el = /** @type {HTMLInputElement} */ (target);
+  // 원형의 setter 로 넣는다(React 가 기억한 값과 견주어 사건을 버리지 않게. fill 효과와 같은 까닭)
+  const proto = Object.getPrototypeOf(el);
+  if (el.type === "checkbox" || el.type === "radio") {
+    if (el.checked === el.defaultChecked) return;
+    const d = Object.getOwnPropertyDescriptor(proto, "checked");
+    if (d && d.set) d.set.call(el, el.defaultChecked); else el.checked = el.defaultChecked;
+    fire("change");
+    return;
+  }
+  if (el.value === el.defaultValue) return;
+  const d = Object.getOwnPropertyDescriptor(proto, "value");
+  if (d && d.set) d.set.call(el, el.defaultValue); else el.value = el.defaultValue;
+  fire("input");
+  fire("change");
+}
+
+/**
  * @param {{
  *   resolve: (ref: Ref) => Element | Element[] | null,
  *   send: (event: MachineEvent) => void,
- * }} io
+ *   settle?: () => void,
+ * }} io  settle 은 앞 효과가 일으킨 작성자 화면 갱신을 지금 DOM 에 반영한다(React 는 flushSync). 선택자로 찾아 누르는 pick 이
+ *        앞 pick 의 결과(눌림 속성)를 읽기 전과, 그런 pick 뒤의 restore-focus 앞에 부른다. 갱신이 동기인 바닐라는 주지 않는다. 계약 변경(0.2 7단계 FilterBar)
  */
 export function createEffectRunner(io) {
   const timers = new Map();
@@ -29,7 +67,11 @@ export function createEffectRunner(io) {
   const watchers = new Map();
   /** @type {Map<string, () => void>} listen 효과의 떼기 */
   const listeners = new Map();
+  /** @type {Set<Element>} move 효과로 옮겨 가 있는 요소 */
+  const moved = new Set();
   let dead = false;
+  /** 선택자로 누른 pick 뒤 아직 restore-focus 를 만나지 않았다 */
+  let pickedSince = false;
 
   /** @returns {any} */
   const one = r => {
@@ -245,6 +287,9 @@ export function createEffectRunner(io) {
         return;
       }
       case "restore-focus": {
+        // 앞서 선택자로 누른(pick) 작성자 요소가 초점을 옮겼으면(MultiSelect 지우기 단추) 그 갱신을 먼저 반영해야 되돌린 초점이 남는다
+        if (pickedSince && io.settle) io.settle();
+        pickedSince = false;
         // prefer 가 있으면 그리로, 없으면 기억한 요소로. 기억한 요소가 문서에서 빠졌으면 옮기지 않는다
         const back = remembered.get(fx.id);
         remembered.delete(fx.id);
@@ -381,10 +426,31 @@ export function createEffectRunner(io) {
         return;
       }
       case "pick": {
+        // select 가 있으면 대상들 안에서 그 선택자에 맞는 요소를 문서 차례로 모두 누른다. 누를 때마다 다시 찾지 않는다(앞 요소를 누른 결과로 바뀐 것은
+        // 다음 pick 효과가 본다). 계약 변경(0.2 7단계 FilterBar)
+        if (fx.select) {
+          const sel = fx.select;
+          if (io.settle) io.settle();
+          pickedSince = true;
+          all(fx.target).flatMap(t => [...t.querySelectorAll(sel)]).forEach(el => { if (!dead) el.click(); });
+          return;
+        }
         const el = one(fx.target);
         if (el) el.click();
         return;
       }
+      case "restore-default":
+        all(fx.target).flatMap(t => (fx.select ? [...t.querySelectorAll(fx.select)] : [t])).forEach(restoreDefault);
+        return;
+      case "move": {
+        const into = one(fx.into);
+        if (!into) return;
+        all(fx.target).forEach(el => { if (moveInto(el, into)) moved.add(el); });
+        return;
+      }
+      case "move-back":
+        all(fx.target).forEach(el => { moveBack(el); moved.delete(el); });
+        return;
       case "fill": {
         // 사용자가 친 것처럼 글자를 넣는다: value 를 바꾸고 input·change 를 낸다(다른 부품이 품은 칸의 글자를 바꿀 때)
         const el = /** @type {any} */ (one(fx.target));
@@ -578,6 +644,9 @@ export function createEffectRunner(io) {
       [...watchers.keys()].forEach(stopWatch);
       [...listeners.values()].forEach(off => off());
       remembered.clear();
+      // 옮긴 요소는 떼어질 때 원래 자리로 되돌린다(옮겨 간 곳 — 연결 층이 만든 시트 — 과 함께 지워지지 않게)
+      moved.forEach(el => moveBack(el));
+      moved.clear();
     }
   };
 }

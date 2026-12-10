@@ -82,6 +82,23 @@ export function findPart(root, name, spec, scope, claimedByInner, partEls) {
 }
 
 /**
+ * 폼 조작부가 처음 값과 다른가(ReadSpec.changed). select 는 꺼지지 않았고 옵션 고름이 defaultSelected 와 다를 때,
+ * 체크 칸·라디오는 처음에 꺼져 있다가 켜졌을 때, 그 밖의 칸은 꺼지지 않았고 value 가 defaultValue 와 다를 때
+ * @param {Element} el
+ */
+export function isChanged(el) {
+  // 요소 종류는 살아 있는 값으로 가른다(선택 상자만 selectedOptions, 입력 칸·글 칸만 defaultValue 가 있다)
+  if ("selectedOptions" in el) {
+    const s = /** @type {HTMLSelectElement} */ (el);
+    return !s.disabled && [...s.options].some(o => o.selected !== o.defaultSelected);
+  }
+  if (!("defaultValue" in el)) return false;
+  const i = /** @type {HTMLInputElement} */ (el);
+  if (i.type === "checkbox" || i.type === "radio") return i.checked && !i.defaultChecked;
+  return !i.disabled && i.value !== i.defaultValue;
+}
+
+/**
  * 값 하나 읽기
  * @param {ReadSpec} rs
  * @param {Element | null} el 기본 대상(옵션이면 root, 모음 항목이면 항목)
@@ -103,6 +120,11 @@ export function readValue(rs, el, partEl) {
     let n = 0;
     for (let p = node.parentElement; p; p = p.parentElement) if (p.matches(rs.depth)) n++;
     return n;
+  }
+  if (node && rs.count) {
+    // 안쪽에서 선택자에 맞는 요소 수. changed 면 처음 값과 다른 폼 조작부만. 계약 변경(0.2 7단계 FilterBar)
+    const hits = [...node.querySelectorAll(rs.count)];
+    return rs.changed ? hits.filter(isChanged).length : hits.length;
   }
   if (node && rs.ancestor) node = node.closest(rs.ancestor);
   if (node && rs.descendant) node = node.querySelector(rs.descendant);
@@ -129,6 +151,8 @@ export function watchedAttrs(rs, out = new Set()) {
   if (rs.any) rs.any.forEach(r => watchedAttrs(r, out));
   if (rs.attr) out.add(rs.attr);
   if (rs.prop) out.add(rs.prop.split(".")[0].toLowerCase());
+  // 세는 선택자 안의 속성 이름(aria-pressed, data-default …)
+  if (rs.count) for (const m of rs.count.matchAll(/\[([a-zA-Z][\w-]*)/g)) out.add(m[1].toLowerCase());
   return out;
 }
 

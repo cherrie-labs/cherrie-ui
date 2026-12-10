@@ -197,8 +197,26 @@ export type Effect =
   | { type: "replay"; target: Ref; attr: string; closest?: string }
   /** 입력 칸의 글자를 모두 고른다(select()) */
   | { type: "select"; target: Ref }
-  /** 요소를 누른다(click()). 숨긴 파일 칸의 고르기 창을 연다 */
-  | { type: "pick"; target: Ref }
+  /**
+   * 요소를 누른다(click()). 숨긴 파일 칸의 고르기 창을 연다.
+   * select 가 있으면 target 요소(들) 안에서 그 선택자(태그·속성 조건)에 맞는 요소를 문서 차례로 모두 누른다(FilterBar 의 초기화가 칩을 눌러 되돌린다).
+   * 맞는 요소는 효과를 시작할 때 한 번 찾는다. select 는 계약 변경(0.2 7단계 FilterBar)
+   */
+  | { type: "pick"; target: Ref; select?: string }
+  /**
+   * 폼 조작부를 처음 값(defaultSelected·defaultChecked·defaultValue)으로 되돌린다. 바뀐 것만 사용자 입력처럼 사건을 낸다
+   * (select·체크 칸·라디오는 change, 그 밖의 칸은 input 다음 change). select 가 있으면 target 안에서 그 선택자에 맞는 요소들이 대상이다.
+   * 계약 변경(0.2 7단계 FilterBar)
+   */
+  | { type: "restore-default"; target: Ref; select?: string }
+  /**
+   * target 요소(들)를 듣개·상태째 into 요소의 끝으로 옮긴다. 원래 자리에는 표식을 남긴다. 옮겨 가 있는 동안 연결 층은 그 요소를
+   * 여전히 그 부위의 요소로 본다(바닐라의 부위 찾기·문서 감시). 실행기를 없애면(부품을 떼면) 옮긴 요소는 원래 자리로 돌아간다.
+   * 좁은 폭의 FilterBar 가 거르기 묶음을 바닥 시트로 옮긴다. 계약 변경(0.2 7단계 FilterBar)
+   */
+  | { type: "move"; target: Ref; into: Ref }
+  /** move 로 옮긴 target 요소(들)를 원래 자리로 되돌린다. 계약 변경(0.2 7단계 FilterBar) */
+  | { type: "move-back"; target: Ref }
   /** 사용자가 친 것처럼 칸에 글자를 넣는다(value 를 바꾸고 input·change 를 낸다). 묶음 부품이 품은 다른 부품의 칸을 바꿀 때. 계약 변경(0.2 7단계 input) */
   | { type: "fill"; target: Ref; value: string }
   /**
@@ -393,7 +411,11 @@ export type Finder =
 export interface Placement {
   near: string;
   up?: number;
-  where: "append" | "prepend" | "before" | "after";
+  /**
+   * body 는 near 요소가 든 문서의 body 끝이다(뿌리의 CSS 를 물려받지 않아야 하는 시트). 요소를 직접 그리는 연결 층은 포털로 그린다(Vue 는 body, React 는 사건 위임 때문에 near 를 담은 뿌리 그릇 끝).
+   * body 에 만든 요소는 뿌리 밖에 있어도 그 부품의 것이다. 계약 변경(0.2 7단계 FilterBar)
+   */
+  where: "append" | "prepend" | "before" | "after" | "body";
   /** 기준 요소에서 이 선택자(태그·속성 조건만)에 맞는 가장 가까운 조상(자신 포함)으로 옮긴다. 없으면 이 자리는 없다. 계약 변경(0.2 7단계 input) */
   closest?: string;
 }
@@ -436,6 +458,16 @@ export interface ReadSpec {
   exclusive?: true;
   /** 자식 요소 수(<wbr> 은 세지 않는다). 글자만 든 요소인지 가린다 */
   elements?: true;
+  /**
+   * 안쪽에서 이 선택자(태그·속성 조건)에 맞는 요소의 수. 계약 변경(0.2 7단계 FilterBar).
+   * 선택자 안의 속성 이름은 지켜보는 속성이 된다. 속성이 아닌 값(selected·checked·value)의 바뀜은 사건 때 다시 읽기(PartSpec.live)로 본다
+   */
+  count?: string;
+  /**
+   * count 와 함께: 폼 조작부가 처음 값과 다른 것만 센다. select 는 꺼지지 않았고 옵션 고름이 defaultSelected 와 다를 때,
+   * 체크 칸·라디오는 처음에 꺼져 있다가 켜졌을 때, 그 밖의 칸은 꺼지지 않았고 value 가 defaultValue 와 다를 때. 계약 변경(0.2 7단계 FilterBar)
+   */
+  changed?: true;
   /** 앞의 것이 비면 차례로 본다 */
   any?: ReadSpec[];
   default?: unknown;

@@ -211,7 +211,7 @@ interface VNode { tag: string; key?: string; attrs?; style?; on?; children?: Arr
 
 ## 효과
 
-DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `createEffectRunner({ resolve, send })`가 한다. 실행기는 효과의 종류로만 갈라지고 부품을 모른다. 바닐라·React·나중의 Vue·Svelte가 같은 실행기를 쓴다.
+DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `createEffectRunner({ resolve, send, settle? })`가 한다. `settle`은 앞 효과가 일으킨 작성자 화면 갱신을 지금 반영하는 연결 층 함수다(React는 `flushSync`). 선택자로 누르는 `pick` 앞과 그 뒤의 `restore-focus` 앞에 부른다. 공통 연결 층(`dom/instance.js`)도 live 모음 부위를 사건 때 다시 읽기 전에 부른다. 실행기는 효과의 종류로만 갈라지고 부품을 모른다. 바닐라·React·나중의 Vue·Svelte가 같은 실행기를 쓴다.
 
 | 효과 | 실행기가 하는 일 |
 | --- | --- |
@@ -236,7 +236,9 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | `validity` | 입력 칸의 `setCustomValidity(message)`. 폼 검사가 다른 부품이 건 오류를 알아본다 |
 | `replay` | 한 번 도는 움직임(오류 흔들림)을 다시 돌린다. `attr`를 지웠다가 다시 달고 `animationend`에 지운다. 움직임 줄이기면 달지 않는다 |
 | `select` | 입력 칸의 글자를 모두 고른다 |
-| `pick` | 요소를 누른다(숨긴 파일 칸의 고르기 창) |
+| `pick` | 요소를 누른다(숨긴 파일 칸의 고르기 창). `select`가 있으면 대상들 안에서 그 선택자에 맞는 요소를 문서 차례로 모두 누른다(FilterBar 「초기화」의 칩) |
+| `restore-default` | 대상(또는 그 안의 `select`에 맞는 것) 폼 조작부를 처음 값(`defaultSelected`·`defaultChecked`·`defaultValue`)으로 되돌리고, 바뀐 것에만 사용자가 바꾼 것처럼 `input`·`change`를 낸다 |
+| `move`, `move-back` | 대상 요소들을 `into` 끝으로 옮기고 원래 자리에 표시를 남긴다. `move-back`은 표시 자리로 되돌린다. 실행기를 없애면 옮겨 간 것을 모두 되돌린다(FilterBar 묶음을 시트 몸으로) |
 | `fill` | 사용자가 친 것처럼 칸에 글자를 넣는다(value를 바꾸고 `input`·`change`를 낸다). 묶음 부품(DateTimeInput)이 품은 다른 부품의 칸을 바꿀 때 |
 | `observe-resize` | `targets`의 크기가 바뀌거나 글꼴을 다 읽으면 `then`을 보낸다. 같은 `id`는 바꿔 단다 |
 | `watch-overflow` | 가로로 넘치는 칸에 앞·뒤로 더 있음을 `data-overflow-start`·`data-overflow-end`로 알린다(스크롤·크기 바뀜마다). 옛 `00-core.js`의 가로 넘침 표시 |
@@ -348,6 +350,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계 묶음 D·A 합치기 | 효과 이름이 겹쳐 list-b의 `measure`(`{ target, into, vars, reveal }`, CSS 변수로 적기)를 `measure-into`로 바꿨다. `measure`는 묶음 D의 재서 알리기(`{ target, css, then }`)다. `observe`는 묶음 D 판 하나(`scroll`·`resize`·`media`·`tab-loop`)로 두고, `media`는 창이 없거나 `matchMedia`가 없으면 `matches: false`를 한 번 보낸다(Select 회복 행의 동작) | 실행기를 이 판으로 올린다. Segmented 코어는 `measure-into`를 낸다 |
 | 7단계 input(#107 병합: 한 벌로) | 묶음 A와 같은 일을 하던 것을 하나로 합쳤다. 미디어 지켜보기는 효과 `observe`(`on: "media"`)·`unobserve` 하나(`media`·`cancel-media`를 뗐다). 안쪽 요소에서 읽기는 `ReadSpec.descendant` 하나(`child`를 뗐다). 사건이 난 항목은 `EventInfo.targetItems` 하나(`targetKey`를 뗐다. 폼 검사는 `targetItems.control`). 제어 값 견주기는 `values.js`의 `sameValue`(배열은 칸마다) 하나(`intern`을 뗐다. 배열 `get`이 같은 객체를 돌려줄 필요가 없다). `ControlSpec.nullable`은 「알리는 값이 null 일 수 있다」 하나(NumberInput `value`는 `nullable: true`, Slider는 달지 않는다). `ControlSpec.type`은 `"boolean" \| "string" \| "number" \| "string[]"`(TagInput `value`는 `"string[]"`) | DOM 연결 층: 칸 글자 맞추기(`dom/settle.js`)의 쓰기도 연결 층의 쓰기(`asOwnWrite`)로 표시해 바닐라 값 가로채기가 다시 읽지 않는다. React 생성 타입: NumberInput `value?: number \| null`·`onValueChange(value: number \| null)`, Slider `onValueChange(value: number)`, TagInput `value?: readonly string[] \| null` |
 | 7단계 묶음 D·input 합치기 | `Machine.children(part, key)`의 `key` 하나가 두 쓰임을 맡는다: 모음 부위 항목 요소 안의 자식(묶음 D)과 `generate.each`로 만드는 부위의 자식(input). 제어 값 맞추기(`sameValue`·`give`·`fixed`)는 input 판 하나다 | 없음 |
+| 7단계 FilterBar | `Placement.where`에 `"body"`(near 부위가 든 문서의 body 끝에 만든다). `ReadSpec`에 `count`(선택자에 맞는 요소 수)·`changed`(`count`와 함께: 처음 값과 다른 폼 조작부만 센다). 효과 `pick`의 `select`, `restore-default`, `move`·`move-back`. 실행기 `io.settle`(live 다시 읽기 앞에도) | 바닐라: 옮겨 간 요소를 그 부위의 것으로 계속 보고, 만든 것 안쪽 판정은 옮긴 요소에서 멈춘다. 떼면 만든 `<dialog>`가 열려 있으면 닫고 뺀다. `count` 선택자의 속성 이름을 지켜본다. React: `"body"` 부위는 near 부위를 담은 React 뿌리 그릇 끝으로 포털한다(문서 body 로 내면 그 안으로 옮긴 작성자 요소의 React 사건이 죽는다). Vue: `Teleport to="body"`. 생성기: `"body"` 자리는 기준 부위 안 끝으로 잡는다. FilterBar 작성자 마크업: 직접 둔 시트의 몸에 `data-cherrie-part="body"`, 직접 둔 「필터」 단추에 `data-cherrie-part="toggle"`(옛 스크립트는 클래스로 찾았다) |
 
 ## 요소를 그리는 연결 층(React·Vue)
 

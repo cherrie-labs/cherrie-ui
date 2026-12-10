@@ -1,0 +1,88 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/filter-bar.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { filterBar as spec } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
+import { describe, createDecorator } from "../design/decorate.js";
+import { cx, icon } from "./shared.js";
+
+const h = React.createElement;
+// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
+const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "FilterBar" });
+
+/** 헤드리스 부위 toggle. 「필터 N」 단추. 접는 묶음이 있으면 헤드리스가 검색 칸 뒤(없으면 바 맨 앞)에 만든다. 넓은 폭에서는 디자인 CSS 가 숨긴다 */
+const FilterBarToggle = React.forwardRef(function FilterBarToggle({ className, children, ...props }, ref) {
+  return h(H.Toggle, { ...props, ref, className: cx("cherrie-btn", "cherrie-btn--secondary", "cherrie-btn--sm", "cherrie-filter-bar__sheet-toggle", className) }, children);
+});
+FilterBarToggle.displayName = "FilterBar.Toggle";
+
+/** 헤드리스 부위 sheet. 「필터」 바닥 시트(<dialog data-cherrie="bottom-sheet">). data-sheet 가 가리키는 시트가 없으면 헤드리스가 문서 body 끝에 만든다(React 는 앱 뿌리 그릇 끝, Vue 는 body 로 포털). 접은 묶음이 몸으로 옮겨 온다 */
+const FilterBarSheet = React.forwardRef(function FilterBarSheet({ className, children, ...props }, ref) {
+  return h(H.Sheet, { ...props, ref, className: cx("cherrie-bottom-sheet", "cherrie-bottom-sheet--adaptive", "cherrie-filter-bar__sheet", className) }, children);
+});
+FilterBarSheet.displayName = "FilterBar.Sheet";
+
+/** 헤드리스 부위 root. 목록·표 위의 도구 한 줄. 이름(aria-label)은 작성자가 준다. 바 폭이 640px 미만이면 data-narrow="sheet" 묶음을 「필터 N」 단추 뒤 바닥 시트로 접는다 */
+const FilterBarRoot = React.forwardRef(function FilterBarRoot({ className, children, ...props }, ref) {
+  return h(H.Root, { "role": "group", ...props, ref, className: cx("cherrie-filter-bar", className) }, h(H.Slot, { part: "toggle", rank: 1, render: FilterBarToggle }), children == null ? children : h(H.Scope, { ranks: {"toggle":1} }, children), h(FilterBarSheet));
+});
+FilterBarRoot.displayName = "FilterBar.Root";
+
+/** 헤드리스 부위 search. 검색 칸(input type=search)을 든 상자. 「필터 N」 단추가 그 뒤에 선다 */
+const FilterBarSearch = React.forwardRef(function FilterBarSearch({ className, children, ...props }, ref) {
+  return h(React.Fragment, null, h(H.Search, { ...props, ref, className: cx("cherrie-input-wrap", "cherrie-filter-bar__search", className) }, children == null ? children : h(H.Scope, { ranks: {"toggle":0} }, children)), h(H.Slot, { part: "toggle", rank: 0, render: FilterBarToggle }));
+});
+FilterBarSearch.displayName = "FilterBar.Search";
+
+/** 헤드리스 부위 group. 거르기·정렬 묶음. 이름(aria-label)을 준다. data-narrow="sheet" 면 좁은 폭에서 시트로 접힌다. 칩 묶음이면 cherrie-tag-group 을 함께 단다 */
+const FilterBarGroup = React.forwardRef(function FilterBarGroup({ className, children, ...props }, ref) {
+  return h(H.Group, { "role": "group", ...props, ref, className: cx("cherrie-filter-bar__group", className) }, children);
+});
+FilterBarGroup.displayName = "FilterBar.Group";
+
+/** 디자인만의 부위(span). 묶음 이름(「정렬」). 시트 안에서는 칩 위 제목 줄이 된다 */
+const FilterBarLabel = React.forwardRef(function FilterBarLabel({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-filter-bar__label", className) }, children);
+});
+FilterBarLabel.displayName = "FilterBar.Label";
+
+/** 디자인만의 부위(hr) */
+const FilterBarSeparator = React.forwardRef(function FilterBarSeparator({ as, className, children, ...props }, ref) {
+  return h(as || "hr", { "aria-orientation": "vertical", ...props, ref, className: cx("cherrie-filter-bar__sep", className) }, children);
+});
+FilterBarSeparator.displayName = "FilterBar.Separator";
+
+/** 디자인만의 부위(div). 동작 묶음(내보내기 등). 오른쪽 끝에 붙는다 */
+const FilterBarActions = React.forwardRef(function FilterBarActions({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...props, ref, className: cx("cherrie-filter-bar__actions", className) }, children);
+});
+FilterBarActions.displayName = "FilterBar.Actions";
+
+/** 디자인만의 부위(span). 동작 단추의 글자. 좁은 폭에서 단추가 아이콘만 남기고 이 글자는 낭독용 이름으로 남는다 */
+const FilterBarActionLabel = React.forwardRef(function FilterBarActionLabel({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-filter-bar__action-label", className) }, children);
+});
+FilterBarActionLabel.displayName = "FilterBar.ActionLabel";
+
+/** 헤드리스 부위 reset. 작성자가 둔 시트(data-sheet) 안의 「초기화」 단추(data-filter-reset). 헤드리스가 만든 시트에는 이미 있다 */
+const FilterBarReset = React.forwardRef(function FilterBarReset({ className, children, ...props }, ref) {
+  return h(H.Reset, { ...props, ref, className: cx(className) }, children);
+});
+FilterBarReset.displayName = "FilterBar.Reset";
+
+/** 공급자. DOM 을 그리지 않는다. 옵션(sheet, sheetFound, sheetMade)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+export function FilterBar(props) {
+  return h(H, props);
+}
+// 만들어 넣는 부위(Toggle, Sheet)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
+Object.assign(FilterBar, {
+  Root: FilterBarRoot,
+  Search: FilterBarSearch,
+  Group: FilterBarGroup,
+  Label: FilterBarLabel,
+  Separator: FilterBarSeparator,
+  Actions: FilterBarActions,
+  ActionLabel: FilterBarActionLabel,
+  Reset: FilterBarReset,
+  useApi: H.useApi,
+  Headless: H
+});

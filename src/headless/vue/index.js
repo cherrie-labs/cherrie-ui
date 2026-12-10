@@ -5,7 +5,7 @@
    3. 요소 참조: 부위 컴포넌트의 ref 함수로 요소를 등록한다.
    제어 값은 v-model:<이름>(update:<이름> 사건)으로 받는다. Vue 3.5 이상(useId). */
 
-import { defineComponent, h, inject, provide, shallowRef, ref, computed, watch, onMounted, onBeforeUnmount, onUpdated, useId } from "vue";
+import { defineComponent, h, Teleport, inject, provide, shallowRef, ref, computed, watch, onMounted, onBeforeUnmount, onUpdated, useId } from "vue";
 import { createInstance, infoOf, pascal } from "../dom/instance.js";
 import { keepAuthorTrue } from "../dom/attr-merge.js";
 import { attachNested } from "../dom/nested.js";
@@ -212,6 +212,8 @@ export function createComponent(spec, opts = {}) {
         const kids = inst.view().children(names[0], main.many ? key : undefined);
         const el = kids !== undefined ? h(tag, out, kids.map((/** @type {VNode | string} */ c, /** @type {number} */ i) => renderVNode(inst, c, i))) : h(tag, out, slots.default ? slots.default() : undefined);
         const extra = main.many ? eachNodes(inst, names[0], key) : [];
+        // body 에 만드는 부위(generate.where = "body", 뿌리의 CSS 를 물려받지 않는 시트)는 body 로 옮겨 그린다. 계약 변경(0.2 7단계 FilterBar)
+        if (main.generate && main.generate.where === "body") return h(Teleport, { to: "body" }, [el]);
         return extra.length ? [el, ...extra] : el;
       };
     }

@@ -48,6 +48,8 @@ if (!pickArg || pickArg.includes('Select')) REACT_SCENARIOS.push(['SelectSheet',
 for (const n of ['Tabs', 'Accordion', 'Stepper', 'Pagination', 'SidebarNav', 'MobileNav', 'TopNav', 'ScrollArea', 'TableOfContents']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
 // 입력 부품 묶음(0.2 7단계 input)
 for (const n of INPUT_REACT) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
+// 7단계 FilterBar(390px): 「필터 N」 단추, body 로 포털한 바닥 시트, 묶음 옮기기
+if (!pickArg || pickArg.includes('FilterBar')) REACT_SCENARIOS.push(['FilterBar', SCENARIOS.FilterBar]);
 
 /** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 원인을 확인하기 전에는 아무것도 적지 않는다(눈으로 같아도 허용으로 덮지 않는다) */
 const SHOT_ALLOW = {};

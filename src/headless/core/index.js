@@ -75,3 +75,8 @@ import { formLayout } from "./form-layout.js";
 import { upload } from "./upload.js";
 export { calendar, dateInput, dateRangeInput, datetimeInput, timeInput, numberInput, otpInput, tagInput, slider, fieldValidate, formLayout, upload };
 specs.push(calendar, dateInput, dateRangeInput, datetimeInput, timeInput, numberInput, otpInput, tagInput, slider, fieldValidate, formLayout, upload);
+
+/* 7단계 FilterBar: 좁은 폭에서 거르기 묶음을 바닥 시트로 접는 도구 줄 */
+import { filterBar } from "./filter-bar.js";
+export { filterBar };
+specs.push(filterBar);

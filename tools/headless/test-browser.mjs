@@ -48,6 +48,8 @@ try {
     ['Toolbar', 'toolbar.more', 14],
     // ContextMenu 는 없다: 그 클래스는 모두 작성자 마크업에서 오고 코어가 그려 대응표 클래스를 받는 요소가 없다
     ['CommandPalette', 'command-palette.item-next', 1],
+    // FilterBar: 코어가 만드는 「필터 N」 단추의 클래스. 첫 걸음(390px)에서 보인다
+    ['FilterBar', 'filter-bar.toggle', 1],
     // List·RowList·TreeList 는 없다: 클래스가 모두 작성자 마크업에 있고 코어가 그려 대응표 클래스를 받는 요소가 없다
   ];
   for (const [component, drop, n] of CONTROLS) {

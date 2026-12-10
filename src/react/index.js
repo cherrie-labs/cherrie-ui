@@ -26,6 +26,7 @@ export { DoDont } from "./DoDont.js";
 export { Drawer } from "./Drawer.js";
 export { EmptyState } from "./EmptyState.js";
 export { FieldValidate } from "./FieldValidate.js";
+export { FilterBar } from "./FilterBar.js";
 export { FormLayout } from "./FormLayout.js";
 export { Grid } from "./Grid.js";
 export { Heading } from "./Heading.js";

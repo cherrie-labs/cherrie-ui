@@ -23,6 +23,8 @@ PILOT_SCRIPTS.push('list.js', 'row-list.js', 'tree-list.js');
 // 7단계 묶음 D(탐색·쪽 틀)
 PILOT_SCRIPTS.push('tabs.js', 'accordion.js', 'stepper.js', 'pagination.js', 'sidebar.js', 'mobile-nav.js', 'top-nav.js', 'scroll-area.js');
 PILOT_SCRIPTS.push('app-shell.js', 'table-of-contents.js', 'frame.js');
+// 7단계 FilterBar: 좁은 폭에서 거르기 묶음을 바닥 시트로 접는다(바닥 시트 자체는 아직 옛 스크립트가 맡는다)
+PILOT_SCRIPTS.push('filter-bar.js');
 
 /**
  * 미리보기 마크업에 더하는 것(부품별). 판정 자료 「클래스와 data-cherrie-part 를 둘 다 다는 부위」가 여기서 나온다.
