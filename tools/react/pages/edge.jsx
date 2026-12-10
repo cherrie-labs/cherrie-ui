@@ -4,7 +4,7 @@ import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import { dialog, drawer, combobox, menu } from '../../../src/headless/core/index.js';
 import { createComponent, CherrieRoot } from '../../../src/headless/react/index.js';
-import { Menu as SMenu, Drawer as SDrawer } from '../../../src/react/index.js';
+import { Menu as SMenu, Drawer as SDrawer, Select as SSelect } from '../../../src/react/index.js';
 
 const Dialog = createComponent(dialog);
 const Combobox = createComponent(combobox);
@@ -169,7 +169,28 @@ function BackNoHead() {
   );
 }
 
-const SCENES = { NullValue, NumValue, RefuseClose, RejectOpen, Echo, CondRoot, SuspenseRoot, CheckMenu, PlainMenu, BlockEsc, TitleLink, BackNoHead };
+/** 폼 안의 비제어 Select: reset 이면 트리거 글자도 처음 값으로, 필수 칸을 비운 채 제출하면 트리거로 초점, optgroup 사이에 낀 항목은 그 자리에 */
+function FormSelect() {
+  return (
+    <form id="fs-form" onSubmit={e => e.preventDefault()}>
+      <SSelect ids={{ source: 'fs-sel' }}>
+        <SSelect.Label htmlFor="fs-sel">담당 팀</SSelect.Label>
+        <SSelect.Root>
+          <SSelect.Source id="fs-sel" required defaultValue="">
+            <SSelect.Option value="">선택해 주세요</SSelect.Option>
+            <optgroup label="개발"><SSelect.Option>프론트엔드</SSelect.Option></optgroup>
+            <SSelect.Option>디자인</SSelect.Option>
+            <optgroup label="개발"><SSelect.Option>인프라</SSelect.Option></optgroup>
+          </SSelect.Source>
+        </SSelect.Root>
+      </SSelect>
+      <button type="submit" id="fs-submit">제출</button>
+      <button type="reset" id="fs-reset">되돌리기</button>
+    </form>
+  );
+}
+
+const SCENES = { NullValue, NumValue, RefuseClose, RejectOpen, Echo, CondRoot, SuspenseRoot, CheckMenu, PlainMenu, BlockEsc, TitleLink, BackNoHead, FormSelect };
 window.onerror = m => L(`ERR ${m}`);
 const origErr = console.error;
 console.error = (...a) => { L(`CE ${String(a[0]).slice(0, 160)}`); origErr(...a); };

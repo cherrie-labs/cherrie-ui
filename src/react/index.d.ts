@@ -1,15 +1,23 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/*.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import type * as React from "react";
+import type { HeadlessComponent } from "../headless/react/index.js";
 
-/** 공급자 공통 prop. on<사건> 은 코어가 내는 cherrie-<부품>:<사건> 을 받는다(onSelect, onQuery, onCreate …) */
-export interface ProviderProps {
+/**
+ * 공급자 공통 prop. on<사건> 은 코어가 내는 cherrie-<부품>:<사건> 을 받는다(onSelect, onQuery, onCreate …).
+ * Api 는 부품마다의 명령형 API(이름은 코어 명세에서 읽는다)
+ */
+export interface ProviderProps<Api = Record<string, (...args: unknown[]) => unknown>> {
   children?: React.ReactNode;
   /** 부위 id 를 정해 줄 때(작성자 id 가 필요한 부위: Menu 의 content 등) */
   ids?: Record<string, string>;
   /** 명령형 API(open, close, setOptions …)를 받는 ref */
-  apiRef?: React.Ref<Record<string, (...args: any[]) => any> | null>;
-  [event: `on${string}`]: ((...args: any[]) => void) | undefined;
+  apiRef?: React.Ref<Api | null>;
+  /** 받는 값은 사건마다 다르다(사건의 detail 과 DOM 사건). 어떤 꼴의 처리 함수도 받는다 */
+  [event: `on${string}`]: ((...args: never[]) => void) | undefined;
 }
+
+/** 부품의 명령형 API 타입: React.useRef<ApiOf<typeof Dialog> | null>(null) 로 apiRef 에 준다 */
+export type ApiOf<C> = C extends { useApi(): infer A } ? NonNullable<A> : never;
 
 export declare const ActionBar: StaticPart<"div", {  }>;
 
@@ -76,22 +84,52 @@ export declare const Checkbox: StaticPart<"label", {  }> & {
 
 export declare const Cluster: StaticPart<"div", { gap?: "2" | 2 | "4" | 4 | "8" | 8 | "12" | 12 | "16" | 16 | "24" | 24 | "32" | 32 | "tight" | "item" | "group" | "block" | "section"; justify?: "start" | "center" | "end" | "between"; align?: "top" | "bottom" | "baseline"; nowrap?: boolean }>;
 
-export declare const Combobox: ((props: ProviderProps & { disabled?: boolean; readOnly?: boolean; invalid?: boolean; async?: boolean; creatable?: boolean; debounce?: number; name?: boolean; emptyText?: string; loadingText?: string; inputValue?: string; hiddenValue?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string) => void }) => React.ReactElement) & {
+export declare const Combobox: ((props: ProviderProps<{ setOptions(...args: unknown[]): unknown; setLoading(...args: unknown[]): unknown; setValue(...args: unknown[]): unknown; getValue(...args: unknown[]): unknown; open(...args: unknown[]): unknown; close(...args: unknown[]): unknown; clear(...args: unknown[]): unknown }> & { disabled?: boolean; readOnly?: boolean; invalid?: boolean; async?: boolean; creatable?: boolean; debounce?: number; name?: string; emptyText?: string; loadingText?: string; inputValue?: string; hiddenValue?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string) => void }) => React.ReactElement) & {
   Field: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   InputGroup: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Input: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"input"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["input"]>>;
   Source: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"select"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["select"]>>;
   Option: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"option"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["option"]>>;
-  useApi(): Record<string, (...args: any[]) => any> | null;
-  Headless: any;
+  useApi(): { setOptions(...args: unknown[]): unknown; setLoading(...args: unknown[]): unknown; setValue(...args: unknown[]): unknown; getValue(...args: unknown[]): unknown; open(...args: unknown[]): unknown; close(...args: unknown[]): unknown; clear(...args: unknown[]): unknown } | null;
+  Headless: HeadlessComponent;
+};
+
+export declare const CommandPalette: ((props: ProviderProps<{ open(...args: unknown[]): unknown; close(...args: unknown[]): unknown; toggle(...args: unknown[]): unknown; setItems(...args: unknown[]): unknown }> & { variant?: string; listId?: string; placeholder?: string; emptyTitle?: string; emptyText?: string; shortcut?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }) => React.ReactElement) & {
+  Trigger: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  Overlay: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"dialog"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["dialog"]>>;
+  Content: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Search: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Crumb: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Input: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"input"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["input"]>>;
+  List: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Empty: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  EmptyActions: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Footer: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Close: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  useApi(): { open(...args: unknown[]): unknown; close(...args: unknown[]): unknown; toggle(...args: unknown[]): unknown; setItems(...args: unknown[]): unknown } | null;
+  Headless: HeadlessComponent;
 };
 
 export declare const Container: StaticPart<"div", { measure?: "fluid" | "prose" }>;
 
-export declare const Dialog: ((props: ProviderProps & { alert?: boolean; variant?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }) => React.ReactElement) & {
+export declare const ContextMenu: ((props: ProviderProps<{ open(...args: unknown[]): unknown; close(...args: unknown[]): unknown }> & { contentId?: string }) => React.ReactElement) & {
+  Trigger: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Target: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Content: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Label: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Item: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"button">, "tone"> & { as?: React.ElementType; tone?: "danger" } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  ItemText: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Sub: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  SubContent: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Separator: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"hr"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["hr"]>>;
+  useApi(): { open(...args: unknown[]): unknown; close(...args: unknown[]): unknown } | null;
+  Headless: HeadlessComponent;
+};
+
+export declare const Dialog: ((props: ProviderProps<{ open(...args: unknown[]): unknown; close(...args: unknown[]): unknown }> & { alert?: boolean; variant?: string; sheet?: boolean; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }) => React.ReactElement) & {
   Trigger: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Overlay: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"dialog"> & { as?: React.ElementType; sheet?: boolean } & React.RefAttributes<HTMLElementTagNameMap["dialog"]>>;
-  Content: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType; size?: "lg" | "full" } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Overlay: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"dialog"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["dialog"]>>;
+  Content: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"div">, "size"> & { as?: React.ElementType; size?: "lg" | "full" } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Header: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Title: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"h2"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["h2"]>>;
   Tools: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
@@ -100,8 +138,8 @@ export declare const Dialog: ((props: ProviderProps & { alert?: boolean; variant
   Footer: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Cancel: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
   Close: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  useApi(): Record<string, (...args: any[]) => any> | null;
-  Headless: any;
+  useApi(): { open(...args: unknown[]): unknown; close(...args: unknown[]): unknown } | null;
+  Headless: HeadlessComponent;
 };
 
 export declare const Divider: StaticPart<"hr", { variant?: "strong"; orientation?: "vertical"; labeled?: boolean }> & {
@@ -118,10 +156,10 @@ export declare const DoDont: StaticPart<"div", {  }> & {
   Context: StaticPart<"p", {  }>;
 };
 
-export declare const Drawer: ((props: ProviderProps & { alert?: boolean; variant?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }) => React.ReactElement) & {
+export declare const Drawer: ((props: ProviderProps<{ open(...args: unknown[]): unknown; close(...args: unknown[]): unknown }> & { alert?: boolean; variant?: string; sheet?: boolean; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }) => React.ReactElement) & {
   Trigger: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
   Overlay: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"dialog"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["dialog"]>>;
-  Content: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"section"> & { as?: React.ElementType; side?: "left" | "bottom" } & React.RefAttributes<HTMLElementTagNameMap["section"]>>;
+  Content: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"section">, "side"> & { as?: React.ElementType; side?: "left" | "bottom" } & React.RefAttributes<HTMLElementTagNameMap["section"]>>;
   Header: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Title: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"h2"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["h2"]>>;
   CloseIcon: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
@@ -129,8 +167,8 @@ export declare const Drawer: ((props: ProviderProps & { alert?: boolean; variant
   Footer: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Cancel: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
   Close: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  useApi(): Record<string, (...args: any[]) => any> | null;
-  Headless: any;
+  useApi(): { open(...args: unknown[]): unknown; close(...args: unknown[]): unknown } | null;
+  Headless: HeadlessComponent;
 };
 
 export declare const EmptyState: StaticPart<"section", { tone?: "danger"; density?: "compact" }> & {
@@ -163,17 +201,40 @@ export declare const Link: StaticPart<"a", { tone?: "subtle"; more?: boolean; ex
   ExternalMark: StaticPart<"span", {  }>;
 };
 
-export declare const Menu: ((props: ProviderProps & { popover?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }) => React.ReactElement) & {
+export declare const List: ((props: ProviderProps<{ select(...args: unknown[]): unknown }> & { value?: string | null; defaultValue?: string | null; onValueChange?: (value: string | null) => void }) => React.ReactElement) & {
+  Root: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"div">, "variant" | "divided"> & { as?: React.ElementType; variant?: "card" | "plain"; divided?: boolean } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Item: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Leading: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Body: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Title: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Description: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Meta: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  useApi(): { select(...args: unknown[]): unknown } | null;
+  Headless: HeadlessComponent;
+};
+
+export declare const Menu: ((props: ProviderProps<{ open(...args: unknown[]): unknown; close(...args: unknown[]): unknown }> & { popover?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }) => React.ReactElement) & {
   Anchor: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Trigger: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Content: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType; align?: "end" } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Content: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"div">, "align"> & { as?: React.ElementType; align?: "end" } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Label: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Item: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType; tone?: "danger" } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  Item: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"button">, "tone"> & { as?: React.ElementType; tone?: "danger" } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
   ItemIndicator: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
   ItemText: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
   Separator: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"hr"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["hr"]>>;
-  useApi(): Record<string, (...args: any[]) => any> | null;
-  Headless: any;
+  useApi(): { open(...args: unknown[]): unknown; close(...args: unknown[]): unknown } | null;
+  Headless: HeadlessComponent;
+};
+
+export declare const MultiSelect: ((props: ProviderProps<{ setOptions(...args: unknown[]): unknown; setValue(...args: unknown[]): unknown; getValue(...args: unknown[]): unknown; open(...args: unknown[]): unknown; close(...args: unknown[]): unknown; clear(...args: unknown[]): unknown }> & { disabled?: boolean; readOnly?: boolean; invalid?: boolean; name?: string; placeholder?: string; maxVisible?: number; max?: number; emptyText?: string; value?: readonly string[] | null; defaultValue?: readonly string[] | null; onValueChange?: (value: readonly string[]) => void }) => React.ReactElement) & {
+  Field: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  InputGroup: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Tags: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Input: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"input"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["input"]>>;
+  Source: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"select"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["select"]>>;
+  Option: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"option"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["option"]>>;
+  useApi(): { setOptions(...args: unknown[]): unknown; setValue(...args: unknown[]): unknown; getValue(...args: unknown[]): unknown; open(...args: unknown[]): unknown; close(...args: unknown[]): unknown; clear(...args: unknown[]): unknown } | null;
+  Headless: HeadlessComponent;
 };
 
 export declare const Page: StaticPart<"div", {  }> & {
@@ -214,6 +275,19 @@ export declare const Radio: StaticPart<"label", {  }> & {
   Dot: StaticPart<"span", {  }>;
 };
 
+export declare const RowList: ((props: ProviderProps<{  }> & {  }) => React.ReactElement) & {
+  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Head: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"p"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["p"]>>;
+  Rows: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"ul"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["ul"]>>;
+  Row: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"li"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["li"]>>;
+  Mark: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Title: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Cell: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"span">, "align"> & { as?: React.ElementType; align?: "end" } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Action: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"a"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["a"]>>;
+  useApi(): {  } | null;
+  Headless: HeadlessComponent;
+};
+
 export declare const SectionSummary: StaticPart<"nav", {  }> & {
   List: StaticPart<"ul", {  }>;
   Item: StaticPart<"a", { tone?: "danger" | "warning" | "info" | "success"; empty?: boolean }>;
@@ -231,6 +305,23 @@ export declare const Section: StaticPart<"section", { divided?: boolean }> & {
   Description: StaticPart<"p", {  }>;
   Actions: StaticPart<"div", {  }>;
   None: StaticPart<"p", {  }>;
+};
+
+export declare const SegmentedControl: ((props: ProviderProps<{ value(...args: unknown[]): unknown; set(...args: unknown[]): unknown }> & { value?: string | null; defaultValue?: string | null; onValueChange?: (value: string) => void }) => React.ReactElement) & {
+  Root: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"div">, "size" | "block" | "onSunken"> & { as?: React.ElementType; size?: "sm"; block?: boolean; onSunken?: boolean } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Item: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"label">, "iconOnly"> & { as?: React.ElementType; iconOnly?: boolean } & React.RefAttributes<HTMLElementTagNameMap["label"]>>;
+  Input: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"input"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["input"]>>;
+  useApi(): { value(...args: unknown[]): unknown; set(...args: unknown[]): unknown } | null;
+  Headless: HeadlessComponent;
+};
+
+export declare const Select: ((props: ProviderProps<{ open(...args: unknown[]): unknown; close(...args: unknown[]): unknown }> & { disabled?: boolean; invalid?: string; describedby?: string; required?: boolean; ariaLabel?: string; labelledby?: string; inSheet?: boolean; snap?: string }) => React.ReactElement) & {
+  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Source: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"select">, "size"> & { as?: React.ElementType; size?: "sm" | "lg" } & React.RefAttributes<HTMLElementTagNameMap["select"]>>;
+  Option: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"option"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["option"]>>;
+  Label: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"label"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["label"]>>;
+  useApi(): { open(...args: unknown[]): unknown; close(...args: unknown[]): unknown } | null;
+  Headless: HeadlessComponent;
 };
 
 export declare const SelectableCard: StaticPart<"label", { check?: boolean }> & {
@@ -319,6 +410,40 @@ export declare const Timeline: StaticPart<"ol", {  }> & {
   Title: StaticPart<"p", {  }>;
   Description: StaticPart<"p", {  }>;
   Who: StaticPart<"span", {  }>;
+};
+
+export declare const ToggleButton: ((props: ProviderProps<{ set(...args: unknown[]): unknown; toggle(...args: unknown[]): unknown; isOn(...args: unknown[]): unknown }> & { radio?: boolean; disabled?: boolean; managed?: boolean; pressed?: boolean; defaultPressed?: boolean; onPressedChange?: (pressed: boolean) => void }) => React.ReactElement) & {
+  Root: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"button">, "variant" | "size" | "iconOnly"> & { as?: React.ElementType; variant?: "outline"; size?: "sm"; iconOnly?: boolean } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  useApi(): { set(...args: unknown[]): unknown; toggle(...args: unknown[]): unknown; isOn(...args: unknown[]): unknown } | null;
+  Headless: HeadlessComponent;
+};
+
+export declare const ToggleGroup: ((props: ProviderProps<{ value(...args: unknown[]): unknown; set(...args: unknown[]): unknown }> & { mode?: string; orientation?: string; inToolbar?: boolean }) => React.ReactElement) & {
+  Root: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"div">, "variant"> & { as?: React.ElementType; variant?: "outline" } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Item: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"button">, "variant" | "size" | "iconOnly"> & { as?: React.ElementType; variant?: "outline"; size?: "sm"; iconOnly?: boolean } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  useApi(): { value(...args: unknown[]): unknown; set(...args: unknown[]): unknown } | null;
+  Headless: HeadlessComponent;
+};
+
+export declare const Toolbar: ((props: ProviderProps<{ update(...args: unknown[]): unknown }> & { orientation?: string }) => React.ReactElement) & {
+  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Items: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Group: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Separator: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"hr"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["hr"]>>;
+  Item: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  useApi(): { update(...args: unknown[]): unknown } | null;
+  Headless: HeadlessComponent;
+};
+
+export declare const TreeList: ((props: ProviderProps<{ expand(...args: unknown[]): unknown; select(...args: unknown[]): unknown }> & { checkable?: boolean; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string | null) => void; expanded?: readonly string[] | null; defaultExpanded?: readonly string[] | null; onExpandedChange?: (expanded: readonly string[]) => void }) => React.ReactElement) & {
+  Root: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"ul">, "wrap"> & { as?: React.ElementType; wrap?: boolean } & React.RefAttributes<HTMLElementTagNameMap["ul"]>>;
+  Item: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"li"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["li"]>>;
+  Row: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Caret: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Label: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Group: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"ul"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["ul"]>>;
+  useApi(): { expand(...args: unknown[]): unknown; select(...args: unknown[]): unknown } | null;
+  Headless: HeadlessComponent;
 };
 
 /** 부위 태그의 요소 타입(HTML·SVG) */

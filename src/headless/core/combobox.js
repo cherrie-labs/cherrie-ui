@@ -4,7 +4,8 @@
    목록 상자는 popover(manual)로 최상위 층에 뜨고 뿌리에 anchor 로 붙는다. 초점은 늘 입력 칸에 있고, 강조는 aria-activedescendant 다. */
 
 import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN } from "./machine.js";
-import { filterOptions, splitHit } from "./text.js";
+import { filterOptions } from "./text.js";
+import { navigate, listboxNodes, statusRow } from "./listbox.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
@@ -296,13 +297,12 @@ export function createCombobox(init) {
             const firstSel = view(opened).rows.findIndex(r => !r.create && isSel(opened, r.opt));
             return setActive(opened, k === "ArrowDown" ? (firstSel >= 0 ? firstSel : 0) : view(opened).rows.length - 1, fx);
           }
-          if (!rows.length) return s;
-          const next = s.active < 0 ? (k === "ArrowDown" ? 0 : rows.length - 1) : (s.active + (k === "ArrowDown" ? 1 : -1) + rows.length) % rows.length;
-          return setActive(s, next, fx);
+          const next = navigate(k, s.active, rows.length);
+          return next === null ? s : setActive(s, next, fx);
         }
         if (k === "Enter" && s.open && s.active >= 0) return choose(s, s.active, fx);
         if (k === "Escape") return s.open ? closeList(s, fx) : (s.dirty ? revert(s) : s);
-        if ((k === "Home" || k === "End") && s.open && s.active >= 0) return setActive(s, k === "Home" ? 0 : rows.length - 1, fx);
+        if ((k === "Home" || k === "End") && s.open && s.active >= 0) return setActive(s, /** @type {number} */ (navigate(k, s.active, rows.length)), fx);
         if (k === "Tab" && s.open) return closeList(s, fx);
         return s;
       }
@@ -478,91 +478,21 @@ export function createCombobox(init) {
     if (!s.open) return [];
     if (s.loading) return [statusRow(s.loadingText, true)];
     const v = view(s);
-    const rowOf = new Map(v.rows.map((r, i) => [r, i]));
-    const rowIndex = opt => v.rows.findIndex(r => r.opt === opt);
-
-    /** @param {Option} opt @returns {VNode} */
-    function optionNode(opt) {
-      const i = opt.disabled ? -1 : rowIndex(opt);
-      const selected = isSel(s, opt);
-      /** @type {Array<VNode | string>} */
-      const kids = [];
-      if (opt.icon) kids.push({ tag: "span", key: "icon", attrs: { "data-cherrie-part": "option-icon" }, children: [iconSlot(opt.icon)] });
-      kids.push({ tag: "span", key: "label", attrs: { "data-cherrie-part": "option-label" }, children: hitNodes(opt.label, v.q) });
-      if (opt.meta) kids.push({ tag: "span", key: "meta", attrs: { "data-cherrie-part": "option-meta" }, children: [opt.meta] });
-      kids.push({ tag: "span", key: "check", attrs: { "data-cherrie-part": "option-check", "aria-hidden": "true" }, children: [iconSlot("check", "bold")] });
-      return {
-        tag: "div",
-        key: `o${s.options.indexOf(opt)}`,
-        attrs: {
-          id: `${listId}-o${s.options.indexOf(opt)}`,
-          role: "option",
-          "data-cherrie-part": "option",
-          "aria-selected": ariaBool(selected),
-          "data-selected": flag(selected),
-          "aria-disabled": opt.disabled ? "true" : null,
-          "data-disabled": flag(opt.disabled),
-          "data-highlighted": flag(i >= 0 && i === s.active)
-        },
-        on: i < 0 ? {} : {
-          click: () => send({ type: "option-click", row: i }),
-          mousemove: () => send({ type: "option-hover", row: i })
-        },
-        children: kids
-      };
-    }
-
-    /** @type {Array<VNode | string>} */
-    const out = [];
-    const order = [];
-    const byGroup = new Map();
-    v.items.forEach(opt => {
-      const g = opt.group || "";
-      if (!byGroup.has(g)) { byGroup.set(g, []); order.push(g); }
-      byGroup.get(g).push(opt);
+    const createRow = v.create ? v.rows.length - 1 : -1;
+    return listboxNodes({
+      listId,
+      items: v.items,
+      optionId: opt => `${listId}-o${s.options.indexOf(opt)}`,
+      optionKey: opt => `o${s.options.indexOf(opt)}`,
+      row: opt => v.rows.findIndex(r => r.opt === opt),
+      selected: opt => isSel(s, opt),
+      active: s.active,
+      query: v.q,
+      onPick: row => send({ type: "option-click", row }),
+      onHover: row => send({ type: "option-hover", row }),
+      create: v.create ? { text: v.create, row: createRow, id: optionId(v.rows[createRow]) } : null,
+      empty: s.emptyText
     });
-    order.forEach((g, gi) => {
-      const nodes = byGroup.get(g).map(optionNode);
-      if (!g) { out.push(...nodes); return; }
-      const gid = `${listId}-g${gi}`;
-      out.push({
-        tag: "div", key: `g:${g}`,
-        attrs: { role: "group", "aria-labelledby": gid, "data-cherrie-part": "group" },
-        children: [{ tag: "div", key: "head", attrs: { id: gid, role: "presentation", "data-cherrie-part": "group-label" }, children: [g] }, ...nodes]
-      });
-    });
-    if (v.create) {
-      if (v.items.length) out.push({ tag: "div", key: "sep", attrs: { role: "presentation", "data-cherrie-part": "separator" } });
-      const row = v.rows[v.rows.length - 1];
-      const i = rowOf.get(row);
-      out.push({
-        tag: "div", key: "create",
-        attrs: {
-          id: optionId(row), role: "option", "data-cherrie-part": "create-option",
-          "aria-selected": "false", "data-highlighted": flag(i === s.active)
-        },
-        on: { click: () => send({ type: "option-click", row: i }), mousemove: () => send({ type: "option-hover", row: i }) },
-        children: [
-          { tag: "span", key: "icon", attrs: { "data-cherrie-part": "create-icon" }, children: [iconSlot("plus", "bold")] },
-          { tag: "span", key: "label", attrs: { "data-cherrie-part": "option-label" }, children: ["“", { tag: "b", key: "hit", attrs: { "data-cherrie-part": "hit" }, children: [v.create] }, "” 새로 만들기"] }
-        ]
-      });
-    }
-    if (!v.items.length && !v.create) out.push(statusRow(s.emptyText, false));
-    return out;
-  }
-
-  /** @returns {Array<VNode | string>} */
-  function hitNodes(label, q) {
-    return splitHit(label, q).filter(p => p.text).map((p, i) => (p.hit ? { tag: "b", key: `hit${i}`, attrs: { "data-cherrie-part": "hit" }, children: [p.text] } : p.text));
-  }
-
-  /** @returns {VNode} */
-  function statusRow(text, spinner) {
-    /** @type {Array<VNode | string>} */
-    const kids = spinner ? [{ tag: "span", key: "spin", attrs: { "data-cherrie-part": "spinner", "aria-hidden": "true" } }] : [];
-    kids.push(text);
-    return { tag: "div", key: spinner ? "loading" : "empty", attrs: { role: "presentation", "data-cherrie-part": "status" }, children: kids };
   }
 
   return createMachine({

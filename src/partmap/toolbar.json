@@ -1,0 +1,23 @@
+{
+  "component": "Toolbar",
+  "headless": "toolbar",
+  "parts": {
+    "root": { "name": "Root", "class": "cherrie-toolbar", "props": { "role": "toolbar" } },
+    "strip": { "name": "Items", "class": "cherrie-toolbar__items", "in": "root", "note": "넘침을 재는 칸 띠" },
+    "group": { "name": "Group", "class": "cherrie-toolbar__group", "in": "strip", "states": ["[hidden]"], "note": "넘치면 뒤에서부터 접히는 단위" },
+    "sep": { "name": "Separator", "class": "cherrie-toolbar__sep", "in": "strip", "props": { "role": "separator", "aria-orientation": "vertical" }, "states": ["[hidden]"] },
+    "item": { "name": "Item", "in": "group", "note": "막대의 칸. 모양은 Button·ToggleButton 을 작성자가 고른다" },
+    "more": { "name": "More", "class": "cherrie-menu-anchor cherrie-toolbar__more", "in": "root", "states": ["[hidden]"], "note": "넘친 묶음을 담는 더보기. 헤드리스가 만들어 넣는다" },
+    "more-trigger": { "vnode": true, "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm", "in": "more" },
+    "more-menu": { "vnode": true, "class": "cherrie-menu cherrie-menu--end", "in": "more" },
+    "more-item": { "vnode": true, "class": "cherrie-menu__item", "in": "more-menu" },
+    "more-text": { "vnode": true, "class": "cherrie-menu__text", "in": "more-item" },
+    "more-check": { "vnode": true, "class": "cherrie-menu__check", "in": "more-item" },
+    "more-sep": { "vnode": true, "class": "cherrie-menu__sep", "in": "more-menu" }
+  },
+  "iconSlots": [
+    { "part": "more-trigger", "icon": "dots-three" },
+    { "part": "more-check", "icon": "check" },
+    { "part": "more-item", "icon": "*", "note": "접힌 칸의 아이콘(data-icon). 앱이 쓰는 아이콘을 아이콘 등록부에 더한다" }
+  ]
+}

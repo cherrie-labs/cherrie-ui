@@ -112,7 +112,7 @@ body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg
     ] },
     { id: "act-logout", group: "동작", name: "로그아웃", icon: "sign-out" }
   ]);
-  cp.addEventListener("cherrie-command:run", e => {
+  cp.addEventListener("cherrie-command-palette:run", e => {
     out.textContent = "";
     out.appendChild(document.createTextNode("실행: "));
     const b = document.createElement("b"); b.textContent = e.detail.item.name; out.appendChild(b);

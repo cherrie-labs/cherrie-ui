@@ -3,7 +3,7 @@
    켜짐은 단추 바탕(accent-soft)이 보여 준다. 목록 밖 아이콘을 채우려면 아이콘에 data-fill-on 을 단다.
    마크업: <button class="cherrie-toggle-button" aria-pressed="false"><i class="cherrie-icon" data-icon="text-b"></i></button>
    ToggleGroup 안의 단추는 묶음이 켜짐을 맡는다. DateRangeInput 의 미리 정한 기간 단추(data-preset)는
-   DateRangeInput 이 고른 기간에 맞춰 aria-pressed 를 정하므로, 이 스크립트가 붙잡지 않는다(누름을 뒤집지 않고 cherrie-toggle:change 도 보내지 않는다). */
+   DateRangeInput 이 고른 기간에 맞춰 aria-pressed 를 정하므로, 이 스크립트가 붙잡지 않는다(누름을 뒤집지 않고 cherrie-toggle-button:change 도 보내지 않는다). */
 (() => {
   const SVGNS = "http://www.w3.org/2000/svg";
   /* 채워도 모양이 그대로 읽히는 아이콘만 켜질 때 fill 로 바꾼다 */
@@ -51,7 +51,7 @@
       if (btn.disabled || btn.getAttribute("aria-disabled") === "true") return;
       const next = !isOn(btn);
       setPressed(btn, next);
-      btn.dispatchEvent(new CustomEvent("cherrie-toggle:change", { bubbles: true, detail: { pressed: next } }));
+      btn.dispatchEvent(new CustomEvent("cherrie-toggle-button:change", { bubbles: true, detail: { pressed: next } }));
     }
     btn.addEventListener("click", onClick);
     return function cleanup() { btn.removeEventListener("click", onClick); };

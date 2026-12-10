@@ -8,6 +8,11 @@ import { RESERVED, NATIVE, SIZE_NATIVE_TAGS } from './attrs.mjs';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const pascal = s => s.replace(/(^|[-_])([a-z])/g, (_, __, c) => c.toUpperCase());
+/** 코어 명세의 내보낸 이름: 붙는 이름(multi-select)의 낙타 꼴(multiSelect). core/index.js 가 이 이름으로 내보낸다 */
+/** 코어가 명세를 내보내는 이름(src/headless/core/index.js). data-cherrie 이름의 낙타 꼴: hover-card → hoverCard @param {string} headless */
+export function specExport(headless) {
+  return headless.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+}
 
 /** @returns {Promise<Array<{ file: string, map: any }>>} */
 export async function readPartmaps() {
@@ -99,8 +104,33 @@ export async function coreSpecs() {
  * 만들어 넣는 부위(generated)는 공개 부위로 내보내지 않는다. 생성 부품이 그 자리(Slot)에 스스로 그린다.
  * @typedef {{ name: string, rank: number, multi: boolean }} Slot
  *   rank 는 코어 generate 의 자리(0)와 fallback(1…) 순위. multi 면 자리 후보가 여럿이라 가장 앞선 후보 하나만 그린다(연결 층의 Slot)
- * @typedef {{ component: string, headless: string, file: string, parts: PartModel[], options: string[], controls: string[], controlTypes: Record<string, string>, optionTypes: Record<string, string>, iconSlots: any[] }} ComponentModel
+ * @typedef {{ component: string, headless: string, specExport: string, apiMethods: string[], file: string, parts: PartModel[], options: string[], controls: string[], controlTypes: Record<string, string>, controlNullable: string[], optionTypes: Record<string, string>, iconSlots: any[] }} ComponentModel
  */
+
+/**
+ * 옵션의 타입을 읽는 방법에서 정한다. 있음·같음 → 참·거짓, number → 수, DOM 참·거짓 prop → 참·거짓, 그 밖 → 글자.
+ * 여럿 중 하나(any)는 갈래들의 타입을 모은다(갈래가 모두 글자면 글자, 섞이면 합친 꼴)
+ * @param {any} rs
+ * @returns {string}
+ */
+export function optionType(rs) {
+  if (rs.any) return [...new Set(rs.any.map(optionType))].join(' | ');
+  if (rs.present || rs.equals !== undefined) return 'boolean';
+  if (rs.number) return 'number';
+  return ['disabled', 'readOnly', 'checked', 'open', 'required', 'hidden'].includes(rs.prop) ? 'boolean' : 'string';
+}
+
+/**
+ * 명령형 API 의 이름들. 빈 처음 값으로 기계를 하나 만들어 api 의 열쇠를 읽고 버린다(코어는 DOM 을 모르니 node 에서 돈다)
+ * @param {any} spec
+ * @returns {string[]}
+ */
+export function apiMethods(spec) {
+  const m = spec.create({ name: spec.name, options: {}, ids: {}, items: {}, label: '' });
+  const names = Object.keys(m.api || {});
+  m.destroy();
+  return names;
+}
 
 /** @returns {Promise<ComponentModel[]>} */
 export async function buildModels() {
@@ -167,14 +197,15 @@ export async function buildModels() {
     }
     out.push({
       component: map.component, headless: map.headless, file,
+      specExport: specExport(map.headless),
+      apiMethods: apiMethods(spec),
+      // core/index.js 가 내보내는 이름: 명세 이름(tree-list)을 낙타 꼴(treeList)로
       parts: Object.values(parts),
       options: Object.keys(spec.options || {}),
       controls: Object.keys(spec.controls || {}),
       // 옵션의 타입: 읽는 방법에서 정한다(있음·같음·여럿 중 하나 → 참·거짓, number → 수, DOM 참·거짓 prop → 참·거짓, 그 밖 → 글자)
-      optionTypes: Object.fromEntries(Object.entries(spec.options || {}).map(([k, rs]) => [k,
-        rs.present || rs.equals !== undefined || rs.any ? 'boolean'
-          : rs.number ? 'number'
-            : ['disabled', 'readOnly', 'checked', 'open'].includes(rs.prop) ? 'boolean' : 'string'])),
+      optionTypes: Object.fromEntries(Object.entries(spec.options || {}).map(([k, rs]) => [k, optionType(rs)])),
+      controlNullable: Object.entries(spec.controls || {}).filter(([, c]) => c.nullable).map(([k]) => k),
       controlTypes: Object.fromEntries(Object.entries(spec.controls || {}).map(([k, c]) => [k, c.type || 'unknown'])),
       iconSlots: map.iconSlots || []
     });
@@ -204,7 +235,7 @@ function buildStaticModel(file, map) {
     propsWhen: Object.entries(p.propsWhen || {}).map(([k, props]) => ({ key: k.replace(/^!/, ''), absent: k.startsWith('!'), props })),
     asIcon: p.asIcon || null, iconWeight: p.iconWeight || null, wrapText: p.wrapText || null, allowNative: p.allowNative || []
   }));
-  return { component: map.component, headless: '', static: true, file, parts, options: [], controls: [], optionTypes: {}, controlTypes: {}, iconSlots: [] };
+  return { component: map.component, headless: '', specExport: '', apiMethods: [], static: true, file, parts, options: [], controls: [], optionTypes: {}, controlTypes: {}, iconSlots: [] };
 }
 
 /** 대응표가 부르는 아이콘(부위의 icon, 아이콘 자리). "*" 는 앱이 등록한다 */
