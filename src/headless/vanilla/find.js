@@ -41,6 +41,10 @@ export function findPart(root, name, spec, scope, claimedByInner) {
       const el = id ? root.ownerDocument.getElementById(id) : null;
       hits = el ? [el] : [];
       scoped = false;
+    } else if ("closest" in f) {
+      const el = root.closest(f.closest);
+      hits = el ? [el] : [];
+      scoped = false;
     } else if ("opener" in f) {
       hits = root.id ? [...root.ownerDocument.querySelectorAll(`[${f.opener}="${esc(root.id)}"]`)] : [];
       scoped = false;

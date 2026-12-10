@@ -8,6 +8,7 @@ import fs from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { INPUT_DEMO_ICONS } from '../headless/input/registry.mjs';
 
 export const here = path.dirname(fileURLToPath(import.meta.url));
 export const root = path.resolve(here, '../..');
@@ -28,6 +29,7 @@ export async function build() {
   await fs.mkdir(OUT, { recursive: true });
   // 시범 쪽이 쓰는 아이콘(대응표 밖의 것). vendor/phosphor 에서 읽는다
   const names = ['x', 'dots-three', 'pencil-simple', 'copy', 'arrow-right', 'trash', 'caret-down', 'check', 'map-pin', 'globe-simple', 'warning-circle'];
+  names.push(...INPUT_DEMO_ICONS.filter(n => !names.includes(n))); // 입력 부품 묶음(0.2 7단계 input)의 쪽이 쓰는 아이콘
   const icons = {};
   for (const n of names) {
     icons[n] = {};

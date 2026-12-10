@@ -8,6 +8,7 @@ import { dialog, drawer, menu, combobox } from '../../src/headless/core/index.js
 import { splitHit, particle, filterOptions } from '../../src/headless/core/text.js';
 import { createStack } from '../../src/headless/core/stack.js';
 import { applyBundle, restore } from '../../src/headless/vanilla/apply.js';
+import { inputCoreTests } from './input/registry.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 assert.equal(typeof globalThis.document, 'undefined', 'node 에는 document 가 없어야 한다');
@@ -651,6 +652,9 @@ test('Menu 항목: 역할을 모르는 항목은 menuitem', () => {
   const m = menu.create({ name: 'menu', options: {}, ids: { content: 'mc' }, items: {} });
   assert.equal(m.props('item', 'x').attrs.role, 'menuitem');
 });
+
+// 입력 부품 묶음(0.2 7단계 input)의 코어 시험. 부품마다 tools/headless/input/<부품>.mjs 의 coreTests
+inputCoreTests({ test, ev, info, fire, types, sharedScope });
 
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);
 if (failed.length) process.exitCode = 1;

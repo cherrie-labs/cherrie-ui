@@ -3152,8 +3152,8 @@ textarea.cherrie-input { height: auto; min-height: 96px; padding: var(--cherrie-
 .cherrie-select { appearance: none; padding-right: calc(var(--cherrie-space-12) + var(--cherrie-icon-sm) + var(--cherrie-space-8)); cursor: pointer; }
 .cherrie-select-wrap > svg { position: absolute; right: var(--cherrie-space-12); top: 50%; translate: 0 -50%; width: var(--cherrie-icon-sm); height: var(--cherrie-icon-sm); color: var(--cherrie-text-2); pointer-events: none; }
 
-/* 오류 흔들림: 좌우로 distance-base → distance-small, 토막마다 duration-micro. Cherrie.motion.replay(el, "cherrie-shake") */
-.cherrie-shake { animation: cherrie-shake calc(var(--cherrie-duration-micro) * 5) var(--cherrie-ease-smooth-out); }
+/* 오류 흔들림: 좌우로 distance-base → distance-small, 토막마다 duration-micro. Cherrie.motion.replay(el, "cherrie-shake"), 헤드리스는 효과 replay 로 data-shake 를 단다 */
+.cherrie-shake, [data-shake] { animation: cherrie-shake calc(var(--cherrie-duration-micro) * 5) var(--cherrie-ease-smooth-out); }
 @keyframes cherrie-shake {
   20% { translate: calc(var(--cherrie-distance-base) * -1) 0; }
   40% { translate: var(--cherrie-distance-base) 0; }

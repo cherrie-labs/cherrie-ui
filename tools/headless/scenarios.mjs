@@ -5,6 +5,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { decodePNG } from '../capture/png.mjs';
 import { compareImages } from '../capture/image-check.mjs';
+import { inputScenarios } from './input/registry.mjs';
 
 // 페이지 안에서 지금 상태를 같은 꼴로 적는다. 상태 사전의 이름(data-closing, data-highlighted)으로 읽는다
 export function observe() {
@@ -38,7 +39,24 @@ export function observe() {
       const input = r.querySelector('input:not([type=hidden])'), hidden = r.querySelector('input[type=hidden]');
       return `${r.id}:${input ? input.value : ''}|${hidden ? `${hidden.name}=${hidden.value}` : '-'}|clear=${(() => { const c = r.querySelector('button[aria-label="선택 지우기"]'); return c ? !c.hidden : null; })()}`;
     }),
-    outputs: [...document.querySelectorAll('.pv-out')].map(o => o.textContent.trim())
+    outputs: [...document.querySelectorAll('.pv-out')].map(o => o.textContent.trim()),
+    // 입력 부품 묶음(0.2 7단계 input): 뿌리마다 칸 값·틀림·고름·지금·눌림·값 글자를 ARIA·브라우저 상태로 적는다(data-* 는 읽지 않는다)
+    inputs: [...document.querySelectorAll('[data-cherrie]')].filter(r => r.getAttribute('data-cherrie').split(/\s+/).some(n =>
+      ['calendar', 'date-input', 'date-range-input', 'datetime-input', 'time-input', 'number-input', 'otp-input', 'tag-input', 'slider', 'field-validate', 'form-layout', 'upload'].includes(n))).map(r => {
+      const q = s => [...r.querySelectorAll(s)];
+      const text = e => (e.getAttribute('aria-label') || e.textContent || '').replace(/\s+/g, ' ').trim();
+      return {
+        id: r.id || r.getAttribute('data-cherrie'),
+        values: q('input, textarea, select').map(i => `${i.name || i.id || i.type}=${i.type === 'checkbox' || i.type === 'radio' ? i.checked : i.value}${i.getAttribute('aria-invalid') === 'true' ? '!' : ''}${i.disabled ? '#dis' : ''}`),
+        selected: q('[aria-selected="true"]').map(text),
+        current: q('[aria-current]:not([aria-current="false"])').map(e => `${e.getAttribute('aria-current')}:${text(e)}`),
+        pressed: q('[aria-pressed="true"]').map(text),
+        valuetext: q('[aria-valuetext], [aria-valuenow]').map(e => e.getAttribute('aria-valuetext') || e.getAttribute('aria-valuenow')),
+        invalid: q('[aria-invalid="true"]').length
+      };
+    }),
+    // 보이는 오류 문장(필드 묶음 어디에 붙든)
+    fieldErrors: [...document.querySelectorAll('.cherrie-field__error')].filter(e => !e.hidden && e.offsetParent !== null).map(e => e.textContent.replace(/\s+/g, ' ').trim())
   };
 }
 
@@ -256,3 +274,6 @@ export const SCENARIOS = {
   ]
 };
 
+
+// 입력 부품 묶음(0.2 7단계 input)의 장면. 부품마다 tools/headless/input/<부품>.mjs 에 있다
+Object.assign(SCENARIOS, inputScenarios({ click, press, focus, type, fill, exitWait }));

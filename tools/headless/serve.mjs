@@ -8,6 +8,7 @@ import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { INPUT_SCRIPTS, INPUT_MARKUP_EDITS } from './input/registry.mjs';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -34,6 +35,10 @@ export const MARKUP_EDITS = {
     { part: null, from: /Cherrie\.combobox\.setOptions\(root, /g, to: 'CherrieHeadless.get(root).setOptions(' }
   ]
 };
+
+// 입력 부품 묶음(0.2 7단계 input): 옛 행동 스크립트와 마크업 더하기는 input/registry.mjs 에서 온다
+PILOT_SCRIPTS.push(...INPUT_SCRIPTS);
+Object.assign(MARKUP_EDITS, INPUT_MARKUP_EDITS);
 
 const HEAD = `<link rel="stylesheet" href="../../dist/armatura.css">
 <link rel="stylesheet" href="../../tools/headless/compat-state.css">

@@ -177,6 +177,33 @@ export function createEffectRunner(io) {
         clearTimeout(timers.get(fx.id));
         timers.delete(fx.id);
         return;
+      case "validity":
+        all(fx.target).forEach(el => { if (typeof el.setCustomValidity === "function") el.setCustomValidity(fx.message || ""); });
+        return;
+      case "replay":
+        all(fx.target).forEach(el => {
+          el.removeAttribute(fx.attr);
+          if (reducedMotion(el)) return;
+          void el.offsetWidth; // 같은 움직임을 처음부터 다시 돌린다
+          el.setAttribute(fx.attr, "");
+          el.addEventListener("animationend", function off() { el.removeAttribute(fx.attr); el.removeEventListener("animationend", off); });
+        });
+        return;
+      case "select": {
+        const el = one(fx.target);
+        if (el && typeof el.select === "function") el.select();
+        return;
+      }
+      case "pick": {
+        const el = one(fx.target);
+        if (el) el.click();
+        return;
+      }
+      case "reveal": {
+        const el = one(fx.target);
+        if (el) el.scrollIntoView({ block: fx.block || "nearest", behavior: reducedMotion(el) ? "auto" : "smooth" });
+        return;
+      }
       default:
         // 모르는 효과는 조용히 넘기지 않는다: 코어와 실행기의 판이 어긋났다는 뜻이다
         throw new Error(`Cherrie headless: 모르는 효과 ${/** @type {any} */ (fx).type}`);

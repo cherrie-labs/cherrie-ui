@@ -37,10 +37,14 @@ const BOOL_PROPS = new Set(["hidden", "disabled", "readOnly", "open", "autoFocus
 /** 표준 이벤트 이름 → React prop. React 는 onFocus·onBlur 를 focusin·focusout 으로, onChange 를 input 으로 위임한다 */
 const EVENT_PROP = {
   click: "onClick", keydown: "onKeyDown", pointerdown: "onPointerDown", mousedown: "onMouseDown", mousemove: "onMouseMove",
-  focusin: "onFocus", focusout: "onBlur", input: "onChange"
+  focusin: "onFocus", focusout: "onBlur", input: "onChange",
+  // 입력 부품 묶음(0.2 7단계 input)에서 더함. change 는 React 의 onChange(input)와 겹치므로 아래 NATIVE_EVENTS 로 요소에 직접 단다
+  paste: "onPaste", submit: "onSubmit", pointerup: "onPointerUp", pointermove: "onPointerMove", pointerover: "onPointerOver",
+  pointerleave: "onPointerLeave", pointercancel: "onPointerCancel", dragenter: "onDragEnter", dragover: "onDragOver",
+  dragleave: "onDragLeave", drop: "onDrop", compositionstart: "onCompositionStart", compositionend: "onCompositionEnd"
 };
 /** React 18 이 모든 요소에 위임하지 않는 이벤트(popover 의 toggle, dialog 의 cancel·close). 연결 층이 요소에 직접 단다 */
-const NATIVE_EVENTS = ["toggle", "cancel", "close"];
+const NATIVE_EVENTS = ["toggle", "cancel", "close", "change"];
 
 const camel = k => (k.startsWith("--") ? k : k.replace(/-([a-z])/g, (_, c) => c.toUpperCase()));
 
@@ -80,6 +84,11 @@ function neutral(e) {
     isComposing: !!n.isComposing,
     detail: n.detail,
     newState: n.newState,
+    keyCode: n.keyCode,
+    shiftKey: n.shiftKey,
+    ctrlKey: n.ctrlKey,
+    metaKey: n.metaKey,
+    altKey: n.altKey,
     get defaultPrevented() { return !!e.defaultPrevented; },
     preventDefault() { e.preventDefault(); },
     stopPropagation() { e.stopPropagation(); }
@@ -237,11 +246,12 @@ export function createComponent(spec, opts = {}) {
     const { as, children, style: userStyle, ...rest } = props;
     nativeRef.current = {};
     NATIVE_EVENTS.forEach(n => {
-      const prop = `on${n[0].toUpperCase()}${n.slice(1)}`;
-      const mine = rest[prop];
+      // change 는 작성자 처리기를 가로채지 않는다. React 의 onChange 는 input 이라 작성자 것은 React 가 그대로 부른다
+      const prop = n === "change" ? null : `on${n[0].toUpperCase()}${n.slice(1)}`;
+      const mine = prop ? rest[prop] : undefined;
       if (!chained[n]) return;
       // 작성자 처리기(onCancel 등)는 연결 층이 직접 단 처리기 안에서 먼저 부른다. 기본 동작을 막았으면 코어 처리기는 부르지 않는다
-      delete rest[prop];
+      if (prop) delete rest[prop];
       // React 밖에서 온 사건(popover 의 toggle 등)으로 바뀐 상태는 React 가 다음 작업에서야 그린다. 그사이 다음 키가 오면
       // 초점 효과(열린 메뉴의 첫 항목)보다 키가 먼저 닿는다. 바로 그리고 효과까지 실행한다
       nativeRef.current[n] = e => {

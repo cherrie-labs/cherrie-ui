@@ -23,7 +23,10 @@ export type LiveProp = "value";
 /** 표준 DOM 이벤트 이름. 코어는 이 이름으로만 듣개를 낸다. 연결 층이 프레임워크 꼴(onClick 등)로 바꾼다. */
 export type EventName =
   | "click" | "keydown" | "pointerdown" | "mousedown" | "mousemove"
-  | "focusin" | "focusout" | "input" | "toggle" | "cancel" | "close";
+  | "focusin" | "focusout" | "input" | "toggle" | "cancel" | "close"
+  /* 입력 부품 묶음(0.2 7단계 input)에서 더함. React 는 change 를 요소에 직접 단다(React 의 onChange 는 input 이다) */
+  | "change" | "paste" | "submit" | "pointerup" | "pointermove" | "pointerover" | "pointerleave" | "pointercancel"
+  | "dragenter" | "dragover" | "dragleave" | "drop" | "compositionstart" | "compositionend";
 
 /**
  * 코어가 이벤트에서 읽는 것. 연결 층은 플랫폼 이벤트를 그대로 넘기고, 코어는 아래 이름만 읽는다.
@@ -38,6 +41,12 @@ export interface NeutralEvent {
   /** toggle 이벤트(popover)의 새 상태 */
   readonly newState?: "open" | "closed";
   readonly defaultPrevented?: boolean;
+  /** 한글 조합을 끝내는 Enter 를 Safari 는 keyCode 229 로만 알린다. 계약 변경(0.2 7단계 input) */
+  readonly keyCode?: number;
+  readonly shiftKey?: boolean;
+  readonly ctrlKey?: boolean;
+  readonly metaKey?: boolean;
+  readonly altKey?: boolean;
   preventDefault(): void;
   stopPropagation(): void;
 }
@@ -52,6 +61,15 @@ export interface EventInfo {
   targetParts: string[];
   /** 이벤트 대상의 value(입력 칸). 없으면 undefined */
   value?: string;
+  /* 아래는 입력 부품 묶음(0.2 7단계 input)에서 더함. 요소를 봐야 아는 사실이라 연결 층이 모든 이벤트에 같은 방법으로 채운다 */
+  /** 이벤트 대상의 checked(체크 상자·라디오). 없으면 undefined */
+  checked?: boolean;
+  /** paste 이벤트의 붙여 넣은 글자(clipboardData 의 text). 없으면 undefined */
+  text?: string;
+  /** change 의 대상 files(파일 칸), drop 의 dataTransfer.files. 코어는 name·size·type 만 읽고 나머지는 그대로 넘긴다 */
+  files?: Array<{ readonly name: string; readonly size: number; readonly type: string }>;
+  /** submit 을 누른 단추가 formnovalidate 인가 */
+  noValidate?: boolean;
 }
 
 export type Handler = (event: NeutralEvent, info: EventInfo) => void;
@@ -133,7 +151,18 @@ export type Effect =
       native?: boolean; cancelable?: boolean; then?: MachineEvent; otherwise?: MachineEvent;
     }
   | { type: "timer"; id: string; ms: number; then: MachineEvent }
-  | { type: "cancel-timer"; id: string };
+  | { type: "cancel-timer"; id: string }
+  /* 아래는 입력 부품 묶음(0.2 7단계 input)에서 더함 */
+  /** 입력 칸의 setCustomValidity(message). 빈 글자면 지운다. 폼 검사(Field)가 다른 부품이 건 오류를 알아본다 */
+  | { type: "validity"; target: Ref; message: string }
+  /** 한 번 도는 움직임(오류 흔들림)을 다시 돌린다: attr 를 지웠다가 다시 달고, animationend 에 지운다. 움직임 줄이기면 하지 않는다 */
+  | { type: "replay"; target: Ref; attr: string }
+  /** 입력 칸의 글자를 모두 고른다(select()) */
+  | { type: "select"; target: Ref }
+  /** 요소를 누른다(click()). 숨긴 파일 칸의 고르기 창을 연다 */
+  | { type: "pick"; target: Ref }
+  /** 요소가 보이게 스크롤한다(scrollIntoView). 움직임 줄이기면 바로 간다 */
+  | { type: "reveal"; target: Ref; block?: "start" | "center" | "end" | "nearest" };
 
 /* ── 상태 기계 ─────────────────────────────────────────────── */
 
@@ -222,7 +251,9 @@ export type Finder =
   /** from 부위의 attr 값이 가리키는 id 의 요소(aria-controls, aria-labelledby) */
   | { idref: string; from?: string }
   /** 문서 어디서든 attr 값이 뿌리의 id 와 같은 요소(data-cherrie-open="id") */
-  | { opener: string };
+  | { opener: string }
+  /** 뿌리(자신 포함)에서 가장 가까운, 이 선택자(태그·속성 조건만)에 맞는 조상. 계약 변경(0.2 7단계 input) */
+  | { closest: string };
 
 /** 만들어 넣는 요소의 자리: near 부위(에서 up 단계 위의 요소)를 기준으로 */
 export interface Placement {
