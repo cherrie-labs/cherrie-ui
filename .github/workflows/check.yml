@@ -139,6 +139,9 @@ jobs:
             echo "::endgroup::"
           done
           exit $status
+      # 바닐라 헤드리스 연결 층이 지금 미리보기·경계 장면 쪽과 동작·캡처가 같은지(tools/capture 의 브라우저를 쓴다)
+      - name: 헤드리스 바닐라 비교 시험
+        run: node tools/headless/test-browser.mjs
 
   # React·Vue 부품 시험은 오래 걸려 browser 작업과 나눈다(한 작업에 두면 40분을 넘겼다). test-react 가 tools/capture 의 브라우저를 쓰므로 설치 단계는 browser 작업과 같다
   react:
