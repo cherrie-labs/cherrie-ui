@@ -121,6 +121,11 @@ export type Effect =
   | { type: "close-modal"; target: Ref }
   /** raise: 이미 떠 있어도 열린 모달이 있으면 닫았다 다시 띄워 모달 위로 올린다(토스트 영역). 계약 변경(0.2 7단계 float) */
   | { type: "show-popover"; target: Ref; raise?: true }
+  /**
+   * 바닐라 전용(실행기의 io.ownsDom 이 참일 때만 한다). 열린 모달이 있고 그 안에 같은 부품(data-cherrie 값) 뿌리가 없으면 대상을 모달 안으로 옮기고,
+   * 모달이 없으면 옮겨 둔 대상을 원래 자리로 돌린다. 모달 밖 popover 는 눌리지 않기 때문이다(토스트 영역). 계약 변경(0.2 7단계 float)
+   */
+  | { type: "into-modal"; target: Ref }
   | { type: "hide-popover"; target: Ref }
   /** 나가는 움직임(CSS animation)이 끝나기를 기다렸다가 then 을 코어에 보낸다. 움직임 줄이기면 바로 보낸다 */
   | { type: "exit"; target: Ref; then: MachineEvent }

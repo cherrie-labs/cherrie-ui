@@ -257,7 +257,7 @@ export function start(specs, opts = {}) {
     const options = readOptions(inst);
     inst.lastOptions = JSON.stringify(options);
     inst.machine = spec.create({ name: spec.name, options, ids, items, label: labelOf(root), shared });
-    inst.runner = createEffectRunner({ resolve: resolver(inst), send: e => inst.machine.send(e) });
+    inst.runner = createEffectRunner({ resolve: resolver(inst), send: e => inst.machine.send(e), ownsDom: true });
     inst.off = inst.machine.subscribe(() => flush(inst));
     // 바깥(공유 저장소)을 구독하는 일은 붙일 때 한다
     inst.disconnect = inst.machine.connect();

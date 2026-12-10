@@ -4,7 +4,7 @@ import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import { dialog, drawer, combobox, menu } from '../../../src/headless/core/index.js';
 import { createComponent, CherrieRoot } from '../../../src/headless/react/index.js';
-import { Menu as SMenu, Drawer as SDrawer } from '../../../src/react/index.js';
+import { Menu as SMenu, Drawer as SDrawer, Dialog as SDialog, Toast as SToast } from '../../../src/react/index.js';
 
 const Dialog = createComponent(dialog);
 const Combobox = createComponent(combobox);
@@ -169,7 +169,27 @@ function BackNoHead() {
   );
 }
 
-const SCENES = { NullValue, NumValue, RefuseClose, RejectOpen, Echo, CondRoot, SuspenseRoot, CheckMenu, PlainMenu, BlockEsc, TitleLink, BackNoHead };
+/** 모달 위 토스트(React): 모달 안 토스트는 Dialog.Content 안에 <Toast.Region> 을 두고 그 Toast 공급자로 띄운다(바닐라처럼 영역을 옮기지 않는다) */
+function ToastInModal() {
+  return (
+    <SDialog>
+      <SDialog.Trigger id="tm-open">모달 열기</SDialog.Trigger>
+      <SDialog.Overlay id="tm-dlg" aria-labelledby="tm-t">
+        <SDialog.Content>
+          <SDialog.Title id="tm-t">모달</SDialog.Title>
+          <SToast>
+            <SDialog.Body>
+              <SToast.Trigger id="tm-show" data-cherrie-toast='{"tone":"danger","title":"모달 안 토스트"}'>띄우기</SToast.Trigger>
+            </SDialog.Body>
+            <SToast.Region id="tm-region" />
+          </SToast>
+        </SDialog.Content>
+      </SDialog.Overlay>
+    </SDialog>
+  );
+}
+
+const SCENES = { ToastInModal, NullValue, NumValue, RefuseClose, RejectOpen, Echo, CondRoot, SuspenseRoot, CheckMenu, PlainMenu, BlockEsc, TitleLink, BackNoHead };
 window.onerror = m => L(`ERR ${m}`);
 const origErr = console.error;
 console.error = (...a) => { L(`CE ${String(a[0]).slice(0, 160)}`); origErr(...a); };

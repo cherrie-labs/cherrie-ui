@@ -16,11 +16,16 @@ const EXIT_FALLBACK_MS = 600;
  * @param {{
  *   resolve: (ref: Ref) => Element | Element[] | null,
  *   send: (event: MachineEvent) => void,
+ *   ownsDom?: boolean,
  * }} io
+ *   ownsDom: 연결 층이 요소 자리를 직접 다룬다(바닐라). 참일 때만 요소를 옮기는 효과(into-modal)를 한다.
+ *   React·Vue 는 요소 자리를 프레임워크가 쥐므로 거짓이고, into-modal 은 아무것도 하지 않는다
  */
 export function createEffectRunner(io) {
   const timers = new Map();
   const exits = new Set();
+  /** into-modal 이 옮긴 요소의 원래 자리 */
+  const homes = new WeakMap();
   /** 문서에 단 키 듣개(listen-key). id → 떼는 함수 */
   const keyListeners = new Map();
   let dead = false;
@@ -119,6 +124,29 @@ export function createEffectRunner(io) {
       case "close-modal": {
         const el = one(fx.target);
         if (el && el.open) el.close();
+        return;
+      }
+      case "into-modal": {
+        // 바닐라 전용. 열린 모달 밖의 popover 는 맨 위 층에 있어도 눌리지 않으므로 모달 안으로 옮긴다.
+        // 모달 안에 같은 부품(data-cherrie 값이 같은) 뿌리가 이미 있으면 옮기지 않는다(그쪽이 그 모달의 영역이다).
+        // 모달이 없으면 옮겨 두었던 요소를 원래 자리로 돌린다
+        if (!io.ownsDom) return;
+        const el = one(fx.target);
+        if (!el) return;
+        const modal = topModal(el.ownerDocument);
+        const home = homes.get(el);
+        if (modal && !modal.contains(el)) {
+          const kind = el.getAttribute("data-cherrie");
+          const own = kind ? [...modal.querySelectorAll("[data-cherrie]")].some(x => x !== el && x.getAttribute("data-cherrie") === kind) : false;
+          if (own) return;
+          if (!home) homes.set(el, { parent: el.parentNode, next: el.nextSibling });
+          if (el.matches(":popover-open")) el.hidePopover();
+          modal.appendChild(el);
+        } else if (!modal && home) {
+          homes.delete(el);
+          if (el.matches(":popover-open")) el.hidePopover();
+          if (home.parent && home.parent.isConnected) home.parent.insertBefore(el, home.next && home.next.parentNode === home.parent ? home.next : null);
+        }
         return;
       }
       case "show-popover": {

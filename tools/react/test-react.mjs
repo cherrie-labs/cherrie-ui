@@ -284,6 +284,22 @@ try {
     const tl = await el('tl-dlg', e => [e.getAttribute('aria-labelledby'), e.querySelector('h2') && e.querySelector('h2').id]);
     check(!!tl[0] && tl[0] === tl[1], `Dialog.Title 이 aria-labelledby 로 이어진다(${tl})`);
 
+    // 모달 위 토스트: Dialog.Content 안의 <Toast.Region> 에 띄우면 모달 위에서 누르고 초점을 받는다
+    await tap('#tm-open'); await w(400); await tap('#tm-show'); await w(400);
+    const tm = await page.evaluate(() => {
+      const close = document.querySelector('#tm-region [data-cherrie-part="close"]');
+      if (!close) return null;
+      const r = close.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      close.focus();
+      return { hit: !!hit && close.contains(hit), focused: document.activeElement === close };
+    });
+    check(!!tm && tm.hit && tm.focused, `모달 안 토스트 영역: 닫기 단추를 누를 수 있고 초점을 받는다(${JSON.stringify(tm)})`);
+    // 경계 쪽에는 토스트 움직임 CSS 가 없어 나가는 움직임의 끝(600ms)까지 기다린다
+    await tap('#tm-region [data-cherrie-part="close"]'); await w(900);
+    check(await page.evaluate(() => document.querySelectorAll('#tm-region [data-cherrie-part="toast"]').length) === 0, '모달 안 토스트를 포인터로 닫는다');
+    await page.keyboard.press('Escape'); await w(500);
+
     // 머리 없이 제목만 둔 둘째 단 서랍: 돌아가기 단추가 상자 맨 앞에
     await tap('#bn-a-open'); await w(400); await tap('#bn-b-open'); await w(400);
     const back = await el('bn-b', e => { const b = e.querySelector('[data-cherrie-part="back"]'); return b && [b.parentElement.tagName, b.getAttribute('aria-label')]; });

@@ -3,8 +3,11 @@
    코어가 토스트를 VNode 로 그린다. 띄우기는 명령형 API show({ tone, title, text, duration, action })나,
    문서 어디서든 data-cherrie-toast='{"tone":"success","title":"…"}' 를 단 단추를 누르는 것이다.
    성공·안내는 5초 뒤 닫히고(duration), 오류(danger)는 직접 닫는다. 닫힐 때 data-closing 을 단 채 나가는 움직임을 기다렸다가 뺀다.
-   영역은 popover="manual" 로 맨 위 층에 뜬다. 모달이 열려 있으면 띄울 때 닫았다 다시 띄워 모달 위로 올린다(show-popover raise). DOM 자리는 바꾸지 않는다.
-   단추는 data-cherrie-toast-region="<영역 id>" 로 영역을 고르고, 없으면 문서의 첫 영역 하나에만 묶인다(두 번 뜨지 않게). */
+   영역은 popover="manual" 로 맨 위 층에 뜬다. 열린 모달 안에 토스트 영역이 있으면 그 영역에, 없으면 문서 영역에 띄운다.
+   - 모달 안 영역: 모달 안의 단추는 그 모달 안 영역에 묶인다(찾기 owner). React 는 Dialog.Content 안에 <Toast.Region> 을 둔다.
+   - 문서 영역을 열린 모달 위에 띄울 때: 바닐라는 영역을 모달 안으로 옮긴다(into-modal, 모달 밖 popover 는 눌리지 않는다).
+     모달이 닫힌 뒤 띄우면 원래 자리로 돌린다. 이미 떠 있으면 다시 띄워 모달 위로 올린다(show-popover raise).
+   단추는 data-cherrie-toast-region="<영역 id>" 로 영역을 고를 수 있고, 없으면 위 규칙의 영역 하나에만 묶인다(두 번 뜨지 않게). */
 
 import { createMachine, flag, ref, bundle, iconSlot, idFor } from "./machine.js";
 
@@ -74,6 +77,7 @@ export function createToast(init) {
           action: o.action && o.action.label ? { label: String(o.action.label), onClick: o.action.onClick } : null,
           duration, left: duration, started: 0, closing: false
         };
+        fx.push({ type: "into-modal", target: ref("root") });
         fx.push({ type: "show-popover", target: ref("root"), raise: true });
         t = start(t, /** @type {number} */ (e.now), fx);
         return { ...s, seq, items: s.items.concat([t]) };

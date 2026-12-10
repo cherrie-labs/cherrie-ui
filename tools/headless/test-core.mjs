@@ -767,13 +767,13 @@ test('Toast: 종류별 칸·자동 닫힘·멈춤과 남은 시간·닫힘 움�
   const m = mk(toast, {}, {}, { trigger: [{ key: 'b1', opts: '{"tone":"success","title":"저장"}' }, { key: 'b2', opts: '{망가짐' }] });
   m.send({ type: 'show', opts: { tone: 'success', title: '저장했습니다' }, now: 1000 });
   let fx = m.takeEffects();
-  assert.deepEqual(fx.map(f => f.type), ['show-popover', 'timer']);
-  assert.equal(fx[1].ms, 5000);
+  assert.deepEqual(fx.map(f => f.type), ['into-modal', 'show-popover', 'timer']);
+  assert.equal(fx[2].ms, 5000);
   const [t] = m.children('status');
   assert.equal(t.attrs['data-tone'], 'success');
   assert.equal(m.children('alert').length, 0);
   m.send({ type: 'show', opts: { tone: 'danger', title: '실패' }, now: 1000 });
-  assert.deepEqual(types(m.takeEffects()), ['show-popover'], '오류는 저절로 닫히지 않는다');
+  assert.deepEqual(types(m.takeEffects()), ['into-modal', 'show-popover'], '오류는 저절로 닫히지 않는다');
   assert.equal(m.children('alert').length, 1);
   m.send({ type: 'pause', id: t.key, now: 4500 });
   assert.equal(m.getState().items[0].left, 1500);
@@ -808,7 +808,7 @@ test('Toast: 영역은 popover=manual, 띄울 때 raise. 초점이 다른 토스
   m.send({ type: 'show', opts: { title: 'a' }, now: 0 });
   m.send({ type: 'show', opts: { title: 'b' }, now: 0 });
   const fx0 = m.takeEffects();
-  assert.equal(fx0[0].raise, true);
+  assert.deepEqual([fx0[0].type, fx0[1].type, fx0[1].raise], ['into-modal', 'show-popover', true], '모달 안으로 옮기기(바닐라만 함)와 다시 올리기');
   const [a, b] = m.children('status');
   const on = node => node.on;
   // a 에 초점 → 멈춤

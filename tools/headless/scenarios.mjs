@@ -350,6 +350,6 @@ Object.assign(SCENARIOS, {
 });
 
 
-// 토스트의 의도한 차이: 헤드리스는 영역을 popover="manual" 로 맨 위 층에 띄운다(모달이 열려도 위에 보이게, DOM 자리는 그대로). 옛 스크립트의 영역은 popover 가 아니다
-const TOAST_REGION_POPOVER = '헤드리스는 알림 영역을 popover="manual" 로 맨 위 층에 띄운다. 옛 스크립트는 영역을 모달 안으로 옮기고 popover 를 쓰지 않는다';
+// 토스트의 의도한 차이: 헤드리스는 영역을 popover="manual" 로 맨 위 층에 띄운다. 옛 스크립트의 영역은 popover 가 아니다(둘 다 열린 모달 위에서는 영역을 모달 안으로 옮긴다)
+const TOAST_REGION_POPOVER = '헤드리스는 알림 영역을 popover="manual" 로 맨 위 층에 띄운다. 옛 스크립트의 영역은 popover 가 아니다';
 SCENARIOS.Toast = SCENARIOS.Toast.map(([label, act, o = {}]) => [label, act, { ...o, differs: { ...(o.differs || {}), popovers: TOAST_REGION_POPOVER } }]);

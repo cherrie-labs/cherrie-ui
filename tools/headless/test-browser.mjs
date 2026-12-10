@@ -113,29 +113,69 @@ try {
       const afterPlain = [count('toast-region'), count('toast-region-2')];
       to2.click(); await wait(50);
       const afterTo2 = [count('toast-region'), count('toast-region-2')];
-      // 모달을 연 뒤 띄운 토스트: 영역이 맨 위 층에 다시 올라가고 DOM 자리는 그대로다.
-      // 브라우저 규칙상 모달 바깥 요소는 맨 위 층에 있어도 비활성이다(Chrome 141 확인). 옛 스크립트는 영역을 모달 안으로 옮겨 누를 수 있었다: 이 차이를 그대로 적는다
+      return { afterPlain, afterTo2 };
+    });
+    // 열린 모달 위의 토스트: 모달 안에 영역이 없으면 문서 영역을 모달 안으로 옮겨 띄운다(모달 밖 popover 는 눌리지 않는다).
+    // 실제 포인터로 닫기 단추를 누르고, Tab 으로 초점을 받는지 본다
+    await tp.page.evaluate(() => {
       const dlg = document.createElement('dialog');
-      dlg.textContent = '모달';
+      dlg.id = 't-dlg';
+      dlg.innerHTML = '<button type="button" id="t-dlg-first">모달 단추</button>';
       document.body.appendChild(dlg);
       dlg.showModal();
       window.CherrieHeadless.get('toast-region').show({ tone: 'danger', title: '모달 위' });
-      await wait(400);
-      const list = document.querySelectorAll('#toast-region [data-cherrie-part="toast"]');
-      const last = list[list.length - 1];
-      const close = last.querySelector('[data-cherrie-part="close"]');
+    });
+    await tp.page.waitForTimeout(400);
+    const inModal = await tp.page.evaluate(() => {
+      const region = document.getElementById('toast-region');
+      const close = [...region.querySelectorAll('[data-cherrie-part="toast"]')].pop().querySelector('[data-cherrie-part="close"]');
       const r = close.getBoundingClientRect();
       const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-      close.focus();
-      const out = { afterPlain, afterTo2, raised: document.getElementById('toast-region').matches(':popover-open'), hitByPointer: !!hit && close.contains(hit), focusable: document.activeElement === close, sameParent: document.getElementById('toast-region').parentElement === document.body };
+      return { moved: document.getElementById('t-dlg').contains(region), open: region.matches(':popover-open'), hit: !!hit && close.contains(hit), before: region.querySelectorAll('[data-cherrie-part="toast"]').length };
+    });
+    await tp.page.click('#toast-region [data-cherrie-part="toast"]:last-child [data-cherrie-part="close"]');
+    await tp.page.waitForTimeout(500);
+    const afterClick = await tp.page.evaluate(() => document.querySelectorAll('#toast-region [data-cherrie-part="toast"]').length);
+    await tp.page.evaluate(() => { window.CherrieHeadless.get('toast-region').show({ tone: 'danger', title: '초점' }); document.getElementById('t-dlg-first').focus(); });
+    await tp.page.waitForTimeout(300);
+    // 모달 단추에서 Tab: 모달 안으로 옮긴 영역이므로 토스트 단추가 Tab 차례에 든다
+    let tabbedToToast = false;
+    for (let i = 0; i < 6 && !tabbedToToast; i++) {
+      await tp.page.keyboard.press('Tab');
+      tabbedToToast = await tp.page.evaluate(() => !!document.activeElement.closest('#toast-region [data-cherrie-part="toast"]'));
+    }
+    // 모달을 닫고 띄우면 영역이 원래 자리로 돌아간다
+    const back = await tp.page.evaluate(async () => {
+      document.getElementById('t-dlg').close();
+      window.CherrieHeadless.get('toast-region').show({ tone: 'info', title: '돌아옴' });
+      await new Promise(r => setTimeout(r, 100));
+      return document.getElementById('toast-region').parentElement === document.body;
+    });
+    // 모달 안에 영역이 있으면 모달 안의 단추는 그 영역에 띄운다(문서 영역은 옮기지 않는다)
+    const ownRegion = await tp.page.evaluate(async () => {
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      const dlg = document.createElement('dialog');
+      dlg.innerHTML = '<button type="button" id="t-in" data-cherrie-toast=\'{"tone":"danger","title":"모달 영역"}\'>안</button><div class="cherrie-toast-region" data-cherrie="toast" id="toast-region-m"></div>';
+      document.body.appendChild(dlg);
+      await wait(100);
+      dlg.showModal();
+      const docBefore = document.querySelectorAll('#toast-region [data-cherrie-part="toast"]').length;
+      document.getElementById('t-in').click();
+      await wait(100);
+      const out = { inModalRegion: document.querySelectorAll('#toast-region-m [data-cherrie-part="toast"]').length, docAdded: document.querySelectorAll('#toast-region [data-cherrie-part="toast"]').length - docBefore, docStayed: document.getElementById('toast-region').parentElement === document.body };
       dlg.close();
       return out;
     });
+    const modalCheck = { inModal, afterClick, tabbedToToast, back, ownRegion };
     await tp.page.close();
-    console.log('\n토스트 영역 묶기·모달 위:', JSON.stringify(toastCheck));
-    assert.deepEqual(toastCheck, { afterPlain: [1, 0], afterTo2: [1, 1], raised: true, hitByPointer: false, focusable: false, sameParent: true }, '값 없는 단추는 첫 영역에만, 영역 id 를 단 단추는 그 영역에만 띄운다. 모달 위로 다시 올리지만 모달 바깥이라 비활성이다(DOM 자리는 그대로)');
+    console.log('\n토스트 영역 묶기:', JSON.stringify(toastCheck), '\n모달 위:', JSON.stringify(modalCheck));
+    assert.deepEqual(toastCheck, { afterPlain: [1, 0], afterTo2: [1, 1] }, '값 없는 단추는 첫 영역에만, 영역 id 를 단 단추는 그 영역에만 띄운다');
+    assert.deepEqual(modalCheck, {
+      inModal: { moved: true, open: true, hit: true, before: inModal.before }, afterClick: inModal.before - 1, tabbedToToast: true, back: true,
+      ownRegion: { inModalRegion: 1, docAdded: 0, docStayed: true }
+    }, '열린 모달 안에 영역이 없으면 문서 영역을 모달 안으로 옮겨 누르고 초점을 받게 하고, 모달 안에 영역이 있으면 그 영역에 띄운다');
     assert.deepEqual(tp.errors, []);
-    console.log('PASS: 토스트 단추는 영역 하나에만 묶인다. 모달이 열리면 영역을 맨 위 층으로 다시 올린다(모달 바깥이라 누를 수는 없다)');
+    console.log('PASS: 토스트 단추는 영역 하나에만 묶인다. 열린 모달 위 토스트를 누르고 초점을 받는다(모달 안에 영역이 있으면 그 영역에 띄운다)');
   }
 
   const bareResult = { classes, classesAfter, dlgFocus, dlgBack, alertFocus, drawerFocus, back, under, menuFocus, menuSkip, menuOut, cbList, cbOut, errors: bare.errors };

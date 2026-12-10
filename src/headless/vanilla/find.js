@@ -21,6 +21,12 @@ export const finderKey = f => JSON.stringify(f);
  * @param {(el: Element, key: string) => boolean} claimedByInner 안쪽 부품이 같은 찾기로 가져가는 요소인가
  * @returns {Element | Element[] | null}
  */
+/** 요소를 품은 가장 가까운 <dialog>(네이티브 요소 검사) */
+function modalBox(el) {
+  for (let n = el.parentElement; n; n = n.parentElement) if (n.tagName === "DIALOG") return n;
+  return null;
+}
+
 export function findPart(root, name, spec, scope, claimedByInner) {
   const box = scope || root;
   /** @type {Finder[]} */
@@ -36,13 +42,17 @@ export function findPart(root, name, spec, scope, claimedByInner) {
     else if ("native" in f) hits = [...box.querySelectorAll(f.native)];
     else if ("attr" in f && f.anywhere) {
       hits = [...root.ownerDocument.querySelectorAll(`[${f.attr}]`)];
-      // owner: 요소가 owner 속성으로 뿌리 id 를 가리키면 그 뿌리 것, 값이 없으면 문서에서 같은 data-cherrie 를 단 첫 뿌리 하나의 것(두 번 묶이지 않게)
+      // owner: 요소가 owner 속성으로 뿌리 id 를 가리키면 그 뿌리 것. 값이 없으면 뿌리 하나에만 묶인다(두 번 묶이지 않게):
+      // 요소가 든 <dialog> 안에 같은 data-cherrie 뿌리가 있으면 그것, 없으면 <dialog> 밖의 첫 뿌리(그것도 없으면 문서의 첫 뿌리)
       if (f.owner) {
         const owner = /** @type {string} */ (f.owner);
-        const first = root.ownerDocument.querySelector(`[data-cherrie="${esc(root.getAttribute("data-cherrie") || "")}"]`);
+        const roots = [...root.ownerDocument.querySelectorAll(`[data-cherrie="${esc(root.getAttribute("data-cherrie") || "")}"]`)];
+        const outside = roots.find(r => !modalBox(r)) || roots[0] || null;
         hits = hits.filter(el => {
           const to = (el.getAttribute(owner) || "").trim();
-          return to ? to === root.id : first === root;
+          if (to) return to === root.id;
+          const box = modalBox(el);
+          return ((box && roots.find(r => box.contains(r))) || outside) === root;
         });
       }
       scoped = false;
