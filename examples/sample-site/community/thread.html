@@ -176,7 +176,7 @@ App.boot((data, view) => {
   }
 
   /* 추천: 누르면 수가 하나 오르고 내려간다 */
-  view.addEventListener("cherrie-toggle:change", e => {
+  view.addEventListener("cherrie-toggle-button:change", e => {
     const n = e.target.querySelector("[data-n]");
     if (!n) return;
     const base = e.target.id === "like" ? post.likes - (post.liked ? 1 : 0) : Number(e.target.getAttribute("data-like"));

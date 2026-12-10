@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add TreeLis
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 6개 · 아이콘 6개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 9.8KB · JS 약 9.4KB다(전체 압축판은 CSS 42.1KB · JS 117.7KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 6개 · 아이콘 6개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 9.8KB · JS 약 9.4KB다(전체 압축판은 CSS 42.1KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/check.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tree-list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -314,7 +314,7 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 
 위아래·Home·End는 보이는 노드 사이를 이동한다. 오른쪽은 펼치거나 첫 자식으로, 왼쪽은 접거나 부모로 간다. Enter·Space·행 클릭은 선택한다. 갈매기 클릭은 펼침만 바꾼다. 첫 글자 입력과 연속 입력으로 이름을 찾는다. 같은 글자를 반복하면 해당 글자로 시작하는 다음 항목으로 간다.
 
-일반 트리는 `aria-selected` 하나를, 체크 트리는 `aria-checked`를 쓴다. 부모 체크는 자손에 전파되고 자식 일부만 체크하면 부모는 `mixed`, input은 `indeterminate`가 된다. `Cherrie.treeList.expand(itemOrId, boolean)`과 `.select(itemOrId)`를 제공한다. `cherrie-tree:select`·`:check`·`:toggle` 이벤트의 detail은 `item`·`value`·`checked`다.
+일반 트리는 `aria-selected` 하나를, 체크 트리는 `aria-checked`를 쓴다. 부모 체크는 자손에 전파되고 자식 일부만 체크하면 부모는 `mixed`, input은 `indeterminate`가 된다. `Cherrie.treeList.expand(itemOrId, boolean)`과 `.select(itemOrId)`를 제공한다. `cherrie-tree-list:select`·`:check`·`:toggle` 이벤트의 detail은 `item`·`value`·`checked`다.
 
 행 hover 바탕(`surface-hover`)은 `(hover: hover)` 기기에서만 칠한다. 손가락 화면에서는 누르는 동안만 눌림 바탕(`surface-pressed`)이 보이고, 손을 떼면 남지 않는다.
 

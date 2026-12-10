@@ -194,7 +194,7 @@
  },
  "size": {
   "dist/armatura.min.css": 43154,
-  "dist/armatura.min.js": 120561,
+  "dist/armatura.min.js": 120332,
   "dist/parts/tokens.min.css": 4259,
   "dist/parts/css/00-base.min.css": 1415,
   "dist/parts/css/accordion.min.css": 550,
@@ -359,7 +359,7 @@
   "dist/parts/js/toolbar.min.js": 1506,
   "dist/parts/js/tooltip.min.js": 375,
   "dist/parts/js/top-nav.min.js": 290,
-  "dist/parts/js/tree-list.min.js": 1375,
+  "dist/parts/js/tree-list.min.js": 1376,
   "dist/parts/js/upload.min.js": 1306,
   "dist/parts/icons/archive.min.js": 307,
   "dist/parts/icons/arrow-clockwise.min.js": 365,

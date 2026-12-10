@@ -86,8 +86,6 @@ Object.assign(MARKUP_EDITS, {
     { part: 'label', from: /(<span class="cherrie-tree__label")/g, to: '$1 data-cherrie-part="label"' },
     // 갈매기: 누르면 펼침만 바꾼다. 장식 아이콘이라 role·네이티브 요소로 가를 수 없다
     { part: 'caret', from: /(<i class="cherrie-icon cherrie-tree__caret")/g, to: '$1 data-cherrie-part="caret"' },
-    // 사건 이름을 부품 이름(cherrie-tree-list:*)으로 맞춘다. 옛 스크립트는 cherrie-tree:* 를 낸다
-    { part: null, page: true, from: /'cherrie-tree:(select|check)'/g, to: "'cherrie-tree-list:$1'" }
   ]
 });
 

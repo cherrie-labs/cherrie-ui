@@ -244,7 +244,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 
 - 항목의 깊이는 조상 `role="treeitem"` 수다. 가지 항목은 `aria-expanded`를 달고 바로 안에 `role="group"` 하나를 둔다. 묶음은 문서 차례로 가지 항목과 짝짓는다.
 - 항목 이름은 `[data-cherrie-part="label"]`의 글자다. 코어가 `aria-label`로 함께 적는다(`aria-labelledby`가 있으면 건드리지 않는다). 갈매기(`[data-cherrie-part="caret"]`)를 거친 누르기는 펼침만 바꾼다.
-- 사건 이름은 `cherrie-tree-list:select`·`:check`·`:toggle`이다. 옛 스크립트는 `cherrie-tree:*`를 냈다.
+- 사건 이름은 `cherrie-tree-list:select`·`:check`·`:toggle`이다(부품 이름에서 나온다). 0.1과 그 전 0.2 판의 `cherrie-tree:*`는 별칭 없이 바뀌었고, `scripts/migrate`가 옮긴다.
 - 체크 트리의 장식 체크 상자(`aria-hidden`)는 건드리지 않는다. 디자인 CSS가 항목의 `aria-checked`로 상자를 그린다.
 
 ## 계약 변경 기록

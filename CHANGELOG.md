@@ -19,6 +19,7 @@
 | 행동 속성이 `data-ui="…"`에서 `data-cherrie="…"`로, `data-ui-open`·`data-ui-close`·`data-ui-toggle`·`data-ui-toast`·`data-ui-now`가 `data-cherrie-*`로 바뀌었다 | 마크업과 선택자의 `data-ui` 접두를 `data-cherrie`로 바꾼다 |
 | CSS 층 이름이 `@layer armatura`에서 `@layer cherrie`로 바뀌었다. 제품 층 `product`는 그대로다 | 층 순서 선언 `@layer armatura, product;`를 `@layer cherrie, product;`로 바꾼다 |
 | JS 전역이 `Armatura`에서 `Cherrie`로 바뀌었다(`Armatura.dialog.open` → `Cherrie.dialog.open`, `Armatura.register`, `Armatura.onRemove`, `window.Armatura`) | 스크립트의 `Armatura.` 호출과 `window.Armatura` 확인을 `Cherrie`로 바꾼다 |
+| 부품이 내는 사건 이름이 부품 이름을 따르게 바뀌었다. 나무 목록 `cherrie-tree:select`·`:check`·`:toggle` → `cherrie-tree-list:*`, 켜고 끄는 단추 `cherrie-toggle:change` → `cherrie-toggle-button:change`(두 이름을 함께 내던 것을 하나로), 명령 팔레트 `cherrie-command:run`·`:open`·`:close` → `cherrie-command-palette:*`. 옛 이름(0.1의 `ui-` 꼴 포함)은 별칭 없이 없어졌다 | 사건을 듣는 스크립트의 이름을 바꾼다. `migrate.py`가 목록(`rules.json`의 `event`)의 이름만 바꾸고, `.cherrie-tree:hover` 같은 선택자는 건드리지 않는다 |
 
 바뀌지 않은 것: 상태 속성(`data-state` 같은 것은 아래 「상태 속성」에서 바뀐다), 배포 파일 이름(`armatura.css`·`armatura.js`, `dist/AGENTS.armatura.md`), 설치 명령 `install.sh`와 제품의 `armatura/` 폴더, 문서 사이트 주소, 제품 접두 `app-`.
 

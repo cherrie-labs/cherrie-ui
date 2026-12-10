@@ -279,7 +279,7 @@
 
     // 묶음 행(포스터 A3 · 머리 · 안내)은 레이어가 아니다. 누르면 펼치고 접기만 하고, 나무 선택은 지금 고른 레이어로 되돌린다.
     // 그래야 나무에 골라진 것과 판 윤곽 · 속성 패널이 늘 같은 레이어다
-    document.addEventListener("cherrie-tree:select", e => {
+    document.addEventListener("cherrie-tree-list:select", e => {
       const item = e.detail.item, v = e.detail.value || (item && item.dataset.value);
       if (byId[v]) { if (v !== current) select(v); return; }
       if (item) Cherrie.treeList.expand(item, item.getAttribute("aria-expanded") !== "true");

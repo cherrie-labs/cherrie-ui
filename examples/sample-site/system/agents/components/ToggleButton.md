@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add ToggleB
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 6개(토큰 포함)와 스크립트 2개 · 아이콘 6개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 7.8KB · JS 약 5.8KB다(전체 압축판은 CSS 42.1KB · JS 117.7KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 6개(토큰 포함)와 스크립트 2개 · 아이콘 6개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 7.8KB · JS 약 5.8KB다(전체 압축판은 CSS 42.1KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/toggle-button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -211,7 +211,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add ToggleB
 
 - 시작 상태: `aria-pressed="true|false"`. 이 속성이 없으면 스크립트가 붙지 않는다.
 - 글자 없는 단추의 이름(`aria-label`). 이름은 켜짐과 상관없이 같게 둔다(「굵게」). 「굵게 켜기」로 바꾸지 않는다.
-- 켜졌을 때 실제로 일어날 일(서식 적용, 필터 적용). `cherrie-toggle:change`를 받아 처리한다.
+- 켜졌을 때 실제로 일어날 일(서식 적용, 필터 적용). `cherrie-toggle-button:change`를 받아 처리한다.
 
 ## 해야 할 것
 
@@ -258,7 +258,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add ToggleB
 
 ## 행동
 
-- `aria-pressed`가 있는 `cherrie-toggle-button`은 자동으로 붙는다. 누르면 `aria-pressed`가 뒤집히고, 바뀐 값은 `cherrie-toggle:change` 이벤트(`detail.pressed`)로 알린다.
+- `aria-pressed`가 있는 `cherrie-toggle-button`은 자동으로 붙는다. 누르면 `aria-pressed`가 뒤집히고, 바뀐 값은 `cherrie-toggle-button:change` 이벤트(`detail.pressed`)로 알린다.
 - 켜지면 모양 아이콘(`star`·`heart`·`bell`·`eye`·`lock-simple`, 목록은 `Cherrie.toggleButton.fillOn`)만 `fill` 굵기로 바뀌고, 꺼지면 `regular`로 돌아온다. 스크립트가 `Cherrie.icon`으로 다시 그린다. 글자·정렬 아이콘(`text-b`·`text-italic`·`text-align-left` …)은 켜져도 `regular`다. 이 아이콘의 `fill` 굵기는 속이 찬 네모라 무슨 단추인지 알아볼 수 없기 때문이다. 켜짐은 `accent-soft` 바탕이 보여 준다. 목록 밖 아이콘을 채우려면 아이콘에 `data-fill-on`을 달고, 목록 안 아이콘을 채우지 않으려면 `data-fill-on="false"`를 단다.
 - 명령형: `Cherrie.toggleButton.set(el, true)` · `.toggle(el)` · `.isOn(el)`.
 - 키보드는 단추 그대로다. Tab으로 오고 Space·Enter로 켜고 끈다.

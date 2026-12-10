@@ -912,7 +912,7 @@ test('ToggleButton: 누르면 켜짐을 바꾸고 두 이름으로 알림, 묶�
   const fx = m.takeEffects();
   assert.equal(m.props('root').attrs['aria-pressed'], 'true');
   assert.equal(m.props('root').attrs['data-pressed'], true);
-  assert.deepEqual(fx.filter(f => f.type === 'emit').map(f => f.name), ['cherrie-toggle:change', 'cherrie-toggle-button:change']);
+  assert.deepEqual(fx.filter(f => f.type === 'emit').map(f => f.name), ['cherrie-toggle-button:change']);
   assert.deepEqual(fx[0].detail, { pressed: true });
   const radio = toggleButton.create(baseInit('toggle-button', { options: { pressed: true, radio: true } }));
   assert.equal(radio.props('root').attrs['aria-checked'], 'true', 'role=radio 면 aria-checked');

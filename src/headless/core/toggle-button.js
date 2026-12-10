@@ -48,7 +48,6 @@ export function createToggleButton(init) {
       case "click": {
         if (s.managed || s.disabled) return s;
         const pressed = !s.pressed;
-        fx.push({ type: "emit", target: ref("root"), name: "cherrie-toggle:change", detail: { pressed } });
         fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { pressed } });
         return { ...s, pressed };
       }

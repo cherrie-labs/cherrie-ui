@@ -12,7 +12,7 @@
     function box(i) { return row(i).querySelector('input[type="checkbox"]'); }
     function parent(i) { return i.parentElement.closest('[role="treeitem"]'); }
     function name(i) { const label = row(i).querySelector(".cherrie-tree__label"); return (label ? label.textContent : row(i).textContent).trim(); }
-    function emit(action, i) { root.dispatchEvent(new CustomEvent(`cherrie-tree:${action}`, { bubbles: true, detail: { item: i, value: i.getAttribute("data-value"), checked: i.getAttribute("aria-checked") } })); }
+    function emit(action, i) { root.dispatchEvent(new CustomEvent(`cherrie-tree-list:${action}`, { bubbles: true, detail: { item: i, value: i.getAttribute("data-value"), checked: i.getAttribute("aria-checked") } })); }
     function focus(i) { if (!i) return; items().forEach(n => { n.tabIndex = n === i ? 0 : -1; }); i.focus(); }
     function expand(i, open) {
       const g = group(i); if (!g) return;

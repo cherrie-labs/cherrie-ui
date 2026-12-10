@@ -27,7 +27,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Templat
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 템플릿이 쓰는 CSS 파일 28개(토큰 포함)와 스크립트 16개 · 아이콘 26개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 24.7KB · JS 약 28.5KB다(전체 압축판은 CSS 42.1KB · JS 117.7KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 템플릿이 쓰는 CSS 파일 28개(토큰 포함)와 스크립트 16개 · 아이콘 26개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 24.7KB · JS 약 28.5KB다(전체 압축판은 CSS 42.1KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/app-shell.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/bottom-sheet.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/check.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/context-menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mobile-nav.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/section-summary.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/section.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/select.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/sidebar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/slider.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/switch.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/text.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/toast.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/toggle-button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/toggle-group.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/toolbar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tree-list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -78,7 +78,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Templat
 
 ## 행동
 
-- 나무의 행이나 판 위 요소를 누르면 그 레이어를 고른다. 나무 두 벌(사이드와 서랍)의 선택, 판 윤곽, 속성 패널이 함께 바뀐다(`cherrie-tree:select`). 잠긴 레이어(바탕)는 판에서 눌러도 골라지지 않고 나무에서만 고른다.
+- 나무의 행이나 판 위 요소를 누르면 그 레이어를 고른다. 나무 두 벌(사이드와 서랍)의 선택, 판 윤곽, 속성 패널이 함께 바뀐다(`cherrie-tree-list:select`). 잠긴 레이어(바탕)는 판에서 눌러도 골라지지 않고 나무에서만 고른다.
 - 묶음 행(포스터 A3 · 머리 · 안내)은 레이어가 아니라 고를 수 없다. 누르면 펼치거나 접고, 나무 선택은 앞서 고른 레이어에 남는다. 나무에 골라진 것과 속성 패널이 고치는 레이어가 늘 같다.
 - 속성 칸에 입력하면 판에 바로 반영된다. 잠근 레이어는 자리·크기 칸이 읽기 전용이 된다.
 - 자리·크기·글자 크기 칸은 정수만 받고, 판 밖으로 나가는 값을 막는다(가로 위치 + 너비 ≤ 420, 세로 위치 + 높이 ≤ 594, 글자 크기 8~120). 틀린 값은 판에 반영하지 않고 칸 아래에 「0부터 348까지 넣을 수 있습니다.」처럼 오류(`cherrie-field__error`)를 띄운다. 맞는 값으로 칸을 떠나면 반영한 값으로 칸을 다시 쓴다.
@@ -517,7 +517,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 
     // 묶음 행(포스터 A3 · 머리 · 안내)은 레이어가 아니다. 누르면 펼치고 접기만 하고, 나무 선택은 지금 고른 레이어로 되돌린다.
     // 그래야 나무에 골라진 것과 판 윤곽 · 속성 패널이 늘 같은 레이어다
-    document.addEventListener("cherrie-tree:select", e => {
+    document.addEventListener("cherrie-tree-list:select", e => {
       const item = e.detail.item, v = e.detail.value || (item && item.dataset.value);
       if (byId[v]) { if (v !== current) select(v); return; }
       if (item) Cherrie.treeList.expand(item, item.getAttribute("aria-expanded") !== "true");
