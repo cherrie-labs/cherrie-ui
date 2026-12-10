@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Cherrie 헤드리스 — 경계 장면</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 반대 검토에서 나온 경계 장면을 모은 쪽. serve.mjs 가 아래 자리에 옛 행동 스크립트(edge-old.html) 또는 헤드리스(edge.html)를 끼운다.
+     마크업은 지금 미리보기와 같은 클래스 마크업에 헤드리스가 쓰는 data-cherrie-part 를 더한 것이다. -->
+<!--BEHAVIOR-->
+<style>body { margin: 0; padding: 16px; display: grid; gap: 16px; justify-items: start; }</style>
+</head>
+<body>
+  <!-- 1. 메뉴 항목이 대화상자를 여는 단추이기도 하다(한 요소가 두 부품의 부위) -->
+  <div>
+    <button type="button" class="cherrie-btn cherrie-btn--secondary" id="e-menu-btn" data-cherrie="menu" aria-controls="e-menu"><span class="cherrie-btn__label">더보기</span></button>
+    <div class="cherrie-menu" id="e-menu" popover>
+      <button type="button" class="cherrie-menu__item" role="menuitem" data-value="rename"><span class="cherrie-menu__text">이름 바꾸기</span></button>
+      <button type="button" class="cherrie-menu__item" role="menuitem" data-value="delete" data-cherrie-open="dA"><span class="cherrie-menu__text">삭제…</span></button>
+    </div>
+  </div>
+  <dialog class="cherrie-overlay" id="dA" data-cherrie="dialog" aria-labelledby="dA-t">
+    <div class="cherrie-dialog" role="alertdialog">
+      <div class="cherrie-dialog__head">
+        <h2 class="cherrie-dialog__title" id="dA-t">파일을 삭제할까요?</h2>
+        <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close data-cherrie-part="close">×</button>
+      </div>
+      <div class="cherrie-dialog__body">되돌릴 수 없습니다. <a href="#help">자세히</a></div>
+      <div class="cherrie-dialog__foot">
+        <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close>취소</button>
+        <button type="button" class="cherrie-btn cherrie-btn--danger" data-cherrie-close>삭제</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 2. 앱이 showModal() 로 직접 연 대화상자·서랍 -->
+  <button type="button" class="cherrie-btn cherrie-btn--secondary" id="e-dB-show" onclick="document.getElementById('dB').showModal()">스크립트로 열기</button>
+  <dialog class="cherrie-overlay" id="dB" data-cherrie="dialog" aria-labelledby="dB-t">
+    <div class="cherrie-dialog">
+      <div class="cherrie-dialog__head"><h2 class="cherrie-dialog__title" id="dB-t">메모</h2></div>
+      <div class="cherrie-dialog__body"><input class="cherrie-input" id="dB-input" value="초안"></div>
+      <div class="cherrie-dialog__foot"><button type="button" class="cherrie-btn cherrie-btn--secondary" id="dB-close" data-cherrie-close>닫기</button></div>
+    </div>
+  </dialog>
+  <button type="button" class="cherrie-btn cherrie-btn--secondary" id="e-drB-show" onclick="document.getElementById('drB').showModal()">스크립트로 서랍 열기</button>
+  <dialog class="cherrie-overlay cherrie-overlay--drawer" id="drB" data-cherrie="drawer" aria-labelledby="drB-t">
+    <section class="cherrie-drawer" data-cherrie-part="panel">
+      <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title" id="drB-t">필터</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="닫기">×</button></div>
+      <div class="cherrie-drawer__body" data-cherrie-part="body"><p>필터 내용</p></div>
+    </section>
+  </dialog>
+
+  <!-- 3. 앱이 메뉴의 aria-checked 를 바꾼다 -->
+  <div>
+    <button type="button" class="cherrie-btn cherrie-btn--secondary" id="e-menu2-btn" data-cherrie="menu" aria-controls="e-menu2"><span class="cherrie-btn__label">보기</span></button>
+    <div class="cherrie-menu" id="e-menu2" popover>
+      <button type="button" class="cherrie-menu__item" role="menuitemcheckbox" aria-checked="false" data-value="grid"><span class="cherrie-menu__text">격자</span></button>
+      <button type="button" class="cherrie-menu__item" role="menuitemcheckbox" aria-checked="false" data-value="wrap" id="e-wrap"><span class="cherrie-menu__text">줄 바꿈</span></button>
+    </div>
+    <button type="button" class="cherrie-btn cherrie-btn--secondary" id="e-set-wrap" onclick="document.getElementById('e-wrap').setAttribute('aria-checked', 'true')">앱이 줄 바꿈을 켠다</button>
+  </div>
+
+  <!-- 4. 위험 단추가 있는 role=dialog(data-autofocus 없음) -->
+  <button type="button" class="cherrie-btn cherrie-btn--secondary" id="e-dD-open" data-cherrie-open="dD">위험 확인(role 없음)</button>
+  <dialog class="cherrie-overlay" id="dD" data-cherrie="dialog" aria-labelledby="dD-t">
+    <div class="cherrie-dialog">
+      <div class="cherrie-dialog__head">
+        <h2 class="cherrie-dialog__title" id="dD-t">기록을 지울까요?</h2>
+        <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close data-cherrie-part="close">×</button>
+      </div>
+      <div class="cherrie-dialog__body">지운 기록은 되살릴 수 없습니다. <a href="#help">자세히</a></div>
+      <div class="cherrie-dialog__foot">
+        <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close>취소</button>
+        <button type="button" class="cherrie-btn cherrie-btn--danger" data-cherrie-close>지우기</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 5. 제목 없이 aria-label 로 이름을 단 둘째 단 서랍 -->
+  <button type="button" class="cherrie-btn cherrie-btn--secondary" id="e-drE1-open" data-cherrie-open="drE1">서랍 열기</button>
+  <dialog class="cherrie-overlay cherrie-overlay--drawer" id="drE1" data-cherrie="drawer" aria-labelledby="drE1-t">
+    <section class="cherrie-drawer" data-cherrie-part="panel">
+      <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title" id="drE1-t">설정</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="닫기">×</button></div>
+      <div class="cherrie-drawer__body" data-cherrie-part="body"><button type="button" class="cherrie-btn cherrie-btn--secondary" id="e-drE2-open" data-cherrie-open="drE2">세부 열기</button></div>
+    </section>
+  </dialog>
+  <dialog class="cherrie-overlay cherrie-overlay--drawer" id="drE2" data-cherrie="drawer" aria-label="세부 설정">
+    <section class="cherrie-drawer" data-cherrie-part="panel">
+      <div class="cherrie-drawer__head" data-cherrie-part="head"><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="닫기">×</button></div>
+      <div class="cherrie-drawer__body" data-cherrie-part="body"><p>세부 내용</p></div>
+    </section>
+  </dialog>
+
+  <!-- 6. 비동기 콤보박스: 기다리는 동안 칸을 떠난다 -->
+  <div class="cherrie-field" style="width: 320px">
+    <label class="cherrie-field__label" for="e-cb">나라 검색(서버)</label>
+    <div class="cherrie-combobox" data-cherrie="combobox" data-async data-name="country-remote" id="e-cb-root">
+      <div class="cherrie-combobox__control"><input class="cherrie-combobox__input" id="e-cb" type="text"></div>
+    </div>
+  </div>
+  <script>
+  (() => {
+    const COUNTRIES = [["kr", "대한민국"], ["jp", "일본"], ["us", "미국"], ["au", "호주"], ["at", "오스트리아"]].map(([value, label]) => ({ value, label }));
+    const root = document.getElementById("e-cb-root");
+    root.addEventListener("cherrie-combobox:query", e => {
+      const q = e.detail.q.trim();
+      setTimeout(() => {
+        const list = COUNTRIES.filter(c => !q || c.label.includes(q));
+        if (window.CherrieHeadless) window.CherrieHeadless.get(root).setOptions(list);
+        else window.Cherrie.combobox.setOptions(root, list);
+      }, 200);
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+/*
+ * Cherrie 헤드리스 계약 타입.
+ *
+ * 코어(src/headless/core), DOM 효과 실행기(src/headless/dom), 연결 층(src/headless/vanilla, 다음 단계의 react)이
+ * 이 파일 하나만 보고 맞물린다. 글로 쓴 설명은 src/headless/CONTRACT.md 에 있다.
+ * 코어의 JS 파일은 JSDoc 의 import("./contract").이름 으로 이 타입을 가져다 쓴다. 타입을 둘로 나눠 적지 않는다.
+ */
+
+/* ── 속성 묶음 ─────────────────────────────────────────────── */
+
+/**
+ * 속성 하나의 값.
+ * - 문자열·숫자: 그 값으로 적는다(숫자는 문자열로 바꾼다).
+ * - true: 값 없는 속성으로 적는다(data-open="" 꼴). React 연결 층은 "" 로 바꿔 넘긴다.
+ * - false·null: 속성을 지운다.
+ * - undefined: 건드리지 않는다(작성자가 적은 값을 그대로 둔다).
+ */
+export type AttrValue = string | number | boolean | null | undefined;
+
+/** 연결 층이 속성(attribute)이 아니라 요소의 살아 있는 값(property)으로 다루는 이름. React 에서는 제어되는 값이다. */
+export type LiveProp = "value";
+
+/** 표준 DOM 이벤트 이름. 코어는 이 이름으로만 듣개를 낸다. 연결 층이 프레임워크 꼴(onClick 등)로 바꾼다. */
+export type EventName =
+  | "click" | "keydown" | "pointerdown" | "mousedown" | "mousemove"
+  | "focusin" | "focusout" | "input" | "toggle" | "cancel" | "close";
+
+/**
+ * 코어가 이벤트에서 읽는 것. 연결 층은 플랫폼 이벤트를 그대로 넘기고, 코어는 아래 이름만 읽는다.
+ * 코어는 event.target 같은 요소를 읽지 않는다. 요소가 필요한 판단은 EventInfo 로 받는다.
+ */
+export interface NeutralEvent {
+  readonly type: string;
+  readonly key?: string;
+  readonly isComposing?: boolean;
+  /** click 의 누른 횟수. 키보드로 누른 click 은 0 이다 */
+  readonly detail?: number;
+  /** toggle 이벤트(popover)의 새 상태 */
+  readonly newState?: "open" | "closed";
+  readonly defaultPrevented?: boolean;
+  preventDefault(): void;
+  stopPropagation(): void;
+}
+
+/** 연결 층이 요소를 보고 계산해 코어에 같이 넘기는 사실. 부품 이름과 상관없이 모든 이벤트에 같은 방법으로 채운다. */
+export interface EventInfo {
+  /** 이벤트 대상이 듣개를 단 요소 자신인가(막을 누른 것인지 가릴 때) */
+  self: boolean;
+  /** focusout·focusin 의 relatedTarget 이 이 부품의 뿌리(root) 안인가. relatedTarget 이 없으면 false */
+  relatedInside: boolean;
+  /** 이벤트 대상에서 듣개를 단 요소까지 올라가며 만난 이 부품의 부위 이름(가까운 것부터, 대상 자신 포함) */
+  targetParts: string[];
+  /** 이벤트 대상의 value(입력 칸). 없으면 undefined */
+  value?: string;
+}
+
+export type Handler = (event: NeutralEvent, info: EventInfo) => void;
+
+/**
+ * 부위 하나에 붙일 것의 묶음. 연결 층은 이것을 요소에 옮겨 적기만 한다.
+ * attrs 에는 role, aria-*, 상태 data-*(값 없는 속성), data-cherrie-part, id, tabindex 같은 것이 든다.
+ * class 는 담지 않는다. 클래스는 디자인 묶음의 몫이다.
+ */
+export interface PropBundle {
+  attrs: Record<string, AttrValue>;
+  on: Partial<Record<EventName, Handler>>;
+  /** 동작에 꼭 필요한 모양만(화면 낭독기 전용 숨김, anchor 이름). 키는 CSS 속성 이름 그대로(케밥) */
+  style?: Record<string, string | null>;
+}
+
+/* ── 연결 층이 직접 만드는 요소 ───────────────────────────── */
+
+/**
+ * 연결 층이 만들어 넣는 내용(목록 상자 옵션, 지우기 단추의 아이콘 등)의 중립 꼴.
+ * tag 가 "svg" 면 SVG 이름공간으로 만든다. children 이 undefined 면 연결 층은 그 요소의 자식을 건드리지 않는다
+ * (아이콘처럼 디자인 묶음이 안을 채우는 요소).
+ */
+export interface VNode {
+  tag: string;
+  /** 형제 사이에서 요소를 다시 쓰기 위한 열쇠. 없으면 자리 순번을 쓴다 */
+  key?: string;
+  attrs?: Record<string, AttrValue>;
+  style?: Record<string, string | null>;
+  on?: Partial<Record<EventName, Handler>>;
+  children?: Array<VNode | string>;
+}
+
+/* ── 요소 참조 ─────────────────────────────────────────────── */
+
+/**
+ * 코어가 요소를 가리키는 방법. 코어는 요소를 쥐지 않고 부위 이름(과 항목 열쇠)으로만 부른다.
+ * 연결 층이 이것을 실제 요소로 바꾼다(vanilla: 찾아 둔 요소, React: ref 등록부).
+ * many 부위를 key 없이 부르면 그 부위의 요소 전부다.
+ */
+export interface Ref {
+  $part: string;
+  key?: string;
+}
+
+/* ── 효과(코어가 내는 DOM 요청) ────────────────────────────── */
+
+/** 첫 초점을 고르는 규칙 하나. 위에서부터 차례로 보고 처음 찾은 요소에 초점을 준다 */
+export type FocusStrategy =
+  /** within 안에서 data-autofocus·autofocus 가 달린 첫 요소 */
+  | { match: "autofocus"; within?: Ref }
+  /** within 안에서 Tab 으로 갈 수 있는 첫 요소. exclude 부위 안의 요소는 뺀다 */
+  | { match: "tabbable"; within?: Ref; exclude?: Ref[] }
+  /** ref 가 가리키는 요소 가운데 within 안에 있고 exclude 가 아닌 첫 요소 */
+  | { match: "ref"; ref: Ref; within?: Ref; exclude?: Ref[] };
+
+export type Effect =
+  | { type: "focus"; target: Ref; preventScroll?: boolean; onlyIfFocusIn?: Ref[]; orBody?: boolean }
+  | { type: "focus-initial"; strategies: FocusStrategy[]; fallback: Ref; preventScroll?: boolean }
+  | { type: "show-modal"; target: Ref }
+  | { type: "close-modal"; target: Ref }
+  | { type: "show-popover"; target: Ref }
+  | { type: "hide-popover"; target: Ref }
+  /** 나가는 움직임(CSS animation)이 끝나기를 기다렸다가 then 을 코어에 보낸다. 움직임 줄이기면 바로 보낸다 */
+  | { type: "exit"; target: Ref; then: MachineEvent }
+  | { type: "scroll-top"; target: Ref }
+  | { type: "scroll-into-view"; target: Ref; container: Ref; margin?: number }
+  /** anchor positioning 을 못 쓰는 브라우저에서만 target 을 anchor 아래(자리가 없으면 위)에 둔다 */
+  | { type: "position"; target: Ref; anchor: Ref }
+  /** 화면 낭독기 알림 칸의 글자를 비웠다가 다시 적는다(같은 문장도 다시 읽히게) */
+  | { type: "announce"; target: Ref; text: string }
+  /**
+   * 이벤트를 낸다. native 면 new Event(name), 아니면 CustomEvent(name, { detail }).
+   * cancelable 이면 막혔을 때 otherwise 를, 아니면 then 을 코어에 보낸다.
+   * detail 의 최상위 값이 Ref 면 요소로 바꿔 넣는다.
+   */
+  | {
+      type: "emit"; target: Ref; name: string; detail?: Record<string, unknown>;
+      native?: boolean; cancelable?: boolean; then?: MachineEvent; otherwise?: MachineEvent;
+    }
+  | { type: "timer"; id: string; ms: number; then: MachineEvent }
+  | { type: "cancel-timer"; id: string };
+
+/* ── 상태 기계 ─────────────────────────────────────────────── */
+
+/** 코어에 보내는 사건. 연결 층이 보내는 것은 $ 로 시작한다($options, $items) */
+export interface MachineEvent {
+  type: string;
+  [field: string]: unknown;
+}
+
+/** 모음 부위(메뉴 항목, select 의 option)에서 읽은 항목 하나. key 는 연결 층이 정한다 */
+export interface ItemData {
+  key: string;
+  [field: string]: unknown;
+}
+
+export interface MachineInit {
+  /** 붙은 이름(data-cherrie 값). 이벤트 이름(cherrie-<name>:select)에 쓴다 */
+  name: string;
+  options: Record<string, unknown>;
+  /** 부위별 id. 작성자가 적은 id 가 있으면 그것, 없으면 연결 층이 만든다 */
+  ids: Record<string, string>;
+  /** 모음 부위의 첫 항목 목록 */
+  items: Record<string, ItemData[]>;
+  /** 뿌리의 이름(aria-labelledby 가 가리키는 글자, 없으면 aria-label) */
+  label?: string;
+  /**
+   * 연결 층 하나(바닐라 start() 한 번, React Provider 하나)가 나눠 주는 공유 저장소. 키가 처음 불릴 때 make() 로 만든다.
+   * 부품끼리 나누는 기록(서랍 쌓임 "cherrie:drawer-stack")은 모듈 전역이 아니라 여기에 둔다.
+   * 주지 않으면 기계 하나만의 저장소를 쓴다(다른 기계와 나누지 않는다). 계약 변경(0.2 3단계 검토 반영)
+   */
+  shared?: <T>(key: string, make: () => T) => T;
+}
+
+export interface Machine<S = unknown> {
+  getState(): S;
+  /** 상태가 바뀌거나 효과가 쌓이면 부른다. 돌려준 함수를 부르면 구독을 끊는다 */
+  subscribe(listener: () => void): () => void;
+  send(event: MachineEvent): void;
+  /** 부위의 속성 묶음. 만들어 넣는 부위가 지금 없어야 하면 null */
+  props(part: string, key?: string): PropBundle | null;
+  /** 연결 층이 채울 자식. undefined 면 자식을 건드리지 않는다 */
+  children(part: string): Array<VNode | string> | undefined;
+  /** 쌓인 효과를 꺼낸다. 연결 층은 속성을 다 옮겨 적은 뒤에 부른다 */
+  takeEffects(): Effect[];
+  /** 명령형 API(open, close, setOptions…). 부르면 send 로 바뀐다 */
+  api: Record<string, (...args: never[]) => unknown>;
+  /**
+   * 바깥(공유 저장소)을 구독한다. 연결 층은 붙일 때(바닐라 mount, React useEffect) 부르고, 뗄 때 돌려받은 함수를 부른다.
+   * 만들기(create)는 바깥을 건드리지 않는다. 그래서 만들고 버린 기계(React StrictMode)는 새지 않는다.
+   * 돌려받은 함수는 여러 번 불러도 한 번만 돈다. destroy 는 남은 연결을 모두 끊는다. 계약 변경(0.2 3단계 검토 반영)
+   */
+  connect(): () => void;
+  destroy(): void;
+}
+
+/* ── 부품 명세(연결 층이 부품 이름 없이 일하게 하는 자료) ── */
+
+/**
+ * 요소 찾기. 연결 층은 부위마다 이 목록을 위에서부터 시도한다. 클래스는 읽지 않는다.
+ * { part: true } 는 [data-cherrie-part="<부위 이름>"] 자리다. 목록에 없으면 맨 끝에 있다고 본다.
+ */
+export type Finder =
+  | { self: true }
+  | { part: true }
+  | { role: string[] }
+  /** 네이티브 요소. 태그와 속성 조건만 쓴 CSS 선택자(예: input:not([type=hidden]), select, option) */
+  | { native: string }
+  /** 이 속성을 단 요소(data-cherrie-close 같은 Q9 속성) */
+  | { attr: string }
+  /** from 부위의 attr 값이 가리키는 id 의 요소(aria-controls, aria-labelledby) */
+  | { idref: string; from?: string }
+  /** 문서 어디서든 attr 값이 뿌리의 id 와 같은 요소(data-cherrie-open="id") */
+  | { opener: string };
+
+/** 만들어 넣는 요소의 자리: near 부위(에서 up 단계 위의 요소)를 기준으로 */
+export interface Placement {
+  near: string;
+  up?: number;
+  where: "append" | "prepend" | "before" | "after";
+}
+
+export interface GenerateSpec extends Placement {
+  tag: string;
+  /** near 부위가 없을 때 차례로 볼 자리(예: 제목이 없는 서랍의 돌아가기 단추 → 머리 → 상자). 계약 변경(0.2 3단계 검토 반영) */
+  fallback?: Placement[];
+}
+
+/** 요소에서 값 하나 읽기. 처음 붙을 때와 지켜보는 속성이 바뀔 때 연결 층이 읽는다 */
+export interface ReadSpec {
+  /** 어느 부위에서 읽나(기본 root). 모음 항목의 read 에서는 항목 자신 */
+  part?: string;
+  attr?: string;
+  /** DOM 프로퍼티(disabled, readOnly, value) */
+  prop?: string;
+  /** 글자 내용(앞뒤 공백 뺌) */
+  text?: true;
+  /** 가장 가까운 조상 태그에서 읽기(option 의 optgroup label) */
+  ancestor?: string;
+  /** attr 값이 이것과 같으면 true */
+  equals?: string;
+  /** attr 이 있으면 true */
+  present?: true;
+  /** 수로 바꾼다 */
+  number?: true;
+  /** 앞의 것이 비면 차례로 본다 */
+  any?: ReadSpec[];
+  default?: unknown;
+}
+
+export interface PartSpec {
+  find?: Finder[];
+  /** 이 부위 안에서 찾는다(기본 root). opener·idref·self 는 무시 */
+  within?: string;
+  many?: boolean;
+  /** 못 찾으면(또는 find 가 없으면) 연결 층이 만들어 넣는다 */
+  generate?: GenerateSpec;
+  /** many 부위의 항목마다 읽을 필드 */
+  read?: Record<string, ReadSpec>;
+}
+
+export interface ComponentSpec {
+  name: string;
+  parts: Record<string, PartSpec>;
+  options?: Record<string, ReadSpec>;
+  create(init: MachineInit): Machine;
+}
