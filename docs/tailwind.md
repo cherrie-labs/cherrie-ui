@@ -6,22 +6,32 @@
 
 ## 시작 CSS
 
-층 순서를 먼저 선언하고 Cherrie를 `utilities` 앞 층에 둔다. 층 순서가 승패를 정하므로 선택자 무게는 상관없다.
+층 순서 선언 `@layer theme, base, cherrie, components, utilities;`를 CSS 맨 앞, 모든 `@import`보다 앞에 둔다. 이 선언이 `cherrie` 층을 `utilities` 앞에 세운다. 층 순서는 처음 나온 선언이 정하므로, 선언이 import 뒤에 있거나 없으면 Cherrie 층이 `utilities` 뒤로 가서 Cherrie 부품이 유틸리티를 이긴다. `check.mjs`가 이 둘을 빌드해 깨지는 것을 고정해 두었다.
+
+일반 한 줄 꼴을 쓰는 제품은 이렇게 쓴다.
+
+```css
+@layer theme, base, cherrie, components, utilities;   /* 반드시 import 앞 */
+
+@import "tailwindcss";
+@import "cherrie/css";            /* 토큰 + 부품 CSS. 부품 CSS는 @layer cherrie 안에 있다 */
+@import "cherrie/tailwind.css";   /* @theme inline + 별칭 변형 */
+```
+
+층을 하나씩 나눠 쓰는 꼴(저장소의 `tools/tailwind-check/starter.css`가 빌드해 확인하는 견본)은 이렇다. 패키지 경로 대신 `dist/` 상대 경로를 쓴다.
 
 ```css
 @layer theme, base, cherrie, components, utilities;
 
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/preflight.css" layer(base);
-@import "cherrie/css";            /* 토큰 + 부품 CSS. 부품 CSS는 @layer cherrie 안에 있다 */
-@import "cherrie/tailwind.css";   /* @theme inline + 별칭 변형 */
+@import "cherrie/css";
+@import "cherrie/tailwind.css";
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./src";                  /* 클래스를 찾을 폴더는 제품이 정한다 */
 ```
 
-`source(none)`은 Tailwind가 작업 폴더 전체를 훑지 않게 한다. 저장소 안의 `tools/tailwind-check/starter.css`가 이 순서를 실제로 빌드해 확인하는 견본이다(패키지 경로 대신 `dist/` 상대 경로를 쓴다).
-
-Tailwind 없이 쓰면 이 파일은 필요 없다. 지금처럼 `@layer cherrie, product;`로 시작한다.
+`source(none)`은 Tailwind가 작업 폴더 전체를 훑지 않게 한다. Tailwind 없이 쓰면 이 파일은 필요 없고, 지금처럼 `@layer cherrie, product;`로 시작한다.
 
 ## 이름공간 대응
 
@@ -35,7 +45,7 @@ Tailwind 없이 쓰면 이 파일은 필요 없다. 지금처럼 `@layer cherrie
 | size | `--spacing-<이름>` | `h-control-md` · `w-side-width` · `max-w-measure` | `max-w`도 `--spacing-*`를 읽는다 |
 | distance | `--spacing-distance-<이름>` | `translate-y-distance-small` | |
 | radius | `--radius-<이름>` | `rounded-md` · `rounded-full` | `radius-` 뗌 |
-| shadow | `--shadow-<이름>` | `shadow-md` · `shadow-photo-ring` | `shadow-` 뗌. `shadow-red-500` 같은 색 바꾸기는 안 된다(값이 `var()`라서) |
+| shadow | `--shadow-<이름>` | `shadow-md` · `shadow-photo-ring` | `shadow-` 뗌. 값이 `var()`라서 `shadow-md/50` 같은 불투명도 수식자와 `shadow-red-500` 같은 색 바꾸기는 효과가 없다 |
 | font | `--font-<sans·display·mono>` | `font-sans` · `font-mono` | |
 | 글자 스타일 | `--text-<이름>` + `--line-height`·`--font-weight`·`--letter-spacing` | `text-body` · `text-heading-1` · `text-caption` | 크기·줄 높이·굵기·자간을 한 번에. 글꼴(family)과 `font-variant-numeric`은 싣지 않는다 |
 | 밀도 역할(type) | `--text-<역할>` | `text-copy-body` · `text-heading-page` | 크기·줄 높이·자간 |
@@ -48,6 +58,8 @@ Tailwind 없이 쓰면 이 파일은 필요 없다. 지금처럼 `@layer cherrie
 ### 왜 `@theme inline`인가
 
 `@theme`(inline 없이)는 `--color-surface: var(--cherrie-surface)`를 `:root`에 내고 유틸리티는 `var(--color-surface)`를 읽는다. 이 값은 `:root`에서 한 번 정해지므로 안쪽 상자에 건 `data-theme="dark"`·`data-density="compact"`가 유틸리티에 닿지 않는다. `@theme inline`은 유틸리티가 `var(--cherrie-surface)`를 직접 쓰게 해서 쓰는 요소에서 값이 정해진다. 실제 빌드로 둘을 견줬다(`check.mjs`): inline이면 어두운 섬의 `bg-surface`가 어두운 값이고 촘촘 섬의 `p-pad-box-block`이 16px(여유 섬은 24px)이다. inline이 아니면 어두운 섬도 밝은 값이고 두 밀도 섬 모두 20px이다.
+
+`@theme inline`을 쓰면 `--color-surface` 같은 Tailwind 변수는 CSS에 나오지 않는다. 제품 CSS에서 `var(--color-surface)`를 읽으면 `:root`의 값으로 굳어 테마 섬이 깨지므로 `var(--cherrie-surface)`를 쓴다.
 
 ### 이름이 겹치는 것
 
@@ -83,6 +95,7 @@ Tailwind 기본 테마와 같은 이름 13개는 Cherrie 값이 덮는다. 같�
 | `cherrie-highlighted:` | `&[data-highlighted]` | `cherrie-align-end:` | `&[data-align="end"]` |
 | `cherrie-disabled:` | `&[data-disabled]` | | |
 
+- 아직: 이 변형이 읽는 `data-*`는 헤드리스 코어가 붙어야 생긴다. `closing`·`highlighted`·`checked` 등 대부분은 헤드리스 코어가 붙은 뒤 실제 부품에서 켜진다. 지금은 `data-*`를 손으로 단 마크업(정적 견본)에서만 확인했다.
 - 값 없는 상태는 속성 존재로, `side`·`align`은 값으로 가른다. `data-status`는 값이 부품마다 달라 별칭을 만들지 않는다. `data-[status=error]:`로 쓴다.
 - Tailwind 내장 `data-open:`도 같은 일을 한다. 별칭의 값은 이름이 `cherrie-`로 모여 찾기 쉽고, 속성 이름이 바뀌어도 이 파일 한 곳만 고치면 된다는 점이다.
 - 변형은 `group-cherrie-open:` · `peer-cherrie-selected:` · `not-cherrie-open:` · `has-cherrie-open:`과 겹쳐 쓸 수 있다. 열아홉 별칭 × 다섯 꼴(단독 · group · peer · not · has)을 켜짐·꺼짐 모두 `check.mjs`가 확인한다. `@custom-variant`는 `&`를 쓰는 중첩 꼴이면 Tailwind v4가 `group-`·`peer-` 같은 복합 변형 앞에 그대로 붙여 준다. 별도 `@variant` 정의가 필요 없다.

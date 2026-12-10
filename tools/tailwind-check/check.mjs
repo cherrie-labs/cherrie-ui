@@ -49,6 +49,16 @@ const entry = ({ preflight = true, tailwindFile = path.join(root, 'dist/tailwind
   inline ? `@source inline("{,group-,peer-,not-,has-}{${variants.map(v => v.alias).join(',')}}:underline");` : ''
 ].join('\n') + '\n';
 
+// 일반 한 줄 꼴 `@import "tailwindcss";`. 층 순서 선언(decl)을 import 앞에 두는지, 그 사이에 두는지, 아예 빼는지
+const oneLine = decl => [
+  decl === 'before' ? '@layer theme, base, cherrie, components, utilities;' : '',
+  '@import "tailwindcss" source(none);',
+  decl === 'between' ? '@layer theme, base, cherrie, components, utilities;' : '',
+  `@import "${path.join(root, 'dist', distCss)}";`,
+  `@import "${path.join(root, 'dist/tailwind.css')}";`,
+  `@source "${path.join(here, 'pages')}";`
+].filter(Boolean).join('\n') + '\n';
+
 function build(name, text) {
   const input = path.join(BUILD, `${name}.entry.css`);
   const output = path.join(OUT, `${name}.css`);
@@ -62,6 +72,9 @@ const noInlineFile = path.join(BUILD, 'tailwind-no-inline.css');
 await fs.writeFile(noInlineFile, (await fs.readFile(path.join(root, 'dist/tailwind.css'), 'utf8')).replace('@theme inline {', '@theme {'));
 await build('cases', entry({ inline: true }));
 await build('cases-no-inline', entry({ inline: true, tailwindFile: noInlineFile }));
+await build('oneline-before', oneLine('before'));
+await build('oneline-between', oneLine('between'));
+await build('oneline-none', oneLine('none'));
 await build('with-preflight', entry());
 await build('without-preflight', entry({ preflight: false }));
 const builtWith = await fs.readFile(path.join(OUT, 'with-preflight.css'), 'utf8');
@@ -173,6 +186,17 @@ try {
     const dangerBorder = await probe(page, '#a-input', 'borderTopColor', 'var(--cherrie-danger)');
     assert.equal(await cs(page, '#a-input', 'borderTopColor'), dangerBorder, 'focus 일 때 Cherrie 규칙이 유틸리티를 이겼다');
     ok(`(a) 유틸리티가 이김: 기본·hover·:disabled·focus (대조 입력 테두리 ${inputPlain} → focus ${inputPlainFocus})`);
+
+    // 일반 한 줄 꼴: 층 순서 선언이 import 앞에 있어야 Cherrie 층이 utilities 앞에 선다
+    for (const [name, wins] of [['oneline-before', true], ['oneline-between', false], ['oneline-none', false]]) {
+      const p = await open(name);
+      const dangerBg = await probe(p, '#a-btn', 'backgroundColor', 'var(--cherrie-danger)');
+      const got = (await cs(p, '#a-btn', 'backgroundColor')) === dangerBg;
+      const order = (await fs.readFile(path.join(OUT, `${name}.css`), 'utf8')).match(/@layer [a-z, ]+;/g)?.find(x => x.includes('utilities'));
+      assert.equal(got, wins, `${name}: 유틸리티가 ${wins ? '이겨야' : '져야(층 순서가 어긋남)'} 한다. 층 선언 ${order}`);
+      await p.close();
+      ok(`한 줄 꼴 ${name}: 층 ${order} → 유틸리티가 ${got ? '이김' : '짐'}`);
+    }
 
     // (c) 애니메이션 중: 새로 만든 요소의 애니메이션을 처음에 세우고 읽는다
     const anim = await page.evaluate(() => {

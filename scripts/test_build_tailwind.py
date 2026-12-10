@@ -13,16 +13,8 @@ from tokens_lib import ROOT, load  # noqa: E402
 DOC = load()
 TEXT = bt.build(DOC)
 
-# Tailwind v4 기본 테마가 이미 쓰는 이름(이 가운데 Cherrie 가 같은 이름을 내면 Cherrie 값이 덮는다). tailwindcss/theme.css 에서 옮겼다
-TAILWIND_DEFAULTS = (
-    {f"--radius-{n}" for n in ("xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl")}
-    | {f"--shadow-{n}" for n in ("2xs", "xs", "sm", "md", "lg", "xl", "2xl")}
-    | {"--font-sans", "--font-serif", "--font-mono"}
-    | {"--ease-in", "--ease-out", "--ease-in-out"}
-    | {f"--breakpoint-{n}" for n in ("sm", "md", "lg", "xl", "2xl")}
-    | {f"--color-neutral-{n}" for n in ("50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950")}
-    | {f"--blur-{n}" for n in ("xs", "sm", "md", "lg", "xl", "2xl", "3xl")}
-)
+# Tailwind v4 기본 테마가 이미 쓰는 변수 이름은 설치된 tailwindcss/theme.css 에서 읽는다(손으로 옮긴 목록은 Tailwind 판이 오르면 낡는다)
+THEME_CSS = ROOT / "tools" / "tailwind-check" / "node_modules" / "tailwindcss" / "theme.css"
 # 의도해서 덮는 이름. 늘거나 줄면 docs/tailwind.md 「이름이 겹치는 것」을 함께 고친다
 EXPECTED_OVERRIDES = {
     "--radius-xs", "--radius-sm", "--radius-md", "--radius-lg", "--radius-xl",
@@ -97,14 +89,48 @@ class CoverageTest(unittest.TestCase):
                     self.assertIn(f"--text-{n}{suffix}", got)
                 self.assertEqual("--text-%s--letter-spacing" % n in got, "letterSpacing" in st, n)
 
+    @unittest.skipUnless(THEME_CSS.exists(), f"{THEME_CSS.relative_to(ROOT)} 가 없어 겹침 시험을 건너뛴다(npm ci --prefix tools/tailwind-check 를 돌리면 시험한다)")
     def test_overlaps_with_tailwind_defaults_are_the_intended_ones(self):
+        defaults = set(re.findall(r"^\s+(--[a-z0-9-]+):", THEME_CSS.read_text(), re.M))
+        self.assertGreater(len(defaults), 300, "theme.css 에서 변수를 못 읽었다")
         mine = {k for k, _ in declarations(TEXT)}
-        self.assertEqual(mine & TAILWIND_DEFAULTS, EXPECTED_OVERRIDES)
+        self.assertEqual(mine & defaults, EXPECTED_OVERRIDES)
 
     def test_a_variable_defined_twice_fails(self):
         # 같은 Tailwind 변수가 두 번 나가면 뒤의 것이 앞의 것을 조용히 덮는다
         with self.assertRaises(ValueError):
             bt.check_names([("a", "--x-1: 1;"), ("b", "--x-1: 2;")])
+
+
+class GuardTest(unittest.TestCase):
+    def test_same_name_in_color_and_text_fails(self):
+        # color 'body' 와 글자 스타일 'body' 가 겹치면 text-body 가 모호하다
+        doc = copy.deepcopy(DOC)
+        doc["color"]["tokens"].append({"name": "body", "value": "oklch(0% 0 0)", "usage": ""})
+        with self.assertRaisesRegex(ValueError, "색과 글자 크기"):
+            bt.build(doc)
+
+    def test_spacing_name_equal_to_container_name_fails(self):
+        doc = copy.deepcopy(DOC)
+        doc["spacing"]["tokens"].append({"name": "3xl", "value": "99px", "usage": ""})
+        with self.assertRaisesRegex(ValueError, "container"):
+            bt.build(doc)
+
+    def test_unknown_token_family_fails(self):
+        doc = copy.deepcopy(DOC)
+        doc["opacity"] = {"tokens": []}
+        with self.assertRaisesRegex(ValueError, "묶음을 모른다"):
+            bt.build(doc)
+
+    def test_unknown_density_kind_fails(self):
+        doc = copy.deepcopy(DOC)
+        doc["density"]["roles"][0]["kind"] = "weird"
+        with self.assertRaisesRegex(ValueError, "kind"):
+            bt.build(doc)
+
+    def test_every_family_in_tokens_json_is_mapped_or_skipped(self):
+        known = {f for f, *_ in bt.NAMESPACES} | bt.HANDLED_ELSEWHERE | set(bt.DELIBERATELY_SKIPPED)
+        self.assertEqual(set(DOC) - known, set())
 
 
 class VariantTest(unittest.TestCase):

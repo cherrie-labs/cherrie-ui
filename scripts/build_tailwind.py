@@ -85,6 +85,30 @@ def theme_lines(doc):
     return out
 
 
+# 위 표가 다루지 않는 묶음과 그 까닭. 표에도 여기에도 없는 묶음이 tokens.json 에 생기면 생성이 멈춘다
+HANDLED_ELSEWHERE = {"type", "density"}  # theme_lines 가 글꼴·글자 스타일·밀도 역할로 낸다
+DELIBERATELY_SKIPPED = {
+    "name": "문서 이름",
+    "presets": "색 프리셋. 값이 data-preset 블록으로 --cherrie-* 를 덮는다",
+    "layout": "배치 블록 변수. 유틸리티가 아니라 부품이 읽는다",
+    "breakpoint": "화면 분기점은 Tailwind 기본을 따른다",
+}
+DENSITY_KINDS = {"space", "size", "sum", "type"}
+# Tailwind 기본 테마의 --container-* 이름. max-w-<이름>·w-<이름> 이 --spacing-* 와 --container-* 를 함께 읽는다
+CONTAINER_NAMES = {"3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl", "5xl", "6xl", "7xl"}
+
+
+def check_coverage(doc):
+    """tokens.json 의 모든 묶음과 밀도 역할 kind 가 「잇는다」나 「일부러 뺀다」에 들어 있는지 본다. 모르는 것이 생기면 조용히 빠지지 않고 멈춘다."""
+    known = {fam for fam, *_ in NAMESPACES} | HANDLED_ELSEWHERE | set(DELIBERATELY_SKIPPED)
+    unknown = sorted(set(doc) - known)
+    if unknown:
+        raise ValueError(f"tokens.json 의 묶음을 모른다: {unknown}. NAMESPACES 에 더하거나 DELIBERATELY_SKIPPED 에 까닭과 함께 적는다")
+    kinds = sorted({r["kind"] for r in doc["density"]["roles"]} - DENSITY_KINDS)
+    if kinds:
+        raise ValueError(f"밀도 역할 kind 를 모른다: {kinds}")
+
+
 def check_names(pairs):
     """같은 Tailwind 변수를 두 번 내면 뒤의 것이 앞의 것을 조용히 덮는다. 그 일을 막는다."""
     seen = {}
@@ -93,9 +117,18 @@ def check_names(pairs):
         if key in seen:
             raise ValueError(f"Tailwind 변수가 겹친다: {key} ({seen[key]} 와 {fam})")
         seen[key] = fam
+    # 이름공간을 건너는 충돌: text-X 는 색이기도 글자 크기이기도 하고, w-X·max-w-X 는 --spacing-X 와 --container-X 를 함께 읽는다
+    names = lambda prefix: {k[len(prefix):] for k in seen if k.startswith(prefix) and "--" not in k[len(prefix):]}
+    both = sorted(names("--color-") & names("--text-"))
+    if both:
+        raise ValueError(f"같은 이름이 색과 글자 크기에 함께 생긴다(text-<이름> 이 둘 가운데 무엇인지 모호하다): {both}")
+    clash = sorted(names("--spacing-") & CONTAINER_NAMES)
+    if clash:
+        raise ValueError(f"--spacing-<이름> 이 Tailwind --container-<이름> 과 겹친다: {clash}")
 
 
 def build(doc):
+    check_coverage(doc)
     pairs = theme_lines(doc)
     check_names(pairs)
     lines = [
