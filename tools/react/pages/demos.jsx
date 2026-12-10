@@ -638,7 +638,7 @@ function SelectField({ id, label, children, ...source }) {
 function SelectDemo() {
   // 미리보기처럼 마지막 칸은 목록을 연 채로 보인다(초점은 옮기지 않는다)
   useEffect(() => {
-    const t = setTimeout(() => { const api = window.CherrieHeadless.get('sel-d'); if (api) api.open({ focus: false }); }, 0);
+    const t = setTimeout(() => { const api = window.CherrieHeadless.get('sel-d'); if (api) api.open({ focus: false, sheet: false }); }, 0);
     return () => clearTimeout(t);
   }, []);
   return (

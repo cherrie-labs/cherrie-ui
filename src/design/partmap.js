@@ -1211,12 +1211,65 @@ export const partmap = {
         "vnode": true,
         "class": "cherrie-menu__label",
         "in": "group"
+      },
+      "sheet": {
+        "name": "Sheet",
+        "class": "cherrie-bottom-sheet cherrie-select__sheet",
+        "in": "root",
+        "states": [
+          "open",
+          "data-fit"
+        ],
+        "note": "좁은 손가락 화면(639.98px 이하, pointer coarse)에서 같은 목록을 여는 바닥 시트(<dialog data-cherrie=\"bottom-sheet\">). 헤드리스가 뿌리 끝에 만들어 넣고, 끌기·높이 맞춤은 바닥 시트 부품이 맡는다"
+      },
+      "sheet-panel": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__panel",
+        "in": "sheet"
+      },
+      "sheet-grabber": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__grabber",
+        "in": "sheet-panel"
+      },
+      "sheet-head": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__head",
+        "in": "sheet-panel"
+      },
+      "sheet-title": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__title",
+        "in": "sheet-head"
+      },
+      "sheet-close": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__close",
+        "in": "sheet-head"
+      },
+      "sheet-body": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__body",
+        "in": "sheet-panel"
+      },
+      "sheet-list": {
+        "vnode": true,
+        "class": "cherrie-select__sheet-list",
+        "in": "sheet-body",
+        "states": [
+          "aria-activedescendant",
+          "data-touch"
+        ]
       }
     },
     "iconSlots": [
       {
         "part": "option-check",
         "icon": "check"
+      },
+      {
+        "part": "sheet-close",
+        "icon": "x"
       }
     ]
   },

@@ -854,6 +854,77 @@ test('Select: 고르면 selectedIndex 를 한 번 쓰고 input·change 를 내�
   assert.equal(m.takeEffects().filter(f => f.type === 'emit').length, 0);
 });
 
+const rowsOf = m => { const out = []; fire(m, 'trigger', 'keydown', ev({ key: 'Home' })); for (let i = 0; i < 5; i++) { const a = m.props('trigger').attrs['aria-activedescendant']; const n = Number(String(a).split('-o')[1]); if (out[out.length - 1] !== n) out.push(n); fire(m, 'trigger', 'keydown', ev({ key: 'ArrowDown' })); } return out; };
+test('Select: optgroup 사이에 낀 항목은 원본 차례 그대로, 같은 이름의 묶음도 떨어져 있으면 따로', () => {
+  const items = [
+    { key: 'a', value: 'fe', label: '프론트', group: '개발', index: 0 },
+    { key: 'b', value: 'ds', label: '디자인', group: '', index: 1 },
+    { key: 'c', value: 'in', label: '인프라', group: '개발', index: 2 }
+  ].map(x => ({ disabled: false, hidden: false, selected: false, ...x }));
+  const m = select.create({ name: 'select', options: {}, ids: { source: 's' }, items: { sourceOption: items, label: [] } });
+  fire(m, 'trigger', 'keydown', ev({ key: 'ArrowDown' }));
+  const kids = m.children('listbox');
+  assert.deepEqual(kids.map(k => k.attrs.role), ['group', 'option', 'group']);
+  assert.notEqual(kids[0].key, kids[2].key, '떨어진 같은 이름의 묶음은 key 가 다르다');
+  assert.deepEqual(rowsOf(m), [0, 1, 2], '↓ 차례도 원본 그대로');
+});
+
+test('Select: 좁은 손가락 화면이면 바닥 시트를 여는 표시를 누르고, 받는 부품이 없으면 팝업, 닫기는 닫기 단추를 누른다', () => {
+  const m = mkSelect();
+  m.send({ type: 'mount' });
+  const watch = m.takeEffects().find(f => f.type === 'watch-media');
+  assert.equal(watch.query, '(max-width: 639.98px) and (pointer: coarse)');
+  m.send({ ...watch.then, matches: true });
+  fire(m, 'trigger', 'pointerdown', ev({ pointerType: 'touch' }));
+  fire(m, 'trigger', 'click');
+  let fx = m.takeEffects();
+  const opener = fx.find(f => f.type === 'emit');
+  assert.deepEqual([opener.target.key, opener.name, opener.native, opener.cancelable], ['s-sheet-title', 'click', true, true]);
+  assert.equal(fx.some(f => f.type === 'show-popover'), false);
+  assert.equal(m.getState().sheet, true);
+  assert.equal(m.props('trigger').attrs['aria-expanded'], 'true');
+  const sheet = m.props('sheet').attrs;
+  assert.deepEqual([sheet.id, sheet['data-cherrie'], sheet['data-snap'], sheet['aria-labelledby']], ['s-sheet', 'bottom-sheet', 'half', 's-sheet-title']);
+  const list = m.children('sheet')[0].children[2].children[0];
+  assert.equal(list.attrs.id, 's-sheet-list');
+  assert.equal(list.attrs['aria-activedescendant'], 's-sheet-list-o1', '고른 칸 강조');
+  assert.equal(list.attrs['data-touch'], true, '손가락으로 열면 활성 바탕을 그리지 않는다');
+  assert.equal(m.children('listbox').length, 0, '팝업 목록은 그리지 않는다');
+  // 시트 목록에서 키를 누르면 활성 바탕을 다시 그린다. Tab 은 시트를 닫지 않는다
+  list.on.keydown(ev({ key: 'ArrowDown' }));
+  assert.ok(!m.children('sheet')[0].children[2].children[0].attrs['data-touch'], '키를 누르면 활성 바탕을 다시 그린다');
+  list.on.keydown(ev({ key: 'Tab' }));
+  assert.equal(m.getState().sheet, true);
+  m.takeEffects();
+  list.on.keydown(ev({ key: 'Escape' }));
+  fx = m.takeEffects();
+  assert.deepEqual(fx.filter(f => f.type === 'emit').map(f => f.target.key), ['s-sheet-close'], '닫기 단추를 누른다');
+  assert.equal(m.getState().sheet, false);
+  // 받는 부품이 없으면(기본 동작이 막히지 않으면) 팝업으로 연다
+  fire(m, 'trigger', 'keydown', ev({ key: 'ArrowDown' }));
+  m.send(m.takeEffects().find(f => f.type === 'emit').then);
+  assert.deepEqual([m.getState().sheet, m.getState().open], [false, true]);
+  assert.ok(m.takeEffects().some(f => f.type === 'show-popover'));
+  // 시트가 바깥에서 닫히면(끌어내리기) 상태를 되돌린다
+  fire(m, 'trigger', 'keydown', ev({ key: 'Escape' }));
+  fire(m, 'trigger', 'keydown', ev({ key: 'ArrowDown' }));
+  assert.equal(m.getState().sheet, true);
+  m.props('sheet').on.close(ev());
+  assert.equal(m.getState().sheet, false);
+  // open({ sheet: false }) 는 팝업
+  m.takeEffects();
+  m.api.open({ focus: false, sheet: false });
+  assert.equal(m.getState().open, true);
+});
+
+test('Select: 이미 시트·서랍 안이면 시트를 겹쳐 쌓지 않고 팝업으로 연다. 시트 제목은 이름표 글자', () => {
+  const m = select.create({ name: 'select', options: { inSheet: true }, ids: { source: 's' }, items: { sourceOption: selItems(), label: [{ key: 'L', text: '지역' }] } });
+  m.send({ type: 'media', matches: true });
+  fire(m, 'trigger', 'keydown', ev({ key: 'ArrowDown' }));
+  assert.deepEqual([m.getState().sheet, m.getState().open], [false, true]);
+  assert.equal(m.children('sheet')[0].children[1].children[0].children[0], '지역');
+});
+
 test('Select: 첫소리 글자 찾기(닫힌 채로 열기), Space 는 글자를 치는 중이면 글자다', () => {
   const m = mkSelect();
   fire(m, 'trigger', 'keydown', ev({ key: 'ㅂ' }));

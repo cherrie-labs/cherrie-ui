@@ -37,6 +37,8 @@ const pickArg = args.includes('--component') ? args[args.indexOf('--component') 
 const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox', 'MultiSelect', 'Select', 'ToggleButton', 'ToggleGroup', 'SegmentedControl'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
 for (const n of ['ContextMenu', 'CommandPalette']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
 for (const n of ['List', 'RowList', 'TreeList']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
+// Select 의 바닥 시트(390px 손가락 화면). 쪽은 Select 의 것을 쓴다(이름 끝 Sheet 를 뗀다)
+if (!pickArg || pickArg.includes('Select')) REACT_SCENARIOS.push(['SelectSheet', SCENARIOS.SelectSheet]);
 
 /** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 따로 띄우면 같은 화소이고 장면을 이어 돌릴 때만 나는 차이만 적는다 */
 // 캡처 허용: 「부품/걸음 이름」 → { visible, why }. 원인을 확인하기 전에는 아무것도 적지 않는다(눈으로 같아도 허용으로 덮지 않는다)
@@ -89,7 +91,8 @@ try {
     const orig = console.error;
     console.error = (...a) => errors.push(a.join(' '));
     try {
-      for (const [name] of REACT_SCENARIOS) {
+      // 시트 장면(SelectSheet)은 같은 쪽(Select)이라 서버 그리기를 다시 하지 않는다
+      for (const [name] of REACT_SCENARIOS.filter(([n]) => !n.endsWith('Sheet'))) {
         const html = mod.render(name);
         const strictHtml = mod.render(name, true);
         assert.ok(html.length > 1000, `${name} 서버 그리기가 비었다`);
@@ -131,14 +134,14 @@ try {
   const titles = { '': 'React 19', '-18': 'React 18', '-strict': 'React 19 StrictMode', '-ssr': 'React 19 SSR 수화' };
   for (const v of want('compare') ? variants : []) {
     for (const [component, scenario] of REACT_SCENARIOS) {
-      const r = await compare(component, scenario, { after: `/components/${component}/react.html${v.q}`, ready: 'html[data-react-ready]', tag: v.tag });
+      const r = await compare(component, scenario, { after: `/components/${component.replace(/Sheet$/, '')}/react.html${v.q}`, ready: 'html[data-react-ready]', tag: v.tag });
       report(`${component} — ${titles[v.tag]}`, r);
     }
   }
 
   /* 3. 390px 어두운 테마 캡처 */
   for (const [component, scenario] of want('compare') ? REACT_SCENARIOS : []) {
-    const r = await compare(component, shotOnly(scenario), { after: `/components/${component}/react.html`, ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: '-390-dark' });
+    const r = await compare(component, shotOnly(scenario), { after: `/components/${component.replace(/Sheet$/, '')}/react.html`, ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: '-390-dark' });
     report(`${component} — 390px 어두운 테마`, r);
   }
 
@@ -291,6 +294,20 @@ try {
     const back = await el('bn-b', e => { const b = e.querySelector('[data-cherrie-part="back"]'); return b && [b.parentElement.tagName, b.getAttribute('aria-label')]; });
     check(!!back, `머리 없는 둘째 단 서랍에 돌아가기 단추(${back})`);
     await page.keyboard.press('Escape'); await w(450); await page.keyboard.press('Escape'); await w(450);
+
+    // 폼 안의 Select: 필수 칸을 비운 채 제출하면 트리거로 초점, optgroup 사이 항목은 원본 차례, reset 이면 트리거 글자가 처음 값으로
+    const fsText = () => el('fs-sel-trigger', e => e.textContent.trim());
+    // 앞 장면에서 남은 서랍을 닫는다(모달 뒤는 누를 수 없다)
+    await page.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())); await w(450);
+    await tap('#fs-submit'); await w(200);
+    check(await page.evaluate(() => document.activeElement && document.activeElement.id) === 'fs-sel-trigger', `필수 Select 를 비운 채 제출하면 트리거로 초점`);
+    await page.keyboard.press('ArrowDown'); await w(200);
+    const order = await el('fs-sel-list', e => [...e.children].map(c => c.getAttribute('role') === 'group' ? `[${c.textContent.trim()}]` : c.textContent.trim()).join(' '));
+    check(order === '선택해 주세요 [개발프론트엔드] 디자인 [개발인프라]', `optgroup 사이의 항목은 원본 차례 그대로(${order})`);
+    await page.keyboard.press('End'); await page.keyboard.press('Enter'); await w(200);
+    check(await fsText() === '인프라', `고른 값이 트리거에(${await fsText()})`);
+    await tap('#fs-reset'); await w(200);
+    check(await fsText() === '선택해 주세요' && await el('fs-sel', e => e.value) === '', `폼 reset 이면 트리거 글자도 처음 값으로(${await fsText()})`);
 
     t = await T();
     errors.forEach(e => fail(`경계(React ${v}) 콘솔: ${e}`));

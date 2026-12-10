@@ -20,9 +20,15 @@ const SelectListbox = React.forwardRef(function SelectListbox({ className, child
 });
 SelectListbox.displayName = "Select.Listbox";
 
+/** 헤드리스 부위 sheet. 좁은 손가락 화면(639.98px 이하, pointer coarse)에서 같은 목록을 여는 바닥 시트(<dialog data-cherrie="bottom-sheet">). 헤드리스가 뿌리 끝에 만들어 넣고, 끌기·높이 맞춤은 바닥 시트 부품이 맡는다 */
+const SelectSheet = React.forwardRef(function SelectSheet({ className, children, ...props }, ref) {
+  return h(H.Sheet, { ...props, ref, className: cx("cherrie-bottom-sheet", "cherrie-select__sheet", className) }, children);
+});
+SelectSheet.displayName = "Select.Sheet";
+
 /** 헤드리스 부위 root. 원본 select 를 감싸는 상자. 화살표 아이콘(svg, caret-down)은 작성자가 원본 뒤에 둔다 */
 const SelectRoot = React.forwardRef(function SelectRoot({ className, children, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-select-wrap", className) }, children, h(SelectListbox));
+  return h(H.Root, { ...props, ref, className: cx("cherrie-select-wrap", className) }, children, h(SelectListbox), h(SelectSheet));
 });
 SelectRoot.displayName = "Select.Root";
 
@@ -44,11 +50,11 @@ const SelectLabel = React.forwardRef(function SelectLabel({ className, children,
 });
 SelectLabel.displayName = "Select.Label";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(disabled, invalid, describedby, required, ariaLabel, labelledby)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+/** 공급자. DOM 을 그리지 않는다. 옵션(disabled, invalid, describedby, required, ariaLabel, labelledby, inSheet, snap)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
 export function Select(props) {
   return h(H, props);
 }
-// 만들어 넣는 부위(Trigger, Listbox)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
+// 만들어 넣는 부위(Trigger, Listbox, Sheet)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 Object.assign(Select, {
   Root: SelectRoot,
   Source: SelectSource,

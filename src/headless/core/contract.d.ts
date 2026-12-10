@@ -195,7 +195,12 @@ export type Effect =
       type: "listen"; id: string; target: Ref; on: "document" | "window"; events: string[]; capture?: boolean;
       outside?: boolean; key?: { key: string; mod?: boolean }; prevent?: boolean; then: MachineEvent;
     }
-  | { type: "unlisten"; id: string };
+  | { type: "unlisten"; id: string }
+  /**
+   * 미디어 질의(query)가 지금 맞는지 { ...then, matches } 로 곧바로 보내고, 바뀔 때마다 다시 보낸다. target 부위가 든 창의 matchMedia 를 쓴다.
+   * 같은 id 로 다시 내면 바꿔 단다. 실행기를 없애면 지켜보기도 끝난다. 좁은 손가락 화면에서 Select 가 바닥 시트로 열 때 쓴다. 계약 변경(0.2 7단계 Select 회복)
+   */
+  | { type: "watch-media"; id: string; target: Ref; query: string; then: MachineEvent };
 
 /* ── 상태 기계 ─────────────────────────────────────────────── */
 

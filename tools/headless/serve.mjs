@@ -76,7 +76,7 @@ export const MARKUP_EDITS = {
 // Select: 옛판은 select.cherrie-select 에 클래스로 붙는다. 헤드리스는 감싸는 상자의 data-cherrie 로만 붙는다(부위 이름표는 없다)
 MARKUP_EDITS.Select = [
   { part: null, from: /<div class="cherrie-select-wrap">/g, to: '<div class="cherrie-select-wrap" data-cherrie="select">' },
-  { part: null, from: /Cherrie\.select\.open\("sel-d", \{ focus: false, sheet: false \}\)/g, to: 'CherrieHeadless.get(document.getElementById("sel-d").parentElement).open({ focus: false })' }
+  { part: null, from: /Cherrie\.select\.open\("sel-d", \{ focus: false, sheet: false \}\)/g, to: 'CherrieHeadless.get(document.getElementById("sel-d").parentElement).open({ focus: false, sheet: false })' }
 ];
 Object.assign(MARKUP_EDITS, {
   List: [],

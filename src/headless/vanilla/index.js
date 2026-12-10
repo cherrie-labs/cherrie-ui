@@ -341,6 +341,17 @@ export function start(specs, opts = {}) {
     if (started) return;
     started = true;
     observer.observe(doc.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: [...watched] });
+    // 폼 reset 은 속성이 아니라 값(selected·checked·value)을 되돌려 문서 감시에 걸리지 않는다. 되돌린 뒤(다음 틱) 그 폼 안의 부품을 다시 읽는다
+    doc.addEventListener("reset", e => {
+      const form = /** @type {Element} */ (e.target);
+      // 지난 읽기 기록은 코어가 고른 뒤로 낡았을 수 있다(되돌린 값이 처음 읽은 값과 같다). 비우고 다시 읽는다
+      setTimeout(() => mounted.forEach(there => there.forEach(inst => {
+        if (!form || !form.contains || !form.contains(inst.root)) return;
+        inst.lastItems.clear();
+        inst.lastOptions = "";
+        refresh(inst);
+      })), 0);
+    }, true);
     scan(doc);
   }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", begin);
