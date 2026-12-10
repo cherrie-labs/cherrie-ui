@@ -46,7 +46,7 @@ function componentFile(m) {
   // 만들어 넣는 부위를 쓰는 부위보다 먼저 선언한다
   const order = [...parts.filter(p => p.generated), ...parts.filter(p => !p.generated)];
   return `${HEAD(m.file)}import * as React from "react";
-import { ${m.headless.replace(/-(\w)/g, (_, c) => c.toUpperCase())} as spec } from "../headless/core/index.js";
+import { ${m.specExport} as spec } from "../headless/core/index.js";
 import { createComponent } from "../headless/react/index.js";
 import { describe } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
