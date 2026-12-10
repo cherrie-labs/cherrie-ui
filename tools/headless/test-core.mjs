@@ -726,6 +726,26 @@ test('Stat: 글자를 칸으로 나누고 sr 하나만 읽힌다. set 은 묶음
   assert.deepEqual(ex.children('root')[0].children, ['5,322']);
 });
 
+test('Stat: 글자를 모르면 그리지 않고(작성자 자식), 문서에서 읽은 글자·묶음 꼴로 그린다. 꼴이 바뀌면 다시 세고 코어가 쓴 글자는 받지 않는다', () => {
+  // React 의 첫 그림: 문서를 읽기 전이라 글자가 없고 꼴은 기본값
+  const m = stat.create({ name: 'stat', options: { format: 'exact', decimals: null, locale: 'ko' }, ids: {}, items: {} });
+  assert.equal(m.children('root'), undefined, '작성자 자식을 지우지 않는다');
+  m.send({ type: '$options', options: { text: '3,012,345', format: 'compact', decimals: null, locale: 'ko' } });
+  const kids = m.children('root');
+  assert.deepEqual(kids[0].children, ['301.2만'], '묶음의 data-format(compact)을 따른다');
+  assert.ok(kids.slice(1).every(k => k.attrs['data-pop'] === false), '처음 알게 된 글자는 튀지 않는다');
+  // 그린 뒤 다시 읽은 글자(숨긴 칸 + 칸들)는 코어가 쓴 것이다
+  m.send({ type: '$options', options: { text: '301.2만301.2만', format: 'compact', decimals: null, locale: 'ko' } });
+  assert.deepEqual(m.children('root')[0].children, ['301.2만']);
+  // 꼴이 바뀌면 원문에서 다시 센다(exact 는 쓴 글자 그대로)
+  m.send({ type: '$options', options: { text: '301.2만301.2만', format: 'exact', decimals: null, locale: 'ko' } });
+  assert.deepEqual(m.children('root')[0].children, ['3,012,345']);
+  // 작성자가 글자를 바꿨다: 받고 튄다
+  m.send({ type: '$options', options: { text: '4,100,000', format: 'compact', decimals: null, locale: 'ko' } });
+  const changed = m.children('root');
+  assert.deepEqual([changed[0].children[0], changed[1].attrs['data-pop']], ['410만', true]);
+});
+
 test('MetadataList: 복사 성공이면 체크·알림, 1.5초 뒤 되돌림. 단추 이름은 작성자 것 그대로. 실패면 알림만', () => {
   const m = metadataList.create({ name: 'metadata-list', options: {}, ids: {}, items: { copy: [{ key: 'c1', value: 'ORD-1', label: '주문 번호 복사' }] } });
   assert.equal(m.props('copy', 'c1').attrs['aria-label'], '주문 번호 복사');

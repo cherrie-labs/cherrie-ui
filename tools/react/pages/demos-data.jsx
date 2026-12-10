@@ -103,9 +103,10 @@ const spark = (title, label, y, values) => JSON.stringify({ type: 'sparkline', t
 /** @param {{ useApiFor: (id: string) => any }} deps */
 export function dataDemos({ useApiFor }) {
   lookupByElement();
-  function StatNum({ id, text, format }) {
+  // 숫자 글자는 자식으로 쓴다(원천). 꼴은 묶음(Stat.Group)의 data-format 을 코어가 붙은 뒤 문서에서 읽는다
+  function StatNum({ id, text }) {
     const api = useApiFor(id || `stat-${text}`);
-    return <Stat text={text} format={format} apiRef={api}><Stat.Number id={id} data-cherrie="stat" /></Stat>;
+    return <Stat apiRef={api}><Stat.Number id={id} data-cherrie="stat">{text}</Stat.Number></Stat>;
   }
   function StatTile({ label, id, text, unit, delta, tone, vs, chart }) {
     return (
@@ -134,11 +135,11 @@ export function dataDemos({ useApiFor }) {
           <Stat.Group variant="joined" data-format="compact">
             <Stat.Item>
               <Stat.Label>매출</Stat.Label>
-              <Stat.Value><StatNum id="pv-j1" text="3,012,345" format="compact" /><Stat.Unit>원</Stat.Unit></Stat.Value>
+              <Stat.Value><StatNum id="pv-j1" text="3,012,345" /><Stat.Unit>원</Stat.Unit></Stat.Value>
               <Stat.Delta tone="success">{icon('arrow-up')}<span>8.2%</span><Stat.Vs>지난달 같은 기간보다</Stat.Vs></Stat.Delta>
             </Stat.Item>
-            <Stat.Item><Stat.Label>주문</Stat.Label><Stat.Value><StatNum text="42,118" format="compact" /><Stat.Unit>건</Stat.Unit></Stat.Value></Stat.Item>
-            <Stat.Item><Stat.Label>객단가</Stat.Label><Stat.Value><StatNum text="71,500" format="compact" /><Stat.Unit>원</Stat.Unit></Stat.Value></Stat.Item>
+            <Stat.Item><Stat.Label>주문</Stat.Label><Stat.Value><StatNum text="42,118" /><Stat.Unit>건</Stat.Unit></Stat.Value></Stat.Item>
+            <Stat.Item><Stat.Label>객단가</Stat.Label><Stat.Value><StatNum text="71,500" /><Stat.Unit>원</Stat.Unit></Stat.Value></Stat.Item>
           </Stat.Group>
         </section>
         <section data-example="640px 미만 끝까지 붙기"><div className="pv-cap">640px 미만 끝까지 붙기 — 한 면 묶음(--joined)은 좌우 테두리 없이 화면 끝까지 붙고 칸은 선으로만 나눈다</div>

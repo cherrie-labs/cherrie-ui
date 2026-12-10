@@ -3,14 +3,20 @@
    숫자 꼴은 가장 가까운 data-format 조상(묶음)이 정한다: exact(기본) 3,012,345 · compact 301.2만(문서 lang 이 ko 가 아니면 3M).
    data-decimals 는 exact 의 소수 자릿수, compact 의 줄임 소수 자릿수(기본 1).
    화면 낭독기는 숨긴 글자 하나(sr 부위)를 읽고, 칸(digit 부위)은 aria-hidden 이다. 튀어 오름(data-pop)은 set 으로 바꿀 때만 단다.
-   옛 스크립트는 묶음을 클래스(.cherrie-stat-group)로 찾았다. 헤드리스는 data-format 을 단 조상을 찾는다(꼴이 없는 묶음은 exact). */
+   옛 스크립트는 묶음을 클래스(.cherrie-stat-group)로 찾았다. 헤드리스는 data-format 을 단 조상을 찾는다(꼴이 없는 묶음은 exact).
+   원천은 작성자가 쓴 글자다. 글자를 아직 모르면(React 의 첫 그림: 문서를 읽기 전) 칸을 그리지 않아 작성자 자식이 그대로 보이고,
+   붙은 뒤 문서에서 읽은 글자·묶음 꼴($options)로 칸을 그린다. 꼴이 바뀌면 보일 글자를 다시 센다.
+   다시 읽은 글자가 코어가 쓴 것(숨긴 칸 + 칸들 = 보인 글자 두 번)이면 받지 않는다. 다른 글자면 작성자가 바꾼 것이라 받고 튀어 오른다. */
 
 import { createMachine, bundle, VISUALLY_HIDDEN } from "./machine.js";
 import { createFormat } from "./format.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").VNode} VNode */
-/** @typedef {{ options: Record<string, unknown>, text: string, pop: boolean, rev: number }} StatState */
+/**
+ * raw: 작성자가 쓴 글자(마크업·자식). value: api.set 으로 준 값(없으면 undefined, 그때는 raw 를 꼴에 맞춰 보인다)
+ * @typedef {{ options: Record<string, unknown>, raw: string, value: unknown, pop: boolean, rev: number }} StatState
+ */
 
 /** @type {ComponentSpec} */
 export const stat = {
@@ -48,41 +54,57 @@ export function statText(value, o) {
   return new Intl.NumberFormat("ko-KR", { minimumFractionDigits: n, maximumFractionDigits: n }).format(value);
 }
 
+/**
+ * 보일 글자. set 으로 준 값은 묶음 꼴로, 작성자 글자는 줄인 꼴(compact)이면 정확한 값을 줄여 쓰고 exact 면 쓴 글자 그대로
+ * @param {StatState} s
+ */
+function shownText(s) {
+  if (s.value !== undefined) return statText(s.value, s.options);
+  const n = s.options.format === "compact" ? parse(s.raw) : null;
+  return n === null ? s.raw : statText(n, s.options);
+}
+
 /** @param {import("./contract").MachineInit} init */
 function createStat(init) {
   const o = init.options;
-  const first = String(o.text || "").trim();
-  // 줄인 꼴(compact)은 마크업의 정확한 값을 줄여 쓴다. exact 는 쓴 글자 그대로
-  const n = o.format === "compact" ? parse(first) : null;
   /** @type {StatState} */
-  const initial = { options: o, text: n === null ? first : statText(n, o), pop: false, rev: 0 };
+  const initial = { options: o, raw: String(o.text ?? "").trim(), value: undefined, pop: false, rev: 0 };
 
   /** @param {StatState} s @param {any} e @returns {StatState} */
   function transition(s, e) {
     switch (e.type) {
       case "set":
-        return { ...s, text: statText(e.value, s.options), pop: true, rev: s.rev + 1 };
+        return { ...s, value: e.value, pop: true, rev: s.rev + 1 };
       case "$options": {
-        // 글자(text)는 코어가 쓴 것이라 다시 받지 않는다. 꼴만 받는다
         const { text, ...rest } = /** @type {any} */ (e.options);
-        return { ...s, options: { ...s.options, ...rest } };
+        const next = { ...s, options: { ...s.options, ...rest } };
+        const t = String(text ?? "").trim();
+        const shown = shownText(s);
+        // 코어가 쓴 글자(보인 글자 두 번·한 번)와 지금 원문은 다시 받지 않는다. 빈 글자도 받지 않는다(그리기 전)
+        if (t === "" || t === s.raw || t === shown || t === shown + shown) return next;
+        // 처음 알게 된 글자(React: 문서를 읽기 전에는 몰랐다)는 튀지 않는다. 작성자가 바꾼 글자는 set 처럼 튄다
+        const known = s.raw !== "" || s.value !== undefined;
+        return { ...next, raw: t, value: undefined, pop: known, rev: known ? s.rev + 1 : s.rev };
       }
       default:
         return s;
     }
   }
 
-  /** @param {StatState} s @returns {VNode[]} */
+  /** @param {StatState} s @returns {VNode[] | undefined} */
   function digits(s) {
+    // 글자를 아직 모른다: 그리지 않는다(작성자 자식이 그대로 보인다)
+    if (s.raw === "" && s.value === undefined) return undefined;
+    const text = shownText(s);
     /** @type {VNode[]} */
-    const out = [{ tag: "span", key: "sr", attrs: { "data-cherrie-part": "sr" }, style: { ...VISUALLY_HIDDEN }, children: [s.text] }];
-    for (let i = 0; i < s.text.length; i++) {
+    const out = [{ tag: "span", key: "sr", attrs: { "data-cherrie-part": "sr" }, style: { ...VISUALLY_HIDDEN }, children: [text] }];
+    for (let i = 0; i < text.length; i++) {
       // 값이 바뀔 때마다 새 칸(열쇠에 rev)이라 튀어 오름이 처음부터 다시 돈다
       out.push({
         tag: "span", key: `d${s.rev}-${i}`,
         attrs: { "data-cherrie-part": "digit", "aria-hidden": "true", "data-pop": s.pop },
         style: { "--_i": String(i) },
-        children: [s.text.charAt(i)]
+        children: [text.charAt(i)]
       });
     }
     return out;
