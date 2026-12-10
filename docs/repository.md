@@ -9,8 +9,13 @@
 | `tokens.json` → `tokens.css` | 토큰 원본과 만들어진 CSS 변수 |
 | `themes/` | 견본 테마 세 벌의 원천 `themes.json`과 덮어쓰기 CSS(`<id>.css`, `tokens.css` 다음에 불러온다) |
 | `src/css`·`src/js` | 컴포넌트 원본. 컴포넌트마다 한 파일이고, `build_bundle.py`가 이 파일들을 묶어 `components/bundle.*`를 만든다 |
-| `src/headless` | 0.2 헤드리스 원본(시범: Dialog·Drawer·Menu·Combobox). `core/`는 DOM을 모르는 상태 기계와 속성 묶음, `dom/`은 효과 실행기, `vanilla/`는 바닐라 연결 층. 계약은 `src/headless/CONTRACT.md`. 아직 묶음에 들어가지 않는다 |
-| `tools/headless` | 헤드리스 시험과 시범 화면. `node tools/headless/test-core.mjs`(코어 단위), `node tools/headless/test-browser.mjs`(지금 미리보기·경계 장면 쪽 `edge.html`과 동작·캡처 비교), `node tools/headless/serve.mjs`(시범 화면 서버) |
+| `src/headless` | 0.2 헤드리스 원본(시범: Dialog·Drawer·Menu·Combobox). `core/`는 DOM을 모르는 상태 기계와 속성 묶음, `dom/`은 효과 실행기, `vanilla/`는 바닐라 연결 층, `react/`·`vue/`는 React·Vue 연결 층(부위 컴포넌트 공장. 공통 일은 `dom/instance.js`). 계약은 `src/headless/CONTRACT.md`. 아직 묶음에 들어가지 않는다 |
+| `src/partmap` | 부위 대응표 원천. 헤드리스 부품마다 JSON 하나에 부위 → 클래스·변형·기본 prop·아이콘을 적는다. 꼴은 `src/partmap/README.md` |
+| `src/design` | 디자인 묶음. `decorate.js`(손으로 씀)가 대응표로 클래스·아이콘을 단다. `partmap.js`·`icons.js`는 생성물 |
+| `src/react`·`src/vue` | 스타일 입힌 React 부품(넷)·Vue 부품(시범: Dialog). 생성물이라 고치지 않는다. 원천은 대응표와 `scripts/gen/` 틀 |
+| `scripts/gen` | 생성기. `model.mjs`(대응표 + 코어 명세 → 부품 모형), 프레임워크마다 틀 하나(`react.mjs`·`vue.mjs`), `build.mjs`(전부 쓰기) |
+| `tools/headless` | 헤드리스 시험과 시범 화면. `node tools/headless/test-core.mjs`(코어 단위), `node tools/headless/test-browser.mjs`(지금 미리보기·경계 장면 쪽 `edge.html`과 동작·캡처 비교), `node tools/headless/serve.mjs`(시범 화면 서버), `node tools/headless/test-partmap.mjs`(대응표와 CSS·코어 맞춤). 장면은 `scenarios.mjs` |
+| `tools/react/` | React·Vue 시범 쪽과 시험(`node tools/react/test-react.mjs`, 서버 `serve.mjs`, 묶기 `build.mjs`). 개발 의존(React 19, Tailwind CLI, Vue, esbuild)은 이 폴더 안에만, React 18은 `r18/`에 둔다 |
 | `components/` | 컴포넌트별 문서·미리보기와 합본 `bundle.css`·`bundle.js` |
 | `dist/` | 한 파일 합본과 압축판(`armatura.min.*`), 부품별 압축 파일 `parts/`와 묶음 주소 자료 `parts.json`, 컴포넌트 목록 `components.json`, 가져다 쓰는 프로젝트에 두는 규칙 요약 파일 `AGENTS.armatura.md`, Tailwind v4 연결 파일 `tailwind.css`. 파일과 크기는 `dist/README.md` |
 | `tools/tailwind-check/` | Tailwind v4 와 함께 쓰는 약속을 실제 빌드로 확인하는 도구(층 순서, 별칭 변형, preflight 견주기). 개발 의존은 이 폴더 안에만 둔다 |

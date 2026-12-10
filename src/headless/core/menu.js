@@ -4,7 +4,7 @@
    코어는 키보드, 고르기, 초점 요청만 낸다. 항목은 role=menuitem|menuitemcheckbox|menuitemradio 로 찾는다.
    항목의 체크·꺼짐은 마크업의 aria-checked·disabled·aria-disabled 가 원천이다. 앱이 바꾸면($items) 코어가 따른다. */
 
-import { createMachine, flag, ariaBool, ref, bundle, uid } from "./machine.js";
+import { createMachine, flag, ariaBool, ref, bundle, idFor } from "./machine.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
@@ -26,10 +26,11 @@ const ITEM_ROLES = ["menuitem", "menuitemcheckbox", "menuitemradio"];
 export const menu = {
   name: "menu",
   parts: {
-    root: { find: [{ self: true }] },
-    content: { find: [{ idref: "aria-controls" }] },
+    root: { find: [{ self: true }], tag: "button" },
+    content: { find: [{ idref: "aria-controls" }], tag: "div" },
     item: {
       find: [{ role: ITEM_ROLES }],
+      tag: "button",
       within: "content",
       many: true,
       read: {
@@ -44,6 +45,14 @@ export const menu = {
   },
   options: {
     popover: { part: "content", attr: "popover" }
+  },
+  controls: {
+    open: {
+      type: "boolean",
+      get: s => s.open,
+      set: v => (v ? { type: "open", focusFirst: true } : { type: "close", returnFocus: true }),
+      normalize: v => !!v
+    }
   },
   create: init => createMenu(init)
 };
@@ -63,8 +72,8 @@ function toItem(raw) {
 
 /** @param {MachineInit} init */
 export function createMenu(init) {
-  const anchor = `--${uid("cherrie-anchor")}`;
-  const contentId = init.ids.content || uid("cherrie-menu");
+  const anchor = `--${idFor(init, "anchor")}`;
+  const contentId = init.ids.content || idFor(init, "menu");
 
   /** @type {MenuState} */
   const initial = {
@@ -198,9 +207,11 @@ export function createMenu(init) {
         }, { "position-anchor": anchor });
       case "item": {
         const it = s.items.find(x => x.key === key);
-        if (!it) return bundle();
+        // 역할은 항목의 kind(마크업의 role 이 원천). 아직 읽지 않은 항목(처음 그리기)·역할을 주지 않은 항목은 menuitem
+        if (!it) return bundle({ role: "menuitem", tabindex: "-1" });
         const checkable = it.kind !== "menuitem";
         return bundle({
+          role: it.kind,
           tabindex: "-1",
           "aria-checked": checkable ? ariaBool(it.checked) : undefined,
           "data-checked": checkable ? flag(it.checked) : undefined,
@@ -221,6 +232,10 @@ export function createMenu(init) {
     initial,
     transition,
     props,
+    controls: menu.controls,
+    // 메뉴의 열림은 브라우저 popover 가 원천이다(popovertarget, 바깥 누르기, Esc). toggle 은 이미 일어난 일이라 관문을 지나지 않고,
+    // 바깥이 open 을 제어하면 연결 층이 부모에게 알린 뒤 부모 값으로 되돌린다
+    facts: ["toggle"],
     api: send => ({
       open: () => send({ type: "open", focusFirst: true }),
       close: () => send({ type: "close", returnFocus: true })

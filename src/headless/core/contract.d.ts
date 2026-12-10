@@ -137,7 +137,11 @@ export type Effect =
 
 /* ── 상태 기계 ─────────────────────────────────────────────── */
 
-/** 코어에 보내는 사건. 연결 층이 보내는 것은 $ 로 시작한다($options, $items) */
+/**
+ * 코어에 보내는 사건. 연결 층이 보내는 것은 $ 로 시작한다($options, $items, $label — 뿌리의 이름이 바뀜,
+ * $controlled { name, on } — 그 값을 바깥이 제어하는지, $control { name, value } — 바깥이 정한(승인한) 값).
+ * $ 사건은 사실이라 제어 값 관문을 지나지 않는다
+ */
 export interface MachineEvent {
   type: string;
   [field: string]: unknown;
@@ -165,6 +169,12 @@ export interface MachineInit {
    * 주지 않으면 기계 하나만의 저장소를 쓴다(다른 기계와 나누지 않는다). 계약 변경(0.2 3단계 검토 반영)
    */
   shared?: <T>(key: string, make: () => T) => T;
+  /**
+   * 코어가 짓는 이름(id, anchor 이름)의 접두. 있으면 코어는 모듈 전역 고유 번호 대신 이것으로 짓는다.
+   * 서버에서 그린 HTML 과 브라우저에서 다시 그린 것이 같은 이름이어야 하는 연결 층(React 수화)이 useId 로 지어 준다. 바닐라는 주지 않는다.
+   * CSS 이름(dashed ident)에 들어가므로 영문자·숫자·-·_ 만 쓴다.
+   */
+  idBase?: string;
 }
 
 export interface Machine<S = unknown> {
@@ -178,6 +188,12 @@ export interface Machine<S = unknown> {
   children(part: string): Array<VNode | string> | undefined;
   /** 쌓인 효과를 꺼낸다. 연결 층은 속성을 다 옮겨 적은 뒤에 부른다 */
   takeEffects(): Effect[];
+  /**
+   * 쌓인 요청을 꺼낸다. 바깥이 제어하는 값($controlled)을 사용자 조작이 바꾸려 하면 코어는 그 전이를 하지 않고(효과도 없다)
+   * 요청 { name, value } 만 쌓는다. 연결 층은 on<이름>Change(value) 를 부르고, 부모가 값을 바꾸면 $control 로 보낸다(요청-승인).
+   * 같은 값의 요청이 여럿이면 마지막 것 하나다. 계약 변경(0.2 4단계 검토 반영)
+   */
+  takeRequests(): Array<{ name: string; value: unknown }>;
   /** 명령형 API(open, close, setOptions…). 부르면 send 로 바뀐다 */
   api: Record<string, (...args: never[]) => unknown>;
   /**
@@ -245,6 +261,16 @@ export interface ReadSpec {
 
 export interface PartSpec {
   find?: Finder[];
+  /**
+   * 연결 층이 이 부위를 직접 그릴 때(React·Vue 의 부위 컴포넌트) 쓰는 기본 태그. 바닐라는 읽지 않는다.
+   * generate 가 있는 부위는 generate.tag 를 쓴다.
+   */
+  tag?: string;
+  /**
+   * 이 부위의 요소는 이 부위들도 맡는다(머리의 X 단추 close 는 닫는 단추 closer 이기도 하다).
+   * 요소를 직접 그리는 연결 층은 이 부위들의 묶음을 함께 합쳐 단다. 바닐라 마크업은 두 표시를 다 달므로 바닐라는 읽지 않는다.
+   */
+  also?: string[];
   /** 이 부위 안에서 찾는다(기본 root). opener·idref·self 는 무시 */
   within?: string;
   many?: boolean;
@@ -254,9 +280,35 @@ export interface PartSpec {
   read?: Record<string, ReadSpec>;
 }
 
+/**
+ * 바깥에서 제어할 수 있는 값 하나(React 의 open·onOpenChange, value·onValueChange 꼴).
+ * 상태 모양은 부품마다 다르므로, 연결 층이 부품 이름 없이 값을 읽고 바꾸도록 코어가 읽기·바꾸기를 함께 낸다.
+ */
+export interface ControlSpec<S = any> {
+  /** 값의 꼴. 생성기가 타입을 쓸 때 읽는다(boolean → open: boolean, string → value: string | null). 동작에는 쓰지 않는다 */
+  type?: "boolean" | "string";
+  /** 지금 상태에서 그 값. normalize 를 거친 꼴로 돌려준다(같은 값이면 === 로 같다) */
+  get(state: S): unknown;
+  /** 그 값으로 바꾸는 사건. value 는 normalize 를 거친 값이다 */
+  set(value: any): MachineEvent;
+  /**
+   * 바깥에서 받은 값을 코어의 꼴로(Combobox value: null·undefined → "", 숫자 → 문자열. open: 참·거짓).
+   * 연결 층은 제어 값을 견줄 때 normalize(prop) 와 get(state) 를 === 로 견준다. 없으면 그대로다
+   */
+  normalize?(value: unknown): unknown;
+  /**
+   * 바깥이 제어하는 동안 사용자 조작이 이 값을 바꾸려 할 때, 전이를 통째로 버리지 않고 이 값만 되돌린다.
+   * [이 값을 prev 로 되돌린 상태, 남길 효과]를 돌려준다. 없으면 전이를 버린다(상태·효과 모두).
+   * 치는 글자처럼 함께 바뀐 다른 상태를 남겨야 할 때 쓴다(Combobox value·open)
+   */
+  keep?(next: S, prev: S, effects: Effect[]): [S, Effect[]];
+}
+
 export interface ComponentSpec {
   name: string;
   parts: Record<string, PartSpec>;
   options?: Record<string, ReadSpec>;
+  /** 제어할 수 있는 값. 이름이 open 이면 React 는 open·defaultOpen·onOpenChange prop 을 받는다 */
+  controls?: Record<string, ControlSpec>;
   create(init: MachineInit): Machine;
 }

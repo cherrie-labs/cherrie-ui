@@ -18,7 +18,15 @@
  *   api?: (send: (e: MachineEvent) => void, get: () => S) => Record<string, (...args: any[]) => unknown>,
  *   onDestroy?: (state: S) => void,
  *   onConnect?: (send: (e: MachineEvent) => void, get: () => S) => (() => void),
+ *   controls?: Record<string, import("./contract").ControlSpec>,
+ *   facts?: string[],
+ *   after?: (prev: S, next: S, send: (e: MachineEvent) => void) => void,
  * }} def
+ *   controls 는 명세의 controls 와 같은 것. 연결 층이 제어한다고 알린 값($controlled)은 사용자 조작으로 바뀌지 않는다:
+ *     그 값을 바꾸는 전이는 버리고(상태·효과 모두) 요청({ name, value })만 쌓는다(takeRequests). 부모가 승인하면 연결 층이 $control 로 보낸다.
+ *     ControlSpec.keep 이 있으면 버리는 대신 그 값만 되돌린 상태와 고른 효과로 바꿔 넣는다(치는 글자는 남기고 고른 값만 두기).
+ *   facts 는 브라우저가 이미 한 일을 알리는 사건(dialog 의 native-close 등)이다. $ 로 시작하는 사건과 함께 관문을 지나지 않는다.
+ *   after 는 상태를 바꾼 뒤마다 부른다. 전이 함수 밖의 기록(서랍 쌓임)을 맞추는 자리다. 전이 함수는 순수해야 버릴 수 있다
  * @returns {Machine & { getState(): S }}
  */
 export function createMachine(def) {
@@ -35,6 +43,25 @@ export function createMachine(def) {
   let pending = [];
   let busy = false;
 
+  const controls = def.controls || {};
+  const facts = new Set(def.facts || []);
+  /** 연결 층이 제어한다고 알린 값 */
+  const controlled = new Set();
+  /** @type {Array<{ name: string, value: unknown }>} 제어 값을 바꾸려던 사용자 조작(요청) */
+  let requests = [];
+
+  /** 제어 값을 바꾸려는 전이를 요청으로 바꾼다. 돌려준 것이 null 이면 전이를 버린다 */
+  function gate(prev, next, fx) {
+    const hit = [...controlled].filter(k => controls[k] && controls[k].get(next) !== controls[k].get(prev));
+    if (!hit.length) return [next, fx];
+    hit.forEach(k => {
+      const value = controls[k].get(next);
+      requests = requests.filter(r => r.name !== k).concat([{ name: k, value }]);
+    });
+    if (!hit.every(k => controls[k].keep)) return null;
+    return hit.reduce(([st, f], k) => /** @type {any} */ (controls[k].keep)(st, prev, f), [next, fx]);
+  }
+
   /** @param {MachineEvent} event */
   function send(event) {
     if (destroyed) return;
@@ -42,22 +69,44 @@ export function createMachine(def) {
     if (busy) return;
     busy = true;
     let changed = false;
+    const asked = requests.length;
     try {
       while (pending.length) {
-        const e = pending.shift();
+        const e = /** @type {MachineEvent} */ (pending.shift());
+        if (e.type === "$controlled") {
+          if (e.on) controlled.add(/** @type {string} */ (e.name)); else controlled.delete(/** @type {string} */ (e.name));
+          continue;
+        }
         /** @type {Effect[]} */
-        const fx = [];
-        const next = def.transition(state, e, fx);
+        let fx = [];
+        let next;
+        if (e.type === "$control") {
+          // 부모가 승인한(정한) 값. 관문을 지나지 않는다
+          const c = controls[/** @type {string} */ (e.name)];
+          if (!c) continue;
+          next = def.transition(state, c.set(c.normalize ? c.normalize(e.value) : e.value), fx);
+        } else {
+          next = def.transition(state, e, fx);
+          if (!e.type.startsWith("$") && !facts.has(e.type)) {
+            const passed = gate(state, next, fx);
+            if (!passed) continue;
+            [next, fx] = passed;
+          }
+        }
+        // 값이 모두 같은 새 객체는 같은 상태로 본다(같은 값 사건은 다시 그리지 않는다)
+        if (next !== state && shallowEqual(next, state)) next = state;
         if (next === state && !fx.length) continue;
+        const prev = state;
         state = next;
         queue = queue.concat(fx);
         changed = true;
+        if (def.after && next !== prev) def.after(prev, next, send);
       }
     } finally {
       busy = false;
       pending = [];
     }
-    if (changed) listeners.forEach(fn => fn());
+    if (changed || requests.length !== asked) listeners.forEach(fn => fn());
   }
 
   const get = () => state;
@@ -74,6 +123,11 @@ export function createMachine(def) {
     takeEffects() {
       const out = queue;
       queue = [];
+      return out;
+    },
+    takeRequests() {
+      const out = requests;
+      requests = [];
       return out;
     },
     api: def.api ? def.api(send, get) : {},
@@ -96,6 +150,13 @@ export function createMachine(def) {
       if (def.onDestroy) def.onDestroy(state);
     }
   };
+}
+
+/** 겉 칸이 모두 같은가(===). 상태는 불변 객체라 겉만 보면 된다 */
+function shallowEqual(a, b) {
+  if (!a || !b || typeof a !== "object" || typeof b !== "object") return false;
+  const ka = Object.keys(a), kb = Object.keys(b);
+  return ka.length === kb.length && ka.every(k => Object.is(a[k], b[k]));
 }
 
 /** 값 없는 상태 속성(data-open 등): 참이면 true(값 없이 적음), 거짓이면 false(지움) */
@@ -146,3 +207,12 @@ export function privateShared() {
 /** 고유 번호. 코어가 id·anchor 이름을 지을 때 쓴다 */
 let seq = 0;
 export const uid = prefix => `${prefix}-${(++seq).toString(36)}`;
+
+/**
+ * 코어가 짓는 이름(id, anchor 이름). 연결 층이 init.idBase 를 주면 그것으로 짓는다.
+ * 서버에서 그린 HTML 과 브라우저에서 다시 그린 것이 같은 이름을 가져야 할 때(React 수화) 연결 층이 idBase 를 준다.
+ * 없으면 고유 번호로 짓는다(바닐라).
+ * @param {import("./contract").MachineInit} init
+ * @param {string} name
+ */
+export const idFor = (init, name) => (init.idBase ? `${init.idBase}-${name}` : uid(`cherrie-${name}`));

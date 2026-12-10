@@ -1,0 +1,160 @@
+// 부위 대응표(src/partmap/*.json) + 헤드리스 코어 명세 → 프레임워크와 무관한 부품 모형.
+// 생성기 틀(react.mjs, vue.mjs …)은 이 모형만 보고 코드를 쓴다. 틀은 부품 이름으로 갈라지지 않는다.
+// 대응표가 코어와 어긋나면(코어 부위가 대응표에 없음, 만들어 넣는 부위의 기준을 대응표 나무에서 못 찾음) 여기서 멈춘다.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+export const pascal = s => s.replace(/(^|[-_])([a-z])/g, (_, __, c) => c.toUpperCase());
+
+/** @returns {Promise<Array<{ file: string, map: any }>>} */
+export async function readPartmaps() {
+  const dir = path.join(root, 'src/partmap');
+  const files = (await fs.readdir(dir)).filter(f => f.endsWith('.json')).sort();
+  return Promise.all(files.map(async f => ({ file: `src/partmap/${f}`, map: JSON.parse(await fs.readFile(path.join(dir, f), 'utf8')) })));
+}
+
+/** 대응표에 쓸 수 있는 칸. 오타(「clas」)는 조용히 무시되지 않고 실패한다 */
+export const TOP_KEYS = ['component', 'headless', 'parts', 'iconSlots'];
+export const PART_KEYS = ['name', 'class', 'in', 'design', 'vnode', 'tag', 'props', 'icon', 'variants', 'states', 'note'];
+export const SLOT_KEYS = ['part', 'icon', 'note'];
+
+/**
+ * 대응표의 꼴을 본다. 문제 목록을 돌려준다(빈 목록이면 통과)
+ * @param {string} file @param {any} map
+ */
+export function schemaProblems(file, map) {
+  const out = [];
+  const unknown = (where, obj, keys) => Object.keys(obj || {}).filter(k => !keys.includes(k)).forEach(k => out.push(`${file}: ${where}에 알 수 없는 칸 "${k}"(쓸 수 있는 칸: ${keys.join(', ')})`));
+  unknown('맨 위', map, TOP_KEYS);
+  if (typeof map.component !== 'string' || typeof map.headless !== 'string') out.push(`${file}: component·headless 가 없다`);
+  if (!map.parts || typeof map.parts !== 'object') { out.push(`${file}: parts 가 없다`); return out; }
+  for (const [name, p] of Object.entries(map.parts)) {
+    unknown(`부위 ${name}`, p, PART_KEYS);
+    if (p.vnode && !p.in) out.push(`${file}: vnode 부위 ${name} 에 기준 부위(in)가 없다`);
+    if (p.vnode && p.design) out.push(`${file}: 부위 ${name} 가 vnode 와 design 을 함께 단다`);
+    if (p.in && !map.parts[p.in]) out.push(`${file}: 부위 ${name} 의 in(${p.in}) 이 대응표에 없다`);
+    if (p.name !== undefined && !/^[A-Z][A-Za-z0-9]*$/.test(p.name)) out.push(`${file}: 부위 ${name} 의 name(${p.name}) 은 대문자로 시작하는 낙타 이름이어야 한다`);
+  }
+  // 프레임워크용 이름은 부품 안에서 겹치지 않는다(vnode 부위는 컴포넌트가 아니다)
+  const used = new Map();
+  for (const [name, p] of Object.entries(map.parts)) {
+    if (p.vnode) continue;
+    const n = p.name || pascal(name);
+    if (used.has(n)) out.push(`${file}: 부위 ${used.get(n)} 와 ${name} 의 프레임워크용 이름이 ${n} 로 겹친다`);
+    used.set(n, name);
+  }
+  (map.iconSlots || []).forEach((sl, i) => unknown(`iconSlots[${i}]`, sl, SLOT_KEYS));
+  return out;
+}
+
+export async function coreSpecs() {
+  const core = await import(pathToFileURL(path.join(root, 'src/headless/core/index.js')).href);
+  return Object.fromEntries(core.specs.map(s => [s.name, s]));
+}
+
+/**
+ * @typedef {{
+ *   name: string, Name: string, HName: string, kind: 'headless' | 'design' | 'vnode',
+ *   tag: string, retag: boolean, classes: string[], props: Record<string, unknown>, icon: string | null,
+ *   variants: Array<{ prop: string, boolean: boolean, map: Record<string, string> }>,
+ *   many: boolean, generated: boolean, also: string[],
+ *   prepend: Slot[], append: Slot[], before: Slot[], after: Slot[],
+ *   scope: Record<string, number>,
+ *   states: string[], note: string,
+ * }} PartModel
+ * 만들어 넣는 부위(generated)는 공개 부위로 내보내지 않는다. 생성 부품이 그 자리(Slot)에 스스로 그린다.
+ * @typedef {{ name: string, rank: number, multi: boolean }} Slot
+ *   rank 는 코어 generate 의 자리(0)와 fallback(1…) 순위. multi 면 자리 후보가 여럿이라 가장 앞선 후보 하나만 그린다(연결 층의 Slot)
+ * @typedef {{ component: string, headless: string, file: string, parts: PartModel[], options: string[], controls: string[], controlTypes: Record<string, string>, optionTypes: Record<string, string>, iconSlots: any[] }} ComponentModel
+ */
+
+/** @returns {Promise<ComponentModel[]>} */
+export async function buildModels() {
+  const specs = await coreSpecs();
+  const out = [];
+  for (const { file, map } of await readPartmaps()) {
+    const spec = specs[map.headless];
+    if (!spec) throw new Error(`${file}: 코어 명세 ${map.headless} 가 없다`);
+    const fail = msg => { throw new Error(`${file}: ${msg}`); };
+    const bad = schemaProblems(file, map);
+    if (bad.length) throw new Error(bad.join('\n'));
+    for (const p of Object.keys(spec.parts)) if (!map.parts[p]) fail(`코어 부위 ${p} 가 대응표에 없다`);
+    /** @type {Record<string, PartModel>} */
+    const parts = {};
+    for (const [name, p] of Object.entries(map.parts)) {
+      const ps = spec.parts[name];
+      const kind = p.vnode ? 'vnode' : p.design ? 'design' : ps ? 'headless' : fail(`부위 ${name} 는 코어에 없다. 디자인만의 부위면 "design": true, 코어가 그리는 VNode 면 "vnode": true 를 단다`);
+      parts[name] = {
+        // Name: 프레임워크용 이름(대응표 name, 없으면 부위 이름의 낙타 대문자). 생성 부품이 <Dialog.Trigger> 처럼 이 이름으로 낸다
+        // HName: 헤드리스 연결 층의 부위 컴포넌트 이름(코어 부위 이름의 낙타 대문자, createComponent 가 단다)
+        name, Name: p.name || pascal(name), HName: pascal(name), kind,
+        tag: p.tag || (ps && (ps.tag || (ps.generate && ps.generate.tag))) || 'div',
+        // 대응표가 코어의 기본 태그와 다른 태그를 고르면(서랍 상자는 section) 생성 부품이 as 로 넘긴다
+        retag: !!(p.tag && ps && p.tag !== (ps.tag || (ps.generate && ps.generate.tag) || 'div')),
+        classes: (p.class || '').split(/\s+/).filter(Boolean),
+        props: p.props || {},
+        icon: p.icon || null,
+        variants: Object.entries(p.variants || {}).map(([prop, vmap]) => ({ prop, boolean: Object.keys(vmap).join() === 'true', map: vmap })),
+        many: !!(ps && ps.many),
+        generated: !!(ps && ps.generate),
+        also: (ps && ps.also) || [],
+        prepend: [], append: [], before: [], after: [],
+        scope: {},
+        states: p.states || [],
+        note: p.note || ''
+      };
+    }
+    // 만들어 넣는 부위의 자리: 코어의 generate(near·up·where)와 fallback 을 대응표 나무(in)에서 찾는다.
+    // 같은 자리는 한 번만 둔다. 자리 후보가 여럿이면 순위를 매기고, 앞선 후보가 아래 후보를 감싸면 그 순위를 아래로 알린다(scope)
+    for (const [name, ps] of Object.entries(spec.parts)) {
+      if (!ps.generate) continue;
+      const seen = new Set();
+      const places = [];
+      for (const at of [ps.generate, ...(ps.generate.fallback || [])]) {
+        let base = at.near;
+        if (!map.parts[base]) fail(`만들어 넣는 부위 ${name}: 자리 기준 ${base} 가 대응표에 없다`);
+        for (let i = 0; i < (at.up || 0); i++) {
+          const up = map.parts[base] && map.parts[base].in;
+          if (!up) fail(`만들어 넣는 부위 ${name}: ${base} 의 in 이 없어 ${at.up} 단계 위를 못 찾는다`);
+          base = up;
+        }
+        const k = `${base}/${at.where}`;
+        if (seen.has(k)) continue;
+        seen.add(k);
+        places.push({ base, where: at.where });
+      }
+      const multi = places.length > 1;
+      places.forEach(({ base, where }, rank) => {
+        parts[base][where].push({ name, rank, multi });
+        // 자리 후보가 자식을 감싸면(prepend·append) 그 안의 뒤 순위 후보는 그리지 않는다. 앞뒤(before·after)는 자식을 감싸지 않는다
+        if (multi) parts[base].scope[name] = rank;
+      });
+    }
+    out.push({
+      component: map.component, headless: map.headless, file,
+      parts: Object.values(parts),
+      options: Object.keys(spec.options || {}),
+      controls: Object.keys(spec.controls || {}),
+      // 옵션의 타입: 읽는 방법에서 정한다(있음·같음·여럿 중 하나 → 참·거짓, number → 수, DOM 참·거짓 prop → 참·거짓, 그 밖 → 글자)
+      optionTypes: Object.fromEntries(Object.entries(spec.options || {}).map(([k, rs]) => [k,
+        rs.present || rs.equals !== undefined || rs.any ? 'boolean'
+          : rs.number ? 'number'
+            : ['disabled', 'readOnly', 'checked', 'open'].includes(rs.prop) ? 'boolean' : 'string'])),
+      controlTypes: Object.fromEntries(Object.entries(spec.controls || {}).map(([k, c]) => [k, c.type || 'unknown'])),
+      iconSlots: map.iconSlots || []
+    });
+  }
+  return out;
+}
+
+/** 대응표가 부르는 아이콘(부위의 icon, 아이콘 자리). "*" 는 앱이 등록한다 */
+export function iconNames(models) {
+  const set = new Set();
+  models.forEach(m => {
+    m.parts.forEach(p => { if (p.icon) set.add(p.icon); });
+    m.iconSlots.forEach(s => { if (s.icon !== '*') set.add(s.icon); });
+  });
+  return [...set].sort();
+}

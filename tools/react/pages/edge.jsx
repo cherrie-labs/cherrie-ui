@@ -1,0 +1,183 @@
+// 연결 층의 경계 장면(반대 검토에서 나온 결함의 재현). 시험(test-react.mjs --only edge)이 window.T 로 부모 상태를 바꾸고 결과를 읽는다.
+// 장면마다 따로 createRoot 로 띄운다. 한 장면이 무너져도(무한 갱신) 다른 장면은 남는다.
+import * as React from 'react';
+import { createRoot } from 'react-dom/client';
+import { dialog, drawer, combobox, menu } from '../../../src/headless/core/index.js';
+import { createComponent, CherrieRoot } from '../../../src/headless/react/index.js';
+import { Menu as SMenu, Drawer as SDrawer } from '../../../src/react/index.js';
+
+const Dialog = createComponent(dialog);
+const Combobox = createComponent(combobox);
+const HMenu = createComponent(menu);
+const log = [];
+/** 대화상자에 한 번이라도 보인 상태(open, data-closing). 번쩍임을 잡는다 */
+const seen = {};
+window.T = { log, seen };
+const L = s => log.push(s);
+
+/** 대화상자 요소의 open·data-closing 이 바뀔 때마다 적는다 */
+function watch(id) {
+  seen[id] = [];
+  const mo = new MutationObserver(() => {
+    const d = document.getElementById(id);
+    if (!d) return;
+    const now = `${d.open ? 'open' : '-'}${d.hasAttribute('data-closing') ? '+closing' : ''}`;
+    const list = seen[id];
+    if (list[list.length - 1] !== now) list.push(now);
+  });
+  mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open', 'data-closing'], childList: true });
+}
+
+/** 결함 1: 제어 value 에 null·숫자 */
+function NullValue() {
+  return (
+    <Combobox value={null} onValueChange={v => L(`null:${v}`)}>
+      <Combobox.Root><Combobox.Input id="null-in" aria-label="null" /><Combobox.Source><Combobox.SourceOption value="a">A</Combobox.SourceOption></Combobox.Source><Combobox.Listbox /></Combobox.Root>
+    </Combobox>
+  );
+}
+function NumValue() {
+  return (
+    <Combobox value={1} onValueChange={v => L(`num:${v}`)}>
+      <Combobox.Root><Combobox.Input id="num-in" aria-label="num" /><Combobox.Source><Combobox.SourceOption value="1">One</Combobox.SourceOption><Combobox.SourceOption value="2">Two</Combobox.SourceOption></Combobox.Source><Combobox.Listbox /></Combobox.Root>
+    </Combobox>
+  );
+}
+
+/** 결함 2: 거부·되울림·요청 */
+function RefuseClose() {
+  const [show, setShow] = React.useState(true);
+  window.T.hideRefuse = () => setShow(false);
+  if (!show) return null;
+  return (
+    <Dialog open onOpenChange={v => L(`refuse:${v}`)} onOpen={() => L('refuse:onOpen')} onClose={() => L('refuse:onClose')}>
+      <Dialog.Root id="refuse-dlg" aria-label="거부">
+        <button id="refuse-in" type="button">안</button>
+        <Dialog.Closer id="refuse-close">닫기</Dialog.Closer>
+      </Dialog.Root>
+    </Dialog>
+  );
+}
+function RejectOpen() {
+  return (
+    <Dialog open={false} onOpenChange={v => L(`reject:${v}`)} onOpen={() => L('reject:onOpen')}>
+      <Dialog.Opener id="reject-open">열기</Dialog.Opener>
+      <Dialog.Root id="reject-dlg" aria-label="거부"><button type="button">안</button></Dialog.Root>
+    </Dialog>
+  );
+}
+function Echo() {
+  const [open, setOpen] = React.useState(false);
+  window.T.setEcho = setOpen;
+  return (
+    <Dialog open={open} onOpenChange={v => { L(`echo:${v}`); setOpen(v); }} onOpen={() => L('echo:onOpen')}>
+      <Dialog.Opener id="echo-open">열기</Dialog.Opener>
+      <Dialog.Root id="echo-dlg" aria-label="되울림"><Dialog.Closer id="echo-close">닫기</Dialog.Closer></Dialog.Root>
+    </Dialog>
+  );
+}
+
+/** 결함 3: 뿌리가 조건부로 그려진다(제어), Suspense 뒤에 있다(비제어) */
+function CondRoot() {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <Dialog open={open} onOpenChange={v => { L(`cond:${v}`); setOpen(v); }}>
+      <Dialog.Opener id="cond-open">열기</Dialog.Opener>
+      {open && <Dialog.Root id="cond-dlg" aria-label="조건부"><Dialog.Closer id="cond-close">닫기</Dialog.Closer></Dialog.Root>}
+    </Dialog>
+  );
+}
+let resolveLazy;
+const lazyReady = new Promise(r => { resolveLazy = r; });
+window.T.resolveLazy = () => resolveLazy();
+const LazyRoot = React.lazy(() => lazyReady.then(() => ({
+  default: () => <Dialog.Root id="lazy-dlg" aria-label="늦게"><Dialog.Closer id="lazy-close">닫기</Dialog.Closer></Dialog.Root>
+})));
+function SuspenseRoot() {
+  return (
+    <Dialog onOpenChange={v => L(`lazy:${v}`)}>
+      <Dialog.Opener id="lazy-open">열기</Dialog.Opener>
+      <React.Suspense fallback={null}><LazyRoot /></React.Suspense>
+    </Dialog>
+  );
+}
+
+/** 결함 4·8: 앱이 aria-checked 를 쥔 체크 항목, 역할을 주지 않은 항목 */
+function CheckMenu() {
+  const [grid, setGrid] = React.useState(true);
+  window.T.setGrid = setGrid;
+  return (
+    <SMenu onSelect={d => { L(`menu:${d.value}:${d.checked}`); if (d.value === 'grid') setGrid(d.checked); }}>
+      <SMenu.Anchor>
+        <SMenu.Trigger id="cm-root">보기</SMenu.Trigger>
+        <SMenu.Content>
+          <SMenu.Item id="cm-grid" role="menuitemcheckbox" aria-checked={grid ? 'true' : 'false'} data-value="grid">격자</SMenu.Item>
+          <SMenu.Item id="cm-plain">역할 없음</SMenu.Item>
+        </SMenu.Content>
+      </SMenu.Anchor>
+      <output id="cm-state">{String(grid)}</output>
+    </SMenu>
+  );
+}
+function PlainMenu() {
+  return (
+    <HMenu>
+      <HMenu.Root id="pm-root">메뉴</HMenu.Root>
+      <HMenu.Content><HMenu.Item id="pm-a">가</HMenu.Item></HMenu.Content>
+    </HMenu>
+  );
+}
+
+/** 결함 5: 작성자 onCancel 의 preventDefault */
+function BlockEsc() {
+  return (
+    <Dialog apiRef={a => { window.T.blk = a; }} onOpenChange={v => L(`blk:${v}`)}>
+      <Dialog.Root id="blk-dlg" aria-label="막음" onCancel={e => { e.preventDefault(); L('blk:prevented'); }}>
+        <button id="blk-in" type="button">안</button>
+      </Dialog.Root>
+    </Dialog>
+  );
+}
+
+/** 결함 9: Title 이 aria-labelledby 로 저절로 이어진다 */
+function TitleLink() {
+  return (
+    <Dialog>
+      <Dialog.Root id="tl-dlg"><Dialog.Title>저절로 이름</Dialog.Title></Dialog.Root>
+    </Dialog>
+  );
+}
+
+/** 결함 6: 머리 없이 제목만 둔 둘째 단 서랍에도 돌아가기 단추 */
+function BackNoHead() {
+  return (
+    <>
+      <SDrawer>
+        <SDrawer.Trigger id="bn-a-open">서랍 A</SDrawer.Trigger>
+        <SDrawer.Overlay id="bn-a" aria-labelledby="bn-a-t">
+          <SDrawer.Content><SDrawer.Header><SDrawer.Title id="bn-a-t">첫 서랍</SDrawer.Title></SDrawer.Header>
+            <SDrawer.Body><button id="bn-b-open" type="button" onClick={() => window.T.bnB.open()}>서랍 B</button></SDrawer.Body>
+          </SDrawer.Content>
+        </SDrawer.Overlay>
+      </SDrawer>
+      <SDrawer apiRef={api => { window.T.bnB = api; }}>
+        <SDrawer.Overlay id="bn-b" aria-labelledby="bn-b-t">
+          <SDrawer.Content><SDrawer.Title id="bn-b-t">둘째 서랍</SDrawer.Title><SDrawer.Body>내용</SDrawer.Body></SDrawer.Content>
+        </SDrawer.Overlay>
+      </SDrawer>
+    </>
+  );
+}
+
+const SCENES = { NullValue, NumValue, RefuseClose, RejectOpen, Echo, CondRoot, SuspenseRoot, CheckMenu, PlainMenu, BlockEsc, TitleLink, BackNoHead };
+window.onerror = m => L(`ERR ${m}`);
+const origErr = console.error;
+console.error = (...a) => { L(`CE ${String(a[0]).slice(0, 160)}`); origErr(...a); };
+for (const [name, Scene] of Object.entries(SCENES)) {
+  const host = document.createElement('section');
+  host.id = `scene-${name}`;
+  document.body.append(host);
+  createRoot(host, { onUncaughtError: e => L(`UNCAUGHT ${name}: ${String(e && e.message).slice(0, 160)}`) }).render(<CherrieRoot><Scene /></CherrieRoot>);
+}
+['refuse-dlg', 'reject-dlg', 'echo-dlg', 'cond-dlg', 'lazy-dlg', 'blk-dlg'].forEach(watch);
+setTimeout(() => document.documentElement.setAttribute('data-react-ready', ''), 100);

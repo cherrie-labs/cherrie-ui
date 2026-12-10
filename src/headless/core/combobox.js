@@ -3,7 +3,7 @@
    연결 층이 지우기·열기 단추, 숨은 값 칸, 목록 상자, 알림 칸을 만들어 넣는다. 목록 상자의 옵션은 children("listbox") 로 그린다.
    목록 상자는 popover(manual)로 최상위 층에 뜨고 뿌리에 anchor 로 붙는다. 초점은 늘 입력 칸에 있고, 강조는 aria-activedescendant 다. */
 
-import { createMachine, flag, ariaBool, ref, bundle, iconSlot, uid, VISUALLY_HIDDEN } from "./machine.js";
+import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN } from "./machine.js";
 import { filterOptions, splitHit } from "./text.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
@@ -33,15 +33,45 @@ import { filterOptions, splitHit } from "./text.js";
 
 const INNER = ["input", "clear", "toggle"];
 
+/** 목록 상자를 여닫는 효과. 바깥이 open 을 제어하면 사용자 조작의 이 효과는 버린다 */
+const LIST_FX = ["show-popover", "hide-popover", "position"];
+
+/**
+ * 제어 값. value 는 고른 옵션의 값(문자열). null·undefined 는 「값 없음」(""), 숫자는 문자열로 받는다.
+ * 바깥이 제어하는 동안 사용자 조작은 요청만 하고, 함께 바뀐 다른 상태(치는 글자, 목록 여닫기)는 남긴다(keep).
+ */
+/** @type {Record<string, import("./contract").ControlSpec>} */
+const CONTROLS = {
+  open: {
+    type: "boolean",
+    get: s => s.open,
+    set: v => ({ type: v ? "open" : "close" }),
+    normalize: v => !!v,
+    keep: (next, prev, fx) => [{ ...next, open: prev.open, active: prev.open ? next.active : -1 }, fx.filter(f => !LIST_FX.includes(f.type))]
+  },
+  value: {
+    type: "string",
+    get: s => (s.sel ? String(s.sel.value) : ""),
+    set: v => ({ type: "set-value", value: v }),
+    normalize: v => (v == null ? "" : String(v)),
+    // 고른 값은 그대로 둔다. 치는 중이 아니면 칸의 글자도 고른 값의 이름으로 둔다
+    keep: (next, prev, fx) => [{ ...next, sel: prev.sel, inputValue: next.dirty ? next.inputValue : (prev.sel ? prev.sel.label : "") }, fx]
+  }
+};
+
+/** 입력 칸의 틀(입력 칸의 부모)이 없을 때의 자리: 입력 칸 바로 뒤. 요소를 직접 그리는 연결 층에서 틀 없이 입력 칸만 둔 경우다 */
+const INPUT_SIDE = [{ near: "input", where: "after" }];
+
 /** @type {ComponentSpec} */
 export const combobox = {
   name: "combobox",
   parts: {
-    root: { find: [{ self: true }] },
-    input: { find: [{ role: ["combobox"] }, { native: "input:not([type=hidden])" }] },
-    source: { find: [{ native: "select" }] },
+    root: { find: [{ self: true }], tag: "div" },
+    input: { find: [{ role: ["combobox"] }, { native: "input:not([type=hidden])" }], tag: "input" },
+    source: { find: [{ native: "select" }], tag: "select" },
     sourceOption: {
       find: [{ native: "option" }],
+      tag: "option",
       within: "source",
       many: true,
       read: {
@@ -54,9 +84,9 @@ export const combobox = {
         selected: { attr: "selected", present: true }
       }
     },
-    hidden: { find: [{ native: "input[type=hidden]" }], generate: { tag: "input", near: "input", up: 1, where: "after" } },
-    clear: { generate: { tag: "button", near: "input", up: 1, where: "append" } },
-    toggle: { generate: { tag: "button", near: "input", up: 1, where: "append" } },
+    hidden: { find: [{ native: "input[type=hidden]" }], generate: { tag: "input", near: "input", up: 1, where: "after", fallback: INPUT_SIDE } },
+    clear: { generate: { tag: "button", near: "input", up: 1, where: "append", fallback: INPUT_SIDE } },
+    toggle: { generate: { tag: "button", near: "input", up: 1, where: "append", fallback: INPUT_SIDE } },
     listbox: { generate: { tag: "div", near: "root", where: "append" } },
     live: { generate: { tag: "div", near: "root", where: "append" } }
   },
@@ -73,6 +103,7 @@ export const combobox = {
     inputValue: { part: "input", prop: "value" },
     hiddenValue: { part: "hidden", prop: "value" }
   },
+  controls: CONTROLS,
   create: init => createCombobox(init)
 };
 
@@ -87,8 +118,8 @@ function toOption(raw) {
 /** @param {MachineInit} init */
 export function createCombobox(init) {
   const o = init.options;
-  const anchor = `--${uid("cherrie-anchor")}`;
-  const listId = init.ids.input ? `${init.ids.input}-list` : `${uid("cherrie-cb")}-list`;
+  const anchor = `--${idFor(init, "anchor")}`;
+  const listId = init.ids.input ? `${init.ids.input}-list` : `${idFor(init, "cb")}-list`;
   const options = (init.items.sourceOption || []).map(toOption);
 
   // 처음 고른 값: <option selected>, 없으면 숨은 칸에 이미 있는 값(서버가 채운 값)
@@ -330,6 +361,8 @@ export function createCombobox(init) {
       }
       case "set-value": {
         const v = e.value;
+        // 같은 값이면 같은 상태(제어 값을 맞출 때마다 새 상태를 만들지 않는다)
+        if ((v === "" || v == null) ? !s.sel && !s.dirty : !!s.sel && String(s.sel.value) === String(v) && !s.dirty) return s;
         const found = s.options.find(x => String(x.value) === String(v));
         const opt = v === "" || v == null ? null : (found || { value: String(v), label: /** @type {string} */ (e.label) || String(v) });
         return { ...s, sel: opt, dirty: false, inputValue: opt ? opt.label : "" };
@@ -533,6 +566,7 @@ export function createCombobox(init) {
   }
 
   return createMachine({
+    controls: CONTROLS,
     initial,
     transition,
     props,

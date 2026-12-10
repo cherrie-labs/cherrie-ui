@@ -567,5 +567,90 @@ test('연결 층에 찾기 속성 이름 문자열이 없다(명세의 find 에�
   for (const a of ['aria-controls', 'aria-labelledby', 'data-cherrie-open', 'data-cherrie-close']) assert.ok(!src.includes(`"${a}"`), a);
 });
 
+/* ── 제어 값은 요청-승인(4단계 검토 반영) ── */
+
+test('제어 open: 사용자 조작은 요청만 쌓고 상태·효과가 없다. $control 로 승인하면 연다. 되울림 요청은 없다', () => {
+  const m = dialog.create(dlgInit());
+  m.send({ type: '$controlled', name: 'open', on: true });
+  m.takeEffects();
+  fire(m, 'opener', 'click', ev(), info(), 'o1');
+  assert.equal(m.getState().status, 'closed');
+  assert.deepEqual(m.takeEffects(), []);
+  assert.deepEqual(m.takeRequests(), [{ name: 'open', value: true }]);
+  m.send({ type: '$control', name: 'open', value: true });
+  assert.equal(m.getState().status, 'open');
+  assert.ok(types(m.takeEffects()).includes('show-modal'));
+  assert.deepEqual(m.takeRequests(), []);
+  // Esc: 막고 요청만. 닫히는 중이 보이지 않는다
+  const e = fire(m, 'root', 'cancel');
+  assert.equal(e.prevented, true);
+  assert.equal(m.getState().status, 'open');
+  assert.deepEqual(m.takeRequests(), [{ name: 'open', value: false }]);
+  // 브라우저가 이미 닫은 것(native-close)은 사실이라 관문을 지난다
+  m.send({ type: 'native-close' });
+  assert.equal(m.getState().status, 'closed');
+  assert.deepEqual(m.takeRequests(), []);
+});
+
+test('비제어 open 은 관문이 없다. 같은 값 사건은 같은 상태', () => {
+  const m = dialog.create(dlgInit());
+  fire(m, 'opener', 'click', ev(), info(), 'o1');
+  assert.equal(m.getState().status, 'open');
+  assert.deepEqual(m.takeRequests(), []);
+  const s = m.getState();
+  m.send({ type: '$options', options: { alert: false, variant: 'dialog', open: true } });
+  m.send({ type: '$label', label: s.label });
+  assert.equal(m.getState(), s, '값이 같은 사건은 같은 상태 객체');
+});
+
+test('제어 서랍: 거부한 닫기는 쌓임 기록을 건드리지 않는다(전이가 순수하다)', () => {
+  const shared = sharedScope();
+  const a = drawer.create({ ...dlgInit({ name: 'drawer', options: { variant: 'drawer', alert: false } }), shared });
+  const b = drawer.create({ ...dlgInit({ name: 'drawer', options: { variant: 'drawer', alert: false } }), shared });
+  a.connect(); b.connect();
+  a.send({ type: 'open' });
+  b.send({ type: 'open' });
+  const stack = shared('cherrie:drawer-stack', () => null);
+  assert.equal(stack.list().length, 2);
+  a.send({ type: '$controlled', name: 'open', on: true });
+  a.send({ type: 'close' });
+  assert.equal(stack.list().length, 2, '요청만 했으니 위 서랍도 닫히지 않는다');
+  assert.equal(b.getState().status, 'open');
+  assert.deepEqual(a.takeRequests(), [{ name: 'open', value: false }]);
+});
+
+test('Combobox value: null 은 값 없음, 숫자는 글자. 같은 값이면 같은 상태', () => {
+  const c = combobox.controls.value;
+  assert.equal(c.normalize(null), '');
+  assert.equal(c.normalize(1), '1');
+  const m = combobox.create({ name: 'combobox', options: {}, ids: {}, items: { sourceOption: [{ key: 'a', value: '1', label: 'One' }] } });
+  m.send({ type: '$control', name: 'value', value: 1 });
+  const s = m.getState();
+  assert.equal(s.inputValue, 'One');
+  m.send({ type: '$control', name: 'value', value: '1' });
+  assert.equal(m.getState(), s);
+  m.send({ type: '$control', name: 'value', value: null });
+  const empty = m.getState();
+  m.send({ type: '$control', name: 'value', value: null });
+  assert.equal(m.getState(), empty);
+});
+
+test('Combobox 제어 value: 고르기는 요청만 하고 고른 값을 두되, 목록은 닫는다(keep)', () => {
+  const m = combobox.create({ name: 'combobox', options: {}, ids: {}, items: { sourceOption: [{ key: 'a', value: 'kr', label: '대한민국' }, { key: 'b', value: 'jp', label: '일본' }] } });
+  m.send({ type: '$controlled', name: 'value', on: true });
+  m.send({ type: '$control', name: 'value', value: 'kr' });
+  m.send({ type: 'open' });
+  m.send({ type: 'option-click', row: 1 });
+  assert.equal(m.getState().sel.value, 'kr');
+  assert.equal(m.getState().inputValue, '대한민국');
+  assert.equal(m.getState().open, false);
+  assert.deepEqual(m.takeRequests(), [{ name: 'value', value: 'jp' }]);
+});
+
+test('Menu 항목: 역할을 모르는 항목은 menuitem', () => {
+  const m = menu.create({ name: 'menu', options: {}, ids: { content: 'mc' }, items: {} });
+  assert.equal(m.props('item', 'x').attrs.role, 'menuitem');
+});
+
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);
 if (failed.length) process.exitCode = 1;

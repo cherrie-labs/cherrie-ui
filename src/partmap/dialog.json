@@ -1,0 +1,26 @@
+{
+  "component": "Dialog",
+  "headless": "dialog",
+  "parts": {
+    "opener": { "name": "Trigger", "props": { "type": "button" }, "note": "여는 단추. 모양은 Button(cherrie-btn …)을 작성자가 고른다" },
+    "root": { "name": "Overlay",
+      "class": "cherrie-overlay",
+      "states": ["[open]", "data-closing"],
+      "variants": { "sheet": { "true": "cherrie-overlay--sheet" } }
+    },
+    "panel": { "name": "Content",
+      "class": "cherrie-dialog", "in": "root",
+      "variants": { "size": { "lg": "cherrie-dialog--lg", "full": "cherrie-dialog--full" } }
+    },
+    "head": { "name": "Header", "class": "cherrie-dialog__head", "in": "panel" },
+    "title": { "name": "Title", "class": "cherrie-dialog__title", "in": "head" },
+    "tools": { "name": "Tools", "design": true, "class": "cherrie-dialog__tools", "in": "head" },
+    "close": { "name": "CloseIcon", "class": "cherrie-dialog__close", "in": "head", "props": { "type": "button", "aria-label": "닫기" }, "icon": "x" },
+    "body": { "name": "Body", "class": "cherrie-dialog__body", "in": "panel" },
+    "footer": { "name": "Footer", "class": "cherrie-dialog__foot", "in": "panel" },
+    "cancel": { "name": "Cancel", "in": "footer", "props": { "type": "button" }, "note": "위험 확인의 「취소」 단추. 첫 초점이 간다(data-autofocus 다음). 모양은 Button 을 작성자가 고른다" },
+    "closer": { "name": "Close", "props": { "type": "button" }, "note": "발의 취소·확인처럼 닫는 단추. 모양은 Button 을 작성자가 고른다" },
+    "back": { "name": "Back", "class": null, "in": "head", "note": "헤드리스가 만드는 부위. 대화상자는 쌓이지 않아 늘 비어 있다" }
+  },
+  "iconSlots": []
+}

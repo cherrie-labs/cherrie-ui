@@ -1,0 +1,18 @@
+/* 헤드리스 React + Tailwind 만으로 꾸민 쪽의 CSS. Cherrie 디자인 CSS(부품 CSS)는 넣지 않는다. 토큰 값(tokens.css)과 Tailwind 연결 파일만 쓴다.
+   dist/tailwind.css 는 토큰을 Tailwind 이름(bg-surface-raised, p-space-24)과 상태 별칭 변형(cherrie-open: 등)으로 잇는다 */
+@layer theme, base, cherrie, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "../../../tokens.css" layer(cherrie);
+@import "../../../dist/tailwind.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+@source "./tailwind.jsx";
+
+@theme {
+  --animate-pop-in: pop-in 150ms var(--cherrie-ease-smooth-out);
+  --animate-pop-out: pop-out 120ms var(--cherrie-ease-smooth-out) forwards;
+  @keyframes pop-in { from { opacity: 0; scale: 0.96; } }
+  @keyframes pop-out { to { opacity: 0; scale: 0.96; } }
+}

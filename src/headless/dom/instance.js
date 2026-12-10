@@ -1,0 +1,419 @@
+/* 연결 층 공통 인스턴스 — 상태 기계 하나와 그 부위 요소 등록부, 효과 실행기를 묶는다. 프레임워크를 모르고 부품도 모른다.
+   요소를 직접 그리는 연결 층(React, Vue …)이 같이 쓴다. 연결 층은 그리기·이름 바꾸기만 하고, 아래 일은 여기서 한다.
+   - 부위 요소 등록과 Ref → 요소 바꾸기(효과 실행기에 넘긴다)
+   - 그린 뒤 문서에서 항목·옵션·뿌리 이름을 다시 읽어 달라졌으면 코어에 알리기($items, $options, $label)
+   - 제어 값(명세의 controls) 맞추기와 바뀜 알리기. 제어 값은 요청-승인이다: 사용자 조작은 on<이름>Change 만 부르고(코어가 전이를 하지 않는다),
+     부모가 prop 을 바꾸면 그 값으로 바꾼다. 부모가 바꾼 값은 on<이름>Change 로 되울리지 않는다
+   - 효과 실행. cherrie-<부품>:<사건> 을 공급자의 on<사건> prop 으로도 부르기. 뿌리가 아직 없으면 효과는 뿌리가 붙을 때까지 기다린다
+   - idref 로 찾는 부위(대화상자 제목)의 id 와 뿌리의 참조 속성(aria-labelledby) 잇기
+   - 작성자가 준 속성 가운데 코어가 읽는 것(항목의 role·aria-checked 등)이 코어 묶음보다 앞서게 하기 */
+
+import { createEffectRunner } from "./effects.js";
+import { readValue, labelOf } from "../vanilla/find.js";
+
+/** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
+/** @typedef {import("../core/contract").Ref} Ref */
+
+export const pascal = s => s.replace(/(^|[-_:])([a-z])/g, (_, __, c) => c.toUpperCase());
+
+
+/**
+ * 연결 층 하나(React, Vue …)가 공급자마다 하나씩 만든다. 프레임워크를 모른다.
+ * @param {ComponentSpec} spec
+ * @param {{
+ *   idBase: string,
+ *   props: Record<string, any>,
+ *   decorate?: (args: any) => any,
+ *   shared?: <T>(key: string, make: () => T) => T,
+ *   changeProp?: (control: string) => string,
+ * }} o  props 는 공급자가 받은 값(옵션·제어 값·on<사건>). 연결 층이 그릴 때마다 inst.props 를 바꿔 넣는다.
+ *        shared 는 연결 층 하나가 나눠 주는 공유 저장소(MachineInit.shared, 서랍 쌓임).
+ *        changeProp 은 제어 값이 바뀌었을 때 부를 prop 이름(React onOpenChange, Vue onUpdate:open)
+ */
+export function createInstance(spec, { idBase, props, decorate, shared, changeProp = k => `on${pascal(k)}Change` }) {
+  const parts = spec.parts;
+  /** @type {Map<string, Element>} */
+  const els = new Map();
+  /** @type {Map<string, Map<string, Element>>} */
+  const many = new Map();
+  /** @type {WeakMap<Element, string[]>} */
+  const partOf = new WeakMap();
+
+  const inst = {
+    spec, idBase, decorate,
+    props,
+    els, many, partOf,
+    /** @type {any} */ machine: null,
+    /** @type {any} */ runner: null,
+    dead: false,
+    dirty: false,
+    scheduled: false,
+    started: false,
+    lastItems: new Map(),
+    lastOptions: "",
+    lastLabel: "",
+    /** @type {Record<string, unknown>} 마지막으로 알린 제어 값 */
+    reported: {},
+    /** @type {Record<string, boolean>} 코어에 「바깥이 제어한다」고 알린 값 */
+    ctl: {},
+    /** @type {() => void} idref 부위가 붙거나 떨어지면 부른다(연결 층이 뿌리를 다시 그린다) */
+    relink: () => {},
+    /** @type {Map<string, Map<string, { rank: number, force: () => void }>>} 만들어 넣는 부위의 자리 후보 */
+    claims: new Map(),
+    lastLinks: "",
+    /** @type {any[]} 뿌리가 붙기를 기다리는 효과 */
+    waiting: [],
+    committed: /** @type {unknown} */ (undefined),
+    /** @type {(cb: () => void) => () => void} */ sub: () => () => {},
+    /** @type {() => unknown} */ snap: () => undefined
+  };
+
+  const rootEl = () => els.get("root") || null;
+
+  /** idref 로 찾는 부위와 뿌리의 참조 속성: [부위, 속성](대화상자 title → aria-labelledby, 메뉴 content → aria-controls) */
+  const IDREFS = Object.entries(parts).flatMap(([p, ps]) => (ps.find || []).filter(f => f.idref).map(f => [p, /** @type {string} */ (f.idref)]));
+  /** 부위마다 코어가 읽는 속성 이름(항목의 read, 그 부위를 가리키는 옵션). 작성자가 주면 그것이 원천이다 */
+  const INPUTS = (() => {
+    /** @type {Record<string, Set<string>>} */
+    const out = {};
+    const add = (part, name) => { (out[part] = out[part] || new Set()).add(name); };
+    const walk = (rs, part) => {
+      if (!rs) return;
+      const at = rs.part || part;
+      if (rs.attr) add(at, rs.attr);
+      if (rs.prop) add(at, rs.prop);
+      (rs.any || []).forEach(r => walk(r, at));
+    };
+    Object.entries(parts).forEach(([p, ps]) => Object.values(ps.read || {}).forEach(rs => walk({ ...rs, part: p }, p)));
+    Object.values(spec.options || {}).forEach(rs => walk(rs, "root"));
+    return out;
+  })();
+
+  /** 모음 부위의 요소: 문서 순서대로(등록 순서가 아니다. 나중에 끼어든 항목도 제자리에 선다) */
+  function manyEls(part) {
+    const list = [...(many.get(part) || new Map()).values()];
+    return list.sort((a, b) => (a === b ? 0 : a.compareDocumentPosition(b) & 4 ? -1 : 1));
+  }
+  function keyOfEl(part, el) {
+    for (const [k, v] of many.get(part) || []) if (v === el) return k;
+    return undefined;
+  }
+
+  /** @param {Ref} r */
+  function resolve(r) {
+    const ps = parts[r.$part];
+    if (ps && ps.many) {
+      if (r.key === undefined) return manyEls(r.$part);
+      return (many.get(r.$part) || new Map()).get(r.key) || null;
+    }
+    let el = els.get(r.$part) || null;
+    // 그리지 않은 부위가 찾기 목록에 「뿌리 자신」을 두면 뿌리로 본다(상자가 없는 대화상자는 뿌리가 상자)
+    if (!el && ps && (ps.find || []).some(f => "self" in f)) el = rootEl();
+    if (r.key === undefined) return el;
+    const host = el || rootEl();
+    return host ? host.ownerDocument.getElementById(r.key) : null;
+  }
+
+  /** 옵션: 공급자 prop 이 먼저, 없으면 문서에서 명세의 읽기로(바닐라와 같은 규칙) */
+  function readOptions(fromDom) {
+    /** @type {Record<string, unknown>} */
+    const out = {};
+    Object.entries(spec.options || {}).forEach(([k, rs]) => {
+      // 제어 값과 이름이 같은 옵션(Dialog 의 open)은 prop 이 아니라 문서(브라우저의 실제 열림)에서만 읽는다. prop 은 제어 값이다
+      if (!(spec.controls && k in spec.controls) && inst.props[k] !== undefined) { out[k] = inst.props[k]; return; }
+      out[k] = fromDom && rootEl()
+        ? readValue(rs, rootEl(), p => (parts[p] && parts[p].many ? manyEls(p)[0] || null : resolve({ $part: p })))
+        : rs.default;
+    });
+    return out;
+  }
+
+  function readItems(part) {
+    const ps = parts[part];
+    return manyEls(part).map(el => {
+      /** @type {Record<string, unknown>} */
+      const item = { key: keyOfEl(part, el) };
+      Object.entries(ps.read || {}).forEach(([field, rs]) => { item[field] = readValue(rs, el, () => el); });
+      return item;
+    });
+  }
+
+  function ids() {
+    /** @type {Record<string, string>} */
+    const out = {};
+    Object.keys(parts).forEach(p => { out[p] = `${idBase}-${p}`; });
+    return { ...out, ...(inst.props.ids || {}) };
+  }
+
+  function makeMachine() {
+    const options = readOptions(false);
+    inst.lastOptions = JSON.stringify(options);
+    inst.lastItems = new Map();
+    inst.lastLabel = inst.props["aria-label"] || "";
+    inst.machine = spec.create({ name: spec.name, options, ids: ids(), items: {}, label: inst.lastLabel, idBase, shared });
+    inst.runner = null;
+    inst.reported = {};
+    inst.ctl = {};
+    inst.waiting = [];
+    Object.entries(spec.controls || {}).forEach(([k, c]) => { inst.reported[k] = c.get(inst.machine.getState()); });
+    inst.started = false;
+    inst.dead = false;
+    // 기계가 바뀌면 구독 함수도 새로 만든다(useSyncExternalStore 가 다시 구독하게)
+    const m = inst.machine;
+    inst.sub = cb => m.subscribe(() => {
+      cb();
+      // 상태는 그대로고 효과만 쌓였으면 다시 그려지지 않는다. 그 효과는 지금 실행한다
+      if (m.getState() === inst.committed) flush();
+    });
+    inst.snap = () => m.getState();
+  }
+
+  function runner() {
+    if (!inst.runner) inst.runner = createEffectRunner({ resolve, send: e => inst.machine.send(e) });
+    return inst.runner;
+  }
+
+  /** 요청 전달과 효과 실행. emit 의 cherrie-<이름>:<사건> 은 공급자의 on<사건> prop 으로도 부른다(이름에서 기계적으로) */
+  function flush() {
+    if (inst.dead || typeof document === "undefined") return;
+    // 바깥이 제어하는 값을 사용자가 바꾸려 했다: 부모에게 요청만 한다. 부모가 prop 을 바꾸면 syncControls 가 그 값으로 바꾼다
+    inst.machine.takeRequests().forEach(r => {
+      const onChange = inst.props[changeProp(r.name)];
+      if (typeof onChange === "function") onChange(r.value);
+    });
+    // 뿌리가 없으면(조건부·Suspense 뒤) 효과는 기다리게 두고 뿌리가 붙을 때(register → sync) 실행한다.
+    // 다만 끝을 코어에 알리는 효과(then 이 있는 exit·timer)는 바로 실행한다. 요소가 없으면 곧바로 끝을 알린다(닫는 중에 뿌리가 사라져도 닫힘으로 끝난다)
+    const all = inst.waiting.concat(inst.machine.takeEffects());
+    inst.waiting = [];
+    if (!all.length) return;
+    if (!rootEl()) {
+      inst.waiting = all.filter(f => !("then" in f));
+      const now = all.filter(f => "then" in f);
+      if (now.length) runner().run(now);
+      return;
+    }
+    const fx = all;
+    if (!fx.length) return;
+    const prefix = `cherrie-${spec.name}:`;
+    /** @type {Array<() => void>} */
+    const offs = [];
+    fx.forEach(f => {
+      if (f.type !== "emit" || !f.name.startsWith(prefix)) return;
+      const handler = inst.props[`on${pascal(f.name.slice(prefix.length))}`];
+      if (typeof handler !== "function") return;
+      const t = resolve(f.target);
+      const el = Array.isArray(t) ? t[0] : t;
+      if (!el) return;
+      const fn = e => handler(e.detail, e);
+      el.addEventListener(f.name, fn);
+      offs.push(() => el.removeEventListener(f.name, fn));
+    });
+    try { runner().run(fx); } finally { offs.forEach(off => off()); }
+  }
+
+  /** 그린 뒤: 항목·옵션·이름을 문서에서 다시 읽어 달라졌으면 코어에 알리고, 제어 값을 맞추고, 효과를 실행한다 */
+  function sync() {
+    inst.dirty = false;
+    if (inst.dead) return;
+    const m = inst.machine;
+    const root = rootEl();
+    Object.entries(parts).forEach(([name, ps]) => {
+      if (!ps.many) return;
+      const items = readItems(name);
+      const sig = JSON.stringify(items);
+      if (sig === (inst.lastItems.get(name) ?? "[]")) return;
+      inst.lastItems.set(name, sig);
+      m.send({ type: "$items", part: name, items });
+    });
+    const label = root ? labelOf(root) || "" : inst.lastLabel;
+    if (label !== inst.lastLabel) { inst.lastLabel = label; m.send({ type: "$label", label }); }
+    // 제어 값은 뿌리가 없어도 맞춘다(열기 요청을 받은 부모가 그제야 뿌리를 그린다)
+    syncControls();
+    flush();
+    const linkSig = IDREFS.map(([p]) => { const el = els.get(p); return el ? el.id : ""; }).join("|");
+    if (linkSig !== inst.lastLinks) { inst.lastLinks = linkSig; inst.relink(); }
+    if (!root) return;
+    // 옵션은 효과를 다 실행한 뒤에 읽는다. 브라우저 상태가 원천인 옵션(<dialog> 의 open)은 효과(showModal·close)가 바꾸므로,
+    // 효과 전에 읽으면 닫는 중의 옛 열림을 「앱이 다시 열었다」로 잘못 읽는다. 여기서 낸 효과는 상태가 바뀌어 다시 그릴 때 실행된다
+    const options = readOptions(true);
+    const osig = JSON.stringify(options);
+    if (osig !== inst.lastOptions) { inst.lastOptions = osig; m.send({ type: "$options", options }); }
+  }
+
+  /**
+   * 제어 값 맞추기. 값은 코어의 normalize 를 거쳐 === 로 견준다(Combobox value 의 null 은 "", 숫자 1 은 "1").
+   * - 비제어(prop 없음): 코어가 바꾼 값을 on<이름>Change 로 알린다.
+   * - 제어: 코어에 $controlled 로 알려 두면 사용자 조작은 요청(flush 가 전한다)만 되고 상태가 바뀌지 않는다.
+   *   부모가 prop 을 바꾸면 $control 로 보낸다. 그렇게 바뀐 값은 알리지 않는다(되울림 없음).
+   *   브라우저가 이미 바꾼 값(사실: 대화상자의 native-close, 메뉴 popover 의 toggle)은 알리고, 부모가 받아들이지 않으면 부모 값으로 되돌린다.
+   */
+  function syncControls() {
+    const m = inst.machine;
+    Object.entries(spec.controls || {}).forEach(([k, c]) => {
+      const norm = v => (c.normalize ? c.normalize(v) : v);
+      const isCtl = inst.props[k] !== undefined;
+      if (inst.ctl[k] !== isCtl) { inst.ctl[k] = isCtl; m.send({ type: "$controlled", name: k, on: isCtl }); }
+      const cur = c.get(m.getState());
+      if (!inst.started) {
+        // 처음 붙을 때: 제어 값이나 기본값(default<이름>)이 지금과 다르면 맞춘다. 알리지 않는다
+        const first = isCtl ? inst.props[k] : inst.props[`default${pascal(k)}`];
+        if (first !== undefined && norm(first) !== cur) m.send({ type: "$control", name: k, value: first });
+        inst.reported[k] = c.get(m.getState());
+        return;
+      }
+      const onChange = inst.props[changeProp(k)];
+      if (!isCtl) {
+        if (cur !== inst.reported[k]) {
+          inst.reported[k] = cur;
+          if (typeof onChange === "function") onChange(cur);
+        }
+        return;
+      }
+      if (cur === norm(inst.props[k])) { inst.reported[k] = cur; return; }
+      if (cur !== inst.reported[k]) {
+        // 브라우저가 이미 바꿨다. 알리고, 부모가 받아들이지 않으면(prop 이 그대로면) 다음 마이크로태스크에 부모 값으로 되돌린다
+        inst.reported[k] = cur;
+        if (typeof onChange === "function") onChange(cur);
+        queueMicrotask(() => {
+          if (inst.dead || inst.machine !== m) return;
+          const w = inst.props[k];
+          if (w !== undefined && norm(w) !== c.get(m.getState())) m.send({ type: "$control", name: k, value: w });
+        });
+        return;
+      }
+      // 부모가 값을 바꿨다(요청을 승인했거나 스스로 정했다). 닫히는 중처럼 지금 받을 수 없으면 코어가 무시하고, 다음 맞추기에서 다시 보낸다
+      m.send({ type: "$control", name: k, value: inst.props[k] });
+    });
+    inst.started = true;
+  }
+
+  /**
+   * 부위 묶음보다 약한 연결 속성: idref 로 찾는 부위(제목)에 id 가 없으면 지어 주고, 뿌리에 그 id 를 가리키는 속성(aria-labelledby)을 단다.
+   * 작성자가 같은 속성을 주면 작성자 것이 이긴다(연결 층이 이것을 작성자 prop 보다 먼저 펼친다)
+   * @param {string[]} names
+   */
+  function links(names) {
+    /** @type {Record<string, string>} */
+    const out = {};
+    names.forEach(n => {
+      if (IDREFS.some(([p]) => p === n)) out.id = ids()[n];
+      if (n === "root") IDREFS.forEach(([p, attr]) => { const el = els.get(p); if (el && el.id) out[attr] = el.id; });
+    });
+    return out;
+  }
+
+  /** 이 부위들에서 코어가 읽는 속성 이름(DOM 이름). 작성자가 주면 코어 묶음보다 앞선다 */
+  function inputs(names) {
+    /** @type {Set<string>} */
+    const out = new Set();
+    names.forEach(n => (INPUTS[n] || new Set()).forEach(a => out.add(a)));
+    return out;
+  }
+
+  /**
+   * 만들어 넣는 부위의 자리 후보(대응표 나무의 부위와 순위)를 적는다. 순위가 가장 앞선(작은) 후보 하나만 그린다.
+   * 후보가 바뀌면 그 부위의 후보를 모두 다시 그린다. 돌려준 함수로 뺀다
+   * @param {string} part @param {string} id @param {number} rank @param {() => void} force
+   */
+  function claim(part, id, rank, force) {
+    if (!inst.claims.has(part)) inst.claims.set(part, new Map());
+    const list = /** @type {Map<string, { rank: number, force: () => void }>} */ (inst.claims.get(part));
+    const ping = () => [...list.values()].forEach(c => c.force());
+    list.set(id, { rank, force });
+    ping();
+    return () => { list.delete(id); ping(); };
+  }
+  /** @param {string} part */
+  function bestClaim(part) {
+    const list = inst.claims.get(part);
+    if (!list || !list.size) return undefined;
+    return Math.min(...[...list.values()].map(c => c.rank));
+  }
+
+  /**
+   * 한 요소가 맡는 부위들(names, 첫째가 주인)의 묶음을 하나로 합친다. 속성은 뒤의 부위가(undefined 가 아니면) 이기고,
+   * 같은 이벤트의 처리기는 차례로 모두 부른다. 만들어 넣는 부위의 묶음이 null 이면(지금 없어야 하면) null.
+   * @param {string[]} names
+   * @param {string} key  모음 부위(many)일 때 이 요소의 항목 key
+   */
+  function partBundle(names, key) {
+    const m = inst.machine;
+    const main = parts[names[0]];
+    const bundles = names.map(p => m.props(p, parts[p].many ? key : undefined));
+    if (main.generate && bundles[0] === null) return null;
+    /** @type {Record<string, any>} */
+    const attrs = {};
+    /** @type {Record<string, string | null>} */
+    const style = {};
+    /** @type {Record<string, Function[]>} */
+    const lists = {};
+    bundles.forEach(b => {
+      if (!b) return;
+      Object.entries(b.attrs || {}).forEach(([k, v]) => { if (v !== undefined) attrs[k] = v; });
+      Object.assign(style, b.style || {});
+      Object.entries(b.on || {}).forEach(([n, fn]) => { if (fn) (lists[n] = lists[n] || []).push(fn); });
+    });
+    /** @type {Record<string, (e: any, info: any) => void>} */
+    const on = {};
+    Object.entries(lists).forEach(([n, fns]) => { on[n] = (e, i) => fns.forEach(fn => fn(e, i)); });
+    return { attrs, style, on };
+  }
+
+  Object.assign(inst, {
+    resolve, sync, flush, makeMachine, partBundle, links, inputs, claim, bestClaim,
+    /** 부위 컴포넌트가 그려졌다: 이번 그리기가 끝난 뒤 한 번 맞춘다 */
+    markDirty() {
+      inst.dirty = true;
+      if (inst.scheduled) return;
+      inst.scheduled = true;
+      queueMicrotask(() => { inst.scheduled = false; if (inst.dirty) sync(); });
+    },
+    register(part, key, el) {
+      const ps = parts[part];
+      if (ps && ps.many) {
+        if (!many.has(part)) many.set(part, new Map());
+        if (el) many.get(part).set(key, el); else many.get(part).delete(key);
+      } else {
+        const before = els.get(part) || null;
+        if (el) els.set(part, el); else els.delete(part);
+        // 제목처럼 뿌리가 id 로 가리키는 부위가 붙거나 떨어지면 맞추기(sync)에서 뿌리를 다시 그린다(lastLinks).
+        // ref 가 그릴 때마다 null → 요소로 다시 불려도 끝 상태가 같으면 다시 그리지 않는다
+        void before;
+      }
+      if (el) partOf.set(el, (partOf.get(el) || []).filter(p => p !== part).concat([part]));
+      inst.markDirty();
+    },
+    /** @returns {Element | null} */
+    root: rootEl,
+    kill() {
+      if (inst.dead) return;
+      inst.dead = true;
+      if (inst.runner) inst.runner.destroy();
+      inst.machine.destroy();
+    }
+  });
+  makeMachine();
+  return inst;
+}
+
+/** 요소를 보고 계산하는 사실. 부품 이름과 상관없이 모든 이벤트에 같은 방법으로 채운다 */
+export function infoOf(inst, e, el) {
+  const target = e.target;
+  const related = e.relatedTarget;
+  /** @type {string[]} */
+  const targetParts = [];
+  for (let n = target; n && n.nodeType === 1; n = n.parentElement) {
+    const ps = inst.partOf.get(n);
+    if (ps) targetParts.push(...ps);
+    else if (n.getAttribute("data-cherrie-part")) targetParts.push(n.getAttribute("data-cherrie-part"));
+    if (n === el) break;
+  }
+  const root = inst.root();
+  return {
+    self: target === el,
+    relatedInside: !!related && !!root && root.contains(related),
+    targetParts,
+    value: target && "value" in target ? String(target.value) : undefined
+  };
+}
+
