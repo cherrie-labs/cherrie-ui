@@ -20,6 +20,12 @@ const BannerRoot = React.forwardRef(function BannerRoot({ className, children, t
 });
 BannerRoot.displayName = "Banner.Root";
 
+/** 디자인만의 부위(i). 앞머리 아이콘. 작성자가 data-icon 으로 그림을 고른다 */
+const BannerIcon = React.forwardRef(function BannerIcon({ as, className, children, ...props }, ref) {
+  return h(as || "i", { "aria-hidden": "true", ...props, ref, className: cx("cherrie-icon", "cherrie-banner__icon", className) }, children);
+});
+BannerIcon.displayName = "Banner.Icon";
+
 /** 디자인만의 부위(p) */
 const BannerText = React.forwardRef(function BannerText({ as, className, children, ...props }, ref) {
   return h(as || "p", { ...props, ref, className: cx("cherrie-banner__text", className) }, children);
@@ -58,6 +64,7 @@ export function Banner(props) {
 Object.assign(Banner, {
   Stack: BannerStack,
   Root: BannerRoot,
+  Icon: BannerIcon,
   Text: BannerText,
   Title: BannerTitle,
   Link: BannerLink,

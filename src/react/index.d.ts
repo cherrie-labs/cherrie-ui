@@ -37,6 +37,7 @@ export declare const Badge: StaticPart<"span", { tone?: "success" | "warning" | 
 export declare const Banner: ((props: ProviderProps & { hidden?: boolean }) => React.ReactElement) & {
   Stack: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType; tone?: "success" | "warning" | "danger" | "brand" } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+  Icon: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"i"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["i"]>>;
   Text: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"p"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["p"]>>;
   Title: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
   Link: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"a"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["a"]>>;

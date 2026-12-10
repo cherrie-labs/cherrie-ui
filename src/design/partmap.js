@@ -28,6 +28,17 @@ export const partmap = {
           }
         }
       },
+      "icon": {
+        "name": "Icon",
+        "design": true,
+        "tag": "i",
+        "class": "cherrie-icon cherrie-banner__icon",
+        "in": "root",
+        "props": {
+          "aria-hidden": "true"
+        },
+        "note": "앞머리 아이콘. 작성자가 data-icon 으로 그림을 고른다"
+      },
       "text": {
         "name": "Text",
         "design": true,
