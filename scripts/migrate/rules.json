@@ -1721,7 +1721,7 @@
   ]
  },
  "event": {
-  "$comment": "사건 이름 바꾸기(0.2 7단계). 사건 이름은 부품 이름에서 나온다(cherrie-<부품>:<사건>). 이름이 바뀐 사건만 적는다. 옛 앞부분 ui-·cherrie- 둘 다 바꾸고, 클래스 규칙보다 먼저 돈다. 목록의 사건 이름만 바꾸므로 .cherrie-tree:hover 같은 선택자는 그대로다. tabs-change 는 옛 붙임표 꼴(cherrie-tabs-change)을 cherrie-tabs:change 로 바꾼다(헤드리스 Tabs 는 새 이름만 낸다)",
+  "$comment": "사건 이름 바꾸기(0.2 7단계). 사건 이름은 부품 이름에서 나온다(cherrie-<부품>:<사건>). 이름이 바뀐 사건만 적는다. 옛 앞부분 ui-·cherrie- 둘 다 바꾸고, 클래스 규칙보다 먼저 돈다. 목록의 사건 이름만 바꾸므로 .cherrie-tree:hover 같은 선택자는 그대로다. rename 은 접두 없는 옛 change 이벤트 이름(0.1 이 cherrie- 이름과 함께 보내던 것)을 cherrie- 이름으로 바꾼다. 0.2 에서 뺐다. 이름 앞이 영문·숫자·_·-·: 가 아닐 때만 바꾸므로 이미 cherrie- 가 붙은 이름이나 더 긴 이름의 꼬리는 건드리지 않는다. tabs-change 는 옛 붙임표 꼴(cherrie-tabs-change)을 cherrie-tabs:change 로 바꾼다(헤드리스 Tabs 는 새 이름만 낸다)",
   "names": {
    "tabs-change": "tabs:change",
    "tree:select": "tree-list:select",
@@ -1731,6 +1731,28 @@
    "command:run": "command-palette:run",
    "command:open": "command-palette:open",
    "command:close": "command-palette:close"
-  }
+  },
+  "rename": [
+   {
+    "from": "calendar:change",
+    "to": "cherrie-calendar:change"
+   },
+   {
+    "from": "date-input:change",
+    "to": "cherrie-date-input:change"
+   },
+   {
+    "from": "date-range-input:change",
+    "to": "cherrie-date-range-input:change"
+   },
+   {
+    "from": "datetime-input:change",
+    "to": "cherrie-datetime-input:change"
+   },
+   {
+    "from": "time-input:change",
+    "to": "cherrie-time-input:change"
+   }
+  ]
  }
 }

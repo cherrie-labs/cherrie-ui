@@ -13,6 +13,8 @@ import { decodePNG } from '../capture/png.mjs';
 import { compareImages } from '../capture/image-check.mjs';
 import { createServer } from './serve.mjs';
 import { harness, SCENARIOS } from './scenarios.mjs';
+import { checkFormOwner } from './input/form-owner.mjs';
+import { checkIme } from './input/ime.mjs';
 import { reviewChecks } from './review-checks.mjs';
 
 const shotsArg = process.argv.indexOf('--shots');
@@ -113,6 +115,9 @@ try {
   assert.deepEqual(shareCheck, { before: { tabindex: '-1', haspopup: 'dialog' }, after: { tabindex: null, haspopup: 'dialog' }, opened: true }, '메뉴의 몫(tabindex)만 빠지고 대화상자의 몫(aria-haspopup, click)은 남는다');
   assert.deepEqual(ed.errors, []);
   console.log('PASS: 한 요소를 두 부품이 맡아도 처리기·속성이 덮이지 않고, 떼면 자기 몫만 빠진다');
+  // 입력 부품 묶음(0.2 7단계 input): 폼 검사 안의 오류 칸 주인
+  await checkFormOwner(open);
+  await checkIme(open);
 
   // 반대 검토 4·8·9·11: 탐색 부품 경계(클래스 없는 쪽)
   const ne = await open('/tools/headless/nav-edge.html');

@@ -26,10 +26,13 @@ export type EventName =
   | "focusin" | "focusout" | "input" | "toggle" | "cancel" | "close"
   /** popover 가 열리고 닫히기 직전(newState). 계약 변경(0.2 7단계 묶음 D 후속, Frame 서랍의 inert 를 닫기 전에 푼다) */
   | "beforetoggle"
-  /** 계약 변경(7단계 묶음 A): 오른쪽 단추 메뉴, 길게 누르기, 가리키면 여는 하위 메뉴 */
-  | "contextmenu" | "pointermove" | "pointerup" | "pointercancel" | "pointerover"
-  /** 계약 변경(7단계 묶음 A 검토): 원본 select 의 change(앱이 값을 바꾸고 change 만 낸다). React 는 onChange 가 input 과 함께 받으므로 따로 잇지 않는다 */
-  | "change";
+  /* 입력 부품 묶음(0.2 7단계 input)에서 더함. React 는 change 를 요소에 직접 단다(React 의 onChange 는 input 이다) */
+  | "change" | "paste" | "submit" | "pointerup" | "pointermove" | "pointerover" | "pointerleave" | "pointercancel"
+  | "dragenter" | "dragover" | "dragleave" | "drop" | "compositionstart" | "compositionend"
+  /* 거품이 없는 focus·blur: 그 요소 자신이 초점을 얻고 잃을 때만. React 는 onFocus·onBlur 에서 자손의 것을 걸러 넘긴다 */
+  | "focus" | "blur"
+  /** 계약 변경(7단계 묶음 A): 오른쪽 단추 메뉴 */
+  | "contextmenu";
 
 /**
  * 코어가 이벤트에서 읽는 것. 연결 층은 플랫폼 이벤트를 그대로 넘기고, 코어는 아래 이름만 읽는다.
@@ -48,13 +51,20 @@ export interface NeutralEvent {
   /** toggle 이벤트(popover)의 새 상태 */
   readonly newState?: "open" | "closed";
   readonly defaultPrevented?: boolean;
-  /** 계약 변경(7단계 묶음 A ContextMenu): 누른 자리(뷰포트 좌표), 누른 도구(mouse·touch·pen), Shift 키(Alt·Ctrl·⌘ 는 위의 것을 같이 쓴다) */
+  /** 한글 조합을 끝내는 Enter 를 Safari 는 keyCode 229 로만 알린다. 계약 변경(0.2 7단계 input) */
+  readonly keyCode?: number;
+  /** Shift 키(Alt·Ctrl·⌘ 는 위의 것). 계약 변경(0.2 7단계 input) */
+  readonly shiftKey?: boolean;
+  /** pointerdown 의 누른 단추(0 은 주 단추). 계약 변경(0.2 7단계 input) */
+  readonly button?: number;
+  /** 계약 변경(7단계 묶음 A ContextMenu): 누른 자리(뷰포트 좌표), 누른 도구(mouse·touch·pen) */
   readonly clientX?: number;
   readonly clientY?: number;
   readonly pointerType?: string;
-  readonly shiftKey?: boolean;
   preventDefault(): void;
   stopPropagation(): void;
+  /** 같은 요소의 다음 듣개도 막는다(폼 검사가 앱의 submit 처리를 막을 때). React 는 전파를 막는 것으로 대신한다. 계약 변경(0.2 7단계 input) */
+  stopImmediatePropagation?(): void;
 }
 
 /** 연결 층이 요소를 보고 계산해 코어에 같이 넘기는 사실. 부품 이름과 상관없이 모든 이벤트에 같은 방법으로 채운다. */
@@ -67,9 +77,22 @@ export interface EventInfo {
   targetParts: string[];
   /** 이벤트 대상의 value(입력 칸). 없으면 undefined */
   value?: string;
+  /* 아래는 입력 부품 묶음(0.2 7단계 input)에서 더함. 요소를 봐야 아는 사실이라 연결 층이 모든 이벤트에 같은 방법으로 채운다 */
+  /** 이벤트 대상의 checked(체크 상자·라디오). 없으면 undefined */
+  checked?: boolean;
+  /** paste 이벤트의 붙여 넣은 글자(clipboardData 의 text). 없으면 undefined */
+  text?: string;
+  /** change 의 대상 files(파일 칸), drop 의 dataTransfer.files. 코어는 name·size·type 만 읽고 나머지는 그대로 넘긴다 */
+  files?: Array<{ readonly name: string; readonly size: number; readonly type: string }>;
+  /** submit 을 누른 단추가 formnovalidate 인가 */
+  noValidate?: boolean;
+  /** paste 때 대상 글자 칸의 고른 구간 [selectionStart, selectionEnd]. 구간이 없는 칸이면 undefined. 계약 변경(0.2 7단계 input) */
+  selection?: [number, number];
+  /** live 모음 부위(PartSpec.live)를 이벤트 처리 직전에 다시 읽은 항목. 부위 이름 → 항목. live.full 밖의 사건이면 대상과 그 묶음만 든다. 계약 변경(0.2 7단계 input) */
+  items?: Record<string, Array<{ key: string; [field: string]: unknown }>>;
   /**
    * 대상에서 듣개를 단 요소까지 올라가며 만난 모음 부위(many) 항목의 열쇠. 부위 이름 → 가장 가까운 항목의 key.
-   * 오른쪽 단추 메뉴가 어느 대상([data-context-target]) 위에서 열렸는지 알 때 쓴다. 계약 변경(7단계 묶음 A)
+   * 오른쪽 단추 메뉴가 어느 대상([data-context-target]) 위에서 열렸는지, 폼 검사가 어느 칸에서 사건이 났는지 알 때 쓴다. 계약 변경(7단계 묶음 A)
    */
   targetItems?: Record<string, string>;
 }
@@ -86,6 +109,8 @@ export interface PropBundle {
   on: Partial<Record<EventName, Handler>>;
   /** 동작에 꼭 필요한 모양만(화면 낭독기 전용 숨김, anchor 이름). 키는 CSS 속성 이름 그대로(케밥) */
   style?: Record<string, string | null>;
+  /** 잡기 단계(capture)에서 들을 이벤트 이름. 같은 요소의 앱 듣개보다 먼저 불린다(폼 검사의 submit). 계약 변경(0.2 7단계 input) */
+  capture?: EventName[];
 }
 
 /* ── 연결 층이 직접 만드는 요소 ───────────────────────────── */
@@ -114,6 +139,7 @@ export interface VNode {
  */
 export interface Ref {
   $part: string;
+  /** 모음 부위면 항목 열쇠, 아니면 VNode 안 요소의 id. [ 로 시작하면 그 부위 안에서 찾는 속성 선택자(계약 변경 0.2 7단계 input) */
   key?: string;
 }
 
@@ -142,7 +168,12 @@ export type Effect =
   /** 나가는 움직임(CSS animation)이 끝나기를 기다렸다가 then 을 코어에 보낸다. 움직임 줄이기면 바로 보낸다 */
   | { type: "exit"; target: Ref; then: MachineEvent }
   | { type: "scroll-top"; target: Ref }
-  | { type: "scroll-into-view"; target: Ref; container: Ref; margin?: number }
+  /**
+   * target 이 보이게 스크롤한다. container 가 있으면 그 칸의 scrollTop 만 맞추고(block 기본 nearest, margin 만큼 띄운다),
+   * 없으면 브라우저 scrollIntoView 에 맡긴다(움직임 줄이기가 아니면 부드럽게).
+   * block 과 container 생략은 계약 변경(0.2 7단계 input). 옛 reveal 효과와 center 를 이 하나로 합쳤다
+   */
+  | { type: "scroll-into-view"; target: Ref; container?: Ref; margin?: number; block?: "nearest" | "center" | "start" | "end" }
   /** anchor positioning 을 못 쓰는 브라우저에서만 target 을 anchor 아래(자리가 없으면 위)에 둔다 */
   | { type: "position"; target: Ref; anchor: Ref }
   /** 화면 낭독기 알림 칸의 글자를 비웠다가 다시 적는다(같은 문장도 다시 읽히게) */
@@ -158,6 +189,18 @@ export type Effect =
     }
   | { type: "timer"; id: string; ms: number; then: MachineEvent }
   | { type: "cancel-timer"; id: string }
+  /* 아래는 입력 부품 묶음(0.2 7단계 input)에서 더함 */
+  /** 입력 칸의 setCustomValidity(message). 빈 글자면 지운다. 폼 검사(Field)가 다른 부품이 건 오류를 알아본다 */
+  | { type: "validity"; target: Ref; message: string }
+  /** 한 번 도는 움직임(오류 흔들림)을 다시 돌린다: attr 를 지웠다가 다시 달고, animationend 에 지운다. 움직임 줄이기면 하지 않는다.
+      closest 면 대상에서 가장 가까운 그 선택자의 조상(없으면 대상)에 단다(폼 검사의 칸 감싸개). closest 는 계약 변경(0.2 7단계 input) */
+  | { type: "replay"; target: Ref; attr: string; closest?: string }
+  /** 입력 칸의 글자를 모두 고른다(select()) */
+  | { type: "select"; target: Ref }
+  /** 요소를 누른다(click()). 숨긴 파일 칸의 고르기 창을 연다 */
+  | { type: "pick"; target: Ref }
+  /** 사용자가 친 것처럼 칸에 글자를 넣는다(value 를 바꾸고 input·change 를 낸다). 묶음 부품이 품은 다른 부품의 칸을 바꿀 때. 계약 변경(0.2 7단계 input) */
+  | { type: "fill"; target: Ref; value: string }
   /**
    * target 요소의 자리(into 의 안쪽 왼쪽 끝에서 잰 가로 자리, 스크롤 포함)와 폭을 into 의 CSS 변수(vars.left·vars.width)로 적는다.
    * 소수점 폭까지 잰다. reveal 이면 into 가 가로로 넘칠 때 target 이 into 의 scroll-padding(없으면 안쪽 여백, 최소 8px) 안에 보이게 스크롤한다.
@@ -296,8 +339,8 @@ export interface Machine<S = unknown> {
   /** 부위의 속성 묶음. 만들어 넣는 부위가 지금 없어야 하면 null */
   props(part: string, key?: string): PropBundle | null;
   /**
-   * 연결 층이 채울 자식. undefined 면 자식을 건드리지 않는다.
-   * 모음 부위(many)는 항목마다 key(항목 열쇠)를 주고 부른다(단계마다의 낭독 글자). 계약 변경(0.2 7단계 nav)
+   * 연결 층이 채울 자식. undefined 면 자식을 건드리지 않는다. 모음 부위(many)는 항목마다 key(항목 열쇠)를 주고 부른다:
+   * 그 항목 요소 안의 자식(단계마다의 낭독 글자. 계약 변경 0.2 7단계 nav)과, 항목마다 만드는 부위(generate.each)의 자식(0.2 7단계 input)
    */
   children(part: string, key?: string): Array<VNode | string> | undefined;
   /** 쌓인 효과를 꺼낸다. 연결 층은 속성을 다 옮겨 적은 뒤에 부른다 */
@@ -314,6 +357,8 @@ export interface Machine<S = unknown> {
    * 바깥(공유 저장소)을 구독한다. 연결 층은 붙일 때(바닐라 mount, React useEffect) 부르고, 뗄 때 돌려받은 함수를 부른다.
    * 만들기(create)는 바깥을 건드리지 않는다. 그래서 만들고 버린 기계(React StrictMode)는 새지 않는다.
    * 돌려받은 함수는 여러 번 불러도 한 번만 돈다. destroy 는 남은 연결을 모두 끊는다. 계약 변경(0.2 3단계 검토 반영)
+   * 명세가 createMachine 에 mount: true 를 주면 connect 가 사건 { type: "$mount" } 를 한 번 보낸다(붙은 뒤에 할 일: 처음 change 알림, 타이머 시작).
+   * $mount 는 $ 사건이라 제어 관문을 지나지 않는다. 계약 변경(0.2 7단계 input — OtpInput·TagInput·FileUpload)
    */
   connect(): () => void;
   destroy(): void;
@@ -340,17 +385,26 @@ export type Finder =
   /** 문서 어디서든 attr 값이 뿌리의 id 와 같은 요소(data-cherrie-open="id") */
   | { opener: string }
   /** 문서 어디서든 href="#id" 의 id 가 linkTo 부위(모음이면 모두)의 id 인 링크(건너뛰기 링크). 계약 변경(0.2 7단계 묶음 D 후속, Frame) */
-  | { linkTo: string };
+  | { linkTo: string }
+  /** 뿌리(자신 포함)에서 가장 가까운, 이 선택자(태그·속성 조건만)에 맞는 조상. 계약 변경(0.2 7단계 input) */
+  | { closest: string };
 
 /** 만들어 넣는 요소의 자리: near 부위(에서 up 단계 위의 요소)를 기준으로 */
 export interface Placement {
   near: string;
   up?: number;
   where: "append" | "prepend" | "before" | "after";
+  /** 기준 요소에서 이 선택자(태그·속성 조건만)에 맞는 가장 가까운 조상(자신 포함)으로 옮긴다. 없으면 이 자리는 없다. 계약 변경(0.2 7단계 input) */
+  closest?: string;
 }
 
 export interface GenerateSpec extends Placement {
   tag: string;
+  /**
+   * 이 모음 부위의 항목마다 하나씩 만든다(폼 검사의 칸마다 오류 상자). near 가 each 와 같으면 그 항목이 기준이다.
+   * props(부위, 항목 열쇠)가 null 이면 그 항목의 요소는 없다. 바닐라만 그린다. 계약 변경(0.2 7단계 input)
+   */
+  each?: string;
   /** near 부위가 없을 때 차례로 볼 자리(예: 제목이 없는 서랍의 돌아가기 단추 → 머리 → 상자). 계약 변경(0.2 3단계 검토 반영) */
   fallback?: Placement[];
 }
@@ -360,13 +414,13 @@ export interface ReadSpec {
   /** 어느 부위에서 읽나(기본 root). 모음 항목의 read 에서는 항목 자신 */
   part?: string;
   attr?: string;
-  /** DOM 프로퍼티(disabled, readOnly, value) */
+  /** DOM 프로퍼티(disabled, readOnly, value). 점 경로(validity.valueMissing)도 된다(계약 변경 0.2 7단계 input) */
   prop?: string;
   /** 글자 내용(앞뒤 공백 뺌) */
   text?: true;
   /** 가장 가까운 조상 태그에서 읽기(option 의 optgroup label) */
   ancestor?: string;
-  /** 안쪽의 처음 맞는 요소에서 읽기(단추 안 아이콘의 data-icon, 나무 항목의 이름표). ancestor 다음에 본다. 계약 변경(0.2 7단계 list-b) */
+  /** 안쪽의 처음 맞는 요소에서 읽기(단추 안 아이콘의 data-icon, 나무 항목의 이름표, 파일 올리기 행의 이름 span). ancestor 다음에 본다. 계약 변경(0.2 7단계 list-b) */
   descendant?: string;
   /** 그 선택자에 맞는 조상의 수(자신 제외). 나무 항목의 깊이. 있으면 다른 칸을 보지 않는다. 계약 변경(0.2 7단계) */
   depth?: string;
@@ -406,6 +460,13 @@ export interface PartSpec {
   generate?: GenerateSpec;
   /** many 부위의 항목마다 읽을 필드 */
   read?: Record<string, ReadSpec>;
+  /**
+   * many 부위를 이벤트 처리 직전에 다시 읽어 EventInfo.items 로 넘긴다(폼 검사가 제출 순간의 validity 를 볼 때).
+   * 브라우저 상태(validity)는 속성 변화로 알 수 없어 지켜볼 수 없다. 계약 변경(0.2 7단계 input)
+   * true 면 모든 사건에서 항목 전부를 읽는다. 객체면 full 에 든 사건만 전부 읽고, 그 밖의 사건은 대상이 든 항목과
+   * group 필드(read 의 이름) 값이 같은 항목만 읽는다(입력마다 모든 칸을 읽지 않는다). 대상이 항목 밖이면 빈 목록이다
+   */
+  live?: boolean | { full: EventName[]; group?: string };
 }
 
 /**
@@ -413,21 +474,24 @@ export interface PartSpec {
  * 상태 모양은 부품마다 다르므로, 연결 층이 부품 이름 없이 값을 읽고 바꾸도록 코어가 읽기·바꾸기를 함께 낸다.
  */
 export interface ControlSpec<S = any> {
-  /** 값의 꼴. 생성기가 타입을 쓸 때 읽는다(boolean → open: boolean, string → value: string | null, number → page: number,
-   *  string[] → readonly string[]). 동작에는 쓰지 않는다. 계약 변경(0.2 7단계): number(nav, Pagination page·Stepper step), string[](list) */
+  /**
+   * 값의 꼴. 생성기가 타입을 쓸 때 읽는다(boolean → open: boolean, string → value: string | null, number → value: number | null,
+   * string[] → value: readonly string[] | null. 받는 값은 null 도 된다). 동작에는 쓰지 않는다
+   */
   type?: "boolean" | "string" | "number" | "string[]";
   /**
-   * 알리는 값(on<이름>Change 의 인자)이 null 일 수 있다(고른 것 없음. List·TreeList value). 생성기가 타입을 쓸 때만 읽는다.
-   * 없으면 코어의 꼴 그대로다(Combobox value 는 고른 것이 없으면 "" 라 null 이 아니다)
+   * 알리는 값(on<이름>Change 의 인자)이 null 일 수 있다(고른 것 없음: List·TreeList value, 빈칸: NumberInput value). 생성기가 타입을 쓸 때만 읽는다.
+   * 없으면 코어의 꼴 그대로다(Combobox value 는 고른 것이 없으면 "" 라 null 이 아니다. Slider value 는 늘 수다)
    */
   nullable?: boolean;
-  /** 지금 상태에서 그 값. normalize 를 거친 꼴로 돌려준다(같은 값이면 === 로 같다) */
+  /** 지금 상태에서 그 값. normalize 를 거친 꼴로 돌려준다. 연결 층은 values.js 의 sameValue 로 견준다(배열은 칸마다, 그 밖은 Object.is) */
   get(state: S): unknown;
   /** 그 값으로 바꾸는 사건. value 는 normalize 를 거친 값이다 */
   set(value: any): MachineEvent;
   /**
    * 바깥에서 받은 값을 코어의 꼴로(Combobox value: null·undefined → "", 숫자 → 문자열. open: 참·거짓).
-   * 연결 층은 제어 값을 견줄 때 normalize(prop) 와 get(state) 를 === 로 견준다. 없으면 그대로다
+   * 연결 층은 제어 값을 견줄 때 normalize(prop) 와 get(state) 를 sameValue(dom/instance.js: 배열은 칸마다, 그 밖은 Object.is)로 견준다.
+   * 같은 값의 $control 은 같은 상태를 돌려줘야 한다(아니면 그릴 때마다 다시 맞춘다). 없으면 그대로다
    */
   normalize?(value: unknown): unknown;
   /**

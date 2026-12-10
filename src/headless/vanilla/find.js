@@ -58,6 +58,9 @@ export function findPart(root, name, spec, scope, claimedByInner, partEls) {
     } else if ("labels" in f) {
       // 이름표: within 부위(폼 조작부)의 <label for>·감싼 label. 연결 층이 아니라 브라우저가 이어 준 것을 그대로 쓴다
       hits = box && "labels" in box && box.labels ? [.../** @type {any} */ (box).labels] : [];
+    } else if ("closest" in f) {
+      const el = root.closest(f.closest);
+      hits = el ? [el] : [];
       scoped = false;
     } else if ("opener" in f) {
       hits = root.id ? [...root.ownerDocument.querySelectorAll(`[${f.opener}="${esc(root.id)}"]`)] : [];
@@ -109,7 +112,8 @@ export function readValue(rs, el, partEl) {
   if (rs.text) v = (node.textContent || "").trim();
   // 자식 요소 수. 줄 꺾을 자리(<wbr>)는 내용이 아니다(목차가 넣는다)
   else if (rs.elements) v = [...node.children].filter(c => c.localName !== "wbr").length;
-  else if (rs.prop) v = /** @type {any} */ (node)[rs.prop];
+  // 점 경로(validity.valueMissing)는 차례로 따라간다. 계약 변경(0.2 7단계 input)
+  else if (rs.prop) v = rs.prop.split(".").reduce((o, k) => (o == null ? o : o[k]), /** @type {any} */ (node));
   else if (rs.attr) {
     if (rs.present) v = node.hasAttribute(rs.attr);
     else if (rs.equals !== undefined) v = node.getAttribute(rs.attr) === rs.equals;
@@ -124,7 +128,7 @@ export function readValue(rs, el, partEl) {
 export function watchedAttrs(rs, out = new Set()) {
   if (rs.any) rs.any.forEach(r => watchedAttrs(r, out));
   if (rs.attr) out.add(rs.attr);
-  if (rs.prop) out.add(rs.prop.toLowerCase());
+  if (rs.prop) out.add(rs.prop.split(".")[0].toLowerCase());
   return out;
 }
 

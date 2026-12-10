@@ -4,10 +4,10 @@
    목록 상자는 popover(manual)로 최상위 층에 뜨고 뿌리에 anchor 로 붙는다. 초점은 늘 입력 칸에 있고, 강조는 aria-activedescendant 다.
    이동·그리기는 목록 상자 공용(listbox.js)을 쓴다. 옛 src/js/multi-select.js 와 같은 걸음으로 움직인다. */
 
-import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN } from "./machine.js";
+import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN, composing } from "./machine.js";
 import { filterOptions } from "./text.js";
 import { navigate, listboxNodes } from "./listbox.js";
-import { intern, normalizeList, askedOr } from "./values.js";
+import { sameValue, normalizeList, askedOr } from "./values.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
@@ -33,12 +33,12 @@ const INNER = ["input", "clear", "toggle", "tag-remove", "listbox"];
 /** 입력 칸의 틀이 없을 때의 자리: 입력 칸 바로 뒤 */
 const INPUT_SIDE = [{ near: "input", where: "after" }];
 
-/** 고른 값 목록. 같은 내용이면 같은 배열을 돌려준다(제어 값은 === 로 견준다) */
-const valuesOf = picked => intern(picked.map(o => String(o.value)));
+/** 고른 값 목록(제어 값은 values.js 의 sameValue 로 칸마다 견준다) @param {Array<{ value: unknown }>} picked @returns {string[]} */
+const valuesOf = picked => picked.map(o => String(o.value));
 /** 제어 value: 부모가 준 값(asked)과 뜻이 같으면 그 값 그대로(차례·없는 값 때문에 되울리지 않는다) */
 const controlledValue = s => askedOr(valuesOf(s.picked), s.asked || null, asked => {
   const seen = new Set();
-  return intern(asked.filter(v => !seen.has(v) && !!seen.add(v) && s.options.some(o => String(o.value) === v)));
+  return asked.filter(v => !seen.has(v) && !!seen.add(v) && s.options.some((/** @type {{ value: unknown }} */ o) => String(o.value) === v));
 });
 
 /**
@@ -306,7 +306,7 @@ export function createMultiSelect(init) {
         const next = setValue(s, e.value, fx, !!e.quiet);
         // 부모가 정한 값이면 받아 둔다(controlledValue 가 견준다). 앱 API 로 바꾼 값은 부모 값이 아니다
         const asked = e.asked ? normalizeList(e.value) : null;
-        return (next.asked || null) === asked ? next : { ...next, asked };
+        return sameValue(next.asked || null, asked) ? next : { ...next, asked };
       }
       case "set-options": {
         const next = { ...s, options: /** @type {any[]} */ (e.list || []).map(toOption) };
@@ -366,8 +366,7 @@ export function createMultiSelect(init) {
         }, {
           input: (ev, info) => send({ type: "input", value: info.value }),
           keydown: ev => {
-            const composing = !!ev.isComposing || /** @type {any} */ (ev).keyCode === 229;
-            if (inactive(s) || composing) return;
+            if (inactive(s) || composing(ev)) return;
             const k = ev.key;
             const rows = v.rows;
             const handled = k === "ArrowDown" || k === "ArrowUp" ||
@@ -377,7 +376,7 @@ export function createMultiSelect(init) {
               (k === "Backspace" && s.inputValue === "" && s.picked.length > 0);
             if (handled) ev.preventDefault();
             if (k === "Escape" && s.open) ev.stopPropagation();
-            send({ type: "key", key: k, composing });
+            send({ type: "key", key: k, composing: composing(ev) });
           },
           click: () => send({ type: "input-click" })
         });

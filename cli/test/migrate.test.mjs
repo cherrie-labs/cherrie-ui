@@ -165,6 +165,22 @@ describe("층과 전역 이름", () => {
   });
 });
 
+describe("0.2 에서 뺀 접두 없는 옛 이벤트 이름", () => {
+  const real = compileRules(JSON.parse(fs.readFileSync(DEFAULT_RULES, "utf8")));
+  const conv = (s) => convert(s, real);
+  it("접두를 붙인다", () => {
+    const r = conv('el.addEventListener("time-input:change", f); on("datetime-input:change"); x.on(\'date-range-input:change\')');
+    assert.equal(r.text, 'el.addEventListener("cherrie-time-input:change", f); on("cherrie-datetime-input:change"); x.on(\'cherrie-date-range-input:change\')');
+    assert.equal(r.counts.get("event"), 3);
+  });
+  it("이미 접두가 있거나 더 긴 이름은 그대로", () => {
+    for (const s of ["cherrie-time-input:change", "cherrie-datetime-input:change", "my-time-input:change", "time-input:changed", "a:time-input:change"]) {
+      assert.equal(conv(s).text, s, s);
+    }
+  });
+  it("옛 ui- 접두는 한 번만 바뀐다", () => assert.equal(conv('"ui-time-input:change"').text, '"cherrie-time-input:change"'));
+});
+
 describe("두 번 돌려도 같다", () => {
   const SAMPLE = '<link rel="stylesheet" href="armatura.css"><div class="ui-dialog ui-btn--lg" data-ui="dialog" data-ui-open>'
     + "<style>@layer armatura, product; .ui-dialog { color: var(--text); gap: var(--text-2); --_h: 1px; }"

@@ -81,8 +81,8 @@ function sharedFile() {
   return `${HEAD('src/design/icons.js')}import { h, Text } from "vue";
 import { iconInner, iconWeight } from "../design/icons.js";
 
-/** 클래스 이름 잇기(빈 값은 뺀다) */
-export const cx = (...list) => list.filter(Boolean).join(" ") || undefined;
+/** 클래스 이름 잇기(빈 값과 겹친 이름은 뺀다. 두 부품의 부위를 as 로 한 요소에 겹치면 같은 클래스가 두 번 온다) */
+export const cx = (...list) => [...new Set(list.filter(Boolean).join(" ").split(/\\s+/).filter(Boolean))].join(" ") || undefined;
 
 /** 아이콘 하나. 바닐라 아이콘 런타임이 만드는 svg 와 같은 꼴이다. extra 는 svg 에 더하는 속성(class 는 합친다) */
 export function icon(name, weight, extra) {

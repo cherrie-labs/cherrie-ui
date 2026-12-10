@@ -75,8 +75,8 @@ function sharedFile() {
   return `${HEAD('src/design/icons.js')}import * as React from "react";
 import { iconInner, iconWeight } from "../design/icons.js";
 
-/** 클래스 이름 잇기(빈 값은 뺀다) */
-export const cx = (...list) => list.filter(Boolean).join(" ") || undefined;
+/** 클래스 이름 잇기(빈 값과 겹친 이름은 뺀다. 두 부품의 부위를 as 로 한 요소에 겹치면 같은 클래스가 두 번 온다) */
+export const cx = (...list) => [...new Set(list.filter(Boolean).join(" ").split(/\\s+/).filter(Boolean))].join(" ") || undefined;
 
 /** 같은 그림이면 같은 { __html } 객체. React 는 이 prop 의 객체가 바뀌면 innerHTML 을 다시 써서(글자가 같아도) 아이콘을 다시 그린다 */
 const HTML = new Map();
@@ -111,11 +111,13 @@ function dtsFile(models) {
     // 변형 이름이 네이티브 속성과 겹치면(select 의 size) 네이티브 쪽을 뺀다(추가 규칙: 크기는 늘 size, 겹치면 타입에서 Omit)
     const base = `React.ComponentPropsWithoutRef<${q(p.tag)}>`;
     const own = p.variants.length ? `Omit<${base}, ${p.variants.map(v => q(v.prop)).join(' | ')}>` : base;
-    return `React.ForwardRefExoticComponent<${own} & { ${extra} } & React.RefAttributes<HTMLElementTagNameMap[${q(p.tag)}]>>`;
+    // svg 부위(아이콘 자리)의 요소는 SVG 쪽 표에 있다
+    const tagMap = p.tag === 'svg' ? 'SVGElementTagNameMap' : 'HTMLElementTagNameMap';
+    return `React.ForwardRefExoticComponent<${own} & { ${extra} } & React.RefAttributes<${tagMap}[${q(p.tag)}]>>`;
   };
   /** 제어 값의 타입(코어 ControlSpec.type). 받는 값은 null 도 된다(값 없음), 알리는 값은 코어의 꼴이다 */
-  const ctlType = t => (t === 'boolean' || t === 'string' || t === 'number' ? t : t === 'string[]' ? 'readonly string[]' : 'unknown');
-  const ctlIn = t => (t === 'string' ? 'string | null' : t === 'string[]' ? 'readonly string[] | null' : ctlType(t));
+  const ctlType = t => (t === 'boolean' ? 'boolean' : t === 'string' ? 'string' : t === 'number' ? 'number' : t === 'string[]' ? 'readonly string[]' : 'unknown');
+  const ctlIn = t => (t === 'string' ? 'string | null' : t === 'number' ? 'number | null' : t === 'string[]' ? 'readonly string[] | null' : ctlType(t));
   const comp = m => {
     if (m.static) return staticReactDts(m);
     const own = [
@@ -147,6 +149,8 @@ export interface ProviderProps<Api = Record<string, (...args: unknown[]) => unkn
   ids?: Record<string, string>;
   /** 명령형 API(open, close, setOptions …)를 받는 ref */
   apiRef?: React.Ref<Api | null>;
+  /** 처음 항목({ 부위: 항목[] }). 코어가 목록을 그리는 부위(Upload 의 처음 행)에 마크업 대신 준다 */
+  defaultItems?: Record<string, Array<Record<string, unknown>>>;
   /** 받는 값은 사건마다 다르다(사건의 detail 과 DOM 사건). 어떤 꼴의 처리 함수도 받는다 */
   [event: \`on\${string}\`]: ((...args: never[]) => void) | undefined;
 }

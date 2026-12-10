@@ -13,6 +13,7 @@ import { pressedWeight } from '../../../src/design/pressed-icons.js';
 import { Tabs, Accordion, Stepper, Pagination } from '../../../src/react/index.js';
 import { Sidebar, MobileNav, MobileMenu, TopNav, ScrollArea } from '../../../src/react/index.js';
 import { TableOfContents as Toc } from '../../../src/react/index.js';
+import { inputDemos } from './input/index.jsx';
 
 const { useState, useRef, useEffect } = React;
 
@@ -1459,3 +1460,5 @@ demos.Toolbar = ToolbarDemo;
 Object.assign(demos, { Tabs: TabsDemo, Accordion: AccordionDemo, Stepper: StepperDemo, Pagination: PaginationDemo });
 Object.assign(demos, { SidebarNav: SidebarNavDemo, MobileNav: MobileNavDemo, TopNav: TopNavDemo, ScrollArea: ScrollAreaDemo });
 Object.assign(demos, { TableOfContents: TocDemo });
+// 입력 부품 묶음(0.2 7단계 input)의 쪽. tools/react/pages/input/<부품>.jsx
+Object.assign(demos, inputDemos);

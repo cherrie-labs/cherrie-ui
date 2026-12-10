@@ -62,6 +62,8 @@ export function compileRules(data) {
       new RegExp(`(?<=layer )${layerFrom}(?![${W}-]|\\.[a-z])`, "g"),
       new RegExp(`(?<=layer\\()${layerFrom}(?=\\))`, "g"),
     ],
+    // 접두 없는 옛 change 이벤트 이름(rules.json event). 앞이 글자·-·: 면 다른 이름의 일부라 건드리지 않는다
+    eventRes: (data.event?.rename ?? []).map(r => [new RegExp(`(?<![${W}:-])${esc(r.from)}(?![${W}-])`, "g"), r.to]),
     // 사건 이름(0.2 7단계): 목록의 cherrie-<옛>:<사건>·ui-<옛>:<사건> 만 cherrie-<새>:<사건> 으로. 선택자의 :hover 등은 목록에 없어 그대로다
     eventNames: new Map(Object.entries((data.event && data.event.names) || {})),
     eventRe: data.event && Object.keys(data.event.names || {}).length
@@ -217,5 +219,6 @@ export function convert(text, rules, { prefixAll = false } = {}) {
   out = sub(rules.anchorRe, rules.anchorTo, "cssVar", out);
   for (const rx of rules.layerRes) out = sub(rx, rules.layerTo, "layer", out);
   for (const rx of rules.globalRes) out = sub(rx, rules.globalTo, "global", out);
+  for (const [rx, to] of rules.eventRes) out = sub(rx, to, "event", out);
   return { text: out, counts, unlisted, notes };
 }

@@ -86,6 +86,11 @@ class Rules:
             rc(r"(?<=layer\()" + frm + r"(?=\))"),
         ]
         self.state = state_rules.StateRules(data["state"]) if "state" in data else None
+        # 접두 없는 옛 change 이벤트 이름(rules.json event). 앞이 글자·-·: 면 다른 이름의 일부라 건드리지 않는다
+        self.event_res = [
+            (rc(r"(?<![\w:-])" + re.escape(r["from"]) + r"(?![\w-])"), r["to"])
+            for r in data.get("event", {}).get("rename", [])
+        ]
         # 사건 이름(0.2 7단계): 목록의 cherrie-<옛>:<사건>·ui-<옛>:<사건> 만 cherrie-<새>:<사건> 으로. 선택자의 :hover 등은 목록에 없어 그대로다
         ev = data.get("event", {}).get("names", {})
         self.event_names = dict(ev)
@@ -239,6 +244,8 @@ def convert(text, rules, prefix_all=False):
         out = sub(rx, rules.layer_to, "layer", out)
     for rx in rules.global_res:
         out = sub(rx, rules.global_to, "global", out)
+    for rx, to in rules.event_res:
+        out = sub(rx, to, "event", out)
     if rules.state:
         out, state_counts = state_rules.convert_states(out, rules.state)
         counts.update(state_counts)

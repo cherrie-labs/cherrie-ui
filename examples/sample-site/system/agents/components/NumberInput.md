@@ -294,13 +294,15 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add NumberI
 | 키 | 동작 |
 | --- | --- |
 | ↑ · ↓ · Shift+↑ · Shift+↓ · PageUp · PageDown · Home · End | ↑·↓는 한 간격, Shift+↑·↓는 열 간격, PageUp·PageDown은 `data-page-step`, Home·End는 최소·최대다. |
+| Enter | React·Vue 제어 값 `value`: 치는 동안의 값은 초안이라 요청하지 않고, 확정(Enter·칸 떠남)과 단추·키에서 `onValueChange`를 부른다. |
 
 이 부품 CSS가 읽는 색 토큰끼리의 쌍 15개를 두 테마에서 쟀다(원본 `scripts/check_contrast.py`와 같은 식). 기준 미달 0쌍. 여유가 가장 적은 쌍은 `text-3` / `surface-hover`(밝음 5.12:1 · 어두움 4.93:1, 기준 4.5:1)이다.
 
 ## 행동
 
 - ↑·↓는 한 간격, Shift+↑·↓는 열 간격, PageUp·PageDown은 `data-page-step`, Home·End는 최소·최대다. 단추는 누르고 있으면 반복한다.
-- 입력 중에는 원값(`25000`), 칸을 떠나면 쉼표(`25,000`)로 보인다. 숫자와 소수점·빼기만 받는다.
+- 입력 중에는 원값(`25000`), 칸을 떠나면 쉼표(`25,000`)로 보인다. 숫자와 소수점·빼기만 받는다(다른 글자는 바로 지워지고, 한글 조합 중에는 조합이 끝난 뒤 지운다).
+- React·Vue 제어 값 `value`: 치는 동안의 값은 초안이라 요청하지 않고, 확정(Enter·칸 떠남)과 단추·키에서 `onValueChange`를 부른다. 부모가 받아들이지 않으면 칸 글자도 승인된 값으로 돌아온다.
 - 오류 문장은 필드 묶음 `cherrie-field`의 맨 끝(도움말 아래)에 붙는다. 범위 밖 값에는 칸의 `setCustomValidity`도 걸려, `data-cherrie="field-validate"` 폼이 제출을 막는다.
 - 단추와 키는 범위 안으로 맞춘다. 직접 친 범위 밖 값은 남겨 두고 오류를 보인다(「1,000원 이상 1,000,000원 이하로 입력해 주세요」, 문구는 `data-range-error`).
 - 칸이 비어 있을 때 처음 누르면 범위에 든 0이 들어간다.
