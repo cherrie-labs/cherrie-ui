@@ -193,7 +193,7 @@
   ]
  },
  "size": {
-  "dist/armatura.min.css": 43037,
+  "dist/armatura.min.css": 43100,
   "dist/armatura.min.js": 120284,
   "dist/parts/tokens.min.css": 4266,
   "dist/parts/css/00-base.min.css": 1415,
@@ -204,7 +204,7 @@
   "dist/parts/css/aspect-ratio.min.css": 353,
   "dist/parts/css/avatar.min.css": 405,
   "dist/parts/css/badge.min.css": 904,
-  "dist/parts/css/banner.min.css": 789,
+  "dist/parts/css/banner.min.css": 791,
   "dist/parts/css/blockquote.min.css": 254,
   "dist/parts/css/bottom-sheet.min.css": 1149,
   "dist/parts/css/breadcrumb.min.css": 496,
@@ -291,7 +291,7 @@
   "dist/parts/css/toggle-button.min.css": 611,
   "dist/parts/css/toggle-group.min.css": 158,
   "dist/parts/css/toolbar.min.css": 325,
-  "dist/parts/css/tooltip.min.css": 521,
+  "dist/parts/css/tooltip.min.css": 531,
   "dist/parts/css/top-nav.min.css": 946,
   "dist/parts/css/tree-list.min.css": 563,
   "dist/parts/css/upload.min.css": 870,

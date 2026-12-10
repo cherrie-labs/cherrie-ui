@@ -389,7 +389,7 @@ export declare const Toast: ((props: ProviderProps & {  }) => React.ReactElement
 export declare const Tooltip: ((props: ProviderProps & { side?: string; align?: string; describedby?: string }) => React.ReactElement) & {
   Anchor: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
   Trigger: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Content: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType; side?: "bottom"; align?: "start" | "end" } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+  Content: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
   useApi(): Record<string, (...args: any[]) => any> | null;
   Headless: any;
 };

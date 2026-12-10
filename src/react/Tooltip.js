@@ -20,9 +20,9 @@ const TooltipTrigger = React.forwardRef(function TooltipTrigger({ className, chi
 });
 TooltipTrigger.displayName = "Tooltip.Trigger";
 
-/** 헤드리스 부위 tip. 놓인 쪽은 클래스 변형(디자인)과 data-side·data-align(헤드리스)이 함께 맡는다 */
-const TooltipContent = React.forwardRef(function TooltipContent({ className, children, side, align, ...props }, ref) {
-  return h(H.Tip, { ...props, ref, className: cx("cherrie-tooltip", {"bottom":"cherrie-tooltip--bottom"}[side], {"start":"cherrie-tooltip--start","end":"cherrie-tooltip--end"}[align], className) }, children);
+/** 헤드리스 부위 tip. 놓인 쪽은 data-side(top·bottom)·data-align(start·center·end)이 정한다. 값은 공급자 prop side·align 으로 준다(헤드리스가 말풍선에 적고 디자인 CSS 가 읽는다) */
+const TooltipContent = React.forwardRef(function TooltipContent({ className, children, ...props }, ref) {
+  return h(H.Tip, { ...props, ref, className: cx("cherrie-tooltip", className) }, children);
 });
 TooltipContent.displayName = "Tooltip.Content";
 

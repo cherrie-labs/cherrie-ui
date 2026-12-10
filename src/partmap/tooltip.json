@@ -30,16 +30,7 @@
         "data-side",
         "data-align"
       ],
-      "variants": {
-        "side": {
-          "bottom": "cherrie-tooltip--bottom"
-        },
-        "align": {
-          "start": "cherrie-tooltip--start",
-          "end": "cherrie-tooltip--end"
-        }
-      },
-      "note": "놓인 쪽은 클래스 변형(디자인)과 data-side·data-align(헤드리스)이 함께 맡는다"
+      "note": "놓인 쪽은 data-side(top·bottom)·data-align(start·center·end)이 정한다. 값은 공급자 prop side·align 으로 준다(헤드리스가 말풍선에 적고 디자인 CSS 가 읽는다)"
     }
   },
   "iconSlots": []

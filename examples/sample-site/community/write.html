@@ -75,7 +75,7 @@ App.boot((data, view) => {
 
   /* 본문 서식 도구 줄. 글자가 없는 단추라 이름은 aria-label 과 툴팁에 둔다. 자주 쓰는 묶음이 앞이고, 좁으면 뒤쪽부터 「더보기」로 접힌다. */
   function fmtBtn(kind, icon, label) {
-    return `<span class="cherrie-tooltip-anchor" data-cherrie="tooltip"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-fmt="${kind}" aria-label="${label}"><i class="cherrie-icon" data-icon="${icon}"></i></button><span class="cherrie-tooltip cherrie-tooltip--bottom" role="tooltip">${label}</span></span>`;
+    return `<span class="cherrie-tooltip-anchor" data-cherrie="tooltip"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-fmt="${kind}" aria-label="${label}"><i class="cherrie-icon" data-icon="${icon}"></i></button><span class="cherrie-tooltip" data-side="bottom" role="tooltip">${label}</span></span>`;
   }
   function toolbarHtml() {
     return `<div class="cherrie-toolbar" data-cherrie="toolbar" role="toolbar" aria-label="본문 서식" aria-controls="f-body"><div class="cherrie-toolbar__items"><div class="cherrie-toolbar__group">${fmtBtn("bold", "text-b", "굵게")}${fmtBtn("italic", "text-italic", "기울임")}</div><hr class="cherrie-toolbar__sep" role="separator" aria-orientation="vertical"><div class="cherrie-toolbar__group">${fmtBtn("list", "list-bullets", "목록")}${fmtBtn("quote", "quotes", "인용")}</div><hr class="cherrie-toolbar__sep" role="separator" aria-orientation="vertical"><div class="cherrie-toolbar__group">${fmtBtn("link", "link-simple", "링크")}${fmtBtn("photo", "image", "사진 올리기")}</div></div></div>`;

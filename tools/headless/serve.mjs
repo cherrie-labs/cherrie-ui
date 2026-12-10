@@ -44,10 +44,8 @@ Object.assign(MARKUP_EDITS, {
   CopyButton: [],
   Tooltip: [
     // 말풍선: 옛 스크립트는 클래스로 찾아 role 을 달았다. 헤드리스는 작성자가 쓴 role="tooltip" 으로 찾는다(ARIA 라 부위 이름표가 아니다)
-    { part: null, from: /(<span class="cherrie-tooltip[^"]*" id="pv-tip\d")/g, to: '$1 role="tooltip"' },
-    // 놓인 쪽: 클래스 변형과 같은 값을 헤드리스 옵션(data-side·data-align)으로도 적는다(Tailwind 사용자가 읽는 값)
-    { part: null, from: /(class="cherrie-tooltip cherrie-tooltip--bottom" id="pv-tip\d")/g, to: '$1 data-side="bottom"' },
-    { part: null, from: /(class="cherrie-tooltip cherrie-tooltip--start" id="pv-tip\d")/g, to: '$1 data-align="start"' }
+    // 놓인 쪽은 미리보기가 이미 data-side·data-align 으로 적는다(디자인 CSS 도 그 값을 읽는다)
+    { part: null, from: /(<span class="cherrie-tooltip"[^>]*? id="pv-tip\d")/g, to: '$1 role="tooltip"' }
   ],
   Banner: [
     { part: null, from: /Cherrie\.banner\.show\(el\)/g, to: 'CherrieHeadless.get(el).show()' }

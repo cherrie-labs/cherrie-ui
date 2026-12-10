@@ -418,13 +418,13 @@ function TooltipDemo() {
           <Tooltip ids={{ tip: 'pv-tip1' }} align="start">
             <Tooltip.Anchor as="span" data-cherrie="tooltip">
               <Tooltip.Trigger className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-flush-start" aria-label="새 프로젝트">{icon('plus')}</Tooltip.Trigger>
-              <Tooltip.Content id="pv-tip1" align="start">새 프로젝트</Tooltip.Content>
+              <Tooltip.Content id="pv-tip1">새 프로젝트</Tooltip.Content>
             </Tooltip.Anchor>
           </Tooltip>
           <Tooltip ids={{ tip: 'pv-tip2' }} side="bottom">
             <Tooltip.Anchor as="span" data-cherrie="tooltip">
               <Tooltip.Trigger className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="검색">{icon('magnifying-glass')}</Tooltip.Trigger>
-              <Tooltip.Content id="pv-tip2" side="bottom">검색 <kbd className="cherrie-kbd">K</kbd></Tooltip.Content>
+              <Tooltip.Content id="pv-tip2">검색 <kbd className="cherrie-kbd">K</kbd></Tooltip.Content>
             </Tooltip.Anchor>
           </Tooltip>
           <Tooltip ids={{ tip: 'pv-tip3' }}>
@@ -440,11 +440,11 @@ function TooltipDemo() {
         <div className="pv-tips"><div className="cherrie-cluster cherrie-cluster--32">
           <span className="cherrie-tooltip-anchor">
             <button type="button" className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-flush-start" aria-label="새 프로젝트" aria-describedby="tip-new-project">{icon('plus')}</button>
-            <span className="cherrie-tooltip cherrie-tooltip--start" id="tip-new-project" role="tooltip" data-open="">새 프로젝트</span>
+            <span className="cherrie-tooltip" data-align="start" id="tip-new-project" role="tooltip" data-open="">새 프로젝트</span>
           </span>
           <span className="cherrie-tooltip-anchor">
             <button type="button" className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="검색" aria-describedby="tip-search">{icon('magnifying-glass')}</button>
-            <span className="cherrie-tooltip cherrie-tooltip--bottom" id="tip-search" role="tooltip" data-open="">검색 <kbd className="cherrie-kbd">K</kbd></span>
+            <span className="cherrie-tooltip" data-side="bottom" id="tip-search" role="tooltip" data-open="">검색 <kbd className="cherrie-kbd">K</kbd></span>
           </span>
         </div></div>
       </div>

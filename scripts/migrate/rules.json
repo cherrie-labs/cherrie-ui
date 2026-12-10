@@ -1696,6 +1696,10 @@
    {
     "pattern": "alertdialog-cancel",
     "reason": "위험 확인 대화상자에 취소 단추 표시 data-cherrie-part=\"cancel\" 이 없다. alertdialog 의 첫 초점은 data-autofocus → 취소 부위 → 대화상자 자체 순이라, 취소 단추에 이 속성을 달아야 「취소」에 초점이 간다."
+   },
+   {
+    "pattern": "tooltip-side-class",
+    "reason": "말풍선 클래스 변형 cherrie-tooltip--bottom·--start·--end 는 없어졌다. 놓인 쪽은 말풍선에 data-side=\"bottom\", data-align=\"start\"·\"end\" 로 단다(디자인 CSS 가 그 값을 읽는다). React 는 Tooltip 의 side·align prop 이다."
    }
   ],
   "step": {
