@@ -234,8 +234,8 @@ async function compare(component, scenario, o = {}) {
     }
   }
   // 장면 전체에서 본 디자인 클래스 자국이 같아야 한다. 대응표로 설명 못 하는 클래스가 새 쪽에 남거나, 대응표에서 빠져 새 쪽에 없으면 실패다
-  // o.classIgnore: { 자국: 까닭 } — 쪽 구성이 달라 생기는 차이(Vue 증명 쪽에는 정적 「열린 모양」 예가 없다)
-  Object.entries(o.classIgnore || {}).forEach(([c, why]) => {
+  // o.classIgnore: { 자국: 까닭 } — 쪽 구성이 달라 생기는 차이(Vue 증명 쪽에는 정적 「열린 모양」 예가 없다). 쪽 표(PAGES)의 classIgnore 도 같다
+  Object.entries({ ...(urls.classIgnore || {}), ...(o.classIgnore || {}) }).forEach(([c, why]) => {
     if (seen.before.has(c) !== seen.after.has(c)) intended.push({ step: '끝', label: '디자인 클래스 자국', key: 'classes', why: `${c}: ${why}` });
     seen.before.delete(c); seen.after.delete(c);
   });
@@ -309,7 +309,6 @@ function addSecondPalette() {
 
 // 복사 단추의 의도한 캡처 차이: 헤드리스 말풍선은 처음부터 popover 라 자리를 차지하지 않는다. 옛 스크립트는 처음 복사할 때 popover 를 달아,
 // 그 전에는 빈 말풍선이 단추 옆에 2px 를 남겼다(아직 누르지 않은 단추가 있는 표 칸이 2px 넓다)
-const COPY_BUBBLE_POPOVER = { why: '복사 말풍선이 처음부터 popover 라 아직 누르지 않은 단추 옆에 2px 빈칸이 남지 않는다(옛 버릇을 버림). 표의 「쓰임」 열 글자가 2px 왼쪽으로 온다', visible: { 1200: 2195, 390: 2442 } };
 
 // 넘침 목록 상자의 id: 옛 스크립트는 cherrie-overflow-panel-<순번>, 헤드리스는 idFor 로 짓는다(번호가 다르다)
 // 넘침 목록 상자 안 순서: 옛 스크립트는 접힌 항목을 상자 끝에 붙여, 몇 번에 걸쳐 접히면 원본 순서가 깨진다(390px 에서 「…번역,접근성 검토,문서 작성」).
@@ -798,7 +797,7 @@ Object.assign(SCENARIOS, {
     // 클립보드 실패(1초 기다림) 뒤 3초 말풍선이 찍는 때에 따라 한쪽에만 남았다(React 서버 그리기 쪽에서 6159화소)
     ['data-copy 단추 누르기', click('[data-cherrie="copy"][data-copy="--cherrie-border-subtle"]'), { wait: 1200 }],
     ['앞 형제 글자를 복사하는 단추', p => p.click('.pv-row .cherrie-copy-text:nth-child(2) [data-cherrie="copy"]'), { wait: 1200 }],
-    ['말풍선이 사라진다', () => {}, { wait: 3200, shot: true, shotDiffers: COPY_BUBBLE_POPOVER }]
+    ['말풍선이 사라진다', () => {}, { wait: 3200, shot: true }]
   ]
 });
 

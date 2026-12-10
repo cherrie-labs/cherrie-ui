@@ -193,7 +193,7 @@
   ]
  },
  "size": {
-  "dist/armatura.min.css": 43288,
+  "dist/armatura.min.css": 43285,
   "dist/armatura.min.js": 120410,
   "dist/parts/tokens.min.css": 4266,
   "dist/parts/css/00-base.min.css": 1415,
@@ -221,7 +221,7 @@
   "dist/parts/css/command-palette.min.css": 1006,
   "dist/parts/css/container.min.css": 169,
   "dist/parts/css/context-menu.min.css": 319,
-  "dist/parts/css/copy-button.min.css": 496,
+  "dist/parts/css/copy-button.min.css": 505,
   "dist/parts/css/datatable.min.css": 1394,
   "dist/parts/css/date-input.min.css": 265,
   "dist/parts/css/date-range-input.min.css": 707,
