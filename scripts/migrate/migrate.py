@@ -18,6 +18,7 @@
 """
 import argparse
 import json
+import os
 import re
 import sys
 from collections import Counter
@@ -27,7 +28,14 @@ import states as state_rules
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_RULES = HERE / "rules.json"
-SKIP_DIRS = {".git", "node_modules", "vendor", "out", "__pycache__"}
+SKIP_DIRS = {".git", "node_modules", "vendor", "out", "dist", "build", ".next", "coverage", "__pycache__"}
+MAX_BYTES = 2 * 1024 * 1024  # 넘는 파일은 건너뛰고 알린다
+
+
+def rc(pattern, flags=0):
+    """경계(\\w, \\b)를 ASCII 로 정한다. JS 판(cli/migrate-core.mjs)과 같은 답을 내려는 것이다. 한글은 단어 문자가 아니다."""
+    return re.compile(pattern, flags | re.ASCII)
+
 NAME_CHARS = r"A-Za-z0-9_-"
 
 
@@ -40,50 +48,53 @@ class Rules:
         self.class_from, self.class_to = cls["from"], cls["to"]
         self.class_names = set(cls["names"])
         self.class_stems = set(cls["stems"])
+        self.class_preserve = set(cls.get("preserve", []))
         # 이름 끝이 -·_ 면 뒤에 이을 변수 앞까지만 읽은 줄기다. 최대한 길게 읽어 목록과 견준다
-        self.class_re = re.compile(r"(?<![\w-])" + re.escape(self.class_from) + r"([" + NAME_CHARS + r"]*)")
+        self.class_re = rc(r"(?<![\w-])" + re.escape(self.class_from) + r"([" + NAME_CHARS + r"]*)")
         attr = data["attribute"]
         self.attr_from, self.attr_to = attr["from"], attr["to"]
-        self.attr_re = re.compile(r"(?<![\w-])" + re.escape(self.attr_from) + r"(?![A-Za-z0-9_])")
+        self.attr_re = rc(r"(?<![\w-])" + re.escape(self.attr_from) + r"(?![A-Za-z0-9_])")
         var = data["cssVar"]
         self.var_to = var["to"]
+        self.theme_decl_re = rc(r"(?<![\w-])--([A-Za-z0-9_-]+)\s*:")
+        self.theme_open_re = rc(r"@theme\b[^{};]*\{")
         names = sorted(set(var["tokens"]) | set(var["publicVars"]), key=lambda n: (-len(n), n))
         alt = "|".join(re.escape(n) for n in names)
         # 클래스 변형 이름(ui-alert--success 의 success)과 겹치는 토큰 이름은 글 속에서 줄임말로 쓰이므로 맨 꼴은 알림만
         self.modifier_names = {n.split("--", 1)[1] for n in self.class_names | self.class_stems if "--" in n}
         self.modifier_names = {m for m in self.modifier_names if m} | {m.rstrip("-") for m in self.modifier_names if m.endswith("-")}
         # 확실한 자리(var(, @property, JS 의 속성 함수 첫 인자, 선언 앞의 ':')만 바꾼다. 맨 --이름 은 알림만
-        self.var_re = re.compile(
+        self.var_re = rc(
             r"(?P<ctx>var\(\s*|@property\s+|(?:setProperty|getPropertyValue|removeProperty)\(\s*['\"`])--(?P<a>" + alt + r")(?![\w-])"
             r"|(?<![\w-])--(?P<b>" + alt + r")(?![\w-])(?P<decl>\s*:)?")
         stems = sorted(var["stems"], key=lambda n: (-len(n), n))
-        self.stem_re = re.compile(r"(?<![\w-])--(" + "|".join(re.escape(s) for s in stems) + r")(?![A-Za-z0-9_-])")
+        self.stem_re = rc(r"(?<![\w-])--(" + "|".join(re.escape(s) for s in stems) + r")(?![A-Za-z0-9_-])")
         self.note_res = {
-            "정규식 \\bui-": re.compile(r"\\b(?:ui-|data-ui)"),
-            "dataset.ui*": re.compile(r"dataset\.ui(?![a-z0-9_])"),
-            "조립하는 변수 이름": re.compile(r"var\(--\$\{|['\"]--['\"]\s*\+"),
+            "정규식 \\bui-": rc(r"\\b(?:ui-|data-ui)"),
+            "dataset.ui*": rc(r"dataset\.ui(?![a-z0-9_])"),
+            "조립하는 변수 이름": rc(r"var\(--\$\{|['\"]--['\"]\s*\+"),
         }
-        self.anchor_re = re.compile(r"(?<![\w-])" + re.escape(var["anchorNameFrom"]))
+        self.anchor_re = rc(r"(?<![\w-])" + re.escape(var["anchorNameFrom"]))
         self.anchor_to = var["anchorNameTo"]
         lay = data["layer"]
         self.layer_to = lay["to"]
         frm = re.escape(lay["from"])
         self.layer_res = [
-            re.compile(r"(?<=layer )" + frm + r"(?![\w-]|\.[a-z])"),
-            re.compile(r"(?<=layer\()" + frm + r"(?=\))"),
+            rc(r"(?<=layer )" + frm + r"(?![\w-]|\.[a-z])"),
+            rc(r"(?<=layer\()" + frm + r"(?=\))"),
         ]
         self.state = state_rules.StateRules(data["state"]) if "state" in data else None
         glob = data["global"]
         self.global_to = glob["to"]
         g = re.escape(glob["from"])
         self.global_res = [
-            re.compile(r"(?<![\w$-])" + g + r"(?=\\\.|\.[A-Za-z_<\"'`])"),
-            re.compile(r"(?<=window\.)" + g + r"(?![\w-])"),
-            re.compile(r"(?<=globalThis\.)" + g + r"(?![\w-])"),
-            re.compile(r"(?<=typeof )" + g + r"(?![\w-])"),
-            re.compile(r"(?<=const )" + g + r"(?= =)"),
-            re.compile(r"(?<=let )" + g + r"(?= =)"),
-            re.compile(r"(?<== )" + g + r"(?=;)"),
+            rc(r"(?<![\w$-])" + g + r"(?=\\\.|\.[A-Za-z_<\"'`])"),
+            rc(r"(?<=window\.)" + g + r"(?![\w-])"),
+            rc(r"(?<=globalThis\.)" + g + r"(?![\w-])"),
+            rc(r"(?<=typeof )" + g + r"(?![\w-])"),
+            rc(r"(?<=const )" + g + r"(?= =)"),
+            rc(r"(?<=let )" + g + r"(?= =)"),
+            rc(r"(?<== )" + g + r"(?=;)"),
         ]
 
 
@@ -91,7 +102,21 @@ def load_rules(path=DEFAULT_RULES):
     return Rules(json.loads(Path(path).read_text(encoding="utf-8")))
 
 
-PATH_EXT = re.compile(r"\.(?:png|jpe?g|gif|svg|webp|avif|ico|html?|css|m?js|json|md|txt|py|woff2?|map)\b")
+# 파일 이름처럼 보이는 꼴. 이름 바로 뒤에 이 확장자가 오면 경로로 보고 알림만 한다(경계는 ASCII, 한글 조사가 붙어도 같다)
+PATH_EXT = rc(r"\.(?:png|jpe?g|gif|svg|webp|avif|ico|html?|css|scss|sass|less|m?js|cjs|tsx?|jsx|vue|svelte|json|md|txt|py|woff2?|map)\b")
+
+
+def theme_names(text, rules):
+    """같은 글의 Tailwind @theme { } 블록이 선언한 변수 이름(앞의 -- 뺀 것). 사용자 테마라서 Armatura 토큰과 이름이 같아도 바꾸지 않는다"""
+    names = set()
+    for m in rules.theme_open_re.finditer(text):
+        depth, i = 1, m.end()
+        while i < len(text) and depth:
+            depth += {"{": 1, "}": -1}.get(text[i], 0)
+            i += 1
+        names.update(d.group(1) for d in rules.theme_decl_re.finditer(text, m.end(), i))
+    return names
+
 
 
 def convert(text, rules, prefix_all=False):
@@ -110,6 +135,8 @@ def convert(text, rules, prefix_all=False):
     def klass(m):
         rest = m.group(1)
         s, b, e = m.string, m.start(), m.end()
+        if m.group(0) in rules.class_preserve:
+            return m.group(0)  # CSS 표준 키워드(ui-monospace 등)
         if b > 0 and s[b - 1] == "/":
             note("경로 속 이름", m.group(0))
             return m.group(0)
@@ -139,7 +166,13 @@ def convert(text, rules, prefix_all=False):
             return repl(m) if callable(repl) else repl
         return regex.sub(f, s)
 
+    theme = theme_names(text, rules)
+
     def var(m):
+        name = m.group("a") if m.group("ctx") is not None else m.group("b")
+        if name in theme:
+            note("Tailwind @theme 변수(사용자 테마로 보고 건너뜀)", "--" + name)
+            return m.group(0)
         if m.group("ctx") is not None:
             counts["cssVar"] += 1
             return m.group("ctx") + rules.var_to + m.group("a")
@@ -173,16 +206,42 @@ def convert(text, rules, prefix_all=False):
     return out, counts, unknown, notes
 
 
-def iter_files(paths):
+def iter_files(paths, skipped=None):
+    """경로 아래 글 파일을 차례로 낸다. 크기가 MAX_BYTES 를 넘는 파일은 건너뛰고 skipped 목록에 적는다."""
     for p in map(Path, paths):
         if p.is_dir():
             for f in sorted(p.rglob("*")):
                 if f.is_file() and not (SKIP_DIRS & set(f.relative_to(p).parts)):
+                    if f.stat().st_size > MAX_BYTES:
+                        if skipped is not None:
+                            skipped.append(f)
+                        continue
                     yield f
         elif p.is_file():
             yield p
         else:
             print(f"경고: 없는 경로 {p}", file=sys.stderr)
+
+
+def write_all(changes):
+    """모든 대상의 쓰기 권한을 먼저 보고, 각 파일을 같은 폴더의 임시 파일에 쓴 뒤 바꿔 넣는다. 실패하면 어디까지 썼는지 알리고 1."""
+    blocked = [f for f, _ in changes if not os.access(f, os.W_OK) or not os.access(f.parent, os.W_OK)]
+    if blocked:
+        print("cherrie: 쓸 수 없는 파일이 있어 아무것도 쓰지 않았다: " + ", ".join(map(str, blocked[:5])), file=sys.stderr)
+        return False
+    done = []
+    for f, data in changes:
+        tmp = f.with_name(f".{f.name}.cherrie-tmp")
+        try:
+            tmp.write_bytes(data)
+            os.chmod(tmp, f.stat().st_mode & 0o7777)
+            os.replace(tmp, f)
+        except OSError as e:
+            tmp.unlink(missing_ok=True)
+            print(f"cherrie: {f} 을(를) 쓰지 못했다({e.strerror}). 여기까지 썼다({len(done)}개): " + ", ".join(map(str, done)), file=sys.stderr)
+            return False
+        done.append(f)
+    return True
 
 
 def main(argv=None):
@@ -195,10 +254,15 @@ def main(argv=None):
     rules = load_rules(args.rules)
     total, unknown_all, changed = Counter(), Counter(), 0
     notes_all = {}
-    for f in iter_files(args.paths):
+    skipped = []
+    changes = []
+    for f in iter_files(args.paths, skipped):
         try:
-            text = f.read_text(encoding="utf-8")
+            raw = f.read_bytes()
+            text = raw.decode("utf-8")  # BOM(\ufeff)과 줄바꿈(CRLF)을 그대로 둔다
         except (UnicodeDecodeError, OSError):
+            continue
+        if "\0" in text:
             continue
         new, counts, unknown, notes = convert(text, rules, args.prefix_all)
         unknown_all.update(unknown)
@@ -210,17 +274,20 @@ def main(argv=None):
         changed += 1
         total.update(counts)
         print(f"{f}: " + " ".join(f"{k} {v}" for k, v in sorted(counts.items())))
-        if not args.dry_run:
-            f.write_text(new, encoding="utf-8")
+        changes.append((f, new.encode("utf-8")))
     verb = "바뀔" if args.dry_run else "바꾼"
     print(f"{verb} 파일 {changed}개 · " + " · ".join(f"{k} {v}" for k, v in sorted(total.items())))
     left = {k: v for k, v in unknown_all.items() if not args.prefix_all}
     if left:
         print(f"목록에 없어 그대로 둔 ui- 이름 {len(left)}개: " + ", ".join(sorted(left)[:40]))
+    if skipped:
+        print(f"2MB 넘어 건너뛴 파일 {len(skipped)}개: " + ", ".join(map(str, skipped[:5])))
     for kind, items in sorted(notes_all.items()):
         print(f"바꾸지 않고 알림 - {kind} {sum(len(v) for v in items.values())}곳(직접 본다):")
         for what, where in sorted(items.items()):
             print(f"  {what}  {', '.join(where[:3])}" + (f" 외 {len(where) - 3}곳" if len(where) > 3 else ""))
+    if not args.dry_run and changes and not write_all(changes):
+        return 1
     return 0
 
 

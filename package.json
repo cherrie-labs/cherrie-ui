@@ -1,0 +1,64 @@
+{
+  "name": "cherrie",
+  "version": "0.2.0",
+  "description": "Cherrie 디자인 시스템: 토큰과 부품 CSS, 헤드리스 코어, React 부품, 쓰는 부품만 받는 CLI",
+  "type": "module",
+  "license": "MIT",
+  "author": "YJun",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yjun1806/armatura.git"
+  },
+  "homepage": "https://yjun1806.github.io/armatura/",
+  "keywords": ["design-system", "css", "tokens", "headless", "tailwind"],
+  "bin": {
+    "cherrie": "bin/cherrie.mjs"
+  },
+  "exports": {
+    "./headless": {
+      "types": "./dist/headless/index.d.ts",
+      "default": "./dist/headless/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    },
+    "./css": "./dist/armatura.css",
+    "./js": "./dist/armatura.js",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "cli/*.mjs",
+    "scripts/migrate/rules.json",
+    "dist/armatura.css",
+    "dist/armatura.min.css",
+    "dist/armatura.js",
+    "dist/armatura.min.js",
+    "dist/AGENTS.armatura.md",
+    "dist/components.json",
+    "dist/headless/",
+    "dist/react/",
+    "dist/tailwind.css",
+    "examples/sample-site/system/agents/components/",
+    "examples/sample-site/system/agents/templates/",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "react-dom": { "optional": true }
+  },
+  "scripts": {
+    "test": "node --test cli/test/*.test.mjs",
+    "check:package": "node cli/check-package.mjs",
+    "prepublishOnly": "node cli/check-package.mjs --strict && node --test cli/test/*.test.mjs"
+  }
+}
