@@ -94,16 +94,17 @@ TypeScript로 Cherrie를 쓰는 사람이 모든 공개 진입점에서 맞는 �
 | 명령 | 보는 것 | 실패 조건 |
 | --- | --- | --- |
 | `node tools/types/check-package-types.mjs` | `npm pack` 결과를 attw로 node10·node16(ESM)·bundler 해석, publint `--strict` | 문제 하나라도. 진입점에 `types`가 없거나 맨 앞이 아니거나, `typesVersions`가 다른 파일을 가리킬 때. ESM 전용이라 node16(CJS)의 `cjs-resolves-to-esm`만 뺀다 |
-| `node tools/types/check-js.mjs` | `tools/types/tsconfig.check.json`(`allowJs`·`checkJs`·`strict`)으로 `src/headless`·`src/react`·`src/design`·`src/vue` 전부 | 허용 목록(`checkjs-allow.json`) 밖 파일의 오류가 0이 아닐 때. 목록 안 파일의 수가 목록과 다를 때(늘면 실패, 줄면 `--update`로 낮추라고 실패). 새 파일과 옮긴 파일은 목록에 없으므로 오류 0이어야 한다 |
+| `node tools/types/check-js.mjs` | `tools/types/tsconfig.check.json`(`allowJs`·`checkJs`·`strict`)으로 `src/headless`·`src/react`·`src/design`·`src/vue` 전부 | 기준선(`checkjs-allow.json`, 파일별 오류 수) 밖 파일의 오류가 0이 아닐 때. 기준선 안 파일의 수가 늘었을 때. 줄면 통과하고 `--update`로 기준선을 낮추라고 알린다. 새 파일과 옮긴 파일은 기준선에 없으므로 오류 0이어야 한다. 부분별(코어·DOM·연결 층·생성 부품) 합계도 출력한다 |
 | `node tools/types/check-dts.mjs` | 손 d.ts(`src/headless/core/index.d.ts`, `src/headless/react/index.d.ts`)와 생성 d.ts(`src/react/index.d.ts`)를 구현 JS에서 뽑은 선언과 대조. 내보낸 이름, 함수 여부, 인자 수, 구현 타입이 d.ts 타입에 대입되는지 | 어긋남이 `dts-allow.json`에 없을 때. 목록의 어긋남이 풀렸는데 목록에 남아 있을 때 |
+| `node tools/types/check-decl.mjs` | `tsconfig.decl.json`(`allowJs`·`emitDeclarationOnly`)으로 JSDoc에서 선언을 뽑아 `.build/decl`에 내고, 공개 d.ts의 내보낸 값마다 「같음」(any 없고 서로 대입됨)·「생성 any」·「다름」으로 견준다. 생성 선언 파일별 `any` 수를 `decl-any-baseline.json`과 견준다 | 생성 선언의 `any`가 파일별로 늘었을 때, 기준선에 없는 파일에 `any`가 있을 때. 줄면 통과하고 `--update`로 낮추라고 알린다. 견줌 판정은 실패로 치지 않는다 |
 | `node tools/types/check-any.mjs` | 소비자에게 닿는 cherrie d.ts의 명시 `any`와 해석 실패 | `any-baseline.json`에 없는 새 자리, 사라졌는데 남은 자리(`--update`로 뺀다), 해석 실패 하나라도 |
 | `node tools/types/check-consumer.mjs` | `npm pack` 결과를 임시 소비자에 깔고 `tools/types/consumer/`의 대표 코드를 TypeScript 5.0·5.4·5.9·최신(7.0) × `bundler`·`node16`·`nodenext` × `@types/react` 18·19로 검사. `strict`·`exactOptionalPropertyTypes`·`noUncheckedIndexedAccess`·`skipLibCheck: false`, 5.6 이상은 `noUncheckedSideEffectImports`. `App.vue`는 vue-tsc | 한 경우라도 오류. 대표 코드의 `@ts-expect-error` 반례가 막히지 않으면(타입이 `any`로 샜으면) 그것도 오류다. 알려진 빈틈(`consumer-gaps.json`)은 실패해야 하고, 통과하면 목록에서 빼라고 실패한다 |
-| `node tools/types/check-lists.mjs --base origin/<base>` | 예외 목록 넷(`checkjs-allow.json`·`any-baseline.json`·`dts-allow.json`·`consumer-gaps.json`)을 base 브랜치의 것과 견줌 | 새 항목이 생기거나 수가 늘었을 때. 목록을 손으로 늘려 게이트를 넘을 수 없다 |
+| `node tools/types/check-lists.mjs --base origin/<base>` | 예외 목록 다섯(`checkjs-allow.json`·`decl-any-baseline.json`·`any-baseline.json`·`dts-allow.json`·`consumer-gaps.json`)을 base 브랜치의 것과 견줌 | 새 항목이 생기거나 수가 늘었을 때. 목록을 손으로 늘려 게이트를 넘을 수 없다 |
 
-예외 목록 넷은 줄어들기만 한다. 고친 뒤 목록을 낮추는 순서는 다음과 같다.
+예외 목록 다섯은 줄어들기만 한다. 공개 d.ts를 생성 선언으로 바꾸는 시점은 `check-decl.mjs`의 그 파일 판정이 모두 「같음」이고 생성 선언의 `any`가 0일 때다. 고친 뒤 목록을 낮추는 순서는 다음과 같다.
 
-1. 고친 파일이 든 검사를 돌린다. 확인: 「줄었다」「사라졌다」「더는 어긋나지 않는다」로 실패한다.
-2. checkJs 목록은 `node tools/types/check-js.mjs --update`로 낮춘다. 확인: `checkjs-allow.json`의 수가 줄거나 항목이 빠진다.
+1. 고친 파일이 든 검사를 돌린다. 확인: checkJs·생성 선언은 「줄었다」 알림을 내고 통과한다. any 기준·d.ts 대조·소비자 시험은 「사라졌다」「더는 어긋나지 않는다」로 실패한다.
+2. checkJs 기준선은 `node tools/types/check-js.mjs --update`로, 생성 선언 기준선은 `node tools/types/check-decl.mjs --update`로 낮춘다. 확인: `checkjs-allow.json`·`decl-any-baseline.json`의 수가 줄거나 항목이 빠진다. 옮기기 PR은 이 단계를 그 PR 안에서 한다.
 3. any 기준은 `node tools/types/check-any.mjs --update`로 낮춘다. 확인: `any-baseline.json`의 자리가 빠진다.
 4. `dts-allow.json`·`consumer-gaps.json`은 손으로 항목을 지운다. 확인: 같은 검사를 다시 돌려 통과한다.
 
@@ -112,4 +113,4 @@ TypeScript로 Cherrie를 쓰는 사람이 모든 공개 진입점에서 맞는 �
 - 진입점 d.ts를 고치면 `check-dts.mjs`와 `check-consumer.mjs`를 함께 돈다. `cherrie/headless`의 `index.js`에 내보내기를 더하면 `index.d.ts`에도 한 줄을 더한다. 더하지 않으면 `check-dts.mjs`가 「구현이 내보내는데 d.ts에 없다」로 실패한다.
 - 생성물(`src/react/*.js`·`src/vue/*.js`)의 checkJs 오류는 생성기(`scripts/gen/`)를 고쳐 줄인다. 생성물을 직접 고치면 `test-built-fresh`가 실패한다.
 - 결과 파일은 `tools/types/.build/`에 쌓이고 저장소에 넣지 않는다.
-- `node tools/types/seed-lists.mjs`는 예외 목록 셋(`checkjs-allow.json`·`any-baseline.json`·`dts-allow.json`)을 지금 코드에서 다시 뽑는다. 목록을 처음 들이는 PR에서만 쓴다. 다른 PR에서 쓰면 늘어난 목록을 `check-lists.mjs --base`가 막는다. `dts-allow.json`에는 생성 d.ts의 「구현 타입이 맞지 않는다」만 넣고, 이름·인자 수가 어긋나면 넣지 않고 실패한다.
+- `node tools/types/seed-lists.mjs`는 예외 목록 넷(`checkjs-allow.json`·`decl-any-baseline.json`·`any-baseline.json`·`dts-allow.json`)을 지금 코드에서 다시 뽑는다. 목록을 처음 들이는 PR에서만 쓴다. 다른 PR에서 쓰면 늘어난 목록을 `check-lists.mjs --base`가 막는다. `dts-allow.json`에는 생성 d.ts의 「구현 타입이 맞지 않는다」만 넣고, 이름·인자 수가 어긋나면 넣지 않고 실패한다.

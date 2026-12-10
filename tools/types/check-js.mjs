@@ -6,8 +6,8 @@
 //
 // 규칙
 // - 허용 목록에 없는 파일(새 파일, 옮긴 파일 포함)은 오류 0 이어야 한다.
-// - 목록에 있는 파일의 오류 수는 목록의 수와 같아야 한다. 늘면 실패, 줄면 --update 로 목록을 낮추라고 실패한다(톱니).
-// - 목록에 있는데 없어진 파일, 오류가 0 이 된 파일은 목록에서 빼라고 실패한다.
+// - 목록(기준선)에 있는 파일의 오류 수는 늘면 실패한다. 줄면 통과하고 --update 로 기준선을 낮추라고 알린다.
+// - 목록에 있는데 없어진 파일, 오류가 0 이 된 파일도 통과하고 목록에서 빼라고 알린다.
 // - --update 는 수를 낮추거나 항목을 지우기만 한다. 늘어야 하는 파일이 있으면 고치지 않고 실패한다.
 // - 목록 파일을 손으로 늘리는 것은 check-lists.mjs --base 가 막는다.
 import fs from "node:fs";
@@ -113,14 +113,22 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     process.exit(0);
   }
 
+  // 줄어든 것은 실패로 치지 않는다. 기준선을 낮추라고 알리기만 한다(옮기기 PR 이 그 PR 안에서 --update 로 낮춘다)
+  const notice = process.env.GITHUB_ACTIONS ? "::notice::" : "알림: ";
   for (const [file, n] of notes) {
-    errors.push(n === 0
-      ? `${file}: 오류가 0 이 됐거나 파일이 없다. node tools/types/check-js.mjs --update 로 허용 목록에서 뺀다`
-      : `${file}: 오류가 ${allow[file]} → ${n} 으로 줄었다. node tools/types/check-js.mjs --update 로 목록을 낮춘다`);
+    console.log(n === 0
+      ? `${notice}${file}: 오류가 0 이 됐거나 파일이 없다. node tools/types/check-js.mjs --update 로 기준선에서 뺀다`
+      : `${notice}${file}: 오류가 ${allow[file]} → ${n} 으로 줄었다. node tools/types/check-js.mjs --update 로 기준선을 낮춘다`);
   }
 
+  // 부분별 합계(코어·DOM·연결 층·생성 부품·디자인)
+  const part = (f) => (f.startsWith("src/headless/") ? f.split("/").slice(0, 3).join("/") : f.split("/").slice(0, 2).join("/"));
+  const byPart = new Map();
+  for (const [file, n] of m.counts) byPart.set(part(file), (byPart.get(part(file)) ?? 0) + n);
+  console.log(`부분별: ${[...byPart].sort((a, b) => b[1] - a[1]).map(([p, n]) => `${p} ${n}`).join(", ")}`);
+
   const allowed = Object.values(allow).reduce((a, b) => a + b, 0);
-  console.log(`checkJs: 오류 ${m.total}개(허용 목록 ${Object.keys(allow).length}개 파일 ${allowed}개), 목록 밖 파일 오류 0 이어야 함`);
+  console.log(`checkJs: 오류 ${m.total}개(기준선 ${Object.keys(allow).length}개 파일 ${allowed}개). 늘면 실패, 줄면 통과, 기준선 밖 파일은 0 이어야 함`);
   if (errors.length) {
     for (const e of errors) console.error(`실패: ${e}`);
     process.exit(1);

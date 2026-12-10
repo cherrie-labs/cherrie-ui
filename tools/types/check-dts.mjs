@@ -2,7 +2,7 @@
 //
 //   node tools/types/check-dts.mjs
 //
-// 방법: 구현 JS 를 .build/impl 에 옮겨(옆의 d.ts 가 가리지 않게) tsc 로 선언을 뽑고, 그 선언과 손 d.ts 를 한 프로그램에 넣어
+// 방법: decl.mjs 가 tsconfig.decl.json 으로 구현 JSDoc 에서 선언을 뽑고, 그 선언과 손 d.ts 를 한 프로그램에 넣어
 // 진입점마다 다음을 본다.
 //   1. 내보낸 값 이름이 같다(d.ts 에만 있으면 실행 때 undefined, JS 에만 있으면 TypeScript 사용자가 못 쓴다)
 //   2. 함수인지 아닌지가 같다
@@ -12,7 +12,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
-import { BUILD, HERE, ROOT, rel } from "./lib.mjs";
+import { HERE, ROOT, rel } from "./lib.mjs";
+import { declOf, emitDeclarations } from "./decl.mjs";
 
 /** 대조할 짝: 공개 d.ts ↔ 구현. 공개 진입점이 싣는 d.ts 가 모두 들어야 한다(아래에서 확인) */
 export const PAIRS = [
@@ -21,54 +22,12 @@ export const PAIRS = [
   { dts: "src/react/index.d.ts", js: "src/react/index.js" }
 ];
 const ALLOW = path.join(HERE, "dts-allow.json");
-const COPY = ["src/headless", "src/react", "src/design", "src/vue"];
-
 const PATHS = {
   react: [path.join(HERE, "node_modules/@types/react")],
   "react/*": [path.join(HERE, "node_modules/@types/react/*")],
   "react-dom": [path.join(HERE, "node_modules/@types/react-dom")],
   vue: [path.join(HERE, "node_modules/vue")]
 };
-
-function copyImpl(dest) {
-  fs.rmSync(dest, { recursive: true, force: true });
-  for (const dir of COPY) {
-    const walk = (from) => {
-      for (const ent of fs.readdirSync(from, { withFileTypes: true })) {
-        const p = path.join(from, ent.name);
-        if (ent.isDirectory()) { walk(p); continue; }
-        // 구현 옆의 d.ts(index.d.ts ↔ index.js)는 빼야 tsc 가 JS 를 읽는다. 짝 없는 d.ts(contract.d.ts)는 둔다
-        if (ent.name.endsWith(".d.ts") && fs.existsSync(p.replace(/\.d\.ts$/, ".js"))) continue;
-        const to = path.join(dest, path.relative(ROOT, p));
-        fs.mkdirSync(path.dirname(to), { recursive: true });
-        fs.copyFileSync(p, to);
-      }
-    };
-    walk(path.join(ROOT, dir));
-  }
-}
-
-function emitDecl(implRoot, outDir) {
-  fs.rmSync(outDir, { recursive: true, force: true });
-  const program = ts.createProgram({
-    rootNames: PAIRS.map((p) => path.join(implRoot, p.js)),
-    options: {
-      allowJs: true, declaration: true, emitDeclarationOnly: true, outDir, rootDir: implRoot,
-      target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler,
-      lib: ["lib.es2022.d.ts", "lib.dom.d.ts"], skipLibCheck: true, types: [], paths: PATHS
-    }
-  });
-  const res = program.emit();
-  if (res.emitSkipped) throw new Error("선언을 뽑지 못했다");
-  // 짝 없는 d.ts(계약)는 출력에 없으니 같은 자리로 옮긴다
-  for (const f of program.getSourceFiles()) {
-    if (f.fileName.startsWith(implRoot) && f.fileName.endsWith(".d.ts")) {
-      const to = path.join(outDir, path.relative(implRoot, f.fileName));
-      fs.mkdirSync(path.dirname(to), { recursive: true });
-      fs.copyFileSync(f.fileName, to);
-    }
-  }
-}
 
 const isAny = (t) => (t.flags & ts.TypeFlags.Any) !== 0;
 
@@ -92,12 +51,8 @@ function arity(sig) {
 }
 
 export function compare() {
-  const implRoot = path.join(BUILD, "impl");
-  const declRoot = path.join(BUILD, "decl");
-  copyImpl(implRoot);
-  emitDecl(implRoot, declRoot);
-
-  const roots = PAIRS.flatMap((p) => [path.join(ROOT, p.dts), path.join(declRoot, p.js.replace(/\.js$/, ".d.ts"))]);
+  emitDeclarations();
+  const roots = PAIRS.flatMap((p) => [path.join(ROOT, p.dts), declOf(p.js)]);
   const program = ts.createProgram({
     rootNames: roots,
     options: {
@@ -115,7 +70,7 @@ export function compare() {
 
   for (const pair of PAIRS) {
     const handFile = program.getSourceFile(path.join(ROOT, pair.dts));
-    const implFile = program.getSourceFile(path.join(declRoot, pair.js.replace(/\.js$/, ".d.ts")));
+    const implFile = program.getSourceFile(declOf(pair.js));
     const hand = valueExports(checker, handFile);
     const impl = valueExports(checker, implFile);
     for (const [name, t] of impl) {

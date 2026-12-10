@@ -1,9 +1,9 @@
-// 타입 게이트의 예외 목록 넷이 줄어들기만 하는지 본다. 목록을 손으로 늘려 게이트를 넘는 것을 막는다.
+// 타입 게이트의 예외 목록 다섯이 줄어들기만 하는지 본다. 목록을 손으로 늘려 게이트를 넘는 것을 막는다.
 //
 //   node tools/types/check-lists.mjs --base origin/cherrie/0.2
 //
 // 견주는 것(지금 브랜치 ↔ base 의 같은 파일)
-// - checkjs-allow.json: 새 파일 항목이 없고, 파일마다 수가 base 이하
+// - checkjs-allow.json, decl-any-baseline.json: 새 파일 항목이 없고, 파일마다 수가 base 이하
 // - any-baseline.json: 새 자리가 없다
 // - dts-allow.json, consumer-gaps.json: 새 항목이 없다
 // base 에 목록 파일이 없으면(목록을 처음 들이는 변경) 그 목록은 건너뛴다.
@@ -32,7 +32,8 @@ const LISTS = [
   ["checkjs-allow.json", (d) => d.files],
   ["any-baseline.json", (d) => Object.fromEntries(d.paths.map((p) => [p, 1]))],
   ["dts-allow.json", (d) => Object.fromEntries(Object.keys(d.mismatches).map((k) => [k, 1]))],
-  ["consumer-gaps.json", (d) => Object.fromEntries(Object.keys(d.gaps).map((k) => [k, 1]))]
+  ["consumer-gaps.json", (d) => Object.fromEntries(Object.keys(d.gaps).map((k) => [k, 1]))],
+  ["decl-any-baseline.json", (d) => d.files]
 ];
 
 const errors = [];

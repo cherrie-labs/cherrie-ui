@@ -1,4 +1,4 @@
-// 예외 목록 셋(checkjs-allow.json, any-baseline.json, dts-allow.json)을 지금 코드에서 다시 뽑는다.
+// 예외 목록 넷(checkjs-allow.json, any-baseline.json, dts-allow.json, decl-any-baseline.json)을 지금 코드에서 다시 뽑는다.
 //
 //   node tools/types/seed-lists.mjs
 //
@@ -11,6 +11,7 @@ import path from "node:path";
 import { measure } from "./check-js.mjs";
 import { collect } from "./check-any.mjs";
 import { compare } from "./check-dts.mjs";
+import { compareDecl } from "./check-decl.mjs";
 import { HERE } from "./lib.mjs";
 
 const write = (name, doc) => fs.writeFileSync(path.join(HERE, name), JSON.stringify(doc, null, 2) + "\n");
@@ -29,6 +30,13 @@ if (anyNow.diags.length) {
 const anyDoc = read("any-baseline.json");
 write("any-baseline.json", { ...anyDoc, paths: [...anyNow.found.keys()].sort() });
 console.log(`any-baseline.json: ${anyNow.found.size}자리`);
+
+const decl = compareDecl();
+write("decl-any-baseline.json", {
+  "//": "JSDoc 에서 뽑은 선언(.build/decl)의 파일별 any 키워드 수. 늘면 실패, 줄면 check-decl.mjs --update 로 낮춘다. 0 이 되면 공개 d.ts 를 생성 선언으로 바꿀 수 있다",
+  files: Object.fromEntries([...decl.counts].sort(([a], [b]) => a.localeCompare(b)))
+});
+console.log(`decl-any-baseline.json: ${decl.counts.size}개 파일 ${[...decl.counts.values()].reduce((a, b) => a + b, 0)}개`);
 
 const dts = compare();
 const dtsDoc = read("dts-allow.json");

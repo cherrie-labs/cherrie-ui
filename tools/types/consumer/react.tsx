@@ -12,9 +12,9 @@ export function App(): React.ReactElement {
   const overlay = React.useRef<HTMLDialogElement>(null);
   return (
     <CherrieRoot idPrefix="app">
-      <Dialog open={open} onOpenChange={(v: boolean) => setOpen(v)}>
+      <Dialog sheet open={open} onOpenChange={(v: boolean) => setOpen(v)}>
         <Dialog.Trigger className="cherrie-btn">열기</Dialog.Trigger>
-        <Dialog.Overlay ref={overlay} aria-labelledby="t" sheet onClick={(e) => e.currentTarget.close()}>
+        <Dialog.Overlay ref={overlay} aria-labelledby="t" onClick={(e) => e.currentTarget.close()}>
           <Dialog.Content size="lg">
             <Dialog.Header>
               <Dialog.Title id="t">제목</Dialog.Title>

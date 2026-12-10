@@ -28,6 +28,17 @@ export declare const dialog: ComponentSpec;
 export declare const drawer: ComponentSpec;
 export declare const menu: ComponentSpec;
 export declare const combobox: ComponentSpec;
+export declare const multiSelect: ComponentSpec;
+export declare const select: ComponentSpec;
+export declare const contextMenu: ComponentSpec;
+export declare const list: ComponentSpec;
+export declare const rowList: ComponentSpec;
+export declare const treeList: ComponentSpec;
+export declare const toggleButton: ComponentSpec;
+export declare const toggleGroup: ComponentSpec;
+export declare const segmented: ComponentSpec;
+export declare const toolbar: ComponentSpec;
+export declare const commandPalette: ComponentSpec;
 
 /** 바닐라 연결 층이 data-cherrie 값으로 찾는 명세 목록 */
 export declare const specs: ComponentSpec[];

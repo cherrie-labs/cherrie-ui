@@ -52,7 +52,7 @@
 - 패키지에 바닐라 합본 `dist/armatura.js`(와 압축판)를 임시 경로 `cherrie/js`로 낸다. 헤드리스가 아직 시범 3부품뿐이라서이고, 0.2.0 전에 headless로 대체할지 다시 정한다.
 - PR과 push마다 검사하는 `.github/workflows/check.yml`이 생겼다(`docs/maintaining.md` 「PR 검사」).
 - 패키지 `cherrie/headless`·`cherrie/react`가 빌드 없이 `src/`의 ESM과 d.ts를 그대로 싣는다(전에는 아직 없는 `dist/headless/`·`dist/react/`를 가리켰다). 모든 진입점에 `types` 조건이 있고, node10용 `typesVersions`도 같은 파일을 가리킨다. `cherrie/css`·`cherrie/tailwind.css`·`cherrie/js`는 내보내는 값이 없는 타입 자리(`types/side-effect.d.ts`)를 가리켜, `noUncheckedSideEffectImports`가 켜진 TypeScript에서도 `import "cherrie/css"`가 오류가 아니다. `cherrie/headless`의 공개 타입 `src/headless/core/index.d.ts`가 새로 생겼다.
-- 타입 게이트(`tools/types/`)가 생겼다. attw·publint 문제 0, checkJs 오류 허용 목록(지금 100개 파일 1499개, 줄어들기만 한다), 손 d.ts와 구현의 이름·인자 수·타입 대조, 공개 d.ts의 명시 `any` 26자리(늘지 않는다), TypeScript 5.0·5.4·5.9·7.0 × bundler·node16·nodenext × React 18·19 타입의 소비자 시험 24경우를 본다(`docs/maintaining.md` 「타입 게이트」).
+- 타입 게이트(`tools/types/`)가 생겼다. attw·publint 문제 0, checkJs 오류 허용 목록(지금 124개 파일 2082개, 늘면 실패하고 줄면 통과한다), 손 d.ts와 구현의 이름·인자 수·타입 대조, 공개 d.ts의 명시 `any` 11자리(늘지 않는다), JSDoc에서 뽑은 선언과 공개 d.ts의 견줌(생성 선언의 `any` 1794개, 늘지 않는다), TypeScript 5.0·5.4·5.9·7.0 × bundler·node16·nodenext × React 18·19 타입의 소비자 시험 24경우를 본다(`docs/maintaining.md` 「타입 게이트」).
 
 ## 2026-12-09
 
