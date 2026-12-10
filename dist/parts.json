@@ -310,7 +310,7 @@
   "dist/parts/js/chat.min.js": 2360,
   "dist/parts/js/code-block.min.js": 2373,
   "dist/parts/js/combobox.min.js": 1887,
-  "dist/parts/js/command-palette.min.js": 2454,
+  "dist/parts/js/command-palette.min.js": 2558,
   "dist/parts/js/context-menu.min.js": 2046,
   "dist/parts/js/copy-button.min.js": 918,
   "dist/parts/js/datatable.min.js": 7342,

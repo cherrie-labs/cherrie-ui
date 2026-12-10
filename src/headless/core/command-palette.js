@@ -5,7 +5,7 @@
    ↑↓ 는 감아 돌고, Enter·누르기는 실행(하위 단계가 있으면 그 단계로), 빈 칸의 Backspace 는 한 단계 위로.
    실행하면 cherrie-command-palette:run(detail { id, item })을 내고 닫는다. 열고 닫을 때 cherrie-command-palette:open·close.
    자리 글은 검색 칸의 네이티브 placeholder 다. 단계 안에서는 코어가 「… 안에서 검색」으로 바꾸고, 맨 위로 오면 처음 값으로 되돌린다.
-   ⌘K / Ctrl+K: 문서의 keydown 을 듣는다(listen 효과). 팔레트가 여럿이면 붙은 차례로 첫째(data-shortcut="off" 는 뺀다)만 연다·닫는다.
+   ⌘K / Ctrl+K: 문서의 keydown 을 듣는다(listen 효과). 초점이 쪽 안 iframe 에 있으면 그 문서가 넘긴 ⌘K 메시지도 받는다(frames). 팔레트가 여럿이면 붙은 차례로 첫째(data-shortcut="off" 는 뺀다)만 연다·닫는다.
    한 번에 하나만 열린다: 하나가 열리면 열려 있던 다른 팔레트를 닫는다(연결 층이 준 공유 저장소 MachineInit.shared 의 기록으로 서로 안다). */
 
 import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, privateShared, VISUALLY_HIDDEN } from "./machine.js";
@@ -161,7 +161,7 @@ function createCommandPalette(init) {
         return s.status === "closed" ? transition(s, { type: "open" }, fx) : s;
       case "bind":
         if (s.shortcut === "off") return s;
-        fx.push({ type: "listen", id: "shortcut", target: ref("root"), on: "document", events: ["keydown"], key: { key: "k", mod: true }, prevent: true, then: { type: "shortcut" } });
+        fx.push({ type: "listen", id: "shortcut", target: ref("root"), on: "document", events: ["keydown"], key: { key: "k", mod: true }, prevent: true, frames: true, then: { type: "shortcut" } });
         return s;
       case "shortcut": {
         const first = palettes.find(p => !p.off());

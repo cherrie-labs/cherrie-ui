@@ -323,7 +323,20 @@ export function createEffectRunner(io) {
           send(fx.then);
         };
         fx.events.forEach(n => where.addEventListener(n, fn, !!fx.capture));
-        listeners.set(fx.id, () => { fx.events.forEach(n => where.removeEventListener(n, fn, !!fx.capture)); listeners.delete(fx.id); });
+        // frames: 이 문서 안 iframe 이 넘긴 같은 키(armatura:shortcut 메시지, components/standalone.js 가 보낸다)도 받는다
+        const win = doc.defaultView;
+        /** @param {MessageEvent} e */
+        const onMsg = e => {
+          if (!e.data || e.data.type !== "armatura:shortcut" || !fx.key || e.data.key !== fx.key.key) return;
+          if (![...doc.querySelectorAll("iframe")].some(f => f.contentWindow === e.source)) return;
+          send(fx.then);
+        };
+        if (fx.frames && fx.key && win) win.addEventListener("message", onMsg);
+        listeners.set(fx.id, () => {
+          fx.events.forEach(n => where.removeEventListener(n, fn, !!fx.capture));
+          if (fx.frames && fx.key && win) win.removeEventListener("message", onMsg);
+          listeners.delete(fx.id);
+        });
         return;
       }
       case "unlisten": {

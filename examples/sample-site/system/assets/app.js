@@ -450,13 +450,7 @@
     dlg.addEventListener("input", e => { if (e.target === input) Cherrie.commandPalette.setItems(dlg, subset(input.value)); }, true);
     dlg.addEventListener("cherrie-command-palette:open", () => { Cherrie.commandPalette.setItems(dlg, subset(input.value)); });
     dlg.addEventListener("cherrie-command-palette:run", e => { const h = targets[e.detail.id]; if (h) location.href = h; });
-    /* 초점이 쪽 안 iframe(미리보기 문서) 안에 있으면 ⌘K 가 이 문서까지 오지 않는다. 그 문서의 components/standalone.js 가
-       armatura:shortcut 메시지로 넘겨 주면 검색을 열고 닫는다. 이 문서 안 iframe 이 보낸 것만 받는다(부품이 아니라 문서 사이트의 일이다) */
-    window.addEventListener("message", e => {
-      if (!e.data || e.data.type !== "armatura:shortcut" || e.data.key !== "k") return;
-      if (!Array.prototype.some.call(document.querySelectorAll("iframe"), f => f.contentWindow === e.source)) return;
-      if (dlg.getAttribute("data-shortcut") !== "off") Cherrie.commandPalette.toggle(dlg);
-    });
+    /* 쪽 안 iframe(미리보기 문서)에서 넘어오는 ⌘K(armatura:shortcut 메시지)는 CommandPalette 가 받는다(배포 묶음) */
     /* 주소의 ?search=<검색어> 로 열린 채 시작한다(점검·캡처용 상태) */
     if (params.has("search")) {
       Cherrie.commandPalette.open(dlg);

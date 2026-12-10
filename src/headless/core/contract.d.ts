@@ -196,6 +196,8 @@ export type Effect =
   | {
       type: "listen"; id: string; target: Ref; on: "document" | "window"; events: string[]; capture?: boolean;
       outside?: boolean; key?: { key: string; mod?: boolean }; prevent?: boolean; then: MachineEvent;
+      /** key 와 함께: 이 문서 안 iframe 이 postMessage({ type: "armatura:shortcut", key }) 로 넘긴 같은 키도 받는다(초점이 iframe 안이면 키가 이 문서까지 오지 않는다) */
+      frames?: boolean;
     }
   | { type: "unlisten"; id: string }
   /**

@@ -4272,7 +4272,14 @@ window.Cherrie = Cherrie;
     e.preventDefault();
     target.toggle();
   });
-  /* 쪽 안 iframe(미리보기 문서)에서 넘어오는 ⌘K(armatura:shortcut 메시지)는 문서 사이트 스크립트(examples/sample-site/system/assets/app.js)가 받는다 */
+  /* 초점이 쪽 안 iframe(미리보기 문서) 안에 있으면 키가 이 문서까지 오지 않는다.
+     그 문서의 components/standalone.js 가 ⌘K 를 armatura:shortcut 메시지로 넘겨 주면 같은 일을 한다. 이 문서 안 iframe 이 보낸 것만 받는다 */
+  window.addEventListener("message", e => {
+    if (!e.data || e.data.type !== "armatura:shortcut" || e.data.key !== "k") return;
+    if (!Array.prototype.some.call(document.querySelectorAll("iframe"), f => f.contentWindow === e.source)) return;
+    const target = shortcutTarget();
+    if (target) target.toggle();
+  });
   Cherrie.register("command-palette", setup);
   Cherrie.commandPalette = {
     open(idOrEl) { const a = get(idOrEl); if (a) a.open(); },

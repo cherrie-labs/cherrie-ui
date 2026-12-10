@@ -71,6 +71,27 @@ export async function reviewChecks({ open }) {
   errors.forEach(e => out.push([false, `문서 샘플 콘솔: ${e}`]));
   await page.close();
 
+  // ⌘K 넘기기: 초점이 쪽 안 iframe 에 있으면 그 문서(components/standalone.js)가 armatura:shortcut 메시지로 넘긴다.
+  // 배포 묶음(옛 미리보기, 문서 사이트가 쓴다)과 헤드리스 모두 받아 팔레트를 연다. 이 문서 안 iframe 이 보낸 것만 받는다
+  for (const [label, url, opts] of [['배포 묶음', '/components/CommandPalette/preview.html', {}], ['헤드리스', '/components/CommandPalette/headless.html', { ready: null }]]) {
+    const pal = await open(url, opts);
+    const r = await pal.page.evaluate(async () => {
+      const dlg = document.getElementById('command-palette');
+      const wait = () => new Promise(res => setTimeout(res, 150));
+      window.postMessage({ type: 'armatura:shortcut', key: 'k' }, '*');
+      await wait();
+      const self = dlg.open;
+      const f = document.body.appendChild(Object.assign(document.createElement('iframe'), { srcdoc: '<p>미리보기</p>' }));
+      await new Promise(res => f.addEventListener('load', res, { once: true }));
+      f.contentWindow.eval("window.parent.postMessage({ type: 'armatura:shortcut', key: 'k' }, '*')");
+      await wait();
+      return { self, fromFrame: dlg.open };
+    });
+    out.push([r.self === false && r.fromFrame === true, `${label}: iframe 이 넘긴 ⌘K 로 팔레트가 열리고, iframe 이 아닌 곳의 메시지는 받지 않는다(${JSON.stringify(r)})`]);
+    pal.errors.forEach(e => out.push([false, `${label} 팔레트 콘솔: ${e}`]));
+    await pal.page.close();
+  }
+
   // 바닐라 연결 층: start·stop 을 되풀이해도 문서의 reset 듣개가 쌓이지 않는다(stop 이 begin 이 단 것을 뗀다)
   const bare = await open('/tools/headless/bare.html');
   const leak = await bare.page.evaluate(async () => {
