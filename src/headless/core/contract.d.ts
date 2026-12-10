@@ -152,7 +152,8 @@ export type Effect =
    * - resize: target 요소들의 크기 바뀜(ResizeObserver). viewport 면 창 크기 바뀜도
    * - media: 미디어 질의(query)의 참·거짓. then 에 matches 를 붙이고, 붙이자마자 한 번 보낸다
    */
-  | { type: "observe"; id: string; on: "scroll" | "resize" | "media"; target: Ref; scroller?: "self" | "nearest" | "window"; initial?: boolean; viewport?: boolean; query?: string; then: MachineEvent }
+  /** orWindow: scroll 대상이 없으면(가리킨 id 가 없음) 이 부위가 든 창을 지켜본다 */
+  | { type: "observe"; id: string; on: "scroll" | "resize" | "media"; target: Ref; scroller?: "self" | "nearest" | "window"; orWindow?: Ref; initial?: boolean; viewport?: boolean; query?: string; then: MachineEvent }
   /**
    * within(없으면 target 의 문서) 안의 제목(selector, 기본 "h2[id], h3[id]")을 읽어 then 에 items: [{ id, label, level }] 로 보낸다.
    * label 은 data-toc-label, 없으면 제목 글자(제목 자신을 가리키는 링크·aria-hidden 은 뺀다). 이름이 빈 제목은 뺀다

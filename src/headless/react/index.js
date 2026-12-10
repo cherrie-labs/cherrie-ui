@@ -169,6 +169,24 @@ export function CherrieRoot({ children, idPrefix = "" }) {
  * @param {ComponentSpec} spec
  * @param {{ decorate?: (args: { component: string, part: string, tag: string, attrs: Record<string, any> }) => ({ className?: string, html?: string, attrs?: Record<string, any> } | null | undefined), displayName?: string }} [opts]
  */
+/**
+ * 작성자 prop 을 읽기 명세의 읽는 곳으로(속성 이름은 React prop 이름으로, 글자는 글자 자식만, 자식 요소 수)
+ * @param {Record<string, any>} props
+ * @returns {import("../dom/instance.js").PropSource}
+ */
+function propSource(props) {
+  /** @param {unknown} c @returns {string} */
+  const textOf = c => (typeof c === "string" || typeof c === "number" ? String(c) : Array.isArray(c) ? c.map(textOf).join("") : "");
+  /** @param {unknown} c @returns {number} */
+  const countOf = c => (Array.isArray(c) ? c.reduce((n, x) => n + countOf(x), 0) : c && typeof c === "object" ? 1 : 0);
+  return {
+    attr: name => props[/** @type {Record<string, string>} */ (PROP_NAME)[name] || name],
+    prop: name => props[name],
+    text: () => textOf(props.children).trim(),
+    elements: () => countOf(props.children)
+  };
+}
+
 export function createComponent(spec, opts = {}) {
   const Ctx = React.createContext(/** @type {any} */ (null));
   const display = opts.displayName || pascal(spec.name);
@@ -239,6 +257,11 @@ export function createComponent(spec, opts = {}) {
     }, []);
     useIso(() => { inst.markDirty(); });
 
+    // 붙기 전(서버 그리기·첫 그림): 모음 항목을 작성자 prop 으로 읽어 둔다. 코어는 그 항목으로 첫 그림을 정한다(DOM 을 읽은 뒤와 같은 값)
+    if (!inst.started) {
+      const src = propSource(props);
+      all.forEach((/** @type {string} */ p) => { if (spec.parts[p] && spec.parts[p].many) inst.hint(p, key, src); });
+    }
     const merged = inst.partBundle(all, key);
     // 만들어 넣는 부위가 지금 없어야 하면 그리지 않는다
     if (!merged) return null;
@@ -288,7 +311,7 @@ export function createComponent(spec, opts = {}) {
     const s = normalizeStyle(style);
     if (s || userStyle) out.style = { ...(userStyle || {}), ...(s || {}) };
     // 모음 부위는 항목 열쇠로 자식을 받는다(계약 변경 0.2 7단계 nav)
-    const kids = m.children(names[0], main.many ? key : undefined);
+    const kids = inst.view().children(names[0], main.many ? key : undefined);
     const Tag = as || main.tag || (main.generate && main.generate.tag) || "div";
     if (kids !== undefined) return h(Tag, out, ...kids.map((c, i) => renderVNode(inst, c, i)));
     return h(Tag, out, children);

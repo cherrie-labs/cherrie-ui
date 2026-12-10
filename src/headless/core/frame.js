@@ -17,7 +17,8 @@ import { createMachine, ref, bundle } from "./machine.js";
 /** @typedef {import("./contract").Effect} Effect */
 /** @typedef {import("./contract").Measure} Measure */
 /**
- * @typedef {{ key: string, region: string, fold: string, foldAt: string, popover: boolean, id: string, visible: boolean }} Region
+ * authoredInert: 작성자가 둔 inert. 서랍이 열린 동안에는 코어가 적은 값이라 다시 읽지 않는다. 서랍이 닫히면 이 값으로 되돌린다
+ * @typedef {{ key: string, region: string, fold: string, foldAt: string, popover: boolean, id: string, visible: boolean, authoredInert: boolean }} Region
  * @typedef {{ key: string, target: string }} Opener
  */
 
@@ -29,8 +30,9 @@ export const frame = {
   parts: {
     root: { find: [{ self: true }], tag: "div" },
     region: {
-      find: [{ native: "[data-region]" }], many: true, tag: "div",
-      read: { region: { attr: "data-region" }, fold: { attr: "data-fold" }, foldAt: { attr: "data-fold-at" }, popover: { attr: "popover", present: true }, id: { attr: "id" } }
+      // 틀의 직계 자식만 영역이다(영역 안에 data-region 을 쓴 다른 것이 있어도 영역으로 보지 않는다)
+      find: [{ native: ":scope > [data-region]" }], many: true, tag: "div",
+      read: { inert: { attr: "inert", present: true }, region: { attr: "data-region" }, fold: { attr: "data-fold" }, foldAt: { attr: "data-fold-at" }, popover: { attr: "popover", present: true }, id: { attr: "id" } }
     },
     /** 칸의 제목(칸을 바꾸면 초점이 간다) */
     heading: { find: [{ native: "h1, h2" }], many: true, tag: "h2" },
@@ -51,12 +53,13 @@ export const frame = {
 
 /** @param {MachineInit} init */
 function createFrame(init) {
-  /** @param {ItemData} it @param {Region[] | null} prev @returns {Region} */
-  const toRegion = (it, prev) => {
+  /** @param {ItemData} it @param {Region[] | null} prev @param {boolean} [drawerOpen] @returns {Region} */
+  const toRegion = (it, prev, drawerOpen) => {
     const old = prev && prev.find(r => r.key === it.key);
     return {
       key: it.key, region: String(it.region || ""), fold: String(it.fold || ""), foldAt: String(it.foldAt || ""),
-      popover: !!it.popover, id: String(it.id || ""), visible: old ? old.visible : true
+      popover: !!it.popover, id: String(it.id || ""), visible: old ? old.visible : true,
+      authoredInert: drawerOpen && old ? old.authoredInert : !!it.inert
     };
   };
   const initial = {
@@ -146,7 +149,7 @@ function createFrame(init) {
         }
         case "$items": {
           const list = /** @type {ItemData[]} */ (e.items);
-          if (e.part === "region") { measureRegions(fx); return { ...s, regions: list.map(it => toRegion(it, s.regions)) }; }
+          if (e.part === "region") { measureRegions(fx); return { ...s, regions: list.map(it => toRegion(it, s.regions, !!s.drawer)) }; }
           if (e.part === "opener") return { ...s, openers: list.map(it => ({ key: it.key, target: String(it.target || "") })) };
           if (e.part === "view") return { ...s, views: list.map(it => ({ key: it.key, view: String(it.view || "") })) };
           if (e.part === "skip") return { ...s, skips: list.map(it => ({ key: it.key, href: String(it.href || "") })) };
@@ -167,7 +170,8 @@ function createFrame(init) {
         case "region": {
           const r = s.regions.find(x => x.key === key);
           if (!r) return bundle();
-          const attrs = { inert: !!s.drawer && s.drawer !== r.key };
+          // 작성자가 둔 inert 는 지우지 않는다: 서랍이 열린 동안만 다른 영역을 inert 로 두고, 닫히면 작성자 값으로 되돌린다
+          const attrs = { inert: (!!s.drawer && s.drawer !== r.key) || r.authoredInert };
           if (!r.popover) return bundle(attrs);
           return bundle(attrs, {
             beforetoggle: ev => send({ type: "drawer-before", key: r.key, open: ev.newState === "open" }),

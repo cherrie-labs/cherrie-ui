@@ -24,6 +24,9 @@
  * }} def
  *   controls 는 명세의 controls 와 같은 것. 연결 층이 제어한다고 알린 값($controlled)은 사용자 조작으로 바뀌지 않는다:
  *     그 값을 바꾸는 전이는 버리고(상태·효과 모두) 요청({ name, value })만 쌓는다(takeRequests). 부모가 승인하면 연결 층이 $control 로 보낸다.
+ *     버린 전이의 효과(초점 옮기기·알림)는 요청과 함께 기억한다. 부모가 바로 그 값을 승인하면($control 뒤 값이 요청과 같으면)
+ *     $control 전이의 효과 가운데 기억한 것과 다른 것을 먼저, 기억한 효과를 뒤에 실행한다(사용자가 누른 단추로 초점이 간다).
+ *     부모가 다른 값을 주거나, 승인 없이 다음 사용자 조작이 오면 기억은 버린다(낡은 초점이 나중에 튀지 않는다).
  *     ControlSpec.keep 이 있으면 버리는 대신 그 값만 되돌린 상태와 고른 효과로 바꿔 넣는다(치는 글자는 남기고 고른 값만 두기).
  *   facts 는 브라우저가 이미 한 일을 알리는 사건(dialog 의 native-close 등)이다. $ 로 시작하는 사건과 함께 관문을 지나지 않는다.
  *   after 는 상태를 바꾼 뒤마다 부른다. 전이 함수 밖의 기록(서랍 쌓임)을 맞추는 자리다. 전이 함수는 순수해야 버릴 수 있다
@@ -49,6 +52,8 @@ export function createMachine(def) {
   const controlled = new Set();
   /** @type {Array<{ name: string, value: unknown }>} 제어 값을 바꾸려던 사용자 조작(요청) */
   let requests = [];
+  /** @type {Map<string, { value: unknown, fx: Effect[] }>} 요청과 함께 기억한, 버린 전이의 효과. 승인되면 실행한다 */
+  const deferred = new Map();
 
   /** 제어 값을 바꾸려는 전이를 요청으로 바꾼다. 돌려준 것이 null 이면 전이를 버린다 */
   function gate(prev, next, fx) {
@@ -58,7 +63,10 @@ export function createMachine(def) {
       const value = controls[k].get(next);
       requests = requests.filter(r => r.name !== k).concat([{ name: k, value }]);
     });
-    if (!hit.every(k => controls[k].keep)) return null;
+    if (!hit.every(k => controls[k].keep)) {
+      hit.forEach(k => deferred.set(k, { value: controls[k].get(next), fx }));
+      return null;
+    }
     return hit.reduce(([st, f], k) => /** @type {any} */ (controls[k].keep)(st, prev, f), [next, fx]);
   }
 
@@ -85,7 +93,15 @@ export function createMachine(def) {
           const c = controls[/** @type {string} */ (e.name)];
           if (!c) continue;
           next = def.transition(state, c.set(c.normalize ? c.normalize(e.value) : e.value), fx);
+          const asked = deferred.get(/** @type {string} */ (e.name));
+          deferred.delete(/** @type {string} */ (e.name));
+          if (asked && c.get(next) === asked.value) {
+            const seen = new Set(asked.fx.map(f => JSON.stringify(f)));
+            fx = fx.filter(f => !seen.has(JSON.stringify(f))).concat(asked.fx);
+          }
         } else {
+          // 사용자 조작이 새로 오면 승인을 기다리던 효과는 낡았다
+          if (!e.type.startsWith("$") && !facts.has(e.type)) deferred.clear();
           next = def.transition(state, e, fx);
           if (!e.type.startsWith("$") && !facts.has(e.type)) {
             const passed = gate(state, next, fx);

@@ -47,7 +47,7 @@ export const topNav = {
  * @template {{ target: string }} S @param {S} s @param {import("./contract").Effect[]} fx @returns {S} */
 function watch(s, fx) {
   fx.push(s.target
-    ? { type: "observe", id: "scroll", on: "scroll", target: ref("scroller"), then: { type: "scroll" } }
+    ? { type: "observe", id: "scroll", on: "scroll", target: ref("scroller"), orWindow: ref("root"), then: { type: "scroll" } }
     : { type: "observe", id: "scroll", on: "scroll", target: ref("root"), scroller: "nearest", then: { type: "scroll" } });
   return s;
 }

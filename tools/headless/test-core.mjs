@@ -11,7 +11,7 @@ import { applyBundle, restore } from '../../src/headless/vanilla/apply.js';
 // 7단계 묶음 D(탐색·쪽 틀)
 import { tabs as navTabs, accordion as navAccordion, stepper as navStepper, pagination as navPagination, sidebar as navSidebar, mobileMenu as navMobileMenu, topNav as navTopNav, scrollArea as navScrollArea } from '../../src/headless/core/index.js';
 import { pageItems } from '../../src/headless/core/pagination.js';
-import { appShell as navAppShell } from '../../src/headless/core/index.js';
+import { appShell as navAppShell, specs as allSpecs } from '../../src/headless/core/index.js';
 import { tableOfContents as navToc } from '../../src/headless/core/index.js';
 import { frame as navFrame } from '../../src/headless/core/index.js';
 
@@ -53,11 +53,16 @@ test('코어 파일에 DOM API·React·cherrie- 클래스 문자열이 없다', 
 });
 
 test('연결 층·효과 실행기에 부품 이름 분기와 클래스 읽기가 없다(판정 조건)', () => {
-  for (const dir of ['src/headless/vanilla', 'src/headless/dom']) {
+  // 모든 부품 이름(명세 목록에서 뽑는다. 부품이 늘면 저절로 는다)과 카멜 꼴. 연결 층 React·Vue 도 본다
+  const names = [...new Set(allSpecs.flatMap(sp => [sp.name, sp.name.replace(/-([a-z])/g, (_, c) => c.toUpperCase())]).concat(['listbox']))];
+  assert.ok(names.includes('frame') && names.includes('toc') && names.includes('app-shell'), names.join());
+  const nameRe = new RegExp(`["'\`](${names.join('|')})["'\`]`);
+  for (const dir of ['src/headless/vanilla', 'src/headless/dom', 'src/headless/react', 'src/headless/vue']) {
     for (const f of fs.readdirSync(path.join(root, dir)).filter(n => n.endsWith('.js'))) {
       const src = fs.readFileSync(path.join(root, dir, f), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
-      assert.doesNotMatch(src, /["'`](dialog|drawer|menu|combobox|listbox)["'`]/, `${dir}/${f}: 부품 이름 문자열(대문자 태그 이름 DIALOG 비교는 네이티브 요소 검사라 뺀다)`);
-      assert.doesNotMatch(src, /classList\s*\.\s*(contains|add|remove|toggle)|className|getAttribute\(\s*["']class/, `${dir}/${f}: 클래스 읽기·쓰기`);
+      assert.doesNotMatch(src, nameRe, `${dir}/${f}: 부품 이름 문자열(대문자 태그 이름 DIALOG 비교는 네이티브 요소 검사라 뺀다)`);
+      // React·Vue 는 디자인 묶음이 준 클래스를 VNode 의 className 으로 옮기므로 클래스 검사는 바닐라·DOM 에만
+      if (!/react|vue/.test(dir)) assert.doesNotMatch(src, /classList\s*\.\s*(contains|add|remove|toggle)|className|getAttribute\(\s*["']class/, `${dir}/${f}: 클래스 읽기·쓰기`);
     }
   }
 });
@@ -795,6 +800,79 @@ test('Stepper: 앞은 끝남, 지금은 aria-current=step, 뒤는 예정. 낭독
   assert.equal(m.takeEffects().find(f => f.type === 'emit').detail.index, 3);
   m.api.set(99);
   assert.equal(m.api.get(), 3);
+});
+
+/* 반대 검토(PR #106) 1·2·6: 제어 값의 요청-승인. 막힌 사용자 전이의 효과(초점·알림)는 요청과 함께 기억했다가
+   부모가 그 값을 승인하면 실행하고, 거부하거나 다른 값을 주면 버린다. 부모가 정한 값과 기본값은 알리지 않는다 */
+test('제어 Tabs: 화살표는 요청만 하고, 부모가 승인하면 그때 새 탭으로 초점과 change', () => {
+  const m = navTabs.create(tabsInit());
+  m.send({ type: '$controlled', name: 'value', on: true });
+  m.takeEffects();
+  m.send({ type: 'key', key: 'a', which: 'ArrowRight' });
+  assert.equal(m.getState().selected, 'a', '제어 중이면 사용자 조작으로 바뀌지 않는다');
+  assert.deepEqual(m.takeEffects(), [], '승인 전에는 효과가 없다');
+  assert.deepEqual(m.takeRequests(), [{ name: 'value', value: 't2' }]);
+  m.send({ type: '$control', name: 'value', value: 't2' });
+  assert.equal(m.getState().selected, 'b');
+  const fx = m.takeEffects();
+  assert.deepEqual(fx.find(f => f.type === 'focus').target, { $part: 'tab', key: 'b' }, '승인되면 요청한 탭으로 초점');
+  assert.equal(fx.filter(f => f.type === 'emit').length, 1, 'change 는 한 번');
+});
+
+test('제어 Tabs: 부모가 거부하거나 다른 값을 주면 기억한 효과를 버린다', () => {
+  const m = navTabs.create(tabsInit());
+  m.send({ type: '$controlled', name: 'value', on: true });
+  m.takeEffects();
+  m.send({ type: 'key', key: 'a', which: 'ArrowRight' });
+  m.takeRequests();
+  // 다른 값(t4)을 정했다: 초점은 옮기지 않고 알리지도 않는다
+  m.send({ type: '$control', name: 'value', value: 't4' });
+  let fx = m.takeEffects();
+  assert.equal(m.getState().selected, 'd');
+  assert.ok(!fx.some(f => f.type === 'focus') && !fx.some(f => f.type === 'emit'), JSON.stringify(fx));
+  // 거부(부모가 그대로 둠) 뒤 다른 조작이 오면 기억은 버려진다: 나중에 부모가 그 값을 정해도 초점이 튀지 않는다
+  m.send({ type: 'key', key: 'd', which: 'ArrowLeft' });
+  m.send({ type: 'click', key: 'd' });
+  m.send({ type: '$control', name: 'value', value: 't2' });
+  fx = m.takeEffects();
+  assert.ok(!fx.some(f => f.type === 'focus'), '낡은 요청의 초점은 실행하지 않는다');
+});
+
+test('Tabs: 부모가 정한 값과 기본값($control)은 change 를 내지 않는다', () => {
+  const m = navTabs.create(tabsInit());
+  m.takeEffects();
+  m.send({ type: '$control', name: 'value', value: 't2' });
+  assert.equal(m.getState().selected, 'b');
+  assert.equal(m.takeEffects().filter(f => f.type === 'emit').length, 0);
+  m.api.select('t4');
+  assert.equal(m.takeEffects().filter(f => f.type === 'emit').length, 1, '코드로 고른 select() 는 알린다');
+});
+
+test('제어 Pagination: 「다음」 승인 뒤 초점은 쪽 번호가 아니라 「다음」에 남는다', () => {
+  const m = navPagination.create({ name: 'pagination', options: { total: 12, page: 3 }, ids: { root: 'pg' }, items: {} });
+  m.send({ type: '$controlled', name: 'page', on: true });
+  m.takeEffects();
+  m.send({ type: 'go', key: 'next' });
+  assert.equal(m.getState().page, 3);
+  assert.deepEqual(m.takeEffects(), []);
+  assert.deepEqual(m.takeRequests(), [{ name: 'page', value: 4 }]);
+  m.send({ type: '$control', name: 'page', value: 4 });
+  const focus = m.takeEffects().filter(f => f.type === 'focus');
+  assert.ok(focus.length && String(focus[focus.length - 1].target.key).endsWith('-next'), JSON.stringify(focus));
+});
+
+test('Stepper: 앱이 aria-current="step" 을 옮기면($items) 그 단계를 지금으로 받는다(반대 검토 4)', () => {
+  const m = navStepper.create({ name: 'stepper', options: { step: 0 }, ids: {}, items: { step: [{ key: 'a', current: true }, { key: 'b' }, { key: 'c' }] } });
+  assert.equal(m.getState().index, 0);
+  m.takeEffects();
+  m.send({ type: '$items', part: 'step', items: [{ key: 'a' }, { key: 'b' }, { key: 'c', current: true }] });
+  assert.equal(m.getState().index, 2);
+  assert.equal(m.props('step', 'c').attrs['aria-current'], 'step');
+  assert.equal(m.props('step', 'a').attrs['data-status'], 'done');
+  // 코어가 적은 표시가 남은 채 새 단계에 더한 경우: 새로 옮긴 쪽
+  m.send({ type: '$items', part: 'step', items: [{ key: 'a' }, { key: 'b', current: true }, { key: 'c', current: true }] });
+  assert.equal(m.getState().index, 1);
+  assert.equal(m.takeEffects().filter(f => f.type === 'emit').length, 0, '마크업을 따른 것은 알리지 않는다');
 });
 
 test('Pagination: 쪽 묶음은 1·끝과 지금 앞뒤, 사이는 null(…)', () => {

@@ -30,6 +30,57 @@ export const pascal = s => s.replace(/(^|[-_:])([a-z])/g, (_, __, c) => c.toUppe
  *        shared 는 연결 층 하나가 나눠 주는 공유 저장소(MachineInit.shared, 서랍 쌓임).
  *        changeProp 은 제어 값이 바뀌었을 때 부를 prop 이름(React onOpenChange, Vue onUpdate:open)
  */
+/**
+ * 제어 값이 같은가. 배열(TagInput 의 태그 글자)은 칸마다 Object.is 로 견준다. 그 밖은 Object.is.
+ * 부모가 그릴 때마다 새 배열(value={['a']})을 줘도 같은 값으로 본다(묶음 C 와 같은 규칙)
+ * @param {unknown} a
+ * @param {unknown} b
+ * @returns {boolean}
+ */
+export function sameValue(a, b) {
+  if (Object.is(a, b)) return true;
+  return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => Object.is(x, b[i]));
+}
+
+/**
+ * 요소 없이 읽는 곳(React·Vue 가 그리는 중의 작성자 prop). 읽기 명세를 DOM 과 같은 뜻으로 푼다
+ * @typedef {{ attr(name: string): unknown, prop(name: string): unknown, text(): string | undefined, elements(): number | undefined }} PropSource
+ */
+
+/**
+ * 읽기 명세(ReadSpec)를 작성자 prop 에서 읽는다. readValue(DOM)와 같은 값을 낸다. 다른 부위·조상에서 읽는 명세는 모른다(기본값)
+ * @param {import("../core/contract").ReadSpec} rs
+ * @param {PropSource} src
+ * @returns {unknown}
+ */
+export function readFromSource(rs, src) {
+  if (rs.any) {
+    /** @type {unknown} */
+    let last;
+    for (const r of rs.any) {
+      last = readFromSource(r, src);
+      if (last !== undefined && last !== null && last !== "" && last !== false) return last;
+    }
+    return rs.default !== undefined ? rs.default : last;
+  }
+  if (rs.part || rs.ancestor) return rs.default;
+  /** @type {unknown} */
+  let v;
+  if (rs.text) v = src.text();
+  else if (rs.elements) v = src.elements();
+  else if (rs.prop) v = src.prop(rs.prop);
+  else if (rs.attr) {
+    const a = src.attr(rs.attr);
+    const on = a !== undefined && a !== null && a !== false;
+    if (rs.present) v = on;
+    else if (rs.equals !== undefined) v = on && String(a) === rs.equals;
+    else v = on ? String(a === true ? "" : a) : null;
+  }
+  if (rs.number && v != null) v = Number(v);
+  if (v === undefined || v === null || (typeof v === "number" && Number.isNaN(v))) return rs.default;
+  return v;
+}
+
 export function createInstance(spec, { idBase, props, decorate, shared, changeProp = k => `on${pascal(k)}Change` }) {
   const parts = spec.parts;
   /** @type {Map<string, Element>} */
@@ -56,6 +107,14 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     reported: {},
     /** @type {Record<string, boolean>} 코어에 「바깥이 제어한다」고 알린 값 */
     ctl: {},
+    /** @type {Record<string, unknown>} 코어가 바로잡아 한 번 요청한 부모 값(같은 값이 다시 오면 다시 요청하지 않는다) */
+    fixed: {},
+    /** @type {any} 붙기 전 그림의 미리 보기 기계 */
+    preview: null,
+    /** 미리 보기 기계를 만든 항목의 서명 */
+    previewSig: "",
+    /** 붙기 전에 미리 보기로 그렸다(붙은 뒤 한 번 다시 그린다) */
+    previewed: false,
     /** @type {() => void} idref 부위가 붙거나 떨어지면 부른다(연결 층이 뿌리를 다시 그린다) */
     relink: () => {},
     /** @type {Map<string, Map<string, { rank: number, force: () => void }>>} 만들어 넣는 부위의 자리 후보 */
@@ -204,15 +263,14 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     inst.lastItems = new Map();
     inst.lastLabel = inst.props["aria-label"] || "";
     inst.machine = spec.create({ name: spec.name, options, ids: ids(), items: {}, label: inst.lastLabel, idBase, shared });
-    // 제어 값·기본값(default<이름>)은 첫 상태에 넣는다. 서버 그리기와 첫 그림부터 그 값이다.
-    // 여기서 낸 효과(대화상자 열기 등)는 버리지 않고 붙은 뒤 첫 flush 에서 실행한다
-    Object.entries(spec.controls || {}).forEach(([k, c]) => {
-      const first = inst.props[k] !== undefined ? inst.props[k] : inst.props[`default${pascal(k)}`];
-      const norm = /** @param {unknown} v */ v => (c.normalize ? c.normalize(v) : v);
-      if (first !== undefined && norm(first) !== c.get(inst.machine.getState())) inst.machine.send({ type: "$control", name: k, value: first });
-    });
+    // 제어 값·기본값(default<이름>)은 붙은 뒤 첫 맞추기(syncControls)에서 항목을 읽은 다음에 넣는다(항목 기준 값이 버려지지 않게).
+    // 붙기 전 그림(서버 그리기·첫 그림)은 작성자 prop 으로 읽은 항목과 그 값으로 만든 미리 보기(view)로 그린다
+    inst.preview = null;
+    inst.previewSig = "";
+    inst.previewed = false;
     inst.runner = null;
     inst.reported = {};
+    inst.fixed = {};
     inst.ctl = {};
     inst.waiting = [];
     Object.entries(spec.controls || {}).forEach(([k, c]) => { inst.reported[k] = c.get(inst.machine.getState()); });
@@ -314,37 +372,101 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       const isCtl = inst.props[k] !== undefined;
       if (inst.ctl[k] !== isCtl) { inst.ctl[k] = isCtl; m.send({ type: "$controlled", name: k, on: isCtl }); }
       const cur = c.get(m.getState());
+      const onChange = inst.props[changeProp(k)];
+      /** 부모가 준 값 want 를 코어에 보낸다. 코어가 바로잡았으면(범위 밖 쪽·없는 탭) 그 값을 한 번 요청한다(같은 want 에는 다시 하지 않는다) */
+      const give = (/** @type {unknown} */ want) => {
+        m.send({ type: "$control", name: k, value: want });
+        const now = c.get(m.getState());
+        inst.reported[k] = now;
+        if (sameValue(now, norm(want))) { delete inst.fixed[k]; return; }
+        if (!isCtl || (k in inst.fixed && sameValue(inst.fixed[k], want))) return;
+        inst.fixed[k] = want;
+        if (typeof onChange === "function") onChange(now);
+      };
       if (!inst.started) {
-        // 처음 붙을 때: 제어 값이나 기본값(default<이름>)이 지금과 다르면 맞춘다. 알리지 않는다
+        // 처음 붙을 때: 제어 값이나 기본값(default<이름>)이 지금과 다르면 맞춘다. 알리지 않는다(제어 값을 코어가 바로잡은 때만 요청)
         const first = isCtl ? inst.props[k] : inst.props[`default${pascal(k)}`];
-        if (first !== undefined && norm(first) !== cur) m.send({ type: "$control", name: k, value: first });
-        inst.reported[k] = c.get(m.getState());
+        if (first !== undefined && !sameValue(norm(first), cur)) give(first);
+        else inst.reported[k] = cur;
         return;
       }
-      const onChange = inst.props[changeProp(k)];
       if (!isCtl) {
-        if (cur !== inst.reported[k]) {
+        if (!sameValue(cur, inst.reported[k])) {
           inst.reported[k] = cur;
           if (typeof onChange === "function") onChange(cur);
         }
         return;
       }
-      if (cur === norm(inst.props[k])) { inst.reported[k] = cur; return; }
-      if (cur !== inst.reported[k]) {
+      const want = inst.props[k];
+      if (sameValue(cur, norm(want))) { inst.reported[k] = cur; return; }
+      // 부모가 거부해 같은 값을 다시 준다: 코어가 바로잡은 상태 그대로 둔다(그릴 때마다 다시 보내지 않는다)
+      if (k in inst.fixed && sameValue(inst.fixed[k], want) && sameValue(cur, inst.reported[k])) return;
+      if (!sameValue(cur, inst.reported[k])) {
         // 브라우저가 이미 바꿨다. 알리고, 부모가 받아들이지 않으면(prop 이 그대로면) 다음 마이크로태스크에 부모 값으로 되돌린다
         inst.reported[k] = cur;
         if (typeof onChange === "function") onChange(cur);
         queueMicrotask(() => {
           if (inst.dead || inst.machine !== m) return;
           const w = inst.props[k];
-          if (w !== undefined && norm(w) !== c.get(m.getState())) m.send({ type: "$control", name: k, value: w });
+          if (w !== undefined && !sameValue(norm(w), c.get(m.getState()))) m.send({ type: "$control", name: k, value: w });
         });
         return;
       }
       // 부모가 값을 바꿨다(요청을 승인했거나 스스로 정했다). 닫히는 중처럼 지금 받을 수 없으면 코어가 무시하고, 다음 맞추기에서 다시 보낸다
-      m.send({ type: "$control", name: k, value: inst.props[k] });
+      give(want);
     });
-    inst.started = true;
+    if (!inst.started) {
+      inst.started = true;
+      // 붙기 전 그림은 미리 보기 기계로 그렸다. 처리기도 그 기계 것이라, 진짜 기계로 한 번 다시 그린다
+      if (inst.previewed) { inst.previewed = false; inst.relink(); }
+    }
+  }
+
+  /** 붙기 전(서버 그리기·첫 그림)에 그리는 동안 작성자 prop 에서 읽은 모음 항목: 부위 → 열쇠 → 항목 */
+  /** @type {Map<string, Map<string, Record<string, unknown>>>} */
+  const hints = new Map();
+  /**
+   * 그리는 중의 모음 부위 항목을 작성자 prop 으로 읽어 둔다(붙기 전만). 붙은 뒤의 열쇠와 같은 열쇠(React useId)를 쓴다
+   * @param {string} part @param {string} key @param {PropSource} src
+   */
+  function hint(part, key, src) {
+    if (inst.started) return;
+    const ps = parts[part];
+    if (!ps || !ps.many) return;
+    /** @type {Record<string, unknown>} */
+    const item = { key };
+    Object.entries(ps.read || {}).forEach(([field, rs]) => { item[field] = readFromSource(rs, src); });
+    const byKey = hints.get(part) || new Map();
+    byKey.set(key, item);
+    hints.set(part, byKey);
+  }
+  /**
+   * 그릴 때 속성을 물을 기계. 붙은 뒤는 진짜 기계, 붙기 전은 읽어 둔 항목과 제어 값·기본값으로 만든 미리 보기 기계
+   * (효과를 실행하지 않고 버린다). 서버 그리기·수화·첫 그림이 붙은 뒤의 첫 상태와 같다
+   */
+  function view() {
+    if (inst.started || inst.dead) return inst.machine;
+    /** @type {Record<string, Record<string, unknown>[]>} */
+    const items = {};
+    hints.forEach((byKey, part) => { items[part] = [...byKey.values()]; });
+    const sig = JSON.stringify(items);
+    if (!inst.preview || sig !== inst.previewSig) {
+      // 붙은 뒤의 차례와 같게: 항목 없이 만들고, 제어 값·기본값을 대기 값으로 넣고, 그다음 항목을 준다.
+      // 서버 그리기는 앞 항목부터 하나씩 그리므로 뒤 항목을 가리키는 값은 그 항목이 들어올 때까지 아무 항목에도 표시하지 않는다
+      const pm = spec.create({ name: spec.name, options: readOptions(false), ids: ids(), items: {}, label: inst.lastLabel, idBase, shared });
+      Object.entries(spec.controls || {}).forEach(([k, c]) => {
+        const first = inst.props[k] !== undefined ? inst.props[k] : inst.props[`default${pascal(k)}`];
+        const norm = /** @param {unknown} v */ v => (c.normalize ? c.normalize(v) : v);
+        if (first !== undefined && !sameValue(norm(first), c.get(pm.getState()))) pm.send({ type: "$control", name: k, value: first });
+      });
+      Object.entries(items).forEach(([part, list]) => pm.send({ type: "$items", part, items: list }));
+      pm.takeEffects();
+      pm.takeRequests();
+      inst.preview = pm;
+      inst.previewSig = sig;
+    }
+    inst.previewed = true;
+    return inst.preview;
   }
 
   /**
@@ -417,7 +539,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
    * @param {string} key  모음 부위(many)일 때 이 요소의 항목 key
    */
   function partBundle(names, key) {
-    const m = inst.machine;
+    const m = view();
     const main = parts[names[0]];
     const bundles = names.map(p => m.props(p, parts[p].many ? key : undefined));
     if (main.generate && bundles[0] === null) return null;
@@ -440,7 +562,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   }
 
   Object.assign(inst, {
-    resolve, sync, flush, makeMachine, partBundle, links, inputs, noteAuthored, isAuthored, claim, bestClaim,
+    resolve, sync, flush, makeMachine, partBundle, links, inputs, noteAuthored, isAuthored, claim, bestClaim, hint, view,
     /** 부위 컴포넌트가 그려졌다: 이번 그리기가 끝난 뒤 한 번 맞춘다 */
     markDirty() {
       inst.dirty = true;

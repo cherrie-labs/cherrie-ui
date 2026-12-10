@@ -138,7 +138,7 @@ function createToc(init) {
    * @returns {Effect}
    */
   const watchScroll = s => (s.target
-    ? { type: "observe", id: "scroll", on: "scroll", target: ref("scroller"), then: { type: "scroll" } }
+    ? { type: "observe", id: "scroll", on: "scroll", target: ref("scroller"), orWindow: ref("root"), then: { type: "scroll" } }
     : { type: "observe", id: "scroll", on: "scroll", target: ref("root"), scroller: "nearest", then: { type: "scroll" } });
 
   /** @param {TocState} s @param {Effect[]} fx */

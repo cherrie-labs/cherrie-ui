@@ -140,9 +140,11 @@ export function createEffectRunner(io) {
     /** @type {Array<() => void>} */
     const offs = [];
     if (fx.on === "scroll") {
-      // 스크롤 상자: 대상 자신(scroller 가 "self"), 대상에서 가장 가까운 스크롤 상자("nearest"), 대상이 없으면 창
-      const win = first ? viewOf(first) : null;
-      const box = !first ? null : fx.scroller === "nearest" ? scrollParent(first) : fx.scroller === "window" ? win : first;
+      // 스크롤 상자: 대상 자신(scroller 가 "self"), 대상에서 가장 가까운 스크롤 상자("nearest"),
+      // 대상이 없으면(data-scroll-target 이 없는 id 를 가리킴) orWindow 부위가 든 창
+      const alt = !first && fx.orWindow ? one(fx.orWindow) : null;
+      const win = first ? viewOf(first) : alt ? viewOf(alt) : null;
+      const box = !first ? win : fx.scroller === "nearest" ? scrollParent(first) : fx.scroller === "window" ? win : first;
       if (!box) return;
       const fire = () => send({ ...fx.then, scroll: scrollState(box) });
       box.addEventListener("scroll", fire, { passive: true });

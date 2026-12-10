@@ -5,7 +5,9 @@
    다른 부품의 여는 단추(data-cherrie 가 달린 메뉴 단추 등)는 하위 목록 단추로 보지 않는다.
    MobileNav 아래 탭 막대는 같은 규칙이다(하위 목록이 없다).
    맞추기: 뿌리에 data-cherrie-sync="<이름>" 이 있으면 같은 이름의 막대끼리(AppShell 의 데스크톱 사이드바와 서랍 속 사이드바)
-   고른 항목을 순번으로 맞춘다. 통로는 공유 저장소(MachineInit.shared)의 "cherrie:nav-sync:<이름>" 이다. 받은 쪽은 알림을 내지 않는다. */
+   고른 항목을 순번으로 맞춘다. 통로는 공유 저장소(MachineInit.shared)의 "cherrie:nav-sync:<이름>" 이다. 받은 쪽은 알림을 내지 않는다.
+   사이드바는 이름이 없어도 앱 틀(data-cherrie="app-shell") 안에 있으면 그 틀의 id(없으면 "app-shell")를 이름으로 쓴다.
+   옛 app-shell.js 가 틀 안의 사이드바끼리 맞추던 범위와 같아서, 옛 마크업에 아무것도 더하지 않아도 된다. */
 
 import { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 import { createChannel } from "./channel.js";
@@ -21,12 +23,15 @@ import { createChannel } from "./channel.js";
  * @typedef {{ items: NavItem[], toggles: Expander[], subs: Array<{ key: string, id: string }>, select: boolean, picked: { index: number } | null }} NavState
  */
 
+const SHELL = '[data-cherrie~="app-shell"]';
+
 /**
  * @param {string} name
  * @param {string} tag 뿌리 태그
+ * @param {boolean} [inShell] 앱 틀 안이면 이름 없이도 틀 단위로 맞춘다(사이드바)
  * @returns {ComponentSpec}
  */
-function makeNavSpec(name, tag) {
+function makeNavSpec(name, tag, inShell) {
   /** @type {ComponentSpec} */
   const spec = {
     name,
@@ -44,14 +49,16 @@ function makeNavSpec(name, tag) {
     options: {
       select: { attr: "data-select", present: true },
       /** 같은 이름의 막대끼리 고른 항목을 맞춘다(붙을 때 한 번 읽는다) */
-      sync: { attr: "data-cherrie-sync" }
+      sync: inShell
+        ? { any: [{ attr: "data-cherrie-sync" }, { ancestor: SHELL, attr: "id" }, { ancestor: SHELL, attr: "data-cherrie" }] }
+        : { attr: "data-cherrie-sync" }
     },
     create: init => createNav(init)
   };
   return spec;
 }
 
-export const sidebar = makeNavSpec("sidebar", "nav");
+export const sidebar = makeNavSpec("sidebar", "nav", true);
 export const mobileNav = makeNavSpec("mobile-nav", "nav");
 
 /** @param {MachineInit} init */

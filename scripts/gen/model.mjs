@@ -8,6 +8,12 @@ import { RESERVED, NATIVE, SIZE_NATIVE_TAGS } from './attrs.mjs';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 /** 코어가 명세를 내보내는 이름: 명세 이름의 낮은 낙타 꼴(metadata-list → metadataList) @param {string} s */
+/** 읽기 명세에서 옵션 prop 의 타입 */
+const optionType = rs => (rs.any ? optionType(rs.any[0])
+  : rs.present || rs.equals !== undefined ? 'boolean'
+    : rs.number ? 'number'
+      : ['disabled', 'readOnly', 'checked', 'open'].includes(rs.prop) ? 'boolean' : 'string');
+
 export const specExport = s => s.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 export const pascal = s => s.replace(/(^|[-_])([a-z])/g, (_, __, c) => c.toUpperCase());
 
@@ -180,11 +186,9 @@ export async function buildModels() {
       parts: Object.values(parts),
       options: Object.keys(spec.options || {}),
       controls: Object.keys(spec.controls || {}),
-      // 옵션의 타입: 읽는 방법에서 정한다(있음·같음·여럿 중 하나 → 참·거짓, number → 수, DOM 참·거짓 prop → 참·거짓, 그 밖 → 글자)
-      optionTypes: Object.fromEntries(Object.entries(spec.options || {}).map(([k, rs]) => [k,
-        rs.present || rs.equals !== undefined || rs.any ? 'boolean'
-          : rs.number ? 'number'
-            : ['disabled', 'readOnly', 'checked', 'open'].includes(rs.prop) ? 'boolean' : 'string'])),
+      // 옵션의 타입: 읽는 방법에서 정한다(있음·같음 → 참·거짓, number → 수, DOM 참·거짓 prop → 참·거짓, 그 밖 → 글자).
+      // 여럿 중 하나(any)는 첫 갈래의 타입이다(Sidebar sync 는 이름 글자, Dialog alert 는 참·거짓)
+      optionTypes: Object.fromEntries(Object.entries(spec.options || {}).map(([k, rs]) => [k, optionType(rs)])),
       controlTypes: Object.fromEntries(Object.entries(spec.controls || {}).map(([k, c]) => [k, c.type || 'unknown'])),
       iconSlots: map.iconSlots || []
     });

@@ -1,6 +1,7 @@
 /* AppShell — 앱 바깥 틀의 행동. DOM 을 모른다.
    - 서랍은 Drawer 부품 그대로다(상단 막대의 단추 data-cherrie-open="서랍 id").
-   - 두 사이드바(데스크톱 자리·서랍 속)의 고른 항목 맞추기는 사이드바가 한다: 둘에 같은 data-cherrie-sync 를 단다(sidebar.js).
+   - 두 사이드바(데스크톱 자리·서랍 속)의 고른 항목 맞추기는 사이드바가 한다: 틀 안의 사이드바끼리 저절로 맞춘다(sidebar.js).
+     틀 밖의 막대와 맞추거나 틀 안을 나누려면 data-cherrie-sync 로 이름을 준다.
    - 서랍 안 사이드바가 항목을 고르면(data-select 사이드바의 항목 링크를 누르면) 서랍이 닫힌다(옛 cherrie-sidebar:select 와 같은 범위).
      서랍 쌓임 기록(공유 저장소 "cherrie:drawer-stack")의 맨 위 단을 닫는다. 모달 서랍 안을 눌렀으니 그 서랍이 맨 위다.
    - 오른쪽 상세 칸: 단추 data-cherrie-toggle="칸 id" 로 열고 닫는다(단추의 aria-expanded + data-expanded, 칸의 hidden).

@@ -4,7 +4,7 @@ import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import { dialog, drawer, combobox, menu } from '../../../src/headless/core/index.js';
 import { createComponent, CherrieRoot } from '../../../src/headless/react/index.js';
-import { Menu as SMenu, Drawer as SDrawer, Sidebar } from '../../../src/react/index.js';
+import { Menu as SMenu, Drawer as SDrawer, Sidebar, Tabs, Accordion, Pagination, Stepper } from '../../../src/react/index.js';
 
 const Dialog = createComponent(dialog);
 const Combobox = createComponent(combobox);
@@ -184,7 +184,68 @@ function AuthoredCurrent() {
   );
 }
 
-const SCENES = { NullValue, NumValue, RefuseClose, RejectOpen, Echo, CondRoot, SuspenseRoot, CheckMenu, PlainMenu, BlockEsc, TitleLink, BackNoHead, AuthoredCurrent };
+/* 반대 검토(PR #106) 1·2·5: 탐색 부품의 제어 값. 승인하는 부모·거부하는 부모·범위 밖 값·코드로 고르기·앱이 바꾼 마크업 */
+/** 이 장면의 기록(붙을 때 낸 요청까지 본다. 공용 기록은 앞 확인이 비운다) */
+const nav = [];
+window.T.nav = nav;
+const N = s => nav.push(s);
+const TAB_IDS = p => [1, 2, 3].map(i => `${p}${i}`);
+function TabSet({ p, ...props }) {
+  return (
+    <Tabs {...props}>
+      <Tabs.Root id={`${p}root`}>
+        <Tabs.List aria-label={p}>{TAB_IDS(p).map(id => <Tabs.Tab key={id} id={id} aria-controls={`${id}-p`}>{id}</Tabs.Tab>)}</Tabs.List>
+        {TAB_IDS(p).map(id => <Tabs.Panel key={id} id={`${id}-p`}>{id}</Tabs.Panel>)}
+      </Tabs.Root>
+    </Tabs>
+  );
+}
+function NavControlled() {
+  const [tab, setTab] = React.useState('cta1');
+  const [acc, setAcc] = React.useState('');
+  const [page, setPage] = React.useState(3);
+  const [cur, setCur] = React.useState(0);
+  const [usel, setUsel] = React.useState('ctu1');
+  const tabsApi = React.useRef(null);
+  const accApi = React.useRef(null);
+  Object.assign(window.T, { tabsApi, accApi, setTab, setCur, setUsel });
+  return (
+    <>
+      <TabSet p="cta" value={tab} onValueChange={v => { N(`cta:${v}`); setTab(v); }} onChange={() => N('cta:change')} apiRef={tabsApi} />
+      <TabSet p="ctr" value="ctr1" onValueChange={v => N(`ctr:${v}`)} />
+      <TabSet p="cto" value="nope" onValueChange={v => N(`cto:${v}`)} />
+      <TabSet p="ctd" defaultValue="ctd2" onChange={() => N('ctd:change')} />
+      <Tabs>
+        <Tabs.Root id="cturoot">
+          <Tabs.List aria-label="ctu">{TAB_IDS('ctu').map(id => <Tabs.Tab key={id} id={id} aria-controls={`${id}-p`} aria-selected={id === usel ? 'true' : 'false'}>{id}</Tabs.Tab>)}</Tabs.List>
+          {TAB_IDS('ctu').map(id => <Tabs.Panel key={id} id={`${id}-p`}>{id}</Tabs.Panel>)}
+        </Tabs.Root>
+      </Tabs>
+      {[['cacc', acc, v => { N(`cacc:${v}`); setAcc(v); }, accApi], ['cacr', '', v => N(`cacr:${v}`), null]].map(([p, value, on, ref]) => (
+        <Accordion key={p} value={value} onValueChange={on} apiRef={ref || undefined}>
+          <Accordion.Root id={p}>
+            {[0, 1].map(i => (
+              <Accordion.Item key={i} data-value={`${p}-${i}`} id={`${p}-${i}`}>
+                <Accordion.Trigger id={`${p}-${i}-t`}><Accordion.Title>{`${p} ${i}`}</Accordion.Title></Accordion.Trigger>
+                <Accordion.Panel><Accordion.Content>{i}</Accordion.Content></Accordion.Panel>
+              </Accordion.Item>
+            ))}
+          </Accordion.Root>
+        </Accordion>
+      ))}
+      <Pagination total={12} page={page} onPageChange={v => { N(`pg:${v}`); setPage(v); }}><Pagination.Root id="cpg" /></Pagination>
+      <Pagination total={5} page={99} onPageChange={v => N(`pgo:${v}`)}><Pagination.Root id="cpgo" /></Pagination>
+      <Stepper step={10} onStepChange={v => N(`sto:${v}`)}>
+        <Stepper.Root id="csto">{['a', 'b', 'c'].map(n => <Stepper.Step key={n}><Stepper.Title>{n}<Stepper.Status /></Stepper.Title></Stepper.Step>)}</Stepper.Root>
+      </Stepper>
+      <Stepper>
+        <Stepper.Root id="cstc">{['a', 'b', 'c'].map((n, i) => <Stepper.Step key={n} aria-current={i === cur ? 'step' : undefined}><Stepper.Title>{n}<Stepper.Status /></Stepper.Title></Stepper.Step>)}</Stepper.Root>
+      </Stepper>
+    </>
+  );
+}
+
+const SCENES = { NullValue, NumValue, RefuseClose, RejectOpen, Echo, CondRoot, SuspenseRoot, CheckMenu, PlainMenu, BlockEsc, TitleLink, BackNoHead, AuthoredCurrent, NavControlled };
 window.onerror = m => L(`ERR ${m}`);
 const origErr = console.error;
 console.error = (...a) => { L(`CE ${String(a[0]).slice(0, 160)}`); origErr(...a); };

@@ -22,6 +22,7 @@ import { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
  *   tabs: Tab[], panels: Panel[], selected: string | null,
  *   bar: { x: number, w: number } | null, ready: boolean, segmented: boolean,
  *   overflow: { start: boolean, end: boolean },
+ *   wanted: string | null,
  * }} TabsState
  */
 
@@ -55,7 +56,8 @@ export const tabs = {
         const t = s.tabs.find(x => x.key === s.selected);
         return t ? t.id : "";
       },
-      set: v => ({ type: "select-id", id: v }),
+      // 부모가 정한 값·기본값은 알리지 않는다(Pagination·Stepper 와 같은 규칙)
+      set: v => ({ type: "select-id", id: v, silent: true }),
       normalize: v => (v == null ? "" : String(v))
     }
   },
@@ -80,7 +82,9 @@ export function createTabs(init) {
     bar: null,
     ready: false,
     segmented: init.options.variant === "segmented",
-    overflow: { start: false, end: false }
+    overflow: { start: false, end: false },
+    /** 대기 값: 탭을 모를 때 받은 제어 값·기본값(탭 id). 그 탭이 들어오면 고른다. 들어오기 전에는 아무 탭도 고르지 않는다 */
+    wanted: null
   };
 
   /** 탭 목록이 가로로 넘치면 앞·뒤로 더 있음을 알린다(옛 00-core 의 가로 넘침 표시). 몇 px 넘침은 넘침으로 보지 않는다 */
@@ -106,14 +110,15 @@ export function createTabs(init) {
   };
 
   /** 고르기. focus 면 그 탭으로 초점
-   * @param {TabsState} s @param {string} key @param {Effect[]} fx @param {boolean} focus @returns {TabsState} */
-  function select(s, key, fx, focus) {
+   * silent 면 change 를 내지 않는다(부모가 정한 값)
+   * @param {TabsState} s @param {string} key @param {Effect[]} fx @param {boolean} focus @param {boolean} [silent] @returns {TabsState} */
+  function select(s, key, fx, focus, silent) {
     const t = s.tabs.find(x => x.key === key);
     if (!t || t.disabled) return s;
     const next = { ...s, selected: key, tabs: s.tabs.map(x => (x.selected === (x.key === key) ? x : { ...x, selected: x.key === key })) };
     measureBar(next, fx, true);
     if (focus) fx.push({ type: "focus", target: ref("tab", key) });
-    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { tab: ref("tab", key) } });
+    if (!silent) fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { tab: ref("tab", key) } });
     return next;
   }
 
@@ -163,8 +168,10 @@ export function createTabs(init) {
         return next ? select(s, next.key, fx, true) : s;
       }
       case "select-id": {
+        // 탭을 아직 모르면(붙기 전·서버 그리기) 대기 값으로 둔다
+        if (!s.tabs.length) return { ...s, wanted: String(e.id || "") || null, selected: null };
         const t = s.tabs.find(x => x.id === e.id);
-        return t ? select(s, t.key, fx, false) : s;
+        return t ? select({ ...s, wanted: null }, t.key, fx, false, !!e.silent) : s;
       }
       case "select-index": {
         const t = s.tabs[/** @type {number} */ (e.index)];
@@ -175,6 +182,13 @@ export function createTabs(init) {
         if (e.part !== "tab") return s;
         // 마크업이 원천이다: 앱이 aria-selected 를 바꾸면 그 탭을 고른 것으로 받는다
         const tabsNow = /** @type {import("./contract").ItemData[]} */ (e.items).map(toTab);
+        // 대기 값이 있으면 그 탭을 고른다. 아직 들어오지 않았으면(서버 그리기에서 앞 탭만 그린 때) 아무 탭도 고르지 않고 기다린다
+        if (s.wanted) {
+          const w = tabsNow.find(t => t.id === s.wanted);
+          const next = { ...s, tabs: tabsNow.map(t => ({ ...t, selected: !!w && t.key === w.key })), selected: w ? w.key : null, wanted: w ? null : s.wanted };
+          if (w) measureBar(next, fx, false);
+          return next;
+        }
         const marked = tabsNow.find(t => t.selected);
         const keep = tabsNow.find(t => t.key === s.selected);
         const sel = marked ? marked.key : keep ? keep.key : (tabsNow.find(t => !t.disabled) || { key: null }).key;

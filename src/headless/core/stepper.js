@@ -34,7 +34,8 @@ export const stepper = {
 /** @param {import("./contract").MachineInit} init */
 function createStepper(init) {
   /** @typedef {import("./contract").ItemData} ItemData */
-  /** @typedef {{ steps: string[], statuses: string[], index: number, labels: { done: string, current: string, upcoming: string } }} StepState */
+  /** want: 받은 단계 번호(단계를 다 알기 전에는 자르지 않는다). index 는 단계 수로 자른 지금 단계
+   * @typedef {{ steps: string[], statuses: string[], index: number, want: number, labels: { done: string, current: string, upcoming: string } }} StepState */
   const steps0 = init.items.step || [];
   const marked = steps0.findIndex(s => s.current);
   /** @param {Record<string, unknown>} o */
@@ -52,6 +53,7 @@ function createStepper(init) {
     steps: steps0.map(s => s.key),
     statuses: (init.items.status || []).map(s => s.key),
     index: clamp(marked >= 0 ? marked : /** @type {number} */ (init.options.step), steps0.length),
+    want: marked >= 0 ? marked : clamp(init.options.step, 0),
     labels: labels(init.options)
   };
 
@@ -64,14 +66,22 @@ function createStepper(init) {
       switch (e.type) {
         case "set": {
           const index = clamp(e.index, s.steps.length);
+          const want = clamp(e.index, 0);
           // 옛 스크립트처럼 같은 단계로 옮겨도 change 를 낸다. 제어 값(부모가 정한 값)으로 옮길 때는 내지 않는다
           if (!e.silent) fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { index } });
-          return index === s.index ? s : { ...s, index };
+          return index === s.index && want === s.want ? s : { ...s, index, want };
         }
         case "$items":
           if (e.part === "step") {
-            const steps = /** @type {ItemData[]} */ (e.items).map(x => x.key);
-            return { ...s, steps, index: clamp(s.index, steps.length) };
+            const list = /** @type {ItemData[]} */ (e.items);
+            const steps = list.map(x => x.key);
+            // 마크업이 원천이다: 앱(라우터)이 aria-current="step" 을 다른 단계로 옮기면 그 단계를 지금으로 받는다.
+            // 코어가 적은 표시가 남아 둘이 표시돼 있으면 지금과 다른 쪽(새로 옮긴 것)을 고른다. 알리지 않는다
+            const marked = list.map((x, i) => (x.current ? i : -1)).filter(i => i >= 0);
+            const moved = marked.find(i => i !== s.index);
+            // 받은 번호(want)로 다시 자른다. 서버 그리기는 앞 단계부터 하나씩 알게 되므로 그때마다 자른 값으로 덮지 않는다
+            const index = moved !== undefined ? moved : clamp(s.want, steps.length);
+            return { ...s, steps, index, want: moved !== undefined ? moved : s.want };
           }
           if (e.part === "status") return { ...s, statuses: /** @type {ItemData[]} */ (e.items).map(x => x.key) };
           return s;
