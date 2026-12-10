@@ -19,12 +19,12 @@ class CheckMediaWidths(unittest.TestCase):
             self.assertEqual(bad(f"@media (min-width: {value}px) {{ .a {{ gap: 0; }} }}"), [], value)
 
     def test_allowed_phone_widths(self):
-        for value in ("480", "479.98", "419.98", "359.98"):
+        for value in ("479.98", "419.98", "359.98"):
             self.assertEqual(bad(f"@media (max-width: {value}px) {{ .a {{ gap: 0; }} }}"), [], value)
 
     def test_old_forms_fail(self):
         # 예전 경계(599.98·600·599)와 Tailwind 와 소수 폭에서 어긋나는 정수 꼴(767·1023·1279)은 실패다
-        for value in ("599.98", "600", "599", "767", "1023", "1279", "1440", "1439.98"):
+        for value in ("599.98", "600", "599", "480", "767", "1023", "1279", "1440", "1439.98"):
             self.assertEqual(len(bad(f"@media (max-width: {value}px) {{ .a {{ gap: 0; }} }}")), 1, value)
 
     def test_compound_conditions(self):

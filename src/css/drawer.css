@@ -58,7 +58,7 @@
 @keyframes cherrie-drawer-out-right { to { translate: 100% 0; filter: blur(var(--cherrie-blur-small)); } }
 @keyframes cherrie-drawer-out-left { to { translate: -100% 0; filter: blur(var(--cherrie-blur-small)); } }
 @keyframes cherrie-drawer-out-bottom { to { translate: 0 100%; filter: blur(var(--cherrie-blur-small)); } }
-@media (max-width: 480px) {
+@media (max-width: 479.98px) {
   .cherrie-drawer { width: 100%; border-left: 0; border-right: 0; }
   .cherrie-drawer__head, .cherrie-drawer__foot { padding-left: var(--cherrie-space-16); padding-right: var(--cherrie-space-16); }
   .cherrie-drawer__body { padding: var(--cherrie-space-16); }

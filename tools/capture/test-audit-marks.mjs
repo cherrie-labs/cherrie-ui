@@ -130,7 +130,7 @@ try {
   const gap = await page.evaluate(() => { const d = document.querySelector('.cherrie-dialog').getBoundingClientRect(), f = document.querySelector('.cherrie-dialog__foot').getBoundingClientRect(); return Math.round(d.bottom - f.bottom); });
   assert.equal(gap, 0, `시트 발 아래 빈 띠 없음 (${gap}px)`);
   // 양성: 고치기 전 규칙(sticky bottom: 0)은 발이 안쪽 여백만큼 떠올라 본문을 덮는다
-  await load(sheet + `<style>@media (max-width: 480px) { .cherrie-overlay--sheet .cherrie-dialog__foot { bottom: 0 } }</style>`);
+  await load(sheet + `<style>@media (max-width: 479.98px) { .cherrie-overlay--sheet .cherrie-dialog__foot { bottom: 0 } }</style>`);
   await page.evaluate(() => document.getElementById('d').showModal());
   await page.waitForTimeout(300);
   r = await page.evaluate(audit);

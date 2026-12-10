@@ -51,7 +51,7 @@
 @keyframes cherrie-cp-out { to { opacity: 0; scale: var(--cherrie-scale-large); } }
 @keyframes cherrie-cp-overlay-in { from { opacity: 0; } }
 @keyframes cherrie-cp-overlay-out { to { opacity: 0; } }
-@media (max-width: 480px) {
+@media (max-width: 479.98px) {
   .cherrie-command-palette { padding-top: var(--cherrie-space-16); }
   .cherrie-command-palette__foot { display: none; }
 }

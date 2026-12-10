@@ -27,7 +27,7 @@
 .cherrie-stat__unit { font: var(--cherrie-type-label); color: var(--cherrie-text-2); }
 
 /* 좁은 폭(휴대폰)에서는 한 줄에 둘씩 놓아 첫 화면을 다 쓰지 않는다. 마지막 카드가 홀로 남으면 두 칸을 다 쓴다 */
-@media (max-width: 480px) {
+@media (max-width: 479.98px) {
   .cherrie-stat-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cherrie-stat-group > .cherrie-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
   /* 홀로 두 칸을 쓰는 카드도 숫자는 옆 카드와 같은 크기다. 옆 카드의 글 폭 = (이 카드 글 폭 ÷ 2) − 안쪽 여백 − 간격 ÷ 2 이므로

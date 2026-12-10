@@ -68,7 +68,7 @@ a.cherrie-list__row:active, button.cherrie-list__row:active, .cherrie-list__row[
 /* 나눔 없는 카드 목록은 상자 안쪽 4px 만큼 행 좌우 여백을 덜어, 행 글자가 카드 글자와 같은 x(pad-box-inline)에서 시작한다 */
 .cherrie-list--card:not(.cherrie-list--divided) .cherrie-list__row { padding-inline: calc(var(--cherrie-pad-box-inline) - var(--cherrie-space-4)); }
 .cherrie-list__body .cherrie-skeleton { width: 100%; }
-@media (max-width: 480px) { .cherrie-list__row { --_gap: var(--cherrie-space-8); padding-inline: var(--cherrie-space-12); } }
+@media (max-width: 479.98px) { .cherrie-list__row { --_gap: var(--cherrie-space-8); padding-inline: var(--cherrie-space-12); } }
 /* 좁은 행: 앞 표시(앞 칸·행에 바로 넣은 아바타) | 본문 두 칸 격자로 바꾸고, 메타·동작은 본문 아래 줄에 본문 시작선을 맞춰 놓는다.
    앞 표시 없는 행을 미는 목록(--_push)에서는 아래 줄 메타·동작도 본문과 같이 민다.
    동작 단추가 있는 행은 420px 미만에서, 짧은 메타(시간·수)만 있는 행은 360px 미만에서 내린다.
