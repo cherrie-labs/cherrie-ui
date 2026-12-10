@@ -32,6 +32,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from versioning import DEV_LINE, RELEASES, REPO, read_version  # noqa: E402
+from tokens_lib import prefix_vars  # noqa: E402  tokens.json 의 var(--이름)을 CSS 에 나가는 var(--cherrie-이름)으로 적는다
 import parts  # noqa: E402  묶음 주소 규칙(scripts/parts.py). 문서 사이트의 assets/parts-url.js 와 같은 규칙이다
 
 MINOR = read_version(ROOT)  # VERSION 파일의 주·부 판(0.1)
@@ -693,9 +694,9 @@ def token_values(data):
     for k in ("spacing", "radius", "shadow", "size", "duration", "easing", "distance", "scale", "blur", "zIndex", "breakpoint"):
         for t in (data.get(k) or {}).get("tokens", []):
             v = t["value"]
-            val = " · ".join(f"{th} `{x}`" for th, x in v.items()) if isinstance(v, dict) else f"`{v}`"
+            val = " · ".join(f"{th} `{x}`" for th, x in v.items()) if isinstance(v, dict) else f"`{prefix_vars(v)}`"
             if t.get("coarse"):
-                val += f" (손가락 화면 `{t['coarse']}`)"
+                val += f" (손가락 화면 `{prefix_vars(t['coarse'])}`)"
             out[t["name"]] = (val, t.get("usage", ""))
     for r in (data.get("density") or {}).get("roles", []):
         vals = r.get("values") or r.get("value") or {}

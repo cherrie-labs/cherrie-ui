@@ -153,7 +153,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Alert
 </div>
 ```
 
-- 변형: 기본(info), `cherrie-alert--success`·`--cherrie-warning`·`--cherrie-danger`.
+- 변형: 기본(info), `cherrie-alert--success`·`--warning`·`--danger`.
 - 테두리 변형 `cherrie-alert--outline`은 상태 수식어와 함께 쓴다(`cherrie-alert cherrie-alert--warning cherrie-alert--outline`). 바탕은 `surface`, 테두리는 1px `border`, 제목은 `text`이고 아이콘만 상태색이다. 카드·표처럼 흰 면이 많은 화면에서 옅은 색 면이 튀어 보일 때 쓴다. 기본은 상태별 옅은 바탕이다.
 - 부분: `__body`, `__title`, `__text`, `__actions`. 아이콘은 첫 자식 `svg`다(`icon-md`).
 - 상태 색은 아이콘과 제목에 쓰고, 본문은 `text` 색이다.

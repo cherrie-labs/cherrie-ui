@@ -150,7 +150,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Text
 ```
 
 - 크기: 기본 `body`(14px) · `--lg`(16px) · `--sm`(13px) · `--caption`(12px).
-- 색: `--muted`(`text-2`) · `--subtle`(`text-3`) · `--cherrie-danger` · `--cherrie-success`. 상태 색은 낱말이나 아이콘과 같이 쓴다.
+- 색: `--muted`(`text-2`) · `--subtle`(`text-3`) · `--danger` · `--success`. 상태 색은 낱말이나 아이콘과 같이 쓴다.
 - 굵기: `--medium` · `--strong`.
 - 자르기: `--truncate`(한 줄 말줄임) · `--clamp-2` · `--clamp-3`. 자른 글은 전체를 화면에서 볼 길(펼치기, 누르면 열리는 상세)을 둔다. 전체를 `title` 말풍선에만 두지 않는다. 손가락 화면에는 마우스 올림이 없다.
 - `--tabular`는 자릿수를 맞춘다. 숫자가 위아래로 놓일 때 쓴다. `--prose`는 `prose-max`에서 멈춘다.

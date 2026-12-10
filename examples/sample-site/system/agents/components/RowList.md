@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add RowList
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 6개(토큰 포함)와 스크립트 3개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 7.9KB · JS 약 3.6KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 6개(토큰 포함)와 스크립트 3개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 7.8KB · JS 약 3.6KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/link.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/row-list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -167,7 +167,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add RowList
 - 앞 표식(`__mark`): 없음 = 열림(빈 원), `data-state="done"` = 끝남(채움 원 + 체크, 제목이 한 단계 옅어진다), `data-state="blocked"` = 막힘(빨간 테두리 원). 표식에 `aria-label`로 낱말을 준다.
 - 제목(`__title`)은 두 줄까지 보이고 넘치면 자른다. 전체 제목은 행을 열면 나오는 상세에 둔다. 행의 `title` 말풍선에 두지 않는다(손가락 화면에는 마우스 올림이 없다). 아랫줄 설명은 `<small>`이다.
 - 분류(`__kind`)는 색 점과 낱말이다. 상태가 아니므로 상태 색이 아니라 차트 색(`--_c: var(--cherrie-data-1)` …)을 쓰고, 한 제품 안에서 분류마다 색을 고정한다.
-- 끝 칸(`__cell--end`)은 오른쪽 정렬이고 본문 글꼴에 `tabular-nums`다(날짜·번호의 자릿수 폭이 같다). 상태에 따라 한 칸이 다른 값을 맡는다: 열린 일은 우선순위(`--cherrie-accent` P0, `--strong` P1), 끝난 일은 완료일과 PR. 둘 이상이면 첫 개만 끝 칸에 두고, 나머지 수 `+n`은 **끝 칸 뒤의 따로 된 열**(`__cell __more`)에 두고, 나머지 PR 번호는 상세에 보인다. 끝 칸 안에 붙이면 그 줄만 날짜·번호가 왼쪽으로 밀려 열이 어긋난다. `+n`이 없는 줄도 빈 칸으로 자리를 지킨다.
+- 끝 칸(`__cell--end`)은 오른쪽 정렬이고 본문 글꼴에 `tabular-nums`다(날짜·번호의 자릿수 폭이 같다). 상태에 따라 한 칸이 다른 값을 맡는다: 열린 일은 우선순위(`--accent` P0, `--strong` P1), 끝난 일은 완료일과 PR. 둘 이상이면 첫 개만 끝 칸에 두고, 나머지 수 `+n`은 **끝 칸 뒤의 따로 된 열**(`__cell __more`)에 두고, 나머지 PR 번호는 상세에 보인다. 끝 칸 안에 붙이면 그 줄만 날짜·번호가 왼쪽으로 밀려 열이 어긋난다. `+n`이 없는 줄도 빈 칸으로 자리를 지킨다.
 - 머리(`__head`)는 표지 한 줄이다(건수는 데이터에서 센다).
 - 행 높이 하한은 표 행과 같은 밀도 역할 `row-h`(`compact` 33 · `regular` 45 · `spacious` 55px, 아래 선 포함)다. 위아래 여백은 10px이고, 오른쪽 여백은 `pad-box-inline`(768px 이상 20, 미만 16)이다. 왼쪽은 앞 표식 칸(28px 가운데 18px 원)의 빈 4px만큼 덜어 16(768px 미만 12)이다. 행 안 단추는 `control-h-row`다.
 

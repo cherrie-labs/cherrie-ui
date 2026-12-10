@@ -424,7 +424,7 @@
   --cherrie-bp-xl: 1440px;
   --cherrie-font-sans: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --cherrie-font-display: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --cherrie-font-mono: "IBM Plex Mono", "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", cherrie-monospace, Menlo, monospace;
+  --cherrie-font-mono: "IBM Plex Mono", "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", ui-monospace, Menlo, monospace;
   --cherrie-type-display-lg-size: 56px;
   --cherrie-type-display-lg-line: 64px;
   --cherrie-type-display-lg-weight: 700;
@@ -1409,7 +1409,7 @@ a.cherrie-avatar { text-decoration: none; }
 .cherrie-badge--count[data-pop], .cherrie-badge--count.is-popping { animation: cherrie-badge-pop var(--cherrie-duration-very-slow) var(--cherrie-ease-bounce) both; }
 @keyframes cherrie-badge-pop { from { opacity: 0; scale: 0; } }
 /* 옅은 변형(.cherrie-badge--subtle): 상태 배지가 한 화면에 많아 색이 시끄러울 때 쓴다.
-   바탕과 글자는 회색이고 점만 상태색이다(상태 수식어의 --_dot 을 그대로 받는다). 예: --cherrie-warning.--subtle 은 회색 바탕에 주황 점.
+   바탕과 글자는 회색이고 점만 상태색이다(상태 수식어의 --_dot 을 그대로 받는다). 예: --warning.--subtle 은 회색 바탕에 주황 점.
    상태 수식어 뒤에 와야 이기므로 선택자를 둘로 써 우선순위를 올린다 */
 .cherrie-badge.cherrie-badge--subtle { --_soft: var(--cherrie-surface-sunken); --_ink: var(--cherrie-text-2); }
 /* 펼친 행처럼 바탕이 이미 sunken 인 자리에서는 흰 면으로 띄운다 */
@@ -5740,7 +5740,7 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
 }
 /* 꺾지 않는 칸 안의 태그 묶음도 한 줄로 둔다. 남는 폭을 가질 열이 있는 표에서 이 열은 내용 폭으로 줄어, 줄바꿈을 허용하면 태그가 세로로 쌓인다 */
 .cherrie-table__nowrap .cherrie-tag-group, .cherrie-table__nowrap.cherrie-tag-group { flex-wrap: nowrap; }
-/* 칸 안 글자 색: 상태를 글자색으로만 알리는 짧은 값(「주문 제작」·재고 0). cherrie-text--muted·--cherrie-danger 는 본문 글자(copy-body)를 다시 정해
+/* 칸 안 글자 색: 상태를 글자색으로만 알리는 짧은 값(「주문 제작」·재고 0). cherrie-text--muted·--danger 는 본문 글자(copy-body)를 다시 정해
    칸 글자(copy-cell)와 크기가 갈리므로, 칸 안에서는 글자 크기를 두고 색만 바꾼다. 위험 값은 색만으로 알리지 않도록 600 으로 굵게 둔다 */
 .cherrie-table__muted { color: var(--cherrie-text-2); }
 .cherrie-table__danger { color: var(--cherrie-danger-text); font-weight: 600; }

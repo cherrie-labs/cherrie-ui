@@ -31,7 +31,7 @@
 ```
 
 - 라벨은 `overline`(`font-mono`), 숫자는 `stat` 스타일(600, 줄 높이 1.2, 자간 -0.02em)에 `tabular-nums`다. 제목(700)보다 한 단계 가볍다.
-- 변화량은 화살표 아이콘과 글자가 같이 간다. 좋은 쪽은 `cherrie-stat__delta--success`, 나쁜 쪽은 `--cherrie-danger`. 위·아래 방향은 아이콘으로 정한다.
+- 변화량은 화살표 아이콘과 글자가 같이 간다. 좋은 쪽은 `cherrie-stat__delta--success`, 나쁜 쪽은 `--danger`. 위·아래 방향은 아이콘으로 정한다.
 - 스파크라인은 선택이다. `Chart`의 `sparkline`이 그린다(축 없이 선 하나, 마지막 점, 올리면 값). 선은 `data-1`이고 spec은 `Chart`의 문서를 따른다. 옛 `svg.cherrie-stat__spark` 직접 그리기도 그대로 동작한다.
 - `cherrie-stat-group`은 타일을 자동 열 격자로 놓는다.
 - 단위는 숫자에 붙여 쓴다(「24,000원」). 마크업에 공백 문자를 넣지 않고, 숫자와 단위 사이는 CSS가 2px만 띄운다.

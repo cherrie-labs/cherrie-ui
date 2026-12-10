@@ -163,7 +163,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add StatusB
 </div>
 ```
 
-- 칸은 `cherrie-status-bar__seg`이고 건수는 `--_n`이다. 칸 색은 채움 색(`success-fill` 등, 진한 상태 색보다 채도가 낮다)이고 상태 변형 `--cherrie-success`·`--cherrie-info`·`--cherrie-warning`·`--cherrie-danger`, 없으면 중립(시작 전), `--later`는 빗금(이번 범위 밖)이다. 뜻은 README의 상태 색 표를 따른다.
+- 칸은 `cherrie-status-bar__seg`이고 건수는 `--_n`이다. 칸 색은 채움 색(`success-fill` 등, 진한 상태 색보다 채도가 낮다)이고 상태 변형 `--success`·`--info`·`--warning`·`--danger`, 없으면 중립(시작 전), `--later`는 빗금(이번 범위 밖)이다. 뜻은 README의 상태 색 표를 따른다.
 - 크기: 기본 6px(표·카드 안), `cherrie-status-bar--lg` 10px(화면 맨 위 하나).
 - 범례는 `cherrie-status-bar__legend` 안의 `cherrie-status-bar__key`(같은 상태 변형)와 건수 `cherrie-status-bar__n`이다.
 - 막대와 비율 숫자를 한 줄에 두려면 `cherrie-status-bar-field`로 감싸고 숫자는 `__value`다.

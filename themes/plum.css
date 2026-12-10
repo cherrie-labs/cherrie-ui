@@ -38,7 +38,7 @@
 :root {
   --cherrie-font-sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
   --cherrie-font-display: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-  --cherrie-font-mono: cherrie-monospace, Menlo, Consolas, "Apple SD Gothic Neo", "Malgun Gothic", monospace;
+  --cherrie-font-mono: ui-monospace, Menlo, Consolas, "Apple SD Gothic Neo", "Malgun Gothic", monospace;
   --cherrie-radius-xs: 3px;
   --cherrie-radius-sm: 5px;
   --cherrie-radius-md: 6px;

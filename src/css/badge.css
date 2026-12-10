@@ -26,7 +26,7 @@
 .cherrie-badge--count[data-pop], .cherrie-badge--count.is-popping { animation: cherrie-badge-pop var(--cherrie-duration-very-slow) var(--cherrie-ease-bounce) both; }
 @keyframes cherrie-badge-pop { from { opacity: 0; scale: 0; } }
 /* 옅은 변형(.cherrie-badge--subtle): 상태 배지가 한 화면에 많아 색이 시끄러울 때 쓴다.
-   바탕과 글자는 회색이고 점만 상태색이다(상태 수식어의 --_dot 을 그대로 받는다). 예: --cherrie-warning.--subtle 은 회색 바탕에 주황 점.
+   바탕과 글자는 회색이고 점만 상태색이다(상태 수식어의 --_dot 을 그대로 받는다). 예: --warning.--subtle 은 회색 바탕에 주황 점.
    상태 수식어 뒤에 와야 이기므로 선택자를 둘로 써 우선순위를 올린다 */
 .cherrie-badge.cherrie-badge--subtle { --_soft: var(--cherrie-surface-sunken); --_ink: var(--cherrie-text-2); }
 /* 펼친 행처럼 바탕이 이미 sunken 인 자리에서는 흰 면으로 띄운다 */

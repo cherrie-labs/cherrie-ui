@@ -193,9 +193,9 @@
   ]
  },
  "size": {
-  "dist/armatura.min.css": 43031,
+  "dist/armatura.min.css": 43001,
   "dist/armatura.min.js": 120353,
-  "dist/parts/tokens.min.css": 4264,
+  "dist/parts/tokens.min.css": 4259,
   "dist/parts/css/00-base.min.css": 1415,
   "dist/parts/css/accordion.min.css": 550,
   "dist/parts/css/action-bar.min.css": 470,

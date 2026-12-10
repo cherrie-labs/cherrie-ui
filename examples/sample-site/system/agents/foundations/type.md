@@ -172,7 +172,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품
 | --- | --- | --- |
 | `font-sans` | `"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif` |  |
 | `font-display` | `"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif` |  |
-| `font-mono` | `"IBM Plex Mono", "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", cherrie-monospace, Menlo, monospace` |  |
+| `font-mono` | `"IBM Plex Mono", "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", ui-monospace, Menlo, monospace` |  |
 | `type-display-lg` | fontSize `56px` · lineHeight `64px` · fontWeight `700` · letterSpacing `-0.035em` | 랜딩 첫 제목. 한 화면에 하나만. 599px 이하 화면에서는 좁은 화면의 `display`와 같은 31px / 38px로 내린다. 그래야 390 폭에서 열 자리 숫자·짧은 제목이 한 글자만 다음 줄로 넘어가지 않고, 쪽 제목보다 커지지 않는다. |
 | `type-display` | fontSize `36px` · lineHeight `44px` · fontWeight `700` · letterSpacing `-0.03em` | 답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」)·첫 화면의 큰 숫자. 숫자에는 `tabular-nums`를 켠다. 599px 이하 화면에서는 31px / 38px. |
 | `type-heading-1` | fontSize `26px` · lineHeight `32px` · fontWeight `700` · letterSpacing `-0.02em` | 화면 제목 h1. 599px 이하 화면에서는 24px / 32px. |

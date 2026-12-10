@@ -116,8 +116,25 @@ def test_add_remove_update():
         s = state(d)
         check(s["min"] is True and s["components"] == ["Button", "Table"], f"update 뒤 기록 {s}")
         check(sh(d, "add", "Badge").returncode == 0 and state(d)["min"] is True, "압축판 기록이 다음 add 에도 남는다")
-        check(sh(d, "add", "Badge", "--tag", "v0.1.99").returncode != 0, "기록된 판과 다른 --tag 를 add 가 받아들였다")
+        check(sh(d, "add", "Badge", "--tag", "v0.2.99").returncode != 0, "기록된 판과 다른 --tag 를 add 가 받아들였다")
         check(sh(d, "remove", "Button", "Table", "Badge", "--icons", "arrow-right").returncode != 0, "다 빼기를 받아들였다")
+
+
+def test_layer_name_follows_the_fetched_version():
+    """받은 판의 tokens.css 가 정한 층 이름을 쓴다(0.1 판은 armatura, 0.2 판은 cherrie)"""
+    for layer in ("armatura", "cherrie"):
+        with tempfile.TemporaryDirectory() as src, tempfile.TemporaryDirectory() as d:
+            for name in ("src", "dist"):
+                os.symlink(ROOT / name, Path(src) / name)
+            css = (ROOT / "tokens.css").read_text()
+            (Path(src) / "tokens.css").write_text(css.replace("@layer cherrie {", f"@layer {layer} {{"))
+            env = {**os.environ, "ARMATURA_SOURCE": src}
+            r = subprocess.run([os.environ.get("SH", "sh"), str(ROOT / "install.sh"), "add", "Button"], cwd=d, env=env, capture_output=True, text=True)
+            check(r.returncode == 0, f"층 {layer}: 실패 {r.stderr}")
+            out = (Path(d) / "armatura/armatura.css").read_text()
+            other = "cherrie" if layer == "armatura" else "armatura"
+            check(f"\n@layer {layer} {{\n\n" in out and out.rstrip().endswith(f"}} /* @layer {layer} */"), f"층 {layer}: 감싸는 층 이름이 받은 판과 다르다")
+            check(f"@layer {other}" not in out, f"층 {layer}: 다른 판의 층 이름 {other} 이 섞였다")
 
 
 def test_errors_write_nothing():
@@ -136,7 +153,7 @@ def test_errors_write_nothing():
 
 
 if __name__ == "__main__":
-    for t in (test_parts_txt_fresh, test_same_as_parts, test_check_spacing_skips, test_add_remove_update, test_errors_write_nothing):
+    for t in (test_parts_txt_fresh, test_same_as_parts, test_check_spacing_skips, test_add_remove_update, test_layer_name_follows_the_fetched_version, test_errors_write_nothing):
         t()
     if failures:
         print("test_install: 실패\n- " + "\n- ".join(failures))

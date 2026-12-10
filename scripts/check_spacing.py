@@ -61,7 +61,7 @@ ARMATURA_COPIES = {"armatura.css", "armatura.js"}
 # 원본이 만드는 머리(tokens.css·dist/armatura.css 「/* Armatura — generated」, bundle.css 「/* Armatura — 컴포넌트」,
 # bundle.js·dist/armatura.js 「/* @ds-bundle」)와 USING 이 적으라는 「/* Armatura @<sha> */」
 ARMATURA_MARK = re.compile(r"^\s*/\*\s*(?:Armatura\s*(?:@|—)|@ds-bundle)")
-ARMATURA_LAYER = re.compile(r"@layer\s+cherrie\s*\{")
+ARMATURA_LAYER = re.compile(r"@layer\s+(?:cherrie|armatura)\s*\{")
 # jsDelivr 묶음 주소(combine)로 받은 파일. jsDelivr 가 맨 위에 「Combined by jsDelivr.」와 원래 파일 목록을 단다
 JSDELIVR_MARK = re.compile(r"Combined by jsDelivr\.[\s\S]{0,300}?/gh/yjun1806/armatura@")
 DENSITY_FILES = ("index.html", "public/index.html", "src/app.html", "app.html")

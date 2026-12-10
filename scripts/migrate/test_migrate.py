@@ -18,7 +18,7 @@ import migrate  # noqa: E402
 # 규칙 목록과 무관하게 동작을 시험하도록 작은 규칙을 따로 만든다
 SMALL = {
     "class": {"from": "ui-", "to": "cherrie-",
-              "names": ["btn", "btn--lg", "dialog", "dialog__head", "dialog-in", "type-body", "dialog:open"],
+              "names": ["btn", "btn--lg", "dialog", "dialog__head", "dialog-in", "type-body", "dialog:open", "alert--text", "btn--surface-x"],
               "stems": ["stack--", "grid--gap-", "cal-", "type-"]},
     "attribute": {"from": "data-ui", "to": "data-cherrie", "names": ["", "-open", "-close"]},
     "cssVar": {"from": "--", "to": "--cherrie-",
@@ -59,7 +59,7 @@ class ClassNames(unittest.TestCase):
         self.assertEqual(run('[class*="ui-"]'), '[class*="cherrie-"]')
 
     def test_unknown_left_unless_prefix_all(self):
-        text, counts, unknown = migrate.convert("a ui-mine b", migrate.Rules(SMALL))
+        text, counts, unknown, _ = migrate.convert("a ui-mine b", migrate.Rules(SMALL))
         self.assertEqual(text, "a ui-mine b")
         self.assertEqual(dict(unknown), {"ui-mine": 1})
         self.assertEqual(run("a ui-mine b", prefix_all=True), "a cherrie-mine b")
@@ -105,6 +105,68 @@ class CssVars(unittest.TestCase):
         self.assertEqual(run("`--type-*` 와 --type-"), "`--cherrie-type-*` 와 --cherrie-type-")
         self.assertEqual(run('name = "--ui-anchor-" + n'), 'name = "--cherrie-anchor-" + n')
         self.assertEqual(run("--type-body-size"), "--type-body-size")  # 줄기는 뒤가 이어지면 바꾸지 않는다(이름 목록이 맡는다)
+
+
+class BareVarsAreNotTokens(unittest.TestCase):
+    """글 속 클래스 변형 줄임말(--warning, --text 등)을 토큰으로 오인하지 않는다."""
+
+    def conv(self, text):
+        return migrate.convert(text, migrate.Rules(SMALL))
+
+    def test_backticked_modifier_shorthand_stays(self):
+        for s in ["`--text`", "`ui-alert--text`·`--text`", "변형 --text 는 클래스 뒤에 붙는다"]:
+            out, _, _, notes = self.conv(s)
+            self.assertNotIn("--cherrie-", out, s)
+            self.assertEqual(out.replace("ui-alert", "cherrie-alert"), s.replace("ui-alert", "cherrie-alert"))
+            self.assertTrue([k for k in notes if k.startswith("글 속 맨 --이름")], s)
+
+    def test_modifier_class_still_converted_but_not_shorthand(self):
+        out = migrate.convert("`ui-alert--text`·`--text`", migrate.Rules(SMALL))[0]
+        self.assertEqual(out, "`cherrie-alert--text`·`--text`")
+
+    def test_bare_token_not_a_modifier_is_converted_in_prose(self):
+        self.assertEqual(run("토큰 `--surface` 와 `--radius-xl`"), "토큰 `--cherrie-surface` 와 `--cherrie-radius-xl`")
+
+    def test_sure_contexts_are_converted(self):
+        self.assertEqual(run("var(--text)  var( --surface, red)"), "var(--cherrie-text)  var( --cherrie-surface, red)")
+        self.assertEqual(run("--text: red; --surface :blue"), "--cherrie-text: red; --cherrie-surface :blue")
+        self.assertEqual(run("el.style.removeProperty(`--text`); getPropertyValue(\"--text\")"),
+                         "el.style.removeProperty(`--cherrie-text`); getPropertyValue(\"--cherrie-text\")")
+
+    def test_prose_declaration_example_in_backticks_is_not_declaration(self):
+        out = run("`--text` 와 `--text-2`: 둘 다 줄임말")
+        self.assertIn("`--text`", out)
+
+
+class Notices(unittest.TestCase):
+    def conv(self, text):
+        return migrate.convert(text, migrate.Rules(SMALL))
+
+    def test_bare_ui_in_prose_stays_and_is_noted(self):
+        out, _, _, notes = self.conv("접두는 `ui-` 이고 ui-* 로 찾는다")
+        self.assertEqual(out, "접두는 `ui-` 이고 ui-* 로 찾는다")
+        self.assertEqual(notes["글 속 맨 ui-"]["ui-"], 2)
+
+    def test_paths_stay_and_are_noted(self):
+        for s in ["![x](/ui-btn.png)", "src/ui-dialog/x.css", "a ui-btn.png b", "href=\"ui-dialog.html\""]:
+            out, _, _, notes = self.conv(s)
+            self.assertEqual(out, s, s)
+            self.assertIn("경로 속 이름", notes, s)
+
+    def test_class_chain_is_not_a_path(self):
+        self.assertEqual(run(".ui-btn.is-on .ui-btn.ui-btn--lg"), ".cherrie-btn.is-on .cherrie-btn.cherrie-btn--lg")
+
+    def test_unconvertible_forms_are_noted(self):
+        cases = {
+            "정규식 \\bui-": r're.compile(r"\bui-btn")',
+            "dataset.ui*": "el.dataset.ui; el.dataset.uiClose",
+            "조립하는 변수 이름": "`var(--${x})` '--' + x",
+        }
+        for kind, s in cases.items():
+            out, _, _, notes = self.conv(s)
+            self.assertIn(kind, notes, s)
+        out = self.conv("el.dataset.uiClose")[0]
+        self.assertEqual(out, "el.dataset.uiClose")
 
 
 class LayerAndGlobal(unittest.TestCase):

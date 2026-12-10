@@ -155,7 +155,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Timelin
 </ol>
 ```
 
-- 점 색: `--cherrie-success` · `--cherrie-info` · `--cherrie-warning` · `--cherrie-danger`, 없으면 중립. 뜻은 상태 색 표를 따른다.
+- 점 색: `--success` · `--info` · `--warning` · `--danger`, 없으면 중립. 뜻은 상태 색 표를 따른다.
 - 진행 중인 항목은 `aria-current="step"`이다. 점이 속 빈 링이 된다.
 - 시각은 한 제품 안에서 한 꼴(`10-15 16:46`)로 쓴다.
 - 사람은 `Avatar`의 `cherrie-avatar cherrie-avatar--sm`을 재사용한다.

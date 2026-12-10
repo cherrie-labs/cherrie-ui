@@ -23,8 +23,8 @@
   | 단추 | 바탕 | hover | 누름 | 글자 |
   | --- | --- | --- | --- | --- |
   | 주(`--primary`) | `accent` | `accent-hover` | `accent-pressed` | `text-on-accent` |
-  | 키(`--cherrie-key`) | `key-solid` | `key-solid-hover` | `key-solid-pressed` | `text-on-key` |
-  | 위험(`--cherrie-danger`) | `danger` | `danger-hover` | `danger-pressed` | `text-on-danger` |
+  | 키(`--key`) | `key-solid` | `key-solid-hover` | `key-solid-pressed` | `text-on-key` |
+  | 위험(`--danger`) | `danger` | `danger-hover` | `danger-pressed` | `text-on-danger` |
 
   카드는 바탕 대신 테두리(`border` → `border-strong`)로 알린다.
 - **hover는 hover가 되는 기기에서만 그린다.** hover 바탕·테두리·밑줄은 `@media (hover: hover)` 안에 둔다. 손가락 화면은 누른 뒤에도 `:hover`가 남아, 감싸지 않으면 방금 누른 행이 계속 칠해져 보인다. 대신 손가락 화면에서도 누르는 동안(`:active`)의 모양은 보인다. 행·메뉴 항목·탭·날짜 칸은 누르는 동안 `surface-pressed`를 칠한다.

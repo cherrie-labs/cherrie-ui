@@ -18,7 +18,7 @@
 
 ## 쓰는 컴포넌트
 
-`TopNav` · `MobileNav`(전체 화면 메뉴) · `Page`(띠 쪽 틀 · 띠 · 쪽 머리) · `SegmentedControl` · `Grid` · `Card` · `Badge` · `Heading` · `Text` · `Button`(`--lg`, `--block`, `--cherrie-text`) · `Stack` · `Cluster` · `Section` · `Table` · `Icon` · `Accordion`.
+`TopNav` · `MobileNav`(전체 화면 메뉴) · `Page`(띠 쪽 틀 · 띠 · 쪽 머리) · `SegmentedControl` · `Grid` · `Card` · `Badge` · `Heading` · `Text` · `Button`(`--lg`, `--block`, `--text`) · `Stack` · `Cluster` · `Section` · `Table` · `Icon` · `Accordion`.
 
 ## 행동
 

@@ -16,7 +16,7 @@
 """
 import re
 
-from tokens_lib import ROOT
+from tokens_lib import ROOT, prefix_vars
 
 PX = re.compile(r"^(-?\d+(?:\.\d+)?)px$")
 REF = re.compile(r"^\{(.+)\}$")
@@ -46,7 +46,7 @@ def type_styles(doc):
 
 def css_value(v):
     m = REF.match(v)
-    return f"var(--cherrie-{m.group(1)})" if m else v
+    return f"var(--cherrie-{m.group(1)})" if m else prefix_vars(v)
 
 
 def px_of(value, raw, depth=0):
@@ -165,7 +165,8 @@ def frame_helper_decls(den, level, styles):
             if isinstance(v, str) and v in roles:
                 out += [(f"--cherrie-{frame}-{rn}{sx}", f"var(--cherrie-{v}{sx})") for sx in ("", "-size", "-line", "-tracking")]
             else:
-                out += [(f"--cherrie-{frame}-{k[len("--cherrie-"):]}", val) for k, val in type_decls(rn, v, styles)]
+                pre = "--cherrie-"  # f 문자열 안에 같은 따옴표를 쓰면 Python 3.12 앞 판에서 문법 오류다
+                out += [(f"{pre}{frame}-{k[len(pre):]}", val) for k, val in type_decls(rn, v, styles)]
     return out
 
 
@@ -229,7 +230,7 @@ def build(doc):
         lines.append("")
     lines.append(f"/* 폭 — {den['width']['attribute']}. 밀도 블록 뒤에 둔다 */")
     for rule in den["width"]["rules"]:
-        lines.append(rule["selector"] + " { " + " ".join(f"--cherrie-{k}: {v};" for k, v in rule["values"].items()) + " }")
+        lines.append(rule["selector"] + " { " + " ".join(f"--cherrie-{k}: {prefix_vars(v)};" for k, v in rule["values"].items()) + " }")
     lines.append("")
     return lines, blocks
 

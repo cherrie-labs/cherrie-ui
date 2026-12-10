@@ -154,7 +154,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Spinner
 ```
 
 - 기본 `cherrie-spinner`(16px, 선 2px)는 `Button`과 같은 클래스다. 크기 변형만 더한다: `--md` 20px · `--lg` 24px(선 2.5px) · `--xl` 32px.
-- 색은 글자색(`currentColor`)을 따른다. `--cherrie-accent`는 강조색이다.
+- 색은 글자색(`currentColor`)을 따른다. `--accent`는 강조색이다.
 - `cherrie-loading`은 스피너와 「불러오는 중」 글자를 가로로 놓는다(`text-2`).
 
 ## 예시 묶음

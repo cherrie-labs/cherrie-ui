@@ -23,7 +23,7 @@
 </div>
 ```
 
-- 상태: 기본(`info`) · `--cherrie-success` · `--cherrie-warning` · `--cherrie-danger` · `--brand`(`accent` 바탕, `text-on-accent` 글자).
+- 상태: 기본(`info`) · `--success` · `--warning` · `--danger` · `--brand`(`accent` 바탕, `text-on-accent` 글자).
 - 여러 개는 `cherrie-banner-stack` 안에 쌓는다.
 - 동작 단추는 `cherrie-btn--secondary cherrie-btn--sm`이 두 바탕 모두에 맞는다. 휴대폰(480px 이하)에서는 문장이 줄바꿈되고 단추는 문장 아래로 내려온다.
 

@@ -68,7 +68,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Templat
 
 ## 쓰는 부품
 
-`AppShell`(`--rail`) · `SidebarNav` · `SegmentedControl` · `List`(`role="listbox"` 선택 목록, 카드 목록) · `Avatar` · `StatusDot`(`--cherrie-key`, 안 읽음) · `Tooltip` · `Button` · `Heading` · `Text` · `Markdown`(`cherrie-prose`) · `Tag` · `Section` · `EmptyState`(`--compact`) · `Toast`(되돌리기) · `Drawer`(좁은 폭 메일함).
+`AppShell`(`--rail`) · `SidebarNav` · `SegmentedControl` · `List`(`role="listbox"` 선택 목록, 카드 목록) · `Avatar` · `StatusDot`(`--key`, 안 읽음) · `Tooltip` · `Button` · `Heading` · `Text` · `Markdown`(`cherrie-prose`) · `Tag` · `Section` · `EmptyState`(`--compact`) · `Toast`(되돌리기) · `Drawer`(좁은 폭 메일함).
 
 ## 행동
 
@@ -84,7 +84,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Templat
 
 - 칸 머리는 상단 막대와 같은 `bar`(56px) 높이에 아래 선을 둔다. 두 칸의 머리 선이 한 줄로 이어진다.
 - 읽기 창 본문은 `measure`에서 멈추고 창 가운데에 둔다. 넓은 창에서 왼쪽에 붙여 오른쪽만 비우지 않는다.
-- 안 읽음 점(`--cherrie-key`)은 화면에 몇 개만 나오는 표시다. 안 읽은 것이 많은 목록이면 점 대신 건수와 굵기로 나눈다.
+- 안 읽음 점(`--key`)은 화면에 몇 개만 나오는 표시다. 안 읽은 것이 많은 목록이면 점 대신 건수와 굵기로 나눈다.
 - 목록 행 안에 단추를 넣지 않는다(`role="option"` 안에는 조작 요소가 들어가지 않는다). 행 동작은 읽기 창 머리에 둔다.
 - 시각은 하루 안이면 「09:42」, 그보다 오래되면 「12월 3일」이다(`Cherrie.format.date`·`day`).
 

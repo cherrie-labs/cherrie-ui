@@ -4,7 +4,7 @@ import sys
 
 import build_themes
 import density
-from tokens_lib import ROOT, load, themes
+from tokens_lib import ROOT, load, prefix_vars, themes
 
 OUT = ROOT / "tokens.css"
 LENGTH_KEYS = ("fontSize", "lineHeight", "letterSpacing")
@@ -14,7 +14,7 @@ COARSE_MEDIA = "(pointer: coarse)"
 
 def css_value(v):
     m = re.fullmatch(r"\{(.+)\}", v)
-    return f"var(--cherrie-{m.group(1)})" if m else v
+    return f"var(--cherrie-{m.group(1)})" if m else prefix_vars(v)
 
 
 def per_theme(doc, families):
@@ -73,7 +73,7 @@ def layout_blocks(doc):
     out = ["/* 배치 블록 매개변수 — 블록 하나에만 준다. 물려주면 바깥 블록의 값이 안쪽 블록까지 내려간다(tokens.json layout.params) */"]
     out += [f'@property --cherrie-{p["name"]} {{ syntax: "*"; inherits: false; }}' for p in lay.get("params", [])]
     out += ["", "/* 배치 맥락 변수 — 부모 블록이 내보내고 자식이 읽는다(tokens.json layout.context) */", ":root {"]
-    out += [f"  --cherrie-{c['name']}: {c['value']};" for c in lay.get("context", [])]
+    out += [f"  --cherrie-{c['name']}: {prefix_vars(c['value'])};" for c in lay.get("context", [])]
     return out + ["}", ""]
 
 
@@ -96,7 +96,7 @@ def main():
     for fam, body in doc.items():
         if fam in ("name", "color", "presets", "type", "shadow", "density") or not isinstance(body, dict):
             continue
-        lines += [f"  --cherrie-{t['name']}: {t['value']};" for t in body.get("tokens", [])]
+        lines += [f"  --cherrie-{t['name']}: {prefix_vars(t['value'])};" for t in body.get("tokens", [])]
     for key, stack in doc["type"]["families"].items():
         lines.append(f"  --cherrie-font-{key}: {stack};")
     fams = doc["type"]["families"]
@@ -116,7 +116,7 @@ def main():
     lines += preset_blocks(doc)
     lines += media_block(NARROW_MEDIA, [decl for st, _ in styles if "narrow" in st for decl in narrow_decls(st)])
     lines += media_block(COARSE_MEDIA, [
-        f"--cherrie-{t['name']}: {t['coarse']}" for body in doc.values() if isinstance(body, dict)
+        f"--cherrie-{t['name']}: {prefix_vars(t['coarse'])}" for body in doc.values() if isinstance(body, dict)
         for t in body.get("tokens", []) if "coarse" in t])
     # 밀도 역할 토큰과 폭 규칙. 검사 일곱 가운데 하나라도 어기면 tokens.css 를 쓰지 않고 멈춘다
     den_lines, errors = density.run(doc)

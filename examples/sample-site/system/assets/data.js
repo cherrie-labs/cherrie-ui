@@ -2899,7 +2899,7 @@ window.SystemData = {
   "families": {
    "sans": "\"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif",
    "display": "\"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif",
-   "mono": "\"IBM Plex Mono\", \"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", cherrie-monospace, Menlo, monospace"
+   "mono": "\"IBM Plex Mono\", \"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", ui-monospace, Menlo, monospace"
   },
   "groups": [
    {
@@ -3339,7 +3339,7 @@ window.SystemData = {
    },
    {
     "name": "prose-max",
-    "value": "var(--cherrie-measure)",
+    "value": "var(--measure)",
     "usage": "`measure`의 옛 이름. 새 CSS는 `measure`를 읽는다."
    },
    {
@@ -3689,7 +3689,7 @@ window.SystemData = {
     {
      "selector": ":root[data-width=\"read\"]",
      "values": {
-      "content-max": "var(--cherrie-read-max)"
+      "content-max": "var(--read-max)"
      }
     },
     {
@@ -12046,7 +12046,7 @@ window.SystemData = {
    "fonts": {
     "sans": "\"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif",
     "display": "\"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif",
-    "mono": "\"IBM Plex Mono\", \"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", cherrie-monospace, Menlo, monospace"
+    "mono": "\"IBM Plex Mono\", \"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", ui-monospace, Menlo, monospace"
    },
    "import": null,
    "radius": {
@@ -12092,7 +12092,7 @@ window.SystemData = {
    "fonts": {
     "sans": "\"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif",
     "display": "Hahmlet, \"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", serif",
-    "mono": "\"IBM Plex Mono\", \"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", cherrie-monospace, Menlo, monospace"
+    "mono": "\"IBM Plex Mono\", \"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", ui-monospace, Menlo, monospace"
    },
    "import": "https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&display=swap",
    "radius": {
@@ -12138,7 +12138,7 @@ window.SystemData = {
    "fonts": {
     "sans": "\"IBM Plex Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif",
     "display": "\"IBM Plex Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif",
-    "mono": "\"IBM Plex Mono\", \"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", cherrie-monospace, Menlo, monospace"
+    "mono": "\"IBM Plex Mono\", \"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", ui-monospace, Menlo, monospace"
    },
    "import": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap",
    "radius": {
@@ -12167,7 +12167,7 @@ window.SystemData = {
    "name": "자두",
    "summary": "자주 키 컬러에 운영체제 글꼴, 조금 좁힌 모서리, 그림자 대신 1px 고리다. 글꼴을 내려받지 않는 업무 도구에 맞춘다.",
    "file": "themes/plum.css",
-   "css": "/* Armatura 견본 테마 「자두」(plum) — themes/themes.json 에서 만든 파일이다. 손으로 고치지 않는다.\n   자주 키 컬러에 운영체제 글꼴, 조금 좁힌 모서리, 그림자 대신 1px 고리다. 글꼴을 내려받지 않는 업무 도구에 맞춘다.\n   대표색 #ae3ec9 → brand-50~900. tokens.css 다음에 불러온다. 바꾸는 값: 브랜드 색 · 글꼴 · 모서리 · 그림자. */\n\n:root, [data-theme=\"light\"] {\n  --cherrie-brand-50: oklch(97.5% 0.017 319);\n  --cherrie-brand-100: oklch(94.0% 0.039 319);\n  --cherrie-brand-200: oklch(87.0% 0.087 319);\n  --cherrie-brand-300: oklch(77.0% 0.148 319);\n  --cherrie-brand-400: oklch(60.8% 0.219 319);\n  --cherrie-brand-500: oklch(59.0% 0.232 319);\n  --cherrie-brand-600: oklch(51.0% 0.208 319);\n  --cherrie-brand-700: oklch(44.0% 0.180 319);\n  --cherrie-brand-800: oklch(36.0% 0.142 319);\n  --cherrie-brand-900: oklch(28.0% 0.104 319);\n  --cherrie-shadow-xs: 0 0 0 1px oklch(22% 0.01 319 / 0.08);\n  --cherrie-shadow-sm: 0 0 0 1px oklch(22% 0.01 319 / 0.1);\n  --cherrie-shadow-md: 0 0 0 1px oklch(22% 0.01 319 / 0.14), 0 2px 4px oklch(22% 0.01 319 / 0.06);\n  --cherrie-shadow-lg: 0 0 0 1px oklch(22% 0.01 319 / 0.16), 0 4px 8px oklch(22% 0.01 319 / 0.08);\n}\n\n[data-theme=\"dark\"] {\n  --cherrie-shadow-xs: 0 0 0 1px oklch(100% 0 0 / 0.08);\n  --cherrie-shadow-sm: 0 0 0 1px oklch(100% 0 0 / 0.1);\n  --cherrie-shadow-md: 0 0 0 1px oklch(100% 0 0 / 0.14), 0 2px 4px oklch(0% 0 0 / 0.4);\n  --cherrie-shadow-lg: 0 0 0 1px oklch(100% 0 0 / 0.16), 0 4px 8px oklch(0% 0 0 / 0.5);\n}\n\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme]) {\n    --cherrie-shadow-xs: 0 0 0 1px oklch(100% 0 0 / 0.08);\n    --cherrie-shadow-sm: 0 0 0 1px oklch(100% 0 0 / 0.1);\n    --cherrie-shadow-md: 0 0 0 1px oklch(100% 0 0 / 0.14), 0 2px 4px oklch(0% 0 0 / 0.4);\n    --cherrie-shadow-lg: 0 0 0 1px oklch(100% 0 0 / 0.16), 0 4px 8px oklch(0% 0 0 / 0.5);\n  }\n}\n\n:root {\n  --cherrie-font-sans: system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif;\n  --cherrie-font-display: system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif;\n  --cherrie-font-mono: cherrie-monospace, Menlo, Consolas, \"Apple SD Gothic Neo\", \"Malgun Gothic\", monospace;\n  --cherrie-radius-xs: 3px;\n  --cherrie-radius-sm: 5px;\n  --cherrie-radius-md: 6px;\n  --cherrie-radius-lg: 8px;\n  --cherrie-radius-xl: 10px;\n}\n",
+   "css": "/* Armatura 견본 테마 「자두」(plum) — themes/themes.json 에서 만든 파일이다. 손으로 고치지 않는다.\n   자주 키 컬러에 운영체제 글꼴, 조금 좁힌 모서리, 그림자 대신 1px 고리다. 글꼴을 내려받지 않는 업무 도구에 맞춘다.\n   대표색 #ae3ec9 → brand-50~900. tokens.css 다음에 불러온다. 바꾸는 값: 브랜드 색 · 글꼴 · 모서리 · 그림자. */\n\n:root, [data-theme=\"light\"] {\n  --cherrie-brand-50: oklch(97.5% 0.017 319);\n  --cherrie-brand-100: oklch(94.0% 0.039 319);\n  --cherrie-brand-200: oklch(87.0% 0.087 319);\n  --cherrie-brand-300: oklch(77.0% 0.148 319);\n  --cherrie-brand-400: oklch(60.8% 0.219 319);\n  --cherrie-brand-500: oklch(59.0% 0.232 319);\n  --cherrie-brand-600: oklch(51.0% 0.208 319);\n  --cherrie-brand-700: oklch(44.0% 0.180 319);\n  --cherrie-brand-800: oklch(36.0% 0.142 319);\n  --cherrie-brand-900: oklch(28.0% 0.104 319);\n  --cherrie-shadow-xs: 0 0 0 1px oklch(22% 0.01 319 / 0.08);\n  --cherrie-shadow-sm: 0 0 0 1px oklch(22% 0.01 319 / 0.1);\n  --cherrie-shadow-md: 0 0 0 1px oklch(22% 0.01 319 / 0.14), 0 2px 4px oklch(22% 0.01 319 / 0.06);\n  --cherrie-shadow-lg: 0 0 0 1px oklch(22% 0.01 319 / 0.16), 0 4px 8px oklch(22% 0.01 319 / 0.08);\n}\n\n[data-theme=\"dark\"] {\n  --cherrie-shadow-xs: 0 0 0 1px oklch(100% 0 0 / 0.08);\n  --cherrie-shadow-sm: 0 0 0 1px oklch(100% 0 0 / 0.1);\n  --cherrie-shadow-md: 0 0 0 1px oklch(100% 0 0 / 0.14), 0 2px 4px oklch(0% 0 0 / 0.4);\n  --cherrie-shadow-lg: 0 0 0 1px oklch(100% 0 0 / 0.16), 0 4px 8px oklch(0% 0 0 / 0.5);\n}\n\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme]) {\n    --cherrie-shadow-xs: 0 0 0 1px oklch(100% 0 0 / 0.08);\n    --cherrie-shadow-sm: 0 0 0 1px oklch(100% 0 0 / 0.1);\n    --cherrie-shadow-md: 0 0 0 1px oklch(100% 0 0 / 0.14), 0 2px 4px oklch(0% 0 0 / 0.4);\n    --cherrie-shadow-lg: 0 0 0 1px oklch(100% 0 0 / 0.16), 0 4px 8px oklch(0% 0 0 / 0.5);\n  }\n}\n\n:root {\n  --cherrie-font-sans: system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif;\n  --cherrie-font-display: system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif;\n  --cherrie-font-mono: ui-monospace, Menlo, Consolas, \"Apple SD Gothic Neo\", \"Malgun Gothic\", monospace;\n  --cherrie-radius-xs: 3px;\n  --cherrie-radius-sm: 5px;\n  --cherrie-radius-md: 6px;\n  --cherrie-radius-lg: 8px;\n  --cherrie-radius-xl: 10px;\n}\n",
    "brandHex": "#ae3ec9",
    "brand": {
     "50": "oklch(97.5% 0.017 319)",
@@ -12184,7 +12184,7 @@ window.SystemData = {
    "fonts": {
     "sans": "system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif",
     "display": "system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif",
-    "mono": "cherrie-monospace, Menlo, Consolas, \"Apple SD Gothic Neo\", \"Malgun Gothic\", monospace"
+    "mono": "ui-monospace, Menlo, Consolas, \"Apple SD Gothic Neo\", \"Malgun Gothic\", monospace"
    },
    "import": null,
    "radius": {
@@ -19792,7 +19792,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "받지 못했을 때는 마지막으로 받은 목록을 그대로 두고 머리 옆에 「새로 받지 못했습니다」만 보인다. `Badge`(`cherrie-badge--warning`)나 `Text`의 `--cherrie-danger` 한 줄이다. 화면을 오류 상태로 바꾸지 않는다. 앞서 받은 값이 아직 유효하기 때문이다. 처음부터 받지 못했다면 `EmptyState`의 오류 변형(`cherrie-empty--danger`)에 「다시 시도」 단추를 준다."
+           "text": "받지 못했을 때는 마지막으로 받은 목록을 그대로 두고 머리 옆에 「새로 받지 못했습니다」만 보인다. `Badge`(`cherrie-badge--warning`)나 `Text`의 `--danger` 한 줄이다. 화면을 오류 상태로 바꾸지 않는다. 앞서 받은 값이 아직 유효하기 때문이다. 처음부터 받지 못했다면 `EmptyState`의 오류 변형(`cherrie-empty--danger`)에 「다시 시도」 단추를 준다."
           }
          ]
         },
@@ -24068,14 +24068,14 @@ window.SystemData = {
                "`text-on-accent`"
               ],
               [
-               "키(`--cherrie-key`)",
+               "키(`--key`)",
                "`key-solid`",
                "`key-solid-hover`",
                "`key-solid-pressed`",
                "`text-on-key`"
               ],
               [
-               "위험(`--cherrie-danger`)",
+               "위험(`--danger`)",
                "`danger`",
                "`danger-hover`",
                "`danger-pressed`",

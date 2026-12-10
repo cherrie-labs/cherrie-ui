@@ -5,7 +5,7 @@
 #   curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Button Dialog
 #   curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- help
 #
-# 판(v0.1.N)마다 jsDelivr 의 그 태그 파일을 받는다. 받은 판과 부품은 <폴더>/armatura.json 에 적고,
+# 판(v0.2.N)마다 jsDelivr 의 그 태그 파일을 받는다. 받은 판과 부품은 <폴더>/armatura.json 에 적고,
 # add·remove·update 는 이 기록으로 두 파일을 처음부터 다시 만든다. 그래서 두 파일은 손으로 고치지 않는다.
 # 부품마다 드는 파일·아이콘 목록은 dist/parts.txt(scripts/build_dist.py 가 만든다)에서 읽는다.
 # 차례 규칙은 scripts/parts.py 와 같다. 두 구현이 같은 답을 내는지는 scripts/test_install.py 가 본다.
@@ -23,9 +23,9 @@ usage() {
   cat <<'EOF'
 Armatura 설치 — 쓰는 부품만 제품 폴더에 넣는다
 
-  sh install.sh add <부품…> [--icons a,b] [--min] [--dir 폴더] [--tag v0.1.N]
+  sh install.sh add <부품…> [--icons a,b] [--min] [--dir 폴더] [--tag v0.2.N]
   sh install.sh remove <부품…>
-  sh install.sh update [--tag v0.1.N]
+  sh install.sh update [--tag v0.2.N]
   sh install.sh list
 
   add      부품을 더한다. 처음이면 폴더를 만든다. 템플릿은 폴더 이름(TemplateTable)으로 쓴다
@@ -74,7 +74,7 @@ case "$CMD" in
   add|remove|update|list) ;;
   *) usage >&2; die "모르는 명령: $CMD" ;;
 esac
-case "$TAG_ARG" in ""|v[0-9]*.[0-9]*.[0-9]*) ;; *) die "판은 v0.1.N 꼴이다: $TAG_ARG" ;; esac
+case "$TAG_ARG" in ""|v[0-9]*.[0-9]*.[0-9]*) ;; *) die "판은 v0.2.N 꼴이다: $TAG_ARG" ;; esac
 
 # ── 받기 ──
 # ARMATURA_SOURCE 에 저장소 폴더를 주면 내려받는 대신 그 폴더에서 복사한다(시험과 개발용)
@@ -99,7 +99,7 @@ latest_tag() {
   if [ -n "$DEFAULT_TAG" ]; then say "$DEFAULT_TAG"; return; fi
   t=$(curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" 2>/dev/null \
       | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1) || true
-  [ -n "$t" ] || die "가장 새 판을 알아내지 못했다. --tag v0.1.N 으로 판을 준다"
+  [ -n "$t" ] || die "가장 새 판을 알아내지 못했다. --tag v0.2.N 으로 판을 준다"
   say "$t"
 }
 
@@ -203,7 +203,10 @@ if [ "$MIN" = "true" ]; then
   part dist/parts/tokens.min.css "$TMP/armatura.css"
 else
   part tokens.css "$TMP/armatura.css"
-  printf '\n@layer cherrie {\n\n' >> "$TMP/armatura.css"
+  # 층 이름은 받은 판이 정한다(0.1 은 armatura, 0.2 는 cherrie). 받은 tokens.css 의 `@layer <이름> {` 줄에서 읽는다
+  LAYER=$(sed -n 's/^@layer \([A-Za-z][A-Za-z0-9_-]*\) *{.*/\1/p' "$TMP/p$i" | head -n 1)
+  [ -n "$LAYER" ] || die "판 $TAG 의 tokens.css 에서 @layer 이름을 읽지 못했다"
+  printf '\n@layer %s {\n\n' "$LAYER" >> "$TMP/armatura.css"
 fi
 while read -r kind f; do
   case "$kind" in
@@ -218,7 +221,7 @@ while read -r kind f; do
     runtime) part "dist/parts/js/$(stem "$f").min.js" "$TMP/armatura.js" ;;
   esac
 done < "$TMP/plan"
-[ "$MIN" = "true" ] || printf '} /* @layer cherrie */\n' >> "$TMP/armatura.css"
+[ "$MIN" = "true" ] || printf '} /* @layer %s */\n' "$LAYER" >> "$TMP/armatura.css"
 
 fetch dist/AGENTS.armatura.md "$TMP/AGENTS.armatura.md"
 

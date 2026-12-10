@@ -210,7 +210,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Menu
 
 ## 해야 할 것
 
-- 위험한 항목은 `--cherrie-danger`로 따로 칠하고 구분선 아래에 둔다.
+- 위험한 항목은 `--danger`로 따로 칠하고 구분선 아래에 둔다.
 - 아이콘 단추가 트리거면 `aria-label`을 단다.
 
 ```html

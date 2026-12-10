@@ -160,7 +160,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Progres
 </ol>
 ```
 
-- 크기: 기본 8px, `cherrie-progress--sm` 4px. 상태가 둘 이상으로 갈리면(완료·진행·막힘) `StatusBar`를 쓴다. 상태: `--cherrie-success` · `--cherrie-warning` · `--cherrie-danger`.
+- 크기: 기본 8px, `cherrie-progress--sm` 4px. 상태가 둘 이상으로 갈리면(완료·진행·막힘) `StatusBar`를 쓴다. 상태: `--success` · `--warning` · `--danger`.
 - 채움 값은 `--_v`(0~1)다. 소비자가 `aria-valuenow`와 함께 바꾼다.
 - 단계 막대는 칸마다 `data-state="done"`(꽉 참)·`"current"`(반)·없음(빔)이다.
 - 진행 막대 옆 값(`cherrie-progress-field__value`)은 본문 글꼴에 `tabular-nums`다. 「329,400원」처럼 단위(한글)가 붙어도 자간이 벌어지지 않는다.
@@ -286,13 +286,13 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Progres
 
 - `--_v`와 `aria-valuenow`, 이름(`aria-labelledby` 또는 `aria-label`).
 - 이름·퍼센트 글자. 퍼센트는 `numeric` 꼴로 센 값을 쓴다.
-- 상태 변형. 실패는 `--cherrie-danger`와 함께 글자로도 말한다.
+- 상태 변형. 실패는 `--danger`와 함께 글자로도 말한다.
 
 ## 해야 할 것
 
 - 막대에 `role="progressbar"`와 이름을 단다.
 - 퍼센트는 데이터에서 센 값을 쓴다.
-- 끝났으면 `--cherrie-success`로 바꾸고 글자도 「올렸습니다」처럼 바꾼다.
+- 끝났으면 `--success`로 바꾸고 글자도 「올렸습니다」처럼 바꾼다.
 
 ```html
 <div class="cherrie-progress-field" style="inline-size: min(100%, 240px)">

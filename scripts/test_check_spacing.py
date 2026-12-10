@@ -208,6 +208,8 @@ class ProductFrameworks(unittest.TestCase):
         # 머리를 떼고 이름도 바꾼 tokens.css 는 @layer cherrie { 블록으로 알아본다
         bare = (cs.ROOT / "tokens.css").read_text(encoding="utf-8").split("\n", 1)[1]
         (assets / "theme.css").write_text("/* 우리 테마 */\n" + bare, encoding="utf-8")
+        # 0.1 판(@layer armatura)을 받아 머리를 뗀 복사본도 같은 표지로 알아본다
+        (assets / "theme01.css").write_text("/* 우리 테마 */\n" + bare.replace("@layer cherrie {", "@layer armatura {"), encoding="utf-8")
         # 묶음 주소(jsDelivr combine)로 받은 스크립트는 jsDelivr 머리의 원래 파일 목록으로 알아본다
         (assets / "kit.js").write_text("/**\n * Combined by jsDelivr.\n * Original files:\n * - /gh/yjun1806/armatura@0.1.3/dist/parts/js/00-core.min.js\n */\n"
                                        "const s={padding:'35px'};el.style.padding='13px';", encoding="utf-8")

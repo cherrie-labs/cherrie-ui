@@ -1067,7 +1067,7 @@ def _name_words(words):
 
 
 def _define_pat(part, short_ok):
-    """「날짜 구분은 `cherrie-chat__day`」「근거는 `cherrie-chat__cite` 단추다」처럼 낱말이 그 부분을 정의하는 꼴. 변형 붙은 꼴(`--cherrie-success`)은 아니다."""
+    """「날짜 구분은 `cherrie-chat__day`」「근거는 `cherrie-chat__cite` 단추다」처럼 낱말이 그 부분을 정의하는 꼴. 변형 붙은 꼴(`--success`)은 아니다."""
     return re.compile(r"(?:^|(?<=[\s(「,]))((?:[가-힣]+ )?[가-힣]+(?:·[가-힣]+)*)(?:은|는) " + _part_code(part, short_ok, variants=False)
                       + r"(?=(?:이)?다(?:\.|\s|$)|,| [가-힣]+(?:이)?다(?:\.|$))")
 

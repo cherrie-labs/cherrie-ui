@@ -147,7 +147,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Badge
 <span class="cherrie-badge cherrie-badge--count" aria-label="읽지 않은 알림 3개">3</span>
 ```
 
-- 변형: 없음(중립), `cherrie-badge--success`·`--cherrie-warning`·`--cherrie-danger`·`--cherrie-info`·`--cherrie-accent`, 개수용 `--count`.
+- 변형: 없음(중립), `cherrie-badge--success`·`--warning`·`--danger`·`--info`·`--accent`, 개수용 `--count`.
 - 배지는 **읽기만 하는 표식**이다: 높이 22px, 모서리 `radius-xs`(4), 테두리 없이 옅은 바탕, 글자 500. 단추(모서리 8·테두리·28px 이상)보다 진해 보이지 않게 둔다. 개수 배지만 알약이다.
 - 모양 변형: `cherrie-badge--ring`은 「한 단계 남은 진행」(만드는 중·확인 대기)이다. 바탕 없이 테두리, 점은 속 빈 링이며 상태 변형과 함께 쓴다(`cherrie-badge--info cherrie-badge--ring`). `cherrie-badge--later`는 「이번 범위 밖」이다. 중립 바탕에 빗금 점이다. 새 상태 색을 만들지 않고 모양으로 가른다.
 - 옅은 변형 `cherrie-badge--subtle`은 상태 배지가 한 화면에 많을 때 쓴다. 바탕은 `surface-sunken`, 글자는 `text-2`이고 점만 상태색이다(`cherrie-badge--warning cherrie-badge--subtle`은 회색 바탕에 주황 점). 펼친 행(`cherrie-table__detail`)처럼 바탕이 이미 `surface-sunken`이면 바탕이 `surface`로 바뀐다. 기본 상태 배지는 상태별 옅은 바탕 그대로이고, `--subtle`은 수식어로만 붙인다.

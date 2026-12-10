@@ -29,6 +29,7 @@ COMP = ROOT / "components"
 DIST = ROOT / "dist"
 ALWAYS_CSS = ("00-base.css", "icon.css", "zz-reduced-motion.css")
 ALWAYS_JS = ("00-core.js",)
+CLASS_PREFIX = "cherrie-"  # 클래스 접두. 이름에서 접두를 뗄 때 길이를 이 값에서 얻는다
 CLASS_DEF = re.compile(r"\.(cherrie-[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?)")
 CLASS_USE = re.compile(r"\b(cherrie-[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?)")
 DATA_UI = re.compile(r'data-cherrie="([^"]+)"')
@@ -114,7 +115,7 @@ def css_index():
             owner[c] = set(files)
     # 다른 CSS 가 조합 선택자로만 부른 클래스도 이름이 같은 파일을 늘 담는다(.cherrie-popover → popover.css)
     for c, files in owner.items():
-        same = SRC / "css" / (_block(c)[3:] + ".css")
+        same = SRC / "css" / (_block(c)[len(CLASS_PREFIX):] + ".css")
         if same.exists():
             files.add(same.name)
     return owner

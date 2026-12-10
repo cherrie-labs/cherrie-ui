@@ -144,7 +144,7 @@
 }
 /* 꺾지 않는 칸 안의 태그 묶음도 한 줄로 둔다. 남는 폭을 가질 열이 있는 표에서 이 열은 내용 폭으로 줄어, 줄바꿈을 허용하면 태그가 세로로 쌓인다 */
 .cherrie-table__nowrap .cherrie-tag-group, .cherrie-table__nowrap.cherrie-tag-group { flex-wrap: nowrap; }
-/* 칸 안 글자 색: 상태를 글자색으로만 알리는 짧은 값(「주문 제작」·재고 0). cherrie-text--muted·--cherrie-danger 는 본문 글자(copy-body)를 다시 정해
+/* 칸 안 글자 색: 상태를 글자색으로만 알리는 짧은 값(「주문 제작」·재고 0). cherrie-text--muted·--danger 는 본문 글자(copy-body)를 다시 정해
    칸 글자(copy-cell)와 크기가 갈리므로, 칸 안에서는 글자 크기를 두고 색만 바꾼다. 위험 값은 색만으로 알리지 않도록 600 으로 굵게 둔다 */
 .cherrie-table__muted { color: var(--cherrie-text-2); }
 .cherrie-table__danger { color: var(--cherrie-danger-text); font-weight: 600; }
