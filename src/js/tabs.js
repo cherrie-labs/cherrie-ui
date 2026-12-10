@@ -46,7 +46,7 @@
       });
       place(true);
       if (focus) tab.focus();
-      root.dispatchEvent(new CustomEvent("cherrie-tabs:change", { bubbles: true, detail: { tab } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ root.dispatchEvent(new CustomEvent("cherrie-tabs-change", { bubbles: true, detail: { tab } }));
+      root.dispatchEvent(new CustomEvent("cherrie-tabs:change", { bubbles: true, detail: { tab } }));
     }
 
     function onClick(e) {

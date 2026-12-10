@@ -16,14 +16,14 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add BottomS
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 9개(토큰 포함)와 스크립트 4개 · 아이콘 2개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 11.0KB · JS 약 7.3KB다(전체 압축판은 CSS 42.2KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 34개(토큰 포함)와 스크립트 19개 · 아이콘 11개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 36.5KB · JS 약 54.1KB다(전체 압축판은 CSS 42.4KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/bottom-sheet.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/check.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
-<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/export.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/x.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/02-format.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/bottom-sheet.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/alert.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/bottom-sheet.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chart.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chat.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/check.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/code-block.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/context-menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/diagram.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/filter-bar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/listbox.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mermaid.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mobile-nav.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/multi-select.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/prose.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/select.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/skeleton.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/spinner.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tabs.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tag.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/text.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tooltip.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
+<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/arrow-down.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/arrow-left.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/caret-down.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/check.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/copy.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/export.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/funnel.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/plus.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/trash.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/warning-circle.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/x.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/02-format.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/03-listbox.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/bottom-sheet.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/chart-actions.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/chart.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/chat-actions.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/chat.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/code-block-actions.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/code-block.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/diagram-render.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/dialog.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/drawer.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/filter-bar.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/mermaid-actions.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/mermaid.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/multi-select.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/select.min.js"></script>
 ```
 
-이 묶음에 든 아이콘: `export`, `x`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 설치 명령에는 `--icons <이름,…>`을 붙이고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
+이 묶음에 든 아이콘: `arrow-down`, `arrow-left`, `caret-down`, `check`, `copy`, `export`, `funnel`, `plus`, `trash`, `warning-circle`, `x`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 설치 명령에는 `--icons <이름,…>`을 붙이고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
 
 부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, CSS 는 `tokens.min.css`를 맨 앞에 두고 나머지 `css/…`를 파일 이름 차례로, JS 는 `js/00-core.min.js`, `icons/…`(이름 차례), `js/01-icons.min.js`, 나머지 `js/…`(파일 이름 차례) 순으로 잇는다. 한 주소가 8,000자를 넘으면 차례를 지킨 채 두 주소로 나눠 `<link>`·`<script>`를 한 줄씩 더 둔다. CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다).
 
@@ -125,7 +125,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add BottomS
 - `class="cherrie-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
 - `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
 - 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
-- 묶음 주소에 든 원천 파일. CSS 조각: `00-base.css`, `avatar.css`, `bottom-sheet.css`, `button.css`, `check.css`, `icon.css`, `list.css`, `zz-reduced-motion.css`. 전용 스크립트: `02-format.js`, `bottom-sheet.js`. 아이콘: `export`, `x`.
+- 묶음 주소에 든 원천 파일. CSS 조각: `00-base.css`, `alert.css`, `avatar.css`, `bottom-sheet.css`, `button.css`, `chart.css`, `chat.css`, `check.css`, `code-block.css`, `context-menu.css`, `diagram.css`, `dialog.css`, `drawer.css`, `field.css`, `filter-bar.css`, `icon.css`, `list.css`, `listbox.css`, `menu.css`, `mermaid.css`, `mobile-nav.css`, `multi-select.css`, `prose.css`, `segmented.css`, `select.css`, `skeleton.css`, `spinner.css`, `table.css`, `tabs.css`, `tag.css`, `text.css`, `tooltip.css`, `zz-reduced-motion.css`. 전용 스크립트: `01-icons.js`, `02-format.js`, `03-listbox.js`, `bottom-sheet.js`, `chart-actions.js`, `chart.js`, `chat-actions.js`, `chat.js`, `code-block-actions.js`, `code-block.js`, `diagram-render.js`, `dialog.js`, `drawer.js`, `filter-bar.js`, `mermaid-actions.js`, `mermaid.js`, `multi-select.js`, `select.js`. 아이콘: `arrow-down`, `arrow-left`, `caret-down`, `check`, `copy`, `export`, `funnel`, `plus`, `trash`, `warning-circle`, `x`.
 - 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--cherrie-`를 붙여 `var(--cherrie-space-16)`·`var(--cherrie-border)`·`var(--cherrie-text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
 - 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
 - 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `cherrie-cluster`, 세로 쌓기는 `cherrie-stack`, 칸 나누기는 `cherrie-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
@@ -145,11 +145,11 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add BottomS
 ```html
 <button class="cherrie-btn cherrie-btn--primary" data-cherrie-open="sheet">공유하기</button>
 <dialog class="cherrie-bottom-sheet" id="sheet" data-cherrie="bottom-sheet" data-snap="half" aria-labelledby="sheet-t">
-  <section class="cherrie-bottom-sheet__panel">
-    <button class="cherrie-bottom-sheet__grabber"></button>
-    <div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title" id="sheet-t">공유하기</h2>
+  <section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel">
+    <button class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber"></button>
+    <div class="cherrie-bottom-sheet__head" data-cherrie-part="head"><h2 class="cherrie-bottom-sheet__title" id="sheet-t">공유하기</h2>
       <button class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>
-    <div class="cherrie-bottom-sheet__body">…</div>
+    <div class="cherrie-bottom-sheet__body" data-cherrie-part="body">…</div>
   </section>
 </dialog>
 ```
@@ -168,13 +168,13 @@ data-snap="half" 로 화면 반 높이에서 열린다. 손잡이를 끌어 올�
 ```html
 <button type="button" class="cherrie-btn cherrie-btn--primary" data-cherrie-open="share"><i class="cherrie-icon" data-icon="export"></i>공유하기</button>
 <dialog class="cherrie-bottom-sheet" id="share" data-cherrie="bottom-sheet" data-snap="half" aria-labelledby="share-title">
-  <section class="cherrie-bottom-sheet__panel">
-    <button type="button" class="cherrie-bottom-sheet__grabber"></button>
-    <div class="cherrie-bottom-sheet__head">
+  <section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel">
+    <button type="button" class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber"></button>
+    <div class="cherrie-bottom-sheet__head" data-cherrie-part="head">
       <h2 class="cherrie-bottom-sheet__title" id="share-title">공유하기</h2>
       <button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
-    <div class="cherrie-bottom-sheet__body">
+    <div class="cherrie-bottom-sheet__body" data-cherrie-part="body">
       <ul class="cherrie-list" id="share-list">
         <li>
           <button type="button" class="cherrie-list__row"><span class="cherrie-list__leading"><span class="cherrie-avatar cherrie-avatar--sm" aria-hidden="true">링</span></span><span class="cherrie-list__body"><span class="cherrie-list__title">링크 복사</span></span></button>
@@ -249,13 +249,13 @@ data-snap="half" 로 화면 반 높이에서 열린다. 손잡이를 끌어 올�
 ```html
 <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-open="view">보기 설정</button>
 <dialog class="cherrie-bottom-sheet cherrie-bottom-sheet--adaptive" id="view" data-cherrie="bottom-sheet" data-snap="half" aria-labelledby="view-title">
-  <section class="cherrie-bottom-sheet__panel">
-    <button type="button" class="cherrie-bottom-sheet__grabber"></button>
-    <div class="cherrie-bottom-sheet__head">
+  <section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel">
+    <button type="button" class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber"></button>
+    <div class="cherrie-bottom-sheet__head" data-cherrie-part="head">
       <h2 class="cherrie-bottom-sheet__title" id="view-title">보기 설정</h2>
       <button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
-    <div class="cherrie-bottom-sheet__body">
+    <div class="cherrie-bottom-sheet__body" data-cherrie-part="body">
       <div class="cherrie-stack cherrie-stack--12">
         <label class="cherrie-check">
           <input type="checkbox" checked>
@@ -290,12 +290,12 @@ data-snap="half" 로 화면 반 높이에서 열린다. 손잡이를 끌어 올�
 - 긴 목록은 본문에서 스크롤되게 둔다.
 
 ```html
-<section class="cherrie-bottom-sheet__panel" aria-label="공유하기">
-  <div class="cherrie-bottom-sheet__head">
+<section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel" aria-label="공유하기">
+  <div class="cherrie-bottom-sheet__head" data-cherrie-part="head">
     <h2 class="cherrie-bottom-sheet__title">공유하기</h2>
     <button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button>
   </div>
-  <div class="cherrie-bottom-sheet__body">링크 복사 · 메일 · 메시지</div>
+  <div class="cherrie-bottom-sheet__body" data-cherrie-part="body">링크 복사 · 메일 · 메시지</div>
 </section>
 ```
 
@@ -306,11 +306,11 @@ data-snap="half" 로 화면 반 높이에서 열린다. 손잡이를 끌어 올�
 
 ```html
 <div class="cherrie-stack cherrie-stack--8">
-  <section class="cherrie-bottom-sheet__panel" aria-label="공유하기">
-    <div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title">공유하기</h2></div>
+  <section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel" aria-label="공유하기">
+    <div class="cherrie-bottom-sheet__head" data-cherrie-part="head"><h2 class="cherrie-bottom-sheet__title">공유하기</h2></div>
   </section>
-  <section class="cherrie-bottom-sheet__panel" aria-label="받는 사람 고르기">
-    <div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title">받는 사람 고르기</h2></div>
+  <section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel" aria-label="받는 사람 고르기">
+    <div class="cherrie-bottom-sheet__head" data-cherrie-part="head"><h2 class="cherrie-bottom-sheet__title">받는 사람 고르기</h2></div>
   </section>
 </div>
 ```
@@ -322,10 +322,10 @@ data-snap="half" 로 화면 반 높이에서 열린다. 손잡이를 끌어 올�
 - 합계·주 동작처럼 늘 보여야 하는 것은 패널의 마지막 자식 `cherrie-bottom-sheet__foot`에 둔다. 본문(`__body`)만 스크롤하고 바닥은 고정된다. 바닥은 위 구분선, 안쪽 여백 16px, 화면 아래 안전 영역 여백을 갖고, 안의 단추는 높이 `control-lg`(48px)다. 시트가 화면 밖에 걸친 만큼(`--_y`)은 바닥이 아래 여백으로 맡아 단추가 화면 안에 보인다.
 
   ```html
-  <section class="cherrie-bottom-sheet__panel" aria-labelledby="t">
-    <button class="cherrie-bottom-sheet__grabber" aria-label="시트 높이 바꾸기"></button>
-    <div class="cherrie-bottom-sheet__head">…</div>
-    <div class="cherrie-bottom-sheet__body cherrie-stack cherrie-stack--24">옵션·수량…</div>
+  <section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel" aria-labelledby="t">
+    <button class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber" aria-label="시트 높이 바꾸기"></button>
+    <div class="cherrie-bottom-sheet__head" data-cherrie-part="head">…</div>
+    <div class="cherrie-bottom-sheet__body cherrie-stack cherrie-stack--24" data-cherrie-part="body">옵션·수량…</div>
     <div class="cherrie-bottom-sheet__foot">
       <div class="cherrie-cluster">합계 <strong>32,000원</strong></div>
       <button class="cherrie-btn cherrie-btn--primary cherrie-btn--block">장바구니에 담기</button>
@@ -345,9 +345,9 @@ data-snap="half" 로 화면 반 높이에서 열린다. 손잡이를 끌어 올�
 
 ## 행동
 
-- 단계는 `data-snap="half|full"`. 손잡이를 누르거나 ↑↓를 누르면 바뀌고 `cherrie-bottom-sheet:snap`이 올라온다.
+- 단계는 `data-snap="half|full"`. 손잡이를 누르거나 ↑↓를 누르면 바뀌고 `cherrie-bottom-sheet:snap`이 올라온다. React에서는 뿌리에 `data-snap`을 쓰지 않는다(작성자 prop이 바뀐 단계를 덮는다). 처음 단계는 `defaultSnap`, 부모가 쥐려면 `snap`과 `onSnapChange`를 준다.
 - 손잡이·머리를 끌 수 있다(pointer 이벤트). 끌기 중에는 transition이 꺼진다. 놓을 때 자리와 속도(200ms 뒤 예상 자리)로 전체·절반·닫힘 중 가까운 곳을 고른다. 전체에서는 한 번 내려서 곧바로 닫히지 않는다.
-- 본문이 맨 위(`scrollTop` 0)일 때만 본문에서 시작한 끌기가 시트를 움직인다. 아래로 끌면 시트가 내려가고, 절반일 때 위로 끌면 전체가 된다. 스크롤이 내려가 있으면 본문이 스크롤된다.
+- 본문이 맨 위(`scrollTop` 0)일 때만 본문에서 시작한 끌기가 시트를 움직인다. 아래로 끌면 시트가 내려가고, 절반일 때 위로 끌면 전체가 된다. 스크롤이 내려가 있으면 본문이 스크롤된다. 입력 칸(`input`·`textarea`·`select`·`contenteditable`)과 `data-no-drag`를 단 요소에서는 끌기를 시작하지 않는다.
 - 막을 누르거나 Esc로 닫는다(`data-dismissible="false"`면 닫히지 않는다). 시트는 `<dialog>`이고 `showModal()`로 열려 뒤 문서는 브라우저가 비활성으로 두며, 닫으면 연 요소로 포커스가 돌아온다. 이름(`aria-labelledby`)은 `<dialog>`에 단다. 본문에 조작 요소가 없어 패널(`__panel`) 자체가 포커스를 받을 때는 윤곽을 그리지 않는다. 아래 여백은 `env(safe-area-inset-bottom)`을 더한다.
 - 명령형: `Cherrie.bottomSheet.open(el)`, `close(el)`, `snap(el, "full")`.
 

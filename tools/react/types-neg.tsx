@@ -1,7 +1,8 @@
 // .d.ts 반례: 잘못 쓴 코드는 tsc 가 막아야 한다. 막지 않으면 「쓰이지 않은 @ts-expect-error」로 tsc 가 실패한다.
 //   test-react.mjs --only types 가 types-check.tsx 와 함께 돌린다
 import * as React from 'react';
-import { Dialog, Menu, Combobox, Button, Stack, Text, Table, StatusDot, Heading, TextField, Divider, List, TreeList, MultiSelect } from '../../src/react/index.js';
+import { Dialog, Menu, Combobox, Button, Stack, Text, Table, StatusDot, Heading, TextField, Divider, List, TreeList, MultiSelect, Timestamp, Composer, DataTable } from '../../src/react/index.js';
+import * as Pub from '../../src/react/index.js';
 import type { ApiOf } from '../../src/react/index.js';
 
 export const bad = () => {
@@ -66,6 +67,26 @@ export const bad = () => {
       <TextField size={20} />
       {/* @ts-expect-error 구분선 방향은 orientation 이다 */}
       <Divider vertical />
+      {/* @ts-expect-error disabled 는 참·거짓이다(마크업의 aria-disabled 글자가 아니다) */}
+      <Composer disabled="true" />
+      {/* @ts-expect-error now 는 Date 나 글자다 */}
+      <Timestamp now={1765324800000} />
+      {/* @ts-expect-error 그리기 없는 Chart 는 공개하지 않는다(대응표 unpublished) */}
+      <Pub.Chart />
+      {/* @ts-expect-error 그리기 없는 Mermaid 도 공개하지 않는다 */}
+      <Pub.Mermaid />
+      {/* @ts-expect-error DataTable 쪽당 개수는 제어 값 pageSize·defaultPageSize 하나다(옵션 prop size 는 없다) */}
+      <DataTable size={10} />
+      {/* @ts-expect-error DataTable 고른 행은 행 key(글자) 배열이다 */}
+      <DataTable selected={[1, 2]} />
+      {/* @ts-expect-error DataTable 쪽은 수다 */}
+      <DataTable page="2" />
+      {/* @ts-expect-error onSelectedChange 는 읽기 전용 배열을 넘긴다(바꿀 수 있는 배열로 받으면 안 된다) */}
+      <DataTable onSelectedChange={(keys: string[]) => keys.push('x')} />
+      {/* @ts-expect-error DataTable 쪽당 개수는 수다 */}
+      <DataTable pageSize="10" />
+      {/* @ts-expect-error onSearchChange 는 검색어(글자)를 넘긴다 */}
+      <DataTable onSearchChange={(q: number) => q} />
     </>
   );
 };

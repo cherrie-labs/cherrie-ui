@@ -3,9 +3,10 @@
    연결 층이 지우기·열기 단추, 숨은 값 칸, 목록 상자, 알림 칸을 만들어 넣는다. 목록 상자의 옵션은 children("listbox") 로 그린다.
    목록 상자는 popover(manual)로 최상위 층에 뜨고 뿌리에 anchor 로 붙는다. 초점은 늘 입력 칸에 있고, 강조는 aria-activedescendant 다. */
 
-import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN } from "./machine.js";
+import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN, composing } from "./machine.js";
+import { createAnchor, placeEffect } from "./float.js";
 import { filterOptions } from "./text.js";
-import { navigate, listboxNodes, statusRow } from "./listbox.js";
+import { navigate, toOption, listboxNodes, statusRow } from "./listbox.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
@@ -108,19 +109,13 @@ export const combobox = {
   create: init => createCombobox(init)
 };
 
-/** @param {any} raw @returns {Option} */
-function toOption(raw) {
-  return {
-    value: String(raw.value ?? ""), label: String(raw.label ?? ""), icon: raw.icon || "", meta: raw.meta || "",
-    group: raw.group || "", disabled: !!raw.disabled, selected: !!raw.selected
-  };
-}
 
 /** @param {MachineInit} init */
 export function createCombobox(init) {
   const o = init.options;
-  const anchor = `--${idFor(init, "anchor")}`;
+  const anchor = createAnchor(init);
   const listId = init.ids.input ? `${init.ids.input}-list` : `${idFor(init, "cb")}-list`;
+  /** @type {Option[]} */
   const options = (init.items.sourceOption || []).map(toOption);
 
   // 처음 고른 값: <option selected>, 없으면 숨은 칸에 이미 있는 값(서버가 채운 값)
@@ -211,7 +206,7 @@ export function createCombobox(init) {
     if (next.async && !next.loading && (!next.options.length || next.stale)) next = request(next, fx);
     next = rerender(next, fx);
     fx.push({ type: "show-popover", target: ref("listbox") });
-    fx.push({ type: "position", target: ref("listbox"), anchor: ref("root") });
+    fx.push(placeEffect("listbox", "root"));
     return next;
   }
 
@@ -352,7 +347,7 @@ export function createCombobox(init) {
         const meta = /** @type {any} */ (e.meta) || {};
         if (meta.id !== undefined && meta.id !== s.reqId) return s;
         if (meta.q !== undefined && s.reqQ !== null && meta.q !== s.reqQ) return s;
-        const next = { ...s, options: /** @type {any[]} */ (e.list || []).map(toOption), loading: false, stale: false };
+        const next = { ...s, options: /** @type {unknown[]} */ (e.list || []).map(toOption), loading: false, stale: false };
         return next.open ? rerender(next, fx) : next;
       }
       case "set-loading": {
@@ -365,15 +360,20 @@ export function createCombobox(init) {
         if ((v === "" || v == null) ? !s.sel && !s.dirty : !!s.sel && String(s.sel.value) === String(v) && !s.dirty) return s;
         const found = s.options.find(x => String(x.value) === String(v));
         const opt = v === "" || v == null ? null : (found || { value: String(v), label: /** @type {string} */ (e.label) || String(v) });
-        return { ...s, sel: opt, dirty: false, inputValue: opt ? opt.label : "" };
+        // 옵션을 아직 모르고 이름표도 없으면(서버 그리기 첫 상태) 입력 칸에 코드값을 보이지 않고 비워 둔다. 옵션이 오면($items) 이름표로 채운다
+        const shown = !opt ? "" : found || e.label ? opt.label : "";
+        return { ...s, sel: opt, dirty: false, inputValue: shown };
       }
       case "$items": {
         // 옵션 원천(<select> 의 <option>)을 앱이 바꿨다. 목록을 다시 읽고, <option selected> 가 바뀌었으면 고른 값도 따른다
         if (e.part !== "sourceOption") return s;
-        const list = /** @type {any[]} */ (e.items).map(toOption);
+        const list = /** @type {unknown[]} */ (e.items).map(toOption);
         const mark = list.find(x => x.selected) || null;
         let next = { ...s, options: list, marked: mark ? mark.value : null };
         if (mark && mark.value !== s.marked) next = { ...next, sel: mark, dirty: false, inputValue: mark.label };
+        // 값이 목록보다 먼저 왔으면(서버 그리기 첫 상태의 defaultValue) 이름표를 값 그대로 두었다. 목록이 오면 이름표를 맞춘다
+        const known = next.sel && list.find(x => x.value === String(next.sel.value));
+        if (known && next.sel && (known.label !== next.sel.label || (!next.dirty && next.inputValue !== known.label))) next = { ...next, sel: known, inputValue: next.dirty ? next.inputValue : known.label };
         return next.open ? rerender(next, fx) : next;
       }
       case "$options": {
@@ -398,7 +398,7 @@ export function createCombobox(init) {
             send({ type: "root-down" });
           },
           focusout: (ev, info) => send({ type: "focusout", inside: info.relatedInside })
-        }, { "anchor-name": anchor });
+        }, anchor.anchorStyle);
       case "input": {
         const v = view(s);
         const row = s.open && s.active >= 0 ? v.rows[s.active] : null;
@@ -420,9 +420,8 @@ export function createCombobox(init) {
         }, {
           input: (ev, info) => send({ type: "input", value: info.value }),
           keydown: ev => {
-            // 한글 조합 중: isComposing, 그리고 Safari 는 조합을 끝내는 Enter 를 keyCode 229 로만 알린다
-            const composing = !!ev.isComposing || ev.keyCode === 229;
-            if (inactive(s) || composing) return;
+            // 한글 조합 중에는 넘긴다(machine.js composing)
+            if (inactive(s) || composing(ev)) return;
             const k = ev.key, rows = v.rows;
             const handled = k === "ArrowDown" || k === "ArrowUp" ||
               (k === "Enter" && s.open && s.active >= 0) ||
@@ -430,7 +429,7 @@ export function createCombobox(init) {
               ((k === "Home" || k === "End") && s.open && s.active >= 0 && rows.length > 0);
             if (handled) ev.preventDefault();
             if (k === "Escape" && s.open) ev.stopPropagation();
-            send({ type: "key", key: k, composing });
+            send({ type: "key", key: k, composing: composing(ev) });
           },
           click: () => send({ type: "input-click" })
         });
@@ -462,7 +461,7 @@ export function createCombobox(init) {
           "data-cherrie-part": "listbox"
         }, {
           mousedown: ev => ev.preventDefault()
-        }, { "position-anchor": anchor });
+        }, anchor.floatStyle);
       case "live":
         return bundle({ role: "status", "aria-live": "polite", "data-cherrie-part": "live" }, {}, { ...VISUALLY_HIDDEN });
       default:

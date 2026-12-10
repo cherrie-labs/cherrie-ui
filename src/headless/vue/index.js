@@ -5,12 +5,17 @@
    3. 요소 참조: 부위 컴포넌트의 ref 함수로 요소를 등록한다.
    제어 값은 v-model:<이름>(update:<이름> 사건)으로 받는다. Vue 3.5 이상(useId). */
 
-import { defineComponent, h, inject, provide, shallowRef, ref, computed, watch, onMounted, onBeforeUnmount, onUpdated, useId } from "vue";
+import { defineComponent, h, Teleport, inject, provide, shallowRef, ref, computed, watch, onMounted, onBeforeUnmount, onUpdated, useId } from "vue";
 import { createInstance, infoOf, pascal } from "../dom/instance.js";
+import { keepAuthorTrue } from "../dom/attr-merge.js";
 import { attachNested } from "../dom/nested.js";
+import { makeHolder, placeHolder, dropHolder } from "../dom/move.js";
 import { privateShared } from "../core/machine.js";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
+/** @typedef {import("../core/contract").PropBundle} PropBundle */
+/** @typedef {import("../core/contract").VNode} VNode */
+/** @typedef {ReturnType<typeof createInstance>} Inst */
 
 const SHARED = Symbol("cherrie-shared");
 const defaultShared = { shared: privateShared(), idPrefix: "" };
@@ -68,12 +73,20 @@ export function specProps(spec, attrs) {
   });
 }
 
-/** 표준 이벤트 이름의 처리기 → Vue on<이름>. 작성자 처리기를 먼저 부르고, 작성자가 기본 동작을 막았으면 코어 처리기는 건너뛴다 */
-function eventProps(inst, on, user) {
+/**
+ * 표준 이벤트 이름의 처리기 → Vue on<이름>. 작성자 처리기를 먼저 부르고, 작성자가 기본 동작을 막았으면 코어 처리기는 건너뛴다
+ * @param {Inst} inst
+ * @param {PropBundle["on"] | undefined} on
+ * @param {Record<string, unknown> | null | undefined} user
+ * @param {Array<import("../core/contract").EventName> | undefined} [capture]
+ */
+function eventProps(inst, on, user, capture) {
   /** @type {Record<string, Function>} */
   const out = {};
   Object.entries(on || {}).forEach(([name, fn]) => {
-    const prop = `on${name[0].toUpperCase()}${name.slice(1)}`;
+    // 잡기 단계(PropBundle.capture)는 Vue 의 onSubmitCapture 꼴(React 연결 층과 같다). 계약 변경(0.2 7단계 input)
+    const base = `on${name[0].toUpperCase()}${name.slice(1)}`;
+    const prop = capture && capture.includes(/** @type {import("../core/contract").EventName} */ (name)) ? `${base}Capture` : base;
     const mine = user && user[prop];
     out[prop] = e => {
       if (typeof mine === "function") mine(e);
@@ -108,6 +121,17 @@ function renderVNode(inst, vn, i) {
 export function createComponent(spec, opts = {}) {
   const CTX = Symbol(`cherrie-${spec.name}`);
   const display = opts.displayName || pascal(spec.name);
+  // 모음 부위 → 그 항목마다 만들어 넣는 부위들(generate.each). 항목 요소 바로 뒤에 그린다(React 연결 층과 같다). 계약 변경(0.2 7단계 input)
+  /** @type {Record<string, string[]>} */
+  /** @type {Record<string, string[]>} */
+  const EACH = {};
+  Object.entries(spec.parts).forEach(([n, ps]) => { if (ps.generate && ps.generate.each) (EACH[ps.generate.each] = EACH[ps.generate.each] || []).push(n); });
+  const eachNodes = (/** @type {Inst} */ inst, /** @type {string} */ part, /** @type {string} */ key) => (EACH[part] || []).map(name => {
+    const b = inst.machine.props(name, key);
+    if (!b) return null;
+    const g = /** @type {import("../core/contract").GenerateSpec} */ (spec.parts[name].generate);
+    return renderVNode(inst, { tag: g.tag || "div", key: `${name}:${key}`, attrs: { "data-cherrie-part": name, ...b.attrs }, style: b.style, on: b.on, children: inst.machine.children(name, key) }, 0);
+  }).filter(Boolean);
 
   const Provider = defineComponent({
     name: display,
@@ -126,7 +150,8 @@ export function createComponent(spec, opts = {}) {
       let stop = inst.sub(() => { state.value = inst.snap(); });
       let disconnect = () => {};
       onMounted(() => {
-        disconnect = inst.machine.connect();
+        // 붙기 전에 제어 값을 맞추고 붙을 때의 알림을 한 번으로 거르는 dom/instance.js 의 connect(React 와 같다)
+        disconnect = /** @type {{ connect(): () => void }} */ (/** @type {unknown} */ (inst)).connect();
         inst.committed = state.value;
         inst.sync();
       });
@@ -164,9 +189,14 @@ export function createComponent(spec, opts = {}) {
         host = el;
         if (el && inst.machine.children(names[0]) !== undefined) detach = attachNested(el, spec.nested, { shared, decorate: opts.decorateElement });
       };
-      onMounted(() => inst.markDirty());
+      // 옮길 수 있는 부위(PartSpec.movable): 연결 층이 가진 그릇(holder)에 Teleport 로 그리고, 제자리에는 숨은 표시(anchor)만 둔다.
+      // 효과 move 는 요소 대신 그릇을 옮기므로 Vue 가 쥔 요소의 자리는 바뀌지 않는다. Teleport 대상이 늘 같은 그릇이라 옮겨도 다시 붙지 않는다.
+      // 계약 변경(0.2 7단계 FilterBar 반대 검토)
+      const holder = main.movable && typeof document !== "undefined" ? makeHolder(document) : null;
+      const anchor = ref(/** @type {Element | null} */ (null));
+      onMounted(() => { if (holder) placeHolder(holder, anchor.value); inst.markDirty(); });
       onUpdated(() => inst.markDirty());
-      onBeforeUnmount(() => { detach(); own(null); inst.markDirty(); });
+      onBeforeUnmount(() => { detach(); own(null); if (holder) dropHolder(holder); inst.markDirty(); });
       return () => {
         void state.value; // 상태가 바뀌면 다시 그린다
         void rev.value;
@@ -174,18 +204,24 @@ export function createComponent(spec, opts = {}) {
         if (!merged) return null;
         const { style: userStyle, ...rest } = attrs;
         /** @type {Record<string, any>} */
-        const out = {
+        let out = {
           // 연결 속성(제목 id, 뿌리의 aria-labelledby)은 작성자 속성보다 약하다
           ...normalizeAttrs(inst.links(all)),
-          ...rest, ...normalizeAttrs(merged.attrs), ...eventProps(inst, merged.on, rest), ref: own
+          ...rest, ...normalizeAttrs(merged.attrs), ...eventProps(inst, merged.on, rest, merged.capture), ref: own
         };
         // 코어가 읽는 속성(항목의 role·aria-checked 등)을 작성자가 주면 그것이 원천이다
         inst.inputs(all).forEach(a => { if (rest[a] !== undefined) out[a] = rest[a]; });
+        // aria-invalid 는 작성자·코어 어느 쪽이라도 "true" 면 "true" 다(dom/attr-merge.js, 모든 연결 층이 같은 규칙)
+        out = keepAuthorTrue(out, rest);
         if (Object.keys(merged.style).length || userStyle) out.style = [userStyle, merged.style];
         const tag = props.as || main.tag || (main.generate && main.generate.tag) || "div";
-        const kids = inst.machine.children(names[0]);
-        if (kids !== undefined) return h(tag, out, kids.map((c, i) => renderVNode(inst, c, i)));
-        return h(tag, out, slots.default ? slots.default() : undefined);
+        const kids = inst.view().children(names[0], main.many ? key : undefined);
+        const el = kids !== undefined ? h(tag, out, kids.map((/** @type {VNode | string} */ c, /** @type {number} */ i) => renderVNode(inst, c, i))) : h(tag, out, slots.default ? slots.default() : undefined);
+        const extra = main.many ? eachNodes(inst, names[0], key) : [];
+        // body 에 만드는 부위(generate.where = "body", 뿌리의 CSS 를 물려받지 않는 시트)는 body 로 옮겨 그린다. 계약 변경(0.2 7단계 FilterBar)
+        if (main.generate && main.generate.where === "body") return h(Teleport, { to: "body" }, [el]);
+        if (holder) return [h("span", { ref: anchor, hidden: "", "data-cherrie-anchor": "", style: { display: "none" } }), h(Teleport, { to: holder }, [el, ...extra])];
+        return extra.length ? [el, ...extra] : el;
       };
     }
   });

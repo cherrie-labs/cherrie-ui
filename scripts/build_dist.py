@@ -21,6 +21,7 @@ from pathlib import Path
 
 import build_rules
 from check_vars import check as check_vars
+from js_sources import shipped_js, check_exclusive
 from build_icons import TEMPLATE as ICON_TEMPLATE, VENDOR, WEIGHTS, inner
 from tokens_lib import ROOT
 
@@ -47,7 +48,7 @@ JS_ICON = re.compile(r'icon\(\s*["\']([a-z0-9-]+)["\']')
 def _index(folder, pattern):
     """이름 -> 그 이름을 정의한 파일 전부(정렬 순서 첫 파일만 잡으면 다른 파일의 정의를 놓친다)."""
     owner = {}
-    for f in sorted((SRC / folder).glob("*." + folder)):
+    for f in (shipped_js() if folder == "js" else sorted((SRC / folder).glob("*." + folder))):
         for n in set(pattern.findall(f.read_text())):
             owner.setdefault(n, set()).add(f.name)
     return owner
@@ -128,7 +129,7 @@ def js_index():
 def selector_index():
     """선택자로 붙는 행동의 cherrie- 클래스 -> 그 행동을 등록한 JS(00-core.js 는 늘 들어가므로 뺀다)."""
     owner = {}
-    for f in sorted((SRC / "js").glob("*.js")):
+    for f in shipped_js():
         if f.name in ALWAYS_JS:
             continue
         for sel in REGISTER_SELECTOR.findall(f.read_text()):
@@ -218,6 +219,7 @@ def manifest():
             continue
         css, js, icons = needs(d.name, cidx, jidx)
         js, more_icons, more_css = close_js(js, cidx)
+        check_exclusive(js, f"{d.name} 의존")
         out[d.name] = {"css": sorted(css | more_css), "js": sorted(js), "icons": sorted(icons | more_icons)}
     return out
 
@@ -270,7 +272,7 @@ def parts_txt(data, icons):
 def build_parts(out, man, full_css, full_js):
     """압축판 두 파일과 dist/parts/ 를 쓰고 parts.json 을 돌려준다. 크기 표에 쓸 원본·압축판 크기도 함께"""
     css_files = sorted(p.name for p in (SRC / "css").glob("*.css"))
-    js_files = sorted(p.name for p in (SRC / "js").glob("*.js"))
+    js_files = [p.name for p in shipped_js()]
     icons = sorted(p.stem for p in (VENDOR / "regular").glob("*.svg"))
     jobs = [("full.css", "css", full_css, False), ("full.js", "js", full_js, False),
             ("raw.css", "css", full_css, True), ("raw.js", "js", full_js, True),

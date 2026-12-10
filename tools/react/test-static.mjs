@@ -116,7 +116,8 @@ const LITERAL = [
 
 // ── 브라우저 쪽: 같은 모양의 값으로 바꾸는 함수 ──
 const BROWSER_SIG = `(() => {
-  const IGN = new Set(['class', 'style', 'checked', 'value', 'data-example']);
+  // data-overflow-headless: 넘침 명세가 맡은 칸이라는 표시. 헤드리스로 그린 쪽에만 있어야 한다(미리보기에 있으면 바닐라 넘침 감시가 건너뛴다)
+  const IGN = new Set(['class', 'style', 'checked', 'value', 'data-example', 'data-overflow-headless']);
   const sig = (el, deep) => {
     const o = { tag: el.tagName.toLowerCase(), cls: [...el.classList].sort(), attrs: [...el.attributes].filter(a => !IGN.has(a.name)).map(a => a.name + '=' + a.value).sort() };
     if (deep) {

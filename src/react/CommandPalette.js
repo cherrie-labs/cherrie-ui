@@ -47,7 +47,7 @@ CommandPaletteContent.displayName = "CommandPalette.Content";
 
 /** 디자인만의 부위(div). 검색 칸 줄. 앞에 돋보기 아이콘을 작성자가 둔다 */
 const CommandPaletteSearch = React.forwardRef(function CommandPaletteSearch({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-command-palette__search", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-command-palette__search", className) }, children);
 });
 CommandPaletteSearch.displayName = "CommandPalette.Search";
 
@@ -77,13 +77,13 @@ CommandPaletteEmpty.displayName = "CommandPalette.Empty";
 
 /** 디자인만의 부위(div). 빈 상태 아래의 단추 자리(작성자가 둔다) */
 const CommandPaletteEmptyActions = React.forwardRef(function CommandPaletteEmptyActions({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-empty__actions", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-empty__actions", className) }, children);
 });
 CommandPaletteEmptyActions.displayName = "CommandPalette.EmptyActions";
 
 /** 디자인만의 부위(div) */
 const CommandPaletteFooter = React.forwardRef(function CommandPaletteFooter({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-command-palette__foot", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-command-palette__foot", className) }, children);
 });
 CommandPaletteFooter.displayName = "CommandPalette.Footer";
 

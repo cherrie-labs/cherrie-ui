@@ -4,6 +4,8 @@
 // 다른 프레임워크는 이 파일과 같은 꼴의 틀 하나(files(models) → { 경로: 내용 })를 더한다.
 
 import { staticReactFile, staticReactDts, STATIC_DTS_HEAD, REACT_SHARED_EXTRA } from './static-react.mjs';
+import { TAG_BOUND } from './attrs.mjs';
+import { specExport, pascal } from './model.mjs';
 
 const HEAD = src => `/* 생성물 — 고치지 않는다. 원천: ${src} + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */\n`;
 const q = s => JSON.stringify(s);
@@ -20,7 +22,18 @@ function partCode(m, p) {
     'className'
   ].join(', ');
   const target = p.kind === 'design' ? `as || ${q(p.tag)}` : `H.${p.HName}`;
-  const defaults = Object.entries({ ...(p.retag ? { as: p.tag } : {}), ...p.props }).map(([k, v]) => `${q(k)}: ${q(v)}, `).join('');
+  // 기본 prop(코어 없는 부품과 같은 규칙, static-react.mjs): 디자인만의 부위는 결과 태그가 button 이면 type="button",
+  // 태그에 묶인 속성(type·scope)은 기본 태그일 때만, role·aria 는 as 를 바꿔도 늘 붙는다
+  const design = p.kind === 'design';
+  const bound = design ? Object.fromEntries(Object.entries(p.props).filter(([k]) => TAG_BOUND.includes(k))) : {};
+  const always = Object.fromEntries(Object.entries({ ...(p.retag ? { as: p.tag } : {}), ...p.props }).filter(([k]) => !(k in bound)));
+  const defaults = [
+    design ? `...((as || ${q(p.tag)}) === "button" ? { "type": "button" } : {}), ` : '',
+    Object.keys(bound).length ? `...(as ? {} : { ${Object.entries(bound).map(([k, v]) => `${q(k)}: ${q(v)}`).join(', ')} }), ` : '',
+    Object.entries(always).map(([k, v]) => `${q(k)}: ${q(v)}, `).join(''),
+    // 코어 옵션을 읽는 속성(variant → data-variant). 작성자가 그 속성을 직접 주면 그쪽이 이긴다
+    (p.optionAttrs || []).map(o => `${q(o.attr)}: ${o.prop}, `).join('')
+  ].join('');
   const own = p.icon ? `children === undefined ? icon(${q(p.icon)}) : children` : 'children';
   // 자리 후보가 여럿인 생성 부위를 감싸면 그 순위를 아래로 알린다
   // (자식이 없으면 감싸지 않는다. 입력 칸 같은 빈 요소는 자식을 가질 수 없다)
@@ -29,7 +42,10 @@ function partCode(m, p) {
     ? `h(H.Slot, { part: ${q(sl.name)}, rank: ${sl.rank}, render: ${m.component}${pascalOf(m, sl.name)} })`
     : `h(${m.component}${pascalOf(m, sl.name)})`);
   const inner = [...p.prepend.map(gen), kids, ...p.append.map(gen)].join(', ');
-  let body = `h(${target}, { ${defaults}...props, ref, className: cx(${classArgs}) }, ${inner})`;
+  // 헤드리스 동작이 붙은 디자인만의 부위(behavior): 코어 없는 부품과 같이 그 명세의 공급자 안에서 뿌리 부위로 그린다(태그는 as 로 넘긴다)
+  let body = design && p.behavior
+    ? `h(${pascal(p.behavior)}, null, h(${pascal(p.behavior)}.Root, { ${defaults}...props, as: as || ${q(p.tag)}, ref, className: cx(${classArgs}) }, ${inner}))`
+    : `h(${target}, { ${defaults}...props, ref, className: cx(${classArgs}) }, ${inner})`;
   if (p.before.length || p.after.length) {
     body = `h(React.Fragment, null, ${[...p.before.map(gen), body, ...p.after.map(gen)].join(', ')})`;
   }
@@ -45,8 +61,11 @@ function componentFile(m) {
   const parts = m.parts.filter(p => p.kind !== 'vnode');
   // 만들어 넣는 부위를 쓰는 부위보다 먼저 선언한다
   const order = [...parts.filter(p => p.generated), ...parts.filter(p => !p.generated)];
+  const behaviors = [...new Set(parts.filter(p => p.kind === 'design').map(p => p.behavior).filter(Boolean))];
+  const bSpecs = behaviors.map(b => `, ${specExport(b)} as ${specExport(b)}Spec`).join('');
+  const bDefs = behaviors.map(b => `/** 헤드리스 동작 ${b}(넘침 표시 등)을 붙이는 공급자 */\nconst ${pascal(b)} = createComponent(${specExport(b)}Spec, { displayName: ${q(pascal(b))} });\n`).join('');
   return `${HEAD(m.file)}import * as React from "react";
-import { ${m.specExport} as spec } from "../headless/core/index.js";
+import { ${m.specExport} as spec${bSpecs} } from "../headless/core/index.js";
 import { createComponent } from "../headless/react/index.js";
 import { describe, createDecorator } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
@@ -54,7 +73,7 @@ import { cx, icon } from "./shared.js";
 const h = React.createElement;
 // decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: ${q(m.component)} });
-
+${bDefs}
 ${order.map(p => partCode(m, p)).join('\n')}
 /** 공급자. DOM 을 그리지 않는다. 옵션(${m.options.join(', ') || '없음'})·제어 값(${m.controls.join(', ') || '없음'})·on<사건> 을 prop 으로 받는다 */
 export function ${m.component}(props) {
@@ -73,8 +92,8 @@ function sharedFile() {
   return `${HEAD('src/design/icons.js')}import * as React from "react";
 import { iconInner, iconWeight } from "../design/icons.js";
 
-/** 클래스 이름 잇기(빈 값은 뺀다) */
-export const cx = (...list) => list.filter(Boolean).join(" ") || undefined;
+/** 클래스 이름 잇기(빈 값과 겹친 이름은 뺀다. 두 부품의 부위를 as 로 한 요소에 겹치면 같은 클래스가 두 번 온다) */
+export const cx = (...list) => [...new Set(list.filter(Boolean).join(" ").split(/\\s+/).filter(Boolean))].join(" ") || undefined;
 
 /** 같은 그림이면 같은 { __html } 객체. React 는 이 prop 의 객체가 바뀌면 innerHTML 을 다시 써서(글자가 같아도) 아이콘을 다시 그린다 */
 const HTML = new Map();
@@ -93,12 +112,18 @@ export function icon(name, weight, extra) {
 ${REACT_SHARED_EXTRA}`;
 }
 
+/** 공개 묶음에 넣는 부품(대응표의 unpublished 가 없는 것) */
+const published = models => models.filter(m => !m.unpublished);
+/** 대응표의 designExports: 디자인 층 함수 다시 내보내기. index.js 와 index.d.ts 가 같은 줄을 쓴다(타입은 그 파일 옆 .d.ts) */
+const designExportLines = models => published(models).flatMap(m => m.designExports.map(d => `export { ${d.names.join(', ')} } from "../design/${d.from}";\n`)).join('');
+
 function indexFile(models) {
-  return `${HEAD('src/partmap/*.json')}${models.map(m => `export { ${m.component} } from "./${m.component}.js";`).join('\n')}
+  const unpub = models.filter(m => m.unpublished).map(m => `// ${m.component}: 공개하지 않는다. ${m.unpublished}\n`).join('');
+  return `${HEAD('src/partmap/*.json')}${published(models).map(m => `export { ${m.component} } from "./${m.component}.js";`).join('\n')}
 export { icon } from "./shared.js";
 export { addIcons } from "../design/icons.js";
 export { createComponent, CherrieRoot } from "../headless/react/index.js";
-`;
+${designExportLines(models)}${unpub}`;
 }
 
 function dtsFile(models) {
@@ -109,11 +134,13 @@ function dtsFile(models) {
     // 변형 이름이 네이티브 속성과 겹치면(select 의 size) 네이티브 쪽을 뺀다(추가 규칙: 크기는 늘 size, 겹치면 타입에서 Omit)
     const base = `React.ComponentPropsWithoutRef<${q(p.tag)}>`;
     const own = p.variants.length ? `Omit<${base}, ${p.variants.map(v => q(v.prop)).join(' | ')}>` : base;
-    return `React.ForwardRefExoticComponent<${own} & { ${extra} } & React.RefAttributes<HTMLElementTagNameMap[${q(p.tag)}]>>`;
+    // svg 부위(아이콘 자리)의 요소는 SVG 쪽 표에 있다
+    const tagMap = p.tag === 'svg' ? 'SVGElementTagNameMap' : 'HTMLElementTagNameMap';
+    return `React.ForwardRefExoticComponent<${own} & { ${extra} } & React.RefAttributes<${tagMap}[${q(p.tag)}]>>`;
   };
   /** 제어 값의 타입(코어 ControlSpec.type). 받는 값은 null 도 된다(값 없음), 알리는 값은 코어의 꼴이다 */
-  const ctlType = t => (t === 'boolean' ? 'boolean' : t === 'string' ? 'string' : t === 'string[]' ? 'readonly string[]' : 'unknown');
-  const ctlIn = t => (t === 'string' ? 'string | null' : t === 'string[]' ? 'readonly string[] | null' : ctlType(t));
+  const ctlType = t => (t === 'boolean' ? 'boolean' : t === 'string' ? 'string' : t === 'number' ? 'number' : t === 'string[]' ? 'readonly string[]' : 'unknown');
+  const ctlIn = t => (t === 'string' ? 'string | null' : t === 'number' ? 'number | null' : t === 'string[]' ? 'readonly string[] | null' : ctlType(t));
   const comp = m => {
     if (m.static) return staticReactDts(m);
     const own = [
@@ -145,6 +172,8 @@ export interface ProviderProps<Api = Record<string, (...args: unknown[]) => unkn
   ids?: Record<string, string>;
   /** 명령형 API(open, close, setOptions …)를 받는 ref */
   apiRef?: React.Ref<Api | null>;
+  /** 처음 항목({ 부위: 항목[] }). 코어가 목록을 그리는 부위(Upload 의 처음 행)에 마크업 대신 준다 */
+  defaultItems?: Record<string, Array<Record<string, unknown>>>;
   /** 받는 값은 사건마다 다르다(사건의 detail 과 DOM 사건). 어떤 꼴의 처리 함수도 받는다 */
   [event: \`on\${string}\`]: ((...args: never[]) => void) | undefined;
 }
@@ -152,13 +181,13 @@ export interface ProviderProps<Api = Record<string, (...args: unknown[]) => unkn
 /** 부품의 명령형 API 타입: React.useRef<ApiOf<typeof Dialog> | null>(null) 로 apiRef 에 준다 */
 export type ApiOf<C> = C extends { useApi(): infer A } ? NonNullable<A> : never;
 
-${models.map(comp).join('\n\n')}
+${published(models).map(comp).join('\n\n')}
 
 ${STATIC_DTS_HEAD}
 export declare function icon(name: string, weight?: "regular" | "bold" | "fill", extra?: Record<string, any>): React.ReactElement;
 export declare function addIcons(data: Record<string, Partial<Record<"regular" | "bold" | "fill", string>>>): void;
 export { createComponent, CherrieRoot } from "../headless/react/index.js";
-`;
+${designExportLines(models)}`;
 }
 
 /** @param {import('./model.mjs').ComponentModel[]} models */

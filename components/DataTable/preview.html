@@ -61,7 +61,7 @@
               <button type="button" class="cherrie-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="projects"><span class="cherrie-menu__check"><i class="cherrie-icon" data-icon="check"></i></span><span class="cherrie-menu__text">프로젝트</span></button>
             </div>
           </div>
-          <div class="cherrie-tabs cherrie-tabs--segmented" data-cherrie="tabs">
+          <div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented" data-cherrie="tabs">
             <div class="cherrie-tabs__list" role="tablist" aria-label="행 높이">
               <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
               <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
@@ -267,28 +267,30 @@
     function log(id, text) { const out = document.getElementById(id); if (out) out.textContent = text; }
     const server = document.getElementById("dt-server");
     const all = build();
-    /* 가짜 서버: 정렬·검색·쪽 상태를 들고 있다가 600ms 뒤 결과를 돌려준다 */
+    /* 가짜 서버: 정렬·검색·쪽 상태를 들고 있다가 요청 때의 상태로 600ms(window.dtServerDelay 로 바꿀 수 있다) 뒤 결과를 돌려준다.
+       요청 이벤트의 detail.id 를 setRows 에 돌려주면 늦게 온 옛 응답은 표가 버린다 */
     const q = { key: "", dir: "none", q: "", page: 1, size: 5 };
-    function fetchRows() {
+    function fetchRows(id) {
+      const req = { ...q };
       Cherrie.datatable.setLoading(server, true);
-      log("dt-out-s", `요청 ${JSON.stringify(q)}`);
+      log("dt-out-s", `요청 ${JSON.stringify(req)}`);
       setTimeout(() => {
-        let list = all.filter(p => !q.q || (p.name + p.email).includes(q.q));
-        if (q.key && q.dir !== "none") {
-          const s = q.dir === "asc" ? 1 : -1;
+        let list = all.filter(p => !req.q || (p.name + p.email).includes(req.q));
+        if (req.key && req.dir !== "none") {
+          const s = req.dir === "asc" ? 1 : -1;
           list = list.slice().sort((a, b) => {
-            const r = q.key === "name" ? a.name.localeCompare(b.name, "ko") : a.projects - b.projects;
+            const r = req.key === "name" ? a.name.localeCompare(b.name, "ko") : a.projects - b.projects;
             return r * s;
           });
         }
-        const rows = list.slice((q.page - 1) * q.size, q.page * q.size);
-        Cherrie.datatable.setRows(server, rows.map(serverRow).join(""), { total: list.length, page: q.page });
+        const rows = list.slice((req.page - 1) * req.size, req.page * req.size);
+        Cherrie.datatable.setRows(server, rows.map(serverRow).join(""), { total: list.length, page: req.page, id });
         log("dt-out-s", `응답 ${rows.length}행 / 전체 ${list.length}건`);
-      }, 600);
+      }, window.dtServerDelay ?? 600);
     }
-    server.addEventListener("cherrie-datatable:sort", e => { q.key = e.detail.key; q.dir = e.detail.dir; q.page = 1; fetchRows(); });
-    server.addEventListener("cherrie-datatable:search", e => { q.q = e.detail.q; q.page = 1; fetchRows(); });
-    server.addEventListener("cherrie-datatable:page", e => { q.page = e.detail.page; q.size = e.detail.size; fetchRows(); });
+    server.addEventListener("cherrie-datatable:sort", e => { q.key = e.detail.key; q.dir = e.detail.dir; q.page = 1; fetchRows(e.detail.id); });
+    server.addEventListener("cherrie-datatable:search", e => { q.q = e.detail.q; q.page = 1; fetchRows(e.detail.id); });
+    server.addEventListener("cherrie-datatable:page", e => { q.page = e.detail.page; q.size = e.detail.size; fetchRows(e.detail.id); });
     fetchRows();
   })();
   </script>
@@ -401,7 +403,7 @@
             <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="편집자">편집자</button>
           </div>
           <div class="cherrie-datatable__tools">
-          <div class="cherrie-tabs cherrie-tabs--segmented" data-cherrie="tabs">
+          <div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented" data-cherrie="tabs">
             <div class="cherrie-tabs__list" role="tablist" aria-label="행 높이 (compact)">
               <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
               <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
@@ -447,7 +449,7 @@
             <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="편집자">편집자</button>
           </div>
           <div class="cherrie-datatable__tools">
-          <div class="cherrie-tabs cherrie-tabs--segmented" data-cherrie="tabs">
+          <div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented" data-cherrie="tabs">
             <div class="cherrie-tabs__list" role="tablist" aria-label="행 높이 (regular)">
               <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
               <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
@@ -493,7 +495,7 @@
             <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="편집자">편집자</button>
           </div>
           <div class="cherrie-datatable__tools">
-          <div class="cherrie-tabs cherrie-tabs--segmented" data-cherrie="tabs">
+          <div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented" data-cherrie="tabs">
             <div class="cherrie-tabs__list" role="tablist" aria-label="행 높이 (spacious)">
               <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
               <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>

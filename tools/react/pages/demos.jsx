@@ -3,18 +3,25 @@
 // data-cherrie-open·data-cherrie-close 는 React 에서 동작에 쓰이지 않는다. 장면의 선택자를 맞추려는 표시일 뿐이다.
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
+import { config } from '../../../src/headless/core/index.js';
 import { Dialog, Drawer, Menu, Combobox, ToggleButton, ToggleGroup, SegmentedControl, icon } from '../../../src/react/index.js';
 import { MultiSelect } from '../../../src/react/index.js';
 import { Select } from '../../../src/react/index.js';
 import { ContextMenu } from '../../../src/react/index.js';
 import { CommandPalette } from '../../../src/react/index.js';
 import { pressedWeight } from '../../../src/design/pressed-icons.js';
+// 7단계 묶음 D(탐색·쪽 틀)
+import { Tabs, Accordion, Stepper, Pagination } from '../../../src/react/index.js';
+import { Sidebar, MobileNav, MobileMenu, TopNav, ScrollArea } from '../../../src/react/index.js';
+import { TableOfContents as Toc } from '../../../src/react/index.js';
+import { inputDemos } from './input/index.jsx';
 
 const { useState, useRef, useEffect } = React;
 
 /** 장면 시험이 명령형 API 를 부를 수 있게(window.CherrieHeadless.get(id)) id 별로 모아 둔다 */
 const apis = {};
-if (typeof window !== 'undefined') window.CherrieHeadless = { get: id => (apis[id] && apis[id].current) || null };
+// 요소를 주면 그 요소의 id 로 찾는다(장면이 목차 요소를 넘긴다). config: 코어의 전역 설정(기준 시각). 장면이 React 앱처럼 코어 config 를 부른다
+if (typeof window !== 'undefined') window.CherrieHeadless = { get: x => { const id = typeof x === 'string' ? x : x && x.id; return (apis[id] && apis[id].current) || null; }, config };
 function useApiFor(id) {
   const ref = useRef(null);
   apis[id] = ref;
@@ -370,6 +377,492 @@ function ComboboxDemo() {
     </>
   );
 }
+
+/* ── 7단계 묶음 D(탐색·쪽 틀) ── */
+function TabsDemo() {
+  const TEXT = { s1: '오늘 방문자는 187명입니다.', s2: '이번 주 방문자는 1,284명입니다.', s3: '이번 달 방문자는 5,902명입니다.' };
+  const [seg, setSeg] = useState(TEXT.s2);
+  return (
+    <div className="pv-stack pv-narrow">
+      <Tabs defaultValue="t1">
+        <Tabs.Root className="cherrie-tabs" data-example="밑줄 탭">
+          <div className="pv-cap">밑줄 탭 — 누르거나 방향키 · Home · End로 옮긴다.</div>
+          <Tabs.List aria-label="프로젝트 보기">
+            <Tabs.Tab id="t1" aria-controls="p1">개요</Tabs.Tab>
+            <Tabs.Tab id="t2" aria-controls="p2">작업 <span className="cherrie-badge cherrie-badge--count">12</span></Tabs.Tab>
+            <Tabs.Tab id="t3" aria-controls="p3">멤버</Tabs.Tab>
+            <Tabs.Tab id="t4" aria-controls="p4" disabled>결제</Tabs.Tab>
+          </Tabs.List>
+          <Tabs.Panel id="p1">프로젝트의 진행 상황과 최근 활동을 한눈에 봅니다.</Tabs.Panel>
+          <Tabs.Panel id="p2">열린 작업 12개가 있습니다.</Tabs.Panel>
+          <Tabs.Panel id="p3">프로젝트에 참여한 사람을 관리합니다.</Tabs.Panel>
+          <Tabs.Panel id="p4">결제 정보를 확인합니다.</Tabs.Panel>
+        </Tabs.Root>
+      </Tabs>
+      <Tabs defaultValue="s2" onChange={d => setSeg(TEXT[d.tab.id])}>
+        <Tabs.Root className="cherrie-tabs" variant="segmented" id="pv-seg" data-example="분할 단추">
+          <div className="pv-cap">분할 단추 — 흰 알약이 미끄러진다.</div>
+          <Tabs.List aria-label="기간">
+            <Tabs.Tab id="s1" aria-controls="sp1">일</Tabs.Tab>
+            <Tabs.Tab id="s2" aria-controls="sp1">주</Tabs.Tab>
+            <Tabs.Tab id="s3" aria-controls="sp1">월</Tabs.Tab>
+          </Tabs.List>
+          <Tabs.Panel id="sp1">{seg}</Tabs.Panel>
+        </Tabs.Root>
+      </Tabs>
+    </div>
+  );
+}
+
+const FAQ = [
+  ['요금은 언제 청구되나요?', '매월 가입한 날짜에 청구됩니다. 청구서는 청구 하루 전에 이메일로 보냅니다.'],
+  ['팀원은 몇 명까지 초대할 수 있나요?', '요금제마다 다릅니다. 기본 요금제는 10명까지이고, 더 필요하면 요금제를 올리면 됩니다.'],
+  ['데이터를 내려받을 수 있나요?', '설정의 「내보내기」에서 언제든 전체 데이터를 CSV로 받을 수 있습니다.']
+];
+function AccordionSet({ name, firstOpen }) {
+  return (
+    <Accordion defaultValue={firstOpen ? 'faq-0' : undefined}>
+      <Accordion.Root>
+        {FAQ.map(([q, a], i) => (
+          <Accordion.Item key={q} name={name} data-value={`faq-${i}`}>
+            <Accordion.Trigger><Accordion.Title>{q}</Accordion.Title>{React.cloneElement(icon('caret-down'), { className: 'cherrie-icon cherrie-accordion__icon' })}</Accordion.Trigger>
+            <Accordion.Panel><Accordion.Content>{a}</Accordion.Content></Accordion.Panel>
+          </Accordion.Item>
+        ))}
+      </Accordion.Root>
+    </Accordion>
+  );
+}
+function AccordionDemo() {
+  return (
+    <div className="pv-col">
+      <div className="pv-set" data-example="하나만 열기">
+        <div className="pv-cap">하나만 열기 (같은 name)</div>
+        <AccordionSet name="faq-1" firstOpen />
+      </div>
+      <div className="pv-set" data-example="여럿 열기">
+        <div className="pv-cap">여럿 열기</div>
+        <AccordionSet />
+      </div>
+    </div>
+  );
+}
+
+const STEPS = [['계정 만들기', '이메일과 비밀번호'], ['정보 입력', '이름과 연락처'], ['결제 수단', '카드 등록'], ['완료', '시작할 준비']];
+const check = <svg className="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1" /></svg>;
+function StepList(props) {
+  return (
+    <Stepper.Root {...props}>
+      {STEPS.map(([t, d], i) => (
+        <Stepper.Step key={t}>
+          {/* 마크업의 줄바꿈 공백(글자 내용에 남는다)을 미리보기와 같게 둔다 */}
+          {' '}<Stepper.Marker><Stepper.Number>{i + 1}</Stepper.Number>{check}</Stepper.Marker>{' '}
+          <Stepper.Body><Stepper.Title>{t}<Stepper.Status /></Stepper.Title><Stepper.Description>{d}</Stepper.Description></Stepper.Body>
+        </Stepper.Step>
+      ))}
+    </Stepper.Root>
+  );
+}
+function StepperDemo() {
+  const [step, setStep] = useState(1);
+  // 지금 미리보기는 처음에 「이전」이 꺼져 있다(스크립트가 단계를 읽기 전에 sync 가 돌아 0 으로 본다). 같은 첫 화면을 둔다
+  const [touched, setTouched] = useState(false);
+  const go = n => { setTouched(true); setStep(Math.max(0, Math.min(4, n))); };
+  return (
+    <div className="pv-stack">
+      <div data-example="가로">
+        <div className="pv-cap">가로 — 「다음」「이전」으로 단계를 옮긴다</div>
+        <Stepper step={step} onStepChange={setStep}><StepList id="stp" /></Stepper>
+        <div className="pv-row pv-control">
+          <button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="prev" disabled={!touched || step <= 0} onClick={() => go(step - 1)}>이전</button>
+          <button type="button" className="cherrie-btn cherrie-btn--primary cherrie-btn--sm" id="next" disabled={step >= 4} onClick={() => go(step + 1)}>다음</button>
+        </div>
+      </div>
+      <div className="pv-v" data-example="세로">
+        <div className="pv-cap">세로</div>
+        <Stepper defaultStep={2}><StepList orientation="vertical" /></Stepper>
+      </div>
+    </div>
+  );
+}
+
+function PaginationDemo() {
+  const [out, setOut] = useState('5쪽을 보고 있습니다.');
+  const [total, setTotal] = useState(12);
+  return (
+    <div className="pv-stack pv-box">
+      <div data-example="쪽 번호">
+        <div className="pv-cap">쪽 번호 — 누르면 그 쪽으로 넘어간다 (12쪽 중)</div>
+        <Pagination total={12} defaultPage={5} onChange={d => setOut(`${d.page}쪽을 보고 있습니다.`)}><Pagination.Root id="pg-main" /></Pagination>
+        <div className="pv-out" id="pg-out" aria-live="polite">{out}</div>
+      </div>
+      <div data-example="첫 쪽">
+        <div className="pv-cap">첫 쪽 — 「이전」이 꺼진다</div>
+        <Pagination total={12} defaultPage={1}><Pagination.Root /></Pagination>
+      </div>
+      <div data-example="작은 변형">
+        <div className="pv-cap">작은 변형 — 건수 글자와 이전·다음만</div>
+        <Pagination count={1284} size={20}><Pagination.Root className="cherrie-pagination--compact" /></Pagination>
+      </div>
+      <div data-example="고정 마크업">
+        <div className="pv-cap">고정 마크업(스크립트 없이)</div>
+        <nav className="cherrie-pagination" aria-label="쪽 넘김">
+          <button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" disabled>{icon('caret-left')}이전</button>{' '}
+          <ul className="cherrie-pagination__list">
+            {' '}<li><button type="button" className="cherrie-pagination__page" aria-current="page" aria-label="1쪽">1</button></li>{' '}
+            <li><button type="button" className="cherrie-pagination__page" aria-label="2쪽">2</button></li>{' '}
+            <li><button type="button" className="cherrie-pagination__page" aria-label="3쪽">3</button></li>{' '}
+          </ul>{' '}
+          <button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">다음{icon('caret-right')}</button>
+        </nav>
+      </div>
+      <div data-example="전체 쪽 수 바꾸기">
+        <div className="pv-cap">전체 쪽 수 바꾸기 — 거르기로 12쪽이 3쪽이 되면 현재 5쪽이 마지막 쪽으로 당겨진다</div>
+        <div className="cherrie-stack cherrie-stack--12">
+          <Pagination total={total} defaultPage={5}><Pagination.Root aria-label="쪽 넘김(거르기)" id="pg-filtered" /></Pagination>
+          <div className="cherrie-cluster cherrie-cluster--8 cherrie-cluster--center">
+            <button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pg-filter" onClick={() => setTotal(3)}>거르기 적용(3쪽)</button>
+            <button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pg-reset" onClick={() => setTotal(12)}>되돌리기(12쪽)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// 7단계 묶음 D(탐색·쪽 틀)
+
+/* ── 7단계 묶음 D: 탐색 막대(Sidebar·MobileNav·MobileMenu·TopNav·ScrollArea) ── */
+// 지금 쪽(aria-current)과 하위 목록의 펼침(aria-expanded)은 앱 상태가 원천이다(라우터가 거는 값). 작성자가 준 ARIA 를 코어가 덮지 않는다.
+// 그래서 React 에서는 시연용 고르기(select)를 켜지 않고, 누르면 앱 상태를 바꾼다(제품의 라우터와 같은 꼴). 미리보기의 data-select 시연과 같은 화면이 된다
+
+/** 미리보기의 「href="#" 링크는 쪽을 옮기지 않는다」 */
+function useNoHashJump() {
+  useEffect(() => {
+    const f = e => { if (e.target.closest && e.target.closest("a[href='#']")) e.preventDefault(); };
+    document.addEventListener('click', f);
+    return () => document.removeEventListener('click', f);
+  }, []);
+}
+
+function SidebarNavDemo() {
+  useNoHashJump();
+  const [cur, setCur] = useState('홈');
+  const [projects, setProjects] = useState(true);
+  // 지금 쪽이 아니면 null: 작성자가 이 속성을 맡는다고 알린다(undefined 면 코어가 처음 읽은 값을 그대로 둔다)
+  const page = name => (cur === name ? 'page' : null);
+  const item = (name, ic, extra, weight) => (
+    <li><Sidebar.Item href="#" aria-current={page(name)} onClick={() => setCur(name)}>{icon(ic, weight)}<Sidebar.Label>{name}</Sidebar.Label>{extra}</Sidebar.Item></li>
+  );
+  return (
+    <div className="pv-frame">
+      <Sidebar>
+        <Sidebar.Root aria-label="주 메뉴" data-example="주 메뉴">
+          <Sidebar.Brand>서비스 이름</Sidebar.Brand>
+          <Sidebar.Group>
+            <Sidebar.List>
+              {item('홈', 'house', null, 'fill')}
+              {item('받은 알림', 'archive', <span className="cherrie-badge cherrie-badge--count">5</span>)}
+              {item('내 작업', 'check-square', <Sidebar.Count>12</Sidebar.Count>)}
+            </Sidebar.List>
+          </Sidebar.Group>
+          <Sidebar.Group>
+            <Sidebar.GroupLabel>작업 공간</Sidebar.GroupLabel>
+            <Sidebar.List>
+              <li>
+                <Sidebar.Trigger aria-expanded={String(projects)} aria-controls="sb-sub" onClick={() => setProjects(o => !o)}>{icon('folder')}<Sidebar.Label>프로젝트</Sidebar.Label><Sidebar.Chevron /></Sidebar.Trigger>
+                <Sidebar.Sub as="ul" id="sb-sub">
+                  {['웹사이트 개편', '모바일 앱', '고객 지원'].map(n => <li key={n}><Sidebar.SubItem href="#" aria-current={page(n)} onClick={() => setCur(n)}>{n}</Sidebar.SubItem></li>)}
+                </Sidebar.Sub>
+              </li>
+              {item('멤버', 'users', <Sidebar.Count>8</Sidebar.Count>)}
+            </Sidebar.List>
+          </Sidebar.Group>
+          <Sidebar.Group>
+            <Sidebar.GroupLabel>관리</Sidebar.GroupLabel>
+            <Sidebar.List>{item('설정', 'gear')}</Sidebar.List>
+          </Sidebar.Group>
+        </Sidebar.Root>
+      </Sidebar>
+      <main className="pv-main">
+        <h1 id="pv-title">{cur}</h1>
+        <p>왼쪽 메뉴의 항목을 눌러 보세요. 선택한 항목이 바뀝니다. 「프로젝트」를 누르면 하위 목록이 접히고 펼쳐집니다.</p>
+      </main>
+    </div>
+  );
+}
+
+const MN_HEADS = { '홈': '오늘 할 일', '검색': '최근 검색', '메시지': '안 읽은 메시지', '알림': '새 소식', '내 정보': '계정' };
+const MN_TEXTS = { '홈': '아래 탭에서 화면을 고릅니다. 선택한 탭은 같은 선 아이콘의 색이 바뀌고 글자가 굵어집니다.', '검색': '찾을 말을 입력하는 화면입니다.', '메시지': '받은 메시지가 모이는 화면입니다.', '알림': '새 소식이 모이는 화면입니다.', '내 정보': '계정과 설정을 바꾸는 화면입니다.' };
+
+/** 쪽이 많은 메뉴 안의 사이드바 나무(지금 쪽은 고정) */
+function HelpTree() {
+  const [book, setBook] = useState(true);
+  const [pay, setPay] = useState(false);
+  return (
+    <Sidebar>
+      <Sidebar.Root aria-label="도움말 메뉴">
+        <Sidebar.Group>
+          <Sidebar.GroupLabel>시작</Sidebar.GroupLabel>
+          <Sidebar.List>
+            <li><Sidebar.Item href="#"><Sidebar.Label>처음 쓰는 분께</Sidebar.Label></Sidebar.Item></li>
+            <li><Sidebar.Item href="#"><Sidebar.Label>요금 안내</Sidebar.Label></Sidebar.Item></li>
+          </Sidebar.List>
+        </Sidebar.Group>
+        <Sidebar.Group>
+          <Sidebar.GroupLabel>기능</Sidebar.GroupLabel>
+          <Sidebar.List>
+            <li><Sidebar.Trigger aria-expanded={String(book)} aria-controls="mn-sub-book" onClick={() => setBook(o => !o)}><Sidebar.Label>예약</Sidebar.Label><Sidebar.Count>3</Sidebar.Count><Sidebar.Chevron /></Sidebar.Trigger>
+              <Sidebar.Sub as="ul" id="mn-sub-book">
+                <li><Sidebar.SubItem href="#">예약 만들기</Sidebar.SubItem></li>
+                <li><Sidebar.SubItem href="#" aria-current="page">예약 바꾸기</Sidebar.SubItem></li>
+                <li><Sidebar.SubItem href="#">예약 취소</Sidebar.SubItem></li>
+              </Sidebar.Sub></li>
+            <li><Sidebar.Trigger aria-expanded={String(pay)} aria-controls="mn-sub-pay" onClick={() => setPay(o => !o)}><Sidebar.Label>결제</Sidebar.Label><Sidebar.Count>2</Sidebar.Count><Sidebar.Chevron /></Sidebar.Trigger>
+              <Sidebar.Sub as="ul" id="mn-sub-pay">
+                <li><Sidebar.SubItem href="#">결제 수단</Sidebar.SubItem></li>
+                <li><Sidebar.SubItem href="#">영수증</Sidebar.SubItem></li>
+              </Sidebar.Sub></li>
+          </Sidebar.List>
+        </Sidebar.Group>
+      </Sidebar.Root>
+    </Sidebar>
+  );
+}
+
+/** 휴대폰 전체 메뉴의 링크(오른쪽 꺾쇠) */
+const menuLink = (name, current) => <li key={name}><MobileMenu.Link href="#" aria-current={current ? 'page' : undefined}>{name}{icon('caret-right')}</MobileMenu.Link></li>;
+
+function MobileNavDemo() {
+  useNoHashJump();
+  const [cur, setCur] = useState('홈');
+  const tab = (name, ic) => (
+    <MobileNav.Item href="#" aria-current={cur === name ? 'page' : null} onClick={() => setCur(name)}><MobileNav.Icon>{icon(ic)}</MobileNav.Icon><MobileNav.Label>{name}</MobileNav.Label></MobileNav.Item>
+  );
+  return (
+    <div className="pv-page">
+      <p className="pv-cap">눌러 보기 — 아래 탭을 누르면 선택이 바뀌고(아이콘 색과 글자 굵기), 오른쪽 위 단추는 전체 화면 메뉴를 연다</p>
+      <div className="pv-phone" data-example="하단 탭과 전체 메뉴">
+        <MobileMenu>
+          <div className="pv-top cherrie-cluster cherrie-cluster--8 cherrie-cluster--between cherrie-cluster--nowrap"><h1 className="cherrie-heading cherrie-heading--3" id="mn-title">{cur}</h1><MobileMenu.Trigger className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-cherrie-open="mn-menu" aria-label="메뉴 열기">{icon('list')}</MobileMenu.Trigger></div>
+          <main className="pv-screen cherrie-stack cherrie-stack--8"><h2 className="cherrie-heading cherrie-heading--2" id="mn-head">{MN_HEADS[cur]}</h2><p className="cherrie-text cherrie-text--muted" id="mn-text">{MN_TEXTS[cur]}</p></main>
+          <MobileNav>
+            <MobileNav.Root aria-label="하단 메뉴">
+              {tab('홈', 'house')}{tab('검색', 'magnifying-glass')}{tab('메시지', 'chat-circle')}{tab('알림', 'bell')}{tab('내 정보', 'user')}
+            </MobileNav.Root>
+          </MobileNav>
+          <MobileMenu.Overlay id="mn-menu" aria-label="전체 메뉴">
+            <MobileMenu.Content>
+              <MobileMenu.Header><MobileMenu.Title>메뉴</MobileMenu.Title><MobileMenu.CloseIcon data-cherrie-close /></MobileMenu.Header>
+              <MobileMenu.Body as="nav" aria-label="전체 메뉴">
+                <div>
+                  <MobileMenu.GroupLabel>서비스</MobileMenu.GroupLabel>
+                  <MobileMenu.List>{menuLink('홈', true)}{menuLink('예약 내역')}{menuLink('결제 수단')}</MobileMenu.List>
+                </div>
+                <div>
+                  <MobileMenu.GroupLabel>도움</MobileMenu.GroupLabel>
+                  <MobileMenu.List>{menuLink('자주 묻는 질문')}{menuLink('문의하기')}</MobileMenu.List>
+                </div>
+              </MobileMenu.Body>
+              <MobileMenu.Footer><MobileMenu.Close className="cherrie-btn cherrie-btn--secondary cherrie-btn--lg" data-cherrie-close>로그아웃</MobileMenu.Close></MobileMenu.Footer>
+            </MobileMenu.Content>
+          </MobileMenu.Overlay>
+        </MobileMenu>
+      </div>
+      <p className="pv-cap">쪽이 많은 메뉴 — 본문 안에 cherrie-sidebar 나무(묶음 머리 · 접히는 하위 목록 · 지금 쪽)를 그대로 둔다. 메뉴를 연 상태 그대로 보인다</p>
+      <div className="pv-phone" data-example="쪽이 많은 메뉴">
+        <div className="cherrie-mobile-menu__panel" role="group" aria-label="전체 메뉴(열린 상태)">
+          <div className="cherrie-mobile-menu__head"><p className="cherrie-mobile-menu__title">도움말</p><button type="button" className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="메뉴 닫기">{icon('x')}</button></div>
+          <div className="cherrie-mobile-menu__body"><HelpTree /></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TopNavDemo() {
+  useNoHashJump();
+  const [w, setW] = useState('100%');
+  const width = v => ({ type: 'button', className: 'cherrie-btn cherrie-btn--secondary cherrie-btn--sm', 'data-w': v, 'aria-pressed': String(w === v), onClick: () => setW(v) });
+  const menuItem = (value, ic, text) => <Menu.Item as="a" href="#" role="menuitem" data-value={value}>{icon(ic)}<Menu.ItemText>{text}</Menu.ItemText></Menu.Item>;
+  return (
+    <div className="pv-page">
+      <div className="pv-bar pv-control" role="group" aria-label="미리보기 폭">
+        <p className="pv-cap">눌러 보기 — 폭, 아래로 스크롤하면 그림자가 생긴다</p>
+        <button {...width('100%')}>넓게</button>
+        <button {...width('390px')}>휴대폰(메뉴 단추)</button>
+      </div>
+      <div className="pv-device" id="tn-device" data-example="위 막대와 휴대폰 메뉴" style={w === '100%' ? undefined : { width: w }}>
+        <MobileMenu>
+          <div className="pv-scroll">
+            <TopNav>
+              <TopNav.Root>
+                <TopNav.Inner>
+                  <MobileMenu.Trigger className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-top-nav__toggle" data-cherrie-open="tn-menu" aria-label="메뉴 열기">{icon('list')}</MobileMenu.Trigger>
+                  <TopNav.Brand href="#">서비스 이름</TopNav.Brand>
+                  <TopNav.Links aria-label="주요 메뉴">
+                    <TopNav.Link href="#" aria-current="page">홈</TopNav.Link>
+                    <Menu ids={{ content: 'tn-m-prod' }}>
+                      <Menu.Anchor>
+                        <Menu.Trigger className="cherrie-top-nav__link" data-cherrie="menu" aria-controls="tn-m-prod">제품{icon('caret-down')}</Menu.Trigger>
+                        <Menu.Content>
+                          {menuItem('reports', 'chart-bar', '보고서')}
+                          {menuItem('projects', 'folder', '프로젝트')}
+                          {menuItem('members', 'users', '멤버 관리')}
+                        </Menu.Content>
+                      </Menu.Anchor>
+                    </Menu>
+                    <TopNav.Link href="#">요금</TopNav.Link>
+                    <TopNav.Link href="#">문서</TopNav.Link>
+                    <TopNav.Link href="#">고객 지원</TopNav.Link>
+                  </TopNav.Links>
+                  <TopNav.Actions>
+                    <button type="button" className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="검색">{icon('magnifying-glass')}</button>
+                    <button type="button" className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="알림">{icon('bell')}</button>
+                    <Menu ids={{ content: 'tn-m-user' }}>
+                      <Menu.Anchor>
+                        <Menu.Trigger className="cherrie-top-nav__avatar" data-cherrie="menu" aria-controls="tn-m-user" aria-label="계정 메뉴"><span className="cherrie-avatar cherrie-avatar--sm" aria-hidden="true">김</span></Menu.Trigger>
+                        <Menu.Content align="end">
+                          <Menu.Label>김하늘</Menu.Label>
+                          {menuItem('profile', 'user', '프로필')}
+                          {menuItem('settings', 'gear', '설정')}
+                          <Menu.Separator />
+                          <Menu.Item role="menuitem" data-value="logout">{icon('sign-out')}<Menu.ItemText>로그아웃</Menu.ItemText></Menu.Item>
+                        </Menu.Content>
+                      </Menu.Anchor>
+                    </Menu>
+                  </TopNav.Actions>
+                </TopNav.Inner>
+              </TopNav.Root>
+            </TopNav>
+            <div className="pv-body pv-filler">
+              <h1>홈</h1>
+              <p>이 영역을 아래로 스크롤하면 위 막대 아래에 그림자가 생깁니다. 「제품」과 아바타를 눌러 메뉴를 열어 봅니다.</p>
+              <div className="pv-sk"></div><div className="pv-sk"></div><div className="pv-sk"></div><div className="pv-sk"></div><div className="pv-sk"></div>
+            </div>
+          </div>
+          <MobileMenu.Overlay id="tn-menu" aria-label="메뉴">
+            <MobileMenu.Content>
+              <MobileMenu.Header><MobileMenu.Title>서비스 이름</MobileMenu.Title><MobileMenu.CloseIcon data-cherrie-close /></MobileMenu.Header>
+              <MobileMenu.Body as="nav" aria-label="전체 메뉴">
+                <MobileMenu.List>{menuLink('홈', true)}{menuLink('제품')}{menuLink('요금')}{menuLink('문서')}{menuLink('고객 지원')}</MobileMenu.List>
+              </MobileMenu.Body>
+              <MobileMenu.Footer><button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--lg">로그인</button><button type="button" className="cherrie-btn cherrie-btn--primary cherrie-btn--lg">시작하기</button></MobileMenu.Footer>
+            </MobileMenu.Content>
+          </MobileMenu.Overlay>
+        </MobileMenu>
+      </div>
+    </div>
+  );
+}
+
+const ORDERS = [
+  ['주문을 접수했습니다', '상품 준비가 시작됩니다.'], ['결제를 확인했습니다', '카드 승인이 완료됐습니다.'], ['상품을 준비하고 있습니다', '주문하신 상품을 모으고 있습니다.'],
+  ['포장을 완료했습니다', '배송을 위해 포장을 마쳤습니다.'], ['배송을 시작했습니다', '배송 기사님께 전달했습니다.'], ['배송 중입니다', '도착 예정 시간은 오늘 오후입니다.'],
+  ['배송을 완료했습니다', '지정한 장소에 전달했습니다.'], ['구매를 확정했습니다', '주문 처리가 완료됐습니다.']
+];
+const STAGES = ['주문 접수', '결제 확인', '상품 준비', '포장 완료', '배송 시작', '배송 완료'];
+function ScrollAreaDemo() {
+  const box = useRef(null);
+  return (
+    <div className="pv-stack">
+      <section className="pv-section" data-example="세로 스크롤">
+        <h2 className="pv-cap">주문 처리 기록 · 위아래 선으로 남은 내용을 표시한다</h2>
+        <div className="pv-box">
+          <ScrollArea>
+            <ScrollArea.Root id="order-scroll" ref={box} tabIndex={0} aria-label="주문 처리 기록" style={{ '--_max': 'calc(var(--cherrie-control-lg) * 5)' }}>
+              {/* 「N일 전」은 글자 노드 하나로 둔다. {i + 1}일 전 은 노드 둘(「1」「일 전」)로 갈려, 리눅스 Chromium 이 노드마다 글자 모양을 따로 잡아
+                  미리보기(노드 하나)와 글자 자리가 1px 안쪽으로 어긋난다(macOS 에서는 같게 그린다) */}
+              <ul className="cherrie-list cherrie-list--divided">
+                {ORDERS.map(([t, d], i) => (
+                  <li key={t}><div className="cherrie-list__row"><span className="cherrie-list__body"><span className="cherrie-list__title">{t}</span><span className="cherrie-list__description">{d}</span></span><span className="cherrie-list__meta">{`${i + 1}일 전`}</span></div></li>
+                ))}
+              </ul>
+            </ScrollArea.Root>
+          </ScrollArea>
+        </div>
+        <div className="pv-row">
+          <button type="button" id="scroll-top" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" onClick={() => { box.current.scrollTop = 0; }}>처음으로 이동</button>
+          <button type="button" id="scroll-end" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" onClick={() => { box.current.scrollTop = box.current.scrollHeight; }}>마지막으로 이동</button>
+        </div>
+        <p className="pv-result">영역에 포커스를 두고 방향키나 Page Down으로 이동할 수 있습니다.</p>
+      </section>
+      <section className="pv-section" data-example="가로 스크롤">
+        <h2 className="pv-cap">가로 스크롤 · 시작과 끝에 남은 내용을 표시한다</h2>
+        <ScrollArea>
+          <ScrollArea.Root orientation="horizontal" tabIndex={0} aria-label="주문 단계" id="step-scroll">
+            <div className="pv-wide">{STAGES.map((s, i) => <div className="pv-step" key={s}><span className="cherrie-badge">{i + 1}</span><span>{s}</span></div>)}</div>
+          </ScrollArea.Root>
+        </ScrollArea>
+      </section>
+    </div>
+  );
+}
+
+
+/* ── 7단계 묶음 D 후속: TableOfContents ── */
+// 글 속 코드 칩은 옛 강화 스크립트(code-block.js)가 붙은 뒤 묶는 꼴(cherrie-code-glue)로 미리 그린다.
+// 서버가 그린 HTML 을 수화 전에 그 스크립트가 바꾸면 수화가 어긋난다. 이미 묶였으면 스크립트는 두지 않는다
+const TOC_SECTIONS = [
+  ['toc-color', '색 — 두 층'], ['toc-type', '글자'], ['toc-space', '간격 — 두 단계 리듬'], ['toc-align', '정렬 — 선을 잇는다'], ['toc-shape', '모양 — 모양 하나에 뜻 하나']
+];
+const tocLinks = n => TOC_SECTIONS.slice(0, n).map(([id, t]) => <li key={id}><Toc.Link href={`#${id}`}>{t}</Toc.Link></li>);
+
+function TocDemo() {
+  // 미리보기 「좁은 폭 · 펼침」: 붙은 뒤 연다(옛 Cherrie.toc.open("toc-open"))
+  const openApi = useApiFor('toc-open');
+  // 장면이 목차 요소로 API 를 찾는다(미리보기의 첫 목차에는 id 가 없어 이 쪽에서만 단다)
+  const mainApi = useApiFor('toc-main');
+  useEffect(() => { if (openApi.current) openApi.current.open(); }, []);
+  return (
+    <div className="pv-stack">
+      <section data-example="넓은 폭">
+        <div className="pv-cap">넓은 폭 — 본문 옆에 붙어 따라온다. 상자 안을 스크롤하면 지금 절이 바뀐다</div>
+        <div className="pv-page" id="toc-scroll">
+          <article className="pv-article cherrie-stack cherrie-stack--24">
+            <section><h2 className="cherrie-heading cherrie-heading--2" id="toc-color">색 — 두 층</h2><p className="cherrie-text">토큰은 두 층이다. 원시 팔레트(<span className="cherrie-code-glue"><code className="cherrie-code">neutral-*</code>,</span> <span className="cherrie-code-glue"><code className="cherrie-code">brand-*</code>)는</span> 값을 담고, 의미 토큰(<span className="cherrie-code-glue"><code className="cherrie-code">bg</code>,</span> <span className="cherrie-code-glue"><code className="cherrie-code">surface</code>,</span> <span className="cherrie-code-glue"><code className="cherrie-code">text</code>)은</span> 쓰임을 담는다.</p>
+              <h3 className="cherrie-heading cherrie-heading--3" id="toc-status">상태 색</h3><p className="cherrie-text">색 하나에 뜻 하나다.</p></section>
+            <section><h2 className="cherrie-heading cherrie-heading--2" id="toc-type">글자</h2><p className="cherrie-text">세 역할이다. 제목·큰 숫자는 <span className="cherrie-code-glue"><code className="cherrie-code">font-display</code>,</span> 본문은 <span className="cherrie-code-glue"><code className="cherrie-code">font-sans</code>,</span> 코드는 <span className="cherrie-code-glue"><code className="cherrie-code">font-mono</code>다.</span></p></section>
+            <section><h2 className="cherrie-heading cherrie-heading--2" id="toc-space">간격 — 두 단계 리듬</h2><p className="cherrie-text">간격은 <span className="cherrie-code-glue"><code className="cherrie-code">space-*</code>에서</span> 고른다. 원시 px를 새로 만들지 않는다.</p></section>
+            <section><h2 className="cherrie-heading cherrie-heading--2" id="toc-align">정렬 — 선을 잇는다</h2><p className="cherrie-text">상단 막대의 제목과 본문의 제목은 같은 세로선에서 시작한다.</p></section>
+            <section><h2 className="cherrie-heading cherrie-heading--2" id="toc-shape">모양 — 모양 하나에 뜻 하나</h2><p className="cherrie-text">모서리·높이·테두리가 그 요소가 누르는 것인지 읽는 것인지를 말한다.</p></section>
+          </article>
+          <Toc apiRef={mainApi} target="toc-scroll" offset={24}>
+            <Toc.Root id="toc-main" variant="sticky" data-scroll-target="toc-scroll" data-offset="24" aria-label="이 쪽 목차">
+              <Toc.Title>이 쪽 목차</Toc.Title>
+              <Toc.List>
+                <li><Toc.Link href="#toc-color">색 — 두 층</Toc.Link>
+                  <ol className="cherrie-toc__list"><li><Toc.Link href="#toc-status">상태 색</Toc.Link></li></ol></li>
+                {tocLinks(5).slice(1)}
+              </Toc.List>
+            </Toc.Root>
+          </Toc>
+        </div>
+      </section>
+      <div className="pv-pair">
+        <section className="pv-narrow" data-example="좁은 폭 · 접힘">
+          <div className="pv-cap">좁은 폭 — 본문 위의 접힌 단추(cherrie-toc--fold). 누르면 펼쳐진다</div>
+          <Toc>
+            <Toc.Root variant="fold" aria-label="이 쪽 목차 (접힘)">
+              <Toc.Title>이 쪽 목차</Toc.Title>
+              <Toc.List>{tocLinks(3)}</Toc.List>
+            </Toc.Root>
+          </Toc>
+        </section>
+        <section className="pv-narrow" data-example="좁은 폭 · 펼침">
+          <div className="pv-cap">좁은 폭 — 펼친 모습</div>
+          <Toc apiRef={openApi}>
+            <Toc.Root variant="fold" id="toc-open" aria-label="이 쪽 목차 (펼침)">
+              <Toc.Title>이 쪽 목차</Toc.Title>
+              <Toc.List>{tocLinks(3)}</Toc.List>
+            </Toc.Root>
+          </Toc>
+        </section>
+      </div>
+    </div>
+  );
+}
+
 
 /* ── MultiSelect ── */
 const SKILLS = [['typescript', 'TypeScript', '웹'], ['javascript', 'JavaScript', '웹'], ['python', 'Python'], ['go', 'Go'], ['rust', 'Rust'], ['java', 'Java'],
@@ -963,3 +1456,628 @@ function ToolbarDemo() {
   );
 }
 demos.Toolbar = ToolbarDemo;
+
+// data 묶음(7단계)
+import { dataDemos } from './demos-data.jsx';
+Object.assign(demos, dataDemos({ useApiFor }));
+import { codeDemos } from './demos-code.jsx';
+Object.assign(demos, codeDemos);
+import { chatDemos } from './demos-chat.jsx';
+Object.assign(demos, chatDemos);
+// 7단계 DataTable: 행은 앱이 코어의 뷰(onView)대로 그린다
+import { tableDemos } from './demos-datatable.jsx';
+Object.assign(demos, tableDemos);
+
+/* ── 7단계 묶음 B(float): 떠 있는 층·알림 ──
+   data-cherrie="tooltip|banner|inline-confirm"·data-confirm-* 도 장면 선택자와 관찰(observe)을 맞추려는 표시다. React 동작에는 쓰이지 않는다 */
+import { Popover, Tooltip, Banner, InlineConfirm } from '../../../src/react/index.js';
+
+const checkTick = <span className="cherrie-check__box"><svg className="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg></span>;
+
+function PopoverDemo() {
+  return (
+    <div className="pv-col">
+      <div className="pv-set" data-example="필터 설정">
+        <div className="pv-cap">눌러 보기 — 필터 설정</div>
+        <Popover ids={{ content: 'pop-1' }}>
+          <Popover.Anchor>
+            <Popover.Trigger className="cherrie-btn cherrie-btn--secondary" aria-controls="pop-1">{icon('funnel')}<span className="cherrie-btn__label">필터</span></Popover.Trigger>
+            <Popover.Content id="pop-1" aria-labelledby="pop-1-t">
+              <Popover.Title id="pop-1-t">필터 설정</Popover.Title>
+              <Popover.Body>
+                <div className="pv-checks">
+                  <label className="cherrie-check"><input type="checkbox" defaultChecked />{checkTick}<span>진행 중인 프로젝트</span></label>
+                  <label className="cherrie-check"><input type="checkbox" />{checkTick}<span>보관한 프로젝트</span></label>
+                  <label className="cherrie-check"><input type="checkbox" />{checkTick}<span>내가 만든 프로젝트만</span></label>
+                </div>
+              </Popover.Body>
+              <Popover.Footer>
+                <Popover.Close className="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-cherrie-close="">초기화</Popover.Close>
+                <Popover.Close className="cherrie-btn cherrie-btn--primary cherrie-btn--sm" data-cherrie-close="">적용</Popover.Close>
+              </Popover.Footer>
+            </Popover.Content>
+          </Popover.Anchor>
+        </Popover>
+      </div>
+      <div className="pv-set pv-static" data-example="열린 모양">
+        <div className="pv-cap">열린 모양 — 설명만 있는 팝오버</div>
+        <div className="cherrie-popover" role="dialog" aria-labelledby="pop-s-t" style={{ width: '280px' }}>
+          <h2 className="cherrie-popover__title" id="pop-s-t">보관이란?</h2>
+          <div className="cherrie-popover__body">보관한 프로젝트는 목록에서 숨겨지고 읽기만 할 수 있습니다. 언제든 다시 꺼낼 수 있습니다.</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TooltipDemo() {
+  return (
+    <div className="pv-col">
+      <div className="pv-set" data-example="아이콘 도움말">
+        <div className="pv-cap">아이콘에 마우스를 올리거나 Tab으로 포커스를 옮기면 말풍선이 뜬다. Esc로 닫힌다.</div>
+        <div className="pv-tips"><div className="cherrie-cluster cherrie-cluster--32">
+          <Tooltip ids={{ tip: 'pv-tip1' }} align="start">
+            <Tooltip.Anchor as="span" data-cherrie="tooltip">
+              <Tooltip.Trigger className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-flush-start" aria-label="새 프로젝트">{icon('plus')}</Tooltip.Trigger>
+              <Tooltip.Content id="pv-tip1">새 프로젝트</Tooltip.Content>
+            </Tooltip.Anchor>
+          </Tooltip>
+          <Tooltip ids={{ tip: 'pv-tip2' }} side="bottom">
+            <Tooltip.Anchor as="span" data-cherrie="tooltip">
+              <Tooltip.Trigger className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="검색">{icon('magnifying-glass')}</Tooltip.Trigger>
+              <Tooltip.Content id="pv-tip2">검색 <kbd className="cherrie-kbd">K</kbd></Tooltip.Content>
+            </Tooltip.Anchor>
+          </Tooltip>
+          <Tooltip ids={{ tip: 'pv-tip3' }}>
+            <Tooltip.Anchor as="span" data-cherrie="tooltip">
+              <Tooltip.Trigger className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="도움말">{icon('question')}</Tooltip.Trigger>
+              <Tooltip.Content id="pv-tip3">도움말 열기</Tooltip.Content>
+            </Tooltip.Anchor>
+          </Tooltip>
+        </div></div>
+      </div>
+      <div className="pv-set pv-static" data-example="열린 모양" data-example-figure="" {...{ inert: Number(React.version.split('.')[0]) >= 19 ? true : '' }} aria-hidden="true" data-example-note="켠 말풍선을 멈춘 채 그린 그림이다. 따라 쓸 마크업은 「아이콘 도움말」 예시다">
+        <div className="pv-cap">열린 모양 — 위(시작 맞춤) · 아래(단축키 포함)</div>
+        <div className="pv-tips"><div className="cherrie-cluster cherrie-cluster--32">
+          <span className="cherrie-tooltip-anchor">
+            <button type="button" className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-flush-start" aria-label="새 프로젝트" aria-describedby="tip-new-project">{icon('plus')}</button>
+            <span className="cherrie-tooltip" data-align="start" id="tip-new-project" role="tooltip" data-open="">새 프로젝트</span>
+          </span>
+          <span className="cherrie-tooltip-anchor">
+            <button type="button" className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="검색" aria-describedby="tip-search">{icon('magnifying-glass')}</button>
+            <span className="cherrie-tooltip" data-side="bottom" id="tip-search" role="tooltip" data-open="">검색 <kbd className="cherrie-kbd">K</kbd></span>
+          </span>
+        </div></div>
+      </div>
+    </div>
+  );
+}
+
+function OneBanner({ id, tone, role, iconName, apiRef, onDismiss, children }) {
+  return (
+    <Banner apiRef={apiRef} onDismiss={onDismiss}>
+      <Banner.Root id={id} tone={tone} role={role} data-cherrie="banner">
+        {React.cloneElement(icon(iconName), { className: 'cherrie-icon cherrie-banner__icon' })}
+        {children}
+        <Banner.Close data-cherrie-close="" />
+      </Banner.Root>
+    </Banner>
+  );
+}
+
+function BannerDemo() {
+  const [out, setOut] = useState(' ');
+  const refs = [useApiFor('pv-b1'), useApiFor('pv-b2'), useApiFor('pv-b3')];
+  const onDismiss = d => setOut(`닫음: ${d.banner.id} — 기억은 제품이 맡습니다.`);
+  const reset = () => refs.forEach((r, i) => setTimeout(() => { if (r.current) r.current.show(); }, i * 40));
+  return (
+    <div className="pv-stack">
+      <section data-example="여러 개 쌓임">
+        <div className="pv-cap">여러 개 쌓임 — 닫기를 누르면 그 띠가 닫히고, 다시 띄우면 위에서 내려온다.</div>
+        <div className="pv-page">
+          <Banner.Stack id="pv-stack">
+            <OneBanner id="pv-b1" tone="brand" role="status" iconName="sparkle" apiRef={refs[0]} onDismiss={onDismiss}>
+              <Banner.Text><Banner.Title>체험판이 3일 남았습니다.</Banner.Title> 그 뒤에는 읽기만 할 수 있습니다. <Banner.Link href="#">요금제 보기</Banner.Link></Banner.Text>
+              <Banner.Actions><button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">지금 업그레이드</button></Banner.Actions>
+            </OneBanner>
+            <OneBanner id="pv-b2" tone="warning" role="alert" iconName="warning" apiRef={refs[1]} onDismiss={onDismiss}>
+              <Banner.Text><Banner.Title>10월 20일 02:00~04:00 점검이 있습니다.</Banner.Title> 이 시간에는 저장이 되지 않습니다. <Banner.Link href="#">자세히 보기</Banner.Link></Banner.Text>
+            </OneBanner>
+            <OneBanner id="pv-b3" tone="danger" role="alert" iconName="wifi-slash" apiRef={refs[2]} onDismiss={onDismiss}>
+              <Banner.Text><Banner.Title>오프라인입니다.</Banner.Title> 연결되면 바뀐 내용이 자동으로 저장됩니다.</Banner.Text>
+              <Banner.Actions><button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">다시 시도</button></Banner.Actions>
+            </OneBanner>
+          </Banner.Stack>
+          <div className="pv-body">페이지 내용이 여기에서 시작합니다.</div>
+        </div>
+        <div className="pv-row" style={{ marginTop: 'var(--cherrie-space-12)' }}>
+          <button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pv-reset" onClick={reset}>모두 다시 띄우기</button>
+          <span className="pv-out" id="pv-out" style={{ margin: 0 }} aria-live="polite">{out}</span>
+        </div>
+      </section>
+      <section data-example="상태별">
+        <div className="pv-cap">상태별</div>
+        <div className="pv-page">
+          <Banner.Stack>
+            <OneBanner role="status" iconName="info"><Banner.Text>새 기능이 추가되었습니다. <Banner.Link href="#">알아보기</Banner.Link></Banner.Text></OneBanner>
+            <OneBanner tone="success" role="status" iconName="check-circle"><Banner.Text>결제가 확인되었습니다. 이제 모든 기능을 쓸 수 있습니다.</Banner.Text></OneBanner>
+          </Banner.Stack>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function InlineConfirmDemo() {
+  const tries = useRef(0);
+  const onConfirm = (d, e) => {
+    e.preventDefault();
+    setTimeout(() => { if (tries.current++ === 0) d.fail('연결을 해제하지 못했습니다. 서버에 닿지 못했습니다 — 잠시 뒤 다시 눌러 주세요.'); else d.done(); }, 900);
+  };
+  return (
+    <div className="pv-box" data-example="삭제 확인" data-example-note="처음 누르면 실패(서버에 닿지 못함), 다시 누르면 성공한다">
+      <section className="cherrie-card" aria-labelledby="confirm-title">
+        <div className="cherrie-section__header"><h3 className="cherrie-section__title" id="confirm-title">내 Slack 연결</h3></div>
+        <dl className="cherrie-metadata cherrie-metadata--horizontal">
+          <div className="cherrie-metadata__item"><dt>연결 상태</dt><dd><span className="cherrie-badge cherrie-badge--success"><span className="cherrie-badge__dot"></span>{/* 배지 스크립트가 수화 전에 글자를 감싸므로 감싼 꼴로 둔다 */}<span className="cherrie-badge__text">연결됨</span></span></dd></div>
+          <div className="cherrie-metadata__item"><dt>계정</dt><dd>hanul.kim</dd></div>
+        </dl>
+        <InlineConfirm idleLabel="연결 해제" busyLabel="해제하는 중…" onConfirm={onConfirm}>
+          <InlineConfirm.Root id="pv-ic" data-cherrie="inline-confirm">
+            <InlineConfirm.Trigger className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-confirm-start="">연결 해제</InlineConfirm.Trigger>
+            <InlineConfirm.Content aria-label="연결 해제 확인">
+              <InlineConfirm.Text>연결을 해제하면 <b>이 계정의 새 대화는 더 이상 정리되지 않습니다.</b> 이미 정리된 결과는 남습니다.</InlineConfirm.Text>
+              <InlineConfirm.Actions>
+                <InlineConfirm.Confirm className="cherrie-btn cherrie-btn--danger cherrie-btn--sm" data-confirm-ok="" data-busy-label="해제하는 중…">연결 해제</InlineConfirm.Confirm>
+                <InlineConfirm.Cancel className="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-confirm-cancel="">취소</InlineConfirm.Cancel>
+              </InlineConfirm.Actions>
+            </InlineConfirm.Content>
+          </InlineConfirm.Root>
+        </InlineConfirm>
+      </section>
+      <p className="pv-cap">미리보기: 처음 누르면 실패(서버에 닿지 못함), 다시 누르면 성공한다.</p>
+    </div>
+  );
+}
+
+Object.assign(demos, { Popover: PopoverDemo, Tooltip: TooltipDemo, Banner: BannerDemo, InlineConfirm: InlineConfirmDemo });
+
+/* ── 호버 카드·토스트·복사 단추 ──
+   data-cherrie="hover-card|toast|copy"·data-copy 도 장면 선택자와 관찰(observe)을 맞추려는 표시다 */
+import { HoverCard, Toast, CopyButton } from '../../../src/react/index.js';
+
+const figure = { inert: Number(React.version.split('.')[0]) >= 19 ? true : '' };
+
+function PersonCard({ label, initial, name, meta, href, children }) {
+  return (
+    <HoverCard.Content role="dialog" aria-label={label}>
+      <HoverCard.Header>
+        <span className="cherrie-avatar cherrie-avatar--xl" aria-hidden="true">{initial}</span>
+        <HoverCard.Who><HoverCard.Name>{name}</HoverCard.Name><HoverCard.Meta>{meta}</HoverCard.Meta></HoverCard.Who>
+      </HoverCard.Header>
+      <HoverCard.Body>{children}</HoverCard.Body>
+      <HoverCard.Footer><a className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" href={href}>프로필 보기</a></HoverCard.Footer>
+    </HoverCard.Content>
+  );
+}
+
+function HoverCardDemo() {
+  return (
+    <div className="pv-col">
+      <div className="pv-set" data-example="사람 이름 링크">
+        <div className="pv-cap">링크에 포인터를 0.5초 올리거나 Tab 으로 포커스하면 카드가 뜬다. 카드로 옮겨도 유지되고, Esc 로 닫는다.</div>
+        <div className="cherrie-stack cherrie-stack--16">
+          {/* 빈칸과 글자를 한 글자 노드로 둔다. 노드가 갈리면 글자 모양 잡기가 따로 되어 뒤 글자가 반 화소쯤 어긋난다(미리보기는 한 노드) */}
+          <p className="cherrie-text">{'이번 분기 일정은 '}
+            <HoverCard>
+              <HoverCard.Anchor as="span" data-cherrie="hover-card">
+                <HoverCard.Trigger as="a" className="cherrie-link" href="#profile-jiwon">@이지원</HoverCard.Trigger>
+                <PersonCard label="이지원 프로필 미리보기" initial="이" name="이지원" meta="프로덕트 디자이너" href="#profile-jiwon">디자인 시스템과 온보딩 흐름을 맡고 있습니다. 매주 수요일에 디자인 리뷰를 엽니다.</PersonCard>
+              </HoverCard.Anchor>
+            </HoverCard>
+            {' 님이 정리했고, 검토는 아래 담당자가 맡습니다.'}</p>
+          <div className="cherrie-cluster cherrie-cluster--12 cherrie-cluster--nowrap cherrie-text cherrie-text--sm cherrie-text--muted">
+            <span>검토 담당</span>
+            <HoverCard>
+              <HoverCard.Anchor as="span" data-cherrie="hover-card">
+                <HoverCard.Trigger as="a" className="cherrie-avatar cherrie-avatar--lg" href="#profile-seojun" aria-label="박서준 프로필">박</HoverCard.Trigger>
+                <PersonCard label="박서준 프로필 미리보기" initial="박" name="박서준" meta="프론트엔드 엔지니어" href="#profile-seojun">컴포넌트 라이브러리와 접근성 점검을 맡고 있습니다.</PersonCard>
+              </HoverCard.Anchor>
+            </HoverCard>
+          </div>
+        </div>
+      </div>
+      <div className="pv-set pv-static" data-example="열린 모양" data-example-figure="" {...figure} aria-hidden="true" data-example-note="뜬 카드를 멈춘 채 그린 그림이다. 따라 쓸 마크업은 「사람 이름 링크」 예시다">
+        <div className="pv-cap">열린 모양 — 사람 카드</div>
+        <div className="cherrie-hover-card" role="dialog" aria-label="이지원 프로필 미리보기">
+          <span className="cherrie-hover-card__head">
+            <span className="cherrie-avatar cherrie-avatar--xl" aria-hidden="true">이</span>
+            <span className="cherrie-hover-card__who"><span className="cherrie-hover-card__name">이지원</span><span className="cherrie-hover-card__meta">프로덕트 디자이너</span></span>
+          </span>
+          <span className="cherrie-hover-card__body">디자인 시스템과 온보딩 흐름을 맡고 있습니다. 매주 수요일에 디자인 리뷰를 엽니다.</span>
+          <span className="cherrie-hover-card__foot"><a className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" href="#profile-jiwon">프로필 보기</a></span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ToastFigure({ tone, iconName, title, text, action }) {
+  return (
+    <div className={`cherrie-toast cherrie-toast--${tone}`}>
+      {icon(iconName)}
+      <div className="cherrie-toast__body"><div className="cherrie-toast__title">{title}</div>{text && <div className="cherrie-toast__text">{text}</div>}{action && <button type="button" className="cherrie-toast__action">{action}</button>}</div>
+      <button type="button" className="cherrie-toast__close" aria-label="닫기">{icon('x')}</button>
+    </div>
+  );
+}
+
+function ToastDemo() {
+  const api = useApiFor('toast-region');
+  const sendFailed = () => api.current.show({
+    tone: 'danger', title: '메시지를 보내지 못했습니다', text: '연결을 확인한 뒤 다시 시도해 주세요.',
+    action: { label: '되돌리기', onClick() { api.current.show({ tone: 'success', title: '되돌렸습니다' }); } }
+  });
+  return (
+    <Toast apiRef={api}>
+      <div className="pv-col">
+        <div className="pv-set" data-example="종류별 토스트">
+          <div className="pv-cap">단추를 누르면 오른쪽 아래에 토스트가 뜬다. 성공·안내는 5초 뒤에 닫히고, 오류는 직접 닫는다.</div>
+          <div className="pv-row">
+            <Toast.Trigger className="cherrie-btn cherrie-btn--secondary" data-cherrie-toast='{"tone":"success","title":"저장했습니다"}'>저장</Toast.Trigger>
+            <button type="button" className="cherrie-btn cherrie-btn--secondary" id="pv-err" onClick={sendFailed}>전송</button>
+            <Toast.Trigger className="cherrie-btn cherrie-btn--secondary" data-cherrie-toast='{"tone":"info","title":"새 버전이 있습니다","text":"새로 고치면 최신 화면으로 바뀝니다."}'>안내</Toast.Trigger>
+          </div>
+        </div>
+        <div className="pv-set pv-static" data-example="모양" data-example-figure="" {...figure} aria-hidden="true" data-example-note="뜬 토스트를 멈춘 채 그린 그림이다. 토스트는 마크업으로 두지 않고 `Cherrie.toast.show()` 나 `data-cherrie-toast` 단추로 띄운다">
+          <div className="pv-cap">모양 — 성공 · 안내 · 오류(되돌리기 단추)</div>
+          <div className="cherrie-stack cherrie-stack--8" style={{ width: 'min(380px, 100%)' }}>
+            <ToastFigure tone="success" iconName="check-circle" title="저장했습니다" />
+            <ToastFigure tone="info" iconName="info" title="새 버전이 있습니다" text="새로 고치면 최신 화면으로 바뀝니다." />
+            <ToastFigure tone="danger" iconName="warning-circle" title="메시지를 보내지 못했습니다" text="연결을 확인한 뒤 다시 시도해 주세요." action="되돌리기" />
+          </div>
+        </div>
+      </div>
+      <Toast.Region id="toast-region" data-cherrie="toast" />
+    </Toast>
+  );
+}
+
+const copyBtn = size => `cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--${size}`;
+
+function CopyName({ children, copy, copied }) {
+  return (
+    <CopyButton copy={copy} copied={copied}>
+      <CopyButton.Text>
+        <CopyButton.Target as="code" className="cherrie-code">{children}</CopyButton.Target>
+        <CopyButton.Button className={copyBtn('xs')} data-cherrie="copy" data-copy={copy} />
+      </CopyButton.Text>
+    </CopyButton>
+  );
+}
+
+function CopyButtonDemo() {
+  return (
+    <div className="pv-stack">
+      <section data-example="이름 옆">
+        <div className="pv-cap">이름 옆 (cherrie-btn--xs) — 누르면 복사된다</div>
+        <div className="pv-row">
+          <CopyName copy="--cherrie-border-subtle">--cherrie-border-subtle</CopyName>
+          <CopyName>cherrie-btn--key</CopyName>
+        </div>
+      </section>
+      <section data-example="표의 이름 칸">
+        <div className="pv-cap">표의 이름 칸</div>
+        <div className="cherrie-table-wrap">
+          <table className="cherrie-table">
+            <caption className="cherrie-sr-only">선 토큰</caption>
+            <thead><tr><th scope="col">토큰</th><th scope="col" className="cherrie-table__primary">쓰임</th></tr></thead>
+            <tbody>
+              <tr><td className="cherrie-table__nowrap"><CopyName copy="--cherrie-border">border</CopyName></td><td>바깥 틀과 열 머리 아래 선</td></tr>
+              <tr><td className="cherrie-table__nowrap"><CopyName copy="--cherrie-border-subtle">border-subtle</CopyName></td><td>묶음 안 행 사이와 목록 구분선</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section data-example="명령 한 줄">
+        <div className="pv-cap">명령 한 줄 (cherrie-btn--sm, data-copy-target)</div>
+        <div className="pv-row">
+          <CopyButton label="명령 복사">
+            <CopyButton.Text>
+              <CopyButton.Target as="code" className="cherrie-code" id="cmd">python3 scripts/check_spacing.py --root ./src</CopyButton.Target>
+              <CopyButton.Button className={copyBtn('sm')} data-cherrie="copy" aria-label="명령 복사" />
+            </CopyButton.Text>
+          </CopyButton>
+        </div>
+      </section>
+      <section data-example="복사한 뒤">
+        <div className="pv-cap">복사한 뒤 (data-copied)</div>
+        <div className="pv-row">
+          <CopyName copy="--cherrie-page-gutter" copied>--cherrie-page-gutter</CopyName>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+Object.assign(demos, { HoverCard: HoverCardDemo, Toast: ToastDemo, CopyButton: CopyButtonDemo });
+
+/* ── 7단계 float: 하단 시트 ── */
+import { BottomSheet } from '../../../src/react/index.js';
+import { particle } from '../../../src/headless/core/text.js';
+
+const SHARE_TARGETS = [
+  ['링', '링크 복사'], ['메', '메일'], ['메', '메시지'], ['메', '메모'], ['캘', '캘린더'], ['파', '파일로 저장'], ['인', '인쇄'],
+  ['이', '이지원'], ['박', '박서준'], ['김', '김하늘'], ['최', '최민재'], ['정', '정유진'], ['한', '한도윤'], ['오', '오세아'],
+  ['강', '강태양'], ['윤', '윤서아'], ['임', '임주원'], ['송', '송지호'], ['문', '문채원'], ['배', '배현우']
+];
+
+function SheetCheck({ label, checked }) {
+  return (
+    <label className="cherrie-check">
+      <input type="checkbox" defaultChecked={checked} />
+      <span className="cherrie-check__box">
+        <svg className="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+        <svg className="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /></svg>
+      </span>
+      <span>{label}</span>
+    </label>
+  );
+}
+
+/** React 는 뿌리에 data-snap 을 쓰지 않는다(작성자 prop 이 코어가 적는 값을 덮는다). 처음 단계는 defaultSnap, 제어는 snap·onSnapChange */
+function BottomSheetDemo() {
+  const share = useApiFor('share');
+  const [out, setOut] = React.useState('고른 곳이 여기에 표시됩니다.');
+  return (
+    <>
+      <div className="pv-cap pv-control" style={{ textAlign: 'center' }}>손잡이를 끌어 올리면 전체, 내리면 닫힌다. 손잡이를 누르면 높이가 바뀐다. 창을 768px 이상으로 넓히면 「보기 설정」은 가운데 상자가 된다.</div>
+      <div className="pv-stage">
+        <BottomSheet apiRef={share}>
+          <div className="pv-body">
+            <BottomSheet.Trigger className="cherrie-btn cherrie-btn--primary" data-cherrie-open="share">{icon('export')}공유하기</BottomSheet.Trigger>
+            <BottomSheetView />
+            <div className="pv-out" id="pv-out" aria-live="polite">{out}</div>
+          </div>
+          <BottomSheet.Root id="share" data-cherrie="bottom-sheet" aria-labelledby="share-title">
+            <BottomSheet.Content>
+              <BottomSheet.Grabber />
+              <BottomSheet.Header>
+                <BottomSheet.Title id="share-title">공유하기</BottomSheet.Title>
+                <BottomSheet.CloseIcon data-cherrie-close />
+              </BottomSheet.Header>
+              <BottomSheet.Body>
+                <ul className="cherrie-list" id="share-list">
+                  {SHARE_TARGETS.map(([a, t]) => (
+                    <li key={t}>
+                      <button type="button" className="cherrie-list__row" onClick={() => { setOut(`${particle(t, '으로/로')} 공유했습니다.`); share.current.close(); }}>
+                        <span className="cherrie-list__leading"><span className="cherrie-avatar cherrie-avatar--sm" aria-hidden="true">{a}</span></span>
+                        <span className="cherrie-list__body"><span className="cherrie-list__title">{t}</span></span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </BottomSheet.Body>
+            </BottomSheet.Content>
+          </BottomSheet.Root>
+        </BottomSheet>
+      </div>
+    </>
+  );
+}
+
+/**
+ * 넓은 화면에서 가운데 상자가 되는 시트. 여는 단추가 같은 공급자 안에 있어야 해서 뿌리도 가운데 정렬한 .pv-body 안에 그린다.
+ * 미리보기는 뿌리가 .pv-body 밖이라, 물려받는 가운데 정렬을 뿌리에서 되돌린다
+ */
+function BottomSheetView() {
+  return (
+    <BottomSheet>
+      <BottomSheet.Trigger className="cherrie-btn cherrie-btn--secondary" data-cherrie-open="view">보기 설정</BottomSheet.Trigger>
+      <BottomSheet.Root id="view" variant="adaptive" data-cherrie="bottom-sheet" aria-labelledby="view-title" style={{ textAlign: 'start' }}>
+        <BottomSheet.Content>
+          <BottomSheet.Grabber />
+          <BottomSheet.Header>
+            <BottomSheet.Title id="view-title">보기 설정</BottomSheet.Title>
+            <BottomSheet.CloseIcon data-cherrie-close />
+          </BottomSheet.Header>
+          <BottomSheet.Body>
+            <div className="pv-opt">
+              <SheetCheck label="완료한 항목 보이기" checked />
+              <SheetCheck label="담당자 이름 보이기" />
+              <BottomSheet.Close className="cherrie-btn cherrie-btn--primary" data-cherrie-close>적용</BottomSheet.Close>
+            </div>
+          </BottomSheet.Body>
+        </BottomSheet.Content>
+      </BottomSheet.Root>
+    </BottomSheet>
+  );
+}
+
+Object.assign(demos, { BottomSheet: BottomSheetDemo });
+
+/* ── 7단계 float: 넘침 목록 ── */
+import { OverflowList, Slider } from '../../../src/react/index.js';
+
+/**
+ * React 는 원본 항목을 옮기지 않는다. 코어가 정한 개수(onCountChange)를 받아 앞 count 개는 Track 에, 나머지는 PanelList 에 그린다.
+ * 처음에는 모두 Track 에 둔다(폭을 재야 하므로)
+ */
+function Overflow({ id, max: initialMax, items, render }) {
+  const [count, setCount] = React.useState(items.length);
+  // 시범 쪽 장면은 루트의 data-max 를 바꾼다. React 는 옵션을 prop 으로 받으므로 그 변화를 상태로 옮겨 「작성자가 prop 을 바꾼 것」으로 다시 그린다
+  const [max, setMax] = React.useState(initialMax);
+  const root = React.useRef(null);
+  React.useEffect(() => {
+    const el = root.current;
+    if (!el) return undefined;
+    const mo = new MutationObserver(() => setMax(el.getAttribute('data-max') ?? undefined));
+    mo.observe(el, { attributes: true, attributeFilter: ['data-max'] });
+    return () => mo.disconnect();
+  }, []);
+  const item = (x, i) => <OverflowList.Item key={i}>{render(x)}</OverflowList.Item>;
+  return (
+    <OverflowList max={max} count={count} onCountChange={setCount}>
+      <OverflowList.Root ref={root} id={id} data-cherrie="overflow-list" data-max={max}>
+        <OverflowList.Track>
+          {items.slice(0, count).map(item)}
+          <OverflowList.More />
+        </OverflowList.Track>
+        <OverflowList.Panel>
+          <OverflowList.PanelList>{items.slice(count).map((x, i) => item(x, count + i))}</OverflowList.PanelList>
+        </OverflowList.Panel>
+      </OverflowList.Root>
+    </OverflowList>
+  );
+}
+
+const TOPICS = ['기획', '디자인 검토', '개발', '문서 작성', '고객 지원', '운영', '번역', '접근성 검토'];
+const PEOPLE = [['서', '서연'], ['도', '도윤'], ['지', '지우'], ['하', '하준'], ['수', '수아'], ['민', '민준']];
+const ORDER_STAGES = ['전체', '결제 완료', '출고 준비', '배송 중', '배송 완료', '취소', '환불'];
+const tag = t => <span className="cherrie-tag">{t}</span>;
+const avatar = sm => ([a, n]) => <span className={`cherrie-avatar${sm ? ' cherrie-avatar--sm' : ''}`} role="img" aria-label={n}>{a}</span>;
+const stage = t => <button type="button" className="cherrie-tag cherrie-tag--filter" aria-pressed={t === '전체' ? 'true' : 'false'}>{t}</button>;
+
+function OverflowListDemo() {
+  const wrap = React.useRef(null);
+  return (
+    <>
+      <div className="pv-stack">
+        <section className="pv-section" data-example="프로젝트 분류">
+          <h2 className="pv-cap">프로젝트 분류 · 폭에 맞춰 나머지를 접는다</h2>
+          {/* 넓이 조절 막대는 React Slider 부품(입력 부품 묶음). 값이 바뀌면 목록 감싸개의 폭을 바꾼다 */}
+          <Slider unit="%" min="35" max="100" defaultValue={70} onValueChange={v => { wrap.current.style.width = `${v}%`; }}>
+            <Slider.Root>
+              <Slider.Header>
+                <Slider.Label htmlFor="overflow-width">목록 너비</Slider.Label>
+                <Slider.Value htmlFor="overflow-width" />
+              </Slider.Header>
+              <Slider.Input id="overflow-width" />
+            </Slider.Root>
+          </Slider>
+          <div id="overflow-wrap" ref={wrap} style={{ width: '70%' }}>
+            <Overflow id="topic-overflow" items={TOPICS} render={tag} />
+          </div>
+          <p className="pv-result">+N 단추를 누르면 나머지 분류를 확인합니다. Esc로 닫을 수 있습니다.</p>
+        </section>
+        <section className="pv-section" data-example="담당자">
+          <h2 className="pv-cap">담당자 · 최대 3명까지 표시</h2>
+          <Overflow id="people-overflow" max="3" items={PEOPLE} render={avatar(false)} />
+          <p className="pv-result">원래 항목을 그대로 옮겨 이름과 동작을 유지합니다.</p>
+        </section>
+      </div>
+      <div className="pv-v2-wrap" style={{ padding: '0 0 var(--cherrie-space-24)' }}>
+        <section className="pv-v2 pv-v2--narrow" style={{ display: 'grid', gap: 'var(--cherrie-space-8)', marginTop: 'var(--cherrie-gap-section)', minWidth: 0 }} data-example="+N 모양">
+          <p className="pv-cap" style={{ margin: 0 }}>+N 은 옆 항목 모양을 따른다 · 칩 줄은 칩(줄 높이·모서리 8), 태그 줄은 태그(22px·모서리 4), 아바타 줄은 원. 테두리는 모두 control-border</p>
+          <div style={{ display: 'grid', gap: 'var(--cherrie-space-12)', width: '300px', maxWidth: '100%' }}>
+            <div className="cherrie-filter-bar" role="group" aria-label="주문 단계">
+              <div className="cherrie-filter-bar__group"><Overflow items={ORDER_STAGES} render={stage} /></div>
+            </div>
+            <Overflow items={TOPICS.slice(0, 7)} render={tag} />
+            <div style={{ width: '120px' }}><Overflow items={PEOPLE} render={avatar(true)} /></div>
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}
+
+Object.assign(demos, { OverflowList: OverflowListDemo });
+// 7단계 묶음 D(탐색·쪽 틀)
+Object.assign(demos, { Tabs: TabsDemo, Accordion: AccordionDemo, Stepper: StepperDemo, Pagination: PaginationDemo });
+Object.assign(demos, { SidebarNav: SidebarNavDemo, MobileNav: MobileNavDemo, TopNav: TopNavDemo, ScrollArea: ScrollAreaDemo });
+Object.assign(demos, { TableOfContents: TocDemo });
+// 입력 부품 묶음(0.2 7단계 input)의 쪽. tools/react/pages/input/<부품>.jsx
+Object.assign(demos, inputDemos);
+
+/* ── FilterBar ── */
+// components/FilterBar/preview.html 과 같은 마크업. 칩은 묶음마다 하나만 눌린다(미리보기 예시 스크립트와 같다)
+import { FilterBar, CherrieRoot } from '../../../src/react/index.js';
+
+/** @param {{ items: Array<[string, string?]>, dflt?: boolean }} props */
+function FilterChips({ items, dflt = true }) {
+  const [on, setOn] = useState(0);
+  return items.map(([t, n], i) => (
+    <button key={t} type="button" className="cherrie-tag cherrie-tag--filter" aria-pressed={String(i === on)} data-default={dflt && i === 0 ? '' : undefined} onClick={() => setOn(i)}>
+      {t}{n !== undefined ? <>{' '}<span className="cherrie-tag__n">{n}</span></> : null}
+    </button>
+  ));
+}
+
+const FbExport = () => <button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">{icon('export')}<FilterBar.ActionLabel>내보내기</FilterBar.ActionLabel></button>;
+
+/** 시험 장면이 window.pvAddFilterControls 로 더하는 묶음(선택 상자·체크 칸·슬라이더·MultiSelect). 바닐라 쪽 마크업과 같다 */
+function FilterControls() {
+  return (
+    <FilterBar.Group aria-label="조건" data-narrow="sheet">
+      <FilterBar.Label>조건</FilterBar.Label>
+      <select aria-label="창고" defaultValue="전체 창고"><option>전체 창고</option><option>서울</option><option>부산</option></select>
+      <label className="cherrie-checkbox"><input type="checkbox" aria-label="재고 있음만" /> 재고 있음만</label>
+      <input type="range" min="0" max="100" defaultValue="50" aria-label="최소 금액" />
+      <MultiSelect placeholder="택배사" ids={{ input: 'fb-ms' }}>
+        <MultiSelect.Field id="fb-ms-root" data-cherrie="multi-select">
+          <MultiSelect.InputGroup><MultiSelect.Tags><MultiSelect.Input id="fb-ms" aria-label="택배사" /></MultiSelect.Tags></MultiSelect.InputGroup>
+          <MultiSelect.Source>{[['c0', '한진'], ['c1', '우체국'], ['c2', '로젠']].map(([v, l]) => <MultiSelect.Option key={v} value={v}>{l}</MultiSelect.Option>)}</MultiSelect.Source>
+        </MultiSelect.Field>
+      </MultiSelect>
+    </FilterBar.Group>
+  );
+}
+
+function FilterBarDemo() {
+  const [extra, setExtra] = useState(false);
+  useEffect(() => { window.pvAddFilterControls = () => ReactDOM.flushSync(() => setExtra(true)); return () => { delete window.pvAddFilterControls; }; }, []);
+  return (
+    <div className="pv-stack">
+      <section data-example="찾기 · 거르기 · 동작">
+        <div className="pv-cap">찾기 · 거르기 ←16→ … 동작은 오른쪽 끝</div>
+        <FilterBar>
+          <FilterBar.Root aria-label="할 일 도구">
+            <FilterBar.Search>{icon('magnifying-glass')}<input className="cherrie-input cherrie-input--sm" type="search" placeholder="제목으로 찾기" aria-label="할 일 찾기" /></FilterBar.Search>
+            <FilterBar.Group className="cherrie-tag-group" aria-label="상태로 거르기" data-narrow="sheet">
+              <FilterChips items={[['전체', '83'], ['진행 중', '12'], ['막힘', '29']]} />
+            </FilterBar.Group>
+            <FilterBar.Actions><FbExport /></FilterBar.Actions>
+          </FilterBar.Root>
+        </FilterBar>
+      </section>
+      <section data-example="정렬 구분선">
+        <div className="pv-cap">거르기와 정렬을 세로선으로 더 가른다</div>
+        <div className="cherrie-filter-bar" role="group" aria-label="기획서 도구">
+          <div className="cherrie-tag-group cherrie-filter-bar__group" role="group" aria-label="거르기">
+            <FilterChips items={[['전체'], ['막힘 있음'], ['P0 있음']]} />
+          </div>
+          <hr className="cherrie-filter-bar__sep" aria-orientation="vertical" />
+          <div className="cherrie-tag-group cherrie-filter-bar__group" role="group" aria-label="정렬">
+            <span className="cherrie-filter-bar__label">정렬</span>
+            <FilterChips items={[['기본'], ['막힘순']]} dflt={false} />
+          </div>
+          <div className="cherrie-filter-bar__actions"><button type="button" className="cherrie-btn cherrie-btn--text cherrie-btn--sm">조건 지우기</button><button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">내보내기</button></div>
+        </div>
+      </section>
+      <section data-example="390px 틀">
+        <div className="pv-cap">390px 틀 — 첫 줄에 [검색 칸][필터 N][동작 아이콘]만 남는다. 「필터」를 누르면 칩이 아래 시트로 옮겨 간다</div>
+        {/* 「주문 도구」는 CherrieRoot 안, 「할 일 도구」는 밖이다. 두 시트 모두 document.body 로 포털한다 */}
+        <CherrieRoot>
+        <div className="pv-narrow">
+          <FilterBar>
+            <FilterBar.Root aria-label="주문 도구">
+              <FilterBar.Search>{icon('magnifying-glass')}<input className="cherrie-input cherrie-input--sm" type="search" placeholder="주문 찾기" aria-label="주문 찾기" /></FilterBar.Search>
+              <FilterBar.Group className="cherrie-tag-group" aria-label="상태" data-narrow="sheet">
+                <FilterChips items={[['전체', '412'], ['결제 완료', '38'], ['배송 준비', '21'], ['배송 중', '57'], ['배송 완료', '270'], ['취소', '14'], ['반품', '12']]} />
+              </FilterBar.Group>
+              <FilterBar.Group className="cherrie-tag-group" aria-label="결제 수단" data-narrow="sheet">
+                <FilterBar.Label>결제 수단</FilterBar.Label>
+                <FilterChips items={[['전체'], ['카드'], ['계좌 이체'], ['간편 결제']]} />
+              </FilterBar.Group>
+              {extra ? <FilterControls /> : null}
+              <FilterBar.Actions><FbExport /></FilterBar.Actions>
+            </FilterBar.Root>
+          </FilterBar>
+        </div>
+        </CherrieRoot>
+      </section>
+    </div>
+  );
+}
+demos.FilterBar = FilterBarDemo;

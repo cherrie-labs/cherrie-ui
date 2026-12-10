@@ -144,5 +144,25 @@ class OutTest(unittest.TestCase):
         self.assertEqual(before, dist_fingerprint(), "저장소 dist/ 가 바뀌었다")
 
 
+class HeadlessDrawTest(unittest.TestCase):
+    """그리기 스크립트(헤드리스 코어용)와 그것이 대신할 옛 스크립트는 한 묶음에 함께 싣지 않는다(공개 API 가 덮인다)"""
+
+    def test_no_bundle_ships_both(self):
+        import js_sources as js
+        shipped = {p.name for p in js.shipped_js()}
+        for draw, old in js.HEADLESS_DRAW.items():
+            self.assertFalse(draw in shipped and old in shipped, f"{draw} 와 {old} 를 함께 싣는다")
+        for name, c in bd.manifest().items():
+            for draw, old in js.HEADLESS_DRAW.items():
+                self.assertFalse(draw in c["js"] and old in c["js"], f"{name}: {draw} 와 {old} 를 함께 싣는다")
+        self.assertNotIn("/* ── datatable-draw.js ── */", bb.OUT.joinpath("bundle.js").read_text())
+
+    def test_check_exclusive_stops_on_both(self):
+        import js_sources as js
+        with self.assertRaises(SystemExit):
+            js.check_exclusive(["datatable.js", "datatable-draw.js"], "양성 대조")
+        js.check_exclusive(["datatable.js"], "하나만")
+
+
 if __name__ == "__main__":
     unittest.main()

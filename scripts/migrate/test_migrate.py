@@ -219,6 +219,28 @@ class LayerAndGlobal(unittest.TestCase):
             self.assertEqual(run(s), s, s)
 
 
+class OldEventNames(unittest.TestCase):
+    """0.2 에서 뺀 접두 없는 옛 이벤트 이름(rules.json event)"""
+
+    def setUp(self):
+        self.rules = migrate.load_rules()
+
+    def conv(self, s):
+        return migrate.convert(s, self.rules)
+
+    def test_bare_names_get_prefix(self):
+        out, counts, _, _ = self.conv('el.addEventListener("time-input:change", f); on("datetime-input:change"); x.on(\'date-range-input:change\')')
+        self.assertEqual(out, 'el.addEventListener("cherrie-time-input:change", f); on("cherrie-datetime-input:change"); x.on(\'cherrie-date-range-input:change\')')
+        self.assertEqual(counts["event"], 3)
+
+    def test_prefixed_and_longer_names_stay(self):
+        for s in ["cherrie-time-input:change", "cherrie-datetime-input:change", "my-time-input:change", "time-input:changed", "a:time-input:change"]:
+            self.assertEqual(self.conv(s)[0], s, s)
+
+    def test_old_ui_prefix_becomes_cherrie_once(self):
+        self.assertEqual(self.conv('"ui-time-input:change"')[0], '"cherrie-time-input:change"')
+
+
 class Idempotent(unittest.TestCase):
     SAMPLE = ('<link rel="stylesheet" href="armatura.css"><div class="ui-dialog ui-btn--lg" data-ui="dialog" data-ui-open>'
               "<style>@layer armatura, product; .ui-dialog { color: var(--text); gap: var(--text-2); --_h: 1px; }"
@@ -235,6 +257,61 @@ class Idempotent(unittest.TestCase):
         text = (ROOT / "components" / "Button" / "preview.html").read_text(encoding="utf-8") if (ROOT / "components/Button/preview.html").exists() else self.SAMPLE
         once = migrate.convert(text, rules, prefix_all=True)[0]
         self.assertEqual(migrate.convert(once, rules, prefix_all=True)[0], once)
+
+
+class Events(unittest.TestCase):
+    """옛 붙임표 이벤트 이름(rules.json event.names 의 tabs-change). 실제 규칙으로 본다."""
+
+    def test_tabs_change_renamed(self):
+        rules = migrate.load_rules()
+        for old in ["ui-tabs-change", "cherrie-tabs-change"]:
+            out, counts, _, _ = migrate.convert(f'el.addEventListener("{old}", f); new CustomEvent(\'{old}\')', rules)
+            self.assertEqual(out, 'el.addEventListener("cherrie-tabs:change", f); new CustomEvent(\'cherrie-tabs:change\')', old)
+            self.assertEqual(counts["event"], 2)
+
+    def test_event_boundary_and_twice(self):
+        rules = migrate.load_rules()
+        for s in ["cherrie-tabs-changed", "my-cherrie-tabs-change", "cherrie-tabs:change", "cherrie-tabs-change-x"]:
+            self.assertEqual(migrate.convert(s, rules)[0], s, s)
+
+
+class AddAttribute(unittest.TestCase):
+    """클래스로만 알리던 변형에 속성을 더한다(rules.json addAttribute). 실제 규칙으로 본다."""
+
+    def test_segmented_tabs_get_variant(self):
+        rules = migrate.load_rules()
+        out, counts, _, _ = migrate.convert('<div class="cherrie-tabs cherrie-tabs--segmented" data-cherrie="tabs">', rules)
+        self.assertEqual(out, '<div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented" data-cherrie="tabs">')
+        self.assertEqual(counts["addAttribute"], 1)
+        # 옛 이름(ui-)도 클래스를 바꾼 뒤 더한다. 작은따옴표·JSX className 도 같은 따옴표로
+        self.assertEqual(migrate.convert("<section class='ui-tabs ui-tabs--segmented'>", rules)[0],
+                         "<section class='cherrie-tabs cherrie-tabs--segmented' data-variant='segmented'>")
+        self.assertEqual(migrate.convert('<Tabs.Root className="cherrie-tabs--segmented x">', rules)[0],
+                         '<Tabs.Root className="cherrie-tabs--segmented x" data-variant="segmented">')
+
+    def test_old_bottom_sheet_parts(self):
+        # 옛 바닥 시트(FilterBar 작성자 시트)의 부위에 data-cherrie-part. 헤드리스는 클래스로 부위를 찾지 않는다
+        rules = migrate.load_rules()
+        old = ('<dialog class="ui-bottom-sheet" id="fs" data-ui="bottom-sheet"><section class="ui-bottom-sheet__panel">'
+               '<div class="ui-bottom-sheet__head"></div><div class="ui-bottom-sheet__body"></div></section></dialog>')
+        out, counts, _, _ = migrate.convert(old, rules)
+        self.assertEqual(out, '<dialog class="cherrie-bottom-sheet" id="fs" data-cherrie="bottom-sheet"><section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel">'
+                              '<div class="cherrie-bottom-sheet__head" data-cherrie-part="head"></div><div class="cherrie-bottom-sheet__body" data-cherrie-part="body"></div></section></dialog>')
+        self.assertEqual(counts["addAttribute"], 3)
+        self.assertEqual(migrate.convert(out, rules)[0], out)
+        own = '<div class="cherrie-bottom-sheet__body" data-cherrie-part="list">'
+        self.assertEqual(migrate.convert(own, rules)[0], own)
+
+    def test_left_alone(self):
+        rules = migrate.load_rules()
+        for s in ['<div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented">',
+                  '<div data-variant="line" class="cherrie-tabs--segmented">',
+                  '<div class="cherrie-tabs cherrie-tabs--segmented-x">',
+                  '<div class="cherrie-tabs">',
+                  'querySelector(".cherrie-tabs--segmented")']:
+            self.assertEqual(migrate.convert(s, rules)[0], s, s)
+        once = migrate.convert('<div class="cherrie-tabs--segmented">', rules)[0]
+        self.assertEqual(migrate.convert(once, rules)[0], once)
 
 
 class RulesFile(unittest.TestCase):

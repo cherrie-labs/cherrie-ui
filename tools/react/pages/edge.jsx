@@ -2,9 +2,9 @@
 // 장면마다 따로 createRoot 로 띄운다. 한 장면이 무너져도(무한 갱신) 다른 장면은 남는다.
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
-import { dialog, drawer, combobox, menu } from '../../../src/headless/core/index.js';
+import { dialog, drawer, combobox, menu, numberInput } from '../../../src/headless/core/index.js';
 import { createComponent, CherrieRoot } from '../../../src/headless/react/index.js';
-import { Menu as SMenu, Drawer as SDrawer, Select as SSelect } from '../../../src/react/index.js';
+import { Menu as SMenu, Drawer as SDrawer, Select as SSelect, Dialog as SDialog, Toast as SToast, Sidebar, Tabs, Accordion, Pagination, Stepper } from '../../../src/react/index.js';
 
 const Dialog = createComponent(dialog);
 const Combobox = createComponent(combobox);
@@ -169,6 +169,82 @@ function BackNoHead() {
   );
 }
 
+/** 7단계 묶음 D 후속: 작성자가 준 aria-current 가 원천이다. 시연용 data-select 사이드바에서
+    - authored: 작성자가 「가」에만 aria-current 를 주고 바꾸지 않는다 → 「나」를 눌러도 코어가 따로 표시를 더하지 않는다(지금 표시는 하나)
+    - bare: 작성자가 하나도 주지 않았다 → 코어가 누른 항목을 지금으로 고른다(대조) */
+function AuthoredCurrent() {
+  const items = (pfx, authored) => ['가', '나', '다'].map((n, i) => (
+    <li key={n}><Sidebar.Item id={`${pfx}-${i}`} href="#" aria-current={authored && i === 0 ? 'page' : undefined}><Sidebar.Label>{n}</Sidebar.Label></Sidebar.Item></li>
+  ));
+  return (
+    <>
+      <Sidebar><Sidebar.Root id="ac-auth" aria-label="작성자 표시" data-select=""><Sidebar.Group><Sidebar.List>{items('ac-a', true)}</Sidebar.List></Sidebar.Group></Sidebar.Root></Sidebar>
+      <Sidebar><Sidebar.Root id="ac-bare" aria-label="표시 없음" data-select=""><Sidebar.Group><Sidebar.List>{items('ac-b', false)}</Sidebar.List></Sidebar.Group></Sidebar.Root></Sidebar>
+    </>
+  );
+}
+
+/* 반대 검토(PR #106) 1·2·5: 탐색 부품의 제어 값. 승인하는 부모·거부하는 부모·범위 밖 값·코드로 고르기·앱이 바꾼 마크업 */
+/** 이 장면의 기록(붙을 때 낸 요청까지 본다. 공용 기록은 앞 확인이 비운다) */
+const nav = [];
+window.T.nav = nav;
+const N = s => nav.push(s);
+const TAB_IDS = p => [1, 2, 3].map(i => `${p}${i}`);
+function TabSet({ p, ...props }) {
+  return (
+    <Tabs {...props}>
+      <Tabs.Root id={`${p}root`}>
+        <Tabs.List aria-label={p}>{TAB_IDS(p).map(id => <Tabs.Tab key={id} id={id} aria-controls={`${id}-p`}>{id}</Tabs.Tab>)}</Tabs.List>
+        {TAB_IDS(p).map(id => <Tabs.Panel key={id} id={`${id}-p`}>{id}</Tabs.Panel>)}
+      </Tabs.Root>
+    </Tabs>
+  );
+}
+function NavControlled() {
+  const [tab, setTab] = React.useState('cta1');
+  const [acc, setAcc] = React.useState('');
+  const [page, setPage] = React.useState(3);
+  const [cur, setCur] = React.useState(0);
+  const [usel, setUsel] = React.useState('ctu1');
+  const tabsApi = React.useRef(null);
+  const accApi = React.useRef(null);
+  Object.assign(window.T, { tabsApi, accApi, setTab, setCur, setUsel });
+  return (
+    <>
+      <TabSet p="cta" value={tab} onValueChange={v => { N(`cta:${v}`); setTab(v); }} onChange={() => N('cta:change')} apiRef={tabsApi} />
+      <TabSet p="ctr" value="ctr1" onValueChange={v => N(`ctr:${v}`)} />
+      <TabSet p="cto" value="nope" onValueChange={v => N(`cto:${v}`)} />
+      <TabSet p="ctd" defaultValue="ctd2" onChange={() => N('ctd:change')} />
+      <Tabs>
+        <Tabs.Root id="cturoot">
+          <Tabs.List aria-label="ctu">{TAB_IDS('ctu').map(id => <Tabs.Tab key={id} id={id} aria-controls={`${id}-p`} aria-selected={id === usel ? 'true' : 'false'}>{id}</Tabs.Tab>)}</Tabs.List>
+          {TAB_IDS('ctu').map(id => <Tabs.Panel key={id} id={`${id}-p`}>{id}</Tabs.Panel>)}
+        </Tabs.Root>
+      </Tabs>
+      {[['cacc', acc, v => { N(`cacc:${v}`); setAcc(v); }, accApi], ['cacr', '', v => N(`cacr:${v}`), null]].map(([p, value, on, ref]) => (
+        <Accordion key={p} value={value} onValueChange={on} apiRef={ref || undefined}>
+          <Accordion.Root id={p}>
+            {[0, 1].map(i => (
+              <Accordion.Item key={i} data-value={`${p}-${i}`} id={`${p}-${i}`}>
+                <Accordion.Trigger id={`${p}-${i}-t`}><Accordion.Title>{`${p} ${i}`}</Accordion.Title></Accordion.Trigger>
+                <Accordion.Panel><Accordion.Content>{i}</Accordion.Content></Accordion.Panel>
+              </Accordion.Item>
+            ))}
+          </Accordion.Root>
+        </Accordion>
+      ))}
+      <Pagination total={12} page={page} onPageChange={v => { N(`pg:${v}`); setPage(v); }}><Pagination.Root id="cpg" /></Pagination>
+      <Pagination total={5} page={99} onPageChange={v => N(`pgo:${v}`)}><Pagination.Root id="cpgo" /></Pagination>
+      <Stepper step={10} onStepChange={v => N(`sto:${v}`)}>
+        <Stepper.Root id="csto">{['a', 'b', 'c'].map(n => <Stepper.Step key={n}><Stepper.Title>{n}<Stepper.Status /></Stepper.Title></Stepper.Step>)}</Stepper.Root>
+      </Stepper>
+      <Stepper>
+        <Stepper.Root id="cstc">{['a', 'b', 'c'].map((n, i) => <Stepper.Step key={n} aria-current={i === cur ? 'step' : undefined}><Stepper.Title>{n}<Stepper.Status /></Stepper.Title></Stepper.Step>)}</Stepper.Root>
+      </Stepper>
+    </>
+  );
+}
+
 /** 폼 안의 비제어 Select: reset 이면 트리거 글자도 처음 값으로, 필수 칸을 비운 채 제출하면 트리거로 초점, optgroup 사이에 낀 항목은 그 자리에 */
 function FormSelect() {
   return (
@@ -190,7 +266,38 @@ function FormSelect() {
   );
 }
 
-const SCENES = { NullValue, NumValue, RefuseClose, RejectOpen, Echo, CondRoot, SuspenseRoot, CheckMenu, PlainMenu, BlockEsc, TitleLink, BackNoHead, FormSelect };
+/** 모달 위 토스트(React): 모달 안 토스트는 Dialog.Content 안에 <Toast.Region> 을 두고 그 Toast 공급자로 띄운다(바닐라처럼 영역을 옮기지 않는다) */
+function ToastInModal() {
+  return (
+    <SDialog>
+      <SDialog.Trigger id="tm-open">모달 열기</SDialog.Trigger>
+      <SDialog.Overlay id="tm-dlg" aria-labelledby="tm-t">
+        <SDialog.Content>
+          <SDialog.Title id="tm-t">모달</SDialog.Title>
+          <SToast>
+            <SDialog.Body>
+              <SToast.Trigger id="tm-show" data-cherrie-toast='{"tone":"danger","title":"모달 안 토스트"}'>띄우기</SToast.Trigger>
+            </SDialog.Body>
+            <SToast.Region id="tm-region" />
+          </SToast>
+        </SDialog.Content>
+      </SDialog.Overlay>
+    </SDialog>
+  );
+}
+
+const SCENES = { ToastInModal, NullValue, NumValue, RefuseClose, RejectOpen, Echo, CondRoot, SuspenseRoot, CheckMenu, PlainMenu, BlockEsc, TitleLink, BackNoHead, AuthoredCurrent, NavControlled, FormSelect };
+/** aria-invalid 합치기(dom/attr-merge.js): 작성자가 "true" 로 표시한 칸은 코어가 "false" 로 봐도 "true". 표시가 없으면 코어 값 */
+const HNum = createComponent(numberInput);
+function InvalidMerge() {
+  return (
+    <>
+      <HNum><HNum.Input id="inv-author" aria-invalid="true" aria-label="작성자가 틀렸다고 표시" /></HNum>
+      <HNum><HNum.Input id="inv-core" aria-label="표시 없음" /></HNum>
+    </>
+  );
+}
+Object.assign(SCENES, { InvalidMerge });
 window.onerror = m => L(`ERR ${m}`);
 const origErr = console.error;
 console.error = (...a) => { L(`CE ${String(a[0]).slice(0, 160)}`); origErr(...a); };
@@ -202,3 +309,63 @@ for (const [name, Scene] of Object.entries(SCENES)) {
 }
 ['refuse-dlg', 'reject-dlg', 'echo-dlg', 'cond-dlg', 'lazy-dlg', 'blk-dlg'].forEach(watch);
 setTimeout(() => document.documentElement.setAttribute('data-react-ready', ''), 100);
+
+// 7단계 묶음 E: 표 감싸개(Table.Wrap)의 넘침 표시. 생성 부품이 헤드리스 명세 overflow 를 붙인다(이 쪽에는 옛 스크립트가 없다).
+// 양성 대조: 같은 클래스의 맨 div(동작 없음)에는 표시가 붙지 않는다
+import { Table as STable, DataTable as SDataTable } from '../../../src/react/index.js';
+function WrapOverflow() {
+  const box = { width: 200, height: 120, overflow: 'auto' };
+  const wide = { width: 600, height: 300 };
+  // 자식 바꾸기: 표를 새 요소로 갈아 끼운 뒤(key) 그 표만 넓힌다. 글자·요소 더하기가 없어 자식 크기 감시만 잡는다
+  const [k, setK] = React.useState(0);
+  const [w2, setW2] = React.useState(150);
+  window.T.wrapSwap = () => setK(1);
+  window.T.wrapWiden = () => setW2(600);
+  return (
+    <>
+      <STable.Wrap id="wo-wrap" style={box}><STable style={wide}><tbody><tr><td>넓은 표</td></tr></tbody></STable></STable.Wrap>
+      <div id="wo-plain" className="cherrie-table-wrap" style={box}><table style={wide}><tbody><tr><td>맨 div</td></tr></tbody></table></div>
+      <SDataTable><SDataTable.Root id="dw-root"><SDataTable.Wrap id="dw-wrap" scroll style={box}><SDataTable.Table style={wide}><tbody><tr><td>DataTable 넓은 표</td></tr></tbody></SDataTable.Table></SDataTable.Wrap></SDataTable.Root></SDataTable>
+      <STable.Wrap id="ws-wrap" style={box}><STable key={k} style={{ width: w2, height: 60 }}><tbody><tr><td>{`표 ${k}`}</td></tr></tbody></STable></STable.Wrap>
+    </>
+  );
+}
+{
+  const host = document.createElement('section');
+  host.id = 'scene-WrapOverflow';
+  document.body.append(host);
+  createRoot(host, { onUncaughtError: e => L(`UNCAUGHT WrapOverflow: ${String(e && e.message).slice(0, 160)}`) }).render(<CherrieRoot><WrapOverflow /></CherrieRoot>);
+}
+
+// 7단계 묶음 E(as 규칙): 코어 있는 부품의 디자인만의 부위도 결과 태그가 button 이면 type="button", role 은 as 를 바꿔도 남는다
+import { Chat as SChat, MetadataList as SMeta } from '../../../src/react/index.js';
+{
+  const host = document.createElement('section');
+  host.id = 'scene-DesignAs';
+  document.body.append(host);
+  createRoot(host).render(<><SMeta.Item as="button" id="as-btn">항목</SMeta.Item><SChat.Typing as="div" id="as-role" /><SMeta.Item as="button" id="as-btn-sub" type="submit">제출</SMeta.Item></>);
+}
+
+// 7단계 검토 반영(Timer): Timer.Root 의 data-duration 을 따르고, duration prop 을 바꾸면 따르고, 같은 초 안에서는 다시 그리지 않는다
+import { Timer as STimer } from '../../../src/react/index.js';
+const renders = { tm: 0 };
+window.T.renders = renders;
+function TimerProp() {
+  const [dur, setDur] = React.useState(10);
+  window.T.setDur = setDur;
+  return <STimer duration={dur}><STimer.Root data-cherrie="timer"><STimer.Display data-timer-display="" id="tm-prop-d" /></STimer.Root></STimer>;
+}
+{
+  const host = document.createElement('section');
+  host.id = 'scene-Timer';
+  document.body.append(host);
+  createRoot(host, { onUncaughtError: e => L(`UNCAUGHT Timer: ${String(e && e.message).slice(0, 160)}`) }).render(
+    <CherrieRoot>
+      <STimer><STimer.Root data-cherrie="timer" data-duration="5"><STimer.Display data-timer-display="" id="tm-attr-d" /></STimer.Root></STimer>
+      <TimerProp />
+      <React.Profiler id="tm-run" onRender={() => { renders.tm++; }}>
+        <STimer mode="stopwatch" autostart><STimer.Root data-cherrie="timer" id="tm-run"><STimer.Display data-timer-display="" /></STimer.Root></STimer>
+      </React.Profiler>
+    </CherrieRoot>
+  );
+}

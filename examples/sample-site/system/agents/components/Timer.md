@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Timer
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 3개 · 아이콘 3개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 8.6KB · JS 약 5.5KB다(전체 압축판은 CSS 42.2KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 3개 · 아이콘 3개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 8.7KB · JS 약 5.5KB다(전체 압축판은 CSS 42.4KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/card.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/text.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/timer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -165,9 +165,9 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Timer
 ### N초 뒤 다시
 
 ```html
-<div class="cherrie-timer-resend" data-cherrie="timer" data-duration="30" data-timer-autostart>
+<div class="cherrie-timer cherrie-timer-resend" data-cherrie="timer" data-duration="30" data-timer-autostart>
   <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-timer-action="restart" disabled>인증번호 다시 보내기</button>
-  <span class="cherrie-timer-resend__count" data-timer-when="running"><span data-timer-display data-format="seconds"></span>초 뒤 다시 보낼 수 있습니다</span>
+  <span class="cherrie-timer-resend__count" data-timer-when="running"><span class="cherrie-timer__display" data-timer-display data-format="seconds"></span>초 뒤 다시 보낼 수 있습니다</span>
 </div>
 ```
 
@@ -234,9 +234,9 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Timer
 
 ```html
 <div class="cherrie-card cherrie-card--compact">
-  <div class="cherrie-timer-resend" data-cherrie="timer" data-mode="countdown" data-duration="10" data-timer-autostart>
+  <div class="cherrie-timer cherrie-timer-resend" data-cherrie="timer" data-mode="countdown" data-duration="10" data-timer-autostart>
     <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-timer-action="restart" disabled>인증번호 다시 보내기</button>
-    <span class="cherrie-timer-resend__count" data-timer-when="running"><span data-timer-display data-format="seconds"></span>초 뒤 다시 보낼 수 있습니다</span> <span class="cherrie-timer-resend__count" data-timer-when="idle ended" hidden>다시 보낼 수 있습니다</span>
+    <span class="cherrie-timer-resend__count" data-timer-when="running"><span class="cherrie-timer__display" data-timer-display data-format="seconds"></span>초 뒤 다시 보낼 수 있습니다</span> <span class="cherrie-timer-resend__count" data-timer-when="idle ended" hidden>다시 보낼 수 있습니다</span>
   </div>
   <span class="cherrie-text cherrie-text--sm cherrie-text--muted">보낸 횟수 1</span>
 </div>

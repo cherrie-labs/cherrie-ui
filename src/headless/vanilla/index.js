@@ -7,10 +7,14 @@
    start() 한 번이 공유 저장소(MachineInit.shared) 하나를 만든다. 서랍 쌓임처럼 부품끼리 나누는 기록은 그 안에 있다.
    root 를 주면 그 요소 안만 찾고 지켜본다(요소를 직접 그리는 연결 층이 코어 VNode 안의 중첩 부품을 붙일 때. dom/nested.js). */
 
-import { findPart, readValue, watchedAttrs, finderAttrs, labelOf, finderKey } from "./find.js";
+import { findPart, readValue, watchedAttrs, finderAttrs, labelOf, finderKey, interactiveBetween } from "./find.js";
 import { applyBundle, mergeBundles, restore, reconcile, createElement } from "./apply.js";
-import { createEffectRunner } from "../dom/effects.js";
+import { createEffectRunner, inField, popoverInside } from "../dom/effects.js";
+import { eventFacts } from "../dom/facts.js";
+import { liveItems, readsAll } from "../dom/live.js";
 import { ownWrite } from "../dom/own-write.js";
+import { isMoved } from "../dom/move.js";
+import { listenRequests } from "../dom/request.js";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("../core/contract").Machine} Machine */
@@ -32,10 +36,14 @@ import { ownWrite } from "../dom/own-write.js";
  *   partByEl: WeakMap<Element, string>,
  *   lastItems: Map<string, string>,
  *   lastOptions: string,
+ *   each?: Map<string, Map<string, Element>>,
  *   flushing: boolean,
+ *   effecting: boolean,
+ *   deferred: any[],
  *   again: boolean,
  *   off: () => void,
  *   disconnect: () => void,
+ *   offRequests: () => void,
  *   runner: ReturnType<typeof createEffectRunner>,
  * }} Instance
  */
@@ -90,8 +98,14 @@ export function start(specs, opts = {}) {
       const ps = inst.spec.parts[name];
       done.set(name, ps.many ? [] : null); // 서로 가리키는 within 을 끊는다
       const scope = ps.within ? single(locate(ps.within)) : null;
-      let v = ps.within && !scope ? (ps.many ? [] : null) : findPart(inst.root, name, ps, scope, claimed);
+      let v = ps.within && !scope ? (ps.many ? [] : null) : findPart(inst.root, name, ps, scope, claimed, locate);
       if (!ps.many && !v) v = inst.generated.get(name) || null;
+      // move 효과로 뿌리 밖(시트)에 옮겨 간 요소는 여전히 이 부위의 것이다. 계약 변경(0.2 7단계 FilterBar)
+      if (ps.many && Array.isArray(v)) {
+        const had = inst.els.get(name);
+        const away = Array.isArray(had) ? had.filter(el => isMoved(el) && !/** @type {Element[]} */ (v).includes(el)) : [];
+        if (away.length) v = /** @type {Element[]} */ (v).concat(away);
+      }
       done.set(name, v);
       return v;
     };
@@ -102,14 +116,27 @@ export function start(specs, opts = {}) {
     });
   }
 
-  function readItems(inst, name) {
+  /**
+   * 모음 부위의 항목 하나를 읽는다
+   * @param {Instance} inst
+   * @param {string} name
+   * @param {Element} el
+   */
+  function readItem(inst, name, el) {
     const ps = inst.spec.parts[name];
+    /** @type {Record<string, unknown>} */
+    const item = { key: keyOf(el) };
+    Object.entries(ps.read || {}).forEach(([field, rs]) => { item[field] = readValue(rs, el, () => el); });
+    return item;
+  }
+
+  /**
+   * @param {Instance} inst
+   * @param {string} name
+   */
+  function readItems(inst, name) {
     const list = /** @type {Element[]} */ (inst.els.get(name) || []);
-    return list.map(el => {
-      const item = { key: keyOf(el) };
-      Object.entries(ps.read || {}).forEach(([field, rs]) => { item[field] = readValue(rs, el, () => el); });
-      return item;
-    });
+    return list.map(el => readItem(inst, name, el));
   }
 
   function readOptions(inst) {
@@ -119,6 +146,9 @@ export function start(specs, opts = {}) {
     });
     return out;
   }
+
+  /** 대상이 키보드로 온 초점인가(:focus-visible 을 모르는 브라우저는 거짓) @param {Element | null} t */
+  const focusVisible = t => { try { return !!t && t.nodeType === 1 && t.matches(":focus-visible"); } catch { return false; } };
 
   /** @returns {(e: Event, el: Element) => EventInfo} */
   function infoFor(inst) {
@@ -135,12 +165,35 @@ export function start(specs, opts = {}) {
         if (p && inst.spec.parts[p] && inst.spec.parts[p].many && !(p in targetItems)) targetItems[p] = keyOf(n);
         if (n === el) break;
       }
+      // 이벤트 처리 직전에 다시 읽는 모음 부위(PartSpec.live)와 대상이 든 항목의 열쇠. 계약 변경(0.2 7단계 input)
+      /** @type {Record<string, any[]> | undefined} */
+      let items;
+      // 전부 읽는 사건(live.full)이 아니면 대상이 든 항목과 그 묶음만 읽는다(dom/live.js)
+      const live = Object.entries(inst.spec.parts).filter(([, ps]) => ps.many && ps.live);
+      if (live.length) {
+        const known = live.every(([name]) => /** @type {Element[]} */ (inst.els.get(name) || []).some(x => x === target || x.contains(target)));
+        if (!known || live.some(([, ps]) => readsAll(ps, e.type))) findAll(inst);
+        items = {};
+        live.forEach(([name, ps]) => {
+          const els = /** @type {Element[]} */ (inst.els.get(name) || []);
+          /** @type {any} */ (items)[name] = liveItems(ps, e.type, els, target, x => readItem(inst, name, x),
+            (x, field) => readValue(/** @type {any} */ (ps.read)[field], x, () => x));
+        });
+      }
       return {
+        ...(items ? { items } : {}),
         self: target === el,
         relatedInside: !!related && inst.root.contains(related),
+        relatedNone: !related,
         targetParts,
         targetItems,
-        value: target && "value" in target ? String(target.value) : undefined
+        value: target && "value" in target ? String(target.value) : undefined,
+        ...eventFacts(e, target),
+        focusVisible: focusVisible(target),
+        inField: inField(target, el),
+        // 묻는 처리기만 문서를 뒤진다(포인터 움직임마다 찾지 않게)
+        get popoverInside() { return popoverInside(el); },
+        interactive: interactiveBetween(target, el)
       };
     };
   }
@@ -168,7 +221,9 @@ export function start(specs, opts = {}) {
     }
     if (!base) return;
     const el = own || createElement(/** @type {Document} */ (base.ownerDocument), g.tag);
-    if (where === "append") base.appendChild(el);
+    // body: 기준 요소가 든 문서의 body 끝(뿌리의 CSS 를 물려받지 않는 시트). 계약 변경(0.2 7단계 FilterBar)
+    if (where === "body") { const body = base.ownerDocument.body; if (!body) return; body.appendChild(el); }
+    else if (where === "append") base.appendChild(el);
     else if (where === "prepend") base.insertBefore(el, base.firstChild);
     else if (where === "before") base.before(el);
     else base.after(el);
@@ -181,9 +236,64 @@ export function start(specs, opts = {}) {
     inst.partByEl.set(el, name);
   }
 
+  /**
+   * 모음 항목(generate.each 부위)마다 하나씩 만들어 넣는다. 자리는 그 항목(near 가 each 이면)이나 near 부위에서 closest·up 으로 찾는다.
+   * props(부위, 항목 열쇠)가 null 이면 그 항목의 요소는 없어야 한다. 항목이 빠지면 뺀다. 계약 변경(0.2 7단계 input)
+   * @param {Instance} inst
+   * @param {string} name
+   * @returns {Array<[string, Element]>}
+   */
+  function placeEach(inst, name) {
+    const g = /** @type {any} */ (inst.spec.parts[name].generate);
+    if (!inst.each) inst.each = new Map();
+    if (!inst.each.has(name)) inst.each.set(name, new Map());
+    const made = /** @type {Map<string, Element>} */ (inst.each.get(name));
+    const items = /** @type {Element[]} */ (inst.els.get(g.each) || []);
+    const keep = new Set();
+    /** @type {Array<[string, Element]>} */
+    const out = [];
+    items.forEach(item => {
+      const key = keyOf(item);
+      let el = made.get(key);
+      if (!inst.machine.props(name, key)) { if (el) { el.remove(); made.delete(key); } return; }
+      keep.add(key);
+      if (!el || !el.isConnected) {
+        let base = null, where = g.where;
+        for (const at of [g, ...(g.fallback || [])]) {
+          base = at.near === g.each ? item : single(inst.els.get(at.near));
+          if (base && at.closest) base = base.closest(at.closest);
+          for (let i = 0; base && i < (at.up || 0); i++) base = base.parentElement;
+          if (base) { where = at.where; break; }
+        }
+        if (!base) return;
+        if (!el) {
+          el = createElement(/** @type {Document} */ (base.ownerDocument), g.tag);
+          made.set(key, el);
+          generatedEls.add(el);
+          inst.partByEl.set(el, name);
+          decorate({ component: inst.spec.name, part: name, element: el });
+        }
+        if (where === "append") base.appendChild(el);
+        else if (where === "prepend") base.insertBefore(el, base.firstChild);
+        else if (where === "before") base.before(el);
+        else base.after(el);
+      }
+      out.push([key, el]);
+    });
+    made.forEach((el, key) => { if (!keep.has(key)) { el.remove(); made.delete(key); } });
+    return out;
+  }
+
   function flush(inst) {
-    if (inst.flushing) { inst.again = true; return; }
+    // 효과를 실행하는 동안(emit 듣개 안에서 API 를 부른 경우) 보낸 사건은 그 자리에서 속성을 적고 사건 알림(emit)만 낸다.
+    // 옛 스크립트처럼 듣개가 돌아오기 전에 그 결과 사건이 나간다. 나머지 효과(알림 칸·초점·타이머 등)는 바깥 차례의 효과가
+    // 다 돈 뒤에 실행한다(바깥에 남은 옛 효과가 새 효과를 덮지 않게. 예: Combobox 질의 듣개 안에서 바로 답하면 「검색하는 중」 뒤에 결과 수).
+    // 속성을 적는 동안 들어온 사건은 이번 차례가 끝난 뒤 다시 돈다. 계약 변경(0.2 7단계 DataTable)
+    if (inst.flushing && !inst.effecting) { inst.again = true; return; }
+    const nested = inst.flushing && inst.effecting;
+    const outer = inst.flushing, outerEffecting = inst.effecting;
     inst.flushing = true;
+    inst.effecting = false;
     const info = infoFor(inst);
     const ctx = {
       info,
@@ -205,10 +315,23 @@ export function start(specs, opts = {}) {
         /** @type {Array<[Element, any]>} */
         const fills = [];
         Object.entries(inst.spec.parts).forEach(([name, ps]) => {
+          // 모음 항목마다 하나씩 만들어 넣는 부위(generate.each). 계약 변경(0.2 7단계 input)
+          if (ps.generate && ps.generate.each) {
+            placeEach(inst, name).forEach(([key, el]) => {
+              add(el, inst.machine.props(name, key));
+              const kids = inst.machine.children(name, key);
+              if (kids !== undefined) fills.push([el, kids]);
+            });
+            return;
+          }
           placeGenerated(inst, name);
           const v = inst.els.get(name);
           if (ps.many) {
-            /** @type {Element[]} */ (v || []).forEach(el => add(el, inst.machine.props(name, keyOf(el))));
+            /** @type {Element[]} */ (v || []).forEach(el => {
+              add(el, inst.machine.props(name, keyOf(el)));
+              const kids = inst.machine.children(name, keyOf(el));
+              if (kids !== undefined) fills.push([el, kids]);
+            });
             return;
           }
           if (!v) return;
@@ -219,22 +342,41 @@ export function start(specs, opts = {}) {
         // 이 부품(inst)의 몫으로 적는다. 같은 요소를 맡은 다른 부품의 몫은 그대로 남는다
         perEl.forEach((list, el) => applyBundle(el, mergeBundles(list), info, inst));
         fills.forEach(([el, kids]) => reconcile(el, kids, ctx));
-        inst.runner.run(inst.machine.takeEffects());
+        const fx = inst.deferred.concat(inst.machine.takeEffects());
+        inst.deferred = [];
+        if (nested) {
+          // 안쪽 차례: emit 만 지금, 나머지는 바깥 차례가 다음 돌 때(again)
+          inst.deferred = fx.filter(f => f.type !== "emit");
+          if (inst.deferred.length) inst.again = true;
+          inst.effecting = true;
+          try { inst.runner.run(fx.filter(f => f.type === "emit")); } finally { inst.effecting = false; }
+          break;
+        }
+        inst.effecting = true;
+        try { inst.runner.run(fx); } finally { inst.effecting = false; }
         if (++rounds > 50) throw new Error(`Cherrie headless: ${inst.spec.name} 이 멈추지 않고 다시 그려진다`);
       } while (inst.again);
     } finally {
-      inst.flushing = false;
+      inst.flushing = outer;
+      inst.effecting = outerEffecting;
     }
   }
 
   /** @param {Ref} r */
   function resolver(inst) {
     return r => {
+      // 항목마다 만들어 넣은 부위(generate.each)는 항목 열쇠로 부른다
+      if (inst.each && inst.each.has(r.$part)) {
+        const made = inst.each.get(r.$part);
+        return r.key === undefined ? [...made.values()] : made.get(r.key) || null;
+      }
       const v = inst.els.get(r.$part);
       if (r.key === undefined) return v || null;
       if (Array.isArray(v)) return v.find(el => itemKeys.get(el) === r.key) || null;
       // 만들어 넣은 내용 안의 요소(목록 상자 옵션)는 id 로 부른다
       const host = v ? /** @type {Element} */ (v) : inst.root;
+      // [ 로 시작하는 열쇠는 그 부위 안에서 찾는 속성 선택자다(id 를 달지 않는 VNode 요소). 계약 변경(0.2 7단계 input)
+      if (r.key.startsWith("[")) return host.querySelector(r.key);
       return host.ownerDocument.getElementById(r.key) || null;
     };
   }
@@ -297,7 +439,7 @@ export function start(specs, opts = {}) {
     /** @type {Instance} */
     const inst = /** @type {any} */ ({
       spec, root, els: new Map(), generated: new Map(), partByEl: new WeakMap(),
-      lastItems: new Map(), lastOptions: "", flushing: false, again: false
+      lastItems: new Map(), lastOptions: "", flushing: false, effecting: false, again: false, deferred: []
     });
     if (!there) { there = new Map(); mounted.set(root, there); }
     there.set(spec.name, inst);
@@ -313,8 +455,20 @@ export function start(specs, opts = {}) {
     const options = readOptions(inst);
     inst.lastOptions = JSON.stringify(options);
     inst.machine = spec.create({ name: spec.name, options, ids, items, label: labelOf(root), shared });
-    inst.runner = createEffectRunner({ resolve: resolver(inst), send: e => inst.machine.send(e) });
+    inst.runner = createEffectRunner({
+      resolve: resolver(inst), send: e => inst.machine.send(e), ownsDom: true,
+      // 같은 부품의 다른 뿌리 기계에 보낸다(into-modal: 열린 모달 안의 토스트 영역)
+      sendTo: (el, e) => {
+        const there = mounted.get(el);
+        const other = there && there.get(inst.spec.name);
+        if (!other) return false;
+        other.machine.send(e);
+        return true;
+      }
+    });
     inst.off = inst.machine.subscribe(() => flush(inst));
+    // 다른 부품이 효과 request 로 보낸 부탁(명세의 requests 에 든 사건만). 계약 변경(0.2 7단계 FilterBar 반대 검토)
+    inst.offRequests = listenRequests(spec, root, e => inst.machine.send(e));
     // 바깥(공유 저장소)을 구독하는 일은 붙일 때 한다
     inst.disconnect = inst.machine.connect();
     watchValues(inst);
@@ -324,11 +478,19 @@ export function start(specs, opts = {}) {
 
   function unmount(inst) {
     unwatchValues(inst);
+    inst.offRequests();
     inst.disconnect();
     inst.off();
     inst.runner.destroy();
     inst.machine.destroy();
-    inst.generated.forEach(el => el.remove());
+    // 연결 층이 만든 열린 대화상자(시트)는 닫고 뺀다. 열린 채 빼면 close 사건이 나지 않아 모달 층 기록에 남는다
+    inst.generated.forEach((/** @type {Element} */ el) => {
+      // 열린 <dialog>(showModal 을 받는 요소)는 닫고 뺀다. 종류는 살아 있는 메서드로 가른다
+      const d = /** @type {HTMLDialogElement} */ (el);
+      if (typeof d.showModal === "function" && d.open) d.close();
+      el.remove();
+    });
+    if (inst.each) inst.each.forEach((/** @type {Map<string, Element>} */ made) => made.forEach(el => el.remove()));
     // 이 부품의 몫만 뗀다. 같은 요소를 맡은 다른 부품의 속성·처리기는 남는다
     inst.els.forEach(v => (Array.isArray(v) ? v : v ? [v] : []).forEach(el => restore(el, inst)));
     const there = mounted.get(inst.root);
@@ -380,6 +542,8 @@ export function start(specs, opts = {}) {
   /** 연결 층이 만든 요소 안의 바뀜(목록 상자 옵션 다시 그리기)은 다시 찾을 거리가 아니다 */
   const insideGenerated = n => {
     for (let p = n && n.nodeType === 1 ? n : n && n.parentElement; p; p = p.parentElement) {
+      // 만든 요소(시트) 안으로 옮겨 온 작성자 요소(거르기 묶음)의 바뀜은 다시 읽을 거리다. 계약 변경(0.2 7단계 FilterBar)
+      if (isMoved(p)) return false;
       if (generatedEls.has(p)) return true;
     }
     return false;
@@ -387,6 +551,11 @@ export function start(specs, opts = {}) {
 
   let started = false;
   const observer = new MutationObserver(records => {
+    // 나중에 data-cherrie 가 적힌 요소에도 부품을 붙인다. 연결 층이 만든 요소(FilterBar 가 만든 시트)도 그 속성은 연결 층이 적은 뒤에야
+    // 생기므로, 만든 요소 안의 바뀜을 거르기 전에 이것부터 본다. 계약 변경(0.2 7단계 FilterBar, #104 병합)
+    records.forEach(r => {
+      if (r.type === "attributes" && r.attributeName === "data-cherrie" && r.target.isConnected) scan(r.target);
+    });
     const relevant = records.filter(r => !insideGenerated(r.target));
     if (!relevant.length) return;
     // 문서에서 빠진 뿌리를 뗀다

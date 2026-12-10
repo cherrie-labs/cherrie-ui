@@ -4,7 +4,9 @@
   --_bg: var(--cherrie-info-soft); --_ink: var(--cherrie-info-text); --_mark: var(--cherrie-info); --_hover: var(--cherrie-surface-hover);
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; column-gap: var(--cherrie-space-12);
   padding: var(--cherrie-space-8) var(--cherrie-space-16); background: var(--_bg); color: var(--cherrie-text); border-bottom: 1px solid var(--cherrie-border);
-  animation: cherrie-banner-in var(--cherrie-duration-slow) var(--cherrie-ease-smooth-out) both;
+  /* backwards: 들어온 뒤에는 애니메이션 값을 붙들지 않는다. both 면 끝난 뒤에도 filter: blur(0px) 가 남아 띠 전체가 필터 층으로 그려지고,
+     아이콘 가장자리 화소가 그린 시점에 따라 달라진다 */
+  animation: cherrie-banner-in var(--cherrie-duration-slow) var(--cherrie-ease-smooth-out) backwards;
 }
 .cherrie-banner[hidden] { display: none; }
 .cherrie-banner__icon { width: var(--cherrie-icon-md); height: var(--cherrie-icon-md); color: var(--_mark); }

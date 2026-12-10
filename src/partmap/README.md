@@ -24,19 +24,22 @@
 | 칸 | 뜻 |
 | --- | --- |
 | `component` | 스타일 입힌 부품의 이름(`<Menu>`, `<Menu.Item>`) |
-| `headless` | 코어 명세 이름(`src/headless/core/index.js`의 `specs`) |
+| `headless` | 코어 명세 이름(`src/headless/core/index.js`의 `specs`). 생성 부품은 이 이름의 낮은 낙타 꼴(`metadata-list` → `metadataList`)로 명세를 가져오므로 코어가 그 이름으로 내보내야 한다 |
 | `parts.<부위>.name` | 프레임워크용 이름(React·Vue 생성 부품의 `<Dialog.Trigger>`). Radix·Base UI 관례를 따른다. 없으면 부위 이름의 낙타 대문자. 코어 부위 이름·바닐라 속성은 바뀌지 않고, 헤드리스 연결 층(`createComponent`)은 코어 부위 이름(`<Dialog.Opener>`)을 쓴다 |
 | `parts.<부위>.class` | 그 부위에 붙는 클래스(빈칸으로 여럿). `null`이면 클래스가 없다 |
 | `parts.<부위>.in` | 해부 나무의 부모 부위. 연결 층이 만들어 넣는 부위의 자리(코어 `generate`의 `near`·`up`)를 이 나무에서 푼다 |
+| `parts.<부위>.of` | 같은 코어 부위를 다른 이름·클래스로 그리는 부위(사이드바 하위 목록의 링크 `SubItem`은 코어의 `item`이다). 키는 코어에 없는 이름으로 짓고, `of`에 대응표의 코어 부위를 적는다. 생성 부품은 그 코어 부위로 그리고, 바닐라 디자인 묶음은 읽지 않는다 |
 | `parts.<부위>.design` | 디자인만의 부위(코어에 없는 감싸개, 예: 메뉴 기준 상자 `anchor`, 대화상자 머리 도구 `tools`). 생성 부품은 태그 하나로 그린다 |
 | `parts.<부위>.vnode` | 코어가 `children()`으로 그리는 VNode 부위(`data-cherrie-part` 값). 생성 부품은 만들지 않고, 디자인 묶음이 클래스를 단다 |
 | `parts.<부위>.tag` | 생성 부품의 태그. 코어 기본 태그(`PartSpec.tag`)와 다르면 생성 부품이 `as`로 넘긴다(서랍 상자는 `section`) |
 | `parts.<부위>.props` | 생성 부품의 기본 prop(`type: "button"`, 닫기 단추의 `aria-label`) |
 | `parts.<부위>.icon` | 자식을 주지 않았을 때 그리는 아이콘 |
-| `parts.<부위>.variants` | prop → 값 → 클래스. `{ "size": { "lg": "cherrie-dialog--lg" } }`이면 `<Dialog.Content size="lg">` |
+| `parts.<부위>.variants` | prop → 값 → 클래스. `{ "size": { "lg": "cherrie-dialog--lg" } }`이면 `<Dialog.Content size="lg">`. 변형 이름이 코어 옵션 이름과 같고 코어가 그 옵션을 이 부위의 속성 값으로 읽으면(Tabs `variant` ← 뿌리 `data-variant`), 생성 부품은 클래스와 함께 그 속성도 단다. 그래서 `<Tabs.Root variant="segmented">`만으로 코어 옵션이 닿는다 |
 | `parts.<부위>.states` | 디자인 CSS가 읽는 상태(문서용. `data-open`·`aria-expanded`·`:popover-open` …) |
 | `parts.<부위>.note` | 생성 부품 주석으로 옮겨지는 설명 |
 | `iconSlots` | 코어가 내는 아이콘 자리(`iconSlot`)와 그 아이콘. `*`는 앱이 고르는 아이콘(옵션의 `data-icon`)이라 앱이 등록한다 |
+| `designExports` | 디자인 층 함수를 React 묶음(`src/react/index.js`·`index.d.ts`)에서 함께 내보낸다. `[{ "from": "code-lines.js", "names": ["codeLines", "langName"] }]`이면 `src/design/code-lines.js`에서 그 이름들을 내보낸다. 타입은 그 파일 옆 `.d.ts`(`code-lines.d.ts`)가 맡고, 이름이 어긋나면 `test-partmap`이 잡는다. 생성기는 부품 이름으로 갈라지지 않는다 |
+| `unpublished` | 공개 묶음(`src/react/index.js`·`index.d.ts`)에서 뺀다. 값은 빼는 까닭이다. 부품 파일(`src/react/Chart.js`)은 만들지만 내보내지 않는다. 지금 `Chart`·`Mermaid`가 이렇다: React 부품이 그림을 그리지 않아 「명령형 그리기 묶음」 전까지 공개하지 않는다 |
 
 변형 prop 이름은 `orientation`·`variant`·`tone`·`density`·`size`·`align`(가로 맞춤) 가운데서 고른다. 값이 여럿이면 문자열 값으로 두고(`variant: "card" | "plain"`), 기본값은 클래스 없이 `null`로 적는다(`"plain": null`). 예약어와 네이티브 HTML 속성 이름(`hidden`·`type`·`name` 같은 것. 그 부위의 태그가 받는 속성만 따진다)은 변형 이름으로 쓰지 않는다. 다만 `size`가 네이티브 속성과 겹치면 생성 타입이 그 속성을 빼고 변형 쪽을 둔다. 구분선·감싸기 같은 켜고 끄는 꼴은 불리언을 허용한다(`divided`, `wrap`). 함께 켤 수 있는 꼴을 값 하나로 묶지 않는다.
 
@@ -79,6 +82,7 @@ node tools/headless/test-partmap.mjs
 | `parts.<부위>.variantTags` | 변형이 태그와 속성을 정한다(`"orientation": { "vertical": { "tag": "span", "props": { "role": "separator" } } }`). 우선순위는 `as` > 변형이 정한 태그 > 기본 태그이고, `as`를 직접 주면 변형이 정한 속성은 붙지 않는다 |
 | `parts.<부위>.asIcon`·`iconWeight` | 부위 자신이 아이콘(`svg`)이다(`Blockquote.Mark`). 아이콘 이름과 굵기(`regular`·`bold`·`fill`)를 적는다. 굵기는 `icons.js`에 필요한 것만 들어간다 |
 | `parts.<부위>.wrapText` | 글자 덩어리가 정확히 하나일 때만 `{ "part": "<부위>", "unless": "<변형>" }`의 부위로 감싼다(바닐라 `badge-text` 스크립트와 같은 규칙. `Badge`는 `count`일 때 제외) |
+| `parts.<부위>.behavior` | 그 부위에 헤드리스 동작을 붙인다. 값은 코어 명세 이름이고 지금은 `overflow`(가로·세로 넘침 표시 `data-overflow-start·end·bottom`) 하나다. 생성 부품이 그 명세의 공급자 안에서 뿌리 부위로 그린다(`Table.Wrap`). 헤드리스 부품에서는 디자인만의 부위(`design`)에만 단다(`DataTable.Wrap`). Vue 는 `as`에 컴포넌트를 주면 동작 없이 그린다 |
 | `parts.<부위>.allowNative` | 변형 이름이 네이티브 속성 이름과 겹쳐도 허용한다(`TextField`의 `size`). 생성 타입이 그 네이티브 속성을 뺀다 |
 | `parts.<부위>.variants` | prop → 값 → 클래스. 값은 타입에서 허용 값으로 막힌다. 값이 숫자 꼴(`"16"`)이면 숫자도 받는다(`<Stack gap={16}>`). 키가 `true` 하나뿐이면 참·거짓 prop이다 |
 | `parts.<부위>.states` | 디자인 CSS가 읽는 상태(문서용). 상태는 prop이 아니라 ARIA·네이티브 속성(`disabled`, `aria-busy`, `aria-current`)을 그대로 넘긴다 |
@@ -90,7 +94,7 @@ node tools/headless/test-partmap.mjs
 - 참·거짓 변형은 키가 `true` 하나뿐이다. 참·거짓과 글자 값을 섞을 수 없다.
 - 상태(`disabled`, `aria-*`)는 변형이 아니라 네이티브 속성이다.
 
-`Table.Wrap`의 넘침 감지(`.cherrie-table-wrap`이 가로로 넘치면 스크립트가 표시를 다는 일)는 행동이라 이 틀의 몫이 아니다. 헤드리스로 옮기는 묶음(E)이 맡는다. 지금은 바닐라 스크립트가 있을 때만 켜진다.
+`Table.Wrap`의 넘침 감지(`.cherrie-table-wrap`이 넘치면 표시를 다는 일)는 `behavior: "overflow"`로 헤드리스 명세 `overflow`가 맡는다(7단계 묶음 E). 바닐라에서는 지금처럼 00-core 의 넘침 감시가 단다.
 
 코어가 없으므로 `vnode`·`iconSlots`는 쓸 수 없고, 코어 부위와의 일관성 검사는 건너뛴다. 클래스 존재 검사와 아이콘 검사는 같다.
 

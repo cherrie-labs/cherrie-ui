@@ -1,0 +1,81 @@
+{
+  "component": "TableOfContents",
+  "headless": "toc",
+  "parts": {
+    "root": {
+      "name": "Root",
+      "class": "cherrie-toc",
+      "tag": "nav",
+      "variants": {
+        "variant": {
+          "sticky": "cherrie-toc--sticky",
+          "fold": "cherrie-toc--fold"
+        }
+      },
+      "states": [
+        "data-folded",
+        "data-open"
+      ],
+      "note": "이름(aria-label·aria-labelledby)이 없으면 헤드리스가 「이 쪽 목차」를 단다. 스크롤 상자가 창이 아니면 data-scroll-target 에 상자 id, 폭으로 접으려면 data-fold 에 px"
+    },
+    "title": {
+      "name": "Title",
+      "class": "cherrie-toc__title",
+      "in": "root"
+    },
+    "toggle": {
+      "name": "Toggle",
+      "class": "cherrie-toc__toggle",
+      "in": "root",
+      "states": [
+        "aria-expanded"
+      ],
+      "note": "접혔을 때만 보이는 단추. 마크업에 없으면 헤드리스가 목록 앞에 만든다"
+    },
+    "toggleLabel": {
+      "vnode": true,
+      "class": "cherrie-toc__toggle-label",
+      "in": "toggle"
+    },
+    "toggleCurrent": {
+      "vnode": true,
+      "class": "cherrie-toc__toggle-current",
+      "in": "toggle"
+    },
+    "list": {
+      "name": "List",
+      "class": "cherrie-toc__list",
+      "tag": "ol",
+      "in": "root"
+    },
+    "link": {
+      "name": "Link",
+      "class": "cherrie-toc__link",
+      "tag": "a",
+      "in": "list",
+      "states": [
+        "aria-current"
+      ]
+    },
+    "sublist": {
+      "vnode": true,
+      "class": "cherrie-toc__list",
+      "in": "list",
+      "note": "build·fromHeadings 가 만든 하위 목록(level 3)"
+    },
+    "target": {
+      "name": "Target",
+      "note": "링크의 href(#id)가 가리키는 절. 목차 밖 본문에 있다"
+    },
+    "scroller": {
+      "name": "Scroller",
+      "note": "data-scroll-target 이 가리키는 스크롤 상자"
+    }
+  },
+  "iconSlots": [
+    {
+      "part": "toggle",
+      "icon": "caret-down"
+    }
+  ]
+}

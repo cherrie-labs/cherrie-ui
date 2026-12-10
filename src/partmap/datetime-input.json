@@ -1,0 +1,96 @@
+{
+  "component": "DateTimeInput",
+  "headless": "datetime-input",
+  "parts": {
+    "root": {
+      "name": "Root",
+      "class": "cherrie-field cherrie-datetime-input"
+    },
+    "label": {
+      "name": "Label",
+      "class": "cherrie-field__label",
+      "in": "root"
+    },
+    "row": {
+      "name": "Row",
+      "class": "cherrie-datetime-input__row",
+      "in": "root",
+      "note": "role=group. 안에 DateInput 과 TimeInput 을 둔다. 오류가 새로 보이면 흔들린다(data-shake)"
+    },
+    "dateHost": {
+      "name": "DateInput",
+      "class": "cherrie-field cherrie-date-input",
+      "in": "row",
+      "note": "안쪽 DateInput 의 뿌리(data-cherrie=\"date-input\")"
+    },
+    "dateField": {
+      "name": "DateField",
+      "class": "cherrie-input",
+      "in": "dateHost",
+      "note": "안쪽 DateInput 의 칸. 꺼짐·읽기 전용을 뿌리에서 받아 건다"
+    },
+    "timeHost": {
+      "name": "TimeInput",
+      "class": "cherrie-field cherrie-time-input",
+      "in": "row",
+      "note": "안쪽 TimeInput 의 뿌리(data-cherrie=\"time-input\")"
+    },
+    "timeField": {
+      "name": "TimeField",
+      "class": "cherrie-input",
+      "in": "timeHost"
+    },
+    "timeClear": {
+      "name": "TimeClear",
+      "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-datetime-input__clear",
+      "in": "timeHost",
+      "states": [
+        "[hidden]"
+      ]
+    },
+    "help": {
+      "name": "Description",
+      "class": "cherrie-field__help",
+      "in": "root"
+    },
+    "tz": {
+      "name": "TimeZone",
+      "class": "cherrie-field__help cherrie-datetime-input__tz",
+      "in": "root",
+      "note": "이 기기의 시간대 한 줄. 안쪽 칸의 aria-describedby 가 가리킨다"
+    },
+    "tz-icon": {
+      "vnode": true,
+      "class": "cherrie-icon--sm",
+      "in": "tz"
+    },
+    "hidden": {
+      "name": "HiddenInput",
+      "in": "root",
+      "note": "헤드리스가 만드는 폼 값 칸(YYYY-MM-DDTHH:MM)"
+    },
+    "error": {
+      "name": "Error",
+      "class": "cherrie-field__error",
+      "in": "root",
+      "states": [
+        "[hidden]"
+      ],
+      "note": "헤드리스가 처음 틀릴 때 만드는 오류 문장 칸(합친 값의 범위·필수)"
+    }
+  },
+  "iconSlots": [
+    {
+      "part": "timeClear",
+      "icon": "x"
+    },
+    {
+      "part": "tz-icon",
+      "icon": "globe-hemisphere-east"
+    },
+    {
+      "part": "error-icon",
+      "icon": "warning-circle"
+    }
+  ]
+}

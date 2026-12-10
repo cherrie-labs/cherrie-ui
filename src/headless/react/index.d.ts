@@ -23,6 +23,8 @@ export interface ProviderProps {
   ids?: Record<string, string>;
   /** 명령형 API 를 받는 ref */
   apiRef?: React.Ref<HeadlessApi | null>;
+  /** 처음 항목({ 부위: 항목[] }). 코어가 목록을 그리는 부위(Upload 의 처음 행)는 마크업에서 읽을 수 없어 여기로 준다. 계약 변경(0.2 7단계 input) */
+  defaultItems?: Record<string, Array<Record<string, unknown>>>;
   "aria-label"?: string;
   [prop: string]: unknown;
 }
@@ -54,7 +56,8 @@ export declare function createComponent(spec: ComponentSpec, opts?: { decorate?:
 
 /**
  * 공유 저장소(서랍 쌓임 등)의 경계. 없으면 문서 하나에 저장소 하나다.
- * idPrefix 는 부위 id 앞에 붙는다. React 루트(섬)를 여럿 띄우면 섬마다 다른 값을 준다(서버 그리기의 identifierPrefix 와 같은 값)
+ * idPrefix 는 부위 id 앞에 붙는다. React 루트(섬)를 여럿 띄우면 섬마다 다른 값을 준다(서버 그리기의 identifierPrefix 와 같은 값).
+ * DOM 을 그리지 않는다. 문서 body 에 만드는 부위(FilterBar 시트)는 CherrieRoot 와 상관없이 document.body 로 포털한다
  */
 export declare function CherrieRoot(props: { children?: React.ReactNode; idPrefix?: string }): React.ReactElement;
 

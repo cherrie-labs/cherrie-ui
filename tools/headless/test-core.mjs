@@ -8,6 +8,8 @@ import { dialog, drawer, menu, combobox } from '../../src/headless/core/index.js
 import { splitHit, particle, filterOptions } from '../../src/headless/core/text.js';
 import { createStack } from '../../src/headless/core/stack.js';
 import { applyBundle, restore } from '../../src/headless/vanilla/apply.js';
+import { popover, tooltip, hoverCard, banner, toast, inlineConfirm, copyButton, bottomSheet, overflowList } from '../../src/headless/core/index.js';
+import { inputCoreTests } from './input/registry.mjs';
 import { navigate, typeahead, startsWithText, listboxNodes } from '../../src/headless/core/listbox.js';
 import { toggleButton } from '../../src/headless/core/toggle-button.js';
 import { toggleGroup } from '../../src/headless/core/toggle-group.js';
@@ -16,8 +18,16 @@ import { toolbar } from '../../src/headless/core/toolbar.js';
 import { contextMenu } from '../../src/headless/core/context-menu.js';
 import { commandPalette } from '../../src/headless/core/command-palette.js';
 import { list, rowList, treeList } from '../../src/headless/core/index.js';
+import { sameValue } from '../../src/headless/core/values.js';
 import { multiSelect } from '../../src/headless/core/multi-select.js';
 import { select } from '../../src/headless/core/select.js';
+import { filterBar } from '../../src/headless/core/filter-bar.js';
+// 7단계 묶음 D(탐색·쪽 틀)
+import { tabs as navTabs, accordion as navAccordion, stepper as navStepper, pagination as navPagination, sidebar as navSidebar, mobileMenu as navMobileMenu, topNav as navTopNav, scrollArea as navScrollArea } from '../../src/headless/core/index.js';
+import { pageItems } from '../../src/headless/core/pagination.js';
+import { appShell as navAppShell, specs as allSpecs } from '../../src/headless/core/index.js';
+import { tableOfContents as navToc } from '../../src/headless/core/index.js';
+import { frame as navFrame } from '../../src/headless/core/index.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 assert.equal(typeof globalThis.document, 'undefined', 'node 에는 document 가 없어야 한다');
@@ -57,11 +67,20 @@ test('코어 파일에 DOM API·React·cherrie- 클래스 문자열이 없다', 
 });
 
 test('연결 층·효과 실행기에 부품 이름 분기와 클래스 읽기가 없다(판정 조건)', () => {
-  for (const dir of ['src/headless/vanilla', 'src/headless/dom']) {
+  // 모든 부품 이름(명세 목록에서 뽑는다. 부품이 늘면 저절로 는다)과 카멜 꼴. 연결 층 React·Vue 도 본다
+  const names = [...new Set(allSpecs.flatMap(sp => [sp.name, sp.name.replace(/-([a-z])/g, (_, c) => c.toUpperCase())]).concat(['listbox']))];
+  assert.ok(names.includes('frame') && names.includes('toc') && names.includes('app-shell'), names.join());
+  const nameRe = new RegExp(`["'\`](${names.join('|')})["'\`]`);
+  // 효과 종류 이름(contract.d.ts 의 Effect type)은 계약의 효과 이름이다. 부품 이름과 같은 글자(select)여도 실행기의 case 는 분기가 아니다
+  const effectTypes = new Set([...fs.readFileSync(path.join(root, 'src/headless/core/contract.d.ts'), 'utf8').matchAll(/\{ type: "([a-z-]+)"/g)].map(m => m[1]));
+  const effectCase = /case "([a-z-]+)":/g;
+  for (const dir of ['src/headless/vanilla', 'src/headless/dom', 'src/headless/react', 'src/headless/vue']) {
     for (const f of fs.readdirSync(path.join(root, dir)).filter(n => n.endsWith('.js'))) {
-      const src = fs.readFileSync(path.join(root, dir, f), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
-      assert.doesNotMatch(src, /["'`](dialog|drawer|menu|combobox|listbox)["'`]/, `${dir}/${f}: 부품 이름 문자열(대문자 태그 이름 DIALOG 비교는 네이티브 요소 검사라 뺀다)`);
-      assert.doesNotMatch(src, /classList\s*\.\s*(contains|add|remove|toggle)|className|getAttribute\(\s*["']class/, `${dir}/${f}: 클래스 읽기·쓰기`);
+      const src = fs.readFileSync(path.join(root, dir, f), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')
+        .replace(effectCase, (m, t) => (effectTypes.has(t) ? 'case EFFECT:' : m));
+      assert.doesNotMatch(src, nameRe, `${dir}/${f}: 부품 이름 문자열(대문자 태그 이름 DIALOG 비교는 네이티브 요소 검사라 뺀다)`);
+      // React·Vue 는 디자인 묶음이 준 클래스를 VNode 의 className 으로 옮기므로 클래스 검사는 바닐라·DOM 에만
+      if (!/react|vue/.test(dir)) assert.doesNotMatch(src, /classList\s*\.\s*(contains|add|remove|toggle)|className|getAttribute\(\s*["']class/, `${dir}/${f}: 클래스 읽기·쓰기`);
     }
   }
 });
@@ -671,6 +690,1526 @@ test('Menu 항목: 역할을 모르는 항목은 menuitem', () => {
   assert.equal(m.props('item', 'x').attrs.role, 'menuitem');
 });
 
+/* ── data 묶음(7단계): 서식, Timestamp, Stat, MetadataList, Timer ── */
+import { timestamp, stat, metadataList, timer, config } from '../../src/headless/core/index.js';
+import { createFormat, clock, bytes, duration, DASH } from '../../src/headless/core/format.js';
+import { clockSource } from '../../src/headless/core/timer.js';
+
+test('서식: 옛 Cherrie.format 과 같은 글자(기준 시각은 넘긴다)', () => {
+  const f = createFormat({ timeZone: 'Asia/Seoul' });
+  const base = new Date('2026-12-10T10:00:00+09:00');
+  assert.equal(f.relative(new Date(base - 30000), base), '방금');
+  assert.equal(f.relative(new Date(base - 3 * 60000), base), '3분 전');
+  assert.equal(f.relative(new Date(+base + 2 * 3600000), base), '2시간 후');
+  assert.equal(f.relative(new Date(base - 27 * 3600000), base), '12월 9일');
+  assert.equal(f.relative(new Date('2025-01-02T10:00:00+09:00'), base), '2025년 1월 2일');
+  assert.equal(f.date('2026-12-10T08:30:00+09:00', 'full'), '2026-12-10 08:30');
+  assert.equal(f.date('2026-12-10T08:30:00+09:00', 'short'), '12-10');
+  assert.equal(f.date('2026-12-10T08:30:00+09:00', 'long'), '2026년 12월 10일');
+  assert.equal(f.date('잘못된 값'), DASH);
+  assert.equal(f.number(1234567.891, { decimals: 1 }), '1,234,567.9');
+  assert.equal(f.percent(0.256, { decimals: 1 }), '25.6%');
+  assert.equal(f.currency(12000), '12,000원');
+  assert.equal(f.compact(3012345, { trim: true }), '301.2만');
+  assert.equal(f.compact(3012345, { locale: 'en', trim: true }), '3M');
+  assert.equal(f.compact(999950, { locale: 'en' }), '1.0M');
+  assert.equal(bytes(1258291), '1.2MB');
+  assert.equal(duration(3900000), '1시간 5분');
+  assert.equal(clock(65), '01:05');
+  assert.equal(clock(65, true), '00:01:05');
+  assert.equal(f.particle('국그릇', '은/는'), '국그릇은');
+});
+
+test('Timestamp: 기준 시각은 요소 data-now → config({ now })(함수도) → 문서 data-cherrie-now 차례다(옛 00-core)', () => {
+  const at = iso => ({ name: 'timestamp', options: { datetime: '2026-12-10T08:00:00+09:00', format: 'relative', ...iso }, ids: {}, items: {} });
+  const text = init => { const m = timestamp.create(init); m.connect(); return m.children('root')[0]; };
+  try {
+    config({ now: () => '2026-12-10T11:00:00+09:00' });
+    assert.equal(text(at({ pageNow: '2026-12-10T09:00:00+09:00' })), '3시간 전', 'config 가 문서 data-cherrie-now 보다 먼저(함수는 불러서)');
+    assert.equal(text(at({ now: '2026-12-10T10:00:00+09:00', pageNow: '2026-12-10T09:00:00+09:00' })), '2시간 전', '요소 data-now 가 config 보다 먼저');
+    config({ now: null });
+    assert.equal(text(at({ pageNow: '2026-12-10T09:00:00+09:00' })), '1시간 전', 'config 를 지우면 문서 data-cherrie-now');
+  } finally { config({ now: null }); }
+});
+
+test('Timestamp: 상대 시각 글자, 60초 타이머, datetime 이 바뀌면 다시 쓰고 data-swap', () => {
+  const now = '2026-12-10T10:00:00+09:00';
+  const m = timestamp.create({ name: 'timestamp', options: { datetime: '2026-12-10T09:57:00+09:00', format: 'relative', now }, ids: {}, items: {} });
+  assert.deepEqual(m.children('root'), [''], '붙기 전(서버 그리기)에는 비어 있다');
+  m.api.refresh();
+  assert.deepEqual(m.children('root'), [''], '붙기 전에는 다시 세지 않는다');
+  m.connect();
+  assert.deepEqual(m.children('root'), ['3분 전']);
+  assert.equal(m.props('root').attrs['data-swap'], false, '처음 세기는 움직이지 않는다');
+  assert.deepEqual(m.takeEffects().map(f => [f.type, f.ms]), [['timer', 60000]]);
+  m.send({ type: '$options', options: { datetime: '2026-12-10T09:50:00+09:00', format: 'relative', now } });
+  assert.deepEqual(m.children('root'), ['10분 전']);
+  assert.equal(m.props('root').attrs['data-swap'], true);
+  const fx = m.takeEffects();
+  assert.equal(fx[0].type, 'exit');
+  m.send(fx[0].then);
+  assert.equal(m.props('root').attrs['data-swap'], false);
+  // 꼴이 relative 가 아니면 다시 세지 않는다(타이머를 끈다)
+  m.send({ type: '$options', options: { datetime: '2026-12-10T09:50:00+09:00', format: 'short', now } });
+  assert.deepEqual(m.children('root'), ['12-10']);
+  assert.ok(m.takeEffects().some(f => f.type === 'cancel-timer'));
+});
+
+test('Stat: 글자를 칸으로 나누고 sr 하나만 읽힌다. set 은 묶음 꼴로 쓰고 튀어 오른다', () => {
+  const m = stat.create({ name: 'stat', options: { text: ' 3,012,345 ', format: 'compact', decimals: null, locale: 'ko' }, ids: {}, items: {} });
+  const kids = m.children('root');
+  assert.equal(kids[0].attrs['data-cherrie-part'], 'sr');
+  assert.deepEqual(kids[0].children, ['301.2만']);
+  assert.equal(kids.length, 1 + '301.2만'.length);
+  assert.ok(kids.slice(1).every(k => k.attrs['aria-hidden'] === 'true' && k.attrs['data-pop'] === false));
+  m.api.set(12345678);
+  const after = m.children('root');
+  assert.deepEqual(after[0].children, ['1,234.6만']);
+  assert.ok(after.slice(1).every(k => k.attrs['data-pop'] === true));
+  assert.notEqual(after[1].key, kids[1].key, '새 칸이라 움직임이 처음부터 돈다');
+  assert.equal(after[3].style['--_i'], '2');
+  // 다시 읽은 글자(text)는 받지 않는다(코어가 쓴 글자다)
+  m.send({ type: '$options', options: { text: '1,234.6만1,234.6만', format: 'compact', decimals: null, locale: 'ko' } });
+  assert.deepEqual(m.children('root')[0].children, ['1,234.6만']);
+  const ex = stat.create({ name: 'stat', options: { text: '1,284', format: 'exact', decimals: null, locale: 'ko' }, ids: {}, items: {} });
+  ex.api.set(5321.5);
+  assert.deepEqual(ex.children('root')[0].children, ['5,322']);
+});
+
+test('Stat: 글자를 모르면 그리지 않고(작성자 자식), 문서에서 읽은 글자·묶음 꼴로 그린다. 꼴이 바뀌면 다시 세고 코어가 쓴 글자는 받지 않는다', () => {
+  // React 의 첫 그림: 문서를 읽기 전이라 글자가 없고 꼴은 기본값
+  const m = stat.create({ name: 'stat', options: { format: 'exact', decimals: null, locale: 'ko' }, ids: {}, items: {} });
+  assert.equal(m.children('root'), undefined, '작성자 자식을 지우지 않는다');
+  m.send({ type: '$options', options: { text: '3,012,345', format: 'compact', decimals: null, locale: 'ko' } });
+  const kids = m.children('root');
+  assert.deepEqual(kids[0].children, ['301.2만'], '묶음의 data-format(compact)을 따른다');
+  assert.ok(kids.slice(1).every(k => k.attrs['data-pop'] === false), '처음 알게 된 글자는 튀지 않는다');
+  // 그린 뒤 다시 읽은 글자(숨긴 칸 + 칸들)는 코어가 쓴 것이다
+  m.send({ type: '$options', options: { text: '301.2만301.2만', format: 'compact', decimals: null, locale: 'ko' } });
+  assert.deepEqual(m.children('root')[0].children, ['301.2만']);
+  // 꼴이 바뀌면 원문에서 다시 센다(exact 는 쓴 글자 그대로)
+  m.send({ type: '$options', options: { text: '301.2만301.2만', format: 'exact', decimals: null, locale: 'ko' } });
+  assert.deepEqual(m.children('root')[0].children, ['3,012,345']);
+  // 작성자가 글자를 바꿨다: 받고 튄다
+  m.send({ type: '$options', options: { text: '4,100,000', format: 'compact', decimals: null, locale: 'ko' } });
+  const changed = m.children('root');
+  assert.deepEqual([changed[0].children[0], changed[1].attrs['data-pop']], ['410만', true]);
+});
+
+test('MetadataList: 복사 성공이면 체크·알림, 1.5초 뒤 되돌림. 단추 이름은 작성자 것 그대로. 실패면 알림만', () => {
+  const m = metadataList.create({ name: 'metadata-list', options: {}, ids: {}, items: { copy: [{ key: 'c1', value: 'ORD-1', label: '주문 번호 복사' }] } });
+  assert.equal(m.props('copy', 'c1').attrs['aria-label'], '주문 번호 복사');
+  assert.equal(m.children('copy', 'c1')[0].attrs['data-icon'], 'copy');
+  fire(m, 'copy', 'click', ev(), info(), 'c1');
+  const [clip] = m.takeEffects();
+  assert.deepEqual([clip.type, clip.text], ['clipboard', 'ORD-1']);
+  m.send(clip.then);
+  const b = m.props('copy', 'c1').attrs;
+  assert.deepEqual([b['aria-label'], b['data-copy-label'], b['data-copied']], ['주문 번호 복사', undefined, true], '이름은 바꾸지 않는다(작성자 ARIA 가 원천)');
+  assert.equal(m.children('copy', 'c1')[0].attrs['data-icon'], 'check');
+  assert.deepEqual(m.children('live'), ['복사했습니다.']);
+  const t = m.takeEffects().find(f => f.type === 'timer');
+  assert.equal(t.ms, 1500);
+  m.send(t.then);
+  assert.equal(m.props('copy', 'c1').attrs['aria-label'], '주문 번호 복사');
+  assert.equal(m.props('copy', 'c1').attrs['data-copied'], false);
+  fire(m, 'copy', 'click', ev(), info(), 'c1');
+  m.send(m.takeEffects().find(f => f.type === 'clipboard').otherwise);
+  assert.equal(m.props('copy', 'c1').attrs['data-copied'], false);
+  assert.match(m.children('live')[0], /직접 복사/);
+  assert.equal(m.props('live').attrs.role, 'status');
+  // 작성자가 이름을 주지 않았으면 기본 이름. 다시 읽어도(값 복사) 같은 값이라 흔들리지 않는다
+  const bare = metadataList.create({ name: 'metadata-list', options: {}, ids: {}, items: { copy: [{ key: 'c', value: 'x', label: null }] } });
+  assert.equal(bare.props('copy', 'c').attrs['aria-label'], '값 복사');
+  bare.send({ type: '$items', part: 'copy', items: [{ key: 'c', value: 'x', label: '값 복사' }] });
+  assert.equal(bare.props('copy', 'c').attrs['aria-label'], '값 복사');
+});
+
+test('Timer: 시작·멈춤·계속·경고·끝. 글자는 시계에서 읽는다. 사건과 aria-pressed·data-pressed·data-status', () => {
+  let t = 1_000_000;
+  const real = clockSource.now;
+  clockSource.now = () => t;
+  try {
+    const items = { display: [{ key: 'd', format: '' }], action: [{ key: 'tg', action: 'toggle' }, { key: 'rs', action: 'restart' }], when: [{ key: 'w1', when: 'running' }, { key: 'w2', when: 'idle paused ended' }] };
+    const m = timer.create({ name: 'timer', options: { mode: 'countdown', duration: 70, warnAt: 60, autostart: false, endLabel: '시간이 끝났습니다' }, ids: {}, items });
+    assert.deepEqual(m.children('display', 'd'), ['01:10']);
+    assert.equal(m.props('root').attrs['data-status'], 'idle');
+    assert.equal(m.props('when', 'w1').attrs.hidden, true);
+    fire(m, 'action', 'click', ev(), info(), 'tg');
+    let fx = m.takeEffects();
+    assert.deepEqual(types(fx), ['timer', 'emit']);
+    assert.equal(fx[1].name, 'cherrie-timer:start');
+    assert.deepEqual([m.props('action', 'tg').attrs['aria-pressed'], m.props('action', 'tg').attrs['data-pressed']], ['true', true]);
+    assert.equal(m.props('action', 'rs').attrs.disabled, true, '다시 보내기는 도는 동안 꺼진다');
+    assert.equal(m.props('when', 'w1').attrs.hidden, false);
+    t += 2000; m.send({ type: 'tick' });
+    assert.deepEqual(m.children('display', 'd'), ['01:08']);
+    fire(m, 'action', 'click', ev(), info(), 'tg');
+    assert.equal(m.props('root').attrs['data-status'], 'paused');
+    t += 5000; m.send({ type: 'tick' });
+    assert.deepEqual(m.children('display', 'd'), ['01:08'], '멈춘 동안은 그대로');
+    fire(m, 'action', 'click', ev(), info(), 'tg');
+    t += 9000; m.send({ type: 'tick' });
+    assert.equal(m.props('root').attrs['data-tone'], 'warning');
+    t += 60000; m.takeEffects(); m.send({ type: 'tick' });
+    fx = m.takeEffects();
+    assert.equal(fx.find(f => f.type === 'emit').name, 'cherrie-timer:end');
+    assert.equal(m.props('root').attrs['data-tone'], 'danger');
+    assert.deepEqual(m.children('live'), ['시간이 끝났습니다']);
+    assert.deepEqual(m.children('display', 'd'), ['00:00']);
+    // 끝난 뒤 시작은 재설정부터
+    fire(m, 'action', 'click', ev(), info(), 'tg');
+    assert.deepEqual(m.takeEffects().filter(f => f.type === 'emit').map(f => f.name), ['cherrie-timer:reset', 'cherrie-timer:start']);
+    // 초 수만 보이는 칸, 시가 있으면 시:분:초
+    const sec = timer.create({ name: 'timer', options: { mode: 'countdown', duration: 10, autostart: true }, ids: {}, items: { display: [{ key: 'd', format: 'seconds' }] } });
+    sec.connect();
+    assert.equal(sec.props('root').attrs['data-status'], 'running', '자동 시작은 붙을 때');
+    assert.deepEqual(sec.children('display', 'd'), ['10']);
+    const long = timer.create({ name: 'timer', options: { mode: 'countdown', duration: 5400 }, ids: {}, items: { display: [{ key: 'd' }] } });
+    assert.deepEqual(long.children('display', 'd'), ['01:30:00']);
+    const sw = timer.create({ name: 'timer', options: { mode: 'stopwatch' }, ids: {}, items: { display: [{ key: 'd' }] } });
+    sw.api.start(); t += 3500; sw.send({ type: 'tick' });
+    assert.deepEqual(sw.children('display', 'd'), ['00:03']);
+    assert.equal(sw.props('root').attrs['data-tone'], null);
+  } finally { clockSource.now = real; }
+});
+
+test('Timer: 같은 초 안의 째깍은 상태를 바꾸지 않고(구독자를 깨우지 않는다) 타이머만 다시 건다. 옵션($options)이 바뀌면 길이를 따른다', () => {
+  let t = 2_000_000;
+  const real = clockSource.now;
+  clockSource.now = () => t;
+  try {
+    const m = timer.create({ name: 'timer', options: { mode: 'countdown', duration: 10 }, ids: {}, items: { display: [{ key: 'd' }] } });
+    m.api.start(); m.takeEffects();
+    const s0 = m.getState();
+    // 같은 초(10 → 남은 9.x 초는 올림 10) 안의 째깍 셋: 상태가 그대로다
+    for (const step of [250, 250, 250]) { t += step; m.send({ type: 'tick' }); }
+    assert.equal(m.getState(), s0, '같은 초 안에서는 같은 상태(React 가 다시 그리지 않는다)');
+    assert.deepEqual(types(m.takeEffects()), ['timer', 'timer', 'timer'], '타이머 효과는 계속 낸다');
+    t += 300; m.send({ type: 'tick' });
+    assert.notEqual(m.getState(), s0, '초가 바뀌면 상태가 바뀐다');
+    assert.deepEqual(m.children('display', 'd'), ['00:09']);
+    // 길이를 바꾼다(React 의 duration prop, 바닐라의 data-duration): 지난 1초는 그대로, 남은 시간을 다시 센다
+    m.send({ type: '$options', options: { mode: 'countdown', duration: 20 } });
+    assert.deepEqual(m.children('display', 'd'), ['00:19']);
+    // 길이보다 이미 많이 지났으면 끝난다
+    m.takeEffects();
+    m.send({ type: '$options', options: { mode: 'countdown', duration: 1 } });
+    assert.equal(m.props('root').attrs['data-status'], 'ended');
+    // React 의 첫 그림: 길이를 모른 채 붙고(자동 시작 못 함), 문서에서 읽은 길이가 오면 그때 자동 시작한다
+    const r = timer.create({ name: 'timer', options: { mode: 'countdown', duration: 0, autostart: true }, ids: {}, items: { display: [{ key: 'd' }] } });
+    r.connect();
+    assert.equal(r.props('root').attrs['data-status'], 'idle');
+    r.send({ type: '$options', options: { mode: 'countdown', duration: 5, autostart: true } });
+    assert.deepEqual([r.props('root').attrs['data-status'], r.children('display', 'd')[0]], ['running', '00:05']);
+    // 자동 시작은 한 번이다: 재설정 뒤 옵션이 다시 와도 저절로 시작하지 않는다
+    r.api.reset();
+    r.send({ type: '$options', options: { mode: 'countdown', duration: 6, autostart: true } });
+    assert.equal(r.props('root').attrs['data-status'], 'idle');
+  } finally { clockSource.now = real; }
+});
+
+/* ── data 묶음(7단계): CodeBlock — 동작만(그리기는 디자인 층) ── */
+import { codeBlock } from '../../src/headless/core/index.js';
+
+test('CodeBlock: 복사는 코드 칸 글자를 1초 안에 쓰고, 되면 data-copied·「복사했습니다」, 안 되면 글자를 고르고 알린다. 1.5초 뒤 되돌림', () => {
+  const m = codeBlock.create({ name: 'code-block', options: {}, ids: {}, items: {} });
+  assert.deepEqual(m.children('copy-label'), ['복사']);
+  assert.deepEqual(m.children('status'), []);
+  fire(m, 'copy', 'click', ev(), info());
+  const [clip] = m.takeEffects();
+  assert.deepEqual([clip.type, clip.from, clip.timeout], ['clipboard', { $part: 'code' }, 1000]);
+  m.send(clip.then);
+  assert.equal(m.props('copy').attrs['data-copied'], true);
+  assert.deepEqual(m.children('copy-label'), ['복사했습니다']);
+  assert.deepEqual(m.children('status'), ['코드를 복사했습니다.']);
+  const t = m.takeEffects().find(f => f.type === 'timer');
+  assert.equal(t.ms, 1500);
+  m.send(t.then);
+  assert.equal(m.props('copy').attrs['data-copied'], false);
+  assert.deepEqual(m.children('status'), []);
+  fire(m, 'copy', 'click', ev(), info());
+  m.send(m.takeEffects()[0].otherwise);
+  const fx = m.takeEffects();
+  assert.deepEqual(fx.find(f => f.type === 'select-text').target, { $part: 'code' });
+  assert.equal(m.props('copy').attrs['data-copied'], false, '못 했으면 표시하지 않는다');
+  assert.deepEqual(m.children('copy-label'), ['선택했습니다']);
+  assert.match(m.children('status')[0], /직접 복사/);
+});
+
+test('CodeBlock: 펼칠 만큼 길 때만 접힌 채 시작하고, 단추가 aria-expanded·글자를 바꾼다', () => {
+  const short = codeBlock.create({ name: 'code-block', options: {}, ids: {}, items: {} });
+  assert.equal(short.props('root').attrs['data-collapsed'], false);
+  const m = codeBlock.create({ name: 'code-block', options: { collapsible: true }, ids: {}, items: {} });
+  assert.equal(m.props('root').attrs['data-collapsed'], true);
+  assert.equal(m.props('expand').attrs['aria-expanded'], 'false');
+  assert.deepEqual(m.children('expand-label'), ['펼치기']);
+  fire(m, 'expand', 'click', ev(), info());
+  assert.equal(m.props('root').attrs['data-collapsed'], false);
+  assert.equal(m.props('expand').attrs['aria-expanded'], 'true');
+  assert.deepEqual(m.children('expand-label'), ['접기']);
+  // 그리기가 뒤늦게 길다고 재면($options) 접힘이 켜진다
+  short.send({ type: '$options', options: { collapsible: true } });
+  assert.equal(short.props('root').attrs['data-collapsed'], true);
+});
+
+/* ── data 묶음(7단계): Composer ── */
+import { composer } from '../../src/headless/core/composer.js';
+
+test('Composer: Enter 는 보내고 Shift+Enter·한글 조합 중(isComposing·keyCode 229)은 보내지 않는다. 막히지 않으면 칸을 비운다', () => {
+  const m = composer.create({ name: 'composer', options: { value: '' }, ids: {}, items: {} });
+  assert.equal(m.props('send').attrs.disabled, true, '빈 칸이면 보내기 단추가 꺼진다');
+  fire(m, 'input', 'input', ev(), { ...info(), value: '  안녕  ' });
+  assert.equal(m.props('send').attrs.disabled, false);
+  m.takeEffects();
+  for (const k of [{ key: 'Enter', shiftKey: true }, { key: 'Enter', isComposing: true }, { key: 'Enter', keyCode: 229 }]) {
+    fire(m, 'input', 'keydown', ev(k), info());
+    assert.deepEqual(m.takeEffects(), [], JSON.stringify(k));
+  }
+  fire(m, 'input', 'keydown', ev({ key: 'Enter' }), info());
+  const [e] = m.takeEffects();
+  assert.deepEqual([e.type, e.name, e.detail, e.cancelable], ['emit', 'cherrie-composer:send', { text: '안녕' }, true]);
+  assert.equal(m.props('input').attrs.value, '  안녕  ', '막힐 수 있으니 답을 받기 전에는 지우지 않는다');
+  m.send(e.then);
+  assert.equal(m.props('input').attrs.value, '');
+});
+
+test('Composer: 흘러나오는 중이면 data-status=streaming·보내기 꺼짐·보내지 않음. aria-disabled 도 막는다. 멈추기는 stop 을 낸다', () => {
+  const m = composer.create({ name: 'composer', options: { value: '글' }, ids: {}, items: {} });
+  m.api.setStreaming(true);
+  assert.equal(m.props('root').attrs['data-status'], 'streaming');
+  assert.equal(m.props('send').attrs.disabled, true);
+  m.takeEffects();
+  fire(m, 'root', 'submit', ev(), info());
+  assert.deepEqual(m.takeEffects(), []);
+  fire(m, 'stop', 'click', ev(), info());
+  assert.equal(m.takeEffects()[0].name, 'cherrie-composer:stop');
+  m.api.setStreaming(false);
+  m.send({ type: '$options', options: { value: '글', disabled: 'true' } });
+  fire(m, 'root', 'submit', ev(), info());
+  assert.deepEqual(m.takeEffects(), []);
+});
+
+/* ── data 묶음(7단계): Chat·ChatPanel ── */
+test('Composer: 흘러나오기가 시작되면 보내기 단추가 꺼지고, 글을 치면 다시 켜진다. 보내기 자체는 흘러나오는 동안 막힌다', () => {
+  const m = composer.create({ name: 'composer', options: {}, ids: {}, items: {} });
+  m.send({ type: 'input', value: '다음 질문' });
+  m.api.setStreaming(true);
+  assert.equal(m.props('send').attrs.disabled, true, '시작하면 끈다');
+  m.send({ type: 'input', value: '다음 질문!' });
+  assert.equal(m.props('send').attrs.disabled, false, '치면 다시 켠다(옛 동작)');
+  m.takeEffects();
+  m.send({ type: 'submit' });
+  assert.deepEqual(m.takeEffects().filter(f => f.type === 'emit'), [], '흘러나오는 동안은 보내지 않는다');
+  m.send({ type: '$options', options: { streaming: false } });
+  m.send({ type: '$options', options: { streaming: true } });
+  assert.equal(m.props('send').attrs.disabled, true, 'React prop 으로 다시 시작해도 끈다');
+  m.api.setStreaming(false);
+  assert.equal(m.props('send').attrs.disabled, false);
+});
+
+import { chat, chatPanel } from '../../src/headless/core/index.js';
+
+test('Chat: 바닥을 보고 있으면 새 메시지를 따라가고, 위를 보고 있으면 「새 메시지」 단추만. 단추는 끝으로 부드럽게', () => {
+  const m = chat.create({ name: 'chat', options: {}, ids: {}, items: {} });
+  m.send({ type: 'connect' });
+  assert.deepEqual(types(m.takeEffects()), ['observe-overflow', 'scroll-end']);
+  const at = (top, reason) => ({ type: 'metrics', reason, scrollTop: top, scrollHeight: 1000, clientHeight: 400 });
+  assert.equal(m.props('jump').attrs.hidden, true);
+  m.send(at(600, 'content'));
+  assert.deepEqual(types(m.takeEffects()), ['scroll-end'], '바닥이면 따라간다');
+  m.send(at(100, 'scroll'));
+  m.send(at(100, 'content'));
+  assert.deepEqual(m.takeEffects(), [], '위를 보고 있으면 넘기지 않는다');
+  assert.equal(m.props('jump').attrs.hidden, false);
+  fire(m, 'jump', 'click', ev(), info());
+  assert.equal(m.takeEffects()[0].smooth, true);
+  assert.equal(m.props('jump').attrs.hidden, true);
+  m.send(at(560, 'scroll'));
+  m.send(at(560, 'content'));
+  assert.deepEqual(types(m.takeEffects()), ['scroll-end'], '바닥에서 48px 안이면 바닥이다');
+});
+
+test('Chat: 메시지 단추는 품은 메시지를 넘기고, 복사는 글 칸을 복사한 뒤 1.5초 동안 data-copied·check·알림. 이름은 바꾸지 않는다', () => {
+  const m = chat.create({ name: 'chat', options: {}, ids: {}, items: { cite: [{ key: 'c', cite: 'req:1' }], copy: [{ key: 'k', label: '답 복사' }] } });
+  fire(m, 'cite', 'click', ev(), info(), 'c');
+  const [cite] = m.takeEffects();
+  assert.deepEqual([cite.name, cite.detail.cite, cite.detail.message], ['cherrie-chat:cite', 'req:1', { $part: 'cite', key: 'c', closest: 'message' }]);
+  fire(m, 'copy', 'click', ev(), info(), 'k');
+  const [clip, emit] = m.takeEffects();
+  assert.deepEqual(clip.from, { $part: 'copy', key: 'k', closest: 'message', inner: 'text' });
+  assert.equal(emit.detail.text.text, true);
+  m.send(clip.then);
+  assert.equal(m.props('copy', 'k').attrs['aria-label'], '답 복사', '이름은 작성자 것 그대로');
+  assert.equal(m.props('copy', 'k').attrs['data-copied'], true);
+  assert.equal(m.children('copy', 'k')[0].attrs['data-icon'], 'check');
+  assert.deepEqual(m.children('live'), ['복사했습니다.']);
+  m.send(m.takeEffects().find(f => f.type === 'timer').then);
+  assert.equal(m.props('copy', 'k').attrs['data-copied'], false);
+  assert.deepEqual(m.children('live'), []);
+});
+
+test('Chat: 알림 칸(live)은 복사 단추가 있을 때만 만들고, 첫 복사 전에 미리 둔다', () => {
+  const bare = chat.create({ name: 'chat', options: {}, ids: {}, items: {} });
+  assert.equal(bare.props('live'), null, '복사 단추가 없으면 알릴 것이 없어 만들지 않는다(옛 스크립트도 복사 전에는 없었다)');
+  const withCopy = chat.create({ name: 'chat', options: {}, ids: {}, items: { copy: [{ key: 'k', label: '답 복사' }] } });
+  assert.equal(withCopy.props('live').attrs.role, 'status', '복사 단추가 있으면 복사 전에도 둔다');
+  bare.send({ type: '$items', part: 'copy', items: [{ key: 'n', label: '새 답 복사' }] });
+  assert.equal(bare.props('live').attrs.role, 'status', '복사 단추가 생기면 그때 만든다');
+});
+
+test('ChatPanel: 열면 쓰는 칸 초점·목록 끝·open, 닫으면 나가는 움직임 뒤 숨고 여는 단추로 초점·close. Esc 는 창에서 받는다', () => {
+  const m = chatPanel.create({ name: 'chat-panel', options: { hidden: true }, ids: {}, items: { suggest: [{ key: 's', value: '', label: '이번 주 할 일은?' }] } });
+  assert.equal(m.props('root').attrs.hidden, true);
+  fire(m, 'launcher', 'click', ev(), info(), 'l');
+  const opened = m.takeEffects();
+  assert.deepEqual(types(opened), ['remember-focus', 'focus-initial', 'scroll-end', 'emit']);
+  assert.equal(opened[0].id, 'opener');
+  assert.equal(m.props('launcher', 'l').attrs['aria-expanded'], 'true');
+  const esc = fire(m, 'root', 'keydown', ev({ key: 'Escape' }), info());
+  assert.equal(esc.prevented, true);
+  const fx = m.takeEffects();
+  assert.deepEqual(types(fx), ['exit', 'restore-focus', 'emit']);
+  assert.deepEqual([fx[1].id, fx[1].prefer], ['opener', { $part: 'launcher' }], '여는 단추가 먼저, 없으면 열 때 기억한 요소');
+  assert.equal(m.props('root').attrs['data-closing'], true);
+  m.send(fx[0].then);
+  assert.equal(m.props('root').attrs.hidden, true);
+  fire(m, 'suggest', 'click', ev(), info(), 's');
+  const [fill, focus, submit] = m.takeEffects();
+  assert.deepEqual([fill.type, fill.value, focus.type, focus.target.$part, submit.type], ['fill', '이번 주 할 일은?', 'focus', 'input', 'request-submit']);
+});
+
+test('ChatPanel: 열림의 원천은 창의 hidden 이다. 앱이 숨기면($options) 효과 없이 닫힘으로, 그 뒤 여는 단추는 연다', () => {
+  const m = chatPanel.create({ name: 'chat-panel', options: { hidden: false }, ids: {}, items: {} });
+  assert.equal(m.props('launcher', 'l').attrs['aria-expanded'], 'true');
+  m.send({ type: '$options', options: { hidden: true } });
+  assert.deepEqual(m.takeEffects(), [], '앱이 숨긴 것은 알림·초점 없이 맞춘다');
+  assert.equal(m.props('root').attrs.hidden, true, '다시 그려도 숨김을 되돌리지 않는다');
+  assert.equal(m.props('launcher', 'l').attrs['aria-expanded'], 'false');
+  fire(m, 'launcher', 'click', ev(), info(), 'l');
+  assert.deepEqual(types(m.takeEffects()), ['remember-focus', 'focus-initial', 'scroll-end', 'emit'], '닫기가 아니라 열기');
+  // 닫는 중(hidden 이 아직 없다)의 읽기는 사실이 아니다
+  fire(m, 'root', 'keydown', ev({ key: 'Escape' }), info());
+  m.takeEffects();
+  m.send({ type: '$options', options: { hidden: false } });
+  assert.equal(m.props('root').attrs['data-closing'], true, '닫는 중에 다시 열리지 않는다');
+  // 앱이 보였다: 열림으로 맞춘다
+  const m2 = chatPanel.create({ name: 'chat-panel', options: { hidden: true }, ids: {}, items: {} });
+  m2.send({ type: '$options', options: { hidden: false } });
+  assert.deepEqual([m2.takeEffects().length, m2.props('root').attrs.hidden, m2.props('launcher', 'l').attrs['aria-expanded']], [0, false, 'true']);
+});
+
+/* ── data 묶음(7단계): Chart ── */
+import { chart } from '../../src/headless/core/index.js';
+
+test('Chart: 범례는 계열을 켜고 끄고(aria-pressed·data-pressed), 마지막 하나는 막고, Shift 는 그것만 남기거나 모두 켠다', () => {
+  const legend = [{ key: 'a', series: 'sub' }, { key: 'b', series: 'ads' }, { key: 'c', series: 'fee' }];
+  const m = chart.create({ name: 'chart', options: { count: '12', drawn: 'x1' }, ids: {}, items: { 'legend-item': legend } });
+  const st = k => { const a = m.props('legend-item', k).attrs; return `${a['aria-pressed']}${a['data-pressed'] ? '+' : '-'}${a['aria-disabled'] ? '!' : ''}`; };
+  assert.deepEqual(['a', 'b', 'c'].map(st), ['true+', 'true+', 'true+']);
+  fire(m, 'legend-item', 'click', ev(), info(), 'b');
+  assert.deepEqual(m.takeEffects().map(f => [f.name, f.detail.hidden]), [['cherrie-chart:series', ['ads']]]);
+  fire(m, 'legend-item', 'click', ev(), info(), 'c');
+  m.takeEffects();
+  assert.deepEqual(['a', 'b', 'c'].map(st), ['true+!', 'false-', 'false-'], '남은 하나는 막힌다');
+  fire(m, 'legend-item', 'click', ev(), info(), 'a');
+  assert.deepEqual(m.takeEffects(), [], '마지막 하나는 끄지 않는다');
+  fire(m, 'legend-item', 'click', ev({ shiftKey: true }), info(), 'c');
+  assert.deepEqual(m.takeEffects()[0].detail.hidden, ['sub', 'ads'], 'Shift: 그것만 남긴다');
+  fire(m, 'legend-item', 'click', ev({ shiftKey: true }), info(), 'c');
+  assert.deepEqual(m.takeEffects()[0].detail.hidden, [], '그것만 남은 계열을 Shift 로 누르면 모두 켠다');
+  fire(m, 'legend-item', 'click', ev(), info(), 'b');
+  m.send({ type: '$options', options: { count: '12', drawn: 'x2' } });
+  assert.equal(st('b'), 'true+', '다시 그리면 처음 상태');
+});
+
+test('Chart: 그림 칸 키로 값을 훑고(처음이면 끝·처음부터), Esc·초점 떠남은 풀고, 가리킨 점에서 이어 간다. 점이 없으면 키를 받지 않는다', () => {
+  const m = chart.create({ name: 'chart', options: { count: '5', drawn: 'x' }, ids: {}, items: {} });
+  const key = k => { const e = fire(m, 'plot', 'keydown', ev({ key: k }), info()); const fx = m.takeEffects(); return [e.prevented, fx.map(f => `${f.detail.index}${f.detail.key ? 'k' : ''}`).join()]; };
+  assert.deepEqual(key('ArrowLeft'), [true, '4k'], '처음 ← 는 끝');
+  assert.deepEqual(key('Home'), [true, '0k']);
+  assert.deepEqual(key('ArrowUp'), [true, '0k'], '처음보다 앞으로는 가지 않고 다시 알린다');
+  assert.deepEqual(key('Escape'), [true, '-1k']);
+  assert.deepEqual(key('Escape'), [false, ''], '풀린 뒤 Esc 는 넘긴다');
+  assert.deepEqual(key('Tab'), [false, '']);
+  m.api.point(2);
+  assert.equal(m.takeEffects()[0].detail.index, 2);
+  m.api.point(2);
+  assert.deepEqual(m.takeEffects(), [], '같은 점을 다시 가리키면 알리지 않는다');
+  assert.deepEqual(key('ArrowRight'), [true, '3k'], '가리킨 점에서 이어 간다');
+  fire(m, 'plot', 'focusout', ev(), info());
+  assert.equal(m.takeEffects()[0].detail.index, -1);
+  m.send({ type: '$options', options: { count: '0', drawn: 'x' } });
+  assert.deepEqual(key('ArrowRight'), [false, ''], '훑기를 끈 차트(점 0개)는 키를 받지 않는다');
+});
+
+/* ── data 묶음(7단계): Mermaid ── */
+import { mermaid } from '../../src/headless/core/index.js';
+
+test('Mermaid: 탭과 탭 목록 키로 보기를 바꾸고(키면 그 탭에 초점), 확대는 25%~300% 에서 막히고, 맞추기는 그리기에 맡기고 그 배율을 읽는다', () => {
+  const m = mermaid.create({ name: 'mermaid', options: { view: 'diagram', zoom: '1' }, ids: {}, items: { tab: [{ key: 'd', view: 'diagram' }, { key: 's', view: 'source' }] } });
+  assert.deepEqual([m.props('tab', 'd').attrs['aria-selected'], m.props('tab', 's').attrs.tabIndex], ['true', -1]);
+  fire(m, 'tab', 'click', ev(), info(), 's');
+  assert.deepEqual(m.takeEffects().map(f => [f.name, f.detail.view]), [['cherrie-mermaid:view', 'source']]);
+  assert.equal(m.props('root').attrs['data-view'], 'source');
+  const k = fire(m, 'tablist', 'keydown', ev({ key: 'Home' }), info());
+  assert.equal(k.prevented, true);
+  assert.deepEqual(types(m.takeEffects()), ['focus', 'emit'], '키로 옮기면 그 탭에 초점');
+  for (let i = 0; i < 10; i++) fire(m, 'viewport', 'keydown', ev({ key: '=' }), info());
+  assert.deepEqual([m.children('zoom-label')[0], m.props('zoom-in').attrs.disabled, m.props('root').attrs['data-zoom']], ['300%', true, '3']);
+  m.takeEffects();
+  fire(m, 'viewport', 'keydown', ev({ key: '0' }), info());
+  assert.deepEqual(m.takeEffects().map(f => f.name), ['cherrie-mermaid:fit']);
+  m.send({ type: '$options', options: { view: 'diagram', zoom: '0.73' } });
+  assert.deepEqual([m.children('zoom-label')[0], m.props('zoom-in').attrs.disabled], ['73%', false], '그리기가 맞춘 배율을 읽는다');
+  for (let i = 0; i < 5; i++) fire(m, 'zoom-out', 'click', ev(), info());
+  assert.deepEqual([m.children('zoom-label')[0], m.props('zoom-out').attrs.disabled], ['25%', true]);
+});
+
+test('Mermaid: 원문 칸 글자를 복사하면 1.5초 동안 check·알림, 못 하면 원문 탭으로 바꾸고 골라 두되 check 는 띄우지 않는다', () => {
+  const m = mermaid.create({ name: 'mermaid', options: {}, ids: {}, items: { tab: [{ key: 'd', view: 'diagram' }, { key: 's', view: 'source' }] } });
+  fire(m, 'copy', 'click', ev(), info());
+  const [clip] = m.takeEffects();
+  assert.deepEqual([clip.type, clip.from, clip.timeout], ['clipboard', { $part: 'source' }, 1000]);
+  m.send(clip.otherwise);
+  const fx = m.takeEffects();
+  assert.deepEqual(types(fx), ['emit', 'select-text', 'timer']);
+  assert.deepEqual([m.props('root').attrs['data-view'], m.children('copy')[0].attrs['data-icon'], m.children('status')[0]], ['source', 'copy', '복사하지 못했습니다. 선택된 원문을 직접 복사해 주세요.']);
+  m.send(fx[2].then);
+  assert.deepEqual(m.children('status'), []);
+  m.send(clip.then);
+  assert.deepEqual([m.children('copy')[0].attrs['data-icon'], m.children('status')[0]], ['check', '원문을 복사했습니다.']);
+});
+
+import { overflow, codeBlock as codeBlockSpec } from '../../src/headless/core/index.js';
+import { overflowFlags } from '../../src/headless/core/overflow.js';
+test('Overflow: 8px 넘게 넘칠 때만 앞·뒤·아래 표시, 오른쪽에서 왼쪽 문서의 음수 scrollLeft 도 읽는다', () => {
+  const M = (o) => ({ scrollTop: 0, scrollLeft: 0, scrollWidth: 200, scrollHeight: 100, clientWidth: 200, clientHeight: 100, ...o });
+  assert.deepEqual(overflowFlags(M({ scrollWidth: 208 })), { start: false, end: false, bottom: false }, '8px 은 넘침이 아니다');
+  assert.deepEqual(overflowFlags(M({ scrollWidth: 400 })), { start: false, end: true, bottom: false });
+  assert.deepEqual(overflowFlags(M({ scrollWidth: 400, scrollLeft: 100 })), { start: true, end: true, bottom: false });
+  assert.deepEqual(overflowFlags(M({ scrollWidth: 400, scrollLeft: 200 })), { start: true, end: false, bottom: false });
+  assert.deepEqual(overflowFlags(M({ scrollWidth: 400, scrollLeft: -200 })), { start: true, end: false, bottom: false }, 'RTL');
+  assert.deepEqual(overflowFlags(M({ scrollHeight: 300 })), { start: false, end: false, bottom: true });
+  assert.deepEqual(overflowFlags(M({ scrollHeight: 300, scrollTop: 200 })).bottom, false);
+  const m = overflow.create({ name: 'overflow', options: {}, ids: {}, items: {} });
+  const off = m.connect();
+  const [watch] = m.takeEffects();
+  assert.deepEqual([watch.type, watch.then, watch.content, watch.children], ['observe-overflow', 'metrics', true, true]);
+  assert.deepEqual(Object.keys(m.props('root').attrs).filter(k => m.props('root').attrs[k] !== undefined && m.props('root').attrs[k] !== false), ['data-overflow-headless'], '처음엔 넘침 표시가 없다(헤드리스 명세가 맡는다는 표시만)');
+  m.send({ type: 'metrics', ...M({ scrollWidth: 400, scrollLeft: 100 }) });
+  const a = m.props('root').attrs;
+  assert.deepEqual([a['data-overflow-start'], a['data-overflow-end'], a['data-overflow-bottom']].map(v => v !== undefined && v !== false), [true, true, false]);
+  off();
+});
+
+test('CodeBlock: 코드 칸이 넘치면 넘침 표시를 단다(옛 00-core 넘침 감시를 옮김)', () => {
+  const m = codeBlockSpec.create({ name: 'code-block', options: {}, ids: {}, items: {} });
+  m.connect();
+  const fx = m.takeEffects();
+  assert.deepEqual(fx.map(f => [f.type, f.target && f.target.$part]), [['observe-overflow', 'code']]);
+  m.send({ type: 'code-metrics', scrollTop: 0, scrollLeft: 0, scrollWidth: 900, scrollHeight: 100, clientWidth: 300, clientHeight: 100 });
+  const a = m.props('code').attrs;
+  assert.deepEqual([a['data-overflow-start'], a['data-overflow-end']].map(v => v !== undefined && v !== false), [false, true]);
+});
+
+/* ── 7단계: DataTable ── */
+import { datatable as dtSpec } from '../../src/headless/core/index.js';
+import { intern as dtIntern } from '../../src/headless/core/datatable.js';
+const dtRows = n => Array.from({ length: n }, (_, i) => ({ key: `r${i + 1}`, cells: {
+  name: { text: `이름${String.fromCharCode(0xAC00 + ((i * 7) % 11))}`, value: `이름${String.fromCharCode(0xAC00 + ((i * 7) % 11))}` },
+  role: { text: i % 3 === 0 ? '관리자' : '편집자', value: i % 3 === 0 ? '관리자' : '편집자' },
+  n: { text: String((i * 5) % 9), value: i === 2 ? '' : String((i * 5) % 9) }
+} }));
+const dtItems = () => ({
+  head: [{ key: 'h1', col: 'name', type: 'text', label: '이름', dir: 'none' }, { key: 'h2', col: 'n', type: 'number', label: '수', dir: 'none' }],
+  sort: [{ key: 's1', col: 'name' }, { key: 's2', col: 'n' }],
+  filter: [{ key: 'f1', col: 'role', value: '관리자', pressed: false }],
+  page: [{ key: 'p1', pg: '2' }, { key: 'p2', pg: 'next' }],
+  action: [{ key: 'a1', action: 'export' }]
+});
+/** 표 하나: 자료를 넣고 첫 뷰까지 받는다 */
+const dtMake = (options = {}, n = 12) => {
+  const m = dtSpec.create({ name: 'datatable', options: { pageSize: 5, ...options }, ids: {}, items: dtItems() });
+  m.connect();
+  m.takeEffects();
+  m.send({ type: 'rows', rows: dtRows(n) });
+  m.takeEffects();
+  return m;
+};
+const views = fx => fx.filter(f => f.name === 'cherrie-datatable:view').map(f => f.detail);
+const said = fx => fx.filter(f => f.type === 'timer' && f.id === 'live').map(f => f.then.text);
+const rowItems = keys => keys.map((k, i) => ({ key: `k${i}`, row: k, href: '', open: true }));
+
+test('DataTable: 연결하면 ready:false 뷰를 내고, 자료를 받으면 그 쪽의 행 차례를 낸다', () => {
+  const m = dtSpec.create({ name: 'datatable', options: { pageSize: 5 }, ids: {}, items: dtItems() });
+  m.connect();
+  assert.deepEqual(views(m.takeEffects()).map(v => [v.ready, v.reason]), [[false, 'connect']]);
+  m.send({ type: 'rows', rows: dtRows(12) });
+  const [v] = views(m.takeEffects());
+  assert.deepEqual([v.ready, v.keys, v.total, v.pages, v.page, v.from, v.to], [true, ['r1', 'r2', 'r3', 'r4', 'r5'], 12, 3, 1, 0, 5]);
+  assert.equal(m.props('select-all').attrs.disabled, false);
+  assert.equal(m.props('root').attrs['data-bulk'], undefined, '처음 고르기 전에는 data-bulk 를 달지 않는다(옛 스크립트)');
+});
+
+test('DataTable: 정렬은 오름 → 내림 → 해제로 돌고, 숫자 열은 숫자로·빈 값은 뒤로, 같은 값은 원래 차례. aria-sort 와 알림', () => {
+  const m = dtMake();
+  fire(m, 'sort', 'click', ev(), info(), 's2');
+  let fx = m.takeEffects();
+  const asc = views(fx)[0].order;
+  assert.equal(asc[asc.length - 1], 'r3', '빈 값(NaN)은 맨 뒤');
+  const nums = asc.slice(0, -1).map(k => (Number(k.slice(1)) - 1) * 5 % 9);
+  assert.deepEqual(nums, [...nums].sort((a, b) => a - b));
+  assert.deepEqual(said(fx), ['수 오름차순 정렬']);
+  assert.equal(m.props('head', 'h2').attrs['aria-sort'], 'ascending');
+  assert.equal(m.props('head', 'h1').attrs['aria-sort'], 'none');
+  fire(m, 'sort', 'click', ev(), info(), 's2');
+  fx = m.takeEffects();
+  assert.equal(views(fx)[0].order.at(-1), 'r3', '내림차순에서도 빈 값은 뒤');
+  assert.deepEqual(said(fx), ['수 내림차순 정렬']);
+  fire(m, 'sort', 'click', ev(), info(), 's2');
+  fx = m.takeEffects();
+  assert.deepEqual(views(fx)[0].order, dtRows(12).map(r => r.key), '해제하면 원래 차례');
+  assert.deepEqual(said(fx), ['수 정렬 해제']);
+  // 알림은 비웠다가 30ms 뒤에 적는다
+  assert.deepEqual(fx.filter(f => f.type === 'announce').map(f => f.text), ['']);
+});
+
+test('DataTable: 검색은 150ms 뒤(Enter 는 바로), 숨긴 열은 찾지 않는다. 거르기는 aria-pressed 와 건수 알림', () => {
+  const m = dtMake();
+  fire(m, 'search', 'input', ev(), info({ value: '관리' }));
+  let fx = m.takeEffects();
+  assert.deepEqual(fx.filter(f => f.type === 'timer').map(f => [f.id, f.ms]), [['search', 150]]);
+  assert.equal(views(fx).length, 0, '기다리는 동안은 그대로');
+  m.send({ type: 'search-apply' });
+  fx = m.takeEffects();
+  assert.deepEqual(views(fx)[0].order, ['r1', 'r4', 'r7', 'r10']);
+  assert.deepEqual(said(fx), ['검색 결과 4건']);
+  m.send({ type: 'hidden', cols: ['role'] });
+  assert.deepEqual(views(m.takeEffects())[0].total, 0, '숨긴 열의 글자는 찾지 않는다');
+  m.send({ type: 'hidden', cols: [] });
+  fire(m, 'search', 'input', ev(), info({ value: '' }));
+  fire(m, 'search', 'keydown', ev({ key: 'Enter' }));
+  fx = m.takeEffects();
+  assert.equal(types(fx).filter(t => t === 'cancel-timer').length, 1);
+  assert.deepEqual(said(fx), ['검색을 지웠습니다']);
+  fire(m, 'filter', 'click', ev(), info(), 'f1');
+  fx = m.takeEffects();
+  assert.equal(m.props('filter', 'f1').attrs['aria-pressed'], 'true');
+  assert.deepEqual(said(fx), ['필터 적용, 4건']);
+});
+
+test('DataTable: 행 고르기·이 쪽 전체 고르기(일부면 indeterminate), 일괄 막대와 도구 막대 inert, 선택 수, 선택 해제는 검색 칸으로 초점', () => {
+  const m = dtMake();
+  m.send({ type: '$items', part: 'select', items: [{ key: 'c1', row: 'r1' }, { key: 'c2', row: 'r2' }] });
+  fire(m, 'select', 'input', ev(), info(), 'c1');
+  let fx = m.takeEffects();
+  assert.deepEqual(fx.filter(f => f.name === 'cherrie-datatable:select').map(f => f.detail.keys), [['r1']]);
+  assert.deepEqual(said(fx), ['12건 중 1개 선택됨']);
+  assert.deepEqual([m.props('select-all').attrs.checked, m.props('select-all').attrs.indeterminate], [false, true]);
+  assert.deepEqual([m.props('root').attrs['data-bulk'], m.props('toolbar').attrs.inert, m.props('bulk').attrs.inert], ['true', true, false]);
+  assert.deepEqual(m.children('count'), ['1']);
+  assert.equal(m.props('select', 'c1').attrs.checked, true);
+  fire(m, 'select-all', 'input');
+  m.takeEffects();
+  assert.deepEqual(m.api.getSelection(), ['r1', 'r2', 'r3', 'r4', 'r5']);
+  assert.deepEqual([m.props('select-all').attrs.checked, m.props('select-all').attrs.indeterminate], [true, false]);
+  fire(m, 'action', 'click', ev(), info(), 'a1');
+  assert.deepEqual(m.takeEffects().map(f => [f.name, f.detail.action, f.detail.keys.length]), [['cherrie-datatable:bulk', 'export', 5]]);
+  fire(m, 'clear', 'click');
+  fx = m.takeEffects();
+  assert.deepEqual(said(fx), ['선택을 해제했습니다']);
+  assert.deepEqual(fx.filter(f => f.type === 'focus').map(f => f.target.$part), ['search']);
+  assert.equal(m.props('root').attrs['data-bulk'], 'false', '한 번 고른 뒤로는 false 를 단다');
+  m.api.clearSelection();
+  assert.deepEqual(m.takeEffects(), [], '고른 것이 없으면 아무것도 하지 않는다');
+});
+
+test('DataTable: 펼치기는 aria-expanded 와 expand 뷰, 쪽 넘김은 page 뷰와 「N쪽」, 쪽당 개수는 1쪽으로', () => {
+  const m = dtMake();
+  m.send({ type: '$items', part: 'expand', items: [{ key: 'e1', row: 'r1' }] });
+  fire(m, 'expand', 'click', ev(), info(), 'e1');
+  let fx = m.takeEffects();
+  assert.deepEqual(views(fx).map(v => [v.reason, v.expanded]), [['expand', ['r1']]]);
+  assert.equal(m.props('expand', 'e1').attrs['aria-expanded'], 'true');
+  fire(m, 'page', 'click', ev(), info(), 'p1');
+  fx = m.takeEffects();
+  assert.deepEqual(views(fx).map(v => [v.reason, v.page, v.keys[0]]), [['page', 2, 'r6']]);
+  assert.deepEqual(said(fx), ['2쪽']);
+  fire(m, 'page', 'click', ev(), info(), 'p2');
+  fire(m, 'page', 'click', ev(), info(), 'p2');
+  assert.deepEqual(views(m.takeEffects()).map(v => v.page), [3], '마지막 쪽 뒤로는 가지 않는다');
+  fire(m, 'size', 'input', ev(), info({ value: '20' }));
+  fx = m.takeEffects();
+  assert.deepEqual(views(fx).map(v => [v.page, v.size, v.pages]), [[1, 20, 1]]);
+  assert.deepEqual(said(fx), ['쪽당 20개']);
+  assert.equal(m.props('size').attrs.value, '20');
+});
+
+test('DataTable: 행 키보드(roving tabindex, ↑↓ Home End, 보조 키는 무시), Enter·누르기는 연다(조작 요소 안은 아님), 열면 data-href 로 간다', () => {
+  const m = dtMake({ rowOpen: true });
+  m.send({ type: '$items', part: 'row', items: [...rowItems(['r1', 'r2', 'r3']), { key: 'k9', row: 'r9', href: '/u/9', open: false }] });
+  // 그린 행을 다시 읽으면 열 폭 잠그기를 잰다(앱이 그리는 쪽을 위해)
+  assert.deepEqual(m.takeEffects().map(f => f.type), ['measure']);
+  assert.deepEqual(['k0', 'k1', 'k2'].map(k => m.props('row', k).attrs.tabindex), [0, -1, -1]);
+  let e = fire(m, 'row', 'keydown', ev({ key: 'ArrowDown' }), info({ self: true }), 'k0');
+  assert.equal(e.prevented, true);
+  assert.deepEqual(m.takeEffects().map(f => [f.type, f.target.key]), [['focus', 'k1']]);
+  assert.deepEqual(['k0', 'k1'].map(k => m.props('row', k).attrs.tabindex), [-1, 0]);
+  e = fire(m, 'row', 'keydown', ev({ key: 'ArrowDown', shiftKey: true }), info({ self: true }), 'k1');
+  assert.equal(e.prevented, false, 'Shift 를 누른 채면 옮기지 않는다');
+  e = fire(m, 'row', 'keydown', ev({ key: 'End' }), info({ self: false }), 'k1');
+  assert.equal(e.prevented, false, '행 안의 단추에서 누른 키는 받지 않는다');
+  fire(m, 'row', 'keydown', ev({ key: 'End' }), info({ self: true }), 'k1');
+  assert.deepEqual(m.takeEffects().map(f => f.target.key), ['k9']);
+  fire(m, 'row', 'click', ev(), info({ interactive: true }), 'k0');
+  assert.deepEqual(m.takeEffects(), [], '체크 상자·단추·메뉴를 누른 것은 열지 않는다');
+  fire(m, 'row', 'click', ev(), info({ interactive: false }), 'k9');
+  const [open] = m.takeEffects();
+  assert.deepEqual([open.name, open.detail.key, open.detail.href, open.cancelable, open.detail.row.key], ['cherrie-datatable:open', 'r9', '/u/9', true, 'k9']);
+  m.send(open.then);
+  assert.deepEqual(m.takeEffects(), [{ type: 'navigate', href: '/u/9' }]);
+  // 상세를 따라가는 중(setCurrent)이면 옮긴 행을 연다
+  m.api.setCurrent('r1');
+  assert.equal(m.props('row', 'k0').attrs['aria-current'], 'true');
+  fire(m, 'row', 'keydown', ev({ key: 'ArrowDown' }), info({ self: true }), 'k0');
+  assert.deepEqual(m.takeEffects().map(f => f.type === 'emit' ? f.detail.key : f.type), ['focus', 'r2']);
+  assert.equal(m.props('row', 'k1').attrs['aria-current'], 'true');
+});
+
+test('DataTable: 서버 모드는 정렬·검색·쪽·거르기를 사건으로만 내고(쪽 넘김만 다시 그린다), setRows 의 total·page 를 쓴다', () => {
+  const m = dtSpec.create({ name: 'datatable', options: { mode: 'server', pageSize: 5, total: 37 }, ids: {}, items: dtItems() });
+  m.connect(); m.takeEffects();
+  m.api.setRows(dtRows(5), { total: 37, page: 1 });
+  let fx = m.takeEffects();
+  assert.deepEqual(views(fx).map(v => [v.total, v.pages, v.keys.length]), [[37, 8, 5]]);
+  assert.deepEqual(said(fx), ['37건']);
+  fire(m, 'sort', 'click', ev(), info(), 's1');
+  fx = m.takeEffects();
+  assert.deepEqual(fx.filter(f => f.name === 'cherrie-datatable:sort').map(f => f.detail), [{ key: 'name', dir: 'asc', id: 1 }]);
+  assert.deepEqual(views(fx).map(v => v.part), ['foot']);
+  fire(m, 'search', 'input', ev(), info({ value: '김' }));
+  m.takeEffects();
+  m.send({ type: 'search-apply' });
+  fx = m.takeEffects();
+  assert.deepEqual(fx.filter(f => f.type === 'emit').map(f => [f.name, f.detail.q]), [['cherrie-datatable:search', '김']]);
+  fire(m, 'filter', 'click', ev(), info(), 'f1');
+  fx = m.takeEffects();
+  assert.deepEqual(fx.filter(f => f.type === 'emit').map(f => [f.name, JSON.stringify(f.detail)]), [['cherrie-datatable:filter', '{"filters":{"role":["관리자"]},"id":3}']]);
+  m.api.setLoading(true);
+  fx = m.takeEffects();
+  assert.deepEqual(views(fx).map(v => [v.loading, v.keys.length]), [[true, 0]]);
+  assert.deepEqual(said(fx), ['불러오는 중입니다']);
+  assert.equal(m.props('select-all').attrs.disabled, true, '불러오는 중에는 고를 행이 없다');
+});
+
+test('DataTable 제어 값: 사용자 조작은 요청만, 같은 내용의 배열은 같은 참조(되울림이 다시 그리지 않는다), 거부하는 부모, 쪽만 되돌리기', () => {
+  assert.equal(dtIntern(['a', 'b']), dtIntern(['a', 'b']));
+  const norm = dtSpec.controls.selected.normalize;
+  assert.equal(norm(['r1', 'r2']), norm(['r1', 'r2', 'r1']), '겹친 key 는 하나로');
+  assert.equal(norm(undefined), norm([]));
+  assert.equal(dtSpec.controls.sort.normalize('-name'), '-name');
+  assert.equal(dtSpec.controls.sort.normalize(null), '');
+  const m = dtMake();
+  m.send({ type: '$items', part: 'select', items: [{ key: 'c1', row: 'r1' }] });
+  m.send({ type: '$controlled', name: 'selected', on: true });
+  fire(m, 'select', 'input', ev(), info(), 'c1');
+  assert.deepEqual(m.takeRequests(), [{ name: 'selected', value: ['r1'] }]);
+  assert.deepEqual(m.takeEffects(), [], '거부하는 부모: 상태도 사건도 그대로');
+  assert.deepEqual(m.api.getSelection(), []);
+  // 부모가 승인한다
+  m.send({ type: '$control', name: 'selected', value: ['r1'] });
+  const ref1 = dtSpec.controls.selected.get(m.getState());
+  assert.equal(ref1, norm(['r1']), '같은 내용이면 같은 참조');
+  assert.deepEqual(m.takeEffects().filter(f => f.type === 'emit').map(f => f.detail.keys), [['r1']]);
+  // 같은 값을 다시 내려보내도(되울림) 아무 일도 없다
+  m.send({ type: '$control', name: 'selected', value: ['r1'] });
+  assert.deepEqual(m.takeEffects(), []);
+  assert.equal(dtSpec.controls.selected.get(m.getState()), ref1);
+  // 정렬 제어: 사용자 정렬은 요청만, 코드로 바꾸면 그대로 따른다
+  m.send({ type: '$controlled', name: 'sort', on: true });
+  fire(m, 'sort', 'click', ev(), info(), 's1');
+  assert.deepEqual(m.takeRequests(), [{ name: 'sort', value: 'name' }]);
+  m.send({ type: '$control', name: 'sort', value: '-name' });
+  assert.equal(m.props('head', 'h1').attrs['aria-sort'], 'descending');
+  assert.deepEqual(said(m.takeEffects()), ['이름 내림차순 정렬']);
+  // 쪽 제어: 쪽 넘김은 통째로 버리고 요청만, 거르기는 받고 쪽만 되돌린다
+  m.send({ type: '$controlled', name: 'page', on: true });
+  fire(m, 'page', 'click', ev(), info(), 'p1');
+  assert.deepEqual(m.takeRequests(), [{ name: 'page', value: 2 }]);
+  assert.deepEqual(m.takeEffects(), []);
+  m.send({ type: '$control', name: 'page', value: 2 });
+  m.takeEffects();
+  assert.equal(m.getState().page, 2);
+  m.send({ type: '$controlled', name: 'sort', on: false });
+  fire(m, 'sort', 'click', ev(), info(), 's2');
+  assert.deepEqual(m.takeRequests(), [{ name: 'page', value: 1 }]);
+  assert.equal(m.props('head', 'h2').attrs['aria-sort'], 'ascending', '정렬은 받는다');
+  assert.equal(m.getState().page, 2, '쪽은 부모가 정할 때까지 그대로');
+  // 거르면 쪽 수가 줄어 지금 쪽이 넘치면 마지막 쪽으로 맞춘다(부모에게도 그 값을 요청한다)
+  fire(m, 'filter', 'click', ev(), info(), 'f1');
+  assert.deepEqual(m.takeRequests(), [{ name: 'page', value: 1 }]);
+  assert.equal(m.getState().page, 1);
+});
+
+test('DataTable 제어 값 search·pageSize: 적용될 때 요청만, 거부하면 표는 그대로, 승인·코드로 바꾸면 따른다. 옵션은 마크업 값(같은 이름)', () => {
+  assert.equal(dtSpec.controls.search.normalize('  관리 '), '관리');
+  assert.equal(dtSpec.controls.search.normalize(undefined), '');
+  assert.equal(dtSpec.controls.pageSize.normalize('10'), 10);
+  assert.equal(dtSpec.controls.pageSize.normalize(0), 1);
+  assert.ok(!('query' in dtSpec.options) && !('sizeValue' in dtSpec.options) && !('size' in dtSpec.options), '옛 옵션 이름은 없다(쪽당 개수는 pageSize 하나)');
+  assert.deepEqual(dtSpec.options.pageSize, { attr: 'data-size', number: true }, '쪽당 개수의 처음 값은 뿌리 data-size 에서 읽는다');
+  // 옵션 search·pageSize 는 처음 값(마크업의 검색 칸 value·뿌리 data-size)
+  const o = dtSpec.create({ name: 'datatable', options: { search: ' 관리 ', pageSize: '10' }, ids: {}, items: dtItems() });
+  assert.deepEqual([o.getState().q, o.getState().text, o.getState().size], ['관리', ' 관리 ', 10]);
+  const m = dtMake();
+  m.send({ type: '$controlled', name: 'search', on: true });
+  fire(m, 'search', 'input', ev(), info({ value: '관리' }));
+  assert.deepEqual(m.takeRequests(), [], '치는 동안은 요청하지 않는다');
+  assert.equal(m.props('search').attrs.value, '관리', '칸의 글자는 친 대로');
+  m.takeEffects();
+  m.send({ type: 'search-apply' });
+  assert.deepEqual(m.takeRequests(), [{ name: 'search', value: '관리' }]);
+  assert.deepEqual(m.takeEffects(), [], '거부하는 부모: 표·알림 그대로');
+  assert.equal(m.getState().q, '');
+  m.send({ type: '$control', name: 'search', value: '관리' });
+  let fx = m.takeEffects();
+  assert.deepEqual(views(fx)[0].order, ['r1', 'r4', 'r7', 'r10']);
+  assert.deepEqual(said(fx), ['검색 결과 4건']);
+  m.send({ type: '$control', name: 'search', value: '관리' });
+  assert.deepEqual(views(m.takeEffects()), [], '되울림은 다시 그리지 않는다');
+  // 코드로 바꾸면 칸 글자도 바뀐다
+  m.send({ type: '$control', name: 'search', value: '' });
+  fx = m.takeEffects();
+  assert.equal(m.props('search').attrs.value, '');
+  assert.deepEqual(said(fx), ['검색을 지웠습니다']);
+  // 쪽당 개수
+  m.send({ type: '$controlled', name: 'pageSize', on: true });
+  fire(m, 'size', 'input', ev(), info({ value: '20' }));
+  assert.deepEqual(m.takeRequests(), [{ name: 'pageSize', value: 20 }]);
+  assert.deepEqual(m.takeEffects(), []);
+  assert.equal(m.props('size').attrs.value, '5', '거부하면 select 값도 그대로');
+  m.send({ type: '$control', name: 'pageSize', value: 20 });
+  fx = m.takeEffects();
+  assert.deepEqual(views(fx).map(v => [v.page, v.size, v.pages]), [[1, 20, 1]]);
+  assert.deepEqual(said(fx), ['쪽당 20개']);
+  m.send({ type: '$control', name: 'pageSize', value: '20' });
+  assert.deepEqual(m.takeEffects(), [], '같은 값은 아무 일도 없다');
+});
+
+test('DataTable defaultPageSize: 행을 받기 전에 맞춘 쪽당 개수는 마크업 data-size 와 같다(page 사건·알림 없음). 받은 뒤 바꾸면 알린다', () => {
+  for (const mode of ['', 'server']) {
+    const m = dtSpec.create({ name: 'datatable', options: { mode, total: 37 }, ids: {}, items: dtItems() });
+    m.connect();
+    m.takeEffects();
+    m.send({ type: '$control', name: 'pageSize', value: 5 });
+    let fx = m.takeEffects();
+    assert.equal(m.getState().size, 5);
+    assert.deepEqual(said(fx), [], `${mode || 'client'}: 처음 맞추기는 읽어 주지 않는다`);
+    assert.ok(!fx.some(f => f.name === 'cherrie-datatable:page'), `${mode || 'client'}: 처음 맞추기는 새 쪽을 청하지 않는다`);
+    m.send({ type: 'rows', rows: dtRows(12) });
+    m.takeEffects();
+    m.send({ type: '$control', name: 'pageSize', value: 10 });
+    fx = m.takeEffects();
+    assert.deepEqual(said(fx), ['쪽당 10개'], `${mode || 'client'}: 받은 뒤에는 읽어 준다`);
+    assert.equal(fx.some(f => f.name === 'cherrie-datatable:page'), mode === 'server', '서버 모드만 새 쪽을 청한다');
+  }
+});
+
+test('DataTable 처음 값(default<값>): 행을 받기 전의 sort·search·page·selected 는 사건·알림 없이 상태만, 쪽은 행을 받은 뒤 범위로 자른다', () => {
+  for (const mode of ['', 'server']) {
+    const tag = mode || 'client';
+    const m = dtSpec.create({ name: 'datatable', options: { mode, pageSize: 5, total: 37 }, ids: {}, items: dtItems() });
+    m.connect();
+    m.takeEffects();
+    m.send({ type: '$control', name: 'sort', value: '-name' });
+    m.send({ type: '$control', name: 'search', value: '' });
+    m.send({ type: '$control', name: 'selected', value: ['r1'] });
+    m.send({ type: '$control', name: 'page', value: 3 });
+    const fx = m.takeEffects();
+    assert.deepEqual(said(fx), [], `${tag}: 처음 값은 읽어 주지 않는다`);
+    assert.deepEqual(fx.filter(f => f.type === 'emit' && !/:view$/.test(f.name)).map(f => f.name), [], `${tag}: 처음 값은 sort·search·page·select 사건을 내지 않는다(앱이 다시 불러오지 않게)`);
+    assert.equal(dtSpec.controls.sort.get(m.getState()), '-name');
+    assert.equal(dtSpec.controls.page.get(m.getState()), 3, `${tag}: 행을 받기 전에는 쪽을 자르지 않는다(defaultPage=3)`);
+    m.send({ type: 'rows', rows: dtRows(37), opts: { total: 37 } });
+    m.takeEffects();
+    assert.equal(dtSpec.controls.page.get(m.getState()), 3, `${tag}: 행을 받은 뒤에도 범위 안이면 그 쪽`);
+    // 받은 뒤 바꾸면 알린다
+    m.send({ type: '$control', name: 'sort', value: 'name' });
+    assert.ok(said(m.takeEffects()).length > 0, `${tag}: 행을 받은 뒤 바꾼 정렬은 알린다`);
+  }
+  // 범위 밖 쪽은 행을 받은 뒤 마지막 쪽으로
+  const m = dtSpec.create({ name: 'datatable', options: { pageSize: 5 }, ids: {}, items: dtItems() });
+  m.connect();
+  m.send({ type: '$control', name: 'page', value: 99 });
+  m.send({ type: 'rows', rows: dtRows(12) });
+  assert.equal(dtSpec.controls.page.get(m.getState()), 3, '12행·쪽당 5 → 마지막 쪽 3');
+});
+
+test('DataTable 서버 모드: 요청 사건에 id 를 달고, setRows 의 opts.id 가 마지막 요청과 다르면(늦게 온 옛 응답) 버린다', () => {
+  const m = dtSpec.create({ name: 'datatable', options: { mode: 'server', pageSize: 5, total: 37 }, ids: {}, items: dtItems() });
+  m.connect();
+  m.send({ type: 'rows', rows: dtRows(5), opts: { total: 37 } });
+  m.takeEffects();
+  const ids = [];
+  const grab = () => m.takeEffects().filter(f => f.type === 'emit' && /:(search|sort|page|filter)$/.test(f.name)).map(f => f.detail.id);
+  m.send({ type: '$control', name: 'search', value: '가' }); ids.push(...grab());
+  m.send({ type: '$control', name: 'search', value: '나' }); ids.push(...grab());
+  m.send({ type: '$control', name: 'sort', value: 'name' }); ids.push(...grab());
+  m.send({ type: '$control', name: 'page', value: 2 }); ids.push(...grab());
+  assert.equal(ids.length, 4, '요청 사건 넷');
+  assert.ok(ids.every(Number.isInteger), `요청마다 정수 id(${ids})`);
+  assert.equal(new Set(ids).size, 4, `요청마다 다른 id(${ids})`);
+  const last = ids[3];
+  m.send({ type: 'loading', on: true });
+  m.takeEffects();
+  // 옛 응답(첫 검색)이 늦게 온다: 버리고 불러오는 중을 그대로 둔다
+  m.send({ type: 'rows', rows: dtRows(3), opts: { total: 3, id: ids[0] } });
+  assert.equal(m.getState().loading, true, '옛 응답은 불러오는 중을 풀지 않는다');
+  assert.equal(m.getState().total, 37, '옛 응답의 전체 수를 받지 않는다');
+  assert.deepEqual(said(m.takeEffects()), [], '옛 응답은 읽어 주지 않는다');
+  m.send({ type: 'rows', rows: dtRows(5), opts: { total: 12, page: 2, id: last } });
+  assert.equal(m.getState().loading, false, '마지막 요청의 응답은 받는다');
+  assert.equal(m.getState().total, 12);
+  // id 를 주지 않은 응답은 늘 받는다(예전 꼴)
+  m.send({ type: 'rows', rows: dtRows(2), opts: { total: 2 } });
+  assert.equal(m.getState().total, 2, 'id 없는 응답은 받는다');
+});
+
+test('DataTable 서버 모드: 행을 받기 전에 맞춘 제어 값은 요청 번호를 올리지 않는다(첫 응답을 옛 응답으로 버리지 않는다)', () => {
+  const m = dtSpec.create({ name: 'datatable', options: { mode: 'server', total: 37 }, ids: {}, items: dtItems() });
+  m.connect();
+  m.takeEffects();
+  // React 제어 값 pageSize·sort·search 가 행을 받기 전에 들어온다(요청 사건은 버린다)
+  m.send({ type: '$control', name: 'pageSize', value: 5 });
+  m.send({ type: '$control', name: 'sort', value: 'name' });
+  m.send({ type: '$control', name: 'search', value: '가' });
+  assert.equal(m.getState().size, 5, '상태는 바뀐다');
+  assert.equal(m.getState().reqId, 0, '첫 요청(id 0)의 응답이 여전히 마지막 요청의 것(isLatest(0))');
+  m.send({ type: 'rows', rows: dtRows(5), opts: { total: 37, id: 0 } });
+  assert.equal(m.getState().ready, true, '첫 응답을 받는다');
+  assert.equal(m.getState().total, 37);
+});
+
+test('DataTable 열 폭 잠그기(measure): 다시 그린 뒤 뿌리·머리 칸을 재어 짧은 열에 본 가장 넓은 폭을 min-width 로, 남는 폭 열·숨긴 열·표 꼴이 아닌 배치는 잠그지 않고, 뿌리 폭이 바뀌면 푼다', () => {
+  const m = dtSpec.create({ name: 'datatable', options: { pageSize: 5 }, ids: {}, items: dtItems() });
+  m.connect();
+  m.takeEffects();
+  // 머리 칸: h1(이름, 남는 폭 --_fill: 1) · h2(수)
+  const heads = (w1, w2) => [{ rect: { width: w1 }, css: { '--_fill': '1' } }, { rect: { width: w2 }, css: { '--_fill': '' } }];
+  /** 뷰 뒤의 재기를 돌려준다: 뿌리 폭 at, 표 몸의 배치 display, 머리 칸 boxes */
+  const answer = (fx, at, boxes, display = 'table-row-group') => {
+    const root = fx.find(f => f.type === 'measure' && f.target.$part === 'root');
+    assert.ok(root, '다시 그리면 뿌리 폭을 잰다');
+    m.send({ ...root.then, boxes: [{ clientWidth: at }] });
+    const fx2 = m.takeEffects();
+    const body = fx2.find(f => f.type === 'measure' && f.target.$part === 'body');
+    const head = fx2.find(f => f.type === 'measure' && f.target.$part === 'head');
+    assert.deepEqual([body.css, head.css], [['display'], ['--_fill']]);
+    m.send({ ...body.then, boxes: [{ css: { display } }] });
+    m.send({ ...head.then, boxes });
+    // 뿌리 폭이 잠근 때와 다르면 풀고 머리 칸을 한 번 더 잰다
+    const again = m.takeEffects().find(f => f.type === 'measure' && f.target.$part === 'head');
+    if (again) { m.send({ ...again.then, boxes }); m.takeEffects(); }
+  };
+  const minW = () => ['h1', 'h2'].map(k => (m.props('head', k).style || {})['min-width'] ?? null);
+  m.send({ type: 'rows', rows: dtRows(12) });
+  answer(m.takeEffects(), 800, heads(500, 60));
+  assert.deepEqual(minW(), [null, '60.00px'], '남는 폭 열은 잠그지 않는다');
+  m.send({ type: '$control', name: 'page', value: 2 });
+  answer(m.takeEffects(), 800, heads(480, 72.5));
+  assert.deepEqual(minW(), [null, '72.50px'], '더 넓으면 늘린다');
+  m.send({ type: '$control', name: 'page', value: 3 });
+  answer(m.takeEffects(), 800, heads(520, 40));
+  assert.deepEqual(minW(), [null, '72.50px'], '좁아져도 그대로');
+  m.send({ type: '$control', name: 'page', value: 1 });
+  answer(m.takeEffects(), 600, heads(380, 50));
+  assert.deepEqual(minW(), [null, '50.00px'], '뿌리 폭이 바뀌면 풀고 다시 잰다');
+  m.send({ type: '$control', name: 'page', value: 2 });
+  answer(m.takeEffects(), 600, heads(300, 200), 'block');
+  assert.deepEqual(minW(), [null, '50.00px'], '표 꼴이 아닌 배치(카드로 쌓기)에서는 재지 않는다');
+  m.send({ type: 'hidden', cols: ['n'] });
+  m.send({ type: '$control', name: 'page', value: 1 });
+  answer(m.takeEffects(), 600, heads(500, 90));
+  assert.deepEqual(minW(), [null, '50.00px'], '숨긴 열은 재지 않는다');
+});
+
+test('DataTable: aria-sort 없이 data-col 만 단 머리는 정렬 머리가 아니다(aria-sort 를 적지 않고 폭만 잠근다)', () => {
+  const items = { ...dtItems(), head: [...dtItems().head, { key: 'h3', col: 'p', type: '', label: '프로젝트', dir: 'none', sortable: false }] };
+  const m = dtSpec.create({ name: 'datatable', options: { pageSize: 5 }, ids: {}, items });
+  m.connect();
+  m.send({ type: 'rows', rows: dtRows(12) });
+  assert.equal(m.props('head', 'h3').attrs['aria-sort'], null, '정렬 머리가 아니면 aria-sort 를 달지 않는다');
+  assert.equal(m.props('head', 'h2').attrs['aria-sort'], 'none');
+  const root = m.takeEffects().find(f => f.type === 'measure');
+  m.send({ ...root.then, boxes: [{ clientWidth: 800 }] });
+  const fx2 = m.takeEffects();
+  const body = fx2.find(f => f.type === 'measure' && f.target.$part === 'body');
+  const head = fx2.find(f => f.type === 'measure' && f.target.$part === 'head');
+  m.send({ ...body.then, boxes: [{ css: { display: 'table-row-group' } }] });
+  const cell = (w, fill = '') => ({ rect: { width: w }, css: { '--_fill': fill } });
+  m.send({ ...head.then, boxes: [cell(500, '1'), cell(60), cell(88)] });
+  const again = m.takeEffects().find(f => f.type === 'measure' && f.target.$part === 'head');
+  assert.ok(again, '처음(잠근 폭이 없다)에는 풀고 한 번 더 잰다');
+  m.send({ ...again.then, boxes: [cell(500, '1'), cell(60), cell(88)] });
+  assert.equal(m.props('head', 'h3').style['min-width'], '88.00px', '정렬 없는 열도 폭을 잠근다');
+});
+
+/* ── 7단계 묶음 D(탐색·쪽 틀) ── */
+const tabsInit = (over = {}) => ({
+  name: 'tabs', options: { variant: 'line' }, ids: {},
+  items: {
+    tab: [
+      { key: 'a', id: 't1', controls: 'p1', selected: true },
+      { key: 'b', id: 't2', controls: 'p2' },
+      { key: 'c', id: 't3', controls: 'p3', disabled: true },
+      { key: 'd', id: 't4', controls: 'p4' }
+    ],
+    panel: [{ key: 'x1', id: 'p1' }, { key: 'x2', id: 'p2' }, { key: 'x3', id: 'p3' }, { key: 'x4', id: 'p4' }]
+  },
+  ...over
+});
+
+test('Tabs: 고른 탭만 aria-selected·tabindex 0, 패널은 고른 것만 보이고 aria-labelledby', () => {
+  const m = navTabs.create(tabsInit());
+  assert.equal(m.props('tab', 'a').attrs['aria-selected'], 'true');
+  assert.equal(m.props('tab', 'b').attrs['aria-selected'], 'false');
+  assert.equal(m.props('tab', 'a').attrs.tabindex, '0');
+  assert.equal(m.props('tab', 'b').attrs.tabindex, '-1');
+  assert.equal(m.props('panel', 'x1').attrs.hidden, false);
+  assert.equal(m.props('panel', 'x1').attrs['aria-labelledby'], 't1');
+  assert.equal(m.props('panel', 'x2').attrs.hidden, true);
+});
+
+test('Tabs: 화살표는 꺼진 탭을 건너뛰고 감아 돌며 초점·change, Home·End', () => {
+  const m = navTabs.create(tabsInit());
+  m.takeEffects();
+  m.send({ type: 'key', key: 'b', which: 'ArrowRight' });
+  assert.equal(m.getState().selected, 'd');
+  const fx = m.takeEffects();
+  assert.ok(types(fx).includes('focus'));
+  assert.equal(fx.find(f => f.type === 'emit').name, 'cherrie-tabs:change');
+  m.send({ type: 'key', key: 'd', which: 'ArrowRight' });
+  assert.equal(m.getState().selected, 'a');
+  m.send({ type: 'key', key: 'a', which: 'ArrowLeft' });
+  assert.equal(m.getState().selected, 'd');
+  m.send({ type: 'key', key: 'd', which: 'Home' });
+  assert.equal(m.getState().selected, 'a');
+  m.send({ type: 'key', key: 'a', which: 'End' });
+  assert.equal(m.getState().selected, 'd');
+  m.send({ type: 'click', key: 'c' });
+  assert.equal(m.getState().selected, 'd');
+});
+
+test('Tabs: 표시줄은 재어 둔다 — 선형은 좌우 안쪽 여백(-4)을 빼고 분할 단추는 탭 끝에서 끝까지', () => {
+  const box = { offsetLeft: 100, offsetWidth: 80, css: { 'padding-left': '12px', 'padding-right': '12px' } };
+  const line = navTabs.create(tabsInit());
+  line.send({ type: 'measured', animate: false, boxes: [box] });
+  assert.deepEqual(line.getState().bar, { x: 108, w: 64 });
+  assert.equal(line.props('list').attrs['data-ready'], false);
+  assert.ok(types(line.takeEffects()).includes('timer'));
+  line.send({ type: 'ready' });
+  assert.equal(line.props('list').attrs['data-ready'], true);
+  const seg = navTabs.create(tabsInit({ options: { variant: 'segmented' } }));
+  seg.send({ type: 'measured', animate: true, boxes: [box] });
+  assert.deepEqual(seg.getState().bar, { x: 100, w: 80 });
+});
+
+test('Tabs: 목록이 가로로 넘치면 data-overflow-start·end(옛 00-core 의 넘침 표시를 코어로 옮김)', () => {
+  const m = navTabs.create(tabsInit());
+  m.send({ type: 'list-scroll', scroll: { scrollLeft: 0, scrollWidth: 300, clientWidth: 200 } });
+  assert.equal(m.props('list').attrs['data-overflow-start'], false);
+  assert.equal(m.props('list').attrs['data-overflow-end'], true);
+  m.send({ type: 'list-scroll', scroll: { scrollLeft: 100, scrollWidth: 300, clientWidth: 200 } });
+  assert.equal(m.props('list').attrs['data-overflow-start'], true);
+  assert.equal(m.props('list').attrs['data-overflow-end'], false);
+  m.send({ type: 'list-measured', boxes: [{ scrollLeft: 0, scrollWidth: 205, clientWidth: 200 }] });
+  assert.equal(m.props('list').attrs['data-overflow-start'], false);
+  assert.equal(m.props('list').attrs['data-overflow-end'], false);
+});
+
+test('Tabs: 앱이 aria-selected 를 바꾸면($items) 그 탭을 고른 것으로 받는다', () => {
+  const m = navTabs.create(tabsInit());
+  const items = tabsInit().items.tab.map(t => ({ ...t, selected: t.key === 'b' }));
+  m.send({ type: '$items', part: 'tab', items });
+  assert.equal(m.getState().selected, 'b');
+  assert.equal(m.props('panel', 'x2').attrs.hidden, false);
+});
+
+test('Accordion: details 의 open 을 data-open 으로 비추고 toggle(index) 로 여닫는다', () => {
+  const m = navAccordion.create({ name: 'accordion', options: {}, ids: {}, items: { item: [{ key: 'i1', open: true }, { key: 'i2' }] } });
+  assert.equal(m.props('item', 'i1').attrs['data-open'], true);
+  assert.equal(m.props('item', 'i2').attrs['data-open'], false);
+  m.api.toggle(1);
+  assert.equal(m.props('item', 'i2').attrs.open, true);
+  m.api.toggle(1, false);
+  assert.equal(m.props('item', 'i2').attrs.open, false);
+});
+
+test('Accordion: 머리를 누르면 브라우저 기본 열기를 막고 코어가 연다', () => {
+  const m = navAccordion.create({ name: 'accordion', options: {}, ids: {}, items: { item: [{ key: 'i1' }, { key: 'i2' }] } });
+  const e = fire(m, 'item', 'click', ev(), info({ targetParts: ['trigger', 'item'] }), 'i1');
+  assert.equal(e.prevented, true);
+  assert.equal(m.props('item', 'i1').attrs.open, true);
+  const inside = fire(m, 'item', 'click', ev(), info({ targetParts: ['item'] }), 'i1');
+  assert.equal(inside.prevented, false);
+});
+
+test('Accordion 제어 value: 누르기·toggle() 은 요청만, 브라우저가 연 것(사실)은 따르고 연결 층이 되돌린다', () => {
+  const m = navAccordion.create({ name: 'accordion', options: {}, ids: {}, items: { item: [{ key: 'i1', value: 'a' }, { key: 'i2', value: 'b' }] } });
+  m.send({ type: '$controlled', name: 'value', on: true });
+  m.send({ type: '$control', name: 'value', value: 'a' });
+  assert.equal(m.props('item', 'i1').attrs.open, true);
+  m.api.toggle(1);
+  assert.equal(m.props('item', 'i2').attrs.open, false);
+  assert.deepEqual(m.takeRequests(), [{ name: 'value', value: 'a b' }]);
+  fire(m, 'item', 'click', ev(), info({ targetParts: ['trigger'] }), 'i1');
+  assert.equal(m.props('item', 'i1').attrs.open, true);
+  assert.deepEqual(m.takeRequests(), [{ name: 'value', value: '' }]);
+  fire(m, 'item', 'toggle', ev({ newState: 'open' }), info(), 'i2');
+  assert.equal(m.props('item', 'i2').attrs.open, true);
+});
+
+test('Accordion: 절을 읽기 전에 온 기본값(defaultValue)은 절을 읽을 때 연다', () => {
+  const m = navAccordion.create({ name: 'accordion', options: {}, ids: {}, items: {} });
+  m.send({ type: '$control', name: 'value', value: ['b'] });
+  m.send({ type: '$items', part: 'item', items: [{ key: 'i1', value: 'a' }, { key: 'i2', value: 'b' }] });
+  assert.equal(m.props('item', 'i2').attrs.open, true);
+  assert.equal(m.props('item', 'i1').attrs.open, false);
+});
+
+test('Stepper: 앞은 끝남, 지금은 aria-current=step, 뒤는 예정. 낭독 글자를 채운다', () => {
+  const m = navStepper.create({ name: 'stepper', options: {}, ids: {}, items: { step: [{ key: 's1' }, { key: 's2', current: true }, { key: 's3' }], status: [{ key: 'a' }, { key: 'b' }, { key: 'c' }] } });
+  assert.equal(m.props('root').attrs['data-step'], '1');
+  assert.equal(m.props('step', 's1').attrs['data-status'], 'done');
+  assert.equal(m.props('step', 's2').attrs['aria-current'], 'step');
+  assert.equal(m.props('step', 's2').attrs['data-current'], true);
+  assert.equal(m.props('step', 's3').attrs['aria-current'], null);
+  assert.deepEqual(m.children('status', 'a'), [' (완료)']);
+  m.api.set(3);
+  assert.equal(m.api.get(), 3);
+  assert.equal(m.props('step', 's3').attrs['data-status'], 'done');
+  assert.equal(m.takeEffects().find(f => f.type === 'emit').detail.index, 3);
+  m.api.set(99);
+  assert.equal(m.api.get(), 3);
+});
+
+/* 반대 검토(PR #106) 1·2·6: 제어 값의 요청-승인. 막힌 사용자 전이의 효과(초점·알림)는 요청과 함께 기억했다가
+   부모가 그 값을 승인하면 실행하고, 거부하거나 다른 값을 주면 버린다. 부모가 정한 값과 기본값은 알리지 않는다 */
+test('제어 Tabs: 화살표는 요청만 하고, 부모가 승인하면 그때 새 탭으로 초점과 change', () => {
+  const m = navTabs.create(tabsInit());
+  m.send({ type: '$controlled', name: 'value', on: true });
+  m.takeEffects();
+  m.send({ type: 'key', key: 'a', which: 'ArrowRight' });
+  assert.equal(m.getState().selected, 'a', '제어 중이면 사용자 조작으로 바뀌지 않는다');
+  assert.deepEqual(m.takeEffects(), [], '승인 전에는 효과가 없다');
+  assert.deepEqual(m.takeRequests(), [{ name: 'value', value: 't2' }]);
+  m.send({ type: '$control', name: 'value', value: 't2' });
+  assert.equal(m.getState().selected, 'b');
+  const fx = m.takeEffects();
+  assert.deepEqual(fx.find(f => f.type === 'focus').target, { $part: 'tab', key: 'b' }, '승인되면 요청한 탭으로 초점');
+  assert.equal(fx.filter(f => f.type === 'emit').length, 1, 'change 는 한 번');
+});
+
+test('제어 Tabs: 부모가 거부하거나 다른 값을 주면 기억한 효과를 버린다', () => {
+  const m = navTabs.create(tabsInit());
+  m.send({ type: '$controlled', name: 'value', on: true });
+  m.takeEffects();
+  m.send({ type: 'key', key: 'a', which: 'ArrowRight' });
+  m.takeRequests();
+  // 다른 값(t4)을 정했다: 초점은 옮기지 않고 알리지도 않는다
+  m.send({ type: '$control', name: 'value', value: 't4' });
+  let fx = m.takeEffects();
+  assert.equal(m.getState().selected, 'd');
+  assert.ok(!fx.some(f => f.type === 'focus') && !fx.some(f => f.type === 'emit'), JSON.stringify(fx));
+  // 거부(부모가 그대로 둠) 뒤 다른 조작이 오면 기억은 버려진다: 나중에 부모가 그 값을 정해도 초점이 튀지 않는다
+  m.send({ type: 'key', key: 'd', which: 'ArrowLeft' });
+  m.send({ type: 'click', key: 'd' });
+  m.send({ type: '$control', name: 'value', value: 't2' });
+  fx = m.takeEffects();
+  assert.ok(!fx.some(f => f.type === 'focus'), '낡은 요청의 초점은 실행하지 않는다');
+});
+
+test('Tabs: 부모가 정한 값과 기본값($control)은 change 를 내지 않는다', () => {
+  const m = navTabs.create(tabsInit());
+  m.takeEffects();
+  m.send({ type: '$control', name: 'value', value: 't2' });
+  assert.equal(m.getState().selected, 'b');
+  assert.equal(m.takeEffects().filter(f => f.type === 'emit').length, 0);
+  m.api.select('t4');
+  assert.equal(m.takeEffects().filter(f => f.type === 'emit').length, 1, '코드로 고른 select() 는 알린다');
+});
+
+test('제어 Pagination: 「다음」 승인 뒤 초점은 쪽 번호가 아니라 「다음」에 남는다', () => {
+  const m = navPagination.create({ name: 'pagination', options: { total: 12, page: 3 }, ids: { root: 'pg' }, items: {} });
+  m.send({ type: '$controlled', name: 'page', on: true });
+  m.takeEffects();
+  m.send({ type: 'go', key: 'next' });
+  assert.equal(m.getState().page, 3);
+  assert.deepEqual(m.takeEffects(), []);
+  assert.deepEqual(m.takeRequests(), [{ name: 'page', value: 4 }]);
+  m.send({ type: '$control', name: 'page', value: 4 });
+  const focus = m.takeEffects().filter(f => f.type === 'focus');
+  assert.ok(focus.length && String(focus[focus.length - 1].target.key).endsWith('-next'), JSON.stringify(focus));
+});
+
+test('Stepper: 앱이 aria-current="step" 을 옮기면($items) 그 단계를 지금으로 받는다(반대 검토 4)', () => {
+  const m = navStepper.create({ name: 'stepper', options: { step: 0 }, ids: {}, items: { step: [{ key: 'a', current: true }, { key: 'b' }, { key: 'c' }] } });
+  assert.equal(m.getState().index, 0);
+  m.takeEffects();
+  m.send({ type: '$items', part: 'step', items: [{ key: 'a' }, { key: 'b' }, { key: 'c', current: true }] });
+  assert.equal(m.getState().index, 2);
+  assert.equal(m.props('step', 'c').attrs['aria-current'], 'step');
+  assert.equal(m.props('step', 'a').attrs['data-status'], 'done');
+  // 코어가 적은 표시가 남은 채 새 단계에 더한 경우: 새로 옮긴 쪽
+  m.send({ type: '$items', part: 'step', items: [{ key: 'a' }, { key: 'b', current: true }, { key: 'c', current: true }] });
+  assert.equal(m.getState().index, 1);
+  assert.equal(m.takeEffects().filter(f => f.type === 'emit').length, 0, '마크업을 따른 것은 알리지 않는다');
+});
+
+test('Pagination: 쪽 묶음은 1·끝과 지금 앞뒤, 사이는 null(…)', () => {
+  assert.deepEqual(pageItems(5, 3), [1, 2, 3, 4, 5]);
+  assert.deepEqual(pageItems(12, 6), [1, null, 5, 6, 7, null, 12]);
+  assert.deepEqual(pageItems(12, 1), [1, 2, 3, 4, null, 12]);
+});
+
+test('Pagination: 쪽을 누르면 change·초점(사라진 단추 대비 orBody), 끝 쪽에서 다음은 꺼진다', () => {
+  const m = navPagination.create({ name: 'pagination', options: { total: 12, page: 1 }, ids: { root: 'pg' }, items: {} });
+  m.send({ type: 'go', key: 12 });
+  const fx = m.takeEffects();
+  const focus = fx.find(f => f.type === 'focus');
+  assert.equal(focus.orBody, true);
+  assert.equal(fx.find(f => f.type === 'emit').detail.page, 12);
+  assert.equal(m.props('root').attrs['data-page'], '12');
+  const kids = JSON.stringify(m.children('root'));
+  assert.ok(kids.includes('"data-cherrie-part":"next"'));
+  m.send({ type: 'go', key: 'next' });
+  assert.equal(m.getState().page, 12);
+});
+
+test('Pagination: set 은 쪽을 당기고, 조용한 set 과 $options 는 이벤트도 초점 당김도 없다(orBody 없음)', () => {
+  const m = navPagination.create({ name: 'pagination', options: { total: 12, page: 5 }, ids: {}, items: {} });
+  m.api.set({ total: 3 });
+  assert.equal(m.getState().page, 3);
+  const fx = m.takeEffects();
+  assert.equal(fx.find(f => f.type === 'emit').detail.page, 3);
+  assert.ok(!fx.find(f => f.type === 'focus').orBody);
+  m.send({ type: '$options', options: { total: 1 } });
+  assert.equal(m.props('root').attrs.hidden, true);
+  assert.equal(m.takeEffects().filter(f => f.type === 'emit').length, 0);
+});
+
+test('Pagination: data-page 는 값이 바뀔 때만 따른다(먼저 온 defaultPage 를 옛 문서 값으로 되돌리지 않는다)', () => {
+  const m = navPagination.create({ name: 'pagination', options: { total: 12 }, ids: {}, items: {} });
+  m.send({ type: '$control', name: 'page', value: 5 });
+  m.send({ type: '$options', options: { total: 12, page: '1' } });
+  assert.equal(m.getState().page, 5);
+  const r = navPagination.create({ name: 'pagination', options: { total: 12, page: 1 }, ids: {}, items: {} });
+  r.send({ type: '$control', name: 'page', value: 5 });
+  r.send({ type: '$options', options: { total: 12, page: '1' } });
+  assert.equal(r.getState().page, 5);
+  r.send({ type: '$options', options: { total: 12, page: '8' } });
+  assert.equal(r.getState().page, 8);
+});
+
+test('Sidebar: aria-current 를 data-current 로 비추고, data-select 일 때만 눌러 고른다', () => {
+  const init = select => ({ name: 'sidebar', options: { select }, ids: {}, items: {
+    item: [{ key: 'a', current: 'page' }, { key: 'b' }],
+    toggle: [{ key: 't', controls: 'sub', expanded: true }],
+    sub: [{ key: 's', id: 'sub' }]
+  } });
+  const off = navSidebar.create(init(false));
+  const e1 = fire(off, 'item', 'click', ev(), info(), 'b');
+  assert.equal(e1.prevented, false);
+  assert.equal(off.props('item', 'a').attrs['aria-current'], 'page');
+  const on = navSidebar.create(init(true));
+  const e2 = fire(on, 'item', 'click', ev(), info(), 'b');
+  assert.equal(e2.prevented, true);
+  assert.equal(on.props('item', 'b').attrs['aria-current'], 'page');
+  assert.equal(on.props('item', 'b').attrs['data-current'], true);
+  assert.equal(on.props('item', 'a').attrs['aria-current'], null);
+  assert.equal(on.takeEffects().find(f => f.type === 'emit').name, 'cherrie-sidebar:select');
+  assert.equal(on.props('sub', 's').attrs.hidden, false);
+  fire(on, 'toggle', 'click', ev(), info(), 't');
+  assert.equal(on.props('toggle', 't').attrs['aria-expanded'], 'false');
+  assert.equal(on.props('toggle', 't').attrs['data-expanded'], false);
+  assert.equal(on.props('sub', 's').attrs.hidden, true);
+});
+
+test('Sidebar 맞추기: 같은 data-cherrie-sync 이름의 막대끼리 고른 순번을 맞추고, 받은 쪽은 알림을 내지 않는다', () => {
+  const mk = (shared, sync) => navSidebar.create({ name: 'sidebar', options: { select: true, sync }, ids: {}, shared, items: { item: [{ key: 'a', current: 'page' }, { key: 'b' }, { key: 'c' }] } });
+  const shared = sharedScope();
+  const desk = mk(shared, 'main'), drawerNav = mk(shared, 'main'), other = mk(shared, 'other'), none = mk(shared, undefined);
+  [desk, drawerNav, other, none].forEach(x => x.connect());
+  fire(desk, 'item', 'click', ev(), info(), 'c');
+  assert.equal(drawerNav.props('item', 'c').attrs['aria-current'], 'page');
+  assert.equal(drawerNav.props('item', 'a').attrs['aria-current'], null);
+  assert.equal(drawerNav.takeEffects().filter(f => f.type === 'emit').length, 0);
+  assert.equal(other.props('item', 'c').attrs['aria-current'], null);
+  assert.equal(none.props('item', 'c').attrs['aria-current'], null);
+  // 서랍 쪽에서 고르면 데스크톱 쪽이 따라온다
+  fire(drawerNav, 'item', 'click', ev(), info(), 'b');
+  assert.equal(desk.props('item', 'b').attrs['aria-current'], 'page');
+  // 연결 층이 다르면(저장소가 다르면) 맞추지 않는다
+  const far = mk(sharedScope(), 'main'); far.connect();
+  fire(desk, 'item', 'click', ev(), info(), 'a');
+  assert.equal(far.props('item', 'a').attrs['aria-current'], 'page');
+  assert.equal(far.props('item', 'b').attrs['aria-current'], null);
+  fire(far, 'item', 'click', ev(), info(), 'c');
+  assert.equal(desk.props('item', 'a').attrs['aria-current'], 'page');
+});
+
+test('AppShell: 상세 칸을 단추로 열면 제목에 초점·data-entering, 칸 안 닫기·Esc 로 닫으면 연 단추로 초점', () => {
+  const m = navAppShell.create({ name: 'app-shell', options: {}, ids: {}, items: { toggle: [{ key: 't', target: 'det' }], detail: [{ key: 'd', id: 'det', hidden: true }] } });
+  assert.equal(m.props('detail', 'd').attrs.hidden, true);
+  assert.equal(m.props('toggle', 't').attrs['aria-expanded'], 'false');
+  fire(m, 'toggle', 'click', ev(), info(), 't');
+  assert.equal(m.props('detail', 'd').attrs.hidden, false);
+  assert.equal(m.props('detail', 'd').attrs['data-entering'], true);
+  assert.equal(m.props('toggle', 't').attrs['aria-expanded'], 'true');
+  const fx = m.takeEffects();
+  // 제목으로 옮기기 전에 지금 초점을 기억한다
+  assert.deepEqual(types(fx), ['remember-focus', 'focus-initial', 'exit', 'emit']);
+  assert.equal(fx[0].id, 'app-shell:detail:det');
+  assert.equal(fx[3].name, 'cherrie-app-shell:detail-open');
+  m.send(fx[2].then);
+  assert.equal(m.props('detail', 'd').attrs['data-entering'], false);
+  // 칸 안의 다른 곳을 누르면 그대로
+  fire(m, 'detail', 'click', ev(), info({ targetParts: ['detail'] }), 'd');
+  assert.equal(m.props('detail', 'd').attrs.hidden, false);
+  const esc = fire(m, 'detail', 'keydown', ev({ key: 'Escape' }), info(), 'd');
+  assert.equal(esc.prevented, true);
+  assert.equal(m.props('detail', 'd').attrs.hidden, true);
+  const back = m.takeEffects();
+  // 단추로 열었으면 그 단추로
+  assert.deepEqual(back[0], { type: 'restore-focus', id: 'app-shell:detail:det', prefer: { $part: 'toggle', key: 't' } });
+  fire(m, 'toggle', 'click', ev(), info(), 't');
+  fire(m, 'detail', 'click', ev(), info({ targetParts: ['detailClose', 'detail'] }), 'd');
+  assert.equal(m.props('detail', 'd').attrs.hidden, true);
+});
+
+test('AppShell: API 로 연 상세 칸은 닫을 때 opener(id), 없으면 열 때 초점이 있던 요소로 돌아간다(옛 openers 기억)', () => {
+  const m = navAppShell.create({ name: 'app-shell', options: {}, ids: {}, items: { toggle: [{ key: 't', target: 'det' }], detail: [{ key: 'd', id: 'det', hidden: true }] } });
+  m.api.openDetail('det', 'row-3');
+  assert.equal(m.takeEffects()[0].type, 'remember-focus');
+  m.api.closeDetail('det');
+  assert.deepEqual(m.takeEffects()[0], { type: 'restore-focus', id: 'app-shell:detail:det', prefer: { $part: 'root', key: 'row-3' } });
+  // opener 없이 열었으면 기억한 요소로(prefer 없음). 앞서 단추로 연 기록도 남기지 않는다
+  fire(m, 'toggle', 'click', ev(), info(), 't');
+  fire(m, 'toggle', 'click', ev(), info(), 't');
+  m.takeEffects();
+  m.api.openDetail('det');
+  m.takeEffects();
+  m.api.closeDetail('det');
+  assert.deepEqual(m.takeEffects()[0], { type: 'restore-focus', id: 'app-shell:detail:det' });
+});
+
+test('AppShell: 서랍 안 링크를 누르면 서랍 쌓임의 맨 위 단에 닫기를 부탁한다', () => {
+  const shared = sharedScope();
+  const d = drawer.create({ ...dlgInit({ name: 'drawer', label: '주 메뉴' }), options: { variant: 'drawer' }, shared });
+  d.connect();
+  const m = navAppShell.create({ name: 'app-shell', options: {}, ids: {}, items: { drawerLink: [{ key: 'l' }] }, shared });
+  d.api.open(); d.takeEffects();
+  assert.equal(d.props('root').attrs['data-open'], true);
+  fire(m, 'drawerLink', 'click', ev(), info(), 'l');
+  assert.equal(d.props('root').attrs['data-closing'], true);
+  // 서랍이 없으면 아무 일도 없다
+  const lone = navAppShell.create({ name: 'app-shell', options: {}, ids: {}, items: { drawerLink: [{ key: 'l' }] }, shared: sharedScope() });
+  fire(lone, 'drawerLink', 'click', ev(), info(), 'l');
+});
+
+const tocMachine = (options = {}) => navToc.create({ name: 'toc', options, ids: {}, label: '이 쪽 목차', items: {
+  link: [{ key: 'a', href: '#s-a', text: '첫 절' }, { key: 'b', href: '#s-b', text: '둘째 절' }, { key: 'c', href: '#s-c', text: '셋째 절' }],
+  target: [{ key: 't1', id: 's-a' }, { key: 't2', id: 's-b' }, { key: 't3', id: 's-c' }]
+} });
+const box = (top, margin = '0px') => ({ rect: { top }, css: { 'scroll-margin-top': margin } });
+const scrollAt = (scrollTop, extra = {}) => ({ window: false, top: 0, scrollPaddingTop: 0, scrollTop, clientHeight: 300, scrollHeight: 1000, ...extra });
+
+test('TableOfContents: 기준선(scroll-padding-top + 8 + 절의 scroll-margin-top)을 지난 마지막 절의 링크가 지금 자리다', () => {
+  const m = tocMachine();
+  m.send({ type: 'scroll', scroll: scrollAt(100, { scrollPaddingTop: 16 }) });
+  assert.equal(m.takeEffects().find(f => f.type === 'measure').css[0], 'scroll-margin-top');
+  // 기준선 24. 둘째 절은 40 이지만 scroll-margin-top 24 를 더하면 48 안이라 지났다
+  m.send({ type: 'targets', boxes: [box(-50), box(40, '24px'), box(200)] });
+  assert.equal(m.props('link', 'b').attrs['aria-current'], 'location');
+  assert.equal(m.props('link', 'a').attrs['aria-current'], null);
+  const fx = m.takeEffects();
+  assert.equal(fx.find(f => f.type === 'emit').name, 'cherrie-toc:change');
+  assert.equal(fx.find(f => f.type === 'emit').detail.id, 's-b');
+  // 끝까지 내려오면 화면 안에 든 마지막 절
+  m.send({ type: 'scroll', scroll: scrollAt(700) });
+  m.send({ type: 'targets', boxes: [box(-500), box(-300), box(250)] });
+  assert.equal(m.props('link', 'c').attrs['aria-current'], 'location');
+  // 아무 절도 지나지 않았으면 첫 절
+  m.send({ type: 'scroll', scroll: scrollAt(0) });
+  m.send({ type: 'targets', boxes: [box(100), box(400), box(800)] });
+  assert.equal(m.props('link', 'a').attrs['aria-current'], 'location');
+});
+
+test('TableOfContents: 크기가 바뀌면 스크롤 지켜보기를 다시 걸어 그때의 스크롤 상태로 다시 고른다', () => {
+  const m = tocMachine();
+  m.send({ type: 'watch' });
+  m.takeEffects();
+  m.send({ type: 'resized' });
+  const fx = m.takeEffects();
+  // 옛 스크립트처럼 그 자리의 값(보이는 높이·끝 닿음)을 다시 읽는다. 걸어 둔 처음 값을 그대로 쓰지 않는다
+  assert.ok(fx.some(f => f.type === 'observe' && f.id === 'scroll' && f.on === 'scroll'));
+  assert.ok(fx.some(f => f.type === 'measure' && f.css[0] === '--_folded'));
+});
+
+test('TableOfContents: build 는 목록을 VNode 로 내고(level 3 은 앞 항목의 하위 목록), 링크 이름의 낙타 표기 경계에 <wbr>', () => {
+  const m = tocMachine();
+  m.takeEffects();
+  m.api.build([{ id: 'a b', label: 'useState', level: 2 }, { id: 'c', label: 'getElementById', level: 3 }, { id: 'd', label: '정리', level: 2 }, { id: '', label: '빈 id' }]);
+  const kids = m.children('list');
+  assert.equal(kids.length, 2);
+  const [first, second] = kids;
+  const a = first.children[0];
+  assert.equal(a.attrs.href, '#a%20b');
+  assert.equal(a.attrs['data-cherrie-part'], 'link');
+  assert.deepEqual(a.children, ['use', { tag: 'wbr', key: 'w1' }, 'State']);
+  const sub = first.children[1];
+  assert.equal(sub.tag, 'ol');
+  assert.equal(sub.attrs['data-cherrie-part'], 'sublist');
+  assert.deepEqual(sub.children[0].children[0].children, ['get', { tag: 'wbr', key: 'w1' }, 'Element', { tag: 'wbr', key: 'w2' }, 'By', { tag: 'wbr', key: 'w3' }, 'Id']);
+  assert.deepEqual(second.children[0].children, ['정리']);
+  // 만든 링크로 지금 절을 고른다
+  m.send({ type: 'scroll', scroll: scrollAt(100) });
+  m.send({ type: 'targets', boxes: [box(-50), box(5), box(400)] });
+  assert.equal(m.children('list')[0].children[1].children[0].children[0].attrs['aria-current'], 'location');
+  // 마크업 목록(build 없음)은 건드리지 않는다
+  assert.equal(tocMachine().children('list'), undefined);
+});
+
+test('TableOfContents: 마크업 링크는 글자만 든 것만 <wbr> 을 넣고, fromHeadings 는 read-headings 로 읽어 build 한다', () => {
+  const m = navToc.create({ name: 'toc', options: {}, ids: {}, label: '', items: {
+    link: [{ key: 'p', href: '#p', text: 'fromHeadings', elements: 0 }, { key: 'i', href: '#i', text: 'withIcon', elements: 1 }, { key: 'k', href: '#k', text: '한글', elements: 0 }]
+  } });
+  assert.deepEqual(m.children('link', 'p'), ['from', { tag: 'wbr', key: 'w1' }, 'Headings']);
+  assert.equal(m.children('link', 'i'), undefined);
+  assert.equal(m.children('link', 'k'), undefined);
+  m.takeEffects();
+  m.api.fromHeadings('view', 'h2[id]');
+  const fx = m.takeEffects().find(f => f.type === 'read-headings');
+  assert.deepEqual(fx.within, { $part: 'root', key: 'view' });
+  assert.equal(fx.selector, 'h2[id]');
+  m.send({ ...fx.then, items: [{ id: 'x', label: '첫 절', level: 2 }] });
+  assert.equal(m.children('list').length, 1);
+});
+
+test('TableOfContents: 뿌리에 이름이 없으면 「이 쪽 목차」를 달고, 작성자가 다른 이름을 주면 그만 단다', () => {
+  const m = navToc.create({ name: 'toc', options: {}, ids: {}, label: '', items: {} });
+  assert.equal(m.props('root').attrs['aria-label'], '이 쪽 목차');
+  // 연결 층이 단 이름을 다시 읽어 와도 그대로
+  m.send({ type: '$label', label: '이 쪽 목차' });
+  assert.equal(m.props('root').attrs['aria-label'], '이 쪽 목차');
+  m.send({ type: '$label', label: '이 글 목차' });
+  assert.equal(m.props('root').attrs['aria-label'], undefined);
+  const named = navToc.create({ name: 'toc', options: {}, ids: {}, label: '문서 목차', items: {} });
+  assert.equal(named.props('root').attrs['aria-label'], undefined);
+});
+
+test('TableOfContents: data-offset 을 주면 그 값이 기준선이고 절의 scroll-margin-top 은 더하지 않는다', () => {
+  const m = tocMachine({ offset: 24 });
+  m.send({ type: 'scroll', scroll: scrollAt(100, { scrollPaddingTop: 200 }) });
+  m.send({ type: 'targets', boxes: [box(-50), box(40, '24px'), box(200)] });
+  assert.equal(m.props('link', 'a').attrs['aria-current'], 'location');
+});
+
+test('TableOfContents: 접힘은 --_folded 나 폭 질의로, 접히면 단추가 펴고 Esc 는 접고 단추로, 접힘이 풀리면 펼침도 푼다', () => {
+  const m = tocMachine({ fold: 1024 });
+  m.send({ type: 'watch' });
+  const watch = m.takeEffects();
+  assert.equal(watch.find(f => f.on === 'media').query, '(max-width: 1023.98px)');
+  m.send({ type: 'fold-css', boxes: [{ css: { '--_folded': '1' } }] });
+  assert.equal(m.props('root').attrs['data-folded'], true);
+  fire(m, 'toggle', 'click');
+  assert.equal(m.props('root').attrs['data-open'], true);
+  assert.equal(m.props('toggle').attrs['aria-expanded'], 'true');
+  fire(m, 'root', 'keydown', ev({ key: 'Escape' }));
+  assert.equal(m.props('root').attrs['data-open'], false);
+  assert.deepEqual(m.takeEffects().find(f => f.type === 'focus'), { type: 'focus', target: { $part: 'toggle' } });
+  m.api.open();
+  m.send({ type: 'fold-css', boxes: [{ css: { '--_folded': '0' } }] });
+  assert.equal(m.props('root').attrs['data-folded'], false);
+  assert.equal(m.props('root').attrs['data-open'], false);
+  m.send({ type: 'media', matches: true });
+  assert.equal(m.props('root').attrs['data-folded'], true);
+  m.api.open();
+  fire(m, 'link', 'click', ev(), info(), 'b');
+  assert.equal(m.props('root').attrs['data-open'], false);
+});
+
+test('Frame: 서랍이 열리면 다른 영역을 inert, 닫히기 직전(beforetoggle)에 먼저 풀고, 틀이 넓어지면 서랍을 닫는다', () => {
+  const m = navFrame.create({ name: 'frame', options: {}, ids: {}, items: {
+    region: [{ key: 'h', region: 'head' }, { key: 'n', region: 'nav', popover: true, id: 'nav' }, { key: 'm', region: 'main' }],
+    opener: [{ key: 'o', target: 'nav' }]
+  } });
+  fire(m, 'region', 'toggle', ev({ newState: 'open' }), info(), 'n');
+  assert.equal(m.props('region', 'h').attrs.inert, true);
+  assert.equal(m.props('region', 'n').attrs.inert, false);
+  const opened = m.takeEffects();
+  assert.equal(opened[0].type, 'focus-initial');
+  // 열린 동안 Tab 을 서랍 안에 가둔다
+  assert.deepEqual(opened[1], { type: 'observe', id: 'tab-loop', on: 'tab-loop', target: { $part: 'region', key: 'n' } });
+  // 넓어지면(768 이상) 닫기
+  m.send({ type: 'width', boxes: [{ clientWidth: 900 }] });
+  assert.deepEqual(m.takeEffects(), [{ type: 'hide-popover', target: { $part: 'region', key: 'n' } }]);
+  fire(m, 'region', 'beforetoggle', ev({ newState: 'closed' }), info(), 'n');
+  assert.equal(m.props('region', 'h').attrs.inert, false);
+  fire(m, 'region', 'toggle', ev({ newState: 'closed' }), info(), 'n');
+  assert.deepEqual(m.takeEffects(), [{ type: 'unobserve', id: 'tab-loop' }, { type: 'focus', target: { $part: 'opener', key: 'o' }, onlyIfFocusIn: [{ $part: 'region', key: 'n' }], orBody: true }]);
+});
+
+test('Frame: 칸 바꾸기 단추는 data-view 를 바꾸고, 건너뛰기 링크는 대상 칸이 숨었을 때만 막고 보이는 swap 칸으로', () => {
+  const m = navFrame.create({ name: 'frame', options: {}, ids: {}, items: {
+    region: [{ key: 's', region: 'sub', fold: 'swap' }, { key: 'm', region: 'main', id: 'main' }],
+    view: [{ key: 'v', view: 'main' }], skip: [{ key: 'k', href: '#main' }]
+  } });
+  m.send({ type: 'regions-measured', boxes: [{ css: { display: 'block' }, rect: { width: 400 } }, { css: { display: 'none' }, rect: { width: 0 } }] });
+  const e1 = fire(m, 'skip', 'click', ev(), info(), 'k');
+  assert.equal(e1.prevented, true);
+  const jump = m.takeEffects()[0];
+  assert.equal(jump.fallback.key, 's');
+  // 제목은 미리 tabindex 를 받지 않고, 초점을 옮길 때만 받는다(옛 동작)
+  assert.equal(m.props('heading', 'x').attrs.tabindex, undefined);
+  assert.ok(jump.strategies.every(st => st.makeFocusable === true));
+  fire(m, 'view', 'click', ev(), info(), 'v');
+  assert.equal(m.props('root').attrs['data-view'], 'main');
+  m.send({ type: 'regions-measured', boxes: [{ css: { display: 'none' }, rect: { width: 0 } }, { css: { display: 'block' }, rect: { width: 400 } }] });
+  const e2 = fire(m, 'skip', 'click', ev(), info(), 'k');
+  assert.equal(e2.prevented, false);
+});
+
+test('MobileMenu: 대화상자 코어를 쓰고, 여는 단추에 aria-expanded, 첫 초점은 링크, 링크를 누르면 닫는다', () => {
+  const m = navMobileMenu.create({ name: 'mobile-menu', options: { variant: 'dialog', alert: false }, ids: {}, items: { opener: [{ key: 'o' }], link: [{ key: 'l1' }] }, label: '메뉴' });
+  assert.equal(m.props('opener', 'o').attrs['aria-expanded'], 'false');
+  fire(m, 'opener', 'click', ev(), info(), 'o');
+  const fx = m.takeEffects();
+  assert.ok(fx.find(f => f.type === 'focus-initial').strategies.some(s => s.match === 'ref'));
+  assert.equal(m.props('opener', 'o').attrs['aria-expanded'], 'true');
+  assert.equal(m.props('opener', 'o').attrs['data-expanded'], true);
+  fire(m, 'link', 'click', ev(), info(), 'l1');
+  assert.equal(m.props('root').attrs['data-closing'], true);
+});
+
+test('TopNav: 스크롤 상자를 지켜 보고 맨 위가 아니면 data-scrolled', () => {
+  const m = navTopNav.create({ name: 'top-nav', options: {}, ids: {}, items: {} });
+  m.send({ type: 'watch' });
+  assert.equal(m.takeEffects().find(f => f.type === 'observe').on, 'scroll');
+  m.send({ type: 'scroll', scroll: { scrollTop: 40 } });
+  assert.equal(m.props('root').attrs['data-scrolled'], true);
+  m.send({ type: 'scroll', scroll: { scrollTop: 0 } });
+  assert.equal(m.props('root').attrs['data-scrolled'], false);
+});
+
+test('ScrollArea: 작성자가 준 tabindex 를 지키고, 없으면 0', () => {
+  assert.equal(navScrollArea.create({ name: 'scroll-area', options: {}, ids: {}, items: {} }).props('root').attrs.tabindex, '0');
+  assert.equal(navScrollArea.create({ name: 'scroll-area', options: { tabindex: '-1' }, ids: {}, items: {} }).props('root').attrs.tabindex, undefined);
+});
+
+// 입력 부품 묶음(0.2 7단계 input)의 코어 시험. 부품마다 tools/headless/input/<부품>.mjs 의 coreTests
+inputCoreTests({ test, ev, info, fire, types, sharedScope });
 /* ── 목록 상자 공용(listbox.js) ── */
 test('목록 상자 이동: 감아 돌기·끝에서 멈춤·PageUp/Down·가로 화살표', () => {
   assert.equal(navigate('ArrowDown', -1, 3), 0);
@@ -801,10 +2340,10 @@ test('MultiSelect: 최대 개수에 닿으면 안 고른 옵션이 꺼지고, �
   assert.equal(d.getState().open, false);
 });
 
-test('MultiSelect 제어 value: 고르기는 요청만, 같은 고른 목록은 같은 배열(=== 로 견줌)', () => {
+test('MultiSelect 제어 value: 고르기는 요청만, 같은 고른 목록은 같은 값(sameValue 로 견줌)', () => {
   const m = msInit();
   const c = multiSelect.controls.value;
-  assert.equal(c.get(m.getState()), c.get(m.getState()));
+  assert.ok(sameValue(c.get(m.getState()), c.get(m.getState())));
   assert.deepEqual(c.normalize(null), []);
   m.send({ type: '$controlled', name: 'value', on: true });
   m.api.open();
@@ -1040,7 +2579,7 @@ test('SegmentedControl: 붙이면 재고 지켜보고 준비, 고르면 다시 �
   } }));
   m.connect();
   let fx = m.takeEffects();
-  assert.deepEqual(types(fx), ['measure', 'observe-resize', 'watch-overflow', 'timer']);
+  assert.deepEqual(types(fx), ['measure-into', 'observe-resize', 'watch-overflow', 'timer']);
   assert.equal(fx[0].target.key, 'l2', '고른 칸의 label 을 잰다');
   assert.equal(fx[0].reveal, true);
   assert.equal(m.props('root').style['--_i'], '1');
@@ -1399,7 +2938,7 @@ test('List 제어 값: 제어하면 누르기는 요청만(고름·:select 없�
   assert.equal(m.takeEffects()[1].name, 'cherrie-list:select', '제어를 풀면 다시 스스로 고른다');
 });
 
-test('TreeList 제어 값: value·expanded 는 요청만, 막힌 접기는 초점을 올리지 않는다, 같은 내용의 펼침 목록은 같은 객체', () => {
+test('TreeList 제어 값: value·expanded 는 요청만, 막힌 접기는 초점을 올리지 않는다, 같은 내용의 펼침 목록은 같은 값', () => {
   const items = [
     { key: 'p', depth: 0, expanded: 'true', text: 'p', value: 'p' },
     { key: 's', depth: 1, expanded: 'false', text: 's', value: 's' },
@@ -1410,7 +2949,7 @@ test('TreeList 제어 값: value·expanded 는 요청만, 막힌 접기는 초�
   const C = treeList.controls;
   assert.equal(C.value.get(m.getState()), 'r');
   assert.deepEqual([...C.expanded.get(m.getState())], ['p']);
-  assert.equal(C.expanded.get(m.getState()), C.expanded.normalize(['p']), '같은 내용이면 === 로 같다');
+  assert.ok(sameValue(C.expanded.get(m.getState()), C.expanded.normalize(['p'])), '같은 내용이면 sameValue 로 같다');
   m.send({ type: '$controlled', name: 'value', on: true });
   m.send({ type: '$controlled', name: 'expanded', on: true });
   fire(m, 'item', 'keydown', ev({ key: 'Enter' }), info({ self: true }), 's');
@@ -1429,20 +2968,20 @@ test('TreeList 제어 값: value·expanded 는 요청만, 막힌 접기는 초�
   const items0 = m.getState().items;
   m.send({ type: '$control', name: 'expanded', value: ['s', 'p'] });
   assert.equal(m.getState().items, items0, '같은 집합이면 항목은 그대로다');
-  assert.equal(C.expanded.get(m.getState()), C.expanded.normalize(['s', 'p']), '부모가 준 차례 그대로 돌려준다(되울림 없음)');
+  assert.deepEqual([...C.expanded.get(m.getState())], ['s', 'p'], '부모가 준 차례 그대로 돌려준다(되울림 없음)');
   m.send({ type: '$control', name: 'value', value: 'a' });
   assert.equal(m.props('item', 'a').attrs['aria-selected'], 'true');
   assert.equal(m.props('item', 'r').attrs['aria-selected'], 'false');
 });
 
-// 연결 층은 normalize(prop) === get(state) 로 견준다. 다르면 on<값>Change 를 부르고 되돌리기를 되풀이한다(되울림)
+// 연결 층은 sameValue(normalize(prop), get(state)) 로 견준다(core/values.js). 다르면 on<값>Change 를 부르고 되돌리기를 되풀이한다(되울림)
 const settles = (spec, m, name, prop) => {
   m.send({ type: '$controlled', name, on: true });
   m.send({ type: '$control', name, value: prop });
-  return spec.controls[name].get(m.getState()) === spec.controls[name].normalize(prop);
+  return sameValue(spec.controls[name].get(m.getState()), spec.controls[name].normalize(prop));
 };
 
-test('제어 값 되울림 없음: MultiSelect value·TreeList expanded 를 부모가 새 배열·다른 차례·없는 값으로 줘도 get 이 그 값과 === 다', () => {
+test('제어 값 되울림 없음: MultiSelect value·TreeList expanded 를 부모가 새 배열·다른 차례·없는 값으로 줘도 get 이 그 값과 같다', () => {
   for (const v of [['go', 'ts'], ['ts', 'go'], ['zz'], ['ts', 'zz'], [], ['ts', 'ts']]) {
     assert.ok(settles(multiSelect, msInit(), 'value', v.slice()), `MultiSelect value ${JSON.stringify(v)}`);
   }
@@ -1484,5 +3023,616 @@ test('TreeList 체크: 부모 체크는 자손 모두, 일부면 mixed, 처음 �
   assert.deepEqual(['p', 'a', 'b'].map(k => m.props('item', k).attrs['aria-checked']), ['mixed', 'true', 'false']);
 });
 
+/* ── 7단계 묶음 B(float): 떠 있는 층·알림 ── */
+const mk = (spec, options = {}, ids = {}, items = {}) => spec.create({ name: spec.name, options, ids, items });
+
+test('Popover: 키보드로 열면 첫 조작 요소, 포인터로 열면 상자, 닫히면 초점이 안에 있을 때만 단추로', () => {
+  const m = mk(popover, {}, { content: 'p1' });
+  assert.equal(m.props('root').attrs.popovertarget, 'p1');
+  assert.equal(m.props('root').attrs['aria-expanded'], 'false');
+  fire(m, 'root', 'click', ev({ detail: 0 }));
+  fire(m, 'content', 'toggle', ev({ newState: 'open' }));
+  assert.deepEqual(types(m.takeEffects()), ['position', 'focus-initial']);
+  assert.equal(m.props('root').attrs['aria-expanded'], 'true');
+  assert.equal(m.props('content').attrs['data-open'], true);
+  fire(m, 'content', 'toggle', ev({ newState: 'closed' }));
+  const back = m.takeEffects();
+  assert.deepEqual(back.map(f => [f.type, f.target.$part, !!f.orBody]), [['focus', 'root', true]]);
+  fire(m, 'root', 'click', ev({ detail: 1 }));
+  fire(m, 'content', 'toggle', ev({ newState: 'open' }));
+  assert.deepEqual(m.takeEffects().map(f => [f.type, f.target.$part]), [['position', 'content'], ['focus', 'content']]);
+  fire(m, 'closer', 'click', ev(), info(), 'k1');
+  assert.deepEqual(types(m.takeEffects()), ['hide-popover']);
+});
+
+test('Popover: 작성자 tabindex 는 건드리지 않고, 열림의 원천은 브라우저 popover(toggle 은 사실)다', () => {
+  assert.equal(mk(popover, { tabindex: '0' }).props('content').attrs.tabindex, undefined);
+  assert.equal(mk(popover, {}).props('content').attrs.tabindex, '-1');
+  // Menu 와 같다: 제어 중이어도 toggle 은 관문을 지나지 않고, 연결 층이 부모에게 알린 뒤 부모 값으로 되돌린다
+  const m = mk(popover);
+  m.send({ type: '$controlled', name: 'open', on: true });
+  fire(m, 'content', 'toggle', ev({ newState: 'open' }));
+  assert.equal(m.getState().open, true);
+  m.send({ type: '$control', name: 'open', value: false });
+  assert.deepEqual(types(m.takeEffects()), ['position', 'focus', 'hide-popover']);
+});
+
+test('Tooltip: aria-describedby 를 잇고, 가리키는 동안만 Esc 를 듣고, Esc 는 data-dismissed', () => {
+  const m = mk(tooltip, { describedby: 'help', side: 'left', align: 'start' }, { tip: 't1' });
+  assert.equal(m.props('trigger').attrs['aria-describedby'], 'help t1');
+  assert.deepEqual([m.props('tip').attrs['data-side'], m.props('tip').attrs['data-align']], ['top', 'start'], '모르는 쪽은 top');
+  assert.equal(m.props('tip').attrs['data-open'], false);
+  fire(m, 'root', 'pointerenter');
+  assert.deepEqual(types(m.takeEffects()), ['listen-key']);
+  assert.equal(m.props('tip').attrs['data-open'], true);
+  fire(m, 'root', 'focusin');
+  assert.deepEqual(m.takeEffects(), [], '이미 듣고 있다');
+  m.send({ type: 'escape' });
+  assert.equal(m.props('root').attrs['data-dismissed'], true);
+  assert.equal(m.props('tip').attrs['data-open'], false);
+  fire(m, 'root', 'pointerleave');
+  fire(m, 'root', 'focusout', ev(), info({ relatedInside: false }));
+  assert.deepEqual(types(m.takeEffects()), ['unlisten']);
+  fire(m, 'root', 'pointerenter');
+  assert.equal(m.props('root').attrs['data-dismissed'], false, '다시 가리키면 푼다');
+  // 아무도 가리키지 않을 때의 Esc 는 닫지 않는다
+  const idle = mk(tooltip, {});
+  idle.send({ type: 'escape' });
+  assert.equal(idle.props('root').attrs['data-dismissed'], false);
+});
+
+test('HoverCard: 손가락은 무시, 가리키면 지연 뒤 열고, Esc 뒤에는 다시 가리킬 때까지 열지 않는다', () => {
+  const m = mk(hoverCard, { openDelay: 300 });
+  fire(m, 'root', 'pointerenter', ev({ pointerType: 'touch' }));
+  assert.deepEqual(m.takeEffects(), []);
+  fire(m, 'root', 'pointerenter', ev({ pointerType: 'mouse' }));
+  const fx = m.takeEffects();
+  assert.deepEqual(fx.map(f => f.type), ['cancel-timer', 'timer']);
+  assert.equal(fx[1].ms, 300);
+  m.send(fx[1].then);
+  assert.deepEqual(types(m.takeEffects()), ['cancel-timer', 'show-popover', 'position', 'listen-key', 'emit']);
+  assert.equal(m.props('trigger').attrs['aria-expanded'], 'true');
+  assert.equal(m.props('card').attrs.popover, 'manual');
+  m.send({ type: 'escape' });
+  assert.deepEqual(types(m.takeEffects()), ['cancel-timer', 'unlisten', 'hide-popover', 'focus']);
+  m.send({ type: 'show' });
+  assert.equal(m.getState().open, false, '닫은 뒤 다시 가리키기 전에는 열지 않는다');
+  fire(m, 'root', 'pointerleave', ev({ pointerType: 'mouse' }));
+  m.send({ type: 'show' });
+  assert.equal(m.getState().open, true);
+});
+
+test('HoverCard: 키보드 초점이 트리거에 오면 바로, 포인터 초점이면 열지 않는다. 처음에는 aria-expanded 를 적지 않는다', () => {
+  const m = mk(hoverCard);
+  assert.equal(m.props('trigger').attrs['aria-expanded'], undefined);
+  fire(m, 'root', 'focusin', ev(), info({ targetParts: ['trigger'], focusVisible: false }));
+  assert.equal(m.getState().open, false);
+  fire(m, 'root', 'focusout', ev(), info({ relatedInside: false }));
+  fire(m, 'root', 'focusin', ev(), info({ targetParts: ['trigger'], focusVisible: true }));
+  assert.equal(m.getState().open, true);
+});
+
+test('Banner: 닫기는 막을 수 있는 사건 → data-closing → hidden, show 로 다시, 마크업 hidden 을 따른다', () => {
+  const m = mk(banner);
+  fire(m, 'closer', 'click', ev(), info(), 'k1');
+  const [e] = m.takeEffects();
+  assert.equal(e.type, 'emit');
+  assert.equal(e.name, 'cherrie-banner:dismiss');
+  assert.equal(e.cancelable, true);
+  assert.deepEqual(e.detail.banner, { $part: 'root' });
+  assert.equal(m.getState().status, 'shown', '앱이 막을 수 있게 사건 뒤에 닫는다');
+  m.send(e.then);
+  assert.equal(m.props('root').attrs['data-closing'], true);
+  const [exit] = m.takeEffects();
+  m.send(exit.then);
+  assert.deepEqual(m.props('root').attrs, { hidden: true, 'data-closing': false });
+  m.api.show();
+  assert.equal(m.props('root').attrs.hidden, false);
+  m.send({ type: '$options', options: { hidden: true } });
+  assert.equal(m.getState().status, 'hidden');
+  assert.equal(mk(banner, { hidden: true }).getState().status, 'hidden');
+});
+
+test('Toast: 종류별 칸·자동 닫힘·멈춤과 남은 시간·닫힘 움직임 뒤 빼기·단추의 JSON', () => {
+  const m = mk(toast, {}, {}, { trigger: [{ key: 'b1', opts: '{"tone":"success","title":"저장"}' }, { key: 'b2', opts: '{망가짐' }] });
+  m.send({ type: 'show', opts: { tone: 'success', title: '저장했습니다' }, now: 1000 });
+  let fx = m.takeEffects();
+  assert.deepEqual(fx.map(f => f.type), ['into-modal', 'show-popover', 'timer']);
+  assert.equal(fx[2].ms, 5000);
+  const [t] = m.children('status');
+  assert.equal(t.attrs['data-tone'], 'success');
+  assert.equal(m.children('alert').length, 0);
+  m.send({ type: 'show', opts: { tone: 'danger', title: '실패' }, now: 1000 });
+  assert.deepEqual(types(m.takeEffects()), ['into-modal', 'show-popover'], '오류는 저절로 닫히지 않는다');
+  assert.equal(m.children('alert').length, 1);
+  m.send({ type: 'pause', id: t.key, now: 4500 });
+  assert.equal(m.getState().items[0].left, 1500);
+  m.send({ type: 'pause', id: t.key, now: 6000 });
+  m.send({ type: 'resume', id: t.key, now: 7000 });
+  fx = m.takeEffects();
+  assert.equal(fx[fx.length - 1].ms, 1000, '남은 시간은 1초보다 줄지 않는다');
+  m.send({ type: 'dismiss', id: t.key });
+  fx = m.takeEffects();
+  assert.deepEqual(fx.map(f => f.type), ['cancel-timer', 'exit']);
+  assert.deepEqual(fx[1].target, { $part: 'status', key: t.key });
+  assert.equal(m.children('status')[0].attrs['data-closing'], true);
+  m.send(fx[1].then);
+  assert.equal(m.children('status').length, 0);
+  fire(m, 'trigger', 'click', ev(), info(), 'b2');
+  assert.equal(m.getState().items.length, 1, '읽을 수 없는 JSON 은 무시');
+  fire(m, 'trigger', 'click', ev(), info(), 'b1');
+  assert.equal(m.children('status')[0].children[1].children[0].children[0], '저장');
+  // 되돌리기 단추: 앱의 함수를 부르고 닫는다
+  let called = 0;
+  const api = m.api.show({ tone: 'info', title: 'x', action: { label: '되돌리기', onClick: () => { called++; } } });
+  const node = m.children('status').find(v => v.key === api.id);
+  const action = node.children[1].children.find(c => c.attrs['data-cherrie-part'] === 'action');
+  action.on.click(ev(), info());
+  assert.equal(called, 1);
+  assert.equal(m.getState().items.find(x => x.id === api.id).closing, true);
+});
+
+test('Toast: 열린 모달 안 영역에 넘기면(handoff) 그 영역이 띄우고 이 영역은 거둔다. API close 도 넘긴 영역으로 간다', () => {
+  const doc = mk(toast, {}, {}, {});
+  const box = mk(toast, {}, {}, {});
+  const api = doc.api.show({ tone: 'success', title: '저장' });
+  const [into] = doc.takeEffects();
+  assert.deepEqual([into.type, into.handoff.type, into.then], ['into-modal', 'add', { type: 'handed', id: api.id }]);
+  // 실행기가 모달 안 영역에 넘기고 이쪽에 handed 를 보낸다
+  box.send(into.handoff);
+  assert.deepEqual(types(box.takeEffects()), ['show-popover', 'timer'], '받은 영역이 띄우고 자동 닫힘을 건다');
+  assert.equal(box.children('status')[0].key, api.id, '같은 id');
+  doc.send(into.then);
+  assert.equal(doc.children('status').length, 0, '넘긴 영역에서는 거둔다');
+  assert.ok(doc.takeEffects().some(f => f.type === 'cancel-timer'));
+  api.close();
+  const [fwd] = doc.takeEffects();
+  assert.deepEqual([fwd.type, fwd.handoff], ['into-modal', { type: 'dismiss', id: api.id }], '닫기 요청을 넘긴 영역으로 보낸다');
+  box.send(fwd.handoff);
+  assert.equal(box.getState().items[0].closing, true);
+  // 넘기지 않은 토스트의 close 는 이 영역에서 닫는다
+  const own = doc.api.show({ title: 'x' });
+  doc.takeEffects();
+  own.close();
+  assert.deepEqual(types(doc.takeEffects()), ['cancel-timer', 'exit']);
+});
+
+test('Toast: 영역은 popover=manual, 띄울 때 raise. 초점이 다른 토스트로 옮기면 앞 토스트는 다시 흐른다(옛 t.contains)', () => {
+  const m = mk(toast);
+  assert.equal(m.props('root').attrs.popover, 'manual');
+  m.send({ type: 'show', opts: { title: 'a' }, now: 0 });
+  m.send({ type: 'show', opts: { title: 'b' }, now: 0 });
+  const fx0 = m.takeEffects();
+  assert.deepEqual([fx0[0].type, fx0[1].type, fx0[1].raise], ['into-modal', 'show-popover', true], '모달 안으로 옮기기(바닐라만 함)와 다시 올리기');
+  const [a, b] = m.children('status');
+  const on = node => node.on;
+  // a 에 초점 → 멈춤
+  on(a).focusin(ev(), info());
+  assert.ok(types(m.takeEffects()).includes('cancel-timer'));
+  // a 안에서 a 의 닫기 단추로: focusout(안) → 0ms 타이머, 곧 a 의 focusin 이 와서 푼다 → 계속 멈춤
+  on(a).focusout(ev(), info({ relatedInside: true }));
+  let fx = m.takeEffects();
+  assert.deepEqual(fx.map(f => [f.type, f.ms]), [['timer', 0]]);
+  on(a).focusin(ev(), info());
+  assert.deepEqual(types(m.takeEffects()).slice(0, 1), ['cancel-timer'], '같은 토스트 안이면 0ms 타이머를 푼다');
+  // a → b: a 의 0ms 타이머는 풀리지 않고 울려 a 가 다시 흐른다
+  on(a).focusout(ev(), info({ relatedInside: true }));
+  const [t0] = m.takeEffects();
+  on(b).focusin(ev(), info());
+  m.takeEffects();
+  m.send(t0.then);
+  fx = m.takeEffects();
+  assert.deepEqual(fx.map(f => [f.type, f.id]), [['timer', `toast-${a.key}`]], '앞 토스트는 다시 흐른다');
+  // 영역 밖으로 나가면 바로 흐른다
+  on(b).focusout(ev(), info({ relatedInside: false }));
+  assert.deepEqual(m.takeEffects().map(f => f.id), [`toast-${b.key}`]);
+});
+
+test('InlineConfirm: 시작 → 취소에 초점, 확인 → 바쁨 → 실패 문장 → 성공, 막지 않으면 바로 끝', () => {
+  const m = mk(inlineConfirm, { idleLabel: '연결 해제', busyLabel: '해제하는 중…' });
+  assert.equal(m.props('box').attrs.hidden, true);
+  assert.equal(m.props('error'), null);
+  assert.equal(m.children('confirm'), undefined, '바쁘기 전에는 단추 글자를 건드리지 않는다');
+  fire(m, 'start', 'click');
+  assert.deepEqual(m.takeEffects().map(f => f.target.$part), ['cancel']);
+  assert.equal(m.props('root').attrs['data-status'], 'confirm');
+  fire(m, 'confirm', 'click');
+  const [e] = m.takeEffects();
+  assert.equal(e.name, 'cherrie-inline-confirm:confirm');
+  assert.deepEqual(m.children('confirm'), ['해제하는 중…']);
+  assert.equal(m.props('cancel').attrs.disabled, true);
+  e.detail.fail('서버에 닿지 못했습니다');
+  assert.equal(m.props('root').attrs['data-status'], 'confirm');
+  assert.equal(m.props('error').attrs.role, 'alert');
+  assert.equal(m.children('error')[1].children[0], '서버에 닿지 못했습니다');
+  assert.deepEqual(m.takeEffects().map(f => f.target.$part), ['confirm'], '실패 뒤에는 확인 단추에 초점');
+  e.detail.done();
+  assert.equal(m.getState().status, 'confirm', '끝난 요청의 done 은 무시');
+  fire(m, 'confirm', 'click');
+  const [e2] = m.takeEffects();
+  m.send(e2.then);
+  assert.equal(m.getState().status, 'idle', '아무도 막지 않으면 바로 끝낸다');
+  const a = mk(inlineConfirm, { async: true });
+  a.send({ type: 'start' }); a.send({ type: 'ok' });
+  const [e3] = a.takeEffects().filter(f => f.type === 'emit');
+  a.send(e3.then);
+  assert.equal(a.getState().status, 'busy', 'data-async 면 done 을 기다린다');
+  fire(a, 'root', 'keydown', ev({ key: 'Escape' }));
+  assert.equal(a.getState().status, 'busy', '바쁜 동안 Esc 는 닫지 않는다');
+});
+
+test('CopyButton: 이름 짓기, 클립보드 성공·실패, 말풍선은 처음부터 popover 다(옛 2px 자리 버릇을 버림)', () => {
+  assert.equal(mk(copyButton, { copy: 'a'.repeat(41) }).props('root').attrs['aria-label'], '복사');
+  assert.equal(mk(copyButton, { copy: 'x', label: '명령 복사' }).props('root').attrs['aria-label'], undefined);
+  const m = mk(copyButton, { targetText: '  --gap  ' });
+  assert.equal(m.props('root').attrs['aria-label'], '--gap 복사');
+  assert.equal(m.props('bubble').attrs.popover, 'manual', '처음 복사 전에도 popover 라 글자 줄에 자리를 차지하지 않는다');
+  fire(m, 'root', 'click');
+  // 누른 때 대상의 값을 읽는다(처음 읽은 targetText 가 아니라 지금 입력 칸의 값)
+  const [r] = m.takeEffects();
+  assert.deepEqual([r.type, r.target], ['read-text', { $part: 'target' }]);
+  m.send({ ...r.then, text: '  --gap  ' });
+  const [c] = m.takeEffects();
+  assert.deepEqual([c.type, c.text], ['clipboard', '--gap']);
+  fire(m, 'root', 'click');
+  m.send({ ...m.takeEffects()[0].then, text: 'typed-token' });
+  assert.equal(m.takeEffects()[0].text, 'typed-token', '친 값이 바뀌면 바뀐 값을 복사한다');
+  assert.equal(m.props('root').attrs['aria-label'], 'typed-token 복사');
+  const fixed = mk(copyButton, { copy: 'npm i' });
+  fire(fixed, 'root', 'click');
+  assert.deepEqual(fixed.takeEffects().map(f => [f.type, f.text]), [['clipboard', 'npm i']], 'data-copy 는 읽지 않고 바로 쓴다');
+  m.send(c.then);
+  let fx = m.takeEffects();
+  assert.deepEqual(fx.map(f => f.type), ['hide-popover', 'show-popover', 'announce', 'emit', 'timer']);
+  assert.equal(fx[4].ms, 1500);
+  assert.deepEqual(fx[3].detail, { text: '--gap', ok: true });
+  assert.equal(m.props('root').attrs['data-copied'], true);
+  assert.equal(m.props('bubble').attrs.popover, 'manual');
+  assert.deepEqual(m.children('bubble'), ['복사했습니다']);
+  m.send(c.otherwise);
+  fx = m.takeEffects();
+  assert.equal(fx[0].type, 'select-text');
+  assert.equal(fx[fx.length - 1].ms, 3000);
+  assert.equal(m.props('root').attrs['data-copied'], false);
+  m.send({ type: 'flash-end' });
+  assert.deepEqual(types(m.takeEffects()), ['hide-popover']);
+  const none = mk(copyButton, {});
+  fire(none, 'root', 'click');
+  none.send({ ...none.takeEffects()[0].then, text: '   ' });
+  assert.deepEqual(none.takeEffects(), [], '복사할 글자가 없으면 아무것도 하지 않는다');
+  assert.deepEqual(copyButton.parts.target.find[1], { sibling: 'previous', notParts: ['bubble', 'live'] }, '앞 단추의 말풍선·알림 칸은 대상이 아니다');
+});
+
+test('CopyButton: 지은 이름을 다시 읽어도 작성자 이름으로 받지 않고, 나중에 받은 대상 글자로 이름을 짓는다', () => {
+  // React 처럼 처음에는 문서를 못 읽고(targetText 없음) 그린 뒤 $options 로 받는 경우
+  const m = mk(copyButton, {});
+  assert.equal(m.props('root').attrs['aria-label'], '복사');
+  m.send({ type: '$options', options: { targetText: 'cherrie-btn--key', label: '복사', ownText: '' } });
+  assert.equal(m.props('root').attrs['aria-label'], 'cherrie-btn--key 복사', '지은 「복사」를 작성자 이름으로 받지 않고 대상 글자로 다시 짓는다');
+  // 지어 단 이름을 다시 읽어 와도 그대로다(받아들이면 이름을 거두고 다시 짓는 되돌이가 생긴다)
+  m.send({ type: '$options', options: { targetText: 'cherrie-btn--key', label: 'cherrie-btn--key 복사', ownText: '' } });
+  assert.equal(m.props('root').attrs['aria-label'], 'cherrie-btn--key 복사');
+  // 작성자가 다른 이름을 달면 그것을 따른다(지어 단 이름은 거둔다)
+  m.send({ type: '$options', options: { targetText: 'cherrie-btn--key', label: '단추 이름 복사', ownText: '' } });
+  assert.equal(m.props('root').attrs['aria-label'], undefined);
+});
+
+/* ── 하단 시트: Dialog 기계 위에 높이 단계와 끌기 ── */
+// 열고 화면 높이를 잰 시트. 뿌리 높이 900, 패널 높이 868 이면 반 높이의 --_y 는 868 - 450 = 418
+const openSheet = (options = {}, { O = 900, H = 868, translate = '0px 418px' } = {}) => {
+  const m = mk(bottomSheet, { snap: 'half', dismissible: 'true', ...options });
+  m.send({ type: 'open' });
+  const fx = m.takeEffects();
+  for (const f of fx.filter(f => f.type === 'measure')) {
+    const box = f.then.which === 'root' ? { clientHeight: O, offsetHeight: O, css: {} } : { clientHeight: H, offsetHeight: H, css: { translate } };
+    m.send({ ...f.then, boxes: [box] });
+  }
+  return { m, fx };
+};
+const y = m => m.props('panel').style['--_y'];
+const ptr = (m, type, clientY, t, extra = {}) => fire(m, 'panel', type, ev({ pointerId: 1, clientY, button: 0, pointerType: 'mouse', timeStamp: t }), info(extra));
+
+test('BottomSheet: 열면 Dialog 의 열기에 더해 재기·지켜보기를 붙이고, 닫히면 뗀다. 첫 초점은 본문 → 패널(머리의 X·손잡이 아님)', () => {
+  const { m, fx } = openSheet();
+  assert.deepEqual(types(fx), ['show-modal', 'focus-initial', 'emit', 'measure', 'measure', 'observe', 'observe']);
+  const focus = fx.find(f => f.type === 'focus-initial');
+  assert.deepEqual(focus.strategies.map(s => [s.match, s.within && s.within.$part]), [['autofocus', 'panel'], ['tabbable', 'body']]);
+  assert.equal(focus.fallback.$part, 'panel');
+  assert.equal(fx[2].name, 'cherrie-bottom-sheet:open');
+  assert.equal(y(m), '418px');
+  assert.equal(m.props('root').attrs['data-snap'], 'half');
+  fire(m, 'closer', 'click');
+  assert.deepEqual(types(m.takeEffects()), ['exit', 'unobserve', 'unobserve']);
+});
+
+test('BottomSheet: 손잡이 click 은 반 ↔ 전체, ArrowUp·ArrowDown, 바꿀 때마다 snap 이벤트. 이름은 작성자 것이 이긴다', () => {
+  const { m } = openSheet();
+  assert.equal(m.props('grabber').attrs['aria-label'], '시트 높이 바꾸기');
+  fire(m, 'grabber', 'click');
+  assert.equal(y(m), '0px');
+  assert.deepEqual(m.takeEffects().map(f => f.detail), [{ snap: 'full' }]);
+  const down = fire(m, 'grabber', 'keydown', ev({ key: 'ArrowDown' }));
+  assert.equal(down.prevented, true);
+  assert.equal(m.props('root').attrs['data-snap'], 'half');
+  fire(m, 'grabber', 'keydown', ev({ key: 'ArrowUp' }));
+  assert.equal(m.getState().snap, 'full');
+  const named = mk(bottomSheet, { grabberLabel: '높이' });
+  assert.equal(named.props('grabber').attrs['aria-label'], '높이');
+});
+
+test('BottomSheet: 6px 넘게 움직여야 끌기를 시작하고 포인터를 붙잡는다. 끄는 동안 --_y 는 손가락을 따르고 끝은 가장 가까운 단계', () => {
+  const { m } = openSheet();
+  ptr(m, 'pointerdown', 500, 0);
+  const small = ptr(m, 'pointermove', 504, 16);
+  assert.equal(small.prevented, false, '6px 안은 끌기가 아니다');
+  assert.equal(m.props('root').attrs['data-dragging'], false);
+  const move = ptr(m, 'pointermove', 600, 32);
+  assert.equal(move.prevented, true, '끄는 중에는 기본 동작(손가락 스크롤)을 막는다');
+  assert.deepEqual(types(m.takeEffects()), ['pointer-capture']);
+  assert.equal(m.props('root').attrs['data-dragging'], true);
+  assert.equal(y(m), '518px');
+  // 멈춘 채 놓으면(마지막 속도 0) 518 은 반 높이(418)가 가장 가깝다
+  ptr(m, 'pointermove', 600, 300);
+  ptr(m, 'pointerup', 600, 400);
+  const fx = m.takeEffects();
+  assert.deepEqual(types(fx), ['pointer-capture', 'timer', 'emit']);
+  assert.equal(fx[0].release, true);
+  assert.equal(y(m), '418px');
+  assert.equal(m.props('root').attrs['data-dragging'], false);
+});
+
+test('BottomSheet: 놓을 때 속도로 200ms 더 간 자리를 본다. 전체에서 휙 내려도 절반 아래 중간을 넘지 않으면 닫지 않는다', () => {
+  // 반 높이에서 위로 빠르게(1px/ms): 자리 368 이지만 내다본 자리 168 → 전체
+  let { m } = openSheet();
+  ptr(m, 'pointerdown', 500, 0); ptr(m, 'pointermove', 490, 10); ptr(m, 'pointermove', 450, 50); ptr(m, 'pointerup', 450, 60);
+  assert.equal(m.getState().snap, 'full');
+  // 전체에서 아래로 아주 빠르게(5px/ms): 자리 300(중간 643 전)이면 닫힘이 가장 가까워도 반 높이
+  ({ m } = openSheet({ snap: 'full' }));
+  ptr(m, 'pointerdown', 100, 0); ptr(m, 'pointermove', 350, 50); ptr(m, 'pointermove', 400, 60); ptr(m, 'pointerup', 400, 70);
+  assert.equal(m.getState().status, 'open');
+  assert.equal(m.getState().snap, 'half');
+  // 중간을 넘겨 놓으면 닫힌다
+  ({ m } = openSheet({ snap: 'full' }));
+  ptr(m, 'pointerdown', 100, 0); ptr(m, 'pointermove', 750, 500); ptr(m, 'pointermove', 800, 600); ptr(m, 'pointerup', 800, 610);
+  assert.equal(m.getState().status, 'closing');
+  assert.deepEqual(types(m.takeEffects()).filter(t => t !== 'pointer-capture' && t !== 'timer'), ['exit', 'unobserve', 'unobserve']);
+});
+
+test('BottomSheet: data-dismissible="false" 면 Esc·막 누르기·끌어 내리기로 닫지 않고 반 높이 아래로 끌리지 않는다. 닫는 단추는 닫는다', () => {
+  const { m } = openSheet({ dismissible: 'false' });
+  const esc = fire(m, 'root', 'cancel');
+  assert.equal(esc.prevented, true, '브라우저가 닫지 못하게 막는다');
+  assert.equal(m.getState().status, 'open');
+  // keydown Esc 도 막는다: close watcher 가 돌지 않게(Chrome 은 거듭 온 Esc 의 cancel 을 취소할 수 없게 낸다). 안에 열린 popover 가 있으면 막지 않는다
+  assert.equal(fire(m, 'root', 'keydown', ev({ key: 'Escape' })).prevented, true);
+  assert.equal(fire(m, 'root', 'keydown', ev({ key: 'Escape' }), info({ popoverInside: true })).prevented, false, '안의 popover 가 먼저 닫힌다');
+  assert.equal(fire(m, 'root', 'keydown', ev({ key: 'Enter' })).prevented, false);
+  assert.equal(m.getState().status, 'open', '미리 돌려 본 전이는 상태를 바꾸지 않는다');
+  fire(m, 'root', 'pointerdown', ev(), info({ self: true }));
+  fire(m, 'root', 'click', ev(), info({ self: true }));
+  assert.equal(m.getState().status, 'open');
+  ptr(m, 'pointerdown', 500, 0); ptr(m, 'pointermove', 900, 400);
+  assert.equal(y(m), '418px', '반 높이 아래로 내려가지 않는다');
+  ptr(m, 'pointerup', 900, 1000);
+  assert.equal(m.getState().status, 'open');
+  m.send(m.takeEffects().find(f => f.type === 'timer').then);
+  fire(m, 'closer', 'click');
+  assert.equal(m.getState().status, 'closing');
+  // 비교: 닫을 수 있는 시트는 Esc 로 닫힌다
+  const { m: open } = openSheet();
+  open.takeEffects();
+  assert.equal(fire(open, 'root', 'keydown', ev({ key: 'Escape' })).prevented, false, '닫을 수 있는 시트는 Esc 를 막지 않는다');
+  assert.deepEqual(open.takeEffects(), [], '미리 돌려 본 전이의 효과(exit)는 버린다');
+  assert.equal(open.getState().status, 'open');
+  fire(open, 'root', 'cancel');
+  assert.equal(open.getState().status, 'closing');
+});
+
+test('BottomSheet: 입력 칸·맨 위가 아닌 본문에서는 끌지 않고, 가운데 상자(translate: none)는 --_y 를 두지 않고 끌지 않는다', () => {
+  let { m } = openSheet();
+  ptr(m, 'pointerdown', 500, 0, { inField: true }); ptr(m, 'pointermove', 600, 50);
+  assert.equal(m.props('root').attrs['data-dragging'], false);
+  m.send({ type: 'sheet-scroll', scroll: { scrollTop: 120 } });
+  assert.equal(m.props('body').attrs['data-at-top'], 'false');
+  ptr(m, 'pointerdown', 500, 0, { targetParts: ['body'] }); ptr(m, 'pointermove', 600, 50);
+  assert.equal(m.props('root').attrs['data-dragging'], false, '본문 스크롤이 먼저다');
+  // 비교: 맨 위 본문에서는 끈다
+  m.send({ type: 'sheet-scroll', scroll: { scrollTop: 0 } });
+  ptr(m, 'pointerdown', 500, 0, { targetParts: ['body'] }); ptr(m, 'pointermove', 600, 50);
+  assert.equal(m.props('root').attrs['data-dragging'], true);
+  ({ m } = openSheet({}, { translate: 'none' }));
+  assert.equal(y(m), null, '--_y 를 지운다');
+  ptr(m, 'pointerdown', 500, 0); ptr(m, 'pointermove', 600, 50);
+  assert.equal(m.props('root').attrs['data-dragging'], false);
+});
+
+test('BottomSheet: 끌고 난 같은 차례의 click 은 삼키고(닫는 단추도), 타이머 뒤에는 다시 받는다', () => {
+  const { m } = openSheet();
+  ptr(m, 'pointerdown', 500, 0); ptr(m, 'pointermove', 520, 300); ptr(m, 'pointerup', 520, 400);
+  const timer = m.takeEffects().find(f => f.type === 'timer');
+  const click = fire(m, 'panel', 'click');
+  assert.equal(click.prevented && click.stopped, true);
+  fire(m, 'closer', 'click');
+  assert.equal(m.getState().status, 'open');
+  m.send(timer.then);
+  fire(m, 'closer', 'click');
+  assert.equal(m.getState().status, 'closing');
+});
+
+test('BottomSheet: 제어 중인 snap 은 사용자가 바꿔도 단계만 그대로 두고 요청을 쌓는다. 끌기를 놓은 끝(포인터 놓기)은 남는다', () => {
+  const { m } = openSheet();
+  m.send({ type: '$controlled', name: 'snap', on: true });
+  fire(m, 'grabber', 'click');
+  assert.equal(m.getState().snap, 'half');
+  assert.deepEqual(m.takeRequests(), [{ name: 'snap', value: 'full' }]);
+  assert.deepEqual(m.takeEffects(), [], '바뀌지 않았으니 snap 이벤트도 없다');
+  ptr(m, 'pointerdown', 500, 0); ptr(m, 'pointermove', 490, 10); ptr(m, 'pointermove', 450, 50); ptr(m, 'pointerup', 450, 60);
+  assert.equal(m.getState().snap, 'half');
+  assert.equal(m.getState().drag, null, '끌기는 끝난다');
+  assert.deepEqual(types(m.takeEffects()), ['pointer-capture', 'pointer-capture', 'timer']);
+  assert.deepEqual(m.takeRequests(), [{ name: 'snap', value: 'full' }]);
+  // 부모가 승인하면 바뀐다
+  m.send({ type: '$control', name: 'snap', value: 'full' });
+  assert.equal(y(m), '0px');
+});
+
+/* ── 넘침 목록: measure 로 한 줄 개수를 정한다 ── */
+const olItems = n => ({ item: Array.from({ length: n }, (_, i) => ({ key: `k${i}` })) });
+// 줄 안쪽 폭 avail(좌우 안쪽 여백 11px 은 뺀다), 간격 gap, 항목 폭 widths, +N 폭 moreW 로 잰 결과를 넣는다
+const olMeasure = (m, { avail, widths, moreW = 0, gap = 8 }) => {
+  m.send({ type: 'ol-track', boxes: [{ clientWidth: avail + 22, css: { 'column-gap': `${gap}px`, 'padding-left': '11px', 'padding-right': '11px' } }] });
+  m.send({ type: 'ol-more', boxes: [{ rect: { width: moreW } }] });
+  m.send({ type: 'ol-items', boxes: widths.map(w => ({ rect: { width: w } })) });
+};
+const placed = fx => fx.filter(f => f.type === 'place').map(f => `${f.target.key}>${f.container.$part}${f.before ? `^${f.before.key || f.before.$part}` : ''}`);
+
+test('OverflowList: 옛 셈과 같다 — 다 들어가면 모두, 아니면 앞에서부터 「항목 + 간격 + 단추」가 들어가는 데까지. 안쪽 여백은 뺀다', () => {
+  const m = mk(overflowList, {}, {}, olItems(4));
+  m.send({ type: 'ol-start' });
+  assert.deepEqual(types(m.takeEffects()), ['observe', 'observe', 'observe', 'measure', 'measure', 'measure']);
+  olMeasure(m, { avail: 304, widths: [70, 70, 70, 70] });
+  assert.equal(m.getState().count, 4, '70×4 + 8×3 = 304 는 딱 들어간다');
+  olMeasure(m, { avail: 300, widths: [70, 70, 70, 70], moreW: 30 });
+  assert.equal(m.getState().count, 3, '226 + 8 + 30 = 264 ≤ 300 이라 셋, 넷째는 304 > 300');
+  olMeasure(m, { avail: 300, widths: [70, 70, 70, 70], moreW: 80 });
+  assert.equal(m.getState().count, 2, '셋째 뒤에 단추(8 + 80)를 둘 자리가 없다');
+  assert.equal(m.props('more').attrs.hidden, false);
+  assert.equal(m.props('more').attrs['aria-label'], '항목 2개 더 보기');
+  assert.deepEqual(m.children('more'), ['+2']);
+  // 「+N」 자리는 숨은 측정 단추(글자 「+전체 개수」 고정)로 잰다. 보이는 단추를 재면 글자가 바뀔 때마다 폭이 달라진다
+  m.send({ type: 'ol-start' });
+  const fx = m.takeEffects();
+  assert.deepEqual(fx.filter(f => f.target && f.target.$part === 'more'), [], '보이는 +N 단추는 재지도 지켜보지도 않는다');
+  assert.ok(fx.some(f => f.type === 'measure' && f.target.$part === 'gauge' && f.then.type === 'ol-more'), '측정 단추를 잰다');
+  assert.deepEqual(m.children('gauge'), ['+4'], '측정 단추 글자는 남은 수가 아니라 전체 개수다');
+  assert.equal(m.props('measure').attrs['aria-hidden'], 'true');
+  assert.equal(m.props('measure').attrs.inert, true, '측정 상자는 inert 라 안의 단추가 초점을 받지 않는다');
+  assert.equal(m.props('gauge').attrs.tabindex, undefined, '측정 단추에 Tab 자리 속성을 달지 않는다');
+});
+
+test('OverflowList: 개수가 바뀌면 뒤에서부터 「다음 항목 앞」에 옮겨 몇 번에 걸쳐도 순서가 원본과 같다', () => {
+  const m = mk(overflowList, {}, {}, olItems(4));
+  olMeasure(m, { avail: 300, widths: [70, 70, 70, 70], moreW: 30 });
+  assert.deepEqual(placed(m.takeEffects()), ['k3>list', 'k2>track^more', 'k1>track^k2', 'k0>track^k1']);
+  olMeasure(m, { avail: 300, widths: [70, 70, 70, 70], moreW: 80 });
+  assert.deepEqual(placed(m.takeEffects()), ['k3>list', 'k2>list^k3', 'k1>track^more', 'k0>track^k1'], '셋째는 넷째 앞으로 간다(끝에 붙지 않는다)');
+  olMeasure(m, { avail: 400, widths: [70, 70, 70, 70], moreW: 80 });
+  assert.equal(m.props('more').attrs.hidden, true, '남은 것이 없으면 단추가 숨는다');
+  m.takeEffects();
+  olMeasure(m, { avail: 400, widths: [70, 70, 70, 70], moreW: 80 });
+  assert.deepEqual(m.takeEffects().filter(f => f.type === 'place'), [], '개수가 같으면 옮기지 않는다');
+});
+
+test('OverflowList: 숨은 단추·닫힌 상자의 항목(폭 0)은 기억한 폭을 쓰고, data-max 가 위 끝이다', () => {
+  const m = mk(overflowList, { max: '2' }, {}, olItems(4));
+  olMeasure(m, { avail: 1000, widths: [70, 70, 70, 70], moreW: 30 });
+  assert.equal(m.getState().count, 2);
+  olMeasure(m, { avail: 1000, widths: [70, 70, 0, 0], moreW: 0 });
+  assert.deepEqual([m.getState().widths[3], m.getState().moreW], [70, 30], '0 은 잰 값으로 받지 않는다');
+  m.send({ type: '$options', options: { max: null } });
+  assert.equal(m.getState().count, 4, 'data-max 를 지우면 모두');
+});
+
+test('OverflowList: 상자는 popover 로 열고 열리면 상자에 초점, 닫히면 초점이 상자 안일 때만 단추로. 초점이 부품 밖으로 나가면 닫는다', () => {
+  const m = mk(overflowList, {}, {}, olItems(4));
+  olMeasure(m, { avail: 200, widths: [70, 70, 70, 70], moreW: 30 });
+  const more = m.props('more').attrs, panel = m.props('panel').attrs;
+  assert.equal(more.popovertarget, panel.id);
+  assert.deepEqual([more['aria-controls'], more['aria-haspopup'], more['aria-expanded']], [panel.id, 'dialog', 'false']);
+  assert.deepEqual([panel.role, panel['aria-label'], panel.tabindex], ['dialog', '나머지 항목', '-1']);
+  m.takeEffects();
+  fire(m, 'panel', 'toggle', ev({ newState: 'open' }));
+  assert.deepEqual(types(m.takeEffects()), ['position', 'focus']);
+  assert.equal(m.props('more').attrs['aria-expanded'], 'true');
+  fire(m, 'root', 'focusout', ev(), info({ relatedInside: true }));
+  assert.deepEqual(m.takeEffects(), [], '상자 안으로 옮긴 초점은 닫지 않는다');
+  fire(m, 'root', 'focusout', ev(), info({ relatedInside: false, relatedNone: true }));
+  assert.deepEqual(m.takeEffects(), [], '초점이 문서 밖(창 전환)이나 body 로 가면 옛 스크립트처럼 열어 둔다');
+  fire(m, 'root', 'focusout', ev(), info({ relatedInside: false }));
+  assert.deepEqual(types(m.takeEffects()), ['hide-popover']);
+  fire(m, 'panel', 'toggle', ev({ newState: 'closed' }));
+  const back = m.takeEffects()[0];
+  assert.deepEqual([back.type, back.target.$part, back.orBody], ['focus', 'more', true]);
+});
+
+test('OverflowList: 제어 중인 count 는 잰 폭은 남기고 개수·옮기기만 되돌려 요청한다(React 작성자가 항목을 자리에 그린다)', () => {
+  const m = mk(overflowList, {}, {}, olItems(4));
+  m.send({ type: '$controlled', name: 'count', on: true });
+  olMeasure(m, { avail: 300, widths: [70, 70, 70, 70], moreW: 30 });
+  assert.equal(m.getState().count, 4);
+  assert.equal(m.getState().widths[3], 70, '잰 폭은 남는다');
+  assert.deepEqual(m.takeEffects().filter(f => f.type === 'place'), []);
+  assert.deepEqual(m.takeRequests(), [{ name: 'count', value: 3 }]);
+  m.send({ type: '$control', name: 'count', value: 3 });
+  assert.equal(m.props('more').attrs['aria-label'], '항목 1개 더 보기');
+});
+
+/* ── FilterBar(0.2 7단계, PR #118 반대 검토 10) ── */
+const fbGroups = () => [{ key: 'a', narrow: 'sheet', pressed: 1, changed: 0, picked: 0 }, { key: 'b', narrow: 'sheet', pressed: 0, changed: 2, picked: 1 }, { key: 'c', narrow: '', pressed: 5, changed: 0, picked: 0 }];
+const mkFb = (options = {}) => filterBar.create({ name: 'filter-bar', options: { sheet: '', sheetFound: true, sheetMade: true, sheetBody: 0, ...options }, ids: {}, items: { group: fbGroups() } });
+
+test('FilterBar: 「필터 N」은 접는 묶음만 센다. 단추를 누르면 접는 묶음만 시트 몸으로 옮기고, 닫히면 되돌린다', () => {
+  const m = mkFb();
+  m.connect();
+  const t = m.props('toggle');
+  assert.equal(t.attrs['aria-pressed'], 'true');
+  assert.deepEqual(m.children('toggle')[1].children, ['필터 4'], 'c(접지 않는 묶음)의 5 는 세지 않는다');
+  fire(m, 'toggle', 'click', ev(), info({ items: { group: fbGroups() } }));
+  const fx = m.takeEffects();
+  assert.deepEqual(fx.map(f => [f.type, f.target.key]), [['move', 'a'], ['move', 'b']]);
+  assert.equal(m.api.isOpen(), true);
+  fire(m, 'sheet', 'close');
+  assert.deepEqual(m.takeEffects().map(f => [f.type, f.target.key]), [['move-back', 'a'], ['move-back', 'b']]);
+});
+
+test('FilterBar 초기화: 첫 박자에 기억(mark)·기본 칩·처음 값·MultiSelect 지우기 부탁을 내고, 둘째 박자는 기억한 칩 가운데서만 누른다. 시계 이름은 늘 같다', () => {
+  const m = mkFb();
+  m.connect();
+  m.api.reset();
+  const fx = m.takeEffects();
+  const perGroup = ['mark', 'pick', 'restore-default', 'restore-default', 'restore-default', 'request'];
+  assert.deepEqual(types(fx), ['unmark', ...perGroup, ...perGroup, 'timer']);
+  const req = fx.find(f => f.type === 'request');
+  assert.deepEqual(req.event, { type: 'clear' });
+  const mark = fx.find(f => f.type === 'mark'), timer = fx.at(-1);
+  assert.equal(timer.ms, 0);
+  assert.equal(timer.id, mark.id, '시계와 기억은 같은 이름');
+  assert.ok(!fx.some(f => f.type === 'remember-focus' || f.type === 'restore-focus'), '초점은 건드리지 않는다');
+  // 빨리 두 번: 같은 이름의 시계라 실행기가 앞 것을 갈아 끼운다
+  m.api.reset();
+  assert.equal(m.takeEffects().at(-1).id, timer.id);
+  m.send(timer.then);
+  const rest = m.takeEffects();
+  assert.deepEqual(types(rest), ['pick', 'pick', 'unmark']);
+  assert.ok(rest.filter(f => f.type === 'pick').every(f => f.among === mark.id), '둘째 박자는 첫 박자에 기억한 칩만 누른다(그 사이 사용자가 누른 칩은 존중)');
+});
+
+test('FilterBar: 연결 층이 적은 data-sheet(코어가 지은 id)를 다시 읽어도 작성자 값으로 보지 않는다($options 되울림)', () => {
+  const m = mkFb();
+  m.connect();
+  const made = m.props('root').attrs['data-sheet'];
+  assert.ok(made, '작성자가 주지 않으면 지은 id 를 적는다');
+  const s0 = m.getState();
+  m.send({ type: '$options', options: { sheet: made, sheetFound: true, sheetMade: true, sheetBody: 1 } });
+  assert.equal(m.props('root').attrs['data-sheet'], made, '되울림 뒤에도 계속 적는다');
+  assert.equal(m.getState().given, s0.given);
+});
+
+test('FilterBar: 작성자 시트에는 표지(data-filter-bar-sheet="author")를 달고, 몸(data-cherrie-part="body")이 없으면 열지 않고 알린다', () => {
+  const ok = mkFb({ sheet: 'my', sheetMade: false, sheetBody: 1 });
+  ok.connect();
+  assert.equal(ok.props('sheet').attrs['data-filter-bar-sheet'], 'author');
+  assert.equal(ok.props('toggle').attrs['data-cherrie-open'], 'my');
+  fire(ok, 'toggle', 'click');
+  assert.deepEqual(ok.takeEffects().map(f => [f.type, f.into && f.into.$part, f.into && f.into.key]), [['move', 'sheet', '[data-cherrie-part="body"]'], ['move', 'sheet', '[data-cherrie-part="body"]']]);
+  const bad = mkFb({ sheet: 'my', sheetMade: false, sheetBody: 0 });
+  bad.connect();
+  assert.equal(bad.props('toggle').attrs['data-cherrie-open'], null, '바닥 시트 부품이 열지 않게 여는 단추 표지를 떼어 둔다');
+  fire(bad, 'toggle', 'click');
+  const fx = bad.takeEffects();
+  assert.deepEqual(types(fx), ['warn']);
+  assert.match(fx[0].message, /data-cherrie-part="body"/);
+  assert.equal(bad.api.isOpen(), false);
+});
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);
 if (failed.length) process.exitCode = 1;

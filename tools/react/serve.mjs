@@ -5,20 +5,22 @@
 //   /tools/react/tailwind.html       헤드리스 React + Tailwind 유틸리티·별칭 변형만으로 꾸민 쪽(디자인 CSS 없음)
 //   /tools/react/controlled.html · edge.html   제어 값·여러 루트, 연결 층의 경계 장면(?react=18)
 //   /components/Dialog/vue.html      Vue 연결 층 + Vue 틀로 만든 Dialog(미리보기의 눌러 보는 두 예)
+//   /components/FilterBar/vue.html   Vue 틀로 만든 FilterBar(미리보기 전체, 바닥 시트는 body 로 Teleport)
 import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { root, legacyScript, demoPage } from '../headless/serve.mjs';
+import { root, legacyScript, demoPage, REACT_DRAWN } from '../headless/serve.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 
 /* 미리보기 쪽 머리의 standalone.js 를 바꿔 끼운다. legacy.js 는 시범 부품 밖의 옛 행동(Segmented 등)이다.
-   React 는 본문을 #root(display: contents)에 그리므로, 미리보기 CSS 의 「body > .pv-col」 규칙을 #root 아래에도 건다(쪽 틀 맞춤이고 부품과 상관없다) */
+   React 는 본문을 #root(display: contents)에 그리므로, 미리보기 CSS 에 「body > :is(.pv-col …)」 규칙이 있으면 그 규칙을 #root 아래에도 건다
+   (쪽 틀 맞춤이고 부품과 상관없다). 규칙이 없는 미리보기(TopNav 등)에는 걸지 않는다 */
 const head = bundle => `<link rel="stylesheet" href="../../dist/armatura.css">
 <link rel="stylesheet" href="../../tools/headless/compat-state.css">
-<style>html{background:var(--cherrie-bg);color:var(--cherrie-text)} #root > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }</style>
+<style>html{background:var(--cherrie-bg);color:var(--cherrie-text)}</style>
 <script>(() => { const t = new URLSearchParams(location.search).get("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); })();</script>
 <script src="../../tools/headless/legacy.js"></script>
 <script type="module" src="../../tools/react/.build/${bundle}"></script>`;
@@ -35,6 +37,7 @@ export async function reactPage(name, q, bundle) {
   let html = await fs.readFile(path.join(root, 'components', name, 'preview.html'), 'utf8');
   const version = q.get('react') === '18' ? '18' : '19';
   html = html.replace('<html lang="ko">', `<html lang="ko" data-component="${name}">`);
+  html = html.replace(/body > :is\((\.pv-stack, \.pv-col, \.pv-page, \.pv-grid)\)/g, '#root > :is($1), body > :is($1)');
   html = html.replace('<script src="../standalone.js"></script>', head(bundle || (version === '18' ? 'styled-18.js' : 'styled.js')));
   const inner = q.has('ssr') && !bundle ? await ssr(version, name) : '';
   html = html.replace(/<body([^>]*)>[\s\S]*<\/body>/, (_, attrs) => `<body${attrs}>\n<div id="root" style="display:contents">${inner}</div>\n</body>`);
@@ -48,12 +51,12 @@ export function createServer() {
       const p = decodeURIComponent(url.pathname);
       const page = p.match(/^\/components\/([A-Za-z]+)\/react\.html$/);
       const demo = p.match(/^\/components\/([A-Za-z]+)\/headless\.html$/);
-      const vue = p === '/components/Dialog/vue.html';
+      const vue = p.match(/^\/components\/(Dialog|FilterBar)\/vue\.html$/);
       let body, type;
-      if (vue) { body = await reactPage('Dialog', url.searchParams, 'vue-dialog.js'); type = TYPES['.html']; }
+      if (vue) { body = await reactPage(vue[1], url.searchParams, `vue-${vue[1].toLowerCase()}.js`); type = TYPES['.html']; }
       else if (page) { body = await reactPage(page[1], url.searchParams); type = TYPES['.html']; }
       else if (demo) { body = await demoPage(demo[1]); type = TYPES['.html']; }
-      else if (p === '/tools/headless/legacy.js') { body = await legacyScript(); type = TYPES['.js']; }
+      else if (p === '/tools/headless/legacy.js') { body = await legacyScript(REACT_DRAWN); type = TYPES['.js']; }
       else {
         const file = path.join(root, p);
         if (!file.startsWith(root)) throw new Error('밖');

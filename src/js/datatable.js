@@ -341,6 +341,8 @@
         pageRows = list.slice((st.page - 1) * st.size, st.page * st.size);
       }
       st.page = clamp(st.page, 1, pageCount());
+      // 머리 칸의 숨김을 먼저 맞춘다: 상세 행·빈 행의 colSpan 이 보이는 열 수(머리 칸)로 셈한다
+      ths().forEach(th => { th.hidden = st.hiddenCols.has(th.getAttribute("data-col")); });
       const nodes = [];
       if (st.loading) {
         const n = Math.min(st.size, 10);
@@ -360,7 +362,6 @@
       nodes.forEach(n2 => { frag.appendChild(n2); });
       tbody.appendChild(frag);
       if (st.loading) tbody.setAttribute("aria-busy", "true"); else tbody.removeAttribute("aria-busy");
-      ths().forEach(th => { th.hidden = st.hiddenCols.has(th.getAttribute("data-col")); });
       updateFoot();
       updateSelectState();
       syncAllDetails();
