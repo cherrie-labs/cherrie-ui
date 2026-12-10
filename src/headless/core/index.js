@@ -21,3 +21,8 @@ import { inlineConfirm } from "./inline-confirm.js";
 import { copyButton } from "./copy-button.js";
 export { popover, tooltip, hoverCard, banner, toast, inlineConfirm, copyButton, copyButton as copy };
 specs.push(popover, tooltip, hoverCard, banner, toast, inlineConfirm, copyButton);
+
+/* 7단계 묶음 B(float): 하단 시트(Dialog 기계 위에 높이 단계와 끌기) */
+import { bottomSheet } from "./bottom-sheet.js";
+export { bottomSheet };
+specs.push(bottomSheet);

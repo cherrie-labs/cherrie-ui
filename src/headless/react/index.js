@@ -38,7 +38,8 @@ const BOOL_PROPS = new Set(["hidden", "disabled", "readOnly", "open", "autoFocus
 const EVENT_PROP = {
   click: "onClick", keydown: "onKeyDown", pointerdown: "onPointerDown", mousedown: "onMouseDown", mousemove: "onMouseMove",
   focusin: "onFocus", focusout: "onBlur", input: "onChange",
-  pointerenter: "onPointerEnter", pointerleave: "onPointerLeave"
+  pointerenter: "onPointerEnter", pointerleave: "onPointerLeave",
+  pointermove: "onPointerMove", pointerup: "onPointerUp", pointercancel: "onPointerCancel"
 };
 /** React 18 이 모든 요소에 위임하지 않는 이벤트(popover 의 toggle, dialog 의 cancel·close). 연결 층이 요소에 직접 단다 */
 const NATIVE_EVENTS = ["toggle", "cancel", "close"];
@@ -82,6 +83,10 @@ function neutral(e) {
     detail: n.detail,
     newState: n.newState,
     pointerType: n.pointerType,
+    pointerId: n.pointerId,
+    button: n.button,
+    clientY: n.clientY,
+    timeStamp: n.timeStamp,
     get defaultPrevented() { return !!e.defaultPrevented; },
     preventDefault() { e.preventDefault(); },
     stopPropagation() { e.stopPropagation(); }

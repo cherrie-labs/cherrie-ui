@@ -39,6 +39,11 @@ export function observe() {
       return `${r.id}:${input ? input.value : ''}|${hidden ? `${hidden.name}=${hidden.value}` : '-'}|clear=${(() => { const c = r.querySelector('button[aria-label="선택 지우기"]'); return c ? !c.hidden : null; })()}`;
     }),
     outputs: [...document.querySelectorAll('.pv-out')].map(o => o.textContent.trim()),
+    // 하단 시트: 높이 단계·패널을 내린 만큼(--_y)·끄는 중·본문 맨 위
+    sheets: [...document.querySelectorAll('[data-cherrie="bottom-sheet"]')].filter(d => d.open).map(d => {
+      const panel = d.querySelector('.cherrie-bottom-sheet__panel'), body = d.querySelector('.cherrie-bottom-sheet__body');
+      return `${d.id}|${d.getAttribute('data-snap')}|y=${panel ? panel.style.getPropertyValue('--_y') : ''}|${d.hasAttribute('data-dragging') ? 'dragging' : ''}|top=${body ? body.getAttribute('data-at-top') : ''}`;
+    }),
     // 7단계 묶음 B(float): 떠 있는 층·알림. 미리보기의 정지 그림(inert·aria-hidden)은 빼고 움직이는 예만 본다
     float: (() => {
       const live = el => !el.closest('[inert], [aria-hidden="true"]');
@@ -170,6 +175,19 @@ export const focus = sel => p => p.focus(sel);
 export const type = (sel, text) => async p => { await p.focus(sel); await p.keyboard.type(text); };
 export const fill = (sel, text) => p => p.fill(sel, text);
 export const exitWait = { wait: 450 };
+/**
+ * 요소 가운데를 눌러 세로로 dy 만큼 끌고 놓는다. 한 걸음은 10px 안팎(걸음 사이 16ms).
+ * 첫 걸음이 크면 포인터를 붙잡기(끌기 시작, 6px) 전에 패널 밖으로 나가 사건이 오지 않는다(옛 스크립트도 같다)
+ */
+export const drag = (sel, dy) => async p => {
+  const b = await p.locator(sel).boundingBox();
+  const x = b.x + b.width / 2, y = b.y + b.height / 2;
+  const n = Math.max(2, Math.ceil(Math.abs(dy) / 10));
+  await p.mouse.move(x, y); await p.mouse.down();
+  for (let i = 1; i <= n; i++) { await p.mouse.move(x, y + (dy * i) / n); await p.waitForTimeout(16); }
+  await p.waitForTimeout(120);
+  await p.mouse.up();
+};
 
 /** 미리보기가 아닌 쪽에서 견주는 장면: 경계 장면 쪽(tools/headless/edge.html)의 옛 행동 스크립트판과 헤드리스판 */
 export const PAGES = { Edge: { before: '/tools/headless/edge-old.html', after: '/tools/headless/edge.html' } };
@@ -339,6 +357,30 @@ Object.assign(SCENARIOS, {
     ['Shift+Tab 으로 확인 단추, Enter 로 바쁨', async p => { await p.keyboard.press('Shift+Tab'); await p.keyboard.press('Enter'); }, { shot: true }],
     ['실패하면 문장과 확인 단추에 초점', () => {}, { wait: 1100, shot: true }],
     ['다시 누르면 성공해 처음으로', press('Enter'), { wait: 1100 }]
+  ],
+  BottomSheet: [
+    ['반 높이로 열리고 본문의 첫 조작 요소에 초점', click('[data-cherrie-open="share"]'), { shot: true, wait: 500 }],
+    ['손잡이를 누르면 전체', click('#share .cherrie-bottom-sheet__grabber'), { wait: 400 }],
+    ['손잡이에서 ArrowDown 은 반 높이', press('ArrowDown'), { wait: 400 }],
+    ['ArrowUp 은 전체', press('ArrowUp'), { wait: 400 }],
+    ['손잡이를 끌어 내리면 반 높이', drag('#share .cherrie-bottom-sheet__grabber', 300), { wait: 400 }],
+    // 끄는 동안 패널이 포인터를 붙잡으므로 놓을 때의 click 은 손잡이가 아니라 패널로 간다(손잡이가 단계를 바꾸지 않는다)
+    ['조금 끌다 놓으면 제자리', drag('#share .cherrie-bottom-sheet__grabber', 60), { wait: 400 }],
+    ['끄는 도중: data-dragging 과 손가락을 따라온 --_y', async p => {
+      const b = await p.locator('#share .cherrie-bottom-sheet__grabber').boundingBox();
+      const x = b.x + b.width / 2, y = b.y + b.height / 2;
+      await p.mouse.move(x, y); await p.mouse.down();
+      for (let i = 1; i <= 10; i++) { await p.mouse.move(x, y + i * 10); await p.waitForTimeout(16); }
+    }],
+    ['그 자리에서 놓으면 가까운 반 높이로', p => p.mouse.up(), { wait: 400 }],
+    ['끌어 올리면 전체', drag('#share .cherrie-bottom-sheet__grabber', -300), { wait: 400 }],
+    ['본문을 내려 맨 위가 아니게', p => p.evaluate(() => { document.querySelector('#share .cherrie-bottom-sheet__body').scrollTop = 200; }), { wait: 200 }],
+    ['맨 위가 아닌 본문에서는 끌지 않는다', drag('#share .cherrie-bottom-sheet__body', 200), { wait: 300 }],
+    ['본문을 맨 위로', p => p.evaluate(() => { document.querySelector('#share .cherrie-bottom-sheet__body').scrollTop = 0; }), { wait: 200 }],
+    ['전체에서 아래 끝까지 끌면 닫힌다', drag('#share .cherrie-bottom-sheet__grabber', 760), { wait: 600 }],
+    ['다시 열고 목록 줄을 누르면 결과를 적고 닫힌다', async p => { await p.click('[data-cherrie-open="share"]'); await p.waitForTimeout(500); await p.click('#share-list li:nth-child(2) .cherrie-list__row'); }, { wait: 600 }],
+    ['adaptive 는 넓은 화면에서 가운데 상자(끌지 않는다)', click('[data-cherrie-open="view"]'), { shot: true, wait: 400 }],
+    ['적용 단추로 닫힌다', click('#view .cherrie-bottom-sheet__body [data-cherrie-close]'), { wait: 450 }]
   ],
   CopyButton: [
     // 캡처는 말풍선이 모두 닫힌 끝 걸음에서 찍는다. 두 쪽을 차례로 누르므로 누른 때가 1초 넘게 갈리고,

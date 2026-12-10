@@ -25,7 +25,9 @@ export type EventName =
   | "click" | "keydown" | "pointerdown" | "mousedown" | "mousemove"
   | "focusin" | "focusout" | "input" | "toggle" | "cancel" | "close"
   /** 가리킴이 요소에 들어오고 나감(버블링하지 않는다). 호버 카드·말풍선·알림의 멈춤. 계약 변경(0.2 7단계 float) */
-  | "pointerenter" | "pointerleave";
+  | "pointerenter" | "pointerleave"
+  /** 가리킴의 움직임·뗌·취소. 하단 시트 끌기. 계약 변경(0.2 7단계 float) */
+  | "pointermove" | "pointerup" | "pointercancel";
 
 /**
  * 코어가 이벤트에서 읽는 것. 연결 층은 플랫폼 이벤트를 그대로 넘기고, 코어는 아래 이름만 읽는다.
@@ -41,6 +43,11 @@ export interface NeutralEvent {
   readonly newState?: "open" | "closed";
   /** 가리킴 이벤트의 장치(mouse·pen·touch). 손가락으로는 호버 카드를 열지 않는다. 계약 변경(0.2 7단계 float) */
   readonly pointerType?: string;
+  /** 가리킴 이벤트의 포인터 번호·누른 단추·화면 기준 세로 자리, 이벤트 시각(ms). 하단 시트 끌기가 읽는다. 계약 변경(0.2 7단계 float) */
+  readonly pointerId?: number;
+  readonly button?: number;
+  readonly clientY?: number;
+  readonly timeStamp?: number;
   readonly defaultPrevented?: boolean;
   preventDefault(): void;
   stopPropagation(): void;
@@ -58,6 +65,8 @@ export interface EventInfo {
   value?: string;
   /** 이벤트 대상이 :focus-visible 인가(키보드로 온 초점). 포인터로 누른 초점에는 호버 카드를 열지 않는다. 계약 변경(0.2 7단계 float) */
   focusVisible?: boolean;
+  /** 대상이 듣개 단 요소 안의 입력 칸(input·textarea·select·contenteditable·data-no-drag) 안인가. 끌기를 시작하지 않는다. 계약 변경(0.2 7단계 float) */
+  inField?: boolean;
 }
 
 export type Handler = (event: NeutralEvent, info: EventInfo) => void;
@@ -129,7 +138,10 @@ export type Effect =
   | { type: "hide-popover"; target: Ref }
   /** 나가는 움직임(CSS animation)이 끝나기를 기다렸다가 then 을 코어에 보낸다. 움직임 줄이기면 바로 보낸다 */
   | { type: "exit"; target: Ref; then: MachineEvent }
-  | { type: "scroll-top"; target: Ref }
+  /** 스크롤을 top(기본 0)으로. top 은 계약 변경(0.2 7단계 float, 하단 시트가 맨 위에서 위로 끈 손가락만큼 본문을 민다) */
+  | { type: "scroll-top"; target: Ref; top?: number }
+  /** 포인터 붙잡기(setPointerCapture). release 면 놓는다. 끌기 동안 포인터가 요소 밖으로 나가도 사건을 받는다. 계약 변경(0.2 7단계 float) */
+  | { type: "pointer-capture"; target: Ref; pointerId: number; release?: true }
   | { type: "scroll-into-view"; target: Ref; container: Ref; margin?: number }
   /** anchor positioning 을 못 쓰는 브라우저에서만 target 을 anchor 아래(자리가 없으면 위)에 둔다 */
   | { type: "position"; target: Ref; anchor: Ref }

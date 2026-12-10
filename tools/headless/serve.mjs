@@ -14,7 +14,7 @@ export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 /** 시범 부품. 새 헤드리스가 맡으므로 옛 행동 스크립트를 싣지 않는다 */
 export const PILOT_SCRIPTS = ['dialog.js', 'drawer.js', 'menu.js', 'combobox.js'];
 // 7단계 묶음 B(float): 떠 있는 층·알림
-PILOT_SCRIPTS.push('popover.js', 'tooltip.js', 'hover-card.js', 'banner.js', 'toast.js', 'inline-confirm.js', 'copy-button.js');
+PILOT_SCRIPTS.push('popover.js', 'tooltip.js', 'hover-card.js', 'banner.js', 'toast.js', 'inline-confirm.js', 'copy-button.js', 'bottom-sheet.js');
 
 /**
  * 미리보기 마크업에 더하는 것(부품별). 판정 자료 「클래스와 data-cherrie-part 를 둘 다 다는 부위」가 여기서 나온다.
@@ -54,6 +54,15 @@ Object.assign(MARKUP_EDITS, {
     // 알림 영역: 옛 스크립트는 처음 띄울 때 body 끝에 만든다. 헤드리스는 작성자가 둔 영역(data-cherrie="toast")에 붙는다
     { part: null, from: /<\/body>/, to: '<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>\n</body>' },
     { part: null, from: /Cherrie\.toast\.show\(/g, to: "CherrieHeadless.get('toast-region').show(" }
+  ],
+  BottomSheet: [
+    // 패널·몸·손잡이: role 이 없는 section·div·button 이라 이름표가 필요하다(서랍과 같다)
+    { part: 'panel', from: /(<section class="cherrie-bottom-sheet__panel")/g, to: '$1 data-cherrie-part="panel"' },
+    { part: 'body', from: /(<div class="cherrie-bottom-sheet__body")/g, to: '$1 data-cherrie-part="body"' },
+    { part: 'grabber', from: /(<button type="button" class="cherrie-bottom-sheet__grabber")/g, to: '$1 data-cherrie-part="grabber"' },
+    // 머리의 X 단추: 첫 초점 후보에서 빼는 부위(대화상자와 같다)
+    { part: 'close', from: /(<button type="button" class="cherrie-bottom-sheet__close")/g, to: '$1 data-cherrie-part="close"' },
+    { part: null, from: /Cherrie\.bottomSheet\.close\("share"\)/g, to: "CherrieHeadless.get('share').close()" }
   ],
   InlineConfirm: [
     // 시작·확인 단추: role·네이티브 요소로 가를 수 없어 이름표가 필요하다. 취소는 닫는 단추(data-cherrie-close)다

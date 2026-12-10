@@ -149,7 +149,7 @@ interface PropBundle {
 
 ### 이벤트 이름
 
-코어는 표준 DOM 이벤트 이름으로만 낸다: `click`, `keydown`, `pointerdown`, `mousedown`, `mousemove`, `focusin`, `focusout`, `input`, `toggle`, `cancel`, `close`.
+코어는 표준 DOM 이벤트 이름으로만 낸다: `click`, `keydown`, `pointerdown`, `mousedown`, `mousemove`, `focusin`, `focusout`, `input`, `toggle`, `cancel`, `close`, `pointerenter`, `pointerleave`, `pointermove`, `pointerup`, `pointercancel`.
 
 | 표준 이름 | 바닐라 | React |
 | --- | --- | --- |
@@ -158,7 +158,7 @@ interface PropBundle {
 | `input` | 그대로 | `onChange` |
 | `toggle`(popover), `cancel`·`close`(dialog) | 그대로 | `onToggle`, `onCancel`, `onClose` |
 
-처리기는 `(event, info)`를 받는다. 코어는 `event`에서 `key`, `isComposing`, `detail`, `newState`, `preventDefault()`, `stopPropagation()`만 읽는다. 요소를 봐야 아는 사실은 연결 층이 모든 이벤트에 같은 방법으로 `info`에 채운다.
+처리기는 `(event, info)`를 받는다. 코어는 `event`에서 `key`, `isComposing`, `detail`, `newState`, `pointerType`, `pointerId`, `button`, `clientY`, `timeStamp`, `defaultPrevented`, `preventDefault()`, `stopPropagation()`만 읽는다. 요소를 봐야 아는 사실은 연결 층이 모든 이벤트에 같은 방법으로 `info`에 채운다.
 
 | `info` | 뜻 |
 | --- | --- |
@@ -167,8 +167,11 @@ interface PropBundle {
 | `targetParts` | 대상에서 듣개를 단 요소까지 올라가며 만난 부위 이름(가까운 것부터) |
 | `value` | 대상의 `value` |
 | `focusVisible` | 대상이 `:focus-visible`인가(키보드 초점). 호버 카드가 포인터 초점에는 열지 않는다 |
+| `inField` | 대상이 듣개 단 요소 안의 입력 칸(`input`·`textarea`·`select`·`contenteditable`·`data-no-drag`) 안인가. 하단 시트가 끌기를 시작하지 않는다 |
 
 `pointerenter`·`pointerleave`도 표준 이름으로 낸다(React `onPointerEnter`·`onPointerLeave`). 코어는 여기서 `pointerType`을 더 읽는다(손가락이면 호버 카드가 무시한다).
+
+`pointermove`·`pointerup`·`pointercancel`도 표준 이름이다(React `onPointerMove`·`onPointerUp`·`onPointerCancel`). 하단 시트의 끌기가 여기서 `pointerId`·`button`·`clientY`·`timeStamp`를 더 읽는다.
 
 ## VNode(연결 층이 만들어 넣는 내용)
 
@@ -205,7 +208,8 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | `show-popover`, `hide-popover` | `showPopover()`·`hidePopover()`. `show-popover`에 `raise`가 있으면 이미 떠 있어도 열린 모달이 있을 때 닫았다 다시 띄워 모달 위로 올린다(DOM 자리는 그대로) |
 | `into-modal` | 바닐라 전용(실행기 `io.ownsDom`이 참일 때만). 열린 모달 안에 같은 `data-cherrie` 뿌리가 없으면 대상을 모달 안으로 옮기고, 모달이 없으면 옮겨 둔 대상을 원래 자리로 돌린다. 모달 밖 popover는 맨 위 층에 있어도 눌리지 않기 때문이다. React·Vue 실행기는 아무것도 하지 않는다 |
 | `exit` | CSS 나가는 움직임의 `animationend`(없으면 600ms, 움직임 줄이기면 바로)를 기다렸다가 `then`을 코어에 보낸다 |
-| `scroll-top`, `scroll-into-view` | 스크롤 맞추기 |
+| `scroll-top`, `scroll-into-view` | 스크롤 맞추기. `scroll-top`에 `top`이 있으면 그 자리로(하단 시트가 맨 위에서 위로 끈 손가락만큼 본문을 민다) |
+| `pointer-capture` | `setPointerCapture(pointerId)`, `release`면 놓는다. 끄는 동안 포인터가 요소 밖으로 나가도 사건을 받는다 |
 | `position` | anchor positioning이 없는 브라우저에서만 기준 요소 아래(자리가 없으면 위)에 둔다 |
 | `announce` | 알림 칸의 글자를 비웠다가 다시 적는다(같은 문장도 다시 읽힌다) |
 | `emit` | 이벤트를 낸다(`native`면 `Event`, 아니면 `CustomEvent`). `cancelable`이면 막혔을 때 `otherwise`, 아니면 `then`을 보낸다. `detail`의 최상위 `Ref`는 요소로 바꾼다 |
@@ -240,6 +244,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 - 떠 있는 층의 자리는 `core/float.js`가 맡는다. `createAnchor(init)`가 anchor 이름과 양쪽 `style`을, `placeEffect(떠 있는 부위, 기준 부위)`가 `position` 효과를 낸다. Menu·Combobox·Popover·HoverCard가 같이 쓴다.
 - Tooltip: 말풍선은 `role="tooltip"`, 열림은 값 없는 `data-open`, 놓인 쪽은 `data-side`(top·bottom)·`data-align`(start·center·end)을 말풍선에서 읽어 그대로 다시 적는다. Esc로 닫으면 뿌리에 `data-dismissed`를 달고 다시 가리킬 때 뗀다.
 - Toast·Banner는 닫을 때 `data-closing`을 달고 `exit` 효과 뒤에 뺀다(배너는 `hidden`). 배너의 `cherrie-banner:dismiss`는 막을 수 있다.
+- BottomSheet는 Dialog 기계를 그대로 쓰고(`createDialog`의 `extend`) 높이 단계와 끌기만 더한다. 패널·몸·손잡이는 `data-cherrie-part`로 찾는다(서랍과 같다). 높이는 연 뒤 `measure`로 잰다: 뿌리의 `clientHeight`, 패널의 `offsetHeight`와 계산된 `translate`. `translate`가 `none`이면 가운데 상자(`--adaptive`의 넓은 화면)로 보고 `--_y`를 두지 않고 끌지 않는다. 클래스는 읽지 않는다. 창 크기는 `observe` resize, 본문의 `data-at-top`은 `observe` scroll로 맞춘다. 제어 값은 `open`과 `snap`(React `snap`·`defaultSnap`·`onSnapChange`). 바닐라는 뿌리의 `data-snap`으로 시작한다. `data-dismissible="false"`면 Esc·막 누르기(닫기 요청에 `via`가 붙는다)·끌어 내리기로 닫지 않는다.
 - Toast 영역(`data-cherrie="toast"`)은 작성자가 마크업에 둔다. 스크립트처럼 처음 띄울 때 만들지 않는다. `show(opts)`는 `{ id, close }`를 돌려준다. 영역은 `popover="manual"`로 맨 위 층에 뜬다. 열린 모달 안에 토스트 영역이 있으면 그 영역에, 없으면 문서 영역에 띄운다. 바닐라는 문서 영역을 열린 모달 위에 띄울 때 영역을 모달 안으로 옮기고(`into-modal`), 모달이 닫힌 뒤 띄우면 원래 자리로 돌린다. React는 영역을 옮기지 않으므로 `Dialog.Content` 안에 `<Toast.Region>`을 두고 그 `<Toast>` 공급자로 띄운다. 단추(`data-cherrie-toast`)는 `data-cherrie-toast-region="<영역 id>"`로 영역을 고르고, 없으면 위 규칙의 영역 하나에만 묶인다.
 - CopyButton: 말풍선은 처음부터 `popover="manual"`이다. 단추에 글자도 `aria-label`도 없으면 지금 복사할 글자로 이름을 지어 단다(「<글자> 복사」, 40자 넘으면 「복사」). 다시 읽은 `aria-label`이 지어 단 이름과 같으면 작성자 이름으로 보지 않는다.
 - InlineConfirm: 시작 단추는 `data-cherrie-part="start"`, 확인 단추는 `data-cherrie-part="confirm"`, 취소는 `data-cherrie-close`. `cherrie-inline-confirm:confirm`의 `detail`은 `{ done, fail }`이고, 막지 않으면(`preventDefault` 없음) `data-async`가 아닐 때 바로 끝낸다.
@@ -258,7 +263,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 2단계 검토 반영 | Dialog 부위 `cancel` 추가. alertdialog의 첫 초점이 「발의 첫 닫는 단추」에서 「`data-autofocus` → `cancel` 부위 → 상자 자체」로 바뀜 | 위험 확인 대화상자의 취소 단추에 `data-cherrie-part="cancel"`을 단다. 없으면 초점이 상자로 간다 |
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
-| 7단계 float | 이벤트 `pointerenter`·`pointerleave`, `event.pointerType`, `info.focusVisible`. 효과 `listen-key`·`unlisten`·`clipboard`·`select-text`, `show-popover`의 `raise`, 바닐라 전용 `into-modal`(실행기 `io.ownsDom`). 찾기 `{ attr, anywhere, owner }`·`{ sibling: "previous" }`. 떠 있는 층 공용 `core/float.js`(Menu·Combobox도 씀). 생성기가 명세를 `hover-card` → `hoverCard`처럼 낙타 꼴 이름으로 가져온다 | 직접 그리는 연결 층은 `onPointerEnter`·`onPointerLeave`를 잇고 `pointerType`·`focusVisible`을 채운다. 효과 실행기를 같은 판으로 올린다 |
+| 7단계 float | 이벤트 `pointerenter`·`pointerleave`, `event.pointerType`, `info.focusVisible`. 이벤트 `pointermove`·`pointerup`·`pointercancel`, `event.pointerId`·`button`·`clientY`·`timeStamp`, `info.inField`. 효과 `listen-key`·`unlisten`·`clipboard`·`select-text`·`pointer-capture`, `show-popover`의 `raise`, `scroll-top`의 `top`, 바닐라 전용 `into-modal`(실행기 `io.ownsDom`). Dialog 기계의 `extend`(덧대는 부품의 상태·전이·속성·API·제어 값)와 Esc·막 누르기 닫기 요청의 `via`. 찾기 `{ attr, anywhere, owner }`·`{ sibling: "previous" }`. 떠 있는 층 공용 `core/float.js`(Menu·Combobox도 씀). 생성기가 명세를 `hover-card` → `hoverCard`처럼 낙타 꼴 이름으로 가져온다 | 직접 그리는 연결 층은 `onPointerEnter`·`onPointerLeave`·`onPointerMove`·`onPointerUp`·`onPointerCancel`을 잇고 `pointerType`·`pointerId`·`button`·`clientY`·`timeStamp`·`focusVisible`·`inField`를 채운다. 효과 실행기를 같은 판으로 올린다 |
 | 7단계 묶음 D | 효과 `measure`·`observe`·`unobserve`와 타입 `Measure`·`ScrollState` 추가 | 실행기를 이 판으로 올린다. 모르는 효과는 오류를 던진다 |
 
 ## 요소를 그리는 연결 층(React·Vue)

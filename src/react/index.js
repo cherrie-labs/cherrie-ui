@@ -6,6 +6,7 @@ export { Avatar } from "./Avatar.js";
 export { Badge } from "./Badge.js";
 export { Banner } from "./Banner.js";
 export { Blockquote } from "./Blockquote.js";
+export { BottomSheet } from "./BottomSheet.js";
 export { Breadcrumb } from "./Breadcrumb.js";
 export { ButtonGroup } from "./ButtonGroup.js";
 export { Button } from "./Button.js";

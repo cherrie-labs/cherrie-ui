@@ -26,7 +26,7 @@ import { particle } from "./text.js";
  * }} DialogState
  */
 
-const PARTS = {
+export const PARTS = {
   /** <dialog>. 화면을 덮는 막이기도 하다 */
   root: { find: [{ self: true }], tag: "dialog" },
   /** 여는 단추. 문서 어디에 있어도 된다 */
@@ -61,6 +61,21 @@ const CONTROLS = {
 };
 
 /**
+ * Dialog 기계 위에 덧대는 것. 열고 닫기·첫 초점·쌓임·Esc 는 Dialog 가 맡고, 덧댄 쪽은 자기 상태 칸만 다룬다.
+ * @typedef {{
+ *   state?: Record<string, unknown>,
+ *   transition?: (s: any, e: import("./contract").MachineEvent, fx: import("./contract").Effect[], base: (e?: import("./contract").MachineEvent, s?: any) => any) => any,
+ *   props?: (s: any, part: string, key: string | undefined, send: (e: import("./contract").MachineEvent) => void, base: import("./contract").PropBundle | null) => import("./contract").PropBundle | null,
+ *   focus?: (s: any) => import("./contract").Effect,
+ *   api?: (send: (e: import("./contract").MachineEvent) => void, get: () => any) => Record<string, (...args: any[]) => unknown>,
+ *   controls?: Record<string, import("./contract").ControlSpec>,
+ * }} DialogExtension
+ *   transition: base() 가 Dialog 의 전이다(인자 없이 부르면 받은 사건·상태로, base(사건, 상태)면 그것으로). 부를지, 부른 뒤 무엇을 더할지 덧댄 쪽이 정한다.
+ *   Esc 와 막 누르기의 닫기 요청에는 via("esc"·"backdrop")가 붙는다(닫을 수 없는 시트가 가른다).
+ *   props: base 는 Dialog 가 낸 속성 묶음이다. focus: 첫 초점 규칙을 바꾼다. controls: open 말고 더 두는 제어 값(명세의 controls 와 같게)
+ */
+
+/**
  * @param {string} name
  * @param {"dialog" | "drawer"} variant
  * @returns {ComponentSpec}
@@ -87,9 +102,10 @@ export const drawer = makeSpec("drawer", "drawer");
 
 /**
  * @param {MachineInit} init
- * @param {{ first?: import("./contract").Ref, closeOn?: string[], expanded?: boolean }} [tweak]
+ * @param {{ first?: import("./contract").Ref, closeOn?: string[], expanded?: boolean, extend?: DialogExtension }} [tweak]
  *   같은 기계를 쓰는 다른 부품(MobileNav 의 전체 화면 메뉴)의 차이. first: data-autofocus 다음의 첫 초점 후보,
  *   closeOn: 누르면 닫는 부위(메뉴 안 링크), expanded: 여는 단추에 aria-expanded + data-expanded 를 단다
+ *   extend: 열고 닫기는 그대로 두고 상태·전이·속성·API 를 덧대는 부품(BottomSheet 의 높이 단계와 끌기)
  */
 export function createDialog(init, tweak = {}) {
   const variant = init.options.variant === "drawer" ? "drawer" : "dialog";
@@ -98,6 +114,7 @@ export function createDialog(init, tweak = {}) {
   const shared = init.shared || privateShared();
   /** 서랍만 쓴다. 연결 층 하나에 기록 하나 */
   const stack = isDrawer ? shared("cherrie:drawer-stack", () => createStack(3)) : null;
+  const ext = tweak.extend || {};
 
   /** @type {DialogState} */
   const initial = {
@@ -107,7 +124,8 @@ export function createDialog(init, tweak = {}) {
     label: init.label || "",
     openers: Object.fromEntries((init.items.opener || []).map(it => [it.key, { haspopup: /** @type {string} */ (it.haspopup) }])),
     backdropDown: false,
-    pos: null
+    pos: null,
+    ...(ext.state || {})
   };
 
   /** 쌓임 기록의 항목 */
@@ -122,6 +140,7 @@ export function createDialog(init, tweak = {}) {
 
   /** 첫 초점 규칙 */
   function initialFocus(state) {
+    if (ext.focus) return ext.focus(state);
     if (isDrawer) {
       // 서랍: data-autofocus 가 없으면 패널 자체. 본문 아래쪽 조작부로 가며 본문이 스크롤된 채 열리지 않게 한다
       return { type: "focus-initial", strategies: [{ match: "autofocus", within: panel }], fallback: panel, preventScroll: true };
@@ -150,6 +169,11 @@ export function createDialog(init, tweak = {}) {
 
   /** @param {DialogState} s */
   function transition(s, e, fx) {
+    return ext.transition ? ext.transition(s, e, fx, (ev, st) => baseTransition(st || s, ev || e, fx)) : baseTransition(s, e, fx);
+  }
+
+  /** @param {DialogState} s */
+  function baseTransition(s, e, fx) {
     switch (e.type) {
       case "open": {
         if (s.status !== "closed") return s;
@@ -176,7 +200,7 @@ export function createDialog(init, tweak = {}) {
       case "backdrop-click": {
         const hit = s.backdropDown && e.self;
         const next = s.backdropDown ? { ...s, backdropDown: false } : s;
-        return hit ? transition(next, { type: "close" }, fx) : next;
+        return hit ? transition(next, { type: "close", via: "backdrop" }, fx) : next;
       }
       case "stack": {
         // 다른 단이 열리고 닫혔다. 단 번호·밀림·돌아가기 단추를 다시 계산한다(닫히는 중에는 지금 모양을 둔다)
@@ -210,6 +234,12 @@ export function createDialog(init, tweak = {}) {
 
   /** @param {DialogState} s */
   function props(s, part, key, send) {
+    const base = baseProps(s, part, key, send);
+    return ext.props ? ext.props(s, part, key, send, base) : base;
+  }
+
+  /** @param {DialogState} s */
+  function baseProps(s, part, key, send) {
     switch (part) {
       case "root": {
         const pos = s.pos;
@@ -229,7 +259,7 @@ export function createDialog(init, tweak = {}) {
           cancel: ev => {
             if (s.status === "closed") return;
             ev.preventDefault();
-            send({ type: "close" });
+            send({ type: "close", via: "esc" });
           },
           close: () => send({ type: "native-close" }),
           pointerdown: (ev, info) => send({ type: "backdrop-down", self: info.self }),
@@ -287,12 +317,13 @@ export function createDialog(init, tweak = {}) {
     props,
     children,
     after,
-    controls: CONTROLS,
+    controls: { ...CONTROLS, ...(ext.controls || {}) },
     // 브라우저가 이미 닫았다는 알림. 제어 중이어도 버리지 않는다(연결 층이 부모에게 알리고 부모 값으로 되돌린다)
     facts: ["native-close"],
-    api: send => ({
+    api: (send, get) => ({
       open: () => send({ type: "open" }),
-      close: () => send({ type: "close" })
+      close: () => send({ type: "close" }),
+      ...(ext.api ? ext.api(send, get) : {})
     }),
     onDestroy: () => { if (stack) stack.remove(stackId); },
     // 쌓임 기록 구독은 붙일 때 한다. 처음부터 열려 있던 서랍은 이때 쌓임에 넣는다

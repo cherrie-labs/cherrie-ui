@@ -68,6 +68,107 @@ export const partmap = {
     },
     "iconSlots": []
   },
+  "bottom-sheet": {
+    "component": "BottomSheet",
+    "headless": "bottom-sheet",
+    "parts": {
+      "opener": {
+        "name": "Trigger",
+        "props": {
+          "type": "button"
+        },
+        "note": "여는 단추. 모양은 Button 을 작성자가 고른다"
+      },
+      "root": {
+        "name": "Root",
+        "class": "cherrie-bottom-sheet",
+        "variants": {
+          "variant": {
+            "adaptive": "cherrie-bottom-sheet--adaptive"
+          }
+        },
+        "states": [
+          "[open]",
+          "data-closing",
+          "data-snap",
+          "data-dragging"
+        ],
+        "note": "<dialog>. adaptive 는 768px 이상에서 가운데 상자로 보인다"
+      },
+      "panel": {
+        "name": "Content",
+        "tag": "section",
+        "class": "cherrie-bottom-sheet__panel",
+        "in": "root",
+        "states": [
+          "--_y"
+        ]
+      },
+      "grabber": {
+        "name": "Grabber",
+        "class": "cherrie-bottom-sheet__grabber",
+        "in": "panel",
+        "props": {
+          "type": "button"
+        },
+        "note": "끌기 손잡이. 누르면 반 높이 ↔ 전체"
+      },
+      "head": {
+        "name": "Header",
+        "class": "cherrie-bottom-sheet__head",
+        "in": "panel"
+      },
+      "title": {
+        "name": "Title",
+        "class": "cherrie-bottom-sheet__title",
+        "in": "head"
+      },
+      "close": {
+        "name": "CloseIcon",
+        "class": "cherrie-bottom-sheet__close",
+        "in": "head",
+        "props": {
+          "type": "button",
+          "aria-label": "닫기"
+        },
+        "icon": "x"
+      },
+      "body": {
+        "name": "Body",
+        "class": "cherrie-bottom-sheet__body",
+        "in": "panel",
+        "states": [
+          "data-at-top"
+        ]
+      },
+      "footer": {
+        "name": "Footer",
+        "class": "cherrie-bottom-sheet__foot",
+        "in": "panel"
+      },
+      "cancel": {
+        "name": "Cancel",
+        "in": "footer",
+        "props": {
+          "type": "button"
+        },
+        "note": "위험 확인의 「취소」 단추. 코어 부위 목록이 대화상자와 같아 둔다. 모양은 Button 을 작성자가 고른다"
+      },
+      "closer": {
+        "name": "Close",
+        "props": {
+          "type": "button"
+        },
+        "note": "닫는 단추. 모양은 Button 을 작성자가 고른다"
+      },
+      "back": {
+        "name": "Back",
+        "in": "head",
+        "note": "대화상자와 같은 부위 목록이라 둔다. 하단 시트는 쌓지 않으므로 만들지 않는다"
+      }
+    },
+    "iconSlots": []
+  },
   "combobox": {
     "component": "Combobox",
     "headless": "combobox",

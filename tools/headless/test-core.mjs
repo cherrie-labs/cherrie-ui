@@ -8,7 +8,7 @@ import { dialog, drawer, menu, combobox } from '../../src/headless/core/index.js
 import { splitHit, particle, filterOptions } from '../../src/headless/core/text.js';
 import { createStack } from '../../src/headless/core/stack.js';
 import { applyBundle, restore } from '../../src/headless/vanilla/apply.js';
-import { popover, tooltip, hoverCard, banner, toast, inlineConfirm, copyButton } from '../../src/headless/core/index.js';
+import { popover, tooltip, hoverCard, banner, toast, inlineConfirm, copyButton, bottomSheet } from '../../src/headless/core/index.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 assert.equal(typeof globalThis.document, 'undefined', 'node 에는 document 가 없어야 한다');
@@ -907,6 +907,156 @@ test('CopyButton: 지은 이름을 다시 읽어도 작성자 이름으로 받�
   // 작성자가 다른 이름을 달면 그것을 따른다(지어 단 이름은 거둔다)
   m.send({ type: '$options', options: { targetText: 'cherrie-btn--key', label: '단추 이름 복사', ownText: '' } });
   assert.equal(m.props('root').attrs['aria-label'], undefined);
+});
+
+/* ── 하단 시트: Dialog 기계 위에 높이 단계와 끌기 ── */
+// 열고 화면 높이를 잰 시트. 뿌리 높이 900, 패널 높이 868 이면 반 높이의 --_y 는 868 - 450 = 418
+const openSheet = (options = {}, { O = 900, H = 868, translate = '0px 418px' } = {}) => {
+  const m = mk(bottomSheet, { snap: 'half', dismissible: 'true', ...options });
+  m.send({ type: 'open' });
+  const fx = m.takeEffects();
+  for (const f of fx.filter(f => f.type === 'measure')) {
+    const box = f.then.which === 'root' ? { clientHeight: O, offsetHeight: O, css: {} } : { clientHeight: H, offsetHeight: H, css: { translate } };
+    m.send({ ...f.then, boxes: [box] });
+  }
+  return { m, fx };
+};
+const y = m => m.props('panel').style['--_y'];
+const ptr = (m, type, clientY, t, extra = {}) => fire(m, 'panel', type, ev({ pointerId: 1, clientY, button: 0, pointerType: 'mouse', timeStamp: t }), info(extra));
+
+test('BottomSheet: 열면 Dialog 의 열기에 더해 재기·지켜보기를 붙이고, 닫히면 뗀다. 첫 초점은 본문 → 패널(머리의 X·손잡이 아님)', () => {
+  const { m, fx } = openSheet();
+  assert.deepEqual(types(fx), ['show-modal', 'focus-initial', 'emit', 'measure', 'measure', 'observe', 'observe']);
+  const focus = fx.find(f => f.type === 'focus-initial');
+  assert.deepEqual(focus.strategies.map(s => [s.match, s.within && s.within.$part]), [['autofocus', 'panel'], ['tabbable', 'body']]);
+  assert.equal(focus.fallback.$part, 'panel');
+  assert.equal(fx[2].name, 'cherrie-bottom-sheet:open');
+  assert.equal(y(m), '418px');
+  assert.equal(m.props('root').attrs['data-snap'], 'half');
+  fire(m, 'closer', 'click');
+  assert.deepEqual(types(m.takeEffects()), ['exit', 'unobserve', 'unobserve']);
+});
+
+test('BottomSheet: 손잡이 click 은 반 ↔ 전체, ArrowUp·ArrowDown, 바꿀 때마다 snap 이벤트. 이름은 작성자 것이 이긴다', () => {
+  const { m } = openSheet();
+  assert.equal(m.props('grabber').attrs['aria-label'], '시트 높이 바꾸기');
+  fire(m, 'grabber', 'click');
+  assert.equal(y(m), '0px');
+  assert.deepEqual(m.takeEffects().map(f => f.detail), [{ snap: 'full' }]);
+  const down = fire(m, 'grabber', 'keydown', ev({ key: 'ArrowDown' }));
+  assert.equal(down.prevented, true);
+  assert.equal(m.props('root').attrs['data-snap'], 'half');
+  fire(m, 'grabber', 'keydown', ev({ key: 'ArrowUp' }));
+  assert.equal(m.getState().snap, 'full');
+  const named = mk(bottomSheet, { grabberLabel: '높이' });
+  assert.equal(named.props('grabber').attrs['aria-label'], '높이');
+});
+
+test('BottomSheet: 6px 넘게 움직여야 끌기를 시작하고 포인터를 붙잡는다. 끄는 동안 --_y 는 손가락을 따르고 끝은 가장 가까운 단계', () => {
+  const { m } = openSheet();
+  ptr(m, 'pointerdown', 500, 0);
+  const small = ptr(m, 'pointermove', 504, 16);
+  assert.equal(small.prevented, false, '6px 안은 끌기가 아니다');
+  assert.equal(m.props('root').attrs['data-dragging'], false);
+  const move = ptr(m, 'pointermove', 600, 32);
+  assert.equal(move.prevented, true, '끄는 중에는 기본 동작(손가락 스크롤)을 막는다');
+  assert.deepEqual(types(m.takeEffects()), ['pointer-capture']);
+  assert.equal(m.props('root').attrs['data-dragging'], true);
+  assert.equal(y(m), '518px');
+  // 멈춘 채 놓으면(마지막 속도 0) 518 은 반 높이(418)가 가장 가깝다
+  ptr(m, 'pointermove', 600, 300);
+  ptr(m, 'pointerup', 600, 400);
+  const fx = m.takeEffects();
+  assert.deepEqual(types(fx), ['pointer-capture', 'timer', 'emit']);
+  assert.equal(fx[0].release, true);
+  assert.equal(y(m), '418px');
+  assert.equal(m.props('root').attrs['data-dragging'], false);
+});
+
+test('BottomSheet: 놓을 때 속도로 200ms 더 간 자리를 본다. 전체에서 휙 내려도 절반 아래 중간을 넘지 않으면 닫지 않는다', () => {
+  // 반 높이에서 위로 빠르게(1px/ms): 자리 368 이지만 내다본 자리 168 → 전체
+  let { m } = openSheet();
+  ptr(m, 'pointerdown', 500, 0); ptr(m, 'pointermove', 490, 10); ptr(m, 'pointermove', 450, 50); ptr(m, 'pointerup', 450, 60);
+  assert.equal(m.getState().snap, 'full');
+  // 전체에서 아래로 아주 빠르게(5px/ms): 자리 300(중간 643 전)이면 닫힘이 가장 가까워도 반 높이
+  ({ m } = openSheet({ snap: 'full' }));
+  ptr(m, 'pointerdown', 100, 0); ptr(m, 'pointermove', 350, 50); ptr(m, 'pointermove', 400, 60); ptr(m, 'pointerup', 400, 70);
+  assert.equal(m.getState().status, 'open');
+  assert.equal(m.getState().snap, 'half');
+  // 중간을 넘겨 놓으면 닫힌다
+  ({ m } = openSheet({ snap: 'full' }));
+  ptr(m, 'pointerdown', 100, 0); ptr(m, 'pointermove', 750, 500); ptr(m, 'pointermove', 800, 600); ptr(m, 'pointerup', 800, 610);
+  assert.equal(m.getState().status, 'closing');
+  assert.deepEqual(types(m.takeEffects()).filter(t => t !== 'pointer-capture' && t !== 'timer'), ['exit', 'unobserve', 'unobserve']);
+});
+
+test('BottomSheet: data-dismissible="false" 면 Esc·막 누르기·끌어 내리기로 닫지 않고 반 높이 아래로 끌리지 않는다. 닫는 단추는 닫는다', () => {
+  const { m } = openSheet({ dismissible: 'false' });
+  const esc = fire(m, 'root', 'cancel');
+  assert.equal(esc.prevented, true, '브라우저가 닫지 못하게 막는다');
+  assert.equal(m.getState().status, 'open');
+  fire(m, 'root', 'pointerdown', ev(), info({ self: true }));
+  fire(m, 'root', 'click', ev(), info({ self: true }));
+  assert.equal(m.getState().status, 'open');
+  ptr(m, 'pointerdown', 500, 0); ptr(m, 'pointermove', 900, 400);
+  assert.equal(y(m), '418px', '반 높이 아래로 내려가지 않는다');
+  ptr(m, 'pointerup', 900, 1000);
+  assert.equal(m.getState().status, 'open');
+  m.send(m.takeEffects().find(f => f.type === 'timer').then);
+  fire(m, 'closer', 'click');
+  assert.equal(m.getState().status, 'closing');
+  // 비교: 닫을 수 있는 시트는 Esc 로 닫힌다
+  const { m: open } = openSheet();
+  fire(open, 'root', 'cancel');
+  assert.equal(open.getState().status, 'closing');
+});
+
+test('BottomSheet: 입력 칸·맨 위가 아닌 본문에서는 끌지 않고, 가운데 상자(translate: none)는 --_y 를 두지 않고 끌지 않는다', () => {
+  let { m } = openSheet();
+  ptr(m, 'pointerdown', 500, 0, { inField: true }); ptr(m, 'pointermove', 600, 50);
+  assert.equal(m.props('root').attrs['data-dragging'], false);
+  m.send({ type: 'sheet-scroll', scroll: { scrollTop: 120 } });
+  assert.equal(m.props('body').attrs['data-at-top'], 'false');
+  ptr(m, 'pointerdown', 500, 0, { targetParts: ['body'] }); ptr(m, 'pointermove', 600, 50);
+  assert.equal(m.props('root').attrs['data-dragging'], false, '본문 스크롤이 먼저다');
+  // 비교: 맨 위 본문에서는 끈다
+  m.send({ type: 'sheet-scroll', scroll: { scrollTop: 0 } });
+  ptr(m, 'pointerdown', 500, 0, { targetParts: ['body'] }); ptr(m, 'pointermove', 600, 50);
+  assert.equal(m.props('root').attrs['data-dragging'], true);
+  ({ m } = openSheet({}, { translate: 'none' }));
+  assert.equal(y(m), null, '--_y 를 지운다');
+  ptr(m, 'pointerdown', 500, 0); ptr(m, 'pointermove', 600, 50);
+  assert.equal(m.props('root').attrs['data-dragging'], false);
+});
+
+test('BottomSheet: 끌고 난 같은 차례의 click 은 삼키고(닫는 단추도), 타이머 뒤에는 다시 받는다', () => {
+  const { m } = openSheet();
+  ptr(m, 'pointerdown', 500, 0); ptr(m, 'pointermove', 520, 300); ptr(m, 'pointerup', 520, 400);
+  const timer = m.takeEffects().find(f => f.type === 'timer');
+  const click = fire(m, 'panel', 'click');
+  assert.equal(click.prevented && click.stopped, true);
+  fire(m, 'closer', 'click');
+  assert.equal(m.getState().status, 'open');
+  m.send(timer.then);
+  fire(m, 'closer', 'click');
+  assert.equal(m.getState().status, 'closing');
+});
+
+test('BottomSheet: 제어 중인 snap 은 사용자가 바꿔도 단계만 그대로 두고 요청을 쌓는다. 끌기를 놓은 끝(포인터 놓기)은 남는다', () => {
+  const { m } = openSheet();
+  m.send({ type: '$controlled', name: 'snap', on: true });
+  fire(m, 'grabber', 'click');
+  assert.equal(m.getState().snap, 'half');
+  assert.deepEqual(m.takeRequests(), [{ name: 'snap', value: 'full' }]);
+  assert.deepEqual(m.takeEffects(), [], '바뀌지 않았으니 snap 이벤트도 없다');
+  ptr(m, 'pointerdown', 500, 0); ptr(m, 'pointermove', 490, 10); ptr(m, 'pointermove', 450, 50); ptr(m, 'pointerup', 450, 60);
+  assert.equal(m.getState().snap, 'half');
+  assert.equal(m.getState().drag, null, '끌기는 끝난다');
+  assert.deepEqual(types(m.takeEffects()), ['pointer-capture', 'pointer-capture', 'timer']);
+  assert.deepEqual(m.takeRequests(), [{ name: 'snap', value: 'full' }]);
+  // 부모가 승인하면 바뀐다
+  m.send({ type: '$control', name: 'snap', value: 'full' });
+  assert.equal(y(m), '0px');
 });
 
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);

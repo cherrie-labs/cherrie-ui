@@ -1,0 +1,102 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/bottom-sheet.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { bottomSheet as spec } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
+import { describe } from "../design/decorate.js";
+import { cx, icon } from "./shared.js";
+
+const h = React.createElement;
+const H = createComponent(spec, { decorate: describe, displayName: "BottomSheet" });
+
+/** 헤드리스 부위 back. 대화상자와 같은 부위 목록이라 둔다. 하단 시트는 쌓지 않으므로 만들지 않는다 */
+const BottomSheetBack = React.forwardRef(function BottomSheetBack({ className, children, ...props }, ref) {
+  return h(H.Back, { ...props, ref, className: cx(className) }, children);
+});
+BottomSheetBack.displayName = "BottomSheet.Back";
+
+/** 헤드리스 부위 opener. 여는 단추. 모양은 Button 을 작성자가 고른다 */
+const BottomSheetTrigger = React.forwardRef(function BottomSheetTrigger({ className, children, ...props }, ref) {
+  return h(H.Opener, { "type": "button", ...props, ref, className: cx(className) }, children);
+});
+BottomSheetTrigger.displayName = "BottomSheet.Trigger";
+
+/** 헤드리스 부위 root. <dialog>. adaptive 는 768px 이상에서 가운데 상자로 보인다 */
+const BottomSheetRoot = React.forwardRef(function BottomSheetRoot({ className, children, variant, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-bottom-sheet", {"adaptive":"cherrie-bottom-sheet--adaptive"}[variant], className) }, children);
+});
+BottomSheetRoot.displayName = "BottomSheet.Root";
+
+/** 헤드리스 부위 panel */
+const BottomSheetContent = React.forwardRef(function BottomSheetContent({ className, children, ...props }, ref) {
+  return h(H.Panel, { "as": "section", ...props, ref, className: cx("cherrie-bottom-sheet__panel", className) }, h(H.Slot, { part: "back", rank: 1, render: BottomSheetBack }), children == null ? children : h(H.Scope, { ranks: {"back":1} }, children));
+});
+BottomSheetContent.displayName = "BottomSheet.Content";
+
+/** 헤드리스 부위 grabber. 끌기 손잡이. 누르면 반 높이 ↔ 전체 */
+const BottomSheetGrabber = React.forwardRef(function BottomSheetGrabber({ className, children, ...props }, ref) {
+  return h(H.Grabber, { "type": "button", ...props, ref, className: cx("cherrie-bottom-sheet__grabber", className) }, children);
+});
+BottomSheetGrabber.displayName = "BottomSheet.Grabber";
+
+/** 헤드리스 부위 head */
+const BottomSheetHeader = React.forwardRef(function BottomSheetHeader({ className, children, ...props }, ref) {
+  return h(H.Head, { ...props, ref, className: cx("cherrie-bottom-sheet__head", className) }, h(H.Slot, { part: "back", rank: 0, render: BottomSheetBack }), children == null ? children : h(H.Scope, { ranks: {"back":0} }, children));
+});
+BottomSheetHeader.displayName = "BottomSheet.Header";
+
+/** 헤드리스 부위 title */
+const BottomSheetTitle = React.forwardRef(function BottomSheetTitle({ className, children, ...props }, ref) {
+  return h(H.Title, { ...props, ref, className: cx("cherrie-bottom-sheet__title", className) }, children);
+});
+BottomSheetTitle.displayName = "BottomSheet.Title";
+
+/** 헤드리스 부위 close */
+const BottomSheetCloseIcon = React.forwardRef(function BottomSheetCloseIcon({ className, children, ...props }, ref) {
+  return h(H.Close, { "type": "button", "aria-label": "닫기", ...props, ref, className: cx("cherrie-bottom-sheet__close", className) }, children === undefined ? icon("x") : children);
+});
+BottomSheetCloseIcon.displayName = "BottomSheet.CloseIcon";
+
+/** 헤드리스 부위 body */
+const BottomSheetBody = React.forwardRef(function BottomSheetBody({ className, children, ...props }, ref) {
+  return h(H.Body, { ...props, ref, className: cx("cherrie-bottom-sheet__body", className) }, children);
+});
+BottomSheetBody.displayName = "BottomSheet.Body";
+
+/** 헤드리스 부위 footer */
+const BottomSheetFooter = React.forwardRef(function BottomSheetFooter({ className, children, ...props }, ref) {
+  return h(H.Footer, { ...props, ref, className: cx("cherrie-bottom-sheet__foot", className) }, children);
+});
+BottomSheetFooter.displayName = "BottomSheet.Footer";
+
+/** 헤드리스 부위 cancel. 위험 확인의 「취소」 단추. 코어 부위 목록이 대화상자와 같아 둔다. 모양은 Button 을 작성자가 고른다 */
+const BottomSheetCancel = React.forwardRef(function BottomSheetCancel({ className, children, ...props }, ref) {
+  return h(H.Cancel, { "type": "button", ...props, ref, className: cx(className) }, children);
+});
+BottomSheetCancel.displayName = "BottomSheet.Cancel";
+
+/** 헤드리스 부위 closer. 닫는 단추. 모양은 Button 을 작성자가 고른다 */
+const BottomSheetClose = React.forwardRef(function BottomSheetClose({ className, children, ...props }, ref) {
+  return h(H.Closer, { "type": "button", ...props, ref, className: cx(className) }, children);
+});
+BottomSheetClose.displayName = "BottomSheet.Close";
+
+/** 공급자. DOM 을 그리지 않는다. 옵션(alert, open, snap, dismissible, grabberLabel)·제어 값(open, snap)·on<사건> 을 prop 으로 받는다 */
+export function BottomSheet(props) {
+  return h(H, props);
+}
+// 만들어 넣는 부위(Back)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
+Object.assign(BottomSheet, {
+  Trigger: BottomSheetTrigger,
+  Root: BottomSheetRoot,
+  Content: BottomSheetContent,
+  Grabber: BottomSheetGrabber,
+  Header: BottomSheetHeader,
+  Title: BottomSheetTitle,
+  CloseIcon: BottomSheetCloseIcon,
+  Body: BottomSheetBody,
+  Footer: BottomSheetFooter,
+  Cancel: BottomSheetCancel,
+  Close: BottomSheetClose,
+  useApi: H.useApi,
+  Headless: H
+});

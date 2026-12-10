@@ -29,7 +29,7 @@ export async function build() {
   // 시범 쪽이 쓰는 아이콘(대응표 밖의 것). vendor/phosphor 에서 읽는다
   const names = ['x', 'dots-three', 'pencil-simple', 'copy', 'arrow-right', 'trash', 'caret-down', 'check', 'map-pin', 'globe-simple', 'warning-circle'];
   // 7단계 묶음 B(float) 시범 쪽
-  names.push('funnel', 'sparkle', 'warning', 'wifi-slash', 'info', 'check-circle', 'plus', 'magnifying-glass', 'question');
+  names.push('funnel', 'sparkle', 'warning', 'wifi-slash', 'info', 'check-circle', 'plus', 'magnifying-glass', 'question', 'export');
   const icons = {};
   for (const n of names) {
     icons[n] = {};

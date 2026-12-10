@@ -9,6 +9,17 @@
 /** Tab 으로 갈 수 있는 요소. 지금 src/js 의 Cherrie.focus.selector 와 같다 */
 export const TABBABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
+/** 끌기를 시작하지 않는 자리: 입력 칸과 작성자가 data-no-drag 를 단 요소. EventInfo.inField 가 이것으로 정해진다 */
+export const FIELD = "input,textarea,select,[contenteditable]:not([contenteditable=\"false\"]),[data-no-drag]";
+
+/** 이벤트 대상이 듣개를 단 요소(el) 안에서 입력 칸 안에 있나 */
+export function inField(target, el) {
+  try {
+    const f = target && target.nodeType === 1 ? target.closest(FIELD) : null;
+    return !!f && (!el || el.contains(f));
+  } catch { return false; }
+}
+
 /** 나가는 움직임이 없을 때 기다리는 끝(지금 Cherrie.motion.leave 와 같다) */
 const EXIT_FALLBACK_MS = 600;
 
@@ -265,7 +276,17 @@ export function createEffectRunner(io) {
       }
       case "scroll-top": {
         const el = one(fx.target);
-        if (el) el.scrollTop = 0;
+        if (el) el.scrollTop = fx.top || 0;
+        return;
+      }
+      case "pointer-capture": {
+        // 끌기 동안 포인터가 요소 밖으로 나가도 그 요소가 사건을 받게 한다. 이미 놓인 포인터면 브라우저가 던지므로 삼킨다
+        const el = one(fx.target);
+        if (!el) return;
+        try {
+          if (fx.release) el.releasePointerCapture(fx.pointerId);
+          else el.setPointerCapture(fx.pointerId);
+        } catch { /* 무시 */ }
         return;
       }
       case "scroll-into-view": {

@@ -700,3 +700,97 @@ function CopyButtonDemo() {
 }
 
 Object.assign(demos, { HoverCard: HoverCardDemo, Toast: ToastDemo, CopyButton: CopyButtonDemo });
+
+/* ── 7단계 float: 하단 시트 ── */
+import { BottomSheet } from '../../../src/react/index.js';
+import { particle } from '../../../src/headless/core/text.js';
+
+const SHARE_TARGETS = [
+  ['링', '링크 복사'], ['메', '메일'], ['메', '메시지'], ['메', '메모'], ['캘', '캘린더'], ['파', '파일로 저장'], ['인', '인쇄'],
+  ['이', '이지원'], ['박', '박서준'], ['김', '김하늘'], ['최', '최민재'], ['정', '정유진'], ['한', '한도윤'], ['오', '오세아'],
+  ['강', '강태양'], ['윤', '윤서아'], ['임', '임주원'], ['송', '송지호'], ['문', '문채원'], ['배', '배현우']
+];
+
+function SheetCheck({ label, checked }) {
+  return (
+    <label className="cherrie-check">
+      <input type="checkbox" defaultChecked={checked} />
+      <span className="cherrie-check__box">
+        <svg className="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+        <svg className="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /></svg>
+      </span>
+      <span>{label}</span>
+    </label>
+  );
+}
+
+/** React 는 뿌리에 data-snap 을 쓰지 않는다(작성자 prop 이 코어가 적는 값을 덮는다). 처음 단계는 defaultSnap, 제어는 snap·onSnapChange */
+function BottomSheetDemo() {
+  const share = useApiFor('share');
+  const [out, setOut] = React.useState('고른 곳이 여기에 표시됩니다.');
+  return (
+    <>
+      <div className="pv-cap pv-control" style={{ textAlign: 'center' }}>손잡이를 끌어 올리면 전체, 내리면 닫힌다. 손잡이를 누르면 높이가 바뀐다. 창을 768px 이상으로 넓히면 「보기 설정」은 가운데 상자가 된다.</div>
+      <div className="pv-stage">
+        <BottomSheet apiRef={share}>
+          <div className="pv-body">
+            <BottomSheet.Trigger className="cherrie-btn cherrie-btn--primary" data-cherrie-open="share">{icon('export')}공유하기</BottomSheet.Trigger>
+            <BottomSheetView />
+            <div className="pv-out" id="pv-out" aria-live="polite">{out}</div>
+          </div>
+          <BottomSheet.Root id="share" data-cherrie="bottom-sheet" aria-labelledby="share-title">
+            <BottomSheet.Content>
+              <BottomSheet.Grabber />
+              <BottomSheet.Header>
+                <BottomSheet.Title id="share-title">공유하기</BottomSheet.Title>
+                <BottomSheet.CloseIcon data-cherrie-close />
+              </BottomSheet.Header>
+              <BottomSheet.Body>
+                <ul className="cherrie-list" id="share-list">
+                  {SHARE_TARGETS.map(([a, t]) => (
+                    <li key={t}>
+                      <button type="button" className="cherrie-list__row" onClick={() => { setOut(`${particle(t, '으로/로')} 공유했습니다.`); share.current.close(); }}>
+                        <span className="cherrie-list__leading"><span className="cherrie-avatar cherrie-avatar--sm" aria-hidden="true">{a}</span></span>
+                        <span className="cherrie-list__body"><span className="cherrie-list__title">{t}</span></span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </BottomSheet.Body>
+            </BottomSheet.Content>
+          </BottomSheet.Root>
+        </BottomSheet>
+      </div>
+    </>
+  );
+}
+
+/**
+ * 넓은 화면에서 가운데 상자가 되는 시트. 여는 단추가 같은 공급자 안에 있어야 해서 뿌리도 가운데 정렬한 .pv-body 안에 그린다.
+ * 미리보기는 뿌리가 .pv-body 밖이라, 물려받는 가운데 정렬을 뿌리에서 되돌린다
+ */
+function BottomSheetView() {
+  return (
+    <BottomSheet>
+      <BottomSheet.Trigger className="cherrie-btn cherrie-btn--secondary" data-cherrie-open="view">보기 설정</BottomSheet.Trigger>
+      <BottomSheet.Root id="view" variant="adaptive" data-cherrie="bottom-sheet" aria-labelledby="view-title" style={{ textAlign: 'start' }}>
+        <BottomSheet.Content>
+          <BottomSheet.Grabber />
+          <BottomSheet.Header>
+            <BottomSheet.Title id="view-title">보기 설정</BottomSheet.Title>
+            <BottomSheet.CloseIcon data-cherrie-close />
+          </BottomSheet.Header>
+          <BottomSheet.Body>
+            <div className="pv-opt">
+              <SheetCheck label="완료한 항목 보이기" checked />
+              <SheetCheck label="담당자 이름 보이기" />
+              <BottomSheet.Close className="cherrie-btn cherrie-btn--primary" data-cherrie-close>적용</BottomSheet.Close>
+            </div>
+          </BottomSheet.Body>
+        </BottomSheet.Content>
+      </BottomSheet.Root>
+    </BottomSheet>
+  );
+}
+
+Object.assign(demos, { BottomSheet: BottomSheetDemo });

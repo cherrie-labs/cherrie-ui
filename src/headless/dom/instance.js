@@ -8,7 +8,7 @@
    - idref 로 찾는 부위(대화상자 제목)의 id 와 뿌리의 참조 속성(aria-labelledby) 잇기
    - 작성자가 준 속성 가운데 코어가 읽는 것(항목의 role·aria-checked 등)이 코어 묶음보다 앞서게 하기 */
 
-import { createEffectRunner } from "./effects.js";
+import { createEffectRunner, inField } from "./effects.js";
 import { readValue, labelOf } from "../vanilla/find.js";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
@@ -415,7 +415,8 @@ export function infoOf(inst, e, el) {
     relatedInside: !!related && !!root && typeof related.nodeType === "number" && root.contains(related),
     targetParts,
     value: target && "value" in target ? String(target.value) : undefined,
-    focusVisible: (() => { try { return !!target && target.nodeType === 1 && target.matches(":focus-visible"); } catch { return false; } })()
+    focusVisible: (() => { try { return !!target && target.nodeType === 1 && target.matches(":focus-visible"); } catch { return false; } })(),
+    inField: inField(target, el)
   };
 }
 

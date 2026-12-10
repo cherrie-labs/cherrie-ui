@@ -8,7 +8,7 @@
 
 import { findPart, readValue, watchedAttrs, finderAttrs, labelOf, finderKey } from "./find.js";
 import { applyBundle, mergeBundles, restore, reconcile, createElement } from "./apply.js";
-import { createEffectRunner } from "../dom/effects.js";
+import { createEffectRunner, inField } from "../dom/effects.js";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("../core/contract").Machine} Machine */
@@ -136,7 +136,8 @@ export function start(specs, opts = {}) {
         relatedInside: !!related && inst.root.contains(related),
         targetParts,
         value: target && "value" in target ? String(target.value) : undefined,
-        focusVisible: focusVisible(target)
+        focusVisible: focusVisible(target),
+        inField: inField(target, el)
       };
     };
   }
