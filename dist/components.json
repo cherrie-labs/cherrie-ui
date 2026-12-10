@@ -766,7 +766,6 @@
     "js": [
       "01-icons.js",
       "bottom-sheet.js",
-      "datatable-draw.js",
       "datatable.js",
       "menu.js",
       "select.js",
@@ -3378,7 +3377,6 @@
       "01-icons.js",
       "02-format.js",
       "app-shell.js",
-      "datatable-draw.js",
       "datatable.js",
       "drawer.js",
       "inline-confirm.js",
@@ -3614,7 +3612,6 @@
       "chat.js",
       "code-block-actions.js",
       "code-block.js",
-      "datatable-draw.js",
       "datatable.js",
       "diagram-render.js",
       "dialog.js",

@@ -1403,5 +1403,49 @@ test('DataTable 제어 값: 사용자 조작은 요청만, 같은 내용의 배�
   assert.equal(m.getState().page, 1);
 });
 
+test('DataTable 제어 값 search·pageSize: 적용될 때 요청만, 거부하면 표는 그대로, 승인·코드로 바꾸면 따른다. 옵션은 마크업 값(같은 이름)', () => {
+  assert.equal(dtSpec.controls.search.normalize('  관리 '), '관리');
+  assert.equal(dtSpec.controls.search.normalize(undefined), '');
+  assert.equal(dtSpec.controls.pageSize.normalize('10'), 10);
+  assert.equal(dtSpec.controls.pageSize.normalize(0), 1);
+  assert.ok(!('query' in dtSpec.options) && !('sizeValue' in dtSpec.options), '옛 옵션 이름은 없다');
+  // 옵션 search·pageSize 는 처음 값(마크업의 검색 칸·select value)
+  const o = dtSpec.create({ name: 'datatable', options: { search: ' 관리 ', pageSize: '10' }, ids: {}, items: dtItems() });
+  assert.deepEqual([o.getState().q, o.getState().text, o.getState().size], ['관리', ' 관리 ', 10]);
+  const m = dtMake();
+  m.send({ type: '$controlled', name: 'search', on: true });
+  fire(m, 'search', 'input', ev(), info({ value: '관리' }));
+  assert.deepEqual(m.takeRequests(), [], '치는 동안은 요청하지 않는다');
+  assert.equal(m.props('search').attrs.value, '관리', '칸의 글자는 친 대로');
+  m.takeEffects();
+  m.send({ type: 'search-apply' });
+  assert.deepEqual(m.takeRequests(), [{ name: 'search', value: '관리' }]);
+  assert.deepEqual(m.takeEffects(), [], '거부하는 부모: 표·알림 그대로');
+  assert.equal(m.getState().q, '');
+  m.send({ type: '$control', name: 'search', value: '관리' });
+  let fx = m.takeEffects();
+  assert.deepEqual(views(fx)[0].order, ['r1', 'r4', 'r7', 'r10']);
+  assert.deepEqual(said(fx), ['검색 결과 4건']);
+  m.send({ type: '$control', name: 'search', value: '관리' });
+  assert.deepEqual(views(m.takeEffects()), [], '되울림은 다시 그리지 않는다');
+  // 코드로 바꾸면 칸 글자도 바뀐다
+  m.send({ type: '$control', name: 'search', value: '' });
+  fx = m.takeEffects();
+  assert.equal(m.props('search').attrs.value, '');
+  assert.deepEqual(said(fx), ['검색을 지웠습니다']);
+  // 쪽당 개수
+  m.send({ type: '$controlled', name: 'pageSize', on: true });
+  fire(m, 'size', 'input', ev(), info({ value: '20' }));
+  assert.deepEqual(m.takeRequests(), [{ name: 'pageSize', value: 20 }]);
+  assert.deepEqual(m.takeEffects(), []);
+  assert.equal(m.props('size').attrs.value, '5', '거부하면 select 값도 그대로');
+  m.send({ type: '$control', name: 'pageSize', value: 20 });
+  fx = m.takeEffects();
+  assert.deepEqual(views(fx).map(v => [v.page, v.size, v.pages]), [[1, 20, 1]]);
+  assert.deepEqual(said(fx), ['쪽당 20개']);
+  m.send({ type: '$control', name: 'pageSize', value: '20' });
+  assert.deepEqual(m.takeEffects(), [], '같은 값은 아무 일도 없다');
+});
+
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);
 if (failed.length) process.exitCode = 1;

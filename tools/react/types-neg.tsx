@@ -62,6 +62,10 @@ export const bad = () => {
       <DataTable page="2" />
       {/* @ts-expect-error onSelectedChange 는 읽기 전용 배열을 넘긴다(바꿀 수 있는 배열로 받으면 안 된다) */}
       <DataTable onSelectedChange={(keys: string[]) => keys.push('x')} />
+      {/* @ts-expect-error DataTable 쪽당 개수는 수다 */}
+      <DataTable pageSize="10" />
+      {/* @ts-expect-error onSearchChange 는 검색어(글자)를 넘긴다 */}
+      <DataTable onSearchChange={(q: number) => q} />
     </>
   );
 };

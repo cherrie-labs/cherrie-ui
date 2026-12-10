@@ -5,7 +5,9 @@
    코어가 다는 것: 정렬 머리 aria-sort, 거르기 단추 aria-pressed, 행 aria-selected·aria-current·tabindex(열 수 있는 행 하나만 0), 행 고르기 칸 checked,
    전체 고르기 칸 checked·indeterminate·disabled, 펼치기 단추 aria-expanded, 쪽당 개수 value, 검색 칸 value, 선택 수 글자, 뿌리 data-bulk, 도구 막대·일괄 막대 inert.
    알림 칸 글은 옛 스크립트처럼 비웠다가 30ms 뒤에 적는다. 검색은 친 뒤 150ms 를 기다린다(Enter 는 바로).
-   제어 값(요청-승인): sort("name"·"-name"·""), selected·expanded(행 key 배열, 같은 내용이면 같은 참조), page(수). */
+   제어 값(요청-승인): sort("name"·"-name"·""), selected·expanded(행 key 배열, 같은 내용이면 같은 참조), page(수),
+   search(적용된 검색어. 앞뒤 빈칸을 뗀 글자. 칸에 치는 글자는 150ms 뒤 적용될 때 요청이 된다), pageSize(쪽당 개수).
+   옵션 search·pageSize 는 제어 값과 이름이 같아 prop 이 아니라 마크업(검색 칸·쪽당 개수 select 의 value)에서만 읽는다. */
 
 import { createMachine, bundle, flag, ariaBool, ref } from "./machine.js";
 
@@ -121,10 +123,10 @@ export const datatable = {
   options: {
     mode: { attr: "data-mode", default: "" },
     size: { attr: "data-size", number: true },
-    sizeValue: { part: "size", prop: "value", number: true },
+    pageSize: { part: "size", prop: "value", number: true },
     total: { attr: "data-total", number: true },
     rowOpen: { attr: "data-row-open", present: true },
-    query: { part: "search", prop: "value", default: "" }
+    search: { part: "search", prop: "value", default: "" }
   },
   controls: {
     sort: {
@@ -144,6 +146,18 @@ export const datatable = {
       get: (/** @type {State} */ s) => s.expanded,
       set: v => ({ type: "$set-expanded", keys: v }),
       normalize: keyList
+    },
+    search: {
+      type: "string",
+      get: (/** @type {State} */ s) => s.q,
+      set: v => ({ type: "$set-search", value: v }),
+      normalize: v => String(v ?? "").trim()
+    },
+    pageSize: {
+      type: "number",
+      get: (/** @type {State} */ s) => s.size,
+      set: v => ({ type: "$set-page-size", value: v }),
+      normalize: v => Math.max(1, num(v, 20))
     },
     page: {
       type: "number",
@@ -254,7 +268,7 @@ function createDataTable(init) {
   const items = init.items || {};
   const heads = headsOf(items.head);
   const filterItems = filtersOf(items.filter);
-  const query = String(o.query ?? "");
+  const query = String(o.search ?? "");
   // 처음 정렬: 마크업에서 aria-sort 가 오름·내림차순인 첫 열(옛 스크립트와 같다)
   const first = heads.find(h => h.col && (h.dir === "ascending" || h.dir === "descending"));
   /** @type {Record<string, string[]>} */
@@ -269,7 +283,7 @@ function createDataTable(init) {
     selects: rowPartsOf(items.select), expands: rowPartsOf(items.expand), pages: pagesOf(items.page), actions: actionsOf(items.action),
     sort: first ? { key: first.col, dir: /** @type {SortDir} */ (first.dir) } : { key: null, dir: "none" }, sortSeen: heads.length > 0,
     text: query, q: query.trim(), filters, filtersSeen: filterItems.length > 0,
-    page: 1, size: num(o.size, num(o.sizeValue, 20)), loading: false,
+    page: 1, size: Math.max(1, num(o.size, num(o.pageSize, 20))), loading: false,
     selected: EMPTY, expanded: EMPTY, focusKey: null, current: null,
     order: EMPTY, total: 0, pageCount: 1, keys: EMPTY,
     viewSeq: 0, viewPart: "all", viewReason: "", bulkEver: false
@@ -509,7 +523,9 @@ function createDataTable(init) {
         return goPage(s, k === "prev" ? s.page - 1 : k === "next" ? s.page + 1 : num(k, s.page), fx);
       }
       case "size": {
-        let n = derive({ ...s, size: Math.max(1, num(e.value, s.size)), page: 1 });
+        const size = Math.max(1, num(e.value, s.size));
+        if (size === s.size) return s;
+        let n = derive({ ...s, size, page: 1 });
         if (s.server) {
           n = redraw(n, "foot", "size");
           emit(fx, "page", { page: 1, size: n.size });
@@ -557,6 +573,15 @@ function createDataTable(init) {
       }
       case "$set-expanded":
         return setExpanded(s, keyList(e.keys), fx);
+      case "$set-search": {
+        // 칸의 글자가 이미 그 검색어면(뒤에 친 빈칸) 칸은 그대로 둔다
+        const q = String(e.value ?? "").trim();
+        const text = s.text.trim() === q ? s.text : q;
+        fx.push({ type: "cancel-timer", id: "search" });
+        return applySearch({ ...s, text }, text, fx);
+      }
+      case "$set-page-size":
+        return step(s, { type: "size", value: e.value }, fx);
       case "$set-page":
         return goPage(s, Math.max(1, num(e.page, 1)), fx);
 
