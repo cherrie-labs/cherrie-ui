@@ -1,0 +1,146 @@
+/* Sidebar·MobileNav — 탐색 막대의 고르기와 하위 목록 접기. DOM 을 모른다.
+   항목은 뿌리 안의 링크(a[href])다. 지금 쪽은 마크업의 aria-current 가 원천이다(라우터가 건다). 같은 뜻의 data-current 를 함께 낸다.
+   뿌리에 data-select 가 있으면(시연용) 누른 항목이 지금 쪽이 되고(aria-current="page", 나머지는 지운다) cherrie-<이름>:select(detail.item)를 낸다.
+   하위 목록: aria-controls·aria-expanded 를 단 단추가 가리키는 목록을 접고 편다(aria-expanded + data-expanded, 목록의 hidden).
+   다른 부품의 여는 단추(data-cherrie 가 달린 메뉴 단추 등)는 하위 목록 단추로 보지 않는다.
+   MobileNav 아래 탭 막대는 같은 규칙이다(하위 목록이 없다). */
+
+import { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
+
+/** @typedef {import("./contract").ComponentSpec} ComponentSpec */
+/** @typedef {import("./contract").MachineInit} MachineInit */
+
+/**
+ * @typedef {{ key: string, current: string | null }} NavItem
+ * @typedef {{ key: string, controls: string, expanded: boolean }} Expander
+ * @typedef {{ items: NavItem[], toggles: Expander[], subs: Array<{ key: string, id: string }>, select: boolean }} NavState
+ */
+
+/**
+ * @param {string} name
+ * @param {string} tag 뿌리 태그
+ * @returns {ComponentSpec}
+ */
+function makeNavSpec(name, tag) {
+  /** @type {ComponentSpec} */
+  const spec = {
+    name,
+    parts: {
+      root: { find: [{ self: true }], tag },
+      item: { find: [{ native: "a[href]" }], many: true, tag: "a", read: { current: { attr: "aria-current" } } },
+      /** 하위 목록을 여닫는 단추 */
+      toggle: {
+        find: [{ native: "[aria-controls][aria-expanded]:not([data-cherrie])" }], many: true, tag: "button",
+        read: { controls: { attr: "aria-controls" }, expanded: { attr: "aria-expanded", equals: "true" } }
+      },
+      /** 하위 목록(단추의 aria-controls 가 가리키는 요소) */
+      sub: { find: [{ idref: "aria-controls", from: "toggle" }], many: true, tag: "ul", read: { id: { attr: "id" } } }
+    },
+    options: {
+      select: { attr: "data-select", present: true }
+    },
+    create: init => createNav(init)
+  };
+  return spec;
+}
+
+export const sidebar = makeNavSpec("sidebar", "nav");
+export const mobileNav = makeNavSpec("mobile-nav", "nav");
+
+/** @param {MachineInit} init */
+function createNav(init) {
+  const toItem = it => ({ key: it.key, current: /** @type {string} */ (it.current) || null });
+  const toToggle = it => ({ key: it.key, controls: it.controls || "", expanded: !!it.expanded });
+
+  /** @type {NavState} */
+  const initial = {
+    items: (init.items.item || []).map(toItem),
+    toggles: (init.items.toggle || []).map(toToggle),
+    subs: (init.items.sub || []).map(it => ({ key: it.key, id: /** @type {string} */ (it.id) || "" })),
+    select: !!init.options.select
+  };
+
+  /** 고르기: 이 항목만 aria-current="page" */
+  function select(s, key, fx) {
+    if (!s.items.some(it => it.key === key)) return s;
+    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:select`, detail: { item: ref("item", key) } });
+    return { ...s, items: s.items.map(it => ({ ...it, current: it.key === key ? "page" : null })) };
+  }
+
+  /** @param {NavState} s */
+  function toggle(s, match, open) {
+    let hit = false;
+    const toggles = s.toggles.map(t => {
+      if (!match(t)) return t;
+      hit = true;
+      const next = typeof open === "boolean" ? open : !t.expanded;
+      return next === t.expanded ? t : { ...t, expanded: next };
+    });
+    return hit ? { ...s, toggles } : s;
+  }
+
+  return createMachine({
+    initial,
+    transition(s, e, fx) {
+      switch (e.type) {
+        case "item-click":
+          return s.select ? select(s, /** @type {string} */ (e.key), fx) : s;
+        case "select": {
+          const it = typeof e.index === "number" ? s.items[e.index] : null;
+          return it ? select(s, it.key, fx) : s;
+        }
+        case "toggle-click":
+          return toggle(s, t => t.key === e.key);
+        case "toggle":
+          return toggle(s, t => t.controls === e.id, /** @type {any} */ (e.open));
+        case "$items": {
+          const list = /** @type {any[]} */ (e.items);
+          // 마크업이 원천이다: 라우터·앱이 바꾼 aria-current, 앱이 바꾼 aria-expanded 를 그대로 받는다
+          if (e.part === "item") return { ...s, items: list.map(toItem) };
+          if (e.part === "toggle") return { ...s, toggles: list.map(toToggle) };
+          if (e.part === "sub") return { ...s, subs: list.map(it => ({ key: it.key, id: it.id || "" })) };
+          return s;
+        }
+        case "$options":
+          return { ...s, select: !!(/** @type {any} */ (e.options).select) };
+        default:
+          return s;
+      }
+    },
+    props(s, part, key, send) {
+      switch (part) {
+        case "item": {
+          const it = s.items.find(x => x.key === key);
+          if (!it) return bundle();
+          return bundle({ "aria-current": it.current, "data-current": flag(!!it.current) }, {
+            click: ev => {
+              if (!s.select) return;
+              ev.preventDefault();
+              send({ type: "item-click", key: it.key });
+            }
+          });
+        }
+        case "toggle": {
+          const t = s.toggles.find(x => x.key === key);
+          if (!t) return bundle();
+          return bundle({ "aria-expanded": ariaBool(t.expanded), "data-expanded": flag(t.expanded) }, {
+            click: () => send({ type: "toggle-click", key: t.key })
+          });
+        }
+        case "sub": {
+          const sub = s.subs.find(x => x.key === key);
+          const t = sub && s.toggles.find(x => x.controls === sub.id);
+          return t ? bundle({ hidden: !t.expanded }) : bundle();
+        }
+        default:
+          return bundle();
+      }
+    },
+    api: send => ({
+      /** 하위 목록 여닫기: 목록 id, 정한 값(없으면 뒤집기) */
+      toggle: (id, open) => send({ type: "toggle", id, open }),
+      /** 순번(0부터)의 항목을 고른다 */
+      select: index => send({ type: "select", index })
+    })
+  });
+}

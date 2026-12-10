@@ -133,7 +133,36 @@ export type Effect =
       native?: boolean; cancelable?: boolean; then?: MachineEvent; otherwise?: MachineEvent;
     }
   | { type: "timer"; id: string; ms: number; then: MachineEvent }
-  | { type: "cancel-timer"; id: string };
+  | { type: "cancel-timer"; id: string }
+  /**
+   * 요소의 자리·크기와 고른 계산 스타일(css 의 이름들, 사용자 정의 속성도 된다)을 재서 then 에 boxes(target 요소마다 Measure)를 붙여 보낸다.
+   * 탭 표시줄의 자리, 목차의 지난 절처럼 화면을 봐야 아는 판단에 쓴다. 계약 변경(0.2 7단계 nav)
+   */
+  | { type: "measure"; target: Ref; css?: string[]; then: MachineEvent }
+  /**
+   * 바깥 신호를 지켜보다가 올 때마다 then 을 보낸다. id 하나에 지켜보기 하나(같은 id 로 다시 내면 바꾼다). 계약 변경(0.2 7단계 nav)
+   * - scroll: 스크롤 상자(scroller: "self" 기본 = target, "nearest" = target 에서 가장 가까운 스크롤 상자 없으면 창, "window")의 스크롤.
+   *   then 에 scroll(ScrollState)을 붙인다. initial 이 false 가 아니면 붙이자마자 한 번 보낸다
+   * - resize: target 요소들의 크기 바뀜(ResizeObserver). viewport 면 창 크기 바뀜도
+   * - media: 미디어 질의(query)의 참·거짓. then 에 matches 를 붙이고, 붙이자마자 한 번 보낸다
+   */
+  | { type: "observe"; id: string; on: "scroll" | "resize" | "media"; target: Ref; scroller?: "self" | "nearest" | "window"; initial?: boolean; viewport?: boolean; query?: string; then: MachineEvent }
+  | { type: "unobserve"; id: string };
+
+/** measure 효과가 재는 값. offset* 은 offsetParent 기준, rect 는 화면 기준(getBoundingClientRect) */
+export interface Measure {
+  offsetLeft: number; offsetTop: number; offsetWidth: number; offsetHeight: number;
+  rect: { top: number; bottom: number; left: number; right: number; width: number; height: number };
+  scrollTop: number; scrollLeft: number; scrollHeight: number; scrollWidth: number; clientHeight: number; clientWidth: number;
+  /** 요청한 계산 스타일 값(앞뒤 공백 뺌) */
+  css: Record<string, string>;
+}
+
+/** observe scroll 이 붙이는 값. 창이면 window 가 참이고 문서 전체의 값이다 */
+export interface ScrollState {
+  window: boolean;
+  scrollTop: number; scrollLeft: number; clientHeight: number; clientWidth: number; scrollHeight: number; scrollWidth: number;
+}
 
 /* ── 상태 기계 ─────────────────────────────────────────────── */
 
@@ -184,8 +213,11 @@ export interface Machine<S = unknown> {
   send(event: MachineEvent): void;
   /** 부위의 속성 묶음. 만들어 넣는 부위가 지금 없어야 하면 null */
   props(part: string, key?: string): PropBundle | null;
-  /** 연결 층이 채울 자식. undefined 면 자식을 건드리지 않는다 */
-  children(part: string): Array<VNode | string> | undefined;
+  /**
+   * 연결 층이 채울 자식. undefined 면 자식을 건드리지 않는다.
+   * 모음 부위(many)는 항목마다 key(항목 열쇠)를 주고 부른다(단계마다의 낭독 글자). 계약 변경(0.2 7단계 nav)
+   */
+  children(part: string, key?: string): Array<VNode | string> | undefined;
   /** 쌓인 효과를 꺼낸다. 연결 층은 속성을 다 옮겨 적은 뒤에 부른다 */
   takeEffects(): Effect[];
   /**
@@ -285,8 +317,9 @@ export interface PartSpec {
  * 상태 모양은 부품마다 다르므로, 연결 층이 부품 이름 없이 값을 읽고 바꾸도록 코어가 읽기·바꾸기를 함께 낸다.
  */
 export interface ControlSpec<S = any> {
-  /** 값의 꼴. 생성기가 타입을 쓸 때 읽는다(boolean → open: boolean, string → value: string | null). 동작에는 쓰지 않는다 */
-  type?: "boolean" | "string";
+  /** 값의 꼴. 생성기가 타입을 쓸 때 읽는다(boolean → open: boolean, string → value: string | null, number → page: number). 동작에는 쓰지 않는다.
+   *  계약 변경(0.2 7단계 nav): number 추가(Pagination page, Stepper step) */
+  type?: "boolean" | "string" | "number";
   /** 지금 상태에서 그 값. normalize 를 거친 꼴로 돌려준다(같은 값이면 === 로 같다) */
   get(state: S): unknown;
   /** 그 값으로 바꾸는 사건. value 는 normalize 를 거친 값이다 */

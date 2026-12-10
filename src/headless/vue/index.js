@@ -170,7 +170,7 @@ export function createComponent(spec, opts = {}) {
         inst.inputs(all).forEach(a => { if (rest[a] !== undefined) out[a] = rest[a]; });
         if (Object.keys(merged.style).length || userStyle) out.style = [userStyle, merged.style];
         const tag = props.as || main.tag || (main.generate && main.generate.tag) || "div";
-        const kids = inst.machine.children(names[0]);
+        const kids = inst.machine.children(names[0], main.many ? key : undefined);
         if (kids !== undefined) return h(tag, out, kids.map((c, i) => renderVNode(inst, c, i)));
         return h(tag, out, slots.default ? slots.default() : undefined);
       };

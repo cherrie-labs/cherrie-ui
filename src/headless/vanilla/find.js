@@ -19,9 +19,10 @@ export const finderKey = f => JSON.stringify(f);
  * @param {PartSpec} spec
  * @param {Element | null} scope within 부위의 요소(없으면 root)
  * @param {(el: Element, key: string) => boolean} claimedByInner 안쪽 부품이 같은 찾기로 가져가는 요소인가
+ * @param {(part: string) => Element | Element[] | null} [partEls] 다른 부위의 요소(idref 의 from)
  * @returns {Element | Element[] | null}
  */
-export function findPart(root, name, spec, scope, claimedByInner) {
+export function findPart(root, name, spec, scope, claimedByInner, partEls) {
   const box = scope || root;
   /** @type {Finder[]} */
   let list = spec.find || [];
@@ -37,9 +38,15 @@ export function findPart(root, name, spec, scope, claimedByInner) {
     else if ("attr" in f) hits = [...box.querySelectorAll(`[${f.attr}]`)];
     else if ("part" in f) hits = [...box.querySelectorAll(`[${PART_ATTR}="${esc(name)}"]`)];
     else if ("idref" in f) {
-      const id = (root.getAttribute(f.idref) || "").trim().split(/\s+/)[0];
-      const el = id ? root.ownerDocument.getElementById(id) : null;
-      hits = el ? [el] : [];
+      // from 이 있으면 그 부위의 요소들(모음이면 모두)이 가리키는 id 들, 없으면 뿌리가 가리키는 첫 id
+      const from = f.from && partEls ? partEls(f.from) : null;
+      const srcs = f.from ? (Array.isArray(from) ? from : from ? [from] : []) : [root];
+      const ids = srcs.flatMap(src => {
+        const all = (src.getAttribute(f.idref) || "").trim().split(/\s+/).filter(Boolean);
+        return f.from ? all : all.slice(0, 1);
+      });
+      hits = ids.map(id => root.ownerDocument.getElementById(id)).filter(el => el && !hits.includes(el));
+      hits = hits.filter((el, i) => hits.indexOf(el) === i);
       scoped = false;
     } else if ("opener" in f) {
       hits = root.id ? [...root.ownerDocument.querySelectorAll(`[${f.opener}="${esc(root.id)}"]`)] : [];

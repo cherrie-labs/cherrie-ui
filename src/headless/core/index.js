@@ -4,9 +4,20 @@
 import { dialog, drawer } from "./dialog.js";
 import { menu } from "./menu.js";
 import { combobox } from "./combobox.js";
+// 7단계 묶음 D(탐색·쪽 틀)
+import { tabs } from "./tabs.js";
+import { accordion } from "./accordion.js";
+import { stepper } from "./stepper.js";
+import { pagination } from "./pagination.js";
+import { sidebar, mobileNav } from "./sidebar.js";
+import { mobileMenu } from "./mobile-nav.js";
+import { topNav } from "./top-nav.js";
+import { scrollArea } from "./scroll-area.js";
 
 export { dialog, drawer, menu, combobox };
+export { tabs, accordion, stepper, pagination, sidebar, mobileNav, mobileMenu, topNav, scrollArea };
 export { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 
 /** 바닐라 연결 층이 data-cherrie 값으로 찾는 명세 목록 */
 export const specs = [dialog, drawer, menu, combobox];
+specs.push(tabs, accordion, stepper, pagination, sidebar, mobileNav, mobileMenu, topNav, scrollArea);

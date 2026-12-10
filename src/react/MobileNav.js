@@ -1,0 +1,61 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/mobile-nav.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { mobileNav as spec } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
+import { describe } from "../design/decorate.js";
+import { cx, icon } from "./shared.js";
+
+const h = React.createElement;
+const H = createComponent(spec, { decorate: describe, displayName: "MobileNav" });
+
+/** 헤드리스 부위 root. data-select 를 주면(시연용) 누른 탭이 지금 쪽이 된다 */
+const MobileNavRoot = React.forwardRef(function MobileNavRoot({ className, children, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-mobile-nav", className) }, children);
+});
+MobileNavRoot.displayName = "MobileNav.Root";
+
+/** 헤드리스 부위 item */
+const MobileNavItem = React.forwardRef(function MobileNavItem({ className, children, ...props }, ref) {
+  return h(H.Item, { ...props, ref, className: cx("cherrie-mobile-nav__item", className) }, children);
+});
+MobileNavItem.displayName = "MobileNav.Item";
+
+/** 디자인만의 부위(span) */
+const MobileNavIcon = React.forwardRef(function MobileNavIcon({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-mobile-nav__icon", className) }, children);
+});
+MobileNavIcon.displayName = "MobileNav.Icon";
+
+/** 디자인만의 부위(span) */
+const MobileNavLabel = React.forwardRef(function MobileNavLabel({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-mobile-nav__label", className) }, children);
+});
+MobileNavLabel.displayName = "MobileNav.Label";
+
+/** 헤드리스 부위 toggle. 하위 목록 단추(아래 탭 막대에는 보통 없다) */
+const MobileNavTrigger = React.forwardRef(function MobileNavTrigger({ className, children, ...props }, ref) {
+  return h(H.Toggle, { ...props, ref, className: cx(className) }, children);
+});
+MobileNavTrigger.displayName = "MobileNav.Trigger";
+
+/** 헤드리스 부위 sub */
+const MobileNavSub = React.forwardRef(function MobileNavSub({ className, children, ...props }, ref) {
+  return h(H.Sub, { ...props, ref, className: cx(className) }, children);
+});
+MobileNavSub.displayName = "MobileNav.Sub";
+
+/** 공급자. DOM 을 그리지 않는다. 옵션(select)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+export function MobileNav(props) {
+  return h(H, props);
+}
+// 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
+Object.assign(MobileNav, {
+  Root: MobileNavRoot,
+  Item: MobileNavItem,
+  Icon: MobileNavIcon,
+  Label: MobileNavLabel,
+  Trigger: MobileNavTrigger,
+  Sub: MobileNavSub,
+  useApi: H.useApi,
+  Headless: H
+});

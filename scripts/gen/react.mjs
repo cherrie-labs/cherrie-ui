@@ -46,7 +46,7 @@ function componentFile(m) {
   // 만들어 넣는 부위를 쓰는 부위보다 먼저 선언한다
   const order = [...parts.filter(p => p.generated), ...parts.filter(p => !p.generated)];
   return `${HEAD(m.file)}import * as React from "react";
-import { ${m.headless} as spec } from "../headless/core/index.js";
+import { ${m.binding} as spec } from "../headless/core/index.js";
 import { createComponent } from "../headless/react/index.js";
 import { describe } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
@@ -108,7 +108,7 @@ function dtsFile(models) {
     return `React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<${q(p.tag)}> & { ${extra} } & React.RefAttributes<HTMLElementTagNameMap[${q(p.tag)}]>>`;
   };
   /** 제어 값의 타입(코어 ControlSpec.type). 받는 값은 null 도 된다(값 없음), 알리는 값은 코어의 꼴이다 */
-  const ctlType = t => (t === 'boolean' ? 'boolean' : t === 'string' ? 'string' : 'unknown');
+  const ctlType = t => (t === 'boolean' || t === 'string' || t === 'number' ? t : 'unknown');
   const ctlIn = t => (t === 'string' ? 'string | null' : ctlType(t));
   const comp = m => {
     if (m.static) return staticReactDts(m);

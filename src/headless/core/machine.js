@@ -14,7 +14,7 @@
  *   initial: S,
  *   transition: (state: S, event: MachineEvent, fx: Effect[]) => S,
  *   props: (state: S, part: string, key: string | undefined, send: (e: MachineEvent) => void) => PropBundle | null,
- *   children?: (state: S, part: string, send: (e: MachineEvent) => void) => Array<VNode | string> | undefined,
+ *   children?: (state: S, part: string, send: (e: MachineEvent) => void, key?: string) => Array<VNode | string> | undefined,
  *   api?: (send: (e: MachineEvent) => void, get: () => S) => Record<string, (...args: any[]) => unknown>,
  *   onDestroy?: (state: S) => void,
  *   onConnect?: (send: (e: MachineEvent) => void, get: () => S) => (() => void),
@@ -119,7 +119,7 @@ export function createMachine(def) {
     },
     send,
     props: (part, key) => def.props(state, part, key, send),
-    children: part => (def.children ? def.children(state, part, send) : undefined),
+    children: (part, key) => (def.children ? def.children(state, part, send, key) : undefined),
     takeEffects() {
       const out = queue;
       queue = [];

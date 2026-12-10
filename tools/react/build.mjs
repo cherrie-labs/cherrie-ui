@@ -27,7 +27,7 @@ const reactFrom = dir => ({
 export async function build() {
   await fs.mkdir(OUT, { recursive: true });
   // 시범 쪽이 쓰는 아이콘(대응표 밖의 것). vendor/phosphor 에서 읽는다
-  const names = ['x', 'dots-three', 'pencil-simple', 'copy', 'arrow-right', 'trash', 'caret-down', 'check', 'map-pin', 'globe-simple', 'warning-circle'];
+  const names = ['x', 'dots-three', 'pencil-simple', 'copy', 'arrow-right', 'trash', 'caret-down', 'check', 'map-pin', 'globe-simple', 'warning-circle', /* 7단계 묶음 D */ 'caret-left', 'caret-right'];
   const icons = {};
   for (const n of names) {
     icons[n] = {};

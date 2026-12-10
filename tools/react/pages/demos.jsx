@@ -4,6 +4,8 @@
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
 import { Dialog, Drawer, Menu, Combobox, icon } from '../../../src/react/index.js';
+// 7단계 묶음 D(탐색·쪽 틀)
+import { Tabs, Accordion, Stepper, Pagination } from '../../../src/react/index.js';
 
 const { useState, useRef, useEffect } = React;
 
@@ -365,4 +367,158 @@ function ComboboxDemo() {
   );
 }
 
+/* ── 7단계 묶음 D(탐색·쪽 틀) ── */
+function TabsDemo() {
+  const TEXT = { s1: '오늘 방문자는 187명입니다.', s2: '이번 주 방문자는 1,284명입니다.', s3: '이번 달 방문자는 5,902명입니다.' };
+  const [seg, setSeg] = useState(TEXT.s2);
+  return (
+    <div className="pv-stack pv-narrow">
+      <Tabs defaultValue="t1">
+        <Tabs.Root className="cherrie-tabs" data-example="밑줄 탭">
+          <div className="pv-cap">밑줄 탭 — 누르거나 방향키 · Home · End로 옮긴다.</div>
+          <Tabs.List aria-label="프로젝트 보기">
+            <Tabs.Tab id="t1" aria-controls="p1">개요</Tabs.Tab>
+            <Tabs.Tab id="t2" aria-controls="p2">작업 <span className="cherrie-badge cherrie-badge--count">12</span></Tabs.Tab>
+            <Tabs.Tab id="t3" aria-controls="p3">멤버</Tabs.Tab>
+            <Tabs.Tab id="t4" aria-controls="p4" disabled>결제</Tabs.Tab>
+          </Tabs.List>
+          <Tabs.Panel id="p1">프로젝트의 진행 상황과 최근 활동을 한눈에 봅니다.</Tabs.Panel>
+          <Tabs.Panel id="p2">열린 작업 12개가 있습니다.</Tabs.Panel>
+          <Tabs.Panel id="p3">프로젝트에 참여한 사람을 관리합니다.</Tabs.Panel>
+          <Tabs.Panel id="p4">결제 정보를 확인합니다.</Tabs.Panel>
+        </Tabs.Root>
+      </Tabs>
+      <Tabs variant="segmented" defaultValue="s2" onChange={d => setSeg(TEXT[d.tab.id])}>
+        <Tabs.Root className="cherrie-tabs" variant="segmented" id="pv-seg" data-example="분할 단추">
+          <div className="pv-cap">분할 단추 — 흰 알약이 미끄러진다.</div>
+          <Tabs.List aria-label="기간">
+            <Tabs.Tab id="s1" aria-controls="sp1">일</Tabs.Tab>
+            <Tabs.Tab id="s2" aria-controls="sp1">주</Tabs.Tab>
+            <Tabs.Tab id="s3" aria-controls="sp1">월</Tabs.Tab>
+          </Tabs.List>
+          <Tabs.Panel id="sp1">{seg}</Tabs.Panel>
+        </Tabs.Root>
+      </Tabs>
+    </div>
+  );
+}
+
+const FAQ = [
+  ['요금은 언제 청구되나요?', '매월 가입한 날짜에 청구됩니다. 청구서는 청구 하루 전에 이메일로 보냅니다.'],
+  ['팀원은 몇 명까지 초대할 수 있나요?', '요금제마다 다릅니다. 기본 요금제는 10명까지이고, 더 필요하면 요금제를 올리면 됩니다.'],
+  ['데이터를 내려받을 수 있나요?', '설정의 「내보내기」에서 언제든 전체 데이터를 CSV로 받을 수 있습니다.']
+];
+function AccordionSet({ name, firstOpen }) {
+  return (
+    <Accordion>
+      <Accordion.Root>
+        {FAQ.map(([q, a], i) => (
+          <Accordion.Item key={q} name={name} open={firstOpen && i === 0 ? true : undefined}>
+            <Accordion.Trigger><Accordion.Title>{q}</Accordion.Title>{React.cloneElement(icon('caret-down'), { className: 'cherrie-icon cherrie-accordion__icon' })}</Accordion.Trigger>
+            <Accordion.Panel><Accordion.Content>{a}</Accordion.Content></Accordion.Panel>
+          </Accordion.Item>
+        ))}
+      </Accordion.Root>
+    </Accordion>
+  );
+}
+function AccordionDemo() {
+  return (
+    <div className="pv-col">
+      <div className="pv-set" data-example="하나만 열기">
+        <div className="pv-cap">하나만 열기 (같은 name)</div>
+        <AccordionSet name="faq-1" firstOpen />
+      </div>
+      <div className="pv-set" data-example="여럿 열기">
+        <div className="pv-cap">여럿 열기</div>
+        <AccordionSet />
+      </div>
+    </div>
+  );
+}
+
+const STEPS = [['계정 만들기', '이메일과 비밀번호'], ['정보 입력', '이름과 연락처'], ['결제 수단', '카드 등록'], ['완료', '시작할 준비']];
+const check = <svg className="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1" /></svg>;
+function StepList(props) {
+  return (
+    <Stepper.Root {...props}>
+      {STEPS.map(([t, d], i) => (
+        <Stepper.Step key={t}>
+          {/* 마크업의 줄바꿈 공백(글자 내용에 남는다)을 미리보기와 같게 둔다 */}
+          {' '}<Stepper.Marker><Stepper.Number>{i + 1}</Stepper.Number>{check}</Stepper.Marker>{' '}
+          <Stepper.Body><Stepper.Title>{t}<Stepper.Status /></Stepper.Title><Stepper.Description>{d}</Stepper.Description></Stepper.Body>
+        </Stepper.Step>
+      ))}
+    </Stepper.Root>
+  );
+}
+function StepperDemo() {
+  const [step, setStep] = useState(1);
+  // 지금 미리보기는 처음에 「이전」이 꺼져 있다(스크립트가 단계를 읽기 전에 sync 가 돌아 0 으로 본다). 같은 첫 화면을 둔다
+  const [touched, setTouched] = useState(false);
+  const go = n => { setTouched(true); setStep(Math.max(0, Math.min(4, n))); };
+  return (
+    <div className="pv-stack">
+      <div data-example="가로">
+        <div className="pv-cap">가로 — 「다음」「이전」으로 단계를 옮긴다</div>
+        <Stepper step={step} onStepChange={setStep}><StepList id="stp" /></Stepper>
+        <div className="pv-row pv-control">
+          <button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="prev" disabled={!touched || step <= 0} onClick={() => go(step - 1)}>이전</button>
+          <button type="button" className="cherrie-btn cherrie-btn--primary cherrie-btn--sm" id="next" disabled={step >= 4} onClick={() => go(step + 1)}>다음</button>
+        </div>
+      </div>
+      <div className="pv-v" data-example="세로">
+        <div className="pv-cap">세로</div>
+        <Stepper defaultStep={2}><StepList orientation="vertical" /></Stepper>
+      </div>
+    </div>
+  );
+}
+
+function PaginationDemo() {
+  const [out, setOut] = useState('5쪽을 보고 있습니다.');
+  const [total, setTotal] = useState(12);
+  return (
+    <div className="pv-stack pv-box">
+      <div data-example="쪽 번호">
+        <div className="pv-cap">쪽 번호 — 누르면 그 쪽으로 넘어간다 (12쪽 중)</div>
+        <Pagination total={12} defaultPage={5} onChange={d => setOut(`${d.page}쪽을 보고 있습니다.`)}><Pagination.Root id="pg-main" /></Pagination>
+        <div className="pv-out" id="pg-out" aria-live="polite">{out}</div>
+      </div>
+      <div data-example="첫 쪽">
+        <div className="pv-cap">첫 쪽 — 「이전」이 꺼진다</div>
+        <Pagination total={12} defaultPage={1}><Pagination.Root /></Pagination>
+      </div>
+      <div data-example="작은 변형">
+        <div className="pv-cap">작은 변형 — 건수 글자와 이전·다음만</div>
+        <Pagination count={1284} size={20}><Pagination.Root className="cherrie-pagination--compact" /></Pagination>
+      </div>
+      <div data-example="고정 마크업">
+        <div className="pv-cap">고정 마크업(스크립트 없이)</div>
+        <nav className="cherrie-pagination" aria-label="쪽 넘김">
+          <button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" disabled>{icon('caret-left')}이전</button>{' '}
+          <ul className="cherrie-pagination__list">
+            {' '}<li><button type="button" className="cherrie-pagination__page" aria-current="page" aria-label="1쪽">1</button></li>{' '}
+            <li><button type="button" className="cherrie-pagination__page" aria-label="2쪽">2</button></li>{' '}
+            <li><button type="button" className="cherrie-pagination__page" aria-label="3쪽">3</button></li>{' '}
+          </ul>{' '}
+          <button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">다음{icon('caret-right')}</button>
+        </nav>
+      </div>
+      <div data-example="전체 쪽 수 바꾸기">
+        <div className="pv-cap">전체 쪽 수 바꾸기 — 거르기로 12쪽이 3쪽이 되면 현재 5쪽이 마지막 쪽으로 당겨진다</div>
+        <div className="cherrie-stack cherrie-stack--12">
+          <Pagination total={total} defaultPage={5}><Pagination.Root aria-label="쪽 넘김(거르기)" id="pg-filtered" /></Pagination>
+          <div className="cherrie-cluster cherrie-cluster--8 cherrie-cluster--center">
+            <button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pg-filter" onClick={() => setTotal(3)}>거르기 적용(3쪽)</button>
+            <button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pg-reset" onClick={() => setTotal(12)}>되돌리기(12쪽)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const demos = { Dialog: DialogDemo, Drawer: DrawerDemoFlat, Menu: MenuDemo, Combobox: ComboboxDemo };
+// 7단계 묶음 D(탐색·쪽 틀)
+Object.assign(demos, { Tabs: TabsDemo, Accordion: AccordionDemo, Stepper: StepperDemo, Pagination: PaginationDemo });

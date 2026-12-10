@@ -8,6 +8,9 @@ import { dialog, drawer, menu, combobox } from '../../src/headless/core/index.js
 import { splitHit, particle, filterOptions } from '../../src/headless/core/text.js';
 import { createStack } from '../../src/headless/core/stack.js';
 import { applyBundle, restore } from '../../src/headless/vanilla/apply.js';
+// 7단계 묶음 D(탐색·쪽 틀)
+import { tabs as navTabs, accordion as navAccordion, stepper as navStepper, pagination as navPagination, sidebar as navSidebar, mobileMenu as navMobileMenu, topNav as navTopNav, scrollArea as navScrollArea } from '../../src/headless/core/index.js';
+import { pageItems } from '../../src/headless/core/pagination.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 assert.equal(typeof globalThis.document, 'undefined', 'node 에는 document 가 없어야 한다');
@@ -650,6 +653,209 @@ test('Combobox 제어 value: 고르기는 요청만 하고 고른 값을 두되,
 test('Menu 항목: 역할을 모르는 항목은 menuitem', () => {
   const m = menu.create({ name: 'menu', options: {}, ids: { content: 'mc' }, items: {} });
   assert.equal(m.props('item', 'x').attrs.role, 'menuitem');
+});
+
+/* ── 7단계 묶음 D(탐색·쪽 틀) ── */
+const tabsInit = (over = {}) => ({
+  name: 'tabs', options: { variant: 'line' }, ids: {},
+  items: {
+    tab: [
+      { key: 'a', id: 't1', controls: 'p1', selected: true },
+      { key: 'b', id: 't2', controls: 'p2' },
+      { key: 'c', id: 't3', controls: 'p3', disabled: true },
+      { key: 'd', id: 't4', controls: 'p4' }
+    ],
+    panel: [{ key: 'x1', id: 'p1' }, { key: 'x2', id: 'p2' }, { key: 'x3', id: 'p3' }, { key: 'x4', id: 'p4' }]
+  },
+  ...over
+});
+
+test('Tabs: 고른 탭만 aria-selected·tabindex 0, 패널은 고른 것만 보이고 aria-labelledby', () => {
+  const m = navTabs.create(tabsInit());
+  assert.equal(m.props('tab', 'a').attrs['aria-selected'], 'true');
+  assert.equal(m.props('tab', 'b').attrs['aria-selected'], 'false');
+  assert.equal(m.props('tab', 'a').attrs.tabindex, '0');
+  assert.equal(m.props('tab', 'b').attrs.tabindex, '-1');
+  assert.equal(m.props('panel', 'x1').attrs.hidden, false);
+  assert.equal(m.props('panel', 'x1').attrs['aria-labelledby'], 't1');
+  assert.equal(m.props('panel', 'x2').attrs.hidden, true);
+});
+
+test('Tabs: 화살표는 꺼진 탭을 건너뛰고 감아 돌며 초점·change, Home·End', () => {
+  const m = navTabs.create(tabsInit());
+  m.takeEffects();
+  m.send({ type: 'key', key: 'b', which: 'ArrowRight' });
+  assert.equal(m.getState().selected, 'd');
+  const fx = m.takeEffects();
+  assert.ok(types(fx).includes('focus'));
+  assert.equal(fx.find(f => f.type === 'emit').name, 'cherrie-tabs:change');
+  m.send({ type: 'key', key: 'd', which: 'ArrowRight' });
+  assert.equal(m.getState().selected, 'a');
+  m.send({ type: 'key', key: 'a', which: 'ArrowLeft' });
+  assert.equal(m.getState().selected, 'd');
+  m.send({ type: 'key', key: 'd', which: 'Home' });
+  assert.equal(m.getState().selected, 'a');
+  m.send({ type: 'key', key: 'a', which: 'End' });
+  assert.equal(m.getState().selected, 'd');
+  m.send({ type: 'click', key: 'c' });
+  assert.equal(m.getState().selected, 'd');
+});
+
+test('Tabs: 표시줄은 재어 둔다 — 선형은 좌우 안쪽 여백(-4)을 빼고 분할 단추는 탭 끝에서 끝까지', () => {
+  const box = { offsetLeft: 100, offsetWidth: 80, css: { 'padding-left': '12px', 'padding-right': '12px' } };
+  const line = navTabs.create(tabsInit());
+  line.send({ type: 'measured', animate: false, boxes: [box] });
+  assert.deepEqual(line.getState().bar, { x: 108, w: 64 });
+  assert.equal(line.props('list').attrs['data-ready'], false);
+  assert.ok(types(line.takeEffects()).includes('timer'));
+  line.send({ type: 'ready' });
+  assert.equal(line.props('list').attrs['data-ready'], true);
+  const seg = navTabs.create(tabsInit({ options: { variant: 'segmented' } }));
+  seg.send({ type: 'measured', animate: true, boxes: [box] });
+  assert.deepEqual(seg.getState().bar, { x: 100, w: 80 });
+});
+
+test('Tabs: 목록이 가로로 넘치면 data-overflow-start·end(옛 00-core 의 넘침 표시를 코어로 옮김)', () => {
+  const m = navTabs.create(tabsInit());
+  m.send({ type: 'list-scroll', scroll: { scrollLeft: 0, scrollWidth: 300, clientWidth: 200 } });
+  assert.equal(m.props('list').attrs['data-overflow-start'], false);
+  assert.equal(m.props('list').attrs['data-overflow-end'], true);
+  m.send({ type: 'list-scroll', scroll: { scrollLeft: 100, scrollWidth: 300, clientWidth: 200 } });
+  assert.equal(m.props('list').attrs['data-overflow-start'], true);
+  assert.equal(m.props('list').attrs['data-overflow-end'], false);
+  m.send({ type: 'list-measured', boxes: [{ scrollLeft: 0, scrollWidth: 205, clientWidth: 200 }] });
+  assert.equal(m.props('list').attrs['data-overflow-start'], false);
+  assert.equal(m.props('list').attrs['data-overflow-end'], false);
+});
+
+test('Tabs: 앱이 aria-selected 를 바꾸면($items) 그 탭을 고른 것으로 받는다', () => {
+  const m = navTabs.create(tabsInit());
+  const items = tabsInit().items.tab.map(t => ({ ...t, selected: t.key === 'b' }));
+  m.send({ type: '$items', part: 'tab', items });
+  assert.equal(m.getState().selected, 'b');
+  assert.equal(m.props('panel', 'x2').attrs.hidden, false);
+});
+
+test('Accordion: details 의 open 을 data-open 으로 비추고 toggle(index) 로 여닫는다', () => {
+  const m = navAccordion.create({ name: 'accordion', options: {}, ids: {}, items: { item: [{ key: 'i1', open: true }, { key: 'i2' }] } });
+  assert.equal(m.props('item', 'i1').attrs['data-open'], true);
+  assert.equal(m.props('item', 'i2').attrs['data-open'], false);
+  m.api.toggle(1);
+  assert.equal(m.props('item', 'i2').attrs.open, true);
+  m.api.toggle(1, false);
+  assert.equal(m.props('item', 'i2').attrs.open, false);
+});
+
+test('Stepper: 앞은 끝남, 지금은 aria-current=step, 뒤는 예정. 낭독 글자를 채운다', () => {
+  const m = navStepper.create({ name: 'stepper', options: {}, ids: {}, items: { step: [{ key: 's1' }, { key: 's2', current: true }, { key: 's3' }], status: [{ key: 'a' }, { key: 'b' }, { key: 'c' }] } });
+  assert.equal(m.props('root').attrs['data-step'], '1');
+  assert.equal(m.props('step', 's1').attrs['data-status'], 'done');
+  assert.equal(m.props('step', 's2').attrs['aria-current'], 'step');
+  assert.equal(m.props('step', 's2').attrs['data-current'], true);
+  assert.equal(m.props('step', 's3').attrs['aria-current'], null);
+  assert.deepEqual(m.children('status', 'a'), [' (완료)']);
+  m.api.set(3);
+  assert.equal(m.api.get(), 3);
+  assert.equal(m.props('step', 's3').attrs['data-status'], 'done');
+  assert.equal(m.takeEffects().find(f => f.type === 'emit').detail.index, 3);
+  m.api.set(99);
+  assert.equal(m.api.get(), 3);
+});
+
+test('Pagination: 쪽 묶음은 1·끝과 지금 앞뒤, 사이는 null(…)', () => {
+  assert.deepEqual(pageItems(5, 3), [1, 2, 3, 4, 5]);
+  assert.deepEqual(pageItems(12, 6), [1, null, 5, 6, 7, null, 12]);
+  assert.deepEqual(pageItems(12, 1), [1, 2, 3, 4, null, 12]);
+});
+
+test('Pagination: 쪽을 누르면 change·초점(사라진 단추 대비 orBody), 끝 쪽에서 다음은 꺼진다', () => {
+  const m = navPagination.create({ name: 'pagination', options: { total: 12, page: 1 }, ids: { root: 'pg' }, items: {} });
+  m.send({ type: 'go', key: 12 });
+  const fx = m.takeEffects();
+  const focus = fx.find(f => f.type === 'focus');
+  assert.equal(focus.orBody, true);
+  assert.equal(fx.find(f => f.type === 'emit').detail.page, 12);
+  assert.equal(m.props('root').attrs['data-page'], '12');
+  const kids = JSON.stringify(m.children('root'));
+  assert.ok(kids.includes('"data-cherrie-part":"next"'));
+  m.send({ type: 'go', key: 'next' });
+  assert.equal(m.getState().page, 12);
+});
+
+test('Pagination: set 은 쪽을 당기고, 조용한 set 과 $options 는 이벤트도 초점 당김도 없다(orBody 없음)', () => {
+  const m = navPagination.create({ name: 'pagination', options: { total: 12, page: 5 }, ids: {}, items: {} });
+  m.api.set({ total: 3 });
+  assert.equal(m.getState().page, 3);
+  const fx = m.takeEffects();
+  assert.equal(fx.find(f => f.type === 'emit').detail.page, 3);
+  assert.ok(!fx.find(f => f.type === 'focus').orBody);
+  m.send({ type: '$options', options: { total: 1 } });
+  assert.equal(m.props('root').attrs.hidden, true);
+  assert.equal(m.takeEffects().filter(f => f.type === 'emit').length, 0);
+});
+
+test('Pagination: data-page 는 값이 바뀔 때만 따른다(먼저 온 defaultPage 를 옛 문서 값으로 되돌리지 않는다)', () => {
+  const m = navPagination.create({ name: 'pagination', options: { total: 12 }, ids: {}, items: {} });
+  m.send({ type: '$control', name: 'page', value: 5 });
+  m.send({ type: '$options', options: { total: 12, page: '1' } });
+  assert.equal(m.getState().page, 5);
+  const r = navPagination.create({ name: 'pagination', options: { total: 12, page: 1 }, ids: {}, items: {} });
+  r.send({ type: '$control', name: 'page', value: 5 });
+  r.send({ type: '$options', options: { total: 12, page: '1' } });
+  assert.equal(r.getState().page, 5);
+  r.send({ type: '$options', options: { total: 12, page: '8' } });
+  assert.equal(r.getState().page, 8);
+});
+
+test('Sidebar: aria-current 를 data-current 로 비추고, data-select 일 때만 눌러 고른다', () => {
+  const init = select => ({ name: 'sidebar', options: { select }, ids: {}, items: {
+    item: [{ key: 'a', current: 'page' }, { key: 'b' }],
+    toggle: [{ key: 't', controls: 'sub', expanded: true }],
+    sub: [{ key: 's', id: 'sub' }]
+  } });
+  const off = navSidebar.create(init(false));
+  const e1 = fire(off, 'item', 'click', ev(), info(), 'b');
+  assert.equal(e1.prevented, false);
+  assert.equal(off.props('item', 'a').attrs['aria-current'], 'page');
+  const on = navSidebar.create(init(true));
+  const e2 = fire(on, 'item', 'click', ev(), info(), 'b');
+  assert.equal(e2.prevented, true);
+  assert.equal(on.props('item', 'b').attrs['aria-current'], 'page');
+  assert.equal(on.props('item', 'b').attrs['data-current'], true);
+  assert.equal(on.props('item', 'a').attrs['aria-current'], null);
+  assert.equal(on.takeEffects().find(f => f.type === 'emit').name, 'cherrie-sidebar:select');
+  assert.equal(on.props('sub', 's').attrs.hidden, false);
+  fire(on, 'toggle', 'click', ev(), info(), 't');
+  assert.equal(on.props('toggle', 't').attrs['aria-expanded'], 'false');
+  assert.equal(on.props('toggle', 't').attrs['data-expanded'], false);
+  assert.equal(on.props('sub', 's').attrs.hidden, true);
+});
+
+test('MobileMenu: 대화상자 코어를 쓰고, 여는 단추에 aria-expanded, 첫 초점은 링크, 링크를 누르면 닫는다', () => {
+  const m = navMobileMenu.create({ name: 'mobile-menu', options: { variant: 'dialog', alert: false }, ids: {}, items: { opener: [{ key: 'o' }], link: [{ key: 'l1' }] }, label: '메뉴' });
+  assert.equal(m.props('opener', 'o').attrs['aria-expanded'], 'false');
+  fire(m, 'opener', 'click', ev(), info(), 'o');
+  const fx = m.takeEffects();
+  assert.ok(fx.find(f => f.type === 'focus-initial').strategies.some(s => s.match === 'ref'));
+  assert.equal(m.props('opener', 'o').attrs['aria-expanded'], 'true');
+  assert.equal(m.props('opener', 'o').attrs['data-expanded'], true);
+  fire(m, 'link', 'click', ev(), info(), 'l1');
+  assert.equal(m.props('root').attrs['data-closing'], true);
+});
+
+test('TopNav: 스크롤 상자를 지켜 보고 맨 위가 아니면 data-scrolled', () => {
+  const m = navTopNav.create({ name: 'top-nav', options: {}, ids: {}, items: {} });
+  m.send({ type: 'watch' });
+  assert.equal(m.takeEffects().find(f => f.type === 'observe').on, 'scroll');
+  m.send({ type: 'scroll', scroll: { scrollTop: 40 } });
+  assert.equal(m.props('root').attrs['data-scrolled'], true);
+  m.send({ type: 'scroll', scroll: { scrollTop: 0 } });
+  assert.equal(m.props('root').attrs['data-scrolled'], false);
+});
+
+test('ScrollArea: 작성자가 준 tabindex 를 지키고, 없으면 0', () => {
+  assert.equal(navScrollArea.create({ name: 'scroll-area', options: {}, ids: {}, items: {} }).props('root').attrs.tabindex, '0');
+  assert.equal(navScrollArea.create({ name: 'scroll-area', options: { tabindex: '-1' }, ids: {}, items: {} }).props('root').attrs.tabindex, undefined);
 });
 
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);

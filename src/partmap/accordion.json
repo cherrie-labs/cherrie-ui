@@ -1,0 +1,44 @@
+{
+  "component": "Accordion",
+  "headless": "accordion",
+  "parts": {
+    "root": {
+      "name": "Root",
+      "class": "cherrie-accordion"
+    },
+    "item": {
+      "name": "Item",
+      "class": "cherrie-accordion__item",
+      "in": "root",
+      "states": [
+        "[open]"
+      ]
+    },
+    "trigger": {
+      "name": "Trigger",
+      "class": "cherrie-accordion__trigger",
+      "in": "item"
+    },
+    "title": {
+      "name": "Title",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-accordion__title",
+      "in": "trigger"
+    },
+    "inner": {
+      "name": "Panel",
+      "design": true,
+      "class": "cherrie-accordion__inner",
+      "in": "item",
+      "note": "열리고 닫히는 높이를 움직이는 감싸개"
+    },
+    "content": {
+      "name": "Content",
+      "design": true,
+      "class": "cherrie-accordion__content",
+      "in": "inner"
+    }
+  },
+  "iconSlots": []
+}

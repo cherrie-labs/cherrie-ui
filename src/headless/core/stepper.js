@@ -1,0 +1,101 @@
+/* Stepper — 여러 단계 가운데 지금 단계. DOM 을 모른다.
+   뿌리(data-cherrie="stepper", <ol>)의 <li> 가 단계다. 지금 단계 앞은 끝남(data-status="done"), 지금은 aria-current="step" + data-current,
+   뒤는 예정이다. 뿌리의 data-step 은 지금 단계 번호(0부터, 모두 끝나면 단계 수)다.
+   처음 단계는 마크업의 aria-current="step" 이 원천이고, 없으면 뿌리의 data-step 이다.
+   단계마다 화면 낭독기용 상태 글자 부위(status)에 「 (완료)」「 (진행 중)」「 (예정)」을 적는다. 문구는 뿌리의 data-label-done·current·upcoming 으로 바꾼다. */
+
+import { createMachine, flag, ref, bundle } from "./machine.js";
+
+/** @typedef {import("./contract").ComponentSpec} ComponentSpec */
+
+const LABEL = { done: "완료", current: "진행 중", upcoming: "예정" };
+
+/** @type {ComponentSpec} */
+export const stepper = {
+  name: "stepper",
+  parts: {
+    root: { find: [{ self: true }], tag: "ol" },
+    step: { find: [{ native: "li" }], many: true, tag: "li", read: { current: { attr: "aria-current", equals: "step" } } },
+    /** 단계마다 하나. 화면 낭독기용 상태 글자 */
+    status: { find: [{ part: true }], many: true, tag: "span" }
+  },
+  options: {
+    step: { attr: "data-step", number: true, default: 0 },
+    labelDone: { attr: "data-label-done" },
+    labelCurrent: { attr: "data-label-current" },
+    labelUpcoming: { attr: "data-label-upcoming" }
+  },
+  controls: {
+    step: { type: "number", get: s => s.index, set: v => ({ type: "set", index: v }), normalize: v => Number(v) || 0 }
+  },
+  create: init => createStepper(init)
+};
+
+/** @param {import("./contract").MachineInit} init */
+function createStepper(init) {
+  const steps0 = init.items.step || [];
+  const marked = steps0.findIndex(s => s.current);
+  const labels = o => ({
+    done: /** @type {string} */ (o.labelDone) || LABEL.done,
+    current: /** @type {string} */ (o.labelCurrent) || LABEL.current,
+    upcoming: /** @type {string} */ (o.labelUpcoming) || LABEL.upcoming
+  });
+  const clamp = (n, len) => Math.max(0, Math.min(len, Math.round(Number(n) || 0)));
+
+  const initial = {
+    steps: steps0.map(s => s.key),
+    statuses: (init.items.status || []).map(s => s.key),
+    index: clamp(marked >= 0 ? marked : /** @type {number} */ (init.options.step), steps0.length),
+    labels: labels(init.options)
+  };
+
+  const kindAt = (s, i) => (i < s.index ? "done" : i === s.index ? "current" : "upcoming");
+
+  return createMachine({
+    initial,
+    transition(s, e, fx) {
+      switch (e.type) {
+        case "set": {
+          const index = clamp(e.index, s.steps.length);
+          // 옛 스크립트처럼 같은 단계로 옮겨도 change 를 낸다
+          fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { index } });
+          return index === s.index ? s : { ...s, index };
+        }
+        case "$items":
+          if (e.part === "step") return { ...s, steps: /** @type {any[]} */ (e.items).map(x => x.key) };
+          if (e.part === "status") return { ...s, statuses: /** @type {any[]} */ (e.items).map(x => x.key) };
+          return s;
+        case "$options":
+          return { ...s, labels: labels(/** @type {any} */ (e.options)) };
+        default:
+          return s;
+      }
+    },
+    props(s, part, key) {
+      if (part === "root") return bundle({ "data-step": String(s.index) });
+      if (part === "step") {
+        const i = s.steps.indexOf(/** @type {string} */ (key));
+        if (i < 0) return bundle();
+        const kind = kindAt(s, i);
+        return bundle({
+          "data-status": kind === "done" ? "done" : null,
+          "aria-current": kind === "current" ? "step" : null,
+          "data-current": flag(kind === "current")
+        });
+      }
+      return bundle();
+    },
+    children(s, part, _send, key) {
+      if (part !== "status") return undefined;
+      const i = s.statuses.indexOf(/** @type {string} */ (key));
+      if (i < 0) return undefined;
+      return [` (${s.labels[kindAt(s, i)]})`];
+    },
+    controls: stepper.controls,
+    api: (send, get) => ({
+      /** 단계 옮기기: index 앞은 끝남, index 는 지금, 뒤는 예정. 단계 수를 주면 모두 끝난다 */
+      set: index => send({ type: "set", index }),
+      get: () => get().index
+    })
+  });
+}

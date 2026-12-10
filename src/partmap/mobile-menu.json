@@ -1,0 +1,104 @@
+{
+  "component": "MobileMenu",
+  "headless": "mobile-menu",
+  "parts": {
+    "opener": {
+      "name": "Trigger",
+      "props": {
+        "type": "button"
+      },
+      "states": [
+        "aria-expanded"
+      ],
+      "note": "여는 단추. 모양은 Button 을 작성자가 고른다"
+    },
+    "root": {
+      "name": "Overlay",
+      "class": "cherrie-mobile-menu",
+      "states": [
+        "[open]",
+        "data-closing"
+      ]
+    },
+    "panel": {
+      "name": "Content",
+      "class": "cherrie-mobile-menu__panel",
+      "in": "root"
+    },
+    "head": {
+      "name": "Header",
+      "class": "cherrie-mobile-menu__head",
+      "in": "panel"
+    },
+    "title": {
+      "name": "Title",
+      "class": "cherrie-mobile-menu__title",
+      "in": "head",
+      "tag": "p"
+    },
+    "close": {
+      "name": "CloseIcon",
+      "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon",
+      "in": "head",
+      "props": {
+        "type": "button",
+        "aria-label": "메뉴 닫기"
+      },
+      "icon": "x"
+    },
+    "body": {
+      "name": "Body",
+      "class": "cherrie-mobile-menu__body",
+      "in": "panel"
+    },
+    "groupTitle": {
+      "name": "GroupLabel",
+      "design": true,
+      "tag": "p",
+      "class": "cherrie-mobile-menu__group-title",
+      "in": "body"
+    },
+    "list": {
+      "name": "List",
+      "design": true,
+      "tag": "ul",
+      "class": "cherrie-mobile-menu__list",
+      "in": "body"
+    },
+    "link": {
+      "name": "Link",
+      "class": "cherrie-mobile-menu__link",
+      "in": "list",
+      "states": [
+        "aria-current"
+      ],
+      "note": "누르면 메뉴가 닫힌다. 첫 초점이 간다"
+    },
+    "footer": {
+      "name": "Footer",
+      "class": "cherrie-mobile-menu__foot",
+      "in": "panel"
+    },
+    "cancel": {
+      "name": "Cancel",
+      "in": "footer",
+      "props": {
+        "type": "button"
+      }
+    },
+    "closer": {
+      "name": "Close",
+      "props": {
+        "type": "button"
+      },
+      "note": "닫는 단추. 모양은 Button 을 작성자가 고른다"
+    },
+    "back": {
+      "name": "Back",
+      "class": null,
+      "in": "head",
+      "note": "헤드리스가 만드는 부위. 전체 화면 메뉴는 쌓이지 않아 늘 비어 있다"
+    }
+  },
+  "iconSlots": []
+}

@@ -1,0 +1,61 @@
+{
+  "component": "Tabs",
+  "headless": "tabs",
+  "parts": {
+    "root": {
+      "name": "Root",
+      "class": null,
+      "tag": "section",
+      "variants": {
+        "variant": {
+          "segmented": "cherrie-tabs--segmented"
+        }
+      },
+      "note": "분할 단추는 공급자에도 variant=\"segmented\" 를 준다(표시줄을 탭 끝에서 끝까지 둔다). 바닐라는 뿌리의 data-variant"
+    },
+    "list": {
+      "name": "List",
+      "class": "cherrie-tabs__list",
+      "in": "root",
+      "states": [
+        "data-ready",
+        "data-overflow-start",
+        "data-overflow-end"
+      ],
+      "props": {
+        "role": "tablist"
+      }
+    },
+    "tab": {
+      "name": "Tab",
+      "class": "cherrie-tabs__tab",
+      "in": "list",
+      "props": {
+        "type": "button",
+        "role": "tab"
+      },
+      "states": [
+        "aria-selected",
+        ":disabled"
+      ]
+    },
+    "panel": {
+      "name": "Panel",
+      "class": "cherrie-tabs__panel",
+      "in": "root",
+      "states": [
+        "[hidden]"
+      ],
+      "props": {
+        "role": "tabpanel"
+      }
+    },
+    "indicator": {
+      "name": "Indicator",
+      "class": "cherrie-tabs__indicator",
+      "in": "list",
+      "note": "헤드리스가 목록 맨 앞에 만드는 표시줄"
+    }
+  },
+  "iconSlots": []
+}

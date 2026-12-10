@@ -48,6 +48,7 @@ Cherrie 헤드리스는 세 겹이다. 코어(`core/`)는 부품마다 상태 �
 | `{ native: "select" }` | 네이티브 요소. 태그와 속성 조건만 쓴 선택자 |
 | `{ attr: "data-cherrie-close" }` | 그 속성을 단 자손(Q9 속성) |
 | `{ idref: "aria-controls" }` | 뿌리의 그 속성이 가리키는 id의 요소 |
+| `{ idref: "aria-controls", from: "toggle" }` | `from` 부위 요소들의 그 속성이 가리키는 id의 요소 모두(겹치면 하나로) |
 | `{ opener: "data-cherrie-open" }` | 문서 어디서든 그 속성 값이 뿌리 id와 같은 요소 |
 | `{ part: true }` | `[data-cherrie-part="<부위 이름>"]`. 목록에 없으면 맨 끝에 있다고 본다 |
 
@@ -204,6 +205,8 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | `announce` | 알림 칸의 글자를 비웠다가 다시 적는다(같은 문장도 다시 읽힌다) |
 | `emit` | 이벤트를 낸다(`native`면 `Event`, 아니면 `CustomEvent`). `cancelable`이면 막혔을 때 `otherwise`, 아니면 `then`을 보낸다. `detail`의 최상위 `Ref`는 요소로 바꾼다 |
 | `timer`, `cancel-timer` | 이름 붙은 타이머 |
+| `measure` | 대상 요소들을 재어(`offsetLeft`·`offsetWidth`·`rect`·스크롤 값과 `css`로 고른 계산 스타일) `then`에 `boxes`로 붙여 보낸다 |
+| `observe`, `unobserve` | 이름(`id`) 붙은 지켜보기. `on`은 `scroll`(대상 자체·가장 가까운 스크롤 조상·창, 붙일 때 한 번 보낸다), `resize`(ResizeObserver, `viewport`면 창 크기), `media`(미디어 질의, 붙일 때 한 번). 같은 `id`로 다시 부르면 앞의 것을 끈다. 뗄 때 모두 끈다 |
 
 모르는 효과를 받으면 실행기는 오류를 던진다. 코어와 실행기의 판이 어긋났다는 뜻이기 때문이다.
 
@@ -216,6 +219,15 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 - 위험 확인은 뿌리(`<dialog>`)나 상자의 `role="alertdialog"`로 안다. 첫 초점은 `data-autofocus` → 취소 부위(`data-cherrie-part="cancel"`) → 상자 자체 순이다. 취소 부위가 없으면 어떤 단추에도 초점을 주지 않는다. 위험 단추의 클래스(`cherrie-btn--danger`)와 `data-cherrie-close`가 달렸는지, 단추의 자리는 읽지 않는다. 지금 스크립트는 그 클래스가 있는 `role="dialog"`도 위험 확인으로 보지만, 헤드리스에서는 `role="alertdialog"`를 달아야 한다.
 - 앱이 `showModal()`로 직접 열면 코어가 열림을 따라잡고 첫 초점 규칙, 쌓임, `cherrie-<이름>:open`을 같게 한다. 따라잡기 전에 온 Esc는 막지 않는다.
 - 서랍의 돌아가기 단추는 제목이 없으면(`aria-label`로 이름을 단 서랍) 머리, 그것도 없으면 상자 맨 앞에 둔다.
+
+### 탐색·쪽 틀(7단계 묶음 D)
+
+- Tabs는 `role="tablist"`·`tab`·`tabpanel`로 찾는다. 고른 탭은 `aria-selected`·`data-selected`·`tabindex`를 함께 바꾸고, 패널은 고른 탭이 가리키는 것만 보인다. 표시줄(`indicator`)은 목록 맨 앞에 만들어 넣고 고른 탭을 재어(`measure`) 목록의 `--_x`·`--_w`·`--_px`와 `data-ready`로 놓는다. 분할 단추는 뿌리의 `data-variant="segmented"`(React·Vue는 `variant`)로 안다. 목록이 가로로 넘치면 `data-overflow-start`·`data-overflow-end`를 단다(지금 00-core의 넘침 표시를 코어로 옮겼다). 이벤트는 `cherrie-tabs:change`이고 옛 `cherrie-tabs-change`는 내지 않는다.
+- Sidebar·MobileNav는 같은 코어다. `aria-current`를 원천으로 `data-current`를 함께 단다. 뿌리에 `data-select`가 있을 때만 누른 항목이 지금 쪽이 되고 `cherrie-<이름>:select`를 낸다. 하위 목록 단추는 `aria-controls`+`aria-expanded`를 단 단추이고, 가리키는 목록의 `hidden`을 맞춘다.
+- MobileMenu(전체 화면 메뉴)는 Dialog 코어를 쓴다. 다른 점은 셋이다. 여는 단추에 `aria-expanded`·`data-expanded`, 첫 초점은 첫 링크, 링크를 누르면 닫는다.
+- Stepper 뿌리는 `data-step`(지금 단계 번호, 0부터)이다. 단계는 `aria-current="step"`·`data-current`·`data-status="done"`, 낭독 글자는 `data-cherrie-part="status"` 부위에 채운다.
+- Pagination은 안을 모두 그린다(VNode). 쪽 단추·이전·다음에 id를 달아 누른 단추가 다시 그려져도 초점을 돌린다. 이벤트는 `cherrie-pagination:change`. `data-page`는 코어도 적으므로 값이 바뀔 때만 앱의 지시로 따른다.
+- TopNav는 `data-scroll-target`이 가리키는 상자(없으면 가장 가까운 스크롤 조상)를 지켜 `data-scrolled`를 단다. ScrollArea는 CSS 스크롤 타임라인이 없을 때만 `data-at-top`·`data-at-bottom`(`"true"`/`"false"`, 지금 CSS와 맞추려고 값이 있다)을 단다.
 
 ### Combobox(비동기)
 
@@ -236,6 +248,11 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 3단계 검토 반영 | Menu `$items`의 `checked`를 그대로 받음 | 없음 |
 | 3단계 검토 반영 | Combobox `query` detail에 `id`, `setOptions(list, meta)`, `$items`(옵션 원천) 처리 | 응답 짝짓기를 쓰려면 `meta`를 넘긴다 |
 | 2단계 검토 반영 | Dialog 부위 `cancel` 추가. alertdialog의 첫 초점이 「발의 첫 닫는 단추」에서 「`data-autofocus` → `cancel` 부위 → 상자 자체」로 바뀜 | 위험 확인 대화상자의 취소 단추에 `data-cherrie-part="cancel"`을 단다. 없으면 초점이 상자로 간다 |
+| 7단계 묶음 D | 효과 `measure`·`observe`·`unobserve`와 타입 `Measure`·`ScrollState` 추가 | 실행기를 이 판으로 올린다. 모르는 효과는 오류를 던진다 |
+| 7단계 묶음 D | `Machine.children(part, key?)`: 여러 개인 부위는 요소마다 내용을 받는다 | 연결 층은 여러 개인 부위에도 `children(이름, 키)`를 불러 채운다 |
+| 7단계 묶음 D | `ControlSpec.type`에 `"number"` 추가(Pagination `page`, Stepper `step`) | 생성기는 `page?: number`·`onPageChange(page: number)`로 쓴다 |
+| 7단계 묶음 D | 찾기 `{ idref, from }`를 바닐라 찾기가 구현(가리키는 요소 모두) | 없음 |
+| 7단계 묶음 D | Dialog 코어를 다른 부품이 다시 쓰도록 `createDialog(init, { first, closeOn, expanded })` | 없음(코어 안의 재사용) |
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
 

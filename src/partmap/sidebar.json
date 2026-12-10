@@ -1,0 +1,80 @@
+{
+  "component": "Sidebar",
+  "headless": "sidebar",
+  "parts": {
+    "root": {
+      "name": "Root",
+      "class": "cherrie-sidebar",
+      "note": "data-select 를 주면(시연용) 누른 항목이 지금 쪽이 된다"
+    },
+    "brand": {
+      "name": "Brand",
+      "design": true,
+      "tag": "p",
+      "class": "cherrie-sidebar__brand",
+      "in": "root"
+    },
+    "group": {
+      "name": "Group",
+      "design": true,
+      "class": "cherrie-sidebar__group",
+      "in": "root"
+    },
+    "groupTitle": {
+      "name": "GroupLabel",
+      "design": true,
+      "tag": "p",
+      "class": "cherrie-sidebar__group-title",
+      "in": "group"
+    },
+    "list": {
+      "name": "List",
+      "design": true,
+      "tag": "ul",
+      "class": "cherrie-sidebar__list",
+      "in": "group"
+    },
+    "item": {
+      "name": "Item",
+      "class": "cherrie-sidebar__item",
+      "in": "list",
+      "states": [
+        "aria-current"
+      ]
+    },
+    "toggle": {
+      "name": "Trigger",
+      "class": "cherrie-sidebar__item",
+      "in": "list",
+      "props": {
+        "type": "button"
+      },
+      "states": [
+        "aria-expanded"
+      ]
+    },
+    "sub": {
+      "name": "Sub",
+      "class": "cherrie-sidebar__sub",
+      "in": "list",
+      "states": [
+        "[hidden]"
+      ]
+    },
+    "label": {
+      "name": "Label",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-sidebar__label",
+      "in": "item"
+    },
+    "count": {
+      "name": "Count",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-sidebar__count",
+      "in": "item"
+    }
+  },
+  "iconSlots": []
+}

@@ -38,7 +38,25 @@ export function observe() {
       const input = r.querySelector('input:not([type=hidden])'), hidden = r.querySelector('input[type=hidden]');
       return `${r.id}:${input ? input.value : ''}|${hidden ? `${hidden.name}=${hidden.value}` : '-'}|clear=${(() => { const c = r.querySelector('button[aria-label="선택 지우기"]'); return c ? !c.hidden : null; })()}`;
     }),
-    outputs: [...document.querySelectorAll('.pv-out')].map(o => o.textContent.trim())
+    outputs: [...document.querySelectorAll('.pv-out')].map(o => o.textContent.trim()),
+    // 7단계 묶음 D(탐색·쪽 틀): 고름·지금 위치·숨김·열림·뿌리 표시. 그 부품이 있는 쪽에서만 적는다(다른 쪽의 견주기를 바꾸지 않는다)
+    nav: (() => {
+      const roots = [...document.querySelectorAll('.cherrie-tabs, .cherrie-stepper, .cherrie-pagination, .cherrie-sidebar, .cherrie-mobile-nav, .cherrie-mobile-menu, .cherrie-top-nav, .cherrie-accordion, .cherrie-scroll-area')];
+      if (!roots.length) return null;
+      const inside = sel => roots.flatMap(r => [...(r.matches(sel) ? [r] : []), ...r.querySelectorAll(sel)]).filter((e, i, a) => a.indexOf(e) === i);
+      // id 를 빼고 부른다(헤드리스가 짓는 id 는 옛 스크립트에 없다)
+      const lab = e => (e && e !== document.body ? `${e.tagName.toLowerCase()}:${e.getAttribute('aria-label') || (e.textContent || '').replace(/\s+/g, '').slice(0, 24)}` : 'body');
+      return {
+        focus: lab(document.activeElement),
+        selected: inside('[aria-selected="true"]').map(lab),
+        tabindex: inside('[role="tab"]').map(e => e.tabIndex).join(','),
+        current: inside('[aria-current]').map(e => `${lab(e)}=${e.getAttribute('aria-current')}`),
+        hidden: inside('[hidden]').map(e => e.id || lab(e)),
+        open: inside('details').map(d => (d.open ? 1 : 0)).join(''),
+        marks: inside('[data-step], [data-scrolled], [data-page], [data-single], [data-status]').map(e => ['data-step', 'data-scrolled', 'data-page', 'data-single', 'data-status'].map(a => e.getAttribute(a)).join('|')),
+        text: inside('.cherrie-pagination, .cherrie-stepper').map(e => (e.hidden ? '(숨김)' : e.textContent.replace(/\s+/g, ' ').trim()))
+      };
+    })()
   };
 }
 
@@ -98,7 +116,9 @@ async function compare(component, scenario, o = {}) {
       if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) intended.push({ step, label, key: k, why: allowed[k], before: a[k], after: b[k] });
       delete a[k]; delete b[k];
     }
-    try { assert.deepEqual(b, a); assert.deepEqual(failures, []); } catch {
+    // 양쪽이 같은 동작에서 똑같이 실패하면(390px 에서 숨은 단추처럼 장면이 그 폭에 맞지 않음) 차이로 세지 않는다. 남은 상태는 위에서 견준다
+    const oneSided = failures.length === 1;
+    try { assert.deepEqual(b, a); assert.equal(oneSided, false); } catch {
       diffs.push({ step, label, before: { ...a, failures: [] }, after: { ...b, failures } });
     }
     if (opts.shot) {
@@ -223,6 +243,70 @@ export const SCENARIOS = {
     ['꺼진 칸은 열리지 않는다', p => p.click('#cb-dis', { force: true })],
     ['읽기 전용 칸은 열리지 않는다', async p => { await p.click('#cb-ro'); await p.keyboard.press('ArrowDown'); }],
     ['틀 빈 곳을 누르면 입력 칸에 초점', p => p.click('#cb-err-root .cherrie-combobox__control', { position: { x: 300, y: 10 } })]
+  ],
+  // 7단계 묶음 D(탐색·쪽 틀)
+  Tabs: [
+    ['둘째 탭을 누르면 고르고 패널이 바뀐다', click('#t2'), { shot: true, wait: 300 }],
+    ['→ 는 다음 탭(꺼진 「결제」는 건너뛰고 감아 돈다)', press('ArrowRight')],
+    ['→', press('ArrowRight')],
+    ['← 는 앞 탭으로 감아 돈다', press('ArrowLeft')],
+    ['End', press('End')],
+    ['Home', press('Home')],
+    ['분할 단추: 「월」을 누르면 알약이 미끄러지고 글자가 바뀐다', click('#s3'), { shot: true, wait: 300 }],
+    ['분할 단추에서 ← 두 번', async p => { await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowLeft'); }, { wait: 300, shot: true }]
+  ],
+  Accordion: [
+    ['처음 모양', () => {}, { shot: true, wait: 400 }],
+    ['둘째 절을 열면 같은 name 의 첫 절이 닫힌다', async p => { const s = await p.$$('details[name="faq-1"] summary'); await s[1].click(); }, { wait: 400, shot: true }],
+    ['여럿 열기: 두 절을 연다', async p => { const s = await p.$$('[data-example="여럿 열기"] summary'); await s[0].click(); await s[2].click(); }, { wait: 400 }],
+    ['Enter 로 닫기', async p => { await p.focus('[data-example="여럿 열기"] summary'); await p.keyboard.press('Enter'); }, { wait: 400, shot: true }]
+  ],
+  Stepper: [
+    // React 는 붙은 뒤 defaultStep 을 받아 단계 표시가 한 번 바뀐다(체크 선 긋기 전환). 전환이 끝난 뒤 찍는다
+    ['처음: 둘째 단계가 지금', () => {}, { shot: true, wait: 1500 }],
+    ['다음', click('#next'), { wait: 400 }],
+    // 단추를 누른 뒤의 캡처는 찍지 않는다: 지금 미리보기끼리 견줘도 단추 모서리·제목 글자 화소 12~15개가 매번 다르다(옛 쪽 자체의 흔들림)
+    ['다음(마지막)', click('#next'), { wait: 400 }],
+    ['다음(모두 끝남)', click('#next'), { wait: 400 }],
+    ['이전', click('#prev'), { wait: 400 }],
+    ['이전 셋(첫 단계)', async p => { await p.click('#prev'); await p.click('#prev'); await p.click('#prev'); }, { wait: 400 }]
+  ],
+  Pagination: [
+    ['처음 모양', () => {}, { shot: true }],
+    ['6쪽을 누르면 넘어가고 그 단추에 초점', click('#pg-main [aria-label="6쪽"]'), { shot: true, differs: { active: '헤드리스는 초점을 돌릴 단추를 id 로 부르므로 쪽 단추에 id 가 있다(초점이 간 단추는 focus 칸으로 본다)' } }],
+    ['다음', click('#pg-main button:has-text("다음")'), { differs: { active: '위와 같은 까닭(id)' } }],
+    ['끝 쪽 12', click('#pg-main [aria-label="12쪽"]'), { differs: { active: '위와 같은 까닭(id)' } }],
+    ['「다음」이 꺼진 끝 쪽에서 이전', click('#pg-main button:has-text("이전")'), { differs: { active: '위와 같은 까닭(id)' } }],
+    ['첫 쪽 묶음: 2쪽', click('[data-example="첫 쪽"] [aria-label="2쪽"]'), { differs: { active: '위와 같은 까닭(id)' } }],
+    ['건수형: 다음', click('.cherrie-pagination--compact button:has-text("다음")'), { shot: true, differs: { active: '위와 같은 까닭(id)' } }],
+    ['거르기(3쪽): 5쪽이 3쪽으로 당겨진다', click('#pg-filter'), { shot: true }],
+    ['되돌리기(12쪽)', click('#pg-reset')],
+    ['좁은 폭(390): 위치 「5 / 12」', p => p.setViewportSize({ width: 390, height: 900 }), { shot: true }]
+  ],
+  SidebarNav: [
+    ['처음 모양', () => {}, { shot: true }],
+    ['「받은 알림」을 누르면 지금 쪽이 옮겨 가고 제목이 바뀐다', click('.cherrie-sidebar a:has-text("받은 알림")'), { shot: true }],
+    ['「프로젝트」를 누르면 하위 목록이 접힌다', click('[aria-controls="sb-sub"]'), { shot: true }],
+    ['다시 누르면 펼쳐진다', click('[aria-controls="sb-sub"]')],
+    ['하위 링크 「모바일 앱」', click('a:has-text("모바일 앱")'), { shot: true }]
+  ],
+  MobileNav: [
+    ['아래 탭 「검색」', click('.cherrie-mobile-nav a:has-text("검색")'), { shot: true }],
+    ['메뉴 열기: 첫 링크에 초점', click('[data-cherrie-open="mn-menu"]'), { shot: true, wait: 400 }],
+    ['Esc 로 닫고 여는 단추로', press('Escape'), exitWait],
+    ['다시 열고 링크를 누르면 닫힌다', async p => { await p.click('[data-cherrie-open="mn-menu"]'); await p.waitForTimeout(400); await p.click('#mn-menu a:has-text("예약 내역")'); }, exitWait],
+    ['다시 열고 「로그아웃」(닫는 단추)', async p => { await p.click('[data-cherrie-open="mn-menu"]'); await p.waitForTimeout(400); await p.click('#mn-menu button:has-text("로그아웃")'); }, exitWait],
+    ['쪽이 많은 메뉴: 「결제」 하위 목록 펴기', click('[aria-controls="mn-sub-pay"]'), { shot: true }]
+  ],
+  TopNav: [
+    ['처음: 그림자 없음', () => {}, { shot: true }],
+    ['내용을 스크롤하면 data-scrolled', p => p.evaluate(() => { document.querySelector('.pv-scroll').scrollTop = 200; }), { wait: 100, shot: true }],
+    ['맨 위로 돌리면 지운다', p => p.evaluate(() => { document.querySelector('.pv-scroll').scrollTop = 0; }), { wait: 100 }]
+  ],
+  ScrollArea: [
+    ['처음: 아래 선만', () => {}, { shot: true }],
+    ['Tab 으로 스크롤 상자에 초점', press('Tab')],
+    ['PageDown 으로 스크롤하면 위 선도', press('PageDown'), { wait: 300, shot: true }]
   ],
   // 반대 검토에서 나온 경계 장면
   Edge: [

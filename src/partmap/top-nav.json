@@ -1,0 +1,20 @@
+{
+  "component": "TopNav",
+  "headless": "top-nav",
+  "parts": {
+    "root": {
+      "name": "Root",
+      "class": "cherrie-top-nav",
+      "tag": "header",
+      "states": [
+        "data-scrolled"
+      ],
+      "note": "스크롤 상자가 창이 아니면 data-scroll-target 에 상자 id"
+    },
+    "scroller": {
+      "name": "Scroller",
+      "note": "data-scroll-target 이 가리키는 스크롤 상자"
+    }
+  },
+  "iconSlots": []
+}

@@ -266,7 +266,8 @@ export function createComponent(spec, opts = {}) {
     });
     const s = normalizeStyle(style);
     if (s || userStyle) out.style = { ...(userStyle || {}), ...(s || {}) };
-    const kids = m.children(names[0]);
+    // 모음 부위는 항목 열쇠로 자식을 받는다(계약 변경 0.2 7단계 nav)
+    const kids = m.children(names[0], main.many ? key : undefined);
     const Tag = as || main.tag || (main.generate && main.generate.tag) || "div";
     if (kids !== undefined) return h(Tag, out, ...kids.map((c, i) => renderVNode(inst, c, i)));
     return h(Tag, out, children);
