@@ -75,7 +75,7 @@ try {
   // 넓은 폭: 누름 높이·390px 수렴은 재지 않고, 칸 넘침은 잰다
   await page.setViewportSize({ width: 1200, height: 900 });
   const wide = await page.evaluate(auditNarrow, { preview: true });
-  assert(!wide.warnings.some(w => w.category === '누름 높이' || w.category === '390px 수렴'), '600px 이상에서는 누름 높이·390px 수렴을 재지 않는다');
+  assert(!wide.warnings.some(w => w.category === '누름 높이' || w.category === '390px 수렴'), '640px 이상에서는 누름 높이·390px 수렴을 재지 않는다');
   assert(wide.warnings.some(w => w.category === '칸 넘침' && w.selector.endsWith('#long')), '칸 넘침은 모든 폭');
   // 샘플 사이트(preview: false)에서는 390px 수렴을 auditPage 가 잰다
   await page.setViewportSize({ width: 390, height: 900 });

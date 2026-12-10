@@ -37,7 +37,7 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 const browser = await launchBrowser();
 const ctx = await browser.newContext({ locale: 'ko-KR' });
 let checks = 0;
-// 390px 쪽 길이 회귀 상한(웹 글꼴을 막은 조건). 600px 미만 역할 표가 세 값을 한 줄로 잇게 고친 뒤 잰 값 + 5% 안쪽이다.
+// 390px 쪽 길이 회귀 상한(웹 글꼴을 막은 조건). 640px 미만 역할 표가 세 값을 한 줄로 잇게 고친 뒤 잰 값 + 5% 안쪽이다.
 // 2026-12-08: 간격과 밀도 쪽은 #56~#67 로 설명·예시가 늘어 27,915px(1440px 의 1.60배)가 됐다. 역할 표가 다시 세로로 풀리면 1.9배를 넘으므로 상한을 29,500 으로 둔다.
 // 고치기 전(세 값을 한 줄씩 쌓음)은 간격 33,291px · 레이아웃 27,925px, 밀도 체계 전(origin/main fb439e1 앞)은 9,639px · 9,925px 였다.
 // 밀도 체계 뒤 쪽은 1440px 길이도 그 전의 3배쯤(간격 5,004 → 16,997px)이라, 390 ÷ 1440 비율(그 전 1.93 → 1.5 안팎)로 좁은 폭에서만 늘어난 길이가 없는지 본다
@@ -184,7 +184,7 @@ try {
       seen += last.size;
       await page.close();
     }
-    // 글자 역할이 표에 있어야 한다(heading-page 는 600px 미만에서 heading-1 24/32 로 바뀐다)
+    // 글자 역할이 표에 있어야 한다(heading-page 는 640px 미만에서 heading-1 24/32 로 바뀐다)
     assert.ok(seen > 0);
     checks++;
   }

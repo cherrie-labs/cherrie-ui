@@ -3,7 +3,7 @@
 .cherrie-overflow__track { display: flex; align-items: center; gap: var(--cherrie-space-8); min-width: 0; overflow: hidden; }
 .cherrie-overflow__item, .cherrie-overflow__more { flex: none; white-space: nowrap; }
 .cherrie-overflow__item[hidden], .cherrie-overflow__more[hidden] { display: none; }
-.cherrie-overflow__panel { width: max-content; min-width: 0; max-width: min(calc(100vw - var(--cherrie-space-32)), var(--cherrie-bp-sm)); max-height: calc(var(--cherrie-control-lg) * 5); overflow: auto; }
+.cherrie-overflow__panel { width: max-content; min-width: 0; max-width: min(calc(100vw - var(--cherrie-space-32)), 480px); max-height: calc(var(--cherrie-control-lg) * 5); overflow: auto; }
 /* +N 단추의 끝에 맞춰 아래로 편다 */
 .cherrie-overflow__panel[popover] { position-area: block-end span-inline-start; }
 .cherrie-overflow__panel-list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-8); }
@@ -29,13 +29,13 @@
 /* 아바타 줄: 원 — 높이와 같은 폭, 모서리 끝까지 */
 .cherrie-overflow:has(.cherrie-overflow__item.cherrie-avatar, .cherrie-overflow__item .cherrie-avatar) .cherrie-overflow__more { --_s: 32px; align-self: center; width: var(--_s); height: var(--_s); min-height: 0; padding: 0; border-radius: var(--cherrie-radius-full); justify-content: center; }
 .cherrie-overflow:has(.cherrie-overflow__item.cherrie-avatar--sm, .cherrie-overflow__item .cherrie-avatar--sm) .cherrie-overflow__more { --_s: 24px; font-size: 11px; }
-/* 손가락 화면과 좁은 폭(600px 미만): +N 의 보이는 모양(태그 22px, 아바타 32·24px 원)은 그대로 두고 ::after 로 누를 영역만 넓힌다.
+/* 손가락 화면과 좁은 폭(640px 미만): +N 의 보이는 모양(태그 22px, 아바타 32·24px 원)은 그대로 두고 ::after 로 누를 영역만 넓힌다.
    줄(track)은 overflow: hidden 이라 줄 밖으로 나간 누를 영역이 잘린다. overflow-clip-margin 은 Safari 가 몰라 쓰지 않는다.
    대신 줄에 사방 11px(22px → 44px 에 필요한 한쪽 몫) 안쪽 여백을 주고 같은 크기의 음수 바깥 여백을 줘, 보이는 자리는 그대로 둔 채
    자르는 상자만 넓힌다. 스크립트는 줄 폭을 잴 때 이 안쪽 여백을 뺀다.
    세로는 44px 까지 넓힌다. 가로는 44px 와 「보이는 폭(테두리 포함) + 양쪽 줄 간격」 중 작은 쪽까지만 넓혀, 넓힌 영역이 앞 항목을 덮지 않는다.
    작은 아바타 줄(24px)은 줄 간격을 10px 로 둬 가로도 44px 가 된다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-overflow__track:not(.cherrie-overflow__measure) { --_gap: var(--cherrie-space-8); gap: var(--_gap); padding: 11px; margin: -11px; }
   .cherrie-overflow:has(.cherrie-overflow__item.cherrie-avatar--sm, .cherrie-overflow__item .cherrie-avatar--sm) .cherrie-overflow__track:not(.cherrie-overflow__measure) { --_gap: var(--cherrie-space-10); }
   .cherrie-overflow .cherrie-overflow__more { position: relative; }

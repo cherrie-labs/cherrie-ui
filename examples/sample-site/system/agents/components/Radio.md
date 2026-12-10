@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Radio
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 5개(토큰 포함)와 스크립트 2개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 6.8KB · JS 약 3.3KB다(전체 압축판은 CSS 42.0KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 5개(토큰 포함)와 스크립트 2개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 6.8KB · JS 약 3.3KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/check.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -242,7 +242,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Radio
 ### 좁은 폭·손가락 화면
 
 - 점은 18px 이지만 누름 범위는 `label` 전체다. 390px 화면에서 선택지는 세로로 쌓는다(`cherrie-choice-group`).
-- 손가락 화면(`pointer: coarse`)과 600px 미만 폭에서 묶음(`cherrie-choice-group`) 안 선택지는 한 줄 높이가 44px 이다. 글자 위아래에 `space-10`을 두고 항목끼리 붙인다(2026-12-07). 데스크톱 간격(32px) 그대로면 옆 항목을 잘못 누르기 쉽다.
+- 손가락 화면(`pointer: coarse`)과 640px 미만 폭에서 묶음(`cherrie-choice-group`) 안 선택지는 한 줄 높이가 44px 이다. 글자 위아래에 `space-10`을 두고 항목끼리 붙인다(2026-12-07). 데스크톱 간격(32px) 그대로면 옆 항목을 잘못 누르기 쉽다.
 - 고른 원은 잉크 짝이다: 바탕 `check-fill`, 가운데 점 `check-mark`. consumer 프리셋에서도 체리가 아니다. hover는 `check-fill` 86% 섞음이다.
 - 테두리는 `check-border`(바탕과 3:1 이상)다. hover 때 진해지는 테두리는 마우스가 있는 화면에만 생긴다.
 - 고대비 모드(`forced-colors: active`)에서 테두리는 `CanvasText`, 고른 점은 `Highlight` 면에 `HighlightText` 가운데 점이다.

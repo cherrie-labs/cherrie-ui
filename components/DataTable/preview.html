@@ -15,12 +15,12 @@
   .pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
   .pv-out { margin: 0; padding: var(--cherrie-space-8) var(--cherrie-space-12); border-radius: var(--cherrie-radius-md); background: var(--cherrie-surface-sunken); font: var(--cherrie-type-body-sm); font-variant-numeric: tabular-nums; color: var(--cherrie-text-2); min-height: 36px; overflow-wrap: anywhere; }
   .pv-title { margin: 0; font: 600 17px/24px var(--cherrie-font-sans); color: var(--cherrie-text); }
-  /* 390px 휴대폰 화면 폭을 흉내 내는 틀. 표는 자기 폭(600px 미만)으로 쌓기 모양을 고른다 */
+  /* 390px 휴대폰 화면 폭을 흉내 내는 틀. 표는 자기 폭(640px 미만)으로 쌓기 모양을 고른다 */
   .pv-narrow { width: 390px; max-width: 100%; margin-inline: auto; padding: var(--cherrie-space-16); border: 1px dashed var(--cherrie-border-strong); border-radius: var(--cherrie-radius-lg); box-sizing: border-box; }
   .pv-dcap { margin: 0; font: 500 var(--cherrie-type-caption-size)/var(--cherrie-type-caption-line) var(--cherrie-font-sans); color: var(--cherrie-text-3); }
   .pv-dset { display: grid; gap: var(--cherrie-space-8); min-width: 0; background: var(--cherrie-bg); }
   /* 좁은 틀 견본은 제목·이름표와 함께 틀 폭(390)으로 묶어 가운데에 둔다(한쪽 빈 상자) */
-  @media (min-width: 600px) { .pv-set:has(> .pv-narrow) { max-width: 390px; margin-inline: auto; } }
+  @media (min-width: 640px) { .pv-set:has(> .pv-narrow) { max-width: 390px; margin-inline: auto; } }
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
   body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }
 </style>
@@ -380,7 +380,7 @@
 <!-- 밀도 세 단계: 상자에 data-density 를 달면 그 안의 부품만 바뀐다. 시연용이라 부품 의존(build_dist --pick)에 넣지 않는다 -->
 <!-- pv-demo -->
 <div class="pv-density" data-example="밀도 세 단계" style="display:grid;gap:var(--cherrie-space-32);margin-top:var(--cherrie-gap-section);padding:0 0 var(--cherrie-space-24);min-width:0">
-  <p class="pv-cap pv-dcap">밀도 세 단계 · 표 행이 밀도를 따른다(33 · 45 · 55px). 도구 막대의 찾기 칸·거르기 칩·행 높이 탭·단추는 크기 변형 없이도 세 밀도 모두 32px이고, 손가락 화면·600px 미만에서 44px다. 도구 막대 밖의 분할 선택(cherrie-segmented)은 control-h(32 · 40 · 40)를 따른다. 「한 줄 · 기본 · 넉넉」 탭은 그 탭이 든 표 하나만 바꾼다</p>
+  <p class="pv-cap pv-dcap">밀도 세 단계 · 표 행이 밀도를 따른다(33 · 45 · 55px). 도구 막대의 찾기 칸·거르기 칩·행 높이 탭·단추는 크기 변형 없이도 세 밀도 모두 32px이고, 손가락 화면·640px 미만에서 44px다. 도구 막대 밖의 분할 선택(cherrie-segmented)은 control-h(32 · 40 · 40)를 따른다. 「한 줄 · 기본 · 넉넉」 탭은 그 탭이 든 표 하나만 바꾼다</p>
   <section data-density="compact" aria-label="데이터 표 compact" class="pv-dset">
     <p class="pv-cap pv-dcap">compact · 촘촘 — 주문 목록·관리 화면</p>
     <div class="cherrie-segmented" data-cherrie="segmented" style="justify-self:start" role="radiogroup" aria-label="상태로 보기 (compact)" data-pv-seg>

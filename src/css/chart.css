@@ -9,7 +9,7 @@
 .cherrie-card .cherrie-chart { --_surface: var(--cherrie-surface); }
 .cherrie-card--sunken .cherrie-chart { --_surface: var(--cherrie-surface-sunken); }
 .cherrie-card--product .cherrie-chart { --_surface: var(--cherrie-bg); }
-/* 통계 칸(cherrie-stat)도 자기 바탕을 칠한 면이다. 600px 미만 이어 붙인 통계 띠에서는 칸 바탕(--_cell-bg)이 bg 다 */
+/* 통계 칸(cherrie-stat)도 자기 바탕을 칠한 면이다. 640px 미만 이어 붙인 통계 띠에서는 칸 바탕(--_cell-bg)이 bg 다 */
 .cherrie-stat .cherrie-chart { --_surface: var(--_cell-bg, var(--cherrie-surface)); }
 
 /* 계열 색 — 색은 개체를 따른다(필터로 계열이 줄어도 번호가 안 바뀐다) */

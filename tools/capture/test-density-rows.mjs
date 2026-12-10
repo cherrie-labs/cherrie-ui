@@ -1,7 +1,7 @@
 // 밀도 행 높이·시작선 시험. 빌드된 tokens.css·components/bundle.css 를 쓴다(python3 scripts/build_tokens.py · build_bundle.py 먼저).
 // 세 밀도에서 표 한 줄 행(글자·단추·배지·아바타·선택 칸·작은 아이콘 단추)이 row-h(33 · 45 · 55)인지, 두 줄 행이 49 · 61 · 71 인지,
 // 줄이 감기는 설명 칸이 pad-row-block 여백을 지키는지 잰다. 목록 행(32 · 44 · 54)과 단추가 든 목록 행, 카드·카드 목록·촘촘 카드의 글자 시작선,
-// 600px 미만 쌓인 표에서 첫 칸·끝 칸 바깥 여백이 0 으로 돌아가는지와 「한 줄」 표의 보조 줄이 보이는지도 본다.
+// 640px 미만 쌓인 표에서 첫 칸·끝 칸 바깥 여백이 0 으로 돌아가는지와 「한 줄」 표의 보조 줄이 보이는지도 본다.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -11,7 +11,7 @@ import { launchBrowser } from './browser.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const tokens = await fs.readFile(path.join(root, 'tokens.css'), 'utf8');
 const css = await fs.readFile(path.join(root, 'components/bundle.css'), 'utf8');
-const LONG = '보조 줄을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.';
+const LONG = '보조 줄을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 640px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.';
 
 const table = d => `<section data-density="${d}" id="t-${d}"><div class="cherrie-table-wrap"><table class="cherrie-table"><tbody>
   <tr data-row="text"><td>김하늘</td><td>편집자</td></tr>
@@ -87,7 +87,7 @@ try {
   }
   console.log('PASS: 카드·촘촘 카드·카드 목록·표 첫 칸의 글자 시작선(1200 · 700px)');
 
-  // 600px 미만 쌓인 표: 첫 칸·끝 칸 바깥 여백이 0, 「한 줄」 표의 보조 줄은 보인다
+  // 640px 미만 쌓인 표: 첫 칸·끝 칸 바깥 여백이 0, 「한 줄」 표의 보조 줄은 보인다
   await page.setViewportSize({ width: 390, height: 900 });
   await page.setContent(doc(`<div class="cherrie-table-wrap cherrie-table-wrap--stack"><table class="cherrie-table cherrie-table--stack cherrie-table--single"><tbody>
     <tr><td data-narrow="title" id="first">김하늘<span class="cherrie-table__sub" id="sub">haneul@example.com</span></td><td data-narrow="meta">편집자</td><td data-narrow="end" id="last">12</td></tr>
@@ -100,12 +100,12 @@ try {
   assert.equal(stack.first, '0px', '쌓인 행의 첫 칸(제목) 왼쪽 여백은 0');
   assert.equal(stack.last, '0px', '쌓인 행의 끝 칸 오른쪽 여백은 0');
   assert.ok(stack.sub > 1, '쌓인 표에서는 「한 줄」이어도 보조 줄이 보인다');
-  console.log('PASS: 600px 미만 쌓인 표의 첫 칸·끝 칸 여백과 보조 줄');
+  console.log('PASS: 640px 미만 쌓인 표의 첫 칸·끝 칸 여백과 보조 줄');
 
-  // 600px 미만(쌓지 않는 표): 감기는 칸 여백이 손가락 값 pad-row-block 12 를 지킨다
+  // 640px 미만(쌓지 않는 표): 감기는 칸 여백이 손가락 값 pad-row-block 12 를 지킨다
   await page.setContent(doc(`<div class="cherrie-table-wrap" style="width:300px"><table class="cherrie-table"><tbody><tr><td>이름</td><td id="w">${LONG}</td></tr></tbody></table></div>`));
-  assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById('w')).paddingTop), '12px', '600px 미만에서 감기는 칸 위 여백은 12px');
-  console.log('PASS: 600px 미만 감기는 칸 여백');
+  assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById('w')).paddingTop), '12px', '640px 미만에서 감기는 칸 위 여백은 12px');
+  console.log('PASS: 640px 미만 감기는 칸 여백');
 } finally {
   await browser.close();
 }

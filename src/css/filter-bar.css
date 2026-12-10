@@ -1,6 +1,6 @@
 /* FilterBar — 목록·표 위의 도구 한 줄. 성격이 다른 것은 간격으로 가른다:
    찾기·거르기 묶음(안쪽 4~8) ←16→ 다음 묶음 … 동작 묶음은 오른쪽 끝.
-   좁은 폭(바 600px 미만)에서는 data-narrow="sheet" 묶음을 「필터 N」 단추 뒤 BottomSheet 로 접는다(filter-bar.js) */
+   좁은 폭(바 640px 미만)에서는 data-narrow="sheet" 묶음을 「필터 N」 단추 뒤 BottomSheet 로 접는다(filter-bar.js) */
 .cherrie-filter-bar { container: cherrie-filter-bar / inline-size; display: flex; align-items: center; flex-wrap: wrap; gap: var(--cherrie-space-8) var(--cherrie-space-16); flex: 1 1 auto; min-width: 0; }
 .cherrie-filter-bar__group { display: flex; align-items: center; flex-wrap: wrap; gap: var(--cherrie-space-4); min-width: 0; }
 .cherrie-filter-bar__label { margin-right: var(--cherrie-space-4); font: var(--cherrie-type-caption); color: var(--cherrie-text-3); }
@@ -12,7 +12,7 @@
 .cherrie-section__title + .cherrie-filter-bar { margin-left: var(--cherrie-space-12); }
 
 /* 한 줄 한 높이·한 글자: 줄 안의 입력·선택 상자·단추·분할 선택·칩·복합 입력 칸을 control-sm 높이와 body-sm 글자로 맞춘다.
-   손가락 화면(pointer: coarse)과 좁은 폭(600px 미만)에서는 줄의 control-sm 을 44px 로 올려 모두 따라 커진다 */
+   손가락 화면(pointer: coarse)과 좁은 폭(640px 미만)에서는 줄의 control-sm 을 44px 로 올려 모두 따라 커진다 */
 .cherrie-filter-bar :is(.cherrie-input, .cherrie-select) { height: var(--cherrie-control-sm); font-size: var(--cherrie-type-body-sm-size); }
 .cherrie-filter-bar .cherrie-btn { --_h: var(--cherrie-control-sm); font-size: var(--cherrie-type-body-sm-size); }
 .cherrie-filter-bar .cherrie-segmented { --_size: var(--cherrie-control-sm); }
@@ -24,7 +24,7 @@
 .cherrie-filter-bar :is(.cherrie-combobox__input, .cherrie-multi-select__input, .cherrie-tag-input__input) { font-size: var(--cherrie-type-body-sm-size); }
 .cherrie-filter-bar .cherrie-multi-select:not(:focus-within) .cherrie-multi-select__control { height: var(--cherrie-control-sm); }
 /* 좁은 폭에서 「필터」 시트(.cherrie-filter-bar__sheet)로 옮겨진 칩·입력 칸은 바 밖이라 바의 값을 받지 못한다. 시트 루트에도 같은 값을 준다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-filter-bar, .cherrie-filter-bar__sheet { --cherrie-control-sm: 44px; }
 }
 
@@ -41,11 +41,11 @@
 .cherrie-filter-bar__sheet-toggle { display: none; }
 
 /* 좁은 폭에서는 묶음 사이도 8로 줄인다(바 자신의 간격은 컨테이너 쿼리로 못 바꿔 화면 폭으로 고른다) */
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   .cherrie-filter-bar { column-gap: var(--cherrie-space-8); }
 }
-/* 좁은 폭(바 600px 미만): 첫 줄에 [검색 칸][필터 N][동작]만 남긴다. 접지 않은 묶음은 그다음 줄부터 이어진다 */
-@container cherrie-filter-bar (max-width: 599.98px) {
+/* 좁은 폭(바 640px 미만): 첫 줄에 [검색 칸][필터 N][동작]만 남긴다. 접지 않은 묶음은 그다음 줄부터 이어진다 */
+@container cherrie-filter-bar (max-width: 639.98px) {
   .cherrie-filter-bar__search { flex: 1 1 120px; min-width: 0; }
   /* 휴대폰에서 16px 아래 글자의 입력 칸은 초점이 가면 화면이 확대된다. 검색 칸만 본문 크기로 둔다 */
   .cherrie-filter-bar__search .cherrie-input { font-size: var(--cherrie-type-body-size); }

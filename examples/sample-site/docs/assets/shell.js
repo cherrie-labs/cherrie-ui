@@ -86,7 +86,7 @@
     `<header class="cherrie-top-nav cherrie-top-nav--full" data-cherrie="top-nav"><div class="cherrie-top-nav__inner"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-top-nav__toggle" data-cherrie-open="nav" aria-label="문서 목차 열기" aria-haspopup="dialog">${icon("list")}</button><a class="cherrie-top-nav__brand" href="index.html">잇다</a><nav class="cherrie-top-nav__links" aria-label="주요 메뉴">${LINKS.map(l => `<a class="cherrie-top-nav__link" href="${l.href}"${l.on ? ' aria-current="page"' : ""}>${l.label}</a>`).join("")}</nav><div class="cherrie-top-nav__actions"><button type="button" class="cherrie-btn cherrie-btn--secondary app-search" data-cherrie-open="search" aria-label="문서 검색 (${isMac ? "⌘K" : "Ctrl+K"})">${icon("magnifying-glass")}<span class="app-search__text">문서 검색</span>${combo}</button>${versionSelect("version")}</div></div></header>`;
 
   /* 좁은 폭(767px 아래)에서는 검색 단추가 글자 없이 아이콘만 남아, 정사각형 아이콘 단추(cherrie-btn--icon)로 바꾼다 */
-  const narrowTop = window.matchMedia("(max-width: 767px)");
+  const narrowTop = window.matchMedia("(max-width: 767.98px)");
   function fitSearch() { document.querySelectorAll(".app-search").forEach(b => { b.classList.toggle("cherrie-btn--icon", narrowTop.matches); }); }
   narrowTop.addEventListener("change", fitSearch);
   fitSearch();

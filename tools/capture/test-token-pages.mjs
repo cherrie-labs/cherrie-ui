@@ -16,7 +16,7 @@
 //   7. 390px: 색 쪽이 가로로 넘치지 않고, 역할 표의 모든 행이 두 줄 목록 행(견본·이름 / 두 테마 값·쓰임)으로 접힌다. 펼침 단추의 누름 범위가 44×44px 이상이다.
 //      쪽 길이는 회귀 상한(H390_CEIL) 이하인지 잰다. 완료 기준(#32 전 34,534px의 1/3, 11,511px)과의 차이는 결과 줄에 적는다.
 //      길이는 웹 글꼴(Pretendard·IBM Plex Mono)을 막은 조건(open()이 바깥 요청을 끊는다, 대체 글꼴 Apple SD Gothic Neo)에서 잰다. 기준값 34,534px도 같은 조건이다
-//   8. 600px 미만 감싸개 폭에서 역할 표 뒤에 둔 README 규칙 글(절마다 하나)이 Accordion 으로 접힌다. 1440·1200·700·1000px 에서는 접지 않는다.
+//   8. 640px 미만 감싸개 폭에서 역할 표 뒤에 둔 README 규칙 글(절마다 하나)이 Accordion 으로 접힌다. 1440·1200·700·1000px 에서는 접지 않는다.
 //      옛 주소 #c-rule-0·#c-rule-1(쪽 끝 README 두 절)은 그 글이 옮겨 간 「바탕」·「상태」 절로 간다.
 //      기준이 본문 폭이라 사이드가 보이는 900px 화면(본문 596px)에서도 접힌다.
 //      절 제목(h2) 순서는 넓은 폭과 같고 제목은 접힌 덩어리 위에 보인다. 머리 단추는 44px 이상이고 Tab 으로 닿아 포커스 링이 보이며 Enter·Space 로 열고 닫힌다.
@@ -150,7 +150,7 @@ try {
     const r = await page.evaluate(auditPage, options);
     const bad = r.warnings.filter(w => w.category === '끝선 수' || w.category === '칸 빈칸').map(w => `${w.category}: ${w.message}`);
     assert.deepEqual(bad, [], `${name} ${width}px auditPage`);
-    // 600px 이상 감싸개 폭에서는 접지 않는다
+    // 640px 이상 감싸개 폭에서는 접지 않는다
     assert.equal(await page.evaluate(() => document.querySelectorAll('#view [data-fold]').length), 0, `${name} ${width}px 에서 절이 접혔다`);
     await page.done(); checks++;
   }
@@ -305,7 +305,7 @@ try {
     assert(landed(v) && v.y > 0, `390 #${id}(쪽 안 hashchange) 접힌 절이 펼쳐지지 않았거나 위 막대 아래로 오지 않았다: ${JSON.stringify(v)}`);
   }
   // 목차의 「상태 색」 절 링크: 그 절 제목으로 가고 절이 펼쳐진다
-  // 600px 미만에서 목차는 본문 위의 접힌 목차다. 펼침 단추로 연 뒤 링크를 누른다
+  // 640px 미만에서 목차는 본문 위의 접힌 목차다. 펼침 단추로 연 뒤 링크를 누른다
   const tocGo = async id => {
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.click('#page-toc .cherrie-toc__toggle');
@@ -364,7 +364,7 @@ try {
     assert.equal(await page.evaluate(() => location.hash), `#${id}`, `${kind} #${hash} 가 #${id} 로 옮겨지지 않았다`);
     await page.done(); checks++;
   }
-  // 접힘 기준은 화면이 아니라 본문 폭(600 미만)이다: 왼쪽 탐색이 서랍으로 간 620px 화면(본문 588px)에서 접히고,
+  // 접힘 기준은 화면이 아니라 본문 폭(640 미만)이다: 왼쪽 탐색이 서랍으로 간 620px 화면(본문 588px)에서 접히고,
   // 왼쪽 탐색이 보이는 1024px 화면(본문 720px)에서는 접지 않는다
   for (const [width, n, side] of [[620, FOLDED.length, false], [1024, 0, true]]) {
     page = await open('color', width);

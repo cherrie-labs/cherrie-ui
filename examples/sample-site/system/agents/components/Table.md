@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Table
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 12개(토큰 포함)와 스크립트 2개 · 아이콘 3개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 15.1KB · JS 약 4.0KB다(전체 압축판은 CSS 42.0KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 12개(토큰 포함)와 스크립트 2개 · 아이콘 3개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 15.1KB · JS 약 4.0KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/badge.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/card.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/check.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/datatable.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/empty.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/skeleton.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -170,7 +170,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Table
 
 | 클래스 | 뜻 |
 | --- | --- |
-| `cherrie-table--compact` · `--comfortable` | 이 표 하나만 행 높이를 33px · 55px로 바꾼다(기본은 사이트 밀도의 `row-h`). 손가락 화면·600px 미만에서 `--compact`는 45px다 |
+| `cherrie-table--compact` · `--comfortable` | 이 표 하나만 행 높이를 33px · 55px로 바꾼다(기본은 사이트 밀도의 `row-h`). 손가락 화면·640px 미만에서 `--compact`는 45px다 |
 | `cherrie-table--single` | 보조 줄(`cherrie-table__sub`)을 숨겨 모든 행을 한 줄 행 높이로 둔다. `DataTable`의 「한 줄」 탭이 단다 |
 | `cherrie-table--fixed` | 고정 배치. 열 너비는 `col`로 준다 |
 | `cherrie-table-wrap--scroll` | 세로 스크롤. 높이는 `--_max`(기본 480px), 머리는 위에 붙는다 |
@@ -181,7 +181,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Table
 | `cherrie-table__sub` | 칸 안의 두 번째 줄(`text-3`) |
 | `[data-collapse]`(th·td) | 상세 칸이 열려 본문이 좁아지면 접히는 열. 같은 열의 머리와 칸에 모두 단다 |
 | `cherrie-table__group` · `cherrie-table__group-name` | 묶음 머리 행(`tr`). 아래 행들을 묶는 이름 줄로, 바탕이 `surface-sunken` 한 단계이고 이름은 굵다. 보조 줄은 `cherrie-table__sub`, 묶음 합계는 오른쪽 `cherrie-table__num` 칸이다 |
-| `cherrie-table__expand` · `tr.cherrie-table__detail` | 펼침 단추(`aria-expanded`)와 `colspan` 상세 행. 단추는 24×24px이고, 손가락 화면·600px 미만에서는 보이는 크기를 두고 누름 범위만 44×44px로 넓힌다 |
+| `cherrie-table__expand` · `tr.cherrie-table__detail` | 펼침 단추(`aria-expanded`)와 `colspan` 상세 행. 단추는 24×24px이고, 손가락 화면·640px 미만에서는 보이는 크기를 두고 누름 범위만 44×44px로 넓힌다 |
 | `cherrie-table__sort` | 정렬 머리 단추. 모양이 `aria-sort`를 따른다(위아래 → 위 → 아래) |
 | `tbody[aria-busy="true"]` · `tr.cherrie-table__loading` | 스켈레톤 행 |
 | `tr.cherrie-table__empty` | 빈 행. 안에 `cherrie-empty cherrie-empty--compact` |
@@ -190,18 +190,18 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Table
 | `td.cherrie-table__primary` | 남는 폭을 가질 열의 칸. 칸 안 말줄임 글(`cherrie-table__truncate`)이 240px에서 멈추지 않고 열 폭을 다 쓰며, 표의 최소 폭을 늘리지 않는다. 칸 글자는 주된 글자(굵기 500, 본문 색)다 |
 | `td.cherrie-table__primary`와 같은 행의 `cherrie-table__nowrap` 칸 | 식별자 표(API 참조). 식별자 칸에 `cherrie-table__nowrap`, 설명 칸에 `cherrie-table__primary`를 단다. 같은 행에 꺾지 않는 칸이 있으면 열 머리에 표시가 없어도 설명 열이 남는 폭을 모두 갖고, 식별자 열은 내용 폭에 맞는다. 좁은 화면에서 식별자 칸의 꺾기를 풀면(`white-space: normal`) 같은 폭 규칙 안에서 설명 칸도 `width: auto`로 돌린다. 그러지 않으면 식별자 열이 최소 폭까지 눌려 두 글자씩 꺾인다 |
 | `cherrie-table__muted` · `cherrie-table__danger` | 칸 안 짧은 상태 값의 글자색(`text-2` · `danger-text` 600). 칸 글자 크기를 그대로 둔다. `cherrie-text--*`는 본문 글자를 다시 정해 칸 글자와 크기가 갈린다 |
-| `cherrie-table--stack` + `cherrie-table-wrap--stack` | 감싸개가 600px 미만이면 행을 2~3줄 목록 모양으로 쌓는다. 칸 자리는 `data-narrow`(아래 「좁은 폭」) |
+| `cherrie-table--stack` + `cherrie-table-wrap--stack` | 감싸개가 640px 미만이면 행을 2~3줄 목록 모양으로 쌓는다. 칸 자리는 `data-narrow`(아래 「좁은 폭」) |
 
-- 행 높이는 밀도 역할 `row-h`다. 한 줄 행은 `compact` 33px · `regular` 45px · `spacious` 55px(아래 선 1px 포함)이고, 손가락 화면·600px 미만에서는 45 · 45 · 55px다. 글자 칸의 위아래 여백은 `pad-row-block`(6 · 12 · 16px, 손가락 화면·600px 미만 12 · 12 · 16px)이다. 한 줄 글자는 행 높이에 꼭 맞고, 줄이 감기는 칸(긴 설명 열)은 여백을 그대로 두고 행이 늘어난다. 행 안 단추·입력 칸·선택 상자·체크 상자·스위치·배지·태그·아바타·펼침 단추(와 그 묶음 `cherrie-tag-group`·`cherrie-menu-anchor` 등)를 칸의 바로 아래 자식으로 둔 칸은 위아래 여백을 `(row-h − 1 − control-h-row) ÷ 2`(2 · 6 · 11px, 손가락 화면·600px 미만 0 · 0 · 5px)로 줄인다. 그래서 높이가 `control-h-row` 이하인 요소가 든 행도 한 줄 행과 같은 높이다. 복사 단추가 붙은 이름(`CopyButton`의 `cherrie-copy-text`)도 조작 요소로 본다. 이름 칸 글자(`cherrie-table__primary`·`cherrie-table__nowrap`)에 한 겹 싸여 있거나, 조작 요소(`cherrie-copy-text`·단추·배지·태그)만 든 `cherrie-cluster`에 모여 있어도 같다. 요소를 제목·설명과 함께 다른 상자 안에 넣은 칸은 여러 줄 칸으로 보고 `pad-row-block`을 지킨다. 행 안 단추·입력 칸은 `control-h-row`(28 · 32 · 32px)가 되고, `cherrie-btn--sm`·`cherrie-input--sm`·`cherrie-select--sm`을 적어도 같은 높이다. 빈 상태·상세 행 안의 단추는 제 크기 그대로다.
+- 행 높이는 밀도 역할 `row-h`다. 한 줄 행은 `compact` 33px · `regular` 45px · `spacious` 55px(아래 선 1px 포함)이고, 손가락 화면·640px 미만에서는 45 · 45 · 55px다. 글자 칸의 위아래 여백은 `pad-row-block`(6 · 12 · 16px, 손가락 화면·640px 미만 12 · 12 · 16px)이다. 한 줄 글자는 행 높이에 꼭 맞고, 줄이 감기는 칸(긴 설명 열)은 여백을 그대로 두고 행이 늘어난다. 행 안 단추·입력 칸·선택 상자·체크 상자·스위치·배지·태그·아바타·펼침 단추(와 그 묶음 `cherrie-tag-group`·`cherrie-menu-anchor` 등)를 칸의 바로 아래 자식으로 둔 칸은 위아래 여백을 `(row-h − 1 − control-h-row) ÷ 2`(2 · 6 · 11px, 손가락 화면·640px 미만 0 · 0 · 5px)로 줄인다. 그래서 높이가 `control-h-row` 이하인 요소가 든 행도 한 줄 행과 같은 높이다. 복사 단추가 붙은 이름(`CopyButton`의 `cherrie-copy-text`)도 조작 요소로 본다. 이름 칸 글자(`cherrie-table__primary`·`cherrie-table__nowrap`)에 한 겹 싸여 있거나, 조작 요소(`cherrie-copy-text`·단추·배지·태그)만 든 `cherrie-cluster`에 모여 있어도 같다. 요소를 제목·설명과 함께 다른 상자 안에 넣은 칸은 여러 줄 칸으로 보고 `pad-row-block`을 지킨다. 행 안 단추·입력 칸은 `control-h-row`(28 · 32 · 32px)가 되고, `cherrie-btn--sm`·`cherrie-input--sm`·`cherrie-select--sm`을 적어도 같은 높이다. 빈 상태·상세 행 안의 단추는 제 크기 그대로다.
 - 보조 줄(`cherrie-table__sub`)이 있는 두 줄 행은 위아래 여백 `pad-row-block`을 둔다. 보조 줄과 조작 요소가 한 칸에 함께 있어도 여백을 줄이지 않는다. 행 높이는 `compact` 49 · `regular` 61 · `spacious` 71px다.
-- `cherrie-table--single`은 보조 줄을 화면에서만 숨긴다(`cherrie-sr-only`와 같은 방식). 화면 낭독기는 보조 줄을 그대로 읽는다. 600px 미만에서 쌓인 표(`cherrie-table--stack`)는 보조 줄을 숨기지 않는다.
-- 첫 칸 왼쪽과 끝 칸 오른쪽 여백은 상자 안쪽 여백 `pad-box-inline`(768px 이상 20px, 미만 16px)이라 같은 열의 카드 글자와 시작선이 맞는다. 칸과 칸 사이는 16px다. 600px 미만에서 쌓인 표는 이 여백을 0으로 되돌리고 행 여백에서 시작한다.
+- `cherrie-table--single`은 보조 줄을 화면에서만 숨긴다(`cherrie-sr-only`와 같은 방식). 화면 낭독기는 보조 줄을 그대로 읽는다. 640px 미만에서 쌓인 표(`cherrie-table--stack`)는 보조 줄을 숨기지 않는다.
+- 첫 칸 왼쪽과 끝 칸 오른쪽 여백은 상자 안쪽 여백 `pad-box-inline`(768px 이상 20px, 미만 16px)이라 같은 열의 카드 글자와 시작선이 맞는다. 칸과 칸 사이는 16px다. 640px 미만에서 쌓인 표는 이 여백을 0으로 되돌리고 행 여백에서 시작한다.
 - 머리 칸은 둘로 갈린다. `thead`·`scope="col"`은 옅은 바탕에 위에 붙는 열 머리이고, `tbody`의 `<th scope="row">`는 칸처럼 읽히는 행 머리(본문 글자색, 12px 아닌 13px, 붙지 않음)다.
 - 열 머리는 낱말 단위로 줄을 바꾼다. 긴 머리가 열을 넓히지 않는다. 숫자 열 머리(`cherrie-table__num`)와 동작 열만 한 줄이다. 남는 폭을 가질 열(`th.cherrie-table__primary`)이 있는 표에서는 그 열을 뺀 모든 열 머리가 한 줄이다.
 - **남는 폭을 가질 열은 하나다.** 짧은 열은 내용 폭(`width: 1%`, 한 줄)이다: 숫자 칸(`cherrie-table__num`), 꺾지 않는 칸(`td.cherrie-table__nowrap`), 배지 하나만 든 상태 칸, 펼침 단추만 든 칸, `DataTable`의 숫자·날짜 열 머리(`data-type="number"`·`"date"`, 스크립트가 그 열 칸에 `cherrie-table__nowrap`을 단다). 그래서 남는 폭은 짧은 열이 아닌 글 열로 간다. 글 열이 둘 이상이면(이름과 역할, 함수와 하는 일) 남는 폭을 가질 열 머리 하나에 `cherrie-table__primary`를 단다. 말줄임 글(`cherrie-table__truncate`)이 든 열이 그 열이면 칸에도 `cherrie-table__primary`를 달아 240px에서 멈추지 않게 한다.
 - 본문 폭(`content-max` 1200)보다 넓은 쪽(`.cherrie-page[data-width="full"]`, 2560 화면에서 1680)에서는 이 규칙을 풀어 남는 폭을 열마다 내용 폭에 비례해 나눈다. 한 열에 몰면 이름 뒤로 1,000px 가까이 비어 표 상자 안 한쪽만 빈다. 이 폭에서는 짧은 열이 꺾일 일이 없다.
 - 오른쪽 정렬 숫자 열(`th.cherrie-table__num`) 머리의 정렬 화살표(`cherrie-table__sort`)는 글자 왼쪽에 있다. 머리 글자의 오른쪽 끝이 값의 오른쪽 끝과 한 선에 선다. `data-type="number"`만 단 왼쪽 정렬 열(번호·마감일)은 화살표가 글자 뒤에 남아 머리 글자의 시작이 값의 시작과 맞는다.
-- 좁은 칸(600px 안팎)에 넣는 표는 열을 줄이거나(대시보드 「나에게 배정된 이슈」는 우선순위 열을 뺐다), 쌓기 표(`cherrie-table--stack`)로 둔다.
+- 좁은 칸(640px 안팎)에 넣는 표는 열을 줄이거나(대시보드 「나에게 배정된 이슈」는 우선순위 열을 뺐다), 쌓기 표(`cherrie-table--stack`)로 둔다.
 - 남는 폭을 가질 열이 있는 표에서 다른 열은 내용 폭까지 준다. 띄어쓰기가 있는 짧은 값(날짜·결제 수단·금액 보조 줄)의 칸에는 `cherrie-table__nowrap`을 단다. 달지 않으면 그 열이 낱말 폭까지 줄어 줄이 감긴다. 꺾지 않는 칸 안의 태그 묶음(`cherrie-tag-group`)도 한 줄이다. 칸 안의 인라인 코드(`code`), 날짜·시각(`<time>`), 숫자 칸(`td.cherrie-table__num`, 「12 / 24」)은 클래스 없이도 한 줄이다. 날짜는 `<time datetime="…">10-17 09:12</time>`으로 감싼다. 감싸지 않은 「10-17 09:12」는 날짜와 시각 사이에서 꺾인다. 좁은 화면에서는 남는 폭을 가질 열이 먼저 `--_min`까지 줄고, 그래도 모자라면 표가 가로로 밀린다.
 
 ## 예시 묶음
@@ -671,7 +671,7 @@ tr.cherrie-table__empty
 
 ### 390px 틀 · 쌓기
 
-cherrie-table--stack. 600px 미만에서 1행은 주문(title)과 금액·상태(end), 2행은 고객 · 결제 수단(meta)이다
+cherrie-table--stack. 640px 미만에서 1행은 주문(title)과 금액·상태(end), 2행은 고객 · 결제 수단(meta)이다
 
 ```html
 <div class="cherrie-table-wrap cherrie-table-wrap--stack">
@@ -772,7 +772,7 @@ data-narrow="block". 긴 설명 칸은 「·」로 잇지 않고 한 줄을 다 
 </div>
 ```
 
-### 600px 미만 끝까지 붙기
+### 640px 미만 끝까지 붙기
 
 감싸개가 쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가 상자 없이 화면 끝까지 붙고, 첫 칸 글자는 쪽 제목과 같은 선에서 시작한다. 카드 안은 상자 그대로
 
@@ -954,11 +954,11 @@ data-narrow="block". 긴 설명 칸은 「·」로 잇지 않고 한 줄을 다 
         <tbody>
           <tr>
             <td class="cherrie-table__nowrap" data-narrow="title"><code>cherrie-table--single</code></td>
-            <td data-narrow="block" data-label="하는 일">보조 줄(<code>cherrie-table__sub</code>)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>
+            <td data-narrow="block" data-label="하는 일">보조 줄(<code>cherrie-table__sub</code>)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 640px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>
           </tr>
           <tr>
             <td class="cherrie-table__nowrap" data-narrow="title"><code>cherrie-table--compact</code></td>
-            <td data-narrow="block" data-label="하는 일">이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>
+            <td data-narrow="block" data-label="하는 일">이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 640px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>
           </tr>
         </tbody>
       </table>
@@ -1080,11 +1080,11 @@ data-narrow="block". 긴 설명 칸은 「·」로 잇지 않고 한 줄을 다 
         <tbody>
           <tr>
             <td class="cherrie-table__nowrap" data-narrow="title"><code>cherrie-table--single</code></td>
-            <td data-narrow="block" data-label="하는 일">보조 줄(<code>cherrie-table__sub</code>)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>
+            <td data-narrow="block" data-label="하는 일">보조 줄(<code>cherrie-table__sub</code>)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 640px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>
           </tr>
           <tr>
             <td class="cherrie-table__nowrap" data-narrow="title"><code>cherrie-table--compact</code></td>
-            <td data-narrow="block" data-label="하는 일">이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>
+            <td data-narrow="block" data-label="하는 일">이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 640px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>
           </tr>
         </tbody>
       </table>
@@ -1206,11 +1206,11 @@ data-narrow="block". 긴 설명 칸은 「·」로 잇지 않고 한 줄을 다 
         <tbody>
           <tr>
             <td class="cherrie-table__nowrap" data-narrow="title"><code>cherrie-table--single</code></td>
-            <td data-narrow="block" data-label="하는 일">보조 줄(<code>cherrie-table__sub</code>)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>
+            <td data-narrow="block" data-label="하는 일">보조 줄(<code>cherrie-table__sub</code>)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 640px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>
           </tr>
           <tr>
             <td class="cherrie-table__nowrap" data-narrow="title"><code>cherrie-table--compact</code></td>
-            <td data-narrow="block" data-label="하는 일">이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>
+            <td data-narrow="block" data-label="하는 일">이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 640px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>
           </tr>
         </tbody>
       </table>
@@ -1267,11 +1267,11 @@ data-narrow="block". 긴 설명 칸은 「·」로 잇지 않고 한 줄을 다 
 - 감싸개는 표와 그림자를 한 칸에 겹치는 격자(`minmax(min-content, 1fr)`)다. 표 말고 다른 요소를 감싸개에 직접 넣지 않는다.
 - 상세 행 안에 하위 표(`td > .cherrie-table`)를 두면 칸 여백 없이 부모 열 격자에 붙는다. DataTable이 부모 열 폭을 복사해 숫자 열을 위아래로 맞춘다.
 
-화면 폭 600px 미만에서 감싸개(`cherrie-table-wrap`)는 바깥 상자를 버리고 화면 끝까지 붙는다. 쪽 여백(`--cherrie-page-gutter`)만큼 음수 여백을 쓰고, 좌우 테두리·모서리를 없애고 위·아래 선만 `border-subtle`로 남긴다. 첫 칸·끝 칸(쌓인 표는 행 좌우)의 안쪽 여백이 `--cherrie-page-gutter`와 같아져 행 글자가 쪽 제목과 같은 선(16px)에서 시작한다. 첫 칸이 선택 칸(`cherrie-table__select`)이면 칸이 그만큼 넓어져 체크 상자 왼쪽이 같은 선에 온다. 칸 바탕은 페이지 바탕(`bg`)이라 어두운 테마에서도 표만 다른 띠가 되지 않는다. 카드(`cherrie-card`)·대화상자·서랍·바닥 시트·팝오버·앱 틀 상세 안, 그리고 `data-bleed="off"`를 단 요소 안에서는 상자 그대로다.
+화면 폭 640px 미만에서 감싸개(`cherrie-table-wrap`)는 바깥 상자를 버리고 화면 끝까지 붙는다. 쪽 여백(`--cherrie-page-gutter`)만큼 음수 여백을 쓰고, 좌우 테두리·모서리를 없애고 위·아래 선만 `border-subtle`로 남긴다. 첫 칸·끝 칸(쌓인 표는 행 좌우)의 안쪽 여백이 `--cherrie-page-gutter`와 같아져 행 글자가 쪽 제목과 같은 선(16px)에서 시작한다. 첫 칸이 선택 칸(`cherrie-table__select`)이면 칸이 그만큼 넓어져 체크 상자 왼쪽이 같은 선에 온다. 칸 바탕은 페이지 바탕(`bg`)이라 어두운 테마에서도 표만 다른 띠가 되지 않는다. 카드(`cherrie-card`)·대화상자·서랍·바닥 시트·팝오버·앱 틀 상세 안, 그리고 `data-bleed="off"`를 단 요소 안에서는 상자 그대로다.
 
 쌓인 표의 행 사이 선은 글자 시작선(16px)에서 오른쪽 끝까지 긋는다. 선은 행의 배경 그림이라 고른 행·눌린 행의 바탕이 바뀌어도 남는다.
 
-수식어가 없는 `cherrie-table`은 390px에서도 표 모양을 지키고 가로로 스크롤한다. 행을 목록 모양으로 쌓으려면 표에 `cherrie-table--stack`, 감싸개에 `cherrie-table-wrap--stack`을 단다. 감싸개가 컨테이너(`cherrie-table-stack`)이고, 감싸개 폭이 600px보다 좁을 때만 쌓는다. `DataTable`은 이 수식어를 스스로 단다.
+수식어가 없는 `cherrie-table`은 390px에서도 표 모양을 지키고 가로로 스크롤한다. 행을 목록 모양으로 쌓으려면 표에 `cherrie-table--stack`, 감싸개에 `cherrie-table-wrap--stack`을 단다. 감싸개가 컨테이너(`cherrie-table-stack`)이고, 감싸개 폭이 640px보다 좁을 때만 쌓는다. `DataTable`은 이 수식어를 스스로 단다.
 
 ```html
 <div class="cherrie-table-wrap cherrie-table-wrap--stack">
@@ -1287,7 +1287,7 @@ data-narrow="block". 긴 설명 칸은 「·」로 잇지 않고 한 줄을 다 
 </div>
 ```
 
-| `data-narrow` | 600px 미만에서 |
+| `data-narrow` | 640px 미만에서 |
 | --- | --- |
 | `title` | 1행 왼쪽. 남은 폭을 다 쓰고, `cherrie-table__sub`가 그 아래 둘째 줄이 된다 |
 | `end` | 1행 오른쪽, 한 줄. 금액·상태·동작 단추 |

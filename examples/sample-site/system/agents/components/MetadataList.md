@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Metadat
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 3개 · 아이콘 3개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 9.2KB · JS 약 4.7KB다(전체 압축판은 CSS 42.0KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 3개 · 아이콘 3개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 9.2KB · JS 약 4.7KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/badge.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/link.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/metadata-list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -161,7 +161,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Metadat
 </dl>
 ```
 
-기본은 키 위에 값이 놓인다. `--horizontal`은 키를 왼쪽 열에 둔다. 키 열 폭은 가장 긴 키에 맞추되 목록 폭의 40%를 넘지 않는다(`fit-content(40%)`, 항목은 subgrid로 같은 열을 쓴다). 키 열은 키 글자 6자 폭(`6em`, 목록 폭의 40% 이하)보다 좁아지지 않는다. 그래서 키가 6자 이하인 가로형 목록을 아코디언 항목마다 하나씩 이어 두어도 값이 같은 선에서 시작한다. 최소 폭은 `--_key-min`으로 바꾼다. 고정 폭이 필요하거나 6자보다 긴 키가 섞인 목록을 이어 두면 `--_key-width`를 준다. 이 값은 상속되므로 목록들의 공통 부모에 한 번 주면 된다. 목록이 360px보다 좁으면 키를 값 위로 쌓는다. `--columns`는 두 열 격자다. 480px 이하에서는 가로 배치와 두 열 모두 한 열로 바뀐다. 값 안에는 Badge나 Link를 그대로 넣는다.
+기본은 키 위에 값이 놓인다. `--horizontal`은 키를 왼쪽 열에 둔다. 키 열 폭은 가장 긴 키에 맞추되 목록 폭의 40%를 넘지 않는다(`fit-content(40%)`, 항목은 subgrid로 같은 열을 쓴다). 키 열은 키 글자 6자 폭(`6em`, 목록 폭의 40% 이하)보다 좁아지지 않는다. 그래서 키가 6자 이하인 가로형 목록을 아코디언 항목마다 하나씩 이어 두어도 값이 같은 선에서 시작한다. 최소 폭은 `--_key-min`으로 바꾼다. 고정 폭이 필요하거나 6자보다 긴 키가 섞인 목록을 이어 두면 `--_key-width`를 준다. 이 값은 상속되므로 목록들의 공통 부모에 한 번 주면 된다. 목록이 360px보다 좁으면 키를 값 위로 쌓는다. `--columns`는 두 열 격자다. 480px 미만에서는 가로 배치와 두 열 모두 한 열로 바뀐다. 값 안에는 Badge나 Link를 그대로 넣는다.
 - 가로 배치(`cherrie-metadata--horizontal`)의 키와 값은 첫 글자의 기준선으로 맞는다. 값 칸의 복사 단추·배지는 위아래 음수 여백으로 줄 높이(20px)를 키우지 않아서, 단추가 있는 줄도 키와 값이 한 선에 놓이고 줄 간격이 고르다.
 
 ## 예시 묶음

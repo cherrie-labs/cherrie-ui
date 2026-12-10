@@ -24,7 +24,7 @@
 /* 마우스로 가리킨 항목과 키보드 항목이 둘 다 칠해지지 않게, 목록 안의 hover 바탕은 data-highlighted 하나로 그린다 */
 @media (hover: hover) { .cherrie-select__list .cherrie-select__option:not([data-highlighted]):hover { background: transparent; } }
 
-/* 휴대폰(600px 미만 손가락 화면): 같은 목록을 바닥 시트로 연다. 항목은 손가락 높이(control-lg) */
+/* 휴대폰(640px 미만 손가락 화면): 같은 목록을 바닥 시트로 연다. 항목은 손가락 높이(control-lg) */
 .cherrie-select__sheet-list { display: grid; gap: 1px; outline: none; }
 .cherrie-select__sheet-list .cherrie-select__option { min-height: var(--cherrie-control-lg); padding: 0 var(--cherrie-space-12); font: 400 var(--cherrie-type-title-size)/var(--cherrie-type-title-line) var(--cherrie-font-sans); }
 .cherrie-select__sheet-list:focus-visible .cherrie-select__option[data-highlighted] { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }

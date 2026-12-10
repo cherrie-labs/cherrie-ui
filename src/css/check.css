@@ -43,10 +43,10 @@
 .cherrie-check__desc { font: var(--cherrie-type-body-sm); color: var(--cherrie-text-3); }
 .cherrie-choice-group { border: 0; margin: 0; padding: 0; display: grid; gap: var(--cherrie-space-8); min-width: 0; }
 .cherrie-choice-group > legend { padding: 0; margin-bottom: var(--cherrie-space-8); font: var(--cherrie-type-label); color: var(--cherrie-text); }
-/* 손가락 화면(pointer: coarse)과 좁은 폭(600px 미만): 묶음(cherrie-choice-group) 안 선택지 한 줄의 누름 높이를 44px 로 둔다.
+/* 손가락 화면(pointer: coarse)과 좁은 폭(640px 미만): 묶음(cherrie-choice-group) 안 선택지 한 줄의 누름 높이를 44px 로 둔다.
    한 줄 글자(24px) 위아래에 space-10 을 두고, 행끼리는 붙인다(gap 0). 글자 줄 사이는 44px 이 되고, 설명이 붙은 항목은 그만큼 늘어난다.
    데스크톱의 32px 간격 그대로면 손가락으로 옆 항목을 잘못 누르기 쉽다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-choice-group { row-gap: 0; }
   .cherrie-choice-group > :is(.cherrie-check, .cherrie-radio) { padding-block: var(--cherrie-space-10); }
   .cherrie-choice-group > legend { margin-bottom: 0; }

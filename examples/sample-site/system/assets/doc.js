@@ -1,6 +1,6 @@
 /* 안내 쪽(시작하기·기초·패턴·문구·변경 기록·고치는 법)이 함께 쓰는 그리기 조각.
    build.py(guides.py)가 마크다운을 블록 목록으로 바꿔 data.js 의 guides 에 둔다. 여기서는 그 블록을 Armatura 부품 마크업으로 그린다.
-     글 덩어리 → Prose(cherrie-prose) · 코드 → CodeBlock(머리줄 복사) · 표 → Table(600px 미만 감싸개 폭에서 쌓기) · 짝 표 → DoDont
+     글 덩어리 → Prose(cherrie-prose) · 코드 → CodeBlock(머리줄 복사) · 표 → Table(640px 미만 감싸개 폭에서 쌓기) · 짝 표 → DoDont
      이름 복사 → CopyButton · 쪽 머리 → PageHeader(cherrie-page-header) · 절 → Section(구분선 절)
    글 속 `부품이름` 은 그 부품 상세로, `patterns.md` 같은 저장소 문서는 이 사이트의 쪽으로 잇는다.
    스크립트 순서: data.js → app.js → doc.js → bundle.js */
@@ -86,7 +86,7 @@
     return `<figure class="cherrie-code-block cherrie-code-block--wrap" data-cherrie="code-block"${lang ? ` data-lang="${esc(lang)}"` : ""}${file ? ` data-file="${esc(file)}"` : ""}${label ? ` data-lang-label="${esc(label)}"` : ""}><pre><code>${esc(text)}</code></pre></figure>`;
   }
 
-  /* 표: 첫 칸은 600px 미만 감싸개 폭에서 1행 제목, 나머지는 2행 이하 meta 로 쌓인다.
+  /* 표: 첫 칸은 640px 미만 감싸개 폭에서 1행 제목, 나머지는 2행 이하 meta 로 쌓인다.
      opts.primary: 남는 폭을 가질 열 번호(열 머리에 cherrie-table__primary). 표 하나에 한 열이고, 다른 열은 내용 폭이다.
      opts.nowrap(i): 그 열 칸을 꺾지 않는다(cherrie-table__nowrap). 띄어쓰기가 있는 짧은 값(글자 스타일 값 등) 열에 단다.
      행이 { detail, id } 이면 펼침 상세 행(tr.cherrie-table__detail, 처음에는 hidden)이다. 펼침 단추(cherrie-table__expand)는 소비자가 칸에 둔다 */

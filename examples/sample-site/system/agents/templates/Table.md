@@ -27,7 +27,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Templat
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 템플릿이 쓰는 CSS 파일 37개(토큰 포함)와 스크립트 18개 · 아이콘 20개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 39.2KB · JS 약 51.0KB다(전체 압축판은 CSS 42.0KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 템플릿이 쓰는 CSS 파일 37개(토큰 포함)와 스크립트 18개 · 아이콘 20개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 39.3KB · JS 약 51.0KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/app-shell.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/badge.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/bottom-sheet.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/calendar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chart.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/check.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/code-block.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/context-menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/datatable.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/diagram.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/empty.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/filter-bar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/listbox.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mermaid.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mobile-nav.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/multi-select.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/page.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/pagination.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/select.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/sidebar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/skeleton.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/spinner.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tabs.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tag.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/toast.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -85,7 +85,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Templat
 - 열 메뉴(`data-dt-columns`)의 항목을 끄면 그 열이 머리와 칸에서 함께 숨는다. 상품·상태·재고는 끌 수 없게 메뉴에 넣지 않는다.
 - 일괄 동작은 `cherrie-datatable:bulk`의 `{ action, keys }`로 받는다. 이 견본은 토스트로 결과를 알리고 고른 것을 비운다.
 - 쪽 머리의 「내보내기」는 지금 거른 행(창고 · 상태 칩 · 찾기)을 내보낸다. 토스트의 건수는 표와 같은 기준으로 센다. 거르지 않았으면 「전체 N행」, 걸렀으면 「거른 N행」이다.
-- 600px 미만 「고르기」 단추가 `data-narrow-select`로 선택 칸을 꺼낸다. 「고르기 해제」는 고른 것을 비우고 고르기도 끈다.
+- 640px 미만 「고르기」 단추가 `data-narrow-select`로 선택 칸을 꺼낸다. 「고르기 해제」는 고른 것을 비우고 고르기도 끈다.
 
 ## 바꿔 쓸 때 지킬 것
 
@@ -111,10 +111,10 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 
 - 사이트 밀도는 `compact`다(`<html data-density="compact">`). 표 행 33px, 도구 줄 컨트롤 32px다. 표에 `cherrie-table--compact`를 따로 달지 않는다.
 - 768~1023px: 사이드바가 아이콘 막대(64px)가 된다. 768px 미만: 사이드바가 서랍으로 들어간다.
-- 표 감싸개가 600px 이상인데 표가 한 줄에 다 들지 않으면(700px 화면) 덜 중요한 열부터 숨긴다: 안전 재고 → 단가 → 분류. 열 메뉴와 같은 길(메뉴 항목의 `aria-checked` + `cherrie-menu:select`)로 숨기므로 열 메뉴에 꺼져 보이고, 사람이 다시 켤 수 있다. 감싸개가 숨길 때의 표 폭만큼 넓어지면 거꾸로 되살린다. 사람이 열 메뉴로 고른 열은 그 뒤로 건드리지 않는다. 핵심 열(상품·상태·재고)을 가로 스크롤 뒤에 숨기지 않는다.
-- 도구 줄이 한 줄에 다 들지 않는 폭(막대 600~859px)에서는 찾기 칸이 첫 줄을 다 쓰고, 거르기 묶음과 동작 묶음이 둘째 줄 양 끝에 선다. 동작 묶음만 둘째 줄 오른쪽에 내려가 왼쪽이 비지 않게 한다.
-- 표 감싸개가 600px 미만이면 행을 목록 모양으로 쌓는다. 1행은 상품 이름과 상태·재고(`data-narrow="end"`), 2행은 분류·창고·최근 입고(`meta`)다. 안전 재고·단가는 숨는다(`hide`).
-- 600px 미만에서는 열 메뉴와 행 높이 탭을 숨긴다. 쌓인 표에는 열 머리와 행 높이가 없다. 찾기 칸 자리표시는 「상품 찾기」로 줄인다.
+- 표 감싸개가 640px 이상인데 표가 한 줄에 다 들지 않으면(720px 화면. 700px 화면은 감싸개가 634px라 아래처럼 쌓인다) 덜 중요한 열부터 숨긴다: 안전 재고 → 단가 → 분류. 열 메뉴와 같은 길(메뉴 항목의 `aria-checked` + `cherrie-menu:select`)로 숨기므로 열 메뉴에 꺼져 보이고, 사람이 다시 켤 수 있다. 감싸개가 숨길 때의 표 폭만큼 넓어지면 거꾸로 되살린다. 사람이 열 메뉴로 고른 열은 그 뒤로 건드리지 않는다. 핵심 열(상품·상태·재고)을 가로 스크롤 뒤에 숨기지 않는다.
+- 도구 줄이 한 줄에 다 들지 않는 폭(막대 640~859px)에서는 찾기 칸이 첫 줄을 다 쓰고, 거르기 묶음과 동작 묶음이 둘째 줄 양 끝에 선다. 동작 묶음만 둘째 줄 오른쪽에 내려가 왼쪽이 비지 않게 한다.
+- 표 감싸개가 640px 미만이면 행을 목록 모양으로 쌓는다. 1행은 상품 이름과 상태·재고(`data-narrow="end"`), 2행은 분류·창고·최근 입고(`meta`)다. 안전 재고·단가는 숨는다(`hide`).
+- 640px 미만에서는 열 메뉴와 행 높이 탭을 숨긴다. 쌓인 표에는 열 머리와 행 높이가 없다. 찾기 칸 자리표시는 「상품 찾기」로 줄인다.
 - 「고르기」로 선택 칸이 나오면 행의 1행 제목과 2행(분류 · 창고 · 날짜)이 선택 칸 뒤 같은 선에서 시작한다(`DataTable`).
 
 ## 접근성
@@ -267,14 +267,14 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
   .pv-device { height: calc(100vh - 2 * var(--cherrie-space-16)); min-height: 560px; border: 1px solid var(--cherrie-border-strong); border-radius: var(--cherrie-radius-lg); overflow: hidden; }
   /* 거르기 막대가 도구 줄 한 줄을 다 쓴다(동작 묶음이 오른쪽 끝에 붙게) */
   .pv-bar { flex: 1 1 100%; min-width: 0; }
-  /* 막대가 한 줄에 다 들지 않는 폭(600~859px)에서는 검색 칸이 첫 줄을 다 쓰고, 거르기 묶음과 동작 묶음이 둘째 줄 양 끝에 선다.
+  /* 막대가 한 줄에 다 들지 않는 폭(640~859px)에서는 검색 칸이 첫 줄을 다 쓰고, 거르기 묶음과 동작 묶음이 둘째 줄 양 끝에 선다.
      그냥 두면 동작 묶음만 둘째 줄 오른쪽에 내려가 왼쪽이 빈다 */
-  @container cherrie-filter-bar (min-width: 600px) and (max-width: 859.98px) {
+  @container cherrie-filter-bar (min-width: 640px) and (max-width: 859.98px) {
     .pv-bar > .cherrie-filter-bar__search { flex: 1 1 100%; }
   }
-  /* 「고르기」는 선택 칸을 숨기는 쌓인 표(600px 미만)에서만 쓴다. 쌓인 표에는 열 머리와 행 높이가 없어 열 메뉴·행 높이 탭을 숨긴다 */
+  /* 「고르기」는 선택 칸을 숨기는 쌓인 표(640px 미만)에서만 쓴다. 쌓인 표에는 열 머리와 행 높이가 없어 열 메뉴·행 높이 탭을 숨긴다 */
   .pv-pick { display: none; }
-  @media (max-width: 599.98px) {
+  @media (max-width: 639.98px) {
     .pv-pick { display: inline-flex; }
     .pv-rows, .pv-cols { display: none; }
   }
@@ -498,7 +498,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
   whSelect.addEventListener("change", load);
   load();
 
-  /* 표가 한 줄에 다 들지 않는 폭(쌓이지 않는 600px 이상)에서는 덜 중요한 열부터 숨긴다: 안전 재고 → 단가 → 분류.
+  /* 표가 한 줄에 다 들지 않는 폭(쌓이지 않는 640px 이상)에서는 덜 중요한 열부터 숨긴다: 안전 재고 → 단가 → 분류.
      열 메뉴와 같은 길(메뉴 항목의 aria-checked + cherrie-menu:select)로 숨겨, 열 메뉴에서 숨은 열이 꺼져 보이고 다시 켤 수 있다.
      숨길 때의 표 폭(need)을 적어 두고, 감싸개가 그 폭만큼 넓어지면 거꾸로 되살린다. 사람이 열 메뉴로 고른 열은 그 뒤로 건드리지 않는다 */
   const wrap = table.querySelector(".cherrie-table-wrap");
@@ -539,15 +539,15 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
   new ResizeObserver(() => { cancelAnimationFrame(fitFrame); fitFrame = requestAnimationFrame(fit); }).observe(wrap);
   fit();
 
-  /* 600px 미만: 검색 자리표시를 칸에 드는 「상품 찾기」로 줄인다 */
-  const narrow = matchMedia("(max-width: 599.98px)");
+  /* 640px 미만: 검색 자리표시를 칸에 드는 「상품 찾기」로 줄인다 */
+  const narrow = matchMedia("(max-width: 639.98px)");
   const search = table.querySelector('input[data-dt="search"]');
   const wideHint = search.placeholder;
   function fitHint() { search.placeholder = narrow.matches ? search.dataset.placeholderNarrow : wideHint; }
   fitHint();
   narrow.addEventListener("change", fitHint);
 
-  /* 쌓인 표(600px 미만)는 선택 칸을 숨긴다. 「고르기」가 data-narrow-select 로 선택 칸을 꺼낸다 */
+  /* 쌓인 표(640px 미만)는 선택 칸을 숨긴다. 「고르기」가 data-narrow-select 로 선택 칸을 꺼낸다 */
   const pickBtn = document.getElementById("tb-pick");
   const clearBtn = table.querySelector('[data-dt="clear"]');
   function setPick(on) {

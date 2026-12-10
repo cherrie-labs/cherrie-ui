@@ -21,7 +21,7 @@ App.boot((data, view) => {
     { key: "name", label: "이름 순", fn(a, b) { return a.name.localeCompare(b.name, "ko"); } }
   ];
 
-  /* 설명: 넓은 화면은 남은 시간과 예시 데이터 안내까지, 600px 미만은 두 줄 안의 짧은 문장만 보인다(app.css) */
+  /* 설명: 넓은 화면은 남은 시간과 예시 데이터 안내까지, 640px 미만은 두 줄 안의 짧은 문장만 보인다(app.css) */
   const head = `<div class="cherrie-heading-group" data-audit-skip="같은 관계의 다른 단계: 767px 이하에서는 상단 막대 밑에 분류 줄(45px)이 한 줄 더 붙어, 막대 아래가 분류 줄 아래다"><h1 class="cherrie-heading cherrie-heading--1">손으로 빚은 그릇과 잔</h1><p class="cherrie-heading__desc"><span class="app-desc-wide">${esc(App.shipNote(data))} 상품 금액이 ${won(data.shipping.freeFrom)} 이상이면 배송비가 없습니다. 상점과 상품은 Armatura 샘플을 위한 예시 데이터입니다.</span><span class="app-desc-narrow">${esc(App.shipNote(data).replace(/ [^.]*남았습니다\.$/, ""))} ${won(data.shipping.freeFrom)} 이상이면 배송비가 없습니다.</span></p></div>`;
 
   if (!data.products.length) {
@@ -41,7 +41,7 @@ App.boot((data, view) => {
 
   /* 도구 줄(FilterBar) 한 줄: 왼쪽 「상품 N개」, 오른쪽 「가격」 팝오버 단추·「품절 빼기」·정렬. 모두 control-sm(32px)이다.
      분류는 상단 메뉴(좁은 폭은 분류 줄)가 맡으므로 칩 줄을 두지 않는다. 가격 슬라이더는 팝오버 안에 둔다.
-     가격·재고 묶음은 data-narrow="sheet" 라 바가 600px 보다 좁으면 「필터 N」 시트로 접힌다. 정렬은 접지 않는다.
+     가격·재고 묶음은 data-narrow="sheet" 라 바가 640px 보다 좁으면 「필터 N」 시트로 접힌다. 정렬은 접지 않는다.
      N 은 처음 값과 다른 거르기 수라서, 가격·재고는 거르지 않는 값(맨 끝·체크 안 함)을 처음 값으로 그리고 지금 상태는 아래에서 넣는다 */
   const CARET = '<i class="cherrie-icon" data-icon="caret-down" aria-hidden="true"></i>';
   const priceGroup = `<div class="cherrie-popover-anchor"><button type="button" class="cherrie-btn cherrie-btn--secondary app-price-btn" data-cherrie="popover" aria-controls="price-pop"><span id="price-label">가격</span>${CARET}</button><div class="cherrie-popover" id="price-pop" aria-labelledby="price-pop-t"><h2 class="cherrie-popover__title" id="price-pop-t">가격 상한</h2><div class="cherrie-popover__body"><div class="cherrie-slider app-price-slider" data-cherrie="slider" data-unit="원" data-format="comma"><div class="cherrie-slider__head"><label class="cherrie-slider__label" for="price">이 값 이하</label><output class="cherrie-slider__value" for="price" aria-live="polite">${F.number(PMAX)}원</output></div><input class="cherrie-slider__input" id="price" type="range" min="${PMIN}" max="${PMAX}" step="${PSTEP}" value="${PMAX}"><div class="cherrie-slider__scale"><span>${F.number(PMIN)}원</span><span>${F.number(PMAX)}원</span></div></div></div></div></div>`;
@@ -55,7 +55,7 @@ App.boot((data, view) => {
 
   /* 상품 카드(Card --product): 테두리 없이 사진이 폭 전체를 쓰는 정사각, 아래에 이름·설명·가격이 한 줄씩 온다.
      사진 위 배지는 왼쪽 위 하나다(App.photoBadge). 배지 줄을 사진 아래에 두면 배지가 있는 카드만 제목이 내려가 같은 줄 카드끼리 제목 기준선이 어긋난다.
-     설명은 첫 문장만 두고, 넘치면 부품이 한 줄 말줄임표로 줄인다. 600px 미만에서는 설명을 숨긴다(app.css).
+     설명은 첫 문장만 두고, 넘치면 부품이 한 줄 말줄임표로 줄인다. 640px 미만에서는 설명을 숨긴다(app.css).
      모든 옵션이 품절인 상품은 가격을 흐린 글자로 내린다 */
   function card(p) {
     const badge = App.photoBadge(p);

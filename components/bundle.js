@@ -4649,7 +4649,7 @@ window.Cherrie = Cherrie;
 /* DataTable — 정렬·검색·선택·쪽 나눔·열 보이기를 얹은 데이터 표.
    <div class="cherrie-datatable" data-cherrie="datatable" [data-mode="server"] [data-size="20"] [data-total="1284"]
         [data-narrow-layout="stack|scroll"] [data-narrow-select]>
-   좁은 폭(600px 미만): 기본(stack)은 행을 2~3줄 목록 모양으로 쌓는다. 열 머리 th[data-narrow] 로 칸 자리를 고른다
+   좁은 폭(640px 미만): 기본(stack)은 행을 2~3줄 목록 모양으로 쌓는다. 열 머리 th[data-narrow] 로 칸 자리를 고른다
    (title · end · meta · hide). scroll 은 이전처럼 표를 가로로 민다. */
 (() => {
   const CHEV_L = '<i class="cherrie-icon" data-icon="caret-left"></i>';
@@ -4658,7 +4658,7 @@ window.Cherrie = Cherrie;
   const INBOX = '<i class="cherrie-icon" data-icon="tray"></i>';
   const INTERACTIVE = "a,button,input,select,textarea,label,summary,[role=menuitem],[role=menuitemcheckbox],[role=menuitemradio],.cherrie-menu-anchor";
   /* 행 높이 탭(data-rows): single(한 줄) · default(기본) · comfortable(넉넉). 기본은 변형 없이 사이트 밀도를 따른다.
-     single 은 compact 세로 값(cherrie-table--compact)에 보조 줄 숨김(cherrie-table--single, 화면에서만 숨기고 600px 미만 쌓기에서는 보인다)을 더한다.
+     single 은 compact 세로 값(cherrie-table--compact)에 보조 줄 숨김(cherrie-table--single, 화면에서만 숨기고 640px 미만 쌓기에서는 보인다)을 더한다.
      숨긴 보조 줄 글은 그 칸의 title 로도 옮긴다 */
   const ROW_HEIGHT = { single: ["cherrie-table--compact", "cherrie-table--single"], comfortable: ["cherrie-table--comfortable"] };
   /* 2026-12-07 전의 탭 속성 data-density 와 값 compact 도 읽는다. 지우는 날은 CHANGELOG.md 「복사해 간 제품이 고칠 것」에 적는다.
@@ -8346,7 +8346,7 @@ window.Cherrie = Cherrie;
 /* ── filter-bar.js ── */
 /* FilterBar — 좁은 폭에서 거르기 묶음을 「필터 N」 단추 뒤 BottomSheet 로 접는다.
    마크업: <div class="cherrie-filter-bar" data-cherrie="filter-bar" [data-sheet="시트 id"]> … <div class="cherrie-filter-bar__group" data-narrow="sheet"> … </div> … </div>
-   단추(.cherrie-filter-bar__sheet-toggle)가 없으면 스크립트가 검색 칸 뒤에 만든다. 단추는 CSS 가 바 600px 미만에서만 보인다.
+   단추(.cherrie-filter-bar__sheet-toggle)가 없으면 스크립트가 검색 칸 뒤에 만든다. 단추는 CSS 가 바 640px 미만에서만 보인다.
    단추를 누르면 data-narrow="sheet" 묶음 노드를 시트 본문으로 옮기고, 시트가 닫히면 원래 자리로 되돌린다.
    노드를 옮기므로 묶음 안의 요소에 붙은 이벤트와 상태가 그대로 남는다. 바깥 조상에 위임한 이벤트는 시트 안에서 받지 못한다. */
 (() => {
@@ -10664,7 +10664,7 @@ window.Cherrie = Cherrie;
     }
     // 쪽이 하나뿐이면 넘길 곳이 없으니 숨긴다(건수 요약이 있는 compact 형은 요약을 위해 남긴다)
     el.hidden = !compact && st.total <= 1;
-    // 쪽이 하나뿐인 compact 형: 600px 미만에서는 넘길 곳 없는 「이전 · 1 / 1 · 다음」 대신 건수 글자를 남긴다(CSS)
+    // 쪽이 하나뿐인 compact 형: 640px 미만에서는 넘길 곳 없는 「이전 · 1 / 1 · 다음」 대신 건수 글자를 남긴다(CSS)
     el.toggleAttribute("data-single", compact && st.total <= 1);
     if (focusKey) {
       const target = el.querySelector(`[data-pg="${focusKey}"]:not(:disabled)`) || el.querySelector('[aria-current="page"]') || el.querySelector("button:not(:disabled)");
@@ -10978,13 +10978,13 @@ window.Cherrie = Cherrie;
 /* Select — 기본 <select class="cherrie-select"> 를 Armatura 목록 팝업으로 연다.
    원본 select 는 값·폼 제출·required·disabled·change 이벤트의 원천으로 남는다. 스크립트는 같은 자리에
    같은 모양의 트리거 단추(role=combobox)와 목록(role=listbox)을 만들고, 원본은 보이지 않게 덮어 둔다.
-   목록은 Menu 와 같은 면(cherrie-menu)이고 최상위 층(popover)에 뜬다. 600px 미만 손가락 화면에서는 같은 목록을 바닥 시트로 연다.
+   목록은 Menu 와 같은 면(cherrie-menu)이고 최상위 층(popover)에 뜬다. 640px 미만 손가락 화면에서는 같은 목록을 바닥 시트로 연다.
    스크립트가 없으면 원본 select 가 그대로 OS 목록을 연다.
    data-cherrie 를 달 필요가 없다: select.cherrie-select 마다 한 번 붙는다(여럿 고르기·size 목록은 붙지 않는다). */
 (() => {
   let seq = 0;
   const inst = new WeakMap();
-  const PHONE = "(max-width: 599.98px) and (pointer: coarse)";
+  const PHONE = "(max-width: 639.98px) and (pointer: coarse)";
   const MIRROR = ["disabled", "required", "aria-invalid", "aria-describedby", "aria-label", "aria-labelledby", "class"];
   /* 원본 안의 option·optgroup 속성 중 목록과 트리거 글자를 바꾸는 것. 속성 감시(attributeFilter)는 원본과 자식 모두에 걸린다 */
   const OPTION_ATTRS = ["selected", "label", "hidden", "value"];

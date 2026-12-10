@@ -8,7 +8,7 @@
   body { margin: 0; background: var(--cherrie-bg); }
   /* 배치만: 사진 격자는 칸 최소 폭으로 열 수를 정한다(1440 다섯 열, 1200 네 열, 700·390 두 열). 칸이 쪽 끝선까지 채운다 */
   .pv-photos { --_min: 220px; margin: 0; padding: 0; list-style: none; }
-  @media (max-width: 599.98px) { .pv-photos { --_min: 150px; } }
+  @media (max-width: 639.98px) { .pv-photos { --_min: 150px; } }
   /* 크게 보기: 사진 전체가 보이게 잘라 내지 않는다(AspectRatio 「해야 할 것」의 contain) */
   .pv-view img { object-fit: contain; }
   /* 크게 보기 높이: 화면이 낮으면 사진 칸이 줄어 머리(제목·닫기)와 바닥 단추가 함께 보인다.
@@ -66,7 +66,7 @@
   </div>
 </main>
 
-<!-- 크게 보기: 대화상자(Dialog --lg). 480px 이하에서는 아래에서 올라오는 시트가 된다 -->
+<!-- 크게 보기: 대화상자(Dialog --lg). 480px 미만에서는 아래에서 올라오는 시트가 된다 -->
 <dialog class="cherrie-overlay cherrie-overlay--sheet" id="gl-viewer" data-cherrie="dialog" aria-labelledby="gl-v-title">
   <div class="cherrie-dialog cherrie-dialog--lg">
     <div class="cherrie-dialog__head">

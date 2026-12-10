@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add DataTab
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 22개(토큰 포함)와 스크립트 7개 · 아이콘 11개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 23.6KB · JS 약 20.3KB다(전체 압축판은 CSS 42.0KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 22개(토큰 포함)와 스크립트 7개 · 아이콘 11개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 23.6KB · JS 약 20.3KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/badge.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/bottom-sheet.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/check.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/context-menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/datatable.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/empty.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mobile-nav.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/pagination.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/select.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/skeleton.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tabs.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tag.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -169,7 +169,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add DataTab
 
 - 행은 `tr[data-key]`, 열 칸은 `data-col`. 정렬값은 `data-value`(없으면 글자)이고, 열 머리의 `data-type`(`text`·`number`·`date`)으로 비교 방식을 정한다. 숫자·날짜는 숫자로, 글자는 `localeCompare('ko')`로 비교한다.
 - 열 폭: 숫자·날짜 열(`data-type="number"`·`"date"`) 칸에는 스크립트가 `cherrie-table__nowrap`을 달아 「12-07 / 20:56」처럼 감기지 않고 내용 폭이다(`Table` 「남는 폭을 가질 열은 하나다」). 글 열이 둘 이상이면 이름 열 머리에 `cherrie-table__primary`를 달고, 역할처럼 띄어쓰기가 있는 짧은 값(「보기 전용」) 칸에는 `cherrie-table__nowrap`을 단다. 남는 폭을 가질 열이 있는 표는 거르기·탭으로 행이 바뀌어도 짧은 열이 한 번 넓어진 폭 아래로 줄지 않는다(창 폭이 바뀌면 다시 잰다). 펼친 하위 표의 첫 칸 글자는 부모 이름 칸의 글자(썸네일 뒤)에 맞춘다.
-- 열 보이기 메뉴 항목은 `role="menuitemcheckbox"`와 `data-value="<열 이름>"`이다. 행 높이는 `cherrie-tabs--segmented` 탭에 `data-rows`를 단다. 값은 `single`·`default`·`comfortable`이고, 라벨은 「한 줄 · 기본 · 넉넉」이다. 세 탭은 사이트 밀도와 상관없이 모두 둔다. `single`은 표에 `cherrie-table--compact`(행 33px)와 `cherrie-table--single`을 건다. `cherrie-table--single`은 보조 줄(`cherrie-table__sub`)을 화면에서만 숨겨 모든 행을 한 줄로 만든다. 화면 낭독기는 보조 줄을 그대로 읽는다. 스크립트는 숨긴 글을 그 칸의 `title`로도 옮긴다. 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다(손가락 화면에는 `title`을 볼 방법이 없다). 다른 탭으로 돌아오면 원래 `title`로 되돌린다. 보조 줄의 내용은 행을 열면 나오는 상세에도 둔다. `comfortable`은 `cherrie-table--comfortable`을 건다. `default`는 변형 없이 사이트 밀도를 따른다. 600px 미만에서 표가 카드처럼 쌓이면 세 값 모두 행 높이가 같다. 2026-12-07 전에 쓰던 `data-density`(값 `compact`·`default`·`comfortable`)도 당분간 읽는다. 스크립트가 시작할 때 이 속성을 `data-rows`로 바꿔 쓰고 지운다. 값 `compact`는 `single`로 바꾼다. 탭 단추에 `data-density`가 남으면 밀도 선택자(`[data-density]`)가 그 단추에 걸리므로, 마크업도 `data-rows`로 고친다. 모르는 값을 적으면 콘솔에 경고를 남긴다.
+- 열 보이기 메뉴 항목은 `role="menuitemcheckbox"`와 `data-value="<열 이름>"`이다. 행 높이는 `cherrie-tabs--segmented` 탭에 `data-rows`를 단다. 값은 `single`·`default`·`comfortable`이고, 라벨은 「한 줄 · 기본 · 넉넉」이다. 세 탭은 사이트 밀도와 상관없이 모두 둔다. `single`은 표에 `cherrie-table--compact`(행 33px)와 `cherrie-table--single`을 건다. `cherrie-table--single`은 보조 줄(`cherrie-table__sub`)을 화면에서만 숨겨 모든 행을 한 줄로 만든다. 화면 낭독기는 보조 줄을 그대로 읽는다. 스크립트는 숨긴 글을 그 칸의 `title`로도 옮긴다. 640px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다(손가락 화면에는 `title`을 볼 방법이 없다). 다른 탭으로 돌아오면 원래 `title`로 되돌린다. 보조 줄의 내용은 행을 열면 나오는 상세에도 둔다. `comfortable`은 `cherrie-table--comfortable`을 건다. `default`는 변형 없이 사이트 밀도를 따른다. 640px 미만에서 표가 카드처럼 쌓이면 세 값 모두 행 높이가 같다. 2026-12-07 전에 쓰던 `data-density`(값 `compact`·`default`·`comfortable`)도 당분간 읽는다. 스크립트가 시작할 때 이 속성을 `data-rows`로 바꿔 쓰고 지운다. 값 `compact`는 `single`로 바꾼다. 탭 단추에 `data-density`가 남으면 밀도 선택자(`[data-density]`)가 그 단추에 걸리므로, 마크업도 `data-rows`로 고친다. 모르는 값을 적으면 콘솔에 경고를 남긴다.
 - 펼침 행은 `tr.cherrie-table__detail[data-detail-for="<key>"]`, 열 수 있는 행은 `data-href`나 `data-open`(또는 감싸개에 `data-row-open`)이다.
 
 ## 예시 묶음
@@ -572,7 +572,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add DataTab
 
 ### 밀도 세 단계
 
-표 행이 밀도를 따른다(33 · 45 · 55px). 도구 막대의 찾기 칸·거르기 칩·행 높이 탭·단추는 크기 변형 없이도 세 밀도 모두 32px이고, 손가락 화면·600px 미만에서 44px다. 도구 막대 밖의 분할 선택(cherrie-segmented)은 control-h(32 · 40 · 40)를 따른다. 「한 줄 · 기본 · 넉넉」 탭은 그 탭이 든 표 하나만 바꾼다
+표 행이 밀도를 따른다(33 · 45 · 55px). 도구 막대의 찾기 칸·거르기 칩·행 높이 탭·단추는 크기 변형 없이도 세 밀도 모두 32px이고, 손가락 화면·640px 미만에서 44px다. 도구 막대 밖의 분할 선택(cherrie-segmented)은 control-h(32 · 40 · 40)를 따른다. 「한 줄 · 기본 · 넉넉」 탭은 그 탭이 든 표 하나만 바꾼다
 
 ```html
 <div class="cherrie-stack cherrie-stack--32">
@@ -900,7 +900,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add DataTab
 
 ## 좁은 폭
 
-표 감싸개(`cherrie-table-wrap`) 폭이 600px보다 좁으면 행을 2~3줄 목록 모양으로 쌓는다(기본 `data-narrow-layout="stack"`). 스크립트가 표에 `cherrie-table--stack`, 감싸개에 `cherrie-table-wrap--stack`을 달고, 모양은 `Table`의 쌓기 규칙이 그린다. 390px 휴대폰에서는 1행에 이름과 (`data-narrow="end"`를 단) 상태·금액, 2행에 나머지 값이 「 · 」로 이어진다. 가로 스크롤과 고정 열은 이 폭에서 꺼진다.
+표 감싸개(`cherrie-table-wrap`) 폭이 640px보다 좁으면 행을 2~3줄 목록 모양으로 쌓는다(기본 `data-narrow-layout="stack"`). 스크립트가 표에 `cherrie-table--stack`, 감싸개에 `cherrie-table-wrap--stack`을 달고, 모양은 `Table`의 쌓기 규칙이 그린다. 390px 휴대폰에서는 1행에 이름과 (`data-narrow="end"`를 단) 상태·금액, 2행에 나머지 값이 「 · 」로 이어진다. 가로 스크롤과 고정 열은 이 폭에서 꺼진다.
 
 열마다 자리는 열 머리 `th[data-narrow]`로 고른다. 스크립트가 같은 열의 칸(`td`)에 값을 옮겨 단다. 칸에 직접 단 `data-narrow`가 머리 값보다 먼저다.
 
@@ -927,7 +927,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add DataTab
 - 펼친 상세 행 안의 하위 표(`tr.cherrie-table__detail > td > .cherrie-table`)는 부모 표의 열 폭을 쓴다. 하위 표의 열을 부모의 보이는 열에 끝에서부터 하나씩 맞추고, 남은 앞쪽 부모 열은 하위 표 첫 열로 합친다. 첫 칸 글자는 부모 이름 열 시작선만큼 들여 쓴다. 부모 열 폭이 바뀌면(창 크기, 열 숨김) 다시 맞춘다.
 - `aria-sort`가 달린 머리에 정렬 단추가 없으면 스크립트가 `cherrie-table__sort` 단추와 위·아래 화살표를 만든다. 정렬 중인 머리는 화살표 하나가 늘 보이고 글자 굵기는 다른 머리와 같다.
 - 바닥 줄은 「건수 요약」과 「쪽당 개수 + 쪽 넘김」 두 덩어리다. 바닥 줄이 560px보다 좁으면 쪽당 개수를 숨기고, 쪽 넘김은 쪽 번호 목록 대신 「3 / 60」 위치와 이전·다음만 한 줄로 보인다.
-- 쪽이 하나뿐이면 쪽 넘김을 숨긴다(`hidden`). 건수 요약은 남는다. 600px 미만 화면에서도 이때는 건수 글자가 보인다.
+- 쪽이 하나뿐이면 쪽 넘김을 숨긴다(`hidden`). 건수 요약은 남는다. 640px 미만 화면에서도 이때는 건수 글자가 보인다.
 
 ## 접근성
 
@@ -965,8 +965,8 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add DataTab
 
 ## 도구 줄
 
-- 도구 줄(`__toolbar`) 안의 입력·선택 상자·단추·분할 단추는 모두 `control-sm`(32px)이다. 손가락 화면과 600px 미만 화면에서는 도구 줄·일괄 동작 줄·바닥 줄의 컨트롤이 모두 44px다.
-- 600px 미만 화면의 바닥 줄은 건수 글자(`__range`)를 빼고 「이전 · 1 / 7 · 다음」만 가운데 둔다.
+- 도구 줄(`__toolbar`) 안의 입력·선택 상자·단추·분할 단추는 모두 `control-sm`(32px)이다. 손가락 화면과 640px 미만 화면에서는 도구 줄·일괄 동작 줄·바닥 줄의 컨트롤이 모두 44px다.
+- 640px 미만 화면의 바닥 줄은 건수 글자(`__range`)를 빼고 「이전 · 1 / 7 · 다음」만 가운데 둔다.
 
 ## 관련
 

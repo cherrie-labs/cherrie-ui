@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Segment
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 5개(토큰 포함)와 스크립트 3개 · 아이콘 8개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 7.1KB · JS 약 7.2KB다(전체 압축판은 CSS 42.0KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 5개(토큰 포함)와 스크립트 3개 · 아이콘 8개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 7.1KB · JS 약 7.2KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -344,7 +344,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Segment
 
 - 칸은 글자 폭 + 같은 좌우 여백이다. 같은 폭이 필요하면 `--block`(칸 폭이 같고 전체 폭)을 쓴다.
 - 칸이 넘치면 마지막 칸 뒤에 여백이 생기고, 더 있는 쪽 끝이 24px 흐려진다(`data-overflow-start`·`data-overflow-end`, 코어 스크립트가 잰다). 고른 칸은 스크립트가 보이는 자리로 스크롤한다.
-- 600px 미만에서 쪽 안 거르기(`cherrie-stack` 바로 안)가 넘치거나, 바로 다음 형제가 목록·표(`cherrie-datatable`·`cherrie-table-wrap`·`cherrie-list`·`cherrie-row-list`)이면 화면 끝까지 밀린 띠가 된다. 목록 바로 위라면 칸이 넘치지 않아도 띠다. 조건은 바로 다음 형제일 때만이다 — 합계 글처럼 다른 요소가 사이에 있으면 상자로 남으므로, 그런 글은 분할 선택 위에 둔다.
+- 640px 미만에서 쪽 안 거르기(`cherrie-stack` 바로 안)가 넘치거나, 바로 다음 형제가 목록·표(`cherrie-datatable`·`cherrie-table-wrap`·`cherrie-list`·`cherrie-row-list`)이면 화면 끝까지 밀린 띠가 된다. 목록 바로 위라면 칸이 넘치지 않아도 띠다. 조건은 바로 다음 형제일 때만이다 — 합계 글처럼 다른 요소가 사이에 있으면 상자로 남으므로, 그런 글은 분할 선택 위에 둔다.
 - 띠는 쪽 여백(`--cherrie-page-gutter`)만큼 음수 여백을 쓴다. 안쪽 시작 여백은 쪽 여백에서 칸 좌우 여백(`--_pad-x`, 기본 12px, `--sm` 8px)을 뺀 값이라, 칸 상자가 아니라 첫 칸 글자가 쪽 제목과 같은 선(16)에서 시작한다. 끝 여백은 흐림만큼(24px) 둔다. 띠가 된 줄은 좌우 테두리·모서리·위아래 선이 없다.
 - 칸 좌우 여백을 줄이려면 칸에 `padding-inline`을 주지 말고 분할 선택 요소에 `--_pad-x`를 둔다(예: `#groups { --_pad-x: 6px }`). 칸 padding을 직접 바꾸면 띠 시작 여백 계산과 어긋나 첫 칸 글자가 쪽 여백선에서 벗어난다.
 - 카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 자신이나 조상에 `data-bleed="off"`를 단 줄은 밀리지 않는다. 제목 줄·도구 줄에 놓인 작은 분할 선택(차트/표, 목록/보드)은 세로 쌓기 바로 안이 아니라 상자 그대로다.
@@ -352,7 +352,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Segment
 
 ### 좁은 폭·손가락 화면
 
-- 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서 틀 높이는 기본·`--sm`·도구 줄 안 모두 44px다. 넓은 화면에서는 기본 40px, `--sm`과 도구 줄 안은 32px다.
+- 손가락 화면(`pointer: coarse`)과 640px 미만 화면에서 틀 높이는 기본·`--sm`·도구 줄 안 모두 44px다. 넓은 화면에서는 기본 40px, `--sm`과 도구 줄 안은 32px다.
 - 누르는 칸은 97%(`scale-medium`)로 줄어든다. 움직임 줄이기 설정에서는 줄지 않고, 흰 알약도 미끄러지지 않고 바로 옮겨 간다.
 - 칸 글자의 hover 색은 마우스가 있는 화면에만 생긴다.
 - 고대비 모드(`forced-colors: active`)에서 고른 칸은 `SelectedItem` 윤곽, 포커스는 `Highlight` 윤곽이다.

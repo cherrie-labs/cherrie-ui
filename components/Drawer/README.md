@@ -25,7 +25,7 @@
 </dialog>
 ```
 
-- 변형: `cherrie-drawer--left`, `cherrie-drawer--bottom`. 폭은 `--_w`(기본 480px)로 바꾼다. 480px 이하에서는 전체 폭이다.
+- 변형: `cherrie-drawer--left`, `cherrie-drawer--bottom`. 폭은 `--_w`(기본 480px)로 바꾼다. 480px 미만에서는 전체 폭이다.
 - 부분: `__head`, `__title`, `__close`, `__body`(세로 스크롤), `__foot`.
 - 제목은 한 줄 말줄임이라 머리 높이가 늘 `--cherrie-bar`(56px)다. 상단 막대와 선이 어긋나지 않는다. 제목에 다 들어가지 않는 이름(긴 이슈 제목)은 몸 첫 줄에 전체를 다시 쓴다. 전체 글을 `title` 말풍선에만 두지 않는다.
 - 서랍도 `form`으로 감쌀 수 있다(`.cherrie-drawer > form`은 `display: contents`).
@@ -40,7 +40,7 @@
 - 열린 동안 뒤 화면 스크롤이 막힌다(CSS `html:has(dialog:modal)`).
 - 서랍 위에 서랍은 최대 3단이다. 아래 단은 흐려지고 브라우저가 비활성으로 두며, 위 단이 닫히면 돌아온다.
 - 명령형: `Cherrie.drawer.open(id)`, `Cherrie.drawer.close(id)`.
-- 손가락 화면(`pointer: coarse`)과 600px 미만 폭에서 닫기 단추(`cherrie-drawer__close`)는 보이는 크기(`control-sm`)를 그대로 두고 `::after`로 누름 범위만 44 × 44px 로 넓힌다(`Button` 아이콘 단추와 같은 방법).
+- 손가락 화면(`pointer: coarse`)과 640px 미만 폭에서 닫기 단추(`cherrie-drawer__close`)는 보이는 크기(`control-sm`)를 그대로 두고 `::after`로 누름 범위만 44 × 44px 로 넓힌다(`Button` 아이콘 단추와 같은 방법).
 
 ## 움직임
 

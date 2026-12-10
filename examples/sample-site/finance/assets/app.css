@@ -15,8 +15,8 @@
   }
 
   /* ── 이번 달 ── */
-  /* 좁은 폭(600px 미만)에서 견줌 글을 줄인다: 「지난달 같은 기간보다」 → 「지난달보다」 */
-  @media (max-width: 599.98px) { .app-wide-text { display: none; } }
+  /* 좁은 폭(640px 미만)에서 견줌 글을 줄인다: 「지난달 같은 기간보다」 → 「지난달보다」 */
+  @media (max-width: 639.98px) { .app-wide-text { display: none; } }
 
   /* 주 동작 두 개: 앱 틀 767px 이하에서는 설명 아래 두 칸 전폭 44px 단추 */
   @container cherrie-app-shell (max-width: 767px) {
@@ -32,7 +32,7 @@
   .app-over-list { display: none; margin: 0; padding: 0; list-style: none; gap: var(--cherrie-space-2); font: var(--cherrie-type-body); }
   .app-over-list li { font-variant-numeric: tabular-nums; }
   .app-over-list small { font: var(--cherrie-type-body-sm); color: var(--cherrie-text-2); }
-  @media (max-width: 599.98px) {
+  @media (max-width: 639.98px) {
     .app-over-text { display: none; }
     .app-over-list { display: grid; }
   }
@@ -45,7 +45,7 @@
   .cherrie-section:has(#t-up) .cherrie-list > li > .cherrie-list__row > .cherrie-list__meta { align-self: flex-start; margin-top: var(--cherrie-space-2); }
 
   /* 최근 거래: 쌓인 행 두 줄 — 1행 가게 이름 · 금액(오른쪽), 2행 「12-04 11:58 · 식비 · 메모」. 금액 부호가 지출을 말해 「지출」 글자는 뺀다 */
-  @container cherrie-table-stack (max-width: 599.98px) {
+  @container cherrie-table-stack (max-width: 639.98px) {
     .app-recent > tbody > tr > [data-col="name"] { display: contents; }
     .app-recent > tbody > tr > [data-col="name"] > a { order: 1; flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cherrie-text); text-decoration: none; font-weight: 500; }
     .app-recent > tbody > tr > [data-col="amount"] { font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -62,7 +62,7 @@
 
   /* 거래 내역: 기간·분류 거르기 줄 */
   .app-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--cherrie-gap-block); align-items: start; }
-  @media (max-width: 767px) { .app-filters { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 767.98px) { .app-filters { grid-template-columns: minmax(0, 1fr); } }
 
   /* 서랍 안 절 간격, 나누기 줄 */
   .app-detail { display: grid; gap: var(--cherrie-gap-section); }
@@ -81,7 +81,7 @@
 
   /* 좁은 화면(767px 아래): 표의 분류를 내용 칸 둘째 줄로 옮기고, 예산 표는 분류마다 한 덩어리로 쌓는다 */
   .app-narrow { display: none; }
-  @media (max-width: 767px) {
+  @media (max-width: 767.98px) {
     #txs .cherrie-datatable__search { flex: 1 1 auto; }
     .app-narrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-4); margin-top: var(--cherrie-space-4); }
     .app-narrow__amount { margin-inline-start: auto; font-variant-numeric: tabular-nums; }

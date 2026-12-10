@@ -22,7 +22,7 @@ PX = re.compile(r"^(-?\d+(?:\.\d+)?)px$")
 REF = re.compile(r"^\{(.+)\}$")
 VAR = re.compile(r"^var\(--cherrie-([a-z0-9-]+)\)$")
 MEDIA_ORDER = ("narrow", "touch", "typeNarrow")
-# 검사 5 가 보는 폭(넓은 폭 · 600px 미만)
+# 검사 5 가 보는 폭(넓은 폭 · 640px 미만)
 HEADING_WIDTHS = (False, True)
 
 
@@ -363,7 +363,7 @@ def check(doc, lines, blocks):
     by_group = {(g, lv): dict(decls) for g, lv, decls in blocks}
 
     def declared(name, lv, narrow):
-        """:root 에서 본 --name 값. 좁은 폭이면 600px 미만의 미디어 블록(좁은 폭 · 손가락 · 글자 좁은 폭)이 뒤에서 이긴다."""
+        """:root 에서 본 --name 값. 좁은 폭이면 640px 미만의 미디어 블록(좁은 폭 · 손가락 · 글자 좁은 폭)이 뒤에서 이긴다."""
         groups = ("base",) + (MEDIA_ORDER if narrow else ())
         v = None
         for g in groups:
