@@ -1972,7 +1972,8 @@ test('OverflowList: 옛 셈과 같다 — 다 들어가면 모두, 아니면 앞
   assert.ok(fx.some(f => f.type === 'measure' && f.target.$part === 'gauge' && f.then.type === 'ol-more'), '측정 단추를 잰다');
   assert.deepEqual(m.children('gauge'), ['+4'], '측정 단추 글자는 남은 수가 아니라 전체 개수다');
   assert.equal(m.props('measure').attrs['aria-hidden'], 'true');
-  assert.equal(m.props('gauge').attrs.tabindex, '-1');
+  assert.equal(m.props('measure').attrs.inert, true, '측정 상자는 inert 라 안의 단추가 초점을 받지 않는다');
+  assert.equal(m.props('gauge').attrs.tabindex, undefined, '측정 단추에 Tab 자리 속성을 달지 않는다');
 });
 
 test('OverflowList: 개수가 바뀌면 뒤에서부터 「다음 항목 앞」에 옮겨 몇 번에 걸쳐도 순서가 원본과 같다', () => {

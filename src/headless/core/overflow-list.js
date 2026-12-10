@@ -251,9 +251,10 @@ export function createOverflowList(init) {
           toggle: ev => send({ type: "toggle", newState: ev.newState })
         }, anchor.floatStyle);
       case "measure":
-        return bundle({ "aria-hidden": "true" });
+        // 재기만 하는 상자: 읽히지도(aria-hidden) 초점을 받지도(inert) 않는다. 안의 단추에 tabindex 를 따로 달지 않는다
+        return bundle({ "aria-hidden": "true", inert: true });
       case "gauge":
-        return bundle({ type: "button", tabindex: "-1" });
+        return bundle({ type: "button" });
       default:
         return bundle();
     }

@@ -44,6 +44,9 @@ for (const n of ['List', 'RowList', 'TreeList']) if (!pickArg || pickArg.include
 if (!pickArg || pickArg.includes('Toolbar')) REACT_SCENARIOS.push(['Toolbar', SCENARIOS.Toolbar]);
 // Select 의 바닥 시트(390px 손가락 화면). 쪽은 Select 의 것을 쓴다(이름 끝 Sheet 를 뗀다)
 if (!pickArg || pickArg.includes('Select')) REACT_SCENARIOS.push(['SelectSheet', SCENARIOS.SelectSheet]);
+/** 같은 쪽을 다른 보기로 여는 장면 → 그 쪽 폴더(이름 끝 Sheet 를 떼지 않는다: BottomSheet 는 제 쪽이다) */
+const VIEW_OF = { SelectSheet: 'Select' };
+const pageOf = n => VIEW_OF[n] || n;
 // 7단계 묶음 B(float)
 for (const n of ['Popover', 'Tooltip', 'Banner', 'InlineConfirm', 'HoverCard', 'Toast', 'CopyButton', 'BottomSheet', 'OverflowList']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
 // 입력 부품 묶음(0.2 7단계 input)
@@ -102,7 +105,7 @@ try {
     console.error = (...a) => errors.push(a.join(' '));
     try {
       // 시트 장면(SelectSheet)은 같은 쪽(Select)이라 서버 그리기를 다시 하지 않는다
-      for (const [name] of REACT_SCENARIOS.filter(([n]) => !n.endsWith('Sheet'))) {
+      for (const [name] of REACT_SCENARIOS.filter(([n]) => !(n in VIEW_OF))) {
         const html = mod.render(name);
         const strictHtml = mod.render(name, true);
         assert.ok(html.length > 1000, `${name} 서버 그리기가 비었다`);
@@ -144,7 +147,7 @@ try {
   const titles = { '': 'React 19', '-18': 'React 18', '-strict': 'React 19 StrictMode', '-ssr': 'React 19 SSR 수화' };
   for (const v of want('compare') ? variants : []) {
     for (const [component, scenario] of REACT_SCENARIOS) {
-      const r = await compare(component, scenario, { after: `/components/${component.replace(/Sheet$/, '')}/react.html${v.q}`, ready: 'html[data-react-ready]', tag: v.tag });
+      const r = await compare(component, scenario, { after: `/components/${pageOf(component)}/react.html${v.q}`, ready: 'html[data-react-ready]', tag: v.tag });
       report(`${component} — ${titles[v.tag]}`, r);
     }
   }
@@ -158,7 +161,7 @@ try {
     const ctx = await browser.newContext({ timezoneId: 'Pacific/Kiritimati', locale: 'en-US' });
     try {
       // 같은 쪽을 다른 보기로 여는 장면(SelectSheet 는 Select 쪽)은 그 쪽 하나로 센다
-      for (const component of new Set(REACT_SCENARIOS.map(([n]) => n.replace(/Sheet$/, '')))) {
+      for (const component of new Set(REACT_SCENARIOS.map(([n]) => pageOf(n)))) {
         const page = await ctx.newPage();
         const errs = [];
         page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
@@ -178,7 +181,7 @@ try {
 
   /* 3. 390px 어두운 테마 캡처 */
   for (const [component, scenario] of want('compare') ? REACT_SCENARIOS : []) {
-    const r = await compare(component, shotOnly(scenario), { after: `/components/${component.replace(/Sheet$/, '')}/react.html`, ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: '-390-dark' });
+    const r = await compare(component, shotOnly(scenario), { after: `/components/${pageOf(component)}/react.html`, ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: '-390-dark' });
     report(`${component} — 390px 어두운 테마`, r);
   }
 

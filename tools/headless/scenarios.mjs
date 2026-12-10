@@ -53,9 +53,12 @@ export function observe() {
     // 넘침 목록 상자 안 항목의 순서(위 overflows 는 상자 안을 집합으로 본다)
     overflowOrder: [...document.querySelectorAll('[data-cherrie="overflow-list"] .cherrie-overflow__panel-list')].map(l => [...l.querySelectorAll('.cherrie-overflow__item')].map(it => it.textContent.trim() || (it.querySelector('[aria-label]') || {}).getAttribute?.('aria-label') || '').join(',')),
     // 하단 시트: 높이 단계·패널을 내린 만큼(--_y)·끄는 중·본문 맨 위
+    // 시트 이름: 작성자 id, 만든 시트(Select 의 바닥 시트)는 id 번호가 두 쪽에서 달라(SHEET_WHY) 제목 글자로 적는다
     sheets: [...document.querySelectorAll('[data-cherrie="bottom-sheet"]')].filter(d => d.open).map(d => {
       const panel = d.querySelector('.cherrie-bottom-sheet__panel'), body = d.querySelector('.cherrie-bottom-sheet__body');
-      return `${d.id}|${d.getAttribute('data-snap')}|y=${panel ? panel.style.getPropertyValue('--_y') : ''}|${d.hasAttribute('data-dragging') ? 'dragging' : ''}|top=${body ? body.getAttribute('data-at-top') : ''}`;
+      const title = d.getAttribute('aria-labelledby') && document.getElementById(d.getAttribute('aria-labelledby'));
+      const label = d.matches('.cherrie-select__sheet') && title ? `title:${title.textContent.trim()}` : d.id;
+      return `${label}|${d.getAttribute('data-snap')}|y=${panel ? panel.style.getPropertyValue('--_y') : ''}|${d.hasAttribute('data-dragging') ? 'dragging' : ''}|top=${body ? body.getAttribute('data-at-top') : ''}`;
     }),
     // 7단계 묶음 B(float): 떠 있는 층·알림. 미리보기의 정지 그림(inert·aria-hidden)은 빼고 움직이는 예만 본다
     float: (() => {
@@ -79,7 +82,11 @@ export function observe() {
         copies: [...document.querySelectorAll('[data-cherrie="copy"]')].map(b => {
           const bubble = b.nextElementSibling && [b.nextElementSibling, b.nextElementSibling.nextElementSibling].find(n => n && n.matches('[popover], .cherrie-copy__bubble'));
           return `${b.getAttribute('aria-label')}|${b.hasAttribute('data-copied') ? 'copied' : ''}|${bubble && bubble.matches(':popover-open') ? bubble.textContent.trim() : ''}`;
-        })
+        }),
+        // 복사 단추가 있는 쪽의 숨은 낭독 칸에 남은 글과 role·aria-live(옛 스크립트는 문서에 하나, 헤드리스는 단추마다 하나라 빈 칸은 빼고 겹친 글은 한 번만 센다)
+        copyLive: document.querySelector('[data-cherrie="copy"]') ? [...new Set([...document.querySelectorAll('[role="status"], [aria-live]')]
+          .filter(e => e.classList.contains('cherrie-sr-only') || (e.style.clip === 'rect(0px, 0px, 0px, 0px)' && e.style.position === 'absolute'))
+          .filter(e => e.textContent.trim()).map(e => `${e.getAttribute('role') || ''}|${e.getAttribute('aria-live') || ''}|${e.textContent.trim()}`))].sort() : []
       };
     })(),
     // 입력 부품 묶음(0.2 7단계 input): 뿌리마다 칸 값·틀림·고름·지금·눌림·값 글자를 ARIA·브라우저 상태로 적는다(data-* 는 읽지 않는다)
@@ -268,6 +275,14 @@ async function compare(component, scenario, o = {}) {
     }
   }
   // 장면 전체에서 본 디자인 클래스 자국이 같아야 한다. 대응표로 설명 못 하는 클래스가 새 쪽에 남거나, 대응표에서 빠져 새 쪽에 없으면 실패다
+  // 쪽 표(PAGES)의 tagSwap: { 새 자국: [옛 자국, 까닭] } — 클래스가 같은 요소의 태그만 다를 때(구문상 그 자리에 둘 수 없는 태그). 클래스는 그대로 견주고 태그만 넘긴다
+  Object.entries(urls.tagSwap || {}).forEach(([now, [old, why]]) => {
+    if (now.slice(now.indexOf('.')) !== old.slice(old.indexOf('.'))) throw new Error(`tagSwap 은 태그만 바꿀 수 있다: ${now} ↔ ${old}`);
+    if (seen.after.has(now) && seen.before.has(old) && !seen.after.has(old) && !seen.before.has(now)) {
+      seen.after.delete(now); seen.after.add(old);
+      intended.push({ step: '끝', label: '디자인 클래스 자국', key: 'classes', why: `${old} → ${now}: ${why}` });
+    }
+  });
   // o.classIgnore: { 자국: 까닭 } — 쪽 구성이 달라 생기는 차이(Vue 증명 쪽에는 정적 「열린 모양」 예가 없다). 쪽 표(PAGES)의 classIgnore 도 같다
   Object.entries({ ...(urls.classIgnore || {}), ...(o.classIgnore || {}) }).forEach(([c, why]) => {
     if (seen.before.has(c) !== seen.after.has(c)) intended.push({ step: '끝', label: '디자인 클래스 자국', key: 'classes', why: `${c}: ${why}` });
@@ -356,6 +371,11 @@ const OVERFLOW_PANEL_ID = '상자 id 의 번호는 헤드리스가 idFor 로 짓
 PAGES.ToastModal = { before: '/components/Toast/preview.html', after: '/components/Toast/headless.html' };
 PAGES.SheetFixed = { before: '/components/BottomSheet/preview.html', after: '/components/BottomSheet/headless.html' };
 PAGES.CopyEdge = { before: '/components/CopyButton/preview.html', after: '/components/CopyButton/headless.html' };
+// 낭독 칸: 옛 스크립트는 body 끝에 div 하나를 두고, 헤드리스는 단추 옆(단추가 든 span.cherrie-copy-text 안)에 만든다. span 안이라 div 를 둘 수 없다
+PAGES.CopyButton = { tagSwap: { 'span.cherrie-sr-only': ['div.cherrie-sr-only', '낭독 칸이 단추 옆 글줄 안에 생겨 span 이다(옛 스크립트는 body 끝의 div). 보이지 않는 칸이고 글·role 은 같다'] } };
+PAGES.CopyEdge.tagSwap = PAGES.CopyButton.tagSwap;
+// 넘침 목록의 측정 상자: 헤드리스가 「+N」 자리를 「+전체 개수」 폭으로 재려고 뿌리 끝에 둔 화면 밖 상자(aria-hidden·inert). 옛 스크립트에는 없다
+PAGES.OverflowList = { classIgnore: { 'div.cherrie-overflow__measure': '「+N」 자리를 「+전체 개수」 폭으로 재는 화면 밖 측정 상자(aria-hidden·inert). 옛 스크립트는 보이는 단추를 쟀다' } };
 
 /** 토스트 띄우기(옛 Cherrie.toast.show ↔ 헤드리스 영역 API)와 모달 열기(옛 Cherrie.modal.open 은 쌓임 차례를 적는다) */
 const TOAST_PAGE_HELPERS = `

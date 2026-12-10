@@ -103,12 +103,12 @@ Object.assign(MARKUP_EDITS, {
     { part: null, from: /(<span class="cherrie-tooltip"[^>]*? id="pv-tip\d")/g, to: '$1 role="tooltip"' }
   ],
   Banner: [
-    { part: null, from: /Cherrie\.banner\.show\(el\)/g, to: 'CherrieHeadless.get(el).show()' }
+    { part: null, from: /Cherrie\.banner\.show\(el\)/g, to: 'CherrieHeadless.get(el).show()', page: true }
   ],
   Toast: [
     // 알림 영역: 옛 스크립트는 처음 띄울 때 body 끝에 만든다. 헤드리스는 작성자가 둔 영역(data-cherrie="toast")에 붙는다
-    { part: null, from: /<\/body>/, to: '<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>\n</body>' },
-    { part: null, from: /Cherrie\.toast\.show\(/g, to: "CherrieHeadless.get('toast-region').show(" }
+    { part: null, from: /<\/body>/, to: '<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>\n</body>', page: true },
+    { part: null, from: /Cherrie\.toast\.show\(/g, to: "CherrieHeadless.get('toast-region').show(", page: true }
   ],
   BottomSheet: [
     // 패널·몸·손잡이: role 이 없는 section·div·button 이라 이름표가 필요하다(서랍과 같다)
@@ -117,7 +117,7 @@ Object.assign(MARKUP_EDITS, {
     { part: 'grabber', from: /(<button type="button" class="cherrie-bottom-sheet__grabber")/g, to: '$1 data-cherrie-part="grabber"' },
     // 머리의 X 단추: 첫 초점 후보에서 빼는 부위(대화상자와 같다)
     { part: 'close', from: /(<button type="button" class="cherrie-bottom-sheet__close")/g, to: '$1 data-cherrie-part="close"' },
-    { part: null, from: /Cherrie\.bottomSheet\.close\("share"\)/g, to: "CherrieHeadless.get('share').close()" }
+    { part: null, from: /Cherrie\.bottomSheet\.close\("share"\)/g, to: "CherrieHeadless.get('share').close()", page: true }
   ],
   OverflowList: [
     // 줄·항목·+N 단추·상자·상자 목록: role 로 가를 수 없어 이름표가 필요하다
