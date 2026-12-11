@@ -5,31 +5,33 @@
 | 파일 | 무엇 |
 | --- | --- |
 | `parts/` | 부품별 압축 파일. `tokens.min.css`, `css/<원천>.min.css`(원천 `src/css` 파일마다, `@layer cherrie` 블록), `js/<원천>.min.js`(`src/js` 파일마다), `icons/<이름>.min.js`(아이콘마다 세 굵기) |
-| `parts.txt` | 설치 명령(`install.sh`)이 읽는 `parts.json` 요약. 한 줄에 한 항목, 칸은 탭이다 |
+| `parts.txt` | CLI와 `install.sh`가 읽는 `parts.json` 요약. 한 줄에 한 항목, 칸은 탭이다 |
 | `parts.json` | 묶음 주소를 만드는 자료. 파일 차례(`order`), 늘 드는 파일(`always`), 파일마다 brotli 크기(`size`), 부품마다 쓰는 파일(`components`) |
 | `armatura.min.css`·`armatura.min.js` | 전체 압축판. 주석과 빈칸을 걷어 낸 합본이다 |
 | `armatura.css`·`armatura.js` | 전체 원본. 주석이 있는 합본이다 |
 | `components.json` | 부품마다 쓰는 CSS 원천·스크립트·아이콘 |
-| `AGENTS.armatura.md` | 제품 루트에 복사해 두는 규칙 요약 |
+| `AGENTS.armatura.md` | 규칙 요약. CLI가 제품의 `cherrie/AGENTS.cherrie.md`로 넣는다 |
 | `tailwind.css` | Tailwind v4 연결 파일. `@theme inline`으로 토큰을 `bg-surface` 같은 유틸리티에 잇고, 상태 별칭 변형 `cherrie-open:`을 정의한다. `scripts/build_tailwind.py`가 만든다. 쓰는 법은 `docs/tailwind.md` |
 
-## 설치 명령
+## CLI로 받기
 
-저장소 루트의 `install.sh`(공개 주소 `https://yjun1806.github.io/armatura/install.sh`)가 고른 부품의 파일만 받아 제품 폴더에 두 파일로 잇는다. `curl`과 `sh`만 쓴다.
+CLI(`npx cherrie`)가 고른 부품의 파일만 받아 제품 폴더 `cherrie/`에 두 파일(`cherrie.css`·`cherrie.js`)로 잇는다. Node 18 이상이 있어야 한다.
 
 ```bash
-curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Button Dialog
+npx cherrie add Button Dialog
 ```
 
-받는 파일과 차례는 아래 묶음 주소와 같다. `--min`이면 `parts/`의 압축 파일을 그대로 잇는다. 기본(원본)은 같은 차례의 `tokens.css`와 `src/css/` 파일을 `@layer cherrie` 하나로 감싸고, `src/js/` 파일을 잇는다. 아이콘은 두 경우 모두 `parts/icons/`와 아이콘 실행 파일 `parts/js/01-icons.min.js`를 쓴다(원본 `src/js/01-icons.js`는 아이콘 전부를 품고 있다). 파일은 판 태그의 jsDelivr 주소(`https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/…`)에서 받는다. Pages에 올라간 `install.sh`에는 그 판이 기본값으로 찍혀 있다.
+받는 파일과 차례는 아래 묶음 주소와 같다. `--min`이면 `parts/`의 압축 파일을 그대로 잇는다. 기본(원본)은 같은 차례의 `tokens.css`와 `src/css/` 파일을 `@layer cherrie` 하나로 감싸고, `src/js/` 파일을 잇는다. 아이콘은 두 경우 모두 `parts/icons/`와 아이콘 실행 파일 `parts/js/01-icons.min.js`를 쓴다(원본 `src/js/01-icons.js`는 아이콘 전부를 품고 있다). 파일은 판 태그의 jsDelivr 주소(`https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/…`)에서 받는다. CLI는 이 폴더의 `AGENTS.armatura.md`를 제품의 `cherrie/AGENTS.cherrie.md`로 함께 넣는다.
+
+저장소 루트의 `install.sh`는 0.1의 쉘 구현이다. 같은 파일을 제품 폴더 `armatura/`에 `armatura.css`·`armatura.js`로 넣는다. 0.1로 넣은 제품은 `npx cherrie update --from-armatura`로 옮긴다.
 
 ## 묶음 주소
 
 부품 상세 쪽의 「이 부품만 불러오기」와 시작하기 쪽의 「쓰는 부품만 불러오기」가 jsDelivr 묶음 주소를 만든다. 고른 부품이 쓰는 `parts/` 파일을 차례대로 쉼표로 이은 주소 하나를 jsDelivr가 한 파일로 이어 보낸다.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.1.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/00-base.min.css,…,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/zz-reduced-motion.min.css">
-<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/plus.min.js,…,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/01-icons.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,…,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
+<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/plus.min.js,…,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js"></script>
 ```
 
 차례는 셋을 지킨다.

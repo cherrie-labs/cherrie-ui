@@ -1,6 +1,6 @@
 /* 제품 층. 이 문서 사이트에만 있는 배치만 둔다. 값은 토큰에서만 가져온다.
    겉 틀은 TopNav --full + 왼쪽 탐색 틀(cherrie-page-shell), 본문은 읽는 쪽 틀(cherrie-page data-frame="read")이다. 여백·폭·목차 자리는 쪽 틀이 정한다.
-   Armatura 의 결함을 여기서 덮어 가리지 않는다 — 이 샘플은 결함을 찾는 기준 화면이다. */
+   Cherrie 의 결함을 여기서 덮어 가리지 않는다 — 이 샘플은 결함을 찾는 기준 화면이다. */
 @layer cherrie, product;
 
 @layer product {

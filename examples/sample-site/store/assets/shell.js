@@ -1,5 +1,5 @@
 /* 네 쪽이 같이 쓰는 위쪽 내비게이션, 휴대폰 메뉴, 아래 안내 줄을 채운다.
-   bundle.js 보다 먼저 실행돼, Armatura 가 처음 훑을 때 완성된 마크업을 본다. */
+   bundle.js 보다 먼저 실행돼, Cherrie 가 처음 훑을 때 완성된 마크업을 본다. */
 (() => {
   const root = document.querySelector("[data-page]");
   const page = root.getAttribute("data-page");

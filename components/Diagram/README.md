@@ -1,6 +1,6 @@
 손으로 자리를 잡아 그리는 편집용 다이어그램이다. 설명하는 글, 발표, 문서의 대표 그림에 쓴다. 인라인 SVG 위에 `cherrie-diagram__*` 클래스로 색과 글꼴을 입히고, 값은 전부 토큰에서 온다. 밝은 테마와 어두운 테마를 같은 마크업으로 따라간다.
 
-디자인 규칙은 [diagram-design](https://github.com/cathrynlavery/diagram-design)(cathrynlavery, MIT)의 철학을 Armatura 토큰에 맞춘 것이다.
+디자인 규칙은 [diagram-design](https://github.com/cathrynlavery/diagram-design)(cathrynlavery, MIT)의 철학을 Cherrie 토큰에 맞춘 것이다.
 
 ## 언제 쓰나
 

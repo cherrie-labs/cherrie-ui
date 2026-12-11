@@ -133,13 +133,13 @@ def top_nav(data, ic, section, page_file, key):
     btn = 'class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon'
     return ('<header class="cherrie-top-nav cherrie-top-nav--full cherrie-top-nav--center" data-shell-static><div class="cherrie-top-nav__inner">'
             f'<button type="button" {btn} cherrie-top-nav__toggle" aria-hidden="true" tabindex="-1">{ic.svg("list")}</button>'
-            f'<a class="cherrie-top-nav__brand app-brand" href="index.html">{BRAND_MARK}Armatura</a>'
+            f'<a class="cherrie-top-nav__brand app-brand" href="index.html">{BRAND_MARK}Cherrie</a>'
             f'<nav class="cherrie-top-nav__links" aria-label="구역">{"".join(links)}</nav>'
             # 판 표기 자리. 공개 사이트에 올릴 사본에서만 scripts/versioning.py stamp 가 app.js 와 같은 링크로 바꾼다
             f'<div class="cherrie-top-nav__actions">{DEV_VERSION}'
             f'<span class="cherrie-tooltip-anchor"><button type="button" {btn} app-top-search" aria-hidden="true" tabindex="-1">{ic.svg("magnifying-glass")}</button></span>'
             f'<span class="cherrie-tooltip-anchor"><button type="button" {btn} app-top-theme" aria-hidden="true" tabindex="-1"><span class="app-top-theme__icon">{ic.svg("moon")}</span></button></span>'
-            f'<span class="cherrie-tooltip-anchor"><a {btn} app-top-repo" href="https://github.com/yjun1806/armatura" aria-hidden="true" tabindex="-1">{ic.svg("github-logo")}</a></span>'
+            f'<span class="cherrie-tooltip-anchor"><a {btn} app-top-repo" href="{agents.REPO_URL}" aria-hidden="true" tabindex="-1">{ic.svg("github-logo")}</a></span>'
             f'<a class="cherrie-btn cherrie-btn--primary cherrie-btn--pill app-top-start" href="getting-started.html"{start_cur}>시작하기</a>'
             '</div></div></header>')
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t d">
-  <title id="t">Armatura</title>
-  <desc id="d">반은 철사 뼈대, 반은 체리색 살로 칠해진 동그란 친구가 붓을 들고 웃는다. 왼쪽 부품은 아직 선만 있고, 오른쪽 부품은 칠이 끝났다.</desc>
+  <title id="t">Cherrie</title>
+  <desc id="d">붓을 든 동그란 캐릭터 양옆에 화면 부품 견본이 놓여 있다. 왼쪽 부품은 선만 있고 오른쪽 부품은 색이 칠해져 있다.</desc>
   <defs>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#E3E5EA"/></pattern>
     <path id="body" d="M480 92 C 552 92 590 140 592 198 C 594 256 550 286 480 286 C 410 286 366 256 368 198 C 370 140 408 92 480 92 Z"/>

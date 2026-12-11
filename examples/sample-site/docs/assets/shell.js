@@ -1,6 +1,6 @@
 /* 네 쪽이 같이 쓰는 틀(위 막대·왼쪽 탐색 틀의 문서 트리·좁은 폭 서랍·검색 팔레트·경로)을 채운다.
    겉 틀은 TopNav --full + cherrie-page-shell(왼쪽 탐색 240, 바탕 bg-side)이다. 탐색의 지금 쪽·절은 사이드바의 흰 알약으로 보인다.
-   bundle.js 보다 먼저 실행돼, Armatura 가 처음 훑을 때 완성된 마크업을 본다.
+   bundle.js 보다 먼저 실행돼, Cherrie 가 처음 훑을 때 완성된 마크업을 본다.
    주소의 ?scenario= 와 ?v= 는 화면 안 링크가 이어 붙인다(app.js keepParams). */
 (() => {
   const S = window.DocsSite;

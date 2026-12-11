@@ -1,5 +1,5 @@
 /* 제품 층. 이 샘플에만 있는 배치만 둔다. 값은 토큰에서만 가져온다.
-   Armatura 의 결함을 여기서 덮어 가리지 않는다 — 이 샘플은 결함을 찾는 기준 화면이다.
+   Cherrie 의 결함을 여기서 덮어 가리지 않는다 — 이 샘플은 결함을 찾는 기준 화면이다.
    쪽 여백·큰 덩어리 사이·본문과 옆 칸은 쪽 틀(cherrie-page data-frame="read")이 준다. 사이트 폭은 <html data-width="read"> */
 @layer cherrie, product;
 
