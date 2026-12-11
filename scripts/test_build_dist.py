@@ -30,7 +30,7 @@ class PickTest(unittest.TestCase):
     def pick(self, names):
         with tempfile.TemporaryDirectory() as d:
             run("--pick", names, "-o", d)
-            return (Path(d) / "USED.md").read_text(), (Path(d) / "armatura.css").read_text(), (Path(d) / "armatura.js").read_text()
+            return (Path(d) / "USED.md").read_text(), (Path(d) / "cherrie.css").read_text(), (Path(d) / "cherrie.js").read_text()
 
     def test_switch_keeps_every_file_that_defines_it(self):
         used, css, _ = self.pick("Switch")
@@ -131,8 +131,8 @@ class FreshTest(unittest.TestCase):
     def test_dist_matches_fresh_build(self):
         with tempfile.TemporaryDirectory() as d:
             run("-o", d)
-            # AGENTS.armatura.md 는 USING.md·docs/ 에서 만든다. 원천만 고치고 다시 만들지 않으면 여기서 걸린다
-            for name in ("armatura.css", "armatura.js", "armatura.min.css", "armatura.min.js", "components.json", "parts.json", "AGENTS.armatura.md"):
+            # AGENTS.cherrie.md 는 USING.md·docs/ 에서 만든다. 원천만 고치고 다시 만들지 않으면 여기서 걸린다
+            for name in ("cherrie.css", "cherrie.js", "cherrie.min.css", "cherrie.min.js", "components.json", "parts.json", "AGENTS.cherrie.md"):
                 self.assertEqual((bd.DIST / name).read_bytes(), (Path(d) / name).read_bytes(), f"dist/{name} 가 새로 묶은 결과와 다르다")
             # 부품별 압축 파일: 지운 원천의 파일이 남거나 새 원천의 파일이 빠지지 않았는지 목록째 견준다
             self.assertEqual(tree(bd.DIST / "parts"), tree(Path(d) / "parts"), "dist/parts/ 가 새로 만든 결과와 다르다")
@@ -143,7 +143,7 @@ class OutTest(unittest.TestCase):
         before = dist_fingerprint()
         with tempfile.TemporaryDirectory() as d:
             run("-o", d)
-            self.assertEqual({p.name for p in Path(d).iterdir()}, {"armatura.css", "armatura.js", "armatura.min.css", "armatura.min.js", "components.json", "parts.json", "parts.txt", "parts", "AGENTS.armatura.md"})
+            self.assertEqual({p.name for p in Path(d).iterdir()}, {"cherrie.css", "cherrie.js", "cherrie.min.css", "cherrie.min.js", "components.json", "parts.json", "parts.txt", "parts", "AGENTS.cherrie.md"})
         self.assertEqual(before, dist_fingerprint(), "저장소 dist/ 가 바뀌었다")
 
 

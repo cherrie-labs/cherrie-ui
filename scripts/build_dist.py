@@ -3,13 +3,13 @@
   python3 scripts/build_dist.py [-o <폴더>]                # 전체 묶음 + components.json (기본 dist/)
   python3 scripts/build_dist.py --pick Button,DataTable -o <폴더>   # 고른 컴포넌트와 그 의존만 담은 최소 묶음
 
-전체 묶음: dist/armatura.css(tokens.css + bundle.css), dist/armatura.js(bundle.js).
-압축판: dist/armatura.min.css·armatura.min.js(주석·빈칸을 걷은 같은 내용).
+전체 묶음: dist/cherrie.css(tokens.css + bundle.css), dist/cherrie.js(bundle.js).
+압축판: dist/cherrie.min.css·cherrie.min.js(주석·빈칸을 걷은 같은 내용).
 부품별 압축 파일: dist/parts/(tokens.min.css, css/<원천>.min.css, js/<원천>.min.js, icons/<아이콘>.min.js)와
   그 차례·크기·부품별 의존을 담은 dist/parts.json. 묶음 주소는 scripts/parts.py 가 이 파일에서 만든다.
   압축은 tools/capture 의 esbuild(개발 의존, npm ci --prefix tools/capture)가 한다(minify.mjs).
-최소 묶음: <폴더>/armatura.css · armatura.js · USED.md(무엇이 왜 들어갔는지).
-두 묶음 모두 규칙 요약 파일 AGENTS.armatura.md(scripts/build_rules.py)를 함께 쓴다.
+최소 묶음: <폴더>/cherrie.css · cherrie.js · USED.md(무엇이 왜 들어갔는지).
+두 묶음 모두 규칙 요약 파일 AGENTS.cherrie.md(scripts/build_rules.py)를 함께 쓴다.
 의존은 미리보기 마크업에서 찾는다 — 쓰는 cherrie- 클래스가 정의된 CSS, data-cherrie 행동을 등록하는 JS, data-icon 아이콘."""
 import argparse
 import json
@@ -42,7 +42,8 @@ REGISTER_SELECTOR = re.compile(r'Cherrie\.register\([^;]*?selector:\s*"([^"]+)"'
 API_DEF = re.compile(r'Cherrie\.([a-zA-Z]+)\s*=')
 API_USE = re.compile(r'Cherrie\.([a-zA-Z]+)\b')
 DATA_UI_ATTR = re.compile(r'\b(data-cherrie-[a-z]+)')
-SHARED_ATTRS = {"data-cherrie-open", "data-cherrie-close", "data-cherrie-toggle"}
+# data-cherrie-part 는 부위 표시라 모든 부품이 쓴다
+SHARED_ATTRS = {"data-cherrie-open", "data-cherrie-close", "data-cherrie-toggle", "data-cherrie-part"}
 ICON = re.compile(r'data-icon="([a-z0-9-]+)"')
 JS_ICON = re.compile(r'icon\(\s*["\']([a-z0-9-]+)["\']')
 
@@ -299,12 +300,12 @@ def build_parts(out, man, full_css, full_js):
     jobs += [(f"js/{f[:-3]}.min.js", "js", icon_runtime() if f == ICON_RUNTIME else js_text(f), False) for f in js_files]
     jobs += [(f"icons/{n}.min.js", "js", icon_part(n), False) for n in icons]
     done = dict(zip([j[0] for j in jobs], minify([(k, t, m) for _, k, t, m in jobs])))
-    (out / "armatura.min.css").write_text(done["full.css"]["text"])
-    (out / "armatura.min.js").write_text(done["full.js"]["text"])
+    (out / "cherrie.min.css").write_text(done["full.css"]["text"])
+    (out / "cherrie.min.js").write_text(done["full.js"]["text"])
     parts = out / "parts"
     if parts.exists():
         shutil.rmtree(parts)  # 지운 원천의 파일이 남지 않게 늘 새로 쓴다
-    size = {"dist/armatura.min.css": done["full.css"]["br"], "dist/armatura.min.js": done["full.js"]["br"]}
+    size = {"dist/cherrie.min.css": done["full.css"]["br"], "dist/cherrie.min.js": done["full.js"]["br"]}
     for rel, r in done.items():
         if "/" not in rel and rel != "tokens.min.css":
             continue
@@ -321,7 +322,7 @@ def build_parts(out, man, full_css, full_js):
         "tokens": "tokens.min.css",
         "always": {"css": list(ALWAYS_CSS), "js": list(ALWAYS_JS)},
         "iconRuntime": ICON_RUNTIME,
-        "full": {"css": "dist/armatura.min.css", "js": "dist/armatura.min.js"},
+        "full": {"css": "dist/cherrie.min.css", "js": "dist/cherrie.min.js"},
         "order": {"css": css_files, "js": js_files},
         "size": size,
         "components": man,
@@ -349,9 +350,9 @@ def main():
         out = Path(a.out) if a.out else DIST / "pick"
         out.mkdir(parents=True, exist_ok=True)
         c, j = pack(css, js, icons)
-        check_vars(c, f"{out}/armatura.css")
-        (out / "armatura.css").write_text(c)
-        (out / "armatura.js").write_text(j)
+        check_vars(c, f"{out}/cherrie.css")
+        (out / "cherrie.css").write_text(c)
+        (out / "cherrie.js").write_text(j)
         (out / "USED.md").write_text(
             "# 최소 묶음\n\n고른 컴포넌트: " + ", ".join(picked) + "\n\n"
             + f"- CSS: {', '.join(sorted(css | set(ALWAYS_CSS)))}\n- JS: {', '.join(sorted(js | set(ALWAYS_JS)))}\n"
@@ -362,14 +363,14 @@ def main():
     out = Path(a.out) if a.out else DIST
     out.mkdir(parents=True, exist_ok=True)
     full = (ROOT / "tokens.css").read_text() + "\n" + (COMP / "bundle.css").read_text()
-    check_vars(full, f"{out}/armatura.css")
-    (out / "armatura.css").write_text(full)
-    (out / "armatura.js").write_text((COMP / "bundle.js").read_text())
+    check_vars(full, f"{out}/cherrie.css")
+    (out / "cherrie.css").write_text(full)
+    (out / "cherrie.js").write_text((COMP / "bundle.js").read_text())
     (out / "components.json").write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n")
     data, t = build_parts(out, man, full, (COMP / "bundle.js").read_text())
     build_rules.write(out)
     kb = lambda n: f"{n / 1024:.0f}KB"
-    print(f"썼다: {out}/armatura.css · armatura.js · components.json · {build_rules.NAME} ({len(man)}개 컴포넌트)")
+    print(f"썼다: {out}/cherrie.css · cherrie.js · components.json · {build_rules.NAME} ({len(man)}개 컴포넌트)")
     print(f"압축판: CSS {kb(t['raw.css']['raw'])} → {kb(t['full.css']['raw'])}(brotli {kb(t['raw.css']['br'])} → {kb(t['full.css']['br'])}), "
           f"JS {kb(t['raw.js']['raw'])} → {kb(t['full.js']['raw'])}(brotli {kb(t['raw.js']['br'])} → {kb(t['full.js']['br'])}), "
           f"부품별 파일 {len(data['size']) - 2}개(dist/parts/)")

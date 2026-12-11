@@ -123,7 +123,7 @@ ok(one.br.css + one.br.js < (data.size[data.full.css] + data.size[data.full.js])
 // 판이 없으면(개발 사본·file://) 전체 압축판 Pages 주소
 for (const t of [undefined, '', '__ARMATURA_VERSION__', 'main', 'v0.1']) {
   const u = urls(['Button'], t);
-  ok(!u.pinned && u.css[0] === `${data.pages}dist/armatura.min.css` && u.js[0] === `${data.pages}dist/armatura.min.js`, `판 ${t}: 대신 쓰는 주소가 아니다`);
+  ok(!u.pinned && u.css[0] === `${data.pages}dist/cherrie.min.css` && u.js[0] === `${data.pages}dist/cherrie.min.js`, `판 ${t}: 대신 쓰는 주소가 아니다`);
 }
 ok(P.html(one).length === 2 && P.html(one)[0].startsWith('<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/') && P.html(one)[1].startsWith('<script src="'), 'html 두 줄 꼴');
 
@@ -161,21 +161,21 @@ const read = rel => fs.readFile(path.join(root, rel), 'utf8');
 const virtual = new Map(); // 주소 → 글
 virtual.set('/v/full.css', (await read('tokens.css')) + '\n' + (await read('components/bundle.css')));
 virtual.set('/v/full.js', await read('components/bundle.js'));
-virtual.set('/v/min.css', await read('dist/armatura.min.css'));
-virtual.set('/v/min.js', await read('dist/armatura.min.js'));
+virtual.set('/v/min.css', await read('dist/cherrie.min.css'));
+virtual.set('/v/min.js', await read('dist/cherrie.min.js'));
 for (const n of PICK) {
   const r = resolve([n]);
   // jsDelivr combine 처럼 파일을 줄바꿈 하나로 잇는다
   virtual.set(`/v/parts-${n}.css`, (await Promise.all(r.css.map(p => read(data.dir + p)))).join('\n'));
   virtual.set(`/v/parts-${n}.js`, (await Promise.all(r.js.map(p => read(data.dir + p)))).join('\n'));
 }
-// ④ install.sh 원본 설치. 내려받는 대신 이 저장소에서 복사한다(ARMATURA_SOURCE)
+// ④ install.sh 원본 설치. 내려받는 대신 이 저장소에서 복사한다(CHERRIE_SOURCE)
 const os = await import('node:os');
 for (const n of PICK) {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'armatura-install-'));
-  execFileSync('sh', [path.join(root, 'install.sh'), 'add', n], { cwd: dir, env: { ...process.env, ARMATURA_SOURCE: root }, stdio: 'pipe' });
-  virtual.set(`/v/install-${n}.css`, await fs.readFile(path.join(dir, 'armatura/armatura.css'), 'utf8'));
-  virtual.set(`/v/install-${n}.js`, await fs.readFile(path.join(dir, 'armatura/armatura.js'), 'utf8'));
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'cherrie-install-'));
+  execFileSync('sh', [path.join(root, 'install.sh'), 'add', n], { cwd: dir, env: { ...process.env, CHERRIE_SOURCE: root }, stdio: 'pipe' });
+  virtual.set(`/v/install-${n}.css`, await fs.readFile(path.join(dir, 'cherrie/cherrie.css'), 'utf8'));
+  virtual.set(`/v/install-${n}.js`, await fs.readFile(path.join(dir, 'cherrie/cherrie.js'), 'utf8'));
   await fs.rm(dir, { recursive: true, force: true });
 }
 const harness = (name, variant, theme) => {

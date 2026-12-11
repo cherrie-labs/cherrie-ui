@@ -11,7 +11,7 @@ Cherrie는 헤드리스 층과 디자인 층 두 겹으로 된 웹 디자인 시
 
 1. 받은 쪽의 짝 문서를 연다(「문서 사이트 주소 → 짝 문서」 표). 링크를 받지 않았으면 [템플릿](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates.md)에서 가장 가까운 화면 견본을 고른다.
 2. 길을 고른다. React 앱이면 `npm i cherrie` 뒤 `import "cherrie/css";`와 `cherrie/react`의 부품을 쓴다(짝 문서 「React로 쓰기」). 프레임워크 없는 HTML이면 CLI `npx cherrie add <부품 이름…>`으로 제품 폴더 `cherrie/`에 고른 부품만 담은 `cherrie.css`·`cherrie.js`를 넣는다(짝 문서 「불러올 파일」 첫 코드). 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 「불러올 파일」의 묶음 주소를 쓰고, 부품이 여럿이면 합치기 규칙대로 한 묶음으로 합친다. 모양을 직접 정하려면 헤드리스 층만 쓴다([헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md), Tailwind는 [Tailwind](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tailwind.md)). 어느 길이든 글꼴 두 줄을 넣는다.
-3. 규칙 요약을 읽는다. CLI(`npx cherrie init`·`add`)가 `cherrie/AGENTS.cherrie.md`로 함께 넣고, 공개 주소는 <https://yjun1806.github.io/armatura/dist/AGENTS.armatura.md>다. 제품 `AGENTS.md`(없으면 `CLAUDE.md`)가 그 파일을 가리키게 한다.
+3. 규칙 요약을 읽는다. CLI(`npx cherrie init`·`add`)가 `cherrie/AGENTS.cherrie.md`로 함께 넣고, 공개 주소는 <https://yjun1806.github.io/armatura/dist/AGENTS.cherrie.md>다. 제품 `AGENTS.md`(없으면 `CLAUDE.md`)가 그 파일을 가리키게 한다.
 4. 짝 문서의 「마크업」(React면 「React로 쓰기」)을 옮긴다. 쓰는 부품마다 그 부품 짝 문서의 「하지 말 것」을 지킨다. 원칙은 [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md), 문구는 [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md).
 5. 짝 문서의 「끝나면 확인할 것」을 돈다.
 

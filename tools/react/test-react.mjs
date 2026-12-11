@@ -543,7 +543,7 @@ try {
     check(echoed.length === 0 && (await tags('mu-acc')).hidden === 'c', `MultiSelect: 부모가 ["b","a","zz"]·["c"] 를 줘도 되울리지 않는다(${echoed.join(' ')})`);
 
     // 시트 꼴 대화상자: 공급자 <Dialog sheet> 하나가 정한다. 코어가 뿌리에 data-sheet-form 을 적고, CSS 가 390px 에서 그 표지로 시트 꼴을 그린다
-    await page.addStyleTag({ path: path.join(here, '../../dist/armatura.css') });
+    await page.addStyleTag({ path: path.join(here, '../../dist/cherrie.css') });
     await page.setViewportSize({ width: 390, height: 800 });
     const sheetOut = await page.evaluate(() => ['sheet-dlg', 'plain-dlg'].map(id => {
       const el = document.getElementById(id);

@@ -1,10 +1,10 @@
 """install.sh 시험: python3 scripts/test_install.py (다른 셸로: SH=dash python3 scripts/test_install.py)
 
-내려받는 대신 ARMATURA_SOURCE 로 이 저장소 폴더에서 복사하게 해, 임시 폴더에서만 돈다.
+내려받는 대신 CHERRIE_SOURCE 로 이 저장소 폴더에서 복사하게 해, 임시 폴더에서만 돈다.
 - 압축판(--min)으로 받은 두 파일이 scripts/parts.py 의 resolve 가 고른 dist/parts/ 파일을 같은 차례로 이은 것과 같다
   (그 묶음이 전체 파일과 같은 화면을 그리는지는 tools/capture/test-parts.mjs 가 본다)
 - 원본으로 받은 CSS 는 같은 차례의 src/css 파일을 @layer cherrie 하나로 감싼다. JS 는 같은 차례의 src/js 파일이다(원본이 없는 헤드리스 조각 h-*.js 는 압축판)
-- add 를 거듭하면 부품이 쌓이고, remove·update 가 기록(armatura.json)대로 다시 만든다
+- add 를 거듭하면 부품이 쌓이고, remove·update 가 기록(cherrie.json)대로 다시 만든다
 - 모르는 부품·아이콘이면 아무것도 쓰지 않고 실패한다
 - dist/parts.txt 가 parts.json 과 같다(빌드가 낡지 않았다)"""
 import json
@@ -30,7 +30,7 @@ def check(ok, msg):
 
 
 def sh(cwd, *args):
-    env = {**os.environ, "ARMATURA_SOURCE": str(ROOT)}
+    env = {**os.environ, "CHERRIE_SOURCE": str(ROOT)}
     return subprocess.run([os.environ.get("SH", "sh"), str(ROOT / "install.sh"), *args], cwd=cwd, env=env, capture_output=True, text=True)
 
 
@@ -65,7 +65,7 @@ def expected_src(names, icons=()):
 
 
 def state(d):
-    return json.loads((Path(d) / "armatura/armatura.json").read_text())
+    return json.loads((Path(d) / "cherrie/cherrie.json").read_text())
 
 
 def test_parts_txt_fresh():
@@ -86,12 +86,12 @@ def test_same_as_parts():
                     check(False, f"{label} {mode}: 실패 {r.stderr}")
                     continue
                 css, js = (expected_min if mode == "min" else expected_src)(names, icons)
-                out = Path(d) / "armatura"
-                check(body(out / "armatura.css") == css, f"{label} {mode}: CSS 가 parts.py 차례와 다르다")
-                check(body(out / "armatura.js") == js, f"{label} {mode}: JS 가 parts.py 차례와 다르다")
-                head = (out / "armatura.css").read_text().split("\n")[0]
-                check(head.startswith("/* Armatura @local "), f"{label}: 머리 {head!r}")
-                check((out / "AGENTS.armatura.md").read_text() == (ROOT / "dist/AGENTS.armatura.md").read_text(), "규칙 요약 파일")
+                out = Path(d) / "cherrie"
+                check(body(out / "cherrie.css") == css, f"{label} {mode}: CSS 가 parts.py 차례와 다르다")
+                check(body(out / "cherrie.js") == js, f"{label} {mode}: JS 가 parts.py 차례와 다르다")
+                head = (out / "cherrie.css").read_text().split("\n")[0]
+                check(head.startswith("/* Cherrie @local "), f"{label}: 머리 {head!r}")
+                check((out / "AGENTS.cherrie.md").read_text() == (ROOT / "dist/AGENTS.cherrie.md").read_text(), "규칙 요약 파일")
 
 
 def test_check_spacing_skips():
@@ -99,7 +99,7 @@ def test_check_spacing_skips():
     import check_spacing as cs
     with tempfile.TemporaryDirectory() as d:
         sh(d, "add", "Button")
-        line = (Path(d) / "armatura/armatura.css").read_text().split("\n")[0]
+        line = (Path(d) / "cherrie/cherrie.css").read_text().split("\n")[0]
         check(bool(cs.ARMATURA_MARK.match(line)), f"check_spacing 이 설치 머리를 못 알아본다: {line!r}")
 
 
@@ -112,13 +112,37 @@ def test_add_remove_update():
         check(sh(d, "remove", "Dialog").returncode == 0, "remove")
         check(state(d)["components"] == ["Button", "Table"], "remove 뒤 기록")
         css, js = expected_src(["Button", "Table"], ("arrow-right",))
-        check(body(Path(d) / "armatura/armatura.css") == css and body(Path(d) / "armatura/armatura.js") == js, "remove 뒤 두 파일")
+        check(body(Path(d) / "cherrie/cherrie.css") == css and body(Path(d) / "cherrie/cherrie.js") == js, "remove 뒤 두 파일")
         check(sh(d, "update", "--min").returncode == 0, "update --min")
         s = state(d)
         check(s["min"] is True and s["components"] == ["Button", "Table"], f"update 뒤 기록 {s}")
         check(sh(d, "add", "Badge").returncode == 0 and state(d)["min"] is True, "압축판 기록이 다음 add 에도 남는다")
         check(sh(d, "add", "Badge", "--tag", "v0.2.99").returncode != 0, "기록된 판과 다른 --tag 를 add 가 받아들였다")
         check(sh(d, "remove", "Button", "Table", "Badge", "--icons", "arrow-right").returncode != 0, "다 빼기를 받아들였다")
+
+
+def test_moves_a_0_1_folder():
+    """0.1 판 기록(armatura/armatura.json)이 있으면 add 는 거절하고, update --from-armatura 가 cherrie/ 에 새로 만든 뒤 옛 파일에 .bak 을 붙인다"""
+    with tempfile.TemporaryDirectory() as d:
+        old = Path(d) / "armatura"
+        old.mkdir()
+        files = {"armatura.css": "/* 손으로 고침 */", "armatura.js": "mine()", "AGENTS.armatura.md": "옛 규칙",
+                 "armatura.json": '{\n  "tag": "v0.1.9",\n  "min": false,\n  "components": ["Button", "Table"],\n  "icons": ["arrow-right"]\n}\n'}
+        for name, text in files.items():
+            (old / name).write_text(text)
+        r = sh(d, "add", "Dialog")
+        check(r.returncode != 0 and "--from-armatura" in r.stderr, f"0.1 기록이 있는데 add 를 받아들였다: {r.stderr}")
+        check(sorted(p.name for p in old.iterdir()) == sorted(files), "거절한 뒤 옛 파일이 바뀌었다")
+        check(not (Path(d) / "cherrie").exists(), "거절했는데 새 폴더를 만들었다")
+        r = sh(d, "update", "--from-armatura")
+        check(r.returncode == 0, f"update --from-armatura 실패: {r.stderr}")
+        s = state(d)
+        check(s["components"] == ["Button", "Table"] and s["icons"] == ["arrow-right"] and s["tag"] == "local", f"옮긴 기록 {s}")
+        for name, text in files.items():
+            check(not (old / name).exists() and (old / f"{name}.bak").read_text() == text, f"{name} 을 .bak 으로 남기지 않았다")
+        check((Path(d) / "cherrie/cherrie.css").exists() and (Path(d) / "cherrie/AGENTS.cherrie.md").exists(), "새 폴더에 파일이 없다")
+        check(sh(d, "update", "--from-armatura").returncode != 0, "0.1 기록이 없는데 --from-armatura 를 받아들였다")
+        check(sh(d, "add", "Dialog").returncode == 0 and "Dialog" in state(d)["components"], "옮긴 뒤 add 가 이어지지 않는다")
 
 
 def test_layer_name_follows_the_fetched_version():
@@ -129,10 +153,10 @@ def test_layer_name_follows_the_fetched_version():
                 os.symlink(ROOT / name, Path(src) / name)
             css = (ROOT / "tokens.css").read_text()
             (Path(src) / "tokens.css").write_text(css.replace("@layer cherrie {", f"@layer {layer} {{"))
-            env = {**os.environ, "ARMATURA_SOURCE": src}
+            env = {**os.environ, "CHERRIE_SOURCE": src}
             r = subprocess.run([os.environ.get("SH", "sh"), str(ROOT / "install.sh"), "add", "Button"], cwd=d, env=env, capture_output=True, text=True)
             check(r.returncode == 0, f"층 {layer}: 실패 {r.stderr}")
-            out = (Path(d) / "armatura/armatura.css").read_text()
+            out = (Path(d) / "cherrie/cherrie.css").read_text()
             other = "cherrie" if layer == "armatura" else "armatura"
             check(f"\n@layer {layer} {{\n\n" in out and out.rstrip().endswith(f"}} /* @layer {layer} */"), f"층 {layer}: 감싸는 층 이름이 받은 판과 다르다")
             check(f"@layer {other}" not in out, f"층 {layer}: 다른 판의 층 이름 {other} 이 섞였다")
@@ -144,7 +168,7 @@ def test_errors_write_nothing():
         check(r.returncode != 0 and "Nope" in r.stderr, "모르는 부품")
         r = sh(d, "add", "Button", "--icons", "no-such-icon")
         check(r.returncode != 0 and "no-such-icon" in r.stderr, "모르는 아이콘")
-        check(not (Path(d) / "armatura").exists(), "실패했는데 폴더를 만들었다")
+        check(not (Path(d) / "cherrie").exists(), "실패했는데 폴더를 만들었다")
         check(sh(d, "remove", "Button").returncode != 0, "기록 없이 remove")
         check(sh(d, "frobnicate").returncode != 0, "모르는 명령")
         check(sh(d, "add", "Button", "--tag", "latest").returncode != 0, "판 꼴이 아닌 --tag")
@@ -154,7 +178,7 @@ def test_errors_write_nothing():
 
 
 if __name__ == "__main__":
-    for t in (test_parts_txt_fresh, test_same_as_parts, test_check_spacing_skips, test_add_remove_update, test_layer_name_follows_the_fetched_version, test_errors_write_nothing):
+    for t in (test_parts_txt_fresh, test_same_as_parts, test_check_spacing_skips, test_add_remove_update, test_moves_a_0_1_folder, test_layer_name_follows_the_fetched_version, test_errors_write_nothing):
         t()
     if failures:
         print("test_install: 실패\n- " + "\n- ".join(failures))

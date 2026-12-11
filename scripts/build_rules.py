@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""규칙 요약 파일 dist/AGENTS.armatura.md 를 만든다. CLI(cherrie init·add)가 이 파일을 제품의 cherrie/AGENTS.cherrie.md 로 넣는다.
+"""규칙 요약 파일 dist/AGENTS.cherrie.md 를 만든다. CLI(cherrie init·add)가 이 파일을 제품의 cherrie/AGENTS.cherrie.md 로 넣는다.
 
 원천은 USING.md 와 docs/ 의 규칙 파일(docs/principles.md, docs/foundations/*.md)의 절이다(SOURCES). 옮기는 법은 둘이다.
   verbatim  절 본문을 그대로 옮긴다. USING.md 의 절 전부와 「간격 — 그릇이 정한다」(space.md)「상태 색」(color.md)
@@ -9,7 +9,7 @@
 `<Cherrie 원본>/docs/principles.md` 처럼 앞에 원본 표시를 붙인다. 코드 블록 안은 건드리지 않는다.
 글을 손으로 다시 쓰지 않으니 원천을 고치면 이 파일도 다시 만들어야 한다. 원천 절의 제목이 바뀌어 못 찾으면 종료 코드 1이다.
 
-  python3 scripts/build_rules.py            # dist/AGENTS.armatura.md 를 쓴다(build_dist.py 도 함께 쓴다)
+  python3 scripts/build_rules.py            # dist/AGENTS.cherrie.md 를 쓴다(build_dist.py 도 함께 쓴다)
   python3 scripts/build_rules.py --check    # 쓰지 않고, dist/ 의 파일이 원천과 다르면 종료 코드 1
   python3 scripts/build_rules.py -o <폴더>  # 다른 폴더에 쓴다
 """
@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from versioning import REPO  # noqa: E402  저장소 주소는 scripts/versioning.py 한 곳에 있다
 DIST = ROOT / "dist"
-NAME = "AGENTS.armatura.md"
+NAME = "AGENTS.cherrie.md"
 GENERATED = "손으로 고치지 않는다"
 
 ORIGIN = "<Cherrie 원본>"

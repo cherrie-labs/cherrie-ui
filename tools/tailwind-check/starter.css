@@ -3,7 +3,7 @@
 
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/preflight.css" layer(base);
-@import "../../dist/armatura.css";   /* 안에서 @layer cherrie */
+@import "../../dist/cherrie.css";   /* 안에서 @layer cherrie */
 @import "../../dist/tailwind.css";   /* @theme inline + 별칭 변형 */
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 

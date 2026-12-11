@@ -25,13 +25,13 @@ describe("install.sh 와 같은 파일", { skip: (!hasSh && "sh 나 install.sh �
   for (const [name, args] of cases) {
     it(`${name}: CSS·JS·규칙 요약이 같다`, () => {
       const d = fs.mkdtempSync(path.join(os.tmpdir(), "cherrie-install-parity-"));
-      const sh = spawnSync("sh", [INSTALL, "add", ...args, "--dir", "old"], { cwd: d, encoding: "utf8", env: { ...process.env, ARMATURA_SOURCE: PACKAGE_ROOT } });
+      const sh = spawnSync("sh", [INSTALL, "add", ...args, "--dir", "old"], { cwd: d, encoding: "utf8", env: { ...process.env, CHERRIE_SOURCE: PACKAGE_ROOT } });
       assert.equal(sh.status, 0, sh.stderr);
       const js = spawnSync(process.execPath, [BIN, "add", ...args, "--dir", "new", "--source", PACKAGE_ROOT], { cwd: d, encoding: "utf8" });
       assert.equal(js.status, 0, js.stderr);
-      assert.equal(body(path.join(d, "new", "cherrie.css")), body(path.join(d, "old", "armatura.css")));
-      assert.equal(body(path.join(d, "new", "cherrie.js")), body(path.join(d, "old", "armatura.js")));
-      assert.equal(fs.readFileSync(path.join(d, "new", "AGENTS.cherrie.md"), "utf8"), fs.readFileSync(path.join(d, "old", "AGENTS.armatura.md"), "utf8"));
+      assert.equal(body(path.join(d, "new", "cherrie.css")), body(path.join(d, "old", "cherrie.css")));
+      assert.equal(body(path.join(d, "new", "cherrie.js")), body(path.join(d, "old", "cherrie.js")));
+      assert.equal(fs.readFileSync(path.join(d, "new", "AGENTS.cherrie.md"), "utf8"), fs.readFileSync(path.join(d, "old", "AGENTS.cherrie.md"), "utf8"));
     });
   }
 });

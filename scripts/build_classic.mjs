@@ -1,4 +1,4 @@
-// 스크립트 태그 묶음의 헤드리스 조각을 만든다(scripts/classic_js.py 가 불러 build_bundle.py·build_dist.py 에 넘긴다).
+// 스크립트 태그 묶음의 헤드리스 조각을 만든다(scripts/js_sources.py 가 불러 build_bundle.py·build_dist.py 에 넘긴다).
 //   node scripts/build_classic.mjs            → 표준 출력에 JSON { chunks: [{ name, key, text, specs, deps }] }
 // 조각:
 //   h-runtime.js  src/classic/runtime.js 와 그것이 가져오는 모듈 전부(바닐라 연결 층, 효과 실행기, 꾸미기, 아이콘 등록부, 코어의 기계·설정·서식)

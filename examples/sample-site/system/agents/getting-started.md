@@ -189,11 +189,11 @@ Node 18 이상이 있으면 설치 없이 `npx cherrie`로 돌린다.
 
 두 줄은 판을 고정한 jsDelivr 묶음 주소(`cdn.jsdelivr.net/combine/…`)다. 부품이 쓰는 토큰·CSS·스크립트·아이콘의 압축 파일만 jsDelivr가 차례대로 이어 보낸다. Button 하나면 받는 크기가 약 11KB(brotli)다. 다른 아이콘을 더하려면 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸에서 고른다.
 
-전체 파일은 시험하거나 여러 부품을 넓게 쓸 때 부른다. 압축판 `armatura.min.css`(토큰 포함)·`armatura.min.js`가 기본이고, 주석이 있는 원본은 `.min`을 뺀 이름이다.
+전체 파일은 시험하거나 여러 부품을 넓게 쓸 때 부른다. 압축판 `cherrie.min.css`(토큰 포함)·`cherrie.min.js`가 기본이고, 주석이 있는 원본은 `.min`을 뺀 이름이다.
 
 ```text
-https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/armatura.min.css
-https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/armatura.min.js
+https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/cherrie.min.css
+https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/cherrie.min.js
 ```
 
 공개 Pages 주소(`https://yjun1806.github.io/armatura/dist/…`)는 PR이 병합될 때마다 바뀌므로 시험에만 쓴다. 제품은 판을 고정한 주소를 부른다.
@@ -288,7 +288,7 @@ const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 
 ### 0.1에서 옮기기
 
-0.1(Armatura)의 이름은 0.2에서 모두 바뀌었고, 옛 이름을 받아 주는 호환 층은 없다. `cherrie migrate`가 제품 코드의 이름을 바꾼다.
+0.1(Armatura)의 이름은 0.2에서 모두 바뀌었고, 옛 이름을 받아 주는 호환 층은 없다. 스크립트 호출과 마크업 구조도 바뀌었다. `cherrie migrate`가 이름과 클래스로 알 수 있는 마크업 표시를 바꾸고, 스크립트 호출은 직접 옮긴다.
 
 | 무엇 | 0.1 | 0.2 |
 | --- | --- | --- |
@@ -300,7 +300,11 @@ const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 | 닫는 중 상태 | `data-state="closing"` | `data-closing` |
 | CSS 층 | `@layer armatura` | `@layer cherrie` |
 | 전역 객체 | `Armatura` | `Cherrie` |
-| 제품 폴더의 파일 | `armatura/armatura.css` · `armatura.js` | `cherrie/cherrie.css` · `cherrie.js` |
+| 명령형 API | `Armatura.dialog.open(id)` | `Cherrie.get(id).open()` |
+| 인자가 달라진 호출 | `Armatura.accordion.toggle(details, force)` · `Armatura.sidebar.toggle(단추, open)` · `Armatura.appShell.openDetail(패널, 여는 요소)` | `Cherrie.get(뿌리).toggle(순번, force)` · `Cherrie.get(뿌리).toggle(목록 id, open)` · `Cherrie.get(앱 틀).openDetail(패널 id, 여는 요소 id)` |
+| 알림 영역 | 스크립트가 쪽 끝에 만든다 | 쪽에 `<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>`를 둔다. `Cherrie.get("toast-region").show(opts)` |
+| 스크립트가 만들던 구조 | 클래스만 쓰면 스크립트가 감싸거나 표시를 달았다 | `data-cherrie-part`·`data-cherrie` 표시를 마크업에 쓴다(`cherrie migrate`가 단다) |
+| 제품 폴더의 파일 | `armatura/armatura.css` · `armatura.js` · `armatura.json` · `AGENTS.armatura.md` | `cherrie/cherrie.css` · `cherrie.js` · `cherrie.json` · `AGENTS.cherrie.md` |
 
 1. 바뀔 목록을 본다. 파일은 바뀌지 않는다.
 
@@ -322,17 +326,21 @@ const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 
 4. 「바꾸지 않고 알림」에 나온 자리를 직접 고친다.
 
-5. 0.1 설치 명령으로 받은 `armatura/` 폴더가 있으면 0.2 파일로 다시 받는다.
+5. 스크립트 호출을 옮긴다. 부품마다 있던 전역(`Armatura.dialog.open(id)`)은 없어지고 `Cherrie.get(뿌리 요소나 id).<메서드>()` 하나가 되었다. 뿌리는 `data-cherrie`가 달린 요소다. 뿌리가 아니거나 문서에 없으면 `null`이므로, 대상이 없을 수 있는 자리는 `Cherrie.get(x)?.open()`으로 쓴다. 인자가 달라진 호출과 없어진 호출은 `CHANGELOG.md`의 2026-12-11 절 「스크립트 호출」 표에 있고, 나머지 부품의 새 호출은 `components/<이름>/README.md`의 「행동」 절에 있다.
+
+6. 마크업 구조를 확인한다. 옛 스크립트가 스스로 감싸거나 달던 것을 마크업이 직접 쓴다. 3번이 클래스로 알 수 있는 표시(`data-cherrie-part`, `data-cherrie="select"` 등)를 달았다. 나머지는 손으로 쓴다. 알림 영역(Toast), 감싸는 상자 없는 Select, DateInput·TimeInput의 입력 칸 상자, Calendar의 `cherrie-calendar` 클래스가 그 예다. 전체 목록은 그 절의 「마크업」 표에 있다.
+
+7. 0.1 설치 명령으로 받은 `armatura/` 폴더가 있으면 0.2 파일로 다시 받는다.
 
    ```bash
    npx cherrie update --from-armatura
    ```
 
-   `armatura.json`의 부품 목록으로 `cherrie/` 폴더를 만든다. 0.1 파일은 지우지 않고 `.bak`을 붙여 남긴다.
+   `armatura.json`의 부품 목록으로 `cherrie/` 폴더를 만든다. 0.1 파일은 지우지 않고 `.bak`을 붙여 남긴다. 저장소의 `install.sh`(`curl … | sh -s -- …`)로 받았다면 같은 일을 `sh install.sh update --from-armatura`가 한다.
 
-6. 화면의 `<link>`·`<script>` 경로를 `cherrie/cherrie.css`·`cherrie/cherrie.js`로 바꾼다.
+8. 화면의 `<link>`·`<script>` 경로를 `cherrie/cherrie.css`·`cherrie/cherrie.js`로 바꾼다.
 
-7. 두 테마와 390px 폭에서 화면을 연다. 콘솔 오류가 0개인지 본다.
+9. 두 테마와 390px 폭에서 화면을 연다. 콘솔 오류가 0개인지 본다. 뿌리를 문서에서 뺐다 다시 붙이는 화면이면, 값이 기계 안에 사는 부품(MultiSelect·TagInput·OtpInput·Tabs·Pagination·Calendar·Timer·TableOfContents·Mermaid·Combobox)이 마크업의 처음 값으로 돌아가는지도 본다.
 
 - 경로를 주지 않으면 `cherrie migrate`는 돌지 않는다. 현재 폴더 전체를 실수로 바꾸지 않게 한다.
 - `node_modules`·`vendor`·`dist`·`build`·`.next`·`.git` 폴더와 2MB가 넘는 파일은 건너뛴다.
@@ -362,7 +370,7 @@ python3 <원본을 받은 폴더>/scripts/check_spacing.py --root ./src --strict
 - 스크립트와 `.vue`·`.svelte`에서는 `style="…"` 문자열, `.style.padding =` 대입, 객체 속성(`style={{ padding: 16 }}`, `:style="{ padding: '13px' }"`, `const s = { gap: '24px' }`)을 읽는다. 따옴표 없는 숫자는 px로 본다. styled-components·emotion의 `styled.div`·`css` 뒤 템플릿 글자 안 CSS와 Svelte의 `style:padding="…"`도 읽는다.
 - 읽지 않는 꼴도 있다. 변수나 계산으로 만든 값(`padding: base * 2`), Tailwind 같은 유틸리티 클래스(`p-4`), 실행할 때 만드는 스타일은 세지 않는다. 경고가 0이어도 이런 자리는 직접 본다.
 - 보지 않는 폴더는 `node_modules`·`vendor`·`dist`·`build`·`.git`·`.next`·`.nuxt`·`.svelte-kit`이다. `lib`(`src/lib`)는 화면 코드라 본다.
-- 받아 온 Cherrie 파일은 보지 않는다. CSS가 `@layer cherrie {` 블록을 여는 파일, 묶음 주소로 받아 jsDelivr 머리(`Combined by jsDelivr.`)에 원본 저장소 파일이 적힌 파일, 이름이 `armatura.css`·`armatura.js`인 파일이다.
+- 받아 온 Cherrie 파일은 보지 않는다. CSS가 `@layer cherrie {` 블록을 여는 파일, 묶음 주소로 받아 jsDelivr 머리(`Combined by jsDelivr.`)에 원본 저장소 파일이 적힌 파일, 이름이 `cherrie.css`·`cherrie.js`인 파일이다.
 - 판정은 일곱이다(밀도 속성·원시 간격·역할 건너뛰기·숫자 변형·역할 토큰 덮기·작은 변형·옛 쪽 여백). 다른 폴더를 볼 때는 모두 경고이고, `--strict`를 붙이지 않으면 종료 코드는 0이다.
 - 밀도는 `--density compact`처럼 준다. 주지 않으면 검사가 `--root`에서 위로 올라가며 `index.html`·`public/index.html`·`src/app.html`·`app.html`의 `<html data-density>`를 찾는다. `package.json`이나 `.git`이 있는 폴더에서 멈춘다. 못 찾으면 출력 첫 줄에 「밀도: 모른다」를 알리고 「작은 변형」을 세지 않는다.
 - 이 검사는 글자만 읽는다. 브라우저로 띄운 화면은 재지 않으므로, 화면은 두 테마와 390px 폭에서 직접 열어 본다.
@@ -394,7 +402,7 @@ python3 <원본을 받은 폴더>/scripts/check_spacing.py --root ./src --strict
 - **브랜드 색 바꾸기:** `brand-50`~`brand-900` 열 단계만 갈아 끼운다(`python3 scripts/brand.py "#대표색"`). `key`·`key-solid`·`key-text` 같은 의미 토큰은 이 단계를 가리키는 별칭이라 그대로 따라온다. 대표색이 `brand-400`이 되고, 세 조건을 지킨다: `brand-400`이 `neutral-950` 위 4.5:1 이상, `brand-500`이 흰 글자와 4.5:1 이상, `brand-600`이 흰 바탕 위 4.5:1 이상. 대표색의 색상각은 `danger`와 30도 이상 떨어져야 한다. 더 가까우면 `brand.py`가 값을 쓰지 않고 종료 코드 1로 멈춘다(기초 「색」 쪽의 키·위험 색상각). 주 단추를 브랜드 색으로 칠하려면 `accent` 묶음을 `brand-*`로 다시 가리킨다.
 - **글꼴 바꾸기:** `type.families`의 `sans`(본문·표지)·`display`(제목·큰 숫자)·`mono`(코드) 세 줄만 바꾼다. 스타일 이름(`heading-1`, `body` …)은 그대로 둔다. 화면에서 쓰는 클래스는 `cherrie-type-heading-1`, `cherrie-type-body`처럼 `cherrie-type-` 접두가 붙는다.
 - **모양 바꾸기:** 모서리를 더 둥글게, 그림자를 더 깊게 하려면 `radius-*`·`shadow-*` 값을 바꾼다. 컴포넌트 CSS는 손대지 않아도 따라온다.
-- **견본 테마에서 시작하기:** `themes/<id>.css`(먹·숲·자두)를 `tokens.css` 바로 다음에 불러오면 브랜드 색·글꼴·모서리·그림자가 한꺼번에 바뀐다. 한 파일 합본 `dist/armatura.css`를 쓰면 테마를 그 뒤에 불러온다. 합본의 토큰이 층 밖 맨 위에 있어 앞에 둔 테마는 지기 때문이다. 합본을 `<style>`에 통째로 넣는 아티팩트는 테마를 별도 `<style>`로 두고 `@import`를 그 맨 위에 둔다(`themes/README.md` 「쓰는 법」). 내 테마는 `themes/themes.json`에 대표색 하나와 글꼴·모서리·그림자 값을 적고 `python3 scripts/build_tokens.py`로 만든다. 이 네 묶음 밖의 토큰(의미 토큰·간격·밀도)을 적으면 `build_tokens.py`가 테마를 만들다 멈추고, `check_contrast.py`가 견본 테마마다 두 테마 × 프리셋 대비와 키·위험 색상각을 다시 잰다.
+- **견본 테마에서 시작하기:** `themes/<id>.css`(먹·숲·자두)를 `tokens.css` 바로 다음에 불러오면 브랜드 색·글꼴·모서리·그림자가 한꺼번에 바뀐다. 한 파일 합본 `dist/cherrie.css`를 쓰면 테마를 그 뒤에 불러온다. 합본의 토큰이 층 밖 맨 위에 있어 앞에 둔 테마는 지기 때문이다. 합본을 `<style>`에 통째로 넣는 아티팩트는 테마를 별도 `<style>`로 두고 `@import`를 그 맨 위에 둔다(`themes/README.md` 「쓰는 법」). 내 테마는 `themes/themes.json`에 대표색 하나와 글꼴·모서리·그림자 값을 적고 `python3 scripts/build_tokens.py`로 만든다. 이 네 묶음 밖의 토큰(의미 토큰·간격·밀도)을 적으면 `build_tokens.py`가 테마를 만들다 멈추고, `check_contrast.py`가 견본 테마마다 두 테마 × 프리셋 대비와 키·위험 색상각을 다시 잰다.
 - **테마 더하기:** 새 테마는 의미 토큰만 다시 정의하는 블록 하나다. 원시 팔레트는 건드리지 않는다.
 
   ```css

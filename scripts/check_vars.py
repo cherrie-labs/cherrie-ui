@@ -1,6 +1,6 @@
 """묶은 CSS 안의 var(--x) 가 모두 선언됐는지 본다.
 
-build_bundle.py(tokens.css + bundle.css)와 build_dist.py(armatura.css, --pick 최소 묶음)가 묶음을 쓸 때 부른다.
+build_bundle.py(tokens.css + bundle.css)와 build_dist.py(cherrie.css, --pick 최소 묶음)가 묶음을 쓸 때 부른다.
 
 두 가지를 본다.
 1. 폴백이 없는 var(--x) 는 같은 묶음 안에서 `--x:` 로 선언돼 있거나, 부품 스크립트가 값을 넣는 변수여야 한다

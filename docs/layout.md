@@ -182,7 +182,7 @@
 | 3 | 문서 사이트(system)를 옮긴다. 틀을 `assets/app.js` 한 곳이 만들므로 22쪽이 한 번에 바뀐다. 넓은 미리보기는 본문 칸 끝까지로 바꾼다. 목차가 없는 쪽도 옆 열을 비워 두어 본문 시작선과 폭을 모든 쪽에서 같게 둔다(지금은 `data-aside="reserve"`, `tools/capture/test-docs-width.mjs`). 읽는 쪽 글자 규칙을 새 읽는 틀에도 건다 | 22쪽이 판정을 통과한다. 「영역 겹침」 관문 | |
 | 4 | 템플릿과 샘플 사이트를 codemod로 옮긴다. 틀 두 겹 → 한 겹, 서랍용 사이드바 지우기, 클래스 → `data-region`. 템플릿의 로컬 배치 CSS는 손으로 지운다 | `cherrie-app-shell`·`cherrie-page-shell` 사용 0. 템플릿 `<style>`에 `grid-template` 0. 「접기 일치」 관문 | |
 | 5 | 뜨는 면을 옮긴다. Drawer·BottomSheet·MobileMenu·Dialog의 겉 틀을 `cherrie-layer`로, 말풍선·토스트를 `popover`로 | `--cherrie-z-overlay` 이상 토큰 사용 0. 「뜬 면이 맨 위」·「날 z-index」 관문 | |
-| 6 | 옛 CSS·JS를 지우고 CHANGELOG·USING.md·`dist/AGENTS.armatura.md`를 고친다 | `dist/armatura.css` 크기를 전후로 적는다 | |
+| 6 | 옛 CSS·JS를 지우고 CHANGELOG·USING.md·`dist/AGENTS.cherrie.md`를 고친다 | `dist/cherrie.css` 크기를 전후로 적는다 | |
 
 호환은 단계 1~5 동안 옛 클래스의 CSS를 그대로 두는 것으로 한다. 옛 마크업은 감싸는 요소가 두 겹이고 사이드바가 두 벌이라, 새 규칙에 옛 클래스 이름만 붙여서는 같은 그림이 나오지 않는다. Cherrie를 복사해 간 프로젝트에는 codemod 스크립트와 아래 대응표를 준다.
 

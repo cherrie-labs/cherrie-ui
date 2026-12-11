@@ -24,14 +24,14 @@ React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 
 
 전체 파일은 시험하거나 여러 부품을 넓게 쓸 때 부른다. 공개 주소는 저장소 `main`을 내보내므로 PR이 병합될 때마다 바뀐다. 제품에는 판을 고정한 주소를 부르거나 그 판의 파일을 내려받는다.
 
-판은 `v0.2.<N>` 꼴이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>에 있다. 판 고정 주소의 `<N>`에 고른 판 번호를 넣는다. 내려받으려면 `curl -fsSLO https://github.com/yjun1806/armatura/releases/download/v0.2.<N>/armatura.min.css`(스크립트는 `armatura.min.js`, 주석이 있는 원본은 `.min`을 뺀 이름)로 그 판의 릴리스 파일을 받는다. 릴리스 파일은 첫 줄에 판 머리(`/* Armatura @v0.2.<N> …`)가 찍혀 있다.
+판은 `v0.2.<N>` 꼴이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>에 있다. 판 고정 주소의 `<N>`에 고른 판 번호를 넣는다. 내려받으려면 `curl -fsSLO https://github.com/yjun1806/armatura/releases/download/v0.2.<N>/cherrie.min.css`(스크립트는 `cherrie.min.js`, 주석이 있는 원본은 `.min`을 뺀 이름)로 그 판의 릴리스 파일을 받는다. 릴리스 파일은 첫 줄에 판 머리(`/* Armatura @v0.2.<N> …`)가 찍혀 있다.
 
 | 무엇 | 공개 주소(시험용) | 판 고정 주소(제품용) | 원본 저장소 안 경로 |
 | --- | --- | --- | --- |
-| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/armatura.css | `dist/armatura.css` |
-| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/armatura.js | `dist/armatura.js` |
-| CSS 압축판(토큰 포함, 주석·빈칸 없음) | https://yjun1806.github.io/armatura/dist/armatura.min.css | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/armatura.min.css | `dist/armatura.min.css` |
-| 스크립트 압축판 | https://yjun1806.github.io/armatura/dist/armatura.min.js | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/armatura.min.js | `dist/armatura.min.js` |
+| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/cherrie.css | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/cherrie.css | `dist/cherrie.css` |
+| 스크립트 | https://yjun1806.github.io/armatura/dist/cherrie.js | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/cherrie.js | `dist/cherrie.js` |
+| CSS 압축판(토큰 포함, 주석·빈칸 없음) | https://yjun1806.github.io/armatura/dist/cherrie.min.css | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/cherrie.min.css | `dist/cherrie.min.css` |
+| 스크립트 압축판 | https://yjun1806.github.io/armatura/dist/cherrie.min.js | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/cherrie.min.js | `dist/cherrie.min.js` |
 | 본문 글꼴 Pretendard | https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css | 왼쪽과 같다 | 없음(CDN) |
 | 코드 글꼴 IBM Plex Mono | https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap | 왼쪽과 같다 | 없음(CDN) |
 
@@ -127,7 +127,7 @@ React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 
 
 ## 견본 테마
 
-| id | 이름 | 무엇 | CSS(`armatura.css` 뒤에 불러온다) |
+| id | 이름 | 무엇 | CSS(`cherrie.css` 뒤에 불러온다) |
 | --- | --- | --- | --- |
 | `ink` | 먹 | 남색 키 컬러에 명조 제목, 각진 모서리, 얕고 또렷한 그림자다. 글을 오래 읽는 문서·잡지 화면에 맞춘다. | https://yjun1806.github.io/armatura/themes/ink.css |
 | `forest` | 숲 | 초록 키 컬러에 IBM Plex Sans KR, 둥근 모서리, 넓게 퍼지는 그림자다. 손님이 보는 상점·예약 화면에 맞춘다. | https://yjun1806.github.io/armatura/themes/forest.css |
@@ -155,7 +155,7 @@ React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 
 1. `themes/<id>.css`를 제품 저장소에 복사한다.
 2. `tokens.css`와 `bundle.css`를 따로 쓰면 `tokens.css` 바로 다음, `bundle.css`보다 앞에 불러온다. 선택자가 `tokens.css`와 같은 자리(`:root`·`[data-theme]`·시스템 어두운 테마)라 뒤에 온 값이 이긴다.
 3. 글꼴을 내려받는 테마(먹·숲)는 맨 위 `@import` 줄이 있다. 다른 CSS 파일에 붙여 넣으면 그 파일의 맨 위에 둔다.
-4. 토큰이 든 한 파일 합본 `dist/armatura.css`를 쓰면 테마를 그 **뒤에** 불러온다. 합본의 토큰은 층(`@layer`) 밖 파일 맨 위에 있어서, 앞에 둔 테마는 진다.
+4. 토큰이 든 한 파일 합본 `dist/cherrie.css`를 쓰면 테마를 그 **뒤에** 불러온다. 합본의 토큰은 층(`@layer`) 밖 파일 맨 위에 있어서, 앞에 둔 테마는 진다.
 5. 아티팩트처럼 합본을 `<style>`에 통째로 넣으면 테마는 별도 `<style>`로 합본 뒤에 둔다. `@import` 줄은 그 `<style>`의 맨 위에 둔다. 같은 `<style>` 끝에 붙이면 규칙 뒤에 놓인 `@import`를 브라우저가 무시해 글꼴만 빠진다.
 
 주 단추는 견본 테마에서도 검정이다. 상점처럼 `data-preset="consumer"`를 단 손님 화면에서만 브랜드 색 면이 된다(`docs/foundations/color.md` 「소비자 화면 프리셋」).

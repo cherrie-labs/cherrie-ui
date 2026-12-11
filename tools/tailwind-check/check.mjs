@@ -31,7 +31,7 @@ const args = new Set(process.argv.slice(2));
 const wantCases = args.has('--cases') || !args.has('--preflight');
 const wantPreflight = args.has('--preflight') || !args.has('--cases');
 
-const distCss = ['cherrie.css', 'armatura.css'].find(f => existsSync(path.join(root, 'dist', f))) ?? 'armatura.css';
+const distCss = ['cherrie.css', 'cherrie.css'].find(f => existsSync(path.join(root, 'dist', f))) ?? 'cherrie.css';
 
 // ── 빌드 ──
 const variants = [...(await fs.readFile(path.join(root, 'dist/tailwind.css'), 'utf8')).matchAll(/@custom-variant (\S+) \(&\[([^\]]+)\]\);/g)]

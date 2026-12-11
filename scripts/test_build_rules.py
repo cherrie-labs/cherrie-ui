@@ -96,7 +96,7 @@ class RenderTest(unittest.TestCase):
 
 class StaleTest(unittest.TestCase):
     def test_repo_file_is_fresh(self):
-        self.assertEqual(br.main(["--check"]), 0, "dist/AGENTS.armatura.md 가 낡았다. python3 scripts/build_rules.py")
+        self.assertEqual(br.main(["--check"]), 0, "dist/AGENTS.cherrie.md 가 낡았다. python3 scripts/build_rules.py")
 
     def test_check_catches_stale_and_missing(self):
         with tempfile.TemporaryDirectory() as d:

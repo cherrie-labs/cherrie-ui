@@ -6,14 +6,14 @@
 
 1. 바꾼 원본에 따라 만든 파일을 다시 만든다.
    - `tokens.json`을 바꿨으면 `python3 scripts/build_tokens.py`로 `tokens.css`를 다시 만든다.
-   - `src/`를 바꿨으면 `python3 scripts/build_bundle.py`로 `components/bundle.css`·`bundle.js`를 다시 만든다. 이 두 파일은 직접 고치지 않는다.
+   - `src/`를 바꿨으면 `python3 scripts/build_bundle.py`로 `components/bundle.css`·`bundle.js`를 다시 만든다. 이 두 파일은 직접 고치지 않는다. `bundle.js`는 `src/js`의 디자인 층 스크립트 11개와, `scripts/build_classic.mjs`가 코어 모듈마다 만든 헤드리스 조각 67개를 `scripts/js_sources.py`가 정한 차례로 이은 것이다. `build_classic.mjs`는 `build_bundle.py`와 `build_dist.py`가 부르고, esbuild가 필요하므로 처음 한 번 `npm ci --prefix tools/capture`를 돌린다.
    - `tokens.json`을 바꿨으면 `python3 scripts/build_tailwind.py`로 `dist/tailwind.css`(Tailwind v4 `@theme inline`과 상태 별칭 변형)도 다시 만든다. `--check`는 파일이 원천과 맞는지만 본다. 시험은 `python3 scripts/test_build_tailwind.py`이고, 실제 Tailwind 빌드로 하는 확인(층 순서, 유틸리티가 부품을 이기는지, 별칭 변형과 group-·peer- 조합, preflight 견주기)은 `npm ci --prefix tools/tailwind-check` 뒤 `node tools/tailwind-check/check.mjs`다. 이름공간 대응과 겹침 처리는 `docs/tailwind.md`에 있다.
    - JS를 바꿨으면 `python3 scripts/check_js_syntax.py`로 `var`가 없는지 본다(ES2022 문법). 있으면 종료 코드가 1이다.
-   - `src/headless/`나 시범 부품(Dialog·Drawer·Menu·Combobox)의 미리보기·`src/js`를 바꿨으면 헤드리스 시험 둘을 돌린다. `node tools/headless/test-core.mjs`는 코어 단위 시험이고, `node tools/headless/test-browser.mjs`(처음 한 번 `npm ci --prefix tools/capture`)는 옛 미리보기·경계 장면 쪽과 동작·캡처를 견준다. 견줄 옛 미리보기는 작업 트리의 파일이 아니라 `tools/headless/legacy.json`이 적은 태그의 파일이다. 태그가 없으면 `git fetch origin tag legacy-0.1-baseline`으로 받는다. React·Vue 시험(`node tools/react/test-react.mjs`)도 같은 태그와 견준다. 실패가 있으면 둘 다 종료 코드가 1이다. 계약(`src/headless/CONTRACT.md`·`core/contract.d.ts`)을 바꾸면 그 문서의 「계약 변경 기록」에 한 줄을 더한다.
+   - `src/headless/`·`src/classic/`·`src/design/`·`src/js/`를 바꿨으면 `python3 scripts/build_bundle.py`로 묶음을 다시 만들고 헤드리스 시험 둘을 돌린다. `node tools/headless/test-core.mjs`는 코어 단위 시험이다. `node tools/headless/test-browser.mjs`(처음 한 번 `npm ci --prefix tools/capture`)는 부품 미리보기와 경계 장면 쪽(`edge.html`)에 지금 묶음을 끼워 그리고, 태그 `legacy-0.1-baseline`의 옛 쪽과 동작·캡처를 견준다. 시험 서버 `tools/headless/serve.mjs`가 미리보기 머리의 `standalone.js` 줄을 지금 묶음(`components/bundle.js`)과 `tools/headless/boot.js`를 싣는 줄로 바꿔 끼운다. 견줄 옛 쪽은 작업 트리의 파일이 아니라 `tools/headless/legacy.json`이 적은 태그의 파일이다. 태그가 없으면 `git fetch origin tag legacy-0.1-baseline`으로 받는다. React·Vue 시험(`node tools/react/test-react.mjs`)도 같은 태그와 견준다. 실패가 있으면 둘 다 종료 코드가 1이다. 계약(`src/headless/CONTRACT.md`·`core/contract.d.ts`)을 바꾸면 그 문서의 「계약 변경 기록」에 한 줄을 더한다.
    - CSS·JS·마크업의 상태 속성을 바꿨으면 `python3 scripts/check_state_attrs.py`로 상태 규칙을 본다. `data-state`·`data-loading`이 남았거나, `src/css`가 `aria-*`·브라우저 상태와 뜻이 같은 `data-*`(`data-selected`·`data-disabled`·`data-busy` 같은 것)를 선택자로 읽으면 종료 코드가 1이다. 시험은 `python3 scripts/test_check_state_attrs.py`.
    - 부위 대응표(`src/partmap/*.json`)나 생성기 틀(`scripts/gen/`)을 바꿨으면 `node scripts/gen/build.mjs`로 `src/design/partmap.js`·`icons.js`와 스타일 입힌 부품(`src/react/`·`src/vue/`)을 다시 만든다. 생성물은 직접 고치지 않는다(`test-built-fresh`가 한 글자 차이도 잡는다). `node tools/headless/test-partmap.mjs`는 대응표의 클래스가 `src/css`에 있는지, 코어 부위가 모두 대응표에 있는지 본다. React·Vue 쪽 시험은 `npm ci --prefix tools/react && npm ci --prefix tools/react/r18` 뒤 `node tools/react/test-react.mjs`다. 타입(`types-check.tsx`가 지나고 반례 `types-neg.tsx`가 막히는지), 서버 그리기(섬마다 다른 id, 틀 없는 생성 부위 자리), 미리보기와의 동작·캡처 견주기(React 19·18, StrictMode, 수화, 390px 어두운 테마), 제어 값과 여러 루트, 경계 장면(`edge.html`: 요청-승인, 번쩍임, 조건부·Suspense 뿌리, 작성자 ARIA, `onCancel`), Vue Dialog와 템플릿 꼴(`vue-edge.html`), Tailwind만으로 꾸민 쪽을 본다. 코어 없는 부품(`"static": true`)은 `node tools/react/test-static.mjs`(React 19·18·Vue 서버 그리기가 미리보기와 같은 DOM인지, 대응표를 깨뜨리면 잡는지)로도 보고, `test-partmap`이 CSS·미리보기·README의 부품 클래스가 대응표에 빠지지 않았는지 본다. 새 부품 클래스를 CSS에 더했다면 대응표에도 더한다. 꼴은 `src/partmap/README.md`에 있다.
    - CSS·JS·HTML의 화면 폭 쿼리(`@media`·`matchMedia`)를 바꿨으면 `python3 scripts/check_media_widths.py`로 값이 정해진 목록(639.98/640 · 767.98/768 · 1023.98/1024 · 1279.98/1280px와 휴대폰 안 경계 479.98 · 419.98 · 359.98px) 안인지 본다. 목록 밖이면 종료 코드가 1이다. 컨테이너 쿼리(`@container`)는 보지 않는다. 시험은 `python3 scripts/test_check_media_widths.py`다. 범위 문법(`width < 640px`)·em 단위·`matchMedia?.(`·객체 속성 문자열·JS 폭 비교(`innerWidth < N`, `*_BELOW = N`)도 본다. 표 쌓기 컨테이너 경계(639.98px)가 화면 경계와 맞는지는 `node tools/capture/test-table-stack-edge.mjs`(화면 폭 600~640px 에서 쌓기 표가 쌓이고 넘치지 않는지)가 잰다.
-   - 합본이나 규칙 문서를 바꿨으면 `python3 scripts/build_dist.py`로 `dist/`(합본·압축판·부품별 압축 파일 `parts/`와 `parts.json`·컴포넌트 목록·규칙 요약 파일)를 다시 만든다. 압축은 `tools/capture`의 개발 의존 esbuild가 하므로 먼저 `npm ci --prefix tools/capture`를 한 번 돌린다. 규칙 요약 파일 `dist/AGENTS.armatura.md`는 `python3 scripts/build_rules.py`가 `USING.md`·`docs/`에서 만들고, 원천을 고친 뒤 다시 만들지 않으면 `python3 scripts/test_build_dist.py`가 실패한다.
+   - 합본이나 규칙 문서를 바꿨으면 `python3 scripts/build_dist.py`로 `dist/`(합본·압축판·부품별 압축 파일 `parts/`와 `parts.json`·컴포넌트 목록·규칙 요약 파일)를 다시 만든다. 압축은 `tools/capture`의 개발 의존 esbuild가 하므로 먼저 `npm ci --prefix tools/capture`를 한 번 돌린다. 규칙 요약 파일 `dist/AGENTS.cherrie.md`는 `python3 scripts/build_rules.py`가 `USING.md`·`docs/`에서 만들고, 원천을 고친 뒤 다시 만들지 않으면 `python3 scripts/test_build_dist.py`가 실패한다.
    - 문서 사이트가 읽는 원천(`docs/`·`USING.md`·`patterns.md`·`copy.md`·`tokens.json`·`components/`)을 바꿨으면 `python3 examples/sample-site/system/build.py`로 문서 사이트의 데이터 파일(`assets/data.js` 등)을 다시 만든다.
    - Cherrie에 컴포넌트를 더할 때는 `cherrie-<이름>`으로 짓는다. `docs/extending.md`의 `app-<이름>`은 가져다 쓰는 사람의 제품 컴포넌트 이름이다.
    - 문서 사이트와 짝 문서에는 Cherrie를 가져다 쓰는 사람용 글만 싣는다. 원천 문서의 빌드·시험·캡처 도구 이야기(`build_bundle.py`, `tools/capture/` 같은 이름이 든 문장, 「점검 순서」·「지금 보이는 결함」·「새 아이콘 들이기」 절)는 `examples/sample-site/system/public_scope.py`가 옮길 때 뺀다. 원천에는 그대로 써도 된다. 이름 없이 서술한 고친 기록·판정 설명은 `### 고친 기록`·`### 캡처 판정` 절로 묶어야 빠진다. 이 문서·`docs/repository.md`·`CHANGELOG.md`는 문서 사이트에 쪽이 없다. `node tools/capture/test-public-scope.mjs`가 그린 쪽과 짝 문서에서 그런 이름을 다시 찾는다.
@@ -32,7 +32,7 @@
 
 ## 판과 릴리스
 
-판은 `v<주>.<부>.<N>`이다. 주·부 판은 저장소 루트 `VERSION` 파일(`0.1`)이 정하고, N은 사람이 정하지 않는다. `main`에 PR 하나가 병합되면 `.github/workflows/release.yml`이 돈다. 이 워크플로가 같은 주·부 판의 태그(`v0.1.*`) 가운데 가장 큰 N에 1을 더해(태그가 없으면 0) 그 커밋에 태그를 달고 GitHub 릴리스를 만든다. 릴리스 본문은 GitHub가 지난 판 뒤 병합된 PR 제목과 링크로 채우고(`--generate-notes`), 판 머리를 찍은 `armatura.css`·`armatura.js`와 압축판 `armatura.min.css`·`armatura.min.js`를 첨부한다. 부품별 압축 파일(`dist/parts/`)에는 판을 찍지 않는다. jsDelivr 묶음 주소가 그 태그의 저장소 파일을 그대로 이어 보낸다. 목록은 <https://github.com/yjun1806/armatura/releases>.
+판은 `v<주>.<부>.<N>`이다. 주·부 판은 저장소 루트 `VERSION` 파일(`0.1`)이 정하고, N은 사람이 정하지 않는다. `main`에 PR 하나가 병합되면 `.github/workflows/release.yml`이 돈다. 이 워크플로가 같은 주·부 판의 태그(`v0.1.*`) 가운데 가장 큰 N에 1을 더해(태그가 없으면 0) 그 커밋에 태그를 달고 GitHub 릴리스를 만든다. 릴리스 본문은 GitHub가 지난 판 뒤 병합된 PR 제목과 링크로 채우고(`--generate-notes`), 판 머리를 찍은 `cherrie.css`·`cherrie.js`와 압축판 `cherrie.min.css`·`cherrie.min.js`를 첨부한다. 부품별 압축 파일(`dist/parts/`)에는 판을 찍지 않는다. jsDelivr 묶음 주소가 그 태그의 저장소 파일을 그대로 이어 보낸다. 목록은 <https://github.com/yjun1806/armatura/releases>.
 
 - **판을 올리지 않는다.** N은 병합마다 저절로 오른다. 태그를 손으로 달거나 지우지 않는다.
 - **주·부 판 바꾸기:** 호환이 깨지는 큰 묶음을 낼 때 `VERSION`을 `0.2`로 바꾸는 PR을 병합한다. 그 병합 커밋이 `v0.2.0`이 되고 N은 0부터 다시 센다.
@@ -58,8 +58,8 @@
 
 | 경로 | 가리키는 파일 | 만드는 쪽 |
 | --- | --- | --- |
-| `cherrie/css` | `dist/armatura.css` | `build_dist.py` |
-| `cherrie/js`(임시) | `dist/armatura.js` | `build_dist.py`. 헤드리스가 아직 시범 3부품뿐이라 바닐라 합본을 낸다. 0.2.0 전에 headless로 대체할지 다시 정한다 |
+| `cherrie/css` | `dist/cherrie.css` | `build_dist.py` |
+| `cherrie/js` | `dist/cherrie.js` | `build_dist.py`. 스크립트 태그 한 줄로 싣는 합본이다(전역 `Cherrie`, 문서가 준비되면 스스로 시작). 헤드리스 코어와 바닐라 연결 층, 디자인 층 꾸밈을 `scripts/build_classic.mjs`가 묶는다 |
 | `cherrie/headless` | `dist/headless/index.js` | 코어(명세·기계)와 바닐라 연결 층(`start`)을 함께 내보낸다. 헤드리스 빌드가 만든다(아직 없다) |
 | `cherrie/react` | `dist/react/index.js` | React 연결 층(`createComponent` 등)과 디자인 입힌 생성 부품을 함께 내보낸다. React 빌드가 만든다(아직 없다) |
 | `cherrie/tailwind.css` | `dist/tailwind.css` | Tailwind 생성기 |
@@ -75,7 +75,7 @@ CLI는 `bin/cherrie.mjs`와 `cli/`다. 외부 의존이 없고 Node 18 이상이
 | --- | --- |
 | `init` | `<폴더>/start.css`(층 순서가 맞는 시작 CSS)와 `AGENTS.cherrie.md`를 넣는다. Tailwind·React 여부는 플래그나 질문, `package.json` 감지로 정한다 |
 | `add <부품…>` | 고른 부품만 담은 `<폴더>/cherrie.css`·`cherrie.js`를 만든다. `dist/parts.txt`를 읽는 규칙은 `scripts/parts.py`의 `resolve`·옛 `install.sh`와 같다 |
-| `update` | 기록(`<폴더>/cherrie.json`)대로 새 판으로 다시 만든다. 판을 안 주면 이 CLI 판(0.2)의 가장 새 릴리스다. 0.1 태그로는 만들지 않는다. 0.1 판 기록(`armatura.json`)이 있으면 거절하고, `cherrie migrate` 뒤 `update --from-armatura`를 돌리면 `cherrie/`에 새로 만들고 옛 파일을 `.bak`으로 옮긴다(지우지 않는다) |
+| `update` | 기록(`<폴더>/cherrie.json`)대로 새 판으로 다시 만든다. 판을 안 주면 이 CLI 판(0.2)의 가장 새 릴리스다. 0.1 태그로는 만들지 않는다. 0.1 판 기록(`armatura/armatura.json`)이 있으면 거절하고, `cherrie migrate` 뒤 `update --from-armatura`를 돌리면 `cherrie/`에 새로 만들고 옛 파일을 `.bak`으로 옮긴다(지우지 않는다) |
 | `migrate <경로…>` | `scripts/migrate/rules.json`으로 옛 이름을 새 이름으로 바꾼다. 경로는 필수다(`.`로 돌지 않는다). 목록을 먼저 보이고 확인을 받는다(`--yes`, `--dry-run`). `dist`·`build`·`.next`·`out`·`coverage`·`node_modules`·`.git`·`vendor`와 2MB 넘는 파일은 건너뛴다. BOM·CRLF를 보존하고, 모든 대상의 쓰기 권한을 먼저 본 뒤 임시 파일에 써서 바꿔 넣는다. CSS 표준 `ui-monospace` 같은 키워드와 Tailwind `@theme` 블록이 선언한 변수는 바꾸지 않는다 |
 | `docs <부품>` | `examples/sample-site/system/agents/components/<이름>.md`를 그대로 출력한다 |
 | `remove`·`list` | 옛 `install.sh`가 하던 일이다 |

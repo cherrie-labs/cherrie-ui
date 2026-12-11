@@ -24,7 +24,7 @@ for (const f of ['tokens.css', 'tokens.json', 'src/js/00-core.js', 'tools/captur
 let r = await pick(['components/Badge/README.md']);
 assert.deepEqual(r.names, ['Badge']);
 // 3. 만든 파일만 바뀌면 찍을 것이 없다
-r = await pick(['components/bundle.css', 'dist/armatura.css', 'examples/sample-site/system/assets/data.js']);
+r = await pick(['components/bundle.css', 'dist/cherrie.css', 'examples/sample-site/system/assets/data.js']);
 assert.equal(r.all, false); assert.deepEqual(r.names, []);
 // 4. 샘플 사이트 폴더는 그 사이트 쪽 전부, 다른 사이트는 없다
 r = await pick(['examples/sample-site/booking/reserve.html']);

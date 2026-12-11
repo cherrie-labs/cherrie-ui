@@ -1,11 +1,11 @@
 # Cherrie 저장소의 에이전트 안내
 
-이 파일은 에이전트가 Cherrie 문서 사이트 링크나 이 저장소에서 일을 시작하는 순서를 적는다. 복사해 간 제품 안에서 지킬 화면 규칙의 요약은 [`dist/AGENTS.armatura.md`](dist/AGENTS.armatura.md)가 맡는다.
+이 파일은 에이전트가 Cherrie 문서 사이트 링크나 이 저장소에서 일을 시작하는 순서를 적는다. 복사해 간 제품 안에서 지킬 화면 규칙의 요약은 [`dist/AGENTS.cherrie.md`](dist/AGENTS.cherrie.md)가 맡는다.
 
 | 파일 | 맡는 일 |
 | --- | --- |
 | `AGENTS.md`(이 파일) | 링크·저장소에서 시작하는 순서, 문서 사이트 주소를 짝 문서 주소로 바꾸는 규칙 |
-| [`dist/AGENTS.armatura.md`](dist/AGENTS.armatura.md) | 규칙 요약. CLI가 제품의 `cherrie/AGENTS.cherrie.md`로 넣고, 제품의 `AGENTS.md`가 가리킨다 |
+| [`dist/AGENTS.cherrie.md`](dist/AGENTS.cherrie.md) | 규칙 요약. CLI가 제품의 `cherrie/AGENTS.cherrie.md`로 넣고, 제품의 `AGENTS.md`가 가리킨다 |
 | [`llms.txt`](llms.txt) | 짝 문서 전체 목록(종류별). 공개 주소 https://yjun1806.github.io/armatura/llms.txt |
 | [`skills/armatura/SKILL.md`](skills/armatura/SKILL.md) | 같은 순서를 Claude Code 스킬로 묶은 것 |
 
@@ -15,8 +15,8 @@
 
 1. 문서 사이트 링크를 받았으면 아래 표로 그 쪽의 짝 문서 주소를 구한다.
 2. 짝 문서를 원문 그대로 받는다. 공개 주소는 `curl -fsSL <주소>`로, `file://` 주소는 그 경로의 파일을 읽는다. 요약해 돌려주는 가져오기 도구는 코드 블록을 줄이므로 쓰지 않는다.
-3. 길을 고르고 쓰는 부품만 받는다. React 앱이면 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 CSS를 불러오고 `cherrie/react`의 부품을 쓴다(짝 문서 「React로 쓰기」). 모양을 직접 정하면 헤드리스 층만 쓴다. React에서는 `cherrie/headless`의 명세를 `cherrie/react`의 `createComponent`에 넘겨 부위 컴포넌트를 만들고, 프레임워크가 없으면 `cherrie/headless`의 `start()`를 부른다(`docs/headless.md`, Tailwind는 `docs/tailwind.md`). 프레임워크 없는 HTML이면 CLI `npx cherrie init` 뒤 `npx cherrie add <부품 이름…>`으로 제품 폴더 `cherrie/`에 고른 부품만 담은 `cherrie.css`·`cherrie.js`를 넣는다(짝 문서 「불러올 파일」 첫 코드). 부품을 더하면 `add`, 판을 올리면 `update`를 같은 꼴로 돌린다. 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 「불러올 파일」의 묶음 주소 두 줄(판을 고정한 jsDelivr 주소)을 쓰고, 부품이 여럿이면 같은 절의 합치기 규칙대로 한 묶음으로 합친다. 글꼴 두 줄도 넣는다. 전체 파일(`dist/armatura.min.css`·`armatura.min.js`)은 시험하거나 여러 부품을 넓게 쓸 때 쓰고, 이 저장소 안이면 `dist/`의 파일을 쓴다.
-4. 규칙 요약 [`dist/AGENTS.armatura.md`](dist/AGENTS.armatura.md)를 읽는다. CLI(`init`·`add`)는 이 파일을 제품의 `cherrie/AGENTS.cherrie.md`로 함께 넣는다. 제품 `AGENTS.md`(없으면 `CLAUDE.md`)에 「화면 규칙은 cherrie/AGENTS.cherrie.md를 따른다」를 더한다.
+3. 길을 고르고 쓰는 부품만 받는다. React 앱이면 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 CSS를 불러오고 `cherrie/react`의 부품을 쓴다(짝 문서 「React로 쓰기」). 모양을 직접 정하면 헤드리스 층만 쓴다. React에서는 `cherrie/headless`의 명세를 `cherrie/react`의 `createComponent`에 넘겨 부위 컴포넌트를 만들고, 프레임워크가 없으면 `cherrie/headless`의 `start()`를 부른다(`docs/headless.md`, Tailwind는 `docs/tailwind.md`). 프레임워크 없는 HTML이면 CLI `npx cherrie init` 뒤 `npx cherrie add <부품 이름…>`으로 제품 폴더 `cherrie/`에 고른 부품만 담은 `cherrie.css`·`cherrie.js`를 넣는다(짝 문서 「불러올 파일」 첫 코드). 부품을 더하면 `add`, 판을 올리면 `update`를 같은 꼴로 돌린다. 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 「불러올 파일」의 묶음 주소 두 줄(판을 고정한 jsDelivr 주소)을 쓰고, 부품이 여럿이면 같은 절의 합치기 규칙대로 한 묶음으로 합친다. 글꼴 두 줄도 넣는다. 전체 파일(`dist/cherrie.min.css`·`cherrie.min.js`)은 시험하거나 여러 부품을 넓게 쓸 때 쓰고, 이 저장소 안이면 `dist/`의 파일을 쓴다.
+4. 규칙 요약 [`dist/AGENTS.cherrie.md`](dist/AGENTS.cherrie.md)를 읽는다. CLI(`init`·`add`)는 이 파일을 제품의 `cherrie/AGENTS.cherrie.md`로 함께 넣는다. 제품 `AGENTS.md`(없으면 `CLAUDE.md`)에 「화면 규칙은 cherrie/AGENTS.cherrie.md를 따른다」를 더한다.
 5. 짝 문서의 「마크업」(React면 「React로 쓰기」, 템플릿은 「이 템플릿 스타일로 만들기」와 「전체 마크업」)을 옮긴다. 쓰는 부품마다 그 부품의 짝 문서를 열어 「하지 말 것」을 지킨다.
 6. 짝 문서 「끝나면 확인할 것」을 돈다. 콘솔 오류 0, 두 테마, 390px 가로 넘침, 키보드, `check_spacing.py` 간격 검사다.
 

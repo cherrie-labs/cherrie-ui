@@ -19,7 +19,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 /* 미리보기 쪽 머리의 standalone.js 를 바꿔 끼운다. legacy.js 는 시범 부품 밖의 옛 행동(Segmented 등)이다.
    React 는 본문을 #root(display: contents)에 그리므로, 미리보기 CSS 에 「body > :is(.pv-col …)」 규칙이 있으면 그 규칙을 #root 아래에도 건다
    (쪽 틀 맞춤이고 부품과 상관없다). 규칙이 없는 미리보기(TopNav 등)에는 걸지 않는다 */
-const head = bundle => `<link rel="stylesheet" href="../../dist/armatura.css">
+const head = bundle => `<link rel="stylesheet" href="../../dist/cherrie.css">
 <link rel="stylesheet" href="../../tools/headless/compat-state.css">
 <style>html{background:var(--cherrie-bg);color:var(--cherrie-text)}</style>
 <script>(() => { const t = new URLSearchParams(location.search).get("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); })();</script>

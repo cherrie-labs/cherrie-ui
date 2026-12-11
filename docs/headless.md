@@ -10,6 +10,25 @@ Cherrie 헤드리스는 부품의 행동과 접근성만 맡고 모양은 정하
 | React, Cherrie 디자인 그대로 | `cherrie/react`의 부품(`Dialog`, `Menu` …) | 부품이 `cherrie-` 클래스를 단 요소를 그린다 |
 | React, 모양은 직접 | `cherrie/headless`의 명세와 `cherrie/react`의 `createComponent` | 부위 컴포넌트가 클래스 없는 요소를 그린다 |
 
+## 스크립트 태그 한 줄로 쓰기
+
+`cherrie.js`(압축판 `cherrie.min.js`, 묶음 주소)를 `<script>` 한 줄로 부르면 전역 `Cherrie`가 생기고 스스로 시작한다. 시작 코드를 따로 쓰지 않는다. 문서를 읽는 중이면 `DOMContentLoaded` 뒤에 붙고, 이미 다 읽었으면 스크립트가 실행될 때 붙는다.
+
+```html
+<script src="cherrie/cherrie.js" defer></script>
+```
+
+시작한 뒤에는 `Cherrie`에 네 메서드가 생긴다.
+
+| 호출 | 하는 일 |
+| --- | --- |
+| `Cherrie.get(뿌리 요소나 id)` | 그 부품의 명령형 API를 돌려준다. 아직 붙지 않은 뿌리면 그 자리에서 붙인다. 뿌리(`data-cherrie`가 달린 요소)가 아니거나 문서에 없으면 `null`이다 |
+| `Cherrie.sync(요소)` | 그 뿌리(또는 그 안의 원본 요소)의 부품이 문서를 다시 읽는다. 속성이 아니라 값(`option.selected = true`)을 코드로 바꾸고 사건을 내지 않았을 때 부른다 |
+| `Cherrie.stop()` | 붙인 부품을 모두 떼고 문서 감시를 멈춘다 |
+| `Cherrie.machine(요소)` | 붙은 상태 기계를 돌려준다. 시험용이다 |
+
+디자인 층의 그리기 스크립트와 도우미(`Cherrie.icon`, `Cherrie.format`, `Cherrie.datatable.*`, `Cherrie.chart` …)도 같은 전역에 있다. 부품의 행동(열기·키보드·초점·속성)은 이 전역이 아니라 코어가 맡는다.
+
 ## 바닐라 마크업에 붙이기
 
 행동이 있는 부품은 뿌리 요소에 `data-cherrie="<이름>"`을 단다. 스크립트가 문서에서 이 속성을 찾아 붙고, 나중에 들어오거나 빠지는 요소도 지켜본다.

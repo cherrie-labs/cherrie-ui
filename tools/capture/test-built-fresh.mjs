@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const BUILT = [
   'components/bundle.css', 'components/bundle.js',
-  'dist/armatura.css', 'dist/armatura.js', 'dist/armatura.min.css', 'dist/armatura.min.js', 'dist/components.json', 'dist/parts.json', 'dist/AGENTS.armatura.md', 'dist/tailwind.css',
+  'dist/cherrie.css', 'dist/cherrie.js', 'dist/cherrie.min.css', 'dist/cherrie.min.js', 'dist/components.json', 'dist/parts.json', 'dist/AGENTS.cherrie.md', 'dist/tailwind.css',
   'examples/sample-site/system/assets/data.js', 'examples/sample-site/system/assets/component-docs.js', 'examples/sample-site/system/assets/playground-data.js', 'examples/sample-site/system/assets/playground-assets.js', 'examples/sample-site/system/assets/parts-data.js'
 ];
 const BUILDS = ['scripts/build_bundle.py', 'scripts/build_dist.py', 'scripts/build_tailwind.py', 'examples/sample-site/system/build.py'];

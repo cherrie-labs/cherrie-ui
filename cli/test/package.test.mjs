@@ -30,8 +30,8 @@ describe("package.json", () => {
   });
 
   it("임시 ./js(바닐라 합본)와 압축판이 files 에 든다", () => {
-    assert.equal(pkg.exports["./js"], "./dist/armatura.js");
-    assert.ok(pkg.files.includes("dist/armatura.js") && pkg.files.includes("dist/armatura.min.js"));
+    assert.equal(pkg.exports["./js"], "./dist/cherrie.js");
+    assert.ok(pkg.files.includes("dist/cherrie.js") && pkg.files.includes("dist/cherrie.min.js"));
   });
 
   it("files 가 시험·개발용 폴더를 담지 않는다", () => {

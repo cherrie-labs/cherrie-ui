@@ -15,7 +15,7 @@ import { legacyPath, legacyRoot } from './legacy.mjs';
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 /* 지금 묶음을 싣는 머리. boot.js 는 묶음 뒤에 와서 장면이 쓰는 이름(window.CherrieHeadless)과 준비 표시(data-headless-ready)를 단다 */
-const HEAD = `<link rel="stylesheet" href="../../dist/armatura.css">
+const HEAD = `<link rel="stylesheet" href="../../dist/cherrie.css">
 <link rel="stylesheet" href="../../tools/headless/compat-state.css">
 <style>html{background:var(--cherrie-bg);color:var(--cherrie-text)}</style>
 <script src="../../components/bundle.js"></script>

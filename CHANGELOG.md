@@ -6,6 +6,78 @@
 
 새 변경은 그날 날짜 절(`## 2026-12-08` 꼴)에 적는다. 맨 위 절이 오늘 날짜가 아니면 그 위에 오늘 날짜 절을 새로 연다. 판 태그는 손으로 달지 않는다. 워크플로가 단다.
 
+## 2026-12-11
+
+### 복사해 간 제품이 고칠 것
+
+스크립트 묶음(`cherrie.js`·`cherrie.min.js`, 묶음 주소, 부품별 `parts/js/`)의 행동 코드가 헤드리스 코어로 바뀌었다. CSS는 바뀌지 않았다. 바뀐 것은 스크립트를 부르는 이름, 옛 스크립트가 스스로 만들던 구조를 마크업에 직접 쓰는 자리, 배포 파일 이름이다. 옛 전역 API는 남기지 않았으므로 고치지 않으면 `Cherrie.dialog.open(…)` 같은 호출이 `TypeError`로 멈춘다. `python3 scripts/migrate/migrate.py`(`cherrie migrate`)는 클래스로 알 수 있는 표시(마크업 묶음의 첫 행)만 달고 API 호출은 바꾸지 않는다. 호출은 손으로 옮긴다.
+
+**스크립트 호출**
+
+| 무엇이 바뀌었나 | 제품이 할 일 |
+| --- | --- |
+| 부품별 전역 이름공간 48개(`Cherrie.dialog`, `Cherrie.toast`, `Cherrie.select`, `Cherrie.stepper` …)와 `Cherrie.modal`·`Cherrie.float`·`Cherrie.fieldError`·`Cherrie.nowFor`·`Cherrie.overflow`·`Cherrie.dateUtil`·`Cherrie.listbox`가 없어졌다. 대신 `Cherrie.get(<뿌리 요소나 id>).<메서드>()` 하나로 부른다. 뿌리는 `data-cherrie="<부품>"`이 달린 요소다. 아직 붙지 않은 뿌리면 `get`이 그 자리에서 붙인다. 뿌리가 아니거나 문서에 없으면 `null`을 돌려준다 | 첫 인자였던 요소(또는 id)를 `get`으로 옮긴다. `Cherrie.dialog.open("dlg")` → `Cherrie.get("dlg").open()`, `Cherrie.stepper.set(el, 2)` → `Cherrie.get(el).set(2)`. 옛 호출은 대상이 없으면 조용히 넘어갔으므로, 대상이 없을 수 있는 자리는 `Cherrie.get(x)?.open()`으로 쓴다. 아래 행의 호출은 인자나 이름도 바뀌었다. 나머지 부품의 새 호출은 `components/<이름>/README.md`의 「행동」 절에 있다 |
+| `Cherrie.accordion.toggle(details, force)` | `Cherrie.get(접이 묶음 뿌리).toggle(순번, force)`. 순번은 0부터다. 뿌리에 `data-cherrie="accordion"`이 있어야 붙는다(아래 마크업 행) |
+| `Cherrie.sidebar.toggle(단추, open)`·`Cherrie.sidebar.select(항목 요소)` | `Cherrie.get(사이드바 뿌리).toggle(목록 id, open)`(목록 id는 단추의 `aria-controls` 값), `Cherrie.get(사이드바 뿌리).select(순번)`(0부터) |
+| `Cherrie.appShell.openDetail(패널, 여는 요소)`·`closeDetail(패널)`·`toggleDetail(패널)`, `Cherrie.appShell.setDetail(패널, open, 여는 요소)` | `Cherrie.get(앱 틀).openDetail(패널 id, 여는 요소 id)`, `closeDetail(패널 id)`, `toggleDetail(패널 id)`. 패널과 여는 요소는 요소가 아니라 id 글자로 준다. `setDetail`은 없으므로 `open ? openDetail(id, 여는 요소 id) : closeDetail(id)`로 쓴다 |
+| `Cherrie.toc.fromHeadings(목차, 본문, 선택자)` | `Cherrie.get(목차).fromHeadings(본문 id, 선택자)`. 본문은 요소가 아니라 id 글자다 |
+| `Cherrie.contextMenu.open(영역, x, y, from)` | `Cherrie.get(영역).open(x, y)`. `from` 인자가 없고, 어느 요소에서 열었는지는 `cherrie-context-menu:select`의 `detail.target`(가장 가까운 `[data-context-target]`)으로 받는다 |
+| `Cherrie.treeList.expand(항목, open)`·`Cherrie.treeList.select(항목)` | `Cherrie.get(나무 뿌리).expand(값, open)`, `Cherrie.get(나무 뿌리).select(값)`. 값은 항목 요소가 아니라 항목의 `data-value` 글자다 |
+| `Cherrie.select.open(select, opts)`·`Cherrie.select.close(select)`·`Cherrie.select.sync(select)` | 뿌리는 `<select>`가 아니라 감싸는 상자(`cherrie-select-wrap`)다. `Cherrie.get(감싸는 상자).open(opts)`·`close()`, 코드로 선택을 바꾼 뒤에는 `Cherrie.sync(select)`로 부품이 문서를 다시 읽게 한다 |
+| `Cherrie.toast.show(opts)`가 반환하던 `{ el, close }`와 쪽 끝에 스스로 만들던 알림 영역 | 알림 영역을 마크업에 둔다(아래 마크업 행). `Cherrie.get("toast-region").show(opts)`가 `{ id, close }`를 돌려주고, `Cherrie.get("toast-region").dismiss(id)`로도 닫는다. `el`은 없다 |
+| `Cherrie.upload.progress(행, 비율)`·`Cherrie.upload.fail(행, 문장)` | 올리기 뿌리의 메서드다. `Cherrie.get(올리기 뿌리).progress(행, 비율)`·`fail(행, 문장)`. 행은 `<li>` 요소나 그 id다. 옛 호출은 뿌리가 필요 없었다 |
+| `Cherrie.copy.write(글)`·`Cherrie.copy.text(단추)`·`Cherrie.metadataList.copy(단추)`·`Cherrie.dateUtil`·`Cherrie.listbox`·`Cherrie.calendar.mount`·`Cherrie.calendar`의 `onChange`·`onHover`·`onView` 옵션 | 대응하는 호출이 없다. 글 복사는 `navigator.clipboard.writeText(글)`, 목록 복사 단추는 `단추.click()`, 날짜 계산은 제품이 직접 한다. 달력은 마크업의 `data-*`로 만들고 `cherrie-calendar:change`를 듣는다 |
+| `Cherrie.numberInput.refresh(칸)`·`Cherrie.otpInput.refresh(칸)` | 새 메서드가 아무 일도 하지 않는다. 호출을 지운다 |
+| `Cherrie.datatable.*`(`setRows`·`setLoading`·`getSelection`·`clearSelection`·`setCurrent`·`refresh`), `Cherrie.chat`(메시지 짓기), `Cherrie.chart`, `Cherrie.markdown`, `Cherrie.mermaid`, `Cherrie.codeBlock`, `Cherrie.diagram`, `Cherrie.example`, `Cherrie.icon`, `Cherrie.format`, `Cherrie.byId`, `Cherrie.config`, `Cherrie.now`, `Cherrie.motion`, `Cherrie.onRemove`, `Cherrie.register`·`Cherrie.init` | 그대로 남았다. 바꿀 것이 없다. `Cherrie.get(표).setRows`는 HTML이 아니라 행 객체 배열을 받으므로, 표의 행은 `Cherrie.datatable.setRows(표, html, …)`로 계속 채운다 |
+
+새로 생긴 전역은 `Cherrie.sync(요소)`(문서를 다시 읽기), `Cherrie.machine(요소)`(시험용), `Cherrie.stop()`(붙인 것을 모두 떼기)이다.
+
+**마크업**
+
+| 무엇이 바뀌었나 | 제품이 할 일 |
+| --- | --- |
+| 옛 스크립트가 클래스를 보고 스스로 붙이거나 만들던 구조를 마크업이 직접 쓴다. `cherrie migrate`가 클래스로 알 수 있는 32가지에 표시를 단다(`scripts/migrate/rules.json`의 `addAttribute`, 이미 있으면 두지 않는다). `data-cherrie-part`는 대화상자·바닥 시트의 X 단추(`close`), 바닥 시트의 `panel`·`grabber`·`head`·`body`, 서랍의 `panel`·`body`, 분할 단추의 알약(`thumb`), 도구 막대의 `strip`·`group`, 명령 팔레트의 `panel`·`crumb`·`list`·`empty`, 나무 목록의 `label`·`caret`, 단계 막대의 `status`, 넘침 목록의 `track`·`item`·`more`·`panel`·`list`, 표의 `toolbar`·`bulk`, 태그 입력의 `control`이다. `data-cherrie`는 `cherrie-select-wrap`에 `select`, `cherrie-toggle-button`에 `toggle-button`, `cherrie-accordion`에 `accordion`, `cherrie-frame`에 `frame`이다. 그 밖에 분할 Tabs에 `data-variant="segmented"`, 말풍선(`cherrie-tooltip`)에 `role="tooltip"`을 단다 | `npx cherrie migrate <제품 폴더>`를 돌린다. 이 표시가 없으면 그 부품은 붙지 않거나 그 부위를 찾지 못한다. 표시가 달린 파일은 `git diff`로 확인한다 |
+| Toast의 알림 영역을 스크립트가 쪽 끝에 만들지 않는다 | 쪽에 영역 하나를 둔다. `<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>`. 호출은 `Cherrie.get("toast-region").show(opts)`다 |
+| 감싸는 상자 없이 `<select class="cherrie-select">`만 쓴 곳은 붙지 않는다. 스크립트가 상자를 감싸 주지 않는다 | `<div class="cherrie-select-wrap" data-cherrie="select">`로 감싼다 |
+| DateInput·TimeInput의 입력 칸을 스크립트가 감싸지 않는다. DateTimeInput의 날짜 칸과 시각 칸도 스크립트가 만들지 않는다 | 입력 칸을 `<div class="cherrie-input-wrap cherrie-date-input__box" data-cherrie-part="box">`(시간은 `cherrie-time-input__box`)로 감싼다. DateTimeInput은 줄(`data-cherrie-part="row"`) 안에 날짜 칸과 시각 칸을 직접 쓴다(`components/DateTimeInput/README.md`) |
+| DateRangeInput·DateTimeInput의 이름표와 도움말을 스크립트가 찾지 않는다. 클래스(`cherrie-field__label`·`cherrie-field__help`)로 찾지 않고 부위 표시로 찾는다 | `<label>`이 아닌 이름표와 도움말에 `data-cherrie-part="label"`·`"help"`를 단다 |
+| Calendar가 뿌리에 `cherrie-calendar` 클래스를 달아 주지 않는다 | 달력 뿌리에 `class="cherrie-calendar"`를 직접 쓴다 |
+| InlineConfirm의 단추를 `data-confirm-start`·`data-confirm-ok`·`data-confirm-cancel`이 아니라 부위 표시로 찾는다 | 시작 단추에 `data-cherrie-part="start"`, 확인 단추에 `data-cherrie-part="confirm"`, 취소 단추에 `data-cherrie-close`를 단다 |
+| ContextMenu가 하위 메뉴를 여는 항목에 「›」 아이콘을 달아 주지 않는다 | 그 항목 끝에 `<i class="cherrie-icon cherrie-context-menu__next" data-icon="caret-right"></i>`를 쓴다 |
+| CommandPalette의 빈 상태에 스크립트가 클래스를 더하지 않는다 | `cherrie-command-palette__empty`에 `cherrie-empty`, 단추 줄에 `cherrie-empty__actions`를 쓴다 |
+| 폼 검사가 오류 문장을 칸 묶음 끝에 놓으려면 그 묶음을 부위 표시로 알아야 한다. 없으면 칸 바로 뒤에 놓는다 | 칸 묶음에 `<div class="cherrie-field" data-cherrie-part="field">`처럼 `data-cherrie-part="field"`를 단다 |
+| OtpInput의 이벤트 `cherrie-otp:change`·`:complete`·`:resend`·`:expire`가 `cherrie-otp-input:*`으로, 오류 표시 속성 `data-error`가 `data-invalid`로 바뀌었다. `cherrie migrate`는 이 둘을 바꾸지 않는다 | 이벤트를 듣는 이름과 `data-error`를 읽는 코드를 바꾼다 |
+
+**뗐다 붙일 때의 값**
+
+| 무엇이 바뀌었나 | 제품이 할 일 |
+| --- | --- |
+| 뿌리 요소를 문서에서 뺐다 다시 붙이면 기계가 새로 붙는다. 값이 네이티브 `input`이나 속성에 사는 부품(DateInput·NumberInput·Slider·SegmentedControl·ToggleGroup·DateRangeInput·TimeInput)은 값이 이어진다. 값이 기계 안에 사는 부품(MultiSelect·TagInput·OtpInput·Tabs·Pagination·Calendar·Timer·TableOfContents·Mermaid·Combobox)은 마크업의 처음 값으로 돌아간다. 0.1은 이 부품들도 값을 이었다. DataTable은 그리기 스크립트가 읽어 둔 행과 보던 쪽을 잇는다 | 요소를 문서에서 뺐다 다시 붙이는 코드가 있고 값이 기계 안에 사는 부품의 값을 이어야 하면, 빼기 전에 값을 읽어 두고 붙인 뒤 다시 넣는다. 읽고 쓰는 메서드는 그 부품 README의 「행동」 절에 있다 |
+
+**배포 파일과 설치 명령**
+
+| 무엇이 바뀌었나 | 제품이 할 일 |
+| --- | --- |
+| 배포 파일 이름이 `dist/armatura.css`·`armatura.js`·`armatura.min.css`·`armatura.min.js`에서 `dist/cherrie.css`·`cherrie.js`·`cherrie.min.css`·`cherrie.min.js`로, `dist/AGENTS.armatura.md`가 `dist/AGENTS.cherrie.md`로 바뀌었다. 패키지 `exports`의 `./css`·`./js`가 새 이름을 가리킨다. 저장소 주소(`yjun1806/armatura`)와 문서 사이트 주소는 그대로다 | 주소로 부르는 제품은 `…/dist/armatura.min.css`·`armatura.min.js`를 `…/dist/cherrie.min.css`·`cherrie.min.js`로 바꾼다. 이 변경을 포함한 판(`@v0.2.<N>`)부터는 새 이름의 파일만 있다 |
+| `install.sh`의 기본 폴더가 `armatura/`에서 `cherrie/`로, 받는 파일이 `cherrie.css`·`cherrie.js`·`cherrie.json`·`AGENTS.cherrie.md`로 바뀌었다. 0.1이 남긴 기록(`armatura/armatura.json`)이 있으면 `add`·`remove`는 거절하고 안내한다. 개발용 환경 변수 `ARMATURA_SOURCE`는 `CHERRIE_SOURCE`가 되었다 | 마크업을 옮긴 뒤(`cherrie migrate`) `sh install.sh update --from-armatura`를 돈다. `armatura.json`의 부품 목록으로 `cherrie/`에 새로 받고, 옛 네 파일(`armatura.css`·`armatura.js`·`armatura.json`·`AGENTS.armatura.md`)에는 `.bak`을 붙여 남긴다(지우지 않는다). 화면의 `<link>`·`<script>` 경로를 `cherrie/cherrie.css`·`cherrie/cherrie.js`로 바꾼다. CLI를 쓰는 제품은 `npx cherrie update --from-armatura`로 같은 일을 한다 |
+| `scripts/check_spacing.py`가 복사해 온 파일을 `cherrie.css`·`cherrie.js`와 옛 이름 둘 다로 알아본다 | 바꿀 것이 없다. 옛 이름의 파일을 둔 채 검사해도 된다 |
+
+### 그 밖에
+
+- **스크립트 묶음의 구조.** `cherrie.js`·`cherrie.min.js`와 부품별 `parts/js/`는 옛 행동 스크립트(`src/js`의 부품별 파일 57개) 대신 세 층으로 만든다. 헤드리스 코어(`src/headless`), 바닐라 연결 층과 디자인 층 꾸밈(`src/classic/runtime.js`·`src/design`)을 `scripts/build_classic.mjs`(esbuild)가 코어 모듈마다 조각 하나(`h-<모듈>.js`)로 묶는다. 조각은 67개다. 코어 조각 65개에 실행 조각(`h-runtime.js`, 연결 층과 DOM 효과와 디자인 꾸밈)과 시작 조각(`h-start.js`)이 더해진다. `src/js`에는 디자인 층 스크립트 11개(전역 `Cherrie`, 아이콘, 서식, 그리기 여덟 개)만 남아 조각 앞에 실린다.
+- **스크립트 태그 한 줄.** 조각끼리는 전역 `Cherrie`의 등록부로 서로를 읽고, 문서가 준비되면(`DOMContentLoaded`) 스스로 시작한다. 제품이 시작 코드를 따로 쓸 필요가 없다.
+- **묶음 주소의 차례.** JS는 디자인 층 스크립트 다음에 실행 조각, 코어 조각(의존이 먼저), 시작 조각 순이다. `install.sh`·CLI의 원본 모드(`--min` 없이)도 조각은 압축판을 받는다. 조각은 코어에서 만든 파일이라 `src/js`에 원본이 없기 때문이다.
+- **크기.** 압축판 JS가 42% 커졌다. 조각 67개의 압축판 합이 약 412KB이고, 그중 실행 조각 `h-runtime.min.js`가 64.8KB다. CSS는 바뀌지 않았다. 아래 KB는 1,024바이트이고 gzip은 `-9`, brotli는 품질 11로 쟀다.
+
+| 파일 | 옛 값(원본 · gzip · brotli) | 새 값(원본 · gzip · brotli) |
+| --- | --- | --- |
+| `dist/cherrie.js`(옛 `armatura.js`) | 770.8KB · 213.9KB · 164.8KB | 1,151.0KB · 276.9KB · 209.3KB |
+| `dist/cherrie.min.js`(옛 `armatura.min.js`) | 469.9KB · 143.7KB · 118.8KB | 665.6KB · 206.2KB · 167.0KB |
+| `dist/cherrie.css` | 589.7KB · 126.1KB · 92.6KB | 같다 |
+| `dist/cherrie.min.css` | 392.3KB · 55.0KB · 42.4KB | 같다 |
+
+옛 값은 이 변경 직전의 `dist/armatura.*`다. 행동이 있는 부품의 묶음에는 실행 조각 64.8KB(압축판)가 늘 든다. 부품 묶음의 크기는 `dist/README.md`의 「크기」에 있다.
+
 ## 2026-12-10
 
 ### 복사해 간 제품이 고칠 것

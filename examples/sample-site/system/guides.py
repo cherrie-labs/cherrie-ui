@@ -1,7 +1,7 @@
 """안내 쪽(시작하기·기초·패턴·문구)의 데이터를 만든다(build.py 가 부른다). 표준 라이브러리만 쓴다.
 
 글은 모두 저장소 원천에서 옮긴다. 이 파일은 마크다운을 블록 목록으로 바꾸고, 원천에서 사실을 뽑아 붙이기만 한다.
-  - 시작하기: USING.md 전체, docs/extending.md 「변형하고 확장하는 법」, 규칙 요약 파일(scripts/build_rules.py 가 만드는 dist/AGENTS.armatura.md 의 글)
+  - 시작하기: USING.md 전체, docs/extending.md 「변형하고 확장하는 법」, 규칙 요약 파일(scripts/build_rules.py 가 만드는 dist/AGENTS.cherrie.md 의 글)
   - 기초: docs/foundations/<쪽>.md 의 절, tokens.json,
           vendor/phosphor(아이콘), dist 색인(아이콘을 쓰는 부품)
   - 패턴: patterns.md 의 절. 절 글에 나오는 부품·화면 견본·샘플 이름, 그 패턴을 「」로 부르는 부품 README
