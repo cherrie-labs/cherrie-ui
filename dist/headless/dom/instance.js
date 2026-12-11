@@ -165,7 +165,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       out[k] = fromDom && rootEl() ? readValue(rs, rootEl(), (p) => {
         const r = parts[p] && parts[p].many ? manyEls(p)[0] || null : resolve({ $part: p });
         return Array.isArray(r) ? r[0] || null : r;
-      }, BASELINE) : rs.default;
+      }, BASELINE) : hintedOption(rs);
     });
     return out;
   }
@@ -406,10 +406,35 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     }
   }
   const hints = /* @__PURE__ */ new Map();
+  const OPTION_PARTS = new Set(Object.values(spec.options || {}).flatMap((rs) => [rs, ...rs.any || []]).map((rs) => rs.part).filter((p) => typeof p === "string"));
+  const partHints = /* @__PURE__ */ new Map();
+  function hintedOption(rs) {
+    if (inst.started) return rs.default;
+    const local = (r) => {
+      const src = typeof r.part === "string" && !r.ancestor ? partHints.get(r.part) : void 0;
+      if (!src) return r.part || r.ancestor ? r.default : void 0;
+      const { part: _part, ...own } = r;
+      return readFromSource(own, src);
+    };
+    if (!rs.any) {
+      const v = local(rs);
+      return v === void 0 ? rs.default : v;
+    }
+    let last;
+    for (const r of rs.any) {
+      last = local(r);
+      if (last !== void 0 && last !== null && last !== "" && last !== false) return last;
+    }
+    return rs.default !== void 0 ? rs.default : last;
+  }
   function hint(part, key, src) {
     if (inst.started) return;
     const ps = parts[part];
-    if (!ps || !ps.many) return;
+    if (!ps) return;
+    if (!ps.many) {
+      if (OPTION_PARTS.has(part)) partHints.set(part, src);
+      return;
+    }
     const item = { key };
     Object.entries(ps.read || {}).forEach(([field, rs]) => {
       item[field] = readFromSource(rs, src);
@@ -424,9 +449,10 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     hints.forEach((byKey, part) => {
       items[part] = [...byKey.values()];
     });
-    const sig = JSON.stringify(items);
+    const options = readOptions(false);
+    const sig = JSON.stringify([items, options]);
     if (!inst.preview || sig !== inst.previewSig) {
-      const pm = spec.create({ name: spec.name, options: readOptions(false), ids: ids(), items: {}, label: inst.lastLabel, idBase, shared });
+      const pm = spec.create({ name: spec.name, options, ids: ids(), items: {}, label: inst.lastLabel, idBase, shared });
       Object.entries(spec.controls || {}).forEach(([k, c]) => {
         const first = inst.props[k] !== void 0 ? inst.props[k] : inst.props[`default${pascal(k)}`];
         const norm = (v) => c.normalize ? c.normalize(v) : v;

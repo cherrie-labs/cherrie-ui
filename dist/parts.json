@@ -207,7 +207,7 @@
  },
  "size": {
   "dist/cherrie.min.css": 43435,
-  "dist/cherrie.min.js": 172725,
+  "dist/cherrie.min.js": 172681,
   "dist/parts/tokens.min.css": 4266,
   "dist/parts/css/00-base.min.css": 1415,
   "dist/parts/css/accordion.min.css": 550,
@@ -367,7 +367,7 @@
   "dist/parts/js/h-row-list.min.js": 701,
   "dist/parts/js/h-scroll-area.min.js": 758,
   "dist/parts/js/h-segmented.min.js": 1268,
-  "dist/parts/js/h-select.min.js": 3810,
+  "dist/parts/js/h-select.min.js": 3947,
   "dist/parts/js/h-sidebar.min.js": 1669,
   "dist/parts/js/h-slider.min.js": 1131,
   "dist/parts/js/h-stat.min.js": 1100,

@@ -20112,7 +20112,9 @@ window.Cherrie = Cherrie;
           disabled: { any: [{ prop: "disabled" }, { ancestor: "optgroup", prop: "disabled" }] },
           hidden: { prop: "hidden" },
           selected: { prop: "selected" },
-          index: { prop: "index" }
+          index: { prop: "index" },
+          // 붙기 전(서버 그리기·첫 그림)에는 요소가 없어 label·value 속성을 모른다. 그때는 항목의 글자가 둘의 값이다(option 요소의 규칙과 같다)
+          text: { text: true }
         }
       },
       // 원본 select 의 이름표(<label for>). 트리거가 aria-labelledby 로 가리킨다
@@ -20132,23 +20134,33 @@ window.Cherrie = Cherrie;
       // 이미 시트·서랍 안이면 시트를 겹쳐 쌓지 않는다
       inSheet: { part: "root", ancestor: SHEET_LIKE, attr: "data-cherrie", present: true, default: false },
       // 시트 높이(half·full)는 바닥 시트 부품이 끌기로 바꾼다. 읽어서 그대로 다시 적어, 다시 그려도 끌어 올린 높이를 덮지 않는다
-      snap: { part: "sheet", attr: "data-snap", default: "half" }
+      snap: { part: "sheet", attr: "data-snap", default: "half" },
+      // 원본 select 의 값. 붙기 전에는 항목의 selected 를 모르므로 이 값(작성자의 value·defaultValue)으로 고른 항목을 정한다. 공개 prop 이 아니다
+      sourceValue: { part: "source", prop: "value", internal: true }
     },
     // 바닥 시트(data-cherrie="bottom-sheet")의 끌기·높이 단계·여닫기는 BottomSheet 부품이 맡는다. React·Vue 연결 층은 이 목록으로 그 시트에 붙인다
     nested: [bottomSheet],
     create: (init) => createSelect(init)
   };
-  function toItem(raw) {
+  var optionText = (t) => String(t ?? "").replace(/\s+/g, " ").trim();
+  function toItem(raw, i) {
     return {
       key: raw.key,
-      value: String(raw.value ?? ""),
-      label: String(raw.label ?? ""),
+      value: String(raw.value ?? optionText(raw.text)),
+      label: String(raw.label ?? optionText(raw.text)),
       group: raw.group || "",
       disabled: !!raw.disabled,
       hidden: !!raw.hidden,
       selected: !!raw.selected,
-      index: Number(raw.index) || 0
+      index: raw.index == null ? i : Number(raw.index) || 0
     };
+  }
+  function toItems(raws, sourceValue) {
+    const items = raws.map(toItem);
+    if (!raws.length || raws.some((r) => r.selected !== void 0)) return items;
+    const want = sourceValue == null ? null : String(sourceValue);
+    const pick = (want === null ? void 0 : items.find((x) => x.value === want)) || items.find((x) => !x.disabled) || items[0];
+    return items.map((x) => x === pick ? { ...x, selected: true } : x);
   }
   function createSelect(init) {
     const o = init.options;
@@ -20156,7 +20168,7 @@ window.Cherrie = Cherrie;
     const base = init.ids.source || idFor(init, "select");
     const tid = `${base}-trigger`, lid = `${base}-list`, vid = `${base}-value`;
     const sid = `${base}-sheet`, slid = `${sid}-list`, stid = `${sid}-title`, scid = `${sid}-close`;
-    const items0 = (init.items.sourceOption || []).map(toItem);
+    const items0 = toItems(init.items.sourceOption || [], o.sourceValue);
     const toLabel = (l, i) => ({ key: l.key, id: l.id || `${base}-label${i ? `-${i}` : ""}`, text: String(l.text ?? "") });
     const fromOptions = (n) => ({
       disabled: !!n.disabled,
@@ -20329,9 +20341,10 @@ window.Cherrie = Cherrie;
             return { ...s, labels };
           }
           if (e.part !== "sourceOption") return s;
-          const items = (
+          const items = toItems(
             /** @type {any[]} */
-            e.items.map(toItem)
+            e.items,
+            o.sourceValue
           );
           const next = { ...s, items, selKey: (items.find((x) => x.selected) || { key: null }).key };
           if (!shown_(next)) return next;

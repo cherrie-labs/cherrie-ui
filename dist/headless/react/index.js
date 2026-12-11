@@ -130,7 +130,7 @@ export function CherrieRoot({ children, idPrefix = "" }) {
 function propSource(props) {
   const textOf = (c) => typeof c === "string" || typeof c === "number" ? String(c) : Array.isArray(c) ? c.map(textOf).join("") : "";
   const countOf = (c) => Array.isArray(c) ? c.reduce((n, x) => n + countOf(x), 0) : c && typeof c === "object" ? 1 : 0;
-  return { attr: (name) => props[PROP_NAME[name] || name], prop: (name) => props[name], text: () => textOf(props.children).trim(), elements: () => countOf(props.children) };
+  return { attr: (name) => props[PROP_NAME[name] || name], prop: (name) => props[name] !== void 0 ? props[name] : props[`default${name[0].toUpperCase()}${name.slice(1)}`], text: () => textOf(props.children).trim(), elements: () => countOf(props.children) };
 }
 export function createComponent(spec, opts = {}) {
   const Ctx = React.createContext(null);
@@ -250,7 +250,7 @@ export function createComponent(spec, opts = {}) {
     if (!inst.started) {
       const src = propSource(props);
       all.forEach((p) => {
-        if (spec.parts[p] && spec.parts[p].many) inst.hint(p, key, src);
+        if (spec.parts[p]) inst.hint(p, key, src);
       });
     }
     const merged = inst.partBundle(all, key);

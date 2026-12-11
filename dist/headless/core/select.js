@@ -5,9 +5,17 @@ import { bottomSheet } from "./bottom-sheet.js";
 const TYPE_MS = 600;
 const PHONE = "(max-width: 639.98px) and (pointer: coarse)";
 const SHEET_LIKE = '[data-cherrie~="bottom-sheet"], [data-cherrie~="drawer"], [data-cherrie~="mobile-menu"], [data-cherrie~="dialog"][data-sheet-form]';
-export const select = { name: "select", parts: { root: { find: [{ self: true }], tag: "div" }, source: { find: [{ native: "select" }], tag: "select" }, sourceOption: { find: [{ native: "option" }], tag: "option", within: "source", many: true, read: { value: { prop: "value" }, label: { prop: "label" }, group: { ancestor: "optgroup", attr: "label" }, disabled: { any: [{ prop: "disabled" }, { ancestor: "optgroup", prop: "disabled" }] }, hidden: { prop: "hidden" }, selected: { prop: "selected" }, index: { prop: "index" } } }, label: { find: [{ labels: true }], within: "source", many: true, tag: "label", read: { id: { attr: "id" }, text: { text: true } } }, trigger: { generate: { tag: "button", near: "source", where: "after" } }, listbox: { generate: { tag: "div", near: "root", where: "append" } }, sheet: { generate: { tag: "dialog", near: "root", where: "append" } } }, options: { disabled: { part: "source", prop: "disabled" }, invalid: { part: "source", attr: "aria-invalid" }, describedby: { part: "source", attr: "aria-describedby" }, required: { part: "source", prop: "required" }, ariaLabel: { part: "source", attr: "aria-label" }, labelledby: { part: "source", attr: "aria-labelledby" }, inSheet: { part: "root", ancestor: SHEET_LIKE, attr: "data-cherrie", present: true, default: false }, snap: { part: "sheet", attr: "data-snap", default: "half" } }, nested: [bottomSheet], create: (init) => createSelect(init) };
-function toItem(raw) {
-  return { key: raw.key, value: String(raw.value ?? ""), label: String(raw.label ?? ""), group: raw.group || "", disabled: !!raw.disabled, hidden: !!raw.hidden, selected: !!raw.selected, index: Number(raw.index) || 0 };
+export const select = { name: "select", parts: { root: { find: [{ self: true }], tag: "div" }, source: { find: [{ native: "select" }], tag: "select" }, sourceOption: { find: [{ native: "option" }], tag: "option", within: "source", many: true, read: { value: { prop: "value" }, label: { prop: "label" }, group: { ancestor: "optgroup", attr: "label" }, disabled: { any: [{ prop: "disabled" }, { ancestor: "optgroup", prop: "disabled" }] }, hidden: { prop: "hidden" }, selected: { prop: "selected" }, index: { prop: "index" }, text: { text: true } } }, label: { find: [{ labels: true }], within: "source", many: true, tag: "label", read: { id: { attr: "id" }, text: { text: true } } }, trigger: { generate: { tag: "button", near: "source", where: "after" } }, listbox: { generate: { tag: "div", near: "root", where: "append" } }, sheet: { generate: { tag: "dialog", near: "root", where: "append" } } }, options: { disabled: { part: "source", prop: "disabled" }, invalid: { part: "source", attr: "aria-invalid" }, describedby: { part: "source", attr: "aria-describedby" }, required: { part: "source", prop: "required" }, ariaLabel: { part: "source", attr: "aria-label" }, labelledby: { part: "source", attr: "aria-labelledby" }, inSheet: { part: "root", ancestor: SHEET_LIKE, attr: "data-cherrie", present: true, default: false }, snap: { part: "sheet", attr: "data-snap", default: "half" }, sourceValue: { part: "source", prop: "value", internal: true } }, nested: [bottomSheet], create: (init) => createSelect(init) };
+const optionText = (t) => String(t ?? "").replace(/\s+/g, " ").trim();
+function toItem(raw, i) {
+  return { key: raw.key, value: String(raw.value ?? optionText(raw.text)), label: String(raw.label ?? optionText(raw.text)), group: raw.group || "", disabled: !!raw.disabled, hidden: !!raw.hidden, selected: !!raw.selected, index: raw.index == null ? i : Number(raw.index) || 0 };
+}
+function toItems(raws, sourceValue) {
+  const items = raws.map(toItem);
+  if (!raws.length || raws.some((r) => r.selected !== void 0)) return items;
+  const want = sourceValue == null ? null : String(sourceValue);
+  const pick = (want === null ? void 0 : items.find((x) => x.value === want)) || items.find((x) => !x.disabled) || items[0];
+  return items.map((x) => x === pick ? { ...x, selected: true } : x);
 }
 export function createSelect(init) {
   const o = init.options;
@@ -15,7 +23,7 @@ export function createSelect(init) {
   const base = init.ids.source || idFor(init, "select");
   const tid = `${base}-trigger`, lid = `${base}-list`, vid = `${base}-value`;
   const sid = `${base}-sheet`, slid = `${sid}-list`, stid = `${sid}-title`, scid = `${sid}-close`;
-  const items0 = (init.items.sourceOption || []).map(toItem);
+  const items0 = toItems(init.items.sourceOption || [], o.sourceValue);
   const toLabel = (l, i) => ({ key: l.key, id: l.id || `${base}-label${i ? `-${i}` : ""}`, text: String(l.text ?? "") });
   const fromOptions = (n) => ({ disabled: !!n.disabled, invalid: n.invalid ?? null, describedby: n.describedby ?? null, required: !!n.required, ariaLabel: n.ariaLabel ?? null, labelledby: n.labelledby ?? null, inSheet: !!n.inSheet, snap: n.snap === "full" ? "full" : "half" });
   const initial = { items: items0, selKey: (items0.find((x) => x.selected) || { key: null }).key, labels: (init.items.label || []).map(toLabel), open: false, active: -1, typed: "", pressOpen: false, sheet: false, phone: false, pointer: "", touch: false, ...fromOptions(o) };
@@ -143,7 +151,7 @@ export function createSelect(init) {
           return { ...s, labels };
         }
         if (e.part !== "sourceOption") return s;
-        const items = e.items.map(toItem);
+        const items = toItems(e.items, o.sourceValue);
         const next = { ...s, items, selKey: (items.find((x) => x.selected) || { key: null }).key };
         if (!shown_(next)) return next;
         return { ...next, active: Math.min(next.active, rows(next).length - 1) };
