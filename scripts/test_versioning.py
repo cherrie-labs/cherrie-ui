@@ -165,11 +165,49 @@ def test_stamp():
             pass
 
 
+def run_npm_version(root, tag):
+    """워크플로와 같이 CLI 로 부른다. (종료 코드, 출력 dict)"""
+    p = subprocess.run([sys.executable, str(ROOT / "scripts/versioning.py"), "npm-version", tag, "--root", str(root)], capture_output=True, text=True)
+    return p.returncode, dict(line.split("=", 1) for line in p.stdout.split())
+
+
+def test_npm_version():
+    """npm 게시 여부: VERSION 0.2 미만이면 막고, 0.2 이상이면 태그에서 v 를 뗀 판으로 게시한다"""
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        for line, tag, want in (
+            ("0.1", "v0.1.12", (0, {"publish": "false", "version": "0.1.12"})),
+            ("0.2", "v0.2.0", (0, {"publish": "true", "version": "0.2.0"})),
+            ("0.2", "v0.2.17", (0, {"publish": "true", "version": "0.2.17"})),
+            ("0.10", "v0.10.3", (0, {"publish": "true", "version": "0.10.3"})),
+            ("1.0", "v1.0.0", (0, {"publish": "true", "version": "1.0.0"})),
+        ):
+            (root / "VERSION").write_text(line + "\n")
+            got = run_npm_version(root, tag)
+            check(got == want, f"VERSION {line} 태그 {tag}: {got}")
+        # 태그의 주·부 판이 VERSION 과 다르면 멈춘다(0.1 커밋에서 0.2 태그를 받아 온 경우)
+        (root / "VERSION").write_text("0.1\n")
+        check(run_npm_version(root, "v0.2.0")[0] == 1, "VERSION 0.1 에서 v0.2.0 태그를 받아들였다")
+        # 태그 꼴이 아니거나 VERSION 이 없으면 멈춘다
+        for bad in ("0.2.0", "v0.2", "v0.2.0-beta", ""):
+            (root / "VERSION").write_text("0.2\n")
+            check(run_npm_version(root, bad)[0] == 1, f"태그 {bad!r} 를 받아들였다")
+        (root / "VERSION").unlink()
+        check(run_npm_version(root, "v0.2.0")[0] == 1, "VERSION 없음을 받아들였다")
+    # 이 저장소의 VERSION 으로도 돌아간다(지금 판이 0.2 이상이면 게시, 아니면 막힘)
+    got = run_npm_version(ROOT, "v" + v.read_version(ROOT) + ".0")
+    check(got[0] == 0 and got[1]["publish"] == ("true" if tuple(map(int, v.read_version(ROOT).split("."))) >= v.NPM_MIN_LINE else "false"), f"저장소 VERSION: {got}")
+    # git 태그 ↔ npm 판 대응은 CLI 가 받는 태그 꼴(cli/source.mjs 의 TAG_RE)과 같은 꼴이다
+    src = (ROOT / "cli/source.mjs").read_text(encoding="utf-8")
+    check("export const TAG_RE = /^v\\d+\\.\\d+\\.\\d+$/;" in src, "cli/source.mjs 의 TAG_RE 가 v<주>.<부>.<N> 꼴이 아니다")
+
+
 if __name__ == "__main__":
     test_next()
+    test_npm_version()
     test_committed_placeholders()
     test_stamp()
     if failures:
         print("test_versioning: 실패\n- " + "\n- ".join(failures))
         sys.exit(1)
-    print("test_versioning: 판 셈(태그 0개·v0.1.0~2·같은 커밋 재실행·숫자 비교·0.2 로 바꿈·잘못된 VERSION)과 판 찍기 통과")
+    print("test_versioning: npm 게시 여부와 판 셈(태그 0개·v0.1.0~2·같은 커밋 재실행·숫자 비교·0.2 로 바꿈·잘못된 VERSION)과 판 찍기 통과")

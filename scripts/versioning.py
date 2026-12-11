@@ -10,6 +10,9 @@ VERSION 을 0.2 로 바꾸면 v0.2.* 태그가 아직 없으므로 N 은 0부터
   python3 scripts/versioning.py next [--sha <커밋>]       # tag=v0.1.N 과 existing=true|false 를 찍는다
   python3 scripts/versioning.py stamp <사본 폴더> <태그> <커밋>   # 사본의 자리표시를 판으로 바꾼다(Pages 사본)
   python3 scripts/versioning.py stamp-dist <폴더> <태그> <커밋>  # <폴더>/dist/ 네 파일(원본·압축판)에만 판 머리(릴리스 첨부 파일)
+  python3 scripts/versioning.py npm-version <태그> [--root <폴더>]  # publish=true|false 와 version=0.2.N 을 찍는다(npm 게시 여부)
+
+npm 판은 git 태그에서 앞의 v 만 뗀 값이다(v0.2.7 ↔ 0.2.7). 게시는 VERSION 이 0.2 이상일 때만 한다(NPM_MIN_LINE).
 """
 import argparse
 import re
@@ -30,6 +33,9 @@ DEV_INSTALL = 'DEFAULT_TAG=""'
 # llms.txt 와 짝 문서 index.md 의 판 줄(agents.py 가 쓴다)
 DEV_LINE = (f"판: 개발 사본이라 판 번호가 없다. 공개 사이트는 배포할 때 이 줄에 판 번호를 찍는다. "
             f"판 목록과 바뀐 내용은 <{RELEASES}>.")
+
+# npm 게시를 시작하는 주·부 판. 이보다 낮은 VERSION(0.1)의 병합은 태그와 릴리스만 만들고 npm 에는 올리지 않는다
+NPM_MIN_LINE = (0, 2)
 
 VERSION_RE = re.compile(r"^(\d+)\.(\d+)$")
 TAG_RE = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
@@ -150,6 +156,21 @@ def stamp(site: Path, tag: str, sha: str) -> dict:
     return done
 
 
+def npm_version(root: Path, tag: str) -> tuple[bool, str, str]:
+    """이 태그를 npm 에 게시할지 정한다. (게시 여부, npm 판, 건너뛰는 까닭)을 돌려준다.
+    태그의 주·부 판이 VERSION 과 다르면 멈춘다 — 다른 판의 커밋에서 이 태그를 받아 온 것이다"""
+    if not TAG_RE.match(tag):
+        raise VersionError(f"태그가 v<주>.<부>.<N> 꼴이 아니다: {tag!r}")
+    version = tag[1:]
+    line = read_version(root)
+    if line != ".".join(version.split(".")[:2]):
+        raise VersionError(f"태그 {tag} 의 주·부 판이 VERSION({line})과 다르다")
+    major, minor = (int(x) for x in line.split("."))
+    if (major, minor) < NPM_MIN_LINE:
+        return False, version, f"VERSION {line} 은 npm 게시 시작 판({'.'.join(map(str, NPM_MIN_LINE))}) 미만이라 게시하지 않는다"
+    return True, version, ""
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -161,9 +182,18 @@ def main(argv=None):
         s.add_argument("site")
         s.add_argument("tag")
         s.add_argument("sha")
+    nv = sub.add_parser("npm-version", help="이 태그를 npm 에 게시할지 정한다")
+    nv.add_argument("tag")
+    nv.add_argument("--root", default=str(ROOT))
     args = ap.parse_args(argv)
     try:
-        if args.cmd == "next":
+        if args.cmd == "npm-version":
+            publish, version, why = npm_version(Path(args.root), args.tag)
+            print(f"publish={'true' if publish else 'false'}")
+            print(f"version={version}")
+            if why:
+                print(f"versioning.py: {why}", file=sys.stderr)
+        elif args.cmd == "next":
             tag, existing = next_tag(Path(args.root), args.sha)
             print(f"tag={tag}")
             print(f"existing={'true' if existing else 'false'}")
