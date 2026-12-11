@@ -4801,7 +4801,8 @@ window.Cherrie = Cherrie;
   var runtime_exports = {};
   __export(runtime_exports, {
     begin: () => begin,
-    define: () => define
+    define: () => define,
+    toast: () => toast
   });
 
   // src/headless/vanilla/index.js
@@ -8011,6 +8012,37 @@ window.Cherrie = Cherrie;
     const art = Cherrie.icon ? Cherrie.icon(name, { weight }) : null;
     return art ? art.innerHTML : null;
   };
+  var REGION = '[data-cherrie~="toast"]';
+  function toastRegion() {
+    const found = document.querySelector(REGION);
+    if (found) return found;
+    const made = document.createElement("div");
+    made.className = "cherrie-toast-region";
+    made.setAttribute("data-cherrie", "toast");
+    document.body.append(made);
+    return made;
+  }
+  function toast(opts) {
+    const get = (
+      /** @type {((el: Element) => ToastApi | null) | undefined} */
+      Cherrie.get
+    );
+    const api = get ? get(toastRegion()) : null;
+    return api ? api.show(opts) : null;
+  }
+  function watchToastTriggers() {
+    const need = () => !document.querySelector(REGION);
+    if (need() && document.querySelector("[data-cherrie-toast]")) toastRegion();
+    document.addEventListener("click", (e) => {
+      const t = e.target instanceof Element ? e.target.closest("[data-cherrie-toast]") : null;
+      if (!t || !need()) return;
+      const get = (
+        /** @type {((el: Element) => unknown) | undefined} */
+        Cherrie.get
+      );
+      if (get) get(toastRegion());
+    }, true);
+  }
   var begun = false;
   function begin() {
     if (begun) return;
@@ -8020,11 +8052,16 @@ window.Cherrie = Cherrie;
       const v = outer().now;
       return typeof v === "function" ? v() : v;
     } });
+    const hasToast = specs.some((sp) => sp.name === "toast");
+    if (hasToast) {
+      if (document.body) watchToastTriggers();
+      else document.addEventListener("DOMContentLoaded", watchToastTriggers, { once: true });
+    }
     const api = start(specs, { decorate: createDecorator({ iconSource }) });
     Object.assign(Cherrie, { get: api.get, sync: api.sync, machine: api.machine, stop: api.stop });
     followPressedIcons(document, (name, weight) => iconSource(name, weight));
   }
-  Object.assign(Cherrie, { __m: modules, __define: define, __begin: begin, __partmap: partmap });
+  Object.assign(Cherrie, { __m: modules, __define: define, __begin: begin, __partmap: partmap, toast });
 
   // <stdin>
   define("classic/runtime.js", runtime_exports);

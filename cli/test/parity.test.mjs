@@ -48,6 +48,14 @@ const EDGE = [
   '<dialog><button class="ui-btn ui-btn--danger">지우기</button></dialog>\n<dialog role="alertdialog"><button data-ui-part="cancel">취소</button></dialog>\n<dialog role="alertdialog"><button>확인</button></dialog>',
   '<div class="ui-chat__msg"><p class="ui-chat__text x">a</p><button class="ui-chat__retry" data-cherrie-part="retry"></button></div><button className="ui-composer__stop"/>',
   '<li data-active role="option">\u2028<div data-active>\v<li role=option data-active>',
+  // \uc2a4\ud06c\ub9bd\ud2b8 \ud638\ucd9c(rules.json call, Python \ud310 calls.py)
+  'Armatura.dialog.open(document.getElementById("a"), { x: [1, 2] }); Armatura.stepper.set(el, 2); Cherrie.chat.scrollToEnd(l, false)',
+  "Cherrie.pagination.set(`p-${f(\")\", [1, 2])}`, ',', 3) Cherrie.toc.build( nav ,\n  [{ id: 'a', label: \"(\" }]\n) Cherrie.dialog.open(Cherrie.stepper.get(s) ? a : b)",
+  "Cherrie.dialog.open() Cherrie.dialog.open(...args) btn.onclick = Cherrie.dialog.close; Cherrie.dialog.open('a) Cherrie.dialog.open(a, (b)",
+  "Cherrie.accordion.toggle(d, true) Cherrie.sidebar.select(i) Cherrie.select.sync(s) Cherrie.modal.open(x) Cherrie.nowFor(el) const U = Cherrie.dateUtil; Cherrie.numberInput.getValue(n)",
+  "Cherrie.toast.show({ text: '\uc800\uc7a5' });\nconst t = Cherrie.toast.show(o);\nif (ok) {\n  Cherrie.toast.show(o)\n}\nCherrie.toast.show(o)\n  .close()\nx => Cherrie.toast.show(o)\nif (ok) { Cherrie.toast.show(o) }",
+  'Cherrie.icon("x"); Cherrie.datatable.setRows(t, h); Cherrie.chat.append(l, m); Cherrie.toast({}); Cherrie.get("a")?.open(); MyCherrie.dialog.open(x); Cherrie.dialogs.open(x)',
+  'on("ui-dialog-open", f); on("cherrie-dialog-close", f); on("cherrie-dialog:open", f) Cherrie.dialog.open(`a${"}"}`, \'\\\'\') Cherrie.dialog.open(\u{1F600}, "\u{1F600}\\\u{1F600}")',
 ];
 
 function corpus() {

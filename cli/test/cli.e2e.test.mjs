@@ -205,6 +205,7 @@ describe("끝에서 끝까지", () => {
     const dry = cherrie(dir, ["migrate", "old.html", "--dry-run"]);
     assert.equal(dry.code, 0, dry.err);
     assert.match(dry.out, /old\.html: .*클래스/);
+    assert.match(dry.out, /old\.html: .*스크립트 호출 1/);
     assert.equal(fs.readFileSync(sample, "utf8"), OLD);
     assert.equal(cherrie(dir, ["migrate", "old.html"]).code, 2, "터미널이 아니면 확인을 못 받는다");
     assert.equal(fs.readFileSync(sample, "utf8"), OLD);
@@ -214,7 +215,7 @@ describe("끝에서 끝까지", () => {
     assert.match(after, /@layer cherrie, product;/);
     assert.match(after, /\.cherrie-card \{ color: var\(--cherrie-text\); \}/);
     assert.match(after, /<div class="cherrie-dialog" data-cherrie="dialog" data-cherrie-open><button class="cherrie-btn cherrie-btn--lg">/);
-    assert.match(after, /Cherrie\.dialog\.open\(el\)/);
+    assert.match(after, /<script>Cherrie\.get\(el\)\?\.open\(\)<\/script>/);
     assert.match(after, /href="armatura\/armatura\.css"/, "파일 경로는 알아서 바꾸지 않는다");
     assert.equal(cherrie(dir, ["migrate", "old.html", "--yes"]).out.includes("바뀔 파일 0개"), true, "두 번 돌려도 같다");
   });

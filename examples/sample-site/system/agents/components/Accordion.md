@@ -18,7 +18,7 @@ CLI는 제품 폴더 `cherrie/`에 고른 부품(과 그 부품이 쓰는 부품
 
 React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 CSS를 한 번 불러오고 `cherrie/react`의 부품을 쓴다(React 18 이상). 이 길에서는 바닐라 스크립트(`cherrie.js`)를 부르지 않는다. 생성 부품이 스스로 행동을 붙인다.
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 5개(토큰 포함)와 스크립트 5개 · 아이콘 1개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 6.5KB · JS 약 24.3KB다(전체 압축판은 CSS 42.4KB · JS 167.0KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 5개(토큰 포함)와 스크립트 5개 · 아이콘 1개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 6.5KB · JS 약 24.5KB다(전체 압축판은 CSS 42.4KB · JS 167.2KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/accordion.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -307,7 +307,7 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 ## 행동
 
 - 열고 닫는 데 스크립트가 필요 없다. 누르기·Enter·Space로 열고 닫기, 같은 `name` 끼리 하나만 열기는 브라우저가 한다.
-- 명령형: `Cherrie.get(뿌리).toggle(순번, 강제값)`. 순번은 0부터이고, 강제값(참·거짓)을 주지 않으면 지금 상태를 뒤집는다. `details.open = true`로 직접 바꿔도 된다.
+- 명령형: `Cherrie.get(뿌리).toggle(순번, 강제값)`. 순번은 0부터이고, 뿌리 안의 `<details>`를 문서 순서로 센다. 안쪽에 붙은 다른 접이 묶음(`data-cherrie="accordion"`)의 절은 세지 않는다. 범위 밖 순번은 아무 일도 하지 않는다. 강제값(참·거짓)을 주지 않으면 지금 상태를 뒤집는다. 뿌리에 `data-cherrie="accordion"`이 없으면 붙지 않아 `Cherrie.get(뿌리)`가 `null`이다. `details.open = true`로 직접 바꿔도 된다.
 - 닫힌 내용은 브라우저가 감춰 Tab과 낭독기가 지나치지 않는다. 페이지 찾기(⌘F)로 닫힌 절의 글자를 찾으면 그 절이 열린다.
 - 상태는 `open` 속성이고 CSS가 `[open]`을 읽는다. 바뀔 때 `<details>`에서 `toggle` 이벤트가 난다.
 

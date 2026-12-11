@@ -19858,7 +19858,7 @@ window.SystemData = {
      "blocks": [
       {
        "t": "p",
-       "text": "0.1(Armatura)의 이름은 0.2에서 모두 바뀌었고, 옛 이름을 받아 주는 호환 층은 없다. 스크립트 호출과 마크업 구조도 바뀌었다. `cherrie migrate`가 이름과 클래스로 알 수 있는 마크업 표시를 바꾸고, 스크립트 호출은 직접 옮긴다."
+       "text": "0.1(Armatura)의 이름은 0.2에서 모두 바뀌었고, 옛 이름을 받아 주는 호환 층은 없다. 스크립트 호출과 마크업 구조도 바뀌었다. `cherrie migrate`가 이름, 클래스로 알 수 있는 마크업 표시, 인자의 뜻이 그대로인 스크립트 호출 68개를 바꾼다. 인자나 반환의 뜻이 바뀐 호출은 바꾸지 않고 알리므로 직접 옮긴다."
       },
       {
        "t": "table",
@@ -19911,7 +19911,7 @@ window.SystemData = {
         [
          "명령형 API",
          "`Armatura.dialog.open(id)`",
-         "`Cherrie.get(id).open()`"
+         "`Cherrie.get(id)?.open()`(`cherrie migrate`가 바꾼다)"
         ],
         [
          "인자가 달라진 호출",
@@ -19920,8 +19920,8 @@ window.SystemData = {
         ],
         [
          "알림 영역",
-         "스크립트가 쪽 끝에 만든다",
-         "쪽에 `<div class=\"cherrie-toast-region\" data-cherrie=\"toast\" id=\"toast-region\"></div>`를 둔다. `Cherrie.get(\"toast-region\").show(opts)`"
+         "스크립트가 쪽 끝에 만든다. `Cherrie.toast.show(opts)`가 `{ el, close }`를 돌려준다",
+         "스크립트 태그 묶음은 영역이 없으면 `body` 끝에 기본 영역을 만든다. `Cherrie.toast(opts)`가 `{ id, close }`를 돌려준다. 자리를 정하려면 `<div class=\"cherrie-toast-region\" data-cherrie=\"toast\" id=\"toast-region\"></div>`를 두고 `Cherrie.get(\"toast-region\").show(opts)`로도 부른다. ESM으로 `start`를 직접 부르는 쪽은 영역을 마크업에 둔다"
         ],
         [
          "스크립트가 만들던 구조",
@@ -19951,7 +19951,7 @@ window.SystemData = {
           },
           {
            "t": "p",
-           "text": "파일마다 바뀔 클래스·속성·변수·층·전역의 수가 나온다. 「바꾸지 않고 알림」 줄은 자동으로 바꾸지 못한 자리다."
+           "text": "파일마다 바뀔 클래스·속성·변수·층·전역·스크립트 호출의 수가 나온다. 「바꾸지 않고 알림」 줄은 자동으로 바꾸지 못한 자리와 손으로 할 일이다."
           }
          ],
          "num": 1
@@ -19996,7 +19996,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "스크립트 호출을 옮긴다. 부품마다 있던 전역(`Armatura.dialog.open(id)`)은 없어지고 `Cherrie.get(뿌리 요소나 id).<메서드>()` 하나가 되었다. 뿌리는 `data-cherrie`가 달린 요소다. 뿌리가 아니거나 문서에 없으면 `null`이므로, 대상이 없을 수 있는 자리는 `Cherrie.get(x)?.open()`으로 쓴다. 인자가 달라진 호출과 없어진 호출은 `CHANGELOG.md`의 2026-12-11 절 「스크립트 호출」 표에 있고, 나머지 부품의 새 호출은 `components/<이름>/README.md`의 「행동」 절에 있다."
+           "text": "남은 스크립트 호출을 옮긴다. 부품마다 있던 전역(`Armatura.dialog.open(id)`)은 없어지고 `Cherrie.get(뿌리 요소나 id).<메서드>()` 하나가 되었다. 뿌리는 `data-cherrie`가 달린 요소다. 3번이 첫 인자가 그대로 뿌리인 호출을 `Cherrie.get(뿌리)?.<메서드>(…)`로 바꿨다. 4번의 「스크립트 호출」 알림이 남은 호출이다. 옮기는 법은 `CHANGELOG.md`의 2026-12-11 절 「도구가 알리기만 하는 호출」 표에 있고, 각 부품의 메서드는 `components/<이름>/README.md`의 「행동」 절에 있다."
           }
          ],
          "num": 5
@@ -20501,7 +20501,7 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "시작한 뒤에는 `Cherrie`에 네 메서드가 생긴다."
+       "text": "시작한 뒤에는 `Cherrie`에 다섯 메서드가 생긴다. 묶음의 마지막 조각(`h-start.js`)이 실행될 때 생기므로, 묶음 `<script>`보다 먼저 실행되는 코드에서는 `Cherrie.get`이 아직 없다."
       },
       {
        "t": "table",
@@ -20512,7 +20512,7 @@ window.SystemData = {
        "rows": [
         [
          "`Cherrie.get(뿌리 요소나 id)`",
-         "그 부품의 명령형 API를 돌려준다. 아직 붙지 않은 뿌리면 그 자리에서 붙인다. 뿌리(`data-cherrie`가 달린 요소)가 아니거나 문서에 없으면 `null`이다"
+         "그 부품의 명령형 API를 돌려준다. 아직 붙지 않은 뿌리면 그 자리에서 붙인다. 문서를 읽는 중이어도 이미 읽힌 뿌리는 붙이고, 아직 읽히지 않은 뒤쪽 요소의 id는 찾지 못해 `null`이다. 뿌리(`data-cherrie`가 달린 요소) 안쪽 요소, `data-cherrie`가 없거나 실리지 않은 부품 이름인 요소, 문서에 없는 요소도 `null`이다. 대상이 없을 수 있으면 `Cherrie.get(x)?.open()`으로 쓴다"
         ],
         [
          "`Cherrie.sync(요소)`",
@@ -20525,6 +20525,10 @@ window.SystemData = {
         [
          "`Cherrie.machine(요소)`",
          "붙은 상태 기계를 돌려준다. 시험용이다"
+        ],
+        [
+         "`Cherrie.toast(opts)`",
+         "알림 하나를 띄우고 `{ id, close }`를 돌려준다. 문서에 알림 영역(`data-cherrie=\"toast\"`)이 있으면 첫 영역에, 없으면 `body` 끝에 기본 영역(`<div class=\"cherrie-toast-region\" data-cherrie=\"toast\">`) 하나를 만들어 띄운다. 영역이 없는 문서의 `data-cherrie-toast` 단추도 이 기본 영역에 뜬다. 알림은 뿌리 없이 부르는 유일한 부품이라 이 편의는 스크립트 태그 묶음에만 있다. ESM으로 `start`를 직접 부르는 쪽은 영역을 마크업에 둔다"
         ]
        ]
       },

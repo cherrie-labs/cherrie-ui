@@ -206,8 +206,8 @@
   ]
  },
  "size": {
-  "dist/cherrie.min.css": 43374,
-  "dist/cherrie.min.js": 171045,
+  "dist/cherrie.min.css": 43377,
+  "dist/cherrie.min.js": 171176,
   "dist/parts/tokens.min.css": 4266,
   "dist/parts/css/00-base.min.css": 1415,
   "dist/parts/css/accordion.min.css": 550,
@@ -246,7 +246,7 @@
   "dist/parts/css/drawer.min.css": 1246,
   "dist/parts/css/empty.min.css": 640,
   "dist/parts/css/example.min.css": 677,
-  "dist/parts/css/field.min.css": 965,
+  "dist/parts/css/field.min.css": 983,
   "dist/parts/css/filter-bar.min.css": 1110,
   "dist/parts/css/form-layout.min.css": 759,
   "dist/parts/css/frame.min.css": 1555,
@@ -320,7 +320,7 @@
   "dist/parts/js/example.min.js": 2884,
   "dist/parts/js/markdown.min.js": 1288,
   "dist/parts/js/mermaid.min.js": 5140,
-  "dist/parts/js/h-runtime.min.js": 21065,
+  "dist/parts/js/h-runtime.min.js": 21300,
   "dist/parts/js/h-accordion.min.js": 969,
   "dist/parts/js/h-stack.min.js": 353,
   "dist/parts/js/h-app-shell.min.js": 1455,

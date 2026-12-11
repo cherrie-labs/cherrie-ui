@@ -84,7 +84,7 @@ CLI는 `bin/cherrie.mjs`와 `cli/`다. 외부 의존이 없고 Node 18 이상이
 
 - 내려받는 곳은 판 태그의 jsDelivr 주소다. `--source <저장소 폴더>`(또는 `CHERRIE_SOURCE`)를 주면 그 폴더에서 읽는다. 시험이 이 방법을 쓴다.
 - 부품 CSS를 감싸는 층 이름은 받은 `tokens.css`의 `@layer <이름> {` 줄이 정한다(0.1은 `armatura`, 0.2는 `cherrie`). `install.sh`와 같은 방법이다.
-- 규칙 원천은 `rules.json` 하나다. Python 판(`scripts/migrate/migrate.py`)과 JS 판(`cli/migrate-core.mjs`)이 같은 파일을 읽는다. 규칙을 고치면 두 시험(`test_migrate.py`, `cli/test/migrate.test.mjs`)을 함께 돈다. `cli/test/parity.test.mjs`가 두 판에 같은 글을 넣어 답이 같은지 본다.
+- 규칙 원천은 `rules.json` 하나다. Python 판(`scripts/migrate/migrate.py`)과 JS 판(`cli/migrate-core.mjs`)이 같은 파일을 읽는다. 상태 속성(`state`)과 스크립트 호출(`call`)은 두 판 모두 따로 떼어 둔 모듈이 맡는다(Python `states.py`·`calls.py`, JS `cli/migrate-states.mjs`·`cli/migrate-calls.mjs`). 규칙을 고치면 두 시험(`test_migrate.py`, `cli/test/migrate.test.mjs`)을 함께 돈다. `cli/test/parity.test.mjs`가 두 판에 같은 글을 넣어 답이 같은지 본다.
 - 시험은 `node --test cli/test/*.test.mjs`다. 끝에서 끝까지 시험(`cli.e2e.test.mjs`)이 임시 폴더에서 init → add → update → migrate → docs를 돈다.
 
 ## 타입 게이트

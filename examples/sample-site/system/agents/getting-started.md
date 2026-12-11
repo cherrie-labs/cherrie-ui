@@ -288,7 +288,7 @@ const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 
 ### 0.1에서 옮기기
 
-0.1(Armatura)의 이름은 0.2에서 모두 바뀌었고, 옛 이름을 받아 주는 호환 층은 없다. 스크립트 호출과 마크업 구조도 바뀌었다. `cherrie migrate`가 이름과 클래스로 알 수 있는 마크업 표시를 바꾸고, 스크립트 호출은 직접 옮긴다.
+0.1(Armatura)의 이름은 0.2에서 모두 바뀌었고, 옛 이름을 받아 주는 호환 층은 없다. 스크립트 호출과 마크업 구조도 바뀌었다. `cherrie migrate`가 이름, 클래스로 알 수 있는 마크업 표시, 인자의 뜻이 그대로인 스크립트 호출 68개를 바꾼다. 인자나 반환의 뜻이 바뀐 호출은 바꾸지 않고 알리므로 직접 옮긴다.
 
 | 무엇 | 0.1 | 0.2 |
 | --- | --- | --- |
@@ -300,9 +300,9 @@ const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 | 닫는 중 상태 | `data-state="closing"` | `data-closing` |
 | CSS 층 | `@layer armatura` | `@layer cherrie` |
 | 전역 객체 | `Armatura` | `Cherrie` |
-| 명령형 API | `Armatura.dialog.open(id)` | `Cherrie.get(id).open()` |
+| 명령형 API | `Armatura.dialog.open(id)` | `Cherrie.get(id)?.open()`(`cherrie migrate`가 바꾼다) |
 | 인자가 달라진 호출 | `Armatura.accordion.toggle(details, force)` · `Armatura.sidebar.toggle(단추, open)` · `Armatura.appShell.openDetail(패널, 여는 요소)` | `Cherrie.get(뿌리).toggle(순번, force)` · `Cherrie.get(뿌리).toggle(목록 id, open)` · `Cherrie.get(앱 틀).openDetail(패널 id, 여는 요소 id)` |
-| 알림 영역 | 스크립트가 쪽 끝에 만든다 | 쪽에 `<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>`를 둔다. `Cherrie.get("toast-region").show(opts)` |
+| 알림 영역 | 스크립트가 쪽 끝에 만든다. `Cherrie.toast.show(opts)`가 `{ el, close }`를 돌려준다 | 스크립트 태그 묶음은 영역이 없으면 `body` 끝에 기본 영역을 만든다. `Cherrie.toast(opts)`가 `{ id, close }`를 돌려준다. 자리를 정하려면 `<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>`를 두고 `Cherrie.get("toast-region").show(opts)`로도 부른다. ESM으로 `start`를 직접 부르는 쪽은 영역을 마크업에 둔다 |
 | 스크립트가 만들던 구조 | 클래스만 쓰면 스크립트가 감싸거나 표시를 달았다 | `data-cherrie-part`·`data-cherrie` 표시를 마크업에 쓴다(`cherrie migrate`가 단다) |
 | 제품 폴더의 파일 | `armatura/armatura.css` · `armatura.js` · `armatura.json` · `AGENTS.armatura.md` | `cherrie/cherrie.css` · `cherrie.js` · `cherrie.json` · `AGENTS.cherrie.md` |
 
@@ -312,7 +312,7 @@ const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
    npx cherrie migrate src --dry-run
    ```
 
-   파일마다 바뀔 클래스·속성·변수·층·전역의 수가 나온다. 「바꾸지 않고 알림」 줄은 자동으로 바꾸지 못한 자리다.
+   파일마다 바뀔 클래스·속성·변수·층·전역·스크립트 호출의 수가 나온다. 「바꾸지 않고 알림」 줄은 자동으로 바꾸지 못한 자리와 손으로 할 일이다.
 
 2. 작업 폴더를 커밋해 둔다. `cherrie migrate`는 파일을 그 자리에서 고친다.
 
@@ -326,7 +326,7 @@ const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 
 4. 「바꾸지 않고 알림」에 나온 자리를 직접 고친다.
 
-5. 스크립트 호출을 옮긴다. 부품마다 있던 전역(`Armatura.dialog.open(id)`)은 없어지고 `Cherrie.get(뿌리 요소나 id).<메서드>()` 하나가 되었다. 뿌리는 `data-cherrie`가 달린 요소다. 뿌리가 아니거나 문서에 없으면 `null`이므로, 대상이 없을 수 있는 자리는 `Cherrie.get(x)?.open()`으로 쓴다. 인자가 달라진 호출과 없어진 호출은 `CHANGELOG.md`의 2026-12-11 절 「스크립트 호출」 표에 있고, 나머지 부품의 새 호출은 `components/<이름>/README.md`의 「행동」 절에 있다.
+5. 남은 스크립트 호출을 옮긴다. 부품마다 있던 전역(`Armatura.dialog.open(id)`)은 없어지고 `Cherrie.get(뿌리 요소나 id).<메서드>()` 하나가 되었다. 뿌리는 `data-cherrie`가 달린 요소다. 3번이 첫 인자가 그대로 뿌리인 호출을 `Cherrie.get(뿌리)?.<메서드>(…)`로 바꿨다. 4번의 「스크립트 호출」 알림이 남은 호출이다. 옮기는 법은 `CHANGELOG.md`의 2026-12-11 절 「도구가 알리기만 하는 호출」 표에 있고, 각 부품의 메서드는 `components/<이름>/README.md`의 「행동」 절에 있다.
 
 6. 마크업 구조를 확인한다. 옛 스크립트가 스스로 감싸거나 달던 것을 마크업이 직접 쓴다. 3번이 클래스로 알 수 있는 표시(`data-cherrie-part`, `data-cherrie="select"` 등)를 달았다. 나머지는 손으로 쓴다. 알림 영역(Toast), 감싸는 상자 없는 Select, DateInput·TimeInput의 입력 칸 상자, Calendar의 `cherrie-calendar` 클래스가 그 예다. 전체 목록은 그 절의 「마크업」 표에 있다.
 

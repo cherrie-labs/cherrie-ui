@@ -18,14 +18,15 @@ Cherrie 헤드리스는 부품의 행동과 접근성만 맡고 모양은 정하
 <script src="cherrie/cherrie.js" defer></script>
 ```
 
-시작한 뒤에는 `Cherrie`에 네 메서드가 생긴다.
+시작한 뒤에는 `Cherrie`에 다섯 메서드가 생긴다. 묶음의 마지막 조각(`h-start.js`)이 실행될 때 생기므로, 묶음 `<script>`보다 먼저 실행되는 코드에서는 `Cherrie.get`이 아직 없다.
 
 | 호출 | 하는 일 |
 | --- | --- |
-| `Cherrie.get(뿌리 요소나 id)` | 그 부품의 명령형 API를 돌려준다. 아직 붙지 않은 뿌리면 그 자리에서 붙인다. 뿌리(`data-cherrie`가 달린 요소)가 아니거나 문서에 없으면 `null`이다 |
+| `Cherrie.get(뿌리 요소나 id)` | 그 부품의 명령형 API를 돌려준다. 아직 붙지 않은 뿌리면 그 자리에서 붙인다. 문서를 읽는 중이어도 이미 읽힌 뿌리는 붙이고, 아직 읽히지 않은 뒤쪽 요소의 id는 찾지 못해 `null`이다. 뿌리(`data-cherrie`가 달린 요소) 안쪽 요소, `data-cherrie`가 없거나 실리지 않은 부품 이름인 요소, 문서에 없는 요소도 `null`이다. 대상이 없을 수 있으면 `Cherrie.get(x)?.open()`으로 쓴다 |
 | `Cherrie.sync(요소)` | 그 뿌리(또는 그 안의 원본 요소)의 부품이 문서를 다시 읽는다. 속성이 아니라 값(`option.selected = true`)을 코드로 바꾸고 사건을 내지 않았을 때 부른다 |
 | `Cherrie.stop()` | 붙인 부품을 모두 떼고 문서 감시를 멈춘다 |
 | `Cherrie.machine(요소)` | 붙은 상태 기계를 돌려준다. 시험용이다 |
+| `Cherrie.toast(opts)` | 알림 하나를 띄우고 `{ id, close }`를 돌려준다. 문서에 알림 영역(`data-cherrie="toast"`)이 있으면 첫 영역에, 없으면 `body` 끝에 기본 영역(`<div class="cherrie-toast-region" data-cherrie="toast">`) 하나를 만들어 띄운다. 영역이 없는 문서의 `data-cherrie-toast` 단추도 이 기본 영역에 뜬다. 알림은 뿌리 없이 부르는 유일한 부품이라 이 편의는 스크립트 태그 묶음에만 있다. ESM으로 `start`를 직접 부르는 쪽은 영역을 마크업에 둔다 |
 
 디자인 층의 그리기 스크립트와 도우미(`Cherrie.icon`, `Cherrie.format`, `Cherrie.datatable.*`, `Cherrie.chart` …)도 같은 전역에 있다. 부품의 행동(열기·키보드·초점·속성)은 이 전역이 아니라 코어가 맡는다.
 

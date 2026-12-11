@@ -127,7 +127,7 @@ Tailwind v4와 함께 쓴다. `cherrie/tailwind.css`가 토큰을 `bg-surface`·
 
 ## 0.1에서 옮기기
 
-0.1(Armatura)의 이름은 한 번에 바뀌었고 호환 층은 없다. `cherrie migrate`가 제품 코드의 `ui-` 클래스, 토큰 변수, `data-ui` 속성, `@layer armatura`, 전역 `Armatura`를 새 이름으로 바꾼다. 바뀔 목록을 먼저 보이고 확인받은 뒤 고친다.
+0.1(Armatura)의 이름은 한 번에 바뀌었고 호환 층은 없다. `cherrie migrate`가 제품 코드의 `ui-` 클래스, 토큰 변수, `data-ui` 속성, `@layer armatura`, 전역 `Armatura`를 새 이름으로 바꾸고, 인자의 뜻이 그대로인 스크립트 호출(`Armatura.dialog.open(id)` → `Cherrie.get(id)?.open()`)을 옮긴다. 바뀔 목록을 먼저 보이고 확인받은 뒤 고친다.
 
 ```bash
 npx cherrie migrate src --dry-run     # 목록만 본다

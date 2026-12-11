@@ -18,7 +18,7 @@ CLI는 제품 폴더 `cherrie/`에 고른 부품(과 그 부품이 쓰는 부품
 
 React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 CSS를 한 번 불러오고 `cherrie/react`의 부품을 쓴다(React 18 이상). 이 길에서는 바닐라 스크립트(`cherrie.js`)를 부르지 않는다. 생성 부품이 스스로 행동을 붙인다.
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 13개(토큰 포함)와 스크립트 9개 · 아이콘 8개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 13.0KB · JS 약 30.4KB다(전체 압축판은 CSS 42.4KB · JS 167.0KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 13개(토큰 포함)와 스크립트 9개 · 아이콘 8개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 13.0KB · JS 약 30.7KB다(전체 압축판은 CSS 42.4KB · JS 167.2KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/cluster.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/heading.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mobile-nav.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/sidebar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/stack.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/text.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -410,7 +410,7 @@ import { MobileMenu } from "cherrie/react";
 
 ## 행동
 
-- 탭 막대: `data-select`가 있으면 누른 탭이 선택되고 `cherrie-mobile-nav:select`(`detail.item`)가 뜬다.
+- 탭 막대: `data-select`가 있으면 누른 탭이 선택되고 `cherrie-mobile-nav:select`(`detail.item`)가 뜬다. 명령형: `Cherrie.get(탭 막대).select(순번)`. 순번은 0부터이고 막대 안의 `a[href]`를 문서 순서로 센다. 그 탭에 `aria-current="page"`를 달고 나머지에서 지운 뒤 `cherrie-mobile-nav:select`를 낸다. `data-select`가 없어도 된다. 범위 밖 순번은 아무 일도 하지 않는다. 탭 막대는 Sidebar와 같은 명세라 `toggle(목록 id, open)`도 있지만, 탭 막대에는 하위 목록이 없어 쓸 일이 없다.
 - 전체 화면 메뉴: 여는 단추 `data-cherrie-open="id"`, 닫는 단추 `data-cherrie-close`. 링크를 누르거나 Esc를 누르면 닫힌다. 메뉴는 `<dialog>`이고 `showModal()`로 열려, 뒤 문서는 브라우저가 비활성으로 두고 닫히면 포커스가 단추로 돌아온다. 이름은 `<dialog>`의 `aria-label`이다. `Cherrie.get(id).open()` · `close()`.
 
 ## 움직임

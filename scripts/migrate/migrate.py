@@ -13,6 +13,8 @@
 - CSS 변수는 확실한 자리에서만 바꾼다: var(--x), 선언 `--x:`, @property --x, JS 의
   setProperty/getPropertyValue/removeProperty 의 첫 인자. 글 속의 맨 `--x` 는 이름이 클래스 변형
   (ui-alert--success 의 success)과 겹치면 줄임말일 수 있어 바꾸지 않고 알린다. 겹치지 않으면 토큰으로 보고 바꾼다.
+- 스크립트 호출은 rules.json call 의 목록대로 Cherrie.<이름공간>.<메서드>(뿌리, …) -> Cherrie.get(뿌리)?.<메서드>(…) 로 바꾼다
+  (calls.py). 인자나 반환의 뜻이 바뀐 호출과 없어진 이름공간은 바꾸지 않고 알린다.
 - 바꾸지 못하는 꼴(글 속 맨 `ui-`, 경로 속 이름, `\\bui-` 정규식, dataset.ui*, 조립하는 변수 이름)은
   바꾸지 않고 끝에 알린다. 사람이 직접 본다.
 """
@@ -24,6 +26,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import calls as call_rules
 import states as state_rules
 
 HERE = Path(__file__).resolve().parent
@@ -110,6 +113,8 @@ class Rules:
             rc(r"(?<=let )" + g + r"(?= =)"),
             rc(r"(?<== )" + g + r"(?=;)"),
         ]
+        # 스크립트 호출(rules.json call): Cherrie.<이름공간>.<메서드>(뿌리, …) -> Cherrie.get(뿌리)?.<메서드>(…). 전역 이름을 바꾼 뒤에 돈다
+        self.call = call_rules.CallRules(data["call"], self.global_to) if "call" in data else None
 
 
 def load_rules(path=DEFAULT_RULES):
@@ -244,6 +249,8 @@ def convert(text, rules, prefix_all=False):
         out = sub(rx, rules.layer_to, "layer", out)
     for rx in rules.global_res:
         out = sub(rx, rules.global_to, "global", out)
+    if rules.call:
+        out = call_rules.convert_calls(out, rules.call, counts, lambda why, what: note("스크립트 호출(rules.json call 참고): " + why, what))
     for rx, to in rules.event_res:
         out = sub(rx, to, "event", out)
     if rules.state:
@@ -252,6 +259,9 @@ def convert(text, rules, prefix_all=False):
         for name, n in state_rules.notices(out, rules.state).items():
             for _ in range(n):
                 note("상태 속성(rules.json state.notify 참고): " + rules.state.notify[name], name)
+    if rules.call:
+        for why, what in call_rules.event_notices(out, rules.call):
+            note("사건 이름(rules.json call.eventNotify 참고): " + why, what)
     return out, counts, unknown, notes
 
 

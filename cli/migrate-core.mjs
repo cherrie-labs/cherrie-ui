@@ -6,9 +6,12 @@
 //  - CSS 변수: var(--x), 선언 `--x:`, @property --x, setProperty/getPropertyValue/removeProperty 첫 인자. 글 속 맨 --x 는
 //    이름이 클래스 변형(ui-alert--success 의 success)과 겹치면 알림만, 겹치지 않으면 토큰으로 보고 바꾼다.
 //  - 글 속 맨 ui-, 경로 속 이름, \bui- 정규식, dataset.ui*, 조립하는 변수 이름은 바꾸지 않고 알린다.
+//  - 스크립트 호출(rules.json call): Cherrie.<이름공간>.<메서드>(뿌리, …) → Cherrie.get(뿌리)?.<메서드>(…). cli/migrate-calls.mjs(Python 판 calls.py 와 같다)가 맡는다.
+//    인자나 반환의 뜻이 바뀐 호출과 없어진 이름공간은 바꾸지 않고 알린다.
 //  - 상태 속성(rules.json state): data-state → data-closing·data-status 등. cli/migrate-states.mjs(Python 판 states.py 와 같다)가 맡는다.
 // 두 구현이 같은 답을 내는지는 cli/test/migrate.test.mjs(Python 시험과 같은 사례)와 cli/test/parity.test.mjs 가 본다.
 
+import { compileCallRules, convertCalls, eventNotices } from "./migrate-calls.mjs";
 import { compileStateRules, convertStates, stateNotices } from "./migrate-states.mjs";
 
 // 이름 문자는 ASCII 글자·숫자·밑줄이다. 한글은 이름 문자가 아니다(Python 판은 re.ASCII 로 같게 한다)
@@ -77,6 +80,8 @@ export function compileRules(data) {
     // 상태 속성 규칙(rules.json state). 없으면 건너뛴다(Python 판과 같다)
     state: data.state ? compileStateRules(data.state) : null,
     globalTo: data.global.to,
+    // 스크립트 호출 규칙(rules.json call). 전역 이름을 바꾼 뒤에 돈다. 없으면 건너뛴다(Python 판과 같다)
+    call: data.call ? compileCallRules(data.call, data.global.to) : null,
     globalRes: [
       new RegExp(`(?<![${W}$-])${g}(?=\\\\\\.|\\.[A-Za-z_<"'\\x60])`, "g"),
       new RegExp(`(?<=window\\.)${g}(?![${W}-])`, "g"),
@@ -224,6 +229,7 @@ export function convert(text, rules, { prefixAll = false } = {}) {
   out = sub(rules.anchorRe, rules.anchorTo, "cssVar", out);
   for (const rx of rules.layerRes) out = sub(rx, rules.layerTo, "layer", out);
   for (const rx of rules.globalRes) out = sub(rx, rules.globalTo, "global", out);
+  if (rules.call) out = convertCalls(out, rules.call, counts, (why, what) => note("스크립트 호출(rules.json call 참고): " + why, what));
   for (const [rx, to] of rules.eventRes) out = sub(rx, to, "event", out);
   if (rules.state) {
     out = convertStates(out, rules.state, counts);
@@ -231,5 +237,6 @@ export function convert(text, rules, { prefixAll = false } = {}) {
       for (let i = 0; i < n; i++) note("상태 속성(rules.json state.notify 참고): " + rules.state.notify.get(name), name);
     }
   }
+  if (rules.call) for (const [why, what] of eventNotices(out, rules.call)) note("사건 이름(rules.json call.eventNotify 참고): " + why, what);
   return { text: out, counts, unlisted, notes };
 }

@@ -408,6 +408,117 @@ describe("migrate 파일 처리", () => {
   });
 });
 
+// test_migrate.py 의 ScriptCalls 와 같은 사례다. rules.json call: 부품별 전역 호출을 Cherrie.get(뿌리)?.<메서드>(…)로 옮긴다
+describe("스크립트 호출(실제 규칙 call)", () => {
+  const real = compileRules(JSON.parse(fs.readFileSync(DEFAULT_RULES, "utf8")));
+  const CALL_NOTES = ["스크립트 호출(rules.json call 참고): ", "사건 이름(rules.json call.eventNotify 참고): "];
+  /** 실제 규칙으로 바꾼다: 새 글, 개수, 스크립트 호출·사건 이름 알림 { 글: 횟수 } */
+  const conv = (text) => {
+    const r = convert(text, real);
+    const calls = {};
+    for (const [kind, items] of r.notes) {
+      if (!CALL_NOTES.some((p) => kind.startsWith(p))) continue;
+      for (const [what, n] of items) calls[what] = (calls[what] ?? 0) + n;
+    }
+    return { text: r.text, counts: r.counts, calls };
+  };
+
+  it("전역 이름을 바꾼 뒤 Cherrie.get(뿌리)?.<메서드>(…)로 옮긴다", () => {
+    const r = conv('Armatura.dialog.open("dlg"); Cherrie.stepper.set(el, 2);');
+    assert.equal(r.text, 'Cherrie.get("dlg")?.open(); Cherrie.get(el)?.set(2);');
+    assert.equal(r.counts.get("call"), 2);
+    assert.deepEqual(r.calls, {});
+  });
+
+  it("첫 인자는 최상위 쉼표나 닫는 괄호까지로 자른다", () => {
+    const cases = {
+      'Cherrie.dialog.open(document.getElementById("a"), { x: [1, 2] })': 'Cherrie.get(document.getElementById("a"))?.open({ x: [1, 2] })',
+      "Cherrie.pagination.set(`p-${f(\")\", [1, 2])}`, ',', 3)": "Cherrie.get(`p-${f(\")\", [1, 2])}`)?.set(',', 3)",
+      "Cherrie.toc.build( nav ,\n  [{ id: 'a', label: \"(\" }]\n)": "Cherrie.get(nav)?.build([{ id: 'a', label: \"(\" }]\n)",
+      "Cherrie.bottomSheet.snap(sheets[i], 'full')": "Cherrie.get(sheets[i])?.snap('full')",
+      "Cherrie.dialog.open(Cherrie.stepper.get(s) ? a : b)": "Cherrie.get(Cherrie.get(s)?.get() ? a : b)?.open()",
+      "Cherrie.chat.scrollToEnd(list, false)": "Cherrie.get(list)?.scrollToEnd(false)",
+    };
+    for (const [old, want] of Object.entries(cases)) assert.equal(conv(old).text, want, old);
+  });
+
+  it("이름이 바뀐 메서드는 규칙의 새 이름으로 부른다", () => {
+    const rules = compileRules({ ...SMALL, call: { convert: { calendar: { mark: "setMarks" } } } });
+    const r = convert("Armatura.calendar.mark(cal, { '2026-12-05': 3 }, opts)", rules);
+    assert.equal(r.text, "Cherrie.get(cal)?.setMarks({ '2026-12-05': 3 }, opts)");
+    assert.equal(r.counts.get("call"), 1);
+  });
+
+  it("인자를 읽지 못하는 호출은 그대로 두고 알린다", () => {
+    for (const s of ["Cherrie.dialog.open()", "Cherrie.dialog.open(...args)", "Cherrie.dialog.open(a, (b)", "Cherrie.dialog.open('a)", "btn.onclick = Cherrie.dialog.close;"]) {
+      const r = conv(s);
+      assert.equal(r.text, s, s);
+      assert.equal(r.counts.get("call"), undefined, s);
+      assert.ok(Object.keys(r.calls).some((w) => w.startsWith("Cherrie.dialog.")), s);
+    }
+  });
+
+  it("인자·반환의 뜻이 바뀐 호출과 없어진 이름은 알리기만 한다", () => {
+    const cases = {
+      "Cherrie.accordion.toggle(details, true)": "Cherrie.accordion.toggle",
+      "Cherrie.sidebar.select(item)": "Cherrie.sidebar.select",
+      "Cherrie.toc.fromHeadings(nav, main)": "Cherrie.toc.fromHeadings",
+      "Cherrie.contextMenu.open(area, 10, 20, row)": "Cherrie.contextMenu.open",
+      "Cherrie.appShell.setDetail(panel, true, btn)": "Cherrie.appShell.setDetail",
+      "Cherrie.treeList.expand(item, false)": "Cherrie.treeList.expand",
+      "Cherrie.select.open(sel, { focus: false })": "Cherrie.select.open",
+      "Cherrie.upload.progress(row, 0.5)": "Cherrie.upload.progress",
+      "Cherrie.copy.write(text)": "Cherrie.copy.write",
+      "Cherrie.metadataList.copy(btn)": "Cherrie.metadataList.copy",
+      "const U = Cherrie.dateUtil;": "Cherrie.dateUtil",
+      "Cherrie.calendar.mount(el, {})": "Cherrie.calendar.mount",
+      "Cherrie.numberInput.getValue(input)": "Cherrie.numberInput.getValue",
+      "Cherrie.modal.open(dlg)": "Cherrie.modal.open",
+      "Cherrie.nowFor(el)": "Cherrie.nowFor",
+      "const t = Cherrie.toast.show({ text: 'a' })": "Cherrie.toast.show",
+      "const D = Cherrie.dialog;": "Cherrie.dialog",
+      'el.addEventListener("ui-dialog-open", f)': "cherrie-dialog-open",
+      "on('cherrie-dialog-close', f)": "cherrie-dialog-close",
+    };
+    for (const [old, what] of Object.entries(cases)) {
+      const r = conv(old);
+      assert.equal(r.counts.get("call"), undefined, old);
+      assert.ok(what in r.calls, `${old} ${JSON.stringify(r.calls)}`);
+    }
+  });
+
+  it("toast.show 는 반환값을 쓰지 않는 문장일 때만 Cherrie.toast 로 바꾼다", () => {
+    assert.equal(conv("Cherrie.toast.show({ text: '저장했습니다' });").text, "Cherrie.toast({ text: '저장했습니다' });");
+    assert.equal(conv("if (ok) {\n  Cherrie.toast.show(opts)\n}\n").text, "if (ok) {\n  Cherrie.toast(opts)\n}\n");
+    assert.equal(conv("if (ok) { Cherrie.toast.show(opts) }").text, "if (ok) { Cherrie.toast(opts) }");
+    for (const s of ["const t = Cherrie.toast.show(opts);", "return Cherrie.toast.show(opts);", "f(Cherrie.toast.show(opts))",
+      "Cherrie.toast.show(opts).close();", "x => Cherrie.toast.show(opts)", "Cherrie.toast.show(opts)\n  .close()"]) {
+      assert.equal(conv(s).text, s, s);
+    }
+  });
+
+  it("두 번 돌려도 같다", () => {
+    const once = conv('Armatura.dialog.open(document.getElementById("a"), { x: [1, 2] });\nArmatura.toast.show(o);\n'
+      + "Cherrie.accordion.toggle(d); Cherrie.dialog.open(Cherrie.pagination.get(p));").text;
+    const twice = conv(once);
+    assert.equal(twice.text, once);
+    assert.equal(twice.counts.get("call"), undefined);
+  });
+
+  it("남은 전역은 건드리지도 알리지도 않는다", () => {
+    const s = 'Cherrie.icon("x"); Cherrie.format.number(1); Cherrie.byId("a"); Cherrie.config({ now }); Cherrie.now();'
+      + " Cherrie.motion.reduced(); Cherrie.onRemove(el, f); Cherrie.register('a', f); Cherrie.init(el);"
+      + " Cherrie.datatable.setRows(t, html); Cherrie.chat.append(list, m); Cherrie.chart.render(el, d);"
+      + " Cherrie.markdown.render(s); Cherrie.mermaid.render(el); Cherrie.codeBlock.highlight(el); Cherrie.diagram.render(el);"
+      + " Cherrie.example.mount(el); Cherrie.get('a')?.open(); Cherrie.sync(sel); Cherrie.machine(el); Cherrie.stop();"
+      + " Cherrie.toast({ text: 'a' }); Cherrie.dialogs.open(x); MyCherrie.dialog.open(x);";
+    const r = conv(s);
+    assert.equal(r.text, s);
+    assert.equal(r.counts.get("call"), undefined);
+    assert.deepEqual(r.calls, {});
+  });
+});
+
 // test_migrate.py 의 test_repo_dry_run_changes_nothing 과 같다. 상태 속성 규칙까지 켠 채로, 이미 새 이름인 이 저장소에는 바꿀 파일이 없다
 describe("저장소는 이전할 것이 없다", () => {
   it("src·components·tokens.css 를 실제 규칙으로 훑으면 바뀔 파일 0개", () => {

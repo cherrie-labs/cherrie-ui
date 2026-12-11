@@ -47,6 +47,46 @@ const iconSource = (/** @type {string} */ name, /** @type {string} */ weight) =>
   return art ? art.innerHTML : null;
 };
 
+const REGION = '[data-cherrie~="toast"]';
+/**
+ * 알림을 띄울 영역. 문서에 알림 영역(data-cherrie="toast")이 없으면 body 끝에 기본 영역 하나를 만든다.
+ * 알림은 뿌리 없이 부르는 유일한 부품이라 이 편의만 둔다(코어와 연결 층의 계약은 그대로다)
+ * @returns {Element}
+ */
+function toastRegion() {
+  const found = document.querySelector(REGION);
+  if (found) return found;
+  const made = document.createElement("div");
+  made.className = "cherrie-toast-region";
+  made.setAttribute("data-cherrie", "toast");
+  document.body.append(made);
+  return made;
+}
+
+/** @typedef {{ show: (opts: Record<string, unknown>) => { id: string, close: () => void } }} ToastApi */
+/**
+ * 알림 하나를 띄운다. Cherrie.get(알림 영역).show(opts) 와 같고, 영역이 없으면 기본 영역을 만든다
+ * @param {Record<string, unknown>} opts
+ * @returns {{ id: string, close: () => void } | null} 묶음이 아직 시작하지 않았으면 null
+ */
+export function toast(opts) {
+  const get = /** @type {((el: Element) => ToastApi | null) | undefined} */ (Cherrie.get);
+  const api = get ? get(toastRegion()) : null;
+  return api ? api.show(opts) : null;
+}
+
+/** 알림 영역이 없는 쪽에서 data-cherrie-toast 단추를 누르면 기본 영역을 만들어 붙인다(누른 그 사건을 새 영역이 받는다) */
+function watchToastTriggers() {
+  const need = () => !document.querySelector(REGION);
+  if (need() && document.querySelector("[data-cherrie-toast]")) toastRegion();
+  document.addEventListener("click", e => {
+    const t = e.target instanceof Element ? e.target.closest("[data-cherrie-toast]") : null;
+    if (!t || !need()) return;
+    const get = /** @type {((el: Element) => unknown) | undefined} */ (Cherrie.get);
+    if (get) get(toastRegion());
+  }, true);
+}
+
 let begun = false;
 /** 등록된 명세를 문서에 붙인다. 문서를 읽는 중이면 다 읽은 뒤(DOMContentLoaded)에 붙는다. 한 번만 돈다 */
 export function begin() {
@@ -55,10 +95,12 @@ export function begin() {
   // 기준 시각은 Cherrie.config({ now }) 하나로 정한다(디자인 층 스크립트의 설정을 코어 설정으로 잇는다. 함수면 불러서)
   const outer = Cherrie.config;
   if (outer) config({ now: () => { const v = outer().now; return typeof v === "function" ? v() : v; } });
+  const hasToast = specs.some(sp => sp.name === "toast");
+  if (hasToast) { if (document.body) watchToastTriggers(); else document.addEventListener("DOMContentLoaded", watchToastTriggers, { once: true }); }
   const api = start(specs, { decorate: createDecorator({ iconSource }) });
   Object.assign(Cherrie, { get: api.get, sync: api.sync, machine: api.machine, stop: api.stop });
   // 켜진 ToggleButton 의 아이콘 굵기는 디자인 몫이다(헤드리스는 aria-pressed 만 바꾼다)
   followPressedIcons(document, (name, weight) => iconSource(name, weight));
 }
 
-Object.assign(Cherrie, { __m: modules, __define: define, __begin: begin, __partmap: partmap });
+Object.assign(Cherrie, { __m: modules, __define: define, __begin: begin, __partmap: partmap, toast });

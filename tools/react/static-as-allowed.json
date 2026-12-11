@@ -50,6 +50,7 @@
  "Text.Style as div",
  "TextField as textarea",
  "TextField.Field as label",
+ "TextField.Help as p",
  "TextField.Label as span",
  "TextField.WrapEnd as button"
 ]
