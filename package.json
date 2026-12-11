@@ -17,7 +17,6 @@
   "bin": {
     "cherrie": "bin/cherrie.mjs"
   },
-  "types": "./dist/headless/index.d.ts",
   "exports": {
     "./headless": {
       "types": "./dist/headless/index.d.ts",

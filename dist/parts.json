@@ -206,7 +206,7 @@
   ]
  },
  "size": {
-  "dist/cherrie.min.css": 43423,
+  "dist/cherrie.min.css": 43435,
   "dist/cherrie.min.js": 172725,
   "dist/parts/tokens.min.css": 4266,
   "dist/parts/css/00-base.min.css": 1415,
@@ -222,7 +222,7 @@
   "dist/parts/css/bottom-sheet.min.css": 1149,
   "dist/parts/css/breadcrumb.min.css": 496,
   "dist/parts/css/button-group.min.css": 392,
-  "dist/parts/css/button.min.css": 1201,
+  "dist/parts/css/button.min.css": 1237,
   "dist/parts/css/calendar.min.css": 1771,
   "dist/parts/css/card.min.css": 709,
   "dist/parts/css/chart.min.css": 1540,

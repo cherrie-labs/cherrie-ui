@@ -19120,6 +19120,43 @@ window.SystemData = {
       },
       {
        "t": "p",
+       "text": "npm 패키지는 아래 진입점만 낸다. 패키지 뿌리(`@cherrie-labs/ui`)에서는 가져올 것이 없다."
+      },
+      {
+       "t": "table",
+       "head": [
+        "진입점",
+        "내용"
+       ],
+       "rows": [
+        [
+         "`@cherrie-labs/ui/react`",
+         "React 부품과 `createComponent`. 클라이언트 모듈이다"
+        ],
+        [
+         "`@cherrie-labs/ui/headless`",
+         "헤드리스 코어의 명세와 연결 층(`start`)"
+        ],
+        [
+         "`@cherrie-labs/ui/code-lines`",
+         "서버에서도 부를 수 있는 함수 `codeLines`·`langName`"
+        ],
+        [
+         "`@cherrie-labs/ui/css`",
+         "토큰과 부품 CSS 합본"
+        ],
+        [
+         "`@cherrie-labs/ui/js`",
+         "마크업에 행동을 붙이는 스크립트"
+        ],
+        [
+         "`@cherrie-labs/ui/tailwind.css`",
+         "Tailwind v4 연결 파일"
+        ]
+       ]
+      },
+      {
+       "t": "p",
        "text": "네 길 모두 글꼴 링크 두 줄을 `<head>`에 넣고, 앱 바깥 요소에 `class=\"cherrie-root\"`를 단다(3단계 「공통 규칙」)."
       },
       {
@@ -20705,7 +20742,7 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "`@cherrie-labs/ui/react`의 부품은 클라이언트 구성요소다. 진입점과 부품 모듈마다 첫 줄에 `\"use client\"`가 있어서, 서버 구성요소(React Server Components)를 쓰는 프레임워크에서 가져와도 빌드가 깨지지 않고, 서버 구성요소가 가져온 부품만 브라우저 묶음에 담긴다."
+       "text": "`@cherrie-labs/ui/react`의 부품은 클라이언트 구성요소다. 진입점과 부품 모듈마다 첫 줄에 `\"use client\"`가 있어서, 서버 구성요소(React Server Components)를 쓰는 프레임워크에서 가져와도 빌드가 깨지지 않고, 서버 구성요소가 가져온 부품만 브라우저 묶음에 담긴다. 묶음은 앱 단위로 합쳐진다. 서버 구성요소 쪽 여럿이 서로 다른 부품을 가져오면, 그 쪽들은 가져온 부품을 모두 합친 묶음을 함께 받는다(Next.js 14 webpack, Next.js 16 webpack·Turbopack에서 같다). 쪽마다 쓰는 부품만 받게 하려면 부품을 `\"use client\"` 파일에서 가져와 그 파일을 서버 구성요소가 쓴다."
       },
       {
        "t": "p",

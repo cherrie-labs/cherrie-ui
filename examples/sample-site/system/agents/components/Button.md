@@ -174,7 +174,7 @@ React 앱은 `npm i @cherrie-labs/ui` 뒤 진입 파일에서 `import "@cherrie-
 </button>
 ```
 
-- 변형: `cherrie-btn--primary` · `cherrie-btn--key` · `cherrie-btn--secondary` · `cherrie-btn--text` · `cherrie-btn--ghost` · `cherrie-btn--danger`.
+- 변형: `cherrie-btn--primary` · `cherrie-btn--key` · `cherrie-btn--secondary` · `cherrie-btn--text` · `cherrie-btn--ghost` · `cherrie-btn--danger`. 변형 클래스가 없는 단추(React는 `variant` 없는 `<Button>`)는 `cherrie-btn--secondary`와 같은 모양이다.
 - 크기: `cherrie-btn--xs`(`control-xs`, 모서리 6·12px) · `cherrie-btn--sm`(`control-sm`) · 기본(밀도 역할 `control-h`: `compact` 32 · `regular`·`spacious` 40) · `cherrie-btn--lg`(`control-lg`). 카드·절 머리처럼 좁은 자리의 보조 동작은 `cherrie-btn--xs`다. 한 줄에 놓이는 조작 요소는 같은 크기를 쓴다(도구 막대는 `--sm`). 손가락으로 누르는 화면의 주 동작은 `cherrie-btn--lg`다.
 - `cherrie-btn--icon`은 글자 없는 정사각 단추, `cherrie-btn--block`은 한 줄을 다 채우는 단추다.
 - `cherrie-btn--pill`은 모서리를 다 둥글린(`radius-full`) 알약 단추다. 위 막대 오른쪽 끝의 주 동작 하나(문서 사이트의 「시작하기」)처럼 줄에서 하나만 도드라져야 할 때 `cherrie-btn--primary`와 함께 쓴다. 한 화면에 알약 단추를 여럿 두지 않는다.
