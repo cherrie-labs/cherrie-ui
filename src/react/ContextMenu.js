@@ -9,13 +9,14 @@ import { cx, icon } from "./shared.js";
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
 const describe = createDescribe({ "context-menu": classes });
-// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
-const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<"root" | "target" | "content" | "submenu" | "item">} */ (spec), { decorate: describe, displayName: "ContextMenu" });
+/** 명세의 타입: 명령형 API, 사건 표, 부위 표, 옵션 표, 제어 값 표 @typedef {import("../headless/core/spec-types.js").ContextMenuSpec} Spec */
+// 명세에 타입을 실어 넘긴다(타입 전용. 코어 모듈은 API·사건만 적고 부위·옵션·제어 값 표는 생성기가 실행 값에서 적는다). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "ContextMenu" });
 
 /** 헤드리스 부위 root. 오른쪽 단추·메뉴 키·Shift+F10·길게 누르기를 받는 영역. 모양은 작성자가 고른다(List 등) */
 const ContextMenuTrigger = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
  */ function ContextMenuTrigger({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx(className) }, children);
 });
@@ -24,7 +25,7 @@ ContextMenuTrigger.displayName = "ContextMenu.Trigger";
 /** 헤드리스 부위 target. 연 자리의 대상. 고른 사건의 detail.target 이다 */
 const ContextMenuTarget = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
  */ function ContextMenuTarget({ className, children, ...props }, ref) {
   return h(H.Target, { ...props, ref, className: cx(className) }, children);
 });
@@ -35,7 +36,7 @@ const ContextMenuContent = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function ContextMenuContent({ className, children, ...props }, ref) {
-  return h(H.Content, { "popover": "manual", ...props, ref, className: cx("cherrie-menu", "cherrie-context-menu", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Content), { "popover": "manual", ...props, ref, className: cx("cherrie-menu", "cherrie-context-menu", className) }, children);
 });
 ContextMenuContent.displayName = "ContextMenu.Content";
 
@@ -53,7 +54,7 @@ const ContextMenuItem = React.forwardRef(/**
  * @param {import("./shared.js").PartProps & { tone?: "danger" }} props
  * @param {React.ForwardedRef<Element>} ref
  */ function ContextMenuItem({ className, children, tone, ...props }, ref) {
-  return h(H.Item, { "type": "button", ...props, ref, className: cx("cherrie-menu__item", {"danger":"cherrie-menu__item--danger"}[/** @type {NonNullable<typeof tone>} */ (tone)], className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Item), { "type": "button", ...props, ref, className: cx("cherrie-menu__item", {"danger":"cherrie-menu__item--danger"}[/** @type {NonNullable<typeof tone>} */ (tone)], className) }, children);
 });
 ContextMenuItem.displayName = "ContextMenu.Item";
 
@@ -80,7 +81,7 @@ const ContextMenuSubContent = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function ContextMenuSubContent({ className, children, ...props }, ref) {
-  return h(H.Submenu, { "hidden": true, ...props, ref, className: cx("cherrie-menu", "cherrie-context-menu__submenu", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Submenu), { "hidden": true, ...props, ref, className: cx("cherrie-menu", "cherrie-context-menu__submenu", className) }, children);
 });
 ContextMenuSubContent.displayName = "ContextMenu.SubContent";
 
@@ -93,15 +94,13 @@ const ContextMenuSeparator = React.forwardRef(/**
 });
 ContextMenuSeparator.displayName = "ContextMenu.Separator";
 
-/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {{ open(...args: unknown[]): unknown; close(...args: unknown[]): unknown }} Api */
-
 // 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const ContextMenu = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(contentId)·제어 값(없음)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<Api> & { contentId?: string }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { contentId?: string }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
-  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+  return h(H, props);
 }, {
   // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
   displayName: "ContextMenu",
@@ -114,6 +113,6 @@ export const ContextMenu = Object.assign(/**
   Sub: ContextMenuSub,
   SubContent: ContextMenuSubContent,
   Separator: ContextMenuSeparator,
-  useApi: /** @type {() => Api | null} */ (H.useApi),
+  useApi: H.useApi,
   Headless: H
 });

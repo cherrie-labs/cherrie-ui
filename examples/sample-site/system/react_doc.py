@@ -30,6 +30,7 @@ from public_scope import clean_md
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DTS = ROOT / "src" / "react" / "index.d.ts"
+SPEC_TYPES = ROOT / "src" / "headless" / "core" / "spec-types.d.ts"
 PARTMAP = ROOT / "src" / "partmap"
 COMP = ROOT / "components"
 PACKAGE = "cherrie/react"
@@ -109,16 +110,62 @@ def own_props(type_text):
     return [p for p in props if not p.startswith(("as?:", "children?: never"))], any(p.startswith("children?: never") for p in props)
 
 
+SPEC_TYPE = re.compile(r"^export type (\w+) = (.*?);\n(?=\n|\Z)", re.S | re.M)
+
+
+def spec_types():
+    """코어 명세의 타입 선언(spec-types.d.ts) → {이름: 타입 글}"""
+    return dict(SPEC_TYPE.findall(SPEC_TYPES.read_text()))
+
+
+def member_names(text):
+    """타입 글에서 가장 바깥 중괄호의 멤버 이름(`open: () => void` 의 open). 안쪽 타입의 열쇠는 세지 않는다"""
+    out, depth, at_member = [], 0, False
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if ch == "=" and text[i:i + 2] == "=>":
+            i += 2
+            continue
+        if ch in "{([<":
+            depth += 1
+            at_member = ch == "{" and depth == 1
+        elif ch in "})]>":
+            depth -= 1
+        elif depth == 1 and ch in ",;":
+            at_member = True
+        elif depth == 1 and at_member and not ch.isspace():
+            m = re.match(r"(\w+)\??:", text[i:])
+            if m:
+                out.append(m.group(1))
+            at_member = False
+        i += 1
+    return out
+
+
+def api_names(expr, types):
+    """명령형 API 타입 글(`DialogApi & { snap: … }`) → 메서드 이름. 가리키는 <부품>Api 타입은 따라가 푼다"""
+    names = []
+    for ref in re.findall(r"(?<![\w.])(\w+Api)\b", re.sub(r"\{.*\}", "", expr, flags=re.S)):
+        names += api_names(types.get(ref, ""), types)
+    return names + member_names(expr)
+
+
 def provider(head):
-    """공급자 선언의 앞부분 → (옵션 · 제어 값 prop, 명령형 API 이름). 제네릭 없는 `ProviderProps` 와 prop 없는 꼴도 받는다"""
+    """공급자 선언의 앞부분 → (옵션 · 제어 값 prop, 명령형 API 이름). 제네릭 없는 `ProviderProps` 와 prop 없는 꼴도 받는다.
+    API 이름은 선언이 가리키는 명세 타입(`SpecApi<DialogSpec>`)의 첫 타입 인자(명령형 API)에서 읽는다"""
     at = head.find("ProviderProps")
     if at < 0:
         return [], []
     api, rest = [], head[at + len("ProviderProps"):]
     if rest.startswith("<"):
         inner = angles(rest, 0)
-        brace = inner.find("{")
-        api = re.findall(r"(\w+)\(", braces(inner, brace)) if brace >= 0 else []
+        spec = re.search(r"SpecApi<(\w+)>", inner)
+        if spec:
+            types = spec_types()
+            body = types.get(spec.group(1), "")
+            first = re.match(r"ComponentSpec<\s*(.*?),\n", body, re.S)
+            api = list(dict.fromkeys(api_names(first.group(1), types))) if first else []
         rest = rest[len(inner) + 2:]
     brace = rest.find("{")
     return (split_props(braces(rest, brace)) if brace >= 0 else []), api

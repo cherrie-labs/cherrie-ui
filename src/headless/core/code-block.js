@@ -20,7 +20,12 @@ const MSG = {
   fail: "복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요."
 };
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ copy: () => void, toggle: () => void }} CodeBlockApi
+ */
+
+/** @type {import("./contract").ComponentSpec<CodeBlockApi, import("./contract").NoEvents>} */
 export const codeBlock = {
   name: "code-block",
   parts: {
@@ -114,6 +119,7 @@ function createCodeBlock(init) {
     props,
     children,
     onConnect: send => { send({ type: "connect" }); return () => {}; },
+    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => CodeBlockState) => CodeBlockApi} */
     api: send => ({
       copy: () => send({ type: "copy" }),
       toggle: () => send({ type: "toggle" })

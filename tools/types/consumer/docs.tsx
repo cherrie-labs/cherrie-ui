@@ -59,7 +59,7 @@ export function Fields(): React.ReactElement {
           <Tabs.Panel>표</Tabs.Panel>
         </Tabs.Root>
       </Tabs>
-      <Select required ariaLabel="나라" apiRef={select} onChange={(detail: { value: string }) => detail.value}>
+      <Select required ariaLabel="나라" apiRef={select}>
         <Select.Root>
           <Select.Label>나라</Select.Label>
           <Select.Source defaultValue="kr"><Select.Option value="kr">한국</Select.Option></Select.Source>
@@ -83,7 +83,7 @@ export function Orders(): React.ReactElement {
   return (
     <DataTable {...props} mode="server" total={120} page={page} onPageChange={setPage} sort={sort} onSortChange={setSort}
       selected={selected} onSelectedChange={setSelected} defaultPageSize={20}
-      onView={(detail: { page: number; sort: string | null }) => { table.current?.setLoading(true); return void detail; }}>
+      onView={(detail) => { table.current?.setLoading(true); return void (detail.page satisfies number); }}>
       <DataTable.Root variant="scroll">
         <DataTable.Toolbar><DataTable.SearchBox><DataTable.Search aria-label="검색" /></DataTable.SearchBox></DataTable.Toolbar>
         <DataTable.Wrap><DataTable.Table><DataTable.Body /></DataTable.Table></DataTable.Wrap>

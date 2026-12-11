@@ -36,11 +36,10 @@ export const STATIC_DTS_HEAD = `/** 부위 태그의 요소 타입(HTML·SVG) */
 export type PartElement<Tag extends string> = Tag extends keyof HTMLElementTagNameMap ? HTMLElementTagNameMap[Tag] : Tag extends keyof SVGElementTagNameMap ? SVGElementTagNameMap[Tag] : Element;
 
 /** 코어 없는 부품(순수 표현 부품)의 부위. 기본 태그의 속성과 변형 prop(V)을 받고(같은 이름의 네이티브 속성은 V 가 이긴다), as 로 다른 태그를 고르면 그 태그의 속성을 받는다 */
-export interface StaticPart<Tag extends keyof React.JSX.IntrinsicElements, V = {}> {
-  (props: Omit<React.ComponentPropsWithoutRef<Tag>, keyof V> & V & { as?: undefined } & React.RefAttributes<PartElement<Tag>>): React.ReactElement | null;
-  <As extends React.ElementType>(props: { as: As } & Omit<React.ComponentPropsWithoutRef<As>, keyof V | "as"> & V & { ref?: React.Ref<unknown> }): React.ReactElement | null;
-  displayName?: string;
-}
+export type StaticPart<Tag extends keyof React.JSX.IntrinsicElements, V = {}> =
+  React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<Tag>, keyof V> & V & { as?: undefined } & React.RefAttributes<PartElement<Tag>>> & {
+    <As extends React.ElementType>(props: { as: As } & Omit<React.ComponentPropsWithoutRef<As>, keyof V | "as"> & V & { ref?: React.Ref<unknown> }): React.ReactElement | null;
+  };
 `;
 
 /** 변형 값의 타입. 값이 숫자 꼴("8")이면 숫자도 받는다(<Stack gap={8}>) */

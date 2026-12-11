@@ -27,9 +27,26 @@ import { clock } from "./format.js";
  * }} TimerState
  */
 
+/**
+ * 명령형 API
+ * @typedef {{
+ *   start: () => void, pause: () => void, reset: () => void, toggle: () => void,
+ *   state: () => { state: "idle" | "running" | "paused" | "ended", elapsed: number, remaining: number | null },
+ * }} TimerApi
+ */
+/**
+ * 사건(cherrie-<이름>:<사건>)과 detail
+ * @typedef {{
+ *   start: { state: "idle" | "running" | "paused" | "ended", elapsed: number, remaining: number | null },
+ *   pause: { state: "idle" | "running" | "paused" | "ended", elapsed: number, remaining: number | null },
+ *   reset: { state: "idle" | "running" | "paused" | "ended", elapsed: number, remaining: number | null },
+ *   end: { state: "idle" | "running" | "paused" | "ended", elapsed: number, remaining: number | null },
+ * }} TimerEvents
+ */
+
 const TICK = 250;
 
-/** @type {ComponentSpec} */
+/** @type {import("./contract").ComponentSpec<TimerApi, TimerEvents>} */
 export const timer = {
   name: "timer",
   parts: {
@@ -40,7 +57,7 @@ export const timer = {
     live: { generate: { tag: "span", near: "root", where: "append" } }
   },
   options: {
-    mode: { attr: "data-mode", default: "countdown" },
+    mode: { attr: "data-mode", default: "countdown", propType: '"countdown" | "stopwatch"' },
     duration: { attr: "data-duration", number: true, default: 0 },
     warnAt: { attr: "data-warn-at", number: true, default: 60 },
     autostart: { attr: "data-timer-autostart", present: true },
@@ -93,11 +110,14 @@ function createTimer(init) {
     return next.state === "running" ? { ...next, autoDone: true } : next;
   }
 
-  /** @param {TimerState} s @param {string} name @param {import("./contract").Effect[]} fx */
-  const emit = (s, name, fx) => fx.push({
+  /**
+   * @template {keyof TimerEvents} K
+   * @param {TimerState} s @param {K} name @param {import("./contract").Effect[]} fx
+   */
+  const emit = (s, name, fx) => fx.push(/** @type {import("./contract").Emit<TimerEvents, K>} */ ({
     type: "emit", target: ref("root"), name: `cherrie-${init.name}:${name}`,
     detail: { state: s.state, elapsed: elapsed(s), remaining: remaining(s) }
-  });
+  }));
 
   /** @param {TimerState} s @param {import("./contract").Effect[]} fx @param {number} at @returns {TimerState} */
   function start(s, fx, at) {
@@ -230,6 +250,7 @@ function createTimer(init) {
     props,
     children,
     onConnect: send => { send({ type: "connect" }); return () => {}; },
+    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => TimerState) => TimerApi} */
     api: (send, get) => ({
       start: () => send({ type: "start" }),
       pause: () => send({ type: "pause" }),

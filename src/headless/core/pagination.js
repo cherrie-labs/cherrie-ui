@@ -14,7 +14,19 @@ import { createMachine, flag, ref, bundle, iconSlot, idFor } from "./machine.js"
 /** @typedef {PageNumbers & { focusKey: string | null, optPage: number | null }} PageState */
 /** 바꿀 값. 빈 칸은 지금 값을 잇는다 @typedef {{ total?: number | null, page?: number | null, count?: number | null, size?: number | null }} PagePatch */
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{
+ *   set: (arg: number | { total?: number, page?: number, count?: number | null, size?: number, silent?: boolean }, silent?: boolean) => void,
+ *   get: () => number,
+ * }} PaginationApi
+ */
+/**
+ * 사건(cherrie-<이름>:<사건>)과 detail
+ * @typedef {{ change: { page: number } }} PaginationEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<PaginationApi, PaginationEvents>} */
 export const pagination = {
   name: "pagination",
   parts: {
@@ -91,7 +103,7 @@ function createPagination(init) {
     // 누른 단추가 다시 그려져 사라지면 초점이 body 로 떨어진다. 사용자가 누른 경우엔 그때도 돌린다
     if (target) fx.push({ type: "focus", target: ref("root", idOf(target)), onlyIfFocusIn: [ref("root")], orBody: pressed });
     if (page !== s.page && !silent) {
-      fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { page } });
+      fx.push(/** @satisfies {import("./contract").Emit<PaginationEvents, "change">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { page } }));
     }
     return next;
   }
@@ -197,9 +209,10 @@ function createPagination(init) {
       return [prev, { tag: "ul", key: "list", attrs: { "data-cherrie-part": "list" }, children: items }, position, next];
     },
     controls: pagination.controls,
+    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => PageState) => PaginationApi} */
     api: (send, get) => ({
       /** set(3) · set(3, true)(조용히) · set({ total, page, count, size, silent }) */
-      set: (/** @type {number | { silent?: boolean }} */ arg, /** @type {boolean | undefined} */ silent) => {
+      set: (arg, silent) => {
         const obj = typeof arg === "object" && arg;
         send({ type: "set", patch: obj ? arg : { page: arg }, silent: obj ? !!arg.silent : !!silent });
       },

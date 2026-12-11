@@ -19,6 +19,8 @@
 - 쓰는 부품만 앱 묶음에 담긴다(esbuild 압축, React 제외). `import { Dialog } from "cherrie/react"` 하나는 640.0KB에서 86.4KB(gzip 30.2KB)가, `import { dialog } from "cherrie/headless"` 하나는 303.7KB에서 9.5KB가 됐다. `package.json`에 `sideEffects`를 적고, 생성 부품이 명세와 클래스 표를 부품마다 따로 가져오고, 코어의 `specs`를 배열 리터럴 하나로 적었다(내용과 순서는 같다).
 - `cherrie/react`의 부품 모듈 첫 줄에 `"use client"`가 있다. 서버 구성요소에서 쓰는 법은 `docs/headless.md`의 「서버 구성요소에서 쓰기」에 있다.
 - React 개발 도구에 보이는 공급자 이름은 `displayName`(`Dialog`)이다. 함수의 `name`은 `Provider`다.
+- TypeScript 타입이 부품마다 정확해졌다(실행 동작은 같다). `on<사건>` 처리 함수의 `detail`이 추론되고(`<DataTable onView={(d) => d.page} />`), 명령형 API 메서드 186개에 인자와 돌려주는 값의 타입이 있다. 없는 사건·없는 prop·없는 부위·틀린 인자는 타입 오류다. 값이 정해진 옵션은 합집합 타입이다(Tabs `variant`는 `"line" | "segmented"`).
+- 타입 오류가 새로 날 수 있는 곳: 공급자에 없는 `on…` prop을 주던 코드(전에는 어떤 이름이든 받았다), `<부품>.Headless`와 그 부위에 명세에 없는 prop을 주던 코드, `ProviderProps<Api>`로 사건 prop까지 받던 코드(사건은 둘째 인자 `ProviderProps<Api, Events>`로 적는다), `ComponentSpec<"root" | …>`처럼 부위 이름을 타입 인자로 적던 코드(타입 인자가 API·사건 표·부위 표·옵션 표·제어 값 표로 바뀌었다. 코어 명세의 타입은 `DialogSpec` 꼴로 내보낸다).
 - TypeScript: 공개 선언의 `any` 9자리를 없앴다. `HeadlessApi`와 꾸미기 갈고리의 속성은 `unknown`, `ControlSpec`의 기본 상태 타입도 `unknown`이다. `createComponent(dialog)`가 돌려주는 부품은 명세의 부위 이름만 부위 컴포넌트로 받는다(`<Sheet.Opner>`는 타입 오류). 명령형 API를 `apiRef`로 받아 쓰던 코드가 돌려받은 값을 그대로 쓰면 `unknown`이라 타입을 좁혀야 한다.
 
 ## 2026-12-10

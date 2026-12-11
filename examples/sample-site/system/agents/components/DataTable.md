@@ -288,7 +288,7 @@ import { DataTable } from "cherrie/react";
 - 제어 값: `search` · `defaultSearch` · `onSearchChange`. 값 prop(`search`)을 주면 제어 모드이고, 사용자가 조작하면 요청만 온다(`onSearchChange`).
 - 제어 값: `pageSize` · `defaultPageSize` · `onPageSizeChange`. 값 prop(`pageSize`)을 주면 제어 모드이고, 사용자가 조작하면 요청만 온다(`onPageSizeChange`).
 - 제어 값: `page` · `defaultPage` · `onPageChange`. 값 prop(`page`)을 주면 제어 모드이고, 사용자가 조작하면 요청만 온다(`onPageChange`).
-- 옵션: `mode?: string` · `total?: number` · `rowOpen?: boolean`
+- 옵션: `mode?: "" | "server"` · `total?: number` · `rowOpen?: boolean`
 - 명령형 API: `setRows()` · `isLatest()` · `sync()` · `setHidden()` · `setLoading()` · `getSelection()` · `clearSelection()` · `setCurrent()` · `refresh()` · `relock()` · `announce()`. 공급자 `apiRef`로 받거나 공급자 안에서 `DataTable.useApi()`로 읽는다.
 - 사건: 이 문서의 `cherrie-<이름>:<사건>` 사건은 공급자의 `on<사건>` prop으로 받는다(`cherrie-…:select` → `onSelect`).
 - 모양 없이 행동만 쓰려면 `DataTable.Headless`를 쓴다. 제어 값과 작성자 속성의 규칙은 [헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md)에 있다.

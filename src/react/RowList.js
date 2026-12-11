@@ -9,13 +9,14 @@ import { cx, icon } from "./shared.js";
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
 const describe = createDescribe({ "row-list": classes });
-// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
-const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<"root" | "row" | "action">} */ (spec), { decorate: describe, displayName: "RowList" });
+/** 명세의 타입: 명령형 API, 사건 표, 부위 표, 옵션 표, 제어 값 표 @typedef {import("../headless/core/spec-types.js").RowListSpec} Spec */
+// 명세에 타입을 실어 넘긴다(타입 전용. 코어 모듈은 API·사건만 적고 부위·옵션·제어 값 표는 생성기가 실행 값에서 적는다). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "RowList" });
 
 /** 헤드리스 부위 root. 행 전체가 눌리는 목록. 열 폭은 --_cols 로 준다 */
 const RowListRoot = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
  */ function RowListRoot({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-row-list", className) }, children);
 });
@@ -44,7 +45,7 @@ const RowListRow = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function RowListRow({ className, children, ...props }, ref) {
-  return h(H.Row, { "role": "button", "tabIndex": 0, ...props, ref, className: cx("cherrie-row-list__row", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Row), { "role": "button", "tabIndex": 0, ...props, ref, className: cx("cherrie-row-list__row", className) }, children);
 });
 RowListRow.displayName = "RowList.Row";
 
@@ -78,21 +79,19 @@ RowListCell.displayName = "RowList.Cell";
 /** 헤드리스 부위 action. 행 안의 링크·단추. 이것을 누르면 행이 열리지 않는다(바닐라는 a[href]·button·input 을 저절로 찾는다) */
 const RowListAction = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["a"]>} ref
  */ function RowListAction({ className, children, ...props }, ref) {
   return h(H.Action, { ...props, ref, className: cx(className) }, children);
 });
 RowListAction.displayName = "RowList.Action";
 
-/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {{  }} Api */
-
 // 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const RowList = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(없음)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<Api> & {  }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & {  }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
-  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+  return h(H, props);
 }, {
   // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
   displayName: "RowList",
@@ -104,6 +103,6 @@ export const RowList = Object.assign(/**
   Title: RowListTitle,
   Cell: RowListCell,
   Action: RowListAction,
-  useApi: /** @type {() => Api | null} */ (H.useApi),
+  useApi: H.useApi,
   Headless: H
 });

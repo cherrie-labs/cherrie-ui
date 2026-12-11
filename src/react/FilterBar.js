@@ -10,13 +10,14 @@ import { cx, icon } from "./shared.js";
 const h = React.createElement;
 /** 이 부품과 중첩 부품(bottom-sheet)의 클래스 표만 읽는 꾸미기 */
 const describe = createDescribe({ "filter-bar": classes, "bottom-sheet": bottomSheetClasses });
-// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
-const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<"root" | "search" | "group" | "toggle" | "sheet" | "reset">} */ (spec), { decorate: describe, decorateElement: createElementDecorator(describe), displayName: "FilterBar" });
+/** 명세의 타입: 명령형 API, 사건 표, 부위 표, 옵션 표, 제어 값 표 @typedef {import("../headless/core/spec-types.js").FilterBarSpec} Spec */
+// 명세에 타입을 실어 넘긴다(타입 전용. 코어 모듈은 API·사건만 적고 부위·옵션·제어 값 표는 생성기가 실행 값에서 적는다). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, decorateElement: createElementDecorator(describe), displayName: "FilterBar" });
 
 /** 헤드리스 부위 toggle. 「필터 N」 단추. 접는 묶음이 있으면 헤드리스가 검색 칸 뒤(없으면 바 맨 앞)에 만든다. 넓은 폭에서는 디자인 CSS 가 숨긴다 */
 const FilterBarToggle = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["button"]>} ref
  */ function FilterBarToggle({ className, children, ...props }, ref) {
   return h(H.Toggle, { ...props, ref, className: cx("cherrie-btn", "cherrie-btn--secondary", "cherrie-btn--sm", "cherrie-filter-bar__sheet-toggle", className) }, children);
 });
@@ -25,7 +26,7 @@ FilterBarToggle.displayName = "FilterBar.Toggle";
 /** 헤드리스 부위 sheet. 「필터」 바닥 시트(<dialog data-cherrie="bottom-sheet">). data-sheet 가 가리키는 시트가 없으면 헤드리스가 문서 body 끝에 만든다(React·Vue 는 body 로 포털). 접은 묶음이 몸으로 옮겨 온다 */
 const FilterBarSheet = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["dialog"]>} ref
  */ function FilterBarSheet({ className, children, ...props }, ref) {
   return h(H.Sheet, { ...props, ref, className: cx("cherrie-bottom-sheet", "cherrie-bottom-sheet--adaptive", "cherrie-filter-bar__sheet", className) }, children);
 });
@@ -36,14 +37,14 @@ const FilterBarRoot = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function FilterBarRoot({ className, children, ...props }, ref) {
-  return h(H.Root, { "role": "group", ...props, ref, className: cx("cherrie-filter-bar", className) }, h(H.Slot, { part: "toggle", rank: 1, render: FilterBarToggle }), children == null ? children : h(H.Scope, { ranks: {"toggle":1} }, children), h(FilterBarSheet));
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Root), { "role": "group", ...props, ref, className: cx("cherrie-filter-bar", className) }, h(H.Slot, { part: "toggle", rank: 1, render: FilterBarToggle }), children == null ? children : h(H.Scope, { ranks: {"toggle":1} }, children), h(FilterBarSheet));
 });
 FilterBarRoot.displayName = "FilterBar.Root";
 
 /** 헤드리스 부위 search. 검색 칸(input type=search)을 든 상자. 「필터 N」 단추가 그 뒤에 선다 */
 const FilterBarSearch = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
  */ function FilterBarSearch({ className, children, ...props }, ref) {
   return h(React.Fragment, null, h(H.Search, { ...props, ref, className: cx("cherrie-input-wrap", "cherrie-filter-bar__search", className) }, children == null ? children : h(H.Scope, { ranks: {"toggle":0} }, children)), h(H.Slot, { part: "toggle", rank: 0, render: FilterBarToggle }));
 });
@@ -54,7 +55,7 @@ const FilterBarGroup = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function FilterBarGroup({ className, children, ...props }, ref) {
-  return h(H.Group, { "role": "group", ...props, ref, className: cx("cherrie-filter-bar__group", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Group), { "role": "group", ...props, ref, className: cx("cherrie-filter-bar__group", className) }, children);
 });
 FilterBarGroup.displayName = "FilterBar.Group";
 
@@ -97,21 +98,19 @@ FilterBarActionLabel.displayName = "FilterBar.ActionLabel";
 /** 헤드리스 부위 reset. 작성자가 둔 시트(data-sheet) 안의 「초기화」 단추(data-filter-reset). 헤드리스가 만든 시트에는 이미 있다 */
 const FilterBarReset = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["button"]>} ref
  */ function FilterBarReset({ className, children, ...props }, ref) {
   return h(H.Reset, { ...props, ref, className: cx(className) }, children);
 });
 FilterBarReset.displayName = "FilterBar.Reset";
 
-/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {{ open(...args: unknown[]): unknown; close(...args: unknown[]): unknown; reset(...args: unknown[]): unknown; count(...args: unknown[]): unknown; isOpen(...args: unknown[]): unknown }} Api */
-
 // 만들어 넣는 부위(Toggle, Sheet)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const FilterBar = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(sheet, sheetFound, sheetMade, sheetBody)·제어 값(없음)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<Api> & { sheet?: string; sheetFound?: boolean; sheetMade?: boolean; sheetBody?: string }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { sheet?: string; sheetFound?: boolean; sheetMade?: boolean; sheetBody?: string }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
-  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+  return h(H, props);
 }, {
   // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
   displayName: "FilterBar",
@@ -123,6 +122,6 @@ export const FilterBar = Object.assign(/**
   Actions: FilterBarActions,
   ActionLabel: FilterBarActionLabel,
   Reset: FilterBarReset,
-  useApi: /** @type {() => Api | null} */ (H.useApi),
+  useApi: H.useApi,
   Headless: H
 });

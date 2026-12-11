@@ -72,7 +72,7 @@ export { composing };
 export const DATE_OPTIONS = {
   min: { attr: "data-min" },
   max: { attr: "data-max" },
-  format: { attr: "data-format" },
+  format: { attr: "data-format", propType: '"iso" | "long"' },
   weekStart: { attr: "data-week-start" },
   weekends: { attr: "data-disable-weekends", present: true },
   today: { ancestor: "[data-today]", attr: "data-today" },
@@ -147,7 +147,25 @@ const CONTROLS = {
   }
 };
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{
+ *   getValue: () => string,
+ *   setValue: (iso: string | null) => void,
+ *   setOptions: (patch: { min?: string | null, max?: string | null, isDisabled?: ((d: Date, iso: string) => boolean) | null, format?: "iso" | "long" }) => void,
+ *   open: () => void,
+ *   close: () => void,
+ *   setDisabled: (on: boolean) => void,
+ *   setReadOnly: (on: boolean) => void,
+ *   validate: () => boolean,
+ * }} DateInputApi
+ */
+/**
+ * 사건(cherrie-<이름>:<사건>)과 detail
+ * @typedef {{ change: { value: string, date: Date | null } }} DateInputEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<DateInputApi, DateInputEvents>} */
 export const dateInput = {
   name: "date-input",
   parts: {
@@ -215,7 +233,7 @@ export function createDateInput(init) {
   function emitChange(fx, v) {
     fx.push({ type: "emit", target: ref("hidden"), name: "change", native: true });
     const detail = { value: v, date: v ? U.parseISO(v) : null };
-    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail });
+    fx.push(/** @satisfies {import("./contract").Emit<DateInputEvents, "change">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail }));
   }
 
   /**
@@ -464,6 +482,7 @@ export function createDateInput(init) {
     transition,
     props,
     children,
+    /** @type {(send: Send, get: () => DateState) => DateInputApi} */
     api: (send, get) => ({
       getValue: () => get().value,
       setValue: iso => send({ type: "set-value", value: iso }),

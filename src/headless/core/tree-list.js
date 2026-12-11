@@ -68,7 +68,20 @@ const CONTROLS = {
   }
 };
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ expand: (value: string, open?: boolean) => void, select: (value: string) => void }} TreeListApi
+ */
+/**
+ * 사건(cherrie-tree-list:<사건>)과 detail. checked 는 체크 나무에서만 값이 있다
+ * @typedef {{
+ *   toggle: { item: Element | null, value: string | null, checked: "true" | "false" | "mixed" | null },
+ *   select: { item: Element | null, value: string | null, checked: "true" | "false" | "mixed" | null },
+ *   check: { item: Element | null, value: string | null, checked: "true" | "false" | "mixed" | null },
+ * }} TreeListEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<TreeListApi, TreeListEvents>} */
 export const treeList = {
   name: "tree-list",
   parts: {
@@ -190,14 +203,17 @@ export function createTreeList(init) {
     return s.tabKey === key ? s : { ...s, tabKey: key };
   }
 
-  /** @param {TreeState} s @param {string} name @param {string} key @param {Effect[]} fx */
+  /**
+   * @template {keyof TreeListEvents} K
+   * @param {TreeState} s @param {K} name @param {string} key @param {Effect[]} fx
+   */
   function emit(s, name, key, fx) {
     const it = s.items.find(x => x.key === key);
     if (!it) return;
-    fx.push({
+    fx.push(/** @type {import("./contract").Emit<TreeListEvents, K>} */ ({
       type: "emit", target: ref("root"), name: `cherrie-${init.name}:${name}`,
       detail: { item: ref("item", key), value: it.value, checked: s.checking ? it.checked : null }
-    });
+    }));
   }
 
   /** @param {TreeState} s @param {string} key @param {boolean} open @param {Effect[]} fx @returns {TreeState} */
@@ -359,6 +375,7 @@ export function createTreeList(init) {
     transition,
     controls: CONTROLS,
     props,
+    /** @type {(send: Send, get: () => TreeState) => TreeListApi} */
     api: send => ({
       /** data-value 가 value 인 항목을 펼치거나(open 이 false 면 접는다) */
       expand: (value, open) => send({ type: "expand-value", value, open }),

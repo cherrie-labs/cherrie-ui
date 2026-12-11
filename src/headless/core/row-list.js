@@ -15,7 +15,13 @@ import { createMachine, ref, bundle } from "./machine.js";
 /** 행 안에서 스스로 눌리는 요소. 이 부위를 거쳐 온 누르기는 행을 열지 않는다 */
 const ACTIONS = "a[href], button, input, select, textarea, summary";
 
-/** @type {ComponentSpec} */
+/** 명령형 API. 없다 @typedef {import("./contract").NoApi} RowListApi */
+/**
+ * 사건(cherrie-row-list:<사건>)과 detail. key 는 앱이 행에 단 data-key
+ * @typedef {{ open: { key: string | null, row: Element | null } }} RowListEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<RowListApi, RowListEvents>} */
 export const rowList = {
   name: "row-list",
   parts: {
@@ -43,7 +49,7 @@ export function createRowList(init) {
   function transition(s, e, fx) {
     switch (e.type) {
       case "open":
-        fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:open`, detail: { key: keyOf(s, /** @type {string} */ (e.key)), row: ref("row", /** @type {string} */ (e.key)) } });
+        fx.push(/** @satisfies {import("./contract").Emit<RowListEvents, "open">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:open`, detail: { key: keyOf(s, /** @type {string} */ (e.key)), row: ref("row", /** @type {string} */ (e.key)) } }));
         return s;
       case "$items":
         return e.part === "row" ? { ...s, rows: toRows(/** @type {any[]} */ (e.items)) } : s;

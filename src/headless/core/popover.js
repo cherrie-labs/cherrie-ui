@@ -16,7 +16,12 @@ import { createAnchor, placeEffect } from "./float.js";
  * @typedef {{ open: boolean, byKeyboard: boolean, popover: string, tabindex: string | null }} PopoverState
  */
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ open: () => void, close: () => void }} PopoverApi
+ */
+
+/** @type {import("./contract").ComponentSpec<PopoverApi, import("./contract").NoEvents>} */
 export const popover = {
   name: "popover",
   parts: {
@@ -141,6 +146,7 @@ export function createPopover(init) {
     controls: popover.controls,
     // 열림은 브라우저 popover 가 원천이다(popovertarget, 바깥 누르기, Esc)
     facts: ["toggle"],
+    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => PopoverState) => PopoverApi} */
     api: send => ({
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" })

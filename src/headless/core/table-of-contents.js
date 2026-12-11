@@ -38,7 +38,22 @@ const DEFAULT_LABEL = "이 쪽 목차";
 /** 낙타 표기 경계(소문자·숫자 → 대문자) */
 const CAMEL = /([a-z0-9])(?=[A-Z])/g;
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{
+ *   refresh: () => void,
+ *   open: () => void,
+ *   close: () => void,
+ *   build: (items: Array<{ id: string, label: string, level: number }>) => void,
+ *   fromHeadings: (root?: string, selector?: string) => number,
+ * }} TableOfContentsApi
+ */
+/**
+ * 사건(cherrie-toc:<사건>)과 detail
+ * @typedef {{ change: { link: Element | null, id: string | null } }} TableOfContentsEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<TableOfContentsApi, TableOfContentsEvents>} */
 export const tableOfContents = {
   name: "toc",
   parts: {
@@ -189,7 +204,7 @@ function createToc(init) {
     if (key === s.current) return s;
     const link = s.links.find(l => l.key === key);
     if (key && !folded(s)) fx.push({ type: "scroll-into-view", target: ref("link", key), container: ref("root"), margin: 8 });
-    fx.push({ type: "emit", target: ref("root"), name: "cherrie-toc:change", detail: { link: key ? ref("link", key) : null, id: link ? link.id : null } });
+    fx.push(/** @satisfies {import("./contract").Emit<TableOfContentsEvents, "change">} */ ({ type: "emit", target: ref("root"), name: "cherrie-toc:change", detail: { link: key ? ref("link", key) : null, id: link ? link.id : null } }));
     return { ...s, current: key };
   }
 
@@ -365,6 +380,7 @@ function createToc(init) {
       ];
     },
     onConnect: send => { send({ type: "watch" }); return () => {}; },
+    /** @type {(send: (e: MachineEvent) => void, get: () => TocState) => TableOfContentsApi} */
     api: (send, get) => ({
       /** 링크·절을 다시 재고 지금 절을 고른다 */
       refresh: () => send({ type: "watch" }),

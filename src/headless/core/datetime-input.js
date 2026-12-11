@@ -19,6 +19,22 @@ import { ERROR_PART, errorProps, errorChildren, ERROR_OWNER } from "./field-erro
 /** @typedef {import("./contract").EventInfo} EventInfo */
 
 /**
+ * 명령형 API
+ * @typedef {{
+ *   getValue: () => string,
+ *   setValue: (iso: string) => void,
+ *   setOptions: (patch: { min?: string | null, max?: string | null, timeMin?: string | null, timeMax?: string | null, timeStep?: string | null }) => void,
+ *   setDisabled: (on: boolean) => void,
+ *   setReadOnly: (on: boolean) => void,
+ *   validate: () => boolean,
+ * }} DatetimeInputApi
+ */
+/**
+ * 사건(cherrie-datetime-input:<사건>)과 detail
+ * @typedef {{ change: { value: string } }} DatetimeInputEvents
+ */
+
+/**
  * @typedef {{
  *   disabled: boolean, readOnly: boolean, required: boolean, hour12: boolean, format: "iso" | "long",
  *   min: string, max: string, name: string, labelId: string, tzId: string, zone: string,
@@ -31,7 +47,7 @@ import { ERROR_PART, errorProps, errorChildren, ERROR_OWNER } from "./field-erro
 const HOSTS = { date: "dateHost", time: "timeHost" };
 const TZ_ICON = iconSlot("globe-hemisphere-east");
 
-/** @type {ComponentSpec} */
+/** @type {import("./contract").ComponentSpec<DatetimeInputApi, DatetimeInputEvents>} */
 export const datetimeInput = {
   name: "datetime-input",
   parts: {
@@ -121,7 +137,7 @@ export function createDatetimeInput(init) {
   /** @param {Effect[]} fx @param {string} value */
   function emitChange(fx, value) {
     fx.push({ type: "emit", target: ref("hidden"), name: "change", native: true });
-    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value } });
+    fx.push(/** @satisfies {import("./contract").Emit<DatetimeInputEvents, "change">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value } }));
   }
 
   /** @param {DtState} prev @param {DtState} next @param {Effect[]} fx */
@@ -267,6 +283,7 @@ export function createDatetimeInput(init) {
     transition,
     props,
     children,
+    /** @type {(send: (e: MachineEvent) => void, get: () => DtState) => DatetimeInputApi} */
     api: (send, get) => ({
       getValue: () => get().value,
       setValue: iso => send({ type: "set-value", value: iso }),

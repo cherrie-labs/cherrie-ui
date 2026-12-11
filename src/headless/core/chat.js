@@ -13,7 +13,20 @@ import { createMachine, bundle, iconSlot, flag, VISUALLY_HIDDEN } from "./machin
 const NEAR = 48;
 const RESTORE_MS = 1500;
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ scrollToEnd: (smooth?: boolean) => void }} ChatApi
+ */
+/**
+ * 사건(cherrie-<이름>:<사건>)과 detail
+ * @typedef {{
+ *   retry: { message: Element | null },
+ *   cite: { cite: string | null, message: Element | null },
+ *   copy: { text: string, message: Element | null },
+ * }} ChatEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<ChatApi, ChatEvents>} */
 export const chat = {
   name: "chat",
   parts: {
@@ -69,17 +82,17 @@ function createChat(init) {
         fx.push({ type: "scroll-end", target: { $part: "root" }, smooth: e.smooth !== false });
         return s.jump ? { ...s, jump: false } : s;
       case "retry":
-        fx.push({ type: "emit", target: { $part: "root" }, name: "cherrie-chat:retry", detail: { message: { $part: "retry", key: e.key, closest: "message" } } });
+        fx.push(/** @satisfies {import("./contract").Emit<ChatEvents, "retry">} */ ({ type: "emit", target: { $part: "root" }, name: "cherrie-chat:retry", detail: { message: { $part: "retry", key: e.key, closest: "message" } } }));
         return s;
       case "cite": {
         const it = s.cites.find(/** @param {ChatItem} x */ x => x.key === e.key);
-        fx.push({ type: "emit", target: { $part: "root" }, name: "cherrie-chat:cite", detail: { cite: it ? it.cite : null, message: { $part: "cite", key: e.key, closest: "message" } } });
+        fx.push(/** @satisfies {import("./contract").Emit<ChatEvents, "cite">} */ ({ type: "emit", target: { $part: "root" }, name: "cherrie-chat:cite", detail: { cite: it ? it.cite : null, message: { $part: "cite", key: e.key, closest: "message" } } }));
         return s;
       }
       case "copy": {
         const msg = { $part: "copy", key: e.key, closest: "message" };
         fx.push({ type: "clipboard", from: { ...msg, inner: "text" }, then: { type: "copied", key: e.key } });
-        fx.push({ type: "emit", target: { $part: "root" }, name: "cherrie-chat:copy", detail: { text: { ...msg, inner: "text", text: true }, message: msg } });
+        fx.push(/** @satisfies {import("./contract").Emit<ChatEvents, "copy">} */ ({ type: "emit", target: { $part: "root" }, name: "cherrie-chat:copy", detail: { text: { ...msg, inner: "text", text: true }, message: msg } }));
         return s;
       }
       case "copied":
@@ -136,6 +149,7 @@ function createChat(init) {
     props,
     children,
     onConnect: send => { send({ type: "connect" }); return () => {}; },
+    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => ChatState) => ChatApi} */
     api: send => ({
       /** 끝으로 넘긴다(옛 Cherrie.chat.scrollToEnd). smooth=false 면 바로 */
       scrollToEnd: smooth => send({ type: "scroll-to-end", smooth })

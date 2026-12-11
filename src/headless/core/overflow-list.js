@@ -32,6 +32,13 @@ import { createAnchor, placeEffect } from "./float.js";
  * }} OverflowState
  */
 
+/**
+ * 명령형 API
+ * @typedef {{ refresh: () => void, open: () => void, close: () => void, count: () => number }} OverflowListApi
+ */
+/** 사건: 없음(줄에 둔 개수는 제어 값 count 로 받는다) */
+/** @typedef {import("./contract").NoEvents} OverflowListEvents */
+
 /** @type {Record<string, OverflowControl>} */
 const CONTROLS = {
   /** 줄에 둔 항목 수. 사용자 조작으로 바뀌지 않고 폭을 잴 때마다 바뀐다. React 작성자는 onCountChange 로 받아 항목을 자리에 그린다 */
@@ -45,7 +52,7 @@ const CONTROLS = {
   }
 };
 
-/** @type {ComponentSpec} */
+/** @type {import("./contract").ComponentSpec<OverflowListApi, OverflowListEvents>} */
 export const overflowList = {
   name: "overflow-list",
   parts: {
@@ -274,6 +281,7 @@ export function createOverflowList(init) {
     children,
     controls: CONTROLS,
     facts: ["toggle"],
+    /** @type {(send: Send, get: () => OverflowState) => OverflowListApi} */
     api: (send, get) => ({
       refresh: () => send({ type: "ol-measure" }),
       open: () => send({ type: "open" }),

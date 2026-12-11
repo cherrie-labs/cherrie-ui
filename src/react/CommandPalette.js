@@ -9,13 +9,14 @@ import { cx, icon } from "./shared.js";
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
 const describe = createDescribe({ "command-palette": classes });
-// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
-const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<"root" | "opener" | "closer" | "panel" | "input" | "list" | "crumb" | "empty" | "emptyTitle" | "emptyText" | "status">} */ (spec), { decorate: describe, displayName: "CommandPalette" });
+/** 명세의 타입: 명령형 API, 사건 표, 부위 표, 옵션 표, 제어 값 표 @typedef {import("../headless/core/spec-types.js").CommandPaletteSpec} Spec */
+// 명세에 타입을 실어 넘긴다(타입 전용. 코어 모듈은 API·사건만 적고 부위·옵션·제어 값 표는 생성기가 실행 값에서 적는다). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "CommandPalette" });
 
 /** 헤드리스 부위 emptyTitle. 헤드리스가 만드는 빈 상태 제목. 루트의 data-empty-title 이 틀이다({q} 는 검색어) */
 const CommandPaletteEmptyTitle = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["p"]>} ref
  */ function CommandPaletteEmptyTitle({ className, children, ...props }, ref) {
   return h(React.Fragment, null, h(H.EmptyTitle, { ...props, ref, className: cx("cherrie-empty__title", className) }, children), h(CommandPaletteEmptyText));
 });
@@ -24,7 +25,7 @@ CommandPaletteEmptyTitle.displayName = "CommandPalette.EmptyTitle";
 /** 헤드리스 부위 emptyText. 헤드리스가 만드는 빈 상태 설명. 루트의 data-empty-text 가 틀이다 */
 const CommandPaletteEmptyText = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["p"]>} ref
  */ function CommandPaletteEmptyText({ className, children, ...props }, ref) {
   return h(H.EmptyText, { ...props, ref, className: cx("cherrie-empty__text", className) }, children);
 });
@@ -33,7 +34,7 @@ CommandPaletteEmptyText.displayName = "CommandPalette.EmptyText";
 /** 헤드리스 부위 status. 결과 수를 읽어 주는 알림 칸. 없으면 헤드리스가 만든다 */
 const CommandPaletteStatus = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
  */ function CommandPaletteStatus({ className, children, ...props }, ref) {
   return h(H.Status, { ...props, ref, className: cx("cherrie-command-palette__status", className) }, children);
 });
@@ -44,7 +45,7 @@ const CommandPaletteTrigger = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function CommandPaletteTrigger({ className, children, ...props }, ref) {
-  return h(H.Opener, { "type": "button", ...props, ref, className: cx(className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Opener), { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 CommandPaletteTrigger.displayName = "CommandPalette.Trigger";
 
@@ -53,14 +54,14 @@ const CommandPaletteOverlay = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function CommandPaletteOverlay({ className, children, ...props }, ref) {
-  return h(H.Root, { "aria-label": "명령 팔레트", ...props, ref, className: cx("cherrie-command-palette", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Root), { "aria-label": "명령 팔레트", ...props, ref, className: cx("cherrie-command-palette", className) }, children);
 });
 CommandPaletteOverlay.displayName = "CommandPalette.Overlay";
 
 /** 헤드리스 부위 panel */
 const CommandPaletteContent = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
  */ function CommandPaletteContent({ className, children, ...props }, ref) {
   return h(H.Panel, { ...props, ref, className: cx("cherrie-command-palette__panel", className) }, children, h(CommandPaletteStatus));
 });
@@ -80,7 +81,7 @@ const CommandPaletteCrumb = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function CommandPaletteCrumb({ className, children, ...props }, ref) {
-  return h(H.Crumb, { "hidden": true, ...props, ref, className: cx("cherrie-command-palette__crumb", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Crumb), { "hidden": true, ...props, ref, className: cx("cherrie-command-palette__crumb", className) }, children);
 });
 CommandPaletteCrumb.displayName = "CommandPalette.Crumb";
 
@@ -89,14 +90,14 @@ const CommandPaletteInput = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function CommandPaletteInput({ className, children, ...props }, ref) {
-  return h(H.Input, { "type": "text", ...props, ref, className: cx("cherrie-command-palette__input", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Input), { "type": "text", ...props, ref, className: cx("cherrie-command-palette__input", className) }, children);
 });
 CommandPaletteInput.displayName = "CommandPalette.Input";
 
 /** 헤드리스 부위 list */
 const CommandPaletteList = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
  */ function CommandPaletteList({ className, children, ...props }, ref) {
   return h(H.List, { ...props, ref, className: cx("cherrie-command-palette__list", className) }, children);
 });
@@ -107,7 +108,7 @@ const CommandPaletteEmpty = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function CommandPaletteEmpty({ className, children, ...props }, ref) {
-  return h(H.Empty, { "hidden": true, ...props, ref, className: cx("cherrie-command-palette__empty", "cherrie-empty", className) }, h(CommandPaletteEmptyTitle), children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Empty), { "hidden": true, ...props, ref, className: cx("cherrie-command-palette__empty", "cherrie-empty", className) }, h(CommandPaletteEmptyTitle), children);
 });
 CommandPaletteEmpty.displayName = "CommandPalette.Empty";
 
@@ -134,19 +135,17 @@ const CommandPaletteClose = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function CommandPaletteClose({ className, children, ...props }, ref) {
-  return h(H.Closer, { "type": "button", ...props, ref, className: cx(className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Closer), { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 CommandPaletteClose.displayName = "CommandPalette.Close";
-
-/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {{ open(...args: unknown[]): unknown; close(...args: unknown[]): unknown; toggle(...args: unknown[]): unknown; setItems(...args: unknown[]): unknown }} Api */
 
 // 만들어 넣는 부위(EmptyTitle, EmptyText, Status)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const CommandPalette = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(variant, open, listId, placeholder, emptyTitle, emptyText, shortcut)·제어 값(open)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<Api> & { variant?: string; listId?: string; placeholder?: string; emptyTitle?: string; emptyText?: string; shortcut?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { variant?: string; listId?: string; placeholder?: string; emptyTitle?: string; emptyText?: string; shortcut?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
-  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+  return h(H, props);
 }, {
   // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
   displayName: "CommandPalette",
@@ -161,6 +160,6 @@ export const CommandPalette = Object.assign(/**
   EmptyActions: CommandPaletteEmptyActions,
   Footer: CommandPaletteFooter,
   Close: CommandPaletteClose,
-  useApi: /** @type {() => Api | null} */ (H.useApi),
+  useApi: H.useApi,
   Headless: H
 });

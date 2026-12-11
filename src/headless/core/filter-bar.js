@@ -80,7 +80,12 @@ export const FILTER_BAR_PARTS = {
   reset: { find: [{ attr: "data-filter-reset" }], within: "sheet", many: true, tag: "button" }
 };
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ open: () => void, close: () => void, reset: () => void, count: () => number, isOpen: () => boolean }} FilterBarApi
+ */
+
+/** @type {import("./contract").ComponentSpec<FilterBarApi, import("./contract").NoEvents>} */
 export const filterBar = {
   name: "filter-bar",
   parts: /** @type {ComponentSpec["parts"]} */ (FILTER_BAR_PARTS),
@@ -372,6 +377,7 @@ export function createFilterBar(init) {
     transition,
     props,
     children,
+    /** @type {(send: Send, get: () => FilterBarState) => FilterBarApi} */
     api: (send, get) => ({
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),

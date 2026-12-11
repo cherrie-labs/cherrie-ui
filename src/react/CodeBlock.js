@@ -9,15 +9,16 @@ import { cx, icon } from "./shared.js";
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
 const describe = createDescribe({ "code-block": classes });
-// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
-const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<"root" | "code" | "copy" | "copy-label" | "status" | "expand" | "expand-label">} */ (spec), { decorate: describe, displayName: "CodeBlock" });
+/** 명세의 타입: 명령형 API, 사건 표, 부위 표, 옵션 표, 제어 값 표 @typedef {import("../headless/core/spec-types.js").CodeBlockSpec} Spec */
+// 명세에 타입을 실어 넘긴다(타입 전용. 코어 모듈은 API·사건만 적고 부위·옵션·제어 값 표는 생성기가 실행 값에서 적는다). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "CodeBlock" });
 
 /** 헤드리스 부위 root. 줄 나누기·칠하기·머리줄·펼칠 만큼 긴지 재기는 디자인 층(그리기)이 맡는다. 헤드리스는 복사와 펼치기만 한다 */
 const CodeBlockRoot = React.forwardRef(/**
  * @param {import("./shared.js").PartProps & { numbered?: boolean, wrapLines?: boolean }} props
  * @param {React.ForwardedRef<Element>} ref
  */ function CodeBlockRoot({ className, children, numbered, wrapLines, ...props }, ref) {
-  return h(H.Root, { "as": "figure", ...props, ref, className: cx("cherrie-code-block", numbered && "cherrie-code-block--numbered", wrapLines && "cherrie-code-block--wrap", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Root), { "as": "figure", ...props, ref, className: cx("cherrie-code-block", numbered && "cherrie-code-block--numbered", wrapLines && "cherrie-code-block--wrap", className) }, children);
 });
 CodeBlockRoot.displayName = "CodeBlock.Root";
 
@@ -53,7 +54,7 @@ const CodeBlockCopy = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function CodeBlockCopy({ className, children, ...props }, ref) {
-  return h(H.Copy, { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--text", "cherrie-btn--sm", "cherrie-code-block__copy", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Copy), { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--text", "cherrie-btn--sm", "cherrie-code-block__copy", className) }, children);
 });
 CodeBlockCopy.displayName = "CodeBlock.Copy";
 
@@ -69,7 +70,7 @@ CodeBlockCopyIcon.displayName = "CodeBlock.CopyIcon";
 /** 헤드리스 부위 copy-label. 「복사」·「복사했습니다」·「선택했습니다」. 글자는 헤드리스가 쓴다 */
 const CodeBlockCopyLabel = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["span"]>} ref
  */ function CodeBlockCopyLabel({ className, children, ...props }, ref) {
   return h(H.CopyLabel, { ...props, ref, className: cx("cherrie-code-block__copy-label", className) }, children);
 });
@@ -87,7 +88,7 @@ CodeBlockBody.displayName = "CodeBlock.Body";
 /** 헤드리스 부위 code. pre. 복사는 이 칸의 줄마다 글자를 줄바꿈으로 이어 쓴다(빈 줄도 남는다) */
 const CodeBlockCode = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["pre"]>} ref
  */ function CodeBlockCode({ className, children, ...props }, ref) {
   return h(H.Code, { ...props, ref, className: cx(className) }, children);
 });
@@ -116,7 +117,7 @@ const CodeBlockStatus = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function CodeBlockStatus({ className, children, ...props }, ref) {
-  return h(H.Status, { "role": "status", ...props, ref, className: cx("cherrie-code-block__status", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Status), { "role": "status", ...props, ref, className: cx("cherrie-code-block__status", className) }, children);
 });
 CodeBlockStatus.displayName = "CodeBlock.Status";
 
@@ -134,28 +135,26 @@ const CodeBlockExpand = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function CodeBlockExpand({ className, children, ...props }, ref) {
-  return h(H.Expand, { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--text", "cherrie-btn--sm", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Expand), { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--text", "cherrie-btn--sm", className) }, children);
 });
 CodeBlockExpand.displayName = "CodeBlock.Expand";
 
 /** 헤드리스 부위 expand-label. 「펼치기」·「접기」. 글자는 헤드리스가 쓴다 */
 const CodeBlockExpandLabel = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["span"]>} ref
  */ function CodeBlockExpandLabel({ className, children, ...props }, ref) {
   return h(H.ExpandLabel, { ...props, ref, className: cx(className) }, children);
 });
 CodeBlockExpandLabel.displayName = "CodeBlock.ExpandLabel";
 
-/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {{ copy(...args: unknown[]): unknown; toggle(...args: unknown[]): unknown }} Api */
-
 // 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const CodeBlock = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(collapsible)·제어 값(없음)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<Api> & { collapsible?: boolean }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { collapsible?: boolean }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
-  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+  return h(H, props);
 }, {
   // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
   displayName: "CodeBlock",
@@ -174,6 +173,6 @@ export const CodeBlock = Object.assign(/**
   More: CodeBlockMore,
   Expand: CodeBlockExpand,
   ExpandLabel: CodeBlockExpandLabel,
-  useApi: /** @type {() => Api | null} */ (H.useApi),
+  useApi: H.useApi,
   Headless: H
 });

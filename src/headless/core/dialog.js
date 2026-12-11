@@ -33,6 +33,15 @@ import { particle } from "./text.js";
  * }} DialogState
  */
 
+/**
+ * 명령형 API
+ * @typedef {{ open: () => void, close: () => void }} DialogApi
+ */
+/**
+ * 사건(cherrie-<이름>:<사건>)과 detail. 서랍·명령 팔레트처럼 이 기계를 쓰는 부품도 같은 사건을 자기 이름으로 낸다
+ * @typedef {{ open: {}, close: {} }} DialogEvents
+ */
+
 /** @type {Record<string, import("./contract").PartSpec>} */
 export const DIALOG_PARTS = {
   /** <dialog>. 화면을 덮는 막이기도 하다 */
@@ -88,17 +97,16 @@ export const DIALOG_CONTROLS = {
 /**
  * @param {string} name
  * @param {"dialog" | "drawer"} variant
- * @returns {ComponentSpec}
+ * @returns {import("./contract").ComponentSpec<DialogApi, DialogEvents>}
  */
 function makeSpec(name, variant) {
-  /** @type {ComponentSpec} */
   return {
     name,
     parts: DIALOG_PARTS,
     options: {
       // 위험 확인: 뿌리(<dialog>) 또는 상자의 role=alertdialog. 위험 단추의 클래스는 읽지 않는다
       alert: { any: [{ attr: "role", equals: "alertdialog" }, { part: "panel", attr: "role", equals: "alertdialog" }] },
-      variant: { attr: "data-variant", default: variant },
+      variant: { attr: "data-variant", default: variant, propType: '"dialog" | "drawer"' },
       // 좁은 화면에서 바닥 시트 꼴로 뜨는 대화상자(디자인의 cherrie-overlay--sheet 와 함께 단다). 코어가 뿌리에 data-sheet-form 으로 다시 적어(FilterBar 의 data-sheet 와 다른 속성),
       // 안의 부품(Select)이 클래스를 읽지 않고 「이미 시트 안」을 안다. React 는 <Dialog sheet>
       sheet: { attr: "data-sheet-form", present: true },
@@ -202,7 +210,7 @@ export function dialogDef(init, holder, tweak = {}) {
     if (!external) fx.push({ type: "show-modal", target: ref("root") });
     if (isDrawer) fx.push({ type: "scroll-top", target: ref("body") });
     fx.push(initialFocus(s));
-    fx.push({ type: "emit", target: ref("root"), name: `${eventBase}:open` });
+    fx.push(/** @satisfies {import("./contract").Emit<DialogEvents, "open">} */ ({ type: "emit", target: ref("root"), name: `${eventBase}:open` }));
     return { ...s, status: "open", backdropDown: false, pos: null };
   }
 
@@ -231,7 +239,7 @@ export function dialogDef(init, holder, tweak = {}) {
       }
       case "native-close": {
         // 브라우저가 닫았다(close() 끝, form method=dialog). 닫힘을 알린다(쌓임에서 빼기는 after)
-        fx.push({ type: "emit", target: ref("root"), name: `${eventBase}:close` });
+        fx.push(/** @satisfies {import("./contract").Emit<DialogEvents, "close">} */ ({ type: "emit", target: ref("root"), name: `${eventBase}:close` }));
         return s.status === "closed" ? s : { ...s, status: "closed", pos: null };
       }
       case "backdrop-down":
@@ -369,7 +377,7 @@ export function dialogDef(init, holder, tweak = {}) {
     controls: { ...DIALOG_CONTROLS, ...(ext.controls || {}) },
     // 브라우저가 이미 닫았다는 알림. 제어 중이어도 버리지 않는다(연결 층이 부모에게 알리고 부모 값으로 되돌린다)
     facts: ["native-close"],
-    /** @param {Send} send @param {() => ExtState} get */
+    /** @type {(send: Send, get: () => ExtState) => DialogApi} */
     api: (send, get) => ({
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),

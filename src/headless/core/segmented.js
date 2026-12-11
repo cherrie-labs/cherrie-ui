@@ -20,7 +20,16 @@ import { createMachine, flag, ref, bundle } from "./machine.js";
 /** 처음 자리를 잡은 뒤 움직임을 켜기까지(옛 스크립트는 두 틀 뒤) */
 const READY_MS = 50;
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ value: () => string | null, set: (value: string) => void }} SegmentedApi
+ */
+/**
+ * 사건(cherrie-segmented:<사건>)과 detail. value 는 고른 칸의 값(고른 칸이 없으면 null)
+ * @typedef {{ change: { value: string | null } }} SegmentedEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<SegmentedApi, SegmentedEvents>} */
 export const segmented = {
   name: "segmented",
   parts: {
@@ -93,7 +102,7 @@ export function createSegmented(init) {
         const next = { ...s, radios };
         measure(next, fx, true);
         const r = radios.find(x => x.checked);
-        fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value: r ? r.value : null } });
+        fx.push(/** @satisfies {import("./contract").Emit<SegmentedEvents, "change">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value: r ? r.value : null } }));
         return next;
       }
       case "set": {
@@ -150,6 +159,7 @@ export function createSegmented(init) {
       send({ type: "mount" });
       return () => {};
     },
+    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => SegState) => SegmentedApi} */
     api: (send, get) => ({
       value: () => { const r = get().radios.find(x => x.checked); return r ? r.value : null; },
       set: v => send({ type: "set", value: v })

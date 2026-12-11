@@ -9,13 +9,14 @@ import { cx, icon } from "./shared.js";
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
 const describe = createDescribe({ "chat": classes });
-// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
-const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<"root" | "jump" | "retry" | "cite" | "copy" | "live">} */ (spec), { decorate: describe, displayName: "Chat" });
+/** 명세의 타입: 명령형 API, 사건 표, 부위 표, 옵션 표, 제어 값 표 @typedef {import("../headless/core/spec-types.js").ChatSpec} Spec */
+// 명세에 타입을 실어 넘긴다(타입 전용. 코어 모듈은 API·사건만 적고 부위·옵션·제어 값 표는 생성기가 실행 값에서 적는다). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "Chat" });
 
 /** 헤드리스 부위 live. 목록 바로 뒤에 헤드리스가 만드는 알림 칸. 복사하면 「복사했습니다.」 */
 const ChatLive = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["span"]>} ref
  */ function ChatLive({ className, children, ...props }, ref) {
   return h(H.Live, { ...props, ref, className: cx("cherrie-sr-only", className) }, children);
 });
@@ -24,7 +25,7 @@ ChatLive.displayName = "Chat.Live";
 /** 헤드리스 부위 jump. 목록 끝에 헤드리스가 만드는 「새 메시지」 단추 */
 const ChatJump = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["button"]>} ref
  */ function ChatJump({ className, children, ...props }, ref) {
   return h(H.Jump, { ...props, ref, className: cx("cherrie-btn", "cherrie-btn--secondary", "cherrie-btn--sm", "cherrie-chat__jump", className) }, children);
 });
@@ -35,7 +36,7 @@ const ChatRoot = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function ChatRoot({ className, children, ...props }, ref) {
-  return h(React.Fragment, null, h(H.Root, { "role": "log", "aria-live": "polite", ...props, ref, className: cx("cherrie-chat", className) }, children, h(ChatJump)), h(ChatLive));
+  return h(React.Fragment, null, h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Root), { "role": "log", "aria-live": "polite", ...props, ref, className: cx("cherrie-chat", className) }, children, h(ChatJump)), h(ChatLive));
 });
 ChatRoot.displayName = "Chat.Root";
 
@@ -161,7 +162,7 @@ const ChatCite = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function ChatCite({ className, children, ...props }, ref) {
-  return h(H.Cite, { "type": "button", ...props, ref, className: cx("cherrie-chat__cite", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Cite), { "type": "button", ...props, ref, className: cx("cherrie-chat__cite", className) }, children);
 });
 ChatCite.displayName = "Chat.Cite";
 
@@ -188,7 +189,7 @@ const ChatCopy = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function ChatCopy({ className, children, ...props }, ref) {
-  return h(H.Copy, { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--ghost", "cherrie-btn--icon", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Copy), { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--ghost", "cherrie-btn--icon", className) }, children);
 });
 ChatCopy.displayName = "Chat.Copy";
 
@@ -206,19 +207,17 @@ const ChatRetry = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function ChatRetry({ className, children, ...props }, ref) {
-  return h(H.Retry, { "type": "button", ...props, ref, className: cx("cherrie-chat__retry", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Retry), { "type": "button", ...props, ref, className: cx("cherrie-chat__retry", className) }, children);
 });
 ChatRetry.displayName = "Chat.Retry";
-
-/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {{ scrollToEnd(...args: unknown[]): unknown }} Api */
 
 // 만들어 넣는 부위(Live, Jump)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const Chat = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(없음)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<Api> & {  }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & {  }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
-  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+  return h(H, props);
 }, {
   // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
   displayName: "Chat",
@@ -242,6 +241,6 @@ export const Chat = Object.assign(/**
   Copy: ChatCopy,
   Status: ChatStatus,
   Retry: ChatRetry,
-  useApi: /** @type {() => Api | null} */ (H.useApi),
+  useApi: H.useApi,
   Headless: H
 });

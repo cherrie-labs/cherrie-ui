@@ -27,7 +27,7 @@ export const popMousedown = (ev, info) => {
   if (!info.targetParts.some((p) => PRESSABLE.has(p))) ev.preventDefault();
 };
 export { composing };
-export const DATE_OPTIONS = { min: { attr: "data-min" }, max: { attr: "data-max" }, format: { attr: "data-format" }, weekStart: { attr: "data-week-start" }, weekends: { attr: "data-disable-weekends", present: true }, today: { ancestor: "[data-today]", attr: "data-today" }, now: { ancestor: "[data-cherrie-now]", attr: "data-cherrie-now" } };
+export const DATE_OPTIONS = { min: { attr: "data-min" }, max: { attr: "data-max" }, format: { attr: "data-format", propType: '"iso" | "long"' }, weekStart: { attr: "data-week-start" }, weekends: { attr: "data-disable-weekends", present: true }, today: { ancestor: "[data-today]", attr: "data-today" }, now: { ancestor: "[data-cherrie-now]", attr: "data-cherrie-now" } };
 export const kindOf = (v) => v === "long" ? "long" : "iso";
 export const weekStartOf = (v) => v === "1" || v === 1 ? 1 : 0;
 export const todayISO = (o) => U.toISO(U.today({ today: o.today, now: o.now }));

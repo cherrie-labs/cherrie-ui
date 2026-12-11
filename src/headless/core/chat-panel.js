@@ -12,7 +12,16 @@ import { createMachine, bundle, flag, ariaBool } from "./machine.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ open: () => void, close: () => void, toggle: () => void }} ChatPanelApi
+ */
+/**
+ * 사건(cherrie-chat-panel:<사건>)과 detail
+ * @typedef {{ open: {}, close: {} }} ChatPanelEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<ChatPanelApi, ChatPanelEvents>} */
 export const chatPanel = {
   name: "chat-panel",
   parts: {
@@ -51,13 +60,13 @@ function createChatPanel(init) {
         fx.push({ type: "remember-focus", id: "opener", target: root });
         fx.push({ type: "focus-initial", strategies: [{ match: "ref", ref: { $part: "input" }, within: root }, { match: "tabbable", within: root }], fallback: root });
         fx.push({ type: "scroll-end", target: { $part: "list" } });
-        fx.push({ type: "emit", target: root, name: "cherrie-chat-panel:open" });
+        fx.push(/** @satisfies {import("./contract").Emit<ChatPanelEvents, "open">} */ ({ type: "emit", target: root, name: "cherrie-chat-panel:open" }));
         return { ...s, open: true, closing: false };
       case "close":
         if (!s.open) return s;
         fx.push({ type: "exit", target: root, then: { type: "exit-done" } });
         fx.push({ type: "restore-focus", id: "opener", prefer: { $part: "launcher" } });
-        fx.push({ type: "emit", target: root, name: "cherrie-chat-panel:close" });
+        fx.push(/** @satisfies {import("./contract").Emit<ChatPanelEvents, "close">} */ ({ type: "emit", target: root, name: "cherrie-chat-panel:close" }));
         return { ...s, open: false, closing: true };
       case "exit-done":
         return s.closing ? { ...s, closing: false } : s;
@@ -110,6 +119,7 @@ function createChatPanel(init) {
     initial,
     transition,
     props,
+    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => ChatPanelState) => ChatPanelApi} */
     api: send => ({
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),

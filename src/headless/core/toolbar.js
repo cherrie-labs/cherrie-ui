@@ -30,7 +30,14 @@ const GROUP_ATTR = "data-group";
    (요소를 직접 그리는 연결 층은 VNode 안의 요소를 부위로 등록하지 않는다) */
 const MORE = "$more";
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ update: () => void }} ToolbarApi
+ */
+/** 사건: 없음 */
+/** @typedef {import("./contract").NoEvents} ToolbarEvents */
+
+/** @type {import("./contract").ComponentSpec<ToolbarApi, ToolbarEvents>} */
 export const toolbar = {
   name: "toolbar",
   parts: {
@@ -58,7 +65,7 @@ export const toolbar = {
   },
   options: {
     // 방향 옵션 이름은 orientation(변형 이름 규칙). 바닐라는 aria-orientation 에서 읽는다
-    orientation: { attr: "aria-orientation", default: "horizontal" }
+    orientation: { attr: "aria-orientation", default: "horizontal", propType: '"horizontal" | "vertical"' }
   },
   // 더보기 단추(data-cherrie="menu")는 Menu 부품이 맡는다. React·Vue 연결 층은 이 목록으로 그 단추에 Menu 를 붙인다
   nested: [menu],
@@ -251,6 +258,7 @@ export function createToolbar(init) {
       send({ type: "mount" });
       return () => {};
     },
+    /** @type {(send: Send, get: () => BarState) => ToolbarApi} */
     api: send => ({ update: () => send({ type: "resize" }) })
   });
 }

@@ -19,7 +19,12 @@ function edges(st, horizontal) {
 /** @param {{ atTop: boolean, atBottom: boolean }} s @param {{ atTop: boolean, atBottom: boolean }} ed */
 const same = (s, ed) => ed.atTop === s.atTop && ed.atBottom === s.atBottom;
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ refresh: () => void }} ScrollAreaApi
+ */
+
+/** @type {import("./contract").ComponentSpec<ScrollAreaApi, import("./contract").NoEvents>} */
 export const scrollArea = {
   name: "scroll-area",
   parts: { root: { find: [{ self: true }], tag: "div" } },
@@ -67,6 +72,7 @@ export const scrollArea = {
       });
     },
     onConnect: send => { send({ type: "mount" }); return () => {}; },
+    /** @type {(send: (e: import("./contract").MachineEvent) => void) => ScrollAreaApi} */
     api: send => ({ refresh: () => send({ type: "resize" }) })
   })
 };

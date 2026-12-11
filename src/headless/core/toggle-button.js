@@ -15,7 +15,16 @@ import { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 
 /** @typedef {{ pressed: boolean, radio: boolean, disabled: boolean, managed: boolean }} ToggleState */
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ set: (on: boolean) => void, toggle: () => void, isOn: () => boolean }} ToggleButtonApi
+ */
+/**
+ * 사건(cherrie-toggle-button:<사건>)과 detail
+ * @typedef {{ change: { pressed: boolean } }} ToggleButtonEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<ToggleButtonApi, ToggleButtonEvents>} */
 export const toggleButton = {
   name: "toggle-button",
   parts: {
@@ -51,7 +60,7 @@ export function createToggleButton(init) {
       case "click": {
         if (s.managed || s.disabled) return s;
         const pressed = !s.pressed;
-        fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { pressed } });
+        fx.push(/** @satisfies {import("./contract").Emit<ToggleButtonEvents, "change">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { pressed } }));
         return { ...s, pressed };
       }
       case "set":
@@ -86,6 +95,7 @@ export function createToggleButton(init) {
     transition,
     props,
     controls: toggleButton.controls,
+    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => ToggleState) => ToggleButtonApi} */
     api: (send, get) => ({
       set: on => send({ type: "set", pressed: !!on }),
       toggle: () => send({ type: "toggle" }),

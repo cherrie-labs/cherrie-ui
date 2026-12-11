@@ -17,7 +17,12 @@ const MSG = {
   none: "이 환경에서는 복사할 수 없습니다. 값을 선택해 직접 복사해 주세요."
 };
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API. copy 의 key 는 복사 단추의 항목 열쇠
+ * @typedef {{ copy: (key: string) => void }} MetadataListApi
+ */
+
+/** @type {import("./contract").ComponentSpec<MetadataListApi, import("./contract").NoEvents>} */
 export const metadataList = {
   name: "metadata-list",
   parts: {
@@ -110,9 +115,9 @@ function createMetadataList(init) {
     transition,
     props,
     children,
+    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => MetaState) => MetadataListApi} */
     api: send => ({
       /** 그 단추의 값을 복사한다(옛 Cherrie.metadataList.copy). 단추는 항목 열쇠로 준다 */
-      /** @param {unknown} key */
       copy: key => send({ type: "copy", key })
     })
   });

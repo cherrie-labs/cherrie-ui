@@ -9,13 +9,14 @@ import { cx, icon } from "./shared.js";
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
 const describe = createDescribe({ "drawer": classes });
-// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
-const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<"root" | "opener" | "closer" | "panel" | "title" | "cancel" | "close" | "body" | "footer" | "head" | "back">} */ (spec), { decorate: describe, displayName: "Drawer" });
+/** 명세의 타입: 명령형 API, 사건 표, 부위 표, 옵션 표, 제어 값 표 @typedef {import("../headless/core/spec-types.js").DrawerSpec} Spec */
+// 명세에 타입을 실어 넘긴다(타입 전용. 코어 모듈은 API·사건만 적고 부위·옵션·제어 값 표는 생성기가 실행 값에서 적는다). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "Drawer" });
 
 /** 헤드리스 부위 back. 헤드리스가 둘째 단부터 만드는 「← 아래 단 제목」 단추 */
 const DrawerBack = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["button"]>} ref
  */ function DrawerBack({ className, children, ...props }, ref) {
   return h(H.Back, { ...props, ref, className: cx("cherrie-drawer__back", className) }, children);
 });
@@ -26,14 +27,14 @@ const DrawerTrigger = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function DrawerTrigger({ className, children, ...props }, ref) {
-  return h(H.Opener, { "type": "button", ...props, ref, className: cx(className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Opener), { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 DrawerTrigger.displayName = "Drawer.Trigger";
 
 /** 헤드리스 부위 root */
 const DrawerOverlay = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["dialog"]>} ref
  */ function DrawerOverlay({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-overlay", "cherrie-overlay--drawer", className) }, children);
 });
@@ -44,14 +45,14 @@ const DrawerContent = React.forwardRef(/**
  * @param {import("./shared.js").PartProps & { side?: "left" | "bottom" }} props
  * @param {React.ForwardedRef<Element>} ref
  */ function DrawerContent({ className, children, side, ...props }, ref) {
-  return h(H.Panel, { "as": "section", ...props, ref, className: cx("cherrie-drawer", {"left":"cherrie-drawer--left","bottom":"cherrie-drawer--bottom"}[/** @type {NonNullable<typeof side>} */ (side)], className) }, h(H.Slot, { part: "back", rank: 1, render: DrawerBack }), children == null ? children : h(H.Scope, { ranks: {"back":1} }, children));
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Panel), { "as": "section", ...props, ref, className: cx("cherrie-drawer", {"left":"cherrie-drawer--left","bottom":"cherrie-drawer--bottom"}[/** @type {NonNullable<typeof side>} */ (side)], className) }, h(H.Slot, { part: "back", rank: 1, render: DrawerBack }), children == null ? children : h(H.Scope, { ranks: {"back":1} }, children));
 });
 DrawerContent.displayName = "Drawer.Content";
 
 /** 헤드리스 부위 head */
 const DrawerHeader = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
  */ function DrawerHeader({ className, children, ...props }, ref) {
   return h(H.Head, { ...props, ref, className: cx("cherrie-drawer__head", className) }, h(H.Slot, { part: "back", rank: 0, render: DrawerBack }), children == null ? children : h(H.Scope, { ranks: {"back":0} }, children));
 });
@@ -60,7 +61,7 @@ DrawerHeader.displayName = "Drawer.Header";
 /** 헤드리스 부위 title */
 const DrawerTitle = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["h2"]>} ref
  */ function DrawerTitle({ className, children, ...props }, ref) {
   return h(H.Title, { ...props, ref, className: cx("cherrie-drawer__title", className) }, children);
 });
@@ -71,14 +72,14 @@ const DrawerCloseIcon = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function DrawerCloseIcon({ className, children, ...props }, ref) {
-  return h(H.Close, { "type": "button", "aria-label": "닫기", ...props, ref, className: cx("cherrie-drawer__close", className) }, children === undefined ? icon("x") : children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Close), { "type": "button", "aria-label": "닫기", ...props, ref, className: cx("cherrie-drawer__close", className) }, children === undefined ? icon("x") : children);
 });
 DrawerCloseIcon.displayName = "Drawer.CloseIcon";
 
 /** 헤드리스 부위 body */
 const DrawerBody = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
  */ function DrawerBody({ className, children, ...props }, ref) {
   return h(H.Body, { ...props, ref, className: cx("cherrie-drawer__body", className) }, children);
 });
@@ -87,7 +88,7 @@ DrawerBody.displayName = "Drawer.Body";
 /** 헤드리스 부위 footer */
 const DrawerFooter = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
  */ function DrawerFooter({ className, children, ...props }, ref) {
   return h(H.Footer, { ...props, ref, className: cx("cherrie-drawer__foot", className) }, children);
 });
@@ -98,7 +99,7 @@ const DrawerCancel = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function DrawerCancel({ className, children, ...props }, ref) {
-  return h(H.Cancel, { "type": "button", ...props, ref, className: cx(className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Cancel), { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 DrawerCancel.displayName = "Drawer.Cancel";
 
@@ -107,19 +108,17 @@ const DrawerClose = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function DrawerClose({ className, children, ...props }, ref) {
-  return h(H.Closer, { "type": "button", ...props, ref, className: cx(className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Closer), { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 DrawerClose.displayName = "Drawer.Close";
-
-/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {{ open(...args: unknown[]): unknown; close(...args: unknown[]): unknown }} Api */
 
 // 만들어 넣는 부위(Back)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const Drawer = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(alert, variant, sheet, open)·제어 값(open)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<Api> & { alert?: boolean; variant?: string; sheet?: boolean; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { alert?: boolean; variant?: "dialog" | "drawer"; sheet?: boolean; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
-  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+  return h(H, props);
 }, {
   // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
   displayName: "Drawer",
@@ -133,6 +132,6 @@ export const Drawer = Object.assign(/**
   Footer: DrawerFooter,
   Cancel: DrawerCancel,
   Close: DrawerClose,
-  useApi: /** @type {() => Api | null} */ (H.useApi),
+  useApi: H.useApi,
   Headless: H
 });

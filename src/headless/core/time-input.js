@@ -100,7 +100,23 @@ const CONTROLS = {
   }
 };
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{
+ *   getValue: () => string,
+ *   setValue: (hhmm: string | null) => void,
+ *   setOptions: (patch: { min?: string | null, max?: string | null, step?: number | string, hour12?: boolean }) => void,
+ *   open: () => void,
+ *   close: () => void,
+ *   validate: () => boolean,
+ * }} TimeInputApi
+ */
+/**
+ * 사건(cherrie-time-input:<사건>)과 detail
+ * @typedef {{ change: { value: string } }} TimeInputEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<TimeInputApi, TimeInputEvents>} */
 export const timeInput = {
   name: "time-input",
   parts: {
@@ -162,7 +178,7 @@ export function createTimeInput(init) {
   /** @param {Effect[]} fx @param {string} value */
   function emitChange(fx, value) {
     fx.push({ type: "emit", target: ref("hidden"), name: "change", native: true });
-    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value } });
+    fx.push(/** @satisfies {import("./contract").Emit<TimeInputEvents, "change">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value } }));
   }
 
   /**
@@ -408,6 +424,7 @@ export function createTimeInput(init) {
     transition,
     props,
     children,
+    /** @type {(send: (e: MachineEvent) => void, get: () => TimeState) => TimeInputApi} */
     api: (send, get) => ({
       getValue: () => get().value,
       setValue: hhmm => send({ type: "set-value", value: hhmm }),

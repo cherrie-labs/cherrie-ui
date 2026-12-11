@@ -624,12 +624,38 @@ export function calKeydown(c, send) {
 /** @param {Cal} c */
 const calValue = c => (isRange(c) ? (c.start || c.end ? `${c.start}/${c.end}` : "") : c.value);
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API. 날짜는 ISO 글자(YYYY-MM-DD)
+ * @typedef {{
+ *   getValue: () => string,
+ *   getRange: () => { start: string, end: string },
+ *   setValue: (iso?: string | null) => void,
+ *   setRange: (start?: string | null, end?: string | null) => void,
+ *   setMarks: (map?: Record<string, number | boolean | { count?: number }> | null, opts?: { label?: string }) => void,
+ *   mark: (map?: Record<string, number | boolean | { count?: number }> | null, opts?: { label?: string }) => void,
+ *   setView: (year: number, month: number) => void,
+ *   setOptions: (patch?: {
+ *     mode?: "single" | "range", weekStart?: number, months?: number, min?: string, max?: string,
+ *     isDisabled?: ((d: Date, iso: string) => boolean) | null, weekends?: boolean, disableWeekends?: boolean,
+ *     marks?: Record<string, number | boolean | { count?: number }>, markLabel?: string,
+ *     name?: string, nameStart?: string, nameEnd?: string, month?: string, today?: string,
+ *     value?: string, start?: string, end?: string,
+ *   }) => void,
+ *   reset: () => void,
+ *   focus: () => void,
+ * }} CalendarApi
+ */
+/**
+ * 사건(cherrie-calendar:<사건>)과 detail. 단일은 value, 기간은 start·end·complete 가 온다
+ * @typedef {{ change: { value?: string, start?: string, end?: string, complete?: boolean } }} CalendarEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<CalendarApi, CalendarEvents>} */
 export const calendar = {
   name: "calendar",
   parts: { root: { find: [{ self: true }], tag: "div" } },
   options: {
-    mode: { attr: "data-mode" },
+    mode: { attr: "data-mode", propType: '"single" | "range"' },
     weekStart: { attr: "data-week-start" },
     months: { attr: "data-months" },
     min: { attr: "data-min" }, max: { attr: "data-max" },
@@ -678,7 +704,7 @@ function createCalendar(init) {
   /** @param {CalState} s @param {Effect[]} fx */
   function emit(s, fx) {
     const detail = calDetail(s.cal);
-    fx.push({ type: "emit", target: ref(P), name: `cherrie-${init.name}:change`, detail });
+    fx.push(/** @satisfies {import("./contract").Emit<CalendarEvents, "change">} */ ({ type: "emit", target: ref(P), name: `cherrie-${init.name}:change`, detail }));
   }
 
   /** @param {CalState} s @param {MachineEvent} e @param {Effect[]} fx */
@@ -769,6 +795,7 @@ function createCalendar(init) {
     transition,
     props,
     children,
+    /** @type {(send: (e: MachineEvent) => void, get: () => CalState) => CalendarApi} */
     api: (send, get) => ({
       getValue: () => get().cal.value,
       getRange: () => ({ start: get().cal.start, end: get().cal.end }),

@@ -9,15 +9,16 @@ import { cx, icon } from "./shared.js";
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
 const describe = createDescribe({ "list": classes });
-// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
-const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<"root" | "option">} */ (spec), { decorate: describe, displayName: "List" });
+/** 명세의 타입: 명령형 API, 사건 표, 부위 표, 옵션 표, 제어 값 표 @typedef {import("../headless/core/spec-types.js").ListSpec} Spec */
+// 명세에 타입을 실어 넘긴다(타입 전용. 코어 모듈은 API·사건만 적고 부위·옵션·제어 값 표는 생성기가 실행 값에서 적는다). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "List" });
 
 /** 헤드리스 부위 root. 단일 선택 목록. 이름(aria-label·aria-labelledby)은 작성자가 준다 */
 const ListRoot = React.forwardRef(/**
  * @param {import("./shared.js").PartProps & { variant?: "card" | "plain", divided?: boolean }} props
  * @param {React.ForwardedRef<Element>} ref
  */ function ListRoot({ className, children, variant, divided, ...props }, ref) {
-  return h(H.Root, { "role": "listbox", ...props, ref, className: cx("cherrie-list", {"card":"cherrie-list--card","plain":null}[/** @type {NonNullable<typeof variant>} */ (variant)], divided && "cherrie-list--divided", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Root), { "role": "listbox", ...props, ref, className: cx("cherrie-list", {"card":"cherrie-list--card","plain":null}[/** @type {NonNullable<typeof variant>} */ (variant)], divided && "cherrie-list--divided", className) }, children);
 });
 ListRoot.displayName = "List.Root";
 
@@ -26,7 +27,7 @@ const ListItem = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function ListItem({ className, children, ...props }, ref) {
-  return h(H.Option, { "role": "option", ...props, ref, className: cx("cherrie-list__row", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Option), { "role": "option", ...props, ref, className: cx("cherrie-list__row", className) }, children);
 });
 ListItem.displayName = "List.Item";
 
@@ -75,15 +76,13 @@ const ListMeta = React.forwardRef(/**
 });
 ListMeta.displayName = "List.Meta";
 
-/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {{ select(...args: unknown[]): unknown }} Api */
-
 // 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const List = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(value)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<Api> & { value?: string | null; defaultValue?: string | null; onValueChange?: (value: string | null) => void }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { value?: string | null; defaultValue?: string | null; onValueChange?: (value: string | null) => void }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
-  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+  return h(H, props);
 }, {
   // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
   displayName: "List",
@@ -94,6 +93,6 @@ export const List = Object.assign(/**
   Title: ListTitle,
   Description: ListDescription,
   Meta: ListMeta,
-  useApi: /** @type {() => Api | null} */ (H.useApi),
+  useApi: H.useApi,
   Headless: H
 });

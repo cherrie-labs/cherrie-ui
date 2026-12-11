@@ -9,13 +9,14 @@ import { cx, icon } from "./shared.js";
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
 const describe = createDescribe({ "copy": classes });
-// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
-const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<"root" | "target" | "icon" | "bubble" | "live">} */ (spec), { decorate: describe, displayName: "CopyButton" });
+/** 명세의 타입: 명령형 API, 사건 표, 부위 표, 옵션 표, 제어 값 표 @typedef {import("../headless/core/spec-types.js").CopySpec} Spec */
+// 명세에 타입을 실어 넘긴다(타입 전용. 코어 모듈은 API·사건만 적고 부위·옵션·제어 값 표는 생성기가 실행 값에서 적는다). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "CopyButton" });
 
 /** 헤드리스 부위 icon. 헤드리스가 만드는 아이콘 자리(복사·체크) */
 const CopyButtonIcon = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["span"]>} ref
  */ function CopyButtonIcon({ className, children, ...props }, ref) {
   return h(H.Icon, { ...props, ref, className: cx("cherrie-copy__icon", className) }, children);
 });
@@ -24,7 +25,7 @@ CopyButtonIcon.displayName = "CopyButton.Icon";
 /** 헤드리스 부위 bubble. 헤드리스가 만드는 말풍선 */
 const CopyButtonBubble = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["span"]>} ref
  */ function CopyButtonBubble({ className, children, ...props }, ref) {
   return h(H.Bubble, { ...props, ref, className: cx("cherrie-copy__bubble", className) }, children);
 });
@@ -33,7 +34,7 @@ CopyButtonBubble.displayName = "CopyButton.Bubble";
 /** 헤드리스 부위 live. 헤드리스가 만드는 알림 칸 */
 const CopyButtonLive = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["span"]>} ref
  */ function CopyButtonLive({ className, children, ...props }, ref) {
   return h(H.Live, { ...props, ref, className: cx("cherrie-sr-only", className) }, children);
 });
@@ -51,7 +52,7 @@ CopyButtonText.displayName = "CopyButton.Text";
 /** 헤드리스 부위 target. 복사할 글자. 모양은 Code 를 작성자가 고른다 */
 const CopyButtonTarget = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["code"]>} ref
  */ function CopyButtonTarget({ className, children, ...props }, ref) {
   return h(H.Target, { ...props, ref, className: cx(className) }, children);
 });
@@ -62,25 +63,23 @@ const CopyButtonButton = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function CopyButtonButton({ className, children, ...props }, ref) {
-  return h(React.Fragment, null, h(H.Root, { "type": "button", ...props, ref, className: cx("cherrie-copy", className) }, h(CopyButtonIcon), children), h(CopyButtonBubble), h(CopyButtonLive));
+  return h(React.Fragment, null, h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Root), { "type": "button", ...props, ref, className: cx("cherrie-copy", className) }, h(CopyButtonIcon), children), h(CopyButtonBubble), h(CopyButtonLive));
 });
 CopyButtonButton.displayName = "CopyButton.Button";
-
-/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {{ copy(...args: unknown[]): unknown }} Api */
 
 // 만들어 넣는 부위(Icon, Bubble, Live)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const CopyButton = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(copy, targetText, label, ownText, type, copied)·제어 값(없음)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<Api> & { copy?: string; targetText?: string; label?: string; ownText?: string; type?: string; copied?: boolean }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { copy?: string; targetText?: string; label?: string; ownText?: string; type?: string; copied?: boolean }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
-  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+  return h(H, props);
 }, {
   // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
   displayName: "CopyButton",
   Text: CopyButtonText,
   Target: CopyButtonTarget,
   Button: CopyButtonButton,
-  useApi: /** @type {() => Api | null} */ (H.useApi),
+  useApi: H.useApi,
   Headless: H
 });

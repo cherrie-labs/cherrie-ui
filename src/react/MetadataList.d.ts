@@ -1,9 +1,11 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/metadata-list.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import type * as React from "react";
-import type { HeadlessComponent } from "../headless/react/index.js";
+import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
+import type { MetadataListSpec } from "../headless/core/spec-types.js";
+import type { HeadlessOf } from "../headless/react/index.js";
 import type { ProviderProps } from "./types.js";
 
-export declare const MetadataList: ((props: ProviderProps<{ copy(...args: unknown[]): unknown }> & {  }) => React.ReactElement) & {
+export declare const MetadataList: ((props: ProviderProps<SpecApi<MetadataListSpec>, SpecEvents<MetadataListSpec>> & {  }) => React.ReactElement) & {
   Root: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"dl">, "orientation" | "columns"> & { as?: React.ElementType; orientation?: "horizontal"; columns?: "2" } & React.RefAttributes<HTMLElementTagNameMap["dl"]>>;
   Item: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Key: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"dt"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["dt"]>>;
@@ -11,6 +13,6 @@ export declare const MetadataList: ((props: ProviderProps<{ copy(...args: unknow
   Value: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
   Empty: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
   Copy: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  useApi(): { copy(...args: unknown[]): unknown } | null;
-  Headless: HeadlessComponent<"root" | "copy" | "live">;
+  useApi(): SpecApi<MetadataListSpec> | null;
+  Headless: HeadlessOf<MetadataListSpec>;
 };

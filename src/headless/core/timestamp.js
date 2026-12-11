@@ -13,7 +13,12 @@ import { configuredNow } from "./config.js";
 
 const INTERVAL = 60000;
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ refresh: () => void }} TimestampApi
+ */
+
+/** @type {import("./contract").ComponentSpec<TimestampApi, import("./contract").NoEvents>} */
 export const timestamp = {
   name: "timestamp",
   parts: {
@@ -102,6 +107,7 @@ function createTimestamp(init) {
     props: (s, part) => (part === "root" ? bundle({ "data-swap": flag(s.swap) }) : bundle()),
     children: (s, part) => (part === "root" ? [s.text] : undefined),
     onConnect: send => { send({ type: "start" }); return () => {}; },
+    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => TimestampState) => TimestampApi} */
     api: send => ({ refresh: () => send({ type: "refresh" }) })
   });
 }

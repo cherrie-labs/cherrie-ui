@@ -24,7 +24,12 @@ import { createMachine, ref, bundle } from "./machine.js";
 
 const FOLD = { md: 768, lg: 1024 };
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ refresh: () => void }} FrameApi
+ */
+
+/** @type {import("./contract").ComponentSpec<FrameApi, import("./contract").NoEvents>} */
 export const frame = {
   name: "frame",
   parts: {
@@ -198,6 +203,7 @@ function createFrame(init) {
       }
     },
     onConnect: send => { send({ type: "watch" }); return () => {}; },
+    /** @type {(send: (e: import("./contract").MachineEvent) => void) => FrameApi} */
     api: send => ({ refresh: () => send({ type: "watch" }) })
   });
 }

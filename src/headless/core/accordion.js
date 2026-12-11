@@ -16,7 +16,12 @@ const normalize = v => {
   return list.map(String).filter(Boolean).sort().join(" ");
 };
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API. toggle 의 index 는 절 순번(0부터), force 가 없으면 뒤집는다
+ * @typedef {{ toggle: (index: number, force?: boolean) => void }} AccordionApi
+ */
+
+/** @type {import("./contract").ComponentSpec<AccordionApi, import("./contract").NoEvents>} */
 export const accordion = {
   name: "accordion",
   parts: {
@@ -96,6 +101,7 @@ export const accordion = {
           toggle: ev => { if (ev.newState) send({ type: "native-toggle", key: it.key, force: ev.newState === "open" }); }
         }) : bundle();
       },
+      /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => { items: Item[], wanted: string | null }) => AccordionApi} */
       api: send => ({
         /** 절 열고 닫기. 순번(0부터)과, 정한 값(참·거짓)이 없으면 뒤집기. 제어 중이면 요청만 낸다 */
         toggle: (index, force) => send({ type: "toggle", index, force })

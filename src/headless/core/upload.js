@@ -22,6 +22,27 @@ import { createMachine, flag, ref, bundle, iconSlot, idFor } from "./machine.js"
  * @typedef {{ required: boolean, disabled: boolean, maxSize: number, errorMissing: string, depth: number, rows: Row[], seq: number, msg: string }} UploadState
  */
 
+/**
+ * 명령형 API. row 는 행 요소(cherrie-upload:files 의 rows)나 그 id
+ * @typedef {{
+ *   progress: (row: unknown, fraction: number) => void,
+ *   fail: (row: unknown, message: string) => void,
+ *   remove: (row: unknown) => void,
+ *   rows: () => Array<{ id: string, name: string, status: string, progress: number, closing: boolean }>,
+ * }} UploadApi
+ */
+/**
+ * 사건(cherrie-upload:<사건>)과 detail. 파일은 name·size·type 을 가진 File 이다
+ * @typedef {{
+ *   files: {
+ *     files: Array<{ readonly name: string, readonly size: number, readonly type: string }>,
+ *     rows: Array<Element | null>,
+ *     rejected: Array<{ file: { readonly name: string, readonly size: number, readonly type: string }, reason: string }>,
+ *   },
+ *   remove: { file: { readonly name: string, readonly size: number, readonly type: string } | null },
+ * }} UploadEvents
+ */
+
 /** 크기 글자. 옛 스크립트와 같다 */
 export function sizeText(/** @type {number} */ bytes) {
   if (bytes < 1024) return `${bytes}B`;
@@ -31,7 +52,7 @@ export function sizeText(/** @type {number} */ bytes) {
 
 const MISSING = "파일을 하나 이상 올려 주세요.";
 
-/** @type {ComponentSpec} */
+/** @type {import("./contract").ComponentSpec<UploadApi, UploadEvents>} */
 export const upload = {
   name: "upload",
   parts: {
@@ -144,7 +165,7 @@ export function createUpload(init) {
     });
     const next = validity({ ...s, rows, seq }, fx);
     // 실제 올리기는 소비자 몫이다. 받은 File 목록과 행을 넘긴다
-    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:files`, detail: { files: accepted, rows: made, rejected } });
+    fx.push(/** @satisfies {import("./contract").Emit<UploadEvents, "files">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:files`, detail: { files: accepted, rows: made, rejected } }));
     return next;
   }
 
@@ -186,7 +207,7 @@ export function createUpload(init) {
         const r = s.rows.find(x => x.id === e.id);
         if (!r) return s;
         const next = validity({ ...s, rows: s.rows.filter(x => x.id !== r.id) }, fx);
-        fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:remove`, detail: { file: r.file } });
+        fx.push(/** @satisfies {import("./contract").Emit<UploadEvents, "remove">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:remove`, detail: { file: r.file } }));
         return next;
       }
       case "progress": {
@@ -284,6 +305,7 @@ export function createUpload(init) {
     children: (/** @type {UploadState} */ s, /** @type {string} */ part, /** @type {Send} */ send) => (part === "list" ? s.rows.map(r => rowNode(r, send)) : undefined),
     // 붙을 때 필수 검사를 한 번 건다(옛 스크립트는 붙일 때 syncValidity)
     mount: true,
+    /** @type {(send: Send, get: () => UploadState) => UploadApi} */
     api: (send, get) => ({
       /** 행의 진행률(0~1). row 는 행 요소(cherrie-upload:files 의 rows)나 그 id */
       progress: (/** @type {unknown} */ row, /** @type {number} */ fraction) => send({ type: "progress", id: rowId(row), fraction }),

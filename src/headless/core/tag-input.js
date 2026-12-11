@@ -128,7 +128,23 @@ const CONTROLS = {
   }
 };
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API. add 는 실제로 더한 개수를 돌려준다(바깥이 값을 쥐면 요청만 하므로 0)
+ * @typedef {{
+ *   getValue: () => string[],
+ *   setValue: (values?: string[] | null) => void,
+ *   add: (tags: string | string[]) => number,
+ *   clear: () => void,
+ *   setValidator: (fn: ((text: string) => unknown) | null) => void,
+ *   setSuggestions: (list?: Array<string | { value?: string, label?: string, icon?: string, meta?: string, group?: string, disabled?: boolean }>) => void,
+ * }} TagInputApi
+ */
+/**
+ * 사건(cherrie-tag-input:<사건>)과 detail. values 는 맞는 태그, invalid 는 검사에 걸린 태그
+ * @typedef {{ change: { values: string[], invalid: string[] } }} TagInputEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<TagInputApi, TagInputEvents>} */
 export const tagInput = {
   name: "tag-input",
   parts: {
@@ -161,7 +177,7 @@ export const tagInput = {
     disabled: { part: "input", prop: "disabled" },
     readOnly: { part: "input", prop: "readOnly" },
     max: { attr: "data-max", number: true, default: 0 },
-    validate: { attr: "data-validate" },
+    validate: { attr: "data-validate", propType: '"email"' },
     pattern: { attr: "data-pattern" },
     invalidText: { attr: "data-invalid-text" },
     initial: { attr: "data-initial" },
@@ -221,10 +237,10 @@ export function createTagInput(init) {
 
   /** @param {TagState} s @param {Effect[]} fx */
   function changed(s, fx) {
-    fx.push({
+    fx.push(/** @satisfies {import("./contract").Emit<TagInputEvents, "change">} */ ({
       type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`,
       detail: { values: s.values, invalid: s.tags.filter(t => t.error).map(t => t.text) }
-    });
+    }));
     return s;
   }
 
@@ -572,6 +588,7 @@ export function createTagInput(init) {
     props,
     children,
     mount: true,
+    /** @type {(send: (e: MachineEvent) => void, get: () => TagState) => TagInputApi} */
     api: (send, get) => ({
       getValue: () => get().values.slice(),
       setValue: arr => send({ type: "set-value", value: arr || [], reset: true }),

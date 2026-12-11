@@ -65,7 +65,23 @@ function matches(it, q) {
   return `${lc(it.name)} ${lc(it.hint)} ${lc(Array.isArray(kw) ? kw.join(" ") : kw)}`.includes(q);
 }
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API. 하위 단계(children)의 항목 꼴은 같지만 스스로 닫히게 하려고 unknown[] 로 둔다
+ * @typedef {import("./dialog.js").DialogApi & {
+ *   toggle: () => void,
+ *   setItems: (items: Array<{ id?: string, name: string, group?: string, hint?: string, icon?: string, kbd?: string | string[],
+ *     keywords?: string | string[], children?: unknown[], placeholder?: string }>) => void,
+ * }} CommandPaletteApi
+ */
+/**
+ * 사건(cherrie-command-palette:<사건>)과 detail. open·close 는 Dialog 가 이 이름으로 낸다
+ * @typedef {import("./dialog.js").DialogEvents & {
+ *   run: { id: string | undefined, item: { id?: string, name: string, group?: string, hint?: string, icon?: string, kbd?: string | string[],
+ *     keywords?: string | string[], children?: unknown[], placeholder?: string } },
+ * }} CommandPaletteEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<CommandPaletteApi, CommandPaletteEvents>} */
 export const commandPalette = {
   name: "command-palette",
   parts: PARTS,
@@ -142,7 +158,7 @@ function createCommandPalette(init) {
   /** 행 실행: 하위 단계가 있으면 들어가고, 아니면 알리고 닫는다 @param {PaletteState} s @param {CommandItem} it @param {Effect[]} fx @returns {PaletteState} */
   function run(s, it, fx) {
     if (it.children && it.children.length) return fresh({ ...s, levels: [...s.levels, it], query: "" });
-    fx.push({ type: "emit", target: ref("root"), name: `${EVENT}:run`, detail: { id: it.id, item: it } });
+    fx.push(/** @satisfies {import("./contract").Emit<CommandPaletteEvents, "run">} */ ({ type: "emit", target: ref("root"), name: `${EVENT}:run`, detail: { id: it.id, item: it } }));
     return transition(s, { type: "close" }, fx);
   }
 
@@ -312,6 +328,7 @@ function createCommandPalette(init) {
       if (prev.status === "open" || next.status !== "open") return;
       palettes.filter(p => p.id !== selfId && p.isOpen()).forEach(p => p.close());
     },
+    /** @type {(send: Send, get: () => PaletteState) => CommandPaletteApi} */
     api: send => ({
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),

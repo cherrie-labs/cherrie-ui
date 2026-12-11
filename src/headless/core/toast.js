@@ -30,10 +30,20 @@ import { createMachine, flag, ref, bundle, iconSlot, idFor } from "./machine.js"
  * @typedef {{ seq: number, items: ToastItem[], triggers: Record<string, string> }} ToastState
  */
 
+/**
+ * 명령형 API. show 는 띄우고 { id, close } 를 돌려준다
+ * @typedef {{
+ *   show: (opts?: { tone?: string, duration?: number | string, title?: string, text?: string, action?: { label?: string, onClick?: () => void } }) => { id: string, close: () => void },
+ *   dismiss: (id: string) => void,
+ * }} ToastApi
+ */
+/** 사건: 없음 */
+/** @typedef {import("./contract").NoEvents} ToastEvents */
+
 /** @type {Record<string, string>} */
 const ICONS = { success: "check-circle", danger: "warning-circle", warning: "warning", info: "info" };
 
-/** @type {ComponentSpec} */
+/** @type {import("./contract").ComponentSpec<ToastApi, ToastEvents>} */
 export const toast = {
   name: "toast",
   parts: {
@@ -231,6 +241,7 @@ export function createToast(init) {
     transition,
     props,
     children: (s, part, send) => (part === "status" || part === "alert" ? s.items.filter(t => listOf(t) === part).map(t => view(t, send)) : undefined),
+    /** @type {(send: (e: MachineEvent) => void, get: () => ToastState) => ToastApi} */
     api: send => ({
       /** 띄우고 { id, close } 를 돌려준다(옛 스크립트는 { el, close }) */
       /** @param {ToastOptions} [opts] */

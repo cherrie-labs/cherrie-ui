@@ -21,7 +21,16 @@ import { createMachine, flag, ariaBool, ref, bundle, iconSlot } from "./machine.
 
 const FAIL_TEXT = "하지 못했습니다. 잠시 뒤 다시 시도해 주세요.";
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ open: () => void, close: () => void }} InlineConfirmApi
+ */
+/**
+ * 사건(cherrie-<이름>:<사건>)과 detail. confirm 은 막을 수 있다(cancelable)
+ * @typedef {{ confirm: { done: () => void, fail: (msg?: string) => void } }} InlineConfirmEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<InlineConfirmApi, InlineConfirmEvents>} */
 export const inlineConfirm = {
   name: "inline-confirm",
   parts: {
@@ -96,7 +105,7 @@ export function createInlineConfirm(init) {
       case "ok": {
         if (s.status !== "confirm") return s;
         const req = s.req + 1;
-        fx.push({
+        fx.push(/** @satisfies {import("./contract").Emit<InlineConfirmEvents, "confirm">} */ ({
           type: "emit", target: ref("root"), name: `cherrie-${init.name}:confirm`, cancelable: true,
           detail: {
             done: () => m.send({ type: "done", req }),
@@ -104,7 +113,7 @@ export function createInlineConfirm(init) {
           },
           // 아무도 막지 않았다: data-async 가 없으면 바로 끝낸다
           then: { type: "unhandled", req }
-        });
+        }));
         return { ...s, status: "busy", req, everBusy: true };
       }
       case "unhandled":
@@ -171,6 +180,7 @@ export function createInlineConfirm(init) {
     transition,
     props,
     children,
+    /** @type {(send: (e: MachineEvent) => void, get: () => InlineConfirmState) => InlineConfirmApi} */
     api: send => ({
       open: () => send({ type: "start" }),
       close: () => send({ type: "cancel" })

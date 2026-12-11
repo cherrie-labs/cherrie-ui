@@ -9,15 +9,16 @@ import { cx, icon } from "./shared.js";
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
 const describe = createDescribe({ "chat-panel": classes });
-// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
-const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<"root" | "launcher" | "input" | "composer" | "list" | "close" | "suggest">} */ (spec), { decorate: describe, displayName: "ChatPanel" });
+/** 명세의 타입: 명령형 API, 사건 표, 부위 표, 옵션 표, 제어 값 표 @typedef {import("../headless/core/spec-types.js").ChatPanelSpec} Spec */
+// 명세에 타입을 실어 넘긴다(타입 전용. 코어 모듈은 API·사건만 적고 부위·옵션·제어 값 표는 생성기가 실행 값에서 적는다). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "ChatPanel" });
 
 /** 헤드리스 부위 root. 모달이 아니다. Esc 는 창 안에 초점이 있을 때만 닫는다 */
 const ChatPanelRoot = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function ChatPanelRoot({ className, children, ...props }, ref) {
-  return h(H.Root, { "role": "dialog", "aria-modal": "false", ...props, ref, className: cx("cherrie-chat-panel", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Root), { "role": "dialog", "aria-modal": "false", ...props, ref, className: cx("cherrie-chat-panel", className) }, children);
 });
 ChatPanelRoot.displayName = "ChatPanel.Root";
 
@@ -26,7 +27,7 @@ const ChatPanelLauncher = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function ChatPanelLauncher({ className, children, ...props }, ref) {
-  return h(H.Launcher, { "type": "button", ...props, ref, className: cx("cherrie-chat-launcher", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Launcher), { "type": "button", ...props, ref, className: cx("cherrie-chat-launcher", className) }, children);
 });
 ChatPanelLauncher.displayName = "ChatPanel.Launcher";
 
@@ -62,7 +63,7 @@ const ChatPanelClose = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function ChatPanelClose({ className, children, ...props }, ref) {
-  return h(H.Close, { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--ghost", "cherrie-btn--sm", "cherrie-btn--icon", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Close), { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--ghost", "cherrie-btn--sm", "cherrie-btn--icon", className) }, children);
 });
 ChatPanelClose.displayName = "ChatPanel.Close";
 
@@ -71,7 +72,7 @@ const ChatPanelSuggest = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function ChatPanelSuggest({ className, children, ...props }, ref) {
-  return h(H.Suggest, { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--secondary", "cherrie-btn--sm", className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Suggest), { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--secondary", "cherrie-btn--sm", className) }, children);
 });
 ChatPanelSuggest.displayName = "ChatPanel.Suggest";
 
@@ -87,7 +88,7 @@ ChatPanelFoot.displayName = "ChatPanel.Foot";
 /** 헤드리스 부위 input. 안의 Composer 쓰는 칸. 열 때 첫 초점 */
 const ChatPanelInput = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["textarea"]>} ref
  */ function ChatPanelInput({ className, children, ...props }, ref) {
   return h(H.Input, { ...props, ref, className: cx(className) }, children);
 });
@@ -96,7 +97,7 @@ ChatPanelInput.displayName = "ChatPanel.Input";
 /** 헤드리스 부위 composer. 안의 Composer form. 제안 단추가 보낸다 */
 const ChatPanelComposer = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["form"]>} ref
  */ function ChatPanelComposer({ className, children, ...props }, ref) {
   return h(H.Composer, { ...props, ref, className: cx(className) }, children);
 });
@@ -105,21 +106,19 @@ ChatPanelComposer.displayName = "ChatPanel.Composer";
 /** 헤드리스 부위 list. 안의 Chat 목록(role=log). 열 때 끝으로 넘긴다 */
 const ChatPanelList = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
  */ function ChatPanelList({ className, children, ...props }, ref) {
   return h(H.List, { ...props, ref, className: cx(className) }, children);
 });
 ChatPanelList.displayName = "ChatPanel.List";
 
-/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {{ open(...args: unknown[]): unknown; close(...args: unknown[]): unknown; toggle(...args: unknown[]): unknown }} Api */
-
 // 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const ChatPanel = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(hidden)·제어 값(없음)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<Api> & { hidden?: boolean }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { hidden?: boolean }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
-  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+  return h(H, props);
 }, {
   // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
   displayName: "ChatPanel",
@@ -134,6 +133,6 @@ export const ChatPanel = Object.assign(/**
   Input: ChatPanelInput,
   Composer: ChatPanelComposer,
   List: ChatPanelList,
-  useApi: /** @type {() => Api | null} */ (H.useApi),
+  useApi: H.useApi,
   Headless: H
 });

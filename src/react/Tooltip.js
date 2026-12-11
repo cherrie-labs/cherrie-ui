@@ -9,13 +9,14 @@ import { cx, icon } from "./shared.js";
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
 const describe = createDescribe({ "tooltip": classes });
-// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
-const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<"root" | "tip" | "trigger">} */ (spec), { decorate: describe, displayName: "Tooltip" });
+/** 명세의 타입: 명령형 API, 사건 표, 부위 표, 옵션 표, 제어 값 표 @typedef {import("../headless/core/spec-types.js").TooltipSpec} Spec */
+// 명세에 타입을 실어 넘긴다(타입 전용. 코어 모듈은 API·사건만 적고 부위·옵션·제어 값 표는 생성기가 실행 값에서 적는다). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "Tooltip" });
 
 /** 헤드리스 부위 root. 단추와 말풍선을 감싸는 기준 상자 */
 const TooltipAnchor = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["span"]>} ref
  */ function TooltipAnchor({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-tooltip-anchor", className) }, children);
 });
@@ -26,34 +27,32 @@ const TooltipTrigger = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref
  */ function TooltipTrigger({ className, children, ...props }, ref) {
-  return h(H.Trigger, { "type": "button", ...props, ref, className: cx(className) }, children);
+  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Trigger), { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 TooltipTrigger.displayName = "Tooltip.Trigger";
 
 /** 헤드리스 부위 tip. 놓인 쪽은 data-side(top·bottom)·data-align(start·center·end)이 정한다. 값은 공급자 prop side·align 으로 준다(헤드리스가 말풍선에 적고 디자인 CSS 가 읽는다) */
 const TooltipContent = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<HTMLElementTagNameMap["span"]>} ref
  */ function TooltipContent({ className, children, ...props }, ref) {
   return h(H.Tip, { ...props, ref, className: cx("cherrie-tooltip", className) }, children);
 });
 TooltipContent.displayName = "Tooltip.Content";
 
-/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {{  }} Api */
-
 // 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const Tooltip = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(side, align, describedby)·제어 값(없음)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<Api> & { side?: string; align?: string; describedby?: string }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { side?: "top" | "bottom"; align?: "center" | "start" | "end"; describedby?: string }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
-  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+  return h(H, props);
 }, {
   // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
   displayName: "Tooltip",
   Anchor: TooltipAnchor,
   Trigger: TooltipTrigger,
   Content: TooltipContent,
-  useApi: /** @type {() => Api | null} */ (H.useApi),
+  useApi: H.useApi,
   Headless: H
 });

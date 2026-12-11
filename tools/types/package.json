@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node check-package-types.mjs && node check-js.mjs && node check-dts.mjs && node check-decl.mjs && node check-any.mjs && node check-consumer.mjs"
+    "check": "node check-package-types.mjs && node check-js.mjs && node check-emits.mjs && node check-dts.mjs && node check-decl.mjs && node check-any.mjs && node check-consumer.mjs"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
