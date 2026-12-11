@@ -31,7 +31,7 @@ export const toggleButton = {
   controls: {
     pressed: {
       type: "boolean",
-      get: s => s.pressed,
+      get: (/** @type {ToggleState} */ s) => s.pressed,
       set: v => ({ type: "set", pressed: !!v }),
       normalize: v => !!v
     }

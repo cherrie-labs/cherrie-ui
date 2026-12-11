@@ -1,13 +1,16 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/otp-input.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import * as React from "react";
-import { otpInput as spec } from "../headless/core/index.js";
+import { otpInput as spec } from "../headless/core/otp-input.js";
 import { createComponent } from "../headless/react/index.js";
-import { describe, createDecorator } from "../design/decorate.js";
+import { createDescribe } from "../design/describe.js";
+import { classes } from "../design/classes/otp-input.js";
 import { cx, icon } from "./shared.js";
 
 const h = React.createElement;
-// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
-const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "OtpInput" });
+/** 이 부품의 클래스 표만 읽는 꾸미기 */
+const describe = createDescribe({ "otp-input": classes });
+// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<"root" | "cells" | "hidden" | "error" | "timer" | "resend" | "hint">} */ (spec), { decorate: describe, displayName: "OtpInput" });
 
 /** 헤드리스 부위 cells. 헤드리스가 만드는 칸 상자. 칸은 코어가 그린다 */
 const OtpInputCells = React.forwardRef(/**
@@ -90,21 +93,24 @@ const OtpInputHint = React.forwardRef(/**
 });
 OtpInputHint.displayName = "OtpInput.Hint";
 
-/**
- * 공급자. DOM 을 그리지 않는다. 옵션(length, name, cellLabel, value, invalid, disabled, readOnly, timer, hasTimer)·제어 값(value)·on<사건> 을 prop 으로 받는다
- * @param {import("../headless/react/index.js").ProviderProps} props
- */
-export function OtpInput(props) {
-  return h(H, props);
-}
+/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {{ getValue(...args: unknown[]): unknown; setError(...args: unknown[]): unknown; clearError(...args: unknown[]): unknown; reset(...args: unknown[]): unknown; focus(...args: unknown[]): unknown; startTimer(...args: unknown[]): unknown; refresh(...args: unknown[]): unknown; setValue(...args: unknown[]): unknown }} Api */
+
 // 만들어 넣는 부위(Cells, HiddenInput, Error)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
-Object.assign(OtpInput, {
+export const OtpInput = Object.assign(/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(length, name, cellLabel, value, invalid, disabled, readOnly, timer, hasTimer)·제어 값(value)·on<사건> 을 prop 으로 받는다
+ * @param {import("./types.js").ProviderProps<Api> & { length?: number; name?: string; cellLabel?: string; invalid?: string; disabled?: boolean; readOnly?: boolean; timer?: number; hasTimer?: boolean; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string) => void }} props
+ * @returns {React.ReactElement}
+ */ function Provider(props) {
+  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+}, {
+  // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
+  displayName: "OtpInput",
   Field: OtpInputField,
   Root: OtpInputRoot,
   ResendRow: OtpInputResendRow,
   Timer: OtpInputTimer,
   Resend: OtpInputResend,
   Hint: OtpInputHint,
-  useApi: H.useApi,
+  useApi: /** @type {() => Api | null} */ (H.useApi),
   Headless: H
 });

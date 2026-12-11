@@ -21,10 +21,8 @@ import { listenRequests } from "../dom/request.js";
 /** @typedef {import("../core/contract").Ref} Ref */
 /** @typedef {import("../core/contract").EventInfo} EventInfo */
 
-/**
- * @typedef {{ component: string, part: string, element: Element }} DecorateArgs
- * @typedef {(args: DecorateArgs) => void} Decorator
- */
+/** @typedef {import("./types.js").DecorateArgs} DecorateArgs */
+/** @typedef {import("./types.js").Decorator} Decorator */
 
 /**
  * @typedef {{
@@ -50,8 +48,9 @@ import { listenRequests } from "../dom/request.js";
 
 /**
  * @param {ComponentSpec[]} specs
- * @param {{ decorate?: Decorator, document?: Document, root?: Element, shared?: <T>(key: string, make: () => T) => T }} [opts]
+ * @param {import("./types.js").StartOptions} [opts]
  *   root: 이 요소 안만 찾고 지켜본다(없으면 문서 전체). shared: 바깥이 나눠 주는 공유 저장소(없으면 새로 만든다)
+ * @returns {import("./types.js").Connection}
  */
 export function start(specs, opts = {}) {
   const doc = opts.document || document;
@@ -614,7 +613,7 @@ export function start(specs, opts = {}) {
     /** @param {string | Element} idOrEl */
     get(idOrEl) {
       const inst = instanceOf(idOrEl);
-      return inst ? inst.machine.api : null;
+      return inst ? /** @type {import("./types.js").ComponentApi} */ (inst.machine.api) : null;
     },
     /**
      * 그 뿌리(또는 그 안의 원본 요소)의 부품이 문서를 다시 읽는다. 속성이 아니라 속성값(option.selected = true)을 바꾸고

@@ -1,6 +1,6 @@
 // JSDoc 에서 선언을 뽑는다(tsconfig.decl.json). check-dts.mjs 와 check-decl.mjs 가 함께 쓴다.
 // 구현 옆에 손 d.ts(index.d.ts ↔ index.js)가 있으면 tsc 가 JS 대신 d.ts 를 읽으므로, src 를 .build/impl 로 옮기며 그 d.ts 를 뺀다.
-// 짝 없는 d.ts(contract.d.ts)는 옮기고, 선언 출력(.build/decl)에도 같은 자리로 둔다.
+// 짝 없는 d.ts(contract.d.ts, types.d.ts)는 옮기고, 선언 출력(.build/decl)의 같은 자리에는 저장소의 그 파일을 다시 내보내는 한 줄을 둔다.
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
@@ -37,11 +37,14 @@ export function emitDeclarations() {
   const program = ts.createProgram({ rootNames: cfg.fileNames, options: cfg.options });
   const res = program.emit();
   if (res.emitSkipped) throw new Error("선언을 뽑지 못했다");
+  // 짝 없는 d.ts(contract.d.ts, types.d.ts)는 사본을 두지 않고 저장소의 그 파일을 다시 내보낸다.
+  // 사본을 두면 손 d.ts 가 읽는 타입과 생성 선언이 읽는 타입이 서로 다른 선언이 되어, 제네릭 타입(HeadlessComponent<Part>)을 견줄 때 같은 글자인데도 다르다고 나온다
   for (const f of program.getSourceFiles()) {
     if (path.resolve(f.fileName).startsWith(IMPL) && f.fileName.endsWith(".d.ts")) {
-      const to = path.join(DECL, path.relative(IMPL, f.fileName));
+      const rel = path.relative(IMPL, f.fileName);
+      const to = path.join(DECL, rel);
       fs.mkdirSync(path.dirname(to), { recursive: true });
-      fs.copyFileSync(f.fileName, to);
+      fs.writeFileSync(to, `export * from ${JSON.stringify(path.join(ROOT, rel).replace(/\.d\.ts$/, ".js"))};\n`);
     }
   }
   return { program };

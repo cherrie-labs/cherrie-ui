@@ -124,9 +124,15 @@ def provider(head):
     return (split_props(braces(rest, brace)) if brace >= 0 else []), api
 
 
+def dts_text():
+    """공개 선언 전부. 선언은 부품마다 한 파일(src/react/<부품>.d.ts)이고 index.d.ts 가 다시 내보낸다. 내보낸 순서로 이어 붙인다"""
+    names = re.findall(r'^export \{ (\w+) \} from "\./\1\.js";$', DTS.read_text(), re.M)
+    return "\n".join((DTS.parent / f"{n}.d.ts").read_text() for n in names)
+
+
 def declarations(text=None):
     """index.d.ts 의 부품 선언 → {이름: {static, tag, props, parts:[(이름, tag, props, 자식 없음)], provider}}"""
-    text = DTS.read_text() if text is None else text
+    text = dts_text() if text is None else text
     out = {}
     for name, body in DECL.findall(text):
         static = body.lstrip().startswith("StaticPart<")

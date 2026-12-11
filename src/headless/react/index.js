@@ -80,10 +80,11 @@ const camel = (/** @type {string} */ k) => (k.startsWith("--") ? k : k.replace(/
 /**
  * 속성 묶음의 attrs 를 React prop 으로. undefined 는 넣지 않는다(작성자 prop 을 그대로 둔다).
  * false·null 은 undefined 로 넣어 작성자 prop 을 지운다. true 는 aria·data 에서 ""(값 없는 속성), React 참·거짓 prop 에서 true 다.
- * @param {Record<string, any> | undefined} attrs
+ * @param {Record<string, unknown> | undefined} attrs
+ * @returns {Record<string, unknown>}
  */
 export function normalizeAttrs(attrs) {
-  /** @type {Record<string, any>} */
+  /** @type {Record<string, unknown>} */
   const out = {};
   Object.entries(attrs || {}).forEach(([k, v]) => {
     if (v === undefined) return;
@@ -261,9 +262,11 @@ function propSource(props) {
 /**
  * 부품 명세 하나로 React 컴포넌트를 만든다.
  * 돌려준 것은 공급자 컴포넌트이고, 부위마다 부위 이름을 낙타 대문자로 바꾼 부위 컴포넌트를 속성으로 단다(root → Root, sourceOption → SourceOption).
- * @param {ComponentSpec} spec
- * @param {{ decorate?: (args: { component: string, part: string, tag: string, attrs: Record<string, any> }) => ({ className?: string, html?: string, attrs?: Record<string, any> } | null | undefined), decorateElement?: (args: { component: string, part: string, element: Element }) => void, displayName?: string }} [opts]
+ * @template {string} [Part=string] 명세의 부위 이름(타입 전용)
+ * @param {import("../core/contract").ComponentSpec<Part>} spec
+ * @param {import("./types.js").CreateOptions} [opts]
  *   decorateElement: 중첩 부품(명세의 nested)이 만들어 넣는 요소에 디자인을 적는 바닐라 꼴 갈고리(디자인 묶음의 createDecorator())
+ * @returns {import("./types.js").HeadlessComponent<Part>}
  */
 export function createComponent(spec, opts = {}) {
   const Ctx = React.createContext(/** @type {any} */ (null));

@@ -27,7 +27,9 @@ const REACT = [
   { name: "react18", types: "@types/react-18" },
   { name: "react19", types: "@types/react" }
 ];
-const SOURCES = ["headless.ts", "react.tsx", "side.ts"];
+const SOURCES = ["headless.ts", "react.tsx", "docs.tsx", "side.ts"];
+/** 꾸러미가 내보내는 부품 전부를 가져오는 소스(시험 자리에서 만든다). 부품 문서마다 있는 import { <부품> } from "cherrie/react" 를 한 번에 본다 */
+const ALL = "all.ts";
 
 const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : null;
 const gaps = JSON.parse(fs.readFileSync(path.join(HERE, "consumer-gaps.json"), "utf8")).gaps;
@@ -41,6 +43,12 @@ function setup() {
   fs.rmSync(path.dirname(tgz), { recursive: true, force: true });
   fs.writeFileSync(path.join(dir, "package.json"), JSON.stringify({ name: "cherrie-consumer", private: true, type: "module" }, null, 2));
   for (const f of [...SOURCES, "App.vue"]) fs.copyFileSync(path.join(HERE, "consumer", f), path.join(dir, f));
+  // 부품 이름은 꾸러미의 부품별 선언 파일에서 읽는다(index.d.ts 가 하나라도 빠뜨리면 여기서 걸린다)
+  const names = fs.readdirSync(path.join(dir, "node_modules/cherrie/dist/react")).filter((f) => /^[A-Z]\w*\.d\.ts$/.test(f)).map((f) => f.replace(/\.d\.ts$/, "")).sort();
+  if (names.length < 90) throw new Error(`꾸러미의 React 부품 선언이 ${names.length}개뿐이다`);
+  fs.writeFileSync(path.join(dir, ALL), `import { ${names.join(", ")} } from "cherrie/react";\nimport type { ApiOf } from "cherrie/react";\n`
+    + `export const all = { ${names.join(", ")} };\n`
+    + names.map((n) => `export type ${n}Api = ApiOf<typeof ${n}>;`).join("\n") + "\n");
   return dir;
 }
 
@@ -85,7 +93,7 @@ for (const t of TS) {
         ...(t.sideEffectFlag ? { noUncheckedSideEffectImports: true } : {}),
         paths: { react: [reactDir], "react/*": [`${reactDir}/*`] }
       };
-      const cfg = tsconfig(dir, name, options, SOURCES);
+      const cfg = tsconfig(dir, name, options, [...SOURCES, ALL]);
       cases.push({ name, run: () => run(path.join(HERE, "node_modules", t.pkg, "bin", "tsc"), ["-p", cfg, "--pretty", "false"], dir) });
     }
   }

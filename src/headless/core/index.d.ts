@@ -3,6 +3,8 @@
  * 계약 타입은 contract.d.ts 하나에 있고 여기서는 다시 내보내기만 한다.
  * 내보낸 이름·인자 수·반환이 index.js 와 맞는지는 tools/types/check-dts.mjs 가 구현에서 뽑은 선언과 기계로 대조한다.
  * index.js 에 내보내기를 더하면 여기에도 한 줄을 더한다.
+ * 명세마다 부위 이름을 ComponentSpec<"root" | …> 로 적는다. 구현의 부위 이름과 맞는지도 check-dts.mjs 가 본다
+ * (어긋나면 고칠 줄을 알려 준다). React 연결 층이 이 이름으로 부위 컴포넌트의 타입을 만든다.
  */
 import type {
   AttrValue, ComponentSpec, ControlSpec, Effect, EventName, Handler, Machine, MachineEvent, PropBundle, Ref, VNode
@@ -24,69 +26,69 @@ export interface MachineDef<S> {
   after?: (prev: S, next: S, send: (e: MachineEvent) => void) => void;
 }
 
-export declare const dialog: ComponentSpec;
-export declare const drawer: ComponentSpec;
-export declare const menu: ComponentSpec;
-export declare const combobox: ComponentSpec;
-export declare const multiSelect: ComponentSpec;
-export declare const select: ComponentSpec;
-export declare const contextMenu: ComponentSpec;
-export declare const list: ComponentSpec;
-export declare const rowList: ComponentSpec;
-export declare const treeList: ComponentSpec;
-export declare const toggleButton: ComponentSpec;
-export declare const toggleGroup: ComponentSpec;
-export declare const segmented: ComponentSpec;
-export declare const toolbar: ComponentSpec;
-export declare const commandPalette: ComponentSpec;
-export declare const tabs: ComponentSpec;
-export declare const accordion: ComponentSpec;
-export declare const stepper: ComponentSpec;
-export declare const pagination: ComponentSpec;
-export declare const sidebar: ComponentSpec;
-export declare const mobileNav: ComponentSpec;
-export declare const mobileMenu: ComponentSpec;
-export declare const topNav: ComponentSpec;
-export declare const scrollArea: ComponentSpec;
-export declare const appShell: ComponentSpec;
-export declare const tableOfContents: ComponentSpec;
-export declare const frame: ComponentSpec;
-export declare const toc: ComponentSpec;
-export declare const timestamp: ComponentSpec;
-export declare const stat: ComponentSpec;
-export declare const metadataList: ComponentSpec;
-export declare const timer: ComponentSpec;
-export declare const codeBlock: ComponentSpec;
-export declare const chat: ComponentSpec;
-export declare const composer: ComponentSpec;
-export declare const chatPanel: ComponentSpec;
-export declare const chart: ComponentSpec;
-export declare const mermaid: ComponentSpec;
-export declare const overflow: ComponentSpec;
-export declare const datatable: ComponentSpec;
-export declare const calendar: ComponentSpec;
-export declare const dateInput: ComponentSpec;
-export declare const dateRangeInput: ComponentSpec;
-export declare const datetimeInput: ComponentSpec;
-export declare const timeInput: ComponentSpec;
-export declare const numberInput: ComponentSpec;
-export declare const otpInput: ComponentSpec;
-export declare const tagInput: ComponentSpec;
-export declare const slider: ComponentSpec;
-export declare const fieldValidate: ComponentSpec;
-export declare const formLayout: ComponentSpec;
-export declare const upload: ComponentSpec;
-export declare const popover: ComponentSpec;
-export declare const tooltip: ComponentSpec;
-export declare const hoverCard: ComponentSpec;
-export declare const banner: ComponentSpec;
-export declare const toast: ComponentSpec;
-export declare const inlineConfirm: ComponentSpec;
-export declare const copyButton: ComponentSpec;
-export declare const copy: ComponentSpec;
-export declare const bottomSheet: ComponentSpec;
-export declare const overflowList: ComponentSpec;
-export declare const filterBar: ComponentSpec;
+export declare const dialog: ComponentSpec<"root" | "opener" | "closer" | "panel" | "title" | "cancel" | "close" | "body" | "footer" | "head" | "back">;
+export declare const drawer: ComponentSpec<"root" | "opener" | "closer" | "panel" | "title" | "cancel" | "close" | "body" | "footer" | "head" | "back">;
+export declare const menu: ComponentSpec<"root" | "content" | "item">;
+export declare const combobox: ComponentSpec<"root" | "input" | "source" | "sourceOption" | "hidden" | "clear" | "toggle" | "listbox" | "live">;
+export declare const multiSelect: ComponentSpec<"root" | "input" | "source" | "sourceOption" | "tagList" | "clear" | "toggle" | "values" | "listbox" | "live">;
+export declare const select: ComponentSpec<"root" | "source" | "sourceOption" | "label" | "trigger" | "listbox" | "sheet">;
+export declare const contextMenu: ComponentSpec<"root" | "target" | "content" | "submenu" | "item">;
+export declare const list: ComponentSpec<"root" | "option">;
+export declare const rowList: ComponentSpec<"root" | "row" | "action">;
+export declare const treeList: ComponentSpec<"root" | "item" | "group">;
+export declare const toggleButton: ComponentSpec<"root">;
+export declare const toggleGroup: ComponentSpec<"root" | "item">;
+export declare const segmented: ComponentSpec<"root" | "thumb" | "item" | "input">;
+export declare const toolbar: ComponentSpec<"root" | "strip" | "group" | "sep" | "item" | "more">;
+export declare const commandPalette: ComponentSpec<"root" | "opener" | "closer" | "panel" | "input" | "list" | "crumb" | "empty" | "emptyTitle" | "emptyText" | "status">;
+export declare const tabs: ComponentSpec<"root" | "list" | "tab" | "panel" | "indicator">;
+export declare const accordion: ComponentSpec<"root" | "item" | "trigger">;
+export declare const stepper: ComponentSpec<"root" | "step" | "status">;
+export declare const pagination: ComponentSpec<"root">;
+export declare const sidebar: ComponentSpec<"root" | "item" | "toggle" | "sub">;
+export declare const mobileNav: ComponentSpec<"root" | "item" | "toggle" | "sub">;
+export declare const mobileMenu: ComponentSpec<"root" | "opener" | "closer" | "panel" | "title" | "cancel" | "close" | "body" | "footer" | "head" | "back" | "link">;
+export declare const topNav: ComponentSpec<"root" | "scroller">;
+export declare const scrollArea: ComponentSpec<"root">;
+export declare const appShell: ComponentSpec<"root" | "toggle" | "detail" | "detailTitle" | "detailClose" | "drawerLink">;
+export declare const tableOfContents: ComponentSpec<"root" | "title" | "list" | "toggle" | "link" | "target" | "scroller">;
+export declare const frame: ComponentSpec<"root" | "region" | "heading" | "current" | "opener" | "view" | "skip">;
+export declare const toc: ComponentSpec<"root" | "title" | "list" | "toggle" | "link" | "target" | "scroller">;
+export declare const timestamp: ComponentSpec<"root">;
+export declare const stat: ComponentSpec<"root">;
+export declare const metadataList: ComponentSpec<"root" | "copy" | "live">;
+export declare const timer: ComponentSpec<"root" | "display" | "action" | "when" | "live">;
+export declare const codeBlock: ComponentSpec<"root" | "code" | "copy" | "copy-label" | "status" | "expand" | "expand-label">;
+export declare const chat: ComponentSpec<"root" | "jump" | "retry" | "cite" | "copy" | "live">;
+export declare const composer: ComponentSpec<"root" | "input" | "send" | "stop">;
+export declare const chatPanel: ComponentSpec<"root" | "launcher" | "input" | "composer" | "list" | "close" | "suggest">;
+export declare const chart: ComponentSpec<"root" | "plot" | "legend-item">;
+export declare const mermaid: ComponentSpec<"root" | "tablist" | "tab" | "zoom-out" | "zoom-in" | "fit" | "zoom-label" | "viewport" | "source" | "copy" | "status">;
+export declare const overflow: ComponentSpec<"root">;
+export declare const datatable: ComponentSpec<"root" | "toolbar" | "bulk" | "search" | "filter" | "action" | "clear" | "count" | "head" | "sort" | "select-all" | "body" | "row" | "select" | "expand" | "clear-search" | "page" | "size" | "live">;
+export declare const calendar: ComponentSpec<"root">;
+export declare const dateInput: ComponentSpec<"root" | "label" | "box" | "input" | "clear" | "toggle" | "pop" | "hidden" | "error">;
+export declare const dateRangeInput: ComponentSpec<"root" | "label" | "help" | "box" | "start" | "sep" | "end" | "clear" | "toggle" | "pop" | "hiddenStart" | "hiddenEnd" | "live" | "error">;
+export declare const datetimeInput: ComponentSpec<"root" | "label" | "row" | "dateHost" | "timeHost" | "dateField" | "timeField" | "timeClear" | "help" | "tz" | "hidden" | "error">;
+export declare const timeInput: ComponentSpec<"root" | "label" | "box" | "input" | "toggle" | "pop" | "hidden" | "error">;
+export declare const numberInput: ComponentSpec<"root" | "input" | "minus" | "unit" | "plus" | "hidden" | "error">;
+export declare const otpInput: ComponentSpec<"root" | "cells" | "hidden" | "error" | "timer" | "resend" | "hint">;
+export declare const tagInput: ComponentSpec<"root" | "control" | "input" | "tags" | "source" | "sourceOption" | "values" | "error" | "listbox" | "live">;
+export declare const slider: ComponentSpec<"root" | "input" | "output">;
+export declare const fieldValidate: ComponentSpec<"root" | "control" | "error">;
+export declare const formLayout: ComponentSpec<"root" | "summary" | "title" | "list" | "control">;
+export declare const upload: ComponentSpec<"root" | "drop" | "input" | "list" | "row">;
+export declare const popover: ComponentSpec<"root" | "content" | "closer">;
+export declare const tooltip: ComponentSpec<"root" | "tip" | "trigger">;
+export declare const hoverCard: ComponentSpec<"root" | "card" | "trigger">;
+export declare const banner: ComponentSpec<"root" | "closer">;
+export declare const toast: ComponentSpec<"root" | "trigger" | "status" | "alert">;
+export declare const inlineConfirm: ComponentSpec<"root" | "start" | "box" | "confirm" | "cancel" | "error">;
+export declare const copyButton: ComponentSpec<"root" | "target" | "icon" | "bubble" | "live">;
+export declare const copy: ComponentSpec<"root" | "target" | "icon" | "bubble" | "live">;
+export declare const bottomSheet: ComponentSpec<"root" | "opener" | "closer" | "panel" | "title" | "cancel" | "close" | "body" | "footer" | "head" | "back" | "grabber">;
+export declare const overflowList: ComponentSpec<"root" | "track" | "item" | "more" | "panel" | "list" | "measure" | "gauge">;
+export declare const filterBar: ComponentSpec<"root" | "search" | "group" | "toggle" | "sheet" | "reset">;
 
 /** 바닐라 연결 층이 data-cherrie 값으로 찾는 명세 목록 */
 export declare const specs: ComponentSpec[];

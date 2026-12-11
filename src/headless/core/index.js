@@ -45,11 +45,6 @@ export { config } from "./config.js";
 export { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 
 /** 바닐라 연결 층이 data-cherrie 값으로 찾는 명세 목록 */
-export const specs = [dialog, drawer, menu, combobox];
-specs.push(tabs, accordion, stepper, pagination, sidebar, mobileNav, mobileMenu, topNav, scrollArea);
-specs.push(appShell, tableOfContents, frame);
-specs.push(multiSelect);
-specs.push(select);
 
 // 7단계 묶음 A(목록·선택) 중 켜기·묶음·막대
 import { toggleButton } from "./toggle-button.js";
@@ -57,42 +52,31 @@ import { toggleGroup } from "./toggle-group.js";
 import { segmented } from "./segmented.js";
 import { toolbar } from "./toolbar.js";
 export { toggleButton, toggleGroup, segmented, toolbar };
-specs.push(toggleButton, toggleGroup, segmented, toolbar);
 
 // 7단계 묶음 A 중 맞춤 메뉴·명령 팔레트
-specs.push(contextMenu);
 import { commandPalette } from "./command-palette.js";
 export { commandPalette };
-specs.push(commandPalette);
 
 // 7단계 묶음 A 중 목록·행 목록·나무 목록
-specs.push(list, rowList, treeList);
 // data 묶음(7단계)
-specs.push(timestamp, stat, metadataList, timer);
 // data 묶음(7단계): 그리기는 디자인 층에 두고 동작만 옮긴 부품
 import { codeBlock } from "./code-block.js";
 export { codeBlock };
-specs.push(codeBlock);
 // 대화 묶음(7단계): 대화 목록 따라가기·쓰고 보내는 칸·떠 있는 대화창
 import { chat } from "./chat.js";
 import { composer } from "./composer.js";
 import { chatPanel } from "./chat-panel.js";
 export { chat, composer, chatPanel };
-specs.push(chat, composer, chatPanel);
 import { chart } from "./chart.js";
 export { chart };
-specs.push(chart);
 import { mermaid } from "./mermaid.js";
 export { mermaid };
-specs.push(mermaid);
 // 넘침 표시(7단계 넘침 감시): 표 감싸개 등 스크롤 칸이 앞·뒤·아래로 더 있는지 알린다
 import { overflow } from "./overflow.js";
 export { overflow };
-specs.push(overflow);
 // 데이터 표(7단계): 정렬·검색·거르기·선택·펼침·쪽 상태. 행을 그리는 일은 그리기(바닐라 src/js/datatable-draw.js, React 는 앱)가 한다
 import { datatable } from "./datatable.js";
 export { datatable };
-specs.push(datatable);
 
 /* 입력 부품 묶음(0.2 7단계 input): 날짜·시간·입력. 공용 계산은 date.js(날짜·시각), field-error.js(오류 칸) */
 import { calendar } from "./calendar.js";
@@ -108,7 +92,6 @@ import { fieldValidate } from "./field-validate.js";
 import { formLayout } from "./form-layout.js";
 import { upload } from "./upload.js";
 export { calendar, dateInput, dateRangeInput, datetimeInput, timeInput, numberInput, otpInput, tagInput, slider, fieldValidate, formLayout, upload };
-specs.push(calendar, dateInput, dateRangeInput, datetimeInput, timeInput, numberInput, otpInput, tagInput, slider, fieldValidate, formLayout, upload);
 
 /* 7단계 묶음 B(float): 떠 있는 층·알림 */
 import { popover } from "./popover.js";
@@ -119,19 +102,28 @@ import { toast } from "./toast.js";
 import { inlineConfirm } from "./inline-confirm.js";
 import { copyButton } from "./copy-button.js";
 export { popover, tooltip, hoverCard, banner, toast, inlineConfirm, copyButton, copyButton as copy };
-specs.push(popover, tooltip, hoverCard, banner, toast, inlineConfirm, copyButton);
 
 /* 7단계 묶음 B(float): 하단 시트(Dialog 기계 위에 높이 단계와 끌기) */
 import { bottomSheet } from "./bottom-sheet.js";
 export { bottomSheet };
-specs.push(bottomSheet);
 
 /* 7단계 묶음 B(float): 넘침 목록(measure·observe 로 한 줄에 들어갈 개수를 정한다) */
 import { overflowList } from "./overflow-list.js";
 export { overflowList };
-specs.push(overflowList);
 
 /* 7단계 FilterBar: 좁은 폭에서 거르기 묶음을 바닥 시트로 접는 도구 줄 */
 import { filterBar } from "./filter-bar.js";
 export { filterBar };
-specs.push(filterBar);
+
+// 바닐라 연결 층이 data-cherrie 값으로 찾는 명세 목록. 한 배열 리터럴로 적는다: 최상위에서 push 하면 부작용이라,
+// 명세 하나만 가져온 앱의 묶음에도 이 모듈과 명세 전부가 남는다
+export const specs = [
+  dialog, drawer, menu, combobox, tabs, accordion, stepper, pagination,
+  sidebar, mobileNav, mobileMenu, topNav, scrollArea, appShell, tableOfContents, frame,
+  multiSelect, select, toggleButton, toggleGroup, segmented, toolbar, contextMenu, commandPalette,
+  list, rowList, treeList, timestamp, stat, metadataList, timer, codeBlock,
+  chat, composer, chatPanel, chart, mermaid, overflow, datatable, calendar,
+  dateInput, dateRangeInput, datetimeInput, timeInput, numberInput, otpInput, tagInput, slider,
+  fieldValidate, formLayout, upload, popover, tooltip, hoverCard, banner, toast,
+  inlineConfirm, copyButton, bottomSheet, overflowList, filterBar
+];

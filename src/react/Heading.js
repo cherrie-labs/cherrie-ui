@@ -1,13 +1,13 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/heading.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import * as React from "react";
-import { cx } from "./shared.js";
+import { cx, forwardPart } from "./shared.js";
 
 const h = React.createElement;
 
 /** Heading 자신(h2). 글자 크기는 size, 문서 개요 단계는 as("h1" …)로 정한다 */
-const HeadingRoot = React.forwardRef(/**
+const HeadingRoot = forwardPart(/**
  * @param {import("./shared.js").PartProps & { size?: "1" | 1 | "2" | 2 | "3" | 3 | "4" | 4 | "display" | "display-lg" }} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function HeadingRoot({ as, className, children, size, ...props }, ref) {
   const tag = as || "h2";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-heading", {"1":"cherrie-heading--1","2":"cherrie-heading--2","3":"cherrie-heading--3","4":"cherrie-heading--4","display":"cherrie-heading--display","display-lg":"cherrie-heading--display-lg"}[/** @type {NonNullable<typeof size>} */ (size)], className) }, children);
@@ -15,9 +15,9 @@ const HeadingRoot = React.forwardRef(/**
 HeadingRoot.displayName = "Heading";
 
 /** 부위(p) */
-const HeadingEyebrow = React.forwardRef(/**
+const HeadingEyebrow = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function HeadingEyebrow({ as, className, children, ...props }, ref) {
   const tag = as || "p";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-heading__eyebrow", className) }, children);
@@ -25,9 +25,9 @@ const HeadingEyebrow = React.forwardRef(/**
 HeadingEyebrow.displayName = "Heading.Eyebrow";
 
 /** 부위(p) */
-const HeadingDescription = React.forwardRef(/**
+const HeadingDescription = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function HeadingDescription({ as, className, children, ...props }, ref) {
   const tag = as || "p";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-heading__desc", className) }, children);
@@ -35,9 +35,9 @@ const HeadingDescription = React.forwardRef(/**
 HeadingDescription.displayName = "Heading.Description";
 
 /** 부위(div) */
-const HeadingGroup = React.forwardRef(/**
+const HeadingGroup = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function HeadingGroup({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-heading-group", className) }, children);
@@ -45,9 +45,9 @@ const HeadingGroup = React.forwardRef(/**
 HeadingGroup.displayName = "Heading.Group";
 
 /** 부위(div) */
-const HeadingRow = React.forwardRef(/**
+const HeadingRow = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function HeadingRow({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-heading-row", className) }, children);
@@ -55,9 +55,9 @@ const HeadingRow = React.forwardRef(/**
 HeadingRow.displayName = "Heading.Row";
 
 /** 부위(div) */
-const HeadingActions = React.forwardRef(/**
+const HeadingActions = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function HeadingActions({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-heading-row__actions", className) }, children);

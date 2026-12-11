@@ -1,13 +1,13 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/text-field.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import * as React from "react";
-import { cx } from "./shared.js";
+import { cx, forwardPart } from "./shared.js";
 
 const h = React.createElement;
 
 /** TextField 자신(input). 크기 변형 prop size 가 input 의 네이티브 size(글자 수)를 대신한다(타입에서 네이티브 size 를 뺀다). 여러 줄은 as="textarea". 검사는 폼의 data-cherrie="field-validate"(field.js)가 따로 한다 */
-const TextFieldRoot = React.forwardRef(/**
+const TextFieldRoot = forwardPart(/**
  * @param {import("./shared.js").PartProps & { size?: "sm" | "lg" }} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TextFieldRoot({ as, className, children, size, ...props }, ref) {
   const tag = as || "input";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-input", {"sm":"cherrie-input--sm","lg":"cherrie-input--lg"}[/** @type {NonNullable<typeof size>} */ (size)], className) });
@@ -15,9 +15,9 @@ const TextFieldRoot = React.forwardRef(/**
 TextFieldRoot.displayName = "TextField";
 
 /** 부위(div) */
-const TextFieldField = React.forwardRef(/**
+const TextFieldField = forwardPart(/**
  * @param {import("./shared.js").PartProps & { measure?: "short" | "medium" }} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TextFieldField({ as, className, children, measure, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-field", {"short":"cherrie-field--short","medium":"cherrie-field--medium"}[/** @type {NonNullable<typeof measure>} */ (measure)], className) }, children);
@@ -25,9 +25,9 @@ const TextFieldField = React.forwardRef(/**
 TextFieldField.displayName = "TextField.Field";
 
 /** 부위(label) */
-const TextFieldLabel = React.forwardRef(/**
+const TextFieldLabel = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TextFieldLabel({ as, className, children, ...props }, ref) {
   const tag = as || "label";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-field__label", className) }, children);
@@ -35,9 +35,9 @@ const TextFieldLabel = React.forwardRef(/**
 TextFieldLabel.displayName = "TextField.Label";
 
 /** 부위(span) */
-const TextFieldOptional = React.forwardRef(/**
+const TextFieldOptional = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TextFieldOptional({ as, className, children, ...props }, ref) {
   const tag = as || "span";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-field__opt", className) }, children);
@@ -45,9 +45,9 @@ const TextFieldOptional = React.forwardRef(/**
 TextFieldOptional.displayName = "TextField.Optional";
 
 /** 부위(div) */
-const TextFieldHelp = React.forwardRef(/**
+const TextFieldHelp = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TextFieldHelp({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-field__help", className) }, children);
@@ -55,9 +55,9 @@ const TextFieldHelp = React.forwardRef(/**
 TextFieldHelp.displayName = "TextField.Help";
 
 /** 부위(div) */
-const TextFieldError = React.forwardRef(/**
+const TextFieldError = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TextFieldError({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-field__error", className) }, children);
@@ -65,9 +65,9 @@ const TextFieldError = React.forwardRef(/**
 TextFieldError.displayName = "TextField.Error";
 
 /** 부위(div) */
-const TextFieldCount = React.forwardRef(/**
+const TextFieldCount = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TextFieldCount({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-field__count", className) }, children);
@@ -75,9 +75,9 @@ const TextFieldCount = React.forwardRef(/**
 TextFieldCount.displayName = "TextField.Count";
 
 /** 부위(div) */
-const TextFieldWrap = React.forwardRef(/**
+const TextFieldWrap = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TextFieldWrap({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-input-wrap", className) }, children);
@@ -85,9 +85,9 @@ const TextFieldWrap = React.forwardRef(/**
 TextFieldWrap.displayName = "TextField.Wrap";
 
 /** 부위(span) */
-const TextFieldWrapEnd = React.forwardRef(/**
+const TextFieldWrapEnd = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TextFieldWrapEnd({ as, className, children, ...props }, ref) {
   const tag = as || "span";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-input-wrap__end", className) }, children);

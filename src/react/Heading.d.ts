@@ -1,0 +1,11 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/heading.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import type * as React from "react";
+import type { StaticPart } from "./types.js";
+
+export declare const Heading: StaticPart<"h2", { size?: "1" | 1 | "2" | 2 | "3" | 3 | "4" | 4 | "display" | "display-lg" }> & {
+  Eyebrow: StaticPart<"p", {  }>;
+  Description: StaticPart<"p", {  }>;
+  Group: StaticPart<"div", {  }>;
+  Row: StaticPart<"div", {  }>;
+  Actions: StaticPart<"div", {  }>;
+};

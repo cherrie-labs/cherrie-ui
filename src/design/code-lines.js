@@ -3,7 +3,7 @@
    React 시험(tools/react/test-react.mjs 의 CodeBlock 장면: 미리보기 ↔ React 쪽 캡처·관찰 견주기)이 본다.
    칠하기는 hljs(highlight.js 꼴의 { getLanguage, highlight })를 받을 때만 한다. 없으면 글자만 이스케이프한다. */
 
-import { classOf } from "./decorate.js";
+import { classes } from "./classes/code-block.js";
 
 /** @type {Record<string, string>} */
 const NAMES = {
@@ -109,7 +109,8 @@ export function codeLines({ source, lang = "", diff = false, diffLang = "", high
       return r.slice(1);
     }).join("\n");
   }
-  const signClass = classOf("code-block", "sign");
+  // 대응표 전체(partmap.js)가 아니라 CodeBlock 의 클래스 표만 읽는다(codeLines 만 쓰는 앱의 묶음에 다른 부품의 표가 딸려 오지 않는다)
+  const signClass = (classes.sign && classes.sign.class) || null;
   const lines = splitHtml(paint(text, paintLang, hljs)).map((html, i) => {
     if (!isDiff) return { html, hl: !!hl[i + 1] };
     const d = signs[i] || { kind: "ctx", sign: " " };

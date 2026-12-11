@@ -1,7 +1,7 @@
 // 공개 타입의 any 누출 검사. npm pack 결과를 소비자 자리에 풀고, 값 진입점(cherrie/headless, cherrie/react)을 가져오는
 // 프로그램을 엄격 옵션으로 만든다. 그 프로그램이 읽은 cherrie 의 d.ts(= 소비자에게 닿는 선언)에서 any 를 센다.
 //
-//   node tools/types/check-any.mjs            기준(any-baseline.json)에 없는 새 any 가 있거나 기준의 any 가 사라졌으면 실패
+//   node tools/types/check-any.mjs            공개 d.ts 에 any 가 하나라도 있으면 실패(기준 any-baseline.json 은 0.2.0 부터 비어 있어야 한다)
 //   node tools/types/check-any.mjs --update   사라진 자리를 기준에서 뺀다(더하지는 않는다)
 //
 // 센다
@@ -9,6 +9,7 @@
 // - 해석 실패: d.ts 의 가져오기·타입 이름을 못 찾은 것. 소비자는 그 자리를 any 로 받는다. 프로그램 오류로 잡아 바로 실패한다
 // React·Vue 가 스스로 쓴 any(ReactElement<any> 기본값 등)는 cherrie 가 고칠 수 없으니 세지 않는다.
 // JS 에서 뽑은 선언의 암시 any 는 이 검사가 아니라 check-js.mjs(TS7006 등)가 센다. 공개 진입점은 JS 가 아니라 d.ts 를 싣는다.
+import { pathToFileURL } from "node:url";
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
@@ -75,13 +76,18 @@ export function collect() {
   return { found, diags };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { found, diags } = collect();
   if (diags.length) {
     for (const d of diags) console.error(`실패(해석 실패 포함): ${d}`);
     process.exit(1);
   }
   const base = JSON.parse(fs.readFileSync(BASELINE, "utf8"));
+  // 공개 범위(cherrie/headless, cherrie/react 가 싣는 d.ts)의 any 는 0 으로 고정이다. 기준에 자리를 적어 any 를 들일 수 없다
+  if (base.paths.length && !process.argv.includes("--update")) {
+    console.error(`실패: any-baseline.json 에 자리가 ${base.paths.length}개 있다. 공개 타입의 any 는 0 이어야 한다(기준은 비워 둔다)`);
+    process.exit(1);
+  }
   const known = new Set(base.paths);
   const added = [...found.keys()].filter((p) => !known.has(p)).sort();
   const gone = base.paths.filter((p) => !found.has(p));

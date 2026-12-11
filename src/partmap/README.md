@@ -50,7 +50,8 @@
 ## 고친 뒤
 
 ```sh
-node scripts/gen/build.mjs          # src/design/partmap.js·icons.js, src/react/*, src/vue/* 를 다시 쓴다
+node scripts/gen/build.mjs          # src/design/partmap.js·icons.js·classes/*, src/react/*(부품마다 .js 와 .d.ts), src/vue/* 를 다시 쓴다
+node scripts/build_packages.mjs     # npm 패키지가 싣는 dist/headless·dist/react·dist/design 을 다시 쓴다
 node tools/headless/test-partmap.mjs
 ```
 
