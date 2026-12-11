@@ -30,9 +30,9 @@
 ## 행동
 
 - 트리거는 `data-cherrie="popover"`와 `aria-controls`. 스크립트가 트리거에 `popovertarget`을, 상자에 `role="dialog"`를 단다. 열고 닫기는 브라우저가 한다.
-- 키보드(Enter·Space)로 열면 상자 안 첫 조작 요소로, 포인터나 `Cherrie.popover.open`으로 열면 상자 자체(`tabindex=-1`, 윤곽 없음)로 포커스가 간다. 그래서 포인터로 연 목록의 첫 행에 초점 링이 서지 않고, Tab 한 번이면 첫 요소로 간다. 닫으면 트리거로 돌아온다. Esc·바깥 누르기는 브라우저(light dismiss)가, `data-cherrie-close`는 스크립트가 닫는다.
+- 키보드(Enter·Space)로 열면 상자 안 첫 조작 요소로, 포인터나 `Cherrie.get(트리거).open()`으로 열면 상자 자체(`tabindex=-1`, 윤곽 없음)로 포커스가 간다. 그래서 포인터로 연 목록의 첫 행에 초점 링이 서지 않고, Tab 한 번이면 첫 요소로 간다. 닫으면 트리거로 돌아온다. Esc·바깥 누르기는 브라우저(light dismiss)가, `data-cherrie-close`는 스크립트가 닫는다.
 - 포커스를 가두지 않는다. 뒤 화면은 그대로 쓸 수 있다.
-- 명령형: `Cherrie.popover.open(트리거)`, `Cherrie.popover.close(트리거)`.
+- 명령형: `Cherrie.get(트리거).open()`, `Cherrie.get(트리거).close()`. 뿌리는 `data-cherrie="popover"`를 단 트리거다.
 
 ## 움직임
 

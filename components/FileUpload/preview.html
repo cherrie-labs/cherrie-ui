@@ -63,7 +63,7 @@
       const t = setInterval(() => {
         if (!row.isConnected) { clearInterval(t); return; }
         f = Math.min(1, f + 0.06 + Math.random() * 0.1);
-        Cherrie.upload.progress(row, f);
+        Cherrie.get("pv-up").progress(row, f);
         if (f >= 1) clearInterval(t);
       }, 350);
     });

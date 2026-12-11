@@ -83,9 +83,9 @@ SystemApp.boot((data, view) => {
     + `<p class="cherrie-page-header__meta">원천 ${code("themes/themes.json")} · 불러올 파일 ${code("themes/<id>.css")}</p></header>`;
 
   const samples = list.filter(t => t.id !== "base").length;
-  const pick = `<div class="app-theme-pick"><div class="cherrie-segmented cherrie-segmented--block" data-cherrie="segmented" role="radiogroup" aria-label="견본 테마"><span class="cherrie-segmented__thumb" aria-hidden="true"></span>`
+  const pick = `<div class="app-theme-pick"><div class="cherrie-segmented cherrie-segmented--block" data-cherrie="segmented" role="radiogroup" aria-label="견본 테마"><span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>`
     + list.map(t => `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="sample-theme-pick" value="${esc(t.id)}"${t.id === current ? " checked" : ""}><span>${esc(t.name)}</span></label>`).join("") + `</div></div>`;
-  const widthSwitch = `<div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="견본 화면 폭"><span class="cherrie-segmented__thumb" aria-hidden="true"></span>`
+  const widthSwitch = `<div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="견본 화면 폭"><span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>`
     + [["wide", "넓은 화면"], ["narrow", "휴대폰"]].map(([v, l]) => `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="preview-width" value="${v}"><span>${l}</span></label>`).join("") + `</div>`;
 
   view.innerHTML = `${header}<div class="app-themes">`
@@ -184,7 +184,7 @@ SystemApp.boot((data, view) => {
   copyBtn.addEventListener("click", () => {
     const t = byId[current];
     if (!t.css) return;
-    Cherrie.copy.write(t.css).then(() => { flash("복사했습니다", `${t.file}를 복사했습니다.`); }, () => {
+    navigator.clipboard.writeText(t.css).then(() => { flash("복사했습니다", `${t.file}를 복사했습니다.`); }, () => {
       const box = view.querySelector("#theme-css");
       const more = box && box.querySelector('.cherrie-code-block__more button[aria-expanded="false"]');
       if (more) more.click();

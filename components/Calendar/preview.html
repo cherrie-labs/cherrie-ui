@@ -30,13 +30,13 @@
   <div class="pv-row">
     <div class="pv-set" data-example="예약일 고르기">
       <div class="pv-cap">눌러 보기 — 예약일 고르기 (주말은 쉬고, 오늘부터 고를 수 있음)</div>
-      <div class="pv-card"><div id="cal-book" data-cherrie="calendar" data-disable-weekends data-week-start="1"></div></div>
+      <div class="pv-card"><div class="cherrie-calendar" id="cal-book" data-cherrie="calendar" data-disable-weekends data-week-start="1"></div></div>
       <p class="pv-out" id="out-book" role="status">고른 날: <strong>아직 없음</strong></p>
     </div>
 
     <div class="pv-set" data-example="기간 고르기">
       <div class="pv-cap">눌러 보기 — 기간 고르기 (시작을 누르고 마우스를 옮기면 범위가 미리 보임)</div>
-      <div class="pv-card"><div id="cal-range" data-cherrie="calendar" data-mode="range" data-start="2026-10-12" data-end="2026-10-20"></div></div>
+      <div class="pv-card"><div class="cherrie-calendar" id="cal-range" data-cherrie="calendar" data-mode="range" data-start="2026-10-12" data-end="2026-10-20"></div></div>
       <p class="pv-out" id="out-range" role="status">기간: <strong>2026-10-12 ~ 2026-10-20</strong></p>
     </div>
   </div>
@@ -44,32 +44,37 @@
   <div class="pv-row">
     <div class="pv-set" data-example="선택된 날과 오늘 표시">
       <div class="pv-cap">선택된 날과 오늘 표시</div>
-      <div class="pv-card"><div data-cherrie="calendar" data-value="2026-10-17"></div></div>
+      <div class="pv-card"><div class="cherrie-calendar" data-cherrie="calendar" data-value="2026-10-17"></div></div>
     </div>
     <div class="pv-set" data-example="고를 수 있는 범위">
       <div class="pv-cap">고를 수 있는 범위 2026-10-08 ~ 10-28</div>
-      <div class="pv-card"><div data-cherrie="calendar" data-value="2026-10-15" data-min="2026-10-08" data-max="2026-10-28"></div></div>
+      <div class="pv-card"><div class="cherrie-calendar" data-cherrie="calendar" data-value="2026-10-15" data-min="2026-10-08" data-max="2026-10-28"></div></div>
     </div>
     <div class="pv-set" data-example="꺼짐">
       <div class="pv-cap">꺼짐</div>
-      <div class="pv-card"><div data-cherrie="calendar" data-value="2026-10-17" aria-disabled="true"></div></div>
+      <div class="pv-card"><div class="cherrie-calendar" data-cherrie="calendar" data-value="2026-10-17" aria-disabled="true"></div></div>
     </div>
   </div>
 
   <div class="pv-set" data-example="두 달 나란히">
     <div class="pv-cap">두 달 나란히 (기간 고르기의 팝오버가 쓰는 모양). 화면 폭 640px 미만에서는 위아래로 쌓인다</div>
-    <div class="pv-card"><div data-cherrie="calendar" data-mode="range" data-months="2" data-start="2026-10-27" data-end="2026-11-05"></div></div>
+    <div class="pv-card"><div class="cherrie-calendar" data-cherrie="calendar" data-mode="range" data-months="2" data-start="2026-10-27" data-end="2026-11-05"></div></div>
   </div>
 
 </div>
 <script>
   window.addEventListener("load", () => {
-    const iso = Cherrie.dateUtil.toISO;
-    const book = Cherrie.calendar.get("cal-book");
-    book.setOptions({ min: iso(Cherrie.dateUtil.today()) });
+    const p2 = n => String(n).padStart(2, "0");
+    const iso = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+    const now = Cherrie.now();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const parseISO = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+    const fullName = d => new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "long" }).format(d);
+    const book = Cherrie.get("cal-book");
+    book.setOptions({ min: iso(today) });
     document.getElementById("cal-book").addEventListener("cherrie-calendar:change", e => {
-      const d = Cherrie.dateUtil.parseISO(e.detail.value);
-      document.querySelector("#out-book strong").textContent = Cherrie.dateUtil.fullName(d);
+      const d = parseISO(e.detail.value);
+      document.querySelector("#out-book strong").textContent = fullName(d);
     });
     document.getElementById("cal-range").addEventListener("cherrie-calendar:change", e => {
       const s = e.detail;

@@ -57,8 +57,8 @@
     </div>
   </div>
   <script data-example-script>
-  document.getElementById("pg-filter").addEventListener("click", () => Cherrie.pagination.set("pg-filtered", { total: 3 }));
-  document.getElementById("pg-reset").addEventListener("click", () => Cherrie.pagination.set("pg-filtered", { total: 12 }));
+  document.getElementById("pg-filter").addEventListener("click", () => Cherrie.get("pg-filtered").set({ total: 3 }));
+  document.getElementById("pg-reset").addEventListener("click", () => Cherrie.get("pg-filtered").set({ total: 12 }));
   </script>
   </div>
 </div>

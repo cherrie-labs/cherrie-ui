@@ -43,7 +43,7 @@
 ## 행동
 
 - 이벤트(`bubbles`): `cherrie-timer:start` · `pause` · `reset` · `end`. `detail`은 `{state, elapsed, remaining}`(ms)이다. 다시 보내기 단추의 일은 소비자가 `click`에서 한다.
-- 명령형: `Cherrie.timer.start|pause|reset|toggle(idOrEl)`, `Cherrie.timer.state(idOrEl)`.
+- 명령형: `Cherrie.get(뿌리).start()`·`pause()`·`reset()`·`toggle()`, 상태는 `Cherrie.get(뿌리).state()`(`{ state, elapsed, remaining }`).
 - 끝나면 숨은 `role="status"`가 문구를 읽어 준다. 시간 측정은 `Date.now` 기준이라 탭이 가려져도 어긋나지 않는다.
 
 ## 움직임

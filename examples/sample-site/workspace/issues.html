@@ -43,12 +43,12 @@
 </div>
 
 <dialog class="cherrie-overlay cherrie-overlay--drawer" id="detail" data-cherrie="drawer" aria-labelledby="detail-title">
-  <section class="cherrie-drawer" style="--_w: 560px">
+  <section class="cherrie-drawer" data-cherrie-part="panel" style="--_w: 560px">
     <div class="cherrie-drawer__head">
       <h2 class="cherrie-drawer__title" id="detail-title">이슈</h2>
       <button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
-    <div class="cherrie-drawer__body" id="detail-body"></div>
+    <div class="cherrie-drawer__body" data-cherrie-part="body" id="detail-body"></div>
     <div class="cherrie-drawer__foot" id="detail-foot">
       <button type="button" class="cherrie-btn cherrie-btn--text app-btn-danger-text app-foot-start" id="delete-issue"><i class="cherrie-icon" data-icon="trash"></i>삭제</button>
       <button type="button" class="cherrie-btn cherrie-btn--secondary" id="copy-link"><i class="cherrie-icon" data-icon="link-simple"></i>주소 복사</button>
@@ -61,7 +61,7 @@
   <form class="cherrie-dialog cherrie-dialog--lg" id="new-form" data-cherrie="field-validate" novalidate>
     <div class="cherrie-dialog__head">
       <h2 class="cherrie-dialog__title" id="new-t">새 이슈</h2>
-      <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
+      <button type="button" class="cherrie-dialog__close" data-cherrie-part="close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
     <div class="cherrie-dialog__body">
       <div class="cherrie-form-layout">
@@ -73,11 +73,11 @@
         <div class="cherrie-form-layout__row">
           <div class="cherrie-field">
             <label class="cherrie-field__label" for="new-project">프로젝트</label>
-            <div class="cherrie-select-wrap"><select class="cherrie-select" id="new-project" required data-error="프로젝트를 골라 주세요."></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
+            <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="new-project" required data-error="프로젝트를 골라 주세요."></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
           </div>
           <div class="cherrie-field">
             <label class="cherrie-field__label" for="new-priority">우선순위</label>
-            <div class="cherrie-select-wrap"><select class="cherrie-select" id="new-priority"><option>긴급</option><option>높음</option><option selected>보통</option><option>낮음</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
+            <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="new-priority"><option>긴급</option><option>높음</option><option selected>보통</option><option>낮음</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
           </div>
         </div>
         <div class="cherrie-form-layout__row">
@@ -90,7 +90,7 @@
           </div>
           <div class="cherrie-field cherrie-date-input" data-cherrie="date-input" id="new-due-root" data-name="due" data-quick="today,tomorrow">
             <label class="cherrie-field__label" for="new-due">마감일 <span class="cherrie-field__opt">(선택)</span></label>
-            <input class="cherrie-input" id="new-due" placeholder="YYYY-MM-DD" aria-describedby="new-due-help">
+            <div class="cherrie-input-wrap cherrie-date-input__box" data-cherrie-part="box"><input class="cherrie-input" id="new-due" placeholder="YYYY-MM-DD" aria-describedby="new-due-help"></div>
             <div class="cherrie-field__help" id="new-due-help">오늘부터 고를 수 있습니다.</div>
           </div>
         </div>
@@ -117,11 +117,11 @@
 
 <div class="cherrie-menu cherrie-context-menu" id="issue-cm" role="menu" aria-label="이슈 동작" popover="manual">
   <div class="cherrie-context-menu__sub">
-    <button type="button" class="cherrie-menu__item" role="menuitem" aria-haspopup="menu" aria-controls="issue-cm-status"><i class="cherrie-icon" data-icon="check-circle"></i><span class="cherrie-menu__text">상태 바꾸기</span></button>
+    <button type="button" class="cherrie-menu__item" role="menuitem" aria-haspopup="menu" aria-controls="issue-cm-status"><i class="cherrie-icon" data-icon="check-circle"></i><span class="cherrie-menu__text">상태 바꾸기</span><i class="cherrie-icon cherrie-context-menu__next" data-icon="caret-right"></i></button>
     <div class="cherrie-menu cherrie-context-menu__submenu" id="issue-cm-status" role="menu" aria-label="상태" hidden></div>
   </div>
   <div class="cherrie-context-menu__sub">
-    <button type="button" class="cherrie-menu__item" role="menuitem" aria-haspopup="menu" aria-controls="issue-cm-who"><i class="cherrie-icon" data-icon="user"></i><span class="cherrie-menu__text">담당자 지정</span></button>
+    <button type="button" class="cherrie-menu__item" role="menuitem" aria-haspopup="menu" aria-controls="issue-cm-who"><i class="cherrie-icon" data-icon="user"></i><span class="cherrie-menu__text">담당자 지정</span><i class="cherrie-icon cherrie-context-menu__next" data-icon="caret-right"></i></button>
     <div class="cherrie-menu cherrie-context-menu__submenu" id="issue-cm-who" role="menu" aria-label="담당자" hidden></div>
   </div>
   <hr class="cherrie-menu__sep" role="separator">
@@ -249,7 +249,7 @@ App.boot((data, view) => {
     meta: m.me ? "나" : ""
   })));
 
-  view.innerHTML = `<div class="cherrie-stack cherrie-stack--block">${heading()}<div class="cherrie-filter-bar app-issue-filters" data-cherrie="filter-bar" role="group" aria-label="이슈 찾기와 거르기"><div class="cherrie-input-wrap cherrie-filter-bar__search app-issue-search"><i class="cherrie-icon" data-icon="magnifying-glass"></i><input class="cherrie-input cherrie-input--sm" type="search" id="issue-q" placeholder="번호·제목으로 찾기" aria-label="이슈 검색"></div><div class="cherrie-tag-group cherrie-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet" id="status-tags">${C.STATUS_ORDER.map(st => `<button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="${statusFilter.includes(st)}" data-status="${st}">${st}</button>`).join("")}</div><div class="cherrie-filter-bar__group app-issue-filters__pick" role="group" aria-label="라벨" data-narrow="sheet"><div class="cherrie-multi-select" data-cherrie="multi-select" data-max-visible="2" id="f-label-root"><div class="cherrie-multi-select__control"><div class="cherrie-multi-select__tags"><input class="cherrie-multi-select__input" id="f-label" type="text" placeholder="모든 라벨" aria-label="라벨"></div></div><select class="cherrie-multi-select__source" hidden multiple>${msOptions(labelOpts, labelFilter)}</select></div></div><div class="cherrie-filter-bar__group app-issue-filters__pick" role="group" aria-label="담당자" data-narrow="sheet"><div class="cherrie-multi-select" data-cherrie="multi-select" data-max-visible="2" id="f-who-root"><div class="cherrie-multi-select__control"><div class="cherrie-multi-select__tags"><input class="cherrie-multi-select__input" id="f-who" type="text" placeholder="모든 담당자" aria-label="담당자"></div></div><select class="cherrie-multi-select__source" hidden multiple>${msOptions(whoOpts, whoFilter)}</select></div></div><div class="cherrie-filter-bar__group app-issue-view"><div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="보기" id="view-mode"><span class="cherrie-segmented__thumb" aria-hidden="true"></span><label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="view" value="list"${viewMode === "list" ? " checked" : ""}><i class="cherrie-icon" data-icon="list-bullets"></i><span>목록</span></label><label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="view" value="board"${viewMode === "board" ? " checked" : ""}><i class="cherrie-icon" data-icon="columns"></i><span>보드</span></label></div></div></div><div id="list-view"${viewMode === "list" ? "" : " hidden"}><div class="cherrie-datatable" id="issues" data-cherrie="datatable" data-size="20" data-row-open><div class="cherrie-datatable__head"><div class="cherrie-datatable__bulk" role="group" aria-label="고른 이슈 일괄 동작"><span class="cherrie-datatable__count"><span data-dt="count">0</span>건 고름</span><div class="cherrie-datatable__bulk-actions"><button type="button" class="cherrie-btn cherrie-btn--text" data-action="done">완료로 바꾸기</button><button type="button" class="cherrie-btn cherrie-btn--text" data-action="me">나에게 배정</button></div><button type="button" class="cherrie-btn cherrie-btn--text cherrie-datatable__bulk-end" data-dt="clear">고르기 해제</button></div></div><div class="cherrie-table-wrap cherrie-table-wrap--scroll" style="--_max: 64vh"><table class="cherrie-table"><caption class="cherrie-sr-only">이슈 목록</caption><thead><tr><th scope="col" class="cherrie-table__select">${check("이 쪽의 이슈 모두 고르기")}</th><th scope="col" data-col="no" data-type="number" aria-sort="descending" data-narrow="meta">번호</th><th scope="col" class="cherrie-table__primary" data-col="title" data-type="text" aria-sort="none" data-narrow="title">제목</th><th scope="col" data-col="status" data-type="text" aria-sort="none" data-narrow="end">상태</th><th scope="col" data-col="prio" data-type="number" aria-sort="none" data-narrow="meta">우선순위</th><th scope="col" data-col="who" data-type="text" aria-sort="none" data-narrow="meta">담당자</th><th scope="col" data-col="due" data-type="number" aria-sort="none" data-narrow="meta">마감일</th><th scope="col" data-col="labels" data-type="text" data-narrow="hide" data-collapse>라벨</th></tr></thead><tbody data-cherrie="context-menu" data-context-menu="issue-cm"></tbody></table></div><div class="cherrie-datatable__foot"><span class="cherrie-datatable__range" data-dt="range"></span><div class="cherrie-datatable__foot-end"><label class="cherrie-datatable__size">쪽당 <span class="cherrie-select-wrap"><select class="cherrie-select cherrie-select--sm" data-dt="size" aria-label="쪽당 개수"><option value="20" selected>20개</option><option value="50">50개</option><option value="100">100개</option></select><i class="cherrie-icon" data-icon="caret-down"></i></span></label><nav class="cherrie-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div><div class="cherrie-sr-only" role="status" aria-live="polite" data-dt="live"></div></div></div><div id="board-view"${viewMode === "board" ? "" : " hidden"}><div id="board-region" data-cherrie="context-menu" data-context-menu="issue-cm-b"><div class="cherrie-scroll-area cherrie-scroll-area--horizontal" data-cherrie="scroll-area" tabindex="0" aria-label="상태별 이슈 보드" style="--_max: none" id="board"></div></div></div></div>`;
+  view.innerHTML = `<div class="cherrie-stack cherrie-stack--block">${heading()}<div class="cherrie-filter-bar app-issue-filters" data-cherrie="filter-bar" role="group" aria-label="이슈 찾기와 거르기"><div class="cherrie-input-wrap cherrie-filter-bar__search app-issue-search"><i class="cherrie-icon" data-icon="magnifying-glass"></i><input class="cherrie-input cherrie-input--sm" type="search" id="issue-q" placeholder="번호·제목으로 찾기" aria-label="이슈 검색"></div><div class="cherrie-tag-group cherrie-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet" id="status-tags">${C.STATUS_ORDER.map(st => `<button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="${statusFilter.includes(st)}" data-status="${st}">${st}</button>`).join("")}</div><div class="cherrie-filter-bar__group app-issue-filters__pick" role="group" aria-label="라벨" data-narrow="sheet"><div class="cherrie-multi-select" data-cherrie="multi-select" data-max-visible="2" id="f-label-root"><div class="cherrie-multi-select__control"><div class="cherrie-multi-select__tags"><input class="cherrie-multi-select__input" id="f-label" type="text" placeholder="모든 라벨" aria-label="라벨"></div></div><select class="cherrie-multi-select__source" hidden multiple>${msOptions(labelOpts, labelFilter)}</select></div></div><div class="cherrie-filter-bar__group app-issue-filters__pick" role="group" aria-label="담당자" data-narrow="sheet"><div class="cherrie-multi-select" data-cherrie="multi-select" data-max-visible="2" id="f-who-root"><div class="cherrie-multi-select__control"><div class="cherrie-multi-select__tags"><input class="cherrie-multi-select__input" id="f-who" type="text" placeholder="모든 담당자" aria-label="담당자"></div></div><select class="cherrie-multi-select__source" hidden multiple>${msOptions(whoOpts, whoFilter)}</select></div></div><div class="cherrie-filter-bar__group app-issue-view"><div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="보기" id="view-mode"><span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span><label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="view" value="list"${viewMode === "list" ? " checked" : ""}><i class="cherrie-icon" data-icon="list-bullets"></i><span>목록</span></label><label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="view" value="board"${viewMode === "board" ? " checked" : ""}><i class="cherrie-icon" data-icon="columns"></i><span>보드</span></label></div></div></div><div id="list-view"${viewMode === "list" ? "" : " hidden"}><div class="cherrie-datatable" id="issues" data-cherrie="datatable" data-size="20" data-row-open><div class="cherrie-datatable__head"><div class="cherrie-datatable__bulk" data-cherrie-part="bulk" role="group" aria-label="고른 이슈 일괄 동작"><span class="cherrie-datatable__count"><span data-dt="count">0</span>건 고름</span><div class="cherrie-datatable__bulk-actions"><button type="button" class="cherrie-btn cherrie-btn--text" data-action="done">완료로 바꾸기</button><button type="button" class="cherrie-btn cherrie-btn--text" data-action="me">나에게 배정</button></div><button type="button" class="cherrie-btn cherrie-btn--text cherrie-datatable__bulk-end" data-dt="clear">고르기 해제</button></div></div><div class="cherrie-table-wrap cherrie-table-wrap--scroll" style="--_max: 64vh"><table class="cherrie-table"><caption class="cherrie-sr-only">이슈 목록</caption><thead><tr><th scope="col" class="cherrie-table__select">${check("이 쪽의 이슈 모두 고르기")}</th><th scope="col" data-col="no" data-type="number" aria-sort="descending" data-narrow="meta">번호</th><th scope="col" class="cherrie-table__primary" data-col="title" data-type="text" aria-sort="none" data-narrow="title">제목</th><th scope="col" data-col="status" data-type="text" aria-sort="none" data-narrow="end">상태</th><th scope="col" data-col="prio" data-type="number" aria-sort="none" data-narrow="meta">우선순위</th><th scope="col" data-col="who" data-type="text" aria-sort="none" data-narrow="meta">담당자</th><th scope="col" data-col="due" data-type="number" aria-sort="none" data-narrow="meta">마감일</th><th scope="col" data-col="labels" data-type="text" data-narrow="hide" data-collapse>라벨</th></tr></thead><tbody data-cherrie="context-menu" data-context-menu="issue-cm"></tbody></table></div><div class="cherrie-datatable__foot"><span class="cherrie-datatable__range" data-dt="range"></span><div class="cherrie-datatable__foot-end"><label class="cherrie-datatable__size">쪽당 <span class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select cherrie-select--sm" data-dt="size" aria-label="쪽당 개수"><option value="20" selected>20개</option><option value="50">50개</option><option value="100">100개</option></select><i class="cherrie-icon" data-icon="caret-down"></i></span></label><nav class="cherrie-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div><div class="cherrie-sr-only" role="status" aria-live="polite" data-dt="live"></div></div></div><div id="board-view"${viewMode === "board" ? "" : " hidden"}><div id="board-region" data-cherrie="context-menu" data-context-menu="issue-cm-b"><div class="cherrie-scroll-area cherrie-scroll-area--horizontal" data-cherrie="scroll-area" tabindex="0" aria-label="상태별 이슈 보드" style="--_max: none" id="board"></div></div></div></div>`;
 
   const table = document.getElementById("issues");
   const boardEl = document.getElementById("board");
@@ -281,8 +281,10 @@ App.boot((data, view) => {
     /* ?act=menu — 첫 행(보드면 첫 카드)에서 오른쪽 클릭 메뉴를 연 채로 본다 */
     if (App.params.get("act") === "menu") {
       const t = viewMode === "board" ? boardEl.querySelector("[data-context-target]") : table.querySelector("tr[data-context-target]");
-      const r = t.getBoundingClientRect(), region = viewMode === "board" ? document.getElementById("board-region") : table.querySelector("tbody");
-      Cherrie.contextMenu.open(region, r.left + 48, r.top + r.height / 2, t);
+      const r = t.getBoundingClientRect();
+      /* 메뉴 영역의 명령(open)은 대상 행을 모른다. 오른쪽 클릭과 같은 사건을 그 행에 보내 대상까지 넘긴다 */
+      Cherrie.sync(t); // 방금 그린 행·카드를 메뉴 영역이 대상으로 읽게 한다
+      t.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: r.left + 48, clientY: r.top + r.height / 2 }));
     }
   });
 
@@ -304,7 +306,7 @@ App.boot((data, view) => {
     document.getElementById("list-view").hidden = viewMode !== "list";
     document.getElementById("board-view").hidden = viewMode !== "board";
     setParam("view", viewMode === "board" ? "board" : "");
-    if (viewMode === "board") Cherrie.scrollArea.refresh(boardEl);
+    if (viewMode === "board") Cherrie.get(boardEl).refresh();
   });
   /* 검색 칸은 거르기 줄에 있다(목록·보드 둘 다 거른다). 글자를 칠 때마다 다시 그리지 않고 잠깐 멈추면 거른다 */
   let qTimer = 0;
@@ -334,7 +336,7 @@ App.boot((data, view) => {
     issues = issues.map(x => keys.includes(x.key) ? IssueDetail.next(x, data.NOW, me.id, change, text, change.status) : x);
     const clear = table.querySelector('[data-dt="clear"]'); if (clear) clear.click();
     refresh();
-    Cherrie.toast.show({ tone: "success", title: `${keys.length}건을 ${e.detail.action === "done" ? "완료로 바꿨습니다" : "나에게 배정했습니다"}`, action: { label: "되돌리기", onClick() { issues = before; refresh(); } } });
+    Cherrie.get("toast-region").show({ tone: "success", title: `${keys.length}건을 ${e.detail.action === "done" ? "완료로 바꿨습니다" : "나에게 배정했습니다"}`, action: { label: "되돌리기", onClick() { issues = before; refresh(); } } });
   });
 
   document.getElementById("copy-link").addEventListener("click", () => {
@@ -378,18 +380,18 @@ App.boot((data, view) => {
     /* 행·카드를 다시 그리면 연 요소가 사라져 포커스가 문서 처음으로 가므로 같은 이슈로 돌린다 */
     requestAnimationFrame(() => { const t = document.querySelector(`[data-context-target="${iss.key}"]:not([hidden])`); if (t && t.offsetParent) t.focus(); });
     if (detail.current() === iss.key && detail.isOpen()) detail.open(iss.key);
-    Cherrie.toast.show({ tone: "success", title: toast, action: { label: "되돌리기", onClick() { store.set(iss); if (detail.current() === iss.key && detail.isOpen()) detail.open(iss.key); } } });
+    Cherrie.get("toast-region").show({ tone: "success", title: toast, action: { label: "되돌리기", onClick() { store.set(iss); if (detail.current() === iss.key && detail.isOpen()) detail.open(iss.key); } } });
   }
   function copyText(text, done) {
     const ok = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text) : Promise.reject();
-    ok.then(() => { Cherrie.toast.show({ tone: "success", title: done }); },
-      () => { Cherrie.toast.show({ tone: "warning", title: "복사하지 못했습니다", text: `브라우저가 클립보드 쓰기를 막았습니다. ${text}` }); });
+    ok.then(() => { Cherrie.get("toast-region").show({ tone: "success", title: done }); },
+      () => { Cherrie.get("toast-region").show({ tone: "warning", title: "복사하지 못했습니다", text: `브라우저가 클립보드 쓰기를 막았습니다. ${text}` }); });
   }
   function deleteIssue(key) {
     const iss = byKey(key); if (!iss) return;
     if (detail.current() === key && detail.isOpen()) detail.close();
     store.remove(key);
-    Cherrie.toast.show({ tone: "success", title: `${key} 이슈를 지웠습니다`, action: { label: "되돌리기", onClick() { store.set(iss); } } });
+    Cherrie.get("toast-region").show({ tone: "success", title: `${key} 이슈를 지웠습니다`, action: { label: "되돌리기", onClick() { store.set(iss); } } });
   }
   document.getElementById("delete-issue").addEventListener("click", () => { deleteIssue(detail.current()); });
 
@@ -401,26 +403,26 @@ App.boot((data, view) => {
     form.reset();
     form.querySelectorAll("[aria-invalid]").forEach(x => { x.removeAttribute("aria-invalid"); });
     form.querySelectorAll(".cherrie-field__error").forEach(x => { x.hidden = true; });
-    Cherrie.dialog.open("new-issue");
+    Cherrie.get("new-issue").open();
     if (App.params.get("invalid")) {
       document.getElementById("new-due").value = data.helpers.dayOffset(-3);
-      Cherrie.dateInput.get("new-due-root").validate();
+      Cherrie.get("new-due-root").validate();
       form.requestSubmit();
     }
   }
   function wireNew() {
     document.querySelectorAll("[data-new]").forEach(b => { b.addEventListener("click", openNew); });
     document.getElementById("new-project").innerHTML = `<option value="">프로젝트를 고릅니다</option>${data.team.projects.map(p => `<option value="${p.id}"${p.id === projectId ? " selected" : ""}>${esc(p.name)}</option>`).join("")}`;
-    Cherrie.combobox.setOptions("new-assignee-root", data.members.map(m => ({
+    Cherrie.get("new-assignee-root").setOptions(data.members.map(m => ({
       value: m.id,
       label: m.name,
       meta: m.me ? "나" : m.role === "게스트" ? "게스트" : ""
     })));
-    Cherrie.multiSelect.setOptions("new-labels-root", C.LABELS.map(l => ({
+    Cherrie.get("new-labels-root").setOptions(C.LABELS.map(l => ({
       value: l,
       label: l
     })));
-    Cherrie.dateInput.get("new-due-root").setOptions({ min: today });
+    Cherrie.get("new-due-root").setOptions({ min: today });
     if (document.getElementById("new-form").dataset.wired) return;
     document.getElementById("new-form").dataset.wired = "1";
     document.getElementById("new-form").addEventListener("submit", e => {
@@ -430,14 +432,14 @@ App.boot((data, view) => {
       const iss = {
         key: `${data.team.prefix}-${num}`, num, team: data.team.id, project: document.getElementById("new-project").value,
         title: document.getElementById("new-title").value.trim(), area: "새 이슈", kind: "feature", status: "할 일",
-        priority: document.getElementById("new-priority").value, assignee: Cherrie.combobox.getValue("new-assignee-root") || null, reporter: me.id,
-        due: Cherrie.dateInput.get("new-due-root").getValue() || null, labels: Cherrie.multiSelect.getValue("new-labels-root"),
+        priority: document.getElementById("new-priority").value, assignee: Cherrie.get("new-assignee-root")?.getValue() || null, reporter: me.id,
+        due: Cherrie.get("new-due-root").getValue() || null, labels: Cherrie.get("new-labels-root")?.getValue(),
         desc: document.getElementById("new-desc").value.trim(), created: data.NOW, updated: data.NOW, subtasks: [], comments: [], events: [{ at: data.NOW, who: me.id, type: "created", text: "이슈를 만들었습니다", status: null }]
       };
-      Cherrie.dialog.close("new-issue");
-      if (!issues.length) { Cherrie.toast.show({ tone: "success", title: `${iss.key} 이슈를 만들었습니다`, text: "예시 화면의 빈 팀이라 목록에 넣지 않습니다." }); return; }
+      Cherrie.get("new-issue").close();
+      if (!issues.length) { Cherrie.get("toast-region").show({ tone: "success", title: `${iss.key} 이슈를 만들었습니다`, text: "예시 화면의 빈 팀이라 목록에 넣지 않습니다." }); return; }
       store.set(iss);
-      Cherrie.toast.show({ tone: "success", title: `${iss.key} 이슈를 만들었습니다`, action: { label: "되돌리기", onClick() { store.remove(iss.key); } } });
+      Cherrie.get("toast-region").show({ tone: "success", title: `${iss.key} 이슈를 만들었습니다`, action: { label: "되돌리기", onClick() { store.remove(iss.key); } } });
     });
   }
 }, { errorTitle: "이슈 목록을 불러오지 못했습니다" });

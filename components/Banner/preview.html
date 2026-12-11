@@ -72,7 +72,7 @@
   document.getElementById("pv-reset").addEventListener("click", () => {
     ["pv-b1", "pv-b2", "pv-b3"].forEach((id, i) => {
       const el = document.getElementById(id);
-      if (el.hidden) setTimeout(() => { Cherrie.banner.show(el); }, i * 40);
+      if (el.hidden) setTimeout(() => { Cherrie.get(el).show(); }, i * 40);
     });
   });
 </script>

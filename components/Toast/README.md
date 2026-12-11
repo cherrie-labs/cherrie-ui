@@ -12,7 +12,7 @@
 ## 마크업
 
 ```html
-<div class="cherrie-toast-region">
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region">
   <div class="cherrie-toast cherrie-toast--danger" role="alert">
     <i class="cherrie-icon" data-icon="warning-circle"></i>
     <div class="cherrie-toast__body">
@@ -25,7 +25,7 @@
 </div>
 ```
 
-- `cherrie-toast-region`은 화면 오른쪽 아래(휴대폰에서는 아래 가운데 폭)에 고정되어 토스트를 쌓는다. 앱에 하나만 둔다.
+- `cherrie-toast-region`은 화면 오른쪽 아래(휴대폰에서는 아래 가운데 폭)에 고정되어 토스트를 쌓는다. 앱에 하나만 두고, `data-cherrie="toast"`와 `id`를 달아 쪽 끝(`</body>` 앞)에 직접 쓴다. 영역이 없으면 토스트를 띄울 곳이 없다. 영역 안의 토스트는 `show()`가 만든다. 위 마크업은 띄운 뒤의 모양이다.
 - 변형: 기본, `cherrie-toast--success`·`--warning`·`--danger`·`--info`. 색은 아이콘에만 쓴다.
 - 부분: `__body`, `__title`, `__text`, `__action`, `__close`.
 - 서랍(`cherrie-overlay--drawer`)이나 시트(`cherrie-bottom-sheet`, 휴대폰의 `cherrie-overlay--sheet`)가 열려 있으면 토스트 영역이 80px 올라가 아래 단추 줄을 가리지 않는다(CSS `:has` 규칙이라 스크립트가 필요 없다).
@@ -35,11 +35,11 @@
 
 ## 행동
 
-- `Cherrie.toast.show({ tone, title, text, action: { label, onClick }, duration })`가 토스트를 쌓는다. `tone`은 `success`·`warning`·`danger`·`info`(기본 `info`)다.
-- `.cherrie-toast-region`이 없으면 `body` 끝에 만든다. 안에 낭독 영역이 둘 생긴다: 오류는 `role="alert"`, 나머지는 `role="status"`. 모달(`<dialog>`)이 열린 동안에는 바깥이 비활성이라 영역을 맨 위 모달(가장 나중에 연 모달) 안으로 옮겨 토스트를 누를 수 있게 하고, 그 모달이 닫히면 다음 맨 위 모달이나 원래 자리로 되돌린다. 모달 안에 영역(`data-cherrie="toast"`)을 따로 두면 그 모달 안의 단추는 그 영역에 띄우고, 문서 영역에 띄우라는 요청(`show()`, 모달 밖 단추)도 그 영역으로 넘긴다. React에서는 영역을 옮기지도 넘기지도 않는다: 모달 위에 토스트를 띄우려면 `Dialog.Content` 안에 `<Toast.Region>`을 두고, 그 `<Toast>` 공급자 안의 단추(`Toast.Trigger`)나 `useApi`로 띄운다. 앱 전체를 감싼 `<Toast>` 공급자로 모달이 열린 동안 띄운 토스트는 모달 아래에 떠서 보이기는 하지만 누르거나 초점을 줄 수 없다.
+- `Cherrie.get("toast-region").show({ tone, title, text, action: { label, onClick }, duration })`가 토스트를 쌓는다. `tone`은 `success`·`warning`·`danger`·`info`(기본 `info`)다.
+- 영역 안에 낭독 영역이 둘 생긴다: 오류는 `role="alert"`, 나머지는 `role="status"`. 모달(`<dialog>`)이 열린 동안에는 바깥이 비활성이라 영역을 맨 위 모달(가장 나중에 연 모달) 안으로 옮겨 토스트를 누를 수 있게 하고, 그 모달이 닫히면 다음 맨 위 모달이나 원래 자리로 되돌린다. 모달 안에 영역(`data-cherrie="toast"`)을 따로 두면 그 모달 안의 단추는 그 영역에 띄우고, 문서 영역에 띄우라는 요청(`show()`, 모달 밖 단추)도 그 영역으로 넘긴다. React에서는 영역을 옮기지도 넘기지도 않는다: 모달 위에 토스트를 띄우려면 `Dialog.Content` 안에 `<Toast.Region>`을 두고, 그 `<Toast>` 공급자 안의 단추(`Toast.Trigger`)나 `useApi`로 띄운다. 앱 전체를 감싼 `<Toast>` 공급자로 모달이 열린 동안 띄운 토스트는 모달 아래에 떠서 보이기는 하지만 누르거나 초점을 줄 수 없다.
 - 오류가 아니면 5초(`duration`, 밀리초) 뒤에 닫힌다. 오류는 자동으로 닫히지 않는다. `duration: 0`이면 안 닫힌다. 마우스를 올리거나 포커스가 안에 있는 동안 시간이 멈춘다.
-- 닫기 단추와 동작 단추를 누르면 닫힌다. 반환값 `{ el, close }`로 직접 닫을 수 있다.
-- 선언형: `<button data-cherrie-toast='{"tone":"success","title":"저장했습니다"}'>` 같은 단추도 된다.
+- 닫기 단추와 동작 단추를 누르면 닫힌다. 반환값 `{ id, close }`의 `close()`로 직접 닫고, `Cherrie.get("toast-region").dismiss(id)`로도 닫는다.
+- 선언형: `<button data-cherrie-toast='{"tone":"success","title":"저장했습니다"}'>` 같은 단추도 된다. 영역이 여럿이면 단추에 `data-cherrie-toast-region="<영역 id>"`로 고른다.
 
 ## 움직임
 

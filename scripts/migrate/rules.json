@@ -1754,6 +1754,168 @@
     "name": "data-cherrie-part",
     "value": "body",
     "note": "옛 바닥 시트 마크업(클래스만). 헤드리스 바닥 시트와 FilterBar 는 클래스로 부위를 찾지 않는다. 몸 표지가 없는 작성자 시트(data-sheet)는 FilterBar 가 열지 않고 알린다(0.2 7단계 FilterBar)."
+   },
+   {
+    "class": "cherrie-dialog__close",
+    "name": "data-cherrie-part",
+    "value": "close",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다. 대화상자 머리의 X 단추는 첫 초점 후보에서 빠진다."
+   },
+   {
+    "class": "cherrie-drawer",
+    "name": "data-cherrie-part",
+    "value": "panel",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다. 서랍은 열 때 패널에 초점을 준다."
+   },
+   {
+    "class": "cherrie-drawer__body",
+    "name": "data-cherrie-part",
+    "value": "body",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다. 서랍은 열 때 몸을 맨 위로 되돌린다."
+   },
+   {
+    "class": "cherrie-bottom-sheet__close",
+    "name": "data-cherrie-part",
+    "value": "close",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다. 바닥 시트 머리의 X 단추는 첫 초점 후보에서 빠진다."
+   },
+   {
+    "class": "cherrie-segmented__thumb",
+    "name": "data-cherrie-part",
+    "value": "thumb",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다(알약)."
+   },
+   {
+    "class": "cherrie-toolbar__items",
+    "name": "data-cherrie-part",
+    "value": "strip",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다(넘침을 재는 칸 띠)."
+   },
+   {
+    "class": "cherrie-toolbar__group",
+    "name": "data-cherrie-part",
+    "value": "group",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다(접히는 단위인 묶음)."
+   },
+   {
+    "class": "cherrie-command-palette__panel",
+    "name": "data-cherrie-part",
+    "value": "panel",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다."
+   },
+   {
+    "class": "cherrie-command-palette__crumb",
+    "name": "data-cherrie-part",
+    "value": "crumb",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다."
+   },
+   {
+    "class": "cherrie-command-palette__list",
+    "name": "data-cherrie-part",
+    "value": "list",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다."
+   },
+   {
+    "class": "cherrie-command-palette__empty",
+    "name": "data-cherrie-part",
+    "value": "empty",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다. 빈 상태의 모양 클래스 cherrie-empty(단추 줄은 cherrie-empty__actions)는 직접 더한다."
+   },
+   {
+    "class": "cherrie-tree__label",
+    "name": "data-cherrie-part",
+    "value": "label",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다(항목의 자기 이름)."
+   },
+   {
+    "class": "cherrie-tree__caret",
+    "name": "data-cherrie-part",
+    "value": "caret",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다(펼침만 바꾸는 갈매기)."
+   },
+   {
+    "class": "cherrie-stepper__status",
+    "name": "data-cherrie-part",
+    "value": "status",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다(단계의 낭독 글자)."
+   },
+   {
+    "class": "cherrie-overflow__track",
+    "name": "data-cherrie-part",
+    "value": "track",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다."
+   },
+   {
+    "class": "cherrie-overflow__item",
+    "name": "data-cherrie-part",
+    "value": "item",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다."
+   },
+   {
+    "class": "cherrie-overflow__more",
+    "name": "data-cherrie-part",
+    "value": "more",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다."
+   },
+   {
+    "class": "cherrie-overflow__panel",
+    "name": "data-cherrie-part",
+    "value": "panel",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다."
+   },
+   {
+    "class": "cherrie-overflow__panel-list",
+    "name": "data-cherrie-part",
+    "value": "list",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다."
+   },
+   {
+    "class": "cherrie-datatable__toolbar",
+    "name": "data-cherrie-part",
+    "value": "toolbar",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다."
+   },
+   {
+    "class": "cherrie-datatable__bulk",
+    "name": "data-cherrie-part",
+    "value": "bulk",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다."
+   },
+   {
+    "class": "cherrie-tag-input__control",
+    "name": "data-cherrie-part",
+    "value": "control",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 부위 표시로 찾는다(칸 틀)."
+   },
+   {
+    "class": "cherrie-select-wrap",
+    "name": "data-cherrie",
+    "value": "select",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 감싸는 상자의 data-cherrie 로 붙는다. 감싸는 상자 없이 <select class=\"cherrie-select\"> 만 쓴 곳은 <div class=\"cherrie-select-wrap\" data-cherrie=\"select\"> 로 직접 감싼다(옛 스크립트는 스스로 감쌌다)."
+   },
+   {
+    "class": "cherrie-toggle-button",
+    "name": "data-cherrie",
+    "value": "toggle-button",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 data-cherrie 로 붙는다(옛 스크립트는 .cherrie-toggle-button[aria-pressed] 로 붙었다)."
+   },
+   {
+    "class": "cherrie-accordion",
+    "name": "data-cherrie",
+    "value": "accordion",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 data-cherrie 로 붙는다(옛 판은 <details> 만 썼다. 헤드리스는 data-open 과 명령형 toggle 을 더한다)."
+   },
+   {
+    "class": "cherrie-frame",
+    "name": "data-cherrie",
+    "value": "frame",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 data-cherrie 로 붙는다(옛 스크립트는 .cherrie-frame 에 스스로 붙었다)."
+   },
+   {
+    "class": "cherrie-tooltip",
+    "name": "role",
+    "value": "tooltip",
+    "note": "전환(옛 행동 스크립트 걷어내기). 옛 스크립트는 이 클래스로 요소를 찾았다. 헤드리스는 클래스를 읽지 않아 말풍선을 role=\"tooltip\" 으로 찾는다(옛 스크립트가 달아 주던 role 이다)."
    }
   ]
  },

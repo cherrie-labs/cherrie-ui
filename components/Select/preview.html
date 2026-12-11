@@ -25,7 +25,7 @@
 <div class="pv-col">
   <div class="cherrie-field" data-example="기본">
     <label class="cherrie-field__label" for="sel-a">역할</label>
-    <div class="cherrie-select-wrap">
+    <div class="cherrie-select-wrap" data-cherrie="select">
       <select class="cherrie-select" id="sel-a">
         <option>관리자</option>
         <option selected>편집자</option>
@@ -37,7 +37,7 @@
 
   <div class="cherrie-field" data-example="선택 전 안내 글">
     <label class="cherrie-field__label" for="sel-b">공개 범위</label>
-    <div class="cherrie-select-wrap">
+    <div class="cherrie-select-wrap" data-cherrie="select">
       <select class="cherrie-select" id="sel-b" aria-invalid="true" aria-describedby="sel-b-d">
         <option value="" selected>선택해 주세요</option>
         <option>팀원 전체</option>
@@ -53,7 +53,7 @@
 
   <div class="cherrie-field" data-example="설명 붙은 칸">
     <label class="cherrie-field__label" for="sel-c">언어</label>
-    <div class="cherrie-select-wrap">
+    <div class="cherrie-select-wrap" data-cherrie="select">
       <select class="cherrie-select" id="sel-c" disabled aria-describedby="sel-c-d">
         <option selected>한국어</option>
       </select>
@@ -65,7 +65,7 @@
   <div class="cherrie-field pv-open" data-example="열린 목록">
     <p class="pv-cap">열린 목록: 묶음(optgroup)·꺼진 항목·고른 표시</p>
     <label class="cherrie-field__label" for="sel-d">배송 지역</label>
-    <div class="cherrie-select-wrap">
+    <div class="cherrie-select-wrap" data-cherrie="select">
       <select class="cherrie-select" id="sel-d">
         <optgroup label="수도권">
           <option>서울</option>
@@ -81,7 +81,7 @@
     </div>
     <script data-example-script>
     /* 목록을 연 채로 보인다. 포커스는 옮기지 않고, 좁은 화면에서도 아래 시트 대신 목록으로 연다 */
-    window.addEventListener("load", () => Cherrie.select.open("sel-d", { focus: false, sheet: false }));
+    window.addEventListener("load", () => Cherrie.get(document.getElementById("sel-d").parentElement).open({ focus: false, sheet: false }));
     </script>
   </div>
 </div>

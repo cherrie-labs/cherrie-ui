@@ -34,7 +34,7 @@
     <div class="cherrie-field">
       <label class="cherrie-field__label" for="ti-mail">초대할 사람</label>
       <div class="cherrie-tag-input" data-cherrie="tag-input" data-name="invitees" data-max="5" data-validate="email" data-initial="kim@example.com,lee@example.com,park@example">
-        <div class="cherrie-tag-input__control"><input class="cherrie-tag-input__input" id="ti-mail" type="text" placeholder="이메일을 입력하고 Enter" aria-describedby="ti-mail-help"></div>
+        <div class="cherrie-tag-input__control" data-cherrie-part="control"><input class="cherrie-tag-input__input" id="ti-mail" type="text" placeholder="이메일을 입력하고 Enter" aria-describedby="ti-mail-help"></div>
       </div>
       <div class="cherrie-field__help" id="ti-mail-help">잘못된 형식의 주소는 붉게 표시되고 저장에서 빠집니다.</div>
     </div>
@@ -47,7 +47,7 @@
     <div class="cherrie-field">
       <label class="cherrie-field__label" for="ti-kw">키워드</label>
       <div class="cherrie-tag-input" data-cherrie="tag-input" data-name="keywords" data-max="8" id="ti-kw-root">
-        <div class="cherrie-tag-input__control"><input class="cherrie-tag-input__input" id="ti-kw" type="text" placeholder="키워드를 입력합니다" aria-describedby="ti-kw-help"></div>
+        <div class="cherrie-tag-input__control" data-cherrie-part="control"><input class="cherrie-tag-input__input" id="ti-kw" type="text" placeholder="키워드를 입력합니다" aria-describedby="ti-kw-help"></div>
         <select class="cherrie-tag-input__source" hidden>
           <option>디자인 시스템</option><option>접근성</option><option>성능</option><option>다크 모드</option><option>아이콘</option><option>타이포그래피</option><option>모션</option><option>반응형</option>
         </select>
@@ -63,13 +63,13 @@
       <div class="cherrie-field">
         <label class="cherrie-field__label" for="ti-dis">키워드</label>
         <div class="cherrie-tag-input" data-cherrie="tag-input" data-initial="접근성,성능">
-          <div class="cherrie-tag-input__control"><input class="cherrie-tag-input__input" id="ti-dis" type="text" disabled></div>
+          <div class="cherrie-tag-input__control" data-cherrie-part="control"><input class="cherrie-tag-input__input" id="ti-dis" type="text" disabled></div>
         </div>
       </div>
       <div class="cherrie-field">
         <label class="cherrie-field__label" for="ti-ro">키워드</label>
         <div class="cherrie-tag-input" data-cherrie="tag-input" data-initial="디자인 시스템,모션">
-          <div class="cherrie-tag-input__control"><input class="cherrie-tag-input__input" id="ti-ro" type="text" readonly></div>
+          <div class="cherrie-tag-input__control" data-cherrie-part="control"><input class="cherrie-tag-input__input" id="ti-ro" type="text" readonly></div>
         </div>
       </div>
     </div>
@@ -89,7 +89,7 @@
   document.getElementById("ti-paste").addEventListener("click", () => {
     const input = document.getElementById("ti-mail");
     input.focus();
-    Cherrie.tagInput.add(mail, "choi@example.com, jung@example.com, han@example.com".split(","));
+    Cherrie.get(mail).add("choi@example.com, jung@example.com, han@example.com".split(","));
   });
 })();
 </script>

@@ -13,7 +13,7 @@ Cherrie 템플릿(화면 견본, 분류: 도구, 밀도: `compact`). 왼쪽에 �
 3. 바깥 틀은 그대로 둔다. 이 견본의 배치 부품은 [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md)이다.
 4. 「화면 순서」의 자리마다 글과 데이터를 제품 것으로 바꿔 끼운다. 본문 글, 표·목록 행, `<script>` 안 데이터 배열이 바꿀 자리다.
 5. 클래스 이름, `data-*`·`aria-*` 속성 이름과 키워드 값(`data-cherrie="…"`, `aria-expanded` 등), `<style>`의 배치 규칙은 바꾸지 않는다. 사람이 읽는 속성 값(`aria-label`, 오류 문구 `data-error-*`)은 제품 글로 바꾼다. 새 자리가 필요하면 아래 부품의 짝 문서에서 마크업을 옮긴다.
-6. 쓰인 부품: [SidebarNav](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/SidebarNav.md), [Icon](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Icon.md), [Button](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Button.md), [Avatar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Avatar.md), [FilterBar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FilterBar.md), [Tag](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tag.md), [Calendar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Calendar.md), [Drawer](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Drawer.md), [Dialog](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Dialog.md), [TextField](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TextField.md), [DateInput](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/DateInput.md), [Switch](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Switch.md), [TimeInput](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TimeInput.md), [Select](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Select.md), [List](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/List.md), [EmptyState](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/EmptyState.md), [Toast](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Toast.md). 부품마다 짝 문서의 「하지 말 것」을 지킨다.
+6. 쓰인 부품: [SidebarNav](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/SidebarNav.md), [Icon](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Icon.md), [Button](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Button.md), [Avatar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Avatar.md), [FilterBar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FilterBar.md), [Tag](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tag.md), [Calendar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Calendar.md), [Drawer](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Drawer.md), [Dialog](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Dialog.md), [TextField](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TextField.md), [DateInput](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/DateInput.md), [Switch](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Switch.md), [TimeInput](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TimeInput.md), [Select](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Select.md), [Toast](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Toast.md), [List](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/List.md), [EmptyState](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/EmptyState.md). 부품마다 짝 문서의 「하지 말 것」을 지킨다.
 7. 「바꿔 쓸 때 지킬 것」과 「하지 말 것」을 지킨다.
 8. 「끝나면 확인할 것」을 돈다.
 
@@ -29,14 +29,14 @@ CLI는 제품 폴더 `cherrie/`에 고른 부품(과 그 부품이 쓰는 부품
 
 React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 CSS를 한 번 불러오고 `cherrie/react`의 부품을 쓴다(React 18 이상). 이 길에서는 바닐라 스크립트(`cherrie.js`)를 부르지 않는다. 생성 부품이 스스로 행동을 붙인다.
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 템플릿이 쓰는 CSS 파일 51개(토큰 포함)와 스크립트 27개 · 아이콘 19개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 50.0KB · JS 약 71.1KB다(전체 압축판은 CSS 42.4KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 템플릿이 쓰는 CSS 파일 50개(토큰 포함)와 스크립트 34개 · 아이콘 13개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 49.4KB · JS 약 105.1KB다(전체 압축판은 CSS 42.4KB · JS 167.7KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/alert.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/app-shell.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/badge.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/bottom-sheet.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/calendar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/card.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chart.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chat.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/check.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/code-block.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/context-menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/date-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/date-range-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/datetime-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/diagram.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/empty.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/filter-bar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/form-layout.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/listbox.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mermaid.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mobile-nav.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/multi-select.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/page.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/popover.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/prose.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/section-summary.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/section.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/select.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/sidebar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/skeleton.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/spinner.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/switch.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tabs.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tag.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/text.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/time-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/toast.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tooltip.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
-<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/arrow-down.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/arrow-left.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/bell.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/calendar-blank.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/calendar-plus.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/caret-down.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/caret-left.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/caret-right.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/check.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/columns.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/copy.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/funnel.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/house.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/list.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/plus.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/trash.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/users.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/warning-circle.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/x.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/02-format.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/03-listbox.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/04-date-util.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/app-shell.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/bottom-sheet.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/calendar.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/chart-actions.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/chart.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/chat-actions.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/chat.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/code-block-actions.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/code-block.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/date-input.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/diagram-render.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/dialog.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/drawer.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/field.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/filter-bar.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/mermaid-actions.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/mermaid.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/multi-select.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/select.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/sidebar.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/time-input.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/toast.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/alert.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/app-shell.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/badge.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/bottom-sheet.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/calendar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/card.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chart.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chat.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/check.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/code-block.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/context-menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/copy-button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/date-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/date-range-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/datetime-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/diagram.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/empty.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/example.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/filter-bar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/form-layout.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mermaid.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mobile-nav.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/page.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/popover.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/prose.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/section-summary.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/section.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/select.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/sidebar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/skeleton.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/switch.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tabs.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tag.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/text.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/time-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/toast.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tooltip.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
+<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/bell.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/calendar-blank.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/calendar-plus.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/caret-down.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/check.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/columns.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/copy.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/house.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/list.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/trash.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/users.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/warning-circle.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/x.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/02-format.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/chart.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/chat.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/code-block.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/diagram-render.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/example.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/mermaid.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-runtime.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-stack.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-app-shell.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-dialog.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-bottom-sheet.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-date.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-calendar.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-channel.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-chart.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-chat-panel.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-chat.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-float.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-listbox.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-composer.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-copy-button.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-field-error.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-date-input.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-field-validate.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-filter-bar.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-segmented.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-select.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-sidebar.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-time-input.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-toast.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-start.min.js"></script>
 ```
 
-이 묶음에 든 아이콘: `arrow-down`, `arrow-left`, `bell`, `calendar-blank`, `calendar-plus`, `caret-down`, `caret-left`, `caret-right`, `check`, `columns`, `copy`, `funnel`, `house`, `list`, `plus`, `trash`, `users`, `warning-circle`, `x`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 CLI에는 `npx cherrie add --icons <이름,…>`을 돌리고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
+이 묶음에 든 아이콘: `bell`, `calendar-blank`, `calendar-plus`, `caret-down`, `check`, `columns`, `copy`, `house`, `list`, `trash`, `users`, `warning-circle`, `x`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 CLI에는 `npx cherrie add --icons <이름,…>`을 돌리고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
 
 부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, CSS 는 `tokens.min.css`를 맨 앞에 두고 나머지 `css/…`를 파일 이름 차례로, JS 는 `js/00-core.min.js`, `icons/…`(이름 차례), `js/01-icons.min.js`, 나머지 `js/…`(파일 이름 차례) 순으로 잇는다. 한 주소가 8,000자를 넘으면 차례를 지킨 채 두 주소로 나눠 `<link>`·`<script>`를 한 줄씩 더 둔다. CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다).
 
@@ -56,7 +56,7 @@ React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 
 - `class="cherrie-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
 - `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
 - 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 Cherrie CSS 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
-- 묶음 주소에 든 원천 파일. CSS 조각: `00-base.css`, `alert.css`, `app-shell.css`, `avatar.css`, `badge.css`, `bottom-sheet.css`, `button.css`, `calendar.css`, `card.css`, `chart.css`, `chat.css`, `check.css`, `code-block.css`, `context-menu.css`, `date-input.css`, `date-range-input.css`, `datetime-input.css`, `diagram.css`, `dialog.css`, `drawer.css`, `empty.css`, `field.css`, `filter-bar.css`, `form-layout.css`, `icon.css`, `list.css`, `listbox.css`, `menu.css`, `mermaid.css`, `mobile-nav.css`, `multi-select.css`, `page.css`, `popover.css`, `prose.css`, `section-summary.css`, `section.css`, `segmented.css`, `select.css`, `sidebar.css`, `skeleton.css`, `spinner.css`, `switch.css`, `table.css`, `tabs.css`, `tag.css`, `text.css`, `time-input.css`, `toast.css`, `tooltip.css`, `zz-reduced-motion.css`. 전용 스크립트: `00-core.js`, `01-icons.js`, `02-format.js`, `03-listbox.js`, `04-date-util.js`, `app-shell.js`, `bottom-sheet.js`, `calendar.js`, `chart-actions.js`, `chart.js`, `chat-actions.js`, `chat.js`, `code-block-actions.js`, `code-block.js`, `date-input.js`, `diagram-render.js`, `dialog.js`, `drawer.js`, `field.js`, `filter-bar.js`, `mermaid-actions.js`, `mermaid.js`, `multi-select.js`, `select.js`, `sidebar.js`, `time-input.js`, `toast.js`. 아이콘: `arrow-down`, `arrow-left`, `bell`, `calendar-blank`, `calendar-plus`, `caret-down`, `caret-left`, `caret-right`, `check`, `columns`, `copy`, `funnel`, `house`, `list`, `plus`, `trash`, `users`, `warning-circle`, `x`.
+- 묶음 주소에 든 원천 파일. CSS 조각: `00-base.css`, `alert.css`, `app-shell.css`, `avatar.css`, `badge.css`, `bottom-sheet.css`, `button.css`, `calendar.css`, `card.css`, `chart.css`, `chat.css`, `check.css`, `code-block.css`, `context-menu.css`, `copy-button.css`, `date-input.css`, `date-range-input.css`, `datetime-input.css`, `diagram.css`, `dialog.css`, `drawer.css`, `empty.css`, `example.css`, `field.css`, `filter-bar.css`, `form-layout.css`, `icon.css`, `list.css`, `menu.css`, `mermaid.css`, `mobile-nav.css`, `page.css`, `popover.css`, `prose.css`, `section-summary.css`, `section.css`, `segmented.css`, `select.css`, `sidebar.css`, `skeleton.css`, `switch.css`, `table.css`, `tabs.css`, `tag.css`, `text.css`, `time-input.css`, `toast.css`, `tooltip.css`, `zz-reduced-motion.css`. 전용 스크립트: `00-core.js`, `01-icons.js`, `02-format.js`, `chart.js`, `chat.js`, `code-block.js`, `diagram-render.js`, `example.js`, `h-app-shell.js`, `h-bottom-sheet.js`, `h-calendar.js`, `h-channel.js`, `h-chart.js`, `h-chat-panel.js`, `h-chat.js`, `h-composer.js`, `h-copy-button.js`, `h-date-input.js`, `h-date.js`, `h-dialog.js`, `h-field-error.js`, `h-field-validate.js`, `h-filter-bar.js`, `h-float.js`, `h-listbox.js`, `h-runtime.js`, `h-segmented.js`, `h-select.js`, `h-sidebar.js`, `h-stack.js`, `h-start.js`, `h-time-input.js`, `h-toast.js`, `mermaid.js`. 아이콘: `bell`, `calendar-blank`, `calendar-plus`, `caret-down`, `check`, `columns`, `copy`, `house`, `list`, `trash`, `users`, `warning-circle`, `x`.
 - 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--cherrie-`를 붙여 `var(--cherrie-space-16)`·`var(--cherrie-border)`·`var(--cherrie-text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
 - 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
 - 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `cherrie-cluster`, 세로 쌓기는 `cherrie-stack`, 칸 나누기는 `cherrie-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
@@ -82,12 +82,12 @@ React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 
 
 ## 행동
 
-- 날을 누르면(`onChange`) 옆 칸의 두 절이 그날 기준으로 바뀐다. 달을 넘기면(`onView`) 쪽 머리 설명과 칩 수가 그 달 기준으로 바뀐다.
-- 날마다 점은 `Cherrie.calendar.mark(달력, { 날짜: 개수 }, { label: "일정 {n}개" })`로 단다. 날 단추의 낭독 이름 뒤에 「, 일정 3개」가 붙는다. 분류 칩으로 숨긴 일정은 점에서도 빠진다.
+- 날을 누르면(`cherrie-calendar:change`) 옆 칸의 두 절이 그날 기준으로 바뀐다. 달을 넘기면 쪽 머리 설명과 칩 수가 그 달 기준으로 바뀐다. 달력은 보는 달을 격자의 `data-pane-month`에 적으므로 이 값이 바뀔 때 다시 그린다.
+- 날마다 점은 `Cherrie.get(달력).setMarks({ 날짜: 개수 }, { label: "일정 {n}개" })`로 단다. 날 단추의 낭독 이름 뒤에 「, 일정 3개」가 붙는다. 분류 칩으로 숨긴 일정은 점에서도 빠진다.
 - 「새 일정」은 대화상자를 열면서 날짜 칸을 고른 날로, 시각을 10:00–11:00으로 채운다. 제목이 비면 제출 검사(`data-cherrie="field-validate"`)가 「일정 제목을 입력해 주세요.」를 건다. 끝 시각이 시작보다 이르면 끝 칸에 「끝 시각이 시작 시각보다 늦어야 합니다.」를 건다(`setCustomValidity`).
-- 시각은 「하루 종일」을 켜야만 비울 수 있다. 켜면 두 시각 칸이 꺼지고(`TimeInput.setDisabled`) 일정은 「하루 종일」로 저장된다. 끈 채로 시작이나 끝을 비우면 제출 검사가 「시작 시각을 입력하거나 「하루 종일」을 켜 주세요.」를 건다. 시각 하나만 비운 일정이 말없이 하루 종일이 되지 않는다.
+- 시각은 「하루 종일」을 켜야만 비울 수 있다. 켜면 두 시각 칸의 `input`이 꺼지고(`disabled`) 일정은 「하루 종일」로 저장된다. 끈 채로 시작이나 끝을 비우면 제출 검사가 「시작 시각을 입력하거나 「하루 종일」을 켜 주세요.」를 건다. 시각 하나만 비운 일정이 말없이 하루 종일이 되지 않는다.
 - 만들면 대화상자를 닫고, 달력이 그 날로 옮겨 가고, 토스트로 「일정을 만들었습니다」와 날짜·시각·제목을 알린다. 숨겨 둔 분류의 일정을 만들면 그 분류 칩이 다시 켜진다.
-- 다른 달 날짜로 만들면 달력이 그 달로 넘어가고 쪽 머리 설명과 칩 수도 그 달 기준이 된다. `calendar.setValue`는 `onView`를 부르지 않으므로 보고 있는 달은 제출 처리에서 함께 바꾼다.
+- 다른 달 날짜로 만들면 달력이 그 달로 넘어가고 쪽 머리 설명과 칩 수도 그 달 기준이 된다. `setValue`로 날을 옮겨도 보고 있는 달은 제출 처리에서 함께 바꾼다.
 - 「오늘」은 기기 시계가 아니라 기준 시각이다(`<html data-cherrie-now>`). 견본은 2026-12-04 14:00으로 고정했다.
 
 ## 바꿔 쓸 때 지킬 것
@@ -245,6 +245,12 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 - 트리거(`cherrie-select__trigger`)를 마크업에 직접 쓰지 않는다.
 - 꺼진 칸을 `opacity`로 흐리지 않는다.
 
+### Toast
+
+- 읽어야만 하는 안내나 경고를 Toast에 넣지 않는다.
+- 같은 결과를 토스트 여러 개로 반복하지 않는다.
+- 토스트 안에 입력 칸이나 긴 글을 넣지 않는다.
+
 ### EmptyState
 
 - 「데이터가 없습니다」처럼 이유도 다음 동작도 없는 문구로 끝내지 않는다.
@@ -252,12 +258,6 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 - 오류를 비었음과 같은 모양으로 그리지 않는다.
 - 일러스트나 이모지로 마크를 대신하지 않는다.
 - 제목을 낫표(「」)로 시작하거나 낫표 뒤에 조사를 붙여 끝내지 않는다.
-
-### Toast
-
-- 읽어야만 하는 안내나 경고를 Toast에 넣지 않는다.
-- 같은 결과를 토스트 여러 개로 반복하지 않는다.
-- 토스트 안에 입력 칸이나 긴 글을 넣지 않는다.
 
 ## 전체 마크업
 
@@ -338,7 +338,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 
         <div class="app-cal">
           <section class="cherrie-card" aria-label="달력">
-            <div class="cherrie-calendar--fill" id="cal" data-week-start="0"></div>
+            <div class="cherrie-calendar cherrie-calendar--fill" id="cal" data-cherrie="calendar" data-week-start="0"></div>
           </section>
           <div class="app-cal__side">
             <section class="cherrie-section" aria-labelledby="cal-day-t">
@@ -356,9 +356,9 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
   </div>
 
   <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="cal-nav" data-cherrie="drawer" aria-label="주 메뉴">
-    <section class="cherrie-drawer cherrie-drawer--left">
+    <section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel">
       <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">팀 작업</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
-      <div class="cherrie-drawer__body">
+      <div class="cherrie-drawer__body" data-cherrie-part="body">
         <nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="주 메뉴">
           <div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list">
             <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="house"></i><span class="cherrie-sidebar__label">홈</span></a></li>
@@ -376,7 +376,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
   <div class="cherrie-dialog"><form id="cal-form" data-cherrie="field-validate" novalidate>
     <div class="cherrie-dialog__head">
       <h2 class="cherrie-dialog__title" id="cal-dlg-t">새 일정</h2>
-      <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
+      <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close data-cherrie-part="close"><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
     <div class="cherrie-dialog__body cherrie-form-layout">
       <div class="cherrie-field">
@@ -385,23 +385,23 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
       </div>
       <div class="cherrie-field cherrie-date-input" data-cherrie="date-input" data-name="date" id="cal-f-date-host">
         <label class="cherrie-field__label" for="cal-f-date">날짜</label>
-        <input class="cherrie-input" id="cal-f-date" placeholder="YYYY-MM-DD" required data-error-missing="날짜를 입력해 주세요.">
+        <div class="cherrie-input-wrap cherrie-date-input__box" data-cherrie-part="box"><input class="cherrie-input" id="cal-f-date" placeholder="YYYY-MM-DD" required data-error-missing="날짜를 입력해 주세요."></div>
       </div>
       <label class="cherrie-switch"><input type="checkbox" role="switch" id="cal-f-allday" name="allday"><span class="cherrie-switch__track"></span><span>하루 종일</span></label>
       <div class="cherrie-form-layout__row">
         <div class="cherrie-field cherrie-time-input" data-cherrie="time-input" data-name="start" data-step="30" data-value="10:00" id="cal-f-start-host">
           <label class="cherrie-field__label" for="cal-f-start">시작</label>
-          <input class="cherrie-input" id="cal-f-start" placeholder="10:00" required data-error-missing="시작 시각을 입력하거나 「하루 종일」을 켜 주세요.">
+          <div class="cherrie-input-wrap cherrie-time-input__box" data-cherrie-part="box"><input class="cherrie-input" id="cal-f-start" placeholder="10:00" required data-error-missing="시작 시각을 입력하거나 「하루 종일」을 켜 주세요."></div>
         </div>
         <div class="cherrie-field cherrie-time-input" data-cherrie="time-input" data-name="end" data-step="30" data-value="11:00" id="cal-f-end-host">
           <label class="cherrie-field__label" for="cal-f-end">끝</label>
-          <input class="cherrie-input" id="cal-f-end" placeholder="11:00" required data-error-missing="끝 시각을 입력하거나 「하루 종일」을 켜 주세요.">
+          <div class="cherrie-input-wrap cherrie-time-input__box" data-cherrie-part="box"><input class="cherrie-input" id="cal-f-end" placeholder="11:00" required data-error-missing="끝 시각을 입력하거나 「하루 종일」을 켜 주세요."></div>
         </div>
       </div>
       <div class="cherrie-form-layout__row">
         <div class="cherrie-field">
           <label class="cherrie-field__label" for="cal-f-kind">분류</label>
-          <div class="cherrie-select-wrap"><select class="cherrie-select" id="cal-f-kind" name="kind"><option>회의</option><option>팀</option><option>휴가</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
+          <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="cal-f-kind" name="kind"><option>회의</option><option>팀</option><option>휴가</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
         </div>
         <div class="cherrie-field">
           <label class="cherrie-field__label" for="cal-f-place">장소 <span class="cherrie-field__opt">(선택)</span></label>
@@ -416,6 +416,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
   </form></div>
 </dialog>
 
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <script>
 (() => {
   // 12월 일정. 화면의 개수·점·목록은 모두 이 목록에서 센다. 장소와 이름은 지어낸 예시다
@@ -439,13 +440,19 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
   ];
   const KINDS = ["회의", "팀", "휴가"];
   const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
-  const U = () => Cherrie.dateUtil;
+  // 날짜 계산: 달력 전용 도우미(로컬 날짜 기준)
+  const pad2 = n => String(n).padStart(2, "0");
+  const U = {
+    today() { const n = Cherrie.now(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); },
+    toISO(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; },
+    parseISO(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null; },
+  };
   const off = new Set();
   let picked, month, cal;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const todayISO = () => U().toISO(U().today());
-  const day = iso => { const d = U().parseISO(iso); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${WEEK[d.getDay()]}요일`; };
-  const shortDay = iso => { const d = U().parseISO(iso); return `${d.getMonth() + 1}월 ${d.getDate()}일(${WEEK[d.getDay()]})`; };
+  const todayISO = () => U.toISO(U.today());
+  const day = iso => { const d = U.parseISO(iso); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${WEEK[d.getDay()]}요일`; };
+  const shortDay = iso => { const d = U.parseISO(iso); return `${d.getMonth() + 1}월 ${d.getDate()}일(${WEEK[d.getDay()]})`; };
   const when = e => e.start ? `${e.start}–${e.end}` : "하루 종일";
   const order = (a, b) => (a.date + (a.start || "00:00")).localeCompare(b.date + (b.start || "00:00"));
   const visible = () => events.filter(e => !off.has(e.kind)).sort(order);
@@ -472,17 +479,22 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
     // 날마다 점: 그날 일정 수(점은 셋까지). 낭독은 「일정 2개」
     const marks = {};
     list.forEach(e => { marks[e.date] = (marks[e.date] || 0) + 1; });
-    Cherrie.calendar.mark(document.getElementById("cal"), marks, { label: "일정 {n}개" });
+    Cherrie.get("cal").setMarks(marks, { label: "일정 {n}개" });
     document.getElementById("cal-kinds").innerHTML = KINDS.map(k => `<button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="${!off.has(k)}" data-kind="${k}">${k} <span class="cherrie-tag__n">${events.filter(e => e.kind === k && e.date.slice(0, 7) === month).length}</span></button>`).join("");
   }
 
   function start() {
     picked = todayISO(); month = picked.slice(0, 7);
-    cal = Cherrie.calendar.mount(document.getElementById("cal"), {
-      value: picked, weekStart: 0,
-      onChange(d) { picked = d.value; draw(); },
-      onView(v) { month = `${v.year}-${String(v.month).padStart(2, "0")}`; draw(); },
-    });
+    const calEl = document.getElementById("cal");
+    cal = Cherrie.get(calEl);
+    cal.setValue(picked);
+    calEl.addEventListener("cherrie-calendar:change", e => { picked = e.detail.value; draw(); });
+    // 달 넘김: 달력은 보는 달을 격자의 data-pane-month 로 알린다. 달이 달라질 때만 다시 그린다
+    new MutationObserver(() => {
+      const pane = calEl.querySelector("[data-pane-month]");
+      const shown = pane && pane.getAttribute("data-pane-month");
+      if (shown && shown !== month) { month = shown; draw(); }
+    }).observe(calEl, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-pane-month"] });
     draw();
     // 분류 칩: 누르면 그 분류를 숨기고 다시 누르면 보인다. 처음에는 모두 켜져 있다
     document.getElementById("cal-kinds").addEventListener("click", e => {
@@ -499,16 +511,16 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
     const val = name => (form.querySelector(`input[type="hidden"][name="${name}"]`) || {}).value || "";
     function checkTimes() { endInput.setCustomValidity(!allDay.checked && val("start") && val("end") && val("end") <= val("start") ? "끝 시각이 시작 시각보다 늦어야 합니다." : ""); }
     function syncAllDay() {
-      ["cal-f-start-host", "cal-f-end-host"].forEach(id => { Cherrie.timeInput.get(id).setDisabled(allDay.checked); });
+      ["cal-f-start-host", "cal-f-end-host"].forEach(id => { document.getElementById(id.replace("-host", "")).disabled = allDay.checked; });
       checkTimes();
     }
     form.addEventListener("cherrie-time-input:change", checkTimes);
     allDay.addEventListener("change", syncAllDay);
     document.getElementById("cal-new").addEventListener("click", () => {
       form.reset();
-      Cherrie.dateInput.get("cal-f-date-host").setValue(picked);
-      Cherrie.timeInput.get("cal-f-start-host").setValue("10:00");
-      Cherrie.timeInput.get("cal-f-end-host").setValue("11:00");
+      Cherrie.get("cal-f-date-host").setValue(picked);
+      Cherrie.get("cal-f-start-host").setValue("10:00");
+      Cherrie.get("cal-f-end-host").setValue("11:00");
       syncAllDay();
     });
     form.addEventListener("submit", e => {
@@ -519,9 +531,9 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
       off.delete(ev.kind);
       // 다른 달 날짜로 만들면 달력이 그 달로 넘어간다. setValue 는 onView 를 부르지 않으므로 보고 있는 달(month)도 여기서 바꾼다
       picked = ev.date; month = ev.date.slice(0, 7); cal.setValue(picked);
-      Cherrie.dialog.close("cal-dlg");
+      Cherrie.get("cal-dlg").close();
       draw();
-      Cherrie.toast.show({ tone: "success", title: "일정을 만들었습니다", text: `${shortDay(ev.date)} ${when(ev)} ${ev.title}` });
+      Cherrie.get("toast-region").show({ tone: "success", title: "일정을 만들었습니다", text: `${shortDay(ev.date)} ${when(ev)} ${ev.title}` });
     });
   }
   if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
@@ -532,7 +544,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
 
 ## 관련
 
-- 쓰인 부품: [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [SidebarNav](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/SidebarNav.md), [Icon](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Icon.md), [Button](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Button.md), [Avatar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Avatar.md), [FilterBar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FilterBar.md), [Tag](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tag.md), [Calendar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Calendar.md), [Drawer](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Drawer.md), [Dialog](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Dialog.md), [TextField](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TextField.md), [DateInput](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/DateInput.md), [Switch](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Switch.md), [TimeInput](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TimeInput.md), [Select](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Select.md), [List](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/List.md), [EmptyState](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/EmptyState.md), [Toast](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Toast.md)
+- 쓰인 부품: [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [SidebarNav](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/SidebarNav.md), [Icon](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Icon.md), [Button](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Button.md), [Avatar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Avatar.md), [FilterBar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FilterBar.md), [Tag](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tag.md), [Calendar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Calendar.md), [Drawer](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Drawer.md), [Dialog](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Dialog.md), [TextField](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TextField.md), [DateInput](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/DateInput.md), [Switch](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Switch.md), [TimeInput](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TimeInput.md), [Select](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Select.md), [Toast](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Toast.md), [List](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/List.md), [EmptyState](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/EmptyState.md)
 - 기초 규칙: [레이아웃](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/layout.md) · [간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md) · [접근성](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/accessibility.md)
 - 다른 템플릿: [템플릿](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates.md) · 원칙: [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md) · 패턴: [패턴](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/patterns.md)
 

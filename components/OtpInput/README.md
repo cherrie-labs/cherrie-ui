@@ -30,10 +30,10 @@
 
 - 숫자만 받는다. 한 자리를 치면 다음 칸으로 옮긴다. 붙여넣거나 자동 채움이 한꺼번에 들어오면 칸마다 나눠 담는다.
 - Backspace는 값이 있는 칸을 비우고, 빈 칸이면 앞 칸으로 가서 지운다. ←·→·Home·End로 옮긴다.
-- 다 채우면 `cherrie-otp:complete`(`detail.value`)가 나간다. 바뀔 때마다 `cherrie-otp:change`.
-- 틀리면 `Cherrie.otpInput.setError(el, 문장)`: 칸이 `danger` 테두리가 되고 좌우로 흔들리며(`cherrie-shake`) 오류 문장이 뜬다. 다시 치면 오류가 걷힌다.
-- 다시 보내기: `cherrie-otp:resend`를 받아 소비자가 발송하고 `startTimer(el, 초)`를 부른다. 만료 때 `cherrie-otp:expire`.
-- 명령형: `getValue·setError·clearError·reset·focus·startTimer·refresh`.
+- 다 채우면 `cherrie-otp-input:complete`(`detail.value`)가 나간다. 바뀔 때마다 `cherrie-otp-input:change`.
+- 틀리면 `Cherrie.get(뿌리).setError(문장)`: 칸이 `danger` 테두리가 되고 좌우로 흔들리며(`cherrie-shake`) 오류 문장이 뜬다. 다시 치면 오류가 걷힌다.
+- 다시 보내기: `cherrie-otp-input:resend`를 받아 소비자가 발송하고 `Cherrie.get(뿌리).startTimer(초)`를 부른다. 만료 때 `cherrie-otp-input:expire`.
+- 명령형: `Cherrie.get(뿌리)`의 `getValue()`·`setValue(값)`·`setError(문장)`·`clearError()`·`reset()`·`focus()`·`startTimer(초)`. 뿌리는 `data-cherrie="otp-input"` 요소다.
 - 칸에 포커스가 오면 값을 고르지만 선택 강조는 그리지 않는다(`::selection` 투명). 오류 칸의 포커스 링은 `focus-ring-danger`라 오류 테두리와 같은 색이고, 테두리 위에 겹쳐 그려 칸이 두 겹 선으로 보이지 않는다(2026-12-06).
 
 ## 움직임

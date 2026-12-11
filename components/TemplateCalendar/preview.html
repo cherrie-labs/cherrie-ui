@@ -75,7 +75,7 @@
 
         <div class="app-cal">
           <section class="cherrie-card" aria-label="달력" data-audit-skip="상자 안 글자 시작: 달력 머리의 달 이름은 앞뒤 넘김 단추 사이 가운데에 선다">
-            <div class="cherrie-calendar--fill" id="cal" data-week-start="0"></div>
+            <div class="cherrie-calendar cherrie-calendar--fill" id="cal" data-cherrie="calendar" data-week-start="0"></div>
           </section>
           <div class="app-cal__side">
             <section class="cherrie-section" aria-labelledby="cal-day-t">
@@ -93,9 +93,9 @@
   </div>
 
   <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="cal-nav" data-cherrie="drawer" aria-label="주 메뉴">
-    <section class="cherrie-drawer cherrie-drawer--left">
+    <section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel">
       <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">팀 작업</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
-      <div class="cherrie-drawer__body">
+      <div class="cherrie-drawer__body" data-cherrie-part="body">
         <nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="주 메뉴">
           <div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list">
             <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="house"></i><span class="cherrie-sidebar__label">홈</span></a></li>
@@ -113,7 +113,7 @@
   <div class="cherrie-dialog"><form id="cal-form" data-cherrie="field-validate" novalidate>
     <div class="cherrie-dialog__head">
       <h2 class="cherrie-dialog__title" id="cal-dlg-t">새 일정</h2>
-      <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
+      <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close data-cherrie-part="close"><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
     <div class="cherrie-dialog__body cherrie-form-layout">
       <div class="cherrie-field">
@@ -122,23 +122,23 @@
       </div>
       <div class="cherrie-field cherrie-date-input" data-cherrie="date-input" data-name="date" id="cal-f-date-host">
         <label class="cherrie-field__label" for="cal-f-date">날짜</label>
-        <input class="cherrie-input" id="cal-f-date" placeholder="YYYY-MM-DD" required data-error-missing="날짜를 입력해 주세요.">
+        <div class="cherrie-input-wrap cherrie-date-input__box" data-cherrie-part="box"><input class="cherrie-input" id="cal-f-date" placeholder="YYYY-MM-DD" required data-error-missing="날짜를 입력해 주세요."></div>
       </div>
       <label class="cherrie-switch"><input type="checkbox" role="switch" id="cal-f-allday" name="allday"><span class="cherrie-switch__track"></span><span>하루 종일</span></label>
       <div class="cherrie-form-layout__row">
         <div class="cherrie-field cherrie-time-input" data-cherrie="time-input" data-name="start" data-step="30" data-value="10:00" id="cal-f-start-host">
           <label class="cherrie-field__label" for="cal-f-start">시작</label>
-          <input class="cherrie-input" id="cal-f-start" placeholder="10:00" required data-error-missing="시작 시각을 입력하거나 「하루 종일」을 켜 주세요.">
+          <div class="cherrie-input-wrap cherrie-time-input__box" data-cherrie-part="box"><input class="cherrie-input" id="cal-f-start" placeholder="10:00" required data-error-missing="시작 시각을 입력하거나 「하루 종일」을 켜 주세요."></div>
         </div>
         <div class="cherrie-field cherrie-time-input" data-cherrie="time-input" data-name="end" data-step="30" data-value="11:00" id="cal-f-end-host">
           <label class="cherrie-field__label" for="cal-f-end">끝</label>
-          <input class="cherrie-input" id="cal-f-end" placeholder="11:00" required data-error-missing="끝 시각을 입력하거나 「하루 종일」을 켜 주세요.">
+          <div class="cherrie-input-wrap cherrie-time-input__box" data-cherrie-part="box"><input class="cherrie-input" id="cal-f-end" placeholder="11:00" required data-error-missing="끝 시각을 입력하거나 「하루 종일」을 켜 주세요."></div>
         </div>
       </div>
       <div class="cherrie-form-layout__row">
         <div class="cherrie-field">
           <label class="cherrie-field__label" for="cal-f-kind">분류</label>
-          <div class="cherrie-select-wrap"><select class="cherrie-select" id="cal-f-kind" name="kind"><option>회의</option><option>팀</option><option>휴가</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
+          <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="cal-f-kind" name="kind"><option>회의</option><option>팀</option><option>휴가</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
         </div>
         <div class="cherrie-field">
           <label class="cherrie-field__label" for="cal-f-place">장소 <span class="cherrie-field__opt">(선택)</span></label>
@@ -153,6 +153,7 @@
   </form></div>
 </dialog>
 
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <script>
 (() => {
   // 12월 일정. 화면의 개수·점·목록은 모두 이 목록에서 센다. 장소와 이름은 지어낸 예시다
@@ -176,13 +177,19 @@
   ];
   const KINDS = ["회의", "팀", "휴가"];
   const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
-  const U = () => Cherrie.dateUtil;
+  // 날짜 계산: 달력 전용 도우미(로컬 날짜 기준)
+  const pad2 = n => String(n).padStart(2, "0");
+  const U = {
+    today() { const n = Cherrie.now(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); },
+    toISO(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; },
+    parseISO(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null; },
+  };
   const off = new Set();
   let picked, month, cal;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const todayISO = () => U().toISO(U().today());
-  const day = iso => { const d = U().parseISO(iso); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${WEEK[d.getDay()]}요일`; };
-  const shortDay = iso => { const d = U().parseISO(iso); return `${d.getMonth() + 1}월 ${d.getDate()}일(${WEEK[d.getDay()]})`; };
+  const todayISO = () => U.toISO(U.today());
+  const day = iso => { const d = U.parseISO(iso); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${WEEK[d.getDay()]}요일`; };
+  const shortDay = iso => { const d = U.parseISO(iso); return `${d.getMonth() + 1}월 ${d.getDate()}일(${WEEK[d.getDay()]})`; };
   const when = e => e.start ? `${e.start}–${e.end}` : "하루 종일";
   const order = (a, b) => (a.date + (a.start || "00:00")).localeCompare(b.date + (b.start || "00:00"));
   const visible = () => events.filter(e => !off.has(e.kind)).sort(order);
@@ -209,17 +216,22 @@
     // 날마다 점: 그날 일정 수(점은 셋까지). 낭독은 「일정 2개」
     const marks = {};
     list.forEach(e => { marks[e.date] = (marks[e.date] || 0) + 1; });
-    Cherrie.calendar.mark(document.getElementById("cal"), marks, { label: "일정 {n}개" });
+    Cherrie.get("cal").setMarks(marks, { label: "일정 {n}개" });
     document.getElementById("cal-kinds").innerHTML = KINDS.map(k => `<button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="${!off.has(k)}" data-kind="${k}">${k} <span class="cherrie-tag__n">${events.filter(e => e.kind === k && e.date.slice(0, 7) === month).length}</span></button>`).join("");
   }
 
   function start() {
     picked = todayISO(); month = picked.slice(0, 7);
-    cal = Cherrie.calendar.mount(document.getElementById("cal"), {
-      value: picked, weekStart: 0,
-      onChange(d) { picked = d.value; draw(); },
-      onView(v) { month = `${v.year}-${String(v.month).padStart(2, "0")}`; draw(); },
-    });
+    const calEl = document.getElementById("cal");
+    cal = Cherrie.get(calEl);
+    cal.setValue(picked);
+    calEl.addEventListener("cherrie-calendar:change", e => { picked = e.detail.value; draw(); });
+    // 달 넘김: 달력은 보는 달을 격자의 data-pane-month 로 알린다. 달이 달라질 때만 다시 그린다
+    new MutationObserver(() => {
+      const pane = calEl.querySelector("[data-pane-month]");
+      const shown = pane && pane.getAttribute("data-pane-month");
+      if (shown && shown !== month) { month = shown; draw(); }
+    }).observe(calEl, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-pane-month"] });
     draw();
     // 분류 칩: 누르면 그 분류를 숨기고 다시 누르면 보인다. 처음에는 모두 켜져 있다
     document.getElementById("cal-kinds").addEventListener("click", e => {
@@ -236,16 +248,16 @@
     const val = name => (form.querySelector(`input[type="hidden"][name="${name}"]`) || {}).value || "";
     function checkTimes() { endInput.setCustomValidity(!allDay.checked && val("start") && val("end") && val("end") <= val("start") ? "끝 시각이 시작 시각보다 늦어야 합니다." : ""); }
     function syncAllDay() {
-      ["cal-f-start-host", "cal-f-end-host"].forEach(id => { Cherrie.timeInput.get(id).setDisabled(allDay.checked); });
+      ["cal-f-start-host", "cal-f-end-host"].forEach(id => { document.getElementById(id.replace("-host", "")).disabled = allDay.checked; });
       checkTimes();
     }
     form.addEventListener("cherrie-time-input:change", checkTimes);
     allDay.addEventListener("change", syncAllDay);
     document.getElementById("cal-new").addEventListener("click", () => {
       form.reset();
-      Cherrie.dateInput.get("cal-f-date-host").setValue(picked);
-      Cherrie.timeInput.get("cal-f-start-host").setValue("10:00");
-      Cherrie.timeInput.get("cal-f-end-host").setValue("11:00");
+      Cherrie.get("cal-f-date-host").setValue(picked);
+      Cherrie.get("cal-f-start-host").setValue("10:00");
+      Cherrie.get("cal-f-end-host").setValue("11:00");
       syncAllDay();
     });
     form.addEventListener("submit", e => {
@@ -256,9 +268,9 @@
       off.delete(ev.kind);
       // 다른 달 날짜로 만들면 달력이 그 달로 넘어간다. setValue 는 onView 를 부르지 않으므로 보고 있는 달(month)도 여기서 바꾼다
       picked = ev.date; month = ev.date.slice(0, 7); cal.setValue(picked);
-      Cherrie.dialog.close("cal-dlg");
+      Cherrie.get("cal-dlg").close();
       draw();
-      Cherrie.toast.show({ tone: "success", title: "일정을 만들었습니다", text: `${shortDay(ev.date)} ${when(ev)} ${ev.title}` });
+      Cherrie.get("toast-region").show({ tone: "success", title: "일정을 만들었습니다", text: `${shortDay(ev.date)} ${when(ev)} ${ev.title}` });
     });
   }
   if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);

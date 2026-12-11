@@ -31,7 +31,7 @@
     <div class="pv-cap">눌러 보기 — 회의 시각. 목록(30분 간격)에서 고르거나 14:30 · 오후 2:30 처럼 직접 입력한다</div>
     <div class="cherrie-field cherrie-time-input" id="ti-meet" data-cherrie="time-input" data-name="meeting_time" data-step="30" data-min="09:00" data-max="18:00" data-value="14:00">
       <label class="cherrie-field__label" for="ti-meet-in">회의 시각</label>
-      <input class="cherrie-input" id="ti-meet-in" placeholder="14:30">
+      <div class="cherrie-input-wrap cherrie-time-input__box" data-cherrie-part="box"><input class="cherrie-input" id="ti-meet-in" placeholder="14:30"></div>
       <div class="cherrie-field__help">업무 시간(09:00~18:00) 안에서 고릅니다.</div>
     </div>
     <p class="pv-out" id="ti-out" role="status">폼 값: meeting_time=14:00</p>
@@ -40,24 +40,24 @@
   <div class="pv-grid">
     <div class="cherrie-field cherrie-time-input" data-cherrie="time-input" data-hour12 data-step="15" data-value="14:30" data-example="12시간 표시 · 15분 간격">
       <label class="cherrie-field__label" for="ti-12-in">12시간 표시 · 15분 간격</label>
-      <input class="cherrie-input" id="ti-12-in" placeholder="오후 2:30">
+      <div class="cherrie-input-wrap cherrie-time-input__box" data-cherrie-part="box"><input class="cherrie-input" id="ti-12-in" placeholder="오후 2:30"></div>
     </div>
-    <div data-example="오류" data-example-note="잘못된 값(25:70)이 든 칸에 Cherrie.timeInput.get(id).validate() 를 부르면 오류 문구가 붙는다">
+    <div data-example="오류" data-example-note="잘못된 값(25:70)이 든 칸에 Cherrie.get(id).validate() 를 부르면 오류 문구가 붙는다">
       <div class="cherrie-field cherrie-time-input" id="ti-err" data-cherrie="time-input">
         <label class="cherrie-field__label" for="ti-err-in">시작 시각</label>
-        <input class="cherrie-input" id="ti-err-in" value="25:70">
+        <div class="cherrie-input-wrap cherrie-time-input__box" data-cherrie-part="box"><input class="cherrie-input" id="ti-err-in" value="25:70"></div>
       </div>
       <script data-example-script>
-      window.addEventListener("load", () => Cherrie.timeInput.get("ti-err").validate());
+      window.addEventListener("load", () => Cherrie.get("ti-err").validate());
       </script>
     </div>
     <div class="cherrie-field cherrie-time-input" data-cherrie="time-input" data-value="09:00" data-example="꺼짐">
       <label class="cherrie-field__label" for="ti-dis-in">꺼짐</label>
-      <input class="cherrie-input" id="ti-dis-in" disabled>
+      <div class="cherrie-input-wrap cherrie-time-input__box" data-cherrie-part="box"><input class="cherrie-input" id="ti-dis-in" disabled></div>
     </div>
     <div class="cherrie-field cherrie-time-input" data-cherrie="time-input" data-value="09:00" data-example="읽기 전용">
       <label class="cherrie-field__label" for="ti-ro-in">읽기 전용</label>
-      <input class="cherrie-input" id="ti-ro-in" readonly>
+      <div class="cherrie-input-wrap cherrie-time-input__box" data-cherrie-part="box"><input class="cherrie-input" id="ti-ro-in" readonly></div>
     </div>
   </div>
 

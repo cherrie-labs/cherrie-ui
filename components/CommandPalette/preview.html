@@ -37,15 +37,15 @@ body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg
     <div class="pv-out" id="pv-out" aria-live="polite">실행한 명령이 여기에 표시됩니다.</div>
   </div>
   <dialog class="cherrie-command-palette" id="command-palette" data-cherrie="command-palette" aria-label="명령 팔레트">
-    <div class="cherrie-command-palette__panel">
+    <div class="cherrie-command-palette__panel" data-cherrie-part="panel">
       <div class="cherrie-command-palette__search">
         <i class="cherrie-icon" data-icon="magnifying-glass"></i>
-        <span class="cherrie-command-palette__crumb" hidden></span>
+        <span class="cherrie-command-palette__crumb" data-cherrie-part="crumb" hidden></span>
         <input class="cherrie-command-palette__input" type="text" placeholder="명령이나 페이지 검색" aria-label="명령이나 페이지 검색">
       </div>
-      <div class="cherrie-command-palette__list"></div>
-      <div class="cherrie-command-palette__empty" hidden>
-        <div class="cherrie-command-palette__empty-actions">
+      <div class="cherrie-command-palette__list" data-cherrie-part="list"></div>
+      <div class="cherrie-command-palette__empty cherrie-empty" data-cherrie-part="empty" hidden>
+        <div class="cherrie-command-palette__empty-actions cherrie-empty__actions">
           <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pv-cp-clear">검색어 지우기</button>
         </div>
       </div>
@@ -62,12 +62,12 @@ body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg
   <div class="pv-cap">열린 모양 — 검색어를 넣기 전 첫 목록</div>
   <div class="pv-stage">
     <div class="cherrie-command-palette">
-      <div class="cherrie-command-palette__panel" role="dialog" aria-label="명령 팔레트">
+      <div class="cherrie-command-palette__panel" data-cherrie-part="panel" role="dialog" aria-label="명령 팔레트">
         <div class="cherrie-command-palette__search">
           <i class="cherrie-icon" data-icon="magnifying-glass"></i>
           <input class="cherrie-command-palette__input" type="text" placeholder="명령이나 페이지 검색" aria-label="명령이나 페이지 검색">
         </div>
-        <div class="cherrie-command-palette__list" role="listbox" aria-label="명령">
+        <div class="cherrie-command-palette__list" data-cherrie-part="list" role="listbox" aria-label="명령">
           <div class="cherrie-command-palette__group" role="group" aria-labelledby="cp-s-g1">
             <div class="cherrie-command-palette__group-label" id="cp-s-g1" role="presentation">최근</div>
             <div class="cherrie-command-palette__item" role="option" aria-selected="true"><i class="cherrie-icon cherrie-command-palette__icon" data-icon="gear"></i><span class="cherrie-command-palette__text"><span class="cherrie-command-palette__name">프로젝트 설정</span><span class="cherrie-command-palette__hint">설정</span></span></div>
@@ -90,14 +90,14 @@ body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg
   </div>
 </div>
 </div>
-<script>
+<script type="module">
 (() => {
   const cp = document.getElementById("command-palette"), out = document.getElementById("pv-out");
   document.getElementById("pv-cp-clear").addEventListener("click", () => {
     const inp = cp.querySelector(".cherrie-command-palette__input");
     inp.value = ""; inp.dispatchEvent(new Event("input")); inp.focus();
   });
-  Cherrie.commandPalette.setItems(cp, [
+  Cherrie.get(cp).setItems([
     { id: "recent-settings", group: "최근", name: "프로젝트 설정", hint: "설정", icon: "gear" },
     { id: "recent-report", group: "최근", name: "지난주 보고서", hint: "문서", icon: "file-text" },
     { id: "page-home", group: "페이지", name: "홈", hint: "대시보드", icon: "house", kbd: "G H" },

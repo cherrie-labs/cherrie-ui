@@ -18,14 +18,14 @@ CLI는 제품 폴더 `cherrie/`에 고른 부품(과 그 부품이 쓰는 부품
 
 React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 CSS를 한 번 불러오고 `cherrie/react`의 부품을 쓴다(React 18 이상). 이 길에서는 바닐라 스크립트(`cherrie.js`)를 부르지 않는다. 생성 부품이 스스로 행동을 붙인다.
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 35개(토큰 포함)와 스크립트 20개 · 아이콘 16개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 35.9KB · JS 약 59.3KB다(전체 압축판은 CSS 42.4KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 27개(토큰 포함)와 스크립트 22개 · 아이콘 10개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 30.2KB · JS 약 77.2KB다(전체 압축판은 CSS 42.4KB · JS 167.7KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/alert.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/bottom-sheet.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chart.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chat.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/code-block.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/command-palette.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/context-menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/diagram.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/empty.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/filter-bar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/kbd.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/listbox.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mermaid.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mobile-nav.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/multi-select.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/prose.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/select.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/skeleton.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/spinner.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tabs.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tag.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/text.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tooltip.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
-<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/arrow-down.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/arrow-left.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/caret-down.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/caret-right.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/check.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/copy.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/file-text.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/funnel.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/gear.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/house.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/magnifying-glass.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/plus.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/trash.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/users.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/warning-circle.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/x.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/02-format.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/03-listbox.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/bottom-sheet.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/chart-actions.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/chart.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/chat-actions.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/chat.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/code-block-actions.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/code-block.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/command-palette.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/diagram-render.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/dialog.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/drawer.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/filter-bar.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/mermaid-actions.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/mermaid.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/multi-select.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/select.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/alert.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chart.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chat.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/code-block.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/command-palette.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/copy-button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/diagram.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/empty.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/example.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/kbd.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mermaid.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/page.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/prose.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/skeleton.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tabs.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/text.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tooltip.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
+<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/caret-down.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/check.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/copy.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/file-text.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/gear.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/house.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/magnifying-glass.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/trash.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/users.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/warning-circle.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/02-format.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/chart.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/chat.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/code-block.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/diagram-render.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/example.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/mermaid.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-runtime.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-stack.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-dialog.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-chart.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-chat-panel.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-chat.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-float.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-listbox.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-command-palette.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-composer.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-copy-button.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-segmented.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-start.min.js"></script>
 ```
 
-이 묶음에 든 아이콘: `arrow-down`, `arrow-left`, `caret-down`, `caret-right`, `check`, `copy`, `file-text`, `funnel`, `gear`, `house`, `magnifying-glass`, `plus`, `trash`, `users`, `warning-circle`, `x`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 CLI에는 `npx cherrie add --icons <이름,…>`을 돌리고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
+이 묶음에 든 아이콘: `caret-down`, `check`, `copy`, `file-text`, `gear`, `house`, `magnifying-glass`, `trash`, `users`, `warning-circle`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 CLI에는 `npx cherrie add --icons <이름,…>`을 돌리고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
 
 부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, CSS 는 `tokens.min.css`를 맨 앞에 두고 나머지 `css/…`를 파일 이름 차례로, JS 는 `js/00-core.min.js`, `icons/…`(이름 차례), `js/01-icons.min.js`, 나머지 `js/…`(파일 이름 차례) 순으로 잇는다. 한 주소가 8,000자를 넘으면 차례를 지킨 채 두 주소로 나눠 `<link>`·`<script>`를 한 줄씩 더 둔다. CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다).
 
@@ -127,7 +127,7 @@ React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 
 - `class="cherrie-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
 - `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
 - 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 Cherrie CSS 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
-- 묶음 주소에 든 원천 파일. CSS 조각: `00-base.css`, `alert.css`, `avatar.css`, `bottom-sheet.css`, `button.css`, `chart.css`, `chat.css`, `code-block.css`, `command-palette.css`, `context-menu.css`, `diagram.css`, `dialog.css`, `drawer.css`, `empty.css`, `field.css`, `filter-bar.css`, `icon.css`, `kbd.css`, `listbox.css`, `menu.css`, `mermaid.css`, `mobile-nav.css`, `multi-select.css`, `prose.css`, `segmented.css`, `select.css`, `skeleton.css`, `spinner.css`, `table.css`, `tabs.css`, `tag.css`, `text.css`, `tooltip.css`, `zz-reduced-motion.css`. 전용 스크립트: `01-icons.js`, `02-format.js`, `03-listbox.js`, `bottom-sheet.js`, `chart-actions.js`, `chart.js`, `chat-actions.js`, `chat.js`, `code-block-actions.js`, `code-block.js`, `command-palette.js`, `diagram-render.js`, `dialog.js`, `drawer.js`, `filter-bar.js`, `mermaid-actions.js`, `mermaid.js`, `multi-select.js`, `select.js`. 아이콘: `arrow-down`, `arrow-left`, `caret-down`, `caret-right`, `check`, `copy`, `file-text`, `funnel`, `gear`, `house`, `magnifying-glass`, `plus`, `trash`, `users`, `warning-circle`, `x`.
+- 묶음 주소에 든 원천 파일. CSS 조각: `00-base.css`, `alert.css`, `avatar.css`, `button.css`, `chart.css`, `chat.css`, `code-block.css`, `command-palette.css`, `copy-button.css`, `diagram.css`, `dialog.css`, `drawer.css`, `empty.css`, `example.css`, `icon.css`, `kbd.css`, `mermaid.css`, `page.css`, `prose.css`, `segmented.css`, `skeleton.css`, `table.css`, `tabs.css`, `text.css`, `tooltip.css`, `zz-reduced-motion.css`. 전용 스크립트: `01-icons.js`, `02-format.js`, `chart.js`, `chat.js`, `code-block.js`, `diagram-render.js`, `example.js`, `h-chart.js`, `h-chat-panel.js`, `h-chat.js`, `h-command-palette.js`, `h-composer.js`, `h-copy-button.js`, `h-dialog.js`, `h-float.js`, `h-listbox.js`, `h-runtime.js`, `h-segmented.js`, `h-stack.js`, `h-start.js`, `mermaid.js`. 아이콘: `caret-down`, `check`, `copy`, `file-text`, `gear`, `house`, `magnifying-glass`, `trash`, `users`, `warning-circle`.
 - 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--cherrie-`를 붙여 `var(--cherrie-space-16)`·`var(--cherrie-border)`·`var(--cherrie-text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
 - 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
 - 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `cherrie-cluster`, 세로 쌓기는 `cherrie-stack`, 칸 나누기는 `cherrie-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
@@ -146,21 +146,21 @@ React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 
 
 ```html
 <dialog class="cherrie-command-palette" id="cp" data-cherrie="command-palette" aria-label="명령 팔레트">
-  <div class="cherrie-command-palette__panel">
+  <div class="cherrie-command-palette__panel" data-cherrie-part="panel">
     <div class="cherrie-command-palette__search">
       <i class="cherrie-icon" data-icon="magnifying-glass"></i>
-      <span class="cherrie-command-palette__crumb" hidden></span>
+      <span class="cherrie-command-palette__crumb" data-cherrie-part="crumb" hidden></span>
       <input class="cherrie-command-palette__input" placeholder="명령이나 페이지 검색" aria-label="명령이나 페이지 검색">
     </div>
-    <div class="cherrie-command-palette__list"></div>
-    <div class="cherrie-command-palette__empty" hidden></div>
+    <div class="cherrie-command-palette__list" data-cherrie-part="list"></div>
+    <div class="cherrie-command-palette__empty cherrie-empty" data-cherrie-part="empty" hidden></div>
     <div class="cherrie-command-palette__foot">…↑↓ 이동 · ↵ 실행 · esc 닫기</div>
   </div>
 </dialog>
 ```
 
 ```js
-Cherrie.commandPalette.setItems("cp", [
+Cherrie.get("cp").setItems([
   { id: "page-home", group: "페이지", name: "홈", hint: "대시보드", icon: "house", kbd: "G H" },
   { id: "theme", group: "동작", name: "테마 바꾸기", icon: "palette", children: [{ id: "dark", name: "어두운 테마" }] }
 ]);
@@ -176,8 +176,8 @@ document.getElementById("cp").addEventListener("cherrie-command-palette:run", e 
 - 화면 낭독기에는 제목과 설명이 읽힌다.
 
 ```html
-<div class="cherrie-command-palette__empty" hidden>
-  <div class="cherrie-command-palette__empty-actions">
+<div class="cherrie-command-palette__empty cherrie-empty" data-cherrie-part="empty" hidden>
+  <div class="cherrie-command-palette__empty-actions cherrie-empty__actions">
     <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="cp-clear">검색어 지우기</button>
   </div>
 </div>
@@ -244,14 +244,14 @@ import { CommandPalette } from "cherrie/react";
 <div class="cherrie-stack cherrie-stack--8">
   <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-open="command-palette"><i class="cherrie-icon" data-icon="magnifying-glass"></i>명령 검색 <kbd class="cherrie-kbd">⌘K</kbd></button>
   <dialog class="cherrie-command-palette" id="command-palette" data-cherrie="command-palette" aria-label="명령 팔레트">
-    <div class="cherrie-command-palette__panel">
+    <div class="cherrie-command-palette__panel" data-cherrie-part="panel">
       <div class="cherrie-command-palette__search">
-        <i class="cherrie-icon" data-icon="magnifying-glass"></i> <span class="cherrie-command-palette__crumb" hidden></span>
+        <i class="cherrie-icon" data-icon="magnifying-glass"></i> <span class="cherrie-command-palette__crumb" data-cherrie-part="crumb" hidden></span>
         <input class="cherrie-command-palette__input" type="text" placeholder="명령이나 페이지 검색" aria-label="명령이나 페이지 검색">
       </div>
-      <div class="cherrie-command-palette__list"></div>
-      <div class="cherrie-command-palette__empty" hidden>
-        <div class="cherrie-command-palette__empty-actions">
+      <div class="cherrie-command-palette__list" data-cherrie-part="list"></div>
+      <div class="cherrie-command-palette__empty cherrie-empty" data-cherrie-part="empty" hidden>
+        <div class="cherrie-command-palette__empty-actions cherrie-empty__actions">
           <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">검색어 지우기</button>
         </div>
       </div>
@@ -286,8 +286,8 @@ import { CommandPalette } from "cherrie/react";
 - 자주 쓰는 동작에는 `kbd`로 단축키를 알린다.
 
 ```html
-<div class="cherrie-command-palette__panel">
-  <div class="cherrie-command-palette__list" role="listbox" aria-label="명령">
+<div class="cherrie-command-palette__panel" data-cherrie-part="panel">
+  <div class="cherrie-command-palette__list" data-cherrie-part="list" role="listbox" aria-label="명령">
     <div class="cherrie-command-palette__item" role="option"><i class="cherrie-icon cherrie-command-palette__icon" data-icon="plus"></i><span class="cherrie-command-palette__text"><span class="cherrie-command-palette__name">프로젝트 만들기</span></span><span class="cherrie-command-palette__keys"><kbd class="cherrie-kbd">N</kbd></span></div>
     <div class="cherrie-command-palette__item" role="option"><i class="cherrie-icon cherrie-command-palette__icon" data-icon="gear"></i><span class="cherrie-command-palette__text"><span class="cherrie-command-palette__name">설정 열기</span></span></div>
     <div class="cherrie-command-palette__item" role="option"><i class="cherrie-icon cherrie-command-palette__icon" data-icon="sign-out"></i><span class="cherrie-command-palette__text"><span class="cherrie-command-palette__name">로그아웃</span></span></div>
@@ -302,8 +302,8 @@ import { CommandPalette } from "cherrie/react";
 - 하위 목록을 두 단계보다 깊게 만들지 않는다.
 
 ```html
-<div class="cherrie-command-palette__panel">
-  <div class="cherrie-command-palette__list" role="listbox" aria-label="명령">
+<div class="cherrie-command-palette__panel" data-cherrie-part="panel">
+  <div class="cherrie-command-palette__list" data-cherrie-part="list" role="listbox" aria-label="명령">
     <div class="cherrie-command-palette__item" role="option"><i class="cherrie-icon cherrie-command-palette__icon" data-icon="plus"></i><span class="cherrie-command-palette__text"><span class="cherrie-command-palette__name">새 프로젝트를 만들려면 이름과 공개 범위를 입력한 뒤 저장을 누르세요</span></span></div>
   </div>
 </div>
@@ -317,7 +317,7 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 
 | 키 | 동작 |
 | --- | --- |
-| ⌘K · Ctrl+K | 여는 법은 `data-cherrie-open="cp"` 단추, `Cherrie.commandPalette.open(el)`, 그리고 문서 전체에서 듣는 ⌘K·Ctrl+K다. |
+| ⌘K · Ctrl+K | 여는 법은 `data-cherrie-open="cp"` 단추, `Cherrie.get("cp").open()`, 그리고 문서 전체에서 듣는 ⌘K·Ctrl+K다. |
 | ↑ · ↓ · Enter | ↑↓로 옮기고(끝에서 돈다) Enter로 실행한다. |
 | Enter | `children`이 있는 항목은 Enter로 하위 목록에 들어가고 |
 | Backspace | 입력이 비었을 때 Backspace로 돌아온다. |
@@ -327,7 +327,7 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 
 ## 행동
 
-- 여는 법은 `data-cherrie-open="cp"` 단추, `Cherrie.commandPalette.open(el)`, 그리고 문서 전체에서 듣는 ⌘K·Ctrl+K다. 단축키를 끄려면 `data-shortcut="off"`를 단다. 한 문서에 팔레트가 여럿이면 한 번에 하나만 열린다. 다른 팔레트를 열면 열려 있던 것이 닫힌다. 단축키는 문서 순서로 첫째(`data-shortcut="off"`는 뺀다)만 연다. 초점이 쪽 안 iframe 안에 있을 때 키를 넘겨받는 일은 부품이 하지 않는다. 필요한 쪽이 직접 받는다(문서 사이트는 `armatura:shortcut` 메시지를 받는다).
+- 여는 법은 `data-cherrie-open="cp"` 단추, `Cherrie.get("cp").open()`, 그리고 문서 전체에서 듣는 ⌘K·Ctrl+K다. 단축키를 끄려면 `data-shortcut="off"`를 단다. 한 문서에 팔레트가 여럿이면 한 번에 하나만 열린다. 다른 팔레트를 열면 열려 있던 것이 닫힌다. 단축키는 문서 순서로 첫째(`data-shortcut="off"`는 뺀다)만 연다. 초점이 쪽 안 iframe 안에 있을 때 키를 넘겨받는 일은 부품이 하지 않는다. 필요한 쪽이 직접 받는다(문서 사이트는 `armatura:shortcut` 메시지를 받는다).
 - 항목은 `id`, `name`, `group`(묶음 머리), `hint`(보조), `icon`, `kbd`(문자열 또는 배열), `keywords`, `children`을 가진다. 검색은 이름·보조·`keywords`에서 일치를 찾고 일치한 부분을 굵게 보인다.
 - 키보드: ↑↓로 옮기고(끝에서 돈다) Enter로 실행한다. `children`이 있는 항목은 Enter로 하위 목록에 들어가고, 입력이 비었을 때 Backspace로 돌아온다. Esc는 닫는다.
 - 실행하면 `cherrie-command-palette:run`(`detail.id`, `detail.item`)이 올라오고 팔레트가 닫힌다. 닫히면 연 요소로 포커스가 돌아간다. 팔레트는 `<dialog>`이고 `showModal()`로 열려 뒤 문서는 브라우저가 비활성으로 둔다. 이름은 `<dialog>`의 `aria-label`이다.

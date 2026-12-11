@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | `index.html` | 내 할 일. 오늘·이번 주 마감(지난 것부터), 마감 지남 알림, 요약 숫자, 나에게 배정된 이슈, 알림(읽지 않은 수, 모두 읽음), 프로젝트 진행률, 팀 최근 활동. 위 막대의 알림 단추(모든 쪽)는 같은 알림을 Popover로 연다 | AppShell, SidebarNav, Menu(팀 바꾸기), Popover(알림), Drawer(휴대폰 메뉴), Heading, Alert, Stat, Grid, Section, List, Table, Badge, Progress, Timeline, Avatar, EmptyState, Skeleton, Toast |
 | `issues.html` | 이슈. 목록(정렬·검색·상태 거르기·쪽 넘김·여러 건 고르기)과 상태별 보드를 SegmentedControl로 바꾼다. 라벨·담당자는 MultiSelect로 거른다. 목록의 라벨 칸은 세 개까지만 한 줄에 두고 나머지를 「+N」으로 접는다. 행·카드를 누르면 1024px 이상에서는 앱 틀 상세 칸(480px, 비모달)에, 그보다 좁으면 서랍에 상세가 열린다. 상세 칸이 열린 동안 목록에서 ↑↓로 행을 옮기면 상세가 따라 바뀐다. 표는 `cherrie-table--compact`이고, 600px보다 좁으면 행이 목록 모양(1행 제목·상태, 2행 번호·우선순위·담당자·마감일)으로 쌓인다. 상태·담당자·마감일을 바꾸면 알림에 「되돌리기」가 붙는다. 행·카드에서 오른쪽 클릭(길게 누르기, 메뉴 키)으로 상태 바꾸기·담당자 지정·주소와 번호 복사·삭제를 한다(서랍에도 같은 동작이 있다). `?project=`로 열면 프로젝트 표지 자리가 생긴다 | DataTable(`th[data-narrow]`, `setCurrent`), AppShell 상세 칸, SegmentedControl, MultiSelect, Tag, OverflowList(라벨 칸), ContextMenu(행·카드), Card(눌리는 카드), ScrollArea(가로), Drawer, Select, Combobox, DateInput, Markdown(`cherrie-prose`), Checkbox, Progress, TextField, Timeline, Dialog, FormLayout, FieldValidate, AspectRatio, Toast |
-| `calendar.html` | 일정. 달력의 점이 그날 마감인 열린 이슈 수(셋까지)를 보이고, 날을 고르면 옆에 그날 마감인 이슈가 보인다. 달력 아래 한 줄이 보이는 달의 마감 수를 센다. 이슈를 누르면 같은 서랍이 열린다 | Calendar(`Cherrie.calendar.mount`, `marks`), Card, List, Badge, Drawer와 위 서랍 부품 |
+| `calendar.html` | 일정. 달력의 점이 그날 마감인 열린 이슈 수(셋까지)를 보이고, 날을 고르면 옆에 그날 마감인 이슈가 보인다. 달력 아래 한 줄이 보이는 달의 마감 수를 센다. 이슈를 누르면 같은 서랍이 열린다 | Calendar(`Cherrie.get("cal").setMarks`), Card, List, Badge, Drawer와 위 서랍 부품 |
 | `team.html` | 팀원(TemplateSettings 참고). 접속 상태(접속 중·자리 비움·오프라인, 마지막 활동 기준), 역할 바꾸기(바로 적용, 되돌리기), 마지막 관리자 지키기, 현지 시각과 서울과의 시차, 초대 대기(만료·다시 보내기·취소), 팀원 초대 폼, 내보내기 확인 대화상자 | Table, StatusDot, Select, Avatar, List, Badge, FormLayout, TextField, FieldValidate, Dialog, EmptyState, Toast |
 
 ## 데이터
@@ -77,14 +77,14 @@ faker 한국어판의 사용자 이름 생성기는 깨진 문자열을 내서 �
 | 어디서 보이나 | 무엇 | 원인 |
 | --- | --- | --- |
 | 사이드바, 모든 쪽 | 긴 프로젝트 이름이 줄임표 없이 사이드바 밖으로 잘린다. 그 때문에 같은 목록의 다른 항목까지 넓어져 개수(`cherrie-sidebar__count`)가 전부 보이지 않고, 선택 항목의 바탕도 오른쪽이 잘린다 | `cherrie-sidebar__label`에 `min-width: 0`과 줄임 처리가 없어 목록 폭이 가장 긴 이름을 따라 커진다(추정) |
-| 일정 | 달력의 「오늘」 테두리가 실제 오늘(이 기기의 날짜)에 붙는다. 화면 기준 시각 12-04가 아니라 12-05에 그려진다 | `Cherrie.dateUtil.today()`가 `new Date()`만 보고, Calendar·DateInput에 오늘을 넘기는 선택지가 없다. 캡처 날짜에 따라 화면이 바뀐다 |
+| 일정 | 달력의 「오늘」 테두리가 실제 오늘(이 기기의 날짜)에 붙는다. 화면 기준 시각 12-04가 아니라 12-05에 그려진다 | 날짜 부품이 오늘을 `new Date()`로만 읽고, Calendar·DateInput에 오늘을 넘기는 선택지가 없다. 캡처 날짜에 따라 화면이 바뀐다 |
 | 새 이슈 대화상자(`?act=new&invalid=1`) | 지난 마감일을 넣으면 DateInput이 「2026-12-04부터 고를 수 있습니다」를 띄우지만, 제출하는 순간 그 문장이 사라지고 칸에는 틀린 날짜가 그대로 보인다. 다른 칸이 맞으면 마감일 없이 만들어진다 | FieldValidate가 제출 때 같은 `cherrie-field__error` 상자를 `clear()`로 숨긴다. 보이는 칸은 값이 있고 꼴도 맞아 「통과」로 본다 |
-| 팀원 초대 폼 | (고쳐 피했다) 폼을 `innerHTML`로 넣은 직후 `submit` 듣개를 달면 틀린 메일로도 초대가 나간다 | FieldValidate는 MutationObserver로 나중에 붙어, 소비자 듣개가 먼저 돈다. `e.defaultPrevented` 검사가 무력해진다. 문서에 순서 조건이 없다. 이 쪽은 `Cherrie.init(view)`를 먼저 불러 피했다 |
+| 팀원 초대 폼 | (고쳐 피했다) 폼을 `innerHTML`로 넣은 직후 `submit` 듣개를 달면 틀린 메일로도 초대가 나간다 | FieldValidate는 MutationObserver로 나중에 붙어, 소비자 듣개가 먼저 돈다. `e.defaultPrevented` 검사가 무력해진다. 문서에 순서 조건이 없다. 이 쪽은 듣개를 달기 전에 `Cherrie.get("invite-form")`으로 폼을 먼저 붙여 피했다 |
 | 내 할 일 390px | 「오늘·이번 주 마감」 목록 오른쪽의 마감 배지(「12-01(화) · 3일 지남」)가 카드 밖으로 잘린다. 쪽 넘침은 45px | `cherrie-list__meta`가 줄지도 줄을 바꾸지도 않는다 |
 | 이슈 서랍, 휴대폰 대화상자 | 알림(Toast)이 서랍 아래 단추 줄과 휴대폰 시트의 본문·단추를 가린다 | 알림 영역이 늘 오른쪽 아래(휴대폰은 아래 전체 폭)에 뜨고, 열린 서랍·시트를 피하지 않는다 |
 | 일정 | `button.cherrie-link`가 브라우저 기본 단추 테두리를 그대로 그린다(지금은 글자 단추 `cherrie-btn--text`로 바꿨다) | Link는 `a`만 다룬다. README에 단추에 쓰지 말라는 말이 없다 |
 | 사이드바 | 팀(작업 공간) 바꾸기 자리가 없어 Menu 단추를 목록 위에 따로 얹었다. 768–1024px 레일 모드에서 이 단추는 줄어들지 않는다 | SidebarNav에 브랜드 옆 전환 단추 부분이 없다 |
-| 이벤트 이름 | DateInput은 `cherrie-date-input:change`와 옛 `date-input:change`를 함께 보내고, README는 옛 이름만 적었다. Calendar도 `cherrie-calendar:change`·`calendar:change` 둘이다 | 이름을 옮기는 중이라 문서와 코드가 다르다 |
+| 이벤트 이름 | DateInput은 `cherrie-date-input:change`와 옛 `cherrie-date-input:change`를 함께 보내고, README는 옛 이름만 적었다. Calendar도 `cherrie-calendar:change`·`cherrie-calendar:change` 둘이다 | 이름을 옮기는 중이라 문서와 코드가 다르다 |
 | 요약 숫자 라벨, 표 숫자 열 머리 | 낱말 사이가 넓다(소담 공방과 같다) | 고정폭 글꼴에 한글이 없다 |
 | 내 할 일 390px | 동작 단추가 제목과 설명 사이에 끼인다(소담 공방과 같다) | `cherrie-heading-row__actions` 배치 |
 | 이슈 목록, 라벨 칸 | 「+N」을 누르면 뜨는 상자가 표를 감싼 가로 스크롤 상자(`cherrie-table-wrap`)에 잘린다. 오른쪽 끝 행에서는 상자의 절반이 보이지 않고, 아래쪽 행에서는 표 스크롤이 늘어난다 | OverflowList 패널이 `position: absolute`라 overflow가 걸린 조상 안에서는 잘린다. README는 「overflow 조상을 피한다」고만 적었는데, 표 칸은 DataTable이 늘 감싸서 피할 수 없다 |

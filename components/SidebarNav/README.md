@@ -52,7 +52,7 @@
 
 - `data-cherrie="sidebar"`는 하위 목록 펼침을 맡는다. `aria-expanded`가 있는 단추를 누르면 `aria-controls`가 가리키는 목록의 `hidden`이 바뀐다.
 - 바깥 요소에 `data-select`를 달면 항목을 누를 때 `aria-current="page"`가 옮겨 가고 `a`의 이동은 막힌다(시연용). 실제 제품은 이 속성을 빼고 라우터가 `aria-current`를 건다. 선택이 바뀌면 `cherrie-sidebar:select` 이벤트가 오른다.
-- `Cherrie.sidebar.toggle(button, open?)`, `Cherrie.sidebar.select(item)`.
+- 명령형: `Cherrie.get(뿌리).toggle(목록 id, 열기?)`(목록 id는 단추의 `aria-controls` 값, 열기를 주지 않으면 뒤집는다), `Cherrie.get(뿌리).select(순번)`(항목 순번, 0부터).
 - 키보드: Tab으로 항목을 옮기고 Enter·Space로 누른다.
 - 개수(`cherrie-sidebar__count`)는 본문 글꼴 + `tabular-nums`다(2026-12-06).
 

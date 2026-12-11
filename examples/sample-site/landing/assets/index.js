@@ -44,15 +44,15 @@ App.ready(() => {
 
   const stepper = $("how-stepper"), prev = $("how-prev"), next = $("how-next");
   function showStep(i) {
-    Cherrie.stepper.set(stepper, i);
+    Cherrie.get(stepper).set(i);
     stepper.querySelectorAll(".cherrie-stepper__status").forEach((s, k) => { s.textContent = k === i ? " (보는 중)" : k < i ? " (지나옴)" : " (예정)"; });
     document.querySelectorAll("#how-screens [data-step]").forEach(el => { el.hidden = Number(el.getAttribute("data-step")) !== i; });
     $("how-cap").textContent = STEP_CAPS[i];
     $("how-pos").textContent = `${i + 1} / 3단계`;
     prev.disabled = i === 0; next.disabled = i === 2;
   }
-  prev.addEventListener("click", () => { showStep(Math.max(0, Cherrie.stepper.get(stepper) - 1)); if (prev.disabled) next.focus(); });
-  next.addEventListener("click", () => { showStep(Math.min(2, Cherrie.stepper.get(stepper) + 1)); if (next.disabled) prev.focus(); });
+  prev.addEventListener("click", () => { showStep(Math.max(0, Cherrie.get(stepper).get() - 1)); if (prev.disabled) next.focus(); });
+  next.addEventListener("click", () => { showStep(Math.min(2, Cherrie.get(stepper).get() + 1)); if (next.disabled) prev.focus(); });
   showStep(Math.min(2, Math.max(0, (Number(Q.get("step")) || 1) - 1)));
 
   /* ── 기능 1: 예약 문자 기록 ── */
@@ -85,13 +85,13 @@ App.ready(() => {
 
   /* ── 요금 ── */
   const billingEl = $("billing");
-  if (Q.get("billing") === "year") Cherrie.segmented.set(billingEl, "year");
+  if (Q.get("billing") === "year") Cherrie.get(billingEl).set("year");
   $("pricing-desc").textContent = `연간으로 내면 ${P.YEAR_FREE_MONTHS}달 치 요금을 뺍니다. 표시한 요금은 부가세를 포함합니다.`;
   $("pricing-foot").textContent = `한 달 문자를 다 쓰면 건당 ${P.EXTRA_SMS}원으로 더 보냅니다(「${plans[0].name}」 요금제는 다음 달 1일까지 멈춥니다). 남은 문자는 다음 달로 넘어가지 않습니다.`;
   $("q2-text").textContent = `넘어가지 않습니다. 매달 1일에 요금제의 문자 건수가 다시 채워집니다. 모자라면 건당 ${P.EXTRA_SMS}원으로 더 보내고, 그달 요금과 함께 결제합니다.`;
 
   function renderPlans() {
-    const billing = Cherrie.segmented.value(billingEl) || "month";
+    const billing = Cherrie.get(billingEl).value() || "month";
     $("plans").innerHTML = plans.map(p => {
       const pr = App.price(p, billing);
       const tid = `plan-${p.id}`;

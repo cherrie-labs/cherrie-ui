@@ -108,7 +108,7 @@ try {
   // FormLayout.showSummary 는 넘겨받은 순서와 상관없이 칸의 문서 순서로 적는다
   await load(form([]));
   await page.addScriptTag({ content: bundleJs });
-  await page.evaluate(() => Cherrie.formLayout.showSummary(document.querySelector('form'), [{ id: 'c', message: 'c' }, { id: 'zz', message: '없는 칸' }, { id: 'a', message: 'a' }, { id: 'b', message: 'b' }]));
+  await page.evaluate(() => Cherrie.get(document.querySelector('form')).showSummary([{ id: 'c', message: 'c' }, { id: 'zz', message: '없는 칸' }, { id: 'a', message: 'a' }, { id: 'b', message: 'b' }]));
   const order = await page.evaluate(() => [...document.querySelectorAll('.cherrie-form-layout__errors a')].map(a => a.getAttribute('href')));
   assert.deepEqual(order, ['#a', '#b', '#c', '#zz'], 'showSummary 가 문서 순서로 줄 세우고 없는 칸은 맨 뒤');
   no(await audit(['오류 요약 순서']), '오류 요약 순서', 'showSummary 로 채운 요약');

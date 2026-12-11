@@ -49,9 +49,9 @@
         </div>
         <div class="cherrie-form-layout__row">
           <div class="cherrie-field"><label class="cherrie-field__label" for="fl-role">역할</label>
-            <div class="cherrie-select-wrap"><select class="cherrie-select" id="fl-role"><option>편집자</option><option>관리자</option><option>보기 전용</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
+            <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="fl-role"><option>편집자</option><option>관리자</option><option>보기 전용</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
           <div class="cherrie-field"><label class="cherrie-field__label" for="fl-tz">시간대</label>
-            <div class="cherrie-select-wrap"><select class="cherrie-select" id="fl-tz"><option>서울 (UTC+9)</option><option>도쿄 (UTC+9)</option><option>런던 (UTC+0)</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
+            <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="fl-tz"><option>서울 (UTC+9)</option><option>도쿄 (UTC+9)</option><option>런던 (UTC+0)</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
         </div>
       </fieldset>
       <fieldset class="cherrie-form-layout__group">
@@ -76,7 +76,7 @@
       <form class="cherrie-form-layout cherrie-form-layout--horizontal" aria-label="조직 설정">
         <div class="cherrie-field"><label class="cherrie-field__label" for="fh-org">조직 이름</label><input class="cherrie-input" id="fh-org" value="디자인팀"><div class="cherrie-field__help">멤버 모두에게 보입니다.</div></div>
         <div class="cherrie-field"><label class="cherrie-field__label" for="fh-url">주소</label><input class="cherrie-input" id="fh-url" placeholder="design-team"><div class="cherrie-field__help">영문 소문자와 숫자, 하이픈만 쓸 수 있습니다.</div></div>
-        <div class="cherrie-field"><label class="cherrie-field__label" for="fh-lang">언어</label><div class="cherrie-select-wrap"><select class="cherrie-select" id="fh-lang"><option>한국어</option><option>English</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
+        <div class="cherrie-field"><label class="cherrie-field__label" for="fh-lang">언어</label><div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="fh-lang"><option>한국어</option><option>English</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
         <div class="cherrie-form-layout__actions"><button type="button" class="cherrie-btn cherrie-btn--text">취소</button><button type="button" class="cherrie-btn cherrie-btn--primary">저장</button></div>
       </form>
     </div>
@@ -101,11 +101,11 @@
         if (bad) errs.push({ id: c.id, message: c.msg });
       });
       ok.hidden = errs.length > 0;
-      if (errs.length) Cherrie.formLayout.showSummary(form, errs);
-      else Cherrie.formLayout.hideSummary(form);
+      if (errs.length) Cherrie.get("fl-form").showSummary(errs);
+      else Cherrie.get("fl-form").hideSummary();
     });
     form.addEventListener("reset", () => {
-      Cherrie.formLayout.hideSummary(form); ok.hidden = true;
+      Cherrie.get("fl-form").hideSummary(); ok.hidden = true;
       checks.forEach(c => { document.getElementById(c.id).removeAttribute("aria-invalid"); document.getElementById(`${c.id}-e`).hidden = true; });
     });
   })();
@@ -135,7 +135,7 @@
         <legend class="cherrie-form-layout__legend">권한</legend>
         <p class="cherrie-form-layout__desc">이 멤버가 할 수 있는 일을 정합니다.</p>
         <div class="cherrie-field"><label class="cherrie-field__label" for="dn-role-compact">역할</label>
-          <div class="cherrie-select-wrap"><select class="cherrie-select" id="dn-role-compact"><option>편집자</option><option>관리자</option><option>보기 전용</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
+          <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="dn-role-compact"><option>편집자</option><option>관리자</option><option>보기 전용</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
       </fieldset>
       <div class="cherrie-form-layout__actions">
         <button type="reset" class="cherrie-btn cherrie-btn--text">취소</button>
@@ -163,7 +163,7 @@
         <legend class="cherrie-form-layout__legend">권한</legend>
         <p class="cherrie-form-layout__desc">이 멤버가 할 수 있는 일을 정합니다.</p>
         <div class="cherrie-field"><label class="cherrie-field__label" for="dn-role-regular">역할</label>
-          <div class="cherrie-select-wrap"><select class="cherrie-select" id="dn-role-regular"><option>편집자</option><option>관리자</option><option>보기 전용</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
+          <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="dn-role-regular"><option>편집자</option><option>관리자</option><option>보기 전용</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
       </fieldset>
       <div class="cherrie-form-layout__actions">
         <button type="reset" class="cherrie-btn cherrie-btn--text">취소</button>
@@ -191,7 +191,7 @@
         <legend class="cherrie-form-layout__legend">권한</legend>
         <p class="cherrie-form-layout__desc">이 멤버가 할 수 있는 일을 정합니다.</p>
         <div class="cherrie-field"><label class="cherrie-field__label" for="dn-role-spacious">역할</label>
-          <div class="cherrie-select-wrap"><select class="cherrie-select" id="dn-role-spacious"><option>편집자</option><option>관리자</option><option>보기 전용</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
+          <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="dn-role-spacious"><option>편집자</option><option>관리자</option><option>보기 전용</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
       </fieldset>
       <div class="cherrie-form-layout__actions">
         <button type="reset" class="cherrie-btn cherrie-btn--text">취소</button>

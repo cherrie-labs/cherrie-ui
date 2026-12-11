@@ -29,10 +29,10 @@
     <div class="pv-cap">여러 개 켜기 (role=group) — 방향키로 옮기고 Space 로 켠다.</div>
     <div class="pv-row">
       <div class="cherrie-toggle-group" data-cherrie="toggle-group" data-mode="multiple" aria-label="보이는 열" id="pv-multi">
-        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline" data-value="이름" aria-pressed="true">이름</button>
-        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline" data-value="상태" aria-pressed="true">상태</button>
-        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline" data-value="담당자" aria-pressed="false">담당자</button>
-        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline" data-value="마감일" aria-pressed="false">마감일</button>
+        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline" data-value="이름" data-cherrie="toggle-button" aria-pressed="true">이름</button>
+        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline" data-value="상태" data-cherrie="toggle-button" aria-pressed="true">상태</button>
+        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline" data-value="담당자" data-cherrie="toggle-button" aria-pressed="false">담당자</button>
+        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline" data-value="마감일" data-cherrie="toggle-button" aria-pressed="false">마감일</button>
       </div>
     </div>
     <p class="pv-out" id="pv-multi-out" aria-live="polite">켜진 열: 이름, 상태</p>
@@ -41,9 +41,9 @@
     <div class="pv-cap">하나만 (role=radiogroup) — 글자 정렬</div>
     <div class="pv-row">
       <div class="cherrie-toggle-group cherrie-toggle-group--outline" data-cherrie="toggle-group" data-mode="single" aria-label="글자 정렬" id="pv-single">
-        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-value="왼쪽" aria-label="왼쪽 정렬" aria-checked="true"><i class="cherrie-icon" data-icon="text-align-left"></i></button>
-        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-value="가운데" aria-label="가운데 정렬" aria-checked="false"><i class="cherrie-icon" data-icon="text-align-center"></i></button>
-        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-value="오른쪽" aria-label="오른쪽 정렬" aria-checked="false"><i class="cherrie-icon" data-icon="text-align-right"></i></button>
+        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-cherrie="toggle-button" data-value="왼쪽" aria-label="왼쪽 정렬" aria-checked="true"><i class="cherrie-icon" data-icon="text-align-left"></i></button>
+        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-cherrie="toggle-button" data-value="가운데" aria-label="가운데 정렬" aria-checked="false"><i class="cherrie-icon" data-icon="text-align-center"></i></button>
+        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-cherrie="toggle-button" data-value="오른쪽" aria-label="오른쪽 정렬" aria-checked="false"><i class="cherrie-icon" data-icon="text-align-right"></i></button>
       </div>
     </div>
     <p class="pv-out" id="pv-single-out" aria-live="polite">정렬: 왼쪽</p>
@@ -52,9 +52,9 @@
     <div class="pv-cap">글자 칸 · 꺼진 칸이 있는 묶음</div>
     <div class="pv-row">
       <div class="cherrie-toggle-group cherrie-toggle-group--outline" data-cherrie="toggle-group" data-mode="single" aria-label="보기 방식">
-        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm" aria-checked="true">목록</button>
-        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm" aria-checked="false">카드</button>
-        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm" aria-checked="false" disabled>지도</button>
+        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm" data-cherrie="toggle-button" aria-checked="true">목록</button>
+        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm" data-cherrie="toggle-button" aria-checked="false">카드</button>
+        <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm" data-cherrie="toggle-button" aria-checked="false" disabled>지도</button>
       </div>
     </div>
   </section>

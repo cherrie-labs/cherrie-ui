@@ -18,7 +18,7 @@
      다시 열면 #c= 를 먼저 읽는다. CompressionStream 이 없거나 deflate-raw 를 못 하면 #t= 에 줄이지 않은 글을 담는다.
      주소를 읽지 못하면(잘린 주소) 경고 토스트를 띄운다. 복사한 주소가 8,000자를 넘으면 내려받기를 권하는 토스트를 띄운다.
    - 내려받기: 편집 칸 글에서 상대 주소(src·href)를 이 쪽 기준 절대 주소로 바꾼 HTML 파일. 같은 곳에서 열면 그대로 보인다.
-   쓰는 부품: PageHeader, Button, SegmentedControl, Select, CodeBlock(면·문법 색), Toast, CopyButton(Cherrie.copy). */
+   쓰는 부품: PageHeader, Button, SegmentedControl, Select, CodeBlock(면·문법 색), Toast, CopyButton. */
 SystemApp.boot((data, view) => {
   const S = SystemApp, esc = S.esc, code = S.code;
   const P = window.PlaygroundData || { assets: {}, themes: [], templates: [], examples: [] };
@@ -69,10 +69,10 @@ ${body}
   const MODES = [{ v: "light", label: "밝음" }, { v: "dark", label: "어두움" }];
 
   function segmented(name, label, options, value) {
-    return `<div class="cherrie-segmented cherrie-segmented--sm" data-cherrie="segmented" role="radiogroup" aria-label="${esc(label)}" data-pg="${name}"><span class="cherrie-segmented__thumb" aria-hidden="true"></span>${options.map(o => `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="pg-${name}" value="${o.v}"${o.v === value ? " checked" : ""}><span>${o.label}</span></label>`).join("")}</div>`;
+    return `<div class="cherrie-segmented cherrie-segmented--sm" data-cherrie="segmented" role="radiogroup" aria-label="${esc(label)}" data-pg="${name}"><span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>${options.map(o => `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="pg-${name}" value="${o.v}"${o.v === value ? " checked" : ""}><span>${o.label}</span></label>`).join("")}</div>`;
   }
   function select(id, label, optionsHtml) {
-    return `<div class="cherrie-select-wrap app-pg__select"><select class="cherrie-select cherrie-select--sm" id="${id}" aria-label="${esc(label)}">${optionsHtml}</select><i class="cherrie-icon" data-icon="caret-down"></i></div>`;
+    return `<div class="cherrie-select-wrap app-pg__select" data-cherrie="select"><select class="cherrie-select cherrie-select--sm" id="${id}" aria-label="${esc(label)}">${optionsHtml}</select><i class="cherrie-icon" data-icon="caret-down"></i></div>`;
   }
   const sourceOptions = (P.templates.length ? `<optgroup label="템플릿 ${P.templates.length}개">${sources.filter(s => s.kind === "template").map(s => `<option value="${esc(s.id)}">${esc(s.label)}</option>`).join("")}</optgroup>` : "")
     + (() => {
@@ -285,14 +285,16 @@ ${body}
   });
 
   /* ── 주소 복사 · 내려받기 ── */
+  /* 알림 영역은 playground.html 이 두는 #toast-region 이다. 아직 못 붙었으면 null */
+  const toastRegion = () => (window.Cherrie && Cherrie.get ? Cherrie.get("toast-region") : null);
   view.querySelector("#pg-share").addEventListener("click", async () => {
     clearTimeout(timer);
     render();
-    const toast = window.Cherrie && Cherrie.toast;
+    const toast = toastRegion();
     try {
       await save();
       const url = location.href;
-      await Cherrie.copy.write(url);
+      await navigator.clipboard.writeText(url);
       if (!toast) return;
       if (url.length > SHARE_WARN) toast.show({ tone: "warning", title: `주소를 복사했지만 ${url.length.toLocaleString("ko-KR")}자로 깁니다`, text: "메신저나 이슈 트래커가 긴 주소를 자르면 받는 쪽에서 코드가 열리지 않습니다. 「HTML 내려받기」로 파일을 보내 주세요." });
       else toast.show({ tone: "success", title: "주소를 복사했습니다", text: "이 주소를 열면 지금 코드와 테마·폭이 그대로 열립니다." });
@@ -329,7 +331,7 @@ ${body}
     let state = null, broken = false;
     try { state = location.hash ? await decode(location.hash) : null; } catch (e) { state = null; broken = true; }
     if (/^#[ct]=/.test(location.hash) && !(state && typeof state.code === "string")) broken = true;
-    if (broken && window.Cherrie && Cherrie.toast) Cherrie.toast.show({ tone: "warning", title: "주소에 담긴 코드를 열지 못했습니다", text: "주소가 잘렸거나 이 브라우저가 압축을 풀지 못합니다. 보낸 사람에게 HTML 파일을 받아 주세요." });
+    if (broken && toastRegion()) toastRegion().show({ tone: "warning", title: "주소에 담긴 코드를 열지 못했습니다", text: "주소가 잘렸거나 이 브라우저가 압축을 풀지 못합니다. 보낸 사람에게 HTML 파일을 받아 주세요." });
     if (state && typeof state.code === "string") {
       if (state.theme === "light" || state.theme === "dark") mode = state.theme;
       if (WIDTHS.some(w => w.v === state.width)) width = state.width;
@@ -351,7 +353,7 @@ ${body}
     const asked = fromParams();
     if ((params.get("template") || params.get("component")) && !asked) {
       status.textContent = "주소가 가리키는 템플릿이나 예시가 없어 기본 예시를 열었다.";
-      if (window.Cherrie && Cherrie.toast) Cherrie.toast.show({ tone: "warning", title: "불러올 코드를 찾지 못했습니다", text: "주소의 이름을 확인해 주세요. 기본 예시를 열었습니다." });
+      if (toastRegion()) toastRegion().show({ tone: "warning", title: "불러올 코드를 찾지 못했습니다", text: "주소의 이름을 확인해 주세요. 기본 예시를 열었습니다." });
     }
     load(asked || fallback);
   }

@@ -15,7 +15,7 @@
 ```html
 <div class="cherrie-field">
   <label class="cherrie-field__label" for="role">역할</label>
-  <div class="cherrie-select-wrap">
+  <div class="cherrie-select-wrap" data-cherrie="select">
     <select class="cherrie-select" id="role">
       <option>관리자</option>
       <option selected>편집자</option>
@@ -25,8 +25,8 @@
 </div>
 ```
 
-- `data-cherrie`를 달지 않는다. 스크립트(`select.js`)가 `select.cherrie-select`마다 한 번 붙는다. 스크립트가 나중에 그린 마크업 안의 칸에도 붙는다.
-- 화살표 아이콘은 `cherrie-select-wrap` 안에서 `select` 뒤에 둔다. 감싸개가 없으면 스크립트가 블록 감싸개(`div.cherrie-select-wrap`)와 화살표를 만든다. 그래서 글 줄 안에 둔 `select`도 제 줄을 차지한다.
+- `select`는 `data-cherrie="select"`를 단 `div.cherrie-select-wrap` 안에 둔다. 감싸개가 뿌리다. 감싸지 않은 `select`에는 스크립트가 붙지 않는다. 글 줄 안에 둘 때는 `span`으로 감싼다. 스크립트가 나중에 그린 마크업 안의 감싸개에도 붙는다.
+- 화살표 아이콘은 `cherrie-select-wrap` 안에서 `select` 뒤에 직접 둔다.
 - 이름·도움말·오류는 `TextField`와 같은 `cherrie-field` 틀이다.
 - 작은 칸은 `cherrie-select--sm`, 큰 칸은 `cherrie-select--lg`다. 트리거가 같은 클래스를 받는다.
 - 묶음은 `optgroup`, 꺼진 항목은 `option disabled`, 목록에서 뺄 항목은 `option hidden`이다.
@@ -51,12 +51,12 @@
 - 글자를 치면 그 글자로 시작하는 항목으로 간다. 이어 치면 이어진 글자로 찾고, 같은 글자를 거듭 치면 그 글자로 시작하는 다음 항목으로 간다. 한글은 첫소리로도 맞춘다(「ㅂ」→「보통」). 닫힌 트리거에서 치면 열면서 찾는다.
 - 활성 항목은 포커스가 아니라 `aria-activedescendant`로 가리킨다. 시트에서는 목록 자신이 포커스를 받는다.
 - 고르면 스크립트가 원본의 값을 바꾸고, 원본에서 `input`, `change`가 차례로 올라온다. 같은 항목을 다시 고르면 이벤트가 나지 않는다.
-- 원본을 스크립트로 바꿔도 트리거가 따라온다: `select.value = …`, `selectedIndex`, `option` 더하기·지우기, `option`의 `selected`·`label`·`hidden`·`disabled` 속성, 원본의 `disabled`·`aria-invalid` 속성, 폼 `reset`. 속성이 아니라 속성값(`option.selected = true`)을 바꾸고 `change`를 올리지 않았다면 `Cherrie.select.sync(select)`를 부른다.
+- 원본을 스크립트로 바꿔도 트리거가 따라온다: `select.value = …`, `selectedIndex`, `option` 더하기·지우기, `option`의 `selected`·`label`·`hidden`·`disabled` 속성, 원본의 `disabled`·`aria-invalid` 속성, 폼 `reset`. 속성이 아니라 속성값(`option.selected = true`)을 바꾸고 `change`를 올리지 않았다면 `Cherrie.sync(select)`로 다시 읽힌다.
 - 원본의 `aria-invalid`는 한 박자 늦게(다음 마이크로태스크) 트리거에 옮겨진다. 같은 묶음에 틀린 칸이 남았는지 셀 때는 원본 칸만 센다(`[aria-invalid="true"]:not(.cherrie-select__trigger)`). `field-validate`가 그렇게 센다.
 - 열린 트리거는 테두리 색을 바꾸지 않는다. 열린 것은 목록과 `aria-expanded`가 알린다. 틀린 칸은 열어도 빨간 테두리가 남는다.
 - 꺼진 항목은 바탕 없이 옅은 글자(`text-disabled`)로만 보인다. 키보드·마우스가 가리키는 항목만 `surface-hover` 바탕이다. 손가락으로 연 시트는 가리키는 항목도 칠하지 않는다.
 - 값이 빈 첫 항목(「선택해 주세요」)이 골라져 있으면 트리거 글자가 자리 글자처럼 옅다(`text-3`).
-- 명령형: `Cherrie.select.open(select, { focus, sheet })`, `close(select)`, `sync(select)`. `focus: false`면 포커스를 옮기지 않고, `sheet: false`면 휴대폰에서도 팝업으로 연다.
+- 명령형: `Cherrie.get(감싸개).open({ focus, sheet })`, `Cherrie.get(감싸개).close()`. `focus: false`면 포커스를 옮기지 않고, `sheet: false`면 휴대폰에서도 팝업으로 연다. 원본을 코드로 바꾼 뒤 바로 다시 읽히려면 `Cherrie.sync(select)`를 부른다.
 
 ## 소비자가 주는 것
 
@@ -75,7 +75,7 @@
 ```html
 <div class="cherrie-field">
   <label class="cherrie-field__label" for="dd-sl-a">역할</label>
-  <div class="cherrie-select-wrap">
+  <div class="cherrie-select-wrap" data-cherrie="select">
     <select class="cherrie-select" id="dd-sl-a"><option>관리자</option><option>편집자</option><option>보기만</option></select>
     <i class="cherrie-icon" data-icon="caret-down"></i>
   </div>
@@ -91,7 +91,7 @@
 
 ```html
 <div class="cherrie-field">
-  <div class="cherrie-select-wrap">
+  <div class="cherrie-select-wrap" data-cherrie="select">
     <select class="cherrie-select" id="dd-sl-b"><option>역할을 고르세요</option><option>관리자</option><option>편집자</option></select>
     <i class="cherrie-icon" data-icon="caret-down"></i>
   </div>

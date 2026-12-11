@@ -75,7 +75,7 @@
         id: f.id,
         message: flagged[f.id]
       }));
-      if (list.length) Cherrie.formLayout.showSummary(form, list); else Cherrie.formLayout.hideSummary(form);
+      if (list.length) Cherrie.get(form).showSummary(list); else Cherrie.get(form).hideSummary();
     }
     function run(subset) {
       const bad = [];
@@ -98,7 +98,7 @@
     form.addEventListener("change", recheck);
     return {
       run,
-      reset() { fields.forEach(f => { flagged[f.id] = false; clear(f); }); Cherrie.formLayout.hideSummary(form); }
+      reset() { fields.forEach(f => { flagged[f.id] = false; clear(f); }); Cherrie.get(form).hideSummary(); }
     };
   }
 

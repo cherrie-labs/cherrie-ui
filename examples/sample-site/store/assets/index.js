@@ -46,9 +46,9 @@ App.boot((data, view) => {
   const CARET = '<i class="cherrie-icon" data-icon="caret-down" aria-hidden="true"></i>';
   const priceGroup = `<div class="cherrie-popover-anchor"><button type="button" class="cherrie-btn cherrie-btn--secondary app-price-btn" data-cherrie="popover" aria-controls="price-pop"><span id="price-label">가격</span>${CARET}</button><div class="cherrie-popover" id="price-pop" aria-labelledby="price-pop-t"><h2 class="cherrie-popover__title" id="price-pop-t">가격 상한</h2><div class="cherrie-popover__body"><div class="cherrie-slider app-price-slider" data-cherrie="slider" data-unit="원" data-format="comma"><div class="cherrie-slider__head"><label class="cherrie-slider__label" for="price">이 값 이하</label><output class="cherrie-slider__value" for="price" aria-live="polite">${F.number(PMAX)}원</output></div><input class="cherrie-slider__input" id="price" type="range" min="${PMIN}" max="${PMAX}" step="${PSTEP}" value="${PMAX}"><div class="cherrie-slider__scale"><span>${F.number(PMIN)}원</span><span>${F.number(PMAX)}원</span></div></div></div></div></div>`;
   const stockCheck = `<label class="cherrie-check app-chip-check"><input type="checkbox" id="avail"><span class="cherrie-check__box"><svg class="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>품절 빼기</span></label>`;
-  const sortGroup = `<div class="cherrie-filter-bar__group app-shop-filters__sort"><div class="cherrie-select-wrap"><select class="cherrie-select cherrie-select--sm" id="sort" aria-label="정렬">${SORTS.map(s => `<option value="${s.key}"${state.sort === s.key ? " selected" : ""}>${s.label}</option>`).join("")}</select>${CARET}</div></div>`;
+  const sortGroup = `<div class="cherrie-filter-bar__group app-shop-filters__sort"><div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select cherrie-select--sm" id="sort" aria-label="정렬">${SORTS.map(s => `<option value="${s.key}"${state.sort === s.key ? " selected" : ""}>${s.label}</option>`).join("")}</select>${CARET}</div></div>`;
   view.innerHTML = `<div class="cherrie-stack cherrie-stack--block">${head}<div class="cherrie-filter-bar app-shop-filters" data-cherrie="filter-bar" role="group" aria-label="상품 거르기"><p class="app-count" id="count" aria-live="polite"></p><div class="cherrie-filter-bar__group app-shop-filters__stock" role="group" aria-label="가격과 재고" data-narrow="sheet">${priceGroup}${stockCheck}</div>${sortGroup}</div><div id="results"></div></div>`;
-  Cherrie.slider.set(document.getElementById("price").closest(".cherrie-slider"), state.price);
+  Cherrie.get(document.getElementById("price").closest(".cherrie-slider")).set(state.price);
   document.getElementById("avail").checked = state.avail;
 
   const results = document.getElementById("results"), count = document.getElementById("count");
@@ -82,7 +82,7 @@ App.boot((data, view) => {
     if (reset) reset.addEventListener("click", () => {
       state = { cat: "all", price: PMAX, avail: false, sort: state.sort };
       markCat();
-      Cherrie.slider.set(document.getElementById("price").closest(".cherrie-slider"), PMAX);
+      Cherrie.get(document.getElementById("price").closest(".cherrie-slider")).set(PMAX);
       document.getElementById("avail").checked = false;
       sync();
     });

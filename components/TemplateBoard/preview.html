@@ -83,9 +83,9 @@
   </div>
 
   <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="bd-nav" data-cherrie="drawer" aria-label="주 메뉴">
-    <section class="cherrie-drawer cherrie-drawer--left">
+    <section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel">
       <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">팀 작업</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
-      <div class="cherrie-drawer__body">
+      <div class="cherrie-drawer__body" data-cherrie-part="body">
         <nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="주 메뉴">
           <div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list">
             <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="house"></i><span class="cherrie-sidebar__label">홈</span></a></li>
@@ -99,6 +99,7 @@
   </dialog>
 </div>
 
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <script>
 (() => {
   // 카드와 열. 화면의 개수·마감 표시는 모두 이 목록에서 센다. 사람 이름은 지어낸 예시다
@@ -119,14 +120,18 @@
   const LABELS = ["디자인", "개발", "기획"];
   const filter = { q: "", labels: new Set(), mine: false };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const U = () => Cherrie.dateUtil;
+  // 날짜 계산: 보드 전용 도우미(로컬 날짜 기준)
+  const U = {
+    today() { const n = Cherrie.now(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); },
+    parseISO(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null; },
+  };
 
-  // 마감: 날짜 글자(YYYY-MM-DD)를 그 지역 자정으로 읽고(dateUtil.parseISO) 시스템 짧은 꼴(MM-DD)로 쓴다.
-  // 지남 판정도 기준 시각의 오늘(dateUtil.today)과 견준다
+  // 마감: 날짜 글자(YYYY-MM-DD)를 그 지역 자정으로 읽고(U.parseISO) 시스템 짧은 꼴(MM-DD)로 쓴다.
+  // 지남 판정도 기준 시각의 오늘(U.today)과 견준다
   function due(c) {
     if (!c.due) return "";
-    const d = U().parseISO(c.due);
-    const late = c.col !== "done" && d < U().today();
+    const d = U.parseISO(c.due);
+    const late = c.col !== "done" && d < U.today();
     const md = Cherrie.format.date(d, "short");
     return late ? `<span class="cherrie-badge cherrie-badge--warning"><span class="cherrie-badge__dot"></span>${md} 마감 지남</span>` : `<span class="cherrie-card__meta">${md} 마감</span>`;
   }
@@ -178,9 +183,9 @@
     document.getElementById("bd-mine").addEventListener("click", e => { filter.mine = !filter.mine; e.currentTarget.setAttribute("aria-pressed", String(filter.mine)); draw(); });
     board.addEventListener("click", e => {
       if (e.target.closest(".app-board__card > a")) { e.preventDefault(); return; }
-      if (e.target.closest("[data-add]")) Cherrie.toast.show({ tone: "info", title: "카드 만들기 화면은 이 견본에 없습니다" });
+      if (e.target.closest("[data-add]")) Cherrie.get("toast-region").show({ tone: "info", title: "카드 만들기 화면은 이 견본에 없습니다" });
     });
-    document.getElementById("bd-new").addEventListener("click", () => { Cherrie.toast.show({ tone: "info", title: "카드 만들기 화면은 이 견본에 없습니다" }); });
+    document.getElementById("bd-new").addEventListener("click", () => { Cherrie.get("toast-region").show({ tone: "info", title: "카드 만들기 화면은 이 견본에 없습니다" }); });
 
     // 키보드: Alt+←→ 는 옆 열 맨 위로, Alt+↑↓ 는 보이는 카드 사이에서 한 칸. 옮긴 뒤 포커스는 그 카드에 남는다.
     // 위아래 한 칸은 거르기로 숨은 카드를 세지 않는다 — 화면에서 바로 위(아래) 카드와 자리를 바꾼다

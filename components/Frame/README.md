@@ -87,7 +87,7 @@
 
 ## 행동
 
-`Cherrie.register("frame")`이 CSS에 없는 셋만 맡는다.
+`data-cherrie="frame"`이 달린 틀의 행동 층이 CSS에 없는 셋만 맡는다.
 
 - 서랍이 열린 동안 틀의 다른 영역을 `inert`로 둔다. `popover`는 뒤를 비활성으로 만들지 않기 때문이다.
 - 서랍이 열리면 포커스를 서랍 안 현재 항목(`aria-current`)으로, 없으면 첫 항목으로 옮긴다. 연 단추가 든 머리 영역도 `inert`가 되므로 옮기지 않으면 포커스가 `body`로 빠진다.
@@ -122,7 +122,7 @@
 - 붙어야 하는 요소(표 머리, 목차)는 `data-stick`을 단다. `top` 값을 직접 계산하지 않는다.
 
 ```html
-<div class="cherrie-frame" style="--cherrie-aside-size: 96px; block-size: 160px; border: 1px solid var(--cherrie-border)">
+<div class="cherrie-frame" data-cherrie="frame" style="--cherrie-aside-size: 96px; block-size: 160px; border: 1px solid var(--cherrie-border)">
   <header data-region="head" data-line="bottom"><div class="cherrie-lines" data-pad="0"><p style="margin: 0; padding-block: var(--cherrie-space-8)">막대</p></div></header>
   <main data-region="main"><div class="cherrie-lines" data-pad="0"><p style="margin: 0; padding-block: var(--cherrie-space-8)">본문</p></div></main>
   <aside data-region="aside" data-line="start"><p style="margin: 0; padding: var(--cherrie-space-8)">옆 칸</p></aside>

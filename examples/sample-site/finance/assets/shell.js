@@ -31,9 +31,12 @@
   drawer.id = "nav";
   drawer.setAttribute("data-cherrie", "drawer");
   drawer.setAttribute("aria-label", "주 메뉴");
-  drawer.innerHTML = `<section class="cherrie-drawer cherrie-drawer--left"><div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">${BRAND}</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div><div class="cherrie-drawer__body"><nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="주 메뉴">${list()}${SampleLink.sidebarGroup()}</nav></div></section>`;
+  drawer.innerHTML = `<section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel"><div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">${BRAND}</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div><div class="cherrie-drawer__body" data-cherrie-part="body"><nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="주 메뉴">${list()}${SampleLink.sidebarGroup()}</nav></div></section>`;
   shell.appendChild(drawer);
 
   /* 767px 이하: 메뉴 단추 대신 아래 탭 막대로 네 화면을 오간다 */
   SampleTabBar.mount(NAV, page);
 })();
+
+/* 알림 영역. 쪽마다 하나만 둔다(Cherrie.get("toast-region").show). */
+document.body.insertAdjacentHTML("beforeend", '<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>');

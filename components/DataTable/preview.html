@@ -38,7 +38,7 @@
   <div class="pv-cap">머리를 눌러 정렬하고, 검색·필터·체크·열 보이기·행 높이·쪽 넘기기를 모두 눌러 볼 수 있다. 행을 누르면 아래 칸에 이벤트가 찍힌다.</div>
   <div class="cherrie-datatable" id="dt-client" data-cherrie="datatable" data-size="10" data-row-open>
     <div class="cherrie-datatable__head">
-      <div class="cherrie-datatable__toolbar">
+      <div data-cherrie-part="toolbar" class="cherrie-datatable__toolbar">
         <div class="cherrie-input-wrap cherrie-datatable__search">
           <i class="cherrie-icon" data-icon="magnifying-glass"></i>
           <input class="cherrie-input cherrie-input--sm" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색">
@@ -71,7 +71,7 @@
           <button type="button" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm" id="dt-invite">팀원 초대</button>
         </div>
       </div>
-      <div class="cherrie-datatable__bulk" role="group" aria-label="선택한 팀원 일괄 동작">
+      <div data-cherrie-part="bulk" class="cherrie-datatable__bulk" role="group" aria-label="선택한 팀원 일괄 동작">
         <span class="cherrie-datatable__count"><span data-dt="count">0</span>개 선택됨</span>
         <div class="cherrie-datatable__bulk-actions">
           <button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-action="export">내보내기</button>
@@ -105,7 +105,7 @@
       <span class="cherrie-datatable__range" data-dt="range"></span>
       <div class="cherrie-datatable__foot-end">
         <label class="cherrie-datatable__size">쪽당
-          <span class="cherrie-select-wrap">
+          <span class="cherrie-select-wrap" data-cherrie="select">
             <select class="cherrie-select cherrie-select--sm" data-dt="size" aria-label="쪽당 개수">
               <option value="10">10개</option>
               <option value="20">20개</option>
@@ -188,13 +188,13 @@
   <div class="pv-cap">정렬·검색·쪽 이동을 표가 직접 하지 않고 이벤트만 낸다. 이 시연은 이벤트마다 600ms 스켈레톤을 보이고 결과를 넣는다.</div>
   <div class="cherrie-datatable" id="dt-server" data-cherrie="datatable" data-mode="server" data-size="5" data-total="37">
     <div class="cherrie-datatable__head">
-      <div class="cherrie-datatable__toolbar">
+      <div data-cherrie-part="toolbar" class="cherrie-datatable__toolbar">
         <div class="cherrie-input-wrap cherrie-datatable__search">
           <i class="cherrie-icon" data-icon="magnifying-glass"></i>
           <input class="cherrie-input cherrie-input--sm" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색(서버)">
         </div>
       </div>
-      <div class="cherrie-datatable__bulk" role="group" aria-label="선택한 팀원 일괄 동작">
+      <div data-cherrie-part="bulk" class="cherrie-datatable__bulk" role="group" aria-label="선택한 팀원 일괄 동작">
         <span class="cherrie-datatable__count"><span data-dt="count">0</span>개 선택됨</span>
         <div class="cherrie-datatable__bulk-actions">
           <button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-action="export">내보내기</button>
@@ -220,7 +220,7 @@
       <span class="cherrie-datatable__range" data-dt="range"></span>
       <div class="cherrie-datatable__foot-end">
         <label class="cherrie-datatable__size">쪽당
-          <span class="cherrie-select-wrap">
+          <span class="cherrie-select-wrap" data-cherrie="select">
             <select class="cherrie-select cherrie-select--sm" data-dt="size" aria-label="쪽당 개수">
               <option value="5">5개</option>
               <option value="10">10개</option>
@@ -303,7 +303,7 @@
   <div class="pv-narrow">
     <div class="cherrie-datatable" id="dt-narrow" data-cherrie="datatable" data-size="6" data-row-open>
       <div class="cherrie-datatable__head">
-        <div class="cherrie-datatable__toolbar">
+        <div data-cherrie-part="toolbar" class="cherrie-datatable__toolbar">
           <div class="cherrie-input-wrap cherrie-datatable__search">
             <i class="cherrie-icon" data-icon="magnifying-glass"></i>
             <input class="cherrie-input cherrie-input--sm" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색(좁은 폭)">
@@ -386,14 +386,14 @@
   <section data-density="compact" aria-label="데이터 표 compact" class="pv-dset">
     <p class="pv-cap pv-dcap">compact · 촘촘 — 주문 목록·관리 화면</p>
     <div class="cherrie-segmented" data-cherrie="segmented" style="justify-self:start" role="radiogroup" aria-label="상태로 보기 (compact)" data-pv-seg>
-      <span class="cherrie-segmented__thumb" aria-hidden="true"></span>
+      <span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>
       <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dt-status-compact" value="모두" checked><span>모두</span></label>
       <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dt-status-compact" value="활성"><span>활성</span></label>
       <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dt-status-compact" value="초대 대기"><span>초대 대기</span></label>
     </div>
     <div class="cherrie-datatable" data-cherrie="datatable">
       <div class="cherrie-datatable__head">
-        <div class="cherrie-datatable__toolbar">
+        <div data-cherrie-part="toolbar" class="cherrie-datatable__toolbar">
           <div class="cherrie-input-wrap cherrie-datatable__search">
             <i class="cherrie-icon" data-icon="magnifying-glass"></i>
             <input class="cherrie-input" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색 (compact)">
@@ -432,14 +432,14 @@
   <section data-density="regular" aria-label="데이터 표 regular" class="pv-dset">
     <p class="pv-cap pv-dcap">regular · 보통 — 속성이 없을 때와 같다</p>
     <div class="cherrie-segmented" data-cherrie="segmented" style="justify-self:start" role="radiogroup" aria-label="상태로 보기 (regular)" data-pv-seg>
-      <span class="cherrie-segmented__thumb" aria-hidden="true"></span>
+      <span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>
       <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dt-status-regular" value="모두" checked><span>모두</span></label>
       <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dt-status-regular" value="활성"><span>활성</span></label>
       <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dt-status-regular" value="초대 대기"><span>초대 대기</span></label>
     </div>
     <div class="cherrie-datatable" data-cherrie="datatable">
       <div class="cherrie-datatable__head">
-        <div class="cherrie-datatable__toolbar">
+        <div data-cherrie-part="toolbar" class="cherrie-datatable__toolbar">
           <div class="cherrie-input-wrap cherrie-datatable__search">
             <i class="cherrie-icon" data-icon="magnifying-glass"></i>
             <input class="cherrie-input" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색 (regular)">
@@ -478,14 +478,14 @@
   <section data-density="spacious" aria-label="데이터 표 spacious" class="pv-dset">
     <p class="pv-cap pv-dcap">spacious · 여유 — 블로그·랜딩</p>
     <div class="cherrie-segmented" data-cherrie="segmented" style="justify-self:start" role="radiogroup" aria-label="상태로 보기 (spacious)" data-pv-seg>
-      <span class="cherrie-segmented__thumb" aria-hidden="true"></span>
+      <span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>
       <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dt-status-spacious" value="모두" checked><span>모두</span></label>
       <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dt-status-spacious" value="활성"><span>활성</span></label>
       <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dt-status-spacious" value="초대 대기"><span>초대 대기</span></label>
     </div>
     <div class="cherrie-datatable" data-cherrie="datatable">
       <div class="cherrie-datatable__head">
-        <div class="cherrie-datatable__toolbar">
+        <div data-cherrie-part="toolbar" class="cherrie-datatable__toolbar">
           <div class="cherrie-input-wrap cherrie-datatable__search">
             <i class="cherrie-icon" data-icon="magnifying-glass"></i>
             <input class="cherrie-input" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색 (spacious)">

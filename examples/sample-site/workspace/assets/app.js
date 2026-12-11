@@ -107,7 +107,7 @@
      같은 칸의 id 는 이슈 번호로 만든다. */
   function labelsFit(list, id, max) {
     if (!list.length) return "";
-    return `<div class="cherrie-overflow app-label-fit" data-cherrie="overflow-list" id="ov-${esc(id)}"${max ? ` data-max="${max}"` : ""}><div class="cherrie-overflow__track">${list.map(l => `<span class="cherrie-overflow__item"><span class="cherrie-tag">${esc(l)}</span></span>`).join("")}<button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-overflow__more" hidden>더 보기</button></div><div class="cherrie-popover cherrie-overflow__panel" popover><div class="cherrie-overflow__panel-list"></div></div></div>`;
+    return `<div class="cherrie-overflow app-label-fit" data-cherrie="overflow-list" id="ov-${esc(id)}"${max ? ` data-max="${max}"` : ""}><div class="cherrie-overflow__track" data-cherrie-part="track">${list.map(l => `<span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">${esc(l)}</span></span>`).join("")}<button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-overflow__more" data-cherrie-part="more" hidden>더 보기</button></div><div class="cherrie-popover cherrie-overflow__panel" data-cherrie-part="panel" popover><div class="cherrie-overflow__panel-list" data-cherrie-part="list"></div></div></div>`;
   }
 
   /* 마감일: 「12-05(토)」 글자. 오늘이면 warning 배지, 지났으면 danger 배지 */
@@ -230,8 +230,8 @@
   document.addEventListener("click", e => {
     if (!e.target.closest("#noti-read-all, [data-read-all]")) return;
     const n = Notifications.markAllRead();
-    if (n) window.Cherrie.toast.show({ tone: "success", title: `알림 ${n}개를 읽음으로 표시했습니다` });
-    const pop = document.querySelector("[data-noti-btn]"); if (pop && e.target.closest("#noti-pop")) window.Cherrie.popover.close(pop);
+    if (n) window.Cherrie.get("toast-region").show({ tone: "success", title: `알림 ${n}개를 읽음으로 표시했습니다` });
+    const pop = document.querySelector("[data-noti-btn]"); if (pop && e.target.closest("#noti-pop")) window.Cherrie.get(pop).close();
   });
 
   /* ── 데이터 조회 ── */
@@ -282,7 +282,7 @@
           render(data, slot);
           keepParams();
           /* ?act=noti — 알림 팝오버를 연 채로 본다 */
-          if (params.get("act") === "noti") requestAnimationFrame(() => { const b = document.querySelector("[data-noti-btn]"); if (b) window.Cherrie.popover.open(b); });
+          if (params.get("act") === "noti") requestAnimationFrame(() => { const b = document.querySelector("[data-noti-btn]"); if (b) window.Cherrie.get(b).open(); });
         }, err => {
           slot.removeAttribute("aria-busy");
           Notifications.failed();

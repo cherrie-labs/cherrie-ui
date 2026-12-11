@@ -12,16 +12,16 @@
 
 ```html
 <div class="cherrie-overflow" data-cherrie="overflow-list" id="topics" data-max="3">
-  <div class="cherrie-overflow__track">
-    <span class="cherrie-overflow__item"><span class="cherrie-tag">기획</span></span>
-    <span class="cherrie-overflow__item"><span class="cherrie-tag">개발</span></span>
-    <span class="cherrie-overflow__item"><span class="cherrie-tag">운영</span></span>
-    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" hidden>
+  <div class="cherrie-overflow__track" data-cherrie-part="track">
+    <span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">기획</span></span>
+    <span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">개발</span></span>
+    <span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">운영</span></span>
+    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" data-cherrie-part="more" hidden>
       더 보기
     </button>
   </div>
-  <div class="cherrie-popover cherrie-overflow__panel" popover>
-    <div class="cherrie-overflow__panel-list"></div>
+  <div class="cherrie-popover cherrie-overflow__panel" data-cherrie-part="panel" popover>
+    <div class="cherrie-overflow__panel-list" data-cherrie-part="list"></div>
   </div>
 </div>
 ```
@@ -61,7 +61,7 @@ const [count, setCount] = useState(items.length);
 
 테두리는 어느 줄에서나 `control-border`다. 입력 칸·보조 단추·칩과 같은 선이라 「눌러서 펼치는 것」으로 읽힌다. 펼친 동안은 hover와 같은 바탕이다. 거르기 줄이 좁은 폭에서 「필터 N」 시트로 접히면 칩이 시트 안에 모두 펼쳐지고 +N은 숨는다.
 
-+N을 누르면 이름 있는 비모달 dialog가 열리고 패널로 포커스가 간다. 패널은 +N 단추의 `popover`(`popovertarget`)라 최상위 층에 떠 잘리지 않고, 단추 끝에 맞춰 붙는다(자리가 없으면 CSS가 뒤집는다). Esc는 닫고 단추로 돌아온다. 바깥 누르기나 목록 밖으로의 포커스 이동도 닫는다. Tab을 가두지 않는다. `Cherrie.overflowList.open(rootOrId)`·`.close(rootOrId)`·`.refresh(rootOrId)`를 제공한다. 동적으로 항목을 추가하거나 제거한 뒤에는 refresh를 부른다.
++N을 누르면 이름 있는 비모달 dialog가 열리고 패널로 포커스가 간다. 패널은 +N 단추의 `popover`(`popovertarget`)라 최상위 층에 떠 잘리지 않고, 단추 끝에 맞춰 붙는다(자리가 없으면 CSS가 뒤집는다). Esc는 닫고 단추로 돌아온다. 바깥 누르기나 목록 밖으로의 포커스 이동도 닫는다. Tab을 가두지 않는다. `Cherrie.get(뿌리).open()`·`.close()`·`.refresh()`·`.count()`(숨은 항목 수)를 제공한다. 동적으로 항목을 추가하거나 제거한 뒤에는 `refresh()`를 부른다.
 
 ## 움직임
 

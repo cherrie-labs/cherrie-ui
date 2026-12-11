@@ -14,10 +14,10 @@
 
 ```html
 <div class="cherrie-toggle-group" data-cherrie="toggle-group" data-mode="single" aria-label="글자 정렬">
-  <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-value="left" aria-checked="true" aria-label="왼쪽 정렬">
+  <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-cherrie="toggle-button" data-value="left" aria-checked="true" aria-label="왼쪽 정렬">
     <i class="cherrie-icon" data-icon="text-align-left"></i>
   </button>
-  <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-value="center" aria-checked="false" aria-label="가운데 정렬">…</button>
+  <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-cherrie="toggle-button" data-value="center" aria-checked="false" aria-label="가운데 정렬">…</button>
 </div>
 ```
 
@@ -27,7 +27,7 @@
 ## 행동
 
 - 바뀔 때마다 `cherrie-toggle-group:change`가 오른다. `detail.value`는 `multiple`이면 켜진 `data-value`의 배열, `single`이면 하나의 값이다.
-- 명령형: `Cherrie.toggleGroup.value(el)` · `.set(el, 값)`.
+- 명령형: `Cherrie.get(뿌리).value()`(`single`은 문자열 또는 `null`, `multiple`은 배열) · `Cherrie.get(뿌리).set(값 또는 배열)`.
 - 키보드는 roving tabindex다. 묶음에서 Tab 정지점은 하나이고, 방향키·Home·End로 옮긴다. `single`은 옮기면서 바로 고르고, `multiple`은 옮기기만 하고 Space·Enter로 켠다.
 - `single`은 켜진 것을 다시 눌러도 꺼지지 않는다. 하나는 늘 켜져 있다.
 - `Toolbar` 안에서는 이동을 도구 막대가 맡는다.
@@ -49,9 +49,9 @@
 
 ```html
 <div class="cherrie-toggle-group" role="radiogroup" aria-label="글자 정렬">
-  <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" role="radio" aria-checked="true" aria-label="왼쪽 정렬"><i class="cherrie-icon" data-icon="text-align-left"></i></button>
-  <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" role="radio" aria-checked="false" aria-label="가운데 정렬"><i class="cherrie-icon" data-icon="text-align-center"></i></button>
-  <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" role="radio" aria-checked="false" aria-label="오른쪽 정렬"><i class="cherrie-icon" data-icon="text-align-right"></i></button>
+  <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-cherrie="toggle-button" role="radio" aria-checked="true" aria-label="왼쪽 정렬"><i class="cherrie-icon" data-icon="text-align-left"></i></button>
+  <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-cherrie="toggle-button" role="radio" aria-checked="false" aria-label="가운데 정렬"><i class="cherrie-icon" data-icon="text-align-center"></i></button>
+  <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-cherrie="toggle-button" role="radio" aria-checked="false" aria-label="오른쪽 정렬"><i class="cherrie-icon" data-icon="text-align-right"></i></button>
 </div>
 ```
 
@@ -62,9 +62,9 @@
 
 ```html
 <div class="cherrie-toggle-group" role="radiogroup" aria-label="글자 정렬">
-  <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" role="radio" aria-checked="true" aria-label="왼쪽 정렬" style="margin-inline-end: 12px"><i class="cherrie-icon" data-icon="text-align-left"></i></button>
-  <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" role="radio" aria-checked="false" aria-label="가운데 정렬" style="margin-inline-end: 12px"><i class="cherrie-icon" data-icon="text-align-center"></i></button>
-  <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" role="radio" aria-checked="false" aria-label="오른쪽 정렬" style="margin-inline-end: 12px"><i class="cherrie-icon" data-icon="text-align-right"></i></button>
+  <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-cherrie="toggle-button" role="radio" aria-checked="true" aria-label="왼쪽 정렬" style="margin-inline-end: 12px"><i class="cherrie-icon" data-icon="text-align-left"></i></button>
+  <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-cherrie="toggle-button" role="radio" aria-checked="false" aria-label="가운데 정렬" style="margin-inline-end: 12px"><i class="cherrie-icon" data-icon="text-align-center"></i></button>
+  <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-cherrie="toggle-button" role="radio" aria-checked="false" aria-label="오른쪽 정렬" style="margin-inline-end: 12px"><i class="cherrie-icon" data-icon="text-align-right"></i></button>
 </div>
 ```
 

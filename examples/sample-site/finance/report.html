@@ -106,7 +106,7 @@ App.boot((data, view, m) => {
     a.href = URL.createObjectURL(new Blob([`${rows.map(r => r.join(",")).join("\n")}`], { type: "text/csv" }));
     a.download = `살림-${year}년-보고.csv`;
     document.body.appendChild(a); a.click(); a.remove();
-    Cherrie.toast.show({ tone: "success", title: "보고서를 CSV로 받았습니다", text: `분류 ${expenseCats.length}개 × ${months.length}달` });
+    Cherrie.get("toast-region").show({ tone: "success", title: "보고서를 CSV로 받았습니다", text: `분류 ${expenseCats.length}개 × ${months.length}달` });
   });
 }, { errorTitle: "연간 보고를 불러오지 못했습니다" });
 </script>

@@ -1,8 +1,8 @@
 """컴포넌트마다 「샘플 사이트에서 쓴 곳」을 찾는다(build.py 가 부른다). 표준 라이브러리만 쓴다.
 
 1. 컴포넌트의 자기 표지를 정한다. scripts/build_dist.py 와 같은 색인(src/css 가 정의하는 cherrie- 클래스,
-   src/js 의 Cherrie.register 이름과 Cherrie.<api> 정의)을 쓰고, 그중 컴포넌트 자기 파일의 것만 고른다.
-   - 자기 파일: 이름이 같은 src/css·src/js 파일(DataTable → datatable.css). 이름이 다르면 OWN_FILES 로 잇는다.
+   src/js 의 Cherrie.register 이름과 Cherrie.<api> 정의, 헤드리스 조각이 등록하는 명세 이름)을 쓰고, 그중 컴포넌트 자기 파일의 것만 고른다.
+   - 자기 파일: 이름이 같은 src/css·src/js 파일과 헤드리스 조각(DataTable → datatable.css, h-datatable.js). 이름이 다르면 OWN_FILES 로 잇는다.
    - 클래스는 블록(cherrie-btn, cherrie-tag-group 처럼 __·-- 앞)으로 센다. 미리보기에 나오는 블록 가운데
      정의가 가장 많이 든 파일(home)이 자기 파일인 것만 자기 블록이다. cherrie-btn 은 table.css 에도 나오지만 home 은 button.css 다.
    - 두 컴포넌트가 한 파일을 나눠 쓰면(check.css 의 Checkbox·Radio) 겹치는 블록은 자기만의 블록이 따로 있는 쪽에서 뺀다.
@@ -18,6 +18,7 @@ SAMPLES = HERE.parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from js_sources import chunk_map  # noqa: E402
 from build_dist import CLASS_USE, DATA_UI, REGISTER, API_DEF, API_USE, SRC, COMP, css_index, subject_classes  # noqa: E402
 
 # 이름이 파일과 다른 컴포넌트 → 자기 파일 줄기(css·js 공통)
@@ -70,7 +71,10 @@ def markers(names):
         blocks = {block(c) for c in CLASS_USE.findall(text)} - IGNORE_BLOCKS
         own = {b for b in blocks if homes.get(b) in stems}
         js = [SRC / "js" / f"{s}.js" for s in stems if (SRC / "js" / f"{s}.js").exists()]
-        ui = {n for f in js for n in REGISTER.findall(f.read_text())} - IGNORE_UI
+        ui = {n for f in js for n in REGISTER.findall(f.read_text())}
+        # 헤드리스 조각이 등록하는 명세 이름이 data-cherrie 이름이다(조각 하나가 여럿을 등록하기도 해 이름으로 고른다: h-dialog.js 의 dialog·drawer)
+        ui |= {n for c in chunk_map().values() for n in c["specs"] if n in stems or norm(n) == norm(name)}
+        ui -= IGNORE_UI
         api = {n for f in js for n in API_DEF.findall(f.read_text())}
         out[name] = {"blocks": own, "dataUi": ui, "api": api}
     # 한 파일을 나눠 쓰는 컴포넌트: 겹치는 블록은 자기만의 블록이 있는 쪽에서 뺀다

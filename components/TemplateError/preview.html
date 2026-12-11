@@ -60,6 +60,7 @@
   </main>
 </div>
 
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <script>
 (() => {
   function start() {
@@ -69,11 +70,11 @@
       retry.innerHTML = '<span class="cherrie-spinner" aria-hidden="true"></span><span class="cherrie-btn__label">다시 시도하는 중</span>';
       setTimeout(() => {
         retry.removeAttribute("aria-busy"); retry.disabled = false; retry.textContent = "다시 시도";
-        Cherrie.toast.show({ tone: "danger", title: "아직 연결하지 못했습니다", text: "잠시 뒤에 다시 시도해 주세요." });
+        Cherrie.get("toast-region").show({ tone: "danger", title: "아직 연결하지 못했습니다", text: "잠시 뒤에 다시 시도해 주세요." });
       }, 1100);
     });
     document.querySelector("[data-back]").addEventListener("click", () => {
-      Cherrie.toast.show({ tone: "info", title: "이전 페이지로 이동합니다" });
+      Cherrie.get("toast-region").show({ tone: "info", title: "이전 페이지로 이동합니다" });
     });
   }
   if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);

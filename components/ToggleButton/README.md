@@ -13,11 +13,11 @@
 ## 마크업
 
 ```html
-<button type="button" class="cherrie-toggle-button" aria-pressed="false">
+<button type="button" class="cherrie-toggle-button" data-cherrie="toggle-button" aria-pressed="false">
   <i class="cherrie-icon" data-icon="star"></i>즐겨찾기
 </button>
 
-<button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" aria-pressed="false" aria-label="굵게">
+<button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-cherrie="toggle-button" aria-pressed="false" aria-label="굵게">
   <i class="cherrie-icon" data-icon="text-b"></i>
 </button>
 ```
@@ -28,9 +28,9 @@
 
 ## 행동
 
-- `aria-pressed`가 있는 `cherrie-toggle-button`은 자동으로 붙는다. 누르면 `aria-pressed`가 뒤집히고, 바뀐 값은 `cherrie-toggle-button:change` 이벤트(`detail.pressed`)로 알린다.
-- 켜지면 모양 아이콘(`star`·`heart`·`bell`·`eye`·`lock-simple`, 목록은 `Cherrie.toggleButton.fillOn`)만 `fill` 굵기로 바뀌고, 꺼지면 `regular`로 돌아온다. 스크립트가 `Cherrie.icon`으로 다시 그린다. 글자·정렬 아이콘(`text-b`·`text-italic`·`text-align-left` …)은 켜져도 `regular`다. 이 아이콘의 `fill` 굵기는 속이 찬 네모라 무슨 단추인지 알아볼 수 없기 때문이다. 켜짐은 `accent-soft` 바탕이 보여 준다. 목록 밖 아이콘을 채우려면 아이콘에 `data-fill-on`을 달고, 목록 안 아이콘을 채우지 않으려면 `data-fill-on="false"`를 단다.
-- 명령형: `Cherrie.toggleButton.set(el, true)` · `.toggle(el)` · `.isOn(el)`.
+- `data-cherrie="toggle-button"`을 단 `cherrie-toggle-button`에 붙는다. 누르면 `aria-pressed`가 뒤집히고, 바뀐 값은 `cherrie-toggle-button:change` 이벤트(`detail.pressed`)로 알린다.
+- 켜지면 모양 아이콘(`star`·`heart`·`bell`·`eye`·`lock-simple`, 이 다섯 개가 목록이다)만 `fill` 굵기로 바뀌고, 꺼지면 `regular`로 돌아온다. 디자인 스크립트가 `aria-pressed`를 읽고 `Cherrie.icon`으로 다시 그린다. 글자·정렬 아이콘(`text-b`·`text-italic`·`text-align-left` …)은 켜져도 `regular`다. 이 아이콘의 `fill` 굵기는 속이 찬 네모라 무슨 단추인지 알아볼 수 없기 때문이다. 켜짐은 `accent-soft` 바탕이 보여 준다. 목록 밖 아이콘을 채우려면 아이콘에 `data-fill-on`을 달고, 목록 안 아이콘을 채우지 않으려면 `data-fill-on="false"`를 단다.
+- 명령형: `Cherrie.get(단추).set(true)` · `.toggle()` · `.isOn()`. 단추 자신이 뿌리다.
 - 키보드는 단추 그대로다. Tab으로 오고 Space·Enter로 켜고 끈다.
 
 ## 움직임
@@ -39,7 +39,7 @@
 
 ## 소비자가 주는 것
 
-- 시작 상태: `aria-pressed="true|false"`. 이 속성이 없으면 스크립트가 붙지 않는다.
+- 시작 상태: `aria-pressed="true|false"`. 이 속성이 없으면 붙지 않는다.
 - 글자 없는 단추의 이름(`aria-label`). 이름은 켜짐과 상관없이 같게 둔다(「굵게」). 「굵게 켜기」로 바꾸지 않는다.
 - 켜졌을 때 실제로 일어날 일(서식 적용, 필터 적용). `cherrie-toggle-button:change`를 받아 처리한다.
 
@@ -50,8 +50,8 @@
 
 ```html
 <div class="cherrie-cluster cherrie-cluster--8">
-  <button type="button" class="cherrie-toggle-button" aria-pressed="false"><i class="cherrie-icon" data-icon="star"></i>즐겨찾기</button>
-  <button type="button" class="cherrie-toggle-button" aria-pressed="true"><i class="cherrie-icon" data-icon="star" data-weight="fill"></i>즐겨찾기</button>
+  <button type="button" class="cherrie-toggle-button" data-cherrie="toggle-button" aria-pressed="false"><i class="cherrie-icon" data-icon="star"></i>즐겨찾기</button>
+  <button type="button" class="cherrie-toggle-button" data-cherrie="toggle-button" aria-pressed="true"><i class="cherrie-icon" data-icon="star" data-weight="fill"></i>즐겨찾기</button>
 </div>
 ```
 
@@ -63,8 +63,8 @@
 
 ```html
 <div class="cherrie-cluster cherrie-cluster--8">
-  <button type="button" class="cherrie-toggle-button" aria-pressed="false"><i class="cherrie-icon" data-icon="star"></i>즐겨찾기 켜기</button>
-  <button type="button" class="cherrie-toggle-button" aria-pressed="true"><i class="cherrie-icon" data-icon="star" data-weight="fill"></i>즐겨찾기 끄기</button>
+  <button type="button" class="cherrie-toggle-button" data-cherrie="toggle-button" aria-pressed="false"><i class="cherrie-icon" data-icon="star"></i>즐겨찾기 켜기</button>
+  <button type="button" class="cherrie-toggle-button" data-cherrie="toggle-button" aria-pressed="true"><i class="cherrie-icon" data-icon="star" data-weight="fill"></i>즐겨찾기 끄기</button>
 </div>
 ```
 

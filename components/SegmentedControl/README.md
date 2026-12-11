@@ -14,7 +14,7 @@
 
 ```html
 <div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="청구 주기">
-  <span class="cherrie-segmented__thumb" aria-hidden="true"></span>
+  <span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>
   <label class="cherrie-segmented__item">
     <input class="cherrie-segmented__input" type="radio" name="cycle" value="month" checked><span>월간</span>
   </label>
@@ -36,7 +36,7 @@
 
 - 실제 `radio` 입력이라 방향키 이동·Tab 한 번 정지·폼 제출이 브라우저 그대로다.
 - 바뀌면 `cherrie-segmented:change`(`detail.value`)가 오른다. 일반 `change`도 그대로 오른다.
-- 명령형: `Cherrie.segmented.value(el)` · `.set(el, 값)`.
+- 명령형: `Cherrie.get(뿌리).value()`(고른 값, 없으면 `null`) · `Cherrie.get(뿌리).set(값)`. `set`은 이벤트를 내지 않는다.
 
 ## 움직임
 
@@ -55,7 +55,7 @@
 
 ```html
 <div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="보기">
-  <span class="cherrie-segmented__thumb" aria-hidden="true"></span>
+  <span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>
   <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dd-sg-a" checked><span>목록</span></label>
   <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dd-sg-a"><span>보드</span></label>
   <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dd-sg-a"><span>달력</span></label>
@@ -71,7 +71,7 @@
 ```html
 <div class="cherrie-stack cherrie-stack--12" style="inline-size: min(100%, 280px)">
 <div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="보기">
-  <span class="cherrie-segmented__thumb" aria-hidden="true"></span>
+  <span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>
   <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dd-sg-b" checked><span>개요</span></label>
   <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dd-sg-b"><span>멤버</span></label>
   <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dd-sg-b"><span>설정</span></label>

@@ -37,7 +37,7 @@ export default function TimeInputDemo() {
       <div className="pv-grid">
         <Time inputId="ti-12-in" label="12시간 표시 · 15분 간격" placeholder="오후 2:30" rootProps={{ 'data-example': '12시간 표시 · 15분 간격' }}
           hour12="" step="15" defaultValue="14:30" />
-        <div data-example="오류" data-example-note="잘못된 값(25:70)이 든 칸에 Cherrie.timeInput.get(id).validate() 를 부르면 오류 문구가 붙는다">
+        <div data-example="오류" data-example-note="잘못된 값(25:70)이 든 칸에 Cherrie.get(id).validate() 를 부르면 오류 문구가 붙는다">
           <Time id="ti-err" inputId="ti-err-in" label="시작 시각" inputValue="25:70" apiRef={errApi} />
         </div>
         <Time inputId="ti-dis-in" label="꺼짐" rootProps={{ 'data-example': '꺼짐' }} defaultValue="09:00" disabled />

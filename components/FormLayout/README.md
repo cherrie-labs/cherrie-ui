@@ -40,7 +40,7 @@
 ## 행동
 
 - `data-cherrie="form-layout"`이 오류 요약의 링크(`<a href="#칸id">`)를 누르면 그 칸으로 스크롤하고 포커스를 둔다.
-- `Cherrie.formLayout.showSummary(form, [{ id, message }])`가 요약을 채우고 보이고 포커스를 요약으로 옮긴다. 요약은 `tabindex="-1"`이라 포커스 링을 그리지 않는다(낭독기가 읽기 시작할 자리일 뿐 Tab으로 닿는 자리가 아니다). `hideSummary(form)`으로 숨긴다. `focusField(id)`도 있다.
+- `Cherrie.get(폼).showSummary([{ id, message }])`가 요약을 채우고 보이고 포커스를 요약으로 옮긴다. 요약은 `tabindex="-1"`이라 포커스 링을 그리지 않는다(낭독기가 읽기 시작할 자리일 뿐 Tab으로 닿는 자리가 아니다). `hideSummary()`로 숨긴다. `focusField(id)`도 있다.
 
 ## 움직임
 

@@ -16,6 +16,7 @@
 <!-- /에이전트용 짝 문서 -->
 </head>
 <body class="cherrie-root">
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <div class="cherrie-app-shell cherrie-app-shell--rail" data-cherrie="app-shell" data-page="index" data-title="오늘 현황">
   <a class="cherrie-app-shell__skip" href="#main">본문으로 건너뛰기</a>
   <div class="cherrie-app-shell__grid">
@@ -56,7 +57,7 @@ App.boot((data, view) => {
   if (!data.orders.length) {
     view.innerHTML = `<div class="cherrie-stack cherrie-stack--block"><div class="cherrie-heading-group"><h2 class="cherrie-heading cherrie-heading--1">오늘 현황</h2><p class="cherrie-heading__desc">상점을 연 지 ${Math.round((NOW - data.store.openedAt) / DAY)}일 됐습니다. 주문이 들어오면 이 화면에 출고할 주문과 매출이 보입니다.</p></div>${App.emptyState({ icon: "tray", title: "아직 주문이 없습니다", text: `상품 ${data.products.filter(p => p.state !== "판매 중지").length}개가 판매 중입니다. 상점 주소를 알리면 첫 주문을 받을 수 있습니다.`,
   action: '<button type="button" class="cherrie-btn cherrie-btn--primary" id="copy-link"><i class="cherrie-icon" data-icon="link-simple"></i>상점 주소 복사</button><a class="cherrie-btn cherrie-btn--secondary" href="products.html">상품 확인</a>' })}</div>`;
-    document.getElementById("copy-link").addEventListener("click", () => { Cherrie.toast.show({ tone: "success", title: "상점 주소를 복사했습니다" }); });
+    document.getElementById("copy-link").addEventListener("click", () => { Cherrie.get("toast-region").show({ tone: "success", title: "상점 주소를 복사했습니다" }); });
     return;
   }
 
@@ -159,7 +160,7 @@ App.boot((data, view) => {
   document.getElementById("top-list").innerHTML = top.map(p => `<li><a class="cherrie-list__row" href="products.html?expand=${encodeURIComponent(p.id)}"><span class="cherrie-list__leading">${App.thumb(p)}</span><span class="cherrie-list__body"><span class="cherrie-list__title">${esc(p.name)}</span><span class="cherrie-list__description">${p.id}</span></span><span class="cherrie-list__meta app-count">${F.number(p.sold30)}개</span></a></li>`).join("");
 
   document.querySelectorAll("#export").forEach(b => b.addEventListener("click", () => {
-    Cherrie.toast.show({ tone: "info", title: "예시 화면이라 파일을 만들지 않습니다", text: `실제 제품에서는 출고 준비 ${toShip.length}건의 송장 목록을 받습니다.` });
+    Cherrie.get("toast-region").show({ tone: "info", title: "예시 화면이라 파일을 만들지 않습니다", text: `실제 제품에서는 출고 준비 ${toShip.length}건의 송장 목록을 받습니다.` });
   }));
 });
 </script>

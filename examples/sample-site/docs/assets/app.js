@@ -95,9 +95,9 @@
       a.setAttribute("aria-label", `${h.getAttribute("data-toc-label") || h.textContent} 절 링크`);
       h.appendChild(a);
     });
-    const n = Cherrie.toc.fromHeadings(toc, view, HEADS);
+    const n = Cherrie.get(toc).fromHeadings(view.id, HEADS);
     toc.parentNode.hidden = n === 0;
-    Cherrie.toc.refresh(toc);
+    Cherrie.get(toc).refresh();
   }
 
   /* 본문을 불러온 뒤 쪽 머리를 쪽 틀의 첫 자식으로 옮기고 1번 자리에 경로를 끼운다(읽는 쪽 틀이 쪽 머리 · 본문 · 옆 칸을 놓는다).
@@ -127,7 +127,7 @@
 
   function setupSearch() {
     const el = document.getElementById("search");
-    Cherrie.commandPalette.setItems(el, S.SEARCH);
+    Cherrie.get(el).setItems(S.SEARCH);
     el.addEventListener("cherrie-command-palette:run", e => {
       const href = withParams(e.detail.item.href);
       const here = location.pathname.split("/").pop() || "index.html";
@@ -137,7 +137,7 @@
     /* ?q= 로 열면 검색어를 넣은 채 팔레트를 연다(검색 결과 없음 상태를 주소로 보이려고) */
     const q = params.get("q");
     if (q) {
-      Cherrie.commandPalette.open(el);
+      Cherrie.get(el).open();
       const input = el.querySelector(".cherrie-command-palette__input");
       input.value = q;
       input.dispatchEvent(new Event("input"));
@@ -187,7 +187,7 @@
       }
       attempt();
       /* ?nav=open 은 문서 트리 서랍을 연 채로 시작한다(좁은 폭 점검용) */
-      if (params.get("nav") === "open") Cherrie.drawer.open("nav");
+      if (params.get("nav") === "open") Cherrie.get("nav").open();
     });
   }
 

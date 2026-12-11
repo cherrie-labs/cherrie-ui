@@ -558,7 +558,7 @@ try {
         return { over: document.documentElement.scrollWidth - document.documentElement.clientWidth, panes: panes.map(p => ({ top: Math.round(p.top), left: Math.round(p.left), right: Math.round(p.right), h: Math.round(p.height) })),
           minTarget: Math.min(...targets.map(t => t.h)), small: targets.filter(t => t.h < 44).map(t => `${t.t}:${Math.round(t.h)}`),
           nav: nav ? { current: nav.getAttribute('aria-current'), side: !!document.querySelector('.cherrie-page-shell__nav') } : null,
-          h1: document.querySelector('#main h1').textContent, h2: [...document.querySelectorAll('#main .app-pg h2')].map(h => h.textContent) };
+          h1: document.querySelector('#main h1').textContent, h2: [...document.querySelectorAll('#main .app-pg h2')].filter(h => !h.closest('dialog:not([open])')).map(h => h.textContent) };
       });
       assert.equal(r.over, 0, `${where}: 가로 넘침 0`);
       assert.deepEqual([r.h1, r.h2], ['놀이터', ['HTML', '미리보기']], `${where}: 제목 차례 h1 놀이터 → h2 HTML · 미리보기`);

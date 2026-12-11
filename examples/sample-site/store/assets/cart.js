@@ -25,7 +25,7 @@ App.boot((data, view) => {
 
     body.querySelectorAll("[data-remove]").forEach(b => { b.addEventListener("click", () => { remove(b.getAttribute("data-remove")); }); });
     body.querySelectorAll("[data-qty]").forEach(box => {
-      box.addEventListener("cherrie-number-input:change", () => { setQty(box.getAttribute("data-qty"), Cherrie.numberInput.getValue(box)); });
+      box.addEventListener("cherrie-number-input:change", () => { setQty(box.getAttribute("data-qty"), Cherrie.get(box).getValue()); });
     });
     const drop = document.getElementById("drop-sold");
     if (drop) drop.addEventListener("click", () => {
@@ -34,7 +34,7 @@ App.boot((data, view) => {
       const before = lines();
       App.writeCart(keep);
       render();
-      Cherrie.toast.show({ tone: "success", title: `품절 상품 ${gone}개를 뺐습니다`, action: { label: "되돌리기", onClick() { App.writeCart(before); render(); } } });
+      Cherrie.get("toast-region").show({ tone: "success", title: `품절 상품 ${gone}개를 뺐습니다`, action: { label: "되돌리기", onClick() { App.writeCart(before); render(); } } });
     });
   }
 
@@ -80,7 +80,7 @@ App.boot((data, view) => {
     render();
     const next = body.querySelector("[data-remove]") || body.querySelector(".cherrie-empty .cherrie-btn");
     if (next) next.focus();
-    Cherrie.toast.show({ tone: "success", title: `${Cherrie.format.particle(info ? info.product.name : "상품", "을/를")} 뺐습니다`,
+    Cherrie.get("toast-region").show({ tone: "success", title: `${Cherrie.format.particle(info ? info.product.name : "상품", "을/를")} 뺐습니다`,
       action: { label: "되돌리기", onClick() {
         const now = lines();
         if (now.some(l => l.key === gone.key)) return;

@@ -13,7 +13,7 @@
 
 ## 행동
 
-- 제출하면 칸마다 검사한다. 틀린 칸은 `aria-invalid="true"`와 `cherrie-field__error` 문장이 붙고 흔들린다. `Cherrie.formLayout.showSummary(form, [{ id, message }])`가 요약을 채우고 포커스를 요약으로 옮긴다. 요약의 문장은 칸으로 가는 링크다.
+- 제출하면 칸마다 검사한다. 틀린 칸은 `aria-invalid="true"`와 `cherrie-field__error` 문장이 붙고 흔들린다. `Cherrie.get(폼).showSummary([{ id, message }])`가 요약을 채우고 포커스를 요약으로 옮긴다. 요약의 문장은 칸으로 가는 링크다.
 - 오류가 난 칸만 `input`·`change`마다 다시 검사한다. 고쳐지면 그 칸의 오류와 요약 줄이 사라지고, 모두 고쳐지면 요약이 닫힌다. 처음 입력하는 칸은 제출 전까지 검사하지 않는다.
 - 통과하면 단추가 「만드는 중」이 되고 끝나면 토스트가 뜬다.
 

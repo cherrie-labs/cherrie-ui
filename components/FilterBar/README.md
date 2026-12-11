@@ -93,12 +93,12 @@
 ```html
 <div class="cherrie-tag-group cherrie-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet">
   <div class="cherrie-overflow" data-cherrie="overflow-list">
-    <div class="cherrie-overflow__track">
-      <span class="cherrie-overflow__item"><button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">입금 대기</button></span>
+    <div class="cherrie-overflow__track" data-cherrie-part="track">
+      <span class="cherrie-overflow__item" data-cherrie-part="item"><button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">입금 대기</button></span>
       …
-      <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" hidden>더 보기</button>
+      <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" data-cherrie-part="more" hidden>더 보기</button>
     </div>
-    <div class="cherrie-popover cherrie-overflow__panel" popover><div class="cherrie-overflow__panel-list"></div></div>
+    <div class="cherrie-popover cherrie-overflow__panel" data-cherrie-part="panel" popover><div class="cherrie-overflow__panel-list" data-cherrie-part="list"></div></div>
   </div>
 </div>
 ```
@@ -107,7 +107,7 @@
 - 바가 `OverflowList`를 담은 묶음의 기본 폭을 160px로 잡는다. 칩 전체 폭을 기본 폭으로 두면 묶음이 통째로 다음 줄로 내려간다.
 - 고른 칩이 +N 뒤에 있으면 +N이 고른 칩과 같은 모양(`accent-soft` 바탕, `accent` 테두리)이 된다. 줄만 봐도 거르기가 걸려 있다는 것을 안다.
 - 칩 처리는 묶음에 위임한다. 펼친 상자도 묶음 안에 있어 상자 안 칩의 클릭이 묶음까지 올라온다.
-- 칩을 갈아 끼우면 `Cherrie.overflowList.refresh(루트)`를 부른다.
+- 칩을 갈아 끼우면 `Cherrie.get(루트).refresh()`를 부른다(루트는 `data-cherrie="overflow-list"`가 달린 요소).
 - 640px 미만의 「필터 N」 시트 안에서는 바가 `OverflowList`를 풀어 칩을 모두 줄바꿈해 펼치고 +N을 숨긴다(CSS `display: contents`).
 
 ## 좁은 폭
@@ -123,9 +123,9 @@
 | `__actions` | 첫 줄 끝에 남는다. 글자를 `__action-label`에 담은 단추는 아이콘만 보이는 정사각 단추가 되고, 글자는 화면 낭독용 이름으로 남는다 |
 | `__sheet-toggle` | 평소 `display: none`. 접을 묶음이 있으면 스크립트가 검색 칸 뒤에 만든다. 거르기가 하나라도 걸려 있으면 `aria-pressed="true"`, 없으면 `"false"`다 |
 
-「필터 N」 시트는 이렇게 움직인다(`data-cherrie="filter-bar"`, `src/js/filter-bar.js`).
+「필터 N」 시트는 이렇게 움직인다(`data-cherrie="filter-bar"`).
 
-1. 단추를 누르면 `data-narrow="sheet"` 묶음 노드를 시트 본문으로 옮기고 `Cherrie.bottomSheet.open`을 부른다. 시트는 `data-sheet`에 적은 id의 `cherrie-bottom-sheet`다. 없으면 스크립트가 `cherrie-bottom-sheet--adaptive`로 만들어 `body`에 붙인다.
+1. 단추를 누르면 `data-narrow="sheet"` 묶음 노드를 시트 본문으로 옮기고 시트를 연다. 시트는 `data-sheet`에 적은 id의 `cherrie-bottom-sheet`다. 없으면 스크립트가 `cherrie-bottom-sheet--adaptive`로 만들어 `body`에 붙인다.
 2. 시트 본문에서 묶음은 세로로 쌓이고, `__label`(없으면 묶음의 `aria-label`)이 칩 위 제목 줄이 된다.
 3. 바닥의 「초기화」(`data-filter-reset`)는 칩을 눌러서 기본값으로 되돌린다. 기본 칩은 `data-default`를 단 칩이고, 선택 상자는 처음 고른 값, 체크 칸은 처음 상태, 슬라이더는 `value` 속성 값이 기본값이다. 슬라이더를 되돌리면 `input`과 `change`가 차례로 난다. `MultiSelect`는 모두 지우고 `cherrie-multi-select:change`가 난다.
 4. 「결과 보기」나 닫기로 시트가 닫히면 묶음을 원래 자리로 되돌린다.

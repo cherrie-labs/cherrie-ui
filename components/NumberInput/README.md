@@ -37,7 +37,7 @@
 - 오류 문장은 필드 묶음 `cherrie-field`의 맨 끝(도움말 아래)에 붙는다. 범위 밖 값에는 칸의 `setCustomValidity`도 걸려, `data-cherrie="field-validate"` 폼이 제출을 막는다.
 - 단추와 키는 범위 안으로 맞춘다. 직접 친 범위 밖 값은 남겨 두고 오류를 보인다(「1,000원 이상 1,000,000원 이하로 입력해 주세요」, 문구는 `data-range-error`).
 - 칸이 비어 있을 때 처음 누르면 범위에 든 0이 들어간다.
-- `cherrie-number-input:change`(`detail.value·valid`). 명령형: `Cherrie.numberInput.getValue·setValue·refresh`.
+- `cherrie-number-input:change`(`detail.value·valid`). 명령형: `Cherrie.get(뿌리).getValue()`(숫자, 비었으면 `null`), `Cherrie.get(뿌리).setValue(값)`. 뿌리는 `data-cherrie="number-input"` 요소다.
 
 ## 움직임
 

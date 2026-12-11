@@ -19,7 +19,7 @@
 <div class="cherrie-menu cherrie-context-menu" id="cm" role="menu" aria-label="파일 동작" popover="manual">
   <button class="cherrie-menu__item" role="menuitem" data-value="rename"><span class="cherrie-menu__text">이름 바꾸기</span><kbd class="cherrie-kbd">F2</kbd></button>
   <div class="cherrie-context-menu__sub">
-    <button class="cherrie-menu__item" role="menuitem" aria-haspopup="menu" aria-controls="cm-sub"><span class="cherrie-menu__text">내보내기</span></button>
+    <button class="cherrie-menu__item" role="menuitem" aria-haspopup="menu" aria-controls="cm-sub"><span class="cherrie-menu__text">내보내기</span><i class="cherrie-icon cherrie-context-menu__next" data-icon="caret-right"></i></button>
     <div class="cherrie-menu cherrie-context-menu__submenu" id="cm-sub" role="menu" hidden>…</div>
   </div>
   <hr class="cherrie-menu__sep" role="separator">
@@ -36,7 +36,7 @@
 - 화면 밖으로 나가면 뒤집힌다(오른쪽 끝이면 왼쪽으로, 아래쪽 끝이면 위로). 하위 메뉴는 오른쪽으로 열리고 자리가 없으면 왼쪽으로 열린다.
 - ↑↓·Home·End로 옮기고, →·Enter로 하위 메뉴에 들어가고 ←로 나온다. Esc는 하위 메뉴만, 한 번 더 누르면 메뉴를 닫고 연 요소로 포커스를 돌린다. 바깥을 누르거나 스크롤·창 크기 변경이 있으면 닫힌다.
 - 항목을 고르면 영역에서 `cherrie-context-menu:select`가 올라온다. `detail`은 `item`, `value`, `checked`, 그리고 어느 요소에서 열었는지 알리는 `target`(가장 가까운 `[data-context-target]`)이다.
-- 명령형: `Cherrie.contextMenu.open(영역, x, y, 대상)`, `close(영역)`.
+- 명령형: `Cherrie.get(영역).open(x, y)`, `Cherrie.get(영역).close()`. 열린 영역이 대상이다.
 
 ## 움직임
 

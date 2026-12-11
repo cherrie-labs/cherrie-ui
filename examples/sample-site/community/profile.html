@@ -33,7 +33,7 @@
   <div class="cherrie-dialog">
     <div class="cherrie-dialog__head">
       <h2 class="cherrie-dialog__title" id="dlg-block-title">차단할까요?</h2>
-      <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
+      <button type="button" class="cherrie-dialog__close" data-cherrie-part="close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
     <div class="cherrie-dialog__body" id="dlg-block-desc">차단하면 이 사람의 글과 댓글이 내 화면에서 가려지고, 이 사람은 내 글에 댓글을 달 수 없습니다. 상대에게는 알리지 않고, 이 쪽에서 언제든 풀 수 있습니다.</div>
     <div class="cherrie-dialog__foot">
@@ -48,13 +48,13 @@
   <div class="cherrie-dialog">
     <div class="cherrie-dialog__head">
       <h2 class="cherrie-dialog__title" id="dlg-report-title">이 사람을 신고할까요?</h2>
-      <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
+      <button type="button" class="cherrie-dialog__close" data-cherrie-part="close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
     <form class="cherrie-dialog__body cherrie-form-layout" id="report-form" data-cherrie="field-validate" novalidate>
       <p class="cherrie-text cherrie-text--muted" id="dlg-report-desc">운영진이 이 사람의 최근 글과 댓글을 읽고 하루 안에 정합니다. 신고한 사람은 알리지 않습니다.</p>
       <div class="cherrie-field">
         <label class="cherrie-field__label" for="report-reason">신고 이유</label>
-        <div class="cherrie-select-wrap">
+        <div class="cherrie-select-wrap" data-cherrie="select">
           <select class="cherrie-select" id="report-reason" required data-error-missing="신고 이유를 골라 주세요.">
             <option value="" selected>선택해 주세요</option>
             <option>광고나 판매 글을 계속 올림</option>
@@ -152,7 +152,7 @@ App.boot((data, view) => {
   function setBlocked(on) {
     blockedBox.innerHTML = on ? `<div class="cherrie-alert cherrie-alert--warning" role="status"><i class="cherrie-icon" data-icon="warning"></i><div class="cherrie-alert__body"><div class="cherrie-alert__title">차단한 사람입니다</div><div class="cherrie-alert__text">${esc(m.nick)} 님의 글과 댓글은 게시판에서 가려 보입니다.</div><div class="cherrie-alert__actions"><button type="button" class="cherrie-btn cherrie-btn--secondary" id="unblock">차단 풀기</button></div></div></div>` : "";
     const u = document.getElementById("unblock");
-    if (u) u.addEventListener("click", () => { setBlocked(false); Cherrie.toast.show({ tone: "success", title: "차단을 풀었습니다" }); document.getElementById("person-menu-btn").focus(); });
+    if (u) u.addEventListener("click", () => { setBlocked(false); Cherrie.get("toast-region").show({ tone: "success", title: "차단을 풀었습니다" }); document.getElementById("person-menu-btn").focus(); });
   }
   if (!mine) {
     /* 별명은 띄어쓰기 없이 길 수 있다. 별명을 한 덩어리(칸보다 길면 말줄임)로 두어 음절 중간에서 꺾이지 않게 한다. 짧은 별명은 묻는 말과 한 줄에 선다 */
@@ -160,18 +160,18 @@ App.boot((data, view) => {
     document.getElementById("dlg-block-title").innerHTML = `${nameLine} 님을 차단할까요?`;
     document.getElementById("dlg-report-title").innerHTML = `${nameLine} 님을 신고할까요?`;
     document.getElementById("person-menu-btn").addEventListener("cherrie-menu:select", e => {
-      if (e.detail.value === "block") Cherrie.dialog.open("dlg-block");
-      else if (e.detail.value === "report") Cherrie.dialog.open("dlg-report");
-      else if (e.detail.value === "copy") Cherrie.toast.show({ tone: "success", title: "프로필 주소를 복사했습니다" });
+      if (e.detail.value === "block") Cherrie.get("dlg-block").open();
+      else if (e.detail.value === "report") Cherrie.get("dlg-report").open();
+      else if (e.detail.value === "copy") Cherrie.get("toast-region").show({ tone: "success", title: "프로필 주소를 복사했습니다" });
     });
     document.getElementById("block-confirm").addEventListener("click", () => {
-      Cherrie.dialog.close("dlg-block");
+      Cherrie.get("dlg-block").close();
       setBlocked(true);
-      Cherrie.toast.show({ tone: "success", title: `${m.nick} 님을 차단했습니다`, action: { label: "되돌리기", onClick() { setBlocked(false); } } });
+      Cherrie.get("toast-region").show({ tone: "success", title: `${m.nick} 님을 차단했습니다`, action: { label: "되돌리기", onClick() { setBlocked(false); } } });
     });
   } else {
     document.getElementById("edit-profile").addEventListener("click", () => {
-      Cherrie.toast.show({ tone: "info", title: "예시 화면이라 프로필을 고칠 수 없습니다", text: "실제 서비스에서는 별명·사진·소개를 바꾸는 화면이 열립니다." });
+      Cherrie.get("toast-region").show({ tone: "info", title: "예시 화면이라 프로필을 고칠 수 없습니다", text: "실제 서비스에서는 별명·사진·소개를 바꾸는 화면이 열립니다." });
     });
   }
 
@@ -184,15 +184,15 @@ App.boot((data, view) => {
     btn.innerHTML = '<span class="cherrie-spinner" aria-hidden="true"></span><span>보내는 중</span>';
     setTimeout(() => {
       btn.removeAttribute("aria-busy"); btn.disabled = false; btn.innerHTML = before;
-      Cherrie.dialog.close("dlg-report"); form.reset();
-      Cherrie.toast.show({ tone: "success", title: "신고를 보냈습니다", text: "운영진이 확인하면 알림으로 알려 드립니다." });
+      Cherrie.get("dlg-report").close(); form.reset();
+      Cherrie.get("toast-region").show({ tone: "success", title: "신고를 보냈습니다", text: "운영진이 확인하면 알림으로 알려 드립니다." });
     }, 700);
   });
 
   /* 주소로 여는 상태: ?act=block, ?act=report, ?blocked=1 */
   if (!mine && !m.staff) {
-    if (P.get("act") === "block") Cherrie.dialog.open("dlg-block");
-    if (P.get("act") === "report") Cherrie.dialog.open("dlg-report");
+    if (P.get("act") === "block") Cherrie.get("dlg-block").open();
+    if (P.get("act") === "report") Cherrie.get("dlg-report").open();
     if (P.get("blocked") === "1") setBlocked(true);
   }
 }, { errorTitle: "프로필을 불러오지 못했습니다" });

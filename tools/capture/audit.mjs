@@ -149,7 +149,7 @@ export function audit() {
     const s = getComputedStyle(active);
     if (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) programFocusRing = { selector: selector(active), outline: `${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor}` };
   }
-  // 떠 있는 층과 기준 요소: Cherrie.float 로 연 층(position-anchor ↔ 기준의 anchor-name)이 기준을 덮거나(covers),
+  // 떠 있는 층과 기준 요소: 연 층(position-anchor ↔ 기준의 anchor-name)이 기준을 덮거나(covers),
   // 기준과 가로로 한 점도 겹치지 않는 다른 칸에 뜨거나(detached), 화면 왼쪽·오른쪽 끝에 붙으면(edge) 실패다.
   // 잡은 결함: 좁은 폭 팝오버 규칙이 시각 목록(cherrie-time-input__pop)까지 왼쪽 여백선으로 옮긴 것, --top·--end 팝오버가 x=0 에 붙거나 단추를 덮은 것
   // 최상위 층(top layer)의 요소는 문서 높이 밖에 있을 수 있어 isVisible 대신 상자 크기와 visibility 로 본다

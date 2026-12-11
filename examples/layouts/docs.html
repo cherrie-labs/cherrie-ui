@@ -14,7 +14,7 @@
 <a class="cherrie-skip" href="#main">본문으로 건너뛰기</a>
 <!-- 사이트형 + 문서 쪽: 창이 스크롤하고(data-scroll="page") 막대가 끝에서 끝까지 위에 붙는다. 탐색 나무는 1024px(틀 폭) 미만에서 서랍이 된다(data-fold-at="lg").
      쪽은 본문 영역 안의 틀(data-arrange="read")이다. 목차(aside)는 쪽 머리 높이에서 시작해 본문 옆에 붙어 따라오고, 쪽 틀이 896px 보다 좁으면 쪽 머리 아래로 내려온다(data-fold="stack") -->
-<div class="cherrie-frame" data-scroll="page">
+<div class="cherrie-frame" data-cherrie="frame" data-scroll="page">
   <header data-region="head" data-surface="base" data-line="bottom">
     <div class="cherrie-lines" data-pad="0" data-max="none">
       <div class="cherrie-cluster cherrie-cluster--between cherrie-cluster--nowrap rc-bar">
@@ -80,7 +80,7 @@
   </nav>
   <main data-region="main" id="main" tabindex="-1">
     <div class="cherrie-lines">
-      <div class="cherrie-frame" data-arrange="read">
+      <div class="cherrie-frame" data-cherrie="frame" data-arrange="read">
         <header data-region="head" class="cherrie-page-header">
           <div class="cherrie-page-header__row"><h1 class="cherrie-page-header__title">레이아웃</h1></div>
           <p class="cherrie-page-header__desc">영역 틀과 폭 선으로 화면의 칸과 여백을 정합니다.</p>

@@ -3,7 +3,7 @@
 // - 켜진 아이콘 칠 면적(filledIcons): 켜진 토글의 fill 아이콘이 잉크 상자의 75% 를 넘게 칠하면 실패. ToggleButton 이 글자·정렬 아이콘을 fill 로 바꾸지 않는지도 본다.
 // - cherrie-* 안 기본 링크 색(linkLeaks): <a> 로 감싼 프로필 원 글자가 브라우저 기본 파랑을 받으면 실패. TopNav 아바타 링크는 통과.
 // - 프로그램 포커스 링(programFocusRing): 스크립트가 포커스를 옮긴 tabindex="-1" 알림에 윤곽이 그려지면 실패. 번들 CSS 를 얹으면 통과.
-// - 켜질 때 채우는 아이콘 목록(Cherrie.toggleButton.fillOn): 모두 묶음에 있고 fill 칠 면적이 75% 이하.
+// - 켜질 때 채우는 아이콘 목록(src/design/pressed-icons.js 의 FILL_ON): 모두 묶음에 있고 fill 칠 면적이 75% 이하.
 // - 대화상자 발이 본문을 덮음(footCover): 스크롤 없는 시트의 발이 본문을 덮으면 실패. 번들은 통과, 고치기 전 sticky bottom: 0 은 실패.
 // - 떠 있는 층과 기준(floatAnchors): 390 폭 시각 목록이 시각 칸 아래, --top --end 팝오버가 화면 끝에 붙지 않고 단추를 덮지 않으면 통과.
 // - 390px 수렴의 큰 글자: 640px 미만에서 좁은 폭 display(31px)보다 큰 글자가 있으면 관문 경고. display-lg 토큰·cherrie-heading--display-lg 는 통과.
@@ -12,6 +12,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launchBrowser } from './browser.mjs';
+import { FILL_ON } from '../../src/design/pressed-icons.js';
 import { audit, auditPage } from './audit.mjs';
 import { loadLayoutTokens } from './layout-tokens.mjs';
 
@@ -32,9 +33,9 @@ try {
   // ── 켜진 아이콘 칠 면적 ──
   // 음성: 번들 스크립트가 켜진 글자 아이콘은 regular, 별은 fill 로 그린다
   await load(`<div class="cherrie-toolbar">
-    <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" aria-pressed="true" aria-label="기울임"><i class="cherrie-icon" data-icon="text-italic"></i></button>
-    <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" aria-pressed="true" aria-label="왼쪽 정렬"><i class="cherrie-icon" data-icon="text-align-left"></i></button>
-    <button type="button" class="cherrie-toggle-button" aria-pressed="true"><i class="cherrie-icon" data-icon="star"></i>즐겨찾기</button>
+    <button type="button" data-cherrie="toggle-button" class="cherrie-toggle-button cherrie-toggle-button--icon" aria-pressed="true" aria-label="기울임"><i class="cherrie-icon" data-icon="text-italic"></i></button>
+    <button type="button" data-cherrie="toggle-button" class="cherrie-toggle-button cherrie-toggle-button--icon" aria-pressed="true" aria-label="왼쪽 정렬"><i class="cherrie-icon" data-icon="text-align-left"></i></button>
+    <button type="button" data-cherrie="toggle-button" class="cherrie-toggle-button" aria-pressed="true"><i class="cherrie-icon" data-icon="star"></i>즐겨찾기</button>
   </div>`);
   const weights = await page.evaluate(() => [...document.querySelectorAll('.cherrie-toggle-button svg')].map(s => `${s.dataset.icon}:${s.dataset.weight}`));
   assert.deepEqual(weights, ['text-italic:regular', 'text-align-left:regular', 'star:fill'], '켜진 글자·정렬 아이콘은 regular, 별은 fill');
@@ -45,7 +46,7 @@ try {
   await star.click(); await star.click();
   assert.equal(await star.evaluate(b => b.querySelector('svg').dataset.weight), 'fill', '다시 켠 별은 fill');
   // data-fill-on="false" 는 목록 안 아이콘도 채우지 않는다(속성이 svg 로 바뀐 뒤에도 남아 두 번 켜도 같다)
-  await load(`<button type="button" class="cherrie-toggle-button" aria-pressed="false"><i class="cherrie-icon" data-icon="star" data-fill-on="false"></i>즐겨찾기</button>`);
+  await load(`<button type="button" data-cherrie="toggle-button" class="cherrie-toggle-button" aria-pressed="false"><i class="cherrie-icon" data-icon="star" data-fill-on="false"></i>즐겨찾기</button>`);
   for (let i = 0; i < 3; i++) await page.click('.cherrie-toggle-button');
   assert.deepEqual(await page.evaluate(() => { const s = document.querySelector('.cherrie-toggle-button svg'); return [s.dataset.weight, s.dataset.fillOn]; }), ['regular', 'false'], 'data-fill-on="false" 별은 켜져도 regular');
   // 양성: 글자 아이콘을 fill 로 그린 켜진 단추(고치기 전 ToggleButton 이 그리던 모양). 스크립트가 다시 그리지 않게 svg 글만 옮겨 스크립트 없이 연다
@@ -105,11 +106,11 @@ try {
   // ── 켜질 때 채우는 아이콘 목록: 모두 아이콘 묶음에 있고, fill 칠 면적이 문턱(75%) 아래 ──
   await page.setViewportSize({ width: 800, height: 600 });
   await load('');
-  const fillOn = await page.evaluate(() => Cherrie.toggleButton.fillOn);
+  const fillOn = [...FILL_ON];
   assert.ok(fillOn.length > 0, 'fillOn 목록');
   const missingIcons = await page.evaluate(names => names.filter(n => !Cherrie.icon(n, { weight: 'fill' })), fillOn);
   assert.deepEqual(missingIcons, [], `fillOn 의 아이콘은 모두 묶음에 있다 (${missingIcons})`);
-  await load(fillOn.map(n => `<button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" aria-pressed="true" aria-label="${n}"><i class="cherrie-icon" data-icon="${n}"></i></button>`).join(''));
+  await load(fillOn.map(n => `<button type="button" data-cherrie="toggle-button" class="cherrie-toggle-button cherrie-toggle-button--icon" aria-pressed="true" aria-label="${n}"><i class="cherrie-icon" data-icon="${n}"></i></button>`).join(''));
   assert.equal(await page.evaluate(() => document.querySelectorAll('.cherrie-toggle-button svg[data-weight="fill"]').length), fillOn.length, 'fillOn 아이콘은 켜지면 fill');
   r = await page.evaluate(audit);
   assert.equal(r.filledIcons.length, 0, `fillOn 아이콘의 칠 면적은 75% 이하 (${JSON.stringify(r.filledIcons)})`);
@@ -139,9 +140,9 @@ try {
   // ── 떠 있는 층과 기준(float-anchor) ──
   const time = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px">
     <div class="cherrie-field"><label class="cherrie-field__label" for="dd">날짜</label><input class="cherrie-input" id="dd"></div>
-    <div class="cherrie-field cherrie-time-input" data-cherrie="time-input" data-value="14:30" data-step="30"><label class="cherrie-field__label" for="tt">시각</label><input class="cherrie-input" id="tt"></div>
+    <div class="cherrie-field cherrie-time-input" data-cherrie="time-input" data-value="14:30" data-step="30"><label class="cherrie-field__label" for="tt">시각</label><div class="cherrie-input-wrap cherrie-time-input__box" data-cherrie-part="box"><input class="cherrie-input" id="tt"></div></div>
   </div>`;
-  const openTime = async () => { await page.click('#tt'); await page.keyboard.press('Alt+ArrowDown'); await page.evaluate(() => { const p = document.querySelector('.cherrie-time-input__pop'); if (!p.matches(':popover-open')) Cherrie.timeInput.get(document.querySelector('.cherrie-time-input')).open(); }); await page.waitForTimeout(300); };
+  const openTime = async () => { await page.click('#tt'); await page.keyboard.press('Alt+ArrowDown'); await page.evaluate(() => { const p = document.querySelector('.cherrie-time-input__pop'); if (!p.matches(':popover-open')) Cherrie.get(document.querySelector('.cherrie-time-input')).open(); }); await page.waitForTimeout(300); };
   // 음성: 시각 목록은 390 폭에서도 시각 칸 아래
   await load(time);
   await openTime();

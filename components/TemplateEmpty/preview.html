@@ -79,9 +79,9 @@
     </main>
   </div>
   <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="em-nav" data-cherrie="drawer" aria-label="주 메뉴">
-    <section class="cherrie-drawer cherrie-drawer--left">
+    <section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel">
       <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">서비스 이름</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
-      <div class="cherrie-drawer__body"><nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="주 메뉴"><div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list">
+      <div class="cherrie-drawer__body" data-cherrie-part="body"><nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="주 메뉴"><div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list">
   <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="house"></i><span class="cherrie-sidebar__label">홈</span></a></li>
   <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><i class="cherrie-icon" data-icon="folder" data-weight="fill"></i><span class="cherrie-sidebar__label">프로젝트</span></a></li>
   <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="users"></i><span class="cherrie-sidebar__label">팀원</span></a></li>
@@ -92,6 +92,7 @@
 </div>
 </div>
 
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <script>
 (() => {
   function start() {
@@ -104,12 +105,12 @@
       bar.setAttribute("aria-valuenow", pct); bar.style.setProperty("--_v", n / boxes.length);
       val.textContent = Cherrie.format.percent(n / boxes.length);
       count.textContent = `${n} / ${boxes.length}`;
-      if (n === boxes.length && !done) { done = true; Cherrie.toast.show({ tone: "success", title: "준비를 마쳤습니다", text: "이제 첫 프로젝트를 시작해 보세요." }); }
+      if (n === boxes.length && !done) { done = true; Cherrie.get("toast-region").show({ tone: "success", title: "준비를 마쳤습니다", text: "이제 첫 프로젝트를 시작해 보세요." }); }
       if (n < boxes.length) done = false;
     }
     boxes.forEach(b => { b.addEventListener("change", update); });
     document.getElementById("em-new").addEventListener("click", () => {
-      Cherrie.toast.show({ tone: "info", title: "새 프로젝트 화면은 이 견본에 없습니다" });
+      Cherrie.get("toast-region").show({ tone: "info", title: "새 프로젝트 화면은 이 견본에 없습니다" });
     });
     update();
   }

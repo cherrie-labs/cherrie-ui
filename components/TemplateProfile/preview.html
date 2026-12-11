@@ -165,14 +165,15 @@
   </div>
 </main>
 
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <script>
 (() => {
   /* 프로필 주소 복사: 시연은 지금 주소를 복사하고 알림을 띄운다 */
   function start() {
     const btn = document.querySelector(".cherrie-page-header__actions .cherrie-btn--secondary");
     btn.addEventListener("click", () => {
-      const done = () => Cherrie.toast.show({ tone: "success", title: "프로필 주소를 복사했습니다" });
-      const fail = () => Cherrie.toast.show({ tone: "danger", title: "주소를 복사하지 못했습니다", text: "브라우저 주소 칸에서 직접 복사해 주세요." });
+      const done = () => Cherrie.get("toast-region").show({ tone: "success", title: "프로필 주소를 복사했습니다" });
+      const fail = () => Cherrie.get("toast-region").show({ tone: "danger", title: "주소를 복사하지 못했습니다", text: "브라우저 주소 칸에서 직접 복사해 주세요." });
       if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, fail); else fail();
     });
   }

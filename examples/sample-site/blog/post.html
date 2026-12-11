@@ -15,6 +15,7 @@
 <!-- /에이전트용 짝 문서 -->
 </head>
 <body class="cherrie-root" data-page="post">
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <div data-shell="top"></div>
 <main class="cherrie-page" data-frame="read" id="main">
   <div class="cherrie-stack cherrie-stack--block" aria-hidden="true">
@@ -72,7 +73,7 @@ App.boot((data, view) => {
     /* 표지는 부제가 있는 긴 글에만 둔다. 한 줄짜리 글에 큰 빈 자리가 생기지 않게 */;
 
   /* 목차: 본문 h2·h3 으로 만든다(제목 안 「#」 고리는 이름에서 빠진다). 지금 읽는 절 표시와 좁은 폭 접힘은 부품이 한다 */
-  if (hasToc) Cherrie.toc.fromHeadings("post-toc", "post-body");
+  if (hasToc) Cherrie.get("post-toc").fromHeadings("post-body");
 
   /* 댓글: 20개씩 펼친다 */
   let shown = 0;
@@ -115,13 +116,13 @@ App.boot((data, view) => {
     const blocked = e.defaultPrevented;
     e.preventDefault();
     if (blocked && form.querySelector('[aria-invalid="true"]')) {
-      Cherrie.formLayout.showSummary(form, [].map.call(form.querySelectorAll('[aria-invalid="true"]'), f => {
+      Cherrie.get(form).showSummary([].map.call(form.querySelectorAll('[aria-invalid="true"]'), f => {
         const box = f.closest(".cherrie-field").querySelector(".cherrie-field__error span");
         return { id: f.id, message: box ? box.textContent : "" };
       }));
       return;
     }
-    Cherrie.formLayout.hideSummary(form);
+    Cherrie.get(form).hideSummary();
     submit.setAttribute("aria-busy", "true");
     submit.innerHTML = '<span class="cherrie-spinner" aria-hidden="true"></span><span class="cherrie-btn__label">남기는 중</span>';
     setTimeout(() => {
@@ -140,7 +141,7 @@ App.boot((data, view) => {
       submit.removeAttribute("aria-busy"); submit.textContent = "댓글 남기기";
       form.reset(); count.textContent = "0 / 1,000"; replyTo = null; target.hidden = true;
       const el = document.getElementById(c.id); el.setAttribute("tabindex", "-1"); el.focus();
-      Cherrie.toast.show({ tone: "success", title: "댓글을 남겼습니다", text: "예시 화면이라 새로 고치면 사라집니다." });
+      Cherrie.get("toast-region").show({ tone: "success", title: "댓글을 남겼습니다", text: "예시 화면이라 새로 고치면 사라집니다." });
     }, 500);
   });
 

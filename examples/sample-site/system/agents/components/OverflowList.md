@@ -18,14 +18,14 @@ CLI는 제품 폴더 `cherrie/`에 고른 부품(과 그 부품이 쓰는 부품
 
 React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 CSS를 한 번 불러오고 `cherrie/react`의 부품을 쓴다(React 18 이상). 이 길에서는 바닐라 스크립트(`cherrie.js`)를 부르지 않는다. 생성 부품이 스스로 행동을 붙인다.
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 13개(토큰 포함)와 스크립트 3개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 11.9KB · JS 약 4.5KB다(전체 압축판은 CSS 42.4KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 29개(토큰 포함)와 스크립트 19개 · 아이콘 5개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 30.5KB · JS 약 68.9KB다(전체 압축판은 CSS 42.4KB · JS 167.7KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/date-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/date-range-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/filter-bar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/overflow-list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/popover.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tag.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/time-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
-<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/overflow-list.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/alert.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chart.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chat.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/code-block.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/copy-button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/date-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/date-range-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/diagram.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/example.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/filter-bar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mermaid.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/overflow-list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/page.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/popover.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/prose.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/skeleton.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tabs.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tag.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/text.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/time-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tooltip.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
+<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/caret-down.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/check.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/copy.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/trash.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/warning-circle.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/02-format.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/chart.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/chat.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/code-block.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/diagram-render.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/example.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/mermaid.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-runtime.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-chart.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-chat-panel.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-chat.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-float.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-composer.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-copy-button.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-overflow-list.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-segmented.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-start.min.js"></script>
 ```
 
-이 묶음에 든 아이콘: 없음. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 CLI에는 `npx cherrie add --icons <이름,…>`을 돌리고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
+이 묶음에 든 아이콘: `caret-down`, `check`, `copy`, `trash`, `warning-circle`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 CLI에는 `npx cherrie add --icons <이름,…>`을 돌리고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
 
 부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, CSS 는 `tokens.min.css`를 맨 앞에 두고 나머지 `css/…`를 파일 이름 차례로, JS 는 `js/00-core.min.js`, `icons/…`(이름 차례), `js/01-icons.min.js`, 나머지 `js/…`(파일 이름 차례) 순으로 잇는다. 한 주소가 8,000자를 넘으면 차례를 지킨 채 두 주소로 나눠 `<link>`·`<script>`를 한 줄씩 더 둔다. CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다).
 
@@ -127,7 +127,7 @@ React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 
 - `class="cherrie-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
 - `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
 - 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 Cherrie CSS 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
-- 묶음 주소에 든 원천 파일. CSS 조각: `00-base.css`, `avatar.css`, `button.css`, `date-input.css`, `date-range-input.css`, `filter-bar.css`, `overflow-list.css`, `popover.css`, `tag.css`, `time-input.css`, `zz-reduced-motion.css`. 전용 스크립트: `overflow-list.js`. 아이콘: 없음.
+- 묶음 주소에 든 원천 파일. CSS 조각: `00-base.css`, `alert.css`, `avatar.css`, `button.css`, `chart.css`, `chat.css`, `code-block.css`, `copy-button.css`, `date-input.css`, `date-range-input.css`, `diagram.css`, `example.css`, `filter-bar.css`, `icon.css`, `mermaid.css`, `overflow-list.css`, `page.css`, `popover.css`, `prose.css`, `segmented.css`, `skeleton.css`, `table.css`, `tabs.css`, `tag.css`, `text.css`, `time-input.css`, `tooltip.css`, `zz-reduced-motion.css`. 전용 스크립트: `01-icons.js`, `02-format.js`, `chart.js`, `chat.js`, `code-block.js`, `diagram-render.js`, `example.js`, `h-chart.js`, `h-chat-panel.js`, `h-chat.js`, `h-composer.js`, `h-copy-button.js`, `h-float.js`, `h-overflow-list.js`, `h-runtime.js`, `h-segmented.js`, `h-start.js`, `mermaid.js`. 아이콘: `caret-down`, `check`, `copy`, `trash`, `warning-circle`.
 - 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--cherrie-`를 붙여 `var(--cherrie-space-16)`·`var(--cherrie-border)`·`var(--cherrie-text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
 - 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
 - 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `cherrie-cluster`, 세로 쌓기는 `cherrie-stack`, 칸 나누기는 `cherrie-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
@@ -145,16 +145,16 @@ React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import "cherrie/css";`로 
 
 ```html
 <div class="cherrie-overflow" data-cherrie="overflow-list" id="topics" data-max="3">
-  <div class="cherrie-overflow__track">
-    <span class="cherrie-overflow__item"><span class="cherrie-tag">기획</span></span>
-    <span class="cherrie-overflow__item"><span class="cherrie-tag">개발</span></span>
-    <span class="cherrie-overflow__item"><span class="cherrie-tag">운영</span></span>
-    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" hidden>
+  <div class="cherrie-overflow__track" data-cherrie-part="track">
+    <span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">기획</span></span>
+    <span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">개발</span></span>
+    <span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">운영</span></span>
+    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" data-cherrie-part="more" hidden>
       더 보기
     </button>
   </div>
-  <div class="cherrie-popover cherrie-overflow__panel" popover>
-    <div class="cherrie-overflow__panel-list"></div>
+  <div class="cherrie-popover cherrie-overflow__panel" data-cherrie-part="panel" popover>
+    <div class="cherrie-overflow__panel-list" data-cherrie-part="list"></div>
   </div>
 </div>
 ```
@@ -216,12 +216,12 @@ import { OverflowList } from "cherrie/react";
 </div>
 <div id="overflow-wrap" style="width:70%">
   <div class="cherrie-overflow" data-cherrie="overflow-list" id="topic-overflow">
-    <div class="cherrie-overflow__track">
-      <span class="cherrie-overflow__item"><span class="cherrie-tag">기획</span></span><span class="cherrie-overflow__item"><span class="cherrie-tag">디자인 검토</span></span><span class="cherrie-overflow__item"><span class="cherrie-tag">개발</span></span><span class="cherrie-overflow__item"><span class="cherrie-tag">문서 작성</span></span><span class="cherrie-overflow__item"><span class="cherrie-tag">고객 지원</span></span><span class="cherrie-overflow__item"><span class="cherrie-tag">운영</span></span><span class="cherrie-overflow__item"><span class="cherrie-tag">번역</span></span><span class="cherrie-overflow__item"><span class="cherrie-tag">접근성 검토</span></span>
-      <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" hidden>더 보기</button>
+    <div class="cherrie-overflow__track" data-cherrie-part="track">
+      <span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">기획</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">디자인 검토</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">개발</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">문서 작성</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">고객 지원</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">운영</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">번역</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">접근성 검토</span></span>
+      <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" data-cherrie-part="more" hidden>더 보기</button>
     </div>
-    <div class="cherrie-popover cherrie-overflow__panel" popover>
-      <div class="cherrie-overflow__panel-list"></div>
+    <div class="cherrie-popover cherrie-overflow__panel" popover data-cherrie-part="panel">
+      <div class="cherrie-overflow__panel-list" data-cherrie-part="list"></div>
     </div>
   </div>
 </div>
@@ -233,12 +233,12 @@ import { OverflowList } from "cherrie/react";
 
 ```html
 <div class="cherrie-overflow" data-cherrie="overflow-list" id="people-overflow" data-max="3">
-  <div class="cherrie-overflow__track">
-    <span class="cherrie-overflow__item"><span class="cherrie-avatar" role="img" aria-label="서연">서</span></span><span class="cherrie-overflow__item"><span class="cherrie-avatar" role="img" aria-label="도윤">도</span></span><span class="cherrie-overflow__item"><span class="cherrie-avatar" role="img" aria-label="지우">지</span></span><span class="cherrie-overflow__item"><span class="cherrie-avatar" role="img" aria-label="하준">하</span></span><span class="cherrie-overflow__item"><span class="cherrie-avatar" role="img" aria-label="수아">수</span></span><span class="cherrie-overflow__item"><span class="cherrie-avatar" role="img" aria-label="민준">민</span></span>
-    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" hidden>더 보기</button>
+  <div class="cherrie-overflow__track" data-cherrie-part="track">
+    <span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-avatar" role="img" aria-label="서연">서</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-avatar" role="img" aria-label="도윤">도</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-avatar" role="img" aria-label="지우">지</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-avatar" role="img" aria-label="하준">하</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-avatar" role="img" aria-label="수아">수</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-avatar" role="img" aria-label="민준">민</span></span>
+    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" data-cherrie-part="more" hidden>더 보기</button>
   </div>
-  <div class="cherrie-popover cherrie-overflow__panel" popover>
-    <div class="cherrie-overflow__panel-list"></div>
+  <div class="cherrie-popover cherrie-overflow__panel" popover data-cherrie-part="panel">
+    <div class="cherrie-overflow__panel-list" data-cherrie-part="list"></div>
   </div>
 </div>
 ```
@@ -252,53 +252,53 @@ import { OverflowList } from "cherrie/react";
   <div class="cherrie-filter-bar" role="group" aria-label="주문 단계">
     <div class="cherrie-filter-bar__group">
       <div class="cherrie-overflow" data-cherrie="overflow-list">
-        <div class="cherrie-overflow__track">
-          <span class="cherrie-overflow__item">
+        <div class="cherrie-overflow__track" data-cherrie-part="track">
+          <span class="cherrie-overflow__item" data-cherrie-part="item">
             <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="true">전체</button>
           </span>
-          <span class="cherrie-overflow__item">
+          <span class="cherrie-overflow__item" data-cherrie-part="item">
             <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">결제 완료</button>
           </span>
-          <span class="cherrie-overflow__item">
+          <span class="cherrie-overflow__item" data-cherrie-part="item">
             <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">출고 준비</button>
           </span>
-          <span class="cherrie-overflow__item">
+          <span class="cherrie-overflow__item" data-cherrie-part="item">
             <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">배송 중</button>
           </span>
-          <span class="cherrie-overflow__item">
+          <span class="cherrie-overflow__item" data-cherrie-part="item">
             <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">배송 완료</button>
           </span>
-          <span class="cherrie-overflow__item">
+          <span class="cherrie-overflow__item" data-cherrie-part="item">
             <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">취소</button>
           </span>
-          <span class="cherrie-overflow__item">
+          <span class="cherrie-overflow__item" data-cherrie-part="item">
             <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">환불</button>
           </span>
-          <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" hidden>더 보기</button>
+          <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" data-cherrie-part="more" hidden>더 보기</button>
         </div>
-        <div class="cherrie-popover cherrie-overflow__panel" popover>
-          <div class="cherrie-overflow__panel-list"></div>
+        <div class="cherrie-popover cherrie-overflow__panel" popover data-cherrie-part="panel">
+          <div class="cherrie-overflow__panel-list" data-cherrie-part="list"></div>
         </div>
       </div>
     </div>
   </div>
   <div class="cherrie-overflow" data-cherrie="overflow-list">
-    <div class="cherrie-overflow__track">
-      <span class="cherrie-overflow__item"><span class="cherrie-tag">기획</span></span><span class="cherrie-overflow__item"><span class="cherrie-tag">디자인 검토</span></span><span class="cherrie-overflow__item"><span class="cherrie-tag">개발</span></span><span class="cherrie-overflow__item"><span class="cherrie-tag">문서 작성</span></span><span class="cherrie-overflow__item"><span class="cherrie-tag">고객 지원</span></span><span class="cherrie-overflow__item"><span class="cherrie-tag">운영</span></span><span class="cherrie-overflow__item"><span class="cherrie-tag">번역</span></span>
-      <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" hidden>더 보기</button>
+    <div class="cherrie-overflow__track" data-cherrie-part="track">
+      <span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">기획</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">디자인 검토</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">개발</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">문서 작성</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">고객 지원</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">운영</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-tag">번역</span></span>
+      <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" data-cherrie-part="more" hidden>더 보기</button>
     </div>
-    <div class="cherrie-popover cherrie-overflow__panel" popover>
-      <div class="cherrie-overflow__panel-list"></div>
+    <div class="cherrie-popover cherrie-overflow__panel" popover data-cherrie-part="panel">
+      <div class="cherrie-overflow__panel-list" data-cherrie-part="list"></div>
     </div>
   </div>
   <div style="width:120px">
     <div class="cherrie-overflow" data-cherrie="overflow-list">
-      <div class="cherrie-overflow__track">
-        <span class="cherrie-overflow__item"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="서연">서</span></span><span class="cherrie-overflow__item"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="도윤">도</span></span><span class="cherrie-overflow__item"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="지우">지</span></span><span class="cherrie-overflow__item"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="하준">하</span></span><span class="cherrie-overflow__item"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="수아">수</span></span><span class="cherrie-overflow__item"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="민준">민</span></span>
-        <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" hidden>더 보기</button>
+      <div class="cherrie-overflow__track" data-cherrie-part="track">
+        <span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="서연">서</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="도윤">도</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="지우">지</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="하준">하</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="수아">수</span></span><span class="cherrie-overflow__item" data-cherrie-part="item"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="민준">민</span></span>
+        <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" data-cherrie-part="more" hidden>더 보기</button>
       </div>
-      <div class="cherrie-popover cherrie-overflow__panel" popover>
-        <div class="cherrie-overflow__panel-list"></div>
+      <div class="cherrie-popover cherrie-overflow__panel" popover data-cherrie-part="panel">
+        <div class="cherrie-overflow__panel-list" data-cherrie-part="list"></div>
       </div>
     </div>
   </div>
@@ -358,7 +358,7 @@ const [count, setCount] = useState(items.length);
 
 테두리는 어느 줄에서나 `control-border`다. 입력 칸·보조 단추·칩과 같은 선이라 「눌러서 펼치는 것」으로 읽힌다. 펼친 동안은 hover와 같은 바탕이다. 거르기 줄이 좁은 폭에서 「필터 N」 시트로 접히면 칩이 시트 안에 모두 펼쳐지고 +N은 숨는다.
 
-+N을 누르면 이름 있는 비모달 dialog가 열리고 패널로 포커스가 간다. 패널은 +N 단추의 `popover`(`popovertarget`)라 최상위 층에 떠 잘리지 않고, 단추 끝에 맞춰 붙는다(자리가 없으면 CSS가 뒤집는다). Esc는 닫고 단추로 돌아온다. 바깥 누르기나 목록 밖으로의 포커스 이동도 닫는다. Tab을 가두지 않는다. `Cherrie.overflowList.open(rootOrId)`·`.close(rootOrId)`·`.refresh(rootOrId)`를 제공한다. 동적으로 항목을 추가하거나 제거한 뒤에는 refresh를 부른다.
++N을 누르면 이름 있는 비모달 dialog가 열리고 패널로 포커스가 간다. 패널은 +N 단추의 `popover`(`popovertarget`)라 최상위 층에 떠 잘리지 않고, 단추 끝에 맞춰 붙는다(자리가 없으면 CSS가 뒤집는다). Esc는 닫고 단추로 돌아온다. 바깥 누르기나 목록 밖으로의 포커스 이동도 닫는다. Tab을 가두지 않는다. `Cherrie.get(뿌리).open()`·`.close()`·`.refresh()`·`.count()`(숨은 항목 수)를 제공한다. 동적으로 항목을 추가하거나 제거한 뒤에는 `refresh()`를 부른다.
 
 ## 움직임
 

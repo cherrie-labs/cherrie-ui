@@ -57,7 +57,7 @@
             </div>
             <div class="cherrie-field">
               <label class="cherrie-field__label" for="st-lang">언어</label>
-              <div class="cherrie-select-wrap"><select class="cherrie-select" id="st-lang"><option selected>한국어</option><option>English</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
+              <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="st-lang"><option selected>한국어</option><option>English</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
             </div>
           </fieldset>
           <div class="cherrie-form-layout__actions">
@@ -97,9 +97,9 @@
     </main>
   </div>
   <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="st-nav" data-cherrie="drawer" aria-label="설정 분류">
-    <section class="cherrie-drawer cherrie-drawer--left">
+    <section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel">
       <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">설정</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
-      <div class="cherrie-drawer__body">
+      <div class="cherrie-drawer__body" data-cherrie-part="body">
         <nav class="cherrie-sidebar" data-cherrie="sidebar" data-select aria-label="설정 분류">
           <div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list"><li><a class="cherrie-sidebar__item" href="#" data-panel="profile" aria-current="page"><i class="cherrie-icon" data-icon="user"></i><span class="cherrie-sidebar__label">프로필</span></a></li><li><a class="cherrie-sidebar__item" href="#" data-panel="notify"><i class="cherrie-icon" data-icon="bell"></i><span class="cherrie-sidebar__label">알림</span></a></li><li><a class="cherrie-sidebar__item" href="#" data-panel="account"><i class="cherrie-icon" data-icon="shield-check"></i><span class="cherrie-sidebar__label">계정</span></a></li></ul></div>
         </nav>
@@ -113,7 +113,7 @@
   <div class="cherrie-dialog">
     <div class="cherrie-dialog__head">
       <h2 class="cherrie-dialog__title" id="st-dlg-t">계정을 삭제할까요?</h2>
-      <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
+      <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close data-cherrie-part="close"><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
     <div class="cherrie-dialog__body">
       <div class="pv-confirm">
@@ -131,6 +131,7 @@
   </div>
 </dialog>
 
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <script>
 (() => {
   function start() {
@@ -156,16 +157,16 @@
       setTimeout(() => {
         save.removeAttribute("aria-busy");
         save.textContent = "저장";
-        Cherrie.toast.show({ tone: "success", title: "저장했습니다" });
+        Cherrie.get("toast-region").show({ tone: "success", title: "저장했습니다" });
       }, 700);
     });
 
     const input = document.getElementById("st-confirm"), del = document.getElementById("st-delete");
     input.addEventListener("input", () => { del.disabled = input.value.trim() !== "김하늘"; });
     del.addEventListener("click", () => {
-      Cherrie.dialog.close("st-dlg");
+      Cherrie.get("st-dlg").close();
       input.value = ""; del.disabled = true;
-      Cherrie.toast.show({ tone: "success", title: "계정을 삭제했습니다" });
+      Cherrie.get("toast-region").show({ tone: "success", title: "계정을 삭제했습니다" });
     });
   }
   if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);

@@ -27,8 +27,7 @@ App.boot((data, view) => {
   const STEPS = [["시간 확인", "날짜·인원·금액"], ["예약자 정보", "이름과 연락처"], ["결제", "결제 수단"]];
 
   view.innerHTML =
-    `<div class="cherrie-stack cherrie-stack--section"><div class="cherrie-heading-group"><h1 class="cherrie-heading cherrie-heading--1" id="title">예약하기</h1><p class="cherrie-heading__desc">${esc(l.name)}</p></div><ol class="cherrie-stepper" data-cherrie="stepper" id="stepper">${STEPS.map((s, i) => `<li class="cherrie-stepper__step"${i === 0 ? ' aria-current="step"' : ""}><span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">${i + 1}</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span><span class="cherrie-stepper__body"><span class="cherrie-stepper__title">${s[0]}<span class="cherrie-sr-only cherrie-stepper__status"> (${i === 0 ? "진행 중" : "예정"})</span></span><span class="cherrie-stepper__desc">${s[1]}</span></span></li>`).join("")}</ol><div class="cherrie-grid cherrie-grid--12 cherrie-grid--gap-section cherrie-grid--top"><section class="cherrie-grid__span-7" id="step" aria-labelledby="step-title" tabindex="-1"></section><aside class="cherrie-grid__span-5 app-summary" aria-label="예약 내용"><div class="cherrie-card app-book">${App.photo(l.photo, l.name, "16-9")}<div class="cherrie-card__head"><div><h2 class="cherrie-card__title">${esc(l.name)}</h2><div class="cherrie-card__meta">${esc(l.place)}</div></div></div><div class="cherrie-card__body"><dl class="cherrie-metadata cherrie-metadata--horizontal">${App.metaItem("날짜와 시간", slot ? App.span(slot) : "—")}${App.metaItem("인원", `${people}명`)}${App.metaItem("결제 금액", `<span class="cherrie-text cherrie-text--strong cherrie-text--tabular">${App.won(amt.total)}</span>${amt.discount ? `<span class="cherrie-text cherrie-text--sm cherrie-text--muted"> 단체 할인 −${App.won(amt.discount)}</span>` : ""}`)}</dl></div></div></aside></div></div>`;
-  Cherrie.init(view);
+    `<div class="cherrie-stack cherrie-stack--section"><div class="cherrie-heading-group"><h1 class="cherrie-heading cherrie-heading--1" id="title">예약하기</h1><p class="cherrie-heading__desc">${esc(l.name)}</p></div><ol class="cherrie-stepper" data-cherrie="stepper" id="stepper">${STEPS.map((s, i) => `<li class="cherrie-stepper__step"${i === 0 ? ' aria-current="step"' : ""}><span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">${i + 1}</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span><span class="cherrie-stepper__body"><span class="cherrie-stepper__title">${s[0]}<span class="cherrie-sr-only cherrie-stepper__status" data-cherrie-part="status"> (${i === 0 ? "진행 중" : "예정"})</span></span><span class="cherrie-stepper__desc">${s[1]}</span></span></li>`).join("")}</ol><div class="cherrie-grid cherrie-grid--12 cherrie-grid--gap-section cherrie-grid--top"><section class="cherrie-grid__span-7" id="step" aria-labelledby="step-title" tabindex="-1"></section><aside class="cherrie-grid__span-5 app-summary" aria-label="예약 내용"><div class="cherrie-card app-book">${App.photo(l.photo, l.name, "16-9")}<div class="cherrie-card__head"><div><h2 class="cherrie-card__title">${esc(l.name)}</h2><div class="cherrie-card__meta">${esc(l.place)}</div></div></div><div class="cherrie-card__body"><dl class="cherrie-metadata cherrie-metadata--horizontal">${App.metaItem("날짜와 시간", slot ? App.span(slot) : "—")}${App.metaItem("인원", `${people}명`)}${App.metaItem("결제 금액", `<span class="cherrie-text cherrie-text--strong cherrie-text--tabular">${App.won(amt.total)}</span>${amt.discount ? `<span class="cherrie-text cherrie-text--sm cherrie-text--muted"> 단체 할인 −${App.won(amt.discount)}</span>` : ""}`)}</dl></div></div></aside></div></div>`;
   const stepper = document.getElementById("stepper");
   const box = document.getElementById("step");
 
@@ -45,10 +44,9 @@ App.boot((data, view) => {
   function actions(back, next) { return `<div class="cherrie-cluster cherrie-cluster--item cherrie-cluster--between app-step-actions">${back}${next}</div>`; }
   function title(t) { return `<h2 class="cherrie-heading cherrie-heading--2" id="step-title">${t}</h2>`; }
   function go(i, focus) {
-    Cherrie.stepper.set(stepper, Math.min(i, 3));
+    Cherrie.get(stepper).set(Math.min(i, 3));
     [step1, step2, step3, done][i]();
     App.keepScenario(box);
-    Cherrie.init(box);
     if (focus !== false) box.focus();
   }
 
@@ -63,7 +61,7 @@ App.boot((data, view) => {
   function step2() {
     box.innerHTML = `<div class="app-step">${title("예약자 정보")}<form class="cherrie-form-layout" data-cherrie="field-validate" id="who" novalidate aria-labelledby="step-title"><div class="cherrie-form-layout__row"><div class="cherrie-field"><label class="cherrie-field__label" for="w-name">이름</label><input class="cherrie-input" id="w-name" name="name" type="text" autocomplete="name" required maxlength="40" value="${esc(form.name)}" data-error-missing="예약자 이름을 입력해 주세요."></div><div class="cherrie-field"><label class="cherrie-field__label" for="w-phone">휴대폰 번호</label><input class="cherrie-input" id="w-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="01[016789]-?[0-9]{3,4}-?[0-9]{4}" placeholder="010-1234-5678" value="${esc(form.phone)}" aria-describedby="w-phone-help" data-error-missing="휴대폰 번호를 입력해 주세요. 예약 확인 문자를 보냅니다." data-error-invalid="휴대폰 번호를 010-1234-5678 꼴로 입력해 주세요."><div class="cherrie-field__help" id="w-phone-help">공방이 하루 전에 확인 문자를 보냅니다.</div></div></div><div class="cherrie-field"><label class="cherrie-field__label" for="w-mail">이메일 <span class="cherrie-field__opt">(선택)</span></label><input class="cherrie-input" id="w-mail" name="email" type="email" autocomplete="email" placeholder="name@example.com" value="${esc(form.email)}" aria-describedby="w-mail-help" data-error-invalid="이메일 주소를 name@example.com 꼴로 입력해 주세요."><div class="cherrie-field__help" id="w-mail-help">영수증을 받을 주소입니다.</div></div><div class="cherrie-field"><label class="cherrie-field__label" for="w-note">공방에 남길 말 <span class="cherrie-field__opt">(선택)</span></label><textarea class="cherrie-input" id="w-note" name="note" rows="3" maxlength="200" aria-describedby="w-note-c">${esc(form.note)}</textarea><div class="cherrie-field__count" id="w-note-c">${form.note.length} / 200</div></div><label class="cherrie-check"><input type="checkbox" id="w-agree" name="agree" required data-error-missing="환불 규정을 읽고 체크해 주세요."><span class="cherrie-check__box"><svg class="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>환불 규정을 읽었습니다(3일 전까지 전액, 1~2일 전 50%, 당일 없음)</span></label>${actions('<button type="button" class="cherrie-btn cherrie-btn--text" id="prev2">이전</button>', '<button type="submit" class="cherrie-btn cherrie-btn--primary">결제로 넘어가기</button>')}</form></div>`;
     /* field-validate 가 먼저 submit 을 듣게 한다. 우리 처리기가 먼저 붙으면 검증 전에 다음 단계로 넘어간다(README 결함 표) */
-    Cherrie.init(box);
+    Cherrie.get("who");
     const f = document.getElementById("who");
     const note = document.getElementById("w-note");
     note.addEventListener("input", () => { document.getElementById("w-note-c").textContent = `${note.value.length} / 200`; });
@@ -105,7 +103,6 @@ App.boot((data, view) => {
           document.getElementById("prev3").disabled = false;
           document.getElementById("pay-msg").innerHTML = '<div class="cherrie-alert cherrie-alert--danger" role="alert"><i class="cherrie-icon" data-icon="warning-circle"></i><div class="cherrie-alert__body"><div class="cherrie-alert__title">카드사가 결제를 거절했습니다</div>' +
             '<div class="cherrie-alert__text">한도나 카드 정보를 확인한 뒤 다시 결제하거나, 다른 결제 수단을 골라 주세요. 자리는 남은 시간 동안 그대로 잡아 둡니다.</div></div></div>';
-          Cherrie.init(document.getElementById("pay-msg"));
           return;
         }
         go(3);
@@ -133,7 +130,7 @@ App.boot((data, view) => {
       a.download = `${rid}.ics`;
       a.click();
       setTimeout(() => { URL.revokeObjectURL(a.href); }, 1000);
-      Cherrie.toast.show({ tone: "success", title: "일정 파일을 내려받았습니다", text: `${rid}.ics를 열면 캘린더에 들어갑니다.` });
+      Cherrie.get("toast-region").show({ tone: "success", title: "일정 파일을 내려받았습니다", text: `${rid}.ics를 열면 캘린더에 들어갑니다.` });
     });
   }
 

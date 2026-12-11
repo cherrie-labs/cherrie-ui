@@ -123,6 +123,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
 - 되돌릴 수 있는 동작이면 성공 토스트에 「되돌리기」를 단다. 시간은 기본 5초이고 눌러도 같은 요청 경로로 반대 동작을 보낸다.
 - 이전 값은 요청을 보내기 전에 지역 변수에 복사해 둔다. 요청이 여럿 겹치면 마지막 요청의 결과만 화면에 반영한다.
 - 되돌아가는 일이 생기면 되돌아간 사실이 눈에 보여야 한다. 조용히 원래 값으로 돌아가면 사용자는 자기가 잘못 눌렀다고 생각한다.
+- 아래 코드의 `Cherrie.get("toast-region")`은 쪽에 둔 알림 영역(`<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>`)이다. 영역은 쪽마다 하나 둔다.
 
 ```js
 async function toggle(el, id) {          // change 이벤트에서 부른다. el.checked 는 이미 바뀐 값이다
@@ -131,19 +132,19 @@ async function toggle(el, id) {          // change 이벤트에서 부른다. el
     await api.setEnabled(id, next);
   } catch (e) {
     el.checked = !next;                  // 이전 값으로 되돌린다
-    Cherrie.toast.show({ tone: "danger", title: "설정을 바꾸지 못했습니다", text: "연결을 확인한 뒤 다시 시도해 주세요." });
+    Cherrie.get("toast-region").show({ tone: "danger", title: "설정을 바꾸지 못했습니다", text: "연결을 확인한 뒤 다시 시도해 주세요." });
   }
 }
 
 function archive(item) {
   removeRow(item.id);                     // 먼저 화면에서 치운다
-  Cherrie.toast.show({
+  Cherrie.get("toast-region").show({
     tone: "success", title: "보관했습니다", duration: 6000,
     action: { label: "되돌리기", onClick: () => { restoreRow(item); api.unarchive(item.id); } }
   });
   api.archive(item.id).catch(() => {
     restoreRow(item);
-    Cherrie.toast.show({ tone: "danger", title: "보관하지 못했습니다", text: "목록을 원래대로 되돌렸습니다." });
+    Cherrie.get("toast-region").show({ tone: "danger", title: "보관하지 못했습니다", text: "목록을 원래대로 되돌렸습니다." });
   });
 }
 ```
@@ -216,10 +217,10 @@ function archive(item) {
 - 진행 중 이탈은 막지 않는다. 막아야 할 만큼 중요한 작업이면 시작 전에 말한다.
 
 ```js
-const t = Cherrie.toast.show({ tone: "info", title: "내보내는 중입니다", text: "끝나면 알려 드립니다.", duration: 0 });
+const t = Cherrie.get("toast-region").show({ tone: "info", title: "내보내는 중입니다", text: "끝나면 알려 드립니다.", duration: 0 });
 const result = await exportAll(onProgress);
 t.close();
-Cherrie.toast.show({ tone: "success", title: "내보냈습니다", action: { label: "열기", onClick: () => open(result) } });
+Cherrie.get("toast-region").show({ tone: "success", title: "내보냈습니다", action: { label: "열기", onClick: () => open(result) } });
 ```
 
 ## 폼 검증 시점
@@ -248,7 +249,7 @@ Cherrie.toast.show({ tone: "success", title: "내보냈습니다", action: { lab
 | 1024px 이상 | `AppShell` 상세 칸(`cherrie-app-shell__detail`, 넓게는 `cherrie-app-shell--wide-detail` 480px). 막이 없다 | 계속 눌린다. 다른 행을 누르면 상세만 바뀐다. 덜 중요한 열(`data-collapse`)은 접힌다 |
 | 1024px 미만 | 같은 칸이 본문 위에 뜬다 | 상세를 닫아야 보인다 |
 
-- 행을 누르면 `Cherrie.appShell.openDetail(id, 행)`이다. 고른 행은 `aria-selected="true"`, 상세 머리로 포커스가 가고 Esc·닫기로 그 행에 돌아온다.
+- 행을 누르면 `Cherrie.get(셸).openDetail(상세 id, 행)`이다(`셸`은 `data-cherrie="app-shell"` 뿌리 요소나 그 id). 고른 행은 `aria-selected="true"`, 상세 머리로 포커스가 가고 Esc·닫기로 그 행에 돌아온다.
 - 목록이 `DataTable`이면 연 행 표시는 `aria-selected`가 아니라 `aria-current="true"`다. `DataTable`은 렌더할 때마다 `aria-selected`를 선택 체크 상태로 덮어쓰기 때문이다. 화면 코드가 상세를 열 때 `Cherrie.datatable.setCurrent(표, 키)`를, 닫을 때 `setCurrent(표, null)`을 부른다. 표시가 있는 동안 ↑↓가 옆 행으로 옮기며 `cherrie-datatable:open`을 다시 낸다. 그래서 1024px 이상에서는 상세 칸을 연 채로 키보드만으로 행을 차례로 훑는다.
 - 1024px 이상의 상세 칸은 비모달이다. 막(`::backdrop`)이 없고, 포커스를 가두지 않으며, 목록 스크롤이 그대로 돈다. 상세가 본문 위에 떠서 목록을 가리는 것은 1024px 미만에서뿐이다.
 - 상세는 상단 막대 아래 56px 머리(`__detail-head`: 제목·닫기)와 본문(`__detail-body`, 절 사이 32)이다.

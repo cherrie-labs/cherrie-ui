@@ -37,7 +37,7 @@
 
 `data-cherrie="metadata-list"`가 복사 단추를 연결한다. `data-copy`의 문자열을 Clipboard API로 복사하고 성공한 뒤에만 Phosphor `copy`를 `check`로 바꾼다. 1.5초 뒤 원래 아이콘과 접근 가능한 이름으로 돌아온다. 결과는 자동으로 만든 상태 영역에서도 알린다.
 
-`Cherrie.metadataList.copy(buttonOrId)`는 성공 여부를 Promise로 돌려준다. Enter와 Space는 실제 단추의 기본 동작을 따른다. 포커스를 이동하지 않는다. HTTPS나 localhost의 보안 환경과 클립보드 권한이 필요하다. 실패 시 직접 복사하라는 안내를 읽는다.
+복사 단추는 누르면 복사한다. Enter와 Space는 실제 단추의 기본 동작을 따른다. 포커스를 이동하지 않는다. HTTPS나 localhost의 보안 환경과 클립보드 권한이 필요하다. 실패 시 직접 복사하라는 안내를 읽는다.
 
 ## 움직임
 

@@ -82,26 +82,26 @@
   const six = document.getElementById("otp6"), four = document.getElementById("otp4");
   let tries = 0;
 
-  six.addEventListener("cherrie-otp:complete", e => {
+  six.addEventListener("cherrie-otp-input:complete", e => {
     out("out-otp6", "확인하는 중입니다.");
     setTimeout(() => {
       if (e.detail.value === "123456") { out("out-otp6", "인증했습니다."); return; }
       tries += 1;
       out("out-otp6", "");
-      Cherrie.otpInput.setError(six, `인증번호가 맞지 않습니다. 남은 시도는 ${Math.max(0, 5 - tries)}회입니다.`);
+      Cherrie.get(six).setError(`인증번호가 맞지 않습니다. 남은 시도는 ${Math.max(0, 5 - tries)}회입니다.`);
     }, 500);
   });
-  six.addEventListener("cherrie-otp:resend", () => {
+  six.addEventListener("cherrie-otp-input:resend", () => {
     out("out-otp6", "인증번호를 다시 보냈습니다.");
-    Cherrie.otpInput.reset(six);
-    Cherrie.otpInput.startTimer(six, 180);
+    Cherrie.get(six).reset();
+    Cherrie.get(six).startTimer(180);
   });
-  four.addEventListener("cherrie-otp:complete", e => {
+  four.addEventListener("cherrie-otp-input:complete", e => {
     if (e.detail.value === "4829") { out("out-otp4", "확인했습니다."); return; }
     out("out-otp4", "");
-    Cherrie.otpInput.setError(four, "번호가 맞지 않습니다. 4자리를 다시 입력해 주세요.");
+    Cherrie.get(four).setError("번호가 맞지 않습니다. 4자리를 다시 입력해 주세요.");
   });
-  four.addEventListener("cherrie-otp:change", () => { if (four.getAttribute("data-error") === null) out("out-otp4", ""); });
+  four.addEventListener("cherrie-otp-input:change", () => { if (four.getAttribute("data-invalid") === null) out("out-otp4", ""); });
 
   // 클립보드 권한 없이 붙여넣기를 시험해 볼 수 있게 한다.
   document.getElementById("otp-fake-paste").addEventListener("click", () => {

@@ -157,7 +157,7 @@ try {
   // 부품 견본: 부품 스크립트가 만든 마크업에서 잰다
   {
     const parts = `<div style="display:grid;gap:24px">
-  <div data-cherrie="calendar" data-mode="range" data-months="2" data-start="2026-10-27" data-end="2026-11-05" id="cal2"></div>
+  <div class="cherrie-calendar" data-cherrie="calendar" data-mode="range" data-months="2" data-start="2026-10-27" data-end="2026-11-05" id="cal2"></div>
   <header class="cherrie-top-nav"><div class="cherrie-top-nav__inner"><a class="cherrie-top-nav__brand" href="#">상표</a>
     <div class="cherrie-top-nav__actions" id="tn"><a class="cherrie-btn cherrie-btn--text cherrie-btn--sm" href="#" data-k="tn-a">샘플 모음</a><a class="cherrie-btn cherrie-btn--text cherrie-btn--sm" href="#" data-k="tn-b">도입 문의</a><a class="cherrie-btn cherrie-btn--primary" href="#" data-k="tn-c">무료로 시작</a></div>
   </div></header>
@@ -165,7 +165,7 @@ try {
   <div class="cherrie-datatable" data-bulk="true"><div class="cherrie-datatable__head"><div class="cherrie-datatable__toolbar"></div>
     <div class="cherrie-datatable__bulk" id="bulk"><span class="cherrie-datatable__count" data-k="bulk-count">2건 고름</span><div class="cherrie-datatable__bulk-actions"><button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm">내보내기</button><button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm">보관</button></div><button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-datatable__bulk-end" data-k="bulk-end">선택 해제</button></div>
   </div></div>
-  <div class="cherrie-field cherrie-date-range-input" id="drp" data-cherrie="date-range-input" data-presets="last7,last30"><span class="cherrie-field__label">기간</span></div>
+  <div class="cherrie-field cherrie-date-range-input" id="drp" data-cherrie="date-range-input" data-presets="last7,last30"><span class="cherrie-field__label" data-cherrie-part="label">기간</span></div>
 </div>`;
     for (const width of [1200, 390]) {
       const page = await browser.newPage({ viewport: { width, height: 1400 } });

@@ -30,30 +30,32 @@
   <div class="pv-set" data-example="기간 필터">
     <div class="pv-cap">눌러 보기 — 기간 필터. 빠른 범위를 누르거나, 달력에서 시작과 종료를 고른다(넓은 화면은 두 달)</div>
     <div class="cherrie-field cherrie-date-range-input" id="dr-filter" data-cherrie="date-range-input" data-name-start="from" data-name-end="to" data-week-start="1">
-      <span class="cherrie-field__label">조회 기간</span>
-      <div class="cherrie-field__help">오늘까지의 기록만 볼 수 있습니다.</div>
+      <span class="cherrie-field__label" data-cherrie-part="label">조회 기간</span>
+      <div class="cherrie-field__help" data-cherrie-part="help">오늘까지의 기록만 볼 수 있습니다.</div>
     </div>
     <p class="pv-out" id="dr-out" role="status">폼 값: (비어 있음)</p>
   </div>
 
   <div class="pv-grid">
-    <div class="cherrie-field cherrie-date-range-input" id="dr-err" data-cherrie="date-range-input" data-start="2026-10-01" data-end="2026-10-17" data-presets="" data-example="오류" data-example-note="종료일에 잘못된 값(2026-10-32)을 넣고 Cherrie.dateRangeInput.get(el).validate() 를 부르면 오류 문구가 붙는다">
-      <span class="cherrie-field__label">이용 기간</span>
+    <div class="cherrie-field cherrie-date-range-input" id="dr-err" data-cherrie="date-range-input" data-start="2026-10-01" data-end="2026-10-17" data-presets="" data-example="오류" data-example-note="종료일에 잘못된 값(2026-10-32)을 넣고 Cherrie.get(el).validate() 를 부르면 오류 문구가 붙는다">
+      <span class="cherrie-field__label" data-cherrie-part="label">이용 기간</span>
     </div>
     <div class="cherrie-field cherrie-date-range-input" data-cherrie="date-range-input" data-start="2026-10-01" data-end="2026-10-17" data-disabled data-example="꺼짐">
-      <span class="cherrie-field__label">꺼짐</span>
-      <div class="cherrie-field__help">정산이 끝난 기간은 바꿀 수 없습니다.</div>
+      <span class="cherrie-field__label" data-cherrie-part="label">꺼짐</span>
+      <div class="cherrie-field__help" data-cherrie-part="help">정산이 끝난 기간은 바꿀 수 없습니다.</div>
     </div>
     <div class="cherrie-field cherrie-date-range-input" data-cherrie="date-range-input" data-start="2026-10-01" data-end="2026-10-17" data-readonly data-example="읽기 전용">
-      <span class="cherrie-field__label">읽기 전용</span>
+      <span class="cherrie-field__label" data-cherrie-part="label">읽기 전용</span>
     </div>
   </div>
 
 </form>
 <script>
   window.addEventListener("load", () => {
-    const U = Cherrie.dateUtil;
-    Cherrie.dateRangeInput.get("dr-filter").setOptions({ max: U.toISO(U.today()) });
+    const now = Cherrie.now();
+    const p2 = n => String(n).padStart(2, "0");
+    const todayISO = `${now.getFullYear()}-${p2(now.getMonth() + 1)}-${p2(now.getDate())}`;
+    Cherrie.get("dr-filter").setOptions({ max: todayISO });
     const out = document.getElementById("dr-out");
     document.getElementById("dr-filter").addEventListener("cherrie-date-range-input:change", e => {
       const s = e.detail.start, t = e.detail.end;
@@ -61,8 +63,8 @@
     });
     const err = document.getElementById("dr-err");
     const ins = err.querySelectorAll("input[data-which]");
-    ins[1].value = "2026-10-32";
-    Cherrie.dateRangeInput.get(err).validate();
+    ins[1].value = "2026-10-32"; ins[1].dispatchEvent(new Event("input", { bubbles: true }));
+    Cherrie.get(err).validate();
   });
 </script>
 </body>

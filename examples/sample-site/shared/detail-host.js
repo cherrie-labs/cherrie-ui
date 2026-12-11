@@ -17,6 +17,18 @@
       const el = document.getElementById(id);
       return [id, { el, parent: el.parentNode, next: el.nextSibling }];
     }));
+    const shell = pane.closest('[data-cherrie="app-shell"]');
+    /* 앱 틀은 「열고 닫는 단추」가 가리키는 칸만 상세 칸으로 안다. 단추가 없는 쪽에는 눈에 안 보이는 단추를 하나 둔다 */
+    if (shell && !shell.querySelector(`[data-cherrie-toggle="${pane.id}"]`)) {
+      const toggle = document.createElement("button");
+      toggle.type = "button"; toggle.hidden = true; toggle.tabIndex = -1;
+      toggle.setAttribute("data-cherrie-toggle", pane.id);
+      toggle.setAttribute("aria-controls", pane.id);
+      shell.appendChild(toggle);
+      Cherrie.sync(shell);
+    }
+    /* 앱 틀의 상세 칸 API 는 칸 id 와 연 단추의 id 글자를 받는다 */
+    const openerId = opener => (typeof opener === "string" ? opener : opener && opener.id) || undefined;
     const paneSlot = pane.querySelector("[data-detail-slot]") || pane;
     let where = null;
 
@@ -36,20 +48,20 @@
     function open(key, opener) {
       const wide = window.matchMedia(WIDE).matches;
       if (wide) {
-        if (drawer.open) Cherrie.drawer.close(drawer);
+        if (drawer.open) Cherrie.get(drawer).close();
         moveTo("pane");
-        Cherrie.appShell.openDetail(pane, opener);
+        Cherrie.get(shell).openDetail(pane.id, openerId(opener));
         if (opt.table) Cherrie.datatable.setCurrent(opt.table, key);
         return;
       }
-      if (paneOpen()) Cherrie.appShell.closeDetail(pane);
+      if (paneOpen()) Cherrie.get(shell).closeDetail(pane.id);
       moveTo("drawer");
-      if (!drawer.open) Cherrie.drawer.open(drawer);
+      if (!drawer.open) Cherrie.get(drawer).open();
       if (opt.table) Cherrie.datatable.setCurrent(opt.table, key);
     }
     function close() {
-      if (drawer.open) Cherrie.drawer.close(drawer);
-      if (paneOpen()) Cherrie.appShell.closeDetail(pane);
+      if (drawer.open) Cherrie.get(drawer).close();
+      if (paneOpen()) Cherrie.get(shell).closeDetail(pane.id);
     }
     /* 상세 칸을 닫으면(닫기 단추·Esc) 표의 행 표시를 지워 ↑↓ 가 더는 상세를 열지 않게 한다 */
     pane.addEventListener("cherrie-app-shell:detail-close", () => {

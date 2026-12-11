@@ -7653,7 +7653,7 @@ window.SystemData = {
    "readme": true,
    "previewHeight": 420,
    "thumb": true,
-   "usedIn": null
+   "usedIn": []
   },
   {
    "name": "DateInput",
@@ -7674,6 +7674,16 @@ window.SystemData = {
       {
        "file": "issues.html",
        "title": "이슈"
+      }
+     ]
+    },
+    {
+     "site": "community",
+     "name": "마실",
+     "pages": [
+      {
+       "file": "write.html",
+       "title": "글쓰기"
       }
      ]
     },
@@ -8416,7 +8426,18 @@ window.SystemData = {
    "readme": true,
    "previewHeight": 620,
    "thumb": true,
-   "usedIn": []
+   "usedIn": [
+    {
+     "site": "community",
+     "name": "마실",
+     "pages": [
+      {
+       "file": "write.html",
+       "title": "글쓰기"
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "Alert",
@@ -9648,6 +9669,10 @@ window.SystemData = {
      "name": "마실",
      "pages": [
       {
+       "file": "index.html",
+       "title": "게시판"
+      },
+      {
        "file": "profile.html",
        "title": "프로필"
       },
@@ -9692,6 +9717,10 @@ window.SystemData = {
        "title": "예산"
       },
       {
+       "file": "index.html",
+       "title": "이번 달"
+      },
+      {
        "file": "report.html",
        "title": "연간 보고"
       },
@@ -9730,7 +9759,7 @@ window.SystemData = {
    "readme": true,
    "previewHeight": 720,
    "thumb": true,
-   "usedIn": null
+   "usedIn": []
   },
   {
    "name": "CommandPalette",
@@ -18688,6 +18717,14 @@ window.SystemData = {
     "component": "Toast"
    },
    {
+    "name": "cherrie-toast-region",
+    "component": "Toast"
+   },
+   {
+    "name": "cherrie-toast-region__list",
+    "component": "Toast"
+   },
+   {
     "name": "cherrie-toast__action",
     "component": "Toast"
    },
@@ -20626,12 +20663,12 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "바닐라 묶음은 전역 `Cherrie`로 명령형 API를 낸다."
+       "text": "바닐라 묶음은 전역 `Cherrie.get`으로 명령형 API를 낸다. 뿌리 요소(`data-cherrie`가 달린 요소) 또는 그 `id`를 넘기면 그 부품의 메서드 묶음을 돌려준다. 뿌리가 아니거나 문서에 없으면 `null`이다."
       },
       {
        "t": "code",
        "lang": "js",
-       "text": "Cherrie.dialog.open(\"dlg\");\nCherrie.dialog.close(\"dlg\");"
+       "text": "Cherrie.get(\"dlg\").open();\nCherrie.get(\"dlg\").close();"
       }
      ]
     },
@@ -21605,13 +21642,21 @@ window.SystemData = {
            "text": "되돌아가는 일이 생기면 되돌아간 사실이 눈에 보여야 한다. 조용히 원래 값으로 돌아가면 사용자는 자기가 잘못 눌렀다고 생각한다."
           }
          ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "아래 코드의 `Cherrie.get(\"toast-region\")`은 쪽에 둔 알림 영역(`<div class=\"cherrie-toast-region\" data-cherrie=\"toast\" id=\"toast-region\"></div>`)이다. 영역은 쪽마다 하나 둔다."
+          }
+         ]
         }
        ]
       },
       {
        "t": "code",
        "lang": "js",
-       "text": "async function toggle(el, id) {          // change 이벤트에서 부른다. el.checked 는 이미 바뀐 값이다\n  const next = el.checked;               // 사용자가 원한 값\n  try {\n    await api.setEnabled(id, next);\n  } catch (e) {\n    el.checked = !next;                  // 이전 값으로 되돌린다\n    Cherrie.toast.show({ tone: \"danger\", title: \"설정을 바꾸지 못했습니다\", text: \"연결을 확인한 뒤 다시 시도해 주세요.\" });\n  }\n}\n\nfunction archive(item) {\n  removeRow(item.id);                     // 먼저 화면에서 치운다\n  Cherrie.toast.show({\n    tone: \"success\", title: \"보관했습니다\", duration: 6000,\n    action: { label: \"되돌리기\", onClick: () => { restoreRow(item); api.unarchive(item.id); } }\n  });\n  api.archive(item.id).catch(() => {\n    restoreRow(item);\n    Cherrie.toast.show({ tone: \"danger\", title: \"보관하지 못했습니다\", text: \"목록을 원래대로 되돌렸습니다.\" });\n  });\n}"
+       "text": "async function toggle(el, id) {          // change 이벤트에서 부른다. el.checked 는 이미 바뀐 값이다\n  const next = el.checked;               // 사용자가 원한 값\n  try {\n    await api.setEnabled(id, next);\n  } catch (e) {\n    el.checked = !next;                  // 이전 값으로 되돌린다\n    Cherrie.get(\"toast-region\").show({ tone: \"danger\", title: \"설정을 바꾸지 못했습니다\", text: \"연결을 확인한 뒤 다시 시도해 주세요.\" });\n  }\n}\n\nfunction archive(item) {\n  removeRow(item.id);                     // 먼저 화면에서 치운다\n  Cherrie.get(\"toast-region\").show({\n    tone: \"success\", title: \"보관했습니다\", duration: 6000,\n    action: { label: \"되돌리기\", onClick: () => { restoreRow(item); api.unarchive(item.id); } }\n  });\n  api.archive(item.id).catch(() => {\n    restoreRow(item);\n    Cherrie.get(\"toast-region\").show({ tone: \"danger\", title: \"보관하지 못했습니다\", text: \"목록을 원래대로 되돌렸습니다.\" });\n  });\n}"
       },
       {
        "t": "h",
@@ -22017,7 +22062,7 @@ window.SystemData = {
       {
        "t": "code",
        "lang": "js",
-       "text": "const t = Cherrie.toast.show({ tone: \"info\", title: \"내보내는 중입니다\", text: \"끝나면 알려 드립니다.\", duration: 0 });\nconst result = await exportAll(onProgress);\nt.close();\nCherrie.toast.show({ tone: \"success\", title: \"내보냈습니다\", action: { label: \"열기\", onClick: () => open(result) } });"
+       "text": "const t = Cherrie.get(\"toast-region\").show({ tone: \"info\", title: \"내보내는 중입니다\", text: \"끝나면 알려 드립니다.\", duration: 0 });\nconst result = await exportAll(onProgress);\nt.close();\nCherrie.get(\"toast-region\").show({ tone: \"success\", title: \"내보냈습니다\", action: { label: \"열기\", onClick: () => open(result) } });"
       }
      ],
      "components": [
@@ -22155,7 +22200,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "행을 누르면 `Cherrie.appShell.openDetail(id, 행)`이다. 고른 행은 `aria-selected=\"true\"`, 상세 머리로 포커스가 가고 Esc·닫기로 그 행에 돌아온다."
+           "text": "행을 누르면 `Cherrie.get(셸).openDetail(상세 id, 행)`이다(`셸`은 `data-cherrie=\"app-shell\"` 뿌리 요소나 그 id). 고른 행은 `aria-selected=\"true\"`, 상세 머리로 포커스가 가고 Esc·닫기로 그 행에 돌아온다."
           }
          ]
         },
@@ -25855,68 +25900,9 @@ window.SystemData = {
        "regular"
       ],
       "components": [
-       "ActionBar",
-       "AppShell",
-       "BottomSheet",
-       "Calendar",
        "Chart",
-       "Chat",
-       "ChatPanel",
-       "Cluster",
-       "CodeBlock",
-       "Combobox",
-       "CommandPalette",
-       "Composer",
-       "ContextMenu",
-       "CopyButton",
-       "DataTable",
-       "DateInput",
-       "DateRangeInput",
-       "DateTimeInput",
-       "Dialog",
-       "DoDont",
-       "Drawer",
-       "Example",
-       "FilterBar",
-       "FormLayout",
-       "Grid",
        "Icon",
-       "InlineConfirm",
-       "Markdown",
-       "Mermaid",
-       "MetadataList",
-       "MultiSelect",
-       "NumberInput",
-       "OtpInput",
-       "Page",
-       "Select",
-       "Stack",
-       "Stat",
-       "TableOfContents",
-       "TagInput",
-       "TemplateAgentWork",
-       "TemplateAiStart",
-       "TemplateAnalytics",
-       "TemplateArticle",
-       "TemplateAuth",
-       "TemplateBoard",
-       "TemplateCalendar",
-       "TemplateChat",
-       "TemplateDashboard",
-       "TemplateDocs",
-       "TemplateEditor",
-       "TemplateEmpty",
-       "TemplateForm",
-       "TemplateGallery",
-       "TemplateInbox",
-       "TemplateListDetail",
-       "TemplateSettings",
-       "TemplateTable",
-       "Text",
-       "TimeInput",
-       "Timestamp",
-       "ToggleGroup",
-       "Toolbar"
+       "Stat"
       ]
      },
      {
@@ -25927,69 +25913,11 @@ window.SystemData = {
        "regular"
       ],
       "components": [
-       "ActionBar",
-       "AppShell",
-       "BottomSheet",
-       "Calendar",
-       "Chart",
-       "Chat",
-       "ChatPanel",
-       "Cluster",
-       "CodeBlock",
-       "Combobox",
-       "CommandPalette",
-       "Composer",
-       "ContextMenu",
-       "CopyButton",
-       "DataTable",
-       "DateInput",
-       "DateRangeInput",
-       "DateTimeInput",
-       "Dialog",
-       "DoDont",
-       "Drawer",
-       "Example",
-       "FilterBar",
-       "FormLayout",
        "Frame",
-       "Grid",
        "Icon",
-       "InlineConfirm",
-       "Markdown",
-       "Mermaid",
-       "MetadataList",
-       "MultiSelect",
-       "NumberInput",
-       "OtpInput",
-       "Page",
-       "Select",
-       "Stack",
-       "Stat",
-       "TableOfContents",
-       "TagInput",
-       "TemplateAgentWork",
-       "TemplateAiStart",
-       "TemplateAnalytics",
        "TemplateArticle",
-       "TemplateAuth",
-       "TemplateBoard",
-       "TemplateCalendar",
-       "TemplateChat",
-       "TemplateDashboard",
-       "TemplateDocs",
-       "TemplateEditor",
-       "TemplateEmpty",
-       "TemplateForm",
        "TemplateGallery",
-       "TemplateInbox",
-       "TemplateListDetail",
-       "TemplateSettings",
-       "TemplateTable",
-       "Text",
-       "TimeInput",
-       "Timestamp",
-       "ToggleGroup",
-       "Toolbar"
+       "TemplateInbox"
       ]
      },
      {
@@ -26156,20 +26084,16 @@ window.SystemData = {
       ],
       "components": [
        "Accordion",
-       "ActionBar",
        "AppShell",
        "BottomSheet",
        "ButtonGroup",
-       "Calendar",
        "Chart",
        "Chat",
        "ChatPanel",
        "Cluster",
        "CodeBlock",
-       "Combobox",
        "CommandPalette",
        "Composer",
-       "ContextMenu",
        "CopyButton",
        "DataTable",
        "DateInput",
@@ -26179,7 +26103,6 @@ window.SystemData = {
        "DoDont",
        "Drawer",
        "Example",
-       "FilterBar",
        "FormLayout",
        "Grid",
        "Icon",
@@ -26187,14 +26110,13 @@ window.SystemData = {
        "Markdown",
        "Menu",
        "Mermaid",
-       "MetadataList",
-       "MultiSelect",
-       "NumberInput",
-       "OtpInput",
+       "OverflowList",
        "Page",
+       "SegmentedControl",
        "Select",
        "Stack",
        "Stat",
+       "Stepper",
        "TableOfContents",
        "TagInput",
        "TemplateAgentWork",
@@ -26217,11 +26139,12 @@ window.SystemData = {
        "TemplateSettings",
        "TemplateTable",
        "Text",
+       "TextField",
        "TimeInput",
        "Timestamp",
-       "ToggleGroup",
        "Toolbar",
-       "TopNav"
+       "TopNav",
+       "TreeList"
       ]
      },
      {
@@ -26232,20 +26155,11 @@ window.SystemData = {
        "regular"
       ],
       "components": [
-       "Calendar",
        "DataTable",
-       "DateInput",
-       "DateRangeInput",
-       "DateTimeInput",
        "Icon",
        "Pagination",
-       "TemplateAnalytics",
-       "TemplateBoard",
-       "TemplateCalendar",
-       "TemplateInbox",
        "TemplateListDetail",
-       "TemplateTable",
-       "TimeInput"
+       "TemplateTable"
       ]
      },
      {
@@ -26257,13 +26171,8 @@ window.SystemData = {
       ],
       "components": [
        "Breadcrumb",
-       "Calendar",
-       "CommandPalette",
        "ContextMenu",
        "DataTable",
-       "DateInput",
-       "DateRangeInput",
-       "DateTimeInput",
        "Icon",
        "List",
        "MobileNav",
@@ -26271,20 +26180,15 @@ window.SystemData = {
        "Pagination",
        "SidebarNav",
        "Table",
-       "TemplateAnalytics",
        "TemplateArticle",
-       "TemplateBoard",
-       "TemplateCalendar",
        "TemplateDocs",
        "TemplateEditor",
        "TemplateForm",
        "TemplateGallery",
-       "TemplateInbox",
        "TemplateListDetail",
        "TemplatePricing",
        "TemplateProfile",
        "TemplateTable",
-       "TimeInput",
        "TopNav",
        "TreeList"
       ]
@@ -26344,19 +26248,14 @@ window.SystemData = {
        "regular"
       ],
       "components": [
-       "ActionBar",
        "AppShell",
        "BottomSheet",
-       "Calendar",
        "Chart",
        "Chat",
        "ChatPanel",
-       "Cluster",
        "CodeBlock",
-       "Combobox",
        "CommandPalette",
        "Composer",
-       "ContextMenu",
        "CopyButton",
        "DataTable",
        "DateInput",
@@ -26366,23 +26265,17 @@ window.SystemData = {
        "DoDont",
        "Drawer",
        "Example",
-       "FilterBar",
-       "FormLayout",
-       "Grid",
        "Icon",
        "InlineConfirm",
        "List",
        "Markdown",
        "Menu",
        "Mermaid",
-       "MetadataList",
-       "MultiSelect",
-       "NumberInput",
-       "OtpInput",
+       "OverflowList",
        "Page",
-       "Select",
-       "Stack",
+       "SegmentedControl",
        "Stat",
+       "Stepper",
        "TableOfContents",
        "TagInput",
        "TemplateAgentWork",
@@ -26397,7 +26290,6 @@ window.SystemData = {
        "TemplateDocs",
        "TemplateEditor",
        "TemplateEmpty",
-       "TemplateForm",
        "TemplateGallery",
        "TemplateInbox",
        "TemplateListDetail",
@@ -26405,10 +26297,11 @@ window.SystemData = {
        "TemplateSettings",
        "TemplateTable",
        "Text",
+       "TextField",
        "TimeInput",
        "Timestamp",
-       "ToggleGroup",
-       "Toolbar"
+       "Toolbar",
+       "TreeList"
       ]
      },
      {
@@ -26496,16 +26389,12 @@ window.SystemData = {
        "regular"
       ],
       "components": [
-       "ActionBar",
        "AppShell",
        "BottomSheet",
-       "Calendar",
        "Chart",
        "Chat",
        "ChatPanel",
-       "Cluster",
        "CodeBlock",
-       "Combobox",
        "CommandPalette",
        "Composer",
        "ContextMenu",
@@ -26518,22 +26407,17 @@ window.SystemData = {
        "DoDont",
        "Drawer",
        "Example",
-       "FilterBar",
-       "FormLayout",
-       "Grid",
        "Icon",
        "InlineConfirm",
        "Markdown",
        "Menu",
        "Mermaid",
        "MetadataList",
-       "MultiSelect",
-       "NumberInput",
-       "OtpInput",
+       "OverflowList",
        "Page",
-       "Select",
-       "Stack",
+       "SegmentedControl",
        "Stat",
+       "Stepper",
        "TableOfContents",
        "TagInput",
        "TemplateAgentWork",
@@ -26548,18 +26432,19 @@ window.SystemData = {
        "TemplateDocs",
        "TemplateEditor",
        "TemplateEmpty",
-       "TemplateForm",
        "TemplateGallery",
        "TemplateInbox",
        "TemplateListDetail",
+       "TemplatePricing",
        "TemplateProfile",
        "TemplateSettings",
        "TemplateTable",
        "Text",
+       "TextField",
        "TimeInput",
        "Timestamp",
-       "ToggleGroup",
-       "Toolbar"
+       "Toolbar",
+       "TreeList"
       ]
      },
      {
@@ -26604,9 +26489,7 @@ window.SystemData = {
        "Breadcrumb",
        "Icon",
        "Menu",
-       "TemplateChat",
-       "TemplateEditor",
-       "Toolbar"
+       "TemplateChat"
       ]
      },
      {
@@ -26742,69 +26625,9 @@ window.SystemData = {
        "regular"
       ],
       "components": [
-       "ActionBar",
-       "AppShell",
-       "BottomSheet",
-       "Calendar",
-       "Chart",
-       "Chat",
-       "ChatPanel",
-       "Cluster",
-       "CodeBlock",
-       "Combobox",
-       "CommandPalette",
-       "Composer",
-       "ContextMenu",
-       "CopyButton",
-       "DataTable",
-       "DateInput",
-       "DateRangeInput",
-       "DateTimeInput",
-       "Dialog",
-       "DoDont",
-       "Drawer",
-       "Example",
-       "FilterBar",
-       "FormLayout",
-       "Grid",
        "Icon",
-       "InlineConfirm",
-       "Markdown",
-       "Mermaid",
-       "MetadataList",
-       "MultiSelect",
-       "NumberInput",
-       "OtpInput",
-       "Page",
        "Popover",
-       "Select",
-       "Stack",
-       "Stat",
-       "TableOfContents",
-       "TagInput",
-       "TemplateAgentWork",
-       "TemplateAiStart",
-       "TemplateAnalytics",
-       "TemplateArticle",
-       "TemplateAuth",
-       "TemplateBoard",
-       "TemplateCalendar",
-       "TemplateChat",
-       "TemplateDashboard",
-       "TemplateDocs",
-       "TemplateEditor",
-       "TemplateEmpty",
-       "TemplateForm",
-       "TemplateGallery",
-       "TemplateInbox",
-       "TemplateListDetail",
-       "TemplateSettings",
-       "TemplateTable",
-       "Text",
-       "TimeInput",
-       "Timestamp",
-       "ToggleGroup",
-       "Toolbar"
+       "TemplateAnalytics"
       ]
      },
      {
@@ -26851,9 +26674,7 @@ window.SystemData = {
        "fill",
        "regular"
       ],
-      "components": [
-       "DateTimeInput"
-      ]
+      "components": []
      },
      {
       "name": "globe-simple",
@@ -27180,70 +27001,14 @@ window.SystemData = {
        "regular"
       ],
       "components": [
-       "ActionBar",
-       "AppShell",
-       "BottomSheet",
        "Button",
-       "Calendar",
-       "Chart",
-       "Chat",
-       "ChatPanel",
-       "Cluster",
-       "CodeBlock",
-       "Combobox",
-       "CommandPalette",
-       "Composer",
-       "ContextMenu",
-       "CopyButton",
-       "DataTable",
-       "DateInput",
-       "DateRangeInput",
-       "DateTimeInput",
-       "Dialog",
-       "DoDont",
-       "Drawer",
        "EmptyState",
-       "Example",
-       "FilterBar",
-       "FormLayout",
-       "Grid",
        "Icon",
-       "InlineConfirm",
-       "Markdown",
-       "Mermaid",
-       "MetadataList",
-       "MultiSelect",
-       "NumberInput",
-       "OtpInput",
        "Page",
-       "Select",
-       "Stack",
-       "Stat",
-       "TableOfContents",
-       "TagInput",
-       "TemplateAgentWork",
-       "TemplateAiStart",
-       "TemplateAnalytics",
-       "TemplateArticle",
-       "TemplateAuth",
        "TemplateBoard",
-       "TemplateCalendar",
-       "TemplateChat",
-       "TemplateDashboard",
-       "TemplateDocs",
-       "TemplateEditor",
        "TemplateEmpty",
-       "TemplateForm",
-       "TemplateGallery",
-       "TemplateInbox",
        "TemplateListDetail",
-       "TemplateSettings",
        "TemplateTable",
-       "Text",
-       "TimeInput",
-       "Timestamp",
-       "ToggleGroup",
-       "Toolbar",
        "Tooltip"
       ]
      },
@@ -27548,9 +27313,7 @@ window.SystemData = {
       ],
       "components": [
        "TemplateDocs",
-       "TemplateEditor",
        "ToggleButton",
-       "ToggleGroup",
        "Toolbar"
       ]
      },
@@ -27604,17 +27367,13 @@ window.SystemData = {
        "regular"
       ],
       "components": [
-       "ActionBar",
        "AppShell",
        "BottomSheet",
        "Button",
-       "Calendar",
        "Chart",
        "Chat",
        "ChatPanel",
-       "Cluster",
        "CodeBlock",
-       "Combobox",
        "CommandPalette",
        "Composer",
        "ContextMenu",
@@ -27627,22 +27386,16 @@ window.SystemData = {
        "DoDont",
        "Drawer",
        "Example",
-       "FilterBar",
-       "FormLayout",
-       "Grid",
        "Icon",
        "InlineConfirm",
        "Markdown",
        "Menu",
        "Mermaid",
-       "MetadataList",
-       "MultiSelect",
-       "NumberInput",
-       "OtpInput",
+       "OverflowList",
        "Page",
-       "Select",
-       "Stack",
+       "SegmentedControl",
        "Stat",
+       "Stepper",
        "TableOfContents",
        "TagInput",
        "TemplateAgentWork",
@@ -27657,17 +27410,18 @@ window.SystemData = {
        "TemplateDocs",
        "TemplateEditor",
        "TemplateEmpty",
-       "TemplateForm",
        "TemplateGallery",
        "TemplateInbox",
        "TemplateListDetail",
+       "TemplatePricing",
        "TemplateSettings",
        "TemplateTable",
        "Text",
+       "TextField",
        "TimeInput",
        "Timestamp",
-       "ToggleGroup",
-       "Toolbar"
+       "Toolbar",
+       "TreeList"
       ]
      },
      {
@@ -27786,20 +27540,16 @@ window.SystemData = {
        "regular"
       ],
       "components": [
-       "ActionBar",
        "Alert",
        "AppShell",
        "BottomSheet",
-       "Calendar",
        "Chart",
        "Chat",
        "ChatPanel",
-       "Cluster",
        "CodeBlock",
        "Combobox",
        "CommandPalette",
        "Composer",
-       "ContextMenu",
        "CopyButton",
        "DataTable",
        "DateInput",
@@ -27810,21 +27560,18 @@ window.SystemData = {
        "Drawer",
        "EmptyState",
        "Example",
-       "FilterBar",
        "FormLayout",
-       "Grid",
        "Icon",
        "InlineConfirm",
        "Markdown",
        "Mermaid",
-       "MetadataList",
        "MultiSelect",
-       "NumberInput",
-       "OtpInput",
+       "OverflowList",
        "Page",
+       "SegmentedControl",
        "Select",
-       "Stack",
        "Stat",
+       "Stepper",
        "TableOfContents",
        "TagInput",
        "TemplateAgentWork",
@@ -27843,6 +27590,7 @@ window.SystemData = {
        "TemplateGallery",
        "TemplateInbox",
        "TemplateListDetail",
+       "TemplatePricing",
        "TemplateSettings",
        "TemplateTable",
        "Text",
@@ -27850,8 +27598,8 @@ window.SystemData = {
        "TimeInput",
        "Timestamp",
        "Toast",
-       "ToggleGroup",
-       "Toolbar"
+       "Toolbar",
+       "TreeList"
       ]
      },
      {
@@ -27882,54 +27630,21 @@ window.SystemData = {
        "regular"
       ],
       "components": [
-       "ActionBar",
        "AppShell",
        "Banner",
        "BottomSheet",
-       "Calendar",
-       "Chart",
-       "Chat",
        "ChatPanel",
-       "Cluster",
-       "CodeBlock",
-       "Combobox",
-       "CommandPalette",
-       "Composer",
-       "ContextMenu",
-       "CopyButton",
-       "DataTable",
-       "DateInput",
-       "DateRangeInput",
-       "DateTimeInput",
        "Dialog",
-       "DoDont",
        "Drawer",
-       "Example",
        "FileUpload",
-       "FilterBar",
-       "FormLayout",
-       "Grid",
        "Icon",
-       "InlineConfirm",
-       "Markdown",
-       "Mermaid",
-       "MetadataList",
        "MobileNav",
-       "MultiSelect",
-       "NumberInput",
-       "OtpInput",
        "Page",
-       "Select",
-       "Stack",
-       "Stat",
-       "TableOfContents",
        "Tag",
-       "TagInput",
        "TemplateAgentWork",
        "TemplateAiStart",
        "TemplateAnalytics",
        "TemplateArticle",
-       "TemplateAuth",
        "TemplateBoard",
        "TemplateCalendar",
        "TemplateChat",
@@ -27937,7 +27652,6 @@ window.SystemData = {
        "TemplateDocs",
        "TemplateEditor",
        "TemplateEmpty",
-       "TemplateForm",
        "TemplateGallery",
        "TemplateInbox",
        "TemplateListDetail",
@@ -27945,12 +27659,7 @@ window.SystemData = {
        "TemplateProfile",
        "TemplateSettings",
        "TemplateTable",
-       "Text",
-       "TimeInput",
-       "Timestamp",
        "Toast",
-       "ToggleGroup",
-       "Toolbar",
        "TopNav"
       ]
      },
@@ -31192,24 +30901,15 @@ window.SystemData = {
      "name": "밀도 세 단계",
      "title": "밀도 세 단계",
      "note": "표 행이 밀도를 따른다(33 · 45 · 55px). 도구 막대의 찾기 칸·거르기 칩·행 높이 탭·단추는 크기 변형 없이도 세 밀도 모두 32px이고, 손가락 화면·640px 미만에서 44px다. 도구 막대 밖의 분할 선택(cherrie-segmented)은 control-h(32 · 40 · 40)를 따른다. 「한 줄 · 기본 · 넉넉」 탭은 그 탭이 든 표 하나만 바꾼다",
-     "source": "<div class=\"cherrie-stack cherrie-stack--32\">\n  <section data-density=\"compact\" aria-label=\"데이터 표 compact\" class=\"cherrie-stack cherrie-stack--8\">\n    <div class=\"cherrie-segmented\" data-cherrie=\"segmented\" style=\"justify-self:start\" role=\"radiogroup\" aria-label=\"상태로 보기 (compact)\">\n      <span class=\"cherrie-segmented__thumb\" aria-hidden=\"true\"></span>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-compact\" value=\"모두\" checked>\n        <span>모두</span>\n      </label>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-compact\" value=\"활성\">\n        <span>활성</span>\n      </label>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-compact\" value=\"초대 대기\">\n        <span>초대 대기</span>\n      </label>\n    </div>\n    <div class=\"cherrie-datatable\" data-cherrie=\"datatable\">\n      <div class=\"cherrie-datatable__head\">\n        <div class=\"cherrie-datatable__toolbar\">\n          <div class=\"cherrie-input-wrap cherrie-datatable__search\">\n            <i class=\"cherrie-icon\" data-icon=\"magnifying-glass\"></i>\n            <input class=\"cherrie-input\" type=\"search\" data-dt=\"search\" placeholder=\"이름·이메일로 찾기\" aria-label=\"팀원 검색 (compact)\">\n          </div>\n          <div class=\"cherrie-datatable__filters\" role=\"group\" aria-label=\"역할로 거르기 (compact)\">\n            <button type=\"button\" class=\"cherrie-tag cherrie-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"관리자\">관리자</button>\n            <button type=\"button\" class=\"cherrie-tag cherrie-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"편집자\">편집자</button>\n          </div>\n          <div class=\"cherrie-datatable__tools\">\n            <div class=\"cherrie-tabs cherrie-tabs--segmented\" data-variant=\"segmented\" data-cherrie=\"tabs\">\n              <div class=\"cherrie-tabs__list\" role=\"tablist\" aria-label=\"행 높이 (compact)\">\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"single\">한 줄</button>\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"true\" data-rows=\"default\">기본</button>\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"comfortable\">넉넉</button>\n              </div>\n            </div>\n            <button type=\"button\" class=\"cherrie-btn cherrie-btn--primary\">팀원 초대</button>\n          </div>\n        </div>\n      </div>\n      <div class=\"cherrie-table-wrap\">\n        <table class=\"cherrie-table\">\n          <caption class=\"cherrie-sr-only\">팀원 목록 (compact)</caption>\n          <thead>\n            <tr>\n              <th scope=\"col\" class=\"cherrie-table__primary\" data-narrow=\"title\">이름</th>\n              <th scope=\"col\" data-narrow=\"meta\">역할</th>\n              <th scope=\"col\" data-narrow=\"meta\">상태</th>\n              <th scope=\"col\" class=\"cherrie-table__num\" data-col=\"projects\" data-narrow=\"meta\">프로젝트</th>\n              <th scope=\"col\" class=\"cherrie-table__actions\" data-narrow=\"end\"><span class=\"cherrie-sr-only\">동작</span></th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr data-key=\"member-1\">\n              <td class=\"cherrie-table__primary\">김하늘</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">12</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-2\">\n              <td class=\"cherrie-table__primary\">박서준</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge\"><span class=\"cherrie-badge__dot\"></span>초대 만료</span></td>\n              <td class=\"cherrie-table__num\">3</td>\n              <td class=\"cherrie-table__actions\">\n                <button type=\"button\" class=\"cherrie-btn cherrie-btn--secondary\">초대 다시 보내기</button>\n              </td>\n            </tr>\n            <tr data-key=\"member-3\">\n              <td class=\"cherrie-table__primary\">이도윤</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"관리자\">관리자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--warning\"><span class=\"cherrie-badge__dot\"></span>초대 대기</span></td>\n              <td class=\"cherrie-table__num\">7</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-4\">\n              <td><span class=\"cherrie-table__primary\">정민호</span><span class=\"cherrie-table__sub\">minho.jung@example.com</span></td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"보기 전용\">보기 전용</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">0</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-5\">\n              <td class=\"cherrie-table__primary\">최유진</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">5</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n  </section>\n  <section data-density=\"regular\" aria-label=\"데이터 표 regular\" class=\"cherrie-stack cherrie-stack--8\">\n    <div class=\"cherrie-segmented\" data-cherrie=\"segmented\" style=\"justify-self:start\" role=\"radiogroup\" aria-label=\"상태로 보기 (regular)\">\n      <span class=\"cherrie-segmented__thumb\" aria-hidden=\"true\"></span>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-regular\" value=\"모두\" checked>\n        <span>모두</span>\n      </label>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-regular\" value=\"활성\">\n        <span>활성</span>\n      </label>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-regular\" value=\"초대 대기\">\n        <span>초대 대기</span>\n      </label>\n    </div>\n    <div class=\"cherrie-datatable\" data-cherrie=\"datatable\">\n      <div class=\"cherrie-datatable__head\">\n        <div class=\"cherrie-datatable__toolbar\">\n          <div class=\"cherrie-input-wrap cherrie-datatable__search\">\n            <i class=\"cherrie-icon\" data-icon=\"magnifying-glass\"></i>\n            <input class=\"cherrie-input\" type=\"search\" data-dt=\"search\" placeholder=\"이름·이메일로 찾기\" aria-label=\"팀원 검색 (regular)\">\n          </div>\n          <div class=\"cherrie-datatable__filters\" role=\"group\" aria-label=\"역할로 거르기 (regular)\">\n            <button type=\"button\" class=\"cherrie-tag cherrie-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"관리자\">관리자</button>\n            <button type=\"button\" class=\"cherrie-tag cherrie-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"편집자\">편집자</button>\n          </div>\n          <div class=\"cherrie-datatable__tools\">\n            <div class=\"cherrie-tabs cherrie-tabs--segmented\" data-variant=\"segmented\" data-cherrie=\"tabs\">\n              <div class=\"cherrie-tabs__list\" role=\"tablist\" aria-label=\"행 높이 (regular)\">\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"single\">한 줄</button>\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"true\" data-rows=\"default\">기본</button>\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"comfortable\">넉넉</button>\n              </div>\n            </div>\n            <button type=\"button\" class=\"cherrie-btn cherrie-btn--primary\">팀원 초대</button>\n          </div>\n        </div>\n      </div>\n      <div class=\"cherrie-table-wrap\">\n        <table class=\"cherrie-table\">\n          <caption class=\"cherrie-sr-only\">팀원 목록 (regular)</caption>\n          <thead>\n            <tr>\n              <th scope=\"col\" class=\"cherrie-table__primary\" data-narrow=\"title\">이름</th>\n              <th scope=\"col\" data-narrow=\"meta\">역할</th>\n              <th scope=\"col\" data-narrow=\"meta\">상태</th>\n              <th scope=\"col\" class=\"cherrie-table__num\" data-col=\"projects\" data-narrow=\"meta\">프로젝트</th>\n              <th scope=\"col\" class=\"cherrie-table__actions\" data-narrow=\"end\"><span class=\"cherrie-sr-only\">동작</span></th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr data-key=\"member-6\">\n              <td class=\"cherrie-table__primary\">김하늘</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">12</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-7\">\n              <td class=\"cherrie-table__primary\">박서준</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge\"><span class=\"cherrie-badge__dot\"></span>초대 만료</span></td>\n              <td class=\"cherrie-table__num\">3</td>\n              <td class=\"cherrie-table__actions\">\n                <button type=\"button\" class=\"cherrie-btn cherrie-btn--secondary\">초대 다시 보내기</button>\n              </td>\n            </tr>\n            <tr data-key=\"member-8\">\n              <td class=\"cherrie-table__primary\">이도윤</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"관리자\">관리자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--warning\"><span class=\"cherrie-badge__dot\"></span>초대 대기</span></td>\n              <td class=\"cherrie-table__num\">7</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-9\">\n              <td><span class=\"cherrie-table__primary\">정민호</span><span class=\"cherrie-table__sub\">minho.jung@example.com</span></td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"보기 전용\">보기 전용</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">0</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-10\">\n              <td class=\"cherrie-table__primary\">최유진</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">5</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"데이터 표 spacious\" class=\"cherrie-stack cherrie-stack--8\">\n    <div class=\"cherrie-segmented\" data-cherrie=\"segmented\" style=\"justify-self:start\" role=\"radiogroup\" aria-label=\"상태로 보기 (spacious)\">\n      <span class=\"cherrie-segmented__thumb\" aria-hidden=\"true\"></span>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-spacious\" value=\"모두\" checked>\n        <span>모두</span>\n      </label>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-spacious\" value=\"활성\">\n        <span>활성</span>\n      </label>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-spacious\" value=\"초대 대기\">\n        <span>초대 대기</span>\n      </label>\n    </div>\n    <div class=\"cherrie-datatable\" data-cherrie=\"datatable\">\n      <div class=\"cherrie-datatable__head\">\n        <div class=\"cherrie-datatable__toolbar\">\n          <div class=\"cherrie-input-wrap cherrie-datatable__search\">\n            <i class=\"cherrie-icon\" data-icon=\"magnifying-glass\"></i>\n            <input class=\"cherrie-input\" type=\"search\" data-dt=\"search\" placeholder=\"이름·이메일로 찾기\" aria-label=\"팀원 검색 (spacious)\">\n          </div>\n          <div class=\"cherrie-datatable__filters\" role=\"group\" aria-label=\"역할로 거르기 (spacious)\">\n            <button type=\"button\" class=\"cherrie-tag cherrie-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"관리자\">관리자</button>\n            <button type=\"button\" class=\"cherrie-tag cherrie-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"편집자\">편집자</button>\n          </div>\n          <div class=\"cherrie-datatable__tools\">\n            <div class=\"cherrie-tabs cherrie-tabs--segmented\" data-variant=\"segmented\" data-cherrie=\"tabs\">\n              <div class=\"cherrie-tabs__list\" role=\"tablist\" aria-label=\"행 높이 (spacious)\">\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"single\">한 줄</button>\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"true\" data-rows=\"default\">기본</button>\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"comfortable\">넉넉</button>\n              </div>\n            </div>\n            <button type=\"button\" class=\"cherrie-btn cherrie-btn--primary\">팀원 초대</button>\n          </div>\n        </div>\n      </div>\n      <div class=\"cherrie-table-wrap\">\n        <table class=\"cherrie-table\">\n          <caption class=\"cherrie-sr-only\">팀원 목록 (spacious)</caption>\n          <thead>\n            <tr>\n              <th scope=\"col\" class=\"cherrie-table__primary\" data-narrow=\"title\">이름</th>\n              <th scope=\"col\" data-narrow=\"meta\">역할</th>\n              <th scope=\"col\" data-narrow=\"meta\">상태</th>\n              <th scope=\"col\" class=\"cherrie-table__num\" data-col=\"projects\" data-narrow=\"meta\">프로젝트</th>\n              <th scope=\"col\" class=\"cherrie-table__actions\" data-narrow=\"end\"><span class=\"cherrie-sr-only\">동작</span></th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr data-key=\"member-11\">\n              <td class=\"cherrie-table__primary\">김하늘</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">12</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-12\">\n              <td class=\"cherrie-table__primary\">박서준</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge\"><span class=\"cherrie-badge__dot\"></span>초대 만료</span></td>\n              <td class=\"cherrie-table__num\">3</td>\n              <td class=\"cherrie-table__actions\">\n                <button type=\"button\" class=\"cherrie-btn cherrie-btn--secondary\">초대 다시 보내기</button>\n              </td>\n            </tr>\n            <tr data-key=\"member-13\">\n              <td class=\"cherrie-table__primary\">이도윤</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"관리자\">관리자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--warning\"><span class=\"cherrie-badge__dot\"></span>초대 대기</span></td>\n              <td class=\"cherrie-table__num\">7</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-14\">\n              <td><span class=\"cherrie-table__primary\">정민호</span><span class=\"cherrie-table__sub\">minho.jung@example.com</span></td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"보기 전용\">보기 전용</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">0</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-15\">\n              <td class=\"cherrie-table__primary\">최유진</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">5</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n  </section>\n</div>",
+     "source": "<div class=\"cherrie-stack cherrie-stack--32\">\n  <section data-density=\"compact\" aria-label=\"데이터 표 compact\" class=\"cherrie-stack cherrie-stack--8\">\n    <div class=\"cherrie-segmented\" data-cherrie=\"segmented\" style=\"justify-self:start\" role=\"radiogroup\" aria-label=\"상태로 보기 (compact)\">\n      <span class=\"cherrie-segmented__thumb\" data-cherrie-part=\"thumb\" aria-hidden=\"true\"></span>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-compact\" value=\"모두\" checked>\n        <span>모두</span>\n      </label>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-compact\" value=\"활성\">\n        <span>활성</span>\n      </label>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-compact\" value=\"초대 대기\">\n        <span>초대 대기</span>\n      </label>\n    </div>\n    <div class=\"cherrie-datatable\" data-cherrie=\"datatable\">\n      <div class=\"cherrie-datatable__head\">\n        <div data-cherrie-part=\"toolbar\" class=\"cherrie-datatable__toolbar\">\n          <div class=\"cherrie-input-wrap cherrie-datatable__search\">\n            <i class=\"cherrie-icon\" data-icon=\"magnifying-glass\"></i>\n            <input class=\"cherrie-input\" type=\"search\" data-dt=\"search\" placeholder=\"이름·이메일로 찾기\" aria-label=\"팀원 검색 (compact)\">\n          </div>\n          <div class=\"cherrie-datatable__filters\" role=\"group\" aria-label=\"역할로 거르기 (compact)\">\n            <button type=\"button\" class=\"cherrie-tag cherrie-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"관리자\">관리자</button>\n            <button type=\"button\" class=\"cherrie-tag cherrie-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"편집자\">편집자</button>\n          </div>\n          <div class=\"cherrie-datatable__tools\">\n            <div class=\"cherrie-tabs cherrie-tabs--segmented\" data-variant=\"segmented\" data-cherrie=\"tabs\">\n              <div class=\"cherrie-tabs__list\" role=\"tablist\" aria-label=\"행 높이 (compact)\">\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"single\">한 줄</button>\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"true\" data-rows=\"default\">기본</button>\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"comfortable\">넉넉</button>\n              </div>\n            </div>\n            <button type=\"button\" class=\"cherrie-btn cherrie-btn--primary\">팀원 초대</button>\n          </div>\n        </div>\n      </div>\n      <div class=\"cherrie-table-wrap\">\n        <table class=\"cherrie-table\">\n          <caption class=\"cherrie-sr-only\">팀원 목록 (compact)</caption>\n          <thead>\n            <tr>\n              <th scope=\"col\" class=\"cherrie-table__primary\" data-narrow=\"title\">이름</th>\n              <th scope=\"col\" data-narrow=\"meta\">역할</th>\n              <th scope=\"col\" data-narrow=\"meta\">상태</th>\n              <th scope=\"col\" class=\"cherrie-table__num\" data-col=\"projects\" data-narrow=\"meta\">프로젝트</th>\n              <th scope=\"col\" class=\"cherrie-table__actions\" data-narrow=\"end\"><span class=\"cherrie-sr-only\">동작</span></th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr data-key=\"member-1\">\n              <td class=\"cherrie-table__primary\">김하늘</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">12</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-2\">\n              <td class=\"cherrie-table__primary\">박서준</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge\"><span class=\"cherrie-badge__dot\"></span>초대 만료</span></td>\n              <td class=\"cherrie-table__num\">3</td>\n              <td class=\"cherrie-table__actions\">\n                <button type=\"button\" class=\"cherrie-btn cherrie-btn--secondary\">초대 다시 보내기</button>\n              </td>\n            </tr>\n            <tr data-key=\"member-3\">\n              <td class=\"cherrie-table__primary\">이도윤</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"관리자\">관리자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--warning\"><span class=\"cherrie-badge__dot\"></span>초대 대기</span></td>\n              <td class=\"cherrie-table__num\">7</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-4\">\n              <td><span class=\"cherrie-table__primary\">정민호</span><span class=\"cherrie-table__sub\">minho.jung@example.com</span></td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"보기 전용\">보기 전용</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">0</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-5\">\n              <td class=\"cherrie-table__primary\">최유진</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">5</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n  </section>\n  <section data-density=\"regular\" aria-label=\"데이터 표 regular\" class=\"cherrie-stack cherrie-stack--8\">\n    <div class=\"cherrie-segmented\" data-cherrie=\"segmented\" style=\"justify-self:start\" role=\"radiogroup\" aria-label=\"상태로 보기 (regular)\">\n      <span class=\"cherrie-segmented__thumb\" data-cherrie-part=\"thumb\" aria-hidden=\"true\"></span>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-regular\" value=\"모두\" checked>\n        <span>모두</span>\n      </label>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-regular\" value=\"활성\">\n        <span>활성</span>\n      </label>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-regular\" value=\"초대 대기\">\n        <span>초대 대기</span>\n      </label>\n    </div>\n    <div class=\"cherrie-datatable\" data-cherrie=\"datatable\">\n      <div class=\"cherrie-datatable__head\">\n        <div data-cherrie-part=\"toolbar\" class=\"cherrie-datatable__toolbar\">\n          <div class=\"cherrie-input-wrap cherrie-datatable__search\">\n            <i class=\"cherrie-icon\" data-icon=\"magnifying-glass\"></i>\n            <input class=\"cherrie-input\" type=\"search\" data-dt=\"search\" placeholder=\"이름·이메일로 찾기\" aria-label=\"팀원 검색 (regular)\">\n          </div>\n          <div class=\"cherrie-datatable__filters\" role=\"group\" aria-label=\"역할로 거르기 (regular)\">\n            <button type=\"button\" class=\"cherrie-tag cherrie-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"관리자\">관리자</button>\n            <button type=\"button\" class=\"cherrie-tag cherrie-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"편집자\">편집자</button>\n          </div>\n          <div class=\"cherrie-datatable__tools\">\n            <div class=\"cherrie-tabs cherrie-tabs--segmented\" data-variant=\"segmented\" data-cherrie=\"tabs\">\n              <div class=\"cherrie-tabs__list\" role=\"tablist\" aria-label=\"행 높이 (regular)\">\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"single\">한 줄</button>\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"true\" data-rows=\"default\">기본</button>\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"comfortable\">넉넉</button>\n              </div>\n            </div>\n            <button type=\"button\" class=\"cherrie-btn cherrie-btn--primary\">팀원 초대</button>\n          </div>\n        </div>\n      </div>\n      <div class=\"cherrie-table-wrap\">\n        <table class=\"cherrie-table\">\n          <caption class=\"cherrie-sr-only\">팀원 목록 (regular)</caption>\n          <thead>\n            <tr>\n              <th scope=\"col\" class=\"cherrie-table__primary\" data-narrow=\"title\">이름</th>\n              <th scope=\"col\" data-narrow=\"meta\">역할</th>\n              <th scope=\"col\" data-narrow=\"meta\">상태</th>\n              <th scope=\"col\" class=\"cherrie-table__num\" data-col=\"projects\" data-narrow=\"meta\">프로젝트</th>\n              <th scope=\"col\" class=\"cherrie-table__actions\" data-narrow=\"end\"><span class=\"cherrie-sr-only\">동작</span></th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr data-key=\"member-6\">\n              <td class=\"cherrie-table__primary\">김하늘</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">12</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-7\">\n              <td class=\"cherrie-table__primary\">박서준</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge\"><span class=\"cherrie-badge__dot\"></span>초대 만료</span></td>\n              <td class=\"cherrie-table__num\">3</td>\n              <td class=\"cherrie-table__actions\">\n                <button type=\"button\" class=\"cherrie-btn cherrie-btn--secondary\">초대 다시 보내기</button>\n              </td>\n            </tr>\n            <tr data-key=\"member-8\">\n              <td class=\"cherrie-table__primary\">이도윤</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"관리자\">관리자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--warning\"><span class=\"cherrie-badge__dot\"></span>초대 대기</span></td>\n              <td class=\"cherrie-table__num\">7</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-9\">\n              <td><span class=\"cherrie-table__primary\">정민호</span><span class=\"cherrie-table__sub\">minho.jung@example.com</span></td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"보기 전용\">보기 전용</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">0</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-10\">\n              <td class=\"cherrie-table__primary\">최유진</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">5</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"데이터 표 spacious\" class=\"cherrie-stack cherrie-stack--8\">\n    <div class=\"cherrie-segmented\" data-cherrie=\"segmented\" style=\"justify-self:start\" role=\"radiogroup\" aria-label=\"상태로 보기 (spacious)\">\n      <span class=\"cherrie-segmented__thumb\" data-cherrie-part=\"thumb\" aria-hidden=\"true\"></span>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-spacious\" value=\"모두\" checked>\n        <span>모두</span>\n      </label>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-spacious\" value=\"활성\">\n        <span>활성</span>\n      </label>\n      <label class=\"cherrie-segmented__item\">\n        <input class=\"cherrie-segmented__input\" type=\"radio\" name=\"dt-status-spacious\" value=\"초대 대기\">\n        <span>초대 대기</span>\n      </label>\n    </div>\n    <div class=\"cherrie-datatable\" data-cherrie=\"datatable\">\n      <div class=\"cherrie-datatable__head\">\n        <div data-cherrie-part=\"toolbar\" class=\"cherrie-datatable__toolbar\">\n          <div class=\"cherrie-input-wrap cherrie-datatable__search\">\n            <i class=\"cherrie-icon\" data-icon=\"magnifying-glass\"></i>\n            <input class=\"cherrie-input\" type=\"search\" data-dt=\"search\" placeholder=\"이름·이메일로 찾기\" aria-label=\"팀원 검색 (spacious)\">\n          </div>\n          <div class=\"cherrie-datatable__filters\" role=\"group\" aria-label=\"역할로 거르기 (spacious)\">\n            <button type=\"button\" class=\"cherrie-tag cherrie-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"관리자\">관리자</button>\n            <button type=\"button\" class=\"cherrie-tag cherrie-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"편집자\">편집자</button>\n          </div>\n          <div class=\"cherrie-datatable__tools\">\n            <div class=\"cherrie-tabs cherrie-tabs--segmented\" data-variant=\"segmented\" data-cherrie=\"tabs\">\n              <div class=\"cherrie-tabs__list\" role=\"tablist\" aria-label=\"행 높이 (spacious)\">\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"single\">한 줄</button>\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"true\" data-rows=\"default\">기본</button>\n                <button type=\"button\" class=\"cherrie-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"comfortable\">넉넉</button>\n              </div>\n            </div>\n            <button type=\"button\" class=\"cherrie-btn cherrie-btn--primary\">팀원 초대</button>\n          </div>\n        </div>\n      </div>\n      <div class=\"cherrie-table-wrap\">\n        <table class=\"cherrie-table\">\n          <caption class=\"cherrie-sr-only\">팀원 목록 (spacious)</caption>\n          <thead>\n            <tr>\n              <th scope=\"col\" class=\"cherrie-table__primary\" data-narrow=\"title\">이름</th>\n              <th scope=\"col\" data-narrow=\"meta\">역할</th>\n              <th scope=\"col\" data-narrow=\"meta\">상태</th>\n              <th scope=\"col\" class=\"cherrie-table__num\" data-col=\"projects\" data-narrow=\"meta\">프로젝트</th>\n              <th scope=\"col\" class=\"cherrie-table__actions\" data-narrow=\"end\"><span class=\"cherrie-sr-only\">동작</span></th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr data-key=\"member-11\">\n              <td class=\"cherrie-table__primary\">김하늘</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">12</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-12\">\n              <td class=\"cherrie-table__primary\">박서준</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge\"><span class=\"cherrie-badge__dot\"></span>초대 만료</span></td>\n              <td class=\"cherrie-table__num\">3</td>\n              <td class=\"cherrie-table__actions\">\n                <button type=\"button\" class=\"cherrie-btn cherrie-btn--secondary\">초대 다시 보내기</button>\n              </td>\n            </tr>\n            <tr data-key=\"member-13\">\n              <td class=\"cherrie-table__primary\">이도윤</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"관리자\">관리자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--warning\"><span class=\"cherrie-badge__dot\"></span>초대 대기</span></td>\n              <td class=\"cherrie-table__num\">7</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-14\">\n              <td><span class=\"cherrie-table__primary\">정민호</span><span class=\"cherrie-table__sub\">minho.jung@example.com</span></td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"보기 전용\">보기 전용</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">0</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n            <tr data-key=\"member-15\">\n              <td class=\"cherrie-table__primary\">최유진</td>\n              <td class=\"cherrie-table__nowrap\" data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td><span class=\"cherrie-badge cherrie-badge--success\"><span class=\"cherrie-badge__dot\"></span>활성</span></td>\n              <td class=\"cherrie-table__num\">5</td>\n              <td class=\"cherrie-table__actions\"></td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n  </section>\n</div>",
      "shape": {
       "classes": [
        "cherrie-datatable"
       ],
       "attrs": [
-       "data-density=\"compact\" · data-density=\"regular\" · data-density=\"spacious\"",
-       "aria-hidden=\"true\"",
        "checked",
        "data-dt=\"search\"",
-       "aria-pressed=\"false\"",
-       "data-dt-filter",
-       "data-col",
-       "data-value",
-       "aria-selected=\"false\" · aria-selected=\"true\"",
-       "data-rows=\"single\" · data-rows=\"default\" · data-rows=\"comfortable\"",
        "data-narrow=\"title\" · data-narrow=\"meta\" · data-narrow=\"end\"",
-       "data-key",
        "data-cherrie=segmented",
        "data-cherrie=datatable",
        "data-cherrie=tabs"
@@ -31248,12 +30948,14 @@ window.SystemData = {
      "name": "밀도 세 단계",
      "title": "밀도 세 단계",
      "note": "묶음 사이(gap-section)·칸 사이(gap-block)·이름표와 칸 사이(gap-tight)·입력 칸 높이(control-h)가 함께 바뀐다",
-     "source": "<div class=\"cherrie-stack cherrie-stack--32\">\n  <section data-density=\"compact\" aria-label=\"폼 compact\">\n    <form class=\"cherrie-form-layout\" aria-label=\"프로필 편집 (compact)\" onsubmit=\"return false\">\n      <fieldset class=\"cherrie-form-layout__group\">\n        <legend class=\"cherrie-form-layout__legend\">기본 정보</legend>\n        <p class=\"cherrie-form-layout__desc\">이름과 이메일은 다른 멤버에게 보입니다.</p>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-name-compact\">이름</label>\n          <input class=\"cherrie-input\" id=\"dn-name-compact\" type=\"text\" autocomplete=\"off\">\n        </div>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-mail-compact\">이메일</label>\n          <input class=\"cherrie-input\" id=\"dn-mail-compact\" type=\"email\" autocomplete=\"off\" placeholder=\"name@example.com\" aria-describedby=\"dn-mail-h-compact\">\n          <div class=\"cherrie-field__help\" id=\"dn-mail-h-compact\">로그인과 알림에 쓰입니다.</div>\n        </div>\n      </fieldset>\n      <fieldset class=\"cherrie-form-layout__group\">\n        <legend class=\"cherrie-form-layout__legend\">권한</legend>\n        <p class=\"cherrie-form-layout__desc\">이 멤버가 할 수 있는 일을 정합니다.</p>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-role-compact\">역할</label>\n          <div class=\"cherrie-select-wrap\">\n            <select class=\"cherrie-select\" id=\"dn-role-compact\">\n              <option>편집자</option>\n              <option>관리자</option>\n              <option>보기 전용</option>\n            </select>\n            <i class=\"cherrie-icon\" data-icon=\"caret-down\"></i>\n          </div>\n        </div>\n      </fieldset>\n      <div class=\"cherrie-form-layout__actions\">\n        <button type=\"reset\" class=\"cherrie-btn cherrie-btn--text\">취소</button>\n        <button type=\"submit\" class=\"cherrie-btn cherrie-btn--primary\">저장</button>\n      </div>\n    </form>\n  </section>\n  <section data-density=\"regular\" aria-label=\"폼 regular\">\n    <form class=\"cherrie-form-layout\" aria-label=\"프로필 편집 (regular)\" onsubmit=\"return false\">\n      <fieldset class=\"cherrie-form-layout__group\">\n        <legend class=\"cherrie-form-layout__legend\">기본 정보</legend>\n        <p class=\"cherrie-form-layout__desc\">이름과 이메일은 다른 멤버에게 보입니다.</p>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-name-regular\">이름</label>\n          <input class=\"cherrie-input\" id=\"dn-name-regular\" type=\"text\" autocomplete=\"off\">\n        </div>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-mail-regular\">이메일</label>\n          <input class=\"cherrie-input\" id=\"dn-mail-regular\" type=\"email\" autocomplete=\"off\" placeholder=\"name@example.com\" aria-describedby=\"dn-mail-h-regular\">\n          <div class=\"cherrie-field__help\" id=\"dn-mail-h-regular\">로그인과 알림에 쓰입니다.</div>\n        </div>\n      </fieldset>\n      <fieldset class=\"cherrie-form-layout__group\">\n        <legend class=\"cherrie-form-layout__legend\">권한</legend>\n        <p class=\"cherrie-form-layout__desc\">이 멤버가 할 수 있는 일을 정합니다.</p>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-role-regular\">역할</label>\n          <div class=\"cherrie-select-wrap\">\n            <select class=\"cherrie-select\" id=\"dn-role-regular\">\n              <option>편집자</option>\n              <option>관리자</option>\n              <option>보기 전용</option>\n            </select>\n            <i class=\"cherrie-icon\" data-icon=\"caret-down\"></i>\n          </div>\n        </div>\n      </fieldset>\n      <div class=\"cherrie-form-layout__actions\">\n        <button type=\"reset\" class=\"cherrie-btn cherrie-btn--text\">취소</button>\n        <button type=\"submit\" class=\"cherrie-btn cherrie-btn--primary\">저장</button>\n      </div>\n    </form>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"폼 spacious\">\n    <form class=\"cherrie-form-layout\" aria-label=\"프로필 편집 (spacious)\" onsubmit=\"return false\">\n      <fieldset class=\"cherrie-form-layout__group\">\n        <legend class=\"cherrie-form-layout__legend\">기본 정보</legend>\n        <p class=\"cherrie-form-layout__desc\">이름과 이메일은 다른 멤버에게 보입니다.</p>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-name-spacious\">이름</label>\n          <input class=\"cherrie-input\" id=\"dn-name-spacious\" type=\"text\" autocomplete=\"off\">\n        </div>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-mail-spacious\">이메일</label>\n          <input class=\"cherrie-input\" id=\"dn-mail-spacious\" type=\"email\" autocomplete=\"off\" placeholder=\"name@example.com\" aria-describedby=\"dn-mail-h-spacious\">\n          <div class=\"cherrie-field__help\" id=\"dn-mail-h-spacious\">로그인과 알림에 쓰입니다.</div>\n        </div>\n      </fieldset>\n      <fieldset class=\"cherrie-form-layout__group\">\n        <legend class=\"cherrie-form-layout__legend\">권한</legend>\n        <p class=\"cherrie-form-layout__desc\">이 멤버가 할 수 있는 일을 정합니다.</p>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-role-spacious\">역할</label>\n          <div class=\"cherrie-select-wrap\">\n            <select class=\"cherrie-select\" id=\"dn-role-spacious\">\n              <option>편집자</option>\n              <option>관리자</option>\n              <option>보기 전용</option>\n            </select>\n            <i class=\"cherrie-icon\" data-icon=\"caret-down\"></i>\n          </div>\n        </div>\n      </fieldset>\n      <div class=\"cherrie-form-layout__actions\">\n        <button type=\"reset\" class=\"cherrie-btn cherrie-btn--text\">취소</button>\n        <button type=\"submit\" class=\"cherrie-btn cherrie-btn--primary\">저장</button>\n      </div>\n    </form>\n  </section>\n</div>",
+     "source": "<div class=\"cherrie-stack cherrie-stack--32\">\n  <section data-density=\"compact\" aria-label=\"폼 compact\">\n    <form class=\"cherrie-form-layout\" aria-label=\"프로필 편집 (compact)\" onsubmit=\"return false\">\n      <fieldset class=\"cherrie-form-layout__group\">\n        <legend class=\"cherrie-form-layout__legend\">기본 정보</legend>\n        <p class=\"cherrie-form-layout__desc\">이름과 이메일은 다른 멤버에게 보입니다.</p>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-name-compact\">이름</label>\n          <input class=\"cherrie-input\" id=\"dn-name-compact\" type=\"text\" autocomplete=\"off\">\n        </div>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-mail-compact\">이메일</label>\n          <input class=\"cherrie-input\" id=\"dn-mail-compact\" type=\"email\" autocomplete=\"off\" placeholder=\"name@example.com\" aria-describedby=\"dn-mail-h-compact\">\n          <div class=\"cherrie-field__help\" id=\"dn-mail-h-compact\">로그인과 알림에 쓰입니다.</div>\n        </div>\n      </fieldset>\n      <fieldset class=\"cherrie-form-layout__group\">\n        <legend class=\"cherrie-form-layout__legend\">권한</legend>\n        <p class=\"cherrie-form-layout__desc\">이 멤버가 할 수 있는 일을 정합니다.</p>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-role-compact\">역할</label>\n          <div class=\"cherrie-select-wrap\" data-cherrie=\"select\">\n            <select class=\"cherrie-select\" id=\"dn-role-compact\">\n              <option>편집자</option>\n              <option>관리자</option>\n              <option>보기 전용</option>\n            </select>\n            <i class=\"cherrie-icon\" data-icon=\"caret-down\"></i>\n          </div>\n        </div>\n      </fieldset>\n      <div class=\"cherrie-form-layout__actions\">\n        <button type=\"reset\" class=\"cherrie-btn cherrie-btn--text\">취소</button>\n        <button type=\"submit\" class=\"cherrie-btn cherrie-btn--primary\">저장</button>\n      </div>\n    </form>\n  </section>\n  <section data-density=\"regular\" aria-label=\"폼 regular\">\n    <form class=\"cherrie-form-layout\" aria-label=\"프로필 편집 (regular)\" onsubmit=\"return false\">\n      <fieldset class=\"cherrie-form-layout__group\">\n        <legend class=\"cherrie-form-layout__legend\">기본 정보</legend>\n        <p class=\"cherrie-form-layout__desc\">이름과 이메일은 다른 멤버에게 보입니다.</p>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-name-regular\">이름</label>\n          <input class=\"cherrie-input\" id=\"dn-name-regular\" type=\"text\" autocomplete=\"off\">\n        </div>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-mail-regular\">이메일</label>\n          <input class=\"cherrie-input\" id=\"dn-mail-regular\" type=\"email\" autocomplete=\"off\" placeholder=\"name@example.com\" aria-describedby=\"dn-mail-h-regular\">\n          <div class=\"cherrie-field__help\" id=\"dn-mail-h-regular\">로그인과 알림에 쓰입니다.</div>\n        </div>\n      </fieldset>\n      <fieldset class=\"cherrie-form-layout__group\">\n        <legend class=\"cherrie-form-layout__legend\">권한</legend>\n        <p class=\"cherrie-form-layout__desc\">이 멤버가 할 수 있는 일을 정합니다.</p>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-role-regular\">역할</label>\n          <div class=\"cherrie-select-wrap\" data-cherrie=\"select\">\n            <select class=\"cherrie-select\" id=\"dn-role-regular\">\n              <option>편집자</option>\n              <option>관리자</option>\n              <option>보기 전용</option>\n            </select>\n            <i class=\"cherrie-icon\" data-icon=\"caret-down\"></i>\n          </div>\n        </div>\n      </fieldset>\n      <div class=\"cherrie-form-layout__actions\">\n        <button type=\"reset\" class=\"cherrie-btn cherrie-btn--text\">취소</button>\n        <button type=\"submit\" class=\"cherrie-btn cherrie-btn--primary\">저장</button>\n      </div>\n    </form>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"폼 spacious\">\n    <form class=\"cherrie-form-layout\" aria-label=\"프로필 편집 (spacious)\" onsubmit=\"return false\">\n      <fieldset class=\"cherrie-form-layout__group\">\n        <legend class=\"cherrie-form-layout__legend\">기본 정보</legend>\n        <p class=\"cherrie-form-layout__desc\">이름과 이메일은 다른 멤버에게 보입니다.</p>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-name-spacious\">이름</label>\n          <input class=\"cherrie-input\" id=\"dn-name-spacious\" type=\"text\" autocomplete=\"off\">\n        </div>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-mail-spacious\">이메일</label>\n          <input class=\"cherrie-input\" id=\"dn-mail-spacious\" type=\"email\" autocomplete=\"off\" placeholder=\"name@example.com\" aria-describedby=\"dn-mail-h-spacious\">\n          <div class=\"cherrie-field__help\" id=\"dn-mail-h-spacious\">로그인과 알림에 쓰입니다.</div>\n        </div>\n      </fieldset>\n      <fieldset class=\"cherrie-form-layout__group\">\n        <legend class=\"cherrie-form-layout__legend\">권한</legend>\n        <p class=\"cherrie-form-layout__desc\">이 멤버가 할 수 있는 일을 정합니다.</p>\n        <div class=\"cherrie-field\">\n          <label class=\"cherrie-field__label\" for=\"dn-role-spacious\">역할</label>\n          <div class=\"cherrie-select-wrap\" data-cherrie=\"select\">\n            <select class=\"cherrie-select\" id=\"dn-role-spacious\">\n              <option>편집자</option>\n              <option>관리자</option>\n              <option>보기 전용</option>\n            </select>\n            <i class=\"cherrie-icon\" data-icon=\"caret-down\"></i>\n          </div>\n        </div>\n      </fieldset>\n      <div class=\"cherrie-form-layout__actions\">\n        <button type=\"reset\" class=\"cherrie-btn cherrie-btn--text\">취소</button>\n        <button type=\"submit\" class=\"cherrie-btn cherrie-btn--primary\">저장</button>\n      </div>\n    </form>\n  </section>\n</div>",
      "shape": {
       "classes": [
        "cherrie-form-layout"
       ],
-      "attrs": []
+      "attrs": [
+       "data-cherrie=select"
+      ]
      }
     },
     "Page/쪽 머리 자리 넷과 밀도": {
@@ -31275,7 +30977,7 @@ window.SystemData = {
      "name": "앱 틀 안의 읽는 쪽",
      "title": "앱 틀 안의 읽는 쪽",
      "note": "AppShell + cherrie-page[data-frame=\"read\"][data-width=\"fill\"]. 쪽 안쪽 폭이 896px 이상이면 목차가 본문 폭 오른쪽 끝에 붙고, 본문 칸이 남는 폭을 받는다(오른쪽만 비지 않게)",
-     "source": "<div class=\"cherrie-app-shell\" data-cherrie=\"app-shell\">\n  <a class=\"cherrie-app-shell__skip\" href=\"#pf-read-main\">본문으로 건너뛰기</a>\n  <div class=\"cherrie-app-shell__grid\">\n    <div class=\"cherrie-app-shell__side\">\n      <nav class=\"cherrie-sidebar\" data-cherrie=\"sidebar\" aria-label=\"문서 탐색\">\n        <p class=\"cherrie-sidebar__brand\">Armatura</p>\n        <div class=\"cherrie-sidebar__group\">\n          <p class=\"cherrie-sidebar__group-title\">기초</p>\n          <ul class=\"cherrie-sidebar__list\">\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">색</span></a></li>\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">글자</span></a></li>\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"cherrie-sidebar__label\">간격과 밀도</span></a></li>\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">레이아웃</span></a></li>\n          </ul>\n        </div>\n      </nav>\n    </div>\n    <header class=\"cherrie-app-shell__top\">\n      <button type=\"button\" class=\"cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-app-shell__menu\" data-cherrie-open=\"pf-read-nav\" aria-label=\"메뉴 열기\" aria-haspopup=\"dialog\"><i class=\"cherrie-icon\" data-icon=\"list\"></i></button>\n      <div class=\"cherrie-app-shell__spacer\"></div>\n      <div class=\"cherrie-app-shell__actions\"><a class=\"cherrie-btn cherrie-btn--text\" href=\"#\">변경 기록</a></div>\n    </header>\n    <main class=\"cherrie-app-shell__main\" id=\"pf-read-main\" tabindex=\"-1\">\n      <div class=\"cherrie-page\" data-frame=\"read\" data-width=\"fill\">\n        <header class=\"cherrie-page-header\">\n          <nav class=\"cherrie-breadcrumb\" aria-label=\"경로\">\n            <ol class=\"cherrie-breadcrumb__list\">\n              <li class=\"cherrie-breadcrumb__item\"><a class=\"cherrie-breadcrumb__link\" href=\"#\">기초</a><span class=\"cherrie-breadcrumb__sep\" aria-hidden=\"true\"><i class=\"cherrie-icon\" data-icon=\"caret-right\"></i></span></li>\n              <li class=\"cherrie-breadcrumb__item\"><span class=\"cherrie-breadcrumb__current\" aria-current=\"page\">간격과 밀도</span></li>\n            </ol>\n          </nav>\n          <div class=\"cherrie-page-header__row\">\n            <h1 class=\"cherrie-page-header__title\">간격과 밀도</h1>\n          </div>\n          <p class=\"cherrie-page-header__desc\">간격은 숫자가 아니라 요소가 어느 그릇 안에 있느냐로 고른다. 사이트 최상위 요소에 data-density 하나를 달면 간격·여백·글자·조작 높이가 함께 바뀐다.</p>\n        </header>\n        <div class=\"cherrie-page__body\">\n          <section class=\"cherrie-section\" aria-labelledby=\"pf-s1\">\n            <div class=\"cherrie-section__header\">\n              <h2 class=\"cherrie-section__title\" id=\"pf-s1\">그릇이 간격을 정한다</h2>\n            </div>\n            <div class=\"cherrie-prose\">\n              <p>역할은 요소가 어느 그릇 안에 있느냐로 정해진다. 줄 안은 <code>gap-item</code>, 상자 안은 <code>gap-group</code>, 절 안은 <code>gap-block</code>, 쪽 안은 <code>gap-section</code>이다.</p>\n              <p>절 안 덩어리 사이와 쪽 안 덩어리 사이는 모든 밀도와 모든 폭에서 1:2다. 두 값이 비슷하면 모든 것이 고르게 떠서 답답해 보인다.</p>\n            </div>\n          </section>\n          <section class=\"cherrie-section\" aria-labelledby=\"pf-s2\">\n            <div class=\"cherrie-section__header\">\n              <h2 class=\"cherrie-section__title\" id=\"pf-s2\">밀도 셋</h2>\n            </div>\n            <div class=\"cherrie-table-wrap\">\n              <table class=\"cherrie-table\">\n                <caption class=\"cherrie-sr-only\">밀도별 값</caption>\n                <thead>\n                  <tr>\n                    <th scope=\"col\">값</th>\n                    <th scope=\"col\" class=\"cherrie-table__num\">compact</th>\n                    <th scope=\"col\" class=\"cherrie-table__num\">regular</th>\n                    <th scope=\"col\" class=\"cherrie-table__num\">spacious</th>\n                  </tr>\n                </thead>\n                <tbody>\n                  <tr>\n                    <td class=\"cherrie-table__primary\">절 안 / 쪽 안 간격</td>\n                    <td class=\"cherrie-table__num\">12 / 24</td>\n                    <td class=\"cherrie-table__num\">16 / 32</td>\n                    <td class=\"cherrie-table__num\">24 / 48</td>\n                  </tr>\n                  <tr>\n                    <td class=\"cherrie-table__primary\">표 행 높이</td>\n                    <td class=\"cherrie-table__num\">33</td>\n                    <td class=\"cherrie-table__num\">45</td>\n                    <td class=\"cherrie-table__num\">55</td>\n                  </tr>\n                  <tr>\n                    <td class=\"cherrie-table__primary\">본문 ↔ 옆 칸</td>\n                    <td class=\"cherrie-table__num\">32</td>\n                    <td class=\"cherrie-table__num\">48</td>\n                    <td class=\"cherrie-table__num\">64</td>\n                  </tr>\n                </tbody>\n              </table>\n            </div>\n          </section>\n          <section class=\"cherrie-section\" aria-labelledby=\"pf-s3\">\n            <div class=\"cherrie-section__header\">\n              <h2 class=\"cherrie-section__title\" id=\"pf-s3\">읽는 쪽 틀</h2>\n            </div>\n            <div class=\"cherrie-prose\">\n              <p>본문과 옆 칸을 한 묶음으로 만들어 시작선에 붙인다. 본문은 680px에서 멈추고, 옆 칸은 본문 오른쪽 끝에서 <code>gap-aside</code>만큼 떨어진다.</p>\n              <p>쪽 안쪽 폭이 896px보다 좁으면 옆 칸이 본문 위의 접힌 목차가 된다.</p>\n            </div>\n          </section>\n        </div>\n        <aside class=\"cherrie-page__aside\">\n          <nav class=\"cherrie-toc cherrie-toc--sticky\" data-cherrie=\"toc\" aria-label=\"이 쪽 목차\">\n            <p class=\"cherrie-toc__title\">이 쪽 목차</p>\n            <ol class=\"cherrie-toc__list\">\n              <li><a class=\"cherrie-toc__link\" href=\"#pf-s1\">그릇이 간격을 정한다</a></li>\n              <li><a class=\"cherrie-toc__link\" href=\"#pf-s2\">밀도 셋</a></li>\n              <li><a class=\"cherrie-toc__link\" href=\"#pf-s3\">읽는 쪽 틀</a></li>\n            </ol>\n          </nav>\n        </aside>\n      </div>\n    </main>\n  </div>\n  <dialog class=\"cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer\" id=\"pf-read-nav\" data-cherrie=\"drawer\" aria-label=\"문서 탐색\">\n    <section class=\"cherrie-drawer cherrie-drawer--left\">\n      <div class=\"cherrie-drawer__head\">\n        <h2 class=\"cherrie-drawer__title\">Armatura</h2>\n        <button type=\"button\" class=\"cherrie-drawer__close\" data-cherrie-close aria-label=\"메뉴 닫기\"><i class=\"cherrie-icon\" data-icon=\"x\"></i></button>\n      </div>\n      <div class=\"cherrie-drawer__body\">\n        <nav class=\"cherrie-sidebar\" data-cherrie=\"sidebar\" aria-label=\"문서 탐색\">\n          <div class=\"cherrie-sidebar__group\">\n            <p class=\"cherrie-sidebar__group-title\">기초</p>\n            <ul class=\"cherrie-sidebar__list\">\n              <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">색</span></a></li>\n              <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">글자</span></a></li>\n              <li><a class=\"cherrie-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"cherrie-sidebar__label\">간격과 밀도</span></a></li>\n              <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">레이아웃</span></a></li>\n            </ul>\n          </div>\n        </nav>\n      </div>\n    </section>\n  </dialog>\n</div>",
+     "source": "<div class=\"cherrie-app-shell\" data-cherrie=\"app-shell\">\n  <a class=\"cherrie-app-shell__skip\" href=\"#pf-read-main\">본문으로 건너뛰기</a>\n  <div class=\"cherrie-app-shell__grid\">\n    <div class=\"cherrie-app-shell__side\">\n      <nav class=\"cherrie-sidebar\" data-cherrie=\"sidebar\" aria-label=\"문서 탐색\">\n        <p class=\"cherrie-sidebar__brand\">Armatura</p>\n        <div class=\"cherrie-sidebar__group\">\n          <p class=\"cherrie-sidebar__group-title\">기초</p>\n          <ul class=\"cherrie-sidebar__list\">\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">색</span></a></li>\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">글자</span></a></li>\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"cherrie-sidebar__label\">간격과 밀도</span></a></li>\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">레이아웃</span></a></li>\n          </ul>\n        </div>\n      </nav>\n    </div>\n    <header class=\"cherrie-app-shell__top\">\n      <button type=\"button\" class=\"cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-app-shell__menu\" data-cherrie-open=\"pf-read-nav\" aria-label=\"메뉴 열기\" aria-haspopup=\"dialog\"><i class=\"cherrie-icon\" data-icon=\"list\"></i></button>\n      <div class=\"cherrie-app-shell__spacer\"></div>\n      <div class=\"cherrie-app-shell__actions\"><a class=\"cherrie-btn cherrie-btn--text\" href=\"#\">변경 기록</a></div>\n    </header>\n    <main class=\"cherrie-app-shell__main\" id=\"pf-read-main\" tabindex=\"-1\">\n      <div class=\"cherrie-page\" data-frame=\"read\" data-width=\"fill\">\n        <header class=\"cherrie-page-header\">\n          <nav class=\"cherrie-breadcrumb\" aria-label=\"경로\">\n            <ol class=\"cherrie-breadcrumb__list\">\n              <li class=\"cherrie-breadcrumb__item\"><a class=\"cherrie-breadcrumb__link\" href=\"#\">기초</a><span class=\"cherrie-breadcrumb__sep\" aria-hidden=\"true\"><i class=\"cherrie-icon\" data-icon=\"caret-right\"></i></span></li>\n              <li class=\"cherrie-breadcrumb__item\"><span class=\"cherrie-breadcrumb__current\" aria-current=\"page\">간격과 밀도</span></li>\n            </ol>\n          </nav>\n          <div class=\"cherrie-page-header__row\">\n            <h1 class=\"cherrie-page-header__title\">간격과 밀도</h1>\n          </div>\n          <p class=\"cherrie-page-header__desc\">간격은 숫자가 아니라 요소가 어느 그릇 안에 있느냐로 고른다. 사이트 최상위 요소에 data-density 하나를 달면 간격·여백·글자·조작 높이가 함께 바뀐다.</p>\n        </header>\n        <div class=\"cherrie-page__body\">\n          <section class=\"cherrie-section\" aria-labelledby=\"pf-s1\">\n            <div class=\"cherrie-section__header\">\n              <h2 class=\"cherrie-section__title\" id=\"pf-s1\">그릇이 간격을 정한다</h2>\n            </div>\n            <div class=\"cherrie-prose\">\n              <p>역할은 요소가 어느 그릇 안에 있느냐로 정해진다. 줄 안은 <code>gap-item</code>, 상자 안은 <code>gap-group</code>, 절 안은 <code>gap-block</code>, 쪽 안은 <code>gap-section</code>이다.</p>\n              <p>절 안 덩어리 사이와 쪽 안 덩어리 사이는 모든 밀도와 모든 폭에서 1:2다. 두 값이 비슷하면 모든 것이 고르게 떠서 답답해 보인다.</p>\n            </div>\n          </section>\n          <section class=\"cherrie-section\" aria-labelledby=\"pf-s2\">\n            <div class=\"cherrie-section__header\">\n              <h2 class=\"cherrie-section__title\" id=\"pf-s2\">밀도 셋</h2>\n            </div>\n            <div class=\"cherrie-table-wrap\">\n              <table class=\"cherrie-table\">\n                <caption class=\"cherrie-sr-only\">밀도별 값</caption>\n                <thead>\n                  <tr>\n                    <th scope=\"col\">값</th>\n                    <th scope=\"col\" class=\"cherrie-table__num\">compact</th>\n                    <th scope=\"col\" class=\"cherrie-table__num\">regular</th>\n                    <th scope=\"col\" class=\"cherrie-table__num\">spacious</th>\n                  </tr>\n                </thead>\n                <tbody>\n                  <tr>\n                    <td class=\"cherrie-table__primary\">절 안 / 쪽 안 간격</td>\n                    <td class=\"cherrie-table__num\">12 / 24</td>\n                    <td class=\"cherrie-table__num\">16 / 32</td>\n                    <td class=\"cherrie-table__num\">24 / 48</td>\n                  </tr>\n                  <tr>\n                    <td class=\"cherrie-table__primary\">표 행 높이</td>\n                    <td class=\"cherrie-table__num\">33</td>\n                    <td class=\"cherrie-table__num\">45</td>\n                    <td class=\"cherrie-table__num\">55</td>\n                  </tr>\n                  <tr>\n                    <td class=\"cherrie-table__primary\">본문 ↔ 옆 칸</td>\n                    <td class=\"cherrie-table__num\">32</td>\n                    <td class=\"cherrie-table__num\">48</td>\n                    <td class=\"cherrie-table__num\">64</td>\n                  </tr>\n                </tbody>\n              </table>\n            </div>\n          </section>\n          <section class=\"cherrie-section\" aria-labelledby=\"pf-s3\">\n            <div class=\"cherrie-section__header\">\n              <h2 class=\"cherrie-section__title\" id=\"pf-s3\">읽는 쪽 틀</h2>\n            </div>\n            <div class=\"cherrie-prose\">\n              <p>본문과 옆 칸을 한 묶음으로 만들어 시작선에 붙인다. 본문은 680px에서 멈추고, 옆 칸은 본문 오른쪽 끝에서 <code>gap-aside</code>만큼 떨어진다.</p>\n              <p>쪽 안쪽 폭이 896px보다 좁으면 옆 칸이 본문 위의 접힌 목차가 된다.</p>\n            </div>\n          </section>\n        </div>\n        <aside class=\"cherrie-page__aside\">\n          <nav class=\"cherrie-toc cherrie-toc--sticky\" data-cherrie=\"toc\" aria-label=\"이 쪽 목차\">\n            <p class=\"cherrie-toc__title\">이 쪽 목차</p>\n            <ol class=\"cherrie-toc__list\">\n              <li><a class=\"cherrie-toc__link\" href=\"#pf-s1\">그릇이 간격을 정한다</a></li>\n              <li><a class=\"cherrie-toc__link\" href=\"#pf-s2\">밀도 셋</a></li>\n              <li><a class=\"cherrie-toc__link\" href=\"#pf-s3\">읽는 쪽 틀</a></li>\n            </ol>\n          </nav>\n        </aside>\n      </div>\n    </main>\n  </div>\n  <dialog class=\"cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer\" id=\"pf-read-nav\" data-cherrie=\"drawer\" aria-label=\"문서 탐색\">\n    <section class=\"cherrie-drawer cherrie-drawer--left\" data-cherrie-part=\"panel\">\n      <div class=\"cherrie-drawer__head\">\n        <h2 class=\"cherrie-drawer__title\">Armatura</h2>\n        <button type=\"button\" class=\"cherrie-drawer__close\" data-cherrie-close aria-label=\"메뉴 닫기\"><i class=\"cherrie-icon\" data-icon=\"x\"></i></button>\n      </div>\n      <div class=\"cherrie-drawer__body\" data-cherrie-part=\"body\">\n        <nav class=\"cherrie-sidebar\" data-cherrie=\"sidebar\" aria-label=\"문서 탐색\">\n          <div class=\"cherrie-sidebar__group\">\n            <p class=\"cherrie-sidebar__group-title\">기초</p>\n            <ul class=\"cherrie-sidebar__list\">\n              <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">색</span></a></li>\n              <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">글자</span></a></li>\n              <li><a class=\"cherrie-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"cherrie-sidebar__label\">간격과 밀도</span></a></li>\n              <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">레이아웃</span></a></li>\n            </ul>\n          </div>\n        </nav>\n      </div>\n    </section>\n  </dialog>\n</div>",
      "shape": {
       "classes": [
        "cherrie-page",
@@ -31313,7 +31015,7 @@ window.SystemData = {
      "name": "왼쪽 탐색이 있는 문서 사이트",
      "title": "왼쪽 탐색이 있는 문서 사이트",
      "note": "TopNav --full + cherrie-page-shell + 읽는 쪽. 탐색 항목 글자가 상표와 같은 x에서 시작한다",
-     "source": "<header class=\"cherrie-top-nav cherrie-top-nav--full\" data-cherrie=\"top-nav\">\n  <div class=\"cherrie-top-nav__inner\">\n    <button type=\"button\" class=\"cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-top-nav__toggle\" data-cherrie-open=\"pf-shell-menu\" aria-label=\"메뉴 열기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><i class=\"cherrie-icon\" data-icon=\"list\"></i></button>\n    <a class=\"cherrie-top-nav__brand\" href=\"#\">Armatura</a>\n    <nav class=\"cherrie-top-nav__links\" aria-label=\"주요 메뉴\">\n      <a class=\"cherrie-top-nav__link\" href=\"#\" aria-current=\"page\">문서</a>\n      <a class=\"cherrie-top-nav__link\" href=\"#\">변경 기록</a>\n    </nav>\n  </div>\n</header>\n<div class=\"cherrie-page-shell\">\n  <nav class=\"cherrie-page-shell__nav\" aria-label=\"문서 탐색\">\n    <div class=\"cherrie-sidebar\" data-cherrie=\"sidebar\">\n      <div class=\"cherrie-sidebar__group\">\n        <p class=\"cherrie-sidebar__group-title\">시작</p>\n        <ul class=\"cherrie-sidebar__list\">\n          <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">시작하기</span></a></li>\n          <li><a class=\"cherrie-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"cherrie-sidebar__label\">쪽 틀 고르기</span></a></li>\n          <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">밀도 고르기</span></a></li>\n        </ul>\n      </div>\n    </div>\n  </nav>\n  <main class=\"cherrie-page\" data-frame=\"read\">\n    <header class=\"cherrie-page-header\">\n      <p class=\"cherrie-page-header__label\">시작</p>\n      <div class=\"cherrie-page-header__row\">\n        <h1 class=\"cherrie-page-header__title\">쪽 틀 고르기</h1>\n      </div>\n      <p class=\"cherrie-page-header__desc\">겉 틀은 AppShell · TopNav · cherrie-page-shell 중 무엇을 쓰느냐로 정하고, 본문 배치는 data-frame 으로 고른다.</p>\n    </header>\n    <div class=\"cherrie-page__body\">\n      <section class=\"cherrie-section\" aria-labelledby=\"pf-t1\">\n        <div class=\"cherrie-section__header\">\n          <h2 class=\"cherrie-section__title\" id=\"pf-t1\">본문 배치 셋</h2>\n        </div>\n        <div class=\"cherrie-prose\">\n          <p><code>content</code>는 한 열이고 표·격자가 쪽 끝선까지 간다. <code>read</code>는 글 본문 680px와 옆 칸 240px다. <code>bands</code>는 화면 폭 띠를 쌓는다.</p>\n        </div>\n      </section>\n    </div>\n  </main>\n</div>\n<dialog class=\"cherrie-overlay cherrie-overlay--drawer\" id=\"pf-shell-menu\" data-cherrie=\"drawer\" aria-label=\"문서 탐색\">\n  <section class=\"cherrie-drawer cherrie-drawer--left\">\n    <div class=\"cherrie-drawer__head\">\n      <h2 class=\"cherrie-drawer__title\">Armatura</h2>\n      <button type=\"button\" class=\"cherrie-drawer__close\" data-cherrie-close aria-label=\"메뉴 닫기\"><i class=\"cherrie-icon\" data-icon=\"x\"></i></button>\n    </div>\n    <div class=\"cherrie-drawer__body\">\n      <nav class=\"cherrie-sidebar\" data-cherrie=\"sidebar\" aria-label=\"문서 탐색\">\n        <div class=\"cherrie-sidebar__group\">\n          <p class=\"cherrie-sidebar__group-title\">시작</p>\n          <ul class=\"cherrie-sidebar__list\">\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">시작하기</span></a></li>\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"cherrie-sidebar__label\">쪽 틀 고르기</span></a></li>\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">밀도 고르기</span></a></li>\n          </ul>\n        </div>\n      </nav>\n    </div>\n  </section>\n</dialog>",
+     "source": "<header class=\"cherrie-top-nav cherrie-top-nav--full\" data-cherrie=\"top-nav\">\n  <div class=\"cherrie-top-nav__inner\">\n    <button type=\"button\" class=\"cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-top-nav__toggle\" data-cherrie-open=\"pf-shell-menu\" aria-label=\"메뉴 열기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><i class=\"cherrie-icon\" data-icon=\"list\"></i></button>\n    <a class=\"cherrie-top-nav__brand\" href=\"#\">Armatura</a>\n    <nav class=\"cherrie-top-nav__links\" aria-label=\"주요 메뉴\">\n      <a class=\"cherrie-top-nav__link\" href=\"#\" aria-current=\"page\">문서</a>\n      <a class=\"cherrie-top-nav__link\" href=\"#\">변경 기록</a>\n    </nav>\n  </div>\n</header>\n<div class=\"cherrie-page-shell\">\n  <nav class=\"cherrie-page-shell__nav\" aria-label=\"문서 탐색\">\n    <div class=\"cherrie-sidebar\" data-cherrie=\"sidebar\">\n      <div class=\"cherrie-sidebar__group\">\n        <p class=\"cherrie-sidebar__group-title\">시작</p>\n        <ul class=\"cherrie-sidebar__list\">\n          <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">시작하기</span></a></li>\n          <li><a class=\"cherrie-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"cherrie-sidebar__label\">쪽 틀 고르기</span></a></li>\n          <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">밀도 고르기</span></a></li>\n        </ul>\n      </div>\n    </div>\n  </nav>\n  <main class=\"cherrie-page\" data-frame=\"read\">\n    <header class=\"cherrie-page-header\">\n      <p class=\"cherrie-page-header__label\">시작</p>\n      <div class=\"cherrie-page-header__row\">\n        <h1 class=\"cherrie-page-header__title\">쪽 틀 고르기</h1>\n      </div>\n      <p class=\"cherrie-page-header__desc\">겉 틀은 AppShell · TopNav · cherrie-page-shell 중 무엇을 쓰느냐로 정하고, 본문 배치는 data-frame 으로 고른다.</p>\n    </header>\n    <div class=\"cherrie-page__body\">\n      <section class=\"cherrie-section\" aria-labelledby=\"pf-t1\">\n        <div class=\"cherrie-section__header\">\n          <h2 class=\"cherrie-section__title\" id=\"pf-t1\">본문 배치 셋</h2>\n        </div>\n        <div class=\"cherrie-prose\">\n          <p><code>content</code>는 한 열이고 표·격자가 쪽 끝선까지 간다. <code>read</code>는 글 본문 680px와 옆 칸 240px다. <code>bands</code>는 화면 폭 띠를 쌓는다.</p>\n        </div>\n      </section>\n    </div>\n  </main>\n</div>\n<dialog class=\"cherrie-overlay cherrie-overlay--drawer\" id=\"pf-shell-menu\" data-cherrie=\"drawer\" aria-label=\"문서 탐색\">\n  <section class=\"cherrie-drawer cherrie-drawer--left\" data-cherrie-part=\"panel\">\n    <div class=\"cherrie-drawer__head\">\n      <h2 class=\"cherrie-drawer__title\">Armatura</h2>\n      <button type=\"button\" class=\"cherrie-drawer__close\" data-cherrie-close aria-label=\"메뉴 닫기\"><i class=\"cherrie-icon\" data-icon=\"x\"></i></button>\n    </div>\n    <div class=\"cherrie-drawer__body\" data-cherrie-part=\"body\">\n      <nav class=\"cherrie-sidebar\" data-cherrie=\"sidebar\" aria-label=\"문서 탐색\">\n        <div class=\"cherrie-sidebar__group\">\n          <p class=\"cherrie-sidebar__group-title\">시작</p>\n          <ul class=\"cherrie-sidebar__list\">\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">시작하기</span></a></li>\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"cherrie-sidebar__label\">쪽 틀 고르기</span></a></li>\n            <li><a class=\"cherrie-sidebar__item\" href=\"#\"><span class=\"cherrie-sidebar__label\">밀도 고르기</span></a></li>\n          </ul>\n        </div>\n      </nav>\n    </div>\n  </section>\n</dialog>",
      "shape": {
       "classes": [
        "cherrie-page-shell",

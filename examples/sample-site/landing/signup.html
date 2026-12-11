@@ -42,19 +42,19 @@
     <ol class="cherrie-stepper" data-cherrie="stepper" id="su-stepper" aria-label="가입 단계">
       <li class="cherrie-stepper__step" aria-current="step">
         <span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">1</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
-        <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">가게 정보<span class="cherrie-sr-only cherrie-stepper__status"> (진행 중)</span></span><span class="cherrie-stepper__desc">이름과 전화번호</span></span>
+        <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">가게 정보<span class="cherrie-sr-only cherrie-stepper__status" data-cherrie-part="status"> (진행 중)</span></span><span class="cherrie-stepper__desc">이름과 전화번호</span></span>
       </li>
       <li class="cherrie-stepper__step">
         <span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">2</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
-        <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">번호 인증<span class="cherrie-sr-only cherrie-stepper__status"> (예정)</span></span><span class="cherrie-stepper__desc">문자 6자리</span></span>
+        <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">번호 인증<span class="cherrie-sr-only cherrie-stepper__status" data-cherrie-part="status"> (예정)</span></span><span class="cherrie-stepper__desc">문자 6자리</span></span>
       </li>
       <li class="cherrie-stepper__step">
         <span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">3</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
-        <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">요금제<span class="cherrie-sr-only cherrie-stepper__status"> (예정)</span></span><span class="cherrie-stepper__desc">월간·연간</span></span>
+        <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">요금제<span class="cherrie-sr-only cherrie-stepper__status" data-cherrie-part="status"> (예정)</span></span><span class="cherrie-stepper__desc">월간·연간</span></span>
       </li>
       <li class="cherrie-stepper__step">
         <span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">4</span><svg class="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
-        <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">약관 동의<span class="cherrie-sr-only cherrie-stepper__status"> (예정)</span></span><span class="cherrie-stepper__desc">필수 둘, 선택 하나</span></span>
+        <span class="cherrie-stepper__body"><span class="cherrie-stepper__title">약관 동의<span class="cherrie-sr-only cherrie-stepper__status" data-cherrie-part="status"> (예정)</span></span><span class="cherrie-stepper__desc">필수 둘, 선택 하나</span></span>
       </li>
     </ol>
 
@@ -78,7 +78,7 @@
           <div class="cherrie-form-layout__row">
             <div class="cherrie-field">
               <label class="cherrie-field__label" for="s-kind">업종</label>
-              <div class="cherrie-select-wrap"><select class="cherrie-select" id="s-kind" name="kind"><option value="" selected>선택해 주세요</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
+              <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="s-kind" name="kind"><option value="" selected>선택해 주세요</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
             </div>
             <div class="cherrie-field">
               <label class="cherrie-field__label" for="s-tel">가게 전화번호</label>
@@ -121,7 +121,7 @@
             <h2 class="cherrie-heading cherrie-heading--2" tabindex="-1">요금제</h2>
             <div class="cherrie-heading-row__actions">
               <div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="결제 주기" id="s-billing">
-                <span class="cherrie-segmented__thumb" aria-hidden="true"></span>
+                <span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>
                 <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="billing" value="month" checked><span>월간</span></label>
                 <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="billing" value="year"><span>연간</span></label>
               </div>

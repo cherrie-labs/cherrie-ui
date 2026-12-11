@@ -38,7 +38,7 @@
 - Backspace는 입력 칸이 비었을 때 마지막 태그를 지운다. 태그의 ✕와 「모두 지우기」 단추로도 지운다.
 - `data-max`: 상한에 닿으면 안 고른 항목이 꺼진다.
 - `cherrie-multi-select:change`(`detail.values·options`)가 선택이 바뀔 때마다 나간다.
-- 명령형: `Cherrie.multiSelect.setOptions·setValue(el, 값 배열)·getValue·open·close·clear`.
+- 명령형: `Cherrie.get(칸)`의 `setOptions(목록)`·`setValue(값 배열)`·`getValue()`·`open()`·`close()`·`clear()`.
 - 키보드와 포커스는 `Combobox`와 같다. 고르고 나서도 활성 항목은 그 자리에 남는다.
 
 ## 움직임

@@ -77,11 +77,11 @@ document.addEventListener("cherrie-dialog:close", (event) => {
 });
 ```
 
-바닐라 묶음은 전역 `Cherrie`로 명령형 API를 낸다.
+바닐라 묶음은 전역 `Cherrie.get`으로 명령형 API를 낸다. 뿌리 요소(`data-cherrie`가 달린 요소) 또는 그 `id`를 넘기면 그 부품의 메서드 묶음을 돌려준다. 뿌리가 아니거나 문서에 없으면 `null`이다.
 
 ```js
-Cherrie.dialog.open("dlg");
-Cherrie.dialog.close("dlg");
+Cherrie.get("dlg").open();
+Cherrie.get("dlg").close();
 ```
 
 ## React에서 쓰기

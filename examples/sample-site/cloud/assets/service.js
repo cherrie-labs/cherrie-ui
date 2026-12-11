@@ -11,16 +11,16 @@ App.ready(() => {
   /* ── 배포 흐름 ── */
   const CHECK = '<svg class="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg>';
   const stepper = $("flow-stepper"), prev = $("flow-prev"), next = $("flow-next");
-  stepper.innerHTML = V.flow.map((s, i) => `<li class="cherrie-stepper__step"><span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">${i + 1}</span>${CHECK}</span><span class="cherrie-stepper__body"><span class="cherrie-stepper__title">${esc(s.title)}<span class="cherrie-sr-only cherrie-stepper__status"> (뒤 단계)</span></span><span class="cherrie-stepper__desc">${esc(s.desc)}</span></span></li>`).join("");
+  stepper.innerHTML = V.flow.map((s, i) => `<li class="cherrie-stepper__step"><span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">${i + 1}</span>${CHECK}</span><span class="cherrie-stepper__body"><span class="cherrie-stepper__title">${esc(s.title)}<span class="cherrie-sr-only cherrie-stepper__status" data-cherrie-part="status"> (뒤 단계)</span></span><span class="cherrie-stepper__desc">${esc(s.desc)}</span></span></li>`).join("");
   function show(i) {
     const s = V.flow[i];
-    Cherrie.stepper.set(stepper, i);
+    Cherrie.get(stepper).set(i);
     $("flow-card").innerHTML = `<div class="cherrie-card__head"><div><h3 class="cherrie-card__title">${i + 1}. ${esc(s.title)}</h3><div class="cherrie-card__meta">${esc(s.desc)}</div></div></div><div class="cherrie-stack cherrie-stack--group"><p class="cherrie-text">${esc(s.body)}</p><figure class="cherrie-code-block cherrie-code-block--wrap" data-cherrie="code-block" data-lang="json" data-lang-label="기록 예"><pre><code>${esc(s.code)}</code></pre></figure></div>`;
     $("flow-pos").textContent = `${i + 1} / ${V.flow.length}단계`;
     prev.disabled = i === 0; next.disabled = i === V.flow.length - 1;
   }
-  prev.addEventListener("click", () => { show(Math.max(0, Cherrie.stepper.get(stepper) - 1)); if (prev.disabled) next.focus(); });
-  next.addEventListener("click", () => { show(Math.min(V.flow.length - 1, Cherrie.stepper.get(stepper) + 1)); if (next.disabled) prev.focus(); });
+  prev.addEventListener("click", () => { show(Math.max(0, Cherrie.get(stepper).get() - 1)); if (prev.disabled) next.focus(); });
+  next.addEventListener("click", () => { show(Math.min(V.flow.length - 1, Cherrie.get(stepper).get() + 1)); if (next.disabled) prev.focus(); });
   show(Math.min(V.flow.length, Math.max(1, Number(Q.get("step")) || 1)) - 1);
 
   /* ── 예제: 탭 묶음을 통째로 만들어 넣는다(bundle 의 관찰자가 새 탭 묶음에 동작을 붙인다) ── */
