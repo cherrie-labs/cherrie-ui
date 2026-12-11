@@ -40,7 +40,25 @@
 - **판을 커밋하지 않는다.** 저장소의 `dist/`·문서 사이트·`llms.txt`에는 판 자리표시만 있다. 배포 작업이 올릴 사본에서만 `python3 scripts/versioning.py stamp`로 판을 찍는다. 판 올림 커밋을 보호된 `main`에 밀어 넣을 수 없고, 판마다 파일이 바뀌면 만든 파일 검사(`test-built-fresh`)가 깨지기 때문이다. 로컬에서 연 문서 사이트(`file://`)에는 위 막대 판 표기가 없다.
 - **다시 실행해도 같은 판:** 이미 판 태그가 있는 커밋이면 그 태그를 다시 쓰고, 릴리스가 있으면 건너뛴다. 사이트를 다시 올리려면 Actions 탭에서 `release`를 손으로 돌린다(`workflow_dispatch`).
 - **몰린 병합:** 워크플로는 한 번에 하나만 돈다. 대기가 둘 넘게 쌓이면 GitHub가 가운데 대기를 지운다. 그 커밋은 태그 없이 다음 판 릴리스 노트에 함께 실린다.
-- **시험:** `python3 scripts/test_versioning.py`가 판 셈을 임시 git 저장소에서(태그 0개, `v0.1.0`~`2`, 같은 커밋 재실행, `0.2`로 바꿈), 판 찍기를 이 저장소 파일의 복사본에서 시험한다. 워크플로 문법은 `actionlint .github/workflows/release.yml`.
+- **시험:** `python3 scripts/test_versioning.py`가 판 셈을 임시 git 저장소에서(태그 0개, `v0.1.0`~`2`, 같은 커밋 재실행, `0.2`로 바꿈), 판 찍기를 이 저장소 파일의 복사본에서, npm 게시 여부(`npm-version`: 0.1은 막힘, 0.2 이상은 태그에서 `v`를 뗀 판)를 임시 폴더의 `VERSION`으로 시험한다. 워크플로 문법은 `actionlint .github/workflows/release.yml`.
+
+## npm 게시
+
+`release.yml`의 `npm` 작업이 npm 게시를 한다. 판은 git 태그에서 앞의 `v`만 뗀 값이다(`v0.2.7`은 npm `0.2.7`). 이 대응은 `scripts/versioning.py npm-version`에만 있고, CLI가 받는 태그 꼴(`cli/source.mjs`의 `TAG_RE`)과 같다. 꾸러미 이름은 `package.json`의 `name`에서 읽는다.
+
+- **0.2 미만은 게시하지 않는다.** `npm-gate` 작업이 `VERSION`을 읽어 0.2 미만이면 `publish=false`를 내고, `npm` 작업은 돌지 않는다. 0.1의 병합과 0.1 커밋에서 손으로 돌린 `release`도 같다.
+- **토큰이 없다.** 신뢰 게시(OIDC)라 저장소에 npm 시크릿을 두지 않는다. 신뢰 게시는 GitHub 제공 러너에서만 동작해서 `npm` 작업만 `ubuntu-latest`에서 돌고, 나머지 작업은 자체 러너에 있다.
+- **다시 실행해도 안전하다.** 그 판이 이미 npm에 있으면 게시를 건너뛰고 성공으로 끝난다.
+- **판을 맞추는 순서.** 커밋된 `package.json`의 `version`은 `VERSION` + `.0`이어야 `check-package`가 통과한다. 그래서 작업은 검사(`build_packages --check`, `check-package --strict`, CLI 시험)를 먼저 돌리고, 그 뒤에 `dist/` 판 머리와 `package.json`의 `version`을 태그 판으로 맞춰 `npm publish --ignore-scripts`로 올린다.
+- **실패하면 무엇을 할지 로그에 나온다.** 꾸러미가 npm에 없거나 신뢰 게시 등록이 없으면 `npm` 작업이 아래 첫 출시 전 절차를 가리키며 실패한다.
+
+첫 출시 전에 사람이 한다. 순서를 지킨다. 등록은 꾸러미가 npm에 있어야 할 수 있다.
+
+1. 꾸러미 이름으로 자리 표시용 판을 한 번 게시한다. `0.2.N`과 겹치지 않는 판(예: `0.0.0`)을 쓴다. 확인: `npm view <이름> name`이 이름을 돌려준다.
+2. `npm trust github <이름> --file release.yml --repo <소유자/저장소> --allow-publish`로 신뢰 게시를 등록한다. 2단계 인증이 필요하다. 등록 뒤 이틀 안에 첫 게시가 성공해야 하므로 곧바로 다음 단계로 간다.
+3. `VERSION`을 `0.2`로 바꾼 PR을 병합한다. 확인: Actions 탭의 `release`에서 `npm` 작업이 `<이름>@0.2.0`을 게시한다.
+
+저장소 이름을 바꾸면 `package.json`의 `repository.url`과 `npm trust` 등록을 새 이름으로 다시 맞춘다. 등록은 파일 이름 `release.yml`로 하므로 이 파일 이름도 바꾸지 않는다. 게시 작업을 `workflow_call`로 빼면 검사가 부른 쪽 파일 이름으로 바뀌어 등록과 어긋난다.
 
 ## PR 검사
 
