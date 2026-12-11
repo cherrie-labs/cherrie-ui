@@ -3807,5 +3807,27 @@ test('한 뿌리에 함께 붙이는 부품끼리 API 메서드 이름이 겹치
     }));
   });
 });
+test('Select: 붙기 전 항목(selected·label·value·index 를 모른다)은 원본의 값과 항목의 글자로 고른 항목을 정한다', () => {
+  const hinted = [{ key: 'a', text: '선택해  주세요', value: '' }, { key: 'b', text: ' 팀원 전체 ' }, { key: 'c', text: '초대한 사람만', disabled: true }];
+  const mk = (items, sourceValue) => select.create({ name: 'select', options: { sourceValue }, ids: { source: 'se' }, items: { sourceOption: items }, label: '' });
+  const shown = m => m.children('trigger')[0];
+  // 제어·비제어 값(원본의 value·defaultValue): 글자가 값인 항목을 고른다
+  assert.deepEqual(shown(mk(hinted, '팀원 전체')).children, ['팀원 전체']);
+  // 값이 없으면 꺼지지 않은 첫 항목. 값이 빈 첫 항목은 안내 글이다
+  const first = shown(mk(hinted, undefined));
+  assert.deepEqual([first.children[0], first.attrs['data-placeholder']], ['선택해 주세요', true]);
+  // 없는 값이면 브라우저처럼 첫 항목
+  assert.deepEqual(shown(mk(hinted, '없음')).children, ['선택해 주세요']);
+  assert.deepEqual(shown(mk([{ key: 'x', text: '꺼짐', disabled: true }, { key: 'y', text: '켜짐' }], undefined)).children, ['켜짐']);
+  // 항목이 나중에 와도 같다($items)
+  const late = mk([], '팀원 전체');
+  late.send({ type: '$items', part: 'sourceOption', items: hinted });
+  assert.deepEqual(shown(late).children, ['팀원 전체']);
+  assert.deepEqual(late.getState().items.map(x => x.index), [0, 1, 2], '차례가 index 다');
+  // 요소에서 읽은 항목(selected 를 안다)은 원본의 값을 보지 않는다
+  const dom = [{ key: 'a', value: 'a', label: '에이', selected: false, index: 0 }, { key: 'b', value: 'b', label: '비', selected: true, index: 1 }];
+  assert.deepEqual(shown(mk(dom, 'a')).children, ['비']);
+  assert.equal(mk(dom.map(x => ({ ...x, selected: false })), 'a').getState().selKey, null);
+});
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);
 if (failed.length) process.exitCode = 1;

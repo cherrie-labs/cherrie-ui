@@ -253,7 +253,8 @@ function propSource(props) {
   const countOf = c => (Array.isArray(c) ? c.reduce((n, x) => n + countOf(x), 0) : c && typeof c === "object" ? 1 : 0);
   return {
     attr: name => props[/** @type {Record<string, string>} */ (PROP_NAME)[name] || name],
-    prop: name => props[name],
+    // 요소의 값 속성(value·checked)은 처음에 default<이름> 을 따른다(비제어 칸). DOM 을 읽은 뒤와 같은 값이다
+    prop: name => (props[name] !== undefined ? props[name] : props[`default${name[0].toUpperCase()}${name.slice(1)}`]),
     text: () => textOf(props.children).trim(),
     elements: () => countOf(props.children)
   };
@@ -399,7 +400,7 @@ export function createComponent(spec, opts = {}) {
     // 붙기 전(서버 그리기·첫 그림): 모음 항목을 작성자 prop 으로 읽어 둔다. 코어는 그 항목으로 첫 그림을 정한다(DOM 을 읽은 뒤와 같은 값)
     if (!inst.started) {
       const src = propSource(props);
-      all.forEach((/** @type {string} */ p) => { if (spec.parts[p] && spec.parts[p].many) inst.hint(p, key, src); });
+      all.forEach((/** @type {string} */ p) => { if (spec.parts[p]) inst.hint(p, key, src); });
     }
     const merged = inst.partBundle(all, key);
     // 만들어 넣는 부위가 지금 없어야 하면 그리지 않는다

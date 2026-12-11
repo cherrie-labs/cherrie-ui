@@ -159,6 +159,20 @@ try {
           assert.match(html, /role="menu" popover="auto"/);
           assert.match(html, /aria-expanded="false"/);
         }
+        // 서버가 그린 트리거에 고른 값의 글자가 있다(수화 전에 빈 칸으로 보이지 않는다). 붙기 전에는 원본의 value·defaultValue 와 항목의 글자로 정한다
+        if (name === 'Select') {
+          const valueOf = id => (html.match(new RegExp(`<span id="${id}-value"[^>]*>([^<]*)</span>`)) || [])[1];
+          const triggerOf = id => (html.match(new RegExp(`<button[^>]*id="${id}-trigger"[^>]*>`)) || [''])[0];
+          assert.equal(valueOf('sel-a'), '편집자', 'defaultValue 의 글자가 서버 그리기에 있다');
+          assert.equal(valueOf('sel-b'), '선택해 주세요', '값이 빈 첫 항목(안내 글)이 서버 그리기에 있다');
+          assert.match(html, /<span id="sel-b-value"[^>]*data-placeholder=""/, '안내 글 표시(data-placeholder)');
+          assert.equal(valueOf('sel-c'), '한국어', 'value 가 없으면 첫 항목');
+          assert.equal(valueOf('sel-d'), '경기', '묶음(optgroup) 안 항목');
+          assert.match(triggerOf('sel-b'), /aria-invalid="true"/, '원본의 aria-invalid 가 트리거에 있다');
+          assert.match(triggerOf('sel-b'), /aria-describedby="sel-b-d"/);
+          assert.match(triggerOf('sel-c'), / disabled=""/, '원본의 disabled 가 트리거에 있다');
+          assert.doesNotMatch(triggerOf('sel-a'), / disabled=""/);
+        }
         // 7단계 묶음 D: 제어 값·default<이름> 은 서버 그리기 첫 화면부터 맞다
         if (name === 'Pagination') {
           assert.match(html, /id="pg-main"[^>]*data-page="5"|data-page="5"[^>]*id="pg-main"/, 'defaultPage=5 가 서버 그리기에 있다');

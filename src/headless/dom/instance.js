@@ -289,7 +289,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       if (!(spec.controls && k in spec.controls) && !fact && !internal && inst.props[k] !== undefined) { out[k] = inst.props[k]; return; }
       out[k] = fromDom && rootEl()
         ? readValue(rs, rootEl(), p => { const r = parts[p] && parts[p].many ? manyEls(p)[0] || null : resolve({ $part: p }); return Array.isArray(r) ? r[0] || null : r; }, BASELINE)
-        : rs.default;
+        : hintedOption(rs);
     });
     return out;
   }
@@ -568,6 +568,33 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   /** 붙기 전(서버 그리기·첫 그림)에 그리는 동안 작성자 prop 에서 읽은 모음 항목: 부위 → 열쇠 → 항목 */
   /** @type {Map<string, Map<string, Record<string, unknown>>>} */
   const hints = new Map();
+  /** 옵션이 값을 읽는 하나뿐인 부위들 */
+  const OPTION_PARTS = new Set(Object.values(spec.options || {}).flatMap(rs => [rs, ...(rs.any || [])]).map(rs => rs.part).filter(p => typeof p === "string"));
+  /** 붙기 전에 그린 하나뿐인 부위의 읽는 곳(작성자 prop) @type {Map<string, PropSource>} */
+  const partHints = new Map();
+  /**
+   * 붙기 전의 옵션 값: 다른 부위에서 읽는 명세는 그 부위를 그릴 때 적어 둔 작성자 prop 에서 읽는다(DOM 을 읽은 뒤와 같은 값). 아직 그리지 않았으면 기본값
+   * @param {import("../core/contract").ReadSpec} rs
+   * @returns {unknown}
+   */
+  function hintedOption(rs) {
+    if (inst.started) return rs.default;
+    /** @param {import("../core/contract").ReadSpec} r */
+    const local = r => {
+      const src = typeof r.part === "string" && !r.ancestor ? partHints.get(r.part) : undefined;
+      if (!src) return r.part || r.ancestor ? r.default : undefined;
+      const { part: _part, ...own } = r;
+      return readFromSource(own, src);
+    };
+    if (!rs.any) { const v = local(rs); return v === undefined ? rs.default : v; }
+    /** @type {unknown} */
+    let last;
+    for (const r of rs.any) {
+      last = local(r);
+      if (last !== undefined && last !== null && last !== "" && last !== false) return last;
+    }
+    return rs.default !== undefined ? rs.default : last;
+  }
   /**
    * 그리는 중의 모음 부위 항목을 작성자 prop 으로 읽어 둔다(붙기 전만). 붙은 뒤의 열쇠와 같은 열쇠(React useId)를 쓴다
    * @param {string} part @param {string} key @param {PropSource} src
@@ -575,7 +602,9 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   function hint(part, key, src) {
     if (inst.started) return;
     const ps = parts[part];
-    if (!ps || !ps.many) return;
+    if (!ps) return;
+    // 하나뿐인 부위: 옵션이 이 부위에서 읽는 값(Select 의 원본 select 의 disabled·value)을 붙기 전에도 알게 읽는 곳을 적어 둔다
+    if (!ps.many) { if (OPTION_PARTS.has(part)) partHints.set(part, src); return; }
     /** @type {Record<string, unknown>} */
     const item = { key };
     Object.entries(ps.read || {}).forEach(([field, rs]) => { item[field] = readFromSource(rs, src); });
@@ -592,11 +621,12 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     /** @type {Record<string, Record<string, unknown>[]>} */
     const items = {};
     hints.forEach((byKey, part) => { items[part] = [...byKey.values()]; });
-    const sig = JSON.stringify(items);
+    const options = readOptions(false);
+    const sig = JSON.stringify([items, options]);
     if (!inst.preview || sig !== inst.previewSig) {
       // 붙은 뒤의 차례와 같게: 항목 없이 만들고, 제어 값·기본값을 대기 값으로 넣고, 그다음 항목을 준다.
       // 서버 그리기는 앞 항목부터 하나씩 그리므로 뒤 항목을 가리키는 값은 그 항목이 들어올 때까지 아무 항목에도 표시하지 않는다
-      const pm = spec.create({ name: spec.name, options: readOptions(false), ids: ids(), items: {}, label: inst.lastLabel, idBase, shared });
+      const pm = spec.create({ name: spec.name, options, ids: ids(), items: {}, label: inst.lastLabel, idBase, shared });
       Object.entries(spec.controls || {}).forEach(([k, c]) => {
         const first = inst.props[k] !== undefined ? inst.props[k] : inst.props[`default${pascal(k)}`];
         const norm = /** @param {unknown} v */ v => (c.normalize ? c.normalize(v) : v);
