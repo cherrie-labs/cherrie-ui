@@ -1,13 +1,16 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/code-block.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import * as React from "react";
-import { codeBlock as spec } from "../headless/core/index.js";
+import { codeBlock as spec } from "../headless/core/code-block.js";
 import { createComponent } from "../headless/react/index.js";
-import { describe, createDecorator } from "../design/decorate.js";
+import { createDescribe } from "../design/describe.js";
+import { classes } from "../design/classes/code-block.js";
 import { cx, icon } from "./shared.js";
 
 const h = React.createElement;
-// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
-const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "CodeBlock" });
+/** 이 부품의 클래스 표만 읽는 꾸미기 */
+const describe = createDescribe({ "code-block": classes });
+// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<"root" | "code" | "copy" | "copy-label" | "status" | "expand" | "expand-label">} */ (spec), { decorate: describe, displayName: "CodeBlock" });
 
 /** 헤드리스 부위 root. 줄 나누기·칠하기·머리줄·펼칠 만큼 긴지 재기는 디자인 층(그리기)이 맡는다. 헤드리스는 복사와 펼치기만 한다 */
 const CodeBlockRoot = React.forwardRef(/**
@@ -144,15 +147,16 @@ const CodeBlockExpandLabel = React.forwardRef(/**
 });
 CodeBlockExpandLabel.displayName = "CodeBlock.ExpandLabel";
 
-/**
- * 공급자. DOM 을 그리지 않는다. 옵션(collapsible)·제어 값(없음)·on<사건> 을 prop 으로 받는다
- * @param {import("../headless/react/index.js").ProviderProps} props
- */
-export function CodeBlock(props) {
-  return h(H, props);
-}
+/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {{ copy(...args: unknown[]): unknown; toggle(...args: unknown[]): unknown }} Api */
+
 // 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
-Object.assign(CodeBlock, {
+export const CodeBlock = Object.assign(/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(collapsible)·제어 값(없음)·on<사건> 을 prop 으로 받는다
+ * @param {import("./types.js").ProviderProps<Api> & { collapsible?: boolean }} props
+ * @returns {React.ReactElement}
+ */ function CodeBlock(props) {
+  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+}, {
   Root: CodeBlockRoot,
   Head: CodeBlockHead,
   File: CodeBlockFile,
@@ -168,6 +172,6 @@ Object.assign(CodeBlock, {
   More: CodeBlockMore,
   Expand: CodeBlockExpand,
   ExpandLabel: CodeBlockExpandLabel,
-  useApi: H.useApi,
+  useApi: /** @type {() => Api | null} */ (H.useApi),
   Headless: H
 });

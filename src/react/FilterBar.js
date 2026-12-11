@@ -1,13 +1,17 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/filter-bar.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import * as React from "react";
-import { filterBar as spec } from "../headless/core/index.js";
+import { filterBar as spec } from "../headless/core/filter-bar.js";
 import { createComponent } from "../headless/react/index.js";
-import { describe, createDecorator } from "../design/decorate.js";
+import { createDescribe, createElementDecorator } from "../design/describe.js";
+import { classes } from "../design/classes/filter-bar.js";
+import { classes as bottomSheetClasses } from "../design/classes/bottom-sheet.js";
 import { cx, icon } from "./shared.js";
 
 const h = React.createElement;
-// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
-const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "FilterBar" });
+/** 이 부품과 중첩 부품(bottom-sheet)의 클래스 표만 읽는 꾸미기 */
+const describe = createDescribe({ "filter-bar": classes, "bottom-sheet": bottomSheetClasses });
+// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<"root" | "search" | "group" | "toggle" | "sheet" | "reset">} */ (spec), { decorate: describe, decorateElement: createElementDecorator(describe), displayName: "FilterBar" });
 
 /** 헤드리스 부위 toggle. 「필터 N」 단추. 접는 묶음이 있으면 헤드리스가 검색 칸 뒤(없으면 바 맨 앞)에 만든다. 넓은 폭에서는 디자인 CSS 가 숨긴다 */
 const FilterBarToggle = React.forwardRef(/**
@@ -99,15 +103,16 @@ const FilterBarReset = React.forwardRef(/**
 });
 FilterBarReset.displayName = "FilterBar.Reset";
 
-/**
- * 공급자. DOM 을 그리지 않는다. 옵션(sheet, sheetFound, sheetMade, sheetBody)·제어 값(없음)·on<사건> 을 prop 으로 받는다
- * @param {import("../headless/react/index.js").ProviderProps} props
- */
-export function FilterBar(props) {
-  return h(H, props);
-}
+/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {{ open(...args: unknown[]): unknown; close(...args: unknown[]): unknown; reset(...args: unknown[]): unknown; count(...args: unknown[]): unknown; isOpen(...args: unknown[]): unknown }} Api */
+
 // 만들어 넣는 부위(Toggle, Sheet)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
-Object.assign(FilterBar, {
+export const FilterBar = Object.assign(/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(sheet, sheetFound, sheetMade, sheetBody)·제어 값(없음)·on<사건> 을 prop 으로 받는다
+ * @param {import("./types.js").ProviderProps<Api> & { sheet?: string; sheetFound?: boolean; sheetMade?: boolean; sheetBody?: string }} props
+ * @returns {React.ReactElement}
+ */ function FilterBar(props) {
+  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+}, {
   Root: FilterBarRoot,
   Search: FilterBarSearch,
   Group: FilterBarGroup,
@@ -116,6 +121,6 @@ Object.assign(FilterBar, {
   Actions: FilterBarActions,
   ActionLabel: FilterBarActionLabel,
   Reset: FilterBarReset,
-  useApi: H.useApi,
+  useApi: /** @type {() => Api | null} */ (H.useApi),
   Headless: H
 });

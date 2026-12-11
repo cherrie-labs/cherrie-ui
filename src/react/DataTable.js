@@ -1,13 +1,17 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/datatable.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import * as React from "react";
-import { datatable as spec, overflow as overflowSpec } from "../headless/core/index.js";
+import { datatable as spec } from "../headless/core/datatable.js";
+import { overflow as overflowSpec } from "../headless/core/overflow.js";
 import { createComponent } from "../headless/react/index.js";
-import { describe, createDecorator } from "../design/decorate.js";
+import { createDescribe } from "../design/describe.js";
+import { classes } from "../design/classes/datatable.js";
 import { cx, icon } from "./shared.js";
 
 const h = React.createElement;
-// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
-const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "DataTable" });
+/** 이 부품의 클래스 표만 읽는 꾸미기 */
+const describe = createDescribe({ "datatable": classes });
+// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<"root" | "toolbar" | "bulk" | "search" | "filter" | "action" | "clear" | "count" | "head" | "sort" | "select-all" | "body" | "row" | "select" | "expand" | "clear-search" | "page" | "size" | "live">} */ (spec), { decorate: describe, displayName: "DataTable" });
 /** 헤드리스 동작 overflow(넘침 표시 등)을 붙이는 공급자 */
 const Overflow = createComponent(overflowSpec, { displayName: "Overflow" });
 
@@ -290,15 +294,16 @@ const DataTableLive = React.forwardRef(/**
 });
 DataTableLive.displayName = "DataTable.Live";
 
-/**
- * 공급자. DOM 을 그리지 않는다. 옵션(mode, pageSize, total, rowOpen, search)·제어 값(sort, selected, expanded, search, pageSize, page)·on<사건> 을 prop 으로 받는다
- * @param {import("../headless/react/index.js").ProviderProps} props
- */
-export function DataTable(props) {
-  return h(H, props);
-}
+/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {{ setRows(...args: unknown[]): unknown; isLatest(...args: unknown[]): unknown; sync(...args: unknown[]): unknown; setHidden(...args: unknown[]): unknown; setLoading(...args: unknown[]): unknown; getSelection(...args: unknown[]): unknown; clearSelection(...args: unknown[]): unknown; setCurrent(...args: unknown[]): unknown; refresh(...args: unknown[]): unknown; relock(...args: unknown[]): unknown; announce(...args: unknown[]): unknown }} Api */
+
 // 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
-Object.assign(DataTable, {
+export const DataTable = Object.assign(/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(mode, pageSize, total, rowOpen, search)·제어 값(sort, selected, expanded, search, pageSize, page)·on<사건> 을 prop 으로 받는다
+ * @param {import("./types.js").ProviderProps<Api> & { mode?: string; total?: number; rowOpen?: boolean; sort?: string | null; defaultSort?: string | null; onSortChange?: (sort: string) => void; selected?: readonly string[] | null; defaultSelected?: readonly string[] | null; onSelectedChange?: (selected: readonly string[]) => void; expanded?: readonly string[] | null; defaultExpanded?: readonly string[] | null; onExpandedChange?: (expanded: readonly string[]) => void; search?: string | null; defaultSearch?: string | null; onSearchChange?: (search: string) => void; pageSize?: number | null; defaultPageSize?: number | null; onPageSizeChange?: (pageSize: number) => void; page?: number | null; defaultPage?: number | null; onPageChange?: (page: number) => void }} props
+ * @returns {React.ReactElement}
+ */ function DataTable(props) {
+  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+}, {
   Root: DataTableRoot,
   Header: DataTableHeader,
   Toolbar: DataTableToolbar,
@@ -330,6 +335,6 @@ Object.assign(DataTable, {
   PageSize: DataTablePageSize,
   Page: DataTablePage,
   Live: DataTableLive,
-  useApi: H.useApi,
+  useApi: /** @type {() => Api | null} */ (H.useApi),
   Headless: H
 });

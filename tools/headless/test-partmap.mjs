@@ -196,7 +196,9 @@ export function completeness(staticMaps, sources) {
   const dts = await fs.readFile(path.join(root, 'src/react/index.d.ts'), 'utf8');
   for (const m of models) {
     const inJs = new RegExp(`^export \\{ ${m.component} \\}`, 'm').test(idx);
-    const inDts = new RegExp(`^export declare const ${m.component}\\b`, 'm').test(dts);
+    // 선언은 부품마다 한 파일이다(<부품>.d.ts 가 선언하고 index.d.ts 가 다시 내보낸다)
+    const own = await fs.readFile(path.join(root, `src/react/${m.component}.d.ts`), 'utf8').catch(() => '');
+    const inDts = new RegExp(`^export \\{ ${m.component} \\} from "\\./${m.component}\\.js"`, 'm').test(dts) && new RegExp(`^export declare const ${m.component}\\b`, 'm').test(own);
     if (m.unpublished && (inJs || inDts)) problems.push(`${m.component}: unpublished 인데 공개 묶음에 있다`);
     if (!m.unpublished && !(inJs && inDts)) problems.push(`${m.component}: 공개 묶음(index.js·d.ts)에 없다`);
   }

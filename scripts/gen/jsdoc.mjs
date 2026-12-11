@@ -34,7 +34,9 @@ export const VUE_SLOT_CALL = 'slots.default ? /** @type {import("vue").Slot} */ 
 export const variantClass = (map, key) => `${q(map)}[/** @type {NonNullable<typeof ${key}>} */ (${key})]`;
 
 /**
- * React forwardRef 그리기 함수의 JSDoc. props 는 부위 공통 prop(shared.js 의 PartProps)과 변형 prop, ref 는 부위 요소
+ * React forwardRef 그리기 함수의 JSDoc. props 는 부위 공통 prop(shared.js 의 PartProps)과 변형 prop, ref 는 부위 요소.
+ * 공개 선언(<부품>.d.ts)의 부위 타입이 이 타입에 대입되는지 tools/types/check-dts.mjs 가 본다(변형 값이 어긋나면 잡힌다)
  * @param {string[]} fields 더하는 prop 타입(「이름?: 타입」)
+ * @param {string} [el] ref 가 받는 요소 타입. 헤드리스 부위는 연결 층의 부위 컴포넌트에 넘기므로 Element, 코어 없는 부품은 as 로 무엇이든 그리므로 unknown
  */
-export const renderDoc = fields => `/**\n * @param {import("./shared.js").PartProps${fields.length ? ` & { ${fields.join(', ')} }` : ''}} props\n * @param {React.ForwardedRef<Element>} ref\n */ `;
+export const renderDoc = (fields, el = 'Element') => `/**\n * @param {import("./shared.js").PartProps${fields.length ? ` & { ${fields.join(', ')} }` : ''}} props\n * @param {React.ForwardedRef<${el}>} ref\n */ `;

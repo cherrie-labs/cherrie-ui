@@ -1,13 +1,16 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/stat.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import * as React from "react";
-import { stat as spec } from "../headless/core/index.js";
+import { stat as spec } from "../headless/core/stat.js";
 import { createComponent } from "../headless/react/index.js";
-import { describe, createDecorator } from "../design/decorate.js";
+import { createDescribe } from "../design/describe.js";
+import { classes } from "../design/classes/stat.js";
 import { cx, icon } from "./shared.js";
 
 const h = React.createElement;
-// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
-const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "Stat" });
+/** 이 부품의 클래스 표만 읽는 꾸미기 */
+const describe = createDescribe({ "stat": classes });
+// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<"root">} */ (spec), { decorate: describe, displayName: "Stat" });
 
 /** 디자인만의 부위(div). 지표 묶음. 숫자 꼴은 data-format(exact·compact)으로 정한다 */
 const StatGroup = React.forwardRef(/**
@@ -90,15 +93,16 @@ const StatSpark = React.forwardRef(/**
 });
 StatSpark.displayName = "Stat.Spark";
 
-/**
- * 공급자. DOM 을 그리지 않는다. 옵션(text, format, decimals, locale)·제어 값(없음)·on<사건> 을 prop 으로 받는다
- * @param {import("../headless/react/index.js").ProviderProps} props
- */
-export function Stat(props) {
-  return h(H, props);
-}
+/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {{ set(...args: unknown[]): unknown }} Api */
+
 // 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
-Object.assign(Stat, {
+export const Stat = Object.assign(/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(text, format, decimals, locale)·제어 값(없음)·on<사건> 을 prop 으로 받는다
+ * @param {import("./types.js").ProviderProps<Api> & { text?: string; format?: string; decimals?: string; locale?: string }} props
+ * @returns {React.ReactElement}
+ */ function Stat(props) {
+  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+}, {
   Group: StatGroup,
   Item: StatItem,
   Label: StatLabel,
@@ -108,6 +112,6 @@ Object.assign(Stat, {
   Delta: StatDelta,
   Vs: StatVs,
   Spark: StatSpark,
-  useApi: H.useApi,
+  useApi: /** @type {() => Api | null} */ (H.useApi),
   Headless: H
 });

@@ -20,6 +20,7 @@
     }
   },
   "files": [
+    "./.build/impl/src/headless/index.js",
     "./.build/impl/src/headless/core/index.js",
     "./.build/impl/src/headless/react/index.js",
     "./.build/impl/src/react/index.js",

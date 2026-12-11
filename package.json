@@ -14,14 +14,15 @@
   "bin": {
     "cherrie": "bin/cherrie.mjs"
   },
+  "types": "./dist/headless/index.d.ts",
   "exports": {
     "./headless": {
-      "types": "./src/headless/core/index.d.ts",
-      "default": "./src/headless/core/index.js"
+      "types": "./dist/headless/index.d.ts",
+      "default": "./dist/headless/index.js"
     },
     "./react": {
-      "types": "./src/react/index.d.ts",
-      "default": "./src/react/index.js"
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
     },
     "./css": {
       "types": "./types/side-effect.d.ts",
@@ -39,13 +40,18 @@
   },
   "typesVersions": {
     "*": {
-      "headless": ["./src/headless/core/index.d.ts"],
-      "react": ["./src/react/index.d.ts"],
+      "headless": ["./dist/headless/index.d.ts"],
+      "react": ["./dist/react/index.d.ts"],
       "css": ["./types/side-effect.d.ts"],
       "js": ["./types/side-effect.d.ts"],
       "tailwind.css": ["./types/side-effect.d.ts"]
     }
   },
+  "sideEffects": [
+    "**/*.css",
+    "./dist/armatura.js",
+    "./dist/armatura.min.js"
+  ],
   "files": [
     "bin/",
     "cli/*.mjs",
@@ -57,9 +63,9 @@
     "dist/AGENTS.armatura.md",
     "dist/components.json",
     "dist/tailwind.css",
-    "src/headless/",
-    "src/react/",
-    "src/design/",
+    "dist/headless/",
+    "dist/react/",
+    "dist/design/",
     "types/",
     "examples/sample-site/system/agents/components/",
     "examples/sample-site/system/agents/templates/",
@@ -79,6 +85,6 @@
   "scripts": {
     "test": "node --test cli/test/*.test.mjs",
     "check:package": "node cli/check-package.mjs",
-    "prepublishOnly": "node cli/check-package.mjs --strict && node --test cli/test/*.test.mjs"
+    "prepublishOnly": "node scripts/build_packages.mjs --check && node cli/check-package.mjs --strict && node --test cli/test/*.test.mjs"
   }
 }

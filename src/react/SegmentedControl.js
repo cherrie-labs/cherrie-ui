@@ -1,13 +1,16 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/segmented.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import * as React from "react";
-import { segmented as spec } from "../headless/core/index.js";
+import { segmented as spec } from "../headless/core/segmented.js";
 import { createComponent } from "../headless/react/index.js";
-import { describe, createDecorator } from "../design/decorate.js";
+import { createDescribe } from "../design/describe.js";
+import { classes } from "../design/classes/segmented.js";
 import { cx, icon } from "./shared.js";
 
 const h = React.createElement;
-// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
-const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "SegmentedControl" });
+/** 이 부품의 클래스 표만 읽는 꾸미기 */
+const describe = createDescribe({ "segmented": classes });
+// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<"root" | "thumb" | "item" | "input">} */ (spec), { decorate: describe, displayName: "SegmentedControl" });
 
 /** 헤드리스 부위 thumb. 고른 칸을 따라가는 알약. 헤드리스가 만들어 넣는다 */
 const SegmentedControlIndicator = React.forwardRef(/**
@@ -45,18 +48,19 @@ const SegmentedControlInput = React.forwardRef(/**
 });
 SegmentedControlInput.displayName = "SegmentedControl.Input";
 
-/**
- * 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(value)·on<사건> 을 prop 으로 받는다
- * @param {import("../headless/react/index.js").ProviderProps} props
- */
-export function SegmentedControl(props) {
-  return h(H, props);
-}
+/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {{ value(...args: unknown[]): unknown; set(...args: unknown[]): unknown }} Api */
+
 // 만들어 넣는 부위(Indicator)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
-Object.assign(SegmentedControl, {
+export const SegmentedControl = Object.assign(/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(value)·on<사건> 을 prop 으로 받는다
+ * @param {import("./types.js").ProviderProps<Api> & { value?: string | null; defaultValue?: string | null; onValueChange?: (value: string) => void }} props
+ * @returns {React.ReactElement}
+ */ function SegmentedControl(props) {
+  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+}, {
   Root: SegmentedControlRoot,
   Item: SegmentedControlItem,
   Input: SegmentedControlInput,
-  useApi: H.useApi,
+  useApi: /** @type {() => Api | null} */ (H.useApi),
   Headless: H
 });

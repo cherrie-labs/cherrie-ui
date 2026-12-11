@@ -1,13 +1,13 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/section.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import * as React from "react";
-import { cx } from "./shared.js";
+import { cx, forwardPart } from "./shared.js";
 
 const h = React.createElement;
 
 /** Section 자신(section). 작성자가 aria-labelledby 로 제목과 잇는다 */
-const SectionRoot = React.forwardRef(/**
+const SectionRoot = forwardPart(/**
  * @param {import("./shared.js").PartProps & { divided?: boolean }} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SectionRoot({ as, className, children, divided, ...props }, ref) {
   const tag = as || "section";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-section", divided && "cherrie-section--divided", className) }, children);
@@ -15,9 +15,9 @@ const SectionRoot = React.forwardRef(/**
 SectionRoot.displayName = "Section";
 
 /** 부위(div) */
-const SectionHeader = React.forwardRef(/**
+const SectionHeader = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SectionHeader({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-section__header", className) }, children);
@@ -25,9 +25,9 @@ const SectionHeader = React.forwardRef(/**
 SectionHeader.displayName = "Section.Header";
 
 /** 부위(div) */
-const SectionHeading = React.forwardRef(/**
+const SectionHeading = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SectionHeading({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-section__heading", className) }, children);
@@ -35,9 +35,9 @@ const SectionHeading = React.forwardRef(/**
 SectionHeading.displayName = "Section.Heading";
 
 /** 부위(p) */
-const SectionEyebrow = React.forwardRef(/**
+const SectionEyebrow = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SectionEyebrow({ as, className, children, ...props }, ref) {
   const tag = as || "p";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-section__eyebrow", className) }, children);
@@ -45,9 +45,9 @@ const SectionEyebrow = React.forwardRef(/**
 SectionEyebrow.displayName = "Section.Eyebrow";
 
 /** 부위(div) */
-const SectionTitleline = React.forwardRef(/**
+const SectionTitleline = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SectionTitleline({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-section__titleline", className) }, children);
@@ -55,9 +55,9 @@ const SectionTitleline = React.forwardRef(/**
 SectionTitleline.displayName = "Section.Titleline";
 
 /** 부위(h2) */
-const SectionTitle = React.forwardRef(/**
+const SectionTitle = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SectionTitle({ as, className, children, ...props }, ref) {
   const tag = as || "h2";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-section__title", className) }, children);
@@ -65,9 +65,9 @@ const SectionTitle = React.forwardRef(/**
 SectionTitle.displayName = "Section.Title";
 
 /** 부위(span) */
-const SectionCount = React.forwardRef(/**
+const SectionCount = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SectionCount({ as, className, children, ...props }, ref) {
   const tag = as || "span";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-section__count", className) }, children);
@@ -75,9 +75,9 @@ const SectionCount = React.forwardRef(/**
 SectionCount.displayName = "Section.Count";
 
 /** 부위(p) */
-const SectionDescription = React.forwardRef(/**
+const SectionDescription = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SectionDescription({ as, className, children, ...props }, ref) {
   const tag = as || "p";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-section__desc", className) }, children);
@@ -85,9 +85,9 @@ const SectionDescription = React.forwardRef(/**
 SectionDescription.displayName = "Section.Description";
 
 /** 부위(div) */
-const SectionActions = React.forwardRef(/**
+const SectionActions = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SectionActions({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-section__actions", className) }, children);
@@ -95,9 +95,9 @@ const SectionActions = React.forwardRef(/**
 SectionActions.displayName = "Section.Actions";
 
 /** 부위(p). 내용이 없을 때의 한 줄 */
-const SectionNone = React.forwardRef(/**
+const SectionNone = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SectionNone({ as, className, children, ...props }, ref) {
   const tag = as || "p";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-section__none", className) }, children);

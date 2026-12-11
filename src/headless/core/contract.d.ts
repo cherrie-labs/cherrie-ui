@@ -635,7 +635,7 @@ export interface PartSpec {
  * 바깥에서 제어할 수 있는 값 하나(React 의 open·onOpenChange, value·onValueChange 꼴).
  * 상태 모양은 부품마다 다르므로, 연결 층이 부품 이름 없이 값을 읽고 바꾸도록 코어가 읽기·바꾸기를 함께 낸다.
  */
-export interface ControlSpec<S = any> {
+export interface ControlSpec<S = unknown> {
   /**
    * 값의 꼴. 생성기가 타입을 쓸 때 읽는다(boolean → open: boolean, string → value: string | null, number → value: number | null,
    * string[] → value: readonly string[] | null. 받는 값은 null 도 된다). 동작에는 쓰지 않는다
@@ -649,7 +649,7 @@ export interface ControlSpec<S = any> {
   /** 지금 상태에서 그 값. normalize 를 거친 꼴로 돌려준다. 연결 층은 values.js 의 sameValue 로 견준다(배열은 칸마다, 그 밖은 Object.is) */
   get(state: S): unknown;
   /** 그 값으로 바꾸는 사건. value 는 normalize 를 거친 값이다 */
-  set(value: any): MachineEvent;
+  set(value: unknown): MachineEvent;
   /**
    * 바깥에서 받은 값을 코어의 꼴로(Combobox value: null·undefined → "", 숫자 → 문자열. open: 참·거짓).
    * 연결 층은 제어 값을 견줄 때 normalize(prop) 와 get(state) 를 sameValue(dom/instance.js: 배열은 칸마다, 그 밖은 Object.is)로 견준다.
@@ -664,7 +664,11 @@ export interface ControlSpec<S = any> {
   keep?(next: S, prev: S, effects: Effect[]): [S, Effect[]];
 }
 
-export interface ComponentSpec {
+/**
+ * 부품 명세. Part 는 부위 이름의 합집합이다(타입 전용). 코어가 내는 명세(index.d.ts)는 부위 이름을 적어 두고,
+ * 직접 만든 명세는 적지 않으면 string 이다
+ */
+export interface ComponentSpec<Part extends string = string> {
   name: string;
   parts: Record<string, PartSpec>;
   options?: Record<string, ReadSpec>;
@@ -682,4 +686,9 @@ export interface ComponentSpec {
    */
   requests?: string[];
   create(init: MachineInit): Machine;
+  /**
+   * 타입 전용 표지: 부위 이름(Part)을 싣는다. 실행 때는 없고 아무도 읽거나 쓰지 않는다.
+   * React 연결 층의 createComponent 가 이 이름으로 부위 컴포넌트(Root, Panel …)의 타입을 만든다
+   */
+  __parts?(name: Part): void;
 }

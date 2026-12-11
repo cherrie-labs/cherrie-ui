@@ -1,7 +1,8 @@
 // 부위 대응표에서 만드는 파일을 모두 쓴다.
 //   node scripts/gen/build.mjs
 // 만드는 것
-//   src/design/partmap.js  대응표 묶음(바닐라 디자인 묶음과 생성 부품이 읽는다)
+//   src/design/partmap.js  대응표 묶음(바닐라 디자인 묶음과 Vue 생성 부품이 읽는다)
+//   src/design/classes/*   부품별 클래스 표(생성 React 부품이 제 부품의 것만 읽는다)
 //   src/design/icons.js    대응표가 부르는 아이콘의 그림(vendor/phosphor 에서)
 //   src/react/*            스타일 입힌 React 부품(React 틀 scripts/gen/react.mjs)
 //   src/vue/*              스타일 입힌 Vue 부품(Vue 틀 scripts/gen/vue.mjs, 시범: Dialog)
@@ -22,6 +23,15 @@ const out = {};
 
 const maps = await readPartmaps();
 out['src/design/partmap.js'] = `${HEAD}/** 헤드리스 부품 이름 → 부위 대응표 */\nexport const partmap = ${JSON.stringify(Object.fromEntries(maps.filter(({ map }) => !map.static).map(({ map }) => [map.headless, map])), null, 2)};\n\n/** 코어 없는 부품(순수 표현 부품) 이름 → 부위 대응표 */\nexport const staticPartmap = ${JSON.stringify(Object.fromEntries(maps.filter(({ map }) => map.static).map(({ map }) => [map.component, map])), null, 2)};\n`;
+
+// 부품별 클래스 표: 꾸미기(src/design/describe.js)가 읽는 것(부위의 class·variants)만 부품마다 한 파일로 낸다.
+// 생성 React 부품은 대응표 전체(partmap.js) 대신 제 부품의 표만 가져온다. 부품 하나만 쓰는 앱의 묶음에 다른 부품의 표가 딸려 오지 않는다
+for (const { file, map } of maps.filter(({ map }) => !map.static)) {
+  const classes = Object.fromEntries(Object.entries(map.parts)
+    .map(([name, p]) => [name, { ...(p.class ? { class: p.class } : {}), ...(p.variants ? { variants: p.variants } : {}) }])
+    .filter(([, p]) => Object.keys(p).length));
+  out[`src/design/classes/${map.headless}.js`] = `/* 생성물 — 고치지 않는다. 원천: ${file}. 다시 만들기: node scripts/gen/build.mjs */\n/** ${map.component} 의 부위 → 디자인 클래스·변형 클래스 @type {import("../describe.js").PartClasses} */\nexport const classes = ${JSON.stringify(classes, null, 1)};\n`;
+}
 
 const WEIGHTS = ['regular', 'bold'];
 const icons = {};
@@ -71,6 +81,12 @@ export function iconInner(name, weight) {
 
 for (const t of TEMPLATES) Object.assign(out, t.files(models));
 
+// 폴더째 만드는 곳에서 이번에 만들지 않은 파일은 지운다(대응표를 지우거나 이름을 바꾼 부품의 낡은 생성물)
+for (const dir of ['src/design/classes']) {
+  for (const f of await fs.readdir(path.join(root, dir)).catch(() => [])) {
+    if (!(`${dir}/${f}` in out)) await fs.rm(path.join(root, dir, f));
+  }
+}
 for (const [rel, text] of Object.entries(out)) {
   const file = path.join(root, rel);
   await fs.mkdir(path.dirname(file), { recursive: true });

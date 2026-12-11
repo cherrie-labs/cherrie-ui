@@ -1,13 +1,13 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/breadcrumb.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import * as React from "react";
-import { cx } from "./shared.js";
+import { cx, forwardPart } from "./shared.js";
 
 const h = React.createElement;
 
 /** Breadcrumb 자신(nav). 작성자가 aria-label 을 단다 */
-const BreadcrumbRoot = React.forwardRef(/**
+const BreadcrumbRoot = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function BreadcrumbRoot({ as, className, children, ...props }, ref) {
   const tag = as || "nav";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-breadcrumb", className) }, children);
@@ -15,9 +15,9 @@ const BreadcrumbRoot = React.forwardRef(/**
 BreadcrumbRoot.displayName = "Breadcrumb";
 
 /** 부위(ol) */
-const BreadcrumbList = React.forwardRef(/**
+const BreadcrumbList = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function BreadcrumbList({ as, className, children, ...props }, ref) {
   const tag = as || "ol";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-breadcrumb__list", className) }, children);
@@ -25,9 +25,9 @@ const BreadcrumbList = React.forwardRef(/**
 BreadcrumbList.displayName = "Breadcrumb.List";
 
 /** 부위(li) */
-const BreadcrumbItem = React.forwardRef(/**
+const BreadcrumbItem = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function BreadcrumbItem({ as, className, children, ...props }, ref) {
   const tag = as || "li";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-breadcrumb__item", className) }, children);
@@ -35,9 +35,9 @@ const BreadcrumbItem = React.forwardRef(/**
 BreadcrumbItem.displayName = "Breadcrumb.Item";
 
 /** 부위(a) */
-const BreadcrumbLink = React.forwardRef(/**
+const BreadcrumbLink = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function BreadcrumbLink({ as, className, children, ...props }, ref) {
   const tag = as || "a";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-breadcrumb__link", className) }, children);
@@ -45,9 +45,9 @@ const BreadcrumbLink = React.forwardRef(/**
 BreadcrumbLink.displayName = "Breadcrumb.Link";
 
 /** 부위(span) */
-const BreadcrumbSeparator = React.forwardRef(/**
+const BreadcrumbSeparator = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function BreadcrumbSeparator({ as, className, children, ...props }, ref) {
   const tag = as || "span";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...{ "aria-hidden": "true" }, ...props, ref, className: cx("cherrie-breadcrumb__sep", className) }, children);
@@ -55,9 +55,9 @@ const BreadcrumbSeparator = React.forwardRef(/**
 BreadcrumbSeparator.displayName = "Breadcrumb.Separator";
 
 /** 부위(span) */
-const BreadcrumbCurrent = React.forwardRef(/**
+const BreadcrumbCurrent = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function BreadcrumbCurrent({ as, className, children, ...props }, ref) {
   const tag = as || "span";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...{ "aria-current": "page" }, ...props, ref, className: cx("cherrie-breadcrumb__current", className) }, children);
@@ -65,9 +65,9 @@ const BreadcrumbCurrent = React.forwardRef(/**
 BreadcrumbCurrent.displayName = "Breadcrumb.Current";
 
 /** 부위(button) */
-const BreadcrumbMore = React.forwardRef(/**
+const BreadcrumbMore = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function BreadcrumbMore({ as, className, children, ...props }, ref) {
   const tag = as || "button";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-breadcrumb__more", className) }, children);

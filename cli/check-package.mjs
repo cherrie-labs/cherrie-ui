@@ -7,7 +7,7 @@ import path from "node:path";
 import { PACKAGE_ROOT } from "./paths.mjs";
 
 // 다른 작업이 빌드로 채우는 산출물. strict 가 아니면 없어도 된다.
-// 지금은 없다: cherrie/headless·cherrie/react 는 빌드 없이 src/ 의 ESM 과 d.ts 를 그대로 싣는다(docs/maintaining.md 「npm 패키지와 CLI」)
+// 지금은 없다: cherrie/headless·cherrie/react 가 가리키는 dist/headless·dist/react·dist/design 은 scripts/build_packages.mjs 가 만들어 커밋한다(docs/maintaining.md 「npm 패키지와 CLI」)
 export const PENDING = [];
 
 const pkg = JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT, "package.json"), "utf8"));
@@ -30,6 +30,7 @@ export function check({ strict }) {
   };
   for (const t of targets(pkg.exports)) consider(t.replace(/^\.\//, ""), "exports");
   for (const t of targets(pkg.bin)) consider(t, "bin");
+  if (pkg.types) consider(pkg.types.replace(/^\.\//, ""), "types");
   for (const f of pkg.files) {
     if (f.includes("*")) continue;
     consider(f, "files");

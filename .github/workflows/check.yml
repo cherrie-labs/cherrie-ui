@@ -108,7 +108,7 @@ jobs:
         run: node --test cli/test/*.test.mjs
       - name: 패키지 꼴
         run: |
-          node cli/check-package.mjs
+          node cli/check-package.mjs --strict
           npm pack --dry-run
       # 패키지 타입 해석(attw·publint), checkJs 허용 목록, 손 d.ts ↔ 구현 대조, 공개 타입 any, 소비자 시험(TS 판 × 해석 × React 판, vue-tsc).
       # PR 이면 예외 목록 넷이 base 보다 늘지 않았는지도 본다
@@ -210,6 +210,8 @@ jobs:
           # tsc 는 첫 조각에서만 돈다(모든 조각에서 돌 필요가 없다)
           if [ "$SHARD" = 1 ]; then
             tools/react/node_modules/.bin/tsc -p tools/react/tsconfig.json || { echo "::error::tsc 실패"; status=1; }
+            # 꾸러미 실행 시험: npm pack 결과를 깨끗한 폴더에 풀어 node · React 18·19 로 돌리고, Dialog 하나만 가져온 앱의 묶음 크기를 본다
+            node tools/react/test-package.mjs || { echo "::error::test-package 실패"; status=1; }
           fi
           node tools/react/test-react.mjs --shard "$SHARD/3" || { echo "::error::test-react $SHARD/3 실패"; status=1; }
           exit $status

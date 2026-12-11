@@ -645,7 +645,7 @@ export const calendar = {
   controls: {
     value: {
       type: "string",
-      get: s => calValue(s.cal),
+      get: (/** @type {CalState} */ s) => calValue(s.cal),
       set: v => ({ type: "set", value: v }),
       normalize: v => (v == null ? "" : String(v))
     }
@@ -774,8 +774,8 @@ function createCalendar(init) {
       getRange: () => ({ start: get().cal.start, end: get().cal.end }),
       setValue: iso => send({ type: "set-single", value: iso || "" }),
       setRange: (a, b) => send({ type: "set-range", start: a || "", end: b || "" }),
-      setMarks: (map, opts) => send({ type: "patch", patch: { marks: map || {}, ...(opts && opts.label !== undefined ? { markLabel: opts.label || "" } : {}) } }),
-      mark: (map, opts) => send({ type: "patch", patch: { marks: map || {}, ...(opts && opts.label !== undefined ? { markLabel: opts.label || "" } : {}) } }),
+      setMarks: (map, /** @type {{ label?: string } | undefined} */ opts) => send({ type: "patch", patch: { marks: map || {}, ...(opts && opts.label !== undefined ? { markLabel: opts.label || "" } : {}) } }),
+      mark: (map, /** @type {{ label?: string } | undefined} */ opts) => send({ type: "patch", patch: { marks: map || {}, ...(opts && opts.label !== undefined ? { markLabel: opts.label || "" } : {}) } }),
       setView: (y, m) => send({ type: "view", y, m }),
       setOptions: patch => send({ type: "patch", patch: patch || {} }),
       reset: () => send({ type: "reset" }),

@@ -70,7 +70,9 @@ export function compareDecl() {
       const g = gen.get(name);
       if (!g) { rows.push({ file: pair.dts, name, verdict: "생성 없음" }); continue; }
       const text = checker.typeToString(g, undefined, ts.TypeFormatFlags.NoTruncation);
-      const anyN = (g.flags & ts.TypeFlags.Any) ? 1 : (text.match(/\bany\b/g) ?? []).length;
+      // d.ts 쪽에도 똑같이 있는 any(React 타입의 기본 인자, 예: ReactElement<any>)는 JSDoc 이 모자란 것이 아니라서 뺀다
+      const handN = (checker.typeToString(h, undefined, ts.TypeFormatFlags.NoTruncation).match(/\bany\b/g) ?? []).length;
+      const anyN = (g.flags & ts.TypeFlags.Any) ? 1 : Math.max(0, (text.match(/\bany\b/g) ?? []).length - handN);
       const same = checker.isTypeAssignableTo(g, h) && checker.isTypeAssignableTo(h, g);
       rows.push({ file: pair.dts, name, verdict: anyN ? "생성 any" : same ? "같음" : "다름", anyN });
     }
