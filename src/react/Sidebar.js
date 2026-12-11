@@ -146,3 +146,5 @@ export const Sidebar = Object.assign(/**
   useApi: H.useApi,
   Headless: H
 });
+// 이름 붙은 내보내기: 서버 구성요소 파일은 점 표기(<Sidebar.Root>) 대신 이 이름을 가져다 쓴다
+export { SidebarRoot, SidebarBrand, SidebarGroup, SidebarGroupLabel, SidebarList, SidebarItem, SidebarTrigger, SidebarSub, SidebarSubItem, SidebarLabel, SidebarCount, SidebarChevron };

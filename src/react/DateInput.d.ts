@@ -14,3 +14,13 @@ export declare const DateInput: ((props: ProviderProps<SpecApi<DateInputSpec>, S
   useApi(): SpecApi<DateInputSpec> | null;
   Headless: HeadlessOf<DateInputSpec>;
 };
+/** `<DateInput.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DateInputRoot: (typeof DateInput)["Root"];
+/** `<DateInput.Label>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DateInputLabel: (typeof DateInput)["Label"];
+/** `<DateInput.InputGroup>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DateInputInputGroup: (typeof DateInput)["InputGroup"];
+/** `<DateInput.Input>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DateInputInput: (typeof DateInput)["Input"];
+/** `<DateInput.Description>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DateInputDescription: (typeof DateInput)["Description"];

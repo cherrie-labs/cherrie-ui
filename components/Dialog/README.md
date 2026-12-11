@@ -58,7 +58,7 @@
 ## 소비자가 주는 것
 
 - 제목, 본문, 단추 글자. 위험한 동작의 확인 단추는 동작 이름을 반복하고 `cherrie-btn--danger`를 쓴다. 대화상자에는 `role="alertdialog"`를 단다.
-- 위험 동작은 대화상자에 `role="alertdialog"`를 달고 취소 단추에 `data-cherrie-part="cancel"`을 단다. 처음 포커스가 그 단추로 간다. 취소 단추의 자리나 `data-cherrie-close` 여부는 보지 않는다. 표시가 없으면 어떤 단추에도 포커스를 주지 않고 대화상자 자체로 보낸다(위험 단추에 Enter가 먼저 닿지 않게). 확인 단추의 `cherrie-btn--danger`는 색만 정하고 동작에는 영향이 없다.
+- 위험 동작은 대화상자에 `role="alertdialog"`를 달고 취소 단추에 `data-cherrie-part="cancel"`을 단다. 처음 포커스가 그 단추로 간다. 취소 단추의 자리나 `data-cherrie-close` 여부는 보지 않는다. 취소 단추는 누르면 대화상자를 닫는다(`data-cherrie-close`를 함께 달지 않아도 닫는다). React에서는 `<Dialog alert>`가 뿌리에 `role="alertdialog"`를 달고 `<Dialog.Cancel>`이 취소 단추다. 표시가 없으면 어떤 단추에도 포커스를 주지 않고 대화상자 자체로 보낸다(위험 단추에 Enter가 먼저 닿지 않게). 확인 단추의 `cherrie-btn--danger`는 색만 정하고 동작에는 영향이 없다.
 - 입력 중인 내용이 있으면 막 클릭으로 닫히지 않게 제품이 막는다.
 
 ## 해야 할 것

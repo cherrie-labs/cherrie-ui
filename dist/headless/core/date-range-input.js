@@ -97,7 +97,7 @@ export function createDateRangeInput(init) {
     return next;
   }
   function presetRange(s, key) {
-    const r = PRESETS[key].at(U.parseISO(s.today), s.weekStart);
+    const r = PRESETS[key].at(U.parseISO(s.today) || U.parseISO(U.NO_TODAY), s.weekStart);
     const a = U.clampISO(U.toISO(r[0]), s.min, s.max), b = U.clampISO(U.toISO(r[1]), s.min, s.max);
     if (a > b) return null;
     if (s.min && U.toISO(r[1]) < s.min || s.max && U.toISO(r[0]) > s.max) return null;

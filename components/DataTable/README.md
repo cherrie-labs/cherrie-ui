@@ -57,6 +57,81 @@
 - 상세를 따라 바꾸기: 열린 행을 `Cherrie.datatable.setCurrent(el, key)`로 표시하면 그 행에 `aria-current="true"`가 붙는다. 표시가 있는 동안 ↑↓로 초점을 옮기면 옮겨 간 행으로 `cherrie-datatable:open`이 다시 난다. 상세를 닫으면 `setCurrent(el, null)`로 지운다. 모달 서랍처럼 닫힌 뒤 다시 뜨면 안 되는 상세는 서랍이 열린 동안만 표시하고 닫을 때 지운다. 표시된 행은 고른 행과 같은 옅은 바탕(`--cherrie-accent-soft`)에 첫 칸 왼쪽 2px 막대(`--cherrie-accent`)가 붙는다. 쌓기 모드에서는 행 왼쪽에 같은 막대가 붙는다.
 - 화면 낭독: `aria-live` 영역이 「이메일 오름차순 정렬」「37건 중 3개 선택됨」「검색 결과 4건」을 읽는다.
 
+## React에서 행 그리기
+
+`@cherrie-labs/ui/react`의 `DataTable`은 행을 옮기지 않는다. 정렬·검색·거르기·쪽 넘김의 결과를 `onView`로 알리고, 앱이 그 `keys` 차례로 행을 그린다. `keys` 차례로 그리지 않으면 머리를 누르거나 검색해도 화면이 바뀌지 않는다.
+
+1. 붙은 뒤 `apiRef`의 `setRows`로 행 자료를 준다. 행마다 `key`와, 열 이름(`data-col`)마다 칸의 글자를 준다. 정렬값이 글자와 다르면 `{ text, value }`로 준다. 자료가 바뀌면 다시 부른다.
+2. `onView`가 주는 `keys`를 상태에 담는다. `keys`는 거르고 찾고 정렬한 뒤 지금 쪽에 보일 행의 `key`다. `ready`가 `false`인 첫 알림은 행 자료를 받기 전이라 건너뛴다.
+3. `keys` 차례로 `<DataTable.Row data-key>`를 그린다.
+
+<!-- doc-example: datatable-view -->
+```jsx
+"use client";
+import * as React from "react";
+import { DataTable } from "@cherrie-labs/ui/react";
+
+const people = [
+  { key: "u1", name: "김하늘", tasks: 12 },
+  { key: "u2", name: "박바다", tasks: 3 },
+  { key: "u3", name: "이구름", tasks: 7 },
+];
+
+export function PeopleTable() {
+  const api = React.useRef(null);
+  const [keys, setKeys] = React.useState(() => people.map((p) => p.key));
+
+  React.useEffect(() => {
+    api.current?.setRows(people.map((p) => ({ key: p.key, cells: { name: p.name, tasks: String(p.tasks) } })));
+  }, []);
+
+  return (
+    <DataTable apiRef={api} onView={(view) => { if (view.ready) setKeys(view.keys); }}>
+      <DataTable.Root>
+        <DataTable.Header>
+          <DataTable.Toolbar>
+            <DataTable.SearchBox>
+              <DataTable.Search aria-label="팀원 검색" />
+            </DataTable.SearchBox>
+          </DataTable.Toolbar>
+        </DataTable.Header>
+        <DataTable.Wrap>
+          <DataTable.Table>
+            <caption className="cherrie-sr-only">팀원</caption>
+            <thead>
+              <tr>
+                <DataTable.ColumnHeader data-col="name" data-type="text">
+                  <DataTable.SortButton>이름</DataTable.SortButton>
+                </DataTable.ColumnHeader>
+                <DataTable.ColumnHeader data-col="tasks" data-type="number">
+                  <DataTable.SortButton>작업</DataTable.SortButton>
+                </DataTable.ColumnHeader>
+              </tr>
+            </thead>
+            <DataTable.Body>
+              {keys.map((key) => {
+                const p = people.find((x) => x.key === key);
+                return p && (
+                  <DataTable.Row key={key} data-key={key}>
+                    <td data-col="name">{p.name}</td>
+                    <td data-col="tasks">{p.tasks}</td>
+                  </DataTable.Row>
+                );
+              })}
+            </DataTable.Body>
+          </DataTable.Table>
+        </DataTable.Wrap>
+        <DataTable.Live />
+      </DataTable.Root>
+    </DataTable>
+  );
+}
+```
+
+- 정렬 머리에 `aria-sort`를 적지 않는다. `<DataTable.SortButton>`이 든 머리가 정렬 머리이고, `aria-sort`는 부품이 정렬에 맞춰 단다. `aria-sort="none"`을 직접 적으면 정렬해도 그 값이 남는다. 처음부터 정렬해 두려면 공급자에 `defaultSort="name"`(내림차순은 `"-name"`)을 준다.
+- 쪽 넘김 단추, 범위 글자(「1–20 / 37」), 빈 행, 불러오는 중 행도 `onView`의 `page`·`pages`·`from`·`to`·`total`·`loading`으로 앱이 그린다.
+- 서버 모드(`mode="server"`)는 `onSort`·`onSearch`·`onPage`·`onFilter`로 요청을 받고, 받아 온 행을 `setRows(rows, { total, id })`로 넣는다. `id`에는 요청 사건의 `detail.id`를 돌려준다. 늦게 온 옛 응답을 버린다.
+
 ## 움직임
 
 - 선택이 생기면 도구 막대와 일괄 동작 막대가 글자 바꿈처럼 바뀐다: `duration-quick`, `distance-micro`, `blur-small`, `ease-in-out`.

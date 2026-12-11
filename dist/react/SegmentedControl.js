@@ -28,3 +28,4 @@ SegmentedControlInput.displayName = "SegmentedControl.Input";
 export const SegmentedControl = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "SegmentedControl", Root: SegmentedControlRoot, Item: SegmentedControlItem, Input: SegmentedControlInput, useApi: H.useApi, Headless: H });
+export { SegmentedControlRoot, SegmentedControlItem, SegmentedControlInput };

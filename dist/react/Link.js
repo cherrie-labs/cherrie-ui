@@ -14,3 +14,4 @@ const LinkExternalMark = forwardPart(function LinkExternalMark2({ as, className,
 });
 LinkExternalMark.displayName = "Link.ExternalMark";
 export const Link = Object.assign(LinkRoot, { ExternalMark: LinkExternalMark });
+export { LinkExternalMark };

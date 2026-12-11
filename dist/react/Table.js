@@ -102,3 +102,4 @@ const TableGroupName = forwardPart(function TableGroupName2({ as, className, chi
 });
 TableGroupName.displayName = "Table.GroupName";
 export const Table = Object.assign(TableRoot, { Wrap: TableWrap, Head: TableHead, Body: TableBody, Row: TableRow, HeaderCell: TableHeaderCell, Cell: TableCell, Sort: TableSort, Expand: TableExpand, Primary: TablePrimary, Sub: TableSub, Truncate: TableTruncate, SortUp: TableSortUp, SortDown: TableSortDown, Detail: TableDetail, Empty: TableEmpty, Loading: TableLoading, Group: TableGroup, GroupName: TableGroupName });
+export { TableWrap, TableHead, TableBody, TableRow, TableHeaderCell, TableCell, TableSort, TableExpand, TablePrimary, TableSub, TableTruncate, TableSortUp, TableSortDown, TableDetail, TableEmpty, TableLoading, TableGroup, TableGroupName };

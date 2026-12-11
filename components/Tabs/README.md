@@ -32,6 +32,38 @@
 - 표시줄(`cherrie-tabs__indicator`)은 스크립트가 목록 맨 앞에 만든다. 표시줄이 생기면 탭의 `::after` 밑줄은 숨는다.
 - 밑줄 탭의 첫 탭은 앞 여백이 0이다. 첫 글자와 밑줄이 탭 줄 위의 제목·아래 본문과 같은 x에서 시작한다. 밑줄은 글자 양쪽으로 탭 여백 − 4px(다른 탭은 4px, 첫 탭 앞쪽은 0) 나온다. 분할 단추(`--segmented`)는 상자라 그대로다. 쪽 검사 「절 안 시작선」이 첫 탭 글자 x를 잰다.
 
+### React에서 탭과 패널 잇기
+
+`@cherrie-labs/ui/react`의 `Tabs`는 탭과 패널에 `id`·`aria-controls`·`aria-labelledby`를 주지 않아도 된다. 탭과 패널에 같은 `value`를 주면 그 둘이 짝이고, `value`가 없으면 같은 순번끼리 짝이다. 짝지은 탭과 패널의 `id`·`aria-controls`·`aria-labelledby`는 부품이 지어 단다. 서버에서 그린 HTML과 브라우저에서 다시 그린 것이 같은 `id`를 갖는다.
+
+<!-- doc-example: tabs-value -->
+```jsx
+"use client";
+import * as React from "react";
+import { Tabs } from "@cherrie-labs/ui/react";
+
+export function ProjectTabs() {
+  const [tab, setTab] = React.useState("overview");
+  return (
+    <Tabs value={tab} onValueChange={setTab}>
+      <Tabs.Root>
+        <Tabs.List aria-label="프로젝트 보기">
+          <Tabs.Tab value="overview">개요</Tabs.Tab>
+          <Tabs.Tab value="tasks">작업</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="overview">개요 내용</Tabs.Panel>
+        <Tabs.Panel value="tasks">작업 내용</Tabs.Panel>
+      </Tabs.Root>
+    </Tabs>
+  );
+}
+```
+
+- 공급자 `<Tabs>`의 `value`·`defaultValue`·`onValueChange`는 탭의 `value`로 탭을 부른다. 탭에 `value`가 없으면 탭의 `id`로 부른다. `id`도 주지 않았으면 부품이 지은 `id`가 오므로, 고른 탭을 앱이 쥐려면 `value`를 준다.
+- 처음 고를 탭만 정하면 `<Tabs defaultValue="tasks">`로 충분하다. `value`도 `defaultValue`도 없으면 첫 탭이 골라진다.
+- 손으로 준 `id`와 `aria-controls`가 있으면 그것이 먼저다(패널 하나를 여러 탭이 나눠 쓸 때는 `aria-controls`로 잇는다).
+- 바닐라 마크업도 같은 규칙이다. `id`와 `aria-controls`를 빼면 탭과 패널의 `data-value`가 같은 것끼리, 없으면 같은 순번끼리 짝짓고 스크립트가 `id`를 지어 단다.
+
 ## 행동
 
 - `data-cherrie="tabs"`를 단 요소에 붙는다. 탭을 누르면 `aria-selected`, `tabindex`(선택된 것만 0), 패널의 `hidden`을 스크립트가 갱신한다. 패널은 탭의 `aria-controls`가 가리키는 id로 찾으므로 탭 뿌리 밖에 두어도 된다. 분할 단추처럼 패널 하나를 나눠 쓰면 패널의 `aria-labelledby`만 바뀐다.

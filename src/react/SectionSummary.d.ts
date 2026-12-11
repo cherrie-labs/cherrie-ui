@@ -8,3 +8,11 @@ export declare const SectionSummary: StaticPart<"nav", {  }> & {
   Count: StaticPart<"span", {  }>;
   Label: StaticPart<"span", {  }>;
 };
+/** `<SectionSummary.List>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SectionSummaryList: (typeof SectionSummary)["List"];
+/** `<SectionSummary.Item>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SectionSummaryItem: (typeof SectionSummary)["Item"];
+/** `<SectionSummary.Count>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SectionSummaryCount: (typeof SectionSummary)["Count"];
+/** `<SectionSummary.Label>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SectionSummaryLabel: (typeof SectionSummary)["Label"];

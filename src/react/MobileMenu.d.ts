@@ -22,3 +22,29 @@ export declare const MobileMenu: ((props: ProviderProps<SpecApi<MobileMenuSpec>,
   useApi(): SpecApi<MobileMenuSpec> | null;
   Headless: HeadlessOf<MobileMenuSpec>;
 };
+/** `<MobileMenu.Trigger>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MobileMenuTrigger: (typeof MobileMenu)["Trigger"];
+/** `<MobileMenu.Overlay>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MobileMenuOverlay: (typeof MobileMenu)["Overlay"];
+/** `<MobileMenu.Content>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MobileMenuContent: (typeof MobileMenu)["Content"];
+/** `<MobileMenu.Header>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MobileMenuHeader: (typeof MobileMenu)["Header"];
+/** `<MobileMenu.Title>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MobileMenuTitle: (typeof MobileMenu)["Title"];
+/** `<MobileMenu.CloseIcon>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MobileMenuCloseIcon: (typeof MobileMenu)["CloseIcon"];
+/** `<MobileMenu.Body>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MobileMenuBody: (typeof MobileMenu)["Body"];
+/** `<MobileMenu.GroupLabel>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MobileMenuGroupLabel: (typeof MobileMenu)["GroupLabel"];
+/** `<MobileMenu.List>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MobileMenuList: (typeof MobileMenu)["List"];
+/** `<MobileMenu.Link>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MobileMenuLink: (typeof MobileMenu)["Link"];
+/** `<MobileMenu.Footer>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MobileMenuFooter: (typeof MobileMenu)["Footer"];
+/** `<MobileMenu.Cancel>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MobileMenuCancel: (typeof MobileMenu)["Cancel"];
+/** `<MobileMenu.Close>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MobileMenuClose: (typeof MobileMenu)["Close"];

@@ -65,9 +65,11 @@ python3 scripts/brand.py "#e8590c"      # brand-50~900 생성 + tokens.css 다�
    import "@cherrie-labs/ui/css";
    ```
 
-3. 부품을 가져다 쓴다. 부품마다의 부위와 prop은 그 부품 짝 문서의 「React로 쓰기」에 있다.
+3. 부품을 가져다 쓴다. 부품마다의 부위와 prop은 그 부품 짝 문서의 「React로 쓰기」에 있다. 서버 구성요소를 쓰는 프레임워크(Next.js App Router)에서는 아래처럼 파일 첫 줄에 `"use client"`를 적는다.
 
+   <!-- doc-example: using-dialog -->
    ```jsx
+   "use client";
    import { Button, Dialog } from "@cherrie-labs/ui/react";
 
    export function DeleteProject({ onDelete }) {
@@ -92,6 +94,7 @@ python3 scripts/brand.py "#e8590c"      # brand-50~900 생성 + tokens.css 다�
    }
    ```
 
+- `"use client"`가 없는 서버 구성요소 파일에서는 `Dialog.Trigger` 같은 점 표기가 `undefined`가 되어 빌드가 「Element type is invalid」로 실패한다. 서버 구성요소 파일에서 바로 쓰려면 부위를 이름 붙은 내보내기로 가져온다(`import { Dialog, DialogTrigger } from "@cherrie-labs/ui/react"` 뒤 `<DialogTrigger>`). 예는 헤드리스 층 쪽(`docs/headless.md`) 「서버 구성요소에서 쓰기」에 있다.
 - `@cherrie-labs/ui/react`의 부품은 스스로 행동을 붙인다. 바닐라 스크립트(`@cherrie-labs/ui/js`)를 함께 부르지 않는다.
 - 부품이 쓰는 아이콘(닫기 X, 갈매기표 등)은 묶음에 들어 있다. 제품이 고르는 다른 아이콘은 `addIcons`로 그림을 등록한 뒤 `icon("<이름>")`으로 그린다.
 - 제어 값(`open`·`onOpenChange`), 사건(`onSelect`), 명령형 API(`apiRef`), 서버 그리기는 문서 사이트 헤드리스 층 쪽(`docs/headless.md`)에 있다.

@@ -14,3 +14,4 @@ const GridItem = forwardPart(function GridItem2({ as, className, children, colum
 });
 GridItem.displayName = "Grid.Item";
 export const Grid = Object.assign(GridRoot, { Item: GridItem });
+export { GridItem };

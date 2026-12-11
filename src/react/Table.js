@@ -218,3 +218,5 @@ export const Table = Object.assign(TableRoot, {
   Group: TableGroup,
   GroupName: TableGroupName
 });
+// 이름 붙은 내보내기: 서버 구성요소 파일은 점 표기(<Table.Wrap>) 대신 이 이름을 가져다 쓴다
+export { TableWrap, TableHead, TableBody, TableRow, TableHeaderCell, TableCell, TableSort, TableExpand, TablePrimary, TableSub, TableTruncate, TableSortUp, TableSortDown, TableDetail, TableEmpty, TableLoading, TableGroup, TableGroupName };

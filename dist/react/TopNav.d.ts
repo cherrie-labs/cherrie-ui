@@ -17,3 +17,17 @@ export declare const TopNav: ((props: ProviderProps<SpecApi<TopNavSpec>, SpecEve
   useApi(): SpecApi<TopNavSpec> | null;
   Headless: HeadlessOf<TopNavSpec>;
 };
+/** `<TopNav.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TopNavRoot: (typeof TopNav)["Root"];
+/** `<TopNav.Scroller>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TopNavScroller: (typeof TopNav)["Scroller"];
+/** `<TopNav.Inner>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TopNavInner: (typeof TopNav)["Inner"];
+/** `<TopNav.Brand>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TopNavBrand: (typeof TopNav)["Brand"];
+/** `<TopNav.Links>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TopNavLinks: (typeof TopNav)["Links"];
+/** `<TopNav.Link>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TopNavLink: (typeof TopNav)["Link"];
+/** `<TopNav.Actions>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TopNavActions: (typeof TopNav)["Actions"];

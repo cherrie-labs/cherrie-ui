@@ -48,14 +48,18 @@ export function today(o = {}) {
   return make(n.getFullYear(), n.getMonth(), n.getDate());
 }
 /**
- * 첫 그림의 오늘. today·now 를 받았으면 today() 와 같고, 없으면 기기 시계의 UTC 날짜다.
- * 서버와 브라우저의 시간대가 달라도 같은 순간이면 같은 날이 나와 수화가 어긋나지 않는다. 붙은 뒤($mount)에 today() 로 바꾼다
+ * 오늘을 아직 모를 때 상태가 쥐는 자리 날. 화면에 오늘로 나오지 않는다(오늘 표시는 붙은 뒤에 달고, 이 날로 정한 달은 달력이 감춘다)
+ */
+export const NO_TODAY = "2000-01-01";
+/**
+ * 첫 그림의 오늘. today·now 를 받았으면 today() 와 같고, 없으면 null 이다(아직 모른다).
+ * 그리는 중에는 기기 시계를 읽지 않는다: 서버와 브라우저의 첫 그림이 같고(수화가 어긋나지 않는다),
+ * 그리는 중의 시계 읽기를 막는 정적 생성(Next.js cacheComponents)도 지난다. 붙은 뒤($mount)에 today() 로 정한다
  * @param {{ today?: unknown, now?: unknown }} [o]
+ * @returns {Date | null}
  */
 export function firstToday(o = {}) {
-  if (parseISO(o.today) || toDateValue(o.now)) return today(o);
-  const n = new Date();
-  return make(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());
+  return parseISO(o.today) || toDateValue(o.now) ? today(o) : null;
 }
 /** @param {Date} d @param {number} n */
 export function addDays(d, n) { return make(d.getFullYear(), d.getMonth(), d.getDate() + n); }

@@ -29,3 +29,4 @@ const AlertActions = forwardPart(function AlertActions2({ as, className, childre
 });
 AlertActions.displayName = "Alert.Actions";
 export const Alert = Object.assign(AlertRoot, { Body: AlertBody, Title: AlertTitle, Text: AlertText, Actions: AlertActions });
+export { AlertBody, AlertTitle, AlertText, AlertActions };

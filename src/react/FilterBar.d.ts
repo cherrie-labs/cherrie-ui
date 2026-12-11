@@ -17,3 +17,19 @@ export declare const FilterBar: ((props: ProviderProps<SpecApi<FilterBarSpec>, S
   useApi(): SpecApi<FilterBarSpec> | null;
   Headless: HeadlessOf<FilterBarSpec>;
 };
+/** `<FilterBar.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const FilterBarRoot: (typeof FilterBar)["Root"];
+/** `<FilterBar.Search>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const FilterBarSearch: (typeof FilterBar)["Search"];
+/** `<FilterBar.Group>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const FilterBarGroup: (typeof FilterBar)["Group"];
+/** `<FilterBar.Label>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const FilterBarLabel: (typeof FilterBar)["Label"];
+/** `<FilterBar.Separator>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const FilterBarSeparator: (typeof FilterBar)["Separator"];
+/** `<FilterBar.Actions>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const FilterBarActions: (typeof FilterBar)["Actions"];
+/** `<FilterBar.ActionLabel>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const FilterBarActionLabel: (typeof FilterBar)["ActionLabel"];
+/** `<FilterBar.Reset>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const FilterBarReset: (typeof FilterBar)["Reset"];

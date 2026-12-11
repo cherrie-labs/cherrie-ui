@@ -15,3 +15,15 @@ export declare const OverflowList: ((props: ProviderProps<SpecApi<OverflowListSp
   useApi(): SpecApi<OverflowListSpec> | null;
   Headless: HeadlessOf<OverflowListSpec>;
 };
+/** `<OverflowList.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const OverflowListRoot: (typeof OverflowList)["Root"];
+/** `<OverflowList.Track>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const OverflowListTrack: (typeof OverflowList)["Track"];
+/** `<OverflowList.Item>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const OverflowListItem: (typeof OverflowList)["Item"];
+/** `<OverflowList.More>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const OverflowListMore: (typeof OverflowList)["More"];
+/** `<OverflowList.Panel>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const OverflowListPanel: (typeof OverflowList)["Panel"];
+/** `<OverflowList.PanelList>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const OverflowListPanelList: (typeof OverflowList)["PanelList"];

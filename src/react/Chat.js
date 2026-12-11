@@ -244,3 +244,5 @@ export const Chat = Object.assign(/**
   useApi: H.useApi,
   Headless: H
 });
+// 이름 붙은 내보내기: 서버 구성요소 파일은 점 표기(<Chat.Root>) 대신 이 이름을 가져다 쓴다
+export { ChatRoot, ChatDay, ChatNote, ChatIntro, ChatSuggestions, ChatMessage, ChatAvatar, ChatHead, ChatAuthor, ChatTime, ChatText, ChatTyping, ChatCaret, ChatCites, ChatCite, ChatFoot, ChatActions, ChatCopy, ChatStatus, ChatRetry };

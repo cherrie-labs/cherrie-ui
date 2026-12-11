@@ -7,3 +7,7 @@ export declare const Badge: StaticPart<"span", { tone?: "success" | "warning" | 
   Dot: StaticPart<"span", {  }>;
   Text: StaticPart<"span", {  }>;
 };
+/** `<Badge.Dot>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const BadgeDot: (typeof Badge)["Dot"];
+/** `<Badge.Text>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const BadgeText: (typeof Badge)["Text"];

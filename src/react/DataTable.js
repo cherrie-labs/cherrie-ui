@@ -339,3 +339,5 @@ export const DataTable = Object.assign(/**
   useApi: H.useApi,
   Headless: H
 });
+// 이름 붙은 내보내기: 서버 구성요소 파일은 점 표기(<DataTable.Root>) 대신 이 이름을 가져다 쓴다
+export { DataTableRoot, DataTableHeader, DataTableToolbar, DataTableSearchBox, DataTableSearch, DataTableFilters, DataTableFilter, DataTableTools, DataTableBulk, DataTableCountBox, DataTableCount, DataTableBulkActions, DataTableAction, DataTableClear, DataTableWrap, DataTableTable, DataTableColumnHeader, DataTableSortButton, DataTableSelectAll, DataTableBody, DataTableRow, DataTableRowSelect, DataTableExpand, DataTableClearSearch, DataTableFoot, DataTableRange, DataTableFootEnd, DataTableSizeLabel, DataTablePageSize, DataTablePage, DataTableLive };

@@ -9,3 +9,13 @@ export declare const Heading: StaticPart<"h2", { size?: "1" | 1 | "2" | 2 | "3" 
   Row: StaticPart<"div", {  }>;
   Actions: StaticPart<"div", {  }>;
 };
+/** `<Heading.Eyebrow>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const HeadingEyebrow: (typeof Heading)["Eyebrow"];
+/** `<Heading.Description>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const HeadingDescription: (typeof Heading)["Description"];
+/** `<Heading.Group>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const HeadingGroup: (typeof Heading)["Group"];
+/** `<Heading.Row>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const HeadingRow: (typeof Heading)["Row"];
+/** `<Heading.Actions>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const HeadingActions: (typeof Heading)["Actions"];

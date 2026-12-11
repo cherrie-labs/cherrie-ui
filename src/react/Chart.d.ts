@@ -21,3 +21,27 @@ export declare const Chart: ((props: ProviderProps<SpecApi<ChartSpec>, SpecEvent
   useApi(): SpecApi<ChartSpec> | null;
   Headless: HeadlessOf<ChartSpec>;
 };
+/** `<Chart.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ChartRoot: (typeof Chart)["Root"];
+/** `<Chart.Head>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ChartHead: (typeof Chart)["Head"];
+/** `<Chart.Titles>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ChartTitles: (typeof Chart)["Titles"];
+/** `<Chart.Title>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ChartTitle: (typeof Chart)["Title"];
+/** `<Chart.Subtitle>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ChartSubtitle: (typeof Chart)["Subtitle"];
+/** `<Chart.Legend>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ChartLegend: (typeof Chart)["Legend"];
+/** `<Chart.LegendItem>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ChartLegendItem: (typeof Chart)["LegendItem"];
+/** `<Chart.Key>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ChartKey: (typeof Chart)["Key"];
+/** `<Chart.LegendLabel>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ChartLegendLabel: (typeof Chart)["LegendLabel"];
+/** `<Chart.Plot>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ChartPlot: (typeof Chart)["Plot"];
+/** `<Chart.Tip>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ChartTip: (typeof Chart)["Tip"];
+/** `<Chart.Table>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ChartTable: (typeof Chart)["Table"];

@@ -29,7 +29,9 @@ Cherrie는 헤드리스 층과 디자인 층 두 겹으로 된 웹 디자인 시
 npm i @cherrie-labs/ui
 ```
 
+<!-- doc-example: readme-dialog -->
 ```jsx
+"use client";
 import "@cherrie-labs/ui/css";
 import { Button, Dialog } from "@cherrie-labs/ui/react";
 
@@ -50,6 +52,8 @@ import { Button, Dialog } from "@cherrie-labs/ui/react";
 ```
 
 React 18 이상이 있어야 한다. 부품마다의 부위와 prop은 문서 사이트 부품 쪽의 「React로 쓰기」에 있다.
+
+서버 구성요소를 쓰는 프레임워크(Next.js App Router)에서는 점 표기(`Dialog.Trigger`)를 쓰는 파일 첫 줄에 `"use client"`를 적는다. 적지 않으면 서버 구성요소 파일에서 `Dialog.Trigger`가 `undefined`가 되어 빌드가 「Element type is invalid」로 실패한다. 서버 구성요소 파일에서 바로 쓰려면 이름 붙은 내보내기(`DialogTrigger`)를 가져온다. 두 꼴의 예는 [`docs/headless.md`](docs/headless.md) 「서버 구성요소에서 쓰기」에 있다.
 
 ### ② npm + 헤드리스
 

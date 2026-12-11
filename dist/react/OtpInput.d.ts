@@ -16,3 +16,15 @@ export declare const OtpInput: ((props: ProviderProps<SpecApi<OtpInputSpec>, Spe
   useApi(): SpecApi<OtpInputSpec> | null;
   Headless: HeadlessOf<OtpInputSpec>;
 };
+/** `<OtpInput.Field>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const OtpInputField: (typeof OtpInput)["Field"];
+/** `<OtpInput.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const OtpInputRoot: (typeof OtpInput)["Root"];
+/** `<OtpInput.ResendRow>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const OtpInputResendRow: (typeof OtpInput)["ResendRow"];
+/** `<OtpInput.Timer>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const OtpInputTimer: (typeof OtpInput)["Timer"];
+/** `<OtpInput.Resend>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const OtpInputResend: (typeof OtpInput)["Resend"];
+/** `<OtpInput.Hint>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const OtpInputHint: (typeof OtpInput)["Hint"];

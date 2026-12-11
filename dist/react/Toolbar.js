@@ -37,3 +37,4 @@ ToolbarItem.displayName = "Toolbar.Item";
 export const Toolbar = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Toolbar", Root: ToolbarRoot, Items: ToolbarItems, Group: ToolbarGroup, Separator: ToolbarSeparator, Item: ToolbarItem, useApi: H.useApi, Headless: H });
+export { ToolbarRoot, ToolbarItems, ToolbarGroup, ToolbarSeparator, ToolbarItem };

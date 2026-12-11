@@ -52,3 +52,4 @@ DateInputDescription.displayName = "DateInput.Description";
 export const DateInput = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "DateInput", Root: DateInputRoot, Label: DateInputLabel, InputGroup: DateInputInputGroup, Input: DateInputInput, Description: DateInputDescription, useApi: H.useApi, Headless: H });
+export { DateInputRoot, DateInputLabel, DateInputInputGroup, DateInputInput, DateInputDescription };

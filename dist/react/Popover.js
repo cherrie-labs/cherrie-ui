@@ -40,3 +40,4 @@ PopoverClose.displayName = "Popover.Close";
 export const Popover = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Popover", Anchor: PopoverAnchor, Trigger: PopoverTrigger, Content: PopoverContent, Title: PopoverTitle, Body: PopoverBody, Footer: PopoverFooter, Close: PopoverClose, useApi: H.useApi, Headless: H });
+export { PopoverAnchor, PopoverTrigger, PopoverContent, PopoverTitle, PopoverBody, PopoverFooter, PopoverClose };

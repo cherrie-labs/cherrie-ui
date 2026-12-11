@@ -52,3 +52,4 @@ ComboboxOption.displayName = "Combobox.Option";
 export const Combobox = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Combobox", Field: ComboboxField, InputGroup: ComboboxInputGroup, Input: ComboboxInput, Source: ComboboxSource, Option: ComboboxOption, useApi: H.useApi, Headless: H });
+export { ComboboxField, ComboboxInputGroup, ComboboxInput, ComboboxSource, ComboboxOption };

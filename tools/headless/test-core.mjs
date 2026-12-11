@@ -174,6 +174,28 @@ test('Dialog: role=alertdialog 면 첫 초점은 data-autofocus → cancel 부�
   assert.ok(dialog.parts.cancel, 'cancel 부위가 명세에 있다');
 });
 
+test('Dialog: 취소 부위(cancel)를 누르면 닫는다(닫는 단추 표시를 함께 달지 않아도)', () => {
+  const m = dialog.create(dlgInit({ options: { variant: 'dialog', alert: true } }));
+  m.api.open();
+  m.takeEffects();
+  fire(m, 'cancel', 'click');
+  assert.equal(m.getState().status, 'closing');
+  // 같은 요소가 닫는 단추이기도 하면(바닐라 마크업) 둘째 요청은 버려진다
+  fire(m, 'closer', 'click');
+  assert.equal(m.getState().status, 'closing');
+});
+
+test('Dialog: 위험 확인 옵션(alert)이면 뿌리에 role=alertdialog 를 적는다. 상자가 이미 달았으면 적지 않는다', () => {
+  const on = dialog.create(dlgInit({ options: { variant: 'dialog', alert: true } }));
+  assert.equal(on.props('root').attrs.role, 'alertdialog');
+  const off = dialog.create(dlgInit({ options: { variant: 'dialog', alert: false } }));
+  assert.equal(off.props('root').attrs.role, undefined, '위험 확인이 아니면 작성자의 role 을 건드리지 않는다');
+  const panel = dialog.create(dlgInit({ options: { variant: 'dialog', alert: true, alertPanel: true } }));
+  assert.equal(panel.props('root').attrs.role, undefined, '상자가 단 역할을 뿌리에 겹쳐 적지 않는다');
+  off.send({ type: '$options', options: { variant: 'dialog', alert: true } });
+  assert.equal(off.props('root').attrs.role, 'alertdialog');
+});
+
 test('Dialog: alertdialog 가 아니면 첫 초점이 cancel 부위를 보지 않는다', () => {
   const m = dialog.create(dlgInit({ options: { variant: 'dialog', alert: false } }));
   m.api.open();
@@ -1794,6 +1816,87 @@ test('Stepper: 앞은 끝남, 지금은 aria-current=step, 뒤는 예정. 낭독
   assert.equal(m.api.get(), 3);
 });
 
+/* id 없는 탭: 짝짓기(aria-controls → 값 → 순번)와 코어가 짓는 id */
+const bareTabs = (tab, panel, over = {}) => ({ name: 'tabs', options: { variant: 'line' }, ids: {}, idBase: 'cherrie-r1', items: { tab, panel }, ...over });
+
+test('Tabs: 마크업이 id·aria-controls 를 모두 가졌으면 코어는 그 속성을 내지 않는다(DOM 이 달라지지 않는다)', () => {
+  const m = navTabs.create(tabsInit());
+  for (const k of ['a', 'b', 'c', 'd']) {
+    const at = m.props('tab', k).attrs;
+    assert.equal(at.id, undefined);
+    assert.equal(at['aria-controls'], undefined);
+  }
+  assert.deepEqual(m.props('panel', 'x1').attrs, { hidden: false, 'aria-labelledby': 't1', id: undefined });
+  assert.deepEqual(m.props('panel', 'x2').attrs, { hidden: true, id: undefined });
+});
+
+test('Tabs: id 도 값도 없으면 같은 순번의 패널과 짝짓고 id·aria-controls·aria-labelledby 를 지어 적는다', () => {
+  const m = navTabs.create(bareTabs([{ key: ':r1:' }, { key: ':r2:' }], [{ key: ':r3:' }, { key: ':r4:' }]));
+  const t1 = m.props('tab', ':r1:').attrs, t2 = m.props('tab', ':r2:').attrs;
+  assert.equal(t1.id, 'cherrie-r1-tab-r1');
+  assert.equal(t1['aria-controls'], 'cherrie-r1-panel-r3');
+  assert.equal(t2['aria-controls'], 'cherrie-r1-panel-r4');
+  assert.deepEqual(m.props('panel', ':r3:').attrs, { id: 'cherrie-r1-panel-r3', hidden: false, 'aria-labelledby': 'cherrie-r1-tab-r1' });
+  assert.deepEqual(m.props('panel', ':r4:').attrs, { id: 'cherrie-r1-panel-r4', hidden: true });
+  fire(m, 'tab', 'click', ev(), info(), ':r2:');
+  assert.equal(m.props('panel', ':r3:').attrs.hidden, true);
+  assert.equal(m.props('panel', ':r4:').attrs.hidden, false);
+  assert.equal(m.props('panel', ':r4:').attrs['aria-labelledby'], 'cherrie-r1-tab-r2');
+  assert.equal(navTabs.controls.value.get(m.getState()), 'cherrie-r1-tab-r2', '값이 없으면 이름은 id(지은 것)');
+});
+
+test('Tabs: 지은 id 를 연결 층이 문서에서 다시 읽어 와도 계속 같은 id 를 낸다(React 는 내지 않은 속성을 지운다)', () => {
+  const m = navTabs.create(bareTabs([{ key: 'a' }, { key: 'b' }], [{ key: 'x' }, { key: 'y' }]));
+  m.send({ type: '$items', part: 'tab', items: [{ key: 'a', id: 'cherrie-r1-tab-a', controls: 'cherrie-r1-panel-x', selected: true }, { key: 'b', id: 'cherrie-r1-tab-b', controls: 'cherrie-r1-panel-y' }] });
+  m.send({ type: '$items', part: 'panel', items: [{ key: 'x', id: 'cherrie-r1-panel-x' }, { key: 'y', id: 'cherrie-r1-panel-y' }] });
+  assert.equal(m.props('tab', 'a').attrs.id, 'cherrie-r1-tab-a');
+  assert.equal(m.props('tab', 'a').attrs['aria-controls'], 'cherrie-r1-panel-x');
+  assert.equal(m.props('panel', 'y').attrs.id, 'cherrie-r1-panel-y');
+  assert.equal(m.props('panel', 'y').attrs.hidden, true);
+});
+
+test('Tabs: 값(value)이 같은 탭과 패널을 짝짓는다. 패널 차례가 달라도 되고, 제어 값·select() 는 값으로 부른다', () => {
+  const m = navTabs.create(bareTabs(
+    [{ key: 'a', value: 'overview' }, { key: 'b', value: 'tasks' }],
+    [{ key: 'y', value: 'tasks' }, { key: 'x', value: 'overview' }]));
+  assert.equal(m.props('tab', 'a').attrs['aria-controls'], 'cherrie-r1-panel-x');
+  assert.equal(m.props('panel', 'x').attrs.hidden, false);
+  assert.equal(m.props('panel', 'y').attrs.hidden, true);
+  assert.equal(navTabs.controls.value.get(m.getState()), 'overview');
+  m.takeEffects();
+  m.send({ type: '$control', name: 'value', value: 'tasks' });
+  assert.equal(m.getState().selected, 'b');
+  assert.equal(m.props('panel', 'y').attrs.hidden, false);
+  m.api.select('overview');
+  assert.equal(m.getState().selected, 'a');
+  m.send({ type: '$controlled', name: 'value', on: true });
+  m.send({ type: 'click', key: 'b' });
+  assert.deepEqual(m.takeRequests(), [{ name: 'value', value: 'tasks' }], '제어 중의 요청도 값으로 한다');
+});
+
+test('Tabs: 작성자의 aria-controls 가 값·순번보다 먼저다. 짝 없는 탭과 아무 탭도 가리키지 않는 패널은 건드리지 않는다', () => {
+  const m = navTabs.create(bareTabs(
+    [{ key: 'a', id: 't1', controls: 'p2' }, { key: 'b', id: 't2', controls: 'p2' }, { key: 'c' }],
+    [{ key: 'x', id: 'p1' }, { key: 'y', id: 'p2' }]));
+  assert.equal(m.props('tab', 'a').attrs['aria-controls'], undefined);
+  assert.deepEqual(m.props('panel', 'x').attrs, {}, '아무 탭도 가리키지 않는 패널');
+  assert.equal(m.props('panel', 'y').attrs.hidden, false);
+  assert.equal(m.props('tab', 'c').attrs.id, undefined, '셋째 탭은 같은 순번의 패널이 없다');
+  // 패널이 없는 탭 목록(걸러 보기 탭)은 id 를 짓지 않는다
+  const solo = navTabs.create(bareTabs([{ key: 'a' }, { key: 'b' }], []));
+  assert.equal(solo.props('tab', 'a').attrs.id, undefined);
+  assert.equal(solo.props('tab', 'a').attrs['aria-controls'], undefined);
+});
+
+test('Tabs: 대기 값(탭이 들어오기 전의 기본값)은 값으로도 찾는다', () => {
+  const m = navTabs.create(bareTabs([], []));
+  m.send({ type: '$control', name: 'value', value: 'tasks' });
+  m.send({ type: '$items', part: 'tab', items: [{ key: 'a', value: 'overview' }] });
+  assert.equal(m.getState().selected, null, '그 탭이 들어오기 전에는 아무 탭도 고르지 않는다');
+  m.send({ type: '$items', part: 'tab', items: [{ key: 'a', value: 'overview' }, { key: 'b', value: 'tasks' }] });
+  assert.equal(m.getState().selected, 'b');
+});
+
 /* 반대 검토(PR #106) 1·2·6: 제어 값의 요청-승인. 막힌 사용자 전이의 효과(초점·알림)는 요청과 함께 기억했다가
    부모가 그 값을 승인하면 실행하고, 거부하거나 다른 값을 주면 버린다. 부모가 정한 값과 기본값은 알리지 않는다 */
 test('제어 Tabs: 화살표는 요청만 하고, 부모가 승인하면 그때 새 탭으로 초점과 change', () => {
@@ -3118,6 +3221,33 @@ test('HoverCard: 손가락은 무시, 가리키면 지연 뒤 열고, Esc 뒤에
   fire(m, 'root', 'pointerleave', ev({ pointerType: 'mouse' }));
   m.send({ type: 'show' });
   assert.equal(m.getState().open, true);
+});
+
+test('HoverCard: 카드의 role=dialog 는 연결 층이 문서에서 다시 읽어 와도 계속 낸다(내다 말다 하면 React 가 끝없이 다시 그린다)', () => {
+  const m = mk(hoverCard);
+  assert.equal(m.props('card').attrs.role, 'dialog');
+  m.send({ type: '$options', options: { role: 'dialog' } });
+  assert.equal(m.props('card').attrs.role, 'dialog', '코어가 적은 dialog 를 읽어 온 뒤에도 그대로');
+  m.send({ type: '$options', options: { role: 'region' } });
+  assert.equal(m.props('card').attrs.role, undefined, '작성자가 준 다른 역할은 건드리지 않는다');
+});
+
+test('Sidebar: 단추에 aria-controls 가 없으면 같은 순번의 하위 목록과 짝짓고 id 를 지어 잇는다. 마크업이 가진 것은 건드리지 않는다', () => {
+  const bare = navSidebar.create({ name: 'sidebar', options: {}, ids: {}, idBase: 'cherrie-r1', items: { item: [], toggle: [{ key: ':r1:' }, { key: ':r2:', expanded: true }], sub: [{ key: ':r3:' }, { key: ':r4:' }] } });
+  assert.equal(bare.props('toggle', ':r1:').attrs['aria-controls'], 'cherrie-r1-sub-r3');
+  assert.deepEqual(bare.props('sub', ':r3:').attrs, { id: 'cherrie-r1-sub-r3', hidden: true });
+  assert.deepEqual(bare.props('sub', ':r4:').attrs, { id: 'cherrie-r1-sub-r4', hidden: false });
+  fire(bare, 'toggle', 'click', ev(), info(), ':r1:');
+  assert.equal(bare.props('sub', ':r3:').attrs.hidden, false, '첫 단추는 첫 목록만 편다');
+  assert.equal(bare.props('sub', ':r4:').attrs.hidden, false);
+  // 지은 id 를 문서에서 다시 읽어 와도 같은 값을 낸다
+  bare.send({ type: '$items', part: 'toggle', items: [{ key: ':r1:', controls: 'cherrie-r1-sub-r3', expanded: true }, { key: ':r2:', controls: 'cherrie-r1-sub-r4', expanded: true }] });
+  bare.send({ type: '$items', part: 'sub', items: [{ key: ':r3:', id: 'cherrie-r1-sub-r3' }, { key: ':r4:', id: 'cherrie-r1-sub-r4' }] });
+  assert.equal(bare.props('toggle', ':r2:').attrs['aria-controls'], 'cherrie-r1-sub-r4');
+  assert.equal(bare.props('sub', ':r4:').attrs.id, 'cherrie-r1-sub-r4');
+  const own = navSidebar.create({ name: 'sidebar', options: {}, ids: {}, idBase: 'cherrie-r1', items: { item: [], toggle: [{ key: 'a', controls: 's1' }], sub: [{ key: 'x', id: 's1' }] } });
+  assert.equal(own.props('toggle', 'a').attrs['aria-controls'], undefined);
+  assert.deepEqual(own.props('sub', 'x').attrs, { id: undefined, hidden: true });
 });
 
 test('HoverCard: 키보드 초점이 트리거에 오면 바로, 포인터 초점이면 열지 않는다. 처음에는 aria-expanded 를 적지 않는다', () => {

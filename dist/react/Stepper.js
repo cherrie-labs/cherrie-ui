@@ -44,3 +44,4 @@ StepperDescription.displayName = "Stepper.Description";
 export const Stepper = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Stepper", Root: StepperRoot, Step: StepperStep, Marker: StepperMarker, Number: StepperNumber, Body: StepperBody, Title: StepperTitle, Status: StepperStatus, Description: StepperDescription, useApi: H.useApi, Headless: H });
+export { StepperRoot, StepperStep, StepperMarker, StepperNumber, StepperBody, StepperTitle, StepperStatus, StepperDescription };

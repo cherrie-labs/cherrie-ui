@@ -17,3 +17,17 @@ export declare const InlineConfirm: ((props: ProviderProps<SpecApi<InlineConfirm
   useApi(): SpecApi<InlineConfirmSpec> | null;
   Headless: HeadlessOf<InlineConfirmSpec>;
 };
+/** `<InlineConfirm.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const InlineConfirmRoot: (typeof InlineConfirm)["Root"];
+/** `<InlineConfirm.Trigger>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const InlineConfirmTrigger: (typeof InlineConfirm)["Trigger"];
+/** `<InlineConfirm.Content>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const InlineConfirmContent: (typeof InlineConfirm)["Content"];
+/** `<InlineConfirm.Text>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const InlineConfirmText: (typeof InlineConfirm)["Text"];
+/** `<InlineConfirm.Actions>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const InlineConfirmActions: (typeof InlineConfirm)["Actions"];
+/** `<InlineConfirm.Confirm>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const InlineConfirmConfirm: (typeof InlineConfirm)["Confirm"];
+/** `<InlineConfirm.Cancel>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const InlineConfirmCancel: (typeof InlineConfirm)["Cancel"];

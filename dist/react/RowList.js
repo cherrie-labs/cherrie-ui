@@ -44,3 +44,4 @@ RowListAction.displayName = "RowList.Action";
 export const RowList = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "RowList", Root: RowListRoot, Head: RowListHead, Rows: RowListRows, Row: RowListRow, Mark: RowListMark, Title: RowListTitle, Cell: RowListCell, Action: RowListAction, useApi: H.useApi, Headless: H });
+export { RowListRoot, RowListHead, RowListRows, RowListRow, RowListMark, RowListTitle, RowListCell, RowListAction };

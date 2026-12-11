@@ -44,3 +44,4 @@ UploadRow.displayName = "Upload.Row";
 export const Upload = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Upload", Root: UploadRoot, Dropzone: UploadDropzone, Input: UploadInput, Icon: UploadIcon, Title: UploadTitle, Hint: UploadHint, List: UploadList, Row: UploadRow, useApi: H.useApi, Headless: H });
+export { UploadRoot, UploadDropzone, UploadInput, UploadIcon, UploadTitle, UploadHint, UploadList, UploadRow };

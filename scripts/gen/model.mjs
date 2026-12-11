@@ -60,7 +60,7 @@ export async function readPartmaps() {
 export const TOP_KEYS = ['component', 'headless', 'static', 'parts', 'iconSlots', 'designExports', 'unpublished'];
 /** 코어 없는 부품의 부위(또는 헤드리스 부품의 디자인만의 부위)에 붙일 수 있는 헤드리스 동작(behavior). 값은 코어 명세 이름이고, 생성 부품이 그 명세의 뿌리 부위로 그 부위를 그린다 */
 export const BEHAVIORS = ['overflow'];
-export const PART_KEYS = ['name', 'class', 'in', 'design', 'vnode', 'tag', 'props', 'icon', 'variants', 'states', 'note', 'main', 'markers', 'variantTags', 'propsWhen', 'asIcon', 'iconWeight', 'wrapText', 'allowNative', 'behavior', 'of'];
+export const PART_KEYS = ['name', 'class', 'in', 'design', 'vnode', 'tag', 'props', 'icon', 'variants', 'states', 'note', 'main', 'markers', 'variantTags', 'propsWhen', 'asIcon', 'iconWeight', 'wrapText', 'allowNative', 'behavior', 'of', 'attrs'];
 export const SLOT_KEYS = ['part', 'icon', 'note'];
 
 /**
@@ -145,6 +145,7 @@ export async function coreSpecs() {
  *   tag: string, retag: boolean, classes: string[], props: Record<string, unknown>, icon: string | null,
  *   variants: Array<{ prop: string, boolean: boolean, map: Record<string, string> }>,
  *   optionAttrs?: Array<{ prop: string, attr: string }>,
+ *   propAttrs?: Array<{ prop: string, attr: string }>,
  *   many: boolean, generated: boolean, also: string[],
  *   prepend: Slot[], append: Slot[], before: Slot[], after: Slot[],
  *   scope: Record<string, number>,
@@ -233,6 +234,8 @@ export async function buildModels() {
         // 변형 이름이 코어 옵션 이름과 같고 그 옵션을 이 부위의 속성 값 그대로 읽으면, 변형 값을 그 속성으로도 낸다.
         // 연결 층이 그린 뒤 문서에서 옵션을 다시 읽으므로 <Tabs.Root variant="segmented"> 만으로 코어 옵션이 닿는다(공급자 prop 이 있으면 그쪽이 먼저)
         optionAttrs: ps ? optionAttrsOf(spec, core, p.variants) : [],
+        // 대응표의 attrs: 글자 prop 을 그 부위의 속성으로 옮겨 적는다(Tabs.Panel 의 value → data-value. div 는 value 속성이 없다)
+        propAttrs: Object.entries(p.attrs || {}).map(([prop, attr]) => ({ prop, attr: String(attr) })),
         many: !!(ps && ps.many),
         generated: !p.of && !!(ps && ps.generate),
         also: (ps && ps.also) || [],

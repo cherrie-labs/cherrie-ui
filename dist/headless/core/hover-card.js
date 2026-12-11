@@ -72,7 +72,7 @@ export function createHoverCard(init) {
       case "trigger":
         return bundle({ "aria-expanded": s.touched ? ariaBool(s.open) : void 0, "data-expanded": flag(s.open) }, {}, anchor.anchorStyle);
       case "card":
-        return bundle({ role: s.role ? void 0 : "dialog", popover: s.popover, hidden: false, "data-open": flag(s.open) }, {}, anchor.floatStyle);
+        return bundle({ role: s.role && s.role !== "dialog" ? void 0 : "dialog", popover: s.popover, hidden: false, "data-open": flag(s.open) }, {}, anchor.floatStyle);
       default:
         return bundle();
     }

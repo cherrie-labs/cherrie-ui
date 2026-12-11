@@ -11,3 +11,7 @@ export declare const ToggleGroup: ((props: ProviderProps<SpecApi<ToggleGroupSpec
   useApi(): SpecApi<ToggleGroupSpec> | null;
   Headless: HeadlessOf<ToggleGroupSpec>;
 };
+/** `<ToggleGroup.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ToggleGroupRoot: (typeof ToggleGroup)["Root"];
+/** `<ToggleGroup.Item>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ToggleGroupItem: (typeof ToggleGroup)["Item"];

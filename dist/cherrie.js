@@ -8721,7 +8721,7 @@ window.Cherrie = Cherrie;
     panel: { find: [{ role: ["dialog", "alertdialog", "document"] }, { part: true }, { self: true }], tag: "div" },
     /** 제목(뿌리의 aria-labelledby 가 가리키는 요소) */
     title: { find: [{ idref: "aria-labelledby" }], tag: "h2" },
-    /** 위험 확인의 취소 단추. 첫 초점이 간다. 클래스·닫는 단추 여부·자리는 보지 않는다 */
+    /** 위험 확인의 취소 단추. 첫 초점이 간다. 클래스·닫는 단추 여부·자리는 보지 않는다. 누르면 닫는다(data-cherrie-close 를 함께 달지 않아도 된다) */
     cancel: { find: [{ part: true }], tag: "button" },
     /** 머리의 X 단추. 첫 초점 후보에서 뺀다. 닫는 단추이기도 하다(바닐라 마크업은 data-cherrie-close 도 단다) */
     close: { find: [{ part: true }], tag: "button", also: ["closer"] },
@@ -8751,6 +8751,8 @@ window.Cherrie = Cherrie;
       options: {
         // 위험 확인: 뿌리(<dialog>) 또는 상자의 role=alertdialog. 위험 단추의 클래스는 읽지 않는다
         alert: { any: [{ attr: "role", equals: "alertdialog" }, { part: "panel", attr: "role", equals: "alertdialog" }] },
+        // 상자가 role=alertdialog 를 이미 달았는가. 달았으면 뿌리에 같은 역할을 겹쳐 적지 않는다(아래 root 의 role)
+        alertPanel: { part: "panel", attr: "role", equals: "alertdialog", internal: true },
         variant: { attr: "data-variant", default: variant, propType: '"dialog" | "drawer"' },
         // 좁은 화면에서 바닥 시트 꼴로 뜨는 대화상자(디자인의 cherrie-overlay--sheet 와 함께 단다). 코어가 뿌리에 data-sheet-form 으로 다시 적어(FilterBar 의 data-sheet 와 다른 속성),
         // 안의 부품(Select)이 클래스를 읽지 않고 「이미 시트 안」을 안다. React 는 <Dialog sheet>
@@ -8785,6 +8787,7 @@ window.Cherrie = Cherrie;
       status: init.options.open ? "open" : "closed",
       variant,
       alert: !!init.options.alert,
+      alertPanel: !!init.options.alertPanel,
       sheet: !!init.options.sheet,
       label: init.label || "",
       openers: Object.fromEntries((init.items.opener || []).map((it) => [it.key, { haspopup: (
@@ -8879,7 +8882,7 @@ window.Cherrie = Cherrie;
             /** @type {any} */
             e.options
           );
-          const next = { ...s, alert: !!o.alert, sheet: !!o.sheet };
+          const next = { ...s, alert: !!o.alert, alertPanel: !!o.alertPanel, sheet: !!o.sheet };
           if (o.open === true && s.status === "closed") return openIt(next, fx, true);
           if (o.open === false && s.status !== "closed") {
             return { ...next, status: "closed", pos: null, backdropDown: false };
@@ -8901,6 +8904,8 @@ window.Cherrie = Cherrie;
         case "root": {
           const pos = s.pos;
           const attrs = {
+            // 위험 확인을 옵션으로 받았으면(<Dialog alert>) 뿌리에 역할을 적는다. 상자가 이미 달았으면 겹쳐 적지 않는다
+            role: s.alert && !s.alertPanel ? "alertdialog" : void 0,
             "data-open": flag(s.status !== "closed"),
             "data-closing": flag(s.status === "closing"),
             "data-sheet-form": flag(!!s.sheet)
@@ -8941,6 +8946,8 @@ window.Cherrie = Cherrie;
           });
         }
         case "closer":
+        // 취소 부위도 닫는다. 닫는 단추 표시(data-cherrie-close)를 함께 단 요소는 두 번 요청하지만 둘째는 이미 닫히는 중이라 버려진다
+        case "cancel":
           return bundle({}, { click: () => send({ type: "close" }) });
         case "back": {
           const pos = s.pos;
@@ -9349,6 +9356,7 @@ window.Cherrie = Cherrie;
   // src/headless/core/date.js
   var date_exports = {};
   __export(date_exports, {
+    NO_TODAY: () => NO_TODAY,
     addDays: () => addDays,
     addMonths: () => addMonths,
     clampISO: () => clampISO,
@@ -9412,10 +9420,9 @@ window.Cherrie = Cherrie;
     const n = toDateValue(o.now) || /* @__PURE__ */ new Date();
     return make(n.getFullYear(), n.getMonth(), n.getDate());
   }
+  var NO_TODAY = "2000-01-01";
   function firstToday(o = {}) {
-    if (parseISO(o.today) || toDateValue(o.now)) return today(o);
-    const n = /* @__PURE__ */ new Date();
-    return make(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());
+    return parseISO(o.today) || toDateValue(o.now) ? today(o) : null;
   }
   function addDays(d, n) {
     return make(d.getFullYear(), d.getMonth(), d.getDate() + n);
@@ -9601,6 +9608,7 @@ window.Cherrie = Cherrie;
 
   // registry:headless/core/date.js
   var from2 = Cherrie.__m["headless/core/date.js"];
+  var NO_TODAY = /* @__PURE__ */ (() => from2.NO_TODAY)();
   var addDays = /* @__PURE__ */ (() => from2.addDays)();
   var addMonths = /* @__PURE__ */ (() => from2.addMonths)();
   var clampISO = /* @__PURE__ */ (() => from2.clampISO)();
@@ -9658,10 +9666,13 @@ window.Cherrie = Cherrie;
         name: o.name || "",
         nameStart: o.nameStart || "",
         nameEnd: o.nameEnd || "",
-        today: o.today || toISO(firstToday()),
-        // 첫 그림의 오늘은 UTC 날짜(date.js firstToday)이고 오늘 표시(aria-current="date")는 붙은 뒤($mount)에 단다. 서버에서 그린 첫 화면과
-        // 브라우저의 첫 그림이 두 쪽 시간대의 「오늘」로 갈리지 않게 한다(수화 어긋남). 붙은 뒤 calLive 가 기기 시간대의 오늘로 바꾸고,
-        // 값·시작 달이 없고 Tab 이 닿는 날이 아직 처음 자리면 그 날을 그 오늘로 다시 잡는다(보는 달 규칙은 calRefocus). 오늘을 고정하려면 today 옵션(data-today)을 준다. 계약 변경(0.2 7단계 input)
+        today: o.today || NO_TODAY,
+        // 붙기 전에는 기기 시계를 읽지 않는다. 오늘을 받지 않았으면(today·now 옵션 없음) 자리 날(date.js NO_TODAY)을 쥐고 pending 을 켠다.
+        // 값·시작일·시작 달도 없으면 보는 달을 정할 수 없어 뿌리에 data-today-pending 을 달고(calAttrs) CSS 가 달력 안을 감춘다(자리는 그대로).
+        // 오늘 표시(aria-current="date")도 붙은 뒤($mount)에 단다. 서버에서 그린 첫 화면과 브라우저의 첫 그림이 같다(수화 어긋남 없음).
+        // 붙은 뒤 calLive 가 기기 시간대의 오늘로 바꾸고, 값·시작 달이 없고 Tab 이 닿는 날이 아직 처음 자리면 그 날을 그 오늘로 다시 잡는다
+        // (보는 달 규칙은 calRefocus). 오늘을 고정하려면 today 옵션(data-today)을 준다. 계약 변경(0.2 7단계 input, 0.2 그리는 중 시계 읽기 없앰)
+        pending: !o.today,
         live: false,
         uid,
         view: "days",
@@ -9684,7 +9695,7 @@ window.Cherrie = Cherrie;
   }
   function calLive(c, today2) {
     if (c.live && c.today === today2) return c;
-    return calRefocus(c, { ...c, live: true, today: today2 });
+    return calRefocus(c, { ...c, live: true, pending: false, today: today2 });
   }
   function calRefocus(prev, next) {
     if (prev.value || prev.start || prev.month || next.value || next.start || next.month) return next;
@@ -9876,7 +9887,10 @@ window.Cherrie = Cherrie;
       else if (k === "mode") n.mode = v === "range" ? "range" : "single";
       else if (k === "marks") n.marks = cleanMarks(parseMarks(v));
       else if (k === "disableWeekends" || k === "weekends") n.weekends = !!v;
-      else if (["min", "max", "markLabel", "name", "nameStart", "nameEnd", "month", "today"].includes(k)) n[k] = v || "";
+      else if (k === "today") {
+        n.today = v || (c.live ? c.today : NO_TODAY);
+        n.pending = !v && !c.live;
+      } else if (["min", "max", "markLabel", "name", "nameStart", "nameEnd", "month"].includes(k)) n[k] = v || "";
       else if (k === "isDisabled") n.isDisabled = typeof v === "function" ? v : null;
       else if (["value", "start", "end"].includes(k)) n[k] = v || "";
     });
@@ -10215,7 +10229,12 @@ window.Cherrie = Cherrie;
       }
     ];
   }
-  var calAttrs = (c) => ({ "data-view": c.view, "data-months": String(c.months) });
+  var calAttrs = (c) => ({
+    "data-view": c.view,
+    "data-months": String(c.months),
+    // 오늘을 아직 몰라 보는 달을 정하지 못했다(붙기 전). 값·시작일·시작 달이 있으면 그 달을 그리므로 달지 않는다
+    "data-today-pending": flag(c.pending && !c.value && !c.start && !c.month)
+  });
   function calKeydown(c, send) {
     return (ev) => {
       if (ev.key === "Escape" && c.view !== "days") {
@@ -10260,7 +10279,10 @@ window.Cherrie = Cherrie;
     create: (init) => createCalendar(init)
   };
   var todayOf = (o) => toISO(today({ today: o.today, now: o.now }));
-  var firstTodayOf = (o) => toISO(firstToday({ today: o.today, now: o.now }));
+  var firstTodayOf = (o) => {
+    const d = firstToday({ today: o.today, now: o.now });
+    return d ? toISO(d) : "";
+  };
   var optsOf = (o) => ({
     mode: o.mode,
     weekStart: o.weekStart === "1" ? 1 : 0,
@@ -14408,6 +14430,7 @@ window.Cherrie = Cherrie;
 
   // registry:headless/core/date.js
   var from2 = Cherrie.__m["headless/core/date.js"];
+  var NO_TODAY = /* @__PURE__ */ (() => from2.NO_TODAY)();
   var addDays = /* @__PURE__ */ (() => from2.addDays)();
   var firstToday = /* @__PURE__ */ (() => from2.firstToday)();
   var format = /* @__PURE__ */ (() => from2.format)();
@@ -14479,7 +14502,10 @@ window.Cherrie = Cherrie;
   var kindOf = (v) => v === "long" ? "long" : "iso";
   var weekStartOf = (v) => v === "1" || v === 1 ? 1 : 0;
   var todayISO = (o) => toISO(today({ today: o.today, now: o.now }));
-  var firstTodayISO = (o) => toISO(firstToday({ today: o.today, now: o.now }));
+  var firstTodayISO = (o) => {
+    const d = firstToday({ today: o.today, now: o.now });
+    return d ? toISO(d) : "";
+  };
   var QUICK = {
     today: { label: "오늘", at: (t) => t },
     tomorrow: { label: "내일", at: (t) => addDays(t, 1) },
@@ -14616,17 +14642,22 @@ window.Cherrie = Cherrie;
       if (notify && iso !== s.value) emitChange(fx, iso);
       return next;
     }
+    const todayDate = (s) => (
+      /** @type {Date} */
+      parseISO(s.today) || parseISO(NO_TODAY)
+    );
+    function quickOffOf(s) {
+      const t = todayDate(s);
+      const out = {};
+      s.quick.forEach((k) => {
+        out[k] = !!dateProblem(s, toISO(QUICK[k].at(t)));
+      });
+      return out;
+    }
     function open(s, fx) {
       if (s.open) return s;
       const cal = calReset(calSetValue(calPatch(s.cal, calOptions(s)), s.value));
-      const t = (
-        /** @type {Date} */
-        parseISO(s.today)
-      );
-      const quickOff = {};
-      s.quick.forEach((k) => {
-        quickOff[k] = !!dateProblem(s, toISO(QUICK[k].at(t)));
-      });
+      const quickOff = quickOffOf(s);
       fx.push({ type: "show-popover", target: ref(P) });
       fx.push({ type: "position", target: ref(P), anchor: ref("box") });
       fx.push({ type: "focus", target: ref(P, DAY_FOCUS) });
@@ -14643,7 +14674,9 @@ window.Cherrie = Cherrie;
         case "$mount": {
           const today2 = todayISO(o);
           const cal = calLive(s.cal, today2);
-          return cal === s.cal && today2 === s.today ? s : { ...s, today: today2, cal };
+          if (cal === s.cal && today2 === s.today) return s;
+          const next = { ...s, today: today2, cal };
+          return s.open ? { ...next, quickOff: quickOffOf(next) } : next;
         }
         case "input": {
           let next = { ...s, text: String(e.value ?? "") };
@@ -14677,10 +14710,7 @@ window.Cherrie = Cherrie;
           const iso = toISO(QUICK[
             /** @type {string} */
             e.key
-          ].at(
-            /** @type {Date} */
-            parseISO(s.today)
-          ));
+          ].at(todayDate(s)));
           return close(set(s, iso, true, fx), fx, true);
         }
         case "cal": {
@@ -14913,6 +14943,7 @@ window.Cherrie = Cherrie;
 
   // registry:headless/core/date.js
   var from2 = Cherrie.__m["headless/core/date.js"];
+  var NO_TODAY = /* @__PURE__ */ (() => from2.NO_TODAY)();
   var addDays = /* @__PURE__ */ (() => from2.addDays)();
   var addMonths = /* @__PURE__ */ (() => from2.addMonths)();
   var clampISO = /* @__PURE__ */ (() => from2.clampISO)();
@@ -15174,7 +15205,7 @@ window.Cherrie = Cherrie;
     function presetRange(s, key) {
       const r = PRESETS[key].at(
         /** @type {Date} */
-        parseISO(s.today),
+        parseISO(s.today) || parseISO(NO_TODAY),
         s.weekStart
       );
       const a = clampISO(toISO(r[0]), s.min, s.max), b = clampISO(toISO(r[1]), s.min, s.max);
@@ -16971,7 +17002,9 @@ window.Cherrie = Cherrie;
           }, {}, anchor.anchorStyle);
         case "card":
           return bundle({
-            role: s.role ? void 0 : "dialog",
+            // 작성자가 다른 역할을 주지 않았으면 dialog 다. 코어가 적은 dialog 를 연결 층이 문서에서 다시 읽어 와도 계속 낸다
+            // (요소를 그리는 연결 층은 코어가 내지 않은 속성을 지운다. 내다 말다 하면 읽기와 그리기가 끝없이 되풀이된다)
+            role: s.role && s.role !== "dialog" ? void 0 : "dialog",
             popover: s.popover,
             hidden: false,
             "data-open": flag(s.open)
@@ -20539,6 +20572,7 @@ window.Cherrie = Cherrie;
   var bundle = /* @__PURE__ */ (() => from.bundle)();
   var createMachine = /* @__PURE__ */ (() => from.createMachine)();
   var flag = /* @__PURE__ */ (() => from.flag)();
+  var idFor = /* @__PURE__ */ (() => from.idFor)();
   var ref = /* @__PURE__ */ (() => from.ref)();
 
   // registry:headless/core/channel.js
@@ -20580,6 +20614,14 @@ window.Cherrie = Cherrie;
       it.current || null
     ) });
     const toToggle = (it) => ({ key: it.key, controls: String(it.controls || ""), expanded: !!it.expanded });
+    const subBase = idFor(init, "sub");
+    const authored = (v) => v && !v.startsWith(`${subBase}-`) ? v : "";
+    const subId = (sub) => authored(sub.id) || `${subBase}-${String(sub.key).replace(/[^A-Za-z0-9_-]/g, "")}`;
+    const subOf = (s, t) => {
+      const controls = authored(t.controls);
+      if (controls) return s.subs.find((x) => subId(x) === controls) || null;
+      return s.subs[s.toggles.indexOf(t)] || null;
+    };
     const initial = {
       items: (init.items.item || []).map(toItem),
       toggles: (init.items.toggle || []).map(toToggle),
@@ -20639,7 +20681,10 @@ window.Cherrie = Cherrie;
           case "toggle-click":
             return toggle(s, (t) => t.key === e.key);
           case "toggle":
-            return toggle(s, (t) => t.controls === e.id, typeof e.open === "boolean" ? e.open : void 0);
+            return toggle(s, (t) => {
+              const sub = subOf(s, t);
+              return t.controls === e.id || !!sub && subId(sub) === e.id;
+            }, typeof e.open === "boolean" ? e.open : void 0);
           case "$items": {
             const list = (
               /** @type {ItemData[]} */
@@ -20673,14 +20718,19 @@ window.Cherrie = Cherrie;
           case "toggle": {
             const t = s.toggles.find((x) => x.key === key);
             if (!t) return bundle();
-            return bundle({ "aria-expanded": ariaBool(t.expanded), "data-expanded": flag(t.expanded) }, {
+            const mine = subOf(s, t);
+            return bundle({
+              "aria-controls": !authored(t.controls) && mine ? subId(mine) : void 0,
+              "aria-expanded": ariaBool(t.expanded),
+              "data-expanded": flag(t.expanded)
+            }, {
               click: () => send({ type: "toggle-click", key: t.key })
             });
           }
           case "sub": {
             const sub = s.subs.find((x) => x.key === key);
-            const t = sub && s.toggles.find((x) => x.controls === sub.id);
-            return t ? bundle({ hidden: !t.expanded }) : bundle();
+            const t = sub && s.toggles.find((x) => subOf(s, x) === sub);
+            return sub && t ? bundle({ id: authored(sub.id) ? void 0 : subId(sub), hidden: !t.expanded }) : bundle();
           }
           default:
             return bundle();
@@ -21513,6 +21563,7 @@ window.Cherrie = Cherrie;
   var bundle = /* @__PURE__ */ (() => from.bundle)();
   var createMachine = /* @__PURE__ */ (() => from.createMachine)();
   var flag = /* @__PURE__ */ (() => from.flag)();
+  var idFor = /* @__PURE__ */ (() => from.idFor)();
   var ref = /* @__PURE__ */ (() => from.ref)();
 
   // src/headless/core/tabs.js
@@ -21529,11 +21580,13 @@ window.Cherrie = Cherrie;
         read: {
           id: { attr: "id" },
           controls: { attr: "aria-controls" },
+          // 패널과 짝짓는 값이자 제어 값(value)이 부르는 이름. 단추의 value 속성도 받는다
+          value: { any: [{ attr: "data-value" }, { attr: "value" }] },
           disabled: { any: [{ prop: "disabled" }, { attr: "aria-disabled", equals: "true" }] },
           selected: { attr: "aria-selected", equals: "true" }
         }
       },
-      panel: { find: [{ idref: "aria-controls", from: "tab" }, { role: ["tabpanel"] }], many: true, tag: "div", read: { id: { attr: "id" } } },
+      panel: { find: [{ idref: "aria-controls", from: "tab" }, { role: ["tabpanel"] }], many: true, tag: "div", read: { id: { attr: "id" }, value: { attr: "data-value" } } },
       /** 미끄러지는 표시줄. 목록 맨 앞에 만들어 넣는다 */
       indicator: { generate: { tag: "span", near: "list", where: "prepend" } }
     },
@@ -21546,7 +21599,7 @@ window.Cherrie = Cherrie;
         type: "string",
         get: (s) => {
           const t = s.tabs.find((x) => x.key === s.selected);
-          return t ? t.id : "";
+          return t ? nameOf(s, t) : "";
         },
         // 부모가 정한 값·기본값은 알리지 않는다(Pagination·Stepper 와 같은 규칙)
         set: (v) => ({ type: "select-id", id: v, silent: true }),
@@ -21559,28 +21612,37 @@ window.Cherrie = Cherrie;
     key: raw.key,
     id: String(raw.id || ""),
     controls: String(raw.controls || ""),
+    value: String(raw.value ?? ""),
     disabled: !!raw.disabled,
     selected: !!raw.selected
   });
+  var toPanel = (raw) => ({ key: raw.key, id: String(raw.id || ""), value: String(raw.value ?? "") });
+  var idSafe = (key) => String(key).replace(/[^A-Za-z0-9_-]/g, "");
+  var authored = (v, base) => v && !v.startsWith(`${base}-`) ? v : "";
+  var panelId = (s, p) => authored(p.id, s.ids.panel) || `${s.ids.panel}-${idSafe(p.key)}`;
+  var panelOf = (s, t) => {
+    const controls = authored(t.controls, s.ids.panel);
+    if (controls) return s.panels.find((p) => panelId(s, p) === controls) || null;
+    if (t.value) return s.panels.find((p) => p.value === t.value) || null;
+    return s.panels[s.tabs.indexOf(t)] || null;
+  };
+  var tabId = (s, t) => authored(t.id, s.ids.tab) || (panelOf(s, t) ? `${s.ids.tab}-${idSafe(t.key)}` : "");
+  var nameOf = (s, t) => t.value || tabId(s, t);
+  var tabNamed = (s, name) => name ? s.tabs.find((t) => t.value === name) || s.tabs.find((t) => tabId(s, t) === name) : void 0;
   function createTabs(init) {
     const list0 = (init.items.tab || []).map(toTab);
     const first = list0.find((t) => t.selected) || list0.find((t) => !t.disabled) || null;
     const initial = {
       tabs: list0,
-      panels: (init.items.panel || []).map((p) => ({ key: (
-        /** @type {string} */
-        p.key
-      ), id: (
-        /** @type {string} */
-        p.id || ""
-      ) })),
+      panels: (init.items.panel || []).map(toPanel),
       selected: first ? first.key : null,
       bar: null,
       ready: false,
       segmented: init.options.variant === "segmented",
       overflow: { start: false, end: false },
-      /** 대기 값: 탭을 모를 때 받은 제어 값·기본값(탭 id). 그 탭이 들어오면 고른다. 들어오기 전에는 아무 탭도 고르지 않는다 */
-      wanted: null
+      /** 대기 값: 탭을 모를 때 받은 제어 값·기본값(탭의 이름). 그 탭이 들어오면 고른다. 들어오기 전에는 아무 탭도 고르지 않는다 */
+      wanted: null,
+      ids: { tab: idFor(init, "tab"), panel: idFor(init, "panel") }
     };
     const SLACK = 8;
     const overflowOf = (b) => {
@@ -21670,7 +21732,7 @@ window.Cherrie = Cherrie;
         }
         case "select-id": {
           if (!s.tabs.length) return { ...s, wanted: String(e.id || "") || null, selected: null };
-          const t = s.tabs.find((x) => x.id === e.id);
+          const t = tabNamed(s, String(e.id || ""));
           return t ? select({ ...s, wanted: null }, t.key, fx, false, !!e.silent) : s;
         }
         case "select-index": {
@@ -21683,7 +21745,7 @@ window.Cherrie = Cherrie;
         case "$items": {
           if (e.part === "panel") return { ...s, panels: (
             /** @type {import("./contract").ItemData[]} */
-            e.items.map((p) => ({ key: p.key, id: String(p.id || "") }))
+            e.items.map(toPanel)
           ) };
           if (e.part !== "tab") return s;
           const tabsNow = (
@@ -21691,7 +21753,7 @@ window.Cherrie = Cherrie;
             e.items.map(toTab)
           );
           if (s.wanted) {
-            const w = tabsNow.find((t) => t.id === s.wanted);
+            const w = tabNamed({ ...s, tabs: tabsNow }, s.wanted);
             const next2 = { ...s, tabs: tabsNow.map((t) => ({ ...t, selected: !!w && t.key === w.key })), selected: w ? w.key : null, wanted: w ? null : s.wanted };
             if (w) measureBar(next2, fx, false);
             return next2;
@@ -21728,7 +21790,11 @@ window.Cherrie = Cherrie;
           const t = s.tabs.find((x) => x.key === key);
           if (!t) return bundle({ role: "tab" });
           const on = t.key === s.selected;
+          const mine = panelOf(s, t);
           return bundle({
+            // 짝지은 패널이 있는데 마크업에 id·aria-controls 가 없으면 지어 적는다. 마크업이 가진 것은 건드리지 않는다(undefined)
+            id: !authored(t.id, s.ids.tab) && mine ? tabId(s, t) : void 0,
+            "aria-controls": !authored(t.controls, s.ids.panel) && mine ? panelId(s, mine) : void 0,
             "aria-selected": ariaBool(on),
             "data-selected": flag(on),
             "data-disabled": flag(t.disabled),
@@ -21748,9 +21814,12 @@ window.Cherrie = Cherrie;
         case "panel": {
           const p = s.panels.find((x) => x.key === key);
           const sel = s.tabs.find((x) => x.key === s.selected);
-          if (!p || !p.id || !sel) return bundle();
-          if (sel.controls === p.id) return bundle({ hidden: false, "aria-labelledby": sel.id || void 0 });
-          return s.tabs.some((t) => t.controls === p.id) ? bundle({ hidden: true }) : bundle();
+          if (!p) return bundle();
+          if (!s.tabs.some((t) => panelOf(s, t) === p)) return bundle();
+          const id = authored(p.id, s.ids.panel) ? void 0 : panelId(s, p);
+          if (!sel) return bundle({ id });
+          if (panelOf(s, sel) === p) return bundle({ id, hidden: false, "aria-labelledby": tabId(s, sel) || void 0 });
+          return bundle({ id, hidden: true });
         }
         case "indicator":
           return bundle({ "aria-hidden": "true", "data-cherrie-part": "indicator" });

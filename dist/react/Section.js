@@ -54,3 +54,4 @@ const SectionNone = forwardPart(function SectionNone2({ as, className, children,
 });
 SectionNone.displayName = "Section.None";
 export const Section = Object.assign(SectionRoot, { Header: SectionHeader, Heading: SectionHeading, Eyebrow: SectionEyebrow, Titleline: SectionTitleline, Title: SectionTitle, Count: SectionCount, Description: SectionDescription, Actions: SectionActions, None: SectionNone });
+export { SectionHeader, SectionHeading, SectionEyebrow, SectionTitleline, SectionTitle, SectionCount, SectionDescription, SectionActions, SectionNone };

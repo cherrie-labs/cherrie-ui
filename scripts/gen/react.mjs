@@ -16,7 +16,7 @@ const q = s => JSON.stringify(s);
 /** @param {import('./model.mjs').PartModel} p */
 function partCode(m, p) {
   const fn = `${m.component}${p.Name}`;
-  const variantProps = p.variants.map(v => v.prop);
+  const variantProps = [...p.variants.map(v => v.prop), ...(p.propAttrs || []).map(a => a.prop)];
   // 디자인만의 부위는 태그를 직접 그리므로 as 를 여기서 받는다(헤드리스 부위는 연결 층이 받는다)
   const destructure = [...(p.kind === 'design' ? ['as'] : []), 'className', 'children', ...variantProps].join(', ');
   const classArgs = [
@@ -35,7 +35,7 @@ function partCode(m, p) {
     Object.keys(bound).length ? `...(as ? {} : { ${Object.entries(bound).map(([k, v]) => `${q(k)}: ${q(v)}`).join(', ')} }), ` : '',
     Object.entries(always).map(([k, v]) => `${q(k)}: ${q(v)}, `).join(''),
     // 코어 옵션을 읽는 속성(variant → data-variant). 작성자가 그 속성을 직접 주면 그쪽이 이긴다
-    (p.optionAttrs || []).map(o => `${q(o.attr)}: ${o.prop}, `).join('')
+    [...(p.optionAttrs || []), ...(p.propAttrs || [])].map(o => `${q(o.attr)}: ${o.prop}, `).join('')
   ].join('');
   // 헤드리스 부위 컴포넌트는 as 에 따라 prop 이 바뀌는 꼴이다(types.d.ts 의 PartComponent). 여기서는 대응표의 기본 prop(HTML 속성 글자)과
   // 작성자 prop 을 그대로 넘기므로 prop 을 가리지 않는 꼴(React.ElementType)로 부른다. 없는 부위(H.Nope)는 그 앞에서 타입 오류다.
@@ -57,7 +57,7 @@ function partCode(m, p) {
     body = `h(React.Fragment, null, ${[...p.before.map(gen), body, ...p.after.map(gen)].join(', ')})`;
   }
   const doc = [p.kind === 'design' ? `디자인만의 부위(${p.tag})` : `헤드리스 부위 ${p.name}`, p.note].filter(Boolean).join('. ');
-  const fields = p.variants.map(v => `${v.prop}?: ${variantType(v)} | undefined`);
+  const fields = [...p.variants.map(v => `${v.prop}?: ${variantType(v)} | undefined`), ...(p.propAttrs || []).map(a => `${a.prop}?: string | undefined`)];
   return `/** ${doc} */\nconst ${fn} = forwardPart(${renderDoc(fields, 'unknown')}function ${fn}({ ${destructure}, ...props }, ref) {\n  return ${body};\n});\n${fn}.displayName = ${q(`${m.component}.${p.Name}`)};\n`;
 }
 
@@ -87,12 +87,43 @@ const ownProps = m => [
   })
 ].join('; ');
 
+/**
+ * 부위마다 이름 붙은 내보내기(<부품><부위>: DialogTrigger). <Dialog.Trigger> 와 같은 값이다.
+ * 서버 구성요소 파일에서는 클라이언트 모듈의 속성(점 표기)을 읽을 수 없어서, 그 파일이 부위를 가져올 길은 이름 붙은 내보내기뿐이다.
+ * 만들어 넣는 부위와 부품 자신(main)은 내보내지 않는다
+ * @param {import('./model.mjs').ComponentModel} m
+ * @returns {Array<{ part: string, name: string }>}
+ */
+export const partExports = m => m.parts
+  .filter(p => p.kind !== 'vnode' && !p.generated && !p.main)
+  .map(p => ({ part: p.Name, name: `${m.component}${p.Name}` }));
+
+/** 이름 붙은 내보내기가 부품 이름이나 다른 부품의 내보내기와 겹치면 멈춘다(Button 의 Group 부위와 ButtonGroup 부품 같은 겹침) */
+function assertNoExportClash(models) {
+  const owner = new Map(models.map(m => [m.component, `부품 ${m.component}`]));
+  const clashes = [];
+  models.forEach(m => partExports(m).forEach(({ part, name }) => {
+    if (owner.has(name)) clashes.push(`${name}: ${m.component}.${part} ↔ ${owner.get(name)}`);
+    else owner.set(name, `${m.component}.${part}`);
+  }));
+  if (clashes.length) throw new Error(`이름 붙은 내보내기가 겹친다. 대응표의 부위 이름(name)을 바꾼다:\n  ${clashes.join('\n  ')}`);
+}
+
+/** 부품 파일 끝의 이름 붙은 내보내기 줄 */
+const partExportCode = m => {
+  const list = partExports(m);
+  return list.length ? `// 이름 붙은 내보내기: 서버 구성요소 파일은 점 표기(<${m.component}.${list[0].part}>) 대신 이 이름을 가져다 쓴다\nexport { ${list.map(e => e.name).join(', ')} };\n` : '';
+};
+const partExportDts = m => partExports(m).map(e => `/** \`<${m.component}.${e.part}>\` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */\nexport declare const ${e.name}: (typeof ${m.component})[${q(e.part)}];\n`).join('');
+/** index 의 다시 내보내기 줄(index.js 와 index.d.ts 가 같다) */
+const indexLine = m => `export { ${[m.component, ...partExports(m).map(e => e.name)].join(', ')} } from "./${m.component}.js";`;
+
 /** 클래스 표를 부르는 이름(중첩 부품의 표는 그 부품 이름을 앞에 단다: menuClasses) */
 const classesName = name => `${specExport(name)}Classes`;
 
 /** @param {import('./model.mjs').ComponentModel} m */
 function componentFile(m) {
-  if (m.static) return staticReactFile(m, HEAD(m.file));
+  if (m.static) return `${staticReactFile(m, HEAD(m.file))}${partExportCode(m)}`;
   const parts = m.parts.filter(p => p.kind !== 'vnode');
   // 만들어 넣는 부위를 쓰는 부위보다 먼저 선언한다
   const order = [...parts.filter(p => p.generated), ...parts.filter(p => !p.generated)];
@@ -133,7 +164,7 @@ ${parts.filter(p => !p.generated).map(p => `  ${p.Name}: ${m.component}${p.Name}
   useApi: H.useApi,
   Headless: H
 });
-`;
+${partExportCode(m)}`;
 }
 
 function sharedFile() {
@@ -195,7 +226,7 @@ const designExportLines = models => published(models).flatMap(m => m.designExpor
 
 function indexFile(models) {
   const unpub = models.filter(m => m.unpublished).map(m => `// ${m.component}: 공개하지 않는다. ${m.unpublished}\n`).join('');
-  return `${HEAD('src/partmap/*.json')}${published(models).map(m => `export { ${m.component} } from "./${m.component}.js";`).join('\n')}
+  return `${HEAD('src/partmap/*.json')}${published(models).map(indexLine).join('\n')}
 export { icon } from "./shared.js";
 export { addIcons } from "../design/icons.js";
 export { createComponent, CherrieRoot } from "../headless/react/index.js";
@@ -206,7 +237,7 @@ ${designExportLines(models)}${unpub}`;
 function headlessDts(m) {
   // 부위의 타입은 코어 없는 부품과 같은 꼴(StaticPart)이다: 기본 태그의 속성 + 변형 prop, as 로 고른 태그·컴포넌트의 prop 과 ref.
   // ref 는 부위 태그의 요소다(Dialog.Overlay → HTMLDialogElement). 변형 이름이 네이티브 속성과 겹치면(select 의 size) 변형이 이긴다
-  const partType = p => `StaticPart<${q(p.tag)}, { ${p.variants.map(v => `${v.prop}?: ${variantType(v)} | undefined`).join('; ')} }>`;
+  const partType = p => `StaticPart<${q(p.tag)}, { ${[...p.variants.map(v => `${v.prop}?: ${variantType(v)} | undefined`), ...(p.propAttrs || []).map(a => `${a.prop}?: string | undefined`)].join('; ')} }>`;
   const parts = m.parts.filter(p => p.kind !== 'vnode' && !p.generated).map(p => `  ${p.Name}: ${partType(p)};`).join('\n');
   const S = specType(m);
   return `export declare const ${m.component}: ((props: ProviderProps<SpecApi<${S}>, SpecEvents<${S}>> & { ${ownProps(m)} }) => React.ReactElement) & {\n${parts}\n  useApi(): SpecApi<${S}> | null;\n  Headless: HeadlessOf<${S}>;\n};`;
@@ -214,7 +245,7 @@ function headlessDts(m) {
 
 /** 부품 하나의 공개 선언 파일(src/react/<부품>.d.ts). 구현(<부품>.js)과 맞는지는 tools/types/check-dts.mjs 가 본다 */
 function componentDts(m) {
-  if (m.static) return `${HEAD(m.file)}import type * as React from "react";\nimport type { StaticPart } from "./types.js";\n\n${staticReactDts(m)}\n`;
+  if (m.static) return `${HEAD(m.file)}import type * as React from "react";\nimport type { StaticPart } from "./types.js";\n\n${staticReactDts(m)}\n${partExportDts(m)}`;
   return `${HEAD(m.file)}import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { ${specType(m)} } from "../headless/core/spec-types.js";
@@ -222,7 +253,7 @@ import type { HeadlessOf } from "../headless/react/index.js";
 import type { ProviderProps, StaticPart } from "./types.js";
 
 ${headlessDts(m)}
-`;
+${partExportDts(m)}`;
 }
 
 /** 생성 부품이 함께 쓰는 타입(src/react/types.d.ts). 구현의 JSDoc 과 부품별 공개 선언이 이 파일 하나를 함께 읽는다 */
@@ -255,7 +286,7 @@ function dtsFile(models) {
   return `${HEAD('src/partmap/*.json')}import type * as React from "react";
 
 export type { ProviderProps, ApiOf, StaticPart } from "./types.js";
-${published(models).map(m => `export { ${m.component} } from "./${m.component}.js";`).join('\n')}
+${published(models).map(indexLine).join('\n')}
 export declare function icon(name: string, weight?: "regular" | "bold" | "fill", extra?: Record<string, unknown>): React.ReactElement;
 export declare function addIcons(data: Record<string, Partial<Record<"regular" | "bold" | "fill", string>>>): void;
 export { createComponent, CherrieRoot } from "../headless/react/index.js";
@@ -264,6 +295,7 @@ ${designExportLines(models)}`;
 
 /** @param {import('./model.mjs').ComponentModel[]} models */
 export function files(models) {
+  assertNoExportClash(published(models));
   const out = { 'src/react/shared.js': sharedFile(), 'src/react/index.js': indexFile(models), 'src/react/index.d.ts': dtsFile(models), 'src/react/types.d.ts': typesDts() };
   models.forEach(m => {
     out[`src/react/${m.component}.js`] = componentFile(m);

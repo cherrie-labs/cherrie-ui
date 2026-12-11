@@ -44,3 +44,4 @@ const TimelineWho = forwardPart(function TimelineWho2({ as, className, children,
 });
 TimelineWho.displayName = "Timeline.Who";
 export const Timeline = Object.assign(TimelineRoot, { Item: TimelineItem, Dot: TimelineDot, Body: TimelineBody, Time: TimelineTime, Title: TimelineTitle, Description: TimelineDescription, Who: TimelineWho });
+export { TimelineItem, TimelineDot, TimelineBody, TimelineTime, TimelineTitle, TimelineDescription, TimelineWho };

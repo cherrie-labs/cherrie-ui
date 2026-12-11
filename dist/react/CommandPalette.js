@@ -68,3 +68,4 @@ CommandPaletteClose.displayName = "CommandPalette.Close";
 export const CommandPalette = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "CommandPalette", Trigger: CommandPaletteTrigger, Overlay: CommandPaletteOverlay, Content: CommandPaletteContent, Search: CommandPaletteSearch, Crumb: CommandPaletteCrumb, Input: CommandPaletteInput, List: CommandPaletteList, Empty: CommandPaletteEmpty, EmptyActions: CommandPaletteEmptyActions, Footer: CommandPaletteFooter, Close: CommandPaletteClose, useApi: H.useApi, Headless: H });
+export { CommandPaletteTrigger, CommandPaletteOverlay, CommandPaletteContent, CommandPaletteSearch, CommandPaletteCrumb, CommandPaletteInput, CommandPaletteList, CommandPaletteEmpty, CommandPaletteEmptyActions, CommandPaletteFooter, CommandPaletteClose };

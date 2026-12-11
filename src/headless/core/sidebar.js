@@ -9,7 +9,7 @@
    사이드바는 이름이 없어도 앱 틀(data-cherrie="app-shell") 안에 있으면 그 틀의 id(없으면 "app-shell")를 이름으로 쓴다.
    옛 app-shell.js 가 틀 안의 사이드바끼리 맞추던 범위와 같아서, 옛 마크업에 아무것도 더하지 않아도 된다. */
 
-import { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
+import { createMachine, flag, ariaBool, ref, bundle, idFor } from "./machine.js";
 import { createChannel } from "./channel.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
@@ -80,6 +80,20 @@ function createNav(init) {
   /** @param {ItemData} it @returns {Expander} */
   const toToggle = it => ({ key: it.key, controls: String(it.controls || ""), expanded: !!it.expanded });
 
+  /* 단추와 하위 목록의 짝: 단추의 aria-controls 가 가리키는 id 의 목록 → 없으면 같은 순번의 목록.
+     마크업에 id·aria-controls 가 없으면(요소를 그리는 연결 층에서 손으로 잇지 않았을 때) 코어가 지어 적는다. 마크업이 가진 것은 건드리지 않는다 */
+  const subBase = idFor(init, "sub");
+  /** 작성자가 준 값만 남긴다. 코어가 지어 적은 id 는 연결 층이 문서에서 다시 읽어 오므로 앞머리로 알아보고 준 것으로 치지 않는다 @param {string} v */
+  const authored = v => (v && !v.startsWith(`${subBase}-`) ? v : "");
+  /** @param {{ key: string, id: string }} sub */
+  const subId = sub => authored(sub.id) || `${subBase}-${String(sub.key).replace(/[^A-Za-z0-9_-]/g, "")}`;
+  /** @param {NavState} s @param {Expander} t */
+  const subOf = (s, t) => {
+    const controls = authored(t.controls);
+    if (controls) return s.subs.find(x => subId(x) === controls) || null;
+    return s.subs[s.toggles.indexOf(t)] || null;
+  };
+
   /** @type {NavState} */
   const initial = {
     items: (init.items.item || []).map(toItem),
@@ -137,7 +151,7 @@ function createNav(init) {
         case "toggle-click":
           return toggle(s, t => t.key === e.key);
         case "toggle":
-          return toggle(s, t => t.controls === e.id, typeof e.open === "boolean" ? e.open : undefined);
+          return toggle(s, t => { const sub = subOf(s, t); return t.controls === e.id || (!!sub && subId(sub) === e.id); }, typeof e.open === "boolean" ? e.open : undefined);
         case "$items": {
           const list = /** @type {ItemData[]} */ (e.items);
           // 마크업이 원천이다: 라우터·앱이 바꾼 aria-current, 앱이 바꾼 aria-expanded 를 그대로 받는다
@@ -168,14 +182,18 @@ function createNav(init) {
         case "toggle": {
           const t = s.toggles.find(x => x.key === key);
           if (!t) return bundle();
-          return bundle({ "aria-expanded": ariaBool(t.expanded), "data-expanded": flag(t.expanded) }, {
+          const mine = subOf(s, t);
+          return bundle({
+            "aria-controls": !authored(t.controls) && mine ? subId(mine) : undefined,
+            "aria-expanded": ariaBool(t.expanded), "data-expanded": flag(t.expanded)
+          }, {
             click: () => send({ type: "toggle-click", key: t.key })
           });
         }
         case "sub": {
           const sub = s.subs.find(x => x.key === key);
-          const t = sub && s.toggles.find(x => x.controls === sub.id);
-          return t ? bundle({ hidden: !t.expanded }) : bundle();
+          const t = sub && s.toggles.find(x => subOf(s, x) === sub);
+          return sub && t ? bundle({ id: authored(sub.id) ? undefined : subId(sub), hidden: !t.expanded }) : bundle();
         }
         default:
           return bundle();

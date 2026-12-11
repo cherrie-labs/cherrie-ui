@@ -40,3 +40,65 @@ export declare const DataTable: ((props: ProviderProps<SpecApi<DatatableSpec>, S
   useApi(): SpecApi<DatatableSpec> | null;
   Headless: HeadlessOf<DatatableSpec>;
 };
+/** `<DataTable.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableRoot: (typeof DataTable)["Root"];
+/** `<DataTable.Header>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableHeader: (typeof DataTable)["Header"];
+/** `<DataTable.Toolbar>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableToolbar: (typeof DataTable)["Toolbar"];
+/** `<DataTable.SearchBox>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableSearchBox: (typeof DataTable)["SearchBox"];
+/** `<DataTable.Search>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableSearch: (typeof DataTable)["Search"];
+/** `<DataTable.Filters>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableFilters: (typeof DataTable)["Filters"];
+/** `<DataTable.Filter>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableFilter: (typeof DataTable)["Filter"];
+/** `<DataTable.Tools>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableTools: (typeof DataTable)["Tools"];
+/** `<DataTable.Bulk>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableBulk: (typeof DataTable)["Bulk"];
+/** `<DataTable.CountBox>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableCountBox: (typeof DataTable)["CountBox"];
+/** `<DataTable.Count>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableCount: (typeof DataTable)["Count"];
+/** `<DataTable.BulkActions>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableBulkActions: (typeof DataTable)["BulkActions"];
+/** `<DataTable.Action>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableAction: (typeof DataTable)["Action"];
+/** `<DataTable.Clear>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableClear: (typeof DataTable)["Clear"];
+/** `<DataTable.Wrap>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableWrap: (typeof DataTable)["Wrap"];
+/** `<DataTable.Table>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableTable: (typeof DataTable)["Table"];
+/** `<DataTable.ColumnHeader>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableColumnHeader: (typeof DataTable)["ColumnHeader"];
+/** `<DataTable.SortButton>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableSortButton: (typeof DataTable)["SortButton"];
+/** `<DataTable.SelectAll>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableSelectAll: (typeof DataTable)["SelectAll"];
+/** `<DataTable.Body>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableBody: (typeof DataTable)["Body"];
+/** `<DataTable.Row>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableRow: (typeof DataTable)["Row"];
+/** `<DataTable.RowSelect>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableRowSelect: (typeof DataTable)["RowSelect"];
+/** `<DataTable.Expand>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableExpand: (typeof DataTable)["Expand"];
+/** `<DataTable.ClearSearch>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableClearSearch: (typeof DataTable)["ClearSearch"];
+/** `<DataTable.Foot>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableFoot: (typeof DataTable)["Foot"];
+/** `<DataTable.Range>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableRange: (typeof DataTable)["Range"];
+/** `<DataTable.FootEnd>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableFootEnd: (typeof DataTable)["FootEnd"];
+/** `<DataTable.SizeLabel>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableSizeLabel: (typeof DataTable)["SizeLabel"];
+/** `<DataTable.PageSize>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTablePageSize: (typeof DataTable)["PageSize"];
+/** `<DataTable.Page>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTablePage: (typeof DataTable)["Page"];
+/** `<DataTable.Live>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DataTableLive: (typeof DataTable)["Live"];

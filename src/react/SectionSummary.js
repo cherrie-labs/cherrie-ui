@@ -60,3 +60,5 @@ export const SectionSummary = Object.assign(SectionSummaryRoot, {
   Count: SectionSummaryCount,
   Label: SectionSummaryLabel
 });
+// 이름 붙은 내보내기: 서버 구성요소 파일은 점 표기(<SectionSummary.List>) 대신 이 이름을 가져다 쓴다
+export { SectionSummaryList, SectionSummaryItem, SectionSummaryCount, SectionSummaryLabel };

@@ -16,3 +16,17 @@ export declare const Composer: ((props: ProviderProps<SpecApi<ComposerSpec>, Spe
   useApi(): SpecApi<ComposerSpec> | null;
   Headless: HeadlessOf<ComposerSpec>;
 };
+/** `<Composer.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ComposerRoot: (typeof Composer)["Root"];
+/** `<Composer.Input>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ComposerInput: (typeof Composer)["Input"];
+/** `<Composer.Bar>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ComposerBar: (typeof Composer)["Bar"];
+/** `<Composer.Tools>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ComposerTools: (typeof Composer)["Tools"];
+/** `<Composer.Hint>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ComposerHint: (typeof Composer)["Hint"];
+/** `<Composer.Send>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ComposerSend: (typeof Composer)["Send"];
+/** `<Composer.Stop>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ComposerStop: (typeof Composer)["Stop"];

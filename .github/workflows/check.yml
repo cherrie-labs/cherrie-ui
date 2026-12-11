@@ -101,6 +101,9 @@ jobs:
           node tools/react/test-shard.mjs
           sh tools/ci/test-capture-shard.sh
           sh tools/ci/test-needs-browser.sh
+      # 문서의 React 예: 점 표기 부위를 쓰는 예가 "use client" 를 밝히는지, 없는 부위를 적지 않는지(브라우저 없이). 예를 그려 보는 시험은 react 작업의 doc 절이다
+      - name: 문서의 React 예 검사(브라우저 없이)
+        run: node tools/react/check-doc-use-client.mjs
       - name: CLI 시험(끝에서 끝까지 포함)
         run: node --test cli/test/*.test.mjs
       - name: 패키지 꼴

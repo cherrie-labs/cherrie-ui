@@ -39,3 +39,4 @@ const StatusBarFieldValue = forwardPart(function StatusBarFieldValue2({ as, clas
 });
 StatusBarFieldValue.displayName = "StatusBar.FieldValue";
 export const StatusBar = Object.assign(StatusBarRoot, { Segment: StatusBarSegment, Legend: StatusBarLegend, Key: StatusBarKey, Count: StatusBarCount, Field: StatusBarField, FieldValue: StatusBarFieldValue });
+export { StatusBarSegment, StatusBarLegend, StatusBarKey, StatusBarCount, StatusBarField, StatusBarFieldValue };

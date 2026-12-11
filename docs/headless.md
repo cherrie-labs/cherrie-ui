@@ -109,6 +109,7 @@ Cherrie.get("dlg").close();
 `@cherrie-labs/ui/react`의 부품은 공급자 하나와 부위 컴포넌트로 되어 있다. 공급자(`<Dialog>`)는 DOM을 그리지 않고 상태를 쥔다. 부위 컴포넌트(`<Dialog.Content>`)가 요소를 그린다. 여는 단추와 닫는 단추처럼 모양을 작성자가 고르는 부위는 클래스가 없으므로 `className`으로 Button 클래스를 준다.
 
 ```jsx
+"use client";
 import { Dialog } from "@cherrie-labs/ui/react";
 
 export function DeleteProject() {
@@ -185,23 +186,68 @@ const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 
 `@cherrie-labs/ui/react`의 부품은 클라이언트 구성요소다. 부품 모듈마다 첫 줄에 `"use client"`가 있어서, 서버 구성요소(React Server Components)를 쓰는 프레임워크에서 가져와도 빌드가 깨지지 않는다.
 
-부품을 조립하는 파일에는 `"use client"`를 적는다. 서버 구성요소 파일에서는 `<Dialog.Trigger>`처럼 점으로 부위를 꺼낼 수 없다. React가 서버에서 클라이언트 모듈의 속성을 읽지 못하게 막기 때문이다. `icon()`과 `addIcons()`도 클라이언트 파일에서 부른다.
+서버 구성요소 파일에서는 `<Dialog.Trigger>`처럼 점으로 부위를 꺼낼 수 없다. React가 서버에서 클라이언트 모듈의 속성을 읽지 못하게 막아서 `Dialog.Trigger`가 `undefined`가 되고, 빌드가 「Element type is invalid」로 실패한다. 타입 검사는 이것을 잡지 못한다. 쓰는 길은 둘이다.
 
+첫째, 부품을 조립하는 파일 첫 줄에 `"use client"`를 적는다. 점 표기를 그대로 쓴다. 상태(`useState`)나 처리 함수(`onClick`)를 함께 두는 파일은 이 길로 간다. `icon()`과 `addIcons()`도 클라이언트 파일에서 부른다.
+
+<!-- doc-example: headless-client -->
 ```jsx
 "use client";
-import { Dialog } from "@cherrie-labs/ui/react";
+import { Button, Dialog } from "@cherrie-labs/ui/react";
 
-export function DeleteProject() {
+export function DeleteProject({ onDelete }) {
   return (
     <Dialog alert>
       <Dialog.Trigger className="cherrie-btn cherrie-btn--danger">프로젝트 삭제</Dialog.Trigger>
-      …
+      <Dialog.Overlay>
+        <Dialog.Content>
+          <Dialog.Header>
+            <Dialog.Title>프로젝트를 삭제할까요?</Dialog.Title>
+            <Dialog.CloseIcon />
+          </Dialog.Header>
+          <Dialog.Body>삭제하면 되돌릴 수 없습니다.</Dialog.Body>
+          <Dialog.Footer>
+            <Dialog.Cancel className="cherrie-btn cherrie-btn--secondary">취소</Dialog.Cancel>
+            <Button variant="danger" onClick={onDelete}>프로젝트 삭제</Button>
+          </Dialog.Footer>
+        </Dialog.Content>
+      </Dialog.Overlay>
     </Dialog>
   );
 }
 ```
 
 서버 구성요소는 이 파일의 `DeleteProject`를 가져다 쓴다.
+
+둘째, 서버 구성요소 파일에서 바로 쓰려면 부위를 이름 붙은 내보내기로 가져온다. 이름은 부품 이름에 부위 이름을 붙인 것이고(`Dialog.Trigger` → `DialogTrigger`), 점 표기와 같은 컴포넌트다. 서버 구성요소는 함수를 prop으로 넘길 수 없으므로 `onClick` 같은 처리 함수가 필요한 자리는 첫째 길로 만든 클라이언트 구성요소를 둔다.
+
+<!-- doc-example: headless-server -->
+```jsx
+import {
+  Dialog, DialogTrigger, DialogOverlay, DialogContent, DialogHeader, DialogTitle,
+  DialogCloseIcon, DialogBody, DialogFooter, DialogCancel,
+} from "@cherrie-labs/ui/react";
+
+export default function Page() {
+  return (
+    <Dialog>
+      <DialogTrigger className="cherrie-btn">약관 보기</DialogTrigger>
+      <DialogOverlay>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>이용 약관</DialogTitle>
+            <DialogCloseIcon />
+          </DialogHeader>
+          <DialogBody>약관 본문</DialogBody>
+          <DialogFooter>
+            <DialogCancel className="cherrie-btn cherrie-btn--secondary">닫기</DialogCancel>
+          </DialogFooter>
+        </DialogContent>
+      </DialogOverlay>
+    </Dialog>
+  );
+}
+```
 
 ## 헤드리스만 쓰고 모양은 직접 정하기
 

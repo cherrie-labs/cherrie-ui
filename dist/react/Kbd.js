@@ -19,3 +19,4 @@ const KbdSeparator = forwardPart(function KbdSeparator2({ as, className, childre
 });
 KbdSeparator.displayName = "Kbd.Separator";
 export const Kbd = Object.assign(KbdRoot, { Combo: KbdCombo, Separator: KbdSeparator });
+export { KbdCombo, KbdSeparator };

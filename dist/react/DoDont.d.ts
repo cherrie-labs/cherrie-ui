@@ -12,3 +12,17 @@ export declare const DoDont: StaticPart<"div", {  }> & {
   List: StaticPart<"ul", {  }>;
   Context: StaticPart<"p", {  }>;
 };
+/** `<DoDont.Item>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DoDontItem: (typeof DoDont)["Item"];
+/** `<DoDont.Example>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DoDontExample: (typeof DoDont)["Example"];
+/** `<DoDont.Body>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DoDontBody: (typeof DoDont)["Body"];
+/** `<DoDont.Verdict>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DoDontVerdict: (typeof DoDont)["Verdict"];
+/** `<DoDont.Text>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DoDontText: (typeof DoDont)["Text"];
+/** `<DoDont.List>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DoDontList: (typeof DoDont)["List"];
+/** `<DoDont.Context>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DoDontContext: (typeof DoDont)["Context"];

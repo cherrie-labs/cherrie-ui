@@ -13,3 +13,19 @@ export declare const SelectableCard: StaticPart<"label", { check?: boolean | und
   Mark: StaticPart<"span", {  }>;
   Group: StaticPart<"fieldset", {  }>;
 };
+/** `<SelectableCard.List>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SelectableCardList: (typeof SelectableCard)["List"];
+/** `<SelectableCard.Input>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SelectableCardInput: (typeof SelectableCard)["Input"];
+/** `<SelectableCard.Body>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SelectableCardBody: (typeof SelectableCard)["Body"];
+/** `<SelectableCard.Header>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SelectableCardHeader: (typeof SelectableCard)["Header"];
+/** `<SelectableCard.Price>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SelectableCardPrice: (typeof SelectableCard)["Price"];
+/** `<SelectableCard.Description>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SelectableCardDescription: (typeof SelectableCard)["Description"];
+/** `<SelectableCard.Mark>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SelectableCardMark: (typeof SelectableCard)["Mark"];
+/** `<SelectableCard.Group>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SelectableCardGroup: (typeof SelectableCard)["Group"];

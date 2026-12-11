@@ -18,7 +18,7 @@ CLI는 제품 폴더 `cherrie/`에 고른 부품(과 그 부품이 쓰는 부품
 
 React 앱은 `npm i @cherrie-labs/ui` 뒤 진입 파일에서 `import "@cherrie-labs/ui/css";`로 CSS를 한 번 불러오고 `@cherrie-labs/ui/react`의 부품을 쓴다(React 18 이상). 이 길에서는 바닐라 스크립트(`cherrie.js`)를 부르지 않는다. 생성 부품이 스스로 행동을 붙인다.
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 7개 · 아이콘 1개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 10.6KB · JS 약 28.2KB다(전체 압축판은 CSS 42.4KB · JS 167.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 7개 · 아이콘 1개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 10.6KB · JS 약 28.2KB다(전체 압축판은 CSS 42.4KB · JS 168.7KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -170,7 +170,9 @@ React 앱은 `npm i @cherrie-labs/ui` 뒤 진입 파일에서 `import "@cherrie-
 
 ## React로 쓰기
 
-코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 있는 한 덩어리이고, 부위가 놓이는 자리를 들여쓰기로 적었다. `…`에는 내용을 넣는다. 부위 컴포넌트가 없는 사이 요소는 HTML 요소(`<thead>`, `<tr>`)로 적었다. `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 주고, 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 있는 한 덩어리이고, 부위가 놓이는 자리를 들여쓰기로 적었다. `…`에는 내용을 넣는다. 부위 컴포넌트가 없는 사이 요소는 HTML 요소(`<thead>`, `<tr>`)로 적었다. 이름(`aria-label`)처럼 내용에 따라 달라지는 속성은 위 「마크업」과 같게 준다. 부위를 잇는 `id`·`aria-controls`·`aria-labelledby`와 상태 속성(`aria-selected`·`aria-expanded`·`aria-sort`)은 부품이 스스로 단다. 손으로 준 것이 있으면 그것을 쓰므로, 상태 속성을 직접 적으면 그 값에 묶인다. 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+
+서버 구성요소를 쓰는 프레임워크(Next.js App Router)에서는 이 코드를 첫 줄에 `"use client"`를 적은 파일에 둔다. 서버 구성요소 파일에서는 `Dialog.Trigger` 같은 점 표기가 `undefined`가 되어 빌드가 「Element type is invalid」로 실패한다. 서버 구성요소 파일에서 바로 쓰려면 부위를 이름 붙은 내보내기로 가져온다(`<Dialog.Trigger>` → `<DialogTrigger>`). 두 꼴의 예는 [헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md) 「서버 구성요소에서 쓰기」에 있다.
 
 ```jsx
 import { Dialog } from "@cherrie-labs/ui/react";
@@ -291,7 +293,7 @@ cherrie-dialog--full 은 막의 안쪽 여백(상하좌우 24px)만 남기고 �
 ## 소비자가 주는 것
 
 - 제목, 본문, 단추 글자. 위험한 동작의 확인 단추는 동작 이름을 반복하고 `cherrie-btn--danger`를 쓴다. 대화상자에는 `role="alertdialog"`를 단다.
-- 위험 동작은 대화상자에 `role="alertdialog"`를 달고 취소 단추에 `data-cherrie-part="cancel"`을 단다. 처음 포커스가 그 단추로 간다. 취소 단추의 자리나 `data-cherrie-close` 여부는 보지 않는다. 표시가 없으면 어떤 단추에도 포커스를 주지 않고 대화상자 자체로 보낸다(위험 단추에 Enter가 먼저 닿지 않게). 확인 단추의 `cherrie-btn--danger`는 색만 정하고 동작에는 영향이 없다.
+- 위험 동작은 대화상자에 `role="alertdialog"`를 달고 취소 단추에 `data-cherrie-part="cancel"`을 단다. 처음 포커스가 그 단추로 간다. 취소 단추의 자리나 `data-cherrie-close` 여부는 보지 않는다. 취소 단추는 누르면 대화상자를 닫는다(`data-cherrie-close`를 함께 달지 않아도 닫는다). React에서는 `<Dialog alert>`가 뿌리에 `role="alertdialog"`를 달고 `<Dialog.Cancel>`이 취소 단추다. 표시가 없으면 어떤 단추에도 포커스를 주지 않고 대화상자 자체로 보낸다(위험 단추에 Enter가 먼저 닿지 않게). 확인 단추의 `cherrie-btn--danger`는 색만 정하고 동작에는 영향이 없다.
 - 입력 중인 내용이 있으면 막 클릭으로 닫히지 않게 제품이 막는다.
 
 ## 해야 할 것

@@ -4822,7 +4822,8 @@ export const partmap = {
         "states": [
           "aria-selected",
           ":disabled"
-        ]
+        ],
+        "note": "value 는 같은 값의 패널과 짝짓고, 공급자의 value·defaultValue·onValueChange 가 이 값으로 탭을 부른다. id·aria-controls 는 주지 않으면 코어가 지어 적는다"
       },
       "panel": {
         "name": "Panel",
@@ -4833,7 +4834,11 @@ export const partmap = {
         ],
         "props": {
           "role": "tabpanel"
-        }
+        },
+        "attrs": {
+          "value": "data-value"
+        },
+        "note": "value 는 같은 값의 탭(<Tabs.Tab value>)과 짝짓는다. 없으면 같은 순번의 탭과 짝짓는다. id·aria-labelledby 는 주지 않으면 코어가 지어 적는다"
       },
       "indicator": {
         "name": "Indicator",

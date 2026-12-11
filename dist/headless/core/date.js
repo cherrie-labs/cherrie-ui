@@ -31,10 +31,9 @@ export function today(o = {}) {
   const n = toDateValue(o.now) || /* @__PURE__ */ new Date();
   return make(n.getFullYear(), n.getMonth(), n.getDate());
 }
+export const NO_TODAY = "2000-01-01";
 export function firstToday(o = {}) {
-  if (parseISO(o.today) || toDateValue(o.now)) return today(o);
-  const n = /* @__PURE__ */ new Date();
-  return make(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());
+  return parseISO(o.today) || toDateValue(o.now) ? today(o) : null;
 }
 export function addDays(d, n) {
   return make(d.getFullYear(), d.getMonth(), d.getDate() + n);

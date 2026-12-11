@@ -60,3 +60,4 @@ BottomSheetClose.displayName = "BottomSheet.Close";
 export const BottomSheet = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "BottomSheet", Trigger: BottomSheetTrigger, Root: BottomSheetRoot, Content: BottomSheetContent, Grabber: BottomSheetGrabber, Header: BottomSheetHeader, Title: BottomSheetTitle, CloseIcon: BottomSheetCloseIcon, Body: BottomSheetBody, Footer: BottomSheetFooter, Cancel: BottomSheetCancel, Close: BottomSheetClose, useApi: H.useApi, Headless: H });
+export { BottomSheetTrigger, BottomSheetRoot, BottomSheetContent, BottomSheetGrabber, BottomSheetHeader, BottomSheetTitle, BottomSheetCloseIcon, BottomSheetBody, BottomSheetFooter, BottomSheetCancel, BottomSheetClose };

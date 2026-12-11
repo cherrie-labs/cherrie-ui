@@ -17,3 +17,17 @@ export declare const MetadataList: ((props: ProviderProps<SpecApi<MetadataListSp
   useApi(): SpecApi<MetadataListSpec> | null;
   Headless: HeadlessOf<MetadataListSpec>;
 };
+/** `<MetadataList.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MetadataListRoot: (typeof MetadataList)["Root"];
+/** `<MetadataList.Item>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MetadataListItem: (typeof MetadataList)["Item"];
+/** `<MetadataList.Key>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MetadataListKey: (typeof MetadataList)["Key"];
+/** `<MetadataList.Detail>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MetadataListDetail: (typeof MetadataList)["Detail"];
+/** `<MetadataList.Value>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MetadataListValue: (typeof MetadataList)["Value"];
+/** `<MetadataList.Empty>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MetadataListEmpty: (typeof MetadataList)["Empty"];
+/** `<MetadataList.Copy>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MetadataListCopy: (typeof MetadataList)["Copy"];

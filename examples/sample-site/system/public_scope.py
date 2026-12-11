@@ -37,6 +37,8 @@ def strip_dev_attrs(html):
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
 ITEM = re.compile(r"^(\s*)([-*]|(\d+)\.)\s+(.*)$")
 FENCE = re.compile(r"^\s*(```|~~~)")
+# 문서 예 시험이 코드 블록을 찾는 표지(코드 블록 바로 위 줄). 저장소 시험용이라 공개 쪽에 싣지 않는다
+DOC_EXAMPLE = re.compile(r"^\s*<!-- doc-example: [\w-]+ -->\s*$")
 
 
 def is_dev(text):
@@ -138,6 +140,9 @@ def clean_md(text):
                 out.append("")
                 continue
             out += block
+            continue
+        if DOC_EXAMPLE.match(line):
+            i += 1
             continue
         h = HEADING.match(line)
         if h:

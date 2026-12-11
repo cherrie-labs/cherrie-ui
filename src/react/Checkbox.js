@@ -82,3 +82,5 @@ export const Checkbox = Object.assign(CheckboxRoot, {
   Text: CheckboxText,
   Description: CheckboxDescription
 });
+// 이름 붙은 내보내기: 서버 구성요소 파일은 점 표기(<Checkbox.Input>) 대신 이 이름을 가져다 쓴다
+export { CheckboxInput, CheckboxBox, CheckboxTick, CheckboxDash, CheckboxText, CheckboxDescription };

@@ -29,3 +29,4 @@ const EmptyStateActions = forwardPart(function EmptyStateActions2({ as, classNam
 });
 EmptyStateActions.displayName = "EmptyState.Actions";
 export const EmptyState = Object.assign(EmptyStateRoot, { Mark: EmptyStateMark, Title: EmptyStateTitle, Text: EmptyStateText, Actions: EmptyStateActions });
+export { EmptyStateMark, EmptyStateTitle, EmptyStateText, EmptyStateActions };

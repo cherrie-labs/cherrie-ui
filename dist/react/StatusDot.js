@@ -14,3 +14,4 @@ const StatusDotStatus = forwardPart(function StatusDotStatus2({ as, className, c
 });
 StatusDotStatus.displayName = "StatusDot.Status";
 export const StatusDot = Object.assign(StatusDotRoot, { Status: StatusDotStatus });
+export { StatusDotStatus };

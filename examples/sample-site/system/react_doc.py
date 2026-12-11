@@ -184,7 +184,8 @@ def provider(head):
 
 def dts_text():
     """공개 선언 전부. 선언은 부품마다 한 파일(src/react/<부품>.d.ts)이고 index.d.ts 가 다시 내보낸다. 내보낸 순서로 이어 붙인다"""
-    names = re.findall(r'^export \{ (\w+) \} from "\./\1\.js";$', DTS.read_text(), re.M)
+    # 줄마다 부품 이름이 먼저 오고 부위의 이름 붙은 내보내기(DialogTrigger …)가 뒤따른다
+    names = re.findall(r'^export \{ (\w+)(?:, \w+)* \} from "\./\1\.js";$', DTS.read_text(), re.M)
     return "\n".join((DTS.parent / f"{n}.d.ts").read_text() for n in names)
 
 
@@ -193,6 +194,9 @@ def declarations(text=None):
     text = dts_text() if text is None else text
     out = {}
     for name, body in DECL.findall(text):
+        # 부위의 이름 붙은 내보내기(`DialogTrigger: (typeof Dialog)["Trigger"]`)는 부품이 아니다
+        if body.lstrip().startswith("(typeof "):
+            continue
         static = body.lstrip().startswith("StaticPart<")
         sep = "& {\n" if static else ") => React.ReactElement) & {\n"
         head, _, tail = body.partition(sep)
@@ -530,7 +534,23 @@ def build():
 
 INTRO = ("코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 있는 한 덩어리이고, 부위가 놓이는 자리를 들여쓰기로 적었다. "
          "`…`에는 내용을 넣는다. 부위 컴포넌트가 없는 사이 요소는 HTML 요소(`<thead>`, `<tr>`)로 적었다. "
-         "`aria-*`·`role` 같은 속성은 {markup}과 같게 주고, 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.")
+         "이름(`aria-label`)처럼 내용에 따라 달라지는 속성은 {markup}과 같게 준다. "
+         "부위를 잇는 `id`·`aria-controls`·`aria-labelledby`와 상태 속성(`aria-selected`·`aria-expanded`·`aria-sort`)은 부품이 스스로 단다. "
+         "손으로 준 것이 있으면 그것을 쓰므로, 상태 속성을 직접 적으면 그 값에 묶인다. "
+         "부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.")
+# 서버 구성요소에서 쓰는 법. 예 바로 앞에 둔다(규칙의 원문은 docs/headless.md 「서버 구성요소에서 쓰기」)
+SERVER = ("서버 구성요소를 쓰는 프레임워크(Next.js App Router)에서는 이 코드를 첫 줄에 `\"use client\"`를 적은 파일에 둔다. "
+          "서버 구성요소 파일에서는 `{dot}` 같은 점 표기가 `undefined`가 되어 빌드가 「Element type is invalid」로 실패한다. "
+          "서버 구성요소 파일에서 바로 쓰려면 부위를 이름 붙은 내보내기로 가져온다(`<{dot}>` → `<{named}>`). 두 꼴의 예는 {headless} 「서버 구성요소에서 쓰기」에 있다.")
+
+
+def server_note(items, headless):
+    """점 표기 부위가 있는 부품에만 싣는 서버 구성요소 안내. 부위가 없으면(부품 자신뿐이면) 빈 글"""
+    for item in items:
+        for row in item["parts"]:
+            if "." in row["name"]:
+                return SERVER.format(dot=row["name"], named=row["name"].replace(".", ""), headless=headless)
+    return ""
 STATIC_NOTE = "행동이 없는 부품이라 공급자가 없다. 부위는 모두 그 태그의 네이티브 prop을 받고, `as`로 태그를 바꾼다."
 
 
@@ -559,6 +579,9 @@ def markdown(folder, items, headless_link):
     """짝 문서의 「React로 쓰기」 절"""
     esc = lambda s: s.replace("|", "\\|")
     out = ["## React로 쓰기", "", INTRO.format(markup="위 「마크업」"), ""]
+    note = server_note(items, headless_link)
+    if note:
+        out += [note, ""]
     for item in items:
         name = item["name"]
         if len(items) > 1:
@@ -580,6 +603,9 @@ def markdown(folder, items, headless_link):
 def blocks(folder, items):
     """문서 사이트 부품 쪽의 「React로 쓰기」 절(component-page.js 의 blocks() 가 그리는 꼴). 글은 markdown() 과 같다"""
     out = [{"t": "p", "text": INTRO.format(markup="「코드」 절의 마크업")}]
+    note = server_note(items, "[헤드리스 층](headless.html)")
+    if note:
+        out.append({"t": "p", "text": note})
     for item in items:
         name = item["name"]
         if len(items) > 1:

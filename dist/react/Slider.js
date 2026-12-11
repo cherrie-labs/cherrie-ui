@@ -36,3 +36,4 @@ SliderScale.displayName = "Slider.Scale";
 export const Slider = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Slider", Root: SliderRoot, Header: SliderHeader, Label: SliderLabel, Value: SliderValue, Input: SliderInput, Scale: SliderScale, useApi: H.useApi, Headless: H });
+export { SliderRoot, SliderHeader, SliderLabel, SliderValue, SliderInput, SliderScale };

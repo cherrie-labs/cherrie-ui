@@ -2,13 +2,14 @@
 //   npm ci --prefix tools/react && npm ci --prefix tools/react/r18   (처음 한 번)
 //   node tools/react/build.mjs
 // 낸 것: styled.js·styled-18.js(브라우저, React 19·18), ssr.mjs·ssr-18.mjs(node), tailwind.js·tailwind.css, controlled·edge(-18).js·edge-input(-18).js·filterbar-edge(-18).js, vue-dialog.js·vue-filterbar.js, demo-icons.json,
-//        static-react(-18).mjs·static-vue.mjs(코어 없는 부품의 서버 그리기, node)
+//        static-react(-18).mjs·static-vue.mjs(코어 없는 부품의 서버 그리기, node), doc-examples(-18).js·doc-examples-ssr(-18).mjs(문서에서 뽑은 예, doc-examples.mjs)
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { INPUT_DEMO_ICONS } from '../headless/input/registry.mjs';
+import { buildDocExamples } from './doc-examples.mjs';
 
 export const here = path.dirname(fileURLToPath(import.meta.url));
 export const root = path.resolve(here, '../..');
@@ -106,6 +107,8 @@ export async function build() {
       plugins: [{ name: 'vue-full', setup(b) { b.onResolve({ filter: /^vue$/ }, () => ({ path: require.resolve('vue/dist/vue.esm-bundler.js') })); } }, r19],
       define: { ...common.define, __VUE_OPTIONS_API__: 'true', __VUE_PROD_DEVTOOLS__: 'false', __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false' } })
   ]);
+  // 문서의 React 예: 문서 파일에서 뽑아 묶는다(doc-examples(-18).js, doc-examples-ssr(-18).mjs)
+  await buildDocExamples({ esbuild, common, r19, r18, node, OUT });
   // Tailwind 쪽 CSS: 층 순서 견본(설계 「Tailwind와 함께 쓰기」)대로
   execFileSync(path.join(here, 'node_modules/.bin/tailwindcss'), ['-i', path.join(here, 'pages/tailwind.css'), '-o', path.join(OUT, 'tailwind.css')], { cwd: here, stdio: 'pipe' });
 }

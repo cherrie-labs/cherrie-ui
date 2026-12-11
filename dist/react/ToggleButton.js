@@ -16,3 +16,4 @@ ToggleButtonRoot.displayName = "ToggleButton.Root";
 export const ToggleButton = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "ToggleButton", Root: ToggleButtonRoot, useApi: H.useApi, Headless: H });
+export { ToggleButtonRoot };

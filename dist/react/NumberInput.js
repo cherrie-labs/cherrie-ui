@@ -44,3 +44,4 @@ NumberInputInput.displayName = "NumberInput.Input";
 export const NumberInput = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "NumberInput", Field: NumberInputField, Root: NumberInputRoot, Input: NumberInputInput, useApi: H.useApi, Headless: H });
+export { NumberInputField, NumberInputRoot, NumberInputInput };

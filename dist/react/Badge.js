@@ -19,3 +19,4 @@ const BadgeText = forwardPart(function BadgeText2({ as, className, children, ...
 });
 BadgeText.displayName = "Badge.Text";
 export const Badge = Object.assign(BadgeRoot, { Dot: BadgeDot, Text: BadgeText });
+export { BadgeDot, BadgeText };

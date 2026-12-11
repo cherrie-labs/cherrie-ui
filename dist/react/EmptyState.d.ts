@@ -9,3 +9,11 @@ export declare const EmptyState: StaticPart<"section", { tone?: "danger" | undef
   Text: StaticPart<"p", {  }>;
   Actions: StaticPart<"div", {  }>;
 };
+/** `<EmptyState.Mark>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const EmptyStateMark: (typeof EmptyState)["Mark"];
+/** `<EmptyState.Title>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const EmptyStateTitle: (typeof EmptyState)["Title"];
+/** `<EmptyState.Text>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const EmptyStateText: (typeof EmptyState)["Text"];
+/** `<EmptyState.Actions>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const EmptyStateActions: (typeof EmptyState)["Actions"];

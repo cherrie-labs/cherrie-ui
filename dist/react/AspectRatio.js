@@ -14,3 +14,4 @@ const AspectRatioPlaceholder = forwardPart(function AspectRatioPlaceholder2({ as
 });
 AspectRatioPlaceholder.displayName = "AspectRatio.Placeholder";
 export const AspectRatio = Object.assign(AspectRatioRoot, { Placeholder: AspectRatioPlaceholder });
+export { AspectRatioPlaceholder };

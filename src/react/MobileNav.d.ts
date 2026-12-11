@@ -15,3 +15,15 @@ export declare const MobileNav: ((props: ProviderProps<SpecApi<MobileNavSpec>, S
   useApi(): SpecApi<MobileNavSpec> | null;
   Headless: HeadlessOf<MobileNavSpec>;
 };
+/** `<MobileNav.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MobileNavRoot: (typeof MobileNav)["Root"];
+/** `<MobileNav.Item>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MobileNavItem: (typeof MobileNav)["Item"];
+/** `<MobileNav.Icon>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MobileNavIcon: (typeof MobileNav)["Icon"];
+/** `<MobileNav.Label>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MobileNavLabel: (typeof MobileNav)["Label"];
+/** `<MobileNav.Trigger>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MobileNavTrigger: (typeof MobileNav)["Trigger"];
+/** `<MobileNav.Sub>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MobileNavSub: (typeof MobileNav)["Sub"];

@@ -1,7 +1,7 @@
 // .d.ts 확인: 스타일 입힌 부품(src/react/index.d.ts)과 헤드리스 연결 층(src/headless/react/index.d.ts)의 타입으로 짠 코드가 tsc 를 지나는가.
 //   node_modules/.bin/tsc -p tools/react/tsconfig.json   (test-react.mjs 가 부른다)
 import * as React from 'react';
-import { Dialog, Menu, Combobox, Drawer, CherrieRoot, Button, Card, Stack, Text, AspectRatio, Table, Progress, StatusDot, TextField, DoDont, List, TreeList, MultiSelect, Timestamp, Composer, codeLines, langName } from '../../src/react/index.js';
+import { Dialog, Menu, Combobox, Drawer, CherrieRoot, Button, Card, Stack, Text, AspectRatio, Table, Progress, StatusDot, TextField, DoDont, List, TreeList, MultiSelect, Timestamp, Composer, Tabs, codeLines, langName } from '../../src/react/index.js';
 import type { ApiOf } from '../../src/react/index.js';
 import { createComponent } from '../../src/headless/react/index.js';
 import { dialog } from '../../src/headless/core/index.js';
@@ -56,6 +56,11 @@ export function App() {
       <Timestamp now={new Date()} datetime="2026-12-10T09:00:00+09:00"><Timestamp.Root /></Timestamp>
       <Timestamp now="2026-12-10T09:00:00+09:00" />
       <Composer disabled streaming={false} />
+      {/* Tabs: id 를 잇지 않고 value 로 탭과 패널을 짝짓는다. 패널은 div 지만 value 를 받는다(data-value 로 적힌다) */}
+      <Tabs defaultValue="tasks" onValueChange={(v: string) => v}>
+        <Tabs.Root><Tabs.List><Tabs.Tab value="overview">개요</Tabs.Tab><Tabs.Tab value="tasks">작업</Tabs.Tab></Tabs.List>
+          <Tabs.Panel value="overview">개요</Tabs.Panel><Tabs.Panel value="tasks">작업</Tabs.Panel></Tabs.Root>
+      </Tabs>
       {/* 디자인 층 함수(대응표 designExports) */}
       <pre>{codeLines({ source: 'a\n\nb', lang: 'js' }).lines.map(l => l.html).join('') + langName('js')}</pre>
     </CherrieRoot>

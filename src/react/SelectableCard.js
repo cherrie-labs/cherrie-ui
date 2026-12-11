@@ -104,3 +104,5 @@ export const SelectableCard = Object.assign(SelectableCardRoot, {
   Mark: SelectableCardMark,
   Group: SelectableCardGroup
 });
+// 이름 붙은 내보내기: 서버 구성요소 파일은 점 표기(<SelectableCard.List>) 대신 이 이름을 가져다 쓴다
+export { SelectableCardList, SelectableCardInput, SelectableCardBody, SelectableCardHeader, SelectableCardPrice, SelectableCardDescription, SelectableCardMark, SelectableCardGroup };

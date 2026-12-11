@@ -40,3 +40,4 @@ TableOfContentsScroller.displayName = "TableOfContents.Scroller";
 export const TableOfContents = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "TableOfContents", Root: TableOfContentsRoot, Title: TableOfContentsTitle, List: TableOfContentsList, Link: TableOfContentsLink, Target: TableOfContentsTarget, Scroller: TableOfContentsScroller, useApi: H.useApi, Headless: H });
+export { TableOfContentsRoot, TableOfContentsTitle, TableOfContentsList, TableOfContentsLink, TableOfContentsTarget, TableOfContentsScroller };

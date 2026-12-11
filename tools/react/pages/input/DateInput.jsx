@@ -14,14 +14,14 @@ export default function DateInputDemo() {
   // 잘못된 값(2026-13-45)이 든 칸에 validate() 를 부르면 오류 문구가 붙는다(미리보기의 예시 스크립트).
   // 칸의 글자는 코어가 맡으므로(제어 칸) 처음 글자는 공급자 옵션 inputValue 로 준다
   useEffect(() => { if (err.current) err.current.validate(); }, []);
-  // 오늘(첫 그림은 UTC 날짜, 붙은 뒤 문서의 기준 시각이나 기기 시계. api.js useToday)
+  // 오늘(첫 그림에서는 모른다. 붙은 뒤 문서의 기준 시각이나 기기 시계. api.js useToday)
   const t = useToday();
   return (
     <form className="pv-stack" onSubmit={e => e.preventDefault()}>
       <div className="pv-set" data-example="예약일">
         <div className="pv-cap">눌러 보기 — 직접 입력(2026. 10. 24. 처럼 써도 됨)하거나 달력 단추로 고른다</div>
         {/* 고를 수 있는 날: 오늘부터 90일 뒤까지 */}
-        <DateInput name="visit_date" quick="today,tomorrow" min={toISO(t)} max={toISO(addDays(t, 90))}
+        <DateInput name="visit_date" quick="today,tomorrow" min={t ? toISO(t) : undefined} max={t ? toISO(addDays(t, 90)) : undefined}
           onChange={d => setOut(`폼 값: visit_date=${d.value || '(비어 있음)'}`)}>
           <DateInput.Root id="di-book" data-cherrie="date-input">
             <DateInput.Label htmlFor="di-book-in">예약일</DateInput.Label>

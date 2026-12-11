@@ -25,7 +25,7 @@ const GHOST = '[data-cherrie-part="ghost"]';
  *   mode: "single" | "range", weekStart: number, months: number, min: string, max: string,
  *   weekends: boolean, isDisabled: ((d: Date, iso: string) => boolean) | null,
  *   marks: Record<string, any>, markLabel: string, month: string,
- *   name: string, nameStart: string, nameEnd: string, today: string, live: boolean, uid: string,
+ *   name: string, nameStart: string, nameEnd: string, today: string, live: boolean, pending: boolean, uid: string,
  *   view: "days" | "months" | "years", value: string, start: string, end: string, hover: string, focus: string,
  *   vy: number, vm: number, py: number, ys: number,
  *   dir: string | null, drawn: boolean, ghost: { n: number, dir: string, snap: Cal } | null, seq: number,
@@ -78,10 +78,13 @@ export function calInit(o, uid) {
     marks: cleanMarks(parseMarks(o.marks)), markLabel: o.markLabel || "",
     month: /^\d{4}-\d{2}$/.test(o.month || "") ? o.month : "",
     name: o.name || "", nameStart: o.nameStart || "", nameEnd: o.nameEnd || "",
-    today: o.today || U.toISO(U.firstToday()),
-    // 첫 그림의 오늘은 UTC 날짜(date.js firstToday)이고 오늘 표시(aria-current="date")는 붙은 뒤($mount)에 단다. 서버에서 그린 첫 화면과
-    // 브라우저의 첫 그림이 두 쪽 시간대의 「오늘」로 갈리지 않게 한다(수화 어긋남). 붙은 뒤 calLive 가 기기 시간대의 오늘로 바꾸고,
-    // 값·시작 달이 없고 Tab 이 닿는 날이 아직 처음 자리면 그 날을 그 오늘로 다시 잡는다(보는 달 규칙은 calRefocus). 오늘을 고정하려면 today 옵션(data-today)을 준다. 계약 변경(0.2 7단계 input)
+    today: o.today || U.NO_TODAY,
+    // 붙기 전에는 기기 시계를 읽지 않는다. 오늘을 받지 않았으면(today·now 옵션 없음) 자리 날(date.js NO_TODAY)을 쥐고 pending 을 켠다.
+    // 값·시작일·시작 달도 없으면 보는 달을 정할 수 없어 뿌리에 data-today-pending 을 달고(calAttrs) CSS 가 달력 안을 감춘다(자리는 그대로).
+    // 오늘 표시(aria-current="date")도 붙은 뒤($mount)에 단다. 서버에서 그린 첫 화면과 브라우저의 첫 그림이 같다(수화 어긋남 없음).
+    // 붙은 뒤 calLive 가 기기 시간대의 오늘로 바꾸고, 값·시작 달이 없고 Tab 이 닿는 날이 아직 처음 자리면 그 날을 그 오늘로 다시 잡는다
+    // (보는 달 규칙은 calRefocus). 오늘을 고정하려면 today 옵션(data-today)을 준다. 계약 변경(0.2 7단계 input, 0.2 그리는 중 시계 읽기 없앰)
+    pending: !o.today,
     live: false,
     uid,
     view: "days", value: o.value || "", start: o.start || "", end: o.end || "", hover: "", focus: "",
@@ -93,14 +96,14 @@ export function calInit(o, uid) {
 
 /**
  * 붙은 뒤: 이 기기의 시계로 오늘을 다시 정하고 오늘 표시를 켠다(calInit 의 live).
- * 첫 그림(UTC 날짜)에서 잡은 Tab 날이 아직 처음 자리면 기기의 오늘로 다시 잡는다(보는 달까지 따라가는 조건은 calRefocus)
+ * 첫 그림(오늘을 몰라 자리 날이거나 받은 오늘)에서 잡은 Tab 날이 아직 처음 자리면 기기의 오늘로 다시 잡는다(보는 달까지 따라가는 조건은 calRefocus)
  * @param {Cal} c
  * @param {string} today
  * @returns {Cal}
  */
 export function calLive(c, today) {
   if (c.live && c.today === today) return c;
-  return calRefocus(c, { ...c, live: true, today });
+  return calRefocus(c, { ...c, live: true, pending: false, today });
 }
 
 /**
@@ -109,7 +112,7 @@ export function calLive(c, today) {
  * - 바뀌기 전 Tab 날이 처음 자리(오늘에서 나온 자리)였을 때만 다시 잡는다. 사람이 옮긴 Tab 날은 그대로 둔다.
  * - 보는 달은 날 판을 보고 있고 사람·API(setView)가 옮기지 않았을 때(처음 자리의 달)만 Tab 날을 따라간다.
  *   달·연 고르기 판이면 숨은 보는 달을 옮기지 않는다.
- * 한국 0시 30분처럼 첫 그림의 오늘(UTC 날짜)이 기기의 오늘보다 하루 이르면, 붙은 뒤 오늘과 그 오늘로 정한 범위
+ * 첫 그림의 오늘이 기기의 오늘과 다르면(오늘을 받지 않아 몰랐을 때), 붙은 뒤 오늘과 그 오늘로 정한 범위
  * (React 예시의 max={오늘})가 차례로 들어온다. 그때마다 Tab 날이 기기의 오늘을 따른다
  * @param {Cal} prev 바뀌기 전 @param {Cal} next 바뀐 뒤 @returns {Cal}
  */
@@ -322,7 +325,12 @@ export function calPatch(c, patch) {
     else if (k === "mode") n.mode = v === "range" ? "range" : "single";
     else if (k === "marks") n.marks = cleanMarks(parseMarks(v));
     else if (k === "disableWeekends" || k === "weekends") n.weekends = !!v;
-    else if (["min", "max", "markLabel", "name", "nameStart", "nameEnd", "month", "today"].includes(k)) n[k] = v || "";
+    else if (k === "today") {
+      // 빈 값은 「모른다」다. 붙기 전이면 자리 날로 두고 기다린다(calInit 의 pending). 붙은 뒤에는 부르는 쪽이 기기의 오늘을 준다
+      n.today = v || (c.live ? c.today : U.NO_TODAY);
+      n.pending = !v && !c.live;
+    }
+    else if (["min", "max", "markLabel", "name", "nameStart", "nameEnd", "month"].includes(k)) n[k] = v || "";
     else if (k === "isDisabled") n.isDisabled = typeof v === "function" ? v : null;
     else if (["value", "start", "end"].includes(k)) n[k] = v || "";
   });
@@ -604,7 +612,11 @@ export function calNodes(c, send) {
 
 /** 달력 상자(뿌리 또는 팝오버 안 상자)의 속성: 보는 판·달 수
  * @param {Cal} c */
-export const calAttrs = c => ({ "data-view": c.view, "data-months": String(c.months) });
+export const calAttrs = c => ({
+  "data-view": c.view, "data-months": String(c.months),
+  // 오늘을 아직 몰라 보는 달을 정하지 못했다(붙기 전). 값·시작일·시작 달이 있으면 그 달을 그리므로 달지 않는다
+  "data-today-pending": flag(c.pending && !c.value && !c.start && !c.month)
+});
 
 /** 달력 상자의 keydown: 달·연 고르기 판에서 Esc 는 날 판으로(팝오버를 닫지 않는다)
  * @param {Cal} c @param {Send} send
@@ -682,7 +694,7 @@ export const calendar = {
 /** @param {Record<string, any>} o */
 const todayOf = o => U.toISO(U.today({ today: o.today, now: o.now }));
 /** 첫 그림의 오늘(붙기 전, date.js firstToday) @param {Record<string, any>} o */
-const firstTodayOf = o => U.toISO(U.firstToday({ today: o.today, now: o.now }));
+const firstTodayOf = o => { const d = U.firstToday({ today: o.today, now: o.now }); return d ? U.toISO(d) : ""; };
 /** @param {Record<string, any>} o @returns {Record<string, any>} */
 const optsOf = o => ({
   mode: o.mode, weekStart: o.weekStart === "1" ? 1 : 0, months: o.months === "2" ? 2 : 1,

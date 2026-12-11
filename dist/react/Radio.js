@@ -19,3 +19,4 @@ const RadioDot = forwardPart(function RadioDot2({ as, className, children, ...pr
 });
 RadioDot.displayName = "Radio.Dot";
 export const Radio = Object.assign(RadioRoot, { Input: RadioInput, Dot: RadioDot });
+export { RadioInput, RadioDot };

@@ -21,3 +21,27 @@ export declare const Sidebar: ((props: ProviderProps<SpecApi<SidebarSpec>, SpecE
   useApi(): SpecApi<SidebarSpec> | null;
   Headless: HeadlessOf<SidebarSpec>;
 };
+/** `<Sidebar.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SidebarRoot: (typeof Sidebar)["Root"];
+/** `<Sidebar.Brand>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SidebarBrand: (typeof Sidebar)["Brand"];
+/** `<Sidebar.Group>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SidebarGroup: (typeof Sidebar)["Group"];
+/** `<Sidebar.GroupLabel>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SidebarGroupLabel: (typeof Sidebar)["GroupLabel"];
+/** `<Sidebar.List>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SidebarList: (typeof Sidebar)["List"];
+/** `<Sidebar.Item>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SidebarItem: (typeof Sidebar)["Item"];
+/** `<Sidebar.Trigger>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SidebarTrigger: (typeof Sidebar)["Trigger"];
+/** `<Sidebar.Sub>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SidebarSub: (typeof Sidebar)["Sub"];
+/** `<Sidebar.SubItem>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SidebarSubItem: (typeof Sidebar)["SubItem"];
+/** `<Sidebar.Label>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SidebarLabel: (typeof Sidebar)["Label"];
+/** `<Sidebar.Count>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SidebarCount: (typeof Sidebar)["Count"];
+/** `<Sidebar.Chevron>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SidebarChevron: (typeof Sidebar)["Chevron"];

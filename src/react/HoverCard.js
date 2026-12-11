@@ -116,3 +116,5 @@ export const HoverCard = Object.assign(/**
   useApi: H.useApi,
   Headless: H
 });
+// 이름 붙은 내보내기: 서버 구성요소 파일은 점 표기(<HoverCard.Anchor>) 대신 이 이름을 가져다 쓴다
+export { HoverCardAnchor, HoverCardTrigger, HoverCardContent, HoverCardHeader, HoverCardWho, HoverCardName, HoverCardMeta, HoverCardBody, HoverCardFooter };

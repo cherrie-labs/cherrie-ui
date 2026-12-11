@@ -48,3 +48,4 @@ OtpInputHint.displayName = "OtpInput.Hint";
 export const OtpInput = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "OtpInput", Field: OtpInputField, Root: OtpInputRoot, ResendRow: OtpInputResendRow, Timer: OtpInputTimer, Resend: OtpInputResend, Hint: OtpInputHint, useApi: H.useApi, Headless: H });
+export { OtpInputField, OtpInputRoot, OtpInputResendRow, OtpInputTimer, OtpInputResend, OtpInputHint };

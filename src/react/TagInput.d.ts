@@ -15,3 +15,15 @@ export declare const TagInput: ((props: ProviderProps<SpecApi<TagInputSpec>, Spe
   useApi(): SpecApi<TagInputSpec> | null;
   Headless: HeadlessOf<TagInputSpec>;
 };
+/** `<TagInput.Field>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TagInputField: (typeof TagInput)["Field"];
+/** `<TagInput.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TagInputRoot: (typeof TagInput)["Root"];
+/** `<TagInput.Control>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TagInputControl: (typeof TagInput)["Control"];
+/** `<TagInput.Input>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TagInputInput: (typeof TagInput)["Input"];
+/** `<TagInput.Source>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TagInputSource: (typeof TagInput)["Source"];
+/** `<TagInput.Option>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TagInputOption: (typeof TagInput)["Option"];

@@ -93,3 +93,5 @@ export const DoDont = Object.assign(DoDontRoot, {
   List: DoDontList,
   Context: DoDontContext
 });
+// 이름 붙은 내보내기: 서버 구성요소 파일은 점 표기(<DoDont.Item>) 대신 이 이름을 가져다 쓴다
+export { DoDontItem, DoDontExample, DoDontBody, DoDontVerdict, DoDontText, DoDontList, DoDontContext };

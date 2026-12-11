@@ -9,7 +9,15 @@ export declare const Tabs: ((props: ProviderProps<SpecApi<TabsSpec>, SpecEvents<
   Root: StaticPart<"section", { variant?: "segmented" | undefined }>;
   List: StaticPart<"div", {  }>;
   Tab: StaticPart<"button", {  }>;
-  Panel: StaticPart<"div", {  }>;
+  Panel: StaticPart<"div", { value?: string | undefined }>;
   useApi(): SpecApi<TabsSpec> | null;
   Headless: HeadlessOf<TabsSpec>;
 };
+/** `<Tabs.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TabsRoot: (typeof Tabs)["Root"];
+/** `<Tabs.List>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TabsList: (typeof Tabs)["List"];
+/** `<Tabs.Tab>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TabsTab: (typeof Tabs)["Tab"];
+/** `<Tabs.Panel>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TabsPanel: (typeof Tabs)["Panel"];

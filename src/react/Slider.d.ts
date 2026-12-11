@@ -15,3 +15,15 @@ export declare const Slider: ((props: ProviderProps<SpecApi<SliderSpec>, SpecEve
   useApi(): SpecApi<SliderSpec> | null;
   Headless: HeadlessOf<SliderSpec>;
 };
+/** `<Slider.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SliderRoot: (typeof Slider)["Root"];
+/** `<Slider.Header>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SliderHeader: (typeof Slider)["Header"];
+/** `<Slider.Label>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SliderLabel: (typeof Slider)["Label"];
+/** `<Slider.Value>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SliderValue: (typeof Slider)["Value"];
+/** `<Slider.Input>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SliderInput: (typeof Slider)["Input"];
+/** `<Slider.Scale>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SliderScale: (typeof Slider)["Scale"];

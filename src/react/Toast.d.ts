@@ -11,3 +11,7 @@ export declare const Toast: ((props: ProviderProps<SpecApi<ToastSpec>, SpecEvent
   useApi(): SpecApi<ToastSpec> | null;
   Headless: HeadlessOf<ToastSpec>;
 };
+/** `<Toast.Region>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ToastRegion: (typeof Toast)["Region"];
+/** `<Toast.Trigger>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ToastTrigger: (typeof Toast)["Trigger"];

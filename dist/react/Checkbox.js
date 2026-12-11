@@ -39,3 +39,4 @@ const CheckboxDescription = forwardPart(function CheckboxDescription2({ as, clas
 });
 CheckboxDescription.displayName = "Checkbox.Description";
 export const Checkbox = Object.assign(CheckboxRoot, { Input: CheckboxInput, Box: CheckboxBox, Tick: CheckboxTick, Dash: CheckboxDash, Text: CheckboxText, Description: CheckboxDescription });
+export { CheckboxInput, CheckboxBox, CheckboxTick, CheckboxDash, CheckboxText, CheckboxDescription };

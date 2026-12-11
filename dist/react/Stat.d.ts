@@ -19,3 +19,21 @@ export declare const Stat: ((props: ProviderProps<SpecApi<StatSpec>, SpecEvents<
   useApi(): SpecApi<StatSpec> | null;
   Headless: HeadlessOf<StatSpec>;
 };
+/** `<Stat.Group>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StatGroup: (typeof Stat)["Group"];
+/** `<Stat.Item>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StatItem: (typeof Stat)["Item"];
+/** `<Stat.Label>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StatLabel: (typeof Stat)["Label"];
+/** `<Stat.Value>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StatValue: (typeof Stat)["Value"];
+/** `<Stat.Number>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StatNumber: (typeof Stat)["Number"];
+/** `<Stat.Unit>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StatUnit: (typeof Stat)["Unit"];
+/** `<Stat.Delta>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StatDelta: (typeof Stat)["Delta"];
+/** `<Stat.Vs>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StatVs: (typeof Stat)["Vs"];
+/** `<Stat.Spark>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StatSpark: (typeof Stat)["Spark"];

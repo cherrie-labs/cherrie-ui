@@ -19,3 +19,21 @@ export declare const HoverCard: ((props: ProviderProps<SpecApi<HoverCardSpec>, S
   useApi(): SpecApi<HoverCardSpec> | null;
   Headless: HeadlessOf<HoverCardSpec>;
 };
+/** `<HoverCard.Anchor>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const HoverCardAnchor: (typeof HoverCard)["Anchor"];
+/** `<HoverCard.Trigger>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const HoverCardTrigger: (typeof HoverCard)["Trigger"];
+/** `<HoverCard.Content>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const HoverCardContent: (typeof HoverCard)["Content"];
+/** `<HoverCard.Header>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const HoverCardHeader: (typeof HoverCard)["Header"];
+/** `<HoverCard.Who>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const HoverCardWho: (typeof HoverCard)["Who"];
+/** `<HoverCard.Name>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const HoverCardName: (typeof HoverCard)["Name"];
+/** `<HoverCard.Meta>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const HoverCardMeta: (typeof HoverCard)["Meta"];
+/** `<HoverCard.Body>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const HoverCardBody: (typeof HoverCard)["Body"];
+/** `<HoverCard.Footer>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const HoverCardFooter: (typeof HoverCard)["Footer"];

@@ -11,3 +11,17 @@ export declare const Timeline: StaticPart<"ol", {  }> & {
   Description: StaticPart<"p", {  }>;
   Who: StaticPart<"span", {  }>;
 };
+/** `<Timeline.Item>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TimelineItem: (typeof Timeline)["Item"];
+/** `<Timeline.Dot>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TimelineDot: (typeof Timeline)["Dot"];
+/** `<Timeline.Body>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TimelineBody: (typeof Timeline)["Body"];
+/** `<Timeline.Time>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TimelineTime: (typeof Timeline)["Time"];
+/** `<Timeline.Title>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TimelineTitle: (typeof Timeline)["Title"];
+/** `<Timeline.Description>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TimelineDescription: (typeof Timeline)["Description"];
+/** `<Timeline.Who>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TimelineWho: (typeof Timeline)["Who"];

@@ -21,6 +21,9 @@
   --_day: 100%;
   display: inline-grid; width: auto; max-inline-size: none; padding-inline: 0;
 }
+/* 오늘을 아직 모르는 첫 그림(오늘·값·시작 달을 주지 않은 달력의 서버 그림): 보는 달을 정할 수 없어 안을 감추고 자리만 지킨다.
+   붙으면 행동이 이 표시를 떼고 기기의 오늘이 든 달을 보인다 */
+.cherrie-calendar[data-today-pending] > * { visibility: hidden; }
 .cherrie-calendar__head {
   position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: var(--_col);
   column-gap: var(--cherrie-space-24); align-items: center; justify-items: center; min-height: var(--cherrie-control-md);

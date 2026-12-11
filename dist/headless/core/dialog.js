@@ -5,7 +5,7 @@ import { particle } from "./text.js";
 export const DIALOG_PARTS = { root: { find: [{ self: true }], tag: "dialog" }, opener: { find: [{ opener: "data-cherrie-open" }], many: true, read: { haspopup: { attr: "aria-haspopup" } }, tag: "button" }, closer: { find: [{ attr: "data-cherrie-close" }], many: true, tag: "button" }, panel: { find: [{ role: ["dialog", "alertdialog", "document"] }, { part: true }, { self: true }], tag: "div" }, title: { find: [{ idref: "aria-labelledby" }], tag: "h2" }, cancel: { find: [{ part: true }], tag: "button" }, close: { find: [{ part: true }], tag: "button", also: ["closer"] }, body: { find: [{ part: true }], tag: "div" }, footer: { find: [{ part: true }], tag: "div" }, head: { find: [{ part: true }], tag: "div" }, back: { generate: { tag: "button", near: "title", up: 1, where: "prepend", fallback: [{ near: "head", where: "prepend" }, { near: "panel", where: "prepend" }] } } };
 export const DIALOG_CONTROLS = { open: { type: "boolean", get: (s) => s.status === "open", set: (v) => ({ type: v ? "open" : "close" }), normalize: (v) => !!v } };
 function makeSpec(name, variant) {
-  return { name, parts: DIALOG_PARTS, options: { alert: { any: [{ attr: "role", equals: "alertdialog" }, { part: "panel", attr: "role", equals: "alertdialog" }] }, variant: { attr: "data-variant", default: variant, propType: '"dialog" | "drawer"' }, sheet: { attr: "data-sheet-form", present: true }, open: { attr: "open", present: true } }, controls: DIALOG_CONTROLS, create: (init) => createDialog(init) };
+  return { name, parts: DIALOG_PARTS, options: { alert: { any: [{ attr: "role", equals: "alertdialog" }, { part: "panel", attr: "role", equals: "alertdialog" }] }, alertPanel: { part: "panel", attr: "role", equals: "alertdialog", internal: true }, variant: { attr: "data-variant", default: variant, propType: '"dialog" | "drawer"' }, sheet: { attr: "data-sheet-form", present: true }, open: { attr: "open", present: true } }, controls: DIALOG_CONTROLS, create: (init) => createDialog(init) };
 }
 export const dialog = makeSpec("dialog", "dialog");
 export const drawer = makeSpec("drawer", "drawer");
@@ -23,7 +23,7 @@ export function dialogDef(init, holder, tweak = {}) {
   const shared = init.shared || privateShared();
   const stack = isDrawer ? shared("cherrie:drawer-stack", () => createStack(3)) : null;
   const ext = tweak.extend || {};
-  const initial = { status: init.options.open ? "open" : "closed", variant, alert: !!init.options.alert, sheet: !!init.options.sheet, label: init.label || "", openers: Object.fromEntries((init.items.opener || []).map((it) => [it.key, { haspopup: it.haspopup }])), backdropDown: false, pos: null, ...ext.state || {} };
+  const initial = { status: init.options.open ? "open" : "closed", variant, alert: !!init.options.alert, alertPanel: !!init.options.alertPanel, sheet: !!init.options.sheet, label: init.label || "", openers: Object.fromEntries((init.items.opener || []).map((it) => [it.key, { haspopup: it.haspopup }])), backdropDown: false, pos: null, ...ext.state || {} };
   const entry = (s) => ({ id: stackId, label: s.label, close: () => holder.machine.send({ type: "close" }) });
   const position = () => {
     const p = stack ? stack.position(stackId) : null;
@@ -96,7 +96,7 @@ export function dialogDef(init, holder, tweak = {}) {
       }
       case "$options": {
         const o = e.options;
-        const next = { ...s, alert: !!o.alert, sheet: !!o.sheet };
+        const next = { ...s, alert: !!o.alert, alertPanel: !!o.alertPanel, sheet: !!o.sheet };
         if (o.open === true && s.status === "closed") return openIt(next, fx, true);
         if (o.open === false && s.status !== "closed") {
           return { ...next, status: "closed", pos: null, backdropDown: false };
@@ -117,7 +117,7 @@ export function dialogDef(init, holder, tweak = {}) {
     switch (part) {
       case "root": {
         const pos = s.pos;
-        const attrs = { "data-open": flag(s.status !== "closed"), "data-closing": flag(s.status === "closing"), "data-sheet-form": flag(!!s.sheet) };
+        const attrs = { role: s.alert && !s.alertPanel ? "alertdialog" : void 0, "data-open": flag(s.status !== "closed"), "data-closing": flag(s.status === "closing"), "data-sheet-form": flag(!!s.sheet) };
         let style;
         if (isDrawer) {
           attrs["data-level"] = pos ? String(pos.level) : s.status === "closing" ? void 0 : null;
@@ -142,6 +142,7 @@ export function dialogDef(init, holder, tweak = {}) {
         } });
       }
       case "closer":
+      case "cancel":
         return bundle({}, { click: () => send({ type: "close" }) });
       case "back": {
         const pos = s.pos;

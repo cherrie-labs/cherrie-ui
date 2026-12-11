@@ -8,8 +8,9 @@ import { useToday } from './api.js';
 const { useState } = React;
 
 export default function CalendarDemo() {
-  // 오늘(첫 그림은 UTC 날짜, 붙은 뒤 문서의 기준 시각이나 기기 시계. api.js useToday)
-  const todayISO = toISO(useToday());
+  // 오늘(첫 그림에서는 모른다. 붙은 뒤 문서의 기준 시각이나 기기 시계. api.js useToday)
+  const t = useToday();
+  const todayISO = t ? toISO(t) : undefined;
   const [book, setBook] = useState('아직 없음');
   const [range, setRange] = useState('2026-10-12 ~ 2026-10-20');
   return (

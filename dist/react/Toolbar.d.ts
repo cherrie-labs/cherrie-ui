@@ -15,3 +15,13 @@ export declare const Toolbar: ((props: ProviderProps<SpecApi<ToolbarSpec>, SpecE
   useApi(): SpecApi<ToolbarSpec> | null;
   Headless: HeadlessOf<ToolbarSpec>;
 };
+/** `<Toolbar.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ToolbarRoot: (typeof Toolbar)["Root"];
+/** `<Toolbar.Items>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ToolbarItems: (typeof Toolbar)["Items"];
+/** `<Toolbar.Group>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ToolbarGroup: (typeof Toolbar)["Group"];
+/** `<Toolbar.Separator>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ToolbarSeparator: (typeof Toolbar)["Separator"];
+/** `<Toolbar.Item>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ToolbarItem: (typeof Toolbar)["Item"];

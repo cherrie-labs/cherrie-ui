@@ -24,3 +24,4 @@ TooltipContent.displayName = "Tooltip.Content";
 export const Tooltip = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Tooltip", Anchor: TooltipAnchor, Trigger: TooltipTrigger, Content: TooltipContent, useApi: H.useApi, Headless: H });
+export { TooltipAnchor, TooltipTrigger, TooltipContent };

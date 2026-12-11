@@ -34,3 +34,4 @@ const HeadingActions = forwardPart(function HeadingActions2({ as, className, chi
 });
 HeadingActions.displayName = "Heading.Actions";
 export const Heading = Object.assign(HeadingRoot, { Eyebrow: HeadingEyebrow, Description: HeadingDescription, Group: HeadingGroup, Row: HeadingRow, Actions: HeadingActions });
+export { HeadingEyebrow, HeadingDescription, HeadingGroup, HeadingRow, HeadingActions };

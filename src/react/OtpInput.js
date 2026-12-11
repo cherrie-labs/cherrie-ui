@@ -113,3 +113,5 @@ export const OtpInput = Object.assign(/**
   useApi: H.useApi,
   Headless: H
 });
+// 이름 붙은 내보내기: 서버 구성요소 파일은 점 표기(<OtpInput.Field>) 대신 이 이름을 가져다 쓴다
+export { OtpInputField, OtpInputRoot, OtpInputResendRow, OtpInputTimer, OtpInputResend, OtpInputHint };
