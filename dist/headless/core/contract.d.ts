@@ -1,4 +1,4 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/contract.d.ts. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/contract.d.ts. 다시 만들기: node scripts/build_packages.mjs */
 /*
  * Cherrie 헤드리스 계약 타입.
  *

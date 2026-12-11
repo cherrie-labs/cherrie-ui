@@ -1,4 +1,4 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/slider.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/slider.js. 다시 만들기: node scripts/build_packages.mjs */
 import { createMachine, bundle } from "./machine.js";
 const num = (v, d) => {
   if (v == null || v === "") return d;
@@ -28,34 +28,8 @@ function stepOf(v) {
   const n = Number(v);
   return Number.isFinite(n) && n > 0 ? n : 1;
 }
-const CONTROLS = {
-  value: {
-    // range 는 늘 값이 있다(null 이 없다). nullable 을 달지 않아 알리는 값의 타입이 number 다
-    type: "number",
-    get: (s) => s.value,
-    set: (v) => ({ type: "set-value", value: v }),
-    normalize: (v) => num(v, 0)
-  }
-};
-export const slider = {
-  name: "slider",
-  parts: {
-    root: { find: [{ self: true }], tag: "div" },
-    input: { find: [{ native: "input[type=range]" }], tag: "input" },
-    output: { find: [{ native: "output" }], tag: "output" }
-  },
-  options: {
-    unit: { attr: "data-unit" },
-    format: { attr: "data-format" },
-    value: { part: "input", prop: "value" },
-    min: { part: "input", attr: "min" },
-    max: { part: "input", attr: "max" },
-    step: { part: "input", attr: "step" },
-    disabled: { part: "input", prop: "disabled" }
-  },
-  controls: CONTROLS,
-  create: (init) => createSlider(init)
-};
+const CONTROLS = { value: { type: "number", get: (s) => s.value, set: (v) => ({ type: "set-value", value: v }), normalize: (v) => num(v, 0) } };
+export const slider = { name: "slider", parts: { root: { find: [{ self: true }], tag: "div" }, input: { find: [{ native: "input[type=range]" }], tag: "input" }, output: { find: [{ native: "output" }], tag: "output" } }, options: { unit: { attr: "data-unit" }, format: { attr: "data-format" }, value: { part: "input", prop: "value" }, min: { part: "input", attr: "min" }, max: { part: "input", attr: "max" }, step: { part: "input", attr: "step" }, disabled: { part: "input", prop: "disabled" } }, controls: CONTROLS, create: (init) => createSlider(init) };
 export function createSlider(init) {
   const o = init.options;
   const unit = String(o.unit || "");
@@ -75,10 +49,7 @@ export function createSlider(init) {
         return value === s.value ? s : { ...s, value };
       }
       case "$options": {
-        const n = (
-          /** @type {any} */
-          e.options
-        );
+        const n = e.options;
         const r = { min: num(n.min, 0), max: num(n.max, 100), step: stepOf(n.step) };
         return { ...s, ...r, disabled: !!n.disabled, value: snapRange(num(n.value, s.value), r) };
       }
@@ -89,9 +60,7 @@ export function createSlider(init) {
   function props(s, part, key, send) {
     switch (part) {
       case "input":
-        return bundle({ value: String(s.value), min: String(s.min), max: String(s.max), "aria-valuetext": fmt(s.value) }, {
-          input: (ev, info) => send({ type: "input", value: info.value })
-        }, { "--_p": String(ratio(s)) });
+        return bundle({ value: String(s.value), min: String(s.min), max: String(s.max), "aria-valuetext": fmt(s.value) }, { input: (ev, info) => send({ type: "input", value: info.value }) }, { "--_p": String(ratio(s)) });
       case "output":
         return bundle({ "data-cherrie-part": "output" });
       default:
@@ -101,16 +70,5 @@ export function createSlider(init) {
   function children(s, part) {
     return part === "output" ? [fmt(s.value)] : void 0;
   }
-  return createMachine({
-    controls: CONTROLS,
-    initial,
-    transition,
-    props,
-    children,
-    api: (send, get) => ({
-      getValue: () => get().value,
-      set: (v) => send({ type: "set-value", value: v }),
-      setValue: (v) => send({ type: "set-value", value: v })
-    })
-  });
+  return createMachine({ controls: CONTROLS, initial, transition, props, children, api: (send, get) => ({ getValue: () => get().value, set: (v) => send({ type: "set-value", value: v }), setValue: (v) => send({ type: "set-value", value: v }) }) });
 }

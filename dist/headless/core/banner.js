@@ -1,30 +1,13 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/banner.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/banner.js. 다시 만들기: node scripts/build_packages.mjs */
 import { createMachine, flag, ref, bundle } from "./machine.js";
-export const banner = {
-  name: "banner",
-  parts: {
-    root: { find: [{ self: true }], tag: "div" },
-    closer: { find: [{ attr: "data-cherrie-close" }], many: true, tag: "button" }
-  },
-  options: {
-    hidden: { attr: "hidden", present: true }
-  },
-  create: (init) => createBanner(init)
-};
+export const banner = { name: "banner", parts: { root: { find: [{ self: true }], tag: "div" }, closer: { find: [{ attr: "data-cherrie-close" }], many: true, tag: "button" } }, options: { hidden: { attr: "hidden", present: true } }, create: (init) => createBanner(init) };
 export function createBanner(init) {
   const initial = { status: init.options.hidden ? "hidden" : "shown" };
   function transition(s, e, fx) {
     switch (e.type) {
       case "dismiss":
         if (s.status !== "shown") return s;
-        fx.push({
-          type: "emit",
-          target: ref("root"),
-          name: `cherrie-${init.name}:dismiss`,
-          cancelable: true,
-          detail: { banner: ref("root") },
-          then: { type: "dismiss-ok" }
-        });
+        fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:dismiss`, cancelable: true, detail: { banner: ref("root") }, then: { type: "dismiss-ok" } });
         return s;
       case "dismiss-ok":
         if (s.status !== "shown") return s;
@@ -35,8 +18,7 @@ export function createBanner(init) {
       case "show":
         return s.status === "shown" ? s : { status: "shown" };
       case "$options": {
-        const hidden = !!/** @type {Record<string, string | null | undefined>} */
-        e.options.hidden;
+        const hidden = !!e.options.hidden;
         if (hidden && s.status === "shown") return { status: "hidden" };
         if (!hidden && s.status === "hidden") return { status: "shown" };
         return s;
@@ -55,13 +37,5 @@ export function createBanner(init) {
         return bundle();
     }
   }
-  return createMachine({
-    initial,
-    transition,
-    props,
-    api: (send) => ({
-      dismiss: () => send({ type: "dismiss" }),
-      show: () => send({ type: "show" })
-    })
-  });
+  return createMachine({ initial, transition, props, api: (send) => ({ dismiss: () => send({ type: "dismiss" }), show: () => send({ type: "show" }) }) });
 }

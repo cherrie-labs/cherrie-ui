@@ -1,4 +1,4 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/vanilla/apply.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/vanilla/apply.js. 다시 만들기: node scripts/build_packages.mjs */
 import { asOwnWrite } from "../dom/own-write.js";
 import { stackAttr } from "../dom/attr-merge.js";
 import { SETTLE_EVENTS, settleValue } from "../dom/settle.js";
@@ -12,16 +12,8 @@ function dispatch(el, name, e) {
   const st = states.get(el);
   if (!st) return;
   [...st.owners.values()].forEach((sh) => {
-    const h = sh.bundle.on && sh.bundle.on[
-      /** @type {EventName} */
-      name
-    ];
-    if (h) h(
-      /** @type {NeutralEvent} */
-      /** @type {unknown} */
-      e,
-      sh.info(e, el)
-    );
+    const h = sh.bundle.on && sh.bundle.on[name];
+    if (h) h(e, sh.info(e, el));
   });
   if (SETTLE_EVENTS.has(name)) settleValue(el, liveValue(el), e);
 }
@@ -48,27 +40,18 @@ function write(el, st) {
       if (v !== void 0) style.set(k, v);
     });
     Object.entries(sh.bundle.on || {}).forEach(([n, fn]) => {
-      if (
-        /** @type {import("../core/contract").Handler | undefined} */
-        fn
-      ) events.add(n);
+      if (fn) events.add(n);
     });
   });
   attrs.forEach((v, k) => {
     if (BOOL_LIVE.has(k)) {
       const bv = v === true || v === "" || v === "true";
-      if (
-        /** @type {any} */
-        el[k] !== bv
-      ) el[k] = bv;
+      if (el[k] !== bv) el[k] = bv;
       return;
     }
     if (LIVE_PROPS.has(k)) {
       const sv2 = v === null || v === false ? "" : String(v);
-      if (
-        /** @type {any} */
-        el[k] !== sv2
-      ) asOwnWrite(() => {
+      if (el[k] !== sv2) asOwnWrite(() => {
         el[k] = sv2;
       });
       return;
@@ -81,10 +64,7 @@ function write(el, st) {
     const sv = v === true ? "" : String(v);
     if (el.getAttribute(k) !== sv) el.setAttribute(k, sv);
   });
-  const css = (
-    /** @type {any} */
-    el.style
-  );
+  const css = el.style;
   style.forEach((v, k) => {
     if (v === null) {
       css.removeProperty(k);
@@ -110,10 +90,7 @@ export function applyBundle(el, b, info, owner = ANON) {
     states.set(el, st);
   }
   const prev = st.owners.get(owner);
-  const sh = { bundle: (
-    /** @type {PropBundle} */
-    b
-  ), info, attrs: prev ? prev.attrs : /* @__PURE__ */ new Set(), styles: prev ? prev.styles : /* @__PURE__ */ new Set() };
+  const sh = { bundle: b, info, attrs: prev ? prev.attrs : /* @__PURE__ */ new Set(), styles: prev ? prev.styles : /* @__PURE__ */ new Set() };
   Object.entries(b.attrs || {}).forEach(([k, v]) => {
     if (v !== void 0 && !LIVE_PROPS.has(k)) sh.attrs.add(k);
   });
@@ -132,20 +109,13 @@ export function mergeBundles(list) {
       if (!capture.includes(n)) capture.push(n);
     });
     Object.entries(b.attrs || {}).forEach(([k, v]) => {
-      if (v !== void 0) attrs[k] = /** @type {import("../core/contract").AttrValue} */
-      stackAttr(k, attrs[k], v);
+      if (v !== void 0) attrs[k] = stackAttr(k, attrs[k], v);
     });
     Object.assign(style, b.style || {});
     Object.entries(b.on || {}).forEach(([name, fn]) => {
       if (!fn) return;
-      const prev = on[
-        /** @type {EventName} */
-        name
-      ];
-      on[
-        /** @type {EventName} */
-        name
-      ] = prev ? (e, i) => {
+      const prev = on[name];
+      on[name] = prev ? (e, i) => {
         prev(e, i);
         fn(e, i);
       } : fn;
@@ -156,10 +126,7 @@ export function mergeBundles(list) {
 export function restore(el, owner = ANON) {
   const st = states.get(el);
   if (!st || !st.owners.has(owner)) return;
-  const gone = (
-    /** @type {Share} */
-    st.owners.get(owner)
-  );
+  const gone = st.owners.get(owner);
   st.owners.delete(owner);
   const stillAttrs = /* @__PURE__ */ new Set(), stillStyles = /* @__PURE__ */ new Set();
   st.owners.forEach((sh) => {
@@ -170,11 +137,7 @@ export function restore(el, owner = ANON) {
     if (stillAttrs.has(k) || !st.orig.has(k)) return;
     const v = st.orig.get(k);
     if (v === null) el.removeAttribute(k);
-    else el.setAttribute(
-      k,
-      /** @type {string} */
-      v
-    );
+    else el.setAttribute(k, v);
     st.orig.delete(k);
   });
   gone.styles.forEach((k) => {
@@ -185,10 +148,7 @@ export function restore(el, owner = ANON) {
 }
 const vkeys = /* @__PURE__ */ new WeakMap();
 export function reconcile(parent, vchildren, ctx) {
-  const doc = (
-    /** @type {Document} */
-    parent.ownerDocument
-  );
+  const doc = parent.ownerDocument;
   const old = /* @__PURE__ */ new Map();
   parent.childNodes.forEach((n) => {
     const k = vkeys.get(n);

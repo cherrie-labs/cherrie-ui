@@ -1,4 +1,4 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/dom/effects.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/dom/effects.js. 다시 만들기: node scripts/build_packages.mjs */
 import { asOwnWrite } from "./own-write.js";
 import { moveInto as moveMarked, moveBack, holderOf } from "./move.js";
 import { baselineOf } from "./baseline.js";
@@ -7,11 +7,7 @@ export const TABBABLE = 'a[href],button:not([disabled]),input:not([disabled]),se
 export const FIELD = 'input,textarea,select,[contenteditable]:not([contenteditable="false"]),[data-no-drag]';
 export function inField(target, el) {
   try {
-    const f = target && /** @type {Node} */
-    target.nodeType === 1 ? (
-      /** @type {Element} */
-      target.closest(FIELD)
-    ) : null;
+    const f = target && target.nodeType === 1 ? target.closest(FIELD) : null;
     return !!f && (!el || el.contains(f));
   } catch {
     return false;
@@ -30,17 +26,11 @@ export function watchModals(doc) {
   const order = [];
   modalOrders.set(doc, order);
   doc.addEventListener("beforetoggle", (e) => {
-    const t = (
-      /** @type {Element | null} */
-      e.target
-    );
+    const t = e.target;
     if (!t || t.tagName !== "DIALOG") return;
     const i = order.indexOf(t);
     if (i >= 0) order.splice(i, 1);
-    if (
-      /** @type {ToggleEvent} */
-      e.newState === "open"
-    ) order.push(t);
+    if (e.newState === "open") order.push(t);
   }, true);
 }
 function topModal(doc) {
@@ -64,8 +54,7 @@ function restoreDefault(target, mode) {
   const fire = (name) => target.dispatchEvent(new View.Event(name, { bubbles: true }));
   const base = baselineOf(target, mode);
   if ("selectedOptions" in target) {
-    const opts = [.../** @type {HTMLSelectElement} */
-    target.options];
+    const opts = [...target.options];
     if (!opts.some((o, i) => o.selected !== !!base.selected[i])) return;
     opts.forEach((o, i) => {
       o.selected = !!base.selected[i];
@@ -74,10 +63,7 @@ function restoreDefault(target, mode) {
     return;
   }
   if (!("defaultValue" in target) || !("setRangeText" in target)) return;
-  const el = (
-    /** @type {HTMLInputElement} */
-    target
-  );
+  const el = target;
   const proto = Object.getPrototypeOf(el);
   if (el.type === "checkbox" || el.type === "radio") {
     if (el.checked === base.checked) return;
@@ -130,16 +116,8 @@ export function createEffectRunner(io) {
   const one = (r) => {
     const v = r ? io.resolve(r) : null;
     let el = Array.isArray(v) ? v[0] || null : v || null;
-    if (el && /** @type {Ref} */
-    r.closest) el = el.closest(partSel(
-      /** @type {Ref} */
-      r.closest
-    ));
-    if (el && /** @type {Ref} */
-    r.inner) el = el.querySelector(partSel(
-      /** @type {Ref} */
-      r.inner
-    )) || el;
+    if (el && r.closest) el = el.closest(partSel(r.closest));
+    if (el && r.inner) el = el.querySelector(partSel(r.inner)) || el;
     return el;
   };
   const all = (r) => {
@@ -150,11 +128,7 @@ export function createEffectRunner(io) {
     if (!dead && e) io.send(e);
   };
   const within = (box, el) => !!box && !!el && (box === el || box.contains(el));
-  const viewOf = (el) => (
-    /** @type {Window & typeof globalThis} */
-    /** @type {Document} */
-    el.ownerDocument.defaultView
-  );
+  const viewOf = (el) => el.ownerDocument.defaultView;
   function reducedMotion(el) {
     const win = viewOf(el);
     return !!win && typeof win.matchMedia === "function" && win.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -201,10 +175,7 @@ export function createEffectRunner(io) {
   }
   function moveInto(el, modal) {
     if (!homes.has(el)) homes.set(el, { parent: el.parentNode, next: el.nextSibling });
-    const pop = (
-      /** @type {HTMLElement} */
-      el
-    );
+    const pop = el;
     const open = el.matches(":popover-open");
     if (open) pop.hidePopover();
     modal.appendChild(el);
@@ -223,34 +194,15 @@ export function createEffectRunner(io) {
   function writeClipboard(win, text, ms = 1e3) {
     const nav = win && win.navigator;
     if (!(nav && nav.clipboard && nav.clipboard.writeText)) return Promise.reject(new Error("no clipboard"));
-    return Promise.race([
-      nav.clipboard.writeText(text),
-      new Promise((_, no) => {
-        setTimeout(() => {
-          no(new Error("timeout"));
-        }, ms);
-      })
-    ]);
+    return Promise.race([nav.clipboard.writeText(text), new Promise((_, no) => {
+      setTimeout(() => {
+        no(new Error("timeout"));
+      }, ms);
+    })]);
   }
   function measure(el, css) {
     const r = el.getBoundingClientRect();
-    const out = {
-      offsetLeft: el.offsetLeft || 0,
-      offsetTop: el.offsetTop || 0,
-      offsetWidth: el.offsetWidth || 0,
-      offsetHeight: el.offsetHeight || 0,
-      rect: { top: r.top, bottom: r.bottom, left: r.left, right: r.right, width: r.width, height: r.height },
-      scrollTop: el.scrollTop || 0,
-      scrollLeft: el.scrollLeft || 0,
-      scrollHeight: el.scrollHeight || 0,
-      scrollWidth: el.scrollWidth || 0,
-      clientHeight: el.clientHeight || 0,
-      clientWidth: el.clientWidth || 0,
-      css: (
-        /** @type {Record<string, string>} */
-        {}
-      )
-    };
+    const out = { offsetLeft: el.offsetLeft || 0, offsetTop: el.offsetTop || 0, offsetWidth: el.offsetWidth || 0, offsetHeight: el.offsetHeight || 0, rect: { top: r.top, bottom: r.bottom, left: r.left, right: r.right, width: r.width, height: r.height }, scrollTop: el.scrollTop || 0, scrollLeft: el.scrollLeft || 0, scrollHeight: el.scrollHeight || 0, scrollWidth: el.scrollWidth || 0, clientHeight: el.clientHeight || 0, clientWidth: el.clientWidth || 0, css: {} };
     if (css && css.length) {
       const cs = viewOf(el).getComputedStyle(el);
       css.forEach((name) => {
@@ -317,8 +269,7 @@ export function createEffectRunner(io) {
       const doc = first.ownerDocument;
       const onKey = (e) => {
         if (e.key !== "Tab") return;
-        const items = [.../** @type {NodeListOf<HTMLElement>} */
-        first.querySelectorAll(TABBABLE)].filter((el) => el.checkVisibility ? el.checkVisibility() : true);
+        const items = [...first.querySelectorAll(TABBABLE)].filter((el) => el.checkVisibility ? el.checkVisibility() : true);
         if (!items.length) return;
         const head = items[0], tail = items[items.length - 1], at = doc.activeElement;
         if (e.shiftKey && (at === head || at === first)) {
@@ -373,10 +324,7 @@ export function createEffectRunner(io) {
           const given = h.getAttribute("data-toc-label");
           let label = given !== null ? given.trim() : "";
           if (given === null) {
-            const c = (
-              /** @type {Element} */
-              h.cloneNode(true)
-            );
+            const c = h.cloneNode(true);
             c.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
             if (h.id) c.querySelectorAll("a[href]").forEach((a) => {
               const href = a.getAttribute("href") || "";
@@ -540,19 +488,12 @@ export function createEffectRunner(io) {
         const detail = {};
         Object.entries(fx.detail || {}).forEach(([k, v]) => {
           const isRef = (x) => x && typeof x === "object" && "$part" in x;
-          if (isRef(v) && /** @type {any} */
-          v.text) {
-            const t = one(
-              /** @type {Ref} */
-              v
-            );
+          if (isRef(v) && v.text) {
+            const t = one(v);
             detail[k] = t ? t.innerText ?? t.textContent : "";
             return;
           }
-          detail[k] = isRef(v) ? one(
-            /** @type {Ref} */
-            v
-          ) : Array.isArray(v) && v.length && v.every(isRef) ? v.map(one) : v;
+          detail[k] = isRef(v) ? one(v) : Array.isArray(v) && v.length && v.every(isRef) ? v.map(one) : v;
         });
         const init = { bubbles: true, cancelable: !!fx.cancelable };
         const ev = fx.native ? new Event(fx.name, init) : new CustomEvent(fx.name, { ...init, detail });
@@ -591,16 +532,7 @@ export function createEffectRunner(io) {
         stopWatch(fx.id);
         if (!el) return;
         const win = viewOf(el);
-        const report = (reason) => send({
-          type: fx.then,
-          reason,
-          scrollTop: el.scrollTop,
-          scrollLeft: el.scrollLeft,
-          scrollWidth: el.scrollWidth,
-          scrollHeight: el.scrollHeight,
-          clientWidth: el.clientWidth,
-          clientHeight: el.clientHeight
-        });
+        const report = (reason) => send({ type: fx.then, reason, scrollTop: el.scrollTop, scrollLeft: el.scrollLeft, scrollWidth: el.scrollWidth, scrollHeight: el.scrollHeight, clientWidth: el.clientWidth, clientHeight: el.clientHeight });
         const onScroll = () => report("scroll");
         el.addEventListener("scroll", onScroll, { passive: true });
         const ro = win && win.ResizeObserver ? new win.ResizeObserver(() => report("resize")) : null;
@@ -663,10 +595,7 @@ export function createEffectRunner(io) {
       case "clipboard": {
         const src = "from" in fx ? one(fx.from) : null;
         const at = src || ("target" in fx && fx.target ? one(fx.target) : null);
-        const win = at ? viewOf(at) : (
-          /** @type {any} */
-          globalThis.window || null
-        );
+        const win = at ? viewOf(at) : globalThis.window || null;
         const done = (ev) => {
           if (ev) send(ev);
         };
@@ -674,10 +603,7 @@ export function createEffectRunner(io) {
           done(fx.otherwise);
           return;
         }
-        writeClipboard(win, src ? lineText(src) : (
-          /** @type {{ text: string }} */
-          fx.text
-        ), fx.timeout).then(() => done(fx.then), () => done(fx.otherwise));
+        writeClipboard(win, src ? lineText(src) : fx.text, fx.timeout).then(() => done(fx.then), () => done(fx.otherwise));
         return;
       }
       case "select-text": {
@@ -795,10 +721,7 @@ export function createEffectRunner(io) {
         });
         return;
       case "fill": {
-        const el = (
-          /** @type {any} */
-          one(fx.target)
-        );
+        const el = one(fx.target);
         if (!el || !("value" in el)) return;
         const desc = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), "value");
         if (desc && desc.set) desc.set.call(el, fx.value);
@@ -1009,36 +932,28 @@ export function createEffectRunner(io) {
         return;
       }
       default:
-        throw new Error(`Cherrie headless: 모르는 효과 ${/** @type {any} */
-        fx.type}`);
+        throw new Error(`Cherrie headless: 모르는 효과 ${fx.type}`);
     }
   }
-  return {
-    /** @param {Effect[]} effects */
-    run(effects) {
-      effects.forEach(run1);
-    },
-    destroy() {
-      dead = true;
-      timers.forEach((t) => clearTimeout(t));
-      timers.clear();
-      keyListeners.forEach((off) => off());
-      keyListeners.clear();
-      exits.clear();
-      [...watchers.keys()].forEach(stopWatch);
-      [...listeners.values()].forEach((off) => off());
-      remembered.clear();
-      const open = new Set([...hosts.values()].filter((d) => (
-        /** @type {HTMLDialogElement} */
-        d.open
-      )));
-      moved.forEach((el) => moveBack(el));
-      moved.clear();
-      hosts.clear();
-      marked.clear();
-      open.forEach((d) => {
-        if (d.isConnected) d.close();
-      });
-    }
-  };
+  return { run(effects) {
+    effects.forEach(run1);
+  }, destroy() {
+    dead = true;
+    timers.forEach((t) => clearTimeout(t));
+    timers.clear();
+    keyListeners.forEach((off) => off());
+    keyListeners.clear();
+    exits.clear();
+    [...watchers.keys()].forEach(stopWatch);
+    [...listeners.values()].forEach((off) => off());
+    remembered.clear();
+    const open = new Set([...hosts.values()].filter((d) => d.open));
+    moved.forEach((el) => moveBack(el));
+    moved.clear();
+    hosts.clear();
+    marked.clear();
+    open.forEach((d) => {
+      if (d.isConnected) d.close();
+    });
+  } };
 }

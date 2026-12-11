@@ -301,9 +301,11 @@ export const DataTable = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(mode, pageSize, total, rowOpen, search)·제어 값(sort, selected, expanded, search, pageSize, page)·on<사건> 을 prop 으로 받는다
  * @param {import("./types.js").ProviderProps<Api> & { mode?: string; total?: number; rowOpen?: boolean; sort?: string | null; defaultSort?: string | null; onSortChange?: (sort: string) => void; selected?: readonly string[] | null; defaultSelected?: readonly string[] | null; onSelectedChange?: (selected: readonly string[]) => void; expanded?: readonly string[] | null; defaultExpanded?: readonly string[] | null; onExpandedChange?: (expanded: readonly string[]) => void; search?: string | null; defaultSearch?: string | null; onSearchChange?: (search: string) => void; pageSize?: number | null; defaultPageSize?: number | null; onPageSizeChange?: (pageSize: number) => void; page?: number | null; defaultPage?: number | null; onPageChange?: (page: number) => void }} props
  * @returns {React.ReactElement}
- */ function DataTable(props) {
+ */ function Provider(props) {
   return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
 }, {
+  // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
+  displayName: "DataTable",
   Root: DataTableRoot,
   Header: DataTableHeader,
   Toolbar: DataTableToolbar,

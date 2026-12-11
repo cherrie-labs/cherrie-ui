@@ -1,49 +1,31 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/date-range-input.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/date-range-input.js. 다시 만들기: node scripts/build_packages.mjs */
 import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor } from "./machine.js";
 import * as U from "./date.js";
 import { ERROR_PART, errorProps, errorChildren, describedBy, invalidAttrs, ERROR_OWNER } from "./field-error.js";
 import { calUid, calInit, calStep, calNodes, calAttrs, calKeydown, calPatch, calSetRange, calReset, calLive, DAY_FOCUS } from "./calendar.js";
 import { example, showISO, dateProblem, calOptions, popMousedown, composing, DATE_OPTIONS, kindOf, weekStartOf, todayISO, firstTodayISO, dateUid } from "./date-input.js";
-const PRESETS = {
-  today: { label: "오늘", at: (t) => [t, t] },
-  last7: { label: "지난 7일", at: (t) => [U.addDays(t, -6), t] },
-  last30: { label: "지난 30일", at: (t) => [U.addDays(t, -29), t] },
-  thisMonth: { label: "이번 달", at: (t) => [U.startOfMonth(t), U.endOfMonth(t)] },
-  lastMonth: { label: "지난달", at: (t) => {
-    const p = U.addMonths(U.startOfMonth(t), -1);
-    return [p, U.endOfMonth(p)];
-  } },
-  /* 미래 쪽 — 기본 묶음에는 없고 data-presets 로 고른다 */
-  tomorrow: { label: "내일", at: (t) => {
-    const n = U.addDays(t, 1);
-    return [n, n];
-  } },
-  next7: { label: "다음 7일", at: (t) => [t, U.addDays(t, 6)] },
-  next30: { label: "다음 30일", at: (t) => [t, U.addDays(t, 29)] },
-  thisWeek: { label: "이번 주", at: (t, ws) => [U.startOfWeek(t, ws), U.endOfWeek(t, ws)] },
-  nextWeek: { label: "다음 주", at: (t, ws) => {
-    const n = U.addDays(U.startOfWeek(t, ws), 7);
-    return [n, U.endOfWeek(n, ws)];
-  } },
-  weekend: { label: "이번 주말", at: (t) => {
-    const w = t.getDay();
-    if (w === 0) return [t, t];
-    const sat = U.addDays(t, w === 6 ? 0 : 6 - w);
-    return [sat, U.addDays(sat, 1)];
-  } },
-  nextMonth: { label: "다음 달", at: (t) => {
-    const n = U.addMonths(U.startOfMonth(t), 1);
-    return [n, U.endOfMonth(n)];
-  } }
-};
+const PRESETS = { today: { label: "오늘", at: (t) => [t, t] }, last7: { label: "지난 7일", at: (t) => [U.addDays(t, -6), t] }, last30: { label: "지난 30일", at: (t) => [U.addDays(t, -29), t] }, thisMonth: { label: "이번 달", at: (t) => [U.startOfMonth(t), U.endOfMonth(t)] }, lastMonth: { label: "지난달", at: (t) => {
+  const p = U.addMonths(U.startOfMonth(t), -1);
+  return [p, U.endOfMonth(p)];
+} }, tomorrow: { label: "내일", at: (t) => {
+  const n = U.addDays(t, 1);
+  return [n, n];
+} }, next7: { label: "다음 7일", at: (t) => [t, U.addDays(t, 6)] }, next30: { label: "다음 30일", at: (t) => [t, U.addDays(t, 29)] }, thisWeek: { label: "이번 주", at: (t, ws) => [U.startOfWeek(t, ws), U.endOfWeek(t, ws)] }, nextWeek: { label: "다음 주", at: (t, ws) => {
+  const n = U.addDays(U.startOfWeek(t, ws), 7);
+  return [n, U.endOfWeek(n, ws)];
+} }, weekend: { label: "이번 주말", at: (t) => {
+  const w = t.getDay();
+  if (w === 0) return [t, t];
+  const sat = U.addDays(t, w === 6 ? 0 : 6 - w);
+  return [sat, U.addDays(sat, 1)];
+} }, nextMonth: { label: "다음 달", at: (t) => {
+  const n = U.addMonths(U.startOfMonth(t), 1);
+  return [n, U.endOfMonth(n)];
+} } };
 const DEFAULT_PRESETS = "today,last7,last30,thisMonth,lastMonth";
 const WIDE = "(min-width: 1024px)";
 const REQUIRED_MSG = "기간을 입력해 주세요.";
-const days = (a, b) => Math.round(
-  /** @type {any} */
-  (U.parseISO(b) - /** @type {any} */
-  U.parseISO(a)) / 864e5
-) + 1;
+const days = (a, b) => Math.round((U.parseISO(b) - U.parseISO(a)) / 864e5) + 1;
 const rangeValue = (s) => s.start || s.end ? `${s.start}/${s.end}` : "";
 const off = (s) => s.disabled || s.readOnly;
 function readTexts(s) {
@@ -57,65 +39,15 @@ function readTexts(s) {
   if (msg) return { error: msg };
   return { start: "date" in rs ? U.toISO(rs.date) : "", end: "date" in re ? U.toISO(re.date) : "" };
 }
-const CONTROLS = {
-  value: {
-    type: "string",
-    get: (s) => rangeValue(s),
-    set: (v) => ({ type: "set-range", value: v }),
-    normalize: (v) => {
-      const [a = "", b = ""] = String(v ?? "").split("/");
-      const s = U.parseISO(a) ? a : "", e = U.parseISO(b) ? b : "";
-      return s || e ? `${s}/${e}` : "";
-    },
-    keep: (next, prev, fx) => [
-      next.error ? { ...next, start: prev.start, end: prev.end } : { ...next, start: prev.start, end: prev.end, startText: showISO(prev.start, next.format), endText: showISO(prev.end, next.format) },
-      fx.filter((f) => !(f.type === "emit" && /change$/.test(f.name)))
-    ]
-  }
-};
+const CONTROLS = { value: { type: "string", get: (s) => rangeValue(s), set: (v) => ({ type: "set-range", value: v }), normalize: (v) => {
+  const [a = "", b = ""] = String(v ?? "").split("/");
+  const s = U.parseISO(a) ? a : "", e = U.parseISO(b) ? b : "";
+  return s || e ? `${s}/${e}` : "";
+}, keep: (next, prev, fx) => [next.error ? { ...next, start: prev.start, end: prev.end } : { ...next, start: prev.start, end: prev.end, startText: showISO(prev.start, next.format), endText: showISO(prev.end, next.format) }, fx.filter((f) => !(f.type === "emit" && /change$/.test(f.name)))] } };
 const INPUT_GEN = { tag: "input", near: "box", where: "append" };
-export const dateRangeInput = {
-  name: "date-range-input",
-  parts: {
-    root: { find: [{ self: true }], tag: "div" },
-    // 이름표와 도움말은 작성자가 data-cherrie-part 로 표시한다(코어는 디자인 클래스를 모른다). 이름표가 <label> 이면 그것을 쓴다
-    label: { find: [{ native: "label" }], tag: "span" },
-    help: { tag: "div" },
-    box: { generate: { tag: "div", near: "help", where: "before", fallback: [{ near: "root", where: "append" }] } },
-    start: { generate: INPUT_GEN },
-    sep: { generate: { tag: "span", near: "box", where: "append" } },
-    end: { generate: INPUT_GEN },
-    clear: { generate: { tag: "button", near: "box", where: "append" } },
-    toggle: { generate: { tag: "button", near: "box", where: "append" } },
-    pop: { generate: { tag: "div", near: "box", where: "append" } },
-    hiddenStart: { generate: { tag: "input", near: "root", where: "append" } },
-    hiddenEnd: { generate: { tag: "input", near: "root", where: "append" } },
-    live: { generate: { tag: "span", near: "root", where: "append" } },
-    error: ERROR_PART
-  },
-  options: {
-    .../** @type {Record<string, import("./contract").ReadSpec>} */
-    DATE_OPTIONS,
-    start: { attr: "data-start" },
-    end: { attr: "data-end" },
-    nameStart: { attr: "data-name-start" },
-    nameEnd: { attr: "data-name-end" },
-    presets: { attr: "data-presets" },
-    required: { attr: "data-required", present: true },
-    disabled: { attr: "data-disabled", present: true },
-    readOnly: { attr: "data-readonly", present: true },
-    label: { part: "label", text: true },
-    labelId: { part: "label", attr: "id" },
-    helpId: { part: "help", attr: "id" }
-  },
-  controls: CONTROLS,
-  create: (init) => createDateRangeInput(init)
-};
+export const dateRangeInput = { name: "date-range-input", parts: { root: { find: [{ self: true }], tag: "div" }, label: { find: [{ native: "label" }], tag: "span" }, help: { tag: "div" }, box: { generate: { tag: "div", near: "help", where: "before", fallback: [{ near: "root", where: "append" }] } }, start: { generate: INPUT_GEN }, sep: { generate: { tag: "span", near: "box", where: "append" } }, end: { generate: INPUT_GEN }, clear: { generate: { tag: "button", near: "box", where: "append" } }, toggle: { generate: { tag: "button", near: "box", where: "append" } }, pop: { generate: { tag: "div", near: "box", where: "append" } }, hiddenStart: { generate: { tag: "input", near: "root", where: "append" } }, hiddenEnd: { generate: { tag: "input", near: "root", where: "append" } }, live: { generate: { tag: "span", near: "root", where: "append" } }, error: ERROR_PART }, options: { ...DATE_OPTIONS, start: { attr: "data-start" }, end: { attr: "data-end" }, nameStart: { attr: "data-name-start" }, nameEnd: { attr: "data-name-end" }, presets: { attr: "data-presets" }, required: { attr: "data-required", present: true }, disabled: { attr: "data-disabled", present: true }, readOnly: { attr: "data-readonly", present: true }, label: { part: "label", text: true }, labelId: { part: "label", attr: "id" }, helpId: { part: "help", attr: "id" } }, controls: CONTROLS, create: (init) => createDateRangeInput(init) };
 export function createDateRangeInput(init) {
-  const o = (
-    /** @type {Record<string, any>} */
-    init.options
-  );
+  const o = init.options;
   const idBase = dateUid(init, "cherrie-range", "range");
   const popId = `${idBase}-pop`;
   const anchor = `--${idFor(init, "anchor")}`;
@@ -124,44 +56,7 @@ export function createDateRangeInput(init) {
   const s0 = U.parseDateText(String(o.start || "")), e0 = U.parseDateText(String(o.end || ""));
   let si = "date" in s0 ? U.toISO(s0.date) : "", ei = "date" in e0 ? U.toISO(e0.date) : "";
   if (si && ei && ei < si) [si, ei] = [ei, si];
-  const base = {
-    disabled: !!o.disabled,
-    readOnly: !!o.readOnly,
-    required: !!o.required,
-    min: String(o.min || ""),
-    max: String(o.max || ""),
-    format: kindOf(o.format),
-    weekStart: weekStartOf(o.weekStart),
-    weekends: !!o.weekends,
-    isDisabled: null,
-    nameStart: String(o.nameStart || ""),
-    nameEnd: String(o.nameEnd || ""),
-    label: String(o.label || ""),
-    labelId: String(o.labelId || `${idBase}-l`),
-    helpId: String(o.helpId || ""),
-    today: firstTodayISO(o),
-    presets: (o.presets == null ? DEFAULT_PRESETS : String(o.presets)).split(/[\s,]+/).filter((k) => PRESETS[k]),
-    marks: {},
-    start: si,
-    end: ei,
-    startText: "",
-    endText: "",
-    error: "",
-    errorMade: false,
-    touched: false,
-    live: "",
-    msg: "",
-    last: "start",
-    open: false,
-    wide: false,
-    layout: null,
-    cal: (
-      /** @type {any} */
-      null
-    ),
-    attrs: o,
-    refocus: false
-  };
+  const base = { disabled: !!o.disabled, readOnly: !!o.readOnly, required: !!o.required, min: String(o.min || ""), max: String(o.max || ""), format: kindOf(o.format), weekStart: weekStartOf(o.weekStart), weekends: !!o.weekends, isDisabled: null, nameStart: String(o.nameStart || ""), nameEnd: String(o.nameEnd || ""), label: String(o.label || ""), labelId: String(o.labelId || `${idBase}-l`), helpId: String(o.helpId || ""), today: firstTodayISO(o), presets: (o.presets == null ? DEFAULT_PRESETS : String(o.presets)).split(/[\s,]+/).filter((k) => PRESETS[k]), marks: {}, start: si, end: ei, startText: "", endText: "", error: "", errorMade: false, touched: false, live: "", msg: "", last: "start", open: false, wide: false, layout: null, cal: null, attrs: o, refocus: false };
   base.cal = calInit({ ...calOptions(base), mode: "range" }, calUid(init));
   const initial = { ...base, startText: showISO(si, base.format), endText: showISO(ei, base.format) };
   function emitChange(fx, s) {
@@ -197,34 +92,19 @@ export function createDateRangeInput(init) {
       if (had) emitChange(fx, next2);
       return next2;
     }
-    let next = setRange(
-      s,
-      /** @type {string} */
-      r.start,
-      /** @type {string} */
-      r.end,
-      true,
-      fx
-    );
+    let next = setRange(s, r.start, r.end, true, fx);
     if (!r.start && !r.end && next.touched && next.required) next = withError(next, { ...next, error: REQUIRED_MSG }, fx);
     return next;
   }
   function presetRange(s, key) {
-    const r = PRESETS[key].at(
-      /** @type {Date} */
-      U.parseISO(s.today),
-      s.weekStart
-    );
+    const r = PRESETS[key].at(U.parseISO(s.today), s.weekStart);
     const a = U.clampISO(U.toISO(r[0]), s.min, s.max), b = U.clampISO(U.toISO(r[1]), s.min, s.max);
     if (a > b) return null;
     if (s.min && U.toISO(r[1]) < s.min || s.max && U.toISO(r[0]) > s.max) return null;
     return [a, b];
   }
   function markPresets(s) {
-    const marks = (
-      /** @type {RangeState["marks"]} */
-      {}
-    );
+    const marks = {};
     s.presets.forEach((k) => {
       const r = presetRange(s, k);
       marks[k] = { off: !r, on: !!r && r[0] === s.start && r[1] === s.end };
@@ -272,10 +152,7 @@ export function createDateRangeInput(init) {
       case "key": {
         if (e.composing) return s;
         if (e.key === "Enter") return commit(s, fx);
-        if (e.key === "ArrowDown" && !off(s)) return open({ ...s, last: (
-          /** @type {"start" | "end"} */
-          e.which
-        ) }, fx);
+        if (e.key === "ArrowDown" && !off(s)) return open({ ...s, last: e.which }, fx);
         return s;
       }
       case "escape":
@@ -287,10 +164,7 @@ export function createDateRangeInput(init) {
         fx.push({ type: "focus", target: ref("start") });
         return { ...setRange(s, "", "", true, fx), refocus: true };
       case "preset": {
-        const key = (
-          /** @type {string} */
-          e.key
-        );
+        const key = e.key;
         const r = s.marks[key] && s.marks[key].off ? null : presetRange(s, key);
         if (!r) return s;
         return close(setRange(s, r[0], r[1], true, fx), fx, true);
@@ -319,10 +193,7 @@ export function createDateRangeInput(init) {
         return { ...next, startText: showISO(c.start, s.format), endText: "", refocus: true };
       }
       case "focusin":
-        return { ...s, touched: true, refocus: false, last: (
-          /** @type {"start" | "end" | undefined} */
-          e.which || s.last
-        ) };
+        return { ...s, touched: true, refocus: false, last: e.which || s.last };
       case "focusout": {
         if (e.inside || s.refocus) return s;
         if (s.open) return close(s, fx, false);
@@ -334,10 +205,7 @@ export function createDateRangeInput(init) {
         return setRange(s, U.parseISO(a) ? a : "", U.parseISO(b) ? b : "", false, fx);
       }
       case "set-options": {
-        const p = (
-          /** @type {any} */
-          e.patch || {}
-        );
+        const p = e.patch || {};
         const next = { ...s };
         if ("min" in p) next.min = p.min ? String(p.min) : "";
         if ("max" in p) next.max = p.max ? String(p.max) : "";
@@ -346,8 +214,7 @@ export function createDateRangeInput(init) {
         return { ...next, startText: showISO(next.start, next.format), endText: showISO(next.end, next.format) };
       }
       case "set-state": {
-        const next = { ...s, .../** @type {Partial<RangeState>} */
-        e.patch };
+        const next = { ...s, ...e.patch };
         return off(next) ? close(next, fx, false) : next;
       }
       case "open":
@@ -355,10 +222,7 @@ export function createDateRangeInput(init) {
       case "close":
         return close(s, fx, false);
       case "$options": {
-        const n = (
-          /** @type {any} */
-          e.options
-        );
+        const n = e.options;
         const was = s.attrs;
         let next = { ...s, disabled: !!n.disabled, readOnly: !!n.readOnly, required: !!n.required, label: String(n.label || ""), helpId: String(n.helpId || ""), attrs: n };
         if (n.labelId && n.labelId !== s.labelId) next.labelId = String(n.labelId);
@@ -375,93 +239,40 @@ export function createDateRangeInput(init) {
   }
   function field(s, which, send) {
     const text = which === "start" ? "시작일" : "종료일";
-    return bundle({
-      type: "text",
-      autocomplete: "off",
-      spellcheck: "false",
-      id: `${idBase}-${which}`,
-      "aria-label": text,
-      placeholder: text,
-      "data-which": which,
-      "data-cherrie-part": which,
-      value: which === "start" ? s.startText : s.endText,
-      disabled: flag(s.disabled),
-      readonly: flag(s.readOnly),
-      ...invalidAttrs(!!s.error),
-      "aria-describedby": describedBy(s.helpId, errId, !!s.error)
-    }, {
-      input: (ev, info) => send({ type: "input", which, value: info.value }),
-      change: () => send({ type: "commit" }),
-      focusin: () => send({ type: "focusin", which }),
-      keydown: (ev) => {
-        const c = composing(ev);
-        if (!c && ev.key === "Enter" && !off(s)) {
-          const next = commit(s, []);
-          if (next.startText !== s.startText || next.endText !== s.endText || next.error) ev.preventDefault();
-        } else if (!c && ev.key === "ArrowDown" && !off(s)) ev.preventDefault();
-        send({ type: "key", key: ev.key, which, composing: c });
-      }
-    });
+    return bundle({ type: "text", autocomplete: "off", spellcheck: "false", id: `${idBase}-${which}`, "aria-label": text, placeholder: text, "data-which": which, "data-cherrie-part": which, value: which === "start" ? s.startText : s.endText, disabled: flag(s.disabled), readonly: flag(s.readOnly), ...invalidAttrs(!!s.error), "aria-describedby": describedBy(s.helpId, errId, !!s.error) }, { input: (ev, info) => send({ type: "input", which, value: info.value }), change: () => send({ type: "commit" }), focusin: () => send({ type: "focusin", which }), keydown: (ev) => {
+      const c = composing(ev);
+      if (!c && ev.key === "Enter" && !off(s)) {
+        const next = commit(s, []);
+        if (next.startText !== s.startText || next.endText !== s.endText || next.error) ev.preventDefault();
+      } else if (!c && ev.key === "ArrowDown" && !off(s)) ev.preventDefault();
+      send({ type: "key", key: ev.key, which, composing: c });
+    } });
   }
   function props(s, part, key, send) {
     switch (part) {
       case "root":
-        return bundle({ ...ERROR_OWNER }, {
-          focusin: () => send({ type: "focusin" }),
-          focusout: (ev, info) => send({ type: "focusout", inside: info.relatedInside }),
-          keydown: (ev) => {
-            if (ev.key === "Escape" && s.open) {
-              ev.preventDefault();
-              ev.stopPropagation();
-              send({ type: "escape" });
-            }
+        return bundle({ ...ERROR_OWNER }, { focusin: () => send({ type: "focusin" }), focusout: (ev, info) => send({ type: "focusout", inside: info.relatedInside }), keydown: (ev) => {
+          if (ev.key === "Escape" && s.open) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            send({ type: "escape" });
           }
-        });
+        } });
       case "label":
         return bundle({ id: s.labelId });
       case "box":
-        return bundle({
-          role: "group",
-          "aria-labelledby": s.labelId,
-          "data-cherrie-part": "box",
-          // 꺼짐·읽기 전용 칸 틀의 모양(date-range-input.css 가 읽는다). 칸 틀은 단추가 아니라 ARIA 짝이 없다
-          "data-disabled": flag(s.disabled),
-          "data-readonly": flag(s.readOnly)
-        }, {}, { "anchor-name": anchor });
+        return bundle({ role: "group", "aria-labelledby": s.labelId, "data-cherrie-part": "box", "data-disabled": flag(s.disabled), "data-readonly": flag(s.readOnly) }, {}, { "anchor-name": anchor });
       case "start":
       case "end":
         return field(s, part, send);
       case "sep":
         return bundle({ "aria-hidden": "true", "data-cherrie-part": "sep" });
       case "clear":
-        return bundle({
-          type: "button",
-          "aria-label": "기간 지우기",
-          "data-cherrie-part": "clear",
-          hidden: flag(!(s.start || s.end) || off(s)),
-          disabled: flag(off(s))
-        }, { click: () => send({ type: "clear-click" }) });
+        return bundle({ type: "button", "aria-label": "기간 지우기", "data-cherrie-part": "clear", hidden: flag(!(s.start || s.end) || off(s)), disabled: flag(off(s)) }, { click: () => send({ type: "clear-click" }) });
       case "toggle":
-        return bundle({
-          type: "button",
-          "aria-label": "달력 열기",
-          "aria-haspopup": "dialog",
-          "aria-expanded": ariaBool(s.open),
-          "data-expanded": flag(s.open),
-          "aria-controls": popId,
-          disabled: flag(off(s)),
-          "data-cherrie-part": "toggle"
-        }, { click: () => send({ type: "toggle-click" }) });
+        return bundle({ type: "button", "aria-label": "달력 열기", "aria-haspopup": "dialog", "aria-expanded": ariaBool(s.open), "data-expanded": flag(s.open), "aria-controls": popId, disabled: flag(off(s)), "data-cherrie-part": "toggle" }, { click: () => send({ type: "toggle-click" }) });
       case "pop":
-        return bundle({
-          id: popId,
-          popover: "manual",
-          role: "dialog",
-          "data-open": flag(s.open),
-          "data-cherrie-part": "pop",
-          "data-layout": s.layout,
-          "aria-label": `${s.label ? `${s.label.replace(/\(선택\)/, "").trim()} ` : ""}기간 고르기`
-        }, { mousedown: popMousedown }, { "position-anchor": anchor });
+        return bundle({ id: popId, popover: "manual", role: "dialog", "data-open": flag(s.open), "data-cherrie-part": "pop", "data-layout": s.layout, "aria-label": `${s.label ? `${s.label.replace(/\(선택\)/, "").trim()} ` : ""}기간 고르기` }, { mousedown: popMousedown }, { "position-anchor": anchor });
       case "hiddenStart":
         return bundle({ type: "hidden", name: s.nameStart || void 0, value: s.start });
       case "hiddenEnd":
@@ -499,60 +310,16 @@ export function createDateRangeInput(init) {
     }
     const kids = [];
     if (s.presets.length) {
-      kids.push({
-        tag: "div",
-        key: "presets",
-        attrs: { "data-cherrie-part": "presets", role: "group", "aria-label": "빠른 범위" },
-        children: s.presets.map((k) => {
-          const m = s.marks[k] || { off: false, on: false };
-          return {
-            tag: "button",
-            key: k,
-            attrs: { type: "button", "data-cherrie-part": "preset", "data-preset": k, "aria-pressed": ariaBool(m.on), "data-pressed": flag(m.on), disabled: flag(m.off) },
-            on: { click: () => send({ type: "preset", key: k }) },
-            children: [PRESETS[k].label]
-          };
-        })
-      });
+      kids.push({ tag: "div", key: "presets", attrs: { "data-cherrie-part": "presets", role: "group", "aria-label": "빠른 범위" }, children: s.presets.map((k) => {
+        const m = s.marks[k] || { off: false, on: false };
+        return { tag: "button", key: k, attrs: { type: "button", "data-cherrie-part": "preset", "data-preset": k, "aria-pressed": ariaBool(m.on), "data-pressed": flag(m.on), disabled: flag(m.off) }, on: { click: () => send({ type: "preset", key: k }) }, children: [PRESETS[k].label] };
+      }) });
     }
-    kids.push({
-      tag: "div",
-      key: "main",
-      attrs: { "data-cherrie-part": "main" },
-      children: [
-        { tag: "div", key: "calendar", attrs: { "data-cherrie-part": "calendar", ...calAttrs(c) }, on: { keydown: calKeydown(c, send) }, children: calNodes(c, send) },
-        {
-          tag: "p",
-          key: "status",
-          attrs: { "data-cherrie-part": "status" },
-          children: [
-            { tag: "span", key: "msg", attrs: { "data-msg": true, role: "status" }, children: [s.msg] },
-            { tag: "span", key: "hover", attrs: { "data-hover": true, "aria-hidden": "true" }, children: [hover] }
-          ]
-        }
-      ]
-    });
+    kids.push({ tag: "div", key: "main", attrs: { "data-cherrie-part": "main" }, children: [{ tag: "div", key: "calendar", attrs: { "data-cherrie-part": "calendar", ...calAttrs(c) }, on: { keydown: calKeydown(c, send) }, children: calNodes(c, send) }, { tag: "p", key: "status", attrs: { "data-cherrie-part": "status" }, children: [{ tag: "span", key: "msg", attrs: { "data-msg": true, role: "status" }, children: [s.msg] }, { tag: "span", key: "hover", attrs: { "data-hover": true, "aria-hidden": "true" }, children: [hover] }] }] });
     return kids;
   }
-  return createMachine({
-    controls: CONTROLS,
-    mount: true,
-    initial,
-    transition,
-    props,
-    children,
-    api: (send, get) => ({
-      getValue: () => ({ start: get().start, end: get().end }),
-      setValue: (a, b) => send({ type: "set-range", value: `${a || ""}/${b || ""}` }),
-      setOptions: (patch) => send({ type: "set-options", patch }),
-      open: () => send({ type: "open" }),
-      close: () => send({ type: "close" }),
-      setDisabled: (on) => send({ type: "set-state", patch: { disabled: !!on } }),
-      setReadOnly: (on) => send({ type: "set-state", patch: { readOnly: !!on } }),
-      validate: () => {
-        send({ type: "commit" });
-        return !get().error;
-      }
-    })
-  });
+  return createMachine({ controls: CONTROLS, mount: true, initial, transition, props, children, api: (send, get) => ({ getValue: () => ({ start: get().start, end: get().end }), setValue: (a, b) => send({ type: "set-range", value: `${a || ""}/${b || ""}` }), setOptions: (patch) => send({ type: "set-options", patch }), open: () => send({ type: "open" }), close: () => send({ type: "close" }), setDisabled: (on) => send({ type: "set-state", patch: { disabled: !!on } }), setReadOnly: (on) => send({ type: "set-state", patch: { readOnly: !!on } }), validate: () => {
+    send({ type: "commit" });
+    return !get().error;
+  } }) });
 }

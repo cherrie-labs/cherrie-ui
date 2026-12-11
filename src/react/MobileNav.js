@@ -73,9 +73,11 @@ export const MobileNav = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(select, sync)·제어 값(없음)·on<사건> 을 prop 으로 받는다
  * @param {import("./types.js").ProviderProps<Api> & { select?: boolean; sync?: string }} props
  * @returns {React.ReactElement}
- */ function MobileNav(props) {
+ */ function Provider(props) {
   return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
 }, {
+  // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
+  displayName: "MobileNav",
   Root: MobileNavRoot,
   Item: MobileNavItem,
   Icon: MobileNavIcon,

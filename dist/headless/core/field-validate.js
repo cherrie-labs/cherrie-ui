@@ -1,4 +1,4 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/field-validate.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/field-validate.js. 다시 만들기: node scripts/build_packages.mjs */
 import { createMachine, bundle, ref } from "./machine.js";
 import { errorProps, errorChildren, describedBy, invalidAttrs } from "./field-error.js";
 const DEFAULT_MISSING = "필수 항목입니다. 값을 입력해 주세요.";
@@ -20,64 +20,16 @@ export function messageOf(c) {
   const isEmpty = empty(c);
   return (isEmpty ? c.errorMissing : c.errorInvalid) || c.error || (isEmpty ? DEFAULT_MISSING : DEFAULT_INVALID);
 }
-const READ = {
-  id: { attr: "id" },
-  name: { attr: "name" },
-  type: { prop: "type" },
-  required: { prop: "required" },
-  disabled: { prop: "disabled" },
-  willValidate: { prop: "willValidate" },
-  valid: { prop: "validity.valid" },
-  customError: { prop: "validity.customError" },
-  valueMissing: { prop: "validity.valueMissing" },
-  message: { prop: "validationMessage" },
-  checked: { prop: "checked" },
-  value: { prop: "value" },
-  errorMissing: { attr: "data-error-missing" },
-  errorInvalid: { attr: "data-error-invalid" },
-  error: { attr: "data-error" },
-  describedby: { attr: "aria-describedby" },
-  // 오류 칸을 스스로 그리는 부품 안의 칸인가(뿌리 표지). 표지 이름은 field-error.js ERROR_OWNER
-  ownError: { ancestor: "[data-cherrie-error-owner]", attr: "data-cherrie-error-owner", present: true, default: false }
-};
+const READ = { id: { attr: "id" }, name: { attr: "name" }, type: { prop: "type" }, required: { prop: "required" }, disabled: { prop: "disabled" }, willValidate: { prop: "willValidate" }, valid: { prop: "validity.valid" }, customError: { prop: "validity.customError" }, valueMissing: { prop: "validity.valueMissing" }, message: { prop: "validationMessage" }, checked: { prop: "checked" }, value: { prop: "value" }, errorMissing: { attr: "data-error-missing" }, errorInvalid: { attr: "data-error-invalid" }, error: { attr: "data-error" }, describedby: { attr: "aria-describedby" }, ownError: { ancestor: "[data-cherrie-error-owner]", attr: "data-cherrie-error-owner", present: true, default: false } };
 export const showsHere = (c) => !(c.ownError && c.customError);
-export const fieldValidate = {
-  name: "field-validate",
-  parts: {
-    root: { find: [{ self: true }], tag: "form" },
-    control: {
-      find: [{ native: "input:not([type=hidden]):not([type=submit]):not([type=button]):not([type=reset]):not([type=image]), select, textarea" }],
-      many: true,
-      live: { full: ["submit"], group: "name" },
-      tag: "input",
-      read: (
-        /** @type {any} */
-        READ
-      )
-    },
-    error: {
-      generate: {
-        tag: "div",
-        each: "control",
-        near: "control",
-        closest: "[data-cherrie-part=field]",
-        where: "append",
-        fallback: [{ near: "control", where: "after" }]
-      }
-    }
-  },
-  create: (init) => createFieldValidate(init)
-};
+export const fieldValidate = { name: "field-validate", parts: { root: { find: [{ self: true }], tag: "form" }, control: { find: [{ native: "input:not([type=hidden]):not([type=submit]):not([type=button]):not([type=reset]):not([type=image]), select, textarea" }], many: true, live: { full: ["submit"], group: "name" }, tag: "input", read: READ }, error: { generate: { tag: "div", each: "control", near: "control", closest: "[data-cherrie-part=field]", where: "append", fallback: [{ near: "control", where: "after" }] } } }, create: (init) => createFieldValidate(init) };
 export function overlay(list, part) {
   const byKey = new Map(part.map((c) => [c.key, c]));
   const known = new Set(list.map((c) => c.key));
   return [...list.map((c) => byKey.get(c.key) || c), ...part.filter((c) => !known.has(c.key))];
 }
 export function createFieldValidate(init) {
-  const initial = { controls: (
-    /** @type {Control[]} */
-    init.items.control || []
-  ), marks: {} };
+  const initial = { controls: init.items.control || [], marks: {} };
   function boxKey(controls, c) {
     if (c.type !== "radio" || !c.name) return c.key;
     const first = controls.find((x) => x.type === "radio" && x.name === c.name);
@@ -101,16 +53,10 @@ export function createFieldValidate(init) {
     switch (e.type) {
       case "$items": {
         if (e.part !== "control") return s;
-        return { ...s, controls: (
-          /** @type {Control[]} */
-          e.items
-        ) };
+        return { ...s, controls: e.items };
       }
       case "submit": {
-        const controls = (
-          /** @type {Control[]} */
-          e.controls || s.controls
-        );
+        const controls = e.controls || s.controls;
         const flags = {};
         const invalid = [];
         controls.filter(checkable).forEach((c) => {
@@ -129,11 +75,7 @@ export function createFieldValidate(init) {
         return next;
       }
       case "edit": {
-        const controls = e.controls ? overlay(
-          s.controls,
-          /** @type {Control[]} */
-          e.controls
-        ) : s.controls;
+        const controls = e.controls ? overlay(s.controls, e.controls) : s.controls;
         const c = controls.find((x) => x.key === e.key);
         if (!c) return { ...s, controls };
         const group = c.type === "radio" && c.name ? controls.filter((x) => x.type === "radio" && x.name === c.name) : [c];
@@ -159,44 +101,28 @@ export function createFieldValidate(init) {
   function props(s, part, key, send) {
     switch (part) {
       case "root": {
-        const live = (info) => (
-          /** @type {Control[] | undefined} */
-          info.items && info.items.control || void 0
-        );
-        return {
-          ...bundle({ novalidate: true }, {
-            submit: (ev, info) => {
-              if (!info.self || info.noValidate) return;
-              const controls = live(info) || s.controls;
-              if (controls.some((c) => checkable(c) && bad(c))) {
-                ev.preventDefault();
-                if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
-              }
-              send({ type: "submit", controls });
-            },
-            input: (ev, info) => {
-              const key2 = (info.targetItems || {}).control;
-              if (key2) send({ type: "edit", key: key2, controls: live(info) });
-            },
-            change: (ev, info) => {
-              const key2 = (info.targetItems || {}).control;
-              if (key2) send({ type: "edit", key: key2, controls: live(info) });
-            }
-          }),
-          capture: (
-            /** @type {["submit"]} */
-            ["submit"]
-          )
-        };
+        const live = (info) => info.items && info.items.control || void 0;
+        return { ...bundle({ novalidate: true }, { submit: (ev, info) => {
+          if (!info.self || info.noValidate) return;
+          const controls = live(info) || s.controls;
+          if (controls.some((c) => checkable(c) && bad(c))) {
+            ev.preventDefault();
+            if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+          }
+          send({ type: "submit", controls });
+        }, input: (ev, info) => {
+          const key2 = (info.targetItems || {}).control;
+          if (key2) send({ type: "edit", key: key2, controls: live(info) });
+        }, change: (ev, info) => {
+          const key2 = (info.targetItems || {}).control;
+          if (key2) send({ type: "edit", key: key2, controls: live(info) });
+        } }), capture: ["submit"] };
       }
       case "control": {
         const m = key !== void 0 ? s.marks[key] : void 0;
         if (!m) return bundle();
         const c = s.controls.find((x) => x.key === key);
-        const id = boxId(s.controls, boxKey(s.controls, c || { key: (
-          /** @type {string} */
-          key
-        ) }));
+        const id = boxId(s.controls, boxKey(s.controls, c || { key }));
         return bundle({ ...invalidAttrs(m.on), "aria-describedby": describedBy(c && c.describedby, id, m.on && (!c || showsHere(c))) });
       }
       case "error": {
@@ -210,14 +136,5 @@ export function createFieldValidate(init) {
         return bundle();
     }
   }
-  return createMachine({
-    initial,
-    transition,
-    props,
-    children: (s, part, send, key) => part === "error" && key !== void 0 ? errorChildren(boxText(s, key)) : void 0,
-    api: (send, get) => ({
-      /** 지금 틀렸다고 표시한 칸의 열쇠 */
-      invalid: () => Object.entries(get().marks).filter(([, m]) => m.on).map(([k]) => k)
-    })
-  });
+  return createMachine({ initial, transition, props, children: (s, part, send, key) => part === "error" && key !== void 0 ? errorChildren(boxText(s, key)) : void 0, api: (send, get) => ({ invalid: () => Object.entries(get().marks).filter(([, m]) => m.on).map(([k]) => k) }) });
 }

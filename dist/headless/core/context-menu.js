@@ -1,72 +1,13 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/context-menu.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/context-menu.js. 다시 만들기: node scripts/build_packages.mjs */
 import { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 import { ITEM_ROLES, ITEM_READ, toItem, pickItem, itemAttrs } from "./menu.js";
 const LONG_PRESS = 500, MOVE_SLOP = 10, FRESH_MS = 400;
-export const contextMenu = {
-  name: "context-menu",
-  parts: {
-    /** 영역. 오른쪽 단추·키·길게 누르기를 받는다 */
-    root: { find: [{ self: true }], tag: "div" },
-    /** 연 자리의 대상([data-context-target]). 고른 사건의 detail.target 이다 */
-    target: { find: [{ attr: "data-context-target" }], many: true, tag: "div" },
-    /** 메뉴. 영역의 data-context-menu 가 가리킨다 */
-    content: { find: [{ idref: "data-context-menu" }], tag: "div" },
-    /** 하위 메뉴(메뉴 안의 role=menu) */
-    submenu: { find: [{ role: ["menu"] }], within: "content", many: true, tag: "div", read: { id: { attr: "id" } } },
-    item: {
-      find: [{ role: ITEM_ROLES }],
-      tag: "button",
-      within: "content",
-      many: true,
-      read: {
-        .../** @type {Record<string, ReadSpec>} */
-        ITEM_READ,
-        sub: { attr: "aria-haspopup", equals: "menu" },
-        controls: { attr: "aria-controls" },
-        menu: { ancestor: "[role=menu]", attr: "id" }
-      }
-    }
-  },
-  options: {
-    contentId: { part: "content", attr: "id" }
-  },
-  create: (init) => createContextMenu(init)
-};
+export const contextMenu = { name: "context-menu", parts: { root: { find: [{ self: true }], tag: "div" }, target: { find: [{ attr: "data-context-target" }], many: true, tag: "div" }, content: { find: [{ idref: "data-context-menu" }], tag: "div" }, submenu: { find: [{ role: ["menu"] }], within: "content", many: true, tag: "div", read: { id: { attr: "id" } } }, item: { find: [{ role: ITEM_ROLES }], tag: "button", within: "content", many: true, read: { ...ITEM_READ, sub: { attr: "aria-haspopup", equals: "menu" }, controls: { attr: "aria-controls" }, menu: { ancestor: "[role=menu]", attr: "id" } } } }, options: { contentId: { part: "content", attr: "id" } }, create: (init) => createContextMenu(init) };
 const toCtxItem = (raw) => ({ ...toItem(raw), sub: !!raw.sub, controls: raw.controls || "", menu: raw.menu || "" });
 export function createContextMenu(init) {
-  const initial = {
-    open: false,
-    contentId: (
-      /** @type {string} */
-      init.options.contentId || ""
-    ),
-    items: (init.items.item || []).map(toCtxItem),
-    subs: (init.items.submenu || []).map((x) => ({ key: x.key, id: (
-      /** @type {string} */
-      x.id || ""
-    ) })),
-    focusedKey: null,
-    targetKey: null,
-    returnKey: null,
-    flipX: false,
-    flipY: false,
-    emitOpen: false,
-    sub: null,
-    subFlip: false,
-    subShift: 0,
-    subClosing: null,
-    fresh: false,
-    press: null,
-    suppressClick: false
-  };
-  const targetRef = (
-    /** @param {CtxState} s */
-    (s) => s.targetKey ? ref("target", s.targetKey) : ref("root")
-  );
-  const itemsOf = (
-    /** @param {CtxState} s @param {string} menuId */
-    (s, menuId) => s.items.filter((it) => it.menu === menuId && !it.disabled)
-  );
+  const initial = { open: false, contentId: init.options.contentId || "", items: (init.items.item || []).map(toCtxItem), subs: (init.items.submenu || []).map((x) => ({ key: x.key, id: x.id || "" })), focusedKey: null, targetKey: null, returnKey: null, flipX: false, flipY: false, emitOpen: false, sub: null, subFlip: false, subShift: 0, subClosing: null, fresh: false, press: null, suppressClick: false };
+  const targetRef = (s) => s.targetKey ? ref("target", s.targetKey) : ref("root");
+  const itemsOf = (s, menuId) => s.items.filter((it) => it.menu === menuId && !it.disabled);
   function focusAt(s, menuId, i, fx) {
     const list = itemsOf(s, menuId);
     if (!list.length) return;
@@ -128,33 +69,12 @@ export function createContextMenu(init) {
     switch (e.type) {
       case "context": {
         if (s.open && s.fresh) return s;
-        return openAt(s, { x: (
-          /** @type {number} */
-          e.x
-        ), y: (
-          /** @type {number} */
-          e.y
-        ), target: (
-          /** @type {string | null} */
-          e.target
-        ), keyboard: !!e.keyboard }, fx);
+        return openAt(s, { x: e.x, y: e.y, target: e.target, keyboard: !!e.keyboard }, fx);
       }
       case "open-key":
-        return openAt(s, { target: (
-          /** @type {string | null} */
-          e.target
-        ), keyboard: true }, fx);
+        return openAt(s, { target: e.target, keyboard: true }, fx);
       case "open-at":
-        return openAt(s, { x: (
-          /** @type {number} */
-          e.x
-        ), y: (
-          /** @type {number} */
-          e.y
-        ), target: (
-          /** @type {string | null} */
-          e.target || null
-        ), keyboard: false }, fx);
+        return openAt(s, { x: e.x, y: e.y, target: e.target || null, keyboard: false }, fx);
       case "placed": {
         const next = { ...s, flipX: !!e.flipX, flipY: !!e.flipY, emitOpen: false };
         if (s.emitOpen) fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:open`, detail: { target: targetRef(s), x: e.x, y: e.y } });
@@ -165,26 +85,11 @@ export function createContextMenu(init) {
       case "press": {
         fx.push({ type: "cancel-timer", id: "press" });
         fx.push({ type: "timer", id: "press", ms: LONG_PRESS, then: { type: "long-press" } });
-        return { ...s, press: { x: (
-          /** @type {number} */
-          e.x
-        ), y: (
-          /** @type {number} */
-          e.y
-        ), target: (
-          /** @type {any} */
-          e.target || null
-        ) } };
+        return { ...s, press: { x: e.x, y: e.y, target: e.target || null } };
       }
       case "press-move": {
         if (!s.press) return s;
-        if (Math.abs(
-          /** @type {number} */
-          e.x - s.press.x
-        ) <= MOVE_SLOP && Math.abs(
-          /** @type {number} */
-          e.y - s.press.y
-        ) <= MOVE_SLOP) return s;
+        if (Math.abs(e.x - s.press.x) <= MOVE_SLOP && Math.abs(e.y - s.press.y) <= MOVE_SLOP) return s;
         fx.push({ type: "cancel-timer", id: "press" });
         return { ...s, press: null };
       }
@@ -225,17 +130,9 @@ export function createContextMenu(init) {
         const it = s.items.find((x) => x.key === e.key);
         if (!it || it.disabled) return s;
         if (it.sub) return showSub(s, it, e.detail === 0, fx);
-        const items = (
-          /** @type {CtxItem[]} */
-          pickItem(s.items, it)
-        );
+        const items = pickItem(s.items, it);
         const now = items.find((x) => x.key === it.key);
-        fx.push({
-          type: "emit",
-          target: ref("root"),
-          name: `cherrie-${init.name}:select`,
-          detail: { item: ref("item", it.key), value: it.value, checked: !!(now && now.checked), target: targetRef(s) }
-        });
+        fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:select`, detail: { item: ref("item", it.key), value: it.value, checked: !!(now && now.checked), target: targetRef(s) } });
         return close({ ...s, items }, true, fx);
       }
       case "item-over": {
@@ -245,10 +142,7 @@ export function createContextMenu(init) {
         return it.menu === s.contentId && s.sub ? hideSub(s, false, fx) : s;
       }
       case "item-focus":
-        return s.focusedKey === e.key ? s : { ...s, focusedKey: (
-          /** @type {string} */
-          e.key
-        ) };
+        return s.focusedKey === e.key ? s : { ...s, focusedKey: e.key };
       case "item-blur":
         return s.focusedKey === e.key ? { ...s, focusedKey: null } : s;
       case "sub-fit":
@@ -258,20 +152,11 @@ export function createContextMenu(init) {
       case "sub-exit-done":
         return s.subClosing === e.id ? { ...s, subClosing: null } : s;
       case "$items":
-        if (e.part === "item") return { ...s, items: (
-          /** @type {any[]} */
-          e.items.map(toCtxItem)
-        ) };
-        if (e.part === "submenu") return { ...s, subs: (
-          /** @type {any[]} */
-          e.items.map((x) => ({ key: x.key, id: x.id || "" }))
-        ) };
+        if (e.part === "item") return { ...s, items: e.items.map(toCtxItem) };
+        if (e.part === "submenu") return { ...s, subs: e.items.map((x) => ({ key: x.key, id: x.id || "" })) };
         return s;
       case "$options":
-        return { ...s, contentId: (
-          /** @type {any} */
-          e.options.contentId || ""
-        ) };
+        return { ...s, contentId: e.options.contentId || "" };
       default:
         return s;
     }
@@ -279,106 +164,60 @@ export function createContextMenu(init) {
   function props(s, part, key, send) {
     switch (part) {
       case "root":
-        return bundle({}, {
-          contextmenu: (ev, info) => {
-            ev.preventDefault();
-            const keyboard = ev.clientX === 0 && ev.clientY === 0 && ev.detail === 0;
-            send({ type: "context", x: ev.clientX, y: ev.clientY, keyboard, target: (info.targetItems || {}).target || null });
-          },
-          keydown: (ev, info) => {
-            if (ev.key !== "ContextMenu" && !(ev.shiftKey && ev.key === "F10")) return;
-            ev.preventDefault();
-            send({ type: "open-key", target: (info.targetItems || {}).target || null });
-          },
-          pointerdown: (ev, info) => {
-            if (ev.pointerType === "mouse") return;
-            send({ type: "press", x: ev.clientX, y: ev.clientY, target: (info.targetItems || {}).target || null });
-          },
-          pointermove: (ev) => {
-            if (s.press) send({ type: "press-move", x: ev.clientX, y: ev.clientY });
-          },
-          pointerup: () => {
-            if (s.press) send({ type: "press-end" });
-          },
-          pointercancel: () => {
-            if (s.press) send({ type: "press-end" });
-          },
-          click: (ev) => {
-            if (!s.suppressClick) return;
-            ev.preventDefault();
-            ev.stopPropagation();
-            send({ type: "click-suppressed" });
-          }
-        });
+        return bundle({}, { contextmenu: (ev, info) => {
+          ev.preventDefault();
+          const keyboard = ev.clientX === 0 && ev.clientY === 0 && ev.detail === 0;
+          send({ type: "context", x: ev.clientX, y: ev.clientY, keyboard, target: (info.targetItems || {}).target || null });
+        }, keydown: (ev, info) => {
+          if (ev.key !== "ContextMenu" && !(ev.shiftKey && ev.key === "F10")) return;
+          ev.preventDefault();
+          send({ type: "open-key", target: (info.targetItems || {}).target || null });
+        }, pointerdown: (ev, info) => {
+          if (ev.pointerType === "mouse") return;
+          send({ type: "press", x: ev.clientX, y: ev.clientY, target: (info.targetItems || {}).target || null });
+        }, pointermove: (ev) => {
+          if (s.press) send({ type: "press-move", x: ev.clientX, y: ev.clientY });
+        }, pointerup: () => {
+          if (s.press) send({ type: "press-end" });
+        }, pointercancel: () => {
+          if (s.press) send({ type: "press-end" });
+        }, click: (ev) => {
+          if (!s.suppressClick) return;
+          ev.preventDefault();
+          ev.stopPropagation();
+          send({ type: "click-suppressed" });
+        } });
       case "target":
         return bundle();
       case "content":
-        return bundle({
-          role: "menu",
-          // 자리는 누른 점이라 anchor 없이 쓴다. 닫기는 코어가 한다
-          popover: "manual",
-          hidden: false,
-          tabindex: "-1",
-          "data-open": flag(s.open),
-          "data-x": s.flipX ? "end" : null,
-          "data-y": s.flipY ? "end" : null
-        }, {
-          keydown: (ev) => {
-            const k = ev.key;
-            const cur = s.items.find((it) => it.key === s.focusedKey);
-            const inSub = !!cur && cur.menu !== s.contentId;
-            if (["ArrowDown", "ArrowUp", "Home", "End", "Escape", "Tab"].includes(
-              /** @type {string} */
-              k
-            )) ev.preventDefault();
-            if (k === "ArrowRight" && cur && cur.sub) ev.preventDefault();
-            if (k === "ArrowLeft" && inSub || k === "Escape") {
-              if (k === "ArrowLeft") ev.preventDefault();
-              ev.stopPropagation();
-            }
-            send({ type: "menu-key", key: k });
-          },
-          contextmenu: (ev) => ev.preventDefault()
-        });
+        return bundle({ role: "menu", popover: "manual", hidden: false, tabindex: "-1", "data-open": flag(s.open), "data-x": s.flipX ? "end" : null, "data-y": s.flipY ? "end" : null }, { keydown: (ev) => {
+          const k = ev.key;
+          const cur = s.items.find((it) => it.key === s.focusedKey);
+          const inSub = !!cur && cur.menu !== s.contentId;
+          if (["ArrowDown", "ArrowUp", "Home", "End", "Escape", "Tab"].includes(k)) ev.preventDefault();
+          if (k === "ArrowRight" && cur && cur.sub) ev.preventDefault();
+          if (k === "ArrowLeft" && inSub || k === "Escape") {
+            if (k === "ArrowLeft") ev.preventDefault();
+            ev.stopPropagation();
+          }
+          send({ type: "menu-key", key: k });
+        }, contextmenu: (ev) => ev.preventDefault() });
       case "submenu": {
         const sub = s.subs.find((x) => x.key === key);
         if (!sub) return bundle();
         const shown = !!s.sub && s.sub.id === sub.id;
         const closing = !shown && s.subClosing === sub.id;
-        return bundle({
-          hidden: flag(!shown && !closing),
-          "data-open": flag(shown),
-          "data-closing": flag(closing),
-          "data-side": shown && s.subFlip ? "left" : null
-        }, {}, { translate: shown && s.subShift ? `0 ${s.subShift}px` : null });
+        return bundle({ hidden: flag(!shown && !closing), "data-open": flag(shown), "data-closing": flag(closing), "data-side": shown && s.subFlip ? "left" : null }, {}, { translate: shown && s.subShift ? `0 ${s.subShift}px` : null });
       }
       case "item": {
         const it = s.items.find((x) => x.key === key);
         if (!it) return bundle(itemAttrs(void 0, false));
         const expanded = it.sub ? !!s.sub && s.sub.id === it.controls : false;
-        return bundle({
-          ...itemAttrs(it, s.focusedKey === it.key),
-          "aria-expanded": it.sub ? ariaBool(expanded) : void 0,
-          "data-expanded": it.sub ? flag(expanded) : void 0
-        }, {
-          click: (ev) => send({ type: "item-click", key: it.key, detail: ev.detail }),
-          pointerover: () => send({ type: "item-over", key: it.key }),
-          focusin: () => send({ type: "item-focus", key: it.key }),
-          focusout: () => send({ type: "item-blur", key: it.key })
-        });
+        return bundle({ ...itemAttrs(it, s.focusedKey === it.key), "aria-expanded": it.sub ? ariaBool(expanded) : void 0, "data-expanded": it.sub ? flag(expanded) : void 0 }, { click: (ev) => send({ type: "item-click", key: it.key, detail: ev.detail }), pointerover: () => send({ type: "item-over", key: it.key }), focusin: () => send({ type: "item-focus", key: it.key }), focusout: () => send({ type: "item-blur", key: it.key }) });
       }
       default:
         return bundle();
     }
   }
-  return createMachine({
-    initial,
-    transition,
-    props,
-    api: (send) => ({
-      /** 영역의 이 점에 연다. target 은 쓰지 않는다(영역이 대상이다) */
-      open: (x, y) => send({ type: "open-at", x, y }),
-      close: () => send({ type: "close", returnFocus: true })
-    })
-  });
+  return createMachine({ initial, transition, props, api: (send) => ({ open: (x, y) => send({ type: "open-at", x, y }), close: () => send({ type: "close", returnFocus: true }) }) });
 }

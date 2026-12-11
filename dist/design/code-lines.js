@@ -1,44 +1,11 @@
-/* 생성물 — 고치지 않는다. 원천: src/design/code-lines.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/design/code-lines.js. 다시 만들기: node scripts/build_packages.mjs */
 import { classes } from "./classes/code-block.js";
-const NAMES = {
-  js: "JavaScript",
-  javascript: "JavaScript",
-  jsx: "JSX",
-  ts: "TypeScript",
-  typescript: "TypeScript",
-  tsx: "TSX",
-  css: "CSS",
-  html: "HTML",
-  xml: "XML",
-  json: "JSON",
-  py: "Python",
-  python: "Python",
-  sh: "Bash",
-  bash: "Bash",
-  shell: "Bash",
-  zsh: "Bash",
-  diff: "Diff",
-  sql: "SQL",
-  yaml: "YAML",
-  yml: "YAML",
-  md: "Markdown",
-  markdown: "Markdown",
-  plaintext: "텍스트",
-  text: "텍스트",
-  txt: "텍스트",
-  nohighlight: "텍스트",
-  "no-highlight": "텍스트",
-  plain: "텍스트",
-  none: "텍스트"
-};
+const NAMES = { js: "JavaScript", javascript: "JavaScript", jsx: "JSX", ts: "TypeScript", typescript: "TypeScript", tsx: "TSX", css: "CSS", html: "HTML", xml: "XML", json: "JSON", py: "Python", python: "Python", sh: "Bash", bash: "Bash", shell: "Bash", zsh: "Bash", diff: "Diff", sql: "SQL", yaml: "YAML", yml: "YAML", md: "Markdown", markdown: "Markdown", plaintext: "텍스트", text: "텍스트", txt: "텍스트", nohighlight: "텍스트", "no-highlight": "텍스트", plain: "텍스트", none: "텍스트" };
 export function langName(lang) {
   if (!lang) return "";
   return NAMES[lang.toLowerCase()] || lang.charAt(0).toUpperCase() + lang.slice(1);
 }
-const esc = (
-  /** @param {string} s */
-  (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 function parseRanges(spec) {
   const set = {};
   String(spec || "").split(",").forEach((part) => {

@@ -16,7 +16,9 @@
 
 - `cherrie/headless`와 `cherrie/react`가 `src/` 대신 `dist/headless`·`dist/react`를 가리킨다. `scripts/build_packages.mjs`가 진입점에서 닿는 모듈만 주석을 걷어 `dist/`에 옮긴다. 가져오는 경로와 내보내는 이름은 그대로다.
 - `cherrie/headless`가 바닐라 연결 층의 `start`도 내보낸다(`import { specs, start } from "cherrie/headless"`).
-- 쓰는 부품만 앱 묶음에 담긴다. `import { Dialog } from "cherrie/react"` 하나를 esbuild로 묶으면(압축, React 제외) 640.0KB에서 86.4KB(gzip 30.2KB)가 됐다. `package.json`에 `sideEffects`를 적고, 생성 부품이 명세와 클래스 표를 부품마다 따로 가져오게 했다.
+- 쓰는 부품만 앱 묶음에 담긴다(esbuild 압축, React 제외). `import { Dialog } from "cherrie/react"` 하나는 640.0KB에서 86.4KB(gzip 30.2KB)가, `import { dialog } from "cherrie/headless"` 하나는 303.7KB에서 9.5KB가 됐다. `package.json`에 `sideEffects`를 적고, 생성 부품이 명세와 클래스 표를 부품마다 따로 가져오고, 코어의 `specs`를 배열 리터럴 하나로 적었다(내용과 순서는 같다).
+- `cherrie/react`의 부품 모듈 첫 줄에 `"use client"`가 있다. 서버 구성요소에서 쓰는 법은 `docs/headless.md`의 「서버 구성요소에서 쓰기」에 있다.
+- React 개발 도구에 보이는 공급자 이름은 `displayName`(`Dialog`)이다. 함수의 `name`은 `Provider`다.
 - TypeScript: 공개 선언의 `any` 9자리를 없앴다. `HeadlessApi`와 꾸미기 갈고리의 속성은 `unknown`, `ControlSpec`의 기본 상태 타입도 `unknown`이다. `createComponent(dialog)`가 돌려주는 부품은 명세의 부위 이름만 부위 컴포넌트로 받는다(`<Sheet.Opner>`는 타입 오류). 명령형 API를 `apiRef`로 받아 쓰던 코드가 돌려받은 값을 그대로 쓰면 `unknown`이라 타입을 좁혀야 한다.
 
 ## 2026-12-10

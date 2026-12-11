@@ -1,4 +1,4 @@
-/* 생성물 — 고치지 않는다. 원천: src/design/code-lines.d.ts. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/design/code-lines.d.ts. 다시 만들기: node scripts/build_packages.mjs */
 /* code-lines.js 의 타입. React 묶음(src/react/index.d.ts)이 대응표 code-block.json 의 designExports 로 다시 내보낸다.
    이름이 code-lines.js 와 어긋나면 tools/headless/test-partmap.mjs 가 잡는다 */
 

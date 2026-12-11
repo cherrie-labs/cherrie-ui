@@ -1,4 +1,4 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/dom/facts.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/dom/facts.js. 다시 만들기: node scripts/build_packages.mjs */
 export function eventFacts(e, target) {
   const out = {};
   if (target && (target.type === "checkbox" || target.type === "radio")) out.checked = !!target.checked;

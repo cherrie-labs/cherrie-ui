@@ -11,13 +11,15 @@
 //
 // 한 파일로 묶지 않고 모듈을 원천(src/)과 같은 자리에 하나씩 둔다. 앱의 묶음 도구가 쓰는 부품의 모듈만 담는다
 // (package.json 의 sideEffects 와 함께. 한 파일로 묶으면 Dialog 하나만 가져와도 부품 전부가 딸려 온다).
-// 진입점 둘에서 닿는 모듈만 싣는다. Vue 연결 층, 공개하지 않는 부품(Chart·Mermaid), 대응표 전체(partmap.js)는 닿지 않아 빠진다.
-// JS 는 esbuild 로 주석만 걷고(문법은 그대로, 압축하지 않는다) d.ts 는 그대로 옮긴다. 같은 원천이면 같은 바이트가 나온다.
+// 진입점 둘에서 닿는 모듈만 싣는다. Vue 연결 층, 공개하지 않는 React 부품(Chart·Mermaid 의 src/react 파일), 대응표 전체(partmap.js)는 닿지 않아 빠진다.
+// Chart·Mermaid 의 코어 명세(src/headless/core)는 cherrie/headless 가 내보내므로 싣는다.
+// JS 는 esbuild 로 주석(JSDoc 포함)만 걷고(문법은 그대로, 압축하지 않는다) d.ts 는 그대로 옮긴다. 같은 원천이면 같은 바이트가 나온다.
+// react · react-dom 을 직접 가져오는 모듈에는 첫 문장으로 "use client" 를 단다(서버 구성요소 환경이 클라이언트 모듈로 알아본다).
 // esbuild 는 tools/capture 의 개발 의존이다(npm ci --prefix tools/capture). 압축판을 만드는 minify.mjs 와 같은 판을 쓴다.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(root, 'src');
@@ -45,10 +47,15 @@ async function reachableJs(esbuild) {
     entryPoints: ENTRIES.map(e => path.join(SRC, e)), absWorkingDir: root,
     bundle: true, write: false, metafile: true, format: 'esm', outdir: path.join(root, '.unused'), external: EXTERNAL, logLevel: 'silent'
   });
-  const files = Object.keys(res.metafile.inputs).map(f => posix(path.relative(SRC, path.join(root, f))));
+  const toRel = f => posix(path.relative(SRC, path.join(root, f)));
+  const files = Object.keys(res.metafile.inputs).map(toRel);
   const outside = files.filter(f => f.startsWith('..') || !OUT_DIRS.includes(f.split('/')[0]));
   if (outside.length) throw new Error(`진입점이 ${OUT_DIRS.map(d => `src/${d}`).join('·')} 밖의 모듈을 가져온다: ${outside.join(', ')}`);
-  return files.sort();
+  // react · react-dom 을 직접 가져오는 모듈은 클라이언트 모듈이다("use client" 를 단다)
+  const client = new Set(Object.entries(res.metafile.inputs)
+    .filter(([, v]) => v.imports.some(i => i.external && EXTERNAL.some(e => i.path === e || i.path.startsWith(`${e}/`))))
+    .map(([f]) => toRel(f)));
+  return { files: files.sort(), client };
 }
 
 /** 주석을 걷어 낸 d.ts(주석 안의 import("./x") 같은 예시를 모듈로 읽지 않게) */
@@ -76,16 +83,30 @@ function reachableDts() {
   return [...seen].sort();
 }
 
-const head = rel => `/* 생성물 — 고치지 않는다. 원천: src/${rel}. 다시 만들기: node scripts/build_packages.mjs */\n`;
+const head = rel => `/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/${rel}. 다시 만들기: node scripts/build_packages.mjs */\n`;
+
+/**
+ * 주석을 모두 걷은 JS(JSDoc 포함. 타입은 옆의 d.ts 가 싣는다). 문법은 그대로 두고 이름도 바꾸지 않는다.
+ * esbuild 는 한 번 옮길 때 식 앞의 주석을 남기므로, 빈칸을 없애며 주석을 걷은 뒤 다시 풀어 쓴다
+ */
+function stripComments(esbuild, source) {
+  const base = { loader: 'js', charset: 'utf8', legalComments: 'none', logLevel: 'error' };
+  return esbuild.transformSync(esbuild.transformSync(source, { ...base, minifyWhitespace: true }).code, base).code;
+}
+
+/** 서버 구성요소 환경(React Server Components)이 클라이언트 모듈을 알아보는 표지. 모듈의 첫 문장이어야 한다 */
+const CLIENT = '"use client";\n';
 
 /** 만들 파일 전부: { dist 기준 경로: 내용 } */
 export async function build() {
   const esbuild = loadEsbuild();
   /** @type {Record<string, string>} */
   const out = {};
-  for (const rel of await reachableJs(esbuild)) {
-    const js = esbuild.transformSync(fs.readFileSync(path.join(SRC, rel), 'utf8'), { loader: 'js', charset: 'utf8', legalComments: 'none', logLevel: 'error' }).code;
-    out[rel] = head(rel) + js;
+  const { files, client } = await reachableJs(esbuild);
+  for (const rel of files) {
+    const js = stripComments(esbuild, fs.readFileSync(path.join(SRC, rel), 'utf8'));
+    if (/^\s*["']use client["']/.test(js)) throw new Error(`src/${rel}: "use client" 는 원천에 적지 않는다. 빌드가 단다`);
+    out[rel] = head(rel) + (client.has(rel) ? CLIENT : '') + js;
   }
   for (const rel of reachableDts()) out[rel] = head(rel) + fs.readFileSync(path.join(SRC, rel), 'utf8');
   // 값 진입점마다 선언이 있고, 선언이 가리키는 JS 모듈이 묶음에 있는가(선언만 있고 구현이 빠지면 실행 때 모듈을 못 찾는다)
@@ -130,7 +151,7 @@ function write(next) {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const next = await build();
   const names = Object.keys(next);
   const bytes = names.reduce((n, f) => n + Buffer.byteLength(next[f]), 0);

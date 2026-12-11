@@ -127,9 +127,11 @@ export const MultiSelect = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(disabled, readOnly, invalid, name, placeholder, maxVisible, max, emptyText)·제어 값(value)·on<사건> 을 prop 으로 받는다
  * @param {import("./types.js").ProviderProps<Api> & { disabled?: boolean; readOnly?: boolean; invalid?: boolean; name?: string; placeholder?: string; maxVisible?: number; max?: number; emptyText?: string; value?: readonly string[] | null; defaultValue?: readonly string[] | null; onValueChange?: (value: readonly string[]) => void }} props
  * @returns {React.ReactElement}
- */ function MultiSelect(props) {
+ */ function Provider(props) {
   return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
 }, {
+  // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
+  displayName: "MultiSelect",
   Field: MultiSelectField,
   InputGroup: MultiSelectInputGroup,
   Tags: MultiSelectTags,

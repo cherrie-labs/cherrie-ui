@@ -145,9 +145,11 @@ export const MobileMenu = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(alert, variant, sheet, open)·제어 값(open)·on<사건> 을 prop 으로 받는다
  * @param {import("./types.js").ProviderProps<Api> & { alert?: boolean; variant?: string; sheet?: boolean; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }} props
  * @returns {React.ReactElement}
- */ function MobileMenu(props) {
+ */ function Provider(props) {
   return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
 }, {
+  // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
+  displayName: "MobileMenu",
   Trigger: MobileMenuTrigger,
   Overlay: MobileMenuOverlay,
   Content: MobileMenuContent,

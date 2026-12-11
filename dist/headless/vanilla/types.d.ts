@@ -1,4 +1,4 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/vanilla/types.d.ts. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/vanilla/types.d.ts. 다시 만들기: node scripts/build_packages.mjs */
 /* Cherrie 헤드리스 바닐라 연결 층의 타입. 구현(index.js)의 JSDoc 과 공개 선언(index.d.ts)이 이 파일 하나를 함께 읽는다 */
 import type { Machine } from "../core/contract.js";
 

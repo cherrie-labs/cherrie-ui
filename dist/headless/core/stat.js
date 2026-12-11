@@ -1,20 +1,7 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/stat.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/stat.js. 다시 만들기: node scripts/build_packages.mjs */
 import { createMachine, bundle, VISUALLY_HIDDEN } from "./machine.js";
 import { createFormat } from "./format.js";
-export const stat = {
-  name: "stat",
-  parts: {
-    root: { find: [{ self: true }], tag: "span" }
-  },
-  options: {
-    // 처음 글자. 코어가 칸으로 나눠 다시 쓴 뒤의 글자는 다시 읽지 않는다(처음 한 번만 쓴다)
-    text: { text: true },
-    format: { ancestor: "[data-format]", attr: "data-format", default: "exact" },
-    decimals: { attr: "data-decimals" },
-    locale: { ancestor: "[lang]", attr: "lang", default: "ko" }
-  },
-  create: (init) => createStat(init)
-};
+export const stat = { name: "stat", parts: { root: { find: [{ self: true }], tag: "span" } }, options: { text: { text: true }, format: { ancestor: "[data-format]", attr: "data-format", default: "exact" }, decimals: { attr: "data-decimals" }, locale: { ancestor: "[lang]", attr: "lang", default: "ko" } }, create: (init) => createStat(init) };
 function parse(text) {
   const n = Number(String(text).replace(/,/g, ""));
   return text !== "" && Number.isFinite(n) ? n : null;
@@ -41,10 +28,7 @@ function createStat(init) {
       case "set":
         return { ...s, value: e.value, pop: true, rev: s.rev + 1 };
       case "$options": {
-        const { text, ...rest } = (
-          /** @type {any} */
-          e.options
-        );
+        const { text, ...rest } = e.options;
         const next = { ...s, options: { ...s.options, ...rest } };
         const t = String(text ?? "").trim();
         const shown = shownText(s);
@@ -61,24 +45,9 @@ function createStat(init) {
     const text = shownText(s);
     const out = [{ tag: "span", key: "sr", attrs: { "data-cherrie-part": "sr" }, style: { ...VISUALLY_HIDDEN }, children: [text] }];
     for (let i = 0; i < text.length; i++) {
-      out.push({
-        tag: "span",
-        key: `d${s.rev}-${i}`,
-        attrs: { "data-cherrie-part": "digit", "aria-hidden": "true", "data-pop": s.pop },
-        style: { "--_i": String(i) },
-        children: [text.charAt(i)]
-      });
+      out.push({ tag: "span", key: `d${s.rev}-${i}`, attrs: { "data-cherrie-part": "digit", "aria-hidden": "true", "data-pop": s.pop }, style: { "--_i": String(i) }, children: [text.charAt(i)] });
     }
     return out;
   }
-  return createMachine({
-    initial,
-    transition,
-    props: () => bundle(),
-    children: (s, part) => part === "root" ? digits(s) : void 0,
-    api: (send) => ({ set: (
-      /** @param {unknown} value */
-      (value) => send({ type: "set", value })
-    ) })
-  });
+  return createMachine({ initial, transition, props: () => bundle(), children: (s, part) => part === "root" ? digits(s) : void 0, api: (send) => ({ set: (value) => send({ type: "set", value }) }) });
 }

@@ -10,6 +10,7 @@
 // - 목록에 있는데 없어진 파일, 오류가 0 이 된 파일도 통과하고 목록에서 빼라고 알린다.
 // - --update 는 수를 낮추거나 항목을 지우기만 한다. 늘어야 하는 파일이 있으면 고치지 않고 실패한다.
 // - 목록 파일을 손으로 늘리는 것은 check-lists.mjs --base 가 막는다.
+import { pathToFileURL } from "node:url";
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
@@ -78,7 +79,7 @@ function report({ counts, codes, total }) {
   console.log(`합계 ${total}개, 파일 ${counts.size}개`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const m = measure();
   if (flag("--report")) {
     report(m);

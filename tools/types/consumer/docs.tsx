@@ -122,7 +122,7 @@ export const art: React.ReactElement | null = icon("rocket", "bold");
 
 // docs/headless.md 「프레임워크 없이」: start 에 명세 목록을 준다
 const cherrie: Connection = start(specs);
-cherrie.get("dlg")?.["open"]?.();
+cherrie.get("dlg")?.open?.();
 cherrie.sync("dlg");
 cherrie.stop();
 // @ts-expect-error start 의 첫 인자는 명세 목록이다

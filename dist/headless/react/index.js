@@ -1,4 +1,5 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/react/index.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/react/index.js. 다시 만들기: node scripts/build_packages.mjs */
+"use client";
 import * as React from "react";
 import { flushSync, createPortal } from "react-dom";
 import { createInstance, infoOf, pascal } from "../dom/instance.js";
@@ -10,53 +11,9 @@ const h = React.createElement;
 const REACT_MAJOR = parseInt(React.version, 10) || 18;
 const useIso = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
 let syncing = 0;
-const PROP_NAME = {
-  class: "className",
-  for: "htmlFor",
-  tabindex: "tabIndex",
-  autocomplete: "autoComplete",
-  spellcheck: "spellCheck",
-  readonly: "readOnly",
-  maxlength: "maxLength",
-  minlength: "minLength",
-  autofocus: "autoFocus",
-  enterkeyhint: "enterKeyHint",
-  inputmode: "inputMode",
-  contenteditable: "contentEditable",
-  // 폼 검사(field-validate)의 뿌리. 입력 부품 묶음(0.2 7단계 input)
-  novalidate: "noValidate",
-  // React 19 는 popoverTarget 을 알고, 18 은 모르는 속성을 소문자 그대로 넘긴다
-  popovertarget: REACT_MAJOR >= 19 ? "popoverTarget" : "popovertarget",
-  popovertargetaction: REACT_MAJOR >= 19 ? "popoverTargetAction" : "popovertargetaction"
-};
+const PROP_NAME = { class: "className", for: "htmlFor", tabindex: "tabIndex", autocomplete: "autoComplete", spellcheck: "spellCheck", readonly: "readOnly", maxlength: "maxLength", minlength: "minLength", autofocus: "autoFocus", enterkeyhint: "enterKeyHint", inputmode: "inputMode", contenteditable: "contentEditable", novalidate: "noValidate", popovertarget: REACT_MAJOR >= 19 ? "popoverTarget" : "popovertarget", popovertargetaction: REACT_MAJOR >= 19 ? "popoverTargetAction" : "popovertargetaction" };
 const BOOL_PROPS = /* @__PURE__ */ new Set(["hidden", "disabled", "readOnly", "open", "autoFocus", "checked", "multiple", "required", "selected", "noValidate", ...REACT_MAJOR >= 19 ? ["inert"] : []]);
-const EVENT_PROP = {
-  click: "onClick",
-  keydown: "onKeyDown",
-  pointerdown: "onPointerDown",
-  mousedown: "onMouseDown",
-  mousemove: "onMouseMove",
-  focusin: "onFocus",
-  focusout: "onBlur",
-  input: "onChange",
-  // 입력 부품 묶음(0.2 7단계 input)에서 더함. change 는 React 의 onChange(input)와 겹치므로 아래 NATIVE_EVENTS 로 요소에 직접 단다
-  paste: "onPaste",
-  submit: "onSubmit",
-  pointerup: "onPointerUp",
-  pointermove: "onPointerMove",
-  pointerover: "onPointerOver",
-  pointerenter: "onPointerEnter",
-  pointerleave: "onPointerLeave",
-  pointercancel: "onPointerCancel",
-  dragenter: "onDragEnter",
-  dragover: "onDragOver",
-  dragleave: "onDragLeave",
-  drop: "onDrop",
-  compositionstart: "onCompositionStart",
-  compositionend: "onCompositionEnd",
-  // 7단계 묶음 A(오른쪽 단추 메뉴)
-  contextmenu: "onContextMenu"
-};
+const EVENT_PROP = { click: "onClick", keydown: "onKeyDown", pointerdown: "onPointerDown", mousedown: "onMouseDown", mousemove: "onMouseMove", focusin: "onFocus", focusout: "onBlur", input: "onChange", paste: "onPaste", submit: "onSubmit", pointerup: "onPointerUp", pointermove: "onPointerMove", pointerover: "onPointerOver", pointerenter: "onPointerEnter", pointerleave: "onPointerLeave", pointercancel: "onPointerCancel", dragenter: "onDragEnter", dragover: "onDragOver", dragleave: "onDragLeave", drop: "onDrop", compositionstart: "onCompositionStart", compositionend: "onCompositionEnd", contextmenu: "onContextMenu" };
 const NATIVE_EVENTS = ["toggle", "cancel", "close", "beforetoggle", "change"];
 const SELF_ONLY = { focus: "onFocus", blur: "onBlur" };
 const camel = (k) => k.startsWith("--") ? k : k.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
@@ -96,48 +53,22 @@ export function normalizeStyle(style) {
 }
 function neutral(e) {
   const n = e.nativeEvent || e;
-  return {
-    type: n.type,
-    key: e.key,
-    isComposing: !!n.isComposing,
-    altKey: !!n.altKey,
-    ctrlKey: !!n.ctrlKey,
-    metaKey: !!n.metaKey,
-    detail: n.detail,
-    newState: n.newState,
-    keyCode: n.keyCode,
-    shiftKey: !!n.shiftKey,
-    button: n.button,
-    // 7단계 묶음 A(오른쪽 단추 메뉴): 누른 자리와 도구. 하단 시트 끌기(7단계 float)는 pointerId·timeStamp 도 읽는다
-    clientX: n.clientX,
-    clientY: n.clientY,
-    pointerType: n.pointerType,
-    pointerId: n.pointerId,
-    timeStamp: n.timeStamp,
-    get defaultPrevented() {
-      return !!e.defaultPrevented;
-    },
-    preventDefault() {
-      e.preventDefault();
-    },
-    stopPropagation() {
-      e.stopPropagation();
-    },
-    // React 의 합성 이벤트에는 같은 요소의 다음 처리기만 막는 길이 없다. 전파를 막아 뒤 처리기(onSubmit)가 불리지 않게 한다
-    stopImmediatePropagation() {
-      e.stopPropagation();
-    }
-  };
+  return { type: n.type, key: e.key, isComposing: !!n.isComposing, altKey: !!n.altKey, ctrlKey: !!n.ctrlKey, metaKey: !!n.metaKey, detail: n.detail, newState: n.newState, keyCode: n.keyCode, shiftKey: !!n.shiftKey, button: n.button, clientX: n.clientX, clientY: n.clientY, pointerType: n.pointerType, pointerId: n.pointerId, timeStamp: n.timeStamp, get defaultPrevented() {
+    return !!e.defaultPrevented;
+  }, preventDefault() {
+    e.preventDefault();
+  }, stopPropagation() {
+    e.stopPropagation();
+  }, stopImmediatePropagation() {
+    e.stopPropagation();
+  } };
 }
 function eventProps(inst, on, user, capture) {
   const out = {};
   const core = {};
   Object.entries(on || {}).forEach(([name, fn]) => {
     const base = EVENT_PROP[name] || SELF_ONLY[name];
-    const prop = base && capture && capture.includes(
-      /** @type {import("../core/contract").EventName} */
-      name
-    ) ? `${base}Capture` : base;
+    const prop = base && capture && capture.includes(name) ? `${base}Capture` : base;
     if (!prop || !fn) return;
     const self = !EVENT_PROP[name];
     (core[prop] = core[prop] || []).push((e) => {
@@ -174,8 +105,7 @@ function renderVNode(inst, vn, i) {
   const ps = part ? inst.spec.parts[part] : null;
   if (ps && ps.many && vn.key !== void 0) {
     const k = `v:${vn.key}`;
-    props.ref = /** @param {Element | null} el */
-    (el) => inst.register(part, k, el);
+    props.ref = (el) => inst.register(part, k, el);
   }
   const d = inst.decorate ? inst.decorate({ component: inst.spec.name, part: attrs["data-cherrie-part"] || "", tag: vn.tag, attrs }) : null;
   if (d && d.className) props.className = d.className;
@@ -191,10 +121,7 @@ const mergeRefs = (...refs) => (el) => refs.forEach((r) => {
   else if (r) r.current = el;
 });
 const defaultShared = privateShared();
-const SharedCtx = React.createContext(
-  /** @type {{ shared: ReturnType<typeof privateShared>, idPrefix: string }} */
-  { shared: defaultShared, idPrefix: "" }
-);
+const SharedCtx = React.createContext({ shared: defaultShared, idPrefix: "" });
 export function CherrieRoot({ children, idPrefix = "" }) {
   const [shared] = React.useState(privateShared);
   const value = React.useMemo(() => ({ shared, idPrefix: String(idPrefix).replace(/[^A-Za-z0-9_-]/g, "") }), [shared, idPrefix]);
@@ -203,21 +130,10 @@ export function CherrieRoot({ children, idPrefix = "" }) {
 function propSource(props) {
   const textOf = (c) => typeof c === "string" || typeof c === "number" ? String(c) : Array.isArray(c) ? c.map(textOf).join("") : "";
   const countOf = (c) => Array.isArray(c) ? c.reduce((n, x) => n + countOf(x), 0) : c && typeof c === "object" ? 1 : 0;
-  return {
-    attr: (name) => props[
-      /** @type {Record<string, string>} */
-      PROP_NAME[name] || name
-    ],
-    prop: (name) => props[name],
-    text: () => textOf(props.children).trim(),
-    elements: () => countOf(props.children)
-  };
+  return { attr: (name) => props[PROP_NAME[name] || name], prop: (name) => props[name], text: () => textOf(props.children).trim(), elements: () => countOf(props.children) };
 }
 export function createComponent(spec, opts = {}) {
-  const Ctx = React.createContext(
-    /** @type {any} */
-    null
-  );
+  const Ctx = React.createContext(null);
   const display = opts.displayName || pascal(spec.name);
   const EACH = {};
   Object.entries(spec.parts).forEach(([n, ps]) => {
@@ -226,10 +142,7 @@ export function createComponent(spec, opts = {}) {
   const eachNodes = (inst, part, key) => (EACH[part] || []).map((name) => {
     const b = inst.machine.props(name, key);
     if (!b) return null;
-    const g = (
-      /** @type {import("../core/contract").GenerateSpec} */
-      spec.parts[name].generate
-    );
+    const g = spec.parts[name].generate;
     const vn = { tag: g.tag || "div", key: `${name}:${key}`, attrs: { "data-cherrie-part": name, ...b.attrs }, style: b.style, on: b.on, children: inst.machine.children(name, key) };
     return renderVNode(inst, vn, 0);
   }).filter(Boolean);
@@ -237,10 +150,7 @@ export function createComponent(spec, opts = {}) {
     const rawId = React.useId();
     const { shared, idPrefix } = React.useContext(SharedCtx);
     const idBase = `cherrie-${idPrefix ? `${idPrefix}-` : ""}${rawId.replace(/[^A-Za-z0-9_-]/g, "")}`;
-    const ref = React.useRef(
-      /** @type {any} */
-      null
-    );
+    const ref = React.useRef(null);
     if (!ref.current) ref.current = createInstance(spec, { idBase, props, decorate: opts.decorate, shared });
     const inst = ref.current;
     inst.props = props;
@@ -293,42 +203,24 @@ export function createComponent(spec, opts = {}) {
     const own = React.useCallback((el2) => {
       all.forEach((p) => inst.register(p, key, el2));
     }, [inst, key]);
-    const nativeRef = React.useRef(
-      /** @type {Record<string, Function>} */
-      {}
-    );
+    const nativeRef = React.useRef({});
     const listen = React.useMemo(() => {
       let cur = null;
-      const fns = (
-        /** @type {Array<[string, (e: Event) => void]>} */
-        NATIVE_EVENTS.map((name) => [name, (e) => {
-          const f = nativeRef.current[name];
-          if (f) f(e);
-        }])
-      );
+      const fns = NATIVE_EVENTS.map((name) => [name, (e) => {
+        const f = nativeRef.current[name];
+        if (f) f(e);
+      }]);
       return (el2) => {
-        if (cur) fns.forEach(([n, f]) => (
-          /** @type {Element} */
-          cur.removeEventListener(n, f)
-        ));
+        if (cur) fns.forEach(([n, f]) => cur.removeEventListener(n, f));
         cur = el2;
-        if (cur) fns.forEach(([n, f]) => (
-          /** @type {Element} */
-          cur.addEventListener(n, f)
-        ));
+        if (cur) fns.forEach(([n, f]) => cur.addEventListener(n, f));
       };
     }, []);
     useIso(() => {
       inst.markDirty();
     });
-    const liveEl = React.useRef(
-      /** @type {any} */
-      null
-    );
-    const indeterminate = React.useRef(
-      /** @type {boolean | undefined} */
-      void 0
-    );
+    const liveEl = React.useRef(null);
+    const indeterminate = React.useRef(void 0);
     useIso(() => {
       const el2 = liveEl.current;
       if (el2 && indeterminate.current !== void 0 && el2.indeterminate !== indeterminate.current) el2.indeterminate = indeterminate.current;
@@ -337,30 +229,21 @@ export function createComponent(spec, opts = {}) {
       liveEl.current = el2;
     }, []);
     const toBody = !!(main.generate && main.generate.where === "body");
-    const [bodyEl, setBodyEl] = React.useState(
-      /** @type {Element | null} */
-      null
-    );
+    const [bodyEl, setBodyEl] = React.useState(null);
     React.useEffect(() => {
       if (toBody && typeof document !== "undefined") setBodyEl(document.body);
     }, [toBody]);
     const movable = !!main.movable;
     const client = React.useSyncExternalStore(noSubscribe, isClient, isServer);
     const [holder] = React.useState(() => movable && typeof document !== "undefined" ? makeHolder(document) : null);
-    const anchorRef = React.useRef(
-      /** @type {Element | null} */
-      null
-    );
+    const anchorRef = React.useRef(null);
     useIso(() => {
       if (!holder || !client) return void 0;
       placeHolder(holder, anchorRef.current);
       return () => dropHolder(holder);
     }, [holder, client]);
     const { shared } = React.useContext(SharedCtx);
-    const [hostEl, setHostEl] = React.useState(
-      /** @type {Element | null} */
-      null
-    );
+    const [hostEl, setHostEl] = React.useState(null);
     const nestedRef = React.useCallback((el2) => {
       if (spec.nested && spec.nested.length) setHostEl(el2);
     }, []);
@@ -385,24 +268,12 @@ export function createComponent(spec, opts = {}) {
       nativeRef.current[n] = (e) => {
         if (typeof mine === "function") mine(e);
         if (mine && e.defaultPrevented) return;
-        const run = () => chained[n](e, infoOf(
-          inst,
-          e,
-          /** @type {Element} */
-          e.currentTarget
-        ));
+        const run = () => chained[n](e, infoOf(inst, e, e.currentTarget));
         if (syncing) run();
         else flushSync(run);
       };
     });
-    let out = {
-      // 연결 속성(제목 id, 뿌리의 aria-labelledby)은 작성자 prop 보다 약하다
-      ...normalizeAttrs(inst.links(all)),
-      ...rest,
-      ...normalizeAttrs(attrs),
-      ...eventProps(inst, chained, rest, merged.capture),
-      ref: mergeRefs(userRef, own, listen, nestedRef, keepEl)
-    };
+    let out = { ...normalizeAttrs(inst.links(all)), ...rest, ...normalizeAttrs(attrs), ...eventProps(inst, chained, rest, merged.capture), ref: mergeRefs(userRef, own, listen, nestedRef, keepEl) };
     inst.inputs(all).forEach((a) => {
       const name = PROP_NAME[a] || a;
       const given = rest[name] !== void 0;
@@ -441,19 +312,11 @@ export function createComponent(spec, opts = {}) {
   });
   const Part = React.forwardRef((props, ref) => {
     const { part, ...rest } = props;
-    return usePart(
-      /** @type {string[]} */
-      Array.isArray(part) ? part : [part],
-      rest,
-      ref
-    );
+    return usePart(Array.isArray(part) ? part : [part], rest, ref);
   });
   Part.displayName = `${display}.Part`;
   Comp.Part = Part;
-  const ScopeCtx = React.createContext(
-    /** @type {Record<string, number>} */
-    {}
-  );
+  const ScopeCtx = React.createContext({});
   function Scope({ ranks, children }) {
     const up = React.useContext(ScopeCtx);
     const key = JSON.stringify(ranks);

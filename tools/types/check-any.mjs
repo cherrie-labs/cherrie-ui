@@ -9,6 +9,7 @@
 // - 해석 실패: d.ts 의 가져오기·타입 이름을 못 찾은 것. 소비자는 그 자리를 any 로 받는다. 프로그램 오류로 잡아 바로 실패한다
 // React·Vue 가 스스로 쓴 any(ReactElement<any> 기본값 등)는 cherrie 가 고칠 수 없으니 세지 않는다.
 // JS 에서 뽑은 선언의 암시 any 는 이 검사가 아니라 check-js.mjs(TS7006 등)가 센다. 공개 진입점은 JS 가 아니라 d.ts 를 싣는다.
+import { pathToFileURL } from "node:url";
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
@@ -75,7 +76,7 @@ export function collect() {
   return { found, diags };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { found, diags } = collect();
   if (diags.length) {
     for (const d of diags) console.error(`실패(해석 실패 포함): ${d}`);

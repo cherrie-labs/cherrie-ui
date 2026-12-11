@@ -1,122 +1,25 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/combobox.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/combobox.js. 다시 만들기: node scripts/build_packages.mjs */
 import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN, composing } from "./machine.js";
 import { createAnchor, placeEffect } from "./float.js";
 import { filterOptions } from "./text.js";
 import { navigate, toOption, listboxNodes, statusRow } from "./listbox.js";
 const INNER = ["input", "clear", "toggle"];
 const LIST_FX = ["show-popover", "hide-popover", "position"];
-const CONTROLS = {
-  open: {
-    type: "boolean",
-    get: (s) => s.open,
-    set: (v) => ({ type: v ? "open" : "close" }),
-    normalize: (v) => !!v,
-    keep: (next, prev, fx) => [{ ...next, open: prev.open, active: prev.open ? next.active : -1 }, fx.filter((f) => !LIST_FX.includes(f.type))]
-  },
-  value: {
-    type: "string",
-    get: (s) => s.sel ? String(s.sel.value) : "",
-    set: (v) => ({ type: "set-value", value: v }),
-    normalize: (v) => v == null ? "" : String(v),
-    // 고른 값은 그대로 둔다. 치는 중이 아니면 칸의 글자도 고른 값의 이름으로 둔다
-    keep: (next, prev, fx) => [{ ...next, sel: prev.sel, inputValue: next.dirty ? next.inputValue : prev.sel ? prev.sel.label : "" }, fx]
-  }
-};
+const CONTROLS = { open: { type: "boolean", get: (s) => s.open, set: (v) => ({ type: v ? "open" : "close" }), normalize: (v) => !!v, keep: (next, prev, fx) => [{ ...next, open: prev.open, active: prev.open ? next.active : -1 }, fx.filter((f) => !LIST_FX.includes(f.type))] }, value: { type: "string", get: (s) => s.sel ? String(s.sel.value) : "", set: (v) => ({ type: "set-value", value: v }), normalize: (v) => v == null ? "" : String(v), keep: (next, prev, fx) => [{ ...next, sel: prev.sel, inputValue: next.dirty ? next.inputValue : prev.sel ? prev.sel.label : "" }, fx] } };
 const INPUT_SIDE = [{ near: "input", where: "after" }];
-export const combobox = {
-  name: "combobox",
-  parts: {
-    root: { find: [{ self: true }], tag: "div" },
-    input: { find: [{ role: ["combobox"] }, { native: "input:not([type=hidden])" }], tag: "input" },
-    source: { find: [{ native: "select" }], tag: "select" },
-    sourceOption: {
-      find: [{ native: "option" }],
-      tag: "option",
-      within: "source",
-      many: true,
-      read: {
-        value: { prop: "value" },
-        label: { text: true },
-        icon: { attr: "data-icon" },
-        meta: { attr: "data-meta" },
-        group: { ancestor: "optgroup", attr: "label" },
-        disabled: { prop: "disabled" },
-        selected: { attr: "selected", present: true }
-      }
-    },
-    hidden: { find: [{ native: "input[type=hidden]" }], generate: { tag: "input", near: "input", up: 1, where: "after", fallback: INPUT_SIDE } },
-    clear: { generate: { tag: "button", near: "input", up: 1, where: "append", fallback: INPUT_SIDE } },
-    toggle: { generate: { tag: "button", near: "input", up: 1, where: "append", fallback: INPUT_SIDE } },
-    listbox: { generate: { tag: "div", near: "root", where: "append" } },
-    live: { generate: { tag: "div", near: "root", where: "append" } }
-  },
-  options: {
-    disabled: { part: "input", prop: "disabled" },
-    readOnly: { part: "input", prop: "readOnly" },
-    invalid: { part: "input", attr: "aria-invalid", equals: "true" },
-    async: { attr: "data-async", present: true },
-    creatable: { attr: "data-creatable", present: true },
-    debounce: { attr: "data-debounce", number: true, default: 150 },
-    name: { any: [{ attr: "data-name" }, { part: "input", attr: "name" }] },
-    emptyText: { attr: "data-empty", default: "결과가 없습니다" },
-    loadingText: { attr: "data-loading-text", default: "검색하는 중" },
-    inputValue: { part: "input", prop: "value" },
-    hiddenValue: { part: "hidden", prop: "value" }
-  },
-  controls: CONTROLS,
-  create: (init) => createCombobox(init)
-};
+export const combobox = { name: "combobox", parts: { root: { find: [{ self: true }], tag: "div" }, input: { find: [{ role: ["combobox"] }, { native: "input:not([type=hidden])" }], tag: "input" }, source: { find: [{ native: "select" }], tag: "select" }, sourceOption: { find: [{ native: "option" }], tag: "option", within: "source", many: true, read: { value: { prop: "value" }, label: { text: true }, icon: { attr: "data-icon" }, meta: { attr: "data-meta" }, group: { ancestor: "optgroup", attr: "label" }, disabled: { prop: "disabled" }, selected: { attr: "selected", present: true } } }, hidden: { find: [{ native: "input[type=hidden]" }], generate: { tag: "input", near: "input", up: 1, where: "after", fallback: INPUT_SIDE } }, clear: { generate: { tag: "button", near: "input", up: 1, where: "append", fallback: INPUT_SIDE } }, toggle: { generate: { tag: "button", near: "input", up: 1, where: "append", fallback: INPUT_SIDE } }, listbox: { generate: { tag: "div", near: "root", where: "append" } }, live: { generate: { tag: "div", near: "root", where: "append" } } }, options: { disabled: { part: "input", prop: "disabled" }, readOnly: { part: "input", prop: "readOnly" }, invalid: { part: "input", attr: "aria-invalid", equals: "true" }, async: { attr: "data-async", present: true }, creatable: { attr: "data-creatable", present: true }, debounce: { attr: "data-debounce", number: true, default: 150 }, name: { any: [{ attr: "data-name" }, { part: "input", attr: "name" }] }, emptyText: { attr: "data-empty", default: "결과가 없습니다" }, loadingText: { attr: "data-loading-text", default: "검색하는 중" }, inputValue: { part: "input", prop: "value" }, hiddenValue: { part: "hidden", prop: "value" } }, controls: CONTROLS, create: (init) => createCombobox(init) };
 export function createCombobox(init) {
   const o = init.options;
   const anchor = createAnchor(init);
   const listId = init.ids.input ? `${init.ids.input}-list` : `${idFor(init, "cb")}-list`;
   const options = (init.items.sourceOption || []).map(toOption);
   let sel = options.find((x) => x.selected) || null;
-  const hiddenValue = (
-    /** @type {string} */
-    o.hiddenValue || ""
-  );
-  const typed = (
-    /** @type {string} */
-    o.inputValue || ""
-  );
+  const hiddenValue = o.hiddenValue || "";
+  const typed = o.inputValue || "";
   if (!sel && hiddenValue) {
     sel = options.find((x) => x.value === hiddenValue) || (typed ? { value: hiddenValue, label: typed } : null);
   }
-  const initial = {
-    disabled: !!o.disabled,
-    readOnly: !!o.readOnly,
-    invalid: !!o.invalid,
-    async: !!o.async,
-    creatable: !!o.creatable,
-    debounce: Number(o.debounce) || 150,
-    name: (
-      /** @type {string} */
-      o.name || ""
-    ),
-    emptyText: (
-      /** @type {string} */
-      o.emptyText
-    ),
-    loadingText: (
-      /** @type {string} */
-      o.loadingText
-    ),
-    options,
-    sel,
-    inputValue: sel ? sel.label : typed,
-    dirty: false,
-    loading: false,
-    // 기다리던 요청을 칸을 떠나며 버렸다. 다시 열면 다시 요청한다
-    stale: false,
-    // 마지막 요청의 번호와 검색어. 응답(setOptions 의 meta)과 짝지어 늦게 온 옛 응답을 버린다
-    reqId: 0,
-    reqQ: null,
-    // 마크업 <option selected> 의 값. 앱이 바꾸면 고른 값을 따라 바꾼다
-    marked: (options.find((x) => x.selected) || { value: null }).value,
-    open: false,
-    active: -1
-  };
+  const initial = { disabled: !!o.disabled, readOnly: !!o.readOnly, invalid: !!o.invalid, async: !!o.async, creatable: !!o.creatable, debounce: Number(o.debounce) || 150, name: o.name || "", emptyText: o.emptyText, loadingText: o.loadingText, options, sel, inputValue: sel ? sel.label : typed, dirty: false, loading: false, stale: false, reqId: 0, reqQ: null, marked: (options.find((x) => x.selected) || { value: null }).value, open: false, active: -1 };
   const inactive = (s) => s.disabled || s.readOnly;
   const query = (s) => s.dirty ? s.inputValue : "";
   function createText(s) {
@@ -176,12 +79,7 @@ export function createCombobox(init) {
   }
   function announceSelect(fx, opt) {
     fx.push({ type: "emit", target: ref("hidden"), name: "change", native: true });
-    fx.push({
-      type: "emit",
-      target: ref("root"),
-      name: `cherrie-${init.name}:select`,
-      detail: opt ? { value: opt.value, label: opt.label, option: opt, created: !!opt.created } : { value: "", label: "", option: null, created: false }
-    });
+    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:select`, detail: opt ? { value: opt.value, label: opt.label, option: opt, created: !!opt.created } : { value: "", label: "", option: null, created: false } });
   }
   function select(s, opt, fx) {
     let next = { ...s, sel: opt, dirty: false, inputValue: opt.label };
@@ -193,15 +91,7 @@ export function createCombobox(init) {
     const row = view(s).rows[i];
     if (!row) return s;
     if (row.create) {
-      fx.push({
-        type: "emit",
-        target: ref("root"),
-        name: `cherrie-${init.name}:create`,
-        cancelable: true,
-        detail: { value: row.opt.value, label: row.opt.label },
-        then: { type: "create-ok", value: row.opt.value, label: row.opt.label },
-        otherwise: { type: "create-cancel" }
-      });
+      fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:create`, cancelable: true, detail: { value: row.opt.value, label: row.opt.label }, then: { type: "create-ok", value: row.opt.value, label: row.opt.label }, otherwise: { type: "create-cancel" } });
       return s;
     }
     return select(s, row.opt, fx);
@@ -220,10 +110,7 @@ export function createCombobox(init) {
     switch (e.type) {
       case "input": {
         if (inactive(s)) return s;
-        let next = { ...s, dirty: true, inputValue: (
-          /** @type {string} */
-          e.value ?? ""
-        ) };
+        let next = { ...s, dirty: true, inputValue: e.value ?? "" };
         if (next.inputValue === "" && next.sel) {
           next = { ...next, sel: null };
           announceSelect(fx, null);
@@ -254,12 +141,7 @@ export function createCombobox(init) {
         }
         if (k === "Enter" && s.open && s.active >= 0) return choose(s, s.active, fx);
         if (k === "Escape") return s.open ? closeList(s, fx) : s.dirty ? revert(s) : s;
-        if ((k === "Home" || k === "End") && s.open && s.active >= 0) return setActive(
-          s,
-          /** @type {number} */
-          navigate(k, s.active, rows.length),
-          fx
-        );
+        if ((k === "Home" || k === "End") && s.open && s.active >= 0) return setActive(s, navigate(k, s.active, rows.length), fx);
         if (k === "Tab" && s.open) return closeList(s, fx);
         return s;
       }
@@ -285,28 +167,11 @@ export function createCombobox(init) {
         fx.push({ type: "focus", target: ref("input") });
         return clearAll(s, fx);
       case "option-click":
-        return choose(
-          s,
-          /** @type {number} */
-          e.row,
-          fx
-        );
+        return choose(s, e.row, fx);
       case "option-hover":
-        return e.row === s.active ? s : setActive(
-          s,
-          /** @type {number} */
-          e.row,
-          fx,
-          false
-        );
+        return e.row === s.active ? s : setActive(s, e.row, fx, false);
       case "create-ok": {
-        const opt = { value: (
-          /** @type {string} */
-          e.value
-        ), label: (
-          /** @type {string} */
-          e.label
-        ), created: true };
+        const opt = { value: e.value, label: e.label, created: true };
         const next = s.async ? s : { ...s, options: s.options.concat([opt]) };
         return select(next, opt, fx);
       }
@@ -321,16 +186,10 @@ export function createCombobox(init) {
       case "clear":
         return clearAll(s, fx);
       case "set-options": {
-        const meta = (
-          /** @type {any} */
-          e.meta || {}
-        );
+        const meta = e.meta || {};
         if (meta.id !== void 0 && meta.id !== s.reqId) return s;
         if (meta.q !== void 0 && s.reqQ !== null && meta.q !== s.reqQ) return s;
-        const next = { ...s, options: (
-          /** @type {unknown[]} */
-          (e.list || []).map(toOption)
-        ), loading: false, stale: false };
+        const next = { ...s, options: (e.list || []).map(toOption), loading: false, stale: false };
         return next.open ? rerender(next, fx) : next;
       }
       case "set-loading": {
@@ -341,34 +200,22 @@ export function createCombobox(init) {
         const v = e.value;
         if (v === "" || v == null ? !s.sel && !s.dirty : !!s.sel && String(s.sel.value) === String(v) && !s.dirty) return s;
         const found = s.options.find((x) => String(x.value) === String(v));
-        const opt = v === "" || v == null ? null : found || { value: String(v), label: (
-          /** @type {string} */
-          e.label || String(v)
-        ) };
+        const opt = v === "" || v == null ? null : found || { value: String(v), label: e.label || String(v) };
         const shown = !opt ? "" : found || e.label ? opt.label : "";
         return { ...s, sel: opt, dirty: false, inputValue: shown };
       }
       case "$items": {
         if (e.part !== "sourceOption") return s;
-        const list = (
-          /** @type {unknown[]} */
-          e.items.map(toOption)
-        );
+        const list = e.items.map(toOption);
         const mark = list.find((x) => x.selected) || null;
         let next = { ...s, options: list, marked: mark ? mark.value : null };
         if (mark && mark.value !== s.marked) next = { ...next, sel: mark, dirty: false, inputValue: mark.label };
-        const known = next.sel && list.find((x) => x.value === String(
-          /** @type {Option} */
-          next.sel.value
-        ));
+        const known = next.sel && list.find((x) => x.value === String(next.sel.value));
         if (known && next.sel && (known.label !== next.sel.label || !next.dirty && next.inputValue !== known.label)) next = { ...next, sel: known, inputValue: next.dirty ? next.inputValue : known.label };
         return next.open ? rerender(next, fx) : next;
       }
       case "$options": {
-        const n = (
-          /** @type {any} */
-          e.options
-        );
+        const n = e.options;
         return { ...s, disabled: !!n.disabled, readOnly: !!n.readOnly, invalid: !!n.invalid };
       }
       default:
@@ -378,77 +225,32 @@ export function createCombobox(init) {
   function props(s, part, key, send) {
     switch (part) {
       case "root":
-        return bundle({ "aria-busy": s.loading ? "true" : null, "data-busy": flag(s.loading) }, {
-          mousedown: (ev, info) => {
-            if (info.targetParts.some((p) => INNER.includes(p) || p === "listbox")) return;
-            if (inactive(s)) return;
-            ev.preventDefault();
-            send({ type: "root-down" });
-          },
-          focusout: (ev, info) => send({ type: "focusout", inside: info.relatedInside })
-        }, anchor.anchorStyle);
+        return bundle({ "aria-busy": s.loading ? "true" : null, "data-busy": flag(s.loading) }, { mousedown: (ev, info) => {
+          if (info.targetParts.some((p) => INNER.includes(p) || p === "listbox")) return;
+          if (inactive(s)) return;
+          ev.preventDefault();
+          send({ type: "root-down" });
+        }, focusout: (ev, info) => send({ type: "focusout", inside: info.relatedInside }) }, anchor.anchorStyle);
       case "input": {
         const v = view(s);
         const row = s.open && s.active >= 0 ? v.rows[s.active] : null;
-        return bundle({
-          role: "combobox",
-          autocomplete: "off",
-          spellcheck: "false",
-          "aria-controls": listId,
-          "aria-expanded": ariaBool(s.open),
-          "data-expanded": flag(s.open),
-          "aria-autocomplete": "list",
-          "aria-haspopup": "listbox",
-          "aria-activedescendant": row ? optionId(row) : null,
-          // 폼 이름은 숨은 값 칸이 가진다
-          name: s.name ? null : void 0,
-          value: s.inputValue,
-          "data-disabled": flag(s.disabled),
-          "data-invalid": flag(s.invalid)
-        }, {
-          input: (ev, info) => send({ type: "input", value: info.value }),
-          keydown: (ev) => {
-            if (inactive(s) || composing(ev)) return;
-            const k = ev.key, rows = v.rows;
-            const handled = k === "ArrowDown" || k === "ArrowUp" || k === "Enter" && s.open && s.active >= 0 || k === "Escape" && (s.open || s.dirty) || (k === "Home" || k === "End") && s.open && s.active >= 0 && rows.length > 0;
-            if (handled) ev.preventDefault();
-            if (k === "Escape" && s.open) ev.stopPropagation();
-            send({ type: "key", key: k, composing: composing(ev) });
-          },
-          click: () => send({ type: "input-click" })
-        });
+        return bundle({ role: "combobox", autocomplete: "off", spellcheck: "false", "aria-controls": listId, "aria-expanded": ariaBool(s.open), "data-expanded": flag(s.open), "aria-autocomplete": "list", "aria-haspopup": "listbox", "aria-activedescendant": row ? optionId(row) : null, name: s.name ? null : void 0, value: s.inputValue, "data-disabled": flag(s.disabled), "data-invalid": flag(s.invalid) }, { input: (ev, info) => send({ type: "input", value: info.value }), keydown: (ev) => {
+          if (inactive(s) || composing(ev)) return;
+          const k = ev.key, rows = v.rows;
+          const handled = k === "ArrowDown" || k === "ArrowUp" || k === "Enter" && s.open && s.active >= 0 || k === "Escape" && (s.open || s.dirty) || (k === "Home" || k === "End") && s.open && s.active >= 0 && rows.length > 0;
+          if (handled) ev.preventDefault();
+          if (k === "Escape" && s.open) ev.stopPropagation();
+          send({ type: "key", key: k, composing: composing(ev) });
+        }, click: () => send({ type: "input-click" }) });
       }
       case "hidden":
         return bundle({ type: "hidden", name: s.name || void 0, value: s.sel ? String(s.sel.value) : "" });
       case "clear":
-        return bundle({
-          type: "button",
-          tabindex: "-1",
-          hidden: flag(!(s.sel || s.inputValue)),
-          "aria-label": "선택 지우기",
-          "data-cherrie-part": "clear"
-        }, {
-          mousedown: (ev) => ev.preventDefault(),
-          click: () => send({ type: "clear-click" })
-        });
+        return bundle({ type: "button", tabindex: "-1", hidden: flag(!(s.sel || s.inputValue)), "aria-label": "선택 지우기", "data-cherrie-part": "clear" }, { mousedown: (ev) => ev.preventDefault(), click: () => send({ type: "clear-click" }) });
       case "toggle":
-        return bundle({ type: "button", tabindex: "-1", "aria-label": "목록 열기", "data-cherrie-part": "toggle" }, {
-          mousedown: (ev) => ev.preventDefault(),
-          click: () => send({ type: "toggle-click" })
-        });
+        return bundle({ type: "button", tabindex: "-1", "aria-label": "목록 열기", "data-cherrie-part": "toggle" }, { mousedown: (ev) => ev.preventDefault(), click: () => send({ type: "toggle-click" }) });
       case "listbox":
-        return bundle({
-          id: listId,
-          role: "listbox",
-          popover: "manual",
-          hidden: false,
-          "aria-busy": s.open && s.loading ? "true" : null,
-          "data-busy": flag(s.open && s.loading),
-          "data-open": flag(s.open),
-          "data-cherrie-part": "listbox"
-        }, {
-          mousedown: (ev) => ev.preventDefault()
-        }, anchor.floatStyle);
+        return bundle({ id: listId, role: "listbox", popover: "manual", hidden: false, "aria-busy": s.open && s.loading ? "true" : null, "data-busy": flag(s.open && s.loading), "data-open": flag(s.open), "data-cherrie-part": "listbox" }, { mousedown: (ev) => ev.preventDefault() }, anchor.floatStyle);
       case "live":
         return bundle({ role: "status", "aria-live": "polite", "data-cherrie-part": "live" }, {}, { ...VISUALLY_HIDDEN });
       default:
@@ -463,39 +265,10 @@ export function createCombobox(init) {
     if (s.loading) return [statusRow(s.loadingText, true)];
     const v = view(s);
     const createRow = v.create ? v.rows.length - 1 : -1;
-    return listboxNodes({
-      listId,
-      items: v.items,
-      optionId: (opt) => `${listId}-o${s.options.indexOf(opt)}`,
-      optionKey: (opt) => `o${s.options.indexOf(opt)}`,
-      row: (opt) => v.rows.findIndex((r) => r.opt === opt),
-      selected: (opt) => isSel(s, opt),
-      active: s.active,
-      query: v.q,
-      onPick: (row) => send({ type: "option-click", row }),
-      onHover: (row) => send({ type: "option-hover", row }),
-      create: v.create ? { text: v.create, row: createRow, id: optionId(v.rows[createRow]) } : null,
-      empty: s.emptyText
-    });
+    return listboxNodes({ listId, items: v.items, optionId: (opt) => `${listId}-o${s.options.indexOf(opt)}`, optionKey: (opt) => `o${s.options.indexOf(opt)}`, row: (opt) => v.rows.findIndex((r) => r.opt === opt), selected: (opt) => isSel(s, opt), active: s.active, query: v.q, onPick: (row) => send({ type: "option-click", row }), onHover: (row) => send({ type: "option-hover", row }), create: v.create ? { text: v.create, row: createRow, id: optionId(v.rows[createRow]) } : null, empty: s.emptyText });
   }
-  return createMachine({
-    controls: CONTROLS,
-    initial,
-    transition,
-    props,
-    children,
-    api: (send, get) => ({
-      // meta: { id } 또는 { q } — query 사건의 detail 에 온 값. 주면 마지막 요청의 응답만 받는다
-      setOptions: (list, meta) => send({ type: "set-options", list, meta }),
-      setLoading: (on) => send({ type: "set-loading", on }),
-      setValue: (value, label) => send({ type: "set-value", value, label }),
-      getValue: () => {
-        const s = get();
-        return s.sel ? String(s.sel.value) : "";
-      },
-      open: () => send({ type: "open" }),
-      close: () => send({ type: "close" }),
-      clear: () => send({ type: "clear" })
-    })
-  });
+  return createMachine({ controls: CONTROLS, initial, transition, props, children, api: (send, get) => ({ setOptions: (list, meta) => send({ type: "set-options", list, meta }), setLoading: (on) => send({ type: "set-loading", on }), setValue: (value, label) => send({ type: "set-value", value, label }), getValue: () => {
+    const s = get();
+    return s.sel ? String(s.sel.value) : "";
+  }, open: () => send({ type: "open" }), close: () => send({ type: "close" }), clear: () => send({ type: "clear" }) }) });
 }

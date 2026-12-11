@@ -1,101 +1,23 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/datetime-input.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/datetime-input.js. 다시 만들기: node scripts/build_packages.mjs */
 import { createMachine, flag, ref, bundle, iconSlot, idFor } from "./machine.js";
 import * as U from "./date.js";
 import { ERROR_PART, errorProps, errorChildren, ERROR_OWNER } from "./field-error.js";
 const HOSTS = { date: "dateHost", time: "timeHost" };
 const TZ_ICON = iconSlot("globe-hemisphere-east");
-export const datetimeInput = {
-  name: "datetime-input",
-  parts: {
-    root: { find: [{ self: true }], tag: "div" },
-    label: { find: [{ native: "label" }], tag: "span" },
-    row: { tag: "div" },
-    dateHost: { find: [{ native: '[data-cherrie~="date-input"]' }], tag: "div" },
-    timeHost: { find: [{ native: '[data-cherrie~="time-input"]' }], tag: "div" },
-    dateField: { find: [{ native: '[data-cherrie~="date-input"] input:not([type=hidden])' }], tag: "input" },
-    timeField: { find: [{ native: '[data-cherrie~="time-input"] input:not([type=hidden])' }], tag: "input" },
-    // 시각 칸에도 날짜 칸과 같은 지우기(×)를 둔다. 글자가 있고 바꿀 수 있을 때만 보인다
-    timeClear: { generate: { tag: "button", near: "timeField", where: "after" } },
-    help: { tag: "div" },
-    // 마크업에 적은 시간대 줄이 있으면 그것을 쓴다(안쪽 칸의 aria-describedby 가 그 id 를 가리킨다)
-    tz: { tag: "p", find: [{ part: true }], generate: { tag: "p", near: "help", where: "before", fallback: [{ near: "root", where: "append" }] } },
-    hidden: { find: [{ native: ":scope > input[type=hidden]" }], generate: { tag: "input", near: "root", where: "append" } },
-    error: ERROR_PART
-  },
-  options: {
-    name: { attr: "data-name" },
-    value: { attr: "data-value" },
-    min: { attr: "data-min" },
-    max: { attr: "data-max" },
-    format: { attr: "data-format" },
-    hour12: { attr: "data-hour12", present: true },
-    timezone: { attr: "data-timezone" },
-    required: { attr: "data-required", present: true },
-    disabled: { attr: "data-disabled", present: true },
-    readOnly: { attr: "data-readonly", present: true },
-    labelId: { part: "label", attr: "id" },
-    // 안쪽 칸의 aria-describedby 가 시간대 줄을 가리킨다. 마크업에 적은 id 를 쓴다
-    tzId: { part: "tz", attr: "id" },
-    dateValue: { part: "dateHost", attr: "data-value" },
-    timeValue: { part: "timeHost", attr: "data-value" }
-  },
-  controls: {
-    value: {
-      type: "string",
-      get: (s) => s.value,
-      set: (v) => ({ type: "set-value", value: v }),
-      normalize: (v) => v != null && U.splitDateTime(String(v)) ? String(v) : ""
-    }
-  },
-  create: (init) => createDatetimeInput(init)
-};
+export const datetimeInput = { name: "datetime-input", parts: { root: { find: [{ self: true }], tag: "div" }, label: { find: [{ native: "label" }], tag: "span" }, row: { tag: "div" }, dateHost: { find: [{ native: '[data-cherrie~="date-input"]' }], tag: "div" }, timeHost: { find: [{ native: '[data-cherrie~="time-input"]' }], tag: "div" }, dateField: { find: [{ native: '[data-cherrie~="date-input"] input:not([type=hidden])' }], tag: "input" }, timeField: { find: [{ native: '[data-cherrie~="time-input"] input:not([type=hidden])' }], tag: "input" }, timeClear: { generate: { tag: "button", near: "timeField", where: "after" } }, help: { tag: "div" }, tz: { tag: "p", find: [{ part: true }], generate: { tag: "p", near: "help", where: "before", fallback: [{ near: "root", where: "append" }] } }, hidden: { find: [{ native: ":scope > input[type=hidden]" }], generate: { tag: "input", near: "root", where: "append" } }, error: ERROR_PART }, options: { name: { attr: "data-name" }, value: { attr: "data-value" }, min: { attr: "data-min" }, max: { attr: "data-max" }, format: { attr: "data-format" }, hour12: { attr: "data-hour12", present: true }, timezone: { attr: "data-timezone" }, required: { attr: "data-required", present: true }, disabled: { attr: "data-disabled", present: true }, readOnly: { attr: "data-readonly", present: true }, labelId: { part: "label", attr: "id" }, tzId: { part: "tz", attr: "id" }, dateValue: { part: "dateHost", attr: "data-value" }, timeValue: { part: "timeHost", attr: "data-value" } }, controls: { value: { type: "string", get: (s) => s.value, set: (v) => ({ type: "set-value", value: v }), normalize: (v) => v != null && U.splitDateTime(String(v)) ? String(v) : "" } }, create: (init) => createDatetimeInput(init) };
 export function createDatetimeInput(init) {
-  const o = (
-    /** @type {Record<string, any>} */
-    init.options
-  );
+  const o = init.options;
   const idBase = idFor(init, "dt");
   const errId = idFor(init, "dt-err");
   const v0 = U.splitDateTime(String(o.value || ""));
-  const base = {
-    disabled: !!o.disabled,
-    readOnly: !!o.readOnly,
-    required: !!o.required,
-    hour12: !!o.hour12,
-    format: o.format === "long" ? "long" : "iso",
-    min: String(o.min || ""),
-    max: String(o.max || ""),
-    name: String(o.name || ""),
-    labelId: String(o.labelId || `${idBase}-l`),
-    tzId: String(o.tzId || `${idBase}-tz`),
-    zone: String(o.timezone || ""),
-    date: v0 ? v0.date : String(o.dateValue || ""),
-    time: v0 ? v0.time : String(o.timeValue || ""),
-    timeText: false,
-    value: "",
-    error: "",
-    errorMade: false,
-    which: "",
-    over: {},
-    attrs: o,
-    // 붙기 전에는 시간대 이름을 쓰지 않는다(머리 주석)
-    live: false
-  };
+  const base = { disabled: !!o.disabled, readOnly: !!o.readOnly, required: !!o.required, hour12: !!o.hour12, format: o.format === "long" ? "long" : "iso", min: String(o.min || ""), max: String(o.max || ""), name: String(o.name || ""), labelId: String(o.labelId || `${idBase}-l`), tzId: String(o.tzId || `${idBase}-tz`), zone: String(o.timezone || ""), date: v0 ? v0.date : String(o.dateValue || ""), time: v0 ? v0.time : String(o.timeValue || ""), timeText: false, value: "", error: "", errorMade: false, which: "", over: {}, attrs: o, live: false };
   base.timeText = !!base.time;
   const initial = { ...base, value: base.date && base.time && !problem(base, `${base.date}T${base.time}`) ? `${base.date}T${base.time}` : "" };
   const off = (s) => s.disabled || s.readOnly;
   function show(s, iso) {
     const p = U.splitDateTime(iso);
-    const day = U.format(
-      /** @type {Date} */
-      U.parseISO((p ? p.date : iso).slice(0, 10)),
-      s.format
-    );
-    return p ? `${day} ${U.formatTime(
-      /** @type {any} */
-      U.parseHHMM(p.time),
-      s.hour12
-    )}` : day;
+    const day = U.format(U.parseISO((p ? p.date : iso).slice(0, 10)), s.format);
+    return p ? `${day} ${U.formatTime(U.parseHHMM(p.time), s.hour12)}` : day;
   }
   function problem(s, v) {
     const lo = s.min.length > 10 ? s.min : "", hi = s.max.length > 10 ? s.max : "";
@@ -154,10 +76,7 @@ export function createDatetimeInput(init) {
         return s;
       }
       case "set-options": {
-        const p = (
-          /** @type {any} */
-          e.patch || {}
-        );
+        const p = e.patch || {};
         const over = { ...s.over };
         const next = { ...s };
         if ("min" in p) {
@@ -174,15 +93,11 @@ export function createDatetimeInput(init) {
         return combine({ ...next, over }, fx);
       }
       case "set-state":
-        return { ...s, .../** @type {Partial<DtState>} */
-        e.patch };
+        return { ...s, ...e.patch };
       case "$mount":
         return s.live ? s : { ...s, live: true };
       case "$options": {
-        const n = (
-          /** @type {any} */
-          e.options
-        );
+        const n = e.options;
         const next = { ...s, disabled: !!n.disabled, readOnly: !!n.readOnly, required: !!n.required, labelId: String(n.labelId || s.labelId), zone: String(n.timezone || ""), attrs: n };
         if (n.min !== s.attrs.min) next.min = String(n.min || "");
         if (n.max !== s.attrs.max) next.max = String(n.max || "");
@@ -197,16 +112,12 @@ export function createDatetimeInput(init) {
   function props(s, part, key, send) {
     switch (part) {
       case "root":
-        return bundle({ ...ERROR_OWNER }, {
-          change: (ev, info) => {
-            const side = sideOf(info);
-            if (side && info.targetParts[0] === HOSTS[side]) send({ type: "inner-change", which: side, value: info.value });
-          },
-          input: (ev, info) => {
-            if (sideOf(info) === "time") send({ type: "time-typed", value: info.value });
-          },
-          focusout: (ev, info) => send({ type: "focusout", inside: info.relatedInside })
-        });
+        return bundle({ ...ERROR_OWNER }, { change: (ev, info) => {
+          const side = sideOf(info);
+          if (side && info.targetParts[0] === HOSTS[side]) send({ type: "inner-change", which: side, value: info.value });
+        }, input: (ev, info) => {
+          if (sideOf(info) === "time") send({ type: "time-typed", value: info.value });
+        }, focusout: (ev, info) => send({ type: "focusout", inside: info.relatedInside }) });
       case "label":
         return bundle({ id: s.labelId });
       case "row":
@@ -217,18 +128,9 @@ export function createDatetimeInput(init) {
         return bundle({ "data-min": overAttr(s, "timeMin"), "data-max": overAttr(s, "timeMax"), "data-step": overAttr(s, "timeStep") });
       case "dateField":
       case "timeField":
-        return bundle({
-          disabled: flag(s.disabled),
-          readonly: flag(s.readOnly),
-          "aria-invalid": s.error && s.which === (part === "dateField" ? "date" : "time") ? "true" : void 0
-        });
+        return bundle({ disabled: flag(s.disabled), readonly: flag(s.readOnly), "aria-invalid": s.error && s.which === (part === "dateField" ? "date" : "time") ? "true" : void 0 });
       case "timeClear":
-        return bundle({
-          type: "button",
-          "aria-label": "시각 지우기",
-          "data-cherrie-part": "timeClear",
-          hidden: flag(!s.timeText || off(s))
-        }, { click: () => send({ type: "time-clear" }) });
+        return bundle({ type: "button", "aria-label": "시각 지우기", "data-cherrie-part": "timeClear", hidden: flag(!s.timeText || off(s)) }, { click: () => send({ type: "time-clear" }) });
       case "tz":
         return bundle({ id: s.tzId, "data-cherrie-part": "tz" });
       case "hidden":
@@ -245,24 +147,8 @@ export function createDatetimeInput(init) {
     if (part === "error") return errorChildren(s.error);
     return void 0;
   }
-  return createMachine({
-    controls: datetimeInput.controls,
-    mount: true,
-    initial,
-    transition,
-    props,
-    children,
-    api: (send, get) => ({
-      getValue: () => get().value,
-      setValue: (iso) => send({ type: "set-value", value: iso }),
-      setOptions: (patch) => send({ type: "set-options", patch }),
-      setDisabled: (on) => send({ type: "set-state", patch: { disabled: !!on } }),
-      setReadOnly: (on) => send({ type: "set-state", patch: { readOnly: !!on } }),
-      // 안쪽 칸의 확정은 안쪽 부품이 한다. 여기서는 합친 값의 범위와 필수(한쪽만 찬 칸)를 본다
-      validate: () => {
-        send({ type: "focusout", inside: false });
-        return !get().error && (!get().required || !!get().value);
-      }
-    })
-  });
+  return createMachine({ controls: datetimeInput.controls, mount: true, initial, transition, props, children, api: (send, get) => ({ getValue: () => get().value, setValue: (iso) => send({ type: "set-value", value: iso }), setOptions: (patch) => send({ type: "set-options", patch }), setDisabled: (on) => send({ type: "set-state", patch: { disabled: !!on } }), setReadOnly: (on) => send({ type: "set-state", patch: { readOnly: !!on } }), validate: () => {
+    send({ type: "focusout", inside: false });
+    return !get().error && (!get().required || !!get().value);
+  } }) });
 }

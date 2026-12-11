@@ -1,40 +1,9 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/command-palette.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/command-palette.js. 다시 만들기: node scripts/build_packages.mjs */
 import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, privateShared, VISUALLY_HIDDEN } from "./machine.js";
 import { DIALOG_PARTS, DIALOG_CONTROLS, dialogDef } from "./dialog.js";
 import { navigate, hitNodes } from "./listbox.js";
 import { josa } from "./text.js";
-const PARTS = {
-  root: (
-    /** @type {PartSpec} */
-    DIALOG_PARTS.root
-  ),
-  opener: (
-    /** @type {PartSpec} */
-    DIALOG_PARTS.opener
-  ),
-  closer: (
-    /** @type {PartSpec} */
-    DIALOG_PARTS.closer
-  ),
-  /** 상자. 찾지 못하면 뿌리를 상자로 본다 */
-  panel: (
-    /** @type {PartSpec} */
-    DIALOG_PARTS.panel
-  ),
-  /** 검색 칸 */
-  input: { find: [{ role: ["combobox"] }, { native: "input" }], tag: "input" },
-  /** 결과 목록. 안은 코어가 그린다 */
-  list: { find: [{ role: ["listbox"] }, { part: true }], tag: "div" },
-  /** 단계 경로(「테마 바꾸기 › …」) */
-  crumb: { find: [{ part: true }], tag: "span" },
-  /** 빈 상태 상자. 작성자가 안에 둔 단추(빈 상태 동작)는 그대로 둔다 */
-  empty: { find: [{ part: true }], tag: "div" },
-  /** 빈 상태의 제목·설명(연결 층이 만든다) */
-  emptyTitle: { generate: { tag: "p", near: "empty", where: "prepend" } },
-  emptyText: { generate: { tag: "p", near: "emptyTitle", where: "after" } },
-  /** 결과 수를 읽어 주는 알림 칸 */
-  status: { find: [{ role: ["status"] }, { part: true }], generate: { tag: "div", near: "panel", where: "append" } }
-};
+const PARTS = { root: DIALOG_PARTS.root, opener: DIALOG_PARTS.opener, closer: DIALOG_PARTS.closer, panel: DIALOG_PARTS.panel, input: { find: [{ role: ["combobox"] }, { native: "input" }], tag: "input" }, list: { find: [{ role: ["listbox"] }, { part: true }], tag: "div" }, crumb: { find: [{ part: true }], tag: "span" }, empty: { find: [{ part: true }], tag: "div" }, emptyTitle: { generate: { tag: "p", near: "empty", where: "prepend" } }, emptyText: { generate: { tag: "p", near: "emptyTitle", where: "after" } }, status: { find: [{ role: ["status"] }, { part: true }], generate: { tag: "div", near: "panel", where: "append" } } };
 const withAttrs = (n, attrs) => ({ ...n, attrs: { ...n.attrs, ...attrs } });
 const EVENT = "cherrie-command-palette";
 const lc = (v) => String(v == null ? "" : v).toLowerCase();
@@ -43,53 +12,17 @@ function matches(it, q) {
   const kw = it.keywords;
   return `${lc(it.name)} ${lc(it.hint)} ${lc(Array.isArray(kw) ? kw.join(" ") : kw)}`.includes(q);
 }
-export const commandPalette = {
-  name: "command-palette",
-  parts: PARTS,
-  options: {
-    variant: { default: "dialog" },
-    open: { attr: "open", present: true },
-    listId: { part: "list", attr: "id" },
-    // 맨 위 단계의 자리 글. 단계 안에서는 코어가 바꿔 적으므로 작성자 입력이 아니라 처음 값으로 읽는다(React 에서도 코어 묶음이 이긴다)
-    placeholder: { part: "input", attr: "placeholder", initial: true },
-    emptyTitle: { attr: "data-empty-title" },
-    emptyText: { attr: "data-empty-text" },
-    shortcut: { attr: "data-shortcut" }
-  },
-  controls: DIALOG_CONTROLS,
-  create: (init) => createCommandPalette(init)
-};
+export const commandPalette = { name: "command-palette", parts: PARTS, options: { variant: { default: "dialog" }, open: { attr: "open", present: true }, listId: { part: "list", attr: "id" }, placeholder: { part: "input", attr: "placeholder", initial: true }, emptyTitle: { attr: "data-empty-title" }, emptyText: { attr: "data-empty-text" }, shortcut: { attr: "data-shortcut" } }, controls: DIALOG_CONTROLS, create: (init) => createCommandPalette(init) };
 function createCommandPalette(init) {
-  const holder = { machine: (
-    /** @type {any} */
-    null
-  ) };
+  const holder = { machine: null };
   const d = dialogDef({ ...init, options: { ...init.options, variant: "dialog", alert: false } }, holder);
-  const o = (
-    /** @type {Record<string, any>} */
-    init.options
-  );
+  const o = init.options;
   const listId = o.listId || idFor(init, "list");
   const selfId = idFor(init, "palette");
   const shared = init.shared || privateShared();
-  const palettes = shared("cherrie:command-palettes", () => (
-    /** @type {Array<{ id: string, off: () => boolean, isOpen: () => boolean, close: () => void }>} */
-    []
-  ));
+  const palettes = shared("cherrie:command-palettes", () => []);
   const str = (v) => typeof v === "string" ? v : null;
-  const initial = {
-    ...d.initial,
-    /** @type {CommandItem[]} */
-    items: [],
-    /** @type {CommandItem[]} */
-    levels: [],
-    query: "",
-    active: -1,
-    basePlaceholder: String(o.placeholder ?? ""),
-    emptyTitle: str(o.emptyTitle),
-    emptyText: str(o.emptyText),
-    shortcut: str(o.shortcut)
-  };
+  const initial = { ...d.initial, items: [], levels: [], query: "", active: -1, basePlaceholder: String(o.placeholder ?? ""), emptyTitle: str(o.emptyTitle), emptyText: str(o.emptyText), shortcut: str(o.shortcut) };
   function view(s) {
     const q = lc(s.query.trim());
     const top = s.levels[s.levels.length - 1];
@@ -132,29 +65,17 @@ function createCommandPalette(init) {
         const rows = view(s).rows;
         if (e.key === "Enter") return rows[s.active] ? run(s, rows[s.active], fx) : s;
         if (e.key === "Backspace") return fresh({ ...s, levels: s.levels.slice(0, -1), query: "" });
-        const n = navigate(
-          /** @type {string} */
-          e.key,
-          s.active,
-          rows.length,
-          { wrap: true }
-        );
+        const n = navigate(e.key, s.active, rows.length, { wrap: true });
         if (n === null) return s;
         fx.push({ type: "scroll-into-view", target: ref("list", rowId(n)), container: ref("list") });
         return { ...s, active: n };
       }
       case "row-click": {
-        const it = view(s).rows[
-          /** @type {number} */
-          e.row
-        ];
+        const it = view(s).rows[e.row];
         return it ? run(s, it, fx) : s;
       }
       case "row-hover":
-        return e.row === s.active ? s : { ...s, active: (
-          /** @type {number} */
-          e.row
-        ) };
+        return e.row === s.active ? s : { ...s, active: e.row };
       case "toggle":
         if (s.status === "open") return transition(s, { type: "close" }, fx);
         return s.status === "closed" ? transition(s, { type: "open" }, fx) : s;
@@ -167,10 +88,7 @@ function createCommandPalette(init) {
         return first && first.id === selfId ? transition(s, { type: "toggle" }, fx) : s;
       }
       case "$options": {
-        const op = (
-          /** @type {any} */
-          e.options
-        );
+        const op = e.options;
         const base = s.levels.length ? s.basePlaceholder : String(op.placeholder ?? s.basePlaceholder);
         const next = { ...s, basePlaceholder: base, emptyTitle: str(op.emptyTitle), emptyText: str(op.emptyText), shortcut: str(op.shortcut) };
         return withDialog(next, { ...e, options: { ...op, alert: false } }, fx);
@@ -180,10 +98,7 @@ function createCommandPalette(init) {
     }
   }
   function withDialog(s, e, fx) {
-    const n = (
-      /** @type {PaletteState} */
-      d.transition(s, e, fx)
-    );
+    const n = d.transition(s, e, fx);
     if (n === s) return s;
     return s.status !== "open" && n.status === "open" ? fresh({ ...n, levels: [], query: "" }) : n;
   }
@@ -192,28 +107,14 @@ function createCommandPalette(init) {
       case "input": {
         const rows = view(s).rows;
         const top = s.levels[s.levels.length - 1];
-        return bundle({
-          role: "combobox",
-          "aria-controls": listId,
-          "aria-autocomplete": "list",
-          "aria-expanded": ariaBool(s.status === "open"),
-          "aria-activedescendant": rows[s.active] ? rowId(s.active) : null,
-          autocomplete: "off",
-          spellcheck: "false",
-          // 맨 위: 처음 값을 아직 모르면(React 의 첫 그리기) 작성자 값을 그대로 둔다
-          placeholder: top ? top.placeholder || `${top.name} 안에서 검색` : s.basePlaceholder || void 0,
-          value: s.query
-        }, {
-          input: (ev, info) => send({ type: "query", value: info.value }),
-          keydown: (ev, info) => {
-            if (ev.isComposing) return;
-            const k = ev.key;
-            const handled = k === "ArrowDown" || k === "ArrowUp" || k === "Enter" || k === "Backspace" && String(info.value ?? "") === "" && s.levels.length > 0;
-            if (!handled) return;
-            ev.preventDefault();
-            send({ type: "key", key: k });
-          }
-        });
+        return bundle({ role: "combobox", "aria-controls": listId, "aria-autocomplete": "list", "aria-expanded": ariaBool(s.status === "open"), "aria-activedescendant": rows[s.active] ? rowId(s.active) : null, autocomplete: "off", spellcheck: "false", placeholder: top ? top.placeholder || `${top.name} 안에서 검색` : s.basePlaceholder || void 0, value: s.query }, { input: (ev, info) => send({ type: "query", value: info.value }), keydown: (ev, info) => {
+          if (ev.isComposing) return;
+          const k = ev.key;
+          const handled = k === "ArrowDown" || k === "ArrowUp" || k === "Enter" || k === "Backspace" && String(info.value ?? "") === "" && s.levels.length > 0;
+          if (!handled) return;
+          ev.preventDefault();
+          send({ type: "key", key: k });
+        } });
       }
       case "list":
         return bundle({ id: listId, role: "listbox" }, { mousedown: (ev) => ev.preventDefault() });
@@ -241,10 +142,7 @@ function createCommandPalette(init) {
       const c = emptyCopy(s);
       return [c.text ? `${c.title}. ${c.text}` : c.title];
     }
-    if (part !== "list") return (
-      /** @type {(s: PaletteState, part: string, send: Send) => Array<VNode | string> | undefined} */
-      d.children(s, part, send)
-    );
+    if (part !== "list") return d.children(s, part, send);
     const v = view(s);
     let i = 0;
     return v.groups.map((g, gi) => {
@@ -268,47 +166,22 @@ function createCommandPalette(init) {
     }
     if (it.children && it.children.length) kids.push(withAttrs(iconSlot("caret-right"), { "data-cherrie-part": "item-next" }));
     const on = i === s.active;
-    return {
-      tag: "div",
-      key: `o:${it.id ?? i}`,
-      attrs: { id: rowId(i), role: "option", "data-cherrie-part": "item", "aria-selected": ariaBool(on), "data-highlighted": flag(on) },
-      on: {
-        click: () => send({ type: "row-click", row: i }),
-        pointermove: () => {
-          if (i !== s.active) send({ type: "row-hover", row: i });
-        }
-      },
-      children: kids
-    };
+    return { tag: "div", key: `o:${it.id ?? i}`, attrs: { id: rowId(i), role: "option", "data-cherrie-part": "item", "aria-selected": ariaBool(on), "data-highlighted": flag(on) }, on: { click: () => send({ type: "row-click", row: i }), pointermove: () => {
+      if (i !== s.active) send({ type: "row-hover", row: i });
+    } }, children: kids };
   }
-  holder.machine = createMachine({
-    ...d,
-    initial,
-    transition,
-    props,
-    children,
-    controls: DIALOG_CONTROLS,
-    /** 열리면 열려 있던 다른 팔레트를 닫는다(옛 동작: 한 번에 하나). 전이 밖이라 버려진 전이(제어 값 요청)는 닫지 않는다 */
-    after: (prev, next, send) => {
-      if (d.after) d.after(prev, next, send);
-      if (prev.status === "open" || next.status !== "open") return;
-      palettes.filter((p) => p.id !== selfId && p.isOpen()).forEach((p) => p.close());
-    },
-    api: (send) => ({
-      open: () => send({ type: "open" }),
-      close: () => send({ type: "close" }),
-      toggle: () => send({ type: "toggle" }),
-      setItems: (items) => send({ type: "set-items", items })
-    }),
-    onConnect: (send, get) => {
-      const me = { id: selfId, off: () => get().shortcut === "off", isOpen: () => get().status === "open", close: () => send({ type: "close" }) };
-      palettes.push(me);
-      send({ type: "bind" });
-      return () => {
-        const i = palettes.indexOf(me);
-        if (i >= 0) palettes.splice(i, 1);
-      };
-    }
-  });
+  holder.machine = createMachine({ ...d, initial, transition, props, children, controls: DIALOG_CONTROLS, after: (prev, next, send) => {
+    if (d.after) d.after(prev, next, send);
+    if (prev.status === "open" || next.status !== "open") return;
+    palettes.filter((p) => p.id !== selfId && p.isOpen()).forEach((p) => p.close());
+  }, api: (send) => ({ open: () => send({ type: "open" }), close: () => send({ type: "close" }), toggle: () => send({ type: "toggle" }), setItems: (items) => send({ type: "set-items", items }) }), onConnect: (send, get) => {
+    const me = { id: selfId, off: () => get().shortcut === "off", isOpen: () => get().status === "open", close: () => send({ type: "close" }) };
+    palettes.push(me);
+    send({ type: "bind" });
+    return () => {
+      const i = palettes.indexOf(me);
+      if (i >= 0) palettes.splice(i, 1);
+    };
+  } });
   return holder.machine;
 }

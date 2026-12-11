@@ -1,4 +1,4 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/datatable.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/datatable.js. 다시 만들기: node scripts/build_packages.mjs */
 import { createMachine, bundle, flag, ariaBool, ref } from "./machine.js";
 const INTERN = /* @__PURE__ */ new Map();
 const INTERN_MAX = 512;
@@ -36,118 +36,11 @@ export function parseSort(v) {
   if (!t) return { key: null, dir: "none" };
   return t.startsWith("-") ? { key: t.slice(1), dir: "descending" } : { key: t, dir: "ascending" };
 }
-export const datatable = {
-  name: "datatable",
-  parts: {
-    root: { find: [{ self: true }], tag: "div" },
-    toolbar: { find: [{ part: true }], tag: "div" },
-    bulk: { find: [{ part: true }], tag: "div" },
-    search: { find: [{ native: 'input[data-dt="search"]' }], tag: "input" },
-    filter: {
-      find: [{ attr: "data-dt-filter" }],
-      tag: "button",
-      many: true,
-      read: { col: { attr: "data-col", default: "" }, value: { attr: "data-value", default: "" }, pressed: { attr: "aria-pressed", equals: "true" } }
-    },
-    action: { find: [{ attr: "data-action" }], within: "bulk", tag: "button", many: true, read: { action: { attr: "data-action", default: "" } } },
-    clear: { find: [{ native: '[data-dt="clear"]' }], tag: "button" },
-    count: { find: [{ native: '[data-dt="count"]' }], tag: "span" },
-    // 머리 칸 모두. 정렬 머리는 aria-sort 를 단 것(sortable) 또는 정렬 단추가 든 것. 나머지는 열 폭 잠그기에만 쓴다(data-col 이 있으면 잠그고, 남는 폭 열을 찾는다)
-    head: {
-      find: [{ native: "thead th" }],
-      tag: "th",
-      many: true,
-      read: { col: { attr: "data-col", default: "" }, type: { attr: "data-type", default: "" }, label: { text: true, default: "" }, dir: { attr: "aria-sort", default: "none" }, sortable: { attr: "aria-sort", present: true } }
-    },
-    sort: { find: [{ native: "thead th[aria-sort] button" }], tag: "button", many: true, read: { col: { ancestor: "th", attr: "data-col", default: "" } } },
-    "select-all": { find: [{ native: 'thead input[type="checkbox"]' }], tag: "input" },
-    body: { find: [{ native: "tbody" }], tag: "tbody" },
-    row: {
-      find: [{ native: ":scope > tr[data-key]" }],
-      within: "body",
-      tag: "tr",
-      many: true,
-      read: { row: { attr: "data-key", default: "" }, href: { attr: "data-href", default: "" }, open: { attr: "data-open", present: true } }
-    },
-    select: {
-      find: [{ native: ':scope > tr[data-key] > td input[type="checkbox"]' }],
-      within: "body",
-      tag: "input",
-      many: true,
-      read: { row: { ancestor: "tr", attr: "data-key", default: "" } }
-    },
-    expand: {
-      find: [{ native: ":scope > tr[data-key] > td > button[aria-expanded]" }],
-      within: "body",
-      tag: "button",
-      many: true,
-      read: { row: { ancestor: "tr", attr: "data-key", default: "" } }
-    },
-    "clear-search": { find: [{ native: '[data-dt="clear-search"]' }], within: "body", tag: "button" },
-    page: { find: [{ attr: "data-pg" }], tag: "button", many: true, read: { pg: { attr: "data-pg", default: "" } } },
-    size: { find: [{ native: 'select[data-dt="size"]' }], tag: "select" },
-    live: { find: [{ native: '[data-dt="live"]' }, { role: ["status"] }], tag: "div" }
-  },
-  options: {
-    mode: { attr: "data-mode", default: "" },
-    pageSize: { attr: "data-size", number: true },
-    total: { attr: "data-total", number: true },
-    rowOpen: { attr: "data-row-open", present: true },
-    search: { part: "search", prop: "value", default: "" }
-  },
-  controls: {
-    sort: {
-      type: "string",
-      get: (s) => sortString(s.sort),
-      set: (v) => ({ type: "$set-sort", value: v }),
-      normalize: (v) => sortString(parseSort(v))
-    },
-    selected: {
-      type: "string[]",
-      get: (s) => s.selected,
-      set: (v) => ({ type: "$set-selected", keys: v }),
-      normalize: keyList
-    },
-    expanded: {
-      type: "string[]",
-      get: (s) => s.expanded,
-      set: (v) => ({ type: "$set-expanded", keys: v }),
-      normalize: keyList
-    },
-    search: {
-      type: "string",
-      get: (s) => s.q,
-      set: (v) => ({ type: "$set-search", value: v }),
-      normalize: (v) => String(v ?? "").trim()
-    },
-    pageSize: {
-      type: "number",
-      get: (s) => s.size,
-      set: (v) => ({ type: "$set-page-size", value: v }),
-      normalize: (v) => Math.max(1, num(v, 20))
-    },
-    page: {
-      type: "number",
-      get: (s) => s.page,
-      set: (v) => ({ type: "$set-page", page: v }),
-      normalize: (v) => Math.max(1, num(v, 1)),
-      // 바깥이 쪽을 쥐어도 정렬·검색·거르기·쪽당 개수는 받는다. 쪽만 되돌린다(1쪽으로 돌아가는 요청은 따로 간다).
-      // 쪽만 옮기려던 조작(쪽 넘김 단추·쪽 제어 값)은 통째로 버린다(알림·사건도 내지 않는다)
-      keep: (next, prev, fx) => {
-        const n = (
-          /** @type {State} */
-          next
-        ), p = (
-          /** @type {State} */
-          prev
-        );
-        const onlyPage = n.sort === p.sort && n.q === p.q && n.filters === p.filters && n.size === p.size && n.rows === p.rows && n.hidden === p.hidden;
-        return onlyPage ? [p, []] : [derive({ ...n, page: p.page }), fx];
-      }
-    }
-  },
-  create: (init) => createDataTable(init)
-};
+export const datatable = { name: "datatable", parts: { root: { find: [{ self: true }], tag: "div" }, toolbar: { find: [{ part: true }], tag: "div" }, bulk: { find: [{ part: true }], tag: "div" }, search: { find: [{ native: 'input[data-dt="search"]' }], tag: "input" }, filter: { find: [{ attr: "data-dt-filter" }], tag: "button", many: true, read: { col: { attr: "data-col", default: "" }, value: { attr: "data-value", default: "" }, pressed: { attr: "aria-pressed", equals: "true" } } }, action: { find: [{ attr: "data-action" }], within: "bulk", tag: "button", many: true, read: { action: { attr: "data-action", default: "" } } }, clear: { find: [{ native: '[data-dt="clear"]' }], tag: "button" }, count: { find: [{ native: '[data-dt="count"]' }], tag: "span" }, head: { find: [{ native: "thead th" }], tag: "th", many: true, read: { col: { attr: "data-col", default: "" }, type: { attr: "data-type", default: "" }, label: { text: true, default: "" }, dir: { attr: "aria-sort", default: "none" }, sortable: { attr: "aria-sort", present: true } } }, sort: { find: [{ native: "thead th[aria-sort] button" }], tag: "button", many: true, read: { col: { ancestor: "th", attr: "data-col", default: "" } } }, "select-all": { find: [{ native: 'thead input[type="checkbox"]' }], tag: "input" }, body: { find: [{ native: "tbody" }], tag: "tbody" }, row: { find: [{ native: ":scope > tr[data-key]" }], within: "body", tag: "tr", many: true, read: { row: { attr: "data-key", default: "" }, href: { attr: "data-href", default: "" }, open: { attr: "data-open", present: true } } }, select: { find: [{ native: ':scope > tr[data-key] > td input[type="checkbox"]' }], within: "body", tag: "input", many: true, read: { row: { ancestor: "tr", attr: "data-key", default: "" } } }, expand: { find: [{ native: ":scope > tr[data-key] > td > button[aria-expanded]" }], within: "body", tag: "button", many: true, read: { row: { ancestor: "tr", attr: "data-key", default: "" } } }, "clear-search": { find: [{ native: '[data-dt="clear-search"]' }], within: "body", tag: "button" }, page: { find: [{ attr: "data-pg" }], tag: "button", many: true, read: { pg: { attr: "data-pg", default: "" } } }, size: { find: [{ native: 'select[data-dt="size"]' }], tag: "select" }, live: { find: [{ native: '[data-dt="live"]' }, { role: ["status"] }], tag: "div" } }, options: { mode: { attr: "data-mode", default: "" }, pageSize: { attr: "data-size", number: true }, total: { attr: "data-total", number: true }, rowOpen: { attr: "data-row-open", present: true }, search: { part: "search", prop: "value", default: "" } }, controls: { sort: { type: "string", get: (s) => sortString(s.sort), set: (v) => ({ type: "$set-sort", value: v }), normalize: (v) => sortString(parseSort(v)) }, selected: { type: "string[]", get: (s) => s.selected, set: (v) => ({ type: "$set-selected", keys: v }), normalize: keyList }, expanded: { type: "string[]", get: (s) => s.expanded, set: (v) => ({ type: "$set-expanded", keys: v }), normalize: keyList }, search: { type: "string", get: (s) => s.q, set: (v) => ({ type: "$set-search", value: v }), normalize: (v) => String(v ?? "").trim() }, pageSize: { type: "number", get: (s) => s.size, set: (v) => ({ type: "$set-page-size", value: v }), normalize: (v) => Math.max(1, num(v, 20)) }, page: { type: "number", get: (s) => s.page, set: (v) => ({ type: "$set-page", page: v }), normalize: (v) => Math.max(1, num(v, 1)), keep: (next, prev, fx) => {
+  const n = next, p = prev;
+  const onlyPage = n.sort === p.sort && n.q === p.q && n.filters === p.filters && n.size === p.size && n.rows === p.rows && n.hidden === p.hidden;
+  return onlyPage ? [p, []] : [derive({ ...n, page: p.page }), fx];
+} } }, create: (init) => createDataTable(init) };
 function derive(s) {
   const order = s.server ? s.rows.map((r) => r.key) : orderOf(s);
   const total = s.server ? s.given : order.length;
@@ -155,14 +48,7 @@ function derive(s) {
   const page = s.ready ? clamp(s.page, 1, pageCount) : Math.max(1, s.page);
   const keys = s.server ? order : order.slice((page - 1) * s.size, page * s.size);
   const same = (a, b) => a.length === b.length && a.every((k, i) => k === b[i]);
-  return {
-    ...s,
-    order: same(order, s.order) ? s.order : Object.freeze(order.slice()),
-    keys: same(keys, s.keys) ? s.keys : Object.freeze(keys.slice()),
-    total,
-    pageCount,
-    page
-  };
+  return { ...s, order: same(order, s.order) ? s.order : Object.freeze(order.slice()), keys: same(keys, s.keys) ? s.keys : Object.freeze(keys.slice()), total, pageCount, page };
 }
 const orderMemo = /* @__PURE__ */ new WeakMap();
 function orderOf(s) {
@@ -215,16 +101,8 @@ function rowsOf(list) {
   return Object.freeze(list.filter((r) => r && r.key !== void 0 && r.key !== null).map((r) => {
     const cells = {};
     Object.entries(r.cells || {}).forEach(([k, c]) => {
-      const text = clean(c && typeof c === "object" ? (
-        /** @type {any} */
-        c.text
-      ) : c);
-      const value = c && typeof c === "object" && /** @type {any} */
-      c.value !== void 0 && /** @type {any} */
-      c.value !== null ? String(
-        /** @type {any} */
-        c.value
-      ) : text;
+      const text = clean(c && typeof c === "object" ? c.text : c);
+      const value = c && typeof c === "object" && c.value !== void 0 && c.value !== null ? String(c.value) : text;
       cells[k] = { text, value };
     });
     return { key: String(r.key), cells };
@@ -232,10 +110,7 @@ function rowsOf(list) {
 }
 const EMPTY_ROWS = Object.freeze([]);
 function createDataTable(init) {
-  const o = (
-    /** @type {Record<string, unknown>} */
-    init.options
-  );
+  const o = init.options;
   const items = init.items || {};
   const heads = headsOf(items.head);
   const filterItems = filtersOf(items.filter);
@@ -246,52 +121,7 @@ function createDataTable(init) {
     if (f.pressed) (filters[f.col] = filters[f.col] || []).push(f.value);
   });
   const server = o.mode === "server";
-  const initial = derive({
-    server,
-    rowOpen: !!o.rowOpen,
-    ready: false,
-    reqId: 0,
-    rows: EMPTY_ROWS,
-    hidden: EMPTY,
-    given: server ? num(o.total, 0) : 0,
-    heads,
-    sorts: sortsOf(items.sort),
-    filterItems,
-    rowItems: rowItemsOf(items.row),
-    selects: rowPartsOf(items.select),
-    expands: rowPartsOf(items.expand),
-    pages: pagesOf(items.page),
-    actions: actionsOf(items.action),
-    sort: first ? { key: first.col, dir: (
-      /** @type {SortDir} */
-      first.dir
-    ) } : { key: null, dir: "none" },
-    sortSeen: heads.length > 0,
-    text: query,
-    q: query.trim(),
-    filters,
-    filtersSeen: filterItems.length > 0,
-    page: 1,
-    size: Math.max(1, num(o.pageSize, 20)),
-    loading: false,
-    selected: EMPTY,
-    expanded: EMPTY,
-    focusKey: null,
-    current: null,
-    order: EMPTY,
-    total: 0,
-    pageCount: 1,
-    keys: EMPTY,
-    viewSeq: 0,
-    viewPart: "all",
-    viewReason: "",
-    bulkEver: false,
-    locked: Object.freeze({}),
-    lockedAt: 0,
-    lockWanted: false,
-    lockTable: false,
-    lockAtNow: 0
-  });
+  const initial = derive({ server, rowOpen: !!o.rowOpen, ready: false, reqId: 0, rows: EMPTY_ROWS, hidden: EMPTY, given: server ? num(o.total, 0) : 0, heads, sorts: sortsOf(items.sort), filterItems, rowItems: rowItemsOf(items.row), selects: rowPartsOf(items.select), expands: rowPartsOf(items.expand), pages: pagesOf(items.page), actions: actionsOf(items.action), sort: first ? { key: first.col, dir: first.dir } : { key: null, dir: "none" }, sortSeen: heads.length > 0, text: query, q: query.trim(), filters, filtersSeen: filterItems.length > 0, page: 1, size: Math.max(1, num(o.pageSize, 20)), loading: false, selected: EMPTY, expanded: EMPTY, focusKey: null, current: null, order: EMPTY, total: 0, pageCount: 1, keys: EMPTY, viewSeq: 0, viewPart: "all", viewReason: "", bulkEver: false, locked: Object.freeze({}), lockedAt: 0, lockWanted: false, lockTable: false, lockAtNow: 0 });
   const root = { $part: "root" };
   const live = { $part: "live" };
   function say(fx, text) {
@@ -364,12 +194,7 @@ function createDataTable(init) {
     return keys === s.expanded ? s : redraw({ ...s, expanded: keys }, "all", "expand");
   }
   function openRow(s, it, fx) {
-    emit(
-      fx,
-      "open",
-      { key: it.row, row: ref("row", it.key), href: it.href || null },
-      { cancelable: true, then: it.href ? { type: "navigate", href: it.href } : void 0 }
-    );
+    emit(fx, "open", { key: it.row, row: ref("row", it.key), href: it.href || null }, { cancelable: true, then: it.href ? { type: "navigate", href: it.href } : void 0 });
   }
   function step(s, e, fx) {
     if (!s.ready && typeof e.type === "string" && e.type.startsWith("$set-")) {
@@ -383,24 +208,7 @@ function createDataTable(init) {
         fx.push({ type: "observe", id: "lock", on: "resize", target: root, then: { type: "lock-resize" } });
         return redraw(s, "all", "connect");
       case "$view": {
-        emit(fx, "view", {
-          keys: pageKeys(s).slice(),
-          order: s.order.slice(),
-          from: s.server ? 0 : (s.page - 1) * s.size,
-          to: s.server ? s.keys.length : Math.min(s.page * s.size, s.total),
-          total: s.total,
-          page: s.page,
-          pages: s.pageCount,
-          size: s.size,
-          loading: s.loading,
-          q: s.q,
-          expanded: s.expanded.slice(),
-          selected: s.selected.slice(),
-          current: s.current,
-          part: s.viewPart,
-          reason: s.viewReason,
-          ready: s.ready
-        });
+        emit(fx, "view", { keys: pageKeys(s).slice(), order: s.order.slice(), from: s.server ? 0 : (s.page - 1) * s.size, to: s.server ? s.keys.length : Math.min(s.page * s.size, s.total), total: s.total, page: s.page, pages: s.pageCount, size: s.size, loading: s.loading, q: s.q, expanded: s.expanded.slice(), selected: s.selected.slice(), current: s.current, part: s.viewPart, reason: s.viewReason, ready: s.ready });
         if (s.viewPart !== "foot" && s.viewReason !== "expand" && !s.loading && s.keys.length) {
           measureLock(fx);
           return { ...s, lockWanted: true };
@@ -408,28 +216,19 @@ function createDataTable(init) {
         return s;
       }
       case "lock-at": {
-        const box = (
-          /** @type {{ clientWidth?: number }[]} */
-          (e.boxes || [])[0]
-        );
+        const box = (e.boxes || [])[0];
         const at = box ? Number(box.clientWidth) || 0 : 0;
         fx.push({ type: "measure", target: { $part: "body" }, css: ["display"], then: { type: "lock-body" } });
         fx.push({ type: "measure", target: { $part: "head" }, css: ["--_fill"], then: { type: "lock-cols" } });
         return at === s.lockAtNow ? s : { ...s, lockAtNow: at };
       }
       case "lock-body": {
-        const box = (
-          /** @type {{ css?: Record<string, string> }[]} */
-          (e.boxes || [])[0]
-        );
+        const box = (e.boxes || [])[0];
         const table = !!(box && box.css && box.css.display === "table-row-group");
         return table === s.lockTable ? s : { ...s, lockTable: table };
       }
       case "lock-cols": {
-        const boxes = (
-          /** @type {{ rect?: { width?: number }, css?: Record<string, string> }[]} */
-          e.boxes || []
-        );
+        const boxes = e.boxes || [];
         const fill = (i) => !!(boxes[i] && boxes[i].css && boxes[i].css["--_fill"] === "1");
         if (!s.lockTable || !s.heads.some((_h, i) => fill(i))) return s;
         if (s.lockAtNow !== s.lockedAt) {
@@ -463,12 +262,8 @@ function createDataTable(init) {
       case "navigate":
         fx.push({ type: "navigate", href: String(e.href) });
         return s;
-      /* ── 그리기·앱이 주는 자료(사실) ── */
       case "rows": {
-        const opts = (
-          /** @type {{ total?: unknown, page?: unknown, announce?: unknown, id?: unknown }} */
-          e.opts || {}
-        );
+        const opts = e.opts || {};
         if (!latest(s, opts.id)) return s;
         let n = { ...s, rows: rowsOf(e.rows), loading: false, ready: true };
         if (s.server) {
@@ -480,10 +275,7 @@ function createDataTable(init) {
         return n;
       }
       case "sync": {
-        const d = (
-          /** @type {Record<string, unknown>} */
-          e.data || {}
-        );
+        const d = e.data || {};
         let n = { ...s, rows: rowsOf(d.rows), hidden: keyList(d.hidden), ready: true };
         if (typeof d.loading === "boolean") n.loading = d.loading;
         if (s.server && d.total !== void 0 && d.total !== null) n.given = num(d.total, n.given);
@@ -515,7 +307,6 @@ function createDataTable(init) {
           if (e.user) fx.push({ type: "focus", target: { $part: "search" } });
           return n;
         }
-      /* ── 사용자 조작 ── */
       case "sort-click": {
         const head = s.heads.find((h) => h.col === e.col);
         if (!e.col || !head) return s;
@@ -616,17 +407,10 @@ function createDataTable(init) {
         }
         return n;
       }
-      /* ── 바깥이 정한(승인한) 제어 값 ── */
       case "$set-sort": {
         const want = parseSort(e.value);
         if (sortString(want) === sortString(s.sort)) return s;
-        return want.key ? setSort(s, want.key, want.dir, fx) : setSort(
-          s,
-          /** @type {string} */
-          s.sort.key,
-          "none",
-          fx
-        );
+        return want.key ? setSort(s, want.key, want.dir, fx) : setSort(s, s.sort.key, "none", fx);
       }
       case "$set-selected": {
         const keys = keyList(e.keys);
@@ -647,21 +431,14 @@ function createDataTable(init) {
         return step(s, { type: "size", value: e.value }, fx);
       case "$set-page":
         return goPage(s, Math.max(1, num(e.page, 1)), fx);
-      /* ── 연결 층이 다시 읽은 문서 ── */
       case "$items": {
-        const got = (
-          /** @type {ItemData[] | undefined} */
-          e.items
-        );
+        const got = e.items;
         switch (e.part) {
           case "head": {
             const list = headsOf(got);
             if (!s.sortSeen && list.length) {
               const f = list.find((h) => h.col && (h.dir === "ascending" || h.dir === "descending"));
-              return derive({ ...s, heads: list, sortSeen: true, sort: f ? { key: f.col, dir: (
-                /** @type {SortDir} */
-                f.dir
-              ) } : s.sort });
+              return derive({ ...s, heads: list, sortSeen: true, sort: f ? { key: f.col, dir: f.dir } : s.sort });
             }
             return derive({ ...s, heads: list });
           }
@@ -698,10 +475,7 @@ function createDataTable(init) {
         }
       }
       case "$options": {
-        const opt = (
-          /** @type {Record<string, unknown>} */
-          e.options || {}
-        );
+        const opt = e.options || {};
         const rowOpen = !!opt.rowOpen;
         return rowOpen === s.rowOpen ? s : { ...s, rowOpen };
       }
@@ -719,12 +493,9 @@ function createDataTable(init) {
       case "bulk":
         return bundle({ inert: flag(!bulk) });
       case "search":
-        return bundle({ value: s.text }, {
-          input: (_ev, info) => send({ type: "type", text: info.value ?? "" }),
-          keydown: (ev) => {
-            if (ev.key === "Enter") send({ type: "search-now" });
-          }
-        });
+        return bundle({ value: s.text }, { input: (_ev, info) => send({ type: "type", text: info.value ?? "" }), keydown: (ev) => {
+          if (ev.key === "Enter") send({ type: "search-now" });
+        } });
       case "clear-search":
         return bundle({}, { click: () => send({ type: "clear-search" }) });
       case "filter": {
@@ -754,9 +525,7 @@ function createDataTable(init) {
       case "select-all": {
         const keys = pageKeys(s);
         const n = keys.filter((k) => s.selected.includes(k)).length;
-        return bundle({ checked: keys.length > 0 && n === keys.length, indeterminate: n > 0 && n < keys.length, disabled: keys.length === 0 }, {
-          input: () => send({ type: "select-page" })
-        });
+        return bundle({ checked: keys.length > 0 && n === keys.length, indeterminate: n > 0 && n < keys.length, disabled: keys.length === 0 }, { input: () => send({ type: "select-page" }) });
       }
       case "row": {
         const it = s.rowItems.find((x) => x.key === key);
@@ -764,28 +533,19 @@ function createDataTable(init) {
         const sel = s.selected.includes(it.row);
         const open = openable(s, it);
         const active = open ? activeRow(s) : null;
-        return bundle({
-          "aria-selected": sel ? "true" : null,
-          "data-selected": flag(sel),
-          "aria-current": s.current !== null && it.row === s.current ? "true" : null,
-          tabindex: open ? active && active.key === it.key ? 0 : -1 : void 0
-        }, {
-          click: (_ev, info) => {
-            if (!info.interactive) send({ type: "row-open", item: it.key });
-          },
-          focusin: () => send({ type: "row-focus", item: it.key }),
-          keydown: (ev, info) => {
-            if (!info.self || !open) return;
-            if (ev.key === "Enter") {
-              ev.preventDefault();
-              send({ type: "row-open", item: it.key });
-              return;
-            }
-            if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(ev.key || "") || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+        return bundle({ "aria-selected": sel ? "true" : null, "data-selected": flag(sel), "aria-current": s.current !== null && it.row === s.current ? "true" : null, tabindex: open ? active && active.key === it.key ? 0 : -1 : void 0 }, { click: (_ev, info) => {
+          if (!info.interactive) send({ type: "row-open", item: it.key });
+        }, focusin: () => send({ type: "row-focus", item: it.key }), keydown: (ev, info) => {
+          if (!info.self || !open) return;
+          if (ev.key === "Enter") {
             ev.preventDefault();
-            send({ type: "row-move", item: it.key, key: ev.key });
+            send({ type: "row-open", item: it.key });
+            return;
           }
-        });
+          if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(ev.key || "") || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+          ev.preventDefault();
+          send({ type: "row-move", item: it.key, key: ev.key });
+        } });
       }
       case "select": {
         const it = s.selects.find((x) => x.key === key);
@@ -812,61 +572,16 @@ function createDataTable(init) {
   function children(s, part) {
     return part === "count" ? [fmt(s.selected.length)] : void 0;
   }
-  const machine = createMachine({
-    initial,
-    transition: (
-      /** @type {any} */
-      ((s, e, fx) => {
-        const n = step(s, e, fx);
-        return n.selected.length && !n.bulkEver ? { ...n, bulkEver: true } : n;
-      })
-    ),
-    props: (
-      /** @type {any} */
-      props
-    ),
-    children: (
-      /** @type {any} */
-      children
-    ),
-    controls: datatable.controls,
-    // 그리기·앱이 주는 자료와 타이머가 되부르는 사건은 사용자 조작이 아니다(제어 값 관문을 지나지 않는다)
-    facts: ["connect", "say", "announce", "navigate", "rows", "sync", "hidden", "loading", "current", "refresh", "clear-selection", "lock-at", "lock-body", "lock-cols", "lock-resize", "relock"],
-    after: (prev, next, send) => {
-      if (next.viewSeq !== prev.viewSeq) send({ type: "$view" });
-    },
-    api: (send, get) => ({
-      /** 행 자료를 통째로 바꾼다(불러오는 중을 푼다). 서버 모드는 opts.total·page, 알림을 끄려면 announce: false. opts.id(요청 사건의 detail.id)를 주면 마지막 요청의 응답만 받는다 */
-      setRows: (rows, opts) => send({ type: "rows", rows, opts }),
-      /** 이 응답 id(요청 사건의 detail.id)가 마지막 요청의 것인가. setRows 가 받을지 미리 본다(그리기·앱이 옛 응답의 행을 들이지 않게) */
-      isLatest: (id) => latest(
-        /** @type {State} */
-        get(),
-        id
-      ),
-      /** 그리기가 처음 붙을 때 자료와 이어받을 상태를 넘긴다 */
-      sync: (data) => send({ type: "sync", data }),
-      /** 숨긴 열(검색에서 뺀다) */
-      setHidden: (cols) => send({ type: "hidden", cols }),
-      setLoading: (on) => send({ type: "loading", on: !!on }),
-      getSelection: () => (
-        /** @type {State} */
-        get().selected.slice()
-      ),
-      clearSelection: () => send({ type: "clear-selection", user: false }),
-      /** 상세가 열린 행을 표시한다(aria-current). 지우려면 null */
-      setCurrent: (key) => send({ type: "current", key }),
-      refresh: () => send({ type: "refresh" }),
-      /** 칸 폭이 바뀐 뒤(글꼴을 다 받은 뒤 등) 잠근 열 폭을 풀고 다시 잰다 */
-      relock: () => send({ type: "relock" }),
-      announce: (text) => send({ type: "announce", text })
-    }),
-    onConnect: (send) => {
-      send({ type: "connect" });
-      return () => {
-      };
-    }
-  });
+  const machine = createMachine({ initial, transition: ((s, e, fx) => {
+    const n = step(s, e, fx);
+    return n.selected.length && !n.bulkEver ? { ...n, bulkEver: true } : n;
+  }), props, children, controls: datatable.controls, facts: ["connect", "say", "announce", "navigate", "rows", "sync", "hidden", "loading", "current", "refresh", "clear-selection", "lock-at", "lock-body", "lock-cols", "lock-resize", "relock"], after: (prev, next, send) => {
+    if (next.viewSeq !== prev.viewSeq) send({ type: "$view" });
+  }, api: (send, get) => ({ setRows: (rows, opts) => send({ type: "rows", rows, opts }), isLatest: (id) => latest(get(), id), sync: (data) => send({ type: "sync", data }), setHidden: (cols) => send({ type: "hidden", cols }), setLoading: (on) => send({ type: "loading", on: !!on }), getSelection: () => get().selected.slice(), clearSelection: () => send({ type: "clear-selection", user: false }), setCurrent: (key) => send({ type: "current", key }), refresh: () => send({ type: "refresh" }), relock: () => send({ type: "relock" }), announce: (text) => send({ type: "announce", text }) }), onConnect: (send) => {
+    send({ type: "connect" });
+    return () => {
+    };
+  } });
   return machine;
 }
 function headsOf(list) {

@@ -2,6 +2,7 @@
 //
 //   node cli/check-package.mjs            아직 없는 산출물(PENDING)은 알림만 하고 통과한다
 //   node cli/check-package.mjs --strict   하나라도 없으면 실패한다(prepublishOnly 가 부른다. npm publish 전에 막는다)
+import { pathToFileURL } from "node:url";
 import fs from "node:fs";
 import path from "node:path";
 import { PACKAGE_ROOT } from "./paths.mjs";
@@ -41,7 +42,7 @@ export function check({ strict }) {
   return { missing, pending };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const strict = process.argv.includes("--strict");
   const { missing, pending } = check({ strict });
   for (const p of pending) console.log(`아직 없음(빌드가 채운다): ${p}`);

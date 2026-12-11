@@ -1,36 +1,11 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/bottom-sheet.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/bottom-sheet.js. 다시 만들기: node scripts/build_packages.mjs */
 import { bundle, flag, ref } from "./machine.js";
 import { createDialog, DIALOG_PARTS } from "./dialog.js";
 const DRAG_START = 6;
 const GRABBER_LABEL = "시트 높이 바꾸기";
-const PARTS = {
-  ...DIALOG_PARTS,
-  /** 끌기 손잡이 단추. 누르면 높이 단계를 바꾼다 */
-  grabber: { find: [{ part: true }], tag: "button" }
-};
-const CONTROLS = {
-  open: { type: "boolean", get: (s) => s.status === "open", set: (v) => ({ type: v ? "open" : "close" }), normalize: (v) => !!v },
-  snap: {
-    type: "string",
-    get: (s) => s.snap,
-    set: (v) => ({ type: "snap", snap: v }),
-    normalize: (v) => v === "full" ? "full" : "half",
-    keep: (next, prev, fx) => [{ ...next, snap: prev.snap }, fx.filter((f) => !(f.type === "emit" && f.name === "cherrie-bottom-sheet:snap"))]
-  }
-};
-export const bottomSheet = {
-  name: "bottom-sheet",
-  parts: PARTS,
-  options: {
-    alert: { any: [{ attr: "role", equals: "alertdialog" }, { part: "panel", attr: "role", equals: "alertdialog" }] },
-    open: { attr: "open", present: true },
-    snap: { attr: "data-snap", default: "half" },
-    dismissible: { attr: "data-dismissible", default: "true" },
-    grabberLabel: { part: "grabber", attr: "aria-label" }
-  },
-  controls: CONTROLS,
-  create: (init) => createBottomSheet(init)
-};
+const PARTS = { ...DIALOG_PARTS, grabber: { find: [{ part: true }], tag: "button" } };
+const CONTROLS = { open: { type: "boolean", get: (s) => s.status === "open", set: (v) => ({ type: v ? "open" : "close" }), normalize: (v) => !!v }, snap: { type: "string", get: (s) => s.snap, set: (v) => ({ type: "snap", snap: v }), normalize: (v) => v === "full" ? "full" : "half", keep: (next, prev, fx) => [{ ...next, snap: prev.snap }, fx.filter((f) => !(f.type === "emit" && f.name === "cherrie-bottom-sheet:snap"))] } };
+export const bottomSheet = { name: "bottom-sheet", parts: PARTS, options: { alert: { any: [{ attr: "role", equals: "alertdialog" }, { part: "panel", attr: "role", equals: "alertdialog" }] }, open: { attr: "open", present: true }, snap: { attr: "data-snap", default: "half" }, dismissible: { attr: "data-dismissible", default: "true" }, grabberLabel: { part: "grabber", attr: "aria-label" } }, controls: CONTROLS, create: (init) => createBottomSheet(init) };
 function merge(base, attrs = {}, on = {}, style) {
   const b = base || bundle();
   const st = b.style || style ? { ...b.style || {}, ...style || {} } : void 0;
@@ -70,23 +45,14 @@ export function createBottomSheet(init) {
     return { ...s, snap };
   }
   function transition(s, e, fx, base) {
-    const dialogNext = (
-      /** @param {MachineEvent} [ev] @param {SheetState} [st] */
-      (ev, st) => (
-        /** @type {SheetState} */
-        base(ev, st)
-      )
-    );
+    const dialogNext = (ev, st) => base(ev, st);
     switch (e.type) {
       case "close":
         if (e.via && !s.dismissible) return s;
         return sync(s, dialogNext(), fx);
       case "$options": {
         const next = sync(s, dialogNext(), fx);
-        const opts = (
-          /** @type {Record<string, unknown>} */
-          e.options
-        );
+        const opts = e.options;
         const dismissible = String(opts.dismissible) !== "false";
         const label = opts.grabberLabel;
         const grabberLabel = label != null && label !== GRABBER_LABEL ? String(label) : next.grabberLabel;
@@ -98,39 +64,21 @@ export function createBottomSheet(init) {
         if (s.status === "open") remeasure(fx);
         return s;
       case "sheet-box": {
-        const m = (
-          /** @type {Measure[]} */
-          e.boxes[0]
-        );
+        const m = e.boxes[0];
         if (!m) return s;
         const b = s.box || { O: 0, H: 0, modal: false };
         const box = e.which === "root" ? { ...b, O: m.clientHeight } : { ...b, H: m.offsetHeight, modal: m.css.translate === "none" };
         return s.box && box.O === b.O && box.H === b.H && box.modal === b.modal ? s : { ...s, box };
       }
       case "sheet-scroll": {
-        const top = (
-          /** @type {ScrollState} */
-          e.scroll.scrollTop
-        );
+        const top = e.scroll.scrollTop;
         return top === s.bodyTop ? s : { ...s, bodyTop: top };
       }
       case "drag-down": {
         if (s.status !== "open" || !s.box || s.box.modal || Number(e.button) > 0 || e.inField) return s;
         const y = yFor(s, s.snap);
         if (y == null) return s;
-        const drag = {
-          id: Number(e.pointerId),
-          y0: Number(e.clientY),
-          last: Number(e.clientY),
-          lastT: Number(e.t),
-          v: 0,
-          base: y,
-          fromBody: !!e.fromBody,
-          scroll0: s.bodyTop,
-          active: false,
-          touch: e.pointerType === "touch",
-          y: null
-        };
+        const drag = { id: Number(e.pointerId), y0: Number(e.clientY), last: Number(e.clientY), lastT: Number(e.t), v: 0, base: y, fromBody: !!e.fromBody, scroll0: s.bodyTop, active: false, touch: e.pointerType === "touch", y: null };
         return { ...s, drag };
       }
       case "drag-move": {
@@ -192,49 +140,30 @@ export function createBottomSheet(init) {
         return merge(base, { "data-snap": s.snap, "data-dragging": flag(!!(s.drag && s.drag.active)) });
       case "panel": {
         const y = s.drag && s.drag.active && s.drag.y != null ? s.drag.y : yFor(s, s.snap);
-        const pointer = (type) => (ev, info) => send({
-          type,
-          pointerId: ev.pointerId,
-          clientY: ev.clientY,
-          button: ev.button,
-          pointerType: ev.pointerType,
-          t: ev.timeStamp,
-          inField: !!info.inField,
-          fromBody: info.targetParts.includes("body")
-        });
-        return merge(base, { tabindex: "-1" }, {
-          pointerdown: pointer("drag-down"),
-          pointermove: (ev, info) => {
-            pointer("drag-move")(ev, info);
-            const now = machine && /** @type {SheetState} */
-            machine.getState();
-            if (now && now.drag && now.drag.active) ev.preventDefault();
-          },
-          pointerup: pointer("drag-up"),
-          pointercancel: pointer("drag-up"),
-          click: (ev) => {
-            if (s.swallow) {
-              ev.preventDefault();
-              ev.stopPropagation();
-            }
+        const pointer = (type) => (ev, info) => send({ type, pointerId: ev.pointerId, clientY: ev.clientY, button: ev.button, pointerType: ev.pointerType, t: ev.timeStamp, inField: !!info.inField, fromBody: info.targetParts.includes("body") });
+        return merge(base, { tabindex: "-1" }, { pointerdown: pointer("drag-down"), pointermove: (ev, info) => {
+          pointer("drag-move")(ev, info);
+          const now = machine && machine.getState();
+          if (now && now.drag && now.drag.active) ev.preventDefault();
+        }, pointerup: pointer("drag-up"), pointercancel: pointer("drag-up"), click: (ev) => {
+          if (s.swallow) {
+            ev.preventDefault();
+            ev.stopPropagation();
           }
-        }, { "--_y": y == null ? null : `${y}px` });
+        } }, { "--_y": y == null ? null : `${y}px` });
       }
       case "grabber":
-        return merge(base, { type: "button", "aria-label": s.grabberLabel || GRABBER_LABEL }, {
-          click: () => {
-            if (!s.swallow) send({ type: "snap", snap: s.snap === "half" ? "full" : "half" });
-          },
-          keydown: (ev) => {
-            if (ev.key === "ArrowUp") {
-              ev.preventDefault();
-              send({ type: "snap", snap: "full" });
-            } else if (ev.key === "ArrowDown") {
-              ev.preventDefault();
-              send({ type: "snap", snap: "half" });
-            }
+        return merge(base, { type: "button", "aria-label": s.grabberLabel || GRABBER_LABEL }, { click: () => {
+          if (!s.swallow) send({ type: "snap", snap: s.snap === "half" ? "full" : "half" });
+        }, keydown: (ev) => {
+          if (ev.key === "ArrowUp") {
+            ev.preventDefault();
+            send({ type: "snap", snap: "full" });
+          } else if (ev.key === "ArrowDown") {
+            ev.preventDefault();
+            send({ type: "snap", snap: "half" });
           }
-        });
+        } });
       case "body":
         return merge(base, { "data-at-top": s.bodyTop > 0 ? "false" : "true" });
       case "closer": {
@@ -248,42 +177,9 @@ export function createBottomSheet(init) {
         return base;
     }
   }
-  machine = createDialog(init, {
-    extend: {
-      state: {
-        snap: o.snap === "full" ? "full" : "half",
-        dismissible: String(o.dismissible) !== "false",
-        grabberLabel: o.grabberLabel && o.grabberLabel !== GRABBER_LABEL ? String(o.grabberLabel) : "",
-        box: (
-          /** @type {Box | null} */
-          null
-        ),
-        bodyTop: 0,
-        drag: (
-          /** @type {Drag | null} */
-          null
-        ),
-        swallow: false
-      },
-      transition,
-      props,
-      controls: { snap: CONTROLS.snap },
-      // 첫 초점: data-autofocus → 본문의 첫 조작 요소 → 패널 자체(머리의 닫는 단추·손잡이에는 주지 않는다)
-      focus: () => ({
-        type: "focus-initial",
-        strategies: [{ match: "autofocus", within: panel }, { match: "tabbable", within: body }],
-        fallback: panel,
-        preventScroll: true
-      }),
-      api: (send, get) => ({
-        /** @param {string} [n] */
-        snap: (n) => {
-          if (n) send({ type: "snap", snap: n });
-          return get().snap;
-        },
-        isOpen: () => get().status === "open"
-      })
-    }
-  });
+  machine = createDialog(init, { extend: { state: { snap: o.snap === "full" ? "full" : "half", dismissible: String(o.dismissible) !== "false", grabberLabel: o.grabberLabel && o.grabberLabel !== GRABBER_LABEL ? String(o.grabberLabel) : "", box: null, bodyTop: 0, drag: null, swallow: false }, transition, props, controls: { snap: CONTROLS.snap }, focus: () => ({ type: "focus-initial", strategies: [{ match: "autofocus", within: panel }, { match: "tabbable", within: body }], fallback: panel, preventScroll: true }), api: (send, get) => ({ snap: (n) => {
+    if (n) send({ type: "snap", snap: n });
+    return get().snap;
+  }, isOpen: () => get().status === "open" }) } });
   return machine;
 }

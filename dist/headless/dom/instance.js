@@ -1,4 +1,4 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/dom/instance.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/dom/instance.js. 다시 만들기: node scripts/build_packages.mjs */
 import { createEffectRunner, inField, popoverInside } from "./effects.js";
 import { eventFacts } from "./facts.js";
 import { stackAttr } from "./attr-merge.js";
@@ -40,75 +40,11 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   const els = /* @__PURE__ */ new Map();
   const many = /* @__PURE__ */ new Map();
   const partOf = /* @__PURE__ */ new WeakMap();
-  const inst = {
-    spec,
-    idBase,
-    decorate,
-    props,
-    els,
-    many,
-    partOf,
-    /** @type {any} */
-    machine: null,
-    /** @type {any} */
-    runner: null,
-    dead: false,
-    /** 기계를 붙이는 중(connect). 이때 낸 효과는 바로 실행하지 않는다 */
-    connecting: false,
-    /** @type {string[] | null} 앞서 붙을 때 낸 바깥 알림(emit)의 이름·내용. StrictMode 로 다시 붙을 때 같은 알림을 거른다 */
-    connectEmits: null,
-    dirty: false,
-    scheduled: false,
-    started: false,
-    lastItems: /* @__PURE__ */ new Map(),
-    lastOptions: "",
-    lastLabel: "",
-    /** @type {Record<string, unknown>} 마지막으로 알린 제어 값 */
-    reported: {},
-    /** @type {Record<string, unknown>} 코어가 바로잡아 요청한 부모 값(같은 값을 다시 받으면 다시 요청하지 않는다) */
-    fixed: {},
-    /** @type {Record<string, boolean>} 코어에 「바깥이 제어한다」고 알린 값 */
-    ctl: {},
-    /** @type {any} 붙기 전 그림의 미리 보기 기계 */
-    preview: null,
-    /** 미리 보기 기계를 만든 항목의 서명 */
-    previewSig: "",
-    /** 붙기 전에 미리 보기로 그렸다(붙은 뒤 한 번 다시 그린다) */
-    previewed: false,
-    /** @type {() => void} idref 부위가 붙거나 떨어지면 부른다(연결 층이 뿌리를 다시 그린다) */
-    relink: () => {
-    },
-    /** @type {Map<string, Map<string, { rank: number, force: () => void }>>} 만들어 넣는 부위의 자리 후보 */
-    claims: /* @__PURE__ */ new Map(),
-    lastLinks: "",
-    /** @type {(() => void) | null} 폼 reset 지켜보기를 뗀다 */
-    offReset: null,
-    /** @type {any[]} 뿌리가 붙기를 기다리는 효과 */
-    waiting: [],
-    committed: (
-      /** @type {unknown} */
-      void 0
-    ),
-    /** 효과를 실행하는 중인가(emit 듣개 안에서 API 를 부르면 그 효과도 그 자리에서 실행한다) */
-    effecting: false,
-    /** @type {Set<string>} 지금 on<사건> prop 을 잇고 있는 사건 이름(겹쳐 실행할 때 두 번 잇지 않는다) */
-    listening: /* @__PURE__ */ new Set(),
-    /** @type {(cb: () => void) => () => void} */
-    sub: () => () => {
-    },
-    /** @type {() => unknown} */
-    snap: () => void 0
-  };
+  const inst = { spec, idBase, decorate, props, els, many, partOf, machine: null, runner: null, dead: false, connecting: false, connectEmits: null, dirty: false, scheduled: false, started: false, lastItems: /* @__PURE__ */ new Map(), lastOptions: "", lastLabel: "", reported: {}, fixed: {}, ctl: {}, preview: null, previewSig: "", previewed: false, relink: () => {
+  }, claims: /* @__PURE__ */ new Map(), lastLinks: "", offReset: null, waiting: [], committed: void 0, effecting: false, listening: /* @__PURE__ */ new Set(), sub: () => () => {
+  }, snap: () => void 0 };
   const rootEl = () => els.get("root") || null;
-  const IDREFS = Object.entries(parts).flatMap(([p, ps]) => (ps.find || []).filter((f) => (
-    /** @type {{ idref?: string }} */
-    f.idref
-  )).map((f) => [
-    p,
-    /** @type {string} */
-    /** @type {{ idref?: string }} */
-    f.idref
-  ]));
+  const IDREFS = Object.entries(parts).flatMap(([p, ps]) => (ps.find || []).filter((f) => f.idref).map((f) => [p, f.idref]));
   const INPUTS = (() => {
     const out = {};
     const add = (part, name) => {
@@ -144,11 +80,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     rootWatch.mo = null;
     const win = el && el.ownerDocument.defaultView;
     if (!el || !ROOT_ATTRS.length || !win || !win.MutationObserver) return;
-    rootWatch.mo = new win.MutationObserver(() => (
-      /** @type {{ markDirty(): void }} */
-      /** @type {unknown} */
-      inst.markDirty()
-    ));
+    rootWatch.mo = new win.MutationObserver(() => inst.markDirty());
     rootWatch.mo.observe(el, { attributes: true, attributeFilter: ROOT_ATTRS });
   }
   const EXCLUSIVE = (() => {
@@ -223,10 +155,8 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   function readOptions(fromDom) {
     const out = {};
     Object.entries(spec.options || {}).forEach(([k, rs]) => {
-      const fact = !!/** @type {any} */
-      rs.fact && fromDom && inst.started;
-      const internal = !!/** @type {any} */
-      rs.internal;
+      const fact = !!rs.fact && fromDom && inst.started;
+      const internal = !!rs.internal;
       if (!(spec.controls && k in spec.controls) && !fact && !internal && inst.props[k] !== void 0) {
         out[k] = inst.props[k];
         return;
@@ -251,20 +181,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   }
   function readLive(part, type, target) {
     const ps = parts[part];
-    return liveItems(
-      ps,
-      type,
-      manyEls(part),
-      target,
-      (el) => readItem(part, el),
-      (el, field) => readValue(
-        /** @type {any} */
-        ps.read[field],
-        el,
-        () => el,
-        BASELINE
-      )
-    );
+    return liveItems(ps, type, manyEls(part), target, (el) => readItem(part, el), (el, field) => readValue(ps.read[field], el, () => el, BASELINE));
   }
   function ids() {
     const out = {};
@@ -337,11 +254,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       if (names.has(f.name)) return;
       names.add(f.name);
       hooked.set(el, names);
-      const fn = (e) => handler(
-        /** @type {CustomEvent} */
-        e.detail,
-        e
-      );
+      const fn = (e) => handler(e.detail, e);
       el.addEventListener(f.name, fn);
       inst.listening.add(f.name);
       offs.push(() => {
@@ -368,7 +281,6 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       if (inst.dead || wrote.every(([el, prop, value]) => el[prop] === value)) return;
       inst.lastItems = /* @__PURE__ */ new Map();
       inst.lastOptions = "";
-      /** @type {unknown} */
       inst.markDirty();
     });
   }
@@ -419,15 +331,11 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   function watchReset(root) {
     const doc = root.ownerDocument;
     const fn = (e) => {
-      const r = rootEl(), form = (
-        /** @type {Node | null} */
-        e.target
-      );
+      const r = rootEl(), form = e.target;
       if (r && form && form.contains && form.contains(r)) setTimeout(() => {
         if (inst.dead) return;
         inst.lastItems = /* @__PURE__ */ new Map();
         inst.lastOptions = "";
-        /** @type {unknown} */
         inst.markDirty();
       }, 0);
     };
@@ -520,10 +428,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       const pm = spec.create({ name: spec.name, options: readOptions(false), ids: ids(), items: {}, label: inst.lastLabel, idBase, shared });
       Object.entries(spec.controls || {}).forEach(([k, c]) => {
         const first = inst.props[k] !== void 0 ? inst.props[k] : inst.props[`default${pascal(k)}`];
-        const norm = (
-          /** @param {unknown} v */
-          (v) => c.normalize ? c.normalize(v) : v
-        );
+        const norm = (v) => c.normalize ? c.normalize(v) : v;
         if (first !== void 0 && !sameValue(norm(first), c.get(pm.getState()))) pm.send({ type: "$control", name: k, value: first });
       });
       Object.entries(items).forEach(([part, list]) => pm.send({ type: "$items", part, items: list }));
@@ -564,10 +469,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   }
   function claim(part, id, rank, force) {
     if (!inst.claims.has(part)) inst.claims.set(part, /* @__PURE__ */ new Map());
-    const list = (
-      /** @type {Map<string, { rank: number, force: () => void }>} */
-      inst.claims.get(part)
-    );
+    const list = inst.claims.get(part);
     const ping = () => [...list.values()].forEach((c) => c.force());
     list.set(id, { rank, force });
     ping();
@@ -622,126 +524,77 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     const View = el.ownerDocument.defaultView;
     if (!View || typeof View.MutationObserver !== "function") return;
     if (!counted) counted = new View.MutationObserver(() => {
-      if (!inst.dead) /** @type {unknown} */
-      inst.markDirty();
+      if (!inst.dead) inst.markDirty();
     });
     counted.observe(el, { subtree: true, childList: true, attributes: true });
   }
-  Object.assign(inst, {
-    resolve,
-    sync,
-    flush,
-    makeMachine,
-    partBundle,
-    links,
-    inputs,
-    noteAuthored,
-    isAuthored,
-    claim,
-    bestClaim,
-    readItems,
-    readLive,
-    hint,
-    view,
-    /** 부위 컴포넌트가 그려졌다: 이번 그리기가 끝난 뒤 한 번 맞춘다 */
-    markDirty() {
-      inst.dirty = true;
-      if (inst.scheduled) return;
-      inst.scheduled = true;
-      queueMicrotask(() => {
-        inst.scheduled = false;
-        if (inst.dirty) sync();
-      });
-    },
-    /** @param {string} part @param {string} key @param {Element | null} el */
-    register(part, key, el) {
-      const ps = parts[part];
-      if (ps && ps.many) {
-        if (!many.has(part)) many.set(part, /* @__PURE__ */ new Map());
-        if (el) many.get(part).set(key, el);
-        else many.get(part).delete(key);
-        if (el) watchCounted(ps, el);
-      } else {
-        const before = els.get(part) || null;
-        if (el) els.set(part, el);
-        else els.delete(part);
-        if (part === "root" && el !== before) {
-          if (offRequests) offRequests();
-          offRequests = el ? listenRequests(spec, el, (e) => {
-            if (!inst.dead) inst.machine.send(e);
-          }) : null;
-        }
-        void before;
+  Object.assign(inst, { resolve, sync, flush, makeMachine, partBundle, links, inputs, noteAuthored, isAuthored, claim, bestClaim, readItems, readLive, hint, view, markDirty() {
+    inst.dirty = true;
+    if (inst.scheduled) return;
+    inst.scheduled = true;
+    queueMicrotask(() => {
+      inst.scheduled = false;
+      if (inst.dirty) sync();
+    });
+  }, register(part, key, el) {
+    const ps = parts[part];
+    if (ps && ps.many) {
+      if (!many.has(part)) many.set(part, /* @__PURE__ */ new Map());
+      if (el) many.get(part).set(key, el);
+      else many.get(part).delete(key);
+      if (el) watchCounted(ps, el);
+    } else {
+      const before = els.get(part) || null;
+      if (el) els.set(part, el);
+      else els.delete(part);
+      if (part === "root" && el !== before) {
+        if (offRequests) offRequests();
+        offRequests = el ? listenRequests(spec, el, (e) => {
+          if (!inst.dead) inst.machine.send(e);
+        }) : null;
       }
-      if (el) partOf.set(el, (partOf.get(el) || []).filter((p) => p !== part).concat([part]));
-      /** @type {unknown} */
-      inst.markDirty();
-    },
-    /**
-     * 기계를 붙인다. 붙을 때 코어가 낸 효과(처음 change 알림, 시계 시작 등)는 다음 맞추기(sync)에서 실행한다.
-     * StrictMode 는 같은 공급자를 붙였다 떼었다 다시 붙인다. 다시 붙으면 새 기계가 붙을 때 효과를 또 내는데,
-     * 바깥에 보내는 알림(emit)이 앞 기계가 붙을 때 낸 것과 이름·내용이 같으면 다시 보내지 않는다(앱의 on<사건> 이 두 번 불리지 않게).
-     * 시계처럼 앞 기계와 함께 사라진 효과는 그대로 다시 실행한다. 부품마다 다르게 다루지 않는다(0.2 7단계 input)
-     * @returns {() => void}
-     */
-    connect() {
-      inst.connecting = true;
-      let off;
-      let seeded = [];
-      try {
-        readDoc();
-        syncControls();
-        seeded = inst.machine.takeEffects();
-        off = inst.machine.connect();
-      } finally {
-        inst.connecting = false;
-      }
-      const fresh = inst.machine.takeEffects();
-      const again = new Set(fresh.filter((f) => f.type === "emit").map((f) => f.name));
-      const fx = seeded.filter((f) => f.type !== "emit" || !again.has(f.name)).concat(fresh);
-      const sig = (f) => JSON.stringify([f.name, f.detail === void 0 ? null : f.detail]);
-      const seen = inst.connectEmits;
-      inst.connectEmits = fx.filter((f) => f.type === "emit").map(sig);
-      inst.waiting = inst.waiting.concat(seen ? fx.filter((f) => f.type !== "emit" || !seen.includes(sig(f))) : fx);
-      /** @type {unknown} */
-      inst.markDirty();
-      return off;
-    },
-    /** @returns {Element | null} */
-    root: rootEl,
-    kill() {
-      if (inst.dead) return;
-      inst.dead = true;
-      if (counted) counted.disconnect();
-      if (rootWatch.mo) rootWatch.mo.disconnect();
-      rootWatch.el = null;
-      rootWatch.mo = null;
-      if (inst.offReset) inst.offReset();
-      if (inst.runner) inst.runner.destroy();
-      inst.machine.destroy();
+      void before;
     }
-  });
+    if (el) partOf.set(el, (partOf.get(el) || []).filter((p) => p !== part).concat([part]));
+    inst.markDirty();
+  }, connect() {
+    inst.connecting = true;
+    let off;
+    let seeded = [];
+    try {
+      readDoc();
+      syncControls();
+      seeded = inst.machine.takeEffects();
+      off = inst.machine.connect();
+    } finally {
+      inst.connecting = false;
+    }
+    const fresh = inst.machine.takeEffects();
+    const again = new Set(fresh.filter((f) => f.type === "emit").map((f) => f.name));
+    const fx = seeded.filter((f) => f.type !== "emit" || !again.has(f.name)).concat(fresh);
+    const sig = (f) => JSON.stringify([f.name, f.detail === void 0 ? null : f.detail]);
+    const seen = inst.connectEmits;
+    inst.connectEmits = fx.filter((f) => f.type === "emit").map(sig);
+    inst.waiting = inst.waiting.concat(seen ? fx.filter((f) => f.type !== "emit" || !seen.includes(sig(f))) : fx);
+    inst.markDirty();
+    return off;
+  }, root: rootEl, kill() {
+    if (inst.dead) return;
+    inst.dead = true;
+    if (counted) counted.disconnect();
+    if (rootWatch.mo) rootWatch.mo.disconnect();
+    rootWatch.el = null;
+    rootWatch.mo = null;
+    if (inst.offReset) inst.offReset();
+    if (inst.runner) inst.runner.destroy();
+    inst.machine.destroy();
+  } });
   makeMachine();
-  return (
-    /** @type {typeof inst & {
-    *   resolve: typeof resolve, sync: typeof sync, flush: typeof flush, makeMachine: typeof makeMachine, partBundle: typeof partBundle,
-    *   links: typeof links, inputs: typeof inputs, noteAuthored: typeof noteAuthored, isAuthored: typeof isAuthored, claim: typeof claim,
-    *   bestClaim: typeof bestClaim, readItems: typeof readItems, readLive: typeof readLive, hint: typeof hint, view: typeof view,
-    *   markDirty(): void, register(part: string, key: string, el: Element | null): void, connect(): () => void, root: typeof rootEl, kill(): void,
-    * }} */
-    inst
-  );
+  return inst;
 }
 export function infoOf(inst, e, el) {
-  const target = (
-    /** @type {Element | null} */
-    e.target
-  );
-  const related = e.relatedTarget && typeof /** @type {Node} */
-  e.relatedTarget.nodeType === "number" ? (
-    /** @type {Node} */
-    e.relatedTarget
-  ) : null;
+  const target = e.target;
+  const related = e.relatedTarget && typeof e.relatedTarget.nodeType === "number" ? e.relatedTarget : null;
   const targetParts = [];
   const targetItems = {};
   for (let n = target; n && n.nodeType === 1; n = n.parentElement) {
@@ -754,40 +607,21 @@ export function infoOf(inst, e, el) {
       }
     });
     if (ps) targetParts.push(...ps);
-    else if (n.getAttribute("data-cherrie-part")) targetParts.push(
-      /** @type {string} */
-      n.getAttribute("data-cherrie-part")
-    );
+    else if (n.getAttribute("data-cherrie-part")) targetParts.push(n.getAttribute("data-cherrie-part"));
     if (n === el) break;
   }
   const root = inst.root();
   let items;
   Object.entries(inst.spec.parts).forEach(([name, ps]) => {
-    if (ps.many && ps.live) (items = items || /** @type {Record<string, any[]>} */
-    {})[name] = inst.readLive(name, e.type, target);
+    if (ps.many && ps.live) (items = items || {})[name] = inst.readLive(name, e.type, target);
   });
-  return {
-    ...items ? { items } : {},
-    self: target === el,
-    // React 의 pointerenter·pointerleave 는 문서 밖에서 오면 relatedTarget 이 window 다(노드가 아님)
-    relatedInside: !!related && !!root && typeof related.nodeType === "number" && root.contains(related),
-    relatedNone: !related,
-    targetParts,
-    targetItems,
-    value: target && "value" in target ? String(target.value) : void 0,
-    ...eventFacts(e.nativeEvent || e, target),
-    focusVisible: (() => {
-      try {
-        return !!target && target.nodeType === 1 && target.matches(":focus-visible");
-      } catch {
-        return false;
-      }
-    })(),
-    inField: inField(target, el),
-    // 묻는 처리기만 문서를 뒤진다(포인터 움직임마다 찾지 않게)
-    get popoverInside() {
-      return popoverInside(el);
-    },
-    interactive: interactiveBetween(target, el)
-  };
+  return { ...items ? { items } : {}, self: target === el, relatedInside: !!related && !!root && typeof related.nodeType === "number" && root.contains(related), relatedNone: !related, targetParts, targetItems, value: target && "value" in target ? String(target.value) : void 0, ...eventFacts(e.nativeEvent || e, target), focusVisible: (() => {
+    try {
+      return !!target && target.nodeType === 1 && target.matches(":focus-visible");
+    } catch {
+      return false;
+    }
+  })(), inField: inField(target, el), get popoverInside() {
+    return popoverInside(el);
+  }, interactive: interactiveBetween(target, el) };
 }

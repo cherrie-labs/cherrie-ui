@@ -1,4 +1,4 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/multi-select.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/multi-select.js. 다시 만들기: node scripts/build_packages.mjs */
 import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN, composing } from "./machine.js";
 import { filterOptions } from "./text.js";
 import { navigate, toOption, listboxNodes } from "./listbox.js";
@@ -10,99 +10,21 @@ const controlledValue = (s) => askedOr(valuesOf(s.picked), s.asked || null, (ask
   const seen = /* @__PURE__ */ new Set();
   return asked.filter((v) => !seen.has(v) && !!seen.add(v) && s.options.some((o) => String(o.value) === v));
 });
-const CONTROLS = {
-  value: {
-    type: "string[]",
-    get: controlledValue,
-    set: (v) => ({ type: "set-value", value: v, quiet: true, asked: true }),
-    normalize: normalizeList,
-    keep: (next, prev, fx) => [{ ...next, picked: prev.picked }, fx.filter((f) => !(f.type === "emit" && /:change$/.test(f.name)))]
-  }
-};
-export const multiSelect = {
-  name: "multi-select",
-  parts: {
-    root: { find: [{ self: true }], tag: "div" },
-    input: { find: [{ role: ["combobox"] }, { native: "input:not([type=hidden])" }], tag: "input" },
-    source: { find: [{ native: "select" }], tag: "select" },
-    sourceOption: {
-      find: [{ native: "option" }],
-      tag: "option",
-      within: "source",
-      many: true,
-      read: {
-        value: { prop: "value" },
-        label: { text: true },
-        icon: { attr: "data-icon" },
-        meta: { attr: "data-meta" },
-        group: { ancestor: "optgroup", attr: "label" },
-        disabled: { prop: "disabled" },
-        selected: { attr: "selected", present: true }
-      }
-    },
-    // 태그 줄: 입력 칸 앞에 둔다. 입력 칸과 한 줄에 흐르도록 상자를 만들지 않는다(display: contents)
-    tagList: { generate: { tag: "span", near: "input", where: "before" } },
-    clear: { generate: { tag: "button", near: "input", up: 2, where: "append", fallback: INPUT_SIDE } },
-    toggle: { generate: { tag: "button", near: "input", up: 2, where: "append", fallback: INPUT_SIDE } },
-    values: { generate: { tag: "span", near: "root", where: "append" } },
-    listbox: { generate: { tag: "div", near: "root", where: "append" } },
-    live: { generate: { tag: "div", near: "root", where: "append" } }
-  },
-  options: {
-    disabled: { part: "input", prop: "disabled" },
-    readOnly: { part: "input", prop: "readOnly" },
-    invalid: { part: "input", attr: "aria-invalid", equals: "true" },
-    name: { any: [{ attr: "data-name" }, { part: "input", attr: "name" }] },
-    placeholder: { part: "input", attr: "placeholder" },
-    maxVisible: { attr: "data-max-visible", number: true, default: 3 },
-    max: { attr: "data-max", number: true, default: 0 },
-    emptyText: { attr: "data-empty", default: "결과가 없습니다" }
-  },
-  controls: CONTROLS,
-  // 다른 부품이 효과 request 로 보내면 받는 사건. FilterBar 초기화가 지우기 단추를 누르는 대신 보낸다(꺼진·읽기 전용 상자도 지우고, 초점이 움직이지 않는다)
-  requests: ["clear"],
-  create: (init) => createMultiSelect(init)
-};
+const CONTROLS = { value: { type: "string[]", get: controlledValue, set: (v) => ({ type: "set-value", value: v, quiet: true, asked: true }), normalize: normalizeList, keep: (next, prev, fx) => [{ ...next, picked: prev.picked }, fx.filter((f) => !(f.type === "emit" && /:change$/.test(f.name)))] } };
+export const multiSelect = { name: "multi-select", parts: { root: { find: [{ self: true }], tag: "div" }, input: { find: [{ role: ["combobox"] }, { native: "input:not([type=hidden])" }], tag: "input" }, source: { find: [{ native: "select" }], tag: "select" }, sourceOption: { find: [{ native: "option" }], tag: "option", within: "source", many: true, read: { value: { prop: "value" }, label: { text: true }, icon: { attr: "data-icon" }, meta: { attr: "data-meta" }, group: { ancestor: "optgroup", attr: "label" }, disabled: { prop: "disabled" }, selected: { attr: "selected", present: true } } }, tagList: { generate: { tag: "span", near: "input", where: "before" } }, clear: { generate: { tag: "button", near: "input", up: 2, where: "append", fallback: INPUT_SIDE } }, toggle: { generate: { tag: "button", near: "input", up: 2, where: "append", fallback: INPUT_SIDE } }, values: { generate: { tag: "span", near: "root", where: "append" } }, listbox: { generate: { tag: "div", near: "root", where: "append" } }, live: { generate: { tag: "div", near: "root", where: "append" } } }, options: { disabled: { part: "input", prop: "disabled" }, readOnly: { part: "input", prop: "readOnly" }, invalid: { part: "input", attr: "aria-invalid", equals: "true" }, name: { any: [{ attr: "data-name" }, { part: "input", attr: "name" }] }, placeholder: { part: "input", attr: "placeholder" }, maxVisible: { attr: "data-max-visible", number: true, default: 3 }, max: { attr: "data-max", number: true, default: 0 }, emptyText: { attr: "data-empty", default: "결과가 없습니다" } }, controls: CONTROLS, requests: ["clear"], create: (init) => createMultiSelect(init) };
 const markOf = (list) => list.filter((o) => o.selected).map((o) => o.value).join("\0");
 export function createMultiSelect(init) {
   const o = init.options;
   const anchor = `--${idFor(init, "anchor")}`;
   const listId = init.ids.input ? `${init.ids.input}-list` : `${idFor(init, "ms")}-list`;
   const options = (init.items.sourceOption || []).map(toOption);
-  const initial = {
-    disabled: !!o.disabled,
-    readOnly: !!o.readOnly,
-    invalid: !!o.invalid,
-    name: (
-      /** @type {string} */
-      o.name || ""
-    ),
-    emptyText: (
-      /** @type {string} */
-      o.emptyText
-    ),
-    placeholder: (
-      /** @type {string | null} */
-      o.placeholder ?? null
-    ),
-    maxVisible: Number.isFinite(Number(o.maxVisible)) ? Number(o.maxVisible) : 3,
-    max: Number(o.max) || 0,
-    options,
-    picked: options.filter((x) => x.selected),
-    inputValue: "",
-    marked: markOf(options),
-    open: false,
-    active: -1
-  };
+  const initial = { disabled: !!o.disabled, readOnly: !!o.readOnly, invalid: !!o.invalid, name: o.name || "", emptyText: o.emptyText, placeholder: o.placeholder ?? null, maxVisible: Number.isFinite(Number(o.maxVisible)) ? Number(o.maxVisible) : 3, max: Number(o.max) || 0, options, picked: options.filter((x) => x.selected), inputValue: "", marked: markOf(options), open: false, active: -1 };
   const inactive = (s) => s.disabled || s.readOnly;
   const isPicked = (s, v) => s.picked.some((x) => String(x.value) === String(v));
   function view(s) {
     const q = s.inputValue;
     const full = s.max && s.picked.length >= s.max;
-    const items = (
-      /** @type {Option[]} */
-      filterOptions(s.options, q).map((x) => full && !isPicked(s, x.value) ? { ...x, disabled: true } : x)
-    );
+    const items = filterOptions(s.options, q).map((x) => full && !isPicked(s, x.value) ? { ...x, disabled: true } : x);
     const rows = items.filter((x) => !x.disabled);
     return { q, items, rows };
   }
@@ -135,12 +57,7 @@ export function createMultiSelect(init) {
     return { ...s, open: false, active: -1 };
   }
   function emitChange(s, fx) {
-    fx.push({
-      type: "emit",
-      target: ref("root"),
-      name: `cherrie-${init.name}:change`,
-      detail: { values: s.picked.map((x) => x.value), options: s.picked.slice() }
-    });
+    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { values: s.picked.map((x) => x.value), options: s.picked.slice() } });
   }
   function add(s, opt, fx) {
     if (isPicked(s, opt.value)) return remove(s, opt, fx);
@@ -166,20 +83,14 @@ export function createMultiSelect(init) {
   }
   function clearAll(s, fx) {
     if (!s.picked.length) return s;
-    let next = { ...s, picked: (
-      /** @type {Option[]} */
-      []
-    ) };
+    let next = { ...s, picked: [] };
     emitChange(next, fx);
     if (next.open) next = rerender(next, fx);
     fx.push({ type: "announce", target: ref("live"), text: "모두 지움" });
     return next;
   }
   function setValue(s, values, fx, quiet) {
-    const want = (values == null ? [] : (
-      /** @type {unknown[]} */
-      [].concat(values)
-    )).map(String);
+    const want = (values == null ? [] : [].concat(values)).map(String);
     const picked = [];
     want.forEach((v) => {
       const f = s.options.find((x) => String(x.value) === v);
@@ -195,10 +106,7 @@ export function createMultiSelect(init) {
     switch (e.type) {
       case "input": {
         if (inactive(s)) return s;
-        const next = { ...s, inputValue: (
-          /** @type {string} */
-          e.value ?? ""
-        ) };
+        const next = { ...s, inputValue: e.value ?? "" };
         return next.open ? rerender(next, fx) : openList(next, fx);
       }
       case "key": {
@@ -219,12 +127,7 @@ export function createMultiSelect(init) {
           return row ? add(s, row, fx) : s;
         }
         if (k === "Escape" && s.open) return closeList(s, fx);
-        if ((k === "Home" || k === "End") && s.open && s.active >= 0) return setActive(
-          s,
-          /** @type {number} */
-          navigate(k, s.active, view(s).rows.length),
-          fx
-        );
+        if ((k === "Home" || k === "End") && s.open && s.active >= 0) return setActive(s, navigate(k, s.active, view(s).rows.length), fx);
         if (k === "Tab" && s.open) return closeList(s, fx);
         if (k === "Backspace" && s.inputValue === "" && s.picked.length) return remove(s, s.picked[s.picked.length - 1], fx);
         return s;
@@ -257,20 +160,11 @@ export function createMultiSelect(init) {
         return remove(s, opt, fx);
       }
       case "option-click": {
-        const row = view(s).rows[
-          /** @type {number} */
-          e.row
-        ];
+        const row = view(s).rows[e.row];
         return row ? add(s, row, fx) : s;
       }
       case "option-hover":
-        return e.row === s.active ? s : setActive(
-          s,
-          /** @type {number} */
-          e.row,
-          fx,
-          false
-        );
+        return e.row === s.active ? s : setActive(s, e.row, fx, false);
       case "open":
         if (inactive(s)) return s;
         fx.push({ type: "focus", target: ref("input") });
@@ -285,28 +179,19 @@ export function createMultiSelect(init) {
         return sameValue(next.asked || null, asked) ? next : { ...next, asked };
       }
       case "set-options": {
-        const next = { ...s, options: (
-          /** @type {unknown[]} */
-          (e.list || []).map(toOption)
-        ) };
+        const next = { ...s, options: (e.list || []).map(toOption) };
         return next.open ? rerender(next, fx) : next;
       }
       case "$items": {
         if (e.part !== "sourceOption") return s;
-        const list = (
-          /** @type {unknown[]} */
-          e.items.map(toOption)
-        );
+        const list = e.items.map(toOption);
         const mark = markOf(list);
         let next = { ...s, options: list, marked: mark };
         if (mark !== s.marked) next = { ...next, picked: list.filter((x) => x.selected) };
         return next.open ? rerender(next, fx) : next;
       }
       case "$options": {
-        const n = (
-          /** @type {any} */
-          e.options
-        );
+        const n = e.options;
         return { ...s, disabled: !!n.disabled, readOnly: !!n.readOnly, invalid: !!n.invalid };
       }
       default:
@@ -316,79 +201,35 @@ export function createMultiSelect(init) {
   function props(s, part, key, send) {
     switch (part) {
       case "root":
-        return bundle({}, {
-          mousedown: (ev, info) => {
-            if (info.targetParts.some((p) => INNER.includes(p))) return;
-            if (inactive(s)) return;
-            ev.preventDefault();
-            send({ type: "root-down" });
-          },
-          focusout: (ev, info) => send({ type: "focusout", inside: info.relatedInside })
-        }, { "anchor-name": anchor });
+        return bundle({}, { mousedown: (ev, info) => {
+          if (info.targetParts.some((p) => INNER.includes(p))) return;
+          if (inactive(s)) return;
+          ev.preventDefault();
+          send({ type: "root-down" });
+        }, focusout: (ev, info) => send({ type: "focusout", inside: info.relatedInside }) }, { "anchor-name": anchor });
       case "input": {
         const v = view(s);
         const row = s.open && s.active >= 0 ? v.rows[s.active] : null;
-        return bundle({
-          role: "combobox",
-          autocomplete: "off",
-          "aria-controls": listId,
-          "aria-expanded": ariaBool(s.open),
-          "data-expanded": flag(s.open),
-          "aria-autocomplete": "list",
-          "aria-haspopup": "listbox",
-          "aria-activedescendant": row ? optionId(s, row) : null,
-          // 폼 이름은 숨은 값 칸들이 가진다. 자리 글자는 고른 것이 없을 때만
-          name: null,
-          placeholder: s.picked.length ? "" : s.placeholder,
-          value: s.inputValue,
-          "data-disabled": flag(s.disabled),
-          "data-invalid": flag(s.invalid)
-        }, {
-          input: (ev, info) => send({ type: "input", value: info.value }),
-          keydown: (ev) => {
-            if (inactive(s) || composing(ev)) return;
-            const k = ev.key;
-            const rows = v.rows;
-            const handled = k === "ArrowDown" || k === "ArrowUp" || k === "Enter" && s.open && s.active >= 0 || k === "Escape" && s.open || (k === "Home" || k === "End") && s.open && s.active >= 0 && rows.length > 0 || k === "Backspace" && s.inputValue === "" && s.picked.length > 0;
-            if (handled) ev.preventDefault();
-            if (k === "Escape" && s.open) ev.stopPropagation();
-            send({ type: "key", key: k, composing: composing(ev) });
-          },
-          click: () => send({ type: "input-click" })
-        });
+        return bundle({ role: "combobox", autocomplete: "off", "aria-controls": listId, "aria-expanded": ariaBool(s.open), "data-expanded": flag(s.open), "aria-autocomplete": "list", "aria-haspopup": "listbox", "aria-activedescendant": row ? optionId(s, row) : null, name: null, placeholder: s.picked.length ? "" : s.placeholder, value: s.inputValue, "data-disabled": flag(s.disabled), "data-invalid": flag(s.invalid) }, { input: (ev, info) => send({ type: "input", value: info.value }), keydown: (ev) => {
+          if (inactive(s) || composing(ev)) return;
+          const k = ev.key;
+          const rows = v.rows;
+          const handled = k === "ArrowDown" || k === "ArrowUp" || k === "Enter" && s.open && s.active >= 0 || k === "Escape" && s.open || (k === "Home" || k === "End") && s.open && s.active >= 0 && rows.length > 0 || k === "Backspace" && s.inputValue === "" && s.picked.length > 0;
+          if (handled) ev.preventDefault();
+          if (k === "Escape" && s.open) ev.stopPropagation();
+          send({ type: "key", key: k, composing: composing(ev) });
+        }, click: () => send({ type: "input-click" }) });
       }
       case "tagList":
         return bundle({ "data-cherrie-part": "tagList" }, {}, { display: "contents" });
       case "values":
         return bundle({ hidden: true, "data-cherrie-part": "values" });
       case "clear":
-        return bundle({
-          type: "button",
-          tabindex: "-1",
-          hidden: flag(!s.picked.length),
-          "aria-label": "모두 지우기",
-          "data-cherrie-part": "clear"
-        }, {
-          mousedown: (ev) => ev.preventDefault(),
-          click: () => send({ type: "clear-click" })
-        });
+        return bundle({ type: "button", tabindex: "-1", hidden: flag(!s.picked.length), "aria-label": "모두 지우기", "data-cherrie-part": "clear" }, { mousedown: (ev) => ev.preventDefault(), click: () => send({ type: "clear-click" }) });
       case "toggle":
-        return bundle({ type: "button", tabindex: "-1", "aria-label": "목록 열기", "data-cherrie-part": "toggle" }, {
-          mousedown: (ev) => ev.preventDefault(),
-          click: () => send({ type: "toggle-click" })
-        });
+        return bundle({ type: "button", tabindex: "-1", "aria-label": "목록 열기", "data-cherrie-part": "toggle" }, { mousedown: (ev) => ev.preventDefault(), click: () => send({ type: "toggle-click" }) });
       case "listbox":
-        return bundle({
-          id: listId,
-          role: "listbox",
-          "aria-multiselectable": "true",
-          popover: "manual",
-          hidden: false,
-          "data-open": flag(s.open),
-          "data-cherrie-part": "listbox"
-        }, {
-          mousedown: (ev) => ev.preventDefault()
-        }, { "position-anchor": anchor });
+        return bundle({ id: listId, role: "listbox", "aria-multiselectable": "true", popover: "manual", hidden: false, "data-open": flag(s.open), "data-cherrie-part": "listbox" }, { mousedown: (ev) => ev.preventDefault() }, { "position-anchor": anchor });
       case "live":
         return bundle({ role: "status", "aria-live": "polite", "data-cherrie-part": "live" }, {}, { ...VISUALLY_HIDDEN });
       default:
@@ -402,60 +243,15 @@ export function createMultiSelect(init) {
       return s.name ? s.picked.map((x, i) => ({ tag: "input", key: `v${i}`, attrs: { type: "hidden", name: s.name, value: String(x.value) } })) : [];
     }
     if (part === "tagList") {
-      const out = s.picked.map((x, i) => ({
-        tag: "span",
-        key: `t:${x.value}`,
-        attrs: { "data-cherrie-part": "tag", "data-extra": flag(i >= s.maxVisible) },
-        children: [
-          { tag: "span", key: "text", attrs: { "data-cherrie-part": "tag-text" }, children: [x.label] },
-          {
-            tag: "button",
-            key: "remove",
-            attrs: { type: "button", "aria-label": `${x.label} 지우기`, "data-cherrie-part": "tag-remove" },
-            on: { mousedown: (ev) => ev.preventDefault(), click: () => send({ type: "tag-remove", value: x.value }) },
-            children: [iconSlot("x", "bold")]
-          }
-        ]
-      }));
+      const out = s.picked.map((x, i) => ({ tag: "span", key: `t:${x.value}`, attrs: { "data-cherrie-part": "tag", "data-extra": flag(i >= s.maxVisible) }, children: [{ tag: "span", key: "text", attrs: { "data-cherrie-part": "tag-text" }, children: [x.label] }, { tag: "button", key: "remove", attrs: { type: "button", "aria-label": `${x.label} 지우기`, "data-cherrie-part": "tag-remove" }, on: { mousedown: (ev) => ev.preventDefault(), click: () => send({ type: "tag-remove", value: x.value }) }, children: [iconSlot("x", "bold")] }] }));
       const extra = s.picked.length - s.maxVisible;
-      out.push({
-        tag: "span",
-        key: "more",
-        attrs: { "data-cherrie-part": "more", hidden: flag(extra <= 0), "aria-label": extra > 0 ? `외 ${extra}개 더 선택됨` : null },
-        children: [extra > 0 ? `+${extra}` : ""]
-      });
+      out.push({ tag: "span", key: "more", attrs: { "data-cherrie-part": "more", hidden: flag(extra <= 0), "aria-label": extra > 0 ? `외 ${extra}개 더 선택됨` : null }, children: [extra > 0 ? `+${extra}` : ""] });
       return out;
     }
     if (part !== "listbox") return void 0;
     if (!s.open) return [];
     const v = view(s);
-    return listboxNodes({
-      listId,
-      items: v.items,
-      optionId: (opt) => optionId(s, opt),
-      optionKey: (opt) => `o${indexOf(s, opt)}`,
-      row: (opt) => v.rows.indexOf(opt),
-      selected: (opt) => isPicked(s, opt.value),
-      active: s.active,
-      query: v.q,
-      onPick: (row) => send({ type: "option-click", row }),
-      onHover: (row) => send({ type: "option-hover", row }),
-      empty: s.emptyText
-    });
+    return listboxNodes({ listId, items: v.items, optionId: (opt) => optionId(s, opt), optionKey: (opt) => `o${indexOf(s, opt)}`, row: (opt) => v.rows.indexOf(opt), selected: (opt) => isPicked(s, opt.value), active: s.active, query: v.q, onPick: (row) => send({ type: "option-click", row }), onHover: (row) => send({ type: "option-hover", row }), empty: s.emptyText });
   }
-  return createMachine({
-    controls: CONTROLS,
-    initial,
-    transition,
-    props,
-    children,
-    api: (send, get) => ({
-      setOptions: (list) => send({ type: "set-options", list }),
-      setValue: (values) => send({ type: "set-value", value: values }),
-      getValue: () => get().picked.map((x) => x.value),
-      open: () => send({ type: "open" }),
-      close: () => send({ type: "close" }),
-      clear: () => send({ type: "clear" })
-    })
-  });
+  return createMachine({ controls: CONTROLS, initial, transition, props, children, api: (send, get) => ({ setOptions: (list) => send({ type: "set-options", list }), setValue: (values) => send({ type: "set-value", value: values }), getValue: () => get().picked.map((x) => x.value), open: () => send({ type: "open" }), close: () => send({ type: "close" }), clear: () => send({ type: "clear" }) }) });
 }

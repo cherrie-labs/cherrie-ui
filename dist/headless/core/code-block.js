@@ -1,29 +1,10 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/code-block.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/code-block.js. 다시 만들기: node scripts/build_packages.mjs */
 import { createMachine, flag, bundle } from "./machine.js";
 import { overflowFlags, sameFlags, overflowAttrs, NO_OVERFLOW } from "./overflow.js";
 const RESTORE_MS = 1500;
 const CLIP_TIMEOUT = 1e3;
-const MSG = {
-  ok: "코드를 복사했습니다.",
-  fail: "복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요."
-};
-export const codeBlock = {
-  name: "code-block",
-  parts: {
-    root: { find: [{ self: true }] },
-    code: { find: [{ native: "pre" }], tag: "pre" },
-    copy: { find: [{ part: true }], tag: "button" },
-    "copy-label": { find: [{ part: true }], tag: "span" },
-    status: { find: [{ part: true }], tag: "span" },
-    expand: { find: [{ part: true }], tag: "button" },
-    "expand-label": { find: [{ part: true }], tag: "span" }
-  },
-  options: {
-    // 그리기가 펼칠 만큼 길다고 잰 표시
-    collapsible: { attr: "data-collapsible", present: true }
-  },
-  create: (init) => createCodeBlock(init)
-};
+const MSG = { ok: "코드를 복사했습니다.", fail: "복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요." };
+export const codeBlock = { name: "code-block", parts: { root: { find: [{ self: true }] }, code: { find: [{ native: "pre" }], tag: "pre" }, copy: { find: [{ part: true }], tag: "button" }, "copy-label": { find: [{ part: true }], tag: "span" }, status: { find: [{ part: true }], tag: "span" }, expand: { find: [{ part: true }], tag: "button" }, "expand-label": { find: [{ part: true }], tag: "span" } }, options: { collapsible: { attr: "data-collapsible", present: true } }, create: (init) => createCodeBlock(init) };
 function createCodeBlock(init) {
   const initial = { collapsible: !!init.options.collapsible, open: false, copied: false, label: "복사", status: "", over: NO_OVERFLOW };
   function restore(s, fx) {
@@ -37,10 +18,7 @@ function createCodeBlock(init) {
         fx.push({ type: "observe-overflow", id: "code", target: { $part: "code" }, then: "code-metrics", content: true, children: true });
         return s;
       case "code-metrics": {
-        const over = overflowFlags(
-          /** @type {any} */
-          e
-        );
+        const over = overflowFlags(e);
         return sameFlags(s.over, over) ? s : { ...s, over };
       }
       case "copy":
@@ -56,8 +34,7 @@ function createCodeBlock(init) {
       case "toggle":
         return { ...s, open: !s.open };
       case "$options": {
-        const collapsible = !!/** @type {any} */
-        e.options.collapsible;
+        const collapsible = !!e.options.collapsible;
         return collapsible === s.collapsible ? s : { ...s, collapsible };
       }
       default:
@@ -84,19 +61,9 @@ function createCodeBlock(init) {
     if (part === "expand-label") return [s.open ? "접기" : "펼치기"];
     return void 0;
   }
-  return createMachine({
-    initial,
-    transition,
-    props,
-    children,
-    onConnect: (send) => {
-      send({ type: "connect" });
-      return () => {
-      };
-    },
-    api: (send) => ({
-      copy: () => send({ type: "copy" }),
-      toggle: () => send({ type: "toggle" })
-    })
-  });
+  return createMachine({ initial, transition, props, children, onConnect: (send) => {
+    send({ type: "connect" });
+    return () => {
+    };
+  }, api: (send) => ({ copy: () => send({ type: "copy" }), toggle: () => send({ type: "toggle" }) }) });
 }

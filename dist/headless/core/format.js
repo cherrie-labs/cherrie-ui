@@ -1,12 +1,9 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/format.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/format.js. 다시 만들기: node scripts/build_packages.mjs */
 import { josa, particle } from "./text.js";
 export const DASH = "—";
 export function toDate(v) {
   if (v === null || v === void 0 || v === "") return null;
-  const d = v instanceof Date ? v : new Date(
-    /** @type {any} */
-    v
-  );
+  const d = v instanceof Date ? v : new Date(v);
   return isNaN(d.getTime()) ? null : d;
 }
 function num(n) {
@@ -16,13 +13,7 @@ function num(n) {
 }
 function dec(o) {
   const d = o && o.decimals;
-  return (
-    /** @type {number} */
-    d > 0 ? Math.min(20, Math.floor(
-      /** @type {number} */
-      d
-    )) : 0
-  );
+  return d > 0 ? Math.min(20, Math.floor(d)) : 0;
 }
 const LATIN_UNITS = [[1e12, "T"], [1e9, "B"], [1e6, "M"], [1e3, "K"]];
 const KOREAN_UNITS = [[1e16, "경"], [1e12, "조"], [1e8, "억"], [1e4, "만"]];
@@ -42,12 +33,9 @@ export function createFormat(opts = {}) {
   function parts(d) {
     const f = dtf("parts", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
     const out = {};
-    f.formatToParts(d).forEach(
-      /** @param {Intl.DateTimeFormatPart} p */
-      (p) => {
-        out[p.type] = p.value;
-      }
-    );
+    f.formatToParts(d).forEach((p) => {
+      out[p.type] = p.value;
+    });
     if (out.hour === "24") out.hour = "00";
     return out;
   }
@@ -129,14 +117,10 @@ export function createFormat(opts = {}) {
     for (let i = 0; i < units.length; i++) {
       let size = units[i][0];
       if (a < size) continue;
-      let v = Math.round(a / /** @type {number} */
-      size * Math.pow(10, d)) / Math.pow(10, d);
-      if (i > 0 && v * /** @type {number} */
-      size >= /** @type {number} */
-      units[i - 1][0]) {
+      let v = Math.round(a / size * Math.pow(10, d)) / Math.pow(10, d);
+      if (i > 0 && v * size >= units[i - 1][0]) {
         size = units[i - 1][0];
-        v = Math.round(a / /** @type {number} */
-        size * Math.pow(10, d)) / Math.pow(10, d);
+        v = Math.round(a / size * Math.pow(10, d)) / Math.pow(10, d);
         i -= 1;
       }
       let text = fmt.format(v);

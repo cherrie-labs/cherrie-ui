@@ -1,31 +1,11 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/chat.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/chat.js. 다시 만들기: node scripts/build_packages.mjs */
 import { createMachine, bundle, iconSlot, flag, VISUALLY_HIDDEN } from "./machine.js";
 const NEAR = 48;
 const RESTORE_MS = 1500;
-export const chat = {
-  name: "chat",
-  parts: {
-    root: { find: [{ self: true }], tag: "div" },
-    jump: { generate: { tag: "button", near: "root", where: "append" } },
-    retry: { find: [{ part: true }], tag: "button", many: true },
-    cite: { find: [{ attr: "data-cite" }], tag: "button", many: true, read: { cite: { attr: "data-cite" } } },
-    copy: { find: [{ attr: "data-chat-copy" }], tag: "button", many: true, read: { label: { attr: "aria-label" } } },
-    live: { generate: { tag: "span", near: "root", where: "after" } }
-  },
-  create: (init) => createChat(init)
-};
+export const chat = { name: "chat", parts: { root: { find: [{ self: true }], tag: "div" }, jump: { generate: { tag: "button", near: "root", where: "append" } }, retry: { find: [{ part: true }], tag: "button", many: true }, cite: { find: [{ attr: "data-cite" }], tag: "button", many: true, read: { cite: { attr: "data-cite" } } }, copy: { find: [{ attr: "data-chat-copy" }], tag: "button", many: true, read: { label: { attr: "aria-label" } } }, live: { generate: { tag: "span", near: "root", where: "after" } } }, create: (init) => createChat(init) };
 const ofItems = (list) => (list || []).map((i) => ({ key: i.key, cite: i.cite == null ? null : String(i.cite), label: i.label == null ? "" : String(i.label) }));
 function createChat(init) {
-  const initial = {
-    pinned: true,
-    jump: false,
-    cites: ofItems(init.items.cite),
-    copies: ofItems(init.items.copy),
-    copied: (
-      /** @type {Record<string, boolean>} */
-      {}
-    )
-  };
+  const initial = { pinned: true, jump: false, cites: ofItems(init.items.cite), copies: ofItems(init.items.copy), copied: {} };
   function transition(s, e, fx) {
     switch (e.type) {
       case "connect":
@@ -33,10 +13,7 @@ function createChat(init) {
         fx.push({ type: "scroll-end", target: { $part: "root" } });
         return s;
       case "metrics": {
-        const m = (
-          /** @type {any} */
-          e
-        );
+        const m = e;
         const atBottom = m.scrollHeight - m.scrollTop - m.clientHeight < NEAR;
         if (m.reason === "content") {
           if (s.pinned) {
@@ -59,10 +36,7 @@ function createChat(init) {
         fx.push({ type: "emit", target: { $part: "root" }, name: "cherrie-chat:retry", detail: { message: { $part: "retry", key: e.key, closest: "message" } } });
         return s;
       case "cite": {
-        const it = s.cites.find(
-          /** @param {ChatItem} x */
-          (x) => x.key === e.key
-        );
+        const it = s.cites.find((x) => x.key === e.key);
         fx.push({ type: "emit", target: { $part: "root" }, name: "cherrie-chat:cite", detail: { cite: it ? it.cite : null, message: { $part: "cite", key: e.key, closest: "message" } } });
         return s;
       }
@@ -75,16 +49,10 @@ function createChat(init) {
       case "copied":
         fx.push({ type: "cancel-timer", id: `restore-${e.key}` });
         fx.push({ type: "timer", id: `restore-${e.key}`, ms: RESTORE_MS, then: { type: "restore", key: e.key } });
-        return { ...s, copied: { ...s.copied, [
-          /** @type {string} */
-          e.key
-        ]: true } };
+        return { ...s, copied: { ...s.copied, [e.key]: true } };
       case "restore": {
         const copied = { ...s.copied };
-        delete copied[
-          /** @type {string} */
-          e.key
-        ];
+        delete copied[e.key];
         return { ...s, copied };
       }
       case "$items":
@@ -104,14 +72,8 @@ function createChat(init) {
       case "cite":
         return bundle({}, { click: () => send({ type: "cite", key }) });
       case "copy": {
-        const it = s.copies.find(
-          /** @param {ChatItem} x */
-          (x) => x.key === key
-        );
-        return bundle({ "aria-label": it && it.label || null, "data-copied": flag(!!s.copied[
-          /** @type {string} */
-          key
-        ]) }, { click: () => send({ type: "copy", key }) });
+        const it = s.copies.find((x) => x.key === key);
+        return bundle({ "aria-label": it && it.label || null, "data-copied": flag(!!s.copied[key]) }, { click: () => send({ type: "copy", key }) });
       }
       case "live":
         return s.copies.length ? bundle({ role: "status" }, {}, { ...VISUALLY_HIDDEN }) : null;
@@ -125,19 +87,9 @@ function createChat(init) {
     if (part === "copy" && key !== void 0) return [iconSlot(s.copied[key] ? "check" : "copy")];
     return void 0;
   }
-  return createMachine({
-    initial,
-    transition,
-    props,
-    children,
-    onConnect: (send) => {
-      send({ type: "connect" });
-      return () => {
-      };
-    },
-    api: (send) => ({
-      /** 끝으로 넘긴다(옛 Cherrie.chat.scrollToEnd). smooth=false 면 바로 */
-      scrollToEnd: (smooth) => send({ type: "scroll-to-end", smooth })
-    })
-  });
+  return createMachine({ initial, transition, props, children, onConnect: (send) => {
+    send({ type: "connect" });
+    return () => {
+    };
+  }, api: (send) => ({ scrollToEnd: (smooth) => send({ type: "scroll-to-end", smooth }) }) });
 }

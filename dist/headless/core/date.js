@@ -1,4 +1,4 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/date.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/date.js. 다시 만들기: node scripts/build_packages.mjs */
 export function pad(n, w) {
   let s = String(n);
   while (s.length < (w || 2)) s = `0${s}`;
@@ -22,10 +22,7 @@ export function parseISO(s) {
 }
 export function toDateValue(v) {
   if (v == null || v === "") return null;
-  const d = v instanceof Date ? new Date(v.getTime()) : new Date(
-    /** @type {any} */
-    v
-  );
+  const d = v instanceof Date ? new Date(v.getTime()) : new Date(v);
   return Number.isNaN(d.getTime()) ? null : d;
 }
 export function today(o = {}) {
@@ -83,24 +80,15 @@ function weekdayNames() {
 }
 export function weekdayShort(i) {
   weekdayNames();
-  return (
-    /** @type {string[]} */
-    WEEKDAY_SHORT[i]
-  );
+  return WEEKDAY_SHORT[i];
 }
 export function weekdayLong(i) {
   weekdayNames();
-  return (
-    /** @type {string[]} */
-    WEEKDAY_LONG[i]
-  );
+  return WEEKDAY_LONG[i];
 }
 export function fullName(d) {
   weekdayNames();
-  return (
-    /** @type {Intl.DateTimeFormat} */
-    FULL_FMT.format(d)
-  );
+  return FULL_FMT.format(d);
 }
 export function format(d, kind) {
   if (kind === "long") return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${weekdayShort(d.getDay())})`;

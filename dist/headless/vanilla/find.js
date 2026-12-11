@@ -1,4 +1,4 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/vanilla/find.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/vanilla/find.js. 다시 만들기: node scripts/build_packages.mjs */
 import { isChanged } from "../dom/baseline.js";
 const PART_ATTR = "data-cherrie-part";
 const esc = (s) => typeof CSS !== "undefined" && CSS.escape ? CSS.escape(s) : String(s).replace(/"/g, '\\"');
@@ -37,10 +37,7 @@ export function findPart(root, name, spec, scope, claimedByInner, partEls) {
     else if ("attr" in f && f.anywhere) {
       hits = [...root.ownerDocument.querySelectorAll(`[${f.attr}]`)];
       if (f.owner) {
-        const owner = (
-          /** @type {string} */
-          f.owner
-        );
+        const owner = f.owner;
         const roots = [...root.ownerDocument.querySelectorAll(`[data-cherrie="${esc(root.getAttribute("data-cherrie") || "")}"]`)];
         const outside = roots.find((r) => !modalBox(r)) || roots[0] || null;
         hits = hits.filter((el) => {
@@ -60,10 +57,7 @@ export function findPart(root, name, spec, scope, claimedByInner, partEls) {
         const all = (src.getAttribute(f.idref) || "").trim().split(/\s+/).filter(Boolean).map((v) => f.idref === "href" ? v.charAt(0) === "#" ? safeDecode(v.slice(1)) : "" : v).filter(Boolean);
         return f.from ? all : all.slice(0, 1);
       });
-      hits = ids.map((id) => root.ownerDocument.getElementById(id)).filter(
-        /** @returns {el is HTMLElement} */
-        (el) => !!el && !hits.includes(el)
-      );
+      hits = ids.map((id) => root.ownerDocument.getElementById(id)).filter((el) => !!el && !hits.includes(el));
       hits = hits.filter((el, i) => hits.indexOf(el) === i);
       scoped = false;
     } else if ("sibling" in f) {
@@ -72,8 +66,7 @@ export function findPart(root, name, spec, scope, claimedByInner, partEls) {
       hits = prev && !skip ? [prev] : [];
       scoped = false;
     } else if ("labels" in f) {
-      hits = box && "labels" in box && box.labels ? [.../** @type {any} */
-      box.labels] : [];
+      hits = box && "labels" in box && box.labels ? [...box.labels] : [];
     } else if ("closest" in f) {
       const el = root.closest(f.closest);
       hits = el ? [el] : [];
@@ -120,11 +113,7 @@ export function readValue(rs, el, partEl, mode = "default") {
   let v;
   if (rs.text) v = (node.textContent || "").trim();
   else if (rs.elements) v = [...node.children].filter((c) => c.localName !== "wbr").length;
-  else if (rs.prop) v = rs.prop.split(".").reduce(
-    (o, k) => o == null ? o : o[k],
-    /** @type {any} */
-    node
-  );
+  else if (rs.prop) v = rs.prop.split(".").reduce((o, k) => o == null ? o : o[k], node);
   else if (rs.attr) {
     if (rs.present) v = node.hasAttribute(rs.attr);
     else if (rs.equals !== void 0) v = node.getAttribute(rs.attr) === rs.equals;
@@ -164,10 +153,6 @@ export function interactiveBetween(target, el) {
 }
 export function labelOf(root) {
   const ids = (root.getAttribute("aria-labelledby") || "").trim().split(/\s+/).filter(Boolean);
-  const text = ids.map((id) => root.ownerDocument.getElementById(id)).filter(Boolean).map((el) => (
-    /** @type {string} */
-    /** @type {Element} */
-    el.textContent.trim()
-  )).join(" ");
+  const text = ids.map((id) => root.ownerDocument.getElementById(id)).filter(Boolean).map((el) => el.textContent.trim()).join(" ");
   return text || root.getAttribute("aria-label") || "";
 }

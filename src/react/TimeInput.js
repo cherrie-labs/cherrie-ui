@@ -91,9 +91,11 @@ export const TimeInput = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(name, inputName, value, inputValue, step, min, max, hour12, required, disabled, readOnly, described, label, now)·제어 값(value)·on<사건> 을 prop 으로 받는다
  * @param {import("./types.js").ProviderProps<Api> & { name?: string; inputName?: string; inputValue?: string; step?: string; min?: string; max?: string; hour12?: string; required?: boolean; disabled?: boolean; readOnly?: boolean; described?: string; label?: string; now?: string; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string) => void }} props
  * @returns {React.ReactElement}
- */ function TimeInput(props) {
+ */ function Provider(props) {
   return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
 }, {
+  // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
+  displayName: "TimeInput",
   Root: TimeInputRoot,
   Label: TimeInputLabel,
   InputGroup: TimeInputInputGroup,

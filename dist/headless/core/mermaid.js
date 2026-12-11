@@ -1,34 +1,11 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/mermaid.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/mermaid.js. 다시 만들기: node scripts/build_packages.mjs */
 import { createMachine, bundle, iconSlot } from "./machine.js";
 const MIN = 0.25, MAX = 3, STEP = 0.25;
 const RESTORE_MS = 1500;
 const MSG = { ok: "원문을 복사했습니다.", fail: "복사하지 못했습니다. 선택된 원문을 직접 복사해 주세요." };
-export const mermaid = {
-  name: "mermaid",
-  parts: {
-    root: { find: [{ self: true }], tag: "figure" },
-    tablist: { find: [{ part: true }], tag: "div" },
-    tab: { find: [{ part: true }], tag: "button", many: true, read: { view: { attr: "data-mermaid-view" } } },
-    "zoom-out": { find: [{ part: true }], tag: "button" },
-    "zoom-in": { find: [{ part: true }], tag: "button" },
-    fit: { find: [{ part: true }], tag: "button" },
-    "zoom-label": { find: [{ part: true }], tag: "span" },
-    viewport: { find: [{ part: true }], tag: "div" },
-    source: { find: [{ part: true }], tag: "pre" },
-    copy: { find: [{ part: true }], tag: "button" },
-    status: { find: [{ part: true }], tag: "span" }
-  },
-  options: {
-    view: { attr: "data-view", default: "diagram" },
-    zoom: { attr: "data-zoom", default: "1" }
-  },
-  create: (init) => createMermaid(init)
-};
+export const mermaid = { name: "mermaid", parts: { root: { find: [{ self: true }], tag: "figure" }, tablist: { find: [{ part: true }], tag: "div" }, tab: { find: [{ part: true }], tag: "button", many: true, read: { view: { attr: "data-mermaid-view" } } }, "zoom-out": { find: [{ part: true }], tag: "button" }, "zoom-in": { find: [{ part: true }], tag: "button" }, fit: { find: [{ part: true }], tag: "button" }, "zoom-label": { find: [{ part: true }], tag: "span" }, viewport: { find: [{ part: true }], tag: "div" }, source: { find: [{ part: true }], tag: "pre" }, copy: { find: [{ part: true }], tag: "button" }, status: { find: [{ part: true }], tag: "span" } }, options: { view: { attr: "data-view", default: "diagram" }, zoom: { attr: "data-zoom", default: "1" } }, create: (init) => createMermaid(init) };
 function createMermaid(init) {
-  const o = (
-    /** @type {any} */
-    init.options
-  );
+  const o = init.options;
   const viewOf = (v) => v === "source" ? "source" : "diagram";
   const zoomOf = (v) => {
     const n = Number(v);
@@ -39,10 +16,7 @@ function createMermaid(init) {
   const root = { $part: "root" };
   function show(s, view, fx, focus) {
     if (focus) {
-      const t = s.tabs.find(
-        /** @param {MermaidTab} x */
-        (x) => x.view === view
-      );
+      const t = s.tabs.find((x) => x.view === view);
       if (t) fx.push({ type: "focus", target: { $part: "tab", key: t.key } });
     }
     if (view === s.view) return s;
@@ -58,10 +32,7 @@ function createMermaid(init) {
   function transition(s, e, fx) {
     switch (e.type) {
       case "tab": {
-        const t = s.tabs.find(
-          /** @param {MermaidTab} x */
-          (x) => x.key === e.key
-        );
+        const t = s.tabs.find((x) => x.key === e.key);
         return t ? show(s, t.view, fx, false) : s;
       }
       case "tab-key":
@@ -88,10 +59,7 @@ function createMermaid(init) {
       case "$items":
         return e.part === "tab" ? { ...s, tabs: tabs(e.items) } : s;
       case "$options": {
-        const opt = (
-          /** @type {any} */
-          e.options
-        );
+        const opt = e.options;
         const zoom = zoomOf(opt.zoom), view = viewOf(opt.view);
         return zoom === s.zoom && view === s.view ? s : { ...s, zoom, view };
       }
@@ -104,21 +72,13 @@ function createMermaid(init) {
       case "root":
         return bundle({ "data-view": s.view, "data-zoom": String(s.zoom) });
       case "tablist":
-        return bundle({}, {
-          keydown: (ev) => {
-            if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(
-              /** @type {string} */
-              ev.key
-            )) return;
-            ev.preventDefault();
-            send({ type: "tab-key", key: ev.key });
-          }
-        });
+        return bundle({}, { keydown: (ev) => {
+          if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(ev.key)) return;
+          ev.preventDefault();
+          send({ type: "tab-key", key: ev.key });
+        } });
       case "tab": {
-        const t = s.tabs.find(
-          /** @param {MermaidTab} x */
-          (x) => x.key === key
-        );
+        const t = s.tabs.find((x) => x.key === key);
         const on = !!t && t.view === s.view;
         return bundle({ "aria-selected": on ? "true" : "false", tabIndex: on ? 0 : -1 }, { click: () => send({ type: "tab", key }) });
       }
@@ -129,13 +89,11 @@ function createMermaid(init) {
       case "fit":
         return bundle({}, { click: () => send({ type: "fit" }) });
       case "viewport":
-        return bundle({}, {
-          keydown: (ev) => {
-            if (ev.key === "+" || ev.key === "=") send({ type: "zoom", by: STEP });
-            else if (ev.key === "-") send({ type: "zoom", by: -STEP });
-            else if (ev.key === "0") send({ type: "fit" });
-          }
-        });
+        return bundle({}, { keydown: (ev) => {
+          if (ev.key === "+" || ev.key === "=") send({ type: "zoom", by: STEP });
+          else if (ev.key === "-") send({ type: "zoom", by: -STEP });
+          else if (ev.key === "0") send({ type: "fit" });
+        } });
       case "copy":
         return bundle({}, { click: () => send({ type: "copy" }) });
       default:

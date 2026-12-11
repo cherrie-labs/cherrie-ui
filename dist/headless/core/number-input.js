@@ -1,4 +1,4 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/number-input.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/number-input.js. 다시 만들기: node scripts/build_packages.mjs */
 import { createMachine, flag, ref, bundle, iconSlot, idFor, composing } from "./machine.js";
 import { errorProps, errorChildren, describedBy, invalidAttrs, ERROR_OWNER } from "./field-error.js";
 const num = (v, d) => {
@@ -26,49 +26,8 @@ function parse(str) {
   const n = Number(s);
   return Number.isFinite(n) ? n : null;
 }
-const CONTROLS = {
-  value: {
-    type: "number",
-    // 빈칸은 null 이다
-    nullable: true,
-    get: (s) => s.typed ? s.base : s.value,
-    set: (v) => ({ type: "set-value", value: v }),
-    normalize: (v) => v == null || v === "" ? null : num(v, null)
-  }
-};
-export const numberInput = {
-  name: "number-input",
-  parts: {
-    root: { find: [{ self: true }], tag: "div" },
-    input: { find: [{ role: ["spinbutton"] }, { native: "input:not([type=hidden])" }], tag: "input" },
-    minus: { generate: { tag: "button", near: "input", where: "before" } },
-    unit: { generate: { tag: "span", near: "root", where: "append" } },
-    plus: { generate: { tag: "button", near: "root", where: "append" } },
-    hidden: { find: [{ native: "input[type=hidden]" }], generate: { tag: "input", near: "root", where: "append" } },
-    // 오류 문장은 필드 묶음(뿌리의 부모)의 맨 끝, 도움말 아래. 옛 Cherrie.fieldError.place 와 같다
-    error: { generate: { tag: "div", near: "root", up: 1, where: "append", fallback: [{ near: "root", where: "after" }] } }
-  },
-  options: {
-    min: { attr: "data-min" },
-    max: { attr: "data-max" },
-    step: { attr: "data-step" },
-    pageStep: { attr: "data-page-step" },
-    unit: { attr: "data-unit" },
-    format: { attr: "data-format" },
-    decimals: { attr: "data-decimals" },
-    name: { attr: "data-name" },
-    inputName: { part: "input", attr: "name" },
-    minusLabel: { attr: "data-minus-label" },
-    plusLabel: { attr: "data-plus-label" },
-    rangeError: { attr: "data-range-error" },
-    inputValue: { part: "input", prop: "value" },
-    disabled: { part: "input", prop: "disabled" },
-    readOnly: { part: "input", prop: "readOnly" },
-    described: { part: "input", attr: "aria-describedby" }
-  },
-  controls: CONTROLS,
-  create: (init) => createNumberInput(init)
-};
+const CONTROLS = { value: { type: "number", nullable: true, get: (s) => s.typed ? s.base : s.value, set: (v) => ({ type: "set-value", value: v }), normalize: (v) => v == null || v === "" ? null : num(v, null) } };
+export const numberInput = { name: "number-input", parts: { root: { find: [{ self: true }], tag: "div" }, input: { find: [{ role: ["spinbutton"] }, { native: "input:not([type=hidden])" }], tag: "input" }, minus: { generate: { tag: "button", near: "input", where: "before" } }, unit: { generate: { tag: "span", near: "root", where: "append" } }, plus: { generate: { tag: "button", near: "root", where: "append" } }, hidden: { find: [{ native: "input[type=hidden]" }], generate: { tag: "input", near: "root", where: "append" } }, error: { generate: { tag: "div", near: "root", up: 1, where: "append", fallback: [{ near: "root", where: "after" }] } } }, options: { min: { attr: "data-min" }, max: { attr: "data-max" }, step: { attr: "data-step" }, pageStep: { attr: "data-page-step" }, unit: { attr: "data-unit" }, format: { attr: "data-format" }, decimals: { attr: "data-decimals" }, name: { attr: "data-name" }, inputName: { part: "input", attr: "name" }, minusLabel: { attr: "data-minus-label" }, plusLabel: { attr: "data-plus-label" }, rangeError: { attr: "data-range-error" }, inputValue: { part: "input", prop: "value" }, disabled: { part: "input", prop: "disabled" }, readOnly: { part: "input", prop: "readOnly" }, described: { part: "input", attr: "aria-describedby" } }, controls: CONTROLS, create: (init) => createNumberInput(init) };
 export function createNumberInput(init) {
   const o = init.options;
   const min = num(o.min, null);
@@ -89,25 +48,11 @@ export function createNumberInput(init) {
     if (o.rangeError) return String(o.rangeError);
     if (min != null && max != null) return `${fmt(min) + unit} 이상 ${fmt(max)}${unit} 이하로 입력해 주세요.`;
     if (min != null) return `${fmt(min) + unit} 이상으로 입력해 주세요.`;
-    return `${fmt(
-      /** @type {number} */
-      max
-    ) + unit} 이하로 입력해 주세요.`;
+    return `${fmt(max) + unit} 이하로 입력해 주세요.`;
   };
   const p0 = parse(String(o.inputValue ?? ""));
   const v0 = p0 == null ? null : round(p0);
-  const initial = {
-    disabled: !!o.disabled,
-    readOnly: !!o.readOnly,
-    described: String(o.described || ""),
-    value: v0,
-    text: shown(v0, false),
-    focused: false,
-    typed: false,
-    base: v0,
-    error: outOfRange(v0),
-    errorMade: outOfRange(v0)
-  };
+  const initial = { disabled: !!o.disabled, readOnly: !!o.readOnly, described: String(o.described || ""), value: v0, text: shown(v0, false), focused: false, typed: false, base: v0, error: outOfRange(v0), errorMade: outOfRange(v0) };
   const inactive = (s) => s.disabled || s.readOnly;
   function emit(fx, value) {
     fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value, valid: !outOfRange(value) } });
@@ -173,32 +118,14 @@ export function createNumberInput(init) {
         return commit({ ...s, focused: false }, true, fx);
       case "hold-start":
         if (inactive(s)) return s;
-        return hold(
-          s,
-          /** @type {number} */
-          e.dir,
-          fx,
-          true
-        );
+        return hold(s, e.dir, fx, true);
       case "hold-tick":
-        return inactive(s) ? s : hold(
-          s,
-          /** @type {number} */
-          e.dir,
-          fx,
-          false
-        );
+        return inactive(s) ? s : hold(s, e.dir, fx, false);
       case "hold-stop":
         fx.push({ type: "cancel-timer", id: "hold" });
         return s;
       case "step":
-        return stepBy(
-          s,
-          /** @type {number} */
-          e.dir,
-          1,
-          fx
-        );
+        return stepBy(s, e.dir, 1, fx);
       case "set-value": {
         const value = e.value == null || e.value === "" ? null : round(Number(e.value));
         const v = Number.isFinite(value) ? value : null;
@@ -208,10 +135,7 @@ export function createNumberInput(init) {
         fx.push({ type: "validity", target: ref("input"), message: s.error ? rangeText() : "" });
         return s;
       case "$options": {
-        const n = (
-          /** @type {any} */
-          e.options
-        );
+        const n = e.options;
         const next = { ...s, disabled: !!n.disabled, readOnly: !!n.readOnly, described: String(n.described || "") };
         if (inactive(next)) fx.push({ type: "cancel-timer", id: "hold" });
         return next;
@@ -230,54 +154,25 @@ export function createNumberInput(init) {
       case "root":
         return bundle({ ...ERROR_OWNER, "data-has-unit": flag(!!unit) });
       case "input":
-        return bundle({
-          role: "spinbutton",
-          inputmode: "decimal",
-          autocomplete: "off",
-          spellcheck: "false",
-          "aria-valuemin": min == null ? null : String(min),
-          "aria-valuemax": max == null ? null : String(max),
-          "aria-valuenow": s.value == null ? null : String(s.value),
-          "aria-valuetext": s.value == null ? null : fmt(s.value) + unit,
-          // 폼 이름은 숨은 값 칸이 가진다
-          name: null,
-          value: s.text,
-          ...invalidAttrs(s.error),
-          "aria-describedby": describedBy(s.described, errId, s.error),
-          "data-disabled": flag(s.disabled)
-        }, {
-          // 한글 조합 중에는 거르지 않는다(조합이 깨진다). 조합이 끝나면 compositionend 에서 거른다.
-          // 거른 글자가 상태와 같아도 칸 글자는 연결 층이 사건 뒤에 상태로 맞춘다(dom/settle.js)
-          input: (ev, info) => {
-            if (!composing(ev)) send({ type: "input", value: info.value });
-          },
-          compositionend: (ev, info) => send({ type: "input", value: info.value }),
-          keydown: (ev) => {
-            if (inactive(s) || composing(ev)) return;
-            const k = ev.key;
-            if (k === "ArrowUp" || k === "ArrowDown" || k === "PageUp" || k === "PageDown" || k === "Home" && min != null || k === "End" && max != null) ev.preventDefault();
-            send({ type: "key", key: k, shiftKey: !!ev.shiftKey });
-          },
-          focus: () => send({ type: "focus" }),
-          blur: () => send({ type: "blur" })
-        });
+        return bundle({ role: "spinbutton", inputmode: "decimal", autocomplete: "off", spellcheck: "false", "aria-valuemin": min == null ? null : String(min), "aria-valuemax": max == null ? null : String(max), "aria-valuenow": s.value == null ? null : String(s.value), "aria-valuetext": s.value == null ? null : fmt(s.value) + unit, name: null, value: s.text, ...invalidAttrs(s.error), "aria-describedby": describedBy(s.described, errId, s.error), "data-disabled": flag(s.disabled) }, { input: (ev, info) => {
+          if (!composing(ev)) send({ type: "input", value: info.value });
+        }, compositionend: (ev, info) => send({ type: "input", value: info.value }), keydown: (ev) => {
+          if (inactive(s) || composing(ev)) return;
+          const k = ev.key;
+          if (k === "ArrowUp" || k === "ArrowDown" || k === "PageUp" || k === "PageDown" || k === "Home" && min != null || k === "End" && max != null) ev.preventDefault();
+          send({ type: "key", key: k, shiftKey: !!ev.shiftKey });
+        }, focus: () => send({ type: "focus" }), blur: () => send({ type: "blur" }) });
       case "minus":
       case "plus": {
         const dir = part === "minus" ? -1 : 1;
         const stop = () => send({ type: "hold-stop" });
-        return bundle(btn(s, dir), {
-          pointerdown: (ev) => {
-            if ((ev.button ?? 0) !== 0 || inactive(s)) return;
-            ev.preventDefault();
-            send({ type: "hold-start", dir });
-          },
-          pointerup: stop,
-          pointercancel: stop,
-          pointerleave: stop,
-          click: (ev) => {
-            if (ev.detail === 0) send({ type: "step", dir });
-          }
-        });
+        return bundle(btn(s, dir), { pointerdown: (ev) => {
+          if ((ev.button ?? 0) !== 0 || inactive(s)) return;
+          ev.preventDefault();
+          send({ type: "hold-start", dir });
+        }, pointerup: stop, pointercancel: stop, pointerleave: stop, click: (ev) => {
+          if (ev.detail === 0) send({ type: "step", dir });
+        } });
       }
       case "unit":
         return unit ? bundle({ "aria-hidden": "true", "data-cherrie-part": "unit" }) : null;
@@ -296,35 +191,13 @@ export function createNumberInput(init) {
     if (part === "error") return errorChildren(s.error ? rangeText() : "");
     return void 0;
   }
-  const controls = {
-    value: {
-      ...CONTROLS.value,
-      // 승인된 값(base)으로 값·칸 글자·오류를 되돌린다. 알림(change)·validity 효과는 버린다
-      keep: (next, prev, fx) => {
-        const v = prev.typed ? prev.base : prev.value;
-        return [
-          { ...next, value: v, base: v, typed: false, text: shown(v, next.focused), error: prev.error, errorMade: prev.errorMade },
-          fx.filter((f) => !(f.type === "emit" || f.type === "validity"))
-        ];
-      }
-    }
-  };
-  return createMachine({
-    controls,
-    initial,
-    transition,
-    props,
-    children,
-    // 처음부터 범위 밖이면 그 문장을 입력 칸의 setCustomValidity 에도 건다(옛 스크립트와 같다)
-    onConnect: (send) => {
-      if (initial.error) send({ type: "sync-validity" });
-      return () => send({ type: "hold-stop" });
-    },
-    api: (send, get) => ({
-      getValue: () => get().value,
-      setValue: (v) => send({ type: "set-value", value: v }),
-      refresh: () => {
-      }
-    })
-  });
+  const controls = { value: { ...CONTROLS.value, keep: (next, prev, fx) => {
+    const v = prev.typed ? prev.base : prev.value;
+    return [{ ...next, value: v, base: v, typed: false, text: shown(v, next.focused), error: prev.error, errorMade: prev.errorMade }, fx.filter((f) => !(f.type === "emit" || f.type === "validity"))];
+  } } };
+  return createMachine({ controls, initial, transition, props, children, onConnect: (send) => {
+    if (initial.error) send({ type: "sync-validity" });
+    return () => send({ type: "hold-stop" });
+  }, api: (send, get) => ({ getValue: () => get().value, setValue: (v) => send({ type: "set-value", value: v }), refresh: () => {
+  } }) });
 }

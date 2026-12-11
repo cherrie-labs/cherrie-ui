@@ -1,4 +1,4 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/calendar.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/calendar.js. 다시 만들기: node scripts/build_packages.mjs */
 import { createMachine, ref, bundle, flag, iconSlot } from "./machine.js";
 import * as U from "./date.js";
 export const DAY_FOCUS = '[data-cherrie-part="day"][tabindex="0"]';
@@ -15,10 +15,7 @@ function cleanMarks(map) {
 }
 function parseMarks(raw) {
   if (!raw) return {};
-  if (typeof raw === "object") return (
-    /** @type {Record<string, any>} */
-    raw
-  );
+  if (typeof raw === "object") return raw;
   try {
     return JSON.parse(String(raw));
   } catch {
@@ -26,44 +23,7 @@ function parseMarks(raw) {
   }
 }
 export function calInit(o, uid) {
-  const c = (
-    /** @type {Cal} */
-    {
-      mode: o.mode === "range" ? "range" : "single",
-      weekStart: o.weekStart === 1 ? 1 : 0,
-      months: o.months === 2 ? 2 : 1,
-      min: o.min || "",
-      max: o.max || "",
-      weekends: !!o.weekends,
-      isDisabled: o.isDisabled || null,
-      marks: cleanMarks(parseMarks(o.marks)),
-      markLabel: o.markLabel || "",
-      month: /^\d{4}-\d{2}$/.test(o.month || "") ? o.month : "",
-      name: o.name || "",
-      nameStart: o.nameStart || "",
-      nameEnd: o.nameEnd || "",
-      today: o.today || U.toISO(U.firstToday()),
-      // 첫 그림의 오늘은 UTC 날짜(date.js firstToday)이고 오늘 표시(aria-current="date")는 붙은 뒤($mount)에 단다. 서버에서 그린 첫 화면과
-      // 브라우저의 첫 그림이 두 쪽 시간대의 「오늘」로 갈리지 않게 한다(수화 어긋남). 붙은 뒤 calLive 가 기기 시간대의 오늘로 바꾸고,
-      // 값·시작 달이 없고 Tab 이 닿는 날이 아직 처음 자리면 그 날을 그 오늘로 다시 잡는다(보는 달 규칙은 calRefocus). 오늘을 고정하려면 today 옵션(data-today)을 준다. 계약 변경(0.2 7단계 input)
-      live: false,
-      uid,
-      view: "days",
-      value: o.value || "",
-      start: o.start || "",
-      end: o.end || "",
-      hover: "",
-      focus: "",
-      vy: 0,
-      vm: 0,
-      py: 0,
-      ys: 0,
-      dir: null,
-      drawn: true,
-      ghost: null,
-      seq: 0
-    }
-  );
+  const c = { mode: o.mode === "range" ? "range" : "single", weekStart: o.weekStart === 1 ? 1 : 0, months: o.months === 2 ? 2 : 1, min: o.min || "", max: o.max || "", weekends: !!o.weekends, isDisabled: o.isDisabled || null, marks: cleanMarks(parseMarks(o.marks)), markLabel: o.markLabel || "", month: /^\d{4}-\d{2}$/.test(o.month || "") ? o.month : "", name: o.name || "", nameStart: o.nameStart || "", nameEnd: o.nameEnd || "", today: o.today || U.toISO(U.firstToday()), live: false, uid, view: "days", value: o.value || "", start: o.start || "", end: o.end || "", hover: "", focus: "", vy: 0, vm: 0, py: 0, ys: 0, dir: null, drawn: true, ghost: null, seq: 0 };
   return initFocus(c);
 }
 export function calLive(c, today) {
@@ -94,17 +54,11 @@ const withView = (c, d) => ({ ...c, vy: d.getFullYear(), vm: d.getMonth() });
 function clampFocus(c, d) {
   const iso = U.toISO(d);
   const x = U.clampISO(iso, c.min, c.max);
-  return x === iso ? d : (
-    /** @type {Date} */
-    U.parseISO(x)
-  );
+  return x === iso ? d : U.parseISO(x);
 }
 function initFocus(c) {
   const base = c.value || c.start || c.focus || (c.month ? `${c.month}-01` : c.today);
-  const raw = (
-    /** @type {Date} */
-    U.parseISO(base) || U.parseISO(c.today)
-  );
+  const raw = U.parseISO(base) || U.parseISO(c.today);
   let d = clampFocus(c, raw);
   let found = !calDisabled(c, U.toISO(d));
   for (let i = 0; i < 62 && !found; i++) {
@@ -142,10 +96,7 @@ export function calStep(c, e, fx, part) {
     case "choose": {
       const iso = e.iso;
       if (calDisabled(c, iso)) return { cal: c };
-      const d = (
-        /** @type {Date} */
-        U.parseISO(iso)
-      );
+      const d = U.parseISO(iso);
       let n = { ...c, focus: iso };
       if (isRange(n)) {
         if (!n.start || n.end) n = { ...n, start: iso, end: "", hover: "" };
@@ -224,35 +175,22 @@ export function calStep(c, e, fx, part) {
 }
 export function calReset(c) {
   const n = initFocus({ ...c, view: "days", hover: "" });
-  return withView(
-    n,
-    /** @type {Date} */
-    U.parseISO(n.focus)
-  );
+  return withView(n, U.parseISO(n.focus));
 }
 export function calSetValue(c, iso) {
-  let n = { ...c, value: iso || "", view: (
-    /** @type {"days"} */
-    "days"
-  ) };
+  let n = { ...c, value: iso || "", view: "days" };
   if (iso) n = { ...n, focus: iso };
   const d = U.parseISO(n.focus);
   return d && !inView(n, d) ? withView(n, d) : n;
 }
 export function calSetRange(c, s, e) {
-  let n = { ...c, start: s || "", end: e || "", hover: "", view: (
-    /** @type {"days"} */
-    "days"
-  ) };
+  let n = { ...c, start: s || "", end: e || "", hover: "", view: "days" };
   if (s) n = { ...n, focus: s };
   const d = U.parseISO(n.focus);
   return d && !inView(n, d) ? withView(n, d) : n;
 }
 export function calPatch(c, patch) {
-  const n = (
-    /** @type {Record<string, any>} */
-    { ...c }
-  );
+  const n = { ...c };
   Object.keys(patch || {}).forEach((k) => {
     const v = patch[k];
     if (k === "weekStart") n.weekStart = v === 1 || v === "1" ? 1 : 0;
@@ -265,14 +203,7 @@ export function calPatch(c, patch) {
     else if (["value", "start", "end"].includes(k)) n[k] = v || "";
   });
   const moved = n.today !== c.today || n.min !== c.min || n.max !== c.max;
-  return moved ? calRefocus(
-    c,
-    /** @type {Cal} */
-    n
-  ) : (
-    /** @type {Cal} */
-    n
-  );
+  return moved ? calRefocus(c, n) : n;
 }
 function markCount(v) {
   if (v && typeof v === "object") v = v.count;
@@ -283,24 +214,9 @@ function markCount(v) {
 function markText(c, iso) {
   const v = c.marks[iso], n = markCount(v);
   if (!n) return "";
-  if (v && typeof v === "object" && v.label) return String(v.label).replace(
-    "{n}",
-    /** @type {string} */
-    /** @type {unknown} */
-    n
-  );
-  if (v === true) return c.markLabel ? c.markLabel.replace(
-    "{n}",
-    /** @type {string} */
-    /** @type {unknown} */
-    1
-  ) : "표시 있음";
-  return (c.markLabel || "{n}건").replace(
-    "{n}",
-    /** @type {string} */
-    /** @type {unknown} */
-    n
-  );
+  if (v && typeof v === "object" && v.label) return String(v.label).replace("{n}", n);
+  if (v === true) return c.markLabel ? c.markLabel.replace("{n}", 1) : "표시 있음";
+  return (c.markLabel || "{n}건").replace("{n}", n);
 }
 function rangeKind(c, iso) {
   const s = c.start;
@@ -349,17 +265,7 @@ function headNodes(c, send, ghost) {
     }
     return { tag: "button", key: `title${i}`, attrs, on: { click: () => send({ type: "cal", act: "title", i }) }, children: [text] };
   };
-  return {
-    tag: "div",
-    key: "head",
-    attrs: { "data-cherrie-part": "head" },
-    children: [
-      { tag: "button", key: "prev", attrs: { type: "button", "data-cherrie-part": "prev", "aria-label": `이전 ${unit}`, disabled: flag(pm) }, on: { click: () => send({ type: "cal", act: "shift", n: -1 }) }, children: [iconSlot("caret-left")] },
-      title(0),
-      title(1),
-      { tag: "button", key: "next", attrs: { type: "button", "data-cherrie-part": "next", "aria-label": `다음 ${unit}`, disabled: flag(nm) }, on: { click: () => send({ type: "cal", act: "shift", n: 1 }) }, children: [iconSlot("caret-right")] }
-    ]
-  };
+  return { tag: "div", key: "head", attrs: { "data-cherrie-part": "head" }, children: [{ tag: "button", key: "prev", attrs: { type: "button", "data-cherrie-part": "prev", "aria-label": `이전 ${unit}`, disabled: flag(pm) }, on: { click: () => send({ type: "cal", act: "shift", n: -1 }) }, children: [iconSlot("caret-left")] }, title(0), title(1), { tag: "button", key: "next", attrs: { type: "button", "data-cherrie-part": "next", "aria-label": `다음 ${unit}`, disabled: flag(nm) }, on: { click: () => send({ type: "cal", act: "shift", n: 1 }) }, children: [iconSlot("caret-right")] }] };
 }
 function paneNodes(c, send, ghost) {
   if (c.view !== "days") return [pickerNode(c, send, ghost)];
@@ -401,97 +307,48 @@ function paneNodes(c, send, ghost) {
         const n = markCount(c.marks[x.iso]);
         const base = U.fullName(x.d);
         const iso = x.iso;
-        return {
-          tag: "td",
-          key: iso,
-          attrs: {
-            role: "gridcell",
-            "data-cherrie-part": "cell",
-            "data-date": iso,
-            "data-outside": flag(x.outside),
-            "aria-selected": sel ? "true" : "false",
-            "data-selected": flag(sel),
-            "data-range": kind || null,
-            "data-preview": flag(pv),
-            "data-mark": n ? String(Math.min(n, 3)) : null
-          },
-          children: [{
-            tag: "button",
-            key: "b",
-            attrs: {
-              type: "button",
-              "data-cherrie-part": "day",
-              "data-date": iso,
-              tabindex: !ghost && x === tab ? "0" : "-1",
-              "aria-label": n ? `${base}, ${markText(c, iso)}` : base,
-              "aria-disabled": x.dis ? "true" : null,
-              "data-disabled": flag(x.dis),
-              "aria-current": c.live && iso === c.today ? "date" : null,
-              "data-current": flag(c.live && iso === c.today)
-            },
-            on: ghost ? {} : {
-              click: () => send({ type: "cal", act: "choose", iso }),
-              keydown: (ev) => {
-                const d = x.d;
-                let to = null;
-                switch (ev.key) {
-                  case "ArrowLeft":
-                    to = U.addDays(d, -1);
-                    break;
-                  case "ArrowRight":
-                    to = U.addDays(d, 1);
-                    break;
-                  case "ArrowUp":
-                    to = U.addDays(d, -7);
-                    break;
-                  case "ArrowDown":
-                    to = U.addDays(d, 7);
-                    break;
-                  case "PageUp":
-                    to = U.addMonths(d, ev.shiftKey ? -12 : -1);
-                    break;
-                  case "PageDown":
-                    to = U.addMonths(d, ev.shiftKey ? 12 : 1);
-                    break;
-                  case "Home":
-                    to = U.startOfWeek(d, c.weekStart);
-                    break;
-                  case "End":
-                    to = U.endOfWeek(d, c.weekStart);
-                    break;
-                  default:
-                    return;
-                }
-                ev.preventDefault();
-                send({ type: "cal", act: "move", date: to });
-              },
-              focusin: () => send({ type: "cal", act: "focus-day", iso }),
-              pointerover: () => {
-                if (isRange(c) && c.start && !c.end) send({ type: "cal", act: "hover", iso });
-              }
-            },
-            children: [String(x.d.getDate())]
-          }]
-        };
+        return { tag: "td", key: iso, attrs: { role: "gridcell", "data-cherrie-part": "cell", "data-date": iso, "data-outside": flag(x.outside), "aria-selected": sel ? "true" : "false", "data-selected": flag(sel), "data-range": kind || null, "data-preview": flag(pv), "data-mark": n ? String(Math.min(n, 3)) : null }, children: [{ tag: "button", key: "b", attrs: { type: "button", "data-cherrie-part": "day", "data-date": iso, tabindex: !ghost && x === tab ? "0" : "-1", "aria-label": n ? `${base}, ${markText(c, iso)}` : base, "aria-disabled": x.dis ? "true" : null, "data-disabled": flag(x.dis), "aria-current": c.live && iso === c.today ? "date" : null, "data-current": flag(c.live && iso === c.today) }, on: ghost ? {} : { click: () => send({ type: "cal", act: "choose", iso }), keydown: (ev) => {
+          const d = x.d;
+          let to = null;
+          switch (ev.key) {
+            case "ArrowLeft":
+              to = U.addDays(d, -1);
+              break;
+            case "ArrowRight":
+              to = U.addDays(d, 1);
+              break;
+            case "ArrowUp":
+              to = U.addDays(d, -7);
+              break;
+            case "ArrowDown":
+              to = U.addDays(d, 7);
+              break;
+            case "PageUp":
+              to = U.addMonths(d, ev.shiftKey ? -12 : -1);
+              break;
+            case "PageDown":
+              to = U.addMonths(d, ev.shiftKey ? 12 : 1);
+              break;
+            case "Home":
+              to = U.startOfWeek(d, c.weekStart);
+              break;
+            case "End":
+              to = U.endOfWeek(d, c.weekStart);
+              break;
+            default:
+              return;
+          }
+          ev.preventDefault();
+          send({ type: "cal", act: "move", date: to });
+        }, focusin: () => send({ type: "cal", act: "focus-day", iso }), pointerover: () => {
+          if (isRange(c) && c.start && !c.end) send({ type: "cal", act: "hover", iso });
+        } }, children: [String(x.d.getDate())] }] };
       });
       body.push({ tag: "tr", key: `r${r}`, children: tds });
     }
     const gattrs = { role: "grid", "data-cherrie-part": "grid", "data-pane-month": pm };
     if (!ghost) gattrs["aria-labelledby"] = `${c.uid}-t${i}`;
-    out.push({
-      tag: "div",
-      key: `pane-${pm}`,
-      attrs: { "data-cherrie-part": "pane" },
-      children: [{
-        tag: "table",
-        key: "t",
-        attrs: gattrs,
-        children: [
-          { tag: "thead", key: "h", children: [{ tag: "tr", key: "r", children: head }] },
-          { tag: "tbody", key: "b", children: body }
-        ]
-      }]
-    });
+    out.push({ tag: "div", key: `pane-${pm}`, attrs: { "data-cherrie-part": "pane" }, children: [{ tag: "table", key: "t", attrs: gattrs, children: [{ tag: "thead", key: "h", children: [{ tag: "tr", key: "r", children: head }] }, { tag: "tbody", key: "b", children: body }] }] });
   });
   return out;
 }
@@ -506,98 +363,39 @@ function pickerNode(c, send, ghost) {
       const dis = c.max && ym > c.max.slice(0, 7) || c.min && ym < c.min.slice(0, 7);
       const on = c.py === c.vy && i === c.vm;
       sel = `[data-cherrie-part="pick"][data-month="${i}"]`;
-      attrs = {
-        type: "button",
-        "data-cherrie-part": "pick",
-        "data-month": String(i),
-        "aria-pressed": on ? "true" : "false",
-        "data-pressed": flag(on),
-        "aria-current": c.live && ym === c.today.slice(0, 7) ? "date" : null,
-        "data-current": flag(c.live && ym === c.today.slice(0, 7)),
-        "aria-disabled": dis ? "true" : null,
-        "data-disabled": flag(dis)
-      };
+      attrs = { type: "button", "data-cherrie-part": "pick", "data-month": String(i), "aria-pressed": on ? "true" : "false", "data-pressed": flag(on), "aria-current": c.live && ym === c.today.slice(0, 7) ? "date" : null, "data-current": flag(c.live && ym === c.today.slice(0, 7)), "aria-disabled": dis ? "true" : null, "data-disabled": flag(dis) };
       text = `${i + 1}월`;
       act = dis ? null : { type: "cal", act: "pick-month", m: i };
     } else {
       const y = c.ys + i;
       const dis = c.max && y > +c.max.slice(0, 4) || c.min && y < +c.min.slice(0, 4);
       sel = `[data-cherrie-part="pick"][data-year="${y}"]`;
-      attrs = {
-        type: "button",
-        "data-cherrie-part": "pick",
-        "data-year": String(y),
-        "aria-pressed": y === c.vy ? "true" : "false",
-        "data-pressed": flag(y === c.vy),
-        "aria-current": c.live && y === +c.today.slice(0, 4) ? "date" : null,
-        "data-current": flag(c.live && y === +c.today.slice(0, 4)),
-        "aria-disabled": dis ? "true" : null,
-        "data-disabled": flag(dis)
-      };
+      attrs = { type: "button", "data-cherrie-part": "pick", "data-year": String(y), "aria-pressed": y === c.vy ? "true" : "false", "data-pressed": flag(y === c.vy), "aria-current": c.live && y === +c.today.slice(0, 4) ? "date" : null, "data-current": flag(c.live && y === +c.today.slice(0, 4)), "aria-disabled": dis ? "true" : null, "data-disabled": flag(dis) };
       text = `${y}년`;
       act = dis ? null : { type: "cal", act: "pick-year", y };
     }
     picks.push({ attrs, text, act, sel });
   }
-  return {
-    tag: "div",
-    key: months ? "months" : "years",
-    attrs: { "data-cherrie-part": "picker", role: "group", "aria-label": months ? `${c.py}년의 월` : "연도" },
-    children: picks.map((p, i) => ({
-      tag: "button",
-      key: `p${i}`,
-      attrs: ghost ? { ...p.attrs, tabindex: "-1" } : p.attrs,
-      on: ghost ? {} : {
-        click: () => {
-          if (p.act) send(p.act);
-        },
-        keydown: (ev) => {
-          let step = (
-            /** @type {Record<string, number | undefined>} */
-            { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[
-              /** @type {string} */
-              ev.key
-            ]
-          );
-          if (ev.key === "Home") step = -i;
-          if (ev.key === "End") step = picks.length - 1 - i;
-          if (step == null) return;
-          ev.preventDefault();
-          const j = Math.max(0, Math.min(picks.length - 1, i + step));
-          send({ type: "cal", act: "pick-key", sel: picks[j].sel });
-        }
-      },
-      children: [p.text]
-    }))
-  };
+  return { tag: "div", key: months ? "months" : "years", attrs: { "data-cherrie-part": "picker", role: "group", "aria-label": months ? `${c.py}년의 월` : "연도" }, children: picks.map((p, i) => ({ tag: "button", key: `p${i}`, attrs: ghost ? { ...p.attrs, tabindex: "-1" } : p.attrs, on: ghost ? {} : { click: () => {
+    if (p.act) send(p.act);
+  }, keydown: (ev) => {
+    let step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[ev.key];
+    if (ev.key === "Home") step = -i;
+    if (ev.key === "End") step = picks.length - 1 - i;
+    if (step == null) return;
+    ev.preventDefault();
+    const j = Math.max(0, Math.min(picks.length - 1, i + step));
+    send({ type: "cal", act: "pick-key", sel: picks[j].sel });
+  } }, children: [p.text] })) };
 }
 export function calNodes(c, send) {
-  const body = [{
-    tag: "div",
-    key: "panes",
-    attrs: { "data-cherrie-part": "panes", "data-dir": c.dir || null },
-    children: paneNodes(c, send, false)
-  }];
+  const body = [{ tag: "div", key: "panes", attrs: { "data-cherrie-part": "panes", "data-dir": c.dir || null }, children: paneNodes(c, send, false) }];
   if (c.ghost) {
-    body.push({
-      tag: "div",
-      key: `ghost${c.ghost.n}`,
-      attrs: { "data-cherrie-part": "ghost", "aria-hidden": "true", "data-dir": c.ghost.dir, inert: true },
-      children: paneNodes(c.ghost.snap, send, true)
-    });
+    body.push({ tag: "div", key: `ghost${c.ghost.n}`, attrs: { "data-cherrie-part": "ghost", "aria-hidden": "true", "data-dir": c.ghost.dir, inert: true }, children: paneNodes(c.ghost.snap, send, true) });
   }
-  return [
-    headNodes(c, send, false),
-    {
-      tag: "div",
-      key: "body",
-      attrs: { "data-cherrie-part": "body" },
-      on: { pointerleave: () => {
-        if (isRange(c) && c.hover) send({ type: "cal", act: "hover", iso: "" });
-      } },
-      children: body
-    }
-  ];
+  return [headNodes(c, send, false), { tag: "div", key: "body", attrs: { "data-cherrie-part": "body" }, on: { pointerleave: () => {
+    if (isRange(c) && c.hover) send({ type: "cal", act: "hover", iso: "" });
+  } }, children: body }];
 }
 export const calAttrs = (c) => ({ "data-view": c.view, "data-months": String(c.months) });
 export function calKeydown(c, send) {
@@ -610,64 +408,12 @@ export function calKeydown(c, send) {
   };
 }
 const calValue = (c) => isRange(c) ? c.start || c.end ? `${c.start}/${c.end}` : "" : c.value;
-export const calendar = {
-  name: "calendar",
-  parts: { root: { find: [{ self: true }], tag: "div" } },
-  options: {
-    mode: { attr: "data-mode" },
-    weekStart: { attr: "data-week-start" },
-    months: { attr: "data-months" },
-    min: { attr: "data-min" },
-    max: { attr: "data-max" },
-    value: { attr: "data-value" },
-    start: { attr: "data-start" },
-    end: { attr: "data-end" },
-    name: { attr: "data-name" },
-    nameStart: { attr: "data-name-start" },
-    nameEnd: { attr: "data-name-end" },
-    weekends: { attr: "data-disable-weekends", present: true },
-    marks: { attr: "data-marks" },
-    markLabel: { attr: "data-mark-label" },
-    month: { attr: "data-month" },
-    // 오늘: 이 달력이나 조상의 data-today, 없으면 문서의 기준 시각(<html data-cherrie-now>), 그것도 없으면 기기 시계
-    today: { ancestor: "[data-today]", attr: "data-today" },
-    now: { ancestor: "[data-cherrie-now]", attr: "data-cherrie-now" }
-  },
-  controls: {
-    value: {
-      type: "string",
-      get: (s) => calValue(s.cal),
-      set: (v) => ({ type: "set", value: v }),
-      normalize: (v) => v == null ? "" : String(v)
-    }
-  },
-  create: (init) => createCalendar(init)
-};
+export const calendar = { name: "calendar", parts: { root: { find: [{ self: true }], tag: "div" } }, options: { mode: { attr: "data-mode" }, weekStart: { attr: "data-week-start" }, months: { attr: "data-months" }, min: { attr: "data-min" }, max: { attr: "data-max" }, value: { attr: "data-value" }, start: { attr: "data-start" }, end: { attr: "data-end" }, name: { attr: "data-name" }, nameStart: { attr: "data-name-start" }, nameEnd: { attr: "data-name-end" }, weekends: { attr: "data-disable-weekends", present: true }, marks: { attr: "data-marks" }, markLabel: { attr: "data-mark-label" }, month: { attr: "data-month" }, today: { ancestor: "[data-today]", attr: "data-today" }, now: { ancestor: "[data-cherrie-now]", attr: "data-cherrie-now" } }, controls: { value: { type: "string", get: (s) => calValue(s.cal), set: (v) => ({ type: "set", value: v }), normalize: (v) => v == null ? "" : String(v) } }, create: (init) => createCalendar(init) };
 const todayOf = (o) => U.toISO(U.today({ today: o.today, now: o.now }));
 const firstTodayOf = (o) => U.toISO(U.firstToday({ today: o.today, now: o.now }));
-const optsOf = (o) => ({
-  mode: o.mode,
-  weekStart: o.weekStart === "1" ? 1 : 0,
-  months: o.months === "2" ? 2 : 1,
-  min: o.min,
-  max: o.max,
-  value: o.value,
-  start: o.start,
-  end: o.end,
-  name: o.name,
-  nameStart: o.nameStart,
-  nameEnd: o.nameEnd,
-  weekends: !!o.weekends,
-  marks: o.marks,
-  markLabel: o.markLabel,
-  month: o.month,
-  today: firstTodayOf(o)
-});
+const optsOf = (o) => ({ mode: o.mode, weekStart: o.weekStart === "1" ? 1 : 0, months: o.months === "2" ? 2 : 1, min: o.min, max: o.max, value: o.value, start: o.start, end: o.end, name: o.name, nameStart: o.nameStart, nameEnd: o.nameEnd, weekends: !!o.weekends, marks: o.marks, markLabel: o.markLabel, month: o.month, today: firstTodayOf(o) });
 function createCalendar(init) {
-  const o = (
-    /** @type {Record<string, any>} */
-    init.options
-  );
+  const o = init.options;
   const uid = calUid(init);
   const initial = { cal: calInit(optsOf(o), uid), attrs: o };
   const P = "root";
@@ -697,48 +443,22 @@ function createCalendar(init) {
         return { ...s, cal: calSetValue(s.cal, U.parseISO(v) ? v : "") };
       }
       case "set-single":
-        return { ...s, cal: calSetValue(
-          s.cal,
-          /** @type {string} */
-          e.value
-        ) };
+        return { ...s, cal: calSetValue(s.cal, e.value) };
       case "set-range":
-        return { ...s, cal: calSetRange(
-          s.cal,
-          /** @type {string} */
-          e.start,
-          /** @type {string} */
-          e.end
-        ) };
+        return { ...s, cal: calSetRange(s.cal, e.start, e.end) };
       case "patch":
-        return { ...s, cal: calPatch(
-          s.cal,
-          /** @type {Record<string, any>} */
-          e.patch
-        ) };
+        return { ...s, cal: calPatch(s.cal, e.patch) };
       case "view":
-        return { ...s, cal: withView({ ...s.cal, view: "days" }, new Date(
-          /** @type {number} */
-          e.y,
-          /** @type {number} */
-          e.m - 1,
-          1
-        )) };
+        return { ...s, cal: withView({ ...s.cal, view: "days" }, new Date(e.y, e.m - 1, 1)) };
       case "reset":
         return { ...s, cal: calReset(s.cal) };
       case "focus": {
-        const d = (
-          /** @type {Date} */
-          U.parseISO(s.cal.focus) || U.parseISO(s.cal.today)
-        );
+        const d = U.parseISO(s.cal.focus) || U.parseISO(s.cal.today);
         focusDay(fx, P);
         return inView(s.cal, d) ? s : { ...s, cal: withView(s.cal, d) };
       }
       case "$options": {
-        const n = (
-          /** @type {Record<string, any>} */
-          e.options
-        );
+        const n = e.options;
         const was = s.attrs;
         const patch = {};
         Object.keys(n).forEach((k) => {
@@ -773,24 +493,5 @@ function createCalendar(init) {
     else kids.push(...hidden("h", c.name, c.value));
     return kids;
   }
-  return createMachine({
-    controls: calendar.controls,
-    mount: true,
-    initial,
-    transition,
-    props,
-    children,
-    api: (send, get) => ({
-      getValue: () => get().cal.value,
-      getRange: () => ({ start: get().cal.start, end: get().cal.end }),
-      setValue: (iso) => send({ type: "set-single", value: iso || "" }),
-      setRange: (a, b) => send({ type: "set-range", start: a || "", end: b || "" }),
-      setMarks: (map, opts) => send({ type: "patch", patch: { marks: map || {}, ...opts && opts.label !== void 0 ? { markLabel: opts.label || "" } : {} } }),
-      mark: (map, opts) => send({ type: "patch", patch: { marks: map || {}, ...opts && opts.label !== void 0 ? { markLabel: opts.label || "" } : {} } }),
-      setView: (y, m) => send({ type: "view", y, m }),
-      setOptions: (patch) => send({ type: "patch", patch: patch || {} }),
-      reset: () => send({ type: "reset" }),
-      focus: () => send({ type: "focus" })
-    })
-  });
+  return createMachine({ controls: calendar.controls, mount: true, initial, transition, props, children, api: (send, get) => ({ getValue: () => get().cal.value, getRange: () => ({ start: get().cal.start, end: get().cal.end }), setValue: (iso) => send({ type: "set-single", value: iso || "" }), setRange: (a, b) => send({ type: "set-range", start: a || "", end: b || "" }), setMarks: (map, opts) => send({ type: "patch", patch: { marks: map || {}, ...opts && opts.label !== void 0 ? { markLabel: opts.label || "" } : {} } }), mark: (map, opts) => send({ type: "patch", patch: { marks: map || {}, ...opts && opts.label !== void 0 ? { markLabel: opts.label || "" } : {} } }), setView: (y, m) => send({ type: "view", y, m }), setOptions: (patch) => send({ type: "patch", patch: patch || {} }), reset: () => send({ type: "reset" }), focus: () => send({ type: "focus" }) }) });
 }

@@ -28,9 +28,11 @@ export const Pagination = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(total, page, count, size)·제어 값(page)·on<사건> 을 prop 으로 받는다
  * @param {import("./types.js").ProviderProps<Api> & { total?: number; count?: number; size?: number; page?: number | null; defaultPage?: number | null; onPageChange?: (page: number) => void }} props
  * @returns {React.ReactElement}
- */ function Pagination(props) {
+ */ function Provider(props) {
   return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
 }, {
+  // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
+  displayName: "Pagination",
   Root: PaginationRoot,
   useApi: /** @type {() => Api | null} */ (H.useApi),
   Headless: H

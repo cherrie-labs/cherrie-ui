@@ -1,4 +1,4 @@
-/* 생성물 — 고치지 않는다. 원천: src/design/describe.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/design/describe.js. 다시 만들기: node scripts/build_packages.mjs */
 import { iconInner, iconWeight } from "./icons.js";
 export function describeWith(lookup, { component, part, tag, attrs }, iconSource) {
   const out = {};
@@ -7,21 +7,12 @@ export function describeWith(lookup, { component, part, tag, attrs }, iconSource
   if (cls) out.className = cls;
   const vars = p && p.variants || {};
   Object.entries(vars).forEach(([prop, vmap]) => {
-    const v = (
-      /** @type {string | undefined} */
-      attrs[`data-${prop}`]
-    );
+    const v = attrs[`data-${prop}`];
     if (v !== void 0 && vmap[v]) out.className = [out.className, vmap[v]].filter(Boolean).join(" ");
   });
   if (tag === "svg" && attrs["data-icon"]) {
-    const name = (
-      /** @type {string} */
-      attrs["data-icon"]
-    );
-    const given = (
-      /** @type {string | undefined} */
-      attrs["data-weight"]
-    );
+    const name = attrs["data-icon"];
+    const given = attrs["data-weight"];
     const weight = iconWeight(name, given);
     let html = iconInner(name, weight);
     let w = weight;

@@ -1,4 +1,4 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/listbox.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/listbox.js. 다시 만들기: node scripts/build_packages.mjs */
 import { flag, ariaBool, iconSlot } from "./machine.js";
 import { splitHit } from "./text.js";
 export function navigate(key, current, count, o = {}) {
@@ -52,28 +52,8 @@ export function typeahead(buffer, ch, labels, current, fx, o = {}) {
   return { index: -1, buffer: typed };
 }
 export function toOption(raw) {
-  const r = (
-    /** @type {Record<string, unknown>} */
-    raw
-  );
-  return {
-    value: String(r.value ?? ""),
-    label: String(r.label ?? ""),
-    icon: (
-      /** @type {string} */
-      r.icon || ""
-    ),
-    meta: (
-      /** @type {string} */
-      r.meta || ""
-    ),
-    group: (
-      /** @type {string} */
-      r.group || ""
-    ),
-    disabled: !!r.disabled,
-    selected: !!r.selected
-  };
+  const r = raw;
+  return { value: String(r.value ?? ""), label: String(r.label ?? ""), icon: r.icon || "", meta: r.meta || "", group: r.group || "", disabled: !!r.disabled, selected: !!r.selected };
 }
 export function hitNodes(label, q, tag = "b") {
   return splitHit(label, q || "").filter((p) => p.text).map((p, i) => p.hit ? { tag, key: `hit${i}`, attrs: { "data-cherrie-part": "hit" }, children: [p.text] } : p.text);
@@ -95,25 +75,7 @@ export function listboxNodes(d) {
     kids.push({ tag: "span", key: "label", attrs: { "data-cherrie-part": "option-label" }, children: hitNodes(opt.label, d.query, d.hitTag) });
     if (opt.meta) kids.push({ tag: "span", key: "meta", attrs: { "data-cherrie-part": "option-meta" }, children: [opt.meta] });
     if (check === "end") kids.push(checkNode);
-    return {
-      tag: "div",
-      key: d.optionKey(opt),
-      attrs: {
-        id: d.optionId(opt),
-        role: "option",
-        "data-cherrie-part": "option",
-        "aria-selected": ariaBool(selected),
-        "data-selected": flag(selected),
-        "aria-disabled": opt.disabled ? "true" : null,
-        "data-disabled": flag(opt.disabled),
-        "data-highlighted": flag(i >= 0 && i === d.active)
-      },
-      on: i < 0 ? {} : {
-        click: () => d.onPick && d.onPick(i),
-        mousemove: () => d.onHover && d.onHover(i)
-      },
-      children: kids
-    };
+    return { tag: "div", key: d.optionKey(opt), attrs: { id: d.optionId(opt), role: "option", "data-cherrie-part": "option", "aria-selected": ariaBool(selected), "data-selected": flag(selected), "aria-disabled": opt.disabled ? "true" : null, "data-disabled": flag(opt.disabled), "data-highlighted": flag(i >= 0 && i === d.active) }, on: i < 0 ? {} : { click: () => d.onPick && d.onPick(i), mousemove: () => d.onHover && d.onHover(i) }, children: kids };
   }
   const out = [];
   const order = [];
@@ -130,10 +92,7 @@ export function listboxNodes(d) {
     last = { g, k };
   });
   order.forEach((k, gi) => {
-    const list = (
-      /** @type {ListOption[]} */
-      byGroup.get(k)
-    );
+    const list = byGroup.get(k);
     const g = list[0].group || "";
     const nodes = list.map(optionNode);
     if (!g) {
@@ -141,32 +100,12 @@ export function listboxNodes(d) {
       return;
     }
     const gid = `${d.listId}-g${gi}`;
-    out.push({
-      tag: "div",
-      key: d.runs ? `g${gi}:${g}` : `g:${g}`,
-      attrs: { role: "group", "aria-labelledby": gid, "data-cherrie-part": "group" },
-      children: [{ tag: "div", key: "head", attrs: { id: gid, role: "presentation", "data-cherrie-part": "group-label" }, children: [g] }, ...nodes]
-    });
+    out.push({ tag: "div", key: d.runs ? `g${gi}:${g}` : `g:${g}`, attrs: { role: "group", "aria-labelledby": gid, "data-cherrie-part": "group" }, children: [{ tag: "div", key: "head", attrs: { id: gid, role: "presentation", "data-cherrie-part": "group-label" }, children: [g] }, ...nodes] });
   });
   const c = d.create;
   if (c) {
     if (d.items.length) out.push({ tag: "div", key: "sep", attrs: { role: "presentation", "data-cherrie-part": "separator" } });
-    out.push({
-      tag: "div",
-      key: "create",
-      attrs: {
-        id: c.id,
-        role: "option",
-        "data-cherrie-part": "create-option",
-        "aria-selected": "false",
-        "data-highlighted": flag(c.row === d.active)
-      },
-      on: { click: () => d.onPick && d.onPick(c.row), mousemove: () => d.onHover && d.onHover(c.row) },
-      children: [
-        { tag: "span", key: "icon", attrs: { "data-cherrie-part": "create-icon" }, children: [iconSlot("plus", "bold")] },
-        { tag: "span", key: "label", attrs: { "data-cherrie-part": "option-label" }, children: ["“", { tag: "b", key: "hit", attrs: { "data-cherrie-part": "hit" }, children: [c.text] }, "” 새로 만들기"] }
-      ]
-    });
+    out.push({ tag: "div", key: "create", attrs: { id: c.id, role: "option", "data-cherrie-part": "create-option", "aria-selected": "false", "data-highlighted": flag(c.row === d.active) }, on: { click: () => d.onPick && d.onPick(c.row), mousemove: () => d.onHover && d.onHover(c.row) }, children: [{ tag: "span", key: "icon", attrs: { "data-cherrie-part": "create-icon" }, children: [iconSlot("plus", "bold")] }, { tag: "span", key: "label", attrs: { "data-cherrie-part": "option-label" }, children: ["“", { tag: "b", key: "hit", attrs: { "data-cherrie-part": "hit" }, children: [c.text] }, "” 새로 만들기"] }] });
   }
   if (!d.items.length && !c && d.empty) out.push(statusRow(d.empty, false));
   return out;

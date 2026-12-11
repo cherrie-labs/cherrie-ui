@@ -1,4 +1,4 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/vanilla/index.js. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/vanilla/index.js. 다시 만들기: node scripts/build_packages.mjs */
 import { findPart, readValue, watchedAttrs, finderAttrs, labelOf, finderKey, interactiveBetween } from "./find.js";
 import { applyBundle, mergeBundles, restore, reconcile, createElement } from "./apply.js";
 import { createEffectRunner, inField, popoverInside } from "../dom/effects.js";
@@ -46,10 +46,7 @@ export function start(specs, opts = {}) {
     const claimed = claimer(inst);
     const done = /* @__PURE__ */ new Map();
     const locate = (name) => {
-      if (done.has(name)) return (
-        /** @type {Element | Element[] | null} */
-        done.get(name)
-      );
+      if (done.has(name)) return done.get(name);
       const ps = inst.spec.parts[name];
       done.set(name, ps.many ? [] : null);
       const scope = ps.within ? single(locate(ps.within)) : null;
@@ -57,10 +54,8 @@ export function start(specs, opts = {}) {
       if (!ps.many && !v) v = inst.generated.get(name) || null;
       if (ps.many && Array.isArray(v)) {
         const had = inst.els.get(name);
-        const away = Array.isArray(had) ? had.filter((el) => isMoved(el) && !/** @type {Element[]} */
-        v.includes(el)) : [];
-        if (away.length) v = /** @type {Element[]} */
-        v.concat(away);
+        const away = Array.isArray(had) ? had.filter((el) => isMoved(el) && !v.includes(el)) : [];
+        if (away.length) v = v.concat(away);
       }
       done.set(name, v);
       return v;
@@ -80,10 +75,7 @@ export function start(specs, opts = {}) {
     return item;
   }
   function readItems(inst, name) {
-    const list = (
-      /** @type {Element[]} */
-      inst.els.get(name) || []
-    );
+    const list = inst.els.get(name) || [];
     return list.map((el) => readItem(inst, name, el));
   }
   function readOptions(inst) {
@@ -102,14 +94,8 @@ export function start(specs, opts = {}) {
   };
   function infoFor(inst) {
     return (e, el) => {
-      const target = (
-        /** @type {any} */
-        e.target
-      );
-      const related = (
-        /** @type {any} */
-        e.relatedTarget
-      );
+      const target = e.target;
+      const related = e.relatedTarget;
       const targetParts = [];
       const targetItems = {};
       for (let n = target; n && n.nodeType === 1; n = n.parentElement) {
@@ -121,49 +107,17 @@ export function start(specs, opts = {}) {
       let items;
       const live = Object.entries(inst.spec.parts).filter(([, ps]) => ps.many && ps.live);
       if (live.length) {
-        const known = live.every(([name]) => (
-          /** @type {Element[]} */
-          (inst.els.get(name) || []).some((x) => x === target || x.contains(target))
-        ));
+        const known = live.every(([name]) => (inst.els.get(name) || []).some((x) => x === target || x.contains(target)));
         if (!known || live.some(([, ps]) => readsAll(ps, e.type))) findAll(inst);
         items = {};
         live.forEach(([name, ps]) => {
-          const els = (
-            /** @type {Element[]} */
-            inst.els.get(name) || []
-          );
-          items[name] = liveItems(
-            ps,
-            e.type,
-            els,
-            target,
-            (x) => readItem(inst, name, x),
-            (x, field) => readValue(
-              /** @type {any} */
-              ps.read[field],
-              x,
-              () => x
-            )
-          );
+          const els = inst.els.get(name) || [];
+          items[name] = liveItems(ps, e.type, els, target, (x) => readItem(inst, name, x), (x, field) => readValue(ps.read[field], x, () => x));
         });
       }
-      return {
-        ...items ? { items } : {},
-        self: target === el,
-        relatedInside: !!related && inst.root.contains(related),
-        relatedNone: !related,
-        targetParts,
-        targetItems,
-        value: target && "value" in target ? String(target.value) : void 0,
-        ...eventFacts(e, target),
-        focusVisible: focusVisible(target),
-        inField: inField(target, el),
-        // 묻는 처리기만 문서를 뒤진다(포인터 움직임마다 찾지 않게)
-        get popoverInside() {
-          return popoverInside(el);
-        },
-        interactive: interactiveBetween(target, el)
-      };
+      return { ...items ? { items } : {}, self: target === el, relatedInside: !!related && inst.root.contains(related), relatedNone: !related, targetParts, targetItems, value: target && "value" in target ? String(target.value) : void 0, ...eventFacts(e, target), focusVisible: focusVisible(target), inField: inField(target, el), get popoverInside() {
+        return popoverInside(el);
+      }, interactive: interactiveBetween(target, el) };
     };
   }
   function placeGenerated(inst, name) {
@@ -193,11 +147,7 @@ export function start(specs, opts = {}) {
       }
     }
     if (!base) return;
-    const el = own || createElement(
-      /** @type {Document} */
-      base.ownerDocument,
-      g.tag
-    );
+    const el = own || createElement(base.ownerDocument, g.tag);
     if (where === "body") {
       const body = base.ownerDocument.body;
       if (!body) return;
@@ -215,20 +165,11 @@ export function start(specs, opts = {}) {
     inst.partByEl.set(el, name);
   }
   function placeEach(inst, name) {
-    const g = (
-      /** @type {any} */
-      inst.spec.parts[name].generate
-    );
+    const g = inst.spec.parts[name].generate;
     if (!inst.each) inst.each = /* @__PURE__ */ new Map();
     if (!inst.each.has(name)) inst.each.set(name, /* @__PURE__ */ new Map());
-    const made = (
-      /** @type {Map<string, Element>} */
-      inst.each.get(name)
-    );
-    const items = (
-      /** @type {Element[]} */
-      inst.els.get(g.each) || []
-    );
+    const made = inst.each.get(name);
+    const items = inst.els.get(g.each) || [];
     const keep = /* @__PURE__ */ new Set();
     const out = [];
     items.forEach((item) => {
@@ -255,11 +196,7 @@ export function start(specs, opts = {}) {
         }
         if (!base) return;
         if (!el) {
-          el = createElement(
-            /** @type {Document} */
-            base.ownerDocument,
-            g.tag
-          );
+          el = createElement(base.ownerDocument, g.tag);
           made.set(key, el);
           generatedEls.add(el);
           inst.partByEl.set(el, name);
@@ -290,14 +227,10 @@ export function start(specs, opts = {}) {
     inst.flushing = true;
     inst.effecting = false;
     const info = infoFor(inst);
-    const ctx = {
-      info,
-      owner: inst,
-      created: (el) => {
-        const part = el.getAttribute && el.getAttribute("data-cherrie-part");
-        decorate({ component: inst.spec.name, part: part || "", element: el });
-      }
-    };
+    const ctx = { info, owner: inst, created: (el) => {
+      const part = el.getAttribute && el.getAttribute("data-cherrie-part");
+      decorate({ component: inst.spec.name, part: part || "", element: el });
+    } };
     try {
       let rounds = 0;
       do {
@@ -329,17 +262,9 @@ export function start(specs, opts = {}) {
             return;
           }
           if (!v) return;
-          add(
-            /** @type {Element} */
-            v,
-            inst.machine.props(name)
-          );
+          add(v, inst.machine.props(name));
           const kids = inst.machine.children(name);
-          if (kids !== void 0) fills.push([
-            /** @type {Element} */
-            v,
-            kids
-          ]);
+          if (kids !== void 0) fills.push([v, kids]);
         });
         perEl.forEach((list, el) => applyBundle(el, mergeBundles(list), info, inst));
         fills.forEach(([el, kids]) => reconcile(el, kids, ctx));
@@ -372,19 +297,13 @@ export function start(specs, opts = {}) {
   function resolver(inst) {
     return (r) => {
       if (inst.each && inst.each.has(r.$part)) {
-        const made = (
-          /** @type {Map<string, Element>} */
-          inst.each.get(r.$part)
-        );
+        const made = inst.each.get(r.$part);
         return r.key === void 0 ? [...made.values()] : made.get(r.key) || null;
       }
       const v = inst.els.get(r.$part);
       if (r.key === void 0) return v || null;
       if (Array.isArray(v)) return v.find((el) => itemKeys.get(el) === r.key) || null;
-      const host = v ? (
-        /** @type {Element} */
-        v
-      ) : inst.root;
+      const host = v ? v : inst.root;
       if (r.key.startsWith("[")) return host.querySelector(r.key);
       return host.ownerDocument.getElementById(r.key) || null;
     };
@@ -407,22 +326,15 @@ export function start(specs, opts = {}) {
         let d = null;
         for (let p = Object.getPrototypeOf(el); p && !d; p = Object.getPrototypeOf(p)) d = Object.getOwnPropertyDescriptor(p, prop) || null;
         if (!d || !d.set) return;
-        const desc = (
-          /** @type {PropertyDescriptor} */
-          d
-        );
-        Object.defineProperty(el, prop, {
-          configurable: true,
-          get() {
-            return desc.get ? desc.get.call(this) : void 0;
-          },
-          set(v2) {
-            desc.set.call(this, v2);
-            if (!ownWrite.depth) queueMicrotask(() => set.forEach((i) => {
-              if (mountedInst(i)) reread(i);
-            }));
-          }
-        });
+        const desc = d;
+        Object.defineProperty(el, prop, { configurable: true, get() {
+          return desc.get ? desc.get.call(this) : void 0;
+        }, set(v2) {
+          desc.set.call(this, v2);
+          if (!ownWrite.depth) queueMicrotask(() => set.forEach((i) => {
+            if (mountedInst(i)) reread(i);
+          }));
+        } });
       });
     }));
   }
@@ -434,8 +346,7 @@ export function start(specs, opts = {}) {
       if (insts.size) return;
       valueWatch.delete(el);
       VALUE_PROPS.forEach((prop) => {
-        if (Object.prototype.hasOwnProperty.call(el, prop)) delete /** @type {any} */
-        el[prop];
+        if (Object.prototype.hasOwnProperty.call(el, prop)) delete el[prop];
       });
     }));
   }
@@ -450,26 +361,8 @@ export function start(specs, opts = {}) {
   }
   function mount(root, spec) {
     let there = mounted.get(root);
-    if (there && there.has(spec.name)) return (
-      /** @type {Instance} */
-      there.get(spec.name)
-    );
-    const inst = (
-      /** @type {any} */
-      {
-        spec,
-        root,
-        els: /* @__PURE__ */ new Map(),
-        generated: /* @__PURE__ */ new Map(),
-        partByEl: /* @__PURE__ */ new WeakMap(),
-        lastItems: /* @__PURE__ */ new Map(),
-        lastOptions: "",
-        flushing: false,
-        effecting: false,
-        again: false,
-        deferred: []
-      }
-    );
+    if (there && there.has(spec.name)) return there.get(spec.name);
+    const inst = { spec, root, els: /* @__PURE__ */ new Map(), generated: /* @__PURE__ */ new Map(), partByEl: /* @__PURE__ */ new WeakMap(), lastItems: /* @__PURE__ */ new Map(), lastOptions: "", flushing: false, effecting: false, again: false, deferred: [] };
     if (!there) {
       there = /* @__PURE__ */ new Map();
       mounted.set(root, there);
@@ -490,19 +383,13 @@ export function start(specs, opts = {}) {
     const options = readOptions(inst);
     inst.lastOptions = JSON.stringify(options);
     inst.machine = spec.create({ name: spec.name, options, ids, items, label: labelOf(root), shared });
-    inst.runner = createEffectRunner({
-      resolve: resolver(inst),
-      send: (e) => inst.machine.send(e),
-      ownsDom: true,
-      // 같은 부품의 다른 뿌리 기계에 보낸다(into-modal: 열린 모달 안의 토스트 영역)
-      sendTo: (el, e) => {
-        const there2 = mounted.get(el);
-        const other = there2 && there2.get(inst.spec.name);
-        if (!other) return false;
-        other.machine.send(e);
-        return true;
-      }
-    });
+    inst.runner = createEffectRunner({ resolve: resolver(inst), send: (e) => inst.machine.send(e), ownsDom: true, sendTo: (el, e) => {
+      const there2 = mounted.get(el);
+      const other = there2 && there2.get(inst.spec.name);
+      if (!other) return false;
+      other.machine.send(e);
+      return true;
+    } });
     inst.off = inst.machine.subscribe(() => flush(inst));
     inst.offRequests = listenRequests(spec, root, (e) => inst.machine.send(e));
     inst.disconnect = inst.machine.connect();
@@ -518,10 +405,7 @@ export function start(specs, opts = {}) {
     inst.runner.destroy();
     inst.machine.destroy();
     inst.generated.forEach((el) => {
-      const d = (
-        /** @type {HTMLDialogElement} */
-        el
-      );
+      const d = el;
       if (typeof d.showModal === "function" && d.open) d.close();
       el.remove();
     });
@@ -553,11 +437,7 @@ export function start(specs, opts = {}) {
     flush(inst);
   }
   function scan(node) {
-    const list = (
-      /** @type {Element[]} */
-      node.nodeType === 1 && /** @type {Element} */
-      node.hasAttribute("data-cherrie") ? [node] : []
-    );
+    const list = node.nodeType === 1 && node.hasAttribute("data-cherrie") ? [node] : [];
     if (node.querySelectorAll) list.push(...node.querySelectorAll("[data-cherrie]"));
     list.forEach((el) => {
       (el.getAttribute("data-cherrie") || "").split(/\s+/).forEach((n) => {
@@ -575,10 +455,7 @@ export function start(specs, opts = {}) {
     });
   });
   const insideGenerated = (n) => {
-    for (let p = (
-      /** @type {Element | null} */
-      n && n.nodeType === 1 ? n : n && n.parentElement
-    ); p; p = p.parentElement) {
+    for (let p = n && n.nodeType === 1 ? n : n && n.parentElement; p; p = p.parentElement) {
       if (isMoved(p)) return false;
       if (generatedEls.has(p)) return true;
     }
@@ -587,10 +464,7 @@ export function start(specs, opts = {}) {
   let started = false;
   const observer = new MutationObserver((records) => {
     records.forEach((r) => {
-      if (r.type === "attributes" && r.attributeName === "data-cherrie" && r.target.isConnected) scan(
-        /** @type {Element} */
-        r.target
-      );
+      if (r.type === "attributes" && r.attributeName === "data-cherrie" && r.target.isConnected) scan(r.target);
     });
     const relevant = records.filter((r) => !insideGenerated(r.target));
     if (!relevant.length) return;
@@ -598,10 +472,7 @@ export function start(specs, opts = {}) {
       if (!inst.root.isConnected) unmount(inst);
     }));
     relevant.forEach((r) => r.addedNodes.forEach((n) => {
-      if (n.nodeType === 1 && n.isConnected) scan(
-        /** @type {Element} */
-        n
-      );
+      if (n.nodeType === 1 && n.isConnected) scan(n);
     }));
     mounted.forEach((there) => there.forEach((inst) => refresh(inst)));
   });
@@ -614,10 +485,7 @@ export function start(specs, opts = {}) {
   }
   const resetTimers = /* @__PURE__ */ new Set();
   function onReset(e) {
-    const form = (
-      /** @type {Element} */
-      e.target
-    );
+    const form = e.target;
     const t = setTimeout(() => {
       resetTimers.delete(t);
       mounted.forEach((there) => there.forEach((inst) => {
@@ -634,42 +502,25 @@ export function start(specs, opts = {}) {
     const there = el && mounted.get(el);
     return there ? there.values().next().value : null;
   };
-  return {
-    /** 붙은 부품의 명령형 API(open, close, setOptions…). 없으면 null */
-    /** @param {string | Element} idOrEl */
-    get(idOrEl) {
-      const inst = instanceOf(idOrEl);
-      return inst ? (
-        /** @type {import("./types.js").ComponentApi} */
-        inst.machine.api
-      ) : null;
-    },
-    /**
-     * 그 뿌리(또는 그 안의 원본 요소)의 부품이 문서를 다시 읽는다. 속성이 아니라 속성값(option.selected = true)을 바꾸고
-     * 사건을 내지 않았을 때 부른다(옛 Cherrie.select.sync)
-     */
-    /** @param {string | Element} idOrEl */
-    sync(idOrEl) {
-      const el = typeof idOrEl === "string" ? doc.getElementById(idOrEl) : idOrEl;
-      if (!el) return;
-      mounted.forEach((there) => there.forEach((inst) => {
-        if (inst.root === el || inst.root.contains(el)) reread(inst);
-      }));
-    },
-    /** 시험용: 붙은 기계 */
-    /** @param {string | Element} idOrEl */
-    machine(idOrEl) {
-      const inst = instanceOf(idOrEl);
-      return inst ? inst.machine : null;
-    },
-    stop() {
-      observer.disconnect();
-      doc.removeEventListener("DOMContentLoaded", begin);
-      doc.removeEventListener("reset", onReset, true);
-      resetTimers.forEach((t) => clearTimeout(t));
-      resetTimers.clear();
-      started = false;
-      mounted.forEach((there) => [...there.values()].forEach(unmount));
-    }
-  };
+  return { get(idOrEl) {
+    const inst = instanceOf(idOrEl);
+    return inst ? inst.machine.api : null;
+  }, sync(idOrEl) {
+    const el = typeof idOrEl === "string" ? doc.getElementById(idOrEl) : idOrEl;
+    if (!el) return;
+    mounted.forEach((there) => there.forEach((inst) => {
+      if (inst.root === el || inst.root.contains(el)) reread(inst);
+    }));
+  }, machine(idOrEl) {
+    const inst = instanceOf(idOrEl);
+    return inst ? inst.machine : null;
+  }, stop() {
+    observer.disconnect();
+    doc.removeEventListener("DOMContentLoaded", begin);
+    doc.removeEventListener("reset", onReset, true);
+    resetTimers.forEach((t) => clearTimeout(t));
+    resetTimers.clear();
+    started = false;
+    mounted.forEach((there) => [...there.values()].forEach(unmount));
+  } };
 }

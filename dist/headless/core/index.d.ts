@@ -1,4 +1,4 @@
-/* 생성물 — 고치지 않는다. 원천: src/headless/core/index.d.ts. 다시 만들기: node scripts/build_packages.mjs */
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/index.d.ts. 다시 만들기: node scripts/build_packages.mjs */
 /*
  * cherrie/headless 의 공개 타입. 구현은 같은 폴더의 index.js 다.
  * 계약 타입은 contract.d.ts 하나에 있고 여기서는 다시 내보내기만 한다.

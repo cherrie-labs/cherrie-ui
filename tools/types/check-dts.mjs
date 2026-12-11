@@ -145,7 +145,7 @@ export async function compareSpecParts(specParts) {
   return errors;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const allow = JSON.parse(fs.readFileSync(ALLOW, "utf8")).mismatches;
   const { errors: typeErrors, unverified, compared, specParts } = compare();
   const errors = [...typeErrors, ...(await compareSpecParts(specParts))];
