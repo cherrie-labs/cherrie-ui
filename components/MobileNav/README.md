@@ -45,8 +45,8 @@
 
 ## 행동
 
-- 탭 막대: `data-select`가 있으면 누른 탭이 선택되고 `cherrie-mobile-nav:select`(`detail.item`)가 뜬다.
-- 전체 화면 메뉴: 여는 단추 `data-cherrie-open="id"`, 닫는 단추 `data-cherrie-close`. 링크를 누르거나 Esc를 누르면 닫힌다. 메뉴는 `<dialog>`이고 `showModal()`로 열려, 뒤 문서는 브라우저가 비활성으로 두고 닫히면 포커스가 단추로 돌아온다. 이름은 `<dialog>`의 `aria-label`이다. `Cherrie.mobileNav.open(id)` · `close(id)`.
+- 탭 막대: `data-select`가 있으면 누른 탭이 선택되고 `cherrie-mobile-nav:select`(`detail.item`)가 뜬다. 명령형: `Cherrie.get(탭 막대).select(순번)`. 순번은 0부터이고 막대 안의 `a[href]`를 문서 순서로 센다. 그 탭에 `aria-current="page"`를 달고 나머지에서 지운 뒤 `cherrie-mobile-nav:select`를 낸다. `data-select`가 없어도 된다. 범위 밖 순번은 아무 일도 하지 않는다. 탭 막대는 Sidebar와 같은 명세라 `toggle(목록 id, open)`도 있지만, 탭 막대에는 하위 목록이 없어 쓸 일이 없다.
+- 전체 화면 메뉴: 여는 단추 `data-cherrie-open="id"`, 닫는 단추 `data-cherrie-close`. 링크를 누르거나 Esc를 누르면 닫힌다. 메뉴는 `<dialog>`이고 `showModal()`로 열려, 뒤 문서는 브라우저가 비활성으로 두고 닫히면 포커스가 단추로 돌아온다. 이름은 `<dialog>`의 `aria-label`이다. `Cherrie.get(id).open()` · `close()`.
 
 ## 움직임
 

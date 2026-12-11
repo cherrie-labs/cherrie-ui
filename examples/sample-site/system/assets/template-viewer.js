@@ -31,7 +31,7 @@
   const labelOf = t => t.label || t.name;
 
   function segmented(name, label, options) {
-    return `<div class="cherrie-segmented cherrie-segmented--sm" data-cherrie="segmented" role="radiogroup" aria-label="${esc(label)}" data-tv="${name}"><span class="cherrie-segmented__thumb" aria-hidden="true"></span>${options.map(o => `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="tv-${name}" value="${o.v}"><span>${o.label}</span></label>`).join("")}</div>`;
+    return `<div class="cherrie-segmented cherrie-segmented--sm" data-cherrie="segmented" role="radiogroup" aria-label="${esc(label)}" data-tv="${name}"><span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>${options.map(o => `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="tv-${name}" value="${o.v}"><span>${o.label}</span></label>`).join("")}</div>`;
   }
 
   let dlg = null, title, desc, stage, screen, frame, newTab, playLink, agentLink;
@@ -54,7 +54,7 @@
       + `<div class="cherrie-dialog__tools">${segmented("width", "미리보기 폭", WIDTHS)}${segmented("theme", "미리보기 테마", MODES)}`
       + `<a class="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-tv-newtab target="_blank" rel="noopener"><i class="cherrie-icon" data-icon="export"></i><span>새 탭<span class="app-tpl-view__more">에서 열기</span></span></a>`
       + `<a class="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-tv-play><i class="cherrie-icon" data-icon="play"></i><span>놀이터<span class="app-tpl-view__more">에서 열기</span></span></a></div>`
-      + `<button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>`
+      + `<button type="button" class="cherrie-dialog__close" data-cherrie-part="close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>`
       + `</div>`
       + `<div class="cherrie-dialog__body app-tpl-view__stage"><div class="app-tpl-view__screen"></div></div>`
       + `</div></dialog>`);
@@ -145,7 +145,7 @@
       let inner = !!doc.querySelector("dialog[open]");
       try { inner = inner || !!doc.querySelector(":popover-open"); } catch (err) { /* :popover-open 을 모르는 브라우저 */ }
       if (inner) return;
-      Cherrie.dialog.close(dlg);
+      Cherrie.get(dlg)?.close();
     });
   }
 
@@ -210,7 +210,7 @@
     st.width = st.pinnedWidth ? fromHash.width : defaultWidth();
     /* 첫 포커스(고른 폭)를 정한 뒤에 연다. 무대 폭은 열린 뒤에 재므로 fit 을 한 번 더 부른다 */
     render(name);
-    if (!dlg.open) Cherrie.dialog.open(dlg);
+    if (!dlg.open) Cherrie.get(dlg)?.open();
     fit();
     if (how && how.push) {
       history.pushState({ tplView: name }, "", base() + hashOf());
@@ -254,7 +254,7 @@
     /* 앞으로 가기로 돌아온 기록은 단추로 열며 더한 것이다(state.tplView). 닫을 때 다시 뒤로 가야 같은 주소가 둘 남지 않는다 */
     const ours = !!(history.state && history.state.tplView);
     if (want && (!dlg || !dlg.open || st.name !== want.name)) { pushed = ours; open(want.name, { hash: want }); }
-    else if (!want && dlg && dlg.open) { pushed = false; closingByHistory = true; Cherrie.dialog.close(dlg); }
+    else if (!want && dlg && dlg.open) { pushed = false; closingByHistory = true; Cherrie.get(dlg)?.close(); }
   });
 
   document.addEventListener("click", e => {
@@ -270,7 +270,11 @@
   });
 
   /* 여는 단추가 대화상자를 연다는 것을 화면 낭독기에 알린다(Dialog 의 data-cherrie-open 단추와 같다) */
-  Cherrie.register("tpl-view-opener", b => { b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-controls", ID); }, { selector: "[data-tpl-view]" });
+  function markOpeners(root) {
+    root.querySelectorAll("[data-tpl-view]:not([aria-controls])").forEach(b => { b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-controls", ID); });
+  }
+  markOpeners(document);
+  new MutationObserver(() => markOpeners(document)).observe(document.body, { childList: true, subtree: true });
 
   /* 주소에 #preview= 가 있으면 열린 채 시작한다 */
   function start() {
@@ -282,5 +286,5 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 
-  window.SystemTemplateViewer = { open: name => open(name, { push: true }), close: () => dlg && dlg.open && Cherrie.dialog.close(dlg) };
+  window.SystemTemplateViewer = { open: name => open(name, { push: true }), close: () => dlg && dlg.open && Cherrie.get(dlg)?.close() };
 })();

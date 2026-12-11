@@ -59,7 +59,7 @@
             <h2 class="cherrie-page-header__title">방문 분석</h2>
             <div class="cherrie-page-header__actions">
               <div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="기간" id="an-period">
-                <span class="cherrie-segmented__thumb" aria-hidden="true"></span>
+                <span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>
                 <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="an-period" value="7" checked><span>7일</span></label>
                 <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="an-period" value="30"><span>30일</span></label>
                 <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="an-period" value="90"><span>90일</span></label>
@@ -85,9 +85,9 @@
   </div>
 
   <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="an-nav" data-cherrie="drawer" aria-label="주 메뉴">
-    <section class="cherrie-drawer cherrie-drawer--left">
+    <section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel">
       <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">서비스 분석</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
-      <div class="cherrie-drawer__body">
+      <div class="cherrie-drawer__body" data-cherrie-part="body">
         <nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="주 메뉴">
           <div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list">
             <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="squares-four"></i><span class="cherrie-sidebar__label">요약</span></a></li>
@@ -155,7 +155,7 @@
       const up = r >= 0;
       const tone = (up === good) ? "success" : "danger";
       const text = points ? `${F.number(Math.abs(r) * 100, { decimals: 2 })}%p` : F.percent(Math.abs(r), { decimals: 1 });
-      return `<div class="cherrie-stat__delta cherrie-stat__delta--${tone}"><i class="cherrie-icon" data-icon="arrow-${up ? "up" : "down"}"></i><span>${text}</span><span class="cherrie-stat__vs">${label}</span></div>`;
+      return `<div class="cherrie-stat__delta cherrie-stat__delta--${tone}"><i class="cherrie-icon" data-icon="${up ? "arrow-up" : "arrow-down"}"></i><span>${text}</span><span class="cherrie-stat__vs">${label}</span></div>`;
     }
     function tile(label, number, unit, d) {
       return `<div class="cherrie-stat"><div class="cherrie-stat__label">${label}</div><div class="cherrie-stat__value"><span class="cherrie-stat__number">${number}</span>${unit ? `<span class="cherrie-stat__unit">${unit}</span>` : ""}</div>${d}</div>`;
@@ -206,7 +206,7 @@
 
     const period = document.getElementById("an-period");
     period.addEventListener("cherrie-segmented:change", e => { show(Number(e.detail.value)); });
-    show(Number(Cherrie.segmented.value(period)) || 7);
+    show(Number(Cherrie.get(period)?.value()) || 7);
   }
   if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
 })();

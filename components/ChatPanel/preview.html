@@ -53,16 +53,16 @@ document.addEventListener("cherrie-composer:send", e => {
   const list = document.getElementById("pv-ask-log"), comp = e.target;
   const intro = list.querySelector(".cherrie-chat__intro"); if (intro) intro.remove();
   Cherrie.chat.append(list, { mine: true, text: e.detail.text, time: "14:25" });
-  Cherrie.composer.setStreaming(comp, true);
+  Cherrie.get(comp).setStreaming(true);
   const m = Cherrie.chat.append(list, { author: "도우미", time: "14:25", text: "" });
   const t = m.querySelector(".cherrie-chat__text"), words = "미리보기라 실제 자료를 읽지는 않습니다. 답은 이렇게 한 글자씩 흘러나옵니다.".split(" ");
   let i = 0;
   const caret = document.createElement("span"); caret.className = "cherrie-chat__caret"; t.appendChild(caret);
   const timer = setInterval(() => {
-    if (i >= words.length) { clearInterval(timer); caret.remove(); Cherrie.composer.setStreaming(comp, false); return; }
+    if (i >= words.length) { clearInterval(timer); caret.remove(); Cherrie.get(comp).setStreaming(false); return; }
     caret.before(document.createTextNode((i ? " " : "") + words[i++]));
   }, 140);
-  comp.addEventListener("cherrie-composer:stop", function stop() { clearInterval(timer); caret.remove(); Cherrie.composer.setStreaming(comp, false); comp.removeEventListener("cherrie-composer:stop", stop); });
+  comp.addEventListener("cherrie-composer:stop", function stop() { clearInterval(timer); caret.remove(); Cherrie.get(comp).setStreaming(false); comp.removeEventListener("cherrie-composer:stop", stop); });
 });
 </script>
 </body>

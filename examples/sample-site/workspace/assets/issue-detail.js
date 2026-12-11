@@ -36,7 +36,7 @@
     const C = window.SampleCatalog, today = data.today, p = A().project(data, iss.project), reporter = A().member(data, iss.reporter);
     const st = A().dueState(iss, today);
     const overdueDays = st === "overdue" ? Math.round((Date.parse(today) - Date.parse(iss.due)) / 86400000) : 0;
-    return `<div class="app-detail"><div class="cherrie-stack cherrie-stack--item"><h3 class="cherrie-heading cherrie-heading--2" id="d-title">${esc(iss.title)}</h3><p class="cherrie-text cherrie-text--sm cherrie-text--muted">${esc(p.name)} · ${esc(reporter ? reporter.name : "알 수 없는 사람")} 님이 ${Cherrie.format.date(iss.created, "full")}에 만듦</p><div class="cherrie-cluster cherrie-cluster--item">${A().badge(iss.status)}${A().priority(iss.priority)}${A().labels(iss.labels)}</div></div>${overdueDays ? `<div class="cherrie-alert cherrie-alert--warning" role="status"><i class="cherrie-icon" data-icon="warning"></i><div class="cherrie-alert__body"><div class="cherrie-alert__title">마감일이 ${overdueDays}일 지났습니다</div><div class="cherrie-alert__text">${iss.assignee ? "마감일을 다시 정하거나 담당자에게 상황을 물어보세요." : "담당자가 없습니다. 먼저 담당자를 정해 주세요."}</div></div></div>` : ""}<div class="app-detail__fields"><div class="cherrie-field"><label class="cherrie-field__label" for="d-status">상태</label><div class="cherrie-select-wrap"><select class="cherrie-select" id="d-status">${C.STATUS_ORDER.map(s => `<option${s === iss.status ? " selected" : ""}>${s}</option>`).join("")}</select><i class="cherrie-icon" data-icon="caret-down"></i></div></div><div class="cherrie-field"><label class="cherrie-field__label" for="d-assignee">담당자</label><div class="cherrie-combobox" data-cherrie="combobox" data-name="assignee" id="d-assignee-root"><div class="cherrie-combobox__control"><input class="cherrie-combobox__input" id="d-assignee" type="text" placeholder="담당자 없음"></div><select class="cherrie-combobox__source" hidden>${options(data, iss)}</select></div></div><div class="cherrie-field cherrie-date-input" data-cherrie="date-input" id="d-due-root" data-name="due"${iss.due ? ` data-value="${iss.due}"` : ""} data-quick="today,tomorrow"><label class="cherrie-field__label" for="d-due">마감일</label><input class="cherrie-input" id="d-due" placeholder="YYYY-MM-DD"></div></div>${section("d-desc-t", "설명", null, '<div class="cherrie-prose cherrie-prose--nested" id="d-desc"></div>')}${iss.subtasks.length ? section("d-sub-t", "하위 작업", null, `<div class="cherrie-stack cherrie-stack--block" id="d-subtasks"><div id="d-sub-progress">${progress(iss)}</div><fieldset class="cherrie-choice-group"><legend class="cherrie-sr-only">하위 작업</legend>${iss.subtasks.map((s, i) => check(s.title, s.done, i)).join("")}</fieldset></div>`) : ""}${section("d-com-t", "댓글", iss.comments.length, `<div class="cherrie-stack cherrie-stack--group"><div id="d-comments">${comments(iss, data)}</div><form class="cherrie-stack cherrie-stack--item" id="d-comment-form" novalidate><div class="cherrie-field"><label class="cherrie-field__label" for="d-comment">댓글 남기기</label><textarea class="cherrie-input" id="d-comment" rows="3" maxlength="1000" aria-describedby="d-comment-help"></textarea><div class="cherrie-field__help" id="d-comment-help">팀원 모두가 봅니다.</div></div><div class="cherrie-cluster cherrie-cluster--end"><button type="submit" class="cherrie-btn cherrie-btn--secondary">댓글 남기기</button></div></form></div>`)}${section("d-log-t", "활동 기록", iss.events.length, `<div id="d-log">${A().timeline(iss.events, data)}</div>`)}</div>`;
+    return `<div class="app-detail"><div class="cherrie-stack cherrie-stack--item"><h3 class="cherrie-heading cherrie-heading--2" id="d-title">${esc(iss.title)}</h3><p class="cherrie-text cherrie-text--sm cherrie-text--muted">${esc(p.name)} · ${esc(reporter ? reporter.name : "알 수 없는 사람")} 님이 ${Cherrie.format.date(iss.created, "full")}에 만듦</p><div class="cherrie-cluster cherrie-cluster--item">${A().badge(iss.status)}${A().priority(iss.priority)}${A().labels(iss.labels)}</div></div>${overdueDays ? `<div class="cherrie-alert cherrie-alert--warning" role="status"><i class="cherrie-icon" data-icon="warning"></i><div class="cherrie-alert__body"><div class="cherrie-alert__title">마감일이 ${overdueDays}일 지났습니다</div><div class="cherrie-alert__text">${iss.assignee ? "마감일을 다시 정하거나 담당자에게 상황을 물어보세요." : "담당자가 없습니다. 먼저 담당자를 정해 주세요."}</div></div></div>` : ""}<div class="app-detail__fields"><div class="cherrie-field"><label class="cherrie-field__label" for="d-status">상태</label><div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="d-status">${C.STATUS_ORDER.map(s => `<option${s === iss.status ? " selected" : ""}>${s}</option>`).join("")}</select><i class="cherrie-icon" data-icon="caret-down"></i></div></div><div class="cherrie-field"><label class="cherrie-field__label" for="d-assignee">담당자</label><div class="cherrie-combobox" data-cherrie="combobox" data-name="assignee" id="d-assignee-root"><div class="cherrie-combobox__control"><input class="cherrie-combobox__input" id="d-assignee" type="text" placeholder="담당자 없음"></div><select class="cherrie-combobox__source" hidden>${options(data, iss)}</select></div></div><div class="cherrie-field cherrie-date-input" data-cherrie="date-input" id="d-due-root" data-name="due"${iss.due ? ` data-value="${iss.due}"` : ""} data-quick="today,tomorrow"><label class="cherrie-field__label" for="d-due">마감일</label><div class="cherrie-input-wrap cherrie-date-input__box" data-cherrie-part="box"><input class="cherrie-input" id="d-due" placeholder="YYYY-MM-DD"></div></div></div>${section("d-desc-t", "설명", null, '<div class="cherrie-prose cherrie-prose--nested" id="d-desc"></div>')}${iss.subtasks.length ? section("d-sub-t", "하위 작업", null, `<div class="cherrie-stack cherrie-stack--block" id="d-subtasks"><div id="d-sub-progress">${progress(iss)}</div><fieldset class="cherrie-choice-group"><legend class="cherrie-sr-only">하위 작업</legend>${iss.subtasks.map((s, i) => check(s.title, s.done, i)).join("")}</fieldset></div>`) : ""}${section("d-com-t", "댓글", iss.comments.length, `<div class="cherrie-stack cherrie-stack--group"><div id="d-comments">${comments(iss, data)}</div><form class="cherrie-stack cherrie-stack--item" id="d-comment-form" novalidate><div class="cherrie-field"><label class="cherrie-field__label" for="d-comment">댓글 남기기</label><textarea class="cherrie-input" id="d-comment" rows="3" maxlength="1000" aria-describedby="d-comment-help"></textarea><div class="cherrie-field__help" id="d-comment-help">팀원 모두가 봅니다.</div></div><div class="cherrie-cluster cherrie-cluster--end"><button type="submit" class="cherrie-btn cherrie-btn--secondary">댓글 남기기</button></div></form></div>`)}${section("d-log-t", "활동 기록", iss.events.length, `<div id="d-log">${A().timeline(iss.events, data)}</div>`)}</div>`;
   }
 
   /* 서랍 안에서 다시 그리지 않고 바꿔 끼우는 부분 */
@@ -69,17 +69,16 @@
     const me = data.me.id;
 
     function isOpen() { return host ? host.isOpen() : document.getElementById("detail").open; }
-    function close() { if (host) host.close(); else Cherrie.drawer.close("detail"); }
+    function close() { if (host) host.close(); else Cherrie.get("detail").close(); }
     function open(key, opener) {
       const iss = store.get(key);
       if (!iss) return false;
       current = key;
       if (host) host.titleText(iss.key); else document.getElementById("detail-title").textContent = iss.key;
       body.innerHTML = render(iss, data);
-      Cherrie.init(body);
       renderDescription(iss);
       if (host) host.open(key, opener);
-      else if (!document.getElementById("detail").open) Cherrie.drawer.open("detail");
+      else if (!document.getElementById("detail").open) Cherrie.get("detail").open();
       return true;
     }
 
@@ -89,10 +88,10 @@
       store.set(after);
       refreshParts(after, data);
       if (!toast) return;
-      Cherrie.toast.show({ tone: "success", title: toast, action: { label: "되돌리기", onClick() {
+      Cherrie.get("toast-region").show({ tone: "success", title: toast, action: { label: "되돌리기", onClick() {
         store.set(before);
         if (current === before.key && isOpen()) open(before.key);
-        Cherrie.toast.show({ tone: "info", title: `${before.key} 바꾼 것을 되돌렸습니다` });
+        Cherrie.get("toast-region").show({ tone: "info", title: `${before.key} 바꾼 것을 되돌렸습니다` });
       } } });
     }
 

@@ -89,7 +89,7 @@
         <section class="pv-pane pv-list" aria-label="받은 메일 목록">
           <div class="pv-head">
             <div class="cherrie-segmented cherrie-segmented--sm" data-cherrie="segmented" role="radiogroup" aria-label="보기" id="ib-filter">
-              <span class="cherrie-segmented__thumb" aria-hidden="true"></span>
+              <span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>
               <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="ib-filter" value="all" checked><span>전체</span></label>
               <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="ib-filter" value="unread"><span>안 읽음 <span id="ib-unread-n"></span></span></label>
             </div>
@@ -120,9 +120,9 @@
   </div>
 
   <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="ib-nav" data-cherrie="drawer" aria-label="메일함">
-    <section class="cherrie-drawer cherrie-drawer--left">
+    <section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel">
       <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">팀 메일</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메일함 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
-      <div class="cherrie-drawer__body">
+      <div class="cherrie-drawer__body" data-cherrie-part="body">
         <nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="메일함">
           <div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list" data-folders></ul></div>
           <div class="cherrie-sidebar__group"><p class="cherrie-sidebar__group-title">라벨</p><ul class="cherrie-sidebar__list" data-labels></ul></div>
@@ -133,6 +133,7 @@
 </div>
 </div>
 
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <script>
 (() => {
   function start() {
@@ -307,7 +308,7 @@
         drawFolders(); drawList();
         if (next) open(next.id, false); else drawRead();
       }
-      Cherrie.toast.show({ tone: "success", title: kind === "archive" ? "보관함으로 옮겼습니다" : "휴지통으로 옮겼습니다",
+      Cherrie.get("toast-region").show({ tone: "success", title: kind === "archive" ? "보관함으로 옮겼습니다" : "휴지통으로 옮겼습니다",
         action: { label: "되돌리기", onClick: () => restore(gone) } });
     }
     function restore(gone) {
@@ -316,7 +317,7 @@
       /* 되돌린 메일이 지금 거르기·찾기에 걸러지면(안 읽음 보기에서 읽은 메일을 되돌린 경우 등) 보이도록 「전체」로 돌리고 찾기를 비운다 */
       if (!visible().includes(gone)) {
         filter = "all";
-        Cherrie.segmented.set(filterEl, "all");
+        Cherrie.get(filterEl)?.set("all");
         setQuery("");
       }
       if (narrow()) {
@@ -355,20 +356,20 @@
       if (!b || !m) return;
       const act = b.getAttribute("data-act");
       if (act === "archive" || act === "trash") remove(act);
-      if (act === "unread") { m.unread = true; drawFolders(); refreshRow(m); Cherrie.toast.show({ title: "안 읽음으로 표시했습니다" }); }
+      if (act === "unread") { m.unread = true; drawFolders(); refreshRow(m); Cherrie.get("toast-region").show({ title: "안 읽음으로 표시했습니다" }); }
       if (act === "star") { m.starred = !m.starred; setStar(b, m.starred); }
     });
     body.addEventListener("click", e => {
       const r = e.target.closest("[data-reply]");
-      if (r) Cherrie.toast.show({ title: r.getAttribute("data-reply") === "reply" ? "답장 쓰기 화면은 이 견본에 없습니다" : "전달 화면은 이 견본에 없습니다" });
-      if (e.target.closest("[data-download]")) Cherrie.toast.show({ tone: "success", title: "내려받기를 시작했습니다" });
+      if (r) Cherrie.get("toast-region").show({ title: r.getAttribute("data-reply") === "reply" ? "답장 쓰기 화면은 이 견본에 없습니다" : "전달 화면은 이 견본에 없습니다" });
+      if (e.target.closest("[data-download]")) Cherrie.get("toast-region").show({ tone: "success", title: "내려받기를 시작했습니다" });
     });
     filterEl.addEventListener("cherrie-segmented:change", e => { filter = e.detail.value; drawList(); });
     searchWide.addEventListener("input", e => { setQuery(e.target.value); });
     searchNarrow.addEventListener("input", e => { setQuery(e.target.value); });
     searchNarrow.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); setFind(false); } });
     findOpen.addEventListener("click", () => { setFind(find.hidden); });
-    document.querySelectorAll("[data-compose]").forEach(b => b.addEventListener("click", () => { Cherrie.toast.show({ title: "메일 쓰기 화면은 이 견본에 없습니다" }); }));
+    document.querySelectorAll("[data-compose]").forEach(b => b.addEventListener("click", () => { Cherrie.get("toast-region").show({ title: "메일 쓰기 화면은 이 견본에 없습니다" }); }));
 
     /* 처음: 넓은 폭은 맨 위 메일을 연 채로 시작한다(읽기 창에 보이므로 읽음). 좁은 폭은 목록 칸만 보이므로 아무 메일도 열지 않는다 */
     drawFolders(); drawList();

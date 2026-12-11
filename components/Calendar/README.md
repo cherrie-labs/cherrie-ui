@@ -11,9 +11,9 @@
 ## 마크업
 
 ```html
-<div data-cherrie="calendar" data-value="2026-10-17"
+<div class="cherrie-calendar" data-cherrie="calendar" data-value="2026-10-17"
      data-min="2026-10-08" data-week-start="1" data-disable-weekends></div>
-<div data-cherrie="calendar" data-mode="range" data-months="2"
+<div class="cherrie-calendar" data-cherrie="calendar" data-mode="range" data-months="2"
      data-start="2026-10-12" data-end="2026-10-20"></div>
 ```
 
@@ -34,8 +34,8 @@
 - 기간은 시작을 고르고 마우스를 옮기면 범위가 미리 보인다. 끝이 시작보다 앞이면 자리를 바꾼다.
 - 키보드: 화살표 하루·일주, PageUp·PageDown 달, Shift와 함께 연, Home·End 주의 처음·끝, Enter 선택, Esc 연·월 보기에서 나오기.
 - 머리의 「2026년 10월」을 누르면 월 고르기, 다시 누르면 연 고르기가 열린다.
-- 날마다 표시: `Cherrie.calendar.mark(el, { "2026-12-05": 3, "2026-12-09": true }, { label: "일정 {n}건" })` 또는 `data-marks='{"2026-12-05":3}'`·`data-mark-label="일정 {n}건"`. 값은 개수(점 1~3개로 보인다)·`true`(점 1개)·`{ count, label }`이다. 날 단추의 낭독 이름 뒤에 「, 일정 3건」이 붙는다(`label`을 안 주면 「3건」, `true`는 「표시 있음」). 부르면 이전 표시는 모두 바뀌고, 빈 객체면 지운다.
-- 명령형: `Cherrie.calendar.mount(el, opts)`가 `setValue`·`setRange`·`setOptions({ isDisabled(date) })`를 가진 제어기를 준다.
+- 날마다 표시: `Cherrie.get(달력).mark({ "2026-12-05": 3, "2026-12-09": true }, { label: "일정 {n}건" })` 또는 `data-marks='{"2026-12-05":3}'`·`data-mark-label="일정 {n}건"`. 값은 개수(점 1~3개로 보인다)·`true`(점 1개)·`{ count, label }`이다. 날 단추의 낭독 이름 뒤에 「, 일정 3건」이 붙는다(`label`을 안 주면 「3건」, `true`는 「표시 있음」). 부르면 이전 표시는 모두 바뀌고, 빈 객체면 지운다.
+- 명령형: `Cherrie.get(달력)`의 `getValue`·`getRange`·`setValue(iso)`·`setRange(시작, 끝)`·`setOptions({ min, max, isDisabled(date) })`·`setView(연, 월)`·`mark`·`reset`·`focus`.
 
 ## 움직임
 

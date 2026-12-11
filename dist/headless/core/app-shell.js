@@ -1,6 +1,13 @@
 /* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/app-shell.js. 다시 만들기: node scripts/build_packages.mjs */
 import { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 import { createStack } from "./stack.js";
+let backSeq = 0;
+function backId(opener) {
+  if (typeof opener === "string") return opener || null;
+  if (!opener || typeof opener !== "object" || typeof opener.id !== "string") return null;
+  if (!opener.id) opener.id = `cherrie-back-${++backSeq}`;
+  return opener.id;
+}
 export const appShell = { name: "app-shell", parts: { root: { find: [{ self: true }], tag: "div" }, toggle: { find: [{ attr: "data-cherrie-toggle" }], many: true, tag: "button", read: { target: { attr: "data-cherrie-toggle" } } }, detail: { find: [{ idref: "data-cherrie-toggle", from: "toggle" }], many: true, tag: "aside", read: { id: { attr: "id" }, hidden: { attr: "hidden", present: true } } }, detailTitle: { find: [{ native: "h2, h3" }], within: "detail", many: true, tag: "h2" }, detailClose: { find: [{ attr: "data-cherrie-close" }], within: "detail", many: true, tag: "button" }, drawerLink: { find: [{ native: 'dialog [data-cherrie~="sidebar"][data-select] a[href]' }], many: true, tag: "a" } }, create: (init) => createAppShell(init) };
 function createAppShell(init) {
   const stack = init.shared ? init.shared("cherrie:drawer-stack", () => createStack(3)) : null;
@@ -89,5 +96,8 @@ function createAppShell(init) {
     if (next.closing === prev.closing || !stack) return;
     const top = stack.list()[stack.list().length - 1];
     if (top) top.close();
-  }, api: (send) => ({ openDetail: (id, opener) => send(opener ? { type: "open", id, opener } : { type: "open", id }), closeDetail: (id) => send({ type: "close", id }), toggleDetail: (id) => send({ type: "toggle", id }) }) });
+  }, api: (send) => ({ openDetail: (id, opener) => {
+    const back = backId(opener);
+    send(back ? { type: "open", id, opener: back } : { type: "open", id });
+  }, closeDetail: (id) => send({ type: "close", id }), toggleDetail: (id) => send({ type: "toggle", id }) }) });
 }

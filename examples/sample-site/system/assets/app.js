@@ -87,12 +87,12 @@
       (u.pinned ? "" : " 판이 없는 사본이라 아래 주소는 전체 압축판이다. 공개 사이트에서는 판을 고정한 묶음 주소가 나온다.");
     const inIcons = P.resolve(names, D, icons).js.filter(p => p.startsWith("icons/")).map(p => p.slice(6, -7));
     const iconLine = (inIcons.length ? `든 아이콘 ${inIcons.length}개: ${inIcons.map(n => `\`${n}\``).join(" · ")}. ` : "든 아이콘이 없다. ") +
-      "여기 없는 아이콘(`data-icon`)을 쓰면 그 아이콘은 그려지지 않고 콘솔에 「Armatura: 없는 아이콘」 경고만 남는다.";
-    /* CLI(npx cherrie add)가 첫 길이다. 제품 폴더에 고른 부품만 담은 두 파일을 넣는다. 주소는 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에 쓴다 */
-    const install = `npx cherrie add ${names.length ? names.join(" ") : "<부품 이름…>"}` +
+      "여기 없는 아이콘(`data-icon`)을 쓰면 그 아이콘은 그려지지 않고 콘솔에 「Cherrie: 없는 아이콘」 경고만 남는다.";
+    /* CLI(npx @cherrie-labs/ui add)가 첫 길이다. 제품 폴더에 고른 부품만 담은 두 파일을 넣는다. 주소는 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에 쓴다 */
+    const install = `npx @cherrie-labs/ui add ${names.length ? names.join(" ") : "<부품 이름…>"}` +
       (icons.length ? ` --icons ${icons.join(",")}` : "");
     return `<div class="cherrie-stack cherrie-stack--item" data-parts-code>` +
-      `<p class="cherrie-text cherrie-text--sm">제품 폴더에 파일로 넣는다. 고른 부품만 담은 ${code("cherrie/cherrie.css")}·${code("cherrie.js")}가 생기고, 부품을 더하거나 판을 올릴 때 같은 명령(${code("add")}·${code("update")})을 다시 쓴다. React 앱은 ${code("npm i cherrie")} 뒤 ${code("cherrie/react")}에서 가져온다.</p>` +
+      `<p class="cherrie-text cherrie-text--sm">제품 폴더에 파일로 넣는다. 고른 부품만 담은 ${code("cherrie/cherrie.css")}·${code("cherrie.js")}가 생기고, 부품을 더하거나 판을 올릴 때 같은 명령(${code("add")}·${code("update")})을 다시 쓴다. React 앱은 ${code("npm i @cherrie-labs/ui")} 뒤 ${code("@cherrie-labs/ui/react")}에서 가져온다.</p>` +
       `<figure class="cherrie-code-block cherrie-code-block--wrap" data-cherrie="code-block" data-lang="bash" data-parts-install><pre><code>${esc(install)}</code></pre></figure>` +
       `<p class="cherrie-text cherrie-text--sm" data-parts-size>파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 주소로 부른다. ${esc(size)}</p>` +
       `<figure class="cherrie-code-block cherrie-code-block--wrap" data-cherrie="code-block" data-lang="html" data-max-height="200"><pre><code>${esc(P.html(u).join("\n"))}</code></pre></figure>` +
@@ -312,13 +312,13 @@
     drawer.id = "site-menu";
     drawer.setAttribute("data-cherrie", "drawer");
     drawer.setAttribute("aria-labelledby", "site-menu-title");
-    drawer.innerHTML = `<section class="cherrie-drawer cherrie-drawer--left"><div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title" id="site-menu-title">Cherrie</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div><div class="cherrie-drawer__body"><nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="전체 메뉴">${sectionItems()}${HAS_SIDE ? tree("m", SIDE_GROUPS) : ""}<div data-filter-room aria-hidden="true"></div></nav></div></section>`;
+    drawer.innerHTML = `<section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel"><div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title" id="site-menu-title">Cherrie</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div><div class="cherrie-drawer__body" data-cherrie-part="body"><nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="전체 메뉴">${sectionItems()}${HAS_SIDE ? tree("m", SIDE_GROUPS) : ""}<div data-filter-room aria-hidden="true"></div></nav></div></section>`;
     document.body.appendChild(drawer);
     /* 서랍은 막대가 접히는 폭(1023px 이하)에서만 쓴다. 연 채 창을 넓히면 구역 링크·왼쪽 탐색이 다시 보이므로 서랍을 닫는다.
        서랍이 body 에 있어 앱 틀의 넓은 화면 숨김 규칙이 걸리지 않고, CSS 로 숨기기만 하면 열린 <dialog> 가 쪽을 계속 막는다 */
     if (window.matchMedia) {
       const wide = matchMedia("(min-width: 1024px)");
-      const shut = () => { if (!wide.matches || !drawer.open) return; if (window.Cherrie && Cherrie.drawer) Cherrie.drawer.close(drawer); else drawer.close(); };
+      const shut = () => { if (!wide.matches || !drawer.open) return; if (window.Cherrie && Cherrie.get(drawer)) Cherrie.get(drawer).close(); else drawer.close(); };
       if (wide.addEventListener) wide.addEventListener("change", shut); else if (wide.addListener) wide.addListener(shut);
     }
     const palette = document.createElement("dialog");
@@ -328,7 +328,7 @@
     palette.setAttribute("aria-label", "문서 검색");
     palette.setAttribute("data-empty-title", "「{q}」에 맞는 결과가 없다");
     palette.setAttribute("data-empty-text", "검색어를 바꾼다.");
-    palette.innerHTML = `<div class="cherrie-command-palette__panel"><div class="cherrie-command-palette__search"><i class="cherrie-icon" data-icon="magnifying-glass"></i><span class="cherrie-command-palette__crumb" hidden></span><input class="cherrie-command-palette__input" type="text" placeholder="부품·토큰·클래스·쪽 검색" aria-label="부품·토큰·클래스·쪽 검색"></div><div class="cherrie-command-palette__list"></div><div class="cherrie-command-palette__empty" hidden><div class="cherrie-command-palette__empty-actions cherrie-empty__actions"><button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-search-clear>검색어 지우기</button><a class="cherrie-btn cherrie-btn--text cherrie-btn--sm" href="${esc(href("components.html"))}">컴포넌트 목록</a></div></div><div class="cherrie-command-palette__foot"><span><kbd class="cherrie-kbd">↑</kbd><kbd class="cherrie-kbd">↓</kbd> 이동</span><span><kbd class="cherrie-kbd">↵</kbd> 열기</span><span><kbd class="cherrie-kbd">esc</kbd> 닫기</span></div></div>`;
+    palette.innerHTML = `<div class="cherrie-command-palette__panel" data-cherrie-part="panel"><div class="cherrie-command-palette__search"><i class="cherrie-icon" data-icon="magnifying-glass"></i><span class="cherrie-command-palette__crumb" data-cherrie-part="crumb" hidden></span><input class="cherrie-command-palette__input" type="text" placeholder="부품·토큰·클래스·쪽 검색" aria-label="부품·토큰·클래스·쪽 검색"></div><div class="cherrie-command-palette__list" data-cherrie-part="list"></div><div class="cherrie-command-palette__empty cherrie-empty" data-cherrie-part="empty" hidden><div class="cherrie-command-palette__empty-actions cherrie-empty__actions"><button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-search-clear>검색어 지우기</button><a class="cherrie-btn cherrie-btn--text cherrie-btn--sm" href="${esc(href("components.html"))}">컴포넌트 목록</a></div></div><div class="cherrie-command-palette__foot"><span><kbd class="cherrie-kbd">↑</kbd><kbd class="cherrie-kbd">↓</kbd> 이동</span><span><kbd class="cherrie-kbd">↵</kbd> 열기</span><span><kbd class="cherrie-kbd">esc</kbd> 닫기</span></div></div>`;
     document.body.appendChild(palette);
     syncThemeButton();
   }
@@ -429,7 +429,9 @@
   }
   function setupSearch() {
     const dlg = document.getElementById("docs-search");
-    if (!dlg || !window.Cherrie || !Cherrie.commandPalette) return;
+    if (!dlg || !window.Cherrie || !Cherrie.get) return;
+    const palette = Cherrie.get(dlg);
+    if (!palette) return;
     const input = dlg.querySelector(".cherrie-command-palette__input");
     const ALL = allItems();
     ALL.forEach(it => { targets[it.id] = it.href; });
@@ -447,15 +449,15 @@
       });
       return GROUPS.reduce((a, g) => a.concat((by[g] || []).sort((x, y) => x.rank - y.rank || x.it.name.length - y.it.name.length).slice(0, LIMIT[g]).map(x => x.it)), []);
     }
-    Cherrie.commandPalette.setItems(dlg, PAGES);
+    palette.setItems(PAGES);
     /* 팔레트가 입력을 그리기 전에(캡처 단계) 항목을 검색어에 맞는 부분으로 바꿔 둔다 */
-    dlg.addEventListener("input", e => { if (e.target === input) Cherrie.commandPalette.setItems(dlg, subset(input.value)); }, true);
-    dlg.addEventListener("cherrie-command-palette:open", () => { Cherrie.commandPalette.setItems(dlg, subset(input.value)); });
+    dlg.addEventListener("input", e => { if (e.target === input) palette.setItems(subset(input.value)); }, true);
+    dlg.addEventListener("cherrie-command-palette:open", () => { palette.setItems(subset(input.value)); });
     dlg.addEventListener("cherrie-command-palette:run", e => { const h = targets[e.detail.id]; if (h) location.href = h; });
     /* 쪽 안 iframe(미리보기 문서)에서 넘어오는 ⌘K(armatura:shortcut 메시지)는 CommandPalette 가 받는다(배포 묶음) */
     /* 주소의 ?search=<검색어> 로 열린 채 시작한다(점검·캡처용 상태) */
     if (params.has("search")) {
-      Cherrie.commandPalette.open(dlg);
+      palette.open();
       input.value = params.get("search");
       input.dispatchEvent(new Event("input", { bubbles: true }));
     }
@@ -472,12 +474,13 @@
   function refreshToc() {
     const toc = document.getElementById("page-toc");
     const view = document.getElementById("view");
-    if (toc && view && window.Cherrie && Cherrie.toc) {
+    const tocApi = toc && window.Cherrie && Cherrie.get ? Cherrie.get(toc) : null;
+    if (tocApi && view) {
       /* 기본은 h2 절만. 하위 절까지 넣으려면 쪽의 body 에 data-toc-levels="3" 을 단다 */
       const deep = document.body.getAttribute("data-toc-levels") === "3";
-      const n = Cherrie.toc.fromHeadings(toc, view, deep ? "h2[id], h3[id]" : "h2[id]");
+      const n = tocApi.fromHeadings(view.id, deep ? "h2[id], h3[id]" : "h2[id]");
       toc.parentNode.hidden = n < 3;
-      Cherrie.toc.refresh(toc);
+      tocApi.refresh();
     }
     /* 주소의 #절로 왔으면 본문이 그려진 뒤 한 번 그 절로 간다 */
     if (location.hash && !jumped) {

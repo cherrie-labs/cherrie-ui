@@ -1,10 +1,10 @@
 // 소비자 시험: 정밀 타입. 사건 prop 의 detail 추론, 명령형 API 의 서명, 닫힌 prop, 옵션의 값 목록, 부위 목록.
 // 부품마다의 음성 사례는 consumer-neg.mjs 가 만든다(neg.tsx). 여기는 손으로 고른 대표 사례와 양성 사례다.
 import * as React from "react";
-import { Button, DataTable, Dialog, Tabs, Combobox, Upload, createComponent } from "cherrie/react";
-import type { ApiOf } from "cherrie/react";
-import { dialog, datatable, createMachine, bundle } from "cherrie/headless";
-import type { AnySpec, ComponentSpec, DatatableApi, DatatableEvents, SpecApi, SpecEvents } from "cherrie/headless";
+import { Button, DataTable, Dialog, Tabs, Combobox, Upload, createComponent } from "@cherrie-labs/ui/react";
+import type { ApiOf } from "@cherrie-labs/ui/react";
+import { dialog, datatable, createMachine, bundle } from "@cherrie-labs/ui/headless";
+import type { AnySpec, ComponentSpec, DatatableApi, DatatableEvents, SpecApi, SpecEvents } from "@cherrie-labs/ui/headless";
 
 // 사건: 줄 안 함수의 detail 이 명세의 사건 표에서 추론된다
 export function Events(): React.ReactElement {

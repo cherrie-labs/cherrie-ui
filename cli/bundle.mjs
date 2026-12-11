@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { CliError } from "./errors.mjs";
 import { parseParts, resolve } from "./parts.mjs";
+import { RUN } from "./paths.mjs";
 import { LOCAL_TAG, checkTag, latestTag, layerNameOf, openSource, textOf } from "./source.mjs";
 
 export const DEFAULT_DIR = "cherrie";
@@ -61,7 +62,7 @@ export async function build({ src, min, components, icons }) {
   const partsTxt = await textOf(src, "dist/parts.txt");
   const data = parseParts(partsTxt);
   const { ops, unknown, unknownIcons } = resolve(data, components, icons);
-  if (unknown.length) throw new CliError(`없는 부품: ${unknown.join(" ")}(이름은 cherrie list)`);
+  if (unknown.length) throw new CliError(`없는 부품: ${unknown.join(" ")}(이름은 ${RUN} list)`);
   if (unknownIcons.length) throw new CliError(`없는 아이콘: ${unknownIcons.join(" ")}(이름은 문서 사이트 기초 > 아이콘)`);
 
   let layer = null;
@@ -82,7 +83,8 @@ export async function build({ src, min, components, icons }) {
       if (min) await addCss(`dist/parts/css/${stem(file)}.min.css`);
       else await addCss(`src/css/${file}`, `/* ── ${file} ── */\n`);
     } else if (kind === "js") {
-      if (min) await addJs(`dist/parts/js/${stem(file)}.min.js`);
+      // 헤드리스 조각(h-*.js)은 빌드가 코어에서 만든 파일이라 src/js 에 원본이 없다. 원본으로 받아도 압축판을 쓴다
+      if (min || file.startsWith("h-")) await addJs(`dist/parts/js/${stem(file)}.min.js`);
       else await addJs(`src/js/${file}`, `/* ── ${file} ── */\n`);
     } else if (kind === "icon") {
       await addJs(`dist/parts/icons/${file}.min.js`);
@@ -98,13 +100,13 @@ export async function build({ src, min, components, icons }) {
 
 function header(tag, min, components, icons) {
   const mode = min ? "압축판" : "원본";
-  return `Cherrie @${tag} — cherrie add 로 받은 ${mode}. 손으로 고치지 않는다. 다시 만들기: cherrie update\n   부품: ${components.join(" ") || "없음"}\n   더한 아이콘: ${icons.join(" ") || "없음"}`;
+  return `Cherrie @${tag} — ${RUN} add 로 받은 ${mode}. 손으로 고치지 않는다. 다시 만들기: ${RUN} update\n   부품: ${components.join(" ") || "없음"}\n   더한 아이콘: ${icons.join(" ") || "없음"}`;
 }
 
 const kb = (s) => `${(Buffer.byteLength(s) / 1024).toFixed(1)}KB`;
 
 const LEGACY_HINT = (dir) => `${path.join(dir, LEGACY_STATE)}(0.1 판 기록)이 있다. 0.1 판 파일(armatura.css 등)은 지우지 않는다. `
-  + "먼저 cherrie migrate <제품 폴더>로 제품 마크업을 새 이름으로 옮기고, 그다음 cherrie update --from-armatura 를 돈다. 옛 파일은 .bak 으로 남는다";
+  + `먼저 ${RUN} migrate <제품 폴더>로 제품 마크업을 새 이름으로 옮기고, 그다음 ${RUN} update --from-armatura 를 돈다. 옛 파일은 .bak 으로 남는다`;
 
 /** 0.1 판 파일을 .bak 으로 옮긴다(지우지 않는다). 같은 .bak 이 있으면 .bak.1, .bak.2 … */
 function backupLegacy(dir) {
@@ -120,6 +122,32 @@ function backupLegacy(dir) {
   return moved;
 }
 
+// 제품 루트(현재 폴더)에서 에이전트가 읽는 규칙 파일. 0.1 안내는 여기에 <폴더>/AGENTS.armatura.md 를 적게 했다
+const AGENTS_FILES = ["AGENTS.md", "CLAUDE.md"];
+const slashDir = (/** @type {string} */ d) => d.split(path.sep).join("/").replace(/^(?:\.\/)+/, "").replace(/\/+$/, "");
+const escRe = (/** @type {string} */ s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** 옛 규칙 요약 경로와 새 경로(제품 루트 기준, / 로 가른다) @param {string} legacyDir @param {string} dir @returns {[string, string]} */
+export const agentsPaths = (legacyDir, dir) => [`${slashDir(legacyDir)}/AGENTS.armatura.md`, `${slashDir(dir)}/AGENTS.cherrie.md`];
+
+/**
+ * 제품 루트의 AGENTS.md·CLAUDE.md 에 적힌 <옛 폴더>/AGENTS.armatura.md 를 <새 폴더>/AGENTS.cherrie.md 로 고친다.
+ * 앞이 이름 글자·.·/ 면 다른 경로의 일부라 두고, ./ 로 시작하는 꼴은 고친다(install.sh 의 sed 와 같은 규칙). 고친 파일 이름을 돌려준다
+ * @param {string} legacyDir @param {string} dir @returns {string[]}
+ */
+export function relinkAgents(legacyDir, dir) {
+  const [from, to] = agentsPaths(legacyDir, dir);
+  const re = new RegExp(`(^|[^A-Za-z0-9_./-]|\\./)${escRe(from)}`, "gm");
+  return AGENTS_FILES.filter((name) => {
+    if (!fs.existsSync(name)) return false;
+    const text = fs.readFileSync(name, "utf8");
+    const next = text.replace(re, (/** @type {string} */ _m, /** @type {string} */ before) => before + to);
+    if (next === text) return false;
+    fs.writeFileSync(name, next, "utf8");
+    return true;
+  });
+}
+
 async function resolveSource(args, tagWanted) {
   const source = args.source ?? process.env.CHERRIE_SOURCE;
   if (source) return openSource({ source });
@@ -131,12 +159,13 @@ export async function runBundle(cmd, args, io) {
   const legacyDir = findDir(args);
   const old = readState(legacyDir);
   const fromLegacy = Boolean(old?.legacy);
-  if (fromLegacy && !(cmd === "update" && args.fromArmatura)) throw new CliError(LEGACY_HINT(legacyDir));
+  // 0.1 기록이 있으면 쓰는 명령(add·remove·update)은 거절한다. 읽기만 하는 list 와 update --from-armatura 는 받는다
+  if (fromLegacy && cmd !== "list" && !(cmd === "update" && args.fromArmatura)) throw new CliError(LEGACY_HINT(legacyDir));
   if (args.fromArmatura && !fromLegacy) throw new CliError("--from-armatura 는 0.1 판 기록(armatura.json)이 있을 때만 쓴다");
   if (old?.tag && !fromLegacy) checkTag(old.tag, "기록된 판");
   // 0.1 기록에서 옮길 때는 새 폴더(기본 cherrie)에 만든다. 기록이 새 판이면 그 폴더에서 이어 간다
   const dir = fromLegacy ? (args.dir ?? DEFAULT_DIR) : legacyDir;
-  if (fromLegacy && readState(dir) && !readState(dir).legacy) throw new CliError(`${dir} 에 이미 cherrie.json 이 있다. 그 폴더에서 cherrie update 를 돈다`);
+  if (fromLegacy && readState(dir) && !readState(dir).legacy) throw new CliError(`${dir} 에 이미 cherrie.json 이 있다. 그 폴더에서 ${RUN} update 를 돈다`);
   const names = words(args.positional);
   const iconsArg = words(args.icons);
 
@@ -145,7 +174,7 @@ export async function runBundle(cmd, args, io) {
   let icons;
   let min;
   if (cmd === "add") {
-    if (!names.length && !iconsArg.length) throw new CliError("더할 부품이 없다. 예: cherrie add Button Dialog");
+    if (!names.length && !iconsArg.length) throw new CliError(`더할 부품이 없다. 예: ${RUN} add Button Dialog`);
     if (old?.tag && args.tag && args.tag !== old.tag) {
       throw new CliError(`이미 ${old.tag} 로 받았다. 판을 바꾸려면 update --tag ${args.tag}`);
     }
@@ -169,7 +198,7 @@ export async function runBundle(cmd, args, io) {
     icons = old.icons;
     min = args.min ?? old.min;
   } else {
-    tag = args.tag || old?.tag || null; // list
+    tag = args.tag || (fromLegacy ? null : old?.tag) || null; // list. 0.1 기록의 판(v0.1.N)은 쓰지 않는다
   }
 
   const source = args.source ?? process.env.CHERRIE_SOURCE;
@@ -194,6 +223,7 @@ export async function runBundle(cmd, args, io) {
   write("AGENTS.cherrie.md", built.agents);
   write(STATE, stateText({ tag: recordedTag, min, components, icons, project: old?.project ?? null }));
   const moved = fromLegacy ? backupLegacy(legacyDir) : [];
+  const relinked = fromLegacy ? relinkAgents(legacyDir, dir) : [];
 
   const mode = min ? "압축판" : "원본";
   io.out(`Cherrie(${recordedTag})를 ${dir}/ 에 넣었다 (${mode} · CSS ${kb(head + built.css)} · JS ${kb(head + built.js)}${built.layer ? ` · 층 ${built.layer}` : ""})`);
@@ -202,6 +232,9 @@ export async function runBundle(cmd, args, io) {
   if (fromLegacy) {
     io.out(`  0.1 판 파일은 지우지 않고 ${legacyDir}/ 안에서 이름만 바꿨다: ${moved.join(" ")}`);
     io.out(`  화면의 링크를 ${dir}/cherrie.css · ${dir}/cherrie.js 로 바꾼다. 필요 없어지면 .bak 파일은 직접 지운다`);
+    const [from, to] = agentsPaths(legacyDir, dir);
+    for (const name of relinked) io.out(`  ${name}: ${from} 을(를) ${to} 로 고쳤다`);
+    if (!relinked.length) io.out(`  제품의 AGENTS.md(없으면 CLAUDE.md)에 「화면 규칙은 ${to} 를 따른다」를 더한다`);
   }
   if (!old?.tag) {
     io.out("");
@@ -212,7 +245,7 @@ export async function runBundle(cmd, args, io) {
     io.out(`  <script src="${dir}/cherrie.js" defer></script>`);
     io.out("");
     io.out(`에이전트에게 맡기면 제품의 AGENTS.md(없으면 CLAUDE.md)에 「화면 규칙은 ${dir}/AGENTS.cherrie.md 를 따른다」를 더한다.`);
-    io.out("부품 마크업은 cherrie docs <부품> 으로 본다.");
+    io.out(`부품 마크업은 ${RUN} docs <부품> 으로 본다.`);
   }
   return 0;
 }

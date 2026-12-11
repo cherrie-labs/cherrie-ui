@@ -48,6 +48,29 @@ const EDGE = [
   '<dialog><button class="ui-btn ui-btn--danger">지우기</button></dialog>\n<dialog role="alertdialog"><button data-ui-part="cancel">취소</button></dialog>\n<dialog role="alertdialog"><button>확인</button></dialog>',
   '<div class="ui-chat__msg"><p class="ui-chat__text x">a</p><button class="ui-chat__retry" data-cherrie-part="retry"></button></div><button className="ui-composer__stop"/>',
   '<li data-active role="option">\u2028<div data-active>\v<li role=option data-active>',
+  // \uc2a4\ud06c\ub9bd\ud2b8 \ud638\ucd9c(rules.json call, Python \ud310 calls.py)
+  'Armatura.dialog.open(document.getElementById("a"), { x: [1, 2] }); Armatura.stepper.set(el, 2); Cherrie.chat.scrollToEnd(l, false)',
+  "Cherrie.pagination.set(`p-${f(\")\", [1, 2])}`, ',', 3) Cherrie.toc.build( nav ,\n  [{ id: 'a', label: \"(\" }]\n) Cherrie.dialog.open(Cherrie.stepper.get(s) ? a : b)",
+  "Cherrie.dialog.open() Cherrie.dialog.open(...args) btn.onclick = Cherrie.dialog.close; Cherrie.dialog.open('a) Cherrie.dialog.open(a, (b)",
+  "Cherrie.accordion.toggle(d, true) Cherrie.sidebar.select(i) Cherrie.select.sync(s) Cherrie.modal.open(x) Cherrie.nowFor(el) const U = Cherrie.dateUtil; Cherrie.numberInput.getValue(n)",
+  "Cherrie.toast.show({ text: '\uc800\uc7a5' });\nconst t = Cherrie.toast.show(o);\nif (ok) {\n  Cherrie.toast.show(o)\n}\nCherrie.toast.show(o)\n  .close()\nx => Cherrie.toast.show(o)\nif (ok) { Cherrie.toast.show(o) }",
+  'Cherrie.icon("x"); Cherrie.datatable.setRows(t, h); Cherrie.chat.append(l, m); Cherrie.toast({}); Cherrie.get("a")?.open(); MyCherrie.dialog.open(x); Cherrie.dialogs.open(x)',
+  'on("ui-dialog-open", f); on("cherrie-dialog-close", f); on("cherrie-dialog:open", f) Cherrie.dialog.open(`a${"}"}`, \'\\\'\') Cherrie.dialog.open(\u{1F600}, "\u{1F600}\\\u{1F600}")',
+  // 검토 5: 같음 시험이 덮지 않던 분기(EXPR_AFTER 의 :, 문자열 안 줄바꿈, ( 앞 줄바꿈, 문장 앞의 ), 템플릿 ${)
+  "a ? Cherrie.toast.show(o)\n: b\nCherrie.toast.show(o)\n:x",
+  "Cherrie.dialog.open('a\nb') Cherrie.dialog.open(\"x\r\") Cherrie.dialog.open(`a\nb`, c)",
+  "Cherrie.dialog.open\n(x) Cherrie.dialog.open \t(y) Cherrie.dialog.open\r\n(z)",
+  "if (ok) Cherrie.toast.show(o); while (x) Cherrie.toast.show(p)\nfor (;;) Cherrie.toast.show(q).close()",
+  "Cherrie.dialog.open(`a${b}`, c) Cherrie.dialog.open(`${`x${y}`}`) Cherrie.dialog.open(`\\${a}`, `}`) Cherrie.dialog.open(`${a}${b}`.trim(), `${c})`)",
+  // 검토 6: 인자 안 주석·정규식, 문자열·주석 안 호출, 사건 속성, 구조 분해·?.·[…], 대상 없을 때 반환이 바뀌는 호출
+  "Cherrie.dialog.open(a /* ) */) Cherrie.dialog.open(a // x, y\n, c) Cherrie.dialog.open(a, b /* , */) Cherrie.dialog.open(a /* )",
+  "Cherrie.dialog.open(/\\)/.test(s) ? a : b) Cherrie.dialog.open(a, /x/) Cherrie.dialog.open(a / 2, b) Cherrie.dialog.open((a) / 2) Cherrie.dialog.open(f(() => { a; /x/ }))",
+  'x = "Cherrie.dialog.open(x)"; y = \'Cherrie.toast.show(o)\'; `Cherrie.dialog.open(x)`; `${Cherrie.dialog.open(x)}` // Cherrie.dialog.open(x)',
+  "/* Cherrie.dialog.open(x) */ Cherrie.dialog.open(y)\n/**\n * Cherrie.dialog.open(x)\n */\nCherrie.dialog.open(z) /* a */ x /* Cherrie.dialog.open(w)\n */ Cherrie.dialog.open(v)",
+  "src/*.js\nCherrie.dialog.open(x)\n'/*' Cherrie.dialog.open(y)\n// /*\nCherrie.dialog.open(z)",
+  '<button onclick="Armatura.dialog.open(\'d\')" title="Cherrie.dialog.open(x)"> <a onclick = \'Cherrie.toast.show({ text: "a" })\'>',
+  "const { dialog } = Cherrie; const {\n dialog,\n toast: T\n} = window.Armatura; let { get, icon } = Cherrie; Cherrie?.dialog.open(x) Cherrie['dialog'].open(x) Armatura['dialog'].open(x) Armatura?.[\"stepper\"].get(s) Cherrie [ `toast` ]",
+  "n = Armatura.stepper.get(s); p = Cherrie.pagination.get(el); t = Cherrie.timer.state(el); on = Cherrie.toggleButton.isOn(b); Cherrie.stepper.get()",
 ];
 
 function corpus() {
@@ -108,10 +131,16 @@ describe("Python 판과 같은 답", { skip: !have && "python3 가 없다" }, ()
       "mixed.css": Buffer.from(".ui-btn {\r\n}\n@layer armatura {}\n"),
       "theme.css": Buffer.from("@theme { --font-sans: x; }\n.a { font-family: var(--font-sans), ui-monospace; }\n"),
       "noop.txt": Buffer.from("그대로\n"),
+      "armatura/armatura.css": Buffer.from(".ui-btn{}\n"),
+      "web/cherrie/cherrie.css": Buffer.from(".ui-btn{}\n"),
+      "build/x.css": Buffer.from(".ui-btn{}\n"),
     };
     const mk = () => {
       const d = fs.mkdtempSync(path.join(os.tmpdir(), "cherrie-parity-files-"));
-      for (const [n, b] of Object.entries(files)) fs.writeFileSync(path.join(d, n), b);
+      for (const [n, b] of Object.entries(files)) {
+        fs.mkdirSync(path.dirname(path.join(d, n)), { recursive: true });
+        fs.writeFileSync(path.join(d, n), b);
+      }
       return d;
     };
     const a = mk();

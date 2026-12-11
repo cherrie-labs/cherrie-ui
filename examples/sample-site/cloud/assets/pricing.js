@@ -37,11 +37,11 @@ App.ready(() => {
   planSel.value = plans.some(p => p.id === Q.get("plan")) ? Q.get("plan") : "pro";
   const startBuild = Number(Q.get("build")), startBand = Number(Q.get("band"));
   /* 주소 값은 NumberInput API 로 넣는다(입력 칸 value 만 바꾸면 부품이 가진 값과 어긋난다) */
-  if (Q.has("build") && startBuild >= 0 && startBuild <= 100000) Cherrie.numberInput.setValue(buildBox, startBuild);
-  if (Q.has("band") && startBand >= 0 && startBand <= 50000) Cherrie.numberInput.setValue(bandBox, startBand);
+  if (Q.has("build") && startBuild >= 0 && startBuild <= 100000) Cherrie.get(buildBox).setValue(startBuild);
+  if (Q.has("band") && startBand >= 0 && startBand <= 50000) Cherrie.get(bandBox).setValue(startBand);
 
   const read = (box, input) => {
-    const v = Cherrie.numberInput.getValue(box);
+    const v = Cherrie.get(box).getValue();
     return v != null ? v : Number(String(input.value).replace(/[^\d]/g, "")) || 0;
   };
   /* 한 요금제의 월 요금. 취미는 넘어도 더 내지 않고(못 쓰고) 0원이다 */

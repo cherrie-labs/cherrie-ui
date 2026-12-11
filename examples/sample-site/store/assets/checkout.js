@@ -29,7 +29,7 @@ App.boot((data, view) => {
   }
 
   const CHECK = '<svg class="cherrie-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg>';
-  view.innerHTML = `<div class="cherrie-stack cherrie-stack--section"><div class="cherrie-heading-group"><h1 class="cherrie-heading cherrie-heading--1" id="page-title">주문하기</h1><p class="cherrie-heading__desc" id="page-desc">${esc(App.shipNote(data))}</p></div><ol class="cherrie-stepper" data-cherrie="stepper" id="stepper" aria-label="주문 단계">${STEPS.map((s, i) => `<li class="cherrie-stepper__step"${i < step ? ' data-status="done"' : ""}${i === step ? ' aria-current="step"' : ""}><span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">${i + 1}</span>${CHECK}</span><span class="cherrie-stepper__body"><span class="cherrie-stepper__title">${s.title}<span class="cherrie-sr-only cherrie-stepper__status"> (${i < step ? "완료" : i === step ? "진행 중" : "예정"})</span></span><span class="cherrie-stepper__desc">${s.desc}</span></span></li>`).join("")}</ol><div class="cherrie-grid cherrie-grid--12 cherrie-grid--gap-section cherrie-grid--top" id="layout"><div class="cherrie-grid__span-8" id="panel"></div><aside class="cherrie-grid__span-4 app-summary" aria-labelledby="sum-t" id="summary"></aside></div></div>`;
+  view.innerHTML = `<div class="cherrie-stack cherrie-stack--section"><div class="cherrie-heading-group"><h1 class="cherrie-heading cherrie-heading--1" id="page-title">주문하기</h1><p class="cherrie-heading__desc" id="page-desc">${esc(App.shipNote(data))}</p></div><ol class="cherrie-stepper" data-cherrie="stepper" id="stepper" aria-label="주문 단계">${STEPS.map((s, i) => `<li class="cherrie-stepper__step"${i < step ? ' data-status="done"' : ""}${i === step ? ' aria-current="step"' : ""}><span class="cherrie-stepper__marker"><span class="cherrie-stepper__num" aria-hidden="true">${i + 1}</span>${CHECK}</span><span class="cherrie-stepper__body"><span class="cherrie-stepper__title">${s.title}<span class="cherrie-sr-only cherrie-stepper__status" data-cherrie-part="status"> (${i < step ? "완료" : i === step ? "진행 중" : "예정"})</span></span><span class="cherrie-stepper__desc">${s.desc}</span></span></li>`).join("")}</ol><div class="cherrie-grid cherrie-grid--12 cherrie-grid--gap-section cherrie-grid--top" id="layout"><div class="cherrie-grid__span-8" id="panel"></div><aside class="cherrie-grid__span-4 app-summary" aria-labelledby="sum-t" id="summary"></aside></div></div>`;
   const panel = document.getElementById("panel");
   const stepper = document.getElementById("stepper");
 
@@ -42,7 +42,7 @@ App.boot((data, view) => {
     { id: "f-address", key: "address", test(v) { return v.trim().length >= 5; }, missing: "도로명 주소를 입력해 주세요.", invalid: "도로명과 건물 번호까지 입력해 주세요." }
   ];
   /* 주소가 덜 채워진 채 뒤 단계를 열면 배송지 단계로 돌아간다 */
-  if (step > 0 && !valid().ok) { step = 0; Cherrie.stepper.set(stepper, 0); }
+  if (step > 0 && !valid().ok) { step = 0; Cherrie.get(stepper).set(0); }
   function valid() {
     const errors = RULES.filter(r => !r.test(order[r.key] || "")).map(r => ({
       id: r.id,
@@ -82,7 +82,7 @@ App.boot((data, view) => {
     return name + (r.extra ? ` (추가 배송비 ${won(r.extra)})` : "");
   }
   function stepAddress() {
-    panel.innerHTML = `<div class="cherrie-stack cherrie-stack--block"><h2 class="cherrie-heading cherrie-heading--2" id="addr-t">어디로 보낼까요</h2><form class="cherrie-form-layout" data-cherrie="form-layout" id="addr-form" novalidate aria-labelledby="addr-t"><div class="cherrie-alert cherrie-alert--danger cherrie-form-layout__summary" role="alert" tabindex="-1" hidden><i class="cherrie-icon" data-icon="warning-circle"></i><div class="cherrie-alert__body"><div class="cherrie-alert__title">입력을 확인해 주세요</div><ul class="cherrie-form-layout__errors"></ul></div></div><fieldset class="cherrie-form-layout__group"><legend class="cherrie-form-layout__legend">받는 분</legend><div class="cherrie-form-layout__row">${field("f-name", "이름", inp("f-name", "name", 'type="text" autocomplete="name" required maxlength="30"'))}${field("f-phone", "연락처", inp("f-phone", "phone", 'type="tel" autocomplete="tel" inputmode="tel" required placeholder="010-1234-5678"'), "배송 기사가 이 번호로 연락합니다.")}</div></fieldset><fieldset class="cherrie-form-layout__group"><legend class="cherrie-form-layout__legend">주소</legend><p class="cherrie-form-layout__desc">제주는 ${won(regionOf("제주특별자치도").extra)}, 울릉군 같은 도서산간은 ${won(regionOf("경상북도").extra)}의 배송비가 더 붙고 하루이틀 더 걸립니다.</p><div class="cherrie-form-layout__row">${field("f-region", "지역", `<div class="cherrie-select-wrap"><select class="cherrie-select" id="f-region" name="region" required><option value="">골라 주세요</option>${data.regions.map(r => `<option value="${esc(r.sido)}"${order.region === r.sido ? " selected" : ""}>${esc(regionLabel(r))}</option>`).join("")}</select><i class="cherrie-icon" data-icon="caret-down" aria-hidden="true"></i></div>`)}${field("f-zip", "우편번호", inp("f-zip", "zip", 'type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" required placeholder="숫자 5자리"'))}</div>${field("f-address", "도로명 주소", inp("f-address", "address", 'type="text" autocomplete="street-address" required'))}${field("f-detail", "상세 주소", inp("f-detail", "detail", 'type="text" autocomplete="address-line2" maxlength="80"'), "", true)}</fieldset><fieldset class="cherrie-form-layout__group"><legend class="cherrie-form-layout__legend">배송 요청 사항</legend><div class="cherrie-field"><label class="cherrie-field__label" for="f-memo">기사님께 남길 말 <span class="cherrie-field__opt">(선택)</span></label><textarea class="cherrie-input" id="f-memo" name="memo" rows="2" maxlength="50" aria-describedby="f-memo-c">${esc(order.memo)}</textarea><div class="cherrie-field__count" id="f-memo-c">${order.memo.length} / 50</div></div></fieldset><div class="cherrie-form-layout__actions"><a class="cherrie-btn cherrie-btn--text" href="cart.html">장바구니로</a><button type="submit" class="cherrie-btn cherrie-btn--primary">결제 수단 고르기</button></div></form></div>`;
+    panel.innerHTML = `<div class="cherrie-stack cherrie-stack--block"><h2 class="cherrie-heading cherrie-heading--2" id="addr-t">어디로 보낼까요</h2><form class="cherrie-form-layout" data-cherrie="form-layout" id="addr-form" novalidate aria-labelledby="addr-t"><div class="cherrie-alert cherrie-alert--danger cherrie-form-layout__summary" role="alert" tabindex="-1" hidden><i class="cherrie-icon" data-icon="warning-circle"></i><div class="cherrie-alert__body"><div class="cherrie-alert__title">입력을 확인해 주세요</div><ul class="cherrie-form-layout__errors"></ul></div></div><fieldset class="cherrie-form-layout__group"><legend class="cherrie-form-layout__legend">받는 분</legend><div class="cherrie-form-layout__row">${field("f-name", "이름", inp("f-name", "name", 'type="text" autocomplete="name" required maxlength="30"'))}${field("f-phone", "연락처", inp("f-phone", "phone", 'type="tel" autocomplete="tel" inputmode="tel" required placeholder="010-1234-5678"'), "배송 기사가 이 번호로 연락합니다.")}</div></fieldset><fieldset class="cherrie-form-layout__group"><legend class="cherrie-form-layout__legend">주소</legend><p class="cherrie-form-layout__desc">제주는 ${won(regionOf("제주특별자치도").extra)}, 울릉군 같은 도서산간은 ${won(regionOf("경상북도").extra)}의 배송비가 더 붙고 하루이틀 더 걸립니다.</p><div class="cherrie-form-layout__row">${field("f-region", "지역", `<div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="f-region" name="region" required><option value="">골라 주세요</option>${data.regions.map(r => `<option value="${esc(r.sido)}"${order.region === r.sido ? " selected" : ""}>${esc(regionLabel(r))}</option>`).join("")}</select><i class="cherrie-icon" data-icon="caret-down" aria-hidden="true"></i></div>`)}${field("f-zip", "우편번호", inp("f-zip", "zip", 'type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" required placeholder="숫자 5자리"'))}</div>${field("f-address", "도로명 주소", inp("f-address", "address", 'type="text" autocomplete="street-address" required'))}${field("f-detail", "상세 주소", inp("f-detail", "detail", 'type="text" autocomplete="address-line2" maxlength="80"'), "", true)}</fieldset><fieldset class="cherrie-form-layout__group"><legend class="cherrie-form-layout__legend">배송 요청 사항</legend><div class="cherrie-field"><label class="cherrie-field__label" for="f-memo">기사님께 남길 말 <span class="cherrie-field__opt">(선택)</span></label><textarea class="cherrie-input" id="f-memo" name="memo" rows="2" maxlength="50" aria-describedby="f-memo-c">${esc(order.memo)}</textarea><div class="cherrie-field__count" id="f-memo-c">${order.memo.length} / 50</div></div></fieldset><div class="cherrie-form-layout__actions"><a class="cherrie-btn cherrie-btn--text" href="cart.html">장바구니로</a><button type="submit" class="cherrie-btn cherrie-btn--primary">결제 수단 고르기</button></div></form></div>`;
     App.keepScenario(panel);
     const form = document.getElementById("addr-form");
     form.addEventListener("input", e => {
@@ -102,10 +102,10 @@ App.boot((data, view) => {
       RULES.forEach(r => { setError(r.id, ""); });
       if (!v.ok) {
         v.errors.forEach(x => { setError(x.id, x.message); });
-        Cherrie.formLayout.showSummary(form, v.errors);
+        Cherrie.get(form).showSummary(v.errors);
         return;
       }
-      Cherrie.formLayout.hideSummary(form);
+      Cherrie.get(form).hideSummary();
       goStep(1);
     });
     if (P.get("invalid") === "1") { P.delete("invalid"); form.requestSubmit(); }
@@ -214,7 +214,7 @@ App.boot((data, view) => {
   function done(t) {
     const no = data.customers.orderNo;
     const deposit = order.pay === "deposit";
-    Cherrie.stepper.set(stepper, STEPS.length);
+    Cherrie.get(stepper).set(STEPS.length);
     App.writeCart(App.readCart().filter(l => { const i = App.lineInfo(data, l); return i && i.soldOut; }));
     document.getElementById("page-title").textContent = deposit ? "주문을 받았습니다. 입금을 기다립니다" : "주문을 마쳤습니다";
     document.getElementById("page-desc").textContent = deposit ? "입금을 확인하면 출고합니다." : App.shipNote(data).replace(/결제하면/, "결제한 주문은").replace(/ \S+ 남았습니다\.$/, "");
@@ -240,7 +240,7 @@ App.boot((data, view) => {
   }
   function goStep(i) {
     step = i;
-    Cherrie.stepper.set(stepper, i);
+    Cherrie.get(stepper).set(i);
     render();
     const h = panel.querySelector("h2");
     if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }

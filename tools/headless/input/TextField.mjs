@@ -1,18 +1,11 @@
 // TextField — 입력 부품 묶음(0.2 7단계 input)의 시험 자료. 옛 행동 스크립트: src/js/field.js(폼 검사 field-validate)
 // steps: 미리보기(옛)와 헤드리스 쪽에서 같은 걸음을 돌려 견주는 장면(tools/headless/scenarios.mjs 의 꼴)
-// edits: 헤드리스 쪽 미리보기 마크업에 더하는 것(tools/headless/serve.mjs MARKUP_EDITS 의 꼴)
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
 import { fieldValidate, bad, messageOf, checkable } from '../../../src/headless/core/field-validate.js';
 import { stackAttr, keepAuthorTrue } from '../../../src/headless/dom/attr-merge.js';
 import { liveItems, readsAll } from '../../../src/headless/dom/live.js';
 import { mergeBundles } from '../../../src/headless/vanilla/apply.js';
-
-export const script = 'field.js';
-// 오류 칸의 자리: 옛 스크립트는 .cherrie-field 끝에 둔다. 헤드리스는 클래스를 읽지 않으므로 묶음에 부위 표시를 단다
-export const edits = [
-  { part: null, from: /<div class="cherrie-field">(\s*<label class="cherrie-field__label" for="su-)/g, to: '<div class="cherrie-field" data-cherrie-part="field">$1' }
-];
 
 const submit = p => p.click('#pv-form button[type=submit]');
 

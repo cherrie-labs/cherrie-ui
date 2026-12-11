@@ -178,7 +178,7 @@
     const step = n => n.slice(n.lastIndexOf("-") + 1);
     const strip = `<ol class="app-ramp" aria-label="${esc(g.label)} 단계">${list.map(c => `<li class="app-ramp__step" id="token-${esc(c.name)}" title="${esc(`${c.name} ${c.values.light.resolved}`)}"><span class="app-ramp__chip" style="--_c: var(--cherrie-${esc(c.name)})" aria-hidden="true"></span><span class="app-ramp__label cherrie-text cherrie-text--caption cherrie-text--subtle app-mono"><span class="cherrie-sr-only">${esc(c.name.slice(0, c.name.lastIndexOf("-")))}-</span>${esc(step(c.name))}</span></li>`).join("")}</ol>`;
     const values = tokenTable(`${g.label} 값`, ["토큰", "값"], list.map(c => [H(`<span class="cherrie-table__primary">${S.copyName(c.name, `--cherrie-${c.name}`)}</span>`), H(`<span class="app-mono">${esc(c.values.light.resolved)}</span>`)]), { primary: 1, nowrap: i => i === 1 });
-    const more = `<div class="cherrie-accordion"><details class="cherrie-accordion__item"><summary class="cherrie-accordion__trigger"><span class="cherrie-accordion__title">${esc(g.label)} 값 ${list.length}개</span><i class="cherrie-icon cherrie-accordion__icon" data-icon="caret-down"></i></summary><div class="cherrie-accordion__inner"><div class="cherrie-accordion__content">${values}</div></div></details></div>`;
+    const more = `<div class="cherrie-accordion" data-cherrie="accordion"><details class="cherrie-accordion__item"><summary class="cherrie-accordion__trigger"><span class="cherrie-accordion__title">${esc(g.label)} 값 ${list.length}개</span><i class="cherrie-icon cherrie-accordion__icon" data-icon="caret-down"></i></summary><div class="cherrie-accordion__inner"><div class="cherrie-accordion__content">${values}</div></div></details></div>`;
     return sub(`${esc(g.label)} ${count(list.length)}`, `${strip}${more}`);
   }
   /* 640px 미만 감싸개 폭에서 접는 덩어리(색 쪽의 역할 표 뒤에 둔 원천 규칙 글).
@@ -473,7 +473,7 @@
     const lvs = levelsOf(), lv = D.density.default;
     const comps = D.components.slice(0, 5);
     const groups = D.componentGroups.slice(0, 3);
-    const seg = `<div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="견본의 밀도"><span class="cherrie-segmented__thumb" aria-hidden="true"></span>${lvs.map(l => `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="density-demo" value="${esc(l.id)}"${l.id === lv ? " checked" : ""}><span>${esc(l.name)}</span></label>`).join("")}</div>`;
+    const seg = `<div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="견본의 밀도"><span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>${lvs.map(l => `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="density-demo" value="${esc(l.id)}"${l.id === lv ? " checked" : ""}><span>${esc(l.name)}</span></label>`).join("")}</div>`;
     /* 견본 표는 쌓지 않는다(카드 안 폭이 640 미만인 1200px 화면에서도 행 높이를 보여야 한다). 640px 미만 화면에서는 묶음·한 줄 열을 접어 이름과 행 끝 단추만 남긴다(app.css) */
     const table = `<div class="cherrie-table-wrap app-density-demo__table" data-bleed="off"><table class="cherrie-table"><caption class="cherrie-sr-only">컴포넌트 다섯</caption><thead><tr><th scope="col">이름</th><th scope="col">묶음</th><th scope="col" class="cherrie-table__primary">한 줄</th><th scope="col"><span class="cherrie-sr-only">동작</span></th></tr></thead><tbody>${comps.map(c => `<tr><td class="cherrie-table__nowrap"><code class="cherrie-code">${esc(c.name)}</code></td><td class="cherrie-table__nowrap">${esc((D.componentGroups.find(g => g.id === c.group) || {}).label || c.group)}</td><td class="cherrie-table__primary"><span class="cherrie-table__truncate" title="${esc(S.plain(c.summary || ""))}">${esc(S.plain(c.summary || ""))}</span></td><td><a class="cherrie-btn cherrie-btn--secondary" href="${esc(A.frame.componentHref(c.name))}">문서</a></td></tr>`).join("")}</tbody></table></div>`;
     const cards = `<div class="cherrie-grid cherrie-grid--3 cherrie-grid--gap-section">${groups.map(g => `<article class="cherrie-card"><div class="cherrie-card__head"><h4 class="cherrie-card__title">${esc(g.label)}</h4></div><div class="cherrie-card__body"><p>${esc(`컴포넌트 ${g.count}개`)}</p></div></article>`).join("")}</div>`;
@@ -756,7 +756,7 @@
   function icons(data, view) {
     setup(data);
     const I = data.guides.foundations.icons;
-    const seg = (name, label, opts, value) => `<div class="cherrie-segmented cherrie-segmented--sm" data-cherrie="segmented" role="radiogroup" aria-label="${esc(label)}"><span class="cherrie-segmented__thumb" aria-hidden="true"></span>${opts.map(o => `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="${name}" value="${esc(o[0])}"${o[0] === value ? " checked" : ""}><span>${esc(o[1])}</span></label>`).join("")}</div>`;
+    const seg = (name, label, opts, value) => `<div class="cherrie-segmented cherrie-segmented--sm" data-cherrie="segmented" role="radiogroup" aria-label="${esc(label)}"><span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>${opts.map(o => `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="${name}" value="${esc(o[0])}"${o[0] === value ? " checked" : ""}><span>${esc(o[1])}</span></label>`).join("")}</div>`;
     const sizes = data.size.tokens.filter(t => /^icon-/.test(t.name));
     const sizeCls = { "icon-sm": "cherrie-icon--sm", "icon-md": "", "icon-lg": "cherrie-icon--lg" };
     const used = I.items.filter(i => i.components.length).length;
@@ -1017,7 +1017,7 @@
     const hueFails = R.hue.filter(h => h.gap < h.min).length + R.presetFixed.filter(f => !f.ok).length;
     const stat = (label, n, unit) => `<div class="cherrie-stat"><div class="cherrie-stat__label">${esc(label)}</div><div class="cherrie-stat__value"><span class="cherrie-stat__number">${esc(Cherrie.format ? Cherrie.format.number(n) : n)}</span><span class="cherrie-stat__unit">${unit}</span></div></div>`;
     const summary = `<div class="cherrie-stat-group cherrie-stat-group--joined">${stat("잰 대비", measured, "번")}${stat("대비 미달", fails, "번")}${stat("상태 짝 미달", stateFails, "묶음")}${stat("색상각·프리셋 미달", hueFails, "건")}</div>`;
-    const seg = (name, label, opts, value) => `<div class="cherrie-segmented cherrie-segmented--sm" data-cherrie="segmented" role="radiogroup" aria-label="${esc(label)}"><span class="cherrie-segmented__thumb" aria-hidden="true"></span>${opts.map(o => `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="${name}" value="${esc(o[0])}"${o[0] === value ? " checked" : ""}><span>${esc(o[1])}</span></label>`).join("")}</div>`;
+    const seg = (name, label, opts, value) => `<div class="cherrie-segmented cherrie-segmented--sm" data-cherrie="segmented" role="radiogroup" aria-label="${esc(label)}"><span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>${opts.map(o => `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="${name}" value="${esc(o[0])}"${o[0] === value ? " checked" : ""}><span>${esc(o[1])}</span></label>`).join("")}</div>`;
     const presetSeg = seg("pair-preset", "프리셋", R.presets.map(ps => [ps.id, ps.name]), "");
     let preset = "", filter = "all";
     const current = () => R.presets.find(ps => ps.id === preset);
@@ -1078,7 +1078,6 @@
       const u = view.querySelector("#pair-preset-usage");
       u.innerHTML = inline(current().usage || "");
       u.hidden = !current().usage;
-      if (window.Cherrie && Cherrie.init) Cherrie.init(view.querySelector("#pair-table"));
       if (A.frame.refresh) A.frame.refresh();
     }
     view.querySelector("#pair-preset-usage").hidden = !ps0.usage;
@@ -1087,7 +1086,6 @@
         preset = e.target.value;
         const slot = view.querySelector("#pair-filter-slot");
         slot.innerHTML = filterSeg();
-        if (window.Cherrie && Cherrie.init) Cherrie.init(slot);
         redraw();
       } else if (e.target.name === "pair-filter") {
         filter = e.target.value;

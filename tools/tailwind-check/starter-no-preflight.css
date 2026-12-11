@@ -2,7 +2,7 @@
 @layer theme, base, cherrie, components, utilities;
 
 @import "tailwindcss/theme.css" layer(theme);
-@import "../../dist/armatura.css";
+@import "../../dist/cherrie.css";
 @import "../../dist/tailwind.css";
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 

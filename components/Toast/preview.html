@@ -34,7 +34,7 @@ body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg
     <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-toast='{"tone":"info","title":"새 버전이 있습니다","text":"새로 고치면 최신 화면으로 바뀝니다."}'>안내</button>
   </div>
 </div>
-<div class="pv-set pv-static" data-example="모양" data-example-figure inert aria-hidden="true" data-example-note="뜬 토스트를 멈춘 채 그린 그림이다. 토스트는 마크업으로 두지 않고 `Cherrie.toast.show()` 나 `data-cherrie-toast` 단추로 띄운다">
+<div class="pv-set pv-static" data-example="모양" data-example-figure inert aria-hidden="true" data-example-note="뜬 토스트를 멈춘 채 그린 그림이다. 토스트는 마크업으로 두지 않고 `Cherrie.get('toast-region').show()` 나 `data-cherrie-toast` 단추로 띄운다">
   <div class="pv-cap">모양 — 성공 · 안내 · 오류(되돌리기 단추)</div>
   <div class="cherrie-stack cherrie-stack--8" style="width: min(380px, 100%)">
     <div class="cherrie-toast cherrie-toast--success"><i class="cherrie-icon" data-icon="check-circle"></i><div class="cherrie-toast__body"><div class="cherrie-toast__title">저장했습니다</div></div><button type="button" class="cherrie-toast__close" aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
@@ -44,10 +44,11 @@ body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg
 </div>
 </div>
 <script>document.getElementById('pv-err').addEventListener('click', () => {
-  Cherrie.toast.show({
+  Cherrie.get('toast-region').show({
     tone: 'danger', title: '메시지를 보내지 못했습니다', text: '연결을 확인한 뒤 다시 시도해 주세요.',
-    action: { label: '되돌리기', onClick() { Cherrie.toast.show({ tone: 'success', title: '되돌렸습니다' }); } }
+    action: { label: '되돌리기', onClick() { Cherrie.get('toast-region').show({ tone: 'success', title: '되돌렸습니다' }); } }
   });
 });</script>
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 </body>
 </html>

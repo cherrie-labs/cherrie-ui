@@ -1,4 +1,4 @@
-/* Armatura — 컴포넌트 스타일시트(뼈대 + 기본 스타일). src/css 에서 만든다 — 이 파일을 고치지 않는다.
+/* Cherrie — 컴포넌트 스타일시트(뼈대 + 기본 스타일). src/css 에서 만든다 — 이 파일을 고치지 않는다.
    값은 전부 tokens.css 의 변수에서 온다. 전부 @layer cherrie 안에 있어 층 밖의 제품 CSS 가 늘 이긴다.
    제품 쪽 순서 선언 예: @layer cherrie, product; */
 @layer cherrie {
@@ -2212,7 +2212,7 @@ textarea.cherrie-input { height: auto; min-height: 96px; padding: var(--cherrie-
 .cherrie-input--sm, .cherrie-select--sm { height: var(--cherrie-control-sm); font-size: var(--cherrie-type-body-sm-size); }
 /* 손가락 화면·좁은 폭(640px 미만): 작은 입력 칸·선택 상자도 높이 44px 다. 옆의 44px 단추와 한 높이로 선다 */
 @media (pointer: coarse), (max-width: 639.98px) {
-  .cherrie-input--sm, .cherrie-select--sm { --cherrie-control-sm: 44px; }
+  .cherrie-input--sm, .cherrie-select--sm, .cherrie-select-wrap:has(> select.cherrie-select--sm) > .cherrie-select__trigger { --cherrie-control-sm: 44px; }
 }
 .cherrie-input--lg, .cherrie-select--lg { height: var(--cherrie-control-lg); }
 

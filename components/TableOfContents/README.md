@@ -28,7 +28,7 @@
 
 ```js
 // 본문 제목(h2[id]·h3[id])으로 목록을 만든다. 만든 항목 수를 돌려준다
-Cherrie.toc.fromHeadings(toc, document.getElementById("view"));
+Cherrie.get(toc).fromHeadings("view");
 ```
 
 - 목록은 왼쪽 1px `border-subtle` 선 위에 선다. 링크는 `body-sm`(14/20) `text-2`이고, 하위 절은 24px 들여 쓴다. 두 단계(`h2`·`h3`)까지만 쓴다.
@@ -52,7 +52,7 @@ Cherrie.toc.fromHeadings(toc, document.getElementById("view"));
 - 쪽 끝까지 내려오면 화면 안에 들어온 마지막 절을 고른다. 마지막 절이 짧아도 목차의 마지막 항목이 켜진다.
 - 창이 아니라 상자 안에서 스크롤하면 `data-scroll-target="상자 id"`를 단다. 앱 틀 본문(`cherrie-app-shell__main`) 안의 목차는 따로 달지 않아도 본문을 스크롤 상자로 쓴다.
 - 지금 절이 바뀌면 `cherrie-toc:change`(`detail.id`, `detail.link`)가 오른다.
-- 명령형: `Cherrie.toc.build(el, [{ id, label, level }])` · `.fromHeadings(el, root, selector)` · `.refresh(el)`(본문이 바뀐 뒤 다시 찾기) · `.open(el)` · `.close(el)`.
+- 명령형: `Cherrie.get(뿌리).build([{ id, label, level }])` · `.fromHeadings(본문 id, 선택자)` · `.refresh()`(본문이 바뀐 뒤 다시 찾기) · `.open()` · `.close()`.
 - 키보드: Tab으로 링크를 옮기고 Enter로 그 절로 간다. 접힌 목차는 단추를 Enter·Space로 펼친다.
 
 ## 움직임

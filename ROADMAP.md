@@ -43,7 +43,7 @@
 - [x] `Cherrie.format`(날짜·시각·상대 시각·숫자·금액·파일 크기)
 
 ## 참조 복사형 쓰임새
-- [x] `dist/` 한 파일 묶음(armatura.css · armatura.js)과 컴포넌트별 복사 목록
+- [x] `dist/` 한 파일 묶음(cherrie.css · cherrie.js)과 컴포넌트별 복사 목록
 - [x] `USING.md` — 다른 프로젝트·아티팩트에서 이 시스템으로 뼈대를 세우는 절차
 
 ## 밀도 체계

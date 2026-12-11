@@ -50,7 +50,7 @@ export const tabs = {
         selected: { attr: "aria-selected", equals: "true" }
       }
     },
-    panel: { find: [{ role: ["tabpanel"] }], many: true, tag: "div", read: { id: { attr: "id" } } },
+    panel: { find: [{ idref: "aria-controls", from: "tab" }, { role: ["tabpanel"] }], many: true, tag: "div", read: { id: { attr: "id" } } },
     /** 미끄러지는 표시줄. 목록 맨 앞에 만들어 넣는다 */
     indicator: { generate: { tag: "span", near: "list", where: "prepend" } }
   },

@@ -13,12 +13,12 @@
 
 ```html
 <div class="cherrie-toolbar" data-cherrie="toolbar" role="toolbar" aria-label="글 서식">
-  <div class="cherrie-toolbar__items">
-    <div class="cherrie-toolbar__group">
-      <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" aria-pressed="false" aria-label="굵게">…</button>
+  <div class="cherrie-toolbar__items" data-cherrie-part="strip">
+    <div class="cherrie-toolbar__group" data-cherrie-part="group">
+      <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-cherrie="toggle-button" aria-pressed="false" aria-label="굵게">…</button>
     </div>
     <hr class="cherrie-toolbar__sep" role="separator" aria-orientation="vertical">
-    <div class="cherrie-toolbar__group">
+    <div class="cherrie-toolbar__group" data-cherrie-part="group">
       <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="링크">…</button>
     </div>
   </div>
@@ -33,7 +33,7 @@
 - roving tabindex: 막대 전체에서 Tab 정지점은 하나다. 좌우 화살표(세로면 위아래)·Home·End로 옮기고 끝에서 처음으로 돈다.
 - 넘침: `ResizeObserver`가 폭을 재서, 모자라면 뒤쪽 묶음부터 숨기고 막대 끝에 「더보기」 `Menu`를 띄운다. 접힌 단추는 `aria-label`·`title`·`data-label` 순으로 이름을 읽어 메뉴 항목이 된다. 켜짐이 있는 단추는 체크 표시가 붙은 항목이다.
 - 첫 묶음은 접히지 않는다.
-- 단추를 더하거나 뺀 뒤에는 `Cherrie.toolbar.update(el)`로 다시 잰다.
+- 단추를 더하거나 뺀 뒤에는 `Cherrie.get(뿌리).update()`로 다시 잰다.
 
 ## 움직임
 
@@ -52,10 +52,10 @@
 
 ```html
 <div class="cherrie-toolbar" role="toolbar" aria-label="글 서식">
-  <div class="cherrie-toolbar__items">
-    <div class="cherrie-toolbar__group">
-      <span class="cherrie-tooltip-anchor"><button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" aria-pressed="false" aria-label="굵게"><i class="cherrie-icon" data-icon="text-b"></i></button><span class="cherrie-tooltip" data-side="bottom" role="tooltip">굵게</span></span>
-      <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" aria-pressed="false" aria-label="기울임"><i class="cherrie-icon" data-icon="text-italic"></i></button>
+  <div class="cherrie-toolbar__items" data-cherrie-part="strip">
+    <div class="cherrie-toolbar__group" data-cherrie-part="group">
+      <span class="cherrie-tooltip-anchor"><button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-cherrie="toggle-button" aria-pressed="false" aria-label="굵게"><i class="cherrie-icon" data-icon="text-b"></i></button><span class="cherrie-tooltip" data-side="bottom" role="tooltip">굵게</span></span>
+      <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-cherrie="toggle-button" aria-pressed="false" aria-label="기울임"><i class="cherrie-icon" data-icon="text-italic"></i></button>
     </div>
   </div>
 </div>
@@ -69,9 +69,9 @@
 
 ```html
 <div class="cherrie-toolbar" role="toolbar" aria-label="글 서식">
-  <div class="cherrie-toolbar__items">
-    <div class="cherrie-toolbar__group">
-      <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" aria-pressed="false" aria-label="굵게"><i class="cherrie-icon" data-icon="text-b"></i></button>
+  <div class="cherrie-toolbar__items" data-cherrie-part="strip">
+    <div class="cherrie-toolbar__group" data-cherrie-part="group">
+      <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-cherrie="toggle-button" aria-pressed="false" aria-label="굵게"><i class="cherrie-icon" data-icon="text-b"></i></button>
       <input class="cherrie-input cherrie-input--sm" type="text" aria-label="글꼴 크기" value="15" style="inline-size: 56px">
     </div>
   </div>

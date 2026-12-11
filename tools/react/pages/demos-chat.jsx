@@ -1,5 +1,5 @@
 // 대화 묶음(7단계)의 React 시범: Chat·Composer·ChatPanel. 미리보기의 본문을 스타일 입힌 React 부품으로 옮겼다.
-// 미리보기 스크립트(Cherrie.chat.append·typing, Cherrie.composer.setStreaming)가 하던 일은 React 상태로 한다.
+// 미리보기 스크립트(Cherrie.chat.append·typing, Cherrie.get(composer).setStreaming)가 하던 일은 React 상태로 한다.
 // 메시지·글 칸의 data-cherrie-part 는 바닐라 그리기(src/js/chat.js)가 다는 것과 같다. 메시지 단추가 품은 메시지를 이 이름표로 찾는다.
 import * as React from 'react';
 import { Chat, Composer, ChatPanel, Avatar, Button, icon } from '../../../src/react/index.js';

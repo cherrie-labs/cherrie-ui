@@ -1,8 +1,6 @@
 /* DataTable 그리기 — 헤드리스 코어(datatable)가 낸 상태대로 표의 행·발·빈 행·불러오는 중 행을 그린다.
    정렬·검색·거르기·선택·펼침·쪽 상태와 행 사이 키보드 이동은 코어가 맡는다. 코어가 상태를 바꿀 때마다 cherrie-datatable:view 를 내면
    이 파일이 그 차례(keys)대로 tbody 의 행을 다시 놓는다. 행 자료(열마다 글자·정렬값)는 처음 붙을 때와 setRows 마다 코어에 넘긴다.
-   묶음(components/bundle.js, dist/)에는 싣지 않는다(scripts/js_sources.py 의 HEADLESS_DRAW). 헤드리스 시험 서버와 React 시범만 싣는다.
-   옛 스크립트(datatable.js)를 지우는 전환 PR 에서 묶음에 들어간다.
    좁은 폭 자리(data-narrow·data-label·data-empty), 짧은 열 폭 잠금, 펼친 하위 표의 열 맞추기, 정렬 단추 만들기, 행 높이 탭, 「한 줄」의 보조 줄 title,
    열 보이기 메뉴는 옛 스크립트와 같은 규칙이다. */
 
@@ -18,7 +16,7 @@
 /** 코어에 넘기는 자료와 이어받을 상태 @typedef {{ rows: { key: string, cells: Record<string, DrawCell> }[], hidden: string[], page?: number, loading?: boolean, selected?: string[], expanded?: string[], current?: string | null, total?: number }} SyncData */
 /** 코어가 붙기 전에 받아 둔 값 @typedef {{ loading: boolean | undefined, current: string | null | undefined, total: number | undefined, page: number | undefined, say: string }} Pending */
 /**
- * 헤드리스 코어 datatable 의 API(연결 층이 CherrieHeadless.get 으로 내놓는다)
+ * 헤드리스 코어 datatable 의 API(연결 층이 Cherrie.get 으로 내놓는다)
  * @typedef {{
  *   sync(data: SyncData): void, setRows(rows: SyncData["rows"], opts?: SetRowsOptions): void, isLatest(id: unknown): boolean, setHidden(cols: string[]): void,
  *   setLoading(on: unknown): void, getSelection(): string[], clearSelection(): void, setCurrent(key: unknown): void,
@@ -27,8 +25,8 @@
  */
 /** 표 하나의 그리기 @typedef {{ onView(v: DataTableView): void, setRows(html: string, opts?: SetRowsOptions | null): void, setLoading(on: unknown): void, getSelection(): string[], clearSelection(): void, setCurrent(key: unknown): void, refresh(): void }} DataTableDraw */
 /** 공개 API Cherrie.datatable @typedef {{ setRows(el: string | Element, html: string, opts?: SetRowsOptions | null): void, setLoading(el: string | Element, on: unknown): void, getSelection(el: string | Element): string[], clearSelection(el: string | Element): void, setCurrent(el: string | Element, key: unknown): void, refresh(el: string | Element): void }} DataTableApi */
-/** 이 파일이 쓰는 전역 Cherrie(00-core.js)의 부분 @typedef {{ focus: { selector: string }, byId(idOrEl: string | Element | null): HTMLElement | null, datatable: DataTableApi }} CherrieGlobal */
-/** 헤드리스 연결 층 전역의 부분 @typedef {{ get?(el: Element): Partial<DataTableCore> | null | undefined }} CherrieHeadlessGlobal */
+/** 이 파일이 쓰는 전역 Cherrie(00-core.js)의 부분 @typedef {{ focus: { selector: string }, byId(idOrEl: string | Element | null): HTMLElement | null, onRemove(el: Element, fn: () => (() => void) | void): () => void, datatable: DataTableApi }} CherrieGlobal */
+/** 헤드리스 연결 층이 전역 Cherrie 에 붙이는 것의 부분(묶음이 시작한 뒤에 생긴다) @typedef {{ get?(el: Element): Partial<DataTableCore> | null | undefined }} CherrieGetGlobal */
 
 (() => {
   // 00-core.js 의 전역 Cherrie(window.Cherrie 와 같은 객체). 타입 검사가 전역 선언을 모르므로 이름을 이 안에서 다시 묶는다
@@ -94,7 +92,7 @@
 
   /** 헤드리스 코어의 API. 아직 붙지 않았으면 null @param {Element} root @returns {DataTableCore | null} */
   function coreOf(root) {
-    const H = /** @type {{ CherrieHeadless?: CherrieHeadlessGlobal }} */ (/** @type {unknown} */ (window)).CherrieHeadless;
+    const H = /** @type {{ Cherrie?: CherrieGetGlobal }} */ (/** @type {unknown} */ (window)).Cherrie;
     const api = H && H.get ? H.get(root) : null;
     return api && api.sync ? /** @type {DataTableCore} */ (api) : null;
   }
@@ -518,6 +516,19 @@
       const onFontsDone = () => { if (!root.isConnected) { document.fonts.removeEventListener("loadingdone", onFontsDone); return; } const api = coreOf(root); if (api) api.relock(); };
       document.fonts.addEventListener("loadingdone", onFontsDone);
     }
+    // 문서에서 빠지면 읽어 둔 행을 모두 원래 차례로 되돌려 둔다(쪽 나누기·거르기로 뺀 행이 마크업에서 사라지지 않게).
+    // 다시 붙으면 코어의 첫 뷰가 다시 그리고, 그때 다시 지켜본다
+    const watchRemoval = () => {
+      Cherrie.onRemove(root, () => {
+        if (d.rows.length) {
+          while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+          d.rows.forEach(r => { tbody.appendChild(r.el); if (r.detail) tbody.appendChild(r.detail); });
+          tbody.removeAttribute("aria-busy");
+        }
+        return watchRemoval;
+      });
+    };
+    watchRemoval();
     const colRO = typeof ResizeObserver === "function" ? new ResizeObserver(() => { syncAllDetails(); }) : null;
     if (colRO) colRO.observe(table);
 
@@ -570,7 +581,6 @@
     if (dr) dr.onView(/** @type {DataTableView} */ (/** @type {CustomEvent<DataTableView | null>} */ (e).detail || {}));
   });
 
-  /* 옛 스크립트(datatable.js)와는 한 묶음에 싣지 않는다(scripts/js_sources.py). 둘이 함께 있으면 나중 파일의 API 가 남는다 */
   Cherrie.datatable = {
     setRows(el, html, opts) { const dr = drawOf(el); if (dr) dr.setRows(html, opts); },
     setLoading(el, on) { const dr = drawOf(el); if (dr) dr.setLoading(on); },

@@ -1,6 +1,6 @@
 // 부위 대응표(src/partmap/*.json)가 디자인 CSS·헤드리스 코어와 맞는가. 대응표는 손으로 쓰는 원천이라, 어긋나도 생성기는 조용히 낡은 클래스를 붙인다.
 //   node tools/headless/test-partmap.mjs
-// 1. 대응표의 클래스(부위 class, 변형 클래스)가 src/css 에 선택자로 있다. CSS 규칙 없이 옛 스크립트가 다는 표시 클래스(.cherrie-listbox__groupbox)는 src/js 에 있으면 된다
+// 1. 대응표의 클래스(부위 class, 변형 클래스)가 src/css 에 선택자로 있다. CSS 규칙 없이 옛 스크립트가 달던 표시 클래스(.cherrie-listbox__groupbox)는 얼린 기준(legacy.mjs, 태그의 옛 묶음)에 있으면 된다
 // 2. 코어 부위가 모두 대응표에 있고(생성기 모형이 멈추지 않는다), 대응표의 "vnode" 부위는 코어가 data-cherrie-part 로 낸다
 // 3. 대응표가 부르는 아이콘이 vendor/phosphor 에 있다
 // 4. 꼴: 알 수 없는 칸(오타), 기준 부위(in) 없는 vnode 부위는 실패다(생성기도 같은 검사로 멈춘다)
@@ -9,11 +9,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { root, readPartmaps, buildModels, iconNames, schemaProblems } from '../../scripts/gen/model.mjs';
+import { legacyRoot } from './legacy.mjs';
 
 const cssDir = path.join(root, 'src/css');
 const css = (await Promise.all((await fs.readdir(cssDir)).filter(f => f.endsWith('.css')).map(f => fs.readFile(path.join(cssDir, f), 'utf8')))).join('\n');
-const jsDir = path.join(root, 'src/js');
-const js = (await Promise.all((await fs.readdir(jsDir)).filter(f => f.endsWith('.js')).map(f => fs.readFile(path.join(jsDir, f), 'utf8')))).join('\n');
+// 옛 행동 스크립트는 작업 트리에 없다. 옛 스크립트가 달던 표시 클래스는 얼린 기준의 옛 묶음(components/bundle.js)에서 찾는다
+const js = await fs.readFile(path.join(await legacyRoot(), 'components/bundle.js'), 'utf8');
 const coreDir = path.join(root, 'src/headless/core');
 const core = (await Promise.all((await fs.readdir(coreDir)).filter(f => f.endsWith('.js')).map(f => fs.readFile(path.join(coreDir, f), 'utf8')))).join('\n');
 
@@ -24,7 +25,7 @@ for (const { file, map } of await readPartmaps()) {
   problems.push(...schemaProblems(file, map));
   for (const [name, p] of Object.entries(map.parts)) {
     const list = [...(p.class || '').split(/\s+/), ...Object.values(p.variants || {}).flatMap(v => Object.values(v))].filter(Boolean);
-    for (const c of list) { classes++; if ((p.markers || []).includes(c)) continue; if (!hasClass(c) && !js.includes(`"${c}"`)) problems.push(`${file}: 부위 ${name} 의 클래스 .${c} 가 src/css·src/js 에 없다`); }
+    for (const c of list) { classes++; if ((p.markers || []).includes(c)) continue; if (!hasClass(c) && !js.includes(`"${c}"`)) problems.push(`${file}: 부위 ${name} 의 클래스 .${c} 가 src/css·얼린 기준의 옛 묶음에 없다`); }
     if (p.vnode) { vnodes++; if (!core.includes(`"data-cherrie-part": "${name}"`)) problems.push(`${file}: vnode 부위 ${name} 를 코어가 내지 않는다`); }
   }
 }
@@ -212,4 +213,4 @@ export function completeness(staticMaps, sources) {
 }
 
 assert.deepEqual(problems, []);
-console.log(`PASS: 대응표 ${models.length}개 — 꼴(알 수 없는 칸·기준 없는 vnode 부위 없음)이 맞고, 클래스 ${classes}개가 src/css(표시 클래스는 src/js)에 있고, vnode 부위 ${vnodes}개를 코어가 내고, 코어 부위가 모두 대응표에 있고, 코어 없는 부품의 클래스(src/css·미리보기·README)가 모두 대응표에 있고, 아이콘 ${icons.length}개가 vendor 에 있고, 공개 묶음이 대응표 칸(designExports·unpublished)을 따른다`);
+console.log(`PASS: 대응표 ${models.length}개 — 꼴(알 수 없는 칸·기준 없는 vnode 부위 없음)이 맞고, 클래스 ${classes}개가 src/css(표시 클래스는 얼린 기준의 옛 묶음)에 있고, vnode 부위 ${vnodes}개를 코어가 내고, 코어 부위가 모두 대응표에 있고, 코어 없는 부품의 클래스(src/css·미리보기·README)가 모두 대응표에 있고, 아이콘 ${icons.length}개가 vendor 에 있고, 공개 묶음이 대응표 칸(designExports·unpublished)을 따른다`);

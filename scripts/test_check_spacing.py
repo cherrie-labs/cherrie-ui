@@ -203,7 +203,7 @@ class ProductFrameworks(unittest.TestCase):
         assets = app / "src" / "assets"
         assets.mkdir(parents=True)
         for src, name in (("tokens.css", "tokens.css"), ("components/bundle.css", "bundle.css"), ("components/bundle.js", "bundle.js"),
-                          ("dist/armatura.css", "armatura.min.css"), ("dist/armatura.js", "ds.js")):
+                          ("dist/cherrie.css", "cherrie.min.css"), ("dist/cherrie.js", "ds.js")):
             (assets / name).write_text((cs.ROOT / src).read_text(encoding="utf-8"), encoding="utf-8")
         # 머리를 떼고 이름도 바꾼 tokens.css 는 @layer cherrie { 블록으로 알아본다
         bare = (cs.ROOT / "tokens.css").read_text(encoding="utf-8").split("\n", 1)[1]

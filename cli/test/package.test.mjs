@@ -10,7 +10,8 @@ const pkg = JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT, "package.json"), 
 
 describe("package.json", () => {
   it("이름·판·하위 경로 넷", () => {
-    assert.equal(pkg.name, "cherrie");
+    assert.equal(pkg.name, "@cherrie-labs/ui");
+    assert.deepEqual(pkg.publishConfig, { access: "public" });
     assert.equal(pkg.version, fs.readFileSync(path.join(PACKAGE_ROOT, "VERSION"), "utf8").trim() + ".0");
     assert.deepEqual(Object.keys(pkg.exports).filter((k) => k !== "./package.json"), ["./headless", "./react", "./css", "./js", "./tailwind.css"]);
     assert.equal(pkg.bin.cherrie, "bin/cherrie.mjs");
@@ -29,9 +30,9 @@ describe("package.json", () => {
     for (const p of pending) assert.ok(PENDING.some((x) => p.includes(x)), p);
   });
 
-  it("임시 ./js(바닐라 합본)와 압축판이 files 에 든다", () => {
-    assert.equal(pkg.exports["./js"].default, "./dist/armatura.js");
-    assert.ok(pkg.files.includes("dist/armatura.js") && pkg.files.includes("dist/armatura.min.js"));
+  it("./js(스크립트 태그 합본)와 압축판이 files 에 든다", () => {
+    assert.equal(pkg.exports["./js"].default, "./dist/cherrie.js");
+    assert.ok(pkg.files.includes("dist/cherrie.js") && pkg.files.includes("dist/cherrie.min.js"));
   });
 
   it("files 가 시험·개발용 폴더를 담지 않는다", () => {

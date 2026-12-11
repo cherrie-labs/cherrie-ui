@@ -115,36 +115,36 @@ App.boot((data, view, m) => {
   });
   document.getElementById("revert").addEventListener("click", () => {
     draft = Object.assign({}, saved);
-    document.querySelectorAll(".cherrie-number-input[data-cat]").forEach(el => { Cherrie.numberInput.setValue(el, draft[el.getAttribute("data-cat")]); });
+    document.querySelectorAll(".cherrie-number-input[data-cat]").forEach(el => { Cherrie.get(el).setValue(draft[el.getAttribute("data-cat")]); });
     paint();
-    Cherrie.toast.show({ tone: "info", title: "저장된 예산으로 되돌렸습니다" });
+    Cherrie.get("toast-region").show({ tone: "info", title: "저장된 예산으로 되돌렸습니다" });
   });
   form.addEventListener("submit", e => {
     e.preventDefault();
     const bad = Array.prototype.filter.call(document.querySelectorAll(".cherrie-number-input[data-cat] input.cherrie-number-input__input"), i => i.getAttribute("aria-invalid") === "true");
     if (bad.length) {
       bad[0].focus();
-      Cherrie.toast.show({ tone: "danger", title: "저장하지 못했습니다", text: `빨간 칸 ${bad.length}개를 0원 이상 1억 원 이하로 고쳐 주세요.` });
+      Cherrie.get("toast-region").show({ tone: "danger", title: "저장하지 못했습니다", text: `빨간 칸 ${bad.length}개를 0원 이상 1억 원 이하로 고쳐 주세요.` });
       return;
     }
     const ch = changed();
     saved = Object.assign({}, draft);
     fresh = fresh && !cats.some(c => saved[c] != null);
     paint();
-    Cherrie.toast.show({ tone: "success", title: `예산 ${ch.length}개를 저장했습니다`, text: "예시 화면이라 이 창을 닫으면 처음 값으로 돌아갑니다." });
+    Cherrie.get("toast-region").show({ tone: "success", title: `예산 ${ch.length}개를 저장했습니다`, text: "예시 화면이라 이 창을 닫으면 처음 값으로 돌아갑니다." });
   });
 
   /* 주소로 여는 상태: ?changed=1 세 칸을 바꿔 둠, ?invalid=1 틀린 값 */
   requestAnimationFrame(() => {
     function set(c, v) {
       const el = document.querySelector(`.cherrie-number-input[data-cat="${c}"]`);
-      Cherrie.numberInput.setValue(el, v);
+      Cherrie.get(el).setValue(v);
       draft = Object.assign({}, draft, (() => { const o = {}; o[c] = v; return o; })());
     }
     if (App.params.get("changed")) { set("식비", 700000); set("의료", 400000); set("경조사", 100000); paint(); }
     if (App.params.get("invalid")) {
       const el = document.querySelector('.cherrie-number-input[data-cat="외식"]');
-      Cherrie.numberInput.setValue(el, -50000);
+      Cherrie.get(el).setValue(-50000);
       paint();
       form.requestSubmit();
     }

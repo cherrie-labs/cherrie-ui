@@ -14,7 +14,7 @@
 <a class="cherrie-skip" href="#main">본문으로 건너뛰기</a>
 <!-- 채팅: 앱형의 본문 영역 안에 틀을 하나 더 둔다. 안쪽 틀의 본문(대화)이 스크롤하고 아래 줄(입력 칸)은 바닥에 남는다.
      막대 · 대화 · 입력 칸이 같은 글 폭 선(data-max="text")에 선다 -->
-<div class="cherrie-frame" data-arrange="app" data-scroll="regions">
+<div class="cherrie-frame" data-cherrie="frame" data-arrange="app" data-scroll="regions">
   <header data-region="head" data-surface="base" data-line="bottom">
     <div class="cherrie-lines" data-pad="0" data-max="text">
       <div class="cherrie-cluster cherrie-cluster--between cherrie-cluster--nowrap rc-bar">
@@ -42,16 +42,16 @@
     </div>
   </nav>
   <main data-region="main" id="main" tabindex="-1">
-    <div class="cherrie-frame" data-scroll="regions">
+    <div class="cherrie-frame" data-cherrie="frame" data-scroll="regions">
       <div data-region="main">
         <div class="cherrie-lines" data-max="text">
           <div class="cherrie-chat" role="log" aria-label="대화">
-            <div class="cherrie-chat__msg cherrie-chat__msg--mine"><div class="cherrie-chat__text">이번 주 주문 중에 배송이 늦은 건 몇 개야?</div></div>
-            <div class="cherrie-chat__msg"><div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" aria-hidden="true"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div><div class="cherrie-chat__head"><span class="cherrie-chat__author">도우미</span></div><div class="cherrie-chat__text">3건입니다. 모두 분청 접시 묶음 주문이고, 포장재가 바뀌면서 출고가 하루씩 밀렸습니다. 손님 세 분께 늦어진다는 알림은 어제 보냈습니다.</div></div>
-            <div class="cherrie-chat__msg cherrie-chat__msg--mine"><div class="cherrie-chat__text">다음 주에도 밀릴 것 같아?</div></div>
-            <div class="cherrie-chat__msg"><div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" aria-hidden="true"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div><div class="cherrie-chat__head"><span class="cherrie-chat__author">도우미</span></div><div class="cherrie-chat__text">월요일 출고 목록이 확정되면 다시 알려 드리겠습니다. 지금 들어온 주문 기준으로는 하루 두 번 출고하면 밀리지 않습니다.</div></div>
-            <div class="cherrie-chat__msg cherrie-chat__msg--mine"><div class="cherrie-chat__text">좋아. 알림 문구를 바꿔 줘. 늦어진 이유를 포장재 때문이라고 적어 줘.</div></div>
-            <div class="cherrie-chat__msg"><div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" aria-hidden="true"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div><div class="cherrie-chat__head"><span class="cherrie-chat__author">도우미</span></div><div class="cherrie-chat__text">이렇게 바꿨습니다. 「포장재를 바꾸는 중이라 출고가 하루 늦어졌습니다. 내일 오후에 보내 드립니다.」</div></div>
+            <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine"><div data-cherrie-part="text" class="cherrie-chat__text">이번 주 주문 중에 배송이 늦은 건 몇 개야?</div></div>
+            <div data-cherrie-part="message" class="cherrie-chat__msg"><div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" aria-hidden="true"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div><div class="cherrie-chat__head"><span class="cherrie-chat__author">도우미</span></div><div data-cherrie-part="text" class="cherrie-chat__text">3건입니다. 모두 분청 접시 묶음 주문이고, 포장재가 바뀌면서 출고가 하루씩 밀렸습니다. 손님 세 분께 늦어진다는 알림은 어제 보냈습니다.</div></div>
+            <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine"><div data-cherrie-part="text" class="cherrie-chat__text">다음 주에도 밀릴 것 같아?</div></div>
+            <div data-cherrie-part="message" class="cherrie-chat__msg"><div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" aria-hidden="true"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div><div class="cherrie-chat__head"><span class="cherrie-chat__author">도우미</span></div><div data-cherrie-part="text" class="cherrie-chat__text">월요일 출고 목록이 확정되면 다시 알려 드리겠습니다. 지금 들어온 주문 기준으로는 하루 두 번 출고하면 밀리지 않습니다.</div></div>
+            <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine"><div data-cherrie-part="text" class="cherrie-chat__text">좋아. 알림 문구를 바꿔 줘. 늦어진 이유를 포장재 때문이라고 적어 줘.</div></div>
+            <div data-cherrie-part="message" class="cherrie-chat__msg"><div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" aria-hidden="true"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div><div class="cherrie-chat__head"><span class="cherrie-chat__author">도우미</span></div><div data-cherrie-part="text" class="cherrie-chat__text">이렇게 바꿨습니다. 「포장재를 바꾸는 중이라 출고가 하루 늦어졌습니다. 내일 오후에 보내 드립니다.」</div></div>
           </div>
         </div>
       </div>

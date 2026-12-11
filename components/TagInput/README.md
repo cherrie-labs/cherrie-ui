@@ -15,7 +15,7 @@
 <div class="cherrie-field">
   <label class="cherrie-field__label" for="invitees">초대할 사람</label>
   <div class="cherrie-tag-input" data-cherrie="tag-input" data-name="invitees" data-max="5" data-validate="email">
-    <div class="cherrie-tag-input__control">
+    <div class="cherrie-tag-input__control" data-cherrie-part="control">
       <input class="cherrie-tag-input__input" id="invitees" type="text" placeholder="이메일을 입력하고 Enter">
     </div>
     <select class="cherrie-tag-input__source" hidden><option>제안 하나</option></select>
@@ -32,8 +32,8 @@
 - Enter·쉼표로 만든다. 한글 조합 중에는 만들지 않는다. 칸을 떠날 때 남은 글자도 태그가 된다.
 - 쉼표·줄바꿈·세미콜론이 든 글을 붙이면 나뉘어 한꺼번에 태그가 된다.
 - 중복과 `data-max` 초과는 막고 칸을 흔든다. 이유는 오류 줄에 쓰고, 다음 입력에서 사라진다.
-- 검증: `data-validate="email"` 또는 `data-pattern="정규식"`, 문구는 `data-invalid-text`. 코드에서는 `Cherrie.tagInput.setValidator(el, text => 오류문장 또는 "")`. 실패한 태그는 `danger` 테두리로 남고 오류 줄에 이유가 나온다.
-- `cherrie-tag-input:change`(`detail.values`·`invalid`). 명령형: `getValue·setValue·add·clear·setSuggestions`.
+- 검증: `data-validate="email"` 또는 `data-pattern="정규식"`, 문구는 `data-invalid-text`. 코드에서는 `Cherrie.get(뿌리).setValidator(text => 오류문장 또는 "")`. 실패한 태그는 `danger` 테두리로 남고 오류 줄에 이유가 나온다.
+- `cherrie-tag-input:change`(`detail.values`·`invalid`). 명령형: `Cherrie.get(뿌리)`의 `getValue()`·`setValue(목록)`·`add(목록)`·`clear()`·`setValidator(함수)`·`setSuggestions(목록)`. 뿌리는 `data-cherrie="tag-input"` 요소다.
 - 꺼짐(`disabled`)과 읽기 전용(`readonly`)에서 칸은 `control-disabled` 바탕이고, 칸 안 태그는 바탕을 지우지 않고 흰 면(`surface`)으로 띄운다. 칸과 태그가 같은 회색이면 태그 모양이 사라진다. 지우기(×) 단추는 숨는다.
 - Backspace는 입력 칸이 비었을 때 마지막 태그를 지운다. 제안 목록의 키보드는 `Combobox`와 같다.
 

@@ -45,8 +45,8 @@ class RenderTest(unittest.TestCase):
         for path in ("docs/principles.md", "docs/foundations/", "components/<이름>/README.md", "docs/layout.md", "examples/layouts/", "patterns.md", "copy.md"):
             self.assertIn(f"`{br.ORIGIN}/{path}`", reading, path)
         self.assertNotIn("원본에서는 `docs/principles.md`", text)
-        # 제품 폴더의 파일(cherrie.css·cherrie.js)과 패키지 경로(cherrie/css)는 원본 경로가 아니다
-        for kept in ("`cherrie.css`", "`cherrie/css`", "`cherrie/react`", "`preview.html`", "`https://cdn.jsdelivr.net/"):
+        # 제품 폴더의 파일(cherrie.css·cherrie.js)과 패키지 경로(@cherrie-labs/ui/css)는 원본 경로가 아니다
+        for kept in ("`cherrie.css`", "`@cherrie-labs/ui/css`", "`@cherrie-labs/ui/react`", "`preview.html`", "`https://cdn.jsdelivr.net/"):
             self.assertIn(kept, text)
         self.assertEqual(br.origin_paths("```\nscripts/build_dist.py `README.md`\n```"), "```\nscripts/build_dist.py `README.md`\n```")
 
@@ -96,7 +96,7 @@ class RenderTest(unittest.TestCase):
 
 class StaleTest(unittest.TestCase):
     def test_repo_file_is_fresh(self):
-        self.assertEqual(br.main(["--check"]), 0, "dist/AGENTS.armatura.md 가 낡았다. python3 scripts/build_rules.py")
+        self.assertEqual(br.main(["--check"]), 0, "dist/AGENTS.cherrie.md 가 낡았다. python3 scripts/build_rules.py")
 
     def test_check_catches_stale_and_missing(self):
         with tempfile.TemporaryDirectory() as d:

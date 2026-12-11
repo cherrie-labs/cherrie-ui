@@ -342,12 +342,11 @@
       const d = e.detail || {};
       if (d.index < 0) deactivate(); else activate(d.index, !!d.key);
     });
-    /** 가리킨 점을 동작에 알린다. 헤드리스 코어가 붙어 있으면 그 API, 아니면 옛 동작 스크립트(chart-actions.js)가 받는 사건 */
+    /** 가리킨 점을 헤드리스 코어(chart)에 알린다. 코어가 붙지 않았으면 아무 일도 하지 않는다 */
     function ask(name, index) {
-      const H = window.CherrieHeadless;
+      const H = window.Cherrie;
       const api = H && H.get && H.get(root);
-      if (api && api[name]) { api[name](index); return; }
-      root.dispatchEvent(new CustomEvent("cherrie-chart:ask", { detail: { name, index }, bubbles: true }));
+      if (api && api[name]) api[name](index);
     }
 
     function setView(v) {

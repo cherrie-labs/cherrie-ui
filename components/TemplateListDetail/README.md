@@ -12,7 +12,7 @@
 
 ## 행동
 
-- `DataTable`에 `data-row-open`을 달면 행이 눌린다. `cherrie-datatable:open` 이벤트의 `detail.key`로 데이터를 찾아 상세 칸을 채우고 `Cherrie.appShell.openDetail(id, 행)`을 부른다. 고른 행은 `aria-selected="true"`다.
+- `DataTable`에 `data-row-open`을 달면 행이 눌린다. `cherrie-datatable:open` 이벤트의 `detail.key`로 데이터를 찾아 상세 칸을 채우고 `Cherrie.get(앱 틀).openDetail(id, 행)`을 부른다. 고른 행은 `aria-selected="true"`다.
 - 상세가 열리면 「주문 일시」 열(`data-collapse`)이 접힌다. 그 값은 상세의 주문 정보에 있다.
 - 상세의 「결제 내역 ›」은 관련 항목 서랍을 열고, 그 안의 「환불 규정 ›」은 서랍을 한 단 더 쌓는다. 둘째 단 머리에 「← 결제 내역」이 생긴다.
 - 값이 없는 「메모」 절은 빼지 않고 「— 없음」으로 둔다. 주문마다 같은 절이 같은 자리에 있다.

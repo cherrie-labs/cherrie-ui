@@ -80,7 +80,7 @@
           <div class="cherrie-composer__bar">
             <div class="cherrie-composer__tools">
               <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" id="as-attach" aria-label="파일 붙이기"><i class="cherrie-icon" data-icon="paperclip"></i></button>
-              <div class="cherrie-select-wrap">
+              <div class="cherrie-select-wrap" data-cherrie="select">
                 <select class="cherrie-select cherrie-select--sm" aria-label="답하는 방식">
                   <option selected>자동</option>
                   <option>빠르게</option>
@@ -119,9 +119,9 @@
   </div>
 
   <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="as-nav" data-cherrie="drawer" aria-label="대화 목록">
-    <section class="cherrie-drawer cherrie-drawer--left">
+    <section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel">
       <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">AI 도우미</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
-      <div class="cherrie-drawer__body">
+      <div class="cherrie-drawer__body" data-cherrie-part="body">
         <nav class="cherrie-sidebar" data-cherrie="sidebar" data-select aria-label="대화 목록">
           <div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list">
             <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><i class="cherrie-icon" data-icon="pencil-simple" data-weight="fill"></i><span class="cherrie-sidebar__label">새 대화</span></a></li>
@@ -142,6 +142,7 @@
 </div>
 </div>
 
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <script>
 (() => {
   function start() {
@@ -149,7 +150,7 @@
     const files = document.getElementById("as-files");
     // 추천 작업을 누르면 그 작업의 첫 문장을 입력 칸에 넣는다. 보내기는 사람이 누른다
     document.querySelectorAll("[data-prompt]").forEach(card => {
-      card.addEventListener("click", () => Cherrie.composer.setValue(composer, card.getAttribute("data-prompt")));
+      card.addEventListener("click", () => Cherrie.get(composer).setValue(card.getAttribute("data-prompt")));
     });
     // 붙인 파일 빼기: 칩을 지우고 포커스를 이웃 칩의 빼기 단추나 입력 칸으로 옮긴다. 칩이 없으면 칩 줄을 숨긴다
     files.addEventListener("click", e => {
@@ -162,11 +163,11 @@
       (next ? next.querySelector(".cherrie-tag__remove") : composer.querySelector(".cherrie-composer__input")).focus();
     });
     document.getElementById("as-attach").addEventListener("click", () => {
-      Cherrie.toast.show({ tone: "info", title: "파일 고르기 창은 이 견본에 없습니다" });
+      Cherrie.get("toast-region").show({ tone: "info", title: "파일 고르기 창은 이 견본에 없습니다" });
     });
     composer.addEventListener("cherrie-composer:send", e => {
       e.preventDefault();
-      Cherrie.toast.show({ tone: "info", title: "보내면 대화 화면(TemplateChat)으로 넘어갑니다" });
+      Cherrie.get("toast-region").show({ tone: "info", title: "보내면 대화 화면(TemplateChat)으로 넘어갑니다" });
     });
   }
   if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);

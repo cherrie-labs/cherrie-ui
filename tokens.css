@@ -1,4 +1,4 @@
-/* Armatura — generated from tokens.json */
+/* Cherrie — generated from tokens.json */
 
 /* 배치 블록 매개변수 — 블록 하나에만 준다. 물려주면 바깥 블록의 값이 안쪽 블록까지 내려간다(tokens.json layout.params) */
 @property --cherrie-lines-max { syntax: "*"; inherits: false; }

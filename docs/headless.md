@@ -6,9 +6,29 @@ Cherrie 헤드리스는 부품의 행동과 접근성만 맡고 모양은 정하
 
 | 쓰는 곳 | 불러오는 것 | 요소를 누가 그리나 |
 | --- | --- | --- |
-| HTML 마크업(프레임워크 없음) | `cherrie/js` 또는 CLI가 만든 `cherrie.js`, 묶음 주소 | 작성자가 마크업으로 쓴다. 연결 층이 `data-cherrie`를 찾아 붙는다 |
-| React, Cherrie 디자인 그대로 | `cherrie/react`의 부품(`Dialog`, `Menu` …) | 부품이 `cherrie-` 클래스를 단 요소를 그린다 |
-| React, 모양은 직접 | `cherrie/headless`의 명세와 `cherrie/react`의 `createComponent` | 부위 컴포넌트가 클래스 없는 요소를 그린다 |
+| HTML 마크업(프레임워크 없음) | `@cherrie-labs/ui/js` 또는 CLI가 만든 `cherrie.js`, 묶음 주소 | 작성자가 마크업으로 쓴다. 연결 층이 `data-cherrie`를 찾아 붙는다 |
+| React, Cherrie 디자인 그대로 | `@cherrie-labs/ui/react`의 부품(`Dialog`, `Menu` …) | 부품이 `cherrie-` 클래스를 단 요소를 그린다 |
+| React, 모양은 직접 | `@cherrie-labs/ui/headless`의 명세와 `@cherrie-labs/ui/react`의 `createComponent` | 부위 컴포넌트가 클래스 없는 요소를 그린다 |
+
+## 스크립트 태그 한 줄로 쓰기
+
+`cherrie.js`(압축판 `cherrie.min.js`, 묶음 주소)를 `<script>` 한 줄로 부르면 전역 `Cherrie`가 생기고 스스로 시작한다. 시작 코드를 따로 쓰지 않는다. 문서를 읽는 중이면 `DOMContentLoaded` 뒤에 붙고, 이미 다 읽었으면 스크립트가 실행될 때 붙는다.
+
+```html
+<script src="cherrie/cherrie.js" defer></script>
+```
+
+시작한 뒤에는 `Cherrie`에 다섯 메서드가 생긴다. 묶음의 마지막 조각(`h-start.js`)이 실행될 때 생기므로, 묶음 `<script>`보다 먼저 실행되는 코드에서는 `Cherrie.get`이 아직 없다.
+
+| 호출 | 하는 일 |
+| --- | --- |
+| `Cherrie.get(뿌리 요소나 id)` | 그 부품의 명령형 API를 돌려준다. 아직 붙지 않은 뿌리면 그 자리에서 붙인다. 한 뿌리에 부품이 둘이면(`data-cherrie="field-validate form-layout"`) 두 부품의 API를 합쳐 주고, `Cherrie.get(x, "form-layout")`처럼 부품 이름을 주면 그 부품 것만 준다. 문서를 읽는 중이어도 이미 읽힌 뿌리는 붙이고, 아직 읽히지 않은 뒤쪽 요소의 id는 찾지 못해 `null`이다. 뿌리(`data-cherrie`가 달린 요소) 안쪽 요소, `data-cherrie`가 없거나 실리지 않은 부품 이름인 요소, 문서에 없는 요소도 `null`이다. 대상이 없을 수 있으면 `Cherrie.get(x)?.open()`으로 쓴다 |
+| `Cherrie.sync(요소)` | 그 뿌리(또는 그 안의 원본 요소)의 부품이 문서를 다시 읽는다. 속성이 아니라 값(`option.selected = true`)을 코드로 바꾸고 사건을 내지 않았을 때 부른다 |
+| `Cherrie.stop()` | 붙인 부품을 모두 떼고 문서 감시를 멈춘다 |
+| `Cherrie.machine(요소)` | 붙은 상태 기계를 돌려준다. 시험용이다 |
+| `Cherrie.toast(opts)` | 알림 하나를 띄우고 `{ id, close }`를 돌려준다. 문서에 알림 영역(`data-cherrie="toast"`)이 있으면 첫 영역에, 없으면 `body` 끝에 기본 영역(`<div class="cherrie-toast-region" data-cherrie="toast">`) 하나를 만들어 띄운다. 영역이 없는 문서의 `data-cherrie-toast` 단추도 이 기본 영역에 뜬다. 알림은 뿌리 없이 부르는 유일한 부품이라 이 편의는 스크립트 태그 묶음에만 있다. ESM으로 `start`를 직접 부르는 쪽은 영역을 마크업에 둔다 |
+
+디자인 층의 그리기 스크립트와 도우미(`Cherrie.icon`, `Cherrie.format`, `Cherrie.datatable.*`, `Cherrie.chart` …)도 같은 전역에 있다. 부품의 행동(열기·키보드·초점·속성)은 이 전역이 아니라 코어가 맡는다.
 
 ## 바닐라 마크업에 붙이기
 
@@ -77,19 +97,19 @@ document.addEventListener("cherrie-dialog:close", (event) => {
 });
 ```
 
-바닐라 묶음은 전역 `Cherrie`로 명령형 API를 낸다.
+바닐라 묶음은 전역 `Cherrie.get`으로 명령형 API를 낸다. 뿌리 요소(`data-cherrie`가 달린 요소) 또는 그 `id`를 넘기면 그 부품의 메서드 묶음을 돌려준다. 뿌리가 아니거나 문서에 없으면 `null`이다.
 
 ```js
-Cherrie.dialog.open("dlg");
-Cherrie.dialog.close("dlg");
+Cherrie.get("dlg").open();
+Cherrie.get("dlg").close();
 ```
 
 ## React에서 쓰기
 
-`cherrie/react`의 부품은 공급자 하나와 부위 컴포넌트로 되어 있다. 공급자(`<Dialog>`)는 DOM을 그리지 않고 상태를 쥔다. 부위 컴포넌트(`<Dialog.Content>`)가 요소를 그린다. 여는 단추와 닫는 단추처럼 모양을 작성자가 고르는 부위는 클래스가 없으므로 `className`으로 Button 클래스를 준다.
+`@cherrie-labs/ui/react`의 부품은 공급자 하나와 부위 컴포넌트로 되어 있다. 공급자(`<Dialog>`)는 DOM을 그리지 않고 상태를 쥔다. 부위 컴포넌트(`<Dialog.Content>`)가 요소를 그린다. 여는 단추와 닫는 단추처럼 모양을 작성자가 고르는 부위는 클래스가 없으므로 `className`으로 Button 클래스를 준다.
 
 ```jsx
-import { Dialog } from "cherrie/react";
+import { Dialog } from "@cherrie-labs/ui/react";
 
 export function DeleteProject() {
   return (
@@ -135,7 +155,7 @@ const [open, setOpen] = React.useState(false);
 TypeScript에서는 사건 이름, detail, 메서드의 인자가 부품마다 정해져 있다. 줄 안에 쓴 처리 함수의 `detail`은 타입을 적지 않아도 추론되고, 없는 사건(`onOpenChagne`)·없는 prop·틀린 인자는 타입 오류다. `createComponent`에 직접 만든 명세를 넘기면 타입을 적지 않은 만큼 어떤 이름이든 받는다.
 
 ```jsx
-import { Dialog, type ApiOf } from "cherrie/react";
+import { Dialog, type ApiOf } from "@cherrie-labs/ui/react";
 
 const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 
@@ -163,13 +183,13 @@ const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 
 ### 서버 구성요소에서 쓰기
 
-`cherrie/react`의 부품은 클라이언트 구성요소다. 부품 모듈마다 첫 줄에 `"use client"`가 있어서, 서버 구성요소(React Server Components)를 쓰는 프레임워크에서 가져와도 빌드가 깨지지 않는다.
+`@cherrie-labs/ui/react`의 부품은 클라이언트 구성요소다. 부품 모듈마다 첫 줄에 `"use client"`가 있어서, 서버 구성요소(React Server Components)를 쓰는 프레임워크에서 가져와도 빌드가 깨지지 않는다.
 
 부품을 조립하는 파일에는 `"use client"`를 적는다. 서버 구성요소 파일에서는 `<Dialog.Trigger>`처럼 점으로 부위를 꺼낼 수 없다. React가 서버에서 클라이언트 모듈의 속성을 읽지 못하게 막기 때문이다. `icon()`과 `addIcons()`도 클라이언트 파일에서 부른다.
 
 ```jsx
 "use client";
-import { Dialog } from "cherrie/react";
+import { Dialog } from "@cherrie-labs/ui/react";
 
 export function DeleteProject() {
   return (
@@ -185,11 +205,11 @@ export function DeleteProject() {
 
 ## 헤드리스만 쓰고 모양은 직접 정하기
 
-`createComponent`에 코어 명세를 주면 클래스가 없는 부품이 나온다. 부위 컴포넌트의 이름은 코어 부위 이름 그대로다(`Dialog.Opener`, `Dialog.Root`, `Dialog.Panel`). `cherrie/react`의 디자인 입힌 부품과 이름이 다르다(`Dialog.Trigger`, `Dialog.Overlay`, `Dialog.Content`).
+`createComponent`에 코어 명세를 주면 클래스가 없는 부품이 나온다. 부위 컴포넌트의 이름은 코어 부위 이름 그대로다(`Dialog.Opener`, `Dialog.Root`, `Dialog.Panel`). `@cherrie-labs/ui/react`의 디자인 입힌 부품과 이름이 다르다(`Dialog.Trigger`, `Dialog.Overlay`, `Dialog.Content`).
 
 ```jsx
-import { dialog } from "cherrie/headless";
-import { createComponent } from "cherrie/react";
+import { dialog } from "@cherrie-labs/ui/headless";
+import { createComponent } from "@cherrie-labs/ui/react";
 
 const Dialog = createComponent(dialog);
 
@@ -210,10 +230,10 @@ const Dialog = createComponent(dialog);
 
 디자인 입힌 부품에서 같은 헤드리스 부품을 꺼내려면 `Dialog.Headless`를 쓴다. 토큰 유틸리티(`bg-surface-raised`)와 별칭 변형(`cherrie-open:`)은 [Tailwind와 함께 쓰기](tailwind.md)에 있다.
 
-프레임워크 없이 헤드리스만 붙이려면 `cherrie/headless`의 `start`에 명세 목록을 준다.
+프레임워크 없이 헤드리스만 붙이려면 `@cherrie-labs/ui/headless`의 `start`에 명세 목록을 준다.
 
 ```js
-import { specs, start } from "cherrie/headless";
+import { specs, start } from "@cherrie-labs/ui/headless";
 
 const cherrie = start(specs);
 cherrie.get("dlg")?.open?.();
@@ -223,5 +243,5 @@ cherrie.get("dlg")?.open?.();
 
 ## 지금 없는 것
 
-- Vue 연결 층은 시범 단계다. 0.2.0은 `cherrie/vue` 경로를 내지 않는다.
-- `Chart`와 `Mermaid`는 `cherrie/react`에 없다. 두 부품은 바닐라 스크립트가 그림을 그린다.
+- Vue 연결 층은 시범 단계다. 0.2.0은 `@cherrie-labs/ui/vue` 경로를 내지 않는다.
+- `Chart`와 `Mermaid`는 `@cherrie-labs/ui/react`에 없다. 두 부품은 바닐라 스크립트가 그림을 그린다.

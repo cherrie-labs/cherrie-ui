@@ -38,7 +38,7 @@
 
 일반 목록의 링크와 단추는 기본 브라우저 동작을 따른다. `data-cherrie="list"`와 `role="listbox"`를 함께 쓰면 단일 선택을 연결한다. 위아래·Home·End는 포커스만 옮기고 Enter·Space·클릭은 선택한다. Tab으로는 현재 항목 하나만 방문한다. `data-value`는 소비자가 정한 값이다.
 
-`Cherrie.list.select(rootOrId, value)`로 선택한다. `cherrie-list:select` 이벤트의 `detail`에는 `value`와 `option`이 있다. 처음부터 선택된 항목 또는 첫 항목이 Tab 진입점이다.
+`Cherrie.get(목록).select(value)`로 선택한다. `cherrie-list:select` 이벤트의 `detail`에는 `value`와 `option`이 있다. 처음부터 선택된 항목 또는 첫 항목이 Tab 진입점이다.
 
 ## 움직임
 

@@ -29,22 +29,22 @@
   <div class="pv-set" data-example="회의 일정">
     <div class="pv-cap">눌러 보기 — 회의 일정. 날짜와 시각을 모두 고르면 폼 값이 하나로 합쳐진다</div>
     <div class="cherrie-field cherrie-datetime-input" id="dt-meet" data-cherrie="datetime-input" data-name="starts_at" data-time-step="30" data-quick="today,tomorrow" data-required>
-      <span class="cherrie-field__label">회의 시작</span>
-      <div class="cherrie-field__help">참석자 모두에게 이 시간대 기준으로 안내합니다.</div>
+      <span class="cherrie-field__label" data-cherrie-part="label">회의 시작</span><div class="cherrie-datetime-input__row" data-cherrie-part="row"><div class="cherrie-field cherrie-date-input" data-cherrie="date-input" data-quick="today,tomorrow"><div class="cherrie-input-wrap cherrie-date-input__box" data-cherrie-part="box"><input class="cherrie-input" id="cherrie-date-2" aria-label="날짜" placeholder="YYYY-MM-DD" aria-describedby="dt-meet-tz"></div></div><div class="cherrie-field cherrie-time-input" data-cherrie="time-input" data-step="30"><div class="cherrie-input-wrap cherrie-time-input__box" data-cherrie-part="box"><input class="cherrie-input" id="cherrie-time-4" aria-label="시각" placeholder="14:30" aria-describedby="dt-meet-tz"></div></div></div><p class="cherrie-field__help cherrie-datetime-input__tz" data-cherrie-part="tz" id="dt-meet-tz"></p>
+      <div class="cherrie-field__help" data-cherrie-part="help">참석자 모두에게 이 시간대 기준으로 안내합니다.</div>
     </div>
     <p class="pv-out" id="dt-out" role="status">폼 값: (비어 있음)</p>
   </div>
 
   <div class="cherrie-field cherrie-datetime-input" data-cherrie="datetime-input" data-value="2026-10-17T14:30" data-hour12 data-format="long" data-example="12시간 표시 · 긴 날짜 꼴">
-    <span class="cherrie-field__label">12시간 표시 · 긴 날짜 꼴</span>
+    <span class="cherrie-field__label" data-cherrie-part="label">12시간 표시 · 긴 날짜 꼴</span><div class="cherrie-datetime-input__row" data-cherrie-part="row"><div class="cherrie-field cherrie-date-input" data-cherrie="date-input" data-value="2026-10-17" data-format="long"><div class="cherrie-input-wrap cherrie-date-input__box" data-cherrie-part="box"><input class="cherrie-input" id="cherrie-date-7" aria-label="날짜" placeholder="2026년 10월 17일" aria-describedby="dt-12-tz"></div></div><div class="cherrie-field cherrie-time-input" data-cherrie="time-input" data-value="14:30" data-hour12="true"><div class="cherrie-input-wrap cherrie-time-input__box" data-cherrie-part="box"><input class="cherrie-input" id="cherrie-time-9" aria-label="시각" placeholder="오후 2:30" aria-describedby="dt-12-tz"></div></div></div><p class="cherrie-field__help cherrie-datetime-input__tz" data-cherrie-part="tz" id="dt-12-tz"></p>
   </div>
 
   <div class="cherrie-field cherrie-datetime-input" data-cherrie="datetime-input" data-value="2026-10-17T14:30" data-disabled data-example="꺼짐">
-    <span class="cherrie-field__label">꺼짐</span>
+    <span class="cherrie-field__label" data-cherrie-part="label">꺼짐</span><div class="cherrie-datetime-input__row" data-cherrie-part="row"><div class="cherrie-field cherrie-date-input" data-cherrie="date-input" data-value="2026-10-17"><div class="cherrie-input-wrap cherrie-date-input__box" data-cherrie-part="box"><input class="cherrie-input" id="cherrie-date-12" aria-label="날짜" placeholder="YYYY-MM-DD" aria-describedby="dt-dis-tz"></div></div><div class="cherrie-field cherrie-time-input" data-cherrie="time-input" data-value="14:30"><div class="cherrie-input-wrap cherrie-time-input__box" data-cherrie-part="box"><input class="cherrie-input" id="cherrie-time-14" aria-label="시각" placeholder="14:30" aria-describedby="dt-dis-tz"></div></div></div><p class="cherrie-field__help cherrie-datetime-input__tz" data-cherrie-part="tz" id="dt-dis-tz"></p>
   </div>
 
   <div class="cherrie-field cherrie-datetime-input" data-cherrie="datetime-input" data-value="2026-10-17T14:30" data-readonly data-example="읽기 전용">
-    <span class="cherrie-field__label">읽기 전용</span>
+    <span class="cherrie-field__label" data-cherrie-part="label">읽기 전용</span><div class="cherrie-datetime-input__row" data-cherrie-part="row"><div class="cherrie-field cherrie-date-input" data-cherrie="date-input" data-value="2026-10-17"><div class="cherrie-input-wrap cherrie-date-input__box" data-cherrie-part="box"><input class="cherrie-input" id="cherrie-date-17" aria-label="날짜" placeholder="YYYY-MM-DD" aria-describedby="dt-ro-tz"></div></div><div class="cherrie-field cherrie-time-input" data-cherrie="time-input" data-value="14:30"><div class="cherrie-input-wrap cherrie-time-input__box" data-cherrie-part="box"><input class="cherrie-input" id="cherrie-time-19" aria-label="시각" placeholder="14:30" aria-describedby="dt-ro-tz"></div></div></div><p class="cherrie-field__help cherrie-datetime-input__tz" data-cherrie-part="tz" id="dt-ro-tz"></p>
   </div>
 
 </form>

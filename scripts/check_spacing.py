@@ -25,7 +25,7 @@
     styled.x`…`·css`…` 템플릿 글자, Svelte 의 style:padding="…".
   읽지 않는 꼴: 변수·계산으로 만든 값(padding: base * 2), 유틸리티 클래스(Tailwind p-4), 실행할 때 만드는 스타일.
   보지 않는 폴더: node_modules·vendor·dist·build·.git·.next·.nuxt·.svelte-kit. lib(src/lib)는 화면 코드라 본다.
-  보지 않는 파일: 복사해 온 Armatura. 이름이 armatura.css·armatura.js 이거나, 첫 세 줄에 「/* Armatura @」·「/* Armatura —」·
+  보지 않는 파일: 복사해 온 Cherrie(0.1 판은 Armatura). 이름이 cherrie.css·cherrie.js(0.1 판은 armatura.css·armatura.js)이거나, 첫 세 줄에 「/* Armatura @」·「/* Armatura —」·
     「/* @ds-bundle」 머리가 있거나, CSS 가 @layer cherrie { 블록을 연다(tokens.css·bundle.css 를 따로 복사했거나 이름을 바꾼 파일).
   밀도: --density 로 준다. 주지 않으면 --root 에서 위로 올라가며(package.json·.git 이 있는 폴더까지) index.html·public/index.html·
     src/app.html·app.html 의 <html data-density> 를 찾는다. 못 찾으면 그렇다고 한 줄 알리고 「작은 변형」을 세지 않는다.
@@ -57,10 +57,10 @@ GENERATED = "손으로 고치지 않는다"
 SITE_SUFFIXES = (".html", ".css", ".js")
 PRODUCT_SUFFIXES = SITE_SUFFIXES + (".scss", ".jsx", ".ts", ".tsx", ".vue", ".svelte")
 PRODUCT_SKIP_PARTS = {"node_modules", "vendor", "dist", "build", ".git", ".next", ".nuxt", ".svelte-kit"}
-ARMATURA_COPIES = {"armatura.css", "armatura.js"}
-# 원본이 만드는 머리(tokens.css·dist/armatura.css 「/* Armatura — generated」, bundle.css 「/* Armatura — 컴포넌트」,
-# bundle.js·dist/armatura.js 「/* @ds-bundle」)와 USING 이 적으라는 「/* Armatura @<sha> */」
-ARMATURA_MARK = re.compile(r"^\s*/\*\s*(?:Armatura\s*(?:@|—)|@ds-bundle)")
+ARMATURA_COPIES = {"cherrie.css", "cherrie.js", "armatura.css", "armatura.js"}
+# 원본이 만드는 머리(tokens.css·dist/cherrie.css 「/* Cherrie — generated」, bundle.css 「/* Cherrie — 컴포넌트」,
+# bundle.js·dist/cherrie.js 「/* @ds-bundle」. 0.1 사본은 「/* Armatura —」)와 USING 이 적으라는 「/* Armatura @<sha> */」
+ARMATURA_MARK = re.compile(r"^\s*/\*\s*(?:(?:Armatura|Cherrie)\s*(?:@|—)|@ds-bundle)")
 ARMATURA_LAYER = re.compile(r"@layer\s+(?:cherrie|armatura)\s*\{")
 # jsDelivr 묶음 주소(combine)로 받은 파일. jsDelivr 가 맨 위에 「Combined by jsDelivr.」와 원래 파일 목록을 단다
 JSDELIVR_MARK = re.compile(r"Combined by jsDelivr\.[\s\S]{0,300}?/gh/yjun1806/armatura@")
@@ -208,7 +208,7 @@ def site_files(folder: Path, recursive: bool = True, product: bool = False):
 
 
 def armatura_copy(path: Path) -> bool:
-    """복사해 온 Armatura 파일인가. 이름(armatura.css·armatura.js), 첫 세 줄의 원본 머리, jsDelivr 묶음 머리, CSS 의 @layer cherrie { 블록 중 하나"""
+    """복사해 온 Cherrie 파일인가(0.1 판 Armatura 포함). 이름(cherrie.css·cherrie.js·armatura.css·armatura.js), 첫 세 줄의 원본 머리, jsDelivr 묶음 머리, CSS 의 @layer cherrie { 블록 중 하나"""
     if path.name in ARMATURA_COPIES:
         return True
     text = path.read_text(encoding="utf-8", errors="replace")

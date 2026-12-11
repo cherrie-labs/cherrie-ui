@@ -14,7 +14,7 @@
 <a class="cherrie-skip" href="#main">본문으로 건너뛰기</a>
 <!-- 앱형: 탐색 칸이 위에서 아래까지(data-arrange="app"), 영역마다 스크롤(data-scroll="regions").
      768px 미만(틀 폭)에서 탐색 칸은 같은 요소 그대로 서랍(popover)이 되고, 막대의 메뉴 단추(data-frame-open)가 연다 -->
-<div class="cherrie-frame" data-arrange="app" data-scroll="regions">
+<div class="cherrie-frame" data-cherrie="frame" data-arrange="app" data-scroll="regions">
   <header data-region="head" data-surface="base" data-line="bottom">
     <div class="cherrie-lines" data-pad="0">
       <div class="cherrie-cluster cherrie-cluster--between cherrie-cluster--nowrap rc-bar">
@@ -86,7 +86,7 @@
      화면이 1440px 이어도 대화상자가 768px 보다 좁으면 설정 메뉴가 서랍이 된다. 대화상자 안에서 연 메뉴(popover)는 대화상자보다 나중에 열려 위에 선다 -->
 <dialog class="cherrie-overlay" id="settings" data-cherrie="dialog" aria-labelledby="settings-title">
   <div class="cherrie-dialog rc-dialog">
-    <div class="cherrie-frame" data-arrange="app" data-scroll="regions">
+    <div class="cherrie-frame" data-cherrie="frame" data-arrange="app" data-scroll="regions">
       <header data-region="head" data-surface="base" data-line="bottom">
         <div class="cherrie-lines" data-pad="0" data-max="none">
           <div class="cherrie-cluster cherrie-cluster--between cherrie-cluster--nowrap rc-bar">
@@ -144,7 +144,7 @@
 <script>
 /* 견본: 쪽을 열면 대화상자를 연다. ?menu=1 이면 대화상자 안 메뉴까지 연다(「뜬 면이 맨 위」 판정용 상태) */
 addEventListener("load", () => {
-  Cherrie.dialog.open("settings");
+  Cherrie.get("settings").open();
   if (new URLSearchParams(location.search).get("menu") === "1") document.getElementById("settings-more").click();
 });
 </script>

@@ -16,6 +16,7 @@
 <!-- /에이전트용 짝 문서 -->
 </head>
 <body class="cherrie-root">
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <div class="cherrie-app-shell cherrie-app-shell--rail" data-cherrie="app-shell" data-page="settings" data-title="설정">
   <a class="cherrie-app-shell__skip" href="#main">본문으로 건너뛰기</a>
   <div class="cherrie-app-shell__grid">
@@ -33,27 +34,27 @@
           <fieldset class="cherrie-form-layout__group">
             <legend class="cherrie-form-layout__legend">상점과 출고</legend>
             <p class="cherrie-form-layout__desc">주문 메일과 송장에 이 정보가 들어갑니다.</p>
-            <div class="cherrie-field">
+            <div class="cherrie-field" data-cherrie-part="field">
               <label class="cherrie-field__label" for="f-name">상점 이름</label>
               <input class="cherrie-input" id="f-name" name="name" value="소담 공방" required maxlength="30" data-error-missing="상점 이름을 입력해 주세요. 주문 메일 제목에 들어갑니다.">
             </div>
-            <div class="cherrie-field">
+            <div class="cherrie-field" data-cherrie-part="field">
               <label class="cherrie-field__label" for="f-mail">고객 문의 받을 메일</label>
               <input class="cherrie-input" id="f-mail" name="mail" type="email" value="hello@example.com" required inputmode="email" aria-describedby="f-mail-help" data-error-missing="문의 받을 메일을 입력해 주세요." data-error-invalid="@ 뒤 도메인까지 적어 주세요. 예: hello@example.com">
               <div class="cherrie-field__help" id="f-mail-help">주문 확인 메일의 답장이 이 주소로 갑니다.</div>
             </div>
             <div class="cherrie-form-layout__row">
-              <div class="cherrie-field">
+              <div class="cherrie-field" data-cherrie-part="field">
                 <label class="cherrie-field__label" for="f-carrier">기본 택배사</label>
-                <div class="cherrie-select-wrap"><select class="cherrie-select" id="f-carrier"><option selected>CJ대한통운</option><option>우체국택배</option><option>한진택배</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
+                <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="f-carrier"><option selected>CJ대한통운</option><option>우체국택배</option><option>한진택배</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
               </div>
-              <div class="cherrie-field">
+              <div class="cherrie-field" data-cherrie-part="field">
                 <label class="cherrie-field__label" for="f-cutoff">하루 출고 마감</label>
-                <div class="cherrie-select-wrap"><select class="cherrie-select" id="f-cutoff" aria-describedby="f-cutoff-help"><option>14:00</option><option selected>16:00</option><option>18:00</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
+                <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="f-cutoff" aria-describedby="f-cutoff-help"><option>14:00</option><option selected>16:00</option><option>18:00</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
                 <div class="cherrie-field__help" id="f-cutoff-help">이 시각 뒤에 결제된 주문은 다음 출고일에 보냅니다.</div>
               </div>
             </div>
-            <div class="cherrie-field cherrie-field--medium">
+            <div class="cherrie-field cherrie-field--medium" data-cherrie-part="field">
               <label class="cherrie-field__label" for="f-free">무료 배송 기준 금액</label>
               <div class="cherrie-input-wrap"><input class="cherrie-input" id="f-free" type="number" inputmode="numeric" min="0" step="1000" value="50000" required aria-describedby="f-free-help" data-error-missing="금액을 입력해 주세요. 무료 배송을 하지 않으려면 0을 넣습니다." data-error-invalid="0원 이상, 1,000원 단위로 입력해 주세요."></div>
               <div class="cherrie-field__help" id="f-free-help">이 금액 이상이면 기본 배송비 3,000원을 받지 않습니다. 제주·도서산간 추가 배송비는 따로 받습니다.</div>
@@ -94,7 +95,7 @@
   <div class="cherrie-dialog">
     <div class="cherrie-dialog__head">
       <h2 class="cherrie-dialog__title" id="close-t">상점을 닫을까요?</h2>
-      <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
+      <button type="button" class="cherrie-dialog__close" data-cherrie-part="close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
     <div class="cherrie-dialog__body">
       <p class="cherrie-text" id="close-d"></p>
@@ -129,15 +130,15 @@ App.boot(data => {
     const b = document.getElementById("open-store");
     if (b) b.addEventListener("click", () => {
       closed = false; paint(); App.setBanner("");
-      Cherrie.toast.show({ tone: "success", title: "상점을 열었습니다", text: "예시 화면이라 실제로 바뀐 것은 없습니다." });
+      Cherrie.get("toast-region").show({ tone: "success", title: "상점을 열었습니다", text: "예시 화면이라 실제로 바뀐 것은 없습니다." });
     });
   }
   paint();
   document.getElementById("close-d").textContent = `닫으면 상점 페이지에 「잠시 쉬어 갑니다」가 보이고 새 주문을 받지 않습니다. 끝나지 않은 주문 ${pending}건은 그대로 처리합니다.`;
   document.getElementById("close-store").addEventListener("click", () => {
-    Cherrie.dialog.close("close-dlg");
+    Cherrie.get("close-dlg").close();
     closed = true; paint();
-    Cherrie.toast.show({ tone: "success", title: "상점을 닫았습니다", text: "예시 화면이라 실제로 바뀐 것은 없습니다." });
+    Cherrie.get("toast-region").show({ tone: "success", title: "상점을 닫았습니다", text: "예시 화면이라 실제로 바뀐 것은 없습니다." });
   });
 
   const form = document.getElementById("store-form"), save = document.getElementById("save");
@@ -146,10 +147,10 @@ App.boot(data => {
     e.preventDefault();
     save.setAttribute("aria-busy", "true");
     save.innerHTML = '<span class="cherrie-spinner" aria-hidden="true"></span><span class="cherrie-btn__label">저장 중</span>';
-    setTimeout(() => { save.removeAttribute("aria-busy"); save.textContent = "저장"; Cherrie.toast.show({ tone: "success", title: "저장했습니다" }); }, 600);
+    setTimeout(() => { save.removeAttribute("aria-busy"); save.textContent = "저장"; Cherrie.get("toast-region").show({ tone: "success", title: "저장했습니다" }); }, 600);
   });
   document.querySelectorAll(".cherrie-switch input").forEach(sw => {
-    sw.addEventListener("change", () => { Cherrie.toast.show({ tone: "success", title: sw.dataset.label + (sw.checked ? "을 켰습니다" : "을 껐습니다") }); });
+    sw.addEventListener("change", () => { Cherrie.get("toast-region").show({ tone: "success", title: sw.dataset.label + (sw.checked ? "을 켰습니다" : "을 껐습니다") }); });
   });
 
   if (App.params.get("invalid")) {
@@ -158,7 +159,7 @@ App.boot(data => {
     document.getElementById("f-free").value = "-500";
     form.requestSubmit();
   }
-  if (App.params.get("act") === "close" && !closed) Cherrie.dialog.open("close-dlg");
+  if (App.params.get("act") === "close" && !closed) Cherrie.get("close-dlg").open();
 }, { errorTitle: "상점 상태를 불러오지 못했습니다" });
 </script>
 </body>

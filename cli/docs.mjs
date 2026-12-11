@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { CliError } from "./errors.mjs";
-import { PACKAGE_ROOT } from "./paths.mjs";
+import { PACKAGE_ROOT, RUN } from "./paths.mjs";
 
 export const DOCS_DIR = path.join(PACKAGE_ROOT, "examples", "sample-site", "system", "agents");
 
@@ -16,7 +16,7 @@ export function runDocs(args, io, docsDir = DOCS_DIR) {
   const [name] = args.positional;
   const components = names("components");
   if (!name) {
-    io.out("부품 이름을 준다. 예: cherrie docs Dialog");
+    io.out(`부품 이름을 준다. 예: ${RUN} docs Dialog`);
     io.out(`부품 ${components.length}개: ${components.join(" ")}`);
     return 0;
   }
@@ -28,7 +28,7 @@ export function runDocs(args, io, docsDir = DOCS_DIR) {
   const hit = known.includes(stem) ? stem : known.find((n) => n.toLowerCase() === stem.toLowerCase());
   if (!hit) {
     const near = known.filter((n) => n.toLowerCase().includes(stem.toLowerCase())).slice(0, 8);
-    throw new CliError(`${name} 짝 문서가 없다.${near.length ? ` 비슷한 이름: ${near.join(" ")}` : " 이름은 cherrie docs 로 본다"}`);
+    throw new CliError(`${name} 짝 문서가 없다.${near.length ? ` 비슷한 이름: ${near.join(" ")}` : ` 이름은 ${RUN} docs 로 본다`}`);
   }
   io.out(fs.readFileSync(path.join(docsDir, sub, `${hit}.md`), "utf8").replace(/\n$/, ""));
   return 0;

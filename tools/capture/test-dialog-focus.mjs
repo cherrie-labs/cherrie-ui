@@ -24,7 +24,7 @@ const shapes = {
 const page = (role, foot) => `<!doctype html><html><head><script>${bundle.replace(/<\/script/gi, '<\\/script')}</script></head><body>
 <button type="button" data-cherrie-open="d" id="open">열기</button>
 <dialog class="cherrie-overlay" id="d" data-cherrie="dialog"${role} aria-labelledby="t"><div class="cherrie-dialog" id="panel">
-  <div class="cherrie-dialog__head"><h2 class="cherrie-dialog__title" id="t">삭제할까요?</h2><button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close>×</button></div>
+  <div class="cherrie-dialog__head"><h2 class="cherrie-dialog__title" id="t">삭제할까요?</h2><button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close data-cherrie-part="close">×</button></div>
   <div class="cherrie-dialog__body"><input id="dialog-name" class="cherrie-input" aria-label="이름"></div>
   <div class="cherrie-dialog__foot">${foot}</div></div></dialog></body></html>`;
 

@@ -19,7 +19,6 @@ App.boot((data, view) => {
 
   view.innerHTML =
     `<div class="cherrie-stack cherrie-stack--section"><div class="cherrie-heading-group"><h1 class="cherrie-heading cherrie-heading--1">내 예약</h1><p class="cherrie-heading__desc" id="desc"></p></div><div class="cherrie-tabs" data-cherrie="tabs" id="tabs"><div class="cherrie-tabs__list" role="tablist" aria-label="예약 묶음">${TABS.map(t => `<button type="button" class="cherrie-tabs__tab" role="tab" id="tab-${t[0]}" aria-selected="${t[0] === current}" aria-controls="panel-${t[0]}"${t[0] === current ? "" : ' tabindex="-1"'}>${t[1]} <span class="cherrie-badge cherrie-badge--count" data-count="${t[0]}"></span></button>`).join("")}</div>${TABS.map(t => `<div class="cherrie-tabs__panel" role="tabpanel" id="panel-${t[0]}" aria-labelledby="tab-${t[0]}"${t[0] === current ? "" : " hidden"}></div>`).join("")}</div></div>${dialogs()}`;
-  Cherrie.init(view);
 
   document.getElementById("tabs").addEventListener("cherrie-tabs:change", e => {
     current = e.detail.tab.id.replace("tab-", "");
@@ -91,17 +90,17 @@ App.boot((data, view) => {
   /* ── 대화상자 ── */
   function dialogs() {
     return '<dialog class="cherrie-overlay cherrie-overlay--sheet" id="dlg-change" data-cherrie="dialog" data-sheet-form aria-labelledby="dlg-change-t"><form class="cherrie-dialog" id="f-change" novalidate>' +
-        '<div class="cherrie-dialog__head"><h2 class="cherrie-dialog__title" id="dlg-change-t">시간 바꾸기</h2><button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>' +
+        '<div class="cherrie-dialog__head"><h2 class="cherrie-dialog__title" id="dlg-change-t">시간 바꾸기</h2><button type="button" class="cherrie-dialog__close" data-cherrie-part="close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>' +
         '<div class="cherrie-dialog__body cherrie-stack cherrie-stack--group" id="change-body"></div>' +
         '<div class="cherrie-dialog__foot"><button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close>돌아가기</button><button type="submit" class="cherrie-btn cherrie-btn--primary">시간 바꾸기</button></div></form></dialog>' +
       '<dialog class="cherrie-overlay cherrie-overlay--sheet" id="dlg-cancel" data-cherrie="dialog" data-sheet-form role="alertdialog" aria-labelledby="dlg-cancel-t" aria-describedby="cancel-body"><div class="cherrie-dialog">' +
-        '<div class="cherrie-dialog__head"><h2 class="cherrie-dialog__title" id="dlg-cancel-t">예약을 취소할까요?</h2><button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>' +
+        '<div class="cherrie-dialog__head"><h2 class="cherrie-dialog__title" id="dlg-cancel-t">예약을 취소할까요?</h2><button type="button" class="cherrie-dialog__close" data-cherrie-part="close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>' +
         '<div class="cherrie-dialog__body cherrie-stack cherrie-stack--group" id="cancel-body"></div>' +
         '<div class="cherrie-dialog__foot"><button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus data-cherrie-part="cancel">돌아가기</button><button type="button" class="cherrie-btn cherrie-btn--danger" id="cancel-go">예약 취소</button></div></div></dialog>' +
       '<dialog class="cherrie-overlay cherrie-overlay--sheet" id="dlg-review" data-cherrie="dialog" data-sheet-form aria-labelledby="dlg-review-t"><form class="cherrie-dialog" id="f-review" data-cherrie="field-validate" novalidate>' +
-        '<div class="cherrie-dialog__head"><h2 class="cherrie-dialog__title" id="dlg-review-t">후기 쓰기</h2><button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>' +
+        '<div class="cherrie-dialog__head"><h2 class="cherrie-dialog__title" id="dlg-review-t">후기 쓰기</h2><button type="button" class="cherrie-dialog__close" data-cherrie-part="close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>' +
         '<div class="cherrie-dialog__body cherrie-stack cherrie-stack--group"><p class="cherrie-text cherrie-text--muted" id="review-for"></p>' +
-          '<div class="cherrie-field"><label class="cherrie-field__label" for="rv-text">어땠나요?</label>' +
+          '<div class="cherrie-field" data-cherrie-part="field"><label class="cherrie-field__label" for="rv-text">어땠나요?</label>' +
           '<textarea class="cherrie-input" id="rv-text" rows="4" required minlength="10" maxlength="300" aria-describedby="rv-help rv-count" data-error-missing="후기를 입력해 주세요." data-error-invalid="10자 이상 써 주세요."></textarea>' +
           '<div class="cherrie-field__help" id="rv-help">공방 진행자에게만 보입니다. 10자 이상 씁니다.</div><div class="cherrie-field__count" id="rv-count">0 / 300</div></div></div>' +
         '<div class="cherrie-dialog__foot"><button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close>돌아가기</button><button type="submit" class="cherrie-btn cherrie-btn--primary">후기 남기기</button></div></form></dialog>';
@@ -125,8 +124,7 @@ App.boot((data, view) => {
       return `<label class="cherrie-radio"><input type="radio" name="ch-time" value="${s.time}"${now || full ? " disabled" : ""}><span class="cherrie-radio__dot"></span><span>${App.hours(s)}${why}</span></label>`; /* 날짜는 묶음 제목이 한 번 말한다 */
     }).join("")}<div class="cherrie-field__help" id="ch-help">날짜는 바꿀 수 없습니다.</div></fieldset>`
   : App.emptyState({ compact: true, icon: "calendar-blank", title: "이날은 바꿀 시간대가 없습니다", text: "다른 시간대가 모두 찼습니다. 취소하고 다른 날로 다시 예약해 주세요." })}`;
-    Cherrie.dialog.open("dlg-change");
-    Cherrie.init(document.getElementById("change-body"));
+    Cherrie.get("dlg-change").open();
     document.querySelector("#f-change [type=submit]").disabled = !ok.length;
     return ok;
   }
@@ -153,10 +151,10 @@ App.boot((data, view) => {
     const slot = l.slots.filter(s => s.date === m.date && s.time === v)[0];
     changeError("");
     m.time = v; m.slot = slot; m.changed = true;
-    Cherrie.dialog.close("dlg-change");
+    Cherrie.get("dlg-change").close();
     render();
     const clash = overlapsOf(m);
-    Cherrie.toast.show({ tone: clash.length ? "warning" : "success", title: "시간을 바꿨습니다",
+    Cherrie.get("toast-region").show({ tone: clash.length ? "warning" : "success", title: "시간을 바꿨습니다",
       text: `새 시간은 ${App.span(slot)}입니다. ${clash.length ? `「${clash[0].item.name}」 예약과 아직 겹칩니다.` : "공방에 바뀐 시간을 알렸습니다."}` });
   });
 
@@ -165,8 +163,7 @@ App.boot((data, view) => {
     const r = H.refund(m.date, m.amount.total);
     document.getElementById("cancel-body").innerHTML =
       `<p class="cherrie-text">${esc(m.item.name)}, ${App.span(m.slot)}. 취소하면 이 자리는 다른 사람에게 열립니다.</p><dl class="cherrie-metadata cherrie-metadata--horizontal">${App.metaItem("결제 금액", App.won(m.amount.total))}${App.metaItem("이용일까지", r.days === 0 ? "오늘 이용" : `${r.days}일 남음`)}${App.metaItem("적용 규정", `${esc(r.rule.label)}, ${Math.round(r.rule.rate * 100)}% 환불`)}${App.metaItem("돌려받는 금액", `<span class="cherrie-text cherrie-text--strong cherrie-text--tabular">${App.won(r.amount)}</span>`)}</dl>${r.rule.rate < 1 ? `<div class="cherrie-alert cherrie-alert--warning" role="status"><i class="cherrie-icon" data-icon="warning"></i><div class="cherrie-alert__body"><div class="cherrie-alert__title">${r.rule.rate ? `${App.won(m.amount.total - r.amount)}은 돌려받지 못합니다` : "돌려받는 금액이 없습니다"}</div><div class="cherrie-alert__text">${m.changed ? "이미 시간을 한 번 바꿨습니다." : "취소 대신 같은 날 다른 시간대로 한 번 바꿀 수 있습니다."}</div></div></div>` : ""}`;
-    Cherrie.init(document.getElementById("cancel-body"));
-    Cherrie.dialog.open("dlg-cancel");
+    Cherrie.get("dlg-cancel").open();
   }
   document.getElementById("cancel-go").addEventListener("click", function () {
     const m = active, btn = this;
@@ -177,9 +174,9 @@ App.boot((data, view) => {
       const r = H.refund(m.date, m.amount.total);
       m.state = "cancelled"; m.cancelledAt = data.TODAY; m.refundRate = r.rule.rate;
       btn.removeAttribute("aria-busy"); btn.textContent = "예약 취소";
-      Cherrie.dialog.close("dlg-cancel");
+      Cherrie.get("dlg-cancel").close();
       render();
-      Cherrie.toast.show({ tone: "success", title: "예약을 취소했습니다", text: r.amount ? `${App.won(r.amount)}을 3~5영업일 안에 돌려드립니다.` : "돌려드리는 금액은 없습니다." });
+      Cherrie.get("toast-region").show({ tone: "success", title: "예약을 취소했습니다", text: r.amount ? `${App.won(r.amount)}을 3~5영업일 안에 돌려드립니다.` : "돌려드리는 금액은 없습니다." });
     }, 900);
   });
 
@@ -187,16 +184,16 @@ App.boot((data, view) => {
     active = m;
     document.getElementById("review-for").textContent = `${m.item.name}, ${App.day(m.date)} 이용`;
     const t = document.getElementById("rv-text"); t.value = ""; document.getElementById("rv-count").textContent = "0 / 300";
-    Cherrie.dialog.open("dlg-review");
+    Cherrie.get("dlg-review").open();
   }
   document.getElementById("rv-text").addEventListener("input", function () { document.getElementById("rv-count").textContent = `${this.value.length} / 300`; });
   document.getElementById("f-review").addEventListener("submit", e => {
     if (e.defaultPrevented) return;
     e.preventDefault();
     reviews.push({ rid: active.rid, name: active.item.name, text: document.getElementById("rv-text").value.trim() });
-    Cherrie.dialog.close("dlg-review");
+    Cherrie.get("dlg-review").close();
     render();
-    Cherrie.toast.show({ tone: "success", title: "후기를 남겼습니다", text: "공방 진행자에게 보냈습니다." });
+    Cherrie.get("toast-region").show({ tone: "success", title: "후기를 남겼습니다", text: "공방 진행자에게 보냈습니다." });
   });
 
   view.addEventListener("click", e => {

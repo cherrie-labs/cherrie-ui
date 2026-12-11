@@ -187,6 +187,14 @@ export function restore(el, owner = ANON) {
 const vkeys = new WeakMap();
 
 /**
+ * reconcile 이 parent 안에 만든 노드를 뺀다(뗄 때. 연결 층이 그린 칸은 남기지 않는다)
+ * @param {Element} parent
+ */
+export function clearChildren(parent) {
+  [...parent.childNodes].forEach(n => { if (vkeys.has(n)) n.remove(); });
+}
+
+/**
  * parent 의 자식을 vchildren 과 같게 맞춘다. 열쇠가 같은 요소는 다시 쓴다(가리키던 옵션이 바뀌지 않게).
  * @param {Element} parent
  * @param {Array<VNode | string>} vchildren

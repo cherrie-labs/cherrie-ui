@@ -61,7 +61,7 @@
 
         <div class="cherrie-datatable" id="ld-table" data-cherrie="datatable" data-size="10" data-row-open>
           <div class="cherrie-datatable__head">
-            <div class="cherrie-datatable__toolbar">
+            <div data-cherrie-part="toolbar" class="cherrie-datatable__toolbar">
               <div class="cherrie-input-wrap cherrie-datatable__search">
                 <i class="cherrie-icon" data-icon="magnifying-glass"></i>
                 <input class="cherrie-input cherrie-input--sm" type="search" data-dt="search" placeholder="주문 번호·이름으로 찾기" aria-label="주문 검색">
@@ -117,12 +117,12 @@
         <section class="cherrie-section" aria-labelledby="ld-s4">
           <div class="cherrie-section__header"><h3 class="cherrie-section__title" id="ld-s4">주문 취소</h3></div>
           <div class="cherrie-inline-confirm" data-cherrie="inline-confirm" id="ld-cancel">
-            <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-confirm-start>주문 취소</button>
+            <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-confirm-start data-cherrie-part="start">주문 취소</button>
             <div class="cherrie-inline-confirm__box" role="group" aria-label="주문 취소 확인" hidden>
               <p class="cherrie-inline-confirm__text">주문을 취소하면 <b>결제가 환불되고 배송이 멈춥니다.</b> 취소한 주문은 되살릴 수 없습니다.</p>
               <div class="cherrie-inline-confirm__actions">
-                <button type="button" class="cherrie-btn cherrie-btn--danger cherrie-btn--sm" data-confirm-ok data-busy-label="취소하는 중…">주문 취소</button>
-                <button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-confirm-cancel>그대로 두기</button>
+                <button type="button" class="cherrie-btn cherrie-btn--danger cherrie-btn--sm" data-confirm-ok data-cherrie-part="confirm" data-busy-label="취소하는 중…">주문 취소</button>
+                <button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-confirm-cancel data-cherrie-close>그대로 두기</button>
               </div>
             </div>
           </div>
@@ -132,9 +132,9 @@
   </div>
 
   <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="ld-nav" data-cherrie="drawer" aria-label="주 메뉴">
-    <section class="cherrie-drawer cherrie-drawer--left">
+    <section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel">
       <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">서비스 이름</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
-      <div class="cherrie-drawer__body">
+      <div class="cherrie-drawer__body" data-cherrie-part="body">
         <nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="주 메뉴">
           <div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list">
             <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="house"></i><span class="cherrie-sidebar__label">홈</span></a></li>
@@ -151,29 +151,30 @@
 </div>
 
 <dialog class="cherrie-overlay cherrie-overlay--drawer" id="ld-pay" data-cherrie="drawer" aria-labelledby="ld-pay-title">
-  <section class="cherrie-drawer">
+  <section class="cherrie-drawer" data-cherrie-part="panel">
     <div class="cherrie-drawer__head">
       <h2 class="cherrie-drawer__title" id="ld-pay-title">결제 내역</h2>
       <button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
-    <div class="cherrie-drawer__body">
+    <div class="cherrie-drawer__body" data-cherrie-part="body">
       <dl class="cherrie-metadata cherrie-metadata--horizontal" id="ld-pay-meta"></dl>
       <p style="margin:var(--cherrie-space-16) 0 0"><button type="button" class="cherrie-link cherrie-link--more" style="margin:0" data-cherrie-open="ld-policy">환불 규정</button></p>
     </div>
   </section>
 </dialog>
 <dialog class="cherrie-overlay cherrie-overlay--drawer" id="ld-policy" data-cherrie="drawer" aria-labelledby="ld-policy-title">
-  <section class="cherrie-drawer">
+  <section class="cherrie-drawer" data-cherrie-part="panel">
     <div class="cherrie-drawer__head">
       <h2 class="cherrie-drawer__title" id="ld-policy-title">환불 규정</h2>
       <button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
-    <div class="cherrie-drawer__body">
+    <div class="cherrie-drawer__body" data-cherrie-part="body">
       <p>배송 전 취소는 결제 수단으로 바로 환불합니다. 배송 뒤에는 반품이 도착한 날 환불합니다.</p>
     </div>
   </section>
 </dialog>
 
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <script>
 (() => {
   const NAMES = ["김하늘", "이서준", "박지우", "최민재", "정다은", "한유진", "오세훈", "윤서아", "장도현", "임하린"];
@@ -212,16 +213,16 @@
       document.getElementById("ld-meta").innerHTML = item("주문자", o.name) + item("금액", `${Cherrie.format.number(o.amount)}원`) + item("주문 일시", Cherrie.format.date(o.ts, "full")) + item("결제 수단", "신용카드");
       document.getElementById("ld-ship").innerHTML = item("받는 분", o.name) + item("주소", "서울특별시 성동구 성수이로 100") + item("요청 사항", '<span class="cherrie-metadata__empty" aria-label="없음">—</span>');
       document.getElementById("ld-pay-meta").innerHTML = item("결제 수단", "신용카드") + item("승인 번호", `3021-${o.key.slice(-5)}`) + item("금액", `${Cherrie.format.number(o.amount)}원`);
-      Cherrie.inlineConfirm.close("ld-cancel");
-      Cherrie.appShell.openDetail("ld-detail", tr || document.activeElement);
+      Cherrie.get("ld-cancel")?.close();
+      Cherrie.get(document.querySelector(".cherrie-app-shell")).openDetail("ld-detail", tr || document.activeElement);
     });
     document.getElementById("ld-cancel").addEventListener("cherrie-inline-confirm:confirm", e => {
       e.preventDefault();
       const d = e.detail;
-      setTimeout(() => { d.done(); Cherrie.toast.show({ tone: "success", title: "주문을 취소했습니다" }); }, 700);
+      setTimeout(() => { d.done(); Cherrie.get("toast-region").show({ tone: "success", title: "주문을 취소했습니다" }); }, 700);
     });
     document.getElementById("ld-new").addEventListener("click", () => {
-      Cherrie.toast.show({ tone: "info", title: "새 주문 화면은 이 견본에 없습니다" });
+      Cherrie.get("toast-region").show({ tone: "info", title: "새 주문 화면은 이 견본에 없습니다" });
     });
   }
   if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);

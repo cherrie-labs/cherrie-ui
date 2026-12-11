@@ -22,7 +22,7 @@
 <body class="cherrie-root">
 <div class="pv-stack">
   <div class="pv-row pv-control"><button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pv-refresh">새로 고침</button></div>
-  <section data-example="지표 묶음" data-example-note="Cherrie.stat.set(el, value) 로 값을 바꾸면 숫자가 묶음의 꼴로 다시 그려지며 튀어 오른다">
+  <section data-example="지표 묶음" data-example-note="Cherrie.get(el).set(value) 로 값을 바꾸면 숫자가 묶음의 꼴로 다시 그려지며 튀어 오른다">
   <div class="pv-cap">지표 묶음 — 「새로 고침」을 누르면 숫자가 묶음의 꼴로 다시 그려진다</div>
   <div class="cherrie-stat-group">
     <div class="cherrie-stat">
@@ -82,9 +82,9 @@
 </div>
 <script>
   document.getElementById("pv-refresh").addEventListener("click", () => {
-    Cherrie.stat.set("pv-s1", 800 + Math.floor(Math.random() * 9000));
-    Cherrie.stat.set("pv-s2", 1000000 + Math.floor(Math.random() * 9000000));
-    Cherrie.stat.set("pv-s3", Math.floor(Math.random() * 120));
+    Cherrie.get("pv-s1").set(800 + Math.floor(Math.random() * 9000));
+    Cherrie.get("pv-s2").set(1000000 + Math.floor(Math.random() * 9000000));
+    Cherrie.get("pv-s3").set(Math.floor(Math.random() * 120));
   });
 </script>
 </body>

@@ -34,27 +34,27 @@
     <div class="pv-cap">편집기 도구 막대 — 방향키 · Home · End 로 옮기고 Tab 은 막대를 한 번에 지나간다.</div>
     <div class="pv-editor">
     <div class="cherrie-toolbar" data-cherrie="toolbar" role="toolbar" aria-label="글 서식" aria-controls="editor-text">
-      <div class="cherrie-toolbar__items">
-        <div class="cherrie-toolbar__group">
-          <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-demo="b" aria-pressed="false" aria-label="굵게"><i class="cherrie-icon" data-icon="text-b"></i></button>
-          <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-demo="i" aria-pressed="false" aria-label="기울임"><i class="cherrie-icon" data-icon="text-italic"></i></button>
-          <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-demo="u" aria-pressed="false" aria-label="밑줄"><i class="cherrie-icon" data-icon="text-underline"></i></button>
+      <div class="cherrie-toolbar__items" data-cherrie-part="strip">
+        <div class="cherrie-toolbar__group" data-cherrie-part="group">
+          <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-demo="b" data-cherrie="toggle-button" aria-pressed="false" aria-label="굵게"><i class="cherrie-icon" data-icon="text-b"></i></button>
+          <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-demo="i" data-cherrie="toggle-button" aria-pressed="false" aria-label="기울임"><i class="cherrie-icon" data-icon="text-italic"></i></button>
+          <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-demo="u" data-cherrie="toggle-button" aria-pressed="false" aria-label="밑줄"><i class="cherrie-icon" data-icon="text-underline"></i></button>
         </div>
         <hr class="cherrie-toolbar__sep" role="separator" aria-orientation="vertical">
-        <div class="cherrie-toolbar__group">
+        <div class="cherrie-toolbar__group" data-cherrie-part="group">
           <div class="cherrie-toggle-group" data-cherrie="toggle-group" data-mode="single" aria-label="정렬" id="pv-align">
-            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-value="left" aria-checked="true" aria-label="왼쪽 정렬"><i class="cherrie-icon" data-icon="text-align-left"></i></button>
-            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-value="center" aria-checked="false" aria-label="가운데 정렬"><i class="cherrie-icon" data-icon="text-align-center"></i></button>
-            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-value="right" aria-checked="false" aria-label="오른쪽 정렬"><i class="cherrie-icon" data-icon="text-align-right"></i></button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-cherrie="toggle-button" data-value="left" aria-checked="true" aria-label="왼쪽 정렬"><i class="cherrie-icon" data-icon="text-align-left"></i></button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-cherrie="toggle-button" data-value="center" aria-checked="false" aria-label="가운데 정렬"><i class="cherrie-icon" data-icon="text-align-center"></i></button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-cherrie="toggle-button" data-value="right" aria-checked="false" aria-label="오른쪽 정렬"><i class="cherrie-icon" data-icon="text-align-right"></i></button>
           </div>
         </div>
         <hr class="cherrie-toolbar__sep" role="separator" aria-orientation="vertical">
-        <div class="cherrie-toolbar__group">
+        <div class="cherrie-toolbar__group" data-cherrie-part="group">
           <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" data-preview-act="링크를 넣었습니다." aria-label="링크"><i class="cherrie-icon" data-icon="link-simple"></i></button>
           <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" data-preview-act="이미지를 넣었습니다." aria-label="이미지"><i class="cherrie-icon" data-icon="image"></i></button>
         </div>
         <hr class="cherrie-toolbar__sep" role="separator" aria-orientation="vertical">
-        <div class="cherrie-toolbar__group">
+        <div class="cherrie-toolbar__group" data-cherrie-part="group">
           <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" data-preview-act="실행을 취소했습니다." aria-label="실행 취소"><i class="cherrie-icon" data-icon="arrow-u-up-left"></i></button>
           <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" data-preview-act="다시 실행했습니다." aria-label="다시 실행"><i class="cherrie-icon" data-icon="arrow-u-up-right"></i></button>
         </div>
@@ -68,7 +68,7 @@
     <div class="pv-cap">넘치면 뒤쪽 묶음이 「더보기」 로 접힌다 — 폭을 줄이면 보인다.</div>
     <div class="pv-control">
       <div class="cherrie-segmented cherrie-segmented--sm" data-cherrie="segmented" role="radiogroup" aria-label="막대 폭">
-        <span class="cherrie-segmented__thumb" aria-hidden="true"></span>
+        <span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>
         <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="toolbar-width" value="100%" checked><span>넓게</span></label>
         <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="toolbar-width" value="300px"><span>보통</span></label>
         <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="toolbar-width" value="240px"><span>좁게</span></label>
@@ -76,27 +76,27 @@
     </div>
     <div class="pv-resize" id="pv-resize">
       <div class="cherrie-toolbar" data-cherrie="toolbar" role="toolbar" aria-label="글 서식 (좁은 폭 시연)">
-        <div class="cherrie-toolbar__items">
-          <div class="cherrie-toolbar__group">
-            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" aria-pressed="false" aria-label="굵게"><i class="cherrie-icon" data-icon="text-b"></i></button>
-            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" aria-pressed="false" aria-label="기울임"><i class="cherrie-icon" data-icon="text-italic"></i></button>
-            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" aria-pressed="false" aria-label="밑줄"><i class="cherrie-icon" data-icon="text-underline"></i></button>
+        <div class="cherrie-toolbar__items" data-cherrie-part="strip">
+          <div class="cherrie-toolbar__group" data-cherrie-part="group">
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-cherrie="toggle-button" aria-pressed="false" aria-label="굵게"><i class="cherrie-icon" data-icon="text-b"></i></button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-cherrie="toggle-button" aria-pressed="false" aria-label="기울임"><i class="cherrie-icon" data-icon="text-italic"></i></button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-cherrie="toggle-button" aria-pressed="false" aria-label="밑줄"><i class="cherrie-icon" data-icon="text-underline"></i></button>
           </div>
           <hr class="cherrie-toolbar__sep" role="separator" aria-orientation="vertical">
-          <div class="cherrie-toolbar__group">
+          <div class="cherrie-toolbar__group" data-cherrie-part="group">
             <div class="cherrie-toggle-group" data-cherrie="toggle-group" data-mode="single" aria-label="정렬">
-              <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" aria-checked="true" aria-label="왼쪽 정렬"><i class="cherrie-icon" data-icon="text-align-left"></i></button>
-              <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" aria-checked="false" aria-label="가운데 정렬"><i class="cherrie-icon" data-icon="text-align-center"></i></button>
-              <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" aria-checked="false" aria-label="오른쪽 정렬"><i class="cherrie-icon" data-icon="text-align-right"></i></button>
+              <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-cherrie="toggle-button" aria-checked="true" aria-label="왼쪽 정렬"><i class="cherrie-icon" data-icon="text-align-left"></i></button>
+              <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-cherrie="toggle-button" aria-checked="false" aria-label="가운데 정렬"><i class="cherrie-icon" data-icon="text-align-center"></i></button>
+              <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" data-cherrie="toggle-button" aria-checked="false" aria-label="오른쪽 정렬"><i class="cherrie-icon" data-icon="text-align-right"></i></button>
             </div>
           </div>
           <hr class="cherrie-toolbar__sep" role="separator" aria-orientation="vertical">
-          <div class="cherrie-toolbar__group">
+          <div class="cherrie-toolbar__group" data-cherrie-part="group">
             <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="링크"><i class="cherrie-icon" data-icon="link-simple"></i></button>
             <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="이미지"><i class="cherrie-icon" data-icon="image"></i></button>
           </div>
           <hr class="cherrie-toolbar__sep" role="separator" aria-orientation="vertical">
-          <div class="cherrie-toolbar__group">
+          <div class="cherrie-toolbar__group" data-cherrie-part="group">
             <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="실행 취소"><i class="cherrie-icon" data-icon="arrow-u-up-left"></i></button>
             <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="다시 실행"><i class="cherrie-icon" data-icon="arrow-u-up-right"></i></button>
           </div>

@@ -14,13 +14,13 @@
 ```html
 <div class="cherrie-datatable" data-cherrie="datatable" data-size="20">
   <div class="cherrie-datatable__head">
-    <div class="cherrie-datatable__toolbar">
+    <div class="cherrie-datatable__toolbar" data-cherrie-part="toolbar">
       <div class="cherrie-input-wrap cherrie-datatable__search">…<input class="cherrie-input cherrie-input--sm" type="search" data-dt="search"></div>
       <div class="cherrie-datatable__filters"><button class="cherrie-tag cherrie-tag--filter" aria-pressed="false"
         data-dt-filter data-col="role" data-value="관리자">관리자</button></div>
       <div class="cherrie-datatable__tools">열 Menu(<code>data-dt-columns</code>) · 행 높이 분할 단추 · 주 동작</div>
     </div>
-    <div class="cherrie-datatable__bulk">
+    <div class="cherrie-datatable__bulk" data-cherrie-part="bulk">
       <span class="cherrie-datatable__count"><span data-dt="count">0</span>개 선택됨</span>
       <button data-action="export">내보내기</button> <button data-dt="clear">선택 해제</button>
     </div>
@@ -30,7 +30,7 @@
     <tbody><tr data-key="u1"><td data-col="name" data-value="김하늘">…</td></tr></tbody>
   </table></div>
   <div class="cherrie-datatable__foot">
-    <span data-dt="range"></span> <select data-dt="size">…</select> <nav class="cherrie-pagination" data-dt="pagination"></nav>
+    <span data-dt="range"></span> <span class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select cherrie-select--sm" data-dt="size">…</select></span> <nav class="cherrie-pagination" data-dt="pagination"></nav>
   </div>
   <div class="cherrie-sr-only" role="status" aria-live="polite" data-dt="live"></div>
 </div>

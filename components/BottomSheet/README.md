@@ -17,7 +17,7 @@
   <section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel">
     <button class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber"></button>
     <div class="cherrie-bottom-sheet__head" data-cherrie-part="head"><h2 class="cherrie-bottom-sheet__title" id="sheet-t">공유하기</h2>
-      <button class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>
+      <button class="cherrie-bottom-sheet__close" data-cherrie-part="close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>
     <div class="cherrie-bottom-sheet__body" data-cherrie-part="body">…</div>
   </section>
 </dialog>
@@ -32,7 +32,7 @@
 - 손잡이·머리를 끌 수 있다(pointer 이벤트). 끌기 중에는 transition이 꺼진다. 놓을 때 자리와 속도(200ms 뒤 예상 자리)로 전체·절반·닫힘 중 가까운 곳을 고른다. 전체에서는 한 번 내려서 곧바로 닫히지 않는다.
 - 본문이 맨 위(`scrollTop` 0)일 때만 본문에서 시작한 끌기가 시트를 움직인다. 아래로 끌면 시트가 내려가고, 절반일 때 위로 끌면 전체가 된다. 스크롤이 내려가 있으면 본문이 스크롤된다. 입력 칸(`input`·`textarea`·`select`·`contenteditable`)과 `data-no-drag`를 단 요소에서는 끌기를 시작하지 않는다.
 - 막을 누르거나 Esc로 닫는다(`data-dismissible="false"`면 닫히지 않는다). 시트는 `<dialog>`이고 `showModal()`로 열려 뒤 문서는 브라우저가 비활성으로 두며, 닫으면 연 요소로 포커스가 돌아온다. 이름(`aria-labelledby`)은 `<dialog>`에 단다. 본문에 조작 요소가 없어 패널(`__panel`) 자체가 포커스를 받을 때는 윤곽을 그리지 않는다. 아래 여백은 `env(safe-area-inset-bottom)`을 더한다.
-- 명령형: `Cherrie.bottomSheet.open(el)`, `close(el)`, `snap(el, "full")`.
+- 명령형: `Cherrie.get(시트).open()`, `close()`, `snap("full")`. 인자 없는 `snap()`은 지금 단계를 돌려주고, `isOpen()`은 열림 여부를 돌려준다.
 
 ## 움직임
 
@@ -51,7 +51,7 @@
 <section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel" aria-label="공유하기">
   <div class="cherrie-bottom-sheet__head" data-cherrie-part="head">
     <h2 class="cherrie-bottom-sheet__title">공유하기</h2>
-    <button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button>
+    <button type="button" class="cherrie-bottom-sheet__close" data-cherrie-part="close" aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button>
   </div>
   <div class="cherrie-bottom-sheet__body" data-cherrie-part="body">링크 복사 · 메일 · 메시지</div>
 </section>

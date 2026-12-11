@@ -42,11 +42,11 @@
       </div>
 
       <form class="pv-form" id="au-form" data-cherrie="field-validate" novalidate>
-        <div class="cherrie-field">
+        <div class="cherrie-field" data-cherrie-part="field">
           <label class="cherrie-field__label" for="au-mail">이메일</label>
           <input class="cherrie-input" id="au-mail" name="email" type="email" autocomplete="username" inputmode="email" placeholder="name@example.com" required data-error="이메일을 입력해 주세요.">
         </div>
-        <div class="cherrie-field">
+        <div class="cherrie-field" data-cherrie-part="field">
           <div class="pv-label-row">
             <label class="cherrie-field__label" for="au-pw">비밀번호</label>
             <a class="cherrie-link cherrie-link--subtle" href="#">비밀번호를 잊으셨나요?</a>
@@ -70,6 +70,7 @@
   </div>
 </main>
 
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <script>
 (() => {
   function start() {
@@ -90,7 +91,7 @@
       btn.innerHTML = '<span class="cherrie-spinner" aria-hidden="true"></span><span class="cherrie-btn__label">로그인 중</span>';
       setTimeout(() => {
         btn.removeAttribute("aria-busy"); btn.disabled = false; btn.textContent = "로그인";
-        if (pw.value === "armatura") Cherrie.toast.show({ tone: "success", title: "로그인했습니다" });
+        if (pw.value === "armatura") Cherrie.get("toast-region").show({ tone: "success", title: "로그인했습니다" });
         else { alertEl.hidden = false; pw.focus(); }
       }, 1000);
     });

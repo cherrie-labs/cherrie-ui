@@ -14,7 +14,7 @@
 <a class="cherrie-skip" href="#main">본문으로 건너뛰기</a>
 <!-- 분할 편집기: 앱형의 본문 영역 안에 틀을 하나 더 둔다. 안쪽 틀은 기본 배치(머리 · 본문 · 옆 칸 · 아래 줄)이고 영역마다 스크롤한다.
      안쪽 틀은 자기 폭으로 접힌다: 속성 칸(aside)은 안쪽 틀이 1024px 보다 좁으면 캔버스 위에 겹쳐 선다(data-fold="over") -->
-<div class="cherrie-frame" data-arrange="app" data-scroll="regions">
+<div class="cherrie-frame" data-cherrie="frame" data-arrange="app" data-scroll="regions">
   <header data-region="head" data-surface="base" data-line="bottom">
     <div class="cherrie-lines" data-pad="0" data-max="none">
       <div class="cherrie-cluster cherrie-cluster--between cherrie-cluster--nowrap rc-bar">
@@ -44,7 +44,7 @@
     </div>
   </nav>
   <main data-region="main" id="main" tabindex="-1">
-    <div class="cherrie-frame" data-scroll="regions">
+    <div class="cherrie-frame" data-cherrie="frame" data-scroll="regions">
       <div data-region="head" data-surface="base" data-line="bottom">
         <div class="cherrie-lines" data-pad="0" data-max="none"><div class="cherrie-cluster cherrie-cluster--center cherrie-cluster--tight rc-bar" role="toolbar" aria-label="도구"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="고르기"><i class="cherrie-icon" data-icon="cursor-click"></i></button><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="글자"><i class="cherrie-icon" data-icon="text-aa"></i></button><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="사각형"><i class="cherrie-icon" data-icon="bounding-box"></i></button><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="그림"><i class="cherrie-icon" data-icon="image"></i></button><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="펜"><i class="cherrie-icon" data-icon="pencil-simple"></i></button></div></div>
       </div>

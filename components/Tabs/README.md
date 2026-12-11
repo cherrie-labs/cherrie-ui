@@ -34,7 +34,7 @@
 
 ## 행동
 
-- `data-cherrie="tabs"`를 단 요소에 붙는다. 탭을 누르면 `aria-selected`, `tabindex`(선택된 것만 0), 패널의 `hidden`을 스크립트가 갱신한다. 분할 단추처럼 패널 하나를 나눠 쓰면 패널의 `aria-labelledby`만 바뀐다.
+- `data-cherrie="tabs"`를 단 요소에 붙는다. 탭을 누르면 `aria-selected`, `tabindex`(선택된 것만 0), 패널의 `hidden`을 스크립트가 갱신한다. 패널은 탭의 `aria-controls`가 가리키는 id로 찾으므로 탭 뿌리 밖에 두어도 된다. 분할 단추처럼 패널 하나를 나눠 쓰면 패널의 `aria-labelledby`만 바뀐다.
 - 좌우 화살표는 꺼지지 않은 다음·이전 탭으로 옮기며 바로 선택한다(끝에서 돌아온다). Home·End는 처음·끝이다.
 - 선택이 바뀌면 `cherrie-tabs:change` 이벤트가 오른다(옛 이름도 함께 오르고, 저장소 안 사용처를 다 옮기면 지운다)(`detail.tab`).
 - 목록이나 탭의 크기가 바뀌면(`ResizeObserver`, 글꼴 로딩 포함) 표시줄 자리를 다시 잡는다.

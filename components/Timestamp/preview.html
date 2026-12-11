@@ -37,7 +37,7 @@
       const ago = [0, 180000, 7500000, 100000000, 864000000];
       document.querySelectorAll("#activity time").forEach((el, i) => {
         el.setAttribute("datetime", new Date(Date.now() - ago[i]).toISOString());
-        Cherrie.timestamp.refresh(el);
+        Cherrie.get(el)?.refresh();
       });
     })();
     </script>
@@ -58,7 +58,7 @@
     (() => {
       /* 네 칸 모두 같은 시각(지금보다 1시간 30분 전)을 꼴만 바꿔 보인다 */
       const t = new Date(Date.now() - 5400000).toISOString();
-      document.querySelectorAll("#styles time").forEach(el => { el.setAttribute("datetime", t); Cherrie.timestamp.refresh(el); });
+      document.querySelectorAll("#styles time").forEach(el => { el.setAttribute("datetime", t); Cherrie.get(el)?.refresh(); });
     })();
     </script>
   </section>
@@ -101,12 +101,12 @@
     const el = li.querySelector("time");
     el.setAttribute("datetime", new Date().toISOString());
     list.insertBefore(li, list.firstChild);
-    Cherrie.timestamp.refresh(el);
+    Cherrie.get(el)?.refresh();
   });
   document.getElementById("pv-skip").addEventListener("click", () => {
     list.querySelectorAll("time").forEach(el => {
       el.setAttribute("datetime", new Date(new Date(el.getAttribute("datetime")).getTime() - 60000).toISOString());
-      Cherrie.timestamp.refresh(el);
+      Cherrie.get(el)?.refresh();
     });
   });
 </script>

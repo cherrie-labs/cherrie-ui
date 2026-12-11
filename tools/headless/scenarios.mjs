@@ -1383,7 +1383,7 @@ Object.assign(SCENARIOS, {
         const src = document.getElementById('share');
         const d = document.createElement('dialog');
         d.className = 'cherrie-bottom-sheet'; d.id = 'fixed'; d.setAttribute('data-cherrie', 'bottom-sheet'); d.setAttribute('data-snap', 'half'); d.setAttribute('data-dismissible', 'false'); d.setAttribute('aria-label', '고정 시트');
-        // 헤드리스 쪽 마크업처럼 data-cherrie-part 를 함께 단다(옛 스크립트는 클래스로 찾는다. tools/headless/serve.mjs 의 MARKUP_EDITS 와 같은 부위)
+        // 헤드리스 쪽 마크업처럼 data-cherrie-part 를 함께 단다(옛 스크립트는 클래스로 찾는다. 새 묶음의 마크업과 같은 부위)
         d.innerHTML = '<section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel"><button type="button" class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber"></button><div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title">고정</h2><button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close data-cherrie-part="close"></button></div><div class="cherrie-bottom-sheet__body" data-cherrie-part="body"><button type="button" id="fixed-first">하나</button></div></section>';
         src.after(d);
         const b = document.createElement('button'); b.type = 'button'; b.id = 'fixed-open'; b.textContent = '고정 시트'; b.setAttribute('data-cherrie-open', 'fixed');

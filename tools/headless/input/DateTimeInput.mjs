@@ -1,12 +1,9 @@
 // DateTimeInput — 입력 부품 묶음(0.2 7단계 input)의 시험 자료. 옛 행동 스크립트: src/js/datetime-input.js
 // steps: 미리보기(옛)와 헤드리스 쪽에서 같은 걸음을 돌려 견주는 장면(tools/headless/scenarios.mjs 의 꼴)
-// edits: 헤드리스 쪽 미리보기 마크업에 더하는 것(tools/headless/serve.mjs MARKUP_EDITS 의 꼴)
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
 import { datetimeInput } from '../../../src/headless/core/index.js';
 import { fromToday } from './today.mjs';
-
-export const script = 'datetime-input.js';
 
 /**
  * 옛 스크립트가 지은 안쪽 칸(줄 > DateInput · TimeInput, 시간대 줄)을 마크업으로 쓴다. 헤드리스는 작성자의 마크업을 옮기지 않고,
@@ -23,15 +20,6 @@ const row = ({ tz, n, date = '', time = '', dp = 'YYYY-MM-DD', tp = '14:30' }) =
 const after = (label, html) => ({ part: 'row', from: new RegExp(`(<span class="cherrie-field__label" data-cherrie-part="label">${label}</span>)`), to: `$1${html}` });
 // 안쪽 칸의 id 는 옛 스크립트가 지은 이름(dateUtil.uid 의 차례)과 같게 적는다. 초점 이름(id)을 두 쪽에서 견주기 위해서다
 const SAVED = ' data-value="2026-10-17"', AT = ' data-value="14:30"';
-
-export const edits = [
-  { part: 'label', from: /<span class="cherrie-field__label">/g, to: '<span class="cherrie-field__label" data-cherrie-part="label">' },
-  { part: 'help', from: /<div class="cherrie-field__help">/g, to: '<div class="cherrie-field__help" data-cherrie-part="help">' },
-  after('회의 시작', row({ tz: 'dt-meet-tz', n: 2, date: ' data-quick="today,tomorrow"', time: ' data-step="30"' })),
-  after('12시간 표시 · 긴 날짜 꼴', row({ tz: 'dt-12-tz', n: 7, date: `${SAVED} data-format="long"`, time: `${AT} data-hour12="true"`, dp: '2026년 10월 17일', tp: '오후 2:30' })),
-  after('꺼짐', row({ tz: 'dt-dis-tz', n: 12, date: SAVED, time: AT })),
-  after('읽기 전용', row({ tz: 'dt-ro-tz', n: 17, date: SAVED, time: AT }))
-];
 
 const M = '#dt-meet';
 const DATE = `${M} input[aria-label="날짜"]`;

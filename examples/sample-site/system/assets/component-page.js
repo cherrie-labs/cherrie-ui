@@ -184,7 +184,7 @@
           play: e.figure ? "" : S.frame.href(`playground.html?component=${encodeURIComponent(c.name)}&example=${encodeURIComponent(e.name)}`) })).join("")}</div>`;
         const head = doc.examples.length > SHOWN + 1 ? doc.examples.slice(0, SHOWN) : doc.examples;
         const rest = doc.examples.slice(head.length);
-        const more = rest.length ? `<div class="cherrie-accordion"><details class="cherrie-accordion__item"><summary class="cherrie-accordion__trigger"><span class="cherrie-accordion__title">예시 ${rest.length}개 더 보기</span><i class="cherrie-icon cherrie-accordion__icon" data-icon="caret-down"></i></summary><div class="cherrie-accordion__inner"><div class="cherrie-accordion__content">${grid(rest)}</div></div></details></div>` : "";
+        const more = rest.length ? `<div class="cherrie-accordion" data-cherrie="accordion"><details class="cherrie-accordion__item"><summary class="cherrie-accordion__trigger"><span class="cherrie-accordion__title">예시 ${rest.length}개 더 보기</span><i class="cherrie-icon cherrie-accordion__icon" data-icon="caret-down"></i></summary><div class="cherrie-accordion__inner"><div class="cherrie-accordion__content">${grid(rest)}</div></div></details></div>` : "";
         add("s-variants", "변형과 상태",
           `${doc.variantNotes.length ? prose(items(doc.variantNotes)) : ""}${head.length ? grid(head) : ""}${more}`,
           doc.examples.length ? `미리보기(${S.code("preview.html")})의 예시 묶음 ${doc.examples.length}개를 하나씩 예시 틀에 담았다. 틀마다 그 묶음의 마크업과, 모양을 만드는 클래스·속성을 붙였다.${rest.length ? ` 처음 ${head.length}개만 바로 보이고 나머지는 펼치면 보인다.` : ""} 막대에서 테마와 폭 390을 바꾼다.` : "");
@@ -252,7 +252,7 @@
         const pages = C.filter(p => p.page).length;
         const table = `<div class="cherrie-table-wrap cherrie-table-wrap--stack"><table class="cherrie-table cherrie-table--stack app-doc-contrast"><caption class="cherrie-sr-only">${esc(title)} 색 대비</caption><thead><tr><th scope="col">글자·선 / 바탕</th><th scope="col">기준</th>${themeIds.map(t => `<th scope="col">${esc(themeKo[t])}</th>`).join("")}</tr></thead><tbody>${C.map(p => `<tr data-pair="${esc(p.fg)}/${esc(p.on)}"${p.page ? " data-page" : ""}><td data-narrow="title"><code class="cherrie-code">${esc(p.fg)}</code> / <code class="cherrie-code">${esc(p.on)}</code>${p.page ? '<span class="cherrie-table__sub">쪽 바탕</span>' : ""}</td><td class="cherrie-table__nowrap" data-narrow="meta"><span class="app-mono">${p.need}:1</span><span class="cherrie-table__sub"><abbr title="${esc(p.wcagTitle)}">WCAG ${esc(p.wcag)}</abbr></span></td>${themeIds.map(t => `<td data-narrow="block" data-label="${esc(themeKo[t] || t)}">${pairCell(p, t)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
         const SHOW = 16;
-        const body = C.length > SHOW ? `<div class="cherrie-accordion"><details class="cherrie-accordion__item"><summary class="cherrie-accordion__trigger"><span class="cherrie-accordion__title">대비 쌍 ${C.length}개 펼치기</span><i class="cherrie-icon cherrie-accordion__icon" data-icon="caret-down"></i></summary><div class="cherrie-accordion__inner"><div class="cherrie-accordion__content">${table}</div></div></details></div>` : table;
+        const body = C.length > SHOW ? `<div class="cherrie-accordion" data-cherrie="accordion"><details class="cherrie-accordion__item"><summary class="cherrie-accordion__trigger"><span class="cherrie-accordion__title">대비 쌍 ${C.length}개 펼치기</span><i class="cherrie-icon cherrie-accordion__icon" data-icon="caret-down"></i></summary><div class="cherrie-accordion__inner"><div class="cherrie-accordion__content">${table}</div></div></details></div>` : table;
         const what = `이 부품의 CSS 규칙(다른 부품 클래스를 꾸미는 규칙은 그 부품 몫)이 읽는 색 토큰 가운데 \`scripts/check_contrast.py\`가 글자·선과 바탕의 짝으로 재는 조합 ${C.length - pages}쌍이다. 두 색이 실제로 한 자리에서 겹치는지는 보지 않는다.`
           + (pages ? ` 바탕 짝이 이 부품 규칙에 없는 글자·선 토큰은 쪽 바탕(\`bg\`·\`surface\`) 위에서 쟀다(「쪽 바탕」 ${pages}쌍).` : "")
           + ` 기본 프리셋의 두 테마에서 같은 계산식으로 쟀고, 미달 ${fails}쌍. 글자는 4.5:1(WCAG 1.4.3 글자 대비(최소)), 선·채움·포커스 링은 3:1(WCAG 1.4.11 텍스트 아닌 대비)이 기준이다.`;
@@ -282,10 +282,10 @@
           `${doc.code.map(b => codeBlock(b.text, b.lang)).join("")}${prose(blocks(doc.codeNotes))}${doc.consumer.length ? `<div class="cherrie-stack cherrie-stack--group"><h3 class="cherrie-heading cherrie-heading--3" id="s-consumer">소비자가 주는 것</h3>${prose(blocks(doc.consumer))}</div>` : ""}`);
       }
 
-      /* React로 쓰기: cherrie/react 가 이 부품을 낼 때만 있다. 글은 build.py(react_doc.py)가 대응표와 타입 선언에서 만든다 */
+      /* React로 쓰기: @cherrie-labs/ui/react 가 이 부품을 낼 때만 있다. 글은 build.py(react_doc.py)가 대응표와 타입 선언에서 만든다 */
       if (doc.react && doc.react.length) {
         add("s-react", "React로 쓰기", prose(blocks(doc.react)),
-          `${S.code('import { ' + c.name + ' } from "cherrie/react"')}로 가져온다. 설치는 <a class="cherrie-link" href="${esc(S.frame.href("getting-started.html"))}">시작하기</a>의 npm 길을 따른다.`);
+          `${S.code('import { ' + c.name + ' } from "@cherrie-labs/ui/react"')}로 가져온다. 설치는 <a class="cherrie-link" href="${esc(S.frame.href("getting-started.html"))}">시작하기</a>의 npm 길을 따른다.`);
       }
 
       /* 클래스·속성·이벤트·토큰 */
@@ -333,7 +333,7 @@
       if (!c.usedIn.length) return S.emptyState({ compact: true, icon: "tray", title: "아직 샘플에서 쓰지 않음",
         text: "샘플 사이트 어디에도 이 컴포넌트의 클래스·행동·API가 나오지 않는다." });
       const rows = `<ul class="cherrie-list cherrie-list--divided">${c.usedIn.map(s => `<li><div class="cherrie-list__row"><span class="cherrie-list__body"><span class="cherrie-list__title"><a class="cherrie-link" href="../${s.site}/index.html">${esc(s.name)}</a></span><span class="cherrie-list__description app-page-links">${s.pages.map(p => `<a class="cherrie-link" href="../${s.site}/${p.file}">${esc(p.title)}</a>`).join("")}</span></span></div></li>`).join("")}</ul>`;
-      return `<div class="cherrie-accordion"><details class="cherrie-accordion__item" data-usage${NARROW && NARROW.matches ? "" : " open"}><summary class="cherrie-accordion__trigger"><span class="cherrie-accordion__title">${esc(S.usageLine(c))}</span><i class="cherrie-icon cherrie-accordion__icon" data-icon="caret-down"></i></summary><div class="cherrie-accordion__inner"><div class="cherrie-accordion__content">${rows}</div></div></details></div>`;
+      return `<div class="cherrie-accordion" data-cherrie="accordion"><details class="cherrie-accordion__item" data-usage${NARROW && NARROW.matches ? "" : " open"}><summary class="cherrie-accordion__trigger"><span class="cherrie-accordion__title">${esc(S.usageLine(c))}</span><i class="cherrie-icon cherrie-accordion__icon" data-icon="caret-down"></i></summary><div class="cherrie-accordion__inner"><div class="cherrie-accordion__content">${rows}</div></div></details></div>`;
     }
     if (!tpl) add("s-usage", "샘플에서 쓴 곳", usage(), c.usedIn && c.usedIn.length ? "샘플 사이트 쪽의 HTML과 그 쪽이 부르는 스크립트에서 이 부품의 클래스·행동·API를 글자로 찾았다. 주석 속 이름도 걸리므로 수는 추정치다." : "");
 

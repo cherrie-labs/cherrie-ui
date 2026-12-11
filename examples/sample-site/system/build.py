@@ -197,7 +197,7 @@ def components():
                                  names, marks[e["name"]], own_stems(e["name"]), helpers)
         for t in docs[e["name"]]["api"]["tokens"]:
             t["href"] = tokens[t["name"]]["href"]
-        # 「React로 쓰기」 절: 이 폴더에 이어진 cherrie/react 부품마다 부위 구조·부위 표·공급자 prop 을 싣는다(react_doc.py). 없으면 빈 목록
+        # 「React로 쓰기」 절: 이 폴더에 이어진 @cherrie-labs/ui/react 부품마다 부위 구조·부위 표·공급자 prop 을 싣는다(react_doc.py). 없으면 빈 목록
         docs[e["name"]]["react"] = react_doc.blocks(e["name"], react[e["name"]]) if e["name"] in react else []
         del e["readmeSource"]
     # 템플릿 상세도 같은 표준 절(component.html)을 쓴다. 자기 클래스·스크립트가 없어 쓰임·API 는 빈다.

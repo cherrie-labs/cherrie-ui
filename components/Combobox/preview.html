@@ -127,7 +127,7 @@
         const q = e.detail.q.trim(), mine = ++latest;
         setTimeout(() => {
           if (mine !== latest) return;
-          Cherrie.combobox.setOptions(root, COUNTRIES.filter(c => !q || c.label.includes(q)).slice(0, 8));
+          Cherrie.get(root).setOptions(COUNTRIES.filter(c => !q || c.label.includes(q)).slice(0, 8));
         }, 400);
       });
     })();

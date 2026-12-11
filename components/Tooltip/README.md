@@ -38,7 +38,7 @@
 ## 소비자가 주는 것
 
 - 짧은 이름 한 줄. 문장 부호 없이 쓴다.
-- 앵커에 `data-cherrie="tooltip"`을 달면 스크립트가 툴팁 `id`·`role="tooltip"`과 단추의 `aria-describedby` 연결을 보장한다.
+- 단추와 말풍선을 감싸는 앵커에 `data-cherrie="tooltip"`을 달고 말풍선에 `role="tooltip"`을 쓴다. 스크립트가 말풍선 `id`와 단추의 `aria-describedby` 연결을 보장한다.
 - 아이콘 단추에는 `aria-label`도 단다. 툴팁이 이름을 대신하지 않는다.
 - 가장자리에서 잘리면 `data-side="bottom"`으로 방향을 바꾼다.
 

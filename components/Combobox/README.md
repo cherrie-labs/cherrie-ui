@@ -31,7 +31,7 @@
 
 ## 행동
 
-- `data-async`: 거르지 않고 `cherrie-combobox:query`(`detail.q`)를 보낸다. 받은 쪽이 결과를 구해 `Cherrie.combobox.setOptions(el, options)`를 부르면 목록이 바뀐다. 그동안 목록에 스피너 행이 뜬다. 입력 뒤 150ms(`data-debounce`)를 기다린다.
+- `data-async`: 거르지 않고 `cherrie-combobox:query`(`detail.q`)를 보낸다. 받은 쪽이 결과를 구해 `Cherrie.get(콤보박스).setOptions(options)`를 부르면 목록이 바뀐다. 그동안 목록에 스피너 행이 뜬다. 입력 뒤 150ms(`data-debounce`)를 기다린다.
 - `data-creatable`: 일치하는 항목이 없으면 「“검색어” 새로 만들기」 행이 붙는다. `cherrie-combobox:create`(취소 가능)를 거쳐 새 항목이 선택된다.
 - 선택하면 `cherrie-combobox:select`(`detail.value·label·option·created`)가 나가고, 숨은 칸에서 `change`가 난다.
 - 명령형: `setOptions`·`setLoading`·`setValue(el, value, label)`·`getValue`·`open`·`close`·`clear`.

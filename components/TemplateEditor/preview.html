@@ -62,24 +62,24 @@
           <p class="cherrie-sidebar__group-title" id="ed-layers-t">레이어</p>
           <ul class="cherrie-tree" data-cherrie="tree-list" role="tree" aria-labelledby="ed-layers-t" data-layer-tree>
             <li role="treeitem" aria-expanded="true" aria-selected="false" data-value="board">
-              <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__caret" data-icon="caret-right"></i><i class="cherrie-icon cherrie-tree__folder" data-icon="bounding-box"></i><span class="cherrie-tree__label">포스터 A3</span></div>
+              <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__caret" data-cherrie-part="caret" data-icon="caret-right"></i><i class="cherrie-icon cherrie-tree__folder" data-icon="bounding-box"></i><span class="cherrie-tree__label" data-cherrie-part="label">포스터 A3</span></div>
               <ul role="group">
                 <li role="treeitem" aria-expanded="true" aria-selected="false" data-value="head">
-                  <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__caret" data-icon="caret-right"></i><i class="cherrie-icon cherrie-tree__folder" data-icon="stack"></i><span class="cherrie-tree__label">머리</span></div>
+                  <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__caret" data-cherrie-part="caret" data-icon="caret-right"></i><i class="cherrie-icon cherrie-tree__folder" data-icon="stack"></i><span class="cherrie-tree__label" data-cherrie-part="label">머리</span></div>
                   <ul role="group">
-                    <li role="treeitem" aria-selected="true" data-value="title"><div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="text-aa"></i><span class="cherrie-tree__label">제목</span></div></li>
-                    <li role="treeitem" aria-selected="false" data-value="date"><div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="text-aa"></i><span class="cherrie-tree__label">날짜</span></div></li>
+                    <li role="treeitem" aria-selected="true" data-value="title"><div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="text-aa"></i><span class="cherrie-tree__label" data-cherrie-part="label">제목</span></div></li>
+                    <li role="treeitem" aria-selected="false" data-value="date"><div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="text-aa"></i><span class="cherrie-tree__label" data-cherrie-part="label">날짜</span></div></li>
                   </ul>
                 </li>
-                <li role="treeitem" aria-selected="false" data-value="photo"><div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="image"></i><span class="cherrie-tree__label">사진</span></div></li>
+                <li role="treeitem" aria-selected="false" data-value="photo"><div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="image"></i><span class="cherrie-tree__label" data-cherrie-part="label">사진</span></div></li>
                 <li role="treeitem" aria-expanded="true" aria-selected="false" data-value="info">
-                  <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__caret" data-icon="caret-right"></i><i class="cherrie-icon cherrie-tree__folder" data-icon="stack"></i><span class="cherrie-tree__label">안내</span></div>
+                  <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__caret" data-cherrie-part="caret" data-icon="caret-right"></i><i class="cherrie-icon cherrie-tree__folder" data-icon="stack"></i><span class="cherrie-tree__label" data-cherrie-part="label">안내</span></div>
                   <ul role="group">
-                    <li role="treeitem" aria-selected="false" data-value="body"><div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="text-aa"></i><span class="cherrie-tree__label">소개 문장</span></div></li>
-                    <li role="treeitem" aria-selected="false" data-value="place"><div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="text-aa"></i><span class="cherrie-tree__label">장소</span></div></li>
+                    <li role="treeitem" aria-selected="false" data-value="body"><div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="text-aa"></i><span class="cherrie-tree__label" data-cherrie-part="label">소개 문장</span></div></li>
+                    <li role="treeitem" aria-selected="false" data-value="place"><div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="text-aa"></i><span class="cherrie-tree__label" data-cherrie-part="label">장소</span></div></li>
                   </ul>
                 </li>
-                <li role="treeitem" aria-selected="false" data-value="bg"><div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="shapes"></i><span class="cherrie-tree__label">바탕</span></div></li>
+                <li role="treeitem" aria-selected="false" data-value="bg"><div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="shapes"></i><span class="cherrie-tree__label" data-cherrie-part="label">바탕</span></div></li>
               </ul>
             </li>
           </ul>
@@ -102,22 +102,22 @@
     <main class="cherrie-app-shell__main app-canvas" id="ed-canvas" tabindex="-1" aria-label="캔버스">
       <div class="app-canvas__bar">
         <div class="cherrie-toolbar" data-cherrie="toolbar" role="toolbar" aria-label="편집 도구">
-          <div class="cherrie-toolbar__items">
-            <div class="cherrie-toolbar__group">
+          <div class="cherrie-toolbar__items" data-cherrie-part="strip">
+            <div class="cherrie-toolbar__group" data-cherrie-part="group">
               <div class="cherrie-toggle-group" data-cherrie="toggle-group" data-mode="single" aria-label="그리기 도구">
-                <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-value="select" aria-checked="true" aria-label="고르기"><i class="cherrie-icon" data-icon="cursor-click"></i></button>
-                <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-value="text" aria-checked="false" aria-label="글자"><i class="cherrie-icon" data-icon="text-aa"></i></button>
-                <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-value="shape" aria-checked="false" aria-label="도형"><i class="cherrie-icon" data-icon="shapes"></i></button>
-                <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-value="image" aria-checked="false" aria-label="그림"><i class="cherrie-icon" data-icon="image"></i></button>
+                <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-cherrie="toggle-button" data-value="select" aria-checked="true" aria-label="고르기"><i class="cherrie-icon" data-icon="cursor-click"></i></button>
+                <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-cherrie="toggle-button" data-value="text" aria-checked="false" aria-label="글자"><i class="cherrie-icon" data-icon="text-aa"></i></button>
+                <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-cherrie="toggle-button" data-value="shape" aria-checked="false" aria-label="도형"><i class="cherrie-icon" data-icon="shapes"></i></button>
+                <button type="button" class="cherrie-toggle-button cherrie-toggle-button--icon" data-cherrie="toggle-button" data-value="image" aria-checked="false" aria-label="그림"><i class="cherrie-icon" data-icon="image"></i></button>
               </div>
             </div>
             <hr class="cherrie-toolbar__sep" role="separator" aria-orientation="vertical">
-            <div class="cherrie-toolbar__group">
+            <div class="cherrie-toolbar__group" data-cherrie-part="group">
               <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" id="ed-undo" aria-label="되돌리기" disabled><i class="cherrie-icon" data-icon="arrow-counter-clockwise"></i></button>
               <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" id="ed-redo" aria-label="다시 하기" disabled><i class="cherrie-icon" data-icon="arrow-clockwise"></i></button>
             </div>
             <hr class="cherrie-toolbar__sep" role="separator" aria-orientation="vertical">
-            <div class="cherrie-toolbar__group">
+            <div class="cherrie-toolbar__group" data-cherrie-part="group">
               <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-zoom="-1" aria-label="축소"><i class="cherrie-icon" data-icon="magnifying-glass-minus"></i></button>
               <button type="button" class="cherrie-btn cherrie-btn--ghost" data-zoom="0" aria-label="화면에 맞추기" id="ed-zoom">100%</button>
               <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-zoom="1" aria-label="확대"><i class="cherrie-icon" data-icon="magnifying-glass-plus"></i></button>
@@ -149,12 +149,12 @@
           <div class="cherrie-section__header"><h3 class="cherrie-section__title" id="ed-s-text">글자</h3></div>
           <div class="app-props">
             <div class="cherrie-field app-props__full"><label class="cherrie-field__label" for="ed-content">내용</label><textarea class="cherrie-input" id="ed-content" name="text" rows="2"></textarea></div>
-            <div class="cherrie-field"><label class="cherrie-field__label" for="ed-fw">굵기</label><div class="cherrie-select-wrap"><select class="cherrie-select" id="ed-fw" name="fw"><option value="400">보통</option><option value="500">중간</option><option value="600">약간 굵게</option><option value="700">굵게</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
+            <div class="cherrie-field"><label class="cherrie-field__label" for="ed-fw">굵기</label><div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="ed-fw" name="fw"><option value="400">보통</option><option value="500">중간</option><option value="600">약간 굵게</option><option value="700">굵게</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
             <div class="cherrie-field"><label class="cherrie-field__label" for="ed-fs">크기</label><input class="cherrie-input" id="ed-fs" name="fs" inputmode="numeric" autocomplete="off" aria-describedby="ed-fs-err"><div class="cherrie-field__error" id="ed-fs-err" hidden><i class="cherrie-icon" data-icon="warning-circle"></i><span></span></div></div>
             <div class="cherrie-field app-props__full">
               <span class="cherrie-field__label" id="ed-ta-l">정렬</span>
               <div class="cherrie-segmented cherrie-segmented--block" data-cherrie="segmented" role="radiogroup" aria-labelledby="ed-ta-l">
-                <span class="cherrie-segmented__thumb" aria-hidden="true"></span>
+                <span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>
                 <label class="cherrie-segmented__item cherrie-segmented__item--icon"><input class="cherrie-segmented__input" type="radio" name="ta" value="left" aria-label="왼쪽" checked><i class="cherrie-icon" data-icon="text-align-left"></i></label>
                 <label class="cherrie-segmented__item cherrie-segmented__item--icon"><input class="cherrie-segmented__input" type="radio" name="ta" value="center" aria-label="가운데"><i class="cherrie-icon" data-icon="text-align-center"></i></label>
                 <label class="cherrie-segmented__item cherrie-segmented__item--icon"><input class="cherrie-segmented__input" type="radio" name="ta" value="right" aria-label="오른쪽"><i class="cherrie-icon" data-icon="text-align-right"></i></label>
@@ -176,13 +176,14 @@
   </div>
 
   <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="ed-nav" data-cherrie="drawer" aria-label="판과 레이어">
-    <section class="cherrie-drawer cherrie-drawer--left">
+    <section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel">
       <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">포스터 편집기</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
-      <div class="cherrie-drawer__body" id="ed-drawer-body"></div>
+      <div class="cherrie-drawer__body" data-cherrie-part="body" id="ed-drawer-body"></div>
     </section>
   </dialog>
 </div>
 
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <script src="../../examples/sample-site/shared/images.js"></script>
 <script>
 (() => {
@@ -254,7 +255,7 @@
     LAYERS.forEach(paint); fill();
     document.querySelectorAll("[data-layer-tree]").forEach(t => {
       const item = t.querySelector(`[data-value="${id}"]`);
-      if (item && item.getAttribute("aria-selected") !== "true") Cherrie.treeList.select(item);
+      if (item && item.getAttribute("aria-selected") !== "true") Cherrie.get(t)?.select(id);
     });
   }
   // 판 크기: 「맞추기」는 무대(stage)에 판 전체가 들어오는 폭, 배율은 판 단위 420 × 배율이다. 막대 글자는 실제 폭 ÷ 420 으로 센다
@@ -282,9 +283,9 @@
     document.addEventListener("cherrie-tree-list:select", e => {
       const item = e.detail.item, v = e.detail.value || (item && item.dataset.value);
       if (byId[v]) { if (v !== current) select(v); return; }
-      if (item) Cherrie.treeList.expand(item, item.getAttribute("aria-expanded") !== "true");
+      if (item) Cherrie.get(item.closest("[data-layer-tree]"))?.expand(item.dataset.value, item.getAttribute("aria-expanded") !== "true");
       const back = item && item.closest("[data-layer-tree]").querySelector(`[data-value="${current}"]`);
-      if (back) Cherrie.treeList.select(back);
+      if (back) Cherrie.get(item.closest("[data-layer-tree]"))?.select(back.dataset.value);
     });
     board.addEventListener("click", e => { const el = e.target.closest("[data-layer]"); if (el && !byId[el.dataset.layer].locked) select(el.dataset.layer); });
 
@@ -339,7 +340,7 @@
       exp.classList.toggle("cherrie-btn--icon", narrow); expL.classList.toggle("cherrie-sr-only", narrow);
     }).observe(shell);
     if (shell.getBoundingClientRect().width < 1024) { document.getElementById("ed-props").hidden = true; document.getElementById("ed-props-toggle").setAttribute("aria-expanded", "false"); }
-    document.getElementById("ed-export").addEventListener("click", () => { Cherrie.toast.show({ tone: "info", title: "내보내기 화면은 이 견본에 없습니다" }); });
+    document.getElementById("ed-export").addEventListener("click", () => { Cherrie.get("toast-region").show({ tone: "info", title: "내보내기 화면은 이 견본에 없습니다" }); });
     select(current); size();
   }
   if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);

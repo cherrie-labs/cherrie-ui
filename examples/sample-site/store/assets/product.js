@@ -39,7 +39,7 @@ App.boot((data, view) => {
 
   const micro = p.micro ? "전자레인지와 식기세척기에 써도 됩니다." : "전자레인지와 식기세척기에 넣지 마세요.";
   /* 배송 안내·상품 정보·쓰는 법과 관리·교환과 반품은 같은 이름–값 정보라 한 아코디언의 네 항목으로 둔다. 앞의 둘은 펼쳐 둔다 */
-  const accordion = `<div class="cherrie-accordion app-details">${acc("ship", "배송 안내", shipHtml, true)}${acc("info", "상품 정보", `<dl class="cherrie-metadata cherrie-metadata--horizontal">${meta("흙", esc(p.clay))}${meta("크기", esc(p.size))}${meta("무게", esc(p.weight))}${meta("만든 곳", "소담 공방(예시)에서 손으로 빚고 1,250℃에서 두 번 굽습니다")}</dl>`, true)}${acc("care", "쓰는 법과 관리", `<p>${micro} 처음 쓰기 전에 쌀뜨물에 한 번 끓이면 물이 덜 뱁니다. 손으로 빚어 크기와 무늬가 사진과 조금씩 다릅니다.</p>`)}${acc("return", "교환과 반품", `<p>받은 날부터 7일 안에 신청합니다. 깨지거나 이가 나간 채 도착하면 사진을 보내 주세요. 새 상품을 보내고 왕복 배송비는 공방이 냅니다. 마음이 바뀐 반품은 왕복 배송비 ${won(data.shipping.fee * 2)}을 빼고 환불합니다.${p.engrave ? " 글자를 새긴 상품은 마음이 바뀐 반품을 받지 않습니다." : ""}</p>`)}</div>`;
+  const accordion = `<div class="cherrie-accordion app-details" data-cherrie="accordion">${acc("ship", "배송 안내", shipHtml, true)}${acc("info", "상품 정보", `<dl class="cherrie-metadata cherrie-metadata--horizontal">${meta("흙", esc(p.clay))}${meta("크기", esc(p.size))}${meta("무게", esc(p.weight))}${meta("만든 곳", "소담 공방(예시)에서 손으로 빚고 1,250℃에서 두 번 굽습니다")}</dl>`, true)}${acc("care", "쓰는 법과 관리", `<p>${micro} 처음 쓰기 전에 쌀뜨물에 한 번 끓이면 물이 덜 뱁니다. 손으로 빚어 크기와 무늬가 사진과 조금씩 다릅니다.</p>`)}${acc("return", "교환과 반품", `<p>받은 날부터 7일 안에 신청합니다. 깨지거나 이가 나간 채 도착하면 사진을 보내 주세요. 새 상품을 보내고 왕복 배송비는 공방이 냅니다. 마음이 바뀐 반품은 왕복 배송비 ${won(data.shipping.fee * 2)}을 빼고 환불합니다.${p.engrave ? " 글자를 새긴 상품은 마음이 바뀐 반품을 받지 않습니다." : ""}</p>`)}</div>`;
 
   /* 대표 가격: 가장 싼 옵션 값에 「부터」. 고른 옵션의 값은 합계 줄이 말한다 */
   const low = p.options.filter(o => o.sale === p.minPrice)[0] || pick;
@@ -60,11 +60,11 @@ App.boot((data, view) => {
           : '<div class="cherrie-action-bar app-buy__actions" data-sticky-bottom><button type="submit" class="cherrie-btn cherrie-btn--secondary" data-act="cart">장바구니에 담기</button><button type="submit" class="cherrie-btn cherrie-btn--primary" data-act="buy">바로 주문하기</button></div>' +
             /* 휴대폰 폭에서는 옵션·수량 칸(#buy-fields)이 이 시트로 옮겨 온다 */
             '<dialog class="cherrie-bottom-sheet" id="buy-sheet" data-cherrie="bottom-sheet" data-snap="full" aria-labelledby="buy-sheet-t">' +
-              '<section class="cherrie-bottom-sheet__panel">' +
-                '<button type="button" class="cherrie-bottom-sheet__grabber" aria-label="시트 높이 바꾸기"></button>' +
-                '<div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title" id="buy-sheet-t">옵션과 수량 고르기</h2>' +
-                  '<button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>' +
-                '<div class="cherrie-bottom-sheet__body cherrie-stack cherrie-stack--block" id="buy-sheet-body"></div>' +
+              '<section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel">' +
+                '<button type="button" class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber" aria-label="시트 높이 바꾸기"></button>' +
+                '<div class="cherrie-bottom-sheet__head" data-cherrie-part="head"><h2 class="cherrie-bottom-sheet__title" id="buy-sheet-t">옵션과 수량 고르기</h2>' +
+                  '<button type="button" class="cherrie-bottom-sheet__close" data-cherrie-part="close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>' +
+                '<div class="cherrie-bottom-sheet__body cherrie-stack cherrie-stack--block" data-cherrie-part="body" id="buy-sheet-body"></div>' +
                 /* 주 동작은 패널 바닥(__foot)에 둔다. 본문만 스크롤하고 단추는 늘 보인다 */
                 '<div class="cherrie-bottom-sheet__foot"><button type="submit" class="cherrie-btn cherrie-btn--primary cherrie-btn--lg app-sheet-go" id="buy-sheet-go"></button></div>' +
               "</section></dialog>"}</form>${accordion}</div></div></div>`;
@@ -96,15 +96,14 @@ App.boot((data, view) => {
     return r ? p.options.filter(o => o.sku === r.value)[0] : pick;
   }
   function wrap() { const k = form.querySelector('input[name="wrap"]:checked').value; return data.wraps.filter(w => w.key === k)[0]; }
-  function qty() { if (!qtyBox) return 1; const v = Cherrie.numberInput.getValue(qtyBox); return v && v > 0 ? v : 1; }
+  function qty() { if (!qtyBox) return 1; const v = Cherrie.get(qtyBox).getValue(); return v && v > 0 ? v : 1; }
   function inCart(sku) { return App.readCart().filter(l => l.sku === sku).reduce((s, l) => s + l.qty, 0); }
   function refresh() {
     const o = current(), w = wrap();
     if (qtyBox) {
       const max = maxQty(o);
       qtyBox.setAttribute("data-max", max);
-      Cherrie.numberInput.refresh && Cherrie.numberInput.refresh(qtyBox);
-      if (qty() > max) Cherrie.numberInput.setValue(qtyBox, max);
+      if (qty() > max) Cherrie.get(qtyBox).setValue(max);
       const already = inCart(o.sku);
       document.getElementById("qty-help").textContent = (o.stock === null ? "주문 제작이라 한 번에 5개까지 주문합니다." : `한 번에 ${max}개까지 담을 수 있습니다.`) + (already ? ` 장바구니에 이미 ${already}개 있습니다.` : "");
     }
@@ -167,7 +166,7 @@ App.boot((data, view) => {
       document.getElementById("buy-sheet-body").appendChild(fields);
       go.parentNode.insertBefore(total, go);
     } else {
-      Cherrie.bottomSheet.close(sheet);
+      Cherrie.get(sheet)?.close();
       fields.appendChild(total);
       form.insertBefore(fields, bar);
     }
@@ -178,13 +177,13 @@ App.boot((data, view) => {
       lastAct = b.getAttribute("data-act");
       if (!sheet || !narrow.matches) return;
       document.getElementById("buy-sheet-go").textContent = ACT_LABEL[lastAct];
-      Cherrie.bottomSheet.open(sheet);
+      Cherrie.get(sheet)?.open();
     });
   });
   const sum = view.querySelector("[data-open-sheet]");
   if (sum) sum.addEventListener("click", () => {
     document.getElementById("buy-sheet-go").textContent = ACT_LABEL[lastAct];
-    Cherrie.bottomSheet.open(sheet);
+    Cherrie.get(sheet)?.open();
   });
   if (narrow.addEventListener) narrow.addEventListener("change", layout);
   layout();
@@ -193,14 +192,14 @@ App.boot((data, view) => {
     if (!checkEngrave()) return;
     const o = current(), n = qty();
     if (o.stock !== null && inCart(o.sku) + n > o.stock) {
-      Cherrie.toast.show({ tone: "warning", title: `남은 수량은 ${o.stock}개입니다`, text: `장바구니에 이미 ${inCart(o.sku)}개가 있어 더 담지 못했습니다.` });
+      Cherrie.get("toast-region").show({ tone: "warning", title: `남은 수량은 ${o.stock}개입니다`, text: `장바구니에 이미 ${inCart(o.sku)}개가 있어 더 담지 못했습니다.` });
       return;
     }
     App.addLine({ id: p.id, sku: o.sku, qty: n, wrap: wrap().key, engraving: engrave ? engrave.value.trim() : undefined });
     refresh();
-    if (sheet) Cherrie.bottomSheet.close(sheet);
+    if (sheet) Cherrie.get(sheet)?.close();
     if (lastAct === "buy") { App.go("checkout.html"); return; }
-    Cherrie.toast.show({ tone: "success", title: "장바구니에 담았습니다",
+    Cherrie.get("toast-region").show({ tone: "success", title: "장바구니에 담았습니다",
       text: `${p.name + (p.multi ? ` · ${o.label}` : "")} ${n}개. 장바구니에는 모두 ${App.cartQty()}개가 있습니다.`,
       action: { label: "장바구니 보기", onClick() { App.go("cart.html"); } } });
   });

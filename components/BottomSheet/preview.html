@@ -37,7 +37,7 @@ body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg
       <button type="button" class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber"></button>
       <div class="cherrie-bottom-sheet__head" data-cherrie-part="head">
         <h2 class="cherrie-bottom-sheet__title" id="share-title">공유하기</h2>
-        <button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
+        <button type="button" class="cherrie-bottom-sheet__close" data-cherrie-part="close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
       </div>
       <div class="cherrie-bottom-sheet__body" data-cherrie-part="body">
         <ul class="cherrie-list" id="share-list">
@@ -71,7 +71,7 @@ body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg
       <button type="button" class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber"></button>
       <div class="cherrie-bottom-sheet__head" data-cherrie-part="head">
         <h2 class="cherrie-bottom-sheet__title" id="view-title">보기 설정</h2>
-        <button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
+        <button type="button" class="cherrie-bottom-sheet__close" data-cherrie-part="close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
       </div>
       <div class="cherrie-bottom-sheet__body" data-cherrie-part="body">
         <div class="pv-opt">
@@ -87,7 +87,7 @@ body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg
 /* 미리보기 결과 칸: 고른 곳을 적고 시트를 닫는다 */
 document.querySelectorAll("#share-list .cherrie-list__row").forEach(b => b.addEventListener("click", () => {
   document.getElementById("pv-out").textContent = `${Cherrie.format.particle(b.querySelector(".cherrie-list__title").textContent, "으로/로")} 공유했습니다.`;
-  Cherrie.bottomSheet.close("share");
+  Cherrie.get('share').close();
 }));
 </script>
 </body>

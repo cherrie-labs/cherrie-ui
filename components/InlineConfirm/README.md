@@ -14,12 +14,12 @@
 
 ```html
 <div class="cherrie-inline-confirm" data-cherrie="inline-confirm">
-  <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-confirm-start>연결 해제</button>
+  <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-confirm-start data-cherrie-part="start">연결 해제</button>
   <div class="cherrie-inline-confirm__box" role="group" aria-label="연결 해제 확인" hidden>
     <p class="cherrie-inline-confirm__text">연결을 해제하면 <b>새 대화는 더 이상 정리되지 않습니다.</b> 이미 정리된 결과는 남습니다.</p>
     <div class="cherrie-inline-confirm__actions">
-      <button type="button" class="cherrie-btn cherrie-btn--danger cherrie-btn--sm" data-confirm-ok data-busy-label="해제하는 중…">연결 해제</button>
-      <button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-confirm-cancel>취소</button>
+      <button type="button" class="cherrie-btn cherrie-btn--danger cherrie-btn--sm" data-confirm-ok data-cherrie-part="confirm" data-busy-label="해제하는 중…">연결 해제</button>
+      <button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-confirm-cancel data-cherrie-close>취소</button>
     </div>
   </div>
 </div>
@@ -34,7 +34,7 @@
 - 확인을 누르면 두 단추가 잠기고(두 번 제출 방지) `cherrie-inline-confirm:confirm`이 난다. 서버에 묻는 일이면 이벤트에서 `preventDefault()` 하고, 끝나면 `detail.done()`, 실패하면 `detail.fail("문장")`을 부른다.
 - 실패하면 상자를 닫지 않는다. 문장 아래에 오류(`__error`, `role="alert"`)를 보이고 다시 누를 수 있다.
 - 성공하면 시작 단추 자리로 돌아가 포커스를 준다. 결과는 화면이 그 자리의 내용을 바꿔 보이고, 필요하면 `Toast`로 알린다.
-- `Cherrie.inlineConfirm.open(el)`·`close(el)`.
+- `Cherrie.get(뿌리).open()`·`close()`.
 
 ## 소비자가 주는 것
 

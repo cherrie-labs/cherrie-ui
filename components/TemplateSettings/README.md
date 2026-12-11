@@ -13,7 +13,7 @@
 ## 행동
 
 - 사이드바의 `cherrie-sidebar:select` 이벤트가 오면 항목의 `data-panel` 값과 같은 패널만 보이고 상단 제목이 바뀐다. 이 견본의 `data-select`는 시연용이다. 제품은 라우터가 `aria-current`를 건다.
-- 프로필 폼은 `data-cherrie="field-validate"`로 필수 칸을 검사하고, 통과하면 단추가 「저장 중」이 되었다가 `Cherrie.toast.show({ tone: "success", title: "저장했습니다" })`가 뜬다.
+- 프로필 폼은 `data-cherrie="field-validate"`로 필수 칸을 검사하고, 통과하면 단추가 「저장 중」이 되었다가 `Cherrie.get("toast-region").show({ tone: "success", title: "저장했습니다" })`가 뜬다.
 - 계정 삭제는 `Dialog`에서 이름을 다시 입력해야 삭제 단추가 켜진다.
 
 ## 반응형

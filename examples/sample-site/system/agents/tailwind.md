@@ -6,7 +6,7 @@ Tailwind v4 와 함께 쓰는 법이다(`docs/tailwind.md` 그대로). 시작 CS
 - 원천: <https://yjun1806.github.io/armatura/docs/tailwind.md>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
-`cherrie/tailwind.css` 한 파일을 Tailwind v4 CSS에 불러오면 Cherrie 토큰이 `bg-surface`·`p-space-16`·`rounded-md` 같은 유틸리티가 되고, 상태 별칭 변형 `cherrie-open:`이 생긴다. Tailwind v4만 대상으로 한다. Cherrie 디자인 CSS는 Tailwind로 짜지 않은 일반 CSS이고, 층 순서로 Tailwind와 함께 선다.
+`@cherrie-labs/ui/tailwind.css` 한 파일을 Tailwind v4 CSS에 불러오면 Cherrie 토큰이 `bg-surface`·`p-space-16`·`rounded-md` 같은 유틸리티가 되고, 상태 별칭 변형 `cherrie-open:`이 생긴다. Tailwind v4만 대상으로 한다. Cherrie 디자인 CSS는 Tailwind로 짜지 않은 일반 CSS이고, 층 순서로 Tailwind와 함께 선다.
 
 쓰는 길은 둘이다. Cherrie 부품을 그대로 쓰고 유틸리티를 곁들이면 유틸리티가 이긴다. 헤드리스 부품만 쓰고 모양 전부를 유틸리티로 정해도 된다([헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md)).
 
@@ -20,8 +20,8 @@ Tailwind v4 와 함께 쓰는 법이다(`docs/tailwind.md` 그대로). 시작 CS
 @layer theme, base, cherrie, components, utilities;   /* 반드시 import 앞 */
 
 @import "tailwindcss";
-@import "cherrie/css";            /* 토큰 + 부품 CSS. 부품 CSS는 @layer cherrie 안에 있다 */
-@import "cherrie/tailwind.css";   /* @theme inline + 별칭 변형 */
+@import "@cherrie-labs/ui/css";            /* 토큰 + 부품 CSS. 부품 CSS는 @layer cherrie 안에 있다 */
+@import "@cherrie-labs/ui/tailwind.css";   /* @theme inline + 별칭 변형 */
 ```
 
 층을 하나씩 나눠 쓰는 꼴은 이렇다.
@@ -31,15 +31,15 @@ Tailwind v4 와 함께 쓰는 법이다(`docs/tailwind.md` 그대로). 시작 CS
 
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/preflight.css" layer(base);
-@import "cherrie/css";
-@import "cherrie/tailwind.css";
+@import "@cherrie-labs/ui/css";
+@import "@cherrie-labs/ui/tailwind.css";
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./src";                  /* 클래스를 찾을 폴더는 제품이 정한다 */
 ```
 
-`source(none)`은 Tailwind가 작업 폴더 전체를 훑지 않게 한다. `npx cherrie init --tailwind`가 넣는 `cherrie/start.css`는 이 가운데 `@import` 다섯 줄만 담는다. 층 순서 선언 줄과 `source(none)`·`@source`는 없으므로, 층 순서는 `@import` 순서가 정하고 Tailwind는 작업 폴더에서 클래스를 찾는다. Tailwind 없이 쓰면 `cherrie/tailwind.css`는 필요 없고, `@layer cherrie, product;`로 시작한다.
+`source(none)`은 Tailwind가 작업 폴더 전체를 훑지 않게 한다. `npx @cherrie-labs/ui init --tailwind`가 넣는 `cherrie/start.css`는 이 가운데 `@import` 다섯 줄만 담는다. 층 순서 선언 줄과 `source(none)`·`@source`는 없으므로, 층 순서는 `@import` 순서가 정하고 Tailwind는 작업 폴더에서 클래스를 찾는다. Tailwind 없이 쓰면 `@cherrie-labs/ui/tailwind.css`는 필요 없고, `@layer cherrie, product;`로 시작한다.
 
-CLI로 고른 부품만 받은 제품은 `@import "cherrie/css";` 대신 `@import "./cherrie.css";`를 쓴다. `cherrie/tailwind.css`는 npm 패키지에만 있다.
+CLI로 고른 부품만 받은 제품은 `@import "@cherrie-labs/ui/css";` 대신 `@import "./cherrie.css";`를 쓴다. `@cherrie-labs/ui/tailwind.css`는 npm 패키지에만 있다.
 
 ## 이름공간 대응
 

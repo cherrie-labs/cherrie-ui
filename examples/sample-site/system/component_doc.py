@@ -703,6 +703,9 @@ def preview_examples(html):
         for c in n["children"]:
             if c["tag"] in skip or inside(c) or PV_CONTROL & set(_classes(c)):
                 continue
+            # 알림 영역은 쪽마다 하나 두는 자리다(Cherrie.get(id).show 가 쓴다). 견본이 아니라 묶음 밖에 있어도 된다
+            if "cherrie-toast-region" in _classes(c):
+                continue
             if _is_ui(c) or _is_label(c):
                 yield c
                 continue

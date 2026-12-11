@@ -1,4 +1,4 @@
-/* Armatura 코어 — 행동 등록, 자동 연결, 움직임 도우미.
+/* Armatura 코어 — 행동 등록, 자동 연결, 움직임 도우미, 기준 시각, 가로 넘침 표시.
    컴포넌트 행동은 마크업의 data-cherrie="<이름>" 에 붙는다. 문서에 새 요소가 들어와도 자동으로 붙는다. */
 const Cherrie = (() => {
   const behaviors = {};
@@ -146,80 +146,6 @@ const Cherrie = (() => {
 
   const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
-  /* 모달 층 — <dialog> 의 showModal() 을 쓴다. 최상위 층·바깥 비활성·Tab 가두기·Esc·연 요소로 포커스 복귀는 브라우저가 한다.
-     여기서는 나가는 움직임과 막 누르기만 더한다. 층 요소 자체가 화면을 덮는 막이고 패널은 그 안에 있다. */
-  const modals = []; // 열린 모달, 아래부터(최상위 층의 쌓임 순서)
-  function modalOpen(dlg) {
-    if (!dlg || dlg.open) return false;
-    dlg.removeAttribute("data-closing");
-    dlg.showModal();
-    modals.push(dlg);
-    dlg.addEventListener("close", function off() {
-      dlg.removeEventListener("close", off);
-      const i = modals.indexOf(dlg);
-      if (i >= 0) modals.splice(i, 1);
-    });
-    return true;
-  }
-  /* 맨 위 모달. 모달이 열린 동안 그 바깥은 비활성이므로, 그 위에 떠야 하는 것(토스트)은 이 안으로 옮겨 단다.
-     열린 채 문서에서 빠진 dialog 는 close 이벤트 없이 사라질 수 있으므로 여기서 걸러 버린다 */
-  function modalTop() {
-    for (let i = modals.length - 1; i >= 0; i--) {
-      if (modals[i].isConnected && modals[i].open) return modals[i];
-      modals.splice(i, 1);
-    }
-    return null;
-  }
-  function modalClose(dlg, done) {
-    if (!dlg || !dlg.open || dlg.hasAttribute("data-closing")) return false;
-    leave(dlg, () => { if (dlg.open) dlg.close(); done && done(); });
-    return true;
-  }
-  /* request() 는 닫아 달라는 요청(Esc·막 누르기)이 올 때 불린다. 막은 누르기와 떼기가 둘 다 막 위여야 한다(글자 끌어 고르기 보호). */
-  function modalBind(dlg, request) {
-    let downOnBackdrop = false;
-    function onCancel(e) { e.preventDefault(); request(e); }
-    function onDown(e) { downOnBackdrop = e.target === dlg; }
-    function onClick(e) { if (downOnBackdrop && e.target === dlg) request(e); downOnBackdrop = false; }
-    dlg.addEventListener("cancel", onCancel);
-    dlg.addEventListener("pointerdown", onDown);
-    dlg.addEventListener("click", onClick);
-    return () => {
-      dlg.removeEventListener("cancel", onCancel);
-      dlg.removeEventListener("pointerdown", onDown);
-      dlg.removeEventListener("click", onClick);
-    };
-  }
-
-  /* 떠 있는 층 — popover 속성으로 최상위 층(top layer)에 띄우고 CSS anchor positioning 으로 기준 요소에 붙인다.
-     부모의 overflow·z-index 에 잘리거나 가려지지 않는다. 자리 잡기(아래에 자리가 없으면 위로 뒤집기 등)는 CSS 가 한다.
-     mode "auto"(기본): 바깥 누르기·Esc 로 브라우저가 닫는다. "manual": 닫기는 부른 쪽이 맡는다. */
-  let anchorSeq = 0;
-  const hasAnchor = !!(window.CSS && CSS.supports && CSS.supports("anchor-name: --a"));
-  const fallbacks = new WeakSet();
-  function floatTo(pop, ref, mode) {
-    if (!pop.hasAttribute("popover")) pop.setAttribute("popover", mode || "auto");
-    pop.removeAttribute("hidden");
-    let name = ref.style.getPropertyValue("anchor-name");
-    if (!name) { name = "--cherrie-anchor-" + (++anchorSeq); ref.style.setProperty("anchor-name", name); }
-    pop.style.setProperty("position-anchor", name);
-    if (!hasAnchor && !fallbacks.has(pop)) {
-      fallbacks.add(pop);
-      pop.addEventListener("toggle", e => { if (e.newState === "open") fallbackPlace(pop, ref); });
-    }
-  }
-  /* anchor positioning 이 없는 브라우저: 열릴 때 한 번 기준 요소 아래(자리가 없으면 위)에 둔다 */
-  function fallbackPlace(pop, ref) {
-    const r = ref.getBoundingClientRect(), p = pop.getBoundingClientRect(), vw = document.documentElement.clientWidth;
-    let top = r.bottom + 4;
-    if (top + p.height > window.innerHeight && r.top - p.height - 4 > 0) top = r.top - p.height - 4;
-    pop.style.top = top + "px";
-    pop.style.left = Math.max(8, Math.min(r.left, vw - p.width - 8)) + "px";
-  }
-  function isShown(pop) { return pop.matches(":popover-open"); }
-  function show(pop) { if (!isShown(pop)) pop.showPopover(); }
-  function hide(pop) { if (isShown(pop)) pop.hidePopover(); }
-
   function byId(idOrEl) {
     return typeof idOrEl === "string" ? document.getElementById(idOrEl) : idOrEl;
   }
@@ -244,36 +170,11 @@ const Cherrie = (() => {
     if (!d && document.documentElement) d = toDateValue(document.documentElement.getAttribute("data-cherrie-now"));
     return d || new Date();
   }
-  /* 요소(또는 조상)의 data-now 로 기준 시각을 덮어쓴다. 없으면 전역 기준 시각 */
-  function nowFor(el) {
-    const host = el && el.closest ? el.closest("[data-now]") : null;
-    return (host && toDateValue(host.getAttribute("data-now"))) || now();
-  }
-
-  /* ── 오류 문장 자리 ──
-     모든 부품이 같은 자리에 오류 문장을 붙인다: 필드 묶음(.cherrie-field)의 맨 끝, 도움말(.cherrie-field__help) 아래.
-     묶음이 없으면 fallback 요소 바로 뒤. 이미 있는 칸도 도움말 위에 있으면 끝으로 옮긴다. */
-  function placeError(box, field, fallback) {
-    if (field) {
-      let misplaced = box.parentNode !== field;
-      if (!misplaced) {
-        const helps = field.querySelectorAll(":scope > .cherrie-field__help");
-        for (let i = 0; i < helps.length; i++) {
-          if (box.compareDocumentPosition(helps[i]) & Node.DOCUMENT_POSITION_FOLLOWING) { misplaced = true; break; }
-        }
-      }
-      if (misplaced) field.appendChild(box);
-    } else if (fallback && fallback.insertAdjacentElement && box.previousElementSibling !== fallback) {
-      fallback.insertAdjacentElement("afterend", box);
-    }
-    return box;
-  }
-
 
   /* ── 가로 넘침 표시 ──
      가로로 스크롤되는 칸에 앞·뒤로 더 있는지를 [data-overflow-start]·[data-overflow-end] 로 알린다.
      CSS 가 그 끝을 흐리게 하거나(탭·분할 단추·코드) 그림자를 그린다(표). 크기·내용이 바뀌거나 스크롤하면 다시 잰다.
-     아래 OVERFLOW_SCROLLERS 에 맞는 칸에는 자동으로 붙는다. 다른 칸은 Cherrie.overflow.watch(el) 로 붙인다. */
+     아래 OVERFLOW_SCROLLERS 에 맞는 칸에는 자동으로 붙는다. */
   /* 코드 블록의 코드 칸(.cherrie-code-block pre)은 CodeBlock 동작(code-block-actions.js)이 붙인다. 헤드리스에서는 코어 code-block 이 같은 표시를 단다 */
   const OVERFLOW_SCROLLERS = ".cherrie-tabs__list, .cherrie-segmented, .cherrie-table-wrap, .cherrie-diagram__scroll";
   const OVERFLOW_HINT = "그림이 넓어 옆으로 넘겨 보아야 합니다(가로 스크롤).";
@@ -335,6 +236,17 @@ const Cherrie = (() => {
   }
   register("badge-text", wrapBadgeText, { selector: ".cherrie-badge:not(.cherrie-badge--count)" });
 
+  /* 칸 묶음 표지: 폼 검사(field-validate)는 오류 문장 칸을 칸을 감싼 [data-cherrie-part="field"] 끝(도움말 아래)에 둔다.
+     헤드리스는 클래스를 읽지 않으므로, 표지 없이 칸 묶음 클래스만 단 0.1 마크업(.cherrie-field)에는 디자인 층이 표지를 달아 준다.
+     다는 때는 폼 검사 폼을 제출하는 순간이다. 문서의 잡기 단계라 폼 검사(폼의 잡기 단계)보다 먼저 돈다.
+     쪽을 열 때 달지 않는 것은 서버가 그린 React 마크업을 수화 전에 바꾸지 않기 위해서다. 다른 부위 표지를 이미 단 묶음은 그대로 둔다 */
+  const FIELD_GROUP = ".cherrie-field:not([data-cherrie-part])";
+  document.addEventListener("submit", e => {
+    const form = e.target;
+    if (!(form instanceof Element) || !form.matches('[data-cherrie~="field-validate"]')) return;
+    form.querySelectorAll(FIELD_GROUP).forEach(el => el.setAttribute("data-cherrie-part", "field"));
+  }, true);
+
   /* 불러오는 중(aria-busy="true")인 단추는 다시 눌리지 않는다. CSS 의 pointer-events: none 은 포인터만 막으므로,
      키보드(Enter·Space)와 스크립트 클릭(el.click()), 폼 안 Enter 로 생기는 제출 클릭은 문서 캡처 단계에서 끊는다 */
   const BUSY_BUTTON = '.cherrie-btn[aria-busy="true"]';
@@ -383,15 +295,10 @@ const Cherrie = (() => {
     init,
     motion: { leave, replay, reduced: reducedMotion },
     focus: { selector: FOCUSABLE },
-    modal: { open: modalOpen, close: modalClose, bind: modalBind, top: modalTop },
-    float: { to: floatTo, show, hide, isOpen: isShown },
     byId,
     config,
     now,
-    nowFor,
-    fieldError: { place: placeError },
-    onRemove,
-    overflow: { watch: watchOverflow, update: measureOverflow }
+    onRemove
   };
 })();
 window.Cherrie = Cherrie;

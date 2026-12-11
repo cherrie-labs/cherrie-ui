@@ -20,3 +20,6 @@
   if (foot) foot.innerHTML =
     `<div class="cherrie-container"><div class="cherrie-cluster cherrie-cluster--block cherrie-cluster--between"><p class="cherrie-text cherrie-text--sm cherrie-text--muted">마실 · 자전거·사진·텃밭·걷기 모임이 함께 쓰는 동네 게시판(예시)</p><p class="cherrie-text cherrie-text--sm cherrie-cluster cherrie-cluster--16">${NAV.map(n => `<a class="cherrie-link cherrie-link--subtle" href="${n.href}">${n.label}</a>`).join("")}<a class="cherrie-link cherrie-link--subtle" href="../system/samples.html">샘플 모음</a></p></div></div>`;
 })();
+
+/* 알림 영역. 쪽마다 하나만 둔다(Cherrie.get("toast-region").show). */
+document.body.insertAdjacentHTML("beforeend", '<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>');

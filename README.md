@@ -26,12 +26,12 @@ Cherrie는 헤드리스 층과 디자인 층 두 겹으로 된 웹 디자인 시
 ### ① npm + React
 
 ```bash
-npm i cherrie
+npm i @cherrie-labs/ui
 ```
 
 ```jsx
-import "cherrie/css";
-import { Button, Dialog } from "cherrie/react";
+import "@cherrie-labs/ui/css";
+import { Button, Dialog } from "@cherrie-labs/ui/react";
 
 <Button variant="primary">저장</Button>
 
@@ -56,8 +56,8 @@ React 18 이상이 있어야 한다. 부품마다의 부위와 prop은 문서 �
 행동과 접근성만 받고 모양은 직접 정한다. 헤드리스 부품은 클래스를 달지 않고, 상태를 `data-open` 같은 값 없는 `data-*`로 낸다.
 
 ```jsx
-import { dialog } from "cherrie/headless";
-import { createComponent } from "cherrie/react";
+import { dialog } from "@cherrie-labs/ui/headless";
+import { createComponent } from "@cherrie-labs/ui/react";
 
 const Dialog = createComponent(dialog);
 ```
@@ -69,9 +69,9 @@ const Dialog = createComponent(dialog);
 프레임워크 없는 HTML이나 서버 템플릿에서는 CLI가 고른 부품만 담은 파일 두 개를 제품 폴더에 넣는다. Node 18 이상이 있어야 한다.
 
 ```bash
-npx cherrie init                  # cherrie/start.css 와 규칙 요약 cherrie/AGENTS.cherrie.md
-npx cherrie add Button Dialog     # cherrie/cherrie.css · cherrie/cherrie.js
-npx cherrie docs Dialog           # 부품 마크업과 규칙을 터미널에 출력
+npx @cherrie-labs/ui init                  # cherrie/start.css 와 규칙 요약 cherrie/AGENTS.cherrie.md
+npx @cherrie-labs/ui add Button Dialog     # cherrie/cherrie.css · cherrie/cherrie.js
+npx @cherrie-labs/ui docs Dialog           # 부품 마크업과 규칙을 터미널에 출력
 ```
 
 ```html
@@ -109,30 +109,30 @@ npx cherrie docs Dialog           # 부품 마크업과 규칙을 터미널에 �
 
 ## Tailwind와 함께 쓰기
 
-Tailwind v4와 함께 쓴다. `cherrie/tailwind.css`가 토큰을 `bg-surface`·`p-space-16` 같은 유틸리티로 잇고, 상태 별칭 변형 `cherrie-open:`을 더한다. Cherrie CSS는 `utilities`보다 앞 층에 있어서 유틸리티를 곁들이면 유틸리티가 이긴다.
+Tailwind v4와 함께 쓴다. `@cherrie-labs/ui/tailwind.css`가 토큰을 `bg-surface`·`p-space-16` 같은 유틸리티로 잇고, 상태 별칭 변형 `cherrie-open:`을 더한다. Cherrie CSS는 `utilities`보다 앞 층에 있어서 유틸리티를 곁들이면 유틸리티가 이긴다.
 
 ```css
 @layer theme, base, cherrie, components, utilities;
 
 @import "tailwindcss";
-@import "cherrie/css";
-@import "cherrie/tailwind.css";
+@import "@cherrie-labs/ui/css";
+@import "@cherrie-labs/ui/tailwind.css";
 ```
 
 이름 대응과 별칭 변형 열아홉 개는 [`docs/tailwind.md`](docs/tailwind.md)에 있다.
 
 ## TypeScript
 
-소스는 JavaScript와 JSDoc이고, 패키지가 타입 선언을 함께 낸다. `cherrie/react`와 `cherrie/headless`는 설정 없이 타입이 잡힌다. 변형 prop은 값의 합집합 타입이라 없는 값은 타입 오류다.
+소스는 JavaScript와 JSDoc이고, 패키지가 타입 선언을 함께 낸다. `@cherrie-labs/ui/react`와 `@cherrie-labs/ui/headless`는 설정 없이 타입이 잡힌다. 변형 prop은 값의 합집합 타입이라 없는 값은 타입 오류다.
 
 ## 0.1에서 옮기기
 
-0.1(Armatura)의 이름은 한 번에 바뀌었고 호환 층은 없다. `cherrie migrate`가 제품 코드의 `ui-` 클래스, 토큰 변수, `data-ui` 속성, `@layer armatura`, 전역 `Armatura`를 새 이름으로 바꾼다. 바뀔 목록을 먼저 보이고 확인받은 뒤 고친다.
+0.1(Armatura)의 이름은 한 번에 바뀌었고 호환 층은 없다. `cherrie migrate`가 제품 코드의 `ui-` 클래스, 토큰 변수, `data-ui` 속성, `@layer armatura`, 전역 `Armatura`를 새 이름으로 바꾸고, 인자의 뜻이 그대로인 스크립트 호출(`Armatura.dialog.open(id)` → `Cherrie.get(id)?.open()`)을 옮긴다. 바뀔 목록을 먼저 보이고 확인받은 뒤 고친다.
 
 ```bash
-npx cherrie migrate src --dry-run     # 목록만 본다
-npx cherrie migrate src               # 확인받고 고친다
-npx cherrie update --from-armatura    # armatura/ 폴더의 파일을 cherrie/ 로 다시 받는다
+npx @cherrie-labs/ui migrate src --dry-run     # 목록만 본다
+npx @cherrie-labs/ui migrate src               # 확인받고 고친다
+npx @cherrie-labs/ui update --from-armatura    # armatura/ 폴더의 파일을 cherrie/ 로 다시 받는다
 ```
 
 이름 대응표와 순서는 [`USING.md`](USING.md) 「0.1에서 옮기기」에 있다.

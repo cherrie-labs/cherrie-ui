@@ -809,7 +809,7 @@ const TOC_SECTIONS = [
 const tocLinks = n => TOC_SECTIONS.slice(0, n).map(([id, t]) => <li key={id}><Toc.Link href={`#${id}`}>{t}</Toc.Link></li>);
 
 function TocDemo() {
-  // 미리보기 「좁은 폭 · 펼침」: 붙은 뒤 연다(옛 Cherrie.toc.open("toc-open"))
+  // 미리보기 「좁은 폭 · 펼침」: 붙은 뒤 연다(Cherrie.get("toc-open").open() 과 같다)
   const openApi = useApiFor('toc-open');
   // 장면이 목차 요소로 API 를 찾는다(미리보기의 첫 목차에는 id 가 없어 이 쪽에서만 단다)
   const mainApi = useApiFor('toc-main');
@@ -1729,7 +1729,7 @@ function ToastDemo() {
             <Toast.Trigger className="cherrie-btn cherrie-btn--secondary" data-cherrie-toast='{"tone":"info","title":"새 버전이 있습니다","text":"새로 고치면 최신 화면으로 바뀝니다."}'>안내</Toast.Trigger>
           </div>
         </div>
-        <div className="pv-set pv-static" data-example="모양" data-example-figure="" {...figure} aria-hidden="true" data-example-note="뜬 토스트를 멈춘 채 그린 그림이다. 토스트는 마크업으로 두지 않고 `Cherrie.toast.show()` 나 `data-cherrie-toast` 단추로 띄운다">
+        <div className="pv-set pv-static" data-example="모양" data-example-figure="" {...figure} aria-hidden="true" data-example-note="뜬 토스트를 멈춘 채 그린 그림이다. 토스트는 마크업으로 두지 않고 `Cherrie.get('toast-region').show()` 나 `data-cherrie-toast` 단추로 띄운다">
           <div className="pv-cap">모양 — 성공 · 안내 · 오류(되돌리기 단추)</div>
           <div className="cherrie-stack cherrie-stack--8" style={{ width: 'min(380px, 100%)' }}>
             <ToastFigure tone="success" iconName="check-circle" title="저장했습니다" />

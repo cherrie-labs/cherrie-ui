@@ -34,8 +34,8 @@
 - 글이 비었거나 칸이 꺼졌으면 보내기 단추가 꺼진다.
 - Enter는 보내고 Shift+Enter는 줄을 바꾼다. **한글을 조합하는 중의 Enter는 보내지 않는다**(`isComposing`). 조합을 확정하는 Enter다.
 - 보내면 `cherrie-composer:send`(`detail.text`)가 난다. 소비자가 `preventDefault()`하면 쓴 글을 지우지 않는다. 막지 않으면 칸을 비운다.
-- `Cherrie.composer.setStreaming(el, true)`: 답이 흘러나오는 동안 보내기 대신 「멈추기」를 보인다. 누르면 `cherrie-composer:stop`이 난다.
-- `Cherrie.composer.setValue(el, text)`: 예시 질문 같은 글을 칸에 넣고 포커스한다.
+- `Cherrie.get(작성기).setStreaming(true)`: 답이 흘러나오는 동안 보내기 대신 「멈추기」를 보인다. 누르면 `cherrie-composer:stop`이 난다.
+- `Cherrie.get(작성기).setValue(text)`: 예시 질문 같은 글을 칸에 넣고 포커스한다.
 - 칸을 끄려면 바깥에 `aria-disabled="true"`를 단다.
 
 ## 소비자가 주는 것

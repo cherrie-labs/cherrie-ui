@@ -6,7 +6,7 @@ import type { ComponentSpec } from "./contract.js";
 export type AccordionApi = { toggle: (index: number, force?: boolean) => void };
 
 export type AppShellApi = {
-  openDetail: (id: string, opener?: string) => void,
+  openDetail: (id: string, opener?: string | { id: string } | null) => void,
   closeDetail: (id: string) => void,
   toggleDetail: (id: string) => void,
 };

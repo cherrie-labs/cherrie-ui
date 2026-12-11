@@ -71,7 +71,7 @@
   <div class="cherrie-dialog cherrie-dialog--lg">
     <div class="cherrie-dialog__head">
       <h2 class="cherrie-dialog__title" id="gl-v-title">사진</h2>
-      <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
+      <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close data-cherrie-part="close"><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
     <div class="cherrie-dialog__body cherrie-stack cherrie-stack--group">
       <div class="cherrie-aspect cherrie-aspect--4-3 pv-view" id="gl-v-photo"></div>
@@ -121,7 +121,7 @@
     filter.setAttribute("data-cherrie", "segmented");
     filter.setAttribute("role", "radiogroup");
     filter.setAttribute("aria-label", "사진 분류");
-    filter.innerHTML = '<span class="cherrie-segmented__thumb" aria-hidden="true"></span>' + groups.map((g, i) =>
+    filter.innerHTML = '<span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>' + groups.map((g, i) =>
       `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="gl-group" value="${g.key}"${i ? "" : " checked"}><span>${esc(g.label)} ${g.n}</span></label>`).join("");
     if (all.length) $("gl-filter").replaceWith(filter);
 
@@ -152,14 +152,14 @@
       if (!id || $("gl-viewer").open) return;
       let i = shown.findIndex(p => p.id === id);
       if (i < 0 && all.some(p => p.id === id)) {
-        Cherrie.segmented.set(filter, "all");
+        Cherrie.get(filter)?.set("all");
         shown = all;
         render();
         i = shown.findIndex(p => p.id === id);
       }
       if (i < 0) return;
       show(i);
-      Cherrie.dialog.open("gl-viewer");
+      Cherrie.get("gl-viewer").open();
     }
 
     grid.addEventListener("click", e => {
@@ -167,7 +167,7 @@
       if (!a) return;
       e.preventDefault();
       show(Number(a.dataset.index));
-      Cherrie.dialog.open("gl-viewer");
+      Cherrie.get("gl-viewer").open();
     });
     $("gl-prev").addEventListener("click", () => show(current - 1));
     $("gl-next").addEventListener("click", () => show(current + 1));

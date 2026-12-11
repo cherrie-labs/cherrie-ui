@@ -31,15 +31,19 @@
     <div class="pv-cap">눌러 보기 — 직접 입력(2026. 10. 24. 처럼 써도 됨)하거나 달력 단추로 고른다</div>
     <div class="cherrie-field cherrie-date-input" id="di-book" data-cherrie="date-input" data-name="visit_date" data-quick="today,tomorrow" data-required>
       <label class="cherrie-field__label" for="di-book-in">예약일</label>
-      <input class="cherrie-input" id="di-book-in" placeholder="YYYY-MM-DD" required>
+      <div class="cherrie-input-wrap cherrie-date-input__box" data-cherrie-part="box"><input class="cherrie-input" id="di-book-in" placeholder="YYYY-MM-DD" required></div>
       <div class="cherrie-field__help" id="di-book-help">오늘부터 90일 뒤까지 예약할 수 있습니다.</div>
     </div>
     <p class="pv-out" id="di-out" role="status">폼 값: (비어 있음)</p>
     <script data-example-script>
     window.addEventListener("load", () => {
       /* 고를 수 있는 날: 오늘부터 90일 뒤까지. 오늘에 따라 바뀌므로 행동이 붙은 뒤 setOptions 로 준다 */
-      const U = Cherrie.dateUtil, today = U.today();
-      Cherrie.dateInput.get("di-book").setOptions({ min: U.toISO(today), max: U.toISO(U.addDays(today, 90)) });
+      const p2 = n => String(n).padStart(2, "0");
+      const iso = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+      const now = Cherrie.now();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const last = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 90);
+      Cherrie.get("di-book").setOptions({ min: iso(today), max: iso(last) });
     });
     </script>
   </div>
@@ -47,25 +51,25 @@
   <div class="pv-grid">
     <div class="cherrie-field cherrie-date-input" id="di-long" data-cherrie="date-input" data-value="2026-10-17" data-format="long" data-week-start="1" data-example="긴 표시 꼴">
       <label class="cherrie-field__label" for="di-long-in">긴 표시 꼴</label>
-      <input class="cherrie-input" id="di-long-in">
+      <div class="cherrie-input-wrap cherrie-date-input__box" data-cherrie-part="box"><input class="cherrie-input" id="di-long-in"></div>
     </div>
-    <div data-example="오류" data-example-note="잘못된 값(2026-13-45)이 든 칸에 Cherrie.dateInput.get(id).validate() 를 부르면 오류 문구가 붙는다">
+    <div data-example="오류" data-example-note="잘못된 값(2026-13-45)이 든 칸에 Cherrie.get(id).validate() 를 부르면 오류 문구가 붙는다">
       <div class="cherrie-field cherrie-date-input" id="di-err" data-cherrie="date-input">
         <label class="cherrie-field__label" for="di-err-in">시작일</label>
-        <input class="cherrie-input" id="di-err-in" placeholder="YYYY-MM-DD" value="2026-13-45">
+        <div class="cherrie-input-wrap cherrie-date-input__box" data-cherrie-part="box"><input class="cherrie-input" id="di-err-in" placeholder="YYYY-MM-DD" value="2026-13-45"></div>
       </div>
       <script data-example-script>
-      window.addEventListener("load", () => Cherrie.dateInput.get("di-err").validate());
+      window.addEventListener("load", () => Cherrie.get("di-err").validate());
       </script>
     </div>
     <div class="cherrie-field cherrie-date-input" data-cherrie="date-input" data-value="2026-10-17" data-example="꺼짐">
       <label class="cherrie-field__label" for="di-dis-in">꺼짐</label>
-      <input class="cherrie-input" id="di-dis-in" disabled>
+      <div class="cherrie-input-wrap cherrie-date-input__box" data-cherrie-part="box"><input class="cherrie-input" id="di-dis-in" disabled></div>
       <div class="cherrie-field__help">계약이 확정되어 바꿀 수 없습니다.</div>
     </div>
     <div class="cherrie-field cherrie-date-input" data-cherrie="date-input" data-value="2026-10-17" data-example="읽기 전용">
       <label class="cherrie-field__label" for="di-ro-in">읽기 전용</label>
-      <input class="cherrie-input" id="di-ro-in" readonly>
+      <div class="cherrie-input-wrap cherrie-date-input__box" data-cherrie-part="box"><input class="cherrie-input" id="di-ro-in" readonly></div>
     </div>
   </div>
 

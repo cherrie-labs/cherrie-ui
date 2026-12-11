@@ -11,7 +11,7 @@
 ## 마크업
 
 ```html
-<div class="cherrie-accordion">
+<div class="cherrie-accordion" data-cherrie="accordion">
   <details class="cherrie-accordion__item" name="faq" open>
     <summary class="cherrie-accordion__trigger">
       <span class="cherrie-accordion__title">요금은 언제 청구되나요?</span>
@@ -30,10 +30,10 @@
 
 ## 행동
 
-- 스크립트가 필요 없다. 누르기·Enter·Space로 열고 닫기, 같은 `name` 끼리 하나만 열기는 브라우저가 한다.
+- 열고 닫는 데 스크립트가 필요 없다. 누르기·Enter·Space로 열고 닫기, 같은 `name` 끼리 하나만 열기는 브라우저가 한다.
+- 명령형: `Cherrie.get(뿌리).toggle(순번, 강제값)`. 순번은 0부터이고, 뿌리 안의 `<details>`를 문서 순서로 센다. 안쪽에 붙은 다른 접이 묶음(`data-cherrie="accordion"`)의 절은 세지 않는다. 범위 밖 순번은 아무 일도 하지 않는다. 강제값(참·거짓)을 주지 않으면 지금 상태를 뒤집는다. 뿌리에 `data-cherrie="accordion"`이 없으면 붙지 않아 `Cherrie.get(뿌리)`가 `null`이다. `details.open = true`로 직접 바꿔도 된다.
 - 닫힌 내용은 브라우저가 감춰 Tab과 낭독기가 지나치지 않는다. 페이지 찾기(⌘F)로 닫힌 절의 글자를 찾으면 그 절이 열린다.
 - 상태는 `open` 속성이고 CSS가 `[open]`을 읽는다. 바뀔 때 `<details>`에서 `toggle` 이벤트가 난다.
-- 명령형: `Cherrie.accordion.toggle(details 또는 그 안 요소, 강제값)`. `details.open = true`로 직접 바꿔도 된다.
 
 ## 움직임
 
@@ -50,7 +50,7 @@
 - 머리 단추 한 줄 전체를 눌리게 한다.
 
 ```html
-<div class="cherrie-accordion">
+<div class="cherrie-accordion" data-cherrie="accordion">
   <details class="cherrie-accordion__item">
     <summary class="cherrie-accordion__trigger"><span class="cherrie-accordion__title">요금은 언제 청구되나요?</span><i class="cherrie-icon cherrie-accordion__icon" data-icon="caret-down"></i></summary>
     <div class="cherrie-accordion__inner"><div class="cherrie-accordion__content">매월 가입한 날짜에 청구됩니다.</div></div>
@@ -69,7 +69,7 @@
 - 절 안에 아코디언을 또 넣지 않는다.
 
 ```html
-<div class="cherrie-accordion">
+<div class="cherrie-accordion" data-cherrie="accordion">
   <details class="cherrie-accordion__item">
     <summary class="cherrie-accordion__trigger"><span class="cherrie-accordion__title">결제 안내</span><i class="cherrie-icon cherrie-accordion__icon" data-icon="caret-down"></i></summary>
     <div class="cherrie-accordion__inner"><div class="cherrie-accordion__content">카드가 만료되어 다음 결제가 실패합니다. 카드를 바꿔 주세요.</div></div>

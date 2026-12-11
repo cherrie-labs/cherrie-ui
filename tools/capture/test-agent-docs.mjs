@@ -107,7 +107,7 @@ function brokenLinks(text) {
 }
 // 음성 · 양성: 없는 파일은 잡고, 있는 파일은 넘긴다
 assert.deepEqual(brokenLinks(`[x](${PUBLIC}components/NoSuchPart/README.md)`), [`${PUBLIC}components/NoSuchPart/README.md`], '링크 검사가 없는 파일을 잡는다');
-assert.deepEqual(brokenLinks(`[x](${PUBLIC}components/Button/README.md) ${PUBLIC}dist/armatura.css.`), [], '링크 검사가 있는 파일을 넘긴다');
+assert.deepEqual(brokenLinks(`[x](${PUBLIC}components/Button/README.md) ${PUBLIC}dist/cherrie.css.`), [], '링크 검사가 있는 파일을 넘긴다');
 assert.deepEqual(brokenLinks(`<${PUBLIC}components/>`), [`${PUBLIC}components/`], '링크 검사가 index.html 없는 폴더 주소를 잡는다');
 assert.deepEqual(brokenLinks(`<${PUBLIC}${SYS}/> <${PUBLIC}>`), [], '링크 검사가 index.html 있는 폴더 주소를 넘긴다');
 checks += 4;

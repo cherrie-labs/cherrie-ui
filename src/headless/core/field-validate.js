@@ -5,6 +5,7 @@
      브라우저 상태(validity, 다른 부품이 setCustomValidity 로 건 오류)는 속성 변화로 알 수 없기 때문이다.
      submit 은 칸 전부를 읽고, 입력(input·change)은 바뀐 칸과 같은 name 의 칸(라디오 묶음)만 읽는다. 코어는 그 몫을 지금 목록에 열쇠로 얹는다.
    - 오류 칸(error)은 칸마다 하나씩 만들어 넣는다(generate.each). 자리는 칸을 감싼 [data-cherrie-part="field"] 끝, 없으면 칸 바로 뒤.
+     클래스는 읽지 않는다. 스크립트 태그 묶음은 디자인 층(src/js/00-core.js)이 제출 때 표지 없는 .cherrie-field 에 이 표지를 달아 준다.
      라디오 묶음은 같은 name 의 첫 칸에만 오류 칸을 두고 묶음의 칸들이 함께 가리킨다.
    - 틀린 칸: aria-invalid="true" 와 data-invalid 를 함께(core/field-error.js). 이 검사가 건드리지 않은 칸은 손대지 않는다(다른 부품의 몫).
    - 흔들림은 효과 replay(data-shake). 대상은 칸에서 가장 가까운 [data-cherrie-part="wrap"](없으면 칸 자신).

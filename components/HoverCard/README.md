@@ -32,7 +32,7 @@
 - 키보드 포커스가 트리거에 들어오면 바로 뜬다(마우스 클릭으로 생긴 포커스는 제외). 포커스가 앵커 밖으로 나가면 닫힌다.
 - Esc는 닫고, 포인터나 포커스가 나갔다 들어오기 전까지 다시 뜨지 않는다.
 - `(hover: none)` 기기와 터치 포인터에서는 뜨지 않고 링크가 그냥 이동한다.
-- 카드는 `popover`(manual)로 최상위 층에 뜨고 CSS anchor positioning으로 트리거에 붙는다. 아래에 자리가 없으면 위로, 옆이 잘리면 반대쪽으로 CSS가 뒤집는다. 명령형 `Cherrie.hoverCard.open(앵커)`, `close(앵커)`, 이벤트 `cherrie-hover-card:open`.
+- 카드는 `popover`(manual)로 최상위 층에 뜨고 CSS anchor positioning으로 트리거에 붙는다. 아래에 자리가 없으면 위로, 옆이 잘리면 반대쪽으로 CSS가 뒤집는다. 명령형 `Cherrie.get(앵커).open()`, `close()`, 이벤트 `cherrie-hover-card:open`.
 
 ## 움직임
 

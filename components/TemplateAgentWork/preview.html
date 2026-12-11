@@ -194,9 +194,9 @@
   </div>
 
   <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="aw-nav" data-cherrie="drawer" aria-label="작업 목록">
-    <section class="cherrie-drawer cherrie-drawer--left">
+    <section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel">
       <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">AI 도우미</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
-      <div class="cherrie-drawer__body">
+      <div class="cherrie-drawer__body" data-cherrie-part="body">
         <nav class="cherrie-sidebar" data-cherrie="sidebar" data-select aria-label="작업 목록">
           <div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list">
             <li><a class="cherrie-sidebar__item" href="../TemplateAiStart/preview.html"><i class="cherrie-icon" data-icon="pencil-simple"></i><span class="cherrie-sidebar__label">새 작업</span></a></li>
@@ -215,6 +215,7 @@
 </div>
 </div>
 
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <script>
 (() => {
   function hhmm(d) { return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; }
@@ -236,18 +237,18 @@
     const composer = document.getElementById("aw-composer");
     // 앱 틀이 1024px 이상이면 문서 칸을 처음부터 열어 둔다. 좁으면 본문 위에 뜨므로 닫아 두고, 기록 속 문서 카드나 위 단추로 연다
     if (shell.getBoundingClientRect().width >= 1024) { doc.hidden = false; toggle.setAttribute("aria-expanded", "true"); }
-    Cherrie.chat.scrollToEnd(log, false);
+    Cherrie.get(log).scrollToEnd(false);
     log.addEventListener("click", e => {
       const card = e.target.closest("[data-open-doc]");
       if (!card) return;
       e.preventDefault();
-      Cherrie.appShell.openDetail("aw-doc", card);
+      Cherrie.get(shell).openDetail("aw-doc", card);
       toggle.setAttribute("aria-expanded", "true");
     });
     doc.addEventListener("click", e => { if (e.target.closest("[data-cherrie-close]")) toggle.setAttribute("aria-expanded", "false"); });
     document.getElementById("aw-copy").addEventListener("click", () => {
       const text = document.getElementById("aw-doc-body").innerText;
-      navigator.clipboard.writeText(text).then(() => Cherrie.toast.show({ tone: "success", title: "문서를 복사했습니다" }), () => Cherrie.toast.show({ tone: "danger", title: "복사하지 못했습니다" }));
+      navigator.clipboard.writeText(text).then(() => Cherrie.get("toast-region").show({ tone: "success", title: "문서를 복사했습니다" }), () => Cherrie.get("toast-region").show({ tone: "danger", title: "복사하지 못했습니다" }));
     });
     // 이 견본에는 일을 하는 모델이 없다. 보낸 글을 기록에 넣고 그 사실을 알린다
     // 답을 기다리는 동안 입력 칸은 「멈추기」를 보이고 다시 보내지 않는다(TemplateChat 과 같다). 타이머는 하나만 둔다
@@ -255,13 +256,13 @@
     function stopReply() {
       clearTimeout(timer); timer = null;
       Cherrie.chat.typing(log, false);
-      Cherrie.composer.setStreaming(composer, false);
+      Cherrie.get(composer).setStreaming(false);
     }
     composer.addEventListener("cherrie-composer:stop", stopReply);
     composer.addEventListener("cherrie-composer:send", e => {
       if (timer) { e.preventDefault(); return; }
       Cherrie.chat.append(log, { mine: true, text: e.detail.text, time: hhmm(new Date()) });
-      Cherrie.composer.setStreaming(composer, true);
+      Cherrie.get(composer).setStreaming(true);
       face(Cherrie.chat.typing(log, true, { author: "AI 도우미" }));
       timer = setTimeout(() => {
         stopReply();

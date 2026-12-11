@@ -92,7 +92,7 @@ def version_link(tag: str) -> str:
 
 
 def stamped_line(tag: str, sha: str) -> str:
-    return (f"판: {tag}(커밋 `{sha[:12]}`). 이 판의 파일은 <https://cdn.jsdelivr.net/gh/{REPO}@{tag}/dist/armatura.css>처럼 판을 고정해 받는다. "
+    return (f"판: {tag}(커밋 `{sha[:12]}`). 이 판의 파일은 <https://cdn.jsdelivr.net/gh/{REPO}@{tag}/dist/cherrie.css>처럼 판을 고정해 받는다. "
             f"판 목록과 바뀐 내용은 <{RELEASES}>.")
 
 
@@ -113,22 +113,22 @@ def check_args(tag: str, sha: str):
 
 
 def stamp_dist(site: Path, tag: str, sha: str) -> int:
-    """배포본 네 파일(dist/armatura.css·armatura.js와 압축판 armatura.min.css·armatura.min.js)에 판 머리를 단다.
+    """배포본 네 파일(dist/cherrie.css·cherrie.js와 압축판 cherrie.min.css·cherrie.min.js)에 판 머리를 단다.
     릴리스 첨부 파일과 Pages 사본이 같이 쓴다. CSS 와 압축판은 첫 줄, JS 는 @ds-bundle 머리(build_bundle.py 가 첫 줄에 둔다) 다음 줄이다.
     부품별 파일(dist/parts/)에는 달지 않는다 — jsDelivr 가 태그의 저장소 파일을 그대로 내보내고, 묶음 머리에 판을 적는다"""
     check_args(tag, sha)
-    for name in ("armatura.min.css", "armatura.min.js"):
+    for name in ("cherrie.min.css", "cherrie.min.js"):
         f = site / "dist" / name
         text = f.read_text(encoding="utf-8")
         if text.startswith("/* Armatura @"):
             raise VersionError(f"{f}: 판 머리가 이미 있다(두 번 찍었다)")
         f.write_text(css_head(tag, sha) + text, encoding="utf-8")
-    css = site / "dist/armatura.css"
+    css = site / "dist/cherrie.css"
     text = css.read_text(encoding="utf-8")
     if text.startswith("/* Armatura @"):
         raise VersionError(f"{css}: 판 머리가 이미 있다(두 번 찍었다)")
     css.write_text(css_head(tag, sha) + text, encoding="utf-8")
-    js = site / "dist/armatura.js"
+    js = site / "dist/cherrie.js"
     first, rest = js.read_text(encoding="utf-8").split("\n", 1)
     if not first.startswith("/* @ds-bundle"):
         raise VersionError(f"{js}: 첫 줄이 @ds-bundle 머리가 아니다")

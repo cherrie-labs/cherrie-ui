@@ -46,7 +46,7 @@
 ## 행동
 
 - `data-cherrie="stat"`은 숫자 요소에 단다. 처음 글자를 자릿수별 칸으로 쪼갠다(움직임 없이).
-- `Cherrie.stat.set(el, value)`는 숫자를 묶음의 `data-format` 꼴로 다시 그리고 튀어 오르게 한다. `data-decimals`는 `exact`의 소수 자릿수, `compact`의 줄임 소수 자릿수(기본 1)다.
+- `Cherrie.get(뿌리).set(값)`은 숫자를 묶음의 `data-format` 꼴로 다시 그리고 튀어 오르게 한다. `data-decimals`는 `exact`의 소수 자릿수, `compact`의 줄임 소수 자릿수(기본 1)다.
 
 ## 움직임
 

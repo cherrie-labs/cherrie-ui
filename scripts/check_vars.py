@@ -1,10 +1,10 @@
 """묶은 CSS 안의 var(--x) 가 모두 선언됐는지 본다.
 
-build_bundle.py(tokens.css + bundle.css)와 build_dist.py(armatura.css, --pick 최소 묶음)가 묶음을 쓸 때 부른다.
+build_bundle.py(tokens.css + bundle.css)와 build_dist.py(cherrie.css, --pick 최소 묶음)가 묶음을 쓸 때 부른다.
 
 두 가지를 본다.
-1. 폴백이 없는 var(--x) 는 같은 묶음 안에서 `--x:` 로 선언돼 있거나, 부품 스크립트(src/js)가
-   style.setProperty("--x", …) 로 값을 넣는 변수여야 한다.
+1. 폴백이 없는 var(--x) 는 같은 묶음 안에서 `--x:` 로 선언돼 있거나, 부품 스크립트가 값을 넣는 변수여야 한다
+   (src/js 의 style.setProperty("--x", …), 헤드리스 코어·디자인 층 꾸밈의 스타일 묶음 열쇠 "--_x").
 2. 이름이 `--_` 로 시작하지 않는 변수(토큰·역할 이름)를 폴백 없이 읽으면, 그 이름은 전역 블록
    (:root · html · [data-density] · [data-theme] · [data-preset] · .cherrie-root 가 든 선택자)에서 선언돼 있거나,
    읽는 규칙과 같은 선택자에서 선언돼 있어야 한다. 부품 안 한 선택자에서만 선언한 역할 이름을 다른 부품이 읽으면 걸린다.
@@ -26,11 +26,20 @@ JS_SET = re.compile(r"setProperty\(\s*[\"'`](--[A-Za-z0-9_-]+)[\"'`]")
 GLOBAL = re.compile(r":root|(^|[\s,>+~(])html\b|\[data-density|\[data-theme|\[data-preset|\.cherrie-root\b")
 
 
+# 헤드리스 코어와 디자인 층은 setProperty 를 부르지 않고 스타일 묶음의 열쇠("--_x": 값)로 적는다. 부품 안에서만 쓰는 이름(--_)만 센다
+JS_KEY = re.compile(r"[\"'](--_[A-Za-z0-9_-]+)[\"']")
+
+
 def script_vars():
-    """부품 스크립트가 style.setProperty 로 값을 넣는 변수 이름."""
+    """부품 스크립트가 값을 넣는 변수 이름. 디자인 층 스크립트(src/js)는 style.setProperty 로,
+    헤드리스 코어·연결 층·디자인 층 꾸밈(src/headless, src/design)은 스타일 묶음의 열쇠로 넣는다."""
     names = set()
     for f in (ROOT / "src" / "js").glob("*.js"):
         names |= set(JS_SET.findall(f.read_text()))
+    for folder in ("headless", "design"):
+        for f in (ROOT / "src" / folder).rglob("*.js"):
+            text = f.read_text()
+            names |= set(JS_SET.findall(text)) | set(JS_KEY.findall(text))
     return names
 
 

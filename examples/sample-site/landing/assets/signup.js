@@ -17,8 +17,8 @@ App.ready(() => {
 
   /* ── 요금제 카드 ── */
   const billingEl = $("s-billing");
-  if (Q.get("billing") === "year") Cherrie.segmented.set(billingEl, "year");
-  function billing() { return Cherrie.segmented.value(billingEl) || "month"; }
+  if (Q.get("billing") === "year") Cherrie.get(billingEl).set("year");
+  function billing() { return Cherrie.get(billingEl).value() || "month"; }
   const MARK = '<span class="cherrie-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>';
   function renderPlans() {
     const chosen = (document.querySelector('input[name="plan"]:checked') || {}).value || Q.get("plan");
@@ -83,39 +83,39 @@ App.ready(() => {
   function sendCode(again) {
     if (verified && !again) return;
     tries = 0; expired = false;
-    Cherrie.otpInput.reset(otp);
-    Cherrie.otpInput.startTimer(otp, 180);
+    Cherrie.get(otp).reset();
+    Cherrie.get(otp).startTimer(180);
     $("s-otp-sent").textContent = `${maskedMobile()}로 인증번호 6자리를 ${again ? "다시 " : ""}보냈습니다. 3분 안에 입력해 주세요.`;
-    if (!again) setTimeout(() => { Cherrie.otpInput.focus(otp); }, 0);
+    if (!again) setTimeout(() => { Cherrie.get(otp).focus(); }, 0);
   }
-  otp.addEventListener("cherrie-otp:resend", () => { sendCode(true); });
-  otp.addEventListener("cherrie-otp:expire", () => {
+  otp.addEventListener("cherrie-otp-input:resend", () => { sendCode(true); });
+  otp.addEventListener("cherrie-otp-input:expire", () => {
     expired = true;
-    Cherrie.otpInput.setError(otp, "인증 시간 3분이 지났습니다. 「다시 받기」를 눌러 새 번호를 받아 주세요.");
+    Cherrie.get(otp).setError("인증 시간 3분이 지났습니다. 「다시 받기」를 눌러 새 번호를 받아 주세요.");
   });
-  otp.addEventListener("cherrie-otp:complete", e => {
-    if (expired) return Cherrie.otpInput.setError(otp, "인증 시간 3분이 지났습니다. 「다시 받기」를 눌러 새 번호를 받아 주세요.");
-    if (tries >= LIMIT) return Cherrie.otpInput.setError(otp, `틀린 횟수가 ${LIMIT}번을 넘었습니다. 「다시 받기」로 새 번호를 받아 주세요.`);
+  otp.addEventListener("cherrie-otp-input:complete", e => {
+    if (expired) return Cherrie.get(otp).setError("인증 시간 3분이 지났습니다. 「다시 받기」를 눌러 새 번호를 받아 주세요.");
+    if (tries >= LIMIT) return Cherrie.get(otp).setError(`틀린 횟수가 ${LIMIT}번을 넘었습니다. 「다시 받기」로 새 번호를 받아 주세요.`);
     if (e.detail.value === CODE) {
       verified = true;
       $("s-otp-sent").textContent = `${maskedMobile()} 인증을 마쳤습니다. 「다음」을 눌러 요금제를 고릅니다.`;
       return;
     }
     tries += 1;
-    Cherrie.otpInput.setError(otp, `인증번호가 맞지 않습니다. 문자로 받은 6자리를 다시 확인해 주세요. ${tries < LIMIT ? `남은 시도 ${LIMIT - tries}번.` : "더 시도할 수 없으니 「다시 받기」로 새 번호를 받으세요."}`);
+    Cherrie.get(otp).setError(`인증번호가 맞지 않습니다. 문자로 받은 6자리를 다시 확인해 주세요. ${tries < LIMIT ? `남은 시도 ${LIMIT - tries}번.` : "더 시도할 수 없으니 「다시 받기」로 새 번호를 받으세요."}`);
   });
-  otp.addEventListener("cherrie-otp:change", () => { verified = false; });
+  otp.addEventListener("cherrie-otp-input:change", () => { verified = false; });
 
   const check = App.validator(form, [].concat.apply([], FIELDS));
 
   function go(i, focus) {
     step = i;
     panels.forEach(p => { p.hidden = Number(p.getAttribute("data-panel")) !== i; });
-    Cherrie.stepper.set(stepper, i);
+    Cherrie.get(stepper).set(i);
     /* 첫 단계에는 돌아갈 곳이 없어 「이전」을 꺼 두지 않고 감춘다 */
     prev.hidden = i === 0;
     next.textContent = i === 3 ? "가입하기" : "다음";
-    Cherrie.formLayout.hideSummary(form);
+    Cherrie.get(form).hideSummary();
     if (i === 1) sendCode();
     if (focus) panels[i].querySelector("h2").focus();
   }
@@ -140,8 +140,8 @@ App.ready(() => {
     if (next.getAttribute("aria-busy") === "true") return;
     if (!check.run(FIELDS[step])) return;
     if (step === 1 && !verified) {
-      if (Cherrie.otpInput.getValue(otp).length < 6) Cherrie.otpInput.setError(otp, "문자로 받은 인증번호 6자리를 입력해 주세요.");
-      else Cherrie.otpInput.focus(otp);
+      if (Cherrie.get(otp).getValue().length < 6) Cherrie.get(otp).setError("문자로 받은 인증번호 6자리를 입력해 주세요.");
+      else Cherrie.get(otp).focus();
       return;
     }
     if (step < 3) go(step + 1, true); else submitAll();
@@ -151,7 +151,7 @@ App.ready(() => {
   function finish() {
     const p = current(), b = billing(), pr = App.price(p, b), store = $("s-store").value.trim();
     const smsName = sms.value.trim() || store.slice(0, 12);
-    Cherrie.stepper.set(stepper, 4);
+    Cherrie.get(stepper).set(4);
     $("su-form-wrap").hidden = true;
     const done = $("su-done");
     done.innerHTML =

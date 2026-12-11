@@ -21,12 +21,12 @@ node tools/capture/capture.mjs --changed --out out/capture/changed   # origin/ma
 | --- | --- |
 | `tokens.css`·`tokens.json`·토큰 생성 스크립트, `src/js/00-core.js`, 검사기(`audit`·`capture`·`layout-tokens`·`images`·`image-check`·`png`·`settle`·`browser`) | 전체 |
 | `components/<이름>/…` | 그 부품 미리보기 |
-| `src/css/<이름>.css`, `src/js/NN-<이름>.js` | 마크업(샘플은 사이트 스크립트 포함)에 `cherrie-<이름>`이 나오는 부품 미리보기와 샘플 쪽 |
+| `src/css/<이름>.css`, `src/js/NN-<이름>.js`(지금은 `01-icons`·`02-format`) | 마크업(샘플은 사이트 스크립트 포함)에 `cherrie-<이름>`이 나오는 부품 미리보기와 샘플 쪽 |
 | `examples/sample-site/<사이트>/…` | 그 사이트 쪽 전부(`shared/`·샘플 폴더 바로 아래 파일은 샘플 전부) |
 | `examples/layouts/…` | 배치 조립 예시 전부(`Layout-*`) |
 | 만든 파일(`components/bundle.*`, `dist/`, 문서 사이트 `data.js`·`component-docs.js`, 썸네일·샘플 사이트 썸네일, `01-icons.js`) | 없음(원천 변경을 따라온다) |
 
-`tools/capture/test-changed.mjs`가 이 규칙을 시험한다.
+`tools/capture/test-changed.mjs`가 이 규칙을 시험한다. 이 규칙에 없는 원천(`src/headless/`·`src/classic/`·`src/design/`, 번호 없는 `src/js` 그리기 스크립트 `chart.js` 등)을 바꾸면 `--changed`는 「찍을 화면이 없습니다.」를 내고 끝난다. 그때는 인자 없는 전체 캡처를 돈다.
 
 `components/*/preview.html` 전체(Cover 포함)와 샘플 모음의 상태 목록(사이트마다 `examples/sample-site/<사이트>/capture.json`. 첫 쪽 `examples/sample-site/index.html`은 문서 사이트로 넘기기만 해서 목록이 없다)을 밝음·어두움 × 1200·700·390px로 찍는다. 폭은 `--widths`로 바꾼다. 동시에 찍는 쪽 수는 기본이 코어 수에서 넷을 뺀 값(2~8)이고 `--jobs N`으로 바꾼다. 12코어에서 156장으로 잰 값은 4개 106초, 8개 56~57초, 12개 45~339초, 16개 72초다. 8을 넘기면 빨라지지 않고, 남는 CPU가 0%까지 떨어져 같은 컴퓨터의 다른 작업이 느려졌다. 고정 2초 기다림과 찍기 줄 세우기를 걷어낸 뒤(2026-12-08) 인자 없는 전체 1,704장은 8개 동시 623초(실패 0)였다. 그 전 전체 기록은 설치된 Chrome으로 1,668장 2,483초다. 같은 부품 30개·샘플 30쪽 360장을 4개 동시로 견주면 348초가 209~233초로 줄었다. 700px는 사이드바가 서랍으로 접히고 쪽 여백이 16으로 모이지만 640px 미만 규칙(44px 조작 요소, 화면 끝까지 붙는 표·목록)은 아직 걸리지 않는 폭이다. 원본의 스타일·스크립트·CDN·본문 속성을 보존한 임시 페이지에 `tokens.css`, `components/bundle.css`, `components/bundle.js`를 넣는다. 이 파일들은 미리 빌드돼 있어야 한다. 원본은 수정하지 않고 임시 페이지는 실행 뒤 지운다. 공용 빌드 파일 세 개는 실행 시작 때 복사해 고정하고 SHA-256을 `report.resources`에 남긴다. 다른 작업자의 재빌드가 한 회차의 중간부터 섞이지 않게 하기 위해서다.
 
@@ -52,6 +52,10 @@ node tools/capture/test.mjs
 node tools/capture/test-audit-marks.mjs # filled-icon·link-color·program-focus-ring·float-anchor·foot-cover 와 390px 수렴의 큰 글자(좁은 폭 display 31px 초과) 양성·음성
 node tools/capture/test-cli.mjs        # 고정 저장소: 실패 종료·비교·layout strict·샘플 쪽 관문 실패와 --page-advisory
 node tools/capture/test-lifecycle.mjs
+node tools/capture/test-field-error-place.mjs  # 폼 검사 오류 칸 자리: 칸 묶음 표지·0.1 칸 묶음(.cherrie-field)·나중에 넣은 묶음은 도움말 아래, 둘 다 없으면 칸 바로 뒤
+node tools/capture/test-get-api.mjs            # Cherrie.get: 부품이 둘인 뿌리의 합친 API·이름으로 고르기, 문서를 읽는 중에 붙인 탭의 뿌리 밖 패널
+node tools/capture/test-part-bundles.mjs       # 부품별 묶음: 부품마다 자기 묶음만으로 쪽 오류·빠진 아이콘·붙지 못한 부품이 없는지
+node tools/capture/test-app-shell-opener.mjs   # AppShell openDetail(칸 id, opener): 요소(id 없으면 임시 id)·id 글자·opener 없음, Esc·닫기 단추로 닫으면 그리로 초점
 node tools/capture/test-datatable-rows.mjs
 node tools/capture/test-density-css.mjs
 node tools/capture/test-button-text.mjs

@@ -96,12 +96,13 @@ try {
 
   // 짧은 열 폭 잠금은 글꼴을 받는 동안의 대체 글꼴 폭을 붙잡지 않는다. 글꼴이 다 오면 잠금을 풀고 다시 잰다.
   // document.fonts 의 status·ready 를 바꿔 「받는 중」을 흉내 내고, 그동안은 글자 간격으로 마감 열을 넓혀 둔다
+  // 다 받았다는 신호는 loadingdone 사건이다(그리기 스크립트는 status 를 보지 않고 loadingdone 마다 다시 재게 한다)
   const lock = await browser.newPage({ viewport: { width: 1200, height: 800 } });
   lock.on('pageerror', e => errors.push(e.message));
   const fakeFonts = `<script>(() => { let done; const ready = new Promise(r => { done = r; }); let status = 'loading';
     Object.defineProperty(document.fonts, 'status', { get: () => status, configurable: true });
     Object.defineProperty(document.fonts, 'ready', { get: () => ready, configurable: true });
-    window.__fontsLoaded = () => { status = 'loaded'; done(document.fonts); }; })();</script>`;
+    window.__fontsLoaded = () => { status = 'loaded'; done(document.fonts); document.fonts.dispatchEvent(new Event('loadingdone')); }; })();</script>`;
   const lockRows = Array.from({ length: 3 }, (_, i) => `<tr data-key="l${i}"><td data-col="title">이슈 제목 ${i}</td><td data-col="due">12-0${i + 1}(토)</td></tr>`).join('');
   await lock.setContent(`<!doctype html><html><head><style>${tokens}
 ${css} .fallback [data-col="due"] { letter-spacing: 4px; }</style>${fakeFonts}<script>${bundle.replace(/<\/script/gi, '<\\/script')}</script></head><body>

@@ -17,3 +17,6 @@
     foot.outerHTML = '<footer class="app-foot"><div class="cherrie-container"><p class="cherrie-text cherrie-text--sm cherrie-text--subtle">자리는 Cherrie 샘플을 위해 지어낸 예약 서비스입니다. 공방·진행자·예약은 모두 예시 데이터이고, 결제는 일어나지 않습니다.</p></div></footer>';
   }
 })();
+
+/* 알림 영역. 쪽마다 하나만 둔다(Cherrie.get("toast-region").show). */
+document.body.insertAdjacentHTML("beforeend", '<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>');

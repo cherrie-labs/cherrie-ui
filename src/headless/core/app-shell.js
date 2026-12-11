@@ -6,7 +6,8 @@
      서랍 쌓임 기록(공유 저장소 "cherrie:drawer-stack")의 맨 위 단을 닫는다. 모달 서랍 안을 눌렀으니 그 서랍이 맨 위다.
    - 오른쪽 상세 칸: 단추 data-cherrie-toggle="칸 id" 로 열고 닫는다(단추의 aria-expanded + data-expanded, 칸의 hidden).
      칸 안 [data-cherrie-close] 와 칸 안 Esc 로 닫는다. 모달이 아니다: 열면 칸의 제목으로 초점이 가고, 닫으면 연 단추로,
-     API 로 열었으면 openDetail 의 opener(요소 id), 그것도 없으면 열 때 초점이 있던 요소로 돌아간다.
+     API 로 열었으면 openDetail 의 opener(요소 id 나 요소), 그것도 없으면 열 때 초점이 있던 요소로 돌아간다.
+     opener 로 요소를 받으면 상태에는 그 id 만 둔다(상태는 직렬화되는 값이다). id 가 없는 요소에는 임시 id 를 달아 준다(backId).
      여는 움직임은 칸의 data-entering(움직임이 끝나면 지운다). 열고 닫을 때 cherrie-app-shell:detail-open·detail-close 를 낸다. */
 
 import { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
@@ -22,10 +23,26 @@ import { createStack } from "./stack.js";
  * @typedef {{ toggles: Array<{ key: string, target: string }>, details: Detail[] }} ShellState
  */
 
+/** 닫을 때 초점을 돌려줄 요소를 받는 꼴: id 글자나, id 를 가진 것(요소) @typedef {string | { id: string } | null | undefined} Opener */
+
+let backSeq = 0;
+/**
+ * openDetail 의 opener 를 돌아갈 요소 id 로. 글자면 그대로, 요소(id 칸이 있는 것)면 그 id 다.
+ * id 가 빈 요소에는 임시 id(cherrie-back-<n>)를 달아 준다. 행(tr·li)은 대개 id 가 없다. 코어는 요소를 찾지 않고 id 칸 하나만 쓴다
+ * @param {Opener} opener
+ * @returns {string | null}
+ */
+function backId(opener) {
+  if (typeof opener === "string") return opener || null;
+  if (!opener || typeof opener !== "object" || typeof opener.id !== "string") return null;
+  if (!opener.id) opener.id = `cherrie-back-${++backSeq}`;
+  return opener.id;
+}
+
 /**
  * 명령형 API
  * @typedef {{
- *   openDetail: (id: string, opener?: string) => void,
+ *   openDetail: (id: string, opener?: string | { id: string } | null) => void,
  *   closeDetail: (id: string) => void,
  *   toggleDetail: (id: string) => void,
  * }} AppShellApi
@@ -178,11 +195,11 @@ function createAppShell(init) {
     /** @param {(e: import("./contract").MachineEvent) => void} send */
     api: send => /** @satisfies {AppShellApi} */ ({
       /**
-       * 상세 칸 열기. opener 는 닫을 때 초점을 돌려줄 요소의 id(행을 눌러 연 경우). 없으면 열 때 초점이 있던 요소로 돌아간다
+       * 상세 칸 열기. opener 는 닫을 때 초점을 돌려줄 요소(행을 눌러 연 경우)나 그 id. 없으면 열 때 초점이 있던 요소로 돌아간다
        * @param {string} id
-       * @param {string} [opener]
+       * @param {Opener} [opener]
        */
-      openDetail: (id, opener) => send(opener ? { type: "open", id, opener } : { type: "open", id }),
+      openDetail: (id, opener) => { const back = backId(opener); send(back ? { type: "open", id, opener: back } : { type: "open", id }); },
       /** @param {string} id */
       closeDetail: id => send({ type: "close", id }),
       /** @param {string} id */

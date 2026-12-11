@@ -8,7 +8,7 @@
    root 를 주면 그 요소 안만 찾고 지켜본다(요소를 직접 그리는 연결 층이 코어 VNode 안의 중첩 부품을 붙일 때. dom/nested.js). */
 
 import { findPart, readValue, watchedAttrs, finderAttrs, labelOf, finderKey, interactiveBetween } from "./find.js";
-import { applyBundle, mergeBundles, restore, reconcile, createElement } from "./apply.js";
+import { applyBundle, mergeBundles, restore, reconcile, clearChildren, createElement } from "./apply.js";
 import { createEffectRunner, inField, popoverInside } from "../dom/effects.js";
 import { eventFacts } from "../dom/facts.js";
 import { liveItems, readsAll } from "../dom/live.js";
@@ -31,6 +31,7 @@ import { listenRequests } from "../dom/request.js";
  *   machine: ReturnType<ComponentSpec["create"]>,
  *   els: Map<string, Element | Element[] | null>,
  *   generated: Map<string, Element>,
+ *   filled: Set<Element>,
  *   partByEl: WeakMap<Element, string>,
  *   lastItems: Map<string, string>,
  *   lastOptions: string,
@@ -344,7 +345,7 @@ export function start(specs, opts = {}) {
         });
         // 이 부품(inst)의 몫으로 적는다. 같은 요소를 맡은 다른 부품의 몫은 그대로 남는다
         perEl.forEach((list, el) => applyBundle(el, mergeBundles(list), info, inst));
-        fills.forEach(([el, kids]) => reconcile(el, kids, ctx));
+        fills.forEach(([el, kids]) => { inst.filled.add(el); reconcile(el, kids, ctx); });
         const fx = inst.deferred.concat(inst.machine.takeEffects());
         inst.deferred = [];
         if (nested) {
@@ -445,7 +446,7 @@ export function start(specs, opts = {}) {
     if (there && there.has(spec.name)) return /** @type {Instance} */ (there.get(spec.name));
     /** @type {Instance} */
     const inst = /** @type {any} */ ({
-      spec, root, els: new Map(), generated: new Map(), partByEl: new WeakMap(),
+      spec, root, els: new Map(), generated: new Map(), filled: new Set(), partByEl: new WeakMap(),
       lastItems: new Map(), lastOptions: "", flushing: false, effecting: false, again: false, deferred: []
     });
     if (!there) { there = new Map(); mounted.set(root, there); }
@@ -501,6 +502,8 @@ export function start(specs, opts = {}) {
       el.remove();
     });
     if (inst.each) inst.each.forEach((/** @type {Map<string, Element>} */ made) => made.forEach(el => el.remove()));
+    // 코어가 그린 자식(children)도 뺀다. 다시 붙으면 처음 값으로 새로 그린다
+    inst.filled.forEach(el => clearChildren(el));
     // 이 부품의 몫만 뗀다. 같은 요소를 맡은 다른 부품의 속성·처리기는 남는다
     inst.els.forEach(v => (Array.isArray(v) ? v : v ? [v] : []).forEach(el => restore(el, inst)));
     const there = mounted.get(inst.root);
@@ -562,6 +565,8 @@ export function start(specs, opts = {}) {
   };
 
   let started = false;
+  /** 시작 전에 get 으로 먼저 붙인 뿌리가 있다 */
+  let early = false;
   const observer = new MutationObserver(records => {
     // 나중에 data-cherrie 가 적힌 요소에도 부품을 붙인다. 연결 층이 만든 요소(FilterBar 가 만든 시트)도 그 속성은 연결 층이 적은 뒤에야
     // 생기므로, 만든 요소 안의 바뀜을 거르기 전에 이것부터 본다. 계약 변경(0.2 7단계 FilterBar, #104 병합)
@@ -583,6 +588,9 @@ export function start(specs, opts = {}) {
     // 폼 reset 은 속성이 아니라 값(selected·checked·value)을 되돌려 문서 감시에 걸리지 않는다. 되돌린 뒤(다음 틱) 그 폼 안의 부품을 다시 읽는다
     doc.addEventListener("reset", onReset, true);
     scan(opts.root || doc);
+    // 시작 전에 붙인 뿌리는 그때 아직 읽히지 않은 문서 뒤쪽의 부위(id 로 가리키는 요소 등)를 다시 찾는다
+    if (early) mounted.forEach(there => there.forEach(inst => refresh(inst)));
+    early = false;
   }
   /** 되돌린 뒤 다시 읽을 차례(멈추면 지운다) */
   const resetTimers = new Set();
@@ -602,18 +610,45 @@ export function start(specs, opts = {}) {
   if (doc.readyState === "loading" && !opts.root) doc.addEventListener("DOMContentLoaded", begin);
   else begin();
 
-  const instanceOf = (/** @type {string | Element} */ idOrEl) => {
+  /** 그 뿌리에 붙은 부품들(붙은 차례). name 을 주면 그 부품 하나만 */
+  const instancesOf = (/** @type {string | Element} */ idOrEl, /** @type {string} */ name = "") => {
     const el = typeof idOrEl === "string" ? doc.getElementById(idOrEl) : idOrEl;
     const there = el && mounted.get(el);
-    return there ? there.values().next().value : null;
+    if (!there) return [];
+    if (name) { const one = there.get(name); return one ? [one] : []; }
+    return [...there.values()];
+  };
+  /**
+   * 아직 붙지 않은 뿌리를 그 자리에서 붙인다. 문서 감시는 한 박자 늦게 돌고(방금 넣은 마크업), 문서를 읽는 중에는 아직 시작 전이다
+   * (그 요소 뒤의 스크립트가 바로 API 를 부를 때). 시작 전에 붙인 것은 begin 이 문서를 다 읽은 뒤 다시 찾는다
+   * @param {string | Element} idOrEl
+   */
+  const attach = idOrEl => {
+    const el = typeof idOrEl === "string" ? doc.getElementById(idOrEl) : idOrEl;
+    if (!el || mounted.has(el) || !el.isConnected || !el.hasAttribute("data-cherrie")) return;
+    if (opts.root && !opts.root.contains(el)) return;
+    (el.getAttribute("data-cherrie") || "").split(/\s+/).forEach(n => {
+      const spec = byName.get(n);
+      if (spec) mount(el, spec);
+    });
+    if (!started && mounted.has(el)) early = true;
   };
 
   return {
-    /** 붙은 부품의 명령형 API(open, close, setOptions…). 없으면 null */
-    /** @param {string | Element} idOrEl */
-    get(idOrEl) {
-      const inst = instanceOf(idOrEl);
-      return inst ? /** @type {import("./types.js").ComponentApi} */ (inst.machine.api) : null;
+    /**
+     * 부품의 명령형 API(open, close, setOptions…). 아직 붙지 않은 뿌리(data-cherrie)면 그 자리에서 붙인다. 뿌리가 아니거나 문서 밖이면 null.
+     * 한 뿌리에 부품이 여럿(data-cherrie="field-validate form-layout")이면 그 API 들을 합쳐 준다. 같은 이름의 메서드는 먼저 붙은 부품 것이다.
+     * name(명세 이름)을 주면 그 부품의 API 만 준다. 그 이름의 부품이 그 뿌리에 없으면 null
+     * @param {string | Element} idOrEl
+     * @param {string} [name]
+     */
+    get(idOrEl, name) {
+      attach(idOrEl);
+      const list = instancesOf(idOrEl, name);
+      if (!list.length) return null;
+      if (list.length === 1) return /** @type {import("./types.js").ComponentApi} */ (list[0].machine.api);
+      // 뒤에서부터 덮어 먼저 붙은 부품의 메서드가 남게 한다
+      return /** @type {import("./types.js").ComponentApi} */ (Object.assign({}, ...list.map(inst => inst.machine.api).reverse()));
     },
     /**
      * 그 뿌리(또는 그 안의 원본 요소)의 부품이 문서를 다시 읽는다. 속성이 아니라 속성값(option.selected = true)을 바꾸고
@@ -626,9 +661,9 @@ export function start(specs, opts = {}) {
       mounted.forEach(there => there.forEach(inst => { if (inst.root === el || inst.root.contains(el)) reread(inst); }));
     },
     /** 시험용: 붙은 기계 */
-    /** @param {string | Element} idOrEl */
-    machine(idOrEl) {
-      const inst = instanceOf(idOrEl);
+    /** @param {string | Element} idOrEl @param {string} [name] 부품이 여럿인 뿌리에서 고를 명세 이름(없으면 먼저 붙은 것) */
+    machine(idOrEl, name) {
+      const inst = instancesOf(idOrEl, name)[0];
       return inst ? inst.machine : null;
     },
     stop() {

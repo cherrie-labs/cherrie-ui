@@ -21,7 +21,7 @@
     </span>
     <span class="cherrie-stepper__body">
       <span class="cherrie-stepper__title">계정 만들기
-        <span class="cherrie-sr-only cherrie-stepper__status"> (완료)</span></span>
+        <span class="cherrie-sr-only cherrie-stepper__status" data-cherrie-part="status"> (완료)</span></span>
       <span class="cherrie-stepper__desc">이메일과 비밀번호</span>
     </span>
   </li>
@@ -36,7 +36,7 @@
 
 ## 행동
 
-- `Cherrie.stepper.set(el, index)`: `index`(0부터) 앞 단계를 끝남, 그 단계를 현재, 뒤를 예정으로 바꾼다. 단계 수와 같은 값을 주면 모두 끝난다. 바뀌면 `cherrie-stepper:change` 이벤트가 오른다. `get(el)`은 현재 번호를 돌려준다.
+- `Cherrie.get(뿌리).set(index)`: `index`(0부터) 앞 단계를 끝남, 그 단계를 현재, 뒤를 예정으로 바꾼다. 단계 수와 같은 값을 주면 모두 끝난다. 바뀌면 `cherrie-stepper:change` 이벤트가 오른다. `Cherrie.get(뿌리).get()`은 현재 번호를 돌려준다.
 - 처음 상태는 마크업의 `aria-current="step"` 위치(없으면 루트의 `data-step="<번호>"`)에서 읽는다.
 - 단계 원은 누르는 요소가 아니다. 이동 단추는 소비자가 만든다.
 

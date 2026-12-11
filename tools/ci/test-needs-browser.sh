@@ -22,7 +22,7 @@ t true tools/react/test-react.mjs
 t true tools/capture/test-x.mjs
 t true tools/ci/ensure-browser.sh
 t true examples/sample-site/system/agents/components/Button.md
-t true dist/armatura.css
+t true dist/cherrie.css
 t true .github/workflows/check.yml
 t true install.sh
 t true llms.txt

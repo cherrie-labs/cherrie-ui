@@ -14,12 +14,12 @@
 <button class="cherrie-btn" data-cherrie-open="dr1">설정 열기</button>
 
 <dialog class="cherrie-overlay cherrie-overlay--drawer" id="dr1" data-cherrie="drawer" aria-labelledby="dr1-t">
-  <section class="cherrie-drawer">
+  <section class="cherrie-drawer" data-cherrie-part="panel">
     <div class="cherrie-drawer__head">
       <h2 class="cherrie-drawer__title" id="dr1-t">프로젝트 설정</h2>
       <button class="cherrie-drawer__close" data-cherrie-close aria-label="닫기"><svg …/></button>
     </div>
-    <div class="cherrie-drawer__body">…</div>
+    <div class="cherrie-drawer__body" data-cherrie-part="body">…</div>
     <div class="cherrie-drawer__foot">…</div>
   </section>
 </dialog>
@@ -39,7 +39,7 @@
 - 열자마자 입력을 받아야 하는 서랍(편집 폼)은 첫 입력 칸에 `data-autofocus`를 단다.
 - 열린 동안 뒤 화면 스크롤이 막힌다(CSS `html:has(dialog:modal)`).
 - 서랍 위에 서랍은 최대 3단이다. 아래 단은 흐려지고 브라우저가 비활성으로 두며, 위 단이 닫히면 돌아온다.
-- 명령형: `Cherrie.drawer.open(id)`, `Cherrie.drawer.close(id)`.
+- 명령형: `Cherrie.get(id).open()`, `Cherrie.get(id).close()`.
 - 손가락 화면(`pointer: coarse`)과 640px 미만 폭에서 닫기 단추(`cherrie-drawer__close`)는 보이는 크기(`control-sm`)를 그대로 두고 `::after`로 누름 범위만 44 × 44px 로 넓힌다(`Button` 아이콘 단추와 같은 방법).
 
 ## 움직임
@@ -59,9 +59,9 @@
 - 둘째 단부터 머리 왼쪽에 「← 아래 단 제목」(`cherrie-drawer__back`)이 저절로 생긴다. 누르거나 Esc를 누르면 맨 위 단만 닫히고, 포커스는 그 단을 연 요소로 돌아간다.
 
 ```html
-<section class="cherrie-drawer" role="dialog" aria-label="프로젝트 설정" style="--_w: 280px">
+<section class="cherrie-drawer" data-cherrie-part="panel" role="dialog" aria-label="프로젝트 설정" style="--_w: 280px">
   <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">프로젝트 설정</h2></div>
-  <div class="cherrie-drawer__body">이름과 공개 범위를 고칩니다.</div>
+  <div class="cherrie-drawer__body" data-cherrie-part="body">이름과 공개 범위를 고칩니다.</div>
   <div class="cherrie-drawer__foot"><button type="button" class="cherrie-btn cherrie-btn--secondary">취소</button><button type="button" class="cherrie-btn cherrie-btn--primary">저장</button></div>
 </section>
 ```
@@ -74,9 +74,9 @@
 - 서랍 위에 `Dialog`를 겹치지 않는다.
 
 ```html
-<section class="cherrie-drawer" role="dialog" aria-label="보관할까요?" style="--_w: 280px">
+<section class="cherrie-drawer" data-cherrie-part="panel" role="dialog" aria-label="보관할까요?" style="--_w: 280px">
   <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">보관할까요?</h2></div>
-  <div class="cherrie-drawer__body">보관하면 목록에서 숨겨집니다.</div>
+  <div class="cherrie-drawer__body" data-cherrie-part="body">보관하면 목록에서 숨겨집니다.</div>
   <div class="cherrie-drawer__foot"><button type="button" class="cherrie-btn cherrie-btn--primary">이 항목 보관</button></div>
 </section>
 ```

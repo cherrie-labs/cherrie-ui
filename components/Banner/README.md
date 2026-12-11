@@ -31,7 +31,7 @@
 
 - 닫기 단추(`data-cherrie-close`)를 누르면 `cherrie-banner:dismiss` 이벤트(`detail.banner`)가 오르고, 막히지 않으면 닫힘 움직임 뒤 `hidden`이 된다. 이벤트를 `preventDefault()`하면 닫히지 않는다.
 - **닫았다는 기억은 저장하지 않는다.** `localStorage`도 쓰지 않는다. 다시 안 보이게 할지는 제품이 이벤트를 받아 정한다.
-- 명령형: `Cherrie.banner.dismiss(el)` · `Cherrie.banner.show(el)`.
+- 명령형: `Cherrie.get(배너).dismiss()` · `Cherrie.get(배너).show()`.
 
 ## 움직임
 

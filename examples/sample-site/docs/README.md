@@ -31,7 +31,7 @@ Cherrie 컴포넌트로 짠 개발 문서 사이트 네 쪽이다. 문서 사이
 | `assets/data/site.js` | 손으로 정한 값: 문서 트리, 쪽 순서, 버전 네 개(3.2 최신 ~ 2.4 지원 종료), 검색 항목 18개 |
 | `assets/data/generate.js` | 변경 기록. 버전·날짜·변경 문장은 손으로 적고, 기여한 사람 이름과 PR 번호만 faker(씨앗값 `20261204`)로 흩뿌린다. 기준 시각은 2026-12-04 14:00 KST. 350ms 늦게 응답하고 `error` 시나리오는 실패한다 |
 | `assets/shell.js` | 위 막대, 문서 트리(TreeList), 서랍, 검색 팔레트, 경로를 채운다. 트리에서 항목을 고르면(`cherrie-tree-list:select`) 그 쪽이나 절로 간다 |
-| `assets/app.js` | 불러오기·오류·다시 시도, 버전 고르기와 옛 버전 띠, 검색 팔레트 항목과 이동, 쪽 머리를 쪽 틀 첫 자리로 옮기고 경로 넣기, 이 쪽의 목차(`Cherrie.toc.fromHeadings`), 이전·다음 쪽 |
+| `assets/app.js` | 불러오기·오류·다시 시도, 버전 고르기와 옛 버전 띠, 검색 팔레트 항목과 이동, 쪽 머리를 쪽 틀 첫 자리로 옮기고 경로 넣기, 이 쪽의 목차(`Cherrie.get(목차).fromHeadings`), 이전·다음 쪽 |
 | `../shared/lib/faker-ko-10.6.0.min.js` | faker 10.6.0 한국어판(전역 `SampleFaker`) |
 | `../shared/images.js` | 있으면 `SampleImages.people` 사진을 변경 기록의 아바타에 쓴다. 없으면 성 한 글자로 보인다 |
 

@@ -391,6 +391,193 @@ class PreservedStandardNames(unittest.TestCase):
         self.assertEqual(changed, [])
 
 
+REAL = migrate.load_rules()
+CALL_NOTES = ("스크립트 호출(rules.json call 참고): ", "사건 이름(rules.json call.eventNotify 참고): ")
+
+
+def real(text):
+    """실제 규칙으로 바꾼다: (새 글, 개수, 스크립트 호출·사건 이름 알림 {글: 횟수})"""
+    new, counts, _, notes = migrate.convert(text, REAL)
+    calls = {}
+    for kind, c in notes.items():
+        if kind.startswith(CALL_NOTES):
+            for what, n in c.items():
+                calls[what] = calls.get(what, 0) + n
+    return new, counts, calls
+
+
+class ScriptCalls(unittest.TestCase):
+    """rules.json call: 부품별 전역 호출을 Cherrie.get(뿌리)?.<메서드>(…)로 옮긴다"""
+
+    def test_converts_after_global_rename(self):
+        new, counts, notes = real('Armatura.dialog.open("dlg"); Cherrie.stepper.set(el, 2);')
+        self.assertEqual(new, 'Cherrie.get("dlg")?.open(); Cherrie.get(el)?.set(2);')
+        self.assertEqual(counts["call"], 2)
+        self.assertEqual(notes, {})
+
+    def test_first_argument_is_cut_at_top_level_comma(self):
+        cases = {
+            'Cherrie.dialog.open(document.getElementById("a"), { x: [1, 2] })':
+                'Cherrie.get(document.getElementById("a"))?.open({ x: [1, 2] })',
+            "Cherrie.pagination.set(`p-${f(\")\", [1, 2])}`, ',', 3)":
+                "Cherrie.get(`p-${f(\")\", [1, 2])}`)?.set(',', 3)",
+            "Cherrie.toc.build( nav ,\n  [{ id: 'a', label: \"(\" }]\n)":
+                "Cherrie.get(nav)?.build([{ id: 'a', label: \"(\" }]\n)",
+            "Cherrie.bottomSheet.snap(sheets[i], 'full')": "Cherrie.get(sheets[i])?.snap('full')",
+            # 인자 안의 옛 호출도 바꾼다
+            "Cherrie.dialog.open(Cherrie.stepper.get(s) ? a : b)": "Cherrie.get(Cherrie.get(s)?.get() ? a : b)?.open()",
+            "Cherrie.chat.scrollToEnd(list, false)": "Cherrie.get(list)?.scrollToEnd(false)",
+        }
+        for old, want in cases.items():
+            self.assertEqual(real(old)[0], want, old)
+
+    def test_renamed_method(self):
+        rules = migrate.Rules({**SMALL, "call": {"convert": {"calendar": {"mark": "setMarks"}}}})
+        new, counts, _, _ = migrate.convert("Armatura.calendar.mark(cal, { '2026-12-05': 3 }, opts)", rules)
+        self.assertEqual(new, "Cherrie.get(cal)?.setMarks({ '2026-12-05': 3 }, opts)")
+        self.assertEqual(counts["call"], 1)
+
+    def test_unreadable_calls_are_notified(self):
+        for s in ["Cherrie.dialog.open()", "Cherrie.dialog.open(...args)", "Cherrie.dialog.open(a, (b)",
+                  "Cherrie.dialog.open('a)", "btn.onclick = Cherrie.dialog.close;"]:
+            new, counts, notes = real(s)
+            self.assertEqual(new, s, s)
+            self.assertNotIn("call", counts, s)
+            self.assertTrue(any(w.startswith("Cherrie.dialog.") for w in notes), (s, notes))
+
+    def test_changed_meaning_is_notified(self):
+        cases = {
+            "Cherrie.accordion.toggle(details, true)": "Cherrie.accordion.toggle",
+            "Cherrie.sidebar.select(item)": "Cherrie.sidebar.select",
+            "Cherrie.toc.fromHeadings(nav, main)": "Cherrie.toc.fromHeadings",
+            "Cherrie.contextMenu.open(area, 10, 20, row)": "Cherrie.contextMenu.open",
+            "Cherrie.appShell.setDetail(panel, true, btn)": "Cherrie.appShell.setDetail",
+            "Cherrie.treeList.expand(item, false)": "Cherrie.treeList.expand",
+            "Cherrie.select.open(sel, { focus: false })": "Cherrie.select.open",
+            "Cherrie.upload.progress(row, 0.5)": "Cherrie.upload.progress",
+            "Cherrie.copy.write(text)": "Cherrie.copy.write",
+            "Cherrie.metadataList.copy(btn)": "Cherrie.metadataList.copy",
+            "const U = Cherrie.dateUtil;": "Cherrie.dateUtil",
+            "Cherrie.calendar.mount(el, {})": "Cherrie.calendar.mount",
+            "Cherrie.numberInput.getValue(input)": "Cherrie.numberInput.getValue",
+            "Cherrie.modal.open(dlg)": "Cherrie.modal.open",
+            "Cherrie.nowFor(el)": "Cherrie.nowFor",
+            "const t = Cherrie.toast.show({ text: 'a' })": "Cherrie.toast.show",
+            "const D = Cherrie.dialog;": "Cherrie.dialog",
+            'el.addEventListener("ui-dialog-open", f)': "cherrie-dialog-open",
+            "on('cherrie-dialog-close', f)": "cherrie-dialog-close",
+        }
+        for old, what in cases.items():
+            new, counts, notes = real(old)
+            self.assertNotIn("call", counts, old)
+            self.assertIn(what, notes, (old, notes))
+
+    def test_toast_statement_only(self):
+        self.assertEqual(real("Cherrie.toast.show({ text: '저장했습니다' });")[0], "Cherrie.toast({ text: '저장했습니다' });")
+        self.assertEqual(real("if (ok) {\n  Cherrie.toast.show(opts)\n}\n")[0], "if (ok) {\n  Cherrie.toast(opts)\n}\n")
+        self.assertEqual(real("if (ok) { Cherrie.toast.show(opts) }")[0], "if (ok) { Cherrie.toast(opts) }")
+        for s in ["const t = Cherrie.toast.show(opts);", "return Cherrie.toast.show(opts);", "f(Cherrie.toast.show(opts))",
+                  "Cherrie.toast.show(opts).close();", "x => Cherrie.toast.show(opts)", "Cherrie.toast.show(opts)\n  .close()"]:
+            self.assertEqual(real(s)[0], s, s)
+
+    def test_running_twice_changes_nothing(self):
+        old = ('Armatura.dialog.open(document.getElementById("a"), { x: [1, 2] });\nArmatura.toast.show(o);\n'
+               "Cherrie.accordion.toggle(d); Cherrie.dialog.open(Cherrie.pagination.get(p));")
+        once = real(old)[0]
+        new, counts, _ = real(once)
+        self.assertEqual(new, once)
+        self.assertNotIn("call", counts)
+
+    def test_remaining_globals_untouched(self):
+        s = ('Cherrie.icon("x"); Cherrie.format.number(1); Cherrie.byId("a"); Cherrie.config({ now }); Cherrie.now();'
+             " Cherrie.motion.reduced(); Cherrie.onRemove(el, f); Cherrie.register('a', f); Cherrie.init(el);"
+             " Cherrie.datatable.setRows(t, html); Cherrie.chat.append(list, m); Cherrie.chart.render(el, d);"
+             " Cherrie.markdown.render(s); Cherrie.mermaid.render(el); Cherrie.codeBlock.highlight(el); Cherrie.diagram.render(el);"
+             " Cherrie.example.mount(el); Cherrie.get('a')?.open(); Cherrie.sync(sel); Cherrie.machine(el); Cherrie.stop();"
+             " Cherrie.toast({ text: 'a' }); Cherrie.dialogs.open(x); MyCherrie.dialog.open(x);")
+        new, counts, notes = real(s)
+        self.assertEqual(new, s)
+        self.assertNotIn("call", counts)
+        self.assertEqual(notes, {})
+
+
+# 검토에서 나온 꼴(주석·정규식·문자열 안 호출·구조 분해·대상 없을 때 반환). JS 시험(cli/test/migrate.test.mjs)과 같은 사례다
+SAFE_CONVERT = {
+    "Cherrie.dialog.open(a /* ) */)": "Cherrie.get(a /* ) */)?.open()",
+    "Cherrie.dialog.open(a // x, y\n, c)": "Cherrie.get(a // x, y\n)?.open(c)",
+    "Cherrie.dialog.open(a, b /* , */)": "Cherrie.get(a)?.open(b /* , */)",
+    "Cherrie.dialog.open(a / 2, b)": "Cherrie.get(a / 2)?.open(b)",
+    "<button onclick=\"Armatura.dialog.open('d')\">": "<button onclick=\"Cherrie.get('d')?.open()\">",
+    "/*\n * x\n */ Cherrie.dialog.open(y)": "/*\n * x\n */ Cherrie.get(y)?.open()",
+    "f(\"a\"); Cherrie.dialog.open(`${a}`)": "f(\"a\"); Cherrie.get(`${a}`)?.open()",
+}
+LEFT_WITH_NOTE = [
+    "Cherrie.dialog.open(/\\)/.test(s) ? a : b)",
+    "Cherrie.dialog.open(a, /x/)",
+    "Cherrie.dialog.open(a /* )",
+    "x = \"Cherrie.dialog.open(x)\"",
+    "x = 'Cherrie.dialog.open(x)'",
+    "`Cherrie.dialog.open(x)`",
+    "// Cherrie.dialog.open(x)",
+    "/* Cherrie.dialog.open(x) */",
+    "/**\n * Cherrie.dialog.open(x)\n */",
+]
+SHAPES = {
+    "const { dialog } = Cherrie;": ("const { dialog } = Cherrie;", "{ dialog } = Cherrie"),
+    "const {\n  dialog,\n  toast: T\n} = window.Armatura;": ("const {\n  dialog,\n  toast: T\n} = window.Cherrie;", "{ dialog, toast: T } = window.Cherrie"),
+    "Cherrie?.dialog.open(x)": ("Cherrie?.dialog.open(x)", "Cherrie?.dialog"),
+    "Cherrie['dialog'].open(x)": ("Cherrie['dialog'].open(x)", "Cherrie['dialog']"),
+    "Armatura['dialog'].open(x)": ("Armatura['dialog'].open(x)", "Armatura['dialog']"),
+    "Armatura?.[\"stepper\"].get(s)": ("Armatura?.[\"stepper\"].get(s)", "Armatura?.[\"stepper\"]"),
+}
+CHANGED_RESULT = {
+    "n = Armatura.stepper.get(s)": ("n = Cherrie.get(s)?.get()", "Cherrie.stepper.get"),
+    "p = Cherrie.pagination.get(el)": ("p = Cherrie.get(el)?.get()", "Cherrie.pagination.get"),
+    "t = Cherrie.timer.state(el)": ("t = Cherrie.get(el)?.state()", "Cherrie.timer.state"),
+    "on = Cherrie.toggleButton.isOn(b)": ("on = Cherrie.get(b)?.isOn()", "Cherrie.toggleButton.isOn"),
+}
+
+
+class ScriptCallShapes(unittest.TestCase):
+    """인자 안 주석·정규식, 문자열·주석 안 호출, 구조 분해·?.·[…], 대상이 없을 때 반환이 바뀌는 호출"""
+
+    def test_comments_inside_arguments_are_skipped(self):
+        for old, want in SAFE_CONVERT.items():
+            new, counts, notes = real(old)
+            self.assertEqual(new, want, old)
+            self.assertEqual(counts["call"], 1, old)
+            self.assertEqual(notes, {}, old)
+
+    def test_regex_and_literals_are_left_with_a_note(self):
+        for s in LEFT_WITH_NOTE:
+            new, counts, notes = real(s)
+            self.assertEqual(new, s, s)
+            self.assertNotIn("call", counts, s)
+            self.assertIn("Cherrie.dialog.open", notes, s)
+
+    def test_shapes_are_noted(self):
+        for old, (want, what) in SHAPES.items():
+            new, counts, notes = real(old)
+            self.assertEqual(new, want, old)
+            self.assertNotIn("call", counts, old)
+            self.assertIn(what, notes, (old, notes))
+        self.assertEqual(real("const { get, icon } = Cherrie;")[2], {})
+
+    def test_changed_result_is_converted_and_noted(self):
+        for old, (want, what) in CHANGED_RESULT.items():
+            new, counts, notes = real(old)
+            self.assertEqual(new, want, old)
+            self.assertEqual(counts["call"], 1, old)
+            self.assertIn(what, notes, old)
+
+    def test_twice_equals_once(self):
+        for s in [*SAFE_CONVERT, *LEFT_WITH_NOTE, *SHAPES, *CHANGED_RESULT]:
+            once = real(s)[0]
+            new, counts, _ = real(once)
+            self.assertEqual(new, once, s)
+            self.assertNotIn("call", counts, s)
+
+
 class BoundariesAndBytes(unittest.TestCase):
     def test_korean_particle_after_file_name_is_a_path(self):
         out, _, _, notes = migrate.convert("ui-alert.md에서 본다", migrate.Rules(SMALL))
@@ -432,6 +619,27 @@ class SkipAndLimit(unittest.TestCase):
             self.assertTrue(big.read_text(encoding="utf-8").startswith(".ui-btn{}"))
             for name in ("dist", "build", ".next", "coverage", "node_modules"):
                 self.assertEqual((Path(d) / name / "x.css").read_text(encoding="utf-8"), ".ui-btn{}", name)
+
+    def test_install_dirs_are_skipped_and_noted(self):
+        import contextlib
+        import io
+        with tempfile.TemporaryDirectory() as d:
+            for name in ("armatura", "cherrie", "web/armatura"):
+                (Path(d) / name).mkdir(parents=True)
+                (Path(d) / name / "x.css").write_text(".ui-btn{}", encoding="utf-8")
+            ok = Path(d) / "ok.css"
+            ok.write_text(".ui-btn{}", encoding="utf-8")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                self.assertEqual(migrate.main(["--rules", str(HERE / "rules.json"), d]), 0)
+            self.assertEqual(ok.read_text(encoding="utf-8"), ".cherrie-btn{}")
+            for name in ("armatura", "cherrie", "web/armatura"):
+                self.assertEqual((Path(d) / name / "x.css").read_text(encoding="utf-8"), ".ui-btn{}", name)
+            self.assertIn("설치 폴더라 건너뛴 폴더 3개", buf.getvalue())
+            # 그 폴더를 경로로 직접 주면 node_modules 처럼 안을 본다
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(migrate.main(["--rules", str(HERE / "rules.json"), str(Path(d) / "armatura")]), 0)
+            self.assertEqual((Path(d) / "armatura" / "x.css").read_text(encoding="utf-8"), ".cherrie-btn{}")
 
 
 class AtomicWrite(unittest.TestCase):

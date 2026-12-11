@@ -42,7 +42,7 @@
 
 ## 행동
 
-- `data-cherrie="row-list"`: `role="button"` 행을 누르거나 Enter·Space를 누르면 `cherrie-row-list:open`(`detail.key`·`detail.row`)이 난다. 상세 칸(`Cherrie.appShell.openDetail`)을 열 때 쓴다.
+- `data-cherrie="row-list"`: `role="button"` 행을 누르거나 Enter·Space를 누르면 `cherrie-row-list:open`(`detail.key`·`detail.row`)이 난다. 상세 칸(`Cherrie.get(앱 틀).openDetail(칸 id, 행)`)을 열 때 쓴다.
 - 행 안의 링크·단추는 행보다 먼저 받는다. PR 번호를 눌러도 행이 열리지 않는다.
 - 다른 화면으로 가는 행은 `a.cherrie-row-list__row`로 쓴다. 그때는 행 안에 링크를 두지 않는다.
 - 고른 행은 `aria-selected="true"`(`accent-soft` 바탕)다.

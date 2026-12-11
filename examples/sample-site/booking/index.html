@@ -37,8 +37,8 @@
           <div class="cherrie-field__help" id="f-area-help">비워 두면 모든 지역입니다.</div>
         </div>
         <div class="cherrie-field cherrie-date-range-input" data-cherrie="date-range-input" id="f-dates" data-name-start="from" data-name-end="to" data-presets="">
-          <span class="cherrie-field__label">날짜</span>
-          <div class="cherrie-field__help">오늘부터 4주 안에서 고릅니다. 하루만 고르면 그날만 찾습니다.</div>
+          <span class="cherrie-field__label" data-cherrie-part="label">날짜</span>
+          <div class="cherrie-field__help" data-cherrie-part="help">오늘부터 4주 안에서 고릅니다. 하루만 고르면 그날만 찾습니다.</div>
         </div>
         <div class="cherrie-field">
           <label class="cherrie-field__label" for="f-people">인원</label>
@@ -53,20 +53,20 @@
           <span class="cherrie-field__label" id="f-kind-label">종류</span>
           <!-- 종류(하나)와 분류(여럿)는 같은 거르기 줄이라 같은 부품·같은 크기(ToggleButton outline sm, 32px)로 둔다 -->
           <div class="cherrie-toggle-group" data-cherrie="toggle-group" data-mode="single" aria-labelledby="f-kind-label" id="f-kind">
-            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-value="all" aria-checked="true">전체</button>
-            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-value="class" aria-checked="false">원데이 수업</button>
-            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-value="studio" aria-checked="false">작업실 대여</button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-cherrie="toggle-button" data-value="all" aria-checked="true">전체</button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-cherrie="toggle-button" data-value="class" aria-checked="false">원데이 수업</button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-cherrie="toggle-button" data-value="studio" aria-checked="false">작업실 대여</button>
           </div>
         </div>
         <div class="cherrie-stack cherrie-stack--item cherrie-stack--start">
           <span class="cherrie-field__label" id="f-cat-label">분류 <span class="cherrie-field__opt">(여럿 고를 수 있음)</span></span>
           <div class="cherrie-toggle-group" data-cherrie="toggle-group" data-mode="multiple" aria-labelledby="f-cat-label" id="f-cat">
-            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-value="도예" aria-pressed="false">도예</button>
-            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-value="목공" aria-pressed="false">목공</button>
-            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-value="향·초" aria-pressed="false">향·초</button>
-            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-value="가죽" aria-pressed="false">가죽</button>
-            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-value="꽃" aria-pressed="false">꽃</button>
-            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-value="금속" aria-pressed="false">금속</button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-cherrie="toggle-button" data-value="도예" aria-pressed="false">도예</button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-cherrie="toggle-button" data-value="목공" aria-pressed="false">목공</button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-cherrie="toggle-button" data-value="향·초" aria-pressed="false">향·초</button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-cherrie="toggle-button" data-value="가죽" aria-pressed="false">가죽</button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-cherrie="toggle-button" data-value="꽃" aria-pressed="false">꽃</button>
+            <button type="button" class="cherrie-toggle-button cherrie-toggle-button--outline cherrie-toggle-button--sm" data-cherrie="toggle-button" data-value="금속" aria-pressed="false">금속</button>
           </div>
         </div>
       </div>

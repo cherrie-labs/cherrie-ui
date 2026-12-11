@@ -1,15 +1,8 @@
 // FileUpload — 입력 부품 묶음(0.2 7단계 input)의 시험 자료. 옛 행동 스크립트: src/js/upload.js
 // steps: 미리보기(옛)와 헤드리스 쪽에서 같은 걸음을 돌려 견주는 장면(tools/headless/scenarios.mjs 의 꼴)
-// edits: 헤드리스 쪽 미리보기 마크업에 더하는 것(tools/headless/serve.mjs MARKUP_EDITS 의 꼴)
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
 import { upload } from '../../../src/headless/core/upload.js';
-
-export const script = 'upload.js';
-export const edits = [
-  // 예시 스크립트의 옛 전역 API
-  { part: null, from: /Cherrie\.upload\.progress\(row, f\)/g, to: 'CherrieHeadless.get("pv-up").progress(row, f)' }
-];
 
 const MB = 1024 * 1024;
 /** 두 쪽에서 같은 진행이 나오게 데모의 가짜 진행을 고정한다: 난수는 0.5, 진행 타이머는 기다리지 않고 바로 세 번 돈다 */

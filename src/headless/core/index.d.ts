@@ -1,5 +1,5 @@
 /*
- * cherrie/headless 의 공개 타입. 구현은 같은 폴더의 index.js 다.
+ * @cherrie-labs/ui/headless 의 공개 타입. 구현은 같은 폴더의 index.js 다.
  * 계약 타입은 contract.d.ts 하나에 있고 여기서는 다시 내보내기만 한다.
  * 내보낸 이름·인자 수·반환이 index.js 와 맞는지는 tools/types/check-dts.mjs 가 구현에서 뽑은 선언과 기계로 대조한다.
  * index.js 에 내보내기를 더하면 여기에도 한 줄을 더한다.

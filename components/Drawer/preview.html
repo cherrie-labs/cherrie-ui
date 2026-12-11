@@ -35,9 +35,9 @@ body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg
   <div class="pv-cap">정적 모양 — 오른쪽 서랍</div>
   <div class="pv-stage">
     <div class="cherrie-overlay cherrie-overlay--drawer">
-      <section class="cherrie-drawer" style="--_w: 320px" role="dialog" aria-labelledby="dr-s-t">
+      <section class="cherrie-drawer" data-cherrie-part="panel" style="--_w: 320px" role="dialog" aria-labelledby="dr-s-t">
         <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title" id="dr-s-t">프로젝트 설정</h2><button type="button" class="cherrie-drawer__close" aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
-        <div class="cherrie-drawer__body">이름, 공개 범위, 알림 같은 설정을 한곳에서 고칩니다.</div>
+        <div class="cherrie-drawer__body" data-cherrie-part="body">이름, 공개 범위, 알림 같은 설정을 한곳에서 고칩니다.</div>
         <div class="cherrie-drawer__foot"><button type="button" class="cherrie-btn cherrie-btn--secondary">취소</button><button type="button" class="cherrie-btn cherrie-btn--primary">저장</button></div>
       </section>
     </div>
@@ -46,9 +46,9 @@ body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg
 </div>
 
 <dialog class="cherrie-overlay cherrie-overlay--drawer" id="dr-right" data-cherrie="drawer" aria-labelledby="dr-right-t">
-  <section class="cherrie-drawer">
+  <section class="cherrie-drawer" data-cherrie-part="panel">
     <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title" id="dr-right-t">프로젝트 설정</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
-    <div class="cherrie-drawer__body">
+    <div class="cherrie-drawer__body" data-cherrie-part="body">
       <div class="pv-fields">
         <div class="cherrie-field"><label class="cherrie-field__label" for="dr-name">프로젝트 이름</label><input class="cherrie-input" id="dr-name" value="새 프로젝트"></div>
         <p>멤버 12명이 이 프로젝트를 보고 있습니다. 공개 범위를 바꾸면 다음 접속부터 적용됩니다.</p>
@@ -61,17 +61,17 @@ body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg
 </dialog>
 
 <dialog class="cherrie-overlay cherrie-overlay--drawer" id="dr-stack" data-cherrie="drawer" aria-labelledby="dr-stack-t">
-  <section class="cherrie-drawer" style="--_w: 400px">
+  <section class="cherrie-drawer" data-cherrie-part="panel" style="--_w: 400px">
     <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title" id="dr-stack-t">권한 설정</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
-    <div class="cherrie-drawer__body">멤버별로 보기, 고치기, 관리 권한을 정합니다. 닫으면 아래 서랍으로 돌아갑니다.</div>
+    <div class="cherrie-drawer__body" data-cherrie-part="body">멤버별로 보기, 고치기, 관리 권한을 정합니다. 닫으면 아래 서랍으로 돌아갑니다.</div>
     <div class="cherrie-drawer__foot"><button type="button" class="cherrie-btn cherrie-btn--primary" data-cherrie-close>완료</button></div>
   </section>
 </dialog>
 
 <dialog class="cherrie-overlay cherrie-overlay--drawer" id="dr-bottom" data-cherrie="drawer" aria-labelledby="dr-bottom-t">
-  <section class="cherrie-drawer cherrie-drawer--bottom">
+  <section class="cherrie-drawer cherrie-drawer--bottom" data-cherrie-part="panel">
     <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title" id="dr-bottom-t">공유하기</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
-    <div class="cherrie-drawer__body">링크를 복사하거나 멤버에게 바로 보낼 수 있습니다. 링크를 아는 사람은 누구나 읽을 수 있습니다.</div>
+    <div class="cherrie-drawer__body" data-cherrie-part="body">링크를 복사하거나 멤버에게 바로 보낼 수 있습니다. 링크를 아는 사람은 누구나 읽을 수 있습니다.</div>
     <div class="cherrie-drawer__foot"><button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close>닫기</button><button type="button" class="cherrie-btn cherrie-btn--primary" data-cherrie-close>링크 복사</button></div>
   </section>
 </dialog>

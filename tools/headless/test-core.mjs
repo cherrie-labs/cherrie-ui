@@ -2004,6 +2004,24 @@ test('AppShell: API 로 연 상세 칸은 닫을 때 opener(id), 없으면 열 �
   assert.deepEqual(m.takeEffects()[0], { type: 'restore-focus', id: 'app-shell:detail:det' });
 });
 
+test('AppShell: openDetail 의 opener 는 요소(id 칸이 있는 것)도 받는다. 상태에는 id 만, id 가 빈 요소에는 임시 id', () => {
+  const m = navAppShell.create({ name: 'app-shell', options: {}, ids: {}, items: { toggle: [{ key: 't', target: 'det' }], detail: [{ key: 'd', id: 'det', hidden: true }] } });
+  const own = { id: 'row-7' };
+  m.api.openDetail('det', own);
+  m.takeEffects();
+  m.api.closeDetail('det');
+  assert.deepEqual(m.takeEffects()[0], { type: 'restore-focus', id: 'app-shell:detail:det', prefer: { $part: 'root', key: 'row-7' } });
+  assert.equal(own.id, 'row-7', 'id 가 있는 요소의 id 는 그대로');
+  const bare = { id: '' };
+  m.api.openDetail('det', bare);
+  // 상태에는 요소가 아니라 id 글자만 남는다(직렬화되는 값)
+  assert.equal(m.getState().details[0].back, bare.id);
+  m.takeEffects();
+  assert.match(bare.id, /^cherrie-back-\d+$/);
+  m.api.closeDetail('det');
+  assert.deepEqual(m.takeEffects()[0], { type: 'restore-focus', id: 'app-shell:detail:det', prefer: { $part: 'root', key: bare.id } });
+});
+
 test('AppShell: 서랍 안 링크를 누르면 서랍 쌓임의 맨 위 단에 닫기를 부탁한다', () => {
   const shared = sharedScope();
   const d = drawer.create({ ...dlgInit({ name: 'drawer', label: '주 메뉴' }), options: { variant: 'drawer' }, shared });
@@ -3633,6 +3651,31 @@ test('FilterBar: 작성자 시트에는 표지(data-filter-bar-sheet="author")�
   assert.deepEqual(types(fx), ['warn']);
   assert.match(fx[0].message, /data-cherrie-part="body"/);
   assert.equal(bad.api.isOpen(), false);
+});
+// 한 뿌리에 부품을 둘 붙이면(data-cherrie="field-validate form-layout") Cherrie.get 이 두 부품의 API 를 합쳐 준다. 같은 이름의 메서드가 있으면
+// 먼저 붙은 부품 것만 남으므로, 저장소 마크업이 함께 쓰는 조합마다 메서드 이름이 겹치지 않는지 본다
+test('한 뿌리에 함께 붙이는 부품끼리 API 메서드 이름이 겹치지 않는다', () => {
+  const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+  const byName = new Map(allSpecs.map(sp => [sp.name, sp]));
+  const SKIP = new Set(['node_modules', 'dist', 'out', '.git', 'vendor']);
+  /** @param {string} dir @returns {string[]} */
+  const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => (SKIP.has(e.name) ? [] : e.isDirectory() ? walk(path.join(dir, e.name)) : /\.(html|md|js|jsx|mjs)$/.test(e.name) ? [path.join(dir, e.name)] : []));
+  const combos = new Set();
+  ['components', 'examples', 'src', 'docs'].flatMap(d => walk(path.join(repo, d))).forEach(f => {
+    for (const m of fs.readFileSync(f, 'utf8').matchAll(/data-cherrie="([a-z0-9-]+(?: [a-z0-9-]+)+)"/g)) {
+      const names = m[1].split(' ').filter(n => byName.has(n)).sort();
+      if (names.length > 1) combos.add(names.join(' '));
+    }
+  });
+  assert.ok(combos.has('field-validate form-layout'), '저장소가 쓰는 조합을 찾는다');
+  const apiNames = name => Object.keys(mk(byName.get(name)).api || {});
+  combos.forEach(combo => {
+    const names = combo.split(' ');
+    names.forEach((a, i) => names.slice(i + 1).forEach(b => {
+      const both = apiNames(a).filter(k => apiNames(b).includes(k));
+      assert.deepEqual(both, [], `${a} 와 ${b} 의 API 이름이 겹친다`);
+    }));
+  });
 });
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);
 if (failed.length) process.exitCode = 1;

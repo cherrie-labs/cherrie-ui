@@ -30,15 +30,18 @@ export type ComponentApi = Record<string, (...args: unknown[]) => unknown>;
 
 /** start 가 돌려주는 것 */
 export interface Connection {
-  /** 그 id(또는 요소)에 붙은 부품의 명령형 API. 붙은 부품이 없으면 null */
-  get(idOrEl: string | Element): ComponentApi | null;
+  /**
+   * 그 id(또는 요소)에 붙은 부품의 명령형 API. 아직 붙지 않은 뿌리면 그 자리에서 붙인다. 붙은 부품이 없으면 null.
+   * 한 뿌리에 부품이 여럿이면 그 API 들을 합쳐 준다(같은 이름은 먼저 붙은 부품 것). name(명세 이름)을 주면 그 부품 것만 준다
+   */
+  get(idOrEl: string | Element, name?: string): ComponentApi | null;
   /**
    * 그 뿌리(또는 그 안의 원본 요소)의 부품이 문서를 다시 읽는다. 속성이 아니라 속성값(option.selected = true)을 바꾸고
    * 사건을 내지 않았을 때 부른다
    */
   sync(idOrEl: string | Element): void;
   /** 시험용: 붙은 기계 */
-  machine(idOrEl: string | Element): Machine<unknown, object> | null;
+  machine(idOrEl: string | Element, name?: string): Machine<unknown, object> | null;
   /** 지켜보기를 멈추고 붙은 부품을 모두 뗀다 */
   stop(): void;
 }

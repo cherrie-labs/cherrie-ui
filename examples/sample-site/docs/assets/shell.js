@@ -32,7 +32,7 @@
   const hash = location.hash.slice(1);
   function treeItem(it, kids, open, selected) {
     const hasKids = kids.length > 0;
-    return `<li role="treeitem" data-value="${esc(it.href)}"${hasKids ? ` aria-expanded="${open}"` : ""} aria-selected="${selected}"><div class="cherrie-tree__row">${hasKids ? icon("caret-right").replace('class="cherrie-icon"', 'class="cherrie-icon cherrie-tree__caret"') : ""}${icon(it.anchor ? "link-simple" : "file-text").replace('class="cherrie-icon"', 'class="cherrie-icon cherrie-tree__file"')}<span class="cherrie-tree__label">${esc(it.label)}</span></div>${hasKids ? `<ul role="group"${open ? "" : " hidden"}>${kids.join("")}</ul>` : ""}</li>`;
+    return `<li role="treeitem" data-value="${esc(it.href)}"${hasKids ? ` aria-expanded="${open}"` : ""} aria-selected="${selected}"><div class="cherrie-tree__row">${hasKids ? icon("caret-right").replace('class="cherrie-icon"', 'class="cherrie-icon cherrie-tree__caret" data-cherrie-part="caret"') : ""}${icon(it.anchor ? "link-simple" : "file-text").replace('class="cherrie-icon"', 'class="cherrie-icon cherrie-tree__file"')}<span class="cherrie-tree__label" data-cherrie-part="label">${esc(it.label)}</span></div>${hasKids ? `<ul role="group"${open ? "" : " hidden"}>${kids.join("")}</ul>` : ""}</li>`;
   }
   function tree(prefix) {
     const label = `${prefix}-tree-label`;
@@ -45,7 +45,7 @@
       const anchorOn = here && anchors.some(a => a.anchor === hash);
       return treeItem(pg, anchors.map(a => treeItem(a, [], false, here && a.anchor === hash)), here, here && !anchorOn);
     });
-    return `<li role="treeitem" aria-expanded="${onPage}" aria-selected="false"><div class="cherrie-tree__row">${icon("caret-right").replace('class="cherrie-icon"', 'class="cherrie-icon cherrie-tree__caret"')}${icon("folder", true).replace('class="cherrie-icon"', 'class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--closed"')}${icon("folder-open", true).replace('class="cherrie-icon"', 'class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--open"')}<span class="cherrie-tree__label">${esc(g.label)}</span></div><ul role="group"${onPage ? "" : " hidden"}>${rows.join("")}</ul></li>`;
+    return `<li role="treeitem" aria-expanded="${onPage}" aria-selected="false"><div class="cherrie-tree__row">${icon("caret-right").replace('class="cherrie-icon"', 'class="cherrie-icon cherrie-tree__caret" data-cherrie-part="caret"')}${icon("folder", true).replace('class="cherrie-icon"', 'class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--closed"')}${icon("folder-open", true).replace('class="cherrie-icon"', 'class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--open"')}<span class="cherrie-tree__label" data-cherrie-part="label">${esc(g.label)}</span></div><ul role="group"${onPage ? "" : " hidden"}>${rows.join("")}</ul></li>`;
   }).join("")}</ul></div><div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list"><li><a class="cherrie-sidebar__item" href="../system/samples.html">${icon("arrow-left")}<span class="cherrie-sidebar__label">샘플 모음</span></a></li></ul></div>`;
   }
 
@@ -54,8 +54,11 @@
   document.addEventListener("cherrie-tree-list:select", e => {
     const tr = e.target.closest("[data-docs-tree]");
     if (!tr || syncing) return;
-    const href = e.detail.value, file = href.split(/[?#]/)[0], h = href.includes("#") ? href.slice(href.indexOf("#")) : "";
-    if (e.target.closest("#nav") && window.Cherrie) Cherrie.drawer.close("nav");
+    const href = e.detail.value;
+    // 폴더 줄은 값이 없다(펼치기만 한다)
+    if (!href) return;
+    const file = href.split(/[?#]/)[0], h = href.includes("#") ? href.slice(href.indexOf("#")) : "";
+    if (e.target.closest("#nav") && window.Cherrie) Cherrie.get("nav")?.close();
     if (file === `${page}.html`) {
       if (h) {
         const item = e.detail.item;
@@ -71,12 +74,12 @@
     document.querySelectorAll("[data-docs-tree]").forEach(tr => {
       const item = tr.querySelector(`[role="treeitem"][data-value="${page}.html${h}"]`);
       if (!item || !h || item.getAttribute("aria-selected") === "true") return;
-      syncing = true; Cherrie.treeList.select(item); syncing = false;
+      syncing = true; Cherrie.get(tr).select(item.getAttribute("data-value")); syncing = false;
     });
   });
 
   function versionSelect(id) {
-    return `<div class="app-version"><label class="cherrie-text cherrie-text--sm cherrie-text--muted" for="${id}">버전</label><div class="cherrie-select-wrap"><select class="cherrie-select" id="${id}" data-version-select>${S.VERSIONS.map(v => `<option value="${v.id}"${v.id === version ? " selected" : ""}>${esc(v.label)}</option>`).join("")}</select><i class="cherrie-icon" data-icon="caret-down" aria-hidden="true"></i></div></div>`;
+    return `<div class="app-version"><label class="cherrie-text cherrie-text--sm cherrie-text--muted" for="${id}">버전</label><div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="${id}" data-version-select>${S.VERSIONS.map(v => `<option value="${v.id}"${v.id === version ? " selected" : ""}>${esc(v.label)}</option>`).join("")}</select><i class="cherrie-icon" data-icon="caret-down" aria-hidden="true"></i></div></div>`;
   }
 
   const combo = `<span class="cherrie-kbd-combo app-search__keys"><kbd class="cherrie-kbd cherrie-kbd--sm">${isMac ? "⌘" : "Ctrl"}</kbd><span class="cherrie-kbd-combo__sep" aria-hidden="true">+</span><kbd class="cherrie-kbd cherrie-kbd--sm">K</kbd></span>`;
@@ -100,7 +103,7 @@
   drawer.id = "nav";
   drawer.setAttribute("data-cherrie", "drawer");
   drawer.setAttribute("aria-labelledby", "nav-t");
-  drawer.innerHTML = `<section class="cherrie-drawer cherrie-drawer--left"><div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title" id="nav-t">잇다 문서</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="목차 닫기">${icon("x")}</button></div><div class="cherrie-drawer__body"><nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="문서 목차(서랍)"><div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list">${LINKS.map(l => `<li><a class="cherrie-sidebar__item" href="${l.href}"${l.on ? ' aria-current="page"' : ""}><span class="cherrie-sidebar__label">${l.label}</span></a></li>`).join("")}</ul></div>${tree("drawer")}</nav></div></section>`;
+  drawer.innerHTML = `<section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel"><div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title" id="nav-t">잇다 문서</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="목차 닫기">${icon("x")}</button></div><div class="cherrie-drawer__body" data-cherrie-part="body"><nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="문서 목차(서랍)"><div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list">${LINKS.map(l => `<li><a class="cherrie-sidebar__item" href="${l.href}"${l.on ? ' aria-current="page"' : ""}><span class="cherrie-sidebar__label">${l.label}</span></a></li>`).join("")}</ul></div>${tree("drawer")}</nav></div></section>`;
   root.appendChild(drawer);
 
   /* 검색 팔레트. 항목은 app.js 가 DocsSite.SEARCH 로 채운다. */
@@ -109,7 +112,7 @@
   palette.id = "search";
   palette.setAttribute("data-cherrie", "command-palette");
   palette.setAttribute("aria-label", "문서 검색");
-  palette.innerHTML = `<div class="cherrie-command-palette__panel"><div class="cherrie-command-palette__search">${icon("magnifying-glass")}<span class="cherrie-command-palette__crumb" hidden></span><input class="cherrie-command-palette__input" type="text" placeholder="쪽, 절, 함수 이름 검색" aria-label="쪽, 절, 함수 이름 검색"></div><div class="cherrie-command-palette__list"></div><div class="cherrie-command-palette__empty" hidden></div><div class="cherrie-command-palette__foot"><span><kbd class="cherrie-kbd">↑</kbd><kbd class="cherrie-kbd">↓</kbd> 이동</span><span><kbd class="cherrie-kbd">↵</kbd> 열기</span><span><kbd class="cherrie-kbd">esc</kbd> 닫기</span></div></div>`;
+  palette.innerHTML = `<div class="cherrie-command-palette__panel" data-cherrie-part="panel"><div class="cherrie-command-palette__search">${icon("magnifying-glass")}<span class="cherrie-command-palette__crumb" data-cherrie-part="crumb" hidden></span><input class="cherrie-command-palette__input" type="text" placeholder="쪽, 절, 함수 이름 검색" aria-label="쪽, 절, 함수 이름 검색"></div><div class="cherrie-command-palette__list" data-cherrie-part="list"></div><div class="cherrie-command-palette__empty" data-cherrie-part="empty" hidden></div><div class="cherrie-command-palette__foot"><span><kbd class="cherrie-kbd">↑</kbd><kbd class="cherrie-kbd">↓</kbd> 이동</span><span><kbd class="cherrie-kbd">↵</kbd> 열기</span><span><kbd class="cherrie-kbd">esc</kbd> 닫기</span></div></div>`;
   root.appendChild(palette);
 
   /* 경로: 샘플 모음 › 잇다 문서 › 지금 쪽. 쪽 머리(cherrie-page-header) 1번 자리에 경로 하나만 둔다(분류 라벨은 두지 않는다).

@@ -147,6 +147,11 @@ export function restore(el, owner = ANON) {
   else states.delete(el);
 }
 const vkeys = /* @__PURE__ */ new WeakMap();
+export function clearChildren(parent) {
+  [...parent.childNodes].forEach((n) => {
+    if (vkeys.has(n)) n.remove();
+  });
+}
 export function reconcile(parent, vchildren, ctx) {
   const doc = parent.ownerDocument;
   const old = /* @__PURE__ */ new Map();

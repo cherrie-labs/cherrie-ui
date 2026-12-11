@@ -30,23 +30,42 @@ class PickTest(unittest.TestCase):
     def pick(self, names):
         with tempfile.TemporaryDirectory() as d:
             run("--pick", names, "-o", d)
-            return (Path(d) / "USED.md").read_text(), (Path(d) / "armatura.css").read_text(), (Path(d) / "armatura.js").read_text()
+            return (Path(d) / "USED.md").read_text(), (Path(d) / "cherrie.css").read_text(), (Path(d) / "cherrie.js").read_text()
 
     def test_switch_keeps_every_file_that_defines_it(self):
         used, css, _ = self.pick("Switch")
         for f in ("switch.css", "check.css"):  # check.css 는 .cherrie-switch input 의 숨김 규칙을 가진다
             self.assertIn(f"/* ── {f} ── */", css)
 
-    def test_toast_keeps_js_api_and_attribute_trigger(self):
+    def test_toast_keeps_its_chunk(self):
+        # 헤드리스 조각은 시작 조각(h-runtime.js) 뒤, 마무리 조각(h-start.js) 앞에 온다
         _, css, js = self.pick("Toast")
-        self.assertIn("/* ── toast.js ── */", js)
-        self.assertIn("Cherrie.toast =", js)
+        marks = [js.index(f"/* ── {f} ── */") for f in ("h-runtime.js", "h-toast.js", "h-start.js")]
+        self.assertEqual(marks, sorted(marks))
+        self.assertIn('__define("headless/core/toast.js"', js)
         self.assertIn("/* ── toast.css ── */", css)
 
-    def test_script_api_call_pulls_its_js(self):
-        # TemplateError 의 미리보기는 <script> 에서 Cherrie.toast.show 만 부른다
+    def test_markup_in_a_template_pulls_its_chunk(self):
+        # TemplateError 의 미리보기는 알림 영역(data-cherrie="toast")을 두고 <script> 에서 Cherrie.get(…).show 를 부른다
         _, _, js = self.pick("TemplateError")
-        self.assertIn("/* ── toast.js ── */", js)
+        self.assertIn("/* ── h-toast.js ── */", js)
+
+    def test_toast_shortcuts_pull_the_toast_chunk(self):
+        # 알림 영역 없이 Cherrie.toast(…) 나 data-cherrie-toast 단추만 쓴 마크업도 알림 조각을 부른다
+        self.assertIn("h-toast.js", bd.api_index()["toast"])
+        self.assertIn("h-toast.js", bd.attr_index()["data-cherrie-toast"])
+        self.assertIn("h-toast.js", bd.union(bd.api_index(), bd.API_USE.findall('<script>Cherrie.toast({ title: "저장" })</script>')))
+        self.assertIn("h-toast.js", bd.union(bd.attr_index(), bd.DATA_UI_ATTR.findall("<button data-cherrie-toast='{}'>")))
+
+    def test_script_made_parts_and_icons_are_dependencies(self):
+        # 스크립트가 실행 중에 붙이는 중첩 부품(setAttribute("data-cherrie", …))과 Cherrie.icon("…") 아이콘
+        man = bd.manifest()
+        self.assertIn("h-tooltip.js", man["Mermaid"]["js"])
+        self.assertIn("magnifying-glass-minus", man["Mermaid"]["icons"])
+        self.assertIn("h-segmented.js", man["Chart"]["js"])
+        # 미리보기 스크립트가 자료 배열의 이름으로 그리는 아이콘(data-icon="${…}")
+        self.assertEqual(bd.data_icons('<script>const F = [["a", "export"]]; x = `<i data-icon="${f[1]}">`</script>'), {"export"})
+        self.assertEqual(bd.data_icons('<script>const F = [["a", "export"]];</script>'), set())
 
     def test_context_selector_is_not_ownership(self):
         # chat.css 의 `.cherrie-chat__actions .cherrie-btn` 처럼 다른 부품 안에서 단추를 꾸미는 규칙은 Button 의 의존이 아니다.
@@ -104,8 +123,9 @@ class VarCheckTest(unittest.TestCase):
 
     def test_only_set_property_names_count_as_script_vars(self):
         names = cv.script_vars()
-        self.assertIn("--_y", names)  # bottom-sheet.js 의 setProperty
-        self.assertNotIn("--cherrie-border-subtle", names)  # copy-button.js 주석 속 예시 글은 세지 않는다
+        self.assertIn("--_max", names)  # chart.js 의 setProperty
+        self.assertIn("--_y", names)  # 헤드리스 코어(바닥 시트)가 스타일 묶음의 열쇠로 넣는다
+        self.assertNotIn("--cherrie-border-subtle", names)  # 주석 속 예시 글은 세지 않는다
 
     def test_check_exits_on_missing(self):
         with self.assertRaises(SystemExit):
@@ -128,8 +148,8 @@ class FreshTest(unittest.TestCase):
     def test_dist_matches_fresh_build(self):
         with tempfile.TemporaryDirectory() as d:
             run("-o", d)
-            # AGENTS.armatura.md 는 USING.md·docs/ 에서 만든다. 원천만 고치고 다시 만들지 않으면 여기서 걸린다
-            for name in ("armatura.css", "armatura.js", "armatura.min.css", "armatura.min.js", "components.json", "parts.json", "AGENTS.armatura.md"):
+            # AGENTS.cherrie.md 는 USING.md·docs/ 에서 만든다. 원천만 고치고 다시 만들지 않으면 여기서 걸린다
+            for name in ("cherrie.css", "cherrie.js", "cherrie.min.css", "cherrie.min.js", "components.json", "parts.json", "AGENTS.cherrie.md"):
                 self.assertEqual((bd.DIST / name).read_bytes(), (Path(d) / name).read_bytes(), f"dist/{name} 가 새로 묶은 결과와 다르다")
             # 부품별 압축 파일: 지운 원천의 파일이 남거나 새 원천의 파일이 빠지지 않았는지 목록째 견준다
             self.assertEqual(tree(bd.DIST / "parts"), tree(Path(d) / "parts"), "dist/parts/ 가 새로 만든 결과와 다르다")
@@ -140,28 +160,35 @@ class OutTest(unittest.TestCase):
         before = dist_fingerprint()
         with tempfile.TemporaryDirectory() as d:
             run("-o", d)
-            self.assertEqual({p.name for p in Path(d).iterdir()}, {"armatura.css", "armatura.js", "armatura.min.css", "armatura.min.js", "components.json", "parts.json", "parts.txt", "parts", "AGENTS.armatura.md"})
+            self.assertEqual({p.name for p in Path(d).iterdir()}, {"cherrie.css", "cherrie.js", "cherrie.min.css", "cherrie.min.js", "components.json", "parts.json", "parts.txt", "parts", "AGENTS.cherrie.md"})
         self.assertEqual(before, dist_fingerprint(), "저장소 dist/ 가 바뀌었다")
 
 
-class HeadlessDrawTest(unittest.TestCase):
-    """그리기 스크립트(헤드리스 코어용)와 그것이 대신할 옛 스크립트는 한 묶음에 함께 싣지 않는다(공개 API 가 덮인다)"""
+class ChunkTest(unittest.TestCase):
+    """헤드리스 조각(scripts/build_classic.mjs): 부품을 고르면 그 부품의 조각과 조각이 가져오는 조각, 시작·마무리 조각이 딸려 온다"""
 
-    def test_no_bundle_ships_both(self):
+    def test_every_pick_closes_over_chunk_deps(self):
         import js_sources as js
-        shipped = {p.name for p in js.shipped_js()}
-        for draw, old in js.HEADLESS_DRAW.items():
-            self.assertFalse(draw in shipped and old in shipped, f"{draw} 와 {old} 를 함께 싣는다")
+        chunks = js.chunk_map()
         for name, c in bd.manifest().items():
-            for draw, old in js.HEADLESS_DRAW.items():
-                self.assertFalse(draw in c["js"] and old in c["js"], f"{name}: {draw} 와 {old} 를 함께 싣는다")
-        self.assertNotIn("/* ── datatable-draw.js ── */", bb.OUT.joinpath("bundle.js").read_text())
+            mine = [f for f in c["js"] if f in chunks]
+            for f in mine:
+                missing = [d for d in chunks[f]["deps"] if d not in c["js"]]
+                self.assertEqual(missing, [], f"{name}: {f} 가 가져오는 조각이 빠졌다")
+            if mine:
+                self.assertIn(js.RUNTIME, c["js"], name)
+                self.assertIn("h-start.js", c["js"], name)
 
-    def test_check_exclusive_stops_on_both(self):
+    def test_runtime_first_and_start_last(self):
         import js_sources as js
-        with self.assertRaises(SystemExit):
-            js.check_exclusive(["datatable.js", "datatable-draw.js"], "양성 대조")
-        js.check_exclusive(["datatable.js"], "하나만")
+        names = [c["name"] for c in js.chunks()]
+        self.assertEqual(names[0], js.RUNTIME)
+        self.assertEqual(names[-1], "h-start.js")
+        # 조각은 자기가 가져오는 조각보다 뒤에 온다
+        for c in js.chunks():
+            for d in c["deps"]:
+                if d != "h-start.js":
+                    self.assertLess(names.index(d), names.index(c["name"]), f"{c['name']} 가 {d} 보다 앞이다")
 
 
 if __name__ == "__main__":
