@@ -20944,7 +20944,11 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "`@cherrie-labs/ui/react`의 부품은 클라이언트 구성요소다. 부품 모듈마다 첫 줄에 `\"use client\"`가 있어서, 서버 구성요소(React Server Components)를 쓰는 프레임워크에서 가져와도 빌드가 깨지지 않는다."
+       "text": "`@cherrie-labs/ui/react`의 부품은 클라이언트 구성요소다. 진입점과 부품 모듈마다 첫 줄에 `\"use client\"`가 있어서, 서버 구성요소(React Server Components)를 쓰는 프레임워크에서 가져와도 빌드가 깨지지 않고, 서버 구성요소가 가져온 부품만 브라우저 묶음에 담긴다."
+      },
+      {
+       "t": "p",
+       "text": "`@cherrie-labs/ui/react`가 내보내는 것은 서버 구성요소 파일에서 모두 클라이언트 참조다. 그릴 수는 있지만 함수로 부를 수는 없다. 서버에서 불러야 하는 CodeBlock의 줄 나누기 함수 `codeLines`와 `langName`은 `\"use client\"`가 없는 진입점 `@cherrie-labs/ui/code-lines`에서 가져온다(`import { codeLines } from \"@cherrie-labs/ui/code-lines\"`). 클라이언트 파일에서는 어느 쪽에서 가져와도 같다."
       },
       {
        "t": "p",
