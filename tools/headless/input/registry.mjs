@@ -22,14 +22,6 @@ const ALL = { Calendar, DateInput, DateRangeInput, DateTimeInput, TimeInput, Num
 const STRIP = ['cherrie-shake', 'cherrie-calendar__enter'];
 export const INPUT_CLASS_STRIP = Object.fromEntries(Object.keys(ALL).map(n => [n, n === 'TagInput' ? [...STRIP, 'cherrie-tag-input__tag'] : STRIP]));
 
-/** 헤드리스가 맡아 헤드리스 쪽에 싣지 않는 옛 행동 스크립트 */
-export const INPUT_SCRIPTS = Object.values(ALL).map(m => m.script);
-
-/** 헤드리스 쪽 미리보기 마크업에 더하는 것(부품 폴더 이름 → 바꾸기 목록) */
-// 입력 부품의 고침은 그 부품 쪽에서만 한다(page: true). 표지·구조를 넣는 정규식(「꺼짐」 이름표 뒤에 칸 묶음 넣기 등)이
-// 다른 부품 쪽의 같은 글자에도 맞아 엉뚱한 칸을 만들기 때문이다(serve.mjs demoPage 는 page 가 없는 고침을 모든 쪽에 건다)
-export const INPUT_MARKUP_EDITS = Object.fromEntries(Object.entries(ALL).map(([n, m]) => [n, m.edits.map(e => ({ ...e, page: true }))]));
-
 /** 장면(걸음이 하나라도 있는 부품만) */
 export function inputScenarios(h) {
   return Object.fromEntries(Object.entries(ALL).map(([n, m]) => [n, m.steps(h)]).filter(([, s]) => s.length));

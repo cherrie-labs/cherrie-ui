@@ -21,7 +21,7 @@ from pathlib import Path
 
 import build_rules
 from check_vars import check as check_vars
-from js_sources import shipped_js, check_exclusive
+from js_sources import RUNTIME, chunk_map, js_names, js_text, shipped_js
 from build_icons import TEMPLATE as ICON_TEMPLATE, VENDOR, WEIGHTS, inner
 from tokens_lib import ROOT
 
@@ -34,6 +34,8 @@ CLASS_PREFIX = "cherrie-"  # 클래스 접두. 이름에서 접두를 뗄 때 �
 CLASS_DEF = re.compile(r"\.(cherrie-[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?)")
 CLASS_USE = re.compile(r"\b(cherrie-[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?)")
 DATA_UI = re.compile(r'data-cherrie="([^"]+)"')
+# 헤드리스 코어가 그려 넣는 중첩 부품: VNode 속성 { "data-cherrie": "menu" }
+DATA_UI_PROP = re.compile(r'"data-cherrie":\s*"([a-z0-9-]+)"')
 REGISTER = re.compile(r'Cherrie\.register\(\s*"([a-z0-9-]+)"')
 # data-cherrie 없이 선택자로 붙는 행동: Cherrie.register("select", setup, { selector: "select.cherrie-select" }) → cherrie-select 를 쓰면 담는다
 REGISTER_SELECTOR = re.compile(r'Cherrie\.register\([^;]*?selector:\s*"([^"]+)"')
@@ -123,7 +125,13 @@ def css_index():
 
 
 def js_index():
-    return _index("js", REGISTER)
+    """data-cherrie 이름 -> 그 이름에 붙는 스크립트. 디자인 층 스크립트는 Cherrie.register("이름"), 헤드리스 조각은 그 조각이 등록하는 명세 이름이다.
+    한 이름에 둘 다 붙기도 한다(chart: 그리기 chart.js 와 명세 조각 h-chart.js)"""
+    owner = _index("js", REGISTER)
+    for c in chunk_map().values():
+        for n in c["specs"]:
+            owner.setdefault(n, set()).add(c["name"])
+    return owner
 
 
 def selector_index():
@@ -173,13 +181,23 @@ def needs(comp, cidx, jidx):
 
 
 def close_js(js, cidx):
-    """JS 가 쓰는 아이콘·클래스·다른 행동·다른 API(Cherrie.listbox 등)를 따라간다(더 늘지 않을 때까지)."""
+    """JS 가 쓰는 아이콘·클래스·다른 행동·다른 API(Cherrie.format 등)를 따라간다(더 늘지 않을 때까지).
+    헤드리스 조각은 먼저 실려야 하는 조각(deps: 실행 조각, 가져다 쓰는 코어 조각, 시작 조각)도 따라간다.
+    실행 조각(h-runtime.js)의 글은 훑지 않는다. 모든 부품이 함께 쓰는 실행부라 거기 나온 이름이 부품의 의존은 아니다"""
     jidx, aidx, xidx, sidx = js_index(), api_index(), attr_index(), selector_index()
+    cmap = chunk_map()
     icons, css = set(), set()
     while True:
         more = set()
         for f in list(js):
-            t = (SRC / "js" / f).read_text()
+            t = js_text(f)
+            if f in cmap:
+                # 헤드리스 조각: 먼저 실릴 조각, 그려 넣는 중첩 부품, 대응표 몫의 클래스만 따라간다
+                more |= set(cmap[f]["deps"])
+                if f != RUNTIME:
+                    more |= union(jidx, DATA_UI_PROP.findall(t))
+                    css |= union(cidx, CLASS_USE.findall(t))
+                continue
             icons |= set(JS_ICON.findall(t)) | set(ICON.findall(t))
             css |= union(cidx, CLASS_USE.findall(t))
             more |= union(jidx, [n for v in DATA_UI.findall(t) for n in v.split()])
@@ -202,10 +220,11 @@ def pack(css_files, js_files, icons):
         css += f"/* ── {f} ── */\n" + (SRC / "css" / f).read_text().strip() + "\n\n"
     css += "} /* @layer cherrie */\n"
     js = "/* Armatura — 참조 복사용 최소 묶음 */\n"
-    for f in sorted(set(js_files) | set(ALWAYS_JS)):
+    want = set(js_files) | set(ALWAYS_JS)
+    for f in (n for n in js_names() if n in want):  # 실을 차례(js_sources.py)
         if f == "01-icons.js":
             continue
-        js += f"/* ── {f} ── */\n" + (SRC / "js" / f).read_text().strip() + "\n\n"
+        js += f"/* ── {f} ── */\n" + js_text(f).strip() + "\n\n"
         if f == "00-core.js":
             js += "/* ── icons(필요한 것만) ── */\n" + icon_js(icons) + "\n"
     return css, js
@@ -219,7 +238,6 @@ def manifest():
             continue
         css, js, icons = needs(d.name, cidx, jidx)
         js, more_icons, more_css = close_js(js, cidx)
-        check_exclusive(js, f"{d.name} 의존")
         out[d.name] = {"css": sorted(css | more_css), "js": sorted(js), "icons": sorted(icons | more_icons)}
     return out
 
@@ -272,13 +290,13 @@ def parts_txt(data, icons):
 def build_parts(out, man, full_css, full_js):
     """압축판 두 파일과 dist/parts/ 를 쓰고 parts.json 을 돌려준다. 크기 표에 쓸 원본·압축판 크기도 함께"""
     css_files = sorted(p.name for p in (SRC / "css").glob("*.css"))
-    js_files = [p.name for p in shipped_js()]
+    js_files = js_names()
     icons = sorted(p.stem for p in (VENDOR / "regular").glob("*.svg"))
     jobs = [("full.css", "css", full_css, False), ("full.js", "js", full_js, False),
             ("raw.css", "css", full_css, True), ("raw.js", "js", full_js, True),
             ("tokens.min.css", "css", (ROOT / "tokens.css").read_text(), False)]
     jobs += [(f"css/{f[:-4]}.min.css", "css", "@layer cherrie {\n" + (SRC / "css" / f).read_text() + "\n}\n", False) for f in css_files]
-    jobs += [(f"js/{f[:-3]}.min.js", "js", icon_runtime() if f == ICON_RUNTIME else (SRC / "js" / f).read_text(), False) for f in js_files]
+    jobs += [(f"js/{f[:-3]}.min.js", "js", icon_runtime() if f == ICON_RUNTIME else js_text(f), False) for f in js_files]
     jobs += [(f"icons/{n}.min.js", "js", icon_part(n), False) for n in icons]
     done = dict(zip([j[0] for j in jobs], minify([(k, t, m) for _, k, t, m in jobs])))
     (out / "armatura.min.css").write_text(done["full.css"]["text"])

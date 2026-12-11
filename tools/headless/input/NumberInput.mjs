@@ -1,13 +1,9 @@
 // NumberInput — 입력 부품 묶음(0.2 7단계 input)의 시험 자료. 옛 행동 스크립트: src/js/number-input.js
 // steps: 미리보기(옛)와 헤드리스 쪽에서 같은 걸음을 돌려 견주는 장면(tools/headless/scenarios.mjs 의 꼴)
-// edits: 헤드리스 쪽 미리보기 마크업에 더하는 것(tools/headless/serve.mjs MARKUP_EDITS 의 꼴)
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
 import { numberInput } from '../../../src/headless/core/index.js';
 import { composeAndCommit } from './ime.mjs';
-
-export const script = 'number-input.js';
-export const edits = [];
 
 const QTY_PLUS = '[data-name="qty"] [aria-label="값 늘리기"]';
 const QTY_MINUS = '[data-name="qty"] [aria-label="값 줄이기"]';

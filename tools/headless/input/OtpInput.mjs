@@ -1,19 +1,8 @@
 // OtpInput — 입력 부품 묶음(0.2 7단계 input)의 시험 자료. 옛 행동 스크립트: src/js/otp-input.js
 // steps: 미리보기(옛)와 헤드리스 쪽에서 같은 걸음을 돌려 견주는 장면(tools/headless/scenarios.mjs 의 꼴)
-// edits: 헤드리스 쪽 미리보기 마크업에 더하는 것(tools/headless/serve.mjs MARKUP_EDITS 의 꼴)
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
 import { otpInput } from '../../../src/headless/core/otp-input.js';
-
-export const script = 'otp-input.js';
-
-/** 옛 전역 API 를 부르던 예시 스크립트를 헤드리스 API 로. 사건 이름은 cherrie-<부품>:<사건> 규칙으로 바뀌었다(cherrie-otp: → cherrie-otp-input:) */
-export const edits = [
-  { part: null, from: /Cherrie\.otpInput\.(setError|reset)\((six|four)(, |\))/g, to: (_, fn, el, tail) => `CherrieHeadless.get(${el}).${fn}(${tail === ')' ? ')' : ''}` },
-  { part: null, from: /Cherrie\.otpInput\.startTimer\(six, /g, to: 'CherrieHeadless.get(six).startTimer(' },
-  { part: null, from: /"cherrie-otp:/g, to: '"cherrie-otp-input:' },
-  { part: null, from: /four\.getAttribute\("data-error"\)/g, to: 'four.getAttribute("data-invalid")' }
-];
 
 /** 두 쪽에서 남은 시간을 멈춘다(시계가 한 쪽씩 늦게 떠 캡처의 초가 어긋나지 않게) */
 const stopTimer = p => p.evaluate(() => (window.CherrieHeadless

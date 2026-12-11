@@ -1,21 +1,10 @@
 // DateRangeInput — 입력 부품 묶음(0.2 7단계 input)의 시험 자료. 옛 행동 스크립트: src/js/date-range-input.js
 // steps: 미리보기(옛)와 헤드리스 쪽에서 같은 걸음을 돌려 견주는 장면(tools/headless/scenarios.mjs 의 꼴)
-// edits: 헤드리스 쪽 미리보기 마크업에 더하는 것(tools/headless/serve.mjs MARKUP_EDITS 의 꼴)
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
 import { dateRangeInput } from '../../../src/headless/core/index.js';
 import { FLIP } from './Calendar.mjs';
 import { fromToday } from './today.mjs';
-
-export const script = 'date-range-input.js';
-export const edits = [
-  // 이름표·도움말: 코어는 디자인 클래스로 찾지 않으므로 마크업에 부위 표시를 단다(옛 스크립트는 클래스로 찾았다)
-  { part: 'label', from: /<span class="cherrie-field__label">/g, to: '<span class="cherrie-field__label" data-cherrie-part="label">' },
-  { part: 'help', from: /<div class="cherrie-field__help">/g, to: '<div class="cherrie-field__help" data-cherrie-part="help">' },
-  { part: null, from: /Cherrie\.dateRangeInput\.get\(/g, to: 'CherrieHeadless.get(' },
-  // 예시 스크립트가 칸의 value 를 바로 바꾼다. 헤드리스 코어는 DOM 을 읽지 않고 input 이벤트로 친 글자를 받으므로 그 이벤트를 함께 보낸다
-  { part: null, from: /ins\[1\]\.value = "2026-10-32";/, to: 'ins[1].value = "2026-10-32"; ins[1].dispatchEvent(new Event("input", { bubbles: true }));' }
-];
 
 const F = '#dr-filter';
 const OPEN = `${F} button[aria-label="달력 열기"]`;

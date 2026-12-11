@@ -5,9 +5,6 @@ import assert from 'node:assert/strict';
 import { slider } from '../../../src/headless/core/index.js';
 import { snapRange } from '../../../src/headless/core/slider.js';
 
-export const script = 'slider.js';
-export const edits = [];
-
 /** @param {{ click: Function, press: Function }} h */
 export const steps = ({ click, press }) => [
   ['처음 모습(채운 비율·값 글자)', async () => {}, { shot: true }],

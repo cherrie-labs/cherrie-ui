@@ -214,7 +214,9 @@ while read -r kind f; do
       if [ "$MIN" = "true" ]; then part "dist/parts/css/$(stem "$f").min.css" "$TMP/armatura.css"
       else printf '/* ── %s ── */\n' "$f" >> "$TMP/armatura.css"; part "src/css/$f" "$TMP/armatura.css"; fi ;;
     js)
-      if [ "$MIN" = "true" ]; then part "dist/parts/js/$(stem "$f").min.js" "$TMP/armatura.js"
+      # 헤드리스 조각(h-*.js)은 빌드가 코어에서 만든 파일이라 src/js 에 원본이 없다. 원본으로 받아도 압축판을 쓴다
+      case "$f" in h-*) HEADLESS=true ;; *) HEADLESS=false ;; esac
+      if [ "$MIN" = "true" ] || [ "$HEADLESS" = "true" ]; then part "dist/parts/js/$(stem "$f").min.js" "$TMP/armatura.js"
       else printf '/* ── %s ── */\n' "$f" >> "$TMP/armatura.js"; part "src/js/$f" "$TMP/armatura.js"; fi ;;
     icon) part "dist/parts/icons/$f.min.js" "$TMP/armatura.js" ;;
     # 아이콘 실행 파일은 원본(src/js/01-icons.js)이 아이콘 전부를 품고 있어, 원본으로 받아도 자료를 뺀 압축판을 쓴다

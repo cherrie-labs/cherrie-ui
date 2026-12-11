@@ -1,18 +1,10 @@
 // Calendar — 입력 부품 묶음(0.2 7단계 input)의 시험 자료. 옛 행동 스크립트: src/js/calendar.js
 // steps: 미리보기(옛)와 헤드리스 쪽에서 같은 걸음을 돌려 견주는 장면(tools/headless/scenarios.mjs 의 꼴)
-// edits: 헤드리스 쪽 미리보기 마크업에 더하는 것(tools/headless/serve.mjs MARKUP_EDITS 의 꼴)
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
 import { calendar } from '../../../src/headless/core/index.js';
 import { calInit, calLive, calPatch } from '../../../src/headless/core/calendar.js';
 import { firstToday, toISO } from '../../../src/headless/core/date.js';
-
-export const script = 'calendar.js';
-export const edits = [
-  // 옛 스크립트는 뿌리에 cherrie-calendar 를 스스로 달았다. 헤드리스는 작성자의 뿌리에 클래스를 달지 않으므로 마크업에 쓴다
-  { part: 'root', from: /<div ([^>]*)data-cherrie="calendar"/g, to: '<div class="cherrie-calendar" $1data-cherrie="calendar"' },
-  { part: null, from: /Cherrie\.calendar\.get\(/g, to: 'CherrieHeadless.get(' }
-];
 
 const day = (root, iso) => `${root} button[data-date="${iso}"]`;
 const R = '#cal-range';

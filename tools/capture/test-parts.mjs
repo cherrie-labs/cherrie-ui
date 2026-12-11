@@ -34,11 +34,11 @@ const ok = (cond, msg) => { assert.ok(cond, msg); rules++; };
 
 // 원천과 같은 차례·같은 수
 const srcCss = (await fs.readdir(path.join(root, 'src/css'))).filter(f => f.endsWith('.css')).sort();
-// JS 는 묶음에 싣는 목록(scripts/js_sources.py 의 shipped_js: 옛 스크립트가 남은 그리기 스크립트는 뺀다)과 견준다
-const srcJs = JSON.parse(execFileSync('python3', ['-c', 'import json, sys; sys.path.insert(0, "scripts"); from js_sources import shipped_js; print(json.dumps([p.name for p in shipped_js()]))'], { cwd: root, encoding: 'utf8' }));
-assert.ok(srcJs.length > 10, 'js_sources.shipped_js 목록이 비었다');
+// JS 는 묶음에 싣는 차례(scripts/js_sources.py 의 js_names: src/js 의 디자인 층 스크립트, 이어서 헤드리스 조각)와 견준다
+const srcJs = JSON.parse(execFileSync('python3', ['-c', 'import json, sys; sys.path.insert(0, "scripts"); from js_sources import js_names; print(json.dumps(js_names()))'], { cwd: root, encoding: 'utf8' }));
+assert.ok(srcJs.length > 10, 'js_sources.js_names 목록이 비었다');
 assert.deepEqual(data.order.css, srcCss, 'order.css 가 src/css 파일 이름 차례가 아니다'); rules++;
-assert.deepEqual(data.order.js, srcJs, 'order.js 가 묶음에 싣는 src/js 목록(js_sources.shipped_js)의 차례가 아니다'); rules++;
+assert.deepEqual(data.order.js, srcJs, 'order.js 가 묶음에 싣는 차례(js_sources.js_names)가 아니다'); rules++;
 assert.deepEqual(data.components, comps, 'parts.json 의 components 가 components.json 과 다르다'); rules++;
 
 // Button: 기대 목록 그대로

@@ -3,7 +3,7 @@
 내려받는 대신 ARMATURA_SOURCE 로 이 저장소 폴더에서 복사하게 해, 임시 폴더에서만 돈다.
 - 압축판(--min)으로 받은 두 파일이 scripts/parts.py 의 resolve 가 고른 dist/parts/ 파일을 같은 차례로 이은 것과 같다
   (그 묶음이 전체 파일과 같은 화면을 그리는지는 tools/capture/test-parts.mjs 가 본다)
-- 원본으로 받은 CSS 는 같은 차례의 src/css 파일을 @layer cherrie 하나로 감싼다. JS 는 같은 차례의 src/js 파일이다
+- 원본으로 받은 CSS 는 같은 차례의 src/css 파일을 @layer cherrie 하나로 감싼다. JS 는 같은 차례의 src/js 파일이다(원본이 없는 헤드리스 조각 h-*.js 는 압축판)
 - add 를 거듭하면 부품이 쌓이고, remove·update 가 기록(armatura.json)대로 다시 만든다
 - 모르는 부품·아이콘이면 아무것도 쓰지 않고 실패한다
 - dist/parts.txt 가 parts.json 과 같다(빌드가 낡지 않았다)"""
@@ -56,7 +56,8 @@ def expected_src(names, icons=()):
     for p in r["js"]:
         kind, name = p.split("/")
         f = name.replace(".min.js", ".js")
-        if kind == "icons" or f == DATA["iconRuntime"]:
+        # 헤드리스 조각(h-*.js)은 src/js 에 원본이 없어 원본으로 받아도 압축판이 온다
+        if kind == "icons" or f == DATA["iconRuntime"] or f.startswith("h-"):
             js += (ROOT / DATA["dir"] / p).read_text() + "\n"
         else:
             js += f"/* ── {f} ── */\n" + (ROOT / "src/js" / f).read_text() + "\n"

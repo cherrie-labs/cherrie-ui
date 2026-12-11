@@ -82,7 +82,8 @@ export async function build({ src, min, components, icons }) {
       if (min) await addCss(`dist/parts/css/${stem(file)}.min.css`);
       else await addCss(`src/css/${file}`, `/* ── ${file} ── */\n`);
     } else if (kind === "js") {
-      if (min) await addJs(`dist/parts/js/${stem(file)}.min.js`);
+      // 헤드리스 조각(h-*.js)은 빌드가 코어에서 만든 파일이라 src/js 에 원본이 없다. 원본으로 받아도 압축판을 쓴다
+      if (min || file.startsWith("h-")) await addJs(`dist/parts/js/${stem(file)}.min.js`);
       else await addJs(`src/js/${file}`, `/* ── ${file} ── */\n`);
     } else if (kind === "icon") {
       await addJs(`dist/parts/icons/${file}.min.js`);

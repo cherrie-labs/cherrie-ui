@@ -64,9 +64,12 @@ function expectedSrc(names, layer, extraIcons = []) {
   let css = read("tokens.css") + "\n" + `\n@layer ${layer} {\n\n`;
   for (const f of e.css) css += `/* ── ${f} ── */\n` + read("src", "css", f) + "\n";
   css += `} /* @layer ${layer} */\n`;
-  const js = e.js.map((f) => (f.startsWith("SRC:")
-    ? `/* ── ${f.slice(4)} ── */\n` + read("src", "js", f.slice(4))
-    : read("dist", "parts", f)) + "\n").join("");
+  // 헤드리스 조각(h-*.js)은 src/js 에 원본이 없어 원본으로 받아도 압축판이 온다
+  const js = e.js.map((f) => (f.startsWith("SRC:h-")
+    ? read("dist", "parts", "js", f.slice(4).replace(/\.js$/, ".min.js"))
+    : f.startsWith("SRC:")
+      ? `/* ── ${f.slice(4)} ── */\n` + read("src", "js", f.slice(4))
+      : read("dist", "parts", f)) + "\n").join("");
   return { css, js };
 }
 

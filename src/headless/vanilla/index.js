@@ -563,6 +563,8 @@ export function start(specs, opts = {}) {
   };
 
   let started = false;
+  /** 시작 전에 get 으로 먼저 붙인 뿌리가 있다 */
+  let early = false;
   const observer = new MutationObserver(records => {
     // 나중에 data-cherrie 가 적힌 요소에도 부품을 붙인다. 연결 층이 만든 요소(FilterBar 가 만든 시트)도 그 속성은 연결 층이 적은 뒤에야
     // 생기므로, 만든 요소 안의 바뀜을 거르기 전에 이것부터 본다. 계약 변경(0.2 7단계 FilterBar, #104 병합)
@@ -584,6 +586,9 @@ export function start(specs, opts = {}) {
     // 폼 reset 은 속성이 아니라 값(selected·checked·value)을 되돌려 문서 감시에 걸리지 않는다. 되돌린 뒤(다음 틱) 그 폼 안의 부품을 다시 읽는다
     doc.addEventListener("reset", onReset, true);
     scan(opts.root || doc);
+    // 시작 전에 붙인 뿌리는 그때 아직 읽히지 않은 문서 뒤쪽의 부위(id 로 가리키는 요소 등)를 다시 찾는다
+    if (early) mounted.forEach(there => there.forEach(inst => refresh(inst)));
+    early = false;
   }
   /** 되돌린 뒤 다시 읽을 차례(멈추면 지운다) */
   const resetTimers = new Set();
@@ -608,11 +613,27 @@ export function start(specs, opts = {}) {
     const there = el && mounted.get(el);
     return there ? there.values().next().value : null;
   };
+  /**
+   * 아직 붙지 않은 뿌리를 그 자리에서 붙인다. 문서 감시는 한 박자 늦게 돌고(방금 넣은 마크업), 문서를 읽는 중에는 아직 시작 전이다
+   * (그 요소 뒤의 스크립트가 바로 API 를 부를 때). 시작 전에 붙인 것은 begin 이 문서를 다 읽은 뒤 다시 찾는다
+   * @param {string | Element} idOrEl
+   */
+  const attach = idOrEl => {
+    const el = typeof idOrEl === "string" ? doc.getElementById(idOrEl) : idOrEl;
+    if (!el || mounted.has(el) || !el.isConnected || !el.hasAttribute("data-cherrie")) return;
+    if (opts.root && !opts.root.contains(el)) return;
+    (el.getAttribute("data-cherrie") || "").split(/\s+/).forEach(n => {
+      const spec = byName.get(n);
+      if (spec) mount(el, spec);
+    });
+    if (!started && mounted.has(el)) early = true;
+  };
 
   return {
-    /** 붙은 부품의 명령형 API(open, close, setOptions…). 없으면 null */
+    /** 부품의 명령형 API(open, close, setOptions…). 아직 붙지 않은 뿌리(data-cherrie)면 그 자리에서 붙인다. 뿌리가 아니거나 문서 밖이면 null */
     /** @param {string | Element} idOrEl */
     get(idOrEl) {
+      attach(idOrEl);
       const inst = instanceOf(idOrEl);
       return inst ? inst.machine.api : null;
     },
