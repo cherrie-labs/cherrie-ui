@@ -374,6 +374,8 @@ def main():
     print(f"압축판: CSS {kb(t['raw.css']['raw'])} → {kb(t['full.css']['raw'])}(brotli {kb(t['raw.css']['br'])} → {kb(t['full.css']['br'])}), "
           f"JS {kb(t['raw.js']['raw'])} → {kb(t['full.js']['raw'])}(brotli {kb(t['raw.js']['br'])} → {kb(t['full.js']['br'])}), "
           f"부품별 파일 {len(data['size']) - 2}개(dist/parts/)")
+    if not a.out:  # npm 패키지의 값 진입점(dist/headless · dist/react · dist/design)은 따로 만든다
+        subprocess.run(["node", str(ROOT / "scripts" / "build_packages.mjs")], check=True)
 
 
 if __name__ == "__main__":

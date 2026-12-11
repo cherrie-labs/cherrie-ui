@@ -35,7 +35,7 @@ export const popover = {
   controls: {
     open: {
       type: "boolean",
-      get: s => s.open,
+      get: (/** @type {PopoverState} */ s) => s.open,
       set: v => ({ type: v ? "open" : "close" }),
       normalize: v => !!v
     }

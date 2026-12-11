@@ -1,13 +1,16 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/chart.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import * as React from "react";
-import { chart as spec } from "../headless/core/index.js";
+import { chart as spec } from "../headless/core/chart.js";
 import { createComponent } from "../headless/react/index.js";
-import { describe, createDecorator } from "../design/decorate.js";
+import { createDescribe } from "../design/describe.js";
+import { classes } from "../design/classes/chart.js";
 import { cx, icon } from "./shared.js";
 
 const h = React.createElement;
-// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
-const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "Chart" });
+/** 이 부품의 클래스 표만 읽는 꾸미기 */
+const describe = createDescribe({ "chart": classes });
+// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<"root" | "plot" | "legend-item">} */ (spec), { decorate: describe, displayName: "Chart" });
 
 /** 헤드리스 부위 root. 축·막대·선·툴팁·표는 디자인 층(그리기)이 그린다. 헤드리스는 범례 켜고 끄기와 키보드로 값 훑기만 한다. 무늬 채움(cherrie-chart--texture)도 그리기가 붙인다 */
 const ChartRoot = React.forwardRef(/**
@@ -117,15 +120,18 @@ const ChartTable = React.forwardRef(/**
 });
 ChartTable.displayName = "Chart.Table";
 
-/**
- * 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(없음)·on<사건> 을 prop 으로 받는다
- * @param {import("../headless/react/index.js").ProviderProps} props
- */
-export function Chart(props) {
-  return h(H, props);
-}
+/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {{ point(...args: unknown[]): unknown; clear(...args: unknown[]): unknown }} Api */
+
 // 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
-Object.assign(Chart, {
+export const Chart = Object.assign(/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(없음)·on<사건> 을 prop 으로 받는다
+ * @param {import("./types.js").ProviderProps<Api> & {  }} props
+ * @returns {React.ReactElement}
+ */ function Provider(props) {
+  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+}, {
+  // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
+  displayName: "Chart",
   Root: ChartRoot,
   Head: ChartHead,
   Titles: ChartTitles,
@@ -138,6 +144,6 @@ Object.assign(Chart, {
   Plot: ChartPlot,
   Tip: ChartTip,
   Table: ChartTable,
-  useApi: H.useApi,
+  useApi: /** @type {() => Api | null} */ (H.useApi),
   Headless: H
 });

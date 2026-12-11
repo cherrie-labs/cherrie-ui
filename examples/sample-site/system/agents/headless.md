@@ -181,6 +181,28 @@ const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 
 한 쪽에 React 루트를 여럿 띄우면 `useId`가 루트마다 같은 값을 내 id가 겹친다. 루트마다 `<CherrieRoot idPrefix="<이름>">`으로 감싼다. 서버 그리기는 `renderToString`의 `identifierPrefix`에도 같은 값을 준다.
 
+### 서버 구성요소에서 쓰기
+
+`cherrie/react`의 부품은 클라이언트 구성요소다. 부품 모듈마다 첫 줄에 `"use client"`가 있어서, 서버 구성요소(React Server Components)를 쓰는 프레임워크에서 가져와도 빌드가 깨지지 않는다.
+
+부품을 조립하는 파일에는 `"use client"`를 적는다. 서버 구성요소 파일에서는 `<Dialog.Trigger>`처럼 점으로 부위를 꺼낼 수 없다. React가 서버에서 클라이언트 모듈의 속성을 읽지 못하게 막기 때문이다. `icon()`과 `addIcons()`도 클라이언트 파일에서 부른다.
+
+```jsx
+"use client";
+import { Dialog } from "cherrie/react";
+
+export function DeleteProject() {
+  return (
+    <Dialog alert>
+      <Dialog.Trigger className="cherrie-btn cherrie-btn--danger">프로젝트 삭제</Dialog.Trigger>
+      …
+    </Dialog>
+  );
+}
+```
+
+서버 구성요소는 이 파일의 `DeleteProject`를 가져다 쓴다.
+
 ## 헤드리스만 쓰고 모양은 직접 정하기
 
 `createComponent`에 코어 명세를 주면 클래스가 없는 부품이 나온다. 부위 컴포넌트의 이름은 코어 부위 이름 그대로다(`Dialog.Opener`, `Dialog.Root`, `Dialog.Panel`). `cherrie/react`의 디자인 입힌 부품과 이름이 다르다(`Dialog.Trigger`, `Dialog.Overlay`, `Dialog.Content`).
@@ -214,7 +236,7 @@ const Dialog = createComponent(dialog);
 import { specs, start } from "cherrie/headless";
 
 const cherrie = start(specs);
-cherrie.get("dlg").open();
+cherrie.get("dlg")?.open?.();
 ```
 
 `start`는 문서의 `[data-cherrie]`를 찾아 붙이고, 이후 들어오고 빠지는 요소를 지켜본다. 뿌리가 문서에서 빠지면 그 부품이 적었던 속성을 처음 값으로 되돌린다.

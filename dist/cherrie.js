@@ -7458,7 +7458,10 @@ window.Cherrie = Cherrie;
       get(idOrEl) {
         attach(idOrEl);
         const inst = instanceOf(idOrEl);
-        return inst ? inst.machine.api : null;
+        return inst ? (
+          /** @type {import("./types.js").ComponentApi} */
+          inst.machine.api
+        ) : null;
       },
       /**
        * 그 뿌리(또는 그 안의 원본 요소)의 부품이 문서를 다시 읽는다. 속성이 아니라 속성값(option.selected = true)을 바꾸고
@@ -7763,6 +7766,14 @@ window.Cherrie = Cherrie;
   });
   var partmap = {};
 
+  // src/design/describe.js
+  var describe_exports = {};
+  __export(describe_exports, {
+    createDescribe: () => createDescribe,
+    createElementDecorator: () => createElementDecorator,
+    describeWith: () => describeWith
+  });
+
   // src/design/icons.js
   var icons_exports = {};
   __export(icons_exports, {
@@ -7867,36 +7878,35 @@ window.Cherrie = Cherrie;
     return set ? set[iconWeight(name, weight)] || null : null;
   }
 
-  // src/design/decorate.js
-  function classOf(component, part) {
-    const map = (
-      /** @type {Record<string, PartEntry | undefined>} */
-      partmap[component]
-    );
-    const p = map && map.parts[part];
-    return p && p.class || null;
-  }
-  function describe({ component, part, tag, attrs }, iconSource2) {
+  // src/design/describe.js
+  function describeWith(lookup2, { component, part, tag, attrs }, iconSource2) {
     const out = {};
-    const cls = classOf(component, part);
+    const p = lookup2(component, part);
+    const cls = p && p.class || null;
     if (cls) out.className = cls;
-    const map = (
-      /** @type {Record<string, PartEntry | undefined>} */
-      partmap[component]
-    );
-    const vars = map && map.parts[part] && map.parts[part].variants || {};
+    const vars = p && p.variants || {};
     Object.entries(vars).forEach(([prop, vmap]) => {
-      const v = attrs[`data-${prop}`];
+      const v = (
+        /** @type {string | undefined} */
+        attrs[`data-${prop}`]
+      );
       if (v !== void 0 && vmap[v]) out.className = [out.className, vmap[v]].filter(Boolean).join(" ");
     });
     if (tag === "svg" && attrs["data-icon"]) {
-      const name = attrs["data-icon"];
-      const weight = iconWeight(name, attrs["data-weight"]);
+      const name = (
+        /** @type {string} */
+        attrs["data-icon"]
+      );
+      const given = (
+        /** @type {string | undefined} */
+        attrs["data-weight"]
+      );
+      const weight = iconWeight(name, given);
       let html = iconInner(name, weight);
       let w = weight;
       if (html === null && iconSource2) {
-        html = iconSource2(name, attrs["data-weight"]);
-        w = attrs["data-weight"] || "regular";
+        html = iconSource2(name, given);
+        w = given || "regular";
       }
       if (html !== null && html !== void 0) {
         out.html = html;
@@ -7906,18 +7916,41 @@ window.Cherrie = Cherrie;
     }
     return out;
   }
-  function createDecorator(opts = {}) {
-    return (
-      /** @param {import("../headless/vanilla/index.js").DecorateArgs} args */
-      ({ component, part, element }) => {
-        const attrs = {};
-        for (const a of element.attributes) attrs[a.name] = a.value;
-        const d = describe({ component, part, tag: element.localName, attrs }, opts.iconSource);
-        if (d.className) element.classList.add(...d.className.split(" "));
-        if (d.html !== void 0) element.innerHTML = d.html;
-        Object.entries(d.attrs || {}).forEach(([k, v]) => element.setAttribute(k, v));
-      }
+  function createDescribe(maps) {
+    const lookup2 = (component, part) => {
+      const map = maps[component];
+      return map && map[part];
+    };
+    return (args, iconSource2) => describeWith(lookup2, args, iconSource2);
+  }
+  function createElementDecorator(describe2, opts = {}) {
+    return ({ component, part, element }) => {
+      const attrs = {};
+      for (const a of element.attributes) attrs[a.name] = a.value;
+      const d = describe2({ component, part, tag: element.localName, attrs }, opts.iconSource);
+      if (d.className) element.classList.add(...d.className.split(" "));
+      if (d.html !== void 0) element.innerHTML = d.html;
+      Object.entries(d.attrs || {}).forEach(([k, v]) => element.setAttribute(k, v));
+    };
+  }
+
+  // src/design/decorate.js
+  var lookup = (component, part) => {
+    const map = (
+      /** @type {Record<string, PartEntry | undefined>} */
+      partmap[component]
     );
+    return map && map.parts[part];
+  };
+  function classOf(component, part) {
+    const p = lookup(component, part);
+    return p && p.class || null;
+  }
+  function describe(args, iconSource2) {
+    return describeWith(lookup, args, iconSource2);
+  }
+  function createDecorator(opts = {}) {
+    return createElementDecorator(describe, opts);
   }
 
   // src/design/pressed-icons.js
@@ -8066,6 +8099,7 @@ window.Cherrie = Cherrie;
   // <stdin>
   define("classic/runtime.js", runtime_exports);
   define("design/decorate.js", decorate_exports);
+  define("design/describe.js", describe_exports);
   define("design/icons.js", icons_exports);
   define("design/partmap.js", partmap_exports);
   define("design/pressed-icons.js", pressed_icons_exports);

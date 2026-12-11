@@ -6,7 +6,7 @@
 //   - 그 밖의 속성(role, aria-*)은 늘(끄려면 undefined 를 준다)
 //   - 조건부 기본 prop(propsWhen)은 기본 태그일 때만(<Avatar as="a" aria-label> 에 role=img 가 붙지 않는다)
 import { TAG_BOUND, VOID_TAGS, reactProp } from './attrs.mjs';
-import { specExport, pascal } from './model.mjs';
+import { specExport, specImport, pascal } from './model.mjs';
 import { variantClass, renderDoc, variantType } from './jsdoc.mjs';
 
 /** 동작 공급자의 이름(overflow → Overflow) @param {string} b */
@@ -33,7 +33,7 @@ export function wrapText(children, Wrap) {
 
 /** index.d.ts 머리에 들어가는 코어 없는 부품의 부위 타입 */
 export const STATIC_DTS_HEAD = `/** 부위 태그의 요소 타입(HTML·SVG) */
-type PartElement<Tag extends string> = Tag extends keyof HTMLElementTagNameMap ? HTMLElementTagNameMap[Tag] : Tag extends keyof SVGElementTagNameMap ? SVGElementTagNameMap[Tag] : Element;
+export type PartElement<Tag extends string> = Tag extends keyof HTMLElementTagNameMap ? HTMLElementTagNameMap[Tag] : Tag extends keyof SVGElementTagNameMap ? SVGElementTagNameMap[Tag] : Element;
 
 /** 코어 없는 부품(순수 표현 부품)의 부위. 기본 태그의 속성과 변형 prop(V)을 받고(같은 이름의 네이티브 속성은 V 가 이긴다), as 로 다른 태그를 고르면 그 태그의 속성을 받는다 */
 export interface StaticPart<Tag extends keyof React.JSX.IntrinsicElements, V = {}> {
@@ -69,7 +69,7 @@ function partCode(m, p) {
   ].join(', ');
   const doc = [p.main ? `${m.component} 자신(${p.tag})` : `부위(${p.tag})`, p.note].filter(Boolean).join('. ');
   const fields = p.variants.map(v => `${v.prop}?: ${staticVariantType(v)}`);
-  const head = `/** ${doc} */\nconst ${fn} = React.forwardRef(${renderDoc(fields)}function ${fn}({ as, className, children, ${vprops.join(', ')}${vprops.length ? ', ' : ''}...props }, ref) {\n`;
+  const head = `/** ${doc} */\nconst ${fn} = forwardPart(${renderDoc(fields, 'unknown')}function ${fn}({ as, className, children, ${vprops.join(', ')}${vprops.length ? ', ' : ''}...props }, ref) {\n`;
   const tail = `});\n${fn}.displayName = ${q(p.main ? m.component : `${m.component}.${p.Name}`)};\n`;
   if (p.asIcon) {
     // 부위 자신이 아이콘(svg)이다. 클래스·속성은 svg 에 얹는다
@@ -87,7 +87,8 @@ function partCode(m, p) {
     Object.keys(bound).length ? `...(tag === ${q(p.tag)} ? ${objCode(bound, reactProp)} : {})` : null,
     Object.keys(always).length ? `...${objCode(always, reactProp)}` : null,
     p.variantTags.length ? '...(!as && vt ? vt.props : {})' : null,
-    ...p.propsWhen.map(w => `...(tag === ${q(p.tag)} && props[${q(w.key)}] ${w.absent ? '==' : '!='} null ? ${objCode(w.props, reactProp)} : {})`)
+    // 조건을 읽는 prop(aria-label 등)은 부위가 스스로 읽는 prop 이 아니라 요소로 가는 나머지에 있다
+    ...p.propsWhen.map(w => `...(tag === ${q(p.tag)} && /** @type {Record<string, unknown>} */ (props)[${q(w.key)}] ${w.absent ? '==' : '!='} null ? ${objCode(w.props, reactProp)} : {})`)
   ].filter(Boolean).join(', ');
   const text = p.wrapText ? `wrapText(children, ${m.component}${m.parts.find(x => x.name === p.wrapText.part).Name})` : 'children';
   const wrapped = p.wrapText && p.wrapText.unless ? `${p.wrapText.unless} ? children : ${text}` : text;
@@ -96,7 +97,7 @@ function partCode(m, p) {
   // 헤드리스 동작이 붙은 부위(behavior): 그 명세의 공급자 안에서 뿌리 부위로 그린다(태그는 as 로 넘긴다)
   const B = p.behavior && behaviorName(p.behavior);
   const body = B
-    ? `h(${B}, null, h(${B}.Root, { ${spread}, ...props, as: tag, ref, className: cx(${classArgs}) }${kidsArg}))`
+    ? `h(${B}, null, h(${B}.Root, { ${spread}, ...props, as: tag, ref: /** @type {React.Ref<Element>} */ (ref), className: cx(${classArgs}) }${kidsArg}))`
     : `h(tag, { ${spread}, ...props, ref, className: cx(${classArgs}) }${kidsArg})`;
   return `${head}${vt}  const tag = ${tagExpr};\n  return ${body};\n${tail}`;
 }
@@ -109,10 +110,10 @@ export function staticReactFile(m, headLine) {
   const main = m.parts.find(p => p.main);
   const subs = m.parts.filter(p => !p.main);
   const uses = s => m.parts.some(p => (s === 'icon' ? p.icon || p.asIcon : p.wrapText));
-  const imports = ['cx', ...(uses('icon') ? ['icon'] : []), ...(uses('wrap') ? ['wrapText'] : [])];
+  const imports = ['cx', 'forwardPart', ...(uses('icon') ? ['icon'] : []), ...(uses('wrap') ? ['wrapText'] : [])];
   const behaviors = [...new Set(m.parts.map(p => p.behavior).filter(Boolean))];
   const bImports = behaviors.length
-    ? `import { ${behaviors.map(b => `${specExport(b)} as ${specExport(b)}Spec`).join(', ')} } from "../headless/core/index.js";
+    ? `${behaviors.map(b => specImport(b, `${specExport(b)}Spec`)).join('\n')}
 import { createComponent } from "../headless/react/index.js";
 `
     : '';

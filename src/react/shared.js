@@ -3,9 +3,16 @@ import * as React from "react";
 import { iconInner, iconWeight } from "../design/icons.js";
 
 /**
- * 생성 부위 컴포넌트가 받는 prop. 태그 바꾸기(as)·클래스·자식 말고는 요소에 그대로 간다(공개 타입은 index.d.ts 가 부위마다 적는다)
- * @typedef {{ as?: React.ElementType, className?: string, children?: React.ReactNode, [prop: string]: unknown }} PartProps
+ * 생성 부위 컴포넌트가 스스로 읽는 prop. 태그 바꾸기(as)·클래스·자식 말고는 요소에 그대로 간다(그 요소의 속성 타입은 공개 선언 <부품>.d.ts 가 부위마다 적는다)
+ * @typedef {{ as?: React.ElementType, className?: string, children?: React.ReactNode }} PartProps
  */
+
+/**
+ * 코어 없는 부품의 부위를 만드는 React.forwardRef. 같은 함수이고 타입만 좁혔다: 그리기 함수가 요소(또는 null)를 돌려주면 만든 컴포넌트도 그것을 돌려준다.
+ * React 의 forwardRef 타입은 돌려주는 값을 ReactNode 로 넓혀서 공개 선언(StaticPart)과 견줄 수 없다
+ * @type {<P>(render: (props: P, ref: React.ForwardedRef<unknown>) => React.ReactElement | null) => ((props: P & React.RefAttributes<unknown>) => React.ReactElement | null) & { displayName?: string }}
+ */
+export const forwardPart = /** @type {never} */ (React.forwardRef);
 
 /**
  * 클래스 이름 잇기(빈 값과 겹친 이름은 뺀다. 두 부품의 부위를 as 로 한 요소에 겹치면 같은 클래스가 두 번 온다)

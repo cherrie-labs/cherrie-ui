@@ -70,7 +70,7 @@ export const datetimeInput = {
   controls: {
     value: {
       type: "string",
-      get: s => s.value,
+      get: (/** @type {DtState} */ s) => s.value,
       set: v => ({ type: "set-value", value: v }),
       normalize: v => (v != null && U.splitDateTime(String(v)) ? String(v) : "")
     }

@@ -17,7 +17,7 @@ import { sameValue } from "./values.js";
  *   transition: (state: S, event: MachineEvent, fx: Effect[]) => S,
  *   props: (state: S, part: string, key: string | undefined, send: (e: MachineEvent) => void) => PropBundle | null,
  *   children?: (state: S, part: string, send: (e: MachineEvent) => void, key?: string) => Array<VNode | string> | undefined,
- *   api?: (send: (e: MachineEvent) => void, get: () => S) => Record<string, (...args: any[]) => unknown>,
+ *   api?: (send: (e: MachineEvent) => void, get: () => S) => Record<string, (...args: never[]) => unknown>,
  *   onDestroy?: (state: S) => void,
  *   onConnect?: (send: (e: MachineEvent) => void, get: () => S) => (() => void),
  *   mount?: boolean,

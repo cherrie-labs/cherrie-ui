@@ -13,6 +13,42 @@ export function specExport(headless) {
   return headless.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 }
 
+/**
+ * 코어가 내보내는 이름 → 그 명세를 정의한 모듈(src/headless/core 의 파일)과 그 안의 이름.
+ * 생성 부품은 core/index.js 대신 이 모듈에서 명세를 바로 가져온다. index.js 는 명세 전부를 specs 에 담으므로
+ * 거기서 가져오면 부품 하나만 쓰는 앱의 묶음에 코어 전체가 딸려 온다
+ * @returns {Promise<Record<string, { file: string, name: string }>>}
+ */
+async function readSpecSources() {
+  const text = await fs.readFile(path.join(root, 'src/headless/core/index.js'), 'utf8');
+  /** @type {Record<string, { file: string, name: string }>} */
+  const local = {};
+  for (const m of text.matchAll(/^import \{([^}]+)\} from "\.\/([a-z0-9-]+\.js)";$/gm)) {
+    m[1].split(',').map(s => s.trim()).filter(Boolean).forEach(n => { local[n] = { file: m[2], name: n }; });
+  }
+  const out = { ...local };
+  // 다른 이름으로도 내보내는 것(export { tableOfContents as toc })
+  for (const m of text.matchAll(/^export \{([^}]+)\};$/gm)) {
+    for (const item of m[1].split(',')) {
+      const [from, to] = item.trim().split(/\s+as\s+/);
+      if (to && local[from]) out[to] = local[from];
+    }
+  }
+  return out;
+}
+const SPEC_SOURCES = await readSpecSources();
+
+/**
+ * 명세 하나를 그 정의 모듈에서 가져오는 import 줄
+ * @param {string} headless 명세 이름(data-cherrie 값)
+ * @param {string} as 가져와 부를 이름
+ */
+export function specImport(headless, as) {
+  const src = SPEC_SOURCES[specExport(headless)];
+  if (!src) throw new Error(`코어 index.js 에서 명세 ${headless}(${specExport(headless)})의 정의 모듈을 찾지 못했다. import { 이름 } from "./파일.js"; 꼴로 가져와 내보내는지 본다`);
+  return `import { ${src.name} as ${as} } from "../headless/core/${src.file}";`;
+}
+
 /** @returns {Promise<Array<{ file: string, map: any }>>} */
 export async function readPartmaps() {
   const dir = path.join(root, 'src/partmap');
@@ -117,7 +153,7 @@ export async function coreSpecs() {
  * 만들어 넣는 부위(generated)는 공개 부위로 내보내지 않는다. 생성 부품이 그 자리(Slot)에 스스로 그린다.
  * @typedef {{ name: string, rank: number, multi: boolean }} Slot
  *   rank 는 코어 generate 의 자리(0)와 fallback(1…) 순위. multi 면 자리 후보가 여럿이라 가장 앞선 후보 하나만 그린다(연결 층의 Slot)
- * @typedef {{ component: string, headless: string, specExport: string, apiMethods: string[], file: string, parts: PartModel[], options: string[], controls: string[], controlTypes: Record<string, string>, controlNullable: string[], optionTypes: Record<string, string>, iconSlots: any[], designExports: Array<{ from: string, names: string[] }>, unpublished: string }} ComponentModel
+ * @typedef {{ component: string, headless: string, specExport: string, apiMethods: string[], file: string, parts: PartModel[], options: string[], controls: string[], controlTypes: Record<string, string>, controlNullable: string[], optionTypes: Record<string, string>, iconSlots: any[], designExports: Array<{ from: string, names: string[] }>, unpublished: string, nested: string[], specParts: string[] }} ComponentModel
  */
 
 /**
@@ -251,7 +287,11 @@ export async function buildModels() {
       controlTypes: Object.fromEntries(Object.entries(spec.controls || {}).map(([k, c]) => [k, c.type || 'unknown'])),
       iconSlots: map.iconSlots || [],
       designExports: map.designExports || [],
-      unpublished: map.unpublished || ''
+      unpublished: map.unpublished || '',
+      // 코어 부위 이름 전부. 헤드리스 부품(<부품>.Headless)의 부위 컴포넌트 타입을 이 이름으로 적는다
+      specParts: Object.keys(spec.parts),
+      // 중첩 부품(명세의 nested)의 이름. 생성 부품이 그 부품의 클래스 표도 함께 읽는다(Toolbar 더보기의 Menu)
+      nested: (spec.nested || []).map(s => s.name)
     });
   }
   return out;
@@ -280,7 +320,7 @@ function buildStaticModel(file, map) {
     asIcon: p.asIcon || null, iconWeight: p.iconWeight || null, wrapText: p.wrapText || null, allowNative: p.allowNative || [],
     behavior: p.behavior || null
   }));
-  return { component: map.component, headless: "", specExport: "", apiMethods: [], static: true, file, parts, options: [], controls: [], optionTypes: {}, controlTypes: {}, iconSlots: [], designExports: [], unpublished: "" };
+  return { component: map.component, headless: "", specExport: "", apiMethods: [], static: true, file, parts, options: [], controls: [], optionTypes: {}, controlTypes: {}, iconSlots: [], designExports: [], unpublished: "", nested: [], specParts: [] };
 }
 
 /** 대응표가 부르는 아이콘(부위의 icon, 아이콘 자리). "*" 는 앱이 등록한다 */

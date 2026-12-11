@@ -7,20 +7,26 @@
 //   1. 내보낸 값 이름이 같다(d.ts 에만 있으면 실행 때 undefined, JS 에만 있으면 TypeScript 사용자가 못 쓴다)
 //   2. 함수인지 아닌지가 같다
 //   3. 함수의 인자 수가 같다(나머지 인자는 빼고 센다)
-//   4. 구현의 타입이 d.ts 의 타입에 대입된다(구현이 d.ts 가 약속한 인자·반환을 지킨다). 구현 쪽이 any 면 대조할 수 없어 「미검증」으로 센다
-// 미검증 수는 줄어야 할 일이라 출력만 하고 실패로 치지 않는다. 1~4 가운데 하나라도 어긋나면 종료 코드 1 이다.
+//   4. 구현의 타입이 d.ts 의 타입에 대입된다(구현이 d.ts 가 약속한 인자·반환을 지킨다). 구현 쪽이 any 면 대조할 수 없어 「미검증」이다
+//   5. 부품 명세의 d.ts 가 적은 부위 이름(ComponentSpec<"root" | …>)이 구현의 부위 이름(Object.keys(spec.parts))과 같다
+// 1~5 가운데 하나라도 어긋나거나 미검증이 하나라도 있으면 종료 코드 1 이다(공개 값의 구현 타입은 any 가 아니어야 한다).
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
+import { pathToFileURL } from "node:url";
 import { HERE, ROOT, rel } from "./lib.mjs";
 import { declOf, emitDeclarations } from "./decl.mjs";
 
 /** 대조할 짝: 공개 d.ts ↔ 구현. 공개 진입점이 싣는 d.ts 가 모두 들어야 한다(아래에서 확인) */
 export const PAIRS = [
+  { dts: "src/headless/index.d.ts", js: "src/headless/index.js" },
   { dts: "src/headless/core/index.d.ts", js: "src/headless/core/index.js" },
+  { dts: "src/headless/vanilla/index.d.ts", js: "src/headless/vanilla/index.js" },
   { dts: "src/headless/react/index.d.ts", js: "src/headless/react/index.js" },
   { dts: "src/react/index.d.ts", js: "src/react/index.js" }
 ];
+/** 부품 명세를 내보내는 짝. 부위 이름을 실행 값과 견준다 */
+const SPEC_PAIR = "src/headless/core/index.d.ts";
 const ALLOW = path.join(HERE, "dts-allow.json");
 const PATHS = {
   react: [path.join(HERE, "node_modules/@types/react")],
@@ -103,14 +109,47 @@ export function compare() {
       }
     }
   }
-  return { errors, unverified, compared };
+  return { errors, unverified, compared, specParts: declaredParts(checker, program.getSourceFile(path.join(ROOT, SPEC_PAIR))) };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+/**
+ * d.ts 가 명세마다 적은 부위 이름: { 내보낸 이름: 이름들 | null }. ComponentSpec 의 타입 전용 표지(__parts)의 인자 타입에서 읽는다.
+ * 이름을 적지 않았으면(string) null 이다
+ */
+function declaredParts(checker, file) {
+  /** @type {Record<string, string[] | null>} */
+  const out = {};
+  for (const [name, t] of valueExports(checker, file)) {
+    const marker = t.getProperty("__parts");
+    if (!marker || !t.getProperty("create")) continue;
+    const sig = checker.getNonNullableType(checker.getTypeOfSymbolAtLocation(marker, file)).getCallSignatures()[0];
+    const param = sig && sig.getParameters()[0];
+    const pt = param && checker.getTypeOfSymbolAtLocation(param, file);
+    const members = pt ? (pt.isUnion() ? pt.types : [pt]) : [];
+    out[name] = members.length && members.every((m) => m.isStringLiteral()) ? members.map((m) => m.value) : null;
+  }
+  return out;
+}
+
+/** 5번: d.ts 의 부위 이름 ↔ 구현의 부위 이름 */
+export async function compareSpecParts(specParts) {
+  const impl = await import(pathToFileURL(path.join(ROOT, "src/headless/core/index.js")).href);
+  const errors = [];
+  for (const [name, declared] of Object.entries(specParts)) {
+    const spec = impl[name];
+    if (!spec || !spec.parts) continue;
+    const actual = Object.keys(spec.parts);
+    const same = declared && declared.length === actual.length && actual.every((p) => declared.includes(p));
+    if (!same) errors.push({ key: `${SPEC_PAIR} › ${name}`, msg: `d.ts 의 부위 이름이 구현과 다르다. 고칠 줄: export declare const ${name}: ComponentSpec<${actual.map((p) => JSON.stringify(p)).join(" | ")}>;` });
+  }
+  return errors;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const allow = JSON.parse(fs.readFileSync(ALLOW, "utf8")).mismatches;
-  const { errors, unverified, compared } = compare();
-  for (const u of unverified) console.log(`미검증: ${u}`);
-  const failed = [];
+  const { errors: typeErrors, unverified, compared, specParts } = compare();
+  const errors = [...typeErrors, ...(await compareSpecParts(specParts))];
+  const failed = unverified.map((u) => `${u}. 공개 값의 구현 타입은 any 가 아니어야 한다(JSDoc 으로 타입을 단다)`);
   const seen = new Set();
   for (const e of errors) {
     if (e.key in allow) {
@@ -120,7 +159,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   // 알려진 어긋남이 풀렸으면 목록에서 빼게 한다(목록은 줄어들기만 한다)
   for (const key of Object.keys(allow)) if (!seen.has(key)) failed.push(`${key}: 더는 어긋나지 않는다. ${rel(ALLOW)} 에서 뺀다`);
-  console.log(`d.ts ↔ 구현: 짝 ${PAIRS.length}개, 내보낸 값 ${compared}개 대조, 미검증 ${unverified.length}개, 알려진 어긋남 ${seen.size}개, 새 어긋남 ${failed.length}개`);
+  console.log(`d.ts ↔ 구현: 짝 ${PAIRS.length}개, 내보낸 값 ${compared}개 대조, 부위 이름을 견준 명세 ${Object.keys(specParts).length}개, 미검증 ${unverified.length}개, 알려진 어긋남 ${seen.size}개, 새 어긋남·미검증 ${failed.length}개`);
   if (failed.length) {
     for (const e of failed) console.error(`실패: ${e}`);
     process.exit(1);

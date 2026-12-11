@@ -26,7 +26,7 @@ export const stepper = {
     labelUpcoming: { attr: "data-label-upcoming" }
   },
   controls: {
-    step: { type: "number", get: s => s.index, set: v => ({ type: "set", index: v, silent: true }), normalize: v => Number(v) || 0 }
+    step: { type: "number", get: (/** @type {{ index: number }} */ s) => s.index, set: v => ({ type: "set", index: v, silent: true }), normalize: v => Number(v) || 0 }
   },
   create: init => createStepper(init)
 };

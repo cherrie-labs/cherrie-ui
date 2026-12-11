@@ -199,7 +199,7 @@ function createPagination(init) {
     controls: pagination.controls,
     api: (send, get) => ({
       /** set(3) · set(3, true)(조용히) · set({ total, page, count, size, silent }) */
-      set: (arg, silent) => {
+      set: (/** @type {number | { silent?: boolean }} */ arg, /** @type {boolean | undefined} */ silent) => {
         const obj = typeof arg === "object" && arg;
         send({ type: "set", patch: obj ? arg : { page: arg }, silent: obj ? !!arg.silent : !!silent });
       },

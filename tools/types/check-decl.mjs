@@ -9,6 +9,7 @@
 //    다름: any 는 없는데 서로 대입되지 않는다(JSDoc 과 d.ts 중 하나가 틀림)
 // 2. 생성 선언 파일마다 any 키워드 수를 decl-any-baseline.json 과 견준다. 늘면 실패, 줄면 통과하고 --update 하라고 알린다.
 //    이 수가 0 이 되면 공개 타입 any 0 을 생성 선언으로 지킬 수 있다.
+import { pathToFileURL } from "node:url";
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
@@ -78,7 +79,7 @@ export function compareDecl() {
   return { rows, counts: anyCounts() };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { rows, counts } = compareDecl();
   for (const pair of PAIRS) {
     const mine = rows.filter((r) => r.file === pair.dts);

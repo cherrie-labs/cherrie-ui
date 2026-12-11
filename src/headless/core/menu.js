@@ -58,7 +58,7 @@ export const menu = {
   controls: {
     open: {
       type: "boolean",
-      get: s => s.open,
+      get: (/** @type {MenuState} */ s) => s.open,
       set: v => (v ? { type: "open", focusFirst: true } : { type: "close", returnFocus: true }),
       normalize: v => !!v
     }

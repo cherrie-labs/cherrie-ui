@@ -6,7 +6,7 @@
 //    모르는 아이콘 알림, 파이썬(scripts/parts.py)과 문서 사이트(assets/parts-url.js) 두 구현이 부품마다 같은 답.
 // 3. 더한 아이콘 그리기: Button 묶음만으로 미리보기에 없는 아이콘(arrow-right)은 빈 <i> 로 남고(이 결함을 막으려고 더하는 길이 있다),
 //    그 아이콘을 더한 묶음은 svg 로 그린다.
-// 2. 그림 비교: 대표 부품·템플릿 미리보기를 ① 원본(tokens.css + bundle.css + bundle.js) ② 전체 압축판(armatura.min.*)
+// 2. 그림 비교: 대표 부품·템플릿 미리보기를 ① 원본(tokens.css + bundle.css + bundle.js) ② 전체 압축판(cherrie.min.*)
 //    ③ 그 부품의 묶음만(resolve 결과 파일을 차례대로 이은 것 — jsDelivr combine 이 하는 일)으로 그려 ①과 화소를 견준다.
 //    ④ install.sh 로 그 부품만 원본(주석 있는 src 파일)으로 받은 두 파일. 압축판(--min) 설치는 ③과 같은 파일을 같은 차례로 잇는다(scripts/test_install.py).
 //    1200 밝음·1200 어두움·390 밝음. 다른 화소가 하나라도 있으면 실패다. 시연용 조작부(pv-demo)는 세 그림 모두에서 걷는다.

@@ -66,7 +66,7 @@ export function createFormat(opts = {}) {
     return out;
   }
 
-  /** @param {unknown} v @param {string} [style] */
+  /** @param {unknown} v @param {string} [style] @returns {string} */
   function date(v, style) {
     const d = toDate(v);
     if (!d) return DASH;
@@ -82,7 +82,7 @@ export function createFormat(opts = {}) {
     }
   }
 
-  /** 하루가 넘은 시각은 날짜로: 「12월 3일」, 해가 다르면 「2025년 12월 3일」 @param {unknown} v @param {unknown} [now] */
+  /** 하루가 넘은 시각은 날짜로: 「12월 3일」, 해가 다르면 「2025년 12월 3일」 @param {unknown} v @param {unknown} [now] @returns {string} */
   function day(v, now) {
     const d = toDate(v);
     if (!d) return DASH;
@@ -93,7 +93,7 @@ export function createFormat(opts = {}) {
     return dtf(same ? "md" : "ymd", same ? { month: "short", day: "numeric" } : { year: "numeric", month: "short", day: "numeric" }).format(d);
   }
 
-  /** 「방금」·「3분 전」·「2시간 후」, 하루가 넘으면 날짜. now 가 없으면 지금 @param {unknown} v @param {unknown} [now] */
+  /** 「방금」·「3분 전」·「2시간 후」, 하루가 넘으면 날짜. now 가 없으면 지금 @param {unknown} v @param {unknown} [now] @returns {string} */
   function relative(v, now) {
     const d = toDate(v);
     if (!d) return DASH;
@@ -109,7 +109,7 @@ export function createFormat(opts = {}) {
     return day(d, base);
   }
 
-  /** @param {unknown} n @param {FormatOptions} [o] */
+  /** @param {unknown} n @param {FormatOptions} [o] @returns {string} */
   function number(n, o) {
     const x = num(n);
     if (x === null) return DASH;
@@ -117,7 +117,7 @@ export function createFormat(opts = {}) {
     return nf(`n${d}`, { minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
   }
 
-  /** n 은 비율이다(0.256 → 25.6%) @param {unknown} n @param {FormatOptions} [o] */
+  /** n 은 비율이다(0.256 → 25.6%) @param {unknown} n @param {FormatOptions} [o] @returns {string} */
   function percent(n, o) {
     const x = num(n);
     if (x === null) return DASH;
@@ -125,7 +125,7 @@ export function createFormat(opts = {}) {
     return nf(`p${d}`, { style: "percent", minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
   }
 
-  /** @param {unknown} n @param {string} [code] */
+  /** @param {unknown} n @param {string} [code] @returns {string} */
   function currency(n, code) {
     const x = num(n);
     if (x === null) return DASH;

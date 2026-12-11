@@ -37,7 +37,7 @@ export const hoverCard = {
     role: { part: "card", attr: "role" }
   },
   controls: {
-    open: { type: "boolean", get: s => s.open, set: v => ({ type: v ? "show" : "hide" }), normalize: v => !!v }
+    open: { type: "boolean", get: (/** @type {HoverCardState} */ s) => s.open, set: v => ({ type: v ? "show" : "hide" }), normalize: v => !!v }
   },
   create: init => createHoverCard(init)
 };

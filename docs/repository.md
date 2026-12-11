@@ -13,7 +13,7 @@
 | `src/classic` | 스크립트 태그 묶음의 실행 조각 원천 `runtime.js`. 바닐라 연결 층, DOM 효과, 디자인 꾸밈을 이어 `h-runtime.js`가 된다. `scripts/build_classic.mjs`가 코어 모듈마다 만든 조각(`h-<모듈>.js`)과 시작 조각(`h-start.js`)과 함께 `scripts/js_sources.py`가 정한 차례로 `components/bundle.js`·`dist/`에 실린다 |
 | `src/headless` | 0.2 헤드리스 원본. `core/`는 DOM을 모르는 상태 기계와 속성 묶음(부품마다 한 파일), `dom/`은 효과 실행기, `vanilla/`는 바닐라 연결 층, `react/`·`vue/`는 React·Vue 연결 층(부위 컴포넌트 공장. 공통 일은 `dom/instance.js`). 계약은 `src/headless/CONTRACT.md` |
 | `src/partmap` | 부위 대응표 원천. 헤드리스 부품마다 JSON 하나에 부위 → 클래스·변형·기본 prop·아이콘을 적는다. 꼴은 `src/partmap/README.md` |
-| `src/design` | 디자인 묶음. `decorate.js`(손으로 씀)가 대응표로 클래스·아이콘을 단다. `partmap.js`·`icons.js`는 생성물 |
+| `src/design` | 디자인 묶음. `decorate.js`(손으로 씀)가 대응표로 클래스·아이콘을 단다. `describe.js`(손으로 씀)는 부품별 클래스 표로 같은 일을 하는 공용 부분이고 생성 React 부품이 쓴다. `partmap.js`·`icons.js`·`classes/<이름>.js`(부품별 클래스 표)는 생성물 |
 | `src/react`·`src/vue` | 스타일 입힌 React 부품(넷)·Vue 부품(시범: Dialog). 생성물이라 고치지 않는다. 원천은 대응표와 `scripts/gen/` 틀 |
 | `scripts/gen` | 생성기. `model.mjs`(대응표 + 코어 명세 → 부품 모형), 프레임워크마다 틀 하나(`react.mjs`·`vue.mjs`), `build.mjs`(전부 쓰기) |
 | `tools/headless` | 헤드리스 시험과 미리보기 서버. `node tools/headless/test-core.mjs`(코어 단위), `node tools/headless/test-browser.mjs`(옛 미리보기·경계 장면 쪽 `edge.html`과 동작·캡처 비교), `node tools/headless/serve.mjs`(미리보기에 지금 묶음을 끼운 쪽을 내는 서버), `node tools/headless/test-partmap.mjs`(대응표와 CSS·코어 맞춤). 장면은 `scenarios.mjs`. 견줄 옛 쪽은 작업 트리가 아니라 `legacy.json`이 적은 태그의 파일이다(`legacy.mjs`가 git 폴더 안에 풀어 `/legacy/` 주소로 낸다) |

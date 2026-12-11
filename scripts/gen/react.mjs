@@ -6,7 +6,7 @@
 
 import { staticReactFile, staticReactDts, STATIC_DTS_HEAD, REACT_SHARED_EXTRA } from './static-react.mjs';
 import { TAG_BOUND } from './attrs.mjs';
-import { specExport, pascal } from './model.mjs';
+import { specExport, specImport, pascal } from './model.mjs';
 import { variantClass, renderDoc, variantType } from './jsdoc.mjs';
 
 const HEAD = src => `/* 생성물 — 고치지 않는다. 원천: ${src} + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */\n`;
@@ -59,6 +59,32 @@ function partCode(m, p) {
 
 const pascalOf = (m, name) => m.parts.find(p => p.name === name).Name;
 
+/** 제어 값의 타입(코어 ControlSpec.type). 받는 값은 null 도 된다(값 없음), 알리는 값은 코어의 꼴이다 */
+const ctlType = t => (t === 'boolean' ? 'boolean' : t === 'string' ? 'string' : t === 'number' ? 'number' : t === 'string[]' ? 'readonly string[]' : 'unknown');
+const ctlIn = t => (t === 'string' ? 'string | null' : t === 'number' ? 'number | null' : t === 'string[]' ? 'readonly string[] | null' : ctlType(t));
+
+/** 명령형 API 의 타입: 이름은 코어 명세에서 읽는다(인자·돌려주는 값의 타입은 코어가 적지 않아 unknown). 생성 JS 의 JSDoc 과 공개 선언이 같은 식을 쓴다 */
+const apiType = m => `{ ${m.apiMethods.map(n => `${n}(...args: unknown[]): unknown`).join('; ')} }`;
+
+/** 공급자가 공통 prop 에 더해 받는 것(옵션과 제어 값). 생성 JS 의 JSDoc 과 공개 선언이 같은 식을 쓴다 */
+const ownProps = m => [
+  // 제어 값과 이름이 같은 옵션(Dialog 의 open)은 제어 값으로만 적는다
+  ...m.options.filter(o => !m.controls.includes(o)).map(o => `${o}?: ${m.optionTypes[o]}`),
+  ...m.controls.flatMap(c => {
+    const t = m.controlTypes[c];
+    const C = `${c[0].toUpperCase()}${c.slice(1)}`;
+    // 알리는 값이 null 일 수 있으면(ControlSpec.nullable) 인자 타입에 null 을 더한다
+    const out = m.controlNullable.includes(c) ? `${ctlType(t)} | null` : ctlType(t);
+    return [`${c}?: ${ctlIn(t)}`, `default${C}?: ${ctlIn(t)}`, `on${C}Change?: (${c}: ${out}) => void`];
+  })
+].join('; ');
+
+/** 코어 부위 이름의 합집합 타입. 헤드리스 부품(<부품>.Headless)의 타입에 실어 없는 부위가 타입 오류가 되게 한다. 생성 JS 의 JSDoc 과 공개 선언이 같은 식을 쓴다 */
+const partNames = m => m.specParts.map(q).join(' | ');
+
+/** 클래스 표를 부르는 이름(중첩 부품의 표는 그 부품 이름을 앞에 단다: menuClasses) */
+const classesName = name => `${specExport(name)}Classes`;
+
 /** @param {import('./model.mjs').ComponentModel} m */
 function componentFile(m) {
   if (m.static) return staticReactFile(m, HEAD(m.file));
@@ -66,30 +92,41 @@ function componentFile(m) {
   // 만들어 넣는 부위를 쓰는 부위보다 먼저 선언한다
   const order = [...parts.filter(p => p.generated), ...parts.filter(p => !p.generated)];
   const behaviors = [...new Set(parts.filter(p => p.kind === 'design').map(p => p.behavior).filter(Boolean))];
-  const bSpecs = behaviors.map(b => `, ${specExport(b)} as ${specExport(b)}Spec`).join('');
+  const bImports = behaviors.map(b => `${specImport(b, `${specExport(b)}Spec`)}\n`).join('');
   const bDefs = behaviors.map(b => `/** 헤드리스 동작 ${b}(넘침 표시 등)을 붙이는 공급자 */\nconst ${pascal(b)} = createComponent(${specExport(b)}Spec, { displayName: ${q(pascal(b))} });\n`).join('');
+  // 꾸미기가 읽는 표: 이 부품과 중첩 부품(명세의 nested)의 것만. 대응표 전체를 읽지 않아 부품 하나만 쓰는 앱의 묶음이 작다
+  const nestedImports = m.nested.map(n => `import { classes as ${classesName(n)} } from "../design/classes/${n}.js";\n`).join('');
+  const maps = [`${q(m.headless)}: classes`, ...m.nested.map(n => `${q(n)}: ${classesName(n)}`)].join(', ');
+  // decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다. 중첩 부품이 없으면 부를 일이 없다
+  const nestedOpt = m.nested.length ? ' decorateElement: createElementDecorator(describe),' : '';
   return `${HEAD(m.file)}import * as React from "react";
-import { ${m.specExport} as spec${bSpecs} } from "../headless/core/index.js";
-import { createComponent } from "../headless/react/index.js";
-import { describe, createDecorator } from "../design/decorate.js";
-import { cx, icon } from "./shared.js";
+${specImport(m.headless, 'spec')}
+${bImports}import { createComponent } from "../headless/react/index.js";
+import { createDescribe${m.nested.length ? ', createElementDecorator' : ''} } from "../design/describe.js";
+import { classes } from "../design/classes/${m.headless}.js";
+${nestedImports}import { cx, icon } from "./shared.js";
 
 const h = React.createElement;
-// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
-const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: ${q(m.component)} });
+/** 이 부품${m.nested.length ? `과 중첩 부품(${m.nested.join(', ')})` : ''}의 클래스 표만 읽는 꾸미기 */
+const describe = createDescribe({ ${maps} });
+// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<${partNames(m)}>} */ (spec), { decorate: describe,${nestedOpt} displayName: ${q(m.component)} });
 ${bDefs}
 ${order.map(p => partCode(m, p)).join('\n')}
-/**
- * 공급자. DOM 을 그리지 않는다. 옵션(${m.options.join(', ') || '없음'})·제어 값(${m.controls.join(', ') || '없음'})·on<사건> 을 prop 으로 받는다
- * @param {import("../headless/react/index.js").ProviderProps} props
- */
-export function ${m.component}(props) {
-  return h(H, props);
-}
+/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {${apiType(m)}} Api */
+
 // 만들어 넣는 부위(${parts.filter(p => p.generated).map(p => p.Name).join(', ') || '없음'})는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
-Object.assign(${m.component}, {
+export const ${m.component} = Object.assign(/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(${m.options.join(', ') || '없음'})·제어 값(${m.controls.join(', ') || '없음'})·on<사건> 을 prop 으로 받는다
+ * @param {import("./types.js").ProviderProps<Api> & { ${ownProps(m)} }} props
+ * @returns {React.ReactElement}
+ */ function Provider(props) {
+  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+}, {
+  // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
+  displayName: ${q(m.component)},
 ${parts.filter(p => !p.generated).map(p => `  ${p.Name}: ${m.component}${p.Name},`).join('\n')}
-  useApi: H.useApi,
+  useApi: /** @type {() => Api | null} */ (H.useApi),
   Headless: H
 });
 `;
@@ -100,9 +137,16 @@ function sharedFile() {
 import { iconInner, iconWeight } from "../design/icons.js";
 
 /**
- * 생성 부위 컴포넌트가 받는 prop. 태그 바꾸기(as)·클래스·자식 말고는 요소에 그대로 간다(공개 타입은 index.d.ts 가 부위마다 적는다)
- * @typedef {{ as?: React.ElementType, className?: string, children?: React.ReactNode, [prop: string]: unknown }} PartProps
+ * 생성 부위 컴포넌트가 스스로 읽는 prop. 태그 바꾸기(as)·클래스·자식 말고는 요소에 그대로 간다(그 요소의 속성 타입은 공개 선언 <부품>.d.ts 가 부위마다 적는다)
+ * @typedef {{ as?: React.ElementType, className?: string, children?: React.ReactNode }} PartProps
  */
+
+/**
+ * 코어 없는 부품의 부위를 만드는 React.forwardRef. 같은 함수이고 타입만 좁혔다: 그리기 함수가 요소(또는 null)를 돌려주면 만든 컴포넌트도 그것을 돌려준다.
+ * React 의 forwardRef 타입은 돌려주는 값을 ReactNode 로 넓혀서 공개 선언(StaticPart)과 견줄 수 없다
+ * @type {<P>(render: (props: P, ref: React.ForwardedRef<unknown>) => React.ReactElement | null) => ((props: P & React.RefAttributes<unknown>) => React.ReactElement | null) & { displayName?: string }}
+ */
+export const forwardPart = /** @type {never} */ (React.forwardRef);
 
 /**
  * 클래스 이름 잇기(빈 값과 겹친 이름은 뺀다. 두 부품의 부위를 as 로 한 요소에 겹치면 같은 클래스가 두 번 온다)
@@ -148,8 +192,9 @@ export { createComponent, CherrieRoot } from "../headless/react/index.js";
 ${designExportLines(models)}${unpub}`;
 }
 
-function dtsFile(models) {
-  const partType = (m, p) => {
+/** 헤드리스 부품 하나의 공개 선언(<부품>.d.ts 의 몸) */
+function headlessDts(m) {
+  const partType = p => {
     const variants = p.variants.map(v => `${v.prop}?: ${variantType(v)}`);
     const extra = ['as?: React.ElementType', ...variants].join('; ');
     // ref 는 부위 태그의 요소(Dialog.Root → HTMLDialogElement). as 로 태그를 바꾸면 그 요소가 오지만 타입은 기본 태그를 따른다
@@ -160,29 +205,25 @@ function dtsFile(models) {
     const tagMap = p.tag === 'svg' ? 'SVGElementTagNameMap' : 'HTMLElementTagNameMap';
     return `React.ForwardRefExoticComponent<${own} & { ${extra} } & React.RefAttributes<${tagMap}[${q(p.tag)}]>>`;
   };
-  /** 제어 값의 타입(코어 ControlSpec.type). 받는 값은 null 도 된다(값 없음), 알리는 값은 코어의 꼴이다 */
-  const ctlType = t => (t === 'boolean' ? 'boolean' : t === 'string' ? 'string' : t === 'number' ? 'number' : t === 'string[]' ? 'readonly string[]' : 'unknown');
-  const ctlIn = t => (t === 'string' ? 'string | null' : t === 'number' ? 'number | null' : t === 'string[]' ? 'readonly string[] | null' : ctlType(t));
-  const comp = m => {
-    if (m.static) return staticReactDts(m);
-    const own = [
-      // 제어 값과 이름이 같은 옵션(Dialog 의 open)은 제어 값으로만 적는다
-      ...m.options.filter(o => !m.controls.includes(o)).map(o => `${o}?: ${m.optionTypes[o]}`),
-      ...m.controls.flatMap(c => {
-        const t = m.controlTypes[c];
-        const C = `${c[0].toUpperCase()}${c.slice(1)}`;
-        // 알리는 값이 null 일 수 있으면(ControlSpec.nullable) 인자 타입에 null 을 더한다
-        const out = m.controlNullable.includes(c) ? `${ctlType(t)} | null` : ctlType(t);
-        return [`${c}?: ${ctlIn(t)}`, `default${C}?: ${ctlIn(t)}`, `on${C}Change?: (${c}: ${out}) => void`];
-      })
-    ].join('; ');
-    const parts = m.parts.filter(p => p.kind !== 'vnode' && !p.generated).map(p => `  ${p.Name}: ${partType(m, p)};`).join('\n');
-    // 명령형 API: 이름은 코어 명세에서 읽는다(인자·돌려주는 값의 타입은 코어가 적지 않아 unknown)
-    const api = `{ ${m.apiMethods.map(n => `${n}(...args: unknown[]): unknown`).join('; ')} }`;
-    return `export declare const ${m.component}: ((props: ProviderProps<${api}> & { ${own} }) => React.ReactElement) & {\n${parts}\n  useApi(): ${api} | null;\n  Headless: HeadlessComponent;\n};`;
-  };
-  return `${HEAD('src/partmap/*.json')}import type * as React from "react";
+  const parts = m.parts.filter(p => p.kind !== 'vnode' && !p.generated).map(p => `  ${p.Name}: ${partType(p)};`).join('\n');
+  const api = apiType(m);
+  return `export declare const ${m.component}: ((props: ProviderProps<${api}> & { ${ownProps(m)} }) => React.ReactElement) & {\n${parts}\n  useApi(): ${api} | null;\n  Headless: HeadlessComponent<${partNames(m)}>;\n};`;
+}
+
+/** 부품 하나의 공개 선언 파일(src/react/<부품>.d.ts). 구현(<부품>.js)과 맞는지는 tools/types/check-dts.mjs 가 본다 */
+function componentDts(m) {
+  if (m.static) return `${HEAD(m.file)}import type * as React from "react";\nimport type { StaticPart } from "./types.js";\n\n${staticReactDts(m)}\n`;
+  return `${HEAD(m.file)}import type * as React from "react";
 import type { HeadlessComponent } from "../headless/react/index.js";
+import type { ProviderProps } from "./types.js";
+
+${headlessDts(m)}
+`;
+}
+
+/** 생성 부품이 함께 쓰는 타입(src/react/types.d.ts). 구현의 JSDoc 과 부품별 공개 선언이 이 파일 하나를 함께 읽는다 */
+function typesDts() {
+  return `${HEAD('scripts/gen/react.mjs')}import type * as React from "react";
 
 /**
  * 공급자 공통 prop. on<사건> 은 코어가 내는 cherrie-<부품>:<사건> 을 받는다(onSelect, onQuery, onCreate …).
@@ -203,9 +244,14 @@ export interface ProviderProps<Api = Record<string, (...args: unknown[]) => unkn
 /** 부품의 명령형 API 타입: React.useRef<ApiOf<typeof Dialog> | null>(null) 로 apiRef 에 준다 */
 export type ApiOf<C> = C extends { useApi(): infer A } ? NonNullable<A> : never;
 
-${published(models).map(comp).join('\n\n')}
+${STATIC_DTS_HEAD}`;
+}
 
-${STATIC_DTS_HEAD}
+function dtsFile(models) {
+  return `${HEAD('src/partmap/*.json')}import type * as React from "react";
+
+export type { ProviderProps, ApiOf, StaticPart } from "./types.js";
+${published(models).map(m => `export { ${m.component} } from "./${m.component}.js";`).join('\n')}
 export declare function icon(name: string, weight?: "regular" | "bold" | "fill", extra?: Record<string, unknown>): React.ReactElement;
 export declare function addIcons(data: Record<string, Partial<Record<"regular" | "bold" | "fill", string>>>): void;
 export { createComponent, CherrieRoot } from "../headless/react/index.js";
@@ -214,7 +260,10 @@ ${designExportLines(models)}`;
 
 /** @param {import('./model.mjs').ComponentModel[]} models */
 export function files(models) {
-  const out = { 'src/react/shared.js': sharedFile(), 'src/react/index.js': indexFile(models), 'src/react/index.d.ts': dtsFile(models) };
-  models.forEach(m => { out[`src/react/${m.component}.js`] = componentFile(m); });
+  const out = { 'src/react/shared.js': sharedFile(), 'src/react/index.js': indexFile(models), 'src/react/index.d.ts': dtsFile(models), 'src/react/types.d.ts': typesDts() };
+  models.forEach(m => {
+    out[`src/react/${m.component}.js`] = componentFile(m);
+    out[`src/react/${m.component}.d.ts`] = componentDts(m);
+  });
   return out;
 }
