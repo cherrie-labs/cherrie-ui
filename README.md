@@ -4,11 +4,9 @@ Cherrie UI는 헤드리스 층과 디자인 층 두 겹으로 된 웹 디자인 
 
 개인 용도로 만든 디자인 시스템이다. MIT 라이선스로 자유롭게 가져다 쓸 수 있다.
 
-![붓을 든 동그란 캐릭터 양옆에 화면 부품 견본이 놓여 있다. 왼쪽 부품은 선만 있고 오른쪽 부품은 색이 칠해져 있다](docs/cherrie-hero.svg)
+![체리 상징 양옆에 화면 부품 견본이 놓여 있다. 왼쪽 부품은 선만 있고 오른쪽 부품은 색이 칠해져 있다](docs/cherrie-hero.svg)
 
 **문서 사이트: https://cherrie-labs.github.io/cherrie-ui/** — 컴포넌트·템플릿·기초 규칙·패턴을 눌러 보며 읽는다. 규칙과 사용법의 상세는 모두 문서 사이트에 있다.
-
-0.1까지의 이름은 Armatura였다. 0.2에서 이름과 클래스 접두가 바뀌었고, 옮기는 법은 아래 「0.1에서 옮기기」에 있다.
 
 ## 두 겹
 
@@ -23,10 +21,21 @@ Cherrie UI는 헤드리스 층과 디자인 층 두 겹으로 된 웹 디자인 
 
 시작하는 길은 넷이다. 제품이 React를 쓰는지, 파일을 둘 수 있는지로 고른다.
 
+패키지 관리자는 npm·pnpm·yarn·bun 어느 것이든 된다. 아래 설치 명령과 `npx` 자리는 쓰는 도구의 명령으로 바꿔 읽는다.
+
+| 도구 | 설치 | CLI 실행 |
+| --- | --- | --- |
+| npm | `npm i @cherrie-labs/ui` | `npx @cherrie-labs/ui` |
+| pnpm | `pnpm add @cherrie-labs/ui` | `pnpm dlx @cherrie-labs/ui` |
+| yarn | `yarn add @cherrie-labs/ui` | `yarn dlx @cherrie-labs/ui` |
+| bun | `bun add @cherrie-labs/ui` | `bunx @cherrie-labs/ui` |
+
+`dlx`는 yarn 2 이상에만 있다. yarn 1은 `yarn add`로 설치한 뒤 `yarn cherrie`로 CLI를 돌린다.
+
 ### ① npm + React
 
 ```bash
-npm i @cherrie-labs/ui
+npm i @cherrie-labs/ui    # pnpm add · yarn add · bun add 도 같다
 ```
 
 <!-- doc-example: readme-dialog -->
@@ -70,7 +79,7 @@ const Dialog = createComponent(dialog);
 
 ### ③ CLI로 쓰는 부품만 넣기
 
-프레임워크 없는 HTML이나 서버 템플릿에서는 CLI가 고른 부품만 담은 파일 두 개를 제품 폴더에 넣는다. Node 18 이상이 있어야 한다.
+프레임워크 없는 HTML이나 서버 템플릿에서는 CLI가 고른 부품만 담은 파일 두 개를 제품 폴더에 넣는다. Node 18 이상이 있어야 한다. 아래는 `npx`로 적었고, 다른 도구는 위 표의 「CLI 실행」 명령을 쓴다.
 
 ```bash
 npx @cherrie-labs/ui init                  # cherrie/start.css 와 규칙 요약 cherrie/AGENTS.cherrie.md
@@ -128,22 +137,6 @@ Tailwind v4와 함께 쓴다. `@cherrie-labs/ui/tailwind.css`가 토큰을 `bg-s
 ## TypeScript
 
 소스는 JavaScript와 JSDoc이고, 패키지가 타입 선언을 함께 낸다. `@cherrie-labs/ui/react`와 `@cherrie-labs/ui/headless`는 설정 없이 타입이 잡힌다. 변형 prop은 값의 합집합 타입이라 없는 값은 타입 오류다.
-
-## 0.1에서 옮기기
-
-0.1(Armatura)의 이름은 한 번에 바뀌었고 호환 층은 없다. `cherrie migrate`가 제품 코드의 `ui-` 클래스, 토큰 변수, `data-ui` 속성, `@layer armatura`, 전역 `Armatura`를 새 이름으로 바꾸고, 인자의 뜻이 그대로인 스크립트 호출(`Armatura.dialog.open(id)` → `Cherrie.get(id)?.open()`)을 옮긴다. 바뀔 목록을 먼저 보이고 확인받은 뒤 고친다.
-
-```bash
-npx @cherrie-labs/ui migrate src --dry-run     # 목록만 본다
-npx @cherrie-labs/ui migrate src               # 확인받고 고친다
-npx @cherrie-labs/ui update --from-armatura    # armatura/ 폴더의 파일을 cherrie/ 로 다시 받는다
-```
-
-이름 대응표와 순서는 [`USING.md`](USING.md) 「0.1에서 옮기기」에 있다.
-
-## 판
-
-판은 `v0.2.<N>` 꼴이다. PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 [릴리스](https://github.com/cherrie-labs/cherrie-ui/releases)에 있다.
 
 ## 에이전트에게 맡길 때
 

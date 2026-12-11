@@ -41,10 +41,21 @@ Cherrie UI는 헤드리스 층과 디자인 층 두 겹으로 된 웹 디자인 
 
 시작하는 길은 넷이다. 제품이 React를 쓰는지, 파일을 둘 수 있는지로 고른다.
 
+패키지 관리자는 npm·pnpm·yarn·bun 어느 것이든 된다. 아래 설치 명령과 `npx` 자리는 쓰는 도구의 명령으로 바꿔 읽는다.
+
+| 도구 | 설치 | CLI 실행 |
+| --- | --- | --- |
+| npm | `npm i @cherrie-labs/ui` | `npx @cherrie-labs/ui` |
+| pnpm | `pnpm add @cherrie-labs/ui` | `pnpm dlx @cherrie-labs/ui` |
+| yarn | `yarn add @cherrie-labs/ui` | `yarn dlx @cherrie-labs/ui` |
+| bun | `bun add @cherrie-labs/ui` | `bunx @cherrie-labs/ui` |
+
+`dlx`는 yarn 2 이상에만 있다. yarn 1은 `yarn add`로 설치한 뒤 `yarn cherrie`로 CLI를 돌린다.
+
 ### ① npm + React
 
 ```bash
-npm i @cherrie-labs/ui
+npm i @cherrie-labs/ui    # pnpm add · yarn add · bun add 도 같다
 ```
 
 ```jsx
@@ -87,7 +98,7 @@ const Dialog = createComponent(dialog);
 
 ### ③ CLI로 쓰는 부품만 넣기
 
-프레임워크 없는 HTML이나 서버 템플릿에서는 CLI가 고른 부품만 담은 파일 두 개를 제품 폴더에 넣는다. Node 18 이상이 있어야 한다.
+프레임워크 없는 HTML이나 서버 템플릿에서는 CLI가 고른 부품만 담은 파일 두 개를 제품 폴더에 넣는다. Node 18 이상이 있어야 한다. 아래는 `npx`로 적었고, 다른 도구는 위 표의 「CLI 실행」 명령을 쓴다.
 
 ```bash
 npx @cherrie-labs/ui init                  # cherrie/start.css 와 규칙 요약 cherrie/AGENTS.cherrie.md

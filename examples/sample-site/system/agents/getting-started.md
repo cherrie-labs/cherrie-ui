@@ -8,7 +8,7 @@ Cherrie 를 제품에 넣는 네 길과 절차(`USING.md`), 제품 층에서 변
 
 ## `USING.md`
 
-Cherrie를 제품에 넣는 길은 넷이고, 제품이 React를 쓰는지와 파일을 둘 수 있는지로 고른다. 이 문서는 길마다의 설치 절차, 화면을 짤 때 지킬 규칙, Tailwind·TypeScript와 함께 쓰는 법, 0.1(Armatura)에서 옮기는 법을 적는다.
+Cherrie를 제품에 넣는 길은 넷이고, 제품이 React를 쓰는지와 파일을 둘 수 있는지로 고른다. 이 문서는 길마다의 설치 절차, 화면을 짤 때 지킬 규칙, Tailwind·TypeScript와 함께 쓰는 법을 적는다.
 
 - 원본: https://github.com/cherrie-labs/cherrie-ui (공개, MIT). npm 패키지 이름은 `@cherrie-labs/ui`다. 설치한 뒤의 명령 이름은 `cherrie`다(`cherrie init`).
 - 둘러보기: 문서 사이트 https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/ (컴포넌트·템플릿을 눌러 볼 수 있다)
@@ -58,6 +58,17 @@ python3 scripts/brand.py "#e8590c"      # brand-50~900 생성 + tokens.css 다�
 | ④ 묶음 주소 | 파일을 둘 수 없다(아티팩트·한 파일 화면) | 판을 고정한 jsDelivr 주소 두 줄 |
 
 네 길 모두 글꼴 링크 두 줄을 `<head>`에 넣고, 앱 바깥 요소에 `class="cherrie-root"`를 단다(3단계 「공통 규칙」).
+
+①~③은 패키지 관리자로 받는다. npm·pnpm·yarn·bun 어느 것이든 된다. 아래 절차는 `npm`·`npx`로 적었고, 다른 도구는 이 표의 명령으로 바꿔 읽는다.
+
+| 도구 | 설치 | CLI 실행 |
+| --- | --- | --- |
+| npm | `npm i @cherrie-labs/ui` | `npx @cherrie-labs/ui` |
+| pnpm | `pnpm add @cherrie-labs/ui` | `pnpm dlx @cherrie-labs/ui` |
+| yarn | `yarn add @cherrie-labs/ui` | `yarn dlx @cherrie-labs/ui` |
+| bun | `bun add @cherrie-labs/ui` | `bunx @cherrie-labs/ui` |
+
+`dlx`는 yarn 2 이상에만 있다. yarn 1은 `yarn add`로 설치한 뒤 `yarn cherrie`로 CLI를 돌린다. ③의 `init`·`add` 같은 하위 명령은 「CLI 실행」 명령 뒤에 이어 쓴다(`pnpm dlx @cherrie-labs/ui add Button`).
 
 ##### ① npm + React
 
@@ -175,7 +186,6 @@ Node 18 이상이 있으면 설치 없이 `npx @cherrie-labs/ui`로 돌린다.
 | `cherrie update` | 같은 부품을 가장 새 판으로 다시 받는다. `--tag v0.2.<N>`이면 그 판이다 |
 | `cherrie list` | 받을 수 있는 부품 이름 |
 | `cherrie docs <부품>` | 부품 짝 문서를 터미널에 출력한다. 템플릿은 `Template<이름>` |
-| `cherrie migrate <경로…>` | 0.1 이름을 0.2 이름으로 바꾼다(아래 「0.1에서 옮기기」) |
 
 - 두 파일은 `cherrie.json`으로 처음부터 다시 만든다. 손으로 고치지 않는다.
 - 부품 이름은 빈칸이나 쉼표로 가른다(`Button Dialog` 또는 `Button,Dialog`).
@@ -288,75 +298,9 @@ import { Dialog, type ApiOf } from "@cherrie-labs/ui/react";
 const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 ```
 
-### 0.1에서 옮기기
-
-0.1(Armatura)의 이름은 0.2에서 모두 바뀌었고, 옛 이름을 받아 주는 호환 층은 없다. 스크립트 호출과 마크업 구조도 바뀌었다. `cherrie migrate`가 이름, 클래스로 알 수 있는 마크업 표시, 인자의 뜻이 그대로인 스크립트 호출 68개를 바꾼다. 그중 대상이 없을 때 돌려주는 값이 달라지는 4개(`stepper.get`·`pagination.get`·`timer.state`·`toggleButton.isOn`)는 바꾸고 알린다. 인자나 반환의 뜻이 바뀐 호출은 바꾸지 않고 알리므로 직접 옮긴다.
-
-| 무엇 | 0.1 | 0.2 |
-| --- | --- | --- |
-| 부품 클래스 | `ui-dialog` | `cherrie-dialog` |
-| 바깥 요소 | `ui-root` | `cherrie-root` |
-| 토큰 변수 | `--surface` | `--cherrie-surface` |
-| 행동 붙이기 | `data-ui="dialog"` | `data-cherrie="dialog"` |
-| 여는·닫는 단추 | `data-ui-open` · `data-ui-close` | `data-cherrie-open` · `data-cherrie-close` |
-| 닫는 중 상태 | `data-state="closing"` | `data-closing` |
-| CSS 층 | `@layer armatura` | `@layer cherrie` |
-| 전역 객체 | `Armatura` | `Cherrie` |
-| 명령형 API | `Armatura.dialog.open(id)` | `Cherrie.get(id)?.open()`(`cherrie migrate`가 바꾼다) |
-| 인자가 달라진 호출 | `Armatura.accordion.toggle(details, force)` · `Armatura.sidebar.toggle(단추, open)` · `Armatura.appShell.openDetail(패널, 여는 요소)` | `Cherrie.get(뿌리).toggle(순번, force)` · `Cherrie.get(뿌리).toggle(목록 id, open)` · `Cherrie.get(앱 틀).openDetail(패널 id, 여는 요소)`(여는 요소는 요소나 그 id) |
-| 알림 영역 | 스크립트가 쪽 끝에 만든다. `Cherrie.toast.show(opts)`가 `{ el, close }`를 돌려준다 | 스크립트 태그 묶음은 영역이 없으면 `body` 끝에 기본 영역을 만든다. `Cherrie.toast(opts)`가 `{ id, close }`를 돌려준다. 자리를 정하려면 `<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>`를 두고 `Cherrie.get("toast-region").show(opts)`로도 부른다. ESM으로 `start`를 직접 부르는 쪽은 영역을 마크업에 둔다 |
-| 스크립트가 만들던 구조 | 클래스만 쓰면 스크립트가 감싸거나 표시를 달았다 | `data-cherrie-part`·`data-cherrie` 표시를 마크업에 쓴다(`cherrie migrate`가 단다) |
-| 제품 폴더의 파일 | `armatura/armatura.css` · `armatura.js` · `armatura.json` · `AGENTS.armatura.md` | `cherrie/cherrie.css` · `cherrie.js` · `cherrie.json` · `AGENTS.cherrie.md` |
-
-1. 바뀔 목록을 본다. 파일은 바뀌지 않는다.
-
-   ```bash
-   npx @cherrie-labs/ui migrate src --dry-run
-   ```
-
-   파일마다 바뀔 클래스·속성·변수·층·전역·스크립트 호출의 수가 나온다. 「바꾸지 않고 알림」 줄은 자동으로 바꾸지 못한 자리와 손으로 할 일이다.
-
-2. 작업 폴더를 커밋해 둔다. `cherrie migrate`는 파일을 그 자리에서 고친다.
-
-3. 이름을 바꾼다.
-
-   ```bash
-   npx @cherrie-labs/ui migrate src
-   ```
-
-   같은 목록을 보인 뒤 「이 목록대로 고칠까요?」를 묻는다. `--yes`는 묻지 않고 고친다.
-
-4. 「바꾸지 않고 알림」에 나온 자리를 직접 고친다.
-
-5. 남은 스크립트 호출을 옮긴다. 부품마다 있던 전역(`Armatura.dialog.open(id)`)은 없어지고 `Cherrie.get(뿌리 요소나 id).<메서드>()` 하나가 되었다. 뿌리는 `data-cherrie`가 달린 요소다. 3번이 첫 인자가 그대로 뿌리인 호출을 `Cherrie.get(뿌리)?.<메서드>(…)`로 바꿨다. 4번의 「스크립트 호출」 알림이 남은 호출이다. 옮기는 법은 `CHANGELOG.md`의 2026-12-11 절 「도구가 알리기만 하는 호출」 표에 있고, 각 부품의 메서드는 `components/<이름>/README.md`의 「행동」 절에 있다.
-
-6. 마크업 구조를 확인한다. 옛 스크립트가 스스로 감싸거나 달던 것을 마크업이 직접 쓴다. 3번이 클래스로 알 수 있는 표시(`data-cherrie-part`, `data-cherrie="select"` 등)를 달았다. 나머지는 손으로 쓴다. 알림 영역(Toast), 감싸는 상자 없는 Select, DateInput·TimeInput의 입력 칸 상자, Calendar의 `cherrie-calendar` 클래스가 그 예다. 전체 목록은 그 절의 「마크업」 표에 있다.
-
-7. 0.1 설치 명령으로 받은 `armatura/` 폴더가 있으면 0.2 파일로 다시 받는다.
-
-   ```bash
-   npx @cherrie-labs/ui update --from-armatura
-   ```
-
-   `armatura.json`의 부품 목록으로 `cherrie/` 폴더를 만든다. 0.1 파일은 지우지 않고 `.bak`을 붙여 남긴다. 저장소의 `install.sh`(`curl … | sh -s -- …`)로 받았다면 같은 일을 `sh install.sh update --from-armatura`가 한다.
-
-8. 화면의 `<link>`·`<script>` 경로를 `cherrie/cherrie.css`·`cherrie/cherrie.js`로 바꾼다.
-
-9. 제품 `AGENTS.md`(없으면 `CLAUDE.md`)의 규칙 줄을 확인한다. 7번 명령은 두 파일에 적힌 `armatura/AGENTS.armatura.md`를 `cherrie/AGENTS.cherrie.md`로 고친다. 고친 파일마다 「`AGENTS.md`: … 로 고쳤다」 한 줄이 나온다. 그 줄이 없으면 「화면 규칙은 cherrie/AGENTS.cherrie.md를 따른다」를 직접 더한다.
-
-10. 두 테마와 390px 폭에서 화면을 연다. 콘솔 오류가 0개인지 본다. 뿌리를 문서에서 뺐다 다시 붙이는 화면이면, 값이 기계 안에 사는 부품(MultiSelect·TagInput·OtpInput·Tabs·Pagination·Calendar·Timer·TableOfContents·Mermaid·Combobox)이 마크업의 처음 값으로 돌아가는지도 본다.
-
-- 경로를 주지 않으면 `cherrie migrate`는 돌지 않는다. 현재 폴더 전체를 실수로 바꾸지 않게 한다.
-- `node_modules`·`vendor`·`dist`·`build`·`.next`·`.git` 폴더와 2MB가 넘는 파일은 건너뛴다.
-- 설치 폴더 `armatura/`·`cherrie/`는 건너뛰고 「설치 폴더라 건너뛴 폴더」로 알린다. 안의 파일은 설치 명령이 받은 것이라 7번이 새로 받는다. 그 폴더를 경로로 직접 주면 `node_modules`와 같이 안을 고친다.
-- 문자열·주석 안에 적힌 호출, 인자에 정규식일 수 있는 `/`가 있는 호출, 전역을 구조 분해하거나 `?.`·`[…]`로 읽은 꼴(`const { dialog } = Cherrie`, `Cherrie['dialog']`)은 바꾸지 않고 「스크립트 호출」로 알린다.
-- 목록에 없는 `ui-` 이름(제품이 따로 지은 이름일 수 있다)은 그대로 두고 알린다. 모두 바꾸려면 `--prefix-all`을 붙인다.
-- Tailwind `@theme` 블록이 선언한 변수(`--font-sans`, `--radius-md` 등)는 제품의 테마라 바꾸지 않고 알린다.
-
 ### 판
 
-- 판은 `v0.2.<N>` 꼴이다. PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/cherrie-labs/cherrie-ui/releases>에 있다.
-- 0.1과 0.2는 이름이 달라 섞어 쓰지 못한다. 0.2 CLI는 `v0.2.<N>` 판만 받는다.
+- 판 목록과 판마다 바뀐 내용은 <https://github.com/cherrie-labs/cherrie-ui/releases>에 있다.
 - CLI로 받은 파일은 `cherrie/cherrie.json`의 `tag`가 받은 판이다. `npx @cherrie-labs/ui update`가 가장 새 판으로 올리고, `--tag v0.2.<N>`으로 판을 정한다.
 - 묶음 주소와 전체 파일 주소는 주소 안의 `@v0.2.<N>`이 판이다.
 - npm 패키지는 `package.json`의 판 범위로 고정한다.

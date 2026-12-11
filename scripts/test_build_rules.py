@@ -134,7 +134,7 @@ class GettingStartedIdsTest(unittest.TestCase):
         import guides
         ids = {s["title"]: s["id"] for s in guides.using()["sections"]}
         self.assertEqual(ids, {"AI 도구에 붙여 넣기": "u-paste", "먼저 읽을 것": "u-1", "절차": "u-2",
-                               "Tailwind와 함께 쓰기": "u-tailwind", "TypeScript": "u-typescript", "0.1에서 옮기기": "u-migrate", "판": "u-version",
+                               "Tailwind와 함께 쓰기": "u-tailwind", "TypeScript": "u-typescript", "판": "u-version",
                                "내 코드가 규칙을 지키나": "u-check", "변형하고 확장하는 법": "u-extend", "아티팩트에서": "u-3", "하지 말 것": "u-4"})
         js = (ROOT / "examples" / "sample-site" / "system" / "assets" / "foundations.js").read_text(encoding="utf-8")
         self.assertIn("getting-started.html#u-check", js)
