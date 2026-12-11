@@ -49,6 +49,17 @@ python3 scripts/brand.py "#e8590c"      # brand-50~900 생성 + tokens.css 다�
 | ③ CLI로 파일 넣기 | 프레임워크 없는 HTML·서버 템플릿이거나 쓰는 부품만 파일로 두고 싶다 | 제품 폴더의 `cherrie/cherrie.css`·`cherrie.js` |
 | ④ 묶음 주소 | 파일을 둘 수 없다(아티팩트·한 파일 화면) | 판을 고정한 jsDelivr 주소 두 줄 |
 
+npm 패키지는 아래 진입점만 낸다. 패키지 뿌리(`@cherrie-labs/ui`)에서는 가져올 것이 없다.
+
+| 진입점 | 내용 |
+| --- | --- |
+| `@cherrie-labs/ui/react` | React 부품과 `createComponent`. 클라이언트 모듈이다 |
+| `@cherrie-labs/ui/headless` | 헤드리스 코어의 명세와 연결 층(`start`) |
+| `@cherrie-labs/ui/code-lines` | 서버에서도 부를 수 있는 함수 `codeLines`·`langName` |
+| `@cherrie-labs/ui/css` | 토큰과 부품 CSS 합본 |
+| `@cherrie-labs/ui/js` | 마크업에 행동을 붙이는 스크립트 |
+| `@cherrie-labs/ui/tailwind.css` | Tailwind v4 연결 파일 |
+
 네 길 모두 글꼴 링크 두 줄을 `<head>`에 넣고, 앱 바깥 요소에 `class="cherrie-root"`를 단다(3단계 「공통 규칙」).
 
 ①~③은 패키지 관리자로 받는다. npm·pnpm·yarn·bun 어느 것이든 된다. 아래 절차는 `npm`·`npx`로 적었고, 다른 도구는 이 표의 명령으로 바꿔 읽는다.
