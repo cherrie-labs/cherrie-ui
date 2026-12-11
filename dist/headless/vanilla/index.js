@@ -1,6 +1,6 @@
 /* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/vanilla/index.js. 다시 만들기: node scripts/build_packages.mjs */
 import { findPart, readValue, watchedAttrs, finderAttrs, labelOf, finderKey, interactiveBetween } from "./find.js";
-import { applyBundle, mergeBundles, restore, reconcile, createElement } from "./apply.js";
+import { applyBundle, mergeBundles, restore, reconcile, clearChildren, createElement } from "./apply.js";
 import { createEffectRunner, inField, popoverInside } from "../dom/effects.js";
 import { eventFacts } from "../dom/facts.js";
 import { liveItems, readsAll } from "../dom/live.js";
@@ -267,7 +267,10 @@ export function start(specs, opts = {}) {
           if (kids !== void 0) fills.push([v, kids]);
         });
         perEl.forEach((list, el) => applyBundle(el, mergeBundles(list), info, inst));
-        fills.forEach(([el, kids]) => reconcile(el, kids, ctx));
+        fills.forEach(([el, kids]) => {
+          inst.filled.add(el);
+          reconcile(el, kids, ctx);
+        });
         const fx = inst.deferred.concat(inst.machine.takeEffects());
         inst.deferred = [];
         if (nested) {
@@ -362,7 +365,7 @@ export function start(specs, opts = {}) {
   function mount(root, spec) {
     let there = mounted.get(root);
     if (there && there.has(spec.name)) return there.get(spec.name);
-    const inst = { spec, root, els: /* @__PURE__ */ new Map(), generated: /* @__PURE__ */ new Map(), partByEl: /* @__PURE__ */ new WeakMap(), lastItems: /* @__PURE__ */ new Map(), lastOptions: "", flushing: false, effecting: false, again: false, deferred: [] };
+    const inst = { spec, root, els: /* @__PURE__ */ new Map(), generated: /* @__PURE__ */ new Map(), filled: /* @__PURE__ */ new Set(), partByEl: /* @__PURE__ */ new WeakMap(), lastItems: /* @__PURE__ */ new Map(), lastOptions: "", flushing: false, effecting: false, again: false, deferred: [] };
     if (!there) {
       there = /* @__PURE__ */ new Map();
       mounted.set(root, there);
@@ -410,6 +413,7 @@ export function start(specs, opts = {}) {
       el.remove();
     });
     if (inst.each) inst.each.forEach((made) => made.forEach((el) => el.remove()));
+    inst.filled.forEach((el) => clearChildren(el));
     inst.els.forEach((v) => (Array.isArray(v) ? v : v ? [v] : []).forEach((el) => restore(el, inst)));
     const there = mounted.get(inst.root);
     if (there) {

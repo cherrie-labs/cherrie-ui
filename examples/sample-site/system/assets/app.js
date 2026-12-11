@@ -88,11 +88,11 @@
     const inIcons = P.resolve(names, D, icons).js.filter(p => p.startsWith("icons/")).map(p => p.slice(6, -7));
     const iconLine = (inIcons.length ? `든 아이콘 ${inIcons.length}개: ${inIcons.map(n => `\`${n}\``).join(" · ")}. ` : "든 아이콘이 없다. ") +
       "여기 없는 아이콘(`data-icon`)을 쓰면 그 아이콘은 그려지지 않고 콘솔에 「Armatura: 없는 아이콘」 경고만 남는다.";
-    /* CLI(npx cherrie add)가 첫 길이다. 제품 폴더에 고른 부품만 담은 두 파일을 넣는다. 주소는 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에 쓴다 */
-    const install = `npx cherrie add ${names.length ? names.join(" ") : "<부품 이름…>"}` +
+    /* CLI(npx @cherrie-labs/ui add)가 첫 길이다. 제품 폴더에 고른 부품만 담은 두 파일을 넣는다. 주소는 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에 쓴다 */
+    const install = `npx @cherrie-labs/ui add ${names.length ? names.join(" ") : "<부품 이름…>"}` +
       (icons.length ? ` --icons ${icons.join(",")}` : "");
     return `<div class="cherrie-stack cherrie-stack--item" data-parts-code>` +
-      `<p class="cherrie-text cherrie-text--sm">제품 폴더에 파일로 넣는다. 고른 부품만 담은 ${code("cherrie/cherrie.css")}·${code("cherrie.js")}가 생기고, 부품을 더하거나 판을 올릴 때 같은 명령(${code("add")}·${code("update")})을 다시 쓴다. React 앱은 ${code("npm i cherrie")} 뒤 ${code("cherrie/react")}에서 가져온다.</p>` +
+      `<p class="cherrie-text cherrie-text--sm">제품 폴더에 파일로 넣는다. 고른 부품만 담은 ${code("cherrie/cherrie.css")}·${code("cherrie.js")}가 생기고, 부품을 더하거나 판을 올릴 때 같은 명령(${code("add")}·${code("update")})을 다시 쓴다. React 앱은 ${code("npm i @cherrie-labs/ui")} 뒤 ${code("@cherrie-labs/ui/react")}에서 가져온다.</p>` +
       `<figure class="cherrie-code-block cherrie-code-block--wrap" data-cherrie="code-block" data-lang="bash" data-parts-install><pre><code>${esc(install)}</code></pre></figure>` +
       `<p class="cherrie-text cherrie-text--sm" data-parts-size>파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 주소로 부른다. ${esc(size)}</p>` +
       `<figure class="cherrie-code-block cherrie-code-block--wrap" data-cherrie="code-block" data-lang="html" data-max-height="200"><pre><code>${esc(P.html(u).join("\n"))}</code></pre></figure>` +

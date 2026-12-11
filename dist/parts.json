@@ -207,7 +207,7 @@
  },
  "size": {
   "dist/cherrie.min.css": 43377,
-  "dist/cherrie.min.js": 171661,
+  "dist/cherrie.min.js": 171596,
   "dist/parts/tokens.min.css": 4266,
   "dist/parts/css/00-base.min.css": 1415,
   "dist/parts/css/accordion.min.css": 550,
@@ -320,7 +320,7 @@
   "dist/parts/js/example.min.js": 2884,
   "dist/parts/js/markdown.min.js": 1288,
   "dist/parts/js/mermaid.min.js": 5140,
-  "dist/parts/js/h-runtime.min.js": 21405,
+  "dist/parts/js/h-runtime.min.js": 21449,
   "dist/parts/js/h-accordion.min.js": 969,
   "dist/parts/js/h-stack.min.js": 353,
   "dist/parts/js/h-app-shell.min.js": 1455,

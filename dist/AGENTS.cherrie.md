@@ -4,15 +4,15 @@
 
 이 프로젝트의 화면은 Cherrie의 토큰과 `cherrie-` 부품으로 짠다. 아래는 원본의 `USING.md` 절과 「간격」「상태 색」 절은 그대로, 나머지 `docs/` 규칙 절은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴 것이다.
 
-`<Cherrie 원본>/`로 시작하는 경로와 글 속의 `docs/foundations/type.md` 「글자」 같은 문서 이름은 이 프로젝트가 아니라 Cherrie 원본 저장소(<https://github.com/yjun1806/armatura>)를 가리킨다. 부품마다의 마크업과 React 쓰는 법은 `npx cherrie docs <부품>`으로 읽는다.
+`<Cherrie 원본>/`로 시작하는 경로와 글 속의 `docs/foundations/type.md` 「글자」 같은 문서 이름은 이 프로젝트가 아니라 Cherrie 원본 저장소(<https://github.com/yjun1806/armatura>)를 가리킨다. 부품마다의 마크업과 React 쓰는 법은 `npx @cherrie-labs/ui docs <부품>`으로 읽는다.
 
 ## 먼저 읽을 것
 
 원천: `USING.md` 「먼저 읽을 것」
 
 1. 문서 사이트의 원칙 쪽과 기초 아홉 쪽(색·상태, 글자, 간격과 밀도, 모서리, 그림자, 움직임, 아이콘, 레이아웃, 접근성)이 규칙 전부다. 원본에서는 `<Cherrie 원본>/docs/principles.md`와 `<Cherrie 원본>/docs/foundations/`의 아홉 파일이다. 화면을 만들기 전에 끝까지 읽는다.
-2. 쓸 컴포넌트마다 그 부품의 짝 문서를 읽는다. `npx cherrie docs <부품>`이 터미널에 그대로 출력하고, 공개 주소는 문서 사이트 폴더의 `agents/components/<이름>.md`다. 언제 쓰나, 마크업, React로 쓰기, 행동, 하지 말 것, 끝나면 확인할 것이 한 파일에 있다. 원본에서는 `<Cherrie 원본>/components/<이름>/README.md`와 `preview.html`이다.
-3. 새 화면은 화면 견본(템플릿)에서 시작한다. 문서 사이트 템플릿 쪽에서 가장 가까운 견본을 고르고 그 짝 문서(`agents/templates/<이름>.md`, CLI는 `npx cherrie docs Template<이름>`)의 「전체 마크업」을 옮긴다.
+2. 쓸 컴포넌트마다 그 부품의 짝 문서를 읽는다. `npx @cherrie-labs/ui docs <부품>`이 터미널에 그대로 출력하고, 공개 주소는 문서 사이트 폴더의 `agents/components/<이름>.md`다. 언제 쓰나, 마크업, React로 쓰기, 행동, 하지 말 것, 끝나면 확인할 것이 한 파일에 있다. 원본에서는 `<Cherrie 원본>/components/<이름>/README.md`와 `preview.html`이다.
+3. 새 화면은 화면 견본(템플릿)에서 시작한다. 문서 사이트 템플릿 쪽에서 가장 가까운 견본을 고르고 그 짝 문서(`agents/templates/<이름>.md`, CLI는 `npx @cherrie-labs/ui docs Template<이름>`)의 「전체 마크업」을 옮긴다.
 4. 되풀이되는 문제의 해법은 `<Cherrie 원본>/patterns.md`, 표준 문구는 `<Cherrie 원본>/copy.md`에 있다. 문서 사이트의 패턴 쪽과 문구 쪽이 같은 글이다.
 5. 배치 구조는 `<Cherrie 원본>/docs/layout.md`에 있다. 화면의 큰 칸은 영역 틀(`Frame`)과 폭 선(`Lines`)으로 짜고, 조립 예시 아홉 개(`<Cherrie 원본>/examples/layouts/`) 가운데 가장 가까운 것을 복사해 시작한다.
 
@@ -22,7 +22,7 @@
 
 | 프로젝트 | 넣는 법 |
 | --- | --- |
-| React | `cherrie/react`의 부품을 쓴다. 부품 짝 문서의 「React로 쓰기」가 부위 컴포넌트와 prop을 적는다. 생성 부품이 없는 부품은 CSS 클래스와 속성(`aria-*`, `data-*`)을 「마크업」 그대로 쓴다. |
+| React | `@cherrie-labs/ui/react`의 부품을 쓴다. 부품 짝 문서의 「React로 쓰기」가 부위 컴포넌트와 prop을 적는다. 생성 부품이 없는 부품은 CSS 클래스와 속성(`aria-*`, `data-*`)을 「마크업」 그대로 쓴다. |
 | 정적 HTML·서버 템플릿 | CLI로 받은 `cherrie/cherrie.css`·`cherrie.js`를 불러온다. 마크업은 부품 짝 문서의 「마크업」에서 옮긴다. |
 | Vue·Svelte | CSS는 그대로 불러오고, 컴포넌트는 그 프레임워크로 짜되 **클래스 이름·속성(`aria-*`, `data-*`)은 「마크업」 그대로** 쓴다. 행동은 바닐라 스크립트(`cherrie.js`)가 `data-cherrie`를 찾아 붙인다. |
 | claude.ai 아티팩트 | 아래 「아티팩트에서」. |
@@ -30,8 +30,8 @@
 공통 규칙:
 - 바깥 요소(대개 `body`)에 `class="cherrie-root"`를 단다. 움직임 줄이기와 한글 줄바꿈 규칙이 이 아래에서 돈다.
 - 제품 CSS 맨 앞에 `@layer cherrie, product;`를 둔다. 제품 스타일은 `@layer product { … }` 안에 쓴다. Tailwind를 쓰면 층 순서가 다르다(`<Cherrie 원본>/docs/tailwind.md`).
-- Cherrie 파일(`cherrie.css`·`cherrie.js`, 패키지의 `cherrie/css`)은 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다.
-- 토큰과 부품 CSS는 같은 판을 쓴다. 부품 CSS는 같은 판의 토큰이 선언하는 역할 토큰(`--cherrie-gap-block`·`--cherrie-row-h` 등)을 읽고 폴백 값을 적지 않는다. 판이 어긋나면 없는 변수를 읽은 간격이 0이 된다. `cherrie.css`와 `cherrie/css`는 둘을 한 파일에 담았다.
+- Cherrie 파일(`cherrie.css`·`cherrie.js`, 패키지의 `@cherrie-labs/ui/css`)은 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다.
+- 토큰과 부품 CSS는 같은 판을 쓴다. 부품 CSS는 같은 판의 토큰이 선언하는 역할 토큰(`--cherrie-gap-block`·`--cherrie-row-h` 등)을 읽고 폴백 값을 적지 않는다. 판이 어긋나면 없는 변수를 읽은 간격이 0이 된다. `cherrie.css`와 `@cherrie-labs/ui/css`는 둘을 한 파일에 담았다.
 - 견본 테마(`<Cherrie 원본>/themes/<id>.css`)는 Cherrie CSS 뒤에 불러온다. 토큰이 층 밖 맨 위에 있어 앞에 둔 테마는 진다.
 - 제품에만 있는 컴포넌트는 `cherrie-` 대신 제품 접두(`app-`)를 쓰고, 값은 Cherrie 토큰(`var(--cherrie-surface)` 등)에서만 가져온다. 새 색·px를 만들지 않는다.
 - 아이콘은 Phosphor 한 벌. 손으로 그리지 않는다.
@@ -225,7 +225,7 @@
 - 굵기는 `regular`가 기본이다. 선택·켜짐 상태(선택된 내비 항목 등)는 `data-weight="fill"`(글자·정렬 아이콘은 채우면 속이 찬 네모가 되므로 제외), 16px 이하에서 가늘어 보이면 `bold`.
 - 색은 글자색을 따르고(`fill: currentColor`), 상태 아이콘만 상태의 진한 색을 쓴다.
 - 크기는 `icon-sm`(16px)·`icon-md`(20px)·`icon-lg`(24px) 셋이다. 바깥으로 나가는 링크는 아이콘 대신 끝에 ↗를 붙인다.
-- React에서는 `cherrie/react`의 `icon("<이름>")`으로 그린다.
+- React에서는 `@cherrie-labs/ui/react`의 `icon("<이름>")`으로 그린다.
 - 체크박스의 체크 선, 단계 표시의 체크, 스피너, 표의 정렬 표시는 아이콘이 아니라 컴포넌트가 그리는 표식이다.
 - 글자 없는 아이콘 단추(`cherrie-btn--icon`)에는 `aria-label`을 달고 툴팁으로 이름을 보인다.
 - 로고와 마스코트는 뼈대에 없다. 제품이 자기 파일로 넣는다.
@@ -245,7 +245,7 @@
 
 원천: `USING.md` 첫 절 앞 목록
 
-- 원본: https://github.com/yjun1806/armatura (공개, MIT). npm 패키지 이름은 `cherrie`다.
+- 원본: https://github.com/yjun1806/armatura (공개, MIT). npm 패키지 이름은 `@cherrie-labs/ui`다. 설치한 뒤의 명령 이름은 `cherrie`다(`cherrie init`).
 - 둘러보기: 문서 사이트 https://yjun1806.github.io/armatura/examples/sample-site/system/ (컴포넌트·템플릿을 눌러 볼 수 있다)
 - 브라우저 기준선: 각 브라우저의 최신 판, Safari 26 이다. CSS가 `popover`·`@starting-style`·anchor positioning 을 쓰고, JS는 ES2022 문법이다. 제품이 더 낮은 브라우저를 지원해야 하면 그 제품에서 따로 바꾼다.
 

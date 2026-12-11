@@ -249,7 +249,6 @@ try {
       ['Mermaid', '[data-cherrie~="mermaid"]', `el => { el.querySelectorAll('[role=tab]')[1].click(); }`, `el => [...el.querySelectorAll('[role=tab]')].map(t => t.getAttribute('aria-selected')).join()`],
     ];
     // 값이 네이티브 input·속성에 살아 뗐다 붙여도 이어지는 부품. 나머지는 값이 기계 안에 살아 처음 값으로 돌아간다
-    const DRAWN = new Set(['Pagination', 'Calendar']);
     const keeps = new Set(['NumberInput', 'Slider', 'SegmentedControl', 'ToggleGroup', 'DateRangeInput', 'TimeInput', 'Example']);
     const failures = [];
     const table = [];
@@ -284,7 +283,7 @@ try {
       const want = keep ? r.changed : r.initial;
       const bad = [];
       // 빈 뿌리 안을 코어가 통째로 그리는 부품(쪽 번호 줄·달력 칸)은 뗀 뒤에도 그린 것이 남는다(다시 붙으면 그 위에 새로 그린다). 여기서는 값과 새 기계만 본다
-      if (!r.clean && !DRAWN.has(comp)) bad.push('뗀 직후 부품이 만든 요소가 남음(원문과 요소 차례가 다름)');
+      if (!r.clean) bad.push('뗀 직후 부품이 만든 요소가 남음(원문과 요소 차례가 다름)');
       if (!r.fresh) bad.push('다시 붙인 뒤 새 기계가 아님');
       if (r.after !== want) bad.push(`값 ${r.after} (기대 ${want})`);
       if (!keep && r.again !== r.changed) bad.push(`다시 바꿔도 ${r.changed} 이 아님: ${r.again}`);

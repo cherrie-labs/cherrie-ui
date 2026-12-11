@@ -1,9 +1,12 @@
 {
-  "name": "cherrie",
+  "name": "@cherrie-labs/ui",
   "version": "0.2.0",
   "description": "Cherrie 디자인 시스템: 토큰과 부품 CSS, 헤드리스 코어, React 부품, 쓰는 부품만 받는 CLI",
   "type": "module",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "author": "YJun",
   "repository": {
     "type": "git",

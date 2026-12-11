@@ -201,7 +201,7 @@ def render() -> str:
         "아래는 원본의 `USING.md` 절과 「간격」「상태 색」 절은 그대로, 나머지 `docs/` 규칙 절은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴 것이다.",
         "",
         f"`{ORIGIN}/`로 시작하는 경로와 글 속의 `docs/foundations/type.md` 「글자」 같은 문서 이름은 이 프로젝트가 아니라 Cherrie 원본 저장소(<https://github.com/{REPO}>)를 가리킨다. "
-        "부품마다의 마크업과 React 쓰는 법은 `npx cherrie docs <부품>`으로 읽는다.",
+        "부품마다의 마크업과 React 쓰는 법은 `npx @cherrie-labs/ui docs <부품>`으로 읽는다.",
     ]
     for source, title, level, label, how in SOURCES:
         body = section(texts[source], title, level, source)

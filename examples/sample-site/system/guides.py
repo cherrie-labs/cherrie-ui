@@ -540,7 +540,7 @@ FOUNDATION_FLOW = {
             ("굵기는 `regular`가 기본이다.", "s-grid^"),
             ("색은 글자색을 따르고", "s-grid^"),
             ("크기는 `icon-sm`(16px)", "s-size^"),
-            ("React에서는 `cherrie/react`의", "s-use"),
+            ("React에서는 `@cherrie-labs/ui/react`의", "s-use"),
             ("체크박스의 체크 선, 단계 표시의 체크", "s-use"),
             ("글자 없는 아이콘 단추(`cherrie-btn--icon`)", "s-use"),
             ("로고와 마스코트는 뼈대에 없다.", "s-use"),

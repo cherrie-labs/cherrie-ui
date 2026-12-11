@@ -22,12 +22,12 @@
 | `dist/` | 한 파일 합본과 압축판(`cherrie.min.*`), 부품별 압축 파일 `parts/`와 묶음 주소 자료 `parts.json`, 컴포넌트 목록 `components.json`, 가져다 쓰는 프로젝트에 두는 규칙 요약 파일 `AGENTS.cherrie.md`, Tailwind v4 연결 파일 `tailwind.css`. 파일과 크기는 `dist/README.md` |
 | `tools/tailwind-check/` | Tailwind v4 와 함께 쓰는 약속을 실제 빌드로 확인하는 도구(층 순서, 별칭 변형, preflight 견주기). 개발 의존은 이 폴더 안에만 둔다 |
 | `tools/types/` | 타입 게이트(패키지 해석, checkJs 허용 목록, d.ts ↔ 구현 대조, 공개 타입 `any`, 소비자 시험)와 예외 목록 넷. TypeScript 여러 판·attw·publint·vue-tsc 같은 개발 의존은 이 폴더 안에만 둔다(`docs/maintaining.md` 「타입 게이트」) |
-| `types/` | 패키지에 싣는 타입 자리. 값이 없는 진입점(`cherrie/css` 등)의 `side-effect.d.ts` |
+| `types/` | 패키지에 싣는 타입 자리. 값이 없는 진입점(`@cherrie-labs/ui/css` 등)의 `side-effect.d.ts` |
 | `patterns.md`·`copy.md` | 반복 문제의 해법, 표준 문구 |
 | `docs/brand/` | Cherrie 상징 SVG·PNG와 쓰는 법(`docs/brand/README.md`) |
 | `docs/layout.md`·`examples/layouts/` | 배치 구조(원시 블록 다섯, 쌓임 설계, 옮기기 단계)와 영역 틀·폭 선 조립 예시 아홉 개 |
 | `scripts/` | 만들기와 검사(아래). `build_classic.mjs`(코어에서 스크립트 태그 묶음의 조각을 만든다. esbuild 필요)와 `js_sources.py`(묶음에 싣는 스크립트와 차례)는 `build_bundle.py`·`build_dist.py`가 부른다 |
-| `package.json`·`bin/`·`cli/` | npm 패키지 `cherrie`의 꼴과 CLI(`init`·`add`·`update`·`migrate`·`docs`), CLI 시험 `cli/test/`(`docs/maintaining.md` 「npm 패키지와 CLI」) |
+| `package.json`·`bin/`·`cli/` | npm 패키지 `@cherrie-labs/ui`의 꼴과 CLI `cherrie`(`init`·`add`·`update`·`migrate`·`docs`), CLI 시험 `cli/test/`(`docs/maintaining.md` 「npm 패키지와 CLI」) |
 | `.github/workflows/check.yml` | PR·push 검사(`docs/maintaining.md` 「PR 검사」) |
 | `docs/principles.md`·`docs/foundations/` | 원칙과 기초 규칙. 문서 사이트 「원칙」·「기초」 쪽의 글이다 |
 | `docs/platform.md`·`docs/extending.md`·`docs/decisions.md` | 브라우저 기능과 스크립트 행동, 바꾸고 더하는 법, 사용자 결정으로 정한 예외의 이유 |

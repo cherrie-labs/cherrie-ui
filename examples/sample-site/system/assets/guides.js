@@ -24,7 +24,7 @@
     const plainSec = s => S.section(s.id, s.title, S.blocks(s.blocks, { headings: true }));
     const paste = u.sections.find(s => s.role === "paste");
     /* 규칙 요약 파일은 글 그대로 보인다(마크다운 색을 칠하면 파일 이름 속 _ 가 기울임으로 읽힌다). 붙여 넣기 안내문과 같은 글 폭(cherrie-prose) */
-    const rules = S.section("u-rules", "규칙 요약 파일", `<div class="cherrie-prose"><p>${inline(`CLI(\`npx cherrie init\`·\`add\`)가 제품 폴더에 \`cherrie/AGENTS.cherrie.md\`로 넣는 규칙 요약의 글 그대로다. 원본의 \`${r.file}\`에 있고, 아래 머리줄의 복사 단추로 가져가도 된다. 절은 ${r.sections.length}개다.`)}</p>` +
+    const rules = S.section("u-rules", "규칙 요약 파일", `<div class="cherrie-prose"><p>${inline(`CLI(\`npx @cherrie-labs/ui init\`·\`add\`)가 제품 폴더에 \`cherrie/AGENTS.cherrie.md\`로 넣는 규칙 요약의 글 그대로다. 원본의 \`${r.file}\`에 있고, 아래 머리줄의 복사 단추로 가져가도 된다. 절은 ${r.sections.length}개다.`)}</p>` +
       `<figure class="cherrie-code-block cherrie-code-block--wrap" data-cherrie="code-block" data-file="${esc(r.name)}" data-max-height="360"><pre><code>${esc(r.text)}</code></pre></figure></div>`);
     const origin = S.section("u-origin", "원본과 브라우저 하한", S.blocks(rest(u.intro)));
     const spacing = (data.guides.foundations && data.guides.foundations.checks && data.guides.foundations.checks.spacing) || [];
@@ -59,7 +59,7 @@
       multi("u-pick-icons", "icons", "더 쓸 아이콘", "아이콘 이름으로 찾습니다", "부품에는 그 부품 미리보기에 나온 아이콘만 든다. 제품 마크업이 다른 아이콘(<code class=\"cherrie-code\">data-icon</code>)을 쓰면 여기서 더 고른다.", iconOptions) +
       `<div data-parts-out>${A.partsCode([], [])}</div>`;
     return S.section("u-pick", "쓰는 부품만 불러오기", body, {
-      desc: inline("고른 부품이 쓰는 파일만 받는다. 부품이 쓰는 다른 부품과 미리보기에 나온 아이콘도 함께 든다. CLI(`npx cherrie add`)는 제품 폴더에 두 파일을 넣고, 주소는 jsDelivr가 같은 파일을 차례대로 이어 보낸다. 전체 파일(`armatura.min.css`·`armatura.min.js`)은 시험하거나 여러 부품을 넓게 쓸 때 부른다.")
+      desc: inline("고른 부품이 쓰는 파일만 받는다. 부품이 쓰는 다른 부품과 미리보기에 나온 아이콘도 함께 든다. CLI(`npx @cherrie-labs/ui add`)는 제품 폴더에 두 파일을 넣고, 주소는 jsDelivr가 같은 파일을 차례대로 이어 보낸다. 전체 파일(`armatura.min.css`·`armatura.min.js`)은 시험하거나 여러 부품을 넓게 쓸 때 부른다.")
     });
   }
   function bindPick(data, view) {

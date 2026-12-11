@@ -111,14 +111,14 @@ LOAD_NOTE = [
     f"릴리스 파일은 첫 줄에 판 머리(`/* Armatura @v{MINOR}.<N> …`)가 찍혀 있다.",
 ]
 # CLI(npm 패키지 cherrie 의 bin). 받은 판·부품은 cherrie/cherrie.json 에 남는다
-INSTALL = "npx cherrie"
+INSTALL = "npx @cherrie-labs/ui"
 INSTALL_NOTE = ("CLI는 제품 폴더 `cherrie/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `cherrie.css`·`cherrie.js`, 규칙 요약 `AGENTS.cherrie.md`, "
                 "받은 판과 부품을 적은 `cherrie.json`을 넣는다. Node 18 이상이 있어야 한다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. "
                 "두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. "
                 "화면은 `<link rel=\"stylesheet\" href=\"cherrie/cherrie.css\">`와 `<script src=\"cherrie/cherrie.js\" defer></script>`로 부른다(경로는 제품에 맞춘다). "
-                "부품 짝 문서는 `npx cherrie docs <부품>`으로도 읽는다.")
+                "부품 짝 문서는 `npx @cherrie-labs/ui docs <부품>`으로도 읽는다.")
 # React 앱이 받는 길. 부품마다의 부위와 prop 은 짝 문서 「React로 쓰기」가 적는다(react_doc.py)
-REACT_NOTE = ("React 앱은 `npm i cherrie` 뒤 진입 파일에서 `import \"cherrie/css\";`로 CSS를 한 번 불러오고 `cherrie/react`의 부품을 쓴다(React 18 이상). "
+REACT_NOTE = ("React 앱은 `npm i @cherrie-labs/ui` 뒤 진입 파일에서 `import \"@cherrie-labs/ui/css\";`로 CSS를 한 번 불러오고 `@cherrie-labs/ui/react`의 부품을 쓴다(React 18 이상). "
               "이 길에서는 바닐라 스크립트(`cherrie.js`)를 부르지 않는다. 생성 부품이 스스로 행동을 붙인다.")
 # 부품 여럿을 한 묶음으로 합치는 규칙. scripts/parts.py 머리 설명 1~4를 에이전트가 손으로 따라 할 수 있게 줄인 글이다
 PARTS_MERGE = ("부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, "
@@ -128,7 +128,7 @@ PARTS_MERGE = ("부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고
                "CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다).")
 # 묶음에 드는 아이콘의 한계와 더하는 길. 부품의 아이콘은 그 부품 미리보기에 나온 것뿐이다
 PARTS_ICONS = ("묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon=\"<이름>\"`)을 쓰면 "
-               "CLI에는 `npx cherrie add --icons <이름,…>`을 돌리고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). "
+               "CLI에는 `npx @cherrie-labs/ui add --icons <이름,…>`을 돌리고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). "
                "더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. "
                "저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, "
                "문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.")
@@ -372,7 +372,7 @@ class Common:
         out += [f"- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--cherrie-`를 붙여 `var(--cherrie-space-16)`·`var(--cherrie-border)`·`var(--cherrie-text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 {self.index.link_page('tokens')}에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.",
                 f"- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 {len(roles)}개다: {' · '.join(f'`{r['name']}`' for r in roles)}. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다({self.foundation('foundations-space')}).",
                 f"- 배치 분류 부품: {', '.join(self.index.link(c) for c in layout)}. 가로 줄은 `cherrie-cluster`, 세로 쌓기는 `cherrie-stack`, 칸 나누기는 `cherrie-grid`이고, 클래스와 변형은 각 짝 문서에 있다.",
-                f"- 아이콘(`<i class=\"cherrie-icon\" data-icon=\"<이름>\"></i>`)은 Cherrie 스크립트(`cherrie.js`)가 svg 로 바꾼다. `cherrie/react`의 부품은 svg 를 직접 그린다. 스크립트를 빼면 아이콘이 비어 보인다. 묶음 주소로 받았으면 그 묶음에 든 아이콘만 그려지므로, 다른 이름은 「불러올 파일」 첫 절대로 묶음에 더한다. 쓸 수 있는 이름 {len(self.icons)}개: {' · '.join(f'`{n}`' for n in self.icons)}."]
+                f"- 아이콘(`<i class=\"cherrie-icon\" data-icon=\"<이름>\"></i>`)은 Cherrie 스크립트(`cherrie.js`)가 svg 로 바꾼다. `@cherrie-labs/ui/react`의 부품은 svg 를 직접 그린다. 스크립트를 빼면 아이콘이 비어 보인다. 묶음 주소로 받았으면 그 묶음에 든 아이콘만 그려지므로, 다른 이름은 「불러올 파일」 첫 절대로 묶음에 더한다. 쓸 수 있는 이름 {len(self.icons)}개: {' · '.join(f'`{n}`' for n in self.icons)}."]
         return out
 
     def parts_lines(self, name, template):
@@ -813,7 +813,7 @@ def start_order(common):
     ix = common.index
     return ["## 시작 순서", "",
             f"1. 받은 쪽의 짝 문서를 연다(「문서 사이트 주소 → 짝 문서」 표). 링크를 받지 않았으면 {ix.link_page('templates')}에서 가장 가까운 화면 견본을 고른다.",
-            f"2. 길을 고른다. React 앱이면 `npm i cherrie` 뒤 `import \"cherrie/css\";`와 `cherrie/react`의 부품을 쓴다(짝 문서 「React로 쓰기」). "
+            f"2. 길을 고른다. React 앱이면 `npm i @cherrie-labs/ui` 뒤 `import \"@cherrie-labs/ui/css\";`와 `@cherrie-labs/ui/react`의 부품을 쓴다(짝 문서 「React로 쓰기」). "
             f"프레임워크 없는 HTML이면 CLI `{INSTALL} add <부품 이름…>`으로 제품 폴더 `cherrie/`에 고른 부품만 담은 `cherrie.css`·`cherrie.js`를 넣는다(짝 문서 「불러올 파일」 첫 코드). "
             "파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 「불러올 파일」의 묶음 주소를 쓰고, 부품이 여럿이면 합치기 규칙대로 한 묶음으로 합친다. "
             f"모양을 직접 정하려면 헤드리스 층만 쓴다({ix.link_page('headless')}, Tailwind는 {ix.link_page('tailwind')}). 어느 길이든 글꼴 두 줄을 넣는다.",
@@ -992,7 +992,7 @@ def llms_txt(plist, common, size):
         out.append("")
     out += ["## Optional", "",
             f"- [규칙 요약 dist/AGENTS.cherrie.md]({pub('dist/AGENTS.cherrie.md')}): CLI가 제품의 `cherrie/AGENTS.cherrie.md`로 넣는 한 파일 규칙 요약",
-            f"- [Tailwind 연결 파일 dist/tailwind.css]({pub('dist/tailwind.css')}): `cherrie/tailwind.css`의 내용. `@theme inline`과 별칭 변형",
+            f"- [Tailwind 연결 파일 dist/tailwind.css]({pub('dist/tailwind.css')}): `@cherrie-labs/ui/tailwind.css`의 내용. `@theme inline`과 별칭 변형",
             f"- [컴포넌트 의존 목록 dist/components.json]({pub('dist/components.json')}): 부품마다 CSS 조각 · 스크립트 · 아이콘",
             f"- [부품별 압축 파일 목록 dist/parts.json]({pub('dist/parts.json')}): 묶음 주소를 만드는 차례 · 파일마다 brotli 크기 · 부품마다 쓰는 파일",
             f"- [토큰 원천 tokens.json]({pub('tokens.json')})", ""]

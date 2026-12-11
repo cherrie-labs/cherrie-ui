@@ -11,7 +11,8 @@ import { PACKAGE_ROOT } from "../paths.mjs";
 const INSTALL = path.join(PACKAGE_ROOT, "install.sh");
 const BIN = path.join(PACKAGE_ROOT, "bin", "cherrie.mjs");
 const hasSh = spawnSync("sh", ["-c", "true"]).status === 0 && fs.existsSync(INSTALL);
-const isLegacyScript = hasSh && !/npx|cherrie\.mjs/.test(fs.readFileSync(INSTALL, "utf8"));
+// 껍데기는 줄 머리에서 CLI 를 부른다. 주석과 안내 문장 속의 npx 는 세지 않는다
+const isLegacyScript = hasSh && !/^\s*(?:exec\s+)?(?:npx|node)\s.*(?:cherrie|@cherrie-labs)/m.test(fs.readFileSync(INSTALL, "utf8"));
 
 const body = (file) => fs.readFileSync(file, "utf8").split("\n").slice(3).join("\n");
 

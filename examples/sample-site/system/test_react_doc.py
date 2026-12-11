@@ -1,7 +1,7 @@
 """「React로 쓰기」 자료(react_doc.py) 시험. python3 examples/sample-site/system/test_react_doc.py
 
   - 선언 읽기: 제네릭 없는 공급자, 인자 하나인 StaticPart, 부위 없는 공급자를 견딘다
-  - 폴더 잇기: cherrie/react 가 내보내는 부품이 모두 컴포넌트 폴더에 이어진다(빠지면 build 가 멈춘다)
+  - 폴더 잇기: @cherrie-labs/ui/react 가 내보내는 부품이 모두 컴포넌트 폴더에 이어진다(빠지면 build 가 멈춘다)
   - 부위 구조 코드: 뿌리가 하나이고 표·svg·목록의 부모·자식이 유효하다
   - 설명: 구현 파일 경로가 든 문장은 공개 쪽에 싣지 않는다
   - 타입: 만든 코드 전부를 `return ( … )` 에 넣어 tsc 로 본다(tools/react 의 tsconfig 와 타입). tools/react 의존이 없으면 건너뛴다.

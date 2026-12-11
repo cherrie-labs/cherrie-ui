@@ -6,9 +6,9 @@ Cherrie 헤드리스는 부품의 행동과 접근성만 맡고 모양은 정하
 
 | 쓰는 곳 | 불러오는 것 | 요소를 누가 그리나 |
 | --- | --- | --- |
-| HTML 마크업(프레임워크 없음) | `cherrie/js` 또는 CLI가 만든 `cherrie.js`, 묶음 주소 | 작성자가 마크업으로 쓴다. 연결 층이 `data-cherrie`를 찾아 붙는다 |
-| React, Cherrie 디자인 그대로 | `cherrie/react`의 부품(`Dialog`, `Menu` …) | 부품이 `cherrie-` 클래스를 단 요소를 그린다 |
-| React, 모양은 직접 | `cherrie/headless`의 명세와 `cherrie/react`의 `createComponent` | 부위 컴포넌트가 클래스 없는 요소를 그린다 |
+| HTML 마크업(프레임워크 없음) | `@cherrie-labs/ui/js` 또는 CLI가 만든 `cherrie.js`, 묶음 주소 | 작성자가 마크업으로 쓴다. 연결 층이 `data-cherrie`를 찾아 붙는다 |
+| React, Cherrie 디자인 그대로 | `@cherrie-labs/ui/react`의 부품(`Dialog`, `Menu` …) | 부품이 `cherrie-` 클래스를 단 요소를 그린다 |
+| React, 모양은 직접 | `@cherrie-labs/ui/headless`의 명세와 `@cherrie-labs/ui/react`의 `createComponent` | 부위 컴포넌트가 클래스 없는 요소를 그린다 |
 
 ## 스크립트 태그 한 줄로 쓰기
 
@@ -106,10 +106,10 @@ Cherrie.get("dlg").close();
 
 ## React에서 쓰기
 
-`cherrie/react`의 부품은 공급자 하나와 부위 컴포넌트로 되어 있다. 공급자(`<Dialog>`)는 DOM을 그리지 않고 상태를 쥔다. 부위 컴포넌트(`<Dialog.Content>`)가 요소를 그린다. 여는 단추와 닫는 단추처럼 모양을 작성자가 고르는 부위는 클래스가 없으므로 `className`으로 Button 클래스를 준다.
+`@cherrie-labs/ui/react`의 부품은 공급자 하나와 부위 컴포넌트로 되어 있다. 공급자(`<Dialog>`)는 DOM을 그리지 않고 상태를 쥔다. 부위 컴포넌트(`<Dialog.Content>`)가 요소를 그린다. 여는 단추와 닫는 단추처럼 모양을 작성자가 고르는 부위는 클래스가 없으므로 `className`으로 Button 클래스를 준다.
 
 ```jsx
-import { Dialog } from "cherrie/react";
+import { Dialog } from "@cherrie-labs/ui/react";
 
 export function DeleteProject() {
   return (
@@ -153,7 +153,7 @@ const [open, setOpen] = React.useState(false);
 `cherrie-<이름>:<사건>` 사건은 공급자의 `on<사건>` prop으로 받는다(`onSelect`, `onQuery`). 명령형 API는 `apiRef`로 받거나 공급자 안에서 `useApi()`로 읽는다.
 
 ```jsx
-import { Dialog, type ApiOf } from "cherrie/react";
+import { Dialog, type ApiOf } from "@cherrie-labs/ui/react";
 
 const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 
@@ -179,13 +179,13 @@ const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 
 ### 서버 구성요소에서 쓰기
 
-`cherrie/react`의 부품은 클라이언트 구성요소다. 부품 모듈마다 첫 줄에 `"use client"`가 있어서, 서버 구성요소(React Server Components)를 쓰는 프레임워크에서 가져와도 빌드가 깨지지 않는다.
+`@cherrie-labs/ui/react`의 부품은 클라이언트 구성요소다. 부품 모듈마다 첫 줄에 `"use client"`가 있어서, 서버 구성요소(React Server Components)를 쓰는 프레임워크에서 가져와도 빌드가 깨지지 않는다.
 
 부품을 조립하는 파일에는 `"use client"`를 적는다. 서버 구성요소 파일에서는 `<Dialog.Trigger>`처럼 점으로 부위를 꺼낼 수 없다. React가 서버에서 클라이언트 모듈의 속성을 읽지 못하게 막기 때문이다. `icon()`과 `addIcons()`도 클라이언트 파일에서 부른다.
 
 ```jsx
 "use client";
-import { Dialog } from "cherrie/react";
+import { Dialog } from "@cherrie-labs/ui/react";
 
 export function DeleteProject() {
   return (
@@ -201,11 +201,11 @@ export function DeleteProject() {
 
 ## 헤드리스만 쓰고 모양은 직접 정하기
 
-`createComponent`에 코어 명세를 주면 클래스가 없는 부품이 나온다. 부위 컴포넌트의 이름은 코어 부위 이름 그대로다(`Dialog.Opener`, `Dialog.Root`, `Dialog.Panel`). `cherrie/react`의 디자인 입힌 부품과 이름이 다르다(`Dialog.Trigger`, `Dialog.Overlay`, `Dialog.Content`).
+`createComponent`에 코어 명세를 주면 클래스가 없는 부품이 나온다. 부위 컴포넌트의 이름은 코어 부위 이름 그대로다(`Dialog.Opener`, `Dialog.Root`, `Dialog.Panel`). `@cherrie-labs/ui/react`의 디자인 입힌 부품과 이름이 다르다(`Dialog.Trigger`, `Dialog.Overlay`, `Dialog.Content`).
 
 ```jsx
-import { dialog } from "cherrie/headless";
-import { createComponent } from "cherrie/react";
+import { dialog } from "@cherrie-labs/ui/headless";
+import { createComponent } from "@cherrie-labs/ui/react";
 
 const Dialog = createComponent(dialog);
 
@@ -226,10 +226,10 @@ const Dialog = createComponent(dialog);
 
 디자인 입힌 부품에서 같은 헤드리스 부품을 꺼내려면 `Dialog.Headless`를 쓴다. 토큰 유틸리티(`bg-surface-raised`)와 별칭 변형(`cherrie-open:`)은 [Tailwind와 함께 쓰기](tailwind.md)에 있다.
 
-프레임워크 없이 헤드리스만 붙이려면 `cherrie/headless`의 `start`에 명세 목록을 준다.
+프레임워크 없이 헤드리스만 붙이려면 `@cherrie-labs/ui/headless`의 `start`에 명세 목록을 준다.
 
 ```js
-import { specs, start } from "cherrie/headless";
+import { specs, start } from "@cherrie-labs/ui/headless";
 
 const cherrie = start(specs);
 cherrie.get("dlg")?.open?.();
@@ -239,5 +239,5 @@ cherrie.get("dlg")?.open?.();
 
 ## 지금 없는 것
 
-- Vue 연결 층은 시범 단계다. 0.2.0은 `cherrie/vue` 경로를 내지 않는다.
-- `Chart`와 `Mermaid`는 `cherrie/react`에 없다. 두 부품은 바닐라 스크립트가 그림을 그린다.
+- Vue 연결 층은 시범 단계다. 0.2.0은 `@cherrie-labs/ui/vue` 경로를 내지 않는다.
+- `Chart`와 `Mermaid`는 `@cherrie-labs/ui/react`에 없다. 두 부품은 바닐라 스크립트가 그림을 그린다.

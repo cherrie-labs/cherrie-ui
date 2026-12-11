@@ -18,7 +18,7 @@
 
 | 무엇이 바뀌었나 | 제품이 할 일 |
 | --- | --- |
-| 부품별 전역 이름공간 48개(`Cherrie.dialog`, `Cherrie.toast`, `Cherrie.select`, `Cherrie.stepper` …)와 `Cherrie.modal`·`Cherrie.float`·`Cherrie.fieldError`·`Cherrie.nowFor`·`Cherrie.overflow`·`Cherrie.dateUtil`·`Cherrie.listbox`가 없어졌다. 대신 `Cherrie.get(<뿌리 요소나 id>).<메서드>()` 하나로 부른다. 뿌리는 `data-cherrie="<부품>"`이 달린 요소다 | `npx cherrie migrate <제품 폴더>`가 아래 「도구가 바꾸는 호출」을 옮긴다. 「도구가 알리기만 하는 호출」은 도구가 「바꾸지 않고 알림」 목록에 적은 자리를 손으로 옮긴다. 각 부품의 메서드는 `components/<이름>/README.md`의 「행동」 절에 있다 |
+| 부품별 전역 이름공간 48개(`Cherrie.dialog`, `Cherrie.toast`, `Cherrie.select`, `Cherrie.stepper` …)와 `Cherrie.modal`·`Cherrie.float`·`Cherrie.fieldError`·`Cherrie.nowFor`·`Cherrie.overflow`·`Cherrie.dateUtil`·`Cherrie.listbox`가 없어졌다. 대신 `Cherrie.get(<뿌리 요소나 id>).<메서드>()` 하나로 부른다. 뿌리는 `data-cherrie="<부품>"`이 달린 요소다 | `npx @cherrie-labs/ui migrate <제품 폴더>`가 아래 「도구가 바꾸는 호출」을 옮긴다. 「도구가 알리기만 하는 호출」은 도구가 「바꾸지 않고 알림」 목록에 적은 자리를 손으로 옮긴다. 각 부품의 메서드는 `components/<이름>/README.md`의 「행동」 절에 있다 |
 | `Cherrie.get(x)`가 `null`을 돌려주는 경우. 스크립트 태그 묶음은 마지막 조각(`h-start.js`)이 실행될 때 `Cherrie.get`을 만든다. 그 뒤에는 문서를 읽는 중이어도 이미 읽힌 뿌리를 그 자리에서 붙여 API를 돌려준다. 아직 읽히지 않은 뒤쪽 요소의 id, 뿌리 안쪽 요소, `data-cherrie`가 없거나 실리지 않은 부품 이름인 요소, 문서에 없는 요소는 `null`이다. `DOMContentLoaded` 뒤에는 문서의 모든 뿌리가 붙어 있다 | 옛 호출은 대상이 없으면 조용히 넘어갔다. 도구는 그래서 `?.`를 붙여 옮긴다. 묶음 `<script>`보다 먼저 실행되는 코드에는 `Cherrie.get`이 아직 없으므로, 그 코드는 묶음 뒤나 `DOMContentLoaded` 처리기로 옮긴다 |
 
 도구가 바꾸는 호출(`scripts/migrate/rules.json`의 `call.convert`)
@@ -79,7 +79,7 @@
 
 | 무엇이 바뀌었나 | 제품이 할 일 |
 | --- | --- |
-| 옛 스크립트가 클래스를 보고 스스로 붙이거나 만들던 구조를 마크업이 직접 쓴다. `cherrie migrate`가 클래스로 알 수 있는 32가지에 표시를 단다(`scripts/migrate/rules.json`의 `addAttribute`, 이미 있으면 두지 않는다). `data-cherrie-part`는 대화상자·바닥 시트의 X 단추(`close`), 바닥 시트의 `panel`·`grabber`·`head`·`body`, 서랍의 `panel`·`body`, 분할 단추의 알약(`thumb`), 도구 막대의 `strip`·`group`, 명령 팔레트의 `panel`·`crumb`·`list`·`empty`, 나무 목록의 `label`·`caret`, 단계 막대의 `status`, 넘침 목록의 `track`·`item`·`more`·`panel`·`list`, 표의 `toolbar`·`bulk`, 태그 입력의 `control`이다. `data-cherrie`는 `cherrie-select-wrap`에 `select`, `cherrie-toggle-button`에 `toggle-button`, `cherrie-accordion`에 `accordion`, `cherrie-frame`에 `frame`이다. 그 밖에 분할 Tabs에 `data-variant="segmented"`, 말풍선(`cherrie-tooltip`)에 `role="tooltip"`을 단다 | `npx cherrie migrate <제품 폴더>`를 돌린다. 이 표시가 없으면 그 부품은 붙지 않거나 그 부위를 찾지 못한다. 표시가 달린 파일은 `git diff`로 확인한다 |
+| 옛 스크립트가 클래스를 보고 스스로 붙이거나 만들던 구조를 마크업이 직접 쓴다. `cherrie migrate`가 클래스로 알 수 있는 32가지에 표시를 단다(`scripts/migrate/rules.json`의 `addAttribute`, 이미 있으면 두지 않는다). `data-cherrie-part`는 대화상자·바닥 시트의 X 단추(`close`), 바닥 시트의 `panel`·`grabber`·`head`·`body`, 서랍의 `panel`·`body`, 분할 단추의 알약(`thumb`), 도구 막대의 `strip`·`group`, 명령 팔레트의 `panel`·`crumb`·`list`·`empty`, 나무 목록의 `label`·`caret`, 단계 막대의 `status`, 넘침 목록의 `track`·`item`·`more`·`panel`·`list`, 표의 `toolbar`·`bulk`, 태그 입력의 `control`이다. `data-cherrie`는 `cherrie-select-wrap`에 `select`, `cherrie-toggle-button`에 `toggle-button`, `cherrie-accordion`에 `accordion`, `cherrie-frame`에 `frame`이다. 그 밖에 분할 Tabs에 `data-variant="segmented"`, 말풍선(`cherrie-tooltip`)에 `role="tooltip"`을 단다 | `npx @cherrie-labs/ui migrate <제품 폴더>`를 돌린다. 이 표시가 없으면 그 부품은 붙지 않거나 그 부위를 찾지 못한다. 표시가 달린 파일은 `git diff`로 확인한다 |
 | 스크립트 태그 묶음은 문서에 알림 영역(`data-cherrie="toast"`)이 없으면 `Cherrie.toast(opts)`를 부를 때나 `data-cherrie-toast` 단추가 문서에 있을 때 `body` 끝에 기본 영역(`<div class="cherrie-toast-region" data-cherrie="toast">`) 하나를 만든다. 영역이 있으면 `Cherrie.toast(opts)`는 첫 영역에 띄운다. ESM으로 `start`를 직접 부르는 쪽에는 이 편의가 없다 | 영역을 두지 않아도 기본 영역이 생긴다. 자리를 정하려면 마크업에 `<div class="cherrie-toast-region" data-cherrie="toast"></div>`를 둔다. `start`를 직접 부르는 쪽은 영역을 마크업에 두고 `Cherrie.get(영역).show(opts)`로 부른다 |
 | 감싸는 상자 없이 `<select class="cherrie-select">`만 쓴 곳은 붙지 않는다. 스크립트가 상자를 감싸 주지 않는다 | `<div class="cherrie-select-wrap" data-cherrie="select">`로 감싼다 |
 | DateInput·TimeInput의 입력 칸을 스크립트가 감싸지 않는다. DateTimeInput의 날짜 칸과 시각 칸도 스크립트가 만들지 않는다 | 입력 칸을 `<div class="cherrie-input-wrap cherrie-date-input__box" data-cherrie-part="box">`(시간은 `cherrie-time-input__box`)로 감싼다. DateTimeInput은 줄(`data-cherrie-part="row"`) 안에 날짜 칸과 시각 칸을 직접 쓴다(`components/DateTimeInput/README.md`) |
@@ -102,7 +102,7 @@
 | 무엇이 바뀌었나 | 제품이 할 일 |
 | --- | --- |
 | 배포 파일 이름이 `dist/armatura.css`·`armatura.js`·`armatura.min.css`·`armatura.min.js`에서 `dist/cherrie.css`·`cherrie.js`·`cherrie.min.css`·`cherrie.min.js`로, `dist/AGENTS.armatura.md`가 `dist/AGENTS.cherrie.md`로 바뀌었다. 패키지 `exports`의 `./css`·`./js`가 새 이름을 가리킨다. 저장소 주소(`yjun1806/armatura`)와 문서 사이트 주소는 그대로다 | 주소로 부르는 제품은 `…/dist/armatura.min.css`·`armatura.min.js`를 `…/dist/cherrie.min.css`·`cherrie.min.js`로 바꾼다. 이 변경을 포함한 판(`@v0.2.<N>`)부터는 새 이름의 파일만 있다 |
-| `install.sh`의 기본 폴더가 `armatura/`에서 `cherrie/`로, 받는 파일이 `cherrie.css`·`cherrie.js`·`cherrie.json`·`AGENTS.cherrie.md`로 바뀌었다. 0.1이 남긴 기록(`armatura/armatura.json`)이 있으면 `add`·`remove`는 거절하고 안내한다. 개발용 환경 변수 `ARMATURA_SOURCE`는 `CHERRIE_SOURCE`가 되었다 | 마크업을 옮긴 뒤(`cherrie migrate`) `sh install.sh update --from-armatura`를 돈다. `armatura.json`의 부품 목록으로 `cherrie/`에 새로 받고, 옛 네 파일(`armatura.css`·`armatura.js`·`armatura.json`·`AGENTS.armatura.md`)에는 `.bak`을 붙여 남긴다(지우지 않는다). 화면의 `<link>`·`<script>` 경로를 `cherrie/cherrie.css`·`cherrie/cherrie.js`로 바꾼다. CLI를 쓰는 제품은 `npx cherrie update --from-armatura`로 같은 일을 한다 |
+| `install.sh`의 기본 폴더가 `armatura/`에서 `cherrie/`로, 받는 파일이 `cherrie.css`·`cherrie.js`·`cherrie.json`·`AGENTS.cherrie.md`로 바뀌었다. 0.1이 남긴 기록(`armatura/armatura.json`)이 있으면 `add`·`remove`는 거절하고 안내한다. 개발용 환경 변수 `ARMATURA_SOURCE`는 `CHERRIE_SOURCE`가 되었다 | 마크업을 옮긴 뒤(`cherrie migrate`) `sh install.sh update --from-armatura`를 돈다. `armatura.json`의 부품 목록으로 `cherrie/`에 새로 받고, 옛 네 파일(`armatura.css`·`armatura.js`·`armatura.json`·`AGENTS.armatura.md`)에는 `.bak`을 붙여 남긴다(지우지 않는다). 화면의 `<link>`·`<script>` 경로를 `cherrie/cherrie.css`·`cherrie/cherrie.js`로 바꾼다. CLI를 쓰는 제품은 `npx @cherrie-labs/ui update --from-armatura`로 같은 일을 한다 |
 | `scripts/check_spacing.py`가 복사해 온 파일을 `cherrie.css`·`cherrie.js`와 옛 이름 둘 다로 알아본다 | 바꿀 것이 없다. 옛 이름의 파일을 둔 채 검사해도 된다 |
 
 ### 그 밖에
@@ -110,23 +110,24 @@
 - **스크립트 묶음의 구조.** `cherrie.js`·`cherrie.min.js`와 부품별 `parts/js/`는 옛 행동 스크립트(`src/js`의 부품별 파일 57개) 대신 세 층으로 만든다. 헤드리스 코어(`src/headless`), 바닐라 연결 층과 디자인 층 꾸밈(`src/classic/runtime.js`·`src/design`)을 `scripts/build_classic.mjs`(esbuild)가 코어 모듈마다 조각 하나(`h-<모듈>.js`)로 묶는다. 조각은 67개다. 코어 조각 65개에 실행 조각(`h-runtime.js`, 연결 층과 DOM 효과와 디자인 꾸밈)과 시작 조각(`h-start.js`)이 더해진다. `src/js`에는 디자인 층 스크립트 11개(전역 `Cherrie`, 아이콘, 서식, 그리기 여덟 개)만 남아 조각 앞에 실린다.
 - **스크립트 태그 한 줄.** 조각끼리는 전역 `Cherrie`의 등록부로 서로를 읽고, 문서가 준비되면(`DOMContentLoaded`) 스스로 시작한다. 제품이 시작 코드를 따로 쓸 필요가 없다.
 - **묶음 주소의 차례.** JS는 디자인 층 스크립트 다음에 실행 조각, 코어 조각(의존이 먼저), 시작 조각 순이다. `install.sh`·CLI의 원본 모드(`--min` 없이)도 조각은 압축판을 받는다. 조각은 코어에서 만든 파일이라 `src/js`에 원본이 없기 때문이다.
-- **크기.** 압축판 JS가 42% 커졌다. 조각 67개의 압축판 합이 약 413KB이고, 그중 실행 조각 `h-runtime.min.js`가 65.6KB다. CSS는 위 규칙 하나만큼(82바이트) 늘었다. 아래 KB는 1,024바이트이고 gzip은 `-9`, brotli는 품질 11로 쟀다.
+- **크기.** 압축판 JS가 42% 커졌다. 조각 67개의 압축판 합이 약 413KB이고, 그중 실행 조각 `h-runtime.min.js`가 65.8KB다. CSS는 위 규칙 하나만큼(82바이트) 늘었다. 아래 KB는 1,024바이트이고 gzip은 `-9`, brotli는 품질 11로 쟀다.
 
 | 파일 | 옛 값(원본 · gzip · brotli) | 새 값(원본 · gzip · brotli) |
 | --- | --- | --- |
-| `dist/cherrie.js`(옛 `armatura.js`) | 770.8KB · 213.9KB · 164.8KB | 1,152.8KB · 277.4KB · 209.5KB |
-| `dist/cherrie.min.js`(옛 `armatura.min.js`) | 469.9KB · 143.7KB · 118.8KB | 666.3KB · 206.4KB · 167.2KB |
+| `dist/cherrie.js`(옛 `armatura.js`) | 770.8KB · 213.9KB · 164.8KB | 1,153.7KB · 277.5KB · 209.7KB |
+| `dist/cherrie.min.js`(옛 `armatura.min.js`) | 469.9KB · 143.7KB · 118.8KB | 666.6KB · 206.4KB · 167.6KB |
 | `dist/cherrie.css` | 589.7KB · 126.1KB · 92.6KB | 589.8KB · 126.1KB · 92.6KB |
 | `dist/cherrie.min.css` | 392.3KB · 55.0KB · 42.4KB | 392.4KB · 55.0KB · 42.4KB |
 
-옛 값은 이 변경 직전의 `dist/armatura.*`다. 행동이 있는 부품의 묶음에는 실행 조각 65.6KB(압축판)가 늘 든다. 부품 묶음의 크기는 `dist/README.md`의 「크기」에 있다.
+옛 값은 이 변경 직전의 `dist/armatura.*`다. 행동이 있는 부품의 묶음에는 실행 조각 65.8KB(압축판)가 늘 든다. 부품 묶음의 크기는 `dist/README.md`의 「크기」에 있다.
 
 ### npm 패키지
 
-- `cherrie/headless`와 `cherrie/react`가 `src/` 대신 `dist/headless`·`dist/react`를 가리킨다. `scripts/build_packages.mjs`가 진입점에서 닿는 모듈만 주석을 걷어 `dist/`에 옮긴다. 가져오는 경로와 내보내는 이름은 그대로다.
-- `cherrie/headless`가 바닐라 연결 층의 `start`도 내보낸다(`import { specs, start } from "cherrie/headless"`).
-- 쓰는 부품만 앱 묶음에 담긴다(esbuild 압축, React 제외). `import { Dialog } from "cherrie/react"` 하나는 640.0KB에서 86.4KB(gzip 30.2KB)가, `import { dialog } from "cherrie/headless"` 하나는 303.7KB에서 9.5KB가 됐다. `package.json`에 `sideEffects`를 적고, 생성 부품이 명세와 클래스 표를 부품마다 따로 가져오고, 코어의 `specs`를 배열 리터럴 하나로 적었다(내용과 순서는 같다).
-- `cherrie/react`의 부품 모듈 첫 줄에 `"use client"`가 있다. 서버 구성요소에서 쓰는 법은 `docs/headless.md`의 「서버 구성요소에서 쓰기」에 있다.
+- npm 패키지 이름이 `cherrie`에서 `@cherrie-labs/ui`로 바뀌었다. 가져오는 경로는 `@cherrie-labs/ui/react`·`@cherrie-labs/ui/headless`·`@cherrie-labs/ui/css`·`@cherrie-labs/ui/js`·`@cherrie-labs/ui/tailwind.css`이고, 설치 없이 부르는 명령은 `npx @cherrie-labs/ui <명령>`이다. 설치한 뒤의 명령 이름(`cherrie init`), 클래스 접두사 `cherrie-`, 속성 `data-cherrie`, 전역 `Cherrie`, 파일 이름 `cherrie.css`·`cherrie.js`는 그대로다. 옛 이름으로 배포한 판은 없다.
+- `@cherrie-labs/ui/headless`와 `@cherrie-labs/ui/react`가 `src/` 대신 `dist/headless`·`dist/react`를 가리킨다. `scripts/build_packages.mjs`가 진입점에서 닿는 모듈만 주석을 걷어 `dist/`에 옮긴다. 가져오는 경로와 내보내는 이름은 그대로다.
+- `@cherrie-labs/ui/headless`가 바닐라 연결 층의 `start`도 내보낸다(`import { specs, start } from "@cherrie-labs/ui/headless"`).
+- 쓰는 부품만 앱 묶음에 담긴다(esbuild 압축, React 제외). `import { Dialog } from "@cherrie-labs/ui/react"` 하나는 640.0KB에서 86.4KB(gzip 30.2KB)가, `import { dialog } from "@cherrie-labs/ui/headless"` 하나는 303.7KB에서 9.5KB가 됐다. `package.json`에 `sideEffects`를 적고, 생성 부품이 명세와 클래스 표를 부품마다 따로 가져오고, 코어의 `specs`를 배열 리터럴 하나로 적었다(내용과 순서는 같다).
+- `@cherrie-labs/ui/react`의 부품 모듈 첫 줄에 `"use client"`가 있다. 서버 구성요소에서 쓰는 법은 `docs/headless.md`의 「서버 구성요소에서 쓰기」에 있다.
 - React 개발 도구에 보이는 공급자 이름은 `displayName`(`Dialog`)이다. 함수의 `name`은 `Provider`다.
 - TypeScript: 공개 선언의 `any` 9자리를 없앴다. `HeadlessApi`와 꾸미기 갈고리의 속성은 `unknown`, `ControlSpec`의 기본 상태 타입도 `unknown`이다. `createComponent(dialog)`가 돌려주는 부품은 명세의 부위 이름만 부위 컴포넌트로 받는다(`<Sheet.Opner>`는 타입 오류). 명령형 API를 `apiRef`로 받아 쓰던 코드가 돌려받은 값을 그대로 쓰면 `unknown`이라 타입을 좁혀야 한다.
 
@@ -176,11 +177,11 @@
 
 ### 새로 생긴 것
 
-- npm 패키지 `cherrie`(0.2.0)의 꼴과 CLI가 생겼다. 명령은 `init`·`add`·`update`·`migrate`·`docs`다. `add`·`update`는 옛 `install.sh`와 같은 파일을 같은 차례로 이어 `cherrie/cherrie.css`·`cherrie.js`를 만들고, `migrate`는 `scripts/migrate/rules.json`을 읽어 옛 이름을 새 이름으로 바꾼다(바뀔 목록을 먼저 보이고 확인받는다). 패키지는 아직 npm에 올리지 않았다(`docs/maintaining.md` 「npm 패키지와 CLI」).
-- 패키지에 바닐라 합본 `dist/armatura.js`(와 압축판)를 임시 경로 `cherrie/js`로 낸다. 헤드리스가 아직 시범 3부품뿐이라서이고, 0.2.0 전에 headless로 대체할지 다시 정한다.
+- npm 패키지(0.2.0, 이름은 2026-12-11에 `@cherrie-labs/ui`로 정했다)의 꼴과 CLI가 생겼다. 명령은 `init`·`add`·`update`·`migrate`·`docs`다. `add`·`update`는 옛 `install.sh`와 같은 파일을 같은 차례로 이어 `cherrie/cherrie.css`·`cherrie.js`를 만들고, `migrate`는 `scripts/migrate/rules.json`을 읽어 옛 이름을 새 이름으로 바꾼다(바뀔 목록을 먼저 보이고 확인받는다). 패키지는 아직 npm에 올리지 않았다(`docs/maintaining.md` 「npm 패키지와 CLI」).
+- 패키지에 바닐라 합본 `dist/armatura.js`(와 압축판)를 임시 경로 `@cherrie-labs/ui/js`로 낸다. 헤드리스가 아직 시범 3부품뿐이라서이고, 0.2.0 전에 headless로 대체할지 다시 정한다.
 - PR과 push마다 검사하는 `.github/workflows/check.yml`이 생겼다(`docs/maintaining.md` 「PR 검사」).
 - DataTable 헤드리스 코어(`src/headless/core/datatable.js`)가 생겼다. 정렬·검색·거르기·선택·펼침·쪽 상태와 행 사이 키 이동을 맡고, 행 차례와 지금 쪽 범위를 `cherrie-datatable:view`로 낸다. 바닐라는 그리기 `src/js/datatable-draw.js`가 그 차례대로 행을 놓고, React 는 앱이 그린다(생성 부품 `DataTable`, 제어 값 `sort`·`selected`·`expanded`·`page`). 옛 `src/js/datatable.js`와 공개 사건·API(`Cherrie.datatable.*`) 이름은 그대로라 제품이 고칠 것은 없다.
-- 패키지 `cherrie/headless`·`cherrie/react`가 빌드 없이 `src/`의 ESM과 d.ts를 그대로 싣는다(전에는 아직 없는 `dist/headless/`·`dist/react/`를 가리켰다). 모든 진입점에 `types` 조건이 있고, node10용 `typesVersions`도 같은 파일을 가리킨다. `cherrie/css`·`cherrie/tailwind.css`·`cherrie/js`는 내보내는 값이 없는 타입 자리(`types/side-effect.d.ts`)를 가리켜, `noUncheckedSideEffectImports`가 켜진 TypeScript에서도 `import "cherrie/css"`가 오류가 아니다. `cherrie/headless`의 공개 타입 `src/headless/core/index.d.ts`가 새로 생겼다.
+- 패키지 `@cherrie-labs/ui/headless`·`@cherrie-labs/ui/react`가 빌드 없이 `src/`의 ESM과 d.ts를 그대로 싣는다(전에는 아직 없는 `dist/headless/`·`dist/react/`를 가리켰다). 모든 진입점에 `types` 조건이 있고, node10용 `typesVersions`도 같은 파일을 가리킨다. `@cherrie-labs/ui/css`·`@cherrie-labs/ui/tailwind.css`·`@cherrie-labs/ui/js`는 내보내는 값이 없는 타입 자리(`types/side-effect.d.ts`)를 가리켜, `noUncheckedSideEffectImports`가 켜진 TypeScript에서도 `import "@cherrie-labs/ui/css"`가 오류가 아니다. `@cherrie-labs/ui/headless`의 공개 타입 `src/headless/core/index.d.ts`가 새로 생겼다.
 - 타입 게이트(`tools/types/`)가 생겼다. attw·publint 문제 0, checkJs 오류 0(`src/headless`·`src/react`·`src/design`·`src/vue` 전부. 기준선 `tools/types/checkjs-allow.json`은 비어 있고 늘지 않는다. 헤드리스 층의 strict 검사는 React 시험에서 이 게이트로 옮겼다), 손 d.ts와 구현의 이름·인자 수·타입 대조, 공개 d.ts의 명시 `any`(`any-baseline.json`, 늘지 않는다), JSDoc에서 뽑은 선언과 공개 d.ts의 견줌(생성 선언의 파일별 `any` 수 `decl-any-baseline.json`, 늘지 않는다), TypeScript 5.0·5.4·5.9·7.0 × bundler·node16·nodenext × React 18·19 타입의 소비자 시험 24경우와 vue-tsc를 본다(`docs/maintaining.md` 「타입 게이트」).
 
 ## 2026-12-09

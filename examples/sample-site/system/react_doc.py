@@ -1,7 +1,7 @@
 """부품마다 「React로 쓰기」 자료를 만든다(build.py · agents.py 가 부른다). 표준 라이브러리만 쓴다.
 
 손으로 쓴 예시를 두지 않는다. 세 원천에서 뽑는다.
-  - src/react/index.d.ts: cherrie/react 가 내보내는 부품 · 부위 · 태그 · 변형 prop · 공급자 prop · 명령형 API. 공개 범위는 이 파일이 정한다
+  - src/react/index.d.ts: @cherrie-labs/ui/react 가 내보내는 부품 · 부위 · 태그 · 변형 prop · 공급자 prop · 명령형 API. 공개 범위는 이 파일이 정한다
     (대응표에 있어도 여기 없는 부위는 생성 부품이 스스로 그리는 부위라 싣지 않는다)
   - src/partmap/<부품>.json: 부위의 부모(in) · 클래스 · 설명(note)
   - components/<폴더>/preview.html: 감싸개 부위(Table.Wrap, TextField.Field)가 부품 자신을 감싸는지
@@ -15,7 +15,7 @@ React 부품 이름과 컴포넌트 폴더 이름이 다를 수 있다(Sidebar �
 어느 폴더에도 이어지지 않는 내보내기가 있으면 멈춘다(조용히 빠뜨리지 않는다).
 
 build() 가 돌려주는 꼴(폴더 이름 → 자료 목록). 자료 하나:
-  {"name": "Dialog", "import": "import { Dialog } from \\"cherrie/react\\";", "static": False, "examples": ["<Dialog>…</Dialog>"],
+  {"name": "Dialog", "import": "import { Dialog } from \\"@cherrie-labs/ui/react\\";", "static": False, "examples": ["<Dialog>…</Dialog>"],
    "parts": [{"name": "Dialog.Content", "tag": "div", "classes": "cherrie-dialog", "props": ["size?: \\"lg\\" | \\"full\\""], "note": "…"}],
    "provider": {"options": ["alert?: boolean", …], "control": [{"value": "open", "default": "defaultOpen", "change": "onOpenChange"}], "api": ["open", "close"]}}
 """
@@ -32,7 +32,7 @@ ROOT = HERE.parents[2]
 DTS = ROOT / "src" / "react" / "index.d.ts"
 PARTMAP = ROOT / "src" / "partmap"
 COMP = ROOT / "components"
-PACKAGE = "cherrie/react"
+PACKAGE = "@cherrie-labs/ui/react"
 
 DECL = re.compile(r"^export declare const (\w+): (.*?)(?=^export |^type |^/\*\* |\Z)", re.S | re.M)
 PART_LINE = re.compile(r"^  (\w+): (.+);$", re.M)
@@ -253,7 +253,7 @@ def folders(names, maps):
         else:
             lost.append(n)
     if lost:
-        raise SystemExit("react_doc.py: cherrie/react 가 내보내는데 실을 컴포넌트 폴더를 못 찾은 부품: " + ", ".join(lost)
+        raise SystemExit("react_doc.py: @cherrie-labs/ui/react 가 내보내는데 실을 컴포넌트 폴더를 못 찾은 부품: " + ", ".join(lost)
                          + ". 폴더 이름을 맞추거나 folders() 의 잇는 규칙을 더한다")
     return out
 

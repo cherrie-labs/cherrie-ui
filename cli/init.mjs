@@ -18,12 +18,12 @@ const PLAIN_START = (cssPath) => `/* Cherrie 시작 CSS. 층 순서를 맨 먼�
 
 const TAILWIND_START = `/* Cherrie + Tailwind v4 시작 CSS. 앱의 진입 CSS 맨 위에 둔다.
    층 순서는 import 순서로 정해진다: theme → base → cherrie → utilities. 그래서 유틸리티 클래스가 부품 모양을 이긴다.
-   cherrie 패키지(npm i cherrie)가 있어야 한다. 복사본(cherrie add)을 쓰면 아래 두 줄 대신
+   npm 패키지 @cherrie-labs/ui(npm i @cherrie-labs/ui)가 있어야 한다. 복사본(cherrie add)을 쓰면 아래 두 줄 대신
    @import "./cherrie.css"; 를 쓴다. */
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/preflight.css" layer(base);
-@import "cherrie/css";            /* 안에서 @layer cherrie */
-@import "cherrie/tailwind.css";   /* @theme: --cherrie-* 토큰을 bg-surface 등으로, 별칭 변형 cherrie-open: 등 */
+@import "@cherrie-labs/ui/css";            /* 안에서 @layer cherrie */
+@import "@cherrie-labs/ui/tailwind.css";   /* @theme: --cherrie-* 토큰을 bg-surface 등으로, 별칭 변형 cherrie-open: 등 */
 @import "tailwindcss/utilities.css" layer(utilities);
 `;
 
@@ -80,7 +80,7 @@ export async function runInit(args, io) {
   let n = 1;
   const step = (s) => io.out(`  ${n++}. ${s}`);
   if (tailwind.value || react.value) {
-    step(`npm i cherrie${react.value ? " react react-dom" : ""}`);
+    step(`npm i @cherrie-labs/ui${react.value ? " react react-dom" : ""}`);
   }
   if (!tailwind.value) step("cherrie add Button Dialog   (쓰는 부품만 cherrie.css·cherrie.js 로 받는다)");
   step(`${dir}/start.css 를 앱 진입 CSS 로 불러오거나 그 내용을 진입 CSS 맨 위에 옮긴다`);

@@ -15,15 +15,15 @@
 
 ## CLI로 받기
 
-CLI(`npx cherrie`)가 고른 부품의 파일만 받아 제품 폴더 `cherrie/`에 두 파일(`cherrie.css`·`cherrie.js`)로 잇는다. Node 18 이상이 있어야 한다.
+CLI(`npx @cherrie-labs/ui`)가 고른 부품의 파일만 받아 제품 폴더 `cherrie/`에 두 파일(`cherrie.css`·`cherrie.js`)로 잇는다. Node 18 이상이 있어야 한다.
 
 ```bash
-npx cherrie add Button Dialog
+npx @cherrie-labs/ui add Button Dialog
 ```
 
 받는 파일과 차례는 아래 묶음 주소와 같다. `--min`이면 `parts/`의 압축 파일을 그대로 잇는다. 기본(원본)은 같은 차례의 `tokens.css`와 `src/css/` 파일을 `@layer cherrie` 하나로 감싸고, `src/js/` 파일을 잇는다. 헤드리스 조각(`h-*.js`)은 빌드가 코어에서 만든 파일이라 `src/js/`에 원본이 없다. 그래서 원본 모드에서도 `parts/js/h-*.min.js`를 이어 붙인다. 아이콘은 두 경우 모두 `parts/icons/`와 아이콘 실행 파일 `parts/js/01-icons.min.js`를 쓴다(원본 `src/js/01-icons.js`는 아이콘 전부를 품고 있다). 파일은 판 태그의 jsDelivr 주소(`https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/…`)에서 받는다. CLI는 이 폴더의 `AGENTS.cherrie.md`를 제품의 `cherrie/AGENTS.cherrie.md`로 함께 넣는다.
 
-저장소 루트의 `install.sh`는 Node 없이 curl과 sh만으로 CLI와 같은 일을 한다. 기본 폴더는 `cherrie/`이고, `cherrie.css`·`cherrie.js`·`cherrie.json`·`AGENTS.cherrie.md`를 CLI와 같은 이름으로 넣는다. 0.1이 남긴 기록(`armatura/armatura.json`)이 있으면 `add`·`remove`는 거절하고 안내한다. 그 폴더는 `sh install.sh update --from-armatura`로 옮긴다. 이 명령은 `armatura.json`의 부품 목록으로 `cherrie/`에 새로 받고, 옛 네 파일(`armatura.css`·`armatura.js`·`armatura.json`·`AGENTS.armatura.md`)에 `.bak`을 붙여 남긴다. `npx cherrie update --from-armatura`와 같은 동작이다.
+저장소 루트의 `install.sh`는 Node 없이 curl과 sh만으로 CLI와 같은 일을 한다. 기본 폴더는 `cherrie/`이고, `cherrie.css`·`cherrie.js`·`cherrie.json`·`AGENTS.cherrie.md`를 CLI와 같은 이름으로 넣는다. 0.1이 남긴 기록(`armatura/armatura.json`)이 있으면 `add`·`remove`는 거절하고 안내한다. 그 폴더는 `sh install.sh update --from-armatura`로 옮긴다. 이 명령은 `armatura.json`의 부품 목록으로 `cherrie/`에 새로 받고, 옛 네 파일(`armatura.css`·`armatura.js`·`armatura.json`·`AGENTS.armatura.md`)에 `.bak`을 붙여 남긴다. `npx @cherrie-labs/ui update --from-armatura`와 같은 동작이다.
 
 ## 묶음 주소
 
@@ -50,14 +50,14 @@ npx cherrie add Button Dialog
 
 | 파일 | 원본 | 압축판 | 줄어든 비율 |
 | --- | --- | --- | --- |
-| CSS | 589.7KB | 392.3KB | 33% |
+| CSS | 589.8KB | 392.4KB | 33% |
 | CSS gzip | 126.1KB | 55.0KB | 56% |
 | CSS brotli | 92.6KB | 42.4KB | 54% |
-| JS | 1,151.0KB | 665.6KB | 42% |
-| JS gzip | 276.9KB | 206.2KB | 26% |
-| JS brotli | 209.3KB | 167.0KB | 20% |
+| JS | 1,153.7KB | 666.6KB | 42% |
+| JS gzip | 277.5KB | 206.4KB | 26% |
+| JS brotli | 209.7KB | 167.6KB | 20% |
 
-압축판은 원본에서 CSS의 197.3KB, JS의 485.4KB를 덜어 낸다. gzip·brotli로 잰 줄어든 비율은 CSS가 JS보다 크다. JS는 아이콘 SVG 경로가 압축판에도 그대로 남아서로 보인다(추정). `parts/js/`의 파일 크기를 합치면 헤드리스 조각 67개가 411.9KB(그중 실행 조각 `h-runtime.min.js` 64.8KB)이고, 디자인 층 스크립트 11개가 125.2KB다. 묶음 주소는 쓰는 아이콘만 담아 아이콘 몫을 줄인다.
+압축판은 원본에서 CSS의 197.3KB, JS의 487.1KB를 덜어 낸다. gzip·brotli로 잰 줄어든 비율은 CSS가 JS보다 크다. JS는 아이콘 SVG 경로가 압축판에도 그대로 남아서로 보인다(추정). `parts/js/`의 파일 크기를 합치면 헤드리스 조각 67개가 412.9KB(그중 실행 조각 `h-runtime.min.js` 65.8KB)이고, 디자인 층 스크립트 11개가 125.2KB다. 묶음 주소는 쓰는 아이콘만 담아 아이콘 몫을 줄인다.
 
 | 묶음 | CSS(이어 붙인 크기·brotli) | JS(이어 붙인 크기·brotli) | 전체 압축판 brotli 대비 |
 | --- | --- | --- | --- |
@@ -67,7 +67,7 @@ npx cherrie add Button Dialog
 | DataTable | 133.2KB · 15.8KB | 155.0KB · 44.9KB | 29% |
 | Table 템플릿 | 200.9KB · 23.3KB | 221.8KB · 63.1KB | 41% |
 
-묶음의 brotli는 이어 붙인 글을 한 번에 압축한 값이다. 문서 사이트가 보이는 「받는 크기」는 파일마다 따로 잰 값의 합이라 이보다 크게 잡힌다(위 다섯에서 10~29%). 행동이 있는 부품의 JS에는 실행 조각 `h-runtime.min.js`(64.8KB)가 늘 든다. Button은 행동 스크립트가 없어 들지 않는다. 묶음의 CSS 가운데 약 51.2KB는 늘 드는 토큰과 기본 CSS(`tokens.min.css`, `00-base`, `icon`, `zz-reduced-motion`)다.
+묶음의 brotli는 이어 붙인 글을 한 번에 압축한 값이다. 문서 사이트가 보이는 「받는 크기」는 파일마다 따로 잰 값의 합이라 이보다 크게 잡힌다(위 다섯에서 10~29%). 행동이 있는 부품의 JS에는 실행 조각 `h-runtime.min.js`(65.8KB)가 늘 든다. Button은 행동 스크립트가 없어 들지 않는다. 묶음의 CSS 가운데 약 51.2KB는 늘 드는 토큰과 기본 CSS(`tokens.min.css`, `00-base`, `icon`, `zz-reduced-motion`)다.
 
 ## 압축판과 같게 그려지는지
 

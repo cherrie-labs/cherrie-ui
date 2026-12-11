@@ -1,8 +1,8 @@
-// 소비자 시험: cherrie/react 를 쓰는 대표 코드. check-consumer.mjs 가 React 18·19 타입으로 각각 검사한다.
+// 소비자 시험: @cherrie-labs/ui/react 를 쓰는 대표 코드. check-consumer.mjs 가 React 18·19 타입으로 각각 검사한다.
 // 「쓰지 않은 오류 기대 지시문」(TS2578)이 나면 그 자리 타입이 any 로 샌 것이다(반례 확인).
 import * as React from "react";
-import { Dialog, Drawer, Menu, Combobox, CherrieRoot, createComponent, icon, addIcons } from "cherrie/react";
-import { dialog } from "cherrie/headless";
+import { Dialog, Drawer, Menu, Combobox, CherrieRoot, createComponent, icon, addIcons } from "@cherrie-labs/ui/react";
+import { dialog } from "@cherrie-labs/ui/headless";
 
 const Headless = createComponent(dialog, { displayName: "MyDialog" });
 addIcons({ star: { regular: "<path d='M0 0'/>" } });

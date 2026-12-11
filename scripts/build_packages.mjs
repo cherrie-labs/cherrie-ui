@@ -1,18 +1,18 @@
-// npm 패키지의 값 진입점(cherrie/headless, cherrie/react)이 싣는 파일을 dist/ 에 만든다.
+// npm 패키지의 값 진입점(@cherrie-labs/ui/headless, @cherrie-labs/ui/react)이 싣는 파일을 dist/ 에 만든다.
 //
 //   node scripts/build_packages.mjs           dist/headless·dist/react·dist/design 을 새로 쓴다
 //   node scripts/build_packages.mjs --check   쓰지 않고, 지금 dist 가 원천과 같은지만 본다(다르면 종료 코드 1)
 //
 // 만드는 것
-//   dist/headless/index.js   cherrie/headless: 코어(명세·상태 기계·서식)와 바닐라 연결 층의 start
-//   dist/react/index.js      cherrie/react: React 연결 층(createComponent, CherrieRoot)과 디자인 입힌 생성 부품
+//   dist/headless/index.js   @cherrie-labs/ui/headless: 코어(명세·상태 기계·서식)와 바닐라 연결 층의 start
+//   dist/react/index.js      @cherrie-labs/ui/react: React 연결 층(createComponent, CherrieRoot)과 디자인 입힌 생성 부품
 //   dist/design/             생성 부품이 읽는 디자인 층(부품별 클래스 표, 아이콘, 꾸미기)
 //   그 옆의 .d.ts            공개 타입 선언(손으로 쓴 것과 생성기가 쓴 것 그대로)
 //
 // 한 파일로 묶지 않고 모듈을 원천(src/)과 같은 자리에 하나씩 둔다. 앱의 묶음 도구가 쓰는 부품의 모듈만 담는다
 // (package.json 의 sideEffects 와 함께. 한 파일로 묶으면 Dialog 하나만 가져와도 부품 전부가 딸려 온다).
 // 진입점 둘에서 닿는 모듈만 싣는다. Vue 연결 층, 공개하지 않는 React 부품(Chart·Mermaid 의 src/react 파일), 대응표 전체(partmap.js)는 닿지 않아 빠진다.
-// Chart·Mermaid 의 코어 명세(src/headless/core)는 cherrie/headless 가 내보내므로 싣는다.
+// Chart·Mermaid 의 코어 명세(src/headless/core)는 @cherrie-labs/ui/headless 가 내보내므로 싣는다.
 // JS 는 esbuild 로 주석(JSDoc 포함)만 걷고(문법은 그대로, 압축하지 않는다) d.ts 는 그대로 옮긴다. 같은 원천이면 같은 바이트가 나온다.
 // react · react-dom 을 직접 가져오는 모듈에는 첫 문장으로 "use client" 를 단다(서버 구성요소 환경이 클라이언트 모듈로 알아본다).
 // esbuild 는 tools/capture 의 개발 의존이다(npm ci --prefix tools/capture). 압축판을 만드는 minify.mjs 와 같은 판을 쓴다.

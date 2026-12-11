@@ -1,4 +1,4 @@
-// 공개 타입의 any 누출 검사. npm pack 결과를 소비자 자리에 풀고, 값 진입점(cherrie/headless, cherrie/react)을 가져오는
+// 공개 타입의 any 누출 검사. npm pack 결과를 소비자 자리에 풀고, 값 진입점(@cherrie-labs/ui/headless, @cherrie-labs/ui/react)을 가져오는
 // 프로그램을 엄격 옵션으로 만든다. 그 프로그램이 읽은 cherrie 의 d.ts(= 소비자에게 닿는 선언)에서 any 를 센다.
 //
 //   node tools/types/check-any.mjs            공개 d.ts 에 any 가 하나라도 있으면 실패(기준 any-baseline.json 은 0.2.0 부터 비어 있어야 한다)
@@ -83,7 +83,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     process.exit(1);
   }
   const base = JSON.parse(fs.readFileSync(BASELINE, "utf8"));
-  // 공개 범위(cherrie/headless, cherrie/react 가 싣는 d.ts)의 any 는 0 으로 고정이다. 기준에 자리를 적어 any 를 들일 수 없다
+  // 공개 범위(@cherrie-labs/ui/headless, @cherrie-labs/ui/react 가 싣는 d.ts)의 any 는 0 으로 고정이다. 기준에 자리를 적어 any 를 들일 수 없다
   if (base.paths.length && !process.argv.includes("--update")) {
     console.error(`실패: any-baseline.json 에 자리가 ${base.paths.length}개 있다. 공개 타입의 any 는 0 이어야 한다(기준은 비워 둔다)`);
     process.exit(1);

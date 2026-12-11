@@ -2,11 +2,11 @@
 // check-consumer.mjs 가 npm pack 결과를 깐 자리에서 TS 판 · 모듈 해석 · React 18·19 타입마다 검사한다.
 // 「쓰지 않은 오류 기대 지시문」(TS2578)이 나면 그 자리 타입이 any 로 샌 것이다(반례 확인).
 import * as React from "react";
-import "cherrie/css";
-import { Button, Dialog } from "cherrie/react";
-import { Select, Tabs, DataTable, CherrieRoot, createComponent, icon, addIcons, type ApiOf, type ProviderProps } from "cherrie/react";
-import { dialog, specs, start } from "cherrie/headless";
-import type { Connection, ComponentSpec } from "cherrie/headless";
+import "@cherrie-labs/ui/css";
+import { Button, Dialog } from "@cherrie-labs/ui/react";
+import { Select, Tabs, DataTable, CherrieRoot, createComponent, icon, addIcons, type ApiOf, type ProviderProps } from "@cherrie-labs/ui/react";
+import { dialog, specs, start } from "@cherrie-labs/ui/headless";
+import type { Connection, ComponentSpec } from "@cherrie-labs/ui/headless";
 
 // docs/headless.md 「React」: 공급자와 부위 컴포넌트
 export function DeleteProject(): React.ReactElement {

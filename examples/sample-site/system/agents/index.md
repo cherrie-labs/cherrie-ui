@@ -10,8 +10,8 @@ Cherrie는 헤드리스 층과 디자인 층 두 겹으로 된 웹 디자인 시
 ## 시작 순서
 
 1. 받은 쪽의 짝 문서를 연다(「문서 사이트 주소 → 짝 문서」 표). 링크를 받지 않았으면 [템플릿](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates.md)에서 가장 가까운 화면 견본을 고른다.
-2. 길을 고른다. React 앱이면 `npm i cherrie` 뒤 `import "cherrie/css";`와 `cherrie/react`의 부품을 쓴다(짝 문서 「React로 쓰기」). 프레임워크 없는 HTML이면 CLI `npx cherrie add <부품 이름…>`으로 제품 폴더 `cherrie/`에 고른 부품만 담은 `cherrie.css`·`cherrie.js`를 넣는다(짝 문서 「불러올 파일」 첫 코드). 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 「불러올 파일」의 묶음 주소를 쓰고, 부품이 여럿이면 합치기 규칙대로 한 묶음으로 합친다. 모양을 직접 정하려면 헤드리스 층만 쓴다([헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md), Tailwind는 [Tailwind](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tailwind.md)). 어느 길이든 글꼴 두 줄을 넣는다.
-3. 규칙 요약을 읽는다. CLI(`npx cherrie init`·`add`)가 `cherrie/AGENTS.cherrie.md`로 함께 넣고, 공개 주소는 <https://yjun1806.github.io/armatura/dist/AGENTS.cherrie.md>다. 제품 `AGENTS.md`(없으면 `CLAUDE.md`)가 그 파일을 가리키게 한다.
+2. 길을 고른다. React 앱이면 `npm i @cherrie-labs/ui` 뒤 `import "@cherrie-labs/ui/css";`와 `@cherrie-labs/ui/react`의 부품을 쓴다(짝 문서 「React로 쓰기」). 프레임워크 없는 HTML이면 CLI `npx @cherrie-labs/ui add <부품 이름…>`으로 제품 폴더 `cherrie/`에 고른 부품만 담은 `cherrie.css`·`cherrie.js`를 넣는다(짝 문서 「불러올 파일」 첫 코드). 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 「불러올 파일」의 묶음 주소를 쓰고, 부품이 여럿이면 합치기 규칙대로 한 묶음으로 합친다. 모양을 직접 정하려면 헤드리스 층만 쓴다([헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md), Tailwind는 [Tailwind](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tailwind.md)). 어느 길이든 글꼴 두 줄을 넣는다.
+3. 규칙 요약을 읽는다. CLI(`npx @cherrie-labs/ui init`·`add`)가 `cherrie/AGENTS.cherrie.md`로 함께 넣고, 공개 주소는 <https://yjun1806.github.io/armatura/dist/AGENTS.cherrie.md>다. 제품 `AGENTS.md`(없으면 `CLAUDE.md`)가 그 파일을 가리키게 한다.
 4. 짝 문서의 「마크업」(React면 「React로 쓰기」)을 옮긴다. 쓰는 부품마다 그 부품 짝 문서의 「하지 말 것」을 지킨다. 원칙은 [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md), 문구는 [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md).
 5. 짝 문서의 「끝나면 확인할 것」을 돈다.
 
@@ -44,12 +44,12 @@ Cherrie는 헤드리스 층과 디자인 층 두 겹으로 된 웹 디자인 시
 ### ① npm + React
 
 ```bash
-npm i cherrie
+npm i @cherrie-labs/ui
 ```
 
 ```jsx
-import "cherrie/css";
-import { Button, Dialog } from "cherrie/react";
+import "@cherrie-labs/ui/css";
+import { Button, Dialog } from "@cherrie-labs/ui/react";
 
 <Button variant="primary">저장</Button>
 
@@ -74,8 +74,8 @@ React 18 이상이 있어야 한다. 부품마다의 부위와 prop은 문서 �
 행동과 접근성만 받고 모양은 직접 정한다. 헤드리스 부품은 클래스를 달지 않고, 상태를 `data-open` 같은 값 없는 `data-*`로 낸다.
 
 ```jsx
-import { dialog } from "cherrie/headless";
-import { createComponent } from "cherrie/react";
+import { dialog } from "@cherrie-labs/ui/headless";
+import { createComponent } from "@cherrie-labs/ui/react";
 
 const Dialog = createComponent(dialog);
 ```
@@ -87,9 +87,9 @@ const Dialog = createComponent(dialog);
 프레임워크 없는 HTML이나 서버 템플릿에서는 CLI가 고른 부품만 담은 파일 두 개를 제품 폴더에 넣는다. Node 18 이상이 있어야 한다.
 
 ```bash
-npx cherrie init                  # cherrie/start.css 와 규칙 요약 cherrie/AGENTS.cherrie.md
-npx cherrie add Button Dialog     # cherrie/cherrie.css · cherrie/cherrie.js
-npx cherrie docs Dialog           # 부품 마크업과 규칙을 터미널에 출력
+npx @cherrie-labs/ui init                  # cherrie/start.css 와 규칙 요약 cherrie/AGENTS.cherrie.md
+npx @cherrie-labs/ui add Button Dialog     # cherrie/cherrie.css · cherrie/cherrie.js
+npx @cherrie-labs/ui docs Dialog           # 부품 마크업과 규칙을 터미널에 출력
 ```
 
 ```html

@@ -18953,7 +18953,7 @@ window.SystemData = {
        "blocks": [
         {
          "t": "p",
-         "text": "원본: https://github.com/yjun1806/armatura (공개, MIT). npm 패키지 이름은 `cherrie`다."
+         "text": "원본: https://github.com/yjun1806/armatura (공개, MIT). npm 패키지 이름은 `@cherrie-labs/ui`다. 설치한 뒤의 명령 이름은 `cherrie`다(`cherrie init`)."
         }
        ]
       },
@@ -19018,7 +19018,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "쓸 컴포넌트마다 그 부품의 짝 문서를 읽는다. `npx cherrie docs <부품>`이 터미널에 그대로 출력하고, 공개 주소는 문서 사이트 폴더의 `agents/components/<이름>.md`다. 언제 쓰나, 마크업, React로 쓰기, 행동, 하지 말 것, 끝나면 확인할 것이 한 파일에 있다. 원본에서는 `components/<이름>/README.md`와 `preview.html`이다."
+           "text": "쓸 컴포넌트마다 그 부품의 짝 문서를 읽는다. `npx @cherrie-labs/ui docs <부품>`이 터미널에 그대로 출력하고, 공개 주소는 문서 사이트 폴더의 `agents/components/<이름>.md`다. 언제 쓰나, 마크업, React로 쓰기, 행동, 하지 말 것, 끝나면 확인할 것이 한 파일에 있다. 원본에서는 `components/<이름>/README.md`와 `preview.html`이다."
           }
          ],
          "num": 2
@@ -19027,7 +19027,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "새 화면은 화면 견본(템플릿)에서 시작한다. 문서 사이트 템플릿 쪽에서 가장 가까운 견본을 고르고 그 짝 문서(`agents/templates/<이름>.md`, CLI는 `npx cherrie docs Template<이름>`)의 「전체 마크업」을 옮긴다."
+           "text": "새 화면은 화면 견본(템플릿)에서 시작한다. 문서 사이트 템플릿 쪽에서 가장 가까운 견본을 고르고 그 짝 문서(`agents/templates/<이름>.md`, CLI는 `npx @cherrie-labs/ui docs Template<이름>`)의 「전체 마크업」을 옮긴다."
           }
          ],
          "num": 3
@@ -19099,12 +19099,12 @@ window.SystemData = {
         [
          "① npm + React",
          "React 앱이고 Cherrie 모양을 그대로 쓴다",
-         "`cherrie/react`의 부품과 `cherrie/css`"
+         "`@cherrie-labs/ui/react`의 부품과 `@cherrie-labs/ui/css`"
         ],
         [
          "② npm + 헤드리스",
          "행동과 접근성만 받고 모양은 직접 정한다(Tailwind 등)",
-         "`cherrie/headless`의 코어와 연결 층"
+         "`@cherrie-labs/ui/headless`의 코어와 연결 층"
         ],
         [
          "③ CLI로 파일 넣기",
@@ -19140,7 +19140,7 @@ window.SystemData = {
           {
            "t": "code",
            "lang": "bash",
-           "text": "npm i cherrie"
+           "text": "npm i @cherrie-labs/ui"
           }
          ],
          "num": 1
@@ -19154,7 +19154,7 @@ window.SystemData = {
           {
            "t": "code",
            "lang": "js",
-           "text": "import \"cherrie/css\";"
+           "text": "import \"@cherrie-labs/ui/css\";"
           }
          ],
          "num": 2
@@ -19168,7 +19168,7 @@ window.SystemData = {
           {
            "t": "code",
            "lang": "jsx",
-           "text": "import { Button, Dialog } from \"cherrie/react\";\n\nexport function DeleteProject({ onDelete }) {\n  return (\n    <Dialog alert>\n      <Dialog.Trigger className=\"cherrie-btn cherrie-btn--danger\">프로젝트 삭제</Dialog.Trigger>\n      <Dialog.Overlay>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>프로젝트를 삭제할까요?</Dialog.Title>\n            <Dialog.CloseIcon />\n          </Dialog.Header>\n          <Dialog.Body>삭제하면 되돌릴 수 없습니다.</Dialog.Body>\n          <Dialog.Footer>\n            <Dialog.Cancel className=\"cherrie-btn cherrie-btn--secondary\">취소</Dialog.Cancel>\n            <Button variant=\"danger\" onClick={onDelete}>프로젝트 삭제</Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog.Overlay>\n    </Dialog>\n  );\n}"
+           "text": "import { Button, Dialog } from \"@cherrie-labs/ui/react\";\n\nexport function DeleteProject({ onDelete }) {\n  return (\n    <Dialog alert>\n      <Dialog.Trigger className=\"cherrie-btn cherrie-btn--danger\">프로젝트 삭제</Dialog.Trigger>\n      <Dialog.Overlay>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>프로젝트를 삭제할까요?</Dialog.Title>\n            <Dialog.CloseIcon />\n          </Dialog.Header>\n          <Dialog.Body>삭제하면 되돌릴 수 없습니다.</Dialog.Body>\n          <Dialog.Footer>\n            <Dialog.Cancel className=\"cherrie-btn cherrie-btn--secondary\">취소</Dialog.Cancel>\n            <Button variant=\"danger\" onClick={onDelete}>프로젝트 삭제</Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog.Overlay>\n    </Dialog>\n  );\n}"
           }
          ],
          "num": 3
@@ -19182,7 +19182,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "`cherrie/react`의 부품은 스스로 행동을 붙인다. 바닐라 스크립트(`cherrie/js`)를 함께 부르지 않는다."
+           "text": "`@cherrie-labs/ui/react`의 부품은 스스로 행동을 붙인다. 바닐라 스크립트(`@cherrie-labs/ui/js`)를 함께 부르지 않는다."
           }
          ]
         },
@@ -19206,7 +19206,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "`Chart`와 `Mermaid`는 `cherrie/react`에 없다. 두 부품은 바닐라 스크립트가 그림을 그린다."
+           "text": "`Chart`와 `Mermaid`는 `@cherrie-labs/ui/react`에 없다. 두 부품은 바닐라 스크립트가 그림을 그린다."
           }
          ]
         }
@@ -19230,7 +19230,7 @@ window.SystemData = {
           {
            "t": "code",
            "lang": "bash",
-           "text": "npm i cherrie"
+           "text": "npm i @cherrie-labs/ui"
           }
          ],
          "num": 1
@@ -19244,7 +19244,7 @@ window.SystemData = {
           {
            "t": "code",
            "lang": "jsx",
-           "text": "import { dialog } from \"cherrie/headless\";\nimport { createComponent } from \"cherrie/react\";\n\nconst Dialog = createComponent(dialog);"
+           "text": "import { dialog } from \"@cherrie-labs/ui/headless\";\nimport { createComponent } from \"@cherrie-labs/ui/react\";\n\nconst Dialog = createComponent(dialog);"
           }
          ],
          "num": 2
@@ -19258,7 +19258,7 @@ window.SystemData = {
           {
            "t": "code",
            "lang": "js",
-           "text": "import { specs, start } from \"cherrie/headless\";\n\nstart(specs);"
+           "text": "import { specs, start } from \"@cherrie-labs/ui/headless\";\n\nstart(specs);"
           }
          ],
          "num": 3
@@ -19277,7 +19277,7 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "Node 18 이상이 있으면 설치 없이 `npx cherrie`로 돌린다."
+       "text": "Node 18 이상이 있으면 설치 없이 `npx @cherrie-labs/ui`로 돌린다."
       },
       {
        "t": "ol",
@@ -19291,7 +19291,7 @@ window.SystemData = {
           {
            "t": "code",
            "lang": "bash",
-           "text": "npx cherrie init"
+           "text": "npx @cherrie-labs/ui init"
           },
           {
            "t": "p",
@@ -19309,7 +19309,7 @@ window.SystemData = {
           {
            "t": "code",
            "lang": "bash",
-           "text": "npx cherrie add Button Dialog Table"
+           "text": "npx @cherrie-labs/ui add Button Dialog Table"
           },
           {
            "t": "p",
@@ -19341,7 +19341,7 @@ window.SystemData = {
           {
            "t": "code",
            "lang": "bash",
-           "text": "npx cherrie docs Dialog"
+           "text": "npx @cherrie-labs/ui docs Dialog"
           }
          ],
          "num": 4
@@ -19432,7 +19432,7 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "**아이콘은 따로 더한다.** 부품에 드는 아이콘은 그 부품 미리보기에 나온 것뿐이다(Button은 `magnifying-glass`·`plus`·`trash`). 제품 마크업이 다른 아이콘(`data-icon=\"arrow-right\"`)을 쓰면 `npx cherrie add --icons arrow-right`로 더한다. 더하지 않으면 그 아이콘은 빈 `<i>`로 남고, 콘솔에는 오류가 아닌 경고(`Armatura: 없는 아이콘 arrow-right …`)만 찍힌다."
+       "text": "**아이콘은 따로 더한다.** 부품에 드는 아이콘은 그 부품 미리보기에 나온 것뿐이다(Button은 `magnifying-glass`·`plus`·`trash`). 제품 마크업이 다른 아이콘(`data-icon=\"arrow-right\"`)을 쓰면 `npx @cherrie-labs/ui add --icons arrow-right`로 더한다. 더하지 않으면 그 아이콘은 빈 `<i>`로 남고, 콘솔에는 오류가 아닌 경고(`Armatura: 없는 아이콘 arrow-right …`)만 찍힌다."
       },
       {
        "t": "h",
@@ -19485,7 +19485,7 @@ window.SystemData = {
        "rows": [
         [
          "React",
-         "`cherrie/react`의 부품을 쓴다. 부품 짝 문서의 「React로 쓰기」가 부위 컴포넌트와 prop을 적는다. 생성 부품이 없는 부품은 CSS 클래스와 속성(`aria-*`, `data-*`)을 「마크업」 그대로 쓴다."
+         "`@cherrie-labs/ui/react`의 부품을 쓴다. 부품 짝 문서의 「React로 쓰기」가 부위 컴포넌트와 prop을 적는다. 생성 부품이 없는 부품은 CSS 클래스와 속성(`aria-*`, `data-*`)을 「마크업」 그대로 쓴다."
         ],
         [
          "정적 HTML·서버 템플릿",
@@ -19528,7 +19528,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "Cherrie 파일(`cherrie.css`·`cherrie.js`, 패키지의 `cherrie/css`)은 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다."
+           "text": "Cherrie 파일(`cherrie.css`·`cherrie.js`, 패키지의 `@cherrie-labs/ui/css`)은 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다."
           }
          ]
         },
@@ -19536,7 +19536,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "토큰과 부품 CSS는 같은 판을 쓴다. 부품 CSS는 같은 판의 토큰이 선언하는 역할 토큰(`--cherrie-gap-block`·`--cherrie-row-h` 등)을 읽고 폴백 값을 적지 않는다. 판이 어긋나면 없는 변수를 읽은 간격이 0이 된다. `cherrie.css`와 `cherrie/css`는 둘을 한 파일에 담았다."
+           "text": "토큰과 부품 CSS는 같은 판을 쓴다. 부품 CSS는 같은 판의 토큰이 선언하는 역할 토큰(`--cherrie-gap-block`·`--cherrie-row-h` 등)을 읽고 폴백 값을 적지 않는다. 판이 어긋나면 없는 변수를 읽은 간격이 0이 된다. `cherrie.css`와 `@cherrie-labs/ui/css`는 둘을 한 파일에 담았다."
           }
          ]
         },
@@ -19748,12 +19748,12 @@ window.SystemData = {
      "blocks": [
       {
        "t": "p",
-       "text": "Tailwind v4만 대상으로 한다. `cherrie/tailwind.css`를 불러오면 Cherrie 토큰이 `bg-surface`·`p-space-16`·`rounded-md` 같은 유틸리티가 되고, 상태 별칭 변형(`cherrie-open:`·`cherrie-selected:` 등 열아홉 개)이 생긴다."
+       "text": "Tailwind v4만 대상으로 한다. `@cherrie-labs/ui/tailwind.css`를 불러오면 Cherrie 토큰이 `bg-surface`·`p-space-16`·`rounded-md` 같은 유틸리티가 되고, 상태 별칭 변형(`cherrie-open:`·`cherrie-selected:` 등 열아홉 개)이 생긴다."
       },
       {
        "t": "code",
        "lang": "css",
-       "text": "@layer theme, base, cherrie, components, utilities;   /* 반드시 import 앞 */\n\n@import \"tailwindcss\";\n@import \"cherrie/css\";\n@import \"cherrie/tailwind.css\";"
+       "text": "@layer theme, base, cherrie, components, utilities;   /* 반드시 import 앞 */\n\n@import \"tailwindcss\";\n@import \"@cherrie-labs/ui/css\";\n@import \"@cherrie-labs/ui/tailwind.css\";"
       },
       {
        "t": "ul",
@@ -19770,7 +19770,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "`npx cherrie init --tailwind`가 층을 나눠 부르는 시작 CSS를 `cherrie/start.css`에 넣는다."
+           "text": "`npx @cherrie-labs/ui init --tailwind`가 층을 나눠 부르는 시작 CSS를 `cherrie/start.css`에 넣는다."
           }
          ]
         },
@@ -19805,7 +19805,7 @@ window.SystemData = {
      "blocks": [
       {
        "t": "p",
-       "text": "Cherrie 소스는 JavaScript와 JSDoc이고, 패키지가 타입 선언(`.d.ts`)을 함께 낸다. TypeScript 프로젝트는 설정 없이 `cherrie/react`와 `cherrie/headless`의 타입을 받는다."
+       "text": "Cherrie 소스는 JavaScript와 JSDoc이고, 패키지가 타입 선언(`.d.ts`)을 함께 낸다. TypeScript 프로젝트는 설정 없이 `@cherrie-labs/ui/react`와 `@cherrie-labs/ui/headless`의 타입을 받는다."
       },
       {
        "t": "ul",
@@ -19847,7 +19847,7 @@ window.SystemData = {
       {
        "t": "code",
        "lang": "tsx",
-       "text": "import { Dialog, type ApiOf } from \"cherrie/react\";\n\nconst api = React.useRef<ApiOf<typeof Dialog> | null>(null);"
+       "text": "import { Dialog, type ApiOf } from \"@cherrie-labs/ui/react\";\n\nconst api = React.useRef<ApiOf<typeof Dialog> | null>(null);"
       }
      ],
      "role": ""
@@ -19947,7 +19947,7 @@ window.SystemData = {
           {
            "t": "code",
            "lang": "bash",
-           "text": "npx cherrie migrate src --dry-run"
+           "text": "npx @cherrie-labs/ui migrate src --dry-run"
           },
           {
            "t": "p",
@@ -19974,7 +19974,7 @@ window.SystemData = {
           {
            "t": "code",
            "lang": "bash",
-           "text": "npx cherrie migrate src"
+           "text": "npx @cherrie-labs/ui migrate src"
           },
           {
            "t": "p",
@@ -20019,7 +20019,7 @@ window.SystemData = {
           {
            "t": "code",
            "lang": "bash",
-           "text": "npx cherrie update --from-armatura"
+           "text": "npx @cherrie-labs/ui update --from-armatura"
           },
           {
            "t": "p",
@@ -20115,7 +20115,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "CLI로 받은 파일은 `cherrie/cherrie.json`의 `tag`가 받은 판이다. `npx cherrie update`가 가장 새 판으로 올리고, `--tag v0.2.<N>`으로 판을 정한다."
+           "text": "CLI로 받은 파일은 `cherrie/cherrie.json`의 `tag`가 받은 판이다. `npx @cherrie-labs/ui update`가 가장 새 판으로 올리고, `--tag v0.2.<N>`으로 판을 정한다."
           }
          ]
         },
@@ -20427,7 +20427,7 @@ window.SystemData = {
    "rules": {
     "file": "dist/AGENTS.cherrie.md",
     "name": "AGENTS.cherrie.md",
-    "text": "# Cherrie 규칙 요약\n\n<!-- 손으로 고치지 않는다. Cherrie 원본의 USING.md·docs/ 에서 만든 요약이다. 원본 CHANGELOG.md 2026-12-11 절까지. -->\n\n이 프로젝트의 화면은 Cherrie의 토큰과 `cherrie-` 부품으로 짠다. 아래는 원본의 `USING.md` 절과 「간격」「상태 색」 절은 그대로, 나머지 `docs/` 규칙 절은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴 것이다.\n\n`<Cherrie 원본>/`로 시작하는 경로와 글 속의 `docs/foundations/type.md` 「글자」 같은 문서 이름은 이 프로젝트가 아니라 Cherrie 원본 저장소(<https://github.com/yjun1806/armatura>)를 가리킨다. 부품마다의 마크업과 React 쓰는 법은 `npx cherrie docs <부품>`으로 읽는다.\n\n## 먼저 읽을 것\n\n원천: `USING.md` 「먼저 읽을 것」\n\n1. 문서 사이트의 원칙 쪽과 기초 아홉 쪽(색·상태, 글자, 간격과 밀도, 모서리, 그림자, 움직임, 아이콘, 레이아웃, 접근성)이 규칙 전부다. 원본에서는 `<Cherrie 원본>/docs/principles.md`와 `<Cherrie 원본>/docs/foundations/`의 아홉 파일이다. 화면을 만들기 전에 끝까지 읽는다.\n2. 쓸 컴포넌트마다 그 부품의 짝 문서를 읽는다. `npx cherrie docs <부품>`이 터미널에 그대로 출력하고, 공개 주소는 문서 사이트 폴더의 `agents/components/<이름>.md`다. 언제 쓰나, 마크업, React로 쓰기, 행동, 하지 말 것, 끝나면 확인할 것이 한 파일에 있다. 원본에서는 `<Cherrie 원본>/components/<이름>/README.md`와 `preview.html`이다.\n3. 새 화면은 화면 견본(템플릿)에서 시작한다. 문서 사이트 템플릿 쪽에서 가장 가까운 견본을 고르고 그 짝 문서(`agents/templates/<이름>.md`, CLI는 `npx cherrie docs Template<이름>`)의 「전체 마크업」을 옮긴다.\n4. 되풀이되는 문제의 해법은 `<Cherrie 원본>/patterns.md`, 표준 문구는 `<Cherrie 원본>/copy.md`에 있다. 문서 사이트의 패턴 쪽과 문구 쪽이 같은 글이다.\n5. 배치 구조는 `<Cherrie 원본>/docs/layout.md`에 있다. 화면의 큰 칸은 영역 틀(`Frame`)과 폭 선(`Lines`)으로 짜고, 조립 예시 아홉 개(`<Cherrie 원본>/examples/layouts/`) 가운데 가장 가까운 것을 복사해 시작한다.\n\n## 프로젝트에 넣을 때\n\n원천: `USING.md` 「3. 프로젝트에 넣는다」\n\n| 프로젝트 | 넣는 법 |\n| --- | --- |\n| React | `cherrie/react`의 부품을 쓴다. 부품 짝 문서의 「React로 쓰기」가 부위 컴포넌트와 prop을 적는다. 생성 부품이 없는 부품은 CSS 클래스와 속성(`aria-*`, `data-*`)을 「마크업」 그대로 쓴다. |\n| 정적 HTML·서버 템플릿 | CLI로 받은 `cherrie/cherrie.css`·`cherrie.js`를 불러온다. 마크업은 부품 짝 문서의 「마크업」에서 옮긴다. |\n| Vue·Svelte | CSS는 그대로 불러오고, 컴포넌트는 그 프레임워크로 짜되 **클래스 이름·속성(`aria-*`, `data-*`)은 「마크업」 그대로** 쓴다. 행동은 바닐라 스크립트(`cherrie.js`)가 `data-cherrie`를 찾아 붙인다. |\n| claude.ai 아티팩트 | 아래 「아티팩트에서」. |\n\n공통 규칙:\n- 바깥 요소(대개 `body`)에 `class=\"cherrie-root\"`를 단다. 움직임 줄이기와 한글 줄바꿈 규칙이 이 아래에서 돈다.\n- 제품 CSS 맨 앞에 `@layer cherrie, product;`를 둔다. 제품 스타일은 `@layer product { … }` 안에 쓴다. Tailwind를 쓰면 층 순서가 다르다(`<Cherrie 원본>/docs/tailwind.md`).\n- Cherrie 파일(`cherrie.css`·`cherrie.js`, 패키지의 `cherrie/css`)은 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다.\n- 토큰과 부품 CSS는 같은 판을 쓴다. 부품 CSS는 같은 판의 토큰이 선언하는 역할 토큰(`--cherrie-gap-block`·`--cherrie-row-h` 등)을 읽고 폴백 값을 적지 않는다. 판이 어긋나면 없는 변수를 읽은 간격이 0이 된다. `cherrie.css`와 `cherrie/css`는 둘을 한 파일에 담았다.\n- 견본 테마(`<Cherrie 원본>/themes/<id>.css`)는 Cherrie CSS 뒤에 불러온다. 토큰이 층 밖 맨 위에 있어 앞에 둔 테마는 진다.\n- 제품에만 있는 컴포넌트는 `cherrie-` 대신 제품 접두(`app-`)를 쓰고, 값은 Cherrie 토큰(`var(--cherrie-surface)` 등)에서만 가져온다. 새 색·px를 만들지 않는다.\n- 아이콘은 Phosphor 한 벌. 손으로 그리지 않는다.\n- 글꼴은 링크 두 개로 불러온다. 본문·제목은 Pretendard(쓰는 글자만 받는 분할판), 코드는 IBM Plex Mono:\n  `https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css` 와 `https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap`\n  Pretendard는 jsDelivr의 npm 경로(`/npm/pretendard@1.3.9/…`)로 부른다. claude.ai 아티팩트의 CSP(불러올 수 있는 주소 목록)가 이 경로를 허용하고, GitHub 경로(`/gh/…`)는 막는다.\n- `data-theme`은 `light`·`dark`다. 속성이 없으면 시스템 설정을 따른다.\n\n## 밀도와 폭\n\n원천: `USING.md` 「4. 밀도와 폭을 고른다」\n\n사이트 하나에 밀도 하나다. 사이트 성격으로 단계를 고른다. 값은 `<Cherrie 원본>/docs/foundations/space.md` 「밀도」와 문서 사이트의 「간격과 밀도」 쪽(`foundations-space.html`)에 있다.\n\n| 사이트 성격 | 단계 | 샘플(`<Cherrie 원본>/examples/sample-site/`) |\n| --- | --- | --- |\n| 행 수십~수백 개를 훑고 고치는 업무 화면(주문·재고 관리, 이슈 목록, 관리 콘솔) | `compact` | `commerce`·`workspace` |\n| 찾아 읽고 조금 조작하는 화면(문서, 소비자 앱, 설정) | `regular`(기본값) | `docs`·`store`·`community`·`booking`·`finance`·`system` |\n| 처음부터 끝까지 읽거나 한 가지를 결정하는 화면(읽는 글, 랜딩) | `spacious` | `blog`·`landing` |\n\n1. 고른 단계를 `<html data-density=\"…\">`로 단다. `regular`도 적는다. 속성이 없으면 정적 검사(`<Cherrie 원본>/scripts/check_spacing.py`)가 경고한다.\n2. 쪽 본문을 `<main class=\"cherrie-page\">`로 감싼다. `AppShell` 안에서는 `cherrie-app-shell__main` 안의 `<div class=\"cherrie-page\">`다.\n3. 글 쪽은 쪽 틀에 `data-frame=\"read\"`를 단다. 랜딩 띠 쪽은 `data-frame=\"bands\"`다. 목록·설정 쪽은 달지 않는다.\n4. 사이트 전체가 읽는 글이면 `<html>`에 `data-width=\"read\"`를 더 단다. 본문 폭이 `read-max`로 줄어든다.\n5. 열이 7개 이상인 업무 목록 쪽은 그 쪽 틀에 `data-width=\"full\"`을 단다.\n6. `spacious` 쪽 안의 폼·표·가격 견줌표는 테두리나 바탕이 있는 상자에 `data-density=\"regular\"`를 단다.\n\n`compact` 사이트에서는 `cherrie-btn--sm`·`cherrie-table--compact`를 적지 않는다. 행과 밀도가 조작 요소 크기를 정한다. 쪽 틀과 겉 틀(`AppShell`·`TopNav --full` + `cherrie-page-shell`·`TopNav`)의 조합은 문서 사이트의 「레이아웃」 쪽(`foundations-layout.html`)에 있다.\n\n## 화면을 짤 때\n\n원천: `USING.md` 「5. 화면을 짠다」\n\n- 바깥은 영역 틀 `Frame`(`cherrie-frame`, 머리·탐색·목록·본문·옆 칸·아래 줄)과 폭 선 `Lines`(`cherrie-lines`)로, 화면 안은 `Stack`·`Grid`·`Section`으로 배치한다. 요소마다 margin을 주지 않는다. 기존 화면의 `AppShell`·`Container`는 옮기기 단계(`<Cherrie 원본>/docs/layout.md`)가 끝날 때까지 그대로 쓴다.\n- 상태는 `Badge`(상태)와 `Tag`(분류)를 섞지 않는다. 빈 자리·불러오는 중·오류는 `EmptyState`·`Skeleton`으로.\n- 제품 CSS에서 글자 크기·줄 높이를 직접 쓰지 않는다(`font: 13px/20px …` 금지). `font: var(--cherrie-type-body-sm)` 또는 `font-size: var(--cherrie-type-body-sm-size); line-height: var(--cherrie-type-body-sm-line)`로 쓴다. 변수는 스타일마다 `--cherrie-type-<이름>`(축약)·`-size`·`-line`·`-weight`와, 자간이 있는 `display-lg`·`display`·`heading-1`~`3`·`stat`의 `-tracking`이다. `font` 축약은 자간을 건드리지 않으니 `letter-spacing: var(--cherrie-type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다. 목록은 `<Cherrie 원본>/docs/foundations/type.md` 「글자」.\n- 문구는 `<Cherrie 원본>/docs/principles.md` 「내용 원칙」과 `<Cherrie 원본>/copy.md`를 따른다. 날짜·숫자는 `Cherrie.format`으로 만든다.\n- 쪽 여백은 `--cherrie-page-gutter` 하나로 맞춘다. 640px 미만에서 표 감싸개(`cherrie-table-wrap`)·카드 목록(`cherrie-list--card`)·한 면 요약 묶음(`cherrie-stat-group--joined`)·테두리 알림(`cherrie-alert--outline`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 이것이 기본값이다. 부품은 `--cherrie-page-gutter`만큼 음수 여백을 써서 화면 끝에 닿고, 행 글자는 쪽 제목과 같은 선에서 시작한다. `--cherrie-page-gutter`는 밀도 역할이라 `<html data-density>`가 값을 정한다(768px 이상 `compact` 24 · `regular`·`spacious` 32, 미만 16). 쪽 본문은 쪽 틀 `<main class=\"cherrie-page\">`로 감싼다. 쪽 틀이 이 값으로 좌우 여백을 주고 위·아래 여백(`page-pad-top`·`page-pad-bottom`)과 덩어리 사이(`gap-section`)도 준다(`<Cherrie 원본>/components/Page`). 제품 CSS에서 `--cherrie-page-gutter`를 다시 선언하지 않는다. 여백을 바꾸려면 사이트 밀도를 고른다. 카드·대화상자·서랍·시트·팝오버 안은 붙지 않는다. 상자를 남겨야 하는 자리에는 그 요소나 조상에 `data-bleed=\"off\"`를 단다. 넘쳐서 끝까지 밀리는 쪽 안 분할 선택(`cherrie-segmented`)도 이 표시를 따른다.\n- 끝나면 두 테마(`data-theme=\"light\"`·`\"dark\"`)와 휴대폰 폭(390px)에서 한 번씩 본다.\n\n## 간격\n\n원천: `docs/foundations/space.md` 「간격 — 그릇이 정한다」\n\n- 간격은 원시 값(`space-*`)이 아니라 역할 토큰에서 고른다. 역할은 요소가 어느 그릇 안에 있느냐로 정해진다. 항목 안 낱말과 아이콘 사이는 `space-4`, 한 항목의 두 줄 사이 `gap-tight`, 줄 안 `gap-item`, 상자 안 `gap-group`, 절 안 `gap-block`, 쪽 안 `gap-section`이다.\n- **묶음 안은 가깝게, 묶음 사이는 멀게.** 절 안 덩어리 사이(`gap-block`)와 쪽 안 덩어리 사이(`gap-section`)는 모든 밀도와 모든 폭에서 1:2다. 두 값이 비슷하면 모든 것이 고르게 떠서 답답해 보인다. 그래서 절 제목 아래(`gap-block`)는 절 위(`gap-section`)보다 좁다.\n- 한 그릇 안의 형제 사이는 한 값이다. 요소마다 margin을 주지 않고 부모의 `gap`으로 준다. 쪽의 위·아래·좌우 여백과 큰 덩어리 사이는 쪽 틀(`cherrie-page`)이 준다(`Page`).\n- 카드·타일 안쪽은 `pad-box-block`·`pad-box-inline`, 표·목록 행의 위아래는 `pad-row-block`이다. 행의 첫 칸 왼쪽과 끝 칸 오른쪽은 `pad-box-inline`이라 카드 안 글자와 표 안 글자가 같은 선에서 시작한다.\n- 부품 안쪽의 고정 치수(배지 안쪽, 메뉴 항목 높이)만 `space-*`를 직접 쓴다. 화면을 조립하는 CSS는 `space-16` 이상을 직접 쓰지 않는다. `<Cherrie 원본>/scripts/check_spacing.py`가 샘플 사이트에서 이 자리를 센다.\n\n## 상태 색\n\n원천: `docs/foundations/color.md` 「상태 색 — 색 하나에 뜻 하나」\n\n| 상태 | 진한 색(아이콘·점·테두리) | 옅은 바탕 | 글자 | 뜻 |\n| --- | --- | --- | --- | --- |\n| success | `success` | `success-soft` | `success-text` | 끝났다·정상이다 |\n| info | `info` | `info-soft` | `info-text` | 진행 중이다·알아 두면 좋다 |\n| warning | `warning` | `warning-soft` | `warning-text` | 누군가의 답·확인을 기다린다·곧 문제가 된다 |\n| danger | `danger` | `danger-soft` | `danger-text` | 막혔다·실패했다·되돌릴 수 없다 |\n| 중립 | `text-3` | `surface-sunken` | `text-2` | 시작 전·꺼짐·판단할 수 없음 |\n\n- 자리마다 낱말이 달라도(완료·반영됨·성공) 뜻이 같으면 같은 상태 색을 쓴다. 제품은 낱말을 상태에 놓는 대응표를 하나 갖는다.\n- 상태 색은 브랜드 색을 따라 바뀌지 않는다. 브랜드가 빨강이어도 `danger`는 그대로다.\n- 색만으로 상태를 말하지 않는다. 낱말이나 아이콘이 늘 같이 간다(`Badge`, `Alert`, `Toast`).\n- 분류(종류·출처·부서)는 상태가 아니다. 상태 색 대신 테두리만 있는 중립 `Tag`로 그린다. 같은 색이 상태로 읽히기 때문이다.\n- 상태 색은 두 벌이다. 점·아이콘·테두리처럼 작은 표식은 진한 색(`success` …), 누적 막대 칸처럼 면적이 있는 표식은 채도를 낮춘 채움 색(`success-fill`·`info-fill`·`warning-fill`·`danger-fill`)이다. 진한 색을 넓게 칠하면 여러 칸이 이어질 때 화면이 시끄러워진다. 채움 색도 `surface` 위 3:1 이상이다.\n- 상태를 더 나눠야 하면(예: 「이번 범위 밖」) 새 색을 만들지 말고 기존 색에 모양(빗금·속 빈 점)을 더한 변형으로 만든다.\n\n## 글자\n\n원천: `docs/foundations/type.md` 「글자」 · 항목마다 첫 문장\n\n- 세 역할이다. 제목·큰 숫자는 `font-display`(`display-lg`, `display`, `heading-*`), 본문은 `font-sans`(Pretendard), 코드는 `font-mono`(IBM Plex Mono, `code`)다.\n- **제목 굵기는 크기로 정한다.** 20px 이상 제목은 700, 15~17px 제목과 요약 숫자는 600, 라벨·캡션은 500, 본문은 400이다.\n- 스타일은 아래 표에서 고른다. 새 크기는 밀도 역할 표(`<Cherrie 원본>/tokens.json`의 `density.roles`)에 그 크기가 들어갈 자리가 있을 때만 더한다.\n\n  | 스타일 | 크기/줄 높이 | 굵기 | 좁은 폭 | 쓰는 곳 |\n  | --- | --- | --- | --- | --- |\n  | `display-lg` | 56/64 | 700 | 31/38(`display`의 좁은 폭 값과 같다) | 랜딩 첫 제목. 한 화면에 하나 |\n  | `display` | 36/44 | 700 | 31/38 | 답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」) |\n  | `heading-1` | 26/32 | 700 | 24/32 | 화면 제목 h1, 상품 이름 |\n  | `heading-2` | 20/28 | 700 | 18/26 600, 자간 -0.01em | 대화상자·서랍·시트 제목, 랜딩 절 제목 |\n  | `heading-3` | 16/24 | 600 | 17/24 | 카드 제목, 상단 막대 제목 |\n  | `title` | 15/24 | 600 | 15/24 그대로 | 입력 칸 글자, 체크·스위치 라벨, 큰 단추, 목록 상자 항목 |\n  | `section-title` | 15/24 | 600 | 17/24 | 절 제목(`cherrie-section__title`), 차트 제목, 알림 제목 |\n  | `title-lg` | 17/24 | 600 | 그대로 | 밀도 역할용. `regular`의 절 제목·읽는 글 h3, `spacious`의 카드 제목 |\n  | `stat` | `clamp(20px, 13cqi, 28px)`/1.2 | 600 | 같은 식(390px 2열에서 20) | 요약 타일 숫자. `tabular-nums` |\n  | `body-xl` | 17/28 | 400 | 그대로 | 밀도 역할용. `spacious`의 읽는 글과 쪽 머리 설명 |\n  | `body-lg` | 16/26 | 400 | 그대로 | 읽는 글, 랜딩 소개 문단 |\n  | `body` | 14/22 | 400 | 16/24 | 기본 본문 |\n  | `body-sm` | 13/20 | 400 | 14/20 | 표 칸, 도움말, 도구 줄 컨트롤 글자, 쌓인 행 메타 줄 |\n  | `label` | 14/20 | 500 | 그대로 | 단추·탭·입력 칸 이름 |\n  | `label-sm` | 12/16 | 600 | 그대로 | 작은 단추, 사진 위 배지 |\n  | `caption`·`overline` | 12/16 | 500 | 그대로 | 시각·메타, 요약 타일 라벨 |\n  | `code` | 12.5/18 | 400 | 그대로 | 코드(IBM Plex Mono) |\n  | `numeric` | 13/20 | 500 | 그대로 | 자릿수를 맞추는 숫자 |\n\n- **요약 숫자는 제목보다 한 단계 가볍다.** `stat`은 600이고 상한 28px이다.\n- **좁은 폭에서 절 제목은 본문보다 크다.** 640px 미만에서 본문이 16px로 커지므로 `section-title`·`cherrie-heading--3`·카드 제목은 17/24, 절·서랍 안 소제목은 16/24 600이다.\n- 제품 CSS 는 글자 크기·줄 높이를 숫자로 쓰지 않고 변수로 쓴다.\n- **좁은 화면(640px 미만)에서는 본문 두 단계와 절 제목(`section-title`)이 커지고, 큰 제목 넷의 값이 바뀐다.** `body`가 14/22에서 16/24로, `body-sm`이 13/20에서 14/20으로, `section-title`이 15/24에서 17/24로 바뀐다.\n- 마크업에서 스타일을 통째로 입히는 클래스는 `cherrie-type-display`, `cherrie-type-heading-1`, `cherrie-type-body`, `cherrie-type-label`, `cherrie-type-code` …처럼 `cherrie-type-` 접두가 붙고 `@layer cherrie` 안에 있다.\n- `hidden` 속성은 부품이 `display`를 정해 둔 곳(`cherrie-alert`·`cherrie-card`·`cherrie-btn`·`cherrie-stack` …)에서도 늘 감춘다(`00-base`의 전역 규칙, 층 안 `!important`).\n- 한글 본문에는 `word-break: keep-all`(`cherrie-root`가 건다), 제목에는 `text-wrap: balance`.\n- **줄바꿈 단위.** 한 덩어리로 읽는 값은 줄 사이에서 갈라지지 않는다.\n- 읽는 글의 폭은 본문 칸이 정한다. 글 묶음(`cherrie-prose`·`cherrie-text--prose`·쪽 머리 설명)은 자기 최대 폭을 두지 않고 놓인 칸 끝까지 간다.\n\n## 문구\n\n원천: `docs/principles.md` 「내용 원칙」 · 항목마다 첫 문장\n\n- 화면 문구는 한 제품 안에서 한 말투로 통일한다. 고객이 보는 화면은 합니다체(「저장했습니다」), 내부 도구는 한다체(「막힌 항목이 없다」)가 기본값이다.\n- 단추 글자는 무슨 일이 일어나는지 동사로 쓴다: 「저장」「초대 보내기」.\n- 오류 문구는 무엇이 잘못됐고 어떻게 고치는지를 한 문장씩 쓴다: 「비밀번호가 맞지 않습니다. 대소문자를 확인해 주세요.」 사과나 「알 수 없는 오류」로 끝내지 않는다.\n- 사람이 아는 이름으로 부른다. 「웹훅 설정」 대신 「알림 받을 곳」.\n- 빈 상태는 무엇이 비었는지와 첫 동작을 쓴다: 「아직 프로젝트가 없습니다」 + 「새 프로젝트」 단추.\n- 빈 상태·오류 화면도 쪽 머리는 정상 화면과 같다. 목록 자리에만 빈 상태·오류를 넣고, 쪽 제목을 상태 문장으로 바꾸거나 쪽 머리를 지우지 않는다(`<Cherrie 원본>/patterns.md` 「빈·불러오는 중·오류 세 상태 고르기」).\n- 숫자는 손으로 적지 않고 화면 코드가 데이터에서 센다. 천 단위 쉼표(`1,284`), 단위는 붙여 쓴다(`10MB`, `3분 전`).\n- 이름 뒤 조사는 `Cherrie.format.particle(이름, \"은/는\")`으로 받침에 맞춰 고른다.\n- 날짜·시각은 한 제품 안에서 한 꼴로 통일하고, 한 함수에서 만든다.\n- 제품 이름은 공식 표기 그대로 쓴다(GitHub, Slack).\n\n## 조립\n\n원천: `docs/principles.md` 「조립 원칙」 · 항목마다 첫 문장\n\n- **기본값만으로 맞는다.** 부품을 어디에 붙여도 덮어쓰기 없이 높이·간격·글자 위계가 맞아야 한다.\n- **같은 역할은 같은 값이다.** 같은 관계의 요소 사이 간격은 같은 단계, 같은 역할의 글자는 같은 크기와 굵기다.\n- **어려운 내용에서 깨지지 않는다.** 긴 이름, 0건, 수천 건, 오류, 390px 폭, 어두운 테마에서도 잘리거나 넘치거나 겹치지 않아야 한다.\n\n## 사람이 짠 화면처럼\n\n원천: `docs/principles.md` 「사람이 짠 화면처럼」 · 항목마다 첫 문장\n\n**위계와 강조**\n\n- 제목 하나로 말한다. 제목 위의 작은 라벨(`overline`)은 제목에 없는 정보(날짜, 분류)가 있을 때만 쓰고, 제목을 되풀이하지 않는다.\n- 강조는 크기와 굵기의 위계로 한다. 제목 속 한 단어만 기울이거나 다른 색으로 칠하지 않는다.\n- 글자 크기는 정해진 단계(`type`)에서 고른다. 제목이 본문의 네 배를 넘는 것은 첫 화면의 결과 숫자나 이름 하나뿐이다.\n- 첫 화면에는 시선을 받을 것 하나(큰 숫자, 그림, 제목)에 힘을 준다.\n\n**묶음과 배치**\n\n- 모든 내용을 카드에 담지 않는다. 구역은 제목, 여백, 구분선으로 나눈다.\n- 구역에 01·02·03 번호를 붙이지 않는다. 번호는 실제 순서가 있는 절차(`cherrie-stepper`, 설치 단계)에만 쓴다.\n- 구역 제목은 왼쪽 정렬이 기본이다. 가운데 정렬은 첫 화면 한 구역이나 빈 상태처럼 홀로 선 블록에만 쓴다.\n- 똑같은 크기의 카드 세 개를 가로로 나란히 두는 배치를 습관으로 쓰지 않는다.\n- 장식으로 기울이지 않는다. 카드, 휴대폰 목업, 스티커를 비스듬히 놓는 것은 기울임에 뜻이 있을 때만 쓴다.\n\n**장식과 기호**\n\n- 단추와 링크 끝에 `→`·`↗`를 붙이지 않는다. 동사로 된 단추 글자로 충분하다.\n- 독자가 쓰지 않는 기술 수치(상태 표시, 버전 번호, 좌표)를 장식으로 붙이지 않는다.\n- 곳곳에 작은 보조 문구를 달지 않는다. 보조 문구 없이 읽히게 본문을 고친다.\n- 보라·파랑 그라데이션 배경, 네온 강조색, 카드 왼쪽의 색 막대, 아이콘 대신 쓴 이모지를 쓰지 않는다.\n\n**내용**\n\n- 제목은 무엇을 주는지 한 문장으로 쓴다. 「빠르게. 쉽게. 함께.」처럼 짧은 구절을 늘어놓은 슬로건으로 쓰지 않는다.\n- 혜택만 말하고 멈추지 않는다. 어떻게, 얼마나, 무엇으로 증명되는지까지 쓴다.\n- 지어낸 후기, 실적 숫자, 인증, 고객 로고를 넣지 않는다.\n\n**취향**\n\n- 주제에서 출발한다. 색, 사진, 글꼴 변형은 그 제품의 세계에서 가져온다.\n- 대담함보다 마감이 먼저다. 눌림, 포커스, 꺼짐, 빈 상태, 오류, 바닥글까지 빈 데 없이 채운 화면이 반쯤 만든 대담한 화면을 이긴다.\n\n## 접근성\n\n원천: `docs/foundations/accessibility.md` 「접근성」 · 항목마다 첫 문장\n\n- 글자 대비는 두 테마 모두 4.5:1 이상(24px 이상 제목은 3:1), 포커스 링·뜻을 가진 아이콘은 3:1 이상이다.\n- 체크박스·라디오·스위치·슬라이더 손잡이의 꺼진 윤곽은 `check-border`이고, 두 테마의 모든 바탕(`bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken`) 위 3:1 이상이다(WCAG 1.4.11).\n- 입력 칸·선택 상자·보조 단추의 평소 테두리(`control-border`)는 3:1 이 되지 않는다. 사용자 결정에 따른 예외다(`<Cherrie 원본>/docs/decisions.md` 「조작 요소 테두리를 3:1 로 두지 않는다」).\n- 고대비 모드(`forced-colors: active`)를 지원한다.\n- 손가락 화면(`pointer: coarse`)과 640px 미만 화면에서 기본 단추·입력 칸과 작은 컨트롤(`--sm` 단추·입력 칸·선택 상자, 분할 선택, 도구 줄·쪽 넘김 안 컨트롤)은 44px이다.\n- **정보를 `title` 말풍선에만 두지 않는다.** 마우스를 올려야 보이는 OS 기본 말풍선은 휴대폰에서 볼 길이 없다.\n- 움직임 줄이기(`prefers-reduced-motion: reduce`)에서는 투명도·색 변화만 남는다(「움직임」).\n- 누르는 것은 실제 `button`·`a`·`input`으로 만든다.\n- 모든 입력 칸에는 보이는 `label`이 있다. 도움말과 오류는 `aria-describedby`로 칸에 잇는다.\n- 대화상자·서랍·시트는 `<dialog>`를 `showModal()`로 열고 `aria-labelledby`(또는 `aria-label`)를 `<dialog>`에 단다.\n- 토스트 영역은 `role=\"status\"`(오류는 `role=\"alert\"`)라 화면 낭독기가 읽는다.\n\n## 아이콘\n\n원천: `docs/foundations/icons.md` 「아이콘」 · 항목마다 첫 문장\n\n- 아이콘은 [Phosphor](https://phosphoricons.com)(MIT) 한 벌만 쓴다.\n- 마크업은 `<i class=\"cherrie-icon\" data-icon=\"trash\"></i>`다.\n- 굵기는 `regular`가 기본이다. 선택·켜짐 상태(선택된 내비 항목 등)는 `data-weight=\"fill\"`(글자·정렬 아이콘은 채우면 속이 찬 네모가 되므로 제외), 16px 이하에서 가늘어 보이면 `bold`.\n- 색은 글자색을 따르고(`fill: currentColor`), 상태 아이콘만 상태의 진한 색을 쓴다.\n- 크기는 `icon-sm`(16px)·`icon-md`(20px)·`icon-lg`(24px) 셋이다. 바깥으로 나가는 링크는 아이콘 대신 끝에 ↗를 붙인다.\n- React에서는 `cherrie/react`의 `icon(\"<이름>\")`으로 그린다.\n- 체크박스의 체크 선, 단계 표시의 체크, 스피너, 표의 정렬 표시는 아이콘이 아니라 컴포넌트가 그리는 표식이다.\n- 글자 없는 아이콘 단추(`cherrie-btn--icon`)에는 `aria-label`을 달고 툴팁으로 이름을 보인다.\n- 로고와 마스코트는 뼈대에 없다. 제품이 자기 파일로 넣는다.\n\n## 하지 말 것\n\n원천: `USING.md` 「하지 말 것」\n\n- 원본 저장소의 파일을 다른 프로젝트 요청 때문에 고치지 않는다. 원본에 넣을 만한 개선이면 그 사실을 사용자에게 알리고 원본에서 따로 작업한다.\n- 받아 온 Cherrie 파일(`cherrie.css`·`cherrie.js`)을 손으로 고치지 않는다. CLI가 기록으로 다시 만들 때 사라진다.\n- 클래스 이름을 바꾸거나 다른 디자인 시스템(shadcn 기본 테마, Material 등)의 생김새와 섞지 않는다.\n- 문서의 마크업에 있는 접근성 속성을 빼고 옮기지 않는다.\n- `data-open`·`data-selected` 같은 상태 `data-*`를 손으로 달지 않는다. 처음 상태는 `open`·`aria-selected=\"true\"` 같은 ARIA·브라우저 속성으로 적는다.\n- 짝 문서에 없는 `cherrie-` 클래스나 React prop을 지어내지 않는다.\n\n## 원본과 브라우저 하한\n\n원천: `USING.md` 첫 절 앞 목록\n\n- 원본: https://github.com/yjun1806/armatura (공개, MIT). npm 패키지 이름은 `cherrie`다.\n- 둘러보기: 문서 사이트 https://yjun1806.github.io/armatura/examples/sample-site/system/ (컴포넌트·템플릿을 눌러 볼 수 있다)\n- 브라우저 기준선: 각 브라우저의 최신 판, Safari 26 이다. CSS가 `popover`·`@starting-style`·anchor positioning 을 쓰고, JS는 ES2022 문법이다. 제품이 더 낮은 브라우저를 지원해야 하면 그 제품에서 따로 바꾼다.\n\n## 검사\n\n원본의 간격 정적 검사를 이 프로젝트 폴더에 돌린다. 판정은 아래 일곱이고, 다른 폴더를 볼 때는 모두 경고다. `--strict`를 붙이면 경고가 하나라도 있을 때 종료 코드 1이다. 읽는 파일과 꼴, 밀도를 찾는 법은 원본 `USING.md` 「내 코드가 규칙을 지키나」에 있다.\n\n```bash\npython3 <Cherrie 원본>/scripts/check_spacing.py --root <화면 코드 폴더> --verbose\n```\n\n- **밀도 속성** — 사이트의 `<html>`에 `data-density`가 없거나 값이 `compact`·`regular`·`spacious` 밖이다\n- **원시 간격** — `gap`·`padding`·`margin`에 px 숫자가 있다. 0, ±1px(선 겹침), 44·48·56px(누를 영역)는 뺀다\n- **역할 건너뛰기** — `gap`·`padding`·`margin`이 `--cherrie-space-16` 이상을 직접 읽는다. 줄에 `/* spacing: 이유 */`가 있으면 뺀다\n- **숫자 변형** — 마크업이 `cherrie-stack--16` 이상, `cherrie-grid--gap-16` 이상을 쓴다. `cherrie-cluster`의 숫자 변형은 뺀다 — 글자 단추·글자 링크 줄은 밀도와 관계없이 16이라 `cherrie-cluster--16`을 쓴다\n- **역할 토큰 덮기** — CSS·`style` 속성·`setProperty`가 밀도 역할(`<Cherrie 원본>/tokens.json`의 `density.roles`)과 `measure`·`content-max`를 다시 선언한다\n- **작은 변형** — `compact` 사이트의 마크업에 `cherrie-btn--sm`·`cherrie-table--compact`·`cherrie-card--compact`가 있다\n- **옛 쪽 여백** — 쪽 틀(`cherrie-page`) 이전의 이름 `--cherrie-page-bottom`을 선언한다. 쪽 틀로 옮긴 뒤 지울 선언이다\n",
+    "text": "# Cherrie 규칙 요약\n\n<!-- 손으로 고치지 않는다. Cherrie 원본의 USING.md·docs/ 에서 만든 요약이다. 원본 CHANGELOG.md 2026-12-11 절까지. -->\n\n이 프로젝트의 화면은 Cherrie의 토큰과 `cherrie-` 부품으로 짠다. 아래는 원본의 `USING.md` 절과 「간격」「상태 색」 절은 그대로, 나머지 `docs/` 규칙 절은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴 것이다.\n\n`<Cherrie 원본>/`로 시작하는 경로와 글 속의 `docs/foundations/type.md` 「글자」 같은 문서 이름은 이 프로젝트가 아니라 Cherrie 원본 저장소(<https://github.com/yjun1806/armatura>)를 가리킨다. 부품마다의 마크업과 React 쓰는 법은 `npx @cherrie-labs/ui docs <부품>`으로 읽는다.\n\n## 먼저 읽을 것\n\n원천: `USING.md` 「먼저 읽을 것」\n\n1. 문서 사이트의 원칙 쪽과 기초 아홉 쪽(색·상태, 글자, 간격과 밀도, 모서리, 그림자, 움직임, 아이콘, 레이아웃, 접근성)이 규칙 전부다. 원본에서는 `<Cherrie 원본>/docs/principles.md`와 `<Cherrie 원본>/docs/foundations/`의 아홉 파일이다. 화면을 만들기 전에 끝까지 읽는다.\n2. 쓸 컴포넌트마다 그 부품의 짝 문서를 읽는다. `npx @cherrie-labs/ui docs <부품>`이 터미널에 그대로 출력하고, 공개 주소는 문서 사이트 폴더의 `agents/components/<이름>.md`다. 언제 쓰나, 마크업, React로 쓰기, 행동, 하지 말 것, 끝나면 확인할 것이 한 파일에 있다. 원본에서는 `<Cherrie 원본>/components/<이름>/README.md`와 `preview.html`이다.\n3. 새 화면은 화면 견본(템플릿)에서 시작한다. 문서 사이트 템플릿 쪽에서 가장 가까운 견본을 고르고 그 짝 문서(`agents/templates/<이름>.md`, CLI는 `npx @cherrie-labs/ui docs Template<이름>`)의 「전체 마크업」을 옮긴다.\n4. 되풀이되는 문제의 해법은 `<Cherrie 원본>/patterns.md`, 표준 문구는 `<Cherrie 원본>/copy.md`에 있다. 문서 사이트의 패턴 쪽과 문구 쪽이 같은 글이다.\n5. 배치 구조는 `<Cherrie 원본>/docs/layout.md`에 있다. 화면의 큰 칸은 영역 틀(`Frame`)과 폭 선(`Lines`)으로 짜고, 조립 예시 아홉 개(`<Cherrie 원본>/examples/layouts/`) 가운데 가장 가까운 것을 복사해 시작한다.\n\n## 프로젝트에 넣을 때\n\n원천: `USING.md` 「3. 프로젝트에 넣는다」\n\n| 프로젝트 | 넣는 법 |\n| --- | --- |\n| React | `@cherrie-labs/ui/react`의 부품을 쓴다. 부품 짝 문서의 「React로 쓰기」가 부위 컴포넌트와 prop을 적는다. 생성 부품이 없는 부품은 CSS 클래스와 속성(`aria-*`, `data-*`)을 「마크업」 그대로 쓴다. |\n| 정적 HTML·서버 템플릿 | CLI로 받은 `cherrie/cherrie.css`·`cherrie.js`를 불러온다. 마크업은 부품 짝 문서의 「마크업」에서 옮긴다. |\n| Vue·Svelte | CSS는 그대로 불러오고, 컴포넌트는 그 프레임워크로 짜되 **클래스 이름·속성(`aria-*`, `data-*`)은 「마크업」 그대로** 쓴다. 행동은 바닐라 스크립트(`cherrie.js`)가 `data-cherrie`를 찾아 붙인다. |\n| claude.ai 아티팩트 | 아래 「아티팩트에서」. |\n\n공통 규칙:\n- 바깥 요소(대개 `body`)에 `class=\"cherrie-root\"`를 단다. 움직임 줄이기와 한글 줄바꿈 규칙이 이 아래에서 돈다.\n- 제품 CSS 맨 앞에 `@layer cherrie, product;`를 둔다. 제품 스타일은 `@layer product { … }` 안에 쓴다. Tailwind를 쓰면 층 순서가 다르다(`<Cherrie 원본>/docs/tailwind.md`).\n- Cherrie 파일(`cherrie.css`·`cherrie.js`, 패키지의 `@cherrie-labs/ui/css`)은 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다.\n- 토큰과 부품 CSS는 같은 판을 쓴다. 부품 CSS는 같은 판의 토큰이 선언하는 역할 토큰(`--cherrie-gap-block`·`--cherrie-row-h` 등)을 읽고 폴백 값을 적지 않는다. 판이 어긋나면 없는 변수를 읽은 간격이 0이 된다. `cherrie.css`와 `@cherrie-labs/ui/css`는 둘을 한 파일에 담았다.\n- 견본 테마(`<Cherrie 원본>/themes/<id>.css`)는 Cherrie CSS 뒤에 불러온다. 토큰이 층 밖 맨 위에 있어 앞에 둔 테마는 진다.\n- 제품에만 있는 컴포넌트는 `cherrie-` 대신 제품 접두(`app-`)를 쓰고, 값은 Cherrie 토큰(`var(--cherrie-surface)` 등)에서만 가져온다. 새 색·px를 만들지 않는다.\n- 아이콘은 Phosphor 한 벌. 손으로 그리지 않는다.\n- 글꼴은 링크 두 개로 불러온다. 본문·제목은 Pretendard(쓰는 글자만 받는 분할판), 코드는 IBM Plex Mono:\n  `https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css` 와 `https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap`\n  Pretendard는 jsDelivr의 npm 경로(`/npm/pretendard@1.3.9/…`)로 부른다. claude.ai 아티팩트의 CSP(불러올 수 있는 주소 목록)가 이 경로를 허용하고, GitHub 경로(`/gh/…`)는 막는다.\n- `data-theme`은 `light`·`dark`다. 속성이 없으면 시스템 설정을 따른다.\n\n## 밀도와 폭\n\n원천: `USING.md` 「4. 밀도와 폭을 고른다」\n\n사이트 하나에 밀도 하나다. 사이트 성격으로 단계를 고른다. 값은 `<Cherrie 원본>/docs/foundations/space.md` 「밀도」와 문서 사이트의 「간격과 밀도」 쪽(`foundations-space.html`)에 있다.\n\n| 사이트 성격 | 단계 | 샘플(`<Cherrie 원본>/examples/sample-site/`) |\n| --- | --- | --- |\n| 행 수십~수백 개를 훑고 고치는 업무 화면(주문·재고 관리, 이슈 목록, 관리 콘솔) | `compact` | `commerce`·`workspace` |\n| 찾아 읽고 조금 조작하는 화면(문서, 소비자 앱, 설정) | `regular`(기본값) | `docs`·`store`·`community`·`booking`·`finance`·`system` |\n| 처음부터 끝까지 읽거나 한 가지를 결정하는 화면(읽는 글, 랜딩) | `spacious` | `blog`·`landing` |\n\n1. 고른 단계를 `<html data-density=\"…\">`로 단다. `regular`도 적는다. 속성이 없으면 정적 검사(`<Cherrie 원본>/scripts/check_spacing.py`)가 경고한다.\n2. 쪽 본문을 `<main class=\"cherrie-page\">`로 감싼다. `AppShell` 안에서는 `cherrie-app-shell__main` 안의 `<div class=\"cherrie-page\">`다.\n3. 글 쪽은 쪽 틀에 `data-frame=\"read\"`를 단다. 랜딩 띠 쪽은 `data-frame=\"bands\"`다. 목록·설정 쪽은 달지 않는다.\n4. 사이트 전체가 읽는 글이면 `<html>`에 `data-width=\"read\"`를 더 단다. 본문 폭이 `read-max`로 줄어든다.\n5. 열이 7개 이상인 업무 목록 쪽은 그 쪽 틀에 `data-width=\"full\"`을 단다.\n6. `spacious` 쪽 안의 폼·표·가격 견줌표는 테두리나 바탕이 있는 상자에 `data-density=\"regular\"`를 단다.\n\n`compact` 사이트에서는 `cherrie-btn--sm`·`cherrie-table--compact`를 적지 않는다. 행과 밀도가 조작 요소 크기를 정한다. 쪽 틀과 겉 틀(`AppShell`·`TopNav --full` + `cherrie-page-shell`·`TopNav`)의 조합은 문서 사이트의 「레이아웃」 쪽(`foundations-layout.html`)에 있다.\n\n## 화면을 짤 때\n\n원천: `USING.md` 「5. 화면을 짠다」\n\n- 바깥은 영역 틀 `Frame`(`cherrie-frame`, 머리·탐색·목록·본문·옆 칸·아래 줄)과 폭 선 `Lines`(`cherrie-lines`)로, 화면 안은 `Stack`·`Grid`·`Section`으로 배치한다. 요소마다 margin을 주지 않는다. 기존 화면의 `AppShell`·`Container`는 옮기기 단계(`<Cherrie 원본>/docs/layout.md`)가 끝날 때까지 그대로 쓴다.\n- 상태는 `Badge`(상태)와 `Tag`(분류)를 섞지 않는다. 빈 자리·불러오는 중·오류는 `EmptyState`·`Skeleton`으로.\n- 제품 CSS에서 글자 크기·줄 높이를 직접 쓰지 않는다(`font: 13px/20px …` 금지). `font: var(--cherrie-type-body-sm)` 또는 `font-size: var(--cherrie-type-body-sm-size); line-height: var(--cherrie-type-body-sm-line)`로 쓴다. 변수는 스타일마다 `--cherrie-type-<이름>`(축약)·`-size`·`-line`·`-weight`와, 자간이 있는 `display-lg`·`display`·`heading-1`~`3`·`stat`의 `-tracking`이다. `font` 축약은 자간을 건드리지 않으니 `letter-spacing: var(--cherrie-type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다. 목록은 `<Cherrie 원본>/docs/foundations/type.md` 「글자」.\n- 문구는 `<Cherrie 원본>/docs/principles.md` 「내용 원칙」과 `<Cherrie 원본>/copy.md`를 따른다. 날짜·숫자는 `Cherrie.format`으로 만든다.\n- 쪽 여백은 `--cherrie-page-gutter` 하나로 맞춘다. 640px 미만에서 표 감싸개(`cherrie-table-wrap`)·카드 목록(`cherrie-list--card`)·한 면 요약 묶음(`cherrie-stat-group--joined`)·테두리 알림(`cherrie-alert--outline`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 이것이 기본값이다. 부품은 `--cherrie-page-gutter`만큼 음수 여백을 써서 화면 끝에 닿고, 행 글자는 쪽 제목과 같은 선에서 시작한다. `--cherrie-page-gutter`는 밀도 역할이라 `<html data-density>`가 값을 정한다(768px 이상 `compact` 24 · `regular`·`spacious` 32, 미만 16). 쪽 본문은 쪽 틀 `<main class=\"cherrie-page\">`로 감싼다. 쪽 틀이 이 값으로 좌우 여백을 주고 위·아래 여백(`page-pad-top`·`page-pad-bottom`)과 덩어리 사이(`gap-section`)도 준다(`<Cherrie 원본>/components/Page`). 제품 CSS에서 `--cherrie-page-gutter`를 다시 선언하지 않는다. 여백을 바꾸려면 사이트 밀도를 고른다. 카드·대화상자·서랍·시트·팝오버 안은 붙지 않는다. 상자를 남겨야 하는 자리에는 그 요소나 조상에 `data-bleed=\"off\"`를 단다. 넘쳐서 끝까지 밀리는 쪽 안 분할 선택(`cherrie-segmented`)도 이 표시를 따른다.\n- 끝나면 두 테마(`data-theme=\"light\"`·`\"dark\"`)와 휴대폰 폭(390px)에서 한 번씩 본다.\n\n## 간격\n\n원천: `docs/foundations/space.md` 「간격 — 그릇이 정한다」\n\n- 간격은 원시 값(`space-*`)이 아니라 역할 토큰에서 고른다. 역할은 요소가 어느 그릇 안에 있느냐로 정해진다. 항목 안 낱말과 아이콘 사이는 `space-4`, 한 항목의 두 줄 사이 `gap-tight`, 줄 안 `gap-item`, 상자 안 `gap-group`, 절 안 `gap-block`, 쪽 안 `gap-section`이다.\n- **묶음 안은 가깝게, 묶음 사이는 멀게.** 절 안 덩어리 사이(`gap-block`)와 쪽 안 덩어리 사이(`gap-section`)는 모든 밀도와 모든 폭에서 1:2다. 두 값이 비슷하면 모든 것이 고르게 떠서 답답해 보인다. 그래서 절 제목 아래(`gap-block`)는 절 위(`gap-section`)보다 좁다.\n- 한 그릇 안의 형제 사이는 한 값이다. 요소마다 margin을 주지 않고 부모의 `gap`으로 준다. 쪽의 위·아래·좌우 여백과 큰 덩어리 사이는 쪽 틀(`cherrie-page`)이 준다(`Page`).\n- 카드·타일 안쪽은 `pad-box-block`·`pad-box-inline`, 표·목록 행의 위아래는 `pad-row-block`이다. 행의 첫 칸 왼쪽과 끝 칸 오른쪽은 `pad-box-inline`이라 카드 안 글자와 표 안 글자가 같은 선에서 시작한다.\n- 부품 안쪽의 고정 치수(배지 안쪽, 메뉴 항목 높이)만 `space-*`를 직접 쓴다. 화면을 조립하는 CSS는 `space-16` 이상을 직접 쓰지 않는다. `<Cherrie 원본>/scripts/check_spacing.py`가 샘플 사이트에서 이 자리를 센다.\n\n## 상태 색\n\n원천: `docs/foundations/color.md` 「상태 색 — 색 하나에 뜻 하나」\n\n| 상태 | 진한 색(아이콘·점·테두리) | 옅은 바탕 | 글자 | 뜻 |\n| --- | --- | --- | --- | --- |\n| success | `success` | `success-soft` | `success-text` | 끝났다·정상이다 |\n| info | `info` | `info-soft` | `info-text` | 진행 중이다·알아 두면 좋다 |\n| warning | `warning` | `warning-soft` | `warning-text` | 누군가의 답·확인을 기다린다·곧 문제가 된다 |\n| danger | `danger` | `danger-soft` | `danger-text` | 막혔다·실패했다·되돌릴 수 없다 |\n| 중립 | `text-3` | `surface-sunken` | `text-2` | 시작 전·꺼짐·판단할 수 없음 |\n\n- 자리마다 낱말이 달라도(완료·반영됨·성공) 뜻이 같으면 같은 상태 색을 쓴다. 제품은 낱말을 상태에 놓는 대응표를 하나 갖는다.\n- 상태 색은 브랜드 색을 따라 바뀌지 않는다. 브랜드가 빨강이어도 `danger`는 그대로다.\n- 색만으로 상태를 말하지 않는다. 낱말이나 아이콘이 늘 같이 간다(`Badge`, `Alert`, `Toast`).\n- 분류(종류·출처·부서)는 상태가 아니다. 상태 색 대신 테두리만 있는 중립 `Tag`로 그린다. 같은 색이 상태로 읽히기 때문이다.\n- 상태 색은 두 벌이다. 점·아이콘·테두리처럼 작은 표식은 진한 색(`success` …), 누적 막대 칸처럼 면적이 있는 표식은 채도를 낮춘 채움 색(`success-fill`·`info-fill`·`warning-fill`·`danger-fill`)이다. 진한 색을 넓게 칠하면 여러 칸이 이어질 때 화면이 시끄러워진다. 채움 색도 `surface` 위 3:1 이상이다.\n- 상태를 더 나눠야 하면(예: 「이번 범위 밖」) 새 색을 만들지 말고 기존 색에 모양(빗금·속 빈 점)을 더한 변형으로 만든다.\n\n## 글자\n\n원천: `docs/foundations/type.md` 「글자」 · 항목마다 첫 문장\n\n- 세 역할이다. 제목·큰 숫자는 `font-display`(`display-lg`, `display`, `heading-*`), 본문은 `font-sans`(Pretendard), 코드는 `font-mono`(IBM Plex Mono, `code`)다.\n- **제목 굵기는 크기로 정한다.** 20px 이상 제목은 700, 15~17px 제목과 요약 숫자는 600, 라벨·캡션은 500, 본문은 400이다.\n- 스타일은 아래 표에서 고른다. 새 크기는 밀도 역할 표(`<Cherrie 원본>/tokens.json`의 `density.roles`)에 그 크기가 들어갈 자리가 있을 때만 더한다.\n\n  | 스타일 | 크기/줄 높이 | 굵기 | 좁은 폭 | 쓰는 곳 |\n  | --- | --- | --- | --- | --- |\n  | `display-lg` | 56/64 | 700 | 31/38(`display`의 좁은 폭 값과 같다) | 랜딩 첫 제목. 한 화면에 하나 |\n  | `display` | 36/44 | 700 | 31/38 | 답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」) |\n  | `heading-1` | 26/32 | 700 | 24/32 | 화면 제목 h1, 상품 이름 |\n  | `heading-2` | 20/28 | 700 | 18/26 600, 자간 -0.01em | 대화상자·서랍·시트 제목, 랜딩 절 제목 |\n  | `heading-3` | 16/24 | 600 | 17/24 | 카드 제목, 상단 막대 제목 |\n  | `title` | 15/24 | 600 | 15/24 그대로 | 입력 칸 글자, 체크·스위치 라벨, 큰 단추, 목록 상자 항목 |\n  | `section-title` | 15/24 | 600 | 17/24 | 절 제목(`cherrie-section__title`), 차트 제목, 알림 제목 |\n  | `title-lg` | 17/24 | 600 | 그대로 | 밀도 역할용. `regular`의 절 제목·읽는 글 h3, `spacious`의 카드 제목 |\n  | `stat` | `clamp(20px, 13cqi, 28px)`/1.2 | 600 | 같은 식(390px 2열에서 20) | 요약 타일 숫자. `tabular-nums` |\n  | `body-xl` | 17/28 | 400 | 그대로 | 밀도 역할용. `spacious`의 읽는 글과 쪽 머리 설명 |\n  | `body-lg` | 16/26 | 400 | 그대로 | 읽는 글, 랜딩 소개 문단 |\n  | `body` | 14/22 | 400 | 16/24 | 기본 본문 |\n  | `body-sm` | 13/20 | 400 | 14/20 | 표 칸, 도움말, 도구 줄 컨트롤 글자, 쌓인 행 메타 줄 |\n  | `label` | 14/20 | 500 | 그대로 | 단추·탭·입력 칸 이름 |\n  | `label-sm` | 12/16 | 600 | 그대로 | 작은 단추, 사진 위 배지 |\n  | `caption`·`overline` | 12/16 | 500 | 그대로 | 시각·메타, 요약 타일 라벨 |\n  | `code` | 12.5/18 | 400 | 그대로 | 코드(IBM Plex Mono) |\n  | `numeric` | 13/20 | 500 | 그대로 | 자릿수를 맞추는 숫자 |\n\n- **요약 숫자는 제목보다 한 단계 가볍다.** `stat`은 600이고 상한 28px이다.\n- **좁은 폭에서 절 제목은 본문보다 크다.** 640px 미만에서 본문이 16px로 커지므로 `section-title`·`cherrie-heading--3`·카드 제목은 17/24, 절·서랍 안 소제목은 16/24 600이다.\n- 제품 CSS 는 글자 크기·줄 높이를 숫자로 쓰지 않고 변수로 쓴다.\n- **좁은 화면(640px 미만)에서는 본문 두 단계와 절 제목(`section-title`)이 커지고, 큰 제목 넷의 값이 바뀐다.** `body`가 14/22에서 16/24로, `body-sm`이 13/20에서 14/20으로, `section-title`이 15/24에서 17/24로 바뀐다.\n- 마크업에서 스타일을 통째로 입히는 클래스는 `cherrie-type-display`, `cherrie-type-heading-1`, `cherrie-type-body`, `cherrie-type-label`, `cherrie-type-code` …처럼 `cherrie-type-` 접두가 붙고 `@layer cherrie` 안에 있다.\n- `hidden` 속성은 부품이 `display`를 정해 둔 곳(`cherrie-alert`·`cherrie-card`·`cherrie-btn`·`cherrie-stack` …)에서도 늘 감춘다(`00-base`의 전역 규칙, 층 안 `!important`).\n- 한글 본문에는 `word-break: keep-all`(`cherrie-root`가 건다), 제목에는 `text-wrap: balance`.\n- **줄바꿈 단위.** 한 덩어리로 읽는 값은 줄 사이에서 갈라지지 않는다.\n- 읽는 글의 폭은 본문 칸이 정한다. 글 묶음(`cherrie-prose`·`cherrie-text--prose`·쪽 머리 설명)은 자기 최대 폭을 두지 않고 놓인 칸 끝까지 간다.\n\n## 문구\n\n원천: `docs/principles.md` 「내용 원칙」 · 항목마다 첫 문장\n\n- 화면 문구는 한 제품 안에서 한 말투로 통일한다. 고객이 보는 화면은 합니다체(「저장했습니다」), 내부 도구는 한다체(「막힌 항목이 없다」)가 기본값이다.\n- 단추 글자는 무슨 일이 일어나는지 동사로 쓴다: 「저장」「초대 보내기」.\n- 오류 문구는 무엇이 잘못됐고 어떻게 고치는지를 한 문장씩 쓴다: 「비밀번호가 맞지 않습니다. 대소문자를 확인해 주세요.」 사과나 「알 수 없는 오류」로 끝내지 않는다.\n- 사람이 아는 이름으로 부른다. 「웹훅 설정」 대신 「알림 받을 곳」.\n- 빈 상태는 무엇이 비었는지와 첫 동작을 쓴다: 「아직 프로젝트가 없습니다」 + 「새 프로젝트」 단추.\n- 빈 상태·오류 화면도 쪽 머리는 정상 화면과 같다. 목록 자리에만 빈 상태·오류를 넣고, 쪽 제목을 상태 문장으로 바꾸거나 쪽 머리를 지우지 않는다(`<Cherrie 원본>/patterns.md` 「빈·불러오는 중·오류 세 상태 고르기」).\n- 숫자는 손으로 적지 않고 화면 코드가 데이터에서 센다. 천 단위 쉼표(`1,284`), 단위는 붙여 쓴다(`10MB`, `3분 전`).\n- 이름 뒤 조사는 `Cherrie.format.particle(이름, \"은/는\")`으로 받침에 맞춰 고른다.\n- 날짜·시각은 한 제품 안에서 한 꼴로 통일하고, 한 함수에서 만든다.\n- 제품 이름은 공식 표기 그대로 쓴다(GitHub, Slack).\n\n## 조립\n\n원천: `docs/principles.md` 「조립 원칙」 · 항목마다 첫 문장\n\n- **기본값만으로 맞는다.** 부품을 어디에 붙여도 덮어쓰기 없이 높이·간격·글자 위계가 맞아야 한다.\n- **같은 역할은 같은 값이다.** 같은 관계의 요소 사이 간격은 같은 단계, 같은 역할의 글자는 같은 크기와 굵기다.\n- **어려운 내용에서 깨지지 않는다.** 긴 이름, 0건, 수천 건, 오류, 390px 폭, 어두운 테마에서도 잘리거나 넘치거나 겹치지 않아야 한다.\n\n## 사람이 짠 화면처럼\n\n원천: `docs/principles.md` 「사람이 짠 화면처럼」 · 항목마다 첫 문장\n\n**위계와 강조**\n\n- 제목 하나로 말한다. 제목 위의 작은 라벨(`overline`)은 제목에 없는 정보(날짜, 분류)가 있을 때만 쓰고, 제목을 되풀이하지 않는다.\n- 강조는 크기와 굵기의 위계로 한다. 제목 속 한 단어만 기울이거나 다른 색으로 칠하지 않는다.\n- 글자 크기는 정해진 단계(`type`)에서 고른다. 제목이 본문의 네 배를 넘는 것은 첫 화면의 결과 숫자나 이름 하나뿐이다.\n- 첫 화면에는 시선을 받을 것 하나(큰 숫자, 그림, 제목)에 힘을 준다.\n\n**묶음과 배치**\n\n- 모든 내용을 카드에 담지 않는다. 구역은 제목, 여백, 구분선으로 나눈다.\n- 구역에 01·02·03 번호를 붙이지 않는다. 번호는 실제 순서가 있는 절차(`cherrie-stepper`, 설치 단계)에만 쓴다.\n- 구역 제목은 왼쪽 정렬이 기본이다. 가운데 정렬은 첫 화면 한 구역이나 빈 상태처럼 홀로 선 블록에만 쓴다.\n- 똑같은 크기의 카드 세 개를 가로로 나란히 두는 배치를 습관으로 쓰지 않는다.\n- 장식으로 기울이지 않는다. 카드, 휴대폰 목업, 스티커를 비스듬히 놓는 것은 기울임에 뜻이 있을 때만 쓴다.\n\n**장식과 기호**\n\n- 단추와 링크 끝에 `→`·`↗`를 붙이지 않는다. 동사로 된 단추 글자로 충분하다.\n- 독자가 쓰지 않는 기술 수치(상태 표시, 버전 번호, 좌표)를 장식으로 붙이지 않는다.\n- 곳곳에 작은 보조 문구를 달지 않는다. 보조 문구 없이 읽히게 본문을 고친다.\n- 보라·파랑 그라데이션 배경, 네온 강조색, 카드 왼쪽의 색 막대, 아이콘 대신 쓴 이모지를 쓰지 않는다.\n\n**내용**\n\n- 제목은 무엇을 주는지 한 문장으로 쓴다. 「빠르게. 쉽게. 함께.」처럼 짧은 구절을 늘어놓은 슬로건으로 쓰지 않는다.\n- 혜택만 말하고 멈추지 않는다. 어떻게, 얼마나, 무엇으로 증명되는지까지 쓴다.\n- 지어낸 후기, 실적 숫자, 인증, 고객 로고를 넣지 않는다.\n\n**취향**\n\n- 주제에서 출발한다. 색, 사진, 글꼴 변형은 그 제품의 세계에서 가져온다.\n- 대담함보다 마감이 먼저다. 눌림, 포커스, 꺼짐, 빈 상태, 오류, 바닥글까지 빈 데 없이 채운 화면이 반쯤 만든 대담한 화면을 이긴다.\n\n## 접근성\n\n원천: `docs/foundations/accessibility.md` 「접근성」 · 항목마다 첫 문장\n\n- 글자 대비는 두 테마 모두 4.5:1 이상(24px 이상 제목은 3:1), 포커스 링·뜻을 가진 아이콘은 3:1 이상이다.\n- 체크박스·라디오·스위치·슬라이더 손잡이의 꺼진 윤곽은 `check-border`이고, 두 테마의 모든 바탕(`bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken`) 위 3:1 이상이다(WCAG 1.4.11).\n- 입력 칸·선택 상자·보조 단추의 평소 테두리(`control-border`)는 3:1 이 되지 않는다. 사용자 결정에 따른 예외다(`<Cherrie 원본>/docs/decisions.md` 「조작 요소 테두리를 3:1 로 두지 않는다」).\n- 고대비 모드(`forced-colors: active`)를 지원한다.\n- 손가락 화면(`pointer: coarse`)과 640px 미만 화면에서 기본 단추·입력 칸과 작은 컨트롤(`--sm` 단추·입력 칸·선택 상자, 분할 선택, 도구 줄·쪽 넘김 안 컨트롤)은 44px이다.\n- **정보를 `title` 말풍선에만 두지 않는다.** 마우스를 올려야 보이는 OS 기본 말풍선은 휴대폰에서 볼 길이 없다.\n- 움직임 줄이기(`prefers-reduced-motion: reduce`)에서는 투명도·색 변화만 남는다(「움직임」).\n- 누르는 것은 실제 `button`·`a`·`input`으로 만든다.\n- 모든 입력 칸에는 보이는 `label`이 있다. 도움말과 오류는 `aria-describedby`로 칸에 잇는다.\n- 대화상자·서랍·시트는 `<dialog>`를 `showModal()`로 열고 `aria-labelledby`(또는 `aria-label`)를 `<dialog>`에 단다.\n- 토스트 영역은 `role=\"status\"`(오류는 `role=\"alert\"`)라 화면 낭독기가 읽는다.\n\n## 아이콘\n\n원천: `docs/foundations/icons.md` 「아이콘」 · 항목마다 첫 문장\n\n- 아이콘은 [Phosphor](https://phosphoricons.com)(MIT) 한 벌만 쓴다.\n- 마크업은 `<i class=\"cherrie-icon\" data-icon=\"trash\"></i>`다.\n- 굵기는 `regular`가 기본이다. 선택·켜짐 상태(선택된 내비 항목 등)는 `data-weight=\"fill\"`(글자·정렬 아이콘은 채우면 속이 찬 네모가 되므로 제외), 16px 이하에서 가늘어 보이면 `bold`.\n- 색은 글자색을 따르고(`fill: currentColor`), 상태 아이콘만 상태의 진한 색을 쓴다.\n- 크기는 `icon-sm`(16px)·`icon-md`(20px)·`icon-lg`(24px) 셋이다. 바깥으로 나가는 링크는 아이콘 대신 끝에 ↗를 붙인다.\n- React에서는 `@cherrie-labs/ui/react`의 `icon(\"<이름>\")`으로 그린다.\n- 체크박스의 체크 선, 단계 표시의 체크, 스피너, 표의 정렬 표시는 아이콘이 아니라 컴포넌트가 그리는 표식이다.\n- 글자 없는 아이콘 단추(`cherrie-btn--icon`)에는 `aria-label`을 달고 툴팁으로 이름을 보인다.\n- 로고와 마스코트는 뼈대에 없다. 제품이 자기 파일로 넣는다.\n\n## 하지 말 것\n\n원천: `USING.md` 「하지 말 것」\n\n- 원본 저장소의 파일을 다른 프로젝트 요청 때문에 고치지 않는다. 원본에 넣을 만한 개선이면 그 사실을 사용자에게 알리고 원본에서 따로 작업한다.\n- 받아 온 Cherrie 파일(`cherrie.css`·`cherrie.js`)을 손으로 고치지 않는다. CLI가 기록으로 다시 만들 때 사라진다.\n- 클래스 이름을 바꾸거나 다른 디자인 시스템(shadcn 기본 테마, Material 등)의 생김새와 섞지 않는다.\n- 문서의 마크업에 있는 접근성 속성을 빼고 옮기지 않는다.\n- `data-open`·`data-selected` 같은 상태 `data-*`를 손으로 달지 않는다. 처음 상태는 `open`·`aria-selected=\"true\"` 같은 ARIA·브라우저 속성으로 적는다.\n- 짝 문서에 없는 `cherrie-` 클래스나 React prop을 지어내지 않는다.\n\n## 원본과 브라우저 하한\n\n원천: `USING.md` 첫 절 앞 목록\n\n- 원본: https://github.com/yjun1806/armatura (공개, MIT). npm 패키지 이름은 `@cherrie-labs/ui`다. 설치한 뒤의 명령 이름은 `cherrie`다(`cherrie init`).\n- 둘러보기: 문서 사이트 https://yjun1806.github.io/armatura/examples/sample-site/system/ (컴포넌트·템플릿을 눌러 볼 수 있다)\n- 브라우저 기준선: 각 브라우저의 최신 판, Safari 26 이다. CSS가 `popover`·`@starting-style`·anchor positioning 을 쓰고, JS는 ES2022 문법이다. 제품이 더 낮은 브라우저를 지원해야 하면 그 제품에서 따로 바꾼다.\n\n## 검사\n\n원본의 간격 정적 검사를 이 프로젝트 폴더에 돌린다. 판정은 아래 일곱이고, 다른 폴더를 볼 때는 모두 경고다. `--strict`를 붙이면 경고가 하나라도 있을 때 종료 코드 1이다. 읽는 파일과 꼴, 밀도를 찾는 법은 원본 `USING.md` 「내 코드가 규칙을 지키나」에 있다.\n\n```bash\npython3 <Cherrie 원본>/scripts/check_spacing.py --root <화면 코드 폴더> --verbose\n```\n\n- **밀도 속성** — 사이트의 `<html>`에 `data-density`가 없거나 값이 `compact`·`regular`·`spacious` 밖이다\n- **원시 간격** — `gap`·`padding`·`margin`에 px 숫자가 있다. 0, ±1px(선 겹침), 44·48·56px(누를 영역)는 뺀다\n- **역할 건너뛰기** — `gap`·`padding`·`margin`이 `--cherrie-space-16` 이상을 직접 읽는다. 줄에 `/* spacing: 이유 */`가 있으면 뺀다\n- **숫자 변형** — 마크업이 `cherrie-stack--16` 이상, `cherrie-grid--gap-16` 이상을 쓴다. `cherrie-cluster`의 숫자 변형은 뺀다 — 글자 단추·글자 링크 줄은 밀도와 관계없이 16이라 `cherrie-cluster--16`을 쓴다\n- **역할 토큰 덮기** — CSS·`style` 속성·`setProperty`가 밀도 역할(`<Cherrie 원본>/tokens.json`의 `density.roles`)과 `measure`·`content-max`를 다시 선언한다\n- **작은 변형** — `compact` 사이트의 마크업에 `cherrie-btn--sm`·`cherrie-table--compact`·`cherrie-card--compact`가 있다\n- **옛 쪽 여백** — 쪽 틀(`cherrie-page`) 이전의 이름 `--cherrie-page-bottom`을 선언한다. 쪽 틀로 옮긴 뒤 지울 선언이다\n",
     "lines": 266,
     "sections": [
      "먼저 읽을 것",
@@ -20469,17 +20469,17 @@ window.SystemData = {
      "rows": [
       [
        "HTML 마크업(프레임워크 없음)",
-       "`cherrie/js` 또는 CLI가 만든 `cherrie.js`, 묶음 주소",
+       "`@cherrie-labs/ui/js` 또는 CLI가 만든 `cherrie.js`, 묶음 주소",
        "작성자가 마크업으로 쓴다. 연결 층이 `data-cherrie`를 찾아 붙는다"
       ],
       [
        "React, Cherrie 디자인 그대로",
-       "`cherrie/react`의 부품(`Dialog`, `Menu` …)",
+       "`@cherrie-labs/ui/react`의 부품(`Dialog`, `Menu` …)",
        "부품이 `cherrie-` 클래스를 단 요소를 그린다"
       ],
       [
        "React, 모양은 직접",
-       "`cherrie/headless`의 명세와 `cherrie/react`의 `createComponent`",
+       "`@cherrie-labs/ui/headless`의 명세와 `@cherrie-labs/ui/react`의 `createComponent`",
        "부위 컴포넌트가 클래스 없는 요소를 그린다"
       ]
      ]
@@ -20768,12 +20768,12 @@ window.SystemData = {
      "blocks": [
       {
        "t": "p",
-       "text": "`cherrie/react`의 부품은 공급자 하나와 부위 컴포넌트로 되어 있다. 공급자(`<Dialog>`)는 DOM을 그리지 않고 상태를 쥔다. 부위 컴포넌트(`<Dialog.Content>`)가 요소를 그린다. 여는 단추와 닫는 단추처럼 모양을 작성자가 고르는 부위는 클래스가 없으므로 `className`으로 Button 클래스를 준다."
+       "text": "`@cherrie-labs/ui/react`의 부품은 공급자 하나와 부위 컴포넌트로 되어 있다. 공급자(`<Dialog>`)는 DOM을 그리지 않고 상태를 쥔다. 부위 컴포넌트(`<Dialog.Content>`)가 요소를 그린다. 여는 단추와 닫는 단추처럼 모양을 작성자가 고르는 부위는 클래스가 없으므로 `className`으로 Button 클래스를 준다."
       },
       {
        "t": "code",
        "lang": "jsx",
-       "text": "import { Dialog } from \"cherrie/react\";\n\nexport function DeleteProject() {\n  return (\n    <Dialog alert>\n      <Dialog.Trigger className=\"cherrie-btn cherrie-btn--danger\">프로젝트 삭제</Dialog.Trigger>\n      <Dialog.Overlay>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>프로젝트를 삭제할까요?</Dialog.Title>\n            <Dialog.CloseIcon />\n          </Dialog.Header>\n          <Dialog.Body>삭제하면 되돌릴 수 없습니다.</Dialog.Body>\n          <Dialog.Footer>\n            <Dialog.Cancel className=\"cherrie-btn cherrie-btn--secondary\">취소</Dialog.Cancel>\n            <Dialog.Close className=\"cherrie-btn cherrie-btn--danger\">프로젝트 삭제</Dialog.Close>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog.Overlay>\n    </Dialog>\n  );\n}"
+       "text": "import { Dialog } from \"@cherrie-labs/ui/react\";\n\nexport function DeleteProject() {\n  return (\n    <Dialog alert>\n      <Dialog.Trigger className=\"cherrie-btn cherrie-btn--danger\">프로젝트 삭제</Dialog.Trigger>\n      <Dialog.Overlay>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>프로젝트를 삭제할까요?</Dialog.Title>\n            <Dialog.CloseIcon />\n          </Dialog.Header>\n          <Dialog.Body>삭제하면 되돌릴 수 없습니다.</Dialog.Body>\n          <Dialog.Footer>\n            <Dialog.Cancel className=\"cherrie-btn cherrie-btn--secondary\">취소</Dialog.Cancel>\n            <Dialog.Close className=\"cherrie-btn cherrie-btn--danger\">프로젝트 삭제</Dialog.Close>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog.Overlay>\n    </Dialog>\n  );\n}"
       },
       {
        "t": "h",
@@ -20840,7 +20840,7 @@ window.SystemData = {
       {
        "t": "code",
        "lang": "jsx",
-       "text": "import { Dialog, type ApiOf } from \"cherrie/react\";\n\nconst api = React.useRef<ApiOf<typeof Dialog> | null>(null);\n\n<Dialog apiRef={api}>…</Dialog>\n<button onClick={() => api.current?.open()}>열기</button>"
+       "text": "import { Dialog, type ApiOf } from \"@cherrie-labs/ui/react\";\n\nconst api = React.useRef<ApiOf<typeof Dialog> | null>(null);\n\n<Dialog apiRef={api}>…</Dialog>\n<button onClick={() => api.current?.open()}>열기</button>"
       },
       {
        "t": "h",
@@ -20907,7 +20907,7 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "`cherrie/react`의 부품은 클라이언트 구성요소다. 부품 모듈마다 첫 줄에 `\"use client\"`가 있어서, 서버 구성요소(React Server Components)를 쓰는 프레임워크에서 가져와도 빌드가 깨지지 않는다."
+       "text": "`@cherrie-labs/ui/react`의 부품은 클라이언트 구성요소다. 부품 모듈마다 첫 줄에 `\"use client\"`가 있어서, 서버 구성요소(React Server Components)를 쓰는 프레임워크에서 가져와도 빌드가 깨지지 않는다."
       },
       {
        "t": "p",
@@ -20916,7 +20916,7 @@ window.SystemData = {
       {
        "t": "code",
        "lang": "jsx",
-       "text": "\"use client\";\nimport { Dialog } from \"cherrie/react\";\n\nexport function DeleteProject() {\n  return (\n    <Dialog alert>\n      <Dialog.Trigger className=\"cherrie-btn cherrie-btn--danger\">프로젝트 삭제</Dialog.Trigger>\n      …\n    </Dialog>\n  );\n}"
+       "text": "\"use client\";\nimport { Dialog } from \"@cherrie-labs/ui/react\";\n\nexport function DeleteProject() {\n  return (\n    <Dialog alert>\n      <Dialog.Trigger className=\"cherrie-btn cherrie-btn--danger\">프로젝트 삭제</Dialog.Trigger>\n      …\n    </Dialog>\n  );\n}"
       },
       {
        "t": "p",
@@ -20930,12 +20930,12 @@ window.SystemData = {
      "blocks": [
       {
        "t": "p",
-       "text": "`createComponent`에 코어 명세를 주면 클래스가 없는 부품이 나온다. 부위 컴포넌트의 이름은 코어 부위 이름 그대로다(`Dialog.Opener`, `Dialog.Root`, `Dialog.Panel`). `cherrie/react`의 디자인 입힌 부품과 이름이 다르다(`Dialog.Trigger`, `Dialog.Overlay`, `Dialog.Content`)."
+       "text": "`createComponent`에 코어 명세를 주면 클래스가 없는 부품이 나온다. 부위 컴포넌트의 이름은 코어 부위 이름 그대로다(`Dialog.Opener`, `Dialog.Root`, `Dialog.Panel`). `@cherrie-labs/ui/react`의 디자인 입힌 부품과 이름이 다르다(`Dialog.Trigger`, `Dialog.Overlay`, `Dialog.Content`)."
       },
       {
        "t": "code",
        "lang": "jsx",
-       "text": "import { dialog } from \"cherrie/headless\";\nimport { createComponent } from \"cherrie/react\";\n\nconst Dialog = createComponent(dialog);\n\n<Dialog>\n  <Dialog.Opener className=\"rounded-md bg-danger px-space-12 text-text-on-danger\">프로젝트 삭제</Dialog.Opener>\n  <Dialog.Root className=\"m-auto bg-transparent backdrop:bg-overlay cherrie-open:grid\">\n    <Dialog.Panel className=\"grid gap-space-16 rounded-xl bg-surface-raised p-space-24 shadow-lg\">\n      <Dialog.Title className=\"text-title\">프로젝트를 삭제할까요?</Dialog.Title>\n      <Dialog.Body className=\"text-text-2\">삭제하면 되돌릴 수 없습니다.</Dialog.Body>\n      <Dialog.Footer className=\"flex justify-end gap-space-8\">\n        <Dialog.Closer data-autofocus>취소</Dialog.Closer>\n        <Dialog.Closer>프로젝트 삭제</Dialog.Closer>\n      </Dialog.Footer>\n    </Dialog.Panel>\n  </Dialog.Root>\n</Dialog>"
+       "text": "import { dialog } from \"@cherrie-labs/ui/headless\";\nimport { createComponent } from \"@cherrie-labs/ui/react\";\n\nconst Dialog = createComponent(dialog);\n\n<Dialog>\n  <Dialog.Opener className=\"rounded-md bg-danger px-space-12 text-text-on-danger\">프로젝트 삭제</Dialog.Opener>\n  <Dialog.Root className=\"m-auto bg-transparent backdrop:bg-overlay cherrie-open:grid\">\n    <Dialog.Panel className=\"grid gap-space-16 rounded-xl bg-surface-raised p-space-24 shadow-lg\">\n      <Dialog.Title className=\"text-title\">프로젝트를 삭제할까요?</Dialog.Title>\n      <Dialog.Body className=\"text-text-2\">삭제하면 되돌릴 수 없습니다.</Dialog.Body>\n      <Dialog.Footer className=\"flex justify-end gap-space-8\">\n        <Dialog.Closer data-autofocus>취소</Dialog.Closer>\n        <Dialog.Closer>프로젝트 삭제</Dialog.Closer>\n      </Dialog.Footer>\n    </Dialog.Panel>\n  </Dialog.Root>\n</Dialog>"
       },
       {
        "t": "p",
@@ -20943,12 +20943,12 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "프레임워크 없이 헤드리스만 붙이려면 `cherrie/headless`의 `start`에 명세 목록을 준다."
+       "text": "프레임워크 없이 헤드리스만 붙이려면 `@cherrie-labs/ui/headless`의 `start`에 명세 목록을 준다."
       },
       {
        "t": "code",
        "lang": "js",
-       "text": "import { specs, start } from \"cherrie/headless\";\n\nconst cherrie = start(specs);\ncherrie.get(\"dlg\")?.open?.();"
+       "text": "import { specs, start } from \"@cherrie-labs/ui/headless\";\n\nconst cherrie = start(specs);\ncherrie.get(\"dlg\")?.open?.();"
       },
       {
        "t": "p",
@@ -20967,7 +20967,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "Vue 연결 층은 시범 단계다. 0.2.0은 `cherrie/vue` 경로를 내지 않는다."
+           "text": "Vue 연결 층은 시범 단계다. 0.2.0은 `@cherrie-labs/ui/vue` 경로를 내지 않는다."
           }
          ]
         },
@@ -20975,7 +20975,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "`Chart`와 `Mermaid`는 `cherrie/react`에 없다. 두 부품은 바닐라 스크립트가 그림을 그린다."
+           "text": "`Chart`와 `Mermaid`는 `@cherrie-labs/ui/react`에 없다. 두 부품은 바닐라 스크립트가 그림을 그린다."
           }
          ]
         }
@@ -20991,7 +20991,7 @@ window.SystemData = {
    "intro": [
     {
      "t": "p",
-     "text": "`cherrie/tailwind.css` 한 파일을 Tailwind v4 CSS에 불러오면 Cherrie 토큰이 `bg-surface`·`p-space-16`·`rounded-md` 같은 유틸리티가 되고, 상태 별칭 변형 `cherrie-open:`이 생긴다. Tailwind v4만 대상으로 한다. Cherrie 디자인 CSS는 Tailwind로 짜지 않은 일반 CSS이고, 층 순서로 Tailwind와 함께 선다."
+     "text": "`@cherrie-labs/ui/tailwind.css` 한 파일을 Tailwind v4 CSS에 불러오면 Cherrie 토큰이 `bg-surface`·`p-space-16`·`rounded-md` 같은 유틸리티가 되고, 상태 별칭 변형 `cherrie-open:`이 생긴다. Tailwind v4만 대상으로 한다. Cherrie 디자인 CSS는 Tailwind로 짜지 않은 일반 CSS이고, 층 순서로 Tailwind와 함께 선다."
     },
     {
      "t": "p",
@@ -21014,7 +21014,7 @@ window.SystemData = {
       {
        "t": "code",
        "lang": "css",
-       "text": "@layer theme, base, cherrie, components, utilities;   /* 반드시 import 앞 */\n\n@import \"tailwindcss\";\n@import \"cherrie/css\";            /* 토큰 + 부품 CSS. 부품 CSS는 @layer cherrie 안에 있다 */\n@import \"cherrie/tailwind.css\";   /* @theme inline + 별칭 변형 */"
+       "text": "@layer theme, base, cherrie, components, utilities;   /* 반드시 import 앞 */\n\n@import \"tailwindcss\";\n@import \"@cherrie-labs/ui/css\";            /* 토큰 + 부품 CSS. 부품 CSS는 @layer cherrie 안에 있다 */\n@import \"@cherrie-labs/ui/tailwind.css\";   /* @theme inline + 별칭 변형 */"
       },
       {
        "t": "p",
@@ -21023,15 +21023,15 @@ window.SystemData = {
       {
        "t": "code",
        "lang": "css",
-       "text": "@layer theme, base, cherrie, components, utilities;\n\n@import \"tailwindcss/theme.css\" layer(theme);\n@import \"tailwindcss/preflight.css\" layer(base);\n@import \"cherrie/css\";\n@import \"cherrie/tailwind.css\";\n@import \"tailwindcss/utilities.css\" layer(utilities) source(none);\n@source \"./src\";                  /* 클래스를 찾을 폴더는 제품이 정한다 */"
+       "text": "@layer theme, base, cherrie, components, utilities;\n\n@import \"tailwindcss/theme.css\" layer(theme);\n@import \"tailwindcss/preflight.css\" layer(base);\n@import \"@cherrie-labs/ui/css\";\n@import \"@cherrie-labs/ui/tailwind.css\";\n@import \"tailwindcss/utilities.css\" layer(utilities) source(none);\n@source \"./src\";                  /* 클래스를 찾을 폴더는 제품이 정한다 */"
       },
       {
        "t": "p",
-       "text": "`source(none)`은 Tailwind가 작업 폴더 전체를 훑지 않게 한다. `npx cherrie init --tailwind`가 넣는 `cherrie/start.css`는 이 가운데 `@import` 다섯 줄만 담는다. 층 순서 선언 줄과 `source(none)`·`@source`는 없으므로, 층 순서는 `@import` 순서가 정하고 Tailwind는 작업 폴더에서 클래스를 찾는다. Tailwind 없이 쓰면 `cherrie/tailwind.css`는 필요 없고, `@layer cherrie, product;`로 시작한다."
+       "text": "`source(none)`은 Tailwind가 작업 폴더 전체를 훑지 않게 한다. `npx @cherrie-labs/ui init --tailwind`가 넣는 `cherrie/start.css`는 이 가운데 `@import` 다섯 줄만 담는다. 층 순서 선언 줄과 `source(none)`·`@source`는 없으므로, 층 순서는 `@import` 순서가 정하고 Tailwind는 작업 폴더에서 클래스를 찾는다. Tailwind 없이 쓰면 `@cherrie-labs/ui/tailwind.css`는 필요 없고, `@layer cherrie, product;`로 시작한다."
       },
       {
        "t": "p",
-       "text": "CLI로 고른 부품만 받은 제품은 `@import \"cherrie/css\";` 대신 `@import \"./cherrie.css\";`를 쓴다. `cherrie/tailwind.css`는 npm 패키지에만 있다."
+       "text": "CLI로 고른 부품만 받은 제품은 `@import \"@cherrie-labs/ui/css\";` 대신 `@import \"./cherrie.css\";`를 쓴다. `@cherrie-labs/ui/tailwind.css`는 npm 패키지에만 있다."
       }
      ]
     },
@@ -25242,7 +25242,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "React에서는 `cherrie/react`의 `icon(\"<이름>\")`으로 그린다. 부품이 쓰는 아이콘은 묶음에 들어 있고, 그 밖의 아이콘은 `addIcons`로 그림을 등록한 뒤 쓴다. Vue처럼 Cherrie 묶음이 없는 스택에서는 공식 패키지(`@phosphor-icons/vue`)를 쓴다. 이름이 같아서 마크업을 옮겨도 아이콘이 바뀌지 않는다."
+             "text": "React에서는 `@cherrie-labs/ui/react`의 `icon(\"<이름>\")`으로 그린다. 부품이 쓰는 아이콘은 묶음에 들어 있고, 그 밖의 아이콘은 `addIcons`로 그림을 등록한 뒤 쓴다. Vue처럼 Cherrie 묶음이 없는 스택에서는 공식 패키지(`@phosphor-icons/vue`)를 쓴다. 이름이 같아서 마크업을 옮겨도 아이콘이 바뀌지 않는다."
             }
            ]
           },

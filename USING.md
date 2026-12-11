@@ -2,7 +2,7 @@
 
 Cherrie를 제품에 넣는 길은 넷이고, 제품이 React를 쓰는지와 파일을 둘 수 있는지로 고른다. 이 문서는 길마다의 설치 절차, 화면을 짤 때 지킬 규칙, Tailwind·TypeScript와 함께 쓰는 법, 0.1(Armatura)에서 옮기는 법을 적는다.
 
-- 원본: https://github.com/yjun1806/armatura (공개, MIT). npm 패키지 이름은 `cherrie`다.
+- 원본: https://github.com/yjun1806/armatura (공개, MIT). npm 패키지 이름은 `@cherrie-labs/ui`다. 설치한 뒤의 명령 이름은 `cherrie`다(`cherrie init`).
 - 둘러보기: 문서 사이트 https://yjun1806.github.io/armatura/examples/sample-site/system/ (컴포넌트·템플릿을 눌러 볼 수 있다)
 
 - 브라우저 기준선: 각 브라우저의 최신 판, Safari 26 이다. CSS가 `popover`·`@starting-style`·anchor positioning 을 쓰고, JS는 ES2022 문법이다. 제품이 더 낮은 브라우저를 지원해야 하면 그 제품에서 따로 바꾼다.
@@ -20,8 +20,8 @@ CLI(`cherrie init`·`cherrie add`)는 규칙 요약 파일 `AGENTS.cherrie.md`�
 ## 먼저 읽을 것
 
 1. 문서 사이트의 원칙 쪽과 기초 아홉 쪽(색·상태, 글자, 간격과 밀도, 모서리, 그림자, 움직임, 아이콘, 레이아웃, 접근성)이 규칙 전부다. 원본에서는 `docs/principles.md`와 `docs/foundations/`의 아홉 파일이다. 화면을 만들기 전에 끝까지 읽는다.
-2. 쓸 컴포넌트마다 그 부품의 짝 문서를 읽는다. `npx cherrie docs <부품>`이 터미널에 그대로 출력하고, 공개 주소는 문서 사이트 폴더의 `agents/components/<이름>.md`다. 언제 쓰나, 마크업, React로 쓰기, 행동, 하지 말 것, 끝나면 확인할 것이 한 파일에 있다. 원본에서는 `components/<이름>/README.md`와 `preview.html`이다.
-3. 새 화면은 화면 견본(템플릿)에서 시작한다. 문서 사이트 템플릿 쪽에서 가장 가까운 견본을 고르고 그 짝 문서(`agents/templates/<이름>.md`, CLI는 `npx cherrie docs Template<이름>`)의 「전체 마크업」을 옮긴다.
+2. 쓸 컴포넌트마다 그 부품의 짝 문서를 읽는다. `npx @cherrie-labs/ui docs <부품>`이 터미널에 그대로 출력하고, 공개 주소는 문서 사이트 폴더의 `agents/components/<이름>.md`다. 언제 쓰나, 마크업, React로 쓰기, 행동, 하지 말 것, 끝나면 확인할 것이 한 파일에 있다. 원본에서는 `components/<이름>/README.md`와 `preview.html`이다.
+3. 새 화면은 화면 견본(템플릿)에서 시작한다. 문서 사이트 템플릿 쪽에서 가장 가까운 견본을 고르고 그 짝 문서(`agents/templates/<이름>.md`, CLI는 `npx @cherrie-labs/ui docs Template<이름>`)의 「전체 마크업」을 옮긴다.
 4. 되풀이되는 문제의 해법은 `patterns.md`, 표준 문구는 `copy.md`에 있다. 문서 사이트의 패턴 쪽과 문구 쪽이 같은 글이다.
 5. 배치 구조는 `docs/layout.md`에 있다. 화면의 큰 칸은 영역 틀(`Frame`)과 폭 선(`Lines`)으로 짜고, 조립 예시 아홉 개(`examples/layouts/`) 가운데 가장 가까운 것을 복사해 시작한다.
 
@@ -44,8 +44,8 @@ python3 scripts/brand.py "#e8590c"      # brand-50~900 생성 + tokens.css 다�
 
 | 길 | 고르는 조건 | 받는 것 |
 | --- | --- | --- |
-| ① npm + React | React 앱이고 Cherrie 모양을 그대로 쓴다 | `cherrie/react`의 부품과 `cherrie/css` |
-| ② npm + 헤드리스 | 행동과 접근성만 받고 모양은 직접 정한다(Tailwind 등) | `cherrie/headless`의 코어와 연결 층 |
+| ① npm + React | React 앱이고 Cherrie 모양을 그대로 쓴다 | `@cherrie-labs/ui/react`의 부품과 `@cherrie-labs/ui/css` |
+| ② npm + 헤드리스 | 행동과 접근성만 받고 모양은 직접 정한다(Tailwind 등) | `@cherrie-labs/ui/headless`의 코어와 연결 층 |
 | ③ CLI로 파일 넣기 | 프레임워크 없는 HTML·서버 템플릿이거나 쓰는 부품만 파일로 두고 싶다 | 제품 폴더의 `cherrie/cherrie.css`·`cherrie.js` |
 | ④ 묶음 주소 | 파일을 둘 수 없다(아티팩트·한 파일 화면) | 판을 고정한 jsDelivr 주소 두 줄 |
 
@@ -56,19 +56,19 @@ python3 scripts/brand.py "#e8590c"      # brand-50~900 생성 + tokens.css 다�
 1. 패키지를 넣는다. React 18 이상이 있어야 한다.
 
    ```bash
-   npm i cherrie
+   npm i @cherrie-labs/ui
    ```
 
 2. 앱 진입 파일에서 CSS를 한 번 불러온다.
 
    ```js
-   import "cherrie/css";
+   import "@cherrie-labs/ui/css";
    ```
 
 3. 부품을 가져다 쓴다. 부품마다의 부위와 prop은 그 부품 짝 문서의 「React로 쓰기」에 있다.
 
    ```jsx
-   import { Button, Dialog } from "cherrie/react";
+   import { Button, Dialog } from "@cherrie-labs/ui/react";
 
    export function DeleteProject({ onDelete }) {
      return (
@@ -92,24 +92,24 @@ python3 scripts/brand.py "#e8590c"      # brand-50~900 생성 + tokens.css 다�
    }
    ```
 
-- `cherrie/react`의 부품은 스스로 행동을 붙인다. 바닐라 스크립트(`cherrie/js`)를 함께 부르지 않는다.
+- `@cherrie-labs/ui/react`의 부품은 스스로 행동을 붙인다. 바닐라 스크립트(`@cherrie-labs/ui/js`)를 함께 부르지 않는다.
 - 부품이 쓰는 아이콘(닫기 X, 갈매기표 등)은 묶음에 들어 있다. 제품이 고르는 다른 아이콘은 `addIcons`로 그림을 등록한 뒤 `icon("<이름>")`으로 그린다.
 - 제어 값(`open`·`onOpenChange`), 사건(`onSelect`), 명령형 API(`apiRef`), 서버 그리기는 문서 사이트 헤드리스 층 쪽(`docs/headless.md`)에 있다.
-- `Chart`와 `Mermaid`는 `cherrie/react`에 없다. 두 부품은 바닐라 스크립트가 그림을 그린다.
+- `Chart`와 `Mermaid`는 `@cherrie-labs/ui/react`에 없다. 두 부품은 바닐라 스크립트가 그림을 그린다.
 
 #### ② npm + 헤드리스
 
 1. 패키지를 넣는다.
 
    ```bash
-   npm i cherrie
+   npm i @cherrie-labs/ui
    ```
 
 2. React면 코어 명세로 클래스 없는 부품을 만든다.
 
    ```jsx
-   import { dialog } from "cherrie/headless";
-   import { createComponent } from "cherrie/react";
+   import { dialog } from "@cherrie-labs/ui/headless";
+   import { createComponent } from "@cherrie-labs/ui/react";
 
    const Dialog = createComponent(dialog);
    ```
@@ -117,7 +117,7 @@ python3 scripts/brand.py "#e8590c"      # brand-50~900 생성 + tokens.css 다�
 3. 프레임워크가 없으면 `start`로 문서의 `data-cherrie` 요소에 붙인다.
 
    ```js
-   import { specs, start } from "cherrie/headless";
+   import { specs, start } from "@cherrie-labs/ui/headless";
 
    start(specs);
    ```
@@ -126,12 +126,12 @@ python3 scripts/brand.py "#e8590c"      # brand-50~900 생성 + tokens.css 다�
 
 #### ③ CLI로 파일 넣기
 
-Node 18 이상이 있으면 설치 없이 `npx cherrie`로 돌린다.
+Node 18 이상이 있으면 설치 없이 `npx @cherrie-labs/ui`로 돌린다.
 
 1. 제품 폴더에서 시작 파일을 넣는다.
 
    ```bash
-   npx cherrie init
+   npx @cherrie-labs/ui init
    ```
 
    `cherrie/` 폴더에 `start.css`(층 순서가 맞는 시작 CSS), `AGENTS.cherrie.md`(규칙 요약), `cherrie.json`(기록)이 생긴다. Tailwind와 React를 쓰는지는 `package.json`에서 읽고, 터미널이면 묻는다. `--tailwind`·`--no-tailwind`·`--react`·`--no-react`로 직접 정한다.
@@ -139,7 +139,7 @@ Node 18 이상이 있으면 설치 없이 `npx cherrie`로 돌린다.
 2. 쓰는 부품을 받는다.
 
    ```bash
-   npx cherrie add Button Dialog Table
+   npx @cherrie-labs/ui add Button Dialog Table
    ```
 
    `cherrie/cherrie.css`와 `cherrie/cherrie.js`가 생긴다. 고른 부품과 그 부품이 쓰는 부품·아이콘만 든다. 받은 판과 부품은 `cherrie/cherrie.json`에 남는다.
@@ -154,7 +154,7 @@ Node 18 이상이 있으면 설치 없이 `npx cherrie`로 돌린다.
 4. 부품 마크업을 본다.
 
    ```bash
-   npx cherrie docs Dialog
+   npx @cherrie-labs/ui docs Dialog
    ```
 
 | 명령 | 하는 일 |
@@ -173,7 +173,7 @@ Node 18 이상이 있으면 설치 없이 `npx cherrie`로 돌린다.
 - 넣을 폴더는 `--dir <폴더>`로 바꾼다. 기본은 `cherrie`다.
 - 쪽 틀(`cherrie-page`)을 쓰는 화면이면 `Page`를 함께 고른다.
 
-**아이콘은 따로 더한다.** 부품에 드는 아이콘은 그 부품 미리보기에 나온 것뿐이다(Button은 `magnifying-glass`·`plus`·`trash`). 제품 마크업이 다른 아이콘(`data-icon="arrow-right"`)을 쓰면 `npx cherrie add --icons arrow-right`로 더한다. 더하지 않으면 그 아이콘은 빈 `<i>`로 남고, 콘솔에는 오류가 아닌 경고(`Armatura: 없는 아이콘 arrow-right …`)만 찍힌다.
+**아이콘은 따로 더한다.** 부품에 드는 아이콘은 그 부품 미리보기에 나온 것뿐이다(Button은 `magnifying-glass`·`plus`·`trash`). 제품 마크업이 다른 아이콘(`data-icon="arrow-right"`)을 쓰면 `npx @cherrie-labs/ui add --icons arrow-right`로 더한다. 더하지 않으면 그 아이콘은 빈 `<i>`로 남고, 콘솔에는 오류가 아닌 경고(`Armatura: 없는 아이콘 arrow-right …`)만 찍힌다.
 
 #### ④ 묶음 주소
 
@@ -200,7 +200,7 @@ https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/themes/<id>.css
 
 | 프로젝트 | 넣는 법 |
 | --- | --- |
-| React | `cherrie/react`의 부품을 쓴다. 부품 짝 문서의 「React로 쓰기」가 부위 컴포넌트와 prop을 적는다. 생성 부품이 없는 부품은 CSS 클래스와 속성(`aria-*`, `data-*`)을 「마크업」 그대로 쓴다. |
+| React | `@cherrie-labs/ui/react`의 부품을 쓴다. 부품 짝 문서의 「React로 쓰기」가 부위 컴포넌트와 prop을 적는다. 생성 부품이 없는 부품은 CSS 클래스와 속성(`aria-*`, `data-*`)을 「마크업」 그대로 쓴다. |
 | 정적 HTML·서버 템플릿 | CLI로 받은 `cherrie/cherrie.css`·`cherrie.js`를 불러온다. 마크업은 부품 짝 문서의 「마크업」에서 옮긴다. |
 | Vue·Svelte | CSS는 그대로 불러오고, 컴포넌트는 그 프레임워크로 짜되 **클래스 이름·속성(`aria-*`, `data-*`)은 「마크업」 그대로** 쓴다. 행동은 바닐라 스크립트(`cherrie.js`)가 `data-cherrie`를 찾아 붙인다. |
 | claude.ai 아티팩트 | 아래 「아티팩트에서」. |
@@ -208,8 +208,8 @@ https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/themes/<id>.css
 공통 규칙:
 - 바깥 요소(대개 `body`)에 `class="cherrie-root"`를 단다. 움직임 줄이기와 한글 줄바꿈 규칙이 이 아래에서 돈다.
 - 제품 CSS 맨 앞에 `@layer cherrie, product;`를 둔다. 제품 스타일은 `@layer product { … }` 안에 쓴다. Tailwind를 쓰면 층 순서가 다르다(`docs/tailwind.md`).
-- Cherrie 파일(`cherrie.css`·`cherrie.js`, 패키지의 `cherrie/css`)은 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다.
-- 토큰과 부품 CSS는 같은 판을 쓴다. 부품 CSS는 같은 판의 토큰이 선언하는 역할 토큰(`--cherrie-gap-block`·`--cherrie-row-h` 등)을 읽고 폴백 값을 적지 않는다. 판이 어긋나면 없는 변수를 읽은 간격이 0이 된다. `cherrie.css`와 `cherrie/css`는 둘을 한 파일에 담았다.
+- Cherrie 파일(`cherrie.css`·`cherrie.js`, 패키지의 `@cherrie-labs/ui/css`)은 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다.
+- 토큰과 부품 CSS는 같은 판을 쓴다. 부품 CSS는 같은 판의 토큰이 선언하는 역할 토큰(`--cherrie-gap-block`·`--cherrie-row-h` 등)을 읽고 폴백 값을 적지 않는다. 판이 어긋나면 없는 변수를 읽은 간격이 0이 된다. `cherrie.css`와 `@cherrie-labs/ui/css`는 둘을 한 파일에 담았다.
 - 견본 테마(`themes/<id>.css`)는 Cherrie CSS 뒤에 불러온다. 토큰이 층 밖 맨 위에 있어 앞에 둔 테마는 진다.
 - 제품에만 있는 컴포넌트는 `cherrie-` 대신 제품 접두(`app-`)를 쓰고, 값은 Cherrie 토큰(`var(--cherrie-surface)` 등)에서만 가져온다. 새 색·px를 만들지 않는다.
 - 아이콘은 Phosphor 한 벌. 손으로 그리지 않는다.
@@ -246,18 +246,18 @@ https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/themes/<id>.css
 
 ## Tailwind와 함께 쓰기
 
-Tailwind v4만 대상으로 한다. `cherrie/tailwind.css`를 불러오면 Cherrie 토큰이 `bg-surface`·`p-space-16`·`rounded-md` 같은 유틸리티가 되고, 상태 별칭 변형(`cherrie-open:`·`cherrie-selected:` 등 열아홉 개)이 생긴다.
+Tailwind v4만 대상으로 한다. `@cherrie-labs/ui/tailwind.css`를 불러오면 Cherrie 토큰이 `bg-surface`·`p-space-16`·`rounded-md` 같은 유틸리티가 되고, 상태 별칭 변형(`cherrie-open:`·`cherrie-selected:` 등 열아홉 개)이 생긴다.
 
 ```css
 @layer theme, base, cherrie, components, utilities;   /* 반드시 import 앞 */
 
 @import "tailwindcss";
-@import "cherrie/css";
-@import "cherrie/tailwind.css";
+@import "@cherrie-labs/ui/css";
+@import "@cherrie-labs/ui/tailwind.css";
 ```
 
 - 층 순서 선언이 `cherrie` 층을 `utilities` 앞에 세운다. 그래서 Cherrie 부품에 유틸리티를 곁들이면 유틸리티가 이긴다.
-- `npx cherrie init --tailwind`가 층을 나눠 부르는 시작 CSS를 `cherrie/start.css`에 넣는다.
+- `npx @cherrie-labs/ui init --tailwind`가 층을 나눠 부르는 시작 CSS를 `cherrie/start.css`에 넣는다.
 - 테마와 밀도는 유틸리티에도 닿는다. 어두운 상자 안의 `bg-surface`는 어두운 값이다.
 - Tailwind 기본 테마와 이름이 같은 13개(`rounded-md`, `shadow-md`, `font-sans` 등)는 Cherrie 값이 덮는다.
 
@@ -265,7 +265,7 @@ Tailwind v4만 대상으로 한다. `cherrie/tailwind.css`를 불러오면 Cherr
 
 ## TypeScript
 
-Cherrie 소스는 JavaScript와 JSDoc이고, 패키지가 타입 선언(`.d.ts`)을 함께 낸다. TypeScript 프로젝트는 설정 없이 `cherrie/react`와 `cherrie/headless`의 타입을 받는다.
+Cherrie 소스는 JavaScript와 JSDoc이고, 패키지가 타입 선언(`.d.ts`)을 함께 낸다. TypeScript 프로젝트는 설정 없이 `@cherrie-labs/ui/react`와 `@cherrie-labs/ui/headless`의 타입을 받는다.
 
 - 부품의 변형 prop은 값의 합집합 타입이다(`<Button variant="primary" size="sm">`, `<Dialog.Content size="lg">`). 없는 값은 타입 오류다.
 - 부위 컴포넌트는 그 태그의 네이티브 prop을 받는다. `as`로 태그를 바꾼다.
@@ -273,7 +273,7 @@ Cherrie 소스는 JavaScript와 JSDoc이고, 패키지가 타입 선언(`.d.ts`)
 - 명령형 API 타입은 `ApiOf`로 꺼낸다.
 
 ```tsx
-import { Dialog, type ApiOf } from "cherrie/react";
+import { Dialog, type ApiOf } from "@cherrie-labs/ui/react";
 
 const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 ```
@@ -301,7 +301,7 @@ const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 1. 바뀔 목록을 본다. 파일은 바뀌지 않는다.
 
    ```bash
-   npx cherrie migrate src --dry-run
+   npx @cherrie-labs/ui migrate src --dry-run
    ```
 
    파일마다 바뀔 클래스·속성·변수·층·전역·스크립트 호출의 수가 나온다. 「바꾸지 않고 알림」 줄은 자동으로 바꾸지 못한 자리와 손으로 할 일이다.
@@ -311,7 +311,7 @@ const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 3. 이름을 바꾼다.
 
    ```bash
-   npx cherrie migrate src
+   npx @cherrie-labs/ui migrate src
    ```
 
    같은 목록을 보인 뒤 「이 목록대로 고칠까요?」를 묻는다. `--yes`는 묻지 않고 고친다.
@@ -325,7 +325,7 @@ const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 7. 0.1 설치 명령으로 받은 `armatura/` 폴더가 있으면 0.2 파일로 다시 받는다.
 
    ```bash
-   npx cherrie update --from-armatura
+   npx @cherrie-labs/ui update --from-armatura
    ```
 
    `armatura.json`의 부품 목록으로 `cherrie/` 폴더를 만든다. 0.1 파일은 지우지 않고 `.bak`을 붙여 남긴다. 저장소의 `install.sh`(`curl … | sh -s -- …`)로 받았다면 같은 일을 `sh install.sh update --from-armatura`가 한다.
@@ -343,7 +343,7 @@ const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 
 - 판은 `v0.2.<N>` 꼴이다. PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>에 있다.
 - 0.1과 0.2는 이름이 달라 섞어 쓰지 못한다. 0.2 CLI는 `v0.2.<N>` 판만 받는다.
-- CLI로 받은 파일은 `cherrie/cherrie.json`의 `tag`가 받은 판이다. `npx cherrie update`가 가장 새 판으로 올리고, `--tag v0.2.<N>`으로 판을 정한다.
+- CLI로 받은 파일은 `cherrie/cherrie.json`의 `tag`가 받은 판이다. `npx @cherrie-labs/ui update`가 가장 새 판으로 올리고, `--tag v0.2.<N>`으로 판을 정한다.
 - 묶음 주소와 전체 파일 주소는 주소 안의 `@v0.2.<N>`이 판이다.
 - npm 패키지는 `package.json`의 판 범위로 고정한다.
 

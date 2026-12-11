@@ -8,7 +8,7 @@
    root 를 주면 그 요소 안만 찾고 지켜본다(요소를 직접 그리는 연결 층이 코어 VNode 안의 중첩 부품을 붙일 때. dom/nested.js). */
 
 import { findPart, readValue, watchedAttrs, finderAttrs, labelOf, finderKey, interactiveBetween } from "./find.js";
-import { applyBundle, mergeBundles, restore, reconcile, createElement } from "./apply.js";
+import { applyBundle, mergeBundles, restore, reconcile, clearChildren, createElement } from "./apply.js";
 import { createEffectRunner, inField, popoverInside } from "../dom/effects.js";
 import { eventFacts } from "../dom/facts.js";
 import { liveItems, readsAll } from "../dom/live.js";
@@ -31,6 +31,7 @@ import { listenRequests } from "../dom/request.js";
  *   machine: Machine,
  *   els: Map<string, Element | Element[] | null>,
  *   generated: Map<string, Element>,
+ *   filled: Set<Element>,
  *   partByEl: WeakMap<Element, string>,
  *   lastItems: Map<string, string>,
  *   lastOptions: string,
@@ -344,7 +345,7 @@ export function start(specs, opts = {}) {
         });
         // 이 부품(inst)의 몫으로 적는다. 같은 요소를 맡은 다른 부품의 몫은 그대로 남는다
         perEl.forEach((list, el) => applyBundle(el, mergeBundles(list), info, inst));
-        fills.forEach(([el, kids]) => reconcile(el, kids, ctx));
+        fills.forEach(([el, kids]) => { inst.filled.add(el); reconcile(el, kids, ctx); });
         const fx = inst.deferred.concat(inst.machine.takeEffects());
         inst.deferred = [];
         if (nested) {
@@ -445,7 +446,7 @@ export function start(specs, opts = {}) {
     if (there && there.has(spec.name)) return /** @type {Instance} */ (there.get(spec.name));
     /** @type {Instance} */
     const inst = /** @type {any} */ ({
-      spec, root, els: new Map(), generated: new Map(), partByEl: new WeakMap(),
+      spec, root, els: new Map(), generated: new Map(), filled: new Set(), partByEl: new WeakMap(),
       lastItems: new Map(), lastOptions: "", flushing: false, effecting: false, again: false, deferred: []
     });
     if (!there) { there = new Map(); mounted.set(root, there); }
@@ -501,6 +502,8 @@ export function start(specs, opts = {}) {
       el.remove();
     });
     if (inst.each) inst.each.forEach((/** @type {Map<string, Element>} */ made) => made.forEach(el => el.remove()));
+    // 코어가 그린 자식(children)도 뺀다. 다시 붙으면 처음 값으로 새로 그린다
+    inst.filled.forEach(el => clearChildren(el));
     // 이 부품의 몫만 뗀다. 같은 요소를 맡은 다른 부품의 속성·처리기는 남는다
     inst.els.forEach(v => (Array.isArray(v) ? v : v ? [v] : []).forEach(el => restore(el, inst)));
     const there = mounted.get(inst.root);

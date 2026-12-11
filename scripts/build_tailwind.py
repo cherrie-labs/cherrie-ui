@@ -133,7 +133,7 @@ def build(doc):
     check_names(pairs)
     lines = [
         "/* Cherrie — Tailwind v4 연결 파일. tokens.json 에서 만든다(scripts/build_tailwind.py) */",
-        "/* 쓰는 곳: @import \"cherrie/tailwind.css\"; 층 순서는 docs/tailwind.md 「층 순서」 */",
+        "/* 쓰는 곳: @import \"@cherrie-labs/ui/tailwind.css\"; 층 순서는 docs/tailwind.md 「층 순서」 */",
         "",
         "/* inline 이라 유틸리티가 var(--cherrie-*)를 쓰는 요소에서 바로 읽는다. data-theme·data-density 를 건 안쪽 상자에서도 맞는다.",
         "   inline 이 아니면 :root 에서 값이 정해져 안쪽 상자의 테마·밀도가 유틸리티에 닿지 않는다 */",

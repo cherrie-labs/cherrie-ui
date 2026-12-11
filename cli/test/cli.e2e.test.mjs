@@ -129,9 +129,9 @@ describe("끝에서 끝까지", () => {
     const r = cherrie(d, ["init", "--tailwind", "--react"]);
     assert.equal(r.code, 0, r.err);
     const start = fs.readFileSync(path.join(d, "cherrie", "start.css"), "utf8");
-    const at = ["theme.css", "preflight.css", '"cherrie/css"', '"cherrie/tailwind.css"', "utilities.css"].map((s) => start.indexOf(`@import "${s.startsWith('"') ? s.slice(1, -1) : "tailwindcss/" + s}`));
+    const at = ["theme.css", "preflight.css", '"@cherrie-labs/ui/css"', '"@cherrie-labs/ui/tailwind.css"', "utilities.css"].map((s) => start.indexOf(`@import "${s.startsWith('"') ? s.slice(1, -1) : "tailwindcss/" + s}`));
     assert.ok(at.every((n, i) => n >= 0 && (i === 0 || n > at[i - 1])), at.join());
-    assert.match(r.out, /npm i cherrie react react-dom/);
+    assert.match(r.out, /npm i @cherrie-labs\/ui react react-dom/);
   });
 
   it("init: package.json 에 tailwindcss 가 있으면 터미널이 아닐 때 Tailwind 로 본다", () => {

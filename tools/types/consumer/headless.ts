@@ -1,7 +1,7 @@
-// 소비자 시험: cherrie/headless 를 쓰는 대표 코드. check-consumer.mjs 가 npm pack 결과를 깐 자리에서 tsc 로 검사한다.
+// 소비자 시험: @cherrie-labs/ui/headless 를 쓰는 대표 코드. check-consumer.mjs 가 npm pack 결과를 깐 자리에서 tsc 로 검사한다.
 // 「쓰지 않은 오류 기대 지시문」(TS2578)이 나면 그 자리 타입이 any 로 샌 것이다(반례 확인).
-import { dialog, drawer, menu, combobox, specs, createMachine, flag, ariaBool, ref, bundle } from "cherrie/headless";
-import type { ComponentSpec, Effect, Machine, MachineInit, PropBundle, Ref } from "cherrie/headless";
+import { dialog, drawer, menu, combobox, specs, createMachine, flag, ariaBool, ref, bundle } from "@cherrie-labs/ui/headless";
+import type { ComponentSpec, Effect, Machine, MachineInit, PropBundle, Ref } from "@cherrie-labs/ui/headless";
 
 const init: MachineInit = { name: "dialog", options: {}, ids: {}, items: {} };
 const machine: Machine = dialog.create(init);

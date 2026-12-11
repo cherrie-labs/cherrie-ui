@@ -1,6 +1,6 @@
 #!/bin/sh
 # Cherrie 설치 스크립트. 쓰는 부품만 골라 제품 안 한 폴더(기본 cherrie/)에 CSS·JS 한 쌍으로 넣는다.
-# curl 과 sh 만 쓴다(jq·Python·Node 없이). Node 가 있으면 같은 일을 하는 CLI(npx cherrie add …)를 쓴다.
+# curl 과 sh 만 쓴다(jq·Python·Node 없이). Node 가 있으면 같은 일을 하는 CLI(npx @cherrie-labs/ui add …)를 쓴다.
 #
 #   curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Button Dialog
 #   curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- help
@@ -116,7 +116,7 @@ DIR="${DIR:-cherrie}"
 STATE="$DIR/cherrie.json"
 if [ -n "$LEGACY" ]; then
   [ "$CMD" = "update" ] && [ -n "$FROM_LEGACY" ] || [ "$CMD" = "list" ] \
-    || die "$LEGACY_DIR/armatura.json(0.1 판 기록)이 있다. 제품 마크업을 새 이름으로 옮긴 뒤(npx cherrie migrate <제품 폴더>) sh install.sh update --from-armatura 를 돈다. 옛 파일은 .bak 으로 남는다"
+    || die "$LEGACY_DIR/armatura.json(0.1 판 기록)이 있다. 제품 마크업을 새 이름으로 옮긴 뒤(npx @cherrie-labs/ui migrate <제품 폴더>) sh install.sh update --from-armatura 를 돈다. 옛 파일은 .bak 으로 남는다"
 elif [ -n "$FROM_LEGACY" ]; then
   die "--from-armatura 는 0.1 판 기록(armatura.json)이 있을 때만 쓴다"
 fi

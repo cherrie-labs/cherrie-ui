@@ -5059,6 +5059,7 @@ window.Cherrie = Cherrie;
   var apply_exports = {};
   __export(apply_exports, {
     applyBundle: () => applyBundle,
+    clearChildren: () => clearChildren,
     createElement: () => createElement,
     mergeBundles: () => mergeBundles,
     reconcile: () => reconcile,
@@ -5555,6 +5556,11 @@ window.Cherrie = Cherrie;
     else states.delete(el);
   }
   var vkeys = /* @__PURE__ */ new WeakMap();
+  function clearChildren(parent) {
+    [...parent.childNodes].forEach((n) => {
+      if (vkeys.has(n)) n.remove();
+    });
+  }
   function reconcile(parent, vchildren, ctx) {
     const doc = (
       /** @type {Document} */
@@ -7147,7 +7153,10 @@ window.Cherrie = Cherrie;
             ]);
           });
           perEl.forEach((list, el) => applyBundle(el, mergeBundles(list), info, inst));
-          fills.forEach(([el, kids]) => reconcile(el, kids, ctx));
+          fills.forEach(([el, kids]) => {
+            inst.filled.add(el);
+            reconcile(el, kids, ctx);
+          });
           const fx = inst.deferred.concat(inst.machine.takeEffects());
           inst.deferred = [];
           if (nested) {
@@ -7266,6 +7275,7 @@ window.Cherrie = Cherrie;
           root,
           els: /* @__PURE__ */ new Map(),
           generated: /* @__PURE__ */ new Map(),
+          filled: /* @__PURE__ */ new Set(),
           partByEl: /* @__PURE__ */ new WeakMap(),
           lastItems: /* @__PURE__ */ new Map(),
           lastOptions: "",
@@ -7331,6 +7341,7 @@ window.Cherrie = Cherrie;
         el.remove();
       });
       if (inst.each) inst.each.forEach((made) => made.forEach((el) => el.remove()));
+      inst.filled.forEach((el) => clearChildren(el));
       inst.els.forEach((v) => (Array.isArray(v) ? v : v ? [v] : []).forEach((el) => restore(el, inst)));
       const there = mounted.get(inst.root);
       if (there) {

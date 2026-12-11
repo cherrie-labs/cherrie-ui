@@ -282,10 +282,10 @@
           `${doc.code.map(b => codeBlock(b.text, b.lang)).join("")}${prose(blocks(doc.codeNotes))}${doc.consumer.length ? `<div class="cherrie-stack cherrie-stack--group"><h3 class="cherrie-heading cherrie-heading--3" id="s-consumer">소비자가 주는 것</h3>${prose(blocks(doc.consumer))}</div>` : ""}`);
       }
 
-      /* React로 쓰기: cherrie/react 가 이 부품을 낼 때만 있다. 글은 build.py(react_doc.py)가 대응표와 타입 선언에서 만든다 */
+      /* React로 쓰기: @cherrie-labs/ui/react 가 이 부품을 낼 때만 있다. 글은 build.py(react_doc.py)가 대응표와 타입 선언에서 만든다 */
       if (doc.react && doc.react.length) {
         add("s-react", "React로 쓰기", prose(blocks(doc.react)),
-          `${S.code('import { ' + c.name + ' } from "cherrie/react"')}로 가져온다. 설치는 <a class="cherrie-link" href="${esc(S.frame.href("getting-started.html"))}">시작하기</a>의 npm 길을 따른다.`);
+          `${S.code('import { ' + c.name + ' } from "@cherrie-labs/ui/react"')}로 가져온다. 설치는 <a class="cherrie-link" href="${esc(S.frame.href("getting-started.html"))}">시작하기</a>의 npm 길을 따른다.`);
       }
 
       /* 클래스·속성·이벤트·토큰 */
