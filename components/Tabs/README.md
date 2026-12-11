@@ -36,6 +36,7 @@
 
 `cherrie/react`의 `Tabs`는 탭과 패널에 `id`·`aria-controls`·`aria-labelledby`를 주지 않아도 된다. 탭과 패널에 같은 `value`를 주면 그 둘이 짝이고, `value`가 없으면 같은 순번끼리 짝이다. 짝지은 탭과 패널의 `id`·`aria-controls`·`aria-labelledby`는 부품이 지어 단다. 서버에서 그린 HTML과 브라우저에서 다시 그린 것이 같은 `id`를 갖는다.
 
+<!-- doc-example: tabs-value -->
 ```jsx
 "use client";
 import * as React from "react";

@@ -14,6 +14,7 @@ const root = path.resolve(here, '../..');
 export const EXAMPLES = [
   { name: 'using-dialog', file: 'USING.md' },
   { name: 'readme-dialog', file: 'README.md' },
+  { name: 'headless-client', file: 'docs/headless.md' },
   { name: 'headless-server', file: 'docs/headless.md' },
   { name: 'tabs-value', file: 'components/Tabs/README.md' },
   { name: 'datatable-view', file: 'components/DataTable/README.md' }
@@ -211,7 +212,17 @@ export async function checkDocExamples(open, v, q) {
     check(!(await dlg('readme-dialog')).open, 'readme-dialog: X 단추를 누르면 닫힌다');
   });
 
-  /* docs/headless.md 「서버 구성요소에서 쓰기」: "use client" 파일 그대로 그려지고 열린다 */
+  /* docs/headless.md 「서버 구성요소에서 쓰기」의 첫째 길(점 표기 + "use client"): 열리고 「취소」로 닫힌다 */
+  if (has('headless-client')) await step('headless-client', async () => {
+    await openDialog('headless-client');
+    await w(300);
+    check((await dlg('headless-client')).open, 'headless-client: 여는 단추를 누르면 열린다');
+    await press('headless-client', '취소');
+    await w(500);
+    check(!(await dlg('headless-client')).open, 'headless-client: 「취소」를 누르면 닫힌다');
+  });
+
+  /* 둘째 길(이름 붙은 내보내기): 그대로 그려지고 열린다 */
   if (has('headless-server')) await step('headless-server', async () => {
     await openDialog('headless-server');
     await w(300);

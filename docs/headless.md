@@ -109,6 +109,7 @@ Cherrie.get("dlg").close();
 `@cherrie-labs/ui/react`의 부품은 공급자 하나와 부위 컴포넌트로 되어 있다. 공급자(`<Dialog>`)는 DOM을 그리지 않고 상태를 쥔다. 부위 컴포넌트(`<Dialog.Content>`)가 요소를 그린다. 여는 단추와 닫는 단추처럼 모양을 작성자가 고르는 부위는 클래스가 없으므로 `className`으로 Button 클래스를 준다.
 
 ```jsx
+"use client";
 import { Dialog } from "@cherrie-labs/ui/react";
 
 export function DeleteProject() {

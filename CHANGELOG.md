@@ -133,6 +133,11 @@
 - `@cherrie-labs/ui/headless`가 바닐라 연결 층의 `start`도 내보낸다(`import { specs, start } from "@cherrie-labs/ui/headless"`).
 - 쓰는 부품만 앱 묶음에 담긴다(esbuild 압축, React 제외). `import { Dialog } from "@cherrie-labs/ui/react"` 하나는 640.0KB에서 86.4KB(gzip 30.2KB)가, `import { dialog } from "@cherrie-labs/ui/headless"` 하나는 303.7KB에서 9.5KB가 됐다. `package.json`에 `sideEffects`를 적고, 생성 부품이 명세와 클래스 표를 부품마다 따로 가져오고, 코어의 `specs`를 배열 리터럴 하나로 적었다(내용과 순서는 같다).
 - `@cherrie-labs/ui/react`의 부품 모듈 첫 줄에 `"use client"`가 있다. 서버 구성요소에서 쓰는 법은 `docs/headless.md`의 「서버 구성요소에서 쓰기」에 있다.
+- `@cherrie-labs/ui/react`가 부위를 이름 붙은 내보내기로도 낸다(`Dialog.Trigger`와 같은 컴포넌트 `DialogTrigger`). 서버 구성요소 파일에서는 점 표기가 `undefined`가 되므로 이 이름으로 가져온다.
+- `<Dialog.Cancel>`(바닐라는 `data-cherrie-part="cancel"`)을 누르면 대화상자가 닫힌다. `<Dialog alert>`는 뿌리에 `role="alertdialog"`를 단다.
+- Tabs: 탭과 패널에 `id`·`aria-controls`를 주지 않아도 된다. 같은 `value`끼리, 없으면 같은 순번끼리 짝짓고 `id`·`aria-controls`·`aria-labelledby`는 부품이 단다. `value`를 준 탭은 `onValueChange`와 `value` prop에서 그 `value`로 불린다. Sidebar의 하위 목록도 id 없이 순번으로 짝짓는다.
+- 날짜 부품(Calendar·DateInput·DateRangeInput·DateTimeInput)이 `today`를 받지 않았을 때 그리는 동안 기기 시계를 읽지 않는다. 오늘은 붙은 뒤에 정한다. Next.js `cacheComponents`의 정적 생성 빌드가 통과한다. 값·시작일·시작 달이 모두 없는 Calendar는 오늘을 알 때까지 뿌리에 `data-today-pending`을 달고 안쪽을 감춘다.
+- HoverCard: `Content`에 `role`을 주지 않으면 「Maximum update depth exceeded」로 멈추던 것을 고쳤다.
 - React 개발 도구에 보이는 공급자 이름은 `displayName`(`Dialog`)이다. 함수의 `name`은 `Provider`다.
 - TypeScript 타입이 부품마다 정확해졌다(실행 동작은 같다). `on<사건>` 처리 함수의 `detail`이 추론되고(`<DataTable onView={(d) => d.page} />`), 명령형 API 메서드 186개에 인자와 돌려주는 값의 타입이 있다. 없는 사건·없는 prop·없는 부위·틀린 인자는 타입 오류다. 값이 정해진 옵션은 합집합 타입이다(Tabs `variant`는 `"line" | "segmented"`).
 - 부위의 `as`가 타입을 고른다. `as`가 없으면 기본 태그의 속성과 ref, 태그 이름이면 그 태그의 속성과 ref(`<Dialog.Headless.Opener as="a" href="/x" ref={anchorRef} />`), 컴포넌트면 그 컴포넌트의 props(`<Dialog.Trigger as={Link} to="/x" />`)를 받는다. 헤드리스 부위, 스타일 부위(`Dialog.Trigger`), 코어 없는 부품(`Button`)이 같다. `React.ComponentProps<typeof Button>`은 `as` 없는 기본 꼴이다.
