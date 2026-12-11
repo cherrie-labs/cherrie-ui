@@ -1,6 +1,6 @@
 # 고칠 때의 순서
 
-이 저장소를 고칠 때 따르는 순서다. 개인 용도로 만든 저장소라 이슈·PR 같은 기여는 받지 않는다. 이 저장소가 Cherrie의 원본이다. [문서 사이트](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/)는 GitHub Pages가 `main`의 파일을 그대로 내보낸 화면이라, `main`에 병합하면 문서 사이트도 함께 바뀐다. 따로 맞출 사본은 없다.
+이 저장소를 고칠 때 따르는 순서다. 이 저장소가 Cherrie의 원본이다. [문서 사이트](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/)는 GitHub Pages가 `main`의 파일을 그대로 내보낸 화면이라, `main`에 병합하면 문서 사이트도 함께 바뀐다. 따로 맞출 사본은 없다.
 
 ## 바꾼 뒤 할 일
 

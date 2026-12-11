@@ -89,7 +89,7 @@ node tools/capture/test-frame-checks.mjs    # 틀 검사 넷과 날 z-index 양�
 
 샘플 사이트 썸네일(문서 사이트 샘플 쪽 카드)은 `node tools/capture/sample-thumbs.mjs [--only commerce,blog]`로 찍는다. 사이트 폴더(`capture.json`이 있는 폴더, `system`·`shared` 빼고)마다 `index.html`을 1200×750 화면에 2배 해상도로 열어 첫 화면 전체를 한 번 찍는다. 그 한 장에서 카드용 880×550 JPEG(`examples/sample-site/system/assets/sample-thumbs/<폴더>-<테마>.jpg`)와 설명 화면용 2400×1500 JPEG(`<폴더>-<테마>-large.jpg`, 찍은 그대로)를 만든다. 설명 화면 그림 틀은 본문 칸 끝까지 가서(쪽 안 오른쪽 끝선 하나) 최대 1200px이라, 카드 그림을 늘려 쓰면 2배 화면에서 2.7배로 커져 글자가 뭉개진다. 테마는 `prefers-color-scheme`으로 바꾼다. 카드가 사이트의 겉 틀(앱 틀·상단 막대·띠 쪽)을 알아보게 하는 그림이라 템플릿처럼 창을 잘라 글자를 키우지 않는다. 데이터와 사진이 그려지고 쪽이 조용해질 때까지 기다린다(`settle.mjs`, `images.mjs`). 빈 그림·스크립트 오류는 종료 코드 1이고, `--check`는 네 장(두 테마 × 두 크기)이 있는지와 크기만 본다. 찍은 뒤 `system/build.py`를 다시 돌린다.
 
-Armatura 상징 PNG는 `node tools/capture/brand-png.mjs`가 `docs/brand/*.svg`를 이 폴더의 브라우저(`launchBrowser`)로 그려 `docs/brand/png/`에 쓴다(파비콘 16·32, apple-touch 180, 512 세 장). SVG를 고친 뒤 돌리고 함께 커밋한다. 쓰는 법은 `docs/brand/README.md`.
+Cherrie 상징 PNG는 `node tools/capture/brand-png.mjs`가 `docs/brand/*.svg`를 이 폴더의 브라우저(`launchBrowser`)로 그려 `docs/brand/png/`에 쓴다(파비콘 16·32, apple-touch 180, 512 세 장). SVG를 고친 뒤 돌리고 함께 커밋한다. 쓰는 법은 `docs/brand/README.md`.
 
 `test-lifecycle.mjs`는 빌드된 `components/bundle.js`로 `data-cherrie` 행동의 정리와 다시 붙이기를 시험한다. 문서에서 빠진 요소의 정리 함수가 불리는지, 다시 붙은 요소가 한 겹으로 다시 지어지고 값·쪽을 이어받는지, 같은 순간에 옮겨진 요소는 그대로인지 본다. 명령형 차트와 원문 없는 `data-cherrie` 차트는 빠지면 크기 감시를 멈추고 다시 붙으면 다시 거는지 본다. 한 순간에 붙었다 빠진 요소에 듣개가 남지 않는지, 시트가 열린 채 FilterBar가 빠져도 토스트가 문서 안에 뜨는지도 본다. 끝으로 상태를 가진 부품 열일곱 경우를 `components/*/preview.html`에서 「값 바꿈 → 뗌 → 붙임 → 값 비교」로 시험한다.
 

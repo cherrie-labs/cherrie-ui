@@ -269,8 +269,8 @@
       return `<li><a class="cherrie-sidebar__item" href="${esc(sec.external ? sec.href : href(sec.href))}"${on ? ' aria-current="page"' : ""}>${icon(SECTION_ICON[sec.id] || "file-text")}<span class="cherrie-sidebar__label">${esc(sec.label)}</span></a></li>`;
     }).join("")}</ul></div>`;
   }
-  /* 상표: Cherrie 상징(docs/brand/mark.svg 와 같은 도형) + 이름. ㄱ 은 currentColor 라 상표 글자색(--cherrie-text)을 따라 어두운 테마에서 밝아지고,
-     본문 면은 체리 키 색(brand-400 #E64885)으로 고정한다 — 상징의 색은 테마로 바꾸지 않는다(docs/brand/README.md).
+  /* 상표: Cherrie 상징(docs/brand/mark.svg 와 같은 도형) + 이름. 잎은 currentColor 라 상표 글자색(--cherrie-text)을 따라 어두운 테마에서 밝아지고,
+     열매 둘은 체리색(#C7304F·#E64885)으로 고정한다 — 상징의 색은 테마로 바꾸지 않는다(docs/brand/README.md).
      링크 이름은 글자 「Cherrie UI」 하나다. 상징은 aria-hidden 이라 읽지 않는다 */
   /* 판 표기: 공개 사이트에 올릴 사본에서만 배포 작업(scripts/versioning.py stamp)이 이 값을 「v0.1.12」 같은 태그로 바꾼다.
      저장소에 커밋된 값은 자리표시라 로컬 사본(file://)에서는 판 표기를 그리지 않는다. 마크업은 versioning.py 의 version_link 와 같다 */
@@ -279,7 +279,7 @@
   const REPO_URL = ((window.SystemData || {}).repo || {}).url || "";
   const versionLink = () => /^v\d+\.\d+\.\d+$/.test(SITE_VERSION)
     ? `<a class="cherrie-btn cherrie-btn--text cherrie-btn--sm app-top-version" href="${REPO_URL}/releases/tag/${SITE_VERSION}" aria-label="${SITE_VERSION} 릴리스 노트">${SITE_VERSION}</a>` : "";
-  const BRAND_MARK = '<svg class="app-brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 4H40A4 4 0 0 1 44 8V12A4 4 0 0 1 40 16H20A4 4 0 0 0 16 20V40A4 4 0 0 1 12 44H8A4 4 0 0 1 4 40V8A4 4 0 0 1 8 4Z" fill="currentColor"/><rect x="21" y="21" width="23" height="23" rx="5" fill="#E64885"/></svg>';
+  const BRAND_MARK = '<svg class="app-brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14.5 24.5H23a0 0 0 0 1 0 0V33.0a6.5 6.5 0 0 1 -6.5 6.5H14.5a6.5 6.5 0 0 1 -6.5 -6.5V31.0a6.5 6.5 0 0 1 6.5 -6.5Z" fill="#C7304F"/><path d="M25 24.5H33.5a6.5 6.5 0 0 1 6.5 6.5V33.0a6.5 6.5 0 0 1 -6.5 6.5H31.5a6.5 6.5 0 0 1 -6.5 -6.5V24.5a0 0 0 0 1 0 0Z" fill="#E64885"/><path d="M31.5 8.5H40a0 0 0 0 1 0 0V16.0a6.5 6.5 0 0 1 -6.5 6.5H25a0 0 0 0 1 0 0V15.0a6.5 6.5 0 0 1 6.5 -6.5Z" fill="currentColor"/></svg>';
   function renderShell(shell) {
     const main = shell.querySelector(":scope > .cherrie-page");
     if (!main) return;
