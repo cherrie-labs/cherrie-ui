@@ -8,7 +8,10 @@ import { ref } from "./machine.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 
-/** @type {ComponentSpec} */
+/** 명령형 API(대화상자와 같다) @typedef {import("./dialog.js").DialogApi} MobileMenuApi */
+/** 사건(cherrie-mobile-menu:<사건>)과 detail(대화상자와 같다) @typedef {import("./dialog.js").DialogEvents} MobileMenuEvents */
+
+/** @type {import("./contract").ComponentSpec<MobileMenuApi, MobileMenuEvents>} */
 export const mobileMenu = {
   ...dialog,
   name: "mobile-menu",

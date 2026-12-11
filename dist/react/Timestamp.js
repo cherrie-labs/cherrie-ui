@@ -5,11 +5,11 @@ import { timestamp as spec } from "../headless/core/timestamp.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/timestamp.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 const h = React.createElement;
 const describe = createDescribe({ "timestamp": classes });
 const H = createComponent(spec, { decorate: describe, displayName: "Timestamp" });
-const TimestampRoot = React.forwardRef(function TimestampRoot2({ className, children, size, ...props }, ref) {
+const TimestampRoot = forwardPart(function TimestampRoot2({ className, children, size, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-timestamp", { "body": "cherrie-timestamp--body" }[size], className) }, children);
 });
 TimestampRoot.displayName = "Timestamp.Root";

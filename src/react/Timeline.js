@@ -16,7 +16,7 @@ TimelineRoot.displayName = "Timeline";
 
 /** 부위(li) */
 const TimelineItem = forwardPart(/**
- * @param {import("./shared.js").PartProps & { tone?: "info" | "success" | "warning" | "danger" }} props
+ * @param {import("./shared.js").PartProps & { tone?: "info" | "success" | "warning" | "danger" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function TimelineItem({ as, className, children, tone, ...props }, ref) {
   const tag = as || "li";

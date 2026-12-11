@@ -2,7 +2,7 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const Avatar: StaticPart<"span", { size?: "sm" | "lg" | "xl"; more?: boolean }> & {
-  Status: StaticPart<"span", { status?: "online" | "away" | "busy" }>;
+export declare const Avatar: StaticPart<"span", { size?: "sm" | "lg" | "xl" | undefined; more?: boolean | undefined }> & {
+  Status: StaticPart<"span", { status?: "online" | "away" | "busy" | undefined }>;
   Group: StaticPart<"div", {  }>;
 };

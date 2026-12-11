@@ -33,6 +33,15 @@ import { errorProps, errorChildren, describedBy, invalidAttrs } from "./field-er
  * @typedef {{ controls: Control[], marks: Record<string, Mark> }} FieldState
  */
 
+/**
+ * 명령형 API
+ * @typedef {{ invalid: () => string[] }} FieldValidateApi
+ */
+/**
+ * 사건(cherrie-field-validate:<사건>)과 detail
+ * @typedef {{ valid: {}, invalid: { fields: Array<Element | null> } }} FieldValidateEvents
+ */
+
 const DEFAULT_MISSING = "필수 항목입니다. 값을 입력해 주세요.";
 const DEFAULT_INVALID = "형식이 올바르지 않습니다. 다시 확인해 주세요.";
 
@@ -87,7 +96,7 @@ const READ = {
 /** 이 칸의 틀림 문장을 이 검사가 보여야 하나: 스스로 오류 칸을 그리는 부품이 건 오류(customError)는 그 부품이 보인다 */
 export const showsHere = (/** @type {Control} */ c) => !(c.ownError && c.customError);
 
-/** @type {ComponentSpec} */
+/** @type {import("./contract").ComponentSpec<FieldValidateApi, FieldValidateEvents>} */
 export const fieldValidate = {
   name: "field-validate",
   parts: {
@@ -183,11 +192,11 @@ export function createFieldValidate(init) {
         });
         const next = { controls, marks: remark(controls, s.marks, flags) };
         if (!invalid.length) {
-          fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:valid` });
+          fx.push(/** @satisfies {import("./contract").Emit<FieldValidateEvents, "valid">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:valid` }));
           return next;
         }
         fx.push({ type: "focus", target: ref("control", invalid[0].key) });
-        fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:invalid`, detail: { fields: invalid.map(c => ref("control", c.key)) } });
+        fx.push(/** @satisfies {import("./contract").Emit<FieldValidateEvents, "invalid">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:invalid`, detail: { fields: invalid.map(c => ref("control", c.key)) } }));
         invalid.forEach(c => fx.push({ type: "replay", target: ref("control", c.key), attr: "data-shake", closest: "[data-cherrie-part=wrap]" }));
         return next;
       }
@@ -275,7 +284,8 @@ export function createFieldValidate(init) {
     transition,
     props,
     children: (/** @type {FieldState} */ s, /** @type {string} */ part, /** @type {(e: MachineEvent) => void} */ send, /** @type {string | undefined} */ key) => (part === "error" && key !== undefined ? errorChildren(boxText(s, key)) : undefined),
-    api: (send, get) => ({
+    /** @param {(e: MachineEvent) => void} send @param {() => FieldState} get */
+    api: (send, get) => /** @satisfies {FieldValidateApi} */ ({
       /** 지금 틀렸다고 표시한 칸의 열쇠 */
       invalid: () => Object.entries(get().marks).filter(([, m]) => m.on).map(([k]) => k)
     })

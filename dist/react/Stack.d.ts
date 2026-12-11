@@ -3,4 +3,4 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const Stack: StaticPart<"div", { gap?: "2" | 2 | "4" | 4 | "8" | 8 | "12" | 12 | "16" | 16 | "24" | 24 | "32" | 32 | "tight" | "item" | "group" | "block" | "section"; align?: "start" | "center" | "end" | "stretch" }>;
+export declare const Stack: StaticPart<"div", { gap?: "2" | 2 | "4" | 4 | "8" | 8 | "12" | 12 | "16" | 16 | "24" | 24 | "32" | 32 | "tight" | "item" | "group" | "block" | "section" | undefined; align?: "start" | "center" | "end" | "stretch" | undefined }>;

@@ -114,7 +114,7 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: |
           status=0
-          for t in check-package-types check-js check-dts check-decl check-any check-consumer; do
+          for t in check-package-types check-js check-emits check-api check-dts check-decl check-any check-consumer; do
             echo "::group::$t"
             node "tools/types/$t.mjs" || { echo "::error::tools/types/$t.mjs 실패"; status=1; }
             echo "::endgroup::"

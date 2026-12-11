@@ -5,11 +5,11 @@ import { pagination as spec } from "../headless/core/pagination.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/pagination.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 const h = React.createElement;
 const describe = createDescribe({ "pagination": classes });
 const H = createComponent(spec, { decorate: describe, displayName: "Pagination" });
-const PaginationRoot = React.forwardRef(function PaginationRoot2({ className, children, ...props }, ref) {
+const PaginationRoot = forwardPart(function PaginationRoot2({ className, children, ...props }, ref) {
   return h(H.Root, { "aria-label": "쪽 넘김", ...props, ref, className: cx("cherrie-pagination", className) }, children);
 });
 PaginationRoot.displayName = "Pagination.Root";

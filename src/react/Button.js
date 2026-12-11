@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Button 자신(button). 모양은 variant·size. 꺼짐은 disabled, 불러오는 중은 aria-busy */
 const ButtonRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { variant?: "primary" | "key" | "secondary" | "text" | "danger" | "ghost", size?: "xs" | "sm" | "lg", block?: boolean, iconOnly?: boolean, pill?: boolean }} props
+ * @param {import("./shared.js").PartProps & { variant?: "primary" | "key" | "secondary" | "text" | "danger" | "ghost" | undefined, size?: "xs" | "sm" | "lg" | undefined, block?: boolean | undefined, iconOnly?: boolean | undefined, pill?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function ButtonRoot({ as, className, children, variant, size, block, iconOnly, pill, ...props }, ref) {
   const tag = as || "button";

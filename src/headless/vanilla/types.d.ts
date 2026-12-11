@@ -37,7 +37,7 @@ export interface Connection {
    */
   sync(idOrEl: string | Element): void;
   /** 시험용: 붙은 기계 */
-  machine(idOrEl: string | Element): Machine | null;
+  machine(idOrEl: string | Element): Machine<unknown, object> | null;
   /** 지켜보기를 멈추고 붙은 부품을 모두 뗀다 */
   stop(): void;
 }

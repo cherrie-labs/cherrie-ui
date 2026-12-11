@@ -25,6 +25,15 @@ import { errorProps, errorChildren, describedBy, invalidAttrs, ERROR_OWNER } fro
  */
 
 /**
+ * 명령형 API
+ * @typedef {{ getValue: () => number | null, setValue: (value: number | string | null) => void, refresh: () => void }} NumberInputApi
+ */
+/**
+ * 사건(cherrie-number-input:<사건>)과 detail
+ * @typedef {{ change: { value: number | null, valid: boolean } }} NumberInputEvents
+ */
+
+/**
  * @template {number | null} D
  * @param {unknown} v
  * @param {D} d
@@ -78,7 +87,7 @@ const CONTROLS = {
   }
 };
 
-/** @type {ComponentSpec} */
+/** @type {import("./contract").ComponentSpec<NumberInputApi, NumberInputEvents>} */
 export const numberInput = {
   name: "number-input",
   parts: {
@@ -157,7 +166,7 @@ export function createNumberInput(init) {
 
   /** @param {Effect[]} fx @param {number | null} value */
   function emit(fx, value) {
-    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value, valid: !outOfRange(value) } });
+    fx.push(/** @satisfies {import("./contract").Emit<NumberInputEvents, "change">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value, valid: !outOfRange(value) } }));
   }
 
   /** 범위 오류를 켜고 끈다. 문장은 입력 칸의 setCustomValidity 에도 건다(FieldValidate 가 제출 때 알아본다) */
@@ -367,9 +376,10 @@ export function createNumberInput(init) {
     children,
     // 처음부터 범위 밖이면 그 문장을 입력 칸의 setCustomValidity 에도 건다(옛 스크립트와 같다)
     onConnect: send => { if (initial.error) send({ type: "sync-validity" }); return () => send({ type: "hold-stop" }); },
-    api: (send, get) => ({
+    /** @param {(e: MachineEvent) => void} send @param {() => NumberState} get */
+    api: (send, get) => /** @satisfies {NumberInputApi} */ ({
       getValue: () => get().value,
-      setValue: v => send({ type: "set-value", value: v }),
+      setValue: (/** @type {number | string | null} */ v) => send({ type: "set-value", value: v }),
       refresh: () => {}
     })
   });

@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Badge 자신(span). 글자 덩어리가 하나뿐이면 Badge.Text 로 감싼다(count 변형은 제외). 말줄임은 이 감싸개가 맡는다 */
 const BadgeRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { tone?: "success" | "warning" | "danger" | "info" | "accent" | "later", variant?: "subtle", count?: boolean, ring?: boolean }} props
+ * @param {import("./shared.js").PartProps & { tone?: "success" | "warning" | "danger" | "info" | "accent" | "later" | undefined, variant?: "subtle" | undefined, count?: boolean | undefined, ring?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function BadgeRoot({ as, className, children, tone, variant, count, ring, ...props }, ref) {
   const tag = as || "span";

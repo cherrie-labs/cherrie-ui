@@ -5,19 +5,19 @@ import { fieldValidate as spec } from "../headless/core/field-validate.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/field-validate.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 const h = React.createElement;
 const describe = createDescribe({ "field-validate": classes });
 const H = createComponent(spec, { decorate: describe, displayName: "FieldValidate" });
-const FieldValidateError = React.forwardRef(function FieldValidateError2({ className, children, ...props }, ref) {
+const FieldValidateError = forwardPart(function FieldValidateError2({ className, children, ...props }, ref) {
   return h(H.Error, { ...props, ref, className: cx("cherrie-field__error", className) }, children);
 });
 FieldValidateError.displayName = "FieldValidate.Error";
-const FieldValidateForm = React.forwardRef(function FieldValidateForm2({ className, children, ...props }, ref) {
+const FieldValidateForm = forwardPart(function FieldValidateForm2({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx(className) }, children);
 });
 FieldValidateForm.displayName = "FieldValidate.Form";
-const FieldValidateControl = React.forwardRef(function FieldValidateControl2({ className, children, ...props }, ref) {
+const FieldValidateControl = forwardPart(function FieldValidateControl2({ className, children, ...props }, ref) {
   return h(H.Control, { ...props, ref, className: cx(className) }, children);
 });
 FieldValidateControl.displayName = "FieldValidate.Control";

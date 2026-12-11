@@ -26,13 +26,25 @@ import { createChannel } from "./channel.js";
 const SHELL = '[data-cherrie~="app-shell"]';
 
 /**
+ * 명령형 API. Sidebar 와 MobileNav 가 같은 기계를 쓴다
+ * @typedef {{
+ *   toggle: (id: string, open?: boolean) => void,
+ *   select: (index: number) => void,
+ * }} SidebarApi
+ */
+/**
+ * 사건(cherrie-<이름>:<사건>)과 detail. MobileNav 도 같은 사건을 자기 이름으로 낸다
+ * @typedef {{ select: { item: Element | null } }} SidebarEvents
+ */
+
+/**
  * @param {string} name
  * @param {string} tag 뿌리 태그
  * @param {boolean} [inShell] 앱 틀 안이면 이름 없이도 틀 단위로 맞춘다(사이드바)
- * @returns {ComponentSpec}
+ * @returns {import("./contract").ComponentSpec<SidebarApi, SidebarEvents>}
  */
 function makeNavSpec(name, tag, inShell) {
-  /** @type {ComponentSpec} */
+  /** @type {import("./contract").ComponentSpec<SidebarApi, SidebarEvents>} */
   const spec = {
     name,
     parts: {
@@ -85,7 +97,7 @@ function createNav(init) {
    * @param {NavState} s @param {string} key @param {Effect[]} fx @returns {NavState} */
   function select(s, key, fx) {
     if (!s.items.some(it => it.key === key)) return s;
-    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:select`, detail: { item: ref("item", key) } });
+    fx.push(/** @satisfies {import("./contract").Emit<SidebarEvents, "select">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:select`, detail: { item: ref("item", key) } }));
     return { ...mark(s, key), picked: { index: s.items.findIndex(it => it.key === key) } };
   }
 
@@ -177,11 +189,12 @@ function createNav(init) {
       if (!channel) return () => {};
       return channel.subscribe((/** @type {unknown} */ index, /** @type {unknown} */ from) => { if (from !== me) send({ type: "synced", index }); });
     },
-    api: send => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {SidebarApi} */ ({
       /** 하위 목록 여닫기: 목록 id, 정한 값(없으면 뒤집기) */
-      toggle: (id, open) => send({ type: "toggle", id, open }),
+      toggle: (/** @type {string} */ id, /** @type {boolean | undefined} */ open) => send({ type: "toggle", id, open }),
       /** 순번(0부터)의 항목을 고른다 */
-      select: index => send({ type: "select", index })
+      select: (/** @type {number} */ index) => send({ type: "select", index })
     })
   });
 }

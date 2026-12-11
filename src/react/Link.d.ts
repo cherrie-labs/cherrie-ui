@@ -2,6 +2,6 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const Link: StaticPart<"a", { tone?: "subtle"; more?: boolean; external?: boolean }> & {
+export declare const Link: StaticPart<"a", { tone?: "subtle" | undefined; more?: boolean | undefined; external?: boolean | undefined }> & {
   ExternalMark: StaticPart<"span", {  }>;
 };

@@ -4,7 +4,7 @@ import type { StaticPart } from "./types.js";
 
 export declare const SectionSummary: StaticPart<"nav", {  }> & {
   List: StaticPart<"ul", {  }>;
-  Item: StaticPart<"a", { tone?: "danger" | "warning" | "info" | "success"; empty?: boolean }>;
+  Item: StaticPart<"a", { tone?: "danger" | "warning" | "info" | "success" | undefined; empty?: boolean | undefined }>;
   Count: StaticPart<"span", {  }>;
   Label: StaticPart<"span", {  }>;
 };

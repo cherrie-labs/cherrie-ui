@@ -3,7 +3,7 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const Card: StaticPart<"article", { interactive?: boolean; density?: "compact"; variant?: "sunken"; product?: boolean }> & {
+export declare const Card: StaticPart<"article", { interactive?: boolean | undefined; density?: "compact" | undefined; variant?: "sunken" | undefined; product?: boolean | undefined }> & {
   Header: StaticPart<"div", {  }>;
   Title: StaticPart<"h3", {  }>;
   Meta: StaticPart<"div", {  }>;

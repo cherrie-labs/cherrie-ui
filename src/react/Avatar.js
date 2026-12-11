@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Avatar 자신(span). 글자 아바타는 aria-label 이 있을 때만 role=img 가 붙는다. 꾸밈이면 aria-hidden="true" 를 단다 */
 const AvatarRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { size?: "sm" | "lg" | "xl", more?: boolean }} props
+ * @param {import("./shared.js").PartProps & { size?: "sm" | "lg" | "xl" | undefined, more?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function AvatarRoot({ as, className, children, size, more, ...props }, ref) {
   const tag = as || "span";
@@ -16,7 +16,7 @@ AvatarRoot.displayName = "Avatar";
 
 /** 부위(span) */
 const AvatarStatus = forwardPart(/**
- * @param {import("./shared.js").PartProps & { status?: "online" | "away" | "busy" }} props
+ * @param {import("./shared.js").PartProps & { status?: "online" | "away" | "busy" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function AvatarStatus({ as, className, children, status, ...props }, ref) {
   const tag = as || "span";

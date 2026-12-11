@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Skeleton 자신(span) */
 const SkeletonRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { shape?: "circle" | "title" | "text" | "block" }} props
+ * @param {import("./shared.js").PartProps & { shape?: "circle" | "title" | "text" | "block" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function SkeletonRoot({ as, className, children, shape, ...props }, ref) {
   const tag = as || "span";

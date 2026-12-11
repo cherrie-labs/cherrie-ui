@@ -458,7 +458,47 @@ export interface MachineInit {
   idBase?: string;
 }
 
-export interface Machine<S = unknown> {
+/** 명령형 API 의 가장 넓은 꼴. 부품마다의 정확한 꼴은 그 부품 모듈의 <부품>Api 다 */
+export type ApiShape = Record<string, (...args: never[]) => unknown>;
+
+/**
+ * 명세의 첫 타입 인자(명령형 API)가 받는 꼴: 메서드를 가진 객체 타입이다(type 이든 interface 든).
+ * 부위 이름("root" | "panel")은 여기에 오지 않는다. 부위는 셋째 타입 인자(부위 표: 부위 이름 → 기본 태그)에 적는다.
+ * 옛 꼴 ComponentSpec<"root" | "panel"> 은 이 이름이 든 오류(does not satisfy the constraint 'ApiObjectNotPartNames')가 난다
+ */
+export type ApiObjectNotPartNames = object & ApiObjectMarker;
+/** ApiObjectNotPartNames 가 오류 문구에 제 이름으로 보이게 하는 빈 표지. 아무 객체 타입이나 여기에 대입된다 */
+export interface ApiObjectMarker {}
+
+/** 타입 인자를 가리지 않고 명세를 받는 자리(바닐라 start 의 목록, 중첩 부품, 연결 층)의 타입. 타입을 적은 명세도 적지 않은 명세도 들어간다 */
+export type AnySpec = ComponentSpec<object, object, Record<string, string>, object, object>;
+
+/** 명령형 API 가 없는 부품의 <부품>Api */
+export type NoApi = Record<never, never>;
+/** 알리는 사건이 없는 부품의 <부품>Events */
+export type NoEvents = Record<never, never>;
+
+/**
+ * 사건 표(사건 이름 → detail)에서 알림 효과 하나의 꼴. 코어가 emit 효과를 만드는 자리에 붙여(@satisfies) 이름과 detail 을 표와 맞춘다.
+ * 이름은 `cherrie-<부품>:<사건>` 이고 표의 열쇠는 <사건> 이다.
+ */
+export type Emit<E, K extends keyof E & string> = {
+  type: "emit"; target: Ref; name: `${string}:${K}`;
+  cancelable?: boolean; then?: MachineEvent; otherwise?: MachineEvent;
+} & ({} extends E[K] ? { detail?: EmitDetail<E[K]> } : { detail: EmitDetail<E[K]> });
+
+/**
+ * 표의 detail 꼴(받는 쪽이 보는 것)을 코어가 적는 꼴로 바꾼다. 연결 층이 최상위 Ref 를 요소로, Ref 배열을 요소 배열로,
+ * text 표시가 있는 Ref 를 그 글자로 바꾸므로(dom/effects.js 의 emit), 코어는 요소 자리에 Ref 를 적는다
+ */
+export type EmitDetail<D> = { [P in keyof D]: EmitValue<D[P]> };
+type EmitValue<V> =
+  [V] extends [Element | null | undefined] ? Ref | Exclude<V, Element>
+  : [V] extends [ReadonlyArray<Element | null>] ? Ref[]
+  : [V] extends [string] ? V | (Ref & { text: true })
+  : V;
+
+export interface Machine<S = unknown, A = ApiShape> {
   getState(): S;
   /** 상태가 바뀌거나 효과가 쌓이면 부른다. 돌려준 함수를 부르면 구독을 끊는다 */
   subscribe(listener: () => void): () => void;
@@ -479,7 +519,7 @@ export interface Machine<S = unknown> {
    */
   takeRequests(): Array<{ name: string; value: unknown }>;
   /** 명령형 API(open, close, setOptions…). 부르면 send 로 바뀐다 */
-  api: Record<string, (...args: never[]) => unknown>;
+  api: A;
   /**
    * 바깥(공유 저장소)을 구독한다. 연결 층은 붙일 때(바닐라 mount, React useEffect) 부르고, 뗄 때 돌려받은 함수를 부른다.
    * 만들기(create)는 바깥을 건드리지 않는다. 그래서 만들고 버린 기계(React StrictMode)는 새지 않는다.
@@ -666,12 +706,14 @@ export interface ControlSpec<S = unknown> {
 }
 
 /**
- * 부품 명세. Part 는 부위 이름의 합집합이다(타입 전용). 코어가 내는 명세(index.d.ts)는 부위 이름을 적어 두고,
- * 직접 만든 명세는 적지 않으면 string 이다
+ * 부품 명세. 타입 인자 다섯은 타입 전용이다(실행 때는 없다). 코어가 내는 명세(index.d.ts)는 다섯을 모두 적어 두고(spec-types.d.ts),
+ * 직접 만든 명세는 적지 않으면 가장 넓은 꼴이다.
+ *   A: 명령형 API(<부품>Api). E: 사건 표(사건 이름 → detail). P: 부위 표(부위 이름 → 기본 태그).
+ *   O: 옵션 표(옵션 이름 → prop 타입). C: 제어 값 표(제어 값 이름 → 알리는 값의 타입)
  */
-export interface ComponentSpec<Part extends string = string> {
+export interface ComponentSpec<A extends ApiObjectNotPartNames = ApiShape, E extends object = Record<string, unknown>, P extends Record<string, string> = Record<string, string>, O extends object = Record<string, unknown>, C extends object = Record<string, unknown>> {
   name: string;
-  parts: Record<string, PartSpec>;
+  parts: Record<keyof P & string, PartSpec>;
   options?: Record<string, ReadSpec>;
   /** 제어할 수 있는 값. 이름이 open 이면 React 는 open·defaultOpen·onOpenChange prop 을 받는다 */
   controls?: Record<string, ControlSpec>;
@@ -680,16 +722,21 @@ export interface ComponentSpec<Part extends string = string> {
    * 요소를 직접 그리는 연결 층(React·Vue)은 VNode 내용을 그린 부위 요소 안에서 이 목록의 부품만 바닐라와 같은 규칙으로 붙인다
    * (생기면 붙이고, 다시 그려도 유지하고, 사라지면 뗀다). 바닐라는 문서 전체를 지켜보므로 이 칸을 읽지 않는다. 계약 변경(7단계 묶음 A Toolbar React)
    */
-  nested?: ComponentSpec[];
+  nested?: AnySpec[];
   /**
    * 다른 부품이 효과 request 로 이 부품의 뿌리에 보내면 받는 사건 이름(MultiSelect 의 clear). 여기 없는 사건은 버린다.
    * 연결 층은 뿌리 요소에서 "cherrie:request" 사건(detail 이 MachineEvent)을 듣는다. 계약 변경(0.2 7단계 FilterBar 반대 검토)
    */
   requests?: string[];
-  create(init: MachineInit): Machine;
+  create(init: MachineInit): Machine<unknown, A>;
   /**
-   * 타입 전용 표지: 부위 이름(Part)을 싣는다. 실행 때는 없고 아무도 읽거나 쓰지 않는다.
-   * React 연결 층의 createComponent 가 이 이름으로 부위 컴포넌트(Root, Panel …)의 타입을 만든다
+   * 타입 전용 표지: 사건 표·부위 표·옵션 표·제어 값 표를 싣는다. 실행 때는 없고 아무도 읽거나 쓰지 않는다.
+   * React 연결 층의 createComponent 가 이 타입으로 on<사건> prop, 부위 컴포넌트(Root, Panel …), 옵션·제어 값 prop 의 타입을 만든다
    */
-  __parts?(name: Part): void;
+  __types?(events: E, parts: P, options: O, controls: C): void;
 }
+
+/** 명세의 명령형 API 타입 */
+export type SpecApi<S> = S extends { create(init: MachineInit): Machine<unknown, infer A> } ? A : never;
+/** 명세의 사건 표(사건 이름 → detail) */
+export type SpecEvents<S> = S extends { __types?(events: infer E, parts: never, options: never, controls: never): void } ? E : never;

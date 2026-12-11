@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** EmptyState 자신(section). 불러오기 실패는 tone="danger" + role="alert" */
 const EmptyStateRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { tone?: "danger", density?: "compact" }} props
+ * @param {import("./shared.js").PartProps & { tone?: "danger" | undefined, density?: "compact" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function EmptyStateRoot({ as, className, children, tone, density, ...props }, ref) {
   const tag = as || "section";
@@ -16,7 +16,7 @@ EmptyStateRoot.displayName = "EmptyState";
 
 /** 부위(div) */
 const EmptyStateMark = forwardPart(/**
- * @param {import("./shared.js").PartProps & { art?: boolean, wiggle?: boolean }} props
+ * @param {import("./shared.js").PartProps & { art?: boolean | undefined, wiggle?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function EmptyStateMark({ as, className, children, art, wiggle, ...props }, ref) {
   const tag = as || "div";

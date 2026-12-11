@@ -8,11 +8,17 @@ import { iconInner, iconWeight } from "../design/icons.js";
  */
 
 /**
- * 코어 없는 부품의 부위를 만드는 React.forwardRef. 같은 함수이고 타입만 좁혔다: 그리기 함수가 요소(또는 null)를 돌려주면 만든 컴포넌트도 그것을 돌려준다.
- * React 의 forwardRef 타입은 돌려주는 값을 ReactNode 로 넓혀서 공개 선언(StaticPart)과 견줄 수 없다
- * @type {<P>(render: (props: P, ref: React.ForwardedRef<unknown>) => React.ReactElement | null) => ((props: P & React.RefAttributes<unknown>) => React.ReactElement | null) & { displayName?: string }}
+ * 코어 없는 부품의 부위를 만든다. React.forwardRef 가 돌려준 값 그대로이고, 타입에 「그리기 함수가 요소(또는 null)를 돌려주면 만든 컴포넌트도 그것을 돌려준다」만 더한다.
+ * React 의 forwardRef 타입은 돌려주는 값을 ReactNode 로 넓혀서 공개 선언(StaticPart)의 as 호출 꼴과 견줄 수 없다
+ * @template P
+ * @param {(props: P, ref: React.ForwardedRef<unknown>) => React.ReactElement | null} render
+ * @returns {React.ForwardRefExoticComponent<React.PropsWithoutRef<P> & React.RefAttributes<unknown>> & ((props: P & React.RefAttributes<unknown>) => React.ReactElement | null)}
  */
-export const forwardPart = /** @type {never} */ (React.forwardRef);
+export function forwardPart(render) {
+  // 그리기 함수는 ref 가 없는 prop 을 받는다(P 에 ref 가 없으므로 PropsWithoutRef<P> 는 P 와 같다. 제네릭이라 검사기는 그것을 풀지 못한다)
+  const part = React.forwardRef(/** @type {(props: React.PropsWithoutRef<P>, ref: React.ForwardedRef<unknown>) => React.ReactElement | null} */ (render));
+  return /** @type {typeof part & ((props: P & React.RefAttributes<unknown>) => React.ReactElement | null)} */ (part);
+}
 
 /**
  * 클래스 이름 잇기(빈 값과 겹친 이름은 뺀다. 두 부품의 부위를 as 로 한 요소에 겹치면 같은 클래스가 두 번 온다)

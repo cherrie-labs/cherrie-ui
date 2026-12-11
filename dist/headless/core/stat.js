@@ -1,7 +1,7 @@
 /* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/stat.js. 다시 만들기: node scripts/build_packages.mjs */
 import { createMachine, bundle, VISUALLY_HIDDEN } from "./machine.js";
 import { createFormat } from "./format.js";
-export const stat = { name: "stat", parts: { root: { find: [{ self: true }], tag: "span" } }, options: { text: { text: true }, format: { ancestor: "[data-format]", attr: "data-format", default: "exact" }, decimals: { attr: "data-decimals" }, locale: { ancestor: "[lang]", attr: "lang", default: "ko" } }, create: (init) => createStat(init) };
+export const stat = { name: "stat", parts: { root: { find: [{ self: true }], tag: "span" } }, options: { text: { text: true }, format: { ancestor: "[data-format]", attr: "data-format", default: "exact", propType: '"exact" | "compact"' }, decimals: { attr: "data-decimals" }, locale: { ancestor: "[lang]", attr: "lang", default: "ko" } }, create: (init) => createStat(init) };
 function parse(text) {
   const n = Number(String(text).replace(/,/g, ""));
   return text !== "" && Number.isFinite(n) ? n : null;

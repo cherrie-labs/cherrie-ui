@@ -3,7 +3,7 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const Kbd: StaticPart<"kbd", { size?: "sm" | "lg" }> & {
+export declare const Kbd: StaticPart<"kbd", { size?: "sm" | "lg" | undefined }> & {
   Combo: StaticPart<"span", {  }>;
   Separator: StaticPart<"span", {  }>;
 };

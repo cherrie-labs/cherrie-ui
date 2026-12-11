@@ -3,7 +3,7 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const Section: StaticPart<"section", { divided?: boolean }> & {
+export declare const Section: StaticPart<"section", { divided?: boolean | undefined }> & {
   Header: StaticPart<"div", {  }>;
   Heading: StaticPart<"div", {  }>;
   Eyebrow: StaticPart<"p", {  }>;

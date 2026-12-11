@@ -24,7 +24,16 @@ const SHOW_MS = 1500;
 const OK_TEXT = "복사했습니다.";
 const FAIL_TEXT = "복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요.";
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ copy: () => void }} CopyButtonApi
+ */
+/**
+ * 사건(cherrie-<이름>:<사건>)과 detail
+ * @typedef {{ done: { text: string, ok: boolean } }} CopyButtonEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<CopyButtonApi, CopyButtonEvents>} */
 export const copyButton = {
   name: "copy",
   parts: {
@@ -83,14 +92,14 @@ export function createCopyButton(init) {
    * @param {CopyState} s
    * @param {Effect[]} fx
    * @param {boolean} ok
-   * @param {unknown} text
+   * @param {string} text
    * @returns {CopyState}
    */
   function flash(s, fx, ok, text) {
     fx.push({ type: "hide-popover", target: ref("bubble") });
     fx.push({ type: "show-popover", target: ref("bubble") });
     fx.push({ type: "announce", target: ref("live"), text: ok ? OK_TEXT : FAIL_TEXT });
-    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:done`, detail: { text, ok } });
+    fx.push(/** @satisfies {import("./contract").Emit<CopyButtonEvents, "done">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:done`, detail: { text, ok } }));
     fx.push({ type: "timer", id: "flash", ms: ok ? SHOW_MS : SHOW_MS * 2, then: { type: "flash-end" } });
     return { ...s, copied: ok, flash: ok ? "ok" : "fail", bubbleText: ok ? "복사했습니다" : "선택했습니다" };
   }
@@ -123,10 +132,10 @@ export function createCopyButton(init) {
         return copyText(text === s.targetText ? s : { ...s, targetText: text }, text, fx);
       }
       case "copied":
-        return flash(s, fx, true, e.text);
+        return flash(s, fx, true, /** @type {string} */ (e.text));
       case "failed":
         fx.push({ type: "select-text", target: ref("target") });
-        return flash(s, fx, false, e.text);
+        return flash(s, fx, false, /** @type {string} */ (e.text));
       case "flash-end":
         fx.push({ type: "hide-popover", target: ref("bubble") });
         return { ...s, copied: false, flash: "" };
@@ -195,7 +204,8 @@ export function createCopyButton(init) {
     transition,
     props,
     children,
-    api: send => ({
+    /** @param {(e: MachineEvent) => void} send */
+    api: send => /** @satisfies {CopyButtonApi} */ ({
       copy: () => send({ type: "click" })
     })
   });

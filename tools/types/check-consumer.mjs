@@ -10,7 +10,8 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { BUILD, HERE, STRICT_FLAGS, pack, unpackInto } from "./lib.mjs";
+import { BUILD, HERE, PKG, STRICT_FLAGS, pack, unpackInto } from "./lib.mjs";
+import { negativeSource } from "./consumer-neg.mjs";
 
 const TS = [
   { name: "ts5.0", pkg: "typescript-5.0", sideEffectFlag: false },
@@ -27,14 +28,16 @@ const REACT = [
   { name: "react18", types: "@types/react-18" },
   { name: "react19", types: "@types/react" }
 ];
-const SOURCES = ["headless.ts", "react.tsx", "docs.tsx", "side.ts"];
+const SOURCES = ["headless.ts", "react.tsx", "docs.tsx", "precise.tsx", "side.ts"];
 /** 꾸러미가 내보내는 부품 전부를 가져오는 소스(시험 자리에서 만든다). 부품 문서마다 있는 import { <부품> } from "cherrie/react" 를 한 번에 본다 */
 const ALL = "all.ts";
+/** 부품마다 틀리게 쓴 사례(없는 prop, 오타 사건, 틀린 detail, 틀린 메서드 인자, 없는 부위). 시험 자리에서 만든다(consumer-neg.mjs) */
+const NEG = "neg.tsx";
 
 const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : null;
 const gaps = JSON.parse(fs.readFileSync(path.join(HERE, "consumer-gaps.json"), "utf8")).gaps;
 
-function setup() {
+async function setup() {
   const dir = path.join(BUILD, "consumer");
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
@@ -49,6 +52,9 @@ function setup() {
   fs.writeFileSync(path.join(dir, ALL), `import { ${names.join(", ")} } from "cherrie/react";\nimport type { ApiOf } from "cherrie/react";\n`
     + `export const all = { ${names.join(", ")} };\n`
     + names.map((n) => `export type ${n}Api = ApiOf<typeof ${n}>;`).join("\n") + "\n");
+  const neg = await negativeSource(path.join(dir, "node_modules", PKG.name));
+  fs.writeFileSync(path.join(dir, NEG), neg.text);
+  console.log(`음성 사례: 부품 ${neg.counts.components}개, 사건 ${neg.counts.events}개, 명령형 API 메서드 ${neg.counts.methods}개, @ts-expect-error ${neg.counts.cases}개, 원천과 정확히 같은지 보는 단언 ${neg.counts.exact}개`);
   return dir;
 }
 
@@ -80,7 +86,7 @@ async function pool(tasks, size) {
   return results;
 }
 
-const dir = setup();
+const dir = await setup();
 const cases = [];
 for (const t of TS) {
   for (const r of RESOLUTION) {
@@ -93,7 +99,7 @@ for (const t of TS) {
         ...(t.sideEffectFlag ? { noUncheckedSideEffectImports: true } : {}),
         paths: { react: [reactDir], "react/*": [`${reactDir}/*`] }
       };
-      const cfg = tsconfig(dir, name, options, [...SOURCES, ALL]);
+      const cfg = tsconfig(dir, name, options, [...SOURCES, ALL, NEG]);
       cases.push({ name, run: () => run(path.join(HERE, "node_modules", t.pkg, "bin", "tsc"), ["-p", cfg, "--pretty", "false"], dir) });
     }
   }

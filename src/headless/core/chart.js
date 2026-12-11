@@ -12,7 +12,16 @@ import { createMachine, bundle, flag, ariaBool } from "./machine.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ point: (i: number) => void, clear: () => void }} ChartApi
+ */
+/**
+ * 사건(cherrie-<이름>:<사건>)과 detail
+ * @typedef {{ series: { hidden: string[] }, active: { index: number, key: boolean } }} ChartEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<ChartApi, ChartEvents>} */
 export const chart = {
   name: "chart",
   parts: {
@@ -46,7 +55,7 @@ function createChart(init) {
   /** @param {ChartState} s @param {number} index @param {boolean} key @param {import("./contract").Effect[]} fx @returns {ChartState} */
   function move(s, index, key, fx) {
     if (index === s.active && !key) return s;
-    fx.push({ type: "emit", target: root, name: "cherrie-chart:active", detail: { index, key } });
+    fx.push(/** @satisfies {import("./contract").Emit<ChartEvents, "active">} */ ({ type: "emit", target: root, name: "cherrie-chart:active", detail: { index, key } }));
     return { ...s, active: index };
   }
 
@@ -65,7 +74,7 @@ function createChart(init) {
           Object.assign(h, s.hidden, { [e.series]: !s.hidden[e.series] });
         }
         const off = s.legend.filter(/** @param {ChartLegend} it */ it => h[it.series]).map(/** @param {ChartLegend} it */ it => it.series);
-        fx.push({ type: "emit", target: root, name: "cherrie-chart:series", detail: { hidden: off } });
+        fx.push(/** @satisfies {import("./contract").Emit<ChartEvents, "series">} */ ({ type: "emit", target: root, name: "cherrie-chart:series", detail: { hidden: off } }));
         // 다시 그리면 점 위치가 바뀌므로 훑던 점은 푼다(그리기는 series 를 받으면 강조를 지운다)
         return { ...s, hidden: h, active: -1 };
       }
@@ -126,10 +135,10 @@ function createChart(init) {
     initial,
     transition,
     props,
-    api: send => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {ChartApi} */ ({
       /** 가리킨 점(그리기가 셈한 번호) */
-      /** @param {unknown} i */
-      point: i => send({ type: "point", index: Number(i) }),
+      point: (/** @type {number} */ i) => send({ type: "point", index: Number(i) }),
       clear: () => send({ type: "clear" })
     })
   });

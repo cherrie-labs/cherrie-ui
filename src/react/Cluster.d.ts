@@ -2,4 +2,4 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const Cluster: StaticPart<"div", { gap?: "2" | 2 | "4" | 4 | "8" | 8 | "12" | 12 | "16" | 16 | "24" | 24 | "32" | 32 | "tight" | "item" | "group" | "block" | "section"; justify?: "start" | "center" | "end" | "between"; align?: "top" | "bottom" | "baseline"; nowrap?: boolean }>;
+export declare const Cluster: StaticPart<"div", { gap?: "2" | 2 | "4" | 4 | "8" | 8 | "12" | 12 | "16" | 16 | "24" | 24 | "32" | 32 | "tight" | "item" | "group" | "block" | "section" | undefined; justify?: "start" | "center" | "end" | "between" | undefined; align?: "top" | "bottom" | "baseline" | undefined; nowrap?: boolean | undefined }>;

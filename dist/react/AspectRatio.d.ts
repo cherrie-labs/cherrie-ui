@@ -3,6 +3,6 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const AspectRatio: StaticPart<"div", { ratio?: "1:1" | "4:3" | "16:9" | "21:9" }> & {
+export declare const AspectRatio: StaticPart<"div", { ratio?: "1:1" | "4:3" | "16:9" | "21:9" | undefined }> & {
   Placeholder: StaticPart<"span", {  }>;
 };

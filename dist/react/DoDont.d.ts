@@ -4,7 +4,7 @@ import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
 export declare const DoDont: StaticPart<"div", {  }> & {
-  Item: StaticPart<"figure", { verdict?: "do" | "dont" }>;
+  Item: StaticPart<"figure", { verdict?: "do" | "dont" | undefined }>;
   Example: StaticPart<"div", {  }>;
   Body: StaticPart<"figcaption", {  }>;
   Verdict: StaticPart<"p", {  }>;

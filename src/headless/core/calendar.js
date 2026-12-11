@@ -624,12 +624,38 @@ export function calKeydown(c, send) {
 /** @param {Cal} c */
 const calValue = c => (isRange(c) ? (c.start || c.end ? `${c.start}/${c.end}` : "") : c.value);
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API. 날짜는 ISO 글자(YYYY-MM-DD)
+ * @typedef {{
+ *   getValue: () => string,
+ *   getRange: () => { start: string, end: string },
+ *   setValue: (iso?: string | null) => void,
+ *   setRange: (start?: string | null, end?: string | null) => void,
+ *   setMarks: (map?: Record<string, number | boolean | { count?: number }> | null, opts?: { label?: string }) => void,
+ *   mark: (map?: Record<string, number | boolean | { count?: number }> | null, opts?: { label?: string }) => void,
+ *   setView: (year: number, month: number) => void,
+ *   setOptions: (patch?: {
+ *     mode?: "single" | "range", weekStart?: number, months?: number, min?: string, max?: string,
+ *     isDisabled?: ((d: Date, iso: string) => boolean) | null, weekends?: boolean, disableWeekends?: boolean,
+ *     marks?: Record<string, number | boolean | { count?: number }>, markLabel?: string,
+ *     name?: string, nameStart?: string, nameEnd?: string, month?: string, today?: string,
+ *     value?: string, start?: string, end?: string,
+ *   }) => void,
+ *   reset: () => void,
+ *   focus: () => void,
+ * }} CalendarApi
+ */
+/**
+ * 사건(cherrie-calendar:<사건>)과 detail. 단일은 value, 기간은 start·end·complete 가 온다
+ * @typedef {{ change: { value?: string, start?: string, end?: string, complete?: boolean } }} CalendarEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<CalendarApi, CalendarEvents>} */
 export const calendar = {
   name: "calendar",
   parts: { root: { find: [{ self: true }], tag: "div" } },
   options: {
-    mode: { attr: "data-mode" },
+    mode: { attr: "data-mode", propType: '"single" | "range"' },
     weekStart: { attr: "data-week-start" },
     months: { attr: "data-months" },
     min: { attr: "data-min" }, max: { attr: "data-max" },
@@ -678,7 +704,7 @@ function createCalendar(init) {
   /** @param {CalState} s @param {Effect[]} fx */
   function emit(s, fx) {
     const detail = calDetail(s.cal);
-    fx.push({ type: "emit", target: ref(P), name: `cherrie-${init.name}:change`, detail });
+    fx.push(/** @satisfies {import("./contract").Emit<CalendarEvents, "change">} */ ({ type: "emit", target: ref(P), name: `cherrie-${init.name}:change`, detail }));
   }
 
   /** @param {CalState} s @param {MachineEvent} e @param {Effect[]} fx */
@@ -769,15 +795,16 @@ function createCalendar(init) {
     transition,
     props,
     children,
-    api: (send, get) => ({
+    /** @param {(e: MachineEvent) => void} send @param {() => CalState} get */
+    api: (send, get) => /** @satisfies {CalendarApi} */ ({
       getValue: () => get().cal.value,
       getRange: () => ({ start: get().cal.start, end: get().cal.end }),
-      setValue: iso => send({ type: "set-single", value: iso || "" }),
-      setRange: (a, b) => send({ type: "set-range", start: a || "", end: b || "" }),
-      setMarks: (map, /** @type {{ label?: string } | undefined} */ opts) => send({ type: "patch", patch: { marks: map || {}, ...(opts && opts.label !== undefined ? { markLabel: opts.label || "" } : {}) } }),
-      mark: (map, /** @type {{ label?: string } | undefined} */ opts) => send({ type: "patch", patch: { marks: map || {}, ...(opts && opts.label !== undefined ? { markLabel: opts.label || "" } : {}) } }),
-      setView: (y, m) => send({ type: "view", y, m }),
-      setOptions: patch => send({ type: "patch", patch: patch || {} }),
+      setValue: (/** @type {string | null | undefined} */ iso) => send({ type: "set-single", value: iso || "" }),
+      setRange: (/** @type {string | null | undefined} */ a, /** @type {string | null | undefined} */ b) => send({ type: "set-range", start: a || "", end: b || "" }),
+      setMarks: (/** @type {Record<string, number | boolean | { count?: number; }> | null | undefined} */ map, /** @type {{ label?: string } | undefined} */ opts) => send({ type: "patch", patch: { marks: map || {}, ...(opts && opts.label !== undefined ? { markLabel: opts.label || "" } : {}) } }),
+      mark: (/** @type {Record<string, number | boolean | { count?: number; }> | null | undefined} */ map, /** @type {{ label?: string } | undefined} */ opts) => send({ type: "patch", patch: { marks: map || {}, ...(opts && opts.label !== undefined ? { markLabel: opts.label || "" } : {}) } }),
+      setView: (/** @type {number} */ y, /** @type {number} */ m) => send({ type: "view", y, m }),
+      setOptions: (/** @type {{ mode?: "single" | "range"; weekStart?: number; months?: number; min?: string; max?: string; isDisabled?: ((d: Date, iso: string) => boolean) | null; weekends?: boolean; disableWeekends?: boolean; marks?: Record<string, number | boolean | { count?: number; }>; markLabel?: string; name?: string; nameStart?: string; nameEnd?: string; month?: string; today?: string; value?: string; start?: string; end?: string; } | undefined} */ patch) => send({ type: "patch", patch: patch || {} }),
       reset: () => send({ type: "reset" }),
       focus: () => send({ type: "focus" })
     })

@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Blockquote 자신(figure) */
 const BlockquoteRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { pull?: boolean }} props
+ * @param {import("./shared.js").PartProps & { pull?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function BlockquoteRoot({ as, className, children, pull, ...props }, ref) {
   const tag = as || "figure";

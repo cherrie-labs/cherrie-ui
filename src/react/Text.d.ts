@@ -2,6 +2,6 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const Text: StaticPart<"p", { size?: "sm" | "lg" | "caption"; tone?: "muted" | "subtle" | "danger" | "success"; weight?: "medium" | "strong"; meta?: boolean; truncate?: boolean; tabular?: boolean; prose?: boolean; clamp?: "2" | 2 | "3" | 3 }> & {
-  Style: StaticPart<"span", { tone?: "muted" | "subtle" | "danger" | "success"; weight?: "medium" | "strong"; meta?: boolean; tabular?: boolean }>;
+export declare const Text: StaticPart<"p", { size?: "sm" | "lg" | "caption" | undefined; tone?: "muted" | "subtle" | "danger" | "success" | undefined; weight?: "medium" | "strong" | undefined; meta?: boolean | undefined; truncate?: boolean | undefined; tabular?: boolean | undefined; prose?: boolean | undefined; clamp?: "2" | 2 | "3" | 3 | undefined }> & {
+  Style: StaticPart<"span", { tone?: "muted" | "subtle" | "danger" | "success" | undefined; weight?: "medium" | "strong" | undefined; meta?: boolean | undefined; tabular?: boolean | undefined }>;
 };

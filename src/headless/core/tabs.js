@@ -26,7 +26,16 @@ import { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
  * }} TabsState
  */
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ select: (target: string | number) => void }} TabsApi
+ */
+/**
+ * 사건(cherrie-tabs:<사건>)과 detail
+ * @typedef {{ change: { tab: Element | null } }} TabsEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<TabsApi, TabsEvents>} */
 export const tabs = {
   name: "tabs",
   parts: {
@@ -47,7 +56,7 @@ export const tabs = {
   },
   options: {
     // 분할 단추: 표시줄이 탭 끝에서 끝까지다. 클래스(cherrie-tabs--segmented)는 읽지 않는다
-    variant: { attr: "data-variant", default: "line" }
+    variant: { attr: "data-variant", default: "line", propType: '"line" | "segmented"' }
   },
   controls: {
     value: {
@@ -118,7 +127,7 @@ export function createTabs(init) {
     const next = { ...s, selected: key, tabs: s.tabs.map(x => (x.selected === (x.key === key) ? x : { ...x, selected: x.key === key })) };
     measureBar(next, fx, true);
     if (focus) fx.push({ type: "focus", target: ref("tab", key) });
-    if (!silent) fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { tab: ref("tab", key) } });
+    if (!silent) fx.push(/** @satisfies {import("./contract").Emit<TabsEvents, "change">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { tab: ref("tab", key) } }));
     return next;
   }
 
@@ -253,9 +262,10 @@ export function createTabs(init) {
     props,
     controls: tabs.controls,
     onConnect: send => { send({ type: "mount" }); return () => {}; },
-    api: send => ({
+    /** @param {(e: MachineEvent) => void} send */
+    api: send => /** @satisfies {TabsApi} */ ({
       /** 탭 고르기: id(글자) 또는 순번(수) */
-      select: v => send(typeof v === "number" ? { type: "select-index", index: v } : { type: "select-id", id: v })
+      select: (/** @type {string | number} */ v) => send(typeof v === "number" ? { type: "select-index", index: v } : { type: "select-id", id: v })
     })
   });
 }

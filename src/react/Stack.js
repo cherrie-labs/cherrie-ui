@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Stack 자신(div) */
 const StackRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { gap?: "2" | 2 | "4" | 4 | "8" | 8 | "12" | 12 | "16" | 16 | "24" | 24 | "32" | 32 | "tight" | "item" | "group" | "block" | "section", align?: "start" | "center" | "end" | "stretch" }} props
+ * @param {import("./shared.js").PartProps & { gap?: "2" | 2 | "4" | 4 | "8" | 8 | "12" | 12 | "16" | 16 | "24" | 24 | "32" | 32 | "tight" | "item" | "group" | "block" | "section" | undefined, align?: "start" | "center" | "end" | "stretch" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function StackRoot({ as, className, children, gap, align, ...props }, ref) {
   const tag = as || "div";

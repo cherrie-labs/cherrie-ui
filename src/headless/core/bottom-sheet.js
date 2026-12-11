@@ -61,14 +61,26 @@ const CONTROLS = {
   }
 };
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API. Dialog 의 open·close 에 높이 단계(snap)와 열림 여부가 더해진다
+ * @typedef {import("./dialog.js").DialogApi & {
+ *   snap: (name?: string) => "half" | "full",
+ *   isOpen: () => boolean,
+ * }} BottomSheetApi
+ */
+/**
+ * 사건(cherrie-bottom-sheet:<사건>)과 detail. open·close 는 Dialog 가 이 이름으로 낸다
+ * @typedef {import("./dialog.js").DialogEvents & { snap: { snap: "half" | "full" } }} BottomSheetEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<BottomSheetApi, BottomSheetEvents>} */
 export const bottomSheet = {
   name: "bottom-sheet",
   parts: PARTS,
   options: {
     alert: { any: [{ attr: "role", equals: "alertdialog" }, { part: "panel", attr: "role", equals: "alertdialog" }] },
     open: { attr: "open", present: true },
-    snap: { attr: "data-snap", default: "half" },
+    snap: { attr: "data-snap", default: "half", propType: '"half" | "full"' },
     dismissible: { attr: "data-dismissible", default: "true" },
     grabberLabel: { part: "grabber", attr: "aria-label" }
   },
@@ -127,7 +139,7 @@ export function createBottomSheet(init) {
   /** @param {SheetState} s @param {unknown} name @param {Effect[]} fx @returns {SheetState} */
   function setSnap(s, name, fx) {
     const snap = name === "full" ? "full" : "half";
-    fx.push({ type: "emit", target: ref("root"), name: "cherrie-bottom-sheet:snap", detail: { snap } });
+    fx.push(/** @satisfies {import("./contract").Emit<BottomSheetEvents, "snap">} */ ({ type: "emit", target: ref("root"), name: "cherrie-bottom-sheet:snap", detail: { snap } }));
     return { ...s, snap };
   }
 
@@ -299,7 +311,8 @@ export function createBottomSheet(init) {
         strategies: [{ match: "autofocus", within: panel }, { match: "tabbable", within: body }],
         fallback: panel, preventScroll: true
       }),
-      api: (send, get) => ({
+      /** @param {Send} send @param {() => SheetState} get */
+      api: (send, get) => /** @satisfies {Omit<BottomSheetApi, "open" | "close">} */ ({
         /** @param {string} [n] */
         snap: n => { if (n) send({ type: "snap", snap: n }); return get().snap; },
         isOpen: () => get().status === "open"

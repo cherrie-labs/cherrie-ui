@@ -262,14 +262,19 @@ function propSource(props) {
 /**
  * 부품 명세 하나로 React 컴포넌트를 만든다.
  * 돌려준 것은 공급자 컴포넌트이고, 부위마다 부위 이름을 낙타 대문자로 바꾼 부위 컴포넌트를 속성으로 단다(root → Root, sourceOption → SourceOption).
- * @template {string} [Part=string] 명세의 부위 이름(타입 전용)
- * @param {import("../core/contract").ComponentSpec<Part>} spec
+ * 타입 인자 다섯은 명세가 싣는 타입 전용 정보다(명령형 API, 사건 표, 부위 표, 옵션 표, 제어 값 표). 코어가 내는 명세는 모두 적혀 있다
+ * @template {import("../core/contract").ApiObjectNotPartNames} [A=import("../core/contract").ApiShape]
+ * @template {object} [E=Record<string, unknown>]
+ * @template {Record<string, string>} [PT=Record<string, string>]
+ * @template {object} [O=Record<string, unknown>]
+ * @template {object} [C=Record<string, unknown>]
+ * @param {import("../core/contract").ComponentSpec<A, E, PT, O, C>} spec
  * @param {import("./types.js").CreateOptions} [opts]
  *   decorateElement: 중첩 부품(명세의 nested)이 만들어 넣는 요소에 디자인을 적는 바닐라 꼴 갈고리(디자인 묶음의 createDecorator())
- * @returns {import("./types.js").HeadlessComponent<Part>}
+ * @returns {import("./types.js").HeadlessComponent<A, E, PT, O, C>}
  */
 export function createComponent(spec, opts = {}) {
-  const Ctx = React.createContext(/** @type {any} */ (null));
+  const Ctx = React.createContext(/** @type {{ inst: Inst, state: unknown, machine: Inst["machine"], rev: number } | null} */ (null));
   const display = opts.displayName || pascal(spec.name);
   // 모음 부위 → 그 항목마다 만들어 넣는 부위들(generate.each). 계약 변경(0.2 7단계 input)
   /** @type {Record<string, string[]>} */
@@ -294,9 +299,8 @@ export function createComponent(spec, opts = {}) {
     const rawId = React.useId();
     const { shared, idPrefix } = React.useContext(SharedCtx);
     const idBase = `cherrie-${idPrefix ? `${idPrefix}-` : ""}${rawId.replace(/[^A-Za-z0-9_-]/g, "")}`;
-    const ref = React.useRef(/** @type {any} */ (null));
-    if (!ref.current) ref.current = createInstance(spec, { idBase, props, decorate: opts.decorate, shared });
-    const inst = ref.current;
+    const ref = React.useRef(/** @type {Inst | null} */ (null));
+    const inst = ref.current || (ref.current = createInstance(spec, { idBase, props, decorate: opts.decorate, shared }));
     inst.props = props;
     const [rev, force] = React.useReducer(x => x + 1, 0);
     inst.relink = force;
@@ -359,7 +363,7 @@ export function createComponent(spec, opts = {}) {
     }, []);
     useIso(() => { inst.markDirty(); });
     // 계약 변경(0.2 7단계 DataTable): indeterminate 는 속성이 없는 살아 있는 값이라 그린 뒤 요소에 적는다
-    const liveEl = React.useRef(/** @type {any} */ (null));
+    const liveEl = React.useRef(/** @type {(Element & { indeterminate?: boolean }) | null} */ (null));
     const indeterminate = React.useRef(/** @type {boolean | undefined} */ (undefined));
     useIso(() => {
       const el = liveEl.current;
@@ -467,13 +471,12 @@ export function createComponent(spec, opts = {}) {
     return extra.length ? h(React.Fragment, null, el, ...extra) : el;
   }
 
-  /** @type {any} */
-  const Comp = Provider;
-  Object.keys(spec.parts).forEach(name => {
-    const P = React.forwardRef((props, ref) => usePart([name], props, ref));
+  /** 부위 컴포넌트: 부위 이름의 낙타 대문자 → forwardRef 컴포넌트 */
+  const partComponents = Object.fromEntries(Object.keys(spec.parts).map(name => {
+    const P = React.forwardRef((/** @type {Record<string, unknown>} */ props, ref) => usePart([name], props, ref));
     P.displayName = `${display}.${pascal(name)}`;
-    Comp[pascal(name)] = P;
-  });
+    return [pascal(name), P];
+  }));
   /** 부위 이름을 직접 주는 부위 컴포넌트. part 에 여럿을 주면 한 요소가 그 부위를 모두 맡는다 */
   const Part = React.forwardRef((/** @type {Record<string, unknown>} */ props, ref) => {
     const { part, ...rest } = props;
@@ -481,7 +484,6 @@ export function createComponent(spec, opts = {}) {
     return usePart(/** @type {string[]} */ (Array.isArray(part) ? part : [part]), rest, ref);
   });
   Part.displayName = `${display}.Part`;
-  Comp.Part = Part;
 
   /** 만들어 넣는 부위의 자리 후보가 위에 있음을 아래 후보에게 알린다(부위 → 위 후보의 가장 앞선 순위) */
   const ScopeCtx = React.createContext(/** @type {Record<string, number>} */ ({}));
@@ -500,7 +502,6 @@ export function createComponent(spec, opts = {}) {
     }, [up, key]);
     return h(ScopeCtx.Provider, { value }, children);
   }
-  Comp.Scope = Scope;
   /**
    * 생성 부품용: 만들어 넣는 부위(숨은 칸, 돌아가기 단추)의 자리 후보 하나. 코어 generate 의 자리(near·up)와 fallback 을 차례로 순위로 받는다.
    * 순위가 가장 앞선 후보 하나만 그린다. 위에 앞선 후보가 있으면 처음 그리기(서버 포함)부터 그리지 않고,
@@ -520,12 +521,11 @@ export function createComponent(spec, opts = {}) {
     if (best !== undefined && best < rank) return null;
     return h(render);
   }
-  Comp.Slot = Slot;
   /** 명령형 API(open, close, setOptions…) */
-  Comp.useApi = () => {
+  const useApi = () => {
     const ctx = React.useContext(Ctx);
     return ctx ? ctx.machine.api : null;
   };
-  Comp.spec = spec;
-  return Comp;
+  // 붙는 순서: 부위 컴포넌트, Part, Scope, Slot, useApi, spec. 타입은 명세의 타입 인자에서 나온다(types.d.ts 의 HeadlessComponent)
+  return /** @type {import("./types.js").HeadlessComponent<A, E, PT, O, C>} */ (Object.assign(Provider, partComponents, { Part, Scope, Slot, useApi, spec }));
 }

@@ -128,7 +128,23 @@ const CONTROLS = {
   }
 };
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API. add 는 실제로 더한 개수를 돌려준다(바깥이 값을 쥐면 요청만 하므로 0)
+ * @typedef {{
+ *   getValue: () => string[],
+ *   setValue: (values?: readonly string[] | null) => void,
+ *   add: (tags: string | readonly string[]) => number,
+ *   clear: () => void,
+ *   setValidator: (fn: ((text: string) => unknown) | null) => void,
+ *   setSuggestions: (list?: ReadonlyArray<string | { value?: string, label?: string, icon?: string, meta?: string, group?: string, disabled?: boolean }>) => void,
+ * }} TagInputApi
+ */
+/**
+ * 사건(cherrie-tag-input:<사건>)과 detail. values 는 맞는 태그, invalid 는 검사에 걸린 태그
+ * @typedef {{ change: { values: string[], invalid: string[] } }} TagInputEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<TagInputApi, TagInputEvents>} */
 export const tagInput = {
   name: "tag-input",
   parts: {
@@ -161,7 +177,7 @@ export const tagInput = {
     disabled: { part: "input", prop: "disabled" },
     readOnly: { part: "input", prop: "readOnly" },
     max: { attr: "data-max", number: true, default: 0 },
-    validate: { attr: "data-validate" },
+    validate: { attr: "data-validate", propType: '"email"' },
     pattern: { attr: "data-pattern" },
     invalidText: { attr: "data-invalid-text" },
     initial: { attr: "data-initial" },
@@ -221,10 +237,10 @@ export function createTagInput(init) {
 
   /** @param {TagState} s @param {Effect[]} fx */
   function changed(s, fx) {
-    fx.push({
+    fx.push(/** @satisfies {import("./contract").Emit<TagInputEvents, "change">} */ ({
       type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`,
       detail: { values: s.values, invalid: s.tags.filter(t => t.error).map(t => t.text) }
-    });
+    }));
     return s;
   }
 
@@ -572,14 +588,15 @@ export function createTagInput(init) {
     props,
     children,
     mount: true,
-    api: (send, get) => ({
+    /** @param {(e: MachineEvent) => void} send @param {() => TagState} get */
+    api: (send, get) => /** @satisfies {TagInputApi} */ ({
       getValue: () => get().values.slice(),
-      setValue: arr => send({ type: "set-value", value: arr || [], reset: true }),
+      setValue: (/** @type {readonly string[] | null | undefined} */ arr) => send({ type: "set-value", value: arr || [], reset: true }),
       // 더한 개수를 돌려준다(옛 API). 바깥이 값을 쥐면 요청만 하므로 0
-      add: arr => { const n = get().tags.length; send({ type: "add", list: Array.isArray(arr) ? arr : [arr] }); return get().tags.length - n; },
+      add: (/** @type {string | readonly string[]} */ arr) => { const n = get().tags.length; send({ type: "add", list: Array.isArray(arr) ? arr : [arr] }); return get().tags.length - n; },
       clear: () => send({ type: "clear" }),
-      setValidator: fn => send({ type: "set-validator", fn }),
-      setSuggestions: list => send({ type: "set-suggestions", list })
+      setValidator: (/** @type {((text: string) => unknown) | null} */ fn) => send({ type: "set-validator", fn }),
+      setSuggestions: (/** @type {ReadonlyArray<string | { value?: string; label?: string; icon?: string; meta?: string; group?: string; disabled?: boolean; }> | undefined} */ list) => send({ type: "set-suggestions", list })
     })
   });
 }

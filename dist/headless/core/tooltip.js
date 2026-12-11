@@ -3,7 +3,7 @@ import { createMachine, flag, ref, bundle, idFor } from "./machine.js";
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 const SIDES = ["top", "bottom"];
 const ALIGNS = ["center", "start", "end"];
-export const tooltip = { name: "tooltip", parts: { root: { find: [{ self: true }], tag: "span" }, tip: { find: [{ role: ["tooltip"] }], tag: "span" }, trigger: { find: [{ native: FOCUSABLE }, { native: ":scope > :first-child" }], tag: "button" } }, options: { side: { part: "tip", attr: "data-side", default: "top" }, align: { part: "tip", attr: "data-align", default: "center" }, describedby: { part: "trigger", attr: "aria-describedby", default: "" } }, create: (init) => createTooltip(init) };
+export const tooltip = { name: "tooltip", parts: { root: { find: [{ self: true }], tag: "span" }, tip: { find: [{ role: ["tooltip"] }], tag: "span" }, trigger: { find: [{ native: FOCUSABLE }, { native: ":scope > :first-child" }], tag: "button" } }, options: { side: { part: "tip", attr: "data-side", default: "top", propType: '"top" | "bottom"' }, align: { part: "tip", attr: "data-align", default: "center", propType: '"center" | "start" | "end"' }, describedby: { part: "trigger", attr: "aria-describedby", default: "" } }, create: (init) => createTooltip(init) };
 export function createTooltip(init) {
   const tipId = init.ids.tip || idFor(init, "tip");
   const keyId = idFor(init, "tip-esc");

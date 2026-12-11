@@ -2,6 +2,6 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const StatusDot: StaticPart<"span", { tone?: "success" | "warning" | "danger" | "info" | "neutral" | "key"; size?: "sm" | "lg"; hollow?: boolean; live?: boolean }> & {
-  Status: StaticPart<"span", { size?: "sm" }>;
+export declare const StatusDot: StaticPart<"span", { tone?: "success" | "warning" | "danger" | "info" | "neutral" | "key" | undefined; size?: "sm" | "lg" | undefined; hollow?: boolean | undefined; live?: boolean | undefined }> & {
+  Status: StaticPart<"span", { size?: "sm" | undefined }>;
 };

@@ -12,6 +12,11 @@ import { createMachine, bundle } from "./machine.js";
 
 /** @typedef {{ value: number, min: number, max: number, step: number | null, disabled: boolean }} SliderState */
 
+/**
+ * 명령형 API
+ * @typedef {{ getValue: () => number, set: (value: number) => void, setValue: (value: number) => void }} SliderApi
+ */
+
 /** @type {(v: unknown, d: number) => number} */
 const num = (v, d) => {
   if (v == null || v === "") return d;
@@ -69,7 +74,7 @@ const CONTROLS = {
   }
 };
 
-/** @type {ComponentSpec} */
+/** @type {import("./contract").ComponentSpec<SliderApi, import("./contract").NoEvents>} */
 export const slider = {
   name: "slider",
   parts: {
@@ -155,10 +160,11 @@ export function createSlider(init) {
     transition,
     props,
     children,
-    api: (send, get) => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send @param {() => SliderState} get */
+    api: (send, get) => /** @satisfies {SliderApi} */ ({
       getValue: () => get().value,
-      set: v => send({ type: "set-value", value: v }),
-      setValue: v => send({ type: "set-value", value: v })
+      set: (/** @type {number} */ v) => send({ type: "set-value", value: v }),
+      setValue: (/** @type {number} */ v) => send({ type: "set-value", value: v })
     })
   });
 }

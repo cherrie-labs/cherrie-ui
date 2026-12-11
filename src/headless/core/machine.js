@@ -12,12 +12,13 @@ import { sameValue } from "./values.js";
 
 /**
  * @template S
+ * @template {import("./contract").ApiShape} [A=import("./contract").ApiShape] 명령형 API 의 꼴(def.api 가 돌려주는 것)
  * @param {{
  *   initial: S,
  *   transition: (state: S, event: MachineEvent, fx: Effect[]) => S,
  *   props: (state: S, part: string, key: string | undefined, send: (e: MachineEvent) => void) => PropBundle | null,
  *   children?: (state: S, part: string, send: (e: MachineEvent) => void, key?: string) => Array<VNode | string> | undefined,
- *   api?: (send: (e: MachineEvent) => void, get: () => S) => Record<string, (...args: never[]) => unknown>,
+ *   api?: (send: (e: MachineEvent) => void, get: () => S) => A,
  *   onDestroy?: (state: S) => void,
  *   onConnect?: (send: (e: MachineEvent) => void, get: () => S) => (() => void),
  *   mount?: boolean,
@@ -35,7 +36,7 @@ import { sameValue } from "./values.js";
  *   mount 가 참이면 connect() 가 onConnect 앞에서 { type: "$mount" } 를 한 번 보낸다. 붙은 뒤에야 할 일(처음 change 알림, 타이머 시작)의 자리다.
  *     만들고 버린 기계(React StrictMode)는 connect 하지 않으므로 받지 않는다
  *   after 는 상태를 바꾼 뒤마다 부른다. 전이 함수 밖의 기록(서랍 쌓임)을 맞추는 자리다. 전이 함수는 순수해야 버릴 수 있다
- * @returns {Machine & { getState(): S }}
+ * @returns {import("./contract").Machine<S, A> & { getState(): S }}
  */
 export function createMachine(def) {
   let state = def.initial;
@@ -159,7 +160,7 @@ export function createMachine(def) {
       requests = [];
       return out;
     },
-    api: def.api ? def.api(send, get) : {},
+    api: /** @type {A} */ (def.api ? def.api(send, get) : {}),
     connect() {
       // 바깥(공유 저장소 등)을 구독하는 일은 만들 때가 아니라 연결 층이 붙일 때 한다.
       // 만들고 버린 기계(React StrictMode)는 아무것도 구독하지 않는다. 떼기는 여러 번 불러도 한 번만 돈다

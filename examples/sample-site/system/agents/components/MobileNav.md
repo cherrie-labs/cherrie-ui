@@ -255,7 +255,7 @@ import { MobileMenu } from "cherrie/react";
 공급자(`<MobileMenu>`)는 DOM을 그리지 않고 상태를 쥔다.
 
 - 제어 값: `open` · `defaultOpen` · `onOpenChange`. 값 prop(`open`)을 주면 제어 모드이고, 사용자가 조작하면 요청만 온다(`onOpenChange`).
-- 옵션: `alert?: boolean` · `variant?: string` · `sheet?: boolean`
+- 옵션: `alert?: boolean` · `variant?: "dialog" | "drawer"` · `sheet?: boolean`
 - 명령형 API: `open()` · `close()`. 공급자 `apiRef`로 받거나 공급자 안에서 `MobileMenu.useApi()`로 읽는다.
 - 사건: 이 문서의 `cherrie-<이름>:<사건>` 사건은 공급자의 `on<사건>` prop으로 받는다(`cherrie-…:select` → `onSelect`).
 - 모양 없이 행동만 쓰려면 `MobileMenu.Headless`를 쓴다. 제어 값과 작성자 속성의 규칙은 [헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md)에 있다.

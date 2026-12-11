@@ -5,39 +5,39 @@ import { upload as spec } from "../headless/core/upload.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/upload.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 const h = React.createElement;
 const describe = createDescribe({ "upload": classes });
 const H = createComponent(spec, { decorate: describe, displayName: "Upload" });
-const UploadRoot = React.forwardRef(function UploadRoot2({ className, children, ...props }, ref) {
+const UploadRoot = forwardPart(function UploadRoot2({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-upload", className) }, children);
 });
 UploadRoot.displayName = "Upload.Root";
-const UploadDropzone = React.forwardRef(function UploadDropzone2({ className, children, ...props }, ref) {
+const UploadDropzone = forwardPart(function UploadDropzone2({ className, children, ...props }, ref) {
   return h(H.Drop, { ...props, ref, className: cx("cherrie-upload__drop", className) }, children);
 });
 UploadDropzone.displayName = "Upload.Dropzone";
-const UploadInput = React.forwardRef(function UploadInput2({ className, children, ...props }, ref) {
+const UploadInput = forwardPart(function UploadInput2({ className, children, ...props }, ref) {
   return h(H.Input, { "type": "file", ...props, ref, className: cx("cherrie-upload__input", className) }, children);
 });
 UploadInput.displayName = "Upload.Input";
-const UploadIcon = React.forwardRef(function UploadIcon2({ as, className, children, ...props }, ref) {
+const UploadIcon = forwardPart(function UploadIcon2({ as, className, children, ...props }, ref) {
   return h(as || "svg", { ...(as || "svg") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-upload__icon", className) }, children);
 });
 UploadIcon.displayName = "Upload.Icon";
-const UploadTitle = React.forwardRef(function UploadTitle2({ as, className, children, ...props }, ref) {
+const UploadTitle = forwardPart(function UploadTitle2({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...(as || "span") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-upload__title", className) }, children);
 });
 UploadTitle.displayName = "Upload.Title";
-const UploadHint = React.forwardRef(function UploadHint2({ as, className, children, ...props }, ref) {
+const UploadHint = forwardPart(function UploadHint2({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...(as || "span") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-upload__hint", className) }, children);
 });
 UploadHint.displayName = "Upload.Hint";
-const UploadList = React.forwardRef(function UploadList2({ className, children, ...props }, ref) {
+const UploadList = forwardPart(function UploadList2({ className, children, ...props }, ref) {
   return h(H.List, { "aria-live": "polite", ...props, ref, className: cx("cherrie-upload__list", className) }, children);
 });
 UploadList.displayName = "Upload.List";
-const UploadRow = React.forwardRef(function UploadRow2({ className, children, ...props }, ref) {
+const UploadRow = forwardPart(function UploadRow2({ className, children, ...props }, ref) {
   return h(H.Row, { ...props, ref, className: cx("cherrie-upload__item", className) }, children);
 });
 UploadRow.displayName = "Upload.Row";

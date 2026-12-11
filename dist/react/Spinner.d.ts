@@ -3,4 +3,4 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const Spinner: StaticPart<"span", { size?: "md" | "lg" | "xl"; accent?: boolean }>;
+export declare const Spinner: StaticPart<"span", { size?: "md" | "lg" | "xl" | undefined; accent?: boolean | undefined }>;

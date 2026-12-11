@@ -100,7 +100,25 @@ const CONTROLS = {
 /** @type {import("./contract").GenerateSpec} */
 const INPUT_GEN = { tag: "input", near: "box", where: "append" };
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{
+ *   getValue: () => { start: string, end: string },
+ *   setValue: (start: string | null | undefined, end: string | null | undefined) => void,
+ *   setOptions: (patch: { min?: string | null, max?: string | null, isDisabled?: ((d: Date, iso: string) => boolean) | null, format?: "iso" | "long" }) => void,
+ *   open: () => void,
+ *   close: () => void,
+ *   setDisabled: (on: boolean) => void,
+ *   setReadOnly: (on: boolean) => void,
+ *   validate: () => boolean,
+ * }} DateRangeInputApi
+ */
+/**
+ * 사건(cherrie-<이름>:<사건>)과 detail
+ * @typedef {{ change: { start: string, end: string } }} DateRangeInputEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<DateRangeInputApi, DateRangeInputEvents>} */
 export const dateRangeInput = {
   name: "date-range-input",
   parts: {
@@ -171,7 +189,7 @@ export function createDateRangeInput(init) {
   function emitChange(fx, s) {
     fx.push({ type: "emit", target: ref("hiddenStart"), name: "change", native: true });
     const detail = { start: s.start, end: s.end };
-    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail });
+    fx.push(/** @satisfies {import("./contract").Emit<DateRangeInputEvents, "change">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail }));
   }
 
   /** 오류 문장을 바꾼다. 두 칸 모두 틀림으로 걸고, 새로 보일 때 칸 틀을 흔든다 @param {RangeState} prev @param {RangeState} next @param {Effect[]} fx */
@@ -500,14 +518,15 @@ export function createDateRangeInput(init) {
     transition,
     props,
     children,
-    api: (send, get) => ({
+    /** @param {Send} send @param {() => RangeState} get */
+    api: (send, get) => /** @satisfies {DateRangeInputApi} */ ({
       getValue: () => ({ start: get().start, end: get().end }),
-      setValue: (a, b) => send({ type: "set-range", value: `${a || ""}/${b || ""}` }),
-      setOptions: patch => send({ type: "set-options", patch }),
+      setValue: (/** @type {string | null | undefined} */ a, /** @type {string | null | undefined} */ b) => send({ type: "set-range", value: `${a || ""}/${b || ""}` }),
+      setOptions: (/** @type {{ min?: string | null; max?: string | null; isDisabled?: ((d: Date, iso: string) => boolean) | null; format?: "iso" | "long"; }} */ patch) => send({ type: "set-options", patch }),
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),
-      setDisabled: on => send({ type: "set-state", patch: { disabled: !!on } }),
-      setReadOnly: on => send({ type: "set-state", patch: { readOnly: !!on } }),
+      setDisabled: (/** @type {boolean} */ on) => send({ type: "set-state", patch: { disabled: !!on } }),
+      setReadOnly: (/** @type {boolean} */ on) => send({ type: "set-state", patch: { readOnly: !!on } }),
       validate: () => { send({ type: "commit" }); return !get().error; }
     })
   });

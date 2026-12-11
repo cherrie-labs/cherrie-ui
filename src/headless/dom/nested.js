@@ -5,7 +5,7 @@
 
 import { start } from "../vanilla/index.js";
 
-/** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
+/** 타입 인자를 가리지 않는 명세 @typedef {import("../core/contract").AnySpec} ComponentSpec */
 
 /**
  * @param {Element} el  VNode 내용을 담은 부위 요소

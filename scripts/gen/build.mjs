@@ -6,12 +6,14 @@
 //   src/design/icons.js    대응표가 부르는 아이콘의 그림(vendor/phosphor 에서)
 //   src/react/*            스타일 입힌 React 부품(React 틀 scripts/gen/react.mjs)
 //   src/vue/*              스타일 입힌 Vue 부품(Vue 틀 scripts/gen/vue.mjs, 시범: Dialog)
+//   src/headless/core/spec-types.d.ts 와 index.d.ts 의 명세 선언 줄(scripts/gen/spec-types.mjs)
 // 틀은 프레임워크마다 하나이고 files(models) → { 경로: 내용 } 꼴이다. 새 프레임워크는 TEMPLATES 에 하나를 더한다.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { root, readPartmaps, buildModels, iconNames, extraIconWeights } from './model.mjs';
 import * as react from './react.mjs';
 import * as vue from './vue.mjs';
+import * as specTypes from './spec-types.mjs';
 
 const TEMPLATES = [react, vue];
 const HEAD = '/* 생성물 — 고치지 않는다. 원천: src/partmap/*.json. 다시 만들기: node scripts/gen/build.mjs */\n';
@@ -79,7 +81,12 @@ export function iconInner(name, weight) {
 }
 `;
 
-for (const t of TEMPLATES) Object.assign(out, t.files(models));
+// 코어 명세의 타입(명령형 API·사건·부위·옵션·제어 값)을 공개 선언으로. 생성 부품은 제 명세의 타입 이름(<이름>Spec)을 쓴다
+const spec = await specTypes.specTypes();
+const specTypeOf = Object.fromEntries(spec.specs.map(s => [s.name, s.type]));
+const typed = models.map(m => ({ ...m, specType: specTypeOf[m.specExport] }));
+Object.assign(out, await specTypes.files(spec));
+for (const t of TEMPLATES) Object.assign(out, t.files(typed));
 
 // 폴더째 만드는 곳에서 이번에 만들지 않은 파일은 지운다(대응표를 지우거나 이름을 바꾼 부품의 낡은 생성물)
 for (const dir of ['src/design/classes']) {

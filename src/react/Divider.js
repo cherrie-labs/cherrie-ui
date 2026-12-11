@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Divider 자신(hr). 가로선은 hr, 세로선은 span(role=separator, aria-orientation=vertical), 글자 든 선(labeled)은 div(role=separator). 변형이 태그를 정한다 */
 const DividerRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { variant?: "strong", orientation?: "vertical", labeled?: boolean }} props
+ * @param {import("./shared.js").PartProps & { variant?: "strong" | undefined, orientation?: "vertical" | undefined, labeled?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function DividerRoot({ as, className, children, variant, orientation, labeled, ...props }, ref) {
   const vt = (orientation === "vertical" && {"tag":"span","props":{"role":"separator","aria-orientation":"vertical"}}) || (labeled && {"tag":"div","props":{"role":"separator"}}) || null;

@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Prose 자신(div). 마크다운이 바꾼 HTML 이나 글 덩어리를 읽는 글 스타일로 감싼다 */
 const ProseRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { size?: "sm", nested?: boolean, raw?: boolean }} props
+ * @param {import("./shared.js").PartProps & { size?: "sm" | undefined, nested?: boolean | undefined, raw?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function ProseRoot({ as, className, children, size, nested, raw, ...props }, ref) {
   const tag = as || "div";

@@ -5,7 +5,13 @@ import { createMachine, flag, ref, bundle } from "./machine.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ refresh: () => void }} TopNavApi
+ */
+/** 사건(cherrie-top-nav:<사건>)과 detail. 알리는 사건이 없다 @typedef {import("./contract").NoEvents} TopNavEvents */
+
+/** @type {import("./contract").ComponentSpec<TopNavApi, TopNavEvents>} */
 export const topNav = {
   name: "top-nav",
   parts: {
@@ -39,7 +45,8 @@ export const topNav = {
       return part === "root" ? bundle({ "data-scrolled": flag(s.scrolled) }) : bundle();
     },
     onConnect: send => { send({ type: "watch" }); return () => {}; },
-    api: send => ({ refresh: () => send({ type: "watch" }) })
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {TopNavApi} */ ({ refresh: () => send({ type: "watch" }) })
   })
 };
 

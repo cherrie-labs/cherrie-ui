@@ -35,19 +35,21 @@ export function wrapText(children, Wrap) {
 export const STATIC_DTS_HEAD = `/** 부위 태그의 요소 타입(HTML·SVG) */
 export type PartElement<Tag extends string> = Tag extends keyof HTMLElementTagNameMap ? HTMLElementTagNameMap[Tag] : Tag extends keyof SVGElementTagNameMap ? SVGElementTagNameMap[Tag] : Element;
 
-/** 코어 없는 부품(순수 표현 부품)의 부위. 기본 태그의 속성과 변형 prop(V)을 받고(같은 이름의 네이티브 속성은 V 가 이긴다), as 로 다른 태그를 고르면 그 태그의 속성을 받는다 */
-export interface StaticPart<Tag extends keyof React.JSX.IntrinsicElements, V = {}> {
-  (props: Omit<React.ComponentPropsWithoutRef<Tag>, keyof V> & V & { as?: undefined } & React.RefAttributes<PartElement<Tag>>): React.ReactElement | null;
-  <As extends React.ElementType>(props: { as: As } & Omit<React.ComponentPropsWithoutRef<As>, keyof V | "as"> & V & { ref?: React.Ref<unknown> }): React.ReactElement | null;
-  displayName?: string;
-}
+/**
+ * 스타일 입힌 부위(코어 없는 부품의 부위와 헤드리스 부품의 부위). 기본 태그의 속성과 변형 prop(V)을 받고(같은 이름의 네이티브 속성은 V 가 이긴다),
+ * as 로 다른 태그나 컴포넌트를 고르면 고른 것의 prop 과 ref 를 받는다. 값은 React.forwardRef 가 만든 것이다.
+ * React.ComponentProps<typeof Button> 은 기본 태그의 prop 이다(as 를 요구하지 않는다)
+ */
+export type StaticPart<Tag extends keyof React.JSX.IntrinsicElements, V = {}> =
+  { <As extends React.ElementType>(props: AsProps<As, V>): React.ReactElement | null }
+  & React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<Tag>, keyof V> & V & { as?: undefined } & React.RefAttributes<PartElement<Tag>>>;
 `;
 
 /** 변형 값의 타입. 값이 숫자 꼴("8")이면 숫자도 받는다(<Stack gap={8}>) */
 const staticVariantType = v => variantType(v, true);
 
 function staticType(p) {
-  const fields = p.variants.map(v => `${v.prop}?: ${staticVariantType(v)}`);
+  const fields = p.variants.map(v => `${v.prop}?: ${staticVariantType(v)} | undefined`);
   // 자식을 가질 수 없는 태그(input·hr)이고 태그를 바꾸는 변형도 없으면 타입에서 children 을 막는다
   if (VOID_TAGS.includes(p.tag) && !p.variantTags.length) fields.push('children?: never');
   return `StaticPart<${q(p.tag)}, { ${fields.join('; ')} }>`;
@@ -68,7 +70,7 @@ function partCode(m, p) {
     'className'
   ].join(', ');
   const doc = [p.main ? `${m.component} 자신(${p.tag})` : `부위(${p.tag})`, p.note].filter(Boolean).join('. ');
-  const fields = p.variants.map(v => `${v.prop}?: ${staticVariantType(v)}`);
+  const fields = p.variants.map(v => `${v.prop}?: ${staticVariantType(v)} | undefined`);
   const head = `/** ${doc} */\nconst ${fn} = forwardPart(${renderDoc(fields, 'unknown')}function ${fn}({ as, className, children, ${vprops.join(', ')}${vprops.length ? ', ' : ''}...props }, ref) {\n`;
   const tail = `});\n${fn}.displayName = ${q(p.main ? m.component : `${m.component}.${p.Name}`)};\n`;
   if (p.asIcon) {
