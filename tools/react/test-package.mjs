@@ -5,8 +5,8 @@
 // 본다
 //   1. node 로 @cherrie-labs/ui/headless 를 가져온다(React 없이). specs 가 명세 목록이고 start 가 함수다
 //   2. React 18 · 19 로 @cherrie-labs/ui/react 의 Dialog 를 서버에서 그린다(renderToString). 클래스와 부위가 나온다
-//   3. 부품마다 보이는 이름(displayName · name)이 내보낸 이름과 같다
-//   4. 서버 구성요소 환경: "use client" 규칙을 흉내 낸 적재 갈고리와 react-server 조건으로 @cherrie-labs/ui/react 를 가져온다
+//   3. 부품마다 보이는 이름(displayName · name)이 내보낸 이름과 같다. 부위마다 이름 붙은 내보내기(DialogTrigger)가 있고 점 표기(Dialog.Trigger)와 같은 값이다
+//   4. 서버 구성요소 환경: "use client" 규칙을 흉내 낸 적재 갈고리와 react-server 조건으로 @cherrie-labs/ui/react 를 가져온다. 문서 예가 쓰는 이름 붙은 내보내기가 클라이언트 참조로 온다
 //   5. 부품 · 명세를 하나씩 가져온 앱을 esbuild 로 묶어 한도 표(bundle-budget.json)와 견준다. Dialog 묶음에 다른 부품이 딸려 오지 않는다
 //   node tools/react/test-package.mjs --update-budget   한도 표를 지금 크기 + 5% 로 다시 쓴다
 // 타입은 tools/types/check-consumer.mjs 가 본다. React 는 tools/react(19) · tools/react/r18(18)에 깐 것을 쓴다.
@@ -104,20 +104,34 @@ console.log(JSON.stringify({ version: React.version, html }));
 import * as all from "@cherrie-labs/ui/react";
 const bad = [];
 let n = 0;
+// 부위의 이름 붙은 내보내기(DialogTrigger)는 점 표기(Dialog.Trigger)와 같은 값이고, 보이는 이름은 점 표기 쪽이다
+const dotted = new Map();
+const unnamed = [];
+for (const [c, v] of Object.entries(all)) {
+  if (!/^[A-Z]/.test(c) || c === "CherrieRoot") continue;
+  for (const [p, part] of Object.entries(v)) {
+    if (!/^[A-Z]/.test(p) || p === "Headless") continue;
+    if (all[c + p] === part) dotted.set(c + p, c + "." + p); else unnamed.push(c + "." + p);
+  }
+}
+let parts = 0;
 for (const [k, v] of Object.entries(all)) {
   if (!/^[A-Z]/.test(k) || k === "CherrieRoot") continue;
-  n++;
   const shown = v.displayName || v.name;
+  if (dotted.has(k)) { parts++; if (shown !== dotted.get(k)) bad.push(k + " → " + shown); continue; }
+  n++;
   if (shown !== k) bad.push(k + " → " + shown);
 }
-console.log(JSON.stringify({ n, bad }));
+console.log(JSON.stringify({ n, parts, bad, unnamed }));
 `);
   if (!r.ok) fail(`부품 이름을 읽지 못했다:\n${r.out}`);
   else {
-    const { n, bad } = JSON.parse(r.out);
+    const { n, parts, bad, unnamed } = JSON.parse(r.out);
     if (n < 90) fail(`@cherrie-labs/ui/react 가 내보낸 부품이 ${n}개뿐이다`);
-    else if (bad.length) fail(`보이는 이름(displayName · name)이 내보낸 이름과 다른 부품: ${bad.join(', ')}`);
-    else console.log(`통과  부품 ${n}개의 보이는 이름이 내보낸 이름과 같다`);
+    else if (n > 120) fail(`부품으로 센 내보내기가 ${n}개다. 부위의 이름 붙은 내보내기가 부품으로 세어졌다`);
+    else if (bad.length) fail(`보이는 이름(displayName · name)이 내보낸 이름과 다른 부품: ${bad.slice(0, 12).join(', ')}${bad.length > 12 ? ` 외 ${bad.length - 12}개` : ''}`);
+    else if (unnamed.length) fail(`이름 붙은 내보내기(<부품><부위>)가 없는 부위: ${unnamed.slice(0, 12).join(', ')}${unnamed.length > 12 ? ` 외 ${unnamed.length - 12}개` : ''}`);
+    else console.log(`통과  부품 ${n}개의 보이는 이름이 내보낸 이름과 같고, 부위 ${parts}개가 모두 이름 붙은 내보내기(<부품><부위>)로도 나온다`);
   }
 }
 
@@ -165,7 +179,9 @@ export async function load(url, context, next) {
 const m = await import("@cherrie-labs/ui/react");
 const ref = Symbol.for("react.client.reference");
 const names = Object.keys(m).filter(k => /^[A-Z]/.test(k));
-console.log(JSON.stringify({ n: names.length, real: names.filter(k => m[k].$$typeof !== ref) }));
+// 서버 구성요소 파일은 클라이언트 참조의 속성(점 표기)을 읽지 못한다. 부위는 이름 붙은 내보내기로 가져온다(문서 「서버 구성요소에서 쓰기」의 예가 쓰는 이름)
+const used = ["Dialog", "DialogTrigger", "DialogOverlay", "DialogContent", "DialogHeader", "DialogTitle", "DialogCloseIcon", "DialogBody", "DialogFooter", "DialogCancel", "Button"];
+console.log(JSON.stringify({ n: names.length, real: names.filter(k => m[k].$$typeof !== ref), lost: used.filter(k => !m[k] || m[k].$$typeof !== ref), dot: m.Dialog.Trigger === undefined }));
 `);
     try {
       return { ok: true, out: execFileSync(process.execPath, ['--conditions=react-server', '--import', './rsc-register.mjs', 'rsc.mjs'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }) };
@@ -175,8 +191,10 @@ console.log(JSON.stringify({ n: names.length, real: names.filter(k => m[k].$$typ
   })();
   if (!r.ok) fail(`서버 구성요소 환경(react-server 조건)에서 @cherrie-labs/ui/react 를 가져오지 못했다:\n${r.out.split('\n').slice(0, 12).join('\n')}`);
   else {
-    const { n, real } = JSON.parse(r.out);
+    const { n, real, lost, dot } = JSON.parse(r.out);
     if (real.length) fail(`서버에서 그대로 돈 부품(클라이언트 참조가 아니다): ${real.join(', ')}`);
+    else if (lost.length) fail(`서버 구성요소가 가져올 이름 붙은 내보내기가 없다: ${lost.join(', ')}`);
+    else if (!dot) fail('시험 갈고리가 클라이언트 참조의 점 표기를 막지 않는다(서버 구성요소 환경을 흉내 내지 못했다)');
     else console.log(`통과  서버 구성요소 환경: @cherrie-labs/ui/react 를 가져오고 부품 ${n}개가 클라이언트 참조다("use client" 모듈 ${marked}개)`);
   }
 }

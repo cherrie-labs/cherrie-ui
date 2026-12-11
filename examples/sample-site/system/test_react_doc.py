@@ -43,6 +43,31 @@ class Declarations(unittest.TestCase):
         self.assertTrue(any(o.startswith("alert?:") for o in options))
 
 
+class NamedExports(unittest.TestCase):
+    def test_part_exports_are_not_components(self):
+        """부위의 이름 붙은 내보내기(DialogTrigger)는 부품으로 읽지 않는다"""
+        decls = rd.declarations()
+        self.assertIn("Dialog", decls)
+        self.assertNotIn("DialogTrigger", decls)
+        self.assertIn("DialogTrigger", (rd.DTS.parent / "Dialog.d.ts").read_text())
+
+    def test_server_note_names_the_export(self):
+        """「React로 쓰기」 절이 예 앞에서 "use client" 와 이름 붙은 내보내기를 알린다. 부위가 없는 부품에는 싣지 않는다"""
+        built = rd.build()
+        text = "\n".join(rd.markdown("Dialog", built["Dialog"], "헤드리스 층"))
+        self.assertIn('"use client"', text)
+        self.assertIn("`<Dialog.Trigger>` → `<DialogTrigger>`", text)
+        self.assertLess(text.index('"use client"'), text.index("```jsx"))
+        self.assertEqual(rd.server_note([{"parts": [{"name": "Spinner"}]}], "헤드리스 층"), "")
+
+    def test_doc_example_markers_stay_out_of_public_pages(self):
+        """문서 예 시험의 표지 줄은 공개 쪽으로 옮길 때 빠진다. 코드 블록은 남는다"""
+        from public_scope import clean_md
+        out = clean_md("글\n\n<!-- doc-example: using-dialog -->\n```jsx\n<Dialog />\n```\n")
+        self.assertNotIn("doc-example", out)
+        self.assertIn("<Dialog />", out)
+
+
 class Build(unittest.TestCase):
     def test_every_export_has_a_page(self):
         built = rd.build()
