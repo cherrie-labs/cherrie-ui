@@ -11,7 +11,7 @@
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import ts from "typescript";
-import { ROOT } from "./lib.mjs";
+import { PKG, ROOT } from "./lib.mjs";
 
 const pascal = (s) => s.replace(/(^|[-_:])([a-z])/g, (_, __, c) => c.toUpperCase());
 
@@ -50,8 +50,9 @@ export async function negativeSource(pkgDir) {
   const names = models.map((m) => m.component);
   const lines = [
     "// 생성물(tools/types/consumer-neg.mjs). 부품마다 틀리게 쓴 사례. 모든 @ts-expect-error 가 실제 오류를 만나야 한다",
-    `import { ${names.join(", ")} } from "cherrie/react";`,
-    'import type { ApiOf } from "cherrie/react";',
+    // 꾸러미 이름은 package.json 에서 읽는다(이름이 바뀌어도 여기는 고치지 않는다)
+    `import { ${names.join(", ")} } from "${PKG.name}/react";`,
+    `import type { ApiOf } from "${PKG.name}/react";`,
     "const sym = Symbol();",
     "export const cases: unknown[] = [];"
   ];

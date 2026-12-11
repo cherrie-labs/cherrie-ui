@@ -10,7 +10,7 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { BUILD, HERE, STRICT_FLAGS, pack, unpackInto } from "./lib.mjs";
+import { BUILD, HERE, PKG, STRICT_FLAGS, pack, unpackInto } from "./lib.mjs";
 import { negativeSource } from "./consumer-neg.mjs";
 
 const TS = [
@@ -52,7 +52,7 @@ async function setup() {
   fs.writeFileSync(path.join(dir, ALL), `import { ${names.join(", ")} } from "cherrie/react";\nimport type { ApiOf } from "cherrie/react";\n`
     + `export const all = { ${names.join(", ")} };\n`
     + names.map((n) => `export type ${n}Api = ApiOf<typeof ${n}>;`).join("\n") + "\n");
-  const neg = await negativeSource(path.join(dir, "node_modules/cherrie"));
+  const neg = await negativeSource(path.join(dir, "node_modules", PKG.name));
   fs.writeFileSync(path.join(dir, NEG), neg.text);
   console.log(`음성 사례: 부품 ${neg.counts.components}개, 사건 ${neg.counts.events}개, 명령형 API 메서드 ${neg.counts.methods}개, @ts-expect-error ${neg.counts.cases}개`);
   return dir;
