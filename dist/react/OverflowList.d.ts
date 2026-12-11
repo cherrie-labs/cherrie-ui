@@ -4,15 +4,15 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { OverflowListSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const OverflowList: ((props: ProviderProps<SpecApi<OverflowListSpec>, SpecEvents<OverflowListSpec>> & { max?: string; count?: number | null; defaultCount?: number | null; onCountChange?: (count: number) => void }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Track: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Item: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  More: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Panel: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  PanelList: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+export declare const OverflowList: ((props: ProviderProps<SpecApi<OverflowListSpec>, SpecEvents<OverflowListSpec>> & { max?: string | undefined; count?: number | null | undefined; defaultCount?: number | null | undefined; onCountChange?: ((count: number) => void) | undefined }) => React.ReactElement) & {
+  Root: StaticPart<"div", {  }>;
+  Track: StaticPart<"div", {  }>;
+  Item: StaticPart<"span", {  }>;
+  More: StaticPart<"button", {  }>;
+  Panel: StaticPart<"div", {  }>;
+  PanelList: StaticPart<"div", {  }>;
   useApi(): SpecApi<OverflowListSpec> | null;
   Headless: HeadlessOf<OverflowListSpec>;
 };

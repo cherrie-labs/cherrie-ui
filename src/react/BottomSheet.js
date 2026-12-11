@@ -4,7 +4,7 @@ import { bottomSheet as spec } from "../headless/core/bottom-sheet.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/bottom-sheet.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
@@ -14,117 +14,117 @@ const describe = createDescribe({ "bottom-sheet": classes });
 const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "BottomSheet" });
 
 /** 헤드리스 부위 back. 대화상자와 같은 부위 목록이라 둔다. 하단 시트는 쌓지 않으므로 만들지 않는다 */
-const BottomSheetBack = React.forwardRef(/**
+const BottomSheetBack = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["button"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function BottomSheetBack({ className, children, ...props }, ref) {
-  return h(H.Back, { ...props, ref, className: cx(className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Back), { ...props, ref, className: cx(className) }, children);
 });
 BottomSheetBack.displayName = "BottomSheet.Back";
 
 /** 헤드리스 부위 opener. 여는 단추. 모양은 Button 을 작성자가 고른다 */
-const BottomSheetTrigger = React.forwardRef(/**
+const BottomSheetTrigger = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function BottomSheetTrigger({ className, children, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Opener), { "type": "button", ...props, ref, className: cx(className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Opener), { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 BottomSheetTrigger.displayName = "BottomSheet.Trigger";
 
 /** 헤드리스 부위 root. <dialog>. adaptive 는 768px 이상에서 가운데 상자로 보인다 */
-const BottomSheetRoot = React.forwardRef(/**
- * @param {import("./shared.js").PartProps & { variant?: "adaptive" }} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["dialog"]>} ref
+const BottomSheetRoot = forwardPart(/**
+ * @param {import("./shared.js").PartProps & { variant?: "adaptive" | undefined }} props
+ * @param {React.ForwardedRef<unknown>} ref
  */ function BottomSheetRoot({ className, children, variant, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-bottom-sheet", {"adaptive":"cherrie-bottom-sheet--adaptive"}[/** @type {NonNullable<typeof variant>} */ (variant)], className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Root), { ...props, ref, className: cx("cherrie-bottom-sheet", {"adaptive":"cherrie-bottom-sheet--adaptive"}[/** @type {NonNullable<typeof variant>} */ (variant)], className) }, children);
 });
 BottomSheetRoot.displayName = "BottomSheet.Root";
 
 /** 헤드리스 부위 panel */
-const BottomSheetContent = React.forwardRef(/**
+const BottomSheetContent = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function BottomSheetContent({ className, children, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Panel), { "as": "section", ...props, ref, className: cx("cherrie-bottom-sheet__panel", className) }, h(H.Slot, { part: "back", rank: 1, render: BottomSheetBack }), children == null ? children : h(H.Scope, { ranks: {"back":1} }, children));
+  return h(/** @type {React.ElementType} */ (H.Panel), { "as": "section", ...props, ref, className: cx("cherrie-bottom-sheet__panel", className) }, h(H.Slot, { part: "back", rank: 1, render: BottomSheetBack }), children == null ? children : h(H.Scope, { ranks: {"back":1} }, children));
 });
 BottomSheetContent.displayName = "BottomSheet.Content";
 
 /** 헤드리스 부위 grabber. 끌기 손잡이. 누르면 반 높이 ↔ 전체 */
-const BottomSheetGrabber = React.forwardRef(/**
+const BottomSheetGrabber = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function BottomSheetGrabber({ className, children, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Grabber), { "type": "button", ...props, ref, className: cx("cherrie-bottom-sheet__grabber", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Grabber), { "type": "button", ...props, ref, className: cx("cherrie-bottom-sheet__grabber", className) }, children);
 });
 BottomSheetGrabber.displayName = "BottomSheet.Grabber";
 
 /** 헤드리스 부위 head */
-const BottomSheetHeader = React.forwardRef(/**
+const BottomSheetHeader = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function BottomSheetHeader({ className, children, ...props }, ref) {
-  return h(H.Head, { ...props, ref, className: cx("cherrie-bottom-sheet__head", className) }, h(H.Slot, { part: "back", rank: 0, render: BottomSheetBack }), children == null ? children : h(H.Scope, { ranks: {"back":0} }, children));
+  return h(/** @type {React.ElementType} */ (H.Head), { ...props, ref, className: cx("cherrie-bottom-sheet__head", className) }, h(H.Slot, { part: "back", rank: 0, render: BottomSheetBack }), children == null ? children : h(H.Scope, { ranks: {"back":0} }, children));
 });
 BottomSheetHeader.displayName = "BottomSheet.Header";
 
 /** 헤드리스 부위 title */
-const BottomSheetTitle = React.forwardRef(/**
+const BottomSheetTitle = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["h2"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function BottomSheetTitle({ className, children, ...props }, ref) {
-  return h(H.Title, { ...props, ref, className: cx("cherrie-bottom-sheet__title", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Title), { ...props, ref, className: cx("cherrie-bottom-sheet__title", className) }, children);
 });
 BottomSheetTitle.displayName = "BottomSheet.Title";
 
 /** 헤드리스 부위 close */
-const BottomSheetCloseIcon = React.forwardRef(/**
+const BottomSheetCloseIcon = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function BottomSheetCloseIcon({ className, children, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Close), { "type": "button", "aria-label": "닫기", ...props, ref, className: cx("cherrie-bottom-sheet__close", className) }, children === undefined ? icon("x") : children);
+  return h(/** @type {React.ElementType} */ (H.Close), { "type": "button", "aria-label": "닫기", ...props, ref, className: cx("cherrie-bottom-sheet__close", className) }, children === undefined ? icon("x") : children);
 });
 BottomSheetCloseIcon.displayName = "BottomSheet.CloseIcon";
 
 /** 헤드리스 부위 body */
-const BottomSheetBody = React.forwardRef(/**
+const BottomSheetBody = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function BottomSheetBody({ className, children, ...props }, ref) {
-  return h(H.Body, { ...props, ref, className: cx("cherrie-bottom-sheet__body", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Body), { ...props, ref, className: cx("cherrie-bottom-sheet__body", className) }, children);
 });
 BottomSheetBody.displayName = "BottomSheet.Body";
 
 /** 헤드리스 부위 footer */
-const BottomSheetFooter = React.forwardRef(/**
+const BottomSheetFooter = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function BottomSheetFooter({ className, children, ...props }, ref) {
-  return h(H.Footer, { ...props, ref, className: cx("cherrie-bottom-sheet__foot", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Footer), { ...props, ref, className: cx("cherrie-bottom-sheet__foot", className) }, children);
 });
 BottomSheetFooter.displayName = "BottomSheet.Footer";
 
 /** 헤드리스 부위 cancel. 위험 확인의 「취소」 단추. 코어 부위 목록이 대화상자와 같아 둔다. 모양은 Button 을 작성자가 고른다 */
-const BottomSheetCancel = React.forwardRef(/**
+const BottomSheetCancel = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function BottomSheetCancel({ className, children, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Cancel), { "type": "button", ...props, ref, className: cx(className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Cancel), { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 BottomSheetCancel.displayName = "BottomSheet.Cancel";
 
 /** 헤드리스 부위 closer. 닫는 단추. 모양은 Button 을 작성자가 고른다 */
-const BottomSheetClose = React.forwardRef(/**
+const BottomSheetClose = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function BottomSheetClose({ className, children, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Closer), { "type": "button", ...props, ref, className: cx(className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Closer), { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 BottomSheetClose.displayName = "BottomSheet.Close";
 
 // 만들어 넣는 부위(Back)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const BottomSheet = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(alert, open, snap, dismissible, grabberLabel)·제어 값(open, snap)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { alert?: boolean; dismissible?: string; grabberLabel?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; snap?: string | null; defaultSnap?: string | null; onSnapChange?: (snap: string) => void }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { alert?: boolean | undefined; dismissible?: string | undefined; grabberLabel?: string | undefined; open?: boolean | undefined; defaultOpen?: boolean | undefined; onOpenChange?: ((open: boolean) => void) | undefined; snap?: string | null | undefined; defaultSnap?: string | null | undefined; onSnapChange?: ((snap: string) => void) | undefined }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
   return h(H, props);

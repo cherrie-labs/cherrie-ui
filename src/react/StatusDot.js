@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** StatusDot 자신(span). 꾸밈이면 aria-hidden 이 붙고, 점만 뜻을 나르면 aria-label 과 role="img"를 단다(aria-label 이 있으면 aria-hidden 이 붙지 않는다) */
 const StatusDotRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { tone?: "success" | "warning" | "danger" | "info" | "neutral" | "key", size?: "sm" | "lg", hollow?: boolean, live?: boolean }} props
+ * @param {import("./shared.js").PartProps & { tone?: "success" | "warning" | "danger" | "info" | "neutral" | "key" | undefined, size?: "sm" | "lg" | undefined, hollow?: boolean | undefined, live?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function StatusDotRoot({ as, className, children, tone, size, hollow, live, ...props }, ref) {
   const tag = as || "span";
@@ -16,7 +16,7 @@ StatusDotRoot.displayName = "StatusDot";
 
 /** 부위(span). 점과 글자를 한 줄로 묶는다 */
 const StatusDotStatus = forwardPart(/**
- * @param {import("./shared.js").PartProps & { size?: "sm" }} props
+ * @param {import("./shared.js").PartProps & { size?: "sm" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function StatusDotStatus({ as, className, children, size, ...props }, ref) {
   const tag = as || "span";

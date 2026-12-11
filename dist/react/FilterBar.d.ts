@@ -4,17 +4,17 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { FilterBarSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const FilterBar: ((props: ProviderProps<SpecApi<FilterBarSpec>, SpecEvents<FilterBarSpec>> & { sheet?: string; sheetFound?: boolean; sheetMade?: boolean; sheetBody?: string }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Search: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Group: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Label: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  Separator: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"hr"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["hr"]>>;
-  Actions: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  ActionLabel: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  Reset: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+export declare const FilterBar: ((props: ProviderProps<SpecApi<FilterBarSpec>, SpecEvents<FilterBarSpec>> & { sheet?: string | undefined; sheetFound?: boolean | undefined; sheetMade?: boolean | undefined; sheetBody?: string | undefined }) => React.ReactElement) & {
+  Root: StaticPart<"div", {  }>;
+  Search: StaticPart<"div", {  }>;
+  Group: StaticPart<"div", {  }>;
+  Label: StaticPart<"span", {  }>;
+  Separator: StaticPart<"hr", {  }>;
+  Actions: StaticPart<"div", {  }>;
+  ActionLabel: StaticPart<"span", {  }>;
+  Reset: StaticPart<"button", {  }>;
   useApi(): SpecApi<FilterBarSpec> | null;
   Headless: HeadlessOf<FilterBarSpec>;
 };

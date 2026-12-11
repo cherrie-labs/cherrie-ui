@@ -66,8 +66,8 @@ const CONTROLS = {
 /**
  * 명령형 API
  * @typedef {{
- *   setOptions: (list: Array<{ value: string, label: string, icon?: string, meta?: string, group?: string, disabled?: boolean, selected?: boolean }>) => void,
- *   setValue: (values: string | string[] | null) => void,
+ *   setOptions: (list: ReadonlyArray<{ value: string, label: string, icon?: string, meta?: string, group?: string, disabled?: boolean, selected?: boolean }>) => void,
+ *   setValue: (values: string | readonly string[] | null) => void,
  *   getValue: () => string[],
  *   open: () => void,
  *   close: () => void,
@@ -506,10 +506,10 @@ export function createMultiSelect(init) {
     transition,
     props,
     children,
-    /** @type {(send: Send, get: () => MultiState) => MultiSelectApi} */
-    api: (send, get) => ({
-      setOptions: list => send({ type: "set-options", list }),
-      setValue: values => send({ type: "set-value", value: values }),
+    /** @param {Send} send @param {() => MultiState} get */
+    api: (send, get) => /** @satisfies {MultiSelectApi} */ ({
+      setOptions: (/** @type {ReadonlyArray<{ value: string; label: string; icon?: string; meta?: string; group?: string; disabled?: boolean; selected?: boolean; }>} */ list) => send({ type: "set-options", list }),
+      setValue: (/** @type {string | readonly string[] | null} */ values) => send({ type: "set-value", value: values }),
       getValue: () => get().picked.map(x => x.value),
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),

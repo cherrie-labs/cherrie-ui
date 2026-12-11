@@ -2,6 +2,6 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const Button: StaticPart<"button", { variant?: "primary" | "key" | "secondary" | "text" | "danger" | "ghost"; size?: "xs" | "sm" | "lg"; block?: boolean; iconOnly?: boolean; pill?: boolean }> & {
+export declare const Button: StaticPart<"button", { variant?: "primary" | "key" | "secondary" | "text" | "danger" | "ghost" | undefined; size?: "xs" | "sm" | "lg" | undefined; block?: boolean | undefined; iconOnly?: boolean | undefined; pill?: boolean | undefined }> & {
   Label: StaticPart<"span", {  }>;
 };

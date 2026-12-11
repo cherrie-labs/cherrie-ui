@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** ButtonGroup 자신(div). 작성자가 aria-label 을 단다 */
 const ButtonGroupRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { orientation?: "vertical" }} props
+ * @param {import("./shared.js").PartProps & { orientation?: "vertical" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function ButtonGroupRoot({ as, className, children, orientation, ...props }, ref) {
   const tag = as || "div";

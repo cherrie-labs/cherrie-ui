@@ -262,10 +262,10 @@ export function createTabs(init) {
     props,
     controls: tabs.controls,
     onConnect: send => { send({ type: "mount" }); return () => {}; },
-    /** @type {(send: (e: MachineEvent) => void, get: () => TabsState) => TabsApi} */
-    api: send => ({
+    /** @param {(e: MachineEvent) => void} send */
+    api: send => /** @satisfies {TabsApi} */ ({
       /** 탭 고르기: id(글자) 또는 순번(수) */
-      select: v => send(typeof v === "number" ? { type: "select-index", index: v } : { type: "select-id", id: v })
+      select: (/** @type {string | number} */ v) => send(typeof v === "number" ? { type: "select-index", index: v } : { type: "select-id", id: v })
     })
   });
 }

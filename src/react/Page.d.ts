@@ -4,7 +4,7 @@ import type { StaticPart } from "./types.js";
 
 export declare const Page: StaticPart<"div", {  }> & {
   Body: StaticPart<"div", {  }>;
-  Aside: StaticPart<"aside", { side?: "end" }>;
+  Aside: StaticPart<"aside", { side?: "end" | undefined }>;
   Header: StaticPart<"header", {  }>;
   HeaderRow: StaticPart<"div", {  }>;
   Label: StaticPart<"p", {  }>;
@@ -12,6 +12,6 @@ export declare const Page: StaticPart<"div", {  }> & {
   Description: StaticPart<"p", {  }>;
   Meta: StaticPart<"div", {  }>;
   Actions: StaticPart<"div", {  }>;
-  Shell: StaticPart<"div", { fold?: "lg" }>;
+  Shell: StaticPart<"div", { fold?: "lg" | undefined }>;
   ShellNav: StaticPart<"nav", {  }>;
 };

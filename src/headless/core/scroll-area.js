@@ -72,7 +72,7 @@ export const scrollArea = {
       });
     },
     onConnect: send => { send({ type: "mount" }); return () => {}; },
-    /** @type {(send: (e: import("./contract").MachineEvent) => void) => ScrollAreaApi} */
-    api: send => ({ refresh: () => send({ type: "resize" }) })
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {ScrollAreaApi} */ ({ refresh: () => send({ type: "resize" }) })
   })
 };

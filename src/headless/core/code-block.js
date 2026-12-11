@@ -119,8 +119,8 @@ function createCodeBlock(init) {
     props,
     children,
     onConnect: send => { send({ type: "connect" }); return () => {}; },
-    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => CodeBlockState) => CodeBlockApi} */
-    api: send => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {CodeBlockApi} */ ({
       copy: () => send({ type: "copy" }),
       toggle: () => send({ type: "toggle" })
     })

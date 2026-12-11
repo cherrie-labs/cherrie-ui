@@ -4,12 +4,12 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { DateRangeInputSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const DateRangeInput: ((props: ProviderProps<SpecApi<DateRangeInputSpec>, SpecEvents<DateRangeInputSpec>> & { min?: string; max?: string; format?: "iso" | "long"; weekStart?: string; weekends?: boolean; today?: string; now?: string; start?: string; end?: string; nameStart?: string; nameEnd?: string; presets?: string; required?: boolean; disabled?: boolean; readOnly?: boolean; label?: string; labelId?: string; helpId?: string; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string) => void }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Label: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  Description: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+export declare const DateRangeInput: ((props: ProviderProps<SpecApi<DateRangeInputSpec>, SpecEvents<DateRangeInputSpec>> & { min?: string | undefined; max?: string | undefined; format?: "iso" | "long" | undefined; weekStart?: string | undefined; weekends?: boolean | undefined; today?: string | undefined; now?: string | undefined; start?: string | undefined; end?: string | undefined; nameStart?: string | undefined; nameEnd?: string | undefined; presets?: string | undefined; required?: boolean | undefined; disabled?: boolean | undefined; readOnly?: boolean | undefined; label?: string | undefined; labelId?: string | undefined; helpId?: string | undefined; value?: string | null | undefined; defaultValue?: string | null | undefined; onValueChange?: ((value: string) => void) | undefined }) => React.ReactElement) & {
+  Root: StaticPart<"div", {  }>;
+  Label: StaticPart<"span", {  }>;
+  Description: StaticPart<"div", {  }>;
   useApi(): SpecApi<DateRangeInputSpec> | null;
   Headless: HeadlessOf<DateRangeInputSpec>;
 };

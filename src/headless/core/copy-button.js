@@ -204,8 +204,8 @@ export function createCopyButton(init) {
     transition,
     props,
     children,
-    /** @type {(send: (e: MachineEvent) => void, get: () => CopyState) => CopyButtonApi} */
-    api: send => ({
+    /** @param {(e: MachineEvent) => void} send */
+    api: send => /** @satisfies {CopyButtonApi} */ ({
       copy: () => send({ type: "click" })
     })
   });

@@ -44,7 +44,7 @@ const CAMEL = /([a-z0-9])(?=[A-Z])/g;
  *   refresh: () => void,
  *   open: () => void,
  *   close: () => void,
- *   build: (items: Array<{ id: string, label: string, level: number }>) => void,
+ *   build: (items: ReadonlyArray<{ id: string, label: string, level: number }>) => void,
  *   fromHeadings: (root?: string, selector?: string) => number,
  * }} TableOfContentsApi
  */
@@ -380,15 +380,15 @@ function createToc(init) {
       ];
     },
     onConnect: send => { send({ type: "watch" }); return () => {}; },
-    /** @type {(send: (e: MachineEvent) => void, get: () => TocState) => TableOfContentsApi} */
-    api: (send, get) => ({
+    /** @param {(e: MachineEvent) => void} send @param {() => TocState} get */
+    api: (send, get) => /** @satisfies {TableOfContentsApi} */ ({
       /** 링크·절을 다시 재고 지금 절을 고른다 */
       refresh: () => send({ type: "watch" }),
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),
       /**
        * 목록을 items 로 다시 그린다. level 3 은 바로 앞 level 2 아래의 하위 목록
-       * @param {TocItem[]} items
+       * @param {ReadonlyArray<TocItem>} items
        */
       build: items => send({ type: "build", items }),
       /**

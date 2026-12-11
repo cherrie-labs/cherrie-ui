@@ -120,7 +120,7 @@ function createStat(init) {
     transition,
     props: () => bundle(),
     children: (s, part) => (part === "root" ? digits(s) : undefined),
-    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => StatState) => StatApi} */
-    api: send => ({ set: value => send({ type: "set", value }) })
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {StatApi} */ ({ set: (/** @type {string | number} */ value) => send({ type: "set", value }) })
   });
 }

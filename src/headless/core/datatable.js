@@ -96,10 +96,10 @@ export function parseSort(v) {
 /**
  * 명령형 API
  * @typedef {{
- *   setRows: (rows: Array<{ key: string | number, cells?: Record<string, unknown> }>, opts?: { total?: number, page?: number, announce?: boolean, id?: number }) => void,
+ *   setRows: (rows: ReadonlyArray<{ key: string | number, cells?: Record<string, unknown> }>, opts?: { total?: number, page?: number, announce?: boolean, id?: number }) => void,
  *   isLatest: (id: number | null | undefined) => boolean,
- *   sync: (data: { rows?: Array<{ key: string | number, cells?: Record<string, unknown> }>, hidden?: string[], loading?: boolean, total?: number, page?: number, selected?: string[], expanded?: string[], current?: string | null }) => void,
- *   setHidden: (cols: string[]) => void,
+ *   sync: (data: { rows?: ReadonlyArray<{ key: string | number, cells?: Record<string, unknown> }>, hidden?: readonly string[], loading?: boolean, total?: number, page?: number, selected?: readonly string[], expanded?: readonly string[], current?: string | null }) => void,
+ *   setHidden: (cols: readonly string[]) => void,
  *   setLoading: (on: boolean) => void,
  *   getSelection: () => string[],
  *   clearSelection: () => void,
@@ -339,7 +339,7 @@ function createDataTable(init) {
    * @param {Effect[]} fx @param {K} name @param {import("./contract").EmitDetail<DatatableEvents[K]>} detail @param {{ cancelable?: boolean, then?: MachineEvent }} [more]
    */
   function emit(fx, name, detail, more) {
-    fx.push(/** @type {import("./contract").Emit<DatatableEvents, K>} */ ({ type: "emit", target: root, name: `cherrie-datatable:${name}`, detail, ...more }));
+    fx.push(/** @satisfies {import("./contract").Emit<DatatableEvents, K>} */ ({ type: "emit", target: root, name: `cherrie-datatable:${name}`, detail, ...more }));
   }
   /** 응답 id 가 마지막 요청의 것인가(id 를 주지 않았거나 클라이언트 모드면 늘 참) @param {State} s @param {unknown} id */
   const latest = (s, id) => !s.server || id === undefined || id === null || num(id, -1) === s.reqId;
@@ -869,25 +869,25 @@ function createDataTable(init) {
     // 그리기·앱이 주는 자료와 타이머가 되부르는 사건은 사용자 조작이 아니다(제어 값 관문을 지나지 않는다)
     facts: ["connect", "say", "announce", "navigate", "rows", "sync", "hidden", "loading", "current", "refresh", "clear-selection", "lock-at", "lock-body", "lock-cols", "lock-resize", "relock"],
     after: (prev, next, send) => { if (next.viewSeq !== prev.viewSeq) send({ type: "$view" }); },
-    /** @type {(send: (e: MachineEvent) => void, get: () => State) => DatatableApi} */
-    api: (send, get) => ({
+    /** @param {(e: MachineEvent) => void} send @param {() => State} get */
+    api: (send, get) => /** @satisfies {DatatableApi} */ ({
       /** 행 자료를 통째로 바꾼다(불러오는 중을 푼다). 서버 모드는 opts.total·page, 알림을 끄려면 announce: false. opts.id(요청 사건의 detail.id)를 주면 마지막 요청의 응답만 받는다 */
-      setRows: (/** @type {unknown} */ rows, /** @type {unknown} */ opts) => send({ type: "rows", rows, opts }),
+      setRows: (/** @type {ReadonlyArray<{ key: string | number, cells?: Record<string, unknown> }>} */ rows, /** @type {{ total?: number, page?: number, announce?: boolean, id?: number }=} */ opts) => send({ type: "rows", rows, opts }),
       /** 이 응답 id(요청 사건의 detail.id)가 마지막 요청의 것인가. setRows 가 받을지 미리 본다(그리기·앱이 옛 응답의 행을 들이지 않게) */
-      isLatest: (/** @type {unknown} */ id) => latest(/** @type {State} */ (get()), id),
+      isLatest: (/** @type {number | null | undefined} */ id) => latest(/** @type {State} */ (get()), id),
       /** 그리기가 처음 붙을 때 자료와 이어받을 상태를 넘긴다 */
-      sync: (/** @type {unknown} */ data) => send({ type: "sync", data }),
+      sync: (/** @type {{ rows?: ReadonlyArray<{ key: string | number, cells?: Record<string, unknown> }>, hidden?: readonly string[], loading?: boolean, total?: number, page?: number, selected?: readonly string[], expanded?: readonly string[], current?: string | null }} */ data) => send({ type: "sync", data }),
       /** 숨긴 열(검색에서 뺀다) */
-      setHidden: (/** @type {unknown} */ cols) => send({ type: "hidden", cols }),
-      setLoading: (/** @type {unknown} */ on) => send({ type: "loading", on: !!on }),
+      setHidden: (/** @type {readonly string[]} */ cols) => send({ type: "hidden", cols }),
+      setLoading: (/** @type {boolean} */ on) => send({ type: "loading", on: !!on }),
       getSelection: () => /** @type {State} */ (get()).selected.slice(),
       clearSelection: () => send({ type: "clear-selection", user: false }),
       /** 상세가 열린 행을 표시한다(aria-current). 지우려면 null */
-      setCurrent: (/** @type {unknown} */ key) => send({ type: "current", key }),
+      setCurrent: (/** @type {string | null} */ key) => send({ type: "current", key }),
       refresh: () => send({ type: "refresh" }),
       /** 칸 폭이 바뀐 뒤(글꼴을 다 받은 뒤 등) 잠근 열 폭을 풀고 다시 잰다 */
       relock: () => send({ type: "relock" }),
-      announce: (/** @type {unknown} */ text) => send({ type: "announce", text })
+      announce: (/** @type {string} */ text) => send({ type: "announce", text })
     }),
     onConnect: send => { send({ type: "connect" }); return () => {}; }
   });

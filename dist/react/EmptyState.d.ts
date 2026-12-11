@@ -3,8 +3,8 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const EmptyState: StaticPart<"section", { tone?: "danger"; density?: "compact" }> & {
-  Mark: StaticPart<"div", { art?: boolean; wiggle?: boolean }>;
+export declare const EmptyState: StaticPart<"section", { tone?: "danger" | undefined; density?: "compact" | undefined }> & {
+  Mark: StaticPart<"div", { art?: boolean | undefined; wiggle?: boolean | undefined }>;
   Title: StaticPart<"h3", {  }>;
   Text: StaticPart<"p", {  }>;
   Actions: StaticPart<"div", {  }>;

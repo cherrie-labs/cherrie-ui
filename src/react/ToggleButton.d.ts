@@ -3,10 +3,10 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { ToggleButtonSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const ToggleButton: ((props: ProviderProps<SpecApi<ToggleButtonSpec>, SpecEvents<ToggleButtonSpec>> & { radio?: boolean; disabled?: boolean; managed?: boolean; pressed?: boolean; defaultPressed?: boolean; onPressedChange?: (pressed: boolean) => void }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"button">, "variant" | "size" | "iconOnly"> & { as?: React.ElementType; variant?: "outline"; size?: "sm"; iconOnly?: boolean } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+export declare const ToggleButton: ((props: ProviderProps<SpecApi<ToggleButtonSpec>, SpecEvents<ToggleButtonSpec>> & { radio?: boolean | undefined; disabled?: boolean | undefined; managed?: boolean | undefined; pressed?: boolean | undefined; defaultPressed?: boolean | undefined; onPressedChange?: ((pressed: boolean) => void) | undefined }) => React.ReactElement) & {
+  Root: StaticPart<"button", { variant?: "outline" | undefined; size?: "sm" | undefined; iconOnly?: boolean | undefined }>;
   useApi(): SpecApi<ToggleButtonSpec> | null;
   Headless: HeadlessOf<ToggleButtonSpec>;
 };

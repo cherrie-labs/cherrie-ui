@@ -518,15 +518,15 @@ export function createDateRangeInput(init) {
     transition,
     props,
     children,
-    /** @type {(send: Send, get: () => RangeState) => DateRangeInputApi} */
-    api: (send, get) => ({
+    /** @param {Send} send @param {() => RangeState} get */
+    api: (send, get) => /** @satisfies {DateRangeInputApi} */ ({
       getValue: () => ({ start: get().start, end: get().end }),
-      setValue: (a, b) => send({ type: "set-range", value: `${a || ""}/${b || ""}` }),
-      setOptions: patch => send({ type: "set-options", patch }),
+      setValue: (/** @type {string | null | undefined} */ a, /** @type {string | null | undefined} */ b) => send({ type: "set-range", value: `${a || ""}/${b || ""}` }),
+      setOptions: (/** @type {{ min?: string | null; max?: string | null; isDisabled?: ((d: Date, iso: string) => boolean) | null; format?: "iso" | "long"; }} */ patch) => send({ type: "set-options", patch }),
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),
-      setDisabled: on => send({ type: "set-state", patch: { disabled: !!on } }),
-      setReadOnly: on => send({ type: "set-state", patch: { readOnly: !!on } }),
+      setDisabled: (/** @type {boolean} */ on) => send({ type: "set-state", patch: { disabled: !!on } }),
+      setReadOnly: (/** @type {boolean} */ on) => send({ type: "set-state", patch: { readOnly: !!on } }),
       validate: () => { send({ type: "commit" }); return !get().error; }
     })
   });

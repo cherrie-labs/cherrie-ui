@@ -281,8 +281,8 @@ export function createOverflowList(init) {
     children,
     controls: CONTROLS,
     facts: ["toggle"],
-    /** @type {(send: Send, get: () => OverflowState) => OverflowListApi} */
-    api: (send, get) => ({
+    /** @param {Send} send @param {() => OverflowState} get */
+    api: (send, get) => /** @satisfies {OverflowListApi} */ ({
       refresh: () => send({ type: "ol-measure" }),
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),

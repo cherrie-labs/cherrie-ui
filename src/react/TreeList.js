@@ -4,7 +4,7 @@ import { treeList as spec } from "../headless/core/tree-list.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/tree-list.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
@@ -14,63 +14,63 @@ const describe = createDescribe({ "tree-list": classes });
 const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "TreeList" });
 
 /** 헤드리스 부위 root. 체크 트리는 checkable 옵션(바닐라 data-checkable) */
-const TreeListRoot = React.forwardRef(/**
- * @param {import("./shared.js").PartProps & { wrap?: boolean }} props
- * @param {React.ForwardedRef<Element>} ref
+const TreeListRoot = forwardPart(/**
+ * @param {import("./shared.js").PartProps & { wrap?: boolean | undefined }} props
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TreeListRoot({ className, children, wrap, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Root), { "role": "tree", ...props, ref, className: cx("cherrie-tree", wrap && "cherrie-tree--wrap", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Root), { "role": "tree", ...props, ref, className: cx("cherrie-tree", wrap && "cherrie-tree--wrap", className) }, children);
 });
 TreeListRoot.displayName = "TreeList.Root";
 
 /** 헤드리스 부위 item. 가지 항목은 aria-expanded 를 달고 바로 안에 Group 하나를 둔다 */
-const TreeListItem = React.forwardRef(/**
+const TreeListItem = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TreeListItem({ className, children, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Item), { "role": "treeitem", ...props, ref, className: cx(className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Item), { "role": "treeitem", ...props, ref, className: cx(className) }, children);
 });
 TreeListItem.displayName = "TreeList.Item";
 
 /** 디자인만의 부위(div) */
-const TreeListRow = React.forwardRef(/**
+const TreeListRow = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TreeListRow({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-tree__row", className) }, children);
 });
 TreeListRow.displayName = "TreeList.Row";
 
 /** 디자인만의 부위(span). 누르면 펼침만 바꾸는 갈매기 자리. 안에 caret-right 아이콘을 둔다 */
-const TreeListCaret = React.forwardRef(/**
+const TreeListCaret = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TreeListCaret({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), "data-cherrie-part": "caret", "aria-hidden": "true", ...props, ref, className: cx("cherrie-tree__caret", className) }, children);
 });
 TreeListCaret.displayName = "TreeList.Caret";
 
 /** 디자인만의 부위(span). 항목 이름. 헤드리스가 aria-label 과 글자 찾기에 쓴다 */
-const TreeListLabel = React.forwardRef(/**
+const TreeListLabel = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TreeListLabel({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), "data-cherrie-part": "label", ...props, ref, className: cx("cherrie-tree__label", className) }, children);
 });
 TreeListLabel.displayName = "TreeList.Label";
 
 /** 헤드리스 부위 group */
-const TreeListGroup = React.forwardRef(/**
+const TreeListGroup = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TreeListGroup({ className, children, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Group), { "role": "group", ...props, ref, className: cx(className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Group), { "role": "group", ...props, ref, className: cx(className) }, children);
 });
 TreeListGroup.displayName = "TreeList.Group";
 
 // 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const TreeList = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(checkable)·제어 값(value, expanded)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { checkable?: boolean; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string | null) => void; expanded?: readonly string[] | null; defaultExpanded?: readonly string[] | null; onExpandedChange?: (expanded: readonly string[]) => void }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { checkable?: boolean | undefined; value?: string | null | undefined; defaultValue?: string | null | undefined; onValueChange?: ((value: string | null) => void) | undefined; expanded?: readonly string[] | null | undefined; defaultExpanded?: readonly string[] | null | undefined; onExpandedChange?: ((expanded: string[]) => void) | undefined }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
   return h(H, props);

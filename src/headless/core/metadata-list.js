@@ -115,10 +115,10 @@ function createMetadataList(init) {
     transition,
     props,
     children,
-    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => MetaState) => MetadataListApi} */
-    api: send => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {MetadataListApi} */ ({
       /** 그 단추의 값을 복사한다(옛 Cherrie.metadataList.copy). 단추는 항목 열쇠로 준다 */
-      copy: key => send({ type: "copy", key })
+      copy: (/** @type {string} */ key) => send({ type: "copy", key })
     })
   });
 }

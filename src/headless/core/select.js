@@ -484,10 +484,10 @@ export function createSelect(init) {
       send({ type: "mount" });
       return () => {};
     },
-    /** @type {(send: Send, get: () => SelectState) => SelectApi} */
-    api: send => ({
+    /** @param {Send} send */
+    api: send => /** @satisfies {SelectApi} */ ({
       /** opts.focus === false 면 초점을 옮기지 않고, opts.sheet === false 면 휴대폰에서도 팝업으로 연다(미리보기의 열린 견본) */
-      open: opts => send({ type: "open", focus: !(opts && opts.focus === false), sheet: !(opts && opts.sheet === false) }),
+      open: (/** @type {{ focus?: boolean; sheet?: boolean; } | undefined} */ opts) => send({ type: "open", focus: !(opts && opts.focus === false), sheet: !(opts && opts.sheet === false) }),
       close: () => send({ type: "close" })
     })
   });

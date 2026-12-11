@@ -203,8 +203,8 @@ export function createHoverCard(init) {
     transition,
     props,
     controls: hoverCard.controls,
-    /** @type {(send: (e: MachineEvent) => void, get: () => HoverCardState) => HoverCardApi} */
-    api: send => ({
+    /** @param {(e: MachineEvent) => void} send */
+    api: send => /** @satisfies {HoverCardApi} */ ({
       open: () => send({ type: "show" }),
       close: () => send({ type: "hide" })
     })

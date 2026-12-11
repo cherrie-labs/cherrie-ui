@@ -284,8 +284,8 @@ export function createFieldValidate(init) {
     transition,
     props,
     children: (/** @type {FieldState} */ s, /** @type {string} */ part, /** @type {(e: MachineEvent) => void} */ send, /** @type {string | undefined} */ key) => (part === "error" && key !== undefined ? errorChildren(boxText(s, key)) : undefined),
-    /** @type {(send: (e: MachineEvent) => void, get: () => FieldState) => FieldValidateApi} */
-    api: (send, get) => ({
+    /** @param {(e: MachineEvent) => void} send @param {() => FieldState} get */
+    api: (send, get) => /** @satisfies {FieldValidateApi} */ ({
       /** 지금 틀렸다고 표시한 칸의 열쇠 */
       invalid: () => Object.entries(get().marks).filter(([, m]) => m.on).map(([k]) => k)
     })

@@ -4,10 +4,10 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { ScrollAreaSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const ScrollArea: ((props: ProviderProps<SpecApi<ScrollAreaSpec>, SpecEvents<ScrollAreaSpec>> & { tabindex?: string }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"div">, "orientation"> & { as?: React.ElementType; orientation?: "horizontal" } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+export declare const ScrollArea: ((props: ProviderProps<SpecApi<ScrollAreaSpec>, SpecEvents<ScrollAreaSpec>> & { tabindex?: string | undefined }) => React.ReactElement) & {
+  Root: StaticPart<"div", { orientation?: "horizontal" | undefined }>;
   useApi(): SpecApi<ScrollAreaSpec> | null;
   Headless: HeadlessOf<ScrollAreaSpec>;
 };

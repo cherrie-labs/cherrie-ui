@@ -263,11 +263,11 @@ function propSource(props) {
  * 부품 명세 하나로 React 컴포넌트를 만든다.
  * 돌려준 것은 공급자 컴포넌트이고, 부위마다 부위 이름을 낙타 대문자로 바꾼 부위 컴포넌트를 속성으로 단다(root → Root, sourceOption → SourceOption).
  * 타입 인자 다섯은 명세가 싣는 타입 전용 정보다(명령형 API, 사건 표, 부위 표, 옵션 표, 제어 값 표). 코어가 내는 명세는 모두 적혀 있다
- * @template {import("../core/contract").ApiShape} [A=import("../core/contract").ApiShape]
- * @template {Record<string, unknown>} [E=Record<string, unknown>]
+ * @template {import("../core/contract").ApiObjectNotPartNames} [A=import("../core/contract").ApiShape]
+ * @template {object} [E=Record<string, unknown>]
  * @template {Record<string, string>} [PT=Record<string, string>]
- * @template {Record<string, unknown>} [O=Record<string, unknown>]
- * @template {Record<string, unknown>} [C=Record<string, unknown>]
+ * @template {object} [O=Record<string, unknown>]
+ * @template {object} [C=Record<string, unknown>]
  * @param {import("../core/contract").ComponentSpec<A, E, PT, O, C>} spec
  * @param {import("./types.js").CreateOptions} [opts]
  *   decorateElement: 중첩 부품(명세의 nested)이 만들어 넣는 요소에 디자인을 적는 바닐라 꼴 갈고리(디자인 묶음의 createDecorator())

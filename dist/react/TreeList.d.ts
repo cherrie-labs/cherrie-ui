@@ -4,15 +4,15 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { TreeListSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const TreeList: ((props: ProviderProps<SpecApi<TreeListSpec>, SpecEvents<TreeListSpec>> & { checkable?: boolean; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string | null) => void; expanded?: readonly string[] | null; defaultExpanded?: readonly string[] | null; onExpandedChange?: (expanded: readonly string[]) => void }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"ul">, "wrap"> & { as?: React.ElementType; wrap?: boolean } & React.RefAttributes<HTMLElementTagNameMap["ul"]>>;
-  Item: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"li"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["li"]>>;
-  Row: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Caret: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  Label: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  Group: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"ul"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["ul"]>>;
+export declare const TreeList: ((props: ProviderProps<SpecApi<TreeListSpec>, SpecEvents<TreeListSpec>> & { checkable?: boolean | undefined; value?: string | null | undefined; defaultValue?: string | null | undefined; onValueChange?: ((value: string | null) => void) | undefined; expanded?: readonly string[] | null | undefined; defaultExpanded?: readonly string[] | null | undefined; onExpandedChange?: ((expanded: string[]) => void) | undefined }) => React.ReactElement) & {
+  Root: StaticPart<"ul", { wrap?: boolean | undefined }>;
+  Item: StaticPart<"li", {  }>;
+  Row: StaticPart<"div", {  }>;
+  Caret: StaticPart<"span", {  }>;
+  Label: StaticPart<"span", {  }>;
+  Group: StaticPart<"ul", {  }>;
   useApi(): SpecApi<TreeListSpec> | null;
   Headless: HeadlessOf<TreeListSpec>;
 };

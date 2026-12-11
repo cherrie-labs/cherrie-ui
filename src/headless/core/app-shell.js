@@ -175,8 +175,8 @@ function createAppShell(init) {
       const top = stack.list()[stack.list().length - 1];
       if (top) top.close();
     },
-    /** @type {(send: (e: import("./contract").MachineEvent) => void) => AppShellApi} */
-    api: send => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {AppShellApi} */ ({
       /**
        * 상세 칸 열기. opener 는 닫을 때 초점을 돌려줄 요소의 id(행을 눌러 연 경우). 없으면 열 때 초점이 있던 요소로 돌아간다
        * @param {string} id

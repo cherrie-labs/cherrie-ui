@@ -45,8 +45,8 @@ export const topNav = {
       return part === "root" ? bundle({ "data-scrolled": flag(s.scrolled) }) : bundle();
     },
     onConnect: send => { send({ type: "watch" }); return () => {}; },
-    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => { scrolled: boolean, target: string }) => TopNavApi} */
-    api: send => ({ refresh: () => send({ type: "watch" }) })
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {TopNavApi} */ ({ refresh: () => send({ type: "watch" }) })
   })
 };
 

@@ -189,12 +189,12 @@ function createNav(init) {
       if (!channel) return () => {};
       return channel.subscribe((/** @type {unknown} */ index, /** @type {unknown} */ from) => { if (from !== me) send({ type: "synced", index }); });
     },
-    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => NavState) => SidebarApi} */
-    api: send => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {SidebarApi} */ ({
       /** 하위 목록 여닫기: 목록 id, 정한 값(없으면 뒤집기) */
-      toggle: (id, open) => send({ type: "toggle", id, open }),
+      toggle: (/** @type {string} */ id, /** @type {boolean | undefined} */ open) => send({ type: "toggle", id, open }),
       /** 순번(0부터)의 항목을 고른다 */
-      select: index => send({ type: "select", index })
+      select: (/** @type {number} */ index) => send({ type: "select", index })
     })
   });
 }

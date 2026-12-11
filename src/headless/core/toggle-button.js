@@ -95,9 +95,9 @@ export function createToggleButton(init) {
     transition,
     props,
     controls: toggleButton.controls,
-    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => ToggleState) => ToggleButtonApi} */
-    api: (send, get) => ({
-      set: on => send({ type: "set", pressed: !!on }),
+    /** @param {(e: import("./contract").MachineEvent) => void} send @param {() => ToggleState} get */
+    api: (send, get) => /** @satisfies {ToggleButtonApi} */ ({
+      set: (/** @type {boolean} */ on) => send({ type: "set", pressed: !!on }),
       toggle: () => send({ type: "toggle" }),
       isOn: () => get().pressed
     })

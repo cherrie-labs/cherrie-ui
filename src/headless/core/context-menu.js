@@ -368,10 +368,10 @@ export function createContextMenu(init) {
     initial,
     transition,
     props,
-    /** @type {(send: Send, get: () => CtxState) => ContextMenuApi} */
-    api: send => ({
+    /** @param {Send} send */
+    api: send => /** @satisfies {ContextMenuApi} */ ({
       /** 영역의 이 점에 연다. target 은 쓰지 않는다(영역이 대상이다) */
-      open: (x, y) => send({ type: "open-at", x, y }),
+      open: (/** @type {number} */ x, /** @type {number} */ y) => send({ type: "open-at", x, y }),
       close: () => send({ type: "close", returnFocus: true })
     })
   });

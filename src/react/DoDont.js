@@ -16,7 +16,7 @@ DoDontRoot.displayName = "DoDont";
 
 /** 부위(figure). --do 는 표시 클래스(CSS 규칙 없음, 기본이 하기) */
 const DoDontItem = forwardPart(/**
- * @param {import("./shared.js").PartProps & { verdict?: "do" | "dont" }} props
+ * @param {import("./shared.js").PartProps & { verdict?: "do" | "dont" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function DoDontItem({ as, className, children, verdict, ...props }, ref) {
   const tag = as || "figure";

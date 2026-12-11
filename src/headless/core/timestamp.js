@@ -107,7 +107,7 @@ function createTimestamp(init) {
     props: (s, part) => (part === "root" ? bundle({ "data-swap": flag(s.swap) }) : bundle()),
     children: (s, part) => (part === "root" ? [s.text] : undefined),
     onConnect: send => { send({ type: "start" }); return () => {}; },
-    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => TimestampState) => TimestampApi} */
-    api: send => ({ refresh: () => send({ type: "refresh" }) })
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {TimestampApi} */ ({ refresh: () => send({ type: "refresh" }) })
   });
 }

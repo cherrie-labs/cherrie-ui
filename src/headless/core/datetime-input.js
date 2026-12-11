@@ -22,7 +22,7 @@ import { ERROR_PART, errorProps, errorChildren, ERROR_OWNER } from "./field-erro
  * 명령형 API
  * @typedef {{
  *   getValue: () => string,
- *   setValue: (iso: string) => void,
+ *   setValue: (iso: string | null) => void,
  *   setOptions: (patch: { min?: string | null, max?: string | null, timeMin?: string | null, timeMax?: string | null, timeStep?: string | null }) => void,
  *   setDisabled: (on: boolean) => void,
  *   setReadOnly: (on: boolean) => void,
@@ -283,13 +283,13 @@ export function createDatetimeInput(init) {
     transition,
     props,
     children,
-    /** @type {(send: (e: MachineEvent) => void, get: () => DtState) => DatetimeInputApi} */
-    api: (send, get) => ({
+    /** @param {(e: MachineEvent) => void} send @param {() => DtState} get */
+    api: (send, get) => /** @satisfies {DatetimeInputApi} */ ({
       getValue: () => get().value,
-      setValue: iso => send({ type: "set-value", value: iso }),
-      setOptions: patch => send({ type: "set-options", patch }),
-      setDisabled: on => send({ type: "set-state", patch: { disabled: !!on } }),
-      setReadOnly: on => send({ type: "set-state", patch: { readOnly: !!on } }),
+      setValue: (/** @type {string | null} */ iso) => send({ type: "set-value", value: iso }),
+      setOptions: (/** @type {{ min?: string | null; max?: string | null; timeMin?: string | null; timeMax?: string | null; timeStep?: string | null; }} */ patch) => send({ type: "set-options", patch }),
+      setDisabled: (/** @type {boolean} */ on) => send({ type: "set-state", patch: { disabled: !!on } }),
+      setReadOnly: (/** @type {boolean} */ on) => send({ type: "set-state", patch: { readOnly: !!on } }),
       // 안쪽 칸의 확정은 안쪽 부품이 한다. 여기서는 합친 값의 범위와 필수(한쪽만 찬 칸)를 본다
       validate: () => { send({ type: "focusout", inside: false }); return !get().error && (!get().required || !!get().value); }
     })

@@ -795,16 +795,16 @@ function createCalendar(init) {
     transition,
     props,
     children,
-    /** @type {(send: (e: MachineEvent) => void, get: () => CalState) => CalendarApi} */
-    api: (send, get) => ({
+    /** @param {(e: MachineEvent) => void} send @param {() => CalState} get */
+    api: (send, get) => /** @satisfies {CalendarApi} */ ({
       getValue: () => get().cal.value,
       getRange: () => ({ start: get().cal.start, end: get().cal.end }),
-      setValue: iso => send({ type: "set-single", value: iso || "" }),
-      setRange: (a, b) => send({ type: "set-range", start: a || "", end: b || "" }),
-      setMarks: (map, /** @type {{ label?: string } | undefined} */ opts) => send({ type: "patch", patch: { marks: map || {}, ...(opts && opts.label !== undefined ? { markLabel: opts.label || "" } : {}) } }),
-      mark: (map, /** @type {{ label?: string } | undefined} */ opts) => send({ type: "patch", patch: { marks: map || {}, ...(opts && opts.label !== undefined ? { markLabel: opts.label || "" } : {}) } }),
-      setView: (y, m) => send({ type: "view", y, m }),
-      setOptions: patch => send({ type: "patch", patch: patch || {} }),
+      setValue: (/** @type {string | null | undefined} */ iso) => send({ type: "set-single", value: iso || "" }),
+      setRange: (/** @type {string | null | undefined} */ a, /** @type {string | null | undefined} */ b) => send({ type: "set-range", start: a || "", end: b || "" }),
+      setMarks: (/** @type {Record<string, number | boolean | { count?: number; }> | null | undefined} */ map, /** @type {{ label?: string } | undefined} */ opts) => send({ type: "patch", patch: { marks: map || {}, ...(opts && opts.label !== undefined ? { markLabel: opts.label || "" } : {}) } }),
+      mark: (/** @type {Record<string, number | boolean | { count?: number; }> | null | undefined} */ map, /** @type {{ label?: string } | undefined} */ opts) => send({ type: "patch", patch: { marks: map || {}, ...(opts && opts.label !== undefined ? { markLabel: opts.label || "" } : {}) } }),
+      setView: (/** @type {number} */ y, /** @type {number} */ m) => send({ type: "view", y, m }),
+      setOptions: (/** @type {{ mode?: "single" | "range"; weekStart?: number; months?: number; min?: string; max?: string; isDisabled?: ((d: Date, iso: string) => boolean) | null; weekends?: boolean; disableWeekends?: boolean; marks?: Record<string, number | boolean | { count?: number; }>; markLabel?: string; name?: string; nameStart?: string; nameEnd?: string; month?: string; today?: string; value?: string; start?: string; end?: string; } | undefined} */ patch) => send({ type: "patch", patch: patch || {} }),
       reset: () => send({ type: "reset" }),
       focus: () => send({ type: "focus" })
     })

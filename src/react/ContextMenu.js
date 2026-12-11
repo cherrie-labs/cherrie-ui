@@ -4,7 +4,7 @@ import { contextMenu as spec } from "../headless/core/context-menu.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/context-menu.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
@@ -14,81 +14,81 @@ const describe = createDescribe({ "context-menu": classes });
 const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "ContextMenu" });
 
 /** 헤드리스 부위 root. 오른쪽 단추·메뉴 키·Shift+F10·길게 누르기를 받는 영역. 모양은 작성자가 고른다(List 등) */
-const ContextMenuTrigger = React.forwardRef(/**
+const ContextMenuTrigger = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function ContextMenuTrigger({ className, children, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx(className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Root), { ...props, ref, className: cx(className) }, children);
 });
 ContextMenuTrigger.displayName = "ContextMenu.Trigger";
 
 /** 헤드리스 부위 target. 연 자리의 대상. 고른 사건의 detail.target 이다 */
-const ContextMenuTarget = React.forwardRef(/**
+const ContextMenuTarget = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function ContextMenuTarget({ className, children, ...props }, ref) {
-  return h(H.Target, { ...props, ref, className: cx(className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Target), { ...props, ref, className: cx(className) }, children);
 });
 ContextMenuTarget.displayName = "ContextMenu.Target";
 
 /** 헤드리스 부위 content */
-const ContextMenuContent = React.forwardRef(/**
+const ContextMenuContent = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function ContextMenuContent({ className, children, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Content), { "popover": "manual", ...props, ref, className: cx("cherrie-menu", "cherrie-context-menu", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Content), { "popover": "manual", ...props, ref, className: cx("cherrie-menu", "cherrie-context-menu", className) }, children);
 });
 ContextMenuContent.displayName = "ContextMenu.Content";
 
 /** 디자인만의 부위(div) */
-const ContextMenuLabel = React.forwardRef(/**
+const ContextMenuLabel = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function ContextMenuLabel({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), "role": "presentation", ...props, ref, className: cx("cherrie-menu__label", className) }, children);
 });
 ContextMenuLabel.displayName = "ContextMenu.Label";
 
 /** 헤드리스 부위 item. 하위 메뉴를 여는 항목은 aria-haspopup=menu·aria-controls 를 달고, 끝에 「›」 아이콘(svg.cherrie-icon.cherrie-context-menu__next, caret-right)을 작성자가 둔다 */
-const ContextMenuItem = React.forwardRef(/**
- * @param {import("./shared.js").PartProps & { tone?: "danger" }} props
- * @param {React.ForwardedRef<Element>} ref
+const ContextMenuItem = forwardPart(/**
+ * @param {import("./shared.js").PartProps & { tone?: "danger" | undefined }} props
+ * @param {React.ForwardedRef<unknown>} ref
  */ function ContextMenuItem({ className, children, tone, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Item), { "type": "button", ...props, ref, className: cx("cherrie-menu__item", {"danger":"cherrie-menu__item--danger"}[/** @type {NonNullable<typeof tone>} */ (tone)], className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Item), { "type": "button", ...props, ref, className: cx("cherrie-menu__item", {"danger":"cherrie-menu__item--danger"}[/** @type {NonNullable<typeof tone>} */ (tone)], className) }, children);
 });
 ContextMenuItem.displayName = "ContextMenu.Item";
 
 /** 디자인만의 부위(span) */
-const ContextMenuItemText = React.forwardRef(/**
+const ContextMenuItemText = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function ContextMenuItemText({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-menu__text", className) }, children);
 });
 ContextMenuItemText.displayName = "ContextMenu.ItemText";
 
 /** 디자인만의 부위(div). 하위 메뉴를 여는 항목과 그 하위 메뉴를 감싼다 */
-const ContextMenuSub = React.forwardRef(/**
+const ContextMenuSub = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function ContextMenuSub({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-context-menu__sub", className) }, children);
 });
 ContextMenuSub.displayName = "ContextMenu.Sub";
 
 /** 헤드리스 부위 submenu */
-const ContextMenuSubContent = React.forwardRef(/**
+const ContextMenuSubContent = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function ContextMenuSubContent({ className, children, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Submenu), { "hidden": true, ...props, ref, className: cx("cherrie-menu", "cherrie-context-menu__submenu", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Submenu), { "hidden": true, ...props, ref, className: cx("cherrie-menu", "cherrie-context-menu__submenu", className) }, children);
 });
 ContextMenuSubContent.displayName = "ContextMenu.SubContent";
 
 /** 디자인만의 부위(hr) */
-const ContextMenuSeparator = React.forwardRef(/**
+const ContextMenuSeparator = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function ContextMenuSeparator({ as, className, children, ...props }, ref) {
   return h(as || "hr", { ...((as || "hr") === "button" ? { "type": "button" } : {}), "role": "separator", ...props, ref, className: cx("cherrie-menu__sep", className) }, children);
 });
@@ -97,7 +97,7 @@ ContextMenuSeparator.displayName = "ContextMenu.Separator";
 // 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const ContextMenu = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(contentId)·제어 값(없음)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { contentId?: string }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { contentId?: string | undefined }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
   return h(H, props);

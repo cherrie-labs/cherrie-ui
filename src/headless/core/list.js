@@ -175,10 +175,10 @@ export function createList(init) {
     transition,
     controls: CONTROLS,
     props,
-    /** @type {(send: Send, get: () => ListState) => ListApi} */
-    api: send => ({
+    /** @param {Send} send */
+    api: send => /** @satisfies {ListApi} */ ({
       /** data-value 가 value 인 항목을 고른다(누른 것과 같다: 초점도 옮긴다) */
-      select: value => send({ type: "select", value })
+      select: (/** @type {string} */ value) => send({ type: "select", value })
     })
   });
 }

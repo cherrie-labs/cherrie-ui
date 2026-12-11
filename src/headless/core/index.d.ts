@@ -3,8 +3,8 @@
  * 계약 타입은 contract.d.ts 하나에 있고 여기서는 다시 내보내기만 한다.
  * 내보낸 이름·인자 수·반환이 index.js 와 맞는지는 tools/types/check-dts.mjs 가 구현에서 뽑은 선언과 기계로 대조한다.
  * index.js 에 내보내기를 더하면 여기에도 한 줄을 더한다.
- * 명세마다 부위 이름을 ComponentSpec<"root" | …> 로 적는다. 구현의 부위 이름과 맞는지도 check-dts.mjs 가 본다
- * (어긋나면 고칠 줄을 알려 준다). React 연결 층이 이 이름으로 부위 컴포넌트의 타입을 만든다.
+ * 명세의 타입(<이름>Spec: 명령형 API, 사건 표, 부위 표, 옵션 표, 제어 값 표)은 spec-types.d.ts 에 생성된다.
+ * 부위 표가 구현의 부위와 맞는지도 check-dts.mjs 가 본다. React 연결 층이 이 타입으로 부위 컴포넌트·사건 prop·API 의 타입을 만든다.
  */
 import type {
   ApiShape, AttrValue, ComponentSpec, ControlSpec, Effect, EventName, Handler, Machine, MachineEvent, PropBundle, Ref, VNode

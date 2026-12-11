@@ -3,7 +3,7 @@ import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
 export declare const Timeline: StaticPart<"ol", {  }> & {
-  Item: StaticPart<"li", { tone?: "info" | "success" | "warning" | "danger" }>;
+  Item: StaticPart<"li", { tone?: "info" | "success" | "warning" | "danger" | undefined }>;
   Dot: StaticPart<"span", {  }>;
   Body: StaticPart<"div", {  }>;
   Time: StaticPart<"time", {  }>;

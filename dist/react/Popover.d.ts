@@ -4,16 +4,16 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { PopoverSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const Popover: ((props: ProviderProps<SpecApi<PopoverSpec>, SpecEvents<PopoverSpec>> & { popover?: string; tabindex?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }) => React.ReactElement) & {
-  Anchor: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Trigger: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Content: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"div">, "side" | "align"> & { as?: React.ElementType; side?: "top"; align?: "end" } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Title: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"h2"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["h2"]>>;
-  Body: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Footer: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Close: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+export declare const Popover: ((props: ProviderProps<SpecApi<PopoverSpec>, SpecEvents<PopoverSpec>> & { popover?: string | undefined; tabindex?: string | undefined; open?: boolean | undefined; defaultOpen?: boolean | undefined; onOpenChange?: ((open: boolean) => void) | undefined }) => React.ReactElement) & {
+  Anchor: StaticPart<"div", {  }>;
+  Trigger: StaticPart<"button", {  }>;
+  Content: StaticPart<"div", { side?: "top" | undefined; align?: "end" | undefined }>;
+  Title: StaticPart<"h2", {  }>;
+  Body: StaticPart<"div", {  }>;
+  Footer: StaticPart<"div", {  }>;
+  Close: StaticPart<"button", {  }>;
   useApi(): SpecApi<PopoverSpec> | null;
   Headless: HeadlessOf<PopoverSpec>;
 };

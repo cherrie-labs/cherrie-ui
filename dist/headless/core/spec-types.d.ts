@@ -64,7 +64,7 @@ export type ChatPanelEvents = { open: {}, close: {} };
 export type CodeBlockApi = { copy: () => void, toggle: () => void };
 
 export type ComboboxApi = {
-  setOptions: (list: Array<{ value: string, label: string, icon?: string, meta?: string, group?: string, disabled?: boolean, selected?: boolean }>, meta?: { id?: number, q?: string }) => void,
+  setOptions: (list: ReadonlyArray<{ value: string, label: string, icon?: string, meta?: string, group?: string, disabled?: boolean, selected?: boolean }>, meta?: { id?: number, q?: string }) => void,
   setLoading: (on: boolean) => void,
   setValue: (value: string | number | null, label?: string) => void,
   getValue: () => string,
@@ -81,8 +81,8 @@ export type ComboboxEvents = {
 
 export type CommandPaletteApi = DialogApi & {
   toggle: () => void,
-  setItems: (items: Array<{ id?: string, name: string, group?: string, hint?: string, icon?: string, kbd?: string | string[],
-    keywords?: string | string[], children?: unknown[], placeholder?: string }>) => void,
+  setItems: (items: ReadonlyArray<{ id?: string, name: string, group?: string, hint?: string, icon?: string, kbd?: string | readonly string[],
+    keywords?: string | readonly string[], children?: readonly unknown[], placeholder?: string }>) => void,
 };
 
 export type CommandPaletteEvents = DialogEvents & {
@@ -106,10 +106,10 @@ export type CopyButtonApi = { copy: () => void };
 export type CopyButtonEvents = { done: { text: string, ok: boolean } };
 
 export type DatatableApi = {
-  setRows: (rows: Array<{ key: string | number, cells?: Record<string, unknown> }>, opts?: { total?: number, page?: number, announce?: boolean, id?: number }) => void,
+  setRows: (rows: ReadonlyArray<{ key: string | number, cells?: Record<string, unknown> }>, opts?: { total?: number, page?: number, announce?: boolean, id?: number }) => void,
   isLatest: (id: number | null | undefined) => boolean,
-  sync: (data: { rows?: Array<{ key: string | number, cells?: Record<string, unknown> }>, hidden?: string[], loading?: boolean, total?: number, page?: number, selected?: string[], expanded?: string[], current?: string | null }) => void,
-  setHidden: (cols: string[]) => void,
+  sync: (data: { rows?: ReadonlyArray<{ key: string | number, cells?: Record<string, unknown> }>, hidden?: readonly string[], loading?: boolean, total?: number, page?: number, selected?: readonly string[], expanded?: readonly string[], current?: string | null }) => void,
+  setHidden: (cols: readonly string[]) => void,
   setLoading: (on: boolean) => void,
   getSelection: () => string[],
   clearSelection: () => void,
@@ -162,7 +162,7 @@ export type DateRangeInputEvents = { change: { start: string, end: string } };
 
 export type DatetimeInputApi = {
   getValue: () => string,
-  setValue: (iso: string) => void,
+  setValue: (iso: string | null) => void,
   setOptions: (patch: { min?: string | null, max?: string | null, timeMin?: string | null, timeMax?: string | null, timeStep?: string | null }) => void,
   setDisabled: (on: boolean) => void,
   setReadOnly: (on: boolean) => void,
@@ -181,7 +181,7 @@ export type FieldValidateEvents = { valid: {}, invalid: { fields: Array<Element 
 
 export type FilterBarApi = { open: () => void, close: () => void, reset: () => void, count: () => number, isOpen: () => boolean };
 
-export type FormLayoutApi = { showSummary: (errors: Array<{ id: string, message: string }>) => void, hideSummary: () => void, focusField: (id: string) => void };
+export type FormLayoutApi = { showSummary: (errors: ReadonlyArray<{ id: string, message: string }>) => void, hideSummary: () => void, focusField: (id: string) => void };
 
 export type FrameApi = { refresh: () => void };
 
@@ -210,8 +210,8 @@ export type MobileMenuApi = DialogApi;
 export type MobileMenuEvents = DialogEvents;
 
 export type MultiSelectApi = {
-  setOptions: (list: Array<{ value: string, label: string, icon?: string, meta?: string, group?: string, disabled?: boolean, selected?: boolean }>) => void,
-  setValue: (values: string | string[] | null) => void,
+  setOptions: (list: ReadonlyArray<{ value: string, label: string, icon?: string, meta?: string, group?: string, disabled?: boolean, selected?: boolean }>) => void,
+  setValue: (values: string | readonly string[] | null) => void,
   getValue: () => string[],
   open: () => void,
   close: () => void,
@@ -222,7 +222,7 @@ export type MultiSelectEvents = {
   change: { values: string[], options: Array<{ value: string, label: string, icon?: string, meta?: string, group?: string, disabled?: boolean, selected?: boolean }> },
 };
 
-export type NumberInputApi = { getValue: () => number | null, setValue: (value: unknown) => void, refresh: () => void };
+export type NumberInputApi = { getValue: () => number | null, setValue: (value: number | string | null) => void, refresh: () => void };
 
 export type NumberInputEvents = { change: { value: number | null, valid: boolean } };
 
@@ -286,7 +286,7 @@ export type TableOfContentsApi = {
   refresh: () => void,
   open: () => void,
   close: () => void,
-  build: (items: Array<{ id: string, label: string, level: number }>) => void,
+  build: (items: ReadonlyArray<{ id: string, label: string, level: number }>) => void,
   fromHeadings: (root?: string, selector?: string) => number,
 };
 
@@ -298,11 +298,11 @@ export type TabsEvents = { change: { tab: Element | null } };
 
 export type TagInputApi = {
   getValue: () => string[],
-  setValue: (values?: string[] | null) => void,
-  add: (tags: string | string[]) => number,
+  setValue: (values?: readonly string[] | null) => void,
+  add: (tags: string | readonly string[]) => number,
   clear: () => void,
   setValidator: (fn: ((text: string) => unknown) | null) => void,
-  setSuggestions: (list?: Array<string | { value?: string, label?: string, icon?: string, meta?: string, group?: string, disabled?: boolean }>) => void,
+  setSuggestions: (list?: ReadonlyArray<string | { value?: string, label?: string, icon?: string, meta?: string, group?: string, disabled?: boolean }>) => void,
 };
 
 export type TagInputEvents = { change: { values: string[], invalid: string[] } };
@@ -345,7 +345,7 @@ export type ToggleButtonEvents = { change: { pressed: boolean } };
 
 export type ToggleGroupApi = {
   value: () => string | string[] | null,
-  set: (v: string | string[] | null) => void,
+  set: (v: string | readonly string[] | null) => void,
 };
 
 export type ToggleGroupEvents = { change: { value: string | string[] | null } };
@@ -367,19 +367,19 @@ export type TreeListEvents = {
 };
 
 export type UploadApi = {
-  progress: (row: unknown, fraction: number) => void,
-  fail: (row: unknown, message: string) => void,
-  remove: (row: unknown) => void,
+  progress: (row: string | { readonly id?: string } | null, fraction: number) => void,
+  fail: (row: string | { readonly id?: string } | null, message: string) => void,
+  remove: (row: string | { readonly id?: string } | null) => void,
   rows: () => Array<{ id: string, name: string, status: string, progress: number, closing: boolean }>,
 };
 
 export type UploadEvents = {
   files: {
-    files: Array<{ readonly name: string, readonly size: number, readonly type: string }>,
+    files: File[],
     rows: Array<Element | null>,
-    rejected: Array<{ file: { readonly name: string, readonly size: number, readonly type: string }, reason: string }>,
+    rejected: Array<{ file: File, reason: string }>,
   },
-  remove: { file: { readonly name: string, readonly size: number, readonly type: string } | null },
+  remove: { file: File | null },
 };
 
 /** accordion (src/headless/core/accordion.js) */
@@ -514,7 +514,7 @@ export type DatatableSpec = ComponentSpec<
   DatatableEvents,
   { root: "div"; toolbar: "div"; bulk: "div"; search: "input"; filter: "button"; action: "button"; clear: "button"; count: "span"; head: "th"; sort: "button"; "select-all": "input"; body: "tbody"; row: "tr"; select: "input"; expand: "button"; "clear-search": "button"; page: "button"; size: "select"; live: "div" },
   { mode: "" | "server"; pageSize: number; total: number; rowOpen: boolean; search: string },
-  { sort: string; selected: readonly string[]; expanded: readonly string[]; search: string; pageSize: number; page: number }
+  { sort: string; selected: string[]; expanded: string[]; search: string; pageSize: number; page: number }
 >;
 
 /** date-input (src/headless/core/date-input.js) */
@@ -676,7 +676,7 @@ export type MultiSelectSpec = ComponentSpec<
   MultiSelectEvents,
   { root: "div"; input: "input"; source: "select"; sourceOption: "option"; tagList: "span"; clear: "button"; toggle: "button"; values: "span"; listbox: "div"; live: "div" },
   { disabled: boolean; readOnly: boolean; invalid: boolean; name: string; placeholder: string; maxVisible: number; max: number; emptyText: string },
-  { value: readonly string[] }
+  { value: string[] }
 >;
 
 /** number-input (src/headless/core/number-input.js) */
@@ -829,7 +829,7 @@ export type TagInputSpec = ComponentSpec<
   TagInputEvents,
   { root: "div"; control: "div"; input: "input"; tags: "span"; source: "select"; sourceOption: "option"; values: "span"; error: "div"; listbox: "div"; live: "div" },
   { disabled: boolean; readOnly: boolean; max: number; validate: "email"; pattern: string; invalidText: string; initial: string; name: string; placeholder: string; describedBy: string },
-  { value: readonly string[] }
+  { value: string[] }
 >;
 
 /** time-input (src/headless/core/time-input.js) */
@@ -919,7 +919,7 @@ export type TreeListSpec = ComponentSpec<
   TreeListEvents,
   { root: "ul"; item: "li"; group: "ul" },
   { checkable: boolean },
-  { value: string | null; expanded: readonly string[] }
+  { value: string | null; expanded: string[] }
 >;
 
 /** upload (src/headless/core/upload.js) */

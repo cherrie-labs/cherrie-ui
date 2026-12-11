@@ -24,7 +24,7 @@ import { listenRequests } from "./request.js";
  */
 const BASELINE = "first";
 
-/** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
+/** 타입 인자를 가리지 않는 명세 @typedef {import("../core/contract").AnySpec} ComponentSpec */
 /** @typedef {import("../core/contract").Ref} Ref */
 
 /** @param {string} s */

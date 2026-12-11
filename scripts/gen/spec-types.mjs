@@ -23,7 +23,7 @@ const upper = s => `${s[0].toUpperCase()}${s.slice(1)}`;
 
 /** 제어 값이 알리는 값의 타입(ControlSpec.type). 알리는 값이 없음일 수 있으면(nullable) null 을 더한다 */
 export const controlType = c => {
-  const t = c.type === 'boolean' ? 'boolean' : c.type === 'string' ? 'string' : c.type === 'number' ? 'number' : c.type === 'string[]' ? 'readonly string[]' : 'unknown';
+  const t = c.type === 'boolean' ? 'boolean' : c.type === 'string' ? 'string' : c.type === 'number' ? 'number' : c.type === 'string[]' ? 'string[]' : 'unknown';
   return c.nullable ? `${t} | null` : t;
 };
 

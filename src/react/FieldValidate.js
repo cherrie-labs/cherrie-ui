@@ -4,7 +4,7 @@ import { fieldValidate as spec } from "../headless/core/field-validate.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/field-validate.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
@@ -14,29 +14,29 @@ const describe = createDescribe({ "field-validate": classes });
 const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "FieldValidate" });
 
 /** 헤드리스 부위 error. 헤드리스가 칸마다 처음 틀릴 때 만드는 오류 문장 칸. 칸을 감싼 [data-cherrie-part="field"] 끝, 없으면 칸 바로 뒤. React·Vue 는 늘 칸 바로 뒤에 그린다(칸이 묶음의 마지막이면 같은 자리) */
-const FieldValidateError = React.forwardRef(/**
+const FieldValidateError = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function FieldValidateError({ className, children, ...props }, ref) {
-  return h(H.Error, { ...props, ref, className: cx("cherrie-field__error", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Error), { ...props, ref, className: cx("cherrie-field__error", className) }, children);
 });
 FieldValidateError.displayName = "FieldValidate.Error";
 
 /** 헤드리스 부위 root. 검사할 폼. 모양 클래스는 작성자가 고른다(cherrie-stack 등) */
-const FieldValidateForm = React.forwardRef(/**
+const FieldValidateForm = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["form"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function FieldValidateForm({ className, children, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx(className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Root), { ...props, ref, className: cx(className) }, children);
 });
 FieldValidateForm.displayName = "FieldValidate.Form";
 
 /** 헤드리스 부위 control. 폼 안의 입력 칸(input·select·textarea). 헤드리스가 제출 때마다 다시 찾고 validity 를 읽는다. 모양은 TextField 등 각 부품의 클래스 */
-const FieldValidateControl = React.forwardRef(/**
+const FieldValidateControl = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["input"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function FieldValidateControl({ className, children, ...props }, ref) {
-  return h(H.Control, { ...props, ref, className: cx(className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Control), { ...props, ref, className: cx(className) }, children);
 });
 FieldValidateControl.displayName = "FieldValidate.Control";
 

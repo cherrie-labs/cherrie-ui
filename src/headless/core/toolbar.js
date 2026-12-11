@@ -258,7 +258,7 @@ export function createToolbar(init) {
       send({ type: "mount" });
       return () => {};
     },
-    /** @type {(send: Send, get: () => BarState) => ToolbarApi} */
-    api: send => ({ update: () => send({ type: "resize" }) })
+    /** @param {Send} send */
+    api: send => /** @satisfies {ToolbarApi} */ ({ update: () => send({ type: "resize" }) })
   });
 }

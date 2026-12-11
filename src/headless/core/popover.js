@@ -146,8 +146,8 @@ export function createPopover(init) {
     controls: popover.controls,
     // 열림은 브라우저 popover 가 원천이다(popovertarget, 바깥 누르기, Esc)
     facts: ["toggle"],
-    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => PopoverState) => PopoverApi} */
-    api: send => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {PopoverApi} */ ({
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" })
     })

@@ -26,7 +26,7 @@ import { errorProps, errorChildren, describedBy, invalidAttrs, ERROR_OWNER } fro
 
 /**
  * 명령형 API
- * @typedef {{ getValue: () => number | null, setValue: (value: unknown) => void, refresh: () => void }} NumberInputApi
+ * @typedef {{ getValue: () => number | null, setValue: (value: number | string | null) => void, refresh: () => void }} NumberInputApi
  */
 /**
  * 사건(cherrie-number-input:<사건>)과 detail
@@ -376,10 +376,10 @@ export function createNumberInput(init) {
     children,
     // 처음부터 범위 밖이면 그 문장을 입력 칸의 setCustomValidity 에도 건다(옛 스크립트와 같다)
     onConnect: send => { if (initial.error) send({ type: "sync-validity" }); return () => send({ type: "hold-stop" }); },
-    /** @type {(send: (e: MachineEvent) => void, get: () => NumberState) => NumberInputApi} */
-    api: (send, get) => ({
+    /** @param {(e: MachineEvent) => void} send @param {() => NumberState} get */
+    api: (send, get) => /** @satisfies {NumberInputApi} */ ({
       getValue: () => get().value,
-      setValue: v => send({ type: "set-value", value: v }),
+      setValue: (/** @type {number | string | null} */ v) => send({ type: "set-value", value: v }),
       refresh: () => {}
     })
   });

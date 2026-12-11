@@ -121,10 +121,10 @@ function createStepper(init) {
       return [` (${s.labels[kindAt(s, i)]})`];
     },
     controls: stepper.controls,
-    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => StepState) => StepperApi} */
-    api: (send, get) => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send @param {() => StepState} get */
+    api: (send, get) => /** @satisfies {StepperApi} */ ({
       /** 단계 옮기기: index 앞은 끝남, index 는 지금, 뒤는 예정. 단계 수를 주면 모두 끝난다 */
-      set: index => send({ type: "set", index }),
+      set: (/** @type {number} */ index) => send({ type: "set", index }),
       get: () => get().index
     })
   });

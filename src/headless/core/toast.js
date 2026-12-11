@@ -236,13 +236,14 @@ export function createToast(init) {
     };
   }
 
+  /** @type {import("./contract").Machine<ToastState, ToastApi> & { getState(): ToastState }} */
   const m = createMachine({
     initial,
     transition,
     props,
     children: (s, part, send) => (part === "status" || part === "alert" ? s.items.filter(t => listOf(t) === part).map(t => view(t, send)) : undefined),
-    /** @type {(send: (e: MachineEvent) => void, get: () => ToastState) => ToastApi} */
-    api: send => ({
+    /** @param {(e: MachineEvent) => void} send */
+    api: send => /** @satisfies {ToastApi} */ ({
       /** 띄우고 { id, close } 를 돌려준다(옛 스크립트는 { el, close }) */
       /** @param {ToastOptions} [opts] */
       show: opts => {
@@ -251,7 +252,7 @@ export function createToast(init) {
         const id = `${base}-${/** @type {ToastState} */ (m.getState()).seq}`;
         return { id, close: () => send({ type: "close-toast", id }) };
       },
-      dismiss: id => send({ type: "dismiss", id })
+      dismiss: (/** @type {string} */ id) => send({ type: "dismiss", id })
     })
   });
   return m;

@@ -3,13 +3,13 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { TimeInputSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const TimeInput: ((props: ProviderProps<SpecApi<TimeInputSpec>, SpecEvents<TimeInputSpec>> & { name?: string; inputName?: string; inputValue?: string; step?: string; min?: string; max?: string; hour12?: string; required?: boolean; disabled?: boolean; readOnly?: boolean; described?: string; label?: string; now?: string; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string) => void }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Label: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"label"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["label"]>>;
-  InputGroup: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Input: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"input"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["input"]>>;
+export declare const TimeInput: ((props: ProviderProps<SpecApi<TimeInputSpec>, SpecEvents<TimeInputSpec>> & { name?: string | undefined; inputName?: string | undefined; inputValue?: string | undefined; step?: string | undefined; min?: string | undefined; max?: string | undefined; hour12?: string | undefined; required?: boolean | undefined; disabled?: boolean | undefined; readOnly?: boolean | undefined; described?: string | undefined; label?: string | undefined; now?: string | undefined; value?: string | null | undefined; defaultValue?: string | null | undefined; onValueChange?: ((value: string) => void) | undefined }) => React.ReactElement) & {
+  Root: StaticPart<"div", {  }>;
+  Label: StaticPart<"label", {  }>;
+  InputGroup: StaticPart<"div", {  }>;
+  Input: StaticPart<"input", {  }>;
   useApi(): SpecApi<TimeInputSpec> | null;
   Headless: HeadlessOf<TimeInputSpec>;
 };

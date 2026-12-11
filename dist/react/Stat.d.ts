@@ -4,18 +4,18 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { StatSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const Stat: ((props: ProviderProps<SpecApi<StatSpec>, SpecEvents<StatSpec>> & { text?: string; format?: "exact" | "compact"; decimals?: string; locale?: string }) => React.ReactElement) & {
-  Group: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"div">, "variant"> & { as?: React.ElementType; variant?: "joined" } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Item: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"div">, "interactive"> & { as?: React.ElementType; interactive?: boolean } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Label: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Value: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Number: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  Unit: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  Delta: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"div">, "tone"> & { as?: React.ElementType; tone?: "success" | "danger" } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Vs: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  Spark: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+export declare const Stat: ((props: ProviderProps<SpecApi<StatSpec>, SpecEvents<StatSpec>> & { text?: string | undefined; format?: "exact" | "compact" | undefined; decimals?: string | undefined; locale?: string | undefined }) => React.ReactElement) & {
+  Group: StaticPart<"div", { variant?: "joined" | undefined }>;
+  Item: StaticPart<"div", { interactive?: boolean | undefined }>;
+  Label: StaticPart<"div", {  }>;
+  Value: StaticPart<"div", {  }>;
+  Number: StaticPart<"span", {  }>;
+  Unit: StaticPart<"span", {  }>;
+  Delta: StaticPart<"div", { tone?: "success" | "danger" | undefined }>;
+  Vs: StaticPart<"span", {  }>;
+  Spark: StaticPart<"div", {  }>;
   useApi(): SpecApi<StatSpec> | null;
   Headless: HeadlessOf<StatSpec>;
 };

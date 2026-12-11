@@ -135,10 +135,10 @@ function createChart(init) {
     initial,
     transition,
     props,
-    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => ChartState) => ChartApi} */
-    api: send => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {ChartApi} */ ({
       /** 가리킨 점(그리기가 셈한 번호) */
-      point: i => send({ type: "point", index: Number(i) }),
+      point: (/** @type {number} */ i) => send({ type: "point", index: Number(i) }),
       clear: () => send({ type: "clear" })
     })
   });

@@ -110,11 +110,12 @@ function createTimer(init) {
     return next.state === "running" ? { ...next, autoDone: true } : next;
   }
 
+  /** 네 사건의 detail 은 같은 꼴이다. 표시는 사건 이름 전체에 건다(어느 사건의 detail 과도 안 맞으면 오류) @typedef {keyof TimerEvents} TimerEventName */
   /**
-   * @template {keyof TimerEvents} K
+   * @template {TimerEventName} K
    * @param {TimerState} s @param {K} name @param {import("./contract").Effect[]} fx
    */
-  const emit = (s, name, fx) => fx.push(/** @type {import("./contract").Emit<TimerEvents, K>} */ ({
+  const emit = (s, name, fx) => fx.push(/** @satisfies {import("./contract").Emit<TimerEvents, TimerEventName>} */ ({
     type: "emit", target: ref("root"), name: `cherrie-${init.name}:${name}`,
     detail: { state: s.state, elapsed: elapsed(s), remaining: remaining(s) }
   }));
@@ -250,8 +251,8 @@ function createTimer(init) {
     props,
     children,
     onConnect: send => { send({ type: "connect" }); return () => {}; },
-    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => TimerState) => TimerApi} */
-    api: (send, get) => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send @param {() => TimerState} get */
+    api: (send, get) => /** @satisfies {TimerApi} */ ({
       start: () => send({ type: "start" }),
       pause: () => send({ type: "pause" }),
       reset: () => send({ type: "reset" }),

@@ -209,10 +209,10 @@ function createPagination(init) {
       return [prev, { tag: "ul", key: "list", attrs: { "data-cherrie-part": "list" }, children: items }, position, next];
     },
     controls: pagination.controls,
-    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => PageState) => PaginationApi} */
-    api: (send, get) => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send @param {() => PageState} get */
+    api: (send, get) => /** @satisfies {PaginationApi} */ ({
       /** set(3) · set(3, true)(조용히) · set({ total, page, count, size, silent }) */
-      set: (arg, silent) => {
+      set: (/** @type {number | { total?: number; page?: number; count?: number | null; size?: number; silent?: boolean; }} */ arg, /** @type {boolean | undefined} */ silent) => {
         const obj = typeof arg === "object" && arg;
         send({ type: "set", patch: obj ? arg : { page: arg }, silent: obj ? !!arg.silent : !!silent });
       },

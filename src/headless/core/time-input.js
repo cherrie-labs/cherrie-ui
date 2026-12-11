@@ -424,11 +424,11 @@ export function createTimeInput(init) {
     transition,
     props,
     children,
-    /** @type {(send: (e: MachineEvent) => void, get: () => TimeState) => TimeInputApi} */
-    api: (send, get) => ({
+    /** @param {(e: MachineEvent) => void} send @param {() => TimeState} get */
+    api: (send, get) => /** @satisfies {TimeInputApi} */ ({
       getValue: () => get().value,
-      setValue: hhmm => send({ type: "set-value", value: hhmm }),
-      setOptions: patch => send({ type: "set-options", patch }),
+      setValue: (/** @type {string | null} */ hhmm) => send({ type: "set-value", value: hhmm }),
+      setOptions: (/** @type {{ min?: string | null; max?: string | null; step?: number | string; hour12?: boolean; }} */ patch) => send({ type: "set-options", patch }),
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),
       validate: () => { send({ type: "commit" }); return !get().error; }

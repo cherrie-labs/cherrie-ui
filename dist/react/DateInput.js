@@ -5,47 +5,47 @@ import { dateInput as spec } from "../headless/core/date-input.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/date-input.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 const h = React.createElement;
 const describe = createDescribe({ "date-input": classes });
 const H = createComponent(spec, { decorate: describe, displayName: "DateInput" });
-const DateInputClear = React.forwardRef(function DateInputClear2({ className, children, ...props }, ref) {
+const DateInputClear = forwardPart(function DateInputClear2({ className, children, ...props }, ref) {
   return h(H.Clear, { ...props, ref, className: cx("cherrie-btn", "cherrie-btn--ghost", "cherrie-btn--icon", "cherrie-btn--sm", "cherrie-date-input__clear", className) }, children);
 });
 DateInputClear.displayName = "DateInput.Clear";
-const DateInputTrigger = React.forwardRef(function DateInputTrigger2({ className, children, ...props }, ref) {
+const DateInputTrigger = forwardPart(function DateInputTrigger2({ className, children, ...props }, ref) {
   return h(H.Toggle, { ...props, ref, className: cx("cherrie-btn", "cherrie-btn--ghost", "cherrie-btn--icon", "cherrie-btn--sm", "cherrie-date-input__open", className) }, children);
 });
 DateInputTrigger.displayName = "DateInput.Trigger";
-const DateInputPopup = React.forwardRef(function DateInputPopup2({ className, children, ...props }, ref) {
+const DateInputPopup = forwardPart(function DateInputPopup2({ className, children, ...props }, ref) {
   return h(H.Pop, { ...props, ref, className: cx("cherrie-popover", "cherrie-date-input__pop", className) }, children);
 });
 DateInputPopup.displayName = "DateInput.Popup";
-const DateInputHiddenInput = React.forwardRef(function DateInputHiddenInput2({ className, children, ...props }, ref) {
+const DateInputHiddenInput = forwardPart(function DateInputHiddenInput2({ className, children, ...props }, ref) {
   return h(H.Hidden, { ...props, ref, className: cx(className) }, children);
 });
 DateInputHiddenInput.displayName = "DateInput.HiddenInput";
-const DateInputError = React.forwardRef(function DateInputError2({ className, children, ...props }, ref) {
+const DateInputError = forwardPart(function DateInputError2({ className, children, ...props }, ref) {
   return h(H.Error, { ...props, ref, className: cx("cherrie-field__error", className) }, children);
 });
 DateInputError.displayName = "DateInput.Error";
-const DateInputRoot = React.forwardRef(function DateInputRoot2({ className, children, ...props }, ref) {
+const DateInputRoot = forwardPart(function DateInputRoot2({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-field", "cherrie-date-input", className) }, children, h(DateInputHiddenInput), h(DateInputError));
 });
 DateInputRoot.displayName = "DateInput.Root";
-const DateInputLabel = React.forwardRef(function DateInputLabel2({ className, children, ...props }, ref) {
+const DateInputLabel = forwardPart(function DateInputLabel2({ className, children, ...props }, ref) {
   return h(H.Label, { ...props, ref, className: cx("cherrie-field__label", className) }, children);
 });
 DateInputLabel.displayName = "DateInput.Label";
-const DateInputInputGroup = React.forwardRef(function DateInputInputGroup2({ className, children, ...props }, ref) {
+const DateInputInputGroup = forwardPart(function DateInputInputGroup2({ className, children, ...props }, ref) {
   return h(H.Box, { ...props, ref, className: cx("cherrie-input-wrap", "cherrie-date-input__box", className) }, children, h(DateInputClear), h(DateInputTrigger), h(DateInputPopup));
 });
 DateInputInputGroup.displayName = "DateInput.InputGroup";
-const DateInputInput = React.forwardRef(function DateInputInput2({ className, children, ...props }, ref) {
+const DateInputInput = forwardPart(function DateInputInput2({ className, children, ...props }, ref) {
   return h(H.Input, { ...props, ref, className: cx("cherrie-input", className) }, children);
 });
 DateInputInput.displayName = "DateInput.Input";
-const DateInputDescription = React.forwardRef(function DateInputDescription2({ as, className, children, ...props }, ref) {
+const DateInputDescription = forwardPart(function DateInputDescription2({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...(as || "div") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-field__help", className) }, children);
 });
 DateInputDescription.displayName = "DateInput.Description";

@@ -4,15 +4,15 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { SliderSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const Slider: ((props: ProviderProps<SpecApi<SliderSpec>, SpecEvents<SliderSpec>> & { unit?: string; format?: string; min?: string; max?: string; step?: string; disabled?: boolean; value?: number | null; defaultValue?: number | null; onValueChange?: (value: number) => void }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Header: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Label: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"label"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["label"]>>;
-  Value: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"output"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["output"]>>;
-  Input: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"input"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["input"]>>;
-  Scale: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+export declare const Slider: ((props: ProviderProps<SpecApi<SliderSpec>, SpecEvents<SliderSpec>> & { unit?: string | undefined; format?: string | undefined; min?: string | undefined; max?: string | undefined; step?: string | undefined; disabled?: boolean | undefined; value?: number | null | undefined; defaultValue?: number | null | undefined; onValueChange?: ((value: number) => void) | undefined }) => React.ReactElement) & {
+  Root: StaticPart<"div", {  }>;
+  Header: StaticPart<"div", {  }>;
+  Label: StaticPart<"label", {  }>;
+  Value: StaticPart<"output", {  }>;
+  Input: StaticPart<"input", {  }>;
+  Scale: StaticPart<"div", {  }>;
   useApi(): SpecApi<SliderSpec> | null;
   Headless: HeadlessOf<SliderSpec>;
 };

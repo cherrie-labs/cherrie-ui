@@ -377,8 +377,8 @@ export function dialogDef(init, holder, tweak = {}) {
     controls: { ...DIALOG_CONTROLS, ...(ext.controls || {}) },
     // 브라우저가 이미 닫았다는 알림. 제어 중이어도 버리지 않는다(연결 층이 부모에게 알리고 부모 값으로 되돌린다)
     facts: ["native-close"],
-    /** @type {(send: Send, get: () => ExtState) => DialogApi} */
-    api: (send, get) => ({
+    /** @param {Send} send @param {() => ExtState} get */
+    api: (send, get) => /** @satisfies {DialogApi} */ ({
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),
       ...(ext.api ? ext.api(send, get) : {})

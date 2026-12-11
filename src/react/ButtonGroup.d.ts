@@ -2,4 +2,4 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const ButtonGroup: StaticPart<"div", { orientation?: "vertical" }>;
+export declare const ButtonGroup: StaticPart<"div", { orientation?: "vertical" | undefined }>;

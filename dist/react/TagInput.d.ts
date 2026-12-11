@@ -4,15 +4,15 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { TagInputSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const TagInput: ((props: ProviderProps<SpecApi<TagInputSpec>, SpecEvents<TagInputSpec>> & { disabled?: boolean; readOnly?: boolean; max?: number; validate?: "email"; pattern?: string; invalidText?: string; initial?: string; name?: string; placeholder?: string; describedBy?: string; value?: readonly string[] | null; defaultValue?: readonly string[] | null; onValueChange?: (value: readonly string[]) => void }) => React.ReactElement) & {
-  Field: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Control: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Input: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"input"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["input"]>>;
-  Source: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"select"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["select"]>>;
-  Option: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"option"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["option"]>>;
+export declare const TagInput: ((props: ProviderProps<SpecApi<TagInputSpec>, SpecEvents<TagInputSpec>> & { disabled?: boolean | undefined; readOnly?: boolean | undefined; max?: number | undefined; validate?: "email" | undefined; pattern?: string | undefined; invalidText?: string | undefined; initial?: string | undefined; name?: string | undefined; placeholder?: string | undefined; describedBy?: string | undefined; value?: readonly string[] | null | undefined; defaultValue?: readonly string[] | null | undefined; onValueChange?: ((value: string[]) => void) | undefined }) => React.ReactElement) & {
+  Field: StaticPart<"div", {  }>;
+  Root: StaticPart<"div", {  }>;
+  Control: StaticPart<"div", {  }>;
+  Input: StaticPart<"input", {  }>;
+  Source: StaticPart<"select", {  }>;
+  Option: StaticPart<"option", {  }>;
   useApi(): SpecApi<TagInputSpec> | null;
   Headless: HeadlessOf<TagInputSpec>;
 };

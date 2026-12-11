@@ -6,47 +6,47 @@ import { createComponent } from "../headless/react/index.js";
 import { createDescribe, createElementDecorator } from "../design/describe.js";
 import { classes } from "../design/classes/filter-bar.js";
 import { classes as bottomSheetClasses } from "../design/classes/bottom-sheet.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 const h = React.createElement;
 const describe = createDescribe({ "filter-bar": classes, "bottom-sheet": bottomSheetClasses });
 const H = createComponent(spec, { decorate: describe, decorateElement: createElementDecorator(describe), displayName: "FilterBar" });
-const FilterBarToggle = React.forwardRef(function FilterBarToggle2({ className, children, ...props }, ref) {
+const FilterBarToggle = forwardPart(function FilterBarToggle2({ className, children, ...props }, ref) {
   return h(H.Toggle, { ...props, ref, className: cx("cherrie-btn", "cherrie-btn--secondary", "cherrie-btn--sm", "cherrie-filter-bar__sheet-toggle", className) }, children);
 });
 FilterBarToggle.displayName = "FilterBar.Toggle";
-const FilterBarSheet = React.forwardRef(function FilterBarSheet2({ className, children, ...props }, ref) {
+const FilterBarSheet = forwardPart(function FilterBarSheet2({ className, children, ...props }, ref) {
   return h(H.Sheet, { ...props, ref, className: cx("cherrie-bottom-sheet", "cherrie-bottom-sheet--adaptive", "cherrie-filter-bar__sheet", className) }, children);
 });
 FilterBarSheet.displayName = "FilterBar.Sheet";
-const FilterBarRoot = React.forwardRef(function FilterBarRoot2({ className, children, ...props }, ref) {
+const FilterBarRoot = forwardPart(function FilterBarRoot2({ className, children, ...props }, ref) {
   return h(H.Root, { "role": "group", ...props, ref, className: cx("cherrie-filter-bar", className) }, h(H.Slot, { part: "toggle", rank: 1, render: FilterBarToggle }), children == null ? children : h(H.Scope, { ranks: { "toggle": 1 } }, children), h(FilterBarSheet));
 });
 FilterBarRoot.displayName = "FilterBar.Root";
-const FilterBarSearch = React.forwardRef(function FilterBarSearch2({ className, children, ...props }, ref) {
+const FilterBarSearch = forwardPart(function FilterBarSearch2({ className, children, ...props }, ref) {
   return h(React.Fragment, null, h(H.Search, { ...props, ref, className: cx("cherrie-input-wrap", "cherrie-filter-bar__search", className) }, children == null ? children : h(H.Scope, { ranks: { "toggle": 0 } }, children)), h(H.Slot, { part: "toggle", rank: 0, render: FilterBarToggle }));
 });
 FilterBarSearch.displayName = "FilterBar.Search";
-const FilterBarGroup = React.forwardRef(function FilterBarGroup2({ className, children, ...props }, ref) {
+const FilterBarGroup = forwardPart(function FilterBarGroup2({ className, children, ...props }, ref) {
   return h(H.Group, { "role": "group", ...props, ref, className: cx("cherrie-filter-bar__group", className) }, children);
 });
 FilterBarGroup.displayName = "FilterBar.Group";
-const FilterBarLabel = React.forwardRef(function FilterBarLabel2({ as, className, children, ...props }, ref) {
+const FilterBarLabel = forwardPart(function FilterBarLabel2({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...(as || "span") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-filter-bar__label", className) }, children);
 });
 FilterBarLabel.displayName = "FilterBar.Label";
-const FilterBarSeparator = React.forwardRef(function FilterBarSeparator2({ as, className, children, ...props }, ref) {
+const FilterBarSeparator = forwardPart(function FilterBarSeparator2({ as, className, children, ...props }, ref) {
   return h(as || "hr", { ...(as || "hr") === "button" ? { "type": "button" } : {}, "aria-orientation": "vertical", ...props, ref, className: cx("cherrie-filter-bar__sep", className) }, children);
 });
 FilterBarSeparator.displayName = "FilterBar.Separator";
-const FilterBarActions = React.forwardRef(function FilterBarActions2({ as, className, children, ...props }, ref) {
+const FilterBarActions = forwardPart(function FilterBarActions2({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...(as || "div") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-filter-bar__actions", className) }, children);
 });
 FilterBarActions.displayName = "FilterBar.Actions";
-const FilterBarActionLabel = React.forwardRef(function FilterBarActionLabel2({ as, className, children, ...props }, ref) {
+const FilterBarActionLabel = forwardPart(function FilterBarActionLabel2({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...(as || "span") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-filter-bar__action-label", className) }, children);
 });
 FilterBarActionLabel.displayName = "FilterBar.ActionLabel";
-const FilterBarReset = React.forwardRef(function FilterBarReset2({ className, children, ...props }, ref) {
+const FilterBarReset = forwardPart(function FilterBarReset2({ className, children, ...props }, ref) {
   return h(H.Reset, { ...props, ref, className: cx(className) }, children);
 });
 FilterBarReset.displayName = "FilterBar.Reset";

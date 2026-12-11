@@ -4,7 +4,7 @@ import { toggleGroup as spec } from "../headless/core/toggle-group.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/toggle-group.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
@@ -14,27 +14,27 @@ const describe = createDescribe({ "toggle-group": classes });
 const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "ToggleGroup" });
 
 /** 헤드리스 부위 root */
-const ToggleGroupRoot = React.forwardRef(/**
- * @param {import("./shared.js").PartProps & { variant?: "outline" }} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
+const ToggleGroupRoot = forwardPart(/**
+ * @param {import("./shared.js").PartProps & { variant?: "outline" | undefined }} props
+ * @param {React.ForwardedRef<unknown>} ref
  */ function ToggleGroupRoot({ className, children, variant, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-toggle-group", {"outline":"cherrie-toggle-group--outline"}[/** @type {NonNullable<typeof variant>} */ (variant)], className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Root), { ...props, ref, className: cx("cherrie-toggle-group", {"outline":"cherrie-toggle-group--outline"}[/** @type {NonNullable<typeof variant>} */ (variant)], className) }, children);
 });
 ToggleGroupRoot.displayName = "ToggleGroup.Root";
 
 /** 헤드리스 부위 item */
-const ToggleGroupItem = React.forwardRef(/**
- * @param {import("./shared.js").PartProps & { variant?: "outline", size?: "sm", iconOnly?: boolean }} props
- * @param {React.ForwardedRef<Element>} ref
+const ToggleGroupItem = forwardPart(/**
+ * @param {import("./shared.js").PartProps & { variant?: "outline" | undefined, size?: "sm" | undefined, iconOnly?: boolean | undefined }} props
+ * @param {React.ForwardedRef<unknown>} ref
  */ function ToggleGroupItem({ className, children, variant, size, iconOnly, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Item), { "type": "button", ...props, ref, className: cx("cherrie-toggle-button", {"outline":"cherrie-toggle-button--outline"}[/** @type {NonNullable<typeof variant>} */ (variant)], {"sm":"cherrie-toggle-button--sm"}[/** @type {NonNullable<typeof size>} */ (size)], iconOnly && "cherrie-toggle-button--icon", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Item), { "type": "button", ...props, ref, className: cx("cherrie-toggle-button", {"outline":"cherrie-toggle-button--outline"}[/** @type {NonNullable<typeof variant>} */ (variant)], {"sm":"cherrie-toggle-button--sm"}[/** @type {NonNullable<typeof size>} */ (size)], iconOnly && "cherrie-toggle-button--icon", className) }, children);
 });
 ToggleGroupItem.displayName = "ToggleGroup.Item";
 
 // 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const ToggleGroup = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(mode, orientation, inToolbar)·제어 값(없음)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { mode?: "single" | "multiple"; orientation?: "horizontal" | "vertical"; inToolbar?: boolean }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { mode?: "single" | "multiple" | undefined; orientation?: "horizontal" | "vertical" | undefined; inToolbar?: boolean | undefined }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
   return h(H, props);

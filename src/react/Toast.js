@@ -4,7 +4,7 @@ import { toast as spec } from "../headless/core/toast.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/toast.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
@@ -14,38 +14,38 @@ const describe = createDescribe({ "toast": classes });
 const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "Toast" });
 
 /** 헤드리스 부위 status. 헤드리스가 만드는 알림 낭독 칸(role=status) */
-const ToastStatusList = React.forwardRef(/**
+const ToastStatusList = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function ToastStatusList({ className, children, ...props }, ref) {
-  return h(H.Status, { ...props, ref, className: cx("cherrie-toast-region__list", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Status), { ...props, ref, className: cx("cherrie-toast-region__list", className) }, children);
 });
 ToastStatusList.displayName = "Toast.StatusList";
 
 /** 헤드리스 부위 alert. 헤드리스가 만드는 오류 낭독 칸(role=alert) */
-const ToastAlertList = React.forwardRef(/**
+const ToastAlertList = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function ToastAlertList({ className, children, ...props }, ref) {
-  return h(H.Alert, { ...props, ref, className: cx("cherrie-toast-region__list", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Alert), { ...props, ref, className: cx("cherrie-toast-region__list", className) }, children);
 });
 ToastAlertList.displayName = "Toast.AlertList";
 
 /** 헤드리스 부위 root. 알림 영역. 문서에 하나 둔다 */
-const ToastRegion = React.forwardRef(/**
+const ToastRegion = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function ToastRegion({ className, children, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-toast-region", className) }, children, h(ToastStatusList), h(ToastAlertList));
+  return h(/** @type {React.ElementType} */ (H.Root), { ...props, ref, className: cx("cherrie-toast-region", className) }, children, h(ToastStatusList), h(ToastAlertList));
 });
 ToastRegion.displayName = "Toast.Region";
 
 /** 헤드리스 부위 trigger. data-cherrie-toast(JSON)로 띄우는 단추. 문서 어디에 있어도 된다. 모양은 Button 을 작성자가 고른다 */
-const ToastTrigger = React.forwardRef(/**
+const ToastTrigger = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function ToastTrigger({ className, children, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Trigger), { "type": "button", ...props, ref, className: cx(className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Trigger), { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 ToastTrigger.displayName = "Toast.Trigger";
 

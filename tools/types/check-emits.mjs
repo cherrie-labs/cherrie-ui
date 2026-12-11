@@ -27,7 +27,7 @@ export function emitSites(file) {
         // 표시는 객체를 감싼 괄호 바로 앞의 주석에 있다: /** @satisfies {…Emit<…>} */ ({ … })
         const paren = ts.isParenthesizedExpression(node.parent) ? node.parent : null;
         const comment = paren ? text.slice(paren.getFullStart(), paren.getStart(sf)) : "";
-        const m = comment.match(/@(?:satisfies|type)\s*\{[^}]*Emit<\s*([\w.()"/ -]+?),\s*("[\w-]+"|[A-Z]\w*)\s*>/);
+        const m = comment.match(/@satisfies\s*\{[^}]*Emit<\s*([\w.()"/ -]+?),\s*("[\w-]+"|[A-Z]\w*)\s*>/);
         sites.push({ line: sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1, native, marked: !!m, table: m ? m[1].replace(/^import\([^)]*\)\./, "") : null, event: m ? m[2].replace(/"/g, "") : null });
       }
     }

@@ -3,10 +3,10 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { TimestampSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const Timestamp: ((props: ProviderProps<SpecApi<TimestampSpec>, SpecEvents<TimestampSpec>> & { datetime?: string; format?: string; now?: Date | string }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"time">, "size"> & { as?: React.ElementType; size?: "body" } & React.RefAttributes<HTMLElementTagNameMap["time"]>>;
+export declare const Timestamp: ((props: ProviderProps<SpecApi<TimestampSpec>, SpecEvents<TimestampSpec>> & { datetime?: string | undefined; format?: string | undefined; now?: Date | string | undefined }) => React.ReactElement) & {
+  Root: StaticPart<"time", { size?: "body" | undefined }>;
   useApi(): SpecApi<TimestampSpec> | null;
   Headless: HeadlessOf<TimestampSpec>;
 };

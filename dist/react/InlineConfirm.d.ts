@@ -4,16 +4,16 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { InlineConfirmSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const InlineConfirm: ((props: ProviderProps<SpecApi<InlineConfirmSpec>, SpecEvents<InlineConfirmSpec>> & { async?: boolean; busyLabel?: string; idleLabel?: string }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Trigger: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Content: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Text: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"p"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["p"]>>;
-  Actions: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Confirm: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Cancel: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+export declare const InlineConfirm: ((props: ProviderProps<SpecApi<InlineConfirmSpec>, SpecEvents<InlineConfirmSpec>> & { async?: boolean | undefined; busyLabel?: string | undefined; idleLabel?: string | undefined }) => React.ReactElement) & {
+  Root: StaticPart<"div", {  }>;
+  Trigger: StaticPart<"button", {  }>;
+  Content: StaticPart<"div", {  }>;
+  Text: StaticPart<"p", {  }>;
+  Actions: StaticPart<"div", {  }>;
+  Confirm: StaticPart<"button", {  }>;
+  Cancel: StaticPart<"button", {  }>;
   useApi(): SpecApi<InlineConfirmSpec> | null;
   Headless: HeadlessOf<InlineConfirmSpec>;
 };

@@ -3,11 +3,11 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { ToggleGroupSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const ToggleGroup: ((props: ProviderProps<SpecApi<ToggleGroupSpec>, SpecEvents<ToggleGroupSpec>> & { mode?: "single" | "multiple"; orientation?: "horizontal" | "vertical"; inToolbar?: boolean }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"div">, "variant"> & { as?: React.ElementType; variant?: "outline" } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Item: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"button">, "variant" | "size" | "iconOnly"> & { as?: React.ElementType; variant?: "outline"; size?: "sm"; iconOnly?: boolean } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+export declare const ToggleGroup: ((props: ProviderProps<SpecApi<ToggleGroupSpec>, SpecEvents<ToggleGroupSpec>> & { mode?: "single" | "multiple" | undefined; orientation?: "horizontal" | "vertical" | undefined; inToolbar?: boolean | undefined }) => React.ReactElement) & {
+  Root: StaticPart<"div", { variant?: "outline" | undefined }>;
+  Item: StaticPart<"button", { variant?: "outline" | undefined; size?: "sm" | undefined; iconOnly?: boolean | undefined }>;
   useApi(): SpecApi<ToggleGroupSpec> | null;
   Headless: HeadlessOf<ToggleGroupSpec>;
 };

@@ -482,15 +482,15 @@ export function createDateInput(init) {
     transition,
     props,
     children,
-    /** @type {(send: Send, get: () => DateState) => DateInputApi} */
-    api: (send, get) => ({
+    /** @param {Send} send @param {() => DateState} get */
+    api: (send, get) => /** @satisfies {DateInputApi} */ ({
       getValue: () => get().value,
-      setValue: iso => send({ type: "set-value", value: iso }),
-      setOptions: patch => send({ type: "set-options", patch }),
+      setValue: (/** @type {string | null} */ iso) => send({ type: "set-value", value: iso }),
+      setOptions: (/** @type {{ min?: string | null; max?: string | null; isDisabled?: ((d: Date, iso: string) => boolean) | null; format?: "iso" | "long"; }} */ patch) => send({ type: "set-options", patch }),
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),
-      setDisabled: on => send({ type: "set-state", patch: { disabled: !!on } }),
-      setReadOnly: on => send({ type: "set-state", patch: { readOnly: !!on } }),
+      setDisabled: (/** @type {boolean} */ on) => send({ type: "set-state", patch: { disabled: !!on } }),
+      setReadOnly: (/** @type {boolean} */ on) => send({ type: "set-state", patch: { readOnly: !!on } }),
       validate: () => { send({ type: "commit" }); return !get().error; }
     })
   });

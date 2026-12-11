@@ -3,10 +3,10 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { PaginationSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const Pagination: ((props: ProviderProps<SpecApi<PaginationSpec>, SpecEvents<PaginationSpec>> & { total?: number; count?: number; size?: number; page?: number | null; defaultPage?: number | null; onPageChange?: (page: number) => void }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"nav"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["nav"]>>;
+export declare const Pagination: ((props: ProviderProps<SpecApi<PaginationSpec>, SpecEvents<PaginationSpec>> & { total?: number | undefined; count?: number | undefined; size?: number | undefined; page?: number | null | undefined; defaultPage?: number | null | undefined; onPageChange?: ((page: number) => void) | undefined }) => React.ReactElement) & {
+  Root: StaticPart<"nav", {  }>;
   useApi(): SpecApi<PaginationSpec> | null;
   Headless: HeadlessOf<PaginationSpec>;
 };

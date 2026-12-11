@@ -3,10 +3,10 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { CalendarSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const Calendar: ((props: ProviderProps<SpecApi<CalendarSpec>, SpecEvents<CalendarSpec>> & { mode?: "single" | "range"; weekStart?: string; months?: string; min?: string; max?: string; start?: string; end?: string; name?: string; nameStart?: string; nameEnd?: string; weekends?: boolean; marks?: string; markLabel?: string; month?: string; today?: string; now?: string; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string) => void }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+export declare const Calendar: ((props: ProviderProps<SpecApi<CalendarSpec>, SpecEvents<CalendarSpec>> & { mode?: "single" | "range" | undefined; weekStart?: string | undefined; months?: string | undefined; min?: string | undefined; max?: string | undefined; start?: string | undefined; end?: string | undefined; name?: string | undefined; nameStart?: string | undefined; nameEnd?: string | undefined; weekends?: boolean | undefined; marks?: string | undefined; markLabel?: string | undefined; month?: string | undefined; today?: string | undefined; now?: string | undefined; value?: string | null | undefined; defaultValue?: string | null | undefined; onValueChange?: ((value: string) => void) | undefined }) => React.ReactElement) & {
+  Root: StaticPart<"div", {  }>;
   useApi(): SpecApi<CalendarSpec> | null;
   Headless: HeadlessOf<CalendarSpec>;
 };

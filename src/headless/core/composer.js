@@ -127,10 +127,10 @@ function createComposer(init) {
     transition,
     props,
     onConnect: send => { send({ type: "connect" }); return () => {}; },
-    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => ComposerState) => ComposerApi} */
-    api: send => ({
-      setStreaming: on => send({ type: "set-streaming", on: !!on }),
-      setValue: text => send({ type: "set-value", value: text })
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {ComposerApi} */ ({
+      setStreaming: (/** @type {boolean} */ on) => send({ type: "set-streaming", on: !!on }),
+      setValue: (/** @type {string} */ text) => send({ type: "set-value", value: text })
     })
   });
 }

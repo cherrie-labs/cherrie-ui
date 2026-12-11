@@ -3,11 +3,11 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { ToastSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
 export declare const Toast: ((props: ProviderProps<SpecApi<ToastSpec>, SpecEvents<ToastSpec>> & {  }) => React.ReactElement) & {
-  Region: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Trigger: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+  Region: StaticPart<"div", {  }>;
+  Trigger: StaticPart<"button", {  }>;
   useApi(): SpecApi<ToastSpec> | null;
   Headless: HeadlessOf<ToastSpec>;
 };

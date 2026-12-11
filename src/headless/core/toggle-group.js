@@ -21,7 +21,7 @@ import { navigate } from "./listbox.js";
  * 명령형 API. 하나만(single)이면 값은 문자열이나 null, 여러 개면 문자열 배열이다
  * @typedef {{
  *   value: () => string | string[] | null,
- *   set: (v: string | string[] | null) => void,
+ *   set: (v: string | readonly string[] | null) => void,
  * }} ToggleGroupApi
  */
 /**
@@ -167,10 +167,10 @@ export function createToggleGroup(init) {
     initial,
     transition,
     props,
-    /** @type {(send: Send, get: () => GroupState) => ToggleGroupApi} */
-    api: (send, get) => ({
+    /** @param {Send} send @param {() => GroupState} get */
+    api: (send, get) => /** @satisfies {ToggleGroupApi} */ ({
       value: () => valueOf(get()),
-      set: v => send({ type: "set", value: v })
+      set: (/** @type {string | readonly string[] | null} */ v) => send({ type: "set", value: v })
     })
   });
 }

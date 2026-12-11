@@ -149,10 +149,10 @@ function createChat(init) {
     props,
     children,
     onConnect: send => { send({ type: "connect" }); return () => {}; },
-    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => ChatState) => ChatApi} */
-    api: send => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {ChatApi} */ ({
       /** 끝으로 넘긴다(옛 Cherrie.chat.scrollToEnd). smooth=false 면 바로 */
-      scrollToEnd: smooth => send({ type: "scroll-to-end", smooth })
+      scrollToEnd: (/** @type {boolean | undefined} */ smooth) => send({ type: "scroll-to-end", smooth })
     })
   });
 }

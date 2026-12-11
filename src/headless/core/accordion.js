@@ -101,10 +101,10 @@ export const accordion = {
           toggle: ev => { if (ev.newState) send({ type: "native-toggle", key: it.key, force: ev.newState === "open" }); }
         }) : bundle();
       },
-      /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => { items: Item[], wanted: string | null }) => AccordionApi} */
-      api: send => ({
+      /** @param {(e: import("./contract").MachineEvent) => void} send */
+      api: send => /** @satisfies {AccordionApi} */ ({
         /** 절 열고 닫기. 순번(0부터)과, 정한 값(참·거짓)이 없으면 뒤집기. 제어 중이면 요청만 낸다 */
-        toggle: (index, force) => send({ type: "toggle", index, force })
+        toggle: (/** @type {number} */ index, /** @type {boolean | undefined} */ force) => send({ type: "toggle", index, force })
       })
     });
   }

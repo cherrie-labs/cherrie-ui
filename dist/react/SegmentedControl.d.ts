@@ -4,12 +4,12 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { SegmentedSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const SegmentedControl: ((props: ProviderProps<SpecApi<SegmentedSpec>, SpecEvents<SegmentedSpec>> & { value?: string | null; defaultValue?: string | null; onValueChange?: (value: string) => void }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"div">, "size" | "block" | "onSunken"> & { as?: React.ElementType; size?: "sm"; block?: boolean; onSunken?: boolean } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Item: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"label">, "iconOnly"> & { as?: React.ElementType; iconOnly?: boolean } & React.RefAttributes<HTMLElementTagNameMap["label"]>>;
-  Input: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"input"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["input"]>>;
+export declare const SegmentedControl: ((props: ProviderProps<SpecApi<SegmentedSpec>, SpecEvents<SegmentedSpec>> & { value?: string | null | undefined; defaultValue?: string | null | undefined; onValueChange?: ((value: string) => void) | undefined }) => React.ReactElement) & {
+  Root: StaticPart<"div", { size?: "sm" | undefined; block?: boolean | undefined; onSunken?: boolean | undefined }>;
+  Item: StaticPart<"label", { iconOnly?: boolean | undefined }>;
+  Input: StaticPart<"input", {  }>;
   useApi(): SpecApi<SegmentedSpec> | null;
   Headless: HeadlessOf<SegmentedSpec>;
 };

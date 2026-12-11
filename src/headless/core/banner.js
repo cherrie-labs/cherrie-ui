@@ -95,8 +95,8 @@ export function createBanner(init) {
     initial,
     transition,
     props,
-    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => BannerState) => BannerApi} */
-    api: send => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {BannerApi} */ ({
       dismiss: () => send({ type: "dismiss" }),
       show: () => send({ type: "show" })
     })

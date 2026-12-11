@@ -5,11 +5,11 @@ import { scrollArea as spec } from "../headless/core/scroll-area.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/scroll-area.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 const h = React.createElement;
 const describe = createDescribe({ "scroll-area": classes });
 const H = createComponent(spec, { decorate: describe, displayName: "ScrollArea" });
-const ScrollAreaRoot = React.forwardRef(function ScrollAreaRoot2({ className, children, orientation, ...props }, ref) {
+const ScrollAreaRoot = forwardPart(function ScrollAreaRoot2({ className, children, orientation, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-scroll-area", { "horizontal": "cherrie-scroll-area--horizontal" }[orientation], className) }, children);
 });
 ScrollAreaRoot.displayName = "ScrollArea.Root";

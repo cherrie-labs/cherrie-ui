@@ -54,7 +54,7 @@ async function setup() {
     + names.map((n) => `export type ${n}Api = ApiOf<typeof ${n}>;`).join("\n") + "\n");
   const neg = await negativeSource(path.join(dir, "node_modules", PKG.name));
   fs.writeFileSync(path.join(dir, NEG), neg.text);
-  console.log(`음성 사례: 부품 ${neg.counts.components}개, 사건 ${neg.counts.events}개, 명령형 API 메서드 ${neg.counts.methods}개, @ts-expect-error ${neg.counts.cases}개`);
+  console.log(`음성 사례: 부품 ${neg.counts.components}개, 사건 ${neg.counts.events}개, 명령형 API 메서드 ${neg.counts.methods}개, @ts-expect-error ${neg.counts.cases}개, 원천과 정확히 같은지 보는 단언 ${neg.counts.exact}개`);
   return dir;
 }
 

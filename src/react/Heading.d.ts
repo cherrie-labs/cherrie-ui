@@ -2,7 +2,7 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const Heading: StaticPart<"h2", { size?: "1" | 1 | "2" | 2 | "3" | 3 | "4" | 4 | "display" | "display-lg" }> & {
+export declare const Heading: StaticPart<"h2", { size?: "1" | 1 | "2" | 2 | "3" | 3 | "4" | 4 | "display" | "display-lg" | undefined }> & {
   Eyebrow: StaticPart<"p", {  }>;
   Description: StaticPart<"p", {  }>;
   Group: StaticPart<"div", {  }>;

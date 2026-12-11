@@ -119,8 +119,8 @@ function createChatPanel(init) {
     initial,
     transition,
     props,
-    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => ChatPanelState) => ChatPanelApi} */
-    api: send => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {ChatPanelApi} */ ({
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),
       toggle: () => send({ type: "toggle" })

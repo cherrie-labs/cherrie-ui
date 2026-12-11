@@ -4,7 +4,7 @@ import { topNav as spec } from "../headless/core/top-nav.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/top-nav.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
@@ -14,63 +14,63 @@ const describe = createDescribe({ "top-nav": classes });
 const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "TopNav" });
 
 /** 헤드리스 부위 root. 스크롤 상자가 창이 아니면 data-scroll-target 에 상자 id */
-const TopNavRoot = React.forwardRef(/**
+const TopNavRoot = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["header"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TopNavRoot({ className, children, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-top-nav", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Root), { ...props, ref, className: cx("cherrie-top-nav", className) }, children);
 });
 TopNavRoot.displayName = "TopNav.Root";
 
 /** 헤드리스 부위 scroller. data-scroll-target 이 가리키는 스크롤 상자 */
-const TopNavScroller = React.forwardRef(/**
+const TopNavScroller = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TopNavScroller({ className, children, ...props }, ref) {
-  return h(H.Scroller, { ...props, ref, className: cx(className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Scroller), { ...props, ref, className: cx(className) }, children);
 });
 TopNavScroller.displayName = "TopNav.Scroller";
 
 /** 디자인만의 부위(div) */
-const TopNavInner = React.forwardRef(/**
+const TopNavInner = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TopNavInner({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-top-nav__inner", className) }, children);
 });
 TopNavInner.displayName = "TopNav.Inner";
 
 /** 디자인만의 부위(a) */
-const TopNavBrand = React.forwardRef(/**
+const TopNavBrand = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TopNavBrand({ as, className, children, ...props }, ref) {
   return h(as || "a", { ...((as || "a") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-top-nav__brand", className) }, children);
 });
 TopNavBrand.displayName = "TopNav.Brand";
 
 /** 디자인만의 부위(nav) */
-const TopNavLinks = React.forwardRef(/**
+const TopNavLinks = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TopNavLinks({ as, className, children, ...props }, ref) {
   return h(as || "nav", { ...((as || "nav") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-top-nav__links", className) }, children);
 });
 TopNavLinks.displayName = "TopNav.Links";
 
 /** 디자인만의 부위(a). 메뉴를 여는 단추로 쓸 때는 Menu.Trigger 에 같은 클래스(cherrie-top-nav__link)를 단다 */
-const TopNavLink = React.forwardRef(/**
+const TopNavLink = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TopNavLink({ as, className, children, ...props }, ref) {
   return h(as || "a", { ...((as || "a") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-top-nav__link", className) }, children);
 });
 TopNavLink.displayName = "TopNav.Link";
 
 /** 디자인만의 부위(div) */
-const TopNavActions = React.forwardRef(/**
+const TopNavActions = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TopNavActions({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-top-nav__actions", className) }, children);
 });
@@ -79,7 +79,7 @@ TopNavActions.displayName = "TopNav.Actions";
 // 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const TopNav = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(target)·제어 값(없음)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { target?: string }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { target?: string | undefined }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
   return h(H, props);

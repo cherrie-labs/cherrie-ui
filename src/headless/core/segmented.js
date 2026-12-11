@@ -159,10 +159,10 @@ export function createSegmented(init) {
       send({ type: "mount" });
       return () => {};
     },
-    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => SegState) => SegmentedApi} */
-    api: (send, get) => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send @param {() => SegState} get */
+    api: (send, get) => /** @satisfies {SegmentedApi} */ ({
       value: () => { const r = get().radios.find(x => x.checked); return r ? r.value : null; },
-      set: v => send({ type: "set", value: v })
+      set: (/** @type {string} */ v) => send({ type: "set", value: v })
     })
   });
 }

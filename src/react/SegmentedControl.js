@@ -4,7 +4,7 @@ import { segmented as spec } from "../headless/core/segmented.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/segmented.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
@@ -14,45 +14,45 @@ const describe = createDescribe({ "segmented": classes });
 const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "SegmentedControl" });
 
 /** 헤드리스 부위 thumb. 고른 칸을 따라가는 알약. 헤드리스가 만들어 넣는다 */
-const SegmentedControlIndicator = React.forwardRef(/**
+const SegmentedControlIndicator = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["span"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SegmentedControlIndicator({ className, children, ...props }, ref) {
-  return h(H.Thumb, { ...props, ref, className: cx("cherrie-segmented__thumb", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Thumb), { ...props, ref, className: cx("cherrie-segmented__thumb", className) }, children);
 });
 SegmentedControlIndicator.displayName = "SegmentedControl.Indicator";
 
 /** 헤드리스 부위 root. 알약 자리(--_x·--_w)는 헤드리스의 measure 효과가 적는다 */
-const SegmentedControlRoot = React.forwardRef(/**
- * @param {import("./shared.js").PartProps & { size?: "sm", block?: boolean, onSunken?: boolean }} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
+const SegmentedControlRoot = forwardPart(/**
+ * @param {import("./shared.js").PartProps & { size?: "sm" | undefined, block?: boolean | undefined, onSunken?: boolean | undefined }} props
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SegmentedControlRoot({ className, children, size, block, onSunken, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-segmented", {"sm":"cherrie-segmented--sm"}[/** @type {NonNullable<typeof size>} */ (size)], block && "cherrie-segmented--block", onSunken && "cherrie-segmented--on-sunken", className) }, h(SegmentedControlIndicator), children);
+  return h(/** @type {React.ElementType} */ (H.Root), { ...props, ref, className: cx("cherrie-segmented", {"sm":"cherrie-segmented--sm"}[/** @type {NonNullable<typeof size>} */ (size)], block && "cherrie-segmented--block", onSunken && "cherrie-segmented--on-sunken", className) }, h(SegmentedControlIndicator), children);
 });
 SegmentedControlRoot.displayName = "SegmentedControl.Root";
 
 /** 헤드리스 부위 item */
-const SegmentedControlItem = React.forwardRef(/**
- * @param {import("./shared.js").PartProps & { iconOnly?: boolean }} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["label"]>} ref
+const SegmentedControlItem = forwardPart(/**
+ * @param {import("./shared.js").PartProps & { iconOnly?: boolean | undefined }} props
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SegmentedControlItem({ className, children, iconOnly, ...props }, ref) {
-  return h(H.Item, { ...props, ref, className: cx("cherrie-segmented__item", iconOnly && "cherrie-segmented__item--icon", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Item), { ...props, ref, className: cx("cherrie-segmented__item", iconOnly && "cherrie-segmented__item--icon", className) }, children);
 });
 SegmentedControlItem.displayName = "SegmentedControl.Item";
 
 /** 헤드리스 부위 input */
-const SegmentedControlInput = React.forwardRef(/**
+const SegmentedControlInput = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SegmentedControlInput({ className, children, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Input), { "type": "radio", ...props, ref, className: cx("cherrie-segmented__input", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Input), { "type": "radio", ...props, ref, className: cx("cherrie-segmented__input", className) }, children);
 });
 SegmentedControlInput.displayName = "SegmentedControl.Input";
 
 // 만들어 넣는 부위(Indicator)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const SegmentedControl = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(value)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { value?: string | null; defaultValue?: string | null; onValueChange?: (value: string) => void }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { value?: string | null | undefined; defaultValue?: string | null | undefined; onValueChange?: ((value: string) => void) | undefined }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
   return h(H, props);

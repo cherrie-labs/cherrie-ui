@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Spinner 자신(span) */
 const SpinnerRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { size?: "md" | "lg" | "xl", accent?: boolean }} props
+ * @param {import("./shared.js").PartProps & { size?: "md" | "lg" | "xl" | undefined, accent?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function SpinnerRoot({ as, className, children, size, accent, ...props }, ref) {
   const tag = as || "span";

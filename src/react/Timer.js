@@ -4,7 +4,7 @@ import { timer as spec } from "../headless/core/timer.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/timer.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
@@ -14,63 +14,63 @@ const describe = createDescribe({ "timer": classes });
 const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "Timer" });
 
 /** 헤드리스 부위 live. 끝나면 알리는 칸. 헤드리스가 뿌리 끝에 만든다 */
-const TimerLive = React.forwardRef(/**
+const TimerLive = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["span"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TimerLive({ className, children, ...props }, ref) {
-  return h(H.Live, { ...props, ref, className: cx("cherrie-sr-only", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Live), { ...props, ref, className: cx("cherrie-sr-only", className) }, children);
 });
 TimerLive.displayName = "Timer.Live";
 
 /** 헤드리스 부위 root. variant="resend" 는 「N초 뒤 다시」 꼴(다시 보내기 단추 옆 작은 초 글자) */
-const TimerRoot = React.forwardRef(/**
- * @param {import("./shared.js").PartProps & { size?: "sm", variant?: "resend" }} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
+const TimerRoot = forwardPart(/**
+ * @param {import("./shared.js").PartProps & { size?: "sm" | undefined, variant?: "resend" | undefined }} props
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TimerRoot({ className, children, size, variant, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-timer", {"sm":"cherrie-timer--sm"}[/** @type {NonNullable<typeof size>} */ (size)], {"resend":"cherrie-timer-resend"}[/** @type {NonNullable<typeof variant>} */ (variant)], className) }, children, h(TimerLive));
+  return h(/** @type {React.ElementType} */ (H.Root), { ...props, ref, className: cx("cherrie-timer", {"sm":"cherrie-timer--sm"}[/** @type {NonNullable<typeof size>} */ (size)], {"resend":"cherrie-timer-resend"}[/** @type {NonNullable<typeof variant>} */ (variant)], className) }, children, h(TimerLive));
 });
 TimerRoot.displayName = "Timer.Root";
 
 /** 헤드리스 부위 display. 시간 글자. data-format="seconds" 면 남은 초 수만 */
-const TimerDisplay = React.forwardRef(/**
+const TimerDisplay = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TimerDisplay({ className, children, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Display), { "role": "timer", ...props, ref, className: cx("cherrie-timer__display", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Display), { "role": "timer", ...props, ref, className: cx("cherrie-timer__display", className) }, children);
 });
 TimerDisplay.displayName = "Timer.Display";
 
 /** 디자인만의 부위(div) */
-const TimerActions = React.forwardRef(/**
+const TimerActions = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TimerActions({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-timer__actions", className) }, children);
 });
 TimerActions.displayName = "Timer.Actions";
 
 /** 헤드리스 부위 action. data-timer-action 에 toggle·reset·restart. 모양은 Button 을 작성자가 고른다 */
-const TimerAction = React.forwardRef(/**
+const TimerAction = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TimerAction({ className, children, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Action), { "type": "button", ...props, ref, className: cx(className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Action), { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 TimerAction.displayName = "Timer.Action";
 
 /** 헤드리스 부위 when. data-timer-when 의 상태(idle running paused ended)일 때만 보인다. variant="count" 는 「N초 뒤 다시」의 초 글자 줄 */
-const TimerWhen = React.forwardRef(/**
- * @param {import("./shared.js").PartProps & { variant?: "count" }} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["span"]>} ref
+const TimerWhen = forwardPart(/**
+ * @param {import("./shared.js").PartProps & { variant?: "count" | undefined }} props
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TimerWhen({ className, children, variant, ...props }, ref) {
-  return h(H.When, { ...props, ref, className: cx({"count":"cherrie-timer-resend__count"}[/** @type {NonNullable<typeof variant>} */ (variant)], className) }, children);
+  return h(/** @type {React.ElementType} */ (H.When), { ...props, ref, className: cx({"count":"cherrie-timer-resend__count"}[/** @type {NonNullable<typeof variant>} */ (variant)], className) }, children);
 });
 TimerWhen.displayName = "Timer.When";
 
 // 만들어 넣는 부위(Live)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const Timer = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(mode, duration, warnAt, autostart, endLabel)·제어 값(없음)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { mode?: "countdown" | "stopwatch"; duration?: number; warnAt?: number; autostart?: boolean; endLabel?: string }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { mode?: "countdown" | "stopwatch" | undefined; duration?: number | undefined; warnAt?: number | undefined; autostart?: boolean | undefined; endLabel?: string | undefined }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
   return h(H, props);

@@ -51,8 +51,19 @@ INTERNAL = re.compile(r"(?:src|scripts|tools|dist)/|\b[\w-]+\.(?:mjs|js|py|json|
 
 # ── index.d.ts 읽기 ─────────────────────────────
 
+def plain_prop(prop):
+    """선언의 `a?: X | undefined`, `b?: ((v: T) => void) | undefined` → 문서에 적는 `a?: X`, `b?: (v: T) => void`"""
+    prop = re.sub(r" \| undefined$", "", prop)
+    return re.sub(r"^(\w+\??: )\((.*\) => .*)\)$", r"\1\2", prop)
+
+
 def split_props(body):
-    """`a?: X; b?: (v: T) => void` 를 깊이 0 의 `;` 에서 가른다"""
+    """`a?: X; b?: (v: T) => void` 를 깊이 0 의 `;` 에서 가른다. 선택 prop 에 붙은 `| undefined` 는 뗀다"""
+    return [plain_prop(p) for p in split_raw(body)]
+
+
+def split_raw(body):
+    """깊이 0 의 `;` 에서 가르기만 한다"""
     out, depth, cur = [], 0, ""
     for i, ch in enumerate(body):
         if ch in "({<[":

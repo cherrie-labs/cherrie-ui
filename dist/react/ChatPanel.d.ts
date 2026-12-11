@@ -4,20 +4,20 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { ChatPanelSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const ChatPanel: ((props: ProviderProps<SpecApi<ChatPanelSpec>, SpecEvents<ChatPanelSpec>> & { hidden?: boolean }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"section"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["section"]>>;
-  Launcher: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Head: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"header"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["header"]>>;
-  Title: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"h2"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["h2"]>>;
-  Sub: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  Close: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Suggest: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Foot: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Input: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"textarea"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["textarea"]>>;
-  Composer: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"form"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["form"]>>;
-  List: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+export declare const ChatPanel: ((props: ProviderProps<SpecApi<ChatPanelSpec>, SpecEvents<ChatPanelSpec>> & { hidden?: boolean | undefined }) => React.ReactElement) & {
+  Root: StaticPart<"section", {  }>;
+  Launcher: StaticPart<"button", {  }>;
+  Head: StaticPart<"header", {  }>;
+  Title: StaticPart<"h2", {  }>;
+  Sub: StaticPart<"span", {  }>;
+  Close: StaticPart<"button", {  }>;
+  Suggest: StaticPart<"button", {  }>;
+  Foot: StaticPart<"div", {  }>;
+  Input: StaticPart<"textarea", {  }>;
+  Composer: StaticPart<"form", {  }>;
+  List: StaticPart<"div", {  }>;
   useApi(): SpecApi<ChatPanelSpec> | null;
   Headless: HeadlessOf<ChatPanelSpec>;
 };

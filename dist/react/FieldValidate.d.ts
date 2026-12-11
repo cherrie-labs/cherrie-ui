@@ -4,11 +4,11 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { FieldValidateSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
 export declare const FieldValidate: ((props: ProviderProps<SpecApi<FieldValidateSpec>, SpecEvents<FieldValidateSpec>> & {  }) => React.ReactElement) & {
-  Form: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"form"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["form"]>>;
-  Control: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"input"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["input"]>>;
+  Form: StaticPart<"form", {  }>;
+  Control: StaticPart<"input", {  }>;
   useApi(): SpecApi<FieldValidateSpec> | null;
   Headless: HeadlessOf<FieldValidateSpec>;
 };

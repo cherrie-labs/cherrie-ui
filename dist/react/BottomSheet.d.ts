@@ -4,20 +4,20 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { BottomSheetSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const BottomSheet: ((props: ProviderProps<SpecApi<BottomSheetSpec>, SpecEvents<BottomSheetSpec>> & { alert?: boolean; dismissible?: string; grabberLabel?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; snap?: string | null; defaultSnap?: string | null; onSnapChange?: (snap: string) => void }) => React.ReactElement) & {
-  Trigger: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Root: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"dialog">, "variant"> & { as?: React.ElementType; variant?: "adaptive" } & React.RefAttributes<HTMLElementTagNameMap["dialog"]>>;
-  Content: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"section"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["section"]>>;
-  Grabber: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Header: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Title: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"h2"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["h2"]>>;
-  CloseIcon: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Body: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Footer: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Cancel: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Close: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+export declare const BottomSheet: ((props: ProviderProps<SpecApi<BottomSheetSpec>, SpecEvents<BottomSheetSpec>> & { alert?: boolean | undefined; dismissible?: string | undefined; grabberLabel?: string | undefined; open?: boolean | undefined; defaultOpen?: boolean | undefined; onOpenChange?: ((open: boolean) => void) | undefined; snap?: string | null | undefined; defaultSnap?: string | null | undefined; onSnapChange?: ((snap: string) => void) | undefined }) => React.ReactElement) & {
+  Trigger: StaticPart<"button", {  }>;
+  Root: StaticPart<"dialog", { variant?: "adaptive" | undefined }>;
+  Content: StaticPart<"section", {  }>;
+  Grabber: StaticPart<"button", {  }>;
+  Header: StaticPart<"div", {  }>;
+  Title: StaticPart<"h2", {  }>;
+  CloseIcon: StaticPart<"button", {  }>;
+  Body: StaticPart<"div", {  }>;
+  Footer: StaticPart<"div", {  }>;
+  Cancel: StaticPart<"button", {  }>;
+  Close: StaticPart<"button", {  }>;
   useApi(): SpecApi<BottomSheetSpec> | null;
   Headless: HeadlessOf<BottomSheetSpec>;
 };

@@ -4,7 +4,7 @@ import { tabs as spec } from "../headless/core/tabs.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/tabs.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
@@ -14,54 +14,54 @@ const describe = createDescribe({ "tabs": classes });
 const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "Tabs" });
 
 /** 헤드리스 부위 indicator. 헤드리스가 목록 맨 앞에 만드는 표시줄 */
-const TabsIndicator = React.forwardRef(/**
+const TabsIndicator = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["span"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TabsIndicator({ className, children, ...props }, ref) {
-  return h(H.Indicator, { ...props, ref, className: cx("cherrie-tabs__indicator", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Indicator), { ...props, ref, className: cx("cherrie-tabs__indicator", className) }, children);
 });
 TabsIndicator.displayName = "Tabs.Indicator";
 
 /** 헤드리스 부위 root. 분할 단추. variant="segmented" 는 클래스와 함께 data-variant 를 달아 코어 옵션에 닿는다(표시줄을 탭 끝에서 끝까지 둔다). 바닐라는 뿌리에 data-variant 를 직접 단다 */
-const TabsRoot = React.forwardRef(/**
- * @param {import("./shared.js").PartProps & { variant?: "segmented" }} props
- * @param {React.ForwardedRef<Element>} ref
+const TabsRoot = forwardPart(/**
+ * @param {import("./shared.js").PartProps & { variant?: "segmented" | undefined }} props
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TabsRoot({ className, children, variant, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Root), { "as": "section", "data-variant": variant, ...props, ref, className: cx({"segmented":"cherrie-tabs--segmented"}[/** @type {NonNullable<typeof variant>} */ (variant)], className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Root), { "as": "section", "data-variant": variant, ...props, ref, className: cx({"segmented":"cherrie-tabs--segmented"}[/** @type {NonNullable<typeof variant>} */ (variant)], className) }, children);
 });
 TabsRoot.displayName = "Tabs.Root";
 
 /** 헤드리스 부위 list */
-const TabsList = React.forwardRef(/**
+const TabsList = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TabsList({ className, children, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.List), { "role": "tablist", ...props, ref, className: cx("cherrie-tabs__list", className) }, h(TabsIndicator), children);
+  return h(/** @type {React.ElementType} */ (H.List), { "role": "tablist", ...props, ref, className: cx("cherrie-tabs__list", className) }, h(TabsIndicator), children);
 });
 TabsList.displayName = "Tabs.List";
 
 /** 헤드리스 부위 tab */
-const TabsTab = React.forwardRef(/**
+const TabsTab = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TabsTab({ className, children, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Tab), { "type": "button", "role": "tab", ...props, ref, className: cx("cherrie-tabs__tab", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Tab), { "type": "button", "role": "tab", ...props, ref, className: cx("cherrie-tabs__tab", className) }, children);
 });
 TabsTab.displayName = "Tabs.Tab";
 
 /** 헤드리스 부위 panel */
-const TabsPanel = React.forwardRef(/**
+const TabsPanel = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TabsPanel({ className, children, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Panel), { "role": "tabpanel", ...props, ref, className: cx("cherrie-tabs__panel", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Panel), { "role": "tabpanel", ...props, ref, className: cx("cherrie-tabs__panel", className) }, children);
 });
 TabsPanel.displayName = "Tabs.Panel";
 
 // 만들어 넣는 부위(Indicator)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const Tabs = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(variant)·제어 값(value)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { variant?: "line" | "segmented"; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string) => void }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { variant?: "line" | "segmented" | undefined; value?: string | null | undefined; defaultValue?: string | null | undefined; onValueChange?: ((value: string) => void) | undefined }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
   return h(H, props);

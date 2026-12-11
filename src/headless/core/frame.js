@@ -203,8 +203,8 @@ function createFrame(init) {
       }
     },
     onConnect: send => { send({ type: "watch" }); return () => {}; },
-    /** @type {(send: (e: import("./contract").MachineEvent) => void) => FrameApi} */
-    api: send => ({ refresh: () => send({ type: "watch" }) })
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {FrameApi} */ ({ refresh: () => send({ type: "watch" }) })
   });
 }
 

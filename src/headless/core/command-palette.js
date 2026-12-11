@@ -69,8 +69,8 @@ function matches(it, q) {
  * 명령형 API. 하위 단계(children)의 항목 꼴은 같지만 스스로 닫히게 하려고 unknown[] 로 둔다
  * @typedef {import("./dialog.js").DialogApi & {
  *   toggle: () => void,
- *   setItems: (items: Array<{ id?: string, name: string, group?: string, hint?: string, icon?: string, kbd?: string | string[],
- *     keywords?: string | string[], children?: unknown[], placeholder?: string }>) => void,
+ *   setItems: (items: ReadonlyArray<{ id?: string, name: string, group?: string, hint?: string, icon?: string, kbd?: string | readonly string[],
+ *     keywords?: string | readonly string[], children?: readonly unknown[], placeholder?: string }>) => void,
  * }} CommandPaletteApi
  */
 /**
@@ -328,12 +328,12 @@ function createCommandPalette(init) {
       if (prev.status === "open" || next.status !== "open") return;
       palettes.filter(p => p.id !== selfId && p.isOpen()).forEach(p => p.close());
     },
-    /** @type {(send: Send, get: () => PaletteState) => CommandPaletteApi} */
-    api: send => ({
+    /** @param {Send} send */
+    api: send => /** @satisfies {CommandPaletteApi} */ ({
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),
       toggle: () => send({ type: "toggle" }),
-      setItems: items => send({ type: "set-items", items })
+      setItems: (/** @type {ReadonlyArray<{ id?: string; name: string; group?: string; hint?: string; icon?: string; kbd?: string | readonly string[]; keywords?: string | readonly string[]; children?: readonly unknown[]; placeholder?: string; }>} */ items) => send({ type: "set-items", items })
     }),
     onConnect: (send, get) => {
       const me = { id: selfId, off: () => get().shortcut === "off", isOpen: () => get().status === "open", close: () => send({ type: "close" }) };

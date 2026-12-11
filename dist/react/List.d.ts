@@ -4,16 +4,16 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { ListSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const List: ((props: ProviderProps<SpecApi<ListSpec>, SpecEvents<ListSpec>> & { value?: string | null; defaultValue?: string | null; onValueChange?: (value: string | null) => void }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"div">, "variant" | "divided"> & { as?: React.ElementType; variant?: "card" | "plain"; divided?: boolean } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Item: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Leading: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  Body: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  Title: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  Description: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  Meta: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+export declare const List: ((props: ProviderProps<SpecApi<ListSpec>, SpecEvents<ListSpec>> & { value?: string | null | undefined; defaultValue?: string | null | undefined; onValueChange?: ((value: string | null) => void) | undefined }) => React.ReactElement) & {
+  Root: StaticPart<"div", { variant?: "card" | "plain" | undefined; divided?: boolean | undefined }>;
+  Item: StaticPart<"div", {  }>;
+  Leading: StaticPart<"span", {  }>;
+  Body: StaticPart<"span", {  }>;
+  Title: StaticPart<"span", {  }>;
+  Description: StaticPart<"span", {  }>;
+  Meta: StaticPart<"span", {  }>;
   useApi(): SpecApi<ListSpec> | null;
   Headless: HeadlessOf<ListSpec>;
 };

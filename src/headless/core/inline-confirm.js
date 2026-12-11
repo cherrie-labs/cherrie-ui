@@ -180,8 +180,8 @@ export function createInlineConfirm(init) {
     transition,
     props,
     children,
-    /** @type {(send: (e: MachineEvent) => void, get: () => InlineConfirmState) => InlineConfirmApi} */
-    api: send => ({
+    /** @param {(e: MachineEvent) => void} send */
+    api: send => /** @satisfies {InlineConfirmApi} */ ({
       open: () => send({ type: "start" }),
       close: () => send({ type: "cancel" })
     })

@@ -2,4 +2,4 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const Skeleton: StaticPart<"span", { shape?: "circle" | "title" | "text" | "block" }>;
+export declare const Skeleton: StaticPart<"span", { shape?: "circle" | "title" | "text" | "block" | undefined }>;

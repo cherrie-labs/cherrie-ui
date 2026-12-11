@@ -461,6 +461,18 @@ export interface MachineInit {
 /** 명령형 API 의 가장 넓은 꼴. 부품마다의 정확한 꼴은 그 부품 모듈의 <부품>Api 다 */
 export type ApiShape = Record<string, (...args: never[]) => unknown>;
 
+/**
+ * 명세의 첫 타입 인자(명령형 API)가 받는 꼴: 메서드를 가진 객체 타입이다(type 이든 interface 든).
+ * 부위 이름("root" | "panel")은 여기에 오지 않는다. 부위는 셋째 타입 인자(부위 표: 부위 이름 → 기본 태그)에 적는다.
+ * 옛 꼴 ComponentSpec<"root" | "panel"> 은 이 이름이 든 오류(does not satisfy the constraint 'ApiObjectNotPartNames')가 난다
+ */
+export type ApiObjectNotPartNames = object & ApiObjectMarker;
+/** ApiObjectNotPartNames 가 오류 문구에 제 이름으로 보이게 하는 빈 표지. 아무 객체 타입이나 여기에 대입된다 */
+export interface ApiObjectMarker {}
+
+/** 타입 인자를 가리지 않고 명세를 받는 자리(바닐라 start 의 목록, 중첩 부품, 연결 층)의 타입. 타입을 적은 명세도 적지 않은 명세도 들어간다 */
+export type AnySpec = ComponentSpec<object, object, Record<string, string>, object, object>;
+
 /** 명령형 API 가 없는 부품의 <부품>Api */
 export type NoApi = Record<never, never>;
 /** 알리는 사건이 없는 부품의 <부품>Events */
@@ -699,7 +711,7 @@ export interface ControlSpec<S = unknown> {
  *   A: 명령형 API(<부품>Api). E: 사건 표(사건 이름 → detail). P: 부위 표(부위 이름 → 기본 태그).
  *   O: 옵션 표(옵션 이름 → prop 타입). C: 제어 값 표(제어 값 이름 → 알리는 값의 타입)
  */
-export interface ComponentSpec<A = ApiShape, E = Record<string, unknown>, P extends Record<string, string> = Record<string, string>, O = Record<string, unknown>, C = Record<string, unknown>> {
+export interface ComponentSpec<A extends ApiObjectNotPartNames = ApiShape, E extends object = Record<string, unknown>, P extends Record<string, string> = Record<string, string>, O extends object = Record<string, unknown>, C extends object = Record<string, unknown>> {
   name: string;
   parts: Record<keyof P & string, PartSpec>;
   options?: Record<string, ReadSpec>;
@@ -710,7 +722,7 @@ export interface ComponentSpec<A = ApiShape, E = Record<string, unknown>, P exte
    * 요소를 직접 그리는 연결 층(React·Vue)은 VNode 내용을 그린 부위 요소 안에서 이 목록의 부품만 바닐라와 같은 규칙으로 붙인다
    * (생기면 붙이고, 다시 그려도 유지하고, 사라지면 뗀다). 바닐라는 문서 전체를 지켜보므로 이 칸을 읽지 않는다. 계약 변경(7단계 묶음 A Toolbar React)
    */
-  nested?: ComponentSpec[];
+  nested?: AnySpec[];
   /**
    * 다른 부품이 효과 request 로 이 부품의 뿌리에 보내면 받는 사건 이름(MultiSelect 의 clear). 여기 없는 사건은 버린다.
    * 연결 층은 뿌리 요소에서 "cherrie:request" 사건(detail 이 MachineEvent)을 듣는다. 계약 변경(0.2 7단계 FilterBar 반대 검토)

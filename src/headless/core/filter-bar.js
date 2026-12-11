@@ -377,8 +377,8 @@ export function createFilterBar(init) {
     transition,
     props,
     children,
-    /** @type {(send: Send, get: () => FilterBarState) => FilterBarApi} */
-    api: (send, get) => ({
+    /** @param {Send} send @param {() => FilterBarState} get */
+    api: (send, get) => /** @satisfies {FilterBarApi} */ ({
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),
       reset: () => send({ type: "reset" }),

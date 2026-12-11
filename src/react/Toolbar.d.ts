@@ -3,14 +3,14 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { ToolbarSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const Toolbar: ((props: ProviderProps<SpecApi<ToolbarSpec>, SpecEvents<ToolbarSpec>> & { orientation?: "horizontal" | "vertical" }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Items: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Group: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Separator: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"hr"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["hr"]>>;
-  Item: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
+export declare const Toolbar: ((props: ProviderProps<SpecApi<ToolbarSpec>, SpecEvents<ToolbarSpec>> & { orientation?: "horizontal" | "vertical" | undefined }) => React.ReactElement) & {
+  Root: StaticPart<"div", {  }>;
+  Items: StaticPart<"div", {  }>;
+  Group: StaticPart<"div", {  }>;
+  Separator: StaticPart<"hr", {  }>;
+  Item: StaticPart<"button", {  }>;
   useApi(): SpecApi<ToolbarSpec> | null;
   Headless: HeadlessOf<ToolbarSpec>;
 };

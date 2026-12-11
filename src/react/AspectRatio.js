@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** AspectRatio 자신(div) */
 const AspectRatioRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { ratio?: "1:1" | "4:3" | "16:9" | "21:9" }} props
+ * @param {import("./shared.js").PartProps & { ratio?: "1:1" | "4:3" | "16:9" | "21:9" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function AspectRatioRoot({ as, className, children, ratio, ...props }, ref) {
   const tag = as || "div";

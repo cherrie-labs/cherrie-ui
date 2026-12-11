@@ -311,8 +311,8 @@ export function createBottomSheet(init) {
         strategies: [{ match: "autofocus", within: panel }, { match: "tabbable", within: body }],
         fallback: panel, preventScroll: true
       }),
-      /** @type {(send: Send, get: () => SheetState) => Omit<BottomSheetApi, "open" | "close">} */
-      api: (send, get) => ({
+      /** @param {Send} send @param {() => SheetState} get */
+      api: (send, get) => /** @satisfies {Omit<BottomSheetApi, "open" | "close">} */ ({
         /** @param {string} [n] */
         snap: n => { if (n) send({ type: "snap", snap: n }); return get().snap; },
         isOpen: () => get().status === "open"

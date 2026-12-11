@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Progress 자신(div). 작성자가 aria-label 또는 aria-labelledby 와 aria-valuenow 를 단다. 막대 폭은 Bar 의 style */
 const ProgressRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { tone?: "success" | "warning" | "danger", size?: "sm", indeterminate?: boolean }} props
+ * @param {import("./shared.js").PartProps & { tone?: "success" | "warning" | "danger" | undefined, size?: "sm" | undefined, indeterminate?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function ProgressRoot({ as, className, children, tone, size, indeterminate, ...props }, ref) {
   const tag = as || "div";

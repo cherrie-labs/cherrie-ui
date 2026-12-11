@@ -4,12 +4,12 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { TooltipSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const Tooltip: ((props: ProviderProps<SpecApi<TooltipSpec>, SpecEvents<TooltipSpec>> & { side?: "top" | "bottom"; align?: "center" | "start" | "end"; describedby?: string }) => React.ReactElement) & {
-  Anchor: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  Trigger: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  Content: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
+export declare const Tooltip: ((props: ProviderProps<SpecApi<TooltipSpec>, SpecEvents<TooltipSpec>> & { side?: "top" | "bottom" | undefined; align?: "center" | "start" | "end" | undefined; describedby?: string | undefined }) => React.ReactElement) & {
+  Anchor: StaticPart<"span", {  }>;
+  Trigger: StaticPart<"button", {  }>;
+  Content: StaticPart<"span", {  }>;
   useApi(): SpecApi<TooltipSpec> | null;
   Headless: HeadlessOf<TooltipSpec>;
 };

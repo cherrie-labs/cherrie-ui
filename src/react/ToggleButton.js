@@ -4,7 +4,7 @@ import { toggleButton as spec } from "../headless/core/toggle-button.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/toggle-button.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
@@ -14,18 +14,18 @@ const describe = createDescribe({ "toggle-button": classes });
 const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "ToggleButton" });
 
 /** 헤드리스 부위 root. 켜진 모양 아이콘(별·하트·종·눈·자물쇠)을 채운 굵기로 그리는 일은 디자인 묶음(src/design/pressed-icons.js)이 aria-pressed 를 읽고 한다 */
-const ToggleButtonRoot = React.forwardRef(/**
- * @param {import("./shared.js").PartProps & { variant?: "outline", size?: "sm", iconOnly?: boolean }} props
- * @param {React.ForwardedRef<Element>} ref
+const ToggleButtonRoot = forwardPart(/**
+ * @param {import("./shared.js").PartProps & { variant?: "outline" | undefined, size?: "sm" | undefined, iconOnly?: boolean | undefined }} props
+ * @param {React.ForwardedRef<unknown>} ref
  */ function ToggleButtonRoot({ className, children, variant, size, iconOnly, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Root), { "type": "button", ...props, ref, className: cx("cherrie-toggle-button", {"outline":"cherrie-toggle-button--outline"}[/** @type {NonNullable<typeof variant>} */ (variant)], {"sm":"cherrie-toggle-button--sm"}[/** @type {NonNullable<typeof size>} */ (size)], iconOnly && "cherrie-toggle-button--icon", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Root), { "type": "button", ...props, ref, className: cx("cherrie-toggle-button", {"outline":"cherrie-toggle-button--outline"}[/** @type {NonNullable<typeof variant>} */ (variant)], {"sm":"cherrie-toggle-button--sm"}[/** @type {NonNullable<typeof size>} */ (size)], iconOnly && "cherrie-toggle-button--icon", className) }, children);
 });
 ToggleButtonRoot.displayName = "ToggleButton.Root";
 
 // 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const ToggleButton = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(pressed, radio, disabled, managed)·제어 값(pressed)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { radio?: boolean; disabled?: boolean; managed?: boolean; pressed?: boolean; defaultPressed?: boolean; onPressedChange?: (pressed: boolean) => void }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { radio?: boolean | undefined; disabled?: boolean | undefined; managed?: boolean | undefined; pressed?: boolean | undefined; defaultPressed?: boolean | undefined; onPressedChange?: ((pressed: boolean) => void) | undefined }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
   return h(H, props);

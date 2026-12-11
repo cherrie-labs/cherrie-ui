@@ -336,17 +336,17 @@ export function createOtp(init) {
     props,
     children,
     mount: true,
-    /** @type {(send: (e: MachineEvent) => void, get: () => OtpState) => OtpInputApi} */
-    api: (send, get) => ({
+    /** @param {(e: MachineEvent) => void} send @param {() => OtpState} get */
+    api: (send, get) => /** @satisfies {OtpInputApi} */ ({
       getValue: () => value(get()),
-      setError: msg => send({ type: "set-error", message: msg }),
+      setError: (/** @type {string | undefined} */ msg) => send({ type: "set-error", message: msg }),
       clearError: () => send({ type: "clear-error" }),
       reset: () => send({ type: "reset" }),
       focus: () => send({ type: "focus" }),
-      startTimer: sec => send({ type: "start-timer", sec }),
+      startTimer: (/** @type {number} */ sec) => send({ type: "start-timer", sec }),
       // 꺼짐·읽기 전용(data-disabled·data-readonly)은 바뀌면 연결 층이 다시 읽는다. 옛 API 를 남겨 둔다
       refresh: () => {},
-      setValue: v => send({ type: "set-value", value: v })
+      setValue: (/** @type {string} */ v) => send({ type: "set-value", value: v })
     })
   });
 }

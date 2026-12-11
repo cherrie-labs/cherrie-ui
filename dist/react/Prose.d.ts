@@ -3,7 +3,7 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const Prose: StaticPart<"div", { size?: "sm"; nested?: boolean; raw?: boolean }> & {
+export declare const Prose: StaticPart<"div", { size?: "sm" | undefined; nested?: boolean | undefined; raw?: boolean | undefined }> & {
   Anchor: StaticPart<"a", {  }>;
   TitleNote: StaticPart<"span", {  }>;
   Scroll: StaticPart<"div", {  }>;

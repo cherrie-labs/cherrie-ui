@@ -160,11 +160,11 @@ export function createSlider(init) {
     transition,
     props,
     children,
-    /** @type {(send: (e: import("./contract").MachineEvent) => void, get: () => SliderState) => SliderApi} */
-    api: (send, get) => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send @param {() => SliderState} get */
+    api: (send, get) => /** @satisfies {SliderApi} */ ({
       getValue: () => get().value,
-      set: v => send({ type: "set-value", value: v }),
-      setValue: v => send({ type: "set-value", value: v })
+      set: (/** @type {number} */ v) => send({ type: "set-value", value: v }),
+      setValue: (/** @type {number} */ v) => send({ type: "set-value", value: v })
     })
   });
 }

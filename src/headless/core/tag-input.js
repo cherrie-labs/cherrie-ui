@@ -132,11 +132,11 @@ const CONTROLS = {
  * 명령형 API. add 는 실제로 더한 개수를 돌려준다(바깥이 값을 쥐면 요청만 하므로 0)
  * @typedef {{
  *   getValue: () => string[],
- *   setValue: (values?: string[] | null) => void,
- *   add: (tags: string | string[]) => number,
+ *   setValue: (values?: readonly string[] | null) => void,
+ *   add: (tags: string | readonly string[]) => number,
  *   clear: () => void,
  *   setValidator: (fn: ((text: string) => unknown) | null) => void,
- *   setSuggestions: (list?: Array<string | { value?: string, label?: string, icon?: string, meta?: string, group?: string, disabled?: boolean }>) => void,
+ *   setSuggestions: (list?: ReadonlyArray<string | { value?: string, label?: string, icon?: string, meta?: string, group?: string, disabled?: boolean }>) => void,
  * }} TagInputApi
  */
 /**
@@ -588,15 +588,15 @@ export function createTagInput(init) {
     props,
     children,
     mount: true,
-    /** @type {(send: (e: MachineEvent) => void, get: () => TagState) => TagInputApi} */
-    api: (send, get) => ({
+    /** @param {(e: MachineEvent) => void} send @param {() => TagState} get */
+    api: (send, get) => /** @satisfies {TagInputApi} */ ({
       getValue: () => get().values.slice(),
-      setValue: arr => send({ type: "set-value", value: arr || [], reset: true }),
+      setValue: (/** @type {readonly string[] | null | undefined} */ arr) => send({ type: "set-value", value: arr || [], reset: true }),
       // 더한 개수를 돌려준다(옛 API). 바깥이 값을 쥐면 요청만 하므로 0
-      add: arr => { const n = get().tags.length; send({ type: "add", list: Array.isArray(arr) ? arr : [arr] }); return get().tags.length - n; },
+      add: (/** @type {string | readonly string[]} */ arr) => { const n = get().tags.length; send({ type: "add", list: Array.isArray(arr) ? arr : [arr] }); return get().tags.length - n; },
       clear: () => send({ type: "clear" }),
-      setValidator: fn => send({ type: "set-validator", fn }),
-      setSuggestions: list => send({ type: "set-suggestions", list })
+      setValidator: (/** @type {((text: string) => unknown) | null} */ fn) => send({ type: "set-validator", fn }),
+      setSuggestions: (/** @type {ReadonlyArray<string | { value?: string; label?: string; icon?: string; meta?: string; group?: string; disabled?: boolean; }> | undefined} */ list) => send({ type: "set-suggestions", list })
     })
   });
 }

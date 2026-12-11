@@ -70,7 +70,7 @@ const INPUT_SIDE = [{ near: "input", where: "after" }];
 /**
  * 명령형 API
  * @typedef {{
- *   setOptions: (list: Array<{ value: string, label: string, icon?: string, meta?: string, group?: string, disabled?: boolean, selected?: boolean }>, meta?: { id?: number, q?: string }) => void,
+ *   setOptions: (list: ReadonlyArray<{ value: string, label: string, icon?: string, meta?: string, group?: string, disabled?: boolean, selected?: boolean }>, meta?: { id?: number, q?: string }) => void,
  *   setLoading: (on: boolean) => void,
  *   setValue: (value: string | number | null, label?: string) => void,
  *   getValue: () => string,
@@ -542,12 +542,12 @@ export function createCombobox(init) {
     transition,
     props,
     children,
-    /** @type {(send: Send, get: () => ComboState) => ComboboxApi} */
-    api: (send, get) => ({
+    /** @param {Send} send @param {() => ComboState} get */
+    api: (send, get) => /** @satisfies {ComboboxApi} */ ({
       // meta: { id } 또는 { q } — query 사건의 detail 에 온 값. 주면 마지막 요청의 응답만 받는다
-      setOptions: (list, meta) => send({ type: "set-options", list, meta }),
-      setLoading: on => send({ type: "set-loading", on }),
-      setValue: (value, label) => send({ type: "set-value", value, label }),
+      setOptions: (/** @type {ReadonlyArray<{ value: string; label: string; icon?: string; meta?: string; group?: string; disabled?: boolean; selected?: boolean; }>} */ list, /** @type {{ id?: number; q?: string; } | undefined} */ meta) => send({ type: "set-options", list, meta }),
+      setLoading: (/** @type {boolean} */ on) => send({ type: "set-loading", on }),
+      setValue: (/** @type {string | number | null} */ value, /** @type {string | undefined} */ label) => send({ type: "set-value", value, label }),
       getValue: () => { const s = get(); return s.sel ? String(s.sel.value) : ""; },
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),

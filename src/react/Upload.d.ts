@@ -3,17 +3,17 @@ import type * as React from "react";
 import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
 import type { UploadSpec } from "../headless/core/spec-types.js";
 import type { HeadlessOf } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const Upload: ((props: ProviderProps<SpecApi<UploadSpec>, SpecEvents<UploadSpec>> & { required?: boolean; disabled?: boolean; maxSize?: number; errorMissing?: string }) => React.ReactElement) & {
-  Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Dropzone: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"label"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["label"]>>;
-  Input: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"input"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["input"]>>;
-  Icon: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"svg"> & { as?: React.ElementType } & React.RefAttributes<SVGElementTagNameMap["svg"]>>;
-  Title: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  Hint: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  List: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"ul"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["ul"]>>;
-  Row: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
+export declare const Upload: ((props: ProviderProps<SpecApi<UploadSpec>, SpecEvents<UploadSpec>> & { required?: boolean | undefined; disabled?: boolean | undefined; maxSize?: number | undefined; errorMissing?: string | undefined }) => React.ReactElement) & {
+  Root: StaticPart<"div", {  }>;
+  Dropzone: StaticPart<"label", {  }>;
+  Input: StaticPart<"input", {  }>;
+  Icon: StaticPart<"svg", {  }>;
+  Title: StaticPart<"span", {  }>;
+  Hint: StaticPart<"span", {  }>;
+  List: StaticPart<"ul", {  }>;
+  Row: StaticPart<"div", {  }>;
   useApi(): SpecApi<UploadSpec> | null;
   Headless: HeadlessOf<UploadSpec>;
 };

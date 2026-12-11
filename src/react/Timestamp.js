@@ -4,7 +4,7 @@ import { timestamp as spec } from "../headless/core/timestamp.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/timestamp.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
@@ -14,18 +14,18 @@ const describe = createDescribe({ "timestamp": classes });
 const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "Timestamp" });
 
 /** 헤드리스 부위 root. datetime 에 ISO 시각, data-style 에 꼴(relative·short·datetime·full·time·long). 글자는 헤드리스가 쓴다 */
-const TimestampRoot = React.forwardRef(/**
- * @param {import("./shared.js").PartProps & { size?: "body" }} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["time"]>} ref
+const TimestampRoot = forwardPart(/**
+ * @param {import("./shared.js").PartProps & { size?: "body" | undefined }} props
+ * @param {React.ForwardedRef<unknown>} ref
  */ function TimestampRoot({ className, children, size, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-timestamp", {"body":"cherrie-timestamp--body"}[/** @type {NonNullable<typeof size>} */ (size)], className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Root), { ...props, ref, className: cx("cherrie-timestamp", {"body":"cherrie-timestamp--body"}[/** @type {NonNullable<typeof size>} */ (size)], className) }, children);
 });
 TimestampRoot.displayName = "Timestamp.Root";
 
 // 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const Timestamp = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(datetime, format, now)·제어 값(없음)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { datetime?: string; format?: string; now?: Date | string }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { datetime?: string | undefined; format?: string | undefined; now?: Date | string | undefined }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
   return h(H, props);

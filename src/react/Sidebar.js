@@ -4,7 +4,7 @@ import { sidebar as spec } from "../headless/core/sidebar.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/sidebar.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
@@ -14,108 +14,108 @@ const describe = createDescribe({ "sidebar": classes });
 const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "Sidebar" });
 
 /** 헤드리스 부위 root. data-select 를 주면(시연용) 누른 항목이 지금 쪽이 된다 */
-const SidebarRoot = React.forwardRef(/**
+const SidebarRoot = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["nav"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SidebarRoot({ className, children, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-sidebar", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Root), { ...props, ref, className: cx("cherrie-sidebar", className) }, children);
 });
 SidebarRoot.displayName = "Sidebar.Root";
 
 /** 디자인만의 부위(p) */
-const SidebarBrand = React.forwardRef(/**
+const SidebarBrand = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SidebarBrand({ as, className, children, ...props }, ref) {
   return h(as || "p", { ...((as || "p") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-sidebar__brand", className) }, children);
 });
 SidebarBrand.displayName = "Sidebar.Brand";
 
 /** 디자인만의 부위(div) */
-const SidebarGroup = React.forwardRef(/**
+const SidebarGroup = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SidebarGroup({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-sidebar__group", className) }, children);
 });
 SidebarGroup.displayName = "Sidebar.Group";
 
 /** 디자인만의 부위(p) */
-const SidebarGroupLabel = React.forwardRef(/**
+const SidebarGroupLabel = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SidebarGroupLabel({ as, className, children, ...props }, ref) {
   return h(as || "p", { ...((as || "p") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-sidebar__group-title", className) }, children);
 });
 SidebarGroupLabel.displayName = "Sidebar.GroupLabel";
 
 /** 디자인만의 부위(ul) */
-const SidebarList = React.forwardRef(/**
+const SidebarList = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SidebarList({ as, className, children, ...props }, ref) {
   return h(as || "ul", { ...((as || "ul") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-sidebar__list", className) }, children);
 });
 SidebarList.displayName = "Sidebar.List";
 
 /** 헤드리스 부위 item. 하위 목록 안의 링크는 SubItem */
-const SidebarItem = React.forwardRef(/**
+const SidebarItem = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["a"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SidebarItem({ className, children, ...props }, ref) {
-  return h(H.Item, { ...props, ref, className: cx("cherrie-sidebar__item", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Item), { ...props, ref, className: cx("cherrie-sidebar__item", className) }, children);
 });
 SidebarItem.displayName = "Sidebar.Item";
 
 /** 헤드리스 부위 toggle */
-const SidebarTrigger = React.forwardRef(/**
+const SidebarTrigger = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SidebarTrigger({ className, children, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Toggle), { "type": "button", ...props, ref, className: cx("cherrie-sidebar__item", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Toggle), { "type": "button", ...props, ref, className: cx("cherrie-sidebar__item", className) }, children);
 });
 SidebarTrigger.displayName = "Sidebar.Trigger";
 
 /** 헤드리스 부위 sub */
-const SidebarSub = React.forwardRef(/**
+const SidebarSub = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["ul"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SidebarSub({ className, children, ...props }, ref) {
-  return h(H.Sub, { ...props, ref, className: cx("cherrie-sidebar__sub", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Sub), { ...props, ref, className: cx("cherrie-sidebar__sub", className) }, children);
 });
 SidebarSub.displayName = "Sidebar.Sub";
 
 /** 헤드리스 부위 sublink. 하위 목록 안의 링크(코어 부위 item) */
-const SidebarSubItem = React.forwardRef(/**
+const SidebarSubItem = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["a"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SidebarSubItem({ className, children, ...props }, ref) {
-  return h(H.Item, { ...props, ref, className: cx("cherrie-sidebar__sublink", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Item), { ...props, ref, className: cx("cherrie-sidebar__sublink", className) }, children);
 });
 SidebarSubItem.displayName = "Sidebar.SubItem";
 
 /** 디자인만의 부위(span) */
-const SidebarLabel = React.forwardRef(/**
+const SidebarLabel = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SidebarLabel({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-sidebar__label", className) }, children);
 });
 SidebarLabel.displayName = "Sidebar.Label";
 
 /** 디자인만의 부위(span) */
-const SidebarCount = React.forwardRef(/**
+const SidebarCount = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SidebarCount({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-sidebar__count", className) }, children);
 });
 SidebarCount.displayName = "Sidebar.Count";
 
 /** 디자인만의 부위(span) */
-const SidebarChevron = React.forwardRef(/**
+const SidebarChevron = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SidebarChevron({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), "aria-hidden": "true", ...props, ref, className: cx("cherrie-sidebar__chevron", className) }, children === undefined ? icon("caret-right") : children);
 });
@@ -124,7 +124,7 @@ SidebarChevron.displayName = "Sidebar.Chevron";
 // 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const Sidebar = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(select, sync)·제어 값(없음)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { select?: boolean; sync?: string }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { select?: boolean | undefined; sync?: string | undefined }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
   return h(H, props);

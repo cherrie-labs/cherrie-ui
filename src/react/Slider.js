@@ -4,7 +4,7 @@ import { slider as spec } from "../headless/core/slider.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/slider.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 
 const h = React.createElement;
 /** 이 부품의 클래스 표만 읽는 꾸미기 */
@@ -14,54 +14,54 @@ const describe = createDescribe({ "slider": classes });
 const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe, displayName: "Slider" });
 
 /** 헤드리스 부위 root */
-const SliderRoot = React.forwardRef(/**
+const SliderRoot = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["div"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SliderRoot({ className, children, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-slider", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Root), { ...props, ref, className: cx("cherrie-slider", className) }, children);
 });
 SliderRoot.displayName = "Slider.Root";
 
 /** 디자인만의 부위(div) */
-const SliderHeader = React.forwardRef(/**
+const SliderHeader = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SliderHeader({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-slider__head", className) }, children);
 });
 SliderHeader.displayName = "Slider.Header";
 
 /** 디자인만의 부위(label) */
-const SliderLabel = React.forwardRef(/**
+const SliderLabel = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SliderLabel({ as, className, children, ...props }, ref) {
   return h(as || "label", { ...((as || "label") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-slider__label", className) }, children);
 });
 SliderLabel.displayName = "Slider.Label";
 
 /** 헤드리스 부위 output. 값 글자. 헤드리스가 단위·쉼표를 붙여 쓴다 */
-const SliderValue = React.forwardRef(/**
+const SliderValue = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<HTMLElementTagNameMap["output"]>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SliderValue({ className, children, ...props }, ref) {
-  return h(H.Output, { ...props, ref, className: cx("cherrie-slider__value", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Output), { ...props, ref, className: cx("cherrie-slider__value", className) }, children);
 });
 SliderValue.displayName = "Slider.Value";
 
 /** 헤드리스 부위 input. 네이티브 범위 칸. 채운 비율은 --_p(0~1) */
-const SliderInput = React.forwardRef(/**
+const SliderInput = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SliderInput({ className, children, ...props }, ref) {
-  return h(/** @type {import("../headless/react/types.js").PartComponent} */ (H.Input), { "type": "range", ...props, ref, className: cx("cherrie-slider__input", className) }, children);
+  return h(/** @type {React.ElementType} */ (H.Input), { "type": "range", ...props, ref, className: cx("cherrie-slider__input", className) }, children);
 });
 SliderInput.displayName = "Slider.Input";
 
 /** 디자인만의 부위(div) */
-const SliderScale = React.forwardRef(/**
+const SliderScale = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
- * @param {React.ForwardedRef<Element>} ref
+ * @param {React.ForwardedRef<unknown>} ref
  */ function SliderScale({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-slider__scale", className) }, children);
 });
@@ -70,7 +70,7 @@ SliderScale.displayName = "Slider.Scale";
 // 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const Slider = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(unit, format, value, min, max, step, disabled)·제어 값(value)·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { unit?: string; format?: string; min?: string; max?: string; step?: string; disabled?: boolean; value?: number | null; defaultValue?: number | null; onValueChange?: (value: number) => void }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { unit?: string | undefined; format?: string | undefined; min?: string | undefined; max?: string | undefined; step?: string | undefined; disabled?: boolean | undefined; value?: number | null | undefined; defaultValue?: number | null | undefined; onValueChange?: ((value: number) => void) | undefined }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
   return h(H, props);

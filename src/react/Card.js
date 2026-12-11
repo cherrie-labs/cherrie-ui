@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Card 자신(article). 눌리는 카드는 as="a" + interactive */
 const CardRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { interactive?: boolean, density?: "compact", variant?: "sunken", product?: boolean }} props
+ * @param {import("./shared.js").PartProps & { interactive?: boolean | undefined, density?: "compact" | undefined, variant?: "sunken" | undefined, product?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function CardRoot({ as, className, children, interactive, density, variant, product, ...props }, ref) {
   const tag = as || "article";
