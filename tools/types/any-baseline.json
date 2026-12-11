@@ -1,0 +1,14 @@
+{
+  "//": "공개 d.ts 에 남은 명시 any 자리. 줄어들기만 한다(check-any.mjs --update 가 사라진 자리를 뺀다). 새 자리를 손으로 더하지 않는다",
+  "paths": [
+    "src/headless/core/contract.d.ts › ControlSpec",
+    "src/headless/core/contract.d.ts › ControlSpec › set › (value)",
+    "src/headless/react/index.d.ts › Decorate › (args) › attrs › Record<>",
+    "src/headless/react/index.d.ts › Decorate › 반환 › attrs › Record<>",
+    "src/headless/react/index.d.ts › HeadlessApi › Record<> › (args)",
+    "src/headless/react/index.d.ts › HeadlessApi › Record<> › 반환",
+    "src/headless/react/index.d.ts › HeadlessComponent › Part › React.ForwardRefExoticComponent<> › React.RefAttributes<>",
+    "src/headless/react/index.d.ts › HeadlessComponent › [string]",
+    "src/headless/react/index.d.ts › PartComponent › React.ForwardRefExoticComponent<> › React.RefAttributes<>"
+  ]
+}

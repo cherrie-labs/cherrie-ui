@@ -24,6 +24,7 @@
 | 부품이 내는 사건 이름이 부품 이름을 따르게 바뀌었다. 나무 목록 `cherrie-tree:select`·`:check`·`:toggle` → `cherrie-tree-list:*`, 켜고 끄는 단추 `cherrie-toggle:change` → `cherrie-toggle-button:change`(두 이름을 함께 내던 것을 하나로), 명령 팔레트 `cherrie-command:run`·`:open`·`:close` → `cherrie-command-palette:*`. 옛 이름(0.1의 `ui-` 꼴 포함)은 별칭 없이 없어졌다 | 사건을 듣는 스크립트의 이름을 바꾼다. `migrate.py`가 목록(`rules.json`의 `event`)의 이름만 바꾸고, `.cherrie-tree:hover` 같은 선택자는 건드리지 않는다 |
 | 나무 목록의 폴더 아이콘을 스크립트가 바꿔 그리지 않는다. 닫힌 꼴(`cherrie-tree__folder--closed`)·열린 꼴(`cherrie-tree__folder--open`) 두 아이콘을 두면 CSS가 `aria-expanded`로 하나를 보인다 | 펼침에 따라 바뀌어야 하는 폴더 아이콘 자리에 두 아이콘을 둔다(`components/TreeList/README.md` 마크업). 아이콘 하나만 두면 펼쳐도 그대로다 |
 | 시트 꼴 대화상자(`cherrie-overlay--sheet`)는 뿌리에 `data-sheet-form`도 단다. 헤드리스 Select가 이 표지로 「이미 시트 안」을 알아, 휴대폰에서 시트 위에 시트를 겹쳐 열지 않는다(클래스는 읽지 않는다) | 시트 꼴 `dialog`에 `data-sheet-form`을 더한다. 빠뜨리면 그 안의 Select가 휴대폰에서 바닥 시트를 겹쳐 연다 |
+| TypeScript: `codeLines`의 `hljs` 인자 타입이 `unknown`에서 `Highlighter`(highlight.js의 `getLanguage`·`highlight` 두 함수 꼴)로 좁아졌다. 구현이 부르는 두 함수를 타입에 적었다 | highlight.js 기본 내보내기를 넘기면 고칠 것이 없다. 다른 값을 넘겼다면 두 함수를 가진 값을 넘긴다 |
 
 바뀌지 않은 것: 상태 속성(`data-state` 같은 것은 아래 「상태 속성」에서 바뀐다), 배포 파일 이름(`armatura.css`·`armatura.js`, `dist/AGENTS.armatura.md`), 설치 명령 `install.sh`와 제품의 `armatura/` 폴더, 문서 사이트 주소, 제품 접두 `app-`.
 
@@ -55,6 +56,8 @@
 - 패키지에 바닐라 합본 `dist/armatura.js`(와 압축판)를 임시 경로 `cherrie/js`로 낸다. 헤드리스가 아직 시범 3부품뿐이라서이고, 0.2.0 전에 headless로 대체할지 다시 정한다.
 - PR과 push마다 검사하는 `.github/workflows/check.yml`이 생겼다(`docs/maintaining.md` 「PR 검사」).
 - DataTable 헤드리스 코어(`src/headless/core/datatable.js`)가 생겼다. 정렬·검색·거르기·선택·펼침·쪽 상태와 행 사이 키 이동을 맡고, 행 차례와 지금 쪽 범위를 `cherrie-datatable:view`로 낸다. 바닐라는 그리기 `src/js/datatable-draw.js`가 그 차례대로 행을 놓고, React 는 앱이 그린다(생성 부품 `DataTable`, 제어 값 `sort`·`selected`·`expanded`·`page`). 옛 `src/js/datatable.js`와 공개 사건·API(`Cherrie.datatable.*`) 이름은 그대로라 제품이 고칠 것은 없다.
+- 패키지 `cherrie/headless`·`cherrie/react`가 빌드 없이 `src/`의 ESM과 d.ts를 그대로 싣는다(전에는 아직 없는 `dist/headless/`·`dist/react/`를 가리켰다). 모든 진입점에 `types` 조건이 있고, node10용 `typesVersions`도 같은 파일을 가리킨다. `cherrie/css`·`cherrie/tailwind.css`·`cherrie/js`는 내보내는 값이 없는 타입 자리(`types/side-effect.d.ts`)를 가리켜, `noUncheckedSideEffectImports`가 켜진 TypeScript에서도 `import "cherrie/css"`가 오류가 아니다. `cherrie/headless`의 공개 타입 `src/headless/core/index.d.ts`가 새로 생겼다.
+- 타입 게이트(`tools/types/`)가 생겼다. attw·publint 문제 0, checkJs 오류 0(`src/headless`·`src/react`·`src/design`·`src/vue` 전부. 기준선 `tools/types/checkjs-allow.json`은 비어 있고 늘지 않는다. 헤드리스 층의 strict 검사는 React 시험에서 이 게이트로 옮겼다), 손 d.ts와 구현의 이름·인자 수·타입 대조, 공개 d.ts의 명시 `any`(`any-baseline.json`, 늘지 않는다), JSDoc에서 뽑은 선언과 공개 d.ts의 견줌(생성 선언의 파일별 `any` 수 `decl-any-baseline.json`, 늘지 않는다), TypeScript 5.0·5.4·5.9·7.0 × bundler·node16·nodenext × React 18·19 타입의 소비자 시험 24경우와 vue-tsc를 본다(`docs/maintaining.md` 「타입 게이트」).
 
 ## 2026-12-09
 

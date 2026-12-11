@@ -5,9 +5,17 @@
 import { partmap } from "./partmap.js";
 import { iconInner, iconWeight } from "./icons.js";
 
-/** 부품(헤드리스 이름)·부위 → 디자인 클래스. 없으면 null */
+/**
+ * @typedef {{ parts: Record<string, { name?: string, vnode?: boolean, class?: string | null, variants?: Record<string, Record<string, string | null>> }> }} PartEntry
+ *   대응표(partmap.js) 한 부품의 꼴 중 여기서 읽는 것
+ */
+
+/**
+ * 부품(헤드리스 이름)·부위 → 디자인 클래스. 없으면 null
+ * @param {string} component @param {string} part
+ */
 export function classOf(component, part) {
-  const map = partmap[component];
+  const map = /** @type {Record<string, PartEntry | undefined>} */ (partmap)[component];
   const p = map && map.parts[part];
   return (p && p.class) || null;
 }
@@ -24,7 +32,7 @@ export function describe({ component, part, tag, attrs }, iconSource) {
   const cls = classOf(component, part);
   if (cls) out.className = cls;
   // 코어가 그린 VNode 의 변형: 대응표 variants 의 prop 마다 data-<prop> 값에 맞는 클래스(토스트 data-tone="success" → cherrie-toast--success)
-  const map = partmap[component];
+  const map = /** @type {Record<string, PartEntry | undefined>} */ (partmap)[component];
   const vars = (map && map.parts[part] && map.parts[part].variants) || {};
   Object.entries(vars).forEach(([prop, vmap]) => {
     const v = attrs[`data-${prop}`];
@@ -50,7 +58,7 @@ export function describe({ component, part, tag, attrs }, iconSource) {
  * @param {{ iconSource?: (name: string, weight?: string) => string | null }} [opts]
  */
 export function createDecorator(opts = {}) {
-  return ({ component, part, element }) => {
+  return /** @param {import("../headless/vanilla/index.js").DecorateArgs} args */ ({ component, part, element }) => {
     /** @type {Record<string, string>} */
     const attrs = {};
     for (const a of element.attributes) attrs[a.name] = a.value;

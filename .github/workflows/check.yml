@@ -47,19 +47,21 @@ jobs:
 
   check:
     runs-on: [self-hosted, macOS, ARM64, armatura]
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      # npm 캐시는 자체 러너(이 Mac)에 남는다. GitHub 캐시 저장소(setup-node 의 cache: npm)는 복원에서 13분 멈춘 적이 있어 쓰지 않는다
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: tools/capture/package-lock.json
       # esbuild(압축판 만들기)와 playwright-core 가 tools/capture 의 의존이다. test_build_dist.py 와 test-built-fresh 가 esbuild 를 쓴다
       - name: tools/capture 의존 설치
         run: npm ci --prefix tools/capture
+      # TypeScript 5.0·5.4·5.9·최신, attw, publint, vue-tsc, React 18·19 타입. 타입 게이트(docs/maintaining.md 「타입 게이트」)가 쓴다
+      - name: tools/types 의존 설치
+        run: npm ci --prefix tools/types
       - name: Python 시험
         run: |
           status=0
@@ -105,6 +107,24 @@ jobs:
         run: |
           node cli/check-package.mjs
           npm pack --dry-run
+      # 패키지 타입 해석(attw·publint), checkJs 허용 목록, 손 d.ts ↔ 구현 대조, 공개 타입 any, 소비자 시험(TS 판 × 해석 × React 판, vue-tsc).
+      # PR 이면 예외 목록 넷이 base 보다 늘지 않았는지도 본다
+      - name: 타입 게이트
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          status=0
+          for t in check-package-types check-js check-dts check-decl check-any check-consumer; do
+            echo "::group::$t"
+            node "tools/types/$t.mjs" || { echo "::error::tools/types/$t.mjs 실패"; status=1; }
+            echo "::endgroup::"
+          done
+          if [ -n "$BASE_REF" ]; then
+            echo "::group::check-lists"
+            node tools/types/check-lists.mjs --base "origin/$BASE_REF" || { echo "::error::tools/types/check-lists.mjs 실패"; status=1; }
+            echo "::endgroup::"
+          fi
+          exit $status
 
   browser:
     needs: changes
@@ -124,8 +144,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: tools/capture/package-lock.json
       - name: tools/capture 의존 설치
         run: npm ci --prefix tools/capture
       # browser.mjs 가 쓰는 전용 창 없는 브라우저. macOS 는 시스템 라이브러리를 더 깔 필요가 없다(--with-deps 는 apt 용). 이미 있으면 건너뛰고, 없을 때만 러너끼리 한 번에 하나씩 설치한다(tools/ci/ensure-browser.sh)
@@ -162,8 +180,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: tools/capture/package-lock.json
       - name: tools/capture 의존 설치
         run: npm ci --prefix tools/capture
       # browser.mjs 가 쓰는 전용 창 없는 브라우저. macOS 는 시스템 라이브러리를 더 깔 필요가 없다(--with-deps 는 apt 용). 이미 있으면 건너뛰고, 없을 때만 러너끼리 한 번에 하나씩 설치한다(tools/ci/ensure-browser.sh)
@@ -208,8 +224,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: tools/capture/package-lock.json
       - name: tools/capture 의존 설치
         run: npm ci --prefix tools/capture
       - name: 브라우저 설치
