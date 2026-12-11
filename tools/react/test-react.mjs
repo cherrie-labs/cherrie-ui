@@ -4,7 +4,7 @@
 //   node tools/react/test-react.mjs --quick        React 19 한 판만
 //   node tools/react/test-react.mjs --shots <폴더>  캡처를 남긴다
 //   node tools/react/test-react.mjs --component Menu  고른 부품만(견주기·SSR)
-//   node tools/react/test-react.mjs --only tailwind  한 절만(types · ssr · compare · controlled · edge · vue · tailwind · static)
+//   node tools/react/test-react.mjs --only tailwind  한 절만(types · ssr · compare · controlled · edge · doc · vue · tailwind · static)
 //     compare 는 묶음이다: compare-19 · compare-18 · compare-strict · compare-ssr · compare-390 · ssr-tz · audit · strict-emit · portal · dt-late. 쉼표로 여러 절을 고른다
 //   node tools/react/test-react.mjs --skip compare-19  그 절만 뺀 나머지
 //   node tools/react/test-react.mjs --shard 1/3  절을 3조각으로 나눈 첫째 조각만(CI 용. 조각의 합이 전체와 같음은 test-shard.mjs 가 본다. 규칙은 shard.mjs)
@@ -21,6 +21,7 @@ import { INPUT_REACT } from '../headless/input/registry.mjs';
 import { auditInput } from './audit-input.mjs';
 import { checkEdgeInput } from './edge-input.mjs';
 import { checkFilterBarEdge } from './filterbar-edge.mjs';
+import { checkDocExamples } from './doc-examples.mjs';
 import { build, OUT } from './build.mjs';
 import { GROUP, parseShard, unitOf, unitsOfShard } from './shard.mjs';
 import { createServer } from './serve.mjs';
@@ -887,6 +888,13 @@ try {
     const r = await checkFilterBarEdge(open, v, q);
     r.problems.forEach(p => fail(p));
     console.log(`${r.problems.length ? 'FAIL' : 'PASS'}: FilterBar 경계(${v}) — 확인 ${r.results.length}개`);
+  }
+
+  // 문서의 React 예(README·USING·docs·부품 README 에서 뽑은 그대로): 열고 닫기, id 없는 Tabs, DataTable 정렬·검색, 서버 그리기 뒤 수화
+  for (const [v, q] of want('doc') ? (quick ? [['React 19', '']] : [['React 19', ''], ['React 18', '?react=18'], ['React 19 수화', '?ssr'], ['React 18 수화', '?react=18&ssr']]) : []) {
+    const r = await checkDocExamples(open, v, q);
+    r.problems.forEach(p => fail(p));
+    console.log(`${r.problems.length ? 'FAIL' : 'PASS'}: 문서의 React 예(${v}) — 확인 ${r.results.length}개`);
   }
 
   /* 6. Vue 증명: Vue 연결 층 + Vue 틀로 만든 Dialog. 미리보기의 눌러 보는 두 예만 옮겼으므로(정적 「열린 모양」 예는 없다) 캡처는 견주지 않고 동작만 견준다 */

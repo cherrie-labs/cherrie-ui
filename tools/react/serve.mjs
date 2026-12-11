@@ -4,6 +4,7 @@
 //        ?react=18  React 18 묶음   ?strict  StrictMode   ?ssr  서버가 그린 HTML 을 수화   ?theme=dark  어두운 테마
 //   /tools/react/tailwind.html       헤드리스 React + Tailwind 유틸리티·별칭 변형만으로 꾸민 쪽(디자인 CSS 없음)
 //   /tools/react/controlled.html · edge.html   제어 값·여러 루트, 연결 층의 경계 장면(?react=18)
+//   /tools/react/doc-examples.html   문서에서 뽑은 React 예(?react=18, ?ssr 이면 서버가 그린 것을 수화)
 //   /components/Dialog/vue.html      Vue 연결 층 + Vue 틀로 만든 Dialog(미리보기의 눌러 보는 두 예)
 //   /components/FilterBar/vue.html   Vue 틀로 만든 FilterBar(미리보기 전체, 바닥 시트는 body 로 Teleport)
 //   /legacy/…                        견줄 옛 쪽(옛 행동 스크립트로 도는 미리보기). 얼린 기준(tools/headless/legacy.mjs)에서 낸다
@@ -45,6 +46,19 @@ export async function reactPage(name, q, bundle) {
   return html;
 }
 
+/** 문서의 React 예 쪽을 서버에서 그려 낸다(?ssr). 그리다 던지면 그 말을 data-ssr-error 에 적고 빈 채로 낸다 @param {URLSearchParams} q */
+async function docExamplesPage(q) {
+  const html = await fs.readFile(path.join(here, 'doc-examples.html'), 'utf8');
+  const file = path.join(here, '.build', q.get('react') === '18' ? 'doc-examples-ssr-18.mjs' : 'doc-examples-ssr.mjs');
+  const esc = (/** @type {string} */ t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  try {
+    const mod = ssrCache[file] || (ssrCache[file] = await import(`${pathToFileURL(file).href}?t=${Date.now()}`));
+    return html.replace('<div id="root"><!--ssr--></div>', () => `<div id="root">${mod.render()}</div>`);
+  } catch (e) {
+    return html.replace('<div id="root"><!--ssr--></div>', () => `<div id="root" data-ssr-error="${esc(String(/** @type {Error} */ (e).message).split('\n')[0])}"></div>`);
+  }
+}
+
 export function createServer() {
   return http.createServer(async (req, res) => {
     try {
@@ -59,6 +73,7 @@ export function createServer() {
       else if (vue) { body = await reactPage(vue[1], url.searchParams, `vue-${vue[1].toLowerCase()}.js`); type = TYPES['.html']; }
       else if (page) { body = await reactPage(page[1], url.searchParams); type = TYPES['.html']; }
       else if (demo) { body = await demoPage(demo[1]); type = TYPES['.html']; }
+      else if (p === '/tools/react/doc-examples.html' && url.searchParams.has('ssr')) { body = await docExamplesPage(url.searchParams); type = TYPES['.html']; }
       else if (p === '/tools/headless/legacy.js') { body = await legacyScript(REACT_DRAWN); type = TYPES['.js']; }
       else {
         const file = path.join(root, p);

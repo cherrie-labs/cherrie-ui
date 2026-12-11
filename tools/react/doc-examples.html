@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>문서의 React 예</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../dist/armatura.css">
+</head>
+<body>
+<div id="root"><!--ssr--></div>
+<script>
+  // ?react=18 이면 React 18 묶음
+  const s = document.createElement("script");
+  s.type = "module";
+  s.src = new URLSearchParams(location.search).get("react") === "18" ? ".build/doc-examples-18.js" : ".build/doc-examples.js";
+  document.body.append(s);
+</script>
+</body>
+</html>
