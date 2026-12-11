@@ -7868,7 +7868,10 @@ window.Cherrie = Cherrie;
 
   // src/design/decorate.js
   function classOf(component, part) {
-    const map = partmap[component];
+    const map = (
+      /** @type {Record<string, PartEntry | undefined>} */
+      partmap[component]
+    );
     const p = map && map.parts[part];
     return p && p.class || null;
   }
@@ -7876,7 +7879,10 @@ window.Cherrie = Cherrie;
     const out = {};
     const cls = classOf(component, part);
     if (cls) out.className = cls;
-    const map = partmap[component];
+    const map = (
+      /** @type {Record<string, PartEntry | undefined>} */
+      partmap[component]
+    );
     const vars = map && map.parts[part] && map.parts[part].variants || {};
     Object.entries(vars).forEach(([prop, vmap]) => {
       const v = attrs[`data-${prop}`];
@@ -7900,14 +7906,17 @@ window.Cherrie = Cherrie;
     return out;
   }
   function createDecorator(opts = {}) {
-    return ({ component, part, element }) => {
-      const attrs = {};
-      for (const a of element.attributes) attrs[a.name] = a.value;
-      const d = describe({ component, part, tag: element.localName, attrs }, opts.iconSource);
-      if (d.className) element.classList.add(...d.className.split(" "));
-      if (d.html !== void 0) element.innerHTML = d.html;
-      Object.entries(d.attrs || {}).forEach(([k, v]) => element.setAttribute(k, v));
-    };
+    return (
+      /** @param {import("../headless/vanilla/index.js").DecorateArgs} args */
+      ({ component, part, element }) => {
+        const attrs = {};
+        for (const a of element.attributes) attrs[a.name] = a.value;
+        const d = describe({ component, part, tag: element.localName, attrs }, opts.iconSource);
+        if (d.className) element.classList.add(...d.className.split(" "));
+        if (d.html !== void 0) element.innerHTML = d.html;
+        Object.entries(d.attrs || {}).forEach(([k, v]) => element.setAttribute(k, v));
+      }
+    );
   }
 
   // src/design/pressed-icons.js
@@ -7924,20 +7933,35 @@ window.Cherrie = Cherrie;
     return fills ? "fill" : "regular";
   }
   var SVGNS = "http://www.w3.org/2000/svg";
-  var isOn = (b) => b.getAttribute("aria-pressed") === "true" || b.getAttribute("aria-checked") === "true";
+  var isOn = (
+    /** @param {Element} b */
+    (b) => b.getAttribute("aria-pressed") === "true" || b.getAttribute("aria-checked") === "true"
+  );
   function followPressedIcons(doc, iconSource2) {
-    const paint = (btn) => {
-      btn.querySelectorAll("[data-icon]").forEach((n) => {
-        const w = pressedWeight(n.getAttribute("data-icon"), n.getAttribute("data-fill-on"), isOn(btn));
-        if (n.getAttribute("data-weight") === w) return;
-        if (n.namespaceURI === SVGNS) {
-          const art = iconSource2(n.getAttribute("data-icon"), w);
-          if (art === null || art === void 0) return;
-          n.innerHTML = art;
-        }
-        n.setAttribute("data-weight", w);
-      });
-    };
+    const paint = (
+      /** @param {Element} btn */
+      (btn) => {
+        btn.querySelectorAll("[data-icon]").forEach((n) => {
+          const w = pressedWeight(
+            /** @type {string} */
+            n.getAttribute("data-icon"),
+            n.getAttribute("data-fill-on"),
+            isOn(btn)
+          );
+          if (n.getAttribute("data-weight") === w) return;
+          if (n.namespaceURI === SVGNS) {
+            const art = iconSource2(
+              /** @type {string} */
+              n.getAttribute("data-icon"),
+              w
+            );
+            if (art === null || art === void 0) return;
+            n.innerHTML = art;
+          }
+          n.setAttribute("data-weight", w);
+        });
+      }
+    );
     const all = () => doc.querySelectorAll(".cherrie-toggle-button").forEach(paint);
     all();
     const mo = new MutationObserver((records) => {

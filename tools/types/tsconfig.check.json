@@ -1,0 +1,39 @@
+{
+  "//": "타입-코드 대조 게이트(check-js.mjs)가 쓴다. 공개 진입점이 싣는 JS(src/headless·src/react·src/design·src/vue)를 JSDoc 과 손 d.ts 로 엄격 검사한다. 아직 오류가 남은 파일은 checkjs-allow.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowJs": true,
+    "checkJs": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": false,
+    "types": [],
+    "paths": {
+      "react": [
+        "./node_modules/@types/react"
+      ],
+      "react/*": [
+        "./node_modules/@types/react/*"
+      ],
+      "react-dom": [
+        "./node_modules/@types/react-dom"
+      ],
+      "vue": [
+        "./node_modules/vue"
+      ]
+    }
+  },
+  "include": [
+    "../../src/headless/**/*",
+    "../../src/react/**/*",
+    "../../src/design/**/*",
+    "../../src/vue/**/*"
+  ]
+}

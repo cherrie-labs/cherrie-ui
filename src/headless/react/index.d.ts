@@ -1,6 +1,6 @@
 /* Cherrie 헤드리스 React 연결 층의 타입. 계약은 ../CONTRACT.md 「요소를 그리는 연결 층」 */
 import type * as React from "react";
-import type { ComponentSpec } from "../core/contract";
+import type { ComponentSpec } from "../core/contract.js";
 
 /** 명령형 API(open, close, setOptions …). 부품마다 다르다 */
 export type HeadlessApi = Record<string, (...args: any[]) => any>;

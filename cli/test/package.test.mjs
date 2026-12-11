@@ -29,8 +29,8 @@ describe("package.json", () => {
     for (const p of pending) assert.ok(PENDING.some((x) => p.includes(x)), p);
   });
 
-  it("임시 ./js(바닐라 합본)와 압축판이 files 에 든다", () => {
-    assert.equal(pkg.exports["./js"], "./dist/cherrie.js");
+  it("./js(스크립트 태그 합본)와 압축판이 files 에 든다", () => {
+    assert.equal(pkg.exports["./js"].default, "./dist/cherrie.js");
     assert.ok(pkg.files.includes("dist/cherrie.js") && pkg.files.includes("dist/cherrie.min.js"));
   });
 

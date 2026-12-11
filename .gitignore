@@ -12,3 +12,7 @@ tools/tailwind-check/.build/
 tools/react/node_modules/
 tools/react/r18/node_modules/
 tools/react/.build/
+
+# 타입 게이트 도구(tools/types)
+tools/types/node_modules/
+tools/types/.build/

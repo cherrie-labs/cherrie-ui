@@ -17,7 +17,7 @@ export function pressedWeight(name, fillOn, pressed) {
 }
 
 const SVGNS = "http://www.w3.org/2000/svg";
-const isOn = b => b.getAttribute("aria-pressed") === "true" || b.getAttribute("aria-checked") === "true";
+const isOn = /** @param {Element} b */ b => b.getAttribute("aria-pressed") === "true" || b.getAttribute("aria-checked") === "true";
 
 /**
  * 바닐라: 문서의 켜고 끄는 단추(.cherrie-toggle-button)를 지켜보며 아이콘 굵기를 맞춘다. 디자인은 클래스로 부위를 찾는다.
@@ -26,12 +26,13 @@ const isOn = b => b.getAttribute("aria-pressed") === "true" || b.getAttribute("a
  * @returns {() => void} 그만 지켜보기
  */
 export function followPressedIcons(doc, iconSource) {
-  const paint = btn => {
+  const paint = /** @param {Element} btn */ btn => {
     btn.querySelectorAll("[data-icon]").forEach(n => {
-      const w = pressedWeight(n.getAttribute("data-icon"), n.getAttribute("data-fill-on"), isOn(btn));
+      // [data-icon] 으로 골랐으니 이름은 늘 있다
+      const w = pressedWeight(/** @type {string} */ (n.getAttribute("data-icon")), n.getAttribute("data-fill-on"), isOn(btn));
       if (n.getAttribute("data-weight") === w) return;
       if (n.namespaceURI === SVGNS) {
-        const art = iconSource(n.getAttribute("data-icon"), w);
+        const art = iconSource(/** @type {string} */ (n.getAttribute("data-icon")), w);
         if (art === null || art === undefined) return;
         n.innerHTML = art;
       }
