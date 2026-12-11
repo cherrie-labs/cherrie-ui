@@ -134,6 +134,7 @@
 - 쓰는 부품만 앱 묶음에 담긴다(esbuild 압축, React 제외). `import { Dialog } from "@cherrie-labs/ui/react"` 하나는 640.0KB에서 86.4KB(gzip 30.2KB)가, `import { dialog } from "@cherrie-labs/ui/headless"` 하나는 303.7KB에서 9.5KB가 됐다. `package.json`에 `sideEffects`를 적고, 생성 부품이 명세와 클래스 표를 부품마다 따로 가져오고, 코어의 `specs`를 배열 리터럴 하나로 적었다(내용과 순서는 같다).
 - `@cherrie-labs/ui/react`의 부품 모듈 첫 줄에 `"use client"`가 있다. 서버 구성요소에서 쓰는 법은 `docs/headless.md`의 「서버 구성요소에서 쓰기」에 있다.
 - `@cherrie-labs/ui/react`가 부위를 이름 붙은 내보내기로도 낸다(`Dialog.Trigger`와 같은 컴포넌트 `DialogTrigger`). 서버 구성요소 파일에서는 점 표기가 `undefined`가 되므로 이 이름으로 가져온다.
+- `@cherrie-labs/ui/react` 진입점 파일 첫 줄에도 `"use client"`가 있다. webpack 빌드(Next.js 14·15 기본)에서 서버 구성요소가 부품 하나만 가져와도 부품 95개가 브라우저 묶음에 들어가던 것을 고쳤다. 이 진입점에서 가져온 것은 서버 구성요소 파일에서 모두 클라이언트 참조이므로, 서버에서 부르는 `codeLines`·`langName`은 새 진입점 `@cherrie-labs/ui/code-lines`에서 가져온다.
 - `<Dialog.Cancel>`(바닐라는 `data-cherrie-part="cancel"`)을 누르면 대화상자가 닫힌다. `<Dialog alert>`는 뿌리에 `role="alertdialog"`를 단다.
 - Tabs: 탭과 패널에 `id`·`aria-controls`를 주지 않아도 된다. 같은 `value`끼리, 없으면 같은 순번끼리 짝짓고 `id`·`aria-controls`·`aria-labelledby`는 부품이 단다. `value`를 준 탭은 `onValueChange`와 `value` prop에서 그 `value`로 불린다. Sidebar의 하위 목록도 id 없이 순번으로 짝짓는다.
 - 날짜 부품(Calendar·DateInput·DateRangeInput·DateTimeInput)이 `today`를 받지 않았을 때 그리는 동안 기기 시계를 읽지 않는다. 오늘은 붙은 뒤에 정한다. Next.js `cacheComponents`의 정적 생성 빌드가 통과한다. 값·시작일·시작 달이 모두 없는 Calendar는 오늘을 알 때까지 뿌리에 `data-today-pending`을 달고 안쪽을 감춘다.

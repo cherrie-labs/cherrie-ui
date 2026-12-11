@@ -9,11 +9,11 @@ import { PACKAGE_ROOT } from "../paths.mjs";
 const pkg = JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT, "package.json"), "utf8"));
 
 describe("package.json", () => {
-  it("이름·판·하위 경로 넷", () => {
+  it("이름·판·하위 경로", () => {
     assert.equal(pkg.name, "@cherrie-labs/ui");
     assert.deepEqual(pkg.publishConfig, { access: "public" });
     assert.equal(pkg.version, fs.readFileSync(path.join(PACKAGE_ROOT, "VERSION"), "utf8").trim() + ".0");
-    assert.deepEqual(Object.keys(pkg.exports).filter((k) => k !== "./package.json"), ["./headless", "./react", "./css", "./js", "./tailwind.css"]);
+    assert.deepEqual(Object.keys(pkg.exports).filter((k) => k !== "./package.json"), ["./headless", "./react", "./code-lines", "./css", "./js", "./tailwind.css"]);
     assert.equal(pkg.bin.cherrie, "bin/cherrie.mjs");
     assert.equal(pkg.type, "module");
   });

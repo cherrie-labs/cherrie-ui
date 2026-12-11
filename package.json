@@ -27,6 +27,10 @@
       "types": "./dist/react/index.d.ts",
       "default": "./dist/react/index.js"
     },
+    "./code-lines": {
+      "types": "./dist/design/code-lines.d.ts",
+      "default": "./dist/design/code-lines.js"
+    },
     "./css": {
       "types": "./types/side-effect.d.ts",
       "default": "./dist/cherrie.css"
@@ -45,6 +49,7 @@
     "*": {
       "headless": ["./dist/headless/index.d.ts"],
       "react": ["./dist/react/index.d.ts"],
+      "code-lines": ["./dist/design/code-lines.d.ts"],
       "css": ["./types/side-effect.d.ts"],
       "js": ["./types/side-effect.d.ts"],
       "tailwind.css": ["./types/side-effect.d.ts"]
