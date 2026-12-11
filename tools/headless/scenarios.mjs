@@ -100,7 +100,7 @@ export function observe() {
       const q = sel => f.querySelector(sel);
       const copy = q('button[aria-label="원문 복사"]');
       const icon = copy && copy.querySelector('svg[data-icon]');
-      return `${f.getAttribute('data-title')}|${[...f.querySelectorAll('[role="tab"]')].map(t => `${t.getAttribute('aria-selected')}${t.tabIndex}`).join(',')}|${q('.cherrie-mermaid__zoom') ? q('.cherrie-mermaid__zoom').textContent : ''}|${q('button[aria-label="축소"]') && q('button[aria-label="축소"]').disabled ? 'out!' : ''}${q('button[aria-label="확대"]') && q('button[aria-label="확대"]').disabled ? 'in!' : ''}|${q('.cherrie-mermaid__status') ? q('.cherrie-mermaid__status').textContent : ''}|${icon ? icon.getAttribute('data-icon') : '-'}|${q('.cherrie-mermaid__source') ? q('.cherrie-mermaid__source').hidden : ''}`;
+      return `${(f.getAttribute('data-title') || '').replace('Armatura', 'Cherrie')}|${[...f.querySelectorAll('[role="tab"]')].map(t => `${t.getAttribute('aria-selected')}${t.tabIndex}`).join(',')}|${q('.cherrie-mermaid__zoom') ? q('.cherrie-mermaid__zoom').textContent : ''}|${q('button[aria-label="축소"]') && q('button[aria-label="축소"]').disabled ? 'out!' : ''}${q('button[aria-label="확대"]') && q('button[aria-label="확대"]').disabled ? 'in!' : ''}|${q('.cherrie-mermaid__status') ? q('.cherrie-mermaid__status').textContent : ''}|${icon ? icon.getAttribute('data-icon') : '-'}|${q('.cherrie-mermaid__source') ? q('.cherrie-mermaid__source').hidden : ''}`;
     }),
     selection: String(window.getSelection() || '').length,
     charts: [...document.querySelectorAll('[data-cherrie~="chart"] .cherrie-chart__legend')].map(lg => {
@@ -1459,7 +1459,8 @@ Object.assign(SCENARIOS, {
 const MMD = '[data-title="로그인 요청 순서"]';
 Object.assign(SCENARIOS, {
   Mermaid: [
-    ['처음: 그림이 그려진다', p => p.waitForFunction(sel => document.querySelector(sel).getAttribute('data-status') === 'drawn', MMD, { timeout: 15000 }), { wait: 300, shot: true }],
+    ['처음: 그림이 그려진다', p => p.waitForFunction(sel => document.querySelector(sel).getAttribute('data-status') === 'drawn', MMD, { timeout: 15000 }), { wait: 300, shot: true,
+      shotDiffers: { why: '옛 미리보기의 그림 제목은 「Armatura 렌더」이고 지금은 「Cherrie 렌더」다(제품 이름 표기 변경). 제목 글자가 달라 그 둘레가 다르게 찍힌다', visible: 14000 } }],
     ['확대 단추: 25% 커진다', click(`${MMD} button[aria-label="확대"]`), { wait: 100 }],
     ['그림 칸의 - 는 축소', async p => { await p.focus(`${MMD} .cherrie-mermaid__viewport`); await p.keyboard.press('-'); }, { wait: 100 }],
     ['0 은 맞추기', press('0'), { wait: 100 }],
