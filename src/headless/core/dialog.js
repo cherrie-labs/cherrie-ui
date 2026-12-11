@@ -25,6 +25,7 @@ import { particle } from "./text.js";
  *   status: "closed" | "open" | "closing",
  *   variant: "dialog" | "drawer",
  *   alert: boolean,
+ *   alertPanel: boolean,
  *   sheet: boolean,
  *   label: string,
  *   openers: Record<string, { haspopup?: string }>,
@@ -54,7 +55,7 @@ export const DIALOG_PARTS = {
   panel: { find: [{ role: ["dialog", "alertdialog", "document"] }, { part: true }, { self: true }], tag: "div" },
   /** 제목(뿌리의 aria-labelledby 가 가리키는 요소) */
   title: { find: [{ idref: "aria-labelledby" }], tag: "h2" },
-  /** 위험 확인의 취소 단추. 첫 초점이 간다. 클래스·닫는 단추 여부·자리는 보지 않는다 */
+  /** 위험 확인의 취소 단추. 첫 초점이 간다. 클래스·닫는 단추 여부·자리는 보지 않는다. 누르면 닫는다(data-cherrie-close 를 함께 달지 않아도 된다) */
   cancel: { find: [{ part: true }], tag: "button" },
   /** 머리의 X 단추. 첫 초점 후보에서 뺀다. 닫는 단추이기도 하다(바닐라 마크업은 data-cherrie-close 도 단다) */
   close: { find: [{ part: true }], tag: "button", also: ["closer"] },
@@ -106,6 +107,8 @@ function makeSpec(name, variant) {
     options: {
       // 위험 확인: 뿌리(<dialog>) 또는 상자의 role=alertdialog. 위험 단추의 클래스는 읽지 않는다
       alert: { any: [{ attr: "role", equals: "alertdialog" }, { part: "panel", attr: "role", equals: "alertdialog" }] },
+      // 상자가 role=alertdialog 를 이미 달았는가. 달았으면 뿌리에 같은 역할을 겹쳐 적지 않는다(아래 root 의 role)
+      alertPanel: { part: "panel", attr: "role", equals: "alertdialog", internal: true },
       variant: { attr: "data-variant", default: variant, propType: '"dialog" | "drawer"' },
       // 좁은 화면에서 바닥 시트 꼴로 뜨는 대화상자(디자인의 cherrie-overlay--sheet 와 함께 단다). 코어가 뿌리에 data-sheet-form 으로 다시 적어(FilterBar 의 data-sheet 와 다른 속성),
       // 안의 부품(Select)이 클래스를 읽지 않고 「이미 시트 안」을 안다. React 는 <Dialog sheet>
@@ -163,6 +166,7 @@ export function dialogDef(init, holder, tweak = {}) {
     status: init.options.open ? "open" : "closed",
     variant,
     alert: !!init.options.alert,
+    alertPanel: !!init.options.alertPanel,
     sheet: !!init.options.sheet,
     label: init.label || "",
     openers: Object.fromEntries((init.items.opener || []).map(it => [it.key, { haspopup: /** @type {string} */ (it.haspopup) }])),
@@ -262,7 +266,7 @@ export function dialogDef(init, holder, tweak = {}) {
       }
       case "$options": {
         const o = /** @type {any} */ (e.options);
-        const next = { ...s, alert: !!o.alert, sheet: !!o.sheet };
+        const next = { ...s, alert: !!o.alert, alertPanel: !!o.alertPanel, sheet: !!o.sheet };
         // 앱이 showModal() 로 직접 열었다: 이미 열렸으니 열기 효과 없이 열림으로 맞추고 첫 초점·쌓임·알림은 한다
         if (o.open === true && s.status === "closed") return openIt(next, fx, true);
         // 앱이 close() 로 직접 닫았다(움직임 없이). 닫힘 알림은 브라우저의 close 사건이 낸다
@@ -292,6 +296,8 @@ export function dialogDef(init, holder, tweak = {}) {
         const pos = s.pos;
         /** @type {Record<string, AttrValue>} */
         const attrs = {
+          // 위험 확인을 옵션으로 받았으면(<Dialog alert>) 뿌리에 역할을 적는다. 상자가 이미 달았으면 겹쳐 적지 않는다
+          role: s.alert && !s.alertPanel ? "alertdialog" : undefined,
           "data-open": flag(s.status !== "closed"),
           "data-closing": flag(s.status === "closing"),
           "data-sheet-form": flag(!!s.sheet)
@@ -330,6 +336,8 @@ export function dialogDef(init, holder, tweak = {}) {
         });
       }
       case "closer":
+      // 취소 부위도 닫는다. 닫는 단추 표시(data-cherrie-close)를 함께 단 요소는 두 번 요청하지만 둘째는 이미 닫히는 중이라 버려진다
+      case "cancel":
         return bundle({}, { click: () => send({ type: "close" }) });
       case "back": {
         const pos = s.pos;

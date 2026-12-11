@@ -174,6 +174,28 @@ test('Dialog: role=alertdialog 면 첫 초점은 data-autofocus → cancel 부�
   assert.ok(dialog.parts.cancel, 'cancel 부위가 명세에 있다');
 });
 
+test('Dialog: 취소 부위(cancel)를 누르면 닫는다(닫는 단추 표시를 함께 달지 않아도)', () => {
+  const m = dialog.create(dlgInit({ options: { variant: 'dialog', alert: true } }));
+  m.api.open();
+  m.takeEffects();
+  fire(m, 'cancel', 'click');
+  assert.equal(m.getState().status, 'closing');
+  // 같은 요소가 닫는 단추이기도 하면(바닐라 마크업) 둘째 요청은 버려진다
+  fire(m, 'closer', 'click');
+  assert.equal(m.getState().status, 'closing');
+});
+
+test('Dialog: 위험 확인 옵션(alert)이면 뿌리에 role=alertdialog 를 적는다. 상자가 이미 달았으면 적지 않는다', () => {
+  const on = dialog.create(dlgInit({ options: { variant: 'dialog', alert: true } }));
+  assert.equal(on.props('root').attrs.role, 'alertdialog');
+  const off = dialog.create(dlgInit({ options: { variant: 'dialog', alert: false } }));
+  assert.equal(off.props('root').attrs.role, undefined, '위험 확인이 아니면 작성자의 role 을 건드리지 않는다');
+  const panel = dialog.create(dlgInit({ options: { variant: 'dialog', alert: true, alertPanel: true } }));
+  assert.equal(panel.props('root').attrs.role, undefined, '상자가 단 역할을 뿌리에 겹쳐 적지 않는다');
+  off.send({ type: '$options', options: { variant: 'dialog', alert: true } });
+  assert.equal(off.props('root').attrs.role, 'alertdialog');
+});
+
 test('Dialog: alertdialog 가 아니면 첫 초점이 cancel 부위를 보지 않는다', () => {
   const m = dialog.create(dlgInit({ options: { variant: 'dialog', alert: false } }));
   m.api.open();
