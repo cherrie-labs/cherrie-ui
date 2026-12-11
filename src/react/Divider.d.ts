@@ -2,6 +2,6 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const Divider: StaticPart<"hr", { variant?: "strong"; orientation?: "vertical"; labeled?: boolean }> & {
+export declare const Divider: StaticPart<"hr", { variant?: "strong" | undefined; orientation?: "vertical" | undefined; labeled?: boolean | undefined }> & {
   Label: StaticPart<"span", {  }>;
 };

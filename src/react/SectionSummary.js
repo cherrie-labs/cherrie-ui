@@ -26,7 +26,7 @@ SectionSummaryList.displayName = "SectionSummary.List";
 
 /** 부위(a) */
 const SectionSummaryItem = forwardPart(/**
- * @param {import("./shared.js").PartProps & { tone?: "danger" | "warning" | "info" | "success", empty?: boolean }} props
+ * @param {import("./shared.js").PartProps & { tone?: "danger" | "warning" | "info" | "success" | undefined, empty?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function SectionSummaryItem({ as, className, children, tone, empty, ...props }, ref) {
   const tag = as || "a";

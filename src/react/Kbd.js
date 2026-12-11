@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Kbd 자신(kbd) */
 const KbdRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { size?: "sm" | "lg" }} props
+ * @param {import("./shared.js").PartProps & { size?: "sm" | "lg" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function KbdRoot({ as, className, children, size, ...props }, ref) {
   const tag = as || "kbd";

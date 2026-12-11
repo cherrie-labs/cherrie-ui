@@ -18,7 +18,12 @@ import { createFormat } from "./format.js";
  * @typedef {{ options: Record<string, unknown>, raw: string, value: unknown, pop: boolean, rev: number }} StatState
  */
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ set: (value: number | string) => void }} StatApi
+ */
+
+/** @type {import("./contract").ComponentSpec<StatApi, import("./contract").NoEvents>} */
 export const stat = {
   name: "stat",
   parts: {
@@ -27,7 +32,7 @@ export const stat = {
   options: {
     // 처음 글자. 코어가 칸으로 나눠 다시 쓴 뒤의 글자는 다시 읽지 않는다(처음 한 번만 쓴다)
     text: { text: true },
-    format: { ancestor: "[data-format]", attr: "data-format", default: "exact" },
+    format: { ancestor: "[data-format]", attr: "data-format", default: "exact", propType: '"exact" | "compact"' },
     decimals: { attr: "data-decimals" },
     locale: { ancestor: "[lang]", attr: "lang", default: "ko" }
   },
@@ -115,6 +120,7 @@ function createStat(init) {
     transition,
     props: () => bundle(),
     children: (s, part) => (part === "root" ? digits(s) : undefined),
-    api: send => ({ set: /** @param {unknown} value */ value => send({ type: "set", value }) })
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {StatApi} */ ({ set: (/** @type {string | number} */ value) => send({ type: "set", value }) })
   });
 }

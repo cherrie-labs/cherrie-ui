@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Tag 자신(span). 거르개 태그는 as="button" + filter + aria-pressed */
 const TagRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { filter?: boolean }} props
+ * @param {import("./shared.js").PartProps & { filter?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function TagRoot({ as, className, children, filter, ...props }, ref) {
   const tag = as || "span";

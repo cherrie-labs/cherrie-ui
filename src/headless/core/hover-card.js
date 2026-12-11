@@ -20,7 +20,16 @@ import { createAnchor, placeEffect } from "./float.js";
  * }} HoverCardState
  */
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ open: () => void, close: () => void }} HoverCardApi
+ */
+/**
+ * 사건(cherrie-<이름>:<사건>)과 detail
+ * @typedef {{ open: {} }} HoverCardEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<HoverCardApi, HoverCardEvents>} */
 export const hoverCard = {
   name: "hover-card",
   parts: {
@@ -76,7 +85,7 @@ export function createHoverCard(init) {
     fx.push({ type: "show-popover", target: card });
     fx.push(placeEffect("card", "trigger"));
     fx.push({ type: "listen-key", id: "esc", target: ref("root"), keys: ["Escape"], capture: true, prevent: true, then: { type: "escape" } });
-    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:open` });
+    fx.push(/** @satisfies {import("./contract").Emit<HoverCardEvents, "open">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:open` }));
     return { ...s, open: true, touched: true };
   }
 
@@ -194,7 +203,8 @@ export function createHoverCard(init) {
     transition,
     props,
     controls: hoverCard.controls,
-    api: send => ({
+    /** @param {(e: MachineEvent) => void} send */
+    api: send => /** @satisfies {HoverCardApi} */ ({
       open: () => send({ type: "show" }),
       close: () => send({ type: "hide" })
     })

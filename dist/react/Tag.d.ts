@@ -3,7 +3,7 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const Tag: StaticPart<"span", { filter?: boolean }> & {
+export declare const Tag: StaticPart<"span", { filter?: boolean | undefined }> & {
   Count: StaticPart<"span", {  }>;
   Text: StaticPart<"span", {  }>;
   Remove: StaticPart<"button", {  }>;

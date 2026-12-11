@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** StatusBar 자신(div). 작성자가 수치를 말하는 aria-label 을 단다 */
 const StatusBarRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { size?: "lg" }} props
+ * @param {import("./shared.js").PartProps & { size?: "lg" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function StatusBarRoot({ as, className, children, size, ...props }, ref) {
   const tag = as || "div";
@@ -16,7 +16,7 @@ StatusBarRoot.displayName = "StatusBar";
 
 /** 부위(i) */
 const StatusBarSegment = forwardPart(/**
- * @param {import("./shared.js").PartProps & { tone?: "success" | "warning" | "danger" | "info" | "later" }} props
+ * @param {import("./shared.js").PartProps & { tone?: "success" | "warning" | "danger" | "info" | "later" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function StatusBarSegment({ as, className, children, tone, ...props }, ref) {
   const tag = as || "i";
@@ -36,7 +36,7 @@ StatusBarLegend.displayName = "StatusBar.Legend";
 
 /** 부위(li) */
 const StatusBarKey = forwardPart(/**
- * @param {import("./shared.js").PartProps & { tone?: "success" | "warning" | "danger" | "info" | "later" }} props
+ * @param {import("./shared.js").PartProps & { tone?: "success" | "warning" | "danger" | "info" | "later" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function StatusBarKey({ as, className, children, tone, ...props }, ref) {
   const tag = as || "li";

@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** SelectableCard 자신(label). 안에 SelectableCard.Input(라디오·체크박스)을 둔다 */
 const SelectableCardRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { check?: boolean }} props
+ * @param {import("./shared.js").PartProps & { check?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function SelectableCardRoot({ as, className, children, check, ...props }, ref) {
   const tag = as || "label";

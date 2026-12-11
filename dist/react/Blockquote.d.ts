@@ -3,7 +3,7 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const Blockquote: StaticPart<"figure", { pull?: boolean }> & {
+export declare const Blockquote: StaticPart<"figure", { pull?: boolean | undefined }> & {
   Mark: StaticPart<"svg", {  }>;
   Body: StaticPart<"blockquote", {  }>;
   Cite: StaticPart<"figcaption", {  }>;

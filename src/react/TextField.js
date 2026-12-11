@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** TextField 자신(input). 크기 변형 prop size 가 input 의 네이티브 size(글자 수)를 대신한다(타입에서 네이티브 size 를 뺀다). 여러 줄은 as="textarea". 검사는 폼의 data-cherrie="field-validate"(field.js)가 따로 한다 */
 const TextFieldRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { size?: "sm" | "lg" }} props
+ * @param {import("./shared.js").PartProps & { size?: "sm" | "lg" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function TextFieldRoot({ as, className, children, size, ...props }, ref) {
   const tag = as || "input";
@@ -16,7 +16,7 @@ TextFieldRoot.displayName = "TextField";
 
 /** 부위(div) */
 const TextFieldField = forwardPart(/**
- * @param {import("./shared.js").PartProps & { measure?: "short" | "medium" }} props
+ * @param {import("./shared.js").PartProps & { measure?: "short" | "medium" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function TextFieldField({ as, className, children, measure, ...props }, ref) {
   const tag = as || "div";

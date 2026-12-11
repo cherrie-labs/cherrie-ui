@@ -17,7 +17,19 @@ import { navigate } from "./listbox.js";
  * @typedef {{ single: boolean, inToolbar: boolean, vertical: boolean, items: Cell[], current: string | null }} GroupState
  */
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API. 하나만(single)이면 값은 문자열이나 null, 여러 개면 문자열 배열이다
+ * @typedef {{
+ *   value: () => string | string[] | null,
+ *   set: (v: string | readonly string[] | null) => void,
+ * }} ToggleGroupApi
+ */
+/**
+ * 사건(cherrie-<이름>:<사건>)과 detail
+ * @typedef {{ change: { value: string | string[] | null } }} ToggleGroupEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<ToggleGroupApi, ToggleGroupEvents>} */
 export const toggleGroup = {
   name: "toggle-group",
   parts: {
@@ -34,8 +46,8 @@ export const toggleGroup = {
     }
   },
   options: {
-    mode: { attr: "data-mode", default: "multiple" },
-    orientation: { attr: "aria-orientation", default: "horizontal" },
+    mode: { attr: "data-mode", default: "multiple", propType: '"single" | "multiple"' },
+    orientation: { attr: "aria-orientation", default: "horizontal", propType: '"horizontal" | "vertical"' },
     inToolbar: { ancestor: '[role="toolbar"]', attr: "role", present: true, default: false }
   },
   create: init => createToggleGroup(init)
@@ -72,7 +84,7 @@ export function createToggleGroup(init) {
   }
   /** @param {Effect[]} fx @param {GroupState} s */
   function emit(fx, s) {
-    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value: valueOf(s) } });
+    fx.push(/** @satisfies {import("./contract").Emit<ToggleGroupEvents, "change">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value: valueOf(s) } }));
   }
   /** 칸 하나를 고른다(하나만: 그 칸만 켬, 여러 개: 뒤집기). 바뀌면 알린다 @param {GroupState} s @param {string} key @param {Effect[]} fx */
   function pick(s, key, fx) {
@@ -155,9 +167,10 @@ export function createToggleGroup(init) {
     initial,
     transition,
     props,
-    api: (send, get) => ({
+    /** @param {Send} send @param {() => GroupState} get */
+    api: (send, get) => /** @satisfies {ToggleGroupApi} */ ({
       value: () => valueOf(get()),
-      set: /** @param {unknown} v */ v => send({ type: "set", value: v })
+      set: (/** @type {string | readonly string[] | null} */ v) => send({ type: "set", value: v })
     })
   });
 }

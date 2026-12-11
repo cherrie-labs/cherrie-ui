@@ -39,7 +39,20 @@ function backId(opener) {
   return opener.id;
 }
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{
+ *   openDetail: (id: string, opener?: string | { id: string } | null) => void,
+ *   closeDetail: (id: string) => void,
+ *   toggleDetail: (id: string) => void,
+ * }} AppShellApi
+ */
+/**
+ * 사건(cherrie-<이름>:<사건>)과 detail
+ * @typedef {{ "detail-open": {}, "detail-close": {} }} AppShellEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<AppShellApi, AppShellEvents>} */
 export const appShell = {
   name: "app-shell",
   parts: {
@@ -95,12 +108,12 @@ function createAppShell(init) {
       const title = ref("detailTitle");
       fx.push({ type: "focus-initial", strategies: [{ match: "ref", ref: title, within: ref("detail", d.key) }], fallback: ref("detail", d.key), preventScroll: true });
       fx.push({ type: "exit", target: ref("detail", d.key), then: { type: "entered", id } });
-      fx.push({ type: "emit", target: ref("detail", d.key), name: "cherrie-app-shell:detail-open" });
+      fx.push(/** @satisfies {import("./contract").Emit<AppShellEvents, "detail-open">} */ ({ type: "emit", target: ref("detail", d.key), name: "cherrie-app-shell:detail-open" }));
     } else {
       // 연 단추 → API 의 opener(id) → 열 때 초점이 있던 요소 차례로(옛 openers 기억과 같다)
       const prefer = d.opener ? ref("toggle", d.opener) : d.back ? { $part: "root", key: d.back } : undefined;
       fx.push(prefer ? { type: "restore-focus", id: memo, prefer } : { type: "restore-focus", id: memo });
-      fx.push({ type: "emit", target: ref("detail", d.key), name: "cherrie-app-shell:detail-close" });
+      fx.push(/** @satisfies {import("./contract").Emit<AppShellEvents, "detail-close">} */ ({ type: "emit", target: ref("detail", d.key), name: "cherrie-app-shell:detail-close" }));
     }
     const next = open
       ? { ...d, open, entering: true, opener: opener !== undefined ? opener : d.opener, back: back !== undefined ? back : null }
@@ -179,7 +192,8 @@ function createAppShell(init) {
       const top = stack.list()[stack.list().length - 1];
       if (top) top.close();
     },
-    api: send => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {AppShellApi} */ ({
       /**
        * 상세 칸 열기. opener 는 닫을 때 초점을 돌려줄 요소(행을 눌러 연 경우)나 그 id. 없으면 열 때 초점이 있던 요소로 돌아간다
        * @param {string} id

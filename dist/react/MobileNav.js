@@ -5,31 +5,31 @@ import { mobileNav as spec } from "../headless/core/sidebar.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/mobile-nav.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 const h = React.createElement;
 const describe = createDescribe({ "mobile-nav": classes });
 const H = createComponent(spec, { decorate: describe, displayName: "MobileNav" });
-const MobileNavRoot = React.forwardRef(function MobileNavRoot2({ className, children, ...props }, ref) {
+const MobileNavRoot = forwardPart(function MobileNavRoot2({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-mobile-nav", className) }, children);
 });
 MobileNavRoot.displayName = "MobileNav.Root";
-const MobileNavItem = React.forwardRef(function MobileNavItem2({ className, children, ...props }, ref) {
+const MobileNavItem = forwardPart(function MobileNavItem2({ className, children, ...props }, ref) {
   return h(H.Item, { ...props, ref, className: cx("cherrie-mobile-nav__item", className) }, children);
 });
 MobileNavItem.displayName = "MobileNav.Item";
-const MobileNavIcon = React.forwardRef(function MobileNavIcon2({ as, className, children, ...props }, ref) {
+const MobileNavIcon = forwardPart(function MobileNavIcon2({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...(as || "span") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-mobile-nav__icon", className) }, children);
 });
 MobileNavIcon.displayName = "MobileNav.Icon";
-const MobileNavLabel = React.forwardRef(function MobileNavLabel2({ as, className, children, ...props }, ref) {
+const MobileNavLabel = forwardPart(function MobileNavLabel2({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...(as || "span") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-mobile-nav__label", className) }, children);
 });
 MobileNavLabel.displayName = "MobileNav.Label";
-const MobileNavTrigger = React.forwardRef(function MobileNavTrigger2({ className, children, ...props }, ref) {
+const MobileNavTrigger = forwardPart(function MobileNavTrigger2({ className, children, ...props }, ref) {
   return h(H.Toggle, { ...props, ref, className: cx(className) }, children);
 });
 MobileNavTrigger.displayName = "MobileNav.Trigger";
-const MobileNavSub = React.forwardRef(function MobileNavSub2({ className, children, ...props }, ref) {
+const MobileNavSub = forwardPart(function MobileNavSub2({ className, children, ...props }, ref) {
   return h(H.Sub, { ...props, ref, className: cx(className) }, children);
 });
 MobileNavSub.displayName = "MobileNav.Sub";

@@ -3,7 +3,7 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const SelectableCard: StaticPart<"label", { check?: boolean }> & {
+export declare const SelectableCard: StaticPart<"label", { check?: boolean | undefined }> & {
   List: StaticPart<"ul", {  }>;
   Input: StaticPart<"input", { children?: never }>;
   Body: StaticPart<"span", {  }>;

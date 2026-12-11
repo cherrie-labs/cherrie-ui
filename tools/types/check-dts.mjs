@@ -8,8 +8,11 @@
 //   2. 함수인지 아닌지가 같다
 //   3. 함수의 인자 수가 같다(나머지 인자는 빼고 센다)
 //   4. 구현의 타입이 d.ts 의 타입에 대입된다(구현이 d.ts 가 약속한 인자·반환을 지킨다). 구현 쪽이 any 면 대조할 수 없어 「미검증」이다
-//   5. 부품 명세의 d.ts 가 적은 부위 이름(ComponentSpec<"root" | …>)이 구현의 부위 이름(Object.keys(spec.parts))과 같다
-// 1~5 가운데 하나라도 어긋나거나 미검증이 하나라도 있으면 종료 코드 1 이다(공개 값의 구현 타입은 any 가 아니어야 한다).
+//   5. 부품 명세의 d.ts 가 적은 명령형 API 와 사건 표가 구현(코어 모듈의 JSDoc)과 서로 대입된다(한쪽에만 있는 메서드·사건, 다른 인자·detail 이 없다).
+//      4번은 구현 → d.ts 한 방향이고 사건 표는 타입 전용 표지(메서드)에 실려 느슨하게 견줘지므로 따로 양방향으로 본다
+//   6. 부품 명세의 d.ts 가 적은 부위 표(부위 이름 → 기본 태그)가 실행 값(spec.parts)과 같다
+//   7. 부품 명세의 d.ts 가 적은 명령형 API 의 메서드 이름이 실행 값(기계의 api)과 같다
+// 1~7 가운데 하나라도 어긋나거나 미검증이 하나라도 있으면 종료 코드 1 이다(공개 값의 구현 타입은 any 가 아니어야 한다).
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
@@ -25,7 +28,7 @@ export const PAIRS = [
   { dts: "src/headless/react/index.d.ts", js: "src/headless/react/index.js" },
   { dts: "src/react/index.d.ts", js: "src/react/index.js" }
 ];
-/** 부품 명세를 내보내는 짝. 부위 이름을 실행 값과 견준다 */
+/** 부품 명세를 내보내는 짝. 명령형 API·사건 표를 구현과, 부위 표를 실행 값과 견준다 */
 const SPEC_PAIR = "src/headless/core/index.d.ts";
 const ALLOW = path.join(HERE, "dts-allow.json");
 const PATHS = {
@@ -83,7 +86,7 @@ export function compare() {
       if (hand.has(name)) continue;
       // 부품 명세(parts·create 가 있는 값)면 더할 한 줄을 알려 준다
       const isSpec = t.getProperty("parts") && t.getProperty("create");
-      fail(`${pair.dts} › ${name}`, `구현이 내보내는데 d.ts 에 없다${isSpec ? `. 더할 줄: export declare const ${name}: ComponentSpec;` : ""}`);
+      fail(`${pair.dts} › ${name}`, `구현이 내보내는데 d.ts 에 없다${isSpec ? ". 명세 선언 줄은 node scripts/gen/build.mjs 가 만든다" : ""}`);
     }
     for (const name of hand.keys()) if (!impl.has(name)) fail(`${pair.dts} › ${name}`, `d.ts 에 있는데 구현(${pair.js})이 내보내지 않는다`);
     for (const [name, h] of hand) {
@@ -109,46 +112,108 @@ export function compare() {
       }
     }
   }
-  return { errors, unverified, compared, specParts: declaredParts(checker, program.getSourceFile(path.join(ROOT, SPEC_PAIR))) };
+  // 5번: 명세의 명령형 API·사건 표를 양방향으로
+  const specHand = program.getSourceFile(path.join(ROOT, SPEC_PAIR));
+  const specImpl = program.getSourceFile(declOf(SPEC_PAIR.replace(/\.d\.ts$/, ".js")));
+  const handSpecs = valueExports(checker, specHand);
+  const implSpecs = valueExports(checker, specImpl);
+  let specTyped = 0;
+  for (const [name, h] of handSpecs) {
+    const i = implSpecs.get(name);
+    if (!i || !h.getProperty("create") || !h.getProperty("parts")) continue;
+    const ht = specTypeArgs(checker, h, specHand);
+    const it = specTypeArgs(checker, i, specImpl);
+    if (!ht || !it) { fail(`${SPEC_PAIR} › ${name}`, "명세의 타입 인자(명령형 API·사건 표)를 읽지 못했다"); continue; }
+    specTyped++;
+    for (const [what, a, b] of [["명령형 API", it.api, ht.api], ["사건 표", it.events, ht.events]]) {
+      if (isAny(a) || isAny(b)) { unverified.push(`${SPEC_PAIR} › ${name}: ${what} 타입이 any`); continue; }
+      if (!checker.isTypeAssignableTo(a, b) || !checker.isTypeAssignableTo(b, a)) {
+        fail(`${SPEC_PAIR} › ${name}`, `${what}가 구현과 다르다(node scripts/gen/build.mjs 로 다시 만든다)\n    구현: ${checker.typeToString(a).slice(0, 300)}\n    d.ts: ${checker.typeToString(b).slice(0, 300)}`);
+      }
+    }
+  }
+  return { errors, unverified, compared, specTyped, specParts: declaredParts(checker, specHand), specApis: declaredApis(checker, specHand) };
+}
+
+/** 명세 타입에서 명령형 API(create 가 돌려주는 기계의 api)와 타입 전용 표지(__types)의 인자 타입들을 읽는다 */
+function specTypeArgs(checker, t, file) {
+  const create = t.getProperty("create");
+  const marker = t.getProperty("__types");
+  if (!create || !marker) return null;
+  const made = checker.getTypeOfSymbolAtLocation(create, file).getCallSignatures()[0];
+  const api = made && checker.getReturnTypeOfSignature(made).getProperty("api");
+  const sig = checker.getNonNullableType(checker.getTypeOfSymbolAtLocation(marker, file)).getCallSignatures()[0];
+  if (!api || !sig) return null;
+  const [events, parts] = sig.getParameters().map((p) => checker.getTypeOfSymbolAtLocation(p, file));
+  return { api: checker.getTypeOfSymbolAtLocation(api, file), events, parts };
 }
 
 /**
- * d.ts 가 명세마다 적은 부위 이름: { 내보낸 이름: 이름들 | null }. ComponentSpec 의 타입 전용 표지(__parts)의 인자 타입에서 읽는다.
- * 이름을 적지 않았으면(string) null 이다
+ * d.ts 가 명세마다 적은 부위 표: { 내보낸 이름: { 부위: 태그 } | null }. ComponentSpec 의 타입 전용 표지(__types)의 둘째 인자에서 읽는다.
+ * 표를 적지 않았으면(Record<string, string>) null 이다
  */
 function declaredParts(checker, file) {
-  /** @type {Record<string, string[] | null>} */
+  /** @type {Record<string, Record<string, string> | null>} */
   const out = {};
   for (const [name, t] of valueExports(checker, file)) {
-    const marker = t.getProperty("__parts");
-    if (!marker || !t.getProperty("create")) continue;
-    const sig = checker.getNonNullableType(checker.getTypeOfSymbolAtLocation(marker, file)).getCallSignatures()[0];
-    const param = sig && sig.getParameters()[0];
-    const pt = param && checker.getTypeOfSymbolAtLocation(param, file);
-    const members = pt ? (pt.isUnion() ? pt.types : [pt]) : [];
-    out[name] = members.length && members.every((m) => m.isStringLiteral()) ? members.map((m) => m.value) : null;
+    if (!t.getProperty("create") || !t.getProperty("parts")) continue;
+    const args = specTypeArgs(checker, t, file);
+    const props = args && !args.parts.getStringIndexType() ? args.parts.getProperties() : null;
+    out[name] = props && Object.fromEntries(props.map((p) => {
+      const pt = checker.getTypeOfSymbolAtLocation(p, file);
+      return [p.name, pt.isStringLiteral() ? pt.value : ""];
+    }));
   }
   return out;
 }
 
-/** 5번: d.ts 의 부위 이름 ↔ 구현의 부위 이름 */
+/** d.ts 가 명세마다 적은 명령형 API 의 메서드 이름: { 내보낸 이름: { 이름: 꼭 있어야 하나 } } */
+function declaredApis(checker, file) {
+  /** @type {Record<string, Record<string, boolean>>} */
+  const out = {};
+  for (const [name, t] of valueExports(checker, file)) {
+    if (!t.getProperty("create") || !t.getProperty("parts")) continue;
+    const args = specTypeArgs(checker, t, file);
+    if (args) out[name] = Object.fromEntries(args.api.getProperties().map((p) => [p.name, !(p.flags & ts.SymbolFlags.Optional)]));
+  }
+  return out;
+}
+
+/** 7번: d.ts 의 명령형 API 메서드 이름 ↔ 실행 값(기계를 하나 만들어 api 의 열쇠를 읽는다) */
+export async function compareSpecApis(specApis) {
+  const impl = await import(pathToFileURL(path.join(ROOT, "src/headless/core/index.js")).href);
+  const errors = [];
+  for (const [name, declared] of Object.entries(specApis)) {
+    const spec = impl[name];
+    if (!spec || !spec.create) continue;
+    const m = spec.create({ name: spec.name, options: {}, ids: {}, items: {}, label: "" });
+    const actual = Object.keys(m.api || {});
+    m.destroy();
+    const extra = actual.filter((k) => !(k in declared));
+    const missing = Object.keys(declared).filter((k) => declared[k] && !actual.includes(k));
+    if (extra.length || missing.length) errors.push({ key: `${SPEC_PAIR} › ${name}`, msg: `명령형 API 의 메서드 이름이 실행 값과 다르다. 타입에 없는 것: ${extra.join(", ") || "없음"}, 실행 값에 없는 것: ${missing.join(", ") || "없음"}. 코어 모듈의 <부품>Api typedef 를 고친다` });
+  }
+  return errors;
+}
+
+/** 6번: d.ts 의 부위 표 ↔ 실행 값의 부위 이름과 기본 태그 */
 export async function compareSpecParts(specParts) {
   const impl = await import(pathToFileURL(path.join(ROOT, "src/headless/core/index.js")).href);
   const errors = [];
   for (const [name, declared] of Object.entries(specParts)) {
     const spec = impl[name];
     if (!spec || !spec.parts) continue;
-    const actual = Object.keys(spec.parts);
-    const same = declared && declared.length === actual.length && actual.every((p) => declared.includes(p));
-    if (!same) errors.push({ key: `${SPEC_PAIR} › ${name}`, msg: `d.ts 의 부위 이름이 구현과 다르다. 고칠 줄: export declare const ${name}: ComponentSpec<${actual.map((p) => JSON.stringify(p)).join(" | ")}>;` });
+    const actual = Object.fromEntries(Object.entries(spec.parts).map(([n, ps]) => [n, ps.tag || (ps.generate && ps.generate.tag) || "div"]));
+    const same = declared && Object.keys(declared).length === Object.keys(actual).length && Object.entries(actual).every(([n, tag]) => declared[n] === tag);
+    if (!same) errors.push({ key: `${SPEC_PAIR} › ${name}`, msg: "d.ts 의 부위 표(부위 이름 → 기본 태그)가 실행 값과 다르다. node scripts/gen/build.mjs 로 다시 만든다" });
   }
   return errors;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const allow = JSON.parse(fs.readFileSync(ALLOW, "utf8")).mismatches;
-  const { errors: typeErrors, unverified, compared, specParts } = compare();
-  const errors = [...typeErrors, ...(await compareSpecParts(specParts))];
+  const { errors: typeErrors, unverified, compared, specTyped, specParts, specApis } = compare();
+  const errors = [...typeErrors, ...(await compareSpecParts(specParts)), ...(await compareSpecApis(specApis))];
   const failed = unverified.map((u) => `${u}. 공개 값의 구현 타입은 any 가 아니어야 한다(JSDoc 으로 타입을 단다)`);
   const seen = new Set();
   for (const e of errors) {
@@ -159,7 +224,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   // 알려진 어긋남이 풀렸으면 목록에서 빼게 한다(목록은 줄어들기만 한다)
   for (const key of Object.keys(allow)) if (!seen.has(key)) failed.push(`${key}: 더는 어긋나지 않는다. ${rel(ALLOW)} 에서 뺀다`);
-  console.log(`d.ts ↔ 구현: 짝 ${PAIRS.length}개, 내보낸 값 ${compared}개 대조, 부위 이름을 견준 명세 ${Object.keys(specParts).length}개, 미검증 ${unverified.length}개, 알려진 어긋남 ${seen.size}개, 새 어긋남·미검증 ${failed.length}개`);
+  console.log(`d.ts ↔ 구현: 짝 ${PAIRS.length}개, 내보낸 값 ${compared}개 대조, 명령형 API·사건 표를 양방향으로 견준 명세 ${specTyped}개, 부위 표·API 메서드 이름을 실행 값과 견준 명세 ${Object.values(specParts).filter(Boolean).length}개(메서드 ${Object.values(specApis).reduce((n, a) => n + Object.keys(a).length, 0)}개), 미검증 ${unverified.length}개, 알려진 어긋남 ${seen.size}개, 새 어긋남·미검증 ${failed.length}개`);
   if (failed.length) {
     for (const e of failed) console.error(`실패: ${e}`);
     process.exit(1);

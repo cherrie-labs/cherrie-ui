@@ -1,13 +1,15 @@
 /* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/react/NumberInput.d.ts. 다시 만들기: node scripts/build_packages.mjs */
 /* 생성물 — 고치지 않는다. 원천: src/partmap/number-input.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import type * as React from "react";
-import type { HeadlessComponent } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
+import type { NumberInputSpec } from "../headless/core/spec-types.js";
+import type { HeadlessOf } from "../headless/react/index.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const NumberInput: ((props: ProviderProps<{ getValue(...args: unknown[]): unknown; setValue(...args: unknown[]): unknown; refresh(...args: unknown[]): unknown }> & { min?: string; max?: string; step?: string; pageStep?: string; unit?: string; format?: string; decimals?: string; name?: string; inputName?: string; minusLabel?: string; plusLabel?: string; rangeError?: string; inputValue?: string; disabled?: boolean; readOnly?: boolean; described?: string; value?: number | null; defaultValue?: number | null; onValueChange?: (value: number | null) => void }) => React.ReactElement) & {
-  Field: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Root: React.ForwardRefExoticComponent<Omit<React.ComponentPropsWithoutRef<"div">, "size" | "block"> & { as?: React.ElementType; size?: "sm" | "lg"; block?: boolean } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
-  Input: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"input"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["input"]>>;
-  useApi(): { getValue(...args: unknown[]): unknown; setValue(...args: unknown[]): unknown; refresh(...args: unknown[]): unknown } | null;
-  Headless: HeadlessComponent<"root" | "input" | "minus" | "unit" | "plus" | "hidden" | "error">;
+export declare const NumberInput: ((props: ProviderProps<SpecApi<NumberInputSpec>, SpecEvents<NumberInputSpec>> & { min?: string | undefined; max?: string | undefined; step?: string | undefined; pageStep?: string | undefined; unit?: string | undefined; format?: string | undefined; decimals?: string | undefined; name?: string | undefined; inputName?: string | undefined; minusLabel?: string | undefined; plusLabel?: string | undefined; rangeError?: string | undefined; inputValue?: string | undefined; disabled?: boolean | undefined; readOnly?: boolean | undefined; described?: string | undefined; value?: number | null | undefined; defaultValue?: number | null | undefined; onValueChange?: ((value: number | null) => void) | undefined }) => React.ReactElement) & {
+  Field: StaticPart<"div", {  }>;
+  Root: StaticPart<"div", { size?: "sm" | "lg" | undefined; block?: boolean | undefined }>;
+  Input: StaticPart<"input", {  }>;
+  useApi(): SpecApi<NumberInputSpec> | null;
+  Headless: HeadlessOf<NumberInputSpec>;
 };

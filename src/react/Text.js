@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Text 자신(p) */
 const TextRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { size?: "sm" | "lg" | "caption", tone?: "muted" | "subtle" | "danger" | "success", weight?: "medium" | "strong", meta?: boolean, truncate?: boolean, tabular?: boolean, prose?: boolean, clamp?: "2" | 2 | "3" | 3 }} props
+ * @param {import("./shared.js").PartProps & { size?: "sm" | "lg" | "caption" | undefined, tone?: "muted" | "subtle" | "danger" | "success" | undefined, weight?: "medium" | "strong" | undefined, meta?: boolean | undefined, truncate?: boolean | undefined, tabular?: boolean | undefined, prose?: boolean | undefined, clamp?: "2" | 2 | "3" | 3 | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function TextRoot({ as, className, children, size, tone, weight, meta, truncate, tabular, prose, clamp, ...props }, ref) {
   const tag = as || "p";
@@ -16,7 +16,7 @@ TextRoot.displayName = "Text";
 
 /** 부위(span). 기본 글꼴 클래스 없이 글자 꾸밈만 입힌다(다른 부품 요소에 얹는 용도) */
 const TextStyle = forwardPart(/**
- * @param {import("./shared.js").PartProps & { tone?: "muted" | "subtle" | "danger" | "success", weight?: "medium" | "strong", meta?: boolean, tabular?: boolean }} props
+ * @param {import("./shared.js").PartProps & { tone?: "muted" | "subtle" | "danger" | "success" | undefined, weight?: "medium" | "strong" | undefined, meta?: boolean | undefined, tabular?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function TextStyle({ as, className, children, tone, weight, meta, tabular, ...props }, ref) {
   const tag = as || "span";

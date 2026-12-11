@@ -10,7 +10,16 @@ import { createMachine, bundle } from "./machine.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ setStreaming: (on: boolean) => void, setValue: (text: string) => void }} ComposerApi
+ */
+/**
+ * 사건(cherrie-composer:<사건>)과 detail. send 는 막을 수 있다(preventDefault)
+ * @typedef {{ send: { text: string }, stop: {} }} ComposerEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<ComposerApi, ComposerEvents>} */
 export const composer = {
   name: "composer",
   parts: {
@@ -58,14 +67,14 @@ function createComposer(init) {
       case "submit": {
         const text = s.value.trim();
         if (!text || blocked(s)) return s;
-        fx.push({ type: "emit", target: { $part: "root" }, name: "cherrie-composer:send", detail: { text }, cancelable: true, then: { type: "sent" } });
+        fx.push(/** @satisfies {import("./contract").Emit<ComposerEvents, "send">} */ ({ type: "emit", target: { $part: "root" }, name: "cherrie-composer:send", detail: { text }, cancelable: true, then: { type: "sent" } }));
         return s;
       }
       case "sent":
         fx.push({ type: "autosize", target: { $part: "input" } });
         return { ...s, value: "" };
       case "stop":
-        fx.push({ type: "emit", target: { $part: "root" }, name: "cherrie-composer:stop" });
+        fx.push(/** @satisfies {import("./contract").Emit<ComposerEvents, "stop">} */ ({ type: "emit", target: { $part: "root" }, name: "cherrie-composer:stop" }));
         return s;
       case "set-streaming":
         return stream(s, !!e.on);
@@ -118,11 +127,10 @@ function createComposer(init) {
     transition,
     props,
     onConnect: send => { send({ type: "connect" }); return () => {}; },
-    api: send => ({
-      /** @param {unknown} on */
-      setStreaming: on => send({ type: "set-streaming", on: !!on }),
-      /** @param {unknown} text */
-      setValue: text => send({ type: "set-value", value: text })
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {ComposerApi} */ ({
+      setStreaming: (/** @type {boolean} */ on) => send({ type: "set-streaming", on: !!on }),
+      setValue: (/** @type {string} */ text) => send({ type: "set-value", value: text })
     })
   });
 }

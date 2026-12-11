@@ -19,6 +19,22 @@ import { ERROR_PART, errorProps, errorChildren, ERROR_OWNER } from "./field-erro
 /** @typedef {import("./contract").EventInfo} EventInfo */
 
 /**
+ * 명령형 API
+ * @typedef {{
+ *   getValue: () => string,
+ *   setValue: (iso: string | null) => void,
+ *   setOptions: (patch: { min?: string | null, max?: string | null, timeMin?: string | null, timeMax?: string | null, timeStep?: string | null }) => void,
+ *   setDisabled: (on: boolean) => void,
+ *   setReadOnly: (on: boolean) => void,
+ *   validate: () => boolean,
+ * }} DatetimeInputApi
+ */
+/**
+ * 사건(cherrie-datetime-input:<사건>)과 detail
+ * @typedef {{ change: { value: string } }} DatetimeInputEvents
+ */
+
+/**
  * @typedef {{
  *   disabled: boolean, readOnly: boolean, required: boolean, hour12: boolean, format: "iso" | "long",
  *   min: string, max: string, name: string, labelId: string, tzId: string, zone: string,
@@ -31,7 +47,7 @@ import { ERROR_PART, errorProps, errorChildren, ERROR_OWNER } from "./field-erro
 const HOSTS = { date: "dateHost", time: "timeHost" };
 const TZ_ICON = iconSlot("globe-hemisphere-east");
 
-/** @type {ComponentSpec} */
+/** @type {import("./contract").ComponentSpec<DatetimeInputApi, DatetimeInputEvents>} */
 export const datetimeInput = {
   name: "datetime-input",
   parts: {
@@ -121,7 +137,7 @@ export function createDatetimeInput(init) {
   /** @param {Effect[]} fx @param {string} value */
   function emitChange(fx, value) {
     fx.push({ type: "emit", target: ref("hidden"), name: "change", native: true });
-    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value } });
+    fx.push(/** @satisfies {import("./contract").Emit<DatetimeInputEvents, "change">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value } }));
   }
 
   /** @param {DtState} prev @param {DtState} next @param {Effect[]} fx */
@@ -267,12 +283,13 @@ export function createDatetimeInput(init) {
     transition,
     props,
     children,
-    api: (send, get) => ({
+    /** @param {(e: MachineEvent) => void} send @param {() => DtState} get */
+    api: (send, get) => /** @satisfies {DatetimeInputApi} */ ({
       getValue: () => get().value,
-      setValue: iso => send({ type: "set-value", value: iso }),
-      setOptions: patch => send({ type: "set-options", patch }),
-      setDisabled: on => send({ type: "set-state", patch: { disabled: !!on } }),
-      setReadOnly: on => send({ type: "set-state", patch: { readOnly: !!on } }),
+      setValue: (/** @type {string | null} */ iso) => send({ type: "set-value", value: iso }),
+      setOptions: (/** @type {{ min?: string | null; max?: string | null; timeMin?: string | null; timeMax?: string | null; timeStep?: string | null; }} */ patch) => send({ type: "set-options", patch }),
+      setDisabled: (/** @type {boolean} */ on) => send({ type: "set-state", patch: { disabled: !!on } }),
+      setReadOnly: (/** @type {boolean} */ on) => send({ type: "set-state", patch: { readOnly: !!on } }),
       // 안쪽 칸의 확정은 안쪽 부품이 한다. 여기서는 합친 값의 범위와 필수(한쪽만 찬 칸)를 본다
       validate: () => { send({ type: "focusout", inside: false }); return !get().error && (!get().required || !!get().value); }
     })

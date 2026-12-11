@@ -5,43 +5,43 @@ import { stat as spec } from "../headless/core/stat.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/stat.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 const h = React.createElement;
 const describe = createDescribe({ "stat": classes });
 const H = createComponent(spec, { decorate: describe, displayName: "Stat" });
-const StatGroup = React.forwardRef(function StatGroup2({ as, className, children, variant, ...props }, ref) {
+const StatGroup = forwardPart(function StatGroup2({ as, className, children, variant, ...props }, ref) {
   return h(as || "div", { ...(as || "div") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-stat-group", { "joined": "cherrie-stat-group--joined" }[variant], className) }, children);
 });
 StatGroup.displayName = "Stat.Group";
-const StatItem = React.forwardRef(function StatItem2({ as, className, children, interactive, ...props }, ref) {
+const StatItem = forwardPart(function StatItem2({ as, className, children, interactive, ...props }, ref) {
   return h(as || "div", { ...(as || "div") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-stat", interactive && "cherrie-stat--interactive", className) }, children);
 });
 StatItem.displayName = "Stat.Item";
-const StatLabel = React.forwardRef(function StatLabel2({ as, className, children, ...props }, ref) {
+const StatLabel = forwardPart(function StatLabel2({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...(as || "div") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-stat__label", className) }, children);
 });
 StatLabel.displayName = "Stat.Label";
-const StatValue = React.forwardRef(function StatValue2({ as, className, children, ...props }, ref) {
+const StatValue = forwardPart(function StatValue2({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...(as || "div") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-stat__value", className) }, children);
 });
 StatValue.displayName = "Stat.Value";
-const StatNumber = React.forwardRef(function StatNumber2({ className, children, ...props }, ref) {
+const StatNumber = forwardPart(function StatNumber2({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-stat__number", className) }, children);
 });
 StatNumber.displayName = "Stat.Number";
-const StatUnit = React.forwardRef(function StatUnit2({ as, className, children, ...props }, ref) {
+const StatUnit = forwardPart(function StatUnit2({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...(as || "span") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-stat__unit", className) }, children);
 });
 StatUnit.displayName = "Stat.Unit";
-const StatDelta = React.forwardRef(function StatDelta2({ as, className, children, tone, ...props }, ref) {
+const StatDelta = forwardPart(function StatDelta2({ as, className, children, tone, ...props }, ref) {
   return h(as || "div", { ...(as || "div") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-stat__delta", { "success": "cherrie-stat__delta--success", "danger": "cherrie-stat__delta--danger" }[tone], className) }, children);
 });
 StatDelta.displayName = "Stat.Delta";
-const StatVs = React.forwardRef(function StatVs2({ as, className, children, ...props }, ref) {
+const StatVs = forwardPart(function StatVs2({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...(as || "span") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-stat__vs", className) }, children);
 });
 StatVs.displayName = "Stat.Vs";
-const StatSpark = React.forwardRef(function StatSpark2({ as, className, children, ...props }, ref) {
+const StatSpark = forwardPart(function StatSpark2({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...(as || "div") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-stat__spark", className) }, children);
 });
 StatSpark.displayName = "Stat.Spark";

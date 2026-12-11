@@ -14,12 +14,33 @@ import { createMachine, flag, ref, bundle, iconSlot, idFor } from "./machine.js"
 /** @typedef {import("./contract").Effect} Effect */
 /** @typedef {import("./contract").PropBundle} PropBundle */
 /** @typedef {import("./contract").Ref} Ref */
-/** @typedef {{ readonly name: string, readonly size: number, readonly type: string }} FileLike */
+/** 고른 파일. 연결 층이 입력 칸·끌어 놓기에서 읽은 File 을 그대로 넘긴다(dom/facts.js). 코어는 name·size·type 만 읽는다 @typedef {File} FileLike */
 /** @typedef {(e: MachineEvent) => void} Send */
 
 /**
  * @typedef {{ id: string, name: string, sizeText: string, status: string, error: string, progress: number, closing: boolean, file: FileLike | null }} Row
  * @typedef {{ required: boolean, disabled: boolean, maxSize: number, errorMissing: string, depth: number, rows: Row[], seq: number, msg: string }} UploadState
+ */
+
+/**
+ * 명령형 API. row 는 행 요소(cherrie-upload:files 의 rows)나 그 id
+ * @typedef {{
+ *   progress: (row: string | { readonly id?: string } | null, fraction: number) => void,
+ *   fail: (row: string | { readonly id?: string } | null, message: string) => void,
+ *   remove: (row: string | { readonly id?: string } | null) => void,
+ *   rows: () => Array<{ id: string, name: string, status: string, progress: number, closing: boolean }>,
+ * }} UploadApi
+ */
+/**
+ * 사건(cherrie-upload:<사건>)과 detail. 파일은 사용자가 고른 File 그대로다(FormData 에 바로 넣는다)
+ * @typedef {{
+ *   files: {
+ *     files: File[],
+ *     rows: Array<Element | null>,
+ *     rejected: Array<{ file: File, reason: string }>,
+ *   },
+ *   remove: { file: File | null },
+ * }} UploadEvents
  */
 
 /** 크기 글자. 옛 스크립트와 같다 */
@@ -31,7 +52,7 @@ export function sizeText(/** @type {number} */ bytes) {
 
 const MISSING = "파일을 하나 이상 올려 주세요.";
 
-/** @type {ComponentSpec} */
+/** @type {import("./contract").ComponentSpec<UploadApi, UploadEvents>} */
 export const upload = {
   name: "upload",
   parts: {
@@ -144,7 +165,7 @@ export function createUpload(init) {
     });
     const next = validity({ ...s, rows, seq }, fx);
     // 실제 올리기는 소비자 몫이다. 받은 File 목록과 행을 넘긴다
-    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:files`, detail: { files: accepted, rows: made, rejected } });
+    fx.push(/** @satisfies {import("./contract").Emit<UploadEvents, "files">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:files`, detail: { files: accepted, rows: made, rejected } }));
     return next;
   }
 
@@ -186,7 +207,7 @@ export function createUpload(init) {
         const r = s.rows.find(x => x.id === e.id);
         if (!r) return s;
         const next = validity({ ...s, rows: s.rows.filter(x => x.id !== r.id) }, fx);
-        fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:remove`, detail: { file: r.file } });
+        fx.push(/** @satisfies {import("./contract").Emit<UploadEvents, "remove">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:remove`, detail: { file: r.file } }));
         return next;
       }
       case "progress": {
@@ -284,13 +305,14 @@ export function createUpload(init) {
     children: (/** @type {UploadState} */ s, /** @type {string} */ part, /** @type {Send} */ send) => (part === "list" ? s.rows.map(r => rowNode(r, send)) : undefined),
     // 붙을 때 필수 검사를 한 번 건다(옛 스크립트는 붙일 때 syncValidity)
     mount: true,
-    api: (send, get) => ({
+    /** @param {Send} send @param {() => UploadState} get */
+    api: (send, get) => /** @satisfies {UploadApi} */ ({
       /** 행의 진행률(0~1). row 는 행 요소(cherrie-upload:files 의 rows)나 그 id */
-      progress: (/** @type {unknown} */ row, /** @type {number} */ fraction) => send({ type: "progress", id: rowId(row), fraction }),
+      progress: (/** @type {string | { readonly id?: string } | null} */ row, /** @type {number} */ fraction) => send({ type: "progress", id: rowId(row), fraction }),
       /** 행을 오류로 바꾼다 */
-      fail: (/** @type {unknown} */ row, /** @type {string} */ message) => send({ type: "fail", id: rowId(row), message }),
+      fail: (/** @type {string | { readonly id?: string } | null} */ row, /** @type {string} */ message) => send({ type: "fail", id: rowId(row), message }),
       /** 행을 지운다(나가는 움직임 뒤 cherrie-upload:remove) */
-      remove: (/** @type {unknown} */ row) => send({ type: "remove", id: rowId(row) }),
+      remove: (/** @type {string | { readonly id?: string } | null} */ row) => send({ type: "remove", id: rowId(row) }),
       rows: () => get().rows.map(r => ({ id: r.id, name: r.name, status: r.status, progress: r.progress, closing: r.closing }))
     })
   });

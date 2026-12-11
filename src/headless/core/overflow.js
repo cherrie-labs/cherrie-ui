@@ -43,7 +43,7 @@ export const overflowAttrs = f => ({
   "data-overflow-bottom": flag(f.bottom)
 });
 
-/** @type {ComponentSpec} */
+/** @type {import("./contract").ComponentSpec<import("./contract").NoApi, import("./contract").NoEvents>} */
 export const overflow = {
   name: "overflow",
   parts: {

@@ -67,7 +67,28 @@ const CONTROLS = {
 /** @type {import("./contract").Placement[]} */
 const INPUT_SIDE = [{ near: "input", where: "after" }];
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{
+ *   setOptions: (list: ReadonlyArray<{ value: string, label: string, icon?: string, meta?: string, group?: string, disabled?: boolean, selected?: boolean }>, meta?: { id?: number, q?: string }) => void,
+ *   setLoading: (on: boolean) => void,
+ *   setValue: (value: string | number | null, label?: string) => void,
+ *   getValue: () => string,
+ *   open: () => void,
+ *   close: () => void,
+ *   clear: () => void,
+ * }} ComboboxApi
+ */
+/**
+ * 사건(cherrie-<이름>:<사건>)과 detail
+ * @typedef {{
+ *   query: { q: string, id: number },
+ *   select: { value: string, label: string, option: { value: string, label: string, icon?: string, meta?: string, group?: string, disabled?: boolean, selected?: boolean, created?: boolean } | null, created: boolean },
+ *   create: { value: string, label: string },
+ * }} ComboboxEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<ComboboxApi, ComboboxEvents>} */
 export const combobox = {
   name: "combobox",
   parts: {
@@ -208,7 +229,7 @@ export function createCombobox(init) {
   function request(s, fx) {
     const q = query(s), id = s.reqId + 1;
     const next = { ...s, loading: true, stale: false, reqId: id, reqQ: q };
-    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:query`, detail: { q, id } });
+    fx.push(/** @satisfies {import("./contract").Emit<ComboboxEvents, "query">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:query`, detail: { q, id } }));
     return next.open ? rerender(next, fx) : next;
   }
 
@@ -234,12 +255,12 @@ export function createCombobox(init) {
    * @param {Effect[]} fx @param {Option | null} opt */
   function announceSelect(fx, opt) {
     fx.push({ type: "emit", target: ref("hidden"), name: "change", native: true });
-    fx.push({
+    fx.push(/** @satisfies {import("./contract").Emit<ComboboxEvents, "select">} */ ({
       type: "emit", target: ref("root"), name: `cherrie-${init.name}:select`,
       detail: opt
         ? { value: opt.value, label: opt.label, option: opt, created: !!opt.created }
         : { value: "", label: "", option: null, created: false }
-    });
+    }));
   }
 
   /** @param {ComboState} s @param {Option} opt @param {Effect[]} fx */
@@ -256,12 +277,12 @@ export function createCombobox(init) {
     const row = view(s).rows[i];
     if (!row) return s;
     if (row.create) {
-      fx.push({
+      fx.push(/** @satisfies {import("./contract").Emit<ComboboxEvents, "create">} */ ({
         type: "emit", target: ref("root"), name: `cherrie-${init.name}:create`, cancelable: true,
         detail: { value: row.opt.value, label: row.opt.label },
         then: { type: "create-ok", value: row.opt.value, label: row.opt.label },
         otherwise: { type: "create-cancel" }
-      });
+      }));
       return s;
     }
     return select(s, row.opt, fx);
@@ -521,11 +542,12 @@ export function createCombobox(init) {
     transition,
     props,
     children,
-    api: (send, get) => ({
+    /** @param {Send} send @param {() => ComboState} get */
+    api: (send, get) => /** @satisfies {ComboboxApi} */ ({
       // meta: { id } 또는 { q } — query 사건의 detail 에 온 값. 주면 마지막 요청의 응답만 받는다
-      setOptions: (list, meta) => send({ type: "set-options", list, meta }),
-      setLoading: on => send({ type: "set-loading", on }),
-      setValue: (value, label) => send({ type: "set-value", value, label }),
+      setOptions: (/** @type {ReadonlyArray<{ value: string; label: string; icon?: string; meta?: string; group?: string; disabled?: boolean; selected?: boolean; }>} */ list, /** @type {{ id?: number; q?: string; } | undefined} */ meta) => send({ type: "set-options", list, meta }),
+      setLoading: (/** @type {boolean} */ on) => send({ type: "set-loading", on }),
+      setValue: (/** @type {string | number | null} */ value, /** @type {string | undefined} */ label) => send({ type: "set-value", value, label }),
       getValue: () => { const s = get(); return s.sel ? String(s.sel.value) : ""; },
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),

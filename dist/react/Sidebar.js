@@ -5,55 +5,55 @@ import { sidebar as spec } from "../headless/core/sidebar.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/sidebar.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 const h = React.createElement;
 const describe = createDescribe({ "sidebar": classes });
 const H = createComponent(spec, { decorate: describe, displayName: "Sidebar" });
-const SidebarRoot = React.forwardRef(function SidebarRoot2({ className, children, ...props }, ref) {
+const SidebarRoot = forwardPart(function SidebarRoot2({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-sidebar", className) }, children);
 });
 SidebarRoot.displayName = "Sidebar.Root";
-const SidebarBrand = React.forwardRef(function SidebarBrand2({ as, className, children, ...props }, ref) {
+const SidebarBrand = forwardPart(function SidebarBrand2({ as, className, children, ...props }, ref) {
   return h(as || "p", { ...(as || "p") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-sidebar__brand", className) }, children);
 });
 SidebarBrand.displayName = "Sidebar.Brand";
-const SidebarGroup = React.forwardRef(function SidebarGroup2({ as, className, children, ...props }, ref) {
+const SidebarGroup = forwardPart(function SidebarGroup2({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...(as || "div") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-sidebar__group", className) }, children);
 });
 SidebarGroup.displayName = "Sidebar.Group";
-const SidebarGroupLabel = React.forwardRef(function SidebarGroupLabel2({ as, className, children, ...props }, ref) {
+const SidebarGroupLabel = forwardPart(function SidebarGroupLabel2({ as, className, children, ...props }, ref) {
   return h(as || "p", { ...(as || "p") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-sidebar__group-title", className) }, children);
 });
 SidebarGroupLabel.displayName = "Sidebar.GroupLabel";
-const SidebarList = React.forwardRef(function SidebarList2({ as, className, children, ...props }, ref) {
+const SidebarList = forwardPart(function SidebarList2({ as, className, children, ...props }, ref) {
   return h(as || "ul", { ...(as || "ul") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-sidebar__list", className) }, children);
 });
 SidebarList.displayName = "Sidebar.List";
-const SidebarItem = React.forwardRef(function SidebarItem2({ className, children, ...props }, ref) {
+const SidebarItem = forwardPart(function SidebarItem2({ className, children, ...props }, ref) {
   return h(H.Item, { ...props, ref, className: cx("cherrie-sidebar__item", className) }, children);
 });
 SidebarItem.displayName = "Sidebar.Item";
-const SidebarTrigger = React.forwardRef(function SidebarTrigger2({ className, children, ...props }, ref) {
+const SidebarTrigger = forwardPart(function SidebarTrigger2({ className, children, ...props }, ref) {
   return h(H.Toggle, { "type": "button", ...props, ref, className: cx("cherrie-sidebar__item", className) }, children);
 });
 SidebarTrigger.displayName = "Sidebar.Trigger";
-const SidebarSub = React.forwardRef(function SidebarSub2({ className, children, ...props }, ref) {
+const SidebarSub = forwardPart(function SidebarSub2({ className, children, ...props }, ref) {
   return h(H.Sub, { ...props, ref, className: cx("cherrie-sidebar__sub", className) }, children);
 });
 SidebarSub.displayName = "Sidebar.Sub";
-const SidebarSubItem = React.forwardRef(function SidebarSubItem2({ className, children, ...props }, ref) {
+const SidebarSubItem = forwardPart(function SidebarSubItem2({ className, children, ...props }, ref) {
   return h(H.Item, { ...props, ref, className: cx("cherrie-sidebar__sublink", className) }, children);
 });
 SidebarSubItem.displayName = "Sidebar.SubItem";
-const SidebarLabel = React.forwardRef(function SidebarLabel2({ as, className, children, ...props }, ref) {
+const SidebarLabel = forwardPart(function SidebarLabel2({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...(as || "span") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-sidebar__label", className) }, children);
 });
 SidebarLabel.displayName = "Sidebar.Label";
-const SidebarCount = React.forwardRef(function SidebarCount2({ as, className, children, ...props }, ref) {
+const SidebarCount = forwardPart(function SidebarCount2({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...(as || "span") === "button" ? { "type": "button" } : {}, ...props, ref, className: cx("cherrie-sidebar__count", className) }, children);
 });
 SidebarCount.displayName = "Sidebar.Count";
-const SidebarChevron = React.forwardRef(function SidebarChevron2({ as, className, children, ...props }, ref) {
+const SidebarChevron = forwardPart(function SidebarChevron2({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...(as || "span") === "button" ? { "type": "button" } : {}, "aria-hidden": "true", ...props, ref, className: cx("cherrie-sidebar__chevron", className) }, children === void 0 ? icon("caret-right") : children);
 });
 SidebarChevron.displayName = "Sidebar.Chevron";

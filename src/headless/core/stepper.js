@@ -10,7 +10,16 @@ import { createMachine, flag, ref, bundle } from "./machine.js";
 
 const LABEL = { done: "완료", current: "진행 중", upcoming: "예정" };
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ set: (index: number) => void, get: () => number }} StepperApi
+ */
+/**
+ * 사건(cherrie-stepper:<사건>)과 detail. index 는 단계 수로 자른 지금 단계
+ * @typedef {{ change: { index: number } }} StepperEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<StepperApi, StepperEvents>} */
 export const stepper = {
   name: "stepper",
   parts: {
@@ -68,7 +77,7 @@ function createStepper(init) {
           const index = clamp(e.index, s.steps.length);
           const want = clamp(e.index, 0);
           // 옛 스크립트처럼 같은 단계로 옮겨도 change 를 낸다. 제어 값(부모가 정한 값)으로 옮길 때는 내지 않는다
-          if (!e.silent) fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { index } });
+          if (!e.silent) fx.push(/** @satisfies {import("./contract").Emit<StepperEvents, "change">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { index } }));
           return index === s.index && want === s.want ? s : { ...s, index, want };
         }
         case "$items":
@@ -112,9 +121,10 @@ function createStepper(init) {
       return [` (${s.labels[kindAt(s, i)]})`];
     },
     controls: stepper.controls,
-    api: (send, get) => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send @param {() => StepState} get */
+    api: (send, get) => /** @satisfies {StepperApi} */ ({
       /** 단계 옮기기: index 앞은 끝남, index 는 지금, 뒤는 예정. 단계 수를 주면 모두 끝난다 */
-      set: index => send({ type: "set", index }),
+      set: (/** @type {number} */ index) => send({ type: "set", index }),
       get: () => get().index
     })
   });

@@ -26,7 +26,12 @@ export function inDocumentOrder(errors, ids) {
   return errors.map((er, i) => ({ er, i })).sort((a, b) => (at(a.er.id) - at(b.er.id)) || (a.i - b.i)).map(x => x.er);
 }
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ showSummary: (errors: ReadonlyArray<{ id: string, message: string }>) => void, hideSummary: () => void, focusField: (id: string) => void }} FormLayoutApi
+ */
+
+/** @type {import("./contract").ComponentSpec<FormLayoutApi, import("./contract").NoEvents>} */
 export const formLayout = {
   name: "form-layout",
   parts: {
@@ -104,12 +109,13 @@ export function createFormLayout(init) {
     transition,
     props,
     children,
-    api: send => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {FormLayoutApi} */ ({
       /** 요약을 채우고 보인다. errors: [{ id, message }] */
-      showSummary: errors => send({ type: "show", errors }),
+      showSummary: (/** @type {ReadonlyArray<{ id: string; message: string; }>} */ errors) => send({ type: "show", errors }),
       hideSummary: () => send({ type: "hide" }),
       /** 칸으로 가서 초점을 둔다 */
-      focusField: id => send({ type: "go", id })
+      focusField: (/** @type {string} */ id) => send({ type: "go", id })
     })
   });
 }

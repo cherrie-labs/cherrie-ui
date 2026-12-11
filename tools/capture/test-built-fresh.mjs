@@ -22,7 +22,8 @@ const NODE_BUILDS = ['scripts/gen/build.mjs', 'scripts/build_packages.mjs'];
 const GEN_DIRS = ['src/react', 'src/vue', 'src/design/classes'];
 const genFiles = async () => (await Promise.all(GEN_DIRS.map(async d => (await fs.readdir(path.join(root, d)).catch(() => [])).map(f => `${d}/${f}`)))).flat().sort();
 const genBefore = await genFiles();
-BUILT.push('src/design/partmap.js', 'src/design/icons.js', ...genBefore);
+// 코어 명세의 타입(spec-types.d.ts)과 index.d.ts 의 명세 선언 줄도 생성기(scripts/gen/spec-types.mjs)가 쓴다
+BUILT.push('src/design/partmap.js', 'src/design/icons.js', 'src/headless/core/spec-types.d.ts', 'src/headless/core/index.d.ts', ...genBefore);
 // 문서 사이트 쪽 HTML 의 겉 틀 뼈대(build.py 의 shell.py 가 다시 쓴다). 컴포넌트를 더하고 빌드를 빠뜨리면 정적 탐색이 낡는다
 const SYS = 'examples/sample-site/system';
 // theme-preview.html 처럼 틀이 없는 쪽도 <head> 의 짝 문서 링크는 빌드가 쓴다

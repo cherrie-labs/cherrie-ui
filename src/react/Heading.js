@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Heading 자신(h2). 글자 크기는 size, 문서 개요 단계는 as("h1" …)로 정한다 */
 const HeadingRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { size?: "1" | 1 | "2" | 2 | "3" | 3 | "4" | 4 | "display" | "display-lg" }} props
+ * @param {import("./shared.js").PartProps & { size?: "1" | 1 | "2" | 2 | "3" | 3 | "4" | 4 | "display" | "display-lg" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function HeadingRoot({ as, className, children, size, ...props }, ref) {
   const tag = as || "h2";

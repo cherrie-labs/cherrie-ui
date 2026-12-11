@@ -234,6 +234,32 @@ function DefaultTable() {
   );
 }
 
+/* 알림으로 받은 배열을 앱이 고친다(push): 비제어 표와, 늘 같은 값을 주는(거부하는) 제어 표. 코어 상태는 그대로여야 한다.
+   타입이 고칠 수 있는 배열(string[])을 약속하므로 연결 층이 사본을 넘긴다 */
+function MutateTable({ id, controlled }) {
+  const api = React.useRef(null);
+  const [view, setView] = React.useState({ keys: [] });
+  const fixed = React.useRef([]);
+  window.T[id] = { selection: () => api.current.getSelection(), fixed: () => fixed.current.slice() };
+  const onView = React.useCallback(v => {
+    if (!v.ready) { queueMicrotask(() => api.current && api.current.sync({ rows: DT_ROWS })); return; }
+    setView(v);
+  }, []);
+  const onSelectedChange = keys => { log.push(`${id}:selected:${JSON.stringify(keys)}`); keys.push('zz'); };
+  return (
+    <DT apiRef={api} onView={onView} {...(controlled ? { selected: fixed.current } : {})} onSelectedChange={onSelectedChange}>
+      <DT.Root id={id}>
+        <table>
+          <thead><tr><DT.Head data-col="name">이름</DT.Head></tr></thead>
+          <DT.Body>
+            {view.keys.map(k => <DT.Row key={k} data-key={k}><td><DT.Select type="checkbox" aria-label={`${NAMES[k]} 선택`} /></td><td>{NAMES[k]}</td></DT.Row>)}
+          </DT.Body>
+        </table>
+      </DT.Root>
+    </DT>
+  );
+}
+
 const strict = new URLSearchParams(location.search).has('strict');
 const wrap = el => (strict ? <React.StrictMode>{el}</React.StrictMode> : el);
 createRoot(document.getElementById('a')).render(wrap(
@@ -248,6 +274,7 @@ createRoot(document.getElementById('a')).render(wrap(
     <MultiBox id="mu-acc" accept /><MultiBox id="mu-rej" />
     <Drawers prefix="r1" />
     <ControlledTable id="dt-acc" accept /><ControlledTable id="dt-rej" /><DefaultTable />
+    <MutateTable id="dt-mut" /><MutateTable id="dt-mut-ctl" controlled />
   </CherrieRoot>
 ));
 // 둘째 루트: 저장소가 따로라 첫 루트의 서랍과 쌓이지 않는다

@@ -22,7 +22,7 @@ const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:n
 const SIDES = ["top", "bottom"];
 const ALIGNS = ["center", "start", "end"];
 
-/** @type {ComponentSpec} */
+/** @type {import("./contract").ComponentSpec<import("./contract").NoApi, import("./contract").NoEvents>} */
 export const tooltip = {
   name: "tooltip",
   parts: {
@@ -33,8 +33,8 @@ export const tooltip = {
     trigger: { find: [{ native: FOCUSABLE }, { native: ":scope > :first-child" }], tag: "button" }
   },
   options: {
-    side: { part: "tip", attr: "data-side", default: "top" },
-    align: { part: "tip", attr: "data-align", default: "center" },
+    side: { part: "tip", attr: "data-side", default: "top", propType: '"top" | "bottom"' },
+    align: { part: "tip", attr: "data-align", default: "center", propType: '"center" | "start" | "end"' },
     describedby: { part: "trigger", attr: "aria-describedby", default: "" }
   },
   create: init => createTooltip(init)

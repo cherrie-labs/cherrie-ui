@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Grid 자신(div) */
 const GridRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { columns?: "2" | 2 | "3" | 3 | "4" | 4 | "6" | 6 | "12" | 12 | "auto", gap?: "8" | 8 | "12" | 12 | "16" | 16 | "24" | 24 | "32" | 32 | "section", top?: boolean, alignHeads?: boolean }} props
+ * @param {import("./shared.js").PartProps & { columns?: "2" | 2 | "3" | 3 | "4" | 4 | "6" | 6 | "12" | 12 | "auto" | undefined, gap?: "8" | 8 | "12" | 12 | "16" | 16 | "24" | 24 | "32" | 32 | "section" | undefined, top?: boolean | undefined, alignHeads?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function GridRoot({ as, className, children, columns, gap, top, alignHeads, ...props }, ref) {
   const tag = as || "div";
@@ -16,7 +16,7 @@ GridRoot.displayName = "Grid";
 
 /** 부위(div) */
 const GridItem = forwardPart(/**
- * @param {import("./shared.js").PartProps & { columns?: "2" | 2 | "3" | 3 | "4" | 4 | "5" | 5 | "6" | 6 | "7" | 7 | "8" | 8 | "9" | 9 | "10" | 10 | "12" | 12, full?: boolean }} props
+ * @param {import("./shared.js").PartProps & { columns?: "2" | 2 | "3" | 3 | "4" | 4 | "5" | 5 | "6" | 6 | "7" | 7 | "8" | 8 | "9" | 9 | "10" | 10 | "12" | 12 | undefined, full?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function GridItem({ as, className, children, columns, full, ...props }, ref) {
   const tag = as || "div";

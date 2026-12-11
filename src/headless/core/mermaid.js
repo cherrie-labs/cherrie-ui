@@ -16,7 +16,12 @@ const MIN = 0.25, MAX = 3, STEP = 0.25;
 const RESTORE_MS = 1500;
 const MSG = { ok: "원문을 복사했습니다.", fail: "복사하지 못했습니다. 선택된 원문을 직접 복사해 주세요." };
 
-/** @type {ComponentSpec} */
+/**
+ * 사건(cherrie-<이름>:<사건>)과 detail
+ * @typedef {{ view: { view: "diagram" | "source" }, zoom: { zoom: number }, fit: {} }} MermaidEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<import("./contract").NoApi, MermaidEvents>} */
 export const mermaid = {
   name: "mermaid",
   parts: {
@@ -33,7 +38,7 @@ export const mermaid = {
     status: { find: [{ part: true }], tag: "span" }
   },
   options: {
-    view: { attr: "data-view", default: "diagram" },
+    view: { attr: "data-view", default: "diagram", propType: '"diagram" | "source"' },
     zoom: { attr: "data-zoom", default: "1" }
   },
   create: init => createMermaid(init)
@@ -63,13 +68,13 @@ function createMermaid(init) {
       if (t) fx.push({ type: "focus", target: { $part: "tab", key: t.key } });
     }
     if (view === s.view) return s;
-    fx.push({ type: "emit", target: root, name: "cherrie-mermaid:view", detail: { view } });
+    fx.push(/** @satisfies {import("./contract").Emit<MermaidEvents, "view">} */ ({ type: "emit", target: root, name: "cherrie-mermaid:view", detail: { view } }));
     return { ...s, view };
   }
   /** @param {MermaidState} s @param {number} d @param {import("./contract").Effect[]} fx @returns {MermaidState} */
   function zoomBy(s, d, fx) {
     const zoom = Math.min(MAX, Math.max(MIN, Math.round((s.zoom + d) * 100) / 100));
-    fx.push({ type: "emit", target: root, name: "cherrie-mermaid:zoom", detail: { zoom } });
+    fx.push(/** @satisfies {import("./contract").Emit<MermaidEvents, "zoom">} */ ({ type: "emit", target: root, name: "cherrie-mermaid:zoom", detail: { zoom } }));
     return { ...s, zoom };
   }
   /** @param {import("./contract").Effect[]} fx */
@@ -87,7 +92,7 @@ function createMermaid(init) {
       case "zoom":
         return zoomBy(s, e.by, fx);
       case "fit":
-        fx.push({ type: "emit", target: root, name: "cherrie-mermaid:fit" });
+        fx.push(/** @satisfies {import("./contract").Emit<MermaidEvents, "fit">} */ ({ type: "emit", target: root, name: "cherrie-mermaid:fit" }));
         return s;
       case "copy":
         fx.push({ type: "clipboard", from: { $part: "source" }, timeout: 1000, then: { type: "copied" }, otherwise: { type: "copy-failed" } });

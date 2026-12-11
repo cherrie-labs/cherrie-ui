@@ -24,7 +24,7 @@ function partCode(m, p) {
     ...p.variants.map(v => (v.boolean ? `${v.prop} && ${q(v.map.true)}` : variantClass(v.map, v.prop))),
     'className'
   ].join(', ');
-  const target = p.kind === 'design' ? `as || ${q(p.tag)}` : `H.${p.HName}`;
+  const coreTarget = `H.${p.HName}`;
   // 기본 prop(코어 없는 부품과 같은 규칙, static-react.mjs): 디자인만의 부위는 결과 태그가 button 이면 type="button",
   // 태그에 묶인 속성(type·scope)은 기본 태그일 때만, role·aria 는 as 를 바꿔도 늘 붙는다
   const design = p.kind === 'design';
@@ -37,6 +37,10 @@ function partCode(m, p) {
     // 코어 옵션을 읽는 속성(variant → data-variant). 작성자가 그 속성을 직접 주면 그쪽이 이긴다
     (p.optionAttrs || []).map(o => `${q(o.attr)}: ${o.prop}, `).join('')
   ].join('');
+  // 헤드리스 부위 컴포넌트는 as 에 따라 prop 이 바뀌는 꼴이다(types.d.ts 의 PartComponent). 여기서는 대응표의 기본 prop(HTML 속성 글자)과
+  // 작성자 prop 을 그대로 넘기므로 prop 을 가리지 않는 꼴(React.ElementType)로 부른다. 없는 부위(H.Nope)는 그 앞에서 타입 오류다.
+  // 작성자가 받는 타입은 공개 선언(<부품>.d.ts)이 부위마다 적는다
+  const target = design ? `as || ${q(p.tag)}` : `/** @type {React.ElementType} */ (${coreTarget})`;
   const own = p.icon ? `children === undefined ? icon(${q(p.icon)}) : children` : 'children';
   // 자리 후보가 여럿인 생성 부위를 감싸면 그 순위를 아래로 알린다
   // (자식이 없으면 감싸지 않는다. 입력 칸 같은 빈 요소는 자식을 가질 수 없다)
@@ -47,40 +51,41 @@ function partCode(m, p) {
   const inner = [...p.prepend.map(gen), kids, ...p.append.map(gen)].join(', ');
   // 헤드리스 동작이 붙은 디자인만의 부위(behavior): 코어 없는 부품과 같이 그 명세의 공급자 안에서 뿌리 부위로 그린다(태그는 as 로 넘긴다)
   let body = design && p.behavior
-    ? `h(${pascal(p.behavior)}, null, h(${pascal(p.behavior)}.Root, { ${defaults}...props, as: as || ${q(p.tag)}, ref, className: cx(${classArgs}) }, ${inner}))`
+    ? `h(${pascal(p.behavior)}, null, h(/** @type {React.ElementType} */ (${pascal(p.behavior)}.Root), { ${defaults}...props, as: as || ${q(p.tag)}, ref, className: cx(${classArgs}) }, ${inner}))`
     : `h(${target}, { ${defaults}...props, ref, className: cx(${classArgs}) }, ${inner})`;
   if (p.before.length || p.after.length) {
     body = `h(React.Fragment, null, ${[...p.before.map(gen), body, ...p.after.map(gen)].join(', ')})`;
   }
   const doc = [p.kind === 'design' ? `디자인만의 부위(${p.tag})` : `헤드리스 부위 ${p.name}`, p.note].filter(Boolean).join('. ');
-  const fields = p.variants.map(v => `${v.prop}?: ${variantType(v)}`);
-  return `/** ${doc} */\nconst ${fn} = React.forwardRef(${renderDoc(fields)}function ${fn}({ ${destructure}, ...props }, ref) {\n  return ${body};\n});\n${fn}.displayName = ${q(`${m.component}.${p.Name}`)};\n`;
+  const fields = p.variants.map(v => `${v.prop}?: ${variantType(v)} | undefined`);
+  return `/** ${doc} */\nconst ${fn} = forwardPart(${renderDoc(fields, 'unknown')}function ${fn}({ ${destructure}, ...props }, ref) {\n  return ${body};\n});\n${fn}.displayName = ${q(`${m.component}.${p.Name}`)};\n`;
 }
 
 const pascalOf = (m, name) => m.parts.find(p => p.name === name).Name;
 
-/** 제어 값의 타입(코어 ControlSpec.type). 받는 값은 null 도 된다(값 없음), 알리는 값은 코어의 꼴이다 */
-const ctlType = t => (t === 'boolean' ? 'boolean' : t === 'string' ? 'string' : t === 'number' ? 'number' : t === 'string[]' ? 'readonly string[]' : 'unknown');
+/** 제어 값의 타입(코어 ControlSpec.type). 받는 값은 null 도 되고(값 없음) 읽기 전용 배열도 된다. 알리는 값은 코어의 꼴이고 배열은 고칠 수 있는 배열이다(setState 에 바로 넣는다) */
+const ctlType = t => (t === 'boolean' ? 'boolean' : t === 'string' ? 'string' : t === 'number' ? 'number' : t === 'string[]' ? 'string[]' : 'unknown');
 const ctlIn = t => (t === 'string' ? 'string | null' : t === 'number' ? 'number | null' : t === 'string[]' ? 'readonly string[] | null' : ctlType(t));
 
-/** 명령형 API 의 타입: 이름은 코어 명세에서 읽는다(인자·돌려주는 값의 타입은 코어가 적지 않아 unknown). 생성 JS 의 JSDoc 과 공개 선언이 같은 식을 쓴다 */
-const apiType = m => `{ ${m.apiMethods.map(n => `${n}(...args: unknown[]): unknown`).join('; ')} }`;
+/** 명세의 타입 이름(src/headless/core/spec-types.d.ts 의 <이름>Spec). 명령형 API·사건 표·부위 표·옵션 표·제어 값 표를 싣는다. build.mjs 가 모형에 적어 준다 */
+const specType = m => {
+  if (!m.specType) throw new Error(`${m.component}: 명세 ${m.specExport} 의 타입 이름이 없다(scripts/gen/spec-types.mjs)`);
+  return m.specType;
+};
 
 /** 공급자가 공통 prop 에 더해 받는 것(옵션과 제어 값). 생성 JS 의 JSDoc 과 공개 선언이 같은 식을 쓴다 */
 const ownProps = m => [
   // 제어 값과 이름이 같은 옵션(Dialog 의 open)은 제어 값으로만 적는다
-  ...m.options.filter(o => !m.controls.includes(o)).map(o => `${o}?: ${m.optionTypes[o]}`),
+  // 선택 prop 은 undefined 도 받는다(exactOptionalPropertyTypes 를 켠 앱이 선택 prop 을 그대로 넘길 수 있게)
+  ...m.options.filter(o => !m.controls.includes(o)).map(o => `${o}?: ${m.optionTypes[o]} | undefined`),
   ...m.controls.flatMap(c => {
     const t = m.controlTypes[c];
     const C = `${c[0].toUpperCase()}${c.slice(1)}`;
     // 알리는 값이 null 일 수 있으면(ControlSpec.nullable) 인자 타입에 null 을 더한다
     const out = m.controlNullable.includes(c) ? `${ctlType(t)} | null` : ctlType(t);
-    return [`${c}?: ${ctlIn(t)}`, `default${C}?: ${ctlIn(t)}`, `on${C}Change?: (${c}: ${out}) => void`];
+    return [`${c}?: ${ctlIn(t)} | undefined`, `default${C}?: ${ctlIn(t)} | undefined`, `on${C}Change?: ((${c}: ${out}) => void) | undefined`];
   })
 ].join('; ');
-
-/** 코어 부위 이름의 합집합 타입. 헤드리스 부품(<부품>.Headless)의 타입에 실어 없는 부위가 타입 오류가 되게 한다. 생성 JS 의 JSDoc 과 공개 선언이 같은 식을 쓴다 */
-const partNames = m => m.specParts.map(q).join(' | ');
 
 /** 클래스 표를 부르는 이름(중첩 부품의 표는 그 부품 이름을 앞에 단다: menuClasses) */
 const classesName = name => `${specExport(name)}Classes`;
@@ -104,29 +109,28 @@ ${specImport(m.headless, 'spec')}
 ${bImports}import { createComponent } from "../headless/react/index.js";
 import { createDescribe${m.nested.length ? ', createElementDecorator' : ''} } from "../design/describe.js";
 import { classes } from "../design/classes/${m.headless}.js";
-${nestedImports}import { cx, icon } from "./shared.js";
+${nestedImports}import { cx, forwardPart, icon } from "./shared.js";
 
 const h = React.createElement;
 /** 이 부품${m.nested.length ? `과 중첩 부품(${m.nested.join(', ')})` : ''}의 클래스 표만 읽는 꾸미기 */
 const describe = createDescribe({ ${maps} });
-// 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
-const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<${partNames(m)}>} */ (spec), { decorate: describe,${nestedOpt} displayName: ${q(m.component)} });
+/** 명세의 타입: 명령형 API, 사건 표, 부위 표, 옵션 표, 제어 값 표 @typedef {import("../headless/core/spec-types.js").${specType(m)}} Spec */
+// 명세에 타입을 실어 넘긴다(타입 전용. 코어 모듈은 API·사건만 적고 부위·옵션·제어 값 표는 생성기가 실행 값에서 적는다). H.<부위> 가 없는 부위를 가리키면 타입 오류다
+const H = createComponent(/** @type {Spec} */ (spec), { decorate: describe,${nestedOpt} displayName: ${q(m.component)} });
 ${bDefs}
 ${order.map(p => partCode(m, p)).join('\n')}
-/** 명령형 API. 이름은 코어 명세에서 읽는다 @typedef {${apiType(m)}} Api */
-
 // 만들어 넣는 부위(${parts.filter(p => p.generated).map(p => p.Name).join(', ') || '없음'})는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const ${m.component} = Object.assign(/**
  * 공급자. DOM 을 그리지 않는다. 옵션(${m.options.join(', ') || '없음'})·제어 값(${m.controls.join(', ') || '없음'})·on<사건> 을 prop 으로 받는다
- * @param {import("./types.js").ProviderProps<Api> & { ${ownProps(m)} }} props
+ * @param {import("./types.js").ProviderProps<import("../headless/core/contract").SpecApi<Spec>, import("../headless/core/contract").SpecEvents<Spec>> & { ${ownProps(m)} }} props
  * @returns {React.ReactElement}
  */ function Provider(props) {
-  return h(H, /** @type {import("../headless/react/types.js").ProviderProps} */ (props));
+  return h(H, props);
 }, {
   // 함수 이름을 부품 이름으로 두면 내보낸 이름과 겹쳐 빌드 도구가 이름을 바꾼다(Dialog2). 보이는 이름은 displayName 으로 준다
   displayName: ${q(m.component)},
 ${parts.filter(p => !p.generated).map(p => `  ${p.Name}: ${m.component}${p.Name},`).join('\n')}
-  useApi: /** @type {() => Api | null} */ (H.useApi),
+  useApi: H.useApi,
   Headless: H
 });
 `;
@@ -142,11 +146,17 @@ import { iconInner, iconWeight } from "../design/icons.js";
  */
 
 /**
- * 코어 없는 부품의 부위를 만드는 React.forwardRef. 같은 함수이고 타입만 좁혔다: 그리기 함수가 요소(또는 null)를 돌려주면 만든 컴포넌트도 그것을 돌려준다.
- * React 의 forwardRef 타입은 돌려주는 값을 ReactNode 로 넓혀서 공개 선언(StaticPart)과 견줄 수 없다
- * @type {<P>(render: (props: P, ref: React.ForwardedRef<unknown>) => React.ReactElement | null) => ((props: P & React.RefAttributes<unknown>) => React.ReactElement | null) & { displayName?: string }}
+ * 코어 없는 부품의 부위를 만든다. React.forwardRef 가 돌려준 값 그대로이고, 타입에 「그리기 함수가 요소(또는 null)를 돌려주면 만든 컴포넌트도 그것을 돌려준다」만 더한다.
+ * React 의 forwardRef 타입은 돌려주는 값을 ReactNode 로 넓혀서 공개 선언(StaticPart)의 as 호출 꼴과 견줄 수 없다
+ * @template P
+ * @param {(props: P, ref: React.ForwardedRef<unknown>) => React.ReactElement | null} render
+ * @returns {React.ForwardRefExoticComponent<React.PropsWithoutRef<P> & React.RefAttributes<unknown>> & ((props: P & React.RefAttributes<unknown>) => React.ReactElement | null)}
  */
-export const forwardPart = /** @type {never} */ (React.forwardRef);
+export function forwardPart(render) {
+  // 그리기 함수는 ref 가 없는 prop 을 받는다(P 에 ref 가 없으므로 PropsWithoutRef<P> 는 P 와 같다. 제네릭이라 검사기는 그것을 풀지 못한다)
+  const part = React.forwardRef(/** @type {(props: React.PropsWithoutRef<P>, ref: React.ForwardedRef<unknown>) => React.ReactElement | null} */ (render));
+  return /** @type {typeof part & ((props: P & React.RefAttributes<unknown>) => React.ReactElement | null)} */ (part);
+}
 
 /**
  * 클래스 이름 잇기(빈 값과 겹친 이름은 뺀다. 두 부품의 부위를 as 로 한 요소에 겹치면 같은 클래스가 두 번 온다)
@@ -194,28 +204,22 @@ ${designExportLines(models)}${unpub}`;
 
 /** 헤드리스 부품 하나의 공개 선언(<부품>.d.ts 의 몸) */
 function headlessDts(m) {
-  const partType = p => {
-    const variants = p.variants.map(v => `${v.prop}?: ${variantType(v)}`);
-    const extra = ['as?: React.ElementType', ...variants].join('; ');
-    // ref 는 부위 태그의 요소(Dialog.Root → HTMLDialogElement). as 로 태그를 바꾸면 그 요소가 오지만 타입은 기본 태그를 따른다
-    // 변형 이름이 네이티브 속성과 겹치면(select 의 size) 네이티브 쪽을 뺀다(추가 규칙: 크기는 늘 size, 겹치면 타입에서 Omit)
-    const base = `React.ComponentPropsWithoutRef<${q(p.tag)}>`;
-    const own = p.variants.length ? `Omit<${base}, ${p.variants.map(v => q(v.prop)).join(' | ')}>` : base;
-    // svg 부위(아이콘 자리)의 요소는 SVG 쪽 표에 있다
-    const tagMap = p.tag === 'svg' ? 'SVGElementTagNameMap' : 'HTMLElementTagNameMap';
-    return `React.ForwardRefExoticComponent<${own} & { ${extra} } & React.RefAttributes<${tagMap}[${q(p.tag)}]>>`;
-  };
+  // 부위의 타입은 코어 없는 부품과 같은 꼴(StaticPart)이다: 기본 태그의 속성 + 변형 prop, as 로 고른 태그·컴포넌트의 prop 과 ref.
+  // ref 는 부위 태그의 요소다(Dialog.Overlay → HTMLDialogElement). 변형 이름이 네이티브 속성과 겹치면(select 의 size) 변형이 이긴다
+  const partType = p => `StaticPart<${q(p.tag)}, { ${p.variants.map(v => `${v.prop}?: ${variantType(v)} | undefined`).join('; ')} }>`;
   const parts = m.parts.filter(p => p.kind !== 'vnode' && !p.generated).map(p => `  ${p.Name}: ${partType(p)};`).join('\n');
-  const api = apiType(m);
-  return `export declare const ${m.component}: ((props: ProviderProps<${api}> & { ${ownProps(m)} }) => React.ReactElement) & {\n${parts}\n  useApi(): ${api} | null;\n  Headless: HeadlessComponent<${partNames(m)}>;\n};`;
+  const S = specType(m);
+  return `export declare const ${m.component}: ((props: ProviderProps<SpecApi<${S}>, SpecEvents<${S}>> & { ${ownProps(m)} }) => React.ReactElement) & {\n${parts}\n  useApi(): SpecApi<${S}> | null;\n  Headless: HeadlessOf<${S}>;\n};`;
 }
 
 /** 부품 하나의 공개 선언 파일(src/react/<부품>.d.ts). 구현(<부품>.js)과 맞는지는 tools/types/check-dts.mjs 가 본다 */
 function componentDts(m) {
   if (m.static) return `${HEAD(m.file)}import type * as React from "react";\nimport type { StaticPart } from "./types.js";\n\n${staticReactDts(m)}\n`;
   return `${HEAD(m.file)}import type * as React from "react";
-import type { HeadlessComponent } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
+import type { ${specType(m)} } from "../headless/core/spec-types.js";
+import type { HeadlessOf } from "../headless/react/index.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
 ${headlessDts(m)}
 `;
@@ -224,22 +228,22 @@ ${headlessDts(m)}
 /** 생성 부품이 함께 쓰는 타입(src/react/types.d.ts). 구현의 JSDoc 과 부품별 공개 선언이 이 파일 하나를 함께 읽는다 */
 function typesDts() {
   return `${HEAD('scripts/gen/react.mjs')}import type * as React from "react";
+import type { AsProps, EventProps } from "../headless/react/types.js";
 
 /**
- * 공급자 공통 prop. on<사건> 은 코어가 내는 cherrie-<부품>:<사건> 을 받는다(onSelect, onQuery, onCreate …).
- * Api 는 부품마다의 명령형 API(이름은 코어 명세에서 읽는다)
+ * 공급자 공통 prop. Api 는 그 부품의 명령형 API, Events 는 사건 표(사건 이름 → detail)다. 둘 다 코어 명세에서 온다.
+ * on<사건> 은 코어가 내는 cherrie-<부품>:<사건> 을 (detail, event) 로 받는다(select → onSelect):
+ * 표에 없는 이름(오타)은 타입 오류이고, 줄 안에 쓴 처리 함수의 detail 은 추론된다
  */
-export interface ProviderProps<Api = Record<string, (...args: unknown[]) => unknown>> {
+export type ProviderProps<Api = Record<string, (...args: unknown[]) => unknown>, Events = {}> = {
   children?: React.ReactNode;
   /** 부위 id 를 정해 줄 때(작성자 id 가 필요한 부위: Menu 의 content 등) */
-  ids?: Record<string, string>;
+  ids?: Record<string, string> | undefined;
   /** 명령형 API(open, close, setOptions …)를 받는 ref */
-  apiRef?: React.Ref<Api | null>;
+  apiRef?: React.Ref<Api | null> | undefined;
   /** 처음 항목({ 부위: 항목[] }). 코어가 목록을 그리는 부위(Upload 의 처음 행)에 마크업 대신 준다 */
-  defaultItems?: Record<string, Array<Record<string, unknown>>>;
-  /** 받는 값은 사건마다 다르다(사건의 detail 과 DOM 사건). 어떤 꼴의 처리 함수도 받는다 */
-  [event: \`on\${string}\`]: ((...args: never[]) => void) | undefined;
-}
+  defaultItems?: Record<string, Array<Record<string, unknown>>> | undefined;
+} & EventProps<Events>;
 
 /** 부품의 명령형 API 타입: React.useRef<ApiOf<typeof Dialog> | null>(null) 로 apiRef 에 준다 */
 export type ApiOf<C> = C extends { useApi(): infer A } ? NonNullable<A> : never;

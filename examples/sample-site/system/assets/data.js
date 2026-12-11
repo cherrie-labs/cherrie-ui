@@ -20860,12 +20860,16 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "`cherrie-<이름>:<사건>` 사건은 공급자의 `on<사건>` prop으로 받는다(`onSelect`, `onQuery`). 명령형 API는 `apiRef`로 받거나 공급자 안에서 `useApi()`로 읽는다."
+       "text": "`cherrie-<이름>:<사건>` 사건은 공급자의 `on<사건>` prop으로 받는다(`onSelect`, `onQuery`). 처리 함수는 `(detail, event)`를 받는다. 명령형 API는 `apiRef`로 받거나 공급자 안에서 `useApi()`로 읽는다."
+      },
+      {
+       "t": "p",
+       "text": "TypeScript에서는 사건 이름, detail, 메서드의 인자가 부품마다 정해져 있다. 줄 안에 쓴 처리 함수의 `detail`은 타입을 적지 않아도 추론되고, 없는 사건(`onOpenChagne`)·없는 prop·틀린 인자는 타입 오류다. `createComponent`에 직접 만든 명세를 넘기면 타입을 적지 않은 만큼 어떤 이름이든 받는다."
       },
       {
        "t": "code",
        "lang": "jsx",
-       "text": "import { Dialog, type ApiOf } from \"@cherrie-labs/ui/react\";\n\nconst api = React.useRef<ApiOf<typeof Dialog> | null>(null);\n\n<Dialog apiRef={api}>…</Dialog>\n<button onClick={() => api.current?.open()}>열기</button>"
+       "text": "import { Dialog, type ApiOf } from \"@cherrie-labs/ui/react\";\n\nconst api = React.useRef<ApiOf<typeof Dialog> | null>(null);\n\n<Dialog apiRef={api} onClose={() => save()}>…</Dialog>\n<button onClick={() => api.current?.open()}>열기</button>\n\n<DataTable onView={(detail) => load(detail.page, detail.size)}>…</DataTable>"
       },
       {
        "t": "h",

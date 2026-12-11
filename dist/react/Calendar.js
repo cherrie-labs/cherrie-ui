@@ -5,11 +5,11 @@ import { calendar as spec } from "../headless/core/calendar.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/calendar.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 const h = React.createElement;
 const describe = createDescribe({ "calendar": classes });
 const H = createComponent(spec, { decorate: describe, displayName: "Calendar" });
-const CalendarRoot = React.forwardRef(function CalendarRoot2({ className, children, ...props }, ref) {
+const CalendarRoot = forwardPart(function CalendarRoot2({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-calendar", className) }, children);
 });
 CalendarRoot.displayName = "Calendar.Root";

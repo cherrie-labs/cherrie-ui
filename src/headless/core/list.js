@@ -39,7 +39,16 @@ const CONTROLS = {
   }
 };
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ select: (value: string) => void }} ListApi
+ */
+/**
+ * 사건(cherrie-<이름>:<사건>)과 detail
+ * @typedef {{ select: { value: string | null, option: Element | null } }} ListEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<ListApi, ListEvents>} */
 export const list = {
   name: "list",
   parts: {
@@ -92,7 +101,7 @@ export function createList(init) {
     if (!it || it.hidden || it.disabled) return s;
     // 고를 수 있는 항목만 aria-selected 를 바꾼다(꺼진·숨은 항목의 값은 마크업 그대로 둔다)
     const items = s.items.map(x => (x.hidden || x.disabled ? x : { ...x, selected: x.key === key }));
-    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:select`, detail: { value: it.value, option: ref("option", key) } });
+    fx.push(/** @satisfies {import("./contract").Emit<ListEvents, "select">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:select`, detail: { value: it.value, option: ref("option", key) } }));
     return { ...s, items };
   }
 
@@ -166,9 +175,10 @@ export function createList(init) {
     transition,
     controls: CONTROLS,
     props,
-    api: send => ({
+    /** @param {Send} send */
+    api: send => /** @satisfies {ListApi} */ ({
       /** data-value 가 value 인 항목을 고른다(누른 것과 같다: 초점도 옮긴다) */
-      select: value => send({ type: "select", value })
+      select: (/** @type {string} */ value) => send({ type: "select", value })
     })
   });
 }

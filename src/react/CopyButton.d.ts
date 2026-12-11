@@ -1,12 +1,14 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/copy.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import type * as React from "react";
-import type { HeadlessComponent } from "../headless/react/index.js";
-import type { ProviderProps } from "./types.js";
+import type { SpecApi, SpecEvents } from "../headless/core/contract.js";
+import type { CopySpec } from "../headless/core/spec-types.js";
+import type { HeadlessOf } from "../headless/react/index.js";
+import type { ProviderProps, StaticPart } from "./types.js";
 
-export declare const CopyButton: ((props: ProviderProps<{ copy(...args: unknown[]): unknown }> & { copy?: string; targetText?: string; label?: string; ownText?: string; type?: string; copied?: boolean }) => React.ReactElement) & {
-  Text: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
-  Target: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"code"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["code"]>>;
-  Button: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
-  useApi(): { copy(...args: unknown[]): unknown } | null;
-  Headless: HeadlessComponent<"root" | "target" | "icon" | "bubble" | "live">;
+export declare const CopyButton: ((props: ProviderProps<SpecApi<CopySpec>, SpecEvents<CopySpec>> & { copy?: string | undefined; targetText?: string | undefined; label?: string | undefined; ownText?: string | undefined; type?: string | undefined; copied?: boolean | undefined }) => React.ReactElement) & {
+  Text: StaticPart<"span", {  }>;
+  Target: StaticPart<"code", {  }>;
+  Button: StaticPart<"button", {  }>;
+  useApi(): SpecApi<CopySpec> | null;
+  Headless: HeadlessOf<CopySpec>;
 };

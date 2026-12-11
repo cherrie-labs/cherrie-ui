@@ -3,4 +3,4 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const Container: StaticPart<"div", { measure?: "fluid" | "prose" }>;
+export declare const Container: StaticPart<"div", { measure?: "fluid" | "prose" | undefined }>;

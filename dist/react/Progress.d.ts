@@ -3,7 +3,7 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const Progress: StaticPart<"div", { tone?: "success" | "warning" | "danger"; size?: "sm"; indeterminate?: boolean }> & {
+export declare const Progress: StaticPart<"div", { tone?: "success" | "warning" | "danger" | undefined; size?: "sm" | undefined; indeterminate?: boolean | undefined }> & {
   Bar: StaticPart<"div", {  }>;
   Field: StaticPart<"div", {  }>;
   FieldHead: StaticPart<"div", {  }>;

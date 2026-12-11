@@ -10,7 +10,7 @@ const Overflow = createComponent(overflowSpec, { displayName: "Overflow" });
 
 /** Table 자신(table). 가로로 넘치면 Table.Wrap 으로 감싼다 */
 const TableRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { density?: "compact" | "comfortable", fixed?: boolean, single?: boolean, stack?: boolean }} props
+ * @param {import("./shared.js").PartProps & { density?: "compact" | "comfortable" | undefined, fixed?: boolean | undefined, single?: boolean | undefined, stack?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function TableRoot({ as, className, children, density, fixed, single, stack, ...props }, ref) {
   const tag = as || "table";
@@ -20,7 +20,7 @@ TableRoot.displayName = "Table";
 
 /** 부위(div). 가로로 넘치면 헤드리스 넘침 명세(overflow)가 data-overflow-start·end(세로 스크롤 상자는 bottom)를 단다. 바닐라에서는 00-core 의 넘침 감시가 단다 */
 const TableWrap = forwardPart(/**
- * @param {import("./shared.js").PartProps & { scroll?: boolean, stack?: boolean }} props
+ * @param {import("./shared.js").PartProps & { scroll?: boolean | undefined, stack?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function TableWrap({ as, className, children, scroll, stack, ...props }, ref) {
   const tag = as || "div";
@@ -50,7 +50,7 @@ TableBody.displayName = "Table.Body";
 
 /** 부위(tr) */
 const TableRow = forwardPart(/**
- * @param {import("./shared.js").PartProps & { interactive?: boolean }} props
+ * @param {import("./shared.js").PartProps & { interactive?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function TableRow({ as, className, children, interactive, ...props }, ref) {
   const tag = as || "tr";
@@ -60,7 +60,7 @@ TableRow.displayName = "Table.Row";
 
 /** 부위(th) */
 const TableHeaderCell = forwardPart(/**
- * @param {import("./shared.js").PartProps & { column?: "primary" | "num" | "select" | "actions" | "nowrap", sticky?: boolean }} props
+ * @param {import("./shared.js").PartProps & { column?: "primary" | "num" | "select" | "actions" | "nowrap" | undefined, sticky?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function TableHeaderCell({ as, className, children, column, sticky, ...props }, ref) {
   const tag = as || "th";
@@ -70,7 +70,7 @@ TableHeaderCell.displayName = "Table.HeaderCell";
 
 /** 부위(td) */
 const TableCell = forwardPart(/**
- * @param {import("./shared.js").PartProps & { column?: "primary" | "num" | "select" | "actions" | "nowrap" | "muted" | "danger", sticky?: boolean }} props
+ * @param {import("./shared.js").PartProps & { column?: "primary" | "num" | "select" | "actions" | "nowrap" | "muted" | "danger" | undefined, sticky?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function TableCell({ as, className, children, column, sticky, ...props }, ref) {
   const tag = as || "td";

@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Section 자신(section). 작성자가 aria-labelledby 로 제목과 잇는다 */
 const SectionRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { divided?: boolean }} props
+ * @param {import("./shared.js").PartProps & { divided?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function SectionRoot({ as, className, children, divided, ...props }, ref) {
   const tag = as || "section";

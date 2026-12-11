@@ -15,6 +15,24 @@ import { errorProps, errorChildren, invalidAttrs, ERROR_OWNER } from "./field-er
 /** @typedef {import("./contract").PropBundle} PropBundle */
 
 /**
+ * 명령형 API
+ * @typedef {{
+ *   getValue: () => string,
+ *   setError: (message?: string) => void,
+ *   clearError: () => void,
+ *   reset: () => void,
+ *   focus: () => void,
+ *   startTimer: (sec: number) => void,
+ *   refresh: () => void,
+ *   setValue: (value: string) => void,
+ * }} OtpInputApi
+ */
+/**
+ * 사건(cherrie-otp-input:<사건>)과 detail
+ * @typedef {{ change: { value: string }, complete: { value: string }, resend: {}, expire: {} }} OtpInputEvents
+ */
+
+/**
  * @typedef {{
  *   length: number, name: string, label: string,
  *   digits: string[],
@@ -44,7 +62,7 @@ const CONTROLS = {
   }
 };
 
-/** @type {ComponentSpec} */
+/** @type {import("./contract").ComponentSpec<OtpInputApi, OtpInputEvents>} */
 export const otpInput = {
   name: "otp-input",
   parts: {
@@ -105,8 +123,8 @@ export function createOtp(init) {
   /** @param {OtpState} s @param {Effect[]} fx @param {boolean} fromUser */
   function update(s, fx, fromUser) {
     const v = value(s);
-    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value: v } });
-    if (fromUser && v.length === s.length) fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:complete`, detail: { value: v } });
+    fx.push(/** @satisfies {import("./contract").Emit<OtpInputEvents, "change">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value: v } }));
+    if (fromUser && v.length === s.length) fx.push(/** @satisfies {import("./contract").Emit<OtpInputEvents, "complete">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:complete`, detail: { value: v } }));
     return s;
   }
 
@@ -194,13 +212,13 @@ export function createOtp(init) {
         fx.push({ type: "select", target: ref("cells", cellId(/** @type {number} */ (e.index))) });
         return s;
       case "resend":
-        fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:resend` });
+        fx.push(/** @satisfies {import("./contract").Emit<OtpInputEvents, "resend">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:resend` }));
         return s;
       case "tick": {
         if (s.left === null || s.left <= 0) return s;
         const left = s.left - 1;
         if (left > 0) fx.push({ type: "timer", id: "tick", ms: 1000, then: { type: "tick" } });
-        else fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:expire` });
+        else fx.push(/** @satisfies {import("./contract").Emit<OtpInputEvents, "expire">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:expire` }));
         return { ...s, left };
       }
       case "start-timer":
@@ -318,16 +336,17 @@ export function createOtp(init) {
     props,
     children,
     mount: true,
-    api: (send, get) => ({
+    /** @param {(e: MachineEvent) => void} send @param {() => OtpState} get */
+    api: (send, get) => /** @satisfies {OtpInputApi} */ ({
       getValue: () => value(get()),
-      setError: msg => send({ type: "set-error", message: msg }),
+      setError: (/** @type {string | undefined} */ msg) => send({ type: "set-error", message: msg }),
       clearError: () => send({ type: "clear-error" }),
       reset: () => send({ type: "reset" }),
       focus: () => send({ type: "focus" }),
-      startTimer: sec => send({ type: "start-timer", sec }),
+      startTimer: (/** @type {number} */ sec) => send({ type: "start-timer", sec }),
       // 꺼짐·읽기 전용(data-disabled·data-readonly)은 바뀌면 연결 층이 다시 읽는다. 옛 API 를 남겨 둔다
       refresh: () => {},
-      setValue: v => send({ type: "set-value", value: v })
+      setValue: (/** @type {string} */ v) => send({ type: "set-value", value: v })
     })
   });
 }

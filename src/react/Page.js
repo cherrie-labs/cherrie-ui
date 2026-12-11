@@ -26,7 +26,7 @@ PageBody.displayName = "Page.Body";
 
 /** 부위(aside) */
 const PageAside = forwardPart(/**
- * @param {import("./shared.js").PartProps & { side?: "end" }} props
+ * @param {import("./shared.js").PartProps & { side?: "end" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function PageAside({ as, className, children, side, ...props }, ref) {
   const tag = as || "aside";
@@ -106,7 +106,7 @@ PageActions.displayName = "Page.Actions";
 
 /** 부위(div). fold="lg" 는 탐색이 서랍으로 접히는 폭을 1023px 이하로 넓힌다 */
 const PageShell = forwardPart(/**
- * @param {import("./shared.js").PartProps & { fold?: "lg" }} props
+ * @param {import("./shared.js").PartProps & { fold?: "lg" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function PageShell({ as, className, children, fold, ...props }, ref) {
   const tag = as || "div";

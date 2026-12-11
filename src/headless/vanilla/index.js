@@ -16,7 +16,7 @@ import { ownWrite } from "../dom/own-write.js";
 import { isMoved } from "../dom/move.js";
 import { listenRequests } from "../dom/request.js";
 
-/** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
+/** 타입 인자를 가리지 않는 명세 @typedef {import("../core/contract").AnySpec} ComponentSpec */
 /** @typedef {import("../core/contract").Machine} Machine */
 /** @typedef {import("../core/contract").Ref} Ref */
 /** @typedef {import("../core/contract").EventInfo} EventInfo */
@@ -28,7 +28,7 @@ import { listenRequests } from "../dom/request.js";
  * @typedef {{
  *   spec: ComponentSpec,
  *   root: Element,
- *   machine: Machine,
+ *   machine: ReturnType<ComponentSpec["create"]>,
  *   els: Map<string, Element | Element[] | null>,
  *   generated: Map<string, Element>,
  *   filled: Set<Element>,

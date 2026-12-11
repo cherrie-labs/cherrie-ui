@@ -2,7 +2,10 @@
 "use client";
 import * as React from "react";
 import { iconInner, iconWeight } from "../design/icons.js";
-export const forwardPart = React.forwardRef;
+export function forwardPart(render) {
+  const part = React.forwardRef(render);
+  return part;
+}
 export const cx = (...list) => [...new Set(list.filter(Boolean).join(" ").split(/\s+/).filter(Boolean))].join(" ") || void 0;
 const HTML = /* @__PURE__ */ new Map();
 const html = (s) => {

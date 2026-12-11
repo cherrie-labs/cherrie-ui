@@ -5284,7 +5284,10 @@ window.Cherrie = Cherrie;
         requests = [];
         return out;
       },
-      api: def.api ? def.api(send, get) : {},
+      api: (
+        /** @type {A} */
+        def.api ? def.api(send, get) : {}
+      ),
       connect() {
         if (destroyed) return () => {
         };
@@ -8285,10 +8288,14 @@ window.Cherrie = Cherrie;
             }
           }) : bundle();
         },
-        api: (send) => ({
-          /** 절 열고 닫기. 순번(0부터)과, 정한 값(참·거짓)이 없으면 뒤집기. 제어 중이면 요청만 낸다 */
-          toggle: (index, force) => send({ type: "toggle", index, force })
-        })
+        /** @param {(e: import("./contract").MachineEvent) => void} send */
+        api: (send) => (
+          /** @satisfies {AccordionApi} */
+          {
+            /** 절 열고 닫기. 순번(0부터)과, 정한 값(참·거짓)이 없으면 뒤집기. 제어 중이면 요청만 낸다 */
+            toggle: (index, force) => send({ type: "toggle", index, force })
+          }
+        )
       });
     }
   };
@@ -8434,11 +8441,17 @@ window.Cherrie = Cherrie;
         const title = ref("detailTitle");
         fx.push({ type: "focus-initial", strategies: [{ match: "ref", ref: title, within: ref("detail", d.key) }], fallback: ref("detail", d.key), preventScroll: true });
         fx.push({ type: "exit", target: ref("detail", d.key), then: { type: "entered", id } });
-        fx.push({ type: "emit", target: ref("detail", d.key), name: "cherrie-app-shell:detail-open" });
+        fx.push(
+          /** @satisfies {import("./contract").Emit<AppShellEvents, "detail-open">} */
+          { type: "emit", target: ref("detail", d.key), name: "cherrie-app-shell:detail-open" }
+        );
       } else {
         const prefer = d.opener ? ref("toggle", d.opener) : d.back ? { $part: "root", key: d.back } : void 0;
         fx.push(prefer ? { type: "restore-focus", id: memo, prefer } : { type: "restore-focus", id: memo });
-        fx.push({ type: "emit", target: ref("detail", d.key), name: "cherrie-app-shell:detail-close" });
+        fx.push(
+          /** @satisfies {import("./contract").Emit<AppShellEvents, "detail-close">} */
+          { type: "emit", target: ref("detail", d.key), name: "cherrie-app-shell:detail-close" }
+        );
       }
       const next = open ? { ...d, open, entering: true, opener: opener !== void 0 ? opener : d.opener, back: back !== void 0 ? back : null } : { ...d, open, entering: false };
       return { ...s, details: s.details.map((x) => x === d ? next : x) };
@@ -8533,21 +8546,25 @@ window.Cherrie = Cherrie;
         const top = stack.list()[stack.list().length - 1];
         if (top) top.close();
       },
-      api: (send) => ({
-        /**
-         * 상세 칸 열기. opener 는 닫을 때 초점을 돌려줄 요소(행을 눌러 연 경우)나 그 id. 없으면 열 때 초점이 있던 요소로 돌아간다
-         * @param {string} id
-         * @param {Opener} [opener]
-         */
-        openDetail: (id, opener) => {
-          const back = backId(opener);
-          send(back ? { type: "open", id, opener: back } : { type: "open", id });
-        },
-        /** @param {string} id */
-        closeDetail: (id) => send({ type: "close", id }),
-        /** @param {string} id */
-        toggleDetail: (id) => send({ type: "toggle", id })
-      })
+      /** @param {(e: import("./contract").MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {AppShellApi} */
+        {
+          /**
+           * 상세 칸 열기. opener 는 닫을 때 초점을 돌려줄 요소(행을 눌러 연 경우)나 그 id. 없으면 열 때 초점이 있던 요소로 돌아간다
+           * @param {string} id
+           * @param {Opener} [opener]
+           */
+          openDetail: (id, opener) => {
+            const back = backId(opener);
+            send(back ? { type: "open", id, opener: back } : { type: "open", id });
+          },
+          /** @param {string} id */
+          closeDetail: (id) => send({ type: "close", id }),
+          /** @param {string} id */
+          toggleDetail: (id) => send({ type: "toggle", id })
+        }
+      )
     });
   }
 
@@ -8595,14 +8612,17 @@ window.Cherrie = Cherrie;
       switch (e.type) {
         case "dismiss":
           if (s.status !== "shown") return s;
-          fx.push({
-            type: "emit",
-            target: ref("root"),
-            name: `cherrie-${init.name}:dismiss`,
-            cancelable: true,
-            detail: { banner: ref("root") },
-            then: { type: "dismiss-ok" }
-          });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<BannerEvents, "dismiss">} */
+            {
+              type: "emit",
+              target: ref("root"),
+              name: `cherrie-${init.name}:dismiss`,
+              cancelable: true,
+              detail: { banner: ref("root") },
+              then: { type: "dismiss-ok" }
+            }
+          );
           return s;
         case "dismiss-ok":
           if (s.status !== "shown") return s;
@@ -8637,10 +8657,14 @@ window.Cherrie = Cherrie;
       initial,
       transition,
       props,
-      api: (send) => ({
-        dismiss: () => send({ type: "dismiss" }),
-        show: () => send({ type: "show" })
-      })
+      /** @param {(e: import("./contract").MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {BannerApi} */
+        {
+          dismiss: () => send({ type: "dismiss" }),
+          show: () => send({ type: "show" })
+        }
+      )
     });
   }
 
@@ -8727,7 +8751,7 @@ window.Cherrie = Cherrie;
       options: {
         // 위험 확인: 뿌리(<dialog>) 또는 상자의 role=alertdialog. 위험 단추의 클래스는 읽지 않는다
         alert: { any: [{ attr: "role", equals: "alertdialog" }, { part: "panel", attr: "role", equals: "alertdialog" }] },
-        variant: { attr: "data-variant", default: variant },
+        variant: { attr: "data-variant", default: variant, propType: '"dialog" | "drawer"' },
         // 좁은 화면에서 바닥 시트 꼴로 뜨는 대화상자(디자인의 cherrie-overlay--sheet 와 함께 단다). 코어가 뿌리에 data-sheet-form 으로 다시 적어(FilterBar 의 data-sheet 와 다른 속성),
         // 안의 부품(Select)이 클래스를 읽지 않고 「이미 시트 안」을 안다. React 는 <Dialog sheet>
         sheet: { attr: "data-sheet-form", present: true },
@@ -8797,7 +8821,10 @@ window.Cherrie = Cherrie;
       if (!external) fx.push({ type: "show-modal", target: ref("root") });
       if (isDrawer) fx.push({ type: "scroll-top", target: ref("body") });
       fx.push(initialFocus(s));
-      fx.push({ type: "emit", target: ref("root"), name: `${eventBase}:open` });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<DialogEvents, "open">} */
+        { type: "emit", target: ref("root"), name: `${eventBase}:open` }
+      );
       return { ...s, status: "open", backdropDown: false, pos: null };
     }
     function transition(s, e, fx) {
@@ -8821,7 +8848,10 @@ window.Cherrie = Cherrie;
           return { ...s, status: "closed" };
         }
         case "native-close": {
-          fx.push({ type: "emit", target: ref("root"), name: `${eventBase}:close` });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<DialogEvents, "close">} */
+            { type: "emit", target: ref("root"), name: `${eventBase}:close` }
+          );
           return s.status === "closed" ? s : { ...s, status: "closed", pos: null };
         }
         case "backdrop-down":
@@ -8952,11 +8982,14 @@ window.Cherrie = Cherrie;
       // 브라우저가 이미 닫았다는 알림. 제어 중이어도 버리지 않는다(연결 층이 부모에게 알리고 부모 값으로 되돌린다)
       facts: ["native-close"],
       /** @param {Send} send @param {() => ExtState} get */
-      api: (send, get) => ({
-        open: () => send({ type: "open" }),
-        close: () => send({ type: "close" }),
-        ...ext.api ? ext.api(send, get) : {}
-      }),
+      api: (send, get) => (
+        /** @satisfies {DialogApi} */
+        {
+          open: () => send({ type: "open" }),
+          close: () => send({ type: "close" }),
+          ...ext.api ? ext.api(send, get) : {}
+        }
+      ),
       onDestroy: () => {
         if (stack) stack.remove(stackId);
       },
@@ -9030,7 +9063,7 @@ window.Cherrie = Cherrie;
     options: {
       alert: { any: [{ attr: "role", equals: "alertdialog" }, { part: "panel", attr: "role", equals: "alertdialog" }] },
       open: { attr: "open", present: true },
-      snap: { attr: "data-snap", default: "half" },
+      snap: { attr: "data-snap", default: "half", propType: '"half" | "full"' },
       dismissible: { attr: "data-dismissible", default: "true" },
       grabberLabel: { part: "grabber", attr: "aria-label" }
     },
@@ -9072,7 +9105,10 @@ window.Cherrie = Cherrie;
     }
     function setSnap(s, name, fx) {
       const snap = name === "full" ? "full" : "half";
-      fx.push({ type: "emit", target: ref("root"), name: "cherrie-bottom-sheet:snap", detail: { snap } });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<BottomSheetEvents, "snap">} */
+        { type: "emit", target: ref("root"), name: "cherrie-bottom-sheet:snap", detail: { snap } }
+      );
       return { ...s, snap };
     }
     function transition(s, e, fx, base) {
@@ -9281,14 +9317,18 @@ window.Cherrie = Cherrie;
           fallback: panel,
           preventScroll: true
         }),
-        api: (send, get) => ({
-          /** @param {string} [n] */
-          snap: (n) => {
-            if (n) send({ type: "snap", snap: n });
-            return get().snap;
-          },
-          isOpen: () => get().status === "open"
-        })
+        /** @param {Send} send @param {() => SheetState} get */
+        api: (send, get) => (
+          /** @satisfies {Omit<BottomSheetApi, "open" | "close">} */
+          {
+            /** @param {string} [n] */
+            snap: (n) => {
+              if (n) send({ type: "snap", snap: n });
+              return get().snap;
+            },
+            isOpen: () => get().status === "open"
+          }
+        )
       }
     });
     return machine;
@@ -10190,7 +10230,7 @@ window.Cherrie = Cherrie;
     name: "calendar",
     parts: { root: { find: [{ self: true }], tag: "div" } },
     options: {
-      mode: { attr: "data-mode" },
+      mode: { attr: "data-mode", propType: '"single" | "range"' },
       weekStart: { attr: "data-week-start" },
       months: { attr: "data-months" },
       min: { attr: "data-min" },
@@ -10249,7 +10289,10 @@ window.Cherrie = Cherrie;
     const P = "root";
     function emit(s, fx) {
       const detail = calDetail(s.cal);
-      fx.push({ type: "emit", target: ref(P), name: `cherrie-${init.name}:change`, detail });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<CalendarEvents, "change">} */
+        { type: "emit", target: ref(P), name: `cherrie-${init.name}:change`, detail }
+      );
     }
     function transition(s, e, fx) {
       switch (e.type) {
@@ -10356,18 +10399,22 @@ window.Cherrie = Cherrie;
       transition,
       props,
       children,
-      api: (send, get) => ({
-        getValue: () => get().cal.value,
-        getRange: () => ({ start: get().cal.start, end: get().cal.end }),
-        setValue: (iso) => send({ type: "set-single", value: iso || "" }),
-        setRange: (a, b) => send({ type: "set-range", start: a || "", end: b || "" }),
-        setMarks: (map, opts) => send({ type: "patch", patch: { marks: map || {}, ...opts && opts.label !== void 0 ? { markLabel: opts.label || "" } : {} } }),
-        mark: (map, opts) => send({ type: "patch", patch: { marks: map || {}, ...opts && opts.label !== void 0 ? { markLabel: opts.label || "" } : {} } }),
-        setView: (y, m) => send({ type: "view", y, m }),
-        setOptions: (patch) => send({ type: "patch", patch: patch || {} }),
-        reset: () => send({ type: "reset" }),
-        focus: () => send({ type: "focus" })
-      })
+      /** @param {(e: MachineEvent) => void} send @param {() => CalState} get */
+      api: (send, get) => (
+        /** @satisfies {CalendarApi} */
+        {
+          getValue: () => get().cal.value,
+          getRange: () => ({ start: get().cal.start, end: get().cal.end }),
+          setValue: (iso) => send({ type: "set-single", value: iso || "" }),
+          setRange: (a, b) => send({ type: "set-range", start: a || "", end: b || "" }),
+          setMarks: (map, opts) => send({ type: "patch", patch: { marks: map || {}, ...opts && opts.label !== void 0 ? { markLabel: opts.label || "" } : {} } }),
+          mark: (map, opts) => send({ type: "patch", patch: { marks: map || {}, ...opts && opts.label !== void 0 ? { markLabel: opts.label || "" } : {} } }),
+          setView: (y, m) => send({ type: "view", y, m }),
+          setOptions: (patch) => send({ type: "patch", patch: patch || {} }),
+          reset: () => send({ type: "reset" }),
+          focus: () => send({ type: "focus" })
+        }
+      )
     });
   }
 
@@ -10463,7 +10510,10 @@ window.Cherrie = Cherrie;
     const visible = (s) => s.legend.filter((it) => !s.hidden[it.series]);
     function move(s, index, key, fx) {
       if (index === s.active && !key) return s;
-      fx.push({ type: "emit", target: root, name: "cherrie-chart:active", detail: { index, key } });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<ChartEvents, "active">} */
+        { type: "emit", target: root, name: "cherrie-chart:active", detail: { index, key } }
+      );
       return { ...s, active: index };
     }
     function transition(s, e, fx) {
@@ -10490,7 +10540,10 @@ window.Cherrie = Cherrie;
             /** @param {ChartLegend} it */
             (it) => it.series
           );
-          fx.push({ type: "emit", target: root, name: "cherrie-chart:series", detail: { hidden: off } });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<ChartEvents, "series">} */
+            { type: "emit", target: root, name: "cherrie-chart:series", detail: { hidden: off } }
+          );
           return { ...s, hidden: h, active: -1 };
         }
         case "nav": {
@@ -10565,12 +10618,15 @@ window.Cherrie = Cherrie;
       initial,
       transition,
       props,
-      api: (send) => ({
-        /** 가리킨 점(그리기가 셈한 번호) */
-        /** @param {unknown} i */
-        point: (i) => send({ type: "point", index: Number(i) }),
-        clear: () => send({ type: "clear" })
-      })
+      /** @param {(e: import("./contract").MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {ChartApi} */
+        {
+          /** 가리킨 점(그리기가 셈한 번호) */
+          point: (i) => send({ type: "point", index: Number(i) }),
+          clear: () => send({ type: "clear" })
+        }
+      )
     });
   }
 
@@ -10633,13 +10689,19 @@ window.Cherrie = Cherrie;
           fx.push({ type: "remember-focus", id: "opener", target: root });
           fx.push({ type: "focus-initial", strategies: [{ match: "ref", ref: { $part: "input" }, within: root }, { match: "tabbable", within: root }], fallback: root });
           fx.push({ type: "scroll-end", target: { $part: "list" } });
-          fx.push({ type: "emit", target: root, name: "cherrie-chat-panel:open" });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<ChatPanelEvents, "open">} */
+            { type: "emit", target: root, name: "cherrie-chat-panel:open" }
+          );
           return { ...s, open: true, closing: false };
         case "close":
           if (!s.open) return s;
           fx.push({ type: "exit", target: root, then: { type: "exit-done" } });
           fx.push({ type: "restore-focus", id: "opener", prefer: { $part: "launcher" } });
-          fx.push({ type: "emit", target: root, name: "cherrie-chat-panel:close" });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<ChatPanelEvents, "close">} */
+            { type: "emit", target: root, name: "cherrie-chat-panel:close" }
+          );
           return { ...s, open: false, closing: true };
         case "exit-done":
           return s.closing ? { ...s, closing: false } : s;
@@ -10695,11 +10757,15 @@ window.Cherrie = Cherrie;
       initial,
       transition,
       props,
-      api: (send) => ({
-        open: () => send({ type: "open" }),
-        close: () => send({ type: "close" }),
-        toggle: () => send({ type: "toggle" })
-      })
+      /** @param {(e: import("./contract").MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {ChatPanelApi} */
+        {
+          open: () => send({ type: "open" }),
+          close: () => send({ type: "close" }),
+          toggle: () => send({ type: "toggle" })
+        }
+      )
     });
   }
 
@@ -10786,20 +10852,29 @@ window.Cherrie = Cherrie;
           fx.push({ type: "scroll-end", target: { $part: "root" }, smooth: e.smooth !== false });
           return s.jump ? { ...s, jump: false } : s;
         case "retry":
-          fx.push({ type: "emit", target: { $part: "root" }, name: "cherrie-chat:retry", detail: { message: { $part: "retry", key: e.key, closest: "message" } } });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<ChatEvents, "retry">} */
+            { type: "emit", target: { $part: "root" }, name: "cherrie-chat:retry", detail: { message: { $part: "retry", key: e.key, closest: "message" } } }
+          );
           return s;
         case "cite": {
           const it = s.cites.find(
             /** @param {ChatItem} x */
             (x) => x.key === e.key
           );
-          fx.push({ type: "emit", target: { $part: "root" }, name: "cherrie-chat:cite", detail: { cite: it ? it.cite : null, message: { $part: "cite", key: e.key, closest: "message" } } });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<ChatEvents, "cite">} */
+            { type: "emit", target: { $part: "root" }, name: "cherrie-chat:cite", detail: { cite: it ? it.cite : null, message: { $part: "cite", key: e.key, closest: "message" } } }
+          );
           return s;
         }
         case "copy": {
           const msg = { $part: "copy", key: e.key, closest: "message" };
           fx.push({ type: "clipboard", from: { ...msg, inner: "text" }, then: { type: "copied", key: e.key } });
-          fx.push({ type: "emit", target: { $part: "root" }, name: "cherrie-chat:copy", detail: { text: { ...msg, inner: "text", text: true }, message: msg } });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<ChatEvents, "copy">} */
+            { type: "emit", target: { $part: "root" }, name: "cherrie-chat:copy", detail: { text: { ...msg, inner: "text", text: true }, message: msg } }
+          );
           return s;
         }
         case "copied":
@@ -10865,10 +10940,14 @@ window.Cherrie = Cherrie;
         return () => {
         };
       },
-      api: (send) => ({
-        /** 끝으로 넘긴다(옛 Cherrie.chat.scrollToEnd). smooth=false 면 바로 */
-        scrollToEnd: (smooth) => send({ type: "scroll-to-end", smooth })
-      })
+      /** @param {(e: import("./contract").MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {ChatApi} */
+        {
+          /** 끝으로 넘긴다(옛 Cherrie.chat.scrollToEnd). smooth=false 면 바로 */
+          scrollToEnd: (smooth) => send({ type: "scroll-to-end", smooth })
+        }
+      )
     });
   }
 
@@ -11084,10 +11163,14 @@ window.Cherrie = Cherrie;
         return () => {
         };
       },
-      api: (send) => ({
-        copy: () => send({ type: "copy" }),
-        toggle: () => send({ type: "toggle" })
-      })
+      /** @param {(e: import("./contract").MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {CodeBlockApi} */
+        {
+          copy: () => send({ type: "copy" }),
+          toggle: () => send({ type: "toggle" })
+        }
+      )
     });
   }
 
@@ -11538,7 +11621,10 @@ window.Cherrie = Cherrie;
     function request(s, fx) {
       const q = query(s), id = s.reqId + 1;
       const next = { ...s, loading: true, stale: false, reqId: id, reqQ: q };
-      fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:query`, detail: { q, id } });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<ComboboxEvents, "query">} */
+        { type: "emit", target: ref("root"), name: `cherrie-${init.name}:query`, detail: { q, id } }
+      );
       return next.open ? rerender(next, fx) : next;
     }
     function openList(s, fx) {
@@ -11557,12 +11643,15 @@ window.Cherrie = Cherrie;
     }
     function announceSelect(fx, opt) {
       fx.push({ type: "emit", target: ref("hidden"), name: "change", native: true });
-      fx.push({
-        type: "emit",
-        target: ref("root"),
-        name: `cherrie-${init.name}:select`,
-        detail: opt ? { value: opt.value, label: opt.label, option: opt, created: !!opt.created } : { value: "", label: "", option: null, created: false }
-      });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<ComboboxEvents, "select">} */
+        {
+          type: "emit",
+          target: ref("root"),
+          name: `cherrie-${init.name}:select`,
+          detail: opt ? { value: opt.value, label: opt.label, option: opt, created: !!opt.created } : { value: "", label: "", option: null, created: false }
+        }
+      );
     }
     function select(s, opt, fx) {
       let next = { ...s, sel: opt, dirty: false, inputValue: opt.label };
@@ -11574,15 +11663,18 @@ window.Cherrie = Cherrie;
       const row = view(s).rows[i];
       if (!row) return s;
       if (row.create) {
-        fx.push({
-          type: "emit",
-          target: ref("root"),
-          name: `cherrie-${init.name}:create`,
-          cancelable: true,
-          detail: { value: row.opt.value, label: row.opt.label },
-          then: { type: "create-ok", value: row.opt.value, label: row.opt.label },
-          otherwise: { type: "create-cancel" }
-        });
+        fx.push(
+          /** @satisfies {import("./contract").Emit<ComboboxEvents, "create">} */
+          {
+            type: "emit",
+            target: ref("root"),
+            name: `cherrie-${init.name}:create`,
+            cancelable: true,
+            detail: { value: row.opt.value, label: row.opt.label },
+            then: { type: "create-ok", value: row.opt.value, label: row.opt.label },
+            otherwise: { type: "create-cancel" }
+          }
+        );
         return s;
       }
       return select(s, row.opt, fx);
@@ -11865,19 +11957,23 @@ window.Cherrie = Cherrie;
       transition,
       props,
       children,
-      api: (send, get) => ({
-        // meta: { id } 또는 { q } — query 사건의 detail 에 온 값. 주면 마지막 요청의 응답만 받는다
-        setOptions: (list, meta) => send({ type: "set-options", list, meta }),
-        setLoading: (on) => send({ type: "set-loading", on }),
-        setValue: (value, label) => send({ type: "set-value", value, label }),
-        getValue: () => {
-          const s = get();
-          return s.sel ? String(s.sel.value) : "";
-        },
-        open: () => send({ type: "open" }),
-        close: () => send({ type: "close" }),
-        clear: () => send({ type: "clear" })
-      })
+      /** @param {Send} send @param {() => ComboState} get */
+      api: (send, get) => (
+        /** @satisfies {ComboboxApi} */
+        {
+          // meta: { id } 또는 { q } — query 사건의 detail 에 온 값. 주면 마지막 요청의 응답만 받는다
+          setOptions: (list, meta) => send({ type: "set-options", list, meta }),
+          setLoading: (on) => send({ type: "set-loading", on }),
+          setValue: (value, label) => send({ type: "set-value", value, label }),
+          getValue: () => {
+            const s = get();
+            return s.sel ? String(s.sel.value) : "";
+          },
+          open: () => send({ type: "open" }),
+          close: () => send({ type: "close" }),
+          clear: () => send({ type: "clear" })
+        }
+      )
     });
   }
 
@@ -12041,7 +12137,10 @@ window.Cherrie = Cherrie;
     }
     function run(s, it, fx) {
       if (it.children && it.children.length) return fresh({ ...s, levels: [...s.levels, it], query: "" });
-      fx.push({ type: "emit", target: ref("root"), name: `${EVENT}:run`, detail: { id: it.id, item: it } });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<CommandPaletteEvents, "run">} */
+        { type: "emit", target: ref("root"), name: `${EVENT}:run`, detail: { id: it.id, item: it } }
+      );
       return transition(s, { type: "close" }, fx);
     }
     function transition(s, e, fx) {
@@ -12218,12 +12317,16 @@ window.Cherrie = Cherrie;
         if (prev.status === "open" || next.status !== "open") return;
         palettes.filter((p) => p.id !== selfId && p.isOpen()).forEach((p) => p.close());
       },
-      api: (send) => ({
-        open: () => send({ type: "open" }),
-        close: () => send({ type: "close" }),
-        toggle: () => send({ type: "toggle" }),
-        setItems: (items) => send({ type: "set-items", items })
-      }),
+      /** @param {Send} send */
+      api: (send) => (
+        /** @satisfies {CommandPaletteApi} */
+        {
+          open: () => send({ type: "open" }),
+          close: () => send({ type: "close" }),
+          toggle: () => send({ type: "toggle" }),
+          setItems: (items) => send({ type: "set-items", items })
+        }
+      ),
       onConnect: (send, get) => {
         const me = { id: selfId, off: () => get().shortcut === "off", isOpen: () => get().status === "open", close: () => send({ type: "close" }) };
         palettes.push(me);
@@ -12299,14 +12402,20 @@ window.Cherrie = Cherrie;
         case "submit": {
           const text = s.value.trim();
           if (!text || blocked(s)) return s;
-          fx.push({ type: "emit", target: { $part: "root" }, name: "cherrie-composer:send", detail: { text }, cancelable: true, then: { type: "sent" } });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<ComposerEvents, "send">} */
+            { type: "emit", target: { $part: "root" }, name: "cherrie-composer:send", detail: { text }, cancelable: true, then: { type: "sent" } }
+          );
           return s;
         }
         case "sent":
           fx.push({ type: "autosize", target: { $part: "input" } });
           return { ...s, value: "" };
         case "stop":
-          fx.push({ type: "emit", target: { $part: "root" }, name: "cherrie-composer:stop" });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<ComposerEvents, "stop">} */
+            { type: "emit", target: { $part: "root" }, name: "cherrie-composer:stop" }
+          );
           return s;
         case "set-streaming":
           return stream(s, !!e.on);
@@ -12365,12 +12474,14 @@ window.Cherrie = Cherrie;
         return () => {
         };
       },
-      api: (send) => ({
-        /** @param {unknown} on */
-        setStreaming: (on) => send({ type: "set-streaming", on: !!on }),
-        /** @param {unknown} text */
-        setValue: (text) => send({ type: "set-value", value: text })
-      })
+      /** @param {(e: import("./contract").MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {ComposerApi} */
+        {
+          setStreaming: (on) => send({ type: "set-streaming", on: !!on }),
+          setValue: (text) => send({ type: "set-value", value: text })
+        }
+      )
     });
   }
 
@@ -12543,12 +12654,15 @@ window.Cherrie = Cherrie;
           if (!it || it.disabled) return s;
           const items = pickItem(s.items, it);
           const now = items.find((x) => x.key === it.key);
-          fx.push({
-            type: "emit",
-            target: ref("root"),
-            name: `cherrie-${init.name}:select`,
-            detail: { item: ref("item", it.key), value: it.value, checked: !!(now && now.checked) }
-          });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<MenuEvents, "select">} */
+            {
+              type: "emit",
+              target: ref("root"),
+              name: `cherrie-${init.name}:select`,
+              detail: { item: ref("item", it.key), value: it.value, checked: !!(now && now.checked) }
+            }
+          );
           const next = { ...s, items };
           return close(next, fx, true);
         }
@@ -12629,10 +12743,14 @@ window.Cherrie = Cherrie;
       // 메뉴의 열림은 브라우저 popover 가 원천이다(popovertarget, 바깥 누르기, Esc). toggle 은 이미 일어난 일이라 관문을 지나지 않고,
       // 바깥이 open 을 제어하면 연결 층이 부모에게 알린 뒤 부모 값으로 되돌린다
       facts: ["toggle"],
-      api: (send) => ({
-        open: () => send({ type: "open", focusFirst: true }),
-        close: () => send({ type: "close", returnFocus: true })
-      })
+      /** @param {Send} send */
+      api: (send) => (
+        /** @satisfies {MenuApi} */
+        {
+          open: () => send({ type: "open", focusFirst: true }),
+          close: () => send({ type: "close", returnFocus: true })
+        }
+      )
     });
   }
 
@@ -12830,7 +12948,16 @@ window.Cherrie = Cherrie;
           ), keyboard: false }, fx);
         case "placed": {
           const next = { ...s, flipX: !!e.flipX, flipY: !!e.flipY, emitOpen: false };
-          if (s.emitOpen) fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:open`, detail: { target: targetRef(s), x: e.x, y: e.y } });
+          if (s.emitOpen) fx.push(
+            /** @satisfies {import("./contract").Emit<ContextMenuEvents, "open">} */
+            { type: "emit", target: ref("root"), name: `cherrie-${init.name}:open`, detail: { target: targetRef(s), x: (
+              /** @type {number} */
+              e.x
+            ), y: (
+              /** @type {number} */
+              e.y
+            ) } }
+          );
           return next;
         }
         case "stale":
@@ -12903,12 +13030,15 @@ window.Cherrie = Cherrie;
             pickItem(s.items, it)
           );
           const now = items.find((x) => x.key === it.key);
-          fx.push({
-            type: "emit",
-            target: ref("root"),
-            name: `cherrie-${init.name}:select`,
-            detail: { item: ref("item", it.key), value: it.value, checked: !!(now && now.checked), target: targetRef(s) }
-          });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<ContextMenuEvents, "select">} */
+            {
+              type: "emit",
+              target: ref("root"),
+              name: `cherrie-${init.name}:select`,
+              detail: { item: ref("item", it.key), value: it.value, checked: !!(now && now.checked), target: targetRef(s) }
+            }
+          );
           return close({ ...s, items }, true, fx);
         }
         case "item-over": {
@@ -13048,11 +13178,15 @@ window.Cherrie = Cherrie;
       initial,
       transition,
       props,
-      api: (send) => ({
-        /** 영역의 이 점에 연다. target 은 쓰지 않는다(영역이 대상이다) */
-        open: (x, y) => send({ type: "open-at", x, y }),
-        close: () => send({ type: "close", returnFocus: true })
-      })
+      /** @param {Send} send */
+      api: (send) => (
+        /** @satisfies {ContextMenuApi} */
+        {
+          /** 영역의 이 점에 연다. target 은 쓰지 않는다(영역이 대상이다) */
+          open: (x, y) => send({ type: "open-at", x, y }),
+          close: () => send({ type: "close", returnFocus: true })
+        }
+      )
     });
   }
 
@@ -13143,7 +13277,10 @@ window.Cherrie = Cherrie;
       fx.push({ type: "hide-popover", target: ref("bubble") });
       fx.push({ type: "show-popover", target: ref("bubble") });
       fx.push({ type: "announce", target: ref("live"), text: ok ? OK_TEXT : FAIL_TEXT });
-      fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:done`, detail: { text, ok } });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<CopyButtonEvents, "done">} */
+        { type: "emit", target: ref("root"), name: `cherrie-${init.name}:done`, detail: { text, ok } }
+      );
       fx.push({ type: "timer", id: "flash", ms: ok ? SHOW_MS : SHOW_MS * 2, then: { type: "flash-end" } });
       return { ...s, copied: ok, flash: ok ? "ok" : "fail", bubbleText: ok ? "복사했습니다" : "선택했습니다" };
     }
@@ -13163,10 +13300,22 @@ window.Cherrie = Cherrie;
           return copyText(text === s.targetText ? s : { ...s, targetText: text }, text, fx);
         }
         case "copied":
-          return flash(s, fx, true, e.text);
+          return flash(
+            s,
+            fx,
+            true,
+            /** @type {string} */
+            e.text
+          );
         case "failed":
           fx.push({ type: "select-text", target: ref("target") });
-          return flash(s, fx, false, e.text);
+          return flash(
+            s,
+            fx,
+            false,
+            /** @type {string} */
+            e.text
+          );
         case "flash-end":
           fx.push({ type: "hide-popover", target: ref("bubble") });
           return { ...s, copied: false, flash: "" };
@@ -13224,9 +13373,13 @@ window.Cherrie = Cherrie;
       transition,
       props,
       children,
-      api: (send) => ({
-        copy: () => send({ type: "click" })
-      })
+      /** @param {(e: MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {CopyButtonApi} */
+        {
+          copy: () => send({ type: "click" })
+        }
+      )
     });
   }
 
@@ -13349,7 +13502,7 @@ window.Cherrie = Cherrie;
       live: { find: [{ native: '[data-dt="live"]' }, { role: ["status"] }], tag: "div" }
     },
     options: {
-      mode: { attr: "data-mode", default: "" },
+      mode: { attr: "data-mode", default: "", propType: '"" | "server"' },
       pageSize: { attr: "data-size", number: true },
       total: { attr: "data-total", number: true },
       rowOpen: { attr: "data-row-open", present: true },
@@ -13558,12 +13711,20 @@ window.Cherrie = Cherrie;
       fx.push({ type: "announce", target: live, text: "" }, { type: "timer", id: "live", ms: 30, then: { type: "say", text } });
     }
     function emit(fx, name, detail, more) {
-      fx.push({ type: "emit", target: root, name: `cherrie-datatable:${name}`, detail, ...more });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<DatatableEvents, K>} */
+        { type: "emit", target: root, name: `cherrie-datatable:${name}`, detail, ...more }
+      );
     }
     const latest = (s, id) => !s.server || id === void 0 || id === null || num(id, -1) === s.reqId;
     function request(n, fx, name, detail) {
       const id = n.reqId + 1;
-      emit(fx, name, { ...detail, id });
+      emit(
+        fx,
+        name,
+        /** @type {import("./contract").EmitDetail<DatatableEvents[K]>} */
+        { ...detail, id }
+      );
       return { ...n, reqId: id };
     }
     const measureLock = (fx) => {
@@ -14095,32 +14256,36 @@ window.Cherrie = Cherrie;
       after: (prev, next, send) => {
         if (next.viewSeq !== prev.viewSeq) send({ type: "$view" });
       },
-      api: (send, get) => ({
-        /** 행 자료를 통째로 바꾼다(불러오는 중을 푼다). 서버 모드는 opts.total·page, 알림을 끄려면 announce: false. opts.id(요청 사건의 detail.id)를 주면 마지막 요청의 응답만 받는다 */
-        setRows: (rows, opts) => send({ type: "rows", rows, opts }),
-        /** 이 응답 id(요청 사건의 detail.id)가 마지막 요청의 것인가. setRows 가 받을지 미리 본다(그리기·앱이 옛 응답의 행을 들이지 않게) */
-        isLatest: (id) => latest(
-          /** @type {State} */
-          get(),
-          id
-        ),
-        /** 그리기가 처음 붙을 때 자료와 이어받을 상태를 넘긴다 */
-        sync: (data) => send({ type: "sync", data }),
-        /** 숨긴 열(검색에서 뺀다) */
-        setHidden: (cols) => send({ type: "hidden", cols }),
-        setLoading: (on) => send({ type: "loading", on: !!on }),
-        getSelection: () => (
-          /** @type {State} */
-          get().selected.slice()
-        ),
-        clearSelection: () => send({ type: "clear-selection", user: false }),
-        /** 상세가 열린 행을 표시한다(aria-current). 지우려면 null */
-        setCurrent: (key) => send({ type: "current", key }),
-        refresh: () => send({ type: "refresh" }),
-        /** 칸 폭이 바뀐 뒤(글꼴을 다 받은 뒤 등) 잠근 열 폭을 풀고 다시 잰다 */
-        relock: () => send({ type: "relock" }),
-        announce: (text) => send({ type: "announce", text })
-      }),
+      /** @param {(e: MachineEvent) => void} send @param {() => State} get */
+      api: (send, get) => (
+        /** @satisfies {DatatableApi} */
+        {
+          /** 행 자료를 통째로 바꾼다(불러오는 중을 푼다). 서버 모드는 opts.total·page, 알림을 끄려면 announce: false. opts.id(요청 사건의 detail.id)를 주면 마지막 요청의 응답만 받는다 */
+          setRows: (rows, opts) => send({ type: "rows", rows, opts }),
+          /** 이 응답 id(요청 사건의 detail.id)가 마지막 요청의 것인가. setRows 가 받을지 미리 본다(그리기·앱이 옛 응답의 행을 들이지 않게) */
+          isLatest: (id) => latest(
+            /** @type {State} */
+            get(),
+            id
+          ),
+          /** 그리기가 처음 붙을 때 자료와 이어받을 상태를 넘긴다 */
+          sync: (data) => send({ type: "sync", data }),
+          /** 숨긴 열(검색에서 뺀다) */
+          setHidden: (cols) => send({ type: "hidden", cols }),
+          setLoading: (on) => send({ type: "loading", on: !!on }),
+          getSelection: () => (
+            /** @type {State} */
+            get().selected.slice()
+          ),
+          clearSelection: () => send({ type: "clear-selection", user: false }),
+          /** 상세가 열린 행을 표시한다(aria-current). 지우려면 null */
+          setCurrent: (key) => send({ type: "current", key }),
+          refresh: () => send({ type: "refresh" }),
+          /** 칸 폭이 바뀐 뒤(글꼴을 다 받은 뒤 등) 잠근 열 폭을 풀고 다시 잰다 */
+          relock: () => send({ type: "relock" }),
+          announce: (text) => send({ type: "announce", text })
+        }
+      ),
       onConnect: (send) => {
         send({ type: "connect" });
         return () => {
@@ -14305,7 +14470,7 @@ window.Cherrie = Cherrie;
   var DATE_OPTIONS = {
     min: { attr: "data-min" },
     max: { attr: "data-max" },
-    format: { attr: "data-format" },
+    format: { attr: "data-format", propType: '"iso" | "long"' },
     weekStart: { attr: "data-week-start" },
     weekends: { attr: "data-disable-weekends", present: true },
     today: { ancestor: "[data-today]", attr: "data-today" },
@@ -14429,7 +14594,10 @@ window.Cherrie = Cherrie;
     function emitChange(fx, v) {
       fx.push({ type: "emit", target: ref("hidden"), name: "change", native: true });
       const detail = { value: v, date: v ? parseISO(v) : null };
-      fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<DateInputEvents, "change">} */
+        { type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail }
+      );
     }
     function withError(prev, next, fx) {
       if (next.error === prev.error && prev.errorMade === next.errorMade) return next;
@@ -14694,19 +14862,23 @@ window.Cherrie = Cherrie;
       transition,
       props,
       children,
-      api: (send, get) => ({
-        getValue: () => get().value,
-        setValue: (iso) => send({ type: "set-value", value: iso }),
-        setOptions: (patch) => send({ type: "set-options", patch }),
-        open: () => send({ type: "open" }),
-        close: () => send({ type: "close" }),
-        setDisabled: (on) => send({ type: "set-state", patch: { disabled: !!on } }),
-        setReadOnly: (on) => send({ type: "set-state", patch: { readOnly: !!on } }),
-        validate: () => {
-          send({ type: "commit" });
-          return !get().error;
+      /** @param {Send} send @param {() => DateState} get */
+      api: (send, get) => (
+        /** @satisfies {DateInputApi} */
+        {
+          getValue: () => get().value,
+          setValue: (iso) => send({ type: "set-value", value: iso }),
+          setOptions: (patch) => send({ type: "set-options", patch }),
+          open: () => send({ type: "open" }),
+          close: () => send({ type: "close" }),
+          setDisabled: (on) => send({ type: "set-state", patch: { disabled: !!on } }),
+          setReadOnly: (on) => send({ type: "set-state", patch: { readOnly: !!on } }),
+          validate: () => {
+            send({ type: "commit" });
+            return !get().error;
+          }
         }
-      })
+      )
     });
   }
 
@@ -14954,7 +15126,10 @@ window.Cherrie = Cherrie;
     function emitChange(fx, s) {
       fx.push({ type: "emit", target: ref("hiddenStart"), name: "change", native: true });
       const detail = { start: s.start, end: s.end };
-      fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<DateRangeInputEvents, "change">} */
+        { type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail }
+      );
     }
     function withError(prev, next, fx) {
       if (next.error === prev.error && prev.errorMade === next.errorMade) return next;
@@ -15328,19 +15503,23 @@ window.Cherrie = Cherrie;
       transition,
       props,
       children,
-      api: (send, get) => ({
-        getValue: () => ({ start: get().start, end: get().end }),
-        setValue: (a, b) => send({ type: "set-range", value: `${a || ""}/${b || ""}` }),
-        setOptions: (patch) => send({ type: "set-options", patch }),
-        open: () => send({ type: "open" }),
-        close: () => send({ type: "close" }),
-        setDisabled: (on) => send({ type: "set-state", patch: { disabled: !!on } }),
-        setReadOnly: (on) => send({ type: "set-state", patch: { readOnly: !!on } }),
-        validate: () => {
-          send({ type: "commit" });
-          return !get().error;
+      /** @param {Send} send @param {() => RangeState} get */
+      api: (send, get) => (
+        /** @satisfies {DateRangeInputApi} */
+        {
+          getValue: () => ({ start: get().start, end: get().end }),
+          setValue: (a, b) => send({ type: "set-range", value: `${a || ""}/${b || ""}` }),
+          setOptions: (patch) => send({ type: "set-options", patch }),
+          open: () => send({ type: "open" }),
+          close: () => send({ type: "close" }),
+          setDisabled: (on) => send({ type: "set-state", patch: { disabled: !!on } }),
+          setReadOnly: (on) => send({ type: "set-state", patch: { readOnly: !!on } }),
+          validate: () => {
+            send({ type: "commit" });
+            return !get().error;
+          }
         }
-      })
+      )
     });
   }
 
@@ -15493,7 +15672,10 @@ window.Cherrie = Cherrie;
     }
     function emitChange(fx, value) {
       fx.push({ type: "emit", target: ref("hidden"), name: "change", native: true });
-      fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value } });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<DatetimeInputEvents, "change">} */
+        { type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value } }
+      );
     }
     function withError(prev, next, fx) {
       if (next.error === prev.error && prev.errorMade === next.errorMade) return next;
@@ -15639,18 +15821,22 @@ window.Cherrie = Cherrie;
       transition,
       props,
       children,
-      api: (send, get) => ({
-        getValue: () => get().value,
-        setValue: (iso) => send({ type: "set-value", value: iso }),
-        setOptions: (patch) => send({ type: "set-options", patch }),
-        setDisabled: (on) => send({ type: "set-state", patch: { disabled: !!on } }),
-        setReadOnly: (on) => send({ type: "set-state", patch: { readOnly: !!on } }),
-        // 안쪽 칸의 확정은 안쪽 부품이 한다. 여기서는 합친 값의 범위와 필수(한쪽만 찬 칸)를 본다
-        validate: () => {
-          send({ type: "focusout", inside: false });
-          return !get().error && (!get().required || !!get().value);
+      /** @param {(e: MachineEvent) => void} send @param {() => DtState} get */
+      api: (send, get) => (
+        /** @satisfies {DatetimeInputApi} */
+        {
+          getValue: () => get().value,
+          setValue: (iso) => send({ type: "set-value", value: iso }),
+          setOptions: (patch) => send({ type: "set-options", patch }),
+          setDisabled: (on) => send({ type: "set-state", patch: { disabled: !!on } }),
+          setReadOnly: (on) => send({ type: "set-state", patch: { readOnly: !!on } }),
+          // 안쪽 칸의 확정은 안쪽 부품이 한다. 여기서는 합친 값의 범위와 필수(한쪽만 찬 칸)를 본다
+          validate: () => {
+            send({ type: "focusout", inside: false });
+            return !get().error && (!get().required || !!get().value);
+          }
         }
-      })
+      )
     });
   }
 
@@ -15811,11 +15997,17 @@ window.Cherrie = Cherrie;
           });
           const next = { controls, marks: remark(controls, s.marks, flags) };
           if (!invalid.length) {
-            fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:valid` });
+            fx.push(
+              /** @satisfies {import("./contract").Emit<FieldValidateEvents, "valid">} */
+              { type: "emit", target: ref("root"), name: `cherrie-${init.name}:valid` }
+            );
             return next;
           }
           fx.push({ type: "focus", target: ref("control", invalid[0].key) });
-          fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:invalid`, detail: { fields: invalid.map((c) => ref("control", c.key)) } });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<FieldValidateEvents, "invalid">} */
+            { type: "emit", target: ref("root"), name: `cherrie-${init.name}:invalid`, detail: { fields: invalid.map((c) => ref("control", c.key)) } }
+          );
           invalid.forEach((c) => fx.push({ type: "replay", target: ref("control", c.key), attr: "data-shake", closest: "[data-cherrie-part=wrap]" }));
           return next;
         }
@@ -15906,10 +16098,14 @@ window.Cherrie = Cherrie;
       transition,
       props,
       children: (s, part, send, key) => part === "error" && key !== void 0 ? errorChildren(boxText(s, key)) : void 0,
-      api: (send, get) => ({
-        /** 지금 틀렸다고 표시한 칸의 열쇠 */
-        invalid: () => Object.entries(get().marks).filter(([, m]) => m.on).map(([k]) => k)
-      })
+      /** @param {(e: MachineEvent) => void} send @param {() => FieldState} get */
+      api: (send, get) => (
+        /** @satisfies {FieldValidateApi} */
+        {
+          /** 지금 틀렸다고 표시한 칸의 열쇠 */
+          invalid: () => Object.entries(get().marks).filter(([, m]) => m.on).map(([k]) => k)
+        }
+      )
     });
   }
 
@@ -16223,13 +16419,17 @@ window.Cherrie = Cherrie;
       transition,
       props,
       children,
-      api: (send, get) => ({
-        open: () => send({ type: "open" }),
-        close: () => send({ type: "close" }),
-        reset: () => send({ type: "reset" }),
-        count: () => count(get()),
-        isOpen: () => get().parked
-      })
+      /** @param {Send} send @param {() => FilterBarState} get */
+      api: (send, get) => (
+        /** @satisfies {FilterBarApi} */
+        {
+          open: () => send({ type: "open" }),
+          close: () => send({ type: "close" }),
+          reset: () => send({ type: "reset" }),
+          count: () => count(get()),
+          isOpen: () => get().parked
+        }
+      )
     });
   }
 
@@ -16355,13 +16555,17 @@ window.Cherrie = Cherrie;
       transition,
       props,
       children,
-      api: (send) => ({
-        /** 요약을 채우고 보인다. errors: [{ id, message }] */
-        showSummary: (errors) => send({ type: "show", errors }),
-        hideSummary: () => send({ type: "hide" }),
-        /** 칸으로 가서 초점을 둔다 */
-        focusField: (id) => send({ type: "go", id })
-      })
+      /** @param {(e: import("./contract").MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {FormLayoutApi} */
+        {
+          /** 요약을 채우고 보인다. errors: [{ id, message }] */
+          showSummary: (errors) => send({ type: "show", errors }),
+          hideSummary: () => send({ type: "hide" }),
+          /** 칸으로 가서 초점을 둔다 */
+          focusField: (id) => send({ type: "go", id })
+        }
+      )
     });
   }
 
@@ -16583,7 +16787,11 @@ window.Cherrie = Cherrie;
         return () => {
         };
       },
-      api: (send) => ({ refresh: () => send({ type: "watch" }) })
+      /** @param {(e: import("./contract").MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {FrameApi} */
+        { refresh: () => send({ type: "watch" }) }
+      )
     });
   }
   function focusRegion(key) {
@@ -16683,7 +16891,10 @@ window.Cherrie = Cherrie;
       fx.push({ type: "show-popover", target: card });
       fx.push(placeEffect("card", "trigger"));
       fx.push({ type: "listen-key", id: "esc", target: ref("root"), keys: ["Escape"], capture: true, prevent: true, then: { type: "escape" } });
-      fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:open` });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<HoverCardEvents, "open">} */
+        { type: "emit", target: ref("root"), name: `cherrie-${init.name}:open` }
+      );
       return { ...s, open: true, touched: true };
     }
     function hide(s, fx) {
@@ -16774,10 +16985,14 @@ window.Cherrie = Cherrie;
       transition,
       props,
       controls: hoverCard.controls,
-      api: (send) => ({
-        open: () => send({ type: "show" }),
-        close: () => send({ type: "hide" })
-      })
+      /** @param {(e: MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {HoverCardApi} */
+        {
+          open: () => send({ type: "show" }),
+          close: () => send({ type: "hide" })
+        }
+      )
     });
   }
 
@@ -16864,19 +17079,22 @@ window.Cherrie = Cherrie;
         case "ok": {
           if (s.status !== "confirm") return s;
           const req = s.req + 1;
-          fx.push({
-            type: "emit",
-            target: ref("root"),
-            name: `cherrie-${init.name}:confirm`,
-            cancelable: true,
-            detail: {
-              done: () => m.send({ type: "done", req }),
-              /** @param {string} [msg] */
-              fail: (msg) => m.send({ type: "fail", req, message: msg || FAIL_TEXT })
-            },
-            // 아무도 막지 않았다: data-async 가 없으면 바로 끝낸다
-            then: { type: "unhandled", req }
-          });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<InlineConfirmEvents, "confirm">} */
+            {
+              type: "emit",
+              target: ref("root"),
+              name: `cherrie-${init.name}:confirm`,
+              cancelable: true,
+              detail: {
+                done: () => m.send({ type: "done", req }),
+                /** @param {string} [msg] */
+                fail: (msg) => m.send({ type: "fail", req, message: msg || FAIL_TEXT })
+              },
+              // 아무도 막지 않았다: data-async 가 없으면 바로 끝낸다
+              then: { type: "unhandled", req }
+            }
+          );
           return { ...s, status: "busy", req, everBusy: true };
         }
         case "unhandled":
@@ -16932,10 +17150,14 @@ window.Cherrie = Cherrie;
       transition,
       props,
       children,
-      api: (send) => ({
-        open: () => send({ type: "start" }),
-        close: () => send({ type: "cancel" })
-      })
+      /** @param {(e: MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {InlineConfirmApi} */
+        {
+          open: () => send({ type: "start" }),
+          close: () => send({ type: "cancel" })
+        }
+      )
     });
     return m;
   }
@@ -17024,7 +17246,10 @@ window.Cherrie = Cherrie;
       const it = s.items.find((x) => x.key === key);
       if (!it || it.hidden || it.disabled) return s;
       const items = s.items.map((x) => x.hidden || x.disabled ? x : { ...x, selected: x.key === key });
-      fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:select`, detail: { value: it.value, option: ref("option", key) } });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<ListEvents, "select">} */
+        { type: "emit", target: ref("root"), name: `cherrie-${init.name}:select`, detail: { value: it.value, option: ref("option", key) } }
+      );
       return { ...s, items };
     }
     function transition(s, e, fx) {
@@ -17127,10 +17352,14 @@ window.Cherrie = Cherrie;
       transition,
       controls: CONTROLS,
       props,
-      api: (send) => ({
-        /** data-value 가 value 인 항목을 고른다(누른 것과 같다: 초점도 옮긴다) */
-        select: (value) => send({ type: "select", value })
-      })
+      /** @param {Send} send */
+      api: (send) => (
+        /** @satisfies {ListApi} */
+        {
+          /** data-value 가 value 인 항목을 고른다(누른 것과 같다: 초점도 옮긴다) */
+          select: (value) => send({ type: "select", value })
+        }
+      )
     });
   }
 
@@ -17180,7 +17409,7 @@ window.Cherrie = Cherrie;
       status: { find: [{ part: true }], tag: "span" }
     },
     options: {
-      view: { attr: "data-view", default: "diagram" },
+      view: { attr: "data-view", default: "diagram", propType: '"diagram" | "source"' },
       zoom: { attr: "data-zoom", default: "1" }
     },
     create: (init) => createMermaid(init)
@@ -17207,12 +17436,18 @@ window.Cherrie = Cherrie;
         if (t) fx.push({ type: "focus", target: { $part: "tab", key: t.key } });
       }
       if (view === s.view) return s;
-      fx.push({ type: "emit", target: root, name: "cherrie-mermaid:view", detail: { view } });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<MermaidEvents, "view">} */
+        { type: "emit", target: root, name: "cherrie-mermaid:view", detail: { view } }
+      );
       return { ...s, view };
     }
     function zoomBy(s, d, fx) {
       const zoom = Math.min(MAX, Math.max(MIN, Math.round((s.zoom + d) * 100) / 100));
-      fx.push({ type: "emit", target: root, name: "cherrie-mermaid:zoom", detail: { zoom } });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<MermaidEvents, "zoom">} */
+        { type: "emit", target: root, name: "cherrie-mermaid:zoom", detail: { zoom } }
+      );
       return { ...s, zoom };
     }
     const restore = (fx) => fx.push({ type: "timer", id: "copied", ms: RESTORE_MS, then: { type: "restore" } });
@@ -17230,7 +17465,10 @@ window.Cherrie = Cherrie;
         case "zoom":
           return zoomBy(s, e.by, fx);
         case "fit":
-          fx.push({ type: "emit", target: root, name: "cherrie-mermaid:fit" });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<MermaidEvents, "fit">} */
+            { type: "emit", target: root, name: "cherrie-mermaid:fit" }
+          );
           return s;
         case "copy":
           fx.push({ type: "clipboard", from: { $part: "source" }, timeout: 1e3, then: { type: "copied" }, otherwise: { type: "copy-failed" } });
@@ -17449,11 +17687,14 @@ window.Cherrie = Cherrie;
       transition,
       props,
       children,
-      api: (send) => ({
-        /** 그 단추의 값을 복사한다(옛 Cherrie.metadataList.copy). 단추는 항목 열쇠로 준다 */
-        /** @param {unknown} key */
-        copy: (key) => send({ type: "copy", key })
-      })
+      /** @param {(e: import("./contract").MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {MetadataListApi} */
+        {
+          /** 그 단추의 값을 복사한다(옛 Cherrie.metadataList.copy). 단추는 항목 열쇠로 준다 */
+          copy: (key) => send({ type: "copy", key })
+        }
+      )
     });
   }
 
@@ -17676,12 +17917,15 @@ window.Cherrie = Cherrie;
       return { ...s, open: false, active: -1 };
     }
     function emitChange(s, fx) {
-      fx.push({
-        type: "emit",
-        target: ref("root"),
-        name: `cherrie-${init.name}:change`,
-        detail: { values: s.picked.map((x) => x.value), options: s.picked.slice() }
-      });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<MultiSelectEvents, "change">} */
+        {
+          type: "emit",
+          target: ref("root"),
+          name: `cherrie-${init.name}:change`,
+          detail: { values: s.picked.map((x) => x.value), options: s.picked.slice() }
+        }
+      );
     }
     function add(s, opt, fx) {
       if (isPicked(s, opt.value)) return remove(s, opt, fx);
@@ -17990,14 +18234,18 @@ window.Cherrie = Cherrie;
       transition,
       props,
       children,
-      api: (send, get) => ({
-        setOptions: (list) => send({ type: "set-options", list }),
-        setValue: (values) => send({ type: "set-value", value: values }),
-        getValue: () => get().picked.map((x) => x.value),
-        open: () => send({ type: "open" }),
-        close: () => send({ type: "close" }),
-        clear: () => send({ type: "clear" })
-      })
+      /** @param {Send} send @param {() => MultiState} get */
+      api: (send, get) => (
+        /** @satisfies {MultiSelectApi} */
+        {
+          setOptions: (list) => send({ type: "set-options", list }),
+          setValue: (values) => send({ type: "set-value", value: values }),
+          getValue: () => get().picked.map((x) => x.value),
+          open: () => send({ type: "open" }),
+          close: () => send({ type: "close" }),
+          clear: () => send({ type: "clear" })
+        }
+      )
     });
   }
 
@@ -18148,7 +18396,10 @@ window.Cherrie = Cherrie;
     };
     const inactive = (s) => s.disabled || s.readOnly;
     function emit(fx, value) {
-      fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value, valid: !outOfRange(value) } });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<NumberInputEvents, "change">} */
+        { type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value, valid: !outOfRange(value) } }
+      );
     }
     function withError(s, on, fx) {
       if (on === s.error) return s;
@@ -18358,12 +18609,16 @@ window.Cherrie = Cherrie;
         if (initial.error) send({ type: "sync-validity" });
         return () => send({ type: "hold-stop" });
       },
-      api: (send, get) => ({
-        getValue: () => get().value,
-        setValue: (v) => send({ type: "set-value", value: v }),
-        refresh: () => {
+      /** @param {(e: MachineEvent) => void} send @param {() => NumberState} get */
+      api: (send, get) => (
+        /** @satisfies {NumberInputApi} */
+        {
+          getValue: () => get().value,
+          setValue: (v) => send({ type: "set-value", value: v }),
+          refresh: () => {
+          }
         }
-      })
+      )
     });
   }
 
@@ -18473,8 +18728,14 @@ window.Cherrie = Cherrie;
     const focusCell = (fx, i) => fx.push({ type: "focus", target: ref("cells", cellId(i)) });
     function update(s, fx, fromUser) {
       const v = value(s);
-      fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value: v } });
-      if (fromUser && v.length === s.length) fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:complete`, detail: { value: v } });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<OtpInputEvents, "change">} */
+        { type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value: v } }
+      );
+      if (fromUser && v.length === s.length) fx.push(
+        /** @satisfies {import("./contract").Emit<OtpInputEvents, "complete">} */
+        { type: "emit", target: ref("root"), name: `cherrie-${init.name}:complete`, detail: { value: v } }
+      );
       return s;
     }
     const clearError = (s) => s.error ? { ...s, error: "" } : s;
@@ -18570,13 +18831,19 @@ window.Cherrie = Cherrie;
           )) });
           return s;
         case "resend":
-          fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:resend` });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<OtpInputEvents, "resend">} */
+            { type: "emit", target: ref("root"), name: `cherrie-${init.name}:resend` }
+          );
           return s;
         case "tick": {
           if (s.left === null || s.left <= 0) return s;
           const left = s.left - 1;
           if (left > 0) fx.push({ type: "timer", id: "tick", ms: 1e3, then: { type: "tick" } });
-          else fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:expire` });
+          else fx.push(
+            /** @satisfies {import("./contract").Emit<OtpInputEvents, "expire">} */
+            { type: "emit", target: ref("root"), name: `cherrie-${init.name}:expire` }
+          );
           return { ...s, left };
         }
         case "start-timer":
@@ -18694,18 +18961,22 @@ window.Cherrie = Cherrie;
       props,
       children,
       mount: true,
-      api: (send, get) => ({
-        getValue: () => value(get()),
-        setError: (msg) => send({ type: "set-error", message: msg }),
-        clearError: () => send({ type: "clear-error" }),
-        reset: () => send({ type: "reset" }),
-        focus: () => send({ type: "focus" }),
-        startTimer: (sec) => send({ type: "start-timer", sec }),
-        // 꺼짐·읽기 전용(data-disabled·data-readonly)은 바뀌면 연결 층이 다시 읽는다. 옛 API 를 남겨 둔다
-        refresh: () => {
-        },
-        setValue: (v) => send({ type: "set-value", value: v })
-      })
+      /** @param {(e: MachineEvent) => void} send @param {() => OtpState} get */
+      api: (send, get) => (
+        /** @satisfies {OtpInputApi} */
+        {
+          getValue: () => value(get()),
+          setError: (msg) => send({ type: "set-error", message: msg }),
+          clearError: () => send({ type: "clear-error" }),
+          reset: () => send({ type: "reset" }),
+          focus: () => send({ type: "focus" }),
+          startTimer: (sec) => send({ type: "start-timer", sec }),
+          // 꺼짐·읽기 전용(data-disabled·data-readonly)은 바뀌면 연결 층이 다시 읽는다. 옛 API 를 남겨 둔다
+          refresh: () => {
+          },
+          setValue: (v) => send({ type: "set-value", value: v })
+        }
+      )
     });
   }
 
@@ -18970,12 +19241,16 @@ window.Cherrie = Cherrie;
       children,
       controls: CONTROLS,
       facts: ["toggle"],
-      api: (send, get) => ({
-        refresh: () => send({ type: "ol-measure" }),
-        open: () => send({ type: "open" }),
-        close: () => send({ type: "close" }),
-        count: () => get().count
-      }),
+      /** @param {Send} send @param {() => OverflowState} get */
+      api: (send, get) => (
+        /** @satisfies {OverflowListApi} */
+        {
+          refresh: () => send({ type: "ol-measure" }),
+          open: () => send({ type: "open" }),
+          close: () => send({ type: "close" }),
+          count: () => get().count
+        }
+      ),
       onConnect: (send) => {
         send({ type: "ol-start" });
         return () => {
@@ -19077,7 +19352,10 @@ window.Cherrie = Cherrie;
       const target = focusTarget(next, next.focusKey);
       if (target) fx.push({ type: "focus", target: ref("root", idOf(target)), onlyIfFocusIn: [ref("root")], orBody: pressed });
       if (page !== s.page && !silent) {
-        fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { page } });
+        fx.push(
+          /** @satisfies {import("./contract").Emit<PaginationEvents, "change">} */
+          { type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { page } }
+        );
       }
       return next;
     }
@@ -19208,14 +19486,18 @@ window.Cherrie = Cherrie;
         return [prev, { tag: "ul", key: "list", attrs: { "data-cherrie-part": "list" }, children: items }, position, next];
       },
       controls: pagination.controls,
-      api: (send, get) => ({
-        /** set(3) · set(3, true)(조용히) · set({ total, page, count, size, silent }) */
-        set: (arg, silent) => {
-          const obj = typeof arg === "object" && arg;
-          send({ type: "set", patch: obj ? arg : { page: arg }, silent: obj ? !!arg.silent : !!silent });
-        },
-        get: () => get().page
-      })
+      /** @param {(e: import("./contract").MachineEvent) => void} send @param {() => PageState} get */
+      api: (send, get) => (
+        /** @satisfies {PaginationApi} */
+        {
+          /** set(3) · set(3, true)(조용히) · set({ total, page, count, size, silent }) */
+          set: (arg, silent) => {
+            const obj = typeof arg === "object" && arg;
+            send({ type: "set", patch: obj ? arg : { page: arg }, silent: obj ? !!arg.silent : !!silent });
+          },
+          get: () => get().page
+        }
+      )
     });
   }
 
@@ -19363,10 +19645,14 @@ window.Cherrie = Cherrie;
       controls: popover.controls,
       // 열림은 브라우저 popover 가 원천이다(popovertarget, 바깥 누르기, Esc)
       facts: ["toggle"],
-      api: (send) => ({
-        open: () => send({ type: "open" }),
-        close: () => send({ type: "close" })
-      })
+      /** @param {(e: import("./contract").MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {PopoverApi} */
+        {
+          open: () => send({ type: "open" }),
+          close: () => send({ type: "close" })
+        }
+      )
     });
   }
 
@@ -19419,15 +19705,18 @@ window.Cherrie = Cherrie;
     function transition(s, e, fx) {
       switch (e.type) {
         case "open":
-          fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:open`, detail: { key: keyOf(
-            s,
-            /** @type {string} */
-            e.key
-          ), row: ref(
-            "row",
-            /** @type {string} */
-            e.key
-          ) } });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<RowListEvents, "open">} */
+            { type: "emit", target: ref("root"), name: `cherrie-${init.name}:open`, detail: { key: keyOf(
+              s,
+              /** @type {string} */
+              e.key
+            ), row: ref(
+              "row",
+              /** @type {string} */
+              e.key
+            ) } }
+          );
           return s;
         case "$items":
           return e.part === "row" ? { ...s, rows: toRows(
@@ -19547,7 +19836,11 @@ window.Cherrie = Cherrie;
         return () => {
         };
       },
-      api: (send) => ({ refresh: () => send({ type: "resize" }) })
+      /** @param {(e: import("./contract").MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {ScrollAreaApi} */
+        { refresh: () => send({ type: "resize" }) }
+      )
     })
   };
 
@@ -19642,7 +19935,10 @@ window.Cherrie = Cherrie;
           const next = { ...s, radios };
           measure(next, fx, true);
           const r = radios.find((x) => x.checked);
-          fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value: r ? r.value : null } });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<SegmentedEvents, "change">} */
+            { type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value: r ? r.value : null } }
+          );
           return next;
         }
         case "set": {
@@ -19708,13 +20004,17 @@ window.Cherrie = Cherrie;
         return () => {
         };
       },
-      api: (send, get) => ({
-        value: () => {
-          const r = get().radios.find((x) => x.checked);
-          return r ? r.value : null;
-        },
-        set: (v) => send({ type: "set", value: v })
-      })
+      /** @param {(e: import("./contract").MachineEvent) => void} send @param {() => SegState} get */
+      api: (send, get) => (
+        /** @satisfies {SegmentedApi} */
+        {
+          value: () => {
+            const r = get().radios.find((x) => x.checked);
+            return r ? r.value : null;
+          },
+          set: (v) => send({ type: "set", value: v })
+        }
+      )
     });
   }
 
@@ -20202,11 +20502,15 @@ window.Cherrie = Cherrie;
         return () => {
         };
       },
-      api: (send) => ({
-        /** opts.focus === false 면 초점을 옮기지 않고, opts.sheet === false 면 휴대폰에서도 팝업으로 연다(미리보기의 열린 견본) */
-        open: (opts) => send({ type: "open", focus: !(opts && opts.focus === false), sheet: !(opts && opts.sheet === false) }),
-        close: () => send({ type: "close" })
-      })
+      /** @param {Send} send */
+      api: (send) => (
+        /** @satisfies {SelectApi} */
+        {
+          /** opts.focus === false 면 초점을 옮기지 않고, opts.sheet === false 면 휴대폰에서도 팝업으로 연다(미리보기의 열린 견본) */
+          open: (opts) => send({ type: "open", focus: !(opts && opts.focus === false), sheet: !(opts && opts.sheet === false) }),
+          close: () => send({ type: "close" })
+        }
+      )
     });
   }
 
@@ -20291,7 +20595,10 @@ window.Cherrie = Cherrie;
     const me = {};
     function select(s, key, fx) {
       if (!s.items.some((it) => it.key === key)) return s;
-      fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:select`, detail: { item: ref("item", key) } });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<SidebarEvents, "select">} */
+        { type: "emit", target: ref("root"), name: `cherrie-${init.name}:select`, detail: { item: ref("item", key) } }
+      );
       return { ...mark(s, key), picked: { index: s.items.findIndex((it) => it.key === key) } };
     }
     function mark(s, key) {
@@ -20390,12 +20697,16 @@ window.Cherrie = Cherrie;
           if (from3 !== me) send({ type: "synced", index });
         });
       },
-      api: (send) => ({
-        /** 하위 목록 여닫기: 목록 id, 정한 값(없으면 뒤집기) */
-        toggle: (id, open) => send({ type: "toggle", id, open }),
-        /** 순번(0부터)의 항목을 고른다 */
-        select: (index) => send({ type: "select", index })
-      })
+      /** @param {(e: import("./contract").MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {SidebarApi} */
+        {
+          /** 하위 목록 여닫기: 목록 id, 정한 값(없으면 뒤집기) */
+          toggle: (id, open) => send({ type: "toggle", id, open }),
+          /** 순번(0부터)의 항목을 고른다 */
+          select: (index) => send({ type: "select", index })
+        }
+      )
     });
   }
 
@@ -20532,11 +20843,15 @@ window.Cherrie = Cherrie;
       transition,
       props,
       children,
-      api: (send, get) => ({
-        getValue: () => get().value,
-        set: (v) => send({ type: "set-value", value: v }),
-        setValue: (v) => send({ type: "set-value", value: v })
-      })
+      /** @param {(e: import("./contract").MachineEvent) => void} send @param {() => SliderState} get */
+      api: (send, get) => (
+        /** @satisfies {SliderApi} */
+        {
+          getValue: () => get().value,
+          set: (v) => send({ type: "set-value", value: v }),
+          setValue: (v) => send({ type: "set-value", value: v })
+        }
+      )
     });
   }
 
@@ -20578,7 +20893,7 @@ window.Cherrie = Cherrie;
     options: {
       // 처음 글자. 코어가 칸으로 나눠 다시 쓴 뒤의 글자는 다시 읽지 않는다(처음 한 번만 쓴다)
       text: { text: true },
-      format: { ancestor: "[data-format]", attr: "data-format", default: "exact" },
+      format: { ancestor: "[data-format]", attr: "data-format", default: "exact", propType: '"exact" | "compact"' },
       decimals: { attr: "data-decimals" },
       locale: { ancestor: "[lang]", attr: "lang", default: "ko" }
     },
@@ -20645,10 +20960,11 @@ window.Cherrie = Cherrie;
       transition,
       props: () => bundle(),
       children: (s, part) => part === "root" ? digits(s) : void 0,
-      api: (send) => ({ set: (
-        /** @param {unknown} value */
-        (value) => send({ type: "set", value })
-      ) })
+      /** @param {(e: import("./contract").MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {StatApi} */
+        { set: (value) => send({ type: "set", value }) }
+      )
     });
   }
 
@@ -20734,7 +21050,10 @@ window.Cherrie = Cherrie;
           case "set": {
             const index = clamp(e.index, s.steps.length);
             const want = clamp(e.index, 0);
-            if (!e.silent) fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { index } });
+            if (!e.silent) fx.push(
+              /** @satisfies {import("./contract").Emit<StepperEvents, "change">} */
+              { type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { index } }
+            );
             return index === s.index && want === s.want ? s : { ...s, index, want };
           }
           case "$items":
@@ -20790,11 +21109,15 @@ window.Cherrie = Cherrie;
         return [` (${s.labels[kindAt(s, i)]})`];
       },
       controls: stepper.controls,
-      api: (send, get) => ({
-        /** 단계 옮기기: index 앞은 끝남, index 는 지금, 뒤는 예정. 단계 수를 주면 모두 끝난다 */
-        set: (index) => send({ type: "set", index }),
-        get: () => get().index
-      })
+      /** @param {(e: import("./contract").MachineEvent) => void} send @param {() => StepState} get */
+      api: (send, get) => (
+        /** @satisfies {StepperApi} */
+        {
+          /** 단계 옮기기: index 앞은 끝남, index 는 지금, 뒤는 예정. 단계 수를 주면 모두 끝난다 */
+          set: (index) => send({ type: "set", index }),
+          get: () => get().index
+        }
+      )
     });
   }
 
@@ -20941,7 +21264,10 @@ window.Cherrie = Cherrie;
       if (key === s.current) return s;
       const link = s.links.find((l) => l.key === key);
       if (key && !folded(s)) fx.push({ type: "scroll-into-view", target: ref("link", key), container: ref("root"), margin: 8 });
-      fx.push({ type: "emit", target: ref("root"), name: "cherrie-toc:change", detail: { link: key ? ref("link", key) : null, id: link ? link.id : null } });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<TableOfContentsEvents, "change">} */
+        { type: "emit", target: ref("root"), name: "cherrie-toc:change", detail: { link: key ? ref("link", key) : null, id: link ? link.id : null } }
+      );
       return { ...s, current: key };
     }
     function build(s, items, fx) {
@@ -21130,31 +21456,35 @@ window.Cherrie = Cherrie;
         return () => {
         };
       },
-      api: (send, get) => ({
-        /** 링크·절을 다시 재고 지금 절을 고른다 */
-        refresh: () => send({ type: "watch" }),
-        open: () => send({ type: "open" }),
-        close: () => send({ type: "close" }),
-        /**
-         * 목록을 items 로 다시 그린다. level 3 은 바로 앞 level 2 아래의 하위 목록
-         * @param {TocItem[]} items
-         */
-        build: (items) => send({ type: "build", items }),
-        /**
-         * root(요소 id, 없으면 문서) 안의 제목(기본 h2[id]·h3[id])으로 목록을 만든다. 이름은 data-toc-label, 없으면 제목 글자
-         * (제목 자신을 가리키는 고리 링크·aria-hidden 은 뺀다). 효과를 바로 실행하는 층(바닐라)에서는 만든 항목 수를 돌려준다
-         * @param {string} [root] @param {string} [selector]
-         * @returns {number}
-         */
-        fromHeadings: (root, selector) => {
-          send({ type: "from-headings", root, selector });
-          const st = (
-            /** @type {TocState} */
-            get()
-          );
-          return st.built ? st.built.length : 0;
+      /** @param {(e: MachineEvent) => void} send @param {() => TocState} get */
+      api: (send, get) => (
+        /** @satisfies {TableOfContentsApi} */
+        {
+          /** 링크·절을 다시 재고 지금 절을 고른다 */
+          refresh: () => send({ type: "watch" }),
+          open: () => send({ type: "open" }),
+          close: () => send({ type: "close" }),
+          /**
+           * 목록을 items 로 다시 그린다. level 3 은 바로 앞 level 2 아래의 하위 목록
+           * @param {ReadonlyArray<TocItem>} items
+           */
+          build: (items) => send({ type: "build", items }),
+          /**
+           * root(요소 id, 없으면 문서) 안의 제목(기본 h2[id]·h3[id])으로 목록을 만든다. 이름은 data-toc-label, 없으면 제목 글자
+           * (제목 자신을 가리키는 고리 링크·aria-hidden 은 뺀다). 효과를 바로 실행하는 층(바닐라)에서는 만든 항목 수를 돌려준다
+           * @param {string} [root] @param {string} [selector]
+           * @returns {number}
+           */
+          fromHeadings: (root, selector) => {
+            send({ type: "from-headings", root, selector });
+            const st = (
+              /** @type {TocState} */
+              get()
+            );
+            return st.built ? st.built.length : 0;
+          }
         }
-      })
+      )
     });
   }
 
@@ -21209,7 +21539,7 @@ window.Cherrie = Cherrie;
     },
     options: {
       // 분할 단추: 표시줄이 탭 끝에서 끝까지다. 클래스(cherrie-tabs--segmented)는 읽지 않는다
-      variant: { attr: "data-variant", default: "line" }
+      variant: { attr: "data-variant", default: "line", propType: '"line" | "segmented"' }
     },
     controls: {
       value: {
@@ -21273,7 +21603,10 @@ window.Cherrie = Cherrie;
       const next = { ...s, selected: key, tabs: s.tabs.map((x) => x.selected === (x.key === key) ? x : { ...x, selected: x.key === key }) };
       measureBar(next, fx, true);
       if (focus) fx.push({ type: "focus", target: ref("tab", key) });
-      if (!silent) fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { tab: ref("tab", key) } });
+      if (!silent) fx.push(
+        /** @satisfies {import("./contract").Emit<TabsEvents, "change">} */
+        { type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { tab: ref("tab", key) } }
+      );
       return next;
     }
     function transition(s, e, fx) {
@@ -21435,10 +21768,14 @@ window.Cherrie = Cherrie;
         return () => {
         };
       },
-      api: (send) => ({
-        /** 탭 고르기: id(글자) 또는 순번(수) */
-        select: (v) => send(typeof v === "number" ? { type: "select-index", index: v } : { type: "select-id", id: v })
-      })
+      /** @param {(e: MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {TabsApi} */
+        {
+          /** 탭 고르기: id(글자) 또는 순번(수) */
+          select: (v) => send(typeof v === "number" ? { type: "select-index", index: v } : { type: "select-id", id: v })
+        }
+      )
     });
   }
 
@@ -21585,7 +21922,7 @@ window.Cherrie = Cherrie;
       disabled: { part: "input", prop: "disabled" },
       readOnly: { part: "input", prop: "readOnly" },
       max: { attr: "data-max", number: true, default: 0 },
-      validate: { attr: "data-validate" },
+      validate: { attr: "data-validate", propType: '"email"' },
       pattern: { attr: "data-pattern" },
       invalidText: { attr: "data-invalid-text" },
       initial: { attr: "data-initial" },
@@ -21658,12 +21995,15 @@ window.Cherrie = Cherrie;
       return "";
     }
     function changed(s, fx) {
-      fx.push({
-        type: "emit",
-        target: ref("root"),
-        name: `cherrie-${init.name}:change`,
-        detail: { values: s.values, invalid: s.tags.filter((t) => t.error).map((t) => t.text) }
-      });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<TagInputEvents, "change">} */
+        {
+          type: "emit",
+          target: ref("root"),
+          name: `cherrie-${init.name}:change`,
+          detail: { values: s.values, invalid: s.tags.filter((t) => t.error).map((t) => t.text) }
+        }
+      );
       return s;
     }
     function addMany(s, parts, fromList, fx) {
@@ -22040,19 +22380,23 @@ window.Cherrie = Cherrie;
       props,
       children,
       mount: true,
-      api: (send, get) => ({
-        getValue: () => get().values.slice(),
-        setValue: (arr) => send({ type: "set-value", value: arr || [], reset: true }),
-        // 더한 개수를 돌려준다(옛 API). 바깥이 값을 쥐면 요청만 하므로 0
-        add: (arr) => {
-          const n = get().tags.length;
-          send({ type: "add", list: Array.isArray(arr) ? arr : [arr] });
-          return get().tags.length - n;
-        },
-        clear: () => send({ type: "clear" }),
-        setValidator: (fn) => send({ type: "set-validator", fn }),
-        setSuggestions: (list) => send({ type: "set-suggestions", list })
-      })
+      /** @param {(e: MachineEvent) => void} send @param {() => TagState} get */
+      api: (send, get) => (
+        /** @satisfies {TagInputApi} */
+        {
+          getValue: () => get().values.slice(),
+          setValue: (arr) => send({ type: "set-value", value: arr || [], reset: true }),
+          // 더한 개수를 돌려준다(옛 API). 바깥이 값을 쥐면 요청만 하므로 0
+          add: (arr) => {
+            const n = get().tags.length;
+            send({ type: "add", list: Array.isArray(arr) ? arr : [arr] });
+            return get().tags.length - n;
+          },
+          clear: () => send({ type: "clear" }),
+          setValidator: (fn) => send({ type: "set-validator", fn }),
+          setSuggestions: (list) => send({ type: "set-suggestions", list })
+        }
+      )
     });
   }
 
@@ -22237,7 +22581,10 @@ window.Cherrie = Cherrie;
     const inactive = (s) => s.disabled || s.readOnly;
     function emitChange(fx, value2) {
       fx.push({ type: "emit", target: ref("hidden"), name: "change", native: true });
-      fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value: value2 } });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<TimeInputEvents, "change">} */
+        { type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value: value2 } }
+      );
     }
     function withError(prev, next, fx) {
       if (next.error === prev.error && prev.errorMade === next.errorMade) return next;
@@ -22475,17 +22822,21 @@ window.Cherrie = Cherrie;
       transition,
       props,
       children,
-      api: (send, get) => ({
-        getValue: () => get().value,
-        setValue: (hhmm) => send({ type: "set-value", value: hhmm }),
-        setOptions: (patch) => send({ type: "set-options", patch }),
-        open: () => send({ type: "open" }),
-        close: () => send({ type: "close" }),
-        validate: () => {
-          send({ type: "commit" });
-          return !get().error;
+      /** @param {(e: MachineEvent) => void} send @param {() => TimeState} get */
+      api: (send, get) => (
+        /** @satisfies {TimeInputApi} */
+        {
+          getValue: () => get().value,
+          setValue: (hhmm) => send({ type: "set-value", value: hhmm }),
+          setOptions: (patch) => send({ type: "set-options", patch }),
+          open: () => send({ type: "open" }),
+          close: () => send({ type: "close" }),
+          validate: () => {
+            send({ type: "commit" });
+            return !get().error;
+          }
         }
-      })
+      )
     });
   }
 
@@ -22533,7 +22884,7 @@ window.Cherrie = Cherrie;
       live: { generate: { tag: "span", near: "root", where: "append" } }
     },
     options: {
-      mode: { attr: "data-mode", default: "countdown" },
+      mode: { attr: "data-mode", default: "countdown", propType: '"countdown" | "stopwatch"' },
       duration: { attr: "data-duration", number: true, default: 0 },
       warnAt: { attr: "data-warn-at", number: true, default: 60 },
       autostart: { attr: "data-timer-autostart", present: true },
@@ -22585,12 +22936,15 @@ window.Cherrie = Cherrie;
       const next = start(s, fx, at);
       return next.state === "running" ? { ...next, autoDone: true } : next;
     }
-    const emit = (s, name, fx) => fx.push({
-      type: "emit",
-      target: ref("root"),
-      name: `cherrie-${init.name}:${name}`,
-      detail: { state: s.state, elapsed: elapsed(s), remaining: remaining(s) }
-    });
+    const emit = (s, name, fx) => fx.push(
+      /** @satisfies {import("./contract").Emit<TimerEvents, TimerEventName>} */
+      {
+        type: "emit",
+        target: ref("root"),
+        name: `cherrie-${init.name}:${name}`,
+        detail: { state: s.state, elapsed: elapsed(s), remaining: remaining(s) }
+      }
+    );
     function start(s, fx, at) {
       if (s.state === "running") return s;
       let cur = s;
@@ -22736,16 +23090,20 @@ window.Cherrie = Cherrie;
         return () => {
         };
       },
-      api: (send, get) => ({
-        start: () => send({ type: "start" }),
-        pause: () => send({ type: "pause" }),
-        reset: () => send({ type: "reset" }),
-        toggle: () => send({ type: "toggle" }),
-        state: () => {
-          const s = { ...get(), now: clockSource.now() };
-          return { state: s.state, elapsed: elapsed(s), remaining: remaining(s) };
+      /** @param {(e: import("./contract").MachineEvent) => void} send @param {() => TimerState} get */
+      api: (send, get) => (
+        /** @satisfies {TimerApi} */
+        {
+          start: () => send({ type: "start" }),
+          pause: () => send({ type: "pause" }),
+          reset: () => send({ type: "reset" }),
+          toggle: () => send({ type: "toggle" }),
+          state: () => {
+            const s = { ...get(), now: clockSource.now() };
+            return { state: s.state, elapsed: elapsed(s), remaining: remaining(s) };
+          }
         }
-      })
+      )
     });
   }
 
@@ -22861,7 +23219,11 @@ window.Cherrie = Cherrie;
         return () => {
         };
       },
-      api: (send) => ({ refresh: () => send({ type: "refresh" }) })
+      /** @param {(e: import("./contract").MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {TimestampApi} */
+        { refresh: () => send({ type: "refresh" }) }
+      )
     });
   }
 
@@ -23097,17 +23459,21 @@ window.Cherrie = Cherrie;
       transition,
       props,
       children: (s, part, send) => part === "status" || part === "alert" ? s.items.filter((t) => listOf(t) === part).map((t) => view(t, send)) : void 0,
-      api: (send) => ({
-        /** 띄우고 { id, close } 를 돌려준다(옛 스크립트는 { el, close }) */
-        /** @param {ToastOptions} [opts] */
-        show: (opts) => {
-          send({ type: "show", opts, now: Date.now() });
-          const id = `${base}-${/** @type {ToastState} */
-          m.getState().seq}`;
-          return { id, close: () => send({ type: "close-toast", id }) };
-        },
-        dismiss: (id) => send({ type: "dismiss", id })
-      })
+      /** @param {(e: MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {ToastApi} */
+        {
+          /** 띄우고 { id, close } 를 돌려준다(옛 스크립트는 { el, close }) */
+          /** @param {ToastOptions} [opts] */
+          show: (opts) => {
+            send({ type: "show", opts, now: Date.now() });
+            const id = `${base}-${/** @type {ToastState} */
+            m.getState().seq}`;
+            return { id, close: () => send({ type: "close-toast", id }) };
+          },
+          dismiss: (id) => send({ type: "dismiss", id })
+        }
+      )
     });
     return m;
   }
@@ -23170,7 +23536,10 @@ window.Cherrie = Cherrie;
         case "click": {
           if (s.managed || s.disabled) return s;
           const pressed = !s.pressed;
-          fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { pressed } });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<ToggleButtonEvents, "change">} */
+            { type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { pressed } }
+          );
           return { ...s, pressed };
         }
         case "set":
@@ -23205,11 +23574,15 @@ window.Cherrie = Cherrie;
       transition,
       props,
       controls: toggleButton.controls,
-      api: (send, get) => ({
-        set: (on) => send({ type: "set", pressed: !!on }),
-        toggle: () => send({ type: "toggle" }),
-        isOn: () => get().pressed
-      })
+      /** @param {(e: import("./contract").MachineEvent) => void} send @param {() => ToggleState} get */
+      api: (send, get) => (
+        /** @satisfies {ToggleButtonApi} */
+        {
+          set: (on) => send({ type: "set", pressed: !!on }),
+          toggle: () => send({ type: "toggle" }),
+          isOn: () => get().pressed
+        }
+      )
     });
   }
 
@@ -23261,8 +23634,8 @@ window.Cherrie = Cherrie;
       }
     },
     options: {
-      mode: { attr: "data-mode", default: "multiple" },
-      orientation: { attr: "aria-orientation", default: "horizontal" },
+      mode: { attr: "data-mode", default: "multiple", propType: '"single" | "multiple"' },
+      orientation: { attr: "aria-orientation", default: "horizontal", propType: '"horizontal" | "vertical"' },
       inToolbar: { ancestor: '[role="toolbar"]', attr: "role", present: true, default: false }
     },
     create: (init) => createToggleGroup(init)
@@ -23288,7 +23661,10 @@ window.Cherrie = Cherrie;
       return cur || (s.single ? list.find((c) => c.on) : null) || list[0] || null;
     }
     function emit(fx, s) {
-      fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value: valueOf(s) } });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<ToggleGroupEvents, "change">} */
+        { type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value: valueOf(s) } }
+      );
     }
     function pick(s, key, fx) {
       const cell = s.items.find((c) => c.key === key);
@@ -23390,13 +23766,14 @@ window.Cherrie = Cherrie;
       initial,
       transition,
       props,
-      api: (send, get) => ({
-        value: () => valueOf(get()),
-        set: (
-          /** @param {unknown} v */
-          (v) => send({ type: "set", value: v })
-        )
-      })
+      /** @param {Send} send @param {() => GroupState} get */
+      api: (send, get) => (
+        /** @satisfies {ToggleGroupApi} */
+        {
+          value: () => valueOf(get()),
+          set: (v) => send({ type: "set", value: v })
+        }
+      )
     });
   }
 
@@ -23468,7 +23845,7 @@ window.Cherrie = Cherrie;
     },
     options: {
       // 방향 옵션 이름은 orientation(변형 이름 규칙). 바닐라는 aria-orientation 에서 읽는다
-      orientation: { attr: "aria-orientation", default: "horizontal" }
+      orientation: { attr: "aria-orientation", default: "horizontal", propType: '"horizontal" | "vertical"' }
     },
     // 더보기 단추(data-cherrie="menu")는 Menu 부품이 맡는다. React·Vue 연결 층은 이 목록으로 그 단추에 Menu 를 붙인다
     nested: [menu],
@@ -23707,7 +24084,11 @@ window.Cherrie = Cherrie;
         return () => {
         };
       },
-      api: (send) => ({ update: () => send({ type: "resize" }) })
+      /** @param {Send} send */
+      api: (send) => (
+        /** @satisfies {ToolbarApi} */
+        { update: () => send({ type: "resize" }) }
+      )
     });
   }
 
@@ -23752,8 +24133,8 @@ window.Cherrie = Cherrie;
       trigger: { find: [{ native: FOCUSABLE }, { native: ":scope > :first-child" }], tag: "button" }
     },
     options: {
-      side: { part: "tip", attr: "data-side", default: "top" },
-      align: { part: "tip", attr: "data-align", default: "center" },
+      side: { part: "tip", attr: "data-side", default: "top", propType: '"top" | "bottom"' },
+      align: { part: "tip", attr: "data-align", default: "center", propType: '"center" | "start" | "end"' },
       describedby: { part: "trigger", attr: "aria-describedby", default: "" }
     },
     create: (init) => createTooltip(init)
@@ -23910,7 +24291,11 @@ window.Cherrie = Cherrie;
         return () => {
         };
       },
-      api: (send) => ({ refresh: () => send({ type: "watch" }) })
+      /** @param {(e: import("./contract").MachineEvent) => void} send */
+      api: (send) => (
+        /** @satisfies {TopNavApi} */
+        { refresh: () => send({ type: "watch" }) }
+      )
     })
   };
   function watch(s, fx) {
@@ -24095,12 +24480,15 @@ window.Cherrie = Cherrie;
     function emit(s, name, key, fx) {
       const it = s.items.find((x) => x.key === key);
       if (!it) return;
-      fx.push({
-        type: "emit",
-        target: ref("root"),
-        name: `cherrie-${init.name}:${name}`,
-        detail: { item: ref("item", key), value: it.value, checked: s.checking ? it.checked : null }
-      });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<TreeListEvents, TreeListEventName>} */
+        {
+          type: "emit",
+          target: ref("root"),
+          name: `cherrie-${init.name}:${name}`,
+          detail: { item: ref("item", key), value: it.value, checked: s.checking ? it.checked : null }
+        }
+      );
     }
     function expand(s, key, open, fx) {
       const i = s.items.findIndex((x) => x.key === key);
@@ -24286,12 +24674,16 @@ window.Cherrie = Cherrie;
       transition,
       controls: CONTROLS,
       props,
-      api: (send) => ({
-        /** data-value 가 value 인 항목을 펼치거나(open 이 false 면 접는다) */
-        expand: (value, open) => send({ type: "expand-value", value, open }),
-        /** data-value 가 value 인 항목을 고른다(체크 트리면 체크를 뒤집는다) */
-        select: (value) => send({ type: "select-value", value })
-      })
+      /** @param {Send} send */
+      api: (send) => (
+        /** @satisfies {TreeListApi} */
+        {
+          /** data-value 가 value 인 항목을 펼치거나(open 이 false 면 접는다) */
+          expand: (value, open) => send({ type: "expand-value", value, open }),
+          /** data-value 가 value 인 항목을 고른다(체크 트리면 체크를 뒤집는다) */
+          select: (value) => send({ type: "select-value", value })
+        }
+      )
     });
   }
 
@@ -24428,7 +24820,10 @@ window.Cherrie = Cherrie;
         }
       });
       const next = validity({ ...s, rows, seq }, fx);
-      fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:files`, detail: { files: accepted, rows: made, rejected } });
+      fx.push(
+        /** @satisfies {import("./contract").Emit<UploadEvents, "files">} */
+        { type: "emit", target: ref("root"), name: `cherrie-${init.name}:files`, detail: { files: accepted, rows: made, rejected } }
+      );
       return next;
     }
     const rowId = (row) => (typeof row === "string" ? row : row && /** @type {{ id?: string }} */
@@ -24469,7 +24864,10 @@ window.Cherrie = Cherrie;
           const r = s.rows.find((x) => x.id === e.id);
           if (!r) return s;
           const next = validity({ ...s, rows: s.rows.filter((x) => x.id !== r.id) }, fx);
-          fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:remove`, detail: { file: r.file } });
+          fx.push(
+            /** @satisfies {import("./contract").Emit<UploadEvents, "remove">} */
+            { type: "emit", target: ref("root"), name: `cherrie-${init.name}:remove`, detail: { file: r.file } }
+          );
           return next;
         }
         case "progress": {
@@ -24580,15 +24978,19 @@ window.Cherrie = Cherrie;
       children: (s, part, send) => part === "list" ? s.rows.map((r) => rowNode(r, send)) : void 0,
       // 붙을 때 필수 검사를 한 번 건다(옛 스크립트는 붙일 때 syncValidity)
       mount: true,
-      api: (send, get) => ({
-        /** 행의 진행률(0~1). row 는 행 요소(cherrie-upload:files 의 rows)나 그 id */
-        progress: (row, fraction) => send({ type: "progress", id: rowId(row), fraction }),
-        /** 행을 오류로 바꾼다 */
-        fail: (row, message) => send({ type: "fail", id: rowId(row), message }),
-        /** 행을 지운다(나가는 움직임 뒤 cherrie-upload:remove) */
-        remove: (row) => send({ type: "remove", id: rowId(row) }),
-        rows: () => get().rows.map((r) => ({ id: r.id, name: r.name, status: r.status, progress: r.progress, closing: r.closing }))
-      })
+      /** @param {Send} send @param {() => UploadState} get */
+      api: (send, get) => (
+        /** @satisfies {UploadApi} */
+        {
+          /** 행의 진행률(0~1). row 는 행 요소(cherrie-upload:files 의 rows)나 그 id */
+          progress: (row, fraction) => send({ type: "progress", id: rowId(row), fraction }),
+          /** 행을 오류로 바꾼다 */
+          fail: (row, message) => send({ type: "fail", id: rowId(row), message }),
+          /** 행을 지운다(나가는 움직임 뒤 cherrie-upload:remove) */
+          remove: (row) => send({ type: "remove", id: rowId(row) }),
+          rows: () => get().rows.map((r) => ({ id: r.id, name: r.name, status: r.status, progress: r.progress, closing: r.closing }))
+        }
+      )
     });
   }
 

@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Cluster 자신(div) */
 const ClusterRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { gap?: "2" | 2 | "4" | 4 | "8" | 8 | "12" | 12 | "16" | 16 | "24" | 24 | "32" | 32 | "tight" | "item" | "group" | "block" | "section", justify?: "start" | "center" | "end" | "between", align?: "top" | "bottom" | "baseline", nowrap?: boolean }} props
+ * @param {import("./shared.js").PartProps & { gap?: "2" | 2 | "4" | 4 | "8" | 8 | "12" | 12 | "16" | 16 | "24" | 24 | "32" | 32 | "tight" | "item" | "group" | "block" | "section" | undefined, justify?: "start" | "center" | "end" | "between" | undefined, align?: "top" | "bottom" | "baseline" | undefined, nowrap?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function ClusterRoot({ as, className, children, gap, justify, align, nowrap, ...props }, ref) {
   const tag = as || "div";

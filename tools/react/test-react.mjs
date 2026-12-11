@@ -548,6 +548,18 @@ try {
     check(sheetOut[0][0] && sheetOut[0][1] === 'end stretch', `<Dialog sheet>: 뿌리 data-sheet-form, 390px 에서 시트 꼴(${sheetOut[0]})`);
     check(!sheetOut[1][0] && sheetOut[1][1] !== 'end stretch', `<Dialog>: 표지·시트 꼴 없음(${sheetOut[1]})`);
 
+    // 알림으로 받은 배열을 앱이 고쳐도(push) 코어 상태는 그대로다: 연결 층이 사본을 넘긴다
+    for (const key of ['a', 'b']) { await page.click(`#dt-mut tbody tr[data-key="${key}"] input`); await tick(); }
+    const mut = await page.evaluate(() => window.T['dt-mut'].selection());
+    const mutLog = await logOf('dt-mut:selected');
+    check(JSON.stringify(mut) === '["a","b"]', `비제어 표: 받은 배열에 push 해도 고른 행은 a,b 다(${JSON.stringify(mut)})`);
+    check(mutLog.join('|') === 'dt-mut:selected:["a"]|dt-mut:selected:["a","b"]', `비제어 표: 알림에 앱이 넣은 값이 섞이지 않는다(${mutLog})`);
+    for (const key of ['a', 'b']) { await page.click(`#dt-mut-ctl tbody tr[data-key="${key}"] input`); await tick(); }
+    const ctl = await page.evaluate(() => ({ sel: window.T['dt-mut-ctl'].selection(), fixed: window.T['dt-mut-ctl'].fixed() }));
+    const ctlLog = await logOf('dt-mut-ctl:selected');
+    check(ctl.sel.length === 0 && ctl.fixed.length === 0, `제어 표(거부): 받은 배열에 push 해도 코어 상태와 부모 값이 그대로다(${JSON.stringify(ctl)})`);
+    check(ctlLog.length === 2 && ctlLog.every((l, i) => l === `dt-mut-ctl:selected:["${'ab'[i]}"]`), `제어 표(거부): 요청마다 깨끗한 배열이 온다(${ctlLog})`);
+
     // 여러 루트: 첫 루트의 서랍 A·B 는 쌓이고, 둘째 루트의 서랍 A 는 따로 첫 단이다
     await page.click('#r1-a-open'); await page.waitForTimeout(400);
     await page.click('#r1-b-open'); await page.waitForTimeout(400);

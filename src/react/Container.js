@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Container 자신(div) */
 const ContainerRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { measure?: "fluid" | "prose" }} props
+ * @param {import("./shared.js").PartProps & { measure?: "fluid" | "prose" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function ContainerRoot({ as, className, children, measure, ...props }, ref) {
   const tag = as || "div";

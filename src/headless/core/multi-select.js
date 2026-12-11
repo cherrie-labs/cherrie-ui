@@ -63,7 +63,25 @@ const CONTROLS = {
   }
 };
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{
+ *   setOptions: (list: ReadonlyArray<{ value: string, label: string, icon?: string, meta?: string, group?: string, disabled?: boolean, selected?: boolean }>) => void,
+ *   setValue: (values: string | readonly string[] | null) => void,
+ *   getValue: () => string[],
+ *   open: () => void,
+ *   close: () => void,
+ *   clear: () => void,
+ * }} MultiSelectApi
+ */
+/**
+ * 사건(cherrie-<이름>:<사건>)과 detail
+ * @typedef {{
+ *   change: { values: string[], options: Array<{ value: string, label: string, icon?: string, meta?: string, group?: string, disabled?: boolean, selected?: boolean }> },
+ * }} MultiSelectEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<MultiSelectApi, MultiSelectEvents>} */
 export const multiSelect = {
   name: "multi-select",
   parts: {
@@ -191,10 +209,10 @@ export function createMultiSelect(init) {
 
   /** @param {MultiState} s @param {Effect[]} fx */
   function emitChange(s, fx) {
-    fx.push({
+    fx.push(/** @satisfies {import("./contract").Emit<MultiSelectEvents, "change">} */ ({
       type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`,
       detail: { values: s.picked.map(x => x.value), options: s.picked.slice() }
-    });
+    }));
   }
 
   /** @param {MultiState} s @param {Option} opt @param {Effect[]} fx @returns {MultiState} */
@@ -488,9 +506,10 @@ export function createMultiSelect(init) {
     transition,
     props,
     children,
-    api: (send, get) => ({
-      setOptions: list => send({ type: "set-options", list }),
-      setValue: values => send({ type: "set-value", value: values }),
+    /** @param {Send} send @param {() => MultiState} get */
+    api: (send, get) => /** @satisfies {MultiSelectApi} */ ({
+      setOptions: (/** @type {ReadonlyArray<{ value: string; label: string; icon?: string; meta?: string; group?: string; disabled?: boolean; selected?: boolean; }>} */ list) => send({ type: "set-options", list }),
+      setValue: (/** @type {string | readonly string[] | null} */ values) => send({ type: "set-value", value: values }),
       getValue: () => get().picked.map(x => x.value),
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),

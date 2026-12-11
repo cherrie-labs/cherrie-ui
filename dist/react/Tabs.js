@@ -5,27 +5,27 @@ import { tabs as spec } from "../headless/core/tabs.js";
 import { createComponent } from "../headless/react/index.js";
 import { createDescribe } from "../design/describe.js";
 import { classes } from "../design/classes/tabs.js";
-import { cx, icon } from "./shared.js";
+import { cx, forwardPart, icon } from "./shared.js";
 const h = React.createElement;
 const describe = createDescribe({ "tabs": classes });
 const H = createComponent(spec, { decorate: describe, displayName: "Tabs" });
-const TabsIndicator = React.forwardRef(function TabsIndicator2({ className, children, ...props }, ref) {
+const TabsIndicator = forwardPart(function TabsIndicator2({ className, children, ...props }, ref) {
   return h(H.Indicator, { ...props, ref, className: cx("cherrie-tabs__indicator", className) }, children);
 });
 TabsIndicator.displayName = "Tabs.Indicator";
-const TabsRoot = React.forwardRef(function TabsRoot2({ className, children, variant, ...props }, ref) {
+const TabsRoot = forwardPart(function TabsRoot2({ className, children, variant, ...props }, ref) {
   return h(H.Root, { "as": "section", "data-variant": variant, ...props, ref, className: cx({ "segmented": "cherrie-tabs--segmented" }[variant], className) }, children);
 });
 TabsRoot.displayName = "Tabs.Root";
-const TabsList = React.forwardRef(function TabsList2({ className, children, ...props }, ref) {
+const TabsList = forwardPart(function TabsList2({ className, children, ...props }, ref) {
   return h(H.List, { "role": "tablist", ...props, ref, className: cx("cherrie-tabs__list", className) }, h(TabsIndicator), children);
 });
 TabsList.displayName = "Tabs.List";
-const TabsTab = React.forwardRef(function TabsTab2({ className, children, ...props }, ref) {
+const TabsTab = forwardPart(function TabsTab2({ className, children, ...props }, ref) {
   return h(H.Tab, { "type": "button", "role": "tab", ...props, ref, className: cx("cherrie-tabs__tab", className) }, children);
 });
 TabsTab.displayName = "Tabs.Tab";
-const TabsPanel = React.forwardRef(function TabsPanel2({ className, children, ...props }, ref) {
+const TabsPanel = forwardPart(function TabsPanel2({ className, children, ...props }, ref) {
   return h(H.Panel, { "role": "tabpanel", ...props, ref, className: cx("cherrie-tabs__panel", className) }, children);
 });
 TabsPanel.displayName = "Tabs.Panel";

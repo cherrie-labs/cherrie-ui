@@ -3,8 +3,8 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const TextField: StaticPart<"input", { size?: "sm" | "lg"; children?: never }> & {
-  Field: StaticPart<"div", { measure?: "short" | "medium" }>;
+export declare const TextField: StaticPart<"input", { size?: "sm" | "lg" | undefined; children?: never }> & {
+  Field: StaticPart<"div", { measure?: "short" | "medium" | undefined }>;
   Label: StaticPart<"label", {  }>;
   Optional: StaticPart<"span", {  }>;
   Help: StaticPart<"div", {  }>;

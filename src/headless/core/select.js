@@ -44,7 +44,15 @@ const PHONE = "(max-width: 639.98px) and (pointer: coarse)";
 /** 이미 바닥 시트 모양으로 뜬 층. 이 안의 Select 는 시트를 겹쳐 쌓지 않는다. 시트 꼴 대화상자는 Dialog 코어가 뿌리에 적는 data-sheet-form 으로 안다(클래스를 읽지 않는다) */
 const SHEET_LIKE = '[data-cherrie~="bottom-sheet"], [data-cherrie~="drawer"], [data-cherrie~="mobile-menu"], [data-cherrie~="dialog"][data-sheet-form]';
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{
+ *   open: (opts?: { focus?: boolean, sheet?: boolean }) => void,
+ *   close: () => void,
+ * }} SelectApi
+ */
+
+/** @type {import("./contract").ComponentSpec<SelectApi, import("./contract").NoEvents>} */
 export const select = {
   name: "select",
   parts: {
@@ -98,7 +106,7 @@ function toItem(raw) {
   };
 }
 
-/** @param {MachineInit} init */
+/** @param {MachineInit} init @returns {import("./contract").Machine<SelectState, SelectApi> & { getState(): SelectState }} */
 export function createSelect(init) {
   const o = init.options;
   const anchor = `--${idFor(init, "anchor")}`;
@@ -476,9 +484,10 @@ export function createSelect(init) {
       send({ type: "mount" });
       return () => {};
     },
-    api: send => ({
+    /** @param {Send} send */
+    api: send => /** @satisfies {SelectApi} */ ({
       /** opts.focus === false 면 초점을 옮기지 않고, opts.sheet === false 면 휴대폰에서도 팝업으로 연다(미리보기의 열린 견본) */
-      open: (/** @type {{ focus?: boolean, sheet?: boolean } | undefined} */ opts) => send({ type: "open", focus: !(opts && opts.focus === false), sheet: !(opts && opts.sheet === false) }),
+      open: (/** @type {{ focus?: boolean; sheet?: boolean; } | undefined} */ opts) => send({ type: "open", focus: !(opts && opts.focus === false), sheet: !(opts && opts.sheet === false) }),
       close: () => send({ type: "close" })
     })
   });

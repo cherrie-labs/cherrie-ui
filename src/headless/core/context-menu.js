@@ -17,7 +17,19 @@ import { ITEM_ROLES, ITEM_READ, toItem, pickItem, itemAttrs } from "./menu.js";
 
 const LONG_PRESS = 500, MOVE_SLOP = 10, FRESH_MS = 400;
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ open: (x: number, y: number) => void, close: () => void }} ContextMenuApi
+ */
+/**
+ * 사건(cherrie-context-menu:<사건>)과 detail
+ * @typedef {{
+ *   open: { target: Element | null, x: number, y: number },
+ *   select: { item: Element | null, value: string, checked: boolean, target: Element | null },
+ * }} ContextMenuEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<ContextMenuApi, ContextMenuEvents>} */
 export const contextMenu = {
   name: "context-menu",
   parts: {
@@ -179,7 +191,7 @@ export function createContextMenu(init) {
         return openAt(s, { x: /** @type {number} */ (e.x), y: /** @type {number} */ (e.y), target: /** @type {string | null} */ (e.target || null), keyboard: false }, fx);
       case "placed": {
         const next = { ...s, flipX: !!e.flipX, flipY: !!e.flipY, emitOpen: false };
-        if (s.emitOpen) fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:open`, detail: { target: targetRef(s), x: e.x, y: e.y } });
+        if (s.emitOpen) fx.push(/** @satisfies {import("./contract").Emit<ContextMenuEvents, "open">} */ ({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:open`, detail: { target: targetRef(s), x: /** @type {number} */ (e.x), y: /** @type {number} */ (e.y) } }));
         return next;
       }
       case "stale":
@@ -232,10 +244,10 @@ export function createContextMenu(init) {
         if (it.sub) return showSub(s, it, e.detail === 0, fx);
         const items = /** @type {CtxItem[]} */ (pickItem(s.items, it));
         const now = items.find(x => x.key === it.key);
-        fx.push({
+        fx.push(/** @satisfies {import("./contract").Emit<ContextMenuEvents, "select">} */ ({
           type: "emit", target: ref("root"), name: `cherrie-${init.name}:select`,
           detail: { item: ref("item", it.key), value: it.value, checked: !!(now && now.checked), target: targetRef(s) }
-        });
+        }));
         return close({ ...s, items }, true, fx);
       }
       case "item-over": {
@@ -356,9 +368,10 @@ export function createContextMenu(init) {
     initial,
     transition,
     props,
-    api: send => ({
+    /** @param {Send} send */
+    api: send => /** @satisfies {ContextMenuApi} */ ({
       /** 영역의 이 점에 연다. target 은 쓰지 않는다(영역이 대상이다) */
-      open: (x, y) => send({ type: "open-at", x, y }),
+      open: (/** @type {number} */ x, /** @type {number} */ y) => send({ type: "open-at", x, y }),
       close: () => send({ type: "close", returnFocus: true })
     })
   });

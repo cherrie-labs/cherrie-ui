@@ -12,7 +12,16 @@ import { createMachine, flag, ref, bundle } from "./machine.js";
 
 /** @typedef {{ status: "shown" | "closing" | "hidden" }} BannerState */
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ dismiss: () => void, show: () => void }} BannerApi
+ */
+/**
+ * 사건(cherrie-banner:<사건>)과 detail. dismiss 는 막을 수 있다(preventDefault)
+ * @typedef {{ dismiss: { banner: Element | null } }} BannerEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<BannerApi, BannerEvents>} */
 export const banner = {
   name: "banner",
   parts: {
@@ -41,10 +50,10 @@ export function createBanner(init) {
       case "dismiss":
         if (s.status !== "shown") return s;
         // 앱이 막으면(preventDefault) 그대로 둔다
-        fx.push({
+        fx.push(/** @satisfies {import("./contract").Emit<BannerEvents, "dismiss">} */ ({
           type: "emit", target: ref("root"), name: `cherrie-${init.name}:dismiss`, cancelable: true,
           detail: { banner: ref("root") }, then: { type: "dismiss-ok" }
-        });
+        }));
         return s;
       case "dismiss-ok":
         if (s.status !== "shown") return s;
@@ -86,7 +95,8 @@ export function createBanner(init) {
     initial,
     transition,
     props,
-    api: send => ({
+    /** @param {(e: import("./contract").MachineEvent) => void} send */
+    api: send => /** @satisfies {BannerApi} */ ({
       dismiss: () => send({ type: "dismiss" }),
       show: () => send({ type: "show" })
     })

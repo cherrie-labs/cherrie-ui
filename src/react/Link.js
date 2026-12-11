@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Link 자신(a). 바깥 링크는 external + target="_blank" rel="noopener" */
 const LinkRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { tone?: "subtle", more?: boolean, external?: boolean }} props
+ * @param {import("./shared.js").PartProps & { tone?: "subtle" | undefined, more?: boolean | undefined, external?: boolean | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function LinkRoot({ as, className, children, tone, more, external, ...props }, ref) {
   const tag = as || "a";

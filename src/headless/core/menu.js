@@ -38,7 +38,16 @@ export const ITEM_READ = {
   text: { text: true }
 };
 
-/** @type {ComponentSpec} */
+/**
+ * 명령형 API
+ * @typedef {{ open: () => void, close: () => void }} MenuApi
+ */
+/**
+ * 사건(cherrie-<이름>:<사건>)과 detail
+ * @typedef {{ select: { item: Element | null, value: string, checked: boolean } }} MenuEvents
+ */
+
+/** @type {import("./contract").ComponentSpec<MenuApi, MenuEvents>} */
 export const menu = {
   name: "menu",
   parts: {
@@ -184,10 +193,10 @@ export function createMenu(init) {
         if (!it || it.disabled) return s;
         const items = pickItem(s.items, it);
         const now = items.find(x => x.key === it.key);
-        fx.push({
+        fx.push(/** @satisfies {import("./contract").Emit<MenuEvents, "select">} */ ({
           type: "emit", target: ref("root"), name: `cherrie-${init.name}:select`,
           detail: { item: ref("item", it.key), value: it.value, checked: !!(now && now.checked) }
-        });
+        }));
         const next = { ...s, items };
         return close(next, fx, true);
       }
@@ -261,7 +270,8 @@ export function createMenu(init) {
     // 메뉴의 열림은 브라우저 popover 가 원천이다(popovertarget, 바깥 누르기, Esc). toggle 은 이미 일어난 일이라 관문을 지나지 않고,
     // 바깥이 open 을 제어하면 연결 층이 부모에게 알린 뒤 부모 값으로 되돌린다
     facts: ["toggle"],
-    api: send => ({
+    /** @param {Send} send */
+    api: send => /** @satisfies {MenuApi} */ ({
       open: () => send({ type: "open", focusFirst: true }),
       close: () => send({ type: "close", returnFocus: true })
     })

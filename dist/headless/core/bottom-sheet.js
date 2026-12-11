@@ -5,7 +5,7 @@ const DRAG_START = 6;
 const GRABBER_LABEL = "시트 높이 바꾸기";
 const PARTS = { ...DIALOG_PARTS, grabber: { find: [{ part: true }], tag: "button" } };
 const CONTROLS = { open: { type: "boolean", get: (s) => s.status === "open", set: (v) => ({ type: v ? "open" : "close" }), normalize: (v) => !!v }, snap: { type: "string", get: (s) => s.snap, set: (v) => ({ type: "snap", snap: v }), normalize: (v) => v === "full" ? "full" : "half", keep: (next, prev, fx) => [{ ...next, snap: prev.snap }, fx.filter((f) => !(f.type === "emit" && f.name === "cherrie-bottom-sheet:snap"))] } };
-export const bottomSheet = { name: "bottom-sheet", parts: PARTS, options: { alert: { any: [{ attr: "role", equals: "alertdialog" }, { part: "panel", attr: "role", equals: "alertdialog" }] }, open: { attr: "open", present: true }, snap: { attr: "data-snap", default: "half" }, dismissible: { attr: "data-dismissible", default: "true" }, grabberLabel: { part: "grabber", attr: "aria-label" } }, controls: CONTROLS, create: (init) => createBottomSheet(init) };
+export const bottomSheet = { name: "bottom-sheet", parts: PARTS, options: { alert: { any: [{ attr: "role", equals: "alertdialog" }, { part: "panel", attr: "role", equals: "alertdialog" }] }, open: { attr: "open", present: true }, snap: { attr: "data-snap", default: "half", propType: '"half" | "full"' }, dismissible: { attr: "data-dismissible", default: "true" }, grabberLabel: { part: "grabber", attr: "aria-label" } }, controls: CONTROLS, create: (init) => createBottomSheet(init) };
 function merge(base, attrs = {}, on = {}, style) {
   const b = base || bundle();
   const st = b.style || style ? { ...b.style || {}, ...style || {} } : void 0;

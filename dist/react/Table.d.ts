@@ -3,13 +3,13 @@
 import type * as React from "react";
 import type { StaticPart } from "./types.js";
 
-export declare const Table: StaticPart<"table", { density?: "compact" | "comfortable"; fixed?: boolean; single?: boolean; stack?: boolean }> & {
-  Wrap: StaticPart<"div", { scroll?: boolean; stack?: boolean }>;
+export declare const Table: StaticPart<"table", { density?: "compact" | "comfortable" | undefined; fixed?: boolean | undefined; single?: boolean | undefined; stack?: boolean | undefined }> & {
+  Wrap: StaticPart<"div", { scroll?: boolean | undefined; stack?: boolean | undefined }>;
   Head: StaticPart<"thead", {  }>;
   Body: StaticPart<"tbody", {  }>;
-  Row: StaticPart<"tr", { interactive?: boolean }>;
-  HeaderCell: StaticPart<"th", { column?: "primary" | "num" | "select" | "actions" | "nowrap"; sticky?: boolean }>;
-  Cell: StaticPart<"td", { column?: "primary" | "num" | "select" | "actions" | "nowrap" | "muted" | "danger"; sticky?: boolean }>;
+  Row: StaticPart<"tr", { interactive?: boolean | undefined }>;
+  HeaderCell: StaticPart<"th", { column?: "primary" | "num" | "select" | "actions" | "nowrap" | undefined; sticky?: boolean | undefined }>;
+  Cell: StaticPart<"td", { column?: "primary" | "num" | "select" | "actions" | "nowrap" | "muted" | "danger" | undefined; sticky?: boolean | undefined }>;
   Sort: StaticPart<"button", {  }>;
   Expand: StaticPart<"button", {  }>;
   Primary: StaticPart<"span", {  }>;

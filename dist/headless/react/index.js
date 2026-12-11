@@ -151,8 +151,7 @@ export function createComponent(spec, opts = {}) {
     const { shared, idPrefix } = React.useContext(SharedCtx);
     const idBase = `cherrie-${idPrefix ? `${idPrefix}-` : ""}${rawId.replace(/[^A-Za-z0-9_-]/g, "")}`;
     const ref = React.useRef(null);
-    if (!ref.current) ref.current = createInstance(spec, { idBase, props, decorate: opts.decorate, shared });
-    const inst = ref.current;
+    const inst = ref.current || (ref.current = createInstance(spec, { idBase, props, decorate: opts.decorate, shared }));
     inst.props = props;
     const [rev, force] = React.useReducer((x) => x + 1, 0);
     inst.relink = force;
@@ -304,18 +303,16 @@ export function createComponent(spec, opts = {}) {
     }
     return extra.length ? h(React.Fragment, null, el, ...extra) : el;
   }
-  const Comp = Provider;
-  Object.keys(spec.parts).forEach((name) => {
+  const partComponents = Object.fromEntries(Object.keys(spec.parts).map((name) => {
     const P = React.forwardRef((props, ref) => usePart([name], props, ref));
     P.displayName = `${display}.${pascal(name)}`;
-    Comp[pascal(name)] = P;
-  });
+    return [pascal(name), P];
+  }));
   const Part = React.forwardRef((props, ref) => {
     const { part, ...rest } = props;
     return usePart(Array.isArray(part) ? part : [part], rest, ref);
   });
   Part.displayName = `${display}.Part`;
-  Comp.Part = Part;
   const ScopeCtx = React.createContext({});
   function Scope({ ranks, children }) {
     const up = React.useContext(ScopeCtx);
@@ -329,7 +326,6 @@ export function createComponent(spec, opts = {}) {
     }, [up, key]);
     return h(ScopeCtx.Provider, { value }, children);
   }
-  Comp.Scope = Scope;
   function Slot({ part, rank, render }) {
     const ctx = React.useContext(Ctx);
     const up = React.useContext(ScopeCtx);
@@ -343,11 +339,9 @@ export function createComponent(spec, opts = {}) {
     if (best !== void 0 && best < rank) return null;
     return h(render);
   }
-  Comp.Slot = Slot;
-  Comp.useApi = () => {
+  const useApi = () => {
     const ctx = React.useContext(Ctx);
     return ctx ? ctx.machine.api : null;
   };
-  Comp.spec = spec;
-  return Comp;
+  return Object.assign(Provider, partComponents, { Part, Scope, Slot, useApi, spec });
 }

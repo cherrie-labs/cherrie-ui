@@ -6,7 +6,7 @@ const h = React.createElement;
 
 /** Alert 자신(div). 실패·막힘은 role="alert"로 바꾼다 */
 const AlertRoot = forwardPart(/**
- * @param {import("./shared.js").PartProps & { tone?: "success" | "warning" | "danger", variant?: "outline" }} props
+ * @param {import("./shared.js").PartProps & { tone?: "success" | "warning" | "danger" | undefined, variant?: "outline" | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
  */ function AlertRoot({ as, className, children, tone, variant, ...props }, ref) {
   const tag = as || "div";
