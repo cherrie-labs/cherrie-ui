@@ -134,6 +134,7 @@
 - `@cherrie-labs/ui/headless`와 `@cherrie-labs/ui/react`가 `src/` 대신 `dist/headless`·`dist/react`를 가리킨다. `scripts/build_packages.mjs`가 진입점에서 닿는 모듈만 주석을 걷어 `dist/`에 옮긴다. 가져오는 경로와 내보내는 이름은 그대로다.
 - `@cherrie-labs/ui/headless`가 바닐라 연결 층의 `start`도 내보낸다(`import { specs, start } from "@cherrie-labs/ui/headless"`).
 - 쓰는 부품만 앱 묶음에 담긴다(esbuild 압축, React 제외). `import { Dialog } from "@cherrie-labs/ui/react"` 하나는 640.0KB에서 86.4KB(gzip 30.2KB)가, `import { dialog } from "@cherrie-labs/ui/headless"` 하나는 303.7KB에서 9.5KB가 됐다. `package.json`에 `sideEffects`를 적고, 생성 부품이 명세와 클래스 표를 부품마다 따로 가져오고, 코어의 `specs`를 배열 리터럴 하나로 적었다(내용과 순서는 같다).
+- 부품별 진입점 `@cherrie-labs/ui/react/<부품>`이 생겼다(`import { Button } from "@cherrie-labs/ui/react/button"`, `import { Dialog, DialogTrigger } from "@cherrie-labs/ui/react/dialog"`). `<부품>`은 부품 이름을 낱말마다 끊은 소문자·하이픈 꼴이다(`DataTable` → `data-table`). 서버 구성요소 파일에서는 이 경로로 가져온다. `@cherrie-labs/ui/react` 하나에서 가져오면 서버 구성요소 쪽들이 쓴 부품을 합친 묶음을 쪽마다 함께 받고, 부품별 경로는 쪽마다 쓴 부품만 받는다. 내보내는 이름과 타입은 `@cherrie-labs/ui/react`의 것과 같다.
 - `@cherrie-labs/ui/react`의 부품 모듈 첫 줄에 `"use client"`가 있다. 서버 구성요소에서 쓰는 법은 `docs/headless.md`의 「서버 구성요소에서 쓰기」에 있다.
 - `@cherrie-labs/ui/react`가 부위를 이름 붙은 내보내기로도 낸다(`Dialog.Trigger`와 같은 컴포넌트 `DialogTrigger`). 서버 구성요소 파일에서는 점 표기가 `undefined`가 되므로 이 이름으로 가져온다.
 - `@cherrie-labs/ui/react` 진입점 파일 첫 줄에도 `"use client"`가 있다. webpack 빌드(Next.js 14·15 기본)에서 서버 구성요소가 부품 하나만 가져와도 부품 95개가 브라우저 묶음에 들어가던 것을 고쳤다. 이 진입점에서 가져온 것은 서버 구성요소 파일에서 모두 클라이언트 참조이므로, 서버에서 부르는 `codeLines`·`langName`은 새 진입점 `@cherrie-labs/ui/code-lines`에서 가져온다.

@@ -62,6 +62,7 @@ npm 패키지는 아래 진입점만 낸다. 패키지 뿌리(`@cherrie-labs/ui`
 | 진입점 | 내용 |
 | --- | --- |
 | `@cherrie-labs/ui/react` | React 부품과 `createComponent`. 클라이언트 모듈이다 |
+| `@cherrie-labs/ui/react/<부품>` | 부품 하나와 그 부위(`react/button`, `react/data-table`). 서버 구성요소 파일에서 가져올 때 쓴다 |
 | `@cherrie-labs/ui/headless` | 헤드리스 코어의 명세와 연결 층(`start`) |
 | `@cherrie-labs/ui/code-lines` | 서버에서도 부를 수 있는 함수 `codeLines`·`langName` |
 | `@cherrie-labs/ui/css` | 토큰과 부품 CSS 합본 |
@@ -123,7 +124,7 @@ npm 패키지는 아래 진입점만 낸다. 패키지 뿌리(`@cherrie-labs/ui`
    }
    ```
 
-- `"use client"`가 없는 서버 구성요소 파일에서는 `Dialog.Trigger` 같은 점 표기가 `undefined`가 되어 빌드가 「Element type is invalid」로 실패한다. 서버 구성요소 파일에서 바로 쓰려면 부위를 이름 붙은 내보내기로 가져온다(`import { Dialog, DialogTrigger } from "@cherrie-labs/ui/react"` 뒤 `<DialogTrigger>`). 예는 헤드리스 층 쪽(`docs/headless.md`) 「서버 구성요소에서 쓰기」에 있다.
+- `"use client"`가 없는 서버 구성요소 파일에서는 `Dialog.Trigger` 같은 점 표기가 `undefined`가 되어 빌드가 「Element type is invalid」로 실패한다. 서버 구성요소 파일에서 바로 쓰려면 부품별 경로에서 부위를 이름 붙은 내보내기로 가져온다(`import { Dialog, DialogTrigger } from "@cherrie-labs/ui/react/dialog"` 뒤 `<DialogTrigger>`). 경로의 부품 이름은 소문자·하이픈 꼴이고(`DataTable` → `data-table`), 이 경로로 가져오면 쪽마다 쓴 부품만 묶음에 담긴다. 예는 헤드리스 층 쪽(`docs/headless.md`) 「서버 구성요소에서 쓰기」에 있다.
 - `@cherrie-labs/ui/react`의 부품은 스스로 행동을 붙인다. 바닐라 스크립트(`@cherrie-labs/ui/js`)를 함께 부르지 않는다.
 - 부품이 쓰는 아이콘(닫기 X, 갈매기표 등)은 묶음에 들어 있다. 제품이 고르는 다른 아이콘은 `addIcons`로 그림을 등록한 뒤 `icon("<이름>")`으로 그린다.
 - 제어 값(`open`·`onOpenChange`), 사건(`onSelect`), 명령형 API(`apiRef`), 서버 그리기는 문서 사이트 헤드리스 층 쪽(`docs/headless.md`)에 있다.

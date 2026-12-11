@@ -33,6 +33,8 @@ const SOURCES = ["headless.ts", "react.tsx", "docs.tsx", "precise.tsx", "side.ts
 const ALL = "all.ts";
 /** 부품마다 틀리게 쓴 사례(없는 prop, 오타 사건, 틀린 detail, 틀린 메서드 인자, 없는 부위). 시험 자리에서 만든다(consumer-neg.mjs) */
 const NEG = "neg.tsx";
+/** 부품별 진입점(@cherrie-labs/ui/react/<부품>)마다 그 부품을 가져와, 진입점 하나(@cherrie-labs/ui/react)에서 가져온 것과 같은 타입인지 보는 소스(시험 자리에서 만든다) */
+const PARTS = "parts.ts";
 
 const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : null;
 const gaps = JSON.parse(fs.readFileSync(path.join(HERE, "consumer-gaps.json"), "utf8")).gaps;
@@ -52,6 +54,16 @@ async function setup() {
   fs.writeFileSync(path.join(dir, ALL), `import { ${names.join(", ")} } from "@cherrie-labs/ui/react";\nimport type { ApiOf } from "@cherrie-labs/ui/react";\n`
     + `export const all = { ${names.join(", ")} };\n`
     + names.map((n) => `export type ${n}Api = ApiOf<typeof ${n}>;`).join("\n") + "\n");
+  // 부품별 진입점: 꾸러미의 dist/react/entry 선언마다 한 줄. 선언이 내보내는 이름 전부를 그 경로에서 가져온다
+  const entryDir = path.join(dir, "node_modules/@cherrie-labs/ui/dist/react/entry");
+  const partFiles = fs.readdirSync(entryDir).filter((f) => f.endsWith(".d.ts")).sort();
+  if (partFiles.length !== names.length) throw new Error(`부품별 진입점 선언이 ${partFiles.length}개다(부품 ${names.length}개)`);
+  fs.writeFileSync(path.join(dir, PARTS), `import * as all from "@cherrie-labs/ui/react";\n` + partFiles.map((f, i) => {
+    const exported = (/export \{ ([^}]+) \}/.exec(fs.readFileSync(path.join(entryDir, f), "utf8")) ?? ["", ""])[1].split(",").map((x) => x.trim()).filter(Boolean);
+    if (!exported.length) throw new Error(`${f}: 내보내는 이름이 없다`);
+    return `import { ${exported.map((n) => `${n} as P${i}_${n}`).join(", ")} } from "@cherrie-labs/ui/react/${f.replace(/\.d\.ts$/, "")}";\n`
+      + exported.map((n) => `export const p${i}_${n}: typeof all.${n} = P${i}_${n};`).join("\n");
+  }).join("\n") + "\n");
   const neg = await negativeSource(path.join(dir, "node_modules", PKG.name));
   fs.writeFileSync(path.join(dir, NEG), neg.text);
   console.log(`음성 사례: 부품 ${neg.counts.components}개, 사건 ${neg.counts.events}개, 명령형 API 메서드 ${neg.counts.methods}개, @ts-expect-error ${neg.counts.cases}개, 원천과 정확히 같은지 보는 단언 ${neg.counts.exact}개`);
@@ -99,7 +111,7 @@ for (const t of TS) {
         ...(t.sideEffectFlag ? { noUncheckedSideEffectImports: true } : {}),
         paths: { react: [reactDir], "react/*": [`${reactDir}/*`] }
       };
-      const cfg = tsconfig(dir, name, options, [...SOURCES, ALL, NEG]);
+      const cfg = tsconfig(dir, name, options, [...SOURCES, ALL, PARTS, NEG]);
       cases.push({ name, run: () => run(path.join(HERE, "node_modules", t.pkg, "bin", "tsc"), ["-p", cfg, "--pretty", "false"], dir) });
     }
   }

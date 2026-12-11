@@ -13,7 +13,7 @@ describe("package.json", () => {
     assert.equal(pkg.name, "@cherrie-labs/ui");
     assert.deepEqual(pkg.publishConfig, { access: "public" });
     assert.equal(pkg.version, fs.readFileSync(path.join(PACKAGE_ROOT, "VERSION"), "utf8").trim() + ".0");
-    assert.deepEqual(Object.keys(pkg.exports).filter((k) => k !== "./package.json"), ["./headless", "./react", "./code-lines", "./css", "./js", "./tailwind.css"]);
+    assert.deepEqual(Object.keys(pkg.exports).filter((k) => k !== "./package.json"), ["./headless", "./react", "./react/*", "./code-lines", "./css", "./js", "./tailwind.css"]);
     assert.equal(pkg.bin.cherrie, "bin/cherrie.mjs");
     assert.equal(pkg.type, "module");
   });

@@ -57,6 +57,11 @@ class NamedExports(unittest.TestCase):
         text = "\n".join(rd.markdown("Dialog", built["Dialog"], "헤드리스 층"))
         self.assertIn('"use client"', text)
         self.assertIn("`<Dialog.Trigger>` → `<DialogTrigger>`", text)
+        self.assertIn("`@cherrie-labs/ui/react/dialog`", text)
+        paths = rd.entry_paths()
+        self.assertEqual(paths["DataTableRoot"], "@cherrie-labs/ui/react/data-table")
+        self.assertEqual(paths["OtpInput"], "@cherrie-labs/ui/react/otp-input")
+        self.assertEqual(paths["AvatarGroup"], "@cherrie-labs/ui/react/avatar")
         self.assertLess(text.index('"use client"'), text.index("```jsx"))
         self.assertEqual(rd.server_note([{"parts": [{"name": "Spinner"}]}], "헤드리스 층"), "")
 
