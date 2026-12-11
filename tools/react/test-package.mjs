@@ -159,7 +159,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 const names = text => [
   ...[...text.matchAll(/^export\\s+(?:const|let|function|class)\\s+(\\w+)/gm)].map(m => m[1]),
-  ...[...text.matchAll(/^export\\s*\\{([^}]*)\\}\\s*;?\\s*$/gm)].flatMap(m => m[1].split(",").map(x => x.trim().split(/\\s+as\\s+/).pop()).filter(Boolean))
+  ...[...text.matchAll(/^export\\s*\\{([^}]*)\\}\\s*(?:from\\s*["'][^"']+["'])?\\s*;?\\s*$/gm)].flatMap(m => m[1].split(",").map(x => x.trim().split(/\\s+as\\s+/).pop()).filter(Boolean))
 ];
 export async function load(url, context, next) {
   if (url.startsWith("file:") && url.includes("/node_modules/@cherrie-labs/ui/") && url.endsWith(".js")) {
@@ -181,7 +181,11 @@ const ref = Symbol.for("react.client.reference");
 const names = Object.keys(m).filter(k => /^[A-Z]/.test(k));
 // 서버 구성요소 파일은 클라이언트 참조의 속성(점 표기)을 읽지 못한다. 부위는 이름 붙은 내보내기로 가져온다(문서 「서버 구성요소에서 쓰기」의 예가 쓰는 이름)
 const used = ["Dialog", "DialogTrigger", "DialogOverlay", "DialogContent", "DialogHeader", "DialogTitle", "DialogCloseIcon", "DialogBody", "DialogFooter", "DialogCancel", "Button"];
-console.log(JSON.stringify({ n: names.length, real: names.filter(k => m[k].$$typeof !== ref), lost: used.filter(k => !m[k] || m[k].$$typeof !== ref), dot: m.Dialog.Trigger === undefined }));
+// 진입점도 클라이언트 모듈이다(webpack 이 서버 구성요소가 쓴 이름만 브라우저 묶음에 담는다). 서버에서 부르는 순수 함수는 "use client" 없는 진입점에서 온다
+const pure = await import("@cherrie-labs/ui/code-lines");
+const entryClient = typeof m.codeLines !== "function" && m.codeLines.$$typeof === ref;
+const pureOk = typeof pure.codeLines === "function" && pure.codeLines({ source: "a\\nb" }).lines.length === 2 && pure.langName("js") === "JavaScript";
+console.log(JSON.stringify({ n: names.length, real: names.filter(k => m[k].$$typeof !== ref), lost: used.filter(k => !m[k] || m[k].$$typeof !== ref), dot: m.Dialog.Trigger === undefined, entryClient, pureOk }));
 `);
     try {
       return { ok: true, out: execFileSync(process.execPath, ['--conditions=react-server', '--import', './rsc-register.mjs', 'rsc.mjs'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }) };
@@ -191,9 +195,11 @@ console.log(JSON.stringify({ n: names.length, real: names.filter(k => m[k].$$typ
   })();
   if (!r.ok) fail(`서버 구성요소 환경(react-server 조건)에서 @cherrie-labs/ui/react 를 가져오지 못했다:\n${r.out.split('\n').slice(0, 12).join('\n')}`);
   else {
-    const { n, real, lost, dot } = JSON.parse(r.out);
+    const { n, real, lost, dot, entryClient, pureOk } = JSON.parse(r.out);
     if (real.length) fail(`서버에서 그대로 돈 부품(클라이언트 참조가 아니다): ${real.join(', ')}`);
     else if (lost.length) fail(`서버 구성요소가 가져올 이름 붙은 내보내기가 없다: ${lost.join(', ')}`);
+    else if (!entryClient) fail('진입점 dist/react/index.js 가 클라이언트 모듈이 아니다("use client" 가 없으면 webpack 이 서버 구성요소가 가져온 부품 하나에 부품 전부를 딸려 넣는다)');
+    else if (!pureOk) fail('서버에서 @cherrie-labs/ui/code-lines 의 codeLines·langName 을 부를 수 없다');
     else if (!dot) fail('시험 갈고리가 클라이언트 참조의 점 표기를 막지 않는다(서버 구성요소 환경을 흉내 내지 못했다)');
     else console.log(`통과  서버 구성요소 환경: @cherrie-labs/ui/react 를 가져오고 부품 ${n}개가 클라이언트 참조다("use client" 모듈 ${marked}개)`);
   }

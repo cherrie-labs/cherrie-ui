@@ -15,6 +15,9 @@
 // Chart·Mermaid 의 코어 명세(src/headless/core)는 @cherrie-labs/ui/headless 가 내보내므로 싣는다.
 // JS 는 esbuild 로 주석(JSDoc 포함)만 걷고(문법은 그대로, 압축하지 않는다) d.ts 는 그대로 옮긴다. 같은 원천이면 같은 바이트가 나온다.
 // react · react-dom 을 직접 가져오는 모듈에는 첫 문장으로 "use client" 를 단다(서버 구성요소 환경이 클라이언트 모듈로 알아본다).
+// React 진입점(react/index.js)에도 단다. 진입점이 서버 모듈이면 webpack 은 서버 구성요소가 부품 하나만 가져와도 진입점이 다시 내보내는
+// 클라이언트 모듈 전부(부품 95개)를 브라우저 묶음에 넣는다. 진입점이 클라이언트 모듈이면 쓴 이름만 담는다.
+// 그래서 이 진입점이 내보내는 것은 서버에서 모두 클라이언트 참조다. 서버에서 불러야 하는 순수 함수는 "use client" 없는 진입점(@cherrie-labs/ui/code-lines)으로 가져온다.
 // esbuild 는 tools/capture 의 개발 의존이다(npm ci --prefix tools/capture). 압축판을 만드는 minify.mjs 와 같은 판을 쓴다.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,6 +31,8 @@ const DIST = path.join(root, 'dist');
 export const ENTRIES = ['headless/index.js', 'react/index.js'];
 /** 이 빌드가 폴더째 새로 쓰는 곳 */
 export const OUT_DIRS = ['headless', 'react', 'design'];
+/** 통째로 클라이언트 모듈인 진입점(react 를 직접 가져오지 않아도 "use client" 를 단다) */
+const CLIENT_ENTRIES = ['react/index.js'];
 /** 묶음에 넣지 않는 것(쓰는 쪽이 깐다) */
 const EXTERNAL = ['react', 'react-dom'];
 
@@ -54,7 +59,7 @@ async function reachableJs(esbuild) {
   // react · react-dom 을 직접 가져오는 모듈은 클라이언트 모듈이다("use client" 를 단다)
   const client = new Set(Object.entries(res.metafile.inputs)
     .filter(([, v]) => v.imports.some(i => i.external && EXTERNAL.some(e => i.path === e || i.path.startsWith(`${e}/`))))
-    .map(([f]) => toRel(f)));
+    .map(([f]) => toRel(f)).concat(CLIENT_ENTRIES));
   return { files: files.sort(), client };
 }
 
