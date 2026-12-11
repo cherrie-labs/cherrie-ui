@@ -71,7 +71,9 @@ export const select = {
         disabled: { any: [{ prop: "disabled" }, { ancestor: "optgroup", prop: "disabled" }] },
         hidden: { prop: "hidden" },
         selected: { prop: "selected" },
-        index: { prop: "index" }
+        index: { prop: "index" },
+        // 붙기 전(서버 그리기·첫 그림)에는 요소가 없어 label·value 속성을 모른다. 그때는 항목의 글자가 둘의 값이다(option 요소의 규칙과 같다)
+        text: { text: true }
       }
     },
     // 원본 select 의 이름표(<label for>). 트리거가 aria-labelledby 로 가리킨다
@@ -91,19 +93,37 @@ export const select = {
     // 이미 시트·서랍 안이면 시트를 겹쳐 쌓지 않는다
     inSheet: { part: "root", ancestor: SHEET_LIKE, attr: "data-cherrie", present: true, default: false },
     // 시트 높이(half·full)는 바닥 시트 부품이 끌기로 바꾼다. 읽어서 그대로 다시 적어, 다시 그려도 끌어 올린 높이를 덮지 않는다
-    snap: { part: "sheet", attr: "data-snap", default: "half" }
+    snap: { part: "sheet", attr: "data-snap", default: "half" },
+    // 원본 select 의 값. 붙기 전에는 항목의 selected 를 모르므로 이 값(작성자의 value·defaultValue)으로 고른 항목을 정한다. 공개 prop 이 아니다
+    sourceValue: { part: "source", prop: "value", internal: true }
   },
   // 바닥 시트(data-cherrie="bottom-sheet")의 끌기·높이 단계·여닫기는 BottomSheet 부품이 맡는다. React·Vue 연결 층은 이 목록으로 그 시트에 붙인다
   nested: [bottomSheet],
   create: init => createSelect(init)
 };
 
-/** @param {any} raw @returns {SelectItem} */
-function toItem(raw) {
+/** 글자의 앞뒤 공백을 떼고 이어진 공백을 하나로(option 요소의 label·value 폴백 규칙) @param {unknown} t */
+const optionText = t => String(t ?? "").replace(/\s+/g, " ").trim();
+
+/** @param {any} raw @param {number} i @returns {SelectItem} */
+function toItem(raw, i) {
   return {
-    key: raw.key, value: String(raw.value ?? ""), label: String(raw.label ?? ""), group: raw.group || "",
-    disabled: !!raw.disabled, hidden: !!raw.hidden, selected: !!raw.selected, index: Number(raw.index) || 0
+    key: raw.key, value: String(raw.value ?? optionText(raw.text)), label: String(raw.label ?? optionText(raw.text)), group: raw.group || "",
+    disabled: !!raw.disabled, hidden: !!raw.hidden, selected: !!raw.selected, index: raw.index == null ? i : Number(raw.index) || 0
   };
+}
+
+/**
+ * 읽은 항목을 상태의 항목으로. 요소에서 읽은 항목은 selected 를 그대로 쓴다. 붙기 전(작성자 prop 에서 읽은 항목)에는 selected 를 모르므로
+ * 브라우저가 하는 대로 정한다: 원본의 값과 같은 항목, 없으면 꺼지지 않은 첫 항목
+ * @param {any[]} raws @param {unknown} sourceValue @returns {SelectItem[]}
+ */
+function toItems(raws, sourceValue) {
+  const items = raws.map(toItem);
+  if (!raws.length || raws.some(r => r.selected !== undefined)) return items;
+  const want = sourceValue == null ? null : String(sourceValue);
+  const pick = (want === null ? undefined : items.find(x => x.value === want)) || items.find(x => !x.disabled) || items[0];
+  return items.map(x => (x === pick ? { ...x, selected: true } : x));
 }
 
 /** @param {MachineInit} init @returns {import("./contract").Machine<SelectState, SelectApi> & { getState(): SelectState }} */
@@ -113,7 +133,7 @@ export function createSelect(init) {
   const base = init.ids.source || idFor(init, "select");
   const tid = `${base}-trigger`, lid = `${base}-list`, vid = `${base}-value`;
   const sid = `${base}-sheet`, slid = `${sid}-list`, stid = `${sid}-title`, scid = `${sid}-close`;
-  const items0 = (init.items.sourceOption || []).map(toItem);
+  const items0 = toItems(init.items.sourceOption || [], o.sourceValue);
 
   /** @param {any} l @param {number} i */
   const toLabel = (l, i) => ({ key: l.key, id: l.id || `${base}-label${i ? `-${i}` : ""}`, text: String(l.text ?? "") });
@@ -294,7 +314,7 @@ export function createSelect(init) {
         }
         if (e.part !== "sourceOption") return s;
         // 원본이 원천이다: 옵션 목록과 고른 값을 그대로 받는다. 열려 있으면 강조는 고른 칸으로 다시 둔다
-        const items = /** @type {any[]} */ (e.items).map(toItem);
+        const items = toItems(/** @type {any[]} */ (e.items), o.sourceValue);
         const next = { ...s, items, selKey: (items.find(x => x.selected) || { key: null }).key };
         if (!shown_(next)) return next;
         return { ...next, active: Math.min(next.active, rows(next).length - 1) };
