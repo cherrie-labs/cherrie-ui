@@ -81,8 +81,10 @@ export const bad = () => {
       <DataTable selected={[1, 2]} />
       {/* @ts-expect-error DataTable 쪽은 수다 */}
       <DataTable page="2" />
-      {/* @ts-expect-error onSelectedChange 는 읽기 전용 배열을 넘긴다(바꿀 수 있는 배열로 받으면 안 된다) */}
-      <DataTable onSelectedChange={(keys: string[]) => keys.push('x')} />
+      {/* 양성: onSelectedChange 가 넘기는 배열은 string[] 이다(useState<string[]> 의 setState 를 그대로 준다). 받는 prop 은 읽기 전용 배열도 받는다 */}
+      <DataTable selected={['a'] as readonly string[]} onSelectedChange={(keys: string[]) => keys.length} />
+      {/* @ts-expect-error onSelectedChange 가 넘기는 것은 글자 배열이다 */}
+      <DataTable onSelectedChange={(keys: number[]) => keys.length} />
       {/* @ts-expect-error DataTable 쪽당 개수는 수다 */}
       <DataTable pageSize="10" />
       {/* @ts-expect-error onSearchChange 는 검색어(글자)를 넘긴다 */}
