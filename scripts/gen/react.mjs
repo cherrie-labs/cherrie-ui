@@ -58,7 +58,7 @@ function partCode(m, p) {
   }
   const doc = [p.kind === 'design' ? `디자인만의 부위(${p.tag})` : `헤드리스 부위 ${p.name}`, p.note].filter(Boolean).join('. ');
   const fields = [...p.variants.map(v => `${v.prop}?: ${variantType(v)} | undefined`), ...(p.propAttrs || []).map(a => `${a.prop}?: string | undefined`)];
-  return `/** ${doc} */\nconst ${fn} = forwardPart(${renderDoc(fields, 'unknown')}function ${fn}({ ${destructure}, ...props }, ref) {\n  return ${body};\n});\n${fn}.displayName = ${q(`${m.component}.${p.Name}`)};\n`;
+  return `/** ${doc} */\nconst ${fn} = forwardPart(${renderDoc(fields, 'unknown')}function ${fn}({ ${destructure}, ...props }, ref) {\n  return ${body};\n});\n${fn}.displayName = ${q(`${m.component}.${p.Name}`)};\n${p.ahead ? `// 붙기 전에 공급자가 자식에서 이 부위의 항목을 미리 훑는다(명세의 ahead)\nH.alias(${fn}, ${q(p.name)});\n` : ''}`;
 }
 
 const pascalOf = (m, name) => m.parts.find(p => p.name === name).Name;

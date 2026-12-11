@@ -93,6 +93,7 @@ export const multiSelect = {
       tag: "option",
       within: "source",
       many: true,
+      ahead: true,
       read: {
         value: { prop: "value" },
         label: { text: true },
@@ -354,6 +355,11 @@ export function createMultiSelect(init) {
         const mark = markOf(list);
         let next = { ...s, options: list, marked: mark };
         if (mark !== s.marked) next = { ...next, picked: list.filter(x => x.selected) };
+        // 값이 목록보다 먼저 왔으면(서버 그리기 첫 상태의 defaultValue·value) 그때는 고를 항목이 없었다. 목록이 처음 오면 그 값으로 고른다
+        if (!s.options.length && s.asked && s.asked.length && !next.picked.length) {
+          const first = s.asked.map(v => list.find(x => String(x.value) === v)).filter((x, i, a) => !!x && a.indexOf(x) === i);
+          next = { ...next, picked: /** @type {Option[]} */ (first) };
+        }
         return next.open ? rerender(next, fx) : next;
       }
       case "$options": {

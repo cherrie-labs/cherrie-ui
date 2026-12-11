@@ -109,6 +109,8 @@ export interface HeadlessStatics<A extends ApiObjectNotPartNames = ApiShape, E e
   Slot: SlotComponent;
   /** 가장 가까운 공급자의 명령형 API */
   useApi(): ApiOf<A> | null;
+  /** 생성 부품용: 부위 컴포넌트를 감싼 컴포넌트를 그 부위로 알린다(붙기 전에 자식에서 항목을 미리 훑을 때 쓴다) */
+  alias(wrapper: object, part: keyof P & string): void;
   spec: ComponentSpec<A, E, P, O, C>;
 }
 

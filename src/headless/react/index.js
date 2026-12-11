@@ -294,6 +294,24 @@ export function createComponent(spec, opts = {}) {
     return renderVNode(inst, vn, 0);
   }).filter(Boolean);
 
+  /** 미리 훑을 부위(명세의 ahead) */
+  const AHEAD = Object.keys(spec.parts).filter(n => spec.parts[n].many && spec.parts[n].ahead);
+  /** 미리 훑을 부위를 그리는 컴포넌트(부위 컴포넌트와 그것을 감싼 생성 부품) → 부위 이름 @type {WeakMap<object, string>} */
+  const aheadTypes = new WeakMap();
+  /**
+   * 공급자의 자식에서 미리 훑을 부위의 요소를 찾아 그 prop 을 읽는 곳으로 모은다(문서 차례). 요소의 children 만 따라 내려간다:
+   * 작성자 컴포넌트가 안에서 그리는 항목은 보이지 않고, 그때는 그리는 차례대로 읽는다(전과 같다)
+   * @param {unknown} node @param {Record<string, import("../dom/instance.js").PropSource[]>} out
+   */
+  const scanAhead = (node, out) => {
+    if (Array.isArray(node)) { node.forEach(n => scanAhead(n, out)); return; }
+    if (!React.isValidElement(node) || node.type === Provider) return;
+    const props = /** @type {Record<string, unknown>} */ (node.props);
+    const part = typeof node.type === "object" && node.type ? aheadTypes.get(node.type) : undefined;
+    if (part) { out[part].push(propSource(props)); return; }
+    scanAhead(props.children, out);
+  };
+
   /** 공급자: DOM 을 그리지 않는다. 옵션·제어 값·on<사건> 을 prop 으로 받는다
    * @param {{ apiRef?: ((api: unknown) => void) | { current: unknown } | null, children?: React.ReactNode } & Record<string, unknown>} props */
   function Provider(props) {
@@ -303,6 +321,13 @@ export function createComponent(spec, opts = {}) {
     const ref = React.useRef(/** @type {Inst | null} */ (null));
     const inst = ref.current || (ref.current = createInstance(spec, { idBase, props, decorate: opts.decorate, shared }));
     inst.props = props;
+    // 붙기 전(서버 그리기·첫 그림): 항목보다 먼저 그려지는 부위가 항목을 알게 자식에서 미리 훑는다
+    if (AHEAD.length && !inst.started) {
+      /** @type {Record<string, import("../dom/instance.js").PropSource[]>} */
+      const found = Object.fromEntries(AHEAD.map(n => [n, []]));
+      scanAhead(props.children, found);
+      inst.scan(found);
+    }
     const [rev, force] = React.useReducer(x => x + 1, 0);
     inst.relink = force;
     const state = React.useSyncExternalStore(inst.sub, inst.snap, inst.snap);
@@ -476,6 +501,7 @@ export function createComponent(spec, opts = {}) {
   const partComponents = Object.fromEntries(Object.keys(spec.parts).map(name => {
     const P = React.forwardRef((/** @type {Record<string, unknown>} */ props, ref) => usePart([name], props, ref));
     P.displayName = `${display}.${pascal(name)}`;
+    if (AHEAD.includes(name)) aheadTypes.set(P, name);
     return [pascal(name), P];
   }));
   /** 부위 이름을 직접 주는 부위 컴포넌트. part 에 여럿을 주면 한 요소가 그 부위를 모두 맡는다 */
@@ -527,6 +553,11 @@ export function createComponent(spec, opts = {}) {
     const ctx = React.useContext(Ctx);
     return ctx ? ctx.machine.api : null;
   };
-  // 붙는 순서: 부위 컴포넌트, Part, Scope, Slot, useApi, spec. 타입은 명세의 타입 인자에서 나온다(types.d.ts 의 HeadlessComponent)
-  return /** @type {import("./types.js").HeadlessComponent<A, E, PT, O, C>} */ (Object.assign(Provider, partComponents, { Part, Scope, Slot, useApi, spec }));
+  /**
+   * 생성 부품용: 부위 컴포넌트를 감싼 컴포넌트를 그 부위로 알린다. 미리 훑을 때(명세의 ahead) 감싼 컴포넌트의 prop 을 그 부위의 것으로 읽는다
+   * @param {object} wrapper @param {string} part
+   */
+  function alias(wrapper, part) { if (AHEAD.includes(part)) aheadTypes.set(wrapper, part); }
+  // 붙는 순서: 부위 컴포넌트, Part, Scope, Slot, useApi, alias, spec. 타입은 명세의 타입 인자에서 나온다(types.d.ts 의 HeadlessComponent)
+  return /** @type {import("./types.js").HeadlessComponent<A, E, PT, O, C>} */ (Object.assign(Provider, partComponents, { Part, Scope, Slot, useApi, alias, spec }));
 }

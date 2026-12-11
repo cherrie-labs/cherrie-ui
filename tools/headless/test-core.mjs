@@ -3807,6 +3807,26 @@ test('한 뿌리에 함께 붙이는 부품끼리 API 메서드 이름이 겹치
     }));
   });
 });
+test('MultiSelect: 값이 목록보다 먼저 오면(붙기 전의 defaultValue·value) 목록이 처음 올 때 그 값으로 고른다', () => {
+  const opts = [{ key: 'a', value: 'a', label: '에이' }, { key: 'b', value: 'b', label: '비' }, { key: 'c', value: 'c', label: '씨' }];
+  const mk = () => multiSelect.create({ name: 'multi-select', options: { emptyText: '', placeholder: '고릅니다' }, ids: { input: 'ms' }, items: {}, label: '' });
+  const picked = m => m.getState().picked.map(x => x.label);
+  const early = mk();
+  early.send({ type: '$control', name: 'value', value: ['c', 'a', '없음'] });
+  assert.deepEqual(picked(early), [], '목록이 없으면 고를 항목이 없다');
+  early.send({ type: '$items', part: 'sourceOption', items: opts });
+  assert.deepEqual(picked(early), ['씨', '에이'], '받은 차례대로, 없는 값은 뺀다');
+  assert.equal(early.props('input').attrs.placeholder, '', '고른 것이 있으면 자리 글자를 비운다');
+  // 목록이 이미 있었으면 목록이 바뀌어도 먼저 받은 값으로 다시 고르지 않는다(사용자가 지운 항목이 되살아나지 않는다)
+  early.send({ type: 'set-value', value: [] });
+  early.send({ type: '$items', part: 'sourceOption', items: opts.slice(0, 2) });
+  assert.deepEqual(picked(early), []);
+  // 값이 없으면 <option selected> 를 따른다
+  const marked = mk();
+  marked.send({ type: '$items', part: 'sourceOption', items: opts.map(x => ({ ...x, selected: x.value === 'b' })) });
+  assert.deepEqual(picked(marked), ['비']);
+});
+
 test('Select: 붙기 전 항목(selected·label·value·index 를 모른다)은 원본의 값과 항목의 글자로 고른 항목을 정한다', () => {
   const hinted = [{ key: 'a', text: '선택해  주세요', value: '' }, { key: 'b', text: ' 팀원 전체 ' }, { key: 'c', text: '초대한 사람만', disabled: true }];
   const mk = (items, sourceValue) => select.create({ name: 'select', options: { sourceValue }, ids: { source: 'se' }, items: { sourceOption: items }, label: '' });
