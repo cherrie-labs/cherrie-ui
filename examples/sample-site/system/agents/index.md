@@ -1,6 +1,6 @@
-# Armatura
+# Cherrie
 
-프레임워크 없는 HTML 마크업과 `cherrie-` 클래스, CSS 변수 토큰으로 된 웹 디자인 시스템이다. 화면 견본(템플릿) 21종을 포함해 컴포넌트 122개가 있고, 설치하지 않고 복사해 가서 내 것으로 만든다.
+Cherrie는 헤드리스 층과 디자인 층 두 겹으로 된 웹 디자인 시스템이다. 헤드리스 층은 부품의 행동과 접근성만 맡고, 디자인 층은 CSS 변수 토큰과 `cherrie-` 클래스의 부품 CSS다. 화면 견본(템플릿) 21종을 포함해 컴포넌트 122개가 있고, HTML 마크업과 React 양쪽에서 쓴다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/index.html>
 - 원천: <https://yjun1806.github.io/armatura/README.md>
@@ -10,9 +10,9 @@
 ## 시작 순서
 
 1. 받은 쪽의 짝 문서를 연다(「문서 사이트 주소 → 짝 문서」 표). 링크를 받지 않았으면 [템플릿](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates.md)에서 가장 가까운 화면 견본을 고른다.
-2. 쓰는 부품만 받고 글꼴 두 줄을 넣는다. 제품 저장소에서는 설치 명령 `curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품 이름…>`으로 제품 폴더 `armatura/`에 두 파일을 넣는다(짝 문서 「불러올 파일」 첫 코드). 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 「불러올 파일」의 묶음 주소를 쓰고, 부품이 여럿이면 합치기 규칙대로 한 묶음으로 합친다. 전체 파일(`armatura.min.css`·`armatura.min.js`)은 시험하거나 여러 부품을 넓게 쓸 때 부른다.
-3. 규칙 요약 <https://yjun1806.github.io/armatura/dist/AGENTS.armatura.md>를 읽는다. 설치 명령은 이 파일을 `armatura/AGENTS.armatura.md`에 함께 넣는다. 제품 `AGENTS.md`(없으면 `CLAUDE.md`)가 그 파일을 가리키게 한다.
-4. 짝 문서의 마크업을 옮긴다. 쓰는 부품마다 그 부품 짝 문서의 「하지 말 것」을 지킨다. 원칙은 [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md), 문구는 [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md).
+2. 길을 고른다. React 앱이면 `npm i cherrie` 뒤 `import "cherrie/css";`와 `cherrie/react`의 부품을 쓴다(짝 문서 「React로 쓰기」). 프레임워크 없는 HTML이면 CLI `npx cherrie add <부품 이름…>`으로 제품 폴더 `cherrie/`에 고른 부품만 담은 `cherrie.css`·`cherrie.js`를 넣는다(짝 문서 「불러올 파일」 첫 코드). 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 「불러올 파일」의 묶음 주소를 쓰고, 부품이 여럿이면 합치기 규칙대로 한 묶음으로 합친다. 모양을 직접 정하려면 헤드리스 층만 쓴다([헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md), Tailwind는 [Tailwind](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tailwind.md)). 어느 길이든 글꼴 두 줄을 넣는다.
+3. 규칙 요약을 읽는다. CLI(`npx cherrie init`·`add`)가 `cherrie/AGENTS.cherrie.md`로 함께 넣고, 공개 주소는 <https://yjun1806.github.io/armatura/dist/AGENTS.armatura.md>다. 제품 `AGENTS.md`(없으면 `CLAUDE.md`)가 그 파일을 가리키게 한다.
+4. 짝 문서의 「마크업」(React면 「React로 쓰기」)을 옮긴다. 쓰는 부품마다 그 부품 짝 문서의 「하지 말 것」을 지킨다. 원칙은 [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md), 문구는 [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md).
 5. 짝 문서의 「끝나면 확인할 것」을 돈다.
 
 ## 문서 사이트 주소 → 짝 문서
@@ -35,25 +35,68 @@
 
 `…/system/`은 `https://yjun1806.github.io/armatura/examples/sample-site/system/`이다. `file://`로 받은 저장소 안 주소도 같은 규칙으로 바꾸고, 그 저장소의 `examples/sample-site/system/agents/` 파일을 연다. `#preview=`는 그 값(템플릿 이름)만 쓰고 뒤의 `&width=`·`&theme=`는 뗀다. 그 밖의 `#…` 절 주소와 `scenario`·`theme`·`example` 같은 다른 쿼리는 떼고 연다.
 
-전체 목록은 <https://yjun1806.github.io/armatura/llms.txt>에 종류별로 있다. 짝 문서는 152개다.
+전체 목록은 <https://yjun1806.github.io/armatura/llms.txt>에 종류별로 있다. 짝 문서는 154개다.
 
 ## 쓰는 법
 
-### 1. 파일을 가져온다
+시작하는 길은 넷이다. 제품이 React를 쓰는지, 파일을 둘 수 있는지로 고른다.
 
-- **설치 명령(권하는 길):** 제품 저장소에서 `curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Button Dialog`를 돌리면 제품의 `armatura/` 폴더에 고른 부품만 담은 `armatura.css`·`armatura.js`가 생긴다. 부품을 더하거나(`add`) 빼거나(`remove`) 판을 올릴 때(`update`) 같은 명령을 다시 쓴다. npm 없이 `curl`과 `sh`만 쓴다([`USING.md`](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/getting-started.md) 2단계).
-- **묶음 주소:** 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 문서 사이트 부품 상세의 「이 부품만 불러오기」에 그 부품의 `<link>`·`<script>` 두 줄이 있다. 여럿이면 시작하기 쪽 「쓰는 부품만 불러오기」에서 함께 고른다. 판을 고정한 jsDelivr 묶음 주소라 제품에 그대로 쓴다. Button 하나면 약 11KB(brotli)다. 묶음에는 부품 미리보기에 나온 아이콘만 드니, 다른 아이콘은 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸에서 더한다([`USING.md`](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/getting-started.md) 2단계).
-- **전체 파일:** 시험하거나 여러 부품을 넓게 쓸 때는 `dist/armatura.min.css`(토큰 포함)·`dist/armatura.min.js`를 쓴다. 판 고정 주소는 `https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.min.css`이고, 판 목록은 [릴리스](https://github.com/yjun1806/armatura/releases)에 있다. 주석이 있는 원본은 `.min`을 뺀 이름이다.
+### ① npm + React
 
-크기는 [`dist/README.md`](https://yjun1806.github.io/armatura/dist/README.md)에 있다.
+```bash
+npm i cherrie
+```
 
-### 2. 불러온다
+```jsx
+import "cherrie/css";
+import { Button, Dialog } from "cherrie/react";
+
+<Button variant="primary">저장</Button>
+
+<Dialog>
+  <Dialog.Trigger className="cherrie-btn">열기</Dialog.Trigger>
+  <Dialog.Overlay>
+    <Dialog.Content>
+      <Dialog.Header>
+        <Dialog.Title>제목</Dialog.Title>
+        <Dialog.CloseIcon />
+      </Dialog.Header>
+      <Dialog.Body>본문</Dialog.Body>
+    </Dialog.Content>
+  </Dialog.Overlay>
+</Dialog>
+```
+
+React 18 이상이 있어야 한다. 부품마다의 부위와 prop은 문서 사이트 부품 쪽의 「React로 쓰기」에 있다.
+
+### ② npm + 헤드리스
+
+행동과 접근성만 받고 모양은 직접 정한다. 헤드리스 부품은 클래스를 달지 않고, 상태를 `data-open` 같은 값 없는 `data-*`로 낸다.
+
+```jsx
+import { dialog } from "cherrie/headless";
+import { createComponent } from "cherrie/react";
+
+const Dialog = createComponent(dialog);
+```
+
+부위 이름, 상태 속성, 제어 값, 사건은 문서 사이트 헤드리스 층 쪽([`docs/headless.md`](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md))에 있다.
+
+### ③ CLI로 쓰는 부품만 넣기
+
+프레임워크 없는 HTML이나 서버 템플릿에서는 CLI가 고른 부품만 담은 파일 두 개를 제품 폴더에 넣는다. Node 18 이상이 있어야 한다.
+
+```bash
+npx cherrie init                  # cherrie/start.css 와 규칙 요약 cherrie/AGENTS.cherrie.md
+npx cherrie add Button Dialog     # cherrie/cherrie.css · cherrie/cherrie.js
+npx cherrie docs Dialog           # 부품 마크업과 규칙을 터미널에 출력
+```
 
 ```html
 <!doctype html>
 <html lang="ko" data-theme="light" data-density="regular">
 <head>
-  <link rel="stylesheet" href="armatura/armatura.css">
+  <link rel="stylesheet" href="cherrie/cherrie.css">
   <style>
     @layer cherrie, product;
     @layer product { /* 제품 스타일 */ }
@@ -62,33 +105,41 @@
 <body class="cherrie-root">
   <button class="cherrie-btn cherrie-btn--primary">저장</button>
   <span class="cherrie-badge cherrie-badge--success">완료</span>
-  <script src="armatura/armatura.js"></script>
+  <script src="cherrie/cherrie.js" defer></script>
 </body>
 </html>
 ```
 
+부품을 더하면 `add`, 빼면 `remove`, 판을 올리면 `update`를 돌린다.
+
+### ④ 묶음 주소
+
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 문서 사이트 부품 쪽의 「이 부품만 불러오기」에 있는 `<link>`·`<script>` 두 줄을 쓴다. 판을 고정한 jsDelivr 묶음 주소이고, Button 하나면 약 11KB(brotli)다. 부품이 여럿이면 시작하기 쪽 「쓰는 부품만 불러오기」에서 함께 고른다.
+
+### 공통
+
 - `class="cherrie-root"`를 앱 바깥 요소에 단다. 움직임 줄이기와 한글 줄바꿈 규칙이 이 아래에서 돈다.
 - `data-theme`은 `light`·`dark`다. 속성이 없으면 시스템 설정을 따른다.
 - `data-density`는 `compact`(업무 화면)·`regular`(기본값)·`spacious`(읽는 글·랜딩)다. 사이트 하나에 밀도 하나다.
-- 마크업은 각 컴포넌트의 `components/<이름>/preview.html`에서 옮긴다. 새 화면은 가장 가까운 템플릿 `components/Template*/`에서 시작한다.
+- 새 화면은 가장 가까운 템플릿에서 시작한다.
 
-다른 프로젝트에 붙이는 전체 절차(프레임워크별 넣는 법, 아티팩트, 글꼴, 검사)는 [`USING.md`](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/getting-started.md)에 있다.
+네 길의 전체 절차(글꼴, 밀도와 폭, 아티팩트, 검사)는 [`USING.md`](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/getting-started.md)에 있다.
 
 ## 끝나면 확인할 것
 
 1. 콘솔 오류가 0개인지 본다.
-2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.cherrie-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다. 0이 아니거나 콘솔에 경고 `Armatura: 없는 아이콘 <이름>`이 있으면, 묶음 주소에 그 아이콘(`icons/<이름>.min.js`)이 빠진 것이다. 「불러올 파일」의 아이콘 더하기대로 더한다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.cherrie-icon[data-icon]').length`가 `0`이면 Cherrie 스크립트가 모두 svg 로 바꿨다. 0이 아니거나 콘솔에 경고 `Armatura: 없는 아이콘 <이름>`이 있으면, 묶음 주소에 그 아이콘(`icons/<이름>.min.js`)이 빠진 것이다. 「불러올 파일」의 아이콘 더하기대로 더한다.
 3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
-4. 색을 Armatura 토큰(`var(--cherrie-text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
+4. 색을 Cherrie 토큰(`var(--cherrie-text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
 5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.
 6. 키보드 Tab 으로 조작 요소를 모두 지나가 본다. 포커스 윤곽(2px `focus-ring`)이 보이고, 글자 없는 단추에는 `aria-label`이 있어야 한다.
 7. 간격 규칙을 검사한다. 검사기는 `tokens.json`을 한 폴더 위에서 읽는다:
 
    ```sh
-   mkdir -p .armatura-check/scripts
-   curl -fsSL -o .armatura-check/scripts/check_spacing.py https://yjun1806.github.io/armatura/scripts/check_spacing.py
-   curl -fsSL -o .armatura-check/tokens.json https://yjun1806.github.io/armatura/tokens.json
-   python3 .armatura-check/scripts/check_spacing.py --root <화면 폴더> --verbose
+   mkdir -p .cherrie-check/scripts
+   curl -fsSL -o .cherrie-check/scripts/check_spacing.py https://yjun1806.github.io/armatura/scripts/check_spacing.py
+   curl -fsSL -o .cherrie-check/tokens.json https://yjun1806.github.io/armatura/tokens.json
+   python3 .cherrie-check/scripts/check_spacing.py --root <화면 폴더> --verbose
    ```
 
    나온 경고(원시 간격 `padding: 13px`, `data-density` 없음 등)를 고친다.

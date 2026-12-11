@@ -1,6 +1,6 @@
 # 컴포넌트
 
-Armatura 컴포넌트 101개의 목록. 분류마다 이름 · 한 줄 설명 · 짝 문서다.
+Cherrie 컴포넌트 101개의 목록. 분류마다 이름 · 한 줄 설명 · 짝 문서다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/components.html>
 - 원천: <https://yjun1806.github.io/armatura/dist/components.json>, <https://github.com/yjun1806/armatura/tree/main/components>
@@ -78,7 +78,7 @@ Armatura 컴포넌트 101개의 목록. 분류마다 이름 · 한 줄 설명 ·
 | [NumberInput](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/NumberInput.md) | 숫자 입력 칸과 빼기·더하기 단추. 범위·간격·단위를 갖고 천 단위 쉼표로 보인다. |
 | [OtpInput](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/OtpInput.md) | 인증번호 칸. 4·6자리를 한 칸씩 받고, 다 채우면 알린다. |
 | [Radio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Radio.md) | 여럿 중 하나를 고르는 동그라미 묶음. 같은 `name`으로 묶인 것 중 하나만 켜진다. |
-| [Select](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Select.md) | 정해진 목록에서 하나를 고르는 칸. 기본 `select`를 쓰고, 스크립트가 그 위에 Armatura 목록 팝업(Menu와 같은 면)을 얹는다. 휴대폰에서는 같은 목록을 바닥 시트로 연다. |
+| [Select](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Select.md) | 정해진 목록에서 하나를 고르는 칸. 기본 `select`를 쓰고, 스크립트가 그 위에 Cherrie 목록 팝업(Menu와 같은 면)을 얹는다. 휴대폰에서는 같은 목록을 바닥 시트로 연다. |
 | [SelectableCard](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/SelectableCard.md) | 카드 전체를 눌러 고르는 선택지. 요금제·배송 방법처럼 설명이 붙는 선택에 쓴다. |
 | [Slider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Slider.md) | 범위 입력. 네이티브 `input type="range"`를 꾸민 것으로, 끌어서 숫자 값을 고른다. |
 | [Switch](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Switch.md) | 바로 적용되는 켜기·끄기. 누르는 즉시 결과가 반영되는 설정에 쓴다. |

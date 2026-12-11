@@ -50,7 +50,7 @@
     /* 템플릿은 화면에 폴더 이름 대신 「Template」을 뗀 이름(build.py template_label)을 보인다. 주소의 name= 은 폴더 이름 그대로다 */
     const title = (tpl && tpl.label) || c.name;
     /* 탭 제목에는 「템플릿」을 붙인다 — Calendar·Chat·Table 은 같은 이름의 부품 쪽이 있어 탭 제목만으로 갈리지 않는다 */
-    document.title = `${title}${tpl ? " 템플릿" : ""} — Armatura 디자인 시스템`;
+    document.title = `${title}${tpl ? " 템플릿" : ""} — Cherrie 디자인 시스템`;
     const preview = `${ROOT}${c.name}/preview.html`;
 
     /* README 첫 문단의 첫 문장 */
@@ -271,15 +271,21 @@
       /* 이 부품만 불러오기: 이 부품(템플릿)이 쓰는 압축 파일만 이은 묶음 주소 두 줄(parts-url.js, 규칙은 scripts/parts.py 와 같다) */
       if (window.ArmaturaParts && window.SystemParts && window.SystemParts.components[c.name]) {
         const iconHelp = `다른 아이콘을 쓰면 <a class="cherrie-link" href="${esc(S.frame.href("getting-started.html#u-pick"))}">시작하기</a>에서 아이콘을 함께 고르거나, ` +
-          `설치 명령에 ${S.code("--icons <이름>")}을 붙인다. 주소로 부르면 JS 주소의 ${S.code("js/01-icons.min.js")} 바로 앞에 ${S.code("icons/<이름>.min.js")} 항목을 같은 꼴로 더한다.`;
+          `CLI에 ${S.code("--icons <이름>")}을 붙인다. 주소로 부르면 JS 주소의 ${S.code("js/01-icons.min.js")} 바로 앞에 ${S.code("icons/<이름>.min.js")} 항목을 같은 꼴로 더한다.`;
         add("s-load", tpl ? "이 템플릿만 불러오기" : "이 부품만 불러오기", S.partsCode([c.name], [], iconHelp),
-          `이 ${tpl ? "템플릿" : "부품"}이 쓰는 파일만 받는다. 부품을 여럿 쓰면 설치 명령에 이름을 이어 적거나 <a class="cherrie-link" href="${esc(S.frame.href("getting-started.html#u-pick"))}">시작하기</a>에서 함께 고른다.`);
+          `이 ${tpl ? "템플릿" : "부품"}이 쓰는 파일만 받는다. 부품을 여럿 쓰면 CLI에 이름을 이어 적거나 <a class="cherrie-link" href="${esc(S.frame.href("getting-started.html#u-pick"))}">시작하기</a>에서 함께 고른다.`);
       }
 
       /* 코드 */
       if (doc.code.length || doc.codeNotes.length || doc.consumer.length) {
         add("s-code", "코드",
           `${doc.code.map(b => codeBlock(b.text, b.lang)).join("")}${prose(blocks(doc.codeNotes))}${doc.consumer.length ? `<div class="cherrie-stack cherrie-stack--group"><h3 class="cherrie-heading cherrie-heading--3" id="s-consumer">소비자가 주는 것</h3>${prose(blocks(doc.consumer))}</div>` : ""}`);
+      }
+
+      /* React로 쓰기: cherrie/react 가 이 부품을 낼 때만 있다. 글은 build.py(react_doc.py)가 대응표와 타입 선언에서 만든다 */
+      if (doc.react && doc.react.length) {
+        add("s-react", "React로 쓰기", prose(blocks(doc.react)),
+          `${S.code('import { ' + c.name + ' } from "cherrie/react"')}로 가져온다. 설치는 <a class="cherrie-link" href="${esc(S.frame.href("getting-started.html"))}">시작하기</a>의 npm 길을 따른다.`);
       }
 
       /* 클래스·속성·이벤트·토큰 */

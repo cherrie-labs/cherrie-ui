@@ -22,7 +22,7 @@
 | `tools/types/` | 타입 게이트(패키지 해석, checkJs 허용 목록, d.ts ↔ 구현 대조, 공개 타입 `any`, 소비자 시험)와 예외 목록 넷. TypeScript 여러 판·attw·publint·vue-tsc 같은 개발 의존은 이 폴더 안에만 둔다(`docs/maintaining.md` 「타입 게이트」) |
 | `types/` | 패키지에 싣는 타입 자리. 값이 없는 진입점(`cherrie/css` 등)의 `side-effect.d.ts` |
 | `patterns.md`·`copy.md` | 반복 문제의 해법, 표준 문구 |
-| `docs/brand/` | Armatura 상징 SVG·PNG와 쓰는 법(`docs/brand/README.md`) |
+| `docs/brand/` | Cherrie 상징 SVG·PNG와 쓰는 법(`docs/brand/README.md`) |
 | `docs/layout.md`·`examples/layouts/` | 배치 구조(원시 블록 다섯, 쌓임 설계, 옮기기 단계)와 영역 틀·폭 선 조립 예시 아홉 개 |
 | `scripts/` | 만들기와 검사(아래) |
 | `package.json`·`bin/`·`cli/` | npm 패키지 `cherrie`의 꼴과 CLI(`init`·`add`·`update`·`migrate`·`docs`), CLI 시험 `cli/test/`(`docs/maintaining.md` 「npm 패키지와 CLI」) |

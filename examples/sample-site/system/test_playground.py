@@ -3,7 +3,7 @@
     python3 examples/sample-site/system/test_playground.py
 
 임시 components/ 폴더에 템플릿 견본을 만들어, 목록 파일 없이 build.py 가 찾은 Template* 폴더가 놀이터 불러오기에 들어가는지,
-템플릿 미리보기의 standalone.js 줄이 Armatura 세 줄로 바뀌고 상대 주소가 놀이터 쪽 기준으로 바뀌는지,
+템플릿 미리보기의 standalone.js 줄이 Cherrie 세 줄로 바뀌고 상대 주소가 놀이터 쪽 기준으로 바뀌는지,
 견본 테마 목록이 themes/themes.json 에서 오고 CSS 가 없는 테마는 빠지는지,
 미리보기에 글로 넣을 파일(playground-assets.js)이 코드가 부르는 저장소 파일을 모두 담는지 본다."""
 import json
@@ -55,7 +55,7 @@ class TemplateCode(unittest.TestCase):
         data = playground.build(templates, comps, {}, self.root, {})
         self.assertEqual([t["name"] for t in data["templates"]], ["TemplateKanban"])
         code = data["templates"][0]["code"]
-        # 첫 줄(@dsCard)과 standalone.js 가 빠지고 Armatura 세 줄이 <style> 앞에 들어간다
+        # 첫 줄(@dsCard)과 standalone.js 가 빠지고 Cherrie 세 줄이 <style> 앞에 들어간다
         self.assertTrue(code.startswith("<!doctype html>"))
         self.assertNotIn("standalone.js", code)
         a = playground.ASSETS

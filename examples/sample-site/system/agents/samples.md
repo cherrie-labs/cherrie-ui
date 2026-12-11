@@ -1,6 +1,6 @@
 # 샘플 사이트
 
-Armatura 부품으로 만든 샘플 사이트 10곳. 분야와 밀도가 다르다.
+Cherrie 부품으로 만든 샘플 사이트 10곳. 분야와 밀도가 다르다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/samples.html>
 - 원천: <https://yjun1806.github.io/armatura/examples/sample-site/README.md>

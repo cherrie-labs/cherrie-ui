@@ -17,7 +17,7 @@
   const top = `
 <a class="cherrie-app-shell__skip" href="#main">본문으로 건너뛰기</a>
 <div class="cherrie-banner app-note-band" role="status">
-  <p class="cherrie-banner__text"><span class="cherrie-banner__title">예시 화면입니다</span><span class="app-band-more">. 띄움은 Armatura 샘플을 위해 지어낸 서비스이고, 회사·팀·요금·전화번호는 모두 예시 데이터입니다. </span><span class="app-band-sep" aria-hidden="true"> · </span><a class="cherrie-banner__link" href="${SAMPLES}">샘플 모음</a></p>
+  <p class="cherrie-banner__text"><span class="cherrie-banner__title">예시 화면입니다</span><span class="app-band-more">. 띄움은 Cherrie 샘플을 위해 지어낸 서비스이고, 회사·팀·요금·전화번호는 모두 예시 데이터입니다. </span><span class="app-band-sep" aria-hidden="true"> · </span><a class="cherrie-banner__link" href="${SAMPLES}">샘플 모음</a></p>
 </div>
 <div class="cherrie-banner cherrie-banner--brand app-notice" data-cherrie="banner" role="status" id="notice">
   <i class="cherrie-icon cherrie-banner__icon" data-icon="bell"></i>
@@ -82,7 +82,7 @@
     <hr class="cherrie-divider">
     <div class="cherrie-stack cherrie-stack--tight">
       <p class="cherrie-text cherrie-text--sm cherrie-text--subtle">(주)띄움(예시 회사) · 사업자등록번호 000-00-00000 · 통신판매업 신고 제0000-예시-0000호 · 서울특별시 예시구 예시로 00</p>
-      <p class="cherrie-text cherrie-text--sm cherrie-text--subtle">띄움은 Armatura 디자인 시스템의 샘플 화면입니다. 회사·상품·요금·번호는 지어낸 것이고, 이 화면에서 누른 것은 어디에도 저장되지 않습니다.</p>
+      <p class="cherrie-text cherrie-text--sm cherrie-text--subtle">띄움은 Cherrie 디자인 시스템의 샘플 화면입니다. 회사·상품·요금·번호는 지어낸 것이고, 이 화면에서 누른 것은 어디에도 저장되지 않습니다.</p>
     </div>
   </div>
 </footer>`;

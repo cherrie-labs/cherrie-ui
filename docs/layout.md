@@ -184,7 +184,7 @@
 | 5 | 뜨는 면을 옮긴다. Drawer·BottomSheet·MobileMenu·Dialog의 겉 틀을 `cherrie-layer`로, 말풍선·토스트를 `popover`로 | `--cherrie-z-overlay` 이상 토큰 사용 0. 「뜬 면이 맨 위」·「날 z-index」 관문 | |
 | 6 | 옛 CSS·JS를 지우고 CHANGELOG·USING.md·`dist/AGENTS.armatura.md`를 고친다 | `dist/armatura.css` 크기를 전후로 적는다 | |
 
-호환은 단계 1~5 동안 옛 클래스의 CSS를 그대로 두는 것으로 한다. 옛 마크업은 감싸는 요소가 두 겹이고 사이드바가 두 벌이라, 새 규칙에 옛 클래스 이름만 붙여서는 같은 그림이 나오지 않는다. Armatura를 복사해 간 프로젝트에는 codemod 스크립트와 아래 대응표를 준다.
+호환은 단계 1~5 동안 옛 클래스의 CSS를 그대로 두는 것으로 한다. 옛 마크업은 감싸는 요소가 두 겹이고 사이드바가 두 벌이라, 새 규칙에 옛 클래스 이름만 붙여서는 같은 그림이 나오지 않는다. Cherrie를 복사해 간 프로젝트에는 codemod 스크립트와 아래 대응표를 준다.
 
 ### 대응표
 

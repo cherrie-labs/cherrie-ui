@@ -6,7 +6,7 @@
    조각: 시나리오, 데이터 불러오기(불러오는 중·오류·다시 시도), 글자 꼴(esc·inline·code), 빈 상태.
    값은 build.py 가 만든 window.SystemData 에서만 가져온다. 구역·탐색 나무·검색 색인도 data.js 의 nav·search 다.
 
-   새 쪽의 뼈대(이 순서로 둔다 — 틀은 이 파일이 bundle.js 보다 먼저 그려, Armatura 가 처음 훑을 때 완성된 마크업을 본다):
+   새 쪽의 뼈대(이 순서로 둔다 — 틀은 이 파일이 bundle.js 보다 먼저 그려, Cherrie 스크립트가 처음 훑을 때 완성된 마크업을 본다):
      <html lang="ko" data-density="regular"> … <body class="cherrie-root" data-page="<nav 의 key>">
      <a class="cherrie-app-shell__skip" href="#main">본문으로 건너뛰기</a>
      <div class="cherrie-page-shell cherrie-page-shell--fold-lg" data-shell="frame">
@@ -88,11 +88,11 @@
     const inIcons = P.resolve(names, D, icons).js.filter(p => p.startsWith("icons/")).map(p => p.slice(6, -7));
     const iconLine = (inIcons.length ? `든 아이콘 ${inIcons.length}개: ${inIcons.map(n => `\`${n}\``).join(" · ")}. ` : "든 아이콘이 없다. ") +
       "여기 없는 아이콘(`data-icon`)을 쓰면 그 아이콘은 그려지지 않고 콘솔에 「Armatura: 없는 아이콘」 경고만 남는다.";
-    /* 설치 명령(install.sh)이 첫 길이다. 제품 폴더에 고른 부품만 담은 두 파일을 넣는다. 주소는 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에 쓴다 */
-    const install = `curl -fsSL ${D.pages}install.sh | sh -s -- add ${names.length ? names.join(" ") : "<부품 이름…>"}` +
+    /* CLI(npx cherrie add)가 첫 길이다. 제품 폴더에 고른 부품만 담은 두 파일을 넣는다. 주소는 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에 쓴다 */
+    const install = `npx cherrie add ${names.length ? names.join(" ") : "<부품 이름…>"}` +
       (icons.length ? ` --icons ${icons.join(",")}` : "");
     return `<div class="cherrie-stack cherrie-stack--item" data-parts-code>` +
-      `<p class="cherrie-text cherrie-text--sm">제품 폴더에 파일로 넣는다. 고른 부품만 담은 ${code("armatura/armatura.css")}·${code("armatura.js")}가 생기고, 부품을 더하거나 판을 올릴 때 같은 명령(${code("add")}·${code("update")})을 다시 쓴다.</p>` +
+      `<p class="cherrie-text cherrie-text--sm">제품 폴더에 파일로 넣는다. 고른 부품만 담은 ${code("cherrie/cherrie.css")}·${code("cherrie.js")}가 생기고, 부품을 더하거나 판을 올릴 때 같은 명령(${code("add")}·${code("update")})을 다시 쓴다. React 앱은 ${code("npm i cherrie")} 뒤 ${code("cherrie/react")}에서 가져온다.</p>` +
       `<figure class="cherrie-code-block cherrie-code-block--wrap" data-cherrie="code-block" data-lang="bash" data-parts-install><pre><code>${esc(install)}</code></pre></figure>` +
       `<p class="cherrie-text cherrie-text--sm" data-parts-size>파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 주소로 부른다. ${esc(size)}</p>` +
       `<figure class="cherrie-code-block cherrie-code-block--wrap" data-cherrie="code-block" data-lang="html" data-max-height="200"><pre><code>${esc(P.html(u).join("\n"))}</code></pre></figure>` +
@@ -269,14 +269,16 @@
       return `<li><a class="cherrie-sidebar__item" href="${esc(sec.external ? sec.href : href(sec.href))}"${on ? ' aria-current="page"' : ""}>${icon(SECTION_ICON[sec.id] || "file-text")}<span class="cherrie-sidebar__label">${esc(sec.label)}</span></a></li>`;
     }).join("")}</ul></div>`;
   }
-  /* 상표: Armatura 상징(docs/brand/mark.svg 와 같은 도형) + 이름. ㄱ 은 currentColor 라 상표 글자색(--cherrie-text)을 따라 어두운 테마에서 밝아지고,
+  /* 상표: Cherrie 상징(docs/brand/mark.svg 와 같은 도형) + 이름. ㄱ 은 currentColor 라 상표 글자색(--cherrie-text)을 따라 어두운 테마에서 밝아지고,
      본문 면은 체리 키 색(brand-400 #E64885)으로 고정한다 — 상징의 색은 테마로 바꾸지 않는다(docs/brand/README.md).
-     링크 이름은 글자 「Armatura」 하나다. 상징은 aria-hidden 이라 읽지 않는다 */
+     링크 이름은 글자 「Cherrie」 하나다. 상징은 aria-hidden 이라 읽지 않는다 */
   /* 판 표기: 공개 사이트에 올릴 사본에서만 배포 작업(scripts/versioning.py stamp)이 이 값을 「v0.1.12」 같은 태그로 바꾼다.
      저장소에 커밋된 값은 자리표시라 로컬 사본(file://)에서는 판 표기를 그리지 않는다. 마크업은 versioning.py 의 version_link 와 같다 */
   const SITE_VERSION = "__ARMATURA_VERSION__";
+  /* 저장소 주소는 data.js 의 repo(build.py ← scripts/versioning.py 의 REPO)에서만 읽는다 */
+  const REPO_URL = ((window.SystemData || {}).repo || {}).url || "";
   const versionLink = () => /^v\d+\.\d+\.\d+$/.test(SITE_VERSION)
-    ? `<a class="cherrie-btn cherrie-btn--text cherrie-btn--sm app-top-version" href="https://github.com/yjun1806/armatura/releases/tag/${SITE_VERSION}" aria-label="${SITE_VERSION} 릴리스 노트">${SITE_VERSION}</a>` : "";
+    ? `<a class="cherrie-btn cherrie-btn--text cherrie-btn--sm app-top-version" href="${REPO_URL}/releases/tag/${SITE_VERSION}" aria-label="${SITE_VERSION} 릴리스 노트">${SITE_VERSION}</a>` : "";
   const BRAND_MARK = '<svg class="app-brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 4H40A4 4 0 0 1 44 8V12A4 4 0 0 1 40 16H20A4 4 0 0 0 16 20V40A4 4 0 0 1 12 44H8A4 4 0 0 1 4 40V8A4 4 0 0 1 8 4Z" fill="currentColor"/><rect x="21" y="21" width="23" height="23" rx="5" fill="#E64885"/></svg>';
   function renderShell(shell) {
     const main = shell.querySelector(":scope > .cherrie-page");
@@ -288,12 +290,12 @@
     const searchBtn = `<span class="cherrie-tooltip-anchor" data-cherrie="tooltip"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon app-top-search" data-cherrie-open="docs-search" aria-haspopup="dialog" aria-label="검색 ${mod === "⌘" ? "⌘K" : "Ctrl+K"}" aria-keyshortcuts="Meta+K Control+K" aria-describedby="tip-search"><i class="cherrie-icon" data-icon="magnifying-glass"></i></button>${tip("tip-search", `검색 <span class="cherrie-kbd-combo"><kbd class="cherrie-kbd cherrie-kbd--sm">${mod}</kbd><kbd class="cherrie-kbd cherrie-kbd--sm">K</kbd></span>`)}</span>`;
     const themeBtn = `<span class="cherrie-tooltip-anchor" data-cherrie="tooltip"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon app-top-theme" data-theme-toggle aria-describedby="tip-theme"><span class="app-top-theme__icon" data-theme-icon="dark"><i class="cherrie-icon" data-icon="moon"></i></span><span class="app-top-theme__icon" data-theme-icon="light" hidden><i class="cherrie-icon" data-icon="sun"></i></span></button>${tip("tip-theme", "어두운 테마", true)}</span>`;
     /* 원본 저장소. 새 탭으로 열지 않는다(문서 사이트 안 다른 링크와 같게) */
-    const repoBtn = `<span class="cherrie-tooltip-anchor" data-cherrie="tooltip"><a class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon app-top-repo" href="https://github.com/yjun1806/armatura" aria-label="GitHub 저장소" aria-describedby="tip-repo"><i class="cherrie-icon" data-icon="github-logo"></i></a>${tip("tip-repo", "GitHub 저장소", true)}</span>`;
+    const repoBtn = `<span class="cherrie-tooltip-anchor" data-cherrie="tooltip"><a class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon app-top-repo" href="${REPO_URL}" aria-label="GitHub 저장소" aria-describedby="tip-repo"><i class="cherrie-icon" data-icon="github-logo"></i></a>${tip("tip-repo", "GitHub 저장소", true)}</span>`;
     const start = `<a class="cherrie-btn cherrie-btn--primary cherrie-btn--pill app-top-start" href="${esc(href("getting-started.html"))}"${currentKey === "getting-started" ? ' aria-current="page"' : ""}>시작하기</a>`;
     const top = document.createElement("header");
     top.className = "cherrie-top-nav cherrie-top-nav--full cherrie-top-nav--center";
     top.setAttribute("data-cherrie", "top-nav");
-    top.innerHTML = `<div class="cherrie-top-nav__inner"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-top-nav__toggle" data-cherrie-open="site-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="cherrie-icon" data-icon="list"></i></button><a class="cherrie-top-nav__brand app-brand" href="${esc(href("index.html"))}">${BRAND_MARK}Armatura</a><nav class="cherrie-top-nav__links" aria-label="구역">${sectionLinks()}</nav><div class="cherrie-top-nav__actions">${versionLink()}${searchBtn}${themeBtn}${repoBtn}${start}</div></div>`;
+    top.innerHTML = `<div class="cherrie-top-nav__inner"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-top-nav__toggle" data-cherrie-open="site-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="cherrie-icon" data-icon="list"></i></button><a class="cherrie-top-nav__brand app-brand" href="${esc(href("index.html"))}">${BRAND_MARK}Cherrie</a><nav class="cherrie-top-nav__links" aria-label="구역">${sectionLinks()}</nav><div class="cherrie-top-nav__actions">${versionLink()}${searchBtn}${themeBtn}${repoBtn}${start}</div></div>`;
     /* 쪽 HTML 의 정적 겉 틀 뼈대(build.py 의 shell.py, data-shell-static)는 같은 자리의 진짜 틀로 바꾼다 — 첫 그리기와 같은 자리다 */
     const staticTop = shell.previousElementSibling && shell.previousElementSibling.matches(".cherrie-top-nav[data-shell-static]") ? shell.previousElementSibling : null;
     if (staticTop) staticTop.replaceWith(top); else shell.parentNode.insertBefore(top, shell);
@@ -310,7 +312,7 @@
     drawer.id = "site-menu";
     drawer.setAttribute("data-cherrie", "drawer");
     drawer.setAttribute("aria-labelledby", "site-menu-title");
-    drawer.innerHTML = `<section class="cherrie-drawer cherrie-drawer--left"><div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title" id="site-menu-title">Armatura</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div><div class="cherrie-drawer__body"><nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="전체 메뉴">${sectionItems()}${HAS_SIDE ? tree("m", SIDE_GROUPS) : ""}<div data-filter-room aria-hidden="true"></div></nav></div></section>`;
+    drawer.innerHTML = `<section class="cherrie-drawer cherrie-drawer--left"><div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title" id="site-menu-title">Cherrie</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div><div class="cherrie-drawer__body"><nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="전체 메뉴">${sectionItems()}${HAS_SIDE ? tree("m", SIDE_GROUPS) : ""}<div data-filter-room aria-hidden="true"></div></nav></div></section>`;
     document.body.appendChild(drawer);
     /* 서랍은 막대가 접히는 폭(1023px 이하)에서만 쓴다. 연 채 창을 넓히면 구역 링크·왼쪽 탐색이 다시 보이므로 서랍을 닫는다.
        서랍이 body 에 있어 앱 틀의 넓은 화면 숨김 규칙이 걸리지 않고, CSS 로 숨기기만 하면 열린 <dialog> 가 쪽을 계속 막는다 */

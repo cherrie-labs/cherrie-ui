@@ -19,7 +19,7 @@ class RenderTest(unittest.TestCase):
         text = br.render()
         for _, title, _, label, _ in br.SOURCES:
             self.assertIn(f"\n## {label}\n", text, title)
-        self.assertTrue(text.startswith("# Armatura 규칙 요약\n"))
+        self.assertTrue(text.startswith("# Cherrie 규칙 요약\n"))
         self.assertIn(br.GENERATED, text.split("\n")[2])
 
     def test_using_sections_are_verbatim(self):
@@ -28,7 +28,7 @@ class RenderTest(unittest.TestCase):
         using = (ROOT / "USING.md").read_text(encoding="utf-8")
         for title, level in (("먼저 읽을 것", 2), ("3. 프로젝트에 넣는다", 3), ("4. 밀도와 폭을 고른다", 3), ("5. 화면을 짠다", 3), ("하지 말 것", 2)):
             self.assertIn(br.origin_paths(br.section(using, title, level, "USING.md")), text, title)
-        self.assertIn("| React·Vue·Svelte |", text)
+        self.assertIn("| Vue·Svelte |", text)
 
     def test_readme_spacing_and_state_color_are_included(self):
         text = br.render()
@@ -39,13 +39,14 @@ class RenderTest(unittest.TestCase):
         self.assertIn("| `body-sm` | 13/20 |", text)  # 「글자」 항목 안 표도 옮긴다
 
     def test_repo_paths_are_marked_as_origin(self):
-        # 제품 루트에 놓이는 파일이라 원본 경로는 「<Armatura 원본>/」으로 시작한다. 제품 쪽 경로·이름은 그대로다
+        # 제품 루트에 놓이는 파일이라 원본 경로는 「<Cherrie 원본>/」으로 시작한다. 제품 쪽 경로·이름은 그대로다
         text = br.render()
         reading = text.split("\n## 먼저 읽을 것\n", 1)[1].split("\n## ", 1)[0]
-        for path in ("docs/principles.md", "docs/foundations/", "components/<이름>/README.md", "components/Template*/", "patterns.md", "copy.md"):
+        for path in ("docs/principles.md", "docs/foundations/", "components/<이름>/README.md", "docs/layout.md", "examples/layouts/", "patterns.md", "copy.md"):
             self.assertIn(f"`{br.ORIGIN}/{path}`", reading, path)
-        self.assertNotIn("1. `docs/principles.md`", text)
-        for kept in ("`vendor/armatura/`", "`armatura.css`", "`preview.html`", "`https://cdn.jsdelivr.net/"):
+        self.assertNotIn("원본에서는 `docs/principles.md`", text)
+        # 제품 폴더의 파일(cherrie.css·cherrie.js)과 패키지 경로(cherrie/css)는 원본 경로가 아니다
+        for kept in ("`cherrie.css`", "`cherrie/css`", "`cherrie/react`", "`preview.html`", "`https://cdn.jsdelivr.net/"):
             self.assertIn(kept, text)
         self.assertEqual(br.origin_paths("```\nscripts/build_dist.py `README.md`\n```"), "```\nscripts/build_dist.py `README.md`\n```")
 
@@ -133,6 +134,7 @@ class GettingStartedIdsTest(unittest.TestCase):
         import guides
         ids = {s["title"]: s["id"] for s in guides.using()["sections"]}
         self.assertEqual(ids, {"AI 도구에 붙여 넣기": "u-paste", "먼저 읽을 것": "u-1", "절차": "u-2",
+                               "Tailwind와 함께 쓰기": "u-tailwind", "TypeScript": "u-typescript", "0.1에서 옮기기": "u-migrate", "판": "u-version",
                                "내 코드가 규칙을 지키나": "u-check", "변형하고 확장하는 법": "u-extend", "아티팩트에서": "u-3", "하지 말 것": "u-4"})
         js = (ROOT / "examples" / "sample-site" / "system" / "assets" / "foundations.js").read_text(encoding="utf-8")
         self.assertIn("getting-started.html#u-check", js)

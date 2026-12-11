@@ -1,6 +1,6 @@
 # 브라우저와 스크립트
 
-Armatura가 기대는 브라우저 기능과 `components/bundle.js`의 행동 규칙이다.
+Cherrie가 기대는 브라우저 기능과 `components/bundle.js`의 행동 규칙이다.
 
 ## 브라우저와 플랫폼 기능
 

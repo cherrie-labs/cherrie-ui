@@ -300,7 +300,7 @@ ${body}
       if (toast) toast.show({ tone: "warning", title: "주소를 복사하지 못했습니다", text: "주소 막대의 주소를 직접 복사해 주세요. 지금 코드가 이미 담겨 있습니다." });
     }
   });
-  /* 상대 주소를 이 쪽 기준 절대 주소로: 내려받은 파일을 어디에 두어도 같은 Armatura 파일을 부른다 */
+  /* 상대 주소를 이 쪽 기준 절대 주소로: 내려받은 파일을 어디에 두어도 같은 Cherrie 파일을 부른다 */
   function absolute(text) {
     return text.replace(/(\s(?:src|href)=")([^"]*)(")/g, (m, a, url, b) => {
       if (!url || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\$\{)/i.test(url)) return m;
