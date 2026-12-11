@@ -118,7 +118,7 @@ class PasteTest(unittest.TestCase):
         self.assertIsNotNone(prompt, "안내문 코드 블록(```text)이 없다")
         text = prompt.group(1)
         urls = re.findall(r"https://\S+", text)
-        self.assertEqual(urls, ["https://yjun1806.github.io/armatura/llms.txt"], text)
+        self.assertEqual(urls, ["https://cherrie-labs.github.io/cherrie-ui/llms.txt"], text)
         # 공개 주소가 가리키는 파일(루트 llms.txt)이 원본에 있고 「시작 순서」 절을 둔다
         llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
         self.assertIn("## 시작 순서", llms)

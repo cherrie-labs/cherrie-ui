@@ -6,8 +6,8 @@
 | --- | --- |
 | `AGENTS.md`(이 파일) | 링크·저장소에서 시작하는 순서, 문서 사이트 주소를 짝 문서 주소로 바꾸는 규칙 |
 | [`dist/AGENTS.cherrie.md`](dist/AGENTS.cherrie.md) | 규칙 요약. CLI가 제품의 `cherrie/AGENTS.cherrie.md`로 넣고, 제품의 `AGENTS.md`가 가리킨다 |
-| [`llms.txt`](llms.txt) | 짝 문서 전체 목록(종류별). 공개 주소 https://yjun1806.github.io/armatura/llms.txt |
-| [`skills/armatura/SKILL.md`](skills/armatura/SKILL.md) | 같은 순서를 Claude Code 스킬로 묶은 것 |
+| [`llms.txt`](llms.txt) | 짝 문서 전체 목록(종류별). 공개 주소 https://cherrie-labs.github.io/cherrie-ui/llms.txt |
+| [`skills/cherrie/SKILL.md`](skills/cherrie/SKILL.md) | 같은 순서를 Claude Code 스킬로 묶은 것 |
 
 짝 문서는 문서 사이트 쪽마다 하나씩 있는 에이전트용 마크다운이다(`examples/sample-site/system/agents/`). 불러올 파일, 마크업, 해야 할 것과 하지 말 것, 좁은 폭, 접근성, 관련 문서, 끝나면 확인할 것을 한 파일에 담는다. 짝 문서와 문서 사이트에는 가져다 쓰는 데 필요한 글만 있다. 이 저장소를 빌드·검사하는 절차는 아래 「이 저장소를 고치는 일이면」이 가리키는 저장소 문서에 있다.
 
@@ -26,19 +26,19 @@
 | `…/system/component.html?name=<이름>` (컴포넌트) | `…/system/agents/components/<이름>.md` |
 | `…/system/component.html?name=Template<이름>` (템플릿) | `…/system/agents/templates/<이름>.md` (앞의 `Template`을 뗀다) |
 | `…/system/templates.html#preview=Template<이름>` (템플릿 보기 창) | `…/system/agents/templates/<이름>.md` (앞의 `Template`을 뗀다) |
-| `https://yjun1806.github.io/armatura/components/<이름>/preview.html` (미리보기만 연 창) | `…/system/agents/components/<이름>.md`. 이름이 `Template`으로 시작하면 그 말을 뗀 `…/system/agents/templates/<이름>.md` |
+| `https://cherrie-labs.github.io/cherrie-ui/components/<이름>/preview.html` (미리보기만 연 창) | `…/system/agents/components/<이름>.md`. 이름이 `Template`으로 시작하면 그 말을 뗀 `…/system/agents/templates/<이름>.md` |
 | `…/system/foundations-<쪽>.html` (기초) | `…/system/agents/foundations/<쪽>.md` |
 | `…/system/samples.html?site=<폴더>` (샘플 사이트 설명) | `…/system/agents/samples/<폴더>.md` |
-| `https://yjun1806.github.io/armatura/examples/sample-site/<폴더>/<쪽>.html` (샘플 사이트의 쪽) | `…/system/agents/samples/<폴더>.md` |
+| `https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/<폴더>/<쪽>.html` (샘플 사이트의 쪽) | `…/system/agents/samples/<폴더>.md` |
 | `…/system/component.html` (이름 없음) | `…/system/agents/components.md` |
 | `…/system/theme-preview.html` (테마 쪽 안의 견본 화면) | `…/system/agents/themes.md` |
 | `…/system/<쪽>.html` (위에 없는 쪽) | `…/system/agents/<쪽>.md` |
-| `https://yjun1806.github.io/armatura/` · `https://yjun1806.github.io/armatura/examples/sample-site/` · `…/system/` (첫 화면) | `…/system/agents/index.md` |
+| `https://cherrie-labs.github.io/cherrie-ui/` · `https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/` · `…/system/` (첫 화면) | `…/system/agents/index.md` |
 
-`…/system/`은 `https://yjun1806.github.io/armatura/examples/sample-site/system/`이다. `file://`로 받은 저장소 안 주소도 같은 규칙으로 바꾸고, 그 저장소의 `examples/sample-site/system/agents/` 파일을 연다. `#preview=`는 그 값(템플릿 이름)만 쓰고 뒤의 `&width=`·`&theme=`는 뗀다. 그 밖의 `#…` 절 주소와 `scenario`·`theme`·`example` 같은 다른 쿼리는 떼고 연다.
+`…/system/`은 `https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/`이다. `file://`로 받은 저장소 안 주소도 같은 규칙으로 바꾸고, 그 저장소의 `examples/sample-site/system/agents/` 파일을 연다. `#preview=`는 그 값(템플릿 이름)만 쓰고 뒤의 `&width=`·`&theme=`는 뗀다. 그 밖의 `#…` 절 주소와 `scenario`·`theme`·`example` 같은 다른 쿼리는 떼고 연다.
 <!-- /agents.py -->
 
-링크 없이 「Cherrie로 만들어」(옛 이름 「Armatura로 만들어」)만 받았으면 템플릿 목록 짝 문서(https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates.md)에서 가장 가까운 화면 견본을 고르고 1번 대신 그 짝 문서를 연다.
+링크 없이 「Cherrie로 만들어」(옛 이름 「Armatura로 만들어」)만 받았으면 템플릿 목록 짝 문서(https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/templates.md)에서 가장 가까운 화면 견본을 고르고 1번 대신 그 짝 문서를 연다.
 
 ## 이 저장소를 고치는 일이면
 

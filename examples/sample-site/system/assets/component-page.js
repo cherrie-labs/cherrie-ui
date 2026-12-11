@@ -50,7 +50,7 @@
     /* 템플릿은 화면에 폴더 이름 대신 「Template」을 뗀 이름(build.py template_label)을 보인다. 주소의 name= 은 폴더 이름 그대로다 */
     const title = (tpl && tpl.label) || c.name;
     /* 탭 제목에는 「템플릿」을 붙인다 — Calendar·Chat·Table 은 같은 이름의 부품 쪽이 있어 탭 제목만으로 갈리지 않는다 */
-    document.title = `${title}${tpl ? " 템플릿" : ""} — Cherrie 디자인 시스템`;
+    document.title = `${title}${tpl ? " 템플릿" : ""} — Cherrie UI 디자인 시스템`;
     const preview = `${ROOT}${c.name}/preview.html`;
 
     /* README 첫 문단의 첫 문장 */
@@ -269,7 +269,7 @@
         `${example({ src: preview, title: `${title} 미리보기 · 390px`, width: "390" })}${doc.narrow.length ? prose(blocks(doc.narrow)) : ""}`);
 
       /* 이 부품만 불러오기: 이 부품(템플릿)이 쓰는 압축 파일만 이은 묶음 주소 두 줄(parts-url.js, 규칙은 scripts/parts.py 와 같다) */
-      if (window.ArmaturaParts && window.SystemParts && window.SystemParts.components[c.name]) {
+      if (window.CherrieParts && window.SystemParts && window.SystemParts.components[c.name]) {
         const iconHelp = `다른 아이콘을 쓰면 <a class="cherrie-link" href="${esc(S.frame.href("getting-started.html#u-pick"))}">시작하기</a>에서 아이콘을 함께 고르거나, ` +
           `CLI에 ${S.code("--icons <이름>")}을 붙인다. 주소로 부르면 JS 주소의 ${S.code("js/01-icons.min.js")} 바로 앞에 ${S.code("icons/<이름>.min.js")} 항목을 같은 꼴로 더한다.`;
         add("s-load", tpl ? "이 템플릿만 불러오기" : "이 부품만 불러오기", S.partsCode([c.name], [], iconHelp),

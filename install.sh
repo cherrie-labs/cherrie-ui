@@ -2,8 +2,8 @@
 # Cherrie 설치 스크립트. 쓰는 부품만 골라 제품 안 한 폴더(기본 cherrie/)에 CSS·JS 한 쌍으로 넣는다.
 # curl 과 sh 만 쓴다(jq·Python·Node 없이). Node 가 있으면 같은 일을 하는 CLI(npx @cherrie-labs/ui add …)를 쓴다.
 #
-#   curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Button Dialog
-#   curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- help
+#   curl -fsSL https://cherrie-labs.github.io/cherrie-ui/install.sh | sh -s -- add Button Dialog
+#   curl -fsSL https://cherrie-labs.github.io/cherrie-ui/install.sh | sh -s -- help
 #
 # 판(v0.2.N)마다 jsDelivr 의 그 태그 파일을 받는다. 받은 판과 부품은 <폴더>/cherrie.json 에 적고,
 # add·remove·update 는 이 기록으로 두 파일을 처음부터 다시 만든다. 그래서 두 파일은 손으로 고치지 않는다.
@@ -12,10 +12,10 @@
 # 0.1 판이 남긴 폴더(armatura/armatura.json)는 update --from-armatura 로 옮긴다. 옛 파일은 지우지 않고 .bak 을 붙여 남긴다.
 set -eu
 
-REPO="yjun1806/armatura"
+REPO="cherrie-labs/cherrie-ui"
 # Pages 에 올린 사본에서는 scripts/versioning.py stamp 가 이 줄에 그 판을 넣는다. 비었으면 GitHub 의 가장 새 릴리스를 묻는다
 DEFAULT_TAG=""
-DOCS="https://yjun1806.github.io/armatura/examples/sample-site/system/"
+DOCS="https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/"
 
 say() { printf '%s\n' "$*"; }
 die() { printf 'cherrie: %s\n' "$*" >&2; exit 1; }

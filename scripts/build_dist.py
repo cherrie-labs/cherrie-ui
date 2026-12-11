@@ -345,9 +345,9 @@ def build_parts(out, man, full_css, full_js):
         size[PARTS + rel] = r["br"]
     data = {
         "note": PARTS_NOTE,
-        "repo": "yjun1806/armatura",
+        "repo": "cherrie-labs/cherrie-ui",
         "cdn": "https://cdn.jsdelivr.net/combine/",
-        "pages": "https://yjun1806.github.io/armatura/",
+        "pages": "https://cherrie-labs.github.io/cherrie-ui/",
         "dir": PARTS,
         "limit": URL_LIMIT,
         "tokens": "tokens.min.css",

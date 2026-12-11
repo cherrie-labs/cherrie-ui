@@ -1,18 +1,18 @@
-# Cherrie
+# Cherrie UI
 
-Cherrie는 헤드리스 층과 디자인 층 두 겹으로 된 웹 디자인 시스템이다. 헤드리스 층은 부품의 행동과 접근성만 맡고, 디자인 층은 CSS 변수 토큰과 `cherrie-` 클래스의 부품 CSS다. 화면 견본(템플릿) 21종을 포함해 컴포넌트 122개가 있고, HTML 마크업과 React 양쪽에서 쓴다.
+Cherrie UI는 헤드리스 층과 디자인 층 두 겹으로 된 웹 디자인 시스템이다. 헤드리스 층은 부품의 행동과 접근성만 맡고, 디자인 층은 CSS 변수 토큰과 `cherrie-` 클래스의 부품 CSS다. 화면 견본(템플릿) 21종을 포함해 컴포넌트 122개가 있고, HTML 마크업과 React 양쪽에서 쓴다.
 
-- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/index.html>
-- 원천: <https://yjun1806.github.io/armatura/README.md>
-- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
-- 판: 개발 사본이라 판 번호가 없다. 공개 사이트는 배포할 때 이 줄에 판 번호를 찍는다. 판 목록과 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>.
+- 사람이 보는 쪽: <https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/index.html>
+- 원천: <https://cherrie-labs.github.io/cherrie-ui/README.md>
+- 짝 문서 전체 목록: <https://cherrie-labs.github.io/cherrie-ui/llms.txt>
+- 판: 개발 사본이라 판 번호가 없다. 공개 사이트는 배포할 때 이 줄에 판 번호를 찍는다. 판 목록과 바뀐 내용은 <https://github.com/cherrie-labs/cherrie-ui/releases>.
 
 ## 시작 순서
 
-1. 받은 쪽의 짝 문서를 연다(「문서 사이트 주소 → 짝 문서」 표). 링크를 받지 않았으면 [템플릿](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates.md)에서 가장 가까운 화면 견본을 고른다.
-2. 길을 고른다. React 앱이면 `npm i @cherrie-labs/ui` 뒤 `import "@cherrie-labs/ui/css";`와 `@cherrie-labs/ui/react`의 부품을 쓴다(짝 문서 「React로 쓰기」). 프레임워크 없는 HTML이면 CLI `npx @cherrie-labs/ui add <부품 이름…>`으로 제품 폴더 `cherrie/`에 고른 부품만 담은 `cherrie.css`·`cherrie.js`를 넣는다(짝 문서 「불러올 파일」 첫 코드). 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 「불러올 파일」의 묶음 주소를 쓰고, 부품이 여럿이면 합치기 규칙대로 한 묶음으로 합친다. 모양을 직접 정하려면 헤드리스 층만 쓴다([헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md), Tailwind는 [Tailwind](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tailwind.md)). 어느 길이든 글꼴 두 줄을 넣는다.
-3. 규칙 요약을 읽는다. CLI(`npx @cherrie-labs/ui init`·`add`)가 `cherrie/AGENTS.cherrie.md`로 함께 넣고, 공개 주소는 <https://yjun1806.github.io/armatura/dist/AGENTS.cherrie.md>다. 제품 `AGENTS.md`(없으면 `CLAUDE.md`)가 그 파일을 가리키게 한다.
-4. 짝 문서의 「마크업」(React면 「React로 쓰기」)을 옮긴다. 쓰는 부품마다 그 부품 짝 문서의 「하지 말 것」을 지킨다. 원칙은 [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md), 문구는 [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md).
+1. 받은 쪽의 짝 문서를 연다(「문서 사이트 주소 → 짝 문서」 표). 링크를 받지 않았으면 [템플릿](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/templates.md)에서 가장 가까운 화면 견본을 고른다.
+2. 길을 고른다. React 앱이면 `npm i @cherrie-labs/ui` 뒤 `import "@cherrie-labs/ui/css";`와 `@cherrie-labs/ui/react`의 부품을 쓴다(짝 문서 「React로 쓰기」). 프레임워크 없는 HTML이면 CLI `npx @cherrie-labs/ui add <부품 이름…>`으로 제품 폴더 `cherrie/`에 고른 부품만 담은 `cherrie.css`·`cherrie.js`를 넣는다(짝 문서 「불러올 파일」 첫 코드). 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 「불러올 파일」의 묶음 주소를 쓰고, 부품이 여럿이면 합치기 규칙대로 한 묶음으로 합친다. 모양을 직접 정하려면 헤드리스 층만 쓴다([헤드리스 층](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/headless.md), Tailwind는 [Tailwind](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/tailwind.md)). 어느 길이든 글꼴 두 줄을 넣는다.
+3. 규칙 요약을 읽는다. CLI(`npx @cherrie-labs/ui init`·`add`)가 `cherrie/AGENTS.cherrie.md`로 함께 넣고, 공개 주소는 <https://cherrie-labs.github.io/cherrie-ui/dist/AGENTS.cherrie.md>다. 제품 `AGENTS.md`(없으면 `CLAUDE.md`)가 그 파일을 가리키게 한다.
+4. 짝 문서의 「마크업」(React면 「React로 쓰기」)을 옮긴다. 쓰는 부품마다 그 부품 짝 문서의 「하지 말 것」을 지킨다. 원칙은 [원칙](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/principles.md), 문구는 [문구](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/content.md).
 5. 짝 문서의 「끝나면 확인할 것」을 돈다.
 
 ## 문서 사이트 주소 → 짝 문서
@@ -24,18 +24,18 @@ Cherrie는 헤드리스 층과 디자인 층 두 겹으로 된 웹 디자인 시
 | `…/system/component.html?name=<이름>` (컴포넌트) | `…/system/agents/components/<이름>.md` |
 | `…/system/component.html?name=Template<이름>` (템플릿) | `…/system/agents/templates/<이름>.md` (앞의 `Template`을 뗀다) |
 | `…/system/templates.html#preview=Template<이름>` (템플릿 보기 창) | `…/system/agents/templates/<이름>.md` (앞의 `Template`을 뗀다) |
-| `https://yjun1806.github.io/armatura/components/<이름>/preview.html` (미리보기만 연 창) | `…/system/agents/components/<이름>.md`. 이름이 `Template`으로 시작하면 그 말을 뗀 `…/system/agents/templates/<이름>.md` |
+| `https://cherrie-labs.github.io/cherrie-ui/components/<이름>/preview.html` (미리보기만 연 창) | `…/system/agents/components/<이름>.md`. 이름이 `Template`으로 시작하면 그 말을 뗀 `…/system/agents/templates/<이름>.md` |
 | `…/system/foundations-<쪽>.html` (기초) | `…/system/agents/foundations/<쪽>.md` |
 | `…/system/samples.html?site=<폴더>` (샘플 사이트 설명) | `…/system/agents/samples/<폴더>.md` |
-| `https://yjun1806.github.io/armatura/examples/sample-site/<폴더>/<쪽>.html` (샘플 사이트의 쪽) | `…/system/agents/samples/<폴더>.md` |
+| `https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/<폴더>/<쪽>.html` (샘플 사이트의 쪽) | `…/system/agents/samples/<폴더>.md` |
 | `…/system/component.html` (이름 없음) | `…/system/agents/components.md` |
 | `…/system/theme-preview.html` (테마 쪽 안의 견본 화면) | `…/system/agents/themes.md` |
 | `…/system/<쪽>.html` (위에 없는 쪽) | `…/system/agents/<쪽>.md` |
-| `https://yjun1806.github.io/armatura/` · `https://yjun1806.github.io/armatura/examples/sample-site/` · `…/system/` (첫 화면) | `…/system/agents/index.md` |
+| `https://cherrie-labs.github.io/cherrie-ui/` · `https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/` · `…/system/` (첫 화면) | `…/system/agents/index.md` |
 
-`…/system/`은 `https://yjun1806.github.io/armatura/examples/sample-site/system/`이다. `file://`로 받은 저장소 안 주소도 같은 규칙으로 바꾸고, 그 저장소의 `examples/sample-site/system/agents/` 파일을 연다. `#preview=`는 그 값(템플릿 이름)만 쓰고 뒤의 `&width=`·`&theme=`는 뗀다. 그 밖의 `#…` 절 주소와 `scenario`·`theme`·`example` 같은 다른 쿼리는 떼고 연다.
+`…/system/`은 `https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/`이다. `file://`로 받은 저장소 안 주소도 같은 규칙으로 바꾸고, 그 저장소의 `examples/sample-site/system/agents/` 파일을 연다. `#preview=`는 그 값(템플릿 이름)만 쓰고 뒤의 `&width=`·`&theme=`는 뗀다. 그 밖의 `#…` 절 주소와 `scenario`·`theme`·`example` 같은 다른 쿼리는 떼고 연다.
 
-전체 목록은 <https://yjun1806.github.io/armatura/llms.txt>에 종류별로 있다. 짝 문서는 154개다.
+전체 목록은 <https://cherrie-labs.github.io/cherrie-ui/llms.txt>에 종류별로 있다. 짝 문서는 154개다.
 
 ## 쓰는 법
 
@@ -70,7 +70,7 @@ import { Button, Dialog } from "@cherrie-labs/ui/react";
 
 React 18 이상이 있어야 한다. 부품마다의 부위와 prop은 문서 사이트 부품 쪽의 「React로 쓰기」에 있다.
 
-서버 구성요소를 쓰는 프레임워크(Next.js App Router)에서는 점 표기(`Dialog.Trigger`)를 쓰는 파일 첫 줄에 `"use client"`를 적는다. 적지 않으면 서버 구성요소 파일에서 `Dialog.Trigger`가 `undefined`가 되어 빌드가 「Element type is invalid」로 실패한다. 서버 구성요소 파일에서 바로 쓰려면 이름 붙은 내보내기(`DialogTrigger`)를 가져온다. 두 꼴의 예는 [`docs/headless.md`](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md) 「서버 구성요소에서 쓰기」에 있다.
+서버 구성요소를 쓰는 프레임워크(Next.js App Router)에서는 점 표기(`Dialog.Trigger`)를 쓰는 파일 첫 줄에 `"use client"`를 적는다. 적지 않으면 서버 구성요소 파일에서 `Dialog.Trigger`가 `undefined`가 되어 빌드가 「Element type is invalid」로 실패한다. 서버 구성요소 파일에서 바로 쓰려면 이름 붙은 내보내기(`DialogTrigger`)를 가져온다. 두 꼴의 예는 [`docs/headless.md`](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/headless.md) 「서버 구성요소에서 쓰기」에 있다.
 
 ### ② npm + 헤드리스
 
@@ -83,7 +83,7 @@ import { createComponent } from "@cherrie-labs/ui/react";
 const Dialog = createComponent(dialog);
 ```
 
-부위 이름, 상태 속성, 제어 값, 사건은 문서 사이트 헤드리스 층 쪽([`docs/headless.md`](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md))에 있다.
+부위 이름, 상태 속성, 제어 값, 사건은 문서 사이트 헤드리스 층 쪽([`docs/headless.md`](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/headless.md))에 있다.
 
 ### ③ CLI로 쓰는 부품만 넣기
 
@@ -126,7 +126,7 @@ npx @cherrie-labs/ui docs Dialog           # 부품 마크업과 규칙을 터�
 - `data-density`는 `compact`(업무 화면)·`regular`(기본값)·`spacious`(읽는 글·랜딩)다. 사이트 하나에 밀도 하나다.
 - 새 화면은 가장 가까운 템플릿에서 시작한다.
 
-네 길의 전체 절차(글꼴, 밀도와 폭, 아티팩트, 검사)는 [`USING.md`](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/getting-started.md)에 있다.
+네 길의 전체 절차(글꼴, 밀도와 폭, 아티팩트, 검사)는 [`USING.md`](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/getting-started.md)에 있다.
 
 ## 끝나면 확인할 것
 
@@ -140,8 +140,8 @@ npx @cherrie-labs/ui docs Dialog           # 부품 마크업과 규칙을 터�
 
    ```sh
    mkdir -p .cherrie-check/scripts
-   curl -fsSL -o .cherrie-check/scripts/check_spacing.py https://yjun1806.github.io/armatura/scripts/check_spacing.py
-   curl -fsSL -o .cherrie-check/tokens.json https://yjun1806.github.io/armatura/tokens.json
+   curl -fsSL -o .cherrie-check/scripts/check_spacing.py https://cherrie-labs.github.io/cherrie-ui/scripts/check_spacing.py
+   curl -fsSL -o .cherrie-check/tokens.json https://cherrie-labs.github.io/cherrie-ui/tokens.json
    python3 .cherrie-check/scripts/check_spacing.py --root <화면 폴더> --verbose
    ```
 

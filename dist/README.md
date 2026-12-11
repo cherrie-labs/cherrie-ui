@@ -21,7 +21,7 @@ CLI(`npx @cherrie-labs/ui`)가 고른 부품의 파일만 받아 제품 폴더 `
 npx @cherrie-labs/ui add Button Dialog
 ```
 
-받는 파일과 차례는 아래 묶음 주소와 같다. `--min`이면 `parts/`의 압축 파일을 그대로 잇는다. 기본(원본)은 같은 차례의 `tokens.css`와 `src/css/` 파일을 `@layer cherrie` 하나로 감싸고, `src/js/` 파일을 잇는다. 헤드리스 조각(`h-*.js`)은 빌드가 코어에서 만든 파일이라 `src/js/`에 원본이 없다. 그래서 원본 모드에서도 `parts/js/h-*.min.js`를 이어 붙인다. 아이콘은 두 경우 모두 `parts/icons/`와 아이콘 실행 파일 `parts/js/01-icons.min.js`를 쓴다(원본 `src/js/01-icons.js`는 아이콘 전부를 품고 있다). 파일은 판 태그의 jsDelivr 주소(`https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/…`)에서 받는다. CLI는 이 폴더의 `AGENTS.cherrie.md`를 제품의 `cherrie/AGENTS.cherrie.md`로 함께 넣는다.
+받는 파일과 차례는 아래 묶음 주소와 같다. `--min`이면 `parts/`의 압축 파일을 그대로 잇는다. 기본(원본)은 같은 차례의 `tokens.css`와 `src/css/` 파일을 `@layer cherrie` 하나로 감싸고, `src/js/` 파일을 잇는다. 헤드리스 조각(`h-*.js`)은 빌드가 코어에서 만든 파일이라 `src/js/`에 원본이 없다. 그래서 원본 모드에서도 `parts/js/h-*.min.js`를 이어 붙인다. 아이콘은 두 경우 모두 `parts/icons/`와 아이콘 실행 파일 `parts/js/01-icons.min.js`를 쓴다(원본 `src/js/01-icons.js`는 아이콘 전부를 품고 있다). 파일은 판 태그의 jsDelivr 주소(`https://cdn.jsdelivr.net/gh/cherrie-labs/cherrie-ui@v0.2.<N>/…`)에서 받는다. CLI는 이 폴더의 `AGENTS.cherrie.md`를 제품의 `cherrie/AGENTS.cherrie.md`로 함께 넣는다.
 
 저장소 루트의 `install.sh`는 Node 없이 curl과 sh만으로 CLI와 같은 일을 한다. 기본 폴더는 `cherrie/`이고, `cherrie.css`·`cherrie.js`·`cherrie.json`·`AGENTS.cherrie.md`를 CLI와 같은 이름으로 넣는다. 0.1이 남긴 기록(`armatura/armatura.json`)이 있으면 `add`·`remove`는 거절하고 안내한다. 그 폴더는 `sh install.sh update --from-armatura`로 옮긴다. 이 명령은 `armatura.json`의 부품 목록으로 `cherrie/`에 새로 받고, 옛 네 파일(`armatura.css`·`armatura.js`·`armatura.json`·`AGENTS.armatura.md`)에 `.bak`을 붙여 남긴다. `npx @cherrie-labs/ui update --from-armatura`와 같은 동작이다.
 
@@ -30,8 +30,8 @@ npx @cherrie-labs/ui add Button Dialog
 부품 상세 쪽의 「이 부품만 불러오기」와 시작하기 쪽의 「쓰는 부품만 불러오기」가 jsDelivr 묶음 주소를 만든다. 고른 부품이 쓰는 `parts/` 파일을 차례대로 쉼표로 이은 주소 하나를 jsDelivr가 한 파일로 이어 보낸다.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,…,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
-<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/plus.min.js,…,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/tokens.min.css,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/css/00-base.min.css,…,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
+<script src="https://cdn.jsdelivr.net/combine/gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/js/00-core.min.js,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/icons/plus.min.js,…,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/js/01-icons.min.js"></script>
 ```
 
 차례는 셋을 지킨다.

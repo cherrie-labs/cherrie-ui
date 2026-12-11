@@ -2,9 +2,9 @@
 
 되풀이되는 문제의 해법이다(`patterns.md` 그대로).
 
-- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/patterns.html>
-- 원천: <https://yjun1806.github.io/armatura/patterns.md>
-- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+- 사람이 보는 쪽: <https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/patterns.html>
+- 원천: <https://cherrie-labs.github.io/cherrie-ui/patterns.md>
+- 짝 문서 전체 목록: <https://cherrie-labs.github.io/cherrie-ui/llms.txt>
 
 컴포넌트 하나로 풀리지 않고, 제품이 달라도 되풀이되는 문제의 해법이다. 도메인 이름은 넣지 않았다. 마크업은 `components/<이름>/preview.html`, 문구는 `copy.md`를 따른다.
 

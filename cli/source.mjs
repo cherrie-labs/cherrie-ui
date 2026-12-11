@@ -4,7 +4,7 @@ import path from "node:path";
 import { CliError } from "./errors.mjs";
 import { PACKAGE_ROOT } from "./paths.mjs";
 
-export const REPO = process.env.CHERRIE_REPO || "yjun1806/armatura";
+export const REPO = process.env.CHERRIE_REPO || "cherrie-labs/cherrie-ui";
 export const TAG_RE = /^v\d+\.\d+\.\d+$/;
 export const LOCAL_TAG = "local";
 

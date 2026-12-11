@@ -2,13 +2,13 @@
 
 Tailwind v4 와 함께 쓰는 법이다(`docs/tailwind.md` 그대로). 시작 CSS, 토큰과 유틸리티 이름의 대응, 상태 별칭 변형을 적는다.
 
-- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/tailwind.html>
-- 원천: <https://yjun1806.github.io/armatura/docs/tailwind.md>
-- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+- 사람이 보는 쪽: <https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/tailwind.html>
+- 원천: <https://cherrie-labs.github.io/cherrie-ui/docs/tailwind.md>
+- 짝 문서 전체 목록: <https://cherrie-labs.github.io/cherrie-ui/llms.txt>
 
 `@cherrie-labs/ui/tailwind.css` 한 파일을 Tailwind v4 CSS에 불러오면 Cherrie 토큰이 `bg-surface`·`p-space-16`·`rounded-md` 같은 유틸리티가 되고, 상태 별칭 변형 `cherrie-open:`이 생긴다. Tailwind v4만 대상으로 한다. Cherrie 디자인 CSS는 Tailwind로 짜지 않은 일반 CSS이고, 층 순서로 Tailwind와 함께 선다.
 
-쓰는 길은 둘이다. Cherrie 부품을 그대로 쓰고 유틸리티를 곁들이면 유틸리티가 이긴다. 헤드리스 부품만 쓰고 모양 전부를 유틸리티로 정해도 된다([헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md)).
+쓰는 길은 둘이다. Cherrie 부품을 그대로 쓰고 유틸리티를 곁들이면 유틸리티가 이긴다. 헤드리스 부품만 쓰고 모양 전부를 유틸리티로 정해도 된다([헤드리스 층](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/headless.md)).
 
 ## 시작 CSS
 
@@ -89,7 +89,7 @@ Tailwind 기본 테마와 같은 이름 13개는 Cherrie 값이 덮는다. 같�
 
 ## 상태 별칭 변형
 
-헤드리스 코어가 ARIA·브라우저 상태와 같은 뜻으로 함께 내는 값 없는 `data-*`를 읽는다([헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md) 「상태 속성」). 별칭은 열아홉 개다.
+헤드리스 코어가 ARIA·브라우저 상태와 같은 뜻으로 함께 내는 값 없는 `data-*`를 읽는다([헤드리스 층](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/headless.md) 「상태 속성」). 별칭은 열아홉 개다.
 
 | 별칭 | 선택자 | 별칭 | 선택자 |
 | --- | --- | --- | --- |

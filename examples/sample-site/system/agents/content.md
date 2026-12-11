@@ -2,9 +2,9 @@
 
 화면 문구 규칙과 표준 문구다(`copy.md` 그대로). 원칙의 「내용 원칙」은 원칙 짝 문서에 있다.
 
-- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/content.html>
-- 원천: <https://yjun1806.github.io/armatura/copy.md>
-- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+- 사람이 보는 쪽: <https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/content.html>
+- 원천: <https://cherrie-labs.github.io/cherrie-ui/copy.md>
+- 짝 문서 전체 목록: <https://cherrie-labs.github.io/cherrie-ui/llms.txt>
 
 화면에 쓰는 표준 문구다. 새 문구를 짓기 전에 여기서 찾고, 없으면 같은 틀로 만들어 여기에 더한다. 말투와 단추 규칙의 원칙은 `docs/principles.md`의 「내용 원칙」이다.
 

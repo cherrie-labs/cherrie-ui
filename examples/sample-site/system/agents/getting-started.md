@@ -2,16 +2,16 @@
 
 Cherrie 를 제품에 넣는 네 길과 절차(`USING.md`), 제품 층에서 변형·테마·부품을 더하는 법(`docs/extending.md`)이다.
 
-- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/getting-started.html>
-- 원천: <https://yjun1806.github.io/armatura/USING.md>, <https://yjun1806.github.io/armatura/docs/extending.md>
-- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+- 사람이 보는 쪽: <https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/getting-started.html>
+- 원천: <https://cherrie-labs.github.io/cherrie-ui/USING.md>, <https://cherrie-labs.github.io/cherrie-ui/docs/extending.md>
+- 짝 문서 전체 목록: <https://cherrie-labs.github.io/cherrie-ui/llms.txt>
 
 ## `USING.md`
 
 Cherrie를 제품에 넣는 길은 넷이고, 제품이 React를 쓰는지와 파일을 둘 수 있는지로 고른다. 이 문서는 길마다의 설치 절차, 화면을 짤 때 지킬 규칙, Tailwind·TypeScript와 함께 쓰는 법, 0.1(Armatura)에서 옮기는 법을 적는다.
 
-- 원본: https://github.com/yjun1806/armatura (공개, MIT). npm 패키지 이름은 `@cherrie-labs/ui`다. 설치한 뒤의 명령 이름은 `cherrie`다(`cherrie init`).
-- 둘러보기: 문서 사이트 https://yjun1806.github.io/armatura/examples/sample-site/system/ (컴포넌트·템플릿을 눌러 볼 수 있다)
+- 원본: https://github.com/cherrie-labs/cherrie-ui (공개, MIT). npm 패키지 이름은 `@cherrie-labs/ui`다. 설치한 뒤의 명령 이름은 `cherrie`다(`cherrie init`).
+- 둘러보기: 문서 사이트 https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/ (컴포넌트·템플릿을 눌러 볼 수 있다)
 
 - 브라우저 기준선: 각 브라우저의 최신 판, Safari 26 이다. CSS가 `popover`·`@starting-style`·anchor positioning 을 쓰고, JS는 ES2022 문법이다. 제품이 더 낮은 브라우저를 지원해야 하면 그 제품에서 따로 바꾼다.
 
@@ -20,7 +20,7 @@ Cherrie를 제품에 넣는 길은 넷이고, 제품이 React를 쓰는지와 �
 Claude Code·Codex 같은 AI 도구에 아래 안내문을 그대로 붙여 넣는다. 어떤 견본에서 시작하는지, 무엇을 검사하는지는 안내문이 가리키는 목록과 짝 문서에 있어서 안내문에는 경로를 적지 않는다. 특정 쪽 그대로 만들게 하려면 문서 사이트 그 쪽의 링크를 함께 준다.
 
 ```text
-이 프로젝트의 화면을 Cherrie 디자인 시스템으로 만든다. https://yjun1806.github.io/armatura/llms.txt 를 원문 그대로 받아 읽고, 거기 적힌 시작 순서를 따른다.
+이 프로젝트의 화면을 Cherrie 디자인 시스템으로 만든다. https://cherrie-labs.github.io/cherrie-ui/llms.txt 를 원문 그대로 받아 읽고, 거기 적힌 시작 순서를 따른다.
 ```
 
 CLI(`cherrie init`·`cherrie add`)는 규칙 요약 파일 `AGENTS.cherrie.md`를 제품의 `cherrie/` 폴더에 함께 넣는다. 이 파일은 이 문서와 원칙·기초 규칙의 핵심을 한 파일로 줄인 것이다. 제품의 `AGENTS.md`(없으면 `CLAUDE.md`)에 「화면 규칙은 cherrie/AGENTS.cherrie.md 를 따른다」 한 줄을 더한다.
@@ -42,7 +42,7 @@ CLI(`cherrie init`·`cherrie add`)는 규칙 요약 파일 `AGENTS.cherrie.md`�
 대표색이 있으면 원본을 임시로 복제한 곳에서 색 열 단계를 만든다. 원본 저장소의 `tokens.json`은 고치지 않는다.
 
 ```bash
-git clone https://github.com/yjun1806/armatura.git cherrie-origin && cd cherrie-origin
+git clone https://github.com/cherrie-labs/cherrie-ui.git cherrie-origin && cd cherrie-origin
 python3 scripts/brand.py "#e8590c"      # brand-50~900 생성 + tokens.css 다시 쓰기 + 두 테마 대비 검사(실패면 종료 코드 1)
 ```
 
@@ -194,16 +194,16 @@ Node 18 이상이 있으면 설치 없이 `npx @cherrie-labs/ui`로 돌린다.
 전체 파일은 시험하거나 여러 부품을 넓게 쓸 때 부른다. 압축판 `cherrie.min.css`(토큰 포함)·`cherrie.min.js`가 기본이고, 주석이 있는 원본은 `.min`을 뺀 이름이다.
 
 ```text
-https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/cherrie.min.css
-https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/dist/cherrie.min.js
+https://cdn.jsdelivr.net/gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/cherrie.min.css
+https://cdn.jsdelivr.net/gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/cherrie.min.js
 ```
 
-공개 Pages 주소(`https://yjun1806.github.io/armatura/dist/…`)는 PR이 병합될 때마다 바뀌므로 시험에만 쓴다. 제품은 판을 고정한 주소를 부른다.
+공개 Pages 주소(`https://cherrie-labs.github.io/cherrie-ui/dist/…`)는 PR이 병합될 때마다 바뀌므로 시험에만 쓴다. 제품은 판을 고정한 주소를 부른다.
 
 견본 테마는 아래 주소의 `<id>`에 테마 이름(`ink`·`forest`·`plum`)을 넣고, Cherrie CSS 줄 뒤에 둔다.
 
 ```text
-https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.2.<N>/themes/<id>.css
+https://cdn.jsdelivr.net/gh/cherrie-labs/cherrie-ui@v0.2.<N>/themes/<id>.css
 ```
 
 #### 3. 프로젝트에 넣는다
@@ -355,7 +355,7 @@ const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 
 ### 판
 
-- 판은 `v0.2.<N>` 꼴이다. PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>에 있다.
+- 판은 `v0.2.<N>` 꼴이다. PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/cherrie-labs/cherrie-ui/releases>에 있다.
 - 0.1과 0.2는 이름이 달라 섞어 쓰지 못한다. 0.2 CLI는 `v0.2.<N>` 판만 받는다.
 - CLI로 받은 파일은 `cherrie/cherrie.json`의 `tag`가 받은 판이다. `npx @cherrie-labs/ui update`가 가장 새 판으로 올리고, `--tag v0.2.<N>`으로 판을 정한다.
 - 묶음 주소와 전체 파일 주소는 주소 안의 `@v0.2.<N>`이 판이다.

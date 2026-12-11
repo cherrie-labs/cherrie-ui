@@ -211,7 +211,7 @@ class ProductFrameworks(unittest.TestCase):
         # 0.1 판(@layer armatura)을 받아 머리를 뗀 복사본도 같은 표지로 알아본다
         (assets / "theme01.css").write_text("/* 우리 테마 */\n" + bare.replace("@layer cherrie {", "@layer armatura {"), encoding="utf-8")
         # 묶음 주소(jsDelivr combine)로 받은 스크립트는 jsDelivr 머리의 원래 파일 목록으로 알아본다
-        (assets / "kit.js").write_text("/**\n * Combined by jsDelivr.\n * Original files:\n * - /gh/yjun1806/armatura@0.1.3/dist/parts/js/00-core.min.js\n */\n"
+        (assets / "kit.js").write_text("/**\n * Combined by jsDelivr.\n * Original files:\n * - /gh/cherrie-labs/cherrie-ui@0.1.3/dist/parts/js/00-core.min.js\n */\n"
                                        "const s={padding:'35px'};el.style.padding='13px';", encoding="utf-8")
         # 제품 CSS 는 층 순서 선언(@layer cherrie, product;)이 있어도 센다
         write(app, {"src/app.css": "@layer cherrie, product;\n@layer product {\n  .app-x { padding: 35px; }\n}\n",

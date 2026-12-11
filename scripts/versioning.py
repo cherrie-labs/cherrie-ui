@@ -21,13 +21,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = "yjun1806/armatura"
+REPO = "cherrie-labs/cherrie-ui"
 RELEASES = f"https://github.com/{REPO}/releases"
 
 # 문서 사이트 스크립트(app.js)의 판 상수. 이 값이면 판 표기를 그리지 않는다(로컬 사본, file://)
-DEV_JS = '"__ARMATURA_VERSION__"'
+DEV_JS = '"__CHERRIE_VERSION__"'
 # 문서 사이트 쪽 HTML 의 정적 위 막대(shell.py)에서 판 표기가 설 자리
-DEV_HTML = "<!-- armatura-version -->"
+DEV_HTML = "<!-- cherrie-version -->"
 # install.sh 의 기본 판 줄. Pages 사본에서 이 판으로 바뀌어, 판 없이 받으면 배포한 판을 받는다
 DEV_INSTALL = 'DEFAULT_TAG=""'
 # llms.txt 와 짝 문서 index.md 의 판 줄(agents.py 가 쓴다)
@@ -81,8 +81,8 @@ def next_tag(root: Path, sha: str = "HEAD") -> tuple[str, bool]:
 # ── 판 찍기 ──
 
 def css_head(tag: str, sha: str) -> str:
-    # 「/* Armatura @」 머리는 USING.md 가 제품 쪽에 적으라는 꼴과 같다. check_spacing.py 가 복사해 온 파일로 알아본다
-    return f"/* Armatura @{tag} ({sha[:12]}) — {RELEASES}/tag/{tag} */\n"
+    # 「/* Cherrie @」 머리는 USING.md 가 제품 쪽에 적으라는 꼴과 같다. check_spacing.py 가 복사해 온 파일로 알아본다
+    return f"/* Cherrie @{tag} ({sha[:12]}) — {RELEASES}/tag/{tag} */\n"
 
 
 def version_link(tag: str) -> str:
@@ -120,12 +120,12 @@ def stamp_dist(site: Path, tag: str, sha: str) -> int:
     for name in ("cherrie.min.css", "cherrie.min.js"):
         f = site / "dist" / name
         text = f.read_text(encoding="utf-8")
-        if text.startswith("/* Armatura @"):
+        if text.startswith(("/* Cherrie @", "/* Armatura @")):
             raise VersionError(f"{f}: 판 머리가 이미 있다(두 번 찍었다)")
         f.write_text(css_head(tag, sha) + text, encoding="utf-8")
     css = site / "dist/cherrie.css"
     text = css.read_text(encoding="utf-8")
-    if text.startswith("/* Armatura @"):
+    if text.startswith(("/* Cherrie @", "/* Armatura @")):
         raise VersionError(f"{css}: 판 머리가 이미 있다(두 번 찍었다)")
     css.write_text(css_head(tag, sha) + text, encoding="utf-8")
     js = site / "dist/cherrie.js"

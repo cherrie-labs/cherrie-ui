@@ -43,7 +43,7 @@ HTML 문자열에 `<i>`를 넣어도 된다. 문서에 들어온 뒤 자동으�
 
 ## 묶음에 없는 아이콘
 
-`data-icon`과 `Cherrie.icon()`은 Armatura 합본에 든 아이콘만 그린다. 든 이름은 기초 「아이콘」 쪽에 있다. 제품에 그 밖의 아이콘이 필요하면 phosphoricons.com에서 같은 2.x 계열의 SVG를 받아 `class="cherrie-icon"`을 붙여 그대로 넣는다. `viewBox="0 0 256 256"`과 `fill="currentColor"`는 지우지 않는다. 그래야 크기 클래스와 글자색을 따른다. 장식이면 `aria-hidden="true"`를 직접 단다.
+`data-icon`과 `Cherrie.icon()`은 Cherrie 합본에 든 아이콘만 그린다. 든 이름은 기초 「아이콘」 쪽에 있다. 제품에 그 밖의 아이콘이 필요하면 phosphoricons.com에서 같은 2.x 계열의 SVG를 받아 `class="cherrie-icon"`을 붙여 그대로 넣는다. `viewBox="0 0 256 256"`과 `fill="currentColor"`는 지우지 않는다. 그래야 크기 클래스와 글자색을 따른다. 장식이면 `aria-hidden="true"`를 직접 단다.
 
 ## 새 아이콘 들이기
 

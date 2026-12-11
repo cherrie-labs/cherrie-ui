@@ -34,7 +34,7 @@ for (const n of (await fs.readdir(path.join(root, 'components'))).sort()) if (aw
 for (const d of (await fs.readdir(path.join(root, 'examples/sample-site'), { withFileTypes: true })).filter(e => e.isDirectory() && e.name !== 'system').map(e => e.name).sort())
   for (const f of (await fs.readdir(path.join(root, 'examples/sample-site', d))).sort()) if (f.endsWith('.html') && await marked(`examples/sample-site/${d}/${f}`)) BUILT.push(`examples/sample-site/${d}/${f}`);
 BUILT.push('index.html', 'examples/sample-site/index.html');
-// 에이전트용 짝 문서(agents/**/*.md)·llms.txt 둘·루트 AGENTS.md 와 skills/armatura/SKILL.md 의 주소 규칙 표(build.py 의 agents.py 가 쓴다).
+// 에이전트용 짝 문서(agents/**/*.md)·llms.txt 둘·루트 AGENTS.md 와 skills/cherrie/SKILL.md 의 주소 규칙 표(build.py 의 agents.py 가 쓴다).
 // 컴포넌트를 더하거나 README 를 고치고 빌드를 빠뜨리면 에이전트가 낡은 마크업을 옮긴다. 짝 문서는 빌드가 새로 만들거나 지운 파일도 잡도록 목록을 견준다
 // 부품별 압축 파일(dist/parts/**). build_dist.py 가 폴더째 새로 쓰므로 지운 원천의 파일도 목록 비교로 잡는다
 const partFiles = async () => (await fs.readdir(path.join(root, 'dist/parts'), { recursive: true })).filter(f => /\.(css|js)$/.test(f)).map(f => `dist/parts/${f.split(path.sep).join('/')}`).sort();
@@ -47,7 +47,7 @@ const pkgBefore = await pkgFiles();
 BUILT.push(...pkgBefore);
 const agentFiles = async () => (await fs.readdir(path.join(root, SYS, 'agents'), { recursive: true })).filter(f => f.endsWith('.md')).map(f => `${SYS}/agents/${f.split(path.sep).join('/')}`).sort();
 const agentsBefore = await agentFiles();
-BUILT.push(...agentsBefore, 'llms.txt', `${SYS}/llms.txt`, 'AGENTS.md', 'skills/armatura/SKILL.md');
+BUILT.push(...agentsBefore, 'llms.txt', `${SYS}/llms.txt`, 'AGENTS.md', 'skills/cherrie/SKILL.md');
 
 const read = async () => Object.fromEntries(await Promise.all(BUILT.map(async f => [f, await fs.readFile(path.join(root, f), 'utf8').catch(() => null)])));
 // 두 스냅숏에서 내용이 다른 파일 이름

@@ -63,7 +63,7 @@ ARMATURA_COPIES = {"cherrie.css", "cherrie.js", "armatura.css", "armatura.js"}
 ARMATURA_MARK = re.compile(r"^\s*/\*\s*(?:(?:Armatura|Cherrie)\s*(?:@|—)|@ds-bundle)")
 ARMATURA_LAYER = re.compile(r"@layer\s+(?:cherrie|armatura)\s*\{")
 # jsDelivr 묶음 주소(combine)로 받은 파일. jsDelivr 가 맨 위에 「Combined by jsDelivr.」와 원래 파일 목록을 단다
-JSDELIVR_MARK = re.compile(r"Combined by jsDelivr\.[\s\S]{0,300}?/gh/yjun1806/armatura@")
+JSDELIVR_MARK = re.compile(r"Combined by jsDelivr\.[\s\S]{0,300}?/gh/cherrie-labs/cherrie-ui@")
 DENSITY_FILES = ("index.html", "public/index.html", "src/app.html", "app.html")
 CSS_LIKE = (".css", ".scss")
 MARKUP_LIKE = (".html", ".vue", ".svelte")

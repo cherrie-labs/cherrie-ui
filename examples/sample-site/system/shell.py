@@ -133,7 +133,7 @@ def top_nav(data, ic, section, page_file, key):
     btn = 'class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon'
     return ('<header class="cherrie-top-nav cherrie-top-nav--full cherrie-top-nav--center" data-shell-static><div class="cherrie-top-nav__inner">'
             f'<button type="button" {btn} cherrie-top-nav__toggle" aria-hidden="true" tabindex="-1">{ic.svg("list")}</button>'
-            f'<a class="cherrie-top-nav__brand app-brand" href="index.html">{BRAND_MARK}Cherrie</a>'
+            f'<a class="cherrie-top-nav__brand app-brand" href="index.html">{BRAND_MARK}Cherrie UI</a>'
             f'<nav class="cherrie-top-nav__links" aria-label="구역">{"".join(links)}</nav>'
             # 판 표기 자리. 공개 사이트에 올릴 사본에서만 scripts/versioning.py stamp 가 app.js 와 같은 링크로 바꾼다
             f'<div class="cherrie-top-nav__actions">{DEV_VERSION}'

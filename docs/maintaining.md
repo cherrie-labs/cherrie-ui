@@ -1,6 +1,6 @@
 # 고칠 때의 순서
 
-이 저장소를 고칠 때 따르는 순서다. 개인 용도로 만든 저장소라 이슈·PR 같은 기여는 받지 않는다. 이 저장소가 Cherrie의 원본이다. [문서 사이트](https://yjun1806.github.io/armatura/examples/sample-site/system/)는 GitHub Pages가 `main`의 파일을 그대로 내보낸 화면이라, `main`에 병합하면 문서 사이트도 함께 바뀐다. 따로 맞출 사본은 없다.
+이 저장소를 고칠 때 따르는 순서다. 개인 용도로 만든 저장소라 이슈·PR 같은 기여는 받지 않는다. 이 저장소가 Cherrie의 원본이다. [문서 사이트](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/)는 GitHub Pages가 `main`의 파일을 그대로 내보낸 화면이라, `main`에 병합하면 문서 사이트도 함께 바뀐다. 따로 맞출 사본은 없다.
 
 ## 바꾼 뒤 할 일
 
@@ -33,7 +33,7 @@
 
 ## 판과 릴리스
 
-판은 `v<주>.<부>.<N>`이다. 주·부 판은 저장소 루트 `VERSION` 파일(`0.1`)이 정하고, N은 사람이 정하지 않는다. `main`에 PR 하나가 병합되면 `.github/workflows/release.yml`이 돈다. 이 워크플로가 같은 주·부 판의 태그(`v0.1.*`) 가운데 가장 큰 N에 1을 더해(태그가 없으면 0) 그 커밋에 태그를 달고 GitHub 릴리스를 만든다. 릴리스 본문은 GitHub가 지난 판 뒤 병합된 PR 제목과 링크로 채우고(`--generate-notes`), 판 머리를 찍은 `cherrie.css`·`cherrie.js`와 압축판 `cherrie.min.css`·`cherrie.min.js`를 첨부한다. 부품별 압축 파일(`dist/parts/`)에는 판을 찍지 않는다. jsDelivr 묶음 주소가 그 태그의 저장소 파일을 그대로 이어 보낸다. 목록은 <https://github.com/yjun1806/armatura/releases>.
+판은 `v<주>.<부>.<N>`이다. 주·부 판은 저장소 루트 `VERSION` 파일(`0.1`)이 정하고, N은 사람이 정하지 않는다. `main`에 PR 하나가 병합되면 `.github/workflows/release.yml`이 돈다. 이 워크플로가 같은 주·부 판의 태그(`v0.1.*`) 가운데 가장 큰 N에 1을 더해(태그가 없으면 0) 그 커밋에 태그를 달고 GitHub 릴리스를 만든다. 릴리스 본문은 GitHub가 지난 판 뒤 병합된 PR 제목과 링크로 채우고(`--generate-notes`), 판 머리를 찍은 `cherrie.css`·`cherrie.js`와 압축판 `cherrie.min.css`·`cherrie.min.js`를 첨부한다. 부품별 압축 파일(`dist/parts/`)에는 판을 찍지 않는다. jsDelivr 묶음 주소가 그 태그의 저장소 파일을 그대로 이어 보낸다. 목록은 <https://github.com/cherrie-labs/cherrie-ui/releases>.
 
 - **판을 올리지 않는다.** N은 병합마다 저절로 오른다. 태그를 손으로 달거나 지우지 않는다.
 - **주·부 판 바꾸기:** 호환이 깨지는 큰 묶음을 낼 때 `VERSION`을 `0.2`로 바꾸는 PR을 병합한다. 그 병합 커밋이 `v0.2.0`이 되고 N은 0부터 다시 센다.

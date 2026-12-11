@@ -38,7 +38,7 @@ const FORBIDDEN = [
 // 가져다 쓰는 사람이 자기 제품이나 원본을 받은 폴더에서 돌리는 명령. 금지 목록에 걸리면 안 된다
 const ALLOWED = ['python3 scripts/brand.py "#e8590c"', 'python3 <원본을 받은 폴더>/scripts/check_spacing.py --root ./src --strict',
   'python3 scripts/check_contrast.py', 'python3 scripts/build_dist.py --pick Button -o <폴더>', 'python3 scripts/build_tokens.py',
-  '390px 캡처에서 볼 것', 'https://yjun1806.github.io/armatura/examples/sample-site/docs/changelog.html'];
+  '390px 캡처에서 볼 것', 'https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/docs/changelog.html'];
 
 function hits(text) {
   const out = [];
