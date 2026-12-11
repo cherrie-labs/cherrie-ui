@@ -605,12 +605,40 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     if (!ps) return;
     // 하나뿐인 부위: 옵션이 이 부위에서 읽는 값(Select 의 원본 select 의 disabled·value)을 붙기 전에도 알게 읽는 곳을 적어 둔다
     if (!ps.many) { if (OPTION_PARTS.has(part)) partHints.set(part, src); return; }
-    /** @type {Record<string, unknown>} */
-    const item = { key };
-    Object.entries(ps.read || {}).forEach(([field, rs]) => { item[field] = readFromSource(rs, src); });
     const byKey = hints.get(part) || new Map();
+    const item = hintItem(ps, key, src);
+    const changed = !byKey.has(key) || JSON.stringify(byKey.get(key)) !== JSON.stringify(item);
     byKey.set(key, item);
+    // 미리 훑은 항목이 더 많은 동안은 그쪽을 쓰므로(view) 그린 항목이 하나 늘어도 미리 보기는 그대로다
+    if (changed && byKey.size >= (scanned.get(part) || []).length) hintRev++;
     hints.set(part, byKey);
+  }
+  /**
+   * 읽는 곳 하나를 모음 부위의 항목으로
+   * @param {import("../core/contract").PartSpec} ps @param {string} key @param {PropSource} src
+   * @returns {Record<string, unknown>}
+   */
+  function hintItem(ps, key, src) {
+    return { key, ...Object.fromEntries(Object.entries(ps.read || {}).map(([field, rs]) => [field, readFromSource(rs, src)])) };
+  }
+  /** 붙기 전에 공급자의 자식에서 미리 훑은 모음 부위 항목(명세의 ahead 부위만): 부위 → 항목 @type {Map<string, Record<string, unknown>[]>} */
+  let scanned = new Map();
+  /** 미리 훑은 항목의 서명(바뀌었는지 견준다) */
+  let scannedSig = "";
+  /** 읽어 둔 항목이 바뀔 때마다 오른다. 미리 보기 기계를 다시 만들지 정한다(항목 전부를 부위마다 글자로 바꿔 견주지 않는다) */
+  let hintRev = 0;
+  /**
+   * 공급자를 그릴 때 그 자식에서 미리 훑은 항목을 적어 둔다(붙기 전만). 항목보다 먼저 그려지는 부위가 첫 그림부터 항목을 안다.
+   * 그리는 중에 읽은 항목(hint)이 이 수만큼 모이면 그쪽을 쓴다(값은 같다)
+   * @param {Record<string, PropSource[]>} found
+   */
+  function scan(found) {
+    if (inst.started) return;
+    scanned = new Map(Object.entries(found)
+      .filter(([part]) => parts[part] && parts[part].many && parts[part].ahead)
+      .map(([part, list]) => [part, list.map((src, i) => hintItem(parts[part], `ahead:${i}`, src))]));
+    const sig = JSON.stringify([...scanned]);
+    if (sig !== scannedSig) { scannedSig = sig; hintRev++; }
   }
   /**
    * 그릴 때 속성을 물을 기계. 붙은 뒤는 진짜 기계, 붙기 전은 읽어 둔 항목과 제어 값·기본값으로 만든 미리 보기 기계
@@ -618,12 +646,13 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
    */
   function view() {
     if (inst.started || inst.dead) return inst.machine;
-    /** @type {Record<string, Record<string, unknown>[]>} */
-    const items = {};
-    hints.forEach((byKey, part) => { items[part] = [...byKey.values()]; });
     const options = readOptions(false);
-    const sig = JSON.stringify([items, options]);
+    const sig = `${hintRev}:${JSON.stringify(options)}`;
     if (!inst.preview || sig !== inst.previewSig) {
+      /** @type {Record<string, Record<string, unknown>[]>} */
+      const items = {};
+      hints.forEach((byKey, part) => { items[part] = [...byKey.values()]; });
+      scanned.forEach((list, part) => { if ((items[part] || []).length < list.length) items[part] = list; });
       // 붙은 뒤의 차례와 같게: 항목 없이 만들고, 제어 값·기본값을 대기 값으로 넣고, 그다음 항목을 준다.
       // 서버 그리기는 앞 항목부터 하나씩 그리므로 뒤 항목을 가리키는 값은 그 항목이 들어올 때까지 아무 항목에도 표시하지 않는다
       const pm = spec.create({ name: spec.name, options, ids: ids(), items: {}, label: inst.lastLabel, idBase, shared });
@@ -771,7 +800,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   }
 
   Object.assign(inst, {
-    resolve, sync, flush, makeMachine, partBundle, links, inputs, noteAuthored, isAuthored, claim, bestClaim, readItems, readLive, hint, view,
+    resolve, sync, flush, makeMachine, partBundle, links, inputs, noteAuthored, isAuthored, claim, bestClaim, readItems, readLive, hint, scan, view,
     /** 부위 컴포넌트가 그려졌다: 이번 그리기가 끝난 뒤 한 번 맞춘다 */
     markDirty() {
       inst.dirty = true;
@@ -851,7 +880,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   return (/** @type {typeof inst & {
    *   resolve: typeof resolve, sync: typeof sync, flush: typeof flush, makeMachine: typeof makeMachine, partBundle: typeof partBundle,
    *   links: typeof links, inputs: typeof inputs, noteAuthored: typeof noteAuthored, isAuthored: typeof isAuthored, claim: typeof claim,
-   *   bestClaim: typeof bestClaim, readItems: typeof readItems, readLive: typeof readLive, hint: typeof hint, view: typeof view,
+   *   bestClaim: typeof bestClaim, readItems: typeof readItems, readLive: typeof readLive, hint: typeof hint, scan: typeof scan, view: typeof view,
    *   markDirty(): void, register(part: string, key: string, el: Element | null): void, connect(): () => void, root: typeof rootEl, kill(): void,
    * }} */ (inst));
 }

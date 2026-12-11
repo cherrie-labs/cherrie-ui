@@ -146,7 +146,7 @@ export async function coreSpecs() {
  *   variants: Array<{ prop: string, boolean: boolean, map: Record<string, string> }>,
  *   optionAttrs?: Array<{ prop: string, attr: string }>,
  *   propAttrs?: Array<{ prop: string, attr: string }>,
- *   many: boolean, generated: boolean, also: string[],
+ *   many: boolean, ahead?: boolean, generated: boolean, also: string[],
  *   prepend: Slot[], append: Slot[], before: Slot[], after: Slot[],
  *   scope: Record<string, number>,
  *   states: string[], note: string, behavior?: string | null,
@@ -237,6 +237,7 @@ export async function buildModels() {
         // 대응표의 attrs: 글자 prop 을 그 부위의 속성으로 옮겨 적는다(Tabs.Panel 의 value → data-value. div 는 value 속성이 없다)
         propAttrs: Object.entries(p.attrs || {}).map(([prop, attr]) => ({ prop, attr: String(attr) })),
         many: !!(ps && ps.many),
+        ahead: !!(ps && ps.many && ps.ahead),
         generated: !p.of && !!(ps && ps.generate),
         also: (ps && ps.also) || [],
         prepend: [], append: [], before: [], after: [],

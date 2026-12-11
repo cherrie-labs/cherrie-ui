@@ -30,6 +30,7 @@ import { sameValue, normalizeList, askedOr } from "./values.js";
  *   open: boolean,
  *   active: number,
  *   asked?: readonly string[] | null,
+ *   early?: readonly string[] | null,
  * }} MultiState
  */
 
@@ -93,6 +94,7 @@ export const multiSelect = {
       tag: "option",
       within: "source",
       many: true,
+      ahead: true,
       read: {
         value: { prop: "value" },
         label: { text: true },
@@ -341,7 +343,9 @@ export function createMultiSelect(init) {
         const next = setValue(s, e.value, fx, !!e.quiet);
         // 부모가 정한 값이면 받아 둔다(controlledValue 가 견준다). 앱 API 로 바꾼 값은 부모 값이 아니다
         const asked = e.asked ? normalizeList(e.value) : null;
-        return sameValue(next.asked || null, asked) ? next : { ...next, asked };
+        // 목록이 아직 없을 때 온 값은 적어 두었다가 목록이 처음 올 때 한 번 쓴다($items)
+        const early = asked && asked.length && !s.options.length ? asked : null;
+        return sameValue(next.asked || null, asked) && sameValue(next.early || null, early) ? next : { ...next, asked, early };
       }
       case "set-options": {
         const next = { ...s, options: /** @type {unknown[]} */ (e.list || []).map(toOption) };
@@ -354,6 +358,12 @@ export function createMultiSelect(init) {
         const mark = markOf(list);
         let next = { ...s, options: list, marked: mark };
         if (mark !== s.marked) next = { ...next, picked: list.filter(x => x.selected) };
+        // 값이 목록보다 먼저 왔으면(서버 그리기 첫 상태의 defaultValue·value) 그때는 고를 항목이 없었다. 목록이 처음 오면 그 값으로 고르고,
+        // 적어 둔 값은 한 번 쓰고 버린다(사용자가 지운 항목이 목록을 다시 불러올 때 되살아나지 않는다)
+        if (s.early && list.length) {
+          const first = s.early.map(v => list.find(x => String(x.value) === v)).filter((x, i, a) => !!x && a.indexOf(x) === i);
+          next = { ...next, early: null, picked: next.picked.length ? next.picked : /** @type {Option[]} */ (first) };
+        }
         return next.open ? rerender(next, fx) : next;
       }
       case "$options": {

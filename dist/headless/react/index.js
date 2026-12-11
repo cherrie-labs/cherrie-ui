@@ -146,6 +146,22 @@ export function createComponent(spec, opts = {}) {
     const vn = { tag: g.tag || "div", key: `${name}:${key}`, attrs: { "data-cherrie-part": name, ...b.attrs }, style: b.style, on: b.on, children: inst.machine.children(name, key) };
     return renderVNode(inst, vn, 0);
   }).filter(Boolean);
+  const AHEAD = Object.keys(spec.parts).filter((n) => spec.parts[n].many && spec.parts[n].ahead);
+  const aheadTypes = /* @__PURE__ */ new WeakMap();
+  const scanAhead = (node, out) => {
+    if (Array.isArray(node)) {
+      node.forEach((n) => scanAhead(n, out));
+      return;
+    }
+    if (!React.isValidElement(node) || node.type === Provider) return;
+    const props = node.props;
+    const part = typeof node.type === "object" && node.type ? aheadTypes.get(node.type) : void 0;
+    if (part) {
+      out[part].push(propSource(props));
+      return;
+    }
+    scanAhead(props.children, out);
+  };
   function Provider(props) {
     const rawId = React.useId();
     const { shared, idPrefix } = React.useContext(SharedCtx);
@@ -153,6 +169,11 @@ export function createComponent(spec, opts = {}) {
     const ref = React.useRef(null);
     const inst = ref.current || (ref.current = createInstance(spec, { idBase, props, decorate: opts.decorate, shared }));
     inst.props = props;
+    if (AHEAD.length && !inst.started) {
+      const found = Object.fromEntries(AHEAD.map((n) => [n, []]));
+      scanAhead(props.children, found);
+      inst.scan(found);
+    }
     const [rev, force] = React.useReducer((x) => x + 1, 0);
     inst.relink = force;
     const state = React.useSyncExternalStore(inst.sub, inst.snap, inst.snap);
@@ -306,6 +327,7 @@ export function createComponent(spec, opts = {}) {
   const partComponents = Object.fromEntries(Object.keys(spec.parts).map((name) => {
     const P = React.forwardRef((props, ref) => usePart([name], props, ref));
     P.displayName = `${display}.${pascal(name)}`;
+    if (AHEAD.includes(name)) aheadTypes.set(P, name);
     return [pascal(name), P];
   }));
   const Part = React.forwardRef((props, ref) => {
@@ -343,5 +365,8 @@ export function createComponent(spec, opts = {}) {
     const ctx = React.useContext(Ctx);
     return ctx ? ctx.machine.api : null;
   };
-  return Object.assign(Provider, partComponents, { Part, Scope, Slot, useApi, spec });
+  function alias(wrapper, part) {
+    if (AHEAD.includes(part)) aheadTypes.set(wrapper, part);
+  }
+  return Object.assign(Provider, partComponents, { Part, Scope, Slot, useApi, alias, spec });
 }

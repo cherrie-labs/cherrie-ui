@@ -102,6 +102,8 @@ const ComboboxOption = forwardPart(/**
   return h(/** @type {React.ElementType} */ (H.SourceOption), { ...props, ref, className: cx(className) }, children);
 });
 ComboboxOption.displayName = "Combobox.Option";
+// 붙기 전에 공급자가 자식에서 이 부위의 항목을 미리 훑는다(명세의 ahead)
+H.alias(ComboboxOption, "sourceOption");
 
 // 만들어 넣는 부위(HiddenInput, Clear, Trigger, Listbox, Live)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
 export const Combobox = Object.assign(/**

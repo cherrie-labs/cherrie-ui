@@ -3807,6 +3807,51 @@ test('한 뿌리에 함께 붙이는 부품끼리 API 메서드 이름이 겹치
     }));
   });
 });
+test('MultiSelect: 값이 목록보다 먼저 오면(붙기 전의 defaultValue·value) 목록이 처음 올 때 그 값으로 고른다', () => {
+  const opts = [{ key: 'a', value: 'a', label: '에이' }, { key: 'b', value: 'b', label: '비' }, { key: 'c', value: 'c', label: '씨' }];
+  const mk = () => multiSelect.create({ name: 'multi-select', options: { emptyText: '', placeholder: '고릅니다' }, ids: { input: 'ms' }, items: {}, label: '' });
+  const picked = m => m.getState().picked.map(x => x.label);
+  const early = mk();
+  early.send({ type: '$control', name: 'value', value: ['c', 'a', '없음'] });
+  assert.deepEqual(picked(early), [], '목록이 없으면 고를 항목이 없다');
+  early.send({ type: '$items', part: 'sourceOption', items: opts });
+  assert.deepEqual(picked(early), ['씨', '에이'], '받은 차례대로, 없는 값은 뺀다');
+  assert.equal(early.props('input').attrs.placeholder, '', '고른 것이 있으면 자리 글자를 비운다');
+  // 먼저 받은 값은 한 번만 쓴다. 사용자가 태그를 지운 뒤 목록이 비었다가 다시 와도(다시 불러오기) 지운 항목이 되살아나지 않는다
+  const reload = m => { m.send({ type: '$items', part: 'sourceOption', items: [] }); m.send({ type: '$items', part: 'sourceOption', items: opts }); m.takeEffects(); };
+  early.send({ type: 'tag-remove', value: 'c' });
+  early.takeEffects();
+  reload(early);
+  assert.deepEqual(picked(early), ['에이'], '지운 태그는 돌아오지 않는다');
+  early.send({ type: 'clear' });
+  reload(early);
+  assert.deepEqual(picked(early), [], '모두 지운 뒤에도 돌아오지 않는다');
+  // 진짜 기계의 차례(항목을 갖고 만든 뒤 기본값을 받는다)에서도 같다. 바뀐 값을 알리는 효과도 없다
+  const real = multiSelect.create({ name: 'multi-select', options: { emptyText: '', placeholder: '고릅니다' }, ids: { input: 'ms' }, items: { sourceOption: opts }, label: '' });
+  real.send({ type: '$control', name: 'value', value: ['a'] });
+  real.send({ type: 'tag-remove', value: 'a' });
+  real.takeEffects();
+  real.send({ type: '$items', part: 'sourceOption', items: [] });
+  real.send({ type: '$items', part: 'sourceOption', items: opts });
+  assert.deepEqual(picked(real), []);
+  assert.deepEqual(real.takeEffects().filter(f => f.type === 'emit'), []);
+  const cleared = multiSelect.create({ name: 'multi-select', options: { emptyText: '', placeholder: '고릅니다' }, ids: { input: 'ms' }, items: { sourceOption: opts }, label: '' });
+  cleared.send({ type: '$control', name: 'value', value: ['b', 'c'] });
+  cleared.send({ type: 'clear' });
+  reload(cleared);
+  assert.deepEqual(picked(cleared), []);
+  // 목록 없이 만든 기계(불러오는 중)는 받은 값을 목록이 올 때까지 쥐고 있다. 빈 목록이 먼저 와도 버리지 않는다
+  const loading = mk();
+  loading.send({ type: '$control', name: 'value', value: ['b'] });
+  loading.send({ type: '$items', part: 'sourceOption', items: [] });
+  loading.send({ type: '$items', part: 'sourceOption', items: opts });
+  assert.deepEqual(picked(loading), ['비']);
+  // 값이 없으면 <option selected> 를 따른다
+  const marked = mk();
+  marked.send({ type: '$items', part: 'sourceOption', items: opts.map(x => ({ ...x, selected: x.value === 'b' })) });
+  assert.deepEqual(picked(marked), ['비']);
+});
+
 test('Select: 붙기 전 항목(selected·label·value·index 를 모른다)은 원본의 값과 항목의 글자로 고른 항목을 정한다', () => {
   const hinted = [{ key: 'a', text: '선택해  주세요', value: '' }, { key: 'b', text: ' 팀원 전체 ' }, { key: 'c', text: '초대한 사람만', disabled: true }];
   const mk = (items, sourceValue) => select.create({ name: 'select', options: { sourceValue }, ids: { source: 'se' }, items: { sourceOption: items }, label: '' });

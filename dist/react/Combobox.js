@@ -49,6 +49,7 @@ const ComboboxOption = forwardPart(function ComboboxOption2({ className, childre
   return h(H.SourceOption, { ...props, ref, className: cx(className) }, children);
 });
 ComboboxOption.displayName = "Combobox.Option";
+H.alias(ComboboxOption, "sourceOption");
 export const Combobox = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Combobox", Field: ComboboxField, InputGroup: ComboboxInputGroup, Input: ComboboxInput, Source: ComboboxSource, Option: ComboboxOption, useApi: H.useApi, Headless: H });
