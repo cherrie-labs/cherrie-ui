@@ -229,7 +229,7 @@ export function createDateRangeInput(init) {
 
   /** 빠른 범위 하나의 [시작, 끝]. 범위(min·max) 안으로 자르고, 통째로 밖이면 null @param {RangeState} s @param {string} key @returns {[string, string] | null} */
   function presetRange(s, key) {
-    const r = PRESETS[key].at(/** @type {Date} */ (U.parseISO(s.today)), s.weekStart);
+    const r = PRESETS[key].at(/** @type {Date} */ (U.parseISO(s.today) || U.parseISO(U.NO_TODAY)), s.weekStart);
     const a = U.clampISO(U.toISO(r[0]), s.min, s.max), b = U.clampISO(U.toISO(r[1]), s.min, s.max);
     if (a > b) return null;
     if ((s.min && U.toISO(r[1]) < s.min) || (s.max && U.toISO(r[0]) > s.max)) return null;

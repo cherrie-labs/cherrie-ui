@@ -15,8 +15,9 @@ function typeInto(input, text) {
 }
 
 export default function DateRangeInputDemo() {
-  // 오늘(첫 그림은 UTC 날짜, 붙은 뒤 문서의 기준 시각이나 기기 시계. api.js useToday)
-  const todayISO = toISO(useToday());
+  // 오늘(첫 그림에서는 모른다. 붙은 뒤 문서의 기준 시각이나 기기 시계. api.js useToday)
+  const t = useToday();
+  const todayISO = t ? toISO(t) : undefined;
   const [out, setOut] = useState('폼 값: (비어 있음)');
   const err = useRef(null);
   // 종료일에 잘못된 값(2026-10-32)을 넣고 validate() 를 부르면 오류 문구가 붙는다(미리보기의 예시 스크립트).

@@ -2,9 +2,9 @@
 // steps: 미리보기(옛)와 헤드리스 쪽에서 같은 걸음을 돌려 견주는 장면(tools/headless/scenarios.mjs 의 꼴)
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
 import assert from 'node:assert/strict';
-import { calendar } from '../../../src/headless/core/index.js';
+import { calendar, dateInput, dateRangeInput, datetimeInput, timeInput, timestamp, timer } from '../../../src/headless/core/index.js';
 import { calInit, calLive, calPatch } from '../../../src/headless/core/calendar.js';
-import { firstToday, toISO } from '../../../src/headless/core/date.js';
+import { firstToday, toISO, NO_TODAY } from '../../../src/headless/core/date.js';
 
 const day = (root, iso) => `${root} button[data-date="${iso}"]`;
 const R = '#cal-range';
@@ -72,10 +72,49 @@ const btn = (m, iso) => cell(m, iso).children[0];
 
 /** @param {{ test: Function, ev: Function, info: Function, fire: Function, types: Function, sharedScope: Function }} t */
 export function coreTests({ test }) {
-  test('Calendar: 첫 그림의 오늘은 UTC 날짜, 붙으면 기기의 오늘로 Tab 날·보는 달을 다시 잡는다(값·시작 달이 있으면 그대로)', () => {
+  test('날짜 부품: 오늘을 받지 않으면 만들고 그리는 동안 기기 시계를 읽지 않는다(new Date()·Date.now() 를 막아 놓고 create·props·children)', () => {
+    const RealDate = globalThis.Date;
+    let reads = 0;
+    globalThis.Date = /** @type {DateConstructor} */ (/** @type {unknown} */ (class extends RealDate {
+      /** @param {...any} a */
+      constructor(...a) { if (a.length) super(...a); else { reads++; super(); } }
+      static now() { reads++; return RealDate.now(); }
+    }));
+    try {
+      for (const spec of [calendar, dateInput, dateRangeInput, datetimeInput, timeInput, timestamp, timer]) {
+        const m = spec.create({ name: spec.name, options: {}, ids: {}, items: {}, idBase: 'x' });
+        Object.keys(spec.parts).forEach(part => { m.props(part); m.children(part); });
+        assert.equal(reads, 0, `${spec.name}: 붙기 전에 시계를 ${reads}번 읽었다`);
+      }
+    } finally { globalThis.Date = RealDate; }
+  });
+  test('날짜 부품: 오늘을 받지 않으면 붙기 전에는 자리 날을 쥐고 달력을 감추는 표시를 단다. 붙으면 기기의 오늘이 들어오고 표시가 사라진다', () => {
     const now = new Date();
-    assert.equal(toISO(firstToday()), `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}-${String(now.getUTCDate()).padStart(2, '0')}`);
-    assert.equal(toISO(firstToday({ today: '2026-03-04' })), '2026-03-04');
+    const dev = toISO(new Date(now.getFullYear(), now.getMonth(), now.getDate()));
+    const m = calendar.create({ name: 'calendar', options: {}, ids: {}, items: {} });
+    assert.equal(m.getState().cal.today, NO_TODAY);
+    assert.equal(m.props('root').attrs['data-today-pending'], true);
+    assert.equal(findAll(m.children('root'), n => n.attrs && n.attrs['aria-current'] === 'date').length, 0, '자리 날을 오늘로 표시하지 않는다');
+    m.connect();
+    assert.equal(m.getState().cal.today, dev);
+    assert.equal(m.getState().cal.focus, dev, 'Tab 날과 보는 달이 기기의 오늘을 따른다');
+    assert.equal(m.props('root').attrs['data-today-pending'], false);
+    // 값이나 시작 달이 있으면 그 달을 그리므로 붙기 전에도 감추지 않는다
+    assert.equal(calendar.create({ name: 'calendar', options: { value: '2026-10-17' }, ids: {}, items: {} }).props('root').attrs['data-today-pending'], false);
+    assert.equal(calendar.create({ name: 'calendar', options: { month: '2026-10' }, ids: {}, items: {} }).props('root').attrs['data-today-pending'], false);
+    // 오늘을 받았으면 붙기 전부터 그 오늘이다
+    assert.equal(make().props('root').attrs['data-today-pending'], false);
+    const di = dateInput.create({ name: 'date-input', options: {}, ids: {}, items: {}, idBase: 'x' });
+    assert.equal(di.getState().today, '');
+    di.connect();
+    assert.equal(di.getState().today, dev);
+    const dr = dateRangeInput.create({ name: 'date-range-input', options: {}, ids: {}, items: {}, idBase: 'x' });
+    dr.connect();
+    assert.equal(dr.getState().today, dev);
+  });
+  test('Calendar: 첫 그림의 오늘은 받은 값만 쓴다(없으면 모른다). 붙으면 기기의 오늘로 Tab 날·보는 달을 다시 잡는다(값·시작 달이 있으면 그대로)', () => {
+    assert.equal(firstToday(), null);
+    assert.equal(toISO(/** @type {Date} */ (firstToday({ today: '2026-03-04' }))), '2026-03-04');
     const c = calInit({ today: '2026-01-31' }, 'u');
     assert.equal(c.focus, '2026-01-31');
     const live = calLive(c, '2026-02-01');
@@ -149,7 +188,7 @@ export function coreTests({ test }) {
     // 서버에서 그린 첫 화면과 브라우저의 첫 그림이 같게, 오늘 표시는 붙기($mount) 전에는 없다
     assert.equal(btn(m, '2026-10-05').attrs['aria-current'], null);
     m.connect();
-    assert.deepEqual(m.props('root').attrs, { 'data-view': 'days', 'data-months': '1' });
+    assert.deepEqual(m.props('root').attrs, { 'data-view': 'days', 'data-months': '1', 'data-today-pending': false });
     assert.equal(cells(m).length, 42);
     assert.equal(cell(m, '2026-10-17').attrs['aria-selected'], 'true');
     assert.equal(cell(m, '2026-10-18').attrs['aria-selected'], 'false');

@@ -84,8 +84,8 @@ export const kindOf = v => (v === "long" ? "long" : "iso");
 export const weekStartOf = v => (v === "1" || v === 1 ? 1 : 0);
 /** @param {{ today?: unknown, now?: unknown }} o */
 export const todayISO = o => U.toISO(U.today({ today: o.today, now: o.now }));
-/** 첫 그림(붙기 전)의 오늘. 서버·브라우저 시간대가 달라도 같은 날(date.js firstToday) @param {{ today?: unknown, now?: unknown }} o */
-export const firstTodayISO = o => U.toISO(U.firstToday({ today: o.today, now: o.now }));
+/** 첫 그림(붙기 전)의 오늘. 받지 않았으면 빈 글자다(그리는 중에는 시계를 읽지 않는다. date.js firstToday) @param {{ today?: unknown, now?: unknown }} o */
+export const firstTodayISO = o => { const d = U.firstToday({ today: o.today, now: o.now }); return d ? U.toISO(d) : ""; };
 
 /* ── 빠른 고르기 ── */
 /** @type {Record<string, { label: string, at: (t: Date) => Date }>} */
@@ -263,15 +263,23 @@ export function createDateInput(init) {
     return next;
   }
 
+  /** 오늘 기준의 날(붙기 전이라 오늘을 모르면 자리 날. 붙으면 $mount 가 다시 센다) @param {DateState} s */
+  const todayDate = s => /** @type {Date} */ (U.parseISO(s.today) || U.parseISO(U.NO_TODAY));
+  /** 빠른 고르기 단추마다 꺼짐 여부 @param {DateState} s */
+  function quickOffOf(s) {
+    const t = todayDate(s);
+    /** @type {Record<string, boolean>} */
+    const out = {};
+    s.quick.forEach(k => { out[k] = !!dateProblem(s, U.toISO(QUICK[k].at(t))); });
+    return out;
+  }
+
   /** @param {DateState} s @param {Effect[]} fx @returns {DateState} */
   function open(s, fx) {
     if (s.open) return s;
     // 열 때 달력을 지금 옵션·값에 맞추고 처음으로(값의 달, 날 판) 돌린다. 빠른 고르기 단추도 이때 다시 본다
     const cal = calReset(calSetValue(calPatch(s.cal, calOptions(s)), s.value));
-    const t = /** @type {Date} */ (U.parseISO(s.today));
-    /** @type {Record<string, boolean>} */
-    const quickOff = {};
-    s.quick.forEach(k => { quickOff[k] = !!dateProblem(s, U.toISO(QUICK[k].at(t))); });
+    const quickOff = quickOffOf(s);
     fx.push({ type: "show-popover", target: ref(P) });
     fx.push({ type: "position", target: ref(P), anchor: ref("box") });
     fx.push({ type: "focus", target: ref(P, DAY_FOCUS) });
@@ -293,7 +301,10 @@ export function createDateInput(init) {
         // 붙은 뒤에 오늘을 이 기기 시계로 다시 정하고 달력의 오늘 표시를 켠다(calendar.js 의 calLive)
         const today = todayISO(o);
         const cal = calLive(s.cal, today);
-        return cal === s.cal && today === s.today ? s : { ...s, today, cal };
+        if (cal === s.cal && today === s.today) return s;
+        const next = { ...s, today, cal };
+        // 붙기 전에 열려 있었으면(처음부터 연 제어 값) 빠른 고르기 단추를 이 오늘로 다시 본다
+        return s.open ? { ...next, quickOff: quickOffOf(next) } : next;
       }
       case "input": {
         let next = { ...s, text: String(e.value ?? "") };
@@ -322,7 +333,7 @@ export function createDateInput(init) {
         return { ...set(s, "", true, fx), refocus: true };
       case "quick": {
         if (s.quickOff[/** @type {string} */ (e.key)]) return s;
-        const iso = U.toISO(QUICK[/** @type {string} */ (e.key)].at(/** @type {Date} */ (U.parseISO(s.today))));
+        const iso = U.toISO(QUICK[/** @type {string} */ (e.key)].at(todayDate(s)));
         return close(set(s, iso, true, fx), fx, true);
       }
       case "cal": {
