@@ -2,9 +2,9 @@
 
 Cherrie 헤드리스 층이다(`docs/headless.md` 그대로). 붙이는 속성, 상태 속성 사전, 사건, 제어 값, React 에서 쓰는 법을 적는다.
 
-- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/headless.html>
-- 원천: <https://yjun1806.github.io/armatura/docs/headless.md>
-- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+- 사람이 보는 쪽: <https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/headless.html>
+- 원천: <https://cherrie-labs.github.io/cherrie-ui/docs/headless.md>
+- 짝 문서 전체 목록: <https://cherrie-labs.github.io/cherrie-ui/llms.txt>
 
 Cherrie 헤드리스는 부품의 행동과 접근성만 맡고 모양은 정하지 않는다. 열고 닫기, 키보드, 초점, `role`·`aria-*` 속성을 헤드리스 층이 적고, 클래스는 읽지도 쓰지도 않는다. 모양은 Cherrie 디자인 CSS를 입히거나 Tailwind 유틸리티로 직접 정한다.
 
@@ -89,7 +89,7 @@ Cherrie 헤드리스는 부품의 행동과 접근성만 맡고 모양은 정하
 
 넷째 칸은 헤드리스 코어가 그 `data-*`를 실제로 적는 부품이다. Checkbox·Radio·Button처럼 스크립트가 없는 부품에는 `data-*` 상태가 없으니 `:checked`·`:disabled`·`aria-*`로 읽는다.
 
-0.1의 상태 속성 이름은 0.2에서 이 표의 이름으로 바뀌었다. 옮기는 법은 [쓰는 법](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/getting-started.md)의 「0.1에서 옮기기」에 있다.
+0.1의 상태 속성 이름은 0.2에서 이 표의 이름으로 바뀌었다. 옮기는 법은 [쓰는 법](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/getting-started.md)의 「0.1에서 옮기기」에 있다.
 
 ## 사건과 명령형 API
 
@@ -278,7 +278,7 @@ const Dialog = createComponent(dialog);
 </Dialog>
 ```
 
-디자인 입힌 부품에서 같은 헤드리스 부품을 꺼내려면 `Dialog.Headless`를 쓴다. 토큰 유틸리티(`bg-surface-raised`)와 별칭 변형(`cherrie-open:`)은 [Tailwind와 함께 쓰기](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tailwind.md)에 있다.
+디자인 입힌 부품에서 같은 헤드리스 부품을 꺼내려면 `Dialog.Headless`를 쓴다. 토큰 유틸리티(`bg-surface-raised`)와 별칭 변형(`cherrie-open:`)은 [Tailwind와 함께 쓰기](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/tailwind.md)에 있다.
 
 프레임워크 없이 헤드리스만 붙이려면 `@cherrie-labs/ui/headless`의 `start`에 명세 목록을 준다.
 

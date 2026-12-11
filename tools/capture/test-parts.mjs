@@ -23,7 +23,7 @@ const data = JSON.parse(await fs.readFile(path.join(root, 'dist/parts.json'), 'u
 const comps = JSON.parse(await fs.readFile(path.join(root, 'dist/components.json'), 'utf8'));
 const sandbox = {};
 vm.runInNewContext(await fs.readFile(path.join(root, 'examples/sample-site/system/assets/parts-url.js'), 'utf8'), sandbox);
-const P = sandbox.ArmaturaParts;
+const P = sandbox.CherrieParts;
 const plain = x => JSON.parse(JSON.stringify(x)); // vm 안에서 만든 배열은 다른 영역의 Array 라 deepEqual 이 어긋난다
 const resolve = (names, icons) => plain(P.resolve(names, data, icons));
 const urls = (names, tag, icons) => plain(P.urls(names, data, tag, icons));
@@ -121,7 +121,7 @@ ok(one.br.css === btn.css.reduce((n, p) => n + data.size[data.dir + p], 0), 'But
 ok(one.br.css + one.br.js < (data.size[data.full.css] + data.size[data.full.js]) / 5, 'Button 묶음이 전체 압축판의 5분의 1 보다 크다');
 
 // 판이 없으면(개발 사본·file://) 전체 압축판 Pages 주소
-for (const t of [undefined, '', '__ARMATURA_VERSION__', 'main', 'v0.1']) {
+for (const t of [undefined, '', '__CHERRIE_VERSION__', 'main', 'v0.1']) {
   const u = urls(['Button'], t);
   ok(!u.pinned && u.css[0] === `${data.pages}dist/cherrie.min.css` && u.js[0] === `${data.pages}dist/cherrie.min.js`, `판 ${t}: 대신 쓰는 주소가 아니다`);
 }

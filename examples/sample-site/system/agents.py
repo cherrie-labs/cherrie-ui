@@ -16,7 +16,7 @@
 - 테마: themes/themes.json · themes/README.md.
 
 원천 마크다운의 상대 링크는 공개 주소로 바꾼다. 짝 문서가 있는 원천(컴포넌트 README, 기초 글, 문서 사이트 쪽)은 짝 문서 주소로 바꾼다.
-짝 문서끼리는 절대 주소(https://yjun1806.github.io/armatura/…)로 잇는다 — 파일 하나만 받아 읽어도 링크가 산다.
+짝 문서끼리는 절대 주소(https://cherrie-labs.github.io/cherrie-ui/…)로 잇는다 — 파일 하나만 받아 읽어도 링크가 산다.
 쪽 HTML 의 <head> 에 둘 <link rel="alternate" type="text/markdown"> 목록(head_links)도 여기서 정한다. shell.py 가 쓴다.
 """
 import json
@@ -48,7 +48,7 @@ TEMPLATE_PREFIX = "Template"
 # 폴더 주소는 GitHub Pages 가 목록을 보여 주지 않아(index.html 이 없으면 404) 저장소 폴더 보기로 잇는다
 REPO_TREE = f"{REPO_URL}/tree/main/"
 
-# 문서 사이트 주소 → 짝 문서 주소 규칙. llms.txt · 루트 AGENTS.md · skills/armatura/SKILL.md 의 표가 이 목록에서 만들어진다
+# 문서 사이트 주소 → 짝 문서 주소 규칙. llms.txt · 루트 AGENTS.md · skills/cherrie/SKILL.md 의 표가 이 목록에서 만들어진다
 ADDRESS_RULES = [
     ("`…/system/component.html?name=<이름>` (컴포넌트)", "`…/system/agents/components/<이름>.md`"),
     ("`…/system/component.html?name=Template<이름>` (템플릿)", "`…/system/agents/templates/<이름>.md` (앞의 `Template`을 뗀다)"),
@@ -108,7 +108,7 @@ LOAD_NOTE = [
     f"판은 `v{MINOR}.<N>` 꼴이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <{RELEASES}>에 있다. "
     "판 고정 주소의 `<N>`에 고른 판 번호를 넣는다. "
     f"내려받으려면 `curl -fsSLO {RELEASES}/download/v{MINOR}.<N>/cherrie.min.css`(스크립트는 `cherrie.min.js`, 주석이 있는 원본은 `.min`을 뺀 이름)로 그 판의 릴리스 파일을 받는다. "
-    f"릴리스 파일은 첫 줄에 판 머리(`/* Armatura @v{MINOR}.<N> …`)가 찍혀 있다.",
+    f"릴리스 파일은 첫 줄에 판 머리(`/* Cherrie @v{MINOR}.<N> …`)가 찍혀 있다.",
 ]
 # CLI(npm 패키지 cherrie 의 bin). 받은 판·부품은 cherrie/cherrie.json 에 남는다
 INSTALL = "npx @cherrie-labs/ui"
@@ -797,7 +797,7 @@ def index_doc(p, common, plist):
     intro, secs = split_sections(rebase_md(readme, "", common.index))
     what = next((l for l in intro.split("\n\n") if not l.startswith("<") and l.strip()), "")
     what = re.sub(r"<!-- count:\w+ -->(\d+)<!-- /count -->", r"\1", what)
-    out = [f"# Cherrie", "", what.strip(), ""]
+    out = [f"# Cherrie UI", "", what.strip(), ""]
     out += meta_block(p, [pub("README.md")]) + [f"- {DEV_LINE}", ""]
     out += start_order(common)
     out += ["## 문서 사이트 주소 → 짝 문서", "", "문서 사이트 쪽마다 에이전트용 짝 문서가 하나씩 있다. 받은 쪽 주소를 아래 규칙으로 바꿔 연다.", ""] + address_table() + [""]
@@ -1000,7 +1000,7 @@ def llms_txt(plist, common, size):
 
 
 def mapping_block():
-    """루트 AGENTS.md · skills/armatura/SKILL.md 의 주소 규칙 표(표지 주석 사이를 이 글로 바꾼다)"""
+    """루트 AGENTS.md · skills/cherrie/SKILL.md 의 주소 규칙 표(표지 주석 사이를 이 글로 바꾼다)"""
     return "\n".join(address_table())
 
 

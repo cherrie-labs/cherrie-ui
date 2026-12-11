@@ -70,5 +70,5 @@
     return u.css.map(x => `<link rel="stylesheet" href="${x}">`).concat(u.js.map(x => `<script src="${x}"></script>`));
   }
 
-  root.ArmaturaParts = { resolve, urls, html, iconNames };
+  root.CherrieParts = { resolve, urls, html, iconNames };
 })(typeof window !== "undefined" ? window : globalThis);

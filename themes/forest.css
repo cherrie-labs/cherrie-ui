@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap");
 
-/* Armatura 견본 테마 「숲」(forest) — themes/themes.json 에서 만든 파일이다. 손으로 고치지 않는다.
+/* Cherrie 견본 테마 「숲」(forest) — themes/themes.json 에서 만든 파일이다. 손으로 고치지 않는다.
    초록 키 컬러에 IBM Plex Sans KR, 둥근 모서리, 넓게 퍼지는 그림자다. 손님이 보는 상점·예약 화면에 맞춘다.
    대표색 #2f9e44 → brand-50~900. tokens.css 다음에 불러온다. 바꾸는 값: 브랜드 색 · 글꼴 · 모서리 · 그림자. */
 

@@ -1,12 +1,12 @@
-<h1><picture><source media="(prefers-color-scheme: dark)" srcset="docs/brand/mark-dark.svg"><img src="docs/brand/mark-light.svg" width="40" height="40" alt="" align="absmiddle"></picture> Cherrie</h1>
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="docs/brand/mark-dark.svg"><img src="docs/brand/mark-light.svg" width="40" height="40" alt="" align="absmiddle"></picture> Cherrie UI</h1>
 
-Cherrie는 헤드리스 층과 디자인 층 두 겹으로 된 웹 디자인 시스템이다. 헤드리스 층은 부품의 행동과 접근성만 맡고, 디자인 층은 CSS 변수 토큰과 `cherrie-` 클래스의 부품 CSS다. 화면 견본(템플릿) <!-- count:templates -->21<!-- /count -->종을 포함해 컴포넌트 <!-- count:components -->122<!-- /count -->개가 있고, HTML 마크업과 React 양쪽에서 쓴다.
+Cherrie UI는 헤드리스 층과 디자인 층 두 겹으로 된 웹 디자인 시스템이다. 헤드리스 층은 부품의 행동과 접근성만 맡고, 디자인 층은 CSS 변수 토큰과 `cherrie-` 클래스의 부품 CSS다. 화면 견본(템플릿) <!-- count:templates -->21<!-- /count -->종을 포함해 컴포넌트 <!-- count:components -->122<!-- /count -->개가 있고, HTML 마크업과 React 양쪽에서 쓴다.
 
-개인 용도로 만든 디자인 시스템이다. MIT 라이선스로 자유롭게 가져다 써도 되지만, 이슈·PR 같은 기여는 받지 않는다.
+개인 용도로 만든 디자인 시스템이다. MIT 라이선스로 자유롭게 가져다 쓸 수 있다.
 
-![붓을 든 동그란 캐릭터 양옆에 화면 부품 견본이 놓여 있다. 왼쪽 부품은 선만 있고 오른쪽 부품은 색이 칠해져 있다](docs/armatura-hero.svg)
+![붓을 든 동그란 캐릭터 양옆에 화면 부품 견본이 놓여 있다. 왼쪽 부품은 선만 있고 오른쪽 부품은 색이 칠해져 있다](docs/cherrie-hero.svg)
 
-**문서 사이트: https://yjun1806.github.io/armatura/** — 컴포넌트·템플릿·기초 규칙·패턴을 눌러 보며 읽는다. 규칙과 사용법의 상세는 모두 문서 사이트에 있다.
+**문서 사이트: https://cherrie-labs.github.io/cherrie-ui/** — 컴포넌트·템플릿·기초 규칙·패턴을 눌러 보며 읽는다. 규칙과 사용법의 상세는 모두 문서 사이트에 있다.
 
 0.1까지의 이름은 Armatura였다. 0.2에서 이름과 클래스 접두가 바뀌었고, 옮기는 법은 아래 「0.1에서 옮기기」에 있다.
 
@@ -143,7 +143,7 @@ npx @cherrie-labs/ui update --from-armatura    # armatura/ 폴더의 파일을 c
 
 ## 판
 
-판은 `v0.2.<N>` 꼴이다. PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 [릴리스](https://github.com/yjun1806/armatura/releases)에 있다.
+판은 `v0.2.<N>` 꼴이다. PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 [릴리스](https://github.com/cherrie-labs/cherrie-ui/releases)에 있다.
 
 ## 에이전트에게 맡길 때
 

@@ -100,7 +100,7 @@ def test_committed_placeholders():
     framed = [f for f in (ROOT / "examples/sample-site/system").glob("*.html") if 'data-shell="frame"' in f.read_text()]
     check(framed and all(v.DEV_HTML in f.read_text() for f in framed), "겉 틀이 있는 쪽 가운데 위 막대 판 자리가 없는 쪽이 있다")
     for rel in ("dist/cherrie.css", "dist/cherrie.js", "dist/cherrie.min.css", "dist/cherrie.min.js"):
-        check("/* Armatura @v" not in (ROOT / rel).read_text()[:500], f"{rel} 에 판 머리가 커밋돼 있다")
+        check("/* Cherrie @v" not in (ROOT / rel).read_text()[:500], f"{rel} 에 판 머리가 커밋돼 있다")
     # app.js 의 판 링크 마크업이 versioning.version_link 와 같다(정적 뼈대와 그린 뒤가 같은 자리에 선다)
     m = re.search(r"\? `(<a class=\"cherrie-btn cherrie-btn--text cherrie-btn--sm app-top-version\".*?</a>)`", app)
     # 저장소 주소는 app.js 가 data.js 의 repo.url(= https://github.com/<REPO>)에서 읽는다
@@ -117,12 +117,12 @@ def test_stamp():
         check('DEFAULT_TAG="v0.1.12"' in (site / "install.sh").read_text(), "install.sh 기본 판")
         check(done["app.js"] == 1 and done["install.sh"] == 1 and done["md"] == 3 and done["html"] >= 20, f"바꾼 곳 수: {done}")
         css = (site / "dist/cherrie.css").read_text()
-        check(css.startswith("/* Armatura @v0.1.12 (e2f1db7e09b3) — https://github.com/yjun1806/armatura/releases/tag/v0.1.12 */\n"), "CSS 첫 줄 판 머리")
+        check(css.startswith("/* Cherrie @v0.1.12 (e2f1db7e09b3) — https://github.com/cherrie-labs/cherrie-ui/releases/tag/v0.1.12 */\n"), "CSS 첫 줄 판 머리")
         js = (site / "dist/cherrie.js").read_text().split("\n")
-        check(js[0].startswith("/* @ds-bundle") and js[1].startswith("/* Armatura @v0.1.12 "), "JS 는 @ds-bundle 다음 줄에 판 머리")
+        check(js[0].startswith("/* @ds-bundle") and js[1].startswith("/* Cherrie @v0.1.12 "), "JS 는 @ds-bundle 다음 줄에 판 머리")
         for rel in ("dist/cherrie.min.css", "dist/cherrie.min.js"):
             t = (site / rel).read_text()
-            check(t.startswith("/* Armatura @v0.1.12 (e2f1db7e09b3) ") and t.split("\n", 1)[1] == (ROOT / rel).read_text(), f"{rel}: 첫 줄 판 머리, 나머지는 그대로")
+            check(t.startswith("/* Cherrie @v0.1.12 (e2f1db7e09b3) ") and t.split("\n", 1)[1] == (ROOT / rel).read_text(), f"{rel}: 첫 줄 판 머리, 나머지는 그대로")
         # check_spacing.py 가 판을 찍은 배포본도 복사해 온 Armatura 파일로 알아본다
         import check_spacing as cs
         check(bool(cs.ARMATURA_MARK.match(css.split("\n")[0])), "check_spacing 이 판 머리를 Armatura 파일로 못 알아본다")
@@ -136,7 +136,7 @@ def test_stamp():
         for rel in ("llms.txt", "examples/sample-site/system/agents/index.md"):
             t = (site / rel).read_text()
             check(v.DEV_LINE not in t and "판: v0.1.12(커밋 `e2f1db7e09b3`)" in t
-                  and "https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.12/dist/cherrie.css" in t, f"{rel}: 판 줄")
+                  and "https://cdn.jsdelivr.net/gh/cherrie-labs/cherrie-ui@v0.1.12/dist/cherrie.css" in t, f"{rel}: 판 줄")
         # 두 번 찍으면 멈춘다(자리표시가 이미 없다)
         try:
             v.stamp(site, "v0.1.13", sha)

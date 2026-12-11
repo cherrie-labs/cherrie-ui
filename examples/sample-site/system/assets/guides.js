@@ -48,13 +48,13 @@
   }
   function pick(data) {
     const D = window.SystemParts;
-    if (!window.ArmaturaParts || !D) return "";
+    if (!window.CherrieParts || !D) return "";
     const have = D.components;
     const groups = data.componentGroups.map(g => ({ label: g.label, items: data.components.filter(c => c.group === g.id && have[c.name]).map(c => ({ value: c.name, label: c.name })) }))
       .concat([{ label: "템플릿", items: (data.templates || []).filter(t => have[t.name]).map(t => ({ value: t.name, label: `${t.label} 템플릿` })) }])
       .filter(g => g.items.length);
     const options = groups.map(g => `<optgroup label="${esc(g.label)}">${g.items.map(o => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join("")}</optgroup>`).join("");
-    const iconOptions = window.ArmaturaParts.iconNames(D).map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+    const iconOptions = window.CherrieParts.iconNames(D).map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
     const body = multi("u-pick", "parts", "쓸 부품", "부품·템플릿 이름으로 찾습니다", "템플릿을 고르면 그 화면이 쓰는 부품이 모두 든다.", options) +
       multi("u-pick-icons", "icons", "더 쓸 아이콘", "아이콘 이름으로 찾습니다", "부품에는 그 부품 미리보기에 나온 아이콘만 든다. 제품 마크업이 다른 아이콘(<code class=\"cherrie-code\">data-icon</code>)을 쓰면 여기서 더 고른다.", iconOptions) +
       `<div data-parts-out>${A.partsCode([], [])}</div>`;

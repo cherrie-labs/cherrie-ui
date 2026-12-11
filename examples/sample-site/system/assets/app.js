@@ -76,7 +76,7 @@
      icons: 부품 미리보기 밖에서 더 쓰는 아이콘 이름. iconHelp: 아이콘 줄 끝에 붙일 안내 HTML(쪽마다 더하는 길이 다르다) */
   const kb = n => `${(n / 1024).toFixed(1)}KB`;
   function partsCode(names, icons, iconHelp) {
-    const P = window.ArmaturaParts, D = window.SystemParts;
+    const P = window.CherrieParts, D = window.SystemParts;
     icons = icons || [];
     const u = P.urls(names, D, SITE_VERSION, icons);
     const pinned = u.pinned ? u : P.urls(names, D, "v0.0.0", icons);
@@ -269,17 +269,17 @@
       return `<li><a class="cherrie-sidebar__item" href="${esc(sec.external ? sec.href : href(sec.href))}"${on ? ' aria-current="page"' : ""}>${icon(SECTION_ICON[sec.id] || "file-text")}<span class="cherrie-sidebar__label">${esc(sec.label)}</span></a></li>`;
     }).join("")}</ul></div>`;
   }
-  /* 상표: Cherrie 상징(docs/brand/mark.svg 와 같은 도형) + 이름. ㄱ 은 currentColor 라 상표 글자색(--cherrie-text)을 따라 어두운 테마에서 밝아지고,
-     본문 면은 체리 키 색(brand-400 #E64885)으로 고정한다 — 상징의 색은 테마로 바꾸지 않는다(docs/brand/README.md).
-     링크 이름은 글자 「Cherrie」 하나다. 상징은 aria-hidden 이라 읽지 않는다 */
+  /* 상표: Cherrie 상징(docs/brand/mark.svg 와 같은 도형) + 이름. 잎은 currentColor 라 상표 글자색(--cherrie-text)을 따라 어두운 테마에서 밝아지고,
+     열매 둘은 체리색(#C7304F·#E64885)으로 고정한다 — 상징의 색은 테마로 바꾸지 않는다(docs/brand/README.md).
+     링크 이름은 글자 「Cherrie UI」 하나다. 상징은 aria-hidden 이라 읽지 않는다 */
   /* 판 표기: 공개 사이트에 올릴 사본에서만 배포 작업(scripts/versioning.py stamp)이 이 값을 「v0.1.12」 같은 태그로 바꾼다.
      저장소에 커밋된 값은 자리표시라 로컬 사본(file://)에서는 판 표기를 그리지 않는다. 마크업은 versioning.py 의 version_link 와 같다 */
-  const SITE_VERSION = "__ARMATURA_VERSION__";
+  const SITE_VERSION = "__CHERRIE_VERSION__";
   /* 저장소 주소는 data.js 의 repo(build.py ← scripts/versioning.py 의 REPO)에서만 읽는다 */
   const REPO_URL = ((window.SystemData || {}).repo || {}).url || "";
   const versionLink = () => /^v\d+\.\d+\.\d+$/.test(SITE_VERSION)
     ? `<a class="cherrie-btn cherrie-btn--text cherrie-btn--sm app-top-version" href="${REPO_URL}/releases/tag/${SITE_VERSION}" aria-label="${SITE_VERSION} 릴리스 노트">${SITE_VERSION}</a>` : "";
-  const BRAND_MARK = '<svg class="app-brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 4H40A4 4 0 0 1 44 8V12A4 4 0 0 1 40 16H20A4 4 0 0 0 16 20V40A4 4 0 0 1 12 44H8A4 4 0 0 1 4 40V8A4 4 0 0 1 8 4Z" fill="currentColor"/><rect x="21" y="21" width="23" height="23" rx="5" fill="#E64885"/></svg>';
+  const BRAND_MARK = '<svg class="app-brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14.5 24.5H23a0 0 0 0 1 0 0V33.0a6.5 6.5 0 0 1 -6.5 6.5H14.5a6.5 6.5 0 0 1 -6.5 -6.5V31.0a6.5 6.5 0 0 1 6.5 -6.5Z" fill="#C7304F"/><path d="M25 24.5H33.5a6.5 6.5 0 0 1 6.5 6.5V33.0a6.5 6.5 0 0 1 -6.5 6.5H31.5a6.5 6.5 0 0 1 -6.5 -6.5V24.5a0 0 0 0 1 0 0Z" fill="#E64885"/><path d="M31.5 8.5H40a0 0 0 0 1 0 0V16.0a6.5 6.5 0 0 1 -6.5 6.5H25a0 0 0 0 1 0 0V15.0a6.5 6.5 0 0 1 6.5 -6.5Z" fill="currentColor"/></svg>';
   function renderShell(shell) {
     const main = shell.querySelector(":scope > .cherrie-page");
     if (!main) return;
@@ -295,7 +295,7 @@
     const top = document.createElement("header");
     top.className = "cherrie-top-nav cherrie-top-nav--full cherrie-top-nav--center";
     top.setAttribute("data-cherrie", "top-nav");
-    top.innerHTML = `<div class="cherrie-top-nav__inner"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-top-nav__toggle" data-cherrie-open="site-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="cherrie-icon" data-icon="list"></i></button><a class="cherrie-top-nav__brand app-brand" href="${esc(href("index.html"))}">${BRAND_MARK}Cherrie</a><nav class="cherrie-top-nav__links" aria-label="구역">${sectionLinks()}</nav><div class="cherrie-top-nav__actions">${versionLink()}${searchBtn}${themeBtn}${repoBtn}${start}</div></div>`;
+    top.innerHTML = `<div class="cherrie-top-nav__inner"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-top-nav__toggle" data-cherrie-open="site-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="cherrie-icon" data-icon="list"></i></button><a class="cherrie-top-nav__brand app-brand" href="${esc(href("index.html"))}">${BRAND_MARK}Cherrie UI</a><nav class="cherrie-top-nav__links" aria-label="구역">${sectionLinks()}</nav><div class="cherrie-top-nav__actions">${versionLink()}${searchBtn}${themeBtn}${repoBtn}${start}</div></div>`;
     /* 쪽 HTML 의 정적 겉 틀 뼈대(build.py 의 shell.py, data-shell-static)는 같은 자리의 진짜 틀로 바꾼다 — 첫 그리기와 같은 자리다 */
     const staticTop = shell.previousElementSibling && shell.previousElementSibling.matches(".cherrie-top-nav[data-shell-static]") ? shell.previousElementSibling : null;
     if (staticTop) staticTop.replaceWith(top); else shell.parentNode.insertBefore(top, shell);
@@ -312,7 +312,7 @@
     drawer.id = "site-menu";
     drawer.setAttribute("data-cherrie", "drawer");
     drawer.setAttribute("aria-labelledby", "site-menu-title");
-    drawer.innerHTML = `<section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel"><div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title" id="site-menu-title">Cherrie</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div><div class="cherrie-drawer__body" data-cherrie-part="body"><nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="전체 메뉴">${sectionItems()}${HAS_SIDE ? tree("m", SIDE_GROUPS) : ""}<div data-filter-room aria-hidden="true"></div></nav></div></section>`;
+    drawer.innerHTML = `<section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel"><div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title" id="site-menu-title">Cherrie UI</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div><div class="cherrie-drawer__body" data-cherrie-part="body"><nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="전체 메뉴">${sectionItems()}${HAS_SIDE ? tree("m", SIDE_GROUPS) : ""}<div data-filter-room aria-hidden="true"></div></nav></div></section>`;
     document.body.appendChild(drawer);
     /* 서랍은 막대가 접히는 폭(1023px 이하)에서만 쓴다. 연 채 창을 넓히면 구역 링크·왼쪽 탐색이 다시 보이므로 서랍을 닫는다.
        서랍이 body 에 있어 앱 틀의 넓은 화면 숨김 규칙이 걸리지 않고, CSS 로 숨기기만 하면 열린 <dialog> 가 쪽을 계속 막는다 */

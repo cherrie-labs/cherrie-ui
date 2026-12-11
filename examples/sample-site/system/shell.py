@@ -23,8 +23,7 @@ from versioning import DEV_HTML as DEV_VERSION  # noqa: E402
 # 목차가 셋 미만이라 app.js 가 옆 칸을 숨기는 읽는 쪽. 목차 뼈대를 두지 않는다(두면 그린 뒤 목차 자리가 비어 뼈대만 사라진다. 본문 칸 폭은 쪽 틀의 data-aside="reserve" 가 목차 유무와 상관없이 같게 둔다)
 NO_TOC = {"foundations-shadow.html"}
 
-BRAND_MARK = ('<svg class="app-brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 4H40A4 4 0 0 1 44 8V12A4 4 0 0 1 40 16H20A4 4 0 0 0 16 20V40A4 4 0 0 1 12 44H8A4 4 0 0 1 4 40V8A4 4 0 0 1 8 4Z" fill="currentColor"/>'
-              '<rect x="21" y="21" width="23" height="23" rx="5" fill="#E64885"/></svg>')
+BRAND_MARK = ('<svg class="app-brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14.5 24.5H23a0 0 0 0 1 0 0V33.0a6.5 6.5 0 0 1 -6.5 6.5H14.5a6.5 6.5 0 0 1 -6.5 -6.5V31.0a6.5 6.5 0 0 1 6.5 -6.5Z" fill="#C7304F"/><path d="M25 24.5H33.5a6.5 6.5 0 0 1 6.5 6.5V33.0a6.5 6.5 0 0 1 -6.5 6.5H31.5a6.5 6.5 0 0 1 -6.5 -6.5V24.5a0 0 0 0 1 0 0Z" fill="#E64885"/><path d="M31.5 8.5H40a0 0 0 0 1 0 0V16.0a6.5 6.5 0 0 1 -6.5 6.5H25a0 0 0 0 1 0 0V15.0a6.5 6.5 0 0 1 6.5 -6.5Z" fill="currentColor"/></svg>')
 
 REGION = re.compile(r'<a class="cherrie-app-shell__skip" href="#main">본문으로 건너뛰기</a>\n.*?\n  </main>\n</div>\n', re.S)
 # 본문 뼈대 첫머리의 제목·설명 줄은 쪽 머리 뼈대(head)로 옮겼다. 본문 뼈대에는 덩어리만 남긴다
@@ -133,7 +132,7 @@ def top_nav(data, ic, section, page_file, key):
     btn = 'class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon'
     return ('<header class="cherrie-top-nav cherrie-top-nav--full cherrie-top-nav--center" data-shell-static><div class="cherrie-top-nav__inner">'
             f'<button type="button" {btn} cherrie-top-nav__toggle" aria-hidden="true" tabindex="-1">{ic.svg("list")}</button>'
-            f'<a class="cherrie-top-nav__brand app-brand" href="index.html">{BRAND_MARK}Cherrie</a>'
+            f'<a class="cherrie-top-nav__brand app-brand" href="index.html">{BRAND_MARK}Cherrie UI</a>'
             f'<nav class="cherrie-top-nav__links" aria-label="구역">{"".join(links)}</nav>'
             # 판 표기 자리. 공개 사이트에 올릴 사본에서만 scripts/versioning.py stamp 가 app.js 와 같은 링크로 바꾼다
             f'<div class="cherrie-top-nav__actions">{DEV_VERSION}'

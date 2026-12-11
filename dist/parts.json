@@ -1,8 +1,8 @@
 {
  "note": "scripts/build_dist.py 가 만든다. 묶음 주소 규칙은 scripts/parts.py 머리 설명에 있고, 문서 사이트의 assets/parts-url.js 가 같은 규칙으로 이 파일을 읽는다. size 는 파일마다 잰 brotli(품질 11) 바이트다.",
- "repo": "yjun1806/armatura",
+ "repo": "cherrie-labs/cherrie-ui",
  "cdn": "https://cdn.jsdelivr.net/combine/",
- "pages": "https://yjun1806.github.io/armatura/",
+ "pages": "https://cherrie-labs.github.io/cherrie-ui/",
  "dir": "dist/parts/",
  "limit": 8000,
  "tokens": "tokens.min.css",
