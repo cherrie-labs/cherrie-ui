@@ -34,13 +34,13 @@
 
 ### React에서 탭과 패널 잇기
 
-`cherrie/react`의 `Tabs`는 탭과 패널에 `id`·`aria-controls`·`aria-labelledby`를 주지 않아도 된다. 탭과 패널에 같은 `value`를 주면 그 둘이 짝이고, `value`가 없으면 같은 순번끼리 짝이다. 짝지은 탭과 패널의 `id`·`aria-controls`·`aria-labelledby`는 부품이 지어 단다. 서버에서 그린 HTML과 브라우저에서 다시 그린 것이 같은 `id`를 갖는다.
+`@cherrie-labs/ui/react`의 `Tabs`는 탭과 패널에 `id`·`aria-controls`·`aria-labelledby`를 주지 않아도 된다. 탭과 패널에 같은 `value`를 주면 그 둘이 짝이고, `value`가 없으면 같은 순번끼리 짝이다. 짝지은 탭과 패널의 `id`·`aria-controls`·`aria-labelledby`는 부품이 지어 단다. 서버에서 그린 HTML과 브라우저에서 다시 그린 것이 같은 `id`를 갖는다.
 
 <!-- doc-example: tabs-value -->
 ```jsx
 "use client";
 import * as React from "react";
-import { Tabs } from "cherrie/react";
+import { Tabs } from "@cherrie-labs/ui/react";
 
 export function ProjectTabs() {
   const [tab, setTab] = React.useState("overview");
@@ -62,6 +62,7 @@ export function ProjectTabs() {
 - 공급자 `<Tabs>`의 `value`·`defaultValue`·`onValueChange`는 탭의 `value`로 탭을 부른다. 탭에 `value`가 없으면 탭의 `id`로 부른다. `id`도 주지 않았으면 부품이 지은 `id`가 오므로, 고른 탭을 앱이 쥐려면 `value`를 준다.
 - 처음 고를 탭만 정하면 `<Tabs defaultValue="tasks">`로 충분하다. `value`도 `defaultValue`도 없으면 첫 탭이 골라진다.
 - 손으로 준 `id`와 `aria-controls`가 있으면 그것이 먼저다(패널 하나를 여러 탭이 나눠 쓸 때는 `aria-controls`로 잇는다).
+- 바닐라 마크업도 같은 규칙이다. `id`와 `aria-controls`를 빼면 탭과 패널의 `data-value`가 같은 것끼리, 없으면 같은 순번끼리 짝짓고 스크립트가 `id`를 지어 단다.
 
 ## 행동
 

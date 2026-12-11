@@ -97,8 +97,8 @@ export async function check() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // 양성 대조: 규칙이 실제로 잡는지 지어낸 문서로 먼저 본다
-  const bad = codeBlocks('글\n\n```jsx\nimport { Dialog } from "cherrie/react";\n<Dialog><Dialog.Trigger>열기</Dialog.Trigger></Dialog>\n```\n')[0];
-  const ok = codeBlocks('<!-- doc-example-fragment -->\n```jsx\nimport { Dialog } from "cherrie/react";\n<Dialog.Trigger />\n```\n')[0];
+  const bad = codeBlocks('글\n\n```jsx\nimport { Dialog } from "@cherrie-labs/ui/react";\n<Dialog><Dialog.Trigger>열기</Dialog.Trigger></Dialog>\n```\n')[0];
+  const ok = codeBlocks('<!-- doc-example-fragment -->\n```jsx\nimport { Dialog } from "@cherrie-labs/ui/react";\n<Dialog.Trigger />\n```\n')[0];
   if (!(reactImports(bad.code).has('Dialog') && dotParts(bad.code).length === 1 && !FRAGMENT.test(bad.marks) && FRAGMENT.test(ok.marks))) {
     console.log('FAIL: 양성 대조(지어낸 블록에서 가져오기·점 표기·표지를 읽지 못했다)');
     process.exit(1);

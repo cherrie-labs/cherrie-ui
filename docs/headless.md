@@ -226,7 +226,7 @@ export function DeleteProject({ onDelete }) {
 import {
   Dialog, DialogTrigger, DialogOverlay, DialogContent, DialogHeader, DialogTitle,
   DialogCloseIcon, DialogBody, DialogFooter, DialogCancel,
-} from "cherrie/react";
+} from "@cherrie-labs/ui/react";
 
 export default function Page() {
   return (

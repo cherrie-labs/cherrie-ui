@@ -1,7 +1,7 @@
 // 문서의 React 예를 그리는 쪽의 몸. 예는 문서에서 뽑아 .build/doc/ 에 쓴 것이다(tools/react/doc-examples.mjs).
 // 브라우저 쪽(doc-examples.jsx)과 서버 그리기(doc-examples-ssr.jsx)가 같은 나무를 그린다.
 import * as React from 'react';
-import { Tabs } from 'cherrie/react';
+import { Tabs } from '@cherrie-labs/ui/react';
 import { examples, missing } from '../.build/doc/index.js';
 
 export { missing };

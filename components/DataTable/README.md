@@ -59,7 +59,7 @@
 
 ## React에서 행 그리기
 
-`cherrie/react`의 `DataTable`은 행을 옮기지 않는다. 정렬·검색·거르기·쪽 넘김의 결과를 `onView`로 알리고, 앱이 그 `keys` 차례로 행을 그린다. `keys` 차례로 그리지 않으면 머리를 누르거나 검색해도 화면이 바뀌지 않는다.
+`@cherrie-labs/ui/react`의 `DataTable`은 행을 옮기지 않는다. 정렬·검색·거르기·쪽 넘김의 결과를 `onView`로 알리고, 앱이 그 `keys` 차례로 행을 그린다. `keys` 차례로 그리지 않으면 머리를 누르거나 검색해도 화면이 바뀌지 않는다.
 
 1. 붙은 뒤 `apiRef`의 `setRows`로 행 자료를 준다. 행마다 `key`와, 열 이름(`data-col`)마다 칸의 글자를 준다. 정렬값이 글자와 다르면 `{ text, value }`로 준다. 자료가 바뀌면 다시 부른다.
 2. `onView`가 주는 `keys`를 상태에 담는다. `keys`는 거르고 찾고 정렬한 뒤 지금 쪽에 보일 행의 `key`다. `ready`가 `false`인 첫 알림은 행 자료를 받기 전이라 건너뛴다.
@@ -69,7 +69,7 @@
 ```jsx
 "use client";
 import * as React from "react";
-import { DataTable } from "cherrie/react";
+import { DataTable } from "@cherrie-labs/ui/react";
 
 const people = [
   { key: "u1", name: "김하늘", tasks: 12 },
