@@ -1654,6 +1654,9 @@ a.cherrie-avatar { text-decoration: none; }
   white-space: nowrap; cursor: pointer; user-select: none;
   transition: background-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out), border-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out), color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out), scale var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out);
 }
+/* 변형 클래스가 없으면 보조 단추(--secondary)와 같은 모양이다(브라우저 기본 회색 단추로 남지 않게).
+   변형이 있는 단추에는 닿지 않는다(테두리 색을 주지 않는 --primary·--danger 에 회색 테두리가 생기지 않게). :where 라 무게는 클래스 하나다 */
+.cherrie-btn:where(:not(.cherrie-btn--primary, .cherrie-btn--key, .cherrie-btn--secondary, .cherrie-btn--text, .cherrie-btn--danger, .cherrie-btn--ghost)) { background: var(--cherrie-surface); color: var(--cherrie-text); border-color: var(--cherrie-control-border); }
 a.cherrie-btn { text-decoration: none; }
 /* 크기 변형보다 앞에 둬, cherrie-btn--icon cherrie-btn--sm 같은 조합에서는 크기 변형이 이긴다 */
 .cherrie-btn--icon, .cherrie-btn--ghost { --_h: var(--cherrie-control-icon); }
@@ -1704,16 +1707,16 @@ a.cherrie-btn { text-decoration: none; }
 @media (hover: hover) {
   .cherrie-btn--primary:hover { background: var(--cherrie-accent-hover); }
   .cherrie-btn--key:hover { background: var(--cherrie-key-solid-hover); }
-  .cherrie-btn--secondary:hover, .cherrie-btn--ghost:hover { background: var(--cherrie-surface-hover); }
+  .cherrie-btn--secondary:hover, .cherrie-btn--ghost:hover, .cherrie-btn:where(:not(.cherrie-btn--primary, .cherrie-btn--key, .cherrie-btn--secondary, .cherrie-btn--text, .cherrie-btn--danger, .cherrie-btn--ghost)):hover { background: var(--cherrie-surface-hover); }
   /* 글자 단추의 hover 는 밑줄 하나다. 글자색은 그대로 둔다(accent 가 본문 글자색과 같은 검정이라 색으로는 갈리지 않는다) */
   .cherrie-btn--text:not(:disabled, [aria-disabled="true"]):hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  .cherrie-btn--secondary:not(:disabled, [aria-disabled="true"]):hover { border-color: var(--cherrie-border-hover); }
+  .cherrie-btn--secondary:not(:disabled, [aria-disabled="true"]):hover, .cherrie-btn:where(:not(.cherrie-btn--primary, .cherrie-btn--key, .cherrie-btn--secondary, .cherrie-btn--text, .cherrie-btn--danger, .cherrie-btn--ghost)):not(:disabled, [aria-disabled="true"]):hover { border-color: var(--cherrie-border-hover); }
   .cherrie-btn--danger:hover { background: var(--cherrie-danger-hover); }
 }
 /* 눌림 색은 hover 뒤에 둬야 누르는 동안 이긴다. 모든 변형이 hover 보다 한 단계 더 진하다 */
 .cherrie-btn--primary:active { background: var(--cherrie-accent-pressed); }
 .cherrie-btn--key:active { background: var(--cherrie-key-solid-pressed); }
-.cherrie-btn--secondary:active, .cherrie-btn--ghost:active { background: var(--cherrie-surface-pressed); }
+.cherrie-btn--secondary:active, .cherrie-btn--ghost:active, .cherrie-btn:where(:not(.cherrie-btn--primary, .cherrie-btn--key, .cherrie-btn--secondary, .cherrie-btn--text, .cherrie-btn--danger, .cherrie-btn--ghost)):active { background: var(--cherrie-surface-pressed); }
 .cherrie-btn--danger:active { background: var(--cherrie-danger-pressed); }
 
 /* 눌림: 켜진 단추는 누르는 동안 97%로 줄어든다(scale-medium). 움직임 줄이기에서는 토큰이 1이 되어 줄지 않는다 */
