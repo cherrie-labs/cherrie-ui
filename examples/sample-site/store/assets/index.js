@@ -22,7 +22,7 @@ App.boot((data, view) => {
   ];
 
   /* 설명: 넓은 화면은 남은 시간과 예시 데이터 안내까지, 640px 미만은 두 줄 안의 짧은 문장만 보인다(app.css) */
-  const head = `<div class="cherrie-heading-group" data-audit-skip="같은 관계의 다른 단계: 767px 이하에서는 상단 막대 밑에 분류 줄(45px)이 한 줄 더 붙어, 막대 아래가 분류 줄 아래다"><h1 class="cherrie-heading cherrie-heading--1">손으로 빚은 그릇과 잔</h1><p class="cherrie-heading__desc"><span class="app-desc-wide">${esc(App.shipNote(data))} 상품 금액이 ${won(data.shipping.freeFrom)} 이상이면 배송비가 없습니다. 상점과 상품은 Armatura 샘플을 위한 예시 데이터입니다.</span><span class="app-desc-narrow">${esc(App.shipNote(data).replace(/ [^.]*남았습니다\.$/, ""))} ${won(data.shipping.freeFrom)} 이상이면 배송비가 없습니다.</span></p></div>`;
+  const head = `<div class="cherrie-heading-group" data-audit-skip="같은 관계의 다른 단계: 767px 이하에서는 상단 막대 밑에 분류 줄(45px)이 한 줄 더 붙어, 막대 아래가 분류 줄 아래다"><h1 class="cherrie-heading cherrie-heading--1">손으로 빚은 그릇과 잔</h1><p class="cherrie-heading__desc"><span class="app-desc-wide">${esc(App.shipNote(data))} 상품 금액이 ${won(data.shipping.freeFrom)} 이상이면 배송비가 없습니다. 상점과 상품은 Cherrie 샘플을 위한 예시 데이터입니다.</span><span class="app-desc-narrow">${esc(App.shipNote(data).replace(/ [^.]*남았습니다\.$/, ""))} ${won(data.shipping.freeFrom)} 이상이면 배송비가 없습니다.</span></p></div>`;
 
   if (!data.products.length) {
     view.innerHTML = `<div class="cherrie-stack cherrie-stack--section">${head}${App.emptyState({ icon: "archive", title: "지금 파는 상품이 없습니다", text: "새로 구운 그릇을 고르는 중입니다. 장바구니에 담아 둔 상품은 상품을 다시 올리면 주문할 수 있습니다.",
@@ -102,4 +102,4 @@ App.boot((data, view) => {
   document.getElementById("avail").addEventListener("change", e => { state.avail = e.target.checked; sync(); });
   document.getElementById("sort").addEventListener("change", e => { state.sort = e.target.value; sync(); });
   render();
-}, { errorHeader: '<div class="cherrie-heading-group" data-audit-skip="같은 관계의 다른 단계: 767px 이하에서는 상단 막대 밑에 분류 줄(45px)이 한 줄 더 붙어, 막대 아래가 분류 줄 아래다"><h1 class="cherrie-heading cherrie-heading--1">손으로 빚은 그릇과 잔</h1><p class="cherrie-heading__desc">상점과 상품은 Armatura 샘플을 위한 예시 데이터입니다.</p></div>' });
+}, { errorHeader: '<div class="cherrie-heading-group" data-audit-skip="같은 관계의 다른 단계: 767px 이하에서는 상단 막대 밑에 분류 줄(45px)이 한 줄 더 붙어, 막대 아래가 분류 줄 아래다"><h1 class="cherrie-heading cherrie-heading--1">손으로 빚은 그릇과 잔</h1><p class="cherrie-heading__desc">상점과 상품은 Cherrie 샘플을 위한 예시 데이터입니다.</p></div>' });

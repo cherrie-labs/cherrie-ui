@@ -1,5 +1,5 @@
 /* 네 쪽이 같이 쓰는 위쪽 내비게이션·휴대폰 메뉴·바닥 글을 채운다.
-   bundle.js 보다 먼저 실행돼, Armatura 가 처음 훑을 때 완성된 마크업을 본다. */
+   bundle.js 보다 먼저 실행돼, Cherrie 가 처음 훑을 때 완성된 마크업을 본다. */
 (() => {
   const NAV = [
     { href: "index.html", page: "index", label: "찾기" },
@@ -14,6 +14,6 @@
 
   const foot = document.querySelector('[data-shell="foot"]');
   if (foot) {
-    foot.outerHTML = '<footer class="app-foot"><div class="cherrie-container"><p class="cherrie-text cherrie-text--sm cherrie-text--subtle">자리는 Armatura 샘플을 위해 지어낸 예약 서비스입니다. 공방·진행자·예약은 모두 예시 데이터이고, 결제는 일어나지 않습니다.</p></div></footer>';
+    foot.outerHTML = '<footer class="app-foot"><div class="cherrie-container"><p class="cherrie-text cherrie-text--sm cherrie-text--subtle">자리는 Cherrie 샘플을 위해 지어낸 예약 서비스입니다. 공방·진행자·예약은 모두 예시 데이터이고, 결제는 일어나지 않습니다.</p></div></footer>';
   }
 })();

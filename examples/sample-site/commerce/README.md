@@ -91,7 +91,7 @@ npx esbuild entry.mjs --bundle --format=iife --global-name=SampleFaker --minify 
    - 일괄 처리: 상태가 섞인 다섯 건을 골라 출고하면, 건너뛴 건수가 알림에 나온다
    - 설정: 상점 닫기와 열기
 
-`assets/app.css`에는 이 샘플에만 있는 배치만 둔다. Armatura의 결함을 여기서 덮어 가리지 않는다. 결함은 `src/`에서 고친다.
+`assets/app.css`에는 이 샘플에만 있는 배치만 둔다. Cherrie의 결함을 여기서 덮어 가리지 않는다. 결함은 `src/`에서 고친다.
 
 ## 지금 보이는 결함
 

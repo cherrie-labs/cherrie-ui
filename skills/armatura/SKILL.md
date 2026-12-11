@@ -1,11 +1,11 @@
 ---
 name: armatura
-description: Armatura 디자인 시스템으로 화면을 만들 때 쓴다. 문서 사이트 링크(https://yjun1806.github.io/armatura/… 또는 file://…/examples/sample-site/system/…)를 받았거나 「아르마 디자인으로」「Armatura로」「이 템플릿 스타일로」「이 컴포넌트 써서」 같은 요청이면, 링크를 에이전트용 짝 문서 주소로 바꿔 읽고 그대로 구현한다. Armatura 저장소 자체를 고치는 일에는 쓰지 않는다.
+description: Cherrie 디자인 시스템으로 화면을 만들 때 쓴다. 문서 사이트 링크(https://yjun1806.github.io/armatura/… 또는 file://…/examples/sample-site/system/…)를 받았거나 「Cherrie로」「Armatura로」「아르마 디자인으로」「이 템플릿 스타일로」「이 컴포넌트 써서」 같은 요청이면, 링크를 에이전트용 짝 문서 주소로 바꿔 읽고 그대로 구현한다. Cherrie 저장소 자체를 고치는 일에는 쓰지 않는다.
 ---
 
-# Armatura로 화면 만들기
+# Cherrie로 화면 만들기
 
-설치는 이 폴더를 `~/.claude/skills/armatura`로 링크하는 한 줄이다: `ln -s <Armatura 저장소>/skills/armatura ~/.claude/skills/armatura`.
+설치는 이 폴더를 `~/.claude/skills/armatura`로 링크하는 한 줄이다: `ln -s <Cherrie 저장소>/skills/armatura ~/.claude/skills/armatura`.
 
 문서 사이트 쪽은 스크립트로 그려서, HTML을 그대로 받으면 본문이 비어 있다. 쪽마다 짝을 이루는 에이전트용 마크다운(짝 문서)이 있고, 짝 문서 하나에 불러올 파일 · 마크업 · 해야 할 것과 하지 말 것 · 좁은 폭 · 접근성 · 끝나면 확인할 것이 다 있다.
 
@@ -14,8 +14,8 @@ description: Armatura 디자인 시스템으로 화면을 만들 때 쓴다. 문
 1. 받은 링크를 아래 표로 짝 문서 주소로 바꾼다.
 2. 짝 문서를 원문 그대로 받는다. `https://` 주소는 `curl -fsSL <주소>`로 받는다. `file://` 주소는 그 경로의 파일을 읽는다.
 3. 짝 문서를 끝까지 읽는다.
-4. 쓰는 부품만 받는다. 제품 저장소에서는 「불러올 파일」 첫 코드의 설치 명령(`curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품 이름…>`)으로 제품 폴더 `armatura/`에 넣는다. 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 같은 절의 묶음 주소 두 줄을 쓰고, 부품이 여럿이면 합치기 규칙대로 한 묶음으로 합친다. 글꼴 두 줄도 넣는다. 전체 파일(`armatura.min.css`·`armatura.min.js`)은 시험하거나 여러 부품을 넓게 쓸 때 쓴다.
-5. 「마크업」을 옮긴다. 템플릿이면 「이 템플릿 스타일로 만들기」 순서대로 「전체 마크업」에서 시작한다.
+4. 길을 고르고 쓰는 부품만 받는다. React 앱이면 `npm i cherrie` 뒤 `import "cherrie/css";`와 `cherrie/react`의 부품을 쓴다. 프레임워크 없는 HTML이면 「불러올 파일」 첫 코드의 CLI(`npx cherrie add <부품 이름…>`)로 제품 폴더 `cherrie/`에 `cherrie.css`·`cherrie.js`를 넣는다. 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 같은 절의 묶음 주소 두 줄을 쓰고, 부품이 여럿이면 합치기 규칙대로 한 묶음으로 합친다. 글꼴 두 줄도 넣는다. 전체 파일(`armatura.min.css`·`armatura.min.js`)은 시험하거나 여러 부품을 넓게 쓸 때 쓴다.
+5. 「마크업」을 옮긴다. React면 「React로 쓰기」의 부위 구조와 prop을 따른다. 템플릿이면 「이 템플릿 스타일로 만들기」 순서대로 「전체 마크업」에서 시작한다.
 6. 쓰는 부품마다 「관련」의 그 부품 짝 문서를 열어 「하지 말 것」을 지킨다.
 7. 「끝나면 확인할 것」을 돈다. 걸린 것을 고친 뒤 다시 돈다.
 

@@ -47,18 +47,15 @@ jobs:
 
   check:
     runs-on: [self-hosted, macOS, ARM64, armatura]
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      # npm 캐시는 자체 러너(이 Mac)에 남는다. GitHub 캐시 저장소(setup-node 의 cache: npm)는 복원에서 13분 멈춘 적이 있어 쓰지 않는다
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: |
-            tools/capture/package-lock.json
-            tools/types/package-lock.json
       # esbuild(압축판 만들기)와 playwright-core 가 tools/capture 의 의존이다. test_build_dist.py 와 test-built-fresh 가 esbuild 를 쓴다
       - name: tools/capture 의존 설치
         run: npm ci --prefix tools/capture
@@ -147,8 +144,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: tools/capture/package-lock.json
       - name: tools/capture 의존 설치
         run: npm ci --prefix tools/capture
       # browser.mjs 가 쓰는 전용 창 없는 브라우저. macOS 는 시스템 라이브러리를 더 깔 필요가 없다(--with-deps 는 apt 용). 이미 있으면 건너뛰고, 없을 때만 러너끼리 한 번에 하나씩 설치한다(tools/ci/ensure-browser.sh)
@@ -185,8 +180,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: tools/capture/package-lock.json
       - name: tools/capture 의존 설치
         run: npm ci --prefix tools/capture
       # browser.mjs 가 쓰는 전용 창 없는 브라우저. macOS 는 시스템 라이브러리를 더 깔 필요가 없다(--with-deps 는 apt 용). 이미 있으면 건너뛰고, 없을 때만 러너끼리 한 번에 하나씩 설치한다(tools/ci/ensure-browser.sh)
@@ -212,6 +205,8 @@ jobs:
             tools/react/node_modules/.bin/tsc -p tools/react/tsconfig.json || { echo "::error::tsc 실패"; status=1; }
             # 꾸러미 실행 시험: npm pack 결과를 깨끗한 폴더에 풀어 node · React 18·19 로 돌리고, Dialog 하나만 가져온 앱의 묶음 크기를 본다
             node tools/react/test-package.mjs || { echo "::error::test-package 실패"; status=1; }
+            # 문서의 「React로 쓰기」 부위 구조 코드 전부를 같은 tsc 로 본다
+            CI=1 python3 examples/sample-site/system/test_react_doc.py || { echo "::error::test_react_doc 실패"; status=1; }
           fi
           node tools/react/test-react.mjs --shard "$SHARD/3" || { echo "::error::test-react $SHARD/3 실패"; status=1; }
           exit $status
@@ -231,8 +226,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: tools/capture/package-lock.json
       - name: tools/capture 의존 설치
         run: npm ci --prefix tools/capture
       - name: 브라우저 설치

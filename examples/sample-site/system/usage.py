@@ -134,7 +134,7 @@ def used_in(names):
 
 
 def components_in(html, mk):
-    """한 쪽(템플릿 미리보기) HTML 에 자기 표지(블록 클래스·data-cherrie·Armatura API)가 나오는 컴포넌트 → 처음 나온 차례의 이름 목록.
+    """한 쪽(템플릿 미리보기) HTML 에 자기 표지(블록 클래스·data-cherrie·Cherrie API)가 나오는 컴포넌트 → 처음 나온 차례의 이름 목록.
     <style> 안 제품 CSS 는 세지 않는다. 주석 속 이름도 걸릴 수 있다(추정치)."""
     text = re.sub(r"<style>.*?</style>", "", html, flags=re.S)
     blocks, ui, api = scan(text)

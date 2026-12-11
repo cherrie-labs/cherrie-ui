@@ -1,6 +1,6 @@
 /* 제품 층. 이 샘플에만 있는 배치만 둔다. 값은 토큰에서만 가져온다.
    긴 별명이 넘치는 곳에 overflow-wrap 을 따로 주지 않는다. cherrie-root 의 결함을 그대로 보이기 위해서다.
-   Armatura 의 결함을 여기서 덮어 가리지 않는다 — 이 샘플은 결함을 찾는 기준 화면이다. */
+   Cherrie 의 결함을 여기서 덮어 가리지 않는다 — 이 샘플은 결함을 찾는 기준 화면이다. */
 @layer cherrie, product;
 
 @layer product {

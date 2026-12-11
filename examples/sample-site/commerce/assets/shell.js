@@ -1,5 +1,5 @@
 /* 네 쪽이 같이 쓰는 앱 틀(사이드바·상단 막대·휴대폰 메뉴 서랍)을 채운다.
-   bundle.js 보다 먼저 실행돼, Armatura 가 처음 훑을 때 완성된 마크업을 본다. */
+   bundle.js 보다 먼저 실행돼, Cherrie 가 처음 훑을 때 완성된 마크업을 본다. */
 (() => {
   const NAV = [
     { href: "index.html", page: "index", icon: "house", label: "오늘 현황" },

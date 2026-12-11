@@ -1,5 +1,5 @@
 /* 세 쪽(index, service, pricing)이 함께 쓰는 조각: 시나리오, 글자 지우개, 숫자, 공용 사진, 시나리오 잇기, 가짜 요청.
-   숫자 꼴은 Cherrie.format 에서만 만든다. 이 파일은 bundle.js 보다 먼저 불러와도 된다(Armatura 를 부를 때만 읽는다). */
+   숫자 꼴은 Cherrie.format 에서만 만든다. 이 파일은 bundle.js 보다 먼저 불러와도 된다(Cherrie 를 부를 때만 읽는다). */
 (() => {
   const params = new URLSearchParams(location.search);
   const scenario = params.get("scenario") || "default";

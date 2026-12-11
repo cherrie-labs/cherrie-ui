@@ -1,6 +1,6 @@
-"""문서 사이트와 짝 문서에 싣는 글에서 Armatura 저장소 개발용 내용을 걷어 낸다. guides.py · component_doc.py · agents.py 가 원천 마크다운을 읽을 때 부른다.
+"""문서 사이트와 짝 문서에 싣는 글에서 Cherrie 저장소 개발용 내용을 걷어 낸다. guides.py · component_doc.py · agents.py 가 원천 마크다운을 읽을 때 부른다.
 
-문서 사이트(examples/sample-site/system/ 의 쪽)와 짝 문서(agents/**/*.md, llms.txt)의 독자는 Armatura 를 가져다 쓰는 사람과 에이전트다.
+문서 사이트(examples/sample-site/system/ 의 쪽)와 짝 문서(agents/**/*.md, llms.txt)의 독자는 Cherrie 를 가져다 쓰는 사람과 에이전트다.
 원천 문서(컴포넌트 README, docs/foundations/, USING.md, 샘플 사이트 README)는 저장소를 고치는 사람도 읽어서, 저장소의 빌드 · 시험 · 캡처 도구 이야기가 섞여 있다.
 원천은 그대로 두고, 화면과 짝 문서로 옮기는 글에서만 아래 규칙으로 뺀다.
   - DEV_SECTIONS 의 절(제목 줄부터 같은 단계 이하 다음 제목 앞까지)

@@ -1,5 +1,5 @@
 /* 네 쪽이 같이 쓰는 앱 틀: 사이드바(팀 전환·쪽·프로젝트와 열린 이슈 수), 상단 막대, 휴대폰 메뉴 서랍.
-   bundle.js 보다 먼저 실행돼, Armatura 가 처음 훑을 때 완성된 마크업을 본다.
+   bundle.js 보다 먼저 실행돼, Cherrie 가 처음 훑을 때 완성된 마크업을 본다.
    개수는 데이터를 받은 뒤 app.js 가 [data-count] 칸에 채운다. */
 (() => {
   const C = window.SampleCatalog;

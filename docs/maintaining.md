@@ -1,6 +1,6 @@
 # 고칠 때의 순서
 
-이 저장소를 고칠 때 따르는 순서다. 개인 용도로 만든 저장소라 이슈·PR 같은 기여는 받지 않는다. 이 저장소가 Armatura의 원본이다. [문서 사이트](https://yjun1806.github.io/armatura/examples/sample-site/system/)는 GitHub Pages가 `main`의 파일을 그대로 내보낸 화면이라, `main`에 병합하면 문서 사이트도 함께 바뀐다. 따로 맞출 사본은 없다.
+이 저장소를 고칠 때 따르는 순서다. 개인 용도로 만든 저장소라 이슈·PR 같은 기여는 받지 않는다. 이 저장소가 Cherrie의 원본이다. [문서 사이트](https://yjun1806.github.io/armatura/examples/sample-site/system/)는 GitHub Pages가 `main`의 파일을 그대로 내보낸 화면이라, `main`에 병합하면 문서 사이트도 함께 바뀐다. 따로 맞출 사본은 없다.
 
 ## 바꾼 뒤 할 일
 
@@ -16,8 +16,8 @@
    - CSS·JS·HTML의 화면 폭 쿼리(`@media`·`matchMedia`)를 바꿨으면 `python3 scripts/check_media_widths.py`로 값이 정해진 목록(639.98/640 · 767.98/768 · 1023.98/1024 · 1279.98/1280px와 휴대폰 안 경계 479.98 · 419.98 · 359.98px) 안인지 본다. 목록 밖이면 종료 코드가 1이다. 컨테이너 쿼리(`@container`)는 보지 않는다. 시험은 `python3 scripts/test_check_media_widths.py`다. 범위 문법(`width < 640px`)·em 단위·`matchMedia?.(`·객체 속성 문자열·JS 폭 비교(`innerWidth < N`, `*_BELOW = N`)도 본다. 표 쌓기 컨테이너 경계(639.98px)가 화면 경계와 맞는지는 `node tools/capture/test-table-stack-edge.mjs`(화면 폭 600~640px 에서 쌓기 표가 쌓이고 넘치지 않는지)가 잰다.
    - 합본이나 규칙 문서를 바꿨으면 `python3 scripts/build_dist.py`로 `dist/`(합본·압축판·부품별 압축 파일 `parts/`와 `parts.json`·컴포넌트 목록·규칙 요약 파일)를 다시 만든다. 압축은 `tools/capture`의 개발 의존 esbuild가 하므로 먼저 `npm ci --prefix tools/capture`를 한 번 돌린다. 규칙 요약 파일 `dist/AGENTS.armatura.md`는 `python3 scripts/build_rules.py`가 `USING.md`·`docs/`에서 만들고, 원천을 고친 뒤 다시 만들지 않으면 `python3 scripts/test_build_dist.py`가 실패한다.
    - 문서 사이트가 읽는 원천(`docs/`·`USING.md`·`patterns.md`·`copy.md`·`tokens.json`·`components/`)을 바꿨으면 `python3 examples/sample-site/system/build.py`로 문서 사이트의 데이터 파일(`assets/data.js` 등)을 다시 만든다.
-   - Armatura에 컴포넌트를 더할 때는 `cherrie-<이름>`으로 짓는다. `docs/extending.md`의 `app-<이름>`은 가져다 쓰는 사람의 제품 컴포넌트 이름이다.
-   - 문서 사이트와 짝 문서에는 Armatura를 가져다 쓰는 사람용 글만 싣는다. 원천 문서의 빌드·시험·캡처 도구 이야기(`build_bundle.py`, `tools/capture/` 같은 이름이 든 문장, 「점검 순서」·「지금 보이는 결함」·「새 아이콘 들이기」 절)는 `examples/sample-site/system/public_scope.py`가 옮길 때 뺀다. 원천에는 그대로 써도 된다. 이름 없이 서술한 고친 기록·판정 설명은 `### 고친 기록`·`### 캡처 판정` 절로 묶어야 빠진다. 이 문서·`docs/repository.md`·`CHANGELOG.md`는 문서 사이트에 쪽이 없다. `node tools/capture/test-public-scope.mjs`가 그린 쪽과 짝 문서에서 그런 이름을 다시 찾는다.
+   - Cherrie에 컴포넌트를 더할 때는 `cherrie-<이름>`으로 짓는다. `docs/extending.md`의 `app-<이름>`은 가져다 쓰는 사람의 제품 컴포넌트 이름이다.
+   - 문서 사이트와 짝 문서에는 Cherrie를 가져다 쓰는 사람용 글만 싣는다. 원천 문서의 빌드·시험·캡처 도구 이야기(`build_bundle.py`, `tools/capture/` 같은 이름이 든 문장, 「점검 순서」·「지금 보이는 결함」·「새 아이콘 들이기」 절)는 `examples/sample-site/system/public_scope.py`가 옮길 때 뺀다. 원천에는 그대로 써도 된다. 이름 없이 서술한 고친 기록·판정 설명은 `### 고친 기록`·`### 캡처 판정` 절로 묶어야 빠진다. 이 문서·`docs/repository.md`·`CHANGELOG.md`는 문서 사이트에 쪽이 없다. `node tools/capture/test-public-scope.mjs`가 그린 쪽과 짝 문서에서 그런 이름을 다시 찾는다.
 2. 검사하고, 화면이 바뀌었으면 찍어 본다.
    - `python3 scripts/check_contrast.py`로 두 테마의 대비를 잰다. 미달이 있으면 종료 코드가 1이다.
    - 화면을 바꿨으면 `node tools/capture/capture.mjs`(처음 한 번 `npm ci --prefix tools/capture`)로 모든 미리보기를 밝음·어두움 × 1200·390px로 찍어 검사한다. 실패가 있으면 종료 코드가 1이고, 결과는 `out/capture/<시각>/index.html`에서 본다. 지난 결과와 견주려면 `--compare <이전 폴더>`.

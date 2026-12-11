@@ -1,5 +1,5 @@
 /* 제품 층. 이 샘플에만 있는 배치와 움직임만 둔다. 값은 토큰에서만 가져온다.
-   Armatura 의 결함을 여기서 덮어 가리지 않는다 — 이 샘플은 결함을 찾는 기준 화면이다.
+   Cherrie 의 결함을 여기서 덮어 가리지 않는다 — 이 샘플은 결함을 찾는 기준 화면이다.
    띠 위아래 여백(band-pad)·띠 제목(heading-page)·좌우 여백은 쪽 틀(cherrie-page data-frame="bands")과 cherrie-band 가, 간격은 data-density="spacious" 가 정한다.
    어두운 면(강점 띠·바닥글·모형 뒤 띠)은 새 색을 만들지 않고 어두운 테마 섬(data-theme="dark")의 bg-subtle 을 쓴다 */
 @layer cherrie, product;
@@ -32,7 +32,7 @@
   .app-product__go { display: grid; place-items: center; flex: none; width: var(--cherrie-control-sm); height: var(--cherrie-control-sm); border-radius: var(--cherrie-radius-full); background: var(--cherrie-surface-sunken); color: var(--cherrie-text-2); }
   .app-product__go .cherrie-icon { width: var(--cherrie-icon-sm); height: var(--cherrie-icon-sm); }
 
-  /* 제품 화면 모형: 창 틀 안에 Armatura 부품으로 짠 배포 목록. 아래 42%가 어두운 띠에 걸친다.
+  /* 제품 화면 모형: 창 틀 안에 Cherrie 부품으로 짠 배포 목록. 아래 42%가 어두운 띠에 걸친다.
      어두운 띠(app-showcase__strip)는 border-image 바깥 넓힘으로 화면 끝까지 칠한다. 바깥 넓힘은 스크롤 넘침을 만들지 않는다 */
   .app-showcase { position: relative; display: grid; margin: 0; min-width: 0; }
   .app-showcase__strip { position: absolute; inset-inline: 0; bottom: 0; height: 42%; border-image: linear-gradient(var(--cherrie-bg-subtle), var(--cherrie-bg-subtle)) fill 0 / / 0 100vw; }
